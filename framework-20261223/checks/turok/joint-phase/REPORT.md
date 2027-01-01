@@ -5,7 +5,7 @@ Agent-written, 2027-01-01. Lane **claude/turok-files** of the joint handoff [`NE
 - **Assignment:** "Extend Common_6 and Common_7 using actual same-multiset contact order where signed conjugation agrees and relative phase differs. Formalize order-only versus slot receipt, silent sides vs common chart, exact pricing, no fabricated occurrence. Determine what additional data distinguishes literal phase and when true native control is unavailable."
 - **Source checkpoint:** `79e49b0334c45a0bd9ce801568e1153880e6c2de` (Common_6 and Common_7, merged into `claude/obelisk-framework-walkthrough` at `b563f653b`).
 - **Proofs used:** [`COHERENT-CONTACT-COVER-20261231.md`](https://github.com/WILLxORxBILLY/obelisk-everything/blob/32e210f90bccaf2cfb0d2fa3cc487a9ff799f61c/new/joint-acquisition-frontier/COHERENT-CONTACT-COVER-20261231.md) and [`MIXED-CONTACT-CONCURRENCY-20261231.md`](https://github.com/WILLxORxBILLY/obelisk-everything/blob/32e210f90bccaf2cfb0d2fa3cc487a9ff799f61c/new/joint-acquisition-frontier/MIXED-CONTACT-CONCURRENCY-20261231.md) at `32e210f9`, and the handoff's cross-matrix discriminator (lines 9–13).
-- **Shared proof ledger:** `framework-20261223/SHARED.md` on `claude/obelisk-framework-walkthrough`, rows "Point 2 … Turok session" (Common_1 to Common_7). A row for Common_8 waits for the Framework session's native run.
+- **Shared proof ledger:** `framework-20261223/SHARED.md` on `claude/obelisk-framework-walkthrough`, rows "Point 2 … Turok session" (Common_1 to Common_7). The Framework session added a row under "Primitive closure audit (Jan 1)" and merged this work as 454ba3f14.
 
 ## The file
 
@@ -47,7 +47,9 @@ The generators obey g_i² = 1 and g_i g_j = (-1)^C[i][j] g_j g_i. A contact is u
 | Derived (checked) | B1–B4, X1–X8, P1–P3, S1–S3: 34 judgments, all hold in my evaluator; all computed reads agree with an independent matrix replay (`check_matrix.py`) |
 | Supplied | the literal normalized lifts u (hypothesis of the cover proof); the witness grade t; the reference word UV and the two-sector control of the comparator; any order record between silent sides |
 | Countermodel | bare 4-mark fixture, M = 0110 and 1001: one signed action without a scalar phase (R2) |
-| Open | native run on `obelisk-lang` (asked of the Framework session); whether the rank-six/eight fixtures are nondegenerate on the relevant parents; the three-contact star non-splitting of `COHERENT-CONTACT-COVER` §4 in `.obl`; whether any admitted native act can issue and retain the reference word |
+| Native | run on `obelisk-lang` by the Framework session: this build takes one model per file, so it split the file at the `model` lines, text unchanged (`checks/turok/obl/split/Common_8_Phase_1.obl` to `_4.obl`). 5 + 19 + 5 + 5 = 34 judgments, all satisfied; each flipped alone is refused, all 34 |
+| Agreement | the Framework session found the M = 0110 and 1001 case separately (`closure/cross_sign.py`, part 1b: the commutator is ±xyzw, central in the pair algebra) |
+| Open | whether the rank-six/eight fixtures are nondegenerate on the relevant parents; the three-contact star non-splitting of `COHERENT-CONTACT-COVER` §4 in `.obl`; whether any admitted native act can issue and retain the reference word |
 
 ## Single-flip test
 
