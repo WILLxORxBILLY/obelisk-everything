@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Replacement is not retrieval</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:24px auto;max-width:980px;color:#1d2330;line-height:1.45}
+h1{font-size:22px;margin:0 0 4px} h2{font-size:17px;margin:26px 0 8px;border-bottom:1px solid #dde2ea;padding-bottom:4px}
+.sub{color:#5a6475;font-size:14px} .row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+table{border-collapse:collapse;font-size:13.5px} td,th{border:1px solid #d5dbe5;padding:4px 9px;text-align:center}
+th{background:#f3f5f9} .cell{width:46px;height:46px;font-size:20px;cursor:pointer;border-radius:6px;border:2px solid #9aa4b5;background:#fff}
+.cell.on{background:#2d4a7a;color:#fff;border-color:#2d4a7a} .sgn{cursor:pointer;padding:3px 10px;border:1px solid #9aa4b5;border-radius:5px;background:#fff;margin:2px;font-size:14px}
+.badge{display:inline-block;padding:5px 11px;border-radius:14px;font-weight:600;font-size:14px}
+.silent{background:#e4e7ec;color:#2b3340}.phase{background:#f6d77a;color:#4a3700}.mixed{background:#bcd3f5;color:#13305c}
+.note{font-size:13px;color:#5a6475;margin-top:6px} code{background:#f3f5f9;padding:1px 4px;border-radius:3px}
+.pos{color:#13703a;font-weight:600}.neg{color:#a3261c;font-weight:600}
+</style></head><body>
+<h1>Replacement is not retrieval</h1>
+<div class="sub">Lane claude/charming-lamport-jwhw0a, 1 January 2027. Exact charge-word arithmetic in your browser (integers only). Source: REPLACEMENT-IS-NOT-RETRIEVAL-20270101.md, replay.py, lean/ReplacementRetrieval.lean.</div>
+
+<h2>1. Two contacts, two orders: choose the cross matrix M and the signs</h2>
+<div class="row"><div>
+<div class="note">M<sub>ij</sub> = 1: the grades anticommute; 0: they commute. Rows x, y; columns z, w.</div>
+<table style="margin-top:6px"><tr><th></th><th>z</th><th>w</th></tr>
+<tr><th>x</th><td><button class="cell" id="m0"></button></td><td><button class="cell" id="m1"></button></td></tr>
+<tr><th>y</th><td><button class="cell" id="m2"></button></td><td><button class="cell" id="m3"></button></td></tr></table>
+<div style="margin-top:10px">U = <button class="sgn" id="s0"></button>x <button class="sgn" id="s1"></button>y &nbsp; V = <button class="sgn" id="s2"></button>z <button class="sgn" id="s3"></button>w</div>
+</div><div style="flex:1;min-width:360px">
+<div id="cls"></div>
+<table style="margin-top:10px"><tr><th>grade</th><th>UV</th><th>VU</th><th>ratio</th></tr><tbody id="tab"></tbody></table>
+<div id="cmp" style="margin-top:10px"></div>
+</div></div>
+
+<h2>2. The anchored comparator reads a relation to the actual reference</h2>
+<div class="note">Φ(h, r) = s when the literal products satisfy h = s·r (same signed action). A substituted reference with the same signed action flips Φ whenever it is literally opposite. Values come from the computation above.</div>
+
+<h2>3. The actual history is never retrieved (all-one chart, alphabet {U, V})</h2>
+<table><tr><th>length ℓ</th><th>words</th><th>literal classes</th><th>largest fibre</th><th>extra bits to retrieve the word</th></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>2</td><td>2</td><td>1</td><td>0</td></tr><tr><td>2</td><td>4</td><td>3</td><td>2</td><td>1</td></tr><tr><td>3</td><td>8</td><td>4</td><td>3</td><td>2</td></tr><tr><td>4</td><td>16</td><td>4</td><td>6</td><td>3</td></tr><tr><td>5</td><td>32</td><td>4</td><td>10</td><td>4</td></tr><tr><td>6</td><td>64</td><td>4</td><td>20</td><td>5</td></tr><tr><td>7</td><td>128</td><td>4</td><td>36</td><td>6</td></tr><tr><td>8</td><td>256</td><td>4</td><td>72</td><td>7</td></tr><tr><td>9</td><td>512</td><td>4</td><td>136</td><td>8</td></tr><tr><td>10</td><td>1024</td><td>4</td><td>272</td><td>9</td></tr></table>
+
+<h2>4. The Beal fixed image: power means 1..6 at p = 7</h2>
+<div class="note">Below length 21 the record forces the length (section 1 decoder). Each known partner below has the same record as its short list but length m ≠ 7, so the record-only decoder answers both the same way and is wrong on the partner.</div>
+<table><tr><th>partner length</th><th>short list A</th><th>same power means</th><th>decoder answer</th></tr><tr><td>31</td><td>[0, 14, 14, 28, 35, 35, 42]</td><td>yes</td><td>length 7 to both</td></tr><tr><td>38</td><td>[0, 7, 7, 21, 28, 35, 35]</td><td>yes</td><td>length 7 to both</td></tr><tr><td>40</td><td>[0, 0, 14, 21, 42, 42, 56]</td><td>yes</td><td>length 7 to both</td></tr><tr><td>41</td><td>[0, 14, 14, 14, 28, 35, 42]</td><td>yes</td><td>length 7 to both</td></tr><tr><td>41</td><td>[0, 0, 14, 14, 35, 42, 49]</td><td>yes</td><td>length 7 to both</td></tr><tr><td>45</td><td>[0, 7, 14, 14, 21, 28, 28]</td><td>yes</td><td>length 7 to both</td></tr><tr><td>47</td><td>[0, 0, 14, 14, 14, 35, 56]</td><td>yes</td><td>length 7 to both</td></tr><tr><td>52</td><td>[0, 7, 14, 14, 14, 21, 28]</td><td>yes</td><td>length 7 to both</td></tr><tr><td>54</td><td>[0, 7, 7, 21, 21, 35, 35]</td><td>yes</td><td>length 7 to both</td></tr></table>
+
+<script>
+const N=4, M=[1,1,1,1], S=[1,1,1,1];
+function om(i,j){ if(i==1&&j==0)return 1; if(i==3&&j==2)return 1; if(i==2&&j==0)return M[0]; if(i==3&&j==0)return M[1]; if(i==2&&j==1)return M[2]; if(i==3&&j==1)return M[3]; return 0; }
+function beta(a,b){ let s=0; for(let i=0;i<N;i++) if(a>>i&1) for(let j=0;j<i;j++) if((b>>j&1)&&om(i,j)) s^=1; return s; }
+function mul(X,Y){ const o={}; for(const a in X) for(const b in Y){ const c=(+a)^(+b); o[c]=(o[c]||0)+(beta(+a,+b)?-1:1)*X[a]*Y[b]; } for(const k in o) if(!o[k]) delete o[k]; return o; }
+const GN={5:'x+z',9:'x+w',6:'y+z',10:'y+w'};
+function prop(X,Y){ const kx=Object.keys(X).sort(), ky=Object.keys(Y).sort(); if(kx.join()!=ky.join())return null; let r=null; for(const k of kx){ const q=X[k]/Y[k]; if(r===null)r=q; else if(q!==r)return null; } return r; }
+function render(){
+  for(let i=0;i<4;i++){ const b=document.getElementById('m'+i); b.textContent=M[i]; b.className='cell'+(M[i]?' on':''); const s=document.getElementById('s'+i); s.textContent=S[i]>0?'+':'−'; }
+  const U={1:S[0],2:S[1]}, V={4:S[2],8:S[3]}, Un={1:-S[0],2:-S[1]};
+  const UV=mul(U,V), VU=mul(V,U);
+  let rows=''; for(const k of [5,9,6,10]){ const r=UV[k]/VU[k]; rows+=`<tr><td>${GN[k]}</td><td>${UV[k]>0?'+':'−'}1</td><td>${VU[k]>0?'+':'−'}1</td><td class="${r>0?'pos':'neg'}">${r>0?'+1':'−1'}</td></tr>`; }
+  document.getElementById('tab').innerHTML=rows;
+  const sum=M.reduce((a,b)=>a+b,0); let c;
+  if(sum==0) c='<span class="badge silent">silent sides: UV = VU</span><div class="note">The order is neither retrievable nor needed.</div>';
+  else if(sum==4) c='<span class="badge phase">all one: UV = −VU, same signed action</span><div class="note">The order is one retained sign: invisible to ordinary readouts, readable only against the actual reference.</div>';
+  else c='<span class="badge mixed">mixed: UV and VU not proportional</span><div class="note">Their signed actions differ: an ordinary readout reads the order; no same-image replacement of the other order exists.</div>';
+  document.getElementById('cls').innerHTML=c;
+  const f=x=>x===null?'not defined (signed actions differ)':(x>0?'<span class="pos">+1</span>':'<span class="neg">−1</span>');
+  const UnV=mul(Un,V);
+  document.getElementById('cmp').innerHTML=`<table><tr><th>comparison</th><th>Φ</th></tr>
+  <tr><td>genuine: Φ(UV, actual reference UV)</td><td>${f(prop(UV,UV))}</td></tr>
+  <tr><td>reversed order: Φ(VU, reference UV)</td><td>${f(prop(VU,UV))}</td></tr>
+  <tr><td>substituted reference: Φ(UV, reference VU)</td><td>${f(prop(UV,VU))}</td></tr>
+  <tr><td>opposite signed word: Φ((−U)V, reference UV)</td><td>${f(prop(UnV,UV))}</td></tr></table>`;
+}
+for(let i=0;i<4;i++){ document.getElementById('m'+i).onclick=()=>{M[i]^=1;render();}; document.getElementById('s'+i).onclick=()=>{S[i]*=-1;render();}; }
+render();
+</script></body></html>

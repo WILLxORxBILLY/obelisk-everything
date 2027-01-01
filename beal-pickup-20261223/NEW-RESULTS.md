@@ -3321,35 +3321,67 @@ The lists and all certificates are in `b16_open_local_m<m>.json`.
   per cent before any expensive search.
 
 **Coverage of the hunt so far** (A' up to K, B within 12 of A's span; finished runs only; earlier
-complete windows covered K up to 7):
+complete windows covered K up to 7). "No partner found" means each B search either proved there is
+no partner in the window or stopped at its 90 s limit; these runs did not count the two apart, so they
+do not rule partners out:
 
 | length | K | short lists | pass class laws | pass local sampler | B search |
 |---|---|---|---|---|---|
-| 26 | 8 | 651 | 65 | 4 | none in the window |
-| 26 | 9 | 1001 | 261 | 10 | none in the window |
-| 26 | 10 | 1512 | 240 | 4 | none in the window |
-| 26 | 11 | 2184 | 256 | 2 | none in the window |
-| 26 | 12 | 3108 | 686 | 23 | none in the window |
-| 26 | 13 | 4284 | 651 | 14 | none in the window |
-| 30 | 8 | 651 | 96 | 26 | none in the window |
-| 30 | 9 | 1001 | 322 | 45 | none in the window |
-| 33 | 8 | 651 | 65 | 21 | none in the window |
-| 33 | 9 | 1001 | 279 | 92 | none in the window |
-| 33 | 10 | 1512 | 240 | 80 | none in the window |
-| 34 | 8 | 651 | 346 | 188 | none in the window |
-| 34 | 9 | 1001 | 476 | 176 | none in the window |
+| 26 | 8 | 651 | 65 | 4 | no partner found |
+| 26 | 9 | 1001 | 261 | 10 | no partner found |
+| 26 | 10 | 1512 | 240 | 4 | no partner found |
+| 26 | 11 | 2184 | 256 | 2 | no partner found |
+| 26 | 12 | 3108 | 686 | 23 | no partner found |
+| 26 | 13 | 4284 | 651 | 14 | no partner found |
+| 26 | 14 | 5832 | 567 | 34 | no partner found ({Infeasible: 34}) |
+| 26 | 15 | 7752 | 1791 | 34 | no partner found ({Infeasible: 32, Time limit reached: 2}) |
+| 26 | 16 | 10197 | 1344 | 29 | no partner found ({Infeasible: 27, Time limit reached: 2}) |
+| 30 | 8 | 651 | 96 | 26 | no partner found |
+| 30 | 9 | 1001 | 322 | 45 | no partner found |
+| 33 | 8 | 651 | 65 | 21 | no partner found |
+| 33 | 9 | 1001 | 279 | 92 | no partner found |
+| 33 | 10 | 1512 | 240 | 80 | no partner found |
+| 33 | 11 | 2184 | 256 | 87 | no partner found ({Infeasible: 78, Time limit reached: 9}) |
+| 34 | 8 | 651 | 346 | 188 | no partner found |
+| 34 | 9 | 1001 | 476 | 176 | no partner found |
 | 40 | 8 | 651 | 65 | 24 | partner found (at the 12th) |
 | 47 | 8 | 651 | 65 | 24 | partner found (at the 9th) |
 
+- Ordering the B searches by the product of the sampler's hit counts (a rough local density) does
+  not help: the short lists with the found partners would have come 19th of 22 (47) and 11th of 24
+  (40). In windows this small the fit of B near A's span matters more than the local factors.
 - The sampler filter is reliable. On short lists known to be locally solvable (section 41) it
   passed in 5 runs out of 5 at every prime, for each of 26, 30, 33 and 34.
 - So the small counts for 26 (4 of 240 at K = 10) are real: at short lengths few small short lists
   are locally solvable at all.
-- Stopped unfinished at the end of this pass: 26 at K = 14 (20 of 34 short lists searched), 30 at K = 10,
-  33 at K = 11 (60 of 87), 34 at K = 10. 23 and 24 were not run yet. `b16_hunt_queue.sh m K_from K_to` resumes.
+- Resumed on 1 January 2027, then stopped for the joint primitive-closure assignment (section 43). Added: 26 at
+  K = 14 to 16 and 33 at K = 11 (table). Random sampling at K = 14 to 20 (`b16_hunt_random.py`) was tried for 30, 33 and
+  34: at K = 16 and 20 every B search reached its time limit, so that range is beyond the solver. Short lists whose B
+  search timed out are listed in `b16_hunt_undecided_m<m>.jsonl` for longer reruns; a CP-SAT rerun of two of them
+  (`b16_hunt_cpsat.py`) was started and stopped before it finished.
+- The short lists of the 40 and 47 partners have no partner at the shorter lengths of their class (33 and 26; and
+  47's at 40), proved in a window 20 beyond their span (`b16_hunt_downward.out`).
+- Ordering B searches by the product of the sampler's hit counts does not help: the found partners' short lists would
+  have come 19th of 22 (47) and 11th of 24 (40).
+- 23 and 24 were not run. `b16_hunt_queue.sh m K_from K_to` resumes.
 - The heuristic count of partners, X^(m − 21), grows slowly for the open lengths (exponent 2 to 13,
   against 19 and 26 for 40 and 47). This is consistent with their needing larger short lists than
   this hunt reached. It is a reading, not a proof.
+
+## 43. Joint primitive closure: replacement is not retrieval (`joint-closure-20270101/`)
+
+The joint handoff of 31 December (`NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md` at `20f037ea1`) assigns this branch:
+"Continue Beal independent witness and fixed-image reasoning only where it composes with verified contextual
+equivalence/retained phase. Separate constructing a replacement witness from retrieving the actual history and actual
+physical reference." The result is in `joint-closure-20270101/REPLACEMENT-IS-NOT-RETRIEVAL-20270101.md`, with an exact
+replay, a Lean file (`lean/ReplacementRetrieval.lean`), an interactive view, a plate and a ledger entry. In short:
+- the B16 power means are a fixed image that forces the length below 21 (section 1) and has replacement witnesses of
+  other lengths above it (the partners of sections 23 and 42; the record-only decoder is wrong on each);
+- for two contacts with cross matrix M, the order needs a coherent reference exactly when M is all one (kernel-checked
+  for all 16 M); commutative records like B16's never see the order;
+- the anchored comparator reads a relation to the actual reference: a substituted reference with the same signed action
+  flips it (exact countermodel to identifying a reference by its image);
+- no readout retrieves the actual history (ℓ − 1 extra bits for words of length ℓ ≤ 10).
 
 ## 6. What is still open after this pass
 

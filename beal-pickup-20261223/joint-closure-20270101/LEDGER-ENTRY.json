@@ -1,0 +1,93 @@
+{
+ "lane": "claude/charming-lamport-jwhw0a",
+ "date_utc": "2027-01-01",
+ "handoff": {
+  "file": "new/joint-acquisition-frontier/NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md",
+  "commit": "20f037ea12ac5a8a34aeb5f2e763295319472c98"
+ },
+ "source_checkpoint": "1f9b9bff0824a50e6c7a4d751985c8fb60608f9f",
+ "coherent_contact_proofs": {
+  "commit": "32e210f90bccaf2cfb0d2fa3cc487a9ff799f61c",
+  "files": [
+   "COHERENT-CONTACT-COVER-20261231.md",
+   "MIXED-CONTACT-CONCURRENCY-20261231.md"
+  ]
+ },
+ "peer_heads_read": {
+  "claude/obelisk-algorithm-walkthrough": "a0887be1d95d53ef338429c86726963f45e5e575",
+  "claude/modest-ramanujan-xt1cwm": "e4e5eb7b8",
+  "research/joint-acquisition-frontier-20261231": "20f037ea12ac5a8a34aeb5f2e763295319472c98"
+ },
+ "shared_proof_ledger": "none published on any branch at the time of writing (assigned to claude/obelisk-algorithm-walkthrough; absent at a0887be1d); this entry is written to be indexed by it",
+ "claims": [
+  {
+   "id": "CL-A1",
+   "statement": "For independent grades with x,y and z,w anticommuting and cross matrix M, each cross-grade coefficient of UV is (-1)^M_ij times that of VU; support is the four cross grades",
+   "status": "derived",
+   "check": "kernel (lean/ReplacementRetrieval.lean: cross_law), all 16 M x 16 signs"
+  },
+  {
+   "id": "CL-A2",
+   "statement": "UV = VU iff M all zero; UV = -VU iff M all one; otherwise not scalar multiples",
+   "status": "derived",
+   "check": "kernel (all_one_opposite, all_zero_equal) plus CL-A1"
+  },
+  {
+   "id": "CL-A3",
+   "statement": "With a scalar centre, Ad(UV) = Ad(VU) iff M constant; the order of two contacts needs a coherent reference exactly when M is all one",
+   "status": "derived",
+   "check": "exact replay, nondegenerate 8-generator extension, 256 cases (replay.py)"
+  },
+  {
+   "id": "CL-B",
+   "statement": "The anchored comparator Phi(h, r) flips under any substituted reference r' with the same signed action and opposite literal operator; hence it is not a function of the reference's image",
+   "status": "derived; sharp countermodel to image-identified references",
+   "check": "exact replay controls (all-one and silent charts)"
+  },
+  {
+   "id": "CL-B-supplied",
+   "statement": "the two-sector control and common initialization that realize Phi",
+   "status": "supplied (COHERENT-CONTACT-COVER section 5)"
+  },
+  {
+   "id": "CL-C",
+   "statement": "No readout factoring through the literal operator retrieves the actual word; on the all-one chart, retrieving a word of length l needs l - 1 further bits (2 <= l <= 10)",
+   "status": "derived",
+   "check": "exact enumeration (replay.py)"
+  },
+  {
+   "id": "CL-D1",
+   "statement": "B16 at p = 7: the power-mean record forces the length for m < 21 (7 not dividing m)",
+   "status": "derived (NEW-RESULTS section 1)"
+  },
+  {
+   "id": "CL-D2",
+   "statement": "Each known partner (lengths 31, 38, 40, 41, 41, 45, 47, 52, 54) is a replacement witness for that record; the record-only decoder answers A and B identically and is wrong on B",
+   "status": "derived; partners kernel-checked (lean/B16SevenFinal.lean, lean/B16SevenHunt.lean)",
+   "check": "replay.py"
+  },
+  {
+   "id": "CL-D3",
+   "statement": "Commutative records (B16 type) give UV and VU the same value for all 16 M: Beal fixed-image reasoning composes with contextual equivalence only at the commutative quotient, never with retained phase",
+   "status": "derived; countermodel: any mixed M"
+  },
+  {
+   "id": "OPEN-1",
+   "statement": "that native contact physically supplies the anchored reference",
+   "status": "open; not claimed"
+  },
+  {
+   "id": "OPEN-2",
+   "statement": "native .obl replay; rank-eight 7->39->103->71->7; PairFold; 512-phase; four-mark embedding",
+   "status": "open in this lane; not run"
+  }
+ ],
+ "files": {
+  "REPLACEMENT-IS-NOT-RETRIEVAL-20270101.md": "712cda308a8457e43efa9ad4cd292cbddda9edafecc0650f7cc2f2e481d9ac88",
+  "replay.py": "9ba9c644134ddf383989cbc95c41ba35dd026864707c03416783810dc0e32332",
+  "replay.json": "beb916ebb437aba6158e833facbaaa2c2aaef2489ff96ec4bfcc86487ba8b73b",
+  "view.html": "727c76aec6d74c242606763fd20b436480c2659584f06ebd221e7d4597b4b41c",
+  "PLATE.svg": "06f6c234f816187e41d3f9e1f02090ebaa61ef305d154d314bef692a44df6a77",
+  "../lean/ReplacementRetrieval.lean": "befafe8752f1fed25dbb4640f6bb33547fe9f605a2279a34b5d9086f67850408"
+ }
+}
