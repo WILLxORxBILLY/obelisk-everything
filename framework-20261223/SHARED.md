@@ -218,3 +218,14 @@ For problem 3, and a little for problem 1.
 - **The price is a choice:** names and a first act, with no waiting for strangers (here), or no names, with waiting for strangers (step 302). Whether one can have neither is open.
 - **Which act is next** is told by the last act and the line: one of the two that have just acted goes on. That it comes is supplied.
 - **Step 310 rechecked here** (`Passing.lean` 5 and `EvenOnTheWay.lean` 45 theorems, axioms as logged; `PassingScan.py` as logged; `75a`, 30 judgments, each refused when flipped alone): each act waits for one act only, with which it shares a maker, and every share still goes to even.
+
+## What a target tells of its own past, when acts write over it (Jan 1, Lincoln session)
+
+Round 48's two questions on Origin's square. Full text: `new/in-place/README.md`; page `new/in-place/atlas.html`; replay `new/in-place/replay.sh`. Audited by a separate agent before it was published.
+- **Value:** who has hit it an odd number of times, and no more (`Place.comparing_tells_odd_only`). **Sign, beside it:** whether the number of hits undone is odd. Together: the number of hits by fours (`what_the_sign_says`, `words_by_fours`). For two colours, each resident minus if put in twice; roster E, every start. The order is not told. Where there are odd rings (U) it comes in.
+- **It hangs on the squares,** which are chosen: minus on the chain's charged things, mostly plus where Origin needs signs (Reports 62, 75). For squares that differ: `AuditPlace.what_the_sign_counts`.
+- **No law by meaning, the same under every shared turn, forbids going back** (`goes_back`), so none forbids the minus if squares are minus. It does not bring it either.
+- **Laps, beside the start:** independent residents with one square: four hits are hidden, six is the shortest that shows (squares minus; one from 7 on each of Origin's four rosters). On E it shows its count only, as step 282 has it. If residents add up to one another, three can show.
+- **Origin's lap** is hidden when kept as words, with equal squares. Known: `Audit47.a_lap`, step 282. What keeps the gate from going back is its reference, not the value it holds.
+- **A table again:** the sign says no more than the value just when each value keeps one sign (`a_table_in_place`), as in round 48 for meanings.
+
