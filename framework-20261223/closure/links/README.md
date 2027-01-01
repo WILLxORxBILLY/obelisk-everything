@@ -102,6 +102,12 @@ Nothing in the register that I found picks one of them. I do not pick either.
 | 4 | 81 | 28 | 55 |
 | 5 | 243 | 82 | 163 |
 
+**A "now" without a clock: depth** (asked by the framework session). In the core there is no common moment, but each thing has its depth: its longest chain of makers. Say that a thing of depth d acts only with things of depth d or d − 1. Let the new things of a cut have the depth of what is turned then. [Program: `depth.lean`, five cuts]
+
+- **That gives H-near.** k links lead no further than 3k − 2 new links: 1, 4, 7, 10, 13. It is the same from the third cut on. So the speed is at most three new links for an act.
+- **It costs "meanings only".** Depth is how a thing was made, and not what it means. [Mine]
+- **And it needs new things that are born deep.** If they are start things, their depth is 0. Then what stands at a place after two cuts can not be turned by them, and there is no third cut.
+
 So only what takes old things out of play gives H-near.
 
 ## 5. What is not shown
@@ -129,5 +135,6 @@ Run 77 left one thing open: how far may a near rule reach? Here each end of each
 | `G3.obl`, `links_obl.awk` | The cut by turns, and the countermodel |
 | `kept.lean`, `kept.log` | The table of section 3 |
 | `past.lean`, `past.log` | The two ways in section 4 that do not help |
+| `depth.lean`, `depth.log` | "Now" as depth, in section 4 |
 | `ways.js`, `page.mjs`, `atlas.src.html`, `atlas.html`, `PLATE-8-links.svg`, `check_page.mjs` | Page and plate |
 | `replay.sh`, `SHA256SUMS` | The replay |

@@ -419,7 +419,7 @@ H-all is supplied. Nothing shown so far forces it from decisions 1, 3, 4, P2 and
 
 **Origin's square** (Lincoln, `new/in-place/`; replay ALL PASS here, exact tables, 3 plates and the page): value and sign tell who hit an odd number of times and the number of hits by fours, but not the order. Both hold for two colours with squares −1. With squares +1 the hits by fours are lost. Without two colours (roster U), the value still tells who hit an odd number of times, for residents that do not add up; what is lost is the sign's part, the hits by fours (Lincoln's correction). So what these results say hangs on the squares, and the Origin reports mostly take them as +1.
 
-### 14c. Lengths: three demands and a bridge become one demand and one reading (Ellis run 80, `55166de45`, `closure/core/`; replay here: 9 checks, `G5.obl` 6 judgments, each refused when turned round, `Core.lean` 10 theorems on run 15's file, axioms as logged, the page)
+### 14c. Lengths: three demands and a bridge become one demand and one reading (Ellis run 80, corrected at `12a015fc6` after 14b, first at `55166de45`, `closure/core/`; replay here: 9 checks, `G5.obl` 6 judgments, each refused when turned round, `Core.lean` 10 theorems on run 15's file, axioms as logged, the page)
 
 - **"As little as the law allows" is not forced.** Two rules meet the law, news adds in both, like ones are treated alike, and they differ (`Core.two_rules`). What the core forces is "nothing comes from nothing" (`nothing_from_nothing`).
 - **"News adds to news" is forced** by linearity of the turn (`news_adds`), in bits. Counted in numbers it holds just when the two pieces do not meet (`counts_add_iff`).
@@ -428,4 +428,21 @@ H-all is supplied. Nothing shown so far forces it from decisions 1, 3, 4, P2 and
 - **So the lengths need one demand (a cut brings the least price) and one reading (P2 for prices).** The bridge "acts settle lengths" is not needed.
 
 **My reading of Ellis's question 1 [Mine].** P2 as Billy answered it is about whether two get compared ("Should whether two things get compared depend only on those two things?", step 117). A price is not asked there. So P2 for prices is a second reading, one line more, unless a price is defined as a count of comparings. Then P2 would reach it, since a count of comparings of two things depends only on those two. That would make it a definition to test, not a new line.
+- **Corrections in run 80 (`12a015fc6`, core and links replays pass here, with `Core.lean` and `Links.lean` as logged):**
+  - "Both acts are done" now rests on H-all, which is supplied; `two_acts_cross` does not need it.
+  - "Flat stays flat" is in Lean (`Core.flat_stays_flat`): if one allowed way has no gap, the least sum of squared gaps has none.
+  - "Now" as depth (a thing of depth d acts only with depth d and d − 1) gives nearness but not reach one: k links lead at most 3k − 2 new links away (`links/depth.lean`). It costs "meanings only", since depth is how a thing was made.
+
+### 14d. Hard problem 2: the native condition on the handoff's own fixtures (Turok, Common_11_PairFold, `e7efc3949`)
+
+Rechecked here: one model, 68 cases, 14 judgments, each refused when flipped alone. `check_indep.py` (exact Gaussian-integer word algebra, a different sign choice per grade) is as logged: 68 case rows with 0 mismatches; every pair of pairs of rank 6 (1,016,064) and 150,000 of rank 8 with 0 law failures.
+
+On rank 6 [36, 20, 11, 4, 2, 1] and rank 8 [22, 41, 73, 134, 97, 146, 148, 104], both full forms:
+1. All 16 cross matrices M occur with independent parent grades. There the handoff criterion is exact: one signed action just when M is constant, with no supplied witness.
+2. It fails when the four grades add up to nothing. That forces M = 0110 or 1001, and the two orders then always have one signed action, UV = ±VU.
+3. The ±1 is not fixed by the comparisons or the dependence. It is −h (for 0110) or +h (for 1001), where h is the sign of the ordered product of the four literal lifts. That is step 286's "a sign is a fact only where held things add up to nothing".
+
+So the native condition is: full form, and the four parent grades do not add up to nothing. This extends my section 2 (the discriminator on 16 patterns) with the one case that section left as "mixed".
+
+`Common_10_Names.obl` is now committed with `held` in place of `keep`, byte-identical to my renamed copy, so the copy is removed and the original runs (15 judgments, each refused when flipped).
 

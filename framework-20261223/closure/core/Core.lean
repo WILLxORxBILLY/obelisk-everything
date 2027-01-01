@@ -148,6 +148,15 @@ theorem two_rules : ∃ R S : ℚ →ₗ[ℚ] (Fin 4 → ℚ), R ≠ S ∧ (∀ 
     · refine ⟨fun t => by simp [R, Fin.sum_univ_four]; ring, fun t => by simp [R], fun i => by fin_cases i <;> simp [R, Fin.sum_univ_four]⟩
     · refine ⟨fun t => by simp [S, Fin.sum_univ_four]; ring, fun t => by simp [S], fun i => by fin_cases i <;> simp [S, Fin.sum_univ_four]⟩
   · intro T hT; rcases hT with rfl | rfl <;> simp [R, S, Fin.sum_univ_four] <;> norm_num
+/-- **10. What was flat stays flat under the least squares.** Y = the ways to settle the new lengths, gap y = the gaps of each. If one of the allowed ways has no gap at all, then a way with the least sum of squared gaps has none either. (Asked for by the framework session; run 79 had it by hand.) -/
+theorem flat_stays_flat {Y ι : Type*} (gap : Y → ι → ℝ) (U : Finset ι) (allowed : Set Y) (flat : Y) (hf : flat ∈ allowed) (none : ∀ i ∈ U, gap flat i = 0) (y : Y) (least : ∀ z ∈ allowed, ∑ i ∈ U, gap y i ^ 2 ≤ ∑ i ∈ U, gap z i ^ 2) : ∀ i ∈ U, gap y i = 0 := by
+  have h := least flat hf
+  have f0 : ∑ i ∈ U, gap flat i ^ 2 = 0 := sum_eq_zero fun i hi => by rw [none i hi]; norm_num
+  rw [f0] at h
+  have s0 : ∑ i ∈ U, gap y i ^ 2 = 0 := le_antisymm h (sum_nonneg fun i _ => sq_nonneg (gap y i))
+  intro i hi
+  have z := (sum_eq_zero_iff_of_nonneg fun i _ => sq_nonneg (gap y i)).1 s0 i hi
+  exact pow_eq_zero_iff two_ne_zero |>.1 z
 end open_
 end Core
 #print axioms Core.news_adds
@@ -160,3 +169,4 @@ end Core
 #print axioms Core.far_by_total
 #print axioms Core.like_squares
 #print axioms Core.two_rules
+#print axioms Core.flat_stays_flat
