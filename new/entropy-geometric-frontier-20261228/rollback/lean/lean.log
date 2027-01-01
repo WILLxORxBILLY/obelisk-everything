@@ -1,0 +1,67 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Report 39 path order and 512-phase table match the literal fixtures
+37c8aa69b165089303c27a666da05843ef6d229a72fb00e9ae0b3d0b3a3a5ee0  Gate.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Gate.olean Gate.lean
+39 theorems in Gate
+74067bf31250da69d651003e060ed5c5a23239b3c717a93fd069f2a4cc878734  Terminal.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Terminal.olean Terminal.lean
+33 theorems in Terminal
+44ddd2ae5e8e3dd207514499e9c32a7e2d6f601b61bd8a0f3f662fb6c2d170ee  Undo.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Undo.olean Undo.lean
+'Undo.separation' depends on axioms: [propext]
+'Undo.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undo.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undo.with_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undo.widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undo.carriers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undo.all_rollback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undo.grade_rollback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undo.distinct_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undo.standalone' depends on axioms: [propext, Classical.choice, Quot.sound]
+10 theorems in Undo
+06cd1f4772ce1778ad079a16938b90fab43f06e0b03c8ffb0d681cb271a91136  Census.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Census.olean Census.lean
+'Undo.residual_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undo.controls_at_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undo.widest_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undo.plus_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undo.extra_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undo.mask_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undo.seventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undo.unique_missing_bit' depends on axioms: [propext]
+'Undo.actual_six' depends on axioms: [propext]
+9 theorems in Census
+dd6c83a9398a98c368e722f55b2a5ab00d3d5dcc6ce9da206cbf2bb6de961df7  Charge.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Charge.olean Charge.lean
+'Charge.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charge.bill' depends on axioms: [propext, Quot.sound]
+'Charge.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charge.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charge.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+5 theorems in Charge
+51ff3943b94d48e7958ebf624ab9e77081e5e6c78e7e15effb14e7e6b6776d77  Geometry.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Geometry.olean Geometry.lean
+'Slot.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.loss_of_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.fairness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.two_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.disclosing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.visible_switch_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.historical_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.historical_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.admissible_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.half_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.fork_receipt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.bit_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slot.entropy_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+15 theorems in Geometry
+4b83c940765369bc113d23231241734a13bd54b71441317a173161c8f44bfd1f  Live.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Live.olean Live.lean
+'Live.true_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.with_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.refusal' depends on axioms: [propext, Classical.choice, Quot.sound]
+3 theorems in Live
+exit 0
