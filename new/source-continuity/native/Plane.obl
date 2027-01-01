@@ -1,0 +1,25 @@
+model Plane {
+ port [a,b]
+ compare = [[0,1],[1,0]]
+}
+c = produce(a,b)
+opening = [a,b]
+first = braid(opening,[0])
+second = braid(first,[0])
+third = braid(second,[0])
+fourth = braid(third,[0])
+fifth = braid(fourth,[0])
+sixth = braid(fifth,[0])
+case orbit = [opening,first,second]
+read phase = [0,1,2]
+read coarse = [0,1,1]
+read hit = [compare(a,b),compare(c,a),compare(b,c)]
+prove reuse(orbit,phase,[braid([0])])
+prove reversible(orbit,phase,hit,[braid([0])])
+prove reuse(orbit,hit,[braid([0])])
+refute reuse(orbit,coarse,[braid([0])])
+prove force(hit,1,[1,1,1],1)
+ab = turn(b,a)
+ba = turn(ab,b)
+read fixed = [compare(ab,a),compare(ab,b),compare(ba,a),compare(ba,b)]
+prove force([0,0,0,0],0,other(fixed,[1,1,0,1]),0)

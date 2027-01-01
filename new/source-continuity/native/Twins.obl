@@ -1,0 +1,27 @@
+model Twins {
+ port [p0,p1,p2,p3]
+ compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+v1 = p0
+v2 = p1
+v4 = p2
+v8 = p3
+start = [v1,v2,v4,v8]
+z0t0 = braid(start,[0])
+mz0t0 = produce(v1,v2)
+z0t1 = braid(z0t0,[0])
+mz0t1 = produce(mz0t0,v1)
+z0t2 = braid(z0t1,[0])
+mz0t2 = produce(mz0t1,mz0t0)
+z1t0 = braid(start,[2])
+mz1t0 = produce(v4,v8)
+z1t1 = braid(z1t0,[2])
+mz1t1 = produce(mz1t0,v4)
+z1t2 = braid(z1t1,[2])
+mz1t2 = produce(mz1t1,mz1t0)
+read batch0 = [compare(v1,v2),compare(mz0t0,v1),compare(mz0t1,mz0t0),compare(mz0t2,p0),compare(mz0t2,p1),compare(mz0t2,p2),compare(mz0t2,p3),compare(mz0t1,p0),compare(mz0t1,p1),compare(mz0t1,p2),compare(mz0t1,p3),compare(v4,p0),compare(v4,p1),compare(v4,p2),compare(v4,p3),compare(v8,p0),compare(v8,p1),compare(v8,p2),compare(v8,p3),compare(v4,v8),compare(mz1t0,v4),compare(mz1t1,mz1t0),compare(v1,p0),compare(v1,p1),compare(v1,p2),compare(v1,p3),compare(v2,p0),compare(v2,p1),compare(v2,p2),compare(v2,p3),compare(mz1t2,p0),compare(mz1t2,p1),compare(mz1t2,p2),compare(mz1t2,p3),compare(mz1t1,p0),compare(mz1t1,p1),compare(mz1t1,p2),compare(mz1t1,p3)]
+prove force([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],0,other(batch0,[1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0]),0)
+read record = [0,0]
+read exchange = [1,0]
+refute covers(record,exchange)
+prove covers(exchange,exchange)

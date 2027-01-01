@@ -1,0 +1,21 @@
+model Lift {
+ port [a,b,c,d]
+ compare = [[0,1,1,0],[1,0,0,1],[1,0,0,0],[0,1,0,0]]
+}
+q0 = [a,b,c,d]
+q1 = braid(q0,[0,2])
+q2 = braid(q1,[0,2])
+q3 = braid(q2,[0,2])
+q4 = braid(q3,[0,2])
+q5 = braid(q4,[0,2])
+q6 = braid(q5,[0,2])
+case six = [q0,q1,q2,q3,q4,q5]
+read visible = [0,1,2,0,1,2]
+read parity = [0,1,0,1,0,1]
+read full = [0,1,2,3,4,5]
+prove reuse(six,visible,[braid([0,2])])
+prove reversible(six,visible,visible,[braid([0,2])])
+refute covers(visible,parity)
+refute reversible(six,visible,parity,[braid([0,2])])
+prove covers(full,parity)
+prove reversible(six,full,parity,[braid([0,2])])

@@ -1,0 +1,55 @@
+# Replay and formal scope
+
+[Run ledger](evidence/replay.txt) · [Parent rerun](evidence/parent.txt) · [Proof](Proof.md)
+
+The atlas and PDF are ready to open offline. Reproduction requires external tools. Use Python 3.12.14 with assertions enabled, Lean 4.36.0 (Std), Rust/Cargo 1.90.0, CadQuery 2.7.0, PyMuPDF 1.26.6, ReportLab 4.4.9 and Playwright 1.62.0 with Chromium. Set `CHROMIUM` to override the executable. The browser test requires working software or hardware WebGL 2 and exercises the fallback separately. An overloaded software renderer can take several minutes. Use ordinary GNU shell tools. Run one full replay at a time on small hosts.
+
+## From a repository with the source objects
+
+In `new/source-continuity`, with a fresh absolute output directory for the build, run
+
+~~~sh
+sha256sum --quiet -c SHA256SUMS
+bash native-build.sh /tmp/continuity-build
+export B=/tmp/continuity-build/w/fundamental/rust/target/release/obelisk-lang
+bash replay.sh > /tmp/continuity.log
+diff -u evidence/replay.txt /tmp/continuity.log
+~~~
+
+The script checks the language and core stand-in trees at `d92abba426b55635cc47e15e88d22c280556e9bf`. From a checkout containing the two tree objects, `python3 bundle.py /tmp/Obelisk-continuity.zip` archives the committed work, parent research directory and both sources. The output path must be unused.
+
+## From the extracted archive
+
+From the extracted `Obelisk-continuity` root use
+
+~~~sh
+sha256sum --quiet -c BUNDLE.sha256
+(cd compiler/w/fundamental/rust && cargo build --release --offline --locked)
+export B="$PWD/compiler/w/fundamental/rust/target/release/obelisk-lang"
+cd new/source-continuity
+sha256sum --quiet -c SHA256SUMS
+bash replay.sh > /tmp/continuity.log
+diff -u evidence/replay.txt /tmp/continuity.log
+~~~
+
+Omit `--offline` on first build if the locked Cargo dependencies are not cached. Toolchains, browsers, libraries and dependency caches are external. The archived `COMMIT` is the Git source identifier. To repeat the separate parent run with the same B, install the additional prerequisites in [its replay guide](../shared-evidence/Replay.md) and run `bash ../shared-evidence/replay.sh > /tmp/parent.log`, then `diff -u evidence/parent.txt /tmp/parent.log`.
+
+## What is verified
+
+* [Continuity.lean](Continuity.lean) checks the active three-step cycle, equal stationary outputs, swapped route, two-case decoding impossibility, external neighbor, overlapping and disjoint block calculations, finite continuation induction and arbitrary-length work parity on the six triple orders. Twelve declarations print their dependencies. Only standard `propext` and `Quot.sound` appear. There are no proof holes or new global axioms. The physical independence argument, work sufficiency, permutation group, sharp enumeration and resource optimality are written proofs with finite controls.
+* [make.py](make.py) recreates five native fixtures from the mathematical forms alongside the three hand-written inputs. It passes each source to `obelisk-lang run`, audits the source digest, every verdict, the computed orbit and selected full profile rows, then reverses each judgment individually. Valid input must return 0, each negative specimen must return 2, fail only that index and preserve the value digest. The native [receipts](data/native.json) and finite results are recomputed in a temporary directory and compared byte for byte. Route fields are independent computations or labeled cases, never a claimed native sensor.
+* [finite.py](finite.py) enumerates matrix transitions, endpoint fibres, chronological residuals, signed planes, cost and assignment controls. [inspect_models.py](inspect_models.py) reopens all STEP solids, checks volume and each rail endpoint face, reads GLB mesh inventories and checks the PDF text boxes. [browser.py](browser.py) exercises both rendering modes, all eight views, every signed matrix option and PNG capture with networking disabled. The tests do not presume a physical binding or infer one from a passing run.
+
+## Rebuild visual assets
+
+Use a disposable copy with the adjacent `shared-evidence` directory. For the interactive file run `npm ci --prefix visual` and `python3 visual/build.py`. The lockfile pins Three.js 0.171.0 and esbuild 0.25.0. The previous interactive notebook and the data of both releases are embedded. For the solid models and plates use SciPy 1.17.0 with CadQuery, Blender 4.3.2 with Cycles and the DejaVu fonts in `/usr/share/fonts/truetype/dejavu`.
+
+~~~sh
+export MESH=$(mktemp -d)
+python3 cad/build.py
+blender -b -t 4 -P cad/studio.py
+python3 book.py
+python3 inspect_models.py
+~~~
+
+Pitch is 30 drawing mm. Each 42-unit stage has 4-unit straight ends and a 34-unit half-turn span. Rails have radius 2.55. The twin assemblies isolate different pairs. The [sample gap](cad/inspection.json) is a nearest-vertex diagnostic for distinct rails in corresponding stages. It gives no certified clearance. STEP timestamps, tessellation, render and font variations can change regenerated bytes. The release manifest checks the published bytes. The default replay validates their geometry and tables without re-rendering.

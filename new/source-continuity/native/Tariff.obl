@@ -1,0 +1,27 @@
+model Tariff {
+ port [a,b,d,e]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+c = other(b,d)
+start = [a,b,c]
+s1 = braid(start,[0])
+s2 = braid(s1,[1])
+s3 = braid(s2,[1])
+s4 = braid(s3,[1])
+s5 = braid(s4,[0])
+s6 = braid(s5,[0])
+leftz = turn(b,a)
+leftw = turn(leftz,b)
+left1 = [leftz,leftw,c]
+left2 = braid(left1,[1])
+right1 = braid(start,[0])
+rightz = turn(c,a)
+rightw = turn(rightz,c)
+right2 = [turn(a,b),rightz,rightw]
+left6 = braid(left2,[1,1,0,0])
+right6 = braid(right2,[1,1,0,0])
+read paid = [compare(a,b),compare(leftz,b),compare(leftw,c),compare(b,a),compare(a,c),compare(rightz,c)]
+prove force(paid,1,[1,1,1,1,1,1],1)
+read work = [7,7]
+read firstslot = [0,1]
+refute covers(work,firstslot)
