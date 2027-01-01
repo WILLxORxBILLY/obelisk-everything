@@ -26,5 +26,5 @@ python3 figures.py
 python3 bundle.py
 python3 browser.py "$t"
 for x in events clocks scaling probes;do cmp "$t/$x.svg" "$x.svg";done
-git diff --exit-code -- atlas.html wires.svg routes.svg map.svg overtake.svg
+git diff --exit-code -- atlas.html wires.svg routes.svg map.svg overtake.svg depend.svg pivots.svg
 echo 'visual controls passed'

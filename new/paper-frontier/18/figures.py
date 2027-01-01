@@ -19,7 +19,7 @@ def dot(x,y,a,c):
     text(x,y+6,a,'white',17,700,'middle')
 def save(name):Path(name+'.svg').write_text(''.join(s)+'</svg>\n')
 s=[]
-from ledger import *
+from ledger import direct,sweep,model,process
 start('Following the physical wires','N = 5     /     SWAP INDEX',510)
 for ix,W in enumerate([sweep(5)*3,[x for x in direct(4) if x>=7]]):
     y=108+205*ix;P=list(range(5));cols=[t,o,b,'#d58e25','#862f60']
@@ -71,3 +71,35 @@ for i,(title,rows)in enumerate([('ANY TRACE WORD',['Rank-one response','Cyclic d
         box(x,y,245,47,'#e9f1f1' if j<3 else col)
         text(x+121,y+30,v,ink if j<3 else 'white',17,600,'middle')
 save('map')
+from flags import op,piv
+start('Pivots in the three complete pieces','DIMENSION 16     /     N = 9',412)
+W=direct(8);idx=[0]+process(9,W)[:2]+[len(W)]
+for k in range(4):
+    A=op(9,W[idx[k]:idx[k+1]] if k<3 else W)
+    if k==1:A=[int(f'{x:016b}'[::-1],2) for x in A]
+    else:A=A[::-1]
+    P=piv(A);x=26+275*k
+    length=sum(i>j for l,i in enumerate(P)for j in P[l+1:])
+    text(x,91,['JA','BJ','JC','J · full lift'][k],ink,20,700)
+    text(x+230,91,'length '+str(length),t,16,700,'end')
+    for i,a in enumerate(P):
+        for j in range(16):
+            box(x+14*j,109+14*i,12,12,(o if k==3 else t)if j==a else ('#e8eef0' if i%2==0 else '#f3f6f7'))
+text(20,372,'Each dot records a pivot. Count inversions by pairing a dot with each lower dot to its left.',ink,18,700)
+text(20,400,'53 + 96 + 66 ≥ 115. The product is forced near complete reversal by its rank-one displacement before reflection.',grey,17)
+save('pivots')
+start('What reaches a given output?','N = 9      /      DEGREE ONE',419)
+for j in range(9):
+    x=41+53*j
+    for i in range(9):
+        line(x,123,41+53*i,300,'#c1d4db'if i!=4 else o,1 if i!=4 else 2.8)if i!=j else None
+for j in range(9):
+    dot(41+53*j,123,j+1,grey if j==4 else t)
+    dot(41+53*j,300,j+1,o if j==4 else b)
+text(22,83,'Initial token bits',ink,18,700)
+text(22,359,'Final token bits',ink,18,700)
+for i in range(9):
+    for j in range(9):box(700+j*29,80+i*29,26,26,pale if i==j else o if i==4 else t)
+text(700,366,'Token block  I + 11ᵀ',ink,19,700)
+text(20,403,'With the head held fixed, output 5 depends on eight inputs. Input 5 cancels. This missing diagonal matters.',grey,17)
+save('depend')

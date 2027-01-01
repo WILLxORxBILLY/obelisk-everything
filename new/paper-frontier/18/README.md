@@ -1,6 +1,6 @@
 # 18 · The price of passing through
 
-[Interactive 3D atlas](atlas.html) · [Five-wire STEP](Transit.step) · [Proof map](map.svg) · [Source pins](upstream.txt) · [Previous result](https://github.com/WILLxORxBILLY/obelisk-everything/blob/675bef722f91a06ab444d539277706f13046016c/new/paper-frontier/17/README.md#L1-L7)
+[18-page illustrated report](Notes.pdf) · [Interactive 3D atlas](atlas.html) · [Five-wire STEP](Transit.step) · [Proof map](map.svg) · [Source pins](upstream.txt) · [Previous result](https://github.com/WILLxORxBILLY/obelisk-everything/blob/675bef722f91a06ab444d539277706f13046016c/new/paper-frontier/17/README.md#L1-L7)
 
 **For the last independent sign in the total-call model**
 $$
@@ -26,6 +26,8 @@ Open the HTML locally. Choose the controller or the three reversal scans. The go
 
 [Three.js](scene.js) · [Layout](index.in) · [Bundle](bundle.py) · [Plates](figures.py) · [Browser checks](browser.py) · [STEP generator](cad.py). The CAD model shows the five positions of dimension twelve through all 157 calls. Each call advances two drawing millimetres axially. Wire centers are nine apart laterally. At an exchange two smooth quartic arcs separate by six in depth at mid-call. Radii are 0.48. The reimported compound has five valid solids. The interactive view scales time and depth separately. Neither model asserts metric geometry of the underlying experiment.
 
+[All-input dependencies](depend.svg) · [Flag pivots](pivots.svg) · [Print source](print.py)
+
 ## Verification and scope
 
 The general proofs are written mathematical arguments. They use the earlier root saturation and residual lemmas, a classical line graph characterization, elementary flag elimination and the finite six-vertex lemma from Checkpoint 17. No literature-priority assertion is made. The rank test concerns invertible linear head maps and the stated low-rank endpoint condition. The unrestricted lower bound uses only causal dependence after the algebraic reduction.
@@ -46,5 +48,7 @@ export LEAN36=$(command -v lean)
 ~~~
 
 [Replay script](verify.sh) checks source spans, controller cycles, panel products, continuation classes, Lean, native inversions, chord routing, flag tests, temporal networks, CAD round trip, browser interaction and the generated vector outputs. STEP and raster previews are compared by construction and inspection rather than byte identity across graphics engines.
+
+The recorded replay checked 20 imported modules, 86 certificate statements and seven native judgments with their separate inversions. Both Lean logs passed the check for errors and `sorryAx`. Browser tests checked 220 event endpoints and both export controls. Rebuild the illustrated reading copy with `python3 print.py Notes.pdf` using Inkscape, Pandoc, XeLaTeX and the Liberation and DejaVu fonts. The hyperlinks pin the proof commit.
 
 **Next decision.** Either prove that a near-optimal short word necessarily admits three almost-complete passes after a cyclic rotation, or exhibit and analyze the missing class. The flag proof quantifies how many wires must be missed to beat coefficient two with a fixed head. The second priority is the exact maximum at twelve.
