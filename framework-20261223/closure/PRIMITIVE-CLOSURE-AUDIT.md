@@ -747,6 +747,16 @@ is enacted next when several are possible (the midnight question, first half; li
   "at most twice for each depth", `at_most_doubled`); "each beat the law allows can also happen" is now on the supplied
   list; how long room lasts in three directions is not counted. [The settling of shares is the forced-weights part of the
   symmetry law made dynamic: equal within classes, free across. Mine.]
+- **Ellis run 88, part 4** (`3f7149028`; `closure/time/` tree `8d5105b6f`, replay 20 ok lines here; `Room.lean` compiles as
+  logged). If a layer is a depth, the doubling cancels where an act touches nothing: the news of the next depth is at most
+  (1 + 2K) times as large when no thing touches more than the part K of all things (`next_news`); K about doubles per depth
+  (`next_touched`), so all factors stay below e^(2 reach) (`all_news`); and while 2^(t+1) k <= 1, with k the part of the starts
+  one start touches, t depths make news at most e^2 times as large (`how_long`, `while_there_is_room`), the same stretch in
+  which there is room (run 85). If a layer is an act, `at_most_a_line` as before. So the time result does not hang on which
+  it is. Ellis's own limits: within the room stretch (about log2 of the start's size in depths) "no factor" means b^t <= 7.4,
+  for example b under 1.004 for a start of 10^183 things, not b = 1 exactly; after the room is gone only "at most doubled"
+  is left; "each beat the law allows can also happen" stays supplied. (My suggestion that a layer is a depth exactly where
+  nothing is supplied is quoted there as mine and not checked.)
 - **Maldacena, step 268** (`687cb209c`, `d5b7c0706`; rechecked here): `checks/OpenSweepScan.py` as logged (parts A, B, C, ALL OK);
   `checks/obl/86m_same_thing_made.obl`, 5 judgments, each refused when flipped alone; `open-sweep/replay.sh` PASS (native,
   plate and data byte for byte, sums). Four of its open lines settled by proof or count, one up to six answers, two open.
