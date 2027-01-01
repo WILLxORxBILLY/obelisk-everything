@@ -468,7 +468,7 @@ So the native condition is: full form, and the four parent grades do not add up 
 **Hard problem 2 (one common implementation).**
 - **The native condition on the handoff's fixtures** (Turok Common_11, 14d): full form, and the four parent grades do not add up to nothing. There the ±1 is the sign of the ordered product of the lifts.
 - **Bill:** products stay below acts when each comparing uses x once (Maldacena, step 240). Two or more uses is open.
-- **Reported, not landed** (Turok, `Common_12_Rounds`, waiting for Billy): by depth classes, the round-end record fixes step 58's counts and the bill (2, 10 and 90 acts). It fixes neither makers nor first maker, and no record fixes the order inside a round. Each meaning's minus share among made things is exactly one half at every round end.
+- **Reported, not landed** (Turok, `Common_12_Rounds`, waiting for Billy): by depth classes, the round-end record fixes step 58's counts and the bill (2, 10 and 90 acts). It fixes neither makers nor first maker, and no record fixes the order inside a round. Each meaning's minus share among made things is exactly one half at every round end. A rival order under the same H-all (last come, first served, up to depth 3) makes the same 92 things with the same words. But its first 4 things are not round end 1, and its first 12 are not round end 2. So round ends are a reading, not moments; first come, first served keeps them (18 judgments, reported).
 
 **Hard problem 3 (measure and geometry).**
 - **Measure: the class is the measure.**
