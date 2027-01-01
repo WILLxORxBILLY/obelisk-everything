@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Obelisk • Returns under reuse</title>
+<style>
+*{box-sizing:border-box}body{background:#ecefe9;color:#152e38;font:16px/1.55 system-ui;margin:0}main{width:min(1100px,96%);margin:auto}header{padding:38px 2% 19px}h1,h2{font:normal clamp(27px,4vw,50px)/1.08 Georgia;margin:10px 0}h2{font-size:clamp(24px,3vw,34px)}p{max-width:79ch;margin:9px 0 18px}.kicker,summary{font-weight:700;font-size:13px;letter-spacing:.11em;color:#056963;text-transform:uppercase}section,details{padding:clamp(12px,3vw,32px);margin:14px auto;background:white;border:1px solid #c6d0cb;border-radius:10px}button,select,input{font:inherit;color:inherit;background:#fff;border:1px solid #8ba1a2;border-radius:6px;padding:6px}button,select,summary,input{cursor:pointer}button:hover,button:focus-visible,select:focus-visible{background:#def2ee}label{font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:7px}.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0}a{color:#025d5e;margin-right:20px}svg{width:100%;display:block;min-width:670px}.plot{overflow:auto}svg [tabindex]{cursor:pointer}svg [tabindex]:focus rect,svg [tabindex]:hover rect{stroke:#196ad2;stroke-width:3}output{display:block;background:#f0f5f3;border-left:3px solid #118479;padding:12px 15px;overflow-wrap:anywhere}input{max-width:145px;accent-color:#087771}pre{white-space:pre-wrap;overflow-wrap:anywhere}code,pre{font:14px/1.5 ui-monospace,monospace}iframe{width:100%;height:780px;border:0}.num{width:23px}footer{margin:20px}button.save{margin-left:auto}small{color:#41616b}</style>
+<main><header><div class=kicker>Obelisk &nbsp; / &nbsp; Paper frontier &nbsp; · &nbsp; 15</div><h1>What does a square remember?</h1><p>Two orders reach the same grade. Requiring opposite signs on every return forces an extra state. Explore the exact obstruction, the cost of answering later questions and the five ways to complete the second bank.</p><a href=#order>01 &nbsp; Order</a><a href=#memory>02 &nbsp; Storage</a><a href=#switch>03 &nbsp; Acquisition</a><a href=#prior>04 &nbsp; 3D atlas</a></header>
+<section id=order><div class=kicker>01 / Transport</div><h2>Nine squares test the whole rule</h2>
+<p>Opposite boundaries are identified. Each side occurs twice. Flip one side to toggle two neighbours, or select a face to follow the internal index around it. The labels on the axes are actual actor grades. The stateful mode uses an independently checked table of reversible signed shifts.</p>
+<div class=bar><label>Panel <select id=n><option value=6>6 letters · rank 6</option><option value=8>8 letters · U8 early</option><option value=9 selected>9 letters · U8 centre 55</option></select></label><label>Action <select id=mode><option value=0>Scalar</option><option value=1>Shifts only</option><option value=2>Corrected shifts</option></select></label><label>Index <select id=idx></select></label><button id=fix>Reset flips</button><button class=save data-save=grid>Save SVG</button></div>
+<div id=grid class=plot></div><output id=explain aria-live=polite></output>
+<p><small>Minus is an algebraic comparison. The signed action, scalar bits and the readout are model settings. The ordinary native grade transcript alone cannot report an arm sign. The nine faces are one witness subpanel.</small></p></section>
+<section id=memory><div class=kicker>02 / Retained information</div><h2>From one missing answer to a permanent record</h2>
+<p>Select a row and address any face. The smaller bar counts independent binary answers. Unqueried answers are recovered by XOR. Erasure repair uses other direct answers, a different service from reading compressed storage.</p>
+<div class=bar><label>Letters <select id=size></select></label><label>Face <input id=face type=range min=0 value=0><span id=number></span></label><button id=hard>Deepest query</button><button class=save data-save=mem>Save SVG</button></div>
+<div id=mem class=plot></div><output id=list></output><details><summary>Disjoint repair sets · zero-based face addresses</summary><pre id=sets></pre></details></section>
+<section id=switch><div class=kicker>03 / Before U8 completes</div><h2>One record, five future charts</h2>
+<p>Request a reduction in late calls on each branch. The ten edges are eligible extensions labelled by grade. Heavy edges form the early triangle. The dashed edge marks the other early option. Select a centre to inspect its four-edge completion and actual probe menu.</p>
+<div id=sliders class=bar></div><div class=bar><button id=safe>Guarantee 14</button><button id=mid>Save 50 on three</button><button id=cap>All caps</button><button class=save data-save=late>Save SVG</button></div>
+<div id=late class=plot></div><output id=plan aria-live=polite></output><details><summary>Exact addresses · download and inspect</summary><button id=json>Save plan as JSON</button><pre id=menu></pre></details></section>
+<details id=prior><summary>04 / Revisit the original five-letter 3D atlas</summary><p>Rotate the earlier assembly and inspect the repair at five letters. Its fourth-root method fails at six. The drawing is a model of incidence.</p><iframe title="Checkpoint 14 atlas" id=old loading=lazy></iframe></details><footer>Offline research exhibit · Integer witnesses · Charts are mathematical projections, with no physical authentication assumed.</footer>
+</main>
+<script>
+const D=INSERTDATA,S=INSERTSTATE,$=id=>document.getElementById(id),E=D.eight,ink='#152e38',teal='#007468',red='#b13e23',pale='#e1f3ef',rust='#fce9df',gray='#526a73',line='#c5d6d4';
+let text=(x,y,s,c=ink,z=16,a='start',w=400)=>'<text x="'+x+'" y="'+y+'" font-family="Liberation Sans,Arial,sans-serif" font-size="'+z+'" fill="'+c+'" font-weight="'+w+'" text-anchor="'+a+'">'+s+'</text>',
+box=(x,y,w,h,c,r=5,b='none')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" stroke="'+b+'"/>',
+seg=(x,y,u,v,c=line,w=1,d='')=>'<path d="M'+x+','+y+' L'+u+','+v+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>',
+head=(x,y,t)=>text(x,y,t,teal,14,'start',700),mid=(x,y,t,c=ink,z=16)=>text(x,y,t,c,z,'middle',600),
+btn=(cmd,v,label,g)=>'<g tabindex="0" role="button" aria-label="'+label+'" data-'+cmd+'="'+v+'">'+g+'</g>',
+show=(name,h,t,body)=>$(name).innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 '+h+'" width="960" height="'+h+'" style="height:auto" role="group"><title>'+t+'</title>'+box(0,0,960,h,'white',0)+body+'</svg>',
+opts=(id,n)=>$(id).innerHTML=Array.from({length:n},(_,i)=>'<option>'+i+'</option>').join(''),
+edge=(a,b)=>[a,b].sort((x,y)=>x-y),eq=(a,b)=>JSON.stringify(a)==JSON.stringify(b),par=x=>x?((x&1)^par(x>>1)):0,sign=x=>x?'−':'+';
+let flips=new Set(),chosen=4,ctr=0,plan;
+function draw(reset=false){
+ const n=+$('n').value,mode=+$('mode').value,C=D.charts[n-4],T=S[n-6],G=n===6?[0,...D.six.P,52]:[0,...E.P,...(n===8?E.pre:E.sets[0])],val=([a,b])=>G[a]^G[b];
+ if(reset){opts('idx',mode?1<<T.bits:1);flips.clear()}
+ const L=[0,1,2],R=[3,4,5],A=i=>edge(L[i%3],L[(i+1)%3]),B=j=>edge(R[j%3],R[(j+1)%3]),id=(e,k)=>C.side.findIndex(x=>eq(x,[e,k]));
+ function action(f){
+  const [a,b]=f,l=[id(a,b[0]),id(b,a[1]),id(a,b[1]),id(b,a[0])];
+  let u=+$('idx').value,s=0,path=[[u,s]];
+  for(let j=0;j<4;j++){
+   let t=l[j],[x,y,k]=mode?T.table[t]:[0,0,0];
+   s^=par((u^(j>=2?x:0))&y)^(mode===2?k:0)^Number(flips.has(t));u^=x;path.push([u,s])
+  }
+  return {s,path,l}
+ }
+ let a=head(22,26,'PRODUCT OF TRIANGLES   /   012 × 345')+head(477,26,'RETURN ON THE SELECTED FACE'),cells=[],px=98,py=98,w=99;
+ for(let i=0;i<3;i++){
+  a+=mid(px+w*(i+.5),64,val(A(i)),gray)+mid(50,py+w*(i+.5)+5,val(B(i)),gray);
+  for(let j=0;j<3;j++){
+   let k=i*3+j,x=px+w*i,y=py+w*j,f=[A(i),B(j)],z=action(f);cells[k]={...z,f};
+   a+=btn('pick',k,'Select face '+k,box(x+6,y+6,w-12,w-12,z.s?rust:pale,5,k===chosen?ink:'none')+mid(x+49,y+61,sign(z.s),z.s?red:teal,38))
+  }
+ }
+ for(let i=0;i<3;i++)for(let j=0;j<=3;j++)for(let q=0;q<2;q++){
+  let t=q?id(B(i),L[j%3]):id(A(i),R[j%3]),x=px+w*(q?j:i+.5),y=py+w*(q?i+.5:j);
+  a+=btn('flip',t,'Flip side '+t,box(x-(q?10:29),y-(q?29:10),q?20:58,q?58:20,flips.has(t)?ink:'#d3dedf',6)+mid(x,y+5,flips.has(t)?'×':'·',flips.has(t)?'white':ink))
+ }
+ let {f,path,l,s}=cells[chosen],[[i,j],[k,h]]=f,vs=[[i,k],[j,k],[j,h],[i,h],[i,k]],count=cells.reduce((t,z)=>t+z.s,0),tot=C.face.reduce((t,z)=>t+action(z).s,0);
+ a+=text(477,65,'Actors '+val(f[0])+' and '+val(f[1]),ink,28)+text(477,94,'Increasing endpoints first, then their inverses',gray,15);
+ ['Move','Side','Grade','Index','Sign'].forEach((s,i)=>a+=head(480+i*88,138,s));
+ path.forEach(([u,o],p)=>{
+  a+=seg(473,149+38*p,925,149+38*p);
+  [p,p?l[p-1]:'·',val(vs[p]),u,sign(o)].forEach((s,j)=>a+=text(480+88*j,175+p*38,s,j===4&&o?red:ink,18))
+ });
+ a+=text(477,373,count+' / 9 negative here',count===9?teal:ink,20)+text(477,406,tot+' / '+C.faces+' negative in the full chart',tot===C.faces?teal:ink,20);
+ a+=mid(246,439,'Side toggles repeat at the seam',gray,14)+text(477,439,flips.size+' side changes   ·   '+(mode?T.bits:0)+' index bits',gray,15);
+ show('grid',462,'Order test on nine faces',a);
+ $('explain').textContent='Product of the nine returns is '+sign(count%2)+'. The other eight multiply to '+sign(s^(count%2))+'. '+(mode?'Moving one triangle loop past the other contributes −. The selected return is '+sign(s)+'.':'Scalar transport forces the selected return to equal that eight-fold product.')+' Click a grey side to change its central bit.';
+}
+function memory(reset=false){
+ let n=+$('size').value,c=D.charts[n-4],a=head(23,31,'FULL TABLE AND RETAINED RECORD  /  BITS')+head(603,31,'OPTIMAL STORAGE');
+ if(reset){$('face').max=c.faces-1;$('face').value=c.dec.findIndex(z=>z.length===c.depth)}
+ let f=+$('face').value;$('number').textContent=f;
+ D.charts.slice(0,6).forEach((z,i)=>{
+  let y=60+48*i;
+  a+=btn('size',z.n,'Select '+z.n+' letters',box(10,y-9,565,45,n===z.n?'#eaf4f1':'white')+mid(38,y+18,z.n)+box(66,y,z.faces,10,'#97adb5',2)+box(66,y+14,z.price,10,teal,2)+text(460,y+17,z.faces+' / '+z.price,ink,16))
+ });
+ let f0=c.face[f].map(x=>x.join('')).join(' × '),w=c.dec[f];
+ a+=text(603,81,n+' letters',ink,29)+text(603,116,c.price+' bits   ·   '+c.closed+' for all loops',gray,17)+head(603,170,'NUMBER OF PROBES PER FACE');
+ for(let i=1;i<=4;i++){
+  let h=c.hist.find(t=>t[0]===i)?.[1]||0,y=197+(i-1)*37;
+  a+=mid(611,y+15,i)+box(639,y,200*h/c.faces,18,i===w.length?red:teal,2)+text(850,y+15,h,ink,16);
+ }
+ a+=seg(14,366,934,366)+text(20,406,'Face '+f+'    /    '+f0,ink,24)+text(345,406,'XOR of stored bits   '+w.join('  ⊕  '),teal,20);
+ show('mem',433,'Direct and compressed records',a);
+ $('list').textContent='Read '+w.length+' of '+c.price+' slots. '+(c.panel.includes(f)?'This face is in the acquisition panel.':'This answer was not acquired directly.')+' Minimum distance '+(n-3)+'. '+c.repairs+' disjoint repairs. Protect against '+Math.floor((n-4)/2)+' arbitrary errors in the full table.';
+ $('sets').textContent=c.repair[f].map((r,i)=>'Repair '+(i+1)+'   '+r.join(' ⊕ ')).join('\n')||'None possible.'
+}
+
+const names=['ABC','AB','AC','BC','A','B','C','–'],order=[0,1,4,2,3];
+$('sliders').innerHTML=E.H.map((x,i)=>'<label>'+x+' <input type=range min=0 max='+E.share[i]+' id=s'+i+'><span class=num id=v'+i+'></span></label>').join('');
+function buy(){
+ let s=E.H.map((x,i)=>+$('s'+i).value),c=Math.min(14,Math.max(...s)),[u,v,w]=order.slice(0,3).map(i=>Math.max(s[i]-c,0)),cost=120,best;
+ for(let x=0;x<=21;x++)for(let y=0;y<=21;y++)for(let z=0;z<=21;z++){
+   let p=Math.max(0,u-x-y),q=Math.max(0,v-x-z),r=Math.max(0,w-y-z),t=c+x+y+z+p+q+r;
+   if(Math.max(p,q,r)<=13&&cost>t){cost=t;best=[c,x,y,z,p,q,r,0]}
+ }
+ let early=best.flatMap((k,i)=>E.groups[i].slice(0,k)),late=E.menus.map(m=>m.same.filter((x,j)=>!early.includes(m.carry[j])).concat(m.late));
+ if(late.some((l,i)=>l.length>188-s[i]))throw Error('plan');
+ plan={requested:s,centres:E.H,early,late};
+ let a=head(20,28,'RESIDUAL AXES   /   EARLY TRIANGLE IN TEAL')+head(475,28,'LATE CALLS   /   188 BEFORE SAVINGS'),pt=E.H.map((x,i)=>[220+173*Math.sin(2*Math.PI*i/5),238-164*Math.cos(2*Math.PI*i/5)]);
+ let labels='';
+ for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){
+   let [x,y]=pt[i],[l,h]=pt[j],k=E.H[i]^E.H[j]^96,tri=E.pre.includes(k),on=ctr===i||ctr===j;
+   if(tri)a+=seg(x,y,l,h,teal,10);
+   a+=seg(x,y,l,h,on?red:tri?teal:'#92a5ab',on?4:2,k===238?'7,5':'');
+   let t=.5,m=x+(l-x)*t,n=y+(h-y)*t;
+   labels+=box(m-19,n-11,38,22,'white')+mid(m,n+5,k,on?red:ink,14)
+ }
+ a+=labels;
+ E.H.forEach((x,i)=>{
+   $('v'+i).textContent=s[i];let [l,h]=pt[i],y= barY(i),k=late[i].length;
+   a+=btn('choose',i,'Choose '+x,box(l-26,h-17,52,34,i===ctr?red:ink,17)+mid(l,h+6,x,'white'));
+   a+=btn('choose',i,'Choose branch '+x,box(464,y-3,467,42,i===ctr?rust:'white')+mid(498,y+23,x)+box(540,y+9,282,15,'#c4e4dd',2)+box(540,y+9,k*1.5,15,i===ctr?red:ink,2)+text(840,y+23,k+' calls',ink,16))
+ });
+ function barY(i){return 55+i*46}
+ a+=head(475,327,'EARLY PROBES BY BENEFICIARY')+text(475,383,cost+' bits',ink,36);
+ names.slice(0,7).forEach((s,i)=>{
+  a+=mid(482+i*64,420,s,gray,14)+box(458+i*64,434,48,12,line,2)+box(458+i*64,434,48*best[i]/E.groups[i].length,12,teal,2)+mid(482+i*64,469,best[i],ink,16)
+ });
+ a+=text(20,438,'Selected star in red   ·   centre '+E.H[ctr],red,16)+text(20,469,'Dashed 238 is the alternative early edge.',gray,15);
+ show('late',493,'Five replacement branches',a);
+ $('plan').textContent='Minimum '+cost+' early calls and '+cost+' retained bits. Centre '+E.H[ctr]+' replaces the triangle by '+E.sets[ctr].join(', ')+'. Read '+late[ctr].length+' late faces. Total on this branch is '+(cost+late[ctr].length)+'.';
+ $('menu').textContent='Early   '+early.join(', ')+'\nLate on '+E.H[ctr]+'   '+late[ctr].join(', ')+'\nUse lexicographic disjoint actor pairs, starting at 0. The early extension order is 1, 184, 217. Late extension order follows the displayed star.'
+}
+function preset(k){E.share.forEach((x,i)=>$('s'+i).value=Math.min(k,x));buy()}
+function save(name,str,mime){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([str],{type:mime}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+document.addEventListener('click',e=>{
+ let b=e.target.closest('[tabindex],button');if(!b)return;let d=b.dataset;
+ if('pick'in d){chosen=+d.pick;draw()}
+ if('flip'in d){let i=+d.flip;if(!flips.delete(i))flips.add(i);draw()}
+ if('size'in d){$('size').value=d.size;memory(true)}
+ if('choose'in d){ctr=+d.choose;buy()}
+ if(d.save)save(d.save+'.svg',$(d.save).innerHTML,'image/svg+xml')
+});
+document.addEventListener('keydown',e=>{if(e.target.matches('g[tabindex]')&&['Enter',' '].includes(e.key)){e.preventDefault();let key=Object.keys(e.target.dataset)[0],v=e.target.dataset[key],id=e.target.closest('.plot').id;e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));$(id).querySelector('[data-'+key+'="'+v+'"]').focus()}});
+$('n').onchange=$('mode').onchange=()=>draw(true);$('idx').onchange=()=>draw();$('fix').onclick=()=>{flips.clear();draw()};
+$('size').innerHTML=D.charts.slice(0,6).map(z=>'<option>'+z.n+'</option>').join('');$('size').value=9;$('size').onchange=$('hard').onclick=()=>memory(true);$('face').oninput=()=>memory();$('sliders').oninput=buy;
+$('cap').onclick=()=>preset(69);$('mid').onclick=()=>preset(50);$('safe').onclick=()=>preset(14);$('json').onclick=()=>save('schedule.json',JSON.stringify(plan),'application/json');
+$('prior').ontoggle=()=>{if($('prior').open&&!$('old').srcdoc)$('old').srcdoc=new TextDecoder().decode(Uint8Array.from(atob('ATLAS64'),x=>x.charCodeAt(0)))};
+draw(true);memory(true);preset(50);
+</script></html>

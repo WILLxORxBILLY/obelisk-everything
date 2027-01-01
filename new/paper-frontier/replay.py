@@ -56,6 +56,7 @@ def run(work, trial="Path", count=9):
     if trial in ("Paid6","Paid8"): os.chdir(here/"11"/trial[-1])
     if trial=='Joint': os.chdir(here/'12')
     if trial=='Twin': os.chdir(here/'12'/'eight')
+    if trial in ('Return6','Return8'): os.chdir(here/'15'/trial[-1])
     if trial in ('Atlas6','Atlas8'): os.chdir(here/'14'/trial[-1])
     if trial in ('Bridge6','Bridge8'): os.chdir(here/'13'/trial[-1])
     assert sp.check_output([tool,'run',trial+'.obl'])==Path('native.json').read_bytes()
@@ -92,6 +93,6 @@ def run(work, trial="Path", count=9):
     print(len(modules),'imports and',checked.count('theorem '),'certificate statements checked.')
 if __name__=='__main__':
     import sys
-    assert __debug__ and sys.argv[1:] in ([], ["Sign"], ["Orbit"], ["Parity"], ["Fibre"], ["Mirror"], ["Delay"], ["Taps"], ["Cycles"], ["Trade"], ["Borrow"], ["Route"], ["Paid6"], ["Paid8"], ["Joint"], ["Twin"], ["Bridge6"], ["Bridge8"], ["Atlas6"], ["Atlas8"])
+    assert __debug__ and sys.argv[1:] in ([], ["Sign"], ["Orbit"], ["Parity"], ["Fibre"], ["Mirror"], ["Delay"], ["Taps"], ["Cycles"], ["Trade"], ["Borrow"], ["Route"], ["Paid6"], ["Paid8"], ["Joint"], ["Twin"], ["Bridge6"], ["Bridge8"], ["Atlas6"], ["Atlas8"], ["Return6"], ["Return8"])
     with tempfile.TemporaryDirectory(dir=os.getenv('TMPDIR',here)) as t:
-        run(Path(t).resolve(),*((sys.argv[1],8 if sys.argv[1].startswith("Atlas") else 6 if sys.argv[1]=="Borrow" or sys.argv[1].startswith("Bridge") else 5) if sys.argv[1:] else ()))
+        run(Path(t).resolve(),*((sys.argv[1],17 if sys.argv[1].startswith("Return") else 8 if sys.argv[1].startswith("Atlas") else 6 if sys.argv[1]=="Borrow" or sys.argv[1].startswith("Bridge") else 5) if sys.argv[1:] else ()))
