@@ -1,0 +1,118 @@
+// Bank and signed section above are adapted from Blueprint 24.
+// The logical update below depends exclusively on the synthesized Boolean circuit.
+type Edge = [u8;13];
+struct Gate { bank: Bank, packed:u8 }
+struct Request<'a> {gate:&'a mut Gate, issue:Option<u8>}
+struct Answer([u8;47]);
+impl Answer {
+    fn bits(&self, i:usize,k:usize)->u8 {
+        (0..k).fold(0,|s,j|s|(self.0[i+j]<<j))
+    }
+    fn step(&self, issue:Option<u8>)->Option<(u8,u8)> {
+        match issue {
+            Some(a) if a<5 => {let j=2+7*a as usize;
+                (self.0[j]!=0).then(||(a,self.bits(j+1,6)))}
+            Some(_)=>None,
+            None=>(self.0[37]!=0).then(||(self.bits(38,3),self.bits(41,6))),
+        }
+    }
+}
+impl Gate {
+    fn new(tag:char, signs:u8)->Self {
+        let mut bank=Bank::new(tag,signs);bank.load(tag);
+        Self{bank,packed:0}
+    }
+    fn control(&self)->Answer {
+        let pins=KEY.map(|a|self.bank.bit(self.bank.coords()[a],X));
+        evaluate(pins,self.packed&63)
+    }
+    fn offer(&mut self,a:u8)->Request<'_>{Request{gate:self,issue:Some(a)}}
+    fn pop(&mut self)->Option<Edge>{Request{gate:self,issue:None}.commit()}
+    fn diagnose(&mut self)->Option<[u8;3]> {
+        let r=self.control();
+        if r.0[0]==0 {return None}
+        let p=r.0[1];let rho=self.bank.terminal();
+        let tau=(self.packed>>6)^self.bank.slots[X].w.s;
+        self.bank.twist(X,p^tau);
+        self.bank.twist(W,rho^tau);
+        Some([p,rho,tau])
+    }
+    fn release(mut self)->Bank {
+        assert!(self.control().step(None).is_none());
+        self.bank.unload(self.bank.tag);
+        self.bank
+    }
+}
+impl Request<'_> {
+    fn commit(self)->Option<Edge> {
+        let g=self.gate;
+        let (a,c)=g.control().step(self.issue)?;
+        let i=g.bank.coords()[a as usize];
+        let act=g.bank.slots[i];let x=g.bank.slots[X];let w=g.bank.slots[W];
+        let h=g.bank.bit(i,X);
+        let undo=self.issue.is_none();
+        assert_eq!(h,b(x.g,act.g));
+        assert_eq!(h,u8::from(a!=4));
+        if h==1{g.bank.hit(i,X,undo,0)}
+        let base=g.packed&63;
+        g.packed=c;
+        if !undo && g.control().0[0]!=0 {
+            let s=w.w.mul(g.bank.slots[g.bank.coords()[0]].w.inv()).s;
+            g.packed |= s<<6;
+        }
+        let y=g.bank.slots[X];
+        Some([a,i as u8,act.g,act.w.s,h,x.g,x.w.s,base,y.g,y.w.s,c,w.g,w.w.s])
+    }
+}
+
+// The external harness supplies offers, fault interventions and permitted invocation.
+fn main(){
+    let input=std::io::read_to_string(std::io::stdin()).unwrap();
+    let mut seen=std::collections::BTreeSet::new();
+    let mut tags=std::collections::BTreeSet::new();
+    let mut total=0;
+    for row in input.lines(){
+        let fields:Vec<_>=row.split_ascii_whitespace().collect();
+        let layout=fields[0].chars().next().unwrap();
+        let signs=fields[1].parse::<u8>().unwrap();
+        let tx=fields[2].parse::<u8>().unwrap();let tw=fields[3].parse::<u8>().unwrap();
+        let mut gate=Gate::new(layout,signs);
+        let commissioned=gate.bank.snapshot();
+        let mut fwd=vec![];let mut rev=vec![];
+        for k in fields[4].bytes(){
+            let r=gate.control();
+            assert_eq!(r.0[0],0);
+            if gate.bank.slots[X].g==128 {tags.insert(gate.packed);}
+            seen.insert((gate.bank.slots[X].g,gate.packed&63));
+            if k==b'E' {
+                let before=(gate.bank.snapshot(),gate.packed);
+                drop(gate.offer(k-b'A'));
+                assert!(gate.offer(0).commit().is_none());
+                assert_eq!(before,(gate.bank.snapshot(),gate.packed));
+            }
+            let e=gate.offer(k-b'A').commit().unwrap();
+            if k==b'E'{
+                assert_eq!(e[4],0);assert_ne!(e[7],e[10]);
+                assert!(gate.offer(4).commit().is_none());
+            }
+            fwd.push(e);
+        }
+        tags.insert(gate.packed);
+        seen.insert((gate.bank.slots[X].g,gate.packed&63));
+        gate.bank.twist(X,tx);gate.bank.twist(W,tw);
+        let [p,rho,tau]=gate.diagnose().unwrap();
+        assert_eq!([p^tau,rho^tau],[tx,tw]);
+        while let Some(e)=gate.pop(){rev.push(e);assert!(rev.len()<100)}
+        assert_eq!(fwd.len(),rev.len());
+        for (a,b) in fwd.iter().rev().zip(&rev) {
+            let mut e=*a;for j in 5..8{e.swap(j,j+3)}
+            assert_eq!(e,*b);
+        }
+        assert_eq!(commissioned,gate.bank.snapshot());
+        let back=gate.release();
+        assert_eq!(back,Bank::new(layout,signs));
+        total+=1;
+        println!("[{p},{rho},{tau},{commissioned:?},{fwd:?},{rev:?},{:?}]",back.snapshot());
+    }
+    eprintln!("{total} restored runs, {} prefix keys, {} distinct grade-128 tags",seen.len(),tags.len());
+}
