@@ -75,6 +75,12 @@ Why may no act count twice? A gap is a number, got by adding. In the core, count
 
 **Does it matter which rings one takes?** For the law, the mean and the price: no. Each choice of rings that share no act has the same spread. For the bend of one single past: yes. Only the first readers give a count that needs no choice. It tends to the least gap too, but more slowly.
 
+### All layers together
+
+The framework session asked if the results for one layer combine. **For the orders of the acts they do.** Take any places in a past, high and low. Over all things of one depth and meaning, each once, the product of the orders there comes out even. [Lean: `orders_free`] So each act of a past brings one free order, on every layer.
+
+The *signs* of things are not free from layer to layer. A thing, and its two makers, are tied by the order of that one act. [Lean: `own_ring`] So orders are the free pieces, and signs are made of them. One limit: here the meanings deep down are not held fast. To turn an act also changes places with its two makers.
+
 ## 5. What is supplied now
 
 | Before (run 83) | Now |
@@ -90,7 +96,7 @@ Why may no act count twice? A gap is a number, got by adding. In the core, count
 - That rings of two different gaps may share acts. On the net they do. Then the exact theorem does not hold, and the one of run 83 does: two gaps have nothing to do with each other, and the tie is small for weak news (run 82).
 - A bend of one past that needs no choice, beyond the first readers.
 - That the count at first readers tends to 1 for ever. Seen up to 16,384 things.
-- Rings with things of two layers.
+- Rings with things of two layers, when the meanings are held fast.
 - All is for weak news, to first order.
 
 ## 7. The next reduction
@@ -105,7 +111,7 @@ Why may no act count twice? A gap is a number, got by adding. In the core, count
 
 | File | Holds |
 |---|---|
-| `Reader.lean`, `Reader.log` | Sections 1 to 4 |
+| `Reader.lean`, `Reader.log` | Sections 1 to 4, 11 theorems |
 | `G11.obl`, `reader_obl.awk` | A ring of four in signed words |
 | `count.lean`, `where.log`, `gap.log` | Real pasts: where the readers are, and the three counts |
 | `page.mjs`, `atlas.src.html`, `atlas.html`, `PLATE-15-reader.svg`, `check_page.mjs` | Page and plate |
