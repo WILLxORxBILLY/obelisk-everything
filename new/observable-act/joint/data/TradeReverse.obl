@@ -1,0 +1,8 @@
+model Trade { case [c0,c1] }
+read low = [0,0]
+read mass = [8,8]
+read fullCount = [0,8]
+read profit = [0,1]
+prove covers([low,mass],profit)
+refute covers(fullCount,profit)
+refute force(low,0,profit,"free")
