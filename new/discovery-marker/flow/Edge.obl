@@ -1,0 +1,14 @@
+model Origin {
+ port [p,q]
+ compare = [2,1]
+}
+read ancestor = [0,0,0,1,1,1,0,0,0]
+read child = [0,0,0,0,0,0,1,1,1]
+read push = [0,1,0,0,1,0,0,1,0]
+read pop = [0,0,1,0,0,1,0,0,1]
+read goal = [0,0,0,0,1,0,0,0,1]
+read zero = other(ancestor,ancestor)
+read flux = change(other(ancestor,pop),other(child,push))
+prove force(zero,0,other(flux,goal),0)
+prove covers(flux,goal)
+prove derive(flux,goal)
