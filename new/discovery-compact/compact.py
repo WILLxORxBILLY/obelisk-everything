@@ -79,8 +79,8 @@ def finish(n,Z,m):
     n.roots.extend(n.op('other',j+6,Z[j]) for j in range(6))
     n.roots.extend(Z[6:])
     return n.result()
-def compile_layer(g,M,m):
-    n,V=start(g);D=decoder(n)
+def compile_layer(g,M,m,finalize=finish,active=range(6)):
+    n,V=start(g);dec=decoder(n);D=[dec[i] for i in active]
     ex=space(wires(g))
     def read(z):
         e=ex(z);assert e!=None
@@ -98,7 +98,7 @@ def compile_layer(g,M,m):
                 terms.append(n.op('other',x,correction))
         Z.append(n.parity(terms))
         marks.append(dict(cost=cost,blocks=parts,**bill))
-    return finish(n,Z,m),marks
+    return finalize(n,Z,m),marks
 def main():
     T,(R,K,acc,m),M=contract();g=default()
     assert verify(g,T)

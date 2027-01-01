@@ -56,7 +56,7 @@ def main():
     T,(R,K,acc,m),M=contract();check_rank(M)
     rep=repeated(T);S=augment(shifted(T,rep),M)
     # Apply the previously derived cuts with minimum unaugmented cost.
-    audit=json.loads((here/'pairs/bounds.json').read_text())
+    audit=json.loads(((Path(sys.argv[1]) if len(sys.argv)>1 else here/'pairs')/'bounds.json').read_text())
     estimates=[]
     for cost0,k,*_ in audit[1]:
         if cost0>audit[1][0][0]:break
