@@ -727,11 +727,26 @@ is enacted next when several are possible (the midnight question, first half; li
   closes. Things are made without end but meanings are not (`few_meanings`), so from some depth on nothing new is meant
   (`full`), small news stays small on all that is ever made, by any acts (`small_stays_small`), and a beat has size 1
   (`beat`, `nearly`). My suggested condition alone is not enough: news can be 0 on the whole old part and as large as one
-  likes on a new thing (`new_is_free`). Supplied now, by Ellis's own list: a finite start; that the register fills; that the
-  number on a link is a reading of what its ends mean (weakest, since the count of readers grows with depth, run 83). Ellis
+  likes on a new thing (`new_is_free`). Ellis then listed as supplied a finite start, that the register fills, and that the
+  number on a link is a reading of what its ends mean. *Withdrawn by Ellis in part 3 (below):* "a finite start, and full" is
+  no longer a condition; the theorems of `Carried.lean` stand. Ellis
   opened arXiv 2612.04409 and 2612.04408 through a reader service: their two laws are a slice of run 87's ten, and the law
   of run 87 gives 2612.04408's wave speeds for tilted metrics within 0.02 (`tilt.log`). [Both papers as Ellis reports them;
   not opened here.]
+- **Ellis run 88, part 3** (`04faf6d0d`; `closure/time/` tree `c635e7765`, replay 18 ok lines here; `Shares.lean` and
+  `Carried.lean` compile as logged; `readers.log`). Started from my remark that the symmetry law's forced weights bear on
+  readers as shares. Let a layer be its shares of meanings, each layer made by itself: the next layer is an average of
+  shuffles of the last, so all meanings that acts carry into each other come to equal shares (`settles`), and each class
+  keeps the part it has from the starts (`part_kept`); the classes are those of the acts, and across classes the start
+  decides. But then the number on a link stays the same under any act on both its ends (`even_forgets`): a full register
+  has time and no space (in a row of 16, after 1,024 layers, 38 % of readers tell start 1 from 1 + k for every k from 2 to
+  12). So "a finite start, and full" is withdrawn as a condition. What replaces it, stronger: with the number on a link a
+  share of the readers, one layer adds no more news than its makers bring (`layer_news`), so after t layers all is at most
+  (t + 1) e apart, a line and never a factor (`at_most_a_line`, `no_factor`), for any start, and new meanings are covered
+  (`link_news`). Ellis's own open points: whether a layer of time is a depth or an act (with a layer as its own maker only
+  "at most twice for each depth", `at_most_doubled`); "each beat the law allows can also happen" is now on the supplied
+  list; how long room lasts in three directions is not counted. [The settling of shares is the forced-weights part of the
+  symmetry law made dynamic: equal within classes, free across. Mine.]
 - **Maldacena, step 268** (`687cb209c`, `d5b7c0706`; rechecked here): `checks/OpenSweepScan.py` as logged (parts A, B, C, ALL OK);
   `checks/obl/86m_same_thing_made.obl`, 5 judgments, each refused when flipped alone; `open-sweep/replay.sh` PASS (native,
   plate and data byte for byte, sums). Four of its open lines settled by proof or count, one up to six answers, two open.
