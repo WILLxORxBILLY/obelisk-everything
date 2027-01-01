@@ -1,0 +1,18 @@
+/* referee of the length law, by brute force. Every roster of at most five different nonzero grades in a space with an alternating comparison, independent or not; every start; every list of hits.
+   Three spaces: four dimensions, all told apart; five dimensions with one thing silent to all; six dimensions, rings of three, five and seven only. */
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int B(int dim,int x,int y){int t=0;for(int i=0;i+1<dim;i+=2)t^=((x>>i&1)&(y>>(i+1)&1))^((x>>(i+1)&1)&(y>>i&1));return t;}
+static int n,ad[8][8],r0[8],best,top; static signed char tab[1<<21]; static int used[1<<16],nu; static const int P8=8;
+static void go(int d,int*rd,int*cnt,int key,int s){ if(d>=best||d>top)return; if(d){if(tab[key]<0){tab[key]=s;used[nu++]=key;}else if(tab[key]!=s){best=d;return;}} if(d==top)return; for(int a=0;a<n;a++)if(rd[a]){int t=s;for(int j=a+1;j<n;j++)t^=ad[a][j]&cnt[j]&1;int q[8];for(int j=0;j<n;j++)q[j]=rd[j]^ad[a][j];cnt[a]++;go(d+1,q,cnt,key+(1<<(3*a)),t);cnt[a]--;}}
+static int girth(void){int g=99;for(int s=0;s<n;s++){int D[8][2];memset(D,-1,sizeof D);int q[16][2],h=0,t=0;D[s][0]=0;q[t][0]=s;q[t++][1]=0;while(h<t){int v=q[h][0],o=q[h++][1];for(int w=0;w<n;w++)if(ad[v][w]&&D[w][1-o]<0){D[w][1-o]=D[v][o]+1;q[t][0]=w;q[t++][1]=1-o;}}if(D[s][1]>0&&D[s][1]<g)g=D[s][1];}return g;}
+static int shortest(int dim,int*g,int*inside){best=99;int b0=99;for(int x=1;x<1<<dim;x++){int rd[8],cnt[8]={0};for(int i=0;i<n;i++)rd[i]=B(dim,g[i],x);go(0,rd,cnt,0,0);while(nu)tab[used[--nu]]=-1;if(best<b0){b0=best;*inside=0;}if(best<=b0&&!*inside){int sp=0;for(int m=0;m<1<<n;m++){int y=0;for(int i=0;i<n;i++)if(m>>i&1)y^=g[i];if(y==x)sp=1;}int keep=best;best=99;go(0,rd,cnt,0,0);while(nu)tab[used[--nu]]=-1;if(best==b0&&sp)*inside=1;best=keep;}}return b0;}
+int main(void){memset(tab,-1,sizeof tab);int dims[2]={4,5};for(int z=0;z<2;z++){int dim=dims[z],all=0,dep=0,bad=0,in=0,hist[4]={0};top=5;int N=(1<<dim)-1,g[8];for(int m=1;m<=5;m++){int c[6];for(int i=0;i<m;i++)c[i]=i;while(1){n=m;int span=1;for(int i=0;i<m;i++)g[i]=c[i]+1;for(int i=0;i<m;i++)for(int j=0;j<m;j++)ad[i][j]=i!=j&&B(dim,g[i],g[j]);
+   {int v[5],k=0;for(int i=0;i<m;i++){int x=g[i];for(int j=0;j<k;j++)if((x^v[j])<x)x^=v[j];if(x)v[k++]=x;}if(k<m)dep++;}
+   int ins=0,gi=girth(),s=shortest(dim,g,&ins);all++;if(gi>5?s!=99:s!=gi)bad++;if(gi<=5){in+=ins;hist[gi==3?1:2]++;}else hist[0]++;
+   int i=m-1;while(i>=0&&c[i]==N-m+i)i--;if(i<0)break;c[i]++;for(int j=i+1;j<m;j++)c[j]=c[j-1]+1;}}
+  printf("space of %d%s: %d rosters, %d of them with grades that depend on each other: the fewest hits with opposite signs is the shortest odd ring in all but %d; no odd ring %d, three %d, five %d; a start inside the span of the roster does it in %d of %d\n",dim,dim==5?" with one thing silent to all":"",all,dep,bad,hist[0],hist[1],hist[2],in,hist[1]+hist[2]);}
+ for(int m=3;m<=7;m++){int dim=6,g[8]={0};/* find a ring with no joins across, by search */int ok=0;int st[8];int k=0;st[0]=0;while(k>=0){st[k]++;if(st[k]>=1<<dim){k--;continue;}int good=1;for(int j=0;j<k&&good;j++){int want=(j==k-1)||(j==0&&k==m-1);if(st[j]==st[k]||B(dim,st[j],st[k])!=want)good=0;}if(!good)continue;if(k==m-1){ok=1;break;}st[++k]=0;}
+  if(!ok){printf("ring of %d: none here\n",m);continue;}n=m;for(int i=0;i<m;i++)g[i]=st[i];for(int i=0;i<m;i++)for(int j=0;j<m;j++)ad[i][j]=i!=j&&B(dim,g[i],g[j]);top=m;int ins=0,s=shortest(dim,g,&ins);printf("ring of %d, grades",m);for(int i=0;i<m;i++)printf(" %d",g[i]);int sum=0;for(int i=0;i<m;i++)sum^=g[i];if(s==99)printf(": no opposite signs in up to %d hits",top);else printf(": opposite signs first in %d hits",s);printf("%s%s\n",sum?"":"; its grades add up to nothing",s!=99&&ins?", from a start inside its span":"");}
+ return 0;}
