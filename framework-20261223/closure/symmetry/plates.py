@@ -35,14 +35,16 @@ d_fix, d_nofix = grab(G, r'6\. some end fixed by the symmetry: (\d+); no end fix
 w = dict(re.findall(r'1/(\d+): (\d+)', open(G).read().split(full, 1)[1].split('==', 1)[0].split('weights', 1)[1].split(')', 1)[0]))
 one_orbit, = grab(G, r'8\. [^:]*: (\d+) \(weights', full)
 label_ok, label_of = grab(G, r'10\. [^:]*: (\d+) of (\d+)', full)
-rfull = '== symmetries: inputs, answer flip, roles'
+rfull = '== symmetries: full: questions, any answer flips, roles'
 r_n, = grab(R, r'agreeing pairs with a productive send: (\d+)', rfull)
 r_forced, r_single, r_pick = grab(R, r'1\. next send forced by the symmetry: (\d+) \(only one productive send at all: (\d+); several, yet the symmetry singles one out: (\d+)\)', rfull)
 r_sev, = grab(R, r'2\. two or more fixed sends: (\d+)', rfull)
 r_tie, = grab(R, r'3\. no fixed send: (\d+)', rfull)
 def ties(path, pat):
     return [int(x) for x in re.findall(pat, open(path).read())]
-r_ties = ties(R, r'3\. no fixed send: (\d+)') + [0]
+def sect(path, head, pat):
+    return int(re.search(pat, open(path).read().split(head, 1)[1].split('==', 1)[0]).group(1))
+r_ties = [sect(R, h, r'3\. no fixed send: (\d+)') for h in ('== symmetries: full:', '== symmetries: questions, any answer flips (', '== symmetries: first version', '== symmetries: questions only')] + [0]
 g_ties = ties(G, r'3\. no fixed send[^:]*: (\d+)')
 g_dead = ties(G, r'no end fixed: (\d+)')
 # PLATE 1: the smallest tie
@@ -70,7 +72,7 @@ b += [box(40, 360, 880, 150, RULE, '#fafafa'),
       T(80, 492, 'silence: it does nothing ("Yet deterministic exchange symmetry forces silence", r3-asks-007, Dec 20)', 13, INK2)]
 open('PLATE-1-tie.svg', 'w').write(svg(980, 540, b))
 # PLATE 2: how often the construction forces the next act
-rows = [('Runtime, agreeing (2,401 pairs)', r_n, [(r_forced, S1, 'one kept send: forced'), (r_sev, S2, 'two or more kept'), (r_tie, S3, 'no kept send: tie')]),
+rows = [('Runtime, agreeing (2,401 pairs), 768 maps', r_n, [(r_forced, S1, 'one kept send: forced'), (r_sev, S2, 'two or more kept'), (r_tie, S3, 'no kept send: tie')]),
         ('Three bits, agreeing', a_n, [(a_forced, S1, 'one kept send: forced'), (a_sev, S2, 'two or more kept'), (a_tie, S3, 'no kept send: tie')]),
         ('Three bits, disagreeing, order decides the end', d_od, [(d_fix, S1, 'some end kept: completes'), (d_nofix, S3, 'no end kept: name, coin or silence')])]
 X0, W0 = 330, 600
@@ -82,6 +84,8 @@ for name, n, segs in rows:
     x = X0
     for k, (v, c, lab) in enumerate(segs):
         wd = W0 * v / n
+        if v == 0:
+            b.append(T(X0 + W0, y - 8, f'{lab}: 0', 11, INK2, 'end')); continue
         b.append(f'<rect x="{x + (1 if k else 0):.1f}" y="{y}" width="{max(wd - (2 if k < len(segs) - 1 else 0) - (1 if k else 0), 1):.1f}" height="34" fill="{c}" rx="4"/>')
         if k == len(segs) - 1 and wd < 170:
             b.append(T(x + wd - 2, y + 56, f'{v:,}', 12, INK, 'end')); b.append(T(x + wd - 2, y + 88, lab, 11, INK2, 'end'))
@@ -96,7 +100,7 @@ hdr = ['', 'full', 'smaller', 'smaller', 'smallest', 'none']
 tab = [('Runtime: no kept send', r_ties), ('Three bits: no kept send', g_ties), ('Three bits: no end kept', g_dead)]
 xs = [40, 360, 480, 600, 720, 840]
 b += [T(xs[i], y + 28, h, 12, INK2) for i, h in enumerate(hdr)]
-b.append(T(360, y + 44, 'runtime: 96 / 48 (no flip) / 48 (no roles) / 24 / 1 maps; three bits: 2,688 / 1,344 / 336 / 16 / 1 maps', 11, INK2))
+b.append(T(360, y + 44, 'runtime: 768 / 384 (no roles) / 96 (first version) / 24 / 1 maps; three bits: 2,688 / 1,344 / 336 / 16 / 1 maps', 11, INK2))
 for j, (lab, vals) in enumerate(tab):
     yy = y + 70 + 22 * j
     b.append(T(40, yy, lab, 12)); b += [T(xs[i + 1], yy, f'{v:,}', 12) for i, v in enumerate(vals)]

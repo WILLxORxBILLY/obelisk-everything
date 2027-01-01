@@ -93,6 +93,8 @@ A bend needs somebody who holds [p, q] and not [q, p]. So:
 | Edge links beside face links: open | Half, if each ring counts once |
 | (hidden in "what is told") | At even places: that the counts come from lengths |
 
+**Run 87 (`../forced/README.md`) takes the last line down.** Round a ring there is only one thing to tell that knows no position, and that is the bend. So the counts come from lengths, at even places too
+
 ## 6. What is not shown
 
 - That a gap *is* such a count. Shown is that it can be.

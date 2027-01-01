@@ -114,6 +114,8 @@ The *signs* of things are not free from layer to layer. A thing, and its two mak
 | A gap is a count of ring signs | The same |
 | At even places: the counts come from lengths | The same |
 
+**Run 87 (`../forced/README.md`) takes the last line down:** round a ring there is only one thing to tell, the bend
+
 ## 6. What is not shown
 
 - That a gap is such a count.

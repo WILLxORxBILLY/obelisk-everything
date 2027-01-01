@@ -58,8 +58,8 @@ L += ['# they agree: a common case', nonempty('change(A, B)'),
       '# whichever single send is made, the end is the same: B = {0}', eq('e1', 'e0'), eq('e3', 'e0'), eq('e5', 'e0'), eq('e7', 'e0'),
       '# all four at once are accepted and give that end', nonempty('all4'), eq('all4', 'e0')]
 open('obl/S2_agree_tie.obl', 'w').write('\n'.join(L) + '\n')
-# S3. The runtime: the smallest state where the symmetry singles out one send among several (sym_runtime.log, item 1).
-M = SR.Model(1, 1)
+# S3. The runtime: the smallest state where the symmetry (all 768 maps) singles out one send among several (sym_runtime.log, item 1).
+M = SR.Model(range(16), 1)
 Psup = [SR.L.support(p) for p in SR.L.PROFILES]
 best = None
 from sym_core import orbits
@@ -92,7 +92,7 @@ for i, m in enumerate(moved):
     if g[2]: Ag, Bg = Bg, Ag
     d, q, v = m; d2, q2, v2 = M.act_send(g, m); dF, qF, vF = fixed; dF2, qF2, vF2 = M.act_send(g, fixed)
     L += [col(f'A{i}', Ag), col(f'B{i}', Bg), col(f'm{i}', fimg(g, Q[q])), col(f'k{i}', fimg(g, Q[qF]))]
-    judg += [f'# symmetry {i} (inputs {g[0]}, answer flip {g[1]}, roles exchanged {g[2]}) keeps A and B',
+    judg += [f'# symmetry {i} (questions {g[0]}, answers flipped on mask {g[1]}, roles exchanged {g[2]}) keeps A and B',
              eq('A', f'A{i}'), eq('B', f'B{i}'),
              f'# it carries the question of send {m} to q{q2} (a different send), and the fixed send {fixed} to itself',
              eq(f'm{i}', f'q{q2}' if v2 == v else f'other(q{q2}, unit)'), neq(f'q{q}', f'q{q2}'),

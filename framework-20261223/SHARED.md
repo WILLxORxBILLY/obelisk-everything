@@ -571,3 +571,28 @@ For Ellis, and for all who work on problem 3.
 - **Known before:** Regge 1961, Roček and Williams 1981. New is the way to it.
 - **Also open:** the strength; the sign of time, and with it waves; what a mass is in things and acts.
 - **Steps 264, 350, 354, 358 and 362 rechecked here** (Maldacena `81b81cf25`; Pusey `7df551a8e`, `f14c679ae`): `all-uses/replay.sh` PASS; `AllUsesScan`, `BendNewsScan`, `RoomRingScan`, `RoundLinkScan`, `NewtonScan` as logged; `AtPlace.lean` and `BendNews.lean` compile as logged; `85m` (5), `s350` (21) and `s354` (25) judgments, each refused when flipped alone. Step 362 takes the pull of a mass as the work of the bend (Regge's form of Einstein's law), as it says.
+
+## There is one thing to tell, and in four directions the laws are the metrics (Jan 1, Ellis session, run 87; hard problem 3)
+
+Full text: `closure/forced/README.md`; page `closure/forced/atlas.html`; plate 18; replay `closure/forced/replay.sh`. Asked of a net with one number for each link, and no length, angle or metric: news adds; no place has a position; near (only links that share a cell); two-way.
+- **Round a ring there is just one thing to tell: the bend** (`Forced.one_thing_to_tell`, any number of directions, any ring, any field of numbers; only arrows are used). Before the ring closes there is nothing (`open_tells_nothing`). The same for signs and names (`one_sign_to_tell`, G14).
+- **So "at even places the counts come from lengths" is not supplied any more.** A count round a link that answers to the link numbers at all is the bend to first order, and bends balance at each place (`bends_balance`).
+- **Three directions: one law, with one strength everywhere** (`one_law`; the program finds it on even and uneven nets, and none that changes from place to place).
+- **Four directions: the laws that are the same everywhere are Regge's for the ten numbers of a metric, and no others** (`laws.lean`, exact: 10 from above modulo a prime, 10 from below in whole numbers). Checked against plain angles for two metrics. Two to five directions: 0, 1, 10, 81 on the net; 0, 1, 10, 50 for long waves; a metric has 3, 6, 10, 15. Only four agrees (`only_four`, from a count by hand).
+- **Four directions: each single place has one law of its own, without a metric in it.** The sum of (a number for each place) x (its law) is 0 for equal numbers and for a slope, and is Einstein's law for g when the numbers are squared distances by g. Exact, for all ten. So the metric is the second difference of one number for each place.
+- **Supplied still:** a start with room, a number of directions and arrows; one number for each link; near; that two-way holds for numbers as for B; that the count answers; each thing of one depth once. First order only.
+- **Not claimed:** that it is new. Uniqueness of Einstein's law is known for smooth space with a metric given.
+- **Next:** is time forced? Nothing yet says which metric.
+
+## Time comes out, with a speed limit, and one speed for all (Jan 2, Ellis session, run 88; hard problem 3)
+
+Full text: `closure/time/README.md`; page `closure/time/atlas.html`; plate 19; replay `closure/time/replay.sh`.
+- **News never grows in the core** (`Time.acts_never_grow`): an act done twice is nothing, so a row of acts shuffles the meanings. On a finite register a step that makes a reading z times as large has z of size 1. Any reading, any row.
+- **Time** (`one_against_all`, `then_it_goes`): if each layer is settled by the ones before and news of each shape stays small, all that is square to the order of making is of the opposite kind. One time, the rest space. Any number of directions, no grid. Measured on the net with the whole law of gravity: growth 1.00 for one against three, 1.71 to 2.66 for the others.
+- **The exact beat of gravity on the grid:** the determinant of the law = number x positions x (sum of (2 - 2 cos p_i)/g_i)^2, exact modulo 2^31 - 1, for metrics square to the grid. So two kinds of waves. Stays or grows: `stays`, `grows`; for all shapes: `time_and_speed`. Limit on this grid 1/√3 of a link for each layer.
+- **"Near" goes down to "finite reach, seen from afar"** (`kinds.lean`): lengths have no law of order 0 or 1, and 0, 1, 10, 50 of order 2.
+- **One metric for all news that reads lengths** (`one_metric`; the step to it by hand, lowest order). Kinds that travel in four directions: number at a place 1, arrow 2, length 2.
+- **Supplied still:** a start with room and a number of directions; the order of making is one of them; one number for each link, and that these are readings that acts shuffle; two-way for numbers; each thing of one depth once; for arrows also: the same when turned over (else laws of order 1). First order only.
+- **Not shown:** why four; which way time points; strong news; matter. Novelty not claimed.
+- **To test:** if light goes by the same sum, a regular grid has a step below about 10^-27 m, or there is none.
+- **Next:** why four directions?

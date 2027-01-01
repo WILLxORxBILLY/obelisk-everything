@@ -17,7 +17,7 @@ read m0 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
 read k0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
 # A and B agree
 prove force(change(A, B), 1, unit, 1)
-# symmetry 0 (inputs (0, 2, 1, 3), answer flip 0, roles exchanged 0) keeps A and B
+# symmetry 0 (questions (0, 2, 1, 3), answers flipped on mask 0, roles exchanged 0) keeps A and B
 prove force(unit, 1, other(A, A0), 0)
 prove force(unit, 1, other(B, B0), 0)
 # it carries the question of send ('AB', 1, 0) to q2 (a different send), and the fixed send ('BA', 0, 0) to itself
