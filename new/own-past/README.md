@@ -15,7 +15,7 @@ Lincoln session, round 48. Agent-written, Jan 1, 2027 (UTC). Billy, Jan 1: "keep
    - *The chain counts [x, y] and [y, x] as two acts* (step 132, from decision 2). Then "only those two", "meanings only" and "no names", said of what is done, give all of it as soon as anything is done [`AuditBoth.then_all_of_it`], and so a minus [`Table.a_law_that_treats_both_alike`; both for one x and one y].
    - *If those laws only say whether two get compared,* or only what may be done, all three can hold and no minus is ever there [`AuditTable.done_and_no_minus`, `AuditBoth.giving_up_all_is_enough`].
    - So it hangs on one thing: is an act of x on y, and one of y on x, two acts or one comparing? What Billy was asked and answered speaks of comparing two things, and does not say.
-6. **No hypothesis of Billy's has to go.** "No minus" is a test that this session made, and not one of his. The minus is not free, though. It takes signed words, which the chain lists as supplied, and that a thing says who was first.
+6. **No hypothesis of Billy's has to go.** "No minus" is a test that this session made, and not one of his. The minus is not free, though. It takes that a thing says who was first (decision 2). Then the sign is in the record, and nothing has to be added for it (step 100). What is supplied is that something *reads* it. (Corrected: this page said that the chain lists the signed words as supplied. Since step 100 it does not.)
 7. None of this makes a next act happen. That is still put in.
 
 Hypotheses used, all earlier choices of Billy's: a thing is how it was made; makers stay; an act adds one thing; "only those two"; "all of it". Not a decision of Billy's.
@@ -85,7 +85,7 @@ Not settled by otherness alone: one meeting compares both. And Billy's answer, "
 | | |
 |---|---|
 | **Derived** | 1 and 2 above from "a thing is how it was made"; what one demand gives, asked of each past; when no minus is there; both orders bring one |
-| **Supplied** | that acts come; the demand, or a beat, or a promise; that the words are signed; that a thing says who was first |
+| **Supplied** | that acts come; the demand, or a beat, or a promise; that something reads the sign; that a thing says who was first |
 | **Countermodels** | the tower that leaves [y, x] out for ever; two pairs silent to each other; three other actors under "once" |
 | **Open** | the same where acts change things in place; the least demand; if anything native reads the minus |
 

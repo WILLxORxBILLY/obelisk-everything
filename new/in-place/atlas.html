@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a target tells of its past</title>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--soft:#f4f4f4;--ink:#191919;--sub:#666666;--line:#d9d9d9;--a:#257de0;--b:#f47230;--hit:#dbe9fb}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--soft:#242424;--ink:#efefef;--sub:#a6a6a6;--line:#444;--a:#338ced;--b:#e76624;--hit:#1d3a5c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:900px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:30px;line-height:1.2;margin:0 0 12px;text-wrap:balance}
+h2{font-size:21px;margin:56px 0 6px;text-wrap:balance}
+p{margin:8px 0;max-width:68ch}
+.sub{color:var(--sub)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+legend{float:left;margin-right:10px;color:var(--sub);font-size:14px;padding:8px 0}
+button{font:inherit;font-size:14.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 12px;min-height:40px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--soft);border-radius:10px;padding:16px 18px}
+.say{font-weight:600;margin:12px 0 0}
+svg text{fill:var(--ink);font:400 14px system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.wrap{overflow-x:auto}
+td.n{text-align:center;border:1px solid var(--line);background:var(--bg);min-width:52px}
+td.n.hit{background:var(--hit);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pat{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border-left-width:6px;padding:8px 10px}
+.pat.meets{border-left-color:var(--a)}.pat.common{border-left-color:var(--b)}
+.pat svg{flex:none}
+.pat[aria-pressed=true]{background:var(--soft);color:var(--ink);border-top-color:var(--ink);border-right-color:var(--ink);border-bottom-color:var(--ink)}
+.pat.meets[aria-pressed=true]{border-left-color:var(--a)}.pat.common[aria-pressed=true]{border-left-color:var(--b)}
+code{font:14px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+details{margin-top:18px}summary{cursor:pointer;min-height:32px}
+button:disabled{color:var(--sub);background:var(--soft);cursor:not-allowed}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.acts button{font:14px ui-monospace,Menlo,Consolas,monospace}
+.new td{background:var(--hit)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}.facts dt{color:var(--sub)}.facts dd{margin:0;font-weight:600}
+svg{display:block;width:100%;height:auto}svg .n{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}svg .now{stroke:var(--a);stroke-width:3}svg .e{stroke:var(--a);stroke-width:2;fill:none}svg .last{stroke:var(--b);stroke-width:3}svg .t{text-anchor:middle;font-weight:600}svg .s{text-anchor:middle;fill:var(--sub);font-size:12.5px}
+</style>
+</head>
+<body>
+<main>
+<h1>What does a target tell of its own past?</h1>
+<p class="sub">One target, and residents that stay as they are. A resident that is other to the target can hit it. Then the target becomes the sum of the two, in its own place. These are Origin’s real residents and its start, 7. What the sign says hangs on one thing that is chosen: does a resident put in twice give a minus? On the chain’s charged things it does. Where Origin needs signs it mostly takes plus.</p>
+
+<section aria-labelledby="h1">
+<h2 id="h1">Hit the target</h2>
+<div class="bar"><fieldset id="bank"><legend>Residents</legend><button data-v="6E" aria-pressed="true">Rank 6, E</button><button data-v="6U" aria-pressed="false">Rank 6, U</button><button data-v="8E" aria-pressed="false">Rank 8, E</button><button data-v="8U" aria-pressed="false">Rank 8, U</button></fieldset>
+<fieldset id="sq"><legend>A resident put in twice gives</legend><button data-v="1" aria-pressed="true">minus (the chain)</button><button data-v="0" aria-pressed="false">plus</button></fieldset></div>
+<div class="acts" id="hits" role="group" aria-label="Residents that can hit now"></div>
+<div class="bar"><button id="undo">Take back</button><button id="clear">Start again</button><button id="gate">Origin’s lap of four</button><button id="six">A lap of six that shows</button><button id="twice">There and back</button></div>
+<div class="two"><div class="card"><svg id="map" viewBox="0 0 400 330" role="img" aria-label="The values the target has had"></svg></div>
+<div class="card"><dl class="facts"><dt>Value now</dt><dd id="val"></dd><dt>Sign now</dt><dd id="sign"></dd><dt>Hits</dt><dd id="num"></dd><dt>Who hit an odd number of times</dt><dd id="odd"></dd></dl><p class="say" id="say" role="status"></p><p class="sub" id="know"></p></div></div>
+<div class="wrap"><table><thead><tr><th>Hit</th><th>By</th><th>Value after</th><th>Sign after</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+
+<section aria-labelledby="h2">
+<h2 id="h2">Two kinds of act, side by side</h2>
+<div class="wrap"><table><thead><tr><th></th><th>Makers stay, a new thing is added</th><th>The act writes over its target</th></tr></thead><tbody>
+<tr><th>What a thing shows of its past</th><td>How it was made, whole</td><td>Who has hit it an odd number of times. With its sign, also the number of hits by fours, if the residents fall in two colours and each put in twice gives the minus</td></tr>
+<tr><th>What it has done to others</th><td>Not in it. It is in what it made</td><td>Not in it. It is in the other one, as above</td></tr>
+<tr><th>A minus comes from</th><td>[x, y] and [y, x]</td><td>a hit and the hit back, if a resident put in twice gives the minus; or two orders round an odd ring</td></tr>
+<tr><th>No minus is there just when</th><td>each meaning keeps one sign</td><td>each value keeps one sign</td></tr>
+<tr><th>Then</th><td>of two orders only one is used</td><td>each link is used one way only, if a resident put in twice gives the minus</td></tr>
+</tbody></table></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),D={"J":{"6":[36,20,11,4,2,1],"8":[22,41,73,134,97,146,148,104]},"rosters":{"6":{"E":[1,2,4,8,16,32],"U":[14,13,11,7,16,32]},"8":{"E":[1,2,4,8,16,32,64,128],"U":[14,13,11,7,16,32,64,128]}},"short":{"E6":{"hits":[1,2,1,8,2,8],"values":[7,6,4,5,13,15,7],"how_many":116},"U6":{"hits":[16,14,32,14,16,32],"values":[7,23,25,57,55,39,7],"how_many":4},"E8":{"hits":[2,1,64,1,2,64],"values":[7,5,4,68,69,71,7],"how_many":52},"U8":{"hits":[13,11,13,64,11,64],"values":[7,10,1,12,76,71,7],"how_many":8}},"three":[7,39,55,63,31,15,7],"starts_of_three":{"E6":22,"U6":8,"E8":135,"U8":0}};let bank='6E',SQ=1,h=[];
+const par=x=>{let c=0;while(x){c^=x&1;x>>=1}return c};
+function B(n,x,y){let s=0;for(let i=0;i<n;i++)if(x>>i&1)s^=par(D.J[n][i]&y);return s}
+function put(n,p,q){let s=0;for(let i=0;i<n;i++)if(p>>i&1){for(let j=0;j<i;j++)if(q>>j&1)s^=B(n,1<<i,1<<j);if(q>>i&1)s^=SQ}return s}
+const N=()=>+bank[0],R=()=>D.rosters[N()][bank[1]];
+function walk(w){let y=7,s=0;const t=[[7,0]];for(const a of w){s^=put(N(),y,a);y^=a;t.push([y,s])}return t}
+function draw(){const t=walk(h),[y,s]=t[t.length-1],n=N(),box=$('#hits');box.textContent='';
+ for(const a of R()){const e=document.createElement('button');e.textContent=a;e.disabled=!B(n,a,y);e.setAttribute('aria-label',`hit by ${a}${e.disabled?', silent to the target now':''}`);e.onclick=()=>{h.push(a);draw()};box.append(e)}
+ const c=new Map();for(const a of h)c.set(a,(c.get(a)||0)+1);const odd=[...c].filter(([,k])=>k%2).map(([a])=>a);
+ $('#val').textContent=y+(y===7?', as at the start':'');$('#sign').textContent=s?'−':'+';$('#num').textContent=`${h.length}${h.length>3?`, by fours ${h.length%4}`:''}`;$('#odd').textContent=odd.length?odd.join(', '):'nobody';
+ const say=!h.length?'Nothing has happened yet.':y!==7?'The value shows that something has happened.':s?'The value is as at the start, but the sign has turned. Beside the start, this lap shows.'+(bank[1]==='E'?' It is the count of hits that shows, '+h.length/2+' of them undone, and not their order.':''):'The value and the sign are as at the start. This lap is hidden.';$('#say').textContent=say;
+ const two=bank[1]==='E';$('#know').textContent=two?(SQ?'These residents fall in two colours. So to one who knows the start and its sign, the value and the sign tell who hit an odd number of times, and the number of hits by fours. Nothing else.':'These residents fall in two colours, and squares are plus. So the sign says nothing more than the value.'):'These residents have an odd ring. So the sign hangs on the order too, and does not by itself tell the number of hits.';
+ $('#rows').innerHTML=h.map((a,i)=>`<tr><td>${i+1}</td><td>${a}</td><td>${t[i+1][0]}</td><td>${t[i+1][1]?'−':'+'}</td></tr>`).join('');
+ const V=[...new Set(t.map(q=>q[0]))],P=new Map(V.map((v,i)=>{const g=-Math.PI/2+2*Math.PI*i/V.length;return[v,V.length===1?[200,165]:[200+145*Math.cos(g),165+118*Math.sin(g)]]}));let o='<defs><marker id="m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="context-stroke"/></marker></defs>';const seen=new Map();
+ h.forEach((a,i)=>{const [x1,y1]=P.get(t[i][0]),[x2,y2]=P.get(t[i+1][0]),d=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/d,v=(y2-y1)/d,k=t[i][0]+'>'+t[i+1][0],b=10*((seen.get(k)||0)+1);seen.set(k,(seen.get(k)||0)+1);const mx=(x1+x2)/2-v*b,my=(y1+y2)/2+u*b;o+=`<path class="e${i===h.length-1?' last':''}" marker-end="url(#m)" d="M${x1+25*u} ${y1+25*v}Q${mx} ${my} ${x2-27*u} ${y2-27*v}"/>`;if(b===10)o+=`<text class="s" x="${mx-v*9}" y="${my+u*9+4}">${a}</text>`});
+ for(const [v,[x,yy]] of P)o+=`<circle class="n${v===y?' now':''}" cx="${x}" cy="${yy}" r="23"/><text class="t" x="${x}" y="${yy+5}">${v}</text>`;$('#map').innerHTML=o;
+ $('#undo').disabled=$('#clear').disabled=!h.length}
+function reset(w){h=w.slice();draw()}
+function pick(s,f){$(s).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const c of b.parentNode.querySelectorAll('button'))c.setAttribute('aria-pressed',c===b);f(b.dataset.v)})}
+pick('#bank',v=>{bank=v;reset([])});pick('#sq',v=>{SQ=+v;draw()});
+$('#undo').onclick=()=>{h.pop();draw()};$('#clear').onclick=()=>reset([]);$('#gate').onclick=()=>reset(N()===8?[32,64,32,64]:[32,16,32,16]);$('#twice').onclick=()=>reset([32,32]);$('#six').onclick=()=>reset(bank==='6E'?[32,16,8,32,16,8]:D.short[bank[1]+bank[0]].hits);
+draw();
+</script>
+</body>
+</html>
