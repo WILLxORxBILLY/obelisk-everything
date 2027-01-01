@@ -18,7 +18,7 @@ td,th{border-bottom:1px solid #8aa9af;padding:6px 5px}
 tbody tr:nth-child(2n){background:#eef5f5}
 pre{font:12px/1.5 "DejaVu Sans Mono";white-space:pre-wrap;background:#edf3f5;padding:8px;break-inside:avoid}
 article:first-of-type{font-size:13.8px;line-height:1.34}article:first-of-type td:first-child,article:first-of-type th:first-child{width:35%}img{width:100%;height:265px;object-fit:cover;object-position:50% 58%;border-radius:8px}
-article:last-child{font-size:13.6px;line-height:1.35}
+article:last-child{font-size:13.25px;line-height:1.33}
 '''
 out='<meta charset="utf-8"><title>Integration 26 · The price of a clean return</title><style>'+theme+'</style>'
 for p in [Path('README.md')]+sorted(Path('.').glob('0*.md')):
