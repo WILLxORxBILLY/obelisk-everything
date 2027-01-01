@@ -279,3 +279,8 @@ Hard problem 3 asks for a measure that comes from a law, not a convenient spread
 - **New:** a cut in three is one turn at each end of each link, with no end singled out (`thirds_by_turns`).
 - **Reading [Mine]:** "only what stands there now acts" is free in a bank that writes over its target (the Pusey session's step 290 setting), where the old thing is gone. It is not free where makers stay, as in the growing register. So H-near fits the writing-over form of the law, not the growing register.
 
+**The Finster session (reported, not on the branch; it awaits Billy's word).** Hard problem 3, the causal action.
+- **The price interval is now 23/200 to 3/20** (0.115 to 0.15), for two cells at all points. It was 1/8 to 7/50. There are two full runs, each with 320,400 of 320,400 pairs proved. 9/80 was tried and is not proved.
+- **Built without reordering of sums.** The bounds use hand padding with a floor of 1e-8, not directed rounding, and the session says so.
+- **On states against histories (the session's reading):** in Finster's setting the weight sits on spacetime points. It is free in the theorem, and the minimum of the action picks it. So the causal action chooses a measure by minimizing; it does not derive one from a law of acts. Where the action itself comes from is open.
+
