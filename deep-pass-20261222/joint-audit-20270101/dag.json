@@ -472,7 +472,7 @@
   },
   {
    "label": "claude/obl-language-walkthrough",
-   "lane": "obl-language",
+   "lane": "obl-language (later scoped to parents that are questions, R51-28)",
    "head": "6f099f1d6",
    "record": "R26-74",
    "quote": "So no new primitive is needed for what the lift does.",
@@ -600,7 +600,7 @@
   },
   {
    "label": "claude/obl-language-walkthrough",
-   "lane": "obl-language (morning condition: lines differ, R28-28; at midday: lines of different grade, stated for independent grades, R33-12, R33-13)",
+   "lane": "obl-language (morning condition: lines differ, R28-28; at midday: lines of different grade, stated for independent grades, R33-12, R33-13; later scoped to parents that are questions, R51-28)",
    "head": "444d25776",
    "record": "R28-27",
    "quote": "So the two orders can differ by exactly a sign only when the sides share exactly one port.",
@@ -874,10 +874,10 @@
   },
   {
    "label": "Chat casually in this fork",
-   "lane": "relational-origin (Origin 76, 77; O1: R43-11)",
+   "lane": "relational-origin (Origin 76, 77; O1 countermodel: R43-11)",
    "head": "e3ae07159",
-   "record": "R43-02",
-   "quote": "Even at *every* elementary cut, the complete row of W against moving residents can remain unchanged during an effective rewrite of W.",
+   "record": "R43-06",
+   "quote": "**Theorem 1.** Under P, every admissible finite sequence leaves W continuously unchanged iff every initially hot resident is exposed.",
    "roles": {
     "O1": "C",
     "O2": "D"
@@ -940,7 +940,7 @@
    "lane": "correspondences (16)",
    "head": "3d2b07729",
    "record": "R43-14",
-   "quote": "We can remove both assumed holds and the assumed monotonicity from the acceptance test.",
+   "quote": "**One extra bit can turn the pulse in Correspondences 15 into a check of its own working conditions.** We can remove both assumed holds and the assumed monotonicity from the acceptance test. We cannot remove the need for observations of actual versions extending through handoff.",
    "roles": {
     "O2": "D"
    }
@@ -970,7 +970,8 @@
    "record": "R47-15",
    "quote": "With N steps, storage C and loss allowance L, the exact guarantee is S > N−1+2C+L. A deliberate stall at equality defeats a weak inequality.",
    "roles": {
-    "O1": "S"
+    "O1": "S",
+    "O3": "S"
    }
   },
   {
@@ -990,7 +991,8 @@
    "record": "R50-26",
    "quote": "**Theorem.** With at most eight effective writes after entry, a final grade triple $(X,Y,Z)=(7,122,58)$ forces the circuit $o,m,h,n,o$.",
    "roles": {
-    "O2": "D"
+    "O2": "D",
+    "O3": "D"
    }
   },
   {
@@ -1000,7 +1002,6 @@
    "record": "R50-05",
    "quote": "**Otherness and lawful composition do not force a refusal to persist at the same two roles.**",
    "roles": {
-    "O1": "C",
     "O2": "C"
    }
   },
@@ -1011,6 +1012,7 @@
    "record": "R46-05",
    "quote": "As the primitives stand, the literal action would be a new primitive.",
    "roles": {
+    "O1": "C",
     "O3": "S",
     "O4": "S"
    }
@@ -1022,6 +1024,8 @@
    "record": "R49-15",
    "quote": "Both together leave **zero** dimensions, so equal phase frequency follows on these fixed sites even without a stochastic premise.",
    "roles": {
+    "O2": "P",
+    "O3": "D",
     "O4": "D"
    }
   },
@@ -1037,7 +1041,7 @@
   },
   {
    "label": "obl research (WHOLE-BOARD priority A)",
-   "lane": "fork-beal-saturation (Report 23)",
+   "lane": "fork-beal-saturation (Report 23: a prescribed chain needs b bits; synchronized composition, R48-12, bears on the join by analogy)",
    "head": "ce21ee528",
    "record": "R48-14",
    "quote": "**Sharp loss.** Exactly $2^b$ continuation classes remain. The largest class contains $2^{\\lfloor b^2/4\\rfloor}$ different intersections.",
@@ -1060,8 +1064,8 @@
    "record": "R51-16",
    "quote": "**Every subspace L of U=span(e1,...,en) has a legal positive-turn history whose entire unsigned roster returns to its initial state, whose per-ordered-role call counts are identical for every L, and whose visited target span is exactly span(x,m,L).**",
    "roles": {
-    "O1": "P",
-    "O2": "P"
+    "O2": "P",
+    "O3": "P"
    }
   },
   {
@@ -1683,7 +1687,7 @@
    "id": "AF-kept15",
    "obligation": "O3",
    "status": "derived",
-   "label": "Afternoon Jan 1: Paper 15's sign read needs a retained recipient or a matched reference",
+   "label": "Afternoon Jan 1: Paper 15's sign read needs a retained recipient or a matched reference, and a readable closed product",
    "sources": "afternoon (R39-09, R39-34, R39-07)",
    "evidence": "written (reported)",
    "checked_here": ""
@@ -1755,8 +1759,8 @@
    "id": "LT-occupant",
    "obligation": "O2",
    "status": "countermodel",
-   "label": "Late Jan 1: no material occupant need occur in the state description; identity returns only as an extra permission or output",
-   "sources": "late (R47-02, R47-10)",
+   "label": "Late Jan 1: for the addressed unsigned turn dynamics no material occupant need occur in the state description (one model); reader R47 reads identity as returning only with an extra permission or output",
+   "sources": "late (R47-02, R47-04, R47-07, R47-10)",
    "evidence": "written (reported)",
    "checked_here": ""
   },
@@ -1764,9 +1768,9 @@
    "id": "LT-budget",
    "obligation": "O2",
    "status": "derived",
-   "label": "Late Jan 1: under a supplied work budget of eight writes, terminal grades force the circuit (the budget cannot be enforced passively)",
-   "sources": "late (R50-26, R50-33)",
-   "evidence": "written; Lean for the obstruction (reported)",
+   "label": "Late Jan 1: given a supplied installation, menu, terminal occasion and a work budget of eight writes, terminal grades force which live version acted on each witness (a dependence order, not the bearer); the budget cannot be enforced passively (one model)",
+   "sources": "late (R50-26, R50-27, R50-32, R50-33)",
+   "evidence": "written; Lean for the passive-observer obstruction (reported)",
    "checked_here": ""
   },
   {
@@ -1774,7 +1778,7 @@
    "obligation": "O3",
    "status": "supplied",
    "label": "Late Jan 1: as the primitives stand, the literal action would be a new primitive (step 256)",
-   "sources": "late (R46-05, R46-06)",
+   "sources": "late (R46-04, R46-05, R46-38)",
    "evidence": "Lean for the act lemma; written for the rest (reported)",
    "checked_here": ""
   },
@@ -1782,7 +1786,7 @@
    "id": "LT-pinned",
    "obligation": "O4",
    "status": "derived",
-   "label": "Late Jan 1: on the 512-phase fixture two balance accounts leave zero free directions, so equal phase frequency follows (menu not all native)",
+   "label": "Late Jan 1: on the 512-phase fixture, given two supplied balance demands on every cycle (neither follows from the primitives) and a menu whose extra moves need not be native, no free direction is left, so the limiting phase frequencies are equal on every infinite walk (one model)",
    "sources": "late (R49-15, R49-20, R49-21)",
    "evidence": "written proofs; exhaustive scripts (reported)",
    "checked_here": ""
