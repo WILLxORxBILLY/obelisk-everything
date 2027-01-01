@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What stays told? A ground for the least gap</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#191919;--soft:#666;--grid:#e4e4e4;--card:#f7f7f7;--off:#e6e6e6;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--r1:#84b9f3;--r2:#519ced;--r3:#2370cd;--r4:#1757ac}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--soft:#9c9c9c;--grid:#333;--card:#222;--off:#3a3a3a;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--r1:#9dc8f7;--r2:#6aabf1;--r3:#338ced;--r4:#1b64be}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 20px 64px}h1{font-size:26px;line-height:1.25;margin:0 0 8px}h2{font-size:19px;margin:44px 0 4px}p{margin:8px 0;max-width:68ch}.soft{color:var(--soft);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:end;margin:12px 0}label{font-size:14px;color:var(--soft);display:grid;gap:4px}select,input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--grid);border-radius:6px;padding:6px 8px;min-height:40px;box-sizing:border-box}input[type=range]{padding:0;width:min(260px,70vw);accent-color:var(--s1)}
+.verdict{font-weight:600;margin:4px 0 8px}figure{margin:0;position:relative}svg{width:100%;height:auto;display:block;touch-action:pan-y}svg text{font-size:13px;fill:var(--ink)}svg .t{fill:var(--soft);font-size:12px}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--grid);border-radius:6px;padding:6px 10px;font-size:13px;box-shadow:0 2px 10px #0002;display:none;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:6px 0}.legend i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin:8px 0}td,th{text-align:right;padding:4px 12px 4px 0;border-bottom:1px solid var(--grid)}th:first-child,td:first-child{text-align:left}.scroll{overflow-x:auto}details summary{cursor:pointer;font-size:14px;color:var(--soft);min-height:32px}
+.cells{display:grid;grid-template-columns:auto 64px 64px;gap:2px;align-items:center;justify-items:center;width:max-content}.cells b{font-weight:400;color:var(--soft);font-size:14px;padding:4px 8px}.cells span{width:62px;height:62px;border-radius:4px;background:var(--off);display:grid;place-items:center;font-size:14px}.cells span.on{background:var(--s1);color:#fff}
+.two{display:flex;flex-wrap:wrap;gap:28px;align-items:start}
+</style></head><body><main>
+<h1>What stays told? A ground for the least gap</h1>
+<p>Space grows by cuts: each link is cut in three. The new lengths are not settled by the law, so a rule must settle them. One rule is: the least sum of acts × beatⁿ. Here you can see which n keep what was told before.</p>
+
+<h2>1. Does a told value keep its hold?</h2>
+<p class="soft">Price of shifting one told value by one unit, when all finer values are free. No cut = 1. Worked out here, on a plain net.</p>
+<div class="row"><label>What is told<select id="c"><option value="2">a length (two directions across it)</option><option value="3">a place (three directions)</option><option value="1">a face (one direction)</option></select></label>
+<label><span>Rule: acts × beatⁿ, n = <span id="nv">3</span></span><input id="n" type="range" min="0" max="5" step="0.5" value="3"></label></div>
+<p class="verdict" id="v1"></p><div class="legend" id="l1"></div><figure id="f1"></figure><details><summary>Show as a table</summary><div class="scroll" id="t1"></div></details>
+
+<h2>2. What does it still say to the places beside it?</h2>
+<p class="soft">Shift a told length by 1. How far do the places beside it follow? The same rule as above, two directions across.</p>
+<div class="legend" id="l2"></div><figure id="f2"></figure><details><summary>Show as a table</summary><div class="scroll" id="t2"></div></details>
+
+<h2>3. The same on the net of lengths</h2>
+<p class="soft">Places with lengths, cubes cut in five cells, moves of the places taken out. Mean over the same told waves. From the runs, not worked out here.</p>
+<div class="legend" id="l3"></div><figure id="f3"></figure><details><summary>Show as a table</summary><div class="scroll" id="t3"></div></details>
+
+<h2>4. Who made it? The sign is in the makers</h2>
+<p class="soft">Real comparison forms of rank 8 and rank 6. The two actors stay the same. Pick who made them.</p>
+<div class="row"><label>Form<select id="R"><option value="8">rank 8: actors 32 and 64</option><option value="6">rank 6: actors 32 and 16</option></select></label><label>First actor is made of<select id="p"></select></label><label>Second actor is made of<select id="r"></select></label></div>
+<div class="two"><div><div class="cells" id="cells"></div></div><div><p class="verdict" id="v4"></p><p id="w4"></p><div class="scroll" id="t4"></div></div></div>
+<p class="soft">Nothing here fires by itself. Who made what, and that an act happens, is put in.</p>
+</main><script>
+const NET=/*DATA*/;
+const $=i=>document.getElementById(i),css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const s2=x=>Math.sin(x/2)**2,memo={};
+// sum over the waves of 1 / beat^(n+1), on a net of R 3^J places a side, in c directions; the wave 0 left out
+function sum(c,n,J){const k=[c,n,J].join();if(k in memo)return memo[k];const R=4,L=R*3**J,t=[...Array(L)].map((_,i)=>s2(2*Math.PI*i/L)),u=4*9**J,e=-(n+1)/2;let s=0;
+ if(c===1)for(let i=1;i<L;i++)s+=(u*t[i])**e;
+ else if(c===2)for(let i=0;i<L;i++)for(let j=0;j<=i;j++){if(i+j)s+=(i===j?1:2)*(u*(t[i]+t[j]))**e}
+ else{for(let i=0;i<L;i++)for(let j=0;j<=i;j++)for(let m=0;m<=j;m++){if(i+j+m){const w=i===j&&j===m?1:(i===j||j===m)?3:6;s+=w*(u*(t[i]+t[j]+t[m]))**e}}}
+ return memo[k]=s}
+const top_={1:7,2:5,3:3};
+const prices=(c,n)=>[...Array(top_[c]+1)].map((_,J)=>sum(c,n,0)/sum(c,n,J));
+// how far a place at distance d (in links) follows
+function reply(n,J){const k='r'+n+','+J;if(k in memo)return memo[k];const R=8,L=R*3**J,t=[...Array(L)].map((_,i)=>s2(2*Math.PI*i/L)),e=-(n+1)/2,row=[...Array(L)].map((_,i)=>{let s=0;for(let j=0;j<L;j++)if(i+j)s+=(4*(t[i]+t[j]))**e;return s});const at=x=>row.reduce((a,v,i)=>a+v*Math.cos(2*Math.PI*i*x/L),0);const z=at(0),far=at(L/2);return memo[k]=[1,2,3,6].map(d=>(at(d*3**J/3)-far)/(z-far))}
+function chart(id,o){ // o: xs [{x,label}], series [{name,color,ys}], top, yl, xl
+ const f=$(id),W=Math.max(320,Math.min(820,f.clientWidth||820)),small=W<600,H=small?270:330,l=40,r=small?16:(o.right??170),t=14,b=46,ph=H-t-b,pw=W-l-r,xm=Math.max(...o.xs.map(q=>q.x)),X=x=>l+pw*x/xm,Y=v=>t+ph*(1-Math.min(v,o.top)/o.top);let s='';
+ const step=o.top>4?2:o.top>2?1:.5;for(let v=0;v<=o.top+1e-9;v+=step)s+=`<line x1="${l}" x2="${l+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--grid')}"/><text class="t" x="${l-8}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(1)}</text>`;
+ o.xs.forEach(q=>s+=`<text class="t" x="${X(q.x)}" y="${H-b+20}" text-anchor="middle">${q.label}</text>`);s+=`<text class="t" x="${l+pw/2}" y="${H-6}" text-anchor="middle">${o.xl}</text><line id="${id}x" y1="${t}" y2="${t+ph}" stroke="${css('--soft')}" visibility="hidden"/>`;
+ const ends=[];o.series.forEach(q=>{const p=q.ys.map((y,i)=>[X(o.xs[i].x),Y(y)]);s+=`<polyline fill="none" stroke="${q.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${p.map(a=>a.join()).join(' ')}"/>`+p.map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="4" fill="${q.color}" stroke="${css('--bg')}" stroke-width="2"/>`).join('');ends.push([p.at(-1)[1],q])});
+ if(o.ends&&!small){ends.sort((a,b)=>a[0]-b[0]);let last=-99;for(const[y,q]of ends){if(y-last<16)continue;last=y;s+=`<text x="${l+pw+12}" y="${y+4}">${q.name}</text>`}}
+ f.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.alt}">${s}</svg><div class="tip"></div>`;const tip=f.querySelector('.tip'),svg=f.querySelector('svg'),xl=$(id+'x');
+ svg.onpointermove=e=>{const g=svg.getBoundingClientRect(),x=(e.clientX-g.left)*W/g.width;let i=0;o.xs.forEach((q,k)=>{if(Math.abs(X(q.x)-x)<Math.abs(X(o.xs[i].x)-x))i=k});xl.setAttribute('x1',X(o.xs[i].x));xl.setAttribute('x2',X(o.xs[i].x));xl.setAttribute('visibility','visible');tip.innerHTML=`<b>${o.tip(o.xs[i])}</b><br>`+o.series.map(q=>`<i style="display:inline-block;width:10px;height:10px;border-radius:5px;background:${q.color};margin-right:6px"></i>${q.name}: ${q.ys[i].toFixed(3)}`).join('<br>');tip.style.display='block';const px=X(o.xs[i].x)*g.width/W;tip.style.left=Math.max(0,Math.min(px+14,g.width-tip.offsetWidth))+'px';tip.style.top='20px'};
+ svg.onpointerleave=()=>{tip.style.display='none';xl.setAttribute('visibility','hidden')}}
+const legend=(id,s)=>$(id).innerHTML=s.map(q=>`<span><i style="background:${q.color}"></i>${q.name}</span>`).join('');
+const tab=(id,head,rows)=>$(id).innerHTML='<table><tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(v=>`<td>${typeof v==='number'?v.toFixed(3):v}</td>`).join('')+'</tr>').join('')+'</table>';
+function one(){const c=+$('c').value,n=+$('n').value;$('nv').textContent=n;const s=[];const add=(m,name,color)=>s.push({name,color,ys:prices(c,m)});
+ add(n,`your rule, n = ${n}`,css('--s1'));if(n!==1)add(1,'least energy, n = 1',css('--s2'));if(n!==3)add(3,'least gap, n = 3',css('--s3'));
+ const keeps=n>c-1,edge=n===c-1;$('v1').textContent=keeps?`n = ${n} is above ${c-1}: the told value keeps its hold, however many cuts.`:edge?`n = ${n} is just at the edge, ${c-1}: the hold goes, slowly and without end.`:`n = ${n} is below ${c-1}: the hold goes, by about ${(3**(c-1-n)).toFixed(1)} times at each cut.`;
+ const xs=s[0].ys.map((_,J)=>({x:J,label:J})),m=Math.max(...s.flatMap(q=>q.ys));chart('f1',{xs,series:s,top:Math.max(1.5,Math.ceil(m*2)/2),xl:'cuts',tip:q=>q.x+(q.x===1?' cut':' cuts'),ends:true,alt:'Price of shifting a told value after cuts'});legend('l1',s);tab('t1',['cuts',...s.map(q=>q.name)],xs.map((q,i)=>[String(q.x),...s.map(z=>z.ys[i])]));
+ const rs=[1,2,3,4].map((J,i)=>({name:J+(J===1?' cut':' cuts'),color:css('--r'+(i+1)),ys:[1,...reply(n,J)]})),xd=[[0,'0'],[1/3,'⅓'],[2/3,'⅔'],[1,'1'],[2,'2']].map(([x,label])=>({x,label}));chart('f2',{xs:xd,series:rs,top:1,right:30,xl:'distance from the told link, in links',tip:q=>q.label+' links away',alt:'How far places beside a told link follow'});legend('l2',rs);tab('t2',['distance',...rs.map(q=>q.name)],xd.map((q,i)=>[q.label,...rs.map(z=>z.ys[i])]))}
+function net(){const pick=[[5,'--s1'],[1,'--s2'],[0,'--s3'],[2,'--s4']],s=pick.map(([i,c])=>({name:NET.net3[i].name,color:css(c),ys:NET.net3[i].price.map(p=>p.mean)})),xs=[0,1,2,3].map(x=>({x,label:x}));chart('f3',{xs,series:s,top:2,xl:`cuts (mean of ${NET.waves3} told waves)`,tip:q=>q.x+(q.x===1?' cut':' cuts'),ends:true,alt:'Price on the net of lengths'});legend('l3',s);
+ $('t3').innerHTML='<table><tr><th>rule</th><th>1 cut</th><th>2 cuts</th><th>3 cuts</th><th>range after 3</th></tr>'+NET.net3.map(q=>`<tr><td>${q.name}</td>${q.price.slice(1).map(p=>`<td>${p.mean.toFixed(3)}</td>`).join('')}<td>${q.price[3].lo.toFixed(3)} to ${q.price[3].hi.toFixed(3)}</td></tr>`).join('')+'</table>'}
+const COL={6:[36,20,11,4,2,1],8:[22,41,73,134,97,146,148,104]},par=n=>{let p=0;while(n){p^=1;n&=n-1}return p},B=(R,x,y)=>{let s=0;COL[R].forEach((c,i)=>{if(y>>i&1)s^=c});return par(s&x)};
+function fill(){const R=+$('R').value,[a,b]=R===8?[32,64]:[32,16],N=2**R,mk=(z)=>{const o=[];for(let p=1;p<N;p++)if(B(R,p,z)&&p<(p^z))o.push(p);return o};$('p').innerHTML=mk(a).map(p=>`<option value="${p}">${p} and ${p^a}</option>`).join('');$('r').innerHTML=mk(b).map(p=>`<option value="${p}">${p} and ${p^b}</option>`).join('');$('p').value=R===8?3:1;$('r').value=R===8?4:6;four()}
+function four(){const R=+$('R').value,[a,b]=R===8?[32,64]:[32,16],N=2**R,p=+$('p').value,r=+$('r').value,q=p^a,s=r^b,m=[[p,r],[p,s],[q,r],[q,s]].map(([x,y])=>B(R,x,y)),n=m.reduce((x,y)=>x+y,0);
+ $('cells').innerHTML=`<b></b><b>${r}</b><b>${s}</b><b>${p}</b><span class="${m[0]?'on':''}">${m[0]?'other':'silent'}</span><span class="${m[1]?'on':''}">${m[1]?'other':'silent'}</span><b>${q}</b><span class="${m[2]?'on':''}">${m[2]?'other':'silent'}</span><span class="${m[3]?'on':''}">${m[3]?'other':'silent'}</span>`;
+ const ind=new Set([p,q,r,s]).size===4;$('v4').textContent=!ind?'The two pairs share a maker: this rule does not speak of it.':n===4?'The two orders differ by the sign −1.':n===0?'The two orders are the same: sign +1.':'No one sign: part passes with +1 and part with −1.';
+ let c={0:0,4:0,m:0};for(let x=1;x<N;x++)if(B(R,x,a))for(let y=1;y<N;y++)if(B(R,y,b)){const k=B(R,x,y)+B(R,x,y^b)+B(R,x^a,y)+B(R,x^a,y^b);c[k===0?0:k===4?4:'m']++}
+ $('w4').textContent=`What was made stays ${a} and ${b}, and they are ${B(R,a,b)?'other':'silent'} to each other. So no reading of them shows which of these it is.`;$('t4').innerHTML=`<table><tr><th>All ways to make ${a} and ${b}</th><th>number</th></tr><tr><td>all four other: sign −1</td><td>${c[4]}</td></tr><tr><td>all four silent: sign +1</td><td>${c[0]}</td></tr><tr><td>mixed: no one sign</td><td>${c.m}</td></tr></table>`}
+$('c').onchange=one;$('n').oninput=one;$('R').onchange=fill;$('p').onchange=four;$('r').onchange=four;const all=()=>{one();net();four()};fill();all();matchMedia('(prefers-color-scheme:dark)').addEventListener("change",all);let w0=innerWidth;addEventListener("resize",()=>{if(innerWidth!==w0){w0=innerWidth;one();net()}});
+window.ATLAS={prices,reply,B};
+</script></body></html>
