@@ -138,7 +138,7 @@ Section 10's bill, counted in the pinned `Seam.obl`:
 - the first table's turns, and its native assignments up to the same 28 in every row (2 per session, my reading);
 - root visits 96 and 11,034;
 - the formulas 6k, 2r + 6k and 2r + 6r + 6k + 1;
-- section 7's allowances (50,913 calls), 34 writes, 784 bank turns, and the orbit costs 269,824 / 538,594 / 5,396,480. | derived (as reconciliation; the per-request and setup prices are stated inputs) | `b20_checks.py` |
+- section 7's allowances (50,913 calls), 34 writes, 784 bank turns, and the orbit costs 269,824 / 538,594 / 5,396,480. | derived (the per-request and setup prices are themselves counted in F7) | `b20_checks.py` |
 | F6 | **The entropy appendix**, from the pinned phases (the same 512 inputs as Report 19):
 - 1,057 / 77 / 3 / 3 / 1 balanced tag subsets for one to five tests, with minimum private alternatives 16 / 16 / 48 / 48 / 64;
 - the unique two-test partition, with masses 122 / 120 / 134 / 136 and lag-2 excesses 26 / −4 / −18 / −4;
@@ -146,7 +146,12 @@ Section 10's bill, counted in the pinned `Seam.obl`:
 - no one-gate release survives both tests;
 - readers 15 and 60 are each fair but not jointly;
 - the refusal area 114/121. | derived | `b20_checks.py` |
-| F7 | The per-request and setup prices themselves (the native emission counts), and the historical Dwire and Blueprint 19 totals. | not rechecked (measured on emitted programs) | open |
+| F7 | **The per-request and setup prices, counted in the 32 pinned emitted programs** (16 kinds at ranks six and eight):
+- turns (a braid counts one) = setup 144 or 176, plus COST.md's per-request price;
+- assignments = setup + per-request + 2, the same 2 per session that accounts for the constant 28 in the totals;
+- Origin adds 4r + 2 turns;
+- the dual program's comparisons are setup plus 3r. | derived | `b20_checks.py` |
+| F8 | The historical Dwire and Blueprint 19 totals. | not rechecked (older pinned data) | open |
 
 ## G. New results of this lane (J)
 
@@ -177,7 +182,7 @@ Section 10's bill, counted in the pinned `Seam.obl`:
 Nothing here stipulates a physical reference, an occurrence scheduler, a probability law or a Hilbert geometry. Where a reference or a record appears, it is marked **supplied**.
 
 **Open for this lane.**
-- F7: Blueprint 20's measured emission prices.
+- F8: the historical Dwire and Blueprint 19 totals, which Blueprint 20 cites for comparison.
 - A signed structure that the fixtures themselves supply. Section K shows that resident uniformity leaves only two structures, and that neither makes the actual receipts valid parents.
 
 ## K. The native acceptance battery (second pass, Jan 1, 2027)

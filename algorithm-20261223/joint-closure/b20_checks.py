@@ -39,6 +39,31 @@ report("root visits: 96 = 8 x 6 + 6 x 8 captures for the sealed rows, 11,034 = 9
 report("per-request turns: three ingress round trips cost 6k (30 and 24, with k = 5 and 4 lift actors); a fresh tagged scalar costs 2r + 6k (42 and 40); a staggered live echo costs 2r + 6r + 6k + 1 (79 and 89); serial six trades the correction turn for five extraction turns (83)",
        (6 * 5, 6 * 4) == (30, 24) and (2 * 6 + 30, 2 * 8 + 24) == (42, 40) and (2 * 6 + 36 + 30 + 1, 2 * 8 + 48 + 24 + 1) == (79, 89) and 79 - 1 + 5 == 83
        and '$2r+6r+6k+1$' in cost and '| Prepared lift actors / axis XORs | 5 / 13 | 4 / 10 |' in cost)
+
+# ---------- A2. the per-request prices, counted in the 32 emitted native programs ----------
+def prog_stats(t):
+    stm, buf = [], ''
+    for l in t.split('\n'):
+        l = l.split('#')[0].rstrip()
+        if not l.strip(): continue
+        buf += (' ' if buf else '') + l.strip()
+        if buf.count('(') + buf.count('[') + buf.count('{') == buf.count(')') + buf.count(']') + buf.count('}'): stm.append(buf); buf = ''
+    return t.count('turn(') + t.count('braid('), sum(1 for x in stm if re.match(r'^(read\s+|line\s+|case\s+|word\s+)?\w+\s*=', x)), t.count('compare(')
+prices = {'Sealeddualdata': ((0, 137), (0, 161)), 'Sealedstaggerdata': ((30, 206), (24, 218)), 'Sealedparalleldata': ((30, 206), (24, 218)), 'Sealedserialdata': ((30, 206), (24, 218)),
+          'Freshdualdata': ((42, 574), (40, 740)), 'Livestaggerdata': ((79, 667), (89, 847)), 'Liveparalleldata': ((79, 667), (89, 847)), 'Liveserialdata': ((83, 685), (89, 847)),
+          'Strictstaggerdata': ((91, 769), (121, 989)), 'Sealedstaggerreuse': ((151, 602), (179, 672)), 'Sealedparallelreuse': ((151, 602), (179, 672)), 'Sealedserialreuse': ((153, 670), (179, 672)),
+          'Livestaggerreuse': ((163, 970), (195, 1194)), 'Liveparallelreuse': ((163, 970), (195, 1194)), 'Liveserialreuse': ((165, 1038), (195, 1194)), 'Origin': ((26, None), (34, None))}
+rows_ok = []; mism = []
+for name, pr in prices.items():
+    for rk, (pt, pa) in zip((6, 8), pr):
+        tt, aa, cc = prog_stats(blob(f'new/blueprint-lease/native/E{rk}{name}.obl'))
+        ok_t = tt == setup[rk][0] + pt; ok_a = pa is None or aa == setup[rk][1] + pa + 2
+        rows_ok.append(ok_t and ok_a)
+        if not (ok_t and ok_a): mism.append((name, rk, tt, aa))
+dual_cmp = [prog_stats(blob(f'new/blueprint-lease/native/E{rk}Sealeddualdata.obl'))[2] for rk in (6, 8)]
+report("the emitted programs: in all 32 request programs (16 kinds at ranks six and eight) the turn count (a two-slot braid counts one turn, as COST.md says) equals the setup (144 or 176) plus COST.md's per-request price, and the assignment count equals setup plus per-request assignments plus 2, the same 2 per session as in the totals; Origin adds 4r + 2 turns; the dual program's comparisons are setup (561, 692) plus 3r",
+       all(rows_ok) and len(rows_ok) == 32 and dual_cmp == [561 + 18, 692 + 24] and 'One explicit `produce` costs one' in cost and 'A two-slot `braid` contributes one turn' in cost, str(mism) if mism else "")
+
 alw = {'E6': (31, 12288), 'U6': (1111, 12288), 'E8': (93, 12288), 'U8': (93, 12288), 'stochastic': (433, 0)}
 report("section 7: allowances 12,319 / 13,399 / 12,381 / 12,381 / 433 sum to the 50,913 scalar calls; 12,288 = 8 orbits x 512 phases x 3; five captures write 6+6+8+8+6 = 34 originals; the bank turns are 144+144+176+176+144 = 784",
        sum(a + b for a, b in alw.values()) == 50913 and 8 * 512 * 3 == 12288 and 6 + 6 + 8 + 8 + 6 == 34 and 144 * 3 + 176 * 2 == 784
