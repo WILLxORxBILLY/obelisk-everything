@@ -307,3 +307,6 @@ For problem 3, and for the audit's open point which class of things an experienc
 - **Averaged over the things of one depth it goes to even;** over the things of one size it does not (4.3 to 1 for two linked pairs; `checks/BehindScan.py`).
 - **Exact law:** the sign of a thing's square tells whether an odd or an even number of start things went into it (`square_is_size`), so at each size some meanings never occur.
 - **So the choice of the class is the measure.** Depth comes with one moment for all. Without that, the core does not choose.
+- **Step 318 rechecked here** (`59470ba66`: `Behind.lean` 7, `BehindScan.py` as logged, `77a_square_tells_size` 26 judgments; `78a_any_two_can_meet` 121 after the rename): the share in a thing's past is even by depth, not by size, and a thing's square is (−1)^(size−1).
+- **Step 244 rechecked here** (Maldacena, `1f253c80b`, `sign-outcome/replay.sh --visual` all PASS): the sign is never an outcome natively (`SignOutcome.blind`; countermodel U = e f, V = f e). Its value is a held fact of the cross parents (`parents_carry`). The two-sector control adds the literal action, not the comparison.
+- **Prefix clash again:** `checks/obl/` has `77a_square_tells_size` (step 318) and `77a_sign_not_an_outcome` (step 244).

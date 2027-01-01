@@ -463,7 +463,13 @@ So the native condition is: full form, and the four parent grades do not add up 
   - it goes on (`Forced.meeting_goes_on`);
   - the native minus is forced (`Both.all_brings_it`);
   - the sign is in the record, with a native reference (steps 100, 282, 286).
-- **Not given:** an order (`Forced.any_beginning`), or one moment for all (`Part.part_of_a_round`). Reading a sign as an outcome stays supplied.
+- **Not given:** an order (`Forced.any_beginning`), or one moment for all (`Part.part_of_a_round`).
+- **The sign, settled natively both ways** (Maldacena, step 244, `1f253c80b`; `sign-outcome/replay.sh --visual` all PASS here: `SignOutcome.lean` as logged, the scan, `77a_sign_not_an_outcome.obl` with 7 of 7 reversed judgments refused, plate, page and sums):
+  - **As an outcome: no, natively.** A native run reads alike for any two words that turn every held thing alike, so it never tells V = −U from V = U (`SignOutcome.blind`, no axioms). The smallest countermodel is on the chart 1, 2, 7, 11 of the linked world: U = e f, V = f e (`collision`, `no_native_reading`).
+  - **As a value: yes, a held fact of the cross parents.** [x1, x3] against [x3, x1] is "opposite" just when the lifts anticommute (`parents_carry`). Under H-all both orders are held.
+  - **What the two-sector control adds** is the literal action, not the comparison (`two_sector`). Whether a carrier for it can come from the primitives is open.
+
+  So the "signed reference" row splits. Its value is derived. Observing it in what the words do is impossible natively and needs a carrier for the literal action.
 
 **Hard problem 2 (one common implementation).**
 - **The native condition on the handoff's fixtures** (Turok Common_11, 14d): full form, and the four parent grades do not add up to nothing. There the ±1 is the sign of the ordered product of the lifts.
@@ -473,8 +479,8 @@ So the native condition is: full form, and the four parent grades do not add up 
 **Hard problem 3 (measure and geometry).**
 - **Measure: the class is the measure.**
   - Counted by depth, the completed measure is even in linked frames (step 162).
-  - Reported by Pusey (step 318, waiting for Billy): averaged over the things of one depth, the share in a thing's past goes to even (0.99 to 1.01 times even at depth 100). Averaged over one size, it does not (0.40 to 1.73 times even, 4.3 to 1). Behind this is an exact law: if every start thing squares to plus, a thing of size s squares to (−1)^(s−1), so at even sizes 6 of the 15 meanings occur and at odd sizes the other 9 (`square_is_size`).
-  - On step 58's bare pair (Pusey, reported), the depth average of a thing's past does *not* swing as the complete shares do. From depth 60 to 799 it is within 0.02 of even at 713 of 740 depths, with four short spells off by up to 0.12 (near depths 100, 195, 380 and 755), which should recur as the depth doubles (by hand). So for pasts, depth is nearly even without linking; linking matters for the complete shares.
+  - Pusey, step 318 (landed at `59470ba66`; rechecked here: `Behind.lean` 7 theorems as logged, `BehindScan.py` as logged, `77a_square_tells_size.obl` 26 judgments, each refused when flipped alone): averaged over the things of one depth, the share in a thing's past goes to even (0.99 to 1.01 times even at depth 100). Averaged over one size, it does not (0.40 to 1.73 times even, 4.3 to 1). Behind this is an exact law: if every start thing squares to plus, a thing of size s squares to (−1)^(s−1), so at even sizes 6 of the 15 meanings occur and at odd sizes the other 9 (`square_is_size`).
+  - On step 58's bare pair (step 318), the depth average of a thing's past does *not* swing as the complete shares do. From depth 60 to 799 it is within 0.02 of even at 713 of 740 depths, with four short spells off by up to 0.12 (near depths 100, 195, 380 and 755), which should recur as the depth doubles (by hand). So for pasts, depth is nearly even without linking; linking matters for the complete shares.
   - Both counts can be read off the things, and they disagree. What could pick depth: it is the least count that puts each thing after its makers (step 176). Whether "least" is a reason or only a description is Billy's to say.
   - Whether the share on the way goes to even is an end question (item 3 above).
 - **Geometry.** One demand (a cut brings the least price) and one reading (P2 for prices) give H-near and squared gaps (14c). The reading is one line more unless a price is a count of comparings.
