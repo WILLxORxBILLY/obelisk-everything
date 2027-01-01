@@ -14,7 +14,7 @@ int main(int argc,char**argv){
  long n=0;
  for(int i=12;i<=13;i++)for(int j=i;j<=13;j++){
   uint32_t a[2];
-  assert(f.read((char*)a,8) && a[0]==i*734-i*(i-1)/2+j-i && a[1]<=10000);
+  assert(f.read((char*)a,8) && a[0]==uint32_t(i*734-i*(i-1)/2+j-i) && a[1]<=10000);
   vector<unsigned char> b(a[1]);assert(f.read((char*)b.data(),a[1]));
   assert((_mm_getcsr()&0xe040)==0x4000);feclearexcept(FE_ALL_EXCEPT);
   Checker q{b};Taylor t;Box z[]={grid[i],grid[j]};

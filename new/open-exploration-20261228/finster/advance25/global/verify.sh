@@ -13,7 +13,7 @@ ulimit -c 0
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-4}
 cp bound.h read.cpp "$w/wide/"
 cp -r "$w/wide" "$w/final"
-patch --fuzz=0 "$w/final/bound.h" <half.patch
+patch -s --fuzz=0 "$w/final/bound.h" <half.patch
 sed '/^int main(/,$d' read.cpp >"$w/final/parser.h"
 cp last.cpp "$w/final/"
 sh "$w/final/build" "$w/last" "$w/final/last.cpp"
