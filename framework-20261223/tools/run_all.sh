@@ -157,8 +157,12 @@ report "checks/ellis/computed/ends.awk on families12 (run 74: where the news goe
 out=$(awk -f "$FW/checks/ellis/computed/supply.awk" "$FW/checks/ellis/computed/long20" "$FW/checks/ellis/computed/families12" 2>&1); rc=$?
 [ "$out" = "$(cat "$FW/checks/ellis/computed/supply.log")" ] || rc=1
 report "checks/ellis/computed/supply.awk (run 74: the shape with long news supplied)" $rc "$(echo "$out" | sed -n 5p)"
-out=$(bash "$FW/closure/replay.sh" 2>&1); rc=$?
+out=$(OBL="$OBL" bash "$FW/closure/replay.sh" 2>&1); rc=$?
 report "closure/replay.sh (primitive closure audit: cross signs, .obl X1 to X3, plate, Lean if set)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
+out=$(LEAN="$(command -v lean)" OBL="$OBL" bash "$FW/coherent-source/replay.sh" 2>&1); rc=$?
+report "coherent-source/replay.sh (step 232, Maldacena session)" $rc "$(echo "$out" | tail -1)"
+out=$(OBL="$OBL" bash "$FW/../new/primitive-closure/replay.sh" --no-browser 2>&1); rc=$?
+report "new/primitive-closure/replay.sh (Lincoln session, joint handoff: both orders or a minus, never both)" $rc "$(echo "$out" | tail -1)"
 
 # 5. every quote from a local source must match word for word (Drive quotes have no local copy)
 (cd "$REPO" && python3 -I "$HERE/quote_check.py" "$WORK/extras" | head -1)

@@ -79,7 +79,7 @@ My answer is a sharp countermodel for each part, and one reduction.
 **What is supplied and what is open:**
 - **Supplied: the reading of the sign as an effect.** The cover's section 5 needs a supplied common two-sector control and a same-action reference. Nothing in the primitives gives that. Without it, an ordinary signed readout cannot see the ±, as the cover says.
 - **Open: mixed matrices and adjacent contacts.** When the cross matrix is mixed, or contacts share a parent, the sign is not a reordering sign. Braid relations then enter (the cover, section 2). The theorem above does not cover them.
-- **My reading [Mine].** The sign's value needs source identity (part 2 of section 1), not a new source. Whoever keeps the parents and the order of calls can predict the outcome of the anchored interference test without doing it. To *observe* the sign needs a supplied reference. To *predict* it does not.
+- **My reading [Mine].** The sign's value needs source identity (part 2 of section 1), not a new source. Whoever keeps the parents and the order of calls can predict the outcome of the anchored interference test without doing it, provided the two routes of that test keep no record of the order. (The Lincoln session's point: if the routes keep the order, as Origin's handoff does by the displaced value, no sector is empty and there is no outcome to predict.) To *observe* the sign needs a supplied reference. To *predict* it does not.
 
 ## 4. Progress: selection is not enactment (two independent proofs agree)
 
@@ -135,3 +135,21 @@ Run `closure/replay.sh`. It:
 - Shared ledger: `framework-20261223/SHARED.md`, section "Primitive closure audit (Jan 1)".
 - Handoff: the pinned file above. Peer heads as pinned in section 0.
 - Checks already on this branch and used here: `checks/Happen.lean`, `Two.lean`, `Audit46.lean`, `EllisMeasure.lean` and `turok/obl/Common_7_Order.obl`.
+
+## 10. After the peers (Jan 1, later)
+
+Three more lanes published on the same question. All are rechecked here, and none changes sections 2 to 7. Each adds to them.
+
+- **Step 232, the Maldacena session** (`framework-20261223/coherent-source/`; its `replay.sh` passes here in all six parts, including the browser test).
+  - What two contacts make, compared, is the sum of the four cross comparisons (`cross_sum`).
+  - If the two made things are other, the pattern is mixed (`other_forces_mixed`).
+  - The same made things can come from silent, all-other or mixed parents. So the made things do not decide the class, and the parents do.
+  - Pairs alone never give a chart with two contacts, so there is no phase bit. Only linked starts carry it.
+- **The Lincoln session** (branch `claude/lincoln-primitive-closure-20270101` at `3f8d14c51`, merged here; `new/primitive-closure/`; its `replay.sh` gives ALL PASS here).
+  - **Both orders, or a minus, never both:** if two native acts on one thing can be done in both orders, their signed words are equal. If the two acts are other, not both orders are allowed. The reason is that B(x + a, v) = 1 + 1 = 0.
+  - **The consequence:** the minus of the contact proofs, and of section 3 here, is the minus of the supplied literal sums. Native making never puts it between two orders that can both happen.
+  - Inside one making, [u, v] is minus [v, u]. Under a law that treats the two makers alike, each lawful world has a twin with the other sign that reads the same (`Closure.no_sign_without_asking`).
+  - With sums, a route and a recombining supplied, who acted can be kept; who acted first cannot (`Audit47.what_may_be_kept`).
+- **The Turok session** (`checks/turok/obl/Common_8_Phase.obl`, split copies run here, 34 judgments): found apart the same boundary as section 2. On the bare four marks, M = 0110 and 1001 give one signed action.
+
+**Read together [Mine]:** section 3 gives the sign's value from the order record and the retained parents, inside the supplied literal algebra. The Lincoln session shows that native making alone never puts that sign between two allowed orders. So the signed reference is supplied twice over: once for the literal sums, and once for the comparator that reads them. This makes the section 7 row on the signed reference stronger, and does not change it.
