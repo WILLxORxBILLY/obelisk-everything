@@ -150,10 +150,10 @@
   "probe": "PROBES.lanes()",
   "hues": [
    "",
-   "atlasView.choose(atlasView.idOf(28,7),'two',true)",
+   "(()=>{const L=ATLAS.lanes.lanes,i=L.findIndex(l=>l.id==='entropy');atlasView.choose(atlasView.idOf(i,L[i].pins.length-1),'two',true)})()",
    "atlasView.openAgree()"
   ],
-  "hover": "(()=>{const t=atlasView.T3(),L=ATLAS.lanes.lanes;return [[1,0],[19,3],[28,5]].map(([i,k])=>{const [x,y]=t.where(i+'.'+k);return {x,y,want:L[i].id}})})()",
+  "hover": "(()=>{const t=atlasView.T3(),L=ATLAS.lanes.lanes;return [['Codex base',0],['open-exploration',3],['entropy',5]].map(([n,k])=>{const i=L.findIndex(l=>l.id===n),[x,y]=t.where(i+'.'+k);return {x,y,want:n}})})()",
   "keys": [
    {
     "focus": "#stage2 svg"

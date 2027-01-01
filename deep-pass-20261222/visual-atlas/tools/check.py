@@ -57,7 +57,7 @@ def data_checks():
     told = {}
     for sec in re.split(r'(?m)^(?=## )', txt):
         m = re.search(r'\bR(\d+) to R(\d+)\b[^.]*?[(;,] ?(\d+) records', sec) or re.search(r'\bR(\d+) to R(\d+)\b.*?\bTheir (\d+) records', sec, re.S)
-        if m and re.match(r'## \d+\. The \w+ (?:wave|round)', sec):
+        if m and re.match(r'## \d+\. The [\w-]+ (?:wave|round)', sec):
             told['R%s' % m.group(1), 'R%s' % m.group(2)] = int(m.group(3))
     mine = {(r['readers'][0], r['readers'][-1]): sum(per[x] for x in r['readers']) for r in meta['rounds']}
     same('records of each round and the number its own section of BACKFILL-20261231.md states', {k: mine.get(k) for k in told}, told)

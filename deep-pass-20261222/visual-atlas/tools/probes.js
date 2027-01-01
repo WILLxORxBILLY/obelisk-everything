@@ -123,7 +123,8 @@ window.PROBES = {
     V.choose(V.S.one, 'one'); T3.stage.settle();
     const P = (s) => { const [i, k] = s.split('.').map(Number); return L[i].pins[k]; };
     out.one = { drawn: T3.count(), want: { past: P(V.S.one).cut.filter((c) => c >= 0).length, ties: P(V.S.one).ties.length } };
-    V.choose(V.idOf(28, L[28].pins.length - 1), 'two'); T3.stage.settle();
+    const other = L.findIndex((l) => l.id === 'entropy');
+    V.choose(V.idOf(other, L[other].pins.length - 1), 'two'); T3.stage.settle();
     out.two = { drawn: T3.count().past, want: [V.S.one, V.S.two].map((s) => P(s).cut.filter((c) => c >= 0).length) };
     V.S.two = null; V.choose(V.S.one, 'one'); T3.stage.settle();
     V.openAgree();

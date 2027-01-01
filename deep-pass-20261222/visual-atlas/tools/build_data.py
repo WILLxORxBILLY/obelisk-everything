@@ -32,7 +32,7 @@ def rounds():
     secs = re.split(r'(?m)^(?=## \d+\. )', txt)
     who, head = {}, {}
     for s in secs:
-        m = re.match(r'## (\d+)\. The (\w+) (wave|round)([^\n]*)', s)
+        m = re.match(r'## (\d+)\. The ([\w-]+) (wave|round)([^\n]*)', s)
         if not m:
             continue
         # two rounds are called "evening", so a section that names its own lines in the pin list ('the heads are the "evening1:" lines') is joined by that name

@@ -2,6 +2,12 @@
 
 Agent-written. Newest first.
 
+## 7. Deep pass v112
+- Took in the late-evening round of 1 January: 79 claims, 75 relations, 3,150 records, 158 pinned commits. Five new claims. None changes the verdict.
+- Three claims changed their role after audit N20, and four were reworded. The old role and the old text stand beside the new.
+- The record of reading now holds 44 lanes and 3,110 commits. Each of the 946 pairs of lanes shares a past. The claim graph has 25 "agrees" relations, and none is independent.
+- The twin worlds of O3 now say that a carrier for the literal act would be a new primitive, as the framework lane's step 256 has it.
+
 ## 6. Twin worlds
 - `twins.html`: each of the four countermodels as two boxes with the same face and a different inside. Turn both boxes at once and see the fact that the face does not show.
   - O1: one record of six acts. One world goes on, the other stops.
