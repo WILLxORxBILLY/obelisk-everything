@@ -421,7 +421,7 @@ for lab in itertools.product((0, 1, 2), repeat=8):  # each end: on side 1, on si
     SA = [k for k in range(8) if lab[k] == 1]; SB = [k for k in range(8) if lab[k] == 2]
     if SA and SB: npairs += 1; ok11 &= B(prod(SA), prod(SB)) == (odd(SA) & odd(SB))
 ok11 &= npairs == 6050
-print('11 re-parenting (all 24 signed pairs reached by turns of one parent by the other alone) keeps the number of ports; 0 ports: always 0000; each 1-port table can become 1111, orders -1 (also by own turns after a meeting with ZZI); 2 ports: never constant, orders never by a sign; on ends parity x parity, all 6050 pairs of sets:', ok11, {r: len(v) for r, v in seen.items()})
+print('11 re-parenting (all 24 signed pairs reached by turns of one parent by the other alone) keeps the number of ports; 0 ports: always 0000; each 1-port table can become 1111, orders -1 (also by own turns after a meeting with ZZI); 2 ports: never constant, orders never equal up to a sign; on ends parity x parity, all 6050 pairs of sets:', ok11, {r: len(v) for r, v in seen.items()})
 
 # 12 distinct lines suffice
 n = 2

@@ -90,7 +90,7 @@ b += text(24, 262, 'Both lines private (tables 0000 and 1111): the two orders of
 b += text(24, 282, 'of the parents put in the branches, after turns by both lines that need no branch (rooted_factor, in any ring).', 13)
 b += text(24, 302, 'A branch-conditioned word v is three signed quarter turns: by Z v (minus), by v, by Z. Every branch is a claim.', 13)
 b += text(24, 322, 'The root X ends as (-1)^M X: +1 for 0000, -1 for 1111 (55-Contact.obl: through the turns; line 9: on the sums).', 13)
-b += text(24, 346, 'One contact is enough: x twice in a branch, z in both branches. The port passes on to contact 2. With no meeting the root', 13, '#666666')
+b += text(24, 346, 'One contact is enough: x twice in a branch, z in both branches. On 1111 the port passes on to contact 2. With no meeting the root', 13, '#666666')
 b += text(24, 366, 'is silent and stays so. A branch-conditioned quarter turn is not a turn: it would send the root X to two grades.', 13, '#666666')
 open(os.path.join(HERE, 'plate-3-root.svg'), 'w').write(svg(850, 390, b, 'Rooted comparison'))
 

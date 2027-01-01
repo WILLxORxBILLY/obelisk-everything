@@ -250,8 +250,8 @@ theorem own_rank : ∀ m ∈ tables, ∀ i1 i2 j1 j2 : Fin 3, i1 ≠ i2 → j1 �
 sides, share one port. (That the orders then differ by −1 is `orders_by_parents`; for lines of one grade see CONTACT.md.) -/
 theorem sign_needs_one_port : ∀ m ∈ tables, (∃ i1 i2 j1 j2 : Fin 3, i1 ≠ i2 ∧ j1 ≠ j2 ∧
     reparent m i1 i2 j1 j2 = (true, true, true, true)) ↔ rank m = 1 := by decide
-/-- **Two ports never give a constant table**, whatever the parents. (With lines of different grade the orders then never
-be equal up to a sign; contacts that share a charge can be, see CONTACT.md §4.) -/
+/-- **Two ports never give a constant table**, whatever the parents. (With lines of different grade the orders are then never
+equal up to a sign; for contacts that share a charge they can be, see CONTACT.md §4.) -/
 theorem two_ports_not_constant : ∀ m ∈ tables, rank m = 2 → ∀ i1 i2 j1 j2 : Fin 3, i1 ≠ i2 → j1 ≠ j2 →
     const (reparent m i1 i2 j1 j2) = false := by decide
 end Contact

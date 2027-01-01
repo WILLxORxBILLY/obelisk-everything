@@ -41,6 +41,9 @@ def claim(expr, v, key=None):
     if k not in SEEN: SEEN.add(k); say(f'prove force(zero, 0, [{expr}], {v})')
 def other(a, b):
     v = B(V[a], V[b]); claim(comm(a, b), v, ('c',) + tuple(sorted((R[a], R[b])))); return v
+def expect(got, want):
+    """like assert, but never skipped: the calls that make claims must always run"""
+    if got != want: raise SystemExit(f'emit_obl: expected {want}, got {got}')
 def question(a):
     assert mul(V[a], V[a]) == ONE; claim(f'enact(enact({a}, {a}), "sign")', 0)
 def e_mul(*names):
@@ -66,7 +69,7 @@ def level(M):
     return 'scalar -1' if M[0] else 'equal'
 
 say('# 55. Two contacts and the order of their lifts. Register: F15, F16, F18. Words: word, enact. With ../checks/Contact.lean')
-say('# (25 theorems) and ../checks/contact_checks.py; written by ../contact/emit_obl.py; see ../contact/CONTACT.md and DERIVATION')
+say('# (26 theorems) and ../checks/contact_checks.py; written by ../contact/emit_obl.py; see ../contact/CONTACT.md and DERIVATION')
 say('# step 35. A contact is two parents that are other: x, y (wire 1) and z, w. Its line is their fusion. The lift (x + y)/sqrt 2')
 say('# is a sum, not a word. lift_factor: it is x times the quarter turn by the line, so its action on a word g is')
 say('# x T(g) x^-1, where T(g) = line g if g is other to the line and g otherwise; every branch below is a claim. For each of')
@@ -125,11 +128,11 @@ for M in itertools.product((0, 1), repeat=4):
         cands = ['x', 'y', z, w] if L == 'stripe' else []; found = L != 'stripe'
         if L == 'checkerboard':
             defw(f'd{k}', f'enact(lx, {lz})', mul(V['lx'], V[lz]))
-            for q in ('x', 'y', z, w): assert other(f'd{k}', q) == 0
+            for q in ('x', 'y', z, w): expect(other(f'd{k}', q), 0)
             for s in itertools.product('IXZY', repeat=3):
                 t = word(''.join(s) + 'I')
                 if B(t, V[f'd{k}']): lit(f'o{k}', ''.join(s) + 'I'); break
-            assert other(f'd{k}', f'o{k}') == 1
+            expect(other(f'd{k}', f'o{k}'), 1)
             cands = ['x', 'y', z, w, f'o{k}']
         for g in cands:
             a1 = act(lz, z, w, g, f'V{k}'); uv = act('lx', 'x', 'y', a1, f'U{k}')
@@ -180,7 +183,7 @@ for M in itertools.product((0, 1), repeat=4):
         g = branch('x', 'xr', f's{k}_0')
         if g not in PINNED:
             PINNED.add(g); defw(f'sp{k}_0', f'enact({g}, enact(e{k}_0, "inv"))', mul(V[g], inv(V[f'e{k}_0']))); equal_sign(f'sp{k}_0', 0)
-        assert other(g, z) == e
+        expect(other(g, z), e)
         defw(f's{k}_1', f'enact({z}, {g}, enact({z}, "inv"))', mul(mul(V[z], V[g]), inv(V[z])))
         g = branch('x', f's{k}_1', f's{k}_2')
         defw(f'sp{k}_2', f'enact({g}, enact(enact(s{k}_1, x), "inv"))', mul(V[g], inv(mul(V[f's{k}_1'], V['x'])))); equal_sign(f'sp{k}_2', 0)
@@ -209,38 +212,38 @@ assert counts == {'lines other': 8, 'stripe': 4, 'checkerboard': 2, 'scalar -1':
 say('# Ends of one chart (step 32): g1, g2 on one side, g3, g4 on the other, all six pairs other. The lines g1 g2 and g3 g4')
 say('# share no end, so they are silent (step 29). Take the port g1, g3 off: what is left is silent, so exactly one port.')
 for n, s in (('g1', 'XIII'), ('g2', 'YIII'), ('g3', 'ZXII'), ('g4', 'ZYII')): lit(n, s); question(n)
-for a, b in itertools.combinations(('g1', 'g2', 'g3', 'g4'), 2): assert other(a, b) == 1
+for a, b in itertools.combinations(('g1', 'g2', 'g3', 'g4'), 2): expect(other(a, b), 1)
 defw('l12', 'enact(g1, g2)', mul(V['g1'], V['g2'])); defw('l34', 'enact(g3, g4)', mul(V['g3'], V['g4']))
-assert other('l12', 'l34') == 0
-for a, b in (('l12', 'g3'), ('l12', 'g4'), ('l34', 'g1'), ('l34', 'g2')): assert other(a, b) == 0
+expect(other('l12', 'l34'), 0)
+for a, b in (('l12', 'g3'), ('l12', 'g4'), ('l34', 'g1'), ('l34', 'g2')): expect(other(a, b), 0)
 defw('g2r', 'enact(g2, g1)', mul(V['g2'], V['g1'])); defw('g4r', 'enact(g4, g3)', mul(V['g4'], V['g3']))
-for a, b in (('g2r', 'g3'), ('g1', 'g4r'), ('g2r', 'g4r')): assert other(a, b) == 0
+for a, b in (('g2r', 'g3'), ('g1', 'g4r'), ('g2r', 'g4r')): expect(other(a, b), 0)
 
 say('# A meeting from silence (table 0000). b is a question other to all four parents. It acts on both x and y: the pair')
 say('# stays, the table becomes 1111, and the line stays private. Acting on x alone breaks the pair. A go-between silent to y,')
 say('# acting on x, gives the stripe 1100, with a line that is not private.')
 lit('b', 'YYII'); question('b')
-for q in ('x', 'y', 'z0000', 'w0000'): assert other('b', q) == 1
+for q in ('x', 'y', 'z0000', 'w0000'): expect(other('b', q), 1)
 defw('xb', 'enact(i1, x, b)', mul(mul(V['i1'], V['x']), V['b'])); defw('yb', 'enact(i1, y, b)', mul(mul(V['i1'], V['y']), V['b']))
-question('xb'); question('yb'); assert other('xb', 'yb') == 1
+question('xb'); question('yb'); expect(other('xb', 'yb'), 1)
 for a in ('xb', 'yb'):
-    for q in ('z0000', 'w0000'): assert other(a, q) == 1
+    for q in ('z0000', 'w0000'): expect(other(a, q), 1)
 defw('lb', 'enact(xb, yb)', mul(V['xb'], V['yb']))
-for q in ('z0000', 'w0000'): assert other('lb', q) == 0
-assert other('xb', 'y') == 0
-lit('b2', 'ZYII'); question('b2'); assert other('b2', 'x') == 1 and other('b2', 'y') == 0
-defw('x2', 'enact(i1, x, b2)', mul(mul(V['i1'], V['x']), V['b2'])); question('x2'); assert other('x2', 'y') == 1
+for q in ('z0000', 'w0000'): expect(other('lb', q), 0)
+expect(other('xb', 'y'), 0)
+lit('b2', 'ZYII'); question('b2'); expect(other('b2', 'x'), 1); expect(other('b2', 'y'), 0)
+defw('x2', 'enact(i1, x, b2)', mul(mul(V['i1'], V['x']), V['b2'])); question('x2'); expect(other('x2', 'y'), 1)
 got = tuple(other(a, q) for a in ('x2', 'y') for q in ('z0000', 'w0000')); assert got == (1, 1, 0, 0)
-defw('l2', 'enact(x2, y)', mul(V['x2'], V['y'])); assert other('l2', 'z0000') == 1
+defw('l2', 'enact(x2, y)', mul(V['x2'], V['y'])); expect(other('l2', 'z0000'), 1)
 say('# A go-between other to x and z only (ZZI) makes table 1000: one port. The sides\' own turns then give 1111 (y turned by')
 say('# the new x, w turned by z): own turns change the table, not the number of ports')
 lit('b3', 'ZZII'); question('b3')
-assert [other('b3', q) for q in ('x', 'y', 'z0000', 'w0000')] == [1, 0, 1, 0]
+expect([other('b3', q) for q in ('x', 'y', 'z0000', 'w0000')], [1, 0, 1, 0])
 defw('x3', 'enact(i1, x, b3)', mul(mul(V['i1'], V['x']), V['b3'])); question('x3')
-assert tuple(other(a, q) for a in ('x3', 'y') for q in ('z0000', 'w0000')) == (1, 0, 0, 0)
-assert other('x3', 'y') == 1
+expect(tuple(other(a, q) for a in ('x3', 'y') for q in ('z0000', 'w0000')), (1, 0, 0, 0))
+expect(other('x3', 'y'), 1)
 defw('y3', 'enact(i1, x3, y)', mul(mul(V['i1'], V['x3']), V['y'])); question('y3')
 defw('w3', 'enact(i1, z0000, w0000)', mul(mul(V['i1'], V['z0000']), V['w0000'])); question('w3')
-assert other('x3', 'y3') == 1 and other('z0000', 'w3') == 1
-assert tuple(other(a, q) for a in ('x3', 'y3') for q in ('z0000', 'w3')) == (1, 1, 1, 1)
+expect(other('x3', 'y3'), 1); expect(other('z0000', 'w3'), 1)
+expect(tuple(other(a, q) for a in ('x3', 'y3') for q in ('z0000', 'w3')), (1, 1, 1, 1))
 print('\n'.join(out))
