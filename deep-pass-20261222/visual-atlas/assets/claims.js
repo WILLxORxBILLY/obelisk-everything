@@ -371,6 +371,7 @@
       A.section('Other relations', other.length ? h('ul', { class: 'links' }, other.map((x) => link(x.source === n.id ? x.target : x.source, x.source === n.id ? 'this claim ' + A.EDGE[x.kind].from + ' it' : 'it ' + A.EDGE[x.kind].from + ' this claim'))) : null),
       changes(n),
       n.cites.length ? A.section('Records: the exact words', cards(n.cites)) : null,
+      A.novelty(n.cites),
       A.section('Releases', n.releases.map((r) => relCard(C.releases.find((x) => x.id === r)))),
       A.section('Where this claim is written down', where(n.at, n.built_at), h('p', { class: 'note', style: 'margin-top:6px' }, `Read in the ${A.roundName(n.round).toLowerCase()}${n.also.length ? ', corrected with the ' + n.also.map((r) => A.roundName(r).toLowerCase()).join(' and ') : ''}. That is when it was collected, not when it holds.`))
     ]);

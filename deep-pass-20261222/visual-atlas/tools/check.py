@@ -54,11 +54,16 @@ def data_checks():
     same('pinned branches per round', {r['id']: r['pins'] for r in meta['rounds']}, dict(Counter(p[0] for p in P)))
     same('readers in rounds', sorted((x for r in meta['rounds'] for x in r['readers']), key=lambda s: int(s[1:])), sorted((n for n, _ in readers() if n != 'M'), key=lambda s: int(s[1:])))
     txt = read(os.path.join(DEEP, 'BACKFILL-20261231.md'))
-    for rnd, pat in (('evening', r'Their (\d+) records'), ('dawn', r'\(R20 to R26; (\d+) records'), ('morning', r'Readers R27 to R31 \((\d+) records'), ('midday', r'Readers R32 to R35 \((\d+) records')):
-        m = re.search(pat, txt)
-        want = {x for r in meta['rounds'] if r['id'] == rnd for x in r['readers']}
-        if m:
-            same('records of the %s round and the number BACKFILL-20261231.md states' % rnd, sum(per[x] for x in want), int(m.group(1)))
+    told = {}
+    for sec in re.split(r'(?m)^(?=## )', txt):
+        m = re.search(r'\bR(\d+) to R(\d+)\b[^.]*?[(;,] ?(\d+) records', sec) or re.search(r'\bR(\d+) to R(\d+)\b.*?\bTheir (\d+) records', sec, re.S)
+        if m and re.match(r'## \d+\. The \w+ (?:wave|round)', sec):
+            told['R%s' % m.group(1), 'R%s' % m.group(2)] = int(m.group(3))
+    mine = {(r['readers'][0], r['readers'][-1]): sum(per[x] for x in r['readers']) for r in meta['rounds']}
+    same('records of each round and the number its own section of BACKFILL-20261231.md states', {k: mine.get(k) for k in told}, told)
+    ok('at least six rounds state their number of records', len(told) >= 6, len(told))
+    rows = [l for l in read(os.path.join(AUDIT, 'AUDIT.md')).split('## 8. ')[1].splitlines() if l.startswith('| ') and not l.startswith(('| Lane result', '|---'))] if '## 8. ' in read(os.path.join(AUDIT, 'AUDIT.md')) else []
+    ok('every row of the literature comparison (AUDIT.md section 8) is kept word for word', ['| %s | %s | %s |' % (r['result'], r['nearest'], r['same']) for r in cl['novelty']] == rows, '%d rows' % len(rows))
     say()
     say('1b. Edit history: old text is kept beside the new')
     H = cl['history']
@@ -154,7 +159,7 @@ def place_checks(name, L, lay):
     ok('%s layout: higher means a higher storey, then a higher support level, and nothing else' % name, not wrong, wrong[:4] or 'levels %s' % sorted({v for v in up.values()}))
     ok('%s layout: the levels shown are the levels of the graph' % name, all(lay['level'][i] == up[i][1] for i in cards))
     plane = {r: x['at'] for r, x in palette.C['colour']['roles'].items()}
-    order = ['backfill', 'evening', 'night', 'dawn', 'morning', 'midday']
+    order = list(dict.fromkeys(p[0] for p in pins()))
     key = lambda i: (-plane[N[i]['status']][0], -plane[N[i]['status']][1], order.index(rnd[i]), short[i].lower(), i)
     wrong = []
     for box in {(up[i], N[i]['obligation']) for i in cards}:

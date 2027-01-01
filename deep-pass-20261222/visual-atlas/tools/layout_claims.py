@@ -18,7 +18,7 @@ from common import *
 OBS = ['O1', 'O2', 'O3', 'O4']
 BEAMS = ('Q', 'Q-join')
 PLANE = {r: x['at'] for r, x in jload(os.path.join(HERE, 'encodings.json'))['colour']['roles'].items()}
-ROUNDS = ['backfill', 'evening', 'night', 'dawn', 'morning', 'midday']
+ROUNDS = [r['id'] for r in read_js('meta.js')['rounds']]         # in the order of PINNED-COMMITS.tsv
 
 
 def levels(nodes, edges):
@@ -89,16 +89,16 @@ def place(nodes, edges, cols):
     return dict(pos=pos, C=c, R=R, colof=colof, cols=cols, beamrow={r[1]: i for i, r in enumerate(R) if r[0] != 'cards'}, band=st, level=lev)
 
 
-def grids(nodes, edges, ratio, keep=12):
-    """how many columns each obligation gets is not a fact, so it may be chosen for short and uncrossed wires: the best few sheets by empty space and shape"""
+def grids(nodes, edges, ratio, firm, keep=12):
+    """how many columns each obligation gets is not a fact, so it may be chosen for short and uncrossed wires: the best few sheets by empty space and shape. 'firm' is how much the shape of the sheet counts"""
     _, _, boxes, bars, kinds = boxes_of(nodes, edges)
     out = []
     for cols in itertools.product(range(1, 4), range(1, 4), range(2, 7), range(1, 5)):
         c = dict(zip(OBS, cols))
         n = sum(lines_of(boxes, kinds, c).values())
-        w, h = sum(cols) * 250 + 124, n * 92 + 200 + 50 * len(bars)
+        w, h = sum(cols) * 232 + 460, n * 88 + 240 + 50 * len(bars)          # close to the sizes that geometry() gives
         empty = n * sum(cols) - sum(map(len, boxes.values()))
-        out.append((empty * .6 + 22 * abs(math.log(w / h / ratio)), cols))
+        out.append((empty * .6 + firm * abs(math.log(w / h / ratio)), cols))
     return [dict(zip(OBS, c)) for _, c in sorted(out)[:keep]]
 
 
@@ -466,13 +466,13 @@ def final(job):
 
 
 def trial(job):
-    nodes, edges, cols, ratio = job
+    nodes, edges, cols, ratio, firm = job
     L = place(nodes, edges, cols)
     sol = route(L, edges)
     g = geometry(L, edges, sol, seed=1, patience=30)
     length = sum(abs(a[0] - b[0]) + abs(a[1] - b[1]) for p in g['paths'] for a, b in zip(p, p[1:]))
     empty = sum(1 for r in L['R'] if r[0] == 'cards') * L['C'] - len(L['pos'])
-    return g['crossings'] + .25 * sum(len(p) - 2 for p in g['paths']) + length / 900 + .5 * empty + 30 * abs(math.log(g['w'] / g['h'] / ratio)), tuple(cols.values()), g['crossings'], (g['w'], g['h']), L, sol
+    return g['crossings'] + .25 * sum(len(p) - 2 for p in g['paths']) + length / 900 + .5 * empty + firm * abs(math.log(g['w'] / g['h'] / ratio)), tuple(cols.values()), g['crossings'], (g['w'], g['h']), L, sol
 
 
 def main():
@@ -488,12 +488,12 @@ def main():
     except (OSError, ValueError):
         pass
     big = dict(card=(250, 104), beam=74, bar=50, margin=150, gutter=28, channel=28, step=8)
-    sheets = {'screen': (1.2, {}), 'print': (1.75, big)}     # the shape of half a window, and the shape of a wide page
+    sheets = {'screen': (1.2, 120, {}), 'print': (1.6, 30, big)}     # half a window, where the shape decides how large the words are; and a wide page
     with Pool(min(4, os.cpu_count() or 1)) as pool:
-        jobs = [(k, (nodes, edges, c, r)) for k, (r, _) in sheets.items() for c in grids(nodes, edges, r)]
+        jobs = [(k, (nodes, edges, c, r, f)) for k, (r, f, _) in sheets.items() for c in grids(nodes, edges, r, f)]
         res = pool.map(trial, [j for _, j in jobs], chunksize=1)
         pick = {k: min((t for (q, _), t in zip(jobs, res) if q == k), key=lambda t: t[:2]) for k in sheets}
-        fin = [(k, (pick[k][4], edges, pick[k][5], s, dict(patience=260, **kw))) for k, (_, kw) in sheets.items() for s in range(1, 9)]
+        fin = [(k, (pick[k][4], edges, pick[k][5], s, dict(patience=260, **kw))) for k, (_, _, kw) in sheets.items() for s in range(1, 9)]
         res = pool.map(final, [j for _, j in fin], chunksize=1)
         out = {k: min((t for (q, _), t in zip(fin, res) if q == k), key=lambda t: t[0])[1] for k in sheets}
     L = pick['screen'][4]

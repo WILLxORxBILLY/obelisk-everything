@@ -12,7 +12,7 @@ from collections import OrderedDict, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 
-ROUND_TITLES = {'backfill': 'First fold-in'}  # every other round is named after its prefix in PINNED-COMMITS.tsv
+ROUND_TITLES = {'backfill': 'First fold-in'}  # every other round has the name of its section in BACKFILL-20261231.md
 
 
 def lineno(text, needle, start=0):
@@ -32,21 +32,26 @@ def rounds():
     secs = re.split(r'(?m)^(?=## \d+\. )', txt)
     who, head = {}, {}
     for s in secs:
-        m = re.match(r'## (\d+)\. The (\w+) (?:wave|round)([^\n]*)', s)
+        m = re.match(r'## (\d+)\. The (\w+) (wave|round)([^\n]*)', s)
         if not m:
             continue
-        name = m.group(2).lower()
-        head[name] = (int(m.group(1)), 'The %s %s' % (m.group(2), m.group(0).split(' ')[4] if len(m.group(0).split(' ')) > 4 else 'round'), m.group(3).strip(' ()'))
+        # two rounds are called "evening", so a section that names its own lines in the pin list ('the heads are the "evening1:" lines') is joined by that name
+        own = re.search(r'the heads are the "(\w+):" lines', s)
+        name = own.group(1) if own else m.group(2).lower()
+        head[name] = (int(m.group(1)), '%s %s' % (m.group(2).capitalize(), m.group(3)), m.group(4).strip(' ()'))
         rm = re.search(r'\bR(\d+) to R(\d+)\b', s)
         if rm:
             who[name] = list(range(int(rm.group(1)), int(rm.group(2)) + 1))
+    lost = [r for r in order if r not in head and r != 'backfill'] + [r for r in head if r not in order]
+    if lost or len({v[1] for v in head.values()}) != len(head):
+        raise SystemExit('rounds of PINNED-COMMITS.tsv and sections of BACKFILL-20261231.md do not match one to one: %s' % (lost or head))
     first = min((v[0] for v in who.values()), default=10)
     who['backfill'] = list(range(1, first))
     out = []
     for r in order:
         n = sum(1 for p in pins() if p[0] == r)
         ln = lineno(txt, '## %d. ' % head[r][0]) if r in head else lineno(txt, '## 1. What arrived')
-        out.append(dict(id=r, title=ROUND_TITLES.get(r, r.capitalize() + ' round'), when=head[r][2] if r in head else 'Dec 31, files of 13:54 to 15:01 UTC and branches of Dec 28 to 31',
+        out.append(dict(id=r, title=ROUND_TITLES.get(r) or head[r][1], when=head[r][2] if r in head else 'Dec 31, files of 13:54 to 15:01 UTC and branches of Dec 28 to 31',
                         readers=['R%d' % k for k in who.get(r, [])], pins=n, source='%s:%d' % (rel(os.path.join(DEEP, 'BACKFILL-20261231.md')), ln or 1)))
     return out
 
@@ -146,12 +151,18 @@ def cites(*texts):
     return out
 
 
-def node_round(n, names, first):
+def node_round(n, rnds, first):
     """The round whose readers brought the claim in. Claims of the first edition of the graph belong to the audit of the Dec 31 handoff,
-    which read the night round (AUDIT.md section 0). For later claims it is the first round named in their own 'sources' field. Computed here."""
-    w = [x.lower() for x in re.findall(r'\b([A-Za-z]+) \(', n['sources'])]
-    hit = [x for x in w if x in names and x != 'backfill']
-    return ('night', hit) if first or not hit else (hit[0], hit[1:])
+    which read the night round (AUDIT.md section 0). For a later claim it is the round of the first record that its own 'sources' field cites,
+    and the word in that field must be the word in the round's title. Computed here."""
+    hit = []
+    for word, ids in re.findall(r'\b([A-Za-z]+) \(([^)]*)\)', n['sources']):
+        of = [r for i in re.findall(r'\bR\d+(?=-\d)', ids) for r in rnds if i in r['readers'] and r['title'].lower().startswith(word.lower())]
+        hit += [of[0]['id']] if of and of[0]['id'] not in hit else []
+    own = first or (not hit and re.match(r'(?:[RPC]\d+\b|handoff|this audit)', n['sources']))       # a claim of a release that the audit read
+    if not own and not hit:
+        raise SystemExit('no round found for the new claim %s: %s' % (n['id'], n['sources']))
+    return ('night', hit) if own else (hit[0], hit[1:])
 
 
 AUDIT_OF = re.compile(r'audits? (N\d+)')
@@ -237,13 +248,13 @@ def build_claims(recs, rnds):
             lvl[i] = max([base] + [level(s) + 1 for s in ins[i]])
         return lvl[i]
 
-    nodes, names = [], {r['id'] for r in rnds}
+    nodes = []
     hist, eds = history()
     first = {n['id'] for n in eds[0]['dag']['nodes']}
     replies = [k for k in dag if k.endswith('replies')]
     for n in dag['nodes']:
         x = notes.get(n['id'], {})
-        rnd, later = node_round(n, names, n['id'] in first)
+        rnd, later = node_round(n, rnds, n['id'] in first)
         rk = x.get('recheck') or ('none' if not n['checked_here'] else 'unreviewed')
         nodes.append(dict(n, short=x.get('short') or '', tex=x.get('tex', ''), recheck=rk, recheck_why=x.get('why', ''), round=rnd, also=later, level=level(n['id']), changes=len({c['version'] for c in hist['nodes'].get(n['id'], [])}),
                           premises=sorted(s for s in up(n['id']) if byid[s]['status'] == 'supplied'), cites=cites(n['sources'], n['evidence'], n['checked_here']),
@@ -269,6 +280,13 @@ def build_claims(recs, rnds):
         m = re.match(r'\| (`tools/|— )([^|]*) \| ([^|]+) \| (.+) \|$', l)
         if m:
             checks.append(dict(tool=(m.group(1) + m.group(2)).strip(), what=m.group(3).strip(), result=m.group(4).strip(), at='%s:%d' % (rel(os.path.join(AUDIT, 'AUDIT.md')), i)))
+    # the novelty rows of AUDIT.md section 8: what is published elsewhere, per lane result. Each row is that audit's reading.
+    novelty, inside = [], False
+    for i, l in enumerate(aud.splitlines(), 1):
+        inside = l.startswith('## 8.') or (inside and not l.startswith('## '))
+        m = re.match(r'\| (.+?) \| (.+?) \| (.+) \|$', l) if inside else None
+        if m and not m.group(1).startswith(('Lane result', '---')):
+            novelty.append(dict(result=m.group(1), nearest=m.group(2), same=m.group(3), cites=cites(m.group(1)), at='%s:%d' % (rel(os.path.join(AUDIT, 'AUDIT.md')), i)))
     verdict = next((l.strip('* ') for l in aud.splitlines() if l.startswith('**Verdict of this audit:')), '')
     open_line = next((l for l in aud.splitlines() if l.startswith('**What stays open**')), '')
     want = set()
@@ -295,7 +313,7 @@ def build_claims(recs, rnds):
                     if r['id'] in want and r['id'] not in cited:
                         finds[r['id']] = dict(id=r['id'], severity=r['severity'], section=r['section'], claim=r['claim'], problem=r['problem'], fix=r['fix'], at='%s:%d' % (rel(os.path.join(adir, f)), i))
     missing = sorted(w for w in want if w not in cited and w not in finds)
-    return dict(title=dag['title'], obligations=dag['obligations'], status=status, checks=checks, verdict=verdict, open=open_line, nodes=nodes, edges=edges, releases=releases, replies=[dict(r, group=k) for k in replies for r in dag[k]], history=hist, records=cited, findings=finds, unresolved=missing)
+    return dict(title=dag['title'], obligations=dag['obligations'], status=status, checks=checks, verdict=verdict, open=open_line, novelty=novelty, nodes=nodes, edges=edges, releases=releases, replies=[dict(r, group=k) for k in replies for r in dag[k]], history=hist, records=cited, findings=finds, unresolved=missing)
 
 
 def main():

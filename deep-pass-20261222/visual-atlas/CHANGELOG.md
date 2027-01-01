@@ -2,6 +2,14 @@
 
 Agent-written. Newest first.
 
+## 4. Deep pass v110 and v111
+- Took in the afternoon and evening rounds of 1 January: 74 claims, 70 relations, 2,922 records, 139 pinned commits. Eleven new claims. None changes the verdict.
+- Shown as corrected, with the old text beside the new: seven reworded claims (audits N18 and N19), and one claim that moved from O1 to O2. My short labels of four claims now carry their condition, such as "on one supplied tape".
+- Two rounds are both called "evening": the wave of 31 December and the round of 1 January. The atlas now tells them apart by their own lines in the pin list. My first build mixed them up, and the checks caught it.
+- New in a claim's panel: the nearest published work, from section 8 of the joint audit, with links to each paper. It is that audit's reading, and the panel says so.
+- The ring exhibit now says that the ring has no chords.
+- Pictures on the home page are stored without loss. Lossy storage had bent the hue of thin lines, and a hue is a fact here.
+
 ## 3. Every mark carries one fact; the algebra as solid objects
 Billy's rule, 1 January 2027: "ALL COLORS AND REPRESENTATIONS MUST HAVE MATHEMATICAL OR LOGICAL MEANING AND CLEANLY MAP". I checked the atlas against it. It failed in several places, and this is what changed.
 

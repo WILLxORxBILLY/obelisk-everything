@@ -1,69 +1,68 @@
 Obelisk visual atlas: checks. Agent-written log of tools/check.py.
-Built from deep pass v109, commit 1522167eb3f826caa103eabae82a0d0a9a5b99ea. Run at 2027-01-01 20:26 UTC (when the check ran; not part of the theory).
+Built from deep pass v111, commit f08494e921b27fbfdc6f61c9ce4d447b696a0d2e. Run at 2027-01-01 20:33 UTC (when the check ran; not part of the theory).
 
 1. Data modules against their sources
   pass the source files still have the checksums the atlas was built from: 6 files
-  pass claims in claims.js and nodes in dag.json: 63
-  pass relations in claims.js and edges in dag.json: 59
+  pass claims in claims.js and nodes in dag.json: 74
+  pass relations in claims.js and edges in dag.json: 70
   pass every field of every dag.json node is kept word for word
   pass every dag.json edge is kept: source, target, kind, in order
-  pass claims per obligation and role: {'O1 countermodel': 7, 'O1 supplied': 2, 'O2 countermodel': 5, 'O2 price': 1, 'O2 supplied': 2, 'O3 control': 1, 'O3 countermodel': 8, 'O3 derived': 12, 'O3 price': 2, 'O3 supplied': 7, 'O4 countermodel': 3, 'O4 derived': 1, 'O4 open': 2, 'O4 price': 3, 'O4 supplied': 2, 'all countermodel': 4, 'all open': 1}
-  pass relations per kind: {'agrees': 16, 'analogy': 3, 'refines': 8, 'restricts': 3, 'rests': 29}
+  pass claims per obligation and role: {'O1 countermodel': 7, 'O1 price': 1, 'O1 supplied': 3, 'O2 countermodel': 6, 'O2 price': 1, 'O2 supplied': 3, 'O3 control': 1, 'O3 countermodel': 9, 'O3 derived': 12, 'O3 price': 3, 'O3 supplied': 8, 'O4 countermodel': 3, 'O4 derived': 1, 'O4 open': 2, 'O4 price': 4, 'O4 supplied': 2, 'all countermodel': 6, 'all open': 1, 'all price': 1}
+  pass relations per kind: {'agrees': 24, 'analogy': 3, 'refines': 11, 'restricts': 3, 'rests': 29}
   pass releases kept word for word: 15
-  pass every lane reply kept word for word: 39 in 3 groups
-  pass records per reader: {'M': 106, 'R1': 120, 'R2': 90, 'R3': 91, 'R4': 209, 'R5': 177, 'R6': 147, 'R7': 66, 'R8': 95, 'R9': 98, 'R10': 87, 'R11': 108, 'R12': 43, 'R13': 45, 'R14': 37, 'R15': 33, 'R16': 70, 'R17': 47, 'R18': 52, 'R19': 41, 'R20': 56, 'R21': 48, 'R22': 41, 'R23': 81, 'R24': 55, 'R25': 54, 'R26': 100, 'R27': 40, 'R28': 41, 'R29': 50, 'R30': 50, 'R31': 46, 'R32': 40, 'R33': 31, 'R34': 28, 'R35': 34}
-  pass every record is kept word for word (quote, source, status, premises, view): 2557 records, all ids different
-  pass the records a claim cites are the same text as in the reader files: 153 cited records
+  pass every lane reply kept word for word: 60 in 5 groups
+  pass records per reader: {'M': 110, 'R1': 120, 'R2': 90, 'R3': 91, 'R4': 209, 'R5': 177, 'R6': 147, 'R7': 66, 'R8': 95, 'R9': 98, 'R10': 87, 'R11': 108, 'R12': 43, 'R13': 45, 'R14': 37, 'R15': 33, 'R16': 70, 'R17': 47, 'R18': 52, 'R19': 41, 'R20': 56, 'R21': 48, 'R22': 41, 'R23': 81, 'R24': 55, 'R25': 54, 'R26': 100, 'R27': 40, 'R28': 41, 'R29': 50, 'R30': 50, 'R31': 46, 'R32': 40, 'R33': 31, 'R34': 28, 'R35': 34, 'R36': 42, 'R37': 39, 'R38': 26, 'R39': 37, 'R40': 35, 'R41': 36, 'R42': 34, 'R43': 42, 'R44': 37, 'R45': 33}
+  pass every record is kept word for word (quote, source, status, premises, view): 2922 records, all ids different
+  pass the records a claim cites are the same text as in the reader files: 204 cited records
   pass every record id named by a claim, a release, a reply or AUDIT.md is found: none missing
-  pass pinned branches per round: {'backfill': 23, 'evening': 16, 'night': 19, 'dawn': 20, 'morning': 14, 'midday': 12}
-  pass readers in rounds: ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'R16', 'R17', 'R18', 'R19', 'R20', 'R21', 'R22', 'R23', 'R24', 'R25', 'R26', 'R27', 'R28', 'R29', 'R30', 'R31', 'R32', 'R33', 'R34', 'R35']
-  pass records of the evening round and the number BACKFILL-20261231.md states: 283
-  pass records of the dawn round and the number BACKFILL-20261231.md states: 435
-  pass records of the morning round and the number BACKFILL-20261231.md states: 227
-  pass records of the midday round and the number BACKFILL-20261231.md states: 133
+  pass pinned branches per round: {'backfill': 23, 'evening': 16, 'night': 19, 'dawn': 20, 'morning': 14, 'midday': 12, 'afternoon': 13, 'evening1': 22}
+  pass readers in rounds: ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'R16', 'R17', 'R18', 'R19', 'R20', 'R21', 'R22', 'R23', 'R24', 'R25', 'R26', 'R27', 'R28', 'R29', 'R30', 'R31', 'R32', 'R33', 'R34', 'R35', 'R36', 'R37', 'R38', 'R39', 'R40', 'R41', 'R42', 'R43', 'R44', 'R45']
+  pass records of each round and the number its own section of BACKFILL-20261231.md states: {('R10', 'R13'): 283, ('R20', 'R26'): 435, ('R27', 'R31'): 227, ('R32', 'R35'): 133, ('R36', 'R39'): 144, ('R40', 'R45'): 217}
+  pass at least six rounds state their number of records: 6
+  pass every row of the literature comparison (AUDIT.md section 8) is kept word for word: 10 rows
 
 1b. Edit history: old text is kept beside the new
-  pass editions of dag.json shown and commits that wrote it: ['5ae7eb8a078fb260161eb87eec54e998066a280e', '4590720a042550ca92b8d0c681773f83b27c9363', '8ce5c630152191c2853791adb9983afb7e2295f6', '89351b53cc048332db6efd90c9013683c604e6ba', 'ab6506d9183cf8c514e4c0546bcda9767ae18253', '1522167eb3f826caa103eabae82a0d0a9a5b99ea']
-  pass every change to a claim is shown with its exact old and new text: 44 changes to 23 claims
+  pass editions of dag.json shown and commits that wrote it: ['5ae7eb8a078fb260161eb87eec54e998066a280e', '4590720a042550ca92b8d0c681773f83b27c9363', '8ce5c630152191c2853791adb9983afb7e2295f6', '89351b53cc048332db6efd90c9013683c604e6ba', 'ab6506d9183cf8c514e4c0546bcda9767ae18253', '1522167eb3f826caa103eabae82a0d0a9a5b99ea', '4feba4350270f1c7d0e210a1f2ef5352ff31e7c2', 'f08494e921b27fbfdc6f61c9ce4d447b696a0d2e']
+  pass every change to a claim is shown with its exact old and new text: 65 changes to 34 claims
   pass every relation that was redrawn or removed is shown: 17 redrawn, 9 removed
-  pass claims with a revision triangle: 23
+  pass claims with a revision triangle: 34
 
 2. Evidence roles are never raised
-  pass every claim has a reviewed short label: 63 labels
+  pass every claim has a reviewed short label: 74 labels
   pass no note is left over from a claim that is gone: none
-  pass a claim counts as rechecked only where dag.json names a check: {'none': 52, 'part': 8, 'full': 3}
+  pass a claim counts as rechecked only where dag.json names a check: {'none': 63, 'part': 8, 'full': 3}
   pass each recheck says what was covered
   pass a check that dag.json calls partial is shown as partial
   pass every derived claim is labelled as standing on its premises
 
 3. The plate
-  pass screen layout: one place per claim: 63
+  pass screen layout: one place per claim: 74
   pass screen layout: no two cards overlap
-  pass screen layout: every wire starts on its source and ends on its target: 59 wires
+  pass screen layout: every wire starts on its source and ends on its target: 70 wires
   pass screen layout: every claim sits above what it rests on
-  pass screen layout: every claim stands in the column of its obligation: 58 claims
-  pass screen layout: a claim about all four runs across all four columns: D-indep, D-clash, L-nocomp
+  pass screen layout: every claim stands in the column of its obligation: 66 claims
+  pass screen layout: a claim about all four runs across all four columns: D-indep, D-clash, L-nocomp, AF-keptrec, EV-adds, EV-clash
   pass screen layout: higher means a higher storey, then a higher support level, and nothing else: levels [(0, 0), (0, 1), (0, 2), (0, 3), (1, 1)]
   pass screen layout: the levels shown are the levels of the graph
   pass screen layout: in each box, reading order is role, then round, then name
   pass screen layout: one claim, one size of card
   pass screen layout: no wire runs through a card
   pass screen layout: no wire ends at a beam or a bar that it only passes behind
-  pass print layout: one place per claim: 63
+  pass print layout: one place per claim: 74
   pass print layout: no two cards overlap
-  pass print layout: every wire starts on its source and ends on its target: 59 wires
+  pass print layout: every wire starts on its source and ends on its target: 70 wires
   pass print layout: every claim sits above what it rests on
-  pass print layout: every claim stands in the column of its obligation: 58 claims
-  pass print layout: a claim about all four runs across all four columns: D-indep, D-clash, L-nocomp
+  pass print layout: every claim stands in the column of its obligation: 66 claims
+  pass print layout: a claim about all four runs across all four columns: D-indep, D-clash, L-nocomp, AF-keptrec, EV-adds, EV-clash
   pass print layout: higher means a higher storey, then a higher support level, and nothing else: levels [(0, 0), (0, 1), (0, 2), (0, 3), (1, 1)]
   pass print layout: the levels shown are the levels of the graph
   pass print layout: in each box, reading order is role, then round, then name
   pass print layout: one claim, one size of card
   pass print layout: no wire runs through a card
   pass print layout: no wire ends at a beam or a bar that it only passes behind
-  pass claims.svg: claims drawn: 63
-  pass claims.svg: relations drawn: 59
-  pass claims.svg: revision triangles: 23
+  pass claims.svg: claims drawn: 74
+  pass claims.svg: relations drawn: 70
+  pass claims.svg: revision triangles: 34
   pass claims.svg names the checksum of its source
   pass claims.pdf holds every claim as real text
 
@@ -89,7 +88,7 @@ Built from deep pass v109, commit 1522167eb3f826caa103eabae82a0d0a9a5b99ea. Run 
   pass palette dark: contrast of text: 5.43 to 1 at worst (ink-3 on surface)
 
 4b. The encoding contract (tools/encodings.json): every colour and every mark stands for one fact
-  pass no colour in any style, script, page or plate that is not a role or a pure grey: 6330 colours read in 20 files
+  pass no colour in any style, script, page or plate that is not a role or a pure grey: 6528 colours read in 20 files
   pass colour tokens in the style sheet and in the contract: ['control', 'countermodel', 'derived', 'ink', 'ink-2', 'ink-3', 'line', 'line-2', 'open', 'page', 'price', 'stage-bottom', 'stage-top', 'supplied', 'surface', 'surface-2', 'surface-3']
   pass the key on the pages is the contract, word for word
   pass relation kinds: five different shares of a line, from whole to none: {'rests': 4, 'refines': 3, 'restricts': 2, 'agrees': 1, 'analogy': 0}
@@ -134,19 +133,19 @@ Built from deep pass v109, commit 1522167eb3f826caa103eabae82a0d0a9a5b99ea. Run 
 5. Pages, opened from file:// in Chromium with the network off
   pass index.html: no error, no warning, no network request: ready in 0.9 s with software rendering
   pass index.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass claims.html: no error, no warning, no network request: ready in 7.6 s with software rendering
+  pass claims.html: no error, no warning, no network request: ready in 8.9 s with software rendering
   pass claims.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass algebra.html: no error, no warning, no network request: ready in 8.5 s with software rendering
+  pass algebra.html: no error, no warning, no network request: ready in 8.0 s with software rendering
   pass algebra.html: nothing wider than the window, every control named: overflow 0, unnamed 0
   pass home: obligations shown: 4
-  pass home: records counted: 2557
+  pass home: records counted: 2922
   pass home: every view card has both of its pictures: 4
-  pass index.html, light: every coloured pixel has the hue of a role (as opened): 6378 coloured pixels, 15 of another hue [['#dbfbfb', 1], ['#85a4a5', 1]]
-  pass index.html, dark: every coloured pixel has the hue of a role (as opened): 6861 coloured pixels, 21 of another hue [['#2a4647', 2], ['#133738', 1]]
-  pass claims.html, light: every coloured pixel has the hue of a role (as opened): 1272 coloured pixels, 0 of another hue 
-  pass claims.html, light: every coloured pixel has the hue of a role (select('P1-cover')): 8515 coloured pixels, 0 of another hue 
-  pass claims.html, dark: every coloured pixel has the hue of a role (as opened): 12068 coloured pixels, 2 of another hue [['#584536', 1], ['#574336', 1]]
-  pass claims.html, dark: every coloured pixel has the hue of a role (select('P1-cover')): 12068 coloured pixels, 2 of another hue [['#584536', 1], ['#574336', 1]]
+  pass index.html, light: every coloured pixel has the hue of a role (as opened): 6504 coloured pixels, 0 of another hue 
+  pass index.html, dark: every coloured pixel has the hue of a role (as opened): 7134 coloured pixels, 0 of another hue 
+  pass claims.html, light: every coloured pixel has the hue of a role (as opened): 1242 coloured pixels, 0 of another hue 
+  pass claims.html, light: every coloured pixel has the hue of a role (select('P1-cover')): 7544 coloured pixels, 0 of another hue 
+  pass claims.html, dark: every coloured pixel has the hue of a role (as opened): 11182 coloured pixels, 0 of another hue 
+  pass claims.html, dark: every coloured pixel has the hue of a role (select('P1-cover')): 11182 coloured pixels, 0 of another hue 
   pass algebra.html, light: every coloured pixel has the hue of a role (select('cover')): 2063 coloured pixels, 0 of another hue 
   pass algebra.html, light: every coloured pixel has the hue of a role (select('cross')): 2346 coloured pixels, 0 of another hue 
   pass algebra.html, light: every coloured pixel has the hue of a role (select('turns')): 4272 coloured pixels, 0 of another hue 
@@ -158,7 +157,7 @@ Built from deep pass v109, commit 1522167eb3f826caa103eabae82a0d0a9a5b99ea. Run 
   pass algebra.html, dark: every coloured pixel has the hue of a role (select('band')): 8692 coloured pixels, 0 of another hue 
   pass algebra.html, dark: every coloured pixel has the hue of a role (select('ring')): 13514 coloured pixels, 0 of another hue 
   pass claims: nothing invented. Shuffled rows give the same picture
-  pass claims: nothing hidden. Every single change of a fact changes exactly its own mark: 242 changes tried
+  pass claims: nothing hidden. Every single change of a fact changes exactly its own mark: 286 changes tried
   pass claims: all 18 glyphs of role and recheck differ by shape alone, in one ink: least difference 16% of the ink (derived part, derived full)
   pass claims: the five kinds of relation differ by shape alone: least difference 31% of the ink (refines, rests)
   pass algebra: exhibits: 5
@@ -179,15 +178,15 @@ Built from deep pass v109, commit 1522167eb3f826caa103eabae82a0d0a9a5b99ea. Run 
   pass algebra: pointing at a bead finds that act: 1 of 1
   pass algebra, keyboard: Enter on a tab opens the exhibit: Same hits, opposite signs
   pass algebra, keyboard: A number key opens an exhibit: One quarter turn or three
-  pass claims: claims on the plate drawn: 63
-  pass claims: claims in 3D drawn: 63
-  pass claims: rows in the table twin drawn: 63
-  pass claims: relations on the plate drawn: 59
-  pass claims: relations in 3D drawn: 59
-  pass claims: revision triangles on the plate: 23
-  pass claims: revision triangles in 3D (the two beams show theirs on the plate): 21
-  pass claims: role glyphs in 3D (the two beams carry their own): 61
-  pass claims: drawing budget: 41 draw calls (at most 90), 296956 triangles (at most 900,000)
+  pass claims: claims on the plate drawn: 74
+  pass claims: claims in 3D drawn: 74
+  pass claims: rows in the table twin drawn: 74
+  pass claims: relations on the plate drawn: 70
+  pass claims: relations in 3D drawn: 70
+  pass claims: revision triangles on the plate: 34
+  pass claims: revision triangles in 3D (the two beams show theirs on the plate): 32
+  pass claims: role glyphs in 3D (the two beams carry their own): 72
+  pass claims: drawing budget: 47 draw calls (at most 90), 341708 triangles (at most 900,000)
   pass claims: the panel shows the exact quote of each record: R18-01
   pass claims: pointing at a mark finds that mark (GPU picking in 3D, and the plate): 9 of 9
   pass claims, keyboard: Enter on a claim opens its panel: Shares even out, given the process
@@ -199,20 +198,20 @@ Built from deep pass v109, commit 1522167eb3f826caa103eabae82a0d0a9a5b99ea. Run 
   pass no e-mail address, home path, scratch path, machine name or key in any text file: 59 files
   pass no record quotes the protected lines of founder-message-locators.jsonl
   pass nothing outside visual-atlas is changed
-  pass no file over 50 MB: atlas total 20.0 MB in 89 files
+  pass no file over 50 MB: atlas total 21.2 MB in 89 files
 
 7. Would these checks notice damage? One fault planted at a time in a copy of the data (tools/selftest.py)
   pass an undamaged copy: passes
-  caught a claim is missing: FAIL claims in claims.js and nodes in dag.json: page or data has 62, source has 63
+  caught a claim is missing: FAIL claims in claims.js and nodes in dag.json: page or data has 73, source has 74
   caught a relation changes its kind: FAIL every dag.json edge is kept: source, target, kind, in order
   caught a supplied premise is shown as derived: FAIL every field of every dag.json node is kept word for word
-  caught a reported claim is shown as rechecked: FAIL a claim counts as rechecked only where dag.json names a check: {'none': 51, 'part': 8, 'full': 4}
+  caught a reported claim is shown as rechecked: FAIL a claim counts as rechecked only where dag.json names a check: {'none': 62, 'part': 8, 'full': 4}
   caught a partial recheck is shown as full: FAIL a check that dag.json calls partial is shown as partial
-  caught an old wording is dropped from the history: FAIL every change to a claim is shown with its exact old and new text: 44 changes to 23 claims
+  caught an old wording is dropped from the history: FAIL every change to a claim is shown with its exact old and new text: 65 changes to 34 claims
   caught a removed relation is hidden: FAIL every relation that was redrawn or removed is shown: 17 redrawn, 9 removed
-  caught a quote is altered: FAIL every record is kept word for word (quote, source, status, premises, view): 2557 records, all ids differe
-  caught a record is dropped: FAIL records per reader: page or data has {'M': 105, 'R1': 120, 'R2': 90, 'R3': 91, 'R4': 209, 'R5': 177, 'R6'
-  caught a cited quote is altered: FAIL the records a claim cites are the same text as in the reader files: 153 cited records
+  caught a quote is altered: FAIL every record is kept word for word (quote, source, status, premises, view): 2922 records, all ids differe
+  caught a record is dropped: FAIL records per reader: page or data has {'M': 109, 'R1': 120, 'R2': 90, 'R3': 91, 'R4': 209, 'R5': 177, 'R6'
+  caught a cited quote is altered: FAIL the records a claim cites are the same text as in the reader files: 204 cited records
   caught the atlas is older than its source: FAIL the source files still have the checksums the atlas was built from: 6 files
   caught a card covers another card: FAIL screen layout: no two cards overlap: [('S-lift', 'S-acc')]
   caught a wire ends at the wrong claim: FAIL screen layout: every wire starts on its source and ends on its target: ['S-lift>P1-cover']
@@ -229,7 +228,7 @@ Built from deep pass v109, commit 1522167eb3f826caa103eabae82a0d0a9a5b99ea. Run 
   caught a CAD file is older than the geometry: FAIL the CAD files were made from the present geometry
   caught a condition is dropped from an exhibit: FAIL every exhibit names its conditions, what is free in it, and says that the recomputation raises no role
   caught a home path slips in: FAIL no e-mail address, home path, scratch path, machine name or key in any text file: home path in index.html
-  caught a claim vanishes from the print plate: FAIL claims.svg: claims drawn: page or data has 62, source has 63
+  caught a claim vanishes from the print plate: FAIL claims.svg: claims drawn: page or data has 73, source has 74
   pass every planted fault is caught: PASS self-test: 27 planted faults, 27 caught
 
-PASS 181 checks, 0 failed
+PASS 180 checks, 0 failed

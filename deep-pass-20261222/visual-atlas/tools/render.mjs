@@ -9,7 +9,8 @@ const { chromium } = require('playwright');
 const ATLAS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const url = (p) => pathToFileURL(path.join(ATLAS, p.split(/[?#]/)[0])).href + (p.match(/[?#].*$/) || [''])[0];
 const [, , mode, out] = process.argv;
-const VIEWS = JSON.parse(fs.readFileSync(path.join(ATLAS, 'tools', 'views.json'), 'utf8'));
+const only = (process.env.ONLY || '').split(',').filter(Boolean); /* ONLY=home,claims renders just those views, for work on one page; the checks never use it */
+const VIEWS = JSON.parse(fs.readFileSync(path.join(ATLAS, 'tools', 'views.json'), 'utf8')).filter((v) => !only.length || only.includes(v.id));
 const noise = /GPU stall|GL Driver Message|No available adapters/;
 
 async function open(ctx, page, log) {
@@ -58,7 +59,8 @@ try {
       await settle(p);
       const png = await p.screenshot({ clip: s.clip });
       const q = await ctx.newPage();
-      const webp = await q.evaluate(async ([d, w]) => { const i = new Image(); i.src = 'data:image/png;base64,' + d; await i.decode(); const k = w / i.width, c = document.createElement('canvas'); c.width = w; c.height = Math.round(i.height * k); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, c.width, c.height); return c.toDataURL('image/webp', 0.9).split(',')[1]; }, [png.toString('base64'), s.out || 1680]);
+      /* quality 1 is the lossless form: a lossy one mixes the hues of thin lines, and a hue is a fact here */
+      const webp = await q.evaluate(async ([d, w]) => { const i = new Image(); i.src = 'data:image/png;base64,' + d; await i.decode(); const k = w / i.width, c = document.createElement('canvas'); c.width = w; c.height = Math.round(i.height * k); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, c.width, c.height); return c.toDataURL('image/webp', 1).split(',')[1]; }, [png.toString('base64'), s.out || 1680]);
       const f = path.join(ATLAS, 'stills', `${s.name || v.id}-${theme}.webp`);
       fs.writeFileSync(f, Buffer.from(webp, 'base64'));
       console.log(path.relative(ATLAS, f), fs.statSync(f).size, log.length ? log.join(' | ') : 'clean');

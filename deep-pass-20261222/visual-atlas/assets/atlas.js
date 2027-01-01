@@ -141,6 +141,10 @@
   A.round = (id) => ((D.meta && D.meta.rounds) || []).find((r) => r.id === id);
   A.roundName = (id) => (A.round(id) || { title: id === 'main' ? 'Main session' : id }).title;
   A.record = (id) => (D.claims && D.claims.records[id]) || (A._rec || (A._rec = new Map((D.records || []).map((r) => [r.id, r])))).get(id);
+  /* a line of the audit's own Markdown: italics, bold, and each DOI as a link */
+  A.inline = (s) => s.split(/(\*\*[^*]+\*\*|\*[^*]+\*|doi 10\.\S+?(?=[);,]*(?:\s|$)))/).filter(Boolean).map((t) => (t.startsWith('**') ? h('b', {}, t.slice(2, -2)) : t.startsWith('*') && t.length > 2 ? h('i', {}, t.slice(1, -1)) : t.startsWith('doi 10.') ? h('a', { href: 'https://doi.org/' + t.slice(4), target: '_blank', rel: 'noopener' }, t) : t.replace(/\$/g, '')));
+  /* what is published elsewhere, from section 8 of the joint audit. Shown with every claim that cites a record of that row */
+  A.novelty = (ids) => { const rows = ((D.claims && D.claims.novelty) || []).filter((r) => r.cites.some((i) => ids.includes(i))); return rows.length ? A.section('Nearest published work', rows.map((r) => h('div', { class: 'edit' }, h('p', { class: 'note' }, A.inline(r.same)), h('details', { class: 'rec' }, h('summary', {}, 'What was compared, and with which works'), h('dl', {}, h('dt', {}, 'Lane result'), h('dd', {}, A.inline(r.result)), h('dt', {}, 'Published'), h('dd', {}, A.inline(r.nearest)))), h('p', { class: 'src mono', style: 'font-size:11px;color:var(--ink-2)' }, r.at))), h('p', { class: 'note' }, 'This comparison is a reading by the joint audit. Nobody has reviewed it.')) : null; };
   A.recordCard = function (r, opt) {
     opt = opt || {};
     const s = r.src, where = [];
