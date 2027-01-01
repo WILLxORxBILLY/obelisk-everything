@@ -906,6 +906,22 @@ The framework session's audit, section 13: the last signed item supplied is the 
 
 ---
 
+### Run AN. Under H-all, is there one bill, read at a round end?
+
+The framework session's question for hard problem 2. Step 248.
+
+**Collision.** Forced rounds would fix the source and the acts. If every result of steps 220 to 240 were one reading of a round end, one bill would be forced.
+
+**Report.**
+1. *The round bill is a count of the round end: 2, 10, 90 acts (one pair); 8, 80, 3648 (linked).* [Lean: `RoundBill.round_bill_bare`, `round_bill_linked`; scan]
+2. *Linked starts and the register's count are readings of the round ends: 15 meanings against 6; step 220's count 0, 1, 2, 2.* [Lean: `pairs_alone`, `cost_rises`, `alone_free`; scan]
+3. *A reading's own word bill is not: one record, 3 and 5 acts.* [Lean: `record_misses_word`; scan; `.obl` 79a]
+4. *The holonomy is not: both signs held, and lifting from z or the held -z gives either holonomy.* [Lean: `both_signs`, `holonomy_choice`; scan]
+
+**Outcome.** Force: one source (a linked start). Split: the bill, between the round-end record (round bill, register's count) and the record of acts (word bill, holonomy).
+
+---
+
 ## Where each earlier result stands
 
 | Result | Register | In `.obl` | Supplied or outside |

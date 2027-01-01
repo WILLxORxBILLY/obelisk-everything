@@ -333,3 +333,22 @@ Full text: `closure/rings/README.md`; page `closure/rings/atlas.html`; plate 13;
 - **Lincoln, price as a count** (`2c4d03797`, `new/price-count/` ALL PASS here): "most pairs other" equals "least squared gaps", whatever is told, iff turning one link round alone never changes the count (`AuditPieces.exactly`). Then no comparing ties the signs of neighbouring links (`its_own_sign`). So "P2 for prices" holds only under that condition, which is one more line beside H-pieces. It is a separate demand from "each way once".
 - **Twins in a thing's past (framework session, `closure/twins_deep.py`):** in two linked pairs, the share of made things in a past whose twin is also there is 7.2 % at round 3, 15.3 % at round 4 and 22.8 % at round 5 (sampled). So a past moves away from a pick with depth. With Ellis run 82's `all_is_even`, the part that can carry a bend shrinks, while the shares get more even (step 318). It is open where it levels off.
 - **Turok, TwistSign** (`5735f00db`): the add-to-nothing half of result BK, proved in any ring. It was written on Lean 4.36; *rechecked here on Lean 4.15.0 with Mathlib v4.15.0 unchanged*, with the same axioms, and it is now in `run_all`. Independent check `closure/twist_check.py` (Pauli matrices): 2,400 of 2,400 two-qubit cases and 20,000 sampled three-qubit cases, 0 failures. Open: the converse (grades not adding to nothing) in Lean.
+
+## Other counts of a thing, and their pasts (Jan 1, Pusey session, step 322)
+
+For problem 3: which class of things an experience reads.
+- **Between depth and size** (the larger maker, a part 1/4, 1/2 or 3/4 of the smaller, and one) the things of one count come out even, but their pasts do not up to count 320 (`checks/CountsScan.py`). Of the counts looked at only depth has pasts that are seen to go to even.
+- **Counted by acts, each once,** nearly every long thread settles down with one pair and its shadows: the same pair with something added that is silent to it. 6 of 15 meanings for two linked pairs, 12 of 36 and of 120 on Origin's rosters.
+- **Such a set is closed** (`one_pair`), and a thread has more ways on in it: 2 of 3 of the earlier things are other to the last one, against 8 of 15.
+- **So which count one goes by decides the past.** A line of acts, counted by its acts, ends with one pair, not with all meanings alike.
+- **For run 82:** a thread holds one twin of each and never a ring (`no_twins`, `no_ring`), so no bend of that kind. Pasts by depth do hold rings with one twin on every link. So even shares and a bend go together there; they are not a trade.
+- **Open:** which count an experience goes by; things by acts that are not threads; the pasts between depth and size at larger counts. Not proved: that 2 of 3 is the most.
+- **Renamed:** the `.obl` of step 318 is now `80a_square_tells_size` (it was 77a, which step 244 has too).
+
+## Twins and rings in a past by depth (Jan 1, Pusey session, step 326)
+
+For the framework session's question after run 82: can one class of things give even shares and a bend?
+- **The part of the made things whose twin is there too does not go to 1.** At most depths it is near 0. It comes back for short spells, to 0.27 at most (`checks/TwinScan.py`, `checks/TwinShare.lean`).
+- **Between the spells nearly every second made thing closes a ring** with one twin on every link.
+- **So there is no such no-go.** A past by depth goes to even shares and has what run 82 asks for a bend.
+- **Open, for Ellis:** how many of these rings go round one link, and so how large a bend is. The average over all rings goes to 0.
