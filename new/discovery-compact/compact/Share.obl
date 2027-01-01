@@ -1,0 +1,17 @@
+model Origin {
+ port [p,q]
+ compare = [2,1]
+}
+read left = [0,0,0,0,0,0,1,1,1,1,1,1]
+read right = [0,0,0,1,1,1,0,0,0,1,1,1]
+read u = [0,1,0,0,1,0,0,1,0,0,1,0]
+read v = [0,0,1,0,0,1,0,0,1,0,0,1]
+read zero = other(left,left)
+read expected = other(change(left,u),change(right,v))
+read meet = change(left,right)
+read together = change(other(left,v),other(right,u))
+read repaired = other(together,meet)
+prove force(zero,0,other(expected,repaired),0)
+refute covers(together,expected)
+prove covers([together,meet],expected)
+prove derive([together,meet],expected)
