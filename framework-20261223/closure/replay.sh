@@ -9,6 +9,7 @@ python3 -I past_share.py > "$T/plog" && cmp -s "$T/plog" past_share.log && ok "p
 python3 -I ways_check.py > "$T/wlog" && cmp -s "$T/wlog" ways_check.log && ok "ways_check.py matches ways_check.log" || bad "ways_check.py"
 python3 -I twins_in_past.py > "$T/tw1" && cmp -s "$T/tw1" twins_in_past.log && ok "twins_in_past.py matches its log" || bad "twins_in_past.py"
 python3 -I twins_deep.py > "$T/tw2" && cmp -s "$T/tw2" twins_deep.log && ok "twins_deep.py matches its log" || bad "twins_deep.py"
+python3 -I twist_check.py > "$T/tc" && cmp -s "$T/tc" twist_check.log && ok "twist_check.py matches its log" || bad "twist_check.py"
 python3 -I two_lines.py > "$T/tlog" && cmp -s "$T/tlog" two_lines.log && ok "two_lines.py matches two_lines.log" || bad "two_lines.py"
 python3 -I experienced.py > "$T/elog" && cmp -s "$T/elog" experienced.log && ok "experienced.py matches experienced.log" || bad "experienced.py"
 (python3 -I ownstep_share.py 2; python3 -I ownstep_share.py 3) > "$T/olog" && cmp -s "$T/olog" ownstep_share.log && ok "ownstep_share.py matches ownstep_share.log (about a minute)" || bad "ownstep_share.py"

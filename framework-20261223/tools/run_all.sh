@@ -103,6 +103,11 @@ for f in AllSizes AllSizes2 Classify Symplectic GaugeCount Selection FinsterBrid
   report "checks/$f.lean" $rc "error or sorry"
 done
 
+# 2b. Turok's TwistSign (written on Lean 4.36; builds unchanged on 4.15.0 with Mathlib v4.15.0, same axioms)
+cp "$FW/checks/turok/joint-twist/TwistSign.lean" "$ML/TwistSign.lean" && out=$(cd "$ML" && timeout 1800 lake env lean TwistSign.lean 2>&1); rc=$?
+echo "$out" | grep -q "error\|sorryAx" && rc=1
+report "checks/turok/joint-twist/TwistSign.lean (on 4.15)" $rc "error or sorry"
+
 # 3. the bridge to .obl's own Lean dictionary, rebuilt from the untouched collection file
 out=$("$FW/checks/build_obl_bridge.sh" "$ML" 2>&1); rc=$?
 echo "$out" | grep -q "error\|sorryAx" && rc=1
