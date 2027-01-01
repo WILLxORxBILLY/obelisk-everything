@@ -1,0 +1,22 @@
+# run 1: python3 flips_fast.py Common_14_Linked.obl 3000
+judgments: 12 broken by some single flip: 4 not broken: 8
+  broken by ('evenT', 0) : prove force(one, 1, evenT, 0)
+  broken by ('two', 0) : prove force(one, 1, two, 0)
+  broken by ('tw2', 0) : prove force(tw2, 1, pd1, 1)
+  broken by ('tw2', 0) : prove force(tw2, 1, opp, 1)
+  not broken in 3000 flips: refute force(one, 1, tw2, 1)
+  not broken in 3000 flips: prove force(tw2, 1, other(opp, cross), 0)
+  not broken in 3000 flips: refute force(change(lone1, lonealt), 1, loneall, 1)
+  not broken in 3000 flips: refute force(change(lone1, lonealt), 1, loneopp, 0)
+  not broken in 3000 flips: refute covers([tw2], s0)
+  not broken in 3000 flips: refute covers([s0, s1, s2], tw2)
+  not broken in 3000 flips: refute covers([n0, n1, n2, n3], tw2)
+  not broken in 3000 flips: refute covers([s0, s1, s2, n0, n1, n2, n3], tw2)
+# run 2: python3 flips_fast.py Common_14_Linked.obl 3000 opp 'other(opp, cross)'  (opp tried first; run 1 hit its cap while flipping tw2)
+judgments tested: 1 of 12 broken by some single flip: 1 not broken: 0
+  broken by ('opp', 185) : prove force(tw2, 1, other(opp, cross), 0)
+# run 3: python3 flips_fast.py Common_14_Linked.obl 3000 '' '5)'  (the three sign-independence proves)
+judgments tested: 3 of 15 broken by some single flip: 3 not broken: 0
+  broken by ('opp', 0) : prove force(one, 1, other(opp, opp5), 0)
+  broken by ('loneopp', 0) : prove force(one, 1, other(loneopp, loneopp5), 0)
+  broken by ('loneall', 0) : prove force(one, 1, other(loneall, loneall5), 0)
