@@ -189,6 +189,8 @@ out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW
 report "closure/reader/replay.sh (Ellis run 84: no act twice gives the least gap exactly)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/place/replay.sh" 2>&1); rc=$?
 report "closure/place/replay.sh (Ellis run 85: places need room; far is joining acts)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
+out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/midnight/replay.sh" 2>&1); rc=$?
+report "closure/midnight/replay.sh (the midnight foundation: Force on a shared link)" $rc "$(echo "$out" | tail -1)"
 out=$(LEAN="$(command -v lean)" OBL="$OBL" bash "$FW/coherent-source/replay.sh" 2>&1); rc=$?
 report "coherent-source/replay.sh (step 232, Maldacena session)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" bash "$FW/../new/primitive-closure/replay.sh" --no-browser 2>&1); rc=$?

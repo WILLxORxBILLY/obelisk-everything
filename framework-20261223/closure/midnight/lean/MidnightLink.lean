@@ -228,6 +228,35 @@ theorem productive_end (hA : x0 ∈ A) (hB : x0 ∈ B) {C : Set (Bool × Q)} (hC
   · rw [← hAD]; exact stA_anti ask hL
   · rw [← hBD]; exact stB_anti ask hL
 
+
+/-- **The greatest jointly feasible set of local continuations is attained**: with finitely many questions, some run commits
+exactly the least fixed point, and every run lies inside it (`run_le_lfp`). -/
+theorem exists_maximal_run [Finite Q] (hA : x0 ∈ A) (hB : x0 ∈ B) :
+    ∃ C, Run ask (A := A) (B := B) (x0 := x0) C ∧ avail ask A B x0 C ⊆ C := by
+  have key : ∀ n, ∀ C, Run ask (A := A) (B := B) (x0 := x0) C → (Cᶜ).ncard = n →
+      ∃ D, Run ask (A := A) (B := B) (x0 := x0) D ∧ avail ask A B x0 D ⊆ D := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | _ n ih =>
+      intro C hC hn
+      by_cases h : avail ask A B x0 C ⊆ C
+      · exact ⟨C, hC, h⟩
+      · obtain ⟨m, hm, hmC⟩ := Set.not_subset.1 h
+        have hss : (insert m C)ᶜ ⊂ Cᶜ := by
+          refine ⟨Set.compl_subset_compl.2 (Set.subset_insert _ _), fun h' => ?_⟩
+          have : m ∈ (insert m C)ᶜ := h' hmC
+          exact this (Set.mem_insert _ _)
+        have hlt : ((insert m C)ᶜ).ncard < n := hn ▸ Set.ncard_lt_ncard hss (Set.toFinite _)
+        exact ih _ hlt _ (Run.cons hC hm) rfl
+  exact key _ ∅ Run.nil rfl
+
+theorem greatest_feasible [Finite Q] (hA : x0 ∈ A) (hB : x0 ∈ B) :
+    (∀ C, Run ask (A := A) (B := B) (x0 := x0) C → C ⊆ OrderHom.lfp (sendOp ask hA hB)) ∧
+    Run ask (A := A) (B := B) (x0 := x0) (OrderHom.lfp (sendOp ask hA hB)) := by
+  refine ⟨fun C hC => run_le_lfp ask hA hB hC, ?_⟩
+  obtain ⟨C, hC, hmax⟩ := exists_maximal_run ask hA hB
+  rw [← maximal_run_eq_lfp ask hA hB hC hmax]; exact hC
+
 /-! ## Lawful selection: a cover, not a partition (algorithm §4.1 step 2c; drive:WITNESS-TO-AUTONOMY §2) -/
 
 /-- **Selection from a record with k extra labels exists iff every record class is covered by k sets, each with a common permitted act.** -/
@@ -269,6 +298,38 @@ theorem q1_then_q0 : restrictF B 1 false = {2} ∧ restrictF (restrictF B 1 fals
 theorem ends_differ : restrictF B 0 false ≠ restrictF B 1 false := by decide
 end Disagree
 
+
+/-! ## Force is the foundation: record preservation is Force read at every value, and not the other way round -/
+namespace ForceFoundation
+variable {X R : Type*} (rec : X → R) (q : X → Bool)
+/-- F15: the record preserves q -/
+def Preserves : Prop := ∀ x y, rec x = rec y → q x = q y
+/-- F16 at one record value: the answers attained there (empty = Infeasible, one = forced, two = Free) -/
+def attained (r : R) : Set Bool := {b | ∃ x, rec x = r ∧ q x = b}
+/-- **F15 is F16 at every value**: the record preserves q exactly when no record value is Free. -/
+theorem preserves_iff_no_free : Preserves rec q ↔ ∀ r, ¬ (true ∈ attained rec q r ∧ false ∈ attained rec q r) := by
+  constructor
+  · rintro h r ⟨⟨x, hx, hxt⟩, ⟨y, hy, hyf⟩⟩
+    have := h x y (hx.trans hy.symm); rw [hxt, hyf] at this; exact absurd this (by decide)
+  · intro h x y hxy
+    by_contra hne
+    apply h (rec x)
+    cases hqx : q x
+    · exact ⟨⟨y, hxy.symm, by cases hqy : q y <;> simp_all⟩, ⟨x, rfl, hqx⟩⟩
+    · exact ⟨⟨x, rfl, hqx⟩, ⟨y, hxy.symm, by cases hqy : q y <;> simp_all⟩⟩
+end ForceFoundation
+
+/-! **Force at one value is not a function of preservation**: two records on the same cases, both failing to preserve q,
+give different Force at the same value (Free against forced true). So Force carries what preservation forgets. -/
+namespace ForceNotPreservation
+def q : Fin 3 → Bool := fun x => x != 1
+def rec1 : Fin 3 → Bool := fun _ => true
+def rec2 : Fin 3 → Bool := fun x => x == 0
+def att (rec : Fin 3 → Bool) (r : Bool) : Finset Bool := (Finset.univ.filter (fun x => rec x = r)).image q
+theorem both_fail : ¬ (∀ x y, rec1 x = rec1 y → q x = q y) ∧ ¬ (∀ x y, rec2 x = rec2 y → q x = q y) := by decide
+theorem force_differs : att rec1 true = {false, true} ∧ att rec2 true = {true} := by decide
+end ForceNotPreservation
+
 #print axioms MidnightLink.productive_iff
 #print axioms MidnightLink.one_way_iff
 #print axioms MidnightLink.sovereign
@@ -281,6 +342,11 @@ end Disagree
 #print axioms MidnightLink.maximal_run_eq_lfp
 #print axioms MidnightLink.maximal_runs_agree
 #print axioms MidnightLink.productive_end
+#print axioms MidnightLink.exists_maximal_run
+#print axioms MidnightLink.greatest_feasible
+#print axioms ForceFoundation.preserves_iff_no_free
+#print axioms ForceNotPreservation.both_fail
+#print axioms ForceNotPreservation.force_differs
 #print axioms MidnightLink.selector_iff_cover
 #print axioms MidnightLink.two_lawful
 #print axioms Disagree.q0_then_q1

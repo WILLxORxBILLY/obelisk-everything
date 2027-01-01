@@ -116,6 +116,24 @@ def main():
                 before = {x[0] for x in moves(A, B, True)}; after = {x[0] for x in moves(a, b, True)}
                 if m[0] == 'AB' and before == {'AB'} and 'BA' in after: flips += 1; break
     out.append(f'6. pairs sharing a case where only A can give a new answer, and one such answer makes B able to give one back: {flips}')
+    # 7. recursive causal game, intervention by omission (Runtime.md: "The intervention view omits each attempted event"):
+    #    forbid one send for ever and play to the end; is the forced end changed?
+    nec = red = 0
+    for A in P:
+        for B in P:
+            if not (A & B): continue
+            (Ae, Be), = terminals(A, B, True, memo)
+            cands = set((d, q) for d, (S_, R_) in (('AB', (Ae, Be)), ('BA', (Be, Ae))) for q in K(S_))
+            for (d0, q0) in cands:
+                a, b = A, B; changed = True
+                while changed:
+                    changed = False
+                    for m in moves(a, b, True):
+                        if (m[0], m[1]) == (d0, q0): continue
+                        a, b = apply(a, b, m); changed = True; break
+                if (a, b) != (Ae, Be): nec += 1
+                else: red += 1
+    out.append(f'7. intervention: of the sends committable at the forced end (over all agreeing pairs), forbidding one changes the end for {nec} and not for {red}')
     return out
 if __name__ == '__main__':
     print('\n'.join(main()))
