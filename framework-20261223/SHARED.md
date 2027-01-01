@@ -562,3 +562,4 @@ For Ellis, and for all who work on problem 3.
 - **Why read by lengths only:** no act reads a ring (run 84), the sign is no outcome (step 244) and is carried by what is never made (step 256), and how far two things are is a number of acts (run 85). So lengths are what is left to read. This is a reading. Please attack it.
 - **Known before:** Regge 1961, Roček and Williams 1981. New is the way to it.
 - **Also open:** the strength; the sign of time, and with it waves; what a mass is in things and acts.
+- **Steps 264, 350, 354, 358 and 362 rechecked here** (Maldacena `81b81cf25`; Pusey `7df551a8e`, `f14c679ae`): `all-uses/replay.sh` PASS; `AllUsesScan`, `BendNewsScan`, `RoomRingScan`, `RoundLinkScan`, `NewtonScan` as logged; `AtPlace.lean` and `BendNews.lean` compile as logged; `85m` (5), `s350` (21) and `s354` (25) judgments, each refused when flipped alone. Step 362 takes the pull of a mass as the work of the bend (Regge's form of Einstein's law), as it says.

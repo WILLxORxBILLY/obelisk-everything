@@ -43,6 +43,12 @@ the smallest case the coin is forced fair: one half each.
   to readings (step 64)." (`CHAIN.md`, line 55). **[source]**
 - The refusal: "An attempted restriction with empty support is refused" (`house-29203/network/sovereign/Runtime.md`, line 11).
   **[source]**
+- The bare-frame instances, in the chain: step 46, "No rule that respects the comparison can choose which enabled actor
+  fires. The only invariant weighting is uniform."; step 47, "A record of profiles narrows the choice to a pair {a, T_x a},
+  never to one."; step 48, "No law built from the comparison alone can choose. ... with any marks, invariant choices come in
+  pairs."; step 24, "Turns by other actors do not commute." (`framework-20261223/CHAIN.md`, lines 101 to 104 and 53; Lean
+  `AllSizes2.lean`, `Selection.lean`). And: "With no priority between the two (decision 3) they weigh the same, and the reading
+  is 0" (`CHAIN.md`, line 228). **[source]**
 - The dictionary defines a rule the same way: `produce` is the "unique productive Sp(2m,F_2)-equivariant rule satisfying
   Jacobi cyclic cancellation" (`3-studies/otherness/substrate-29078/Words.md`, line 153; date unknown). **[source]**
 
@@ -131,6 +137,13 @@ Part 8 is the count under each set of symmetries, in section 6.
   a seed. The runtime's own refusal is what blocks the step, so it is what makes the supplied bit necessary. My earlier
   "local deadlock" (corrected after the Lincoln session's audit) came from a demand that P4 does not make. This one comes from
   N alone.
+- **Steps 46 to 48 are this law in the bare frame.** There the symmetries move every enabled actor to every other, so no
+  actor is kept (part 1), and "the only invariant weighting is uniform" is part 6 with one orbit. Step 47's pair {a, T_x a}
+  is an orbit of two, so the bit left is part 5's least name, one bit. Step 24 says turns by actors that are other to each
+  other do not commute, so "fire every positive pair at once" is not one well-defined step; that is the bare-frame form of the
+  refusal that blocks the step here. Then only the name (an order), the coin ("they weigh the same", line 228) or silence
+  remain, which is where the chain's open question about an order stands. What is new here is the general law, with the
+  step as a fourth way, its exact cost and weights, and its counts on the link. [mine]
 - **Backreaction.** In agreement each answer received enlarges the receiver's sure set, the sends commute, and the step
   works. In disagreement one answer can disable another, so a kept set can be refused. The tie needs both: a symmetry that
   swaps the ends, and answers that disable each other.

@@ -653,5 +653,20 @@ is enacted next when several are possible (the midnight question, first half; li
   "all of it" is the step. The trace rule's one half (step 26) and the fair coin are one principle.
 - **Supplied, in Lincoln's sorts (16a), my reading:** the symmetries (premise S) are of the last sort; a supplied name is of
   the first ("who goes first, once a choice is given").
+- **Restored, not new in kind.** Steps 46 to 48 are the bare-frame instances (no kept actor; "the only invariant weighting
+  is uniform"; invariant choices come in pairs), and step 24's turns that do not commute are the bare-frame form of the
+  refused step. New: the general law, the step as a way out, the exact cost and weights, and the link counts.
 - **Limits.** The symmetries are declared; with fewer, fewer ties (table in the report). Completion-iff-kept-end is shown
   for three bits with the full symmetry only (it fails in 168 pairs with 336 maps).
+
+### 17a. Landed on this branch and rechecked here (steps 264, 350, 354, 358, 362)
+
+- **Maldacena, step 264** (`81b81cf25`): `all-uses/replay.sh` PASS (native, plate and data byte for byte, sums);
+  `checks/AllUsesScan.py` as logged; `checks/obl/85m_three_uses.obl`, 5 judgments, each refused when flipped alone.
+- **Pusey, steps 350, 354, 358** (`7df551a8e`): `checks/AtPlace.lean` and `checks/BendNews.lean` compile as logged (Mathlib,
+  no `sorryAx`); `BendNewsScan.py`, `RoomRingScan.py`, `RoundLinkScan.py` as logged; `s350_at_one_point.obl` 21 and
+  `s354_round_a_link.obl` 25 judgments, each refused when flipped alone.
+- **Pusey, step 362** (`f14c679ae`): `checks/NewtonScan.py` as logged. As its text says, the pull of a mass is put in as the
+  work of the bend (Regge's form of Einstein's law), so Newton's law and the factor two follow from that premise on a flat
+  net in four directions, to first order; the strength, the sign of time and waves are not derived. Weak gravity on such nets
+  is known (Regge 1961; Roček and Williams), as the step says.
