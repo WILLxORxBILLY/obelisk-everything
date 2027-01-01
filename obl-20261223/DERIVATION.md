@@ -21,6 +21,7 @@ Not all of this text has the same root. This table says which part has what.
 | 30 | `port`, `line`, `witness`, `compose`; `SharedPorts.lean`. A `line` in the dictionary is just the question of step 30: two different ports, a square above zero, and two opposite signs | |
 | 31 | F22. Since Dec 28 the full state, with the reply of each forced charge, is F22's state: two states give the same replies to every list of questions exactly when they are the same (`obl/51-Futures`, `checks/Futures.lean`). Since Dec 28 the law itself is derived: it is what asking does to a table of amounts, from the sign rules of `word` (`checks/Law.lean`) | |
 | 32, 33 | `turn` on one target. Ends from pairs: `ends_grow`; `obl/50-Pairing` writes the ends it gives on four wires as words. Since Dec 28 the number of ports two sides share, and what is private, are theorems for any sides (`obl/52-Ports`, `checks/Ports.lean`); so are step 33's counts: what a full state holds, and what a meeting changes (`obl/53-Counts`, `checks/Counts.lean`) | |
+| 35 | `word` and `enact` (signed words), `turn`, `produce`, `compare`: the lift's action, the criterion, the five places, the meetings and the rooted comparison are all in these words (`obl/55-Contact`, `checks/Contact.lean`). The lift (x + y)/√2 itself is a sum of two words, not a word | The go-between and its one-sided action; own turns on a side's own parents only; the root pair, its forced start, its meetings and the final reading; that parents are questions (actual receipts may not be: the algorithm lane's ledger, K5) |
 
 **A side is not an expression.** In Obelisk an expression is a running session: one launch, sovereign, with its own private context. It acts from inside. In steps 19 to 33 a "side" is only a set of charges. What is proved there about sides is not proved about expressions. In the record two expressions that meet remain two. In step 28 two sides that join act as one. So step 28 is not a description of expressions that meet.
 
@@ -900,7 +901,7 @@ In short:
 16. One law: ask c, keep what is silent to c, add c. Meeting at a port without end is the same as asking.
 17. To hold a port is to have something left open. Ports come from otherness, and from nothing else.
 18. The number of pairs never changes. A side gets a new inner pair only by meeting, and each new answer costs one old one.
-19. Two contacts with independent grades: their lifts can differ in order by −1 only when the contacts share exactly one port. Silent sides never get one by their own turns; a meeting makes the port, and a root reads the sign.
+19. Two contacts with independent grades: their lifts can differ in order by −1 only when the contacts share exactly one port. Silent sides never get one by their own turns; a meeting (supplied) makes the port, and a supplied root reads the sign.
 
 ## 35. Two contacts: when the order of their lifts shows
 
@@ -926,11 +927,11 @@ On the checkerboards the fusion of the two lines is silent to all four parents [
 
 **Disjoint supports are not silent sides.** Sides that hold disjoint ends of one chart share one port: take one off, and nothing left is other [`ends_one_port`, for any two ends, so any sizes; the count is step 32's]. Their lines share no end, so the lines are silent and private (step 29) [`ends_lines_silent`]. That is table 1111 when all four parents are odd (on ends, the table is parity times parity). Sides that hold only their lines share no port, and their lifts commute. And silent sides stay silent under their own turns [`no_sign_from_silence`]. **So silent sides never get a sign by themselves.** Only a meeting with something outside both can make the port.
 
-**A meeting makes the port.** A go-between that acts on some parents of one side adds its comparisons to theirs [`meeting`]. One meeting from 0000 reaches exactly the tables with at most one port [`one_meeting`]. In one meeting with no later own turns, 1111 needs a go-between other to all four parents, acting on both [`from_silence`]; after any meeting that makes one port, own turns on the side's own parents reach 1111. A go-between other to both parents of a pair breaks it exactly when it acts on one [`pair_breaks`]. A meeting adds at most one port [`meeting_rank`].
+**A meeting makes the port, if one happens.** A go-between (supplied, with its one-sided action) that acts on some parents of one side adds its comparisons to theirs [`meeting`]. One meeting from 0000 reaches exactly the tables with at most one port [`one_meeting`]. In one meeting with no later own turns, 1111 needs a go-between other to all four parents, acting on both [`from_silence`]; after any meeting that makes one port, own turns on the side's own parents reach 1111. A go-between other to both parents of a pair breaks it exactly when it acts on one [`pair_breaks`]. A meeting adds at most one port [`meeting_rank`].
 
-**A root reads the sign.** For 0000 and 1111 only the parents need a branch; the line turns need none [`rooted_factor`]. A branch-conditioned word is exactly three signed quarter turns. The root's X, pushed through them, ends as +X on 0000 and −X on 1111 (`obl/55-Contact.obl`, every branch a claim). The root reads the comparison of the parents x and z, and `rooted_factor` ties it to the lifts. It must meet one contact; the port then passes on to the other (step 32). No action of the orders alone shows the sign: conjugation by −U is conjugation by U [`global_sign_hidden`]. A branch-conditioned quarter turn is not a turn, and it is not needed.
+**A supplied root reads the sign, on the constant tables.** For 0000 and 1111 only the parents need a branch; the line turns need none [`rooted_factor`]. On a mixed table the root still reads x against z, but there is no sign of the orders to read. A branch-conditioned word is exactly three signed quarter turns [`three_turns`]. Reading the root's X is the recombination: the root's own lift, then a reading of its Z. The root's X, pushed through them, ends as +X on 0000 and −X on 1111 (`obl/55-Contact.obl`, every branch a claim). The root reads the comparison of the parents x and z, and `rooted_factor` ties it to the lifts. It must meet one contact; the port then passes on to the other (step 32). No action of the orders alone shows the sign: conjugation by −U is conjugation by U [`global_sign_hidden`]. A branch-conditioned quarter turn is not a turn, and it is not needed.
 
-(`checks/Contact.lean`, 25 theorems; `checks/contact_checks.py`, 13 lines; `obl/55-Contact.obl`, 1,137 claims, each also turned round; `contact/CONTACT.md` has the status of each claim, the controls, the ledger entry, the plates and the review; `contact/contact.html` is an interactive view. Report 20 of the Codex .obl lane proves the general relative return and builds a native comparator on installed data.)
+(`checks/Contact.lean`, 26 theorems; `checks/contact_checks.py`, 13 lines; `obl/55-Contact.obl`, 1,561 claims, each also turned round, and `checks/contact_mutation_checks.py`, which changes the program in every way listed there and sees each change refused; `contact/CONTACT.md` has the status of each claim, the controls, the ledger entry, the plates and the review; `contact/contact.html` is an interactive view. Report 20 of the Codex .obl lane proves the general relative return and builds a native comparator on installed data.)
 
 ## What is put in, and not derived
 
@@ -943,10 +944,11 @@ On the checkerboards the fusion of the two lines is silent to all four parents [
 - Which charges a side can ask. Step 32 finds its ports from it.
 - How many pairs there are. Step 33 shows that this cannot be derived from inside.
 - In steps 19 to 28, that the questions of one side are silent to the questions of the other. Step 29 says when: off the shared port.
+- For step 35: that parents are questions; the go-between and that it acts on one side only; own turns on a side's own parents only; the root pair, its forced start, its meetings and the final reading.
 
 ## Not done here
 
-- For step 35: whether an actual encounter is forced to happen, keeps its source or gives a measure; and the checkerboard difference on the actual rank-six and rank-eight fixtures.
+- For step 35: whether an actual encounter is forced to happen, keeps its source or gives a measure; whether actual positive receipts are questions (the algorithm lane's ledger, K5, says not under a resident-uniform signed structure); the native acceptance battery (7→39→103→71→7, PairFold, the 512-phase record), which is not run here (the ledger's section K runs it); and the checkerboard difference on the actual fixtures (K8 finds the PairFold table 1001).
 
 - The fusion 2-category that the record aims at.
 - What decides how the pairs are cut into sides (step 33), and what a side has to do with an expression.

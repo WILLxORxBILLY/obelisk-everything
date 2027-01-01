@@ -9,26 +9,30 @@
   "python3 -I checks/contact_checks.py",
   "lean checks/Contact.lean",
   "python3 -I contact/emit_obl.py > obl/55-Contact.obl",
+  "python3 -I checks/contact_mutation_checks.py <compiler>",
   "python3 -I obl/check.py",
   "python3 -I contact/plates.py"
  ],
  "results": {
   "contact_checks.py": "13 of 13 lines True (about 12 s)",
-  "Contact.lean": "25 theorems, no sorry (see Contact.log)",
-  "55-Contact.obl": "1137 claims, each fact once after names are resolved; all proved; each turned round is refused (obl/check.py); every change to a root block's output is refused; every set of branch flips within a stripe or checkerboard candidate is refused (0 of 210)",
+  "Contact.lean": "26 theorems, no sorry (see Contact.log)",
+  "55-Contact.obl": "1561 claims, each fact once after names are resolved; every defined word reached by a claim; all proved; each turned round is refused (obl/check.py)",
+  "contact_mutation_checks.py": "every listed change to the program is refused (see its log); flipping both acting turns of one root block passes with the same output",
   "generator": "emit_obl.py reproduces 55-Contact.obl byte for byte",
-  "full check": "ALL GOOD: 55 of 55 programs, 1845 claims, 1845 turned round refused, 33 plain-code scripts, 55 certificates, Lean files same as their logs"
+  "full check": "ALL GOOD: 55 of 55 programs, 2269 claims, 2269 turned round refused, 34 plain-code scripts, 55 certificates, Lean files same as their logs"
  },
  "sha256": {
-  "checks/Contact.lean": "c08a3dbc9a9d536107e2c278f7273625b1c41444b2e9ef9c058e0efc3f9003eb",
-  "checks/Contact.log": "e544703818a2e3d390dc5b3434f8dd5eb35d857d5cece9239651b5dd7bfdc87e",
-  "checks/contact_checks.py": "62025b20ac5ba440f587e5cfdbbe6450c5a27f38d3cd906e5ed6075add6992ad",
-  "checks/contact_checks.log": "f52cd44a422410dc748f14a564b115f4a0951a7b2b9632a6e16364d2d01c97b3",
-  "obl/55-Contact.obl": "331b45bf6a74827e0266e416f0d7a4f3384c76569772323d29f6aa4dbf920697",
-  "obl/checked/55-Contact.receipt.json": "1948fcea2d45c07afbe73d2f55c3f0bcc1c5ded95b02583742ba935203f7989f",
-  "obl/checked/55-Contact.cert.lean": "888948c30e794f0f052776e54ed8bbbe19fb6f0a6347637dbb4ff07a110bbbf5",
-  "contact/CONTACT.md": "30f13099d98554581b55f92bd8ab4a882bbf3660cbce56e4a63d42404529caf5",
-  "contact/emit_obl.py": "40a2d49fd75584f34e99b0c62f9c9011e92478204f7aaa1393303e40d05595ed",
+  "checks/Contact.lean": "87646f6286bf74fe7668193bde7db6f0d083b7649e4e209f64e74cae336db7f6",
+  "checks/Contact.log": "a9cbef641057280ddaea7220ac6578ccfdece221262c1ffcb36ac39365dad6e6",
+  "checks/contact_checks.py": "7aabe44796f06e7093a8dd75045f83e1c0130b89ae0a7d166fdbb522824be976",
+  "checks/contact_checks.log": "a18cb10f650ee36456a3bef6cedb6f394c7185bbd107425d2922eee170b59559",
+  "checks/contact_mutation_checks.py": "fa940a74bd0f7f907323ffef4f88e44fcfdcef5c5b2008476eccb886c664695c",
+  "checks/contact_mutation_checks.log": "1c0b0a55a492962da633523e0c1264ffc8d72a77f7568b71e4e89cc6bec9255d",
+  "obl/55-Contact.obl": "f6e5d96638232b5116f349c2d528efe5d77ea15c6b2f26c27360508067451e06",
+  "obl/checked/55-Contact.receipt.json": "89d4400114d384d1d4508bbd06197af6994d2758a80239962fc6aaf9993cf89d",
+  "obl/checked/55-Contact.cert.lean": "fd0c16b62167d1c52a3e0cf0e088038b1377b50e520b02302df87eea1ddff6d5",
+  "contact/CONTACT.md": "899bee0f45d56a74f80bd2792fa161d292928bd286a0d4ce251ea018c246dbd6",
+  "contact/emit_obl.py": "8fb5e5fac2347f9242c9bbca6e5a0296f9bc64f015ab82a0074be499e7ef5427",
   "contact/plates.py": "c9f5535bcdb4c10d66e237b9e1f7aeba41d66984006c2c3a255c8aad9fb2bdb9",
   "contact/table.json": "0e2ecfe21487cce541025fc803f77f00c7520efe43181d2566e4838c9fc50a7f",
   "contact/contact.html": "0d591c952e65519010f701bf0686bc9fa1206ef8a6ba79aa9b6d6513a3841ff0",
@@ -37,5 +41,6 @@
   "contact/plate-3-root.svg": "12e1edf8e91ffac41ce3b4d1e5d661c018c557605a44fbdf05456b001d7a7d3f",
   "contact/plate-4-meeting.svg": "0dd6205c37410e4c7ebacfcbb47b0f47788becee926f9668dec68554fdade6c8"
  },
- "revised": "2027-01-01, after three rounds of two independent reviews (6f099f1d, 444d2577, 8c15be32; contact/CONTACT.md section 12)"
+ "revised": "2027-01-01, after four rounds of two independent reviews (6f099f1d, 444d2577, 8c15be32, bbc6d86a; contact/CONTACT.md section 12)",
+ "ledger": "https://github.com/WILLxORxBILLY/obelisk-everything/blob/098ecbef/algorithm-20261223/joint-closure/LEDGER.md (read, used in CONTACT.md section 10; not rechecked)"
 }

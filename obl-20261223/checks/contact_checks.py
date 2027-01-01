@@ -22,20 +22,20 @@
 #  9 the rooted comparison: branch-conditioned x, z, x, z send the root's X to +X or -X by the constant table, and so do
 #    x twice with z in both branches (one contact is enough); the branch-conditioned lift orders factor as
 #    branch-conditioned parents times unconditioned line turns; a branch-conditioned word v is exactly three signed quarter
-#    turns (by Z v with minus, by v, by Z), with signs, for every v the program uses (x, -x and both z); in general
-#    (1 + iZ)(1 + iv)(1 - iZv) = 2(1 + i)(P0 + P1 v) for any question v silent to Z; a branch-conditioned quarter turn is not a turn; a root that never
+#    turns (by Z v with minus, by v, by Z), with signs, for every v the program uses (x, -x and both z); the general
+#    identity (1 + iZ)(1 + iv)(1 - iZv) = (1 + i)((1 + Z) + (1 - Z) v) is Contact.lean's three_turns; a branch-conditioned quarter turn is not a turn; a root that never
 #    meets is silent by construction, and both orders leave its X as it is;
 # 10 controls: the reading depends only on comparisons, so the substituted source -x gives the same reading (it cannot be
 #    told apart); the lift's own action does change; dependent grades can make a checkerboard scalar;
 # 11 what the table depends on: each side may take any two of its three charges as parents, and turning one parent by the
 #    other reaches all 24 signed ordered pairs. The number of ports between the two contacts never changes; silent contacts
 #    always give 0000; each of the 9 one-port tables can become 1111, and then the orders differ by -1; with two ports (the
-#    fixtures have independent grades, so the lines always differ in grade) no choice makes the orders differ by a sign.
+#    fixtures have independent grades, so the lines always differ in grade) no choice makes the orders equal up to a sign.
 #    On ends of one chart the table is (parents of side 1 odd or not) x (parents of side 2 odd or not), for all 6,050
 #    disjoint pairs of sets of ends, so 1111 needs all four parents odd;
 # 12 the criterion needs only that the two lines have different grades: on all contacts on 2 wires (one sign per parent;
 #    line 2 has the signs), it fails only when the lines have the same grade (equal, or opposite in sign), and then the
-#    orders always differ by a sign; example x = X, y = Z, z = XX, w = -ZX: lines opposite, table 0110, two ports, and
+#    orders are always equal up to a sign; example x = X, y = Z, z = XX, w = -ZX: lines opposite, table 0110, two ports, and
 #    the orders differ by -1;
 # 13 all 112,896 ordered pairs of contacts on three wires (a contact: a plane of three charges, any two as parents), lift
 #    products computed: a -1 for some choice of parents (and signs) exactly when the contacts share one port, or share a
@@ -368,7 +368,7 @@ for M in ((0, 0, 0, 0), (1, 1, 1, 1)):
         reads.append(A)
     ok10 &= reads[0] == reads[1] == W(Xr, (-1) ** M[0])  # the substitute -x: the same reading
     ok10 &= as_word(act(lift(1, x, 1, y), x), n1) != as_word(act(lift(1, xm, 1, y), x), n1)  # but the lift's action differs
-# dependent grades: x = X1, y = Z1, z = X1 X2, w = Z1 X2: the lines coincide, M is a checkerboard, yet the orders differ by a sign only
+# dependent grades: x = X1, y = Z1, z = X1 X2, w = Z1 X2: the lines coincide, M is a checkerboard, yet the orders are equal up to a sign
 x, y, z, w = word('XII'), word('ZII'), word('XXI'), word('ZXI')
 M = (B(x, z), B(x, w), B(y, z), B(y, w))
 U, V = lift(1, x, 1, y), lift(1, z, 1, w)
@@ -387,7 +387,7 @@ for M in PATS:
             ok11 &= B(a, b) == 1 and B(c, d) == 1 and mul(a, a) == word('III') and mul(c, c) == word('III')
             t = (B(a, c), B(a, d), B(b, c), B(b, d)); seen[r].add(t); ok11 &= rank2(t) == r
 ok11 &= seen[0] == {(0, 0, 0, 0)} and not any(len(set(t)) == 1 for t in seen[2])
-# per table: each one-port table can become 1111, and then the orders differ by -1; two ports: the orders never by a sign
+# per table: each one-port table can become 1111, and then the orders differ by -1; two ports: the orders are never equal up to a sign
 for M in PATS:
     x, y, z, w = fixture(M); r = rank2(M); minus = prop = False
     for a, b in reparents(x, y):
@@ -442,7 +442,7 @@ x, y, z, w = word('XI'), word('ZI'), word('XX'), word('-ZX')  # opposite lines, 
 M = (B(x, z), B(x, w), B(y, z), B(y, w))
 ok12 &= mul(x, y) == ((mul(z, w)[0] + 2) % 4, mul(z, w)[1], mul(z, w)[2]) and M == (0, 1, 1, 0) and rank2(M) == 2
 ok12 &= smul(lift(1, x, 1, y), lift(1, z, 1, w)) == sscale(smul(lift(1, z, 1, w), lift(1, x, 1, y)), -1)
-print('12 all', tot, 'contacts on 2 wires, one sign per parent: the criterion fails on', fail, 'of them, on', fail_distinct, 'with lines of different grade; all', same, 'with lines of one grade (', opp, 'opposite) have orders that differ by a sign; opposite lines give -1 with two ports:', ok12)
+print('12 all', tot, 'contacts on 2 wires, one sign per parent: the criterion fails on', fail, 'of them, on', fail_distinct, 'with lines of different grade; all', same, 'with lines of one grade (', opp, 'opposite) have orders equal up to a sign; opposite lines give -1 with two ports:', ok12)
 
 n13 = 3
 pc = lambda v: bin(v).count('1')
@@ -456,6 +456,7 @@ for (x1, z1), (x2, z2) in itertools.combinations(grades13, 2):
     a, b = q13(x1, z1), q13(x2, z2)
     if B13(a, b): planes.add(frozenset({(x1, z1), (x2, z2), (x1 ^ x2, z1 ^ z2)}))
 planes = sorted(tuple(sorted(p)) for p in planes)
+ok13 = all(m13(q13(*g), q13(*g)) == (0, 0, 0) for p in planes for g in p)  # every charge used is a question
 def lift_prod(p, q, r, s):
     out = {}
     for u in (p, q):
@@ -466,11 +467,13 @@ def rank13(P, Q):
     rows = [[B13(q13(*g), q13(*h)) for h in Q[:2]] for g in P[:2]]
     if not any(rows[0] + rows[1]): return 0
     return 2 if (rows[0][0] & rows[1][1]) ^ (rows[0][1] & rows[1][0]) else 1
-ok13 = True; tally = {}
+tally = {}
 for P in planes:
     for Q in planes:
         share = bool(set(P) & set(Q)); r = rank13(P, Q)
-        signs = (1, -1) if share else (1,)  # with independent grades the parents' signs cannot matter (line 2)
+        # with independent grades no charge is shared, so the lines have different grades for every choice of parents; then the
+        # four products have four grades, and whether the orders are equal up to a sign depends on the comparisons only (line 12)
+        signs = (1, -1) if share else (1,)
         minus = False
         for a, b in itertools.combinations(P, 2):
             for c, d in itertools.combinations(Q, 2):

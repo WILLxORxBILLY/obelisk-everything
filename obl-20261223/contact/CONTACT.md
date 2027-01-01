@@ -6,11 +6,11 @@ Agent-written, 2027-01-01. DERIVATION step 35. Language lane, branch `claude/obl
 
 - **Assignment.** The section `claude/obl-language-walkthrough` of the [joint handoff, pinned at 20f037ea](https://github.com/WILLxORxBILLY/obelisk-everything/blob/20f037ea12ac5a8a34aeb5f2e763295319472c98/new/joint-acquisition-frontier/NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md). Its source checkpoint is this branch at 3c7ccfe4 (step 15's distance for many questions). The task: translate the common coherent-contact criterion into the 32-word derivation; tell disjoint supports in one chart from silent sides and from mixed contacts; prove or refute a lawful positive parent lift, a rooted comparison and an actual port acquisition, in admitted language only; reconcile steps 32 and 33 (`no_port_from_silence`) with the cross-comparison criterion; add no primitive without an explicit impossibility.
 - **The two proofs**, pinned at 32e210f9: [COHERENT-CONTACT-COVER](https://github.com/WILLxORxBILLY/obelisk-everything/blob/32e210f90bccaf2cfb0d2fa3cc487a9ff799f61c/new/joint-acquisition-frontier/COHERENT-CONTACT-COVER-20261231.md) and [MIXED-CONTACT-CONCURRENCY](https://github.com/WILLxORxBILLY/obelisk-everything/blob/32e210f90bccaf2cfb0d2fa3cc487a9ff799f61c/new/joint-acquisition-frontier/MIXED-CONTACT-CONCURRENCY-20261231.md), with its replay JSON.
-- **Peer work read.** [Report 20 of the Codex .obl lane](https://github.com/WILLxORxBILLY/obelisk-everything/blob/b2f02922/new/fork-beal/after/contact/REPORT.md) (branch `codex/fork-beal-saturation-24d3d68`, b2f02922, Jan 1, 00:18 UTC) and [its ledger entry](https://github.com/WILLxORxBILLY/obelisk-everything/blob/b2f02922/new/fork-beal/after/contact/LEDGER.md). It came after the handoff, and it is the work closest to this lane. It proves the general relative return and the criterion (Theorem 20.1, `Echo.lean`, `Contact20.lean`), and it builds a native comparator on installed signed data (Theorem 20.3). Those are cited here and not redone. Peer heads seen on Jan 1: relational-origin 82db92d2, hidden-return 072acc81, entropy 6bc6e1e9, correspondences a110dfc4, algorithm-walkthrough a0887be1, deep pass e4e5eb7b. The other handoff pins are unchanged.
+- **Peer work read.** [Report 20 of the Codex .obl lane](https://github.com/WILLxORxBILLY/obelisk-everything/blob/b2f02922/new/fork-beal/after/contact/REPORT.md) (branch `codex/fork-beal-saturation-24d3d68`, b2f02922, Jan 1, 00:18 UTC) and [its ledger entry](https://github.com/WILLxORxBILLY/obelisk-everything/blob/b2f02922/new/fork-beal/after/contact/LEDGER.md). It came after the handoff, and it is the work closest to this lane. It proves the general relative return and the criterion (Theorem 20.1, `Echo.lean`, `Contact20.lean`), and it builds a native comparator on installed signed data (Theorem 20.3). Those are cited here and not redone. Peer heads seen on Jan 1 near 00:20 UTC: relational-origin 82db92d2, hidden-return 072acc81, entropy 6bc6e1e9, correspondences a110dfc4, algorithm-walkthrough a0887be1, deep pass e4e5eb7b. Later, for the fourth review: the algorithm lane's [common indexed proof ledger](https://github.com/WILLxORxBILLY/obelisk-everything/blob/098ecbef/algorithm-20261223/joint-closure/LEDGER.md) (branch `claude/obelisk-algorithm-walkthrough`, 098ecbef), read and used in §10.
 
 ## The setting, in .obl's words
 
-Charges are signed words (`word`, `enact`). Two charges are **other** when they anticommute, and **silent** when they commute. A **parent** is a question: a word that squares to +1. A **contact** is two parents that are other: x, y on one side, and z, w on the other. Its **line** is their fusion, x y. A line squares to −1, so it is a turn, not a reading (as in `44-TwoSides`).
+Charges are signed words (`word`, `enact`). Two charges are **other** when they anticommute, and **silent** when they commute. A **parent** is a question: a word that squares to +1. Everything below is derived for parents that are questions. Whether actual positive receipts are questions is not settled here: the algorithm lane's ledger (K1, K5) finds that under any resident-uniform signed structure they are not, so on the actual fixtures these results need a supplied signed structure. A **contact** is two parents that are other: x, y on one side, and z, w on the other. Its **line** is their fusion, x y. A line squares to −1, so it is a turn, not a reading (as in `44-TwoSides`).
 
 The peer proofs use the **lift** U = (x + y)/√2. It is a sum of two words, and so it is not a word. The **table** M holds the four cross comparisons (x to z, x to w, y to z, y to w), each 0 (silent) or 1 (other). There are 16 tables.
 
@@ -76,7 +76,7 @@ So there is no conflict. Disjoint ends have independent grades, so a −1 needs 
 
 ## 6. Acquiring the port: a meeting
 
-Start from silent contacts (table 0000). A go-between b meets side 1. As in step 32 (`port_passes`), b acts only on parents it is other to, and acting adds b: x becomes i x b, which is still a question. It acts on side 1 and not on side 2. That choice is supplied, not derived: a turn by b on everything keeps every comparison (step 2), so it makes no port (line 8).
+Start from silent contacts (table 0000). A go-between b meets side 1. As in step 32 (`port_passes`), b acts only on parents it is other to, and acting adds b: x becomes i x b, which is still a question. It acts on side 1 and not on side 2. That choice is supplied, not derived: a turn by b on everything keeps every comparison (step 6, `turn_keeps`), so it makes no port (line 8).
 
 - **One meeting adds S βᵀ to the table,** where S says which parents b acts on, and β holds b's comparisons with z and w (`meeting`). The tables of rank at most one are exactly these (`one_meeting`). So one meeting reaches exactly 0000 and the 9 tables with one port (line 8; `55-Contact.obl` with b = YYII).
 - **In one meeting with no later own turns, 1111 needs a go-between that is other to all four parents and acts on both parents of one side** (`from_silence`).
@@ -88,21 +88,22 @@ What is derived: which meetings make which tables, and that one port is what mat
 
 ## 7. The rooted comparison
 
-For 0000 and 1111 the two orders differ at most by a sign, and no action of theirs on a word shows it. A root shows it.
+For 0000 and 1111 the two orders are equal up to a sign, and no action of theirs on a word shows which. A supplied root shows it. The four comparisons first show that the table is constant (`private_iff_constant`); on a mixed table the root still reads x against z, but there is no sign of the orders to read.
 
 - **Only the parents need a branch** (`rooted_factor`, in any ring). Put the two orders of the lifts in two branches of a root. The result is the two orders of the parents, put in the branches, after turns by both lines that need no branch.
-- **A branch-conditioned word v is exactly three signed quarter turns:** by Z v with a minus, then by v, then by Z, where Z is the root's Z (line 9, exactly, with signs, on all 256 words of four wires). A signed quarter turn by m sends a word g to ±i m g if g is other to m, and leaves it if not. So it is admitted.
-- **The root reads the sign.** The program pushes the root's X through branch-conditioned x, z, x, z, turn by turn. Every branch is a claim, and after each block the root's charge is pinned to the image the rule gives (X goes to X v, Z stays, g goes to g Z if g is other to v). X ends as +X on 0000 and −X on 1111 (`55-Contact.obl`; line 9 checks it on the sums). The compiler refuses the program whenever a block's output changes: every sign pattern that is wrong on the root's word, any flipped or skipped turn, or flips in two different blocks. Three sign patterns inside one block leave its output on the root's word the same, and so pass: all three signs flipped (the same map), the turns by Z v and by Z flipped, and the turns by v and by Z flipped. The output is then still exactly right, and line 9 checks the whole map, for every v the program uses. The root reads the comparison of x with z by enacting the two parents; `rooted_factor` is what ties this to the orders of the lifts.
+- **A branch-conditioned word v is exactly three signed quarter turns:** by Z v with a minus, then by v, then by Z, where Z is the root's Z. In general this is `three_turns` (Lean, any commutative ring: (1 + iZ)(1 + iv)(1 − iZv) = (1 + i)((1 + Z) + (1 − Z)v)); line 9 checks it exactly, with signs, on all 256 words of four wires, for every v the program uses. A signed quarter turn by m sends a word g to ±i m g if g is other to m, and leaves it if not. So it is admitted.
+- **The root reads the sign.** The program pushes the root's X through branch-conditioned x, z, x, z, turn by turn. Every branch is a claim, and after each block the root's charge is pinned to the image the rule gives (X goes to X v, Z stays, g goes to g Z if g is other to v). A block that repeats word for word is made once and reused, so every block in the file is pinned. X ends as +X on 0000 and −X on 1111 (`55-Contact.obl`; line 9 checks it on the sums). In each block two of the three turns act on the root's word; the program writes no sign for the third. `checks/contact_mutation_checks.py` refuses every single sign flip, every skipped turn, and single flips in any two blocks. Flipping both acting turns of one block leaves its output the same (i i = (−i)(−i)), and so passes; the output is still exactly right. The root reads the comparison of x with z by enacting the two parents; `rooted_factor` is what ties this to the orders of the lifts.
 - **One contact is enough.** Condition x twice, and let z act in both branches. The root reads the same (native and line 9). After the first meeting, the root's charge is other to z exactly when the contacts share the port: the port passes on, as in step 32 (native).
 - **The root must meet a contact.** A root that never meets commutes with everything the contacts do, so it reads nothing. That holds by construction: the root is on its own wire (as in `no_port_from_silence`). Both orders then leave its X as it is (line 9).
 - **A branch-conditioned quarter turn is not a turn.** It would send the root's X to a sum of two grades (line 9). It is not needed, because of `rooted_factor`.
+- **Recombination.** Reading the root's X is the recombination of the two branches: the root's own lift (X + Z)/√2, an action admitted by §1 (`lift_factor`), then a reading of its Z. The start and the reading are supplied.
 
-What is derived: that the comparison is admitted (words and signed turns), and that it reads the sign exactly. What is supplied: the root pair, its forced start, its two meetings with one contact, and the final reading. Report 20's Theorem 20.3 builds a native comparator on installed signed data. Here the comparison is read through the root's own charge, and it is priced in step 32's terms: the root takes one port to one contact, and the port passes on to the other.
+What is derived: that the comparison is admitted (words and signed turns), and that on the constant tables it reads the sign exactly. What is supplied: the root pair, its forced start, its two meetings with one contact, and the final reading. Report 20's Theorem 20.3 builds a native comparator on installed signed data. Here the comparison is read through the root's own charge, and it is priced in step 32's terms: the root takes one port to one contact, and the port passes on to the other.
 
 ## 8. Controls
 
-- **Reversed judgments.** `obl/check.py` turns each of the 1,137 claims of `55-Contact.obl` round. Each one must be refused. (Each fact appears once: claims on the same words, after names are resolved to their definitions, are merged.)
-- **Pinned images.** In the stripes and checkerboards, every image of a lift is pinned to the rule by the two parents alone (g if silent to both, −g if other to both, g y x if other to x only, g x y if other to y only). Flipping any set of branches within a candidate is refused (0 of 210 sets pass).
+- **Reversed judgments.** `obl/check.py` turns each of the 1,561 claims of `55-Contact.obl` round. Each one must be refused. (Each fact appears once: claims on the same words, after names are resolved to their definitions, are merged; a computation that repeats word for word is made once and reused, so every word in the file is reached by a claim.)
+- **Pinned images.** In the stripes and checkerboards, every image h of a lift is pinned with no branch left unchecked: (x + y) g = h (x + y), split by grade, gives two word identities, either x g = h x and y g = h y, or x g = h y and y g = h x. Each pair forces h to be the true image; the wrong pair would compare words of different grade, and the compiler refuses. `checks/contact_mutation_checks.py` flips every set of turn branches within each candidate, and writes the other pair for every image, alone or with its turn flipped: every change is refused (its log has the counts).
 - **Substituted source.** With −x in place of x, the root reads the same. The reading depends only on comparisons, so it cannot tell this substitute from the original (line 10; `55-Contact.obl`). The lift's own action does change: x + y sends x to y, and −x + y sends x to −y (line 10).
 - **No meeting.** By construction, the root is silent and stays so. Both orders leave its X as it is.
 - **No action.** On 0000 the comparator reads +1.
@@ -118,17 +119,18 @@ Not run here: the actual 7→39→103→71→7 selection, the rank-six and rank-
 | The lift is not a word; its action is admitted (`lift_factor`, line 6) | derived |
 | Criterion: if the lines have different grades, equal up to sign iff both lines are private iff M is constant; the sign is one comparison of parents | derived (the "if" in any ring; the "only if" with lines of different grade: Report 20, lines 2 and 12) |
 | Five places where the difference lives, for given parents; checkerboards on a bare port of the joint side | derived (classes counted in Lean; meaning checked on fixtures, proved in Report 20) |
-| For contacts with independent grades, a −1 for some choice of parents exactly with one port; in general, exactly with one port or a shared charge; own choices of parents never change the number of ports | derived (Lean table facts, the criterion, two steps by hand; line 13 checks all pairs on three wires) |
-| Disjoint ends share one port; their lines are silent; on ends, 1111 needs four odd parents | derived (Lean elementwise; sizes to 8 ends in Python) |
+| For contacts with independent grades, a −1 for some choice of parents exactly with one port; in general, exactly with one port or a shared charge; own choices of parents never change the number of ports | derived (Lean table facts; the criterion, from `orders_by_parents` and Report 20, Theorem 20.1(3); by hand: independent grades keep the lines of different grade, a shared charge forces two ports, the rank is step 32's number of ports; line 13 checks all pairs on three wires) |
+| Disjoint ends share one port; their lines are silent; on ends, 1111 needs four odd parents | derived (one port and silent lines: Lean elementwise, the count by hand from step 32; parity: by hand, line 11 on all 6,050 pairs of sets of 8 ends) |
 | Silent sides never get a sign from their own turns | derived |
-| One meeting makes exactly the tables of rank at most one; in one meeting, 1111 needs a go-between other to all four; own turns after any one-port meeting reach 1111 | derived (the shape S βᵀ in Lean; realized by go-betweens on the fixture, line 8) |
-| The rooted comparison is admitted and reads the sign; one contact is enough | derived, given a supplied root |
+| One meeting from silence makes exactly the tables of rank at most one; in one meeting, 1111 needs a go-between other to all four; own turns after any one-port meeting reach 1111 | derived (the shape S βᵀ in Lean; realized by go-betweens on the fixture, line 8) |
+| The rooted comparison is admitted and, on the constant tables, reads the sign; one contact is enough; reading the root is the recombination | derived, given a supplied root, start and reading |
 | The root pair, its start, its meetings, the go-between, that it and own turns act on one side's parents only, the encounter itself | supplied |
 | A branch-conditioned quarter turn as a turn; the lift as a word | countermodel (refuted) |
-| The criterion when the lines differ only by a sign; "two ports never give a sign" for contacts that share a charge | countermodel (refuted) |
+| The criterion when the lines have one grade (equal or opposite); "two ports never give −1" for contacts that share a charge | countermodel (refuted) |
 | That the root's reading authenticates its source | countermodel (the substitute −x reads the same) |
 | That an actual encounter is forced to happen, keeps its source, or gives a measure | open (other lanes) |
-| The checkerboard difference on the actual rank-six and rank-eight fixtures (Report 20 §7 finds δ = 51 on one chart) | open here |
+| That actual positive receipts are questions | open here (the ledger's K1 and K5: not under a resident-uniform signed structure) |
+| The checkerboard difference on the actual fixtures (Report 20 §7 finds δ = 51 on one chart; the ledger's K8 finds the PairFold table 1001, a checkerboard) | open here |
 
 No physical reference, scheduler, probability, Euclidean or Hilbert structure is used. The root is a pair of the same charges, with a forced answer, and it is named as supplied.
 
@@ -142,7 +144,20 @@ No physical reference, scheduler, probability, Euclidean or Hilbert structure is
 | Time and measure | None | All of it |
 | Access cost and loss | One meeting that makes one port, then own turns, for 1111; two meetings for two-port tables; two root meetings with one contact for the rooted reading | Physical cost of each meeting |
 
-Cross-references: the [shared theorem register at 20f037ea](https://github.com/WILLxORxBILLY/obelisk-everything/blob/20f037ea12ac5a8a34aeb5f2e763295319472c98/new/joint-acquisition-frontier/UNPUBLISHED-THEOREM-REGISTER-20261231.md) (C086: the signed group and its matrix reading; C131: the attained-fibre test; C132: the F09 defect), the [foundational synthesis](https://github.com/WILLxORxBILLY/obelisk-everything/blob/20f037ea12ac5a8a34aeb5f2e763295319472c98/new/joint-acquisition-frontier/FOUNDATIONAL-SYNTHESIS-20261231.md), and [Report 20's ledger entry](https://github.com/WILLxORxBILLY/obelisk-everything/blob/b2f02922/new/fork-beal/after/contact/LEDGER.md), which uses the same rows. The handoff assigns a common indexed proof ledger to `claude/obelisk-algorithm-walkthrough`. At its head a0887be1 that ledger is not yet published. This entry is written so that it can be indexed there.
+**The algorithm lane's ledger.** The handoff gives the common indexed proof ledger to `claude/obelisk-algorithm-walkthrough`. It is published at [098ecbef](https://github.com/WILLxORxBILLY/obelisk-everything/blob/098ecbef/algorithm-20261223/joint-closure/LEDGER.md). I read it; I did not recheck its results. How this step meets it:
+
+- Its J1 (native comparison of the two actors sees only the parity of the table) is `lines_other`. Its J2 (the four parent comparisons certify the class, and no three do) is what §2 and `private_iff_constant` use. Its J8 (source identity must be in the record) is §8's substitute −x, read as a countermodel for origin.
+- Its section H finds that the unsigned native state (turn, compare, other, change and the rest) cannot carry the literal sign, and that the smallest added premises are parent receipts, plus a retained source-identified record or a supplied anchored two-sector reference. This step uses signed words (`word`, `enact`), which are in the 32-word dictionary: they are the parent receipts. Its root (§7) is the supplied two-sector reference. So the two results agree: with parents as words and a supplied root, the comparison is admitted; without them it is not.
+- Its K1 and K5: actual receipts are not involutive parents under any resident-uniform signed structure. So this step's results, derived for parents that are questions, need a supplied signed structure on the actual fixtures (§9, open).
+- Its K4 and K8: the actual fixtures give the tables 0101 and 1010 (stripes here: the difference lives in a parent's sign) and 1001 (a checkerboard here: it lives on a bare port of the joint side).
+
+An entry in the ledger's own format (source, continuations, bill):
+
+| Line of work | Source | Continuations | Bill | Hypotheses used |
+|---|---|---|---|---|
+| Language lane, step 35 (`obl-20261223/contact`) | Two contacts: parents that are questions, as signed words; the four cross comparisons | Signed turns and conjugations by parents (the lift's action); optional: a supplied root that meets one contact, with its forced start and final reading | Comparisons (`compare`, or the commutator sign of `enact`); one go-between meeting for one port from silence, then own turns; two branch-conditioned meetings for the rooted reading, three quarter turns each | Parents are questions (K5: not on actual receipts under a resident-uniform structure); lines of different grade for the criterion; a one-sided go-between; own turns on own parents only; a supplied root |
+
+Cross-references: the [shared theorem register at 20f037ea](https://github.com/WILLxORxBILLY/obelisk-everything/blob/20f037ea12ac5a8a34aeb5f2e763295319472c98/new/joint-acquisition-frontier/UNPUBLISHED-THEOREM-REGISTER-20261231.md) (C086: the signed group and its matrix reading; C131: the attained-fibre test; C132: the F09 defect), the [foundational synthesis](https://github.com/WILLxORxBILLY/obelisk-everything/blob/20f037ea12ac5a8a34aeb5f2e763295319472c98/new/joint-acquisition-frontier/FOUNDATIONAL-SYNTHESIS-20261231.md), and [Report 20's ledger entry](https://github.com/WILLxORxBILLY/obelisk-everything/blob/b2f02922/new/fork-beal/after/contact/LEDGER.md), which uses the same rows. 
 
 ## 11. Replay
 
@@ -150,9 +165,10 @@ From `obl-20261223`:
 
 ```
 python3 -I checks/contact_checks.py          # 13 lines, all True (log: checks/contact_checks.log), about 12 s
-lean checks/Contact.lean                     # 25 theorems (log: checks/Contact.log)
+lean checks/Contact.lean                     # 26 theorems (log: checks/Contact.log)
 python3 -I contact/emit_obl.py > obl/55-Contact.obl   # the native program, byte for byte
-python3 -I obl/check.py                      # builds the compiler; runs 55-Contact with 1,137 claims, each also turned round
+python3 -I obl/check.py                      # builds the compiler; runs 55-Contact with 1,561 claims, each also turned round,
+                                             # and checks/contact_mutation_checks.py (about 30 s) with that compiler
 python3 -I contact/plates.py                 # the four plates and table.json
 ```
 
@@ -189,6 +205,16 @@ Two independent reviews of the first version (6f099f1d) found these, and all are
 - A cited sample of 1,380 pairs could not be replayed. It is replaced by line 13: all 112,896 ordered pairs of contacts on three wires, with the products computed. It also gives the statement without the grade condition: −1 exactly with one port or a shared charge.
 - The stripe and checkerboard parts pinned only the final ratio, so pairs of wrong branches could cancel (14 of 210 flip sets passed). Every image is now pinned to the rule by the two parents (0 of 210).
 - The port rule was still unqualified in five places; one status label undersold the proof and one oversold a check; line 11's search allowed a swap; line 4 checked some classes on the parents only; `two_ports_no_sign` is renamed `two_ports_not_constant`; a few docstrings and an alias in the merging of facts.
+
+**Fourth review (Jan 1, of bbc6d86a).** Two more independent reviews found no false result. They found these, and all are fixed here:
+
+- The shared ledger was said not to exist. It is at 098ecbef; §10 now uses its J1, J2, J8, H, K1, K4, K5 and K8, and adds an entry in its format.
+- DERIVATION did not mark the go-between and the root as supplied, and "What is put in" had no step-35 entry; now it has both, and a row in step 0's table.
+- Recombination and "positive" parents were not addressed. Reading the root is the recombination (§7). Parents are assumed to be questions, and the ledger's K5 says actual receipts are not, so that is open on the actual fixtures.
+- The stripe and checkerboard pins had a second branch (the choice of rule) that could be flipped with the turn branch. Each image is now pinned by two word identities that force it, with no branch left unchecked.
+- Computations that repeat word for word had their pins merged away, so an edit to a later copy could pass. Each is now made once and reused, and every word in the file is reached by a claim.
+- The mutation counts could not be replayed. They are now `checks/contact_mutation_checks.py`, run by `obl/check.py`.
+- The rooted reading is a sign only on the constant tables; the list of block sign patterns that pass was wrong; the general three-turn identity is now `three_turns` in Lean; step 2 was step 6; "from silence" was missing twice; three status labels; line 13 now checks that its parents are questions and says why signs cannot matter for independent pairs; round-3 wording in two files.
 
 ## Background
 

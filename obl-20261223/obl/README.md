@@ -650,17 +650,20 @@ Left in steps 19 to 28, not proved: the readings (sovereign, private, no common 
 
 ## Two contacts and the order of their lifts (step 35)
 
-The Dec 31 peer proofs (coherent contact cover, mixed-sign concurrency, pinned at 32e210f9) lift a contact x, y to (x + y)/√2 and ask when two lifts commute up to a sign. Step 35 reads this in the derivation's words (`../checks/Contact.lean`, 25 theorems; `55-Contact`; `../checks/contact_checks.py`, 13 lines; `../contact/CONTACT.md`).
+The Dec 31 peer proofs (coherent contact cover, mixed-sign concurrency, pinned at 32e210f9) lift a contact x, y to (x + y)/√2 and ask when two lifts commute up to a sign. Step 35 reads this in the derivation's words (`../checks/Contact.lean`, 26 theorems; `55-Contact`; `../checks/contact_checks.py`, 13 lines; `../contact/CONTACT.md`).
 
 - **The lift** is not a word, but it is the parent times the quarter turn by the line (`lift_factor`), so its action is `enact` and comparisons.
 - **The criterion**: if the two lines have different grades, equal up to a sign exactly when both lines are private (`private_iff_constant`, `orders_by_parents`); the sign is one parent of each side against the other. With lines of one grade (equal or opposite) it fails.
 - **Five places** for the difference, for given parents: grades (8 tables), a parent's sign (4), a bare port of the joint side (the 2 checkerboards, `delta_silent`), the scalar (1111), nowhere (0000) (classes: `level_counts`).
 - **The number of ports decides, for contacts with independent grades**: own choices of parents never change it (`own_rank`); 1111 is reachable exactly with one port (`sign_needs_one_port`); with two ports the table is never constant (`two_ports_not_constant`). Contacts that share a charge can get −1 with two ports.
-- **Steps 29, 32, 33**: sides holding disjoint ends share one port and silent lines (`ends_one_port`, `ends_lines_silent`), and give 1111 when all four parents are odd; silent sides get no sign from their own turns (`no_sign_from_silence`); one meeting makes exactly the tables with at most one port (`meeting`, `one_meeting`, `from_silence`, `pair_breaks`, `meeting_rank`).
-- **The rooted comparison**: only the parents need a branch (`rooted_factor`); a branch-conditioned word is three signed quarter turns; the root reads the parents' comparison, +1 or −1, and needs to meet one contact; no action of the orders alone reads the sign (`global_sign_hidden`).
-- **In .obl** (`55-Contact`, 1,137 claims, each fact once): all 16 tables on three wires with their relations and independence proved; stripes and checkerboards with the two orders computed in words, every image pinned to the rule by the two parents; the root's X pushed through signed quarter turns for 0000 and 1111, pinned after each block, also with one contact; ends g1 to g4; meetings from silence and own turns to 1111; the substitute −x, which the root cannot tell apart.
+- **Steps 29, 32, 33**: sides holding disjoint ends share one port and silent lines (`ends_one_port`, `ends_lines_silent`), and give 1111 when all four parents are odd; silent sides get no sign from their own turns (`no_sign_from_silence`); one meeting from silence makes exactly the tables with at most one port (`meeting`, `one_meeting`, `from_silence`, `pair_breaks`, `meeting_rank`); the go-between and its one-sided action are supplied.
+- **The rooted comparison** (the root is supplied): only the parents need a branch (`rooted_factor`); a branch-conditioned word is three signed quarter turns (`three_turns`); on the constant tables the root reads the sign, +1 or −1, and needs to meet one contact; no action of the orders alone reads the sign (`global_sign_hidden`).
+- **In .obl** (`55-Contact`, 1,561 claims, each fact once; `../checks/contact_mutation_checks.py` sees every listed change refused): all 16 tables on three wires with their relations and independence proved; stripes and checkerboards with the two orders computed in words, every image pinned by two word identities that force it; the root's X pushed through signed quarter turns for 0000 and 1111, pinned after each block, also with one contact; ends g1 to g4; meetings from silence and own turns to 1111; the substitute −x, which the root cannot tell apart.
 
 ## What could not be written in .obl
+
+- Step 35's lift (x + y)/√2: a sum of two words, not a word. Its action is written in words (`55-Contact`).
+- In `55-Contact`, the generator (`../contact/emit_obl.py`) picks each branch; the program claims each comparison the branch needs, and pins each result so that a wrong branch is refused (`../checks/contact_mutation_checks.py`).
 
 - Amounts, weights and distance: steps 9, 13 to 16, 18, and most of 7.
 - One state of two sides, in amounts: steps 19 to 28. That is links, sharing, the sphere, frames, and "meeting multiplies". Only the signs of the words can be written.

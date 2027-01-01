@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Agent-written, 2027-01-01. Writes ../obl/55-Contact.obl, the native replay of step 35 (contact/CONTACT.md).
 Own code. It computes, with its own signed-word arithmetic, which branch each step takes (a turn acts only on what it is
-other to), and writes every such comparison as a `prove` claim, so the compiler checks each branch the program relies on.
+other to), writes every such comparison as a `prove` claim, and pins each result (the root blocks to the rule, the lift
+images by two word identities that force them), so that a wrong branch is refused: ../checks/contact_mutation_checks.py.
 Run: python3 -I emit_obl.py > ../obl/55-Contact.obl"""
 import itertools
 
@@ -31,6 +32,9 @@ def defw(name, expr, val):
 def lit(name, s): defw(name, f'word("{s}")', word(s))
 def comm(a, b): return f'enact(enact(enact({a}, {b}), enact(enact({b}, {a}), "inv")), "sign")'
 SEEN = set()
+BLOCKS = {}
+ACTS = {}
+PINNED = set()
 def claim(expr, v, key=None):
     """each fact once: two claims on the same words (after names are resolved) are one claim"""
     k = key if key is not None else resolve(expr)
@@ -68,12 +72,13 @@ say('# is a sum, not a word. lift_factor: it is x times the quarter turn by the 
 say('# x T(g) x^-1, where T(g) = line g if g is other to the line and g otherwise; every branch below is a claim. For each of')
 say('# the 16 tables M of cross comparisons: the pairs, the four comparisons, the four grades independent, the lines (private')
 say('# or not, other or not). Then where the two orders differ: stripes on a parent, checkerboards only on a word other to the')
-say('# fusion of the two lines, 1111 only by a root (its X pushed through signed quarter turns). Then ends of one chart,')
+say('# fusion of the two lines (four parents agree, one outside word flips), 1111 by a root (its X pushed through signed')
+say('# quarter turns, every block pinned). Every lift image is pinned by two word identities that force it. Then ends,')
 say('# meetings from silence, own turns, and controls.')
 say('model Contact { case 1 }')
 say('read zero = [0]')
 for p in PROBES: lit(p, ''.join(('X' if p[1] == 'x' else 'Z') if k == int(p[2]) - 1 else 'I' for k in range(4)))
-lit('i1', 'iIIII'); lit('mone', '-IIII')
+lit('i1', 'iIIII')
 lit('x', 'XIII'); lit('y', 'ZIII'); defw('lx', 'enact(x, y)', mul(V['x'], V['y']))
 say('# Side 1: x and y are questions and other. The probes X, Z on wires 1 and 2 give a triangular table of comparisons with')
 say('# x, y, z, w below, so the four grades are independent for every table')
@@ -81,21 +86,24 @@ question('x'); question('y'); other('x', 'y')
 for p in ('pz1', 'px1', 'pz2', 'px2'):
     for q in ('x', 'y'): other(p, q)
 def act(L_name, parent, partner, g, tag):
-    """the signed action of the lift (parent, partner; line L) on the named word g; defines and returns the image's name.
-    The image is computed by the turn by the line, then pinned to the rule by the two parents alone: g if silent to both,
-    -g if other to both, g partner parent if other to the parent only, g parent partner if other to the partner only."""
+    """the signed action of the lift (parent + partner; line L = parent partner) on the named word g; defines and returns
+    the image h's name. h is computed by the turn by the line, then conjugation by the parent. Then it is pinned with no
+    branch left unchecked: (parent + partner) g = h (parent + partner), split by grade, gives two word identities, either
+    parent g = h parent and partner g = h partner, or parent g = h partner and partner g = h parent. Each pair forces h to
+    be the true image; if the wrong pair were written, the words would differ in grade and the compiler would refuse."""
+    key = (R[parent], R[partner], R[g])
+    if key in ACTS: return ACTS[key]  # the same lift on the same word: one named image, pinned once
     t = f'{g}_{tag}t'
     if other(L_name, g): defw(t, f'enact({L_name}, {g})', mul(V[L_name], V[g]))
     else: defw(t, g, V[g])
     img = f'{g}_{tag}'
     defw(img, f'enact({parent}, {t}, enact({parent}, "inv"))', mul(mul(V[parent], V[t]), inv(V[parent])))
-    bp, bq = other(g, parent), other(g, partner)
-    if bp and bq: ex = (f'enact(mone, {g})', mul(V['mone'], V[g]))
-    elif bp: ex = (f'enact({g}, {partner}, {parent})', mul(mul(V[g], V[partner]), V[parent]))
-    elif bq: ex = (f'enact({g}, {parent}, {partner})', mul(mul(V[g], V[parent]), V[partner]))
-    else: ex = (g, V[g])
-    defw(img + 'e', ex[0], ex[1])
-    defw(img + 'd', f'enact({img}, enact({img}e, "inv"))', mul(V[img], inv(V[img + 'e']))); equal_sign(img + 'd', 0)
+    ACTS[key] = img
+    same = B(V[g], V[parent]) == B(V[g], V[partner])  # h has g's grade
+    for n, (a, b_) in enumerate(((parent, parent), (partner, partner)) if same else ((parent, partner), (partner, parent))):
+        d = f'{img}k{n}'
+        defw(d, f'enact(enact({a}, {g}), enact(enact({img}, {b_}), "inv"))', mul(mul(V[a], V[g]), inv(mul(V[img], V[b_]))))
+        equal_sign(d, 0)
     return img
 counts = {}
 for M in itertools.product((0, 1), repeat=4):
@@ -124,8 +132,8 @@ for M in itertools.product((0, 1), repeat=4):
             assert other(f'd{k}', f'o{k}') == 1
             cands = ['x', 'y', z, w, f'o{k}']
         for g in cands:
-            a1 = act(lz, z, w, g, f'V{k}'); uv = act('lx', 'x', 'y', a1, 'U')
-            b1 = act('lx', 'x', 'y', g, f'U{k}'); vu = act(lz, z, w, b1, 'V')
+            a1 = act(lz, z, w, g, f'V{k}'); uv = act('lx', 'x', 'y', a1, f'U{k}')
+            b1 = act('lx', 'x', 'y', g, f'U{k}'); vu = act(lz, z, w, b1, f'V{k}')
             q = f'q{k}_{g}'; defw(q, f'enact({uv}, enact({vu}, "inv"))', mul(V[uv], inv(V[vu])))
             val = V[q]
             if L == 'stripe' and val == word('-IIII'):
@@ -149,7 +157,10 @@ for M in itertools.product((0, 1), repeat=4):
         def branch(v, g, tag):
             zv = f'zm_{v}'
             if zv not in V: defw(zv, f'enact(zr, {v})', mul(V['zr'], V[v]))
-            a = sturn(zv, -1, g, tag + 'a'); b_ = sturn(v, 1, a, tag + 'b'); return sturn('zr', 1, b_, tag + 'c')
+            key = (v, R[g])
+            if key in BLOCKS: return BLOCKS[key]  # the same block on the same word: one named block, pinned once
+            a = sturn(zv, -1, g, tag + 'a'); b_ = sturn(v, 1, a, tag + 'b'); out_ = sturn('zr', 1, b_, tag + 'c')
+            BLOCKS[key] = out_; return out_
         # after each block, the root's charge is pinned to the rule's image: X -> X v, Z -> Z, g -> g Z if g is other to v
         # (exact, with signs: contact_checks.py line 9), so no sign pattern can cancel between blocks
         rule = [['xr', 'x'], ['xr', z, 'x'] + (['zr'] if e else []), ['xr', 'x', z] + (['zr'] if e else []) + ['x'] + (['zr'] if e else []),
@@ -157,6 +168,8 @@ for M in itertools.product((0, 1), repeat=4):
         g = 'xr'
         for j, v in enumerate(('x', z, 'x', z)):
             g = branch(v, g, f'r{k}_{j}')
+            if g in PINNED: continue  # a reused block is pinned where it was first made
+            PINNED.add(g)
             ex = e_mul(*rule[j]); defw(f'e{k}_{j}', ex[0], ex[1])
             defw(f'p{k}_{j}', f'enact({g}, enact(e{k}_{j}, "inv"))', mul(V[g], inv(V[f'e{k}_{j}']))); equal_sign(f'p{k}_{j}', 0)
         defw(f'rd{k}', f'enact({g}, enact(xr, "inv"))', mul(V[g], inv(V['xr'])))
@@ -165,7 +178,8 @@ for M in itertools.product((0, 1), repeat=4):
         say(f'# one contact is enough: x branch-conditioned twice, {z} acting in both branches (conjugation by {z}). After the')
         say(f'# first, the root\'s charge is other to {z} exactly when the contacts share the port: the port passes on (step 32)')
         g = branch('x', 'xr', f's{k}_0')
-        defw(f'sp{k}_0', f'enact({g}, enact(e{k}_0, "inv"))', mul(V[g], inv(V[f'e{k}_0']))); equal_sign(f'sp{k}_0', 0)
+        if g not in PINNED:
+            PINNED.add(g); defw(f'sp{k}_0', f'enact({g}, enact(e{k}_0, "inv"))', mul(V[g], inv(V[f'e{k}_0']))); equal_sign(f'sp{k}_0', 0)
         assert other(g, z) == e
         defw(f's{k}_1', f'enact({z}, {g}, enact({z}, "inv"))', mul(mul(V[z], V[g]), inv(V[z])))
         g = branch('x', f's{k}_1', f's{k}_2')

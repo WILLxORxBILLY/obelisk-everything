@@ -62,7 +62,7 @@ say(len(empty)<=1,f'claims about a record value that never occurs: {len(empty)} 
 L_=sorted(glob.glob(BASE+'/running/sessions/*/*.obl')); say(all(sh([B,'run',p]).returncode==0 for p in L_),f'states left by AI sessions: {len(L_)}, all claims about them hold')
 # 3. the plain-code checks
 def script(p):
-    a=[sys.executable,'-I',p]+([B] if os.path.basename(p) in('all_pairs.py','all_orders.py') else []); r=sh(a,cwd=os.path.dirname(p)); log=p[:-3]+'.log'
+    a=[sys.executable,'-I',p]+([B] if os.path.basename(p) in('all_pairs.py','all_orders.py','contact_mutation_checks.py') else []); r=sh(a,cwd=os.path.dirname(p)); log=p[:-3]+'.log'
     good=r.returncode==0 and not re.search(r'\bFalse\b|\bFAIL\b(?!:? 0)|Traceback',re.sub(r'line across ever: False|\d+: False(?=[,}])','',r.stdout))
     return os.path.basename(p),good,(not os.path.exists(log)) or open(log).read()==r.stdout
 S=glob.glob(HERE+'/*_checks.py')+[HERE+'/all_pairs.py',HERE+'/all_orders.py']+[p for p in glob.glob(BASE+'/checks/*_checks.py')]

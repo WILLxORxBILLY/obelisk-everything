@@ -22,7 +22,8 @@ table M of the four cross comparisons. Here:
    one changes the rank by at most one (meeting_rank). Each side may take any two of its three charges as parents (what its
    own turns reach): that never changes the rank (own_rank), 1111 can be reached exactly at rank one (sign_needs_one_port),
    and at rank two the table is never constant (two_ports_not_constant). So, for contacts with independent parent grades (where
-   the lines always differ in grade), whether the orders can differ by a sign depends on the number of ports alone.
+   the lines always differ in grade), whether some choice of parents makes the orders differ by −1 depends on the number
+   of ports alone. Also in any commutative ring: a branch-conditioned word is three signed quarter turns (three_turns).
 With ../obl/55-Contact.obl and contact_checks.py. Report 20 of the Codex .obl lane (b2f02922) proves the general relative
 return and the criterion in its Contact20.lean and Echo.lean; they are not repeated here. -/
 set_option autoImplicit false
@@ -78,6 +79,12 @@ theorem rooted_factor (e0 e1 p p' q q' : R) (hp : p * p = 1) (hq : q * q = 1)
 /-- **A global sign changes no reading.** Acting by -U instead of U, on anything, gives the same result. -/
 theorem global_sign_hidden (U U' a : R) : (-U) * a * (-U') = U * a * U' := by grind
 end Lift
+
+/-- **A branch-conditioned word is three signed quarter turns.** With i, the root's Z and a word v that commute, i i = -1,
+Z Z = 1, v v = 1: (1 + i Z)(1 + i v)(1 - i Z v) = (1 + i)((1 + Z) + (1 - Z) v), which is 2(1 + i) times the branch-
+conditioned v, P0 + P1 v with P0 = (1 + Z)/2, P1 = (1 - Z)/2. -/
+theorem three_turns {R : Type} [CommRing R] (i Z v : R) (hi : i * i = -1) (hZ : Z * Z = 1) (hv : v * v = 1) :
+    (1 + i * Z) * (1 + i * v) * (1 - i * Z * v) = (1 + i) * ((1 + Z) + (1 - Z) * v) := by grind
 
 /-! ## 2. Charges where `other` adds (as Ports.Bil, with `other` of a charge to itself silent) -/
 structure Bil (V : Type) where
@@ -244,7 +251,7 @@ sides, share one port. (That the orders then differ by −1 is `orders_by_parent
 theorem sign_needs_one_port : ∀ m ∈ tables, (∃ i1 i2 j1 j2 : Fin 3, i1 ≠ i2 ∧ j1 ≠ j2 ∧
     reparent m i1 i2 j1 j2 = (true, true, true, true)) ↔ rank m = 1 := by decide
 /-- **Two ports never give a constant table**, whatever the parents. (With lines of different grade the orders then never
-differ by a sign; contacts that share a charge can, see CONTACT.md §4.) -/
+be equal up to a sign; contacts that share a charge can be, see CONTACT.md §4.) -/
 theorem two_ports_not_constant : ∀ m ∈ tables, rank m = 2 → ∀ i1 i2 j1 j2 : Fin 3, i1 ≠ i2 → j1 ≠ j2 →
     const (reparent m i1 i2 j1 j2) = false := by decide
 end Contact
@@ -253,6 +260,7 @@ end Contact
 #print axioms Contact.orders_by_parents
 #print axioms Contact.rooted_factor
 #print axioms Contact.global_sign_hidden
+#print axioms Contact.three_turns
 #print axioms Contact.Bil.private_iff_constant
 #print axioms Contact.Bil.lines_other
 #print axioms Contact.Bil.turns_commute
