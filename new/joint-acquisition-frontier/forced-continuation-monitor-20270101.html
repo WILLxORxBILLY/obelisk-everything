@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><title>Obelisk — forced continuation monitor</title><style>body{margin:0;background:#101a25;color:#e7f0ef;font:15px system-ui}main{max-width:1400px;margin:auto;padding:24px}h1{font-size:28px}p{color:#abc3cf}select,button{background:#23384b;border:1px solid #688390;color:white;padding:7px;margin:3px}svg{background:#132331;border-radius:12px;width:100%;height:570px}#info{white-space:pre-wrap;border:1px solid #38505a;background:#132331;padding:14px}a{color:#8cd1e2}.key{color:#f4bc68}.cards{display:flex;gap:10px;flex-wrap:wrap}.card{background:#213340;padding:15px;min-width:120px;border-radius:8px}</style><main><h1>Obelisk | Causal continuation, signed history, exact memory</h1><p>The source-labelled quotient is built from native grade comparisons, not a supplied list of 44 words. The central sign here is faithful prediction, not a physical observation. E is an actual authenticated negative response under the stated interface.</p><div><label>Language <select id="lang"><option>two</option><option>strict</option><option selected>broad</option></select></label><label>Retained answer <select id="mode"><option>legal</option><option selected>signed</option><option>history</option></select></label><label>Grade <select id="grade"></select></label><button id="reset">Reset</button></div><div id="cards" class="cards"></div><p>Click a node for the exact residual language, all equivalent prefixes and inverse moves. <span class="key">Gold edges</span> are E refusals; teal nodes are pre-E, violet post-E. Horizontal position is derived residual depth, not an external clock.</p><svg id="graph" viewBox="0 0 1400 600"></svg><p id="legend"></p><div id="info"></div></main><script>// Obelisk exact source-labelled legal continuation and signed endpoint monitor.
+// Run with node; no libraries. All arithmetic finite and exact.
+function build(){
+ const H=[36,96,67,99,100],rows=[22,41,73,134,97,146,148,104];
+ const par=x=>{let n=0;while(x){x&=x-1;n^=1}return n},B=(x,y)=>rows.reduce((z,r,k)=>z^(((x>>k)&1)*par(r&y)),0);
+ const check=(x,m)=>{if(!x)throw Error(m)};
+ const words=[];
+ function walk(x,w,ct,s){if(w.length===4&&B(x,H[4]))return;if(w.length===8){check(x===128,"return");words.push({w:w.slice(0,4).join("")+"4"+w.slice(4).join(""),s});return}
+ for(let a=0;a<4;a++)if(ct[a]<2&&B(x,H[a])){let d=ct.slice();d[a]++;walk(x^H[a],[...w,a],d,s^w.filter(i=>i>a).length%2)}}walk(128,[],[0,0,0,0],0);
+ check(words.length===44&&words.filter(w=>!w.s).length===28,"word census");
+ const cases={two:words.filter(({w})=>w==="012343012"||w==="012343210"),strict:words.filter(({w})=>new Set(w.slice(0,4)).size===4),broad:words};
+ const result={};
+ function quotient(ws,mode){
+ const P=new Map();for(let {w,s} of ws)for(let k=0;k<=w.length;k++){const u=w.slice(0,k),z=w.slice(k);if(!P.has(u))P.set(u,[]);P.get(u).push([z,s,w]);}
+ const Q=new Map(),pQ=new Map();
+ for(let [u,ls] of P){const g=[...u].reduce((q,a)=>q^(a==="4"?0:H[+a]),128),
+  future=ls.map(([z,s,w])=>mode==="legal"?z:mode==="signed"?[z,s]:[z,w]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))),
+  key=JSON.stringify([g,future]);
+  if(!Q.has(key))Q.set(key,{id:Q.size,g,depth:u.length,phase:+u.includes("4"),rep:u,prefixes:[],future,next:{},prev:{}});
+  let q=Q.get(key);check(q.depth===u.length&&q.phase===+u.includes("4"),"depth/refusal derived from residual");
+  q.prefixes.push(u);pQ.set(u,q);
+ }
+ const states=[...Q.values()];
+ for(let [u,q] of pQ)for(let a of "01234"){const v=pQ.get(u+a);if(!v){check(!(a in q.next),"not right-congruent");continue}check(!(a in q.next)||q.next[a]===v.id,"not deterministic");q.next[a]=v.id;
+   check(!(a in v.prev)||v.prev[a]===q.id,"not reversible per supplied action");v.prev[a]=q.id;
+ }
+ for(const q of states)for(const u of q.prefixes)for(let a of "01234")check((a in q.next)===P.has(u+a),"legal mismatch");
+ let edges=0;for(let q of states)for(let [a,j] of Object.entries(q.next)){edges++;const v=states[j];
+   check(v.prev[a]===q.id&&v.depth===q.depth+1,"inverse");check(v.g===(q.g^(a==="4"?0:H[Number(a)])),"grade");
+   check(a==="4"?q.phase===0&&v.phase===1:q.phase===v.phase,"actual E boundary");
+ }
+ for(let {w,s} of ws){let q=pQ.get("");for(let a of w){check(a in q.next,"missing route");q=states[q.next[a]]}check(q.depth===9,"not final");
+ if(mode==="signed")check(q.future.length===1&&q.future[0][0]===""&&q.future[0][1]===s,"sign mismatch");
+ for(let a of [...w].reverse())q=states[q.prev[a]];check(q.id===pQ.get("").id,"reverse");
+ }
+ const gradeCounts={},gradePhaseCounts={},depthCounts={};for(let q of states){gradeCounts[q.g]=(gradeCounts[q.g]||0)+1;let gp=q.g+":"+q.phase;gradePhaseCounts[gp]=(gradePhaseCounts[gp]||0)+1;depthCounts[q.depth]=(depthCounts[q.depth]||0)+1}
+ const stats={words:ws.length,prefixes:P.size,states:states.length,edges,terminal:states.filter(q=>q.depth===9).length,peakPerGrade:Math.max(...Object.values(gradeCounts)),peakPerGradePhase:Math.max(...Object.values(gradePhaseCounts)),gradeCounts,gradePhaseCounts,depthCounts};
+ return {stats,states};
+ }
+ for(const [name,ws] of Object.entries(cases))result[name]={};for(const [name,ws] of Object.entries(cases))for(const mode of ["legal","signed","history"])result[name][mode]=quotient(ws,mode);
+ const expected={two:[12,13,13],strict:[20,33,75],broad:[60,85,231]};
+ for(const [name,ns] of Object.entries(expected))for(let i=0;i<3;i++)check(result[name][["legal","signed","history"][i]].stats.states===ns[i],"state count");
+ return result;
+}
+
+const all=build(),el=x=>document.getElementById(x),svg=el('graph'),NS='http://www.w3.org/2000/svg';let selected=0;function S(tag,attrs,parent=svg){const x=document.createElementNS(NS,tag);for(let [k,v] of Object.entries(attrs))x.setAttribute(k,v);parent.appendChild(x);return x}function render(reset){const q=all[el('lang').value][el('mode').value],ss=q.states,stats=q.stats;if(reset){selected=0;el('grade').innerHTML='<option value="">All</option>'+Object.keys(stats.gradeCounts).map(g=>'<option>'+g+'</option>').join('')}el('cards').innerHTML=[['Complete words',stats.words],['States',stats.states],['Edges',stats.edges],['Peak classes per grade',stats.peakPerGrade],['Peak extra bits',Math.ceil(Math.log2(stats.peakPerGrade))],['Terminal classes',stats.terminal]].map(([k,v])=>'<div class="card">'+k+'<br><strong style="font-size:24px">'+v+'</strong></div>').join('');svg.innerHTML='';let positions={};for(let d=0;d<=9;d++){let nodes=ss.filter(v=>v.depth===d).sort((a,b)=>a.g-b.g||a.id-b.id);let x=55+d*143;S('text',{x,y:24,fill:'#abc3cf','font-size':13,'text-anchor':'middle'}).textContent='depth '+d;nodes.forEach((n,i)=>positions[n.id]=[x,45+(i+.5)*534/nodes.length])}let gsel=el('grade').value;for(let n of ss)for(let [a,j] of Object.entries(n.next)){let [x,y]=positions[n.id],[z,t]=positions[j],hi=n.id===selected||j===selected;S('path',{d:'M'+x+','+y+' C'+(x+55)+','+y+' '+(z-55)+','+t+' '+z+','+t,fill:'none',stroke:a==='4'?'#f4bc68':hi?'#d6e7f0':'#557285','stroke-width':hi?2.8:0.8,opacity:hi?1:.45})}for(let n of ss){let [x,y]=positions[n.id],circle=S('circle',{cx:x,cy:y,r:n.id===selected?7:4.2,fill:n.id===selected?'#fff':n.phase?'#a78bfa':'#4fd1b3',opacity:gsel&&String(n.g)!==gsel?.15:1,style:'cursor:pointer'});let t=S('title',{},circle);t.textContent='State '+n.id+', grade '+n.g+', '+n.prefixes.length+' prefixes';circle.onclick=()=>{selected=n.id;render(false)}}let n=ss[selected]||ss[0];const label=a=>'ABCDE'[Number(a)],fmt=u=>[...u].map(label).join('')||'ε';el('legend').textContent='State '+n.id+' • grade '+n.g+' • derived depth '+n.depth+' • '+(n.phase?'E consumed':'E pending');el('info').textContent='Equivalent prefixes: '+n.prefixes.map(fmt).join(', ')+'\n\nForward edges: '+Object.entries(n.next).map(([a,j])=>label(a)+' → '+j).join(', ')+'\nInverse with supplied label: '+Object.entries(n.prev).map(([a,j])=>label(a)+' → '+j).join(', ')+'\n\nResidual suffix/answer:\n'+n.future.map(x=>Array.isArray(x)?fmt(x[0])+' → '+(typeof x[1]==='string'?fmt(x[1]):x[1]):fmt(x)).join('\n')}el('lang').onchange=el('mode').onchange=()=>render(true);el('grade').onchange=()=>render(false);el('reset').onclick=()=>render(true);render(true);</script>
