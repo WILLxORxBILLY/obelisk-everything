@@ -76,6 +76,8 @@ How many things join two points, by how far these are from each other? The neare
 - **Single links have bends, and in a deep past many pieces.** Run 85 asked for about 1,000 rounds to have 10¹²² pieces at each place. The lowest layers fall away from that. They cost about 7 rounds, and the spread over far pairs about 10 more. [Mine]
 - **Links along an edge and across a face get the same number of pieces,** once the usual length is large beside both: 1.22 to 1 at depth 4, from 1.77 to 1 at depth 3. [Program: `ends.log`] Run 84 needed that, and run 81 had it as "as many pieces for each link".
 
+**A limit that I had not said.** In a start of links between points, let the two ends of a link be the things {a, b} and {b, c}. What is other to both shares just one point with each. So it has the point b in it, or it is {a, c}. [Mine; the Pusey session reports a proof in Lean, step 350, which I have not seen] So a ring round that link stands at the point b. **There a bend belongs to points, and not to links as in the cut nets.** So "one link" above is the distance of two points, and "edge and face" are two such distances. Neither is yet a link of the cut nets with its ring of four or six. For that one needs the other kind of start.
+
 **The other kind of start** (one start thing for each place) has sets for meanings, and not ends. There small things do become rare: at depth 3 in three directions, 1 in 700 means a single place. But there are still 2¹⁴ of them, and their number grows as a power of a power too. [Program: `small.log`] By the trend of three depths a deep past still has very many for each place. [Mine] So I see no grain there either, but I have not shown it.
 
 ## 5. What is supplied now
@@ -85,12 +87,12 @@ Nothing new, and nothing less than after run 85: a start with room, and closed i
 ## 6. What is not shown
 
 - The law of section 1 for deep pasts. It is tested at depth 12 and 16. The proof is for one side only (few twins above).
-- That a bend on single links comes out as the law of lengths asks.
+- That a bend on single links comes out as the law of lengths asks. In this start it even belongs to points (section 4).
 - The start of places beyond depth 3.
 
 ## 7. The next reduction
 
-The measure side of hard problem 3 now hangs on few lines, and I know of no further hole there that I could close from my side. The geometry side has one that I have put off for four runs. **At even places it is still asked that the counts come from lengths.** That is the question to force now.
+The measure side of hard problem 3 now hangs on few lines, and I know of no further hole there that I could close from my side. The geometry side has one that I have put off for four runs. **At even places it is still asked that the counts come from lengths.** That is the question to force now, and on the other kind of start: one start thing for each place. It has room, and its rings go round links.
 
 ## 8. How it was checked
 
