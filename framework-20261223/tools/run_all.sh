@@ -189,6 +189,8 @@ out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW
 report "closure/reader/replay.sh (Ellis run 84: no act twice gives the least gap exactly)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/place/replay.sh" 2>&1); rc=$?
 report "closure/place/replay.sh (Ellis run 85: places need room; far is joining acts)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
+out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/grain/replay.sh" 2>&1); rc=$?
+report "closure/grain/replay.sh (Ellis run 86: there is no grain)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/midnight/replay.sh" 2>&1); rc=$?
 report "closure/midnight/replay.sh (the midnight foundation: Force on a shared link)" $rc "$(echo "$out" | tail -1)"
 out=$(LEAN="$(command -v lean)" OBL="$OBL" bash "$FW/coherent-source/replay.sh" 2>&1); rc=$?
@@ -209,6 +211,8 @@ out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" bash "$FW/../new/twins/
 report "new/twins/replay.sh (Lincoln: twins, and what a reading with a bend gives up)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" MATHPROJ="$ML" bash "$FW/../new/sure-of/replay.sh" 2>&1); rc=$?
 report "new/sure-of/replay.sh (Lincoln: what a thing can be sure of; in step)" $rc "$(echo "$out" | tail -1)"
+out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" MATHPROJ="$ML" bash "$FW/../new/caught-out/replay.sh" 2>&1); rc=$?
+report "new/caught-out/replay.sh (Lincoln: which supplied lines can be caught from inside)" $rc "$(echo "$out" | tail -1)"
 out=$(bash "$FW/primitive-closure/replay.sh" 2>&1); rc=$?
 report "primitive-closure/replay.sh (step 282: closure of one contact, odd rings, waiting, .obl and Lean if set)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(bash "$FW/nine-roles/replay.sh" 2>&1); rc=$?
