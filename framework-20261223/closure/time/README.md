@@ -14,7 +14,7 @@ Run 87 found: in four directions the laws of a net are the metrics, ten numbers,
 
 | What | Result | How |
 |---|---|---|
-| **Small news stays small** | No demand of its own. In the core each act can be taken back. So no row of acts on a finite register makes any reading grow. **From a finite start this holds though things are made without end** | [Lean: `acts_never_grow`, `Carried.beat`; .obl: G15] |
+| **Small news stays small** | No demand of its own. In the core each act can be taken back. So no row of acts on a finite register makes any reading grow. **And while things are made without end, news on links grows at most like a line, never by a factor. For any start** | [Lean: `acts_never_grow`, `Shares.no_factor`; .obl: G15] |
 | **Time** | If news stays small from makers to made, **one direction stands against all others.** One time, and the rest is space. And the other way round: with one against the rest, news goes on without growing | [Lean: `one_against_all`, `then_it_goes`] |
 | **A speed limit** | On the grid, news stays small just when one direction stands against each other one **and** nothing is faster than the net can follow. With three directions of space: 1/√3 of a link for each layer | [Lean: `time_and_speed`; Program] |
 | **"Near" can go** | From afar, each law of finite reach falls into the same ten, or it is weaker than they | [Program, exact] |
@@ -28,23 +28,33 @@ Run 87 found: in four directions the laws of a net are the metrics, ten numbers,
 
 In the core a acts on x by x + B(a, x) a. Done twice it is nothing. [Lean: `back`; .obl: G15, 4] So a row of acts is a shuffle of the meanings. A finite register that is shuffled again and again comes back to where it was. So if a step makes a reading z times as large, z has just the size 1. This holds for any reading, in any numbers, and for any row of acts. [Lean: `acts_never_grow`]
 
-**The register grows at each layer. Does this still hold?** The framework session and I both called this the weakest joint. It holds, and more simply than I had it. **Things are made without end, but meanings are not:** from a finite start only finitely many meanings can ever be made. [Lean: `Carried.few_meanings`] Each new thing is read by what it means. So:
+**The register grows at each layer. Does this still hold?** The framework session and I both called this the weakest joint. It holds, **for any start, and no full register is needed.**
 
-- From some depth on nothing new is ever meant. [Lean: `full`]
-- News that is at most e on all that is made up to there is at most e on all that is ever made, by any acts, other ones at each layer. [Lean: `small_stays_small`]
-- Take one thing from each layer. If its news goes as z to the power of the layer, z has just the size 1. No fixed row of acts is needed and no fixed register. [Lean: `beat`] If the law holds only nearly, the news still does not grow. [Lean: `nearly`]
+Know a layer by its shares: which part of its things means v. The next layer is made when makers act on those things. The number on a link is a share too: of all readers, which part tells its two ends apart? Now take two worlds, with and without some small news.
 
-| Starts in a row | Nothing new from depth | Meanings in all | Things up to that depth |
-|---|---|---|---|
-| 4 | 3 | 10 | more than 100,000 |
-| 8 | 4 | 36 | more than 10¹⁴ |
-| 12 | 5 | 78 | more than 10³⁴ |
+- One layer more adds no more news than its makers bring. [Lean: `Shares.layer_news`]
+- So if the first layer and the makers of each layer are at most e apart, then after t layers all is at most (t + 1) e apart. **News can grow like a line, and never by a factor.** Any makers, other ones at each layer. [Lean: `at_most_a_line`, `no_factor`]
+- A thing that means what nothing meant before brings no surprise. The number on its links changes by no more than the readers do. [Lean: `link_news`]
+- If each layer is made by itself, each depth can double the news, and not more. But it also doubles the starts in each thing. So counted in starts it is a line again. [Lean: `at_most_doubled`]
 
-[Program: `full.log`]
+Measured on a row of 16 starts, both ways of making: the news on links never went above 1.16 times the news in the starts, and then it fell. [Program: `readers.log`]
 
-**Where it ends, sharply.** The framework session asked for a reading that is carried unchanged into each larger register. That alone is not enough. Let a new thing mean what nothing old means. Then there is news that is 0 on all the old part, is carried unchanged, and is as large as you like on the new thing. [Lean: `new_is_free`] So **while the register still fills, or if the start is endless, nothing here holds news down.** In the rows counted above it is full after about as many layers as the number of starts has binary digits. For other starts I have not counted it.
+**Do the shares settle?** The framework session asked this. **Yes.** From the depth on at which each meaning is there, all meanings that acts carry into each other come to equal shares. [Lean: `settles`] Each such class keeps the part that it has from the starts. [Lean: `part_kept`]
 
-**What is put in:** a finite start, and that the number on a link is a reading of what its ends mean. **This second one is the weakest point that is left.** The number on a link is a count of readers, and there are more readers at each depth. So it must be taken as a share: of all readers of one depth, how many tell the two ends apart? That this share settles as the depth grows is not proved here.
+**But then the readers forget all distance.** Once the shares are even, the number on a link stays the same when any act moves both its ends. [Lean: `even_forgets`] So a row leaves no trace in it:
+
+| Readers that tell start 1 from start 1 + k | k = 1 | 2 | 3 | 4 | 6 | 8 | 12 |
+|---|---|---|---|---|---|---|---|
+| After 16 layers | 16 % | 13 % | 21 % | 27 % | 32 % | 33 % | 32 % |
+| After 1,024 layers | 22 % | 38 % | 38 % | 38 % | 38 % | 38 % | 38 % |
+
+[Program: `readers.log`, 16 starts in a row, layers made by the starts]
+
+**So there is room only while the register is far from full.** When all is made that can be meant, all places are equally far from each other, but for next neighbours.
+
+**A correction of my own.** In the second part of this run I closed the joint in another way: a finite start, and a register that is full. That is proved (`Carried.lean`): things are made without end, but from a finite start only finitely many meanings can ever be made, so news that is small on all of them stays small. But it had a price that I had not seen. A full register has time and no space. So that condition is out. The proof here does not use it. And `Carried.new_is_free`, that news on a new meaning can be anything, holds for any number one likes to put on meanings. It does not hold for shares of readers.
+
+**What is put in:** the number on a link is the share of the readers that tell its ends apart. The makers of each layer are no further apart than e. And each beat that the law allows can also happen, so that no growing one can hide. For an endless start each finite stretch is treated by itself: the bounds do not name the number of meanings. [Mine]
 
 ## 2. Time
 
@@ -128,7 +138,7 @@ The sum of section 3 is not quite the smooth law. Short waves are a little slowe
 | Before (run 87) | Now |
 |---|---|
 | Near: a link reads only what shares a cell with it | **Finite reach,** and we look from afar |
-| Nothing says which metric | **One time, the rest space.** Supplied for it: the order of making is a direction of the net, each layer is settled by the ones before, the start is finite and its register is full, and the numbers on the links are readings of what their ends mean |
+| Nothing says which metric | **One time, the rest space.** Supplied for it: the order of making is a direction of the net, each layer is settled by the ones before, the number on a link is the share of the readers that tell its ends apart, the makers of each layer bring no more than small news, and each beat that the law allows can happen |
 | A start with room, a number of directions | The same |
 | One number for each link | The same |
 | Two-way for numbers; first order | The same |
@@ -140,6 +150,7 @@ The sum of section 3 is not quite the smooth law. Short waves are a little slowe
 - **Why four directions.** Four is where laws and metrics are equally many, and the first number where gravity has waves. That says what is special in four. It does not say that there must be four.
 - **Which way time points.**
 - **Strong news.** All is to first order.
+- **Room and a full register.** How long room lasts in three directions is not counted here. In the row of 16 it was gone after some hundreds of layers.
 - The exact beat is for metrics square to this one grid. For other metrics only long waves are treated. There the two kinds of waves go apart when they are short (section 3).
 - That the core makes just such a net. On the net each place has 15 links, and a metric has 10 numbers. The laws of run 87 hold the other five in place, for each of four metrics tried that are not square to the grid. For square ones they hold four, and do not see the fifth, the link along the long diagonal. [Program: `five.log`] Washburn and Allahyarov say the same for their metrics. [Read: [arXiv 2612.04409](https://arxiv.org/abs/2612.04409), 1 Dec 2026] For laws that reach farther it is not proved.
 - What makes the news: matter. Only three kinds of news are treated. There are more.
@@ -151,7 +162,7 @@ One number of the world stands now on top of the list: **why four directions?** 
 
 ## 10. How it was checked
 
-- `Time.lean`: 8 main theorems, and `Carried.lean`: 6. Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. Each stands alone.
+- `Time.lean`: 8 main theorems, `Shares.lean`: 8, and `Carried.lean`: 6. Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. Each stands alone.
 - `kinds.lean`: exact modulo 2³¹ − 1. That can only make a count of laws too large. The ten laws of run 87 give 10 from below.
 - `beat.mjs`: the law of run 87 for any metric; `exact` in whole numbers, the rest in rounded ones.
 - `G15.obl`: 5 judgments, all satisfied, and each one turned round alone is refused.
@@ -161,7 +172,8 @@ One number of the world stands now on top of the list: **why four directions?** 
 | File | Holds |
 |---|---|
 | `Time.lean`, `Time.log` | Sections 1, 2, 3, 5 |
-| `Carried.lean`, `Carried.log`, `full.mjs`, `full.log` | Section 1: the growing register |
+| `Shares.lean`, `Shares.log`, `readers.mjs`, `readers.log` | Section 1: readers as shares |
+| `Carried.lean`, `Carried.log`, `full.mjs`, `full.log` | Section 1: things and meanings from a finite start |
 | `G15.obl`, `time_obl.awk` | Two-way, and yet an order |
 | `kinds.lean`, `laws.log`, `travel.log` | Sections 4 and 5 |
 | `beat.mjs`, `exact.log`, `signs.log`, `speed.log`, `five.log`, `tilt.log` | Sections 2, 3 and 8 |
