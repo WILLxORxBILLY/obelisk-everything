@@ -1,0 +1,16 @@
+// Opens the page, works every control, and checks what it says against data.json. node check_atlas.js [folder for screenshots]
+const {chromium}=require('playwright'),path=require('path'),assert=require('assert'),D=require('./data.json');
+(async()=>{const b=await chromium.launch(),errs=[];
+for(const [w,scheme] of [[1000,'light'],[390,'dark']]){const p=await b.newPage({viewport:{width:w,height:900},colorScheme:scheme,deviceScaleFactor:1});p.on('pageerror',e=>errs.push(String(e)));p.on('console',m=>m.type()==='error'&&errs.push(m.text()));
+await p.goto('file://'+path.resolve(__dirname,'atlas.html'));const st=()=>p.textContent('#status'),row=()=>p.$$eval('#things tr',t=>t.map(r=>[...r.cells].map(c=>c.textContent)));
+const act=async s=>{const h=await p.$$('#acts button');for(const e of h)if(await e.textContent()===s){if(await e.isDisabled())return false;await e.click();return true}throw Error('no act '+s)};
+assert((await st()).startsWith('0 acts done. 2 may be done now'));const before=await row();assert(await act('[x, y]'));const after=await row();assert.deepEqual(after[0].slice(0,3),before[0].slice(0,3));assert.equal(before[0][3],'nothing yet');assert.equal(after[0][3],'y');assert.deepEqual(after[1],before[1]);
+assert(await act('[y, x]'));assert(await act('[x, [y, x]]'));await p.click('#clear');assert(await act('[y, x]'));assert.equal(await act('[x, [y, x]]'),false);assert(await act('[x, y]'));assert(await act('[x, [y, x]]'));await p.click('#undo');assert((await st()).startsWith('2 acts'));
+for(const r of ['none','less','own','step']){await p.click(`#rule [data-v="${r}"]`);assert((await st()).startsWith('0 acts'));await p.click('#both');const s=await st();assert(s.startsWith(D.early[r]+' acts done')&&s.includes('Both ways round are there'),r+': '+s);await p.click('#undo');assert((await st()).includes('not both there'),r)}
+await p.click('#rule [data-v="once"]');assert(await p.isDisabled('#both'));assert(await act('[x, y]'));assert((await st()).includes('is not the same'));assert.equal(await act('[y, x]'),false);assert(await act('[x, [x, y]]'));assert((await st()).includes('will never both be there'));await p.click('#rule [data-v="none"]');await act('[x, y]');await act('[y, x]');assert((await st()).includes('is the same.'));
+await p.click('#rule [data-v="less"]');const keys=['[y, x]','[x, [x, y]]','[[x, y], x]'];for(let i=0;i<3;i++){await p.click(`#out [data-v="${i}"]`);const t=await p.$$eval('#far tr',t=>t.map(r=>r.cells[1].textContent));assert.deepEqual(t.slice(3),['less','own','step'].map(r=>D.left_out[r][keys[i]]+', then it stops'))}
+const ways=await p.$$eval('#ways tr',t=>t.map(r=>[...r.cells].map(c=>c.textContent)));assert.deepEqual(ways.map(r=>r[2]),['means x','means x']);assert.deepEqual(ways.map(r=>r[3]).sort(),['x','−x'].sort());
+assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'too wide at '+w);
+await p.click('#out [data-v="0"]');await p.click('#clear',{force:true}).catch(()=>{});await act('[x, y]');await act('[[x, y], y]');
+if(process.argv[2])await p.screenshot({path:path.join(process.argv[2],`own-${w}.png`),fullPage:true});await p.close()}
+await b.close();assert.deepEqual(errs,[]);console.log('page: every control worked at two widths, light and dark; no error')})().catch(e=>{console.error(e);process.exit(1)});
