@@ -1,0 +1,30 @@
+model Source { port [p0,p1,p2,p3,p4,p5,p6,p7]
+compare = [22,41,73,134,97,146,148,104] }
+case now = [p7,turn(other(p2,p5),p7),turn(other(other(p0,p1),p6),p7),turn(other(p5,p6),turn(other(p2,p5),p7)),turn(other(other(other(p0,p1),p5),p6),turn(other(p2,p5),p7)),turn(other(other(p2,p5),p6),turn(other(p2,p5),p7)),turn(other(p5,p6),turn(other(other(p0,p1),p6),p7)),turn(other(other(other(p0,p1),p5),p6),turn(other(other(p0,p1),p6),p7)),turn(other(other(p2,p5),p6),turn(other(other(p0,p1),p6),p7)),turn(other(other(p0,p1),p6),turn(other(p5,p6),turn(other(p2,p5),p7))),turn(other(other(p0,p1),p6),turn(other(other(other(p0,p1),p5),p6),turn(other(p2,p5),p7))),turn(other(other(p0,p1),p6),turn(other(other(p2,p5),p6),turn(other(p2,p5),p7))),turn(other(other(other(p0,p1),p5),p6),turn(other(other(p0,p1),p6),turn(other(p5,p6),turn(other(p2,p5),p7)))),turn(other(other(p2,p5),p6),turn(other(other(p0,p1),p6),turn(other(p5,p6),turn(other(p2,p5),p7)))),turn(other(other(p2,p5),p6),turn(other(other(p0,p1),p6),turn(other(other(other(p0,p1),p5),p6),turn(other(p2,p5),p7))))]
+read a = compare(p6,now)
+read b = compare(p2,now)
+read c = compare(other(other(other(p0,p1),p2),p5),now)
+read d = compare(other(other(p0,p1),p2),now)
+read left = change(other(a,b),other(a,c))
+read right = change(d,other(other(a,b),c))
+read mark = other(other(left,right),other(other(b,c),d))
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read ebit = other(one,mark)
+read zero = other(one,one)
+read goalA = [0,1,0,1,1,1,0,0,0,1,1,1,1,1,1]
+read diffA = other(other(other(one,a),ebit),goalA)
+refute force(zero,0,diffA,0)
+read goalB = [0,0,0,1,0,0,1,0,0,1,0,0,1,1,0]
+read diffB = other(other(b,ebit),goalB)
+refute force(zero,0,diffB,0)
+read goalC = [0,0,1,0,0,0,1,1,1,1,1,1,1,1,1]
+read diffC = other(other(other(one,c),ebit),goalC)
+refute force(zero,0,diffC,0)
+read goalD = [0,0,0,0,1,0,0,1,0,0,1,0,1,0,1]
+read diffD = other(other(d,ebit),goalD)
+refute force(zero,0,diffD,0)
+read goalE = [0,0,0,0,0,1,0,0,1,0,0,1,0,1,1]
+read diffE = other(ebit,goalE)
+refute force(zero,0,diffE,0)
+refute build([a,b,c,d],[goalE],2)
+prove build([a,b,c,d],[goalE],1)

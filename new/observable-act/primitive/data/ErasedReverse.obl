@@ -1,0 +1,15 @@
+model Source { port [p0,p1,p2,p3,p4,p5,p6,p7]
+compare = [22,41,73,134,97,146,148,104] }
+case actual = [turn(other(other(other(p0,p1),p5),p6),turn(other(other(p0,p1),p6),turn(other(p5,p6),turn(other(p2,p5),p7)))),turn(other(other(p2,p5),p6),turn(other(other(other(p0,p1),p5),p6),turn(other(other(p0,p1),p6),turn(other(p5,p6),turn(other(p2,p5),p7))))),p7,turn(other(p2,p5),turn(other(p2,p5),p7)),turn(other(other(p2,p5),p6),turn(other(p2,p5),p7)),turn(other(other(p2,p5),p6),turn(other(other(p2,p5),p6),turn(other(p2,p5),p7))),turn(other(other(p2,p5),p6),turn(other(other(p2,p5),p6),turn(other(other(p2,p5),p6),turn(other(p2,p5),p7)))),turn(other(other(p0,p1),p6),turn(other(other(p2,p5),p6),turn(other(p2,p5),p7)))]
+read r0 = compare(p0,actual)
+read r1 = compare(p1,actual)
+read r2 = compare(p2,actual)
+read r3 = compare(p3,actual)
+read r4 = compare(p4,actual)
+read r5 = compare(p5,actual)
+read r6 = compare(p6,actual)
+read r7 = compare(p7,actual)
+read service = [0,1,0,0,1,1,1,1]
+read empty = [0,0,1,0,0,0,0,0]
+prove covers([r0,r1,r2,r3,r4,r5,r6,r7],service)
+prove covers([r0,r1,r2,r3,r4,r5,r6,r7],empty)
