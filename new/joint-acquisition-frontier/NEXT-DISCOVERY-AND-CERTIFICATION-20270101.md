@@ -21,3 +21,7 @@ Continue Reports 127–135 at e7f8beab and Claude Finster FOURTEEN.md on claude/
 ## Shared frontier standard
 
 [Prior-art-calibrated research program](FRONTIER-STANDARD-AND-PROGRAM-20270101.md): compare directly with known automata and active learning, equality saturation/CEGIS, multiplicative complexity, reversible/quantum memory and operational reconstructions. A high-value result must go beyond rediscovering these frameworks; give an exact all-size theorem, fair baseline separation or sharp obstruction. [Quadratic discovery orbit](QUADRATIC-DISCOVERY-ORBIT-20270101.md) provides the explicit standard symplectic subcase and count of optimum decompositions; use it as a baseline for restricted-bank or jointly demanded nonlinear discovery, not a claim of new quadratic normal form. No new paste required.
+
+## First-principles dependency guard
+
+[Original-core reconciliation](FIRST-PRINCIPLES-AUDIT-20270101.md) pins the unchanged 32-word dictionary, metric-free two-field/two-setpoint primitives, CANON and F12/F14 protocol. Every result must include native proof plus primitive dependency certificate and separate supplied assumptions. In particular No Idle State means an active nondegenerate two-end differential, not by itself obligatory future discrete invocation; canonical index order fixes witnesses but is not intrinsic physical chronology. The core theory is not being replaced by adjacent optimization terminology.
