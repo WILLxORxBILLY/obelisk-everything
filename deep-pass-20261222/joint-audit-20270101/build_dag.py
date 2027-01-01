@@ -210,6 +210,29 @@ NODES += [
 ]
 EDGES += [('D-fixture', 'H-disc', 'restricts'), ('D-rank1', 'H-disc', 'refines'), ('D-order', 'P1-read', 'refines'), ('D-oddring', 'P1-blind', 'refines'), ('D-least', 'Q-join', 'agrees'), ('D-charge', 'Q', 'agrees'),
           ('D-shift', 'Q', 'agrees'), ('D-excl', 'Q', 'agrees'), ('D-stop', 'O1-happen', 'agrees'), ('D-exp', 'R5-conv', 'refines'), ('D-stop', 'Q', 'agrees'), ('D-exp', 'Q', 'agrees'), ('D-indep', 'Q-join', 'agrees'), ('D-clash', 'Q-join', 'agrees'), ('D-nobound', 'Q-join', 'analogy')]
+# later on Jan 1 (morning round; readers R27 to R31)
+MORNING = [
+ ('Review math and physics plugins (and the Jan 1 handoff dae901c9)', 'observer-composition (Report 44)', 'eef5118bd', 'R28-15', 'A detached probe returns five zeros even with the wrong phase table.', {'O3': 'C'}),
+ ('go ahead and boot up (and dae901c9)', 'shared-boundary (Blueprints 23, 24)', 'c1f933a58', 'R27-33', 'F22 gives the update on admitted interactions and leaves issuance open.', {'O1': 'C', 'O2': 'C'}),
+ ('entropy', 'entropy (Reports 40 to 42)', '2f3426e25', 'R29-14', 'No occurrence law follows from the allowed words.', {'O4': 'C'}),
+ ('Chat casually in this fork', 'relational-origin (Origin 71 to 75)', 'd633ebf51', 'R30-08', 'Perfect decoding of the relative sign still cannot establish a transfer on a bypassable route.', {'O1': 'C', 'O3': 'C'}),
+ ('Review attached file', 'correspondences (13)', '04bfd8876', 'R30-19', 'It does not derive covariance from the grade dictionary.', {'O3': 'S'}),
+ ('Check What to Pursue Next', 'integrative (Integration 23, 24)', '71685c98a', 'R30-32', 'These examples and the live-read tradeoff below rule out a scalar composition rule on separate minima.', {'O3': 'P'}),
+ ('claude/obelisk-framework-walkthrough (with Lincoln and Ellis)', 'framework (steps 290 to 298; Lincoln round 48)', 'd4a6a8109', 'R31-06', 'No minus is there just when all acts keep to one line of who is named first:', {'O3': 'D'}),
+ ('claude/obelisk-algorithm-walkthrough', 'the shared proof ledger (section K)', '0915b4252', 'R31-30', 'So the cover\'s premise (real unit lifts of involutive parents) is not met by the actual receipts under any resident-uniform structure.', {'O3': 'C'}),
+ ('claude/obl-language-walkthrough', 'obl-language', '444d25776', 'R28-27', 'So the two orders can differ by exactly a sign only when the sides share exactly one port.', {'O3': 'D'}),
+]
+NODES += [
+ ('L-batteryK', 'O3', 'countermodel', 'Later Jan 1: ledger section K: actual receipts do not meet the cover\'s premise; 512-phase class open; E6 derived', 'morning (R31-30, R31-32, R31-33, R29-31)', 'Lean rows, script, native under the ledger\'s evaluator (reported)', ''),
+ ('L-signevent', 'O3', 'countermodel', 'Later Jan 1: a perfect sign reading does not establish the act or the source', 'morning (R30-08, R31-12)', 'written; Lean (reported)', ''),
+ ('L-covar', 'O3', 'supplied', 'Later Jan 1: the sign read needs the child\'s sign to depend on its parent\'s; not derived from the grade dictionary', 'morning (R30-19)', 'written', ''),
+ ('L-tables', 'O3', 'countermodel', 'Later Jan 1: with every signed update and a fixed reference, two phase tables remain (one model)', 'morning (R28-14, R28-15)', 'written; scripts; Lean for the reduction', ''),
+ ('L-issue', 'O1', 'countermodel', 'Later Jan 1: the bare gate cannot authenticate a silent comparison; F22 leaves issuance open', 'morning (R27-03, R27-33)', 'written; Lean parts (reported)', ''),
+ ('L-nooccur', 'O4', 'open', 'Later Jan 1: no occurrence law follows from the allowed words', 'morning (R29-14)', 'written', ''),
+ ('L-nocomp', 'all', 'countermodel', 'Later Jan 1: no scalar composition rule on separate minima; two lift requests exclude each other (one model)', 'morning (R30-32, R28-06)', 'written; Lean (reported)', ''),
+]
+EDGES += [('L-batteryK', 'H-disc', 'restricts'), ('L-signevent', 'Q', 'agrees'), ('L-covar', 'P1-read', 'refines'), ('L-tables', 'P1-read', 'refines'),
+          ('L-issue', 'Q', 'agrees'), ('L-nooccur', 'Q', 'agrees'), ('L-nocomp', 'Q-join', 'agrees')]
 EDGES = [e if len(e) == 3 else (e[0], e[1], 'rests') for e in EDGES]
 ids = {n[0] for n in NODES}; assert all(a in ids and b in ids for a, b, k in EDGES)
 # ---------------------------------------------------------------- data files
@@ -232,9 +255,14 @@ md += ['# The lanes\' replies to the handoff (Jan 1, dawn round)', '', 'Read by 
        '| Handoff section | Lane | Head | Key result | Obligations |', '|---|---|---|---|---|']
 for lab, lane, head, rid, q, roles in DAWN:
     md.append('| %s | %s | `%s` | "%s" (%s) | %s |' % (lab, lane, head, q, rid, '; '.join('%s %s' % (o, ROLE[roles[o]]) for o in OBL if roles.get(o))))
+md += ['', '# Later replies (Jan 1, morning round)', '', 'Read by readers R27 to R31; one key record per lane, quoted exactly. The lanes read each other within minutes; two answer a second coordinating handoff of the same day (dae901c9).', '',
+       '| Handoff section | Lane | Head | Key result | Obligations |', '|---|---|---|---|---|']
+for lab, lane, head, rid, q, roles in MORNING:
+    md.append('| %s | %s | `%s` | "%s" (%s) | %s |' % (lab, lane, head, q, rid, '; '.join('%s %s' % (o, ROLE[roles[o]]) for o in OBL if roles.get(o))))
 open(os.path.join(here, 'RELEASES.md'), 'w', encoding='utf8').write('\n'.join(md) + '\n')
 data = {'title': 'Joint primitive-closure audit: dependency DAG (deep pass, 2027-01-01)', 'obligations': OBL, 'releases': RELEASES,
         'replies': [dict(label=a, lane=b, head=c, record=d, quote=e, roles=f) for a, b, c, d, e, f in DAWN],
+        'later_replies': [dict(label=a, lane=b, head=c, record=d, quote=e, roles=f) for a, b, c, d, e, f in MORNING],
         'nodes': [dict(id=i, obligation=o, status=s, label=l, sources=src, evidence=ev, checked_here=v) for i, o, s, l, src, ev, v in NODES],
         'edges': [dict(source=a, target=b, kind=k) for a, b, k in EDGES]}
 json.dump(data, open(os.path.join(here, 'dag.json'), 'w', encoding='utf8'), indent=1, ensure_ascii=False)

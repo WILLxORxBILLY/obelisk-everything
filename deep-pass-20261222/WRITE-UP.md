@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 107, 2027-01-01 (after the Dec 28 audits L1 to L5 and M1 to M5, and the Dec 29 to Jan 1 audits N1 to N16). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
+Agent-written. Version 108, 2027-01-01 (after the Dec 28 audits L1 to L5 and M1 to M5, and the Dec 29 to Jan 1 audits N1 to N16). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
 
 **Where the deep pass stands (Dec 28).** The deep-pass sections (Dec 23 to 26, from "Following the math" to "The Obelisk algorithm run on this pass's own results") come right after the whole account. Billy, Dec 28: "what fucking law. what?? force everything with math and logic there are no adopted laws". So:
 
@@ -688,6 +688,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down; 121 is the recovery's newer count of the same kind of boundary. Whether they are a subset of the 891 is not stated. (corrected Dec 28, audit L5-10)
 
 ## Corrections
+
+**Version 108.** The morning round of Jan 1 folded in (`BACKFILL-20261231.md` section 10): 14 branches (8 Codex, 6 Claude; 1,255 file versions) read by readers R27 to R31 (227 records, all quotes checked); 14 Drive files listed with checksums; 18 user-role messages of the joint-wave archive read on the MacBook. The joint audit's section 6 and graph add the later findings. The verdict stands: no lane derives any of the four obligations from the primitives alone. The ledger's section K finds that the actual receipts do not meet the cover's premise; a perfect sign reading does not establish the act or the source; no occurrence law follows from the allowed words; the join is still open.
 
 **Version 107.** Audit N16 applied to the dawn round (`audit-20261228/N16.jsonl`; 26 findings: 4 high, 10 medium, 12 low; all applied in `BACKFILL-20261231.md` section 9, the joint audit's section 6, its replies table and graph, and STATE).
 - **High:** the seven models of relational-origin separate four predicates at one cut (with two definitional implications and no measure), not the four obligations; "no bounded test" is about word tests only (a global test exists) and about composing contact words, not supplies; obl-language says no new primitive is needed for what the lift does; the all-one chart (3,35,4,68) needs a supplied witness, holds at rank eight only and is no evidence of an act.

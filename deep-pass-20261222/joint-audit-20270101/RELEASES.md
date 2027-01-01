@@ -193,3 +193,19 @@ Read by readers R20 to R26 (`../backfill-20261231/readers/`); one key record per
 | claude/charming-lamport-jwhw0a | Beal pick-up (joint closure) | `90f560d8b` | "retrieving which order occurred needs a coherent reference exactly when M is all one." (R26-65) | O3 derived under its supplied premises |
 | claude/obelisk-algorithm-walkthrough | the shared proof ledger | `aa0f78587` | "Take two histories with the same native state and opposite literal sign (ab and ba, or a·b and a*·b)." (R26-84) | O2 countermodel; O3 countermodel |
 | claude/turok-files | turok (Common 8, 9) | `4e4757ef9` | "an order record between silent sides can only be supplied." (R22-33) | O3 supplied |
+
+# Later replies (Jan 1, morning round)
+
+Read by readers R27 to R31; one key record per lane, quoted exactly. The lanes read each other within minutes; two answer a second coordinating handoff of the same day (dae901c9).
+
+| Handoff section | Lane | Head | Key result | Obligations |
+|---|---|---|---|---|
+| Review math and physics plugins (and the Jan 1 handoff dae901c9) | observer-composition (Report 44) | `eef5118bd` | "A detached probe returns five zeros even with the wrong phase table." (R28-15) | O3 countermodel |
+| go ahead and boot up (and dae901c9) | shared-boundary (Blueprints 23, 24) | `c1f933a58` | "F22 gives the update on admitted interactions and leaves issuance open." (R27-33) | O1 countermodel; O2 countermodel |
+| entropy | entropy (Reports 40 to 42) | `2f3426e25` | "No occurrence law follows from the allowed words." (R29-14) | O4 countermodel |
+| Chat casually in this fork | relational-origin (Origin 71 to 75) | `d633ebf51` | "Perfect decoding of the relative sign still cannot establish a transfer on a bypassable route." (R30-08) | O1 countermodel; O3 countermodel |
+| Review attached file | correspondences (13) | `04bfd8876` | "It does not derive covariance from the grade dictionary." (R30-19) | O3 supplied |
+| Check What to Pursue Next | integrative (Integration 23, 24) | `71685c98a` | "These examples and the live-read tradeoff below rule out a scalar composition rule on separate minima." (R30-32) | O3 price |
+| claude/obelisk-framework-walkthrough (with Lincoln and Ellis) | framework (steps 290 to 298; Lincoln round 48) | `d4a6a8109` | "No minus is there just when all acts keep to one line of who is named first:" (R31-06) | O3 derived under its supplied premises |
+| claude/obelisk-algorithm-walkthrough | the shared proof ledger (section K) | `0915b4252` | "So the cover's premise (real unit lifts of involutive parents) is not met by the actual receipts under any resident-uniform structure." (R31-30) | O3 countermodel |
+| claude/obl-language-walkthrough | obl-language | `444d25776` | "So the two orders can differ by exactly a sign only when the sides share exactly one port." (R28-27) | O3 derived under its supplied premises |

@@ -30,18 +30,18 @@
  },
  "peer_heads_read": {
   "claude/charming-lamport-jwhw0a": {
-   "head": "90f560d8b",
-   "committed": "2027-01-01T00:24:16+00:00",
+   "head": "6dc8d2b41",
+   "committed": "2027-01-01T17:51:28+00:00",
    "files_citing_proofs_or_handoff": 4
   },
   "claude/ellis-least-gap-20270101": {
-   "head": "f9535c88d",
-   "committed": "2027-01-01T03:04:21+00:00",
+   "head": "5724e4870",
+   "committed": "2027-01-01T04:26:04+00:00",
    "files_citing_proofs_or_handoff": 22
   },
   "claude/finster-ten-words": {
-   "head": "b0e26f1e0",
-   "committed": "2026-12-31T13:58:08+00:00",
+   "head": "f25b2af83",
+   "committed": "2027-01-01T17:37:06+00:00",
    "files_citing_proofs_or_handoff": 0
   },
   "claude/great-clarke-ndze9b": {
@@ -50,33 +50,33 @@
    "files_citing_proofs_or_handoff": 0
   },
   "claude/lincoln-primitive-closure-20270101": {
-   "head": "c70115bf4",
-   "committed": "2027-01-01T03:24:52+00:00",
+   "head": "66b4f4bd7",
+   "committed": "2027-01-01T18:04:34+00:00",
    "files_citing_proofs_or_handoff": 22
   },
   "claude/modest-ramanujan-xt1cwm": {
-   "head": "4590720a0",
-   "committed": "2027-01-01T03:52:05+00:00",
-   "files_citing_proofs_or_handoff": 29
+   "head": "89351b53c",
+   "committed": "2027-01-01T04:59:30+00:00",
+   "files_citing_proofs_or_handoff": 32
   },
   "claude/obelisk-algorithm-walkthrough": {
-   "head": "32d1d52af",
-   "committed": "2027-01-01T03:39:29+00:00",
+   "head": "5916a44ce",
+   "committed": "2027-01-01T18:04:33+00:00",
    "files_citing_proofs_or_handoff": 5
   },
   "claude/obelisk-framework-walkthrough": {
-   "head": "c9dcaf5c6",
-   "committed": "2027-01-01T03:35:55+00:00",
+   "head": "6ce4658a9",
+   "committed": "2027-01-01T17:57:34+00:00",
    "files_citing_proofs_or_handoff": 22
   },
   "claude/obl-language-walkthrough": {
-   "head": "444d25776",
-   "committed": "2027-01-01T03:44:28+00:00",
+   "head": "8c15be32d",
+   "committed": "2027-01-01T18:02:56+00:00",
    "files_citing_proofs_or_handoff": 4
   },
   "claude/turok-files": {
-   "head": "4e4757ef9",
-   "committed": "2027-01-01T03:05:40+00:00",
+   "head": "2be3a6f34",
+   "committed": "2027-01-01T17:44:27+00:00",
    "files_citing_proofs_or_handoff": 4
   },
   "claude/vibrant-mccarthy-nh87j8": {
@@ -85,13 +85,13 @@
    "files_citing_proofs_or_handoff": 0
   },
   "research/correspondences-d92abba-9cb43c": {
-   "head": "04bfd8876",
-   "committed": "2027-01-01T03:33:39+00:00",
-   "files_citing_proofs_or_handoff": 10
+   "head": "2e1592249",
+   "committed": "2027-01-01T17:43:22+00:00",
+   "files_citing_proofs_or_handoff": 11
   },
   "research/joint-acquisition-frontier-20261231": {
-   "head": "81b50c1b6",
-   "committed": "2026-12-31T21:45:30-06:00",
+   "head": "ae1ef236e",
+   "committed": "2027-01-01T12:06:03-06:00",
    "files_citing_proofs_or_handoff": 3
   }
  },
@@ -586,28 +586,91 @@
    "sources": "dawn (R20-32, R20-31)",
    "evidence": "written",
    "checked_here": "no"
+  },
+  {
+   "id": "L-batteryK",
+   "obligation": "O3",
+   "statement": "Later Jan 1: ledger section K: actual receipts do not meet the cover's premise; 512-phase class open; E6 derived",
+   "status": "countermodel",
+   "sources": "morning (R31-30, R31-32, R31-33, R29-31)",
+   "evidence": "Lean rows, script, native under the ledger's evaluator (reported)",
+   "checked_here": "no"
+  },
+  {
+   "id": "L-signevent",
+   "obligation": "O3",
+   "statement": "Later Jan 1: a perfect sign reading does not establish the act or the source",
+   "status": "countermodel",
+   "sources": "morning (R30-08, R31-12)",
+   "evidence": "written; Lean (reported)",
+   "checked_here": "no"
+  },
+  {
+   "id": "L-covar",
+   "obligation": "O3",
+   "statement": "Later Jan 1: the sign read needs the child's sign to depend on its parent's; not derived from the grade dictionary",
+   "status": "supplied",
+   "sources": "morning (R30-19)",
+   "evidence": "written",
+   "checked_here": "no"
+  },
+  {
+   "id": "L-tables",
+   "obligation": "O3",
+   "statement": "Later Jan 1: with every signed update and a fixed reference, two phase tables remain (one model)",
+   "status": "countermodel",
+   "sources": "morning (R28-14, R28-15)",
+   "evidence": "written; scripts; Lean for the reduction",
+   "checked_here": "no"
+  },
+  {
+   "id": "L-issue",
+   "obligation": "O1",
+   "statement": "Later Jan 1: the bare gate cannot authenticate a silent comparison; F22 leaves issuance open",
+   "status": "countermodel",
+   "sources": "morning (R27-03, R27-33)",
+   "evidence": "written; Lean parts (reported)",
+   "checked_here": "no"
+  },
+  {
+   "id": "L-nooccur",
+   "obligation": "O4",
+   "statement": "Later Jan 1: no occurrence law follows from the allowed words",
+   "status": "open",
+   "sources": "morning (R29-14)",
+   "evidence": "written",
+   "checked_here": "no"
+  },
+  {
+   "id": "L-nocomp",
+   "obligation": "all",
+   "statement": "Later Jan 1: no scalar composition rule on separate minima; two lift requests exclude each other (one model)",
+   "status": "countermodel",
+   "sources": "morning (R30-32, R28-06)",
+   "evidence": "written; Lean (reported)",
+   "checked_here": "no"
   }
  ],
  "files": {
-  "AUDIT.md": "f34336066cea08264ba53c8f6bb9e42c14c13d8618d3face38bc668fa33f3766",
-  "RELEASES.md": "9a39d83dca4f23940a59a571811782f44a444f03e08d62842fc55883a986421f",
+  "AUDIT.md": "32dbd9a4ff9f0e85be035b84bfb6d3976074e4004d347aff130db1a03dca8033",
+  "RELEASES.md": "a97abaa2d3ae65fe66a089d1d42af66a93e54c80b5323e67ade02fb5b91ff27c",
   "REPLAY.md": "ae6e90fd75253ab5be742f0c8b3f28637d38870ae1430a86d51156d0c4f84525",
   "releases.tsv": "ea4b43f80ccc76b5b3d9e056dd0dd1cad3277620d660023be58b12ffa06e68d9",
-  "dag.json": "734246b9227d1df1aa22fd23313f46a19480e8df661580a928cca252b45cc1e2",
-  "dag.svg": "50a615f6a9c8753b002ecf55730df0fb0c2acd2283b320fe7b907ad3ae17861a",
+  "dag.json": "412ffab04afa557c8ee66f6fc14331c1cc1db0306426afe6dcc679a6bbd89461",
+  "dag.svg": "777857cfe4d611e36e3be3e7a4dba5ab49e365aea3de3e45a6123614597f0ca0",
   "obligations.svg": "40c10b29c7ad87b935dbea0d53b5831068a6685bda3a1ee21b34387e0804dce4",
   "discriminator.svg": "1ad44e5ff2f0a7d36d1ddbbdc551e77af07c4975cc4c980d766ac3656ee22b04",
-  "index.html": "85917f349db61a29e21d6d9579cf57ebdefe0cba3975eb4a9a445d7400bdb29e",
-  "build_dag.py": "9a83d7c52e1b106c94774de068761d71e33264ec963cb5e3071bb87d0416cb2c",
+  "index.html": "f7ee544ad51e3b3891902012665f3d55087f92c025fe2a42c60cb76f5714ddc3",
+  "build_dag.py": "eccddb625473d2a84da10470e92668f4025666e2e40c5d8d0809a8aa8c3c1392",
   "finalize.py": "ceef2c4e00cb85835dddec69f3ab91cfbcf59f7dd394e525dde5ab538e95dc88",
   "../tools/coherent_contact_check.py": "ea418bd28a7aecce67f767919cf6705d8e1da159b9bf4965162242f05198b82d",
   "../tools/coherent_contact_check.log": "e2e1d8d17ad0b4eee546a1449b3f9e1ba11fcb2e36d467345b974d466a62bc28",
   "../tools/joint_lean_replay.py": "331b1a83e8de9ea6e6b9e8d9ad338fc6d3eb04a717500d41a9faa390e9546584",
   "../tools/joint_lean_replay.log": "23160678f3e0743f59a24f1668b910bd6a3a2bb417398b213c19e77587411151",
   "../tools/joint_audit_sources_check.py": "3393694d875e10c87f8dfdf2e52ea5d2365dcfb19aa590f7966c59d1e685b786",
-  "../tools/joint_audit_sources_check.log": "7a1fac8adb4691d3995ff4b7974ae675c959707e1aebe5a92794970873839777",
+  "../tools/joint_audit_sources_check.log": "117b95993cae850fc11ab5fe4bbe278eb93de848ea493880af1598c42a859a19",
   "../tools/joint_audit_quotes_check.py": "3109fd6cd64abbca0fe9cd72af72427bea448fd88f16e4a3edf087a02fb784cf",
-  "../tools/joint_audit_quotes_check.log": "e40543e63bd3fc5580af0682db67fe1b056019ca5edf6be03fd200a043be6778",
+  "../tools/joint_audit_quotes_check.log": "49d2ed538f6c59cc67f0a38a713cfeea3777862ee43df106213bccd4b95769c0",
   "../tools/ratio_potential_check.py": "e686445a0434888fab6b48a166053cca873817c6ca10b623da2f0c4789e03b06",
   "../tools/ratio_potential_check.log": "61f52a0bdd3f8bfd588bded4bf0a0968f53aabf431ab2848e90205a1613f1949"
  }

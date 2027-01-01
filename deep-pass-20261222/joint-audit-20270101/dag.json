@@ -512,6 +512,100 @@
    }
   }
  ],
+ "later_replies": [
+  {
+   "label": "Review math and physics plugins (and the Jan 1 handoff dae901c9)",
+   "lane": "observer-composition (Report 44)",
+   "head": "eef5118bd",
+   "record": "R28-15",
+   "quote": "A detached probe returns five zeros even with the wrong phase table.",
+   "roles": {
+    "O3": "C"
+   }
+  },
+  {
+   "label": "go ahead and boot up (and dae901c9)",
+   "lane": "shared-boundary (Blueprints 23, 24)",
+   "head": "c1f933a58",
+   "record": "R27-33",
+   "quote": "F22 gives the update on admitted interactions and leaves issuance open.",
+   "roles": {
+    "O1": "C",
+    "O2": "C"
+   }
+  },
+  {
+   "label": "entropy",
+   "lane": "entropy (Reports 40 to 42)",
+   "head": "2f3426e25",
+   "record": "R29-14",
+   "quote": "No occurrence law follows from the allowed words.",
+   "roles": {
+    "O4": "C"
+   }
+  },
+  {
+   "label": "Chat casually in this fork",
+   "lane": "relational-origin (Origin 71 to 75)",
+   "head": "d633ebf51",
+   "record": "R30-08",
+   "quote": "Perfect decoding of the relative sign still cannot establish a transfer on a bypassable route.",
+   "roles": {
+    "O1": "C",
+    "O3": "C"
+   }
+  },
+  {
+   "label": "Review attached file",
+   "lane": "correspondences (13)",
+   "head": "04bfd8876",
+   "record": "R30-19",
+   "quote": "It does not derive covariance from the grade dictionary.",
+   "roles": {
+    "O3": "S"
+   }
+  },
+  {
+   "label": "Check What to Pursue Next",
+   "lane": "integrative (Integration 23, 24)",
+   "head": "71685c98a",
+   "record": "R30-32",
+   "quote": "These examples and the live-read tradeoff below rule out a scalar composition rule on separate minima.",
+   "roles": {
+    "O3": "P"
+   }
+  },
+  {
+   "label": "claude/obelisk-framework-walkthrough (with Lincoln and Ellis)",
+   "lane": "framework (steps 290 to 298; Lincoln round 48)",
+   "head": "d4a6a8109",
+   "record": "R31-06",
+   "quote": "No minus is there just when all acts keep to one line of who is named first:",
+   "roles": {
+    "O3": "D"
+   }
+  },
+  {
+   "label": "claude/obelisk-algorithm-walkthrough",
+   "lane": "the shared proof ledger (section K)",
+   "head": "0915b4252",
+   "record": "R31-30",
+   "quote": "So the cover's premise (real unit lifts of involutive parents) is not met by the actual receipts under any resident-uniform structure.",
+   "roles": {
+    "O3": "C"
+   }
+  },
+  {
+   "label": "claude/obl-language-walkthrough",
+   "lane": "obl-language",
+   "head": "444d25776",
+   "record": "R28-27",
+   "quote": "So the two orders can differ by exactly a sign only when the sides share exactly one port.",
+   "roles": {
+    "O3": "D"
+   }
+  }
+ ],
  "nodes": [
   {
    "id": "S-lift",
@@ -962,6 +1056,69 @@
    "sources": "dawn (R20-32, R20-31)",
    "evidence": "written",
    "checked_here": ""
+  },
+  {
+   "id": "L-batteryK",
+   "obligation": "O3",
+   "status": "countermodel",
+   "label": "Later Jan 1: ledger section K: actual receipts do not meet the cover's premise; 512-phase class open; E6 derived",
+   "sources": "morning (R31-30, R31-32, R31-33, R29-31)",
+   "evidence": "Lean rows, script, native under the ledger's evaluator (reported)",
+   "checked_here": ""
+  },
+  {
+   "id": "L-signevent",
+   "obligation": "O3",
+   "status": "countermodel",
+   "label": "Later Jan 1: a perfect sign reading does not establish the act or the source",
+   "sources": "morning (R30-08, R31-12)",
+   "evidence": "written; Lean (reported)",
+   "checked_here": ""
+  },
+  {
+   "id": "L-covar",
+   "obligation": "O3",
+   "status": "supplied",
+   "label": "Later Jan 1: the sign read needs the child's sign to depend on its parent's; not derived from the grade dictionary",
+   "sources": "morning (R30-19)",
+   "evidence": "written",
+   "checked_here": ""
+  },
+  {
+   "id": "L-tables",
+   "obligation": "O3",
+   "status": "countermodel",
+   "label": "Later Jan 1: with every signed update and a fixed reference, two phase tables remain (one model)",
+   "sources": "morning (R28-14, R28-15)",
+   "evidence": "written; scripts; Lean for the reduction",
+   "checked_here": ""
+  },
+  {
+   "id": "L-issue",
+   "obligation": "O1",
+   "status": "countermodel",
+   "label": "Later Jan 1: the bare gate cannot authenticate a silent comparison; F22 leaves issuance open",
+   "sources": "morning (R27-03, R27-33)",
+   "evidence": "written; Lean parts (reported)",
+   "checked_here": ""
+  },
+  {
+   "id": "L-nooccur",
+   "obligation": "O4",
+   "status": "open",
+   "label": "Later Jan 1: no occurrence law follows from the allowed words",
+   "sources": "morning (R29-14)",
+   "evidence": "written",
+   "checked_here": ""
+  },
+  {
+   "id": "L-nocomp",
+   "obligation": "all",
+   "status": "countermodel",
+   "label": "Later Jan 1: no scalar composition rule on separate minima; two lift requests exclude each other (one model)",
+   "sources": "morning (R30-32, R28-06)",
+   "evidence": "written; Lean (reported)",
+   "checked_here": ""
   }
  ],
  "edges": [
@@ -1194,6 +1351,41 @@
    "source": "D-nobound",
    "target": "Q-join",
    "kind": "analogy"
+  },
+  {
+   "source": "L-batteryK",
+   "target": "H-disc",
+   "kind": "restricts"
+  },
+  {
+   "source": "L-signevent",
+   "target": "Q",
+   "kind": "agrees"
+  },
+  {
+   "source": "L-covar",
+   "target": "P1-read",
+   "kind": "refines"
+  },
+  {
+   "source": "L-tables",
+   "target": "P1-read",
+   "kind": "refines"
+  },
+  {
+   "source": "L-issue",
+   "target": "Q",
+   "kind": "agrees"
+  },
+  {
+   "source": "L-nooccur",
+   "target": "Q",
+   "kind": "agrees"
+  },
+  {
+   "source": "L-nocomp",
+   "target": "Q-join",
+   "kind": "agrees"
   }
  ]
 }
