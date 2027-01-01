@@ -5,6 +5,18 @@ from base64 import b64encode
 from playwright.sync_api import sync_playwright
 out=Path(sys.argv[1])
 html=Path('studio.html').read_text().replace('INSERTJOINT',Path('joint.json').read_text()).replace('OLDERLAB',b64encode(Path('../15/Lab.html').read_bytes()).decode())
+import json
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from joint import b
+tab=json.loads(Path('../15/state.json').read_text())[2]['table']
+addresses=json.loads(Path('../15/data.json').read_text())['charts'][4]['side']
+M={}
+for ((i,j),r),(x,y,k) in zip(addresses,tab):
+    z=M.setdefault(f'{i}-{j}',[x,y,0])
+    assert z[:2]==[x,y]
+    z[2]|=k<<r
+datum=dict(edges=M,B=[sum(b(8,1<<j,1<<l)<<l for l in range(8))for j in range(8)])
+html=html.replace('FOLDPROGRAM',Path('fold.js').read_text()).replace('INSERTFOLD',json.dumps(datum))
 Path('Lab.html').write_text(html)
 with sync_playwright() as w:
  b=w.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox','--disable-webgl'])
@@ -14,11 +26,15 @@ with sync_playwright() as w:
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.set_content(html)
  assert not errors,errors
- for ident,name in [('j','Junction'),('r','Routes'),('h','Triangles')]:
+ for ident,name in [('j','Junction'),('r','Routes'),('h','Triangles'),('fold','Fold')]:
     Path(name+'.svg').write_text(p.locator('#'+ident).inner_html()+'\n')
     p.locator('#'+ident).screenshot(path=out/(name+'.png'))
  assert p.evaluate("""()=>D.letters.every(X=>faces(X.length).every(f=>[0,1,2,3].every(h=>{
     let u=compute(pair(X,f),h,false)[4];return u[1]===h&&u[2]===1})))""")
+ assert 'Failed order' in p.inner_text('#fold') and 'Profile 222' in p.inner_text('#outf')
+ assert p.evaluate("""()=>{let n=0;for(let t=0;t<256;t++)for(let [a,b,c,d] of selectFaces(t))for(let q=0;q<4;q++){
+ let V=[t,profile(t),q,0],X=folded([c,d],folded([a,b],V,1),1),Y=folded([a,b],folded([c,d],V,1),1);
+ if(X[2]!==Y[2]||X[3]===Y[3]||X[1]!==profile(X[0]))return false;n++}return n===53760}""")
  for i in range(6):
     p.select_option('#panel',index=i);p.click('#fail')
     assert 'Failure' in p.inner_text('#j')

@@ -17,6 +17,6 @@ for n in 6 8;do
 done
 wait "$p6";wait "$p8"
 python3 -I viewer.py "$tmp"
-git diff --exit-code -- Lab.html Junction.svg Routes.svg Triangles.svg
+git diff --exit-code -- Lab.html Junction.svg Routes.svg Triangles.svg Fold.svg
 (cd ..;python3 -I audit.py)
 echo "16 passed. Logs and plate previews in $tmp"

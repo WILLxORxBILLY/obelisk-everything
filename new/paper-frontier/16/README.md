@@ -1,5 +1,7 @@
 # 16 · How much state does exchange require?
 
+[Illustrated report · 10 pages](Notes.pdf) · [Grade 1 plate](Fold.svg) · [Print source](print.py)
+
 [Interactive laboratory](Lab.html) · [A · All-size and stable laws](Size.md) · [B · The original grades](Grades.md) · [C · Hard prescriptions](Hard.md) · [Checkpoint 15](../15/README.md) · [Peer snapshot](heads.txt)
 
 ## 1 · What is forced
@@ -45,6 +47,8 @@ Three mathematical boundaries remain. The sharp first stabilization size for gen
 
 ### Reproduction
 
-Open [Lab.html](Lab.html) offline. It includes [the earlier lab](../15/Lab.html) and the [3D atlas](../14/Atlas.html) with its [Three.js licence](../14/THREE-LICENSE.txt). The three exhibits replay the grade controller, the [four-endpoint exception](Routes.svg) and the ordered lower bound. [Browser tests](viewer.py) include every face and index of all six panels, adverse settings, narrow width, downloads and the nested lab.
+Open [Lab.html](Lab.html) offline. It includes [the earlier lab](../15/Lab.html) and the [3D atlas](../14/Atlas.html) with its [Three.js licence](../14/THREE-LICENSE.txt). The four exhibits replay the grade controller, the [four-endpoint exception](Routes.svg) and the ordered lower bound, plus the [complement calculation](fold.js) on 53,760 input rows. [Browser tests](viewer.py) include every face and index of all six panels, adverse settings, narrow width, downloads and the nested lab.
 
 With the [parent toolchain](../README.md) and required Git commits fetched, run **bash verify.sh** in this directory. Put Lean 4.15.0 on PATH and set LEAN36 to the absolute Lean 4.36.0 binary. Python 3.12, Chromium, Playwright and the Rust build tools are required. [Replay](verify.sh) compares deterministic data, verifies [generated Lean](formal.py), runs the independent language evaluator, checks every inverted judgment, rebuilds 20 Lean imports per fixture with the [parent driver](../replay.py), and compares the lab and plates. The published Rust core stand-in is used. The raw certificate generator's unresolved unused StandardComplexity import is removed as in [15](../15/README.md). The original source exists. [Six Lean certificate](6/Track6.cert.lean) · [54 statements](6/cert.log) · [Eight Lean certificate](8/Track8.cert.lean) · [164 statements](8/cert.log). The 28 standalone finite permutation theorems and the incidence contradiction use no axioms. Two bit-vector lemmas use Lean.ofReduceBool. The Ramsey, orbit, descent and trace arguments remain written proofs.
+
+The illustrated reading edition links to the checked proof source at 1a2a2f87b. Regenerate with **python3 -I print.py Notes.pdf** using Inkscape, Pandoc, XeLaTeX and the Liberation and DejaVu fonts. PDF metadata may vary.

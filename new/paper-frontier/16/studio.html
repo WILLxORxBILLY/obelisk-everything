@@ -6,7 +6,7 @@
 <header><div><div class=rubric>Obelisk &nbsp; / &nbsp; Research frontier &nbsp; 016</div>
 <h1>Two moves. One hidden order.</h1>
 <p>Both paths reach the same grade. Follow the internal state to see exactly where they disagree. Every result below is computed from a finite mathematical model.</p>
-<a href=#joint>Shared grades</a><a href=#slots>Four endpoints</a><a href=#hard>Hard prescriptions</a><a href=#prior>Earlier 3D atlas</a></div></header>
+<a href=#joint>Shared grades</a><a href=#slots>Four endpoints</a><a href=#hard>Hard prescriptions</a><a href=#quot>Fold</a><a href=#prior>Earlier 3D atlas</a></div></header>
 <main>
 <section id=joint><div class=rubric>01 / One rule across six charts</div><h2>At grade 216 the endpoint names disagree</h2>
 <p>At the left, each line demands equal or opposite moving endpoint labels on two transitions from grade 216. The cycle cannot close. At the right, one common table resolves the comparison without using a chart identifier. Change the panel or remove the central corrections.</p>
@@ -23,7 +23,11 @@
 <p>Every red diagonal entry negates one history factor. Later factors commute with that row’s test, and the common prefix cancels. Grey squares show shared letters where no equation is used. Vary the first difference to see the exact witness.</p>
 <div class=tools><label>Letters <input id=n type=range min=6 max=20 value=12><span id=nnum></span></label><label>First difference <input id=pivot type=range min=0 value=4><span id=pnum></span></label><button class=save data-save=h>Save SVG</button></div>
 <div class=plot id=h></div><output id=outh></output><small>The lower bound uses linear independence of matrices as an algebraic count. It assumes no physical trace operation. The construction realizes the displayed bit cost.</small></section>
-<details id=prior><summary>04 / Open checkpoint 15 and the embedded 3D atlas</summary><p>Choose the final section of the previous lab to rotate the original assembly and inspect the five-letter obstruction.</p><iframe id=old title="Checkpoint 15"></iframe></details>
+<section id=quot><div class=rubric>04 / Complementary representatives</div><h2>A grade does not pick an orientation</h2>
+<p>Every column is an actual comparison bit. Moving through letter zero complements the profile to restore its rightmost zero. Compare two ways of carrying the controller across that change of representative.</p>
+<div class=tools><label>Grade <input id=grade type=range min=0 max=255 value=1><span id=gval></span></label><label>Actors <select id=actors></select></label><label>Index <select id=ip></select></label><button id=bad>Return to counterexample</button><button class=save data-save=fold id=sf>Save SVG</button></div>
+<div class=plot id=fold></div><output id=outf></output></section>
+<details id=prior><summary>05 / Open checkpoint 15 and the embedded 3D atlas</summary><p>Choose the final section of the previous lab to rotate the original assembly and inspect the five-letter obstruction.</p><iframe id=old title="Checkpoint 15"></iframe></details>
 <footer>Portable research lab · No network dependencies · No physical sign issuer</footer></main>
 <script>
 const D=INSERTJOINT,$=s=>document.getElementById(s),v=s=>+$(s).value,ink='#152e3c',teal='#007568',pale='#d8f0eb',gray='#546e7a',line='#d0dede',red='#b43f25',blush='#ffe6d9',blue='#23629a',light='#e4eef7';
@@ -157,4 +161,5 @@ $('k').onchange=()=>routes(true);$('init').onchange=$('route').onchange=$('defec
 for(let b of document.querySelectorAll('.save'))b.onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$(b.dataset.save).innerHTML],{type:'image/svg+xml'}));a.download='Obelisk16-'+b.dataset.save+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
 $('prior').ontoggle=()=>{if($('prior').open&&!$('old').srcdoc)$('old').srcdoc=new TextDecoder().decode(Uint8Array.from(atob('OLDERLAB'),c=>c.charCodeAt(0)))};
 joint(true);routes(true);hard();
+FOLDPROGRAM
 </script></html>

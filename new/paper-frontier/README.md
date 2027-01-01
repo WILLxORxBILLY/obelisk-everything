@@ -1,6 +1,6 @@
 # Obelisk • paper frontier
 
-**Latest · [16, how much state does exchange require?](16/README.md)** · [Interactive lab](16/Lab.html) · [Stable law](16/Size.md) · [Grades](16/Grades.md) · [Hard prescriptions](16/Hard.md)
+**Latest · [16, how much state does exchange require?](16/README.md)** · [PDF](16/Notes.pdf) · [Interactive lab](16/Lab.html) · [Stable law](16/Size.md) · [Grades](16/Grades.md) · [Hard prescriptions](16/Hard.md)
 
 **[15, what does a square remember?](15/README.md)** · [PDF](15/Notes.pdf) · [Offline lab](15/Lab.html) · [All-size reduction](15/Closure.md) · [Record](15/Memory.md) · [Replacement](15/Completions.md)
 
