@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blueprint 30 · What travels around a loop?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132d42;background:#eef3f6;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:18px}header,section{border-radius:12px;margin:0 0 15px;background:white;padding:clamp(14px,2vw,27px)}
+header{background:#132d42;color:white}.kicker{font-weight:750;letter-spacing:.1em;font-size:13px;color:#00695e;text-transform:uppercase}header .kicker{color:#ffdc83}
+h1,h2,h3{margin:.23em 0 .43em;line-height:1.18;font-weight:500;font-family:Georgia,serif;letter-spacing:-.02em}h1{font-size:clamp(31px,5vw,51px)}h2{font-size:clamp(24px,4vw,35px)}h3{font-size:23px}
+p{max-width:88ch;margin:.45em 0 .85em}a{color:inherit;text-underline-offset:.23em}header a{color:#c9f2e7}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:21px 0 14px}
+.kpis div{font-size:14px;border-left:2px solid #53cbb6;padding:4px 12px}.kpis b{font-size:30px;display:block;line-height:1.2}
+.controls,.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.controls{margin:.65em 0 1em}.actions{margin:8px 0}
+button,select,input{font:inherit;max-width:100%;accent-color:#00695e;cursor:pointer;color:#13334a}
+button,select{box-shadow:none;border:1px solid #a2b9c7;border-radius:7px;padding:7px 11px;background:white}
+button:hover{background:#def3eb}button:disabled{cursor:default;opacity:.45}
+button.active,button[aria-pressed=true]{background:#00695e;color:white;border-color:#00695e}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e16e2d;outline-offset:2px}
+label{font-weight:600;max-width:100%}.panel{background:#f1f5f7;border-radius:10px;padding:16px;min-width:0}
+.two,.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}.stats{gap:10px}
+.stats>div{padding:13px;background:#def3eb;border-radius:8px;min-width:0}.stats>div:last-child{background:#ffeedf}
+pre,code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.95em;overflow-wrap:anywhere}
+.big{font:700 clamp(23px,3vw,31px) ui-monospace,monospace;letter-spacing:.02em;overflow-wrap:anywhere}
+details{padding:14px 0 8px;border-top:1px solid #d8e4ea}summary{font-weight:700;cursor:pointer}
+.note,.muted{font-size:14px;color:#445f72}.warning{border-left:4px solid #ac3e1b;background:#ffeedf;color:#753215;padding:11px 15px;margin:.85em 0}
+.scroll{overflow-x:auto}table{width:100%;text-align:left;border-collapse:collapse;font-size:15px}td,th{padding:8px 10px;border-block-end:1px solid #cedbe2}th{color:#375668}table tr.hot{background:#ffeedf}
+nav{display:flex;gap:12px;flex-wrap:wrap;font-size:15px}
+.strip{display:grid;grid-template-columns:repeat(8, minmax(0,1fr));gap:4px}.strip span{font:600 16px/1 ui-monospace,monospace;text-align:center;border-radius:4px;background:#d7e2e8;color:#325568;padding:9px 0}.strip span.on{background:#00695e;color:white}.orange .strip span.on{background:#a93811}
+.bits{display:grid;grid-template-columns:23px auto;align-items:center;gap:5px;margin:8px 0}.bits>span{font-size:14px;color:#375668;font-weight:700}.history{max-height:265px;overflow:auto}
+#route{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:14px 2px;margin:9px 0}.vertex{padding:7px 10px;color:white;background:#132d42;border-radius:7px;font:700 17px/1.3 ui-monospace,monospace}.edge{display:inline-block;font-size:14px;color:#00695e;font-weight:650}.edit{color:#ac3e1b}
+.tiny{font-size:14px;display:block}.rank{height:12px;background:#dde7ef;border-radius:5px;overflow:hidden;margin-top:5px;min-width:75px}.rank span{display:block;background:#00695e;height:100%}
+.outcome{display:block;color:#00695e;font-size:21px;font-weight:750}
+.pins label{font-weight:500;display:flex;gap:5px;align-items:center}#policy{width:min(100%,400px)}
+#truth td:last-child{font-weight:700}.end{padding:0 12px 20px;line-height:1.55}
+@media(max-width:730px){main{padding:8px}.two{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr}.panel{padding:12px}td,th{padding:7px 6px;font-size:14px}.controls,.actions{gap:6px}button,select{font-size:15px}.bits{grid-template-columns:18px auto}}
+@media(prefers-reduced-motion:no-preference){.on{animation:pulse .23s ease}@keyframes pulse{from{opacity:.64}to{opacity:1}}}
+@media print{body{background:white}header{background:white;color:#132d42}header a,header .kicker{color:#00695e}nav{display:none}.panel{break-inside:avoid}}
+</style></head>
+<body><main>
+<header>
+<div class="kicker">Blueprint 30 · Executable atlas</div>
+<h1>What travels around a loop?</h1>
+<p>A route may return to the same four letters with a different 24-bit register. Replay a route twice, bind the reverse matching, or try a fresh matching. The difference is measurable at the endpoint.</p>
+<div class="kpis"><div><b>81</b>Four-letter words</div><div><b>402</b>Unique undirected links</div><div><b>162</b>Reachable lifted states</div><div><b>322</b>Cycle dimensions</div></div>
+<nav><a href="#walk">Walk and undo</a><a href="#test">Condition a return</a><a href="#loops">Loop certificates</a><a href="#cuts">Interval compiler</a></nav>
+</header>
+<section id="walk"><div class="kicker">A · Transport</div><h2>Two visits, one recorded choice</h2>
+<p>Each word is a vertex. A unique link carries one minimum matching. The 180 optional links below each allow three choices in each of three sectors, giving 27 matchings. The two columns process the same proposals side by side.</p>
+<div class="controls"><label for="preset">Route</label><select id="preset"></select><button id="load" class="active">Run route</button><button id="start">Stage route</button><button id="next">Next step</button></div>
+<div id="route" aria-live="polite"></div>
+<div class="controls"><button id="undo">Undo last</button><button id="back">Return by same link</button><button id="clear">Reset to 0000</button><span id="cost" class="muted"></span></div>
+<div class="two">
+<div class="panel"><h3>Bind on first use</h3><p class="note">Use the saved choice on every later traversal of the same undirected link. A conflicting proposal is ignored in this column.</p>
+<div class="big" id="fixed"></div><div id="fixedBits" class="bits"></div><div id="fixedNorm" class="mono"></div></div>
+<div class="panel orange"><h3>Fresh choice per visit</h3><p class="note">Every traversal uses its proposed matching, even when immediately returning along the same link.</p>
+<div class="big" id="fresh"></div><div id="freshBits" class="bits"></div><div id="freshNorm" class="mono"></div></div>
+</div>
+<div class="note">Leftmost bit in sector A is bit 0. The next sectors begin at 8 and 16. The local frame removes endpoint offsets. On a closed path the frame correction is zero.</div>
+<div id="impact" class="warning"></div>
+<div class="panel">
+<h3>Choose the next actual link</h3>
+<div class="actions"><label for="link">Move to</label><select id="link"></select><span id="trits" class="actions"></span><button id="move" class="active">Append</button></div>
+<div id="available" class="note"></div>
+</div>
+<h3>Record of both executions</h3>
+<div class="history"><table><thead><tr><th>Step</th><th>Word</th><th>Link</th><th>Bound match</th><th>Fresh match</th><th>Bound XOR</th><th>Fresh XOR</th></tr></thead><tbody id="log"></tbody></table></div>
+<p class="note">Every matching index refers to the zero-based ordered mask list for that link. Undo consumes a saved record of the previous link and both actual matching choices. It removes a binding when its first use is undone. Returning over the same link is a new operation. Six elementary actions are charged for each forward traversal. Undo also costs a traversal.</p>
+</section>
+<section id="test"><div class="kicker">B · Conditioned return</div>
+<h2>Condition on the first traversal</h2>
+<p>Take an optional link out and back. First filter its 27 possible matchings by the observation below. The return is evaluated with the same hidden matching or a fresh independent one. Every retained choice contributes one history.</p>
+<div class="controls"><label for="testEdge">Link</label><select id="testEdge"></select><label for="obs">First evidence</label><select id="obs"><option value="all">No test</option><option value="a">Sector A only</option><option value="full" selected>All three sectors</option></select><label for="first">Observed choice</label><select id="first"></select></div>
+<div id="evidence" class="mono"></div>
+<div class="stats"><div><strong>Reuse</strong><div class="outcome" id="reused"></div></div><div><strong>Fresh</strong><div class="outcome" id="drawn"></div></div></div>
+<div class="scroll"><table><thead><tr><th>Return XOR</th><th>Reused histories</th><th>Fresh histories</th><th>Example of a fresh pair</th></tr></thead><tbody id="dist"></tbody></table></div>
+<p class="note">XOR 000000 is exact restoration. Each displayed observation is attainable. Counts do not assume a probability for any matching. The graph does not issue a choice.</p>
+</section>
+<section id="loops"><div class="kicker">C · Audit</div>
+<h2>Cycle tests and register width</h2>
+<p>In the unique subgraph, the differences left by closed walks span one bit. The graph itself has 402 − 81 + 1 = 322 independent cycle tests. These dimensions answer different questions.</p>
+<div class="scroll"><table><thead><tr><th>Loop length</th><th>Simple loops</th><th>Complement</th><th>New tests</th><th>Cumulative rank</th></tr></thead><tbody id="levels"></tbody></table></div>
+<p>Three distinct sign perturbations pass all triangle and square checks. Each pentagon below uncovers one of the missing tests.</p>
+<div class="controls"><label for="pent">Witness</label><select id="pent"></select><button id="tryPent">Run loop</button></div><div class="mono" id="separation"></div>
+<div class="two"><div class="panel">
+<h3>Allow selected families</h3>
+<p class="note">Choose optional link families by changing letter. Ranks include the global complement from unique links.</p><div class="controls pins" id="families"></div>
+<div id="ranks"></div></div>
+<div class="panel">
+<h3>One policy on all 180 links</h3><p class="note">A static assignment fixes one matching on each undirected optional link. This slider follows a recorded chain of assignments. It does not change the walk above.</p>
+<label for="policy">Policy index <output id="idx"></output></label><input type="range" min="0" max="28" value="0" id="policy">
+<div id="fixedRank"></div>
+</div></div>
+<p class="note">Allowing all fresh choices gives 24 independent directions. Twenty-four explicit return walks are available in the route menu. A suitable fixed policy can also span 24 directions using different links. A fixed matching still cancels on its own immediate reverse.</p>
+</section>
+<section id="cuts"><div class="kicker">D · Compiler</div>
+<h2>Two reads of a length-two interval</h2>
+<p>A stop j toggles sites a through a + j − 1. Pin the second bit of each vertex stop to zero, so its value is 0 or 1. The edge stop k is chosen independently from 0, 1, 2. Two observations must reuse that same k.</p>
+<div class="controls"><label for="u">u</label><select id="u"><option>0</option><option>1</option></select><label for="v">v</label><select id="v"><option>0</option><option selected>1</option></select><label for="site">Common site</label><input id="site" type="range" min="1" max="8" value="4"><output id="pos"></output></div>
+<div class="two"><div class="panel"><h3>First comparison</h3><div id="firstProbe"></div></div><div class="panel"><h3>Second comparison</h3><div id="secondProbe"></div></div></div>
+<div class="scroll"><table><thead><tr><th>Same k</th><th>[k ≥ 1]</th><th>[k ≥ 2]</th><th>XOR 1 passes</th><th>XOR 0 passes</th><th>Survives both</th></tr></thead><tbody id="truth"></tbody></table></div>
+<div id="retained" class="warning"></div>
+<p class="note">The site is shared within each comparison. Read the change relative to its baseline. The two probes use isolated trials or restore the common baseline between probes. Access to any retained stop at a shifted origin is an explicit interface requirement. Reusing only the most recent stop does not supply arbitrary named reuse.</p>
+<h3>The same test on four actual links</h3>
+<p>Take 0001 → 0021 → 0022 → 0000 → 0001. Select k in sector A of edge 23. Hold sectors B and C at choice 0. The other three links are unique. The table shows cumulative XOR after each link and the two tap values relative to k = 0. The highlighted row is the surviving extension above, if any.</p>
+<div class="scroll"><table><thead><tr><th>k</th><th>23</th><th>105</th><th>5</th><th>0</th><th>Bit 6 Δ</th><th>Bit 7 Δ</th><th>After inverse</th></tr></thead><tbody id="wires"></tbody></table></div>
+<p class="note">The bipartite replay encodes the right vertex with stop 1 + v. Pin its first bit to one and read v at the second bit. This aligns both operands at every test. Two loops reach a tap, then reverse both. That costs 16 links or 96 elementary actions per two-term test, plus observation. Each variable needs its own retained choice. One global binding for edge 23 would tie them together.</p>
+</section>
+<footer class="end muted">Compiled from the 81-word exchange graph, its cover, cycle certificates and matching actions. The larger 125-, 343-, 729- and 3,375-choice menus are outside this walk. Registers and choices in this offline atlas are logical records. The page supplies no physical authentication or autonomous scheduler.</footer>
+</main><script>const D=__DATA__;
+__CODE__
+</script></body></html>
