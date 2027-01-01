@@ -21,4 +21,8 @@ pin 63d61ad0 "$joint"/REFERENCE-FAULT-PRICE-20270101.md
 pin b5563ecb new/relational-origin/REPORT-71.md
 pin c70115bf new/own-past/README.md
 pin d1683268 new/integration/report-22/{01-game,05-clock}.md
+pin 9a652b98 "$joint"/{FORCED-CONTINUATION-MONITOR-20270101.md,forced-continuation-monitor-20270101.js}
+pin 903b2aaf new/relational-origin/REPORT-{72,73}.md
+pin 04bfd887 new/correspondences/13/{README,Recovery}.md
+pin 8683c63e new/blueprint-eight/README.md
 } |LC_ALL=C sort -u
