@@ -42,7 +42,7 @@ In the core a acts on x by x + B(a, x) a. Done twice it is nothing. [Lean: `back
 
 [Program: `full.log`]
 
-**Where it ends, sharply.** The framework session asked for a reading that is carried unchanged into each larger register. That alone is not enough. Let a new thing mean what nothing old means. Then there is news that is 0 on all the old part, is carried unchanged, and is as large as you like on the new thing. [Lean: `new_is_free`] So **while the register still fills, or if the start is endless, nothing here holds news down.** By run 85 a large start fills after about as many rounds as its size has binary digits, and a few more.
+**Where it ends, sharply.** The framework session asked for a reading that is carried unchanged into each larger register. That alone is not enough. Let a new thing mean what nothing old means. Then there is news that is 0 on all the old part, is carried unchanged, and is as large as you like on the new thing. [Lean: `new_is_free`] So **while the register still fills, or if the start is endless, nothing here holds news down.** In the rows counted above it is full after about as many layers as the number of starts has binary digits. For other starts I have not counted it.
 
 **What is put in:** a finite start, and that the number on a link is a reading of what its ends mean.
 
