@@ -1,0 +1,15 @@
+model Choices {
+ port [a,b]
+ compare = [2,1]
+}
+read u = [0, 1, 0, 1]
+read v = [0, 0, 1, 1]
+read gain = [0, 1, 1, 0]
+read none = other(u,u)
+form = derive([u,v],gain)
+refute covers(none,gain)
+refute covers(u,gain)
+refute covers(v,gain)
+prove covers([u,v],gain)
+prove derive([u,v],gain)
+prove force(none,0,gain,"free")
