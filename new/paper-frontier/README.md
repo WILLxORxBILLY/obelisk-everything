@@ -1,6 +1,6 @@
 # Obelisk • paper frontier
 
-**Latest · [16, when a sign survives](16/README.md)** · [3D atlas](16/atlas.html) · [Film](16/Nine.mp4) · [STEP](16/K9.step) · [Exact star tours](16/Star.md) · [Sharp census](16/Frontier.md) · [Trace panels](16/Panel.md)
+**Latest · [16, when a sign survives](16/README.md)** · [22-page report](16/Notes.pdf) · [3D atlas](16/atlas.html) · [Film](16/Nine.mp4) · [STEP](16/K9.step) · [Exact star tours](16/Star.md) · [Sharp census](16/Frontier.md) · [Trace panels](16/Panel.md)
 
 **[15, the cost of a signed comparison](15/README.md)** · [19-page report](15/Notes.pdf) · [Tree theorem](15/Tree.md) · [Incidence](15/Incidence.md) · [Prices](15/Prices.md) · [Discovery](15/Discovery.md) · [Atlas](15/atlas.html)
 

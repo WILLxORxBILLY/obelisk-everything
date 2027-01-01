@@ -1,6 +1,6 @@
 # 16 · When a sign survives
 
-[Interactive atlas](atlas.html) · [21-second film](Nine.mp4) · [STEP solid model](K9.step) · [GLB model](K9.glb) · [Reading guide](Reading.md) · [Proof map](map.svg) · [Replay](verify.sh) · [Pins](upstream.txt) · [Previous checkpoint](https://github.com/WILLxORxBILLY/obelisk-everything/blob/9699806743afab2e52129fb721326f679bd5908f/new/paper-frontier/15/README.md#L1-L7)
+[22-page report](Notes.pdf) · [Print source](print.py) · [Interactive atlas](atlas.html) · [21-second film](Nine.mp4) · [STEP solid model](K9.step) · [GLB model](K9.glb) · [Reading guide](Reading.md) · [Proof map](map.svg) · [Replay](verify.sh) · [Pins](upstream.txt) · [Previous checkpoint](https://github.com/WILLxORxBILLY/obelisk-everything/blob/9699806743afab2e52129fb721326f679bd5908f/new/paper-frontier/15/README.md#L1-L7)
 
 **The uniform-minus problem is closed at every star size and layer in the total-call model.** The last independent relation is a separate problem. The universal maxima are 12, 28 and 55 in binary dimensions 4, 6 and 8. The general upper bound is polynomial, with the sharp law beyond eight still open.
 
