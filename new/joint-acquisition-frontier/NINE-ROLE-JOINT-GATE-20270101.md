@@ -51,3 +51,7 @@ For the fixed slot-7 target and this particular order, eight of 16 common-shift 
 - The Pusey odd-cycle proof, the 5-axis refusal theorem and the minimal 9-role geometry now compose at the grade-level. The acceptance test is the real live signed causal source contract, which remains open. No additional session prompts required.
    
 Replay `nine-role-gate-replay-20270101.js` against the existing `all-seeds-shortest-replay.json` and `simultaneous-axis-replay.json` from 50f48e66. `nine-role-gate-results-20270101.json` gives computed full receipts. Independent Node/V8 integer calculations, not a fresh Lean or original .obl compiler execution.
+
+
+## Follow-on exact history and acquisition result (Jan 1, 02:20 UTC)
+Read [the verified history-fibre supplement](https://github.com/WILLxORxBILLY/obelisk-everything/blob/2e87923de53b1842ae52498cfe61f4b7e87e0d71/new/joint-acquisition-frontier/NINE-ROLE-HISTORY-FIBRE-20270101.md) before repeating the gate. Two selected control tracks are only two of sixteen possible histories with distinct first four hits (44 without distinctness); four reads recover chronology, two or four predict faithful sign depending on available unchanged resident. Exact 270-layout read tradeoff, repeated-block counting, and hidden-phase negative control are incorporated into the existing six assignments. No change to the original gate or to the other branches.
