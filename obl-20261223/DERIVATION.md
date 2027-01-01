@@ -900,6 +900,35 @@ In short:
 16. One law: ask c, keep what is silent to c, add c. Meeting at a port without end is the same as asking.
 17. To hold a port is to have something left open. Ports come from otherness, and from nothing else.
 18. The number of pairs never changes. A side gets a new inner pair only by meeting, and each new answer costs one old one.
+19. Two contacts' lifts differ in order by a sign only when both lines are private. Silence never gives a sign; a meeting makes the port, and a root reads it.
+
+## 35. Two contacts: when the order of their lifts shows
+
+A **contact** is two parents that are other: x, y on one side, and z, w on the other. Each parent is a question. The contact's **line** is the fusion of its two parents. A line squares to −1, so it is a turn. The peer proofs of Dec 31 lift a contact to (x + y)/√2. That is a sum of two words, and not a word. But it is the parent times the quarter turn by the line, so what it does to any word is a turn and a conjugation [`lift_factor`]. So what the lift does needs no new word.
+
+Write the four cross comparisons as a table M: x to z, x to w, y to z, y to w. There are 16 tables.
+
+**The two orders of the lifts are equal up to a sign exactly when both lines are private:** each side's line is silent to the other side's parents. That is when the four comparisons are equal [`private_iff_constant`]. Then the sign is the sign between one parent of each side: + for 0000, − for 1111 [`orders_by_parents`]. (The other direction needs the four product grades to be independent. With dependent grades a checkerboard can give a sign too: `contact_checks.py`.)
+
+**Where the difference lives.** [`level_counts`]
+
+| Tables | How many | The difference lives in | What sees it |
+|---|---:|---|---|
+| odd parity: the lines are other | 8 | the grades | `turn` alone [`turns_differ`] |
+| stripes | 4 | a parent's sign | signed words of the two sides |
+| checkerboards 0110, 1001 | 2 | the fusion of the two lines | only a word from outside |
+| 1111 | 1 | the scalar −1 | no word; only a root |
+| 0000 | 1 | nowhere | nothing |
+
+On the checkerboards the fusion of the two lines is silent to all four parents [`delta_silent`]. So it is a bare port of the joint side (step 33), and only something outside can be other to it.
+
+**Disjoint supports are not silent sides.** Sides that hold disjoint ends of one chart share exactly one port, whatever the sizes [`ends_one_port`]. Their lines share no end, so the lines are silent and private (step 29) [`ends_lines_silent`]. That is table 1111, the sign of the Dec 31 cover proof. Sides that hold only their lines share no port, and their lifts commute. And sides that are silent stay silent under any turns by their own charges [`no_sign_from_silence`]. **So silence never gives a sign.** The sign needs one port, and a side that holds a single end.
+
+**A meeting makes the port.** From 0000, a go-between that acts on some parents of one side adds its comparisons to theirs [`meeting`]. One meeting reaches exactly the tables with at most one port [`one_meeting`]. 1111 needs a go-between other to all four parents, acting on both parents of one side [`from_silence`]. A go-between other to both parents of a pair that acts on only one breaks the pair [`pair_breaks`]. A meeting adds at most one port [`meeting_rank`].
+
+**A root reads the sign.** For 0000 and 1111 only the parents need a branch; the line turns need none [`rooted_factor`]. A branch-conditioned word is three turns. Four branch-conditioned parents send the root's X to +X on 0000 and to −X on 1111 (`obl/55-Contact.obl`). The root must take a port to each contact. Without a root, a global sign changes no reading [`global_sign_hidden`]. A branch-conditioned quarter turn is not a turn, and it is not needed.
+
+(`checks/Contact.lean`, 22 theorems; `checks/contact_checks.py`; `obl/55-Contact.obl`, 477 claims, each also turned round; `contact/CONTACT.md` has the status of each claim, the controls, the ledger entry and the plates; `contact/contact.html` is an interactive view. Report 20 of the Codex .obl lane proves the general relative return and builds a native comparator on installed data; both are cited there.)
 
 ## What is put in, and not derived
 
@@ -914,6 +943,8 @@ In short:
 - In steps 19 to 28, that the questions of one side are silent to the questions of the other. Step 29 says when: off the shared port.
 
 ## Not done here
+
+- For step 35: whether an actual encounter is forced to happen, keeps its source or gives a measure; and the checkerboard difference on the actual rank-six and rank-eight fixtures.
 
 - The fusion 2-category that the record aims at.
 - What decides how the pairs are cut into sides (step 33), and what a side has to do with an expression.

@@ -62,6 +62,7 @@ Agent-written, 2026-12-24 to 26. Forty-nine programs, in the 32-word language, r
 | `52-Ports` | Two runs of step 32's procedure in words on three wires, in different orders and with one side written two ways: two ports each time, and the same private charges | F15, F16 | |
 | `53-Counts` | Three wires: asking a free X X costs exactly one old answer of the start; two bare ports met by one outside charge become an inner pair, and become bare again | F15, F16 | |
 | `54-Copy` | A state and its copy: one draw is never other to itself; a forced state is never other to its copy; one that is not forced can be, and the first answer does not settle it | F1, F2, F15, F16 | |
+| `55-Contact` | Two contacts: all 16 tables of cross comparisons on three wires, where the two orders of the lifts differ, ends of one chart, a meeting from silence, and a root that reads the sign | F15, F16, F18 | 35 |
 
 ## What was proved here before, and by whom it should be credited
 
@@ -646,6 +647,17 @@ Every result named in steps 19 to 28 of DERIVATION.md is a Lean theorem (`../che
 - **Leaving one by one, for any number of sides** (`leave_one_by_one`, step 27). From the state made of `change`, any number of sides leave, at any places, each asking itself along any direction. On every two that remain, "both together" is still forced, to −1. The reason: the state stays the sign of `change` times a number fixed by the parity of the yes answers (`leave_agreed`), and on every such state "both together" is forced (`agreed_forced`). Before, checked for 3 to 7 sides. The state stays nonzero as long as each direction is nonzero (`leave_weight`).
 
 Left in steps 19 to 28, not proved: the readings (sovereign, private, no common clock; step 24 is read from steps 20 to 23); the search results of step 26 named above. (Also proved since the audit: a forced answer is copied to any number of wires, `copy_forced`; and once every side has asked itself one time, in turn, every side is a group of one times a number, `all_asked`.) Adjacent, named only to place it: this is known mathematics of real two-answer states. Twice the link, without its sign, is the concurrence; T is Cayley's hyperdeterminant (four times its size, over the square of the whole, is the three-tangle, which is never below zero); the sphere is Bloch's; step 23 is teleportation and entanglement swapping; `no_copy` is the case of no-cloning by `other` onto a blank wire; the four-wire sphere is the eight-square identity; and the stop at four wires matches Hurwitz's theorem.
+
+## Two contacts and the order of their lifts (step 35)
+
+The Dec 31 peer proofs (coherent contact cover, mixed-sign concurrency, pinned at 32e210f9) lift a contact x, y to (x + y)/√2 and ask when two lifts commute up to a sign. Step 35 reads this in the derivation's words (`../checks/Contact.lean`, 22 theorems; `55-Contact`; `../checks/contact_checks.py`; `../contact/CONTACT.md`).
+
+- **The lift** is not a word, but it is the parent times the quarter turn by the line (`lift_factor`), so its action is `enact` and comparisons.
+- **The criterion**: equal up to a sign exactly when both lines are private (`private_iff_constant`, `orders_by_parents`); the sign is one parent of each side against the other.
+- **Five places** for the difference: grades (8 tables), a parent's sign (4), a bare port of the joint side (the 2 checkerboards, `delta_silent`), the scalar (1111), nowhere (0000) (`level_counts`).
+- **Steps 29, 32, 33**: sides holding disjoint ends share exactly one port and silent lines (`ends_one_port`, `ends_lines_silent`); silent sides stay silent (`no_sign_from_silence`); one meeting makes exactly the one-port tables, 1111 only through a go-between other to all four parents (`one_meeting`, `from_silence`, `pair_breaks`, `meeting_rank`).
+- **The rooted comparison**: only the parents need a branch (`rooted_factor`); a branch-conditioned word is three turns; the root reads +1 or −1 and must take a port to each contact; a global sign alone is never read (`global_sign_hidden`).
+- **In .obl** (`55-Contact`, 477 claims): all 16 tables on three wires with their relations and independence proved; stripes and checkerboards with the two orders computed in words; the root on wire 4 for 0000 and 1111; ends g1 to g4; a meeting from silence; controls (the opposite-signed parent, no root).
 
 ## What could not be written in .obl
 

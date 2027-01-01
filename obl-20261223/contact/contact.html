@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two contacts and the order of their lifts</title>
+<!-- Agent-written, 2027-01-01. Interactive view of DERIVATION step 35 (contact/CONTACT.md). Self-contained, no network.
+     Everything shown is computed here from the 2 x 2 table; the same values are checked by checks/contact_checks.py,
+     checks/Contact.lean and obl/55-Contact.obl. -->
+<style>
+:root { --surface:#ffffff; --panel:#f6f6f6; --text:#191919; --text2:#666666; --line:#c8c8c8;
+  --grades:#84b9f3; --sign:#338ced; --bare:#1b64be; --scalar:#0e3d7e; --none:#efefef;
+  --ink-grades:#191919; --ink-sign:#ffffff; --ink-bare:#ffffff; --ink-scalar:#ffffff; --ink-none:#191919; --on:#191919; --off:#ffffff; }
+@media (prefers-color-scheme: dark) { :root { --surface:#191919; --panel:#242424; --text:#efefef; --text2:#9c9c9c; --line:#444444;
+  --grades:#84b9f3; --sign:#338ced; --bare:#2370cd; --scalar:#1757ac; --none:#383838;
+  --ink-grades:#191919; --ink-sign:#ffffff; --ink-bare:#ffffff; --ink-scalar:#ffffff; --ink-none:#efefef; --on:#efefef; --off:#191919; } }
+body { margin:0; background:var(--surface); color:var(--text); font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width:1080px; margin:0 auto; padding:20px; }
+h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:15px; margin:18px 0 8px; }
+p.sub { color:var(--text2); margin:0 0 14px; }
+.row { display:flex; gap:20px; flex-wrap:wrap; }
+.card { background:var(--panel); border-radius:8px; padding:14px; }
+.tbl { display:grid; grid-template-columns:auto 44px 44px; gap:4px; align-items:center; }
+.tbl span { color:var(--text2); text-align:center; }
+.cell { width:44px; height:44px; border-radius:6px; border:1px solid var(--text2); cursor:pointer; background:var(--off); }
+.cell[aria-pressed="true"] { background:var(--on); }
+.cell:focus-visible, .mini:focus-visible { outline:3px solid var(--sign); outline-offset:2px; }
+dl { display:grid; grid-template-columns:max-content 1fr; gap:4px 12px; margin:0; } dt { color:var(--text2); } dd { margin:0; }
+.badge { display:inline-block; padding:2px 8px; border-radius:4px; font-weight:600; }
+.atlas { display:grid; grid-template-columns:repeat(4, 112px); gap:6px; }
+.mini { border:0; border-radius:6px; padding:6px; cursor:pointer; text-align:left; font:inherit; position:relative; }
+.mini .g { display:grid; grid-template-columns:14px 14px; gap:2px; margin-bottom:4px; }
+.mini .g i { width:14px; height:14px; border-radius:2px; border:1px solid #666; background:#fff; }
+.mini .g i.b { background:#191919; }
+.mini.sel { box-shadow:0 0 0 3px var(--text); }
+.tip { position:absolute; left:0; top:100%; z-index:2; width:220px; background:var(--surface); color:var(--text); border:1px solid var(--line);
+  border-radius:6px; padding:6px 8px; font-size:12px; display:none; margin-top:4px; }
+.mini:hover .tip, .mini:focus .tip { display:block; }
+label { display:block; margin:3px 0; }
+table { border-collapse:collapse; font-size:12px; width:100%; } th, td { border-bottom:1px solid var(--line); padding:3px 6px; text-align:left; }
+.legend { display:flex; gap:14px; flex-wrap:wrap; margin:8px 0; font-size:12px; } .legend i { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:4px; border:1px solid var(--text2); }
+.warn { color:var(--text); font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+<h1>Two contacts and the order of their lifts</h1>
+<p class="sub">A contact is two parents that are other: x, y on one side, z, w on the other. The table says which cross pairs are other. Click a cell to change it. DERIVATION step 35; <a href="CONTACT.md">CONTACT.md</a>.</p>
+<div class="row">
+  <div class="card">
+    <div class="tbl" role="group" aria-label="cross comparisons">
+      <span></span><span>z</span><span>w</span>
+      <span>x</span><button class="cell" data-i="0" aria-label="x other to z"></button><button class="cell" data-i="1" aria-label="x other to w"></button>
+      <span>y</span><button class="cell" data-i="2" aria-label="y other to z"></button><button class="cell" data-i="3" aria-label="y other to w"></button>
+    </div>
+  </div>
+  <div class="card" style="flex:1; min-width:320px">
+    <dl id="facts"></dl>
+  </div>
+</div>
+<h2>A meeting</h2>
+<div class="row"><div class="card" style="flex:1; min-width:320px">
+  <p style="margin:0 0 6px">A go-between b meets side 1. It acts only on parents it is other to.</p>
+  <label><input type="checkbox" id="bx"> b is other to x</label>
+  <label><input type="checkbox" id="by"> b is other to y</label>
+  <label><input type="checkbox" id="sx"> b acts on x</label>
+  <label><input type="checkbox" id="sy"> b acts on y</label>
+  <label><input type="checkbox" id="bz"> b is other to z</label>
+  <label><input type="checkbox" id="bw"> b is other to w</label>
+  <p id="meet" style="margin:8px 0 0"></p>
+  <button id="apply" type="button">Use the new table</button>
+</div></div>
+<h2>All sixteen</h2>
+<div class="legend" id="legend"></div>
+<div class="row">
+  <div class="atlas" id="atlas" role="group" aria-label="all sixteen tables"></div>
+  <div style="flex:1; min-width:320px"><table id="tv"><thead><tr><th>table</th><th>where they differ</th><th>ports</th><th>lines</th><th>joint side</th></tr></thead><tbody></tbody></table></div>
+</div>
+</main>
+<script>
+const LV = {grades:['grades','the grades: turn alone sees it'], sign:['parent sign','a parent\u2019s sign: signed words of the two sides see it'],
+  bare:['bare port','a bare port of the joint side: only a word from outside, other to the fusion of the lines, sees it'],
+  scalar:['scalar','the scalar \u22121: no word sees it; only a root that meets both contacts'], none:['none','nowhere: the two orders are equal']};
+const P1 = {'00':'I','10':'Z','01':'X','11':'Y'};
+const Bw = (a,b) => { const s = a+b; return (a!=='I' && b!=='I' && a!==b) ? 1 : 0; };  // one wire: other iff two different non-I letters
+function info(M) {
+  const [a,b,c,d] = M, det = (a&d)^(b&c), rank = M.some(v=>v) ? (det?2:1) : 0, par = (a+b+c+d)%2;
+  const cst = a===b && b===c && c===d, chk = a===d && b===c && a!==b;
+  const lv = par ? 'grades' : (!cst ? (chk ? 'bare' : 'sign') : (a ? 'scalar' : 'none'));
+  const pz = P1[''+a+c], pw = P1[''+b+d], e = Bw(pz,pw);
+  return {lv, rank, par, cst, det, z: pz+'X'+(e?'X':'I'), w: pw+'Z'+(e?'Z':'I')};
+}
+let M = [1,1,1,1];
+const $ = id => document.getElementById(id);
+function render() {
+  document.querySelectorAll('.cell').forEach(c => c.setAttribute('aria-pressed', M[+c.dataset.i] ? 'true' : 'false'));
+  const r = info(M), k = M.join('');
+  const order = r.cst ? (M[0] ? '(x+y)(z+w) = \u2212(z+w)(x+y)' : '(x+y)(z+w) = (z+w)(x+y)') : 'not equal up to a sign';
+  $('facts').innerHTML = `<dt>table</dt><dd>${k}</dd>
+   <dt>two orders differ in</dt><dd><span class="badge" style="background:var(--${r.lv});color:var(--ink-${r.lv})">${LV[r.lv][0]}</span> ${LV[r.lv][1]}</dd>
+   <dt>orders of the lifts</dt><dd>${order}</dd>
+   <dt>ports (step 32)</dt><dd>${r.rank}${r.rank===0?' \u2014 silent sides: own turns never change this':''}</dd>
+   <dt>lines</dt><dd>${r.cst ? 'both private (each silent to the other side\u2019s parents)' : (r.par ? 'other to each other: their turns do not commute' : 'silent to each other, but not both private')}</dd>
+   <dt>joint side (step 33)</dt><dd>${r.det ? '1 inner pair and 2 bare ports' : '2 inner pairs'}</dd>
+   <dt>a fixture on 3 wires</dt><dd>x = XII, y = ZII, z = ${r.z}, w = ${r.w}</dd>`;
+  document.querySelectorAll('.mini').forEach(m => m.classList.toggle('sel', m.dataset.k === k));
+  meet();
+}
+function meet() {
+  const v = id => $(id).checked ? 1 : 0;
+  const sx = v('sx') && v('bx'), sy = v('sy') && v('by');
+  const N = [M[0]^(sx&v('bz')), M[1]^(sx&v('bw')), M[2]^(sy&v('bz')), M[3]^(sy&v('bw'))];
+  const broken = (sx ^ sy) && v('bx') && v('by');
+  const r = info(N);
+  $('meet').innerHTML = broken ? '<span class="warn">The pair x, y breaks: b is other to both and acts on one (pair_breaks).</span>'
+    : `New table ${N.join('')}: ${LV[r.lv][0]}, ${r.rank} port${r.rank===1?'':'s'}.` + (($('sx').checked && !v('bx')) || ($('sy').checked && !v('by')) ? ' (b does nothing to a parent it is silent to.)' : '');
+  $('apply').disabled = broken; $('apply').onclick = () => { if (!broken) { M = N; render(); } };
+}
+document.querySelectorAll('.cell').forEach(c => c.onclick = () => { M[+c.dataset.i] ^= 1; render(); });
+['bx','by','sx','sy','bz','bw'].forEach(id => $(id).onchange = meet);
+const atlas = $('atlas'), tb = $('tv').querySelector('tbody');
+for (let n = 0; n < 16; n++) {
+  const T = [8,4,2,1].map(b => (n & b) ? 1 : 0), r = info(T), k = T.join('');
+  const bt = document.createElement('button'); bt.className = 'mini'; bt.dataset.k = k;
+  bt.style.background = `var(--${r.lv})`; bt.style.color = `var(--ink-${r.lv})`;
+  bt.innerHTML = `<div class="g">${T.map(v=>`<i class="${v?'b':''}"></i>`).join('')}</div><b>${k}</b><br>${LV[r.lv][0]}<span class="tip" role="tooltip">${k}: ${LV[r.lv][1]}. Ports ${r.rank}. ${r.det?'1 inner pair, 2 bare ports.':'2 inner pairs.'}</span>`;
+  bt.setAttribute('aria-label', `${k}, ${LV[r.lv][0]}, ${r.rank} ports`);
+  bt.onclick = () => { M = T.slice(); render(); }; atlas.appendChild(bt);
+  tb.insertAdjacentHTML('beforeend', `<tr><td>${k}</td><td>${LV[r.lv][0]}</td><td>${r.rank}</td><td>${r.cst?'private':(r.par?'other':'silent, not private')}</td><td>${r.det?'1 pair, 2 bare':'2 pairs'}</td></tr>`);
+}
+const counts = {}; for (let n = 0; n < 16; n++) { const l = info([8,4,2,1].map(b => (n&b)?1:0)).lv; counts[l] = (counts[l]||0)+1; }
+$('legend').innerHTML = ['grades','sign','bare','scalar','none'].map(l => `<span><i style="background:var(--${l})"></i>${LV[l][0]} (${counts[l]})</span>`).join('');
+render();
+</script>
+</body>
+</html>
