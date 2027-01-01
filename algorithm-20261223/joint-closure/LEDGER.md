@@ -116,7 +116,8 @@ Section 10's bill, counted in the pinned `Seam.obl`:
 - 18,975 profile XORs, 1,810 read XORs and 69 inside judgments;
 - 88 comparisons, and 69 force and 53 coverage judgments;
 - its table is the ten-column form with the six residents. | derived | `r19_tape.py` |
-| E10 | That six (or seven) fixed turns are necessary for the parity repair, and the three-product cost of the repaired count. | not rechecked (written proofs) | open for this lane |
+| E10 | Six fixed turns are necessary for the clean parity repair. This is checked exhaustively: of the 9,999,360 ordered bases of the displacement space, exactly 720 five-turn words give the clean transport, which also confirms the six sets without Blueprint's equality case. All 720 have parity mask 63 and none is even. | derived | `enum5.c`, `enum5_check.py` |
+| E11 | That seven turns are necessary for the full extension (the m + 2 case), and the three-product cost of the repaired count. | not rechecked (written proofs; an exhaustive six-turn search over 1,023⁶ words is out of reach) | open for this lane |
 
 ## F. Blueprint 20 (B20)
 
@@ -156,7 +157,7 @@ Section 10's bill, counted in the pinned `Seam.obl`:
 Nothing here stipulates a physical reference, an occurrence scheduler, a probability law or a Hilbert geometry. Where a reference or a record appears, it is marked **supplied**.
 
 **Open for this lane.**
-- E10 and F5: the necessity halves of Report 19's parity repair, and the bank costs of Blueprint 20.
+- E11 and F5: the m + 2 half of Report 19's parity repair, and the bank costs of Blueprint 20.
 - A signed structure that the fixtures themselves supply. Section K shows that resident uniformity leaves only two structures, and that neither makes the actual receipts valid parents.
 
 ## K. The native acceptance battery (second pass, Jan 1, 2027)
