@@ -1,0 +1,66 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+24512f555256a689a289eb30f866d88338a7c5fad9fa6ee7a22e6387c62815e9  Walk.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Walk.olean Walk.lean
+'R44.one' depends on axioms: [propext]
+'R44.join' depends on axioms: [propext]
+'R44.repeat_cycle' depends on axioms: [propext]
+'R44.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.zero_if_no_departure' depends on axioms: [propext]
+'R44.simple_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.reaches_self' depends on axioms: [propext]
+'R44.unique_return' depends on axioms: [propext]
+'R44.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.telescope' depends on axioms: [propext]
+'R44.potential_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+13 theorems in Walk
+bb7cd65643d84bef615513c6026135f6d4919d404f41ee305541762e88af5099  Limit.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Limit.olean Limit.lean
+'R44.chain_bound' depends on axioms: [propext]
+'R44.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.short_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.mean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.periodic_obstruction' depends on axioms: [propext, Quot.sound]
+'R44.limit_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.uniform_bound_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+7 theorems in Limit
+0be3ed30e59131a756553d2b80f6d01af069e7749532bd83006e34e7db056de3  Turns.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Turns.olean Turns.lean
+'R44.backtrack' depends on axioms: [propext]
+'R44.alternate' depends on axioms: [propext]
+'R44.edge_test' depends on axioms: [propext]
+'R44.no_two' depends on axioms: [propext, Quot.sound]
+'R44.edge_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.fibre_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.menu_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.stationary_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.alternating_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.same_hit_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.retained_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+12 theorems in Turns
+e05c1a794ee922eaac1fc9da4ec5a6eb9768404aceaeb5a99caedd88a7e7833e  Height.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Height.olean Height.lean
+'R44.along_image' does not depend on any axioms
+'R44.price_segment' depends on axioms: [propext, Quot.sound]
+'R44.separates' depends on axioms: [propext, Quot.sound]
+'R44.safe_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.exact_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.minimal' depends on axioms: [propext, Quot.sound]
+'R44.attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.least_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.partial_injection' depends on axioms: [propext]
+'R44.translation' depends on axioms: [propext]
+10 theorems in Height
+da21dd707397304db3d9639ebc8dab671ea34771e0572eb0c2d1742391dc3c3d  Lift.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Lift.olean Lift.lean
+'R44.copies_walk' depends on axioms: [propext, Quot.sound]
+'R44.copies_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.copies_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R44.lift_walk' depends on axioms: [propext]
+'R44.lift_copies' depends on axioms: [propext, Quot.sound]
+'R44.lift_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+6 theorems in Lift
+exit 0
