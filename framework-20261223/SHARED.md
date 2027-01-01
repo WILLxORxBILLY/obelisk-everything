@@ -352,3 +352,12 @@ For the framework session's question after run 82: can one class of things give 
 - **Between the spells nearly every second made thing closes a ring** with one twin on every link.
 - **So there is no such no-go.** A past by depth goes to even shares and has what run 82 asks for a bend.
 - **Open, for Ellis:** how many of these rings go round one link, and so how large a bend is. The average over all rings goes to 0.
+
+## The bend at one link (Jan 1, Pusey session, step 330)
+
+For Ellis's open point "how many rings there are", and the framework session's question on measure and geometry.
+- **Exact:** over all things of one depth every ring is as often plus as minus (`checks/Bend.lean`: `even_out`). No approximation: to turn one link permutes the things of each depth and meaning.
+- **In one thing there is a bend:** about the root of the number N of rings round the link. By lot at depth 14: 70.0 rings, bend 8.98; worked out 71.3 and 8.45 (`checks/BendScan.py`).
+- **N follows from the depth.** It rises and falls, and passes on to deeper links before it is gone: at least one on average at every depth from 22 to 200, on five starts.
+- **Open, for Ellis:** rings of the cut net, with places that have a position; whether such bends obey a law of lengths.
+- **Renamed:** the `.obl` of step 322 is now `82a_one_pair_with_shadow` (it was 79a, which step 248 has too).
