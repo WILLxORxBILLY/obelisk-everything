@@ -14,7 +14,7 @@ Run 87 found: in four directions the laws of a net are the metrics, ten numbers,
 
 | What | Result | How |
 |---|---|---|
-| **Small news stays small** | No demand of its own. In the core each act can be taken back. So no row of acts on a finite register makes any reading grow | [Lean: `acts_never_grow`; .obl: G15] |
+| **Small news stays small** | No demand of its own. In the core each act can be taken back. So no row of acts on a finite register makes any reading grow. **From a finite start this holds though things are made without end** | [Lean: `acts_never_grow`, `Carried.beat`; .obl: G15] |
 | **Time** | If news stays small from makers to made, **one direction stands against all others.** One time, and the rest is space. And the other way round: with one against the rest, news goes on without growing | [Lean: `one_against_all`, `then_it_goes`] |
 | **A speed limit** | On the grid, news stays small just when one direction stands against each other one **and** nothing is faster than the net can follow. With three directions of space: 1/√3 of a link for each layer | [Lean: `time_and_speed`; Program] |
 | **"Near" can go** | From afar, each law of finite reach falls into the same ten, or it is weaker than they | [Program, exact] |
@@ -28,7 +28,23 @@ Run 87 found: in four directions the laws of a net are the metrics, ten numbers,
 
 In the core a acts on x by x + B(a, x) a. Done twice it is nothing. [Lean: `back`; .obl: G15, 4] So a row of acts is a shuffle of the meanings. A finite register that is shuffled again and again comes back to where it was. So if a step makes a reading z times as large, z has just the size 1. This holds for any reading, in any numbers, and for any row of acts. [Lean: `acts_never_grow`]
 
-**What is put in:** that the numbers on the links are readings of such a register, and that the step from layer to layer is a row of acts.
+**The register grows at each layer. Does this still hold?** The framework session and I both called this the weakest joint. It holds, and more simply than I had it. **Things are made without end, but meanings are not:** from a finite start only finitely many meanings can ever be made. [Lean: `Carried.few_meanings`] Each new thing is read by what it means. So:
+
+- From some depth on nothing new is ever meant. [Lean: `full`]
+- News that is at most e on all that is made up to there is at most e on all that is ever made, by any acts, other ones at each layer. [Lean: `small_stays_small`]
+- Take one thing from each layer. If its news goes as z to the power of the layer, z has just the size 1. No fixed row of acts is needed and no fixed register. [Lean: `beat`] If the law holds only nearly, the news still does not grow. [Lean: `nearly`]
+
+| Starts in a row | Nothing new from depth | Meanings in all | Things up to that depth |
+|---|---|---|---|
+| 4 | 3 | 10 | more than 100,000 |
+| 8 | 4 | 36 | more than 10¹⁴ |
+| 12 | 5 | 78 | more than 10³⁴ |
+
+[Program: `full.log`]
+
+**Where it ends, sharply.** The framework session asked for a reading that is carried unchanged into each larger register. That alone is not enough. Let a new thing mean what nothing old means. Then there is news that is 0 on all the old part, is carried unchanged, and is as large as you like on the new thing. [Lean: `new_is_free`] So **while the register still fills, or if the start is endless, nothing here holds news down.** By run 85 a large start fills after about as many rounds as its size has binary digits, and a few more.
+
+**What is put in:** a finite start, and that the number on a link is a reading of what its ends mean.
 
 ## 2. Time
 
@@ -110,7 +126,7 @@ The sum of section 3 is not quite the smooth law. Short waves are a little slowe
 | Before (run 87) | Now |
 |---|---|
 | Near: a link reads only what shares a cell with it | **Finite reach,** and we look from afar |
-| Nothing says which metric | **One time, the rest space.** Supplied for it: the order of making is a direction of the net, each layer is settled by the ones before, and the numbers on the links are readings that acts shuffle |
+| Nothing says which metric | **One time, the rest space.** Supplied for it: the order of making is a direction of the net, each layer is settled by the ones before, the start is finite and its register is full, and the numbers on the links are readings of what their ends mean |
 | A start with room, a number of directions | The same |
 | One number for each link | The same |
 | Two-way for numbers; first order | The same |
@@ -122,8 +138,8 @@ The sum of section 3 is not quite the smooth law. Short waves are a little slowe
 - **Why four directions.** Four is where laws and metrics are equally many, and the first number where gravity has waves. That says what is special in four. It does not say that there must be four.
 - **Which way time points.**
 - **Strong news.** All is to first order.
-- The exact beat is for metrics square to this one grid. For other metrics only long waves are treated.
-- That the core makes just such a net. On the net each place has 15 links, and a metric has 10 numbers. I take it that from afar the other five are settled by the rest. Not proved.
+- The exact beat is for metrics square to this one grid. For other metrics only long waves are treated. There the two kinds of waves may go apart when they are short: a companion paper to the one named below has that in its title. [Not opened]
+- That the core makes just such a net. On the net each place has 15 links, and a metric has 10 numbers. The laws of run 87 hold the other five in place, for each of four metrics tried that are not square to the grid. For square ones they hold four, and do not see the fifth, the link along the long diagonal. [Program: `five.log`] Washburn and Allahyarov say the same for their metrics. [Read: [arXiv 2612.04409](https://arxiv.org/abs/2612.04409), 1 Dec 2026] For laws that reach farther it is not proved.
 - What makes the news: matter. Only three kinds of news are treated. There are more.
 - **That it is new.** For smooth space each part has near relatives: one cone from a well-set beginning, light and gravity with one metric, the step limit for waves on a grid. [Standard] What I have not seen is the chain from acts that can be taken back to one time. I did not search for it.
 
@@ -133,7 +149,7 @@ One number of the world stands now on top of the list: **why four directions?** 
 
 ## 10. How it was checked
 
-- `Time.lean`: 8 main theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. It stands alone.
+- `Time.lean`: 8 main theorems, and `Carried.lean`: 6. Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. Each stands alone.
 - `kinds.lean`: exact modulo 2³¹ − 1. That can only make a count of laws too large. The ten laws of run 87 give 10 from below.
 - `beat.mjs`: the law of run 87 for any metric; `exact` in whole numbers, the rest in rounded ones.
 - `G15.obl`: 5 judgments, all satisfied, and each one turned round alone is refused.
@@ -143,8 +159,9 @@ One number of the world stands now on top of the list: **why four directions?** 
 | File | Holds |
 |---|---|
 | `Time.lean`, `Time.log` | Sections 1, 2, 3, 5 |
+| `Carried.lean`, `Carried.log`, `full.mjs`, `full.log` | Section 1: the growing register |
 | `G15.obl`, `time_obl.awk` | Two-way, and yet an order |
 | `kinds.lean`, `laws.log`, `travel.log` | Sections 4 and 5 |
-| `beat.mjs`, `exact.log`, `signs.log`, `speed.log` | Sections 2 and 3 |
+| `beat.mjs`, `exact.log`, `signs.log`, `speed.log`, `five.log` | Sections 2, 3 and 8 |
 | `page.mjs`, `atlas.src.html`, `atlas.html`, `PLATE-19-time.svg`, `check_page.mjs` | Page and plate |
 | `replay.sh`, `SHA256SUMS` | The replay |
