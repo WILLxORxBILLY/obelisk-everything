@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The price of a clean return · Integration 23</title>
+<style>
+:root{--ink:#152d39;--teal:#046c67;--pale:#d7ede6;--sand:#fbe5cb;--red:#9b4016;--rule:#cdd8d4;--light:#f2f5f2}
+*{box-sizing:border-box}body{margin:0;background:#dfe8e5;color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1170px;margin:auto;padding:24px 12px 80px}
+section,header{padding:clamp(16px,3vw,38px);background:#fff;margin-bottom:20px;border-radius:13px}header{background:var(--ink);color:white}header p{max-width:790px}a{color:#99e0cf;text-underline-offset:5px;margin-right:18px;line-height:2.2}
+h1,h2{font:normal clamp(31px,4vw,48px)/1.08 Georgia,serif;letter-spacing:-1px;margin:10px 0 14px}h2{font-size:clamp(27px,3vw,37px)}
+h3{font-size:17px;line-height:1.25;margin:0 0 12px}p{margin:10px 0}small,.cap,label{display:block;font-size:13px;font-weight:600}.cap{color:var(--teal);text-transform:uppercase;letter-spacing:2px}header .cap{color:#99e0cf}
+input,select,button{accent-color:var(--teal);font:inherit;color:inherit;max-width:100%}select,button{padding:8px;border:1px solid #9db5b0;border-radius:5px;background:white;font-weight:500;cursor:pointer}
+button:hover,select:hover{background:var(--pale)}label select{display:block;margin-top:5px;font-size:15px;width:100%}input[type=range]{width:100%;margin:10px 0}
+.controls,.lines{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:16px 0}.controls>*{flex:1 1 120px}.lines{align-items:center}
+.box,.note{padding:17px;border-radius:9px;background:var(--light);min-width:0}.note{background:var(--pale);margin-top:14px}.warn{background:var(--sand);color:var(--red)}
+.grid,.three{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}.three{grid-template-columns:repeat(3,1fr)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:12px 0}.tiles div,.badge{background:var(--light);padding:10px 0;text-align:center;border-radius:6px;border:1px solid transparent}
+.tiles b,.big{display:block;font:bold 25px/1.4 ui-monospace,monospace}.tiles .actor{background:var(--pale);color:var(--teal)}.tiles .active,.active{background:var(--ink);color:white}.tiles .bad{background:var(--sand);color:var(--red)}.tiles .mark{border-color:var(--teal);border-width:2px}
+.big{font-size:30px}.mono{font-family:ui-monospace,monospace;letter-spacing:1px}.calc{font-size:14px;color:#415860;margin-top:8px}
+.bars{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;align-items:end;height:150px;margin:10px 0 4px}.bars div{text-align:center;font:12px ui-monospace,monospace}.bars i{display:block;border-radius:4px 4px 0 0;background:var(--teal);margin:4px 0}.bars .sel i{background:#c66029}
+.track{display:flex;gap:4px;margin-top:14px}.track button{flex:1 1 0;padding:8px 0;font:14px ui-monospace,monospace;min-width:0}.track button b{display:block;font-size:16px}
+.bar{display:flex;gap:2px;margin:6px 0 12px;height:28px}.bar b{background:var(--teal);color:white;text-align:center;border-radius:3px}.bar b+ b{background:#384f73}.bar b:nth-child(3){background:var(--red)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}th,td{text-align:right;padding:7px;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left}tr.chosen{background:var(--pale)}svg{width:100%;height:auto;display:block}svg text{font:600 16px system-ui}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cf6b25}
+@media(max-width:740px){.grid,.three{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(3,1fr)}.track{display:grid;grid-template-columns:repeat(5,1fr)}.bars div{font-size:10px}.bars{gap:1px}th,td{font-size:13px;padding:5px}main{padding:8px}.controls>*{flex-basis:110px}}
+</style></head><body><main>
+<header><div class="cap">Obelisk &nbsp; / &nbsp; Integration 23</div>
+<h1>The price of a clean return</h1><p>One opening, one history, one restored bank. A held product can replace an early sign sample. How much reversible state does each choice require?</p>
+<nav><a href="#gate">01 · Play</a><a href="#price">02 · Joint bill</a><a href="#fresh">03 · Freshness</a><a href="#proof">04 · Proof</a></nav></header>
+<section id="gate"><div class="cap">01 &nbsp; / &nbsp; The original eight &nbsp; · &nbsp; zero-based slots</div>
+<h2>Which version came back?</h2>
+<div class="controls"><label>Bank<select id="tag"><option>E</option><option>U</option></select></label><label>Offer set<select id="n"><option>2</option><option>16</option><option selected>44</option></select></label>
+<label>Actual hits<select id="word"></select></label><label>Shift z<select id="z"></select></label>
+<label>Sign access<select id="wit"><option>Temporal</option><option selected>Witness</option></select></label>
+<label>Late insertion<select id="fault"><option>None</option><option>Flip</option></select></label></div>
+<div class="lines"><button id="odd">Odd route</button><button id="even">Even route</button><button id="shifted">Hidden shift</button><button id="failed">First miss</button><button id="end">Restore</button></div>
+<div class="tiles" id="bank"></div>
+<div class="lines"><button id="prev">−</button><b id="state"></b><button id="next">+</button></div>
+<label>Committed deliveries including the refusal<input type="range" id="tick" min="0" value="17" max="35"></label>
+<div class="grid"><div class="box"><h3>Same-run sign comparison</h3><div id="sig"></div></div><div class="box"><h3>Membership and occupied input</h3><div id="chart"></div></div></div>
+<div id="echo" class="note"></div>
+<p class="calc">The signed offsets use zero starting orientations. The proof covers all 256. Green marks the five axes, navy the target and amber the bound child. The verdict previews the whole play. No slot value is available to the decoder for free.</p></section>
+<section id="price"><div class="cap">02 &nbsp; / &nbsp; Original-eight game &nbsp; · &nbsp; committed stops</div>
+<h2>Where the receiver states go</h2>
+<div class="controls"><label>Numerical challenge<select id="broad"><option>Faithful only</option><option selected>All shifts</option></select></label>
+<label>Required effect<select id="task"><option>Occupied only</option><option>All inputs, hits</option><option selected>All inputs, attempts</option></select></label>
+<label>Stale audit<select id="audit"><option>Off</option><option selected>Once possible</option></select></label>
+<label>Sign repair<select id="tariff"><option>Local</option><option>Hits only</option></select></label></div>
+<div class="three" id="nums"></div>
+<div class="grid"><div class="box"><h3>Live labels before the last hit</h3><div class="bars" style="grid-template-columns:repeat(8,1fr)" id="bars"></div><small>4− and 4+ bracket the committed refusal.</small></div><div class="box"><h3>Total by access contract</h3><div id="comp"></div><p id="compare" class="calc"></p></div></div>
+<div id="bill" class="note"></div>
+<p class="calc">Minima at sufficient read budget. The numerical challenge sets the adversary’s menu for the bill independently of the selected play above. Positions and both versions of the service are charged. No extra actuator or source identity is inferred.</p>
+<h3>Clean grade comparisons &nbsp; · &nbsp; membership and order on passed shifts</h3>
+<table><thead><tr><th>Layouts</th><th>Strategy</th><th>2</th><th>16</th><th>44</th></tr></thead>
+<tbody><tr><td>Known</td><td>Adaptive</td><td>5</td><td>7</td><td>8–9</td></tr><tr><td>Known</td><td>Fixed</td><td>5</td><td>7</td><td>11</td></tr><tr><td>Hidden</td><td>Adaptive</td><td>5</td><td>7</td><td>9–10</td></tr><tr class="chosen"><td>Hidden</td><td>Fixed</td><td>6</td><td>8</td><td>13</td></tr></tbody></table>
+<p class="calc">Intervals are open optimization problems. This table minimizes reads alone. The bill above optimizes state count and can ask more comparisons.</p></section>
+<section id="fresh"><div class="cap">03 &nbsp; / &nbsp; Adversarial substitution</div><h2>A refusal still creates a new version</h2>
+<p>Each arc joins positions that can show the same grade in at least one allowed word. Click a position to highlight its conflicts. A dark arc occurs on the selected word. Numbers inside circles are protected stamp values.</p>
+<div class="track" id="buttons"></div><div id="network"></div><div class="grid"><div class="box" id="clique"></div><div class="box" id="game"></div></div>
+<label>Remove a coupling<select id="attack"><option>Protected attachment</option><option>Version custody</option><option>Committed refusal</option><option>Central sensor</option><option>Same resident</option></select></label>
+<div id="result" class="note"></div></section>
+<section id="proof"><div class="cap">04 &nbsp; / &nbsp; Proof dependencies &nbsp; · &nbsp; 44 words</div>
+<h2>Why thirteen reads cost extra states</h2>
+<div class="three"><div class="box"><h3>1 · Distinguish</h3>29,615 separating panels use twelve comparisons. Only 100 pass the mask repetition test.</div><div class="box"><h3>2 · Erase</h3>Each survivor exposes a pair of false charts. One active mismatch followed by identical replies prevents clean return.</div><div class="box"><h3>3 · Schedule</h3>At thirteen reads, the last live cut must double. The earlier cuts cost at least 56 labels per starting sign.</div></div>
+<div class="grid"><div class="box"><h3>Cut lower bounds before cancellation</h3><div class="bars" id="hist"></div><small>Horizontal axis sums labels over eight live cuts. The six cases at 99 all require one more state.</small></div>
+<div class="box"><h3>Attaining schedule &nbsp; · &nbsp; one orientation</h3>
+<table id="schedule"></table></div></div><div class="note">At thirteen fixed reads the nine-role Report 22 receiver needs <b>1,357 states</b>. With enough comparisons it needs <b>1,257</b>. The original-eight service adds its own opening, return and sign-correction stops.</div>
+<p class="calc">Same physical cuts → binary comparison table → distinguishable prefixes → backward equality for equal replies → partial permutations → clean terminal code. Signed birth and source custody are independent hypotheses on this chain.</p></section>
+</main><script>const D=__DATA__;
+__JS__
+</script></body></html>
