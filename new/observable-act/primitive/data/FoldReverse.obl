@@ -1,0 +1,13 @@
+model Source { port [p0,p1,p2,p3,p4,p5,p6,p7]
+compare = [22,41,73,134,97,146,148,104] }
+case now = [turn(other(p2,p5),p7),turn(other(other(other(other(p0,p1),p2),p5),p6),turn(other(other(p0,p1),p6),p7))]
+read q0 = compare(p0,now)
+read q1 = compare(p1,now)
+read q2 = compare(p2,now)
+read q3 = compare(p3,now)
+read q4 = compare(p4,now)
+read q5 = compare(p5,now)
+read q6 = compare(p6,now)
+read q7 = compare(p7,now)
+read which = [0,1]
+prove covers([q0,q1,q2,q3,q4,q5,q6,q7],which)
