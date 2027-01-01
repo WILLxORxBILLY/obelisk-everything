@@ -3363,7 +3363,10 @@ do not rule partners out:
   47's at 40), proved in a window 20 beyond their span (`b16_hunt_downward.out`).
 - Ordering B searches by the product of the sampler's hit counts does not help: the found partners' short lists would
   have come 19th of 22 (47) and 11th of 24 (40).
-- 23 and 24 were not run. `b16_hunt_queue.sh m K_from K_to` resumes.
+- 23 was not run. `b16_hunt_queue.sh m K_from K_to` resumes.
+- 24 (run on 1 January, window e = 12): no partner through K = 10; every B search was decided "no partner in the
+  window" (3, 15, 18, 38, 75, 88 and 141 short lists at K = 4 to 10, no time-outs). K = 11: 60 of 255 searched, none
+  (stopped) (`b16_hunt_m24_K*.out`).
 - Resumed again on 1 January (`b16_hunt_queue2.sh`, which restarts a K at a given list: the order is deterministic):
   - 34 at K = 10 is complete: no partner among its 461 short lists. The last 221 gave 218 "no partner in the window" and 3
     time-outs; the first 240 were searched before outcomes were counted.
@@ -3438,10 +3441,25 @@ A symmetric short list is A = c + 7·{0, ±a1, ±a2, ±a3}; B is any list. Four 
    again, so every a_i is divisible by every power of 3, so all a_i = 0 and A is constant, and then B is the same constant
    (its variance is A's, zero). That is the trivial pair, which is not a partner.
 
-**Result: no partner at length 26 or 33 has a symmetric short list, whatever B is.** (16c had left 26, 33, 34 open for symmetric
-pairs; 23, 24, 30 were already closed there.) The same argument shows that no partner at 40 or 47 has a symmetric short list;
-the known partners there are not symmetric. At 34 the laws allow symmetric A with mixed classes mod 3 (parity keeps those with
-0 or 2 of the a_i even), so 34 stays open for symmetric pairs; the hunt found none up to half-width 12.
+**Result: no partner at length 26 or 33 has a symmetric short list, whatever B is.** This is stronger than 16c, which is about
+pairs in which both lists are symmetric: 16c closes those at 23, 24 and 30 and left 26, 33 and 34 open. The same argument
+shows that no partner at 40 or 47 has a symmetric short list; the known partners there are not symmetric.
+
+Still open for a symmetric short list with any B:
+- **23, 24, 30:** the class laws leave 590, 775 and 1,025 of the 4,960 residue triples (`b16_sym_classlaw_232430.out`); only the
+  both-symmetric case is closed there (16c).
+- **34:** the laws allow symmetric A with mixed classes mod 3 (parity keeps those with 0 or 2 of the a_i even). Two local
+  models built for symmetric lists, the centred tests of sections 21 and 22 plus what symmetry gives exactly (A's residues in
+  pairs ±r with the centre, and B's odd power sums about the centre exactly zero), find no obstruction:
+  - at 2 (`b16_sym_local2.py`), up to 2^6: both splits (2 odd in A, 28 in B; 6 and 20) stay alive (`b16_sym_local2_m34.out`);
+  - at 3 (`b16_sym_local3.py`), up to 3^4 for the class patterns (1, 3, 3) and (3, 2, 2), 3^3 for (5, 1, 1); the one-class
+    pattern dies at 3^3, as fact 3 says (`b16_sym_local3_m34.out`, `b16_sym_local3_m34_K4.out`; stopped before 3^4 for the rest).
+  - Controls: the real symmetric partners pass at every precision run. At 39 the partner's pattern (class counts of B
+    21, 9, 9; 4 odd entries in A and in B) survives to 3^4 and 2^6; at 71 the split (6, 6) survives to 2^6
+    (`b16_sym_local3_m39_control.out`, `b16_sym_local2_controls.out`).
+  - A first raw-residue model (`b16_sym_local.py`, no centring) was too weak: it still admits 33 at 3^3, where the proof above
+    shows nothing exists (`b16_sym_local.out`). Its "no obstruction" at 34 (2^7, 3^3, 5^3) carries little weight.
+  - The symmetric hunt of section 42 (both lists symmetric) found no partner at 34 up to half-width 12.
 
 Also recorded: adding the mod-7 law (r·c_r constant) and the cube-root splits as linear constraints to the B-only program
 (`b16_hunt_struct.py`) found the known partners no faster, and decided no undecided case that the plain program could not.
