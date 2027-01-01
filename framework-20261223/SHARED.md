@@ -154,3 +154,4 @@ Full text: `closure/near-rule/README.md`; page `closure/near-rule/atlas.html`; p
 - **With one tick in the cut:** in slices, all ten pieces of old news tried can be made near from 2.5 old links on, and some not nearer. A program's result; the whole net only step by step, no proof.
 - **The premises of H-gap now:** as little as the law allows; news adds; H-near; and, named by the framework session, a link of lengths is a link of the start.
 - **Still supplied:** the reach, which is how many acts a cut takes. That is the next question. No next act, source or chance is derived.
+- **Ellis run 77 rechecked here** (`closure/near-rule/replay.sh`: G2.obl, page, the 12 patches, rule in true fractions, 16 price runs, `NearRule.lean`, `Patch.lean`; run 76's page now passes too): a strictly near rule that meets the law exists with a reach of one new link. Its `flat` hypothesis is checked by program only. Nearness alone does not pick the rule.
