@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Obelisk 20 • The price of closure</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#152e39;font:16px/1.5 system-ui}main{max-width:1360px;margin:auto;padding:32px 4vw 80px}h1,h2{font:normal clamp(42px,5vw,68px)/1.03 Georgia;margin:14px 0}h2{font-size:31px}p{max-width:85ch;margin:12px 0}small{font:700 12px/1.6 monospace;color:#076859;letter-spacing:1.3px;text-transform:uppercase}section{background:white;border:1px solid #dbe2e0;border-radius:14px;padding:21px;margin-top:22px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.row b{font-size:17px}.grid{display:grid;grid-template-columns:1.27fr 1fr;gap:18px}.grid>*{min-width:0}.panel{background:#0c2231;color:white;border-radius:10px;padding:8px 14px}button,select{font:inherit;background:white;border:1px solid #aec4c5;border-radius:6px;color:#143a4a;padding:6px 11px;cursor:pointer;max-width:100%}button:hover,button.active{background:#07665d;color:white}#stage{width:100%;height:370px;touch-action:none}canvas,svg,img{max-width:100%;display:block}svg,img{width:100%}input{width:100%;accent-color:#117967}output,.num{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}.hint{font-size:14px;color:#48626b}.dark{font:13px/1.6 monospace;color:#91dcd1}#holds{border-left:3px solid #d85e2c;padding-left:12px}.strip{background:#e9f6f1;padding:10px 12px}.strip b{font-variant-numeric:tabular-nums}summary{cursor:pointer}button:focus-visible{outline:solid orange 3px}#events{cursor:crosshair}#views{overflow:auto}.pan{min-width:540px}
+@media(max-width:810px){.grid{grid-template-columns:1fr}main{padding:25px 3vw}section{padding:12px}#stage{height:280px}.row{font-size:14px}h2{font-size:27px}}
+</style><main>
+<small>Obelisk / Paper frontier 20 &nbsp; · &nbsp; Computational supplement</small>
+<h1>The price of closure</h1>
+<p>The worst price approaches twice the dimension squared. Explore a sharper finite bound, the shared paths of seven commuting roots and a 111-call trace witness.</p>
+<section><small>01 &nbsp; / &nbsp; Shared transports</small>
+<h2>Seven roots, one return</h2>
+<div class="row"><select id="example" aria-label="Optimal transport tree"></select><label>Root <select id="leaf"></select></label></div>
+<div id="arch"></div><div id="tensor"></div><p id="treeinfo" class="strip"></p>
+<p class="hint">Arcs match a conjugating call to its return. The orange path transports the selected leaf. Each green cell is a 1 over the binary field. Toggle leaves to change the running sum. This search optimizes trees only.</p>
+<div class="row" id="terms"></div></section>
+<section><small>02 &nbsp; / &nbsp; The moving flag</small>
+<div class="row"><select aria-label="Transport instance" id="case"></select><label>Wire <select id="wire"></select></label><button id="csv">Ledger CSV</button><button id="png">Render PNG</button></div>
+<div class="grid"><div class="panel"><div class="dark">TIME → &nbsp; / &nbsp; FAR EDGE ↑ &nbsp; / &nbsp; AMBER PLANE = CUT</div><div id="stage"></div>
+<div class="row"><button id="iso">Orbit</button><button id="flat">Plan</button><span class="dark">Drag to rotate · Scroll to zoom</span></div></div>
+<div><small>Suffix at the marked call</small><h2 id="type"></h2><div id="instant"></div><div id="detail" class="hint"></div></div></div>
+<div class="row"><button id="prev">−1</button><button id="next">+1</button><button id="jump">Next payment</button><button id="change">Next flag</button><output id="at"></output></div>
+<input type="range" min="1" value="106" aria-label="Call" id="time">
+<div id="history" style="cursor:crosshair"></div><p id="bill" class="strip"></p>
+<p class="hint">Select any time on the chart. Physical wires follow every swap, including equal bits. Pivots belong to a linear elimination order and can change labels as the tests change. Gold marks a batch activation. A payment is one of the three disjoint kinds used by the proof.</p></section>
+<section><small>03 &nbsp; / &nbsp; Why two payments cannot claim the same crossing</small>
+<h2>The lifetime of a resident</h2><div class="row"><label>Born at call <select id="resident"></select></label><button id="visit">Go to entry</button></div><div id="life"></div><p id="explain" class="hint"></p></section>
+<h2>Departures within h first exits</h2><div id="short"></div><p id="windowinfo" class="hint"></p>
+<section><small>04 &nbsp; / &nbsp; From finite cuts to the limit</small><h2>Normalized call prices</h2><div id="graph"></div>
+<label>Dimension, powers of two<input id="size" type="range" min="0" max="15" value="15"></label><p id="finite" class="strip"></p><p class="hint">All plotted points belong to the path family. Lines connect integer certificates. The controller is a witness, not a finite universal upper bound. Normalization at small sizes makes the additive terms visible.</p></section>
+<section><small>05 &nbsp; / &nbsp; Native comparison</small><h2>Four readings distinguish eleven guards</h2>
+<p>The same 111 calls can start at four different positions. Toggle a reading to see which guards merge. Orange outlines mark collisions.</p><div id="toggles" class="row"></div><div id="codes"></div><p id="distinct" class="strip"></p></section>
+<p class="hint">Offline research atlas · CPU rank ledger and exact integer certificates · Three.js geometry in drawing coordinates · No physical execution assumed.</p></main>
+<script>window.DATA=__DATA__</script><script>__BUNDLE__</script>

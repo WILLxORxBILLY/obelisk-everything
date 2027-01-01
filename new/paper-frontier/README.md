@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [19, the price of reversal](19/README.md)** · [11-page report](19/Notes.pdf) · [Limit theorem](19/Theorem.md) · [Four readings](19/Controls.md) · [3D atlas](19/atlas.html) · [CAD](19/Flow.step)
+**Latest · [20, the price of closure](20/README.md)** · [Sharper deficit](20/Windows.md) · [Twelve](20/Twelve.md) · [Rotation closure](20/Rotations.md) · [3D atlas](20/atlas.html)
+
+**[19, the price of reversal](19/README.md)** · [11-page report](19/Notes.pdf) · [Limit theorem](19/Theorem.md) · [Four readings](19/Controls.md) · [3D atlas](19/atlas.html) · [CAD](19/Flow.step)
 
 **[18, the price of passing through](18/README.md)** · [18-page report](18/Notes.pdf) · [Transport](18/Transport.md) · [Three passes](18/Passes.md) · [Universal ceiling](18/Ceiling.md) · [Controller](18/Controller.md) · [Memory](18/Memory.md) · [3D atlas](18/atlas.html)
 
