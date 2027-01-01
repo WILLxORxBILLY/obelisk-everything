@@ -60,6 +60,12 @@ fn main() {
         let c = mul(p, q);
         let rb = mul(c, s ^ 256);
         assert_eq!(mul(rb, s), c);
+        let temp = turn(s, q);
+        assert_eq!(turn(p, temp), rb);
+        assert_eq!(turn(q, temp), s);
+        assert_eq!(turn(temp, s), q);
+        assert_eq!(dot(rb, temp), 1);
+        assert_eq!(dot(p, s), 0);
         for (u, v, sign) in [(q, s, 0), (s, q, 256)] {
             let mut y = c;
             for w in [u, v] {
@@ -70,6 +76,19 @@ fn main() {
             assert_eq!(y, mul(mul(mul(p, s), r), t) ^ 256 ^ sign);
         }
     }
+    for (rows, order) in [([51, 217, 167, 193, 223], 25), ([23, 33, 213, 175, 76], 19)] {
+        let mut reports = Set::new();
+        for i in 0..14 {
+            let flip = if i == 13 { 0 } else { 1u16 << i };
+            let code = rows.iter().enumerate().fold(0, |a, (j, r)| {
+                a | ((((r | (256u16 << j)) & flip).count_ones() & 1) << j)
+            });
+            assert!(reports.insert(code));
+            assert!(reports.insert(code ^ order));
+        }
+        assert_eq!(reports.len(), 28);
+    }
+    println!("28 distinct order and fault syndromes on each stock");
     let d = [32, 16, 8, 52, 10, 9];
     let a = [96, 80, 136, 308, 522, 521, 68, 131, 304, 651];
     let r = [1, 2, 4, 8, 16, 32, 640, 256, 128, 320];

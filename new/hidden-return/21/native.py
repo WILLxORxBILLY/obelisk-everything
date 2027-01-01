@@ -1,12 +1,12 @@
 """Write two disjoint columns: native grade motion and literal signed word arithmetic.
 Instruction lists selected by the Python driver. No conversion of a profile into a port."""
-from experiment import *
+from resident import *
 from collections import defaultdict
 import subprocess,sys,hashlib
 def vec(x):return '['+','.join(map(str,x))+']'
 def spelling(x):
     return ''.join('IXZJ'[(x>>j&1)+2*(tri[x]>>j&1)]for j in range(8))
-def write(k):
+def write(k,fixed=False):
     d=setup[k];p,a,c,x,r,t=d['order'];initial=d['initial']
     lines=['model Read'+k+' { port '+vec(['p'+str(i) for i in range(8)])+' compare = '+json.dumps([[b(i,j) for j in initial] for i in initial])+' }']
     def let(s):
@@ -25,7 +25,7 @@ def write(k):
             J[j]=let('turn('+J[i]+','+J[j]+')')
             if h:S[j]=m(S[j],inverse(S[i]) if o else S[i])
             V[j]=step(V,(i,j,o))
-    for h1,h2 in product(range(2),repeat=2):
+    for h1,h2 in ([(0,0),(1,1)] if fixed else product(range(2),repeat=2)):
         V=list(map(g,initial));J=F.copy();S=Y.copy()
         load=[(i,j,0)for i,j in d['steps']]
         motion(V,J,S,load);entry=S[x]
@@ -33,13 +33,21 @@ def write(k):
         J.append(let('turn('+J[a]+','+J[p]+')'));S.append(m(S[p],S[a]));V.append(W(V[p],V[a]))
         path=[]
         for l in range(2):
-            u,w=program(k,[63,94][h1^l],[63,94][h2^l])
-            # Sample the working first parent immediately before the line hit.
-            q0=len(u)//2-1
-            motion(V,J,S,u[:q0])
-            cuts.append(('compare('+J[p]+','+J[a]+')',1-(h1^l)))
-            motion(V,J,S,u[q0:]+w)
-            path+=u+w
+            if fixed:
+                n=h1^l
+                h=resident(k,[63,94][n])
+                motion(V,J,S,h[:3*n])
+                cuts.append(('compare('+J[p]+','+J[c]+')',n))
+                motion(V,J,S,h[3*n:])
+                path+=h
+            else:
+                u,w=program(k,[63,94][h1^l],[63,94][h2^l])
+                # Sample the working first parent immediately before the line hit.
+                q0=len(u)//2-1
+                motion(V,J,S,u[:q0])
+                cuts.append(('compare('+J[p]+','+J[a]+')',1-(h1^l)))
+                motion(V,J,S,u[q0:]+w)
+                path+=u+w
             if l==0:
                 cuts.append(('compare('+J[8]+','+J[a]+')',1-h2))
         # P Q Q S R T = -P S R T. Keep only the five current operands.
@@ -67,9 +75,9 @@ def write(k):
         u,v=zip(*col)
         lines+=['read '+key+' = '+vec(list(u)+[u[-1]]*(n-len(u)))]
         jud+=['prove force(allcases,1,other('+key+','+vec(list(v)+[v[-1]]*(n-len(v)))+'),0)']
-    lines+=['read substituted = '+vec([0,1,1,0]+[0]*(n-4))]
-    jud+=['refute covers([target,order],substituted)']
-    Path('native/Read'+k+'.obl').write_text('\n'.join(lines+jud)+'\n')
+    if not fixed:lines+=['read substituted = '+vec([0,1,1,0]+[0]*(n-4))]
+    if not fixed:jud+=['refute covers([target,order],substituted)']
+    Path('native/'+('Resident'if fixed else 'Read')+k+'.obl').write_text('\n'.join(lines+jud)+'\n')
 def audit(d):
     engine=Path(d,'work/fund/rust/target/debug/obelisk-lang')
     scratch=Path(d,'trial21.obl')
@@ -94,5 +102,5 @@ def audit(d):
             else:assert [v['verdict']for v in u['judgments']]==verdict
         print(f,'single flips',len(props),'turns',txt.count('turn('),'enact',txt.count('enact('),hashlib.sha256(txt.encode()).hexdigest())
 if __name__=='__main__':
-    for k in 'EU':write(k)
+    for k in 'EU':write(k);write(k,True)
     audit(sys.argv[1])

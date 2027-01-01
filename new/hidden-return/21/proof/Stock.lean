@@ -64,6 +64,16 @@ theorem contrast (x : State) :
 theorem noFixed (x : State) : minus x ≠ x := by
   obtain ⟨i,j,k⟩ := x
   cases k <;> simp [minus]
+-- The first two acted-on slots share the same intermediate operand v*u.
+theorem selector (assoc : ∀ a b c : G, a*b*c = a*(b*c))
+    (p u v : G) (neg : G → G) (cross : v*u=neg (u*v))
+    (right : ∀ a b : G, a*neg b=neg (a*b))
+    (restore : ∀ w : G, neg (u*u*w)=w) :
+    p*(v*u)=p*u*neg v ∧ u*(v*u)=v := by
+  constructor
+  · rw [cross,right,← assoc,right]
+  · rw [cross,right,← assoc,restore]
+#print axioms selector
 #print axioms transfer
 #print axioms swap
 #print axioms bind_child
@@ -73,3 +83,14 @@ theorem noFixed (x : State) : minus x ≠ x := by
 #print axioms contrast
 #print axioms noFixed
 end Return
+namespace Recovery
+def cols (xs : List Nat) (t : Nat) := xs ++ xs.map (fun i => i ^^^ t)
+theorem distinctE : (cols [0, 31, 21, 20, 18, 19, 5, 26, 30, 1, 2, 4, 8, 16] 25).Nodup := by decide
+#print axioms distinctE
+theorem distinctU : (cols [0, 15, 9, 29, 24, 5, 10, 20, 12, 1, 2, 4, 8, 16] 19).Nodup := by decide
+#print axioms distinctU
+theorem shortage (m : Nat) (h : m ≤ 4) : 2^m < 2*(9+m) := by
+  have : m = 0 ∨ m = 1 ∨ m = 2 ∨ m = 3 ∨ m = 4 := by omega
+  rcases this with rfl|rfl|rfl|rfl|rfl <;> decide
+#print axioms shortage
+end Recovery
