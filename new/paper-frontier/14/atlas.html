@@ -1,0 +1,138 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk 14 · The length of a hidden sign</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:30px 15px;max-width:1030px;color:#182f43;background:#f3f5f4;font:16px/1.55 system-ui,sans-serif}h1,h2{line-height:1.13;letter-spacing:-.035em;font-family:Georgia,serif}h1{font-size:clamp(34px,5vw,57px);margin:14px 0}h2{font-size:28px}section{background:white;border:1px solid #d4dfdf;border-radius:12px;padding:18px;margin:28px 0}nav,.tools{display:flex;align-items:center;gap:13px;flex-wrap:wrap}button,a{color:#096969;font:600 14px system-ui}button{background:white;border:1px solid #b3cecd;border-radius:6px;padding:8px 12px;cursor:pointer}select{font-size:16px;padding:5px;background:white;color:#173548}input{accent-color:#09746f;vertical-align:middle;width:115px}svg{display:block;width:100%;min-width:615px}small{font-weight:bold;letter-spacing:.1em;color:#09746f}.frame{overflow:auto}p{max-width:82ch}.tools{margin-bottom:10px}button:hover{background:#effafa}details{margin:12px}summary{cursor:pointer}output{font-variant-numeric:tabular-nums}
+</style>
+<small>OBELISK &nbsp; / &nbsp; PAPER FRONTIER 14</small>
+<h1>The length of a hidden sign</h1>
+<p>Inspect the extremal law, expand a literal word, and test which positive hits expose its sign. Everything runs offline.</p>
+<nav id=nav></nav><main id=pages></main>
+<footer>Scroll inside a figure on narrow screens. SVG exports preserve the current parameters.</footer>
+<script>
+const $=id=>document.getElementById(id),N=id=>+$(id).value,sel=id=>$(id).selectedIndex,ink='#182f43',g='#07736d',o='#b6461f',s='#52697e',bcol='#4265a6',pale='#dce5e9',sum=x=>x.reduce((a,b)=>a+b,0),dot=(x,y)=>sum(x.map((a,i)=>a*y[i])),fmt=(v,d=5)=>v.toFixed(d),T={"sharp": {"proof": {"detect": [0, 0, 0, 0, 12], "triangles": [[1, 2, 8, 1], [2, 6, 16, 2], [3, 10, 24, 4], [4, 14, 32, 8], [5, 18, 40, 16], [6, 22, 48, 32], [7, 26, 56, 64], [8, 30, 64, 128], [9, 34, 72, 256], [10, 38, 80, 512]]}, "rows": [[2, 8, 8], [4, 12, 8], [6, 20, 16], [8, 20, 16], [10, 24, 24], [12, 24, 24], [14, 32, 32], [16, 32, 32], [18, 40, 40], [20, 40, 40], [22, 48, 48], [24, 48, 48], [26, 56, 56], [28, 56, 56], [30, 64, 64], [32, 64, 64], [34, 72, 72], [36, 72, 72], [38, 80, 80], [40, 80, 80], [42, 88, 88]]}, "triangle": {"2": {"orbits": [[0, [2, 1, 8, 4], 4, 1, ""], [1, [6, 1, 9, 4], 4, 4, "010101010101"], [3, [14, 1, 9, 5], 4, 4, "01010101"], [6, [10, 5, 10, 5], 2, 2, ""], [7, [14, 5, 11, 5], 2, 4, ""], [15, [14, 13, 11, 7], 4, 1, "0101"]], "totals": [[2, 0, 6], [4, 0, 1], [4, 4, 1], [4, 8, 4], [4, 12, 4]]}, "3": {"orbits": [[0, [2, 1, 8, 4, 32, 16], 6, 1, ""], [1, [6, 1, 9, 4, 32, 16], 6, 12, "010101010101"], [3, [14, 1, 9, 5, 32, 16], 6, 12, "01010101"], [6, [10, 5, 10, 5, 32, 16], 4, 6, ""], [7, [14, 5, 11, 5, 32, 16], 4, 12, ""], [15, [14, 13, 11, 7, 32, 16], 6, 3, "0101"], [17, [22, 1, 9, 4, 33, 16], 6, 24, "010101010101"], [19, [30, 1, 9, 5, 33, 16], 6, 24, "01010101"], [20, [18, 5, 10, 4, 33, 16], 6, 24, "010101010101"], [21, [22, 5, 11, 4, 33, 16], 6, 48, "01010101"], [22, [26, 5, 10, 5, 33, 16], 4, 48, "020202020202"], [23, [30, 5, 11, 5, 33, 16], 4, 48, "010202010202"], [28, [18, 13, 10, 6, 33, 16], 6, 24, "01010101"], [29, [22, 13, 11, 6, 33, 16], 4, 48, "020202020202"], [31, [30, 13, 11, 7, 33, 16], 6, 24, "0101"], [51, [62, 1, 9, 5, 33, 17], 6, 6, "01010101"], [53, [54, 5, 11, 4, 33, 17], 6, 24, "01010101"], [54, [58, 5, 10, 5, 33, 17], 4, 24, "01020102"], [55, [62, 5, 11, 5, 33, 17], 4, 24, "02020202"], [60, [50, 13, 10, 6, 33, 17], 6, 6, "012012"], [61, [54, 13, 11, 6, 33, 17], 4, 24, "02020202"], [63, [62, 13, 11, 7, 33, 17], 6, 12, "0101"], [85, [22, 21, 11, 4, 35, 16], 6, 12, "01010101"], [86, [26, 21, 10, 5, 35, 16], 4, 24, "02020202"], [87, [30, 21, 11, 5, 35, 16], 4, 48, "02020202"], [95, [30, 29, 11, 7, 35, 16], 6, 12, "0101"], [102, [42, 21, 10, 5, 34, 17], 6, 12, "01020102"], [103, [46, 21, 11, 5, 34, 17], 6, 48, "0101201201012012"], [111, [46, 29, 11, 7, 34, 17], 4, 12, "0101"], [119, [62, 21, 11, 5, 35, 17], 6, 24, "01012010120101201012"], [125, [54, 29, 11, 6, 35, 17], 6, 24, "010102010102"], [127, [62, 29, 11, 7, 35, 17], 4, 24, "0101"], [255, [62, 61, 11, 7, 35, 19], 6, 3, "0101"], [273, [22, 1, 25, 4, 37, 16], 6, 8, "010101010101"], [274, [26, 1, 24, 5, 37, 16], 6, 24, "010101010101"], [275, [30, 1, 25, 5, 37, 16], 6, 48, "01010101"], [278, [26, 5, 26, 5, 37, 16], 4, 24, "020202020202"], [279, [30, 5, 27, 5, 37, 16], 4, 24, "012012012012"], [280, [18, 9, 24, 6, 37, 16], 6, 24, "010101010101"], [281, [22, 9, 25, 6, 37, 16], 4, 24, "012012012102"], [282, [26, 9, 24, 7, 37, 16], 6, 48, "01010101"], [283, [30, 9, 25, 7, 37, 16], 4, 48, "020202020202"], [286, [26, 13, 26, 7, 37, 16], 4, 24, "02120212"], [287, [30, 13, 27, 7, 37, 16], 6, 24, "0101"], [291, [46, 1, 25, 5, 36, 17], 6, 48, "01010101"], [294, [42, 5, 26, 5, 36, 17], 4, 24, "0101201012"], [295, [46, 5, 27, 5, 36, 17], 4, 24, "010120212102"], [296, [34, 9, 24, 6, 36, 17], 4, 8, "010101010101"], [297, [38, 9, 25, 6, 36, 17], 6, 24, "0101201012"], [298, [42, 9, 24, 7, 36, 17], 4, 48, "01010101"], [299, [46, 9, 25, 7, 36, 17], 6, 48, "012012012012"], [302, [42, 13, 26, 7, 36, 17], 6, 24, "02120212"], [303, [46, 13, 27, 7, 36, 17], 4, 24, "0101"], [307, [62, 1, 25, 5, 37, 17], 6, 24, "01010101"], [309, [54, 5, 27, 4, 37, 17], 6, 48, "01010101"], [310, [58, 5, 26, 5, 37, 17], 4, 48, "02020202"], [311, [62, 5, 27, 5, 37, 17], 4, 48, "02020202"], [313, [54, 9, 25, 6, 37, 17], 6, 48, "02020202"], [314, [58, 9, 24, 7, 37, 17], 4, 48, "01010101"], [315, [62, 9, 25, 7, 37, 17], 6, 48, "02020202"], [316, [50, 13, 26, 6, 37, 17], 4, 24, "012021"], [317, [54, 13, 27, 6, 37, 17], 6, 48, "02020202"], [318, [58, 13, 26, 7, 37, 17], 6, 48, "02020202"], [319, [62, 13, 27, 7, 37, 17], 4, 48, "0101"], [341, [22, 21, 27, 4, 39, 16], 6, 12, "01010101"], [342, [26, 21, 26, 5, 39, 16], 4, 48, "02020202"], [343, [30, 21, 27, 5, 39, 16], 4, 48, "02020202"], [346, [26, 25, 24, 7, 39, 16], 6, 24, "01010101"], [347, [30, 25, 25, 7, 39, 16], 4, 48, "02020202"], [351, [30, 29, 27, 7, 39, 16], 6, 24, "0101"], [358, [42, 21, 26, 5, 38, 17], 6, 24, "010121020212"], [359, [46, 21, 27, 5, 38, 17], 6, 48, "0102021202"], [361, [38, 25, 25, 6, 38, 17], 4, 24, "012021012021"], [362, [42, 25, 24, 7, 38, 17], 6, 48, "01010101"], [363, [46, 25, 25, 7, 38, 17], 4, 48, "010210210212"], [365, [38, 29, 27, 6, 38, 17], 4, 48, "0102021202"], [366, [42, 29, 26, 7, 38, 17], 4, 48, "121212121212"], [367, [46, 29, 27, 7, 38, 17], 6, 48, "0101"], [375, [62, 21, 27, 5, 39, 17], 6, 24, "012012012012"], [378, [58, 25, 24, 7, 39, 17], 6, 48, "01010101"], [379, [62, 25, 25, 7, 39, 17], 4, 48, "02120212"], [381, [54, 29, 27, 6, 39, 17], 4, 24, "010120212102"], [382, [58, 29, 26, 7, 39, 17], 4, 48, "012012012012"], [383, [62, 29, 27, 7, 39, 17], 6, 48, "0101"], [426, [42, 41, 24, 7, 36, 19], 6, 12, "01010101"], [427, [46, 41, 25, 7, 36, 19], 4, 48, "02020202"], [431, [46, 45, 27, 7, 36, 19], 6, 24, "0101"], [443, [62, 41, 25, 7, 37, 19], 6, 24, "01210121"], [446, [58, 45, 26, 7, 37, 19], 6, 24, "121212121212"], [447, [62, 45, 27, 7, 37, 19], 4, 48, "0101"], [511, [62, 61, 27, 7, 39, 19], 6, 12, "0101"], [819, [62, 1, 57, 5, 37, 21], 6, 24, "01010101"], [822, [58, 5, 58, 5, 37, 21], 4, 12, "02020202"], [823, [62, 5, 59, 5, 37, 21], 4, 12, "01020102"], [825, [54, 9, 57, 6, 37, 21], 4, 12, "012012"], [826, [58, 9, 56, 7, 37, 21], 6, 24, "010212"], [827, [62, 9, 57, 7, 37, 21], 4, 24, "01210121"], [830, [58, 13, 58, 7, 37, 21], 4, 12, "02020202"], [831, [62, 13, 59, 7, 37, 21], 6, 12, "0101"], [851, [30, 17, 57, 5, 39, 20], 4, 16, "01010101"], [854, [26, 21, 58, 5, 39, 20], 6, 48, "02020202"], [855, [30, 21, 59, 5, 39, 20], 6, 48, "02020202"], [859, [30, 25, 57, 7, 39, 20], 4, 48, "02020202"], [863, [30, 29, 59, 7, 39, 20], 6, 24, "0101"], [869, [38, 21, 59, 4, 38, 21], 4, 12, "01010101"], [870, [42, 21, 58, 5, 38, 21], 4, 48, "12121212"], [871, [46, 21, 59, 5, 38, 21], 4, 48, "01020102"], [874, [42, 25, 56, 7, 38, 21], 4, 12, "010212"], [875, [46, 25, 57, 7, 38, 21], 6, 48, "12121212"], [879, [46, 29, 59, 7, 38, 21], 4, 24, "0101"], [885, [54, 21, 59, 4, 39, 21], 4, 24, "01010101"], [886, [58, 21, 58, 5, 39, 21], 4, 48, "12121212"], [887, [62, 21, 59, 5, 39, 21], 4, 48, "12121212"], [889, [54, 25, 57, 6, 39, 21], 6, 48, "12121212"], [890, [58, 25, 56, 7, 39, 21], 6, 24, "010212"], [891, [62, 25, 57, 7, 39, 21], 4, 48, "12121212"], [893, [54, 29, 59, 6, 39, 21], 6, 48, "12121212"], [894, [58, 29, 58, 7, 39, 21], 4, 48, "12121212"], [895, [62, 29, 59, 7, 39, 21], 6, 48, "0101"], [1013, [54, 53, 59, 4, 39, 23], 6, 6, "0202"], [1014, [58, 53, 58, 5, 39, 23], 4, 24, "0202"], [1015, [62, 53, 59, 5, 39, 23], 4, 24, "0202"], [1018, [58, 57, 56, 7, 39, 23], 6, 6, "0202"], [1019, [62, 57, 57, 7, 39, 23], 4, 24, "0202"], [1023, [62, 61, 59, 7, 39, 23], 6, 12, "0101"], [1638, [42, 21, 42, 21, 42, 21], 2, 4, ""], [1639, [46, 21, 43, 21, 42, 21], 4, 24, "010121201202"], [1641, [38, 25, 41, 22, 42, 21], 4, 4, "012012"], [1643, [46, 25, 41, 23, 42, 21], 6, 24, "012102012102"], [1647, [46, 29, 43, 23, 42, 21], 6, 12, "0101"], [1655, [62, 21, 43, 21, 43, 21], 2, 24, ""], [1659, [62, 25, 41, 23, 43, 21], 4, 24, "012012012021"], [1661, [54, 29, 43, 22, 43, 21], 4, 24, "0121201212"], [1662, [58, 29, 42, 23, 43, 21], 6, 24, "0121201212"], [1663, [62, 29, 43, 23, 43, 21], 4, 48, "0101"], [1791, [62, 61, 43, 23, 43, 23], 4, 6, "0101"], [1911, [62, 21, 59, 21, 47, 21], 4, 8, "01020102"], [1915, [62, 25, 57, 23, 47, 21], 6, 24, "01210121"], [1918, [58, 29, 58, 23, 47, 21], 4, 24, "012012012012"], [1919, [62, 29, 59, 23, 47, 21], 6, 24, "0101"], [1982, [58, 45, 58, 23, 45, 23], 2, 8, ""], [1983, [62, 45, 59, 23, 45, 23], 4, 24, "0101"], [2047, [62, 61, 59, 23, 47, 23], 4, 12, "0101"], [4095, [62, 61, 59, 55, 47, 31], 6, 1, "0101"]], "totals": [[2, 0, 36], [4, 0, 18], [4, 4, 342], [4, 6, 52], [4, 8, 1056], [4, 10, 96], [4, 12, 560], [6, 0, 1], [6, 4, 379], [6, 6, 54], [6, 8, 1050], [6, 10, 96], [6, 12, 284], [6, 16, 48], [6, 20, 24]]}}},seq=n=>Array.from({length:n},(_,i)=>i)
+let out
+function openFig(title,sub){out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 432" font-family="Liberation Sans,Arial,sans-serif" role="img" aria-label="'+title+'"><rect width="940" height="432" fill="white"/>';txt(22,34,title,ink,21,700);txt(915,34,sub,g,16,600,'end');line(22,52,915,52,pale)}
+function txt(x,y,t,col=ink,f=16,w=400,anc='start'){out+='<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+f+'" font-weight="'+w+'" text-anchor="'+anc+'">'+t+'</text>'}
+function line(x,y,u,v,col,width=1,dash=''){out+='<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
+function path(q,col,fill='none',w=2.8){out+='<path d="M'+q.map(pt=>pt.join(' ')).join(' L')+'" stroke="'+col+'" stroke-width="'+w+'" fill="'+fill+'"/>'}
+function point(x,y,col,r=5){out+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'"/>'}
+function show(id){$(id).innerHTML=out+'</svg>'}
+function rect(x,y,w,h,fill,st='none',sw=1){out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+st+'" stroke-width="'+sw+'"/>'}
+function save(id){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$(id).innerHTML],{type:'image/svg+xml'}));a.download=id+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const center=(x,y,t,c=ink,f=16,w=500)=>txt(x,y,t,c,f,w,'middle')
+const stat=(y,t,v,c=g)=>{txt(524,y,t,ink,17);txt(910,y,v,c,18,700,'end')}
+const bit=(x,j)=>(x>>j)&1, dot2=(a,b)=>{let v=0;for(;a;a>>=1,b>>=1)v^=a&b&1;return v}
+function block(id,short,title,controls,legend){
+ $('nav').innerHTML+='<a href="#p'+id+'">'+short+'</a>'
+ $('pages').insertAdjacentHTML('beforeend','<section id="p'+id+'"><h2>'+title+'</h2><div class="tools">'+controls+'<button onclick="save(\''+id+'\')">Export SVG</button></div><div class="frame" id="'+id+'"></div><p>'+legend+'</p></section>')
+}
+function choice(id,label,options,selected=0){return '<label>'+label+' <select id="'+id+'">'+options.map((v,i)=>'<option '+(i==selected?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'}
+function slider(id,label,l,h,v){return '<label>'+label+' <input type="range" id="'+id+'" min="'+l+'" max="'+h+'" value="'+v+'"></label>'}
+block("map","Map","01 · Dependencies",choice("track","Highlight",["All","Algebra","Access","Hit paths"]),"Each row has its own unit of cost and permitted observations.")
+function deps(){
+ openFig('One installation, three questions','14   /   proof ledger')
+ let rows=[[["Parent comparisons","4,112 local tables"],["Regular components","Binary consistency"],["Sharp word bound","20 or a triangle circuit"]],
+ [["Signed birth","Parents remain live"],["Guarded return","Undo after the read"],["Closed sign test","Arity grows with t"]],
+ [["Fixed recipient","Actual hit vector"],["Integer edge flow","Odd parity blocks return"],["Opposite legal lists","Best depth g or impossible"]]]
+ rows.forEach((r,i)=>r.forEach(([a,b],j)=>{
+  let x=24+j*307,y=80+i*115,k=sel('track'),col=k&&k!=i+1?s:[g,bcol,o][i]
+  if(j==1)center(x-22,y+45,'+',col,25,700)
+  if(j==2){line(x-40,y+38,x-7,y+38,col,2);path([[x-14,y+32],[x-6,y+38],[x-14,y+44]],col)}
+  rect(x,y,263,75,'#f2f6f6');rect(x,y,4,75,col)
+  txt(x+14,y+27,a,col,16,700);txt(x+14,y+53,b,ink,16)
+ }))
+ txt(25,414,'Common inputs    /    installed comparisons   ·   retained operands   ·   declared future questions',s)
+ show('map')
+}
+const sign=x=>x?'−1':'+1',bits=(x,n)=>seq(n).map(i=>bit(x,i)).join(''),mask=(i,n)=>1<<((i+n)%n)
+block('law','Extrema','02 · Dimension and depth',slider('dim','Half dimension',1,21,8),'Dots are attainable maxima, measured in individual contact lifts. The orange dots require the exceptional local tables. Each point also gives twice the maximum shortest equal-count alternative depth.')
+function law(){
+ let n=N('dim'),m=i=>Math.max(i>=3?20:i==2?12:0,8*Math.floor((i+1)/2)),xx=i=>34+i*32,yy=v=>373-3.3*v
+ openFig('Worst finite length M(d)','d = '+2*n)
+ for(let i=0;i<=80;i+=16){line(50,yy(i),725,yy(i),pale);txt(36,yy(i)+5,i,s,14,400,'end')}
+ seq(21).forEach(a=>{let i=a+1,h=m(i),u=8*Math.floor((i+1)/2)
+ if(i==n)rect(xx(i)-12,76,24,300,'#edf5f4')
+ if(i>1)line(xx(i-1),yy(m(i-1)),xx(i),yy(h),s,1.5)
+ if(u<h){line(xx(i),yy(u),xx(i),yy(h),o,2);point(xx(i),yy(u),g,3)}
+ point(xx(i),yy(h),h==u?g:o,i==n?8:5)
+ center(xx(i),400,2*i,i==n?ink:s,14,i==n?700:400)})
+ txt(736,402,'d',s,16)
+ ;[['Total calls',m(n)],['Each order',m(n)/2],['Triangle family',8*Math.floor((n+1)/2)]].forEach(([t,u],i)=>{txt(771,122+93*i,t,s,16);txt(771,158+93*i,u,g,29,700)})
+ show('law');return m(n)
+}
+const orbs=[...T.triangle[2].orbits,...T.triangle[3].orbits]
+block('local','Local test','03 · Literal multiplication',choice('row','Cross mask',orbs.map(([m,h,r,c,w])=>h.length/2+' letters · '+m+' · '+(w.length||'regular')),orbs.findIndex(r=>r[4].length==20))+slider('step','Prefix',0,20,20),'Rows show all parent comparisons. Red entries are hits. Choose any orbit representative. The right panel multiplies the selected prefix in the full formal algebra, retaining every integer coefficient over the stated denominator. A regular table still needs the global test.')
+function local(){
+ let [m,h,r,c,w]=orbs[sel('row')],n=h.length
+ $('step').max=w.length;$('step').disabled=!w
+ let k=N('step'),d={0:1}
+ for(let t of w.slice(0,k)){
+ let a={}
+ for(let [x,z] of Object.entries(d))for(let j of [2*t,2*t+1]){let y=x^(1<<j);a[y]=(a[y]||0)+z*(dot2(x>>j+1,h[j]>>j+1)?-1:1)}
+ d=Object.fromEntries(Object.entries(a).filter(x=>x[1]))}
+ openFig('Formal parents  /  rank '+r,'Mask '+m+'    ·    '+c+' labeled tables')
+ let tag=i=>'PQR'[i>>1]+(i%2)
+ h.forEach((v,i)=>{center(87+48*i,84,tag(i),s);txt(26,121+48*i,tag(i),s)
+ h.forEach((_,j)=>{let x=64+48*j,y=95+48*i;rect(x,y,46,46,bit(v,j)?o:pale);center(x+23,y+29,bit(v,j),bit(v,j)?'white':ink,18,600)})})
+ txt(417,96,w?'Prefix '+k+' of '+w.length:'No formal minus',s,17,700)
+ let label=w||'Test signs and grade dependencies'
+ if(w)seq(w.length).forEach(i=>{let x=417+i*24;rect(x,113,22,33,i<k?bcol:pale);center(x+11,136,w[i],i<k?'white':ink,16,700)})
+ else txt(417,136,label)
+ txt(417,186,'Terms over (√2) power '+k+'    /    decimal masks',s,16)
+ Object.entries(d).forEach(([x,z],i)=>{let a=420+(i%2)*238,v=227+43*Math.floor(i/2)
+ txt(a,v,'grade '+x);txt(a+185,v,(z>0?'+':'')+z,z>0?g:o,18,700,'end')})
+ if(w&&k==w.length)txt(416,402,'All counts even    ·    normalized product −1',o,18,700)
+ show('local');return d
+}
+block('sectors','Shared read','04 · Which blocks must meet?',slider('blocks','Triangles',1,7,4)+choice('flip','Global product',['Positive','Negative'],1)+slider('access','Blocks read',0,7,3),'A column is one sector of the commuting tags. Rows are the signs measured by local triangle words in that sector. A proper restriction sees the same set of possibilities with either constraint. Only the joint closed product distinguishes the two installations.')
+function sectors(){
+ let t=N('blocks'),f=sel('flip');$('access').max=t;let a=N('access'),L=seq(1<<t).filter(x=>dot2(x,(1<<t)-1)==f),dx=Math.min(80,760/L.length)
+ openFig(t+' blocks    /    '+(4*t-2)+' dimensions','Read '+a+' of '+t)
+ for(let i=0;i<t;i++){
+ txt(25,110+37*i,'T'+(i+1),i<a?ink:s,16,600)
+ L.forEach((v,j)=>{let x=82+j*dx;rect(x,88+37*i,dx-2,30,i>=a?pale:bit(v,i)?o:g)
+ if(dx>25)center(x+dx/2-1,109+37*i,i>=a?'?':sign(bit(v,i)),i>=a?s:'white',16,600)})}
+ line(25,355,915,355,pale);txt(25,392,L.length+' sectors',s,18)
+ let z=new Set(L.map(x=>x&((1<<a)-1))).size
+ txt(255,392,z+' distinct restrictions',ink,17,600)
+ txt(915,392,a==t?'Product '+sign(f):'Both products compatible',a==t?g:o,18,700,'end')
+ show('sectors');return z
+}
+block('child','One child','05 · The working reference',choice('orient','Last Q',['Positive','Negative'],1)+choice('fault','Birth versus read',['Matched','Sign slipped'])+choice('view','Available',['Signed interval','Grade only']),'The live child begins at P Q₀. The table tracks its component on the active plane and on each auxiliary tag. The signed ratio is meaningful at the closed cut. A birth error can imitate the opposite route. Reverse columns show actual undo.')
+function child(){
+ let p=sel('orient'),e=sel('fault'),v=sel('view'),q=1,t=0,b=e
+ openFig('Forward and inverse on one active child','Four contacts    /    six coordinates')
+ ;['Actor','P bit','Q bit','Tag 1','Tag 2','Hit','Closed sign'].forEach((x,i)=>center(76+i*129,90,x,s,16,600))
+ ;[-1,0,1,2,3,3,2,1,0].forEach((j,i)=>{
+ if(i){q^=1;t^=j;if(j==3)b^=p}
+ let y=119+i*30
+ if(i%4==0)rect(20,y-20,900,28,'#e7f2ef')
+ ;[i?(i>4?'undo ':'')+'Q'+j:'birth',1,q,t&1,t>>1,i?1:'–',v||i%4?'–':sign(b)].forEach((x,l)=>center(76+l*129,y,x,l==6&&i%4==0&&!v?(b?o:g):ink,16,500))})
+ center(471,407,v?'Grade returns in both cases':e?'Reference mismatch reverses the answer':'Matched reference     /     signal '+sign(p),e||v?o:g,17,700)
+ show('child');return v?null:p^e
+}
+block('ring','Positive paths','06 · Live hit equations',choice('length','Cycle',[3,5,7,9],2)+slider('pattern','Initial mask',0,127,3)+slider('visit','Step',0,7,3),'Blue arrows orient the actor cycle. The displayed hit vector changes with each legal visit. At odd initial parity every closed path has zero oriented edge flow. The theorem uses only the selected cycle.')
+function ring(){
+ let n=3+2*sel('length');$('pattern').max=(1<<n)-1;let h=N('pattern'),ok=h&&!dot2(h,(1<<n)-1)
+ let f=seq(n).map(i=>dot2(h,(2<<i)-1)),E=f.map((v,i)=>v?[i,(i+1)%n]:[(i+1)%n,i]),w=[]
+ if(ok)while(w.length<n)w.push(seq(n).find(i=>!w.includes(i)&&E.every(([a,b])=>b!=i||w.includes(a))))
+ $('visit').max=w.length;$('visit').disabled=!ok
+ let k=N('visit'),z=h
+ for(let i of w.slice(0,k)){if(!bit(z,i))throw Error('guard');z^=mask(i-1,n)|mask(i+1,n)}
+ openFig('Legal visit '+k+'   /   '+n+' actors','Initial mask '+h)
+ let xy=seq(n).map(i=>[226+145*Math.sin(2*Math.PI*i/n),242-145*Math.cos(2*Math.PI*i/n)])
+ E.forEach(([a,b])=>{let [x,y]=xy[a],[u,v]=xy[b],r=Math.hypot(u-x,v-y),dx=(u-x)/r,dy=(v-y)/r
+ line(x,y,u,v,ok?bcol:s,2)
+ if(ok){let l=u-26*dx,m=v-26*dy;path([[l-10*dx-6*dy,m-10*dy+6*dx],[l,m],[l-10*dx+6*dy,m-10*dy-6*dx]],bcol)}})
+ xy.forEach(([x,y],i)=>{point(x,y,bit(z,i)?g:pale,21);center(x,y+6,i,bit(z,i)?'white':ink,18,700)})
+ center(225,235,ok?'Available':'Blocked',ok?g:o,18,700);center(225,258,'green = hit',s,15)
+ stat(108,'Initial',bits(h,n));stat(150,'Live',bits(z,n));stat(192,'Order',w.join(' ')||'–');stat(234,'Reverse',[...w].reverse().join(' ')||'–')
+ stat(276,'First minus',ok?2*n:'None',ok?g:o)
+ line(518,300,915,300,pale);txt(521,342,!h?'No first hit':ok?'All hit equations consistent':'An odd number of twists',ink,17,600)
+ txt(521,378,ok?'Opposite signs on reversal':h?'Integer edge flow must vanish':'The recipient stays put',s)
+ show('ring');return +!!ok
+}
+for(let [id,f] of Object.entries({map:deps,law,local,sectors,child,ring})){
+ $('p'+id).addEventListener('input',f);f()
+}
+</script></html>
