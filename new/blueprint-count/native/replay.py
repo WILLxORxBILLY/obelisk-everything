@@ -5,7 +5,7 @@ if not __debug__: raise RuntimeError('enable Python assertions')
 here=Path(__file__).resolve().parent
 with tempfile.TemporaryDirectory() as wd:
     w=Path(wd)
-    output=sp.check_output([sys.executable,'-B',here/'build.py','--out',w])
+    output=sp.check_output([sys.executable,'-B',here/'packed.py','--out',w])
     assert output==(here/'run.log').read_bytes(),output
     def files(root):
         return {p.relative_to(root) for d in ('native','evidence','generated') for p in (root/d).rglob('*') if p.is_file()}

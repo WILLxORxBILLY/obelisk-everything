@@ -38,6 +38,13 @@ def verify():
         assert r[5:]==[int(z[k]) for k in ['even','odd','total']]
         assert cells(v)<=z['states']
     print('Rust, labelled forward and E/U answer panels',len(keys))
+    gen=json.loads((here/'native/evidence/grouped.json').read_text())
+    for mask,rows in gen['outputs']:
+        states=[tuple(abs(a) if (mask>>int(a<0))&1 else -abs(a) for a in bank) for bank in gen['banks']]
+        for v,z,channels in zip(states,run(states),rows,strict=True):
+            check(v,z)
+            assert channels==[int(z[k]) for k in ['even','odd','total']]
+    print('Native two-partition DAG vs Rust and independent forward triples',len(gen['banks'])*len(gen['outputs']))
     R=random.Random(2701)
     keys=[tuple(R.choice((-1,1))*R.randrange(0,7) for i in range(R.randrange(0,7))) for _ in range(1152)]
     for z,v in zip(run(keys),keys):check(v,z)
