@@ -1,0 +1,19 @@
+# Step 260. Billy, Jan 1: "Two uses of x" (step 240's open item: a comparing that uses x two or more times).
+# The world of two pairs (a1 = 1, b1 = 2, a2 = 4, b2 = 8). x turns a1; a2 turns x; the two are compared. x is used twice, 2 turns, 3 acts.
+# Cases: x's answers pa, pb to a1 and a2 (the reading depends on nothing else: TwoUses.few_answers, at most as many answers as turns).
+# reading: the comparing. product: pa times pb, the one product of the register program that TwoUsesScan.py builds for it.
+# With one read, the number in a judgment is its value; with a list, the group of cases that read alike, numbered as they first come up.
+model Four {
+  case [p00, p01, p10, p11]
+}
+read pa = [0, 0, 1, 1]
+read pb = [0, 1, 0, 1]
+read reading = [0, 0, 1, 0]
+read product = [0, 0, 0, 1]
+# one product and a plain question settle the reading
+prove force([pa, product], 0, reading, 0)
+prove force([pa, product], 1, reading, 1)
+prove force([pa, product], 2, reading, 0)
+# no plain question alone does
+prove force(pa, 1, reading, "free")
+prove force(pb, 0, reading, "free")

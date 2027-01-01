@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Step 260: two uses of x</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#d6dbe4;--bg:#fbfbfd;--a:#2f6f4f;--b:#b4461f;--card:#fff}
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:24px;max-width:980px}
+h1{font-size:21px;margin:0 0 4px}p.sub{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+label{color:var(--mute);font-size:13px;margin-right:12px}
+table{border-collapse:collapse;font-size:13px;width:100%}td,th{border:1px solid var(--line);padding:4px 8px;text-align:left}
+#tip{font-size:13px;color:var(--mute);min-height:18px}
+</style></head><body>
+<h1>Step 260: a comparing that uses x twice is bounded by the acts</h1>
+<p class="sub">Each point is a register program the scan built gate by gate and checked: every product's inputs lie in the span of the wires made so far, and the output is the reading for every x. Its products are an upper bound on what the reading needs.</p>
+<div class="card"><label><input type="checkbox" id="kA" checked> x once on each side (bound 2 turns)</label><label><input type="checkbox" id="kB" checked> both uses in one thing (bound 4 turns − 1)</label>
+<svg id="plot" width="920" height="420"></svg><div id="tip">Hover a point.</div><div id="count"></div></div>
+<div class="card"><table>
+<tr><th>Claim</th><th>Status</th><th>Where</th></tr>
+<tr><td>With two uses, a reading depends on at most as many answers as turns; degree and flat bounds never show more than turns − 1 products</td><td>derived, every world</td><td>Lean TwoUses.few_answers</td></tr>
+<tr><td>x once on each side: at most 2 (pP + pQ) + ⌊f/2⌋ ≤ 2 turns products</td><td>built and checked per instance; count on paper</td><td>TwoUsesScan.py A</td></tr>
+<tr><td>both uses in one thing: at most 4 turns − 1</td><td>built and checked per instance; count on paper</td><td>TwoUsesScan.py B</td></tr>
+<tr><td>any number of uses: at most 2m (2 turns + 1) in a world of m pairs</td><td>built and checked</td><td>TwoUsesScan.py C</td></tr>
+<tr><td>the factor 1 (products below acts) for two uses; a world-free bound for three or more</td><td>open</td><td></td></tr>
+</table></div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+const tmax=Math.max(...POINTS.map(p=>p[1])),amax=4*tmax-1,x0=60,y0=390,sx=(920-x0-60)/tmax,sy=(y0-20)/amax;
+function render(){const svg=$('plot');svg.innerHTML='';const show={A:$('kA').checked,B:$('kB').checked};
+ for(let t=0;t<=tmax;t+=2){svg.appendChild(el('line',{x1:x0+t*sx,y1:y0,x2:x0+t*sx,y2:20,stroke:'#eef0f4'}));const tx=el('text',{x:x0+t*sx,y:y0+16,'font-size':11,fill:'#5b6577','text-anchor':'middle'});tx.textContent=t;svg.appendChild(tx)}
+ const L=(f,c,lab)=>{const p=[];for(let t=0;t<=tmax;t++)p.push(`${x0+t*sx},${y0-f(t)*sy}`);svg.appendChild(el('polyline',{points:p.join(' '),fill:'none',stroke:c,'stroke-dasharray':'6,3'}));const tx=el('text',{x:x0+tmax*sx+4,y:y0-f(tmax)*sy,'font-size':11,fill:c});tx.textContent=lab;svg.appendChild(tx)};
+ L(t=>t,'#5b6577','turns');L(t=>2*t,'#2f6f4f','2 turns');L(t=>4*t-1,'#b4461f','4 turns − 1');
+ let n=0,over=0;for(const [k,t,a,c] of POINTS){if(!show[k])continue;n+=c;if((k==='A'&&a>2*t)||(k==='B'&&a>4*t-1))over++;
+  const ci=el('circle',{cx:x0+t*sx+(k==='A'?-4:4),cy:y0-a*sy,r:Math.min(2+Math.sqrt(c),7),fill:k==='A'?'#2f6f4f':'#b4461f','fill-opacity':0.55,class:'pt'});
+  ci.addEventListener('mouseenter',()=>{$('tip').textContent=`${k==='A'?'x once on each side':'both uses in one thing'}: ${t} turns, ${a} products (${c} program${c>1?'s':''}); bound ${k==='A'?2*t:4*t-1}`});svg.appendChild(ci)}
+ $('count').textContent=`${n} programs shown; above their bound: ${over}.`}
+['kA','kB'].forEach(id=>$(id).onchange=render);render();
+</script></body></html>

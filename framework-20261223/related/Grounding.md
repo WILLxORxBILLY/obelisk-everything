@@ -954,6 +954,22 @@ The last signed question, left by steps 244 and 252. Step 256.
 
 ---
 
+### Run AQ. Two or more uses of x in one comparing: bounded by the acts, or a countermodel?
+
+Step 240's open item. Step 260.
+
+**Collision.** With x used once, products stay below the acts (step 240). With x used twice a turn can join two things that carry x, and the reading can be quadratic in each.
+
+**Report.**
+1. *The barrier: with two uses the reading depends on at most as many answers as turns, so degree and flats never show more than turns - 1 products.* [Lean: `TwoUses.answers_used`, `few_answers`]
+2. *x once on each side: at most 2 (pP + pQ) + floor(f/2) products, at most twice the turns.* [register programs built and checked by the scan]
+3. *Both uses in one thing: at most four times the turns minus 1.* [same]
+4. *Any number of uses: at most 2m (2 turns + 1) in a world of m pairs.* [same]
+
+**Outcome.** Force for two uses: bounded by the acts within a factor 2 or 4. The factor 1 is open, and no countermodel can be shown by the usual bounds.
+
+---
+
 ## Where each earlier result stands
 
 | Result | Register | In `.obl` | Supplied or outside |
