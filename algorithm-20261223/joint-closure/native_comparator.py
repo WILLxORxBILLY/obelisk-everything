@@ -314,5 +314,36 @@ report("theorem 19.1 on the cover: with the native endpoint as old name, the min
        and all(r[2][5][1] is None or r[2][5][1][1] < r[1] for r in rows) and any(r[2][5][1] is not None for r in rows),
        "; ".join(f"{g} (|L| = {n_}): " + ", ".join((f"{cn} -> {pc} classes, width {wb}" if wb is not None else f"{cn}: all classes separated in {pc} of {mx} draws" if mx is not None else f"{cn}: " + ("no such involution" if pc is None else f"{pc[0]} such involutions; the first leaves {pc[1]} classes")) for cn, pc, mx, wb in o) for g, n_, o in rows))
 summary['width'] = rows
+
+# ================= 6. compiler error and game loss with paid resources =================
+game = {}
+for Lw in range(2, 7):
+    words = list(itertools.product((1, 0), repeat=Lw)); cls_ = {}
+    for w in words: cls_.setdefault((sum(w) % 2, (Lw - sum(w)) % 2), [0, 0])[sum((1 - w[s_]) * w[t] for t in range(Lw) for s_ in range(t)) % 2] += 1
+    game[Lw] = sum(min(v) for v in cls_.values())
+report("compiler error on words: the best compiler keeping only the native endpoint must misanswer the literal phase on 1, 2, 6, 12, 28 of the words of length 2..6 over two disjoint contacts (the adversary always wins); the issue record removes every error at floor(L/2) products",
+       [game[k] for k in range(2, 7)] == [1, 2, 6, 12, 28], str(game))
+miss = {}
+for gname, es in [("two disjoint edges", [(0, 1), (2, 3)]), ("K4", E4)]:
+    F, d = c.lift_group(ch4, [(i, j, 1, 1) for i, j in es]); st = [lit_key(F[t], int(d[t])) for t in range(len(F))]
+    rev = np.array([(-1) ** ((bin(S_).count('1') * (bin(S_).count('1') - 1) // 2) % 2) for S_ in range(16)])
+    def sgn_of2(s_):
+        e, A = s_; A = np.array(A); o = []
+        for k in range(4):
+            w = ch4.mul(ch4.mul(A, ch4.mono(1 << k)), A * rev); nz = np.nonzero(w)[0]; o.append((int(nz[0]).bit_length() - 1, int(np.sign(w[nz[0]]))))
+        return tuple(o)
+    sg2 = {s_: sgn_of2(s_) for s_ in st}; gr2 = {s_: tuple(k for k, _ in sg2[s_]) for s_ in st}
+    ref2 = {}
+    for s_ in st: ref2.setdefault(proj(s_), s_)
+    reply2 = {s_: int(ref2[proj(s_)] == s_) for s_ in st}
+    def m_(keyf):
+        cl = {}
+        for s_ in st: cl.setdefault(keyf(s_), [0, 0])[reply2[s_]] += 1
+        return sum(min(v) for v in cl.values())
+    miss[gname] = (len(st), m_(lambda s_: gr2[s_]), m_(lambda s_: sg2[s_]), m_(lambda s_: s_))
+report("game loss under the anchored comparator: a compiler keeping the native endpoint misanswers half the literal elements (4 of 8; 192 of 384 on K4); adding ordinary signed readout still misanswers half; adding the phase bit (the paid register of section 5) misanswers none",
+       miss == {"two disjoint edges": (8, 4, 4, 0), "K4": (384, 192, 192, 0)}, str(miss))
+summary['game'] = {'words': game, 'anchored': miss}
+
 if WRITE: json.dump({'judgments': summary}, open(os.path.join(HERE, 'native_comparator.json'), 'w'), indent=1, default=str)
 print("PASS" if ok_all else "FAIL")

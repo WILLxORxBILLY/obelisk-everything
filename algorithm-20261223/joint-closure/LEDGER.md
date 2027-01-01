@@ -155,6 +155,7 @@ Section 10's bill, counted in the pinned `Seam.obl`:
 | J7 | **An anchored reply without signed readout depends on the reference.** With 64 random references per graph it separates every literal element. A reference invariant under a grade-trivial involution leaves only 192 of the 384 on $K_4$. | derived and countermodel | `native_comparator.py` section 5 |
 | J8 | **Source identity must be in the record.** A substituted contact a* with the same F18 profile as a (opposite parent sign) is invisible to the endpoint and to a profile record. It is visible to a source record. The words a·b and a*·b have opposite signed actions. The no-action world has the same endpoint as five two-contact words, and the same literal element as aa, a*a* and bb. Only the bill shows that acts occurred. | derived | `native/Worlds.obl`, 10 of 10 judgments |
 | J9 | Two-sector routing and the F09 defect: the same word leaves sector 0, and $V=-U$ leaves sector 1. $D=P$. | derived inside the supplied two-sector model | `cover_replay.py` section G |
+| J10 | **Compiler error and game loss, with paid resources.** Over words of length 2 to 6 on two disjoint contacts, the best compiler that keeps only the native endpoint misanswers the literal phase on 1, 2, 6, 12 and 28 words, so an adversary always wins. The issue record removes every error at ⌊L/2⌋ products. Under the anchored comparator, keeping the endpoint misanswers half the literal elements (4 of 8; 192 of 384 on $K_4$), and adding signed readout still misanswers half. Adding the phase bit, the paid register of J6, misanswers none. So on these graphs the comparator's whole content beyond the signed class is that one bit. | derived | `native_comparator.py` section 6 |
 
 ## H. The lane's answer on primitive closure
 
@@ -196,6 +197,27 @@ The handoff asks whether the actual fixtures embed the independent four-mark con
 - Where parents are missing (the 512-phase transport), the class is left undetermined.
 
 So the double-cover bit on the actual fixtures needs supplied premises: a signed structure that tells residents apart, or a complex phase, plus parent receipts. The cover's algebra itself is not in doubt; section B replays it exactly.
+
+## L. The handoff's battery checklist
+
+The handoff asks every candidate to carry the items below. Each row says where this lane carries it.
+
+| Item in the handoff | Where it is carried | Outcome |
+|---|---|---|
+| source receipts | `native/Worlds.obl` (source record); `battery.py` (actual receipts of the square and PairFold) | a source record is needed: a profile record cannot see a substituted source (J8) |
+| legal initialization | every fixture starts from the chart's basis profiles or Report 58's retained versions | as supplied by the fixtures |
+| comparison readout | `compare` in every fixture; four parent comparisons in `Discriminator.obl` and `Square8.obl` | native comparison of actors sees only parity (J1); parent comparisons decide the class (J2) |
+| actual act | `turn` in every fixture; the square's five hits in `Square8.obl` | grade permutation only (J3) |
+| hidden return | the reversed words in `Comparator2.obl`–`Comparator5.obl` restore every start; Lean row 103 | the value returns, the slots do not (E3) |
+| negative control with an indistinguishable substituted source | a* in `Worlds.obl` | invisible to the endpoint and to a profile record (J8) |
+| no-action world | the empty word in `Worlds.obl` | same endpoint as five two-contact words; only the bill shows acts (J8) |
+| genuine silent cross matrix | pattern 0000 in `Discriminator.obl` | commuting lifts; native bit 0 |
+| mixed cross matrix | the 14 mixed patterns in `Discriminator.obl`; the actual receipts in `battery.py` | noncommuting lifts, often with native bit 0 (J1, K4, K8) |
+| opposite signed action words | a·b and a*·b in `Worlds.obl`; signed levels in `LevelsK4.obl` | natively identical; distinct signed actions |
+| actual rank-eight 7→39→103→71→7 selection | `battery.py`, `Square8.obl`, Lean row 105 | no independent receipt pair inside it; mixed with R (K3, K4) |
+| actual rank-six/eight PairFold | `battery.py` | mixed cross matrix 1001 (K8) |
+| actual 512-phase geometry | `battery.py` (transport actors), `r19_tape.py` | class undetermined without receipts (K10); the report's figures reproduce (E6 to E10) |
+| independent four-mark contact model, embed or prove no embedding | `battery.py` | embeds as profiles, but not through any actual receipts (K7) |
 
 ## I. Entry for the shared ledger (SL: source, continuations, bill)
 
