@@ -107,9 +107,9 @@ done
 cp "$FW/checks/turok/joint-twist/TwistSign.lean" "$ML/TwistSign.lean" && out=$(cd "$ML" && timeout 1800 lake env lean TwistSign.lean 2>&1); rc=$?
 echo "$out" | grep -q "error\|sorryAx" && rc=1
 report "checks/turok/joint-twist/TwistSign.lean (on 4.15)" $rc "error or sorry"
-cp "$FW/closure/ports/Converse415.lean" "$ML/Converse415.lean" && out=$(cd "$ML" && timeout 2400 lake env lean Converse415.lean 2>&1); rc=$?
+cp "$FW/checks/turok/joint-converse/Converse.lean" "$ML/Converse.lean" && out=$(cd "$ML" && timeout 2400 lake env lean Converse.lean 2>&1); rc=$?
 echo "$out" | grep -q "error\|sorryAx" && rc=1
-report "closure/ports/Converse415.lean (Turok's Converse, three-line port to 4.15)" $rc "error or sorry"
+report "checks/turok/joint-converse/Converse.lean (builds on 4.15 and 4.36)" $rc "error or sorry"
 
 # 3. the bridge to .obl's own Lean dictionary, rebuilt from the untouched collection file
 out=$("$FW/checks/build_obl_bridge.sh" "$ML" 2>&1); rc=$?
