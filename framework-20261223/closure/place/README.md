@@ -140,6 +140,7 @@ The grids above have no end. Let the grid close after some links in each directi
 
 ## 6. What is not shown
 
+- A bend at links in the start of section 3. In a start of links between points, let the two ends of a link be the things {a, b} and {b, c}. What is other to both shares just one point with each. So it has the point b in it, or it is {a, c}. [Mine; the Pusey session reports a proof in Lean, step 350, which I have not seen] So a ring round that link stands at the point b. **There a bend belongs to points, and not to links as in the cut nets.** The start of places has rings round links. There I have counted the pieces (section 4), but not the bends.
 - Other starts than these two: links between points, and places next to each other. Both are plain grids.
 - That pieces go as the square for ever. Seen up to 16 links.
 - That the bends at many places of one past give the law of lengths. Only that they have places, and have nothing to do with each other.

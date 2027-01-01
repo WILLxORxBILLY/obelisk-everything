@@ -307,5 +307,6 @@ Full text: `closure/grain/README.md`; page `closure/grain/atlas.html`; plate 17;
 - **The things above are long as a rule** (`length_doubles`): 0.59 times the root of the depth. With Planck length and time that is 27 to 32 micrometres. **That is not a prediction and not a smallest size.** It is the usual length, and not the size of a place.
 - **Why not:** a thing means its two ends. At each depth there are things that mean what a start thing means (`small_again`), and no distance has more things than the shortest (`shortest_has_most`). In the layers without twins, things with ends one link apart keep 93 to 103 % of their bend.
 - **Comes out beside it:** edge links and face links get the same number of pieces once the usual length is large (1.77 to 1 at depth 3, 1.22 at depth 4).
+- **Limit** (step 350, reported by the Pusey session; the argument checked by hand): in the start of links between points a ring round a link with the ends {a, b} and {b, c} stands at the point b. So there a bend belongs to points, and not to links as in the cut nets. The start of places has rings round links, and room.
 - **Not shown:** the start of places beyond depth 3 (there small meanings get rare, but not too rare by the trend).
 - **Next:** at even places, why do the counts come from lengths?
