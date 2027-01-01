@@ -1,0 +1,81 @@
+model Profile {
+ port [a0,a1,a2,a3,a4,a5,a6,a7]
+ compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+x36 = other(other(other(a0,a0),a2),a5)
+x67 = other(other(other(other(a0,a0),a0),a1),a6)
+x96 = other(other(other(a0,a0),a5),a6)
+x99 = other(other(other(other(other(a0,a0),a0),a1),a5),a6)
+x100 = other(other(other(other(a0,a0),a2),a5),a6)
+x103 = other(other(other(other(other(other(a0,a0),a0),a1),a2),a5),a6)
+x68 = other(other(other(a0,a0),a2),a6)
+x71 = other(other(other(other(other(a0,a0),a0),a1),a2),a6)
+x64 = other(other(a0,a0),a6)
+x35 = other(other(other(other(a0,a0),a0),a1),a5)
+x32 = other(other(a0,a0),a5)
+x39 = other(other(other(other(other(a0,a0),a0),a1),a2),a5)
+x3 = other(other(other(a0,a0),a0),a1)
+x4 = other(other(a0,a0),a2)
+x7 = other(other(other(other(a0,a0),a0),a1),a2)
+case inputs = [x36,x67,x96,x99,x100,x103,x68,x71,x64,x35,x32,x39,x3,x4,x7]
+read ones = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read left0 = compare(x36,inputs)
+read expected0 = [0,1,1,1,1,1,1,1,1,0,0,0,0,0,0]
+read err0 = other(left0,expected0)
+prove force(ones,1,err0,0)
+read left1 = compare(x67,inputs)
+read expected1 = [1,0,1,1,1,1,0,0,0,1,1,1,0,0,0]
+read err1 = other(left1,expected1)
+prove force(ones,1,err1,0)
+read left2 = compare(x96,inputs)
+read expected2 = [1,1,0,1,1,0,1,0,0,1,0,0,1,1,0]
+read err2 = other(left2,expected2)
+prove force(ones,1,err2,0)
+read left3 = compare(x99,inputs)
+read expected3 = [1,1,1,0,1,0,0,1,0,0,1,0,1,0,1]
+read err3 = other(left3,expected3)
+prove force(ones,1,err3,0)
+read left4 = compare(x100,inputs)
+read expected4 = [1,1,1,1,0,0,0,0,1,0,0,1,0,1,1]
+read err4 = other(left4,expected4)
+prove force(ones,1,err4,0)
+read left5 = compare(x103,inputs)
+read expected5 = [1,1,0,0,0,0,1,1,1,1,1,1,0,0,0]
+read err5 = other(left5,expected5)
+prove force(ones,1,err5,0)
+read left6 = compare(x68,inputs)
+read expected6 = [1,0,1,0,0,1,0,1,1,1,0,0,1,1,0]
+read err6 = other(left6,expected6)
+prove force(ones,1,err6,0)
+read left7 = compare(x71,inputs)
+read expected7 = [1,0,0,1,0,1,1,0,1,0,1,0,1,0,1]
+read err7 = other(left7,expected7)
+prove force(ones,1,err7,0)
+read left8 = compare(x64,inputs)
+read expected8 = [1,0,0,0,1,1,1,1,0,0,0,1,0,1,1]
+read err8 = other(left8,expected8)
+prove force(ones,1,err8,0)
+read left9 = compare(x35,inputs)
+read expected9 = [0,1,1,0,0,1,1,0,0,0,1,1,1,1,0]
+read err9 = other(left9,expected9)
+prove force(ones,1,err9,0)
+read left10 = compare(x32,inputs)
+read expected10 = [0,1,0,1,0,1,0,1,0,1,0,1,1,0,1]
+read err10 = other(left10,expected10)
+prove force(ones,1,err10,0)
+read left11 = compare(x39,inputs)
+read expected11 = [0,1,0,0,1,1,0,0,1,1,1,0,0,1,1]
+read err11 = other(left11,expected11)
+prove force(ones,1,err11,0)
+read left12 = compare(x3,inputs)
+read expected12 = [0,0,1,1,0,0,1,1,0,1,1,0,0,1,1]
+read err12 = other(left12,expected12)
+prove force(ones,1,err12,0)
+read left13 = compare(x4,inputs)
+read expected13 = [0,0,1,0,1,0,1,0,1,1,0,1,1,0,1]
+read err13 = other(left13,expected13)
+prove force(ones,1,err13,0)
+read left14 = compare(x7,inputs)
+read expected14 = [0,0,0,1,1,0,0,1,1,0,1,1,1,1,0]
+read err14 = other(left14,expected14)
+prove force(ones,1,err14,0)
