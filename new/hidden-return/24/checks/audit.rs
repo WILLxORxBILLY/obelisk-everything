@@ -1,5 +1,6 @@
 use std::{collections::BTreeSet, fs};
 fn main() {
+    verify_price();
     let csv = fs::read_to_string("data/words.csv").unwrap();
     let mut rays = BTreeSet::new();
     for (idx, row) in csv.lines().skip(1).enumerate() {
@@ -64,4 +65,37 @@ fn main() {
         "Coarse independent upper bound proves {ok}/32766 strict. Remaining need finer bounds."
     );
     assert!(ok < 32766 && ok > 32000)
+}
+// Infer the exact first 34 bits by testing k <= j(3-sqrt(5))/2.
+// Apply each nested map directly to zero and infinity in homogeneous coordinates.
+fn verify_price() {
+    let floors: Vec<u128> = (0u128..=34)
+        .map(|j| {
+            (0..=j)
+                .filter(|&k| (3 * j - 2 * k).pow(2) >= 5 * j * j)
+                .max()
+                .unwrap()
+        })
+        .collect();
+    let ray = |dual: bool, infty: bool| {
+        let (mut x, mut y) = if infty { (0u128, 1u128) } else { (1, 0) };
+        for i in (0..34).rev() {
+            let bit = floors[i + 1] - floors[i];
+            let lower = if dual { i > 0 && bit == 0 } else { bit == 1 };
+            if lower {
+                y += x
+            } else {
+                x += y
+            }
+        }
+        (x, y)
+    };
+    for side in [false, true] {
+        let (a, b) = ray(false, side);
+        let (c, d) = ray(true, side);
+        let n = 1000000000000 * a * c;
+        let d = 16 * (a * c + b * d);
+        assert!(50717743441 * d < n && n < 50717743442 * d);
+    }
+    println!("Independent price interval 0.050717743441 .. 0.050717743442");
 }

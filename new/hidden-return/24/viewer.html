@@ -1,0 +1,221 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Every loop loses · Obelisk 24</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#112d40;font:15px/1.48 "Segoe UI",system-ui,sans-serif;--ink:#112d40;--sea:#006f69;--foam:#dcece6;--amb:#b24d0a;--edge:#ced7d3;--wash:#e7ebe7;--red:#aa3c26;--steel:#506974;--code:ui-monospace,"DejaVu Sans Mono",monospace}
+button,input,select{font:inherit;color:inherit;cursor:pointer;accent-color:var(--sea);min-width:0}button,select{padding:8px 13px;border-radius:6px;background:white;border:1px solid #b5c4c2;font-size:14px;font-weight:600;transition:background .15s}button:hover,select:hover{border-color:var(--sea);color:var(--sea)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ce6d2b;outline-offset:2px}button.on{background:var(--ink);border-color:var(--ink);color:white}
+main{max-width:1530px;margin:auto;padding:18px clamp(12px,3.5vw,57px)}
+header,nav,.row,.tools,.between,.rail,.spread,footer,.legend,.dims{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header,.between,footer,.spread{justify-content:space-between}header{padding-bottom:12px;border-bottom:1px solid #bdcbc7}
+.k,header,th,.meta,.label,output,.flag{font:600 11.5px/1.42 var(--code);text-transform:uppercase;letter-spacing:1.2px;color:var(--sea)}header button{font:600 13px/1.45 system-ui,sans-serif}
+.emblem{display:inline-grid;background:var(--ink);color:#fff;place-items:center;width:30px;height:30px;letter-spacing:0;font-size:15px;border-radius:50%}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.09;letter-spacing:-.035em}h1{font-size:clamp(40px,4.9vw,73px);margin:18px 0 8px}h2{font-size:clamp(24px,2.5vw,38px);margin:6px 0 14px}p{color:var(--steel)}.sub{font-size:17px;max-width:760px}.spread{padding-bottom:15px}
+nav{gap:0;border-bottom:1px solid var(--edge);margin-bottom:17px}nav button{border:0;background:none;padding:11px 16px;border-radius:0;border-bottom:3px solid transparent;color:var(--steel)}nav button.on{background:none;color:var(--ink);border-color:var(--sea)}
+#stock,.split,.pair{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(330px,1fr);gap:16px;margin-bottom:16px}.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}article,.dark{padding:clamp(15px,1.5vw,26px);border:1px solid #d7ddd7;border-radius:14px;background:#fffefa;min-width:0}article p{margin-top:10px}.dark{position:relative;overflow:hidden;display:flex;flex-direction:column;border:0;background:#0f2333;color:white;isolation:isolate;min-height:490px;background-image:linear-gradient(90deg,#9bd6ea09 1px,transparent 1px),linear-gradient(#9bd6ea09 1px,transparent 1px),radial-gradient(ellipse at 50% 50%,#203e50,#0b1f2f);background-size:36px 36px,36px 36px,100% 100%}
+.dark .k,.dark .meta{color:#92d6ce}.dark .meta{color:#adbfcc;font-size:11px;letter-spacing:.5px}.dark button{background:#132d40;border-color:#426073;color:#daeaed;font-size:13px;padding:6px 10px}.dark button.on,.dark button:hover{background:#c2ede6;border-color:#c2ede6;color:#062d3a}.dark input{accent-color:#e58c42}.dark h2{margin:3px 0 5px;font-size:28px}.dark p{color:#b5cbd7;font-size:13px}.dark label{font:600 12px var(--code);color:#cde7ea}
+#scene{flex:1;position:relative;min-height:350px;touch-action:none;cursor:grab;user-select:none}canvas,#tags,#drawing{position:absolute;inset:0;width:100%;height:100%}#tags{pointer-events:none}#tags button{pointer-events:auto;position:absolute;border-color:#77929a80;transform:translate(-50%,-50%);font:600 12px var(--code);padding:3px 6px;background:#112539d9;color:#e9f3f9}
+#tags .orange{background:#ffac61;color:#17242e}#tags .jade{background:#57dfc7;color:#142a34}.legend{gap:12px;color:var(--steel);font-size:13px;margin-top:11px}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--sea)}.dark .legend{color:#d3e5e9}
+.tools{margin:0 0 14px;background:#e2eae6;padding:13px;border-radius:10px;gap:10px}label{display:grid;gap:5px;font-weight:600;color:var(--steel);font-size:12px}.tools label{flex:1 1 97px}.tools label.wide{flex-basis:185px}.tools select{width:100%;min-height:38px}select{color:var(--ink);text-overflow:ellipsis}
+.matrix{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;max-width:420px;width:100%;margin:10px auto 6px;font:13px var(--code)}.matrix>*{display:grid;place-items:center;font-weight:600;min-width:0;min-height:24px}.matrix button{padding:0;border:1px solid transparent;border-radius:3px;font:500 16px var(--code);min-height:clamp(22px,2.16vw,33px)}.matrix .neg{color:#fff;background:#156c70}.matrix .plus{color:#385c69;background:#dfe9eb}.matrix .pick{background:#f2a153;color:#132b3e;outline:2px solid var(--ink);outline-offset:0}.matrix .sel{background:#ffddb9;color:#692e04}.matrix .diag{background:#fbfbf7;color:#6e858c}
+.call{margin:14px 0 2px;border-left:3px solid var(--sea);padding:10px 14px;background:#e8f2ee;color:#174a49;line-height:1.46;font-size:14px}.warn{background:#fbebde;color:#863718;border-color:#c95e1d}.numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:15px 0;gap:12px}.numbers div{padding:5px 0 5px 14px;border-left:2px solid var(--sea);min-width:0}.numbers b{display:block;font:400 clamp(25px,2.65vw,42px)/1.05 Georgia,serif;letter-spacing:-.03em}.numbers span{color:var(--steel);display:block;margin-top:6px;font-size:13px}
+.rail{margin:14px 0;gap:9px}.rail input{flex:1;min-width:50px}.rail button{min-width:43px}.rail button:first-child{min-width:74px}.rail output{color:var(--ink);font-size:13px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}th,td{text-align:right;border-bottom:1px solid #d9e1df;padding:8px 5px}th:first-child,td:first-child{text-align:left}th{font-size:11px;letter-spacing:.4px}tr.focus{background:#d7ebe6;font-weight:650}.stripe{margin:10px 0;display:grid;gap:8px;grid-template-columns:115px 1fr 65px;align-items:center}.stripe span{background:#e6ece8;border-radius:3px}.stripe i{height:15px;background:#146865;display:block;border-radius:3px}.stripe b{text-align:right;font:600 14px var(--code)}
+#details svg,article svg{width:100%;display:block;height:auto}#stock[hidden],#page[hidden],#legacy[hidden],.rail[hidden]{display:none}#legacy{width:100%;height:92vh;border:0}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.chips button{min-width:38px}.chips .bad{background:#ad4421;color:white}
+.dims span{color:#cfdee2;font:13px var(--code)}.scroll{overflow-x:auto}.scroll svg{min-width:590px}.grid512{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px;margin:14px 0}.grid512 button{aspect-ratio:1;padding:0;border:0;border-radius:1px}.grid512 .selected{outline:3px solid #d86822;outline-offset:1px;z-index:1}
+footer{font-size:13px;color:var(--steel);border-top:1px solid #cad6d1;padding:17px 0;margin-top:20px}footer span{max-width:850px}small{font-size:12px;color:var(--steel)}.brand{display:flex;align-items:center;gap:9px}kbd{background:white;border:1px solid #c6d1cd;border-radius:4px;padding:2px 6px}
+@media(max-width:940px){#stock,.split,.pair{grid-template-columns:1fr}.dark{min-height:480px}.matrix{max-width:500px}.matrix button{min-height:30px}nav button{padding:10px}.numbers{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:530px){header{font-size:10px;letter-spacing:.7px}header button{font-size:12px;padding:6px 8px}nav{gap:4px}nav button{font-size:13px;padding:8px 9px}.dark{min-height:460px;padding:12px}#scene{min-height:314px}#tags button{font-size:10px;padding:2px 4px}.matrix{font-size:11px}.matrix button{min-height:24px}.rail{gap:5px}.rail button{min-width:31px;padding:7px}.rail button:first-child{min-width:52px}.rail output{font-size:11px;letter-spacing:0}.dark h2{font-size:23px}td,th{font-size:12px;padding:7px 3px}.tools{padding:8px}.sub{font-size:15px}.numbers span{font-size:12px}footer{gap:16px}.row button{font-size:12px}.stripe{grid-template-columns:95px 1fr 56px;font-size:13px}}
+#stock{grid-template-columns:minmax(0,1.42fr) minmax(370px,1fr)}.numbers{grid-template-columns:repeat(3,1fr)}button:disabled{cursor:default;opacity:.48}.tight{padding:12px 16px;background:#dcebe8;border-radius:8px;font:15px var(--code)}.dark{min-height:465px}.dark input{max-width:112px}
+#out svg{width:100%;height:auto;display:block;overflow:visible}#out .dark{min-height:0}.dark .caption{margin-top:auto}
+#space{touch-action:none;cursor:grab}.slider{flex:1;min-width:120px}.controls{margin:0 0 12px}
+#word{min-width:0;width:100%;color:var(--ink);padding:8px;background:white;border:1px solid #b5c4c2;border-radius:6px;font:15px var(--code)}
+.wordwrap{min-width:190px;flex:1.2 1 230px!important}.loud{font:22px Georgia,serif}
+.mono{font:13px/1.6 var(--code);overflow-wrap:anywhere}#out table{margin-bottom:10px}td button{padding:4px 8px}
+.tape{display:flex;gap:3px;overflow-x:auto;scrollbar-width:thin;margin:10px 0 15px;padding-bottom:6px}
+.tape button{font:600 14px var(--code);padding:6px;min-width:30px;background:#d9ebe5;border:1px solid transparent}
+.tape button.b{background:#e4e1f4}.tape button.on{background:#132e45;border-color:#132e45}.tape button.dim{opacity:.55}
+.tape button.r{background:#ffe5cc;color:#793f10}.tape button.r.on{color:white;background:#9b4322}
+.gridcase{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.gridcase button{text-align:left}.bar{height:12px;background:#dfeae9;display:flex;overflow:hidden;border-radius:4px;margin:6px 0}
+.bar i{height:100%;display:block}.hot td{background:#d2eadd}.faint{color:#93a3a4}.full{width:100%}#out .numbers{gap:6px}
+#out .numbers b{font-size:clamp(22px,2.4vw,36px)}.m{font-family:var(--code)}
+article h3{margin:12px 0 7px;font-size:17px}.k{letter-spacing:1px}.tip{margin-bottom:14px}
+.corr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chip{background:#e3eeec;padding:6px 10px;color:#116058;border-radius:8px;font:13px var(--code)}
+@media(max-width:560px){.tools{gap:5px}.tools button{font-size:12px;padding:7px}.rail{margin:9px 0}.dark h2{font-size:24px}#out .numbers div{padding-left:6px}h1{font-size:38px}.k{font-size:10px}#out .numbers b{font-size:21px}td button{font-size:12px;padding:5px}.gridcase{gap:5px}.tape{margin-bottom:8px}.dark svg{margin:7px 0}.corr{flex-wrap:wrap}}
+</style>
+<body><main>
+<header><span class=brand><span class=emblem>24</span> Obelisk &nbsp; / &nbsp; Hidden return</span><button onclick="save()">↓ Exact tables</button></header>
+<div class=spread><div><h1>Every wait loop loses.</h1><p class=sub>Two silent waits carry a signal that no finite quantum memory can reproduce exactly. Even the best uniform approximation misses by at least 5.0717 percentage points in the worst case.</p></div><span class=chip>rank 3 &nbsp; / &nbsp; 2 waits &nbsp; / &nbsp; 1 read</span></div>
+<nav id=tabs></nav>
+<section id=panel>
+<div id=control></div>
+<div id=out></div>
+</section>
+<iframe title="Report 23 · interactive archive" id=legacy hidden></iframe>
+<footer><span>Report 24 · Stationary channels, one fixed preparation and full word access. Values displayed here are rounded. The read branches are selected for inspection. No experimental observations were collected.</span><button onclick="save(true)">↓ Session JSON</button></footer>
+</main>
+<script>
+const D=/*DATA*/,R=+D.R[0],a=+D.alpha[0],g=(3-Math.sqrt(5))/2,$=k=>document.getElementById(k)
+const range=n=>Array.from({length:n},(_,i)=>i),cut=n=>range(n).map(i=>"AB"[Math.floor((i+1)*g)-Math.floor(i*g)]).join('')
+const presets=[cut(52),'ABBAA1ARBABA2R','BAABA2RAAB1R','AB'.repeat(48),'A'.repeat(42),D.fibonacci[5].word.repeat(4),'A1ABRBA2RA','']
+let tab=0,t=34,w=presets[0],timer=0,az=.59,el=.43,damp=1,flat=false,row=2,suffix='A',fib=5,H=25,block=13
+const jade='#00776c',heat='#b64322',pu='#6448a4',ink='#19384b',fog='#d6e2de',glow='#ffb272',teal='#68e4d1',sky='#baaaff',mut='#95b0c2'
+const fmt=(x,d=5)=>x.toFixed(d),scient=v=>Number(v).toExponential(4).replace('e-',' × 10⁻').replace(/⁻(\d+)/,(_,z)=>'⁻'+[...z].map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join(''))
+function next([x,y],c,l=1){return c==='A'?[(x+y)*l/R,y*l/R]:[x*a*l/R,(x+y)*a*l/R]}
+function run(q,v=[1,0]){return [...q].reduce((x,c)=>next(x,c),v)}
+function path(q,l=1){
+ let v=[1,0],open=true,site=0,h='',msg='Ready',log=0,n=0
+ const all=[],push=()=>all.push({v,p:open?.5+v[0]/8:null,open,site,h,msg,log,n})
+ push()
+ for(let c of q){
+   if(open&&'AB'.includes(c)){v=next(v,c,l);h+=c;msg='Blank · '+c}
+   else if(open&&'12'.includes(c)){log+=Math.log2(.5+(c=='1'?1:-1)*v[0]/8);site=(site+Number(c))%52;open=false;msg='Move +'+c;n++}
+   else if(!open&&c=='R'){v=[1,0];h='';msg='Reopened';open=true}
+   else msg='Refused · '+c
+   push()
+ }return all
+}
+function text(x,y,s,c=ink,al='middle',sz=13){return `<text x="${x}" y="${y}" fill="${c}" font-size="${sz}" text-anchor="${al}">${s}</text>`}
+function svg(w,h,b,title,id=''){return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+title+'" id="'+id+'"><title>'+title+'</title>'+b+'</svg>'}
+const pt=(x,y,r,c,b='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+b+'" stroke-width="1.6"/>'
+const line=(x,y,u,v,c=ink,k=1,ds='')=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+k+'" stroke-dasharray="'+ds+'"/>'
+const poly=(ps,c,k=2,f='none')=>'<polyline points="'+ps.map(p=>p.join(',')).join(' ')+'" fill="'+f+'" stroke="'+c+'" stroke-linejoin="round" stroke-width="'+k+'"/>'
+function stats(list){return '<div class=numbers>'+list.map(([v,k])=>'<div><b>'+v+'</b><span>'+k+'</span></div>').join('')+'</div>'}
+function bars(ls,cs){return '<div class=bar>'+ls.map((l,i)=>'<i style="width:'+l*100+'%;background:'+cs[i]+'"></i>').join('')+'</div>'}
+const card=(k,t,s,d=false)=>'<article class="'+(d?'dark':'')+'"><div class=k>'+k+'</div><h2>'+t+'</h2>'+s+'</article>'
+const pair=(a,b,s='split')=>'<div class="'+s+'">'+a+b+'</div>'
+const call=(t,d=false)=>'<div class="call '+(d?'warn':'')+'">'+t+'</div>'
+function space(P){
+ const proj=([x,y],i)=>{
+  let X=x-.48,Y=y-.37,Z=(i/Math.max(w.length,1)-.5)*1.76,k=flat?320:217
+  return flat?[317+k*X,207-k*Y]:[318+k*(X*Math.cos(az)-Y*Math.sin(az)),203+k*((X*Math.sin(az)+Y*Math.cos(az))*Math.sin(el)-Z*Math.cos(el)*.66)]
+ }
+ let b='',p=([x,y],i=0)=>proj([x,y],i),O=p([0,0]),grid=flat?1.05:.95
+ for(let j=0;j<=5;j++){
+  let k=grid*j/5
+  for(let [u,v] of [[[k,0],[k,grid]],[[0,k],[grid,k]]])b+=line(...p(u),...p(v),'#3b5a6d')
+ }
+ for(let [u,label]of [[[grid,0],'x₁'],[[0,grid],'x₂']]){
+  let q=p(u);b+=line(...O,...q,mut,1.4)+text(q[0],q[1]+20,label,mut,'middle',16)
+ }
+ if(!flat){let Q=p([0,0],w.length);b+=line(...O,...Q,mut,1.5)+text(Q[0],Q[1]-9,'step',mut)}
+ for(let i=1;i<P.length;i++){
+  let v=proj(P[i-1].v,i-1),z=proj(P[i].v,i)
+  let c=i>t?'#617784':P[i].msg.startsWith('Refused')?glow:w[i-1]=='A'?teal:w[i-1]=='B'?sky:glow
+  b+=line(...v,...z,c,i>t?1:2.25,'R12'.includes(w[i-1])?'4 4':'')+pt(...z,2.5,c)
+ }
+ let m=proj(P[t].v,t)
+ if(!flat)b+=line(...proj(P[t].v,0),...m,glow,1.4,'4 5')
+ b+=pt(...proj(P[0].v,0),5,'white')+pt(...m,13,'#ffbd611f',glow)+pt(...m,5,glow)
+ b+=text(12,18,'A  upper',teal,'start',15)+text(12,41,'B  lower',sky,'start',15)+text(12,64,'●  cut '+t,glow,'start',15)
+ return svg(640,405,b,'Two predictive coordinates at each command, time points upwards','space')
+}
+function prob(P){
+ let x=i=>46+i*323/Math.max(w.length,1),y=p=>148-(p-.5)*924,b=''
+ for(let u of [.5,.55,.60,.625])b+=line(45,y(u),370,y(u),fog)+text(40,y(u)+4,u,ink,'end',12)
+ for(let i=1;i<P.length;i++)if(P[i-1].open&&P[i].open)b+=line(x(i-1),y(P[i-1].p),x(i),y(P[i].p),i>t?'#acbec1':jade,2)
+ for(let [i,z]of P.entries())if(z.open)b+=pt(x(i),y(z.p),w.length<60?2:1,jade)
+ b+=line(x(t),17,x(t),148,heat,1.2,'4 3')+text(x(t),166,t,heat)
+ if(P[t].open)b+=pt(x(t),y(P[t].p),5,heat,'white')
+ return svg(390,174,b,'Probability of shift one, by cut')
+}
+function tape(){
+ return '<div class=tape id=tape>'+[...'·'+w].map((c,i)=>'<button title="Cut '+i+'" class="'+('12R'.includes(c)?'r':c=='B'?'b':'')+(i==t?' on':i>t?' dim':'')+'" onclick="jump('+i+')">'+c+'</button>').join('')+'</div>'
+}
+function scene(){
+ let P=path(w,damp),z=P[t],L=card('01 / Predictive coordinates',flat?'Two-coordinate projection':'Ordered trajectory',
+ '<div class=row><button onclick="flat=!flat;draw()">'+(flat?'Time in 3D':'View plane')+'</button><button onclick="az-=.35;draw()">Rotate −</button><button onclick="az+=.35;draw()">Rotate +</button><button onclick="az=.59;el=.43;flat=false;draw()">Home</button></div>'+space(P)+'<p class=caption>Drag to orbit. White marks the entrance. Gold marks the selected cut. Dashed spans include moves and resets. Closed cuts retain the last open coordinates here for display only.</p>',true)
+ let r=card('Site '+z.site+' of 0–51 · '+(z.open?'Open':'Closed'),z.msg,stats([[z.open?fmt(z.p,4):'—','P(+1)'],[z.open?fmt(1-z.p,4):'—','P(+2)'],[z.h.length,'waits']])+prob(P)+'<div class=mono>x = ('+z.v.map(v=>fmt(v,6)).join(', ')+')<br>log₂ path mass = '+fmt(z.log,5)+'</div>'+call(z.open?'A or B advances silently. Choose a move to follow its conditional branch. The read closes the gate.':'Only repair reopens the gate. Other offers refuse and idle.',!z.open)+'<h3>Branch at this cut</h3><div class=row>'+[...'AB12R'].map((c,i)=>'<button onclick="branch(\''+c+'\')">'+['Wait A','Wait B','Move +1','Move +2','Repair'][i]+'</button>').join('')+'</div><p>Branching replaces the unissued suffix. The last move’s site is kept on repair.</p>')
+ $('out').innerHTML=pair(L,r)+card('Issued commands · select a cut','History and controls',tape()+'<p>Numbers select read outcomes. R requests repair. The time series compares potential read times on separate runs. A real read at one of them would end that round.</p>')
+ let a=$('tape');a.scrollLeft=a.children[t].offsetLeft-a.offsetLeft-a.clientWidth/2
+ let X=$('space'),start
+ X.onpointerdown=e=>{X.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY,az,el]}
+ X.onpointermove=e=>{if(!start||flat)return;az=start[2]+(e.clientX-start[0])*.01;el=Math.max(.18,Math.min(1.4,start[3]+.009*(e.clientY-start[1])));X.innerHTML=space(P).split('id="space">')[1].split('</svg>')[0]}
+ X.onpointerup=X.onpointercancel=()=>start=null
+}
+const cases=['AABB','ABAB','ABBA','BAAB','BABA','BBAA']
+function simplex(){
+ let x=u=>46+u*197,y=u=>328-u*197,b=''
+ for(let i=0;i<=7;i++)b+=line(x(i/5),y(0),x(i/5),y(1.4),fog)+line(x(0),y(i/5),x(1.4),y(i/5),fog)
+ let V=[[0,0],[R,0],[0,R]],proj=([u,v])=>[x(u),y(v)]
+ b+=poly([...V,V[0]].map(proj),jade,2,'#dcefe8aa')
+ b+=poly([...V,V[0]].map(v=>proj(next(v,'A'))),heat,1.5,'#e4964939')
+ for(let w of cases)b+=pt(...proj(run(w)),5,ink,'white')
+ let u=run(cases[row]),v=run(cases[row]+suffix)
+ b+=line(...proj(u),...proj(v),pu,2)+pt(...proj(u),7,pu,'white')+pt(...proj(v),5,glow,ink)
+ b+=text(50,35,'(0, R)',jade)+text(x(R),348,'(R, 0)',jade)+text(47,348,'0')+pt(x(1),y(1),5,heat)+text(x(1)+9,y(1)-5,'A(0, R)',heat,'start')+text(174,369,'x₁  →')
+ let weights=[1-(u[0]+u[1])/R,...u.map(z=>z/R)],eff=V.map(z=>.5+run(suffix,z)[0]/8)
+ let table='<table><tr><th>Prefix</th><th>Now</th><th>+ '+(suffix||'∅')+'</th><th>Bit</th></tr>'+cases.map((w,i)=>'<tr class="'+(i==row?'hot':'')+'"><td><button onclick="row='+i+';draw()">'+w+'</button></td><td>'+fmt(.5+run(w)[0]/8)+'</td><td>'+fmt(.5+run(w+suffix)[0]/8)+'</td><td>'+([3,5].includes(i)?1:0)+'</td></tr>').join('')+'</table>'
+ $('out').innerHTML=pair(card('02 / Static fit','Three weights, every test',svg(400,375,b,'Triangle and its image under A')+'<p>Violet marks the preparation and gold the tested point. The green triangle fits all reachable states. The orange image of its top vertex leaves the triangle under A.</p>'),card('Present and future','Test one more letter','<div class=row>'+['','A','B','AA','BA'].map(s=>'<button class="'+(suffix===s?'on':'')+'" onclick="suffix=\''+s+'\';draw()">'+(s||'Empty')+'</button>').join('')+'</div>'+table+call('ABBA and BAAB agree now. Only A sees the hidden difference in one wait. The bit splits both ambiguous pairs. It is computed from the issued history.')+'<h3>Prepare '+cases[row]+' · test '+(suffix||'empty')+'</h3>'+bars(weights,[ink,jade,pu])+'<div class=mono>Weights &nbsp;'+weights.map(z=>fmt(z,4)).join(' · ')+'<br>Effects &nbsp;'+eff.map(z=>fmt(z,4)).join(' · ')+'<br>Weighted read &nbsp;'+fmt(weights.reduce((s,u,i)=>s+u*eff[i],0),8)+'</div><p>Columns are ordered by vertices 0, (R, 0), (0, R). The leak excludes this triangle. The proof for all dimensions uses a different argument.</p><div class=row><button onclick="loadWord(cases[row]+suffix)">Open in trajectory →</button></div>'),'pair')
+}
+function gapgraph(rows,j){
+ let b='',Y=rows.length>7?15:40,x=i=>50+450*i/(rows.length-1),y=v=>250-215*v/Y
+ for(let i=0;i<=Y;i+=Y>20?10:5)b+=line(47,y(i),505,y(i),fog)+text(35,y(i)+5,i,ink,'end',15)
+ if(Y>20)b+=line(48,y(16),504,y(16),heat,1,'4 4')+text(50,y(16)-6,'10⁻¹⁶ reference',heat,'start',14)
+ let ps=rows.map((r,i)=>[x(i),y(-Math.log10(+r.loss[0]))])
+ b+=poly(ps,jade,2)
+ rows.forEach((r,i)=>b+=pt(...ps[i],i==j?8:4,i==j?heat:jade,'white')+text(x(i),273,r.q,i==j?heat:ink,'middle',15))
+ return svg(540,287,b,'Minus log ten of positive loss at each block length')
+}
+function gaps(){
+ let rs=D.fibonacci.filter(x=>x.loss),m=rs[fib],c=D.blocks[block-1]
+ $('out').innerHTML=pair(card('03 / All words · lengths 1–14','Smallest loss by length',gapgraph(D.blocks,block-1)+'<label>Block length · '+block+'<input type=range min=1 max=14 value="'+block+'" onchange="block=+this.value;draw()"></label><div class=mono>'+c.word+'<br>Loss ≈ '+scient(c.loss[0])+'</div><button onclick="loadWord(D.blocks[block-1].word.repeat(8))">Repeat eight times →</button><p>The best block maximizes spectral radius at fixed length. One representative is shown in case of ties.</p>'),card('Fibonacci blocks · categorical spacing','Where rounding fails',gapgraph(rs,fib)+'<div class=row>'+rs.map((u,i)=>'<button class="'+(fib==i?'on':'')+'" onclick="fib='+i+';draw()">'+u.q+'</button>').join('')+'</div><h3>Loss ≈ '+scient(m.loss[0])+'</h3><div class=mono>'+m.word+'<br>Unscaled trace '+m.T+' · '+m.p+' lower shears</div>'+call('Certified lower and upper endpoints<div class=mono>'+m.loss.join('<br>')+'</div>',true)+'<button onclick="loadWord(D.fibonacci[fib].word.repeat(5))">Repeat five times →</button>'),'pair')+card('Read the vertical scale','−log₁₀ (1 − spectral radius)','<p>Higher points decay more slowly. Even the 34-letter block loses signal. Its rounded eigenvalue can look exactly like one. Every plotted bound is obtained from integer traces, square-root bracketing and outward rational intervals.</p>')
+}
+function squares(){
+ let m=D.fibonacci[fib],q=m.q,w=m.word.repeat(2),bits=[...w],b='',x=i=>22+i*636/(q*2),j=0,Y=v=>175-131*v,ps=[]
+ for(let i=0;i<=2*q;i++){
+  let z=j-i*m.p/q;ps.push([x(i),Y(z)])
+  if(i<q*2){let c=w[i]=='A'?jade:pu;b+='<rect x="'+x(i)+'" y="23" width="'+(310/q)+'" height="28" fill="'+c+'"/>'
+   if(q<=21)b+=text((x(i)+x(i+1))/2,42,w[i],'white')
+   j+=+(w[i]=='B')}
+ }
+ b+=line(x(q),10,x(q),323,heat,1,'4 4')+line(22,175,658,175,fog)+poly(ps,jade,2)
+ ps.forEach(([u,v])=>b+=pt(u,v,3,jade))
+ b+=text(x(0),339,'0')+text(x(q),339,q,heat)+text(x(2*q),339,2*q)+text(20,123,'Prefix B count − jp/q',ink,'start',16)
+ let z=D.fibonacci[D.fibonacci.length-1]
+ $('out').innerHTML=pair(card('04 / Forcing the critical scale','Two copies, one trace',svg(680,357,b,'Centred bit count on the square of a mechanical block')+'<div class=row>'+D.fibonacci.slice(0,6).map((u,i)=>'<button class="'+(fib==i?'on':'')+'" onclick="fib='+i+';draw()">'+u.q+'</button>').join('')+'</div>'+stats([[m.q,'length q'],[m.p,'B count p'],[fmt((q+1)*Math.abs(q*g-m.p),4),'union bound']])+'<p>Teal denotes A and violet B. All q + 1 windows in the square have the same count. The canonical rotation is shown. The proof permits a cyclic shift.</p>'),card('Computable input','Certified intervals','<p>The determinant of adjacent count pairs is ±1. Solving for the two scales from adjacent trace inequalities pins both to arbitrary precision.</p><h3>α · lower shear weight</h3><div class=mono>'+D.alpha.join('<br>')+'</div><h3>R · joint spectral radius</h3><div class=mono>'+D.R.join('<br>')+'</div>'+call('Both intervals have width 10⁻⁴⁶. The last pair ends at q = '+z.q+'.')+'<h3>Selected square</h3><div class=mono>Trace T = '+m.T+'<br>T − 1 ≤ Rᑫ α⁻ᵖ ≤ T / (1 − 4D)<br>D = 1 / (T − 1)²</div><p>Discarding every word except repeated short patterns would miss the obstruction.</p>'))
+}
+function cost(){
+ let b='',x=h=>48+h*3.05,y=z=>354-3*z
+ for(let i=0;i<=100;i+=25)b+=line(x(0),y(i),x(100),y(i),fog)+text(34,y(i)+5,i)+text(x(i),377,i)
+ for(let [f,c] of [[i=>i,jade],[i=>Math.ceil(Math.sqrt(i)),pu]])b+=poly(range(101).map(i=>[x(i),y(f(i))]),c,2.5)+pt(x(H),y(f(H)),5,c)
+ b+=line(x(H),54,x(H),354,heat,1.2,'4 4')+text(45,20,'Classical',jade,'start')+text(158,20,'Quantum',pu,'start')+text(362,20,'H = '+H,heat,'end')
+ $('out').innerHTML=pair(card('05 / Testing a device','Dimension lower bounds',svg(400,393,b,'Horizon versus lower bounds for the two dimensions')+'<label>Test all words through H = '+H+' waits<input type=range min=1 max=100 value="'+H+'" onchange="H=+this.value;draw()"></label><p>These bounds apply at the critical scale λ = 1. Horizontal axis, waits. Vertical axis, required classical states or Hilbert dimension.</p>'),card('One fixed entrance','What a horizon proves',stats([[H,'classical ≥'],[Math.ceil(Math.sqrt(H)),'quantum ≥'],[H,'record bits']])+'<h3>Distinct prediction rows at length '+H+'</h3><div class="mono loud">'+(1n<<BigInt(H)).toLocaleString('en-US')+'</div><p>Record bits count exact all-future prediction at known length. Simulator dimensions below the plotted bounds already fail on finite test tables.</p>'+call('A tree of '+((1n<<BigInt(H+1))-1n).toLocaleString('en-US')+' states matches all reads through this horizon. Its arbitrary behavior after the cutoff is untested.')+'<h3>Change the scale of both waits</h3><p>λ &lt; 1 gives uniform contraction in long blocks. λ = 1 defeats finite quantum memory. λ &gt; 1 eventually invalidates the probabilities.</p><div class=row><button onclick="damp=.99;loadWord(cut(170))">Try λ = 0.99</button><button onclick="damp=1;loadWord(cut(170))">Try λ = 1</button></div>'),'pair')
+}
+let est=.5,bracket=5
+function mini(){
+ const rows=D.minimax.scales,e=+rows.at(-1).error[0],high=.5+2*e,m=rows[bracket],y=x=>300-(x-.5)*2220,err=Math.max(est-.5,high-est)
+ let b=''
+ for(let [s,x,c]of [['Recurrent cut',high,jade],['Repeated block',.5,pu]]){
+  b+=line(20,y(x),400,y(x),c,3)+text(20,y(x)-12,s,c,'start',15)+text(400,y(x)-12,fmt(x,8),c,'end',15)
+ }
+ b+=line(20,y(est),400,y(est),heat,2,'5 4')+pt(205,y(est),7,heat)
+ for(let [x,k]of [[.5,90],[high,320]]){
+  b+=line(k,y(est),k,y(x),heat,1.5)+pt(k,y(x),4,heat)
+  b+=text(k,345,fmt(Math.abs(x-est)*100,5)+' pp',heat,'middle',16)+text(k,368,k===90?'Low error':'High error')
+ }
+ let rs=rows.slice(0,-1),p=rs.map((r,i)=>[30+i*50,148+3.45*Math.log10(+r.uncertainty[1])]),chart=poly(p,pu,2)
+ for(let i=0;i<rs.length;i++)chart+=pt(...p[i],i==bracket?7:4,i==bracket?heat:pu)+text(p[i][0],168,rs[i].n)
+ $('out').innerHTML=pair(card('06 / Uniform approximation','Choose a common forecast',svg(420,382,b,'Limiting target probabilities and adjustable common prediction')+'<label>Forecast · '+fmt(est,8)+'<input aria-label="Forecast" type=range min=.5 max="'+high+'" step=any value="'+est+'" onchange="est=+this.value;draw()"></label><div class=corr><button onclick="est=.5+Number(D.minimax.scales.at(-1).error[0]);draw()">Use midpoint</button><strong>Worst '+fmt(err*100,6)+' pp</strong></div>'+call('A recurrent block and a very long repetition can approach the same quantum channel while their target answers stay apart. The test words may depend on the device.')),card('All finite dimensions','5.0718 percentage points','<p>The exact infimum is half the separation of the two limiting answers. The upper construction stores a sufficiently long prefix, then uses the midpoint. No claim of exact attainment is needed.</p>'+svg(410,187,chart,'Precision increases with letters on either side of the cut')+'<label>Letters on either side · '+m.n+'<input type=range min=0 max=7 value="'+bracket+'" onchange="bracket=+this.value;draw()"></label><h3>Bracketing the optimal error</h3><div class=mono>'+m.error.join('<br>')+'</div><p>Higher points mean smaller signal interval widths on a logarithmic scale. The selected width is '+scient(m.uncertainty[1])+'.</p><h3>Reversed past · forward future</h3><div class=mono>'+m.lower+'<br>'+m.upper+'</div><button onclick="loadWord([...D.minimax.scales[bracket].lower].reverse().join(\'\')+D.minimax.scales[bracket].upper)">Inspect cut context →</button>'),'pair')
+}
+
+function draw(){
+ if(tab===0){$('seek').value=t;$('stamp').textContent=t+' / '+w.length;$('play').textContent=timer?'Pause':'Play';scene()}
+ else if(tab<6)[,simplex,gaps,squares,cost,mini][tab]()
+}
+function stop(){clearInterval(timer);timer=0}
+function jump(i){stop();t=Math.max(0,Math.min(w.length,i));draw()}
+function play(){if(timer)stop();else{if(t===w.length)t=0;timer=setInterval(()=>{if(++t>=w.length)stop();draw()},210)}draw()}
+function branch(c){w=w.slice(0,t)+c;t=w.length;show(0)}
+function loadWord(s){w=s;t=w.length;show(0)}
+function show(k){
+ stop();tab=k
+ $('tabs').innerHTML=['Trajectory','Hidden difference','Periodic loss','Fibonacci proof','Memory cost','Error floor','Report 23 ↗'].map((s,i)=>'<button class="'+(i==k?'on':'')+'" onclick="show('+i+')">'+s+'</button>').join('')
+ $('legacy').hidden=k!==6;$('panel').hidden=k===6
+ if(k===6){if(!$('legacy').srcdoc)$('legacy').srcdoc=new TextDecoder().decode(Uint8Array.from(atob('/*PREV*/'),x=>x.charCodeAt(0)));return}
+ $('control').innerHTML=k?'':'<div class=tools><label>Schedule<select onchange="if(this.value!==\'\')loadWord(presets[+this.value])"><option value="">Choose a schedule</option>'+['Irrational cut','Read and refuse','Move and repair','Repeat AB','Only A','34-letter loop','Illegal waits','Empty'].map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('')+'</select></label><label class=wordwrap>Commands · A B 1 2 R<input id=word maxlength=256 value="'+w+'" onkeydown="if(event.key===\'Enter\')apply()"></label><button onclick="apply()">Load</button><label>Scale λ<select id=scale onchange="damp=+this.value;draw()">'+[1,.999,.99,.95,.8,0].map(x=>'<option '+(x==damp?'selected':'')+' value="'+x+'">'+x+'</option>').join('')+'</select></label></div><div class=rail><button id=play onclick="play()">Play</button><button aria-label="Previous" onclick="jump(t-1)">−</button><input id=seek aria-label="Cut" type=range min=0 max="'+w.length+'" oninput="jump(+this.value)"><button aria-label="Next" onclick="jump(t+1)">+</button><output id=stamp></output></div>'
+ draw()
+}
+function apply(){let x=$('word'),s=x.value.toUpperCase().replace(/\s/g,'');if(/[^AB12R]/.test(s)){x.setCustomValidity('Use A, B, 1, 2 and R only.');x.reportValidity();return}loadWord(s)}
+function save(session=false){let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(session?{w,t,damp,history:path(w,damp),row,suffix,fib,H,block}:D,null,2)],{type:'application/json'}));link.download=session?'trajectory.json':'exact.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)}
+show(0)
+</script></body></html>

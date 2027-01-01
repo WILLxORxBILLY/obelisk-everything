@@ -1,6 +1,8 @@
-# Hidden history · Obelisk 01–23
+# Hidden history · Obelisk 01–24
 
-**Latest · [Report 23](23/README.md)** · [PDF](23/Report-23.pdf) · [Atlas](23/atlas/index.html) · [Six plates](23/atlas/Atlas-23.pdf) · [Kernel and lag](23/KERNEL.md) · [Active survey](23/STOCK.md) · [Repair](23/REPAIR.md) · [Quantum realization](23/WAIT.md) · [Raw return](23/SCALE.md) · [Evidence](23/LEDGER.md)
+**Latest · [Report 24](24/README.md)** · [PDF](24/Report-24.pdf) · [Atlas](24/atlas/index.html) · [Seven plates](24/atlas/Atlas-24.pdf) · [Two waits](24/OBSTRUCTION.md) · [Uniform separation](24/UNIFORM.md) · [Optimal error](24/MINIMAX.md) · [Evidence](24/LEDGER.md)
+
+**[Report 23](23/README.md)** · [PDF](23/Report-23.pdf) · [Atlas](23/atlas/index.html) · [Six plates](23/atlas/Atlas-23.pdf) · [Kernel and lag](23/KERNEL.md) · [Active survey](23/STOCK.md) · [Repair](23/REPAIR.md) · [Quantum realization](23/WAIT.md) · [Raw return](23/SCALE.md) · [Evidence](23/LEDGER.md)
 
 **[Report 22](22/README.md)** · [PDF](22/Report-22.pdf) · [3D atlas](22/atlas/index.html) · [CAD](22/cad) · [Six plates](22/atlas/Atlas-22.pdf) · [Continuity](22/ROUTE.md) · [Minimum cost](22/BOUND.md) · [Obstruction](22/UNBOUNDED.md) · [Evidence](22/LEDGER.md)
 
