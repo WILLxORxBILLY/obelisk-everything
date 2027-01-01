@@ -1,0 +1,184 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk 13 · Six calls and a hidden sign</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:30px 15px;max-width:1030px;color:#182f43;background:#f3f5f4;font:16px/1.55 system-ui,sans-serif}h1,h2{line-height:1.13;letter-spacing:-.035em;font-family:Georgia,serif}h1{font-size:clamp(34px,5vw,57px);margin:14px 0}h2{font-size:28px}section{background:white;border:1px solid #d4dfdf;border-radius:12px;padding:18px;margin:28px 0}nav,.tools{display:flex;align-items:center;gap:13px;flex-wrap:wrap}button,a{color:#096969;font:600 14px system-ui}button{background:white;border:1px solid #b3cecd;border-radius:6px;padding:8px 12px;cursor:pointer}select{font-size:16px;padding:5px;background:white;color:#173548}input{accent-color:#09746f;vertical-align:middle;width:115px}svg{display:block;width:100%;min-width:615px}small{font-weight:bold;letter-spacing:.1em;color:#09746f}.frame{overflow:auto}p{max-width:82ch}.tools{margin-bottom:10px}button:hover{background:#effafa}details{margin:12px}summary{cursor:pointer}output{font-variant-numeric:tabular-nums}
+</style>
+<small>OBELISK &nbsp; / &nbsp; PAPER FRONTIER 13</small>
+<h1>Six calls and a hidden sign</h1>
+<p>Test the forbidden five-role diagram, change a signed order, or follow an actual phase cut. Every panel runs offline. A successful model test supplies no physical attestation.</p>
+<nav id=nav></nav><main id=pages></main>
+<footer>Scroll inside a figure on narrow screens. SVG exports preserve the current parameters.</footer>
+<script>
+const $=id=>document.getElementById(id),N=id=>+$(id).value,sel=id=>$(id).selectedIndex,ink='#182f43',g='#07736d',o='#b6461f',s='#52697e',bcol='#4265a6',pale='#dce5e9',sum=x=>x.reduce((a,b)=>a+b,0),dot=(x,y)=>sum(x.map((a,i)=>a*y[i])),fmt=(v,d=5)=>v.toFixed(d),T=__DATA__,seq=n=>Array.from({length:n},(_,i)=>i)
+let out
+function openFig(title,sub){out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 432" font-family="Liberation Sans,Arial,sans-serif" role="img" aria-label="'+title+'"><rect width="940" height="432" fill="white"/>';txt(22,34,title,ink,21,700);txt(915,34,sub,g,16,600,'end');line(22,52,915,52,pale)}
+function txt(x,y,t,col=ink,f=16,w=400,anc='start'){out+='<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+f+'" font-weight="'+w+'" text-anchor="'+anc+'">'+t+'</text>'}
+function line(x,y,u,v,col,width=1,dash=''){out+='<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
+function path(q,col,fill='none',w=2.8){out+='<path d="M'+q.map(pt=>pt.join(' ')).join(' L')+'" stroke="'+col+'" stroke-width="'+w+'" fill="'+fill+'"/>'}
+function point(x,y,col,r=5){out+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'"/>'}
+function show(id){$(id).innerHTML=out+'</svg>'}
+function rect(x,y,w,h,fill,st='none',sw=1){out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+st+'" stroke-width="'+sw+'"/>'}
+function save(id){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$(id).innerHTML],{type:'image/svg+xml'}));a.download=id+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const center=(x,y,t,c=ink,f=16,w=500)=>txt(x,y,t,c,f,w,'middle')
+const stat=(y,t,v,c=g)=>{txt(524,y,t,ink,17);txt(910,y,v,c,18,700,'end')}
+const bit=(x,j)=>(x>>j)&1, dot2=(a,b)=>{let v=0;for(;a;a>>=1,b>>=1)v^=a&b&1;return v}
+function block(id,short,title,controls,legend){
+ $('nav').innerHTML+='<a href="#p'+id+'">'+short+'</a>'
+ $('pages').insertAdjacentHTML('beforeend','<section id="p'+id+'"><h2>'+title+'</h2><div class="tools">'+controls+'<button onclick="save(\''+id+'\')">Export SVG</button></div><div class="frame" id="'+id+'"></div><p>'+legend+'</p></section>')
+}
+function choice(id,label,options,selected=0){return '<label>'+label+' <select id="'+id+'">'+options.map((v,i)=>'<option '+(i==selected?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'}
+function slider(id,label,l,h,v){return '<label>'+label+' <input type="range" id="'+id+'" min="'+l+'" max="'+h+'" value="'+v+'"></label>'}
+const F=T.fixtures,lin=(a,x)=>a.reduce((r,v,i)=>r^(v*bit(x,i)),0),J=[36,20,11,4,2,1],P=[12,26,41,4,52],Q=x=>dot2(x,51)^dot2(x&3,x>>4)^(bit(x,2)&bit(x,3)),digits=(a,n)=>seq(n).map(i=>bit(a,i)).join(' '),sign=x=>x?'−1':'+1'
+block('map','Map','01 · Dependencies',choice('track','Highlight',['All','Record','Sign','Boundary']),'The first row concerns the public record. The second concerns a compiler preserving literal products. The third tests whether an observable on either row can serve as evidence of an actual event.')
+function deps(){
+ openFig('One installation, three questions','13   /   proof ledger')
+ let rows=[[['12   ·   Clean displacement','Five turns per role'],['Weighted condition','17 candidate partitions'],['All role words','Six-call cutoff for Q']],
+ [['Positive parent pair','Order-sensitive lifts'],['Silent tag circuit','Even relation of size k'],['Two competing orders','k calls per alternative']],
+ [['Origin square','Local permission'],['Observer boundary','Copy or stopped world'],['Evidence limit','No forced issuance']]]
+ rows.forEach((r,i)=>r.forEach(([a,b],j)=>{
+  let x=24+j*307,y=80+i*115,k=sel('track'),col=k&&k!=i+1?s:[g,bcol,o][i]
+  if(j==1)center(x-22,y+45,'+',col,25,700)
+  if(j==2){line(x-40,y+38,x-7,y+38,col,2);path([[x-14,y+32],[x-6,y+38],[x-14,y+44]],col)}
+  rect(x,y,263,75,'#f2f6f6');rect(x,y,4,75,col)
+  txt(x+14,y+27,a,col,16,700);txt(x+14,y+53,b,ink,16)
+ }))
+ txt(25,414,'Common inputs    /    installed comparisons   ·   retained operands   ·   declared future questions',s)
+ show('map')
+}
+block('six','Six calls','02 · A failure that needs all five roles',choice('an','Anchor',['U₃','U₄'])+choice('edge','Outsider edges Z',['None','CD','CE','DE','CD, CE','CD, DE','CE, DE','All'],1)+slider('step','Calls',0,6,6)+slider('input','Start',0,63,1),'Blue edges carry the full identity between actor lists. The green edge carries the square-zero block L. Dashed pairs are silent. Choose a single blue outsider edge to exhibit the forbidden pattern. The word reorders C, D and E for the selected edge. Use start 1 for U₃ and 5 for U₄.')
+const pairs=[[2,3],[2,4],[3,4]],abc='ABCDE'
+function six(){
+ let a=sel('an'),L=T.cut[a].L,mask=[0,1,2,4,3,5,6,7][sel('edge')],b=pairs[[1,2,4].includes(mask)?Math.log2(mask):0]
+ let l=9-b[0]-b[1],word=[b[0],l,0,1,b[1],l],u=N('input'),V=seq(5).map(()=>sum(P.map((x,i)=>dot2(lin(J,x),u)<<i))),X=[u],n=N('step')
+ function rel(i,j){
+   if(i>j)return rel(j,i)
+   if(i==j)return 0
+   return i<2?(j<2?2:1):bit(mask,pairs.findIndex(([c,d])=>c==i&&d==j))
+ }
+ let states=[V]
+ for(let i of word){let v=V[i];u^=lin(P,v);V=V.map((x,j)=>x^[0,v,lin(L,v)][rel(i,j)]);X.push(u);states.push(V)}
+ openFig('The full actor cross blocks', [1,2,4].includes(mask)?'Forbidden triangle':'Compatible partition')
+ let loc=[[85,119],[85,322],[308,109],[427,222],[308,335]]
+ loc.forEach(([x,y],i)=>loc.slice(i+1).forEach(([u,v],j)=>{let r=rel(i,i+j+1);line(x,y,u,v,[s,bcol,g][r],r?3:1.6,r?'':'6 6')}))
+ loc.forEach(([x,y],i)=>{point(x,y,word[n-1]==i?o:ink,19);center(x,y+6,abc[i],'white',18,700);center(x,y+42,digits(states[n][i],5),ink,14,700)})
+ txt(23,411,'Five bits under each vertex give its next displacement coefficients.',s,15)
+ txt(512,98,'Call',s);txt(644,98,'Base',s);txt(757,98,'Q',s);txt(841,98,'Sign',s)
+ X.forEach((x,i)=>{
+ let y=137+37*i,col=i>n?'#9aadb7':Q(x)!=Q(X[0])?o:ink
+ if(i==n)rect(500,y-23,403,32,'#e6f4f1')
+ txt(513,y,i?i+'   '+abc[word[i-1]]:'Seed',col,16,700);txt(646,y,x,col,17);txt(757,y,Q(x),col,17,700);txt(841,y,sign(dot2(51,x)),col,17)
+ })
+ show('six');return X
+}
+block('phase','Order','03 · Two words with the same multiset',choice('size','Roles',[4,6,8,10])+choice('sector','Last tag',['Negative','Positive'])+choice('swap','Order',['All pairs swapped','No swaps','Last pair fixed','Reverse all'])+slider('pref','Prefix',0,10,4),'The top row is the reference command word. Orange columns are adjacent swaps in the default competitor. A swap of i and j toggles both tag positions. At full length, swapping every pair gives the all-ones vector. Equal signed actions can then have opposite literal representatives. This comparison is a symbolic calculation.')
+function phase(){
+ let k=4+2*sel('size'),a=seq(k),b=a.map(i=>[i^1,i,i>=k-2?i:i^1,k-1-i][sel('swap')])
+ $('pref').max=k;let n=N('pref')
+ let z=0,x=0,inv=0
+ for(let i=0;i<n;i++){x^=1<<b[i];for(let j=0;j<i;j++)if(b[j]>b[i]){z^=(1<<b[i])^(1<<b[j]);inv++}}
+ let parity=((1<<n)-1)==x,last=bit(z,k-1),tag=(z>>1&((1<<k-2)-1))^(last*((1<<k-2)-1))
+ openFig('The central factor of a reordering',k+' roles  /  '+n+' calls')
+ for(let [i,row] of [a,b].entries()){
+ let y=101+i*69;txt(24,y+6,i?'Competitor':'Reference',ink,16,700)
+ row.forEach((v,j)=>{let u=186+j*74;rect(u-24,y-22,50,43,j>=n?pale:i&&a[j]!=v?o:bcol);center(u,y+6,v,j>=n?s:'white',18,700)})}
+ txt(24,238,'Tag vector z',ink,16,700)
+ a.forEach(i=>{point(186+i*74,232,bit(z,i)?g:pale,17);center(186+i*74,238,bit(z,i),bit(z,i)?'white':s,16,700)})
+ line(25,272,908,272,pale)
+ stat(308,'Grade action',parity?'Equal':'Different',parity?g:o)
+ stat(352,'Signed action',parity&&!tag?'Equal':'Different',parity&&!tag?g:o)
+ stat(396,'Literal ratio',!parity||tag?'Non-scalar':sign(last&&!sel('sector')),last&&!sel('sector')?o:g)
+ txt(27,310,'Inversions     '+inv,s,17);txt(27,350,'Residual tag     '+digits(tag,k-2),ink,17);txt(27,394,'Shortest negative loop     '+(sel('sector')?'None':2*k),ink,17,700)
+ show('phase');return [parity,tag,z]
+}
+block('cross','Contact','04 · Change the four parent grades',choice('rank','Chart',['Rank 6','Rank 8','Rank 8 · actors 32 and 64'])+slider('mask','Pattern index',0,15,15),'The four coefficients of UV are compared to those of VU in their own distinct grades. Each square shows the measured cross bit. A constant matrix gives a scalar ratio. For fixed actors only the eight even-weight patterns can occur.')
+function cross(){
+ let k=sel('rank'),A=k==2?F.fixed:F.charts[k];$('mask').max=A.length-1
+ let [a,b,c,d]=A[N('mask')],H=k?[22,41,73,134,97,146,148,104]:J,m=0
+ openFig('Positive pairs   ('+a+', '+b+')  and  ('+c+', '+d+')','Actors   '+(a^b)+'  /  '+(c^d))
+ ;[a,b].forEach((x,i)=>{
+  center(82,180+i*116,x,ink,20,700)
+  ;[c,d].forEach((y,j)=>{
+   if(!i)center(197+126*j,94,y,ink,20,700)
+   let v=dot2(lin(H,x),y);m|=v<<(2*i+j)
+   rect(137+126*j,113+i*116,120,110,v?bcol:'#dcebe8');center(197+126*j,177+i*116,v,v?'white':ink,32,700)
+   let h=146+42*(2*i+j)
+   txt(492,h,x+' ⊕ '+y+'  =  '+(x^y),ink,17);txt(786,h,sign(v),v?o:g,19,700)
+  })})
+ txt(492,100,'Distinct grade',s);txt(726,100,'VU relative to UV',s)
+ txt(492,351,m==0?'Literal words agree':m==15?'Same action, opposite sign':'Signed actions differ',m==0?g:o,21,700)
+ txt(27,406,'Cross mask  '+m+'     /     '+digits(m,4)+'    in row order',s,16)
+ show('cross');return m
+}
+block('square','Square','05 · A qualified move can remain unissued',choice('bank','Roster',['E','U'])+slider('at','Edge',0,3,0)+choice('issue','World',['Original','Equal copy','Stopped']),'The gate compares each eligible resident with both live versions. Each held reference must distinguish the proposed target from the displaced version. A copied bank can pass these same tests. Stopping leaves the proposal unexecuted. The world selector belongs to the analysis.')
+function square(){
+ let V=[7,39,103,71],i=N('at'),j=sel('issue'),R=F.banks[1][sel('bank')][0],x=V[i],y=V[(i+1)%4],h=(x,y)=>dot2(lin([22,41,73,134,97,146,148,104],x),y)
+ openFig('The continuing rank-eight square',j==2?'No new turn':j?'Same transcript as original':'Scheduled trial')
+ let pts=[[118,126],[352,126],[352,326],[118,326]]
+ pts.forEach(([x,y],k)=>{
+  let [u,v]=pts[(k+1)%4],col=k==i?bcol:k==(i+1)%4?(j==2?o:g):pale
+  line(x,y,u,v,col,4,j==2&&k==(i+1)%4?'7 4':'')
+  center((x+u)/2+(k==1?24:k==3?-24:0),(y+v)/2+(k==0?-14:k==2?27:5),V[k]^V[(k+1)%4],s,16)
+ })
+ pts.forEach(([x,y],k)=>{point(x,y,k==(i+1)%4?bcol:ink,28);center(x,y+6,V[k],'white',18,700)})
+ center(235,220,'Held   '+x+' → '+y,ink,18,700)
+ let good=[]
+ ;['Actor','Prev','Live','Ref 3','Ref 35','Offer'].forEach((v,k)=>center(492+k*76,97,v,s,15))
+ R.forEach((a,r)=>{
+  let p=[h(a,x),h(a,y),h(3,x^y^a),h(35,x^y^a)],t=p.every(Boolean)
+  if(t)good.push(a)
+  let v=130+32*r
+  if(t)rect(459,v-20,450,29,'#dcf3ee')
+  ;[a,...p,+t].forEach((z,k)=>center(492+k*76,v,z,t?g:s,16,t?700:400))
+ })
+ center(235,254,'Next   '+(j==2?y:y^good[0]),j==2?o:g,19,700)
+ txt(468,405,'One qualifying resident   /   '+good.join(', '),g,17,700)
+ show('square');return good
+}
+block('mass','Packet','06 · The same 512 counted starts',slider('lag','Second disclosure lag',0,511,1)+slider('start','First displayed phase',0,511,0),'Blue marks show Q equal to one. Orange marks show its later value. The sign row is mask 51. The table counts every original start once. Delay zero also models repeated Q under any compatible lift word. An actual chronological step is a different operation.')
+function mass(){
+ let d=N('lag'),s0=N('start'),A=F.X,L=A.map(x=>Q(x&63)),C=seq(4).map(()=>[0,0])
+ A.forEach((x,i)=>C[2*L[i]+L[(i+d)%512]][dot2(51,x)]++)
+ openFig('Current and delayed record','Lag '+d+'   /   start '+s0)
+ ;['Q now','Q later','Sign bit'].forEach((v,i)=>txt(26,112+i*56,v,ink,16,700))
+ seq(64).forEach(h=>{
+  let j=(h+s0)%512
+  ;[L[j],L[(j+d)%512],dot2(51,A[j])].forEach((b,i)=>rect(116+12.4*h,88+56*i,11,38,b?[bcol,o,g][i]:pale))
+  if(h%8==0)center(122+12.4*h,261,j,s,14)
+ })
+ C.forEach(([a,b],i)=>{
+  let x=128+151*i
+  center(x,305,'Pair   '+(i>>1)+(i&1),ink,16,700)
+  center(x,348,'+   '+a,bcol,17);center(x,378,'−   '+b,o,17)
+ })
+ let score=sum(C.map(a=>Math.max(...a)))
+ center(807,318,'Correct guesses',s);center(807,365,score+' / 512',score>256?o:g,25,700)
+ show('mass');return score
+}
+block('fold','PairFold','07 · Which bit reaches the cut?',choice('u6','Six',['E','U'])+choice('u8','Eight',['E','U'])+choice('age','Age',[2,3]),'Each triangular cell counts paths from the original six writer entries. Blue cells satisfy both indices below three. The two commands at the left share neither a private sign nor an unpriced random draw. Counts use all directed choices, including wall stays.')
+function fold(){
+ let a=sel('u6'),b=sel('u8'),t=sel('age')+2,seed=F.seeds[2*a+b],C=seq(6).map(()=>seq(6).map(()=>0))
+ function go(i,j,t){if(!t){C[i][j]++;return}
+ for(let [x,y] of [[i+1,j],[i-1,j],[i,j+1],[i,j-1]])if(x<0||x>5||y<0||y>5)go(i,j,t-1);else go(Math.min(x,y),Math.max(x,y),t-1)}
+ seed.forEach(([i,j])=>go(i,j,t))
+ openFig('Two sealed bits  /  one age','Age '+t+'   ·   '+(6*4**t)+' paths')
+ let cut=0
+ C.forEach((row,i)=>{center(54,111+i*52,i,s)
+ row.forEach((v,j)=>{
+  if(!i)center(100+j*55,75,j,s,14)
+  if(i>j)return
+  if(j<3)cut+=v
+  rect(74+55*j,82+52*i,52,49,j<3?bcol:pale)
+  center(100+55*j,112+52*i,v,j<3?'white':ink,17,700)})})
+ ;[a,b].forEach((v,i)=>{
+ let [G,x,y,u]=F.banks[i][v]
+ stat(110+i*84,'Rank '+(6+2*i)+'    /    pools',x+' and '+y)
+ stat(145+i*84,'Hit  →  writer bit',u+'  →  '+v,bcol)
+ })
+ line(522,267,912,267,pale);stat(311,'Paths through cut',cut)
+ stat(352,'Sensitive to rank',t==2?6:8);txt(521,399,'Rows and columns are sorted bin indices.',s,15)
+ show('fold');return cut
+}
+for(let [id,f] of Object.entries({map:deps,six,phase,cross,square,mass,fold})){
+ $('p'+id).addEventListener('input',f);f()
+}
+</script></html>
