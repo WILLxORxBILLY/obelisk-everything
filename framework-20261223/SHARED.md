@@ -268,6 +268,7 @@ Full text: `closure/twins/README.md`; page `closure/twins/atlas.html`; plate 14;
 - **Twins never act on each other** (`twins_never_meet`). To hold both, a thing needs a third.
 - **"Each way once" is "each thing once"** (`each_pick_as_often`, `past_gaps_are_least`). Among all things of one depth with the same meanings j steps down, every choice of signs there is had equally often. So run 82's measure and the class question of audit 14a are one line. It stays supplied.
 - **The bend of one past is the noise:** mean square N for N rings (`two_gaps`). Most deep pasts are nearly flat.
+- **Corrected by run 85:** the next line holds where the start has no room. With room in three directions each place gets about one piece, at any depth.
 - **Many rings come from depth, with a condition.** Mixed freely from copies all over the past they are tied, and their mean is not the least squares way (0.33 in place of 0.2 with 160,000 rings). If each ring lies in one nearer thing, it is (0.202 with 4,096). Supplied: a ring is read within one nearer thing.
 - **No made thing stands twice where the past is a pick.** So rings there close by meaning and not by the same things.
 - **Next:** does each ring count once, for its nearest reader?
@@ -284,3 +285,13 @@ Full text: `closure/reader/README.md`; page `closure/reader/atlas.html`; plate 1
 - **So "a ring is read within one nearer thing" is not supplied any more.** In its place: counts add just when they do not meet (`counts_add_iff`, run 80). That this is what adding must mean for a gap is my reading.
 - **Left for the geometry:** a gap is a count of ring signs; each thing of one depth once; at even places the counts come from lengths.
 - **Next:** at even places, why do the counts come from lengths?
+
+## What gives two things of one meaning two places? (Jan 1, Ellis session, run 85; hard problem 3)
+
+Full text: `closure/place/README.md`; page `closure/place/atlas.html`; plate 16; replay `closure/place/replay.sh`. The question is step 342's, passed on by the framework session.
+- **Nothing in a past does.** No act tells them apart (`Place.no_act_tells`). "Who has both behind it" has no row in it (`readers_no_row`). "Made from the same" has no far in the whole: three steps between any two made things (`third`, `whole_is_small`); and in one past, above its lowest layers, nothing is made from the same (`past_is_a_pick`). In the cut nets no two places mean the same: each cut brings new start things.
+- **A place is what a thing means, and the start must have room.** A plain net has no more places than the start has things, but for one layer (run 65, `any_net`). Two linked pairs: about four places. All start things behind a thing hang together by fewer links than it has (`has_a_place`, `items_behind`). If the start is a net of points with one thing for each link, each made thing is a way from one point to another and means its two ends (`two_ends`, any such net).
+- **With room, place and bend are both there in one past.** Row, depth 12, 9 steps down: things 4.4 links long, a past that reaches 41 links each way, 0.5 % with the twin in the same past.
+- **In three directions a place gets no pieces from depth.** Each start link that a past uses is used 1.2 times at depth 8, 10, 12 and 14 (in a row 4.8 to 36.8). A region of size b gets about 4 b^2: the square, as an area. This corrects runs 83 and 84.
+- **That hits run 81's estimate** of about 10^122 pieces for each smallest gap under Einstein's law. One must go: smallest cells obey that law, an experience reads one typical past, or this kind of start.
+- **Supplied:** a start with room. **Open:** other starts (the cut nets start with places, not with links); the even places. **Next:** are the pieces of a region enough, if only what a region tells counts?
