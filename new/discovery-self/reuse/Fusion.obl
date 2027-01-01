@@ -1,0 +1,18 @@
+model Origin {
+ port [p,q]
+ compare = [2,1]
+}
+read u = [0, 1, 0, 1, 0, 1, 0, 1]
+read v = [0, 0, 1, 1, 0, 0, 1, 1]
+read w = [0, 0, 0, 0, 1, 1, 1, 1]
+read forced = [0, 0, 0, 1, 0, 1, 1, 1]
+read zero = other(u,u)
+read both = change(u,v)
+refute covers([u,v],forced)
+refute covers([v,w],forced)
+refute covers([w,u],forced)
+prove force(zero,0,forced,"free")
+prove force(both,1,forced,1)
+prove covers([u,v,w],forced)
+law = derive([u,v,w],forced)
+prove derive([u,v,w],forced)
