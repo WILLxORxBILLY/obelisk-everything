@@ -57,9 +57,13 @@ Now hold both 128 margins fixed on **one** lap, allowing alternative assignments
 
 An exact equilibrium **radius** requires $A^2+B^2=4096$. Repeated division by four using squares mod four leaves only the axes $(\pm64,0),(0,\pm64)$. Thus $C=1/2$ there. The actual optimum of $S+C$ over these margins, even allowing unbalanced signs, instead requires exactly
 $$
- |A|=|B|=45,\qquad r^2=2071/4096,\qquad 1.201734933687259\le S+C<1.201734933687260.
+ |A|=|B|=45,\qquad r^2=2071/4096.
 $$
-This is uniqueness of magnitudes, not uniqueness of the route table.
+The score obeys
+$$
+ 1.201734933687259\le S+C<1.201734933687260.
+$$
+Only the magnitudes are unique.
 
 Here is a short certificate. The gap of this candidate to $2f(1/2)$ is less than $0.00001715$. Nonzero bias is at least $1/128$ since $\sum z_i$ is even. The first series term already charges $d^2/(2\ln2)$, larger than the gap. Take absolute values and sort $A\le B$. Put $x=A^2/4096,y=B^2/4096$. At their mean $t$ the envelope $f(t)+f(1-t)$ decreases strictly with distance from $1/2$. This settles both on one side using $(45,45)$ or $(46,46)$. Across sides with $B-A\ge2$ the second series term alone gives a Jensen loss at least
 $$
