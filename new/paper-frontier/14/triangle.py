@@ -62,6 +62,9 @@ def census(n):
         if g in seen:continue
         o=set(orbit(g));seen.update(o)
         w=search(g)
+        if w:
+            assert any(all(w.count(i)==2*(w+w)[p:p+len(w)//2].count(i) for i in set(w))
+                       for p in range(len(w)//2))
         assert good(g)==(not w)
         r=rank(g);bins[r,len(w)]+=len(o)
         assert not w or len(w)<= {2:8,4:12,6:20}[r]
