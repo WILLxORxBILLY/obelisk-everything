@@ -118,3 +118,4 @@ For hard problem 3. Asked by the framework session: can H-read be grounded in th
 - **Strictly, the least gap is not near either,** only as nearly as one likes. The rule "each old cell stays flat" is near strictly, and does not meet the law (run 71).
 - **H-gap now rests on:** a cut brings as little as the law allows; news adds to news (squares; left out in run 75, mended there); H-near.
 - **Open:** a rule that is near strictly and meets the law.
+- **Ellis run 76 rechecked here** (`closure/near/replay.sh` with `FULL=1`: the large net rebuilt byte for byte, `Near.lean`, `G1.obl`; the browser check "no sideways scroll" fails here, a layout matter, reported). H-read splits: "only for what can be read" is free (`unseen_is_idle`), while testability alone does not give the least gap. That needs H-near, grounded by `by_acts` if acts settle lengths. The least gap now rests on three demands.

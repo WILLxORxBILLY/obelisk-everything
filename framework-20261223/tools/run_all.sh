@@ -161,6 +161,8 @@ out=$(OBL="$OBL" bash "$FW/closure/replay.sh" 2>&1); rc=$?
 report "closure/replay.sh (primitive closure audit: cross signs, .obl X1 to X3, plate, Lean if set)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" bash "$FW/closure/least-gap/replay.sh" 2>&1); rc=$?
 report "closure/least-gap/replay.sh (Ellis run 75: a ground for the least gap)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
+out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" bash "$FW/closure/near/replay.sh" 2>&1); rc=$?
+report "closure/near/replay.sh (Ellis run 76: H-near)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(LEAN="$(command -v lean)" OBL="$OBL" bash "$FW/coherent-source/replay.sh" 2>&1); rc=$?
 report "coherent-source/replay.sh (step 232, Maldacena session)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" bash "$FW/../new/primitive-closure/replay.sh" --no-browser 2>&1); rc=$?

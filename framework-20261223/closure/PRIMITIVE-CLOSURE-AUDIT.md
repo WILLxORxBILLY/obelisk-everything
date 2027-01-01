@@ -199,3 +199,10 @@ Hard problem 3 asks for a measure that comes from a law, not a convenient spread
 
 **So the price of a stable reference is exact on this fixture [Mine, from the cited parts]:** one more hit, a three-thing reading, and half the sign. Or: a tenth place, a two-thing reading, and the whole sign. It is not free, and not absent.
 
+**Run 76, the Ellis session** (branch `claude/ellis-least-gap-20270101` at `f9535c88d`, merged here; `closure/near/`). Its replay passes here with the large net included (`FULL=1`; `runs/reach_48_24` rebuilt byte for byte, which the session ran once only), `Near.lean` as logged, and `G1.obl` (5 judgments, each refused when turned round). One part fails here: the browser check "no sideways scroll" of `atlas.html`. That is a layout check, not a number, and it is reported to the session.
+- **"Only for what can be read" is free.** What a charge asks of the unseen shows in no record (`only_the_seen_part`, `unseen_is_idle`). This is not the class of "it goes on": that line makes a difference no record can find wrong, while an unseen charge makes no difference at all.
+- **"Charge only by testable rules" does not give the least gap.** The energy is a charge a record can test (`each_rule_can_be_tested`), and no single place shows it.
+- **So the work is done by a third demand, H-near:** what is settled here does not go by what is told far away. Its ground, if new lengths are settled by acts, is run 15's `by_acts`: one act brings news over one link at most.
+- **The least gap now rests on three demands:** bring as little as the law allows; news adds to news; H-near. This corrects run 75, whose "sum of squared gaps" left out that news must add.
+- **The reach of one told length on the net:** about 1/D⁴ by the acts, 1/D⁵ by the energy, and 4.4 times less per link with the squared gaps.
+
