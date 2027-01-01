@@ -3,6 +3,7 @@ import os,json,subprocess,re,hashlib,runpy,tempfile,sys
 from pathlib import Path
 assert __debug__
 for name,n,old,new in [
+    ('Align',17,'force(anchor,','force(same,'),
     ('Rim',116,'other(s0,d0)','other(s0,s0)'),
     ('Reach',5,'compare(a8,roles)','compare(a1,roles)'),
     ('Complement',10,'change(exists,other(unit,exists))','change(unit,exists)'),
