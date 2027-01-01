@@ -169,7 +169,7 @@ Built by `build_dag.py` from its RELEASES list (the same list gives `releases.ts
 
 # The lanes' replies to the handoff (Jan 1, dawn round)
 
-Read by readers R20 to R26 (`../backfill-20261231/readers/`); one key record per lane, quoted exactly. The section *The answers, obligation by obligation* of `../BACKFILL-20261231.md` section 9, and AUDIT.md section 6, give the rest.
+Read by readers R20 to R26 (`../backfill-20261231/readers/`); one key record per pinned lane (the Ellis lane is read with the framework), quoted exactly; corrected after audit N16. The section *The answers, obligation by obligation* of `../BACKFILL-20261231.md` section 9, and AUDIT.md section 6, give the rest.
 
 | Handoff section | Lane | Head | Key result | Obligations |
 |---|---|---|---|---|
@@ -178,18 +178,18 @@ Read by readers R20 to R26 (`../backfill-20261231/readers/`); one key record per
 | obl research | fork-beal | `b2f029225` | "A single word-valued native term, even at arbitrarily padded width, cannot implement the K4 parent action on a comparison-faithful rooted encoding." (R25-48) | O3 countermodel |
 | go ahead and boot up and familiarize with the obelisk work | shared-boundary (Blueprints 21, 22) | `aa2bd2e08` | "An interleaving receipt, or an equivalent joint measurement, is indispensable." (R21-12) | O2 countermodel; O3 supplied |
 | entropy | entropy (Reports 38, 39) | `0d69b63de` | "The empirical birth law converges to the uniform completed-expression law if and only if both tests pass." (R20-02) | O4 derived under its supplied premises |
-| hidden return | hidden-return (Report 20) | `e2c9311ee` | "The actual square cannot generate a pure relative minus sign" (R24-44) | O3 countermodel |
+| hidden return | hidden-return (Report 20) | `e2c9311ee` | "The actual square cannot generate a pure relative minus sign with one fixed signed representative per live grade and positive exchange of the two parents." (R24-44) | O3 countermodel |
 | Check What to Pursue Next | integrative (Integration 21, 22) | `d1683268c` | "This statement needs linear combination and an accessible zero distinction. It needs no probability, scalar product or pre-existing occurrence law." (R25-28) | O3 supplied |
 | Review Codex Sessions | shared-evidence (new branch) | `cf2eac38b` | "With an unbound sensor that moves with the copy the price is infinite." (R23-72) | O2 price |
-| Review Symmetry and Entropy Papers | frontier-symmetry (paper 13) | `2897ceb24` | "no dimension-independent testing depth works for the" (R20-32) | O3 countermodel |
-| Ground in Obelisk research | pairfold-arithmetic (paper 13) | `468dae888` | "One such operand suffices even when only positive sums may be formed after obtaining it." (R20-42) | O3 price |
-| Papers / Review attached file | correspondences (10 to 12) | `c81cebcb7` | "The primitives determine the relevant central pair and compute the signed dual. They do not independently bind either to installed hardware." (R23-10) | O2 countermodel; O3 derived under its supplied premises |
-| Papers (cross) | papers-cross (Papers 11, new branch) | `1bf0a661d` | "Two contacts admit opposite literal words of the same multiset and identical full signed effect exactly when the cross map has binary rank one." (R23-51) | O3 derived under its supplied premises |
-| Explain current state and priorities | open-exploration (Finster 119 to 123) | `a6b90b8cc` | "This is a countermodel to determining contact composition by the geometric labels, even supplemented by the two internal hits in each rank." (R26-92) | O3 countermodel |
-| (coordinating lane) | joint-acquisition-frontier (Jan 1 notes) | `2f2a5a5c5` | "no fixed k-ary check below full cycle length guarantees actual common-carrier rank" (R24-05) | O3 countermodel |
+| Review Symmetry and Entropy Papers | frontier-symmetry (paper 13) | `2897ceb24` | "no dimension-independent testing depth works for the joint task of verifying that the complete signed action with role parity determines the literal under all compositions and reversals." (R20-32) | O3 countermodel |
+| Ground in Obelisk research | pairfold-arithmetic (paper 13) | `468dae888` | "One such operand suffices even when only positive sums may be formed after obtaining it. This assertion concerns expressible grades and their producing hits. It does not assert that their physical ports are present." (R20-42) | O3 derived under its supplied premises |
+| Review attached file (10, 11); nine-role gate (12) | correspondences (10 to 12) | `c81cebcb7` | "The primitives determine the relevant central pair and compute the signed dual. They do not independently bind either to installed hardware." (R23-10) | O2 countermodel; O3 derived under its supplied premises |
+| Papers | papers-cross (Papers 11, new branch) | `1bf0a661d` | "Two contacts admit opposite literal words of the same multiset and identical full signed effect exactly when the cross map has binary rank one." (R23-51) | O3 derived under its supplied premises |
+| Explain current state and priorities | open-exploration (Finster 119 to 126) | `a6b90b8cc` | "This is a countermodel to determining contact composition by the geometric labels, even supplemented by the two internal hits in each rank." (R26-92) | O3 countermodel |
+| (coordinating lane) | joint-acquisition-frontier (Jan 1 notes) | `2f2a5a5c5` | "This proves exactly ten usable roles (one paid extra witness) in this terminal-only current invariant-product observation menu, for the preannounced target." (R24-42) | O3 price |
 | claude/obelisk-framework-walkthrough | framework (closure audit, steps 278 to 286) | `35ed93aaf` | "None of this depends on c. But the literal sign is +1 for c = 0 and −1 for c = 1." (R26-03) | O3 countermodel |
 | claude/lincoln-primitive-closure-20270101 | Lincoln lane (merged into the framework walkthrough) | `35ed93aaf` | "No law that treats the two makers alike depends on it." (R26-24) | O3 countermodel |
-| claude/obl-language-walkthrough | obl-language | `6f099f1d6` | "A sum of words would be a new construct." (R26-74) | O3 derived under its supplied premises |
+| claude/obl-language-walkthrough | obl-language | `6f099f1d6` | "So no new primitive is needed for what the lift does." (R26-74) | O3 derived under its supplied premises |
 | claude/charming-lamport-jwhw0a | Beal pick-up (joint closure) | `90f560d8b` | "retrieving which order occurred needs a coherent reference exactly when M is all one." (R26-65) | O3 derived under its supplied premises |
 | claude/obelisk-algorithm-walkthrough | the shared proof ledger | `aa0f78587` | "Take two histories with the same native state and opposite literal sign (ab and ba, or a·b and a*·b)." (R26-84) | O2 countermodel; O3 countermodel |
 | claude/turok-files | turok (Common 8, 9) | `4e4757ef9` | "an order record between silent sides can only be supplied." (R22-33) | O3 supplied |

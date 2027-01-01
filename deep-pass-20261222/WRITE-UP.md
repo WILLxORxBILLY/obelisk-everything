@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 106, 2027-01-01 (after the Dec 28 audits L1 to L5 and M1 to M5, and the Dec 29 to Jan 1 audits N1 to N15). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
+Agent-written. Version 107, 2027-01-01 (after the Dec 28 audits L1 to L5 and M1 to M5, and the Dec 29 to Jan 1 audits N1 to N16). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
 
 **Where the deep pass stands (Dec 28).** The deep-pass sections (Dec 23 to 26, from "Following the math" to "The Obelisk algorithm run on this pass's own results") come right after the whole account. Billy, Dec 28: "what fucking law. what?? force everything with math and logic there are no adopted laws". So:
 
@@ -689,11 +689,15 @@ In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open
 
 ## Corrections
 
+**Version 107.** Audit N16 applied to the dawn round (`audit-20261228/N16.jsonl`; 26 findings: 4 high, 10 medium, 12 low; all applied in `BACKFILL-20261231.md` section 9, the joint audit's section 6, its replies table and graph, and STATE).
+- **High:** the seven models of relational-origin separate four predicates at one cut (with two definitional implications and no measure), not the four obligations; "no bounded test" is about word tests only (a global test exists) and about composing contact words, not supplies; obl-language says no new primitive is needed for what the lift does; the all-one chart (3,35,4,68) needs a supplied witness, holds at rank eight only and is no evidence of an act.
+- Also: the lanes read each other, so their agreement is not independent; the native battery is answered for the rank-eight cycle only; the Drive comparison now rests on a committed list (`backfill-20261231/DAWN-DRIVE-FILES.tsv`); counts corrected (14 Codex and 6 Claude pinned branches; 2,212 file versions).
+
 **Version 106.** Audit N15 applied to the joint audit and version 104 (`audit-20261228/N15.jsonl`; 31 findings: 1 high, 8 medium, 22 low; all applied).
 - **High:** a least progress addition is known in one model: relational-origin's REPORT-60 gives the weakest monotone promise for a fixed finite installation; `Audit46.no_weakest` is about testable rules only.
 - The audit now says which countermodels were rechecked here (O1 and O3) and which are reported (O2 and O4); its graph keeps only real dependencies as solid edges; and the contact check also computes the cover proof's totals.
 
-**Version 105.** The dawn round of Jan 1 folded in (`BACKFILL-20261231.md` section 9): the lanes' answers to the joint handoff on 20 branches (13 Codex, 7 Claude; 2,239 file versions), read by readers R20 to R26 (435 records, all quotes checked); the New Year Drive index and archive (44 user-role messages read on the MacBook; the handoff went to all 13 Codex sessions); and the joint audit's section 6. No lane derives any of the four obligations from the primitives alone. The actual rank-eight cycle is not the independent four-mark chart, the relative sign is a supplied presentation, and the join is partly answered: the obligations are independent, and two supplies can exclude each other in one model.
+**Version 105.** The dawn round of Jan 1 folded in (`BACKFILL-20261231.md` section 9): the lanes' answers to the joint handoff on 20 branches (13 Codex, 7 Claude; 2,239 file versions), read by readers R20 to R26 (435 records, all quotes checked); the New Year Drive index and archive (44 user-role messages read on the MacBook; the handoff went to all 13 Codex sessions); and the joint audit's section 6. No lane derives any of the four obligations from the primitives alone, and the actual rank-eight cycle is not the independent four-mark chart (corrected in version 107 after audit N16: the join is not answered; the seven models separate four predicates at one cut, not the four obligations).
 
 **Version 104.** Audit N14 applied to the night round (`audit-20261228/N14.jsonl`; 31 findings: 2 high, 9 medium, 20 low; all applied).
 - **High:** `Settle.lean` holds the ratio steps in Lean with the limit on paper, and `EveryRound.lean` holds the limit in Lean for its round process; the passage to the deep pass's processes is written (Report 37, A.3).

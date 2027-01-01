@@ -464,19 +464,19 @@
   {
    "id": "Q-join",
    "obligation": "all",
-   "statement": "Whether the minimal supplies compose: partly answered on Jan 1 (independent; can clash; no bounded test)",
+   "statement": "Whether the minimal supplies compose: open; partial compositions in supplied models",
    "status": "open",
-   "sources": "this audit; dawn",
-   "evidence": "open, partly answered",
+   "sources": "this audit; dawn (R24-36, R25-14, R24-38, R25-35)",
+   "evidence": "open",
    "checked_here": "no"
   },
   {
    "id": "D-fixture",
    "obligation": "O3",
-   "statement": "Jan 1: the actual rank-eight cycle is not the independent chart (marks sum to zero)",
+   "statement": "Jan 1: the actual rank-eight cycle is not the independent chart (marks sum to zero); an all-one profile chart at rank eight with a supplied witness",
    "status": "countermodel",
-   "sources": "dawn (R21-07, R23-53; R25-06)",
-   "evidence": "several lanes apart",
+   "sources": "dawn (R21-07, R23-53, R23-12; R25-06)",
+   "evidence": "written; arithmetic; the lanes read each other",
    "checked_here": "no"
   },
   {
@@ -491,7 +491,7 @@
   {
    "id": "D-oddring",
    "obligation": "O3",
-   "statement": "Jan 1: same hits, opposite signs exactly on an odd ring of residents",
+   "statement": "Jan 1: in a supplied signed lift, same hits give opposite signs exactly on an odd ring",
    "status": "derived",
    "sources": "dawn (R26-99; R24-33)",
    "evidence": "Lean (reported) and written",
@@ -500,18 +500,18 @@
   {
    "id": "D-rank1",
    "obligation": "O3",
-   "statement": "Jan 1: opposite words with the same effect exactly at binary rank one",
+   "statement": "Jan 1: opposite words with the same effect exactly at binary rank one (signed-lift hypotheses)",
    "status": "derived",
-   "sources": "dawn (R23-51)",
+   "sources": "dawn (R23-51, R24-46)",
    "evidence": "written, replay",
    "checked_here": "no"
   },
   {
    "id": "D-least",
    "obligation": "O3",
-   "statement": "Jan 1: least additions: an interleaving receipt, one retained child (ten roles), a sign carrier",
+   "statement": "Jan 1: least additions in their models: interleaving receipt; retained child (ten roles); one act and one read bit; carrier (13 places on the bank)",
    "status": "price",
-   "sources": "dawn (R21-12, R23-41, R23-24)",
+   "sources": "dawn (R21-12, R23-41, R23-42, R26-13, R23-24, R23-45)",
    "evidence": "written, in supplied menus",
    "checked_here": "no"
   },
@@ -527,9 +527,9 @@
   {
    "id": "D-shift",
    "obligation": "O2",
-   "statement": "Jan 1: shifts orthogonal to the square cost n-4 questions; clones stay invisible",
+   "statement": "Jan 1: in the local comparison model, shifts orthogonal to the square cost n-4 questions; clones stay invisible",
    "status": "price",
-   "sources": "dawn (R21-24)",
+   "sources": "dawn (R21-23, R21-24)",
    "evidence": "written",
    "checked_here": "no"
   },
@@ -545,34 +545,34 @@
   {
    "id": "D-stop",
    "obligation": "O1",
-   "statement": "Jan 1: two stopped-world proofs made apart agree",
+   "statement": "Jan 1: axiom-free restatement (R25-02) and a written bridge (R26-05)",
    "status": "countermodel",
    "sources": "dawn (R25-02, R26-05)",
-   "evidence": "Lean (reported)",
+   "evidence": "Lean (reported); written",
    "checked_here": "no"
   },
   {
    "id": "D-exp",
    "obligation": "O4",
-   "statement": "Jan 1: completed histories do not fix the experienced measure",
-   "status": "countermodel",
-   "sources": "dawn (R21-30, R24-37)",
+   "statement": "Jan 1: completed measure derived where nothing is undone; the experienced measure is not derived",
+   "status": "open",
+   "sources": "dawn (R26-07, R21-30, R24-37)",
    "evidence": "written",
    "checked_here": "no"
   },
   {
    "id": "D-indep",
    "obligation": "all",
-   "statement": "Jan 1: the four obligations are independent (seven models)",
+   "statement": "Jan 1: at one cut, advance, payment, reference and comparison separate, except two definitional implications (no measure)",
    "status": "countermodel",
    "sources": "dawn (R25-05)",
-   "evidence": "written",
+   "evidence": "written, one model",
    "checked_here": "no"
   },
   {
    "id": "D-clash",
    "obligation": "all",
-   "statement": "Jan 1: two supplies can exclude each other (kept arm record vs the comparator)",
+   "statement": "Jan 1: in one model a kept arm record defeats the comparator unless its work is compensated (R22's reading: a clash)",
    "status": "countermodel",
    "sources": "dawn (R22-14)",
    "evidence": "written, one model",
@@ -581,7 +581,7 @@
   {
    "id": "D-nobound",
    "obligation": "O3",
-   "statement": "Jan 1: no bounded test certifies literal composition; six calls for the binary record",
+   "statement": "Jan 1: no fixed word length certifies literal descent (a global test exists); six calls for the fair label",
    "status": "countermodel",
    "sources": "dawn (R20-32, R20-31)",
    "evidence": "written",
@@ -589,16 +589,16 @@
   }
  ],
  "files": {
-  "AUDIT.md": "75afb7dceb56d31f84a2ed5443720e46161f07fe72f0c391b6c20ce741713977",
-  "RELEASES.md": "ca000062895db690808992a3a2b910ab9ae7c15270c9933a5461d74f51c34473",
+  "AUDIT.md": "f34336066cea08264ba53c8f6bb9e42c14c13d8618d3face38bc668fa33f3766",
+  "RELEASES.md": "9a39d83dca4f23940a59a571811782f44a444f03e08d62842fc55883a986421f",
   "REPLAY.md": "ae6e90fd75253ab5be742f0c8b3f28637d38870ae1430a86d51156d0c4f84525",
   "releases.tsv": "ea4b43f80ccc76b5b3d9e056dd0dd1cad3277620d660023be58b12ffa06e68d9",
-  "dag.json": "1caee21b3a1242db72bbe53b3be6da9645a2d8dc7a179597ad38a36dabcb446f",
-  "dag.svg": "beb9e82cf369d3dcc1141476122eab53acfc8c50a030c887b5ce08619125e5d7",
+  "dag.json": "734246b9227d1df1aa22fd23313f46a19480e8df661580a928cca252b45cc1e2",
+  "dag.svg": "50a615f6a9c8753b002ecf55730df0fb0c2acd2283b320fe7b907ad3ae17861a",
   "obligations.svg": "40c10b29c7ad87b935dbea0d53b5831068a6685bda3a1ee21b34387e0804dce4",
   "discriminator.svg": "1ad44e5ff2f0a7d36d1ddbbdc551e77af07c4975cc4c980d766ac3656ee22b04",
-  "index.html": "256478aa030d35eb9b1887d6998b57e7b4abde7854d2c5d74913455ea76bdcf9",
-  "build_dag.py": "9b73ae2a013d032d471eced508847b17877f0c2438c962f2454d1ac241f0ffbe",
+  "index.html": "85917f349db61a29e21d6d9579cf57ebdefe0cba3975eb4a9a445d7400bdb29e",
+  "build_dag.py": "9a83d7c52e1b106c94774de068761d71e33264ec963cb5e3071bb87d0416cb2c",
   "finalize.py": "ceef2c4e00cb85835dddec69f3ab91cfbcf59f7dd394e525dde5ab538e95dc88",
   "../tools/coherent_contact_check.py": "ea418bd28a7aecce67f767919cf6705d8e1da159b9bf4965162242f05198b82d",
   "../tools/coherent_contact_check.log": "e2e1d8d17ad0b4eee546a1449b3f9e1ba11fcb2e36d467345b974d466a62bc28",
@@ -607,7 +607,7 @@
   "../tools/joint_audit_sources_check.py": "3393694d875e10c87f8dfdf2e52ea5d2365dcfb19aa590f7966c59d1e685b786",
   "../tools/joint_audit_sources_check.log": "7a1fac8adb4691d3995ff4b7974ae675c959707e1aebe5a92794970873839777",
   "../tools/joint_audit_quotes_check.py": "3109fd6cd64abbca0fe9cd72af72427bea448fd88f16e4a3edf087a02fb784cf",
-  "../tools/joint_audit_quotes_check.log": "2ff044f78a2d9f0b6744306d63bd2121f6b7f95545e72c32eb0fb1521397898c",
+  "../tools/joint_audit_quotes_check.log": "e40543e63bd3fc5580af0682db67fe1b056019ca5edf6be03fd200a043be6778",
   "../tools/ratio_potential_check.py": "e686445a0434888fab6b48a166053cca873817c6ca10b623da2f0c4789e03b06",
   "../tools/ratio_potential_check.log": "61f52a0bdd3f8bfd588bded4bf0a0968f53aabf431ab2848e90205a1613f1949"
  }

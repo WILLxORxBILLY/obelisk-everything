@@ -163,7 +163,7 @@ NODES = [
  ('prices', 'O4', 'price', 'Prices in supplied models: 2^r+1, 2^n(h+1), b[N+(M-1)d], 13/17/20', 'R4, R11, R7, R8', 'written; Lean parts', ''),
  ('R10-comp', 'O4', 'price', 'At a fixed seal, separate optima compose iff the success regions share a supporting distribution', 'R10 (R18-49)', 'written; rational computation', ''),
  ('Q', 'all', 'countermodel', 'Primitive closure (handoff question): not forced by the existing primitives', 'this audit (join)', 'one countermodel per obligation', 'rechecked here for O1 (Lean) and O3 (own code); O2 and O4 reported'),
- ('Q-join', 'all', 'open', 'Whether the minimal supplies compose: partly answered on Jan 1 (independent; can clash; no bounded test)', 'this audit; dawn', 'open, partly answered', ''),
+ ('Q-join', 'all', 'open', 'Whether the minimal supplies compose: open; partial compositions in supplied models', 'this audit; dawn (R24-36, R25-14, R24-38, R25-35)', 'open', ''),
 ]
 EDGES = [('S-lift', 'P1-cover'), ('S-acc', 'P1-cover'), ('S-amb', 'H-disc'), ('H-disc', 'P1-cover', 'restricts'), ('H-disc', 'silent'), ('P1-cover', 'P2-kernel'), ('P1-cover', 'P2-graded'),
          ('P2-graded', 'P2-dim'), ('S-lin', 'P2-dim'), ('P1-cover', 'P1-blind'), ('S-ref', 'P1-read'), ('P1-blind', 'P1-read'), ('S-c09', 'C09-mark'),
@@ -177,39 +177,39 @@ DAWN = [
  ('obl research', 'fork-beal', 'b2f029225', 'R25-48', 'A single word-valued native term, even at arbitrarily padded width, cannot implement the K4 parent action on a comparison-faithful rooted encoding.', {'O3': 'C'}),
  ('go ahead and boot up and familiarize with the obelisk work', 'shared-boundary (Blueprints 21, 22)', 'aa2bd2e08', 'R21-12', 'An interleaving receipt, or an equivalent joint measurement, is indispensable.', {'O2': 'C', 'O3': 'S'}),
  ('entropy', 'entropy (Reports 38, 39)', '0d69b63de', 'R20-02', 'The empirical birth law converges to the uniform completed-expression law if and only if both tests pass.', {'O4': 'D'}),
- ('hidden return', 'hidden-return (Report 20)', 'e2c9311ee', 'R24-44', 'The actual square cannot generate a pure relative minus sign', {'O3': 'C'}),
+ ('hidden return', 'hidden-return (Report 20)', 'e2c9311ee', 'R24-44', 'The actual square cannot generate a pure relative minus sign with one fixed signed representative per live grade and positive exchange of the two parents.', {'O3': 'C'}),
  ('Check What to Pursue Next', 'integrative (Integration 21, 22)', 'd1683268c', 'R25-28', 'This statement needs linear combination and an accessible zero distinction. It needs no probability, scalar product or pre-existing occurrence law.', {'O3': 'S'}),
  ('Review Codex Sessions', 'shared-evidence (new branch)', 'cf2eac38b', 'R23-72', 'With an unbound sensor that moves with the copy the price is infinite.', {'O2': 'P'}),
- ('Review Symmetry and Entropy Papers', 'frontier-symmetry (paper 13)', '2897ceb24', 'R20-32', 'no dimension-independent testing depth works for the', {'O3': 'C'}),
- ('Ground in Obelisk research', 'pairfold-arithmetic (paper 13)', '468dae888', 'R20-42', 'One such operand suffices even when only positive sums may be formed after obtaining it.', {'O3': 'P'}),
- ('Papers / Review attached file', 'correspondences (10 to 12)', 'c81cebcb7', 'R23-10', 'The primitives determine the relevant central pair and compute the signed dual. They do not independently bind either to installed hardware.', {'O2': 'C', 'O3': 'D'}),
- ('Papers (cross)', 'papers-cross (Papers 11, new branch)', '1bf0a661d', 'R23-51', 'Two contacts admit opposite literal words of the same multiset and identical full signed effect exactly when the cross map has binary rank one.', {'O3': 'D'}),
- ('Explain current state and priorities', 'open-exploration (Finster 119 to 123)', 'a6b90b8cc', 'R26-92', 'This is a countermodel to determining contact composition by the geometric labels, even supplemented by the two internal hits in each rank.', {'O3': 'C'}),
- ('(coordinating lane)', 'joint-acquisition-frontier (Jan 1 notes)', '2f2a5a5c5', 'R24-05', 'no fixed k-ary check below full cycle length guarantees actual common-carrier rank', {'O3': 'C'}),
+ ('Review Symmetry and Entropy Papers', 'frontier-symmetry (paper 13)', '2897ceb24', 'R20-32', 'no dimension-independent testing depth works for the joint task of verifying that the complete signed action with role parity determines the literal under all compositions and reversals.', {'O3': 'C'}),
+ ('Ground in Obelisk research', 'pairfold-arithmetic (paper 13)', '468dae888', 'R20-42', 'One such operand suffices even when only positive sums may be formed after obtaining it. This assertion concerns expressible grades and their producing hits. It does not assert that their physical ports are present.', {'O3': 'D'}),
+ ('Review attached file (10, 11); nine-role gate (12)', 'correspondences (10 to 12)', 'c81cebcb7', 'R23-10', 'The primitives determine the relevant central pair and compute the signed dual. They do not independently bind either to installed hardware.', {'O2': 'C', 'O3': 'D'}),
+ ('Papers', 'papers-cross (Papers 11, new branch)', '1bf0a661d', 'R23-51', 'Two contacts admit opposite literal words of the same multiset and identical full signed effect exactly when the cross map has binary rank one.', {'O3': 'D'}),
+ ('Explain current state and priorities', 'open-exploration (Finster 119 to 126)', 'a6b90b8cc', 'R26-92', 'This is a countermodel to determining contact composition by the geometric labels, even supplemented by the two internal hits in each rank.', {'O3': 'C'}),
+ ('(coordinating lane)', 'joint-acquisition-frontier (Jan 1 notes)', '2f2a5a5c5', 'R24-42', 'This proves exactly ten usable roles (one paid extra witness) in this terminal-only current invariant-product observation menu, for the preannounced target.', {'O3': 'P'}),
  ('claude/obelisk-framework-walkthrough', 'framework (closure audit, steps 278 to 286)', '35ed93aaf', 'R26-03', 'None of this depends on c. But the literal sign is +1 for c = 0 and −1 for c = 1.', {'O3': 'C'}),
  ('claude/lincoln-primitive-closure-20270101', 'Lincoln lane (merged into the framework walkthrough)', '35ed93aaf', 'R26-24', 'No law that treats the two makers alike depends on it.', {'O3': 'C'}),
- ('claude/obl-language-walkthrough', 'obl-language', '6f099f1d6', 'R26-74', 'A sum of words would be a new construct.', {'O3': 'D'}),
+ ('claude/obl-language-walkthrough', 'obl-language', '6f099f1d6', 'R26-74', 'So no new primitive is needed for what the lift does.', {'O3': 'D'}),
  ('claude/charming-lamport-jwhw0a', 'Beal pick-up (joint closure)', '90f560d8b', 'R26-65', 'retrieving which order occurred needs a coherent reference exactly when M is all one.', {'O3': 'D'}),
  ('claude/obelisk-algorithm-walkthrough', 'the shared proof ledger', 'aa0f78587', 'R26-84', 'Take two histories with the same native state and opposite literal sign (ab and ba, or a·b and a*·b).', {'O2': 'C', 'O3': 'C'}),
  ('claude/turok-files', 'turok (Common 8, 9)', '4e4757ef9', 'R22-33', 'an order record between silent sides can only be supplied.', {'O3': 'S'}),
 ]
 NODES += [
- ('D-fixture', 'O3', 'countermodel', 'Jan 1: the actual rank-eight cycle is not the independent chart (marks sum to zero)', 'dawn (R21-07, R23-53; R25-06)', 'several lanes apart', ''),
+ ('D-fixture', 'O3', 'countermodel', 'Jan 1: the actual rank-eight cycle is not the independent chart (marks sum to zero); an all-one profile chart at rank eight with a supplied witness', 'dawn (R21-07, R23-53, R23-12; R25-06)', 'written; arithmetic; the lanes read each other', ''),
  ('D-order', 'O3', 'derived', 'Jan 1: given the cross matrix the phase is fixed; the order is the missing datum', 'dawn (R22-32, R22-33)', 'written', ''),
- ('D-oddring', 'O3', 'derived', 'Jan 1: same hits, opposite signs exactly on an odd ring of residents', 'dawn (R26-99; R24-33)', 'Lean (reported) and written', ''),
- ('D-rank1', 'O3', 'derived', 'Jan 1: opposite words with the same effect exactly at binary rank one', 'dawn (R23-51)', 'written, replay', ''),
- ('D-least', 'O3', 'price', 'Jan 1: least additions: an interleaving receipt, one retained child (ten roles), a sign carrier', 'dawn (R21-12, R23-41, R23-24)', 'written, in supplied menus', ''),
+ ('D-oddring', 'O3', 'derived', 'Jan 1: in a supplied signed lift, same hits give opposite signs exactly on an odd ring', 'dawn (R26-99; R24-33)', 'Lean (reported) and written', ''),
+ ('D-rank1', 'O3', 'derived', 'Jan 1: opposite words with the same effect exactly at binary rank one (signed-lift hypotheses)', 'dawn (R23-51, R24-46)', 'written, replay', ''),
+ ('D-least', 'O3', 'price', 'Jan 1: least additions in their models: interleaving receipt; retained child (ten roles); one act and one read bit; carrier (13 places on the bank)', 'dawn (R21-12, R23-41, R23-42, R26-13, R23-24, R23-45)', 'written, in supplied menus', ''),
  ('D-charge', 'O3', 'countermodel', 'Jan 1: charge-one wall: no scalar quarter turn from positive contacts; missing axes unreachable', 'dawn (R24-49, R25-10)', 'written', ''),
- ('D-shift', 'O2', 'price', 'Jan 1: shifts orthogonal to the square cost n-4 questions; clones stay invisible', 'dawn (R21-24)', 'written', ''),
+ ('D-shift', 'O2', 'price', 'Jan 1: in the local comparison model, shifts orthogonal to the square cost n-4 questions; clones stay invisible', 'dawn (R21-23, R21-24)', 'written', ''),
  ('D-excl', 'O2', 'countermodel', 'Jan 1: no built-in word grants the exclusivity a repair needs', 'dawn (R22-15)', 'written', ''),
- ('D-stop', 'O1', 'countermodel', 'Jan 1: two stopped-world proofs made apart agree', 'dawn (R25-02, R26-05)', 'Lean (reported)', ''),
- ('D-exp', 'O4', 'countermodel', 'Jan 1: completed histories do not fix the experienced measure', 'dawn (R21-30, R24-37)', 'written', ''),
- ('D-indep', 'all', 'countermodel', 'Jan 1: the four obligations are independent (seven models)', 'dawn (R25-05)', 'written', ''),
- ('D-clash', 'all', 'countermodel', 'Jan 1: two supplies can exclude each other (kept arm record vs the comparator)', 'dawn (R22-14)', 'written, one model', ''),
- ('D-nobound', 'O3', 'countermodel', 'Jan 1: no bounded test certifies literal composition; six calls for the binary record', 'dawn (R20-32, R20-31)', 'written', ''),
+ ('D-stop', 'O1', 'countermodel', 'Jan 1: axiom-free restatement (R25-02) and a written bridge (R26-05)', 'dawn (R25-02, R26-05)', 'Lean (reported); written', ''),
+ ('D-exp', 'O4', 'open', 'Jan 1: completed measure derived where nothing is undone; the experienced measure is not derived', 'dawn (R26-07, R21-30, R24-37)', 'written', ''),
+ ('D-indep', 'all', 'countermodel', 'Jan 1: at one cut, advance, payment, reference and comparison separate, except two definitional implications (no measure)', 'dawn (R25-05)', 'written, one model', ''),
+ ('D-clash', 'all', 'countermodel', 'Jan 1: in one model a kept arm record defeats the comparator unless its work is compensated (R22\'s reading: a clash)', 'dawn (R22-14)', 'written, one model', ''),
+ ('D-nobound', 'O3', 'countermodel', 'Jan 1: no fixed word length certifies literal descent (a global test exists); six calls for the fair label', 'dawn (R20-32, R20-31)', 'written', ''),
 ]
-EDGES += [('D-fixture', 'H-disc', 'restricts'), ('D-rank1', 'H-disc', 'refines'), ('D-order', 'P1-read', 'refines'), ('D-oddring', 'P1-blind', 'refines'), ('D-least', 'Q-join'), ('D-charge', 'Q'),
-          ('D-shift', 'Q'), ('D-excl', 'Q'), ('D-stop', 'O1-happen', 'agrees'), ('D-exp', 'R5-conv', 'refines'), ('D-stop', 'Q'), ('D-exp', 'Q'), ('D-indep', 'Q-join'), ('D-clash', 'Q-join'), ('D-nobound', 'Q-join')]
+EDGES += [('D-fixture', 'H-disc', 'restricts'), ('D-rank1', 'H-disc', 'refines'), ('D-order', 'P1-read', 'refines'), ('D-oddring', 'P1-blind', 'refines'), ('D-least', 'Q-join', 'agrees'), ('D-charge', 'Q', 'agrees'),
+          ('D-shift', 'Q', 'agrees'), ('D-excl', 'Q', 'agrees'), ('D-stop', 'O1-happen', 'agrees'), ('D-exp', 'R5-conv', 'refines'), ('D-stop', 'Q', 'agrees'), ('D-exp', 'Q', 'agrees'), ('D-indep', 'Q-join', 'agrees'), ('D-clash', 'Q-join', 'agrees'), ('D-nobound', 'Q-join', 'analogy')]
 EDGES = [e if len(e) == 3 else (e[0], e[1], 'rests') for e in EDGES]
 ids = {n[0] for n in NODES}; assert all(a in ids and b in ids for a, b, k in EDGES)
 # ---------------------------------------------------------------- data files
@@ -228,7 +228,7 @@ for r in RELEASES:
            '- **Result:** %s "%s" (%s)' % (r['headline'], r['quote'][0], r['quote'][1]), '- **Premises:** %s' % r['premises'], '- **Evidence:** %s' % r['evidence'],
            '- **Obligations:** %s.' % ('; '.join('%s %s' % (o, ROLE[r['roles'][o]]) for o in OBL if r['roles'].get(o)) or 'none of the four'),
            '- **Missing:** %s' % r['missing'], '- **Novelty:** %s' % r['novelty'], '- **Status change:** %s' % r['change'], '']
-md += ['# The lanes\' replies to the handoff (Jan 1, dawn round)', '', 'Read by readers R20 to R26 (`../backfill-20261231/readers/`); one key record per lane, quoted exactly. The section *The answers, obligation by obligation* of `../BACKFILL-20261231.md` section 9, and AUDIT.md section 6, give the rest.', '',
+md += ['# The lanes\' replies to the handoff (Jan 1, dawn round)', '', 'Read by readers R20 to R26 (`../backfill-20261231/readers/`); one key record per pinned lane (the Ellis lane is read with the framework), quoted exactly; corrected after audit N16. The section *The answers, obligation by obligation* of `../BACKFILL-20261231.md` section 9, and AUDIT.md section 6, give the rest.', '',
        '| Handoff section | Lane | Head | Key result | Obligations |', '|---|---|---|---|---|']
 for lab, lane, head, rid, q, roles in DAWN:
     md.append('| %s | %s | `%s` | "%s" (%s) | %s |' % (lab, lane, head, q, rid, '; '.join('%s %s' % (o, ROLE[roles[o]]) for o in OBL if roles.get(o))))
