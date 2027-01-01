@@ -26,7 +26,10 @@ def defw(name, expr, val):
     V[name] = val; say(f'word {name} = {expr}')
 def lit(name, s): defw(name, f'word("{s}")', word(s))
 def comm(a, b): return f'enact(enact(enact({a}, {b}), enact(enact({b}, {a}), "inv")), "sign")'
-def claim(expr, v): say(f'prove force(zero, 0, [{expr}], {v})')
+SEEN = set()
+def claim(expr, v):
+    line = f'prove force(zero, 0, [{expr}], {v})'
+    if line not in SEEN: SEEN.add(line); say(line)  # each claim once
 def other(a, b):
     v = B(V[a], V[b]); claim(comm(a, b), v); return v
 def question(a):
@@ -54,19 +57,21 @@ def level(M):
     return 'scalar -1' if M[0] else 'equal'
 
 say('# 55. Two contacts and the order of their lifts. Register: F15, F16, F18. Words: word, enact. With ../checks/Contact.lean')
-say('# (22 theorems) and ../checks/contact_checks.py; written by ../contact/emit_obl.py; see ../contact/CONTACT.md and DERIVATION')
+say('# (25 theorems) and ../checks/contact_checks.py; written by ../contact/emit_obl.py; see ../contact/CONTACT.md and DERIVATION')
 say('# step 35. A contact is two parents that are other: x, y (wire 1) and z, w. Its line is their fusion. The lift (x + y)/sqrt 2')
 say('# is a sum, not a word. lift_factor: it is x times the quarter turn by the line, so its action on a word g is')
 say('# x T(g) x^-1, where T(g) = line g if g is other to the line and g otherwise; every branch below is a claim. For each of')
 say('# the 16 tables M of cross comparisons: the pairs, the four comparisons, the four grades independent, the lines (private')
 say('# or not, other or not). Then where the two orders differ: stripes on a parent, checkerboards only on a word other to the')
-say('# fusion of the two lines, 1111 only by a root. Then ends of one chart, a meeting from silence, and the controls.')
+say('# fusion of the two lines, 1111 only by a root (its X pushed through signed quarter turns). Then ends of one chart,')
+say('# meetings from silence, own turns, and controls.')
 say('model Contact { case 1 }')
 say('read zero = [0]')
 for p in PROBES: lit(p, ''.join(('X' if p[1] == 'x' else 'Z') if k == int(p[2]) - 1 else 'I' for k in range(4)))
 lit('i1', 'iIIII')
 lit('x', 'XIII'); lit('y', 'ZIII'); defw('lx', 'enact(x, y)', mul(V['x'], V['y']))
-say('# Side 1: x and y are questions and other. With the probes on wires 1 and 2 they are independent of anything on wire 2 on')
+say('# Side 1: x and y are questions and other. The probes X, Z on wires 1 and 2 give a triangular table of comparisons with')
+say('# x, y, z, w below, so the four grades are independent for every table')
 question('x'); question('y'); other('x', 'y')
 for p in ('pz1', 'px1', 'pz2', 'px2'):
     for q in ('x', 'y'): other(p, q)
@@ -103,7 +108,7 @@ for M in itertools.product((0, 1), repeat=4):
                 t = word(''.join(s) + 'I')
                 if B(t, V[f'd{k}']): lit(f'o{k}', ''.join(s) + 'I'); break
             assert other(f'd{k}', f'o{k}') == 1
-            cands = ['x', f'o{k}']
+            cands = ['x', 'y', z, w, f'o{k}']
         for g in cands:
             a1 = act(lz, z, g, f'V{k}'); uv = act('lx', 'x', a1, 'U')
             b1 = act('lx', 'x', g, f'U{k}'); vu = act(lz, z, b1, 'V')
@@ -112,36 +117,50 @@ for M in itertools.product((0, 1), repeat=4):
             if L == 'stripe' and val == word('-IIII'):
                 say(f'# the two orders send {g} to opposite signs'); equal_sign(q, 1); break
             if L == 'checkerboard':
-                s = 0 if g == 'x' else 1
+                s = 0 if g in ('x', 'y', z, w) else 1
                 say(f'# the two orders agree on {g}' if s == 0 else f'# the two orders send the outside word {g} to opposite signs')
                 equal_sign(q, s)
     if L in ('scalar -1', 'equal'):
-        say(f'# root on wire 4. Four branch-conditioned parents x, {z}, x, {z}: the root\'s X goes to X times their')
-        say('# commutator. Rule of a branch-conditioned word v: X of the root -> X v; Z of the root stays; g -> g Z if g is other to v')
-        if 'xr' not in V: lit('xr', 'IIIX'); lit('zr', 'IIIZ')
+        if 'xr' not in V: lit('xr', 'IIIX'); lit('zr', 'IIIZ'); lit('mi1', '-iIIII')
         e = other('x', z)
-        r1 = e_mul('xr', 'x'); defw(f'r1_{k}', r1[0], r1[1])
-        # C_z on X_r x: X_r -> X_r z, x -> x Z^e
-        f = ['xr', z, 'x'] + (['zr'] if e else []); ex = e_mul(*f); defw(f'r2_{k}', ex[0], ex[1])
-        # C_x on X_r z x Z^e: X_r -> X_r x, z -> z Z^e, x -> x, Z -> Z
-        f = ['xr', 'x', z] + (['zr'] if e else []) + ['x'] + (['zr'] if e else []); ex = e_mul(*f); defw(f'r3_{k}', ex[0], ex[1])
-        # C_z on X_r x z Z^e x Z^e: X_r -> X_r z, x -> x Z^e, z -> z, Z -> Z
-        f = ['xr', z, 'x'] + (['zr'] if e else []) + [z] + (['zr'] if e else []) + ['x'] + (['zr', 'zr'] if e else [])
-        ex = e_mul(*f); defw(f'r4_{k}', ex[0], ex[1])
-        defw(f'rd{k}', f'enact(r4_{k}, enact(xr, "inv"))', mul(V[f'r4_{k}'], inv(V['xr'])))
+        say(f'# root on wire 4. A branch-conditioned word v is three signed quarter turns: by Z v (minus), by v, by Z (Z = the')
+        say('# root\'s Z). A signed quarter turn by m sends g to (+ or -) i m g if g is other to m, and leaves g if not. Each branch')
+        say(f'# is a claim. The root\'s X goes through branch-conditioned x, {z}, x, {z}, and ends as +X or -X.')
+        def sturn(m, sgn, g, tag):
+            t = f'{tag}'
+            if other(m, g): defw(t, f'enact({"i1" if sgn > 0 else "mi1"}, {m}, {g})', mul(mul(V['i1' if sgn > 0 else 'mi1'], V[m]), V[g]))
+            else: defw(t, g, V[g])
+            return t
+        def branch(v, g, tag):
+            zv = f'zm_{v}'
+            if zv not in V: defw(zv, f'enact(zr, {v})', mul(V['zr'], V[v]))
+            a = sturn(zv, -1, g, tag + 'a'); b_ = sturn(v, 1, a, tag + 'b'); return sturn('zr', 1, b_, tag + 'c')
+        g = 'xr'
+        for j, v in enumerate(('x', z, 'x', z)): g = branch(v, g, f'r{k}_{j}')
+        defw(f'rd{k}', f'enact({g}, enact(xr, "inv"))', mul(V[g], inv(V['xr'])))
         say(f'# the root reads {"-1: the two orders of the lifts differ by the sign" if e else "+1: the two orders are equal"}')
         equal_sign(f'rd{k}', e)
-        defw(f'mp{k}', 'enact(zr, x)', mul(V['zr'], V['x']))
-        say('# the meeting charge Z x is other to the root\'s X and to y: the root must take a port to the contact')
-        other(f'mp{k}', 'xr'); other(f'mp{k}', 'y')
-        say('# control: without meetings the root is silent to both contacts, so no step of theirs moves its X')
+        say(f'# one contact is enough: x branch-conditioned twice, {z} acting in both branches (conjugation by {z}). After the')
+        say(f'# first, the root\'s charge is other to {z} exactly when the contacts share the port: the port passes on (step 32)')
+        g = branch('x', 'xr', f's{k}_0')
+        assert other(g, z) == e
+        defw(f's{k}_1', f'enact({z}, {g}, enact({z}, "inv"))', mul(mul(V[z], V[g]), inv(V[z])))
+        g = branch('x', f's{k}_1', f's{k}_2')
+        defw(f's{k}_3', f'enact({z}, {g}, enact({z}, "inv"))', mul(mul(V[z], V[g]), inv(V[z])))
+        defw(f'sd{k}', f'enact(s{k}_3, enact(xr, "inv"))', mul(V[f's{k}_3'], inv(V['xr'])))
+        equal_sign(f'sd{k}', e)
+        say('# the meeting charge Z x is other to the root\'s X and to y: the root takes a port to contact 1')
+        other('zm_x', 'xr'); other('zm_x', 'y')
+        say('# control, by construction: a root that never meets is silent to both contacts, and stays so (no_port_from_silence)')
         for q in ('x', 'y', z, w): other('xr', q)
         if e:
-            say('# control: the opposite-signed parent -x gives the same comparison and the same action on z')
-            lit('xm', '-XIII'); other('xm', z)
-            defw('cm', f'enact(enact(xm, {z}, enact(xm, "inv")), enact(enact(x, {z}, enact(x, "inv")), "inv"))',
-                 mul(mul(mul(V['xm'], V[z]), inv(V['xm'])), inv(mul(mul(V['x'], V[z]), inv(V['x'])))))
-            equal_sign('cm', 0)
+            say('# control: the source -x in place of x has the same comparisons, and the root reads the same. So the reading')
+            say('# depends on the comparisons only, and cannot tell this substitute from the original')
+            lit('xm', '-XIII'); question('xm')
+            g = branch('xm', 'xr', 'm0'); defw('m1', f'enact({z}, {g}, enact({z}, "inv"))', mul(mul(V[z], V[g]), inv(V[z])))
+            g = branch('xm', 'm1', 'm2'); defw('m3', f'enact({z}, {g}, enact({z}, "inv"))', mul(mul(V[z], V[g]), inv(V[z])))
+            defw('md', 'enact(m3, enact(xr, "inv"))', mul(V['m3'], inv(V['xr'])))
+            equal_sign('md', e)
 assert counts == {'lines other': 8, 'stripe': 4, 'checkerboard': 2, 'scalar -1': 1, 'equal': 1}
 
 say('# Ends of one chart (step 32): g1, g2 on one side, g3, g4 on the other, all six pairs other. The lines g1 g2 and g3 g4')
@@ -170,4 +189,15 @@ lit('b2', 'ZYII'); question('b2'); assert other('b2', 'x') == 1 and other('b2', 
 defw('x2', 'enact(i1, x, b2)', mul(mul(V['i1'], V['x']), V['b2'])); question('x2'); assert other('x2', 'y') == 1
 got = tuple(other(a, q) for a in ('x2', 'y') for q in ('z0000', 'w0000')); assert got == (1, 1, 0, 0)
 defw('l2', 'enact(x2, y)', mul(V['x2'], V['y'])); assert other('l2', 'z0000') == 1
+say('# A go-between other to x and z only (ZZI) makes table 1000: one port. The sides\' own turns then give 1111 (y turned by')
+say('# the new x, w turned by z): own turns change the table, not the number of ports')
+lit('b3', 'ZZII'); question('b3')
+assert [other('b3', q) for q in ('x', 'y', 'z0000', 'w0000')] == [1, 0, 1, 0]
+defw('x3', 'enact(i1, x, b3)', mul(mul(V['i1'], V['x']), V['b3'])); question('x3')
+assert tuple(other(a, q) for a in ('x3', 'y') for q in ('z0000', 'w0000')) == (1, 0, 0, 0)
+assert other('x3', 'y') == 1
+defw('y3', 'enact(i1, x3, y)', mul(mul(V['i1'], V['x3']), V['y'])); question('y3')
+defw('w3', 'enact(i1, z0000, w0000)', mul(mul(V['i1'], V['z0000']), V['w0000'])); question('w3')
+assert other('x3', 'y3') == 1 and other('z0000', 'w3') == 1
+assert tuple(other(a, q) for a in ('x3', 'y3') for q in ('z0000', 'w3')) == (1, 1, 1, 1)
 print('\n'.join(out))

@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 COL = {'grades': '#84b9f3', 'parent sign': '#338ced', 'bare port': '#1b64be', 'scalar': '#0e3d7e', 'none': '#efefef'}
 INK = {'grades': '#191919', 'parent sign': '#ffffff', 'bare port': '#ffffff', 'scalar': '#ffffff', 'none': '#191919'}
 SEES = {'grades': 'turn on grades', 'parent sign': 'a signed word of the two sides', 'bare port': 'a word from outside, other to the fusion of the lines',
-        'scalar': 'only a root that meets both contacts', 'none': 'nothing: the orders are equal'}
+        'scalar': 'no action of the orders on a word; only a root that meets a contact', 'none': 'nothing: the orders are equal'}
 def row(M):
     m11, m12, m21, m22 = M
     det = (m11 & m22) ^ (m12 & m21); rank = 0 if not any(M) else (2 if det else 1)
@@ -51,7 +51,7 @@ for i, (lvl, n) in enumerate((('grades', 8), ('parent sign', 4), ('bare port', 2
     lx = 24 + i * 160
     b += f"<rect x='{lx}' y='{ly}' width='14' height='14' rx='3' fill='{COL[lvl]}' stroke='#666666' stroke-width='0.5'/>" + text(lx + 20, ly + 12, f'{lvl} ({n})', 13)
 b += text(24, 620, 'Seen by: grades - turn alone; parent sign - signed words of the two sides; bare port - only a word from outside,', 12, '#666666')
-b += text(24, 637, 'other to the fusion of the two lines; scalar - only a root that meets both contacts; none - equal. Contact.lean: level_counts.', 12, '#666666')
+b += text(24, 637, 'other to the fusion of the two lines; scalar - only a root; none - equal. Counts: Contact.lean level_counts; places: contact_checks.py line 4.', 12, '#666666')
 open(os.path.join(HERE, 'plate-1-atlas.svg'), 'w').write(svg(824, 656, b, 'Sixteen tables'))
 
 # Plate 2: ends and lines
@@ -88,10 +88,10 @@ for i, (lbl, y) in enumerate((('x', 150), ('z', 210), ('x', 150), ('z', 210))):
 b += f"<rect x='730' y='72' width='80' height='36' rx='6' fill='#0e3d7e'/>" + text(770, 95, 'read X', 13, '#ffffff', 'middle', '600')
 b += text(24, 262, 'Both lines private (tables 0000 and 1111): the two orders of the lifts, put in two branches of the root, are the two orders', 13)
 b += text(24, 282, 'of the parents put in the branches, after turns by both lines that need no branch (rooted_factor, in any ring).', 13)
-b += text(24, 302, 'A branch-conditioned word is three turns: by the word, by the root Z and by the meeting charge Z x (or Z z).', 13)
-b += text(24, 322, 'The root X, forced +1 at the start, ends as (-1)^M X: +1 for 0000, -1 for 1111 (55-Contact.obl, exact).', 13)
-b += text(24, 346, 'The meeting charges are other to the root X and to the contacts: the root must take a port. Without them it is silent', 13, '#666666')
-b += text(24, 366, 'and reads +1 on both tables. A branch-conditioned quarter turn is not a turn: it would send the root X to two grades.', 13, '#666666')
+b += text(24, 302, 'A branch-conditioned word v is three signed quarter turns: by Z v (minus), by v, by Z. Every branch is a claim.', 13)
+b += text(24, 322, 'The root X ends as (-1)^M X: +1 for 0000, -1 for 1111 (55-Contact.obl: through the turns; line 9: on the sums).', 13)
+b += text(24, 346, 'One contact is enough: x twice in a branch, z in both branches. The port passes on to contact 2. With no meeting the root', 13, '#666666')
+b += text(24, 366, 'is silent and stays so. A branch-conditioned quarter turn is not a turn: it would send the root X to two grades.', 13, '#666666')
 open(os.path.join(HERE, 'plate-3-root.svg'), 'w').write(svg(850, 390, b, 'Rooted comparison'))
 
 # Plate 4: meetings from silence
@@ -105,8 +105,8 @@ for k, r in enumerate(ones):
     b += text(gx + 8, gy + 74, r['table'] + '  ' + r['level'], 11, INK[r['level']])
 b += text(24, 284, 'A go-between b acts on the parents of side 1 it is other to. The table becomes S b^T: S = which parents it acts on,', 13)
 b += text(24, 304, "b^T = its comparisons with z, w (meeting, one_meeting). So one meeting reaches exactly 0000 and the 9 one-port tables.", 13)
-b += text(24, 324, '1111 needs b other to all four parents, acting on both. If b is other to both parents of a pair and acts on one, the', 13)
-b += text(24, 344, 'pair breaks (pair_breaks). A meeting adds at most one port (meeting_rank): the 6 two-port tables need two meetings.', 13)
-b += text(24, 364, 'Turns by the sides\' own charges never leave 0000 (no_sign_from_silence): no order difference comes from silence.', 13)
+b += text(24, 324, 'In one meeting, 1111 needs b other to all four parents, acting on both. If b is other to both parents of a pair, it', 13)
+b += text(24, 344, 'breaks the pair exactly when it acts on one (pair_breaks). A meeting adds at most one port: two-port tables need two.', 13)
+b += text(24, 364, 'Own turns never leave 0000, and never change the number of ports; with one port they can always reach 1111.', 13)
 open(os.path.join(HERE, 'plate-4-meeting.svg'), 'w').write(svg(840, 390, b, 'Meetings from silence'))
 print('wrote 4 plates and table.json:', len(ROWS), 'rows')

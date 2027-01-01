@@ -62,7 +62,7 @@ Agent-written, 2026-12-24 to 26. Forty-nine programs, in the 32-word language, r
 | `52-Ports` | Two runs of step 32's procedure in words on three wires, in different orders and with one side written two ways: two ports each time, and the same private charges | F15, F16 | |
 | `53-Counts` | Three wires: asking a free X X costs exactly one old answer of the start; two bare ports met by one outside charge become an inner pair, and become bare again | F15, F16 | |
 | `54-Copy` | A state and its copy: one draw is never other to itself; a forced state is never other to its copy; one that is not forced can be, and the first answer does not settle it | F1, F2, F15, F16 | |
-| `55-Contact` | Two contacts: all 16 tables of cross comparisons on three wires, where the two orders of the lifts differ, ends of one chart, a meeting from silence, and a root that reads the sign | F15, F16, F18 | 35 |
+| `55-Contact` | Two contacts: all 16 tables of cross comparisons on three wires, where the two orders of the lifts differ, ends of one chart, meetings from silence and own turns, and a root that reads the sign through signed quarter turns | F15, F16, F18 | 35 |
 
 ## What was proved here before, and by whom it should be credited
 
@@ -650,14 +650,15 @@ Left in steps 19 to 28, not proved: the readings (sovereign, private, no common 
 
 ## Two contacts and the order of their lifts (step 35)
 
-The Dec 31 peer proofs (coherent contact cover, mixed-sign concurrency, pinned at 32e210f9) lift a contact x, y to (x + y)/√2 and ask when two lifts commute up to a sign. Step 35 reads this in the derivation's words (`../checks/Contact.lean`, 22 theorems; `55-Contact`; `../checks/contact_checks.py`; `../contact/CONTACT.md`).
+The Dec 31 peer proofs (coherent contact cover, mixed-sign concurrency, pinned at 32e210f9) lift a contact x, y to (x + y)/√2 and ask when two lifts commute up to a sign. Step 35 reads this in the derivation's words (`../checks/Contact.lean`, 25 theorems; `55-Contact`; `../checks/contact_checks.py`, 12 lines; `../contact/CONTACT.md`).
 
 - **The lift** is not a word, but it is the parent times the quarter turn by the line (`lift_factor`), so its action is `enact` and comparisons.
-- **The criterion**: equal up to a sign exactly when both lines are private (`private_iff_constant`, `orders_by_parents`); the sign is one parent of each side against the other.
-- **Five places** for the difference: grades (8 tables), a parent's sign (4), a bare port of the joint side (the 2 checkerboards, `delta_silent`), the scalar (1111), nowhere (0000) (`level_counts`).
-- **Steps 29, 32, 33**: sides holding disjoint ends share exactly one port and silent lines (`ends_one_port`, `ends_lines_silent`); silent sides stay silent (`no_sign_from_silence`); one meeting makes exactly the one-port tables, 1111 only through a go-between other to all four parents (`one_meeting`, `from_silence`, `pair_breaks`, `meeting_rank`).
-- **The rooted comparison**: only the parents need a branch (`rooted_factor`); a branch-conditioned word is three turns; the root reads +1 or −1 and must take a port to each contact; a global sign alone is never read (`global_sign_hidden`).
-- **In .obl** (`55-Contact`, 477 claims): all 16 tables on three wires with their relations and independence proved; stripes and checkerboards with the two orders computed in words; the root on wire 4 for 0000 and 1111; ends g1 to g4; a meeting from silence; controls (the opposite-signed parent, no root).
+- **The criterion**: if the two lines differ, equal up to a sign exactly when both lines are private (`private_iff_constant`, `orders_by_parents`); the sign is one parent of each side against the other. With equal lines it fails.
+- **Five places** for the difference, for given parents: grades (8 tables), a parent's sign (4), a bare port of the joint side (the 2 checkerboards, `delta_silent`), the scalar (1111), nowhere (0000) (classes: `level_counts`).
+- **The number of ports decides**: own choices of parents never change it (`own_rank`); 1111 is reachable exactly with one port (`sign_needs_one_port`); two ports never give a sign (`two_ports_no_sign`).
+- **Steps 29, 32, 33**: sides holding disjoint ends share one port and silent lines (`ends_one_port`, `ends_lines_silent`), and give 1111 when all four parents are odd; silent sides get no sign from their own turns (`no_sign_from_silence`); one meeting makes exactly the tables with at most one port (`meeting`, `one_meeting`, `from_silence`, `pair_breaks`, `meeting_rank`).
+- **The rooted comparison**: only the parents need a branch (`rooted_factor`); a branch-conditioned word is three signed quarter turns; the root reads +1 or −1 and needs to meet one contact; no action of the orders alone reads the sign (`global_sign_hidden`).
+- **In .obl** (`55-Contact`, 611 claims, each once): all 16 tables on three wires with their relations and independence proved; stripes and checkerboards with the two orders computed in words; the root's X pushed through signed quarter turns for 0000 and 1111, also with one contact; ends g1 to g4; meetings from silence and own turns to 1111; the substitute −x, which the root cannot tell apart.
 
 ## What could not be written in .obl
 

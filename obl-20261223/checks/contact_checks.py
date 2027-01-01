@@ -7,17 +7,28 @@
 #  3 the same iff both lines are private (each side's line silent to the other side's parents);
 #  4 where the difference lives: 8 tables with the lines other (grades differ), 4 stripes (a parent's signed image differs),
 #    2 checkerboards (the orders agree on every word made of the four parents, and differ on an outside word other to the
-#    fusion of the two lines, a bare port of the joint side), 1111 (scalar -1), 0000 (equal); checked on all 256 words;
+#    fusion of the two lines, a bare port of the joint side; there (x+y)(z+w) = c (z+w)(x+y) times that fusion), 1111
+#    (scalar -1), 0000 (equal); checked on all 64 words of three wires;
 #  5 ports (step 32's take-off, run) = rank of M; the joint side's inner pairs and bare ports (step 33);
 #  6 the lift is the parent times the quarter turn by the line, and its action on words is that of the parent and the turn;
-#  7 disjoint ends of one chart: sides holding ends share exactly one port, whatever the sizes, and their line lifts commute
-#    while their end lifts anticommute; sides holding only lines share no port;
-#  8 one meeting from silence reaches exactly the 9 one-port tables; 1111 needs a go-between other to all four parents that
-#    acts on both parents of one side; two meetings reach all 16; own turns never leave 0000;
-#  9 the rooted comparison: four branch-conditioned parent meetings send the root's X to +X or -X by the constant table;
-#    the branch-conditioned lift orders factor as branch-conditioned parents times unconditioned line turns; a
-#    branch-conditioned quarter turn is not a turn; without the meetings the root learns nothing;
-# 10 controls: the opposite-signed parent gives the same verdicts; dependent grades can make a checkerboard scalar.
+#  7 disjoint ends of one chart: sides holding ends share exactly one port, for every pair of sizes that fits in 8 ends, and
+#    their end lifts anticommute while their line lifts commute; sides holding only lines share no port;
+#  8 meetings (a go-between acts on the parents of side 1 it is other to, and not on side 2): one from silence reaches exactly 0000 and the 9 one-port tables; in one meeting 1111 needs a go-between other to
+#    all four parents acting on both; a go-between other to both parents breaks the pair iff it acts on one; two meetings
+#    reach all 16, and 1111 also without a go-between other to all four; a turn by b on everything keeps 0000; own turns too;
+#  9 the rooted comparison: branch-conditioned x, z, x, z send the root's X to +X or -X by the constant table, and so do
+#    x twice with z in both branches (one contact is enough); the branch-conditioned lift orders factor as
+#    branch-conditioned parents times unconditioned line turns; a branch-conditioned word v is exactly three signed quarter
+#    turns (by Z v with minus, by v, by Z), with signs; a branch-conditioned quarter turn is not a turn; a root that never
+#    meets is silent by construction, and both orders leave its X as it is;
+# 10 controls: the reading depends only on comparisons, so the substituted source -x gives the same reading (it cannot be
+#    told apart); the lift's own action does change; dependent grades can make a checkerboard scalar;
+# 11 what the table depends on: each side may take any two of its three charges as parents (what its own turns reach). The
+#    number of ports never changes; silent sides always give 0000; one port always allows 1111; two ports never give a
+#    constant table. So whether the orders can differ by a sign depends on the number of ports alone. On ends of one chart
+#    the table is (parents of side 1 odd or not) x (parents of side 2 odd or not), so 1111 needs all four parents odd;
+# 12 the criterion needs only that the two lines differ: on all contacts on 2 wires (one sign per parent; line 2 has the
+#    signs), it fails only when the lines have the same grade.
 import itertools
 from fractions import Fraction as Fr
 
@@ -167,6 +178,8 @@ for M in PATS:
         delta = mul(lx, lz)
         ok4 &= not span_differs and any_differs and all(B(delta, v) == 0 for v in (x, y, z, w))
         ok4 &= all((a == b) == (B(delta, g) == 0) for g in all_words(N) for a, b in [orders(g)])
+        cs = [c for c in (1, -1) if UV == sscale(smul(VU, W(delta)), c)]
+        ok4 &= cs == [(-1) if M == (0, 1, 1, 0) else 1]
     elif L == 'scalar -1': ok4 &= not any_differs and UV == sscale(VU, -1)
     else: ok4 &= UV == VU
 print('4 where the two orders differ: counts', dict(sorted(count.items())), 'each as stated, on all', 4 ** N, 'words:', ok4 and count == {'lines other': 8, 'stripe': 4, 'checkerboard': 2, 'scalar -1': 1, 'equal': 1})
@@ -232,7 +245,7 @@ h = lambda a, b: mul((1, (0,) * 4, (0,) * 4), mul(a, b))  # i a b: the line made
 la, la2, lb, lb2 = h(e[0], e[1]), h(e[0], e[2]), h(e[4], e[5]), h(e[4], e[6])
 ok7 &= B(la, la2) == 1 and B(lb, lb2) == 1 and mul(la, la)[0] == 0
 ok7 &= smul(lift(1, la, 1, la2), lift(1, lb, 1, lb2)) == smul(lift(1, lb, 1, lb2), lift(1, la, 1, la2))
-print('7 disjoint ends: one port for all sizes 1..7 by 1..7, none between their lines; end lifts anticommute, line lifts commute:', ok7)
+print('7 disjoint ends: one port for every pair of sizes that fits in 8 ends, none between their lines; end lifts anticommute, line lifts commute:', ok7)
 
 # 8 meetings
 ok8 = True; reach1 = set(); broken = 0
@@ -246,6 +259,7 @@ for b in all_words(N):
         ok8 &= mul(x1, x1) == word('III') and mul(y1, y1) == word('III')
         if B(x1, y1) == 0:  # a go-between other to both parents that acts on one only: the pair goes silent (step 33)
             broken += 1; ok8 &= Sx != Sy and B(bw, x) == B(bw, y) == 1; continue
+        if Sx != Sy and B(bw, x) == B(bw, y) == 1: ok8 = False  # the converse: it must have broken
         M1 = (B(x1, z), B(x1, w), B(y1, z), B(y1, w)); reach1.add(M1)
         if M1 == (1, 1, 1, 1): ok8 &= Sx and Sy and all(B(bw, v) for v in (x, y, z, w))
 ok8 &= reach1 == {M for M in PATS if rank2(M) <= 1} and broken > 0
@@ -259,6 +273,16 @@ for b1, b2 in itertools.product(list(all_words(N)), repeat=2):
                 kept &= B(v[0], v[1]) == 1
             if kept: reach2.add((B(v[0], z), B(v[0], w), B(v[1], z), B(v[1], w)))
 ok8 &= reach2 == set(PATS)
+# 1111 in two meetings, neither go-between other to all four parents when it acts
+b1, b2 = word('ZYI'), word('YYI')
+v = [mul((1, (0,) * N, (0,) * N), mul(x, b1)), y]
+ok8 &= not all(B(b1, p) for p in (x, y, z, w)) and B(v[0], v[1]) == 1
+ok8 &= not all(B(b2, p) for p in (v[0], v[1], z, w))
+v = [mul((1, (0,) * N, (0,) * N), mul(p, b2)) if B(b2, p) else p for p in v]
+ok8 &= B(v[0], v[1]) == 1 and (B(v[0], z), B(v[0], w), B(v[1], z), B(v[1], w)) == (1, 1, 1, 1)
+# a turn by b on everything (both sides) keeps every comparison: no port
+bb = word('YYI'); tb = lambda g: mul((1, (0,) * N, (0,) * N), mul(bb, g)) if B(bb, g) else g
+ok8 &= all(B(tb(a), tb(c)) == B(a, c) for a in (x, y) for c in (z, w))
 # own turns: side 1 turned by its own charges, side 2 by its own, in any order: the table stays 0000
 own1 = [x, y, mul(x, y)]; own2 = [z, w, mul(z, w)]
 def turn(a, g): return mul(a, g) if B(a, g) else g
@@ -268,7 +292,7 @@ for seq in itertools.product(range(6), repeat=4):
         a = (own1 + own2)[s]
         v = [turn(a, p) if (s < 3) == (k < 2) else p for k, p in enumerate(v)]
     ok8 &= (B(v[0], v[2]), B(v[0], v[3]), B(v[1], v[2]), B(v[1], v[3])) == (0, 0, 0, 0)
-print('8 meetings that keep both pairs: one from 0000 reaches exactly 0000 and the 9 one-port tables, 1111 only by a go-between other to all four acting on both; two reach all 16; a go-between other to both parents acting on one breaks the pair; own turns keep 0000:', ok8, len(reach1), len(reach2), broken)
+print('8 meetings that keep both pairs: one from 0000 reaches exactly 0000 and the 9 one-port tables; in one meeting 1111 needs a go-between other to all four acting on both; other to both parents, it breaks the pair iff it acts on one; two reach all 16, and 1111 also without an all-four go-between; a turn on everything and own turns keep 0000:', ok8, len(reach1), len(reach2), broken)
 
 # 9 the rooted comparison (root = wire N of N+1)
 def up(v): return (v[0], v[1] + (0,), v[2] + (0,))
@@ -286,6 +310,11 @@ for M in PATS:
         A = W(Xr)
         for c in C: A = conj(c, c, A)  # each branch-conditioned parent is its own inverse
         ok9 &= A == W(Xr, (-1) ** M[0])
+        A = W(Xr)
+        for c in [ctrl(W(p)), W(q), ctrl(W(p)), W(q)]: A = conj(c, c, A)  # one contact is enough
+        ok9 &= A == W(Xr, (-1) ** M[0])
+        Uu, Vv = lift(1, x, 1, y), lift(1, z, 1, w)  # a root that never meets: both orders leave its X as it is
+        ok9 &= sscale(smul(smul(smul(Uu, Vv), W(Xr)), smul(Vv, Uu)), Fr(1, 4)) == W(Xr) == sscale(smul(smul(smul(Vv, Uu), W(Xr)), smul(Uu, Vv)), Fr(1, 4))
         # branch-conditioned lift orders = branch-conditioned parents times unconditioned line turns
         U, V = lift(1, x, 1, y), lift(1, z, 1, w); Lx, Lz = mul(x, y), mul(z, w)
         left = sadd(smul(P0, smul(U, V)), smul(P1s, smul(V, U)))
@@ -304,33 +333,74 @@ ok9 &= smul(Q, Qd) == sscale(one(n1), 2)
 # C = P0 + P1 Q / sqrt 2 sends X_r to X_r (P0 Q + P1 Qd) / sqrt 2, since X_r P0 = P1 X_r; here sqrt 2 times that image:
 img = smul(W(Xr), sadd(smul(P0, Q), smul(P1s, Qd)))
 ok9 &= as_word(img, n1) is None and img == sadd(W(Xr), W(mul(Xr, mul(Zr, mul(x, y)))))
-# a branch-conditioned word v is three turns, by v, by the root's Z and by the meeting charge Z v: on grades, for every word
-def tr(a, g): return (g[0], tuple(u ^ v for u, v in zip(g[1], a[1])), tuple(u ^ v for u, v in zip(g[2], a[2]))) if B(a, g) else g
+# a branch-conditioned word v is exactly three signed quarter turns, with signs: T = (1 + i Z)(1 + i v)(1 - i Z v), and
+# T g T^dagger / 8 = C_v g C_v for every word g of four wires
+def Rq(m, sg): return sadd(one(n1), S(((Fr(0), Fr(sg)), m)))
 for v in (up(fixture((1, 1, 1, 1))[0]), up(fixture((1, 1, 1, 1))[2])):
-    for g in all_words(n1):
-        three = tr(mul(Zr, v), tr(Zr, tr(v, g)))
-        rule = mul(g, v) if B(g, Zr) else g  # X of the root picks up v ...
-        rule = mul(rule, Zr) if B(g, v) and not B(g, Zr) else rule  # ... a system word other to v picks up Z
-        if B(g, Zr) and B(g, v): rule = mul(rule, Zr)
-        ok9 &= grade(three) == grade(rule)
+    T = smul(smul(Rq(Zr, 1), Rq(v, 1)), Rq(mul(Zr, v), -1)); Td = smul(smul(Rq(mul(Zr, v), 1), Rq(v, -1)), Rq(Zr, -1))
+    Cv = ctrl(W(v))
+    ok9 &= all(sscale(smul(smul(T, W(g)), Td), Fr(1, 8)) == smul(smul(Cv, W(g)), Cv) for g in all_words(n1))
 # without the meetings: the root is silent to every system word, so no system step moves its X
 ok9 &= all(B(Xr, up(g)) == 0 for g in all_words(N))
-print('9 rooted comparison: root X -> (-1)^M X by four branch-conditioned parents; factorization holds exactly for the 2 constant tables; a branch-conditioned word is three turns (on grades); a branch-conditioned quarter turn is not a turn; no meeting, no reading:', ok9)
+print('9 rooted comparison: root X -> (-1)^M X by branch-conditioned x, z, x, z, and by x twice with z in both branches; factorization exact for the 2 constant tables only; a branch-conditioned word is exactly three signed quarter turns; a branch-conditioned quarter turn is not a turn; a root that never meets keeps its X under both orders:', ok9)
 
 # 10 controls
 ok10 = True
-for M in PATS:
-    x, y, z, w = fixture(M); xm = ((x[0] + 2) % 4, x[1], x[2])
-    const = len(set(M)) == 1
-    for (p, pp) in ((x, xm),):
-        U1, U2, V = lift(1, p, 1, y), lift(1, pp, 1, y), lift(1, z, 1, w)
-        l1 = [l for l in (1, -1) if smul(U1, V) == sscale(smul(V, U1), l)]
-        l2 = [l for l in (1, -1) if smul(U2, V) == sscale(smul(V, U2), l)]
-        ok10 &= l1 == l2
-        ok10 &= all(mul(mul(p, g), inv(p)) == mul(mul(pp, g), inv(pp)) for g in all_words(N))
+for M in ((0, 0, 0, 0), (1, 1, 1, 1)):
+    x, y, z, w = (up(v) for v in fixture(M)); xm = ((x[0] + 2) % 4, x[1], x[2])
+    reads = []
+    for p in (x, xm):
+        A = W(Xr)
+        for c in [ctrl(W(p)), W(z), ctrl(W(p)), W(z)]: A = conj(c, c, A)
+        reads.append(A)
+    ok10 &= reads[0] == reads[1] == W(Xr, (-1) ** M[0])  # the substitute -x: the same reading
+    ok10 &= as_word(act(lift(1, x, 1, y), x), n1) != as_word(act(lift(1, xm, 1, y), x), n1)  # but the lift's action differs
 # dependent grades: x = X1, y = Z1, z = X1 X2, w = Z1 X2: the lines coincide, M is a checkerboard, yet the orders differ by a sign only
 x, y, z, w = word('XII'), word('ZII'), word('XXI'), word('ZXI')
 M = (B(x, z), B(x, w), B(y, z), B(y, w))
 U, V = lift(1, x, 1, y), lift(1, z, 1, w)
 ok10 &= M == (0, 1, 1, 0) and not indep([x, y, z, w]) and any(smul(U, V) == sscale(smul(V, U), l) for l in (1, -1))
-print('10 the opposite-signed parent gives the same verdicts and the same action; dependent grades make checkerboard 0110 scalar:', ok10)
+print('10 the substituted source -x gives the same root reading, though the lift acts differently; dependent grades make checkerboard 0110 scalar:', ok10)
+
+# 11 what the table depends on
+def reparents(p, q):
+    ch = [p, q, mul((1, (0,) * len(p[1]), (0,) * len(p[1])), mul(p, q))]  # i p q, a question when p, q are other
+    return list(itertools.permutations(ch, 2))
+ok11 = True; seen = {0: set(), 1: set(), 2: set()}
+for M in PATS:
+    x, y, z, w = fixture(M); r = rank2(M)
+    for a, b in reparents(x, y):
+        for c, d in reparents(z, w):
+            ok11 &= B(a, b) == 1 and B(c, d) == 1 and mul(a, a) == word('III') and mul(c, c) == word('III')
+            t = (B(a, c), B(a, d), B(b, c), B(b, d)); seen[r].add(t); ok11 &= rank2(t) == r
+ok11 &= seen[0] == {(0, 0, 0, 0)} and (1, 1, 1, 1) in seen[1] and not any(len(set(t)) == 1 for t in seen[2])
+# the go-between ZZI makes 1000 from 0000 (other to x and z only); own turns then make 1111
+x, y, z, w = fixture((0, 0, 0, 0)); bz = word('ZZI'); i_ = (1, (0,) * N, (0,) * N)
+x1 = mul(i_, mul(x, bz)); ok11 &= (B(x1, z), B(x1, w), B(y, z), B(y, w)) == (1, 0, 0, 0)
+y1 = mul(i_, mul(x1, y)); w1 = mul(i_, mul(z, w))  # y turned by x1, w turned by z
+ok11 &= B(x1, y1) == 1 and B(z, w1) == 1 and (B(x1, z), B(x1, w1), B(y1, z), B(y1, w1)) == (1, 1, 1, 1)
+# ends of one chart: the table is parity x parity
+E8 = ends(4); odd = lambda S_: len(S_) % 2
+def prod(S_):
+    g = word('IIII')
+    for k in S_: g = mul(g, E8[k])
+    return g  # a product of ends; its phase does not change any comparison
+subsA = [S_ for r_ in (1, 2, 3) for S_ in itertools.combinations(range(4), r_)]
+subsB = [S_ for r_ in (1, 2, 3) for S_ in itertools.combinations(range(4, 8), r_)]
+for SA in subsA:
+    for SB in subsB:
+        ok11 &= B(prod(SA), prod(SB)) == (odd(SA) & odd(SB))
+print('11 re-parenting keeps the number of ports; 0 ports: always 0000; 1 port: 1111 reachable (also by own turns after a meeting with ZZI); 2 ports: never constant; on ends the table is parity x parity:', ok11, {r: len(v) for r, v in seen.items()})
+
+# 12 distinct lines suffice
+n = 2
+Q = [(sum(a & b for a, b in zip(xs, zs)) % 4, xs, zs) for xs in itertools.product((0, 1), repeat=n) for zs in itertools.product((0, 1), repeat=n) if any(xs) or any(zs)]
+pairs = [(a, b) for a in Q for b in Q if B(a, b) == 1]
+tot = fail = fail_distinct = 0
+for x, y in pairs:
+    for z, w in pairs:
+        tot += 1; M = (B(x, z), B(x, w), B(y, z), B(y, w))
+        U, V = lift(1, x, 1, y), lift(1, z, 1, w); UV, VU = smul(U, V), smul(V, U)
+        if any(UV == sscale(VU, l) for l in (1, -1)) != (len(set(M)) == 1):
+            fail += 1; fail_distinct += grade(mul(x, y)) != grade(mul(z, w))
+print('12 all', tot, 'contacts on 2 wires: the criterion fails on', fail, 'of them, and on', fail_distinct, 'with distinct lines:', fail > 0 and fail_distinct == 0)

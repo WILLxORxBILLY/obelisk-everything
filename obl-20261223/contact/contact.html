@@ -80,7 +80,7 @@ table { border-collapse:collapse; font-size:12px; width:100%; } th, td { border-
 <script>
 const LV = {grades:['grades','the grades: turn alone sees it'], sign:['parent sign','a parent\u2019s sign: signed words of the two sides see it'],
   bare:['bare port','a bare port of the joint side: only a word from outside, other to the fusion of the lines, sees it'],
-  scalar:['scalar','the scalar \u22121: no word sees it; only a root that meets both contacts'], none:['none','nowhere: the two orders are equal']};
+  scalar:['scalar','the scalar \u22121: no action of the two orders on a word shows it; one comparison of the parents predicts it; only a root that meets a contact observes it'], none:['none','nowhere: the two orders are equal']};
 const P1 = {'00':'I','10':'Z','01':'X','11':'Y'};
 const Bw = (a,b) => { const s = a+b; return (a!=='I' && b!=='I' && a!==b) ? 1 : 0; };  // one wire: other iff two different non-I letters
 function info(M) {
@@ -101,6 +101,7 @@ function render() {
    <dt>orders of the lifts</dt><dd>${order}</dd>
    <dt>ports (step 32)</dt><dd>${r.rank}${r.rank===0?' \u2014 silent sides: own turns never change this':''}</dd>
    <dt>lines</dt><dd>${r.cst ? 'both private (each silent to the other side\u2019s parents)' : (r.par ? 'other to each other: their turns do not commute' : 'silent to each other, but not both private')}</dd>
+   <dt>a sign possible?</dt><dd>${r.rank===1?'yes: with one port, some choice of parents gives 1111 (own turns reach it)':(r.rank===0?'no: silent sides always give 0000':'no: with two ports the table is never constant')}</dd>
    <dt>joint side (step 33)</dt><dd>${r.det ? '1 inner pair and 2 bare ports' : '2 inner pairs'}</dd>
    <dt>a fixture on 3 wires</dt><dd>x = XII, y = ZII, z = ${r.z}, w = ${r.w}</dd>`;
   document.querySelectorAll('.mini').forEach(m => m.classList.toggle('sel', m.dataset.k === k));
