@@ -1,0 +1,34 @@
+model Commission {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [230,217,185,118,110,157,155,103]
+}
+born = other(p0,p1)
+silent = other(born,p6)
+touch0 = compare([silent],[p5])
+t0 = turn(silent,p5)
+touch1 = compare([t0],[p3])
+t1 = turn(t0,p3)
+touch2 = compare([t1],[p6])
+t2 = turn(t1,p6)
+touch3 = compare([p0],[p1])
+t3 = turn(p0,p1)
+touch4 = compare([t0],[t3])
+t4 = turn(t0,t3)
+case paid = [t2,t4,silent,t0,t1]
+read entry = compare(p7,paid)
+read gram0 = compare(t2,paid)
+read gram1 = compare(t4,paid)
+read gram2 = compare(silent,paid)
+read gram3 = compare(t0,paid)
+read gram4 = compare(t1,paid)
+prove covers([0,0],[1,compare([p0],[p1])])
+prove covers([0,0],[0,compare([born],[p6])])
+prove covers([0,0,0,0,0,0],[1,touch0,touch1,touch2,touch3,touch4])
+prove perp([gram0,gram1,gram2,gram3])
+n1 = turn(t2,p7)
+n2 = turn(silent,p7)
+case frontier = [n1,n2]
+read testA = compare(t2,frontier)
+read testB = compare(t4,frontier)
+read testC = compare(silent,frontier)
+read testD = compare(t0,frontier)
