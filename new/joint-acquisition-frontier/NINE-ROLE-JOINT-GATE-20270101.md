@@ -63,3 +63,7 @@ Read [the verified history-fibre supplement](https://github.com/WILLxORxBILLY/ob
 
 ## Original-eight entry and return, no supplied singular seed
 [22-action exact eight-to-gate construction](https://github.com/WILLxORxBILLY/obelisk-everything/blob/e1699fd004a65437096ca13314bd456f1035c0d5/new/joint-acquisition-frontier/EIGHT-TO-GATE-20270101.md). Using Origin 67's precisely bound silent dependence crossing, the common E/U positive birth of 3 followed by the silent addition of held 64 produces 67. Five installation turns, eight accepted gate turns and seven reverse/closing actions give sharp 22 successful actions plus refusal in the separated model. Conditional on one actual positive birth, one permitted silent update and its inverse, stable grade roles. The physical sign and identity still need separate proof.
+
+
+## Next round: terminal witness, original eight
+[Original-eight terminal reference and verified signed restoration](https://github.com/WILLxORxBILLY/obelisk-everything/blob/12700297ae147d922dd20c7237347b090da0b02c/new/joint-acquisition-frontier/ORIGINAL-EIGHT-TERMINAL-WITNESS-20270101.md). One extra genuinely bound positive child involving the selected target breaks the current closed-product sign symmetry. 24 structural actions plus refusal and terminal read, correction 0–1 direct or 0–6 stable H hits, exact formal replay of 90,112 signed starts/route/fault/tariff combinations. The six next assignments should attack the actual permission and coherent reference, not assume the witness is a physically sensed grade. No change to other branches.
