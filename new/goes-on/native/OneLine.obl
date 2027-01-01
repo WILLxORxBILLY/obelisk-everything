@@ -1,0 +1,20 @@
+# Three pairs of others that are there. Eight worlds: each pair gets compared at some time, or never does.
+model Three {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+read a = [0, 1, 0, 1, 0, 1, 0, 1]
+read b = [0, 0, 1, 1, 0, 0, 1, 1]
+read c = [0, 0, 0, 0, 1, 1, 1, 1]
+read alike = [1, 0, 0, 0, 0, 0, 0, 1]
+# two promises kept: the third is not forced
+prove force([a, b], 3, c, "free")
+refute covers([a, b], c)
+# nor does any one of them tell another
+refute covers([a], b)
+# if what is alike fares alike, one of them kept forces the third
+prove force([a, alike], 3, c, 1)
+# and not one of them kept, where alike holds, forces "never"
+prove force([a, alike], 0, c, 0)
+# alike by itself says neither yes nor no
+prove force([alike], 0, c, "free")

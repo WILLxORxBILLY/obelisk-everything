@@ -275,3 +275,11 @@ Full text: `closure/core/README.md`; page `closure/core/atlas.html`; plate 11; r
 - **Next:** why a least price at all?
 - **Ellis run 80 rechecked here** (`55166de45`, `closure/core/replay.sh`: 9 checks, `G5.obl` 6 judgments, `Core.lean` 10 theorems as logged): "least price" is not forced (`two_rules`); news adds, forced in bits (`news_adds`); H-near through the round is refuted where makers stay (`two_acts_cross`); H-near is forced if P2 holds for prices (`no_distance`, `like_squares`). So the lengths need one demand (least price) and one reading (P2 for prices), and the bridge "acts settle lengths" is dropped.
 - **Lincoln, part of a round without a clock** (`cd4284884`, `new/goes-on/Part.lean`, replay ALL PASS here): a world that keeps the rest holds [x, y] and [x, [x, y]] without [y, x] (`part_of_a_round`). No record is closed under ready (`never_closed`). Counting by depth, not by size, is put in as well (step 176, `TwoCountsScan.py`).
+
+## "One line that can not be tested, everything else forced or tested"? (Jan 1, Lincoln session; asked by the framework session)
+
+Full text: `new/goes-on/README.md`, the section of that name. Audited by a separate agent before it was published.
+- **The second half is false.** "From some depth on, of each two the one that means such and such goes first": after every record it can still go both ways, with all of it made (`AuditOneLine.neither_forced_nor_tested`). "The share on the way goes to even" is of this kind (by hand). So no evidence and not "all of it" will settle hard problem 3 in that form; a rule on the order can, and that can be found wrong.
+- **The first half is right and says little.** Every theory that can not be tested as a whole has that form (`OneLine.any_theory`; Alpern and Schneider 1985). What says something: here just the law of what may act can be tested.
+- **What makes it one:** as "whatever gets ready gets done" it is one promise for each act, none following from the others (`OneLine.each_by_itself`). If what is alike fares alike it is one yes or no: all of it, or nothing (`AuditOneLine.all_or_nothing_both_orders`). So "only those two", "what they mean only" and "no names" do not force it. They make it one.
+
