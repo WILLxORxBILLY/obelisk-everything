@@ -1,0 +1,22 @@
+model Local {
+ port [r0,r1,r2,r3,r4,r5,r6,r7]
+ compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+child = produce(r4,r5)
+tip = turn(r6,child)
+mobile = other(r4,tip)
+still = turn(r4,tip)
+nothing = produce(r4,tip)
+direct = other(r5,r6)
+falseAxis = other(direct,other(r0,other(r3,r2)))
+axis = turn(r2,mobile)
+case inputs = [mobile,direct,still,nothing,axis,falseAxis]
+read sep = compare(r7,inputs)
+case worlds = [axis,axis,falseAxis,still]
+read byrow = compare(r7,worlds)
+read delivered = [1,0,0,0]
+read shifted = [0,0,1,0]
+refute covers(byrow,delivered)
+prove force(byrow,0,delivered,"free")
+prove force(byrow,1,delivered,0)
+refute covers(other(byrow,byrow),shifted)

@@ -1,0 +1,18 @@
+model Local {
+ port [r0,r1,r2,r3,r4,r5,r6,r7,r8]
+ compare = [[0,1,1,0,1,0,0,0,0],[1,0,0,1,0,1,0,0,0],[1,0,0,1,0,0,1,0,0],[0,1,1,0,0,0,0,1,0],[1,0,0,0,0,1,1,0,1],[0,1,0,0,1,0,0,1,0],[0,0,1,0,1,0,0,1,0],[0,0,0,1,0,1,1,0,1],[0,0,0,0,1,0,0,1,0]]
+}
+t4 = turn(r7,r8,compare)
+t5 = turn(r3,r8,t4)
+t6 = turn(r1,r8,t5)
+t7 = turn(r6,r8,t6)
+t8 = turn(r7,r8,t7)
+stale = compare(r0,r8)
+t10 = turn(r7,r8,t8)
+t11 = turn(r6,r8,t10)
+t12 = turn(r1,r8,t11)
+t13 = turn(r3,r8,t12)
+t14 = turn(r7,r8,t13)
+read oldRow = [stale,stale]
+read spread = [0,1]
+refute covers(oldRow,spread)
