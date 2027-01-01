@@ -8,7 +8,7 @@ say(){ echo "$1"; }; fail(){ echo "FAIL $1"; bad=1; }
 say "== sources"; sha256sum -c --quiet SHA256SUMS && say "all files match SHA256SUMS" || fail "a file does not match SHA256SUMS"
 say "== Lean: $($LEAN --version | cut -c1-20)"
 L="Worlds Past Flight Count Audit44 Happen Two Audit46"; for f in $L; do cp "$R/framework-20261223/checks/$f.lean" "$W/"; done; cp "$R/new/primitive-closure/Closure.lean" "$R/new/primitive-closure/Audit47.lean" "$R/framework-20261223/primitive-closure/ThreeHits.lean" ./*.lean "$W/"
-M="Own Audit48 Once AuditOnce Lead"
+M="Own Audit48 Once AuditOnce Lead Both AuditBoth Table AuditTable"
 ( cd "$W"; export LEAN_PATH=$W; for f in $L Closure Audit47 ThreeHits $M; do "$LEAN" -o $f.olean $f.lean > $f.log 2>&1 || { echo "FAIL $f"; exit 1; }; done ) || bad=1
 for f in $M; do grep -qE 'error|sorryAx' "$W/$f.log" && fail "$f has an error or a gap"; say "$f: $(grep -c "^'" "$W/$f.log") theorems listed, axioms: $(grep -o 'propext\|Classical.choice\|Quot.sound\|sorryAx\|Lean.ofReduceBool' "$W/$f.log" | sort -u | tr '\n' ' ')"; cmp -s "$W/$f.log" "logs/$f.log" || fail "$f.log differs"; done
 say "== .obl: each file, then each judgment turned over alone"

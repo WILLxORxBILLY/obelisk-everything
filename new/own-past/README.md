@@ -2,17 +2,21 @@
 
 Lincoln session, round 48. Agent-written, Jan 1, 2027 (UTC). Billy, Jan 1: "keep going, all sessions on the three hard problems". This is hard problem 1, actual enactment: the question that round 46 and steps 274 and 282 left open.
 
-**Read first:** [interactive page](atlas.html) · [plates](plates/) · [Lean: Own](Own.lean), [Once](Once.lean), [Lead](Lead.lean) · audits [1](audit/AUDIT48.md) and [2](audit/AUDIT48-once.md), and their Lean [1](Audit48.lean), [2](AuditOnce.lean) · [native file](native/Own.obl) · [replay](#replay)
+**Read first:** [interactive page](atlas.html) · [plates](plates/) · Lean: [Own](Own.lean), [Table](Table.lean), [Both](Both.lean), and [Once](Once.lean), [Lead](Lead.lean) · four audits: [1](audit/AUDIT48.md), [2](audit/AUDIT48-once.md), [3](audit/AUDIT48-both.md), [4](audit/AUDIT48-table.md) · native files: [Own](native/Own.obl), [All](native/All.obl) · [replay](#replay)
 
-> **Corrected the same day.** The first version (`90b45ab2e`) said that "each two once" can keep the minus out, and that D7 settles it. Both were too much (second audit). What holds is in answers 3 to 5.
+> **Corrected twice on the same day.** `90b45ab2e` said that "each two once" keeps the minus out. It does not. `c70115bf4` said that without a minus "x or y comes first for good". That is so only if x x = y y = +1. The chain's bare pair has -1 (steps 28, 100), and there nobody comes first. Answers 3 to 6 hold for the starts and squares they name.
 
 ## Answer
 1. **If a thing is how it was made, then what it has done since is not in it.** That is so by definition. So the own-step rule of round 46 does not keep "only those two".
 2. **Where makers stay, the things keep the record.** "x has met y" is "[x, y] is there". So the rule needs no memory beside the things. It does read how they were made, which comparing can not tell and decision 4 does not allow. And it has to know what can still be made.
-3. **No minus is there just when all acts keep to one line of who is named first:** x, then x + y, then y; or all acts the other way round [bare frame, `no_minus_is_one_lead`]. So x or y comes first for good.
-4. **So none of the four rules keeps the minus out.** With "it goes on", in the bare frame, each brings each two in both orders, and [x, y] with [y, x] is a minus already. "Each two only once" does not keep it out either. A rule that does is "no minus is there" itself. It reads the signed words, can be tested, names nothing, and lets the world go on for ever. The first act then says which of the two lines it is.
-5. **Which one holds** is not settled by D7. "Only those two" with decision 4 and "all of it" gives both orders, and then the minus comes.
-6. None of this makes a next act happen. That is still put in.
+3. **No minus is there just when one table agrees with every act.** If the start items do not add up to one another, the table gives one sign to each meaning. For any other start it gives one sign to each set of start items, those that went in an odd number of times [`Table.no_minus_is_a_table`, `AuditTable.words_table`]. For each table and each two others just one of the two orders agrees [`just_one_order`]. So both orders of any two others bring a minus.
+4. **With one x and one y only the sign of x + y is open. So there are two ways, each the other turned round** [`two_ways_only`]. On the chain's bare pair (x x = y y = -1) it is a round: x before y, y before x + y, x + y before x. Nobody comes first, but a side is taken. If the squares are +1 it is a line: x, x + y, y.
+5. **"All of it" and "no minus" exclude each other, if "all of it" asks for both orders of each two.** [x, y] and [y, x] are enough [`Both.not_both`, `AuditBoth.two_acts_are_enough`]. If once is enough, they do not [`Table.a_world_for_each_table`].
+   - *The chain counts [x, y] and [y, x] as two acts* (step 132, from decision 2). Then "only those two", "meanings only" and "no names", said of what is done, give all of it as soon as anything is done [`AuditBoth.then_all_of_it`], and so a minus [`Table.a_law_that_treats_both_alike`; both for one x and one y].
+   - *If those laws only say whether two get compared,* or only what may be done, all three can hold and no minus is ever there [`AuditTable.done_and_no_minus`, `AuditBoth.giving_up_all_is_enough`].
+   - So it hangs on one thing: is an act of x on y, and one of y on x, two acts or one comparing? What Billy was asked and answered speaks of comparing two things, and does not say.
+6. **No hypothesis of Billy's has to go.** "No minus" is a test that this session made, and not one of his. The minus is not free, though. It takes signed words, which the chain lists as supplied, and that a thing says who was first.
+7. None of this makes a next act happen. That is still put in.
 
 Hypotheses used, all earlier choices of Billy's: a thing is how it was made; makers stay; an act adds one thing; "only those two"; "all of it". Not a decision of Billy's.
 
@@ -53,46 +57,62 @@ Step 282 (Pusey session): three acts can leave a minus between two orders that c
 - **Each two once:** take "each two meet in one order only, and nothing goes deeper while two that are there and less deep have not met". It can be tested, names nothing, makes each two that are there meet, and keeps *these two ways* from both being there [`Audit48.once_is_enough`, `once_world`]. **It does not keep every minus out** [`AuditOnce.once_lets_a_minus_in`]: let c = [x, y] and b = [c, y]. On x act y, b, c; or c, b, y. Seven acts, each two met once, nothing turned round, one meaning, opposite words. Mostly there is one: of the 12,800 sets of nine acts that this rule allows, all but 50 have a minus.
 
 ### When is no minus there at all?
-A minus is there when two things that are there mean the same and have opposite words. One x and one y, words with x x = y y = 1:
-- **A record has none just when all its acts go by one line** [`Lead.no_minus_is_one_lead`]: in each act the one named first comes earlier on the line x, x + y, y than the other. Or in each act it is the other way round. [Lean; and by program on all 5,390 lawful sets of up to five acts: 251 have none, just those.]
-- So then each two have met in one order only [`then_once`], and what has been done is not the same when x and y change names [`then_it_leans`]. An act and its turned round always bring a minus [`both_orders_bring_it`].
-- "No minus is there" can be tested, and some world keeps it, goes on for ever, and lets each two that are there meet [`no_minus_testable`, `no_minus_can_go_on`].
+A minus is there when two things that are there mean the same and have opposite words. Let b(j, k) be the sign that comes in when a word that means j and one that means k are put together and brought in order. All that is asked of b: two others give different signs in the two orders.
+- **A record has no minus just when there is a table, one sign for each meaning and plus for the start items, such that each [u, v] has the sign that the table gives to what it means** [`Table.no_minus_is_a_table`; for start items that do not add up to one another; by program on 142 such starts with squares, 68,018 sets of acts, no exception]. For every start: the same, with "which start items went in, an odd number of times" for the meaning [`AuditTable.words_table`, squares +1]. Plus for the start items is no loss [`AuditTable.start_signs_are_free`]. *Why.* If no minus is there, each meaning that is there has one sign, and that is the table. The other way: start from the start items, and go up act by act.
+- **Of the two orders just one agrees,** for every table [`just_one_order`]. So no table agrees with both [`both_orders_break_every_table`], and without a minus each two meet in one order only.
+- **For each table there is a world** that goes one way and for ever, where each two that are there meet, once, and no minus is ever there [`a_world_for_each_table`, any finite start with two others, where comparing adds up].
+- So to have no minus is to have a sign for each meaning. It need not be given before: the first thing made with a meaning can set it, in either order [`AuditTable.first_sets_it`]. Then each later one has to agree. As one of the two orders always does, this never gets stuck.
+- *One x and one y.* By the squares [`AuditBoth.no_minus_any_squares`, `AuditTable.any_signs_two_ways`]:
+
+| x x | y y | No minus when all acts go this way, or all the other way |
+|---|---|---|
+| -1 | -1 | the round x before y, y before x + y, x + y before x (the chain's bare pair) |
+| +1 | +1 | the line x, x + y, y |
+| +1 | -1 | the line x, y, x + y |
+| -1 | +1 | the line x + y, x, y |
+
+   In each case 251 of the 5,390 lawful sets of up to five acts have no minus. That the order sign is 0 along that round and 1 against it: chain, step 104.
+- *Nobody has to be named, but a side has to be taken.* Where two meanings that are other can change places, no table treats them alike [`no_fair_table`]. The round treats x, y and x + y alike, and turns over when x and y change names [`AuditBoth.nobody_first`]. With three start items other to each other, a table can treat the three alike too [`three_can_be_fair`].
 
 ### Both orders, or once?
-Not settled by otherness alone: one meeting compares both.
+Not settled by otherness alone: one meeting compares both. And Billy's answer, "Yes, all of it" (to "Must everything that can be compared get compared sooner or later?"), does not say if [y, x] must come once [x, y] is made. The sessions read it as both.
 - *One act at a time, the first act takes a side under any rule* [`AuditOnce.the_first_leans`]. With both orders this is evened out, but only over the whole run [`Once.all_is_even`, `AuditOnce.never_even_twice`]. With "once" it stays in what is made, if the world goes one way [`Once.once_leans`]. Side by side it need not [`AuditOnce.side_by_side_does_not_lean`]. From three start items other to each other, "once" can treat all three alike: what is chosen is a way round, not who [`once_that_names_nobody`].
 - *D7 does not decide it.* "The law must be a function of (record/trace, interaction) with no unspecified choice" asks for a stated choice, not for none.
-- *What does:* "only those two" with decision 4 (meanings only). Otherness is mutual, so a law that reads only what the two mean to each other allows [x, y] just when it allows [y, x] (steps 51, 52). With "all of it", both are done. But the rules here that can be tested and give all of it give up "only those two". A beat, or a promise for each two, keeps it.
+- *What does:* "only those two" with decisions 3 and 4, said of what is done, *and* each order an act of its own (chain, steps 52, 132, 176). Otherness is mutual, so such a law does [x, y] just when it does [y, x]. Said of whether two get compared, or of what is allowed, it does not. P1 and P2 speak of what is performed, but they are worded by an earlier session, and the register itself does not have the word. The rules here that can be tested and give all of it give up "only those two". A beat, or a promise for each two, keeps it.
 - *If [x, y] and [y, x] were one thing,* "once" and "all of it" would be the same [`AuditOnce.once_is_one_form_of_each`], and there would be no minus to speak of. By decision 2 they are two.
 
 ## Derived, supplied, countermodel, open
 | | |
 |---|---|
 | **Derived** | 1 and 2 above from "a thing is how it was made"; what one demand gives, asked of each past; when no minus is there; both orders bring one |
-| **Supplied** | that acts come; the demand, or a beat, or a promise; that the words are signed, and x x = y y = 1 |
+| **Supplied** | that acts come; the demand, or a beat, or a promise; that the words are signed; that a thing says who was first |
 | **Countermodels** | the tower that leaves [y, x] out for ever; two pairs silent to each other; three other actors under "once" |
-| **Open** | when no minus is there from other starts; the same where acts change things in place; the least demand; if anything native reads the minus |
+| **Open** | the same where acts change things in place; the least demand; if anything native reads the minus |
 
 ## Not new
 The own-step rule, `only_those_two`, and that both orders of each act come just with "all of it": rounds 46 and 47. The three-act minus and the odd ring: Pusey session, step 282; the length law: step 286. That the order decides what is there under a law that stops an allowed pair for good: step 93. The three ways when symmetry defeats a choice: step 102. That [x, y] becomes [y, x] when the names change: step 102, `names_may_change`. In computing, a rule that waits for what must come first, and a rule that can be found wrong, are known ("safety": L. Lamport, 1977). [From memory]
 
-**New, as far as we found:** that the past of one of the two can be enough, and which; that an odd ring is there from the first act on; when no minus is there at all (`Lead.lean`); that "once" does not keep it out.
+**New, as far as we found:** that the past of one of the two can be enough, and which; that an odd ring is there from the first act on; the table; that "once" does not keep the minus out. In algebra a table like this is known. For start items that do not add up to one another, with squares +1 or -1, the signed words are a central extension of the meanings, and a table is a section. Since two others do not commute, no section fits all products.
 
 ## What the audits changed
 **First audit.** My first version was wrong in four sentences; its theorems were right.
 - *"It has to be the right one"* (whose past). False: it depends on the demand.
-- *"No rule forbids the minus."* False: "each two once" does. And I had not seen that it is the old minus.
+- *"No rule forbids the minus."* False: a rule for who goes first does. And I had not seen that, for the pair I had, it is the old minus.
 - *"This record passes the test of round 47."* False: after x, a, v it says a, and after x, v, a it says v [`Audit48.who_tells_the_order`].
 - *"Nothing that can be read of it tells."* Too wide: comparing it with all that is there can tell that it has met.
 
 **Second audit,** of `Once.lean` and what I made of it. The theorems were right. Wrong, and published for a short time: "once can keep it out" (it keeps out one pair of ways, not every minus); "no second kind of minus"; "once needs a choice that nobody supplied" as what sets it apart (every first act needs one); "by D7 it is both orders"; and "it needs no memory" said as if it set own step apart (it holds for every rule that does not ask in which order the acts came, `AuditOnce.so_does_every_rule`).
 
-`Lead.lean` was written after that, to say just when no minus is there. It is checked by program, and not by a separate agent. Headers were corrected; no theorem was changed.
+**Third audit,** of `Lead.lean` and of "all of it" against "no minus". The theorems were right. Wrong, and published for half a day: "x or y comes first for good", which needs squares +1. Wrong, and caught before it was published: that one has to give up two things to be rid of the minus; and that the minus needs no extra premise.
+
+`Table.lean` came out of that: it holds for any squares, and for more than one x and one y, and the round and the line are two cases of it. **Fourth audit,** of `Table.lean` and of this page before it was published. The theorems were right. Wrong, and mended here: "any start" (for start items that add up, meaning is not enough); and that the word "performed" settles both orders.
+
+Headers were corrected; no theorem was changed.
 
 **Round 47 is corrected too.** It said: "Nothing forces such a ring to be there, or both orders to come." Among made things the ring is there after one act. And both orders do come where each two meet in both orders.
 
 ## Limits
-- Finite starts. "Bare frame": one x and one y. `Once.lean` and `Lead.lean` are for the bare frame only.
+- Finite starts. "Bare frame": one x and one y. `Once.lean` and `Lead.lean` are for the bare frame only, and `Lead.lean` for squares +1. In `Table.lean` the sign b is any that differs for the two orders of two others. For start items that do not add up to one another, words give such a sign: bring the letters in order [by hand]. If some do add up, two things can mean the same and have words with other letters, which are neither equal nor opposite. Then `AuditTable.words_table` is the one to use. [Program: with a third item that means x + y, of 390 sets of up to three acts 165 have no opposite words, and only 99 have a table by meaning.]
 - "Opposite" says something only for words whose minus is something [`Closure.minus_is_something`].
 - The native evaluator is the collected Rust program with the stand-in for its missing core.
 
@@ -101,13 +121,13 @@ The own-step rule, `only_those_two`, and that both orders of each act come just 
 framework-20261223/tools/setup.sh        # once: Lean 4.15.0 and obelisk-lang, in a folder outside the repo
 OBL=/path/to/obelisk-lang LEAN=/path/to/lean bash new/own-past/replay.sh
 ```
-It checks the hashes, builds the five Lean files on those of the framework, runs the native file and turns each judgment over alone, and reruns the exact replay, the plates and the page. Under half a minute. Last run: [logs/run.log](logs/run.log).
+It checks the hashes, builds the nine Lean files on those of the framework, runs the two native files and turns each judgment over alone, and reruns the exact replay, the plates and the page. Under half a minute. Last run: [logs/run.log](logs/run.log).
 
 | File | What it is |
 |---|---|
-| `Own.lean`, `Once.lean`, `Lead.lean` | this session's theorems, core Lean |
-| `Audit48.lean`, `AuditOnce.lean`, `audit/` | the two audits by a separate agent, its programs, and the claims as they stood before each |
-| `native/Own.obl` | 14 judgments |
+| `Own.lean`, `Table.lean`, `Both.lean`, `Once.lean`, `Lead.lean` | this session's theorems, core Lean |
+| `Audit48.lean`, `AuditOnce.lean`, `AuditBoth.lean`, `AuditTable.lean`, `audit/` | the four audits by a separate agent, its programs, and the claims as they stood before each |
+| `native/Own.obl`, `native/All.obl` | 14 and 8 judgments |
 | `replay.py`, `data.json` | exact replay, no code shared with the Lean |
 | `atlas.html`, `check_atlas.js` | the page, and a test that works every control |
-| `plates/`, `plates.py` | four static plates |
+| `plates/`, `plates.py` | five static plates |

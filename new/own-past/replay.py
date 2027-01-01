@@ -12,7 +12,7 @@ def depth(a): return 0 if isinstance(a,str) else 1+max(depth(a[0]),depth(a[1]))
 def other(a,b): return kind(a)!=kind(b) and kind(a)*kind(b)!=0
 def show(a): return a if isinstance(a,str) else '['+show(a[0])+', '+show(a[1])+']'
 @lru_cache(None)
-def word(a):                                  # sign and letters; x x = y y = +1, x y = - y x
+def word(a):                                  # sign and letters; here x x = y y = +1, x y = - y x. Parts 13 and 14 take all squares
     if isinstance(a,str): return 0,kind(a)
     (s,p),(t,q)=word(a[0]),word(a[1]); return s^t^(p>>1&1&q),p^q
 LV=[list(start)]                              # all things at most t deep
@@ -152,7 +152,7 @@ def row8(h,left):
     if left:
         for e in acts(h): row8(h+(e,),left-1)
 row8((),4); print('8. records of up to 4 acts:',c8,'| x is other to more than one thing there just when x and y have met')
-# 9. when is no minus there? Every lawful record of up to 5 acts: just when all acts go by one lead (x before x + y before y), or all against it
+# 9. with x x = y y = +1: when is no minus there? Every lawful record of up to 5 acts: just when all acts go by one lead (x before x + y before y), or all against it
 def clean(T):
     w={}
     for a in T:
@@ -167,7 +167,7 @@ def go9(h,left):
     assert c==(all(e in LEAD for e in p) or all((b,a) in LEAD for a,b in p)); free+=c
     if left:
         for e in acts(h): go9(h+(e,),left-1)
-go9((),5); print('9. lawful sets of up to 5 acts:',tot,'| without a minus:',free,'| just those where all acts go by one lead, or all against it')
+go9((),5); print('9. squares +1: lawful sets of up to 5 acts:',tot,'| without a minus:',free,'| just those where all acts go by one lead, or all against it')
 # 10. each two once, in step: how many sets of acts have no minus
 F={frozenset()}; line=[]
 for m in range(1,10):
@@ -179,4 +179,52 @@ for m in range(1,10):
 print('10. each two once: acts, sets, sets without a minus:',line)
 b=(w,y); V1=(((x,y),b),w); V2=(((x,w),b),y); A=into(V1)|into(V2); assert all(other(*e) for e in A) and not any((q,p) in A for p,q in A) and kind(V1)==kind(V2) and word(V1)[0]!=word(V2)[0]
 print('10. on x act y, b, c, or c, b, y (c = [x, y], b = [c, y]):',len(A),'acts, each two once, same meaning, opposite words')
+# 11. every law that goes by what the two mean (64: which of the six ordered pairs of meanings act). Done to the end, up to 3 deep: is a minus there?
+PAIRS=[(a,b) for a in (1,2,3) for b in (1,2,3) if a!=b]; sk={1:2,2:1,3:3}; res=[]
+for bits in product((0,1),repeat=6):
+    M={p for p,b in zip(PAIRS,bits) if b}; T=list(start)
+    for _ in range(3): T=list(start)+[(a,b) for a in T for b in T if (kind(a),kind(b)) in M]
+    names=any((sk[a],sk[b]) not in M for a,b in M); acts_=len(T)>2; res.append((acts_,not names,clean(T),M))
+act=[r for r in res if r[0]]; free=[r for r in act if r[2]]
+assert not any(r[1] for r in free) and all(r[3]<=LEAD or {(b,a) for a,b in r[3]}<=LEAD or {(1,2),(2,1)}-r[3] for r in free)
+print('11. laws by meaning:',len(res),'| under which anything is done:',len(act),'| the same when x and y change names:',sum(r[1] for r in act),', each brings a minus | without a minus:',len(free),', none the same when x and y change names')
+full=[r for r in free if all((a,b) in r[3] or (b,a) in r[3] for a,b in PAIRS)]; print('11. without a minus, and each two others act in one order at least:',len(full),[sorted(r[3]) for r in full])
+# 12. how much of "all of it" has to be done: two acts
+for h in (((x,y),(y,x)),): assert not clean(list(start)+list(h))
+D1=[(a,b) for a in LV[1] for b in LV[1] if other(a,b)]; assert all((b,a) in D1 for a,b in D1)
+print('12. first round: acts [x, y] and [y, x], and a minus is there | all acts at most 1 deep:',len(D1),', in',len(D1)//2,'pairs, each pair a minus')
+# 13. any start, any squares: no minus just when one table (a sign for each meaning, plus for the start items) agrees with every act
+def explore(n,edges,sq,cap):
+    G=[[0]*n for _ in range(n)]
+    for i,j in edges: G[i][j]=G[j][i]=1
+    B=lambda p,q: sum(G[i][j] for i in range(n) if p>>i&1 for j in range(n) if q>>j&1)&1
+    b=lambda p,q: (sum(G[i][j] for i in range(n) if p>>i&1 for j in range(i) if q>>j&1)+sum(sq[i] for i in range(n) if p&q&1<<i))&1
+    seen=set(); tot=free=0
+    def go(h,T,left):
+        nonlocal tot,free
+        k=frozenset(h)
+        if k in seen: return
+        seen.add(k); tot+=1; s={}; c=all(s.setdefault(m,e)==e for m,e,_ in T); free+=c; t={1<<i:0 for i in range(n)}
+        assert c==all(t.setdefault(u[0]^v[0],t[u[0]]^t[v[0]]^b(u[0],v[0]))==t[u[0]]^t[v[0]]^b(u[0],v[0]) for u,v in h)
+        if left:
+            for u in T:
+                for v in T:
+                    if B(u[0],v[0]) and (u,v) not in k: go(h+((u,v),),T+((u[0]^v[0],u[1]^v[1]^b(u[0],v[0]),(u[2],v[2])),),left-1)
+    go((),tuple((1<<i,0,i) for i in range(n)),cap); return tot,free
+runs=sets=clear=0; two=set()
+for s_,cap in ((2,5),(3,3),(4,3)):
+    E=list(combinations(range(s_),2))
+    for bits in product((0,1),repeat=len(E)):
+        if not any(bits) or (s_==4 and sum(bits)>3): continue
+        for sq in product((0,1),repeat=s_):
+            if s_==4 and sq not in ((0,)*4,(1,)*4): continue
+            t_,f_=explore(s_,[e for e,b_ in zip(E,bits) if b_],sq,cap); runs+=1; sets+=t_; clear+=f_
+            if s_==2: two.add((t_,f_))
+print('13. independent starts and squares tried:',runs,'| sets of acts:',sets,'| without a minus:',clear,'| just those with a table that agrees | one x and one y, all four squares:',two)
+# 14. one x and one y: which way round, by the squares
+for sq in product((0,1),repeat=2):
+    b=lambda p,q: ((p>>1&1&q)+(sq[0]&p&q)+(sq[1]&(p>>1)&(q>>1)))&1
+    w=[sorted((p,q) for p in (1,2,3) for q in (1,2,3) if p!=q and (t3*(p==3))^(t3*(q==3))^b(p,q)==t3*(p^q==3)) for t3 in (0,1)]
+    assert {(q,p) for p,q in w[0]}==set(w[1]) and all(({(p,q),(q,p)}&set(w[0])).__len__()==1 for p in (1,2,3) for q in (1,2,3) if p!=q)
+    turn={1:2,2:3,3:1}; fair={(turn[p],turn[q]) for p,q in w[0]}==set(w[0]); print('14. x x =','-+'[1-sq[0]]+'1, y y =','-+'[1-sq[1]]+'1: first before second',w[0],'or all the other way | a round, nobody first:',fair); assert fair==(sq==(1,1))
 (H/'data.json').write_text(json.dumps(dict(records=n,keep=rows,left_out={r:{show(o):k[0] for o,k in zip(outs,v)} for r,v in table.items()},early=early,once=line[-1]),separators=(',',':'))+'\n')

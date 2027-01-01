@@ -55,7 +55,8 @@ button:disabled{color:var(--sub);background:var(--soft);cursor:not-allowed;text-
 <h2 id="h1">Do the acts yourself</h2>
 <p>Pick what the rule reads, then pick an act. Crossed out: two others that are there, but the rule says wait.</p>
 <div class="bar"><fieldset id="rule"><legend>The rule reads</legend>
-<button data-v="none" aria-pressed="false">The two only</button><button data-v="less" aria-pressed="true">One past</button><button data-v="own" aria-pressed="false">Both pasts</button><button data-v="step" aria-pressed="false">What all have done</button><button data-v="once" aria-pressed="false">Each two once</button><button data-v="lead" aria-pressed="false">One line for good</button></fieldset></div>
+<button data-v="none" aria-pressed="false">The two only</button><button data-v="less" aria-pressed="true">One past</button><button data-v="own" aria-pressed="false">Both pasts</button><button data-v="step" aria-pressed="false">What all have done</button><button data-v="once" aria-pressed="false">Each two once</button><button data-v="lead" aria-pressed="false">One way round for good</button></fieldset>
+<fieldset id="sq"><legend>x x and y y are</legend><button data-v="1" aria-pressed="true">−1, as on the chain’s bare pair</button><button data-v="0" aria-pressed="false">+1</button></fieldset></div>
 <p class="sub" id="says"></p>
 <div class="acts" id="acts"></div>
 <div class="bar"><button id="undo">Take back</button><button id="clear">Start again</button><button id="both">Go to where both ways are there</button></div>
@@ -80,8 +81,12 @@ button:disabled{color:var(--sub);background:var(--soft);cursor:not-allowed;text-
 
 <section aria-labelledby="h4">
 <h2 id="h4">When is no minus there at all?</h2>
-<p>A minus is there when two things mean the same and have opposite words. Each two once does not keep it out: pick “Each two once” above and try. Just one thing does. Every act has to keep to one line of who is named first: x, then x + y, then y. Or every act the other way round.</p>
-<div class="wrap"><table><thead><tr><th>Each two meet</th><th>Is a minus there?</th></tr></thead><tbody><tr><td>in both orders</td><td>Yes, from [x, y] and [y, x] on</td></tr><tr><td>once, in any order</td><td id="oncecount"></td></tr><tr><td>once, all on one line</td><td>Never</td></tr></tbody></table></div>
+<p>A minus is there when two things mean the same and have opposite words. Each two once does not keep it out: pick “Each two once” above and try. Just one thing does: a table that gives each meaning one sign, and every act agrees with it. Of two orders just one ever agrees. Here only the sign of x + y is open, so there are two ways, and each is the other one turned round.</p>
+<p class="say" id="wayround"></p>
+<div class="wrap"><table><thead><tr><th>Each two meet</th><th>Is a minus there?</th></tr></thead><tbody><tr><td>in both orders</td><td>Yes, from [x, y] and [y, x] on</td></tr><tr><td>once, in any order</td><td id="oncecount"></td></tr><tr><td>once, all the same way round</td><td>Never</td></tr></tbody></table></div>
+<p>Make your own law. Pick which meanings act on which, the first named first. Everything it allows is then done, up to three deep.</p>
+<div class="bar" id="law"></div>
+<p class="say" id="lawsay" role="status"></p>
 </section>
 </main>
 <script>
@@ -92,8 +97,8 @@ const other=(a,b)=>kind(a)!==kind(b)&&kind(a)*kind(b)!==0,name=m=>['nothing','x'
 const LV=[[X,Y]];for(let t=0;t<3;t++){const l=LV[t],n=[X,Y];for(const a of l)for(const b of l)if(other(a,b))n.push(two(a,b));LV.push(n)}
 const upto=d=>d<0?[]:LV[d],id=(a,b)=>key(a)+'|'+key(b);
 function waits(r,u,v,done){const du=depth(u),dv=depth(v),U=()=>upto(dv-1).every(z=>!other(u,z)||done.has(id(u,z))),V=()=>upto(du-1).every(z=>!other(v,z)||done.has(id(v,z)));
- if(r==='lead'){if(!hist.length)return true;const L=(a,b)=>['1,2','1,3','3,2'].includes(kind(a)+','+kind(b)),[p,q]=hist[0];return L(p,q)?L(u,v):L(v,u)}if(r==='once'){if(done.has(id(v,u)))return false;const T=state().T,m=Math.max(du,dv);return T.every(a=>T.every(b=>!other(a,b)||Math.max(depth(a),depth(b))>=m||done.has(id(a,b))||done.has(id(b,a))))}if(r==='none')return true;if(r==='own')return U()&&V();if(r==='less')return du<=dv?U():V();const l=upto(Math.max(du,dv)-1);return l.every(a=>l.every(b=>!other(a,b)||done.has(id(a,b))))}
-const SAYS={none:'Any two others that are there may act. Then any one act can be left out for ever, and the rest goes on.',less:'Before two meet, the less deep one has met all others less deep than the other one. If both are as deep, the one named first has. Only that one is asked what it has done.',own:'Each of the two has met all others less deep than the other one.',step:'Nothing goes deeper while any less deep act is left. Every act done so far is asked about.',once:'Each two meet in one order only, and nothing goes deeper while two that are there and less deep have not met. The rule does not say who is named first: you choose.',lead:'The first act says it for good: x before x + y before y, or the other way round. In every act the one further on that line is named second.'};
+ if(r==='lead'){if(!hist.length)return true;const [p,q]=hist[0],c=sign(kind(p),kind(q)),t=[0,0,0,c],j=kind(u),k=kind(v);return t[j^k]===(t[j]^t[k]^sign(j,k))}if(r==='once'){if(done.has(id(v,u)))return false;const T=state().T,m=Math.max(du,dv);return T.every(a=>T.every(b=>!other(a,b)||Math.max(depth(a),depth(b))>=m||done.has(id(a,b))||done.has(id(b,a))))}if(r==='none')return true;if(r==='own')return U()&&V();if(r==='less')return du<=dv?U():V();const l=upto(Math.max(du,dv)-1);return l.every(a=>l.every(b=>!other(a,b)||done.has(id(a,b))))}
+const SAYS={none:'Any two others that are there may act. Then any one act can be left out for ever, and the rest goes on.',less:'Before two meet, the less deep one has met all others less deep than the other one. If both are as deep, the one named first has. Only that one is asked what it has done.',own:'Each of the two has met all others less deep than the other one.',step:'Nothing goes deeper while any less deep act is left. Every act done so far is asked about.',once:'Each two meet in one order only, and nothing goes deeper while two that are there and less deep have not met. The rule does not say who is named first: you choose.',lead:'The first act gives x + y its sign. From then on, of any two others only the order that keeps to that sign is allowed. With squares −1 that is a round: x before y, y before x + y, x + y before x, or all of it the other way. With squares +1 it is a line: x, x + y, y.'};
 let rule='less',hist=[];
 const W=two(X,Y),T1=two(two(two(X,Y),X),W),T2=two(two(two(X,W),X),Y);
 function state(){const done=new Set(hist.map(([a,b])=>id(a,b))),T=[X,Y,...hist.map(([a,b])=>two(a,b))];return{done,T}}
@@ -113,12 +118,17 @@ function toBoth(){const got=new Map(),todo=[...into(T1),...into(T2)];while(todo.
 function far(r,o){const done=new Set(),T=[X,Y];let go=true;while(go){go=false;for(let i=0;i<T.length;i++)for(let j=0;j<T.length;j++){const a=T[i],b=T[j],k=id(a,b);if(k!==o&&other(a,b)&&!done.has(k)&&waits(r,a,b,done)){done.add(k);T.push(two(a,b));go=true}}}return done.size}
 const outs=[id(Y,X),id(X,W),id(W,X)];
 function farTable(i){$('#far').innerHTML=[['Nobody',null],['The deeper one',null],['The one named first',null],['The less deep one','less'],['Both','own'],['Everyone','step']].map(([t,r])=>`<tr><td>${t}</td><td>${r?far(r,outs[i])+', then it stops':'no end'}</td></tr>`).join('')}
-function word(a){if(typeof a==='string')return[0,kind(a)];const [s,p]=word(a.a),[t,q]=word(a.b);return[s^t^(p>>1&1&q),p^q]}
-$('#ways').innerHTML=[['y, x, [x, y]',T1],['[x, y], x, y',T2]].map(([s,t])=>{const [n,l]=word(t);return`<tr><td>${s}</td><td>${name(kind(t.a.a))}, then ${name(kind(t.a))}</td><td>means ${name(kind(t))}</td><td>${n?'−':''}${name(l)}</td></tr>`}).join('');
+function word(a){if(typeof a==='string')return[0,kind(a)];const [s,p]=word(a.a),[t,q]=word(a.b);return[s^t^sign(p,q),p^q]}
+let SQ=1;const sign=(p,q)=>(p>>1&1&q)^(SQ&((p&q&1)^(p>>1&q>>1&1)));   // y past x; and, if squares are −1, x x and y y
+const waysDraw=()=>$('#ways').innerHTML=[['y, x, [x, y]',T1],['[x, y], x, y',T2]].map(([s,t])=>{const [n,l]=word(t);return`<tr><td>${s}</td><td>${name(kind(t.a.a))}, then ${name(kind(t.a))}</td><td>means ${name(kind(t))}</td><td>${n?'−':''}${name(l)}</td></tr>`}).join('');
 function pick(s,f){$(s).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const c of b.parentNode.querySelectorAll('button'))c.setAttribute('aria-pressed',c===b);f(b.dataset.v)})}
+waysDraw();pick('#sq',v=>{SQ=+v;waysDraw();draw();lawDraw();way()});
+function way(){const t=c=>{const T=[0,0,0,c],o=[];for(const [j,k] of [[1,2],[2,1],[2,3],[3,2],[1,3],[3,1]])if(T[j^k]===(T[j]^T[k]^sign(j,k)))o.push(`${name(j)} before ${name(k)}`);return o.join(', ')};$('#wayround').textContent=`With squares ${SQ?'−1':'+1'}: ${t(0)}. Or: ${t(1)}.`}
 pick('#rule',v=>{rule=v;hist=[];draw()});pick('#out',v=>farTable(+v));$('#undo').onclick=()=>{hist.pop();draw()};$('#clear').onclick=()=>{hist=[];draw()};$('#both').onclick=toBoth;
 {let F=[[]],k=s=>s.map(e=>id(...e)).sort().join(';');for(let n=0;n<7;n++){const G=new Map();for(const s of F){const T=[X,Y,...s.map(e=>two(...e))],d=new Set(s.map(e=>id(...e))),l=[];for(const a of T)for(const b of T)if(other(a,b)&&!d.has(id(a,b))&&!d.has(id(b,a)))l.push([a,b]);const m=Math.min(...l.map(([a,b])=>Math.max(depth(a),depth(b))));for(const e of l)if(Math.max(depth(e[0]),depth(e[1]))===m){const t=[...s,e];G.set(k(t),t)}}F=[...G.values()]}const c=F.filter(s=>minus([X,Y,...s.map(e=>two(...e))]).startsWith(' No')).length;$('#oncecount').textContent=`Mostly. Of ${F.length} sets of 7 acts, ${c} have none`}
-draw();farTable(0);
+const LAW=new Set(['1,2','2,1','1,3','3,1','2,3','3,2']);for(const k of ['1,2','2,1','1,3','3,1','2,3','3,2']){const e=document.createElement('button'),[a,b]=k.split(',').map(Number);e.dataset.k=k;e.textContent=`${name(a)} on ${name(b)}`.replace(' on ',', then ');e.setAttribute('aria-pressed','true');e.onclick=()=>{LAW.has(k)?LAW.delete(k):LAW.add(k);e.setAttribute('aria-pressed',LAW.has(k));lawDraw()};$('#law').append(e)}
+function lawDraw(){let T=[X,Y];for(let t=0;t<3;t++){const n=[X,Y];for(const a of T)for(const b of T)if(LAW.has(kind(a)+','+kind(b)))n.push(two(a,b));T=n}const sk={1:2,2:1,3:3},alike=[...LAW].every(k=>{const [a,b]=k.split(',');return LAW.has(sk[a]+','+sk[b])});$('#lawsay').textContent=T.length===2?'Under this law nothing is ever done.':`${alike?'This law treats x and y alike.':'This law does not treat x and y alike.'}${minus(T)}`}
+draw();farTable(0);lawDraw();way();
 </script>
 </body>
 </html>

@@ -37,11 +37,21 @@ b+=[T(28,328,'Both are there after 6 acts at the least. If the rule reads one pa
 svg('3-the-two-ways.svg',888,374,b,'The two ways')
 # 4 when is no minus there
 n,total,free=D['once']
-b=[T(28,38,'When is no minus there at all? Just when all acts keep to one line',19,INK,600),T(28,60,'In each act, the one further left is named first. Or in every act the other way round.',13.5,SUB)]
-for k,(t,o,c) in enumerate((('One way','x|x + y|y'.split('|'),A),('Or the other','y|x + y|x'.split('|'),B))):
-    X=28+k*430; b+=[R(X,84,402,136),T(X+20,112,t,15.5,INK,600)]
-    for j,l in enumerate(o): b+=[R(X+28+j*128,136,90,44,BG,22,INK),T(X+73+j*128,163,l,14.5,INK,600,'middle')]+([arrow(X+120+j*128,158,X+154+j*128,158,c)] if j<2 else [])
-    b.append(T(X+20,206,('[x, y], [x, [x, y]] and [[x, y], y] are allowed' if k==0 else '[y, x], [y, [y, x]] and [[y, x], x] are allowed'),13,SUB))
-b+=[T(28,252,'Each two in both orders breaks it at the second act, [x, y] and [y, x].',13,INK,600),T(28,276,f'Each two once mostly breaks it too: of {total:,} sets of {n} acts, all but {free} have a minus.',13,INK,600),T(28,300,'So to keep the minus out, x or y has to come first for good.',13,SUB)]
-svg('4-when-no-minus.svg',888,322,b,'When no minus is there')
+b=[T(28,38,'No minus is there just when every act goes the same way round',19,INK,600),T(28,60,'An arrow from one to another: in an act of these two, the first is named first. Or in every act the other way round.',13.5,SUB)]
+b+=[R(28,84,402,222),T(48,112,"The chain's bare pair: x x = y y = −1",15.5,INK,600)]
+q=((110,166),(348,166),(229,252))
+for (x,y),l in zip(q,('x','y','x + y')): b+=[R(x-46,y-22,92,44,BG,22,INK),T(x,y+5,l,14.5,INK,600,'middle')]
+b+=[arrow(158,166,300,166,A),arrow(322,190,268,228,A),arrow(190,228,136,190,A),T(48,294,'A round. Nobody comes first, but a side is taken.',13,SUB)]
+b+=[R(458,84,402,222),T(478,112,'If x x = y y = +1',15.5,INK,600)]
+for j,l in enumerate(('x','x + y','y')): b+=[R(486+j*128,160,90,44,BG,22,INK),T(531+j*128,187,l,14.5,INK,600,'middle')]+([arrow(578+j*128,182,612+j*128,182,B)] if j<2 else [])
+b+=[T(478,294,'A line. x comes first, or y does.',13,SUB)]
+b+=[T(28,338,'In general: a table with one sign for each meaning, and every act agrees with it. Of two orders just one does.',13,INK,600),T(28,362,f'So both orders of any two bring a minus. Each two once mostly does too: of {total:,} sets of {n} acts, all but {free}.',13,SUB)]
+svg('4-when-no-minus.svg',888,384,b,'When no minus is there')
+# 5 which laws bring a minus
+rows=[('Each two in both orders ("all of it")','x and y alike','Yes, after two acts',1),('What is done goes by the two meanings','x and y alike','Yes, as soon as anything is done',1),('Each two once, in any order','one of them first, case by case','Mostly',1),('Each two once, all the same way round','one way round for good','No',0)]
+b=[T(28,38,'One x and one y: which laws bring a minus?',19,INK,600),T(28,60,'A minus is there when two things mean the same and have opposite words, such as [x, y] and [y, x].',13.5,SUB),T(46,92,'What the law says',13,SUB),T(400,92,'How it treats x and y',13,SUB),T(622,92,'Is a minus there?',13,SUB)]
+for i,(a,c,s,m) in enumerate(rows):
+    y=104+i*52; b+=[R(28,y,832,42,SOFT if m else BG,8,'none' if m else A),T(46,y+27,a,14.5,INK,600),T(400,y+27,c,13.5,SUB),T(622,y+27,s,14.5,INK,600)]
+b+=[T(28,338,'Of the 64 laws that go by the two meanings, 48 let anything be done. Only 8 of these bring no minus, and none treats x and y alike.',13,SUB)]
+svg('5-which-laws.svg',888,360,b,'Which laws bring a minus')
 print('plates',sorted(p.name for p in (H/'plates').glob('*.svg')))

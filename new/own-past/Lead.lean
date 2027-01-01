@@ -2,6 +2,7 @@
 Lead.lean -- when is no minus there at all? One x and one y. Lean 4.15.0, core only. No `sorry`. Imports AuditOnce (the audit of Once.lean).
 The audit showed that "each two once" still lets a minus in (`AuditOnce.once_lets_a_minus_in`). This says just which records have none.
 A minus is there: two things that are there mean the same and have opposite words. `lead`: x before x + y, x + y before y, x before y.
+(Header corrected after `AuditBoth`.) This is for x x = y y = 1. The chain's bare pair has x x = y y = -1 (steps 28, 100); there the line is a round, x before y, y before x + y, x + y before x, and nobody comes first. For any squares and any start: `Table.lean`.
 1. `no_minus_is_one_lead`  a record has no minus just when all its acts go by `lead`, or all go the other way round.
 2. `then_once`, `then_it_leans`  so then each two have met in one order only, and what has been done is not the same when x and y change names.
    `both_orders_bring_it`  and two acts that are each other turned round always bring a minus.
