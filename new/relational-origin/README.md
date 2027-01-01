@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[**Can a witness protect itself?**](CUSTODY.md) · [3D atlas](custody.html) · [Plates](evidence/cu-plates.pdf) · [CAD](evidence/cu-CAD.zip) · [Reuse](REPORT-76.md) · [Exact inputs](REPORT-77.md)
+
 [**The missing connection**](PASSAGE.md) · [Explore](passage.html) · [The primitive limit](REPORT-74.md) · [Exact signed detours](REPORT-75.md)
 
 [**Did they meet?**](SUCCESSION.md) · [Interactive control](succession.html) · [Joint transfer](REPORT-71.md) · [Least quotient](REPORT-72.md) · [Original-eight deployment](REPORT-73.md)

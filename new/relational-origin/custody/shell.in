@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Witness W / A laboratory of relational reuse</title><style>/*css*/</style></head>
+<body>
+<header><div class="mark"><svg viewBox="0 0 46 42"><path fill="#063d4c" d="M2 32 19 3h8L10 32zm13 0L32 3h8L23 32z"/><circle cx="32" cy="31" r="5" fill="#da5624"/></svg>OBELISK <i></i> <span>Origin &nbsp; 74–77</span></div><nav><a href="#bench">Assembly</a><a href="#matrix">Otherness</a><a href="#tests">Reuse</a><a href="#proof">Proof</a></nav></header>
+<main>
+<section class="lead"><div><div class="eyebrow">01 / Working paths</div><h1>Who supplied the return?</h1>
+<p>Five positive writes. An exact signed return. Did the current actor reach the target? Follow the orange paths from A and watch the witness W.</p></div>
+<div class="selector" id="bankOpts" aria-label="Choose a bank"><span>Bank</span><button data-bank="E">E</button><button data-bank="U">U</button></div></section>
+<div class="bench" id="bench">
+<div class="scenes"><label>Experiment <select id="scene"></select></label>
+<label>Preparation <select id="prep"><option value="0">Even return · +X</option><option value="1">Odd return · −X</option></select></label>
+<label>Permission <select id="policy"><option>Endpoint only</option><option>Preserve refusals</option><option>Hold W fixed</option></select></label></div>
+<div class="workspace">
+<div class="monitor"><div class="viewport" id="view">
+<canvas id="space" aria-label="3D assembly of directed transfers"></canvas><div id="overlay"></div><div id="plan"></div>
+<div class="viewbar"><div id="modelabel">ORTHO / 01</div><div class="commands"><button id="iso">3D</button><button id="flat">Plan</button><button id="reset" title="Reset camera">Fit</button><button id="save" title="Export the current view">Save</button></div></div>
+<div class="instruct" id="hint"></div><div class="viewkey"><span><i class="orange"></i>Path from A</span><span><i class="mint"></i>Other path</span><span><i class="lilac"></i>Cut</span></div>
+</div>
+<div class="transport"><button id="play" aria-label="Play or pause">▶</button><button id="prev" aria-label="Previous write">−</button><input type="range" id="cut" aria-label="Write number" min="0" max="5" value="5"><button id="next" aria-label="Next write">+</button><output id="count"></output></div>
+</div>
+<aside><div class="mini" id="where"></div><h2 id="action"></h2><p id="comment" aria-live="polite"></p>
+<div id="metrics"></div><div class="readout"><div class="mini">X input coefficients · mod 2</div><div id="parity"></div><div id="explain"></div></div>
+</aside></div>
+<div class="benchend"><span id="caption"></span><button id="jump">Compare next case ↗</button></div></div>
+<div class="labelrow"><span>Each socket is a state. A bridge is one issued write in the test. Height separates overlapping transfers.</span><span>Geometry is diagrammatic.</span></div>
+<section id="matrix"><div class="eyebrow">02 / Comparison observatory</div>
+<h2>What can W still refuse?</h2>
+<p>Every lit square is a positive comparison. Select any row to inspect its current relationships. A ring identifies the selected resident’s comparisons. The last column shows the replies at W.</p>
+<div class="matrixrow"><div class="panel gram"><div class="sub"><b>Current comparison table</b><span id="matcut"></span></div><div id="grid"></div><div class="key"><span class="sw positive">Hit</span><span class="sw silence">Silent</span><span class="sw chosen">New hit</span><span class="sw loss">New silence</span></div></div>
+<div class="panel chart"><div class="sub"><b>W across all proposed cuts</b><span>Time →</span></div><div id="raster"></div><h3 id="rowname"></h3><p id="desc"></p><div class="sub"><b>Which inputs could ever reach W?</b></div><p id="blind"></p><button id="loop">Try the hidden loop on bank E</button></div></div>
+</section>
+<section id="tests"><div class="eyebrow">03 / Counterfactual test</div><h2>Two histories test one implementation</h2>
+<p>Both preparations come from the original eight. The same H actors hit twice each. E refuses at the middle. Only the central sign of X differs at the return. Compare the same continuation on both banks of signs before correcting X.</p>
+<div class="twins"><article><span class="mini">Even return</span><h3>A B C D [E] D C B A</h3><div id="ev"></div></article><article><span class="mini">Odd return</span><h3>A B C D [E] D A B C</h3><div id="od"></div></article></div>
+<div id="counter"></div><p class="note">This compares complete proposed words before a permission veto. A physical test, a renewed request and access to signed outputs are separate commitments.</p>
+</section>
+<section id="proof"><div class="eyebrow">04 / Implication map</div><h2>What the premises buy</h2>
+<div class="chain">
+<article><b>Terminal agreement</b><span>01</span><p>A five-write detour gives the same signed bank on the prepared case. Nothing reads the intervening route.</p></article>
+<article><b>One word on both signs</b><span>02</span><p>The output must track X’s sign reversal. In the sole lifted relation this also forces an odd contribution from A. W can still move.</p></article>
+<article><b>Refusals persist per write</b><span>03</span><p>For this first A hit, both banks force one direct A-slot write to X. The A value may still change. U also forces W to stay fixed.</p></article>
+<article><b>Physical attachment</b><span>04</span><p>All three deductions concern declared roles. Identical implementations at the public boundary can use different internal links.</p></article>
+</div>
+<details><summary>How to read the instruments and reproduce the experiment</summary><p>Start with the five-write witness detour. Compare five direct hits and the four-write relay. Switch preparation to the odd return. Then preserve refusals and step through the shifted actor and the hidden loop on E and U. In Prepare a guard, compare cut 1 to entry and change Permission to Endpoint only to inspect the separate release at cut 3. The permission menu blocks a proposal before the offending write, while the raster retains the whole proposal for diagnosis.</p><p>Numbers label profiles in a binary basis. Signs use the ordered signed product convention. An arrow i → j means j takes its current value times i. When the comparison is positive, grades add by XOR. The labels P0…P5 identify slots, J is 67, A is 36, X starts at 128 and W starts at 164. The H letters in the histories denote 36, 96, 67, 99, 100. Bank E and the refused H actor E are different designations.</p><p>The warm path tracks reachability in the directed history. The coefficient readout uses parity, so two contributions may cancel. The shape of a bridge, its material, and animation speed carry no mechanical assumption. The scene can be rotated by dragging and zoomed with the wheel. Use Plan for a signed table, the slider for precise cuts, or ← and → to step. Every view uses the same checked data.</p></details>
+</section>
+<footer>OBELISK &nbsp; / &nbsp; ORIGINAL EIGHT &nbsp; · &nbsp; F1–F22 &nbsp; / &nbsp; F18 POSITIVE WRITES<div>Simulation &nbsp; · &nbsp; No physical issuance inferred</div></footer>
+</main><script>/*js*/</script><!--%LICENSE%--></body></html>
