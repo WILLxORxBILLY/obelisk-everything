@@ -1,0 +1,94 @@
+3.12.14 2.3.5 1.14.0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+phase/check matched
+W 1/80 9/80 D 5/512 23/128 crossing 7/172 price 47/2752
+jump exceeds 43/31138512896 times 10^-1024
+star/check matched
+W rows 10 positive walls / negative walls / other openings / span [(8, 1, 0, 5)]
+D rows 16 positive walls / negative walls / other openings / span [(10, 0, 0, 5)]
+simplex rows 6 positive walls / negative walls / other openings / span [(5, 0, 0, 5)]
+control rows 17 positive walls / negative walls / other openings / span [(0, 0, 0, 1), (0, 0, 1, 2), (0, 0, 5, 5)]
+star/replay matched
+W fixed slope 17/40 projected rank 4, vanishing wall sum on every row
+D fixed slope 67/150 projected rank 4, vanishing wall sum on every row
+simplex fixed slope 16/25 projected rank 4, vanishing wall sum on every row
+control: all 17 row prices and ranks agree with the prior compact table
+pauli/check matched
+16 nonnegative product charts
+Spectral identity, monotone envelope, 44 strict lower coefficients above 20
+pauli/replay matched
+16 x 637 exact product evaluations, all interpolated coefficients agree
+44 spectral evaluations via raw four-slot data, each interpolated coefficient > 20
+pauli/width matched
+40 sharper pair charts
+99 positive coefficients in mixed-radius chart, each above 242
+Radius, split and concentration constants hold
+pauli/second matched
+40 x 637 exact evaluations of sharper charge, all coefficients agree
+99 exact spectral evaluations and positive interpolated coefficients
+relative/check matched
+core 68 318989
+core 63 648740
+10 compact diagonal 160/43
+16 compact diagonal 7500/2107
+universal price debit 544/43 upper transfer 58720256
+relative/replay matched
+two radical-free caps, twelve size bounds, both model prices
+weighted scatter checked on 21840 ordered tuples
+switch/check matched
+676 exact prices, squared cross norm 32, least centered eigenvalue 9−sqrt(51)
+21 fair mixtures of counts 0 and n, three strict regimes each
+switch/replay matched
+Clifford dot products match all ordered entries and six-state actor counts match all switch penalties
+switch/native matched
+Signs.obl 6 passed and individually reversed
+160 declared encounters 80 closed
+envelope/check matched
+one-edge audit, 100 rational laws, t = 1/100 excess 2010199/2500500025 discounted -3496780443/1000200010000
+six-direction envelope excess -4/55 actual excess 1196/3025
+envelope/replay matched
+132 exact characteristic polynomials, prices 940992089/1000200010 8079/6050
+six symmetric positive definite matrices via alternating characteristic coefficients
+reconstructed 4200 Bernstein coefficients
+448 dispersion bounds, largest 25451911355311/10485760000000 < 49/20
+accepted 21322 mixed 16891 depth 25 least scaled 875520
+positive leading minors 36
+seed coefficients 4200 range -8865724475000 2555176398333
+visited 42643 accepted 21322 maximum depth 25
+0 0 1282
+1 0 17
+1 1 111
+2 2 4
+3 0 2
+3 1 50
+3 3 546
+4 0 48
+4 1 132
+4 2 2
+4 3 3343
+4 4 791
+5 0 2102
+5 5 366
+6 0 10434
+6 1 10
+6 3 195
+6 4 510
+6 5 46
+6 6 1331
+matched tree and rejected truncation
+phase/Jump 3 formal dependencies
+star/Star 5 formal dependencies
+pauli/Pauli 5 formal dependencies
+pauli/Width 3 formal dependencies
+four/Four 6 formal dependencies
+relative/Collision 4 formal dependencies
+switch/Bias 3 formal dependencies
+envelope/Roots 5 formal dependencies
+154.png: OK
+155.png: OK
+156.png: OK
+157.png: OK
+158.png: OK
+159.png: OK
+160.png: OK
+Reproduced 12 data files

@@ -30,7 +30,8 @@ const tabs=[
 ['03  Spectrum','Where a full involution frame pays','The surface gives the minimum positive split p needed for squared traceless radius 5/2. Height zero means every admissible p qualifies.','R × 1000',1000,1800,1470,'144   /   Matrix products','A sharp threshold for frames','Take one Hermitian spectrum in any eigenbasis and apply the sixteen Pauli conjugations. Every weighting on this orbit qualifies above the surface. Equality requires the balanced demicube.','Drag to rotate. The right slice uses the selected R. The amber area is outside this theorem. It need not beat W.'],
 ['04  Certificate','An exact exclusion up to dimension four','A slice of the certified five-dimensional box. In each cell the verifier charges a polynomial or a weighted pair of polynomials against the same six Gram matrices.','x = y  × 100',0,100,66,'145   /   Bernstein cover','A fifth direction is necessary','The full test includes arbitrary spectral splitting, radius and orientation dependence. Any law at or below the target needs more than 1/1225 of its weighted directional second moment outside every real four-space.','Slice coordinates are the common normalized determinant v and the traceless cosine m. Only the display is rasterized. Both readers verified the entire cube.'],
 ['05  Bracket','From a finite minimum to a global bound','Upper bound on the unresolved fraction of the interval from a finite crossing to 1/8. Each decade costs more tail slots, with 318,989 possible core sites.','log₁₀ m × 10',40,140,90,'146   /   Exact budget','Pay only for missing collisions','The theorem freezes the tail and compresses the core against its full interaction. Resampling the tail alone leaves a correction proportional to its squared mass. The uncertainty bound follows without a slope estimate.','The curve gives sufficient search budgets. No minimization over these large lists is claimed.'],
-['06  Shared choice','What a retained choice is worth','Exact information frontier for the aligned carriers. Within each context, take two independent draws from the same conditional law.','Word probability %',1,99,50,'147   /   Information','Two different information costs','At zero excess the choice of W or D must be determined by context. Conditional site bias only increases price. Fresh independent draws from the mixture pay the full excess at the right endpoint.','The two-carrier experiment is specified here. It does not identify the physical source of a turn or change the independent population problem.']
+['06  Shared choice','What a retained choice is worth','Exact information frontier for the aligned carriers. Within each context, take two independent draws from the same conditional law.','Word probability %',1,99,50,'147   /   Information','Two different information costs','At zero excess the choice of W or D must be determined by context. Conditional site bias only increases price. Fresh independent draws from the mixture pay the full excess at the right endpoint.','The two-carrier experiment is specified here. It does not identify the physical source of a turn or change the independent population problem.'],
+['07  Limits','One lost edge can reverse the verdict','Actual independent populations of eleven sites each. The heatmaps show the omitted price on each ordered pair, with different scales across the two examples.','t × 10⁴',1,100,100,'148   /   Sharp obstructions','Two successive limits','In dimension five the ordered product cap repairs the single underpriced interaction. With a sixth orthogonal direction, six commuting edges carry a cost that even the optimal paired-root bound misses.','Each table is symmetric. The slider moves the split word in the left example only. Uniform weights apply on the right, while the two split masses on the left are each 1/20.']
 ];
 function text(x,y,t,n=15,col=W,a='left',wt='400'){c.fillStyle=col;c.font=wt+' '+n+'px Arial';c.textAlign=a;c.fillText(t,x,y)}
 function line(p,q,col=L,w=1,d=[]){c.beginPath();c.setLineDash(d);c.moveTo(...p);c.lineTo(...q);c.strokeStyle=col;c.lineWidth=w;c.stroke();c.setLineDash([])}
@@ -40,14 +41,14 @@ function tr([x,y,z],s=205,a=425,b=245){let u=x*m.cos(yaw)-y*m.sin(yaw),v=x*m.sin
 function stats(rows){$('#stats').innerHTML=rows.map(([k,v])=>'<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>').join('')}
 function init(i){
  ix=i;let [name,title,desc,lab,mn,mx,val,tag,h,no,re]=tabs[i];yaw=[.92,0,.73,0,0,0][i];pitch=[.28,0,.64,0,0,0][i];
- $('h1').textContent=title;$('.caption').textContent=desc;$('.tag').textContent=tag;$('h2').textContent=h;$('.note').textContent=no;$('#read').textContent=re;$('#source').textContent='Source  /  Report '+tag.split(' ')[0]+'   •   aa1a22c9 → closure23';$('#seq').textContent='Plate  '+(154+i)+'  /  159';
+ $('h1').textContent=title;$('.caption').textContent=desc;$('.tag').textContent=tag;$('h2').textContent=h;$('.note').textContent=no;$('#read').textContent=re;$('#source').textContent='Source  /  Report '+tag.split(' ')[0]+'   •   aa1a22c9 → closure23';$('#seq').textContent='Plate  '+(154+i)+'  /  160';
  document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));R.step=1;R.min=mn;R.max=mx;R.value=val;$('label').textContent=lab;draw()
 }
 function draw(){
  c.setTransform(2,0,0,2,0,0);c.fillStyle=B;c.fillRect(0,0,860,495);
 const t=+R.value;$('output').textContent=t;
-text(24,32,['EXACT ANGULAR INCIDENCE','ACTION   S + κT','RADIUS   /   SPLITTING','ACCEPTED PROOF CELLS','RESIDUAL UNCERTAINTY','MINIMUM INFORMATION   /   BITS'][ix],15,G,'left','bold');
-text(833,32,[0,2].includes(ix)?'↔   DRAG TO ROTATE':['','PHYSICAL UNITS','','v = w    /    x = y','LOGARITHMIC AXES','SHARP FRONTIERS'][ix],14,G,'right');
+text(24,32,['EXACT ANGULAR INCIDENCE','ACTION   S + κT','RADIUS   /   SPLITTING','ACCEPTED PROOF CELLS','RESIDUAL UNCERTAINTY','MINIMUM INFORMATION   /   BITS','MISSING INTERACTION PRICE'][ix],15,G,'left','bold');
+text(833,32,[0,2].includes(ix)?'↔   DRAG TO ROTATE':['','PHYSICAL UNITS','','v = w    /    x = y','LOGARITHMIC AXES','SHARP FRONTIERS','TWO EXACT CONTROLS'][ix],14,G,'right');
 const f=(x,n=4)=>x.toFixed(n),r=(n)=>Array.from({length:n},(_,i)=>i),curve=(u,a,b,col,d=[],w=3)=>{let p=u(a);for(let j=1;j<=240;j++){let q=u(a+(b-a)*j/240);line(p,q,col,w,d);p=q}};
 function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
 if(ix===0){
@@ -140,6 +141,20 @@ if(ix===5){
  text(442,479,'Allowed excess above 47/50',16,W,'center')
  line([x(.5),145],[x(.5),422],G,1,[4,5]);dot([x(.5),y(a(.5))],7,T);dot([x(.5),y(b(.5))],7,P);
  stats([['Word share',t+'%'],['Cost at zero excess',f(h(p))+' bits'],['Halfway   ·   context',f(a(.5))+' bits'],['Halfway   ·   sites',f(b(.5))+' bits']])
+}
+if(ix===6){
+ const u=D.loss[t-1];
+ for(let j of [0,1]){
+   let x=j?493:66,z=j?4.72:.86;
+   text(x+149,72,j?'6D   /   Ordered cap':'5D   /   Seven bounds',18,W,'center');
+   for(let a=0;a<11;a++)for(let b=0;b<11;b++){
+    const q=m.min(a,b),e=m.max(a,b)===10&&(j?(q>=4&&q<10):q===0);
+    rect(x+27*a,93+27*b,25,25,e?O:a===b?'#396670':'#1e424f')
+   }
+   text(x+147,421,(j?'6 edges':'1 edge')+'   ·   '+f(z,2)+' each',16,O,'center');
+   text(x+147,457,'Actual    '+f(.94+(j?1196/3025:u[0]),7),17,T,'center')
+ }
+ stats([['5D   ·   estimate',f(.94+u[1],7)],['5D   ·   repaired',f(.94+u[0],7)],['6D   ·   estimate',f(.94-4/55,7)],['6D   ·   actual',f(.94+1196/3025,7)]])
 }
 }
 tabs.forEach(([n],i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>init(i);$('nav').appendChild(b)});

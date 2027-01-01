@@ -10,7 +10,7 @@ with sync_playwright() as p:
  q.set_default_timeout(4500)
  for w in [1360,385]:
     q.set_viewport_size({'width':w,'height':834})
-    for i in range(6):
+    for i in range(7):
         q.locator('nav button').nth(i).click()
         assert q.evaluate('document.documentElement.scrollWidth<=innerWidth')
         assert q.locator('.kv').count()==4 and not err,err
@@ -27,5 +27,5 @@ with sync_playwright() as p:
         if i==3:q.evaluate('for(let i=0;i<=100;i++){R.value=i;draw()}')
         q.locator('#reset').click()
         assert not err,err
- print('PASS six panels desktop and narrow, four rotations, all certificate slices and slider endpoints')
+ print('PASS seven panels desktop and narrow, four rotations, all certificate slices and slider endpoints')
  browser.close()
