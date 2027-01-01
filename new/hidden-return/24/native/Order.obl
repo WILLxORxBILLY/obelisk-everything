@@ -1,0 +1,16 @@
+model Order { case [aa,ab,ba,bb] }
+read left = [0,0,1,1]
+read right = [0,1,0,1]
+read weight = [0,1,1,2]
+read gain = [0,0,1,0]
+read different = other(left,right)
+read both = change(left,right)
+read lost = other(left,both)
+prove covers(lost,gain)
+refute covers(weight,gain)
+prove force(weight,1,gain,"free")
+prove force(weight,0,gain,0)
+prove force(weight,2,gain,0)
+prove force(weight,3,gain,"infeasible")
+refute derive([different],gain)
+prove derive([left,right],gain)

@@ -1,0 +1,20 @@
+model Future { case [aabb,abab,abba,baab,baba,bbaa] }
+read present = [1,2,3,3,5,5]
+read after = [3,5,5,7,8,7]
+read carry = [0,0,0,1,0,1]
+read high = [0,0,0,1,1,1]
+read left = [0,0,0,1,1,1]
+read right = [1,1,0,1,0,0]
+read both = change(left,right)
+read ends = other(left,right)
+refute covers(present,after)
+refute covers(after,present)
+prove covers([present,carry],after)
+prove force(present,3,high,"free")
+prove force(present,5,high,1)
+prove force(present,1,high,0)
+prove force(present,4,high,"infeasible")
+prove force(after,7,carry,1)
+refute covers(ends,both)
+prove force(ends,1,both,0)
+prove derive([left,right],both)
