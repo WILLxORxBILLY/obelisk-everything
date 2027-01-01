@@ -1,0 +1,406 @@
+# The nine-role gate with signs, on a real installed bank: 99, 2, 100, 8, 16, 67, 36, 128, 96 (roster E, seed 96). Written by gen.py. Table: Origin 2b239121e, resident/route.py.
+model Nine {
+  port [p1, p2, p4, p8, p16, p32, p36, p64, p67, p96, p99, p100, p128, p135, p164, p227]
+  compare = [[0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1], [1, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0], [1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0], [0, 1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 0, 0], [1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1], [0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0], [1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0], [0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1], [1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0], [0, 1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1], [1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0], [1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1], [0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0], [0, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1], [1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0], [1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0]]
+}
+word w1 = word("XIII")
+word w2 = word("ZIII")
+word w4 = word("ZXII")
+word w8 = word("XIXI")
+word w16 = word("ZIZI")
+word w32 = word("XZII")
+word w36 = word("JJII")
+word w64 = word("IZXX")
+word w67 = word("JZXX")
+word w96 = word("XIXX")
+word w99 = word("ZIXX")
+word w100 = word("JXXX")
+word w128 = word("IXZZ")
+word w135 = word("XIZZ")
+word w164 = word("JZZZ")
+word w227 = word("ZXJJ")
+word m128 = word("-IXZZ")
+case all = [p1, p2, p4, p8, p16, p32, p64, p128]
+zero = other(p128, p128)
+read none = compare(zero, all)
+read nil = [0]
+# 1. both routes: every act is a hit, the fifth axis is refused, and both come back to 128
+n0 = turn(p36, p128)
+# 36 hits
+read r1 = compare(other(other(n0, p128), p36), all)
+prove force(none, 0, r1, 0)
+n1 = turn(p96, n0)
+# 96 hits
+read r2 = compare(other(other(n1, n0), p96), all)
+prove force(none, 0, r2, 0)
+n2 = turn(p67, n1)
+# 67 hits
+read r3 = compare(other(other(n2, n1), p67), all)
+prove force(none, 0, r3, 0)
+n3 = turn(p99, n2)
+# 99 hits
+read r4 = compare(other(other(n3, n2), p99), all)
+prove force(none, 0, r4, 0)
+# 100 is silent to the target now: it is refused
+ne = turn(p100, n3)
+# nothing moves
+read r5 = compare(other(ne, n3), all)
+prove force(none, 0, r5, 0)
+n5 = turn(p99, n3)
+# 99 hits
+read r6 = compare(other(other(n5, n3), p99), all)
+prove force(none, 0, r6, 0)
+# the target is 135
+read r7 = compare(other(n5, p135), all)
+prove force(none, 0, r7, 0)
+n6 = turn(p36, n5)
+# 36 hits
+read r8 = compare(other(other(n6, n5), p36), all)
+prove force(none, 0, r8, 0)
+n7 = turn(p96, n6)
+# 96 hits
+read r9 = compare(other(other(n7, n6), p96), all)
+prove force(none, 0, r9, 0)
+n8 = turn(p67, n7)
+# 67 hits
+read r10 = compare(other(other(n8, n7), p67), all)
+prove force(none, 0, r10, 0)
+# back at 128
+read r11 = compare(other(n8, p128), all)
+prove force(none, 0, r11, 0)
+q0 = turn(p36, p128)
+# 36 hits
+read r12 = compare(other(other(q0, p128), p36), all)
+prove force(none, 0, r12, 0)
+q1 = turn(p96, q0)
+# 96 hits
+read r13 = compare(other(other(q1, q0), p96), all)
+prove force(none, 0, r13, 0)
+q2 = turn(p67, q1)
+# 67 hits
+read r14 = compare(other(other(q2, q1), p67), all)
+prove force(none, 0, r14, 0)
+q3 = turn(p99, q2)
+# 99 hits
+read r15 = compare(other(other(q3, q2), p99), all)
+prove force(none, 0, r15, 0)
+# 100 is silent to the target now: it is refused
+qe = turn(p100, q3)
+# nothing moves
+read r16 = compare(other(qe, q3), all)
+prove force(none, 0, r16, 0)
+q5 = turn(p99, q3)
+# 99 hits
+read r17 = compare(other(other(q5, q3), p99), all)
+prove force(none, 0, r17, 0)
+# the target is 135
+read r18 = compare(other(q5, p135), all)
+prove force(none, 0, r18, 0)
+q6 = turn(p67, q5)
+# 67 hits
+read r19 = compare(other(other(q6, q5), p67), all)
+prove force(none, 0, r19, 0)
+q7 = turn(p96, q6)
+# 96 hits
+read r20 = compare(other(other(q7, q6), p96), all)
+prove force(none, 0, r20, 0)
+q8 = turn(p36, q7)
+# 36 hits
+read r21 = compare(other(other(q8, q7), p36), all)
+prove force(none, 0, r21, 0)
+# back at 128
+read r22 = compare(other(q8, p128), all)
+prove force(none, 0, r22, 0)
+# 2. the one more act: the target, now 135, hits the refused axis 100, which becomes 227
+e2 = turn(p135, p100)
+# it is 227
+read r23 = compare(other(e2, p227), all)
+prove force(none, 0, r23, 0)
+t3 = other(other(p99, p227), p128)
+# 99, 227 and 128 add up to nothing
+read r24 = compare(t3, all)
+prove force(none, 0, r24, 0)
+# the three multiplied together: 99, then 100 times the target of that moment, then the target at the end
+s1 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w99, w100), w128), w36), w96), w67), w99), w99), w128), w36), w96), w67), w99), w99), w36), w96), w67), "sign")
+s2 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w99, w100), w128), w36), w96), w67), w99), w99), w128), w36), w96), w67), w99), w99), w67), w96), w36), "sign")
+# one reading of three things tells the two routes apart
+read b25 = [other(s1, s2)]
+prove force(nil, 0, b25, 1)
+s3 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w99, w100), m128), w36), w96), w67), w99), w99), m128), w36), w96), w67), w99), w99), w36), w96), w67), "sign")
+# if the target had the other sign from the start, the reading is the same: that sign is only a name
+read b26 = [other(s1, s3)]
+prove force(nil, 0, b26, 0)
+# a minus put in by stealth on the target after the extra act is seen; before it, it is not
+s4 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w99, w100), w128), w36), w96), w67), w99), w99), m128), w36), w96), w67), w99), w99), w36), w96), w67), "sign")
+# after: seen
+read b27 = [other(s1, s4)]
+prove force(nil, 0, b27, 1)
+s5 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w99, w100), m128), w36), w96), w67), w99), w99), m128), w36), w96), w67), w99), w99), w36), w96), w67), "sign")
+# before: not seen
+read b28 = [other(s1, s5)]
+prove force(nil, 0, b28, 0)
+# 3. without the extra act the only set that adds up to nothing is the five axes, and the target is not in it
+f5 = other(other(other(p36, p96), other(p67, p99)), p100)
+# the five axes add up to nothing
+read r29 = compare(f5, all)
+prove force(none, 0, r29, 0)
+# no two of the nine places mean the same, before and after the extra act: so "same or opposite" has nothing to be asked of
+# before: 99 and 2
+read r30 = compare(other(p2, p99), all)
+refute force(none, 0, r30, 0)
+# before: 99 and 100
+read r31 = compare(other(p100, p99), all)
+refute force(none, 0, r31, 0)
+# before: 2 and 100
+read r32 = compare(other(p100, p2), all)
+refute force(none, 0, r32, 0)
+# before: 99 and 8
+read r33 = compare(other(p8, p99), all)
+refute force(none, 0, r33, 0)
+# before: 2 and 8
+read r34 = compare(other(p8, p2), all)
+refute force(none, 0, r34, 0)
+# before: 100 and 8
+read r35 = compare(other(p8, p100), all)
+refute force(none, 0, r35, 0)
+# before: 99 and 16
+read r36 = compare(other(p16, p99), all)
+refute force(none, 0, r36, 0)
+# before: 2 and 16
+read r37 = compare(other(p16, p2), all)
+refute force(none, 0, r37, 0)
+# before: 100 and 16
+read r38 = compare(other(p16, p100), all)
+refute force(none, 0, r38, 0)
+# before: 8 and 16
+read r39 = compare(other(p16, p8), all)
+refute force(none, 0, r39, 0)
+# before: 99 and 67
+read r40 = compare(other(p67, p99), all)
+refute force(none, 0, r40, 0)
+# before: 2 and 67
+read r41 = compare(other(p67, p2), all)
+refute force(none, 0, r41, 0)
+# before: 100 and 67
+read r42 = compare(other(p67, p100), all)
+refute force(none, 0, r42, 0)
+# before: 8 and 67
+read r43 = compare(other(p67, p8), all)
+refute force(none, 0, r43, 0)
+# before: 16 and 67
+read r44 = compare(other(p67, p16), all)
+refute force(none, 0, r44, 0)
+# before: 99 and 36
+read r45 = compare(other(p36, p99), all)
+refute force(none, 0, r45, 0)
+# before: 2 and 36
+read r46 = compare(other(p36, p2), all)
+refute force(none, 0, r46, 0)
+# before: 100 and 36
+read r47 = compare(other(p36, p100), all)
+refute force(none, 0, r47, 0)
+# before: 8 and 36
+read r48 = compare(other(p36, p8), all)
+refute force(none, 0, r48, 0)
+# before: 16 and 36
+read r49 = compare(other(p36, p16), all)
+refute force(none, 0, r49, 0)
+# before: 67 and 36
+read r50 = compare(other(p36, p67), all)
+refute force(none, 0, r50, 0)
+# before: 99 and 128
+read r51 = compare(other(p128, p99), all)
+refute force(none, 0, r51, 0)
+# before: 2 and 128
+read r52 = compare(other(p128, p2), all)
+refute force(none, 0, r52, 0)
+# before: 100 and 128
+read r53 = compare(other(p128, p100), all)
+refute force(none, 0, r53, 0)
+# before: 8 and 128
+read r54 = compare(other(p128, p8), all)
+refute force(none, 0, r54, 0)
+# before: 16 and 128
+read r55 = compare(other(p128, p16), all)
+refute force(none, 0, r55, 0)
+# before: 67 and 128
+read r56 = compare(other(p128, p67), all)
+refute force(none, 0, r56, 0)
+# before: 36 and 128
+read r57 = compare(other(p128, p36), all)
+refute force(none, 0, r57, 0)
+# before: 99 and 96
+read r58 = compare(other(p96, p99), all)
+refute force(none, 0, r58, 0)
+# before: 2 and 96
+read r59 = compare(other(p96, p2), all)
+refute force(none, 0, r59, 0)
+# before: 100 and 96
+read r60 = compare(other(p96, p100), all)
+refute force(none, 0, r60, 0)
+# before: 8 and 96
+read r61 = compare(other(p96, p8), all)
+refute force(none, 0, r61, 0)
+# before: 16 and 96
+read r62 = compare(other(p96, p16), all)
+refute force(none, 0, r62, 0)
+# before: 67 and 96
+read r63 = compare(other(p96, p67), all)
+refute force(none, 0, r63, 0)
+# before: 36 and 96
+read r64 = compare(other(p96, p36), all)
+refute force(none, 0, r64, 0)
+# before: 128 and 96
+read r65 = compare(other(p96, p128), all)
+refute force(none, 0, r65, 0)
+# after: 99 and 2
+read r66 = compare(other(p2, p99), all)
+refute force(none, 0, r66, 0)
+# after: 99 and 227
+read r67 = compare(other(p227, p99), all)
+refute force(none, 0, r67, 0)
+# after: 2 and 227
+read r68 = compare(other(p227, p2), all)
+refute force(none, 0, r68, 0)
+# after: 99 and 8
+read r69 = compare(other(p8, p99), all)
+refute force(none, 0, r69, 0)
+# after: 2 and 8
+read r70 = compare(other(p8, p2), all)
+refute force(none, 0, r70, 0)
+# after: 227 and 8
+read r71 = compare(other(p8, p227), all)
+refute force(none, 0, r71, 0)
+# after: 99 and 16
+read r72 = compare(other(p16, p99), all)
+refute force(none, 0, r72, 0)
+# after: 2 and 16
+read r73 = compare(other(p16, p2), all)
+refute force(none, 0, r73, 0)
+# after: 227 and 16
+read r74 = compare(other(p16, p227), all)
+refute force(none, 0, r74, 0)
+# after: 8 and 16
+read r75 = compare(other(p16, p8), all)
+refute force(none, 0, r75, 0)
+# after: 99 and 67
+read r76 = compare(other(p67, p99), all)
+refute force(none, 0, r76, 0)
+# after: 2 and 67
+read r77 = compare(other(p67, p2), all)
+refute force(none, 0, r77, 0)
+# after: 227 and 67
+read r78 = compare(other(p67, p227), all)
+refute force(none, 0, r78, 0)
+# after: 8 and 67
+read r79 = compare(other(p67, p8), all)
+refute force(none, 0, r79, 0)
+# after: 16 and 67
+read r80 = compare(other(p67, p16), all)
+refute force(none, 0, r80, 0)
+# after: 99 and 36
+read r81 = compare(other(p36, p99), all)
+refute force(none, 0, r81, 0)
+# after: 2 and 36
+read r82 = compare(other(p36, p2), all)
+refute force(none, 0, r82, 0)
+# after: 227 and 36
+read r83 = compare(other(p36, p227), all)
+refute force(none, 0, r83, 0)
+# after: 8 and 36
+read r84 = compare(other(p36, p8), all)
+refute force(none, 0, r84, 0)
+# after: 16 and 36
+read r85 = compare(other(p36, p16), all)
+refute force(none, 0, r85, 0)
+# after: 67 and 36
+read r86 = compare(other(p36, p67), all)
+refute force(none, 0, r86, 0)
+# after: 99 and 128
+read r87 = compare(other(p128, p99), all)
+refute force(none, 0, r87, 0)
+# after: 2 and 128
+read r88 = compare(other(p128, p2), all)
+refute force(none, 0, r88, 0)
+# after: 227 and 128
+read r89 = compare(other(p128, p227), all)
+refute force(none, 0, r89, 0)
+# after: 8 and 128
+read r90 = compare(other(p128, p8), all)
+refute force(none, 0, r90, 0)
+# after: 16 and 128
+read r91 = compare(other(p128, p16), all)
+refute force(none, 0, r91, 0)
+# after: 67 and 128
+read r92 = compare(other(p128, p67), all)
+refute force(none, 0, r92, 0)
+# after: 36 and 128
+read r93 = compare(other(p128, p36), all)
+refute force(none, 0, r93, 0)
+# after: 99 and 96
+read r94 = compare(other(p96, p99), all)
+refute force(none, 0, r94, 0)
+# after: 2 and 96
+read r95 = compare(other(p96, p2), all)
+refute force(none, 0, r95, 0)
+# after: 227 and 96
+read r96 = compare(other(p96, p227), all)
+refute force(none, 0, r96, 0)
+# after: 8 and 96
+read r97 = compare(other(p96, p8), all)
+refute force(none, 0, r97, 0)
+# after: 16 and 96
+read r98 = compare(other(p96, p16), all)
+refute force(none, 0, r98, 0)
+# after: 67 and 96
+read r99 = compare(other(p96, p67), all)
+refute force(none, 0, r99, 0)
+# after: 36 and 96
+read r100 = compare(other(p96, p36), all)
+refute force(none, 0, r100, 0)
+# after: 128 and 96
+read r101 = compare(other(p96, p128), all)
+refute force(none, 0, r101, 0)
+# 4. what comparing tells at the end: nothing of the route. The sign of the three does
+read g0 = [0, 0]
+read h0 = [1, 1]
+read g1 = [0, 0]
+read h1 = [0, 0]
+read g2 = [0, 0]
+read h2 = [0, 0]
+read g3 = [1, 1]
+read h3 = [0, 0]
+read g4 = [0, 0]
+read h4 = [1, 1]
+read g5 = [1, 1]
+read h5 = [0, 0]
+read g6 = [1, 1]
+read h6 = [1, 1]
+read g7 = [0, 0]
+read h7 = [0, 0]
+read three = [s1, s2]
+read which = [0, 1]
+refute covers([g0, h0, g1, h1, g2, h2, g3, h3, g4, h4, g5, h5, g6, h6, g7, h7], which)
+prove covers([g0, h0, g1, h1, g2, h2, g3, h3, g4, h4, g5, h5, g6, h6, g7, h7, three], which)
+# 5. ten places: the tenth holds 164, which with 36 makes 128. After the eight hits 36 hits it, and it means 128 as well
+y = turn(p36, p164)
+# it means 128
+read r102 = compare(other(y, p128), all)
+prove force(none, 0, r102, 0)
+u0 = enact(enact(w164, w36), "sign")
+u1 = enact(enact(enact(enact(enact(enact(enact(enact(enact(w128, w36), w96), w67), w99), w99), w36), w96), w67), "sign")
+u2 = enact(enact(enact(enact(enact(enact(enact(enact(enact(w128, w36), w96), w67), w99), w99), w67), w96), w36), "sign")
+same1 = other(u0, u1)
+same2 = other(u0, u2)
+# "same or opposite" of two things tells the routes apart
+read b103 = [other(same1, same2)]
+prove force(nil, 0, b103, 1)
+u3 = enact(enact(enact(enact(enact(enact(enact(enact(enact(w128, w67), w96), w36), w99), w99), w36), w96), w67), "sign")
+same3 = other(u0, u3)
+# and here the order of the first hits counts too: 67, 96, 36 first
+read b104 = [other(same1, same3)]
+prove force(nil, 0, b104, 1)
+s6 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w99, w100), w128), w67), w96), w36), w99), w99), w128), w67), w96), w36), w99), w99), w36), w96), w67), "sign")
+# in nine places it does not: the same change of the first hits leaves the reading of three as it was
+read b105 = [other(s1, s6)]
+prove force(nil, 0, b105, 0)

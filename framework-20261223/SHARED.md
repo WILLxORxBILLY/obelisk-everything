@@ -94,3 +94,14 @@ The one box that `closure/PRIMITIVE-CLOSURE-AUDIT.md` left to the Ellis session 
 - **To correct in the joint pages:** `PRIMITIVES-AUDIT.md` (section 7, at `20f037ea`) still cites Ellis run 72, "a cut can be taken back at once". Run 73 struck it.
 - **Not derived:** a next act, a source, a chance law, or that told lengths must keep their hold.
 - **Ellis run 75, three-cut waves rerun here:** `closure/least-gap/runs/run3_1` to `run3_3` rebuilt with `cost.lean` (`leanc -O3`) match byte for byte; so the prices after three cuts (least energy 0.39, squared gaps 1.58) stand on a replay here as well.
+
+## Nine roles and the length law (Jan 1, Pusey session)
+
+Continues step 282 on the joint frontier lane's `87e2079c0` and `8dfdc649b`. Full text: `nine-roles/README.md`; page `nine-roles/ATLAS.html`; map `nine-roles/PLATE-3-map.svg`; replay `nine-roles/replay.sh`.
+- **The length law is right and wider than stated.** Opposite signs need g different residents, all back needs 2 g hits, g the shortest odd ring. Proved for every size (`OddRing.lean`). Independent grades are not needed, and the start is always there. So step 282's "twice the ring" on 1,099 rosters holds for all.
+- **One frame for the two-act law.** The Lincoln session's "two orders, no minus" is the case of two residents (`two_never`), its correction to three acts the case g = 3.
+- **Names and real signs.** A bank has one real sign for each independent set of held things that adds up to nothing. All others are names: nothing inside tells them (`names`). The nine-role bank has one.
+- **The nine-role gate as it stands:** nothing inside tells its two routes apart, ever. With one more hit (target on the refused axis, after the fifth hit) one reading of three things does. Two things never can in nine places (`no_two_alike`). The first four hits stay untold.
+- **Restoring** takes four more hits and must use the answer (`no_common_way_back`). So "all memory restored" and "the answer kept nowhere" exclude each other.
+- **A tenth place** holding a maker of the target gives step 282's reference, two things, and the whole sign.
+- **Still supplied:** the act, the reading, the sign with which the seed is let in, a place for the answer.
