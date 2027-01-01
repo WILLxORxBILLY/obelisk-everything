@@ -23,11 +23,11 @@ So no new primitive is needed for what the lift does. A sum of words would be a 
 
 ## 2. The criterion, in the derivation's words
 
-**If the two lines differ, the two orders of the lifts are equal up to a sign exactly when both lines are private:** each side's line is silent to the other side's parents. This is the same as the four cross comparisons being equal (`private_iff_constant`). The sign is then the sign between one parent of each side: + for 0000, − for 1111.
+**If the two lines have different grades (they differ by more than a sign), the two orders of the lifts are equal up to a sign exactly when both lines are private:** each side's line is silent to the other side's parents. This is the same as the four cross comparisons being equal (`private_iff_constant`). The sign is then the sign between one parent of each side: + for 0000, − for 1111.
 
 - One direction holds in any ring, with no condition on grades (`orders_by_parents`).
-- The other needs the two lines to differ. Then the four products x z, x w, y z, y w have four different grades. Independent parent grades are enough, but they are not needed (Report 20, Theorem 20.1(3)). The check: all 16 tables with all 16 sign choices (`contact_checks.py` line 2), and every contact on two wires: the criterion fails on 960 of 14,400, always with the two lines equal (line 12).
-- When the lines are equal, a checkerboard can give a sign. Example: z = X X, w = Z X on two wires, with x = X, y = Z (line 10).
+- The other needs the two lines to have different grades. Then the four products x z, x w, y z, y w have four different grades. Independent parent grades are enough, but they are not needed (Report 20, Theorem 20.1(3)). The check: all 16 tables with all 16 sign choices (`contact_checks.py` line 2), and every contact on two wires, one sign per parent: the criterion fails on 960 of 14,400, always when the two lines have one grade (480 equal, 480 opposite in sign) (line 12).
+- When the lines have one grade, the table is a checkerboard, and the orders always differ by a sign (all 960). Examples: z = X X, w = Z X with x = X, y = Z (equal lines, line 10); z = X X, w = −Z X (opposite lines: two ports, and the orders differ by −1, line 12).
 
 ## 3. Where the difference of the two orders lives
 
@@ -37,7 +37,7 @@ The handoff says that all 14 mixed tables give conjugations that do not commute.
 |---|---:|---|---|---|
 | odd parity | 8 | other to each other | the grades | `turn` alone: turns by other charges do not commute (`turns_differ`) |
 | stripes 0011, 1100, 0101, 1010 | 4 | silent, not both private | a parent's sign | signed words of the two sides |
-| checkerboards 0110, 1001 | 2 | silent, each other to both far parents | the fusion δ of the two lines | only a word from outside, other to δ |
+| checkerboards 0110, 1001 | 2 | silent, each other to both far parents | the fusion δ of the two lines (if the lines have one grade, δ is ±1 and the difference is only a sign) | only a word from outside, other to δ |
 | 1111 | 1 | both private | the scalar −1 | no action of the two orders on any word; one comparison of the parents predicts it; a root observes it |
 | 0000 | 1 | both private | nowhere | nothing: the orders are equal |
 
@@ -45,17 +45,19 @@ The handoff says that all 14 mixed tables give conjugations that do not commute.
 
 **The checkerboards, in step 33's words.** There (x + y)(z + w) = ±(z + w)(x + y) δ, where δ is the fusion of the two lines (line 4). δ is silent to all four parents exactly on the checkerboards (`delta_silent`). So it is a **bare port** of the joint side x, y, z, w: it is silent to everything that side has. Step 33 says that only something outside can be other to a bare port. So the two orders agree on every word made of the four parents, and differ only on a word from outside (native: all four parents agree, an outside word flips). The joint side has one inner pair and two bare ports for 6 tables (det M = 1), and two inner pairs for the other 10 (line 5; by hand, the Pfaffian of the four parents' form is 1 + det M). Report 20's visibility law found first that the checkerboards agree on the whole algebra of the four parents. The reading through step 33 is new here.
 
-**1111.** No action of the two orders on any word shows the difference: conjugation by −U is conjugation by U (`global_sign_hidden`). But one comparison of two parents predicts it, because the sign is the sign between x and z (`orders_by_parents`). To observe it on the enacted orders, without the parents in hand, takes a root (§7).
+**1111.** No action of the two orders on any word shows the difference: conjugation by −U is conjugation by U (`global_sign_hidden`). But one comparison of two parents predicts it, because the sign is the sign between x and z (`orders_by_parents`). A root observes it by enacting the parents in branches; by `rooted_factor`, that is the same as putting the two enacted orders of the lifts in branches (§7).
 
-## 4. The sign depends on the number of ports alone
+## 4. For contacts with independent grades, the sign depends on the number of ports alone
 
-The table depends on which parents each side uses. A side holds three charges: its two parents and their fusion. Any two of them are other, so any two can serve as parents. The side's own turns reach every such choice. **The number of ports never changes under these choices** (`own_rank`; line 11). So:
+The table depends on which parents each contact uses. A contact holds three charges: its two parents and their fusion. Any two of them are other, so any two can serve as parents. Turning one parent by the other reaches every such choice, with every sign (line 11). That needs turns that act on the contact's own parents only; a turn on everything changes no comparison (supplied, as for the go-between in §6). **The number of ports between the two contacts, taken as sides, never changes under these choices** (`own_rank`; line 11). (That the binary rank of the table is step 32's number of ports is by hand: `Ports.ports_max` gives "at least", and line 5 checks "exactly" on the fixtures.) So:
 
 - **No port (silent sides):** the table is always 0000. The orders are always equal.
-- **One port:** some choice of parents gives 1111, and the sides' own turns can reach it (`sign_needs_one_port`). With one port, the cross comparisons are (f of side 1's charge) times (g of side 2's charge). 1111 is the choice where both parents of each side are other to the port.
-- **Two ports:** the table is never constant, whatever the parents (`two_ports_no_sign`). The orders never differ by a mere sign.
+- **One port:** each of the 9 one-port tables can become 1111 by a choice of parents (`sign_needs_one_port`; line 11, table by table), and the orders then differ by −1. With one port, the cross comparisons are (f of side 1's charge) times (g of side 2's charge). 1111 is the choice where both parents of each contact are other to the port.
+- **Two ports:** the table is never constant, whatever the parents (`two_ports_no_sign`).
 
-**So the two orders can differ by exactly a sign only when the sides share exactly one port.**
+If the four parent grades are independent, the two contacts share no charge, and the lines have different grades for every choice of parents. Then §2 applies: **for contacts with independent grades, the two orders can differ by exactly a sign only when the contacts share exactly one port** (line 11 on the fixtures; a sample of 1,380 pairs on three wires gave 873 of 873 one-port pairs with a sign, 0 of 392 two-port, 0 of 115 silent). If the contacts share a charge, a choice of parents makes the lines one grade, and then the orders differ by a sign even with two ports (line 12).
+
+This is about the two contacts taken as sides. A larger side that holds more charges can share two ports with another and still carry a contact with table 1111.
 
 ## 5. Steps 29, 32 and 33, and the cover proof
 
@@ -65,7 +67,7 @@ The cover proof's "disjoint edges in one all-anticommuting chart" are, in step 3
 - **Their lines share no end, so they are silent** (step 29, `no_shared_port_is_silent`; `ends_lines_silent`). Each line is private to its side.
 - **So disjoint supports are not silent sides.** They share one port, and the cover proof's sign lives on it.
 - **On ends, the table is (side 1's parent odd or not) times (side 2's parent odd or not)** (line 11). So 1111 needs all four parents to be odd: each a product of an odd number of ends. A single end is not needed: products of three ends give 1111 too. A single end is not enough: on side 1, the end e and the question i e e' give a stripe.
-- **Sides that hold only their lines** (even charges, as in step 29, where a side asks its lines) share no port. Every lift they can build commutes with every lift of the other side (line 7).
+- **Sides that hold only their lines** (even charges, as in step 29, where a side asks its lines) share no port. So every choice of parents gives table 0000, and every lift they can build commutes with every lift of the other side (§4 and `orders_by_parents`; line 7 checks one pair).
 - **Silent sides stay silent under their own turns.** If everything one side holds is silent to everything the other holds, no turn by either side's charges makes a port (`no_sign_from_silence`, the same proof as Obl.lean's `no_port_from_silence`). The table stays 0000, and the two orders stay equal (line 8). **Only a meeting with something outside both sides can make the port** (§6).
 
 So there is no conflict. The sign needs exactly one port, and it needs all four parents odd on that port.
@@ -76,7 +78,7 @@ Start from silent contacts (table 0000). A go-between b meets side 1. As in step
 
 - **One meeting adds S βᵀ to the table,** where S says which parents b acts on, and β holds b's comparisons with z and w (`meeting`). The tables of rank at most one are exactly these (`one_meeting`). So one meeting reaches exactly 0000 and the 9 tables with one port (line 8; `55-Contact.obl` with b = YYII).
 - **In one meeting with no later own turns, 1111 needs a go-between that is other to all four parents and acts on both parents of one side** (`from_silence`).
-- **With own turns after it, any meeting that makes one port leads to 1111** (§4). Example: b = ZZI is other to x and z only. It makes 1000. Then side 1 turns y by the new x, and side 2 turns w by z: 1111 (line 11; `55-Contact.obl`).
+- **With own turns after it (turns on the side's own parents only), any meeting that makes one port leads to 1111** (§4). Example: b = ZZI is other to x and z only. It makes 1000. Then side 1 turns y by the new x, and side 2 turns w by z: 1111 (line 11; `55-Contact.obl`).
 - **If b is other to both parents of a pair, it breaks the pair exactly when it acts on only one.** The two parents become silent (`pair_breaks`; 32 such meetings on three wires; line 8 checks both directions). This is step 33's count: a meeting moves one inner pair out.
 - **A meeting adds at most one port** (`meeting_rank`). The 6 tables with two ports, the checkerboards among them, need two meetings. Two meetings reach all 16 (line 8).
 
@@ -88,20 +90,20 @@ For 0000 and 1111 the two orders differ at most by a sign, and no action of thei
 
 - **Only the parents need a branch** (`rooted_factor`, in any ring). Put the two orders of the lifts in two branches of a root. The result is the two orders of the parents, put in the branches, after turns by both lines that need no branch.
 - **A branch-conditioned word v is exactly three signed quarter turns:** by Z v with a minus, then by v, then by Z, where Z is the root's Z (line 9, exactly, with signs, on all 256 words of four wires). A signed quarter turn by m sends a word g to ±i m g if g is other to m, and leaves it if not. So it is admitted.
-- **The root reads the sign.** The program pushes the root's X through branch-conditioned x, z, x, z, turn by turn. Every branch is a claim. X ends as +X on 0000 and −X on 1111 (`55-Contact.obl`; line 9 checks it on the sums). The compiler refuses the program if one turn's sign is flipped or one turn is skipped.
+- **The root reads the sign.** The program pushes the root's X through branch-conditioned x, z, x, z, turn by turn. Every branch is a claim, and after each block the root's charge is pinned to the image the rule gives (X goes to X v, Z stays, g goes to g Z if g is other to v). X ends as +X on 0000 and −X on 1111 (`55-Contact.obl`; line 9 checks it on the sums). The compiler refuses the program for every wrong sign pattern in the blocks and for one flipped or skipped turn. Two flips inside one block that give the same output on that word are not errors: the output is still exactly right, and line 9 checks the whole map. The root reads the comparison of x with z by enacting the two parents; `rooted_factor` is what ties this to the orders of the lifts.
 - **One contact is enough.** Condition x twice, and let z act in both branches. The root reads the same. After the first meeting, the root's charge is other to z exactly when the contacts share the port: the port passes on, as in step 32 (native and line 9).
-- **The root must meet a contact.** A root that never meets is silent to both contacts, and it stays silent (`no_port_from_silence`). That part holds by construction: the root is on its own wire. Both orders then leave its X as it is (line 9).
+- **The root must meet a contact.** A root that never meets commutes with everything the contacts do, so it reads nothing. That holds by construction: the root is on its own wire (as in `no_port_from_silence`). Both orders then leave its X as it is (line 9).
 - **A branch-conditioned quarter turn is not a turn.** It would send the root's X to a sum of two grades (line 9). It is not needed, because of `rooted_factor`.
 
 What is derived: that the comparison is admitted (words and signed turns), and that it reads the sign exactly. What is supplied: the root pair, its forced start, its two meetings with one contact, and the final reading. Report 20's Theorem 20.3 builds a native comparator on installed signed data. Here the comparison is read through the root's own charge, and it is priced in step 32's terms: the root takes one port to one contact, and the port passes on to the other.
 
 ## 8. Controls
 
-- **Reversed judgments.** `obl/check.py` turns each of the 611 claims of `55-Contact.obl` round. Each one must be refused. (Each claim appears once.)
+- **Reversed judgments.** `obl/check.py` turns each of the 582 claims of `55-Contact.obl` round. Each one must be refused. (Each fact appears once: claims on the same words, after names are resolved to their definitions, are merged.)
 - **Substituted source.** With −x in place of x, the root reads the same. The reading depends only on comparisons, so it cannot tell this substitute from the original (line 10; `55-Contact.obl`). The lift's own action does change: x + y sends x to y, and −x + y sends x to −y (line 10).
 - **No meeting.** By construction, the root is silent and stays so. Both orders leave its X as it is.
 - **No action.** On 0000 the comparator reads +1.
-- **Equal lines.** Checkerboard 0110 becomes scalar (lines 10 and 12). The two lines must differ.
+- **Lines of one grade.** Checkerboard 0110 becomes scalar, with equal lines and with opposite lines (lines 10 and 12). The two lines must have different grades.
 - **Fixture relations are proved, not declared.** For every table, the program proves both pairs, all four cross comparisons, and comparisons with probes on wires 1 and 2 that form a triangular table. So the four grades are independent.
 
 Not run here: the actual 7→39→103→71→7 selection, the rank-six and rank-eight PairFold, and the 512-phase record. Report 20 section 3 embeds those fixtures. This lane did not redo that.
@@ -111,16 +113,16 @@ Not run here: the actual 7→39→103→71→7 selection, the rank-six and rank-
 | Claim | Status |
 |---|---|
 | The lift is not a word; its action is admitted (`lift_factor`, line 6) | derived |
-| Criterion: if the lines differ, equal up to sign iff both lines are private iff M is constant; the sign is one comparison of parents | derived (the "if" in any ring; the "only if" with distinct lines: Report 20, lines 2 and 12) |
+| Criterion: if the lines have different grades, equal up to sign iff both lines are private iff M is constant; the sign is one comparison of parents | derived (the "if" in any ring; the "only if" with lines of different grade: Report 20, lines 2 and 12) |
 | Five places where the difference lives, for given parents; checkerboards on a bare port of the joint side | derived (classes counted in Lean; meaning checked on fixtures, proved in Report 20) |
-| The sign needs exactly one port; own turns never change the number of ports | derived |
+| For contacts with independent grades, the sign needs exactly one port between them; their own choices of parents never change that number | derived (the table facts in Lean; the orders on the fixtures and a sample) |
 | Disjoint ends share one port; their lines are silent; on ends, 1111 needs four odd parents | derived (Lean elementwise; sizes to 8 ends in Python) |
 | Silent sides never get a sign from their own turns | derived |
 | One meeting makes exactly the tables of rank at most one; in one meeting, 1111 needs a go-between other to all four; own turns after any one-port meeting reach 1111 | derived |
 | The rooted comparison is admitted and reads the sign; one contact is enough | derived, given a supplied root |
-| The root pair, its start, its meetings, the go-between, that it acts on one side, the encounter itself | supplied |
+| The root pair, its start, its meetings, the go-between, that it and own turns act on one side's parents only, the encounter itself | supplied |
 | A branch-conditioned quarter turn as a turn; the lift as a word | countermodel (refuted) |
-| The criterion without distinct lines | countermodel (refuted) |
+| The criterion when the lines differ only by a sign; "two ports never give a sign" for contacts that share a charge | countermodel (refuted) |
 | That the root's reading authenticates its source | countermodel (the substitute −x reads the same) |
 | That an actual encounter is forced to happen, keeps its source, or gives a measure | open (other lanes) |
 | The checkerboard difference on the actual rank-six and rank-eight fixtures (Report 20 §7 finds δ = 51 on one chart) | open here |
@@ -147,7 +149,7 @@ From `obl-20261223`:
 python3 -I checks/contact_checks.py          # 12 lines, all True (log: checks/contact_checks.log)
 lean checks/Contact.lean                     # 25 theorems (log: checks/Contact.log)
 python3 -I contact/emit_obl.py > obl/55-Contact.obl   # the native program, byte for byte
-python3 -I obl/check.py                      # builds the compiler; runs 55-Contact with 611 claims, each also turned round
+python3 -I obl/check.py                      # builds the compiler; runs 55-Contact with 582 claims, each also turned round
 python3 -I contact/plates.py                 # the four plates and table.json
 ```
 
@@ -157,7 +159,7 @@ python3 -I contact/plates.py                 # the four plates and table.json
 
 Two independent reviews of the first version (6f099f1d) found these, and all are fixed here:
 
-- The criterion's condition was misnamed ("independent product grades" can never hold). It is that the two lines differ, and Report 20 states it.
+- The criterion's condition was misnamed ("independent product grades" can never hold). It is that the two lines have different grades, as Report 20 states (the second review made "differ" exact).
 - "The root takes a port to each contact" was false. One contact is enough.
 - The native root chain only rechecked the parents' commutator. It now pushes the root's X through signed quarter turns, each branch a claim.
 - "Three turns" was checked on grades only. It is now exact, with signs.
@@ -167,6 +169,16 @@ Two independent reviews of the first version (6f099f1d) found these, and all are
 - The opposite-sign control tested nothing. It is now a countermodel for origin.
 - Counting theorems were cited as if they proved what the classes mean.
 - Smaller: one-sided tests, wrong labels, a cut comment, 17 duplicate claims.
+
+**Second review (Jan 1, of 444d2577).** Two more independent reviews found these, and all are fixed here:
+
+- "The two lines differ" had to mean "have different grades". Lines that differ only by a sign break the criterion, and then two ports can give a sign.
+- "The sign depends on the number of ports alone" needs independent parent grades (contacts that share no charge), and it is about the two contacts taken as sides.
+- The native root chain pinned only the final reading, so a wrong sign pattern used in every block could cancel. Each block's output is now pinned.
+- Line 11's "one port allows 1111" could not fail. It is now tested table by table, with the orders, and turning one parent by the other is shown to reach all 24 signed choices. The parity test now covers all 6,050 disjoint pairs of sets of ends.
+- 140 claims repeated a fact under other names. They are merged.
+- Own turns on a side's own parents only are named as supplied. The root reads the parents; `rooted_factor` ties that to the lifts.
+- Smaller: labels and plate texts with old wording.
 
 ## Background
 

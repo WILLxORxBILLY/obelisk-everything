@@ -19,19 +19,23 @@ def inv(a):
     r = (0, a[1], a[2]); return ((-a[0] + mul(r, r)[0]) % 4, a[1], a[2])
 def B(a, b): return (sum(u * v for u, v in zip(a[1], b[2])) + sum(u * v for u, v in zip(a[2], b[1]))) % 2
 ONE = word('IIII')
+import re
 V = {}  # name -> word value
+R = {}  # name -> its definition with every name resolved, so that one word under two names is seen as one
 out = []
 def say(s=''): out.append(s)
+def resolve(expr): return re.sub(r'\b[A-Za-z_][A-Za-z0-9_]*\b', lambda m: R.get(m.group(0), m.group(0)), expr)
 def defw(name, expr, val):
-    V[name] = val; say(f'word {name} = {expr}')
+    V[name] = val; R[name] = '(' + resolve(expr) + ')'; say(f'word {name} = {expr}')
 def lit(name, s): defw(name, f'word("{s}")', word(s))
 def comm(a, b): return f'enact(enact(enact({a}, {b}), enact(enact({b}, {a}), "inv")), "sign")'
 SEEN = set()
-def claim(expr, v):
-    line = f'prove force(zero, 0, [{expr}], {v})'
-    if line not in SEEN: SEEN.add(line); say(line)  # each claim once
+def claim(expr, v, key=None):
+    """each fact once: two claims on the same words (after names are resolved) are one claim"""
+    k = key if key is not None else resolve(expr)
+    if k not in SEEN: SEEN.add(k); say(f'prove force(zero, 0, [{expr}], {v})')
 def other(a, b):
-    v = B(V[a], V[b]); claim(comm(a, b), v); return v
+    v = B(V[a], V[b]); claim(comm(a, b), v, ('c',) + tuple(sorted((R[a], R[b])))); return v
 def question(a):
     assert mul(V[a], V[a]) == ONE; claim(f'enact(enact({a}, {a}), "sign")', 0)
 def e_mul(*names):
@@ -100,7 +104,7 @@ for M in itertools.product((0, 1), repeat=4):
     assert (not any(priv)) == (len(set(M)) == 1) and lo == sum(M) % 2
     if L in ('stripe', 'checkerboard'):
         # the two orders on a word: UV applies V first
-        cands = ['x', 'y', z, w] if L == 'stripe' else []
+        cands = ['x', 'y', z, w] if L == 'stripe' else []; found = L != 'stripe'
         if L == 'checkerboard':
             defw(f'd{k}', f'enact(lx, {lz})', mul(V['lx'], V[lz]))
             for q in ('x', 'y', z, w): assert other(f'd{k}', q) == 0
@@ -115,11 +119,12 @@ for M in itertools.product((0, 1), repeat=4):
             q = f'q{k}_{g}'; defw(q, f'enact({uv}, enact({vu}, "inv"))', mul(V[uv], inv(V[vu])))
             val = V[q]
             if L == 'stripe' and val == word('-IIII'):
-                say(f'# the two orders send {g} to opposite signs'); equal_sign(q, 1); break
+                say(f'# the two orders send {g} to opposite signs'); equal_sign(q, 1); found = True; break
             if L == 'checkerboard':
                 s = 0 if g in ('x', 'y', z, w) else 1
                 say(f'# the two orders agree on {g}' if s == 0 else f'# the two orders send the outside word {g} to opposite signs')
                 equal_sign(q, s)
+        assert found
     if L in ('scalar -1', 'equal'):
         if 'xr' not in V: lit('xr', 'IIIX'); lit('zr', 'IIIZ'); lit('mi1', '-iIIII')
         e = other('x', z)
@@ -135,30 +140,44 @@ for M in itertools.product((0, 1), repeat=4):
             zv = f'zm_{v}'
             if zv not in V: defw(zv, f'enact(zr, {v})', mul(V['zr'], V[v]))
             a = sturn(zv, -1, g, tag + 'a'); b_ = sturn(v, 1, a, tag + 'b'); return sturn('zr', 1, b_, tag + 'c')
+        # after each block, the root's charge is pinned to the rule's image: X -> X v, Z -> Z, g -> g Z if g is other to v
+        # (exact, with signs: contact_checks.py line 9), so no sign pattern can cancel between blocks
+        rule = [['xr', 'x'], ['xr', z, 'x'] + (['zr'] if e else []), ['xr', 'x', z] + (['zr'] if e else []) + ['x'] + (['zr'] if e else []),
+                ['xr', z, 'x'] + (['zr'] if e else []) + [z] + (['zr'] if e else []) + ['x'] + (['zr', 'zr'] if e else [])]
         g = 'xr'
-        for j, v in enumerate(('x', z, 'x', z)): g = branch(v, g, f'r{k}_{j}')
+        for j, v in enumerate(('x', z, 'x', z)):
+            g = branch(v, g, f'r{k}_{j}')
+            ex = e_mul(*rule[j]); defw(f'e{k}_{j}', ex[0], ex[1])
+            defw(f'p{k}_{j}', f'enact({g}, enact(e{k}_{j}, "inv"))', mul(V[g], inv(V[f'e{k}_{j}']))); equal_sign(f'p{k}_{j}', 0)
         defw(f'rd{k}', f'enact({g}, enact(xr, "inv"))', mul(V[g], inv(V['xr'])))
         say(f'# the root reads {"-1: the two orders of the lifts differ by the sign" if e else "+1: the two orders are equal"}')
         equal_sign(f'rd{k}', e)
         say(f'# one contact is enough: x branch-conditioned twice, {z} acting in both branches (conjugation by {z}). After the')
         say(f'# first, the root\'s charge is other to {z} exactly when the contacts share the port: the port passes on (step 32)')
         g = branch('x', 'xr', f's{k}_0')
+        defw(f'sp{k}_0', f'enact({g}, enact(e{k}_0, "inv"))', mul(V[g], inv(V[f'e{k}_0']))); equal_sign(f'sp{k}_0', 0)
         assert other(g, z) == e
         defw(f's{k}_1', f'enact({z}, {g}, enact({z}, "inv"))', mul(mul(V[z], V[g]), inv(V[z])))
         g = branch('x', f's{k}_1', f's{k}_2')
+        defw(f'sp{k}_2', f'enact({g}, enact(enact(s{k}_1, x), "inv"))', mul(V[g], inv(mul(V[f's{k}_1'], V['x'])))); equal_sign(f'sp{k}_2', 0)
         defw(f's{k}_3', f'enact({z}, {g}, enact({z}, "inv"))', mul(mul(V[z], V[g]), inv(V[z])))
         defw(f'sd{k}', f'enact(s{k}_3, enact(xr, "inv"))', mul(V[f's{k}_3'], inv(V['xr'])))
         equal_sign(f'sd{k}', e)
-        say('# the meeting charge Z x is other to the root\'s X and to y: the root takes a port to contact 1')
-        other('zm_x', 'xr'); other('zm_x', 'y')
+        if not e:
+            say('# the meeting charge Z x is other to the root\'s X and to y: the root takes a port to contact 1')
+            other('zm_x', 'xr'); other('zm_x', 'y')
         say('# control, by construction: a root that never meets is silent to both contacts, and stays so (no_port_from_silence)')
         for q in ('x', 'y', z, w): other('xr', q)
         if e:
             say('# control: the source -x in place of x has the same comparisons, and the root reads the same. So the reading')
             say('# depends on the comparisons only, and cannot tell this substitute from the original')
             lit('xm', '-XIII'); question('xm')
-            g = branch('xm', 'xr', 'm0'); defw('m1', f'enact({z}, {g}, enact({z}, "inv"))', mul(mul(V[z], V[g]), inv(V[z])))
-            g = branch('xm', 'm1', 'm2'); defw('m3', f'enact({z}, {g}, enact({z}, "inv"))', mul(mul(V[z], V[g]), inv(V[z])))
+            g = branch('xm', 'xr', 'm0')
+            defw('mp0', f'enact({g}, enact(enact(xr, xm), "inv"))', mul(V[g], inv(mul(V['xr'], V['xm'])))); equal_sign('mp0', 0)
+            defw('m1', f'enact({z}, {g}, enact({z}, "inv"))', mul(mul(V[z], V[g]), inv(V[z])))
+            g = branch('xm', 'm1', 'm2')
+            defw('mp2', f'enact({g}, enact(enact(m1, xm), "inv"))', mul(V[g], inv(mul(V['m1'], V['xm'])))); equal_sign('mp2', 0)
+            defw('m3', f'enact({z}, {g}, enact({z}, "inv"))', mul(mul(V[z], V[g]), inv(V[z])))
             defw('md', 'enact(m3, enact(xr, "inv"))', mul(V['m3'], inv(V['xr'])))
             equal_sign('md', e)
 assert counts == {'lines other': 8, 'stripe': 4, 'checkerboard': 2, 'scalar -1': 1, 'equal': 1}

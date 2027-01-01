@@ -16,13 +16,13 @@ table M of the four cross comparisons. Here:
    the go-between acts on both and is other to z and w (from_silence); silent sides stay silent under any turns by their
    own charges (no_sign_from_silence, as Obl.lean's no_port_from_silence).
 3. The 16 tables, by `decide`. These classify tables; what each class means is checked in contact_checks.py (line 4) and in
-   Report 20. The counts of the classes (level_counts, rank_counts; rank here is the binary rank, which is step 32's number
-   of ports by Ports.ports_max); 1111 is the one table of rank one with both lines private (one_port_sign); the tables of
+   Report 20. The counts of the classes (level_counts, rank_counts; rank here is the binary rank of the table; that it is step
+   32's number of ports is by hand: Ports.ports_max gives "at least", contact_checks.py line 5 checks "exactly"); 1111 is the one table of rank one with both lines private (one_port_sign); the tables of
    determinant one (joint_side); tables of rank at most one are exactly the go-between tables S βᵀ (one_meeting); adding
    one changes the rank by at most one (meeting_rank). Each side may take any two of its three charges as parents (what its
    own turns reach): that never changes the rank (own_rank), 1111 can be reached exactly at rank one (sign_needs_one_port),
-   and at rank two the table is never constant (two_ports_no_sign). So whether the orders can differ by a sign depends on
-   the number of ports alone.
+   and at rank two the table is never constant (two_ports_no_sign). So, for contacts with independent parent grades (where
+   the lines always differ in grade), whether the orders can differ by a sign depends on the number of ports alone.
 With ../obl/55-Contact.obl and contact_checks.py. Report 20 of the Codex .obl lane (b2f02922) proves the general relative
 return and the criterion in its Contact20.lean and Echo.lean; they are not repeated here. -/
 set_option autoImplicit false

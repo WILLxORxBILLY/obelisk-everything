@@ -101,7 +101,7 @@ function render() {
    <dt>orders of the lifts</dt><dd>${order}</dd>
    <dt>ports (step 32)</dt><dd>${r.rank}${r.rank===0?' \u2014 silent sides: own turns never change this':''}</dd>
    <dt>lines</dt><dd>${r.cst ? 'both private (each silent to the other side\u2019s parents)' : (r.par ? 'other to each other: their turns do not commute' : 'silent to each other, but not both private')}</dd>
-   <dt>a sign possible?</dt><dd>${r.rank===1?'yes: with one port, some choice of parents gives 1111 (own turns reach it)':(r.rank===0?'no: silent sides always give 0000':'no: with two ports the table is never constant')}</dd>
+   <dt>a \u22121 sign possible?</dt><dd>${r.rank===1?'yes: with one port, some choice of parents gives 1111 (own turns reach it)':(r.rank===0?'no: silent contacts always give 0000, equal orders':'no, for contacts with independent grades: with two ports the table is never constant')}</dd>
    <dt>joint side (step 33)</dt><dd>${r.det ? '1 inner pair and 2 bare ports' : '2 inner pairs'}</dd>
    <dt>a fixture on 3 wires</dt><dd>x = XII, y = ZII, z = ${r.z}, w = ${r.w}</dd>`;
   document.querySelectorAll('.mini').forEach(m => m.classList.toggle('sel', m.dataset.k === k));

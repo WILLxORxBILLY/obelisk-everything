@@ -12,10 +12,12 @@
 #  5 ports (step 32's take-off, run) = rank of M; the joint side's inner pairs and bare ports (step 33);
 #  6 the lift is the parent times the quarter turn by the line, and its action on words is that of the parent and the turn;
 #  7 disjoint ends of one chart: sides holding ends share exactly one port, for every pair of sizes that fits in 8 ends, and
-#    their end lifts anticommute while their line lifts commute; sides holding only lines share no port;
+#    their end lifts anticommute (one pair) while lifts made of lines commute (one pair; in general by the port count 0);
+#    sides holding only lines share no port;
 #  8 meetings (a go-between acts on the parents of side 1 it is other to, and not on side 2): one from silence reaches exactly 0000 and the 9 one-port tables; in one meeting 1111 needs a go-between other to
 #    all four parents acting on both; a go-between other to both parents breaks the pair iff it acts on one; two meetings
-#    reach all 16, and 1111 also without a go-between other to all four; a turn by b on everything keeps 0000; own turns too;
+#    reach all 16, and 1111 also without a go-between other to all four; by construction, a turn by b on everything and
+#    own turns keep 0000;
 #  9 the rooted comparison: branch-conditioned x, z, x, z send the root's X to +X or -X by the constant table, and so do
 #    x twice with z in both branches (one contact is enough); the branch-conditioned lift orders factor as
 #    branch-conditioned parents times unconditioned line turns; a branch-conditioned word v is exactly three signed quarter
@@ -23,12 +25,16 @@
 #    meets is silent by construction, and both orders leave its X as it is;
 # 10 controls: the reading depends only on comparisons, so the substituted source -x gives the same reading (it cannot be
 #    told apart); the lift's own action does change; dependent grades can make a checkerboard scalar;
-# 11 what the table depends on: each side may take any two of its three charges as parents (what its own turns reach). The
-#    number of ports never changes; silent sides always give 0000; one port always allows 1111; two ports never give a
-#    constant table. So whether the orders can differ by a sign depends on the number of ports alone. On ends of one chart
-#    the table is (parents of side 1 odd or not) x (parents of side 2 odd or not), so 1111 needs all four parents odd;
-# 12 the criterion needs only that the two lines differ: on all contacts on 2 wires (one sign per parent; line 2 has the
-#    signs), it fails only when the lines have the same grade.
+# 11 what the table depends on: each side may take any two of its three charges as parents, and turning one parent by the
+#    other reaches all 24 signed ordered pairs. The number of ports between the two contacts never changes; silent contacts
+#    always give 0000; each of the 9 one-port tables can become 1111, and then the orders differ by -1; with two ports (the
+#    fixtures have independent grades, so the lines always differ in grade) no choice makes the orders differ by a sign.
+#    On ends of one chart the table is (parents of side 1 odd or not) x (parents of side 2 odd or not), for all 6,050
+#    disjoint pairs of sets of ends, so 1111 needs all four parents odd;
+# 12 the criterion needs only that the two lines have different grades: on all contacts on 2 wires (one sign per parent;
+#    line 2 has the signs), it fails only when the lines have the same grade (equal, or opposite in sign), and then the
+#    orders always differ by a sign; example x = X, y = Z, z = XX, w = -ZX: lines opposite, table 0110, two ports, and
+#    the orders differ by -1.
 import itertools
 from fractions import Fraction as Fr
 
@@ -292,7 +298,7 @@ for seq in itertools.product(range(6), repeat=4):
         a = (own1 + own2)[s]
         v = [turn(a, p) if (s < 3) == (k < 2) else p for k, p in enumerate(v)]
     ok8 &= (B(v[0], v[2]), B(v[0], v[3]), B(v[1], v[2]), B(v[1], v[3])) == (0, 0, 0, 0)
-print('8 meetings that keep both pairs: one from 0000 reaches exactly 0000 and the 9 one-port tables; in one meeting 1111 needs a go-between other to all four acting on both; other to both parents, it breaks the pair iff it acts on one; two reach all 16, and 1111 also without an all-four go-between; a turn on everything and own turns keep 0000:', ok8, len(reach1), len(reach2), broken)
+print('8 meetings that keep both pairs: one from 0000 reaches exactly 0000 and the 9 one-port tables; in one meeting with no own turns after it, 1111 needs a go-between other to all four acting on both; other to both parents, it breaks the pair iff it acts on one; two reach all 16, and 1111 also without an all-four go-between; by construction a turn on everything and own turns keep 0000:', ok8, len(reach1), len(reach2), broken)
 
 # 9 the rooted comparison (root = wire N of N+1)
 def up(v): return (v[0], v[1] + (0,), v[2] + (0,))
@@ -360,7 +366,7 @@ x, y, z, w = word('XII'), word('ZII'), word('XXI'), word('ZXI')
 M = (B(x, z), B(x, w), B(y, z), B(y, w))
 U, V = lift(1, x, 1, y), lift(1, z, 1, w)
 ok10 &= M == (0, 1, 1, 0) and not indep([x, y, z, w]) and any(smul(U, V) == sscale(smul(V, U), l) for l in (1, -1))
-print('10 the substituted source -x gives the same root reading, though the lift acts differently; dependent grades make checkerboard 0110 scalar:', ok10)
+print('10 the substituted source -x gives the same root reading, though the lift acts differently; equal lines make checkerboard 0110 scalar:', ok10)
 
 # 11 what the table depends on
 def reparents(p, q):
@@ -373,7 +379,25 @@ for M in PATS:
         for c, d in reparents(z, w):
             ok11 &= B(a, b) == 1 and B(c, d) == 1 and mul(a, a) == word('III') and mul(c, c) == word('III')
             t = (B(a, c), B(a, d), B(b, c), B(b, d)); seen[r].add(t); ok11 &= rank2(t) == r
-ok11 &= seen[0] == {(0, 0, 0, 0)} and (1, 1, 1, 1) in seen[1] and not any(len(set(t)) == 1 for t in seen[2])
+ok11 &= seen[0] == {(0, 0, 0, 0)} and not any(len(set(t)) == 1 for t in seen[2])
+# per table: each one-port table can become 1111, and then the orders differ by -1; two ports: the orders never by a sign
+for M in PATS:
+    x, y, z, w = fixture(M); r = rank2(M); minus = prop = False
+    for a, b in reparents(x, y):
+        for c, d in reparents(z, w):
+            UV, VU = smul(lift(1, a, 1, b), lift(1, c, 1, d)), smul(lift(1, c, 1, d), lift(1, a, 1, b))
+            if UV == sscale(VU, -1): minus = True
+            if UV == VU or UV == sscale(VU, -1): prop = True
+    ok11 &= (minus if r == 1 else not minus) and (not prop if r == 2 else True)
+# turning one parent by the other reaches every choice: all 24 signed ordered pairs of the three charges
+x, y = fixture((1, 0, 0, 1))[:2]
+def tq(a, g): return mul((1, (0,) * N, (0,) * N), mul(a, g)) if B(a, g) else g
+reach = set(); frontier = [(x, y)]
+while frontier:
+    a, b = frontier.pop()
+    if (a, b) in reach: continue
+    reach.add((a, b)); frontier += [(tq(b, a), b), (a, tq(a, b)), (b, a)]
+ok11 &= len(reach) == 24
 # the go-between ZZI makes 1000 from 0000 (other to x and z only); own turns then make 1111
 x, y, z, w = fixture((0, 0, 0, 0)); bz = word('ZZI'); i_ = (1, (0,) * N, (0,) * N)
 x1 = mul(i_, mul(x, bz)); ok11 &= (B(x1, z), B(x1, w), B(y, z), B(y, w)) == (1, 0, 0, 0)
@@ -385,22 +409,30 @@ def prod(S_):
     g = word('IIII')
     for k in S_: g = mul(g, E8[k])
     return g  # a product of ends; its phase does not change any comparison
-subsA = [S_ for r_ in (1, 2, 3) for S_ in itertools.combinations(range(4), r_)]
-subsB = [S_ for r_ in (1, 2, 3) for S_ in itertools.combinations(range(4, 8), r_)]
-for SA in subsA:
-    for SB in subsB:
-        ok11 &= B(prod(SA), prod(SB)) == (odd(SA) & odd(SB))
-print('11 re-parenting keeps the number of ports; 0 ports: always 0000; 1 port: 1111 reachable (also by own turns after a meeting with ZZI); 2 ports: never constant; on ends the table is parity x parity:', ok11, {r: len(v) for r, v in seen.items()})
+npairs = 0
+for lab in itertools.product((0, 1, 2), repeat=8):  # each end: on side 1, on side 2, or on neither
+    SA = [k for k in range(8) if lab[k] == 1]; SB = [k for k in range(8) if lab[k] == 2]
+    if SA and SB: npairs += 1; ok11 &= B(prod(SA), prod(SB)) == (odd(SA) & odd(SB))
+ok11 &= npairs == 6050
+print('11 re-parenting (all 24 signed pairs reached by turning one parent by the other) keeps the number of ports; 0 ports: always 0000; each 1-port table can become 1111, orders -1 (also by own turns after a meeting with ZZI); 2 ports: never constant, orders never by a sign; on ends parity x parity, all 6050 pairs of sets:', ok11, {r: len(v) for r, v in seen.items()})
 
 # 12 distinct lines suffice
 n = 2
 Q = [(sum(a & b for a, b in zip(xs, zs)) % 4, xs, zs) for xs in itertools.product((0, 1), repeat=n) for zs in itertools.product((0, 1), repeat=n) if any(xs) or any(zs)]
 pairs = [(a, b) for a in Q for b in Q if B(a, b) == 1]
-tot = fail = fail_distinct = 0
+tot = fail = fail_distinct = same = same_prop = opp = 0
 for x, y in pairs:
     for z, w in pairs:
         tot += 1; M = (B(x, z), B(x, w), B(y, z), B(y, w))
         U, V = lift(1, x, 1, y), lift(1, z, 1, w); UV, VU = smul(U, V), smul(V, U)
-        if any(UV == sscale(VU, l) for l in (1, -1)) != (len(set(M)) == 1):
+        prop = any(UV == sscale(VU, l) for l in (1, -1))
+        if grade(mul(x, y)) == grade(mul(z, w)):
+            same += 1; same_prop += prop; opp += mul(x, y) != mul(z, w)
+        if prop != (len(set(M)) == 1):
             fail += 1; fail_distinct += grade(mul(x, y)) != grade(mul(z, w))
-print('12 all', tot, 'contacts on 2 wires: the criterion fails on', fail, 'of them, and on', fail_distinct, 'with distinct lines:', fail > 0 and fail_distinct == 0)
+ok12 = fail > 0 and fail_distinct == 0 and same == same_prop == fail and 0 < opp < same
+x, y, z, w = word('XI'), word('ZI'), word('XX'), word('-ZX')  # opposite lines, two ports, orders differ by -1
+M = (B(x, z), B(x, w), B(y, z), B(y, w))
+ok12 &= mul(x, y) == ((mul(z, w)[0] + 2) % 4, mul(z, w)[1], mul(z, w)[2]) and M == (0, 1, 1, 0) and rank2(M) == 2
+ok12 &= smul(lift(1, x, 1, y), lift(1, z, 1, w)) == sscale(smul(lift(1, z, 1, w), lift(1, x, 1, y)), -1)
+print('12 all', tot, 'contacts on 2 wires, one sign per parent: the criterion fails on', fail, 'of them, on', fail_distinct, 'with lines of different grade; all', same, 'with lines of one grade (', opp, 'opposite) have orders that differ by a sign; opposite lines give -1 with two ports:', ok12)
