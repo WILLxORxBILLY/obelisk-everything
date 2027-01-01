@@ -53,13 +53,16 @@ if __name__ == "__main__":
         A = [7 * x for x in u]
         if all(local_ok(A, m, p, budget, rng) for p in (3, 2, 5)): c2.append(u)
     say(f"m={m} K={K}: {len(c2)} pass the local sampler at 3, 2, 5 (budget {budget}) ({time.time()-t0:.0f}s)")
-    found = []
+    found = []; tally = {}
     for i, u in enumerate(c2):
         A = [7 * x for x in u]
         st, B = solve_B(A, m, min(A) - e, max(A) + e, secs)
+        tally[st] = tally.get(st, 0) + 1
+        if st not in ("found", "Infeasible"):
+            with open(f"b16_hunt_undecided_m{m}.jsonl", "a") as fu: fu.write(json.dumps({"K": K, "A": A, "status": st}) + "\n")
         if B and check(A, B):
             say(f"FOUND m={m}: A={A} B={B}"); found.append((A, B))
             json.dump({"m": m, "A": A, "B": B}, open(f"b16_hunt_found_m{m}.json", "w"))
             break
         if (i + 1) % 20 == 0: say(f"  {i+1}/{len(c2)} searched, none yet ({time.time()-t0:.0f}s)")
-    say(f"m={m} K={K}: B searched for {len(c2) if not found else i + 1} short lists, window e={e}, {secs}s each: {'FOUND' if found else 'none'} ({time.time()-t0:.0f}s)")
+    say(f"m={m} K={K}: B searched for {len(c2) if not found else i + 1} short lists, window e={e}, {secs}s each: {'FOUND' if found else 'none'}; outcomes {tally} ({time.time()-t0:.0f}s)")
