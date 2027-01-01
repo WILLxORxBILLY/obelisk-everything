@@ -1,0 +1,56 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Contact landscape · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{background:#eff2ee;color:#152f43;font:16px/1.5 system-ui;margin:0 auto;padding:3vw;max-width:1450px}h1{font:clamp(32px,4.5vw,64px)/1.05 Georgia;margin:16px 0}small,code{font:600 14px monospace;color:#007169}main{display:grid;gap:18px;grid-template-columns:1.7fr 1fr}section{border:1px solid #c7d6d6;background:white;border-radius:15px;padding:22px;min-width:0}#stage{background:#122639 url(Reference.png) center/contain no-repeat;min-height:430px;touch-action:none;cursor:grab;border-radius:15px;overflow:hidden;position:relative}canvas{position:absolute;inset:0}button{background:white;border-radius:7px;border:1px solid #8fa9a9;font:600 14px system-ui;color:#145059;padding:8px 13px;cursor:pointer}button:hover{background:#dcf3eb}#read{font:16px/1.5 monospace;margin:10px 0;background:#e3f4ef;padding:12px;border-radius:8px}input{width:100%;accent-color:#007169}table{border-collapse:collapse;width:100%;font:15px monospace;text-align:right}td,th{padding:7px 11px;border-bottom:1px solid #dbe3e4}td:first-child,th:first-child{text-align:left}b{color:#00685d}a{color:#00685d}@media(max-width:840px){main{grid-template-columns:1fr}#stage{min-height:80vw}section{padding:14px}}
+</style>
+<small>OBELISK &nbsp; / &nbsp; 03 &nbsp; · &nbsp; CONTACT GEOMETRY &nbsp; / &nbsp; MILLIMETRES</small>
+<h1>One state, two energy landscapes</h1>
+<p>At the coral guides both routes have just completed ABCDEB. Change the interaction coefficients and the downhill exit switches from A to C.</p>
+<main><div id=stage></div><section>
+<small>123 SOLIDS &nbsp; / &nbsp; FIVE COMPETING CONTACTS</small>
+<p><button id=iso>Oblique</button> <button id=plan>Plan</button> <button id=fork>Fork</button> <button id=sole>Isolate</button></p>
+<label for=cut>Inspect column &nbsp; <b id=index></b></label><input id=cut type=range min=0 max=9 value=6>
+<div id=read></div>
+<table><thead><tr><th>Rise ΔU</th><th>Positive</th><th>Negative</th></tr></thead><tbody id=rows></tbody></table>
+<p>Top bank +, bottom bank − in plan. Each bank reads A to E from top to bottom. Cuts 0 to 9 run left to right. A dark pin marks the chosen turn.</p>
+<div><b>Green</b> descends one unit. Blue is flat. Ochre rises. Each block is 5 + 2ΔU mm above the plate. The unit edges of the mathematical graph have equal length regardless of CAD height.</div></section></main>
+<p id=tip>Drag to orbit. Scroll to zoom. Select Isolate to compare just one column. &nbsp; <a href="Contact.step">STEP</a> · <a href="../Act.html">Route replay</a> · <a href="validation.json">Exact dimensions and rows</a></p>
+<script src="../../Atlas/src/three.min.js"></script><script>
+const $=id=>document.getElementById(id), data=__D__, mesh=__M__
+let gl,el=1.04,az=-.26,zoom=1,solo=false
+const stage=$('stage')
+function update(){
+ const j=+$('cut').value, t=data.table.filter(r=>r.cut===j),pair=v=>v.x+' / '+v.w
+ $('index').textContent=j+' of 9'
+ $('read').innerHTML=t[0].word+' &nbsp; X / W = '+pair(t[0])+'<br>'+t[5].word+' &nbsp; X / W = '+pair(t[5])
+ $('rows').innerHTML=t.slice(0,5).map((r,i)=>'<tr><td>'+r.actor+'</td>'+[r,t[i+5]].map(a=>'<td style="background:'+(a.rise<0?'#adeddc':a.rise?'#f6e4c9':'#e8f1f5')+'">'+(a.rise>0?'+':'')+a.rise+'</td>').join('')+'</tr>').join('')
+ if(gl)draw()
+}
+update()
+try{
+ const scene=new THREE.Scene(),cam=new THREE.OrthographicCamera(-150,150,130,-130,1,900)
+ gl=new THREE.WebGLRenderer({antialias:true});gl.setClearColor(0x122639);gl.setPixelRatio(Math.min(2,devicePixelRatio));stage.append(gl.domElement)
+ cam.up.set(0,0,1)
+ scene.add(new THREE.HemisphereLight(0xfffaff,0xc5e3ff,1.8))
+ for(let [x,y,z,k] of [[-60,-70,90,2],[70,30,40,.8]]){let l=new THREE.DirectionalLight(0xfffafa,k);l.position.set(x,y,z);scene.add(l)}
+ const objs=mesh.map(p=>{
+ let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(p.v,3));geo.setIndex(p.f);geo.computeVertexNormals()
+ const a=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:p.c,metalness:.06,roughness:.65}));scene.add(a);a.name=p.name;return a})
+ window.draw=function(){
+ const j=+$('cut').value
+ for(let a of objs)a.visible=!solo||a.name.includes('_'+j+'_')||a.name.endsWith('Taken'+j)
+ let w=stage.clientWidth,h=stage.clientHeight,s=Math.max(118,141*h/w)/zoom;gl.setSize(w,h)
+ Object.assign(cam,{left:-s*w/h,right:s*w/h,top:s,bottom:-s})
+ const x=solo?(j-4.5)*18:0
+ cam.position.set(x+400*Math.sin(az)*Math.cos(el),-400*Math.cos(az)*Math.cos(el),400*Math.sin(el));cam.lookAt(x,0,7);cam.updateProjectionMatrix();gl.render(scene,cam)}
+ $('iso').onclick=()=>{el=1.04;az=-.26;zoom=1;solo=false;draw()}
+ $('plan').onclick=()=>{el=Math.PI/2-.0001;az=0;zoom=1;solo=false;draw()}
+ $('sole').onclick=()=>{solo=!solo;draw()}
+ let h=null;stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);h=[e.clientX,e.clientY]}
+ stage.onpointermove=e=>{if(h){az-=(e.clientX-h[0])*.009;el=Math.max(.08,Math.min(1.5707,el+(e.clientY-h[1])*.009));h=[e.clientX,e.clientY];draw()}}
+ stage.onpointercancel=stage.onpointerup=()=>{h=null}
+ stage.onwheel=e=>{e.preventDefault();zoom=Math.max(.5,Math.min(3,zoom*Math.exp(-.001*e.deltaY)));draw()}
+ window.onresize=draw;draw()
+}catch(e){gl=null;$('tip').prepend('Static preview. ');console.warn(e)}
+$('cut').oninput=update;$('fork').onclick=()=>{$('cut').value=6;update()}
+</script></html>

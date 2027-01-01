@@ -1,8 +1,16 @@
-# The observable act · joint acquisition and history
+# The observable act · acquisition, history and motion
 
-[Original eight-view atlas](Atlas/Atlas.html) · [New interactive laboratory](joint/Laboratory.html) · [Complete archive](Observable-Act-Complete.zip) · [Checksums](SHA256SUMS)
+[Original eight-view atlas](Atlas/Atlas.html) · [Joint laboratory](joint/Laboratory.html) · [Contact replay](boundary/Act.html) · [3D comparison](boundary/cad/Contact.html) · [Complete archive](Observable-Act-Complete.zip) · [Checksums](SHA256SUMS)
 
-Download the ZIP, extract it and open either HTML file in a browser. The graphics and measurements run offline. The two STEP assemblies are in [FourReads](Atlas/cad/FourReads.step) and [HiddenPair](joint/figures/HiddenPair.step). No solver or server is needed to explore the reports.
+Download the ZIP, extract it and open any of the HTML views in a browser. The graphics and measurements run offline. The three STEP assemblies are [FourReads](Atlas/cad/FourReads.step), [HiddenPair](joint/figures/HiddenPair.step) and [Contact](boundary/cad/Contact.step). No solver or server is needed to explore the reports.
+
+## From a silent service to a forced return
+
+[The third study](boundary/README.md) derives a moving witness, a controller and two conditional mechanisms for motion. A quadratic interaction on the original pair coordinates realizes all eight repeat-free words for each requested sign. The [contact proof](boundary/LANDSCAPE.md) identifies exactly which alternatives descend. A dissipative motion law supplies the step from energy to actual change. The [receiver alternative](boundary/DRIVE.md) admits an exact stall at the critical load. Neither establishes a law of hardware.
+
+![Comparison of the two signs at identical operands](boundary/cad/Plate.png)
+
+[Previous complete distribution at 0a27863](https://github.com/WILLxORxBILLY/obelisk-everything/tree/0a2786361ede8f5090f4a302c68c2d897a3adba3/new/observable-act) · [New Lean proofs and replay guide](boundary/README.md)
 
 ## 1. What is forced
 
@@ -51,9 +59,10 @@ From the extracted root run the following. The repository copy has a further SHA
 sha256sum -c --quiet CONTENTS.sha256
 sha256sum -c ORIGINAL.sha256
 bash joint/replay.sh
+bash boundary/replay.sh
 ~~~
 
-The replay runs in a fresh staging directory, compiles the archived Rust interpreter with the repository's stand-in dependency, builds the separate upstream Swift finite compiler, regenerates the original and new records and compares bytes. Reversed judgments intentionally print mismatch messages and exit 2. The runner checks those exits. The tested tools were Python 3.12.14, Rust 1.90.0 with Cargo.lock, Swift 6.0.3 in Swift 5 mode, GNU coreutils and Bash on Linux. Set TMPDIR outside the study to keep its files clean. Optional MATH points to an openai/math Git checkout at a2bbc6fd79ca59f967fa6599169d1e688ca75185 for checking the exact source blobs. Otherwise the archived text selections are used. See [the original tests and scope](Atlas/REPLAY.md). The new theorems have written proofs and finite controls. There is no new Lean formalization and the OpenAI Lean series was not rebuilt.
+The replay runs in a fresh staging directory, compiles the archived Rust interpreter with the repository's stand-in dependency, builds the separate upstream Swift finite compiler, regenerates the original and new records and compares bytes. Reversed judgments intentionally print mismatch messages and exit 2. The runner checks those exits. The tested tools were Python 3.12.14, Rust 1.90.0 with Cargo.lock, Swift 6.0.3 in Swift 5 mode, GNU coreutils and Bash on Linux. Set TMPDIR outside the study to keep its files clean. Optional MATH points to an openai/math Git checkout at a2bbc6fd79ca59f967fa6599169d1e688ca75185 for checking the exact source blobs. Otherwise the archived text selections are used. See [the original tests and scope](Atlas/REPLAY.md). The joint study has written proofs and finite controls. The third study adds four local Lean files. The external OpenAI Lean series was not rebuilt.
 
 For CAD and graphics use CadQuery 2.7.0 and Playwright 1.62.0 with /usr/bin/chromium 156.0.8078.79. Run in a copy. STEP metadata and GPU rasterization can vary. The CAD checks validate STEP reimport, bounding dimensions, part count and input-solid intersection tests. See [109 parts](Atlas/cad/validation.json) and [95 parts](joint/figures/cad.json).
 
@@ -66,4 +75,4 @@ The archive builder uses a fixed entry order and timestamp, verifies every re-ex
 
 ## 4. Next irreducible reduction
 
-A measured implementation must establish how same-case contact, reset, phase and an actual success signal are obtained. Equal observed histories with distinct issuance remain a counterexample to any proposed derivation from those observations alone. No continuation rule here forces physical execution.
+A measured implementation must establish how same-case contact, reset, phase and an actual success signal are obtained. Equal observed histories with distinct issuance remain a counterexample to any proposed derivation from those observations alone. The two conditional execution theorems require independent evidence for shared writes and dissipation.
