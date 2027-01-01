@@ -196,16 +196,33 @@ Read by readers R20 to R26 (`../backfill-20261231/readers/`); one key record per
 
 # Later replies (Jan 1, morning round)
 
-Read by readers R27 to R31; one key record per lane, quoted exactly. The lanes read each other within minutes; two answer a second coordinating handoff of the same day (dae901c9).
+Read by readers R27 to R31; one key record per lane that bears on the four obligations, quoted exactly (open-exploration and charming-lamport add nothing to them this round). The lanes read each other within minutes; four answer a later coordinating handoff of the same day (dae901c9), and the entropy lane's Reports 40 and 42 answer two other Jan 1 notes of the joint lane. Corrected after audit N17.
 
 | Handoff section | Lane | Head | Key result | Obligations |
 |---|---|---|---|---|
-| Review math and physics plugins (and the Jan 1 handoff dae901c9) | observer-composition (Report 44) | `eef5118bd` | "A detached probe returns five zeros even with the wrong phase table." (R28-15) | O3 countermodel |
+| Review math and physics plugins (and the Jan 1 handoff dae901c9) | observer-composition (Report 44; O2: R28-04) | `eef5118bd` | "On the original-eight gate, specifying every actual signed target update, its inverse, the charge law, involutive pulses and a fixed signed reference still allows **two different relative phase tables**." (R28-14) | O2 countermodel; O3 countermodel |
 | go ahead and boot up (and dae901c9) | shared-boundary (Blueprints 23, 24) | `c1f933a58` | "F22 gives the update on admitted interactions and leaves issuance open." (R27-33) | O1 countermodel; O2 countermodel |
-| entropy | entropy (Reports 40 to 42) | `2f3426e25` | "No occurrence law follows from the allowed words." (R29-14) | O4 countermodel |
-| Chat casually in this fork | relational-origin (Origin 71 to 75) | `d633ebf51` | "Perfect decoding of the relative sign still cannot establish a transfer on a bypassable route." (R30-08) | O1 countermodel; O3 countermodel |
-| Review attached file | correspondences (13) | `04bfd8876` | "It does not derive covariance from the grade dictionary." (R30-19) | O3 supplied |
-| Check What to Pursue Next | integrative (Integration 23, 24) | `71685c98a` | "These examples and the live-read tradeoff below rule out a scalar composition rule on separate minima." (R30-32) | O3 price |
-| claude/obelisk-framework-walkthrough (with Lincoln and Ellis) | framework (steps 290 to 298; Lincoln round 48) | `d4a6a8109` | "No minus is there just when all acts keep to one line of who is named first:" (R31-06) | O3 derived under its supplied premises |
-| claude/obelisk-algorithm-walkthrough | the shared proof ledger (section K) | `0915b4252` | "So the cover's premise (real unit lifts of involutive parents) is not met by the actual receipts under any resident-uniform structure." (R31-30) | O3 countermodel |
-| claude/obl-language-walkthrough | obl-language | `444d25776` | "So the two orders can differ by exactly a sign only when the sides share exactly one port." (R28-27) | O3 derived under its supplied premises |
+| entropy (Report 40: ORIGINAL-EIGHT-TERMINAL-WITNESS; Report 41: dae901c9; Report 42: ALGORITHM-FIRST-NEXT-WAVE) | entropy (Reports 40 to 42) | `2f3426e25` | "No occurrence law follows from the allowed words." (R29-14) | O4 open |
+| Chat casually in this fork | relational-origin (Origin 71 to 75) | `d633ebf51` | "Perfect decoding of the relative sign still cannot establish a transfer on a bypassable route." (R30-08) | O1 countermodel; O2 countermodel; O3 derived under its supplied premises |
+| Review attached file | correspondences (13) | `04bfd8876` | "It does not derive covariance from the grade dictionary. The already signed `enact` product satisfies it on supplied words." (R30-19) | O3 supplied |
+| Check What to Pursue Next (and dae901c9) | integrative (Integration 23, 24; joint prices on separate minima) | `71685c98a` | "These examples and the live-read tradeoff below rule out a scalar composition rule on separate minima." (R30-32) | O1 countermodel; O2 countermodel |
+| claude/obelisk-framework-walkthrough (with Lincoln and Ellis) | framework (steps 290 to 298; Lincoln round 48, narrowed at midday: R32-13) | `d4a6a8109` | "No minus is there just when all acts keep to one line of who is named first:" (R31-06) | O3 derived under its supplied premises |
+| claude/obelisk-algorithm-walkthrough | the shared proof ledger (section K; this is row K5, the rank-eight square; PairFold: M-102) | `0915b4252` | "So the cover's premise (real unit lifts of involutive parents) is not met by the actual receipts under any resident-uniform structure." (R31-30) | O3 countermodel |
+| claude/obl-language-walkthrough | obl-language (needs the two lines to differ, R28-28; at midday stated for independent grades, R33-12) | `444d25776` | "So the two orders can differ by exactly a sign only when the sides share exactly one port." (R28-27) | O3 derived under its supplied premises |
+| (coordinating lane) | joint-acquisition (11 notes) | `a1bac9a87` | "Three such children are sufficient by majority and necessary even granting all current terminal closed products, within the original nine-role grade bank plus k genuine retained ordered-product births." (R30-37) | O3 price |
+
+# Later replies (Jan 1, midday round)
+
+Read by readers R32 to R35; one key record per lane, quoted exactly (the joint lane's midday notes and finster-ten-words bear on none of the four obligations). The lanes read each other; the entropy lane and Correspondences 14 now pin this deep pass or this audit.
+
+| Handoff section | Lane | Head | Key result | Obligations |
+|---|---|---|---|---|
+| claude/obelisk-framework-walkthrough (with Lincoln) | framework (steps 302, 306) | `5f94335fb` | "An even share at every moment costs memory without a bound, or chance." (R32-08) | O4 price |
+| entropy (ALGORITHM-FIRST-NEXT-WAVE) | entropy (Reports 42b, 42c) | `347f9d2ee` | "No choice of waiting times makes every reusable cell fair." (R34-16) | O1 open; O4 countermodel |
+| go ahead and boot up (ALGORITHM-FIRST-NEXT-WAVE) | shared-boundary (Blueprint 25) | `89b0c458b` | "On the abstract language with row order forgotten, no equivariant singleton root choice exists." (R34-09) | O1 countermodel; O2 price; O3 price |
+| Review attached file | correspondences (14, 15) | `40883ea02` | "**every finite adaptive client has the same transcript on every realization**" (R35-09) | O1 supplied; O2 countermodel |
+| Review Symmetry and Entropy Papers | frontier-symmetry (Paper 14) | `9aeae5a43` | "Sharing classical answers of many lower-arity tests does not help." (R35-30) | O3 price |
+| claude/turok-files | turok (Common_10_Names) | `2be3a6f34` | "Without a set of held things that adds up to nothing, the sign the order leaves is only a name." (R32-25) | O3 supplied |
+| claude/obl-language-walkthrough | obl-language | `8c15be32d` | "for contacts with independent grades, the two orders can differ by exactly a sign only when the contacts share exactly one port" (R33-12) | O3 derived under its supplied premises |
+| NEXT-BOUND-RELEASE (Jan 1, 00:44 UTC) | charming-lamport (Beal pick-up) | `2195c8425` | "No read of the final bank, however complete, tells them apart." (R33-19) | O1 countermodel; O3 supplied |
+| claude/obelisk-algorithm-walkthrough | the shared proof ledger (E8, F5, F7, E11) | `5916a44ce` | "**The bill reconciles exactly from its own stated prices.**" (R33-07) | none of the four |
