@@ -1,0 +1,36 @@
+model Source { port [p0,p1,p2,p3,p4,p5,p6,p7]
+compare = [22,41,73,134,97,146,148,104] }
+case live = [turn(other(other(other(p0,p1),p5),p6),p7),turn(other(other(other(p0,p1),p5),p6),other(other(p2,p5),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(p0,p1),p6),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(p0,p3),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(p2,p6),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(other(p0,p1),p2),p6),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(p0,p1),p5),p7)),turn(other(other(other(p0,p1),p5),p6),other(p5,p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(other(p0,p2),p3),p5),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(p1,p3),p6),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(p0,p1),p2),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(other(p0,p2),p3),p6),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(other(p0,p2),p5),p6),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(other(p1,p2),p3),p6),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(other(p1,p2),p5),p6),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(p1,p3),p5),p7)),turn(other(other(other(p0,p1),p5),p6),other(p2,p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(p0,p3),p5),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(p1,p6),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(p2,p5),p6),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(p1,p2),p3),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(p0,p6),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(p0,p2),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(other(p2,p3),p5),p6),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(p0,p2),p5),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(other(other(other(p0,p1),p2),p3),p5),p6),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(p1,p2),p5),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(p0,p2),p3),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(p1,p5),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(other(p0,p1),p3),p6),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(other(other(p0,p2),p3),p5),p6),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(p3,p6),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(p2,p3),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(p0,p2),p6),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(p2,p3),p5),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(other(other(p0,p1),p2),p3),p5),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(p0,p5),p6),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(other(p0,p1),p3),p5),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(p2,p3),p6),p7)),turn(other(other(other(p0,p1),p5),p6),other(other(other(p3,p5),p6),p7))]
+read zero = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read measured0 = compare(p0,live)
+read expected0 = [0,0,0,0,1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,0,1,1,0,1,1,1,1,1,0,1,0,1,0,0,1,1,0,0,0,0]
+read diff0 = other(measured0,expected0)
+refute force(zero,0,diff0,0)
+read measured1 = compare(p1,live)
+read expected1 = [0,1,1,0,0,1,0,1,1,1,1,0,0,1,1,0,0,1,0,1,1,1,1,0,0,1,1,0,1,0,1,1,1,1,0,1,0,1,1,0]
+read diff1 = other(measured1,expected1)
+refute force(zero,0,diff1,0)
+read measured2 = compare(p2,live)
+read expected2 = [0,0,0,0,1,0,1,0,0,0,1,1,0,0,1,1,0,0,1,1,1,0,1,0,1,1,0,0,0,1,1,0,1,0,1,0,0,0,0,0]
+read diff2 = other(measured2,expected2)
+refute force(zero,0,diff2,0)
+read measured3 = compare(p3,live)
+read expected3 = [1,1,1,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,1,0,1,0,1,1,0,0,1,1,1,1]
+read diff3 = other(measured3,expected3)
+refute force(zero,0,diff3,0)
+read measured4 = compare(p4,live)
+read expected4 = [0,0,1,1,1,1,0,0,1,0,0,0,1,0,1,1,0,1,1,1,1,1,0,0,0,0,0,1,0,0,0,0,1,1,1,1,1,1,0,0]
+read diff4 = other(measured4,expected4)
+refute force(zero,0,diff4,0)
+read measured5 = compare(p5,live)
+read expected5 = [1,0,1,1,1,1,0,0,0,1,1,1,1,1,1,0,1,0,0,0,1,0,0,1,1,1,1,1,1,0,0,0,0,0,1,1,1,1,0,1]
+read diff5 = other(measured5,expected5)
+refute force(zero,0,diff5,0)
+read measured6 = compare(p6,live)
+read expected6 = [1,0,1,1,0,0,1,1,0,1,0,0,0,0,0,1,0,1,1,0,0,1,0,0,0,0,0,0,1,1,0,1,0,0,0,0,1,1,0,1]
+read diff6 = other(measured6,expected6)
+refute force(zero,0,diff6,0)
+read measured7 = compare(p7,live)
+read expected7 = [0,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0,1,1,1,1,1,1,0,1,0,1,1,0,0,0,0,0,1]
+read diff7 = other(measured7,expected7)
+refute force(zero,0,diff7,0)
