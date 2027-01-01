@@ -76,3 +76,38 @@ This concerns existence. To infer balance one must also require that the invento
 To prove the single-loop test seek internal parity one on every subset. The exchange argument of the peer rank proof still applies because differences of the constant right side vanish. For even $p$ the edge graph is constant. The all-ones graph meets both parity rules exactly at $N=1\bmod4$, and gives one precisely at $p=2\bmod4$. For odd $p$ the edge form is $u_i+u_j+c$. Internal parity is $\binom p2 c$, requiring $p=3\bmod4$ and $c=1$. At odd $N$ the degree rule leaves only the constant graph as above. At even $N$ we need $\sum u_i=c$ and $(1+N/2)c=0$ modulo two, attained by one nonzero $u_i$ when $N=2\bmod4$. Boundary singleton signatures never flip. This is checked independently by adjoining the unit to the binary four-cycle span.
 
 On the original five vertices the [previous shortest global flip](../centre/hinge/hinge.py) exists. The actual pooled 5,120 contacts have nonzero discrepancies. A possible symmetry is thereby separated from a symmetry of occurrences on the very same operator bank.
+
+## Exact price in guarded calls
+
+The [new compiler bound](https://github.com/WILLxORxBILLY/obelisk-everything/blob/b0b2b623560c2a2326a65e9d330fbd200e5b3f8f/new/joint-acquisition-frontier/GUARDED-WORD-TIGHT-BOUND-20270101.md) prices the hardest single terminal action. We can solve the **population** problem at every intermediate word length. Permit arbitrary grade-identity words. Read one relative sign per case and one scalar total per word on a common inventory. Equivalently, use terminal signs to recover the signature-class discrepancies, counting the initial sign as the length-zero column. Costs count issued calls per program, including misses. Preparation, sign access and the physical number of repetitions are separate.
+
+For $d\ge1$ define $c(d)=\max(8,2d+2\lceil d/6\rceil)$ and $c(0)=0$. On the interior slices take $n,t$ from the four-degree theorem. At budget $L$ per word let $D$ be the largest $d\le t$ with $c(d)\le L$. Then
+$$
+ R(L)=\binom nD,\qquad
+ \text{minimum total calls}=\sum_{d=1}^t c(d)\left(\binom nd-\binom n{d-1}\right).
+$$
+The boundary layers have rank one at zero. Products on the same original grade, charged the sum of word lengths, give no discount. Their relative sign is the relative sign of the concatenation. At $(5,2)$ this gives 72 calls. At $(11,5)$ or $(12,6)$ it gives 4,546 with ranks 1, 165, 330, 462 at 0, 8, 10, 12 calls. The least worst length grows only linearly in the slice depth, even though the hardest interior kernel element costs quadratically in $N$.
+
+**Converse.** Track original tokens. At each ordinary slot, list the token initially there and the token deposited at each call to that slot. In a return this is a closed walk. Its edges are exactly those swaps, counted once each. An active slot requires at least two calls. If exactly two, both edges cancel in parity. Let $k$ be the number of active slots, $b$ the number of calls. The odd graph uses at most $k$ ordinary vertices and at most
+$$
+ \sum_{\ell_i\ge3}\ell_i\le 3\sum_i(\ell_i-2)=3(b-2k)
+$$
+vertices in all, summing over active slots of lengths $\ell_i$. The grade representation is faithful on vertex permutations. Thus every grade-identity word really returns the tokens. The graph is complement invariant in its evaluation, by even degrees and even size. Set $x_i=s_i\oplus s_*$ and evaluate at star zero. The resulting Boolean sign function is a real multilinear polynomial of degree at most the number of ordinary vertices used in the graph. Degree $d>0$ requires $k\ge d$ and $b-2k\ge d/3$. The latter difference is even. A nonempty odd graph also needs at least four vertices, hence $k\ge3$ and $b\ge8$. These give the claimed bound.
+
+**Attainment.** The following words on ordinary slots $0,\ldots,d-1$ return every token. Each has nonzero leading coefficient at full degree. The last column is the unnormalized sum of the sign times parity over the ordinary cube with star empty. Direct swaps and the independent inversion update agree at both star values in [the certificate](calls.log).
+$$
+ \begin{array}{c|c|r}
+ d&\text{word}&\text{sum}\\\hline
+ 3&01020102&-4\\
+ 4&0120310213&-4\\
+ 5&012304210324&8\\
+ 6&01234105321435&16
+ \end{array}
+$$
+For $d>6$ partition $d$ into $\lceil d/6\rceil$ parts between three and six, possible since three times this ceiling is at most $d$. Use disjoint ordinary letters and concatenate. The leading coefficients multiply. Thus every degree-$d$ monomial is available modulo lower degrees by relabelling, at cost $c(d)$.
+
+To start the induction the eight-call tests are $x_a(x_b+x_c-2x_bx_c)$ on all distinct triples. Summing over unordered $b,c$ gives $(p-1)(N-p-1)x_a$, because $r=\sum x_i$ is either $p$ or $N-p$. Differences interchanging $a,b$ supply $x_ax_c-x_bx_c$. All pair products are therefore known up to a common offset. Their sum $r(r-1)/2$ is affine in $r$ on its at most two values, so all are known. The displayed tests give the cubics too.
+
+Finally the $x$ labels form two ordinary slices of sizes $t$ and $N-t$ on $N-1$ positions off the middle. At degree $d<t$ restrict first to the larger-size layer. There the rank is $\binom{N-1}d$. Any polynomial vanishing there is, on the Boolean cube, $(r-(N-t))$ times a polynomial of degree at most $d-1$. Indeed eliminate every lower monomial by that multiple, extending it to higher degree. The remaining homogeneous expression vanishes by the inclusion proof. On the other slice the multiplier is a nonzero constant, adding exactly $\binom{N-1}{d-1}$ dimensions. At $d=t$ interpolate on the smaller-size layer first and correct on the larger with $(r-t)$ times degree $t-1$. On the middle slice the labels are just $p$-sets on $N-1$ positions, giving exactly the stated rank. Greedy basis extension over the resulting nested spaces proves the cost.
+
+[Independent modular minors](calls.py) certify the ranks through eleven vertices. [Native comparison](Diameter.obl) verifies both the earlier ABDACBACDBCD and the new ABCABDCBDACD on all twenty calibrated input states, including the four recovered mask bits. The eight- and ten-letter truncations of the new word fail global reversal. The diameter lower bound uses the peer graph argument or the earlier exhaustive search, beyond what these two short controls establish. A formal sign difference still requires a reference to be observed.

@@ -4,12 +4,16 @@ from pathlib import Path
 assert __debug__
 flag='--flag'in sys.argv
 src=Path('Flag.obl'if flag else 'ReturnContrast.obl').read_text()
+dia='--diameter'in sys.argv
+if dia:src=Path('Diameter.obl').read_text()
 receipt=Path('flag.json'if flag else 'contrast.json')
 expected=61 if flag else 68
+if dia:receipt=Path('diameter.json');expected=13
 h=lambda x:hashlib.sha256(x).hexdigest()
 neg=re.sub('^(prove|refute) ',lambda m:'refute 'if m[1]=='prove'else 'prove ',src,flags=re.M)
 bad=src.replace('read h1 = other(answer,d1)','read h1 = other(answer,c1)')
 if flag:bad=src.replace('read a0 = other(n0,e0)','read a0 = other(n0,J)')
+if dia:bad=src.replace('other(ans165,ans100)','other(ans165,z)')
 cases=[src,neg,bad]
 def verify(text,r):
     d=r['payload'];assert d['input']['source_sha256']==h(text.encode())
@@ -17,7 +21,7 @@ def verify(text,r):
     js=d['result']['judgments']
     assert len(js)==expected
     misses=[j['index']for j in js if not j['satisfied']]
-    if text==bad:assert misses==([0] if flag else [23,26,27,28])
+    if text==bad:assert misses==([10] if dia else [0] if flag else [23,26,27,28])
     else:assert misses==([]if text==src else list(range(expected)))
     return js,misses
 if '--full' in sys.argv or '--build'in sys.argv:

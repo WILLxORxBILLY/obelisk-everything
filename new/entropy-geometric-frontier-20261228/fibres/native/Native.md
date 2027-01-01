@@ -18,7 +18,7 @@ has this precise future partition. It agrees on mates, distinguishes both signs 
 
 Declare one count per signed state. In a matched fibre the canonical sign $(-1)^b$ is fair exactly where $f+\epsilon=1$. Every other fibre is pure. The signed sum of the adjustment over grades is
 $$
- (-1)^{|O\cap P|+\epsilon}[x^p](1-x^2)^{p-1}(1+x)^2
+ (-1)^{|O\cap P|+\epsilon}[x^p]\,(1-x^2)^{p-1}(1+x)^2
  =2(-1)^{|O\cap P|+\epsilon+(p-1)/2}\binom{p-1}{(p-1)/2}.
 $$
 This follows by counting occupied odd positions. If this sum is $J$, then $d=0$ and $U=C=r^2=(D-J)/(2D)$. Neither paired partition can retain maximal conditional entropy under any full-support law, because each contains pure fibres. With the equal counts the two squared radii are symmetric about $1/2$. The larger wins in $S+C$. Indeed for $0<x<1/2$ and $F(x)=g(\sqrt x)$, the entropy series gives $F(x)-F(1-x)<1-2x$. The positive series coefficients sum to one and $(1-x)^j-x^j$ equals $1-2x$ at $j=1,2$ and decreases strictly thereafter. This comparison uses spectral and conditional entropy on the same counted state set.
