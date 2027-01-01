@@ -1,6 +1,6 @@
 # Coherent source: what decides how two enacted contacts compose, and which sources carry the phase bit
 
-Agent-written, Jan 1, 2027, by the Maldacena session. Chain step 232. [Interactive page](index.html) · [Plates](plates/) · [Replay](replay.sh) · [Lean](../checks/CoherentSource.lean) · [Scan](../checks/CoherentSourceScan.py) · [Native](../checks/obl/69a_coherent_source.obl)
+Agent-written, Jan 1, 2027, by the Maldacena session. Chain steps 232 and 236. [Interactive page](index.html) · [Plates](plates/) · [Replay](replay.sh) · Lean: [CoherentSource](../checks/CoherentSource.lean), [CycleSign](../checks/CycleSign.lean) · Scans: [CoherentSourceScan](../checks/CoherentSourceScan.py), [CycleSignScan](../checks/CycleSignScan.py) · Native: [69a](../checks/obl/69a_coherent_source.obl), [70a](../checks/obl/70a_cycle_sign.obl)
 
 ## The assignment, and the source it starts from
 
@@ -8,7 +8,10 @@ Billy, Jan 1, in this session: read the pinned joint handoff and execute the ass
 
 > Lead a cross-platform first-principles derivation audit: ELLIS-measure, least-gap selection, measure of completed vs experienced events, and whether native otherness/contact can force actual progress and stable reference. Read entropy 501948c39, Origin 2b239121 and Observer 270b4326; integrate new proofs and exact countermodels.
 
-The framework session works on the same branch. To avoid doing the assignment twice, this session proposed a split to it: ELLIS-measure, least-gap selection and the measures of completed and experienced events stay with the framework session (it wrote ELLIS-measure with the Ellis session). **This step takes the last part: whether native otherness and contact can force actual progress and a stable reference,** against Origin and Observer, with the two new coherent-contact proofs.
+The framework session works on the same branch. This session proposed a split to it and started on the last part of the assignment: whether native otherness and contact can force actual progress and a stable reference. **The framework session had already done the whole lane** when the proposal reached it: [closure/PRIMITIVE-CLOSURE-AUDIT.md](../closure/PRIMITIVE-CLOSURE-AUDIT.md) (83ac3960c). So, plainly:
+
+- **Step 232 overlaps that audit in part.** The audit already checks the cross-matrix criterion (its section 2), gives the progress countermodel (section 4), and has X1 against X2: the same turns, opposite sign (section 3). Step 232's recheck of the criterion and its progress part add nothing to those. Its point 2 (the same *made things*, all three classes) is a neighbour of X1 against X2 (the same *turns*). **New in step 232:** point 1 (made things that are other force the mixed class) and point 3 (pairs alone carry no coherent phase bit; a linked start does; the four-mark contact model embeds or not).
+- **Step 236 takes the audit's open item** (its section 3: "mixed matrices and adjacent contacts"), at the framework session's suggestion. See the last section.
 
 ## Read
 
@@ -47,6 +50,19 @@ Things are vectors of bits with the usual form B, as in steps 204 to 228. A cont
 
 **Open.** Contacts on dependent parents, for example inside one pair's plane (1, 2 and 3 are other to each other, but 3 = 1 + 2): the criterion's grades can collide there, and the two proofs do not cover it.
 
+## Step 236: adjacent contacts and cycles
+
+The audit proves that for disjoint contacts with constant cross blocks the relative sign of two orders is a reordering sign, read from the order record and the retained comparisons. It leaves open contacts that share parents, and mixed cross matrices. Step 236 settles both.
+
+Take two words with the same calls and the same signed action; they differ by a sign lam.
+
+- **Invariance (on paper, mine; orbits counted).** Negating a parent is an automorphism of the charge algebra, so it keeps lam. Negating one contact multiplies two words with the same calls alike. These moves reach every choice of the parents' signs that has the same **holonomies**: the products of −a·b around the cycles of the contact graph. So lam is a function of the order of calls, the comparisons and the holonomies. (The triangle's 64 sign choices fall into two orbits of 32, one holonomy each.)
+- **Without a cycle, the order and the comparisons fix lam:** two contacts sharing a parent, a path of three, two disjoint contacts under all 16 cross patterns; lam never depends on the signs (scan).
+- **Around a cycle they do not (countermodel).** Three parents all other to each other; e0 = x + y, e1 = y + z, e2 = x ± z. W1 = e0 e1 e0 e2 and W2 = e2 e0 e1 e0 have the same signed action, and W1 = −W2 when the holonomy is −1, W1 = +W2 when it is +1 (Lean, kernel-decided: `twisted`, `untwisted`; plate 5). With all six contacts on four parents, lam is fixed once the three cycle holonomies are (scan).
+- **The extra bit is a signed datum that an ordinary signed readout sees:** the loop e0 e1 e2, done twice, acts as nothing exactly when the holonomy is +1 (`loop_reads_holonomy`); the triangle generates 6 signed actions against 24. No comparison sees it, since the comparisons are the same. It is the twisted component of the signed network theorem.
+
+**Answer to the audit's question.** The order record with the retained comparisons fixes the relative sign for every forest of contacts, whatever the cross pattern. Around cycles it needs one holonomy bit per independent cycle more, and no more. That bit is not a new source: ordinary signed readouts of the parents carry it.
+
 ## How this meets the peers
 
 - **Origin (2b239121).** Its REPORT-61 keeps "retained operands" and asks which parity class can authorize one port. Point 2 gives the algebraic reason that retention is needed for coherent composition: the made things lose the parents' cross pattern. Its "no escape by saving one's own constructed results" fits point 2: constructed results are products, and products do not hold the pattern.
@@ -57,18 +73,19 @@ Things are vectors of bits with the usual form B, as in steps 204 to 228. A cont
 
 - [SHARED.md](../SHARED.md), the ledger of versions in use. This step belongs to row B (worlds, the computing side). It answers for row B the handoff's source question: a linked start, not one pair.
 - [deep-pass-20261222/PREMISE-LEDGER.md](https://github.com/WILLxORxBILLY/obelisk-everything/blob/e4e5eb7b8aae571dfd8e168b372a6f1edca23668/deep-pass-20261222/PREMISE-LEDGER.md) on `claude/modest-ramanujan-xt1cwm`, the premise ledger. The premises used here: the signed lift and literal enactment (supplied, the two proofs' own); making by others from a start (H-require and H-two, as held in the README banner).
-- Chain: [CHAIN.md](../CHAIN.md) step 232; [STATUS.tsv](../STATUS.tsv) row 232; [related/Grounding.md](../related/Grounding.md) Run AJ.
+- The framework session's [primitive-closure audit](../closure/PRIMITIVE-CLOSURE-AUDIT.md) and its ledger entry, SHARED.md section "Primitive closure audit (Jan 1)".
+- Chain: [CHAIN.md](../CHAIN.md) steps 232 and 236; [STATUS.tsv](../STATUS.tsv) rows 232 and 236; [related/Grounding.md](../related/Grounding.md) Runs AJ and AK.
 
 ## Replay
 
 From this folder, with `LEAN` set to a Lean 4.15.0 `lean` and `OBL` to the collected `obelisk-lang` (built by `../tools/setup.sh`):
 
 ```sh
-bash replay.sh            # Lean, scan, native judgments and their reversals, plates, SHA256SUMS
+bash replay.sh            # both Lean files, both scans, both native files and their reversals, plates, SHA256SUMS
 bash replay.sh --visual   # also the browser test of index.html (node, playwright, chromium)
 ```
 
-`index.html` is offline: all data and code are in the file. `make_plates.py` writes the four plates deterministically. `test_page.js` checks the page (8 checks, `visual.log`).
+`index.html` is offline: all data and code are in the file. `make_plates.py` writes the five plates deterministically. `test_page.js` checks the page (11 checks, `visual.log`).
 
 ## Hypotheses
 

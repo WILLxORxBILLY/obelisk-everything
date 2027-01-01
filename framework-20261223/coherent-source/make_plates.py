@@ -73,7 +73,26 @@ for i, (o, s, d) in enumerate(rows):
     b += f'<rect x="20" y="{y}" width="780" height="54" rx="6" fill="#f4f5f7"/>\n' + text(32, y + 22, o, 14, weight="bold") + text(32, y + 42, d, 11, fill="#4a4f57")
     b += text(790, y + 22, s, 13, "end", "bold", "#c2410c" if s in ("not forced", "supplied") else "#6b7079" if s.startswith("open") else "#2a7f62")
 p4 = svg(820, 380, b, "Plate 4: obligations")
+# plate 5: a cycle of contacts (step 236)
+b = text(20, 30, "Plate 5 · A triangle of contacts: the sign needs the cycle's holonomy, not only order and comparisons", 16, weight="bold")
+b += text(20, 52, "Parents x, y, z all other to each other. W1 = e0 e1 e0 e2 and W2 = e2 e0 e1 e0: the same calls, the same signed action (Lean: twisted, untwisted).", 12, fill="#4a4f57")
+b += text(20, 68, "Holonomy = product of −a·b over the three contacts. An ordinary signed readout sees it: the loop (e0 e1 e2)^k acts as nothing first at k = 4 or at k = 2.", 12, fill="#4a4f57")
+for i, (signs, hol, lam, grp, k) in enumerate(((("+", "+"), "−1", "W1 = −W2", 24, 4), (("+", "−"), "+1", "W1 = +W2", 6, 2))):
+    x0 = 30 + 400*i; P = {"x": (x0 + 60, 300), "y": (x0 + 300, 300), "z": (x0 + 180, 110)}
+    col = "#2f5d9e" if hol == "−1" else "#2a7f62"
+    b += f'<rect x="{x0 - 10}" y="84" width="380" height="300" rx="8" fill="#f4f5f7" stroke="{col}" stroke-width="3"/>\n'
+    for (u, v, name, cu, cv) in (("x", "y", "e0", "+", "+"), ("y", "z", "e1", "+", "+"), ("x", "z", "e2", signs[0], signs[1])):
+        (x1, y1), (x2, y2) = P[u], P[v]
+        b += f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#1d1f23" stroke-width="2"/>\n'
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        mx, my = {"e0": (mx, my + 24), "e2": (mx - 62, my), "e1": (mx + 62, my)}[name]
+        b += text(f"{mx:.0f}", f"{my:.0f}", f"{name} = {cu}{u} {cv}{v}", 13, "middle", "bold", "#c2410c" if (name == "e2" and cv == "−") else "#1d1f23")
+    for n, (px, py) in P.items():
+        b += f'<circle cx="{px}" cy="{py}" r="18" fill="#ffffff" stroke="#1d1f23" stroke-width="2"/>\n' + text(px, py + 5, n, 15, "middle", "bold")
+    b += text(x0 + 180, 345, f"holonomy {hol}:  {lam}", 15, "middle", "bold", col)
+    b += text(x0 + 180, 368, f"{grp} signed actions; (e0 e1 e2)^k trivial first at k = {k}", 12, "middle", fill="#4a4f57")
+p5 = svg(820, 400, b, "Plate 5: a cycle of contacts")
 os.makedirs("plates", exist_ok=True)
-for name, s in (("01-criterion.svg", p1), ("02-same-made.svg", p2), ("03-source.svg", p3), ("04-obligations.svg", p4)):
+for name, s in (("01-criterion.svg", p1), ("02-same-made.svg", p2), ("03-source.svg", p3), ("04-obligations.svg", p4), ("05-cycle.svg", p5)):
     open(os.path.join("plates", name), "w").write(s)
 print("plates written")

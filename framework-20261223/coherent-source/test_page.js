@@ -13,6 +13,10 @@ const { chromium } = require('playwright'); const path = require('path');
   check('linked world: a chart of four', (await chart()).includes('4 marks'));
   await p.selectOption('#world', 'alone'); check('pairs alone: largest chart of two, no coherent bit', (await chart()).includes('2 marks') && (await chart()).includes('no'));
   const rows = await p.$$eval('#grid td', tds => tds.length); check('sixteen cross patterns shown', rows === 16);
+  const tri = async () => (await p.textContent('#triout')).trim();
+  check('triangle, all signs +1: holonomy -1, W1 = -W2, loop at k = 4', (await tri()).startsWith('holonomy −1: W1 = −W2') && (await tri()).includes('Same signed action on x, y, z: yes') && (await tri()).includes('k = 4'));
+  await p.selectOption('#s5', '-1'); check('triangle, b2 = -1: holonomy +1, W1 = +W2, loop at k = 2', (await tri()).startsWith('holonomy +1: W1 = +W2') && (await tri()).includes('yes') && (await tri()).includes('k = 2'));
+  await p.selectOption('#s0', '-1'); check('triangle, a0 = b2 = -1: holonomy -1 again, W1 = -W2', (await tri()).startsWith('holonomy −1: W1 = −W2'));
   if (process.argv[2]) { await p.selectOption('#world', 'linked'); await p.selectOption('#c1', '2,3'); await p.selectOption('#c2', '11,15'); await p.screenshot({ path: process.argv[2], fullPage: true }); }
   console.log(out.join('\n')); await b.close();
 })();

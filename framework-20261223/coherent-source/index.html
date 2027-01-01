@@ -69,7 +69,18 @@
     </table>
   </div>
 </div>
-<p class="small" style="margin-top:18px">Offline page: all data and code are in this file. Plates: <a href="plates/01-criterion.svg">1</a> · <a href="plates/02-same-made.svg">2</a> · <a href="plates/03-source.svg">3</a> · <a href="plates/04-obligations.svg">4</a>. Report: <a href="README.md">README.md</a>. Replay: <code>bash replay.sh</code>.</p>
+<div class="row" style="margin-top:16px">
+  <div class="panel">
+    <strong>A triangle of contacts (step 236)</strong>
+    <p class="small">Parents x, y, z all other to each other. Contacts e0 = a0 x + b0 y, e1 = a1 y + b1 z, e2 = a2 x + b2 z. The words W1 = e0 e1 e0 e2 and W2 = e2 e0 e1 e0 use the same calls. Choose the six signs. The comparisons and the order never change; only the signs do.</p>
+    <div id="signs"></div>
+  </div>
+  <div class="panel">
+    <div id="triout"></div>
+    <p class="small">Without a cycle (two contacts sharing a parent, a path, disjoint contacts) the signs never matter for words with the same calls (<code>checks/CycleSignScan.py</code>). Around a cycle, one bit per cycle enters: the holonomy. It is a signed datum; no comparison sees it, an ordinary signed readout does.</p>
+  </div>
+</div>
+<p class="small" style="margin-top:18px">Offline page: all data and code are in this file. Plates: <a href="plates/01-criterion.svg">1</a> · <a href="plates/02-same-made.svg">2</a> · <a href="plates/03-source.svg">3</a> · <a href="plates/04-obligations.svg">4</a> · <a href="plates/05-cycle.svg">5</a>. Report: <a href="README.md">README.md</a>. Replay: <code>bash replay.sh</code>.</p>
 </main>
 <script>
 "use strict";
@@ -103,6 +114,28 @@ function show() {
 (function grid() { let h = "<tr><th></th><th>00</th><th>01</th><th>10</th><th>11</th></tr>"; for (const [a, c] of [[0,0],[0,1],[1,0],[1,1]]) { h += `<tr><th>${a}${c}</th>`; for (const [d, e] of [[0,0],[0,1],[1,0],[1,1]]) { const t = [a, c, d, e], col = t.every(v => !v) ? "var(--zero)" : t.every(v => v) ? "var(--one)" : "var(--mixed)"; h += `<td style="background:${col}">${t.join("")}</td>`; } h += "</tr>"; } $("grid").innerHTML = h; })();
 $("world").addEventListener("change", fill); $("c1").addEventListener("change", show); $("c2").addEventListener("change", () => { $("c2").dataset.touched = "1"; show(); });
 fill();
+
+// ---- step 236: three anticommuting parents, elements are 8 integer coefficients
+function sgn3(s, t) { let p = 0; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) if (((t >> i) & 1) && ((s >> j) & 1) && i < j) p ^= 1; return p; }
+function mul3(a, b) { const out = new Array(8).fill(0); for (let s = 0; s < 8; s++) for (let k = 0; k < 8; k++) { const t = s ^ k; out[k] += a[s] * b[t] * (sgn3(s, t) ? -1 : 1); } return out; }
+function lift3(i, j, a, b) { const e = new Array(8).fill(0); e[1 << i] = a; e[1 << j] = b; return e; }
+function prod3(w) { return w.reduce((r, u) => mul3(r, u), [1, 0, 0, 0, 0, 0, 0, 0]); }
+const gens3 = [0, 1, 2].map(i => { const g = new Array(8).fill(0); g[1 << i] = 1; return g; });   // the parents x, y, z
+function action3(w) { const P = prod3(w), R = prod3(w.slice().reverse()); return gens3.map(g => mul3(mul3(P, g), R)); }
+function trivial3(w) { return action3(w).every((a, k) => a.every((c, m) => m === (1 << k) ? c > 0 : c === 0)); }
+const signNames = ["a0 (x in e0)", "b0 (y in e0)", "a1 (y in e1)", "b1 (z in e1)", "a2 (x in e2)", "b2 (z in e2)"];
+(function () { let h = ""; signNames.forEach((n, i) => { h += `<label for="s${i}">${n}</label><select id="s${i}"><option value="1">+1</option><option value="-1">−1</option></select>`; }); $("signs").innerHTML = h; for (let i = 0; i < 6; i++) $("s" + i).addEventListener("change", tri); })();
+function tri() {
+  const s = [0, 1, 2, 3, 4, 5].map(i => Number($("s" + i).value));
+  const e0 = lift3(0, 1, s[0], s[1]), e1 = lift3(1, 2, s[2], s[3]), e2 = lift3(0, 2, s[4], s[5]);
+  const hol = (-s[0] * s[1]) * (-s[2] * s[3]) * (-s[4] * s[5]);
+  const W1 = [e0, e1, e0, e2], W2 = [e2, e0, e1, e0], P1 = prod3(W1), P2 = prod3(W2);
+  const same = JSON.stringify(action3(W1)) === JSON.stringify(action3(W2));
+  const lam = P1.every((c, k) => c === P2[k]) ? "+1" : P1.every((c, k) => c === -P2[k]) ? "−1" : "none";
+  let k = 1; while (!trivial3(Array(k).fill([e0, e1, e2]).flat()) && k < 9) k++;
+  $("triout").innerHTML = `<div class="verdict ${hol < 0 ? "one" : "zero"}">holonomy ${hol < 0 ? "−1" : "+1"}: W1 = ${lam === "+1" ? "+" : lam === "−1" ? "−" : "?"}W2</div><p class="small">Same signed action on x, y, z: <b>${same ? "yes" : "no"}</b>. The relative sign is <b id="lam">${lam}</b>. The loop (e0 e1 e2)<sup>k</sup> first acts as nothing at <b id="loopk">k = ${k}</b> (4 for holonomy −1, 2 for +1).</p>`;
+}
+tri();
 </script>
 </body>
 </html>

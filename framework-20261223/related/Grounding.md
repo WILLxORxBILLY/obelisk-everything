@@ -859,6 +859,19 @@ Billy, Jan 1: execute the joint handoff `20f037ea1` for this branch. Step 232, w
 
 **Outcome.** Countermodel for forcing; force for what a reference must keep and where a bit can live. The reference itself stays supplied.
 
+### Run AK. Adjacent contacts and cycles: do the order and the comparisons fix the sign?
+
+The framework session's audit (83ac3960c) left it open. Step 236.
+
+**Collision.** For constant cross blocks the relative sign is a reordering sign. For contacts that share parents, braid relations enter.
+
+**Report.**
+1. *Forests of contacts: the order and the comparisons fix it.* [scan; invariance argument]
+2. *A triangle: not without the holonomy.* [Lean: `CycleSign.twisted`, `untwisted`]
+3. *The holonomy is read by an ordinary signed readout.* [Lean: `loop_reads_holonomy`; scan]
+
+**Outcome.** Force: one bit per cycle, beside the order and the comparisons, and no more.
+
 ---
 
 ## Where each earlier result stands
