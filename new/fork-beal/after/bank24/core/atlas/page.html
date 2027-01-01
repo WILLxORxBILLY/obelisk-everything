@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What changes with the fifth turn? · Obelisk 24</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1470px;padding:15px clamp(7px,1.75vw,28px);background:#f3f7f7;font:15px/1.42 system-ui,sans-serif;color:#133444;font-variant-numeric:tabular-nums}a,summary{color:#005d66;cursor:pointer}header,nav,.controls{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}header{justify-content:space-between;font-size:14px}header b{font-size:13px;letter-spacing:.05em;color:#08666c}h1{font:normal clamp(27px,3.4vw,45px)/1.12 Georgia,serif;margin:6px 0}h2{font-size:19px;margin:0 0 5px}p{margin:5px 0 9px}p:last-child{margin-bottom:0}main{display:grid;grid-template-columns:1fr 1.18fr;gap:13px;align-items:start}.col{display:grid;gap:13px;min-width:0}section{min-width:0;background:white;border:1px solid #c3d4da;border-radius:6px;padding:13px 15px}p.small,details,summary,footer{font-size:14px;color:#455f6d}summary{color:#005d66;font-weight:600;margin:9px 0 2px}footer{margin-top:9px}label,button,select{font:14px/1.32 system-ui,sans-serif}button,select{border:1px solid #93b1bc;background:white;border-radius:4px;padding:6px 8px;color:inherit;cursor:pointer;max-width:100%}label{font-weight:600}select{font-weight:400}button:hover,button:focus-visible,select:focus-visible{outline:3px solid #ba4816;outline-offset:1px}button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #ba4816;border-color:#ba4816;font-weight:700}table{width:100%;border-collapse:collapse;text-align:center;font-size:14px}th,td{padding:4px 3px;border-bottom:1px solid #d7e3e8}th{font-weight:600;color:#345267}.matrix{table-layout:fixed}.matrix td,.matrix th{padding:2px;border:none}.matrix button{width:100%;padding:5px 0;border:1px solid transparent;background:#eef3f5}.matrix button[aria-pressed=true]{border-color:#ba4816}.matrix button.on{background:#075b6a;color:white}.matrix button.on[aria-pressed=true]{box-shadow:inset 0 0 0 2px #ffb787;border:1px solid #832a00}.call{background:#ebf4f5;border-left:3px solid #0d7175;padding:9px;margin:8px 0}.hl{background:#f8e9d8;color:#763307;font-weight:600}.controls{gap:6px 9px;margin:8px 0}.prime{color:#005c62;font-weight:650}.matrix th{font-size:13px}.mono,#pick{font:14px monospace}#pick{width:157px}#edge td button{font-family:monospace;font-size:15px}#fibre td button{padding:3px 6px}#test th,#test td{padding:3px 2px}.tablelink{display:block;margin-top:8px}#note{min-height:38px}#trace{overflow-wrap:anywhere}#word{max-width:194px}
+@media(max-width:940px){main{grid-template-columns:1fr}body{max-width:760px}.matrix button{padding:7px 0}}
+@media(max-width:510px){body{font-size:14px}section{padding:9px}th,td,button,select,label,.matrix th{font-size:12px}h2{font-size:17px}th,td{padding:4px 1px}#edge td button{font-size:12px}.matrix td,.matrix th{padding:1px}.mono,#pick{font-size:12px}#pick{width:142px}.matrix button{padding:8px 0}#test{font-size:12px}button{padding:5px 6px}#tiny{font-size:11px}.matrix td button{min-height:36px}p.small,summary{font-size:13px}}
+</style>
+<header><b>OBELISK 24 · JOINT QUESTIONS</b><nav><a href="@ROOT@core/atlas/README.md">Proof</a><a href="@ROOT@core/atlas/data.json">Exact rows</a><a href="@ROOT@core/Cell.obl">Native source</a><a href="@ROOT@FiveTurns.obl">Fifth turn</a></nav></header>
+<h1>What changes with the fifth turn?</h1>
+<p>Both menus need 16 states. The fifth turn adds one independent way for a future answer to differ from the current sign.</p>
+<main><div class="col"><section><h2>1 · From 44 histories to 16 cells</h2>
+<p>The first two taps give the row <b>ab</b>, the last two the column <b>cd</b>. Each cell shows its history count and sign bit. Dark cells have sign 1.</p>
+<table id="grid" class="matrix" aria-label="Four tap groups by history count and sign"></table>
+<div class="controls"><label>Row <select id="pick" onchange="choose(+this.value)"></select></label><button onclick="choose(D.collision[0])">Collision row 0</button><button onclick="choose(D.collision[1])">Collision row 3</button></div>
+<div id="origin" role="status" class="call"></div>
+<div id="fibre"></div>
+<p class="small">The blank record merges rows 0 and 3, which have opposite signs. Core found one minimum repair among seven probes. The four required taps are marked below.</p>
+<table id="test" aria-label="Original probes on selected history"></table>
+<p class="small">Ticks start at 1. Masks are eight-bit profile values in decimal. <a href="@ROOT@core/solver.json">Core decisions</a></p></section>
+<section><h2>2 · Two products recover the sign</h2><p>Each row uses the same selected history. ⊕ means XOR and × means AND. One product fails on this full set of cells.</p><div id="wire"></div>
+<details><summary>Inspect all 19 Bristol wires</summary><div id="raw"></div><a class="tablelink" href="@ROOT@core/sign.bristol">Emitted circuit</a></details>
+<p class="small">The sign alone fails reuse. Cells 0 and 3 share sign 0 but a turn by p₀ sends them to 0 and 2 with opposite signs.</p></section></div>
+<div class="col"><section><h2>3 · Compare legal future questions</h2>
+<div class="controls"><label>At most <select id="depth" onchange="setDepth(+this.value)"></select> turns</label><button onclick="reset()">Reset example</button></div>
+<div id="sizes"></div>
+<p class="small">Ranks are binary dimensions. Contrast rank measures the span after subtracting the current sign from each question.</p>
+<div class="controls"><label>Menu <select id="menu" onchange="setMenu(+this.value)"><option value="0">4 turns</option><option value="1">5 turns</option></select></label>
+<label>Question <select id="word" onchange="show(+this.value)"></select></label></div>
+<div id="trace" class="call" role="status"></div>
+<div id="manual" class="controls"></div>
+<p class="small">Each button appends one turn to the current question and selects a shortest equivalent word. The horizon expands if necessary. These are turns of the captured record.</p>
+<details><summary>All actions on the selected cell</summary><div id="moves"></div></details></section>
+<section><h2>4 · A five-cell parity test</h2>
+<p>Each nonzero cell is one edge between two vertex labels. An entry gives <b>cell · future sign</b>. The first row lists all edges touching ★. Select an edge to trace its source.</p>
+<table class="matrix" id="edge" aria-label="Edges of the six-vertex graph, each shown once"></table>
+<div id="note" class="call"></div>
+<p>Each of the four original turns swaps an adjacent pair along 5–13–12–14–10. All keep ★ fixed, so the first row always has odd parity. The fifth turn exchanges ★ and 5.</p>
+<p class="small">★ has mask 0. Each edge gets the XOR of its endpoints. Cell 0 lies outside the graph and always has sign 0. <a href="@ROOT@core/orbit.json">Four-turn data</a> · <a href="@ROOT@orbit.json">Five-turn data</a></p>
+</section></div></main>
+<footer>All counts are exhaustive, with no assigned probabilities. Row, state, wire and vertex labels are identifiers. No distance, timing or physical occurrence is encoded.</footer>
+<script>
+const D=@RAW@, $=s=>document.getElementById(s),seq=n=>Array.from({length:n},(_,i)=>i)
+const bit=(x,i)=>(x>>i)&1, lab=x=>x||'★', tags=['p₀','p₄','p₅','p₂','p₀⊕p₅']
+const opt=(x,y)=>`<option value="${x}">${y}</option>`
+const row=(l,c='')=>'<tr class="'+c+'">'+l.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+const header=l=>'<tr>'+l.map(x=>'<th>'+x+'</th>').join('')+'</tr>'
+const tab=(l,body)=>'<table>'+header(l)+body+'</table>'
+const list=(x,mode)=>D.paths[mode][x].map(j=>tags[j]).join(' → ')||'Now'
+const members=i=>seq(44).filter(j=>D.z[j]===i)
+let m=1,d=8,id=5,k=0
+$('pick').innerHTML=D.words.map((w,i)=>opt(i,i+' '+w)).join('')
+$('depth').innerHTML=seq(9).map(i=>opt(i,i)).join('')
+function cell(i,edge){
+ const s=edge?bit(D.truth[m][id],i):D.signs[i], n=members(i).length
+ return `<button aria-label="Cell ${i}, ${edge?'future sign':'histories '+n+', sign'} ${s}" data-cell="${i}" onclick="choose(${members(i)[0]})" aria-pressed="${D.z[k]===i}" class="${s?'on':''}">${edge?i:n} · ${s}</button>`
+}
+function choose(i){
+ k=i;$('pick').value=k
+ const z=D.z[k],t=D.tests[k],X=['00','01','10','11']
+ $('grid').innerHTML=header(['ab / cd',...X])+X.map(u=>'<tr><th>'+u+'</th>'+X.map(v=>'<td>'+cell([...(u+v)].reduce((r,c,j)=>r+((+c)<<j),0),false)+'</td>').join('')+'</tr>').join('')
+ $('origin').innerHTML=`Taps <b>${t.slice(0,4).join('')}</b> · cell <b>${z}</b> · sign <b>${t[18]}</b> · Core record <b>${D.repair[k]}</b><br>Cell number = a + 2b + 4c + 8d. Core numbers records by first appearance.`
+ $('fibre').innerHTML='Rows in this cell　'+members(z).map(j=>`<button aria-pressed="${j===k}" onclick="choose(${j})">${j}</button>`).join(' ')
+ $('test').innerHTML=[['Tap',...D.menu.map((_,j)=>'abcd'[D.selection.indexOf(j)]||'–')],['Tick',...D.menu.map(p=>p[0])],['Mask',...D.menu.map(p=>p[1])],['Read',...D.probes.map(p=>p[k])]].map(a=>'<tr><th>'+a[0]+'</th>'+a.slice(1).map((v,j)=>`<td class="${D.selection.includes(j)?'hl':''}">${v}</td>`).join('')+'</tr>').join('')
+ $('wire').innerHTML=tab(['Wire','Operation','Bit'],row(['6 · g','(1 ⊕ b) × (a ⊕ d)',t[6]],'hl')+row(['12 · h','(a ⊕ d ⊕ g) × (1 ⊕ a ⊕ c ⊕ d)',t[12]],'hl')+row(['18 · sign','a ⊕ b ⊕ c ⊕ d ⊕ h',t[18]]))
+ $('raw').innerHTML=tab(['Wire','Instruction','Bit'],t.map((v,j)=>row([j,j<4?'abcd'[j]:D.ops[j-4].slice(0,-1).join(' '),v],j===6||j===12?'hl':'')).join(''))
+ show(id)
+}
+function show(i){
+ id=i;$('word').value=id
+ const p=D.paths[m][id],q=D.truth[m][id],z=D.z[k],V=D.V
+ let r=[z];for(const j of p)r.push(D.actions[j][r.at(-1)])
+ $('trace').innerHTML=`<b>${list(id,m)}</b><br>Cells ${r.join(' → ')} · sign ${D.signs[z]} → <b>${bit(q,z)}</b> · contrast ${bit(q,z)^D.signs[z]}`
+ $('edge').innerHTML=header(['',...V.slice(1)])+V.slice(0,-1).map((v,j)=>'<tr><th>'+lab(v)+'</th>'+V.slice(1).map((u,l)=>'<td>'+(l>=j?cell(v^u,true):'')+'</td>').join('')+'</tr>').join('')
+ const u=V.slice(1).map(v=>bit(q,v)),y=u.reduce((a,b)=>a^b)
+ $('note').innerHTML=`★ row · ${u.join(' ⊕ ')} = <b>${y}</b>　 Current parity 1 · contrast <b>${1^y}</b>`
+ $('moves').innerHTML=tab(['Actor','Swap','Cell after','Mask after','Sign'],seq(4+m).map(j=>{let t=D.actions[j][z];return row([tags[j],D.swaps[j].map(lab).join(' ↔ '),t,D.states[t],D.signs[t]])}).join(''))
+}
+function append(j){
+ const u=D.paths[m][id].concat(j)
+ let c=0
+ for(let v=0;v<16;v++){let r=v;for(const t of u)r=D.actions[t][r];c+=D.signs[r]<<v}
+ id=D.truth[m].indexOf(c);setDepth(Math.max(d,D.paths[m][id].length))
+}
+function setMenu(j){m=j;id=j?5:0;setDepth(d)}
+function setDepth(h){
+ d=h;$('depth').value=d;$('menu').value=m
+ $('sizes').innerHTML=tab(['Menu','Questions','States','Rank','Contrast rank'],[0,1].map(i=>row([(i+4)+' turns',...D.rows[i][d]],m===i?'hl':'')).join(''))
+ const n=D.rows[m][d][0];if(id>=n)id=0
+ $('word').innerHTML=seq(n).map(j=>opt(j,'#'+j+' · '+list(j,m))).join('')
+ $('manual').innerHTML='Append '+seq(4+m).map(i=>`<button onclick="append(${i})">${tags[i]}</button>`).join('')
+ show(id)
+}
+function reset(){m=1;id=5;setDepth(8);choose(0)}
+reset()
+</script></html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three costs for a two-bit answer · Obelisk 24</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#162c41;font:16px/1.42 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1340px;padding:24px 3%;margin:auto}
+h1{font:normal clamp(30px,4vw,46px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:0 0 10px}
+h2{font-size:20px;line-height:1.25;margin:0 0 14px}
+h3{font-size:16px;margin:12px 0 5px}
+p{margin:.55em 0;max-width:95ch;font-size:15px}a,summary{color:#175d75}
+a:hover,summary:hover{text-decoration:underline}summary{cursor:pointer;font-weight:600}
+nav,.group,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+nav{margin:18px 0}nav button{padding:7px 16px}nav b{margin-left:auto;font-weight:500;color:#395869;font-size:14px}
+button,select{max-width:100%;background:white;color:#16364c;font:inherit;font-weight:500;font-size:14px;padding:6px 10px;cursor:pointer;border:1px solid #95a9b6;border-radius:4px}
+button:hover,select:hover{background:#e1ebf2}button[aria-pressed=true]{background:#173b54;border-color:#173b54;color:white}button:disabled{cursor:default;opacity:.6}
+:focus-visible{outline:3px solid #bf6823;outline-offset:1px}
+[hidden]{display:none!important}.grid{display:grid;grid-template-columns:1.85fr 1fr;align-items:start;gap:14px}.grid>*{min-width:0}
+section{padding:20px;background:white;border:1px solid #d2dbe1;border-radius:7px;min-width:0;margin-bottom:12px}
+section:last-child{margin-bottom:0}
+.muted,footer,details,p.label,.label{font-size:14px;color:#405c6e}
+.scroll{max-width:100%;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;color:#173247}
+td,th{border-bottom:1px solid #dae2e9;padding:7px 5px}th{color:#3a5468;font-weight:600}td:first-child,th:first-child{text-align:left}
+.center td,.center th{text-align:center}
+.legend{margin-top:15px;gap:18px;font-size:14px}.legend b,.legend span{display:inline-flex;align-items:center;gap:6px}
+.omit{color:#086b69}.read{color:#a3470b}.joint{color:#4e4779}
+.omit:before,.read:before,.joint:before{content:'';width:13px;height:13px;display:inline-block;background:currentColor}.joint:before{height:3px;width:21px}
+#chart{margin:8px 0}#chart svg{display:block;font-family:inherit;font-size:13px}
+#chart g[role]{cursor:pointer}#chart g[role]:hover .hit{fill:#214963;opacity:.08}
+#quote strong{font-size:22px}#quote td{padding:8px 2px}
+.call{color:#173f55;background:#eaf3f5;border-left:3px solid #317888;font-size:15px;padding:10px 12px;margin:10px 0}
+#capacity{accent-color:#134d62;width:min(235px,55vw)}
+#capacityLabel{display:inline-block;font-weight:700;min-width:52px}
+#matrix .row{background:#dcedef}
+#matrix button{min-width:33px;font-family:monospace;padding:4px 8px}
+td code,.bits{font:14px/1.5 monospace}.bits{overflow-wrap:anywhere;letter-spacing:1px;word-break:break-all}
+#bodies{max-height:378px}#bodies thead{position:sticky;top:0;background:white}
+.sel{background:#e2eff2}.scroll tbody tr:hover{background:#edf1f5}
+tr.sel td{font-weight:bold}
+mark{background:#ffd79f}.bar{background:#e6edf1;width:100%;display:block}.bar i{height:12px;display:block;background:#076c69}
+#models td{padding:7px 1px}
+#models td.chg{background:#fce5d6}
+#raw td,#raw th{white-space:nowrap}
+footer{margin:18px 0 0}details{margin-top:14px}
+.break{overflow-wrap:anywhere}
+@media(max-width:970px){.grid{grid-template-columns:1fr}nav b{width:100%}section{padding:15px}}
+@media(max-width:520px){main{padding:14px 2.5%}section{padding:11px}h2{font-size:18px}
+td,th,button,select,nav b{font-size:13px}nav button{padding:5px 7px}td,th{padding:5px 2px}#chart svg{font-size:14px}p{font-size:14px}
+.legend{gap:9px}#models td,#models th{font-size:11px}.bits{font-size:13px}.grid{gap:12px}}
+</style>
+<main>
+<h1>Three costs for a two-bit answer</h1>
+<p>Every formula below forces one prefix, with two possible completions. The same shared circuit must work for every address and every table of answers of the selected size. What must it compute?</p>
+<nav><button onclick="show(0)">Paid products</button><button onclick="show(1)">CNF fibre</button><button onclick="show(2)">True sizes</button><b>Exact results · No sampling</b></nav>
+<div id="prices" class="grid">
+<section>
+<h2>Minimum shared products by record width</h2>
+<div class="group"><label>Address bits <select id="n"></select></label><label for="capacity">Width</label>
+<input type="range" id="capacity" min="1" value="3"><output id="capacityLabel"></output></div>
+<div class="legend"><b class="omit">Omit one word</b><b class="read">Recover both bits</b><b class="joint">Execute all products</b></div>
+<div class="scroll" id="chart"></div>
+<p class="label">If needed, scroll horizontally to see all widths. Each bar starts at zero. × means that one bit cannot encode four distinct answers. A 0 indicates an attained zero-cost panel. Select a column to inspect its bill.</p>
+<details><summary>Exact counts at every width</summary><div id="grid" class="scroll"></div></details>
+</section>
+<div>
+<section>
+<h2 id="selected"></h2>
+<table id="quote"></table>
+<div class="call" id="note"></div>
+<p>Omission must leave at least one word absent on every record. Recovery must leave exactly one. Both use a free decoder. Execution must emit the two bits and their product. It has no width limit.</p>
+</section>
+<section>
+<h2>What is on the input?</h2><div id="extent"></div>
+<div class="group"><button onclick="show(1)">Trace the 2-bit address example</button><button onclick="show(2)">Audit lengths</button></div>
+</section></div></div>
+<div id="cases" hidden>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,348px),1fr))">
+<section><h2>1 · Select a formula</h2><p class="label">Fixed family with two address bits. Choose a row and flip any table bit.</p><table id="matrix" class="center"></table>
+<div class="call" id="point"></div><div class="group"><button onclick="restore()">Original formula</button><button onclick="trace()">Inspect the raw clauses</button></div></section>
+<section><h2>2 · Inspect its record</h2>
+<div class="group"><label>Panel <select id="goal"><option value="omit">Omission</option><option value="read">Recovery</option></select></label>
+<label>Width <select id="cw"></select></label></div>
+<div id="record"></div><div id="distribution"></div>
+<p class="muted">Counts cover all 1,024 formulas in this family. Only records identical to the selected one contribute. Each formula counts once.</p>
+<details><summary>Computed wires on this input</summary><div id="wires"></div></details></section>
+<section><h2>3 · Check both witnesses</h2><p>All 4,096 assignments to the 12 variables are checked for this formula. Variables 1 and 2 give the prefix. The highlighted variable is free.</p>
+<div id="assign"></div><p id="valid" class="call"></p>
+<p class="label">The clauses are decoded directly from the 477-bit string. Address units and library indices determine the two input parts. No assignment is supplied.</p></section>
+</div>
+<section id="rawCase">
+<h2>4 · From clauses to the literal encoding</h2>
+<div class="grid"><div><div id="tape" class="bits"></div><p id="explain"></p>
+<p class="muted">Offsets count from zero. Four gamma fields give n, k, variables and clauses. Each clause starts with its two-bit length. Each literal contributes a sign and a four-bit zero-based index. Clause numbers and variable names start at one.</p></div>
+<div><label>Clause <select id="which"></select></label><div id="bodies" class="scroll"></div></div></div>
+</section>
+</div>
+<div id="lengths" hidden>
+<section>
+<h2>Literal input cost including all indices</h2>
+<p>Each layout has two prefix bits and one row of two bits per address. Select an address width to inspect the exact bit bill. Large layouts are counted by formula and need no generated table.</p>
+<div class="scroll" id="census"></div>
+</section>
+<section><h2 id="sizeTitle"></h2><div id="breakdown" class="break"></div>
+<p>Varying the table makes address retrieval part of the work. One fixed table leaves only the address signs free. A lower bound in those varying signs alone cannot measure the cost of handling the full formula.</p></section></div>
+<footer>Column prices count binary <code>change</code> operations with affine wiring and unrestricted sharing. No physical timing or complexity-class separation is measured. <a target="_blank" href="@ROOT@README.md">Proof and scope</a> · <a target="_blank" href="@ROOT@controls.json">Exact data</a> · <a target="_blank" href="@ROOT@chart.py">Transducer</a> · <a target="_blank" href="@ROOT@verify.py">Checks</a></footer></main>
+<script>const D=@SOURCE@
+const $=id=>document.getElementById(id),seq=n=>Array.from({length:n},(_,j)=>j)
+const f=z=>BigInt(z).toLocaleString('en-US'),options=s=>s.map(v=>'<option>'+v+'</option>').join('')
+const head=L=>'<thead><tr>'+L.map(y=>'<th>'+y+'</th>').join('')+'</tr></thead>'
+const tr=(L,active=false)=>'<tr class="'+(active?'sel':'')+'">'+L.map(y=>'<td>'+y+'</td>').join('')+'</tr>'
+const table=(l,r)=>'<table>'+head(l)+'<tbody>'+r.join('')+'</tbody></table>'
+let n=2,w=3,x=D.fixture.x,T=D.fixture.D,goal='omit',cl=7,sz=2
+function show(i){
+ ['prices','cases','lengths'].forEach((id,j)=>{$(id).hidden=i!==j;document.querySelectorAll('nav button')[j].setAttribute('aria-pressed',i===j)})
+ if(!i)prices()
+ else if(i===1){n=2;w=Math.min(w,10);cases()}
+ else{sz=n;size()}
+ scrollTo(0,0)
+}
+$('n').innerHTML=options([1,2,3,4,5])
+$('n').onchange=()=>{n=+$('n').value;prices()}
+$('capacity').oninput=()=>pick(+$('capacity').value)
+function pick(v){w=v;prices(true)}
+function prices(shift=false){
+ const t=D.cost[n-1],cnt=t.rows.length,j=t.joint,h=224,W=Math.max(540,34*cnt+52),dx=(W-44)/cnt,bw=Math.min(28,.34*dx),l=30
+ w=Math.min(w,cnt);$('n').value=n;$('capacity').max=cnt;$('capacity').value=w;$('capacityLabel').textContent=w+' bit'+(w===1?'':'s')
+ const y=v=>l+h*(1-v/j),step=Math.max(1,Math.ceil(j/7)),label=(u,v,s,c='#365067',anc='middle')=>`<text x="${u}" y="${v}" fill="${c}" text-anchor="${anc}">${s}</text>`
+ let g=label(6,14,'Paid products','#365067','start')
+ g+=`<rect x="${36+(w-1)*dx}" y="22" width="${dx}" height="${h+56}" fill="#e8f1f4"/>`
+ for(let z=0;z<=j;z+=step){
+  if(j-z>0&&j-z<j/14)continue
+  if(z<j)g+=`<line x1="36" x2="${W-8}" y1="${y(z)}" y2="${y(z)}" stroke="${z?'#d7e1e5':'#8098a7'}"/>`+label(28,y(z)+4,z,'#425e72','end')
+ }
+ g+=`<line x1="36" x2="${W-8}" y1="30" y2="30" stroke="#4e4779" stroke-width="2.5"/>`+label(28,34,j,'#4e4779','end')
+ for(const [id,a,b]of t.rows){
+  const c=36+(id-.5)*dx
+  g+=`<g role="button" aria-label="Width ${id} bits" onclick="pick(${id})"><title>${id} bits · omit ${a} · recover ${b===null?'impossible':b}</title>`
+  ;[a,b].forEach((v,u)=>{
+   const pos=c+(u?1:-1)*bw*.58,col=u?'#a3470b':'#086b69'
+   g+=v?`<rect class="data" x="${pos-bw/2}" y="${y(v)}" width="${bw}" height="${y(0)-y(v)}" fill="${col}"/>`:label(pos,y(0)-6,v===null?'×':'0',col)
+  })
+  g+=label(c,y(0)+21,id)+`<rect class="hit" x="${c-dx/2}" y="22" width="${dx}" height="${h+56}" fill="transparent"/></g>`
+ }
+ $('chart').innerHTML=`<svg role="group" aria-label="Exact integer product counts by record width" width="100%" style="min-width:${W}px" viewBox="0 0 ${W} 290">${g}</svg><div style="text-align:center;font-size:14px">Record capacity (bits)</div>`
+ if(shift || w>1){
+  const e=$('chart'),z=e.querySelectorAll('.hit')[w-1].getBoundingClientRect(),r=e.getBoundingClientRect()
+  if(z.left<r.left||z.right>r.right)e.scrollLeft+=z.left-r.left-e.clientWidth/2
+ }else $('chart').scrollLeft=0
+ const [,a,b]=t.rows[w-1]
+ $('grid').innerHTML=table(['Width (bits)','Omit','Recover','Execute'],t.rows.map(([i,A,B])=>tr([i,A,B===null?'Impossible':B,j],w===i)))
+ $('selected').textContent='Capacity of '+w+' bit'+(w===1?'':'s')
+ const nm=2**n
+ $('quote').innerHTML=head(['Demand','Products'])+tr(['Omit one word','<strong>'+a+'</strong>'])+tr(['Recover the answer','<strong>'+(b===null?'Impossible':b)+'</strong>'])+tr(['Execute the full bank','<strong>'+j+'</strong>'])
+ $('note').textContent=b===null?'One binary wire has too few values to distinguish all four words.':`Recovery costs ${b-a} more product${b-a===1?'':'s'} than omission. With a paid decoder, executing the answer costs ${2*(nm-1)} products. Multiplying the two bits adds one.`
+ const S=D.size.find(r=>+r[0]===n)
+ $('extent').innerHTML=`<p><b>${S[1]}</b> addresses × 2 data bits. Each formula has <b>${f(S[2])}</b> clauses, <b>${f(S[3])}</b> variables and <b>${f(S.at(-1))}</b> encoded bits.</p>`
+}
+$('goal').onchange=()=>{goal=$('goal').value;if(goal==='read'&&w===1)w=2;cases()}
+$('cw').innerHTML=options(seq(10).map(i=>i+1));$('cw').onchange=()=>{w=+$('cw').value;cases()}
+$('which').innerHTML=options(seq(30).map(i=>i+1));$('which').onchange=()=>{cl=+$('which').value;highlight()}
+function restore(){x=D.fixture.x;T=D.fixture.D;goal='omit';w=3;cl=7;cases()}
+function flip(i){T=T.slice(0,i)+(T[i]==='1'?'0':'1')+T.slice(i+1);cases()}
+function code(i,d){return [i&1,i>>1,...d.split('').map(Number)]}
+function compute(p,i,d){
+ const a=code(i,d)
+ for(const [a0,b,c]of p.gates)a.push(a[b]^(a[a0]&(a[b]^a[c])))
+ const r=p.output.map(h=>a[h]),y=[0,0]
+ p.decoder.forEach(([j,pos],z)=>{if(pos.includes(i>>(2-p.h)))y[j]=r[z]^(p.goal==='omit')})
+ return [r.join(''),y.join(''),a]
+}
+function inspect(){
+ const raw=D.base.split('')
+ code(x,T).forEach((v,j)=>{if(v)for(const offset of D.flips[j])raw[offset]=1-raw[offset]})
+ const bits=raw.join('')
+ let i=0
+ for(let g=0;g<4;g++){i+=2*(bits.indexOf('1',i)-i)+1}
+ const rows=[],offset=[i]
+ for(let j=0;j<30;j++){
+  let a=[],m=parseInt(bits.slice(i,i+2),2);i+=2
+  for(let h=0;h<m;h++){
+   a.push((bits[i]==='1'?-1:1)*(1+parseInt(bits.slice(i+1,i+5),2)));i+=5
+  }
+  rows.push(a);offset.push(i)
+ }
+ const models=[]
+ for(let v=0;v<4096;v++){
+  if(rows.every(R=>R.some(q=>((v>>(Math.abs(q)-1))&1)===+(q>0))))models.push(seq(12).map(j=>v>>j&1))
+ }
+ return {bits,offset,rows,models}
+}
+const readings=seq(1024).map(i=>[i&3,(i>>2).toString(2).padStart(8,'0')])
+let witness
+function cases(){
+ if(w===1)goal='omit'
+ $('cw').value=w;$('goal').value=goal;$('cw').options[0].disabled=goal==='read'
+ $('matrix').innerHTML=head(['Address','Bit 1','Bit 2'])+seq(4).map(i=>`<tr class="${i===x?'row':''}"><td><button aria-pressed="${i===x}" onclick="x=${i};cases()">${i}</button></td>`+[0,1].map(j=>`<td><button aria-label="Toggle row ${i} bit ${j+1}" onclick="flip(${2*i+j})">${T[2*i+j]}</button></td>`).join('')+'</tr>').join('')
+ const prefix=T.slice(2*x,2*x+2)
+ $('point').innerHTML=`At address <b>${x}</b>, the prefix is <b>${prefix}</b>. The joint product equals <b>${+prefix[0]*+prefix[1]}</b>.`
+ const p=D.nets[w][goal],[r,z,a]=compute(p,x,T)
+ $('record').innerHTML=`<p>${p.gates.length} products · ${p.output.length} exposed bits</p><div class="call">Record <b>${r}</b> · ${goal==='omit'?'missing':'recovered'} word <b>${z}</b></div>`
+ const counts=[0,0,0,0]
+ for(const [u,s]of readings)if(compute(p,u,s)[0]===r)counts[+s[2*u]*2+ +s[2*u+1]]++
+ const num=counts.reduce((a,b)=>a+b)
+ $('distribution').innerHTML=table(['Word','0 to '+num,'Formulas'],counts.map((q,i)=>tr([i.toString(2).padStart(2,'0'),`<span class="bar"><i style="width:${100*q/num}%"></i></span>`,q])))
+ $('wires').innerHTML=table(['ID','Expression','Value'],a.map((b,i)=>tr([i,i<2?'Address bit '+i:i<10?'Table bit '+(i-2):'Mux ('+p.gates[i-10].join(', ')+')',b],p.output.includes(i))))+'<p>Highlighted wires feed the record in order '+p.output.join(', ')+'. Each mux reads selector, low and high wire IDs.</p>'
+ witness=inspect()
+ $('assign').innerHTML='<table id="models" class="center">'+head(seq(12).map(i=>i+1))+witness.models.map(M=>'<tr>'+M.map((v,i)=>`<td class="${i===4?'chg':''}">${v}</td>`).join('')+'</tr>').join('')+'</table>'
+ $('valid').textContent=witness.models.length+' completions · '+witness.rows.length+' clauses · '+witness.bits.length+' encoded bits'
+ highlight()
+}
+function trace(){$('rawCase').scrollIntoView({behavior:'instant'})}
+function highlight(){
+ const {bits,offset,rows}=witness
+ const a=offset[cl-1],b=offset[cl]
+ $('which').value=cl
+ $('tape').innerHTML=bits.slice(0,a)+'<mark>'+bits.slice(a,b)+'</mark>'+bits.slice(b)
+ $('explain').textContent=`Clause ${cl} occupies offsets ${a} through ${b-1}. Signed literals ${rows[cl-1].join(', ')}.`
+ $('bodies').innerHTML=table(['Clause','Signed variable IDs','Bits'],rows.map((row,i)=>tr([`<button onclick="cl=${i+1};highlight()">${i+1}</button>`,row.join(', '),offset[i+1]-offset[i]],i===cl-1)))
+ const e=$('bodies'),u=e.querySelector('tr.sel')
+ if(u.offsetTop-e.offsetTop<e.scrollTop+42||u.offsetTop-e.offsetTop>e.scrollTop+e.clientHeight-u.offsetHeight)e.scrollTop=u.offsetTop-e.offsetTop-80
+}
+function size(){
+ $('census').innerHTML=table(['Address bits','Rows','Clauses','Variables','Index bits','Encoded bits'],D.size.map(r=>tr([`<button onclick="sz=${r[0]};size()">${r[0]}</button>`,...[1,2,3,4,9].map(i=>f(r[i]))],+r[0]===sz)))
+ const S=D.size.find(v=>+v[0]===sz)
+ $('sizeTitle').textContent='What occupies '+f(S[9])+' bits at '+sz+' address bits?'
+ $('breakdown').innerHTML=table(['Field','Bits'],['Header','Clause lengths','Signs','Variable indices','Total'].map((u,i)=>tr([u,f(S[5+i])],i===4)))
+}
+show(0)
+</script></html>
