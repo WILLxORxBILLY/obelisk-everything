@@ -18,11 +18,11 @@ if [ -n "${LEAN_BIN:-}" ]; then export PATH="$LEAN_BIN:$PATH"; ulimit -s unlimit
     (LEAN_PATH="$(cd "$MATHPROJ" && lake env printenv LEAN_PATH | sed "s#\./\./#$MATHPROJ/#g"):$T"; export LEAN_PATH; cp "$D/../ways/Ways.lean" "$D/../twins/Past.lean" .
      lean -o Ways.olean Ways.lean < /dev/null > /dev/null; lean -o Past.olean Past.lean < /dev/null > /dev/null; (lean Place.lean < /dev/null; echo "exit $?") > Place.log 2>&1) &
   else echo "skip the proofs (set MATHPROJ; needs ../ways/Ways.lean and ../twins/Past.lean)"; fi
-  (lean -c rows.c rows.lean > /dev/null < /dev/null && leanc -O3 rows.c -o rows.bin && { for d in 1 2 3; do (./rows.bin layers $d 12 40 > l$d; for n in 8 10 12 14; do ./rows.bin room $d $n 20; done > r$d) & done; wait; }) &
+  (lean -c rows.c rows.lean > /dev/null < /dev/null && leanc -O3 rows.c -o rows.bin && { for d in 1 2 3; do (./rows.bin layers $d 12 40 > l$d; for n in 8 10 12 14; do ./rows.bin room $d $n 20; done > r$d) & done; (for n in 8 10 12 14; do ./rows.bin closed 3 $n 20 3; done; for n in 8 10 12 14 16; do ./rows.bin closed 3 $n 10 8; done) > closed.log & wait; }) &
   (lean -c sets.c sets.lean > /dev/null < /dev/null && leanc -O3 sets.c -o sets.bin && { ./sets.bin 1 10 > s1 & ./sets.bin 2 8 > s2 & ./sets.bin 3 8 > s3 & wait; }) &
   wait; cat l1 l2 l3 > layers.log; cat r1 r2 r3 > room.log; cat s1 s2 s3 > sets.log
   if [ -n "${FULL:-}" ]; then ./sets.bin 2 10 > f2 & ./sets.bin 3 10 > f3 & wait; cat f2 f3 | grep "depth 10" > sets10.log; same sets10.log "$D/sets10.log" "sets10.log"; fi
-  for f in layers room sets; do same $f.log "$D/$f.log" "$f.log"; done
+  for f in layers room closed sets; do same $f.log "$D/$f.log" "$f.log"; done
   if [ -f Place.log ]; then same Place.log "$D/Place.log" "Place.lean compiles on the files of runs 81 and 83, axioms as logged"; fi
   cd "$D"
 else echo "skip the Lean program and proofs (set LEAN_BIN)"; fi
