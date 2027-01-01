@@ -1,0 +1,80 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Obelisk · Recovering time</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f5f5ef;font:16px/1.45 Arial,sans-serif;color:#142d42;max-width:1540px;padding:2.5vw 4vw}header,.line,nav,.stats{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,small,.line{font:600 12px ui-monospace,monospace;letter-spacing:1.5px;text-transform:uppercase}header{border-bottom:2px solid;padding-bottom:16px}h1{font:normal clamp(34px,4.3vw,76px) Georgia;margin:18px 0 10px;letter-spacing:-.04em}h2{font:normal 29px Georgia;letter-spacing:-.02em;margin:10px 0}.intro{margin:0 0 22px;font-size:18px;color:#435567}main,.lower{display:grid;grid-template-columns:1.85fr 1fr;gap:24px}.lower{grid-template-columns:1.18fr 1fr;margin-top:24px}article,aside,section{padding:20px;border:1px solid #becdcf;border-radius:12px;min-width:0;background:#fdfdfa}article{background:#10273b;color:white;border:0;display:flex;flex-direction:column}article .line{color:#b6d0da}#view{width:100%;height:325px;touch-action:none;cursor:grab;flex:1}nav{font-size:13px;justify-content:flex-start}nav span:before{display:inline-block;content:"";background:var(--c);height:10px;width:10px;border-radius:2px;margin-right:6px}footer,p{font-size:14px;color:#445c6a;margin:10px 0 0}article footer{color:#adcad8}button,select{background:white;color:#163046;border:1px solid #afbdc5;border-radius:6px;font:600 14px Arial;padding:9px;cursor:pointer}button.on,button:hover{color:#fff;background:#106e6b}#modes{display:flex;gap:5px;margin:14px 0}#modes button{flex:1}.stats{margin:16px 0}strong{display:block;font:normal 32px Georgia;color:#0b746f}label{font-size:13px}input{width:100%;accent-color:#0e8782;cursor:pointer;margin:10px 0}#detail{font:14px/1.9 monospace;border-left:3px solid #f9a945;padding:8px 12px;background:#f3f1e7;margin-top:12px}.muted{color:#557484}.strip{display:grid;grid-template-columns:repeat(21,1fr);gap:2px;margin-top:16px}.strip i{font:14px/26px monospace;text-align:center;background:#e3e8e7;border-radius:3px}.strip i.ask{background:#117c79;color:white}.strip i.stop{background:#f6b453;color:#09283c}.strip i b{font:11px/18px monospace;display:block;background:#fdfdfa;color:#486377}.small{font-size:13px}#curve{width:100%;height:133px}.rule{border-top:1px solid #c6cecd;padding-top:13px;margin-top:15px}a{color:inherit}#reads{font:14px/1.7 monospace;color:#126c68}#loss{font-weight:bold;color:#ad572e}#pose{background:#193d55;color:#e5f4f7;border:1px solid #578092;padding:4px 9px} @media(max-width:980px){main,.lower{grid-template-columns:1fr}#view{height:46vw}body{padding:18px}aside,article,section{padding:14px}.strip i b{font-size:9px}.strip{gap:1px}.line,small{letter-spacing:.8px;font-size:11px}}
+</style>
+<header>Obelisk &nbsp; / &nbsp; Observable act &nbsp; · &nbsp; 05 <span>Regeneration &nbsp; / &nbsp; F18</span></header>
+<h1>How much time survives in one bit per site?</h1>
+<p class=intro>Freeze the tape after any act. Recover the root count from local phases. Change the order and watch the ninth answer arrive.</p>
+<main><article>
+<div class=line>01 &nbsp; / &nbsp; The ninth root event <button id=pose>Reset angle</button></div>
+<canvas id=view aria-label="Rotatable projection of the 258-solid event model"></canvas>
+<nav><span style="--c:#39d9c4">144 prerequisites</span><span style="--c:#84abeb">112 optional</span><span style="--c:#ffab47">1 target</span><span style="--c:#375169">Pending</span></nav>
+<footer>Drag to rotate. Each post is one act at (position, preheight). A bright, taller post within a group writes 1. The amber post marks the ninth visit. <a href="cad/Window.step">STEP · 256 × 144 × 23 mm</a></footer>
+</article><aside>
+<small>02 &nbsp; / &nbsp; Recorded orders</small>
+<div id=modes><button data-mode=early>Earliest</button><button data-mode=random>Random</button><button data-mode=latest class=on>Latest</button></div>
+<div class=stats><label>Productive acts<strong id=act></strong></label><label>Root visits<strong id=count></strong></label><label>Last bit<strong id=bit></strong></label></div>
+<input aria-label="Number of productive acts" id=step type=range min=0>
+<div class=line><button id=prev aria-label="Previous act">−1</button><button id=next aria-label="Next act">+1</button><button id=end>To ninth visit</button></div>
+<p id=window></p><div id=detail></div><p class=small>Each write is followed by one coordinate flip. All addresses and bit positions start at zero.</p>
+</aside></main>
+<div class=lower><section><small>03 &nbsp; / &nbsp; Frozen phase readings</small><h2 id=probe></h2>
+<div id=strip class=strip></div><p id=reads></p><p>Top row gives the phases along A₀, B₁, A₂, … . Gray values remain hidden from the decoder. Teal marks its probes. Amber identifies the final upward pair.</p>
+<p class=rule>Skip an intermediate site when the two even phases agree. When they differ, inspect the midpoint. The first upward pair anchors the absolute count.</p>
+</section><section><div class=line>04 &nbsp; / &nbsp; Repeated disturbance <select id=noise aria-label="Downward kick"><option>0.00862</option><option selected>0.00864</option><option>0.0087</option><option>0.009</option></select></div>
+<h2 id=loss></h2><canvas id=curve aria-label="Restoration trajectory starting from one"></canvas><p>Initial digit 1 under constant downward kicks. The critical amplitude is 0.0086299225244… . The low region permits one further kick to zero. <a href="LIMIT.md">Exact bounds</a></p></section></div>
+<footer class=rule>Rule 110 &nbsp; · &nbsp; Single seed &nbsp; · &nbsp; Orthographic projection from CAD coordinates &nbsp; · &nbsp; <a href="TAPE.md">Event proof</a> &nbsp; · &nbsp; <a href="CLOCK.md">Probe proof</a> &nbsp; · &nbsp; <a href="README.md">Replay guide</a></footer>
+<script>
+const D=__DATA__, $=s=>document.getElementById(s)
+let ang=-.31,el=.86,mode='latest',trace=[],N=0,done=new Set()
+function surface(id){let a=$(id),w=a.clientWidth,h=a.clientHeight;a.width=2*w;a.height=2*h;let c=a.getContext('2d');c.scale(2,2);return [c,w,h]}
+function view(){
+let [c,w,h]=surface('view'),co=Math.cos(ang),si=Math.sin(ang),sl=Math.sin(el),cl=Math.cos(el),scale=.94*Math.min(w/(256*Math.abs(co)+144*Math.abs(si)),h/((144*Math.abs(co)+256*Math.abs(si))*sl+24*cl))
+let depth=(x,y)=>si*x+co*y
+function pt(x,y,z){return [w/2+scale*(x*co-y*si),h/2-scale*(depth(x,y)*sl+(z-5)*cl)]}
+function poly(q,col,alpha){c.beginPath();q.forEach(p=>c.lineTo(...p));c.closePath();c.fillStyle=col;c.fill();if(alpha){c.fillStyle='rgba(0,14,28,'+alpha+')';c.fill()}}
+function solid(x,y,z0,z1,Q,col){let A=Q.map(([u,v])=>pt(x+u,y+v,z0)),B=Q.map(([u,v])=>pt(x+u,y+v,z1))
+Q.forEach(([u,v],i)=>{let j=(i+1)%Q.length,[a,b]=Q[j],dx=a-u,dy=b-v;if(depth(dy,-dx)<0)poly([A[i],A[j],B[j],B[i]],col,.39+.23*(co*dy+si*dx)/Math.hypot(dx,dy))});poly(B,col)}
+solid(0,0,-4,0,[[-128,-72],[128,-72],[128,72],[-128,72]],'#213e56')
+let Q=Array.from({length:6},(_,i)=>[3.25*Math.cos(i*Math.PI/3),3.25*Math.sin(i*Math.PI/3)])
+let posts=D.posts.slice().sort((a,b)=>depth(b.x,b.y)-depth(a.x,a.y))
+for(let p of posts){let hot=done.has(p.i+','+p.h);solid(p.x,p.y,0,hot?p.z:.65,Q,hot?'#'+p.color:'#415d74')}
+}
+function update(){
+let n=Number($('step').value),events=trace.slice(0,n),root=events.filter(e=>!e[0]&&!e[1]),k=root.length
+done=new Set(events.map(e=>e[1]+','+e[2]));view()
+$('act').textContent=n;$('count').textContent=k;$('bit').textContent=k?root[k-1][8]:'–'
+$('window').textContent='Ninth visit at act '+N+'. Exact range 145–257.'
+let e=events.at(-1)
+$('detail').innerHTML=e?('Site '+(e[0]?'B':'A')+'['+e[1]+'] &nbsp; · &nbsp; preheight '+e[2]+'<br>Turn '+e[4]+' on '+e[3]+' → '+e[5]+'<br>Flip bit '+e[6]+' → '+e[7]+' &nbsp; · &nbsp; writes '+e[8]):'Initial ramp<br>Zero completed acts<br>Input at B[0]'
+let a=Array.from({length:21},(_,i)=>(i>>1)&1)
+for(let [s,i] of events)if(i>=0&&i<21&&s===(i&1))a[i]^=1
+let q=[],read=i=>{q.push(i);return a[i]},p=read(0),j=0,r=0
+for(;j<=9;j++){let b=read(2*j+2);if(p!==b){if(read(2*j+1)===p)break;r++}p=b}
+if(j+r!==k||q.length!==k+3)throw Error('phase decoding failed')
+$('probe').textContent=q.length+' probes recover '+(j+r)+' root '+(k===1?'visit':'visits')
+$('strip').innerHTML=a.map((b,i)=>'<i class="'+(q.includes(i)?i>=2*j?'stop':'ask':'')+'">'+b+'<b>'+i+'</b></i>').join('')
+$('reads').textContent='Read order  '+q.join(' → ')+'   /   k = '+j+' + '+r
+}
+function set(m){mode=m;trace=D.orders[m].events;N=D.orders[m].root[8][0];$('step').max=N;$('step').value=N
+document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',m===b.dataset.mode));update()}
+function curve(){let [c,w,h]=surface('curve'),e=Number($('noise').value),x=1,n=0,t=[x]
+while(x>.1&&n<230){n++;x=(4*x**4-x**16)/3-e;t.push(x)}
+$('loss').textContent=x>.1?'Digit stays high':'Low region at step '+n
+let X=i=>31+(w-45)*i/230,Y=x=>10+(h-34)*(1-x)
+c.fillStyle='#fce5d3';c.fillRect(31,Y(.1),w-45,Y(0)-Y(.1));c.fillStyle='#42576b';c.font='12px monospace'
+for(let v of [0,.5,1]){c.fillText(v,2,Y(v)+4);c.fillRect(31,Y(v),w-45,.45)}
+for(let i=0;i<=200;i+=50)c.fillText(i,X(i)-3,h-4)
+c.beginPath();t.forEach((v,i)=>c.lineTo(X(i),Y(v)));c.strokeStyle='#117e7a';c.lineWidth=2.5;c.stroke()
+c.fillStyle='#eb8339';c.beginPath();c.arc(X(n),Y(x),4,0,Math.PI*2);c.fill()}
+let drag=null,v=$('view')
+v.onpointerdown=e=>{drag=[e.clientX,e.clientY,ang,el];v.setPointerCapture(e.pointerId)}
+v.onpointermove=e=>{if(drag){ang=drag[2]+(e.clientX-drag[0])*.01;el=Math.min(1.57,Math.max(.25,drag[3]+(e.clientY-drag[1])*.009));view()}}
+v.onlostpointercapture=v.onpointerup=()=>drag=null
+$('pose').onclick=()=>{ang=-.31;el=.86;view()}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>set(b.dataset.mode))
+$('step').oninput=update;$('noise').onchange=curve
+for(let [id,t] of [['next',1],['prev',-1],['end',500]])$(id).onclick=()=>{$('step').value=Number($('step').value)+t;update()}
+window.onresize=()=>{view();curve()};set('latest');curve()
+</script></html>
