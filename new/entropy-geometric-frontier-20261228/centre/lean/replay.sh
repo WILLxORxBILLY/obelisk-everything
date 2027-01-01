@@ -11,7 +11,7 @@ b=$(mktemp -d "$work/centre42.XXXXXXXX")
 trap 'rm -rf -- "$b"' EXIT
 export LEAN_PATH="$b:$(lake env printenv LEAN_PATH)"
 cd "$b"
-cp "$here"/{Congruence,Trade,Readout,Cycle,Tape,Sharp}.lean .
+cp "$here"/{Congruence,Trade,Readout,Cycle,Tape,Sharp,Boundary}.lean .
 python3 -I - "$here/../../marked/packet.csv" "$here/../../marked/data.json" <<'PY'
 import json, re, csv, sys
 from pathlib import Path
@@ -29,7 +29,7 @@ for name in range(286,294):
     assert signs==[int(r['four_slide'])for r in a]==[(-1)**(x&51).bit_count() for x in X]
 print('Verified every bit in the literal Lean tape against mask 51 and eight 512-phase addresses')
 PY
-for f in Congruence Trade Readout Cycle Tape Sharp; do
+for f in Congruence Trade Readout Cycle Tape Sharp Boundary; do
     sha256sum "$f.lean"
     echo "lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o $f.olean $f.lean"
     lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$f.olean" "$f.lean" >"$f.log" || { cat "$f.log"; exit 1; }

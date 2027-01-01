@@ -63,4 +63,9 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o S
 'C42.fair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C42.cannot_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
 10 theorems in Sharp
+7a23f8ef71e6c00b8ead3cb11605fc2dc03a74bcd5c0ce95e600f411747044cd  Boundary.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Boundary.olean Boundary.lean
+'C42.exitCovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.exitObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+2 theorems in Boundary
 exit 0

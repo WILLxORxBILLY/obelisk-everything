@@ -1,0 +1,23 @@
+model Trade { case 4 }
+read x0 = [0,1,0,1]
+read x1 = [0,0,0,1]
+read x2 = [1,1,1,1]
+read x3 = [0,0,1,1]
+read x4 = [0,0,0,1]
+read x5 = [1,0,0,1]
+read h9 = other(x0,x3)
+read h36 = other(x2,x5)
+read h51 = other(other(other(x0,x1),x4),x5)
+read bond = other(h9,h51)
+read none = other(h9,h9)
+prove force(none,0,bond,"free")
+prove force(none,0,other(h9,h36),0)
+refute covers([h9,h36],h51)
+refute derive([h9,h36],h51)
+refute perp([h9,h36])
+prove perp([h9,bond])
+prove derive([h9,bond],h51)
+prove force(h9,0,h51,"free")
+prove force(h9,1,h51,"free")
+prove force(h9,2,h51,"infeasible")
+prove cancel([h9,h36,h51],[0,1,2,3])
