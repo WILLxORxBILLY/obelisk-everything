@@ -46,7 +46,7 @@ After a cut by turns, what stood at a place is the three new things there togeth
 | 3 | 27 | 28 |
 | n | 3ⁿ | 3ⁿ + 1 |
 
-[Lean, for every n: `two_acts_cross`; the same numbers came out of run 78's program] And by the forced step (step 176) all that is ready goes. So the two acts are done.
+[Lean, for every n: `two_acts_cross`; the same numbers came out of run 78's program] If each two get compared sooner or later (H-all), both acts are done. (**Corrected:** I first wrote "by the forced step". The framework session has withdrawn that all ready ones go is forced; it is H-all, and supplied.)
 
 So the framework session's idea, that only what stands there now exists after the round, does not hold where makers stay. Run 76's ground for H-near is gone for good.
 
@@ -73,9 +73,9 @@ A price is what a rule takes the least of. If news adds, it is a sum over pairs 
 
 Two rules for four new numbers in two pairs of like ones, which must make up what is told. In both, news adds, nothing comes from nothing, like ones are treated alike, and no number can be left out. They differ, and neither has the least squares. [Lean: `two_rules`] So D7, no names and "news adds" do not pick one.
 
-**Is it a form of the forced step?** No. It is nearly the opposite. The forced step says that *all* that is ready goes, and nothing is held back. It never comes to rest. "As little as the law allows" asks for a state in which no more is done than must be. [Mine] In the core there is no room for more or less: what an act adds is fixed by the two. An amount can be chosen only where lengths were added.
+**Is it a form of "all of it" (H-all)?** No. It is nearly the opposite. H-all says that *all* that is ready goes sooner or later, and nothing is held back for good. It never comes to rest. "As little as the law allows" asks for a state in which no more is done than must be. [Mine] In the core there is no room for more or less: what an act adds is fixed by the two. An amount can be chosen only where lengths were added.
 
-**What of it is forced:** where nothing is told, nothing is made. So flat space stays flat under a cut. Run 79 needed that.
+**What of it is forced:** where nothing is told, nothing is made. And with the least squares flat space stays flat under a cut. [Lean: `flat_stays_flat`] Run 79 needed that.
 
 By D7 what is left is an added model assumption, and it goes with the lengths.
 
@@ -100,11 +100,11 @@ By D7 what is left is an added model assumption, and it goes with the lengths.
 
 ## 7. The next reduction
 
-**Why a least price at all?** The core never rests and holds nothing back. A cut with the least price is a cut at rest. Two roads are open. Either the least price is what comes out when *all* ways of settling are done and all count alike, as the even measure came out of "all of it" (run 74). Or it stays the one thing supplied with the lengths. That is the question to force now.
+**Why a least price at all?** With "all of it" the register never rests and holds nothing back. A cut with the least price is a cut at rest. Two roads are open. Either the least price is what comes out when *all* ways of settling are done and all count alike, as the even measure came out of "all of it" (run 74). Or it stays the one thing supplied with the lengths. That is the question to force now.
 
 ## 8. How it was checked
 
-- `Core.lean`: 10 theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. It uses run 15's `EllisSpeed.lean` as it is.
+- `Core.lean`: 11 theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. It uses run 15's `EllisSpeed.lean` as it is.
 - `G5.obl`: 6 judgments, all satisfied, and each one turned round alone is refused.
 - The table of section 2 agrees with run 78's program (`../links/past.log`: 4, 10, 28, 82 links for two acts, each one cut later there, since it counts from the two ends of one link).
 - `atlas.html` works without a net. `check_page.mjs` moves every control: 9 checks.

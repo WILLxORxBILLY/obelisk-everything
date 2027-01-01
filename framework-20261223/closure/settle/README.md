@@ -59,7 +59,7 @@ With the thirds of old links going by their own length only:
 
 It stays so if the thirds know more: all at their two ends, or all cells round. [Program: 36 different cases; `runs/map` has 48 lines, since for a link inside a cell "the cell itself" and "the cells it lies in" are the same]
 
-**The third condition matters.** Without it there is a rule in which each new length goes only by its own old thing. [Program] But it bends flat space: it makes gaps where there were none, and its squared gaps were 311 times the least in the one wave tried. "As little as the law allows" rules it out, since in flat space the least is none. [Mine]
+**The third condition matters.** Without it there is a rule in which each new length goes only by its own old thing. [Program] But it bends flat space: it makes gaps where there were none, and its squared gaps were 311 times the least in the one wave tried. "As little as the law allows", measured in squared gaps, rules it out, since in flat space the least is none. [Lean: `flat_stays_flat`, `../core/Core.lean`]
 
 *In words:* each cell has its share in the bend of a link. In flat space the shares add up to nothing, but only all together. So to know that there is a bend, one must go all the way round.
 
