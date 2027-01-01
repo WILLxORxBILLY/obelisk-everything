@@ -1,0 +1,87 @@
+# Step 322. One pair, 1 and 2, with 3 = 1 + 2, and its shadow: the same three with 4 added, and 4 is silent to the pair. These six are closed: what two of them make is one of the six again, and it is never 4. 8 is other to 4.
+model Six {
+  port [p1, p2, p4, p8]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+case all = [p1, p2, p4, p8]
+p3 = other(p1, p2)
+p5 = other(p1, p4)
+p6 = other(p2, p4)
+p7 = other(p3, p4)
+zero = other(p1, p1)
+read none = compare(zero, all)
+# 1 and 2 are other: they make 3
+read z1 = compare(other(turn(p1, p2), p3), all)
+prove force(none, 0, z1, 0)
+# 1 and 3 are other: they make 2
+read z2 = compare(other(turn(p1, p3), p2), all)
+prove force(none, 0, z2, 0)
+# 1 and 5 are silent: nothing is made
+read z3 = compare(other(turn(p1, p5), p5), all)
+prove force(none, 0, z3, 0)
+# 1 and 6 are other: they make 7
+read z4 = compare(other(turn(p1, p6), p7), all)
+prove force(none, 0, z4, 0)
+# 1 and 7 are other: they make 6
+read z5 = compare(other(turn(p1, p7), p6), all)
+prove force(none, 0, z5, 0)
+# 2 and 3 are other: they make 1
+read z6 = compare(other(turn(p2, p3), p1), all)
+prove force(none, 0, z6, 0)
+# 2 and 5 are other: they make 7
+read z7 = compare(other(turn(p2, p5), p7), all)
+prove force(none, 0, z7, 0)
+# 2 and 6 are silent: nothing is made
+read z8 = compare(other(turn(p2, p6), p6), all)
+prove force(none, 0, z8, 0)
+# 2 and 7 are other: they make 5
+read z9 = compare(other(turn(p2, p7), p5), all)
+prove force(none, 0, z9, 0)
+# 3 and 5 are other: they make 6
+read z10 = compare(other(turn(p3, p5), p6), all)
+prove force(none, 0, z10, 0)
+# 3 and 6 are other: they make 5
+read z11 = compare(other(turn(p3, p6), p5), all)
+prove force(none, 0, z11, 0)
+# 3 and 7 are silent: nothing is made
+read z12 = compare(other(turn(p3, p7), p7), all)
+prove force(none, 0, z12, 0)
+# 5 and 6 are other: they make 3
+read z13 = compare(other(turn(p5, p6), p3), all)
+prove force(none, 0, z13, 0)
+# 5 and 7 are other: they make 2
+read z14 = compare(other(turn(p5, p7), p2), all)
+prove force(none, 0, z14, 0)
+# 6 and 7 are other: they make 1
+read z15 = compare(other(turn(p6, p7), p1), all)
+prove force(none, 0, z15, 0)
+# each of the six is other to four of the six: 2 of 3, against 8 of 15 among all
+case six = [p1, p2, p3, p5, p6, p7]
+read r1 = compare(p1, six)
+read w1 = [0, 1, 1, 0, 1, 1]
+prove force(r1, 1, w1, 1)
+prove force(w1, 1, r1, 1)
+read r2 = compare(p2, six)
+read w2 = [1, 0, 1, 1, 0, 1]
+prove force(r2, 1, w2, 1)
+prove force(w2, 1, r2, 1)
+read r3 = compare(p3, six)
+read w3 = [1, 1, 0, 1, 1, 0]
+prove force(r3, 1, w3, 1)
+prove force(w3, 1, r3, 1)
+read r5 = compare(p5, six)
+read w5 = [0, 1, 1, 0, 1, 1]
+prove force(r5, 1, w5, 1)
+prove force(w5, 1, r5, 1)
+read r6 = compare(p6, six)
+read w6 = [1, 0, 1, 1, 0, 1]
+prove force(r6, 1, w6, 1)
+prove force(w6, 1, r6, 1)
+read r7 = compare(p7, six)
+read w7 = [1, 1, 0, 1, 1, 0]
+prove force(r7, 1, w7, 1)
+prove force(w7, 1, r7, 1)
+# a start thing outside leads out: 8 is other to 5, and they make 13
+# 8 and 5 are other
+read z16 = compare(other(turn(p8, p5), p5), all)
+refute force(none, 0, z16, 0)
