@@ -1,0 +1,18 @@
+model Shift { case [r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,r16,r17,r18,r19,r20,r21,r22,r23] }
+read p = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read m = [1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1]
+read q = [1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,0]
+read stop = [0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1]
+read fall = [1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read zero = other(one,one)
+read delta = other(p,q)
+read side = other(p,m)
+read seek = change(delta,side)
+read endbit = other(delta,seek)
+read x = other(seek,fall)
+read y = other(endbit,stop)
+refute force(zero,0,x,0)
+refute force(zero,0,y,0)
+prove covers([p,q],stop)
+prove covers([p,m],fall)
