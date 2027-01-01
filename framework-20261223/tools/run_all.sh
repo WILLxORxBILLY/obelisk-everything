@@ -175,6 +175,10 @@ out=$(OBL="$OBL" bash "$FW/../new/primitive-closure/replay.sh" --no-browser 2>&1
 report "new/primitive-closure/replay.sh (Lincoln session, joint handoff: both orders or a minus, never both, for two acts; three can leave a minus)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" bash "$FW/../new/own-past/replay.sh" --no-browser 2>&1); rc=$?
 report "new/own-past/replay.sh (Lincoln session: own past; no minus just when one lead)" $rc "$(echo "$out" | tail -1)"
+out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" bash "$FW/../new/goes-on/replay.sh" 2>&1); rc=$?
+report "new/goes-on/replay.sh (Lincoln: it goes on, audits of sections 13 and 14)" $rc "$(echo "$out" | tail -1)"
+out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" bash "$FW/../new/in-place/replay.sh" --no-browser 2>&1); rc=$?
+report "new/in-place/replay.sh (Lincoln: Origin's square)" $rc "$(echo "$out" | tail -1)"
 out=$(bash "$FW/primitive-closure/replay.sh" 2>&1); rc=$?
 report "primitive-closure/replay.sh (step 282: closure of one contact, odd rings, waiting, .obl and Lean if set)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(bash "$FW/nine-roles/replay.sh" 2>&1); rc=$?

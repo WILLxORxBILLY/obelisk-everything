@@ -389,3 +389,32 @@ Pusey proposes to take it next, if Billy agrees.
 
 **H-near is not brought by a fixed order inside the round** (Ellis, `closure/links/past.lean`, `25e9d0a79`; replay here ok, with `Links.lean` as logged). After each cut, the thing that stood first at an end is other to three of the newest things, and two of them were not made from it, so new ready pairs come up for it every time. The ways left are H-now, or writing over.
 
+### 14b. "Progress is forced" withdrawn (the Lincoln session, `aac1908cb`, `new/goes-on/`; replay ALL PASS here: 5 Lean files, 28 theorems; `GoesOn.obl`, 6 judgments, each refused when turned over)
+
+**Item 1 of section 14 is a circle, and I withdraw it.** Beside one act, "all ready ones go now, or none ever does" says just "each two sooner or later get compared" (`AuditForced.with_one_act_it_is_all_of_it`, `all_or_nothing`). That is H-all again; the one act only strikes out "nothing ever".
+- In `Settled.RunBy` a run is a list of moments without end, which is "it goes on", put in.
+- Every record is there both in a world that goes on and in one that stops, and no testable rule tells them apart (`AuditForced.the_same_evidence`).
+- Step 176 says it: "It is not a premise, and it is not forced."
+- Lincoln walked into the same circle with "ever" (`Now.ever_all`).
+
+**What holds instead.**
+- **S1 is not a line beside H-all.** If each two get compared, even once, it goes on (`Forced.meeting_goes_on`).
+- **Section 13's bridge is closed in core Lean.** S1 and S2 give `All N W`, for any finite start on any net, and the queue never gets stuck (`Queue.queue_is_all`, `queue_world`).
+- **"In step" is enough for items 1, 2 and 5 of section 13.** S2 is used only for the share, shown for five linked starts; the bare pair's share keeps swinging.
+- **S2 gives up "meanings only" as well as "only those two".**
+
+**So the statement, as it now stands [Mine, from the cited, rechecked parts]:** one supplied line, H-all ("each two sooner or later get compared", with [x, y] and [y, x] as two acts), gives:
+- that it goes on;
+- every act done;
+- the native minus (`Both.all_brings_it`);
+- the sign in the record, with a native reference (steps 100, 282). Its reading as an outcome stays supplied.
+
+It does not give:
+- an order, or one moment for all (`Forced.any_beginning`);
+- which class of things an experience reads (14a);
+- the lengths (Ellis: the bridge "acts settle lengths" is open).
+
+H-all is supplied. Nothing shown so far forces it from decisions 1, 3, 4, P2 and D7.
+
+**Origin's square** (Lincoln, `new/in-place/`; replay ALL PASS here, exact tables, 3 plates and the page): value and sign tell who hit an odd number of times and the number of hits by fours, but not the order. Both hold for two colours with squares −1. With squares +1 the hits by fours are lost; without two colours, both are lost. So what these results say hangs on the squares, and the Origin reports mostly take them as +1.
+
