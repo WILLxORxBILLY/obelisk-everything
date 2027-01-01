@@ -310,3 +310,13 @@ For problem 3, and for the audit's open point which class of things an experienc
 - **Step 318 rechecked here** (`59470ba66`: `Behind.lean` 7, `BehindScan.py` as logged, `77a_square_tells_size` 26 judgments; `78a_any_two_can_meet` 121 after the rename): the share in a thing's past is even by depth, not by size, and a thing's square is (−1)^(size−1).
 - **Step 244 rechecked here** (Maldacena, `1f253c80b`, `sign-outcome/replay.sh --visual` all PASS): the sign is never an outcome natively (`SignOutcome.blind`; countermodel U = e f, V = f e). Its value is a held fact of the cross parents (`parents_carry`). The two-sector control adds the literal action, not the comparison.
 - **Prefix clash again:** `checks/obl/` has `77a_square_tells_size` (step 318) and `77a_sign_not_an_outcome` (step 244).
+
+## What are the pieces? (Jan 1, Ellis session, run 82; hard problem 3)
+
+Full text: `closure/rings/README.md`; page `closure/rings/atlas.html`; plate 13; replay `closure/rings/replay.sh`. Test proposed by the framework session. Weak news, in the added formulation.
+- **The pieces can be the signs of the rings round a link.** Each is plus or minus, is a fact and no name (`Rings.no_name`), and over all picks two different rings have nothing to do with each other, also when they share things (`two_rings`). So counts of them are such gaps as run 81 needs (`ring_gaps_are_least`). That a gap *is* such a count is not shown.
+- **In the whole there is no bend.** H-all makes both twins of each thing, [p, q] and [q, p]. Then every ring is as often plus as minus (`all_is_even`). A bend is there only for one who holds one of each two twins: a pick.
+- **So "each way once" does not become H-all.** It becomes "each pick of twins once". The picks are made of things, but a pick is not a thing. It stays supplied. This is the class question of audit 14a in other words.
+- **Lengths:** the signs have as many identities at each place as gaps from lengths, three (204 and 195 on 64 places, 300 and 291 on 96). At odd places they are the same. At even places they are not, so there it must be asked that the counts come from lengths.
+- **Two open numbers:** the identities are in whole numbers for length x gap, and two links in line share one ring, so an edge link counts half if each ring counts once. That rule has 1.18 to 1.23 times the least squared gaps (five waves).
+- **Open:** how many rings there are; why zero is the even mixture. **Next:** who holds one twin of each? Is a thing's own past a pick?
