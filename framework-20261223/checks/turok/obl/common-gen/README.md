@@ -13,3 +13,4 @@ Agent-written, 2026-12-31. Each script writes its `.obl` file into the folder it
 | gen9.py | Common_7_Order.obl (reads no file; rebuilds Common_1's 16 cases itself) | 7be |
 | gen10.py | Common_8_Phase.obl (and replay.json); report in ../../joint-phase/REPORT.md | 7bf |
 | gen11.py | Common_9_Cycle.obl (and replay.json); one model | 7bg |
+| gen12.py | Common_10_Names.obl (and replay.json); one model | 7bh |
