@@ -1,0 +1,29 @@
+--- bound.h
++++ bound.h
+@@ -209 +209 @@
+-  double reserve=-1e100;
++  pn.p1=pn.p2=false; double reserve=-1e100;
+@@ -212,2 +212,2 @@
+-   // supremum of (1+z)(c-wz), -1 <= z <= 1
+-   double lo=0;
++   // supremum of (1+z)(c-wz), 0 <= z <= 1
++   double lo=max(0.,c);
+@@ -216 +216 @@
+-    if(f>0&&c+f>0&&3*f-c>=0)lo=max(lo,(c+f)*(c+f)/(4*f));
++    if(f>0&&c>f&&3*f-c>=0)lo=max(lo,(c+f)*(c+f)/(4*f));
+@@ -222 +222 @@
+-  if(stage==0)return false;
++  if(stage==0||p.sign<0||a<.8)return false;
+@@ -228,0 +229,12 @@
++  {
++   double hp=1e100,hn=1e100; Pole pp=p;pp.p1=pp.p2=false;
++   for(int m:{2,1,0}){ V v;double e;hp=min(hp,test(pp,a,b,m,0,false,v,e));hn=min(hn,test(pn,a,b,m,0,false,v,e));}
++   double delta=min(shift,p.g.val.ab()*uv);
++   auto neg=[](double c,I x){
++      double w=x.h,z=max(c,0.);
++      if(w>0&&w+c>0&&c<=w)z=max(z,(c+w)*(c+w)/(4*w));
++      return z;
++   };
++   double pay=b*b*max(neg(2*p.D.val.n,2*p.A.val*s),neg(p.D.val.n+p.E.val.n+delta,p.B.val*s));
++   if(hn+eps+pay+max(0.,hp+eps)>0)return false;
++  }
