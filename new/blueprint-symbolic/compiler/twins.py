@@ -201,3 +201,18 @@ class Twins:
             r-=m
         assert not any(c) and not e and not p and not r
         return None
+
+    def join(self,a,b):
+        """Return the canonical productive constraint or one common denial."""
+        if a is None or b is None or (a.marks and b.marks):return None
+        f=tuple(i+j for i,j in zip(a.f,b.f))
+        if any(i>q for i,q in zip(f,self.Q)):return None
+        w=tuple(tuple(wire(*u,*v)) for u,v in zip(a.w,b.w))
+        if any(not (x or y) for x,y,d in w):return None
+        mark=a.marks
+        if b.marks:
+            j,t,h=b.marks[0]
+            mark=((j,t+sum(a.f),bool(h^(sum(i*j for i,j in zip(a.f,self.mask))&1))),)
+        k=sum(a.f[i]*b.f[j]*self.G[i][j] for i in range(self.n) for j in range(i))&1
+        z=Fragment(f,w,mark,a.sign^b.sign^k)
+        return z if self.witness(z) is not None else None

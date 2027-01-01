@@ -95,6 +95,9 @@ def audit(P,Q,G,cut,mark,full=False):
     F,V=info(T)
     for u in (F if full else set(sorted(F)[:12]))|randomfrags(n,C):
         z=model.summary(u)
+        if full or len(u)<3:
+            d=len(u)//2;v=model.join(model.summary(u[:d]),model.summary(u[d:]))
+            assert v==(z if u in F else None)
         assert bool(model.witness(z))==(u in F),(P,Q,G,cut,mark,u)
     keys={}
     for h in sorted(V,key=lambda w:(len(w),w)):
@@ -122,7 +125,7 @@ print('Arbitrary comparison and affine marker tests',jobs,'banks',counts,'all re
 for P,Q in [([1,0,1,0],[2]*4),([1,0,1],[3,2,3]),([1,1,1],[1,1,1])]:
     m,v=audit(P,Q,clique(len(P)),sum(Q)//2,(0,[1]*len(P)),True)
     if len(P)==4:
-        rows=json.loads((Path(os.getenv('DEST',root))/'evidence/addresses.json').read_text())
+        rows=json.loads((root/'evidence/addresses.json').read_text())
         assert {''.join('ABCDE'[i] for i in w):k[1] for w,k in v.items()}=={h:z[1] for h,z in rows.items()}
         print('Twins, all 231 addresses equal generated Rust. Final counts',m.count(Q,1),'types',m.types)
 # Multiple genuine non-complete permutation classes
