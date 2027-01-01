@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Step 252: is a past the carrier?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#d6dbe4;--bg:#fbfbfd;--card:#fff}
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:24px;max-width:980px}
+h1{font-size:21px;margin:0 0 4px}p.sub{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+label{color:var(--mute);font-size:13px;margin-right:4px}select{font:inherit;padding:3px 6px;margin-right:12px}
+table{border-collapse:collapse;font-size:14px;width:100%}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left}th{width:40%;font-weight:500;color:var(--mute)}
+#verdict{font-weight:600}
+</style></head><body>
+<h1>Step 252: is a thing's past, holding one twin, the carrier for the literal action?</h1>
+<p class="sub">The linked world: two pairs (a1 = 1, b1 = 2, a2 = 4, b2 = 8) and the link 5; all 15 meanings are held. Contacts e = {a, b} and f = {c, d}. A past that joins their makings with one more act on each side: [[a, b], t] and [[c, d], u], then joined in one order. Its swap is the twin.</p>
+<div class="card">
+ <label>e</label><select id="a"></select><select id="b"></select><label>f</label><select id="c"></select><select id="d"></select><br>
+ <label>past through t</label><select id="t"></select><label>and u</label><select id="u"></select>
+ <label>presets</label><button id="p1">the chart pair, past via 1 and 7</button> <button id="p2">1, 2 with 4, 8, past via 5 and 4</button>
+</div>
+<div class="card"><table>
+<tr><th>The two contacts</th><td id="ok"></td></tr>
+<tr><th>Literal words U = e f, V = f e</th><td id="lit"></td></tr>
+<tr><th>The past [[[a, b], t], [[c, d], u]]</th><td id="past"></td></tr>
+<tr><th>The pick: this past against its swap</th><td id="pick"></td></tr>
+<tr><th>All pasts of this pair (every t, u)</th><td id="all"></td></tr>
+<tr><th>Pasts through the contacts' own parents only</th><td id="local"></td></tr>
+</table></div>
+<div class="card"><div id="verdict"></div></div>
+<script>
+function B(u,v){let s=0;for(let i=0;i<2;i++)s^=((u>>2*i&1)&(v>>(2*i+1)&1))^((u>>(2*i+1)&1)&(v>>2*i&1));return s}
+function rank(vs){const bs=[];for(let v of vs){for(const x of bs)v=Math.min(v,v^x);if(v)bs.push(v)}return bs.length}
+function literal(a,b,c,d){const cr=[B(a,c),B(a,d),B(b,c),B(b,d)];return cr.every(x=>x===0)?'commute':cr.every(x=>x===1)?'anticommute':'none'}
+const $=id=>document.getElementById(id);
+for(const id of['a','b','c','d','t','u'])for(let v=1;v<16;v++)$(id).add(new Option(v,v));
+function set(a,b,c,d,t,u){[['a',a],['b',b],['c',c],['d',d],['t',t],['u',u]].forEach(([k,v])=>$(k).value=String(v));render()}
+function render(){const [a,b,c,d,t,u]=['a','b','c','d','t','u'].map(k=>+$(k).value);const me=a^b,mf=c^d;
+ const good=B(a,b)&&B(c,d)&&new Set([a,b,c,d]).size===4&&rank([a,b,c,d])===4;
+ $('ok').textContent=good?`e makes ${me}, f makes ${mf}: two disjoint contacts`:'not two disjoint contacts on four independent things (a must be other to b, c to d)';
+ if(!good){['lit','past','pick','all','local','verdict'].forEach(k=>$(k).textContent='');return}
+ const lit=literal(a,b,c,d);$('lit').textContent=lit==='commute'?'V = U (the lifts commute)':lit==='anticommute'?'V = −U (the lifts anticommute)':'no scalar relation';
+ const okA=B(me,t),okB=B(mf,u),join=okA&&okB&&B(me^t,mf^u);
+ $('past').textContent=!okA?`[[${a}, ${b}], ${t}] can not be made (${me} and ${t} are silent)`:!okB?`[[${c}, ${d}], ${u}] can not be made`:join?`made: it holds the order of e and f`:`[[${a}, ${b}], ${t}] and [[${c}, ${d}], ${u}] are silent: no act joins them, the past holds no order`;
+ $('pick').textContent=join?'opposite (twins are always opposite)':'none';
+ const rs=new Set();for(let x=1;x<16;x++)if(B(me,x))for(let y=1;y<16;y++)if(B(mf,y))rs.add(B(me^x,mf^y)?'opposite':'none');
+ $('all').textContent=[...rs].sort().join(' and ');
+ const ls=new Set();for(const x of[a,b])for(const y of[c,d])ls.add(B(me^x,mf^y)?'opposite':'none');$('local').textContent=[...ls].sort().join(' and ');
+ $('verdict').textContent=`The pick reads "${join?'opposite':'none'}" here; over all pasts this pair gets ${[...rs].sort().join(' and ')}, whatever the literal words do. The pick is the order record. Through the contacts' own parents it reads ${[...ls].join(' and ')}: ${lit==='anticommute'?'the value, −1':lit==='commute'?'the value, +1 (no minus)':'no value, as there is no sign'}.`}
+['a','b','c','d','t','u'].forEach(id=>$(id).onchange=render);$('p1').onclick=()=>set(1,2,7,11,1,7);$('p2').onclick=()=>set(1,2,4,8,5,4);set(1,2,7,11,1,7);
+</script></body></html>
