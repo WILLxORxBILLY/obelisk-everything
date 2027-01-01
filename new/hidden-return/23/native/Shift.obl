@@ -1,0 +1,16 @@
+model Shift { case [aa,ab,ba,bb] }
+read fst = [0,0,1,1]
+read snd = [0,1,0,1]
+read end = [2,3,3,4]
+read changed = other(fst,snd)
+read co = change(fst,snd)
+prove force(end,3,changed,1)
+prove force(end,2,changed,0)
+prove force(end,4,changed,0)
+prove force(end,3,fst,"free")
+prove force(end,5,changed,"infeasible")
+refute covers(end,fst)
+refute covers(fst,changed)
+prove covers(end,changed)
+prove derive([fst,snd],changed)
+refute derive([changed],co)

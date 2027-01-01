@@ -1,0 +1,33 @@
+model Child {
+ port [a,b,c,d]
+ compare = [[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]]
+}
+ab = other(a,b)
+ac = other(a,c)
+ad = other(a,d)
+bc = other(b,c)
+bd = other(b,d)
+cd = other(c,d)
+case pts = [a,b,c,d,ab,ac,ad,bc,bd,cd]
+read hot = compare(a,pts)
+read hb = compare(b,pts)
+read hc = compare(c,pts)
+read hd = compare(d,pts)
+read panel = [hot,hb,hc,hd]
+read afterB = other(hot,hb)
+read joint = change(hot,hb)
+quot = compile(pts,hot,[turn(a),turn(b),turn(c),turn(d)])
+prove compile(pts,hot,[turn(a),turn(b),turn(c),turn(d)],10)
+refute compile(pts,hot,[turn(a),turn(b),turn(c),turn(d)],9)
+refute reuse(pts,hot,[turn(b)])
+prove reuse(pts,quot,[turn(a),turn(b),turn(c),turn(d)])
+prove reversible(pts,quot,hot,[turn(a),turn(b),turn(c),turn(d)])
+refute covers(hot,afterB)
+refute derive([hot],afterB)
+prove derive([hot,hb],afterB)
+prove force(hot,1,afterB,"free")
+prove force(hot,9,hb,"infeasible")
+prove force(hot,0,joint,0)
+prove force(joint,1,hot,1)
+prove perp([hot,hb,hc,hd])
+refute perp([hot,hb,hc])
