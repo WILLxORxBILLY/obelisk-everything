@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Step 244: is the sign an outcome?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#d6dbe4;--bg:#fbfbfd;--a:#b4461f;--b:#2f6f4f;--card:#fff}
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:24px;max-width:980px}
+h1{font-size:21px;margin:0 0 4px}p.sub{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+label{color:var(--mute);font-size:13px;margin-right:10px}input[type=text]{font:inherit;width:90px;padding:3px 6px}
+table{border-collapse:collapse;font-size:14px;width:100%}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{width:38%;font-weight:500;color:var(--mute)}code{font:12.5px ui-monospace,Menlo,monospace}
+#verdict{font-weight:600}
+</style></head><body>
+<h1>Step 244: can the sign of two enacted words be read as an outcome, natively?</h1>
+<p class="sub">Four parents x1, x2, x3, x4. Contacts e = {x1, x2} and f = {x3, x4}, lifted as x1 + x2 and x3 + x4 (the factor 1/√2 left out). x1 is other to x2 and x3 to x4; choose the cross block. The default, all other, is the chart 1, 2, 7, 11 of the linked world. Type two words in e and f.</p>
+<div class="card">
+ <label><input type="checkbox" id="c02" checked> x1 other to x3</label><label><input type="checkbox" id="c03" checked> x1 to x4</label>
+ <label><input type="checkbox" id="c12" checked> x2 to x3</label><label><input type="checkbox" id="c13" checked> x2 to x4</label><br>
+ <label>word U <input type="text" id="w1" value="ef"></label><label>word V <input type="text" id="w2" value="fe"></label>
+</div>
+<div class="card"><table>
+<tr><th>The literal words</th><td id="lit"></td></tr>
+<tr><th>How they relate</th><td id="rel"></td></tr>
+<tr><th>What they do to all 32 held things (the turns; all a native run can see)</th><td id="turns"></td></tr>
+<tr><th>282's reading of the two turn results</th><td id="r282"></td></tr>
+<tr><th>The made things' words for the two records (e makes x1 x2, f makes x3 x4)</th><td id="made"></td></tr>
+<tr><th>One more act and one same-or-opposite on the cross parents: [x1, x3] against [x3, x1]</th><td id="parents"></td></tr>
+<tr><th>The two-sector control (supplied): (U + V) and (U − V)</th><td id="sector"></td></tr>
+</table></div>
+<div class="card"><div id="verdict"></div></div>
+<script>
+const N=16;let C=[];
+function setC(){const v=id=>document.getElementById(id).checked?1:0;C=[[0,1,v('c02'),v('c03')],[1,0,v('c12'),v('c13')],[v('c02'),v('c12'),0,1],[v('c03'),v('c13'),1,0]]}
+function sgn(s,t){let k=0;for(let i=0;i<4;i++)if(t>>i&1)for(let j=i+1;j<4;j++)if((s>>j&1)&&C[i][j])k^=1;return k?-1:1}
+function mul(a,b){const o=new Array(N).fill(0);for(let s=0;s<N;s++)if(a[s])for(let t=0;t<N;t++)if(b[t])o[s^t]+=a[s]*b[t]*sgn(s,t);return o}
+const mono=(m,c=1)=>{const v=new Array(N).fill(0);v[m]=c;return v};
+const lift=(i,j)=>{const v=new Array(N).fill(0);v[1<<i]=1;v[1<<j]=1;return v};
+const eq=(a,b)=>a.every((x,i)=>x===b[i]),neg=a=>a.map(x=>-x);
+function word(s){const L={e:lift(0,1),f:lift(2,3)};let r=mono(0);for(const ch of s.replace(/[^ef]/g,''))r=mul(r,L[ch]);return r}
+function rev(s){return s.replace(/[^ef]/g,'').split('').reverse().join('')}
+function act(s,h){return mul(mul(word(s),h),word(rev(s)))}
+function madeW(s){const M={e:mono(3),f:mono(12)};let r=mono(0);for(const ch of s.replace(/[^ef]/g,''))r=mul(r,M[ch]);return r}
+function show(a){const t=[];for(let m=0;m<N;m++)if(a[m]){const w=[1,2,3,4].filter((_,i)=>m>>i&1).map(i=>'x'+i).join('')||'1';t.push((a[m]>0?'+':'−')+(Math.abs(a[m])>1?Math.abs(a[m]):'')+w)}return t.join(' ')||'0'}
+const $=id=>document.getElementById(id);
+function render(){setC();const u=$('w1').value,v=$('w2').value,U=word(u),V=word(v);
+ const rel=eq(U,V)?'V = U':eq(U,neg(V))?'V = −U':'no scalar relation';
+ let alike=true;for(let m=0;m<N;m++)for(const c of[1,-1])if(!eq(act(u,mono(m,c)),act(v,mono(m,c))))alike=false;
+ const ma=madeW(u),mb=madeW(v),made=eq(ma,mb)?'same':eq(ma,neg(mb))?'opposite':'different meanings';
+ const par=eq(mul(mono(1),mono(4)),neg(mul(mono(4),mono(1))))?'opposite':'same';
+ const plus=U.map((x,i)=>x+V[i]),minus=U.map((x,i)=>x-V[i]),z=a=>a.every(x=>x===0);
+ $('lit').innerHTML=`U = <code>${show(U)}</code><br>V = <code>${show(V)}</code>`;
+ $('rel').textContent=rel;
+ $('turns').textContent=alike?'alike: the same signed action':'they differ';
+ $('r282').textContent=alike?'same, for every held thing':'not always same';
+ $('made').textContent=made;
+ $('parents').textContent=par+(par==='opposite'?' (x1 and x3 are other)':' (x1 and x3 are silent; no act makes [x1, x3])');
+ $('sector').textContent=z(plus)&&!z(minus)?'sector 1 survives: V = −U':(!z(plus)&&z(minus)?'sector 0 survives: V = U':'both sectors: no scalar relation');
+ $('verdict').textContent=(alike&&rel!=='V = U'&&rel!=='no scalar relation')?'V = −U, yet all a native run can see is alike: no native run reads this sign as an outcome. The cross parents and the record give its value; the two-sector control observes it.'
+  :(alike?'V = U: nothing to read.':(rel==='no scalar relation'?'No scalar relation: there is no sign to read.':'The words do different things: a native run can tell them apart by their turns.'))}
+['c02','c03','c12','c13'].forEach(id=>$(id).onchange=render);['w1','w2'].forEach(id=>$(id).oninput=render);render();
+</script></body></html>

@@ -890,6 +890,22 @@ Step 228 left it open. Step 240.
 
 ---
 
+### Run AM. Can the sign of two enacted words be read as an outcome, natively?
+
+The framework session's audit, section 13: the last signed item supplied is the reading of a sign as an outcome (the cover's two-sector control). Step 244.
+
+**Collision.** Step 282 reads a sign with one more act and one same-or-opposite, for made things. The cover says that ordinary conjugations alone cannot see the sign of two words with the same signed action.
+
+**Report.**
+1. *A native run reads only what the words do to held things; V = -U do the same.* [Lean: `SignOutcome.blind`, `no_native_reading`]
+2. *Smallest countermodel: e f against f e on the linked chart 1, 2, 7, 11; 2 calls, 3 on three marks.* [Lean: `collision`; scan over all 72 graphs]
+3. *The made things never carry the sign; the cross parents do.* [Lean: `exclusive`, `parents_carry`, `silent_block`; `.obl` 77a]
+4. *The two-sector control is same-or-opposite applied to the literal action, which is never a held thing.* [Lean: `not_held`, `two_sector`]
+
+**Outcome.** Force: no native reading of the sign as an outcome; the value is a held fact (record plus one reading of the cross parents). The supplied item narrows to a carrier for the literal action.
+
+---
+
 ## Where each earlier result stands
 
 | Result | Register | In `.obl` | Supplied or outside |

@@ -6,6 +6,7 @@ D="$(cd "$(dirname "$0")" && pwd)"; cd "$D"; T="$(mktemp -d)"; fail=0
 ok() { echo "ok   $1"; }; bad() { echo "FAIL $1"; fail=1; }
 python3 -I cross_sign.py > "$T/log" && cmp -s "$T/log" cross_sign.log && ok "cross_sign.py matches cross_sign.log" || bad "cross_sign.py"
 python3 -I past_share.py > "$T/plog" && cmp -s "$T/plog" past_share.log && ok "past_share.py matches past_share.log" || bad "past_share.py"
+python3 -I ways_check.py > "$T/wlog" && cmp -s "$T/wlog" ways_check.log && ok "ways_check.py matches ways_check.log" || bad "ways_check.py"
 python3 -I two_lines.py > "$T/tlog" && cmp -s "$T/tlog" two_lines.log && ok "two_lines.py matches two_lines.log" || bad "two_lines.py"
 python3 -I experienced.py > "$T/elog" && cmp -s "$T/elog" experienced.log && ok "experienced.py matches experienced.log" || bad "experienced.py"
 (python3 -I ownstep_share.py 2; python3 -I ownstep_share.py 3) > "$T/olog" && cmp -s "$T/olog" ownstep_share.log && ok "ownstep_share.py matches ownstep_share.log (about a minute)" || bad "ownstep_share.py"

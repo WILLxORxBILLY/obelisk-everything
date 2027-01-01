@@ -442,7 +442,55 @@ On rank 6 [36, 20, 11, 4, 2, 1] and rank 8 [22, 41, 73, 134, 97, 146, 148, 104],
 2. It fails when the four grades add up to nothing. That forces M = 0110 or 1001, and the two orders then always have one signed action, UV = ±VU.
 3. The ±1 is not fixed by the comparisons or the dependence. It is −h (for 0110) or +h (for 1001), where h is the sign of the ordered product of the four literal lifts. That is step 286's "a sign is a fact only where held things add up to nothing".
 
-So the native condition is: full form, and the four parent grades do not add up to nothing. This extends my section 2 (the discriminator on 16 patterns) with the one case that section left as "mixed".
+So the native condition is: full form, and the four parent grades do not add up to nothing. Turok adds (landed at `d2d121a77`; `check_zsum8.py` rerun here, as logged): only 0110 and 1001 occur with grades adding to nothing, in every rank, by a short argument (w = x + y + z with B(z, w) = 1 forces m11 = m22 ≠ m12 = m21). Rank 8 is checked in full for those cases by `check_zsum8.py`: 1,044,480 cases, with one signed action and the sign −h / +h every time. The other direction is full in rank 6 and sampled in rank 8; in general it rests on a written argument (C invertible, so the centre is scalars). This extends my section 2 (the discriminator on 16 patterns) with the one case that section left as "mixed".
 
 `Common_10_Names.obl` is now committed with `held` in place of `keep`, byte-identical to my renamed copy, so the copy is removed and the original runs (15 judgments, each refused when flipped).
+
+## 15. Where the three hard problems stand (Jan 1, evening)
+
+**Lincoln's answer to "is H-all the one untestable line?"** (`d3ab50630`, `new/goes-on/`; replay ALL PASS here: `OneLine.lean` 6 and `AuditOneLine.lean` 5 theorems, `OneLine.obl` 6 judgments, each refused when turned over, `replay3.py`, plates)
+1. **H-all cannot be tested** (`neither_is_testable`, `all_adds_no_test`). A testable demand on records of acts that follows from H-all follows without it (`OneLine.no_test_from_it`).
+2. **"Everything else forced or tested" is false.** Questions about the end are neither. Take "from some depth on, of each two the one that means such and such goes first": after every record it can still go both ways, with all of it made (`AuditOneLine.neither_forced_nor_tested`).
+3. **Hard problem 3, the share on the way going to even, is about the end** (by hand). So no evidence settles it, and H-all does not. A rule on the order can, and that rule can be found wrong. Which things an experience reads (14a) is a second question beside it.
+4. **"One untestable line, the rest tested" is no mark of this framework.** Every theory that cannot be tested as a whole has that form (`OneLine.any_theory`; Alpern and Schneider 1985). What is specific is which part is which: here, just the law of what may act can be tested.
+5. **What makes H-all one line.** As "whatever gets ready gets done", it is one promise for each act, and none follows from the others (`OneLine.each_by_itself`). If what is alike fares alike, it is one yes or no: all of it or nothing (`AuditOneLine.all_or_nothing_both_orders`). So P2, "meanings only" and "no names" do not force H-all; they make it one line.
+
+**The standing statement, in Lincoln's wording, which I adopt:** one line is put in, H-all. It cannot be tested. It gives what hangs only on which things get made. Order, moment, reading and lengths are open, and what holds only in the end, no record will show.
+
+**Hard problem 1 (actual enactment).**
+- **Given H-all:**
+  - every act is done (`Queue.queue_is_all`);
+  - it goes on (`Forced.meeting_goes_on`);
+  - the native minus is forced (`Both.all_brings_it`);
+  - the sign is in the record, with a native reference (steps 100, 282, 286).
+- **Not given:** an order (`Forced.any_beginning`), or one moment for all (`Part.part_of_a_round`).
+- **The sign, settled natively both ways** (Maldacena, step 244, `1f253c80b`; `sign-outcome/replay.sh --visual` all PASS here: `SignOutcome.lean` as logged, the scan, `77a_sign_not_an_outcome.obl` with 7 of 7 reversed judgments refused, plate, page and sums):
+  - **As an outcome: no, natively.** A native run reads alike for any two words that turn every held thing alike, so it never tells V = −U from V = U (`SignOutcome.blind`, no axioms). The smallest countermodel is on the chart 1, 2, 7, 11 of the linked world: U = e f, V = f e (`collision`, `no_native_reading`).
+  - **As a value: yes, a held fact of the cross parents.** [x1, x3] against [x3, x1] is "opposite" just when the lifts anticommute (`parents_carry`). Under H-all both orders are held.
+  - **What the two-sector control adds** is the literal action, not the comparison (`two_sector`). Whether a carrier for it can come from the primitives is open.
+
+  So the "signed reference" row splits. Its value is derived. Observing it in what the words do is impossible natively and needs a carrier for the literal action.
+
+**Hard problem 2 (one common implementation).**
+- **The native condition on the handoff's fixtures** (Turok Common_11, 14d): full form, and the four parent grades do not add up to nothing. There the ±1 is the sign of the ordered product of the lifts.
+- **Bill:** products stay below acts when each comparing uses x once (Maldacena, step 240). Two or more uses is open.
+- **Turok, `Common_12_Rounds`** (landed at `d2d121a77`; rechecked here: 18 judgments, each refused when flipped alone; `check_indep.py` as logged): by depth classes, the round-end record fixes step 58's counts and the bill (2, 10 and 90 acts). It fixes neither makers nor first maker, and no record fixes the order inside a round. Each meaning's minus share among made things is exactly one half at every round end. A rival order under the same H-all (last come, first served, up to depth 3) makes the same 92 things with the same words. But its first 4 things are not round end 1, and its first 12 are not round end 2. So round ends are a reading, not moments; first come, first served keeps them.
+
+**Hard problem 3 (measure and geometry).**
+- **Measure: the class is the measure.**
+  - Counted by depth, the completed measure is even in linked frames (step 162).
+  - Pusey, step 318 (landed at `59470ba66`; rechecked here: `Behind.lean` 7 theorems as logged, `BehindScan.py` as logged, `77a_square_tells_size.obl` 26 judgments, each refused when flipped alone): averaged over the things of one depth, the share in a thing's past goes to even (0.99 to 1.01 times even at depth 100). Averaged over one size, it does not (0.40 to 1.73 times even, 4.3 to 1). Behind this is an exact law: if every start thing squares to plus, a thing of size s squares to (−1)^(s−1), so at even sizes 6 of the 15 meanings occur and at odd sizes the other 9 (`square_is_size`).
+  - On step 58's bare pair (step 318), the depth average of a thing's past does *not* swing as the complete shares do. From depth 60 to 799 it is within 0.02 of even at 713 of 740 depths, with four short spells off by up to 0.12 (near depths 100, 195, 380 and 755), which should recur as the depth doubles (by hand). So for pasts, depth is nearly even without linking; linking matters for the complete shares.
+  - Both counts can be read off the things, and they disagree. What could pick depth: it is the least count that puts each thing after its makers (step 176). Whether "least" is a reason or only a description is Billy's to say.
+  - Whether the share on the way goes to even is an end question (item 3 above).
+- **Geometry.** One demand (a cut brings the least price) and one reading (P2 for prices) give H-near and squared gaps (14c). The reading is one line more unless a price is a count of comparings.
+- **Geometry, Ellis run 81** (`6cc803b5b`, `closure/ways/`; replay here: 14 checks, `G7.obl` 6 judgments, each refused when turned round, `Ways.lean` as logged, `allways.log`, the page). The demand and the reading are both replaced by one statement, H-pieces: a gap is a count of alike pieces that go one way or the other, as many for each link, and all ways are there, each once.
+  - The mean of all ways that fit what is told and the law is the way with the least sum of squared gaps, and only that one (`Ways.mean_is_least`). It takes that the mean is a sum in what is told.
+  - Two different gaps are unrelated over all ways (`two_readings`), so run 80's open number b/a is 0.
+  - The price is minus the log of the number of ways, and it adds (`price_adds`).
+  - A single way strays from the mean by about the square root of the number of pieces, so each cut brings noise.
+  - *My independent check* (`closure/ways_check.py`, exact, one identity g1 + 2 g2 = t): the mean of all ways is off the least-squares way by 0.48 % of t with 20 pieces, 0.048 % with 200 and 0.005 % with 2,000, and exact with 4. So "mean = least" holds in the limit of many pieces, off by about 1/n, as Ellis says it takes a linear mean.
+  - **The squared gap is a count of comparings** (`56c44974e`, `Ways.square_is_a_count`, rechecked here with the replay). If each piece of a gap is compared with each piece of the same gap, gap² = N² − 2 × (the number that come out "other"). So the least sum of squared gaps is the way in which the most pieces are other to each other, and each comparing reads only its two. P2 reaches the price through what the price is, so "P2 for prices" is no extra reading. The limit: only pieces of one gap are compared; pieces of two gaps add up to nothing over all ways (`two_readings`), but not in each single way. [Mine: the identity is Σᵢ Σⱼ pᵢpⱼ = (same) − (other), which I checked by hand.]
+  - *Ellis has taken this in (`07ef0879d`):* "each way once" is now listed in its text as a second supplied line, a measure, not H-all. Run 74 does not give it either, since no law moves ways about. `mean_is_least` holds for any identities linear in the gaps. So the least gap rests on two supplied lines: H-pieces and "each way once".
+  - *My reading of Ellis's question 1 [Mine]:* "all ways, each once" is not H-all. H-all is about which pairs of things get compared. Counting each way of settling once is a weight on ways, that is a measure, and the handoff forbids supplying one. So H-pieces is a new line, of the same kind as 14a's question of which class is counted. Unless the ways are shown to be the runs that H-all allows, counted as things, it stays supplied.
 

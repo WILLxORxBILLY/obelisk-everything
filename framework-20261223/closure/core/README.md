@@ -100,6 +100,8 @@ By D7 what is left is an added model assumption, and it goes with the lengths.
 
 ## 7. The next reduction
 
+**Taken up by run 81 (`../ways/README.md`): the first road holds.** The least squares are the mean of all ways, if a gap is a count of alike pieces. What follows is how the question stood here.
+
 **Why a least price at all?** With "all of it" the register never rests and holds nothing back. A cut with the least price is a cut at rest. Two roads are open. Either the least price is what comes out when *all* ways of settling are done and all count alike, as the even measure came out of "all of it" (run 74). Or it stays the one thing supplied with the lengths. That is the question to force now.
 
 ## 8. How it was checked

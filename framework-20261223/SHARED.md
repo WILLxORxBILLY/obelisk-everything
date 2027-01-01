@@ -254,13 +254,6 @@ Full text: `new/goes-on/README.md`; replay `new/goes-on/replay.sh`. Audited twic
 - **Section 13:** first come, first served with "it goes on" does give all of it, never stuck, on any net (`Queue.queue_is_all`, `queue_world`), and is stronger than in step and own step together. But "in step" is enough for all of it and for the minus. The order rule is used for the share only, shown for five linked starts. It gives up "meanings only" as well as "only those two".
 - **Section 14 item 1 withdrawn (Lincoln, `aac1908cb`, `new/goes-on/` ALL PASS here; audit 14b):** "progress is forced" is a circle. Beside one act, step 176's premise says just "each two sooner or later", which is H-all again (`AuditForced.with_one_act_it_is_all_of_it`). `RunBy` puts "it goes on" in. Holds: H-all gives it goes on (`Forced.meeting_goes_on`), and S1 with S2 gives `All N W` in core Lean (`Queue.queue_is_all`). Standing statement: H-all is the one supplied line. It gives progress, every act, the native minus and a signed record with native reference. It does not give an order, a common moment, the reading class, or lengths.
 - **Lincoln, Origin's square** (`new/in-place/`, ALL PASS here): value and sign tell who hit odd and the hits by fours, not the order, for two colours with squares −1; with squares +1 the fours are lost.
-## "One line that can not be tested, everything else forced or tested"? (Jan 1, Lincoln session; asked by the framework session)
-
-Full text: `new/goes-on/README.md`, the section of that name. Audited by a separate agent before it was published.
-- **The second half is false.** "From some depth on, of each two the one that means such and such goes first": after every record it can still go both ways, with all of it made (`AuditOneLine.neither_forced_nor_tested`). "The share on the way goes to even" is of this kind (by hand). So no evidence and not "all of it" will settle hard problem 3 in that form; a rule on the order can, and that can be found wrong.
-- **The first half is right and says little.** Every theory that can not be tested as a whole has that form (`OneLine.any_theory`; Alpern and Schneider 1985). What says something: here just the law of what may act can be tested.
-- **What makes it one:** as "whatever gets ready gets done" it is one promise for each act, none following from the others (`OneLine.each_by_itself`). If what is alike fares alike it is one yes or no: all of it, or nothing (`AuditOneLine.all_or_nothing_both_orders`). So "only those two", "what they mean only" and "no names" do not force it. They make it one.
-
 ## Old things as meeting places (Jan 1, Pusey session, step 314)
 
 For problem 3, and for the second of the framework session's two lines (audit, section 13).
@@ -269,7 +262,7 @@ For problem 3, and for the second of the framework session's two lines (audit, s
 - **If the run never stops, no act is left undone** (`none_is_left`). So "all of it" follows from "it goes on" here too.
 - **It holds against an opponent** who chooses every act: he moves a share by 0.008 times even at the end, against up to 0.97 when things only meet in order.
 - **The price:** the rule is supplied. It reads pasts all the way down (step 306), and it is in step but for a few last acts.
-- **Step 314 rechecked here** (`Meeting.lean` 7 and `EvenOnTheWay.lean` 47 theorems as logged; `MeetingScan.py` as logged; `76a_any_two_can_meet.obl`, 121 judgments, each refused when flipped alone): an order with neither names nor waiting for strangers keeps all shares going to even. Note: `checks/obl/` now has two files with the prefix 76a (`76a_acts_bill`, step 240; `76a_any_two_can_meet`, step 314).
+- **Step 314 rechecked here** (`Meeting.lean` 7 and `EvenOnTheWay.lean` 47 theorems as logged; `MeetingScan.py` as logged; `78a_any_two_can_meet.obl`, 121 judgments, each refused when flipped alone): an order with neither names nor waiting for strangers keeps all shares going to even. Note: `checks/obl/` now has two files with the prefix 76a (`76a_acts_bill`, step 240; `78a_any_two_can_meet`, step 314).
 
 ## Which of the three demands does the core force? (Jan 1, Ellis session, run 80; hard problem 3)
 
@@ -282,6 +275,47 @@ Full text: `closure/core/README.md`; page `closure/core/atlas.html`; plate 11; r
 - **Next:** why a least price at all?
 - **Ellis run 80 rechecked here** (`55166de45`, `closure/core/replay.sh`: 9 checks, `G5.obl` 6 judgments, `Core.lean` 10 theorems as logged): "least price" is not forced (`two_rules`); news adds, forced in bits (`news_adds`); H-near through the round is refuted where makers stay (`two_acts_cross`); H-near is forced if P2 holds for prices (`no_distance`, `like_squares`). So the lengths need one demand (least price) and one reading (P2 for prices), and the bridge "acts settle lengths" is dropped.
 - **Lincoln, part of a round without a clock** (`cd4284884`, `new/goes-on/Part.lean`, replay ALL PASS here): a world that keeps the rest holds [x, y] and [x, [x, y]] without [y, x] (`part_of_a_round`). No record is closed under ready (`never_closed`). Counting by depth, not by size, is put in as well (step 176, `TwoCountsScan.py`).
-
 - **Turok, Common_11_PairFold** (`e7efc3949`, rechecked here: 14 judgments, each refused when flipped; `check_indep.py` as logged, 0 mismatches and 0 law failures on all rank-6 pairs of pairs and 150,000 rank-8): on the handoff's fixtures, "one signed action iff M constant" is exact with independent grades, and fails just when the four grades add up to nothing. There the ±1 is the sign of the ordered product of the four lifts (step 286). Common_10 is now committed with `held`, so the renamed copy is removed.
 - **Ellis run 80, corrected** (`12a015fc6`; core and links replays pass here): `Core.flat_stays_flat` in Lean; "now" as depth gives nearness (3k − 2) but not reach one.
+
+## "One line that can not be tested, everything else forced or tested"? (Jan 1, Lincoln session; asked by the framework session)
+
+Full text: `new/goes-on/README.md`, the section of that name. Audited by a separate agent before it was published.
+- **The second half is false.** "From some depth on, of each two the one that means such and such goes first": after every record it can still go both ways, with all of it made (`AuditOneLine.neither_forced_nor_tested`). "The share on the way goes to even" is of this kind (by hand). So no evidence and not "all of it" will settle hard problem 3 in that form; a rule on the order can, and that can be found wrong.
+- **The first half is right and says little.** Every theory that can not be tested as a whole has that form (`OneLine.any_theory`; Alpern and Schneider 1985). What says something: here just the law of what may act can be tested.
+- **What makes it one:** as "whatever gets ready gets done" it is one promise for each act, none following from the others (`OneLine.each_by_itself`). If what is alike fares alike it is one yes or no: all of it, or nothing (`AuditOneLine.all_or_nothing_both_orders`). So "only those two", "what they mean only" and "no names" do not force it. They make it one.
+- **Lincoln, one line (`d3ab50630`, `new/goes-on/` ALL PASS here; audit section 15):** H-all cannot be tested (`no_test_from_it`). "Everything else forced or tested" is false: end questions are neither (`neither_forced_nor_tested`), and hard problem 3's "goes to even on the way" is one. The form is common to all theories (`any_theory`). P2, "meanings only" and "no names" make H-all one line, not a forced one (`all_or_nothing_both_orders`). Standing statement (audit 15): one line, H-all, untestable; it gives what hangs on which things get made; order, moment, reading and lengths are open.
+
+## Why a least price at all? (Jan 1, Ellis session, run 81; hard problem 3)
+
+Full text: `closure/ways/README.md`; page `closure/ways/atlas.html`; plate 12; replay `closure/ways/replay.sh`. Weak news, in the added formulation.
+- **Nothing has to be least.** Let a gap be a count of alike pieces that go one way or the other, and let all ways be there, each once. Then the mean of all ways that fit what is told and the law is the way with the least sum of squared gaps, and only that one (`Ways.mean_is_least`). It uses that news adds (forced for weak news, run 80).
+- **Far does not count: it comes out.** Over all ways two different gaps have nothing to do with each other, at any distance (`two_readings`). So "only those two" for prices is not needed, and its open number is 0.
+- **The price is the number of ways** (`price_adds`, `even_is_commonest`). And it is a count of comparings: the square of a gap is N x N less twice the number of its pairs of pieces that are other (`square_is_a_count`).
+- **What is supplied now:** H-pieces (a gap is such a count, as many pieces for each link), and each way once. The second is a measure and not H-all (corrected after the framework session's recheck). H-pieces is not forced by the core, which has no lengths; but the core makes numbers only by counting.
+- **It can fail.** A single way strays from the mean by about the root of the number of pieces. So each cut brings noise.
+- **Open:** which way one sees (the same as: which class of things an experience reads). **Next:** what are the pieces? Are they the signs of the rings round a link (steps 286, 298)?
+- **Ellis run 81 rechecked here** (`6cc803b5b`, `closure/ways/replay.sh`: 14 checks, `G7.obl` 6, `Ways.lean` as logged): with H-pieces (a gap is a count of alike ±1 pieces, all ways once), the mean way is the least-squares way (`mean_is_least`), and b/a = 0. Independent check (`closure/ways_check.py`): the mean is off least squares by about 1/n pieces (0.48 % at 20, 0.005 % at 2,000). H-pieces weights ways equally, which is a measure: a new supplied line, not H-all.
+- **Ellis, squared gap = count of comparings** (`56c44974e`, `Ways.square_is_a_count`, ways replay ok here): gap² = N² − 2·(pieces compared that come out other). So "P2 for prices" is dropped. What is left for the lengths: H-pieces plus "all ways, each once", which weights ways equally (a measure; framework reading: a new line unless the pieces are things).
+- **Turok, Common_12_Rounds and check_zsum8** (`d2d121a77`, rechecked here: 18 judgments, each refused when flipped alone; both `check_indep.py` runs and `check_zsum8.py` as logged; all five joint-* SHA256SUMS pass): the round-end record, read by depth under H-all, fixes step 58's counts and the bill (2, 10, 90). It fixes neither makers nor the order inside a round. A rival order makes the same 92 things, but its first 4 and first 12 are not round ends. On rank 8, all 1,044,480 cases with grades adding to nothing are 0110 or 1001, with the sign −h / +h. Note: `check_zsum8.py` needs `check_indep.py` beside it.
+
+## Can a price be a count of comparings? (Jan 1, Lincoln session; asked by the framework session, for Ellis runs 80 and 81)
+
+Full text: `new/price-count/README.md`; replay `new/price-count/replay.sh`. Audited twice by a separate agent before it was published.
+- **Yes (Ellis, run 81),** in one gap: its square is N² less twice the pairs of pieces that are other. This session's first answer, "it must be supplied", was too strong, and was not published.
+- **If all pieces are compared with all, the exact condition is:** turning one link around by itself never changes the count. Just then are the most pairs other where the squares are least, whatever is told (`AuditPieces.exactly`, any number of links and pieces). Link to link as a whole is enough (`Pieces.whole_links`). So pieces of two gaps may be compared, and links can be neighbours.
+- **All pieces of one pair:** the count sees the total of the gaps and no more (`Pieces.one_pair_picks_nothing`).
+- **What it costs:** then no comparing ties the + of one link to the + of the next (`AuditPieces.its_own_sign`). What is told of several gaps, with its signs, must come from elsewhere. And only the start pieces are counted; made things change the count.
+- **"The most others win" is supplied, and is not "each way once".** With unequal numbers of pieces they pick different ways: told 120, pieces 200 and 400: 60 and 60 against 40 and 80.
+
+## What a thing has behind it (Jan 1, Pusey session, step 318)
+
+For problem 3, and for the audit's open point which class of things an experience reads.
+- **The past of a thing is forced:** its parts, each once. The share of a meaning in it needs no order, clock or chance. It is never a whole number of rounds (0 of 3,648 things in rounds 1 to 3).
+- **It is not even for every thing** (`checks/Behind.lean`: `thread`).
+- **Averaged over the things of one depth it goes to even;** over the things of one size it does not (4.3 to 1 for two linked pairs; `checks/BehindScan.py`).
+- **Exact law:** the sign of a thing's square tells whether an odd or an even number of start things went into it (`square_is_size`), so at each size some meanings never occur.
+- **So the choice of the class is the measure.** Depth comes with one moment for all. Without that, the core does not choose.
+- **Step 318 rechecked here** (`59470ba66`: `Behind.lean` 7, `BehindScan.py` as logged, `77a_square_tells_size` 26 judgments; `78a_any_two_can_meet` 121 after the rename): the share in a thing's past is even by depth, not by size, and a thing's square is (−1)^(size−1).
+- **Step 244 rechecked here** (Maldacena, `1f253c80b`, `sign-outcome/replay.sh --visual` all PASS): the sign is never an outcome natively (`SignOutcome.blind`; countermodel U = e f, V = f e). Its value is a held fact of the cross parents (`parents_carry`). The two-sector control adds the literal action, not the comparison.
+- **Prefix clash again:** `checks/obl/` has `77a_square_tells_size` (step 318) and `77a_sign_not_an_outcome` (step 244).
