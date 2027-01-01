@@ -3,7 +3,7 @@ Data read with git from commit 4c81047f: new/fork-beal/after/joint/common/inputs
 label tables on 64 inputs, one-based in the pinned order). The chart, actors, D and F are as printed in REPORT.md
 sections 4, 7 and 10. No peer code is run."""
 import sys; sys.dont_write_bytecode = True
-import os, json, itertools, subprocess, functools
+import os, re, json, itertools, subprocess, functools
 from fractions import Fraction as Fr
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); C19 = '4c81047f170bcc0ee74dfa3381156a393cdfd3c2'
 ok_all = True
@@ -250,6 +250,74 @@ def some_update(code, hd):
     return len({(tag(x), code(x), LAB[8][x]) for x in range(64)}) == 64 and all(seen_.setdefault((tag(x), code(x), hd(x)), code(Dx[x])) == code(Dx[x]) for x in range(64))
 report("section 9.1: the scratch loader [1056] + [540][14464] costs one product and admits an update under either successful hint",
        some_update(q3, hints[1]) and some_update(q3, hints[2]))
+
+# ---- the common audit, sections 2 and 3 (common/README.md), and the bill of section 10 ----
+aud = blob('new/fork-beal/after/joint/common/README.md')
+report("source: the common audit states the hit masks 15,18,33,11,8, the parity mask 63, the six sets (720 words), the printed table and the installed six- and seven-turn words",
+       all(k in aud for k in ('$15,18,33,11,8$', 'mask 63', 'exactly six sets, or 720 ordered words', '$258178687/293395200$', '$844,474,489,260,180,960$', 'actor $719$', '$U=377186465/377213922$', '$U=6042931/6799104$')))
+trace = lambda x, word: tuple(B(a, x) for a in word)
+masks = [sum(B(a, 1 << i) << i for i in range(6)) for a in acts]
+odd5 = [cc for cc in range(1, 32) if bin(cc).count('1') % 2]
+sets6 = [S for S in itertools.combinations(odd5, 5) if all(bin(a & b).count('1') % 2 == 0 for a, b in itertools.combinations(S, 2))]
+words6 = [[functools.reduce(lambda u, v: u ^ v, [acts[i] for i in range(5) if cc >> i & 1], 0) for cc in S] for S in sets6]
+same_transport = all(functools.reduce(lambda y, a: T(a, y), list(pw), x) == functools.reduce(lambda y, a: T(a, y), acts, x)
+                     for w in words6 for pw in itertools.permutations(w) for x in range(64))
+par63 = lambda x: bin(63 & x).count('1') % 2
+report("common 2: the hit masks of the printed word are 15, 18, 33, 11, 8; its trace has 32 values with kernel {0, 51}; every record splits some pair x, x+51; the orthonormal odd coefficient sets are exactly six, all 720 ordered words give the printed transport, and for all of them the moved parity is mask 63",
+       masks == [15, 18, 33, 11, 8] and [x for x in range(64) if trace(x, acts) == (0,) * 5] == [0, 51] and len({trace(x, acts) for x in range(64)}) == 32
+       and all(any(LAB[f][x] != LAB[f][x ^ 51] for x in range(64)) for f in range(17)) and len(sets6) == 6 and same_transport
+       and all(sum(trace(x, w)) % 2 == par63(x) for w in words6 for x in range(64)))
+def Ucells(key):
+    cells = {}
+    for x in X: cells.setdefault(key(x), []).append((-1) ** h(x))
+    return sum(Fr(len(v), 512) * (1 - Fr(sum(v), len(v)) ** 2) for v in cells.values()), cells
+ev = [x for x in X if par63(x) == 0]; od = [x for x in X if par63(x) == 1]
+u16, c16 = Ucells(lambda x: (LAB[15][x], par63(x)))
+report("common 2: the parity holds 120/120 phases on even and 136/136 on odd; beside every one of the 17 records it breaks the crossing; record 16 comes closest at U = 377186465/377213922, with a joint cell of 83 positives and 84 negatives",
+       (sum(1 for x in ev if h(x) == 0), sum(1 for x in ev if h(x)), sum(1 for x in od if h(x) == 0), sum(1 for x in od if h(x))) == (120, 120, 136, 136)
+       and all(any(sum(v) != 0 for v in Ucells(lambda x, f=f: (LAB[f][x], par63(x)))[1].values()) for f in range(17))
+       and u16 == Fr(377186465, 377213922) and any(sorted([v.count(1), v.count(-1)]) == [83, 84] for v in c16.values()))
+m1 = sum(par63(lin(D, 1 << i)) << i for i in range(6)); m2 = sum(par63(lin(D, lin(D, 1 << i))) << i for i in range(6))
+rows_t = {k: [0, 0] for k in range(6)}
+for x in X: rows_t[sum(trace(x, acts))][h(x)] += 1
+Us = [Ucells(lambda x, w=w: sum(trace(x, w)))[0] for w in words6]
+lvl_ok = True
+for w in words6:
+    cnt = {}
+    for x in X: cnt.setdefault(sum(trace(x, w)), [0, 0])[h(x)] += 1
+    ks = sorted(cnt)
+    good = sorted(Ss for rr in range(len(ks) + 1) for Ss in itertools.combinations(ks, rr) if sum(cnt[k][0] for k in Ss) == sum(cnt[k][1] for k in Ss))
+    lvl_ok &= good == sorted([(), tuple(ks), tuple(k for k in ks if k % 2 == 0), tuple(k for k in ks if k % 2)])
+pr = [i for i, S in enumerate(sets6) if sorted(words6[i]) == sorted(acts)]
+report("common 2: fresh reissue on Dx and D^2x gives masks 15 and 12 (first and third XOR to 51); zero moves happen only at 0 and 51, and 0 is a present positive phase; the printed table is + 23,23,84,85,13,28 and - 0,36,91,100,29,0; the printed set uniquely maximizes U = 258178687/293395200 with the integer bill exposed; for all six sets the only balanced level sets of the bill are empty, full, even and odd",
+       (m1, m2, 63 ^ m2) == (15, 12, 51) and [x for x in range(64) if sum(trace(x, acts)) == 0] == [0, 51] and h(0) == 0 and 0 in X
+       and [rows_t[k][0] for k in range(6)] == [23, 23, 84, 85, 13, 28] and [rows_t[k][1] for k in range(6)] == [0, 36, 91, 100, 29, 0]
+       and len(pr) == 1 and Us[pr[0]] == max(Us) == Fr(258178687, 293395200) and Us.count(max(Us)) == 1 and lvl_ok)
+def run_w(word, x):
+    k = 0
+    for a in word: k += B(a, x); x = T(a, x)
+    return x, k
+six_w = [844, 474, 489, 260, 180, 960]; seven_w = six_w + [719]
+cells6 = {}
+for x in X: cells6.setdefault(run_w(six_w, x)[1], []).append((-1) ** h(x))
+U6 = sum(Fr(len(v), 512) * (1 - Fr(sum(v), len(v)) ** 2) for v in cells6.values())
+report("common 3: b = 960 is pure auxiliary and meets each actor; the six-turn word 844,474,489,260,180,960 agrees with the five on every clean start with even parity, differs on 512 of 1,024 full inputs, and its count is k + (k mod 2) with U = 6042931/6799104; adding 719 gives the five-turn map on all 1,024 inputs with even parity",
+       960 & 63 == 0 and all(B(960, a) for a in acts) and all(run_w(six_w, x)[0] == run_w(acts, x)[0] and run_w(six_w, x)[1] % 2 == 0 for x in range(64))
+       and sum(run_w(six_w, x)[0] != run_w(acts, x)[0] for x in range(1024)) == 512 and all(run_w(six_w, x)[1] == run_w(acts, x)[1] + run_w(acts, x)[1] % 2 for x in range(64))
+       and U6 == Fr(6042931, 6799104) and all(run_w(seven_w, x)[0] == run_w(acts, x)[0] and run_w(seven_w, x)[1] % 2 == 0 for x in range(1024)))
+seam = blob('new/fork-beal/after/joint/Seam.obl'); sl = seam.split('\n')
+isj = lambda l: re.match(r'^\s*(prove|refute)\b', l)
+sports = [q.strip() for q in re.search(r'port \[(.*?)\]', seam).group(1).split(',')]
+sD = json.loads(re.search(r'compare = (\[\[.*?\]\])', seam).group(1)); spi = [sports.index(f'p{i}') for i in range(10)]; svi = [sports.index(f'v{k}') for k in range(6)]
+Jv = lambda v: functools.reduce(lambda u, w: u ^ w, [cols10[i] for i in range(10) if v >> i & 1], 0)
+report("section 10 bill, counted in the pinned Seam.obl: 1,062,346 bytes; 30,730 turns; 273 changes (273 x 512 = 139,776 scalar products); 18,975 profile XORs, 1,810 read XORs and 69 XORs inside judgments; 88 comparisons; 69 force and 53 coverage judgments; its table is the ten-column form with residents 14, 13, 11, 7, 16, 32",
+       len(seam.encode()) == 1062346 and seam.count('turn(') == 30730 and seam.count('change(') == 273 and 273 * 512 == 139776
+       and sum(l.count('other(') for l in sl if not l.startswith('read ') and not isj(l)) == 18975
+       and sum(l.count('other(') for l in sl if l.startswith('read ') and not isj(l)) == 1810
+       and sum(l.count('other(') for l in sl if isj(l)) == 69 and seam.count('compare(') == 88
+       and len(re.findall(r'^\s*(prove|refute)\s+force\(', seam, re.M)) == 69 and len(re.findall(r'^\s*(prove|refute)\s+covers\(', seam, re.M)) == 53
+       and [sum(sD[spi[j]][spi[i]] << j for j in range(10)) for i in range(10)] == cols10
+       and [sum(sD[svi[k]][spi[i]] << i for i in range(10)) for k in range(6)] == [Jv(v) for v in (14, 13, 11, 7, 16, 32)])
 
 # ---- section 11: reversal of the issuance order ----
 starts = X

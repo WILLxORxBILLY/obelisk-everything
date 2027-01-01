@@ -102,7 +102,21 @@ Short commit names in this file stand for the full ones above. The peer `.js` an
 - **One product to load.** No valid code is affine in the 14 loader wires.
 - **A cheap load costs more per step.** For all 8,192 first factors of a one-product load, no valid code has a toggle among the 28,304 two-product classes.
 - **Conclusion.** The joint price is at least min(1 + 3k, 2 + 2k) = 2 + 2k, and the construction attains it. The one-product scratch loader admits an update under either hint. | derived | `r19_tape.py` |
-| E9 | Section 10's 273 shared changes, and section 7.3's parity masks over the 720 shortest words. | not rechecked | open for this lane |
+| E9 | Section 7.3 and the common audit, sections 2 and 3:
+- hit masks 15, 18, 33, 11, 8, with trace kernel {0, 51}, and no record is a function of the trace;
+- exactly six orthonormal odd coefficient sets (720 words), all with the printed transport and moved parity mask 63;
+- parity counts 120/120 and 136/136, failing beside all 17 records, with record 16 at U = 377186465/377213922 and its 83/84 cell;
+- reissue masks 15 and 12, and zero moves only at 0 and 51;
+- the printed table, and the unique maximum U = 258178687/293395200;
+- only parity-type balanced level sets;
+- the six-turn repair (even parity on clean starts, differing on 512 of 1,024, count k + (k mod 2), U = 6042931/6799104) and the seven-turn full extension with 719.
+
+Section 10's bill, counted in the pinned `Seam.obl`:
+- 1,062,346 bytes, 30,730 turns and 273 changes (139,776 scalar products);
+- 18,975 profile XORs, 1,810 read XORs and 69 inside judgments;
+- 88 comparisons, and 69 force and 53 coverage judgments;
+- its table is the ten-column form with the six residents. | derived | `r19_tape.py` |
+| E10 | That six (or seven) fixed turns are necessary for the parity repair, and the three-product cost of the repaired count. | not rechecked (written proofs) | open for this lane |
 
 ## F. Blueprint 20 (B20)
 
@@ -142,7 +156,7 @@ Short commit names in this file stand for the full ones above. The peer `.js` an
 Nothing here stipulates a physical reference, an occurrence scheduler, a probability law or a Hilbert geometry. Where a reference or a record appears, it is marked **supplied**.
 
 **Open for this lane.**
-- E9 and F5: Report 19's bill of 273 shared changes and its 720-word parity masks, and the bank costs of Blueprint 20.
+- E10 and F5: the necessity halves of Report 19's parity repair, and the bank costs of Blueprint 20.
 - A signed structure that the fixtures themselves supply. Section K shows that resident uniformity leaves only two structures, and that neither makes the actual receipts valid parents.
 
 ## K. The native acceptance battery (second pass, Jan 1, 2027)
