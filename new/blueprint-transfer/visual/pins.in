@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><title>Blueprint 24 · Before the fault</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{background:#f4f7f6;font:16px/1.48 system-ui,sans-serif;color:#152f42;margin:0}main{max-width:960px;margin:auto;background:white;padding:clamp(12px,3vw,32px)}header{font-size:13px;letter-spacing:2px;color:#06695d;font-weight:700}h1,h2{font:normal clamp(27px,4vw,38px)/1.16 Georgia,serif;margin:.6em 0 .3em}h2{font-size:24px}p{margin:.6em 0}label{white-space:nowrap;display:inline-block;margin:5px 14px 5px 0}input{accent-color:#007266}section{background:#eaf3f2;padding:10px 14px;margin-top:18px;border-radius:6px}#prices,.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#prices div{padding:10px;flex:1;min-width:110px;background:#122f44;color:#fff;border-radius:5px;font-size:14px}#prices strong{display:block;font:normal 30px Georgia;color:#a7f0db}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:7px 4px;text-align:center;border-bottom:1px solid #d3dfdf}th:first-child{text-align:left;width:34%;font-size:14px}td{background:#f1f4f5;color:#667985}td.active{background:#d1ede7;color:#064c48}td.chosen{background:#086a5e;color:white}tfoot th{border:0}tfoot .peak{color:#a23a12}select{max-width:100%;font:inherit;background:white;color:#142e43;border:1px solid #759297;border-radius:5px;padding:6px}button{padding:6px 13px;background:white;color:#086a5e;border:1px solid #086a5e;border-radius:5px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#086a5e;color:white}#read{font:16px/1.65 ui-monospace,monospace;overflow-wrap:anywhere}small{display:block;color:#496072;font-size:14px;margin-top:10px}#rule{border-left:3px solid #b8612d;padding:1px 12px} @media(max-width:500px){th:first-child{font-size:12px}td{font-size:14px}#prices div{font-size:13px}#prices strong{font-size:25px}main{padding:12px}section{padding:10px}label{white-space:normal}}
+</style><body><main>
+<header>OBELISK / 24 &nbsp; · &nbsp; SIGNED MEMORY</header>
+<h1>What must be saved before the fault?</h1>
+<p>At grade 128 the bank can be at 15 unfinished prefixes or 44 completed histories. The initial target sign is unknown. Select the permitted late changes. A clean return is always allowed.</p>
+<section><label><input type=checkbox id="x" checked> Target alone</label><label><input type=checkbox id="w" checked> Witness alone</label><label><input type=checkbox id="b"> Both together</label></section>
+<div id="prices" aria-live="polite"></div>
+<h2>Which demands could produce the same pins?</h2>
+<p>Each column gives a possible pair of observed signs for X and WA⁻¹. The entries count compatible restoration demands grouped by clean signs. A demand can appear in several columns.</p>
+<table><thead><tr><th>Clean pair</th><th>00</th><th>01</th><th>10</th><th>11</th></tr></thead><tbody id="matrix"></tbody><tfoot id="tot"></tfoot></table>
+<p id="rule"></p>
+<section><strong>Inspect one native code</strong><div class="controls"><select aria-label="History and entry sign" id="hist"></select></div>
+<div id="obs" class="controls"></div><p id="read" aria-live="polite"></p></section>
+<small>0 means positive, 1 negative. Green cells show possible observations, with the inspected row in dark green. The colour numbers are those of the eight native encoding tables. Their numbering can differ from the equivalent packed service. A pop uses no issued previous letter.</small>
+</main><script>
+'use strict'
+const entries=@@, $=s=>document.getElementById(s), pair=n=>n.toString(2).padStart(2,"0"), signs=["00","01","10","11"]
+const name=d=>(d.h||"Start")+" · initial "+(d.u?"−":"+")+" · rank "+d.k
+entries.forEach((d,i)=>$("hist").add(new Option(name(d),i)))
+$("hist").value=String(entries.findIndex(d=>d.h==="ABCDEDABC"&&!d.u))
+function refresh(which){
+ const m=+$("w").checked+2*$("x").checked+4*$("b").checked,D=[0,1,2,3].filter(x=>!x||m&(1<<(x-1)))
+ const a=entries.map(d=>({...d,c:d.codes[m],s:(d.h.length==9?D:[0]).map(n=>n^d.f)}))
+ const choice=a[+$("hist").value],v=choice.s.includes(which)?which:choice.s[0]
+ const rows=[0,1,2,3,4,7],marks=[0,1,2,3],n=Math.max(...a.map(r=>r.c))+1
+ const load=marks.map(z=>a.filter(r=>r.s.includes(z)).length),high=Math.max(...load)
+ $("prices").innerHTML=[[high,"Peak at one pair"],[n,"Codes before noise"],[n-high,"Extra codes"],[Math.ceil(Math.log2(n)),"Bits beyond pins"]].map(([t,d])=>"<div><strong>"+t+"</strong>"+d+"</div>").join("")
+ const row=r=>r.f+(r.h.length===9?0:4)
+ $("matrix").innerHTML=rows.map(i=>"<tr><th>"+(i<4?"Complete ":"Proper ")+pair(i%4)+"</th>"+marks.map(j=>{let k=a.filter(r=>row(r)===i&&r.s.includes(j)).length;return '<td class="'+(k?(row(choice)===i?'chosen':'active'):'')+'">'+(k||"·")+"</td>"}).join("")+"</tr>").join("")
+ $("tot").innerHTML="<tr><th>At these pins</th>"+load.map(x=>'<th class="'+(x===high?'peak':'')+'">'+x+"</th>").join("")+"</tr>"
+ $("rule").textContent=D.length===3?"Every pair of three-cell supports overlaps. All 88 complete demands therefore need different codes before the observation. At most "+high+" demands meet at any one pair.":D.length===4?"Each completed demand occupies all four outcomes. Another 15 codes serve both unfinished groups, whose clean observations differ.":"Complete demands have identical or disjoint supports. Number each group separately, then place the unfinished demands in unused cells at their own pair."
+ $("obs").replaceChildren(...choice.s.map(t=>{const l=document.createElement("button");l.textContent="Read "+pair(t);l.setAttribute("aria-pressed",String(t===v));l.onclick=()=>refresh(t);return l}))
+ const same=a.filter(r=>r.c===choice.c),q=same.filter(r=>r.s.includes(v))
+ if(q.length!==1||q[0]!==choice)throw Error("nonunique")
+ $("read").textContent="Code "+choice.c+" → "+same.length+" possible demand"+(same.length===1?"":"s")+". With "+pair(v)+" → "+name(q[0])+". "+(choice.h?"Pop "+q[0].h.slice(-1)+" → "+(q[0].h.slice(0,-1)||"root")+".":"Already at root.")
+ return [high,n]
+}
+document.querySelectorAll("input,select").forEach(f=>f.onchange=()=>refresh());refresh()
+</script></body></html>

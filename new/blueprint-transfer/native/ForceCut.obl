@@ -1,0 +1,14 @@
+model Decision {
+ port [a,b]
+ compare = [2,1]
+}
+read bare = [0,0,0,0]
+read genuine = [1,0,0,0]
+read committed = [1,0,0,0]
+read sameProfile = [1,1,0,0]
+refute covers(bare,genuine)
+refute covers(sameProfile,genuine)
+prove covers(committed,genuine)
+prove force(committed,1,genuine,1)
+refute force(bare,0,genuine,1)
+refute force(bare,0,genuine,0)
