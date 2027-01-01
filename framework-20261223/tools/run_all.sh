@@ -107,6 +107,9 @@ done
 cp "$FW/checks/turok/joint-twist/TwistSign.lean" "$ML/TwistSign.lean" && out=$(cd "$ML" && timeout 1800 lake env lean TwistSign.lean 2>&1); rc=$?
 echo "$out" | grep -q "error\|sorryAx" && rc=1
 report "checks/turok/joint-twist/TwistSign.lean (on 4.15)" $rc "error or sorry"
+cp "$FW/closure/ports/Converse415.lean" "$ML/Converse415.lean" && out=$(cd "$ML" && timeout 2400 lake env lean Converse415.lean 2>&1); rc=$?
+echo "$out" | grep -q "error\|sorryAx" && rc=1
+report "closure/ports/Converse415.lean (Turok's Converse, three-line port to 4.15)" $rc "error or sorry"
 
 # 3. the bridge to .obl's own Lean dictionary, rebuilt from the untouched collection file
 out=$("$FW/checks/build_obl_bridge.sh" "$ML" 2>&1); rc=$?
@@ -180,6 +183,8 @@ out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW
 report "closure/ways/replay.sh (Ellis run 81: the mean of all ways is the least-squares way)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/rings/replay.sh" 2>&1); rc=$?
 report "closure/rings/replay.sh (Ellis run 82: ring signs as pieces; all_is_even)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
+out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/twins/replay.sh" 2>&1); rc=$?
+report "closure/twins/replay.sh (Ellis run 83: a past is a pick by layers; each pick once is each thing once)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(LEAN="$(command -v lean)" OBL="$OBL" bash "$FW/coherent-source/replay.sh" 2>&1); rc=$?
 report "coherent-source/replay.sh (step 232, Maldacena session)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" bash "$FW/../new/primitive-closure/replay.sh" --no-browser 2>&1); rc=$?
@@ -192,6 +197,8 @@ out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" bash "$FW/../new/in-pla
 report "new/in-place/replay.sh (Lincoln: Origin's square)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" bash "$FW/../new/price-count/replay.sh" 2>&1); rc=$?
 report "new/price-count/replay.sh (Lincoln: when a price is a count of comparings)" $rc "$(echo "$out" | tail -1)"
+out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" bash "$FW/../new/which-class/replay.sh" 2>&1); rc=$?
+report "new/which-class/replay.sh (Lincoln: which class, and clocks)" $rc "$(echo "$out" | tail -1)"
 out=$(bash "$FW/primitive-closure/replay.sh" 2>&1); rc=$?
 report "primitive-closure/replay.sh (step 282: closure of one contact, odd rings, waiting, .obl and Lean if set)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(bash "$FW/nine-roles/replay.sh" 2>&1); rc=$?
