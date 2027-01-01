@@ -1,0 +1,18 @@
+model Writer { case 24 }
+read old = [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1]
+read rowbit = [0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1]
+read work = [0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,1,1,1]
+read shift = [0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0]
+read twist = [0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1]
+read archive = [0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1]
+read moved = [0,1,0,1,0,1,0,0,0,1,1,1,0,1,0,1,0,1,0,0,0,1,1,1]
+read on = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read hit = change(other(on,rowbit),shift)
+read phased = change(change(other(on,rowbit),twist),work)
+read result = other(phased,change(old,rowbit))
+prove force(on,1,other(result,archive),0)
+prove force(on,1,other(other(moved,hit),work),0)
+refute covers([rowbit,work,shift,twist],archive)
+refute covers([rowbit,old,work,twist],moved)
+prove derive([rowbit,moved,shift],work)
+prove force(rowbit,1,other(archive,old),0)

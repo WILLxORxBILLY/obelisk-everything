@@ -17,7 +17,7 @@ Indeed the eigenvector of the two identical rows is constant. Orthogonality is *
 
 ## Theorem 1 · A complete criterion at the floor
 
-Define a finite tracial realization by a density $K$, self-adjoint unitaries $S_a$ commuting with $K$ and satisfying $\operatorname{Tr}K S_a=0$, and a single channel $\Phi$. Let $\mathcal B_{k,d}$ be the **closure** of the following tables:
+Define a finite tracial realization by a density $K$, self-adjoint unitaries $S_a$ commuting with $K$ and satisfying $\operatorname{Tr}K S_a=0$, and a single channel $\Phi$. Let $\mathcal B_{k,d}$ be the **closure** of the tables given by
 $$
  \Phi((I+sS_a)K).
 $$

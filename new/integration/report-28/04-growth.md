@@ -14,7 +14,7 @@ Define $F$ on nonnegative reals by
 $$
  F_j(x)=\lim_{n\to\infty} f_j(\lceil n x\rceil)/n.
 $$
-Then the exact persistent dimension has the following exponent:
+The exact persistent dimension satisfies
 $$
  \boxed{\lim_{T\to\infty} \frac{\log_2 D_T}{T}=\log_2\lambda,\qquad
  \lambda=\inf_{x>0}\max_j F_j(x)/x_j.}

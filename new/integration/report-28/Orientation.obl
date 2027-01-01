@@ -1,0 +1,15 @@
+model Orientation { case 12 }
+read loc0 = [1,0,1,0,1,0,1,0,1,0,1,0]
+read loc1 = [0,1,1,0,0,1,0,1,1,0,0,1]
+read loc2 = [0,0,0,1,1,1,0,0,0,1,1,1]
+read flipped = [0,0,0,0,0,0,1,1,1,1,1,1]
+read axis = [0,0,0,0,1,1,0,0,0,0,1,1]
+read polarity = [0,1,1,0,0,1,0,1,1,0,0,1]
+read bug = [0,0,0,0,1,1,1,1,0,0,0,0]
+read on = [1,1,1,1,1,1,1,1,1,1,1,1]
+prove covers([loc0,loc1,loc2],axis)
+prove derive([loc0,loc1,loc2],polarity)
+refute covers([loc0,loc1,loc2],bug)
+prove derive([loc0,loc1,loc2,flipped],bug)
+prove force(flipped,0,other(bug,axis),0)
+prove force(flipped,1,other(bug,axis),"free")

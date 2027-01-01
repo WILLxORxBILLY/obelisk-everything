@@ -30,7 +30,7 @@ The reduction makes a **finite list** of full rational rate instances from one g
 
 ## 1 · Store the whole game in three reflections
 
-Number all question-answer events by $i=1,\ldots,N$. Let $m=2N+1$. Use formal self-adjoint involutions $S_0,S_1,S_2$ and put $U=S_1S_0$, $V=S_2S_0$. Define the following polynomials, with $x$ a question:
+Number all question-answer events by $i=1,\ldots,N$. Let $m=2N+1$. Use formal self-adjoint involutions $S_0,S_1,S_2$ and put $U=S_1S_0$, $V=S_2S_0$. Define the following polynomials, with $x$ a question.
 $$
  A=(2I-V^2-(V^*)^2)/4,\qquad
  F_i=(2I+U^{-i}(V+V^*)U^i)/4,\qquad

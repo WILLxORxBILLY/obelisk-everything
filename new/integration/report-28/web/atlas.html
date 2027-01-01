@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · The cost of a hidden past</title><style>
+:root{--fg:#102d3f;--fg2:#465f70;--a:#007970;--b:#ad4613;--c:#5856ae;--grid:#cadae0;--bg:#f3f6f6}*{box-sizing:border-box}body{background:#dce5e7;color:var(--fg);margin:0;font:16px/1.48 'Liberation Sans',Arial,sans-serif}nav{background:#0e2638;color:#fff}nav div,main{max-width:1280px;margin:auto}nav div,.row,footer,.tabs{display:flex;align-items:center;gap:12px}nav div{padding:14px 20px;gap:22px;overflow-x:auto;white-space:nowrap}nav b{margin-right:auto;font-size:14px;letter-spacing:2px}a{color:inherit;font-size:15px;text-decoration:none}a:hover{color:#69ebcf}
+article{margin:22px auto;background:#fff;padding:33px 42px 20px;box-shadow:0 2px 8px #19344610}
+header{padding-bottom:17px;border-bottom:1px solid var(--grid);margin-bottom:20px}header b,small,.cap,footer{font:12px/1.45 'Liberation Mono',monospace;letter-spacing:.1px;color:var(--fg2)}header b,.cap{text-transform:uppercase;letter-spacing:1.3px;color:var(--a);font-weight:bold}header b span{float:right;color:var(--fg2)}h1,h2,h3,p{margin:0}h1{font:normal 46px/1.13 'Liberation Serif',Georgia,serif;letter-spacing:-1.35px;margin:8px 0}h2{font-size:20px;line-height:1.2;letter-spacing:-.35px;margin-bottom:12px}p{max-width:84ch;color:var(--fg2)}section{display:grid;grid-template-columns:1.21fr 1fr;gap:30px}section>div{min-width:0}.even{grid-template-columns:1fr 1fr}
+button,select{font:inherit;font-size:14px;border-radius:5px;border:1px solid #bccbd2;color:var(--fg);background:white;padding:7px 11px;cursor:pointer}button:hover,select:hover{border-color:var(--a)}button[aria-pressed=true]{background:var(--fg);color:white;border-color:var(--fg)}.row{flex-wrap:wrap;margin-bottom:10px}.tabs{gap:5px;flex-wrap:wrap}label{font-size:14px;color:var(--fg2);display:block;margin:11px 0 0}output{float:right;color:var(--fg);font-weight:700;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--a);cursor:pointer}input:focus-visible,button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #d86825}
+.chart{width:100%;display:block;max-height:540px}svg{display:block;width:100%;margin:6px 0}canvas{width:100%;display:block;touch-action:none;cursor:grab;border-radius:6px}.inset{padding:16px 19px;background:#edf5f3;border-left:3px solid var(--a);margin:14px 0;font-size:15px}.inset p{margin-top:5px}.warn{background:#fcf2eb;border-color:var(--b)}
+.num{font:normal 31px/1.2 'Liberation Serif',Georgia,serif;letter-spacing:-.6px}.fact{padding:10px 0;border-bottom:1px solid var(--grid);display:flex;justify-content:space-between;align-items:center;gap:16px;font-variant-numeric:tabular-nums}.fact strong{text-align:right}.sub{font-size:14px}.c1{color:var(--a)}.c2{color:var(--b)}.c3{color:var(--c)}.split{display:flex;gap:16px}.split>*{flex:1}
+footer{justify-content:space-between;align-items:flex-start;border-top:1px solid var(--grid);margin-top:17px;padding-top:11px}footer span+span{text-align:right}.equation{font:21px 'Liberation Serif',Georgia,serif;color:var(--fg);padding:12px 0}.path{background:#102e40;color:#fff;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:15px 20px;margin-top:18px;border-radius:5px}.path small{display:block;color:#65e0c5;font-size:11px;letter-spacing:1px}.mono{font-family:'Liberation Mono',monospace;overflow-wrap:anywhere;font-size:14px}.over{font-weight:bold;color:#e4874e}.pin{font-size:13px;color:var(--fg2)}#wordview{min-height:68px;overflow-wrap:anywhere}#torus{background:#0e273a}.bar{padding:10px 14px;border-radius:5px;background:var(--bg);font-size:14px}#bill{white-space:normal}.tool{margin-left:auto}
+@media(max-width:890px){section,.even{grid-template-columns:1fr;gap:18px}article{padding:21px 16px;margin:0 0 14px}h1{font-size:34px}header b span{float:none;display:block}.path{grid-template-columns:1fr 1fr}.num{font-size:27px}.fact{font-size:14px}nav b{display:none}nav div{padding:12px 16px;gap:14px}footer{font-size:11px}small,.cap{font-size:11px}.tool{margin-left:0}.tabs button{padding:7px 9px}.row{gap:8px}}
+</style>
+<nav><div><b>◎ &nbsp; OBELISK &nbsp; / &nbsp; 28</b><a href="#chords">01 &nbsp; Geometry</a><a href="#rates">02 &nbsp; Rates</a><a href="#game">03 &nbsp; Three letters</a><a href="#proof">04 &nbsp; Evidence</a><button id="json">Data ↓</button></div></nav>
+<main>
+<article id="chords"><header><b>01 / The exact memory law <span>Integration 28 &nbsp; · &nbsp; Theorems 7–8</span></b>
+<h1>What a hidden past costs</h1><p>Two choices, two possible origins. Each colored chord joins the pure outputs of one choice. Where the chords meet determines how much of the same reversible memory both choices can use.</p></header>
+<section><div><div class="row"><div class="tabs" id="situations"></div></div>
+<canvas id="globe" width="1440" height="1010" role="img" aria-label="Rotatable Bloch sphere with the two line segments and their common density if present"></canvas>
+<div class="split"><label>Azimuth <output id="azv"></output><input id="az" type="range" min="-180" max="180" value="-32"></label><label>Elevation <output id="elv"></output><input id="el" type="range" min="-72" max="72" value="21"></label></div>
+<small>Drag to orbit · Solid discs are the known starting origin · Hollow discs are the other origin. The gold ring marks a unique intersection.</small>
+</div><div><h2>Minimum persistent dimension</h2><div id="bill"></div><div id="growth"></div>
+<label>Horizon T <output id="Tv"></output><input id="T" type="range" min="1" max="32" value="8"></label>
+<div class="inset" id="geometry"></div>
+<p class="sub">All commands share one terminal channel. Each unitary acts on every reachable depth. The nested construction needs no extra time label.</p></div></section>
+<div class="path"><div><small>01 &nbsp; CONTEXT</small>Same letter, two origins</div><div><small>02 &nbsp; SEPARATION</small>Orthogonal tags</div><div><small>03 &nbsp; INTERSECTION</small>Shared output density</div><div><small>04 &nbsp; PRICE</small>One common span</div></div>
+<footer><span>01 / 04 &nbsp; Two vertices · pure nonorthogonal pairs · all stops exact</span><span>Change the actual rays to change the price. Rotating the view does not.</span></footer></article>
+<article id="rates"><header><b>02 / The qubit calculation <span>Integration 28 &nbsp; · &nbsp; Theorems 5–6</span></b>
+<h1>Three prices for the same four rays</h1><p>The two choices vary the X or Y component of a qubit at common height b. Compare the order of arrival and the precision required of the terminal state. Every point in the left plot is on the pure boundary.</p></header>
+<section><div><h2>Growth exponents in bits per update</h2><div id="prices"></div>
+<label>Axial bias b <output id="bv"></output><input id="bias" type="range" min="1" max="99" value="60"></label>
+<div id="exact"></div><div class="inset"><strong>The missing angle</strong><p>For the pure pair, the optimal tag spaces meet at two principal angles. Their overlap magnitudes are 1 and b. The fair average has eigenvalues 0, ½, (1−b)/4 and (1+b)/4.</p></div>
+</div><div><h2>How much transverse signal fits one bit?</h2><div id="phase"></div>
+<label>Transverse fraction t / √(1−b²) <output id="tv"></output><input type="range" id="amp" min="0" max="100" value="100"></label>
+<div id="reading" aria-live="polite"></div><div class="row"><button id="reset">Historical pure pair</button><button id="full">Faithful test</button></div>
+<p class="sub">At b = 0 the same-choice states become orthogonal and one bit suffices. The plotted pure formula applies on the open interval 0 &lt; b &lt; 1.</p></div></section>
+<footer><span>02 / 04 &nbsp; Exact functions, rounded for display · perpendicular axes</span><span>The separate four-choice, two-qubit optimization remains open.</span></footer></article>
+<article id="game"><header><b>03 / The three-letter construction <span>Integration 28 &nbsp; · &nbsp; Theorem 4</span></b>
+<h1>When a third choice changes decidability</h1><p>Each destination accepts three commands. Their ordered products implement a shift and a phase test in the proof. The 13-position illustration encodes six events using mirrored copies of the same measurements.</p></header>
+<section><div><div class="row"><div id="modes" class="tabs"></div></div><div id="torus"></div>
+<label>Selected event i <output id="iv"></output><input id="event" type="range" min="1" max="6" value="1"></label>
+<div id="slot" class="bar"></div><small>The circle depicts a matrix representation. The decoder receives neither a location nor a proof word.</small>
+</div><div><h2>Test the actual matrix equations</h2><div class="cap">Required mass &nbsp; 1/13 &nbsp; · &nbsp; All defects &nbsp; 0</div>
+<div id="defects"></div><div class="inset" id="test"></div>
+<h2>What the general proof establishes</h2><div class="fact"><span>Two choices per destination</span><strong class="c1">Floor decidable</strong></div><div class="fact"><span>Three choices per destination</span><strong class="c2">No uniform decision</strong></div>
+<p class="sub" style="margin-top:12px">Using MIP* = RE, a finite list of rational faithful tables separates bounded overhead from exponential overhead. The output dimension d varies. The promised excess is d<sup>−180</sup> bits per update.</p>
+</div></section>
+<footer><span>03 / 04 &nbsp; Finite illustration with exact signed matrices of order 104</span><span>The theorem uses a family of games. The example tests the construction.</span></footer></article>
+<article id="proof"><header><b>04 / Replay laboratory <span>Integration 28 &nbsp; · &nbsp; physical and proof registers</span></b>
+<h1>One state has to answer every path</h1><p>On the left, a legal sequence consumes one internal blank per update. On the right, inspect all the word identities used to force shared matrix products in the six-event proof. These are different experiments.</p></header>
+<section class="even"><div><h2>Closed reversible writer</h2>
+<div class="row"><label>Destination <select id="dest"><option>+</option><option selected>−</option></select></label><label>Letter <select id="letter"><option>I</option><option selected>X</option><option>Z</option></select></label>
+<button id="step">Append</button><button id="again">Clear example</button></div>
+<div id="writer"></div><div id="stats"></div>
+<div class="inset"><strong>What gets reused</strong><p>The work qubit returns to its maximally mixed marginal. Its correlations with archived bits remain inside the machine. One internal queue position always carries the latest bit.</p></div>
+<small>Clearing resets this illustration. It is not a command of the service.</small>
+</div><div><h2>Every prefix of the terminal witness</h2>
+<div id="tree"></div><label>Prefix number <output id="wv"></output><input type="range" id="word" min="0" max="5415" value="5415"></label><div class="row"><button id="parent">Parent</button><button id="long">Deepest</button><button id="one">First edge</button></div>
+<div class="bar" id="wordview"></div><div class="fact"><span>Native path checks</span><strong>5,415 edges</strong></div><div class="fact"><span>Every native claim reversed</span><strong>17 rejected</strong></div>
+<p class="sub" style="margin-top:12px">The matrix identities and error estimates are mathematical arguments. Native checks cover the listed bit functions. The archive includes independent exact arithmetic and Lean controls.</p></div></section>
+<footer><span>04 / 04 &nbsp; Data embedded · no network or remote state</span><span>Obelisk &nbsp; / &nbsp; Portfolio and Atlas · December 21</span></footer></article></main>
+<script id="store" type="application/json">@@DATA@@</script><script>@@JS@@</script></html>
