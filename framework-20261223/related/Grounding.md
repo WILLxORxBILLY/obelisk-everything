@@ -922,6 +922,23 @@ The framework session's question for hard problem 2. Step 248.
 
 ---
 
+### Run AO. Is a thing's past, holding one twin, the carrier for the literal action?
+
+The framework session's lead for step 244's open item. Step 252.
+
+**Collision.** Step 244: no native run reads the sign of two enacted words, since V = -U turn every held thing alike. But the two enactments leave different pasts, and a past can hold [A, B] without [B, A].
+
+**Report.**
+1. *Twins are always opposite: the pick's same-or-opposite is one fixed answer.* [Lean: `PastCarrier.twins_opposite`; scan]
+2. *One world, one pick reading, two literal signs: the chart pair (V = -U) and 1, 2 / 4, 8 (V = U).* [Lean: `same_pick_two_literals`; `.obl` 81a]
+3. *The pick depends on the past chosen; over all 1,800 pairs every literal class gets both readings.* [Lean: `pick_depends_on_past`; scan]
+4. *Joined only through the contacts' own parents, the pick is the value (step 244).* [Lean: `local_is_value`; scan]
+5. *The braid sign (e f e against f e f) meets no pick.* [Lean: `braid_not_a_pick`; scan]
+
+**Outcome.** Countermodel: the past is the order record, not the carrier. The supplied item of step 244 stands.
+
+---
+
 ## Where each earlier result stands
 
 | Result | Register | In `.obl` | Supplied or outside |
