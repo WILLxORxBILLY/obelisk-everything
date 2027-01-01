@@ -1,0 +1,95 @@
+# Step 338. Two linked pairs as signed words, with e = a + c. A thing that holds a link of depth 1 and a link of depth 2, none inside the other. Turn none, one, the other, both: four things of one meaning, depth and size, and each way to give the two signs once. The sign of the whole turns with each.
+model Two {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+read nil = [0]
+word wa = word("XI")
+word wb = word("ZI")
+word wc = word("IX")
+word wd = word("IZ")
+word we = word("XX")
+m1 = enact(we, wd)
+m2 = enact(m1, wb)
+m3 = enact(we, wb)
+m4 = enact(m2, m3)
+# [[[e, d], b], [e, b]]: nothing turned
+read r1 = [enact(enact(m4, m4), "sign")]
+prove force(nil, 0, r1, 0)
+m5 = enact(wb, we)
+m6 = enact(m2, m5)
+# [[[e, d], b], [b, e]]: the link of depth 1 turned
+read r2 = [enact(enact(m4, m6), "sign")]
+prove force(nil, 0, r2, 1)
+m7 = enact(wb, m1)
+m8 = enact(m7, m3)
+# [[b, [e, d]], [e, b]]: the link of depth 2 turned
+read r3 = [enact(enact(m4, m8), "sign")]
+prove force(nil, 0, r3, 1)
+m9 = enact(m7, m5)
+# [[b, [e, d]], [b, e]]: both turned
+read r4 = [enact(enact(m4, m9), "sign")]
+prove force(nil, 0, r4, 0)
+m10 = enact(m1, we)
+m11 = enact(m10, wc)
+m12 = enact(m11, m3)
+# [[[[e, d], e], c], [e, b]]: nothing turned
+read r5 = [enact(enact(m12, m12), "sign")]
+prove force(nil, 0, r5, 1)
+m13 = enact(m11, m5)
+# [[[[e, d], e], c], [b, e]]: the link of depth 1 turned
+read r6 = [enact(enact(m12, m13), "sign")]
+prove force(nil, 0, r6, 0)
+m14 = enact(we, m1)
+m15 = enact(m14, wc)
+m16 = enact(m15, m3)
+# [[[e, [e, d]], c], [e, b]]: the link of depth 2 turned
+read r7 = [enact(enact(m12, m16), "sign")]
+prove force(nil, 0, r7, 0)
+m17 = enact(m15, m5)
+# [[[e, [e, d]], c], [b, e]]: both turned
+read r8 = [enact(enact(m12, m17), "sign")]
+prove force(nil, 0, r8, 1)
+m18 = enact(m3, wd)
+m19 = enact(m18, wb)
+m20 = enact(wa, wb)
+m21 = enact(m19, m20)
+# [[[[e, b], d], b], [a, b]]: nothing turned
+read r9 = [enact(enact(m21, m21), "sign")]
+prove force(nil, 0, r9, 1)
+m22 = enact(wb, wa)
+m23 = enact(m19, m22)
+# [[[[e, b], d], b], [b, a]]: the link of depth 1 turned
+read r10 = [enact(enact(m21, m23), "sign")]
+prove force(nil, 0, r10, 0)
+m24 = enact(wd, m3)
+m25 = enact(m24, wb)
+m26 = enact(m25, m20)
+# [[[d, [e, b]], b], [a, b]]: the link of depth 2 turned
+read r11 = [enact(enact(m21, m26), "sign")]
+prove force(nil, 0, r11, 0)
+m27 = enact(m25, m22)
+# [[[d, [e, b]], b], [b, a]]: both turned
+read r12 = [enact(enact(m21, m27), "sign")]
+prove force(nil, 0, r12, 1)
+m28 = enact(m20, we)
+m29 = enact(m28, we)
+m30 = enact(m29, m1)
+# [[[[a, b], e], e], [e, d]]: nothing turned
+read r13 = [enact(enact(m30, m30), "sign")]
+prove force(nil, 0, r13, 1)
+m31 = enact(wd, we)
+m32 = enact(m29, m31)
+# [[[[a, b], e], e], [d, e]]: the link of depth 1 turned
+read r14 = [enact(enact(m30, m32), "sign")]
+prove force(nil, 0, r14, 0)
+m33 = enact(we, m20)
+m34 = enact(m33, we)
+m35 = enact(m34, m1)
+# [[[e, [a, b]], e], [e, d]]: the link of depth 2 turned
+read r15 = [enact(enact(m30, m35), "sign")]
+prove force(nil, 0, r15, 0)
+m36 = enact(m34, m31)
+# [[[e, [a, b]], e], [d, e]]: both turned
+read r16 = [enact(enact(m30, m36), "sign")]
+prove force(nil, 0, r16, 1)
