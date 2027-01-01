@@ -1,9 +1,9 @@
 {
- "_note": "Agent-written texts for the twin worlds. 'claims' are node ids of dag.json, 'cites' are reader record ids; the page shows both word for word. 'adds' are the additions that tell the two worlds apart: a 'reading' makes the two faces differ, and a 'rule' leaves only one of the two worlds. That split is mine. Each addition is supplied, and nothing forces it. 'least' says what is known about whether a smaller one would do. 'free' lists the choices in the drawing that carry no fact. 'recomputed' says what tools/twins.py computed for the picture: that checks the picture, and it raises no evidence role.",
+ "_note": "Agent-written texts for the twin worlds. 'claims' are node ids of dag.json, 'cites' are reader record ids; the page shows both word for word. 'given' is what had to be added to the two primitives F1 and F2 before the question can be asked at all. 'omits' says what the face leaves out, so that nobody takes an equal face for more than it is. 'adds' are the additions that tell the two worlds apart: a 'reading' makes the two faces differ, and a 'rule' rules worlds out. 'out' lists the drawn worlds that the rule rules out. That split is mine. Each addition is supplied, and nothing forces it. 'least' says what is known about whether a smaller one would do. 'free' lists the choices in the drawing that carry no fact. 'recomputed' says what tools/twins.py computed for the picture: that checks the picture, and it raises no evidence role.",
  "O1": {
   "title": "The stopped world",
   "ask": "Does a next act happen?",
-  "lead": "One record, two worlds. Six acts were done, and each was allowed. In one world more acts follow. In the other, nothing follows. Whatever you read off the record, and whatever testable rule you add, both worlds pass.",
+  "lead": "One record, two worlds. Six acts were done, and each was allowed. In one world more acts follow. In the other, nothing follows. The record is the same. And every testable rule that the first world keeps, the second keeps too.",
   "worlds": [
    [
     "It goes on",
@@ -19,25 +19,29 @@
     "name": "A promise that it goes on",
     "node": "S-prog",
     "kind": "rule",
-    "leaves": 0,
     "text": "A law that says a next act always comes, and someone who issues it. No record can ever show that it is broken, so it cannot be tested. Alone it still lets any one act wait for ever.",
-    "least": "Not known in general. Beside it goes a rule on what may not wait. Four such rules are named, and none is the weakest.",
+    "least": "Not known in general. Beside it goes a rule on what may not wait, and four such rules are named. The audit reports that none is the weakest.",
     "cites": [
      "R14-12",
      "R17-28",
      "R45-18"
+    ],
+    "out": [
+     1
     ]
    },
    {
     "name": "Each two sooner or later compared, in both orders",
     "node": "AF-hall",
     "kind": "rule",
-    "leaves": 0,
     "text": "If each two others that are there sooner or later get compared, there is always a next act. The framework lane first claimed that its core decisions force this, and withdrew the claim within minutes.",
     "least": "Not shown to be least. Nothing shown so far forces it.",
     "cites": [
      "R36-08",
      "R36-09"
+    ],
+    "out": [
+     1
     ]
    },
    {
@@ -45,11 +49,13 @@
     "node": null,
     "role": "price",
     "kind": "rule",
-    "leaves": 0,
     "text": "Say which contacts will keep coming back, so that each pattern of endless waiting is escaped. In that model each promise that is enough implies this one.",
     "least": "Least in its own model: a fixed finite installation, and promises about which contacts recur. A written proof, reported.",
     "cites": [
      "R18-06"
+    ],
+    "out": [
+     1
     ]
    }
   ],
@@ -76,7 +82,9 @@
    "R26-05",
    "R18-01"
   ],
-  "recomputed": "The six acts of the record were generated and checked against the rules: two things that are there, other to each other, each ordered pair once, the less deep first. The same four pairs stand ready in both worlds when the record ends."
+  "recomputed": "The six acts of the record were generated and checked against the rules: two things that are there, other to each other, each ordered pair once, the less deep first. The same four pairs stand ready in both worlds when the record ends.",
+  "given": "Acts that make new things, and a record of them. The primitives F1 and F2 speak of neither.",
+  "omits": "Nothing. The second world is the first one, cut after six acts. So the two records are equal by construction. That is the whole argument."
  },
  "O2": {
   "title": "The exchanged bearers",
@@ -114,11 +122,13 @@
     "node": null,
     "role": "supplied",
     "kind": "rule",
-    "leaves": 1,
     "text": "If each call is known to be a single turn, the ordered output forces the exchange. So this rule leaves the world in which they changed places.",
     "least": "Enough in this closed model. Not shown to be least in general.",
     "cites": [
      "R45-03"
+    ],
+    "out": [
+     0
     ]
    },
    {
@@ -162,7 +172,9 @@
    "R18-38",
    "R35-09"
   ],
-  "recomputed": "Both ways of doing the call were run on the plane of three readings. All four rows agree, every call hits, and the bearers end as A B in one world and B A in the other."
+  "recomputed": "Both ways of doing the call were run on the plane of three readings. All four rows agree, every call hits, and the bearers end as A B in one world and B A in the other.",
+  "given": "Two bearers that are different from each other, slots that hold them, and calls. F1 and F2 speak of none of these. If nothing but the readings is real, the two worlds are one world. So the pair assumes that bearers are real.",
+  "omits": "Which bearer is in which slot. That is the question, so a face that showed it would answer it."
  },
  "O3": {
   "title": "The hidden sign",
@@ -232,7 +244,8 @@
   ],
   "free": [
    "Which of the four contacts changes the sheet. Only that it is an odd number of them is a fact.",
-   "Which of the two acts is called the reference."
+   "Which of the two acts is called the reference.",
+   "The sign of each lift. With any other choice the two acts are still opposite."
   ],
   "claims": [
    "P1-blind",
@@ -249,12 +262,14 @@
    "R40-03",
    "R41-15"
   ],
-  "recomputed": "Both orders were multiplied out with exact integers. The moves of the four marks are equal, the two acts are opposite, and half the sum and half the difference come out as the act and nothing, or nothing and the act."
+  "recomputed": "Both orders were multiplied out with exact integers. The moves of the four marks are equal, the two acts are opposite, and half the sum and half the difference come out as the act and nothing, or nothing and the act.",
+  "given": "A signed algebra over the marks, and one fixed lift for each contact. The comparison has no signs of its own.",
+  "omits": "The sign between the two acts. It is a fact about the pair: neither act has a sign by itself."
  },
  "O4": {
   "title": "The free schedule",
   "ask": "How much of each?",
-  "lead": "Ten meanings, one act at a time. Both worlds keep the same rules: each act is allowed, no pair is used twice, and the oldest waiting pair goes first, so each pair gets its turn. In one world the shares even out. In the other, one meaning goes to a half. What is asked for next is free, and that decides.",
+  "lead": "Ten meanings, one act at a time. In both worlds each act is allowed, no pair acts twice, and every pair gets its turn in the end. A meaning is asked for, and the pair that has waited longest for that meaning acts. In one world the shares even out. In the other, one meaning goes to a half. What is asked for next is free, and that decides.",
   "worlds": [
    [
     "The shares even out",
@@ -270,12 +285,15 @@
     "name": "A supplied order: rounds, or the repeat list",
     "node": "S-proc",
     "kind": "rule",
-    "leaves": 0,
-    "text": "Under either of the two pair processes a full inventory goes to equal shares, from every finite generating start, on a connected family that comparison tells apart, with more than three meanings.",
+    "text": "Under either of the two pair processes a full inventory goes to equal shares, from every finite generating start, on a connected family that comparison tells apart, with more than three meanings. Neither drawn world is made by such a process.",
     "least": "Whether one of the supplies is least is not shown in general.",
     "cites": [
      "R17-01",
      "R17-04"
+    ],
+    "out": [
+     0,
+     1
     ]
    },
    {
@@ -283,33 +301,40 @@
     "node": null,
     "role": "supplied",
     "kind": "rule",
-    "leaves": 0,
-    "text": "Then the shares are equal at each completed cut. Between two cuts they can still swing from nearly all of one meaning to nearly all of another.",
+    "text": "Then the shares tend to equal at completed cuts. Between two cuts they can still swing from nearly all of one meaning to nearly all of another. Both drawn worlds break this rule in most of their acts.",
     "least": "Not shown to be least, and it does not help between cuts.",
     "cites": [
      "R17-06"
+    ],
+    "out": [
+     0,
+     1
     ]
    },
    {
-    "name": "An order rule that reads the whole past, or chance",
+    "name": "A fixed ranking of the acts that reads whole pasts, or chance",
     "node": "MD-memory",
     "kind": "rule",
-    "leaves": 0,
-    "text": "For a stronger demand, near even shares at every moment. In the framework lane’s growing register a supplied order rule keeps them only if it reads the makers’ pasts without a bound, or uses chance.",
+    "text": "For a stronger demand: near even shares at every moment, whatever happens inside a level. In the framework lane’s growing register a supplied order rule does that only if it reads the makers’ pasts without a bound, or uses chance. Neither drawn world is made by such a rule.",
     "least": "Inside that class this answers the demand from both sides. It does not show that one rule is least.",
     "cites": [
      "R32-08",
      "R32-05"
+    ],
+    "out": [
+     0,
+     1
     ]
    }
   ],
   "conditions": [
    "A connected family that the start generates. Here: the ten pairs out of five points, other when they share one point.",
-   "Each new thing stays and can act. Each pair of things is used at most once.",
+   "Each new thing stays and can act. Each pair of things acts once.",
+   "In the end both worlds hold the same things. Only the order differs. Shares belong to an order, so they are a fact about the order and not about the set of things.",
    "There is no check that less deep partners go first."
   ],
   "free": [
-   "Which meaning gets the half, and that it is a half. Any shares can be reached.",
+   "Which meaning gets the half, and that it is a half. In the limit any shares can be reached.",
    "The order of the piles."
   ],
   "claims": [
@@ -325,6 +350,8 @@
    "R29-14",
    "R26-07"
   ],
-  "recomputed": "Both schedules were run act by act by the recipe of the source (its section B.3). Each act was checked. The dark piles are the shares after the last act that was run. The thin frames are the shares that the written proof gives for the limit."
+  "recomputed": "Both schedules were run act by act by the recipe of the source (its section B.3). A second program replays every act and counts the breaks of each rule: those counts are the face. The dark piles are the shares after the last act that was run. The thin frames are the shares that the written proof gives for the limit.",
+  "given": "Acts that make new things, makers that stay, each pair once, and an order of the acts. F1 and F2 speak of none of these.",
+  "omits": "The shares. Anyone who counts the things can see them. So this pair does not say that the shares are hidden. It says that the rules on the face do not fix them."
  }
 }

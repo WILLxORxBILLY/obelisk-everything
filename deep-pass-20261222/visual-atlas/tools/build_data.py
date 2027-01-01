@@ -168,8 +168,27 @@ def node_round(n, rnds, first):
 AUDIT_OF = re.compile(r'audits? (N\d+)')
 
 
+STORE = os.path.join(ATLAS, 'data', 'editions.json')
+SEEN = ('deep-pass-20261222/joint-audit-20270101', 'deep-pass-20261222/backfill-20261231', 'deep-pass-20261222/BACKFILL-20261231.md', 'deep-pass-20261222/STATE.md')
+
+
 def editions():
-    """Every committed edition of dag.json, oldest first: version, commit, what the commit says it did"""
+    """Every committed edition of dag.json, oldest first: version, commit, what the commit says it did. Read from git. data/editions.json keeps a
+    copy, and the build uses that copy when the git history is not there: in a shallow clone, or in a folder without git"""
+    have = jload(STORE) if os.path.exists(STORE) else dict(head=None, editions=[])
+    got = git_editions()
+    if not got or len(got) < len(have['editions']):
+        print('no full git history here: %d editions of dag.json read from data/editions.json' % len(have['editions']))
+        return have['editions']
+    c, _, subj = git('log', '-1', '--format=%H%x09%s', '--', *SEEN).partition('\t')
+    now = dict(head=dict(commit=c, subject=subj), editions=got)
+    if now != have:
+        with open(STORE, 'w', encoding='utf8') as f:
+            f.write('{"head":%s,\n"editions":[\n%s\n]}\n' % (json.dumps(now['head'], ensure_ascii=False), ',\n'.join(json.dumps(e, ensure_ascii=False, separators=(',', ':')) for e in got)))
+    return got
+
+
+def git_editions():
     out = []
     path = rel(os.path.join(AUDIT, 'dag.json'))
     for l in git('log', '--reverse', '--format=%H%x09%s', '--', path).splitlines():
@@ -287,7 +306,16 @@ def build_claims(recs, rnds):
         m = re.match(r'\| (.+?) \| (.+?) \| (.+) \|$', l) if inside else None
         if m and not m.group(1).startswith(('Lane result', '---')):
             novelty.append(dict(result=m.group(1), nearest=m.group(2), same=m.group(3), cites=cites(m.group(1)), at='%s:%d' % (rel(os.path.join(AUDIT, 'AUDIT.md')), i)))
-    verdict = next((l.strip('* ') for l in aud.splitlines() if l.startswith('**Verdict of this audit:')), '')
+    verdict, vline = next(((l.strip('* '), i) for i, l in enumerate(aud.splitlines(), 1) if l.startswith('**Verdict of this audit:')))
+    # how each countermodel was checked: read off the verdict itself. 'full' only if a claim that carries the verdict was rechecked in full
+    m = re.search(r'I rechecked those for (.+?)\. Those for (.+?) are written proofs', verdict)
+    if not m or 'under the existing primitives, none of the four is forced' not in verdict:
+        raise SystemExit('the verdict of AUDIT.md has new words: read it, and then change build_data.py')
+    did = dict(re.findall(r'(O\d) \(([^)]*)\)', m[1]))
+    full = {n['obligation'] for n in nodes if n['recheck'] == 'full' and any(e['source'] == n['id'] and e['target'] == 'Q' and e['kind'] == 'rests' for e in dag['edges'])}
+    evidence = {o: dict(state='full' if o in full else 'part', words=did[o]) if o in did else dict(state='none', words='') for o in ('O1', 'O2', 'O3', 'O4')}
+    if set(did) | set(re.findall(r'O\d', m[2])) != set(evidence):
+        raise SystemExit('the verdict of AUDIT.md does not name all four obligations')
     open_line = next((l for l in aud.splitlines() if l.startswith('**What stays open**')), '')
     want = set()
     for n in nodes:
@@ -301,6 +329,8 @@ def build_claims(recs, rnds):
     for f in sorted(os.listdir(HERE)):                     # records that the other views cite, listed in their reviewed text files
         if f.endswith('_notes.json') and f != 'claims_notes.json':
             want |= set(re.findall(r'"((?:R\d+|M)-\d+)"', read(os.path.join(HERE, f))))
+    if os.path.exists(os.path.join(ATLAS, 'RESULTS.md')):
+        want |= set(re.findall(r'\b(?:R\d+|M)-\d+\b', read(os.path.join(ATLAS, 'RESULTS.md'))))
     rmap = {r['id']: r for r in recs}
     cited = {i: rmap[i] for i in sorted(want) if i in rmap}
     finds = {}
@@ -313,17 +343,29 @@ def build_claims(recs, rnds):
                     if r['id'] in want and r['id'] not in cited:
                         finds[r['id']] = dict(id=r['id'], severity=r['severity'], section=r['section'], claim=r['claim'], problem=r['problem'], fix=r['fix'], at='%s:%d' % (rel(os.path.join(adir, f)), i))
     missing = sorted(w for w in want if w not in cited and w not in finds)
-    return dict(title=dag['title'], obligations=dag['obligations'], status=status, checks=checks, verdict=verdict, open=open_line, novelty=novelty, nodes=nodes, edges=edges, releases=releases, replies=[dict(r, group=k) for k in replies for r in dag[k]], history=hist, records=cited, findings=finds, unresolved=missing)
+    return dict(title=dag['title'], obligations=dag['obligations'], status=status, checks=checks, verdict=verdict, verdict_at='%s:%d' % (rel(os.path.join(AUDIT, 'AUDIT.md')), vline), verdict_short='Under the existing primitives none of the four obligations is forced', evidence=evidence, open=open_line, novelty=novelty, nodes=nodes, edges=edges, releases=releases, replies=[dict(r, group=k) for k in replies for r in dag[k]], history=hist, records=cited, findings=finds, unresolved=missing)
+
+
+def primitives():
+    """F1 and F2 in the words of the collection's foundations file, each with its place"""
+    base, out = '1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/', []
+    for f, pat in (('F1', r'(`U` is the collection of available items\.)'), ('F2', r'\|[^|]+\|[^|]+\| (.+?)\s*\|$')):
+        for i, l in enumerate(read(os.path.join(REPO, base, f, 'text.md')).splitlines(), 1):
+            m = re.match(pat, l)
+            if m and m[1].strip(' -') and m[1].strip() != 'Meaning':
+                out.append(dict(id=f, text=m[1].strip(), at='%s%s/text.md:%d' % (base, f, i)))
+    if [p['id'] for p in out] != ['F1', 'F2', 'F2', 'F2']:
+        raise SystemExit('F1 and F2 have new words: read them, and then change build_data.py')
+    return out
 
 
 def main():
     rnds = rounds()
     recs, files = build_records(rnds)
     claims = build_claims(recs, rnds)
-    deep = git('log', '-1', '--format=%H%x09%s', '--', 'deep-pass-20261222/joint-audit-20270101', 'deep-pass-20261222/backfill-20261231', 'deep-pass-20261222/BACKFILL-20261231.md', 'deep-pass-20261222/STATE.md')
-    sha, _, subj = deep.partition('\t')
+    sha, subj = (jload(STORE)['head'][k] for k in ('commit', 'subject'))          # written by editions() from git when the history is there
     ver = re.search(r'v(\d+)', subj)
-    meta = dict(deep_pass_commit=sha, deep_pass_version=int(ver.group(1)) if ver else None, deep_pass_subject=re.sub(r'^\[skip ci\] ', '', subj), rounds=rnds, readers=files, record_count=len(recs),
+    meta = dict(primitives=primitives(), deep_pass_commit=sha, deep_pass_version=int(ver.group(1)) if ver else None, deep_pass_subject=re.sub(r'^\[skip ci\] ', '', subj), rounds=rnds, readers=files, record_count=len(recs),
                 sources=[dict(file=rel(p), sha256=sha256(p)) for p in (os.path.join(AUDIT, 'dag.json'), os.path.join(AUDIT, 'AUDIT.md'), os.path.join(AUDIT, 'releases.tsv'), os.path.join(BACK, 'PINNED-COMMITS.tsv'), os.path.join(DEEP, 'BACKFILL-20261231.md'), os.path.join(DEEP, 'STATE.md'))])
     write_js('meta.js', 'meta', meta, 'What this atlas was built from.')
     write_js('claims.js', 'claims', claims, 'The claim graph of joint-audit-20270101/dag.json.')

@@ -1,11 +1,11 @@
 {
- "_note": "Texts of the view 'Shares'. Agent-written. Each case names what decides the order of the acts. That is supplied in every case. Claims, roles and quotes come from the claim graph and from the reader records.",
+ "_note": "Texts of the view 'Shares'. Agent-written. Each case names what decides the order of the acts. That is supplied in every case. Claims, roles and quotes come from the claim graph and from the reader records. 'result' is the statement in RESULTS.md that says it exactly, with a proof.",
  "rounds": {
   "nav": "In rounds",
   "short": "equal",
-  "title": "In rounds the shares even out",
+  "title": "In rounds the shares tend to equal",
   "order": "Every pair that is ready acts. Then the next round begins.",
-  "lead": "Each line is one start. Each ball is a completed round. From every start the lines go to one point, where each meaning is as frequent as any other.",
+  "lead": "Each line is one start. Each ball is a completed round. From every start the lines tend to one point, where each meaning is as frequent as any other.",
   "claim": "R5-conv",
   "premises": [
    "S-proc"
@@ -26,12 +26,13 @@
   "cites": [
    "R17-01",
    "R17-04"
-  ]
+  ],
+  "result": "theorem-5"
  },
  "single": {
   "nav": "One at a time",
   "short": "anywhere",
-  "title": "One act at a time, any shares can come out",
+  "title": "One act at a time, any shares can come out in the limit",
   "order": "A target says which meaning is asked for next. The pair that has waited longest for it acts.",
   "lead": "Each amber mark is a target, and each line is an order of acts that goes there. Every ready pair gets its turn, and acts once. So in the end no act is left out. Only the order differs, and the shares differ with it.",
   "claim": "R5-any",
@@ -44,14 +45,15 @@
   "recomputed": "Fifteen targets, each with the recipe of the source (its section B.3): in block k each meaning is asked for k times, and the target k squared times. At each of the 24 stages drawn, more pairs wait for each request than it can use.",
   "cites": [
    "R17-05"
-  ]
+  ],
+  "result": "theorem-4"
  },
  "levels": {
   "nav": "Level by level",
   "short": "anywhere in between",
-  "title": "Equal at each completed level, anywhere in between",
+  "title": "At completed levels the shares tend to equal. In between they can go anywhere",
   "order": "A level is completed before the next one begins, and pairs of unequal depth go first. Inside a level the order is free.",
-  "lead": "At each completed level the shares are close to equal. In between, the free acts can lead them anywhere. Each level walks through the chosen set again, and more closely. So the shares never settle. The set is what they come back to, again and again.",
+  "lead": "From one completed level to the next the shares come closer to equal. In between, the free acts can lead them anywhere. Each level walks through the chosen set again, and more closely. So the shares never settle. The set is what they come back to, again and again.",
   "claim": null,
   "role": "countermodel",
   "premises": [],
@@ -82,24 +84,26 @@
   "cites": [
    "R29-22",
    "R17-06"
-  ]
+  ],
+  "result": "theorem-6"
  },
  "rule": {
   "nav": "By a rule",
   "short": "close to equal",
-  "title": "A rule for all acts keeps the shares close to equal, if it looks back to the start",
-  "order": "The shapes of two pasts say which act comes first. Acts with pasts of one shape form a group, and inside a group the order is free. The second line is another rule: things stand in a line, and each in turn meets all before it.",
-  "lead": "The shares come close to equal and stay there, whatever happens inside a group. The price is memory. A rule that looks back a fixed number of steps leaves larger and larger groups, and then the order inside them can lead the shares away.",
+  "title": "A fixed rule keeps the shares close to equal only if it looks back to the start",
+  "order": "A rule ranks the acts by the pasts of their makers. Thick line: by the shapes of the two pasts. Acts with pasts of one shape form a group, and inside a group the order is free. Thin line: things stand in a line, and each in turn meets all before it.",
+  "lead": "With these two rules the shares come close to equal and stay there, whatever happens inside a group. The price is memory. If a rule looks back a fixed number of steps, one group becomes nearly everything in the end, and then the order inside it can lead the shares away.",
   "claim": "MD-memory",
   "premises": [],
   "conditions": [
    "The rule is supplied. The one by shapes names no start item. The one by a line needs an order of the start.",
    "It is about the growing register of the framework lane, where the makers stay.",
-   "For five starts a script of that lane shows that the shares stay close to even from round 9 or 10 on. Nothing is claimed for earlier moments."
+   "For five starts a script of that lane shows that the shares stay close to even from round 9 or 10 on. Nothing is claimed for earlier moments.",
+   "The price is about rules that rank acts by pasts. Another way is to ask for the fifteen meanings in turn. That keeps the shares close to even as well. It reads no past, and it needs a list of all pairs that wait."
   ],
   "look": {
    "title": "How far back must a rule look?",
-   "text": "Height: the largest group of acts that the rule cannot tell apart, as a part of all things at the end of the round. A group that is nearly everything can lead the shares anywhere.",
+   "text": "Height: the largest group of acts that the rule cannot tell apart, as a part of all things at the end of the round. A group that is nearly everything can lead the shares anywhere. Rounds 1 to 6 are exact. For rounds 7 and 8 the outlined bar is a lower bound: the group is at least that large.",
    "names": [
     "sees the depth only",
     "looks 1 step back",
@@ -162,33 +166,42 @@
     ]
    ]
   },
-  "recomputed": "All groups of six rounds from the start with five things, with exact integers. The 36 heights agree with the log of the framework lane to its four decimals. This checks the numbers, not the theorem.",
+  "recomputed": "All groups of six rounds from the start with five things, with exact integers. Of the 36 heights 34 agree with the log of the framework lane to its four decimals. Two are larger here: 25.7% and 9.4%, where the log has 21.7% and 6.2%. The log keeps an order of the two makers that the rule does not see, and so it splits two groups. This atlas had the same slip until version 9, and a referee found it. The conclusion stands: a larger group is worse for the rule. The lower bounds for rounds 7 and 8, and the control, are our own.",
   "cites": [
    "R32-08",
    "R32-05",
    "R31-03",
    "R36-24"
-  ]
+  ],
+  "result": "theorem-7",
+  "control": {
+   "name": "Take a term away: the same shapes, ranked otherwise",
+   "text": "Here the acts are ranked by the same shapes, and the oldest partner goes first. So this rule looks back to the start too. But in each round all new things first meet the five start things, and then the share of one meaning falls below half of even, in every round. To look back is needed, and it is not enough.",
+   "cites": [
+    "R32-05"
+   ]
+  }
  },
  "lot": {
   "nav": "By lot",
   "short": "equal, but slowly",
   "title": "By lot the shares even out too, but it can take very long",
   "order": "Each act is drawn from all pairs that wait. Each of them has the same chance.",
-  "lead": "Three simulated runs, each with 30,000 acts. The shares move towards equal, and slowly. A kind that is rare at first stays rare for long.",
+  "lead": "Each grey ball is one of 1,000 simulated runs, at the number of things that the slider says. They start at one point, spread into a cloud, and then gather along narrow curves that lead to equal shares, slowly. Three of them are drawn as lines. A kind that is rare at first stays rare for long.",
   "claim": "MD-memory",
   "premises": [],
   "conditions": [
    "That chance picks at all, and one act at a time, is supplied.",
    "Kinds even out, single acts do not. Of the pairs that wait, nearly all are never drawn. That goes against \"each pair gets its turn\".",
-   "The argument with chance is on paper in the framework lane. Its algebra is in Lean."
+   "The argument with chance is on paper in the framework lane. Its algebra is in Lean. Nothing here proves it."
   ],
-  "recomputed": "A pseudo-random generator with three fixed seeds draws the acts. These runs show what the claim says. They prove nothing.",
+  "recomputed": "A pseudo-random generator with the seeds 1 to 1,000 draws 30,000 acts for each run. Grey, because a simulation has no evidence role: it shows, and it proves nothing.",
   "cites": [
    "R14-21",
    "R14-32",
    "R32-08"
-  ]
+  ],
+  "result": null
  },
  "free": [
   "How the tetrahedron stands, and which answer has which corner.",

@@ -133,6 +133,10 @@ window.PROBES = {
   },
 
   /* the twin worlds: are the two faces equal on the glass, and are the insides different? */
+  results() {
+    const A = Atlas, all = [...document.querySelectorAll('#body a[href]')], inside = all.map((a) => a.getAttribute('href')).filter((x) => x.startsWith('#'));
+    return { ...atlasCounts(), dead: inside.filter((x) => !document.getElementById(x.slice(1))), records: [...document.querySelectorAll('.rid')].map((b) => b.textContent).filter((i) => !ATLAS.claims.records[i]), links: [...new Set(all.map((a) => a.getAttribute('href')).filter((x) => !x.startsWith('#') && !x.startsWith('http')))], review: document.querySelectorAll('.side').length, none: [...document.querySelectorAll('.stat:not(.Definition) .side')].filter((e) => /Review by a human expertNone yet/.test(e.textContent)).length, tested: [...document.querySelectorAll('.stat:not(.Definition) .side')].filter((e) => !/No test/.test(e.textContent)).length };
+  },
   shares() {
     const V = atlasView, X = ATLAS.shares, A = Atlas, st = V.stage, out = { cases: {}, ask: 0, linear: 0, beads: [], solid: [], look: [], charts: {} }, near = (a, b) => Math.max(...a.map((v, i) => Math.abs(v - b[i])));
     /* same shape: the place of a mix is the mix of the places */
@@ -154,6 +158,11 @@ window.PROBES = {
       }
       V.scrub(1000);
     }
+    /* the cloud of simulated runs at one place of the slider, and the edges of the bands by a plain count */
+    V.select('lot', true); V.scrub(700); st.settle();
+    { const m = V.cur(), k = A.lotMark(V.S.at), n = X.lots.start + X.lots.acts[k]; out.cloud = [m.cloud.mesh.count, X.lots.runs.filter((r, i) => { const a = r.slice(3 * k, 3 * k + 3).map((v) => v / n), p = A.sharePlace([...a, 1 - a[0] - a[1] - a[2]]); return near(at(m.cloud, i), p) < 2e-3; }).length]; }
+    out.bands = Math.max(...X.lots.acts.flatMap((t, m) => [0, 1, 2].map((a) => { const v = X.lots.runs.map((r) => r[3 * m + a] / (X.lots.start + t)).sort((x, y) => x - y), pick = (q) => { const u = q * 999, i = Math.floor(u); return v[i] * (1 - u + i) + v[Math.min(999, i + 1)] * (u - i); }; return near(A.lotLevels[m][a], [0.05, 0.25, 0.5, 0.75, 0.95].map(pick)); })));
+    V.scrub(1000);
     V.select('rule', true);
     document.querySelectorAll('#console svg [data-back]').forEach((g) => out.look.push([...g.querySelectorAll('[data-part]')].map((e) => +e.dataset.part)));
     /* nothing invented: the order of the runs in the file leaves the drawing the same */

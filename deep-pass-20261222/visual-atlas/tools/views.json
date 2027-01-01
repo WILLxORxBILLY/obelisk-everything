@@ -7,6 +7,41 @@
   ]
  },
  {
+  "id": "results",
+  "page": "results.html",
+  "plates": [
+   {
+    "name": "results",
+    "page": "results.html",
+    "paper": "A4",
+    "foot": "Obelisk visual atlas. Results: statements, proofs and tests. Agent-written; not yet reviewed by a human expert."
+   }
+  ],
+  "probe": "PROBES.results()",
+  "hues": [
+   "Atlas.$('#theorem-2').scrollIntoView()",
+   "Atlas.$('#theorem-7').scrollIntoView()",
+   "Atlas.$('#theorem-12').scrollIntoView()"
+  ],
+  "keys": [
+   {
+    "focus": ".rid"
+   },
+   {
+    "press": "Enter",
+    "wait": 200,
+    "name": "Enter on a record id opens the record",
+    "read": "document.querySelector('dialog .rec blockquote').textContent.slice(0, 60)"
+   },
+   {
+    "press": "Escape",
+    "wait": 150,
+    "name": "Escape closes it",
+    "read": "String(document.querySelector('dialog').open)"
+   }
+  ]
+ },
+ {
   "id": "claims",
   "page": "claims.html",
   "stills": [

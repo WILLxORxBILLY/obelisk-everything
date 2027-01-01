@@ -36,7 +36,8 @@
     return out;
   };
   /* what was rechecked for the verdict, obligation by obligation: AUDIT.md section 1, the verdict line */
-  A.VERDICT_EV = { O1: 'full', O2: 'none', O3: 'part', O4: 'none' };
+  /* read off the verdict in AUDIT.md by tools/build_data.py */
+  A.VERDICT_EV = Object.fromEntries(Object.entries((window.ATLAS.claims || {}).evidence || {}).map(([o, e]) => [o, e.state]));
   A.VERDICT_SAY = { O1: 'rechecked here in Lean', O2: 'written proofs, reported', O3: 'rechecked here in part, own exact code', O4: 'written proofs, reported' };
 
   /* the revision triangle of engineering drawings: how many later editions changed this claim */
@@ -90,7 +91,7 @@
       if (print && narrow) s += txt(a + 47, cy + 26, A.VERDICT_SAY[o], 12, { c: 'ink-2' });
     }
     if (by.get('Q').changes) s += A.revision(by.get('Q').changes, Qb[0] + Qb[2] - 14, Qb[1] + 14, col, 1);
-    beam('Q', s, 'Verdict: under the existing primitives none of the four obligations is forced');
+    beam('Q', s, 'Verdict: ' + claims.verdict_short.charAt(0).toLowerCase() + claims.verdict_short.slice(1));
     {
       const [x, y, w, hh] = Jb, t = 'Open: do minimal supplies for the four join into one contract?', fs = print ? 17 : 15, tw = width(t, `640 ${fs}px ${font}`), mid = x + w / 2, o = col('open');
       let j = `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(hh)}" rx="8" fill="${col('surface')}" stroke="none"/><path class="bx" d="${A.brokenBox(x, y, w, hh, 8, mid - 46, mid + 46)}" fill="none" stroke="${o}" stroke-width="2.4" stroke-linecap="round"/>`;

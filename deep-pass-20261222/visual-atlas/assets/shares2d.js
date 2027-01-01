@@ -23,8 +23,20 @@
     if (id === 'rounds') return [...X.rounds.map((r, i) => of(r, { steps: true, name: `start ${i + 1}: ${r.name}` })), of(X.swing, { steps: true, role: 'countermodel', name: 'only three meanings', control: true })];
     if (id === 'single') return X.single.map((r) => of(r));
     if (id === 'levels') return X.levels[set || 'all'].map((r) => of(r, { name: `level ${r.level}: ${r.what}`, part: true }));
-    return X[id].map((r) => of(r, id === 'lot' ? { name: 'simulated ' + r.name } : null));
+    /* a simulation shows and proves nothing, so it has no role and no colour */
+    if (id === 'lot') return X.lot.map((r) => of(r, { name: 'simulated ' + r.name, role: 'simulated', thin: true }));
+    return [...X.rule.map((r, i) => of(r, { thin: i === 1 })), of(X.otherwise, { steps: true, role: 'countermodel', control: true })];
   };
+  A.shareInk = (r) => (r.role === 'simulated' ? 'ink-3' : r.role);
+  /* how many runs a case shows, in words */
+  A.shareN = (id) => ({ rounds: `${X.rounds.length} starts`, single: `${X.single.length} targets`, levels: `${A.SHARE_SETS.length} sets, ${X.levels.all.length} levels each`, rule: `${X.rule.length} rules`, lot: `${A.fmt(X.lots.runs.length)} simulated runs` })[id];
+  /* the 1,000 simulated runs: the four shares of each at mark m, and for each answer five levels: one run in 20 lies below the first, a quarter below the
+     second, half below the third, and so on upwards */
+  const LOT = X.lots, Q5 = [0.05, 0.25, 0.5, 0.75, 0.95];
+  A.lotShares = (k, m) => { const n = LOT.start + LOT.acts[m], r = LOT.runs[k], a = r[3 * m] / n, b = r[3 * m + 1] / n, c = r[3 * m + 2] / n; return [a, b, c, 1 - a - b - c]; };
+  A.lotDigits = LOT.acts.map((t) => Math.log10(LOT.start + t));
+  A.lotMark = (d) => { let m = 0; while (m + 1 < LOT.acts.length && A.lotDigits[m + 1] <= d + 1e-9) m++; return m; };
+  A.lotLevels = LOT.acts.map((_, m) => { const all = LOT.runs.map((_, k) => A.lotShares(k, m)); return [0, 1, 2, 3].map((a) => { const v = all.map((p) => p[a]).sort((x, y) => x - y); return Q5.map((q) => { const t = q * (v.length - 1), i = Math.floor(t); return v[i] + (v[Math.min(i + 1, v.length - 1)] - v[i]) * (t - i); }); }); });
   const ROLE = (id) => { const n = ((window.ATLAS.claims || {}).nodes || []).find((c) => c.id === id); return n ? n.status : 'control'; };
   /* the shares when there are 10^d things. Between two stops all acts serve one mix, so the shares move on a straight line: p = mix + (n0 / n)(p0 - mix) */
   A.shareAt = function (run, d) {
@@ -75,9 +87,10 @@
           d = `M${f(sx(P[0][4]))} ${f(sy(P[0][a]))}`;
           for (let j = 1; j < P.length; j++) { const u = sx(P[j - 1][4]), v = sx(P[j][4]), n = Math.min(40, Math.ceil((v - u) / 1.2)), k = P[j][a] - P[j - 1][a]; for (let m = 1; m < n; m++) { const xx = u + ((v - u) * m) / n, dd = 2 ** (x0 + (xx / W) * (x1 - x0)); if (dd > P[j - 1][4] && dd < P[j][4] && Math.abs(k) > 1e-3) d += `L${f(xx)} ${f(sy(A.shareAt(r, dd)[a]))}`; } d += `L${f(v)} ${f(sy(P[j][a]))}`; }
         }
-        const dots = r.steps && on && (!many || o.focus === i) ? r.path.map((p) => `<circle cx="${f(sx(p[4]))}" cy="${f(sy(p[a]))}" r="2.1" fill="${col(r.role)}"/>`).join('') : '';
-        return `<g opacity="${op}"><path d="${d}" stroke="${col(r.role)}" stroke-width="${w}" stroke-linejoin="round"/>${dots}</g>`;
+        const dots = r.steps && on && (!many || o.focus === i) ? r.path.map((p) => `<circle cx="${f(sx(p[4]))}" cy="${f(sy(p[a]))}" r="2.1" fill="${col(A.shareInk(r))}"/>`).join('') : '';
+        return `<g opacity="${op}"><path d="${d}" stroke="${col(A.shareInk(r))}" stroke-width="${r.thin ? w * 0.45 : r.role === 'simulated' && o.focus !== i ? 0.7 : w}" stroke-linejoin="round"/>${dots}</g>`;
       });
+      if (o.bands) { const m = A.lotDigits.map((d, i) => i).filter((i) => A.lotDigits[i] >= d0 - 1e-9), band = (i, j, op) => `<path data-band="${i}-${j}" d="M${m.map((k) => `${f(sx(A.lotDigits[k]))} ${f(sy(A.lotLevels[k][a][i]))}`).join('L')}L${m.slice().reverse().map((k) => `${f(sx(A.lotDigits[k]))} ${f(sy(A.lotLevels[k][a][j]))}`).join('L')}z" fill="${col('ink-3')}" opacity="${op}"/>`; g.push(band(0, 4, 0.2), band(1, 3, 0.34), `<path data-band="2" d="M${m.map((k) => `${f(sx(A.lotDigits[k]))} ${f(sy(A.lotLevels[k][a][2]))}`).join('L')}" stroke="${col('ink-2')}" stroke-width="1.6"/>`); }
       g.push(...lines, `<path d="M0 ${f(sy(e))}H${f(W)}" stroke="${col('ink')}" stroke-width="1"/>`, a === 3 ? `<text x="${f(W)}" y="${f(sy(e) - 4)}" font-size="${z - 1}" text-anchor="end" fill="${col('ink')}" stroke="${col('surface')}" stroke-width="3" paint-order="stroke">equal</text>` : '');
       if (o.at != null && o.at < d1) g.push(`<path d="M${f(sx(Math.max(o.at, d0)))} ${f(sy(1))}V${f(sy(0))}" stroke="${col('ink')}" stroke-width="1.2"/>`);
       if (lone) { const p = A.shareAt(lone, o.at == null ? 1e9 : o.at); g.push(`<text x="${f(W)}" y="12" font-size="${z + 0.5}" text-anchor="end" fill="${col('ink')}" font-variant-numeric="tabular-nums">${A.pct(p[a])}</text>`); }
@@ -89,11 +102,13 @@
   A.lookChart = function (o) {
     const col = o.col, N = X.notes.rule.look, rows = X.look.rows, n = rows.length, cols = o.cols || n, gap = 16, L = 38, W = (o.w - L - 10 - (cols - 1) * gap) / cols, lines = Math.ceil(n / cols), cell = o.h / lines, z = o.size || 11, S = [];
     rows.forEach((r, i) => {
-      const cx = L + (i % cols) * (W + gap), cy = Math.floor(i / cols) * cell, top = 30, H = cell - top - 26, bw = W / 6, sy = (v) => top + (1 - v) * H, g = [`<text x="0" y="12" font-size="${z}" font-weight="620" fill="${col('ink')}">${N.names[i]}</text>`];
+      const cx = L + (i % cols) * (W + gap), cy = Math.floor(i / cols) * cell, top = 30, H = cell - top - 26, bw = W / 8, sy = (v) => top + (1 - v) * H, g = [`<text x="0" y="12" font-size="${z}" font-weight="620" fill="${col('ink')}">${N.names[i]}</text>`];
       for (const v of [0, 0.5, 1]) g.push(`<path d="M0 ${f(sy(v))}H${f(W)}" stroke="${col('line')}" stroke-width="1"/>`, i % cols ? '' : `<text x="-7" y="${f(sy(v) + 3.6)}" font-size="${z - 1}" text-anchor="end" fill="${col('ink-2')}">${v * 100}%</text>`);
       r.part.forEach((v, k) => { const h = Math.max(1, v * H), x = k * bw + 2, w = bw - 4, c = Math.min(3, w / 2, h / 2); g.push(`<path data-part="${v}" d="M${f(x)} ${f(sy(0))}v${f(-(h - c))}q0 ${f(-c)} ${f(c)} ${f(-c)}h${f(w - 2 * c)}q${f(c)} 0 ${f(c)} ${f(c)}v${f(h - c)}z" fill="${col('price')}"/>`); if (i % cols === 0 || lines > 1 || cols === n) g.push(`<text x="${f(x + w / 2)}" y="${f(sy(0) + 14)}" font-size="${z - 1.5}" text-anchor="middle" fill="${col('ink-2')}">${k + 1}</text>`); });
-      const last = r.part[5];
-      g.push(`<text x="${f(5.5 * bw)}" y="${f(sy(last) - 5)}" font-size="${z - 0.5}" font-weight="600" text-anchor="middle" fill="${col('ink')}">${last > 0.9995 ? '100%' : A.pct(last)}</text>`);
+      r.least.forEach((v, k) => { const x = (6 + k) * bw + 2, w = bw - 4; g.push(`<path data-least="${v}" d="M${f(x + 0.6)} ${f(sy(0))}V${f(sy(v) + 0.6)}H${f(x + w - 0.6)}V${f(sy(0))}" stroke="${col('price')}" stroke-width="1.3"/><text x="${f(x + w / 2)}" y="${f(sy(0) + 14)}" font-size="${z - 1.5}" text-anchor="middle" fill="${col('ink-2')}">${k + 7}</text>`); });
+      /* say the last height where it is not plain from the axis */
+      const say = (v) => (v > 0.9995 ? '100%' : A.pct(v)), last = r.least.length ? r.least[1] : r.part[5], lx = r.least.length ? 7.5 : 5.5;
+      g.push(`<text x="${f(Math.min(lx * bw, W - 14))}" y="${f(sy(last) - 5)}" font-size="${z - 0.5}" font-weight="600" text-anchor="${lx > 7 ? 'end' : 'middle'}" dx="${lx > 7 ? f(bw / 2) : 0}" fill="${col('ink')}">${r.least.length ? (last > 0.9995 ? '' : 'at least ') : ''}${say(last)}</text>`);
       S.push(`<g transform="translate(${f(cx)} ${f(cy)})" data-back="${r.back}">${g.join('')}</g>`);
     });
     return `<g fill="none">${S.join('')}</g>`;
@@ -113,13 +128,14 @@
     const e = P(A.EQUAL);
     runs.forEach((r, i) => {
       if (o.skip && o.skip(r, i)) return;
-      const Q = r.path.map(P), tone = col(r.role), w = r.steps ? 0.7 : o.width || 1.3;
+      const Q = r.path.map(P), tone = col(A.shareInk(r)), w = r.steps ? 0.7 : (o.width || 1.3) * (r.thin ? 0.5 : 1);
       for (let j = 1; j < Q.length; j++) { const l = Math.hypot(Q[j][0] - Q[j - 1][0], Q[j][1] - Q[j - 1][1]); if (l > 0.05) split(Q[j - 1], Q[j], r.part && !r.stops ? w * 0.5 : w, tone, !r.steps); }
       if (r.steps) for (const q of Q) put(q[2] + 0.5, `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="1.5" fill="${tone}"/>`);
       const z = Q[Q.length - 1];
       if (!r.part || i === runs.length - 1) put(z[2] + 2, `<circle cx="${f(z[0])}" cy="${f(z[1])}" r="2.6" fill="${tone}" stroke="${col('surface')}" stroke-width=".9"/>`);
       if (r.target) { const t = P(r.target), k = 5; put(t[2] + 4, `<path d="M${f(t[0] - k)} ${f(t[1] - k)}h${2 * k}v${2 * k}h${-2 * k}z" stroke="${col('supplied')}" stroke-width="1.5" stroke-dasharray="4.4 2.3" fill="none"/>`); }
     });
+    if (o.cloud) LOT.runs.forEach((_, k) => { const q = P(A.lotShares(k, LOT.acts.length - 1)); put(q[2], `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="0.8" fill="${col('ink-3')}"/>`); });
     put(1e3, `<circle cx="${f(e[0])}" cy="${f(e[1])}" r="6.2" stroke="${col('ink')}" stroke-width="1" fill="none"/>`);
     L.sort((a, b) => a[0] - b[0]);
     const nm = o.names || ['neither', 'only B', 'only A', 'both'], at = (a) => { const q = C[a], d = Math.hypot(q[0], q[1]) || 1; return [q[0] + (q[0] / d) * 9, q[1] + (q[1] / d) * 11 + 3.5, Math.abs(q[0]) < 8 ? 'middle' : q[0] > 0 ? 'start' : 'end']; };

@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const ATLAS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,12 +46,21 @@ const hues = (page, png, allow) => page.evaluate(async ([d, allow]) => {
   return { colour, bad, by, odd: odd.sort((u, v) => v[1] - u[1]).slice(0, 4) };
 }, [png.toString('base64'), allow]);
 
+/* a PDF without the hour of its making, so that the same source gives the same file */
+const fixed = (f) => fs.writeFileSync(f, Buffer.from(fs.readFileSync(f).toString('latin1').replace(/(\/(?:CreationDate|ModDate) \(D:)\d{14}/g, '$120270101000000'), 'latin1'));
+
+/* what a picture was made from: one checksum over the page, all that it loads (not the result of the checks), and the wish in views.json. tools/check.py
+   works it out again, so a picture that is older than its data, or another picture, does not pass */
+const sha = (x) => createHash('sha256').update(x).digest('hex'), file = (f) => fs.readFileSync(path.join(ATLAS, f));
+const madeFrom = (page, wish) => { const f = page.split(/[?#]/)[0], html = file(f).toString('utf8'), loads = [...html.matchAll(/(?:src|href)="((?:assets|data)\/[\w.-]+\.(?:js|css))"/g)].map((m) => m[1]).filter((x) => x !== 'data/checks.js'); return sha([f, ...loads].map((x) => x + ' ' + sha(file(x))).join('\n') + '\n' + JSON.stringify(wish)); };
+const keep = (dir, made) => { const f = path.join(ATLAS, dir, 'made-from.json'), old = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {}; fs.writeFileSync(f, JSON.stringify(Object.fromEntries(Object.entries({ ...old, ...made }).sort()), null, 1) + '\n'); };
+
 /* run jobs side by side, a few at a time */
 const pool = async (jobs, n = 3) => { const q = jobs.slice(), run = async () => { while (q.length) await q.shift()(); }; await Promise.all(Array.from({ length: Math.min(n, q.length) }, run)); };
 const b = await chromium.launch({ args: ['--ignore-gpu-blocklist'] });
 try {
   if (mode === 'stills') {
-    const jobs = [];
+    const jobs = [], made = {};
     for (const v of VIEWS) for (const s of v.stills || []) for (const theme of ['light', 'dark']) jobs.push(async () => {
       const ctx = await b.newContext({ viewport: { width: s.w, height: s.h }, deviceScaleFactor: s.dpr || 2, reducedMotion: 'reduce', offline: true }), log = [];
       const p = await open(ctx, v.page + (v.page.includes('?') ? '&' : '?') + 'still=1&theme=' + theme + (s.query ? '&' + s.query : ''), log);
@@ -68,22 +78,35 @@ try {
       const webp = await q.evaluate(async ([d, w, h]) => { const i = new Image(); i.src = 'data:image/png;base64,' + d; await i.decode(); const k = w / i.width, c = document.createElement('canvas'); c.width = w; c.height = Math.round(h * k); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, c.width, c.height); return c.toDataURL('image/webp', 1).split(',')[1]; }, [png.toString('base64'), s.out || 1680, s.h * (s.dpr || 2)]);
       const f = path.join(ATLAS, 'stills', `${s.name || v.id}-${theme}.webp`);
       fs.writeFileSync(f, Buffer.from(webp, 'base64'));
+      made[path.basename(f)] = { sha256: sha(fs.readFileSync(f)), from: madeFrom(v.page, s) };
       console.log(path.relative(ATLAS, f), fs.statSync(f).size, log.length ? log.join(' | ') : 'clean');
       await ctx.close();
     });
     await pool(jobs);
+    keep('stills', made);
   } else if (mode === 'plates') {
-    const jobs = [];
+    const jobs = [], made = {}, note = (s, ...fs_) => { for (const n of fs_) made[n] = { sha256: sha(file('plates/' + n)), from: madeFrom(s.page, s) }; };
     for (const v of VIEWS) for (const s of v.plates || []) jobs.push(async () => {
       const ctx = await b.newContext({ viewport: { width: 1400, height: 900 }, offline: true }), log = [];
       const p = await open(ctx, s.page, log);
+      const pdf = path.join(ATLAS, 'plates', s.name + '.pdf'), foot = (t) => `<div style="width:100%;font-size:7.5px;color:#575757;padding:0 18mm;display:flex;justify-content:space-between;font-family:sans-serif"><span>${t}</span><span><span class="pageNumber"></span> of <span class="totalPages"></span></span></div>`;
+      if (s.paper) { /* a page as an article, on sheets of paper */
+        await p.pdf({ path: pdf, format: s.paper, printBackground: true, displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: foot(s.foot || ''), margin: { top: '19mm', right: '18mm', bottom: '20mm', left: '18mm' } });
+        fixed(pdf);
+        note(s, s.name + '.pdf');
+        console.log('plates/' + s.name, s.paper, 'pdf', fs.statSync(pdf).size, log.length ? log.join(' | ') : 'clean');
+        return ctx.close();
+      }
       const r = await p.evaluate(() => window.atlasPlate());
       fs.writeFileSync(path.join(ATLAS, 'plates', s.name + '.svg'), r.svg);
-      await p.pdf({ path: path.join(ATLAS, 'plates', s.name + '.pdf'), width: r.mm[0] + 'mm', height: r.mm[1] + 'mm', printBackground: true, pageRanges: '1', margin: { top: 0, right: 0, bottom: 0, left: 0 } });
+      await p.pdf({ path: pdf, width: r.mm[0] + 'mm', height: r.mm[1] + 'mm', printBackground: true, pageRanges: '1', margin: { top: 0, right: 0, bottom: 0, left: 0 } });
+      fixed(pdf);
+      note(s, s.name + '.svg', s.name + '.pdf');
       console.log('plates/' + s.name, r.mm.join(' x ') + ' mm', 'svg', r.svg.length, 'pdf', fs.statSync(path.join(ATLAS, 'plates', s.name + '.pdf')).size, log.length ? log.join(' | ') : 'clean');
       await ctx.close();
     });
     await pool(jobs);
+    keep('plates', made);
   } else if (mode === 'probe') {
     const res = Object.fromEntries(VIEWS.map((v) => [v.id, null])), C = JSON.parse(fs.readFileSync(path.join(ATLAS, 'tools', 'encodings.json'), 'utf8')).colour, ang = (u, v) => ((Math.atan2(u * Math.sin((C.hue.u * Math.PI) / 180) + v * Math.sin((C.hue.v * Math.PI) / 180), u * Math.cos((C.hue.u * Math.PI) / 180) + v * Math.cos((C.hue.v * Math.PI) / 180)) * 180) / Math.PI + 360) % 360, allow = Object.fromEntries(Object.entries(C.roles).filter(([, r]) => r.at[0] || r.at[1]).map(([k, r]) => [k, ang(...r.at)]));
     await pool(VIEWS.map((v) => async () => {

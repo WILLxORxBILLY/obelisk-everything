@@ -16,9 +16,9 @@
     control: { name: 'Control', short: 'control', say: 'A case that should show nothing, and shows nothing. Drawn as the sign for the empty set.' }
   };
   A.EVID = {
-    full: { name: 'Rechecked here', say: 'A whole ring: this deep pass ran its own check of the claim. The panel names the tool and its log.' },
-    part: { name: 'Rechecked here in part', say: 'Half a ring: some cases or some steps were checked here. The panel says which.' },
-    none: { name: 'Reported', say: 'No ring: read in the source and quoted word for word. Not rechecked here.' }
+    full: { name: 'Rechecked here', say: 'A whole ring: the deep pass, an AI agent, ran its own check of the claim. The panel names the tool and its log.' },
+    part: { name: 'Rechecked here in part', say: 'Half a ring: the deep pass, an AI agent, checked some cases or some steps. The panel says which.' },
+    none: { name: 'Reported', say: 'No ring: read in the source and quoted word for word. Not rechecked.' }
   };
   /* relations: the share of the line that is drawn says how tight the tie is, in quarters of one period (tools/encodings.json) */
   const tie = (k) => X.ties.kinds[k] || { quarters: 4, why: '' }, dash = (k) => { const q = tie(k).quarters, p = X.ties.period; return q === 4 ? '' : q === 0 ? `0.1 ${p - 0.1}` : `${(q * p) / 4} ${p - (q * p) / 4}`; };
@@ -39,6 +39,7 @@
   };
   A.PAGES = [
     { id: 'home', href: 'index.html', title: 'Atlas' },
+    { id: 'results', href: 'results.html', title: 'Results' },
     { id: 'claims', href: 'claims.html', title: 'Claims' },
     { id: 'twins', href: 'twins.html', title: 'Twins' },
     { id: 'shares', href: 'shares.html', title: 'Shares' },
@@ -50,9 +51,9 @@
   A.VIEWS = (C, M) => [
     { id: 'claims', href: 'claims.html', big: true, title: 'What rests on what', text: 'The claim graph as a building. Supplied premises are the floor, drawn hollow. Results stand on them. Countermodels carry the verdict across all four obligations. Withdraw a premise and see which claims lose it.', count: `${C.nodes.length} claims, ${C.edges.length} relations, 3D and plate linked`, alt: 'The claim graph in 3D: three sheets, one per reading round, crossed by a solid verdict beam and an open beam above it' },
     { id: 'lanes', href: 'lanes.html', big: true, title: 'Who read whom', text: 'Every lane is a thread. Height is the order of reading, counted from who names whose commit, with no clock. Choose a commit and see everything that lay in its past. Choose two and see what they share. Agreement that is not independent cannot look independent here.', count: 'Every pinned commit, 3D and table linked', alt: 'Threads on a ring, one for each lane. For one chosen commit, the part of every thread in its past is dark, and a shaded wall stands under the edge of that past.' },
-    { id: 'twins', href: 'twins.html', big: true, title: 'Twin worlds', text: 'For each obligation, two worlds that the primitives both allow. They show the same face, equal down to the pixel. Turn them, and the fact that the face does not show comes into view. Then add a reading or a rule, and see what it takes to tell them apart.', count: 'Four pairs of worlds, computed exactly', alt: 'Two boxes with the same words on their faces. Behind the left face two strands run straight. Behind the right face they wind round each other.' },
+    { id: 'twins', href: 'twins.html', big: true, title: 'Twin worlds', text: 'For each obligation, two models that keep the same rules. They show the same face, equal down to the pixel. Turn them: the face comes off, and the fact that it does not show comes into view. Then add a reading or a rule, and see what it takes to tell them apart.', count: 'Four pairs of worlds, computed exactly', alt: 'Two boxes with the same words on their faces. The faces are taken off. Inside the left box two strands run straight. Inside the right box they wind round each other.' },
     { id: 'algebra', href: 'algebra.html', big: true, title: 'The algebra as solid objects', text: 'The double cover, the sixteen ways two contacts can meet, the quarter turns, the half twist and the odd ring. Work them by hand, print them, or open them in CAD. Grey has no sign, white is +1, black is \u22121. Each object stands on a dashed frame, because its premises are supplied.', count: 'Five objects, exact, as GLB, STEP and STL', alt: 'Five grey, white and black objects on a table, each on a dashed amber frame: sixteen small graphs, a cage of twin beads, eight globes, two strips and a ring' },
-    { id: 'shares', href: 'shares.html', big: true, title: 'What the order does to the shares', text: 'The same acts in five orders. In rounds the shares go to equal. One act at a time they go wherever you ask. Level by level they come to equal at each level, and can walk anywhere in between. Every order is supplied. Ask for shares of your own, and see them come out.', count: 'Five orders, exact up to numbers with 421 digits', alt: 'Three tetrahedra. In the first, blue lines run from many starts to one point. In the second, red lines run from one point to fifteen amber targets. In the third, a red line fills the whole solid.' },
+    { id: 'shares', href: 'shares.html', big: true, title: 'What the order does to the shares', text: 'Acts in five orders. In rounds the shares tend to equal. One act at a time they go wherever you ask. Level by level they tend to equal at completed levels, and can walk anywhere in between. Every order is supplied. Ask for shares of your own, and see them come out.', count: 'Five orders, exact up to numbers with 421 digits; 1,000 simulated runs', alt: 'Three tetrahedra. In the first, blue lines run from many starts to one point. In the second, red lines run from one point to fifteen amber targets. In the third, a red line fills the whole solid.' },
     { id: 'records', title: 'Every record on one map', text: `All ${A.fmt(M.record_count)} quoted records, placed by meaning, with the quote one hover away.` }
   ];
 
@@ -70,6 +71,8 @@
     for (const k of kids.flat(9)) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
     return e;
   });
+  /* source text without its code marks, for running text */
+  A.plain = (t) => String(t).replace(/`/g, '');
   A.$ = (s, r) => (r || document).querySelector(s);
   A.reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   A.css = (name, el) => getComputedStyle(el || document.documentElement).getPropertyValue(name).trim();

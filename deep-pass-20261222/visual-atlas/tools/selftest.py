@@ -27,6 +27,14 @@ def text(name, a, b):
     return g
 
 
+def picture(name, other):
+    def g(d):
+        p = os.path.join(d, 'stills', name)
+        os.remove(p)
+        os.symlink(os.path.join(ATLAS, 'stills', other), p)
+    return g
+
+
 def node(o, i):
     return next(n for n in o['nodes'] if n['id'] == i)
 
@@ -77,7 +85,7 @@ FAULTS = [
     ('a pile is taller than its share', edit('twins.js', lambda o: next(g for g in o['pairs']['O4']['worlds'][0]['groups'] if g['kind'] == 'slab')['data'][3].__setitem__(4, 40.0)), 'height of each pile'),
     ('the audit is misquoted', edit('twins.js', lambda o: o['pairs']['O1']['sharp'].update(text='O1 is settled.')), 'quoted word for word'),
     ('a run ends at other shares', edit('shares.js', lambda o: o['rounds'][5]['path'].__setitem__(-1, [.25, .25, .25, .25, 100.0])), 'the page holds the computed shares'),
-    ('a rule looks better than it is', edit('shares.js', lambda o: o['look']['rows'][2]['part'].__setitem__(5, .1)), 'against the log of the framework lane'),
+    ('a rule looks better than it is', edit('shares.js', lambda o: o['look']['rows'][2]['part'].__setitem__(5, .1)), '34 of the 36 heights'),
     ('a walk takes acts that are not free', edit('shares.js', lambda o: o['levels']['knot'][6]['path'].__setitem__(4, [.97, .01, .01, .01, 30.0])), 'uses only the free acts'),
     ('an order is shown with a stronger role', edit('shares.js', lambda o: o['notes']['levels'].update(role='derived')), 'role of each order'),
     ('a lane\'s past is cut short', edit('lanes.js', lambda o: o['lanes'][28]['pins'][-1]['known'].__setitem__(40, 12)), 'the past of every pinned commit'),
@@ -85,6 +93,16 @@ FAULTS = [
     ('an agreement is shown as independent', edit('lanes.js', lambda o: o['agree'][3].update(verdict='none')), 'more independent than'),
     ('one comparison hides that a lane had the other', edit('lanes.js', lambda o: o['agree'][0]['tests'][0].update(say='shared')), 'says what the sets say'),
     ('a named file counts although nobody read the place', text('data/lanes-reading.tsv', '59e05119b45d\te8958e292c0d\tfile', '59e05119b45d\t811120fbead3\tfile'), 'was read by hand'),
+    ('a badge says more than the verdict of the audit', edit('claims.js', lambda o: o['evidence']['O4'].update(state='full')), 'the badge of each question'),
+    ('the verdict is turned round', edit('claims.js', lambda o: o.update(verdict=o['verdict'].replace('none of the four is forced', 'all four are forced'))), 'the verdict is the line of AUDIT.md'),
+    ('a label says the opposite of its claim', edit('claims.js', lambda o: node(o, 'R5-any').update(short='Single acts force equal shares')), 'no short label, full claim or role has changed'),
+    ('a primitive is misquoted', edit('meta.js', lambda o: o['primitives'][1].update(text='Everything is other to itself')), 'quoted word for word, each from the line'),
+    ('another picture stands on the home page', picture('shares-light.webp', 'twins-light.webp'), 'each file is the one that the render script wrote'),
+    ('a proof is taken out of RESULTS.md', text('RESULTS.md', '**Proof.** Let $w,w', '**Remark.** Let $w,w'), 'every statement has a proof on the page'),
+    ('a work is cited that nobody looked up', text('RESULTS.md', '[LAM77, AS85]', '[LAM77, ABC99]'), 'works cited in the text'),
+    ('a Lean file is changed after the log was written', text('lean/Obelisk/Ratio.lean', 'theorem lemma_two', 'theorem  lemma_two'), 'the log was written for the present files'),
+    ('a Lean proof has a gap', text('lean/Obelisk/Ratio.lean', '  nlinarith\n\nend Obelisk', '  sorry\n\nend Obelisk'), 'no gap, no axiom of its own'),
+    ('a simulated run is changed', text('data/lots.tsv', '\n7\t2 2 1 0 ', '\n7\t2 1 2 0 '), 'by lot'),
     ('a home path slips in', text('index.html', '</body>', '<!-- /' + 'Users/someone/x --></body>'), 'no e-mail address'),
     ('a claim vanishes from the print plate', text('plates/claims.svg', 'data-n="R5-any"', 'data-x="R5-any"'), 'claims.svg: claims drawn'),
 ]
@@ -98,9 +116,12 @@ def run(f):
         for f in os.listdir(os.path.join(ATLAS, 'models')):      # the large files are only read, so the copy points at them
             if not f.endswith('.json'):
                 os.symlink(os.path.join(ATLAS, 'models', f), os.path.join(d, 'models', f))
+        for f in os.listdir(os.path.join(ATLAS, 'stills')):
+            if f.endswith('.webp'):
+                os.symlink(os.path.join(ATLAS, 'stills', f), os.path.join(d, 'stills', f))
         if damage:
             damage(d)
-        r = subprocess.run([sys.executable, '-I', os.path.join(H, 'check.py'), '--no-pages'], capture_output=True, text=True, env={k: v for k, v in {**os.environ, 'ATLAS_DIR': d}.items() if k != 'ATLAS_LANES_GIT'})
+        r = subprocess.run([sys.executable, '-I', os.path.join(H, 'check.py'), '--no-pages', '--quick'], capture_output=True, text=True, env={k: v for k, v in {**os.environ, 'ATLAS_DIR': d}.items() if k != 'ATLAS_LANES_GIT'})
         fails = [l for l in r.stdout.splitlines() if l.startswith('  FAIL')]
         good = (r.returncode == 1 and any(expect in l for l in fails)) if damage else (r.returncode == 0)
         return good, name, (fails or ['no failure reported'])[0].strip()[:110] if damage else 'passes'

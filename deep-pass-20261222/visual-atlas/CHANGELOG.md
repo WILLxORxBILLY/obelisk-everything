@@ -2,6 +2,18 @@
 
 Agent-written. Newest first.
 
+## 10. Results for specialists, formal proofs, and five referees
+- `RESULTS.md`, `results.html` and a PDF: 22 numbered definitions and statements in standard mathematics, with complete proofs, references, and a test for each. The page says what each question adds to the primitives before it can be asked.
+- A sharper central theorem: when every ready pair acts in rounds, the shares become equal from every start exactly for the *mixing* families. Every connected family that the comparison tells apart, with more than three meanings, is mixing.
+- Proposition 13 puts all four questions into one class of models, and shows two additions that settle all four there.
+- `lean/`: proofs in Lean 4 with Mathlib for 12 of the 16 statements, in full or in part.
+- Five AI referees read the atlas. [REVIEW.md](REVIEW.md) lists their 50 points and what was done.
+- **Corrected numbers.** For a rule that looks back three steps, round 5 is 25.7% and not 21.7%. For four steps, round 6 is 9.4% and not 6.2%. The tool, and the log that it agreed with, split acts that the rule cannot tell apart.
+- **Corrected sentences.** The rule of O4, the testable rules of O1, the rules that were said to leave a world, "only if" for the look-back, and which parts of the algebra pictures depend on the signs of the lifts.
+- The twin worlds: the face comes off the box, the parts have names, the scale of O4 has numbers, and a second program counts the face of O4.
+- The shares: 1,000 simulated runs with bands in the place of three, a control for the rule that looks back, and lower bounds for rounds 7 and 8.
+- The checks now compare the verdict, the badges, the primitives and the labels with their sources, give every picture a fingerprint, and count what could not run.
+
 ## 9. Deep pass v113
 - Took in version 113, which applies audit N21. Four claims were reworded, and five cite more exact records. The old text stands beside the new. No role changed, and the verdict is the same.
 - Three short titles now say what the corrected claims say: the balance demands on the tape are supplied, the end grades tell which version acted and not who bore it, and the result on the material bearer is about one model.

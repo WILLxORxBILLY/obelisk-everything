@@ -1,13 +1,14 @@
 """Checks the atlas against its sources and against what the pages really draw. Own code, Python 3 standard library, plus node and the
 pre-installed Chromium for the page checks. Writes CHECKS.log and data/checks.js, and exits 1 if anything fails.
-usage: python3 tools/check.py [--no-pages]"""
-import datetime, itertools, json, math, os, random, re, struct, subprocess, sys, tempfile
+usage: python3 tools/check.py [--no-pages] [--labels-read]
+Some checks need more than the repository: ATLAS_LANES_GIT, a read-only clone that holds the lanes' branches. Without it they are listed as not run."""
+import datetime, hashlib, itertools, json, math, os, random, re, shutil, struct, subprocess, sys, tempfile
 from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import palette
 
-LINES, FAILS, N = [], [], [0]
+LINES, FAILS, N, LEFT = [], [], [0], []
 
 
 def say(t=''):
@@ -20,6 +21,12 @@ def ok(name, cond, detail=''):
     if not cond:
         FAILS.append(name)
     say('  %s %s%s' % ('pass' if cond else 'FAIL', name, (': ' + str(detail)) if detail != '' else ''))
+
+
+def skip(name, why):
+    """a check that could not run here. The last line of the log counts these, so that a partial run never looks complete"""
+    LEFT.append(name)
+    say('  skip %s: %s' % (name, why))
 
 
 def same(name, got, want):
@@ -125,8 +132,10 @@ def data_checks():
         same('claims.svg: relations drawn', len(re.findall(r'data-e="', t)), len(dag['edges']))
         same('claims.svg: revision triangles', len(re.findall(r'class="rev"', t)), sum(1 for n in read_js('claims.js')['nodes'] if n['changes']))
         ok('claims.svg names the checksum of its source', sha256(os.path.join(AUDIT, 'dag.json')) in re.sub(r'</text>\s*<text[^>]*>', '', t))
-        pdf = subprocess.run(['pdftotext', '-layout', svg[:-3] + 'pdf', '-'], capture_output=True, text=True)
-        if pdf.returncode == 0:
+        pdf = subprocess.run(['pdftotext', '-layout', svg[:-3] + 'pdf', '-'], capture_output=True, text=True) if shutil.which('pdftotext') else None
+        if not pdf:
+            skip('claims.pdf holds every claim as real text', 'pdftotext is not installed')
+        elif pdf.returncode == 0:
             miss = [n['id'] for n in dag['nodes'] if n['id'] not in ('Q', 'Q-join') and n['id'] not in pdf.stdout]
             ok('claims.pdf holds every claim as real text', not miss, miss or '')
     say()
@@ -168,6 +177,42 @@ def place_checks(name, L, lay):
             wrong.append(box)
     ok('%s layout: in each box, reading order is role, then round, then name' % name, not wrong, wrong or '')
     ok('%s layout: one claim, one size of card' % name, len({(B[i][2], B[i][3]) for i in cards}) == 1 and len({(B[i][2], B[i][3]) for i in bars}) <= 1)
+
+
+def headline_checks():
+    """what the largest words of the atlas say, against the audit and the foundations file. Each reading here is made apart from tools/build_data.py"""
+    say()
+    say('2b. Headlines, badges and labels')
+    cl, meta = read_js('claims.js'), read_js('meta.js')
+    lines = read(os.path.join(AUDIT, 'AUDIT.md')).splitlines()
+    path, _, no = cl['verdict_at'].rpartition(':')
+    line = lines[int(no) - 1]
+    ok('the verdict is the line of AUDIT.md that it names, word for word', path == rel(os.path.join(AUDIT, 'AUDIT.md')) and line.strip('* ') == cl['verdict'], cl['verdict_at'])
+    ok('the short verdict says what that line says', 'under the existing primitives, none of the four is forced' in line and cl['verdict_short'] == 'Under the existing primitives none of the four obligations is forced')
+    did, left = line.split('I rechecked those for ')[1].split('. Those for ')
+    left = left.split(' are written proofs')[0]
+    dag = jload(os.path.join(AUDIT, 'dag.json'))
+    byid = {n['id']: n for n in cl['nodes']}
+    want = {}
+    for o in ('O1', 'O2', 'O3', 'O4'):
+        holds = [byid[e['source']] for e in dag['edges'] if e['target'] == 'Q' and e['kind'] == 'rests' and byid[e['source']]['obligation'] == o]
+        want[o] = 'none' if o in left else 'full' if any(n['recheck'] == 'full' for n in holds) else 'part'
+        if (o in did) == (o in left):
+            want[o] = 'unclear'
+    same('the badge of each question is what the verdict says about its check', {o: e['state'] for o, e in cl['evidence'].items()}, want)
+    ok('F1 and F2 are quoted word for word, each from the line that it names', len(meta['primitives']) == 4 and all(p['text'] in read(os.path.join(REPO, p['at'].rpartition(':')[0])).splitlines()[int(p['at'].rpartition(':')[2]) - 1] for p in meta['primitives']), ', '.join(p['at'].split('/')[-2] + ':' + p['at'].rpartition(':')[2] for p in meta['primitives']))
+    mark = {n['id']: hashlib.sha256((n['label'] + '|' + n['short'] + '|' + n['status']).encode()).hexdigest()[:16] for n in cl['nodes']}
+    p = os.path.join(HERE, 'claims_read.tsv')
+    if '--labels-read' in sys.argv:
+        with open(p, 'w', encoding='utf8') as f:
+            f.write('# An AI agent read each short label beside the full claim and its role. The mark is a checksum of the three. If one of them changes, read the pair again, then run check.py --labels-read\n' + ''.join('%s\t%s\n' % t for t in mark.items()))
+    lock = dict(l.split('\t') for l in read(p).splitlines() if not l.startswith('#'))
+    new = [i for i in mark if lock.get(i) != mark[i]]
+    ok('no short label, full claim or role has changed since the three were last read together', not new and set(lock) == set(mark), ', '.join(new[:6]) or '%d claims' % len(mark))
+    force = re.compile(r'\b(forces?|forced|must|proves?|proved)\b', re.I)
+    deny = re.compile(r'\b(no|not|none|nothing|never|cannot|without|nobody)\b', re.I)
+    bad = [n['id'] for n in cl['nodes'] if n['status'] in ('countermodel', 'open', 'supplied') and force.search(n['short']) and not deny.search(n['short']) and n['id'] != 'L-covar']
+    ok('no label of a countermodel, an open question or a supply says that something is forced', not bad, bad or 'the one label with "must" (L-covar) names a supplied demand')
 
 
 def encoding_checks():
@@ -218,6 +263,17 @@ def twins_checks():
     P, N, src = X['pairs'], X['notes'], jload(os.path.join(HERE, 'twins_notes.json'))
     made = dict(O1=tw.progress(), O2=tw.source(), O3=tw.sign(), O4=tw.measure())
     ok('each pair: the faces computed from the two worlds are equal, and they are the face on the page', all(t['face'](t['worlds'][0]) == t['face'](t['worlds'][1]) == P[o]['face'] for o, t in made.items()), '4 pairs')
+    # worlds that break a rule on purpose: the face must say so
+    w4 = made['O4']['worlds'][0]
+    face4, seen = made['O4']['face'], []
+    say_of = lambda r: [v[1] for v in face4(r)['rows']]
+    good = say_of(w4)
+    log, kinds = w4['log'], w4['kinds']
+    k = next(t for t in range(500, len(log)) if log[t][0] != log[t - 1][0])
+    for name, row, log2, kinds2 in (('a pair acts twice', 1, log[:k] + [log[k - 1]] + log[k + 1:], kinds), ('a silent pair acts', 0, log[:k] + [(log[k][0], next(j for j in range(w4['full'], 2000) if j != log[k][0] and len({*itertools.combinations(range(5), 2)} and set(list(itertools.combinations(range(5), 2))[kinds[j]]) & set(list(itertools.combinations(range(5), 2))[kinds[log[k][0]]])) != 1))] + log[k + 1:], kinds),
+                                    ('two acts for one meaning change places', 2, (lambda a, b: [*log[:a], log[b], *log[a + 1:b], log[a], *log[b + 1:]])(*[t for t in range(800, 1200) if kinds[len(kinds) - len(log) + t] == 3][:2]), kinds), ('an old pair is left out', 3, [q for q in log if q != log[2]], kinds[:len(kinds) - len(log) + 2] + kinds[len(kinds) - len(log) + 3:])):
+        seen.append((name, good[row] == '0', say_of({**w4, 'log': log2, 'kinds': kinds2})[row] != '0'))
+    ok('O4: the face is counted. In four worlds that break a rule on purpose the face says so', all(a and b for _, a, b in seen), '; '.join(n for n, _, _ in seen))
     ok('each pair: the fact holds in the first world and not in the second', all([t['fact'](w) for w in t['worlds']] == [True, False] == [w['holds'] for w in P[o]['worlds']] for o, t in made.items()))
     # O1: read the record off the face, and test every act of it again
     rows = [r[1].split(' meets ') for r in P['O1']['face']['rows']]
@@ -302,6 +358,11 @@ def twins_checks():
     ok('O4: every act of both schedules is allowed, uses a new pair, and serves the oldest waiting pair with that output', not bad, bad[:3] or '%s acts played back' % format(sum(len(r['log']) for r in made['O4']['worlds']), ','))
     sh = P['O4']['numbers']['share']
     ok('O4: the shares lie within one hundredth of a tenth in the first world, and one meaning has more than four tenths in the second', max(abs(s - .1) for s in sh[0]) < .01 and max(sh[1]) > .4 and abs(sum(sh[1]) - 1) < 1e-3, 'largest %.3f and %.3f' % (max(sh[0]), max(sh[1])))
+    text = [' '.join(q[0] for q in w['words']) for w in P['O4']['worlds']]
+    ok('O4: the numbers written in the boxes are the shares', 'now %d%%, in the limit 50%%' % round(100 * max(sh[1])) in text[1] and 'each goes to 10%' in text[0] and max(P['O4']['numbers']['target'][1]) == .5, text[1])
+    less = P['O4']['numbers']
+    ok('O4: both drawn worlds break the rule "less deep partners first" in most of their acts, as the text says', all(2 * a > b for a, b in zip(less['shallow'], less['scheduled'])), ', '.join('%s of %s' % (format(a, ','), format(b, ',')) for a, b in zip(less['shallow'], less['scheduled'])))
+    ok('each pair names what is added first and what its face leaves out', all(n['given'] and n['omits'] for n in N.values()))
     hgt = [[d[4] for g in w['groups'] if g['kind'] == 'slab' for d in g['data']] for w in P['O4']['worlds']]
     ok('O4: the height of each pile is its share, on one scale', all(abs(h / 160 - s) < 1e-4 for a, b in zip(hgt, sh) for h, s in zip(a, b)))
     C = {n['id']: n for n in read_js('claims.js')['nodes']}
@@ -423,16 +484,60 @@ def shares_checks():
         mine.append(row)
     ok('the largest group that a rule cannot tell apart, from explicit shapes, rounds 1 to 4', all(near(a, b['part'][:4], 1e-6) for a, b in zip(mine, X['look']['rows'])), '%d groups' % len(shape))
     rep = N['rule']['reported']
-    same('all 36 heights against the log of the framework lane, to its four decimals', [[round(v, 4) for v in r['part']] for r in X['look']['rows']], rep['rows'])
+    mine4 = [[round(v, 4) for v in r['part']] for r in X['look']['rows']]
+    off = {(k, r + 1): (a, b) for k, (m4, t4) in enumerate(zip(mine4, rep['rows'])) for r, (a, b) in enumerate(zip(m4, t4)) if a != b}
+    same('34 of the 36 heights agree with the log of the framework lane; the two that differ are the two that the page names', off, {(3, 5): (.2568, .2168), (4, 6): (.0944, .0617)})
+    ok('the page says so', all(w in N['rule']['recomputed'] for w in ('34 agree', '25.7% and 9.4%', '21.7% and 6.2%')))
+    def views(k, last):                                                                    # once more, with classes of things built by what the rule sees, and never split by a number
+        st, new, out = {(0,) + ('s',) * k: [0] + [[1, 2, 4, 8, 5].count(v) for v in range(1, 16)]}, None, []
+        new = list(st)
+        for r in range(1, last + 1):
+            add, nw = {}, set(new)
+            for a, ca in st.items():
+                for b, cb in st.items():
+                    if a in nw or b in nw:
+                        p = [0] + [sum(ca[u] * cb[u ^ w] for u in near16[w]) for w in range(1, 16)]
+                        if any(p):
+                            key = (max(a[0], b[0]) + 1,) + tuple(tuple(sorted((a[i], b[i]), key=repr)) for i in range(k))
+                            t = add.setdefault(key, [0] * 16)
+                            for w in range(1, 16):
+                                t[w] += p[w]
+            new = list(add)
+            st.update(add)
+            g = Counter()
+            for key in new:
+                g[key[k]] += sum(st[key])
+            out.append(max(g.values()) / sum(map(sum, st.values())))
+        return out
+    near16 = [[u for u in range(1, 16) if other(u, w)] for w in range(16)]
+    ok('the heights for a look-back of zero to three steps, from classes of equal views, rounds 1 to 5', all(near(views(k, 5), X['look']['rows'][k]['part'][:5], 2e-6) for k in range(4)), 'with the corrected 0.2568')
+    big2 = sh.rounds(sh.counts(sh.START), 8)
+    low = []
+    for k in range(5):
+        for r in (7, 8):
+            c = [a - b for a, b in zip(big2[r - k], big2[r - k - 1])]
+            for _ in range(k):
+                c = slow(c, c)
+            low.append(abs(sum(c) / sum(big2[r]) - X['look']['rows'][k]['least'][r - 7]) < 1e-6)
+    ok('the lower bounds for rounds 7 and 8: acts whose makers, for as many steps, are all as deep as they can be', all(low) and not X['look']['rows'][5]['least'], '%d bars' % len(low))
+    alt = M['otherwise']
+    ok('ranked otherwise: each state lies between two complete rounds, and the least share is below half of even in every round that is drawn', all(all(a <= b <= c for a, b, c in zip(alt[i - 1], alt[i], alt[i + 1])) for i in range(2, len(alt) - 1, 2)) and all(15 * min(c[1:]) < sum(c) / 2 for c in alt[2::2]) and alt[1::2] == sh.rounds(sh.counts(sh.START), 10)[1:], '%d rounds' % len(alt[2::2]))
     lg = os.environ.get('ATLAS_LANES_GIT')
     if lg:
         commit, path, line = rep['source'].split(':')
         t = subprocess.run(['git', '-C', lg, 'show', '%s:%s' % (commit, path)], capture_output=True, text=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'}).stdout.splitlines()
         same('the log itself, looked up again in git', [[float(v) for v in re.search(r'\[(.*)\]', l)[1].split(', ')] for l in t[int(line) - 1:int(line) + 5]], rep['rows'])
+    else:
+        skip('the log of the framework lane, looked up again in git', 'set ATLAS_LANES_GIT to a clone that holds the lanes\' branches')
     big = [sum(c) for c in M['shape']]
     ok('by a rule: no thing is lost, and the last row ends with all things of six rounds', all(a <= b for a, b in zip(big, big[1:])) and M['shape'][-1] == sh.rounds(sh.counts(sh.START), 6)[-1], '%d states' % len(big))
     bad = [i for i, (p, w) in enumerate(M['lot']) if sum(p[-1]) != 30005 or w != sum(slow(p[-1], p[-1])) - 30000 or not all(near(pt(c), q) for c, q in zip(p, X['lot'][i]['path']))]
     ok('by lot: each run has 30,000 acts, and every pair is counted once: drawn or waiting', not bad, 'three simulated runs')
+    L1000 = M['lots']
+    some = random.Random(read_js('meta.js')['deep_pass_commit']).sample(range(1, 1001), 12)
+    ok('by lot: twelve of the 1,000 seeds, chosen by the commit of the deep pass, run again with the same counts', all(sh.counted(s) == L1000[s] for s in some), some)
+    ok('by lot: every run has all its things counted at each mark, and the page holds the counts of the file', len(L1000) == 1000 and all(sum(h) == 5 + t for g in L1000.values() for h, t in zip(g, sh.MARKS)) and X['lots']['runs'] == [[v for h in g for v in h[:3]] for _, g in sorted(L1000.items())])
+    ok('by lot: a run is drawn without a role, for a simulation proves nothing', "role: 'simulated'" in read(os.path.join(ATLAS, 'assets', 'shares2d.js')))
     # the texts
     C, R = {n['id']: n for n in read_js('claims.js')['nodes']}, read_js('claims.js')['records']
     cases = [k for k in N if k != 'free']
@@ -449,7 +554,7 @@ def shares_checks():
     ok('the four corners are equally far apart, so no answer is favoured by the drawing', max(d) - min(d) < 1e-6)
     t = read(os.path.join(ATLAS, 'plates', 'shares.svg'))
     same('shares.svg: orders and sets drawn, and the runs of each', dict(re.findall(r'data-case="([^"]+)" data-runs="(\d+)"', t)), {'rounds': '64', 'single': '15', 'levels': '10', 'rule': '2', 'lot': '3', 'levels/knot': '10', 'levels/edges': '10', 'levels/point': '10'})
-    same('shares.svg: bars', len(re.findall(r'data-part=', t)), 36)
+    same('shares.svg: bars, exact and at least', [len(re.findall(r'data-part=', t)), len(re.findall(r'data-least=', t))], [36, 10])
 
 
 def lanes_checks():
@@ -564,7 +669,8 @@ def lanes_checks():
         par = {l.split(' ')[0][:12]: [p[:12] for p in l.split(' ')[1:]] for l in subprocess.run(['git', '-C', clone, 'log', '--format=%H %P', *[h for h in last]], capture_output=True, text=True).stdout.splitlines()}
         ok('every start and every merge is a parent in git', all(r[1] in par.get(r[0], [r[1]]) for r in E if r[2] in ('starts', 'merges')) and all(r[0] in par for r in E if r[2] in ('starts', 'merges')), '%d places' % sum(r[2] in ('starts', 'merges') for r in E))
     else:
-        say('  note the places of reading were not looked up again in git: set ATLAS_LANES_GIT to a clone that holds the lanes\' branches')
+        skip('every named commit stands in the file and the line that the table gives', 'set ATLAS_LANES_GIT to a clone that holds the lanes\' branches')
+        skip('every start and every merge is a parent in git', 'the same')
     t = read(os.path.join(ATLAS, 'plates', 'lanes.svg'))
     m = re.search(r'data-object="table" data-rows="(\d+)" data-fills="(\d+)" data-lists="(\d+)"', t)
     same('lanes.svg: rows, filled cells, bare lists', [int(v) for v in m.groups()], [len(L), sum(k > 0 and i != j for i, l in enumerate(L) for j, k in enumerate(l['pins'][-1]['known'])), sum(v == 2 for l in L for v in l['pins'][-1]['tight'])])
@@ -707,6 +813,8 @@ def page_checks(dag):
     lanes_page(P['lanes'])
     twins_page(P['twins'])
     shares_page(P['shares'])
+    results_page(P['results'])
+    home_page(P['home'])
     stills_check()
     g = read_js('lanes.js')['agree']
     same('claims: each line of the kind "agrees" says whether its two sides are independent', [(a, b, t.startswith('Not independent')) for a, b, t in e['agree']], [(a['source'], a['target'], a['verdict'] != 'none') for a in g])
@@ -729,6 +837,121 @@ def page_checks(dag):
         ok('claims, keyboard: ' + k['name'], want in str(k['got']), str(k['got'])[:90])
 
 
+def made_from(page, wish):
+    """the same checksum as in tools/render.mjs: the page, all that it loads, and the wish in views.json"""
+    f = re.split(r'[?#]', page)[0]
+    loads = [x for x in re.findall(r'(?:src|href)="((?:assets|data)/[\w.-]+\.(?:js|css))"', read(os.path.join(ATLAS, f))) if x != 'data/checks.js']
+    t = '\n'.join('%s %s' % (x, sha256(os.path.join(ATLAS, x))) for x in [f] + loads) + '\n' + json.dumps(wish, ensure_ascii=False, separators=(',', ':'))
+    return hashlib.sha256(t.encode()).hexdigest()
+
+
+def pictures_check():
+    """every still and every plate is the one that the render script made, from the present page and data"""
+    say()
+    say('4i. Pictures: made from the present data')
+    views = jload(os.path.join(HERE, 'views.json'))
+    for d, want in (('stills', {'%s-%s.webp' % (s.get('name') or v['id'], t): (v['page'], s) for v in views for s in v.get('stills', []) for t in ('light', 'dark')}),
+                    ('plates', {s['name'] + e: (s['page'], s) for v in views for s in v.get('plates', []) for e in (('.pdf',) if s.get('paper') else ('.svg', '.pdf'))})):
+        p = os.path.join(ATLAS, d, 'made-from.json')
+        M = jload(p) if os.path.exists(p) else {}
+        other = [f for f in want if not os.path.exists(os.path.join(ATLAS, d, f)) or sha256(os.path.join(ATLAS, d, f)) != M.get(f, {}).get('sha256')]
+        ok('%s: each file is the one that the render script wrote' % d, not other and set(M) == set(want), ', '.join(other) or '%d files' % len(want))
+        old = [f for f, (page, s) in want.items() if M.get(f, {}).get('from') != made_from(page, s)]
+        ok('%s: none is older than its page or its data' % d, not old, ', '.join(old) or 'all made from the present files')
+
+
+def results_checks():
+    """RESULTS.md, its data, its tests, its references and its Lean proofs"""
+    say()
+    say('4h. The results page')
+    import results as rs
+    import lean_check as lc
+    md = read(os.path.join(ATLAS, 'RESULTS.md'))
+    X, doc, R = read_js('results.js'), rs.parse(md), {k: v for k, v in jload(os.path.join(HERE, 'references.json')).items() if not k.startswith('_')}
+    ok('the page holds RESULTS.md as it stands', X['doc'] == doc and X['refs'] == R)
+    I = {b['id']: b for b in rs.items(doc)}
+    has = lambda b: {l for l, _ in b['parts']}
+    first = [b for i, b in I.items() if i in ('theorem-1', 'theorem-2', 'theorem-3', 'theorem-4', 'proposition-13')]
+    need = {'Added first', 'Models', 'Observed', 'Fact', 'Statement', 'Proof', 'In the collection', 'Would be refuted by'}
+    ok('each statement on the four facts names what is added, its models, what is observed, the fact, a proof, its source and what would refute it', all(need <= has(b) for b in first), '%d statements' % len(first))
+    S = {i: b for i, b in I.items() if b['kind'] != 'Definition'}
+    ok('every statement has a proof on the page', all('Proof' in has(b) for b in S.values()), '%d statements' % len(S))
+    ok('every statement has a test, and every test has a statement', set(S) | {'definition-2'} == set(X['tested']) == {k.replace('_', '-') for k in rs.TESTS})
+    if '--quick' not in sys.argv:
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(3) as ex:
+            got = dict(zip(rs.TESTS, ex.map(run_test, rs.TESTS)))
+        bad = [k for k, t in got.items() if t != X['tested'].get(k.replace('_', '-'))]
+        ok('all tests pass again, and they cover what the page says', not bad, bad or '%d tests' % len(got))
+    cited = {k for g in re.findall(r'\[((?:[A-Z]{2,4}\d{2})(?:, [A-Z]{2,4}\d{2})*)\]', md) for k in g.split(', ')}
+    same('works cited in the text and works in the list', sorted(cited), sorted(R))
+    ok('each work has an author, a title, a year and a place, and was looked up', all(r.get('author') and r.get('title') and r.get('year') and r.get('openalex') and (r.get('journal') or r.get('booktitle') or r.get('publisher') or r.get('howpublished')) for r in R.values()), '%d works, %d with a DOI' % (len(R), sum('doi' in r for r in R.values())))
+    ok('references.bib is written from the same list', read(os.path.join(ATLAS, 'references.bib')) == rs.bibtex(R))
+    recs, C = {r['id'] for r in read_js('records.js')}, {n['id']: n for n in read_js('claims.js')['nodes']}
+    rid = set(re.findall(r'\b(?:R\d+|M)-\d+\b', md))
+    ok('every record that it cites exists', rid <= recs, ', '.join(sorted(rid - recs)) or '%d records' % len(rid))
+    ok('every claim that a statement is tied to is in the graph', all(v in C for v in rs.CLAIM.values()) and X['claim'] == rs.CLAIM and all(k in S for k in rs.CLAIM), '%d ties' % len(rs.CLAIM))
+    bad = []
+    for _, h in re.findall(r'\[([^\]]+)\]\(([^)]+)\)', md):
+        f, _, a = h.partition('#')
+        p = os.path.join(ATLAS, f)
+        if not os.path.exists(p) or (f == 'twins.html' and a not in ('O1', 'O2', 'O3', 'O4')) or (f == 'shares.html' and a.split('/')[0] not in read_js('shares.js')['notes']) or (f == 'algebra.html' and a[2:] not in read_js('algebra.js')['exhibits']):
+            bad.append(h)
+    ok('every link of the text leads to something', not bad, bad or '')
+    # Lean: the log belongs to the present files, and it is clean
+    log = read(os.path.join(ATLAS, 'lean', 'LEAN.log')).splitlines()
+    files = sorted(f[:-5] for f in os.listdir(os.path.join(ATLAS, 'lean', 'Obelisk')) if f.endswith('.lean'))
+    at = dict(re.match(r'file Obelisk/(\w+)\.lean sha256 (\w+)$', l).groups() for l in log if l.startswith('file '))
+    ok('Lean: the log was written for the present files', at == {f: sha256(os.path.join(ATLAS, 'lean', 'Obelisk', f + '.lean')) for f in files} and sorted(lc.AFTER) == files and read(os.path.join(ATLAS, 'lean', 'Obelisk.lean')).split() == [w for f in lc.AFTER for w in ('import', 'Obelisk.' + f)], '%d files' % len(files))
+    thm = {m[1]: {a.strip() for a in m[2].split(',')} for m in (re.match(r'  ok Obelisk\.(\w+): (.*)$', l) for l in log) if m}
+    ok('Lean: the log passes, with standard axioms only', log[-1].startswith('PASS') and not any('FAIL' in l for l in log) and all(a <= lc.STANDARD | {'no axioms'} for a in thm.values()), log[0].split('. Written')[0] + ', %d theorems' % len(thm))
+    ok('Lean: no gap, no axiom of its own and no native computation in any file', not any(lc.screen(read(os.path.join(ATLAS, 'lean', 'Obelisk', f + '.lean'))) for f in files))
+    names = {n for v in rs.LEAN.values() for n in v[0]}
+    same('Lean: theorems named on the page and theorems in the log', sorted(names), sorted(thm))
+    ok('Lean: each name stands in the file that the page names', all(re.search(r'theorem %s\b' % n, read(os.path.join(ATLAS, 'lean', 'Obelisk', f + '.lean'))) for k, v in X['lean'].items() for n in v['names'] for f in [next(f for f in v['files'] if re.search(r'theorem %s\b' % n, read(os.path.join(ATLAS, 'lean', 'Obelisk', f + '.lean'))))]))
+    none = [i for i in S if i not in rs.LEAN]
+    tell = re.search(r'Not in Lean: ([^.]+(?:\.[^.]*centre)?)', md)[1]
+    ok('the page names what is not in Lean', all(re.search(r'\b%s\b' % i.split('-')[1], tell) for i in none), ', '.join(none))
+    ok('the page says that no human expert has reviewed it', '**No human expert has reviewed it yet.**' in md and '**No human expert has reviewed this page.**' in md and "'None yet.'" in read(os.path.join(ATLAS, 'assets', 'results.js')))
+    pdf = subprocess.run(['pdftotext', '-layout', os.path.join(ATLAS, 'plates', 'results.pdf'), '-'], capture_output=True, text=True) if shutil.which('pdftotext') else None
+    if pdf:
+        t = re.sub(r'\s+', ' ', pdf.stdout)
+        ok('the PDF holds every statement and says that no human expert has reviewed it', all('%s %d (' % (b['kind'], b['n']) in t for b in I.values()) and 'No human expert has reviewed it yet' in t, '%d statements and definitions' % len(I))
+    else:
+        skip('the text of the PDF', 'pdftotext is not installed')
+
+
+def run_test(k):
+    import results as rs
+    return rs.TESTS[k]()
+
+
+def results_page(p):
+    X, c, q = read_js('results.js'), p['counts'], p['probe']
+    ids = [b['id'] for s in X['doc'] for b in s['blocks'] if 'kind' in b]
+    same('results: statements and definitions on the page, in order', c['statements'], ids)
+    ok('results: every formula is set, and no raw markup is left', c['bad'] == 0 and c['raw'] == 0 and c['math'] > 400, '%d formulas' % c['math'])
+    ok('results: no dead link, and every record opens', not q['dead'] and not q['records'])
+    n = len([i for i in ids if not i.startswith('definition')])
+    same('results: statements that say "Review by a human expert: None yet"', q['none'], n)
+    same('results: Lean theorems named in the margins', c['lean'], sum(len(v['names']) for v in X['lean'].values()))
+    same('results: works in the list', c['refs'], len(X['refs']))
+    for k in p['keys']:
+        ok('results, keyboard: ' + k['name'], {'Enter on a record id opens the record': len(str(k['got'])) > 20, 'Escape closes it': k['got'] == 'false'}[k['name']], str(k['got'])[:60])
+
+
+def home_page(p):
+    c, cl, X = p['counts'], read_js('claims.js'), read_js('results.js')
+    t = re.sub(r'\s+', ' ', c['said'])
+    ok('home: says at the top that agents wrote it, that no human expert has reviewed it, and that it makes no claim about physics', 'Agent-written research notes. No human expert has reviewed them. They make no claim about physics.' in t)
+    ok('home: quotes F1, F2 and the verdict', all(q['text'].replace('`', '') in t for q in read_js('meta.js')['primitives']) and 'under the existing primitives, none of the four is forced.' in t)
+    say_ = dict(none='Written proofs, reported. Not rechecked.', part='Rechecked by the deep pass, an AI agent, in part:', full='Rechecked by the deep pass, an AI agent:')
+    ok('home: each badge in words', all(b.startswith(say_[cl['evidence'][o]['state']]) for o, b in zip(('O1', 'O2', 'O3', 'O4'), c['badges'])) and len(c['badges']) == 4, '; '.join(c['badges']))
+    same('home: every view has its marks in the key', sorted(c['contracts']), sorted(read_js('encodings.js')['views']))
+    S = [b for s in X['doc'] for b in s['blocks'] if 'kind' in b]
+    same('home: the numbers of the results card', c['paper'], [len(S), sum(b['kind'] != 'Definition' for b in S), len(X['lean']), len(X['tested']), len(X['refs']), 0])
+
+
 def stills_check():
     """the pictures of the home page: one for each built view that has a card, light and dark, all of one size"""
     def size(f):
@@ -747,15 +970,17 @@ def stills_check():
 def shares_page(p):
     import shares as sh
     X, q = read_js('shares.js'), p['probe']
-    want = {k: dict(runs=len(v), points=sum(len(r['path']) for r in v)) for k, v in [('rounds', X['rounds'] + [X['swing']]), ('single', X['single']), ('rule', X['rule']), ('lot', X['lot'])] + [('levels/' + s, v) for s, v in X['levels'].items()]}
+    want = {k: dict(runs=len(v), points=sum(len(r['path']) for r in v)) for k, v in [('rounds', X['rounds'] + [X['swing']]), ('single', X['single']), ('rule', X['rule'] + [X['otherwise']]), ('lot', X['lot'])] + [('levels/' + s, v) for s, v in X['levels'].items()]}
     same('shares: runs and states in 3D', {k: dict(runs=v['runs'], points=v['points']) for k, v in q['cases'].items()}, want)
-    same('shares: the role of each order on the page', {k: v['role'] for k, v in q['cases'].items()}, {k: {'rounds': 'derived', 'single': 'countermodel', 'rule': 'price', 'lot': 'price'}.get(k, 'countermodel') for k in want})
+    same('shares: the role of each order on the page', {k: v['role'] for k, v in q['cases'].items()}, {k: {'rounds': 'derived', 'single': 'countermodel', 'rule': 'price', 'lot': 'simulated'}.get(k, 'countermodel') for k in want})
+    ok('shares: the levels of the bands are the levels of the 1,000 runs', q['bands'] < 1e-9, 'largest difference %.0e' % q['bands'])
+    same('shares: balls of the cloud, and how many sit at the counted shares', q['cloud'], [1000, 1000])
     ok('shares, same shape: the place of a mix is the mix of the places', q['linear'] < 1e-9, 'largest difference %.0e' % q['linear'])
     ok('shares, nothing invented: another order of the runs in the file draws the same lines', q['same'])
     ok('shares: the recipe in the page and the recipe in the tool give the same run for all fifteen targets', q['ask'] < 2e-6, 'largest difference %.0e' % q['ask'])
     off = [s for s in q['solid'] if s[2] != s[3]]
     ok('shares, nothing hidden: at each place of the slider exactly the acts up to it are solid', not off and len(q['solid']) == 24, off[:3] or '24 places')
-    R_, worst, n = {**{k: X[k] for k in ('single', 'rule', 'lot')}, 'rounds': X['rounds'] + [X['swing']], **{'levels/' + s: v for s, v in X['levels'].items()}}, 0, 0
+    R_, worst, n = {**{k: X[k] for k in ('single', 'lot')}, 'rule': X['rule'] + [X['otherwise']], 'rounds': X['rounds'] + [X['swing']], **{'levels/' + s: v for s, v in X['levels'].items()}}, 0, 0
     for b in q['beads']:                                                                   # where should the bead be? By counting things, not by the formula of the page
         path, d = R_[b['key']][b['k']]['path'], b['d']
         j = max([i for i, v in enumerate(path) if v[4] <= d] or [0])
@@ -771,7 +996,7 @@ def shares_page(p):
     c = p['counts']['stats']
     ok('shares: drawing budget', c['calls'] <= 90 and c['triangles'] <= 1000000, '%d draw calls, %d triangles' % (c['calls'], c['triangles']))
     for k in p['keys']:
-        ok('shares, keyboard: ' + k['name'], {'Enter on a tab opens the order': 'In rounds', 'F shows the front': 'Front', 'A number key opens an order': 'Equal at each completed level', 'An arrow key moves the slider': 'level 10'}[k['name']] in str(k['got']), k['got'])
+        ok('shares, keyboard: ' + k['name'], {'Enter on a tab opens the order': 'In rounds', 'F shows the front': 'Front', 'A number key opens an order': 'At completed levels', 'An arrow key moves the slider': 'level 10'}[k['name']] in str(k['got']), k['got'])
 
 
 def twins_page(p):
@@ -779,8 +1004,8 @@ def twins_page(p):
     same('twins: parts inside each box in 3D', {o: v['parts'] for o, v in q.items()}, {o: [sum(len(g['data']) for g in w['groups']) for w in t['worlds']] for o, t in X['pairs'].items()})
     ok('twins: face on, the two boxes of each pair are equal in every pixel of the face', all(v['face'] == 0 for v in q.values()), ', '.join('%s %d of %s differ' % (o, v['face'], format(v['total'], ',')) for o, v in q.items()))
     ok('twins: turned, and from behind, they are not', all(min(v['turned'], v['behind']) > 5000 for v in q.values()), ', '.join('%s %s' % (o, format(v['turned'], ',')) for o, v in q.items()))
-    bad = [(o, i) for o, v in q.items() for i, (a, b) in enumerate(zip(v['adds'], X['notes'][o]['adds'])) if not (a['kind'] == b['kind'] and (a['face'] > 500 and a['gone'] == [False, False] if b['kind'] == 'reading' else a['gone'] == [k != b['leaves'] for k in (0, 1)]))]
-    ok('twins: a reading makes the faces differ, and a rule leaves the world that the text names', not bad and sum(len(v['adds']) for v in q.values()) == sum(len(n['adds']) for n in X['notes'].values()), bad or '%d additions' % sum(len(v['adds']) for v in q.values()))
+    bad = [(o, i) for o, v in q.items() for i, (a, b) in enumerate(zip(v['adds'], X['notes'][o]['adds'])) if not (a['kind'] == b['kind'] and (a['face'] > 500 and a['gone'] == [False, False] if b['kind'] == 'reading' else a['gone'] == [k in b['out'] for k in (0, 1)]))]
+    ok('twins: a reading makes the faces differ, and a rule rules out the worlds that the text names', not bad and sum(len(v['adds']) for v in q.values()) == sum(len(n['adds']) for n in X['notes'].values()), bad or '%d additions' % sum(len(v['adds']) for v in q.values()))
     c = p['counts']['stats']
     ok('twins: drawing budget', c['calls'] <= 90 and c['triangles'] <= 900000, '%d draw calls, %d triangles' % (c['calls'], c['triangles']))
     for k in p['keys']:
@@ -869,11 +1094,14 @@ def main():
     full = '--no-pages' not in sys.argv
     st = subprocess.Popen([sys.executable, '-I', os.path.join(HERE, 'selftest.py')], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) if full else None
     dag = data_checks()
+    headline_checks()
     encoding_checks()
     algebra_checks()
     twins_checks()
     shares_checks()
     lanes_checks()
+    results_checks()
+    pictures_check()
     if full:
         page_checks(dag)
     privacy()
@@ -885,11 +1113,11 @@ def main():
             say(l)
         ok('every planted fault is caught', st.returncode == 0, out[-1] if out else 'no output')
     say()
-    say('%s %d checks, %d failed%s' % ('FAIL' if FAILS else 'PASS', N[0], len(FAILS), (': ' + '; '.join(FAILS)) if FAILS else ''))
+    say('%s %d checks, %d failed%s%s' % ('FAIL' if FAILS else 'PASS', N[0], len(FAILS), (': ' + '; '.join(FAILS)) if FAILS else '', '; %d could not run here: %s' % (len(LEFT), '; '.join(LEFT)) if LEFT else ''))
     if not full:
         sys.exit(1 if FAILS else 0)  # a partial run does not replace the log
     open(os.path.join(ATLAS, 'CHECKS.log'), 'w', encoding='utf8').write('\n'.join(LINES) + '\n')
-    write_js('checks.js', 'checks', dict(passed=N[0] - len(FAILS), failed=len(FAILS), summary='%d checks ran on the last build; %s.' % (N[0], 'all passed' if not FAILS else '%d failed' % len(FAILS))), 'Result of tools/check.py.')
+    write_js('checks.js', 'checks', dict(passed=N[0] - len(FAILS), failed=len(FAILS), summary='%d checks ran on the last build; %s%s.' % (N[0], 'all passed' if not FAILS else '%d failed' % len(FAILS), '; %d could not run' % len(LEFT) if LEFT else '')), 'Result of tools/check.py.')
     sys.exit(1 if FAILS else 0)
 
 

@@ -1,0 +1,84 @@
+# Review log
+
+Agent-written. Five referees read this atlas on 1 January 2027. **All five are AI agents of the same family as the author, each with a context of its own. They are not human experts.** Their reports found real faults. This page lists what they found and what was done. No human expert has reviewed anything here yet.
+
+State: *fixed*, *fixed in part*, or *open*. A fixed point names the place.
+
+## A. The proofs in RESULTS.md
+
+The referee tried to break every proof, wrote its own exact programs, and confirmed the core of each one.
+
+| # | Found | Done |
+|---|---|---|
+| A1 | Theorems 6 and 7 did not say that the start must generate the family. Without that they are false | fixed: both now begin with it |
+| A2 | The refutation line of Theorem 5 was false: six pairs of four points swing for ever | fixed. It also led to a sharper theorem: the shares become equal from every start exactly for *mixing* families (Lemma 3, Theorem 5) |
+| A3 | Proposition 9 rested on a machine count | fixed: the group and its presentation are now derived by hand |
+| A4 | Theorem 2, "enough to decide it", left out the values after every single move | fixed |
+| A5 | Older sources were missing | fixed: [CF69, DR95], [HH92], [MCL69], [KN74], and the remark on the signs in [ABS64]. Two works that the referee named are not in the index that we used. We name them and say so |
+| A6 | Theorem 4: the constant of the warm-up holds only after every meaning is present | fixed |
+| A7 | Theorem 7: the shape of a past was not defined | fixed |
+| A8 | Theorem 5: the example with three meanings had no argument | fixed, and proved in Lean for all rounds |
+| A9 | Theorem 1: "every run" did not fit Definition 6 | fixed |
+| A10 | Theorem 6: the polygon must lie in the open simplex, and the walk begins near the equal point | fixed |
+| A11 | Proposition 8: independence of the labels was asserted and not shown to be needed | fixed, with an example |
+| A12 | Theorem 12: what "other" means, and why one orientation is one order | fixed, and proved in Lean |
+| A13 | The word *run* | fixed |
+| A14 | Mixing has a simpler form: every other pair lies in four members that are pairwise other | fixed: it is now the definition, and Lemma 2 takes a few lines |
+
+Found by the author while correcting: in Proposition 13 the observation must cover the first acts only, or it would show the shares.
+
+## B. The mathematics of the pictures
+
+| # | Found | Done |
+|---|---|---|
+| B1 | "Two worlds that the existing primitives both allow": the primitives are not listed, and more than the primitives is used | fixed: the home page quotes F1 and F2, and each question names what is added first |
+| B2 | O4: "the oldest waiting pair goes first" was not the rule that was run, and the word "kept" was typed in | fixed: the rule is stated as it is, and a second program replays every act and counts the breaks. The checks run it on four worlds that break a rule on purpose |
+| B3 | O1: "whatever testable rule you add, both worlds pass" is false | fixed: every testable rule that the first world keeps, the second keeps too. Proved in Theorem 1 |
+| B4 | Shares: "close to equal, if it looks back" must be "only if". The same shapes ranked otherwise fail | fixed: the title, and a control that shows the failure |
+| B5 | O1 and O4: the face leaves things out and the page did not say so | fixed: each pair says what its face leaves out |
+| B6 | Algebra: the half twist, "all fourteen faces" and "seven is the least" depend on the signs of the lifts | fixed: the texts say which part holds for every choice |
+| B7 | "Equal at each completed level" is true only in the limit | fixed |
+| B8 | "Larger and larger groups" is false for some rounds | fixed: "in the end", with lower bounds for rounds 7 and 8 |
+| B9 | By lot most pairs never act, so the acts are not the same in all five orders | fixed |
+| B10 | "Published" countermodels are not refereed; the square of xy is not free | fixed |
+| B11 | A switch for the sign of each lift, and a strip from the contacts 12 and 34 | open |
+
+## C. The framing
+
+| # | Found | Done |
+|---|---|---|
+| C1 | In F1 and F2 alone the four facts cannot be stated | fixed: said on the home page and in the first lines of RESULTS.md |
+| C2 | "Act" means three things in O1 to O4, so these are results about three theories | fixed: said there, and Proposition 13 gives one class of models in which all four facts have a meaning |
+| C3 | Nothing said that agents wrote this or that no expert reviewed it | fixed: first lines of the home page and of RESULTS.md |
+| C4 | The rule "less deep partners first" was said to leave a world that breaks it | fixed: it rules out both drawn worlds, and the number of breaks is computed |
+| C5 | If the order is not part of a world, the two worlds of O4 are one | fixed: said on the page and in Theorem 4 |
+| C6 | The audit says "Among testable progress rules none is weakest", and O1 shows that no testable rule gives progress | open: this is the audit's text, which this atlas quotes and does not change |
+| C7 | Words without a definition: C76, grade-only, lane, round | fixed in part |
+
+## D. The pictures as pictures
+
+| # | Found | Done |
+|---|---|---|
+| D1 | Claims plate: 13 conditions are cut off | open, next |
+| D2 | Claims page: a withdrawn premise draws red dashes, and sheets in 3D fade the colours | open, next |
+| D3 | Shares: three simulated runs under the heading "equal"; two rules drawn alike; a scale that is not explained | fixed: 1,000 runs with bands, grey because a simulation proves nothing; thick and thin lines; the scale is named |
+| D4 | Twins: equal faces were drawn unequal by perspective; stray circles on the plate; no scale in O4 | fixed: parallel projection, plain tubes, a scale, and both numbers |
+| D5 | Claims page: too small to read as it opens | open, next |
+| D6 | Reading page: the ring stands for nothing; a wrong word in dark mode; an overlap on the plate | open, next |
+| D7 | The key covers two views of six, and some of its lines are not exact | fixed |
+| D8 | Algebra: two of the sixteen cases overlap, and the numbers 2, 4, 6 are not explained on the plate | open, next |
+| D9 | No figure fits a journal page | open |
+| D10 | Phone and keyboard | open |
+
+## E. Doing it again from scratch
+
+| # | Found | Done |
+|---|---|---|
+| E1 | **A wrong number.** "6.2%" for a rule that looks four steps back must be 9.4%, and one "21.7%" must be 25.7%. Our tool, and the log of the framework lane that it agreed with, split acts that the rule cannot tell apart | fixed, and recounted in another way. The page names both numbers and the reason. The conclusion is the same: a larger group is worse for the rule |
+| E2 | Without git history the build stopped half-way and left damaged data | fixed: the editions of the claim graph are kept in `data/editions.json`, and a failed build puts the old data back |
+| E3 | After a failed build the home page still said that all checks passed | fixed |
+| E4 | Five false headlines passed all checks: a badge, the verdict, a label, an invented reading, a wrong picture | fixed for four: badges are computed, the verdict and the primitives are compared with their lines, labels are locked to the claims they stand for, and every picture has a fingerprint. An invented reading is found only with the lanes' git history, and the log now says when that part did not run |
+| E5 | Checks that did not run were not counted | fixed: the last line of the log counts them |
+| E6 | Lean sources and versions were missing | fixed for RESULTS.md: `lean/`. The Lean files of the other lanes are in their branches |
+| E7 | The lanes' history is not in this branch | open: it is about 870 MB |
+| E8 | A data dictionary, a manifest, a licence, a citation file | open. The licence is for the owner to decide |

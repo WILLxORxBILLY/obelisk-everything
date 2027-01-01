@@ -13,7 +13,11 @@ What decides the order of the acts is supplied in every case:
   levels   level by level, the pairs of unequal depth first. Inside a level the order is free               entropy Growth.md (R29-22)
   rule     a rule for all acts: by the shapes of their pasts (R32-05), or by a line (R31-03)                framework steps 302 and 294
   lot      each act is drawn by lot from all pairs that wait                                                supplied chance (R32-08, R14-32)
-Last, the table of step 306: how far must a rule look back, so that no large part of the acts is left in a free order?"""
+Then the table of step 306: how far must a rule look back, so that no large part of the acts is left in a free order? And a control, found by a referee:
+a rule that ranks the same shapes otherwise looks back to the start too, and it does not keep the shares near equal.
+
+The 1,000 simulated runs are kept in data/lots.tsv. 'python3 tools/shares.py --lots' makes that file again (about 20 seconds on four cores), and
+tools/check.py runs some of its seeds again."""
 import math, os, random, sys
 from fractions import Fraction as F
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -250,13 +254,16 @@ def shapes(rounds_=6):
 
 def look(V, who, first, deep=5):
     """How large is the largest level of each round, as a part of all there is at its end, when a rule looks k steps back and there sees the depth only?
-    And when it looks at the whole past? A level is a set of acts that the rule cannot tell apart, so inside it every order is allowed"""
+    And when it looks at the whole past? A level is a set of acts that the rule cannot tell apart, so inside it every order is allowed.
+    A view is a number: two levels have the same number when the rule sees the same. The rule puts [s, t] and [t, s] in one level, so what it sees of
+    the two makers is a pair without an order. (Until atlas 9 this function kept an order here, as the log of step 306 does. That split two groups)"""
     depth = []
     for r in range(len(first) - 1):
         depth += [r] * (first[r + 1] - first[r])
-    see = [depth]
+    see, name = [depth], [dict() for _ in range(deep)]
+    both = lambda k, a, b: name[k].setdefault((min(a, b), max(a, b)), len(name[k]))             # the number of what the rule sees of two makers
     for k in range(1, deep):
-        see.append([(see[k - 1][w[0]], see[k - 1][w[1]]) if w else see[0][0] for w in who])
+        see.append([both(k, see[k - 1][w[0]], see[k - 1][w[1]]) if w else -1 for w in who])
     N = [[sum(V[j][u ^ w] for w in OTHER[u]) for u in range(K + 1)] for j in range(len(V))]      # N[j][u]: the things of level j that are other to u
     weight = [sum(v) for v in V]
     total, last, out = rounds(counts(START), 6), {}, [[] for _ in range(deep + 1)]
@@ -274,7 +281,7 @@ def look(V, who, first, deep=5):
             for k in range(1, deep):
                 for y, s in upto[k - 1].items():
                     n = 2 * sum(s[u] * N[i][u] for u in MEAN if V[i][u] or s[u]) - (own if y == see[k - 1][i] else 0)
-                    q = (see[k - 1][i], y)
+                    q = (min(see[k - 1][i], y), max(see[k - 1][i], y))
                     size[k][q] = size[k].get(q, 0) + n
             best = max(best, own)
             for j in range(i - 1, -1, -1):                                                     # no level (i, j) is larger than twice the product of its makers
@@ -284,6 +291,27 @@ def look(V, who, first, deep=5):
             out[k].append(F(max(size[k].values()), sum(total[r])))
         out[deep].append(F(best, sum(total[r])))
     return out
+
+
+def least(back, r):
+    """A lower bound for the largest level of round r, when a rule looks 'back' steps back and there sees the depth only: the acts whose makers, and their
+    makers, and so on for 'back' steps, are all as deep as they can be. The rule cannot tell two of them apart"""
+    R = rounds(counts(START), r)
+    c = minus(R[r - back], R[r - back - 1])
+    for _ in range(back):
+        c = pairs(c)
+    return F(sum(c), sum(R[r]))
+
+
+def otherwise(n=10):
+    """The same shapes, ranked otherwise: in each round the acts with the oldest partner come first. So all new things first meet the start things. Returns
+    the states: after each complete round, and when all new things of that round have met the start things"""
+    R = rounds(counts(START), n)
+    out = [R[0]]
+    for r in range(1, n):
+        new = minus(R[r], R[r - 1])
+        out += [R[r], plus(R[r], [2 * v for v in pairs(new, R[0])])]
+    return out + [R[n]]
 
 
 def line(turns=20000):
@@ -324,12 +352,48 @@ def lot(seed, acts=30000):
     return path, sum(ready)
 
 
+LOTS = os.path.join(ATLAS, 'data', 'lots.tsv')
+MARKS = [0, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 30000]          # the numbers of acts at which the 1,000 runs are counted
+
+
+def counted(seed):
+    """one simulated run, with the four answers counted at each mark"""
+    r, c = random.Random(seed), counts(START)
+    ready, out, marks = pairs(c), [group(c)], set(MARKS[1:])
+    for t in range(1, MARKS[-1] + 1):
+        k, w = r.randrange(sum(ready)), 1
+        while k >= ready[w]:
+            k -= ready[w]
+            w += 1
+        ready[w] -= 1
+        for u in OTHER[w]:
+            ready[u ^ w] += 2 * c[u]
+        c[w] += 1
+        if t in marks:
+            out.append(group(c))
+    return out
+
+
+def lots(write=False, n=1000):
+    """the 1,000 runs: for each seed the four counts at each mark"""
+    if write:
+        from multiprocessing import Pool
+        with Pool(min(4, os.cpu_count() or 1)) as pool:
+            got = pool.map(counted, range(1, n + 1), 25)
+        with open(LOTS, 'w', encoding='utf8') as f:
+            f.write('# %d simulated runs of tools/shares.py counted(), seeds 1 to %d. After %s acts: the numbers of things that are other to neither, to B only, to A only, to both\n' % (n, n, ', '.join(map(str, MARKS))))
+            for i, g in enumerate(got):
+                f.write('%d\t%s\n' % (i + 1, ' '.join(str(v) for h in g for v in h)))
+    rows = [l.split('\t') for l in read(LOTS).splitlines() if not l.startswith('#')]
+    return {int(a): [list(map(int, b.split()))[i:i + 4] for i in range(0, 4 * len(MARKS), 4)] for a, b in rows}
+
+
 # ------------------------------------------------------------------------------------------------ everything
 def make():
     L = levels()
     V, who, first, shape = shapes()
     one, warm, used = single()
-    return dict(rounds=many_starts(), swing=swing(), single=one, warm=warm, used=used, levels=L, sets=sets(L), shape=shape, V=V, who=who, first=first, look=look(V, who, first), line=line(), lot=[lot(s) for s in (1, 2, 3)])
+    return dict(rounds=many_starts(), swing=swing(), single=one, warm=warm, used=used, levels=L, sets=sets(L), shape=shape, V=V, who=who, first=first, look=look(V, who, first), line=line(), lot=[lot(s) for s in (1, 2, 3)], lots=lots(), otherwise=otherwise(), least=[[least(k, r) for r in (7, 8)] for k in range(5)])
 
 
 def thin(path, least=.02):
@@ -353,8 +417,10 @@ def main():
                 ask=dict(warm=X['warm'][1:], used=X['used'][1:], answer=ANSWER[1:], blocks=BLOCKS, other=[OTHER[w] for w in MEAN]),
                 levels={k: [dict(level=r['level'], what=r['what'], used=r['used'], stops=r['stops'], path=[point(h) for h in r['path']]) for r in v] for k, v in X['sets'].items()},
                 rule=[run('by the shape of each past', thin(of(X['shape'])), all=len(X['shape'])), run('by a line', thin(of(X['line'])), all=len(X['line']))],
+                otherwise=run('the same shapes, ranked otherwise', of(X['otherwise']), low=[round(float(min(F(K * c[v], sum(c)) for v in MEAN)), 6) for c in X['otherwise']]),
                 lot=[run('lot %d' % (i + 1), of(p), waits=str(w)) for i, (p, w) in enumerate(X['lot'])],
-                look=dict(rounds=list(range(1, 7)), rows=[dict(back=k if k < 5 else 'all', part=[round(float(v), 6) for v in r]) for k, r in enumerate(X['look'])]), notes=notes)
+                lots=dict(acts=MARKS, start=len(START), runs=[[v for h in g for v in h[:3]] for _, g in sorted(X['lots'].items())]),     # the fourth count is what is left
+                look=dict(rounds=list(range(1, 9)), rows=[dict(back=k if k < 5 else 'all', part=[round(float(v), 6) for v in r], least=[round(float(v), 6) for v in X['least'][k]] if k < 5 else []) for k, r in enumerate(X['look'])]), notes=notes)
     write_js('shares.js', 'shares', data, 'What the order of acts does to the shares, computed with exact integers by tools/shares.py.')
     print('rounds of the start:', data['sizes'][:5], '... %d digits after round 9' % len(data['sizes'][9]))
     print('rounds: %d starts, after 12 rounds the median start is off even by %.2g of even, the last one by %.2g; three meanings: %s' % (len(X['rounds']), sorted(uneven(p[-1]) for _, p in X['rounds'])[32], max(uneven(p[-1]) for _, p in X['rounds']), [point(h)[1] for h in of(X['swing'])[-4:]]))
@@ -363,9 +429,14 @@ def main():
         print('  set %-5s' % k, [(r['level'], r['stops'], 'used %.0e' % r['used'], 'ends %.0e off' % off(r['path'][-1])) for r in v if r['stops']])
     print('rule: %d levels in 5 rounds; by shape off %.4f at the end, by a line off %.4f with %s things' % (len(X['V']), off(group(X['shape'][-1])), off(group(X['line'][-1])), format(sum(X['line'][-1]), ',')))
     print('lot: off by', ['%.4f' % off(group(p[-1])) for p, _ in X['lot']], 'and pairs that still wait:', [format(w, ',') for _, w in X['lot']])
+    end = sorted(float(share(g[-1])[0]) for g in X['lots'].values())
+    print('1,000 lots: after 30,000 acts the share of the answer "neither" has its middle half between %.3f and %.3f, and its middle nine tenths between %.3f and %.3f; equal is 0.2' % (end[250], end[749], end[50], end[949]))
+    print('the same shapes, ranked otherwise: the least share of one meaning, as a part of even, when all new things have met the start:', [round(float(min(F(K * c[v], sum(c)) for v in MEAN)), 3) for c in X['otherwise'][2::2]])
     for k, r in enumerate(X['look']):
-        print('  a rule that looks', k if k < 5 else 'all the way', 'back: largest level', [round(float(v), 4) for v in r])
+        print('  a rule that looks', k if k < 5 else 'all the way', 'back: largest level', [round(float(v), 4) for v in r], 'then at least', [round(float(v), 4) for v in X['least'][k]] if k < 5 else 'not computed')
 
 
 if __name__ == '__main__':
+    if '--lots' in sys.argv:
+        lots(write=True)
     main()

@@ -8,11 +8,11 @@
   const S = { id: 'all', set: 'all', run: -1, at: Infinity, view: 'angle', control: false, chart: 'shares', own: [4, 3, 2, 1], ask: false }, GAP = 182, TONES = ['grey', 'derived', 'countermodel', 'price', 'supplied'], PALE = 0.15;
   const role = (id) => (NOTE[id].claim ? by.get(NOTE[id].claim).status : NOTE[id].role), dxOf = (id) => (still ? { rounds: -190, single: 0, levels: 190 }[id] : (CASES.indexOf(id) - 2) * GAP);
   A.bar('shares', { key: () => A.openKey(['contract:shares', 'roles', 'evidence', 'words'], h('p', { class: 'note' }, 'Two questions are put to every thing: is it other to A, is it other to B? The four shares of the answers add up to one. So they are one point in a tetrahedron. Each corner means that all things give that answer. The closer to a corner, the more things give it.')) });
-  A.$('#sub').textContent = `Every act makes a new thing. So each meaning has a share of all things. Does something fix the shares? That is O4. Here the same acts are done in five orders, and each order gives the shares another fate. Every order is supplied. ${A.builtFrom()}.`;
+  A.$('#sub').textContent = `Every act makes a new thing. So each meaning has a share of all things. Does something fix the shares? That is O4. Here acts are done in five orders, and each order gives the shares another fate. Every order is supplied. ${A.builtFrom()}.`;
 
   /* ---------------------------------------------------------------- stage */
   const host = A.$('#stage'), stage = new K.Stage(host, { label: 'Tetrahedra with lines inside, one for each order of acts. The charts, the text and the table below hold the same facts. Arrow keys turn, shift and arrow keys move, plus and minus zoom, zero shows all.', shadowSize: 2048 });
-  const mat = K.solids.dimmable(stage, { table: TONES.map(() => [[0.5, 0.5, 0.5], 0, 0.5]) }), lab = new K.Labels(stage, D.msdf, 120), tone = (r) => TONES.indexOf(r), toY = (d) => new T.Quaternion().setFromUnitVectors(UP, d.clone().normalize());
+  const mat = K.solids.dimmable(stage, { table: TONES.map(() => [[0.5, 0.5, 0.5], 0, 0.5]) }), lab = new K.Labels(stage, D.msdf, 120), tone = (r) => TONES.indexOf(r === 'simulated' ? 'grey' : r), toY = (d) => new T.Quaternion().setFromUnitVectors(UP, d.clone().normalize());
   const floor = new T.Mesh(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new T.ShadowMaterial({ opacity: 0.2 }));
   floor.receiveShadow = true; floor.position.y = -47; floor.scale.set(4000, 1, 4000);
   stage.scene.add(floor);
@@ -34,11 +34,14 @@
     for (let a = 0; a < 4; a++) { dots.put(a, CORNER[a].x, CORNER[a].y, CORNER[a].z, 1); for (let b = 0; b < a; b++) along(frame, e++, CORNER[a], CORNER[b]); }
     [V(0, 0, 1), V(1, 0, 0), V(0, 1, 0)].forEach((n, i) => ring.put(i, EQ.x, EQ.y, EQ.z, 1, new T.Quaternion().setFromUnitVectors(V(0, 0, 1), n)));
     const list = id === 'single' ? [...runs, { ...A.shareAsk(S.own), own: true }] : runs, seg = [], pts = [];
-    list.forEach((r, k) => r.path.forEach((p, j) => { pts.push({ k, j, p, v: at3(p) }); if (j) seg.push({ k, j, a: at3(r.path[j - 1]), b: at3(p), d0: r.path[j - 1][4], d1: p[4], w: r.part && !r.stops ? 0.42 : 1 }); }));
-    const rods = crowd(rod(r0), seg.length + list.length), joints = crowd(ball(steps ? 1.25 : r0, steps ? 12 : 8), pts.length), beads = crowd(ball(still ? 2.6 : 2.3, 22), list.length);
+    list.forEach((r, k) => r.path.forEach((p, j) => { pts.push({ k, j, p, v: at3(p) }); if (j) seg.push({ k, j, a: at3(r.path[j - 1]), b: at3(p), d0: r.path[j - 1][4], d1: p[4], w: (r.part && !r.stops) || r.thin ? 0.42 : 1 }); }));
+    const rods = crowd(rod(r0), seg.length + list.length), joints = crowd(ball(steps ? 1.25 : r0, steps ? 10 : 8), pts.length), beads = crowd(ball(still ? 2.6 : 2.3, 22), list.length);
     seg.forEach((s, i) => { along(rods, i, s.a, s.b, s.w); rods.paint(i, tone(list[s.k].role)); });
     list.forEach((r, k) => { rods.put(seg.length + k, 0, 0, 0, 1e-4); rods.paint(seg.length + k, tone(r.role)); beads.paint(k, tone(r.role)); });
-    pts.forEach((p, i) => { joints.put(i, p.v.x, p.v.y, p.v.z, list[p.k].part && !list[p.k].stops ? 0.42 : 1); joints.paint(i, tone(list[p.k].role)); });
+    pts.forEach((p, i) => { joints.put(i, p.v.x, p.v.y, p.v.z, list[p.k].steps && !steps ? 1.7 : (list[p.k].part && !list[p.k].stops) || list[p.k].thin ? 0.42 : 1); joints.paint(i, tone(list[p.k].role)); });
+    /* 1,000 simulated runs: one grey ball for each, at the last counted moment before the number of things that the slider says */
+    const cloud = id === 'lot' ? crowd(ball(still ? 1 : 0.85, 6), X.lots.runs.length) : null;
+    if (cloud) { cloud.mesh.castShadow = false; X.lots.runs.forEach((_, i) => cloud.paint(i, tone('grey'))); }
     let marks = null;
     if (id === 'single') { marks = crowd(K.solids.GLYPH.supplied(), list.length); list.forEach((r, k) => { const v = at3(r.target); marks.put(k, v.x, v.y, v.z, 4.4); marks.paint(k, tone('supplied')); }); }
     pick.add(rods.mesh, [...seg.map((s) => ({ k: s.k, j: s.j })), ...list.map(() => null)], steps ? 1 : 1.6);
@@ -49,12 +52,13 @@
     const word = (text, v, o) => { const t = lab.add({ text, at: [0, 0, 0], size: 12.5, align: 'center', color: A.css('--' + (o.token || 'ink-2')), token: 'ink-2', ...o }); t.own = v; labels.push(t); return t; };
     const names = ['neither', 'only B', 'only A', 'both'].map((t, a) => { const w = word(t, CORNER[a].clone().multiplyScalar(1.05).add(V(0, a ? -5 : 4, 0)), {}); w.corner = a > 0; return w; });
     const equal = word('equal', EQ.clone().add(V(0, -12, 0)), { token: 'ink', size: 12.5, pill: true }), cap = word(`${NOTE[id].nav}: ${NOTE[id].short}`, V(0, 128, 0), { token: 'ink', size: 15, pill: false });
-    return { key, id, set, runs: list, group, pick, seg, pts, rods, joints, beads, marks, frame, dots, ring, labels, names, equal, cap, steps, cut: list.map(() => -1),
-      show(on) { this.on = on; for (const c of [rods, joints, beads, marks, frame, dots, ring]) if (c) c.show(on); for (const t of labels) t.alpha = on ? 1 : 0; lab.touch(); },
+    return { key, id, set, runs: list, group, pick, seg, pts, rods, joints, beads, marks, cloud, mark: -1, frame, dots, ring, labels, names, equal, cap, steps, cut: list.map(() => -1),
+      show(on) { this.on = on; for (const c of [rods, joints, beads, marks, cloud, frame, dots, ring]) if (c) c.show(on); for (const t of labels) t.alpha = on ? 1 : 0; lab.touch(); },
       /* draw each run up to the chosen number of things, and the rest pale */
       update(at, focus) {
-        const on = (k) => { const r = list[k]; if (r.own && !S.ask) return 0; if (r.control && !S.control) return focus === k ? 1 : 0; if (S.control && id === 'rounds') return r.control ? 1 : PALE * 0.5; return focus < 0 || focus === k ? 1 : PALE * 0.55; };
+        const on = (k) => { const r = list[k]; if (r.own && !S.ask) return 0; if (r.control && !S.control) return focus === k ? 1 : 0; if (S.control && (id === 'rounds' || id === 'rule')) return r.control ? 1 : PALE * 0.5; return focus < 0 || focus === k ? 1 : PALE * 0.55; };
         const state = list.map((r) => A.shareAt(r, at)), here = state.map((p) => at3(p));
+        if (cloud) { const m = A.lotMark(Math.min(at, 99)); if (m !== this.mark) { this.mark = m; X.lots.runs.forEach((_, i) => { const v = at3(A.lotShares(i, m)); cloud.put(i, v.x, v.y, v.z, 1); }); } X.lots.runs.forEach((_, i) => cloud.fade(i, focus < 0 ? 1 : PALE)); }
         seg.forEach((s, i) => {
           const a = on(s.k);
           if (this.cut[s.k] === i) { along(rods, i, s.a, s.b, s.w); this.cut[s.k] = -1; }
@@ -108,7 +112,7 @@
     if (!A.$('#twin').hidden) table();
     if (!still) { try { history.replaceState(null, '', location.pathname + location.search + (id === 'all' ? '' : '#' + keyOf(id))); } catch (e) { /* file pages may refuse */ } }
     setTimeout(() => stage.resize(), 30);
-    A.say(id === 'all' ? 'Five orders of the same acts, side by side.' : `${NOTE[id].title}. ${NOTE[id].lead}`);
+    A.say(id === 'all' ? 'Five orders of acts, side by side.' : `${NOTE[id].title}. ${NOTE[id].lead}`);
   }
   const redraw = () => { for (const m of shown()) m.update(S.at, S.run); };
   function useSet(s) { S.set = s; const a = S.at; select('levels'); if (a !== Infinity) scrub(num.value); }
@@ -127,29 +131,31 @@
   /* ---------------------------------------------------------------- the console */
   const css = (n) => A.css('--' + n), glyph = (r, s) => h('span', { html: A.glyphSVG(r, 'none', s || 18), 'aria-hidden': 'true' });
   let box2 = null;
-  const axes = () => (S.chart === 'look' ? 'Across: the round. Up: the largest group, as a part of all things.' : S.id === 'rounds' ? 'Across: the number of things. Up: the share of all things that give this answer. Each bend is a completed round.' : 'Across: the number of things. Up: the share of all things that give this answer.');
+  const lotSays = () => { const v = A.lotLevels[A.lotLevels.length - 1][0].map((x) => (100 * x).toFixed(1)); return `After ${A.fmt(X.lots.acts[X.lots.acts.length - 1])} acts the middle half of the ${A.fmt(X.lots.runs.length)} runs has between ${v[1]}% and ${v[3]}% that are other to neither, and the middle nine tenths between ${v[0]}% and ${v[4]}%. Equal is ${(100 * A.EQUAL[0]).toFixed(0)}%.`; };
+  /* the scale is double-logarithmic, and the text says so */
+  const axes = () => (S.chart === 'look' ? 'Across: the round. Up: the largest group, as a part of all things. Filled: exact. Outlined: at least this large.' : 'Across: the number of things. Equal steps double the number of its digits. Up: the share of all things that give this answer.' + ({ rounds: ' Each bend is a completed round.', rule: ' Thick line: by shapes. Thin line: by a line.', lot: ' Dark band: the middle half of the runs. Pale band: the middle nine tenths. Line between: the middle run. Thin lines: three runs.' }[S.id] || ''));
   function chart() {
     if (!box2 || S.id === 'all') return;
     const w = Math.max(400, box2.clientWidth || 640), look2 = S.chart === 'look', wide = w > 900, H = wide ? 196 : look2 ? 330 : 372, runs = cur().runs.filter((r) => (!r.own || S.ask) && (!r.control || S.control)), f = S.run >= 0 ? runs.indexOf(cur().runs[S.run]) : S.ask ? runs.length - 1 : S.control ? runs.findIndex((r) => r.control) : -1;
-    const svg = look2 ? A.lookChart({ w, h: H, col: css, size: 11.5, cols: wide ? 6 : 3 }) : A.shareCharts(runs, { w, h: H, col: css, at: S.at === Infinity ? null : S.at, focus: f, size: 11.5, cols: wide ? 4 : 2, gap: 24 });
+    const svg = look2 ? A.lookChart({ w, h: H, col: css, size: 11.5, cols: wide ? 6 : 3 }) : A.shareCharts(runs, { w, h: H, col: css, at: S.at === Infinity ? null : S.at, focus: f, size: 11.5, cols: wide ? 4 : 2, gap: 24, bands: S.id === 'lot' });
     box2.innerHTML = `<svg viewBox="0 0 ${w} ${H}" role="img" aria-label="${A.esc(look2 ? NOTE.rule.look.text : 'The share of each of the four answers against the number of things. The table holds the numbers.')}">${svg}</svg>`;
   }
   function fill() {
     const id = S.id;
     con.className = 'console' + (id === 'all' ? ' all' : '');
-    if (id === 'all') { box2 = null; con.replaceChildren(...CASES.map((c) => h('button', { class: 'card', onclick: () => select(c) }, h('b', {}, glyph(role(c)), NOTE[c].nav), h('span', {}, NOTE[c].title + '.'), h('span', { class: 'by' }, glyph('supplied', 16), h('span', {}, NOTE[c].order))))); return; }
-    const n = NOTE[id], opt = h('div', { class: 'opt' });
+    if (id === 'all') { box2 = null; con.replaceChildren(...CASES.map((c) => h('button', { class: 'card', onclick: () => select(c) }, h('b', {}, glyph(role(c)), NOTE[c].nav, h('small', { style: 'font-weight:400;color:var(--ink-2);font-size:12px' }, A.shareN(c))), h('span', {}, NOTE[c].title + '.'), h('span', { class: 'by' }, glyph('supplied', 16), h('span', {}, NOTE[c].order))))); return; }
+    const n = NOTE[id], opt = h('div', { class: 'opt' }), drop = () => h('button', { class: 'btn', id: 'drop', 'aria-pressed': 'false', onclick: () => { S.control = !S.control; S.run = -1; if (id === 'rule') { S.chart = S.control ? 'shares' : S.chart; press('#which', (b) => b.dataset.k === S.chart); A.$('#lk').hidden = S.chart !== 'look'; A.$('#ax').textContent = axes(); } A.$('#drop').setAttribute('aria-pressed', String(S.control)); A.$('#ct').hidden = !S.control; redraw(); chart(); A.say(S.control ? n.control.text : 'All runs.'); } }, n.control.name);
     box2 = h('div', { class: 'chart' });
     if (id === 'levels') opt.append(h('span', {}, 'The set to walk through'), h('div', { class: 'seg', id: 'sets', role: 'group', 'aria-label': 'Set of limits' }, SETS.map((s) => h('button', { 'data-s': s, 'aria-pressed': String(s === S.set), onclick: () => useSet(s) }, n.sets[s].name))));
     if (id === 'rule') opt.append(h('div', { class: 'seg', id: 'which', role: 'group', 'aria-label': 'Chart' }, [['shares', 'The shares'], ['look', n.look.title]].map(([k, t]) => h('button', { 'data-k': k, 'aria-pressed': String(S.chart === k), onclick: () => { S.chart = k; press('#which', (b) => b.dataset.k === k); A.$('#lk').hidden = k !== 'look'; A.$('#ax').textContent = axes(); chart(); } }, t))));
-    if (id === 'rounds') opt.append(h('button', { class: 'btn', id: 'drop', 'aria-pressed': 'false', onclick: () => { S.control = !S.control; S.run = -1; A.$('#drop').setAttribute('aria-pressed', String(S.control)); A.$('#ct').hidden = !S.control; redraw(); chart(); A.say(S.control ? n.control.text : 'All starts.'); } }, n.control.name));
+    if (n.control) opt.append(drop());
     if (id === 'single') {
       const ask = h('div', { class: 'ask', hidden: true, id: 'ask' }, A.ANSWERS.map((t, a) => h('label', {}, t, h('input', { type: 'range', min: 0, max: 10, step: 1, value: S.own[a], 'data-a': a, oninput: (e) => { const o = S.own.slice(); o[a] = +e.target.value; if (!o.some(Boolean)) { e.target.value = 1; o[a] = 1; } S.own = o; own(); } }))));
       opt.append(h('button', { class: 'btn', id: 'mine', 'aria-pressed': 'false', onclick: () => { S.ask = !S.ask; S.run = S.ask ? X.single.length : -1; A.$('#mine').setAttribute('aria-pressed', String(S.ask)); A.$('#ask').hidden = !S.ask; A.$('#got').hidden = !S.ask; own(); } }, 'Ask for shares of your own'), ask);
     }
     con.replaceChildren(
-      h('div', {}, h('h3', {}, 'What decides the order? It is supplied.'), h('div', { class: 'who' }, glyph('supplied', 18), h('span', {}, n.order)), h('h3', {}, 'What comes out'), h('div', { class: 'who', style: 'color:var(--ink)' }, glyph(role(id), 18), h('span', {}, h('b', { style: 'font-weight:620' }, n.title + '. '), n.lead)),
-        id === 'levels' ? h('p', { class: 'note', id: 'st' }, n.sets[S.set].text) : null, id === 'rounds' ? h('p', { class: 'note', id: 'ct', hidden: true }, n.control.text) : null, id === 'rule' ? h('p', { class: 'note', id: 'lk' }, n.look.text) : null, id === 'single' ? h('p', { class: 'note', id: 'got', hidden: true }) : null),
+      h('div', {}, h('h3', {}, 'What decides the order? It is supplied.'), h('div', { class: 'who' }, glyph('supplied', 18), h('span', {}, n.order)), h('h3', {}, `What comes out: ${A.shareN(id)}`), h('div', { class: 'who', style: 'color:var(--ink)' }, glyph(role(id), 18), h('span', {}, h('b', { style: 'font-weight:620' }, n.title + '. '), n.lead)),
+        id === 'levels' ? h('p', { class: 'note', id: 'st' }, n.sets[S.set].text) : null, n.control ? h('p', { class: 'note', id: 'ct', hidden: true }, n.control.text + (id === 'rule' ? ` In the last round drawn it is ${(100 * X.otherwise.low[X.otherwise.low.length - 2]).toFixed(1)}% of even.` : '')) : null, id === 'lot' ? h('p', { class: 'note', id: 'lt' }, lotSays()) : null, id === 'rule' ? h('p', { class: 'note', id: 'lk' }, n.look.text) : null, id === 'single' ? h('p', { class: 'note', id: 'got', hidden: true }) : null),
       h('div', {}, opt, box2, h('p', { class: 'note', id: 'ax', style: 'margin:2px 0 0' }, axes())));
     chart();
     said();
@@ -166,7 +172,7 @@
   function panel() {
     const id = S.id, O = D.twins && D.twins.pairs.O4.sharp;
     if (id === 'all') {
-      drawer.open([h('div', { class: 'chips' }, h('span', { class: 'chip q' }, 'O4 Measure')), h('h2', { style: 'margin-top:8px' }, 'Five orders of the same acts')], [
+      drawer.open([h('div', { class: 'chips' }, h('span', { class: 'chip q' }, 'O4 Measure')), h('h2', { style: 'margin-top:8px' }, 'Five orders of acts')], [
         h('p', { class: 'lead2' }, 'A thing meets a thing that is other to it, and a new thing is there. Both makers stay. So the things grow in number, and so does the number of pairs that wait. The comparison says which pairs can act. It does not say which pair acts next.'),
         A.section('The five orders', h('ul', { class: 'links' }, CASES.map((c) => h('li', {}, h('button', { class: 'disclose', onclick: () => select(c) }, glyph(role(c), 16), ' ', NOTE[c].title))))),
         A.section('The start', h('p', { class: 'note' }, 'Five things: two pairs that are other, and a fifth that is other to one of each pair. Their sums give 15 meanings. The framework lane uses the same start in its steps 294 to 314. In \u201cIn rounds\u201d there are 63 more starts.')),
@@ -177,6 +183,7 @@
       const n = NOTE[id], r = role(id), L = cur().runs;
       drawer.open([h('div', { class: 'chips' }, h('span', { class: 'chip' }, glyph(r, 16), (A.ROLE[r] || {}).name || r), h('span', { class: 'chip q' }, 'O4 Measure')), h('h2', { style: 'margin-top:8px' }, n.title)], [
         h('p', { class: 'lead2' }, n.lead),
+        n.result ? h('p', {}, h('a', { href: 'results.html#' + n.result }, 'The exact statement, with its proof')) : null,
         A.section('Supplied: what decides the order', h('p', { class: 'full' }, n.order)),
         A.section('On these terms', h('ul', { class: 'free', style: 'color:var(--ink)' }, n.conditions.map((t) => h('li', {}, t)))),
         n.control ? A.section(n.control.name, h('p', { class: 'note' }, n.control.text)) : null,

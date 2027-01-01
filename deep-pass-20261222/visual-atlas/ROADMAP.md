@@ -11,9 +11,12 @@ Agent-written. Most valuable first. New data from the deep pass always comes bef
 | 5 | Who read whom: an order of reading without a clock, and a test of independence for each agreement | done, first version |
 | 6 | Twin worlds for O1 to O4, each with the least known addition that tells them apart | done |
 | 7 | Shares in the simplex: orders that even out, orders that end anywhere, limit sets | done |
-| 8 | Every record on one map: local embeddings, UMAP, search, lasso | next |
-| 9 | Corrections: what each later round and audit changed, old text beside new | |
-| 10 | Print plates for every view | done for all built views |
+| 8 | Results for specialists: statements, proofs, tests, Lean, referees | done, first version |
+| 9 | The open points of REVIEW.md: the claims page and plate, the reading page, the sixteen meetings, a journal figure, phone and keyboard | next |
+| 10 | A data dictionary, a manifest, and a way to do all of it again from one command | |
+| 11 | Every record on one map: how alike the quotes are, and who wrote first | |
+| 12 | Corrections: what each later round and audit changed, old text beside new | |
+| 13 | Print plates for every view | done for all built views |
 
 ## More algebra, later
 - The 15,625 four-mark sign charts, and why exactly 153 have a trivial kernel.

@@ -1,8 +1,12 @@
 # Obelisk visual atlas
 
-Agent-written. Pictures of the Obelisk deep pass and its joint primitive-closure audit. Every mark opens the exact words it stands on.
+**Agent-written research notes. No human expert has reviewed them. They make no claim about physics.**
+
+Pictures, statements and proofs for the Obelisk deep pass and its joint primitive-closure audit. Every claim of the graph opens the exact words that it stands on.
 
 **Open `index.html` in a browser.** It works from the folder, with no server and no network.
+
+**For specialists: [RESULTS.md](RESULTS.md)**, also as `results.html` and `plates/results.pdf`. It holds the statements in standard mathematics, complete proofs, what was known before, and what would refute each one. [lean/](lean/README.md) holds formal proofs of most of them. [REVIEW.md](REVIEW.md) lists what five AI referees found and what was done.
 
 ## The rule for every picture
 Billy, 1 January 2027: "ALL COLORS AND REPRESENTATIONS MUST HAVE MATHEMATICAL OR LOGICAL MEANING AND CLEANLY MAP"
@@ -15,10 +19,11 @@ Billy, 1 January 2027: "ALL COLORS AND REPRESENTATIONS MUST HAVE MATHEMATICAL OR
 ## The views
 | Page | What it shows |
 |---|---|
-| `index.html` | The verdict, the four obligations, the views, the key, and what it was all built from |
+| `index.html` | The two primitives, the four questions, what each one adds first, the views, the key, and what it was all built from |
+| `results.html` | The results in standard mathematics: definitions, statements, proofs, references, and what Lean, the tests and the referees cover |
 | `claims.html` | The claim graph, in 3D and as a plate. What rests on what. Withdraw a premise and see which claims lose it |
-| `twins.html` | Twin worlds. For each of the four obligations, two worlds with the same face and a different inside, and what it takes to tell them apart |
-| `shares.html` | What the order of acts does to the shares. The same acts in five supplied orders, as lines in a tetrahedron. Ask for shares of your own |
+| `twins.html` | Twin worlds. For each of the four obligations, two models that keep the same rules, with the same face and a different inside, and what it takes to tell them apart |
+| `shares.html` | What the order of acts does to the shares. Acts in five supplied orders, as lines in a tetrahedron, and 1,000 simulated runs. Ask for shares of your own |
 | `lanes.html` | Who read whom before writing. Every lane is a thread, and a table holds the same facts. Choose a commit and see its past. Choose two and see what they share |
 | `algebra.html` | Five objects you can work by hand: the cover, the sixteen ways two contacts can meet, the quarter turns, the half twist, the odd ring |
 | `models/` | The same five objects as GLB, STEP and STL |
@@ -38,14 +43,15 @@ More views are planned in `ROADMAP.md`. Changes are in `CHANGELOG.md`.
 
 **Twins**
 - **The face of a box is what can be read.** It is computed from the world behind it. Both faces come out the same, down to the pixel.
-- **The inside is the fact that the face does not show.** Turn the boxes to see it.
-- **A dashed amber frame is an addition.** It is supplied. A reading makes the faces differ. A rule leaves only one of the worlds.
+- **The inside is the fact that the face does not show.** In the turned view the face comes off the box.
+- **A dashed amber frame is an addition.** It is supplied. A reading makes the faces differ. A rule rules worlds out.
 
 **Shares**
 - **A point in a tetrahedron is four shares.** Each corner means that all things give one answer. The map is linear, so a mix of shares is the same mix of places.
 - **A line is one order of the acts.** It is followed by the number of things. There is no clock.
 - **Dashed amber corners are a target.** It is supplied, and the order that reaches it is built for it.
 - **Pale means later than the chosen number of things.** Move the slider to follow a run.
+- **Grey balls and lines are simulated.** A simulation proves nothing, so it has no colour.
 
 **Reading**
 - **A commit's hash cannot be known before the commit exists.** So a lane that writes down another lane's hash came after it. That gives an order with no clock.
@@ -62,16 +68,19 @@ More views are planned in `ROADMAP.md`. Changes are in `CHANGELOG.md`.
 
 ## How it is built
 ```
-python3 tools/build.py   # data, algebra, layout, print plates, stills
-python3 tools/check.py   # counts, quotes, roles, history, places, colours, algebra, CAD files, pages, privacy, and a self-test that plants faults; writes CHECKS.log
+python3 tools/build.py   # data, algebra, tests of the results, layout, print plates, stills: about a minute
+python3 tools/check.py   # counts, quotes, roles, history, places, colours, algebra, CAD files, results, pages, privacy, and a self-test that plants faults: about four minutes; writes CHECKS.log
 ```
+It was built and checked with Python 3.13, Node 22 with Playwright and its Chromium, git 2.43, and `pdftotext` (poppler). The Python steps use the standard library only. The build reads the folders `../joint-audit-20270101`, `../backfill-20261231`, `../audit-20261228`, `../BACKFILL-20261231.md` and the foundations file in `../../1-obl-language`. If the git history is not there, it uses `data/editions.json`. If a step fails, the old data come back. The last line of the log says how many checks could not run, and why.
+
 - `tools/build_data.py` reads `../joint-audit-20270101/dag.json`, the reader records, the pins and the audit text. It keeps them word for word.
 - `tools/layout_claims.py` computes the place of every claim and routes the wires. The same data gives the same plate, in any order.
-- `tools/claims_notes.json` holds my short labels, and how far each claim was rechecked here. A new claim without an entry fails the check.
+- `tools/claims_notes.json` holds the short labels, and how far each claim was rechecked by the deep pass. `tools/claims_read.tsv` locks each label to the full claim and the role that it was read beside.
 - `tools/twins.py` computes the twin worlds from the models in the sources. `tools/twins_notes.json` holds their texts, terms and additions.
-- `tools/shares.py` computes the five orders with exact integers, and the table of how far a rule must look back. `tools/shares_notes.json` holds their texts and terms.
+- `tools/shares.py` computes the five orders with exact integers, the table of how far a rule must look back, and (with `--lots`) the 1,000 simulated runs in `data/lots.tsv`. `tools/shares_notes.json` holds their texts and terms.
+- `tools/results.py` reads RESULTS.md, runs an exact test for each statement, and writes the data of the results page and `references.bib`. `tools/lean_check.py` compiles the Lean files and writes `lean/LEAN.log`.
 - `tools/scan_lanes.py GIT_DIR` reads the lanes' own git history and writes two tables, `data/lanes-commits.tsv` and `data/lanes-reading.tsv`. It needs a clone that holds the lanes' branches, and it runs only when the pin list changes. `tools/build_lanes.py` computes the rest from the two tables.
-- `tools/lanes_notes.json` says which session writes for which lane, and holds my reading of each place where a lane names a file but no commit.
+- `tools/lanes_notes.json` says which session writes for which lane, and holds an agent's reading of each place where a lane names a file but no commit.
 - `tools/algebra.py` computes the five objects exactly, with integers, and writes one geometry file. `tools/algebra_notes.json` holds their texts, conditions and sources.
 - `tools/palette.py --write` computes the colours from the contract and writes them into the style sheet.
 - `tools/kit/` is the source of the 3D kit. `tools/kit/build.sh NODE_DIR` bundles it with three.js into `assets/kit.js`.
@@ -82,14 +91,15 @@ Two steps need extra Python packages (`tools/requirements.txt`) and run only whe
 python tools/models.py                                             # CAD files, 4 seconds
 python tools/render_cycles.py stills algebra light 56 1680         # path-traced picture, about a minute; the same with dark
 ```
-The checks fail if a CAD file or a picture is older than the geometry.
+The checks fail if a CAD file, a plate or a picture is older than what it was made from.
 
 To look up every place of reading again in git, set `ATLAS_LANES_GIT` to the clone before you run the checks.
 
 Building the pictures needs Node and Chromium with Playwright. Opening the pages needs neither.
 
 ## Limits
-- The atlas shows the record. It adds no mathematics and raises no evidence role. What `tools/algebra.py` computes again checks the pictures, not the claims.
-- The short labels are mine. The full label of `dag.json`, with its conditions, is always in the tooltip, the panel, the table and the print plate.
+- The pictures show the record. They raise no evidence role. What the tools compute again for a picture checks the picture, not the claim.
+- RESULTS.md does add mathematics: new proofs, the converse in Theorem 5, and Proposition 13. It says so at each place.
+- The short labels are agent-written. The full label of `dag.json`, with its conditions, is always in the tooltip, the panel, the table and the print plate.
 - The record of reading shows what a lane names. It does not show how closely something was read, or what was read and never named. Files over 1 MB were not searched.
 - The links to source lines go to GitHub, so they need a connection and access to this repository.

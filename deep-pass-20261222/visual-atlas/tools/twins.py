@@ -1,4 +1,4 @@
-"""The twin worlds: for each obligation two worlds that both keep to the existing primitives, show the same face and differ in one fact.
+"""The twin worlds: for each obligation two models that keep the same listed rules, show the same face and differ in one fact.
 Own code, Python 3 standard library, exact integers. Writes data/twins.js.
 
 The face of a world is computed from the world by one function, and the two faces must come out equal. The fact is computed by another
@@ -8,8 +8,9 @@ function, and it must come out different. So each pair shows that the fact is no
   O2  three calls give every slot its reading back. In one world the two bearers have changed places, in the other they have not
                                                                                        (source-continuity, Proof.md section 2)
   O3  contacts 12 and 34 in either order move every mark alike. The two literal acts are opposite      (coherent contact cover)
-  O4  two schedules of single acts, each act allowed, each pair once, the oldest waiting pair first. In one the shares even out, in the other
-      they go to half for one meaning                                                  (entropy Report 37, Height.md B.3)
+  O4  two schedules of single acts. Each act is allowed, each pair acts once, and for the meaning that is asked for the pair that has waited
+      longest acts. In one the shares even out, in the other they go to half for one meaning      (entropy Report 37, Height.md B.3)
+      The face of O4 is counted by breaks(), which replays the acts and does not use the scheduler.
 
 Geometry: a box is 124 wide, 96 high and 120 deep, with its face at z = 0. Everything behind the face stands for something the face does not show."""
 import math, os, re, sys
@@ -50,6 +51,7 @@ def progress():
         return dict(title='The record so far', rows=[['%d' % (i + 1), '%s meets %s' % (name[u], name[v]), 'allowed'] for i, (u, v) in enumerate(rec)], foot='Ready to act next: %d pairs' % left)
 
     fact = lambda world: len(world) > n
+    words = []
     at = lambda t: ({1: -34, 2: 34, 3: 0}[kind[t]], -31 + 29 * depth[t], -12 - 9 * (t - 1 if t > 1 else 0))
     out = []
     for w in worlds:
@@ -69,7 +71,8 @@ def progress():
             for k in range(3):
                 S.ball('grey', 'and so on', (0, 4, at(N + 1)[2] - 6 - 3.6 * k), 1, None)
         out.append(S)
-    return dict(worlds=worlds, face=face, fact=fact, spec=out, numbers=dict(record=n, after=N - n, ready=left))
+        words.append([['the record ends here', 0, 47, z, 'center'], ['a next act comes' if fact(w) else 'no next act', 0, 4 - 9, at(N + 1)[2] - 10 if fact(w) else z - 24, 'center']])
+    return dict(worlds=worlds, face=face, fact=fact, spec=out, words=words, numbers=dict(record=n, after=N - n, ready=left))
 
 
 # ------------------------------------------------------------------------------------------------ O2: the exchanged bearers
@@ -124,8 +127,9 @@ def source():
                 for u in P[1:-1]:
                     S.ball('grey', 'the way of bearer ' + who, u, 2.1 if who == 'A' else 1.1, who)
         out.append(S)
+    words = [[[run[i][slot][1], (-X, X)[slot], Y[i] + (11 if i == 0 else -11), Zc, 'center'] for i in (0, 3) for slot in (0, 1)] for run in runs]
     changed = [sum(run[i][0][1] != run[i + 1][0][1] for i in range(3)) for run in runs]
-    return dict(worlds=runs, face=face, fact=fact, spec=out, numbers=dict(calls=3, exchanges=changed, grades=[[grade[x[0]] for x in s] for s in runs[0]], bearers=[[''.join(x[1] for x in s) for s in run] for run in runs]))
+    return dict(worlds=runs, face=face, fact=fact, spec=out, words=words, numbers=dict(calls=3, exchanges=changed, grades=[[grade[x[0]] for x in s] for s in runs[0]], bearers=[[''.join(x[1] for x in s) for s in run] for run in runs]))
 
 
 # ------------------------------------------------------------------------------------------------ O3: the hidden sign
@@ -161,7 +165,8 @@ def sign():
         S.arc('grey', 'where it ends', (x, y, z), (1, 0, 0), (0, 1, 0), 7.4, .9, 0, 2 * math.pi)
         S.coin('black', 'once round the four contacts: -1', (0, 0, (near + far) / 2), (0, 0, 1), 9, 2.4)
         out.append(S)
-    return dict(worlds=[0, 1], face=face, fact=fact, spec=out, numbers=dict(action=seen(0), sum=[half(0)[0], half(1)[0]], difference=[half(0)[1], half(1)[1]]))
+    tell = [[['start', P['0'][0], P['0'][1] - 11, near, 'center'], ['this act: +1' if fact(k) else 'this act: \u22121', P['12 34'][0], P['12 34'][1] + (25 if fact(k) else 14), near if fact(k) else far, 'center']] for k in (0, 1)]
+    return dict(worlds=[0, 1], face=face, fact=fact, spec=out, words=tell, numbers=dict(action=seen(0), sum=[half(0)[0], half(1)[0]], difference=[half(0)[1], half(1)[1]]))
 
 
 def add_(K, x, y, s):
@@ -236,11 +241,13 @@ def measure(blocks=60, favourite=5):
                     serve(m)
             path.append([len(l) for l in lists])
         runs.append(dict(n=len(kinds), warm=warm, counts=[len(l) for l in lists], served=min(h[0] for h in head), target=[float(t) for t in target], path=path, levels=levels, log=log, kinds=kinds, full=done))
-    n = min(r['n'] for r in runs)
-    first = min(r['served'] for r in runs)
+    first = min(r['served'] for r in runs) // 100 * 100
     acts = lambda r: r['n'] - 4
-    # the two runs differ by less than one act for each meaning, because whole numbers are carried on
-    face = lambda r: dict(title='What the rules ask', rows=[['one act at a time', 'kept'], ['both are there, and other', 'kept'], ['each pair at most once', 'kept'], ['oldest waiting pair first', 'kept'], ['first %s things: no pair waits' % format(first // 100 * 100, ','), 'kept' if r['served'] >= first // 100 * 100 else 'broken']], foot='Over %s acts' % format((n - 4) // 1000 * 1000, ','))
+
+    def face(r):
+        b = breaks(r, plus, first)
+        return dict(title='Acts that break each rule', rows=[['both are there, and other', str(b['allowed'])], ['no pair acts twice', str(b['twice'])], ['oldest pair for the meaning asked', str(b['oldest'])],
+                    ['first %s things: pairs that wait' % format(first, ','), str(b['waiting'])]], foot='Over %s acts. No share is shown' % format(acts(r) // 1000 * 1000, ','))
     share = lambda r: [c / r['n'] for c in r['counts']]
     fact = lambda r: max(share(r)) - min(share(r)) < .01
     out = []
@@ -255,8 +262,68 @@ def measure(blocks=60, favourite=5):
             for a, b in zip(q, q[1:] + q[:1]):
                 S.rod('hair', 'the share that it goes to', a, b, .4)
         S.rod('hair', 'floor', (0, -44, -8), (0, -44, -112), .4)
+        S.rod('hair', 'the scale of the shares', (24, -44, -112), (24, -44 + 160 * .5, -112), .4)
+        for t in (0, .25, .5):
+            S.rod('hair', 'the scale of the shares', (24, -44 + 160 * t, -112), (28, -44 + 160 * t, -112), .4)
         out.append(S)
-    return dict(worlds=runs, face=face, fact=fact, spec=out, numbers=dict(acts=[acts(r) for r in runs], meanings=M, warm=runs[0]['warm'], served=[r['served'] for r in runs], share=[[round(x, 5) for x in share(r)] for r in runs], target=[r['target'] for r in runs], names=['-'.join(str(x + 1) for x in e) for e in E], blocks=blocks))
+    pct = lambda v: '%d%%' % round(100 * v)
+    words = []
+    for r in runs:
+        top = max(range(M), key=lambda m: r['counts'][m])
+        words.append([[pct(t), 28, -44 + 160 * t, -112, 'scale'] for t in (0, .25, .5)] + ([['now %s, in the limit %s' % (pct(share(r)[top]), pct(r['target'][top])), 0, -44 + 160 * r['target'][top] + 9, -15 - 10 * top, 'center']] if not fact(r) else [['each goes to %s' % pct(r['target'][0]), 0, -44 + 160 * .1 + 13, -60, 'center']]))
+    return dict(worlds=runs, face=face, fact=fact, spec=out, words=words, numbers=dict(acts=[acts(r) for r in runs], meanings=M, warm=runs[0]['warm'], served=[r['served'] for r in runs], shallow=[breaks(r, plus, first)['shallow'] for r in runs], scheduled=[len(r['log']) for r in runs], share=[[round(x, 5) for x in share(r)] for r in runs], target=[r['target'] for r in runs], names=['-'.join(str(x + 1) for x in e) for e in E], blocks=blocks))
+
+
+def breaks(r, plus, first):
+    """replay a schedule and count the acts that break each rule. A world is the list of its things by meaning, and the two makers of each scheduled
+    one. 'shallow' counts the acts that break another rule, which is not on the face: a thing meets its less deep partners first"""
+    K, log, full = r['kinds'], r['log'], r['full']
+    start = len(K) - len(log)
+    top = max(max(i, j) for i, j in log)
+    line = {w: [] for w in set(plus.values())}                                # for each meaning its pairs, oldest first: by the later maker, then by the earlier
+    for j in range(full, top + 1):
+        for i in range(j):
+            w = plus.get((K[i], K[j]))
+            if w is not None:
+                line[w].append((i, j))
+    at, used, out = dict.fromkeys(line, 0), set(), dict(allowed=0, twice=0, oldest=0, shallow=0)
+    for t, (i, j) in enumerate(log):
+        now = start + t
+        w = plus.get((K[i], K[j])) if 0 <= min(i, j) and max(i, j) < now else None
+        out['allowed'] += w is None or w != K[now]
+        out['twice'] += (i, j) in used or (j, i) in used
+        q = line.get(w, [])
+        while w is not None and at[w] < len(q) and q[at[w]] in used:
+            at[w] += 1
+        out['oldest'] += w is None or at[w] >= len(q) or q[at[w]] != (i, j)
+        used.add((i, j))
+    out['waiting'] = sum(1 for j in range(full, first) for i in range(j) if plus.get((K[i], K[j])) is not None and (i, j) not in used)
+    # depth: a level of the warm-up is one step deeper than the last, a scheduled thing is one deeper than its deeper maker
+    depth, lo = [], 0
+    for d, hi in enumerate([4] + r['levels']):
+        depth += [d] * (hi - lo)
+        lo = hi
+    for i, j in log:
+        depth.append(max(depth[i], depth[j]) + 1)
+    left = {}                                                                 # for a thing: how many partners of each lesser depth it has not met yet
+
+    def partners(x):
+        if x not in left:
+            left[x] = {}
+            for y in range(start):                                            # no scheduled thing is less deep than a thing that acts here
+                if depth[y] < depth[x] and plus.get((K[y], K[x])) is not None and max(x, y) >= full:
+                    left[x][depth[y]] = left[x].get(depth[y], 0) + 1
+        return left[x]
+    for i, j in log:
+        assert max(i, j) < start
+        for a, b in ((i, j), (j, i)):                                         # before a meets b, a has met every partner that is less deep than b
+            if any(n and d < depth[b] for d, n in partners(a).items()):
+                out['shallow'] += 1
+                break
+        for a, b in ((i, j), (j, i)):
+            if depth[b] < depth[a]:
+                partners(a)[depth[b]] -= 1
+    return out
 
 
 def sharp():
@@ -281,7 +348,7 @@ def main():
         a, b = (t['face'](w) for w in t['worlds'])
         assert a == b, 'the two faces of %s differ' % o
         assert [t['fact'](w) for w in t['worlds']] == [True, False], 'the fact of %s is not different' % o
-        out[o] = dict(face=a, worlds=[dict(holds=t['fact'](w), groups=s.d['groups']) for w, s in zip(t['worlds'], t['spec'])], numbers=t['numbers'], sharp=say[o])
+        out[o] = dict(face=a, worlds=[dict(holds=t['fact'](w), groups=s.d['groups'], words=q) for w, s, q in zip(t['worlds'], t['spec'], t['words'])], numbers=t['numbers'], sharp=say[o])
     write_js('twins.js', 'twins', dict(pairs=out, notes={k: v for k, v in notes.items() if not k.startswith('_')}, box=[W, H, D],
              materials={**MAT, 'countermodel': (tuple(round(c, 4) for c in palette.lin(palette.colours('light')['countermodel'])), 0, .5)}), 'The twin worlds, computed exactly.')
     for o, t in out.items():
