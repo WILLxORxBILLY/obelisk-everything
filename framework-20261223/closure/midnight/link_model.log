@@ -1,0 +1,8 @@
+1. over all 6,561 ordered pairs, existing transfer rule: neither 81, A->B only 544, B->A only 544, both 5392
+1. over all 6,561 ordered pairs, requiring a new answer: neither 625, A->B only 1776, B->A only 1776, both 2384
+2. productive sends = K(sender) minus K(receiver), and one direction only iff strict containment: 0 exceptions in 6,561 pairs
+3. 2401 of 6,561 pairs share a case; refusals there: 0; refusals not of the form "both force q oppositely": 0
+4. pairs sharing a case whose every maximal productive run ends in one state: 2401 of 2401; of these, with two or more productive first sends: 1888
+   pairs with no common case: 4160; of these, where the order of sends changes the end state: 0
+5. at the forced end both expressions force the same questions, and the end equals the least-fixed-point closure: 0 exceptions
+6. pairs sharing a case where only A can give a new answer, and one such answer makes B able to give one back: 0

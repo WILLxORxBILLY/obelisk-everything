@@ -1,0 +1,32 @@
+# M3. Lawful selection from the own past needs a cover (algorithm 4.1 step 2c). A forces q1, q2; cases are its possible partners.
+model Select {
+ case [c0,c1,c2,c3]
+}
+read unit = [1,1,1,1]
+read pB1 = [0,0,1,1]
+read pB2 = [0,1,0,1]
+read prod1 = [1,1,0,0]
+read prod2 = [1,0,1,0]
+read stop = [0,0,0,1]
+read act1 = [1,1,0,0]
+read act2 = [0,0,1,0]
+read actstop = [0,0,0,1]
+read l0 = [0,0,1,1]
+read l1 = [0,0,0,1]
+# from its own past alone, A cannot tell whether a send is productive
+refute covers([unit], prod1)
+refute covers([unit], prod2)
+refute covers([unit], stop)
+# the global reader can
+prove covers([pB1, pB2], prod1)
+prove covers([pB1, pB2], prod2)
+# each chosen act is lawful where it is chosen
+prove force(act1, 1, prod1, 1)
+prove force(act2, 1, prod2, 1)
+prove force(actstop, 1, stop, 1)
+# two label bits decide the lawful choice; one of them alone does not
+prove covers([l0, l1], act1)
+prove covers([l0, l1], act2)
+prove covers([l0, l1], actstop)
+refute covers([l0], act2)
+refute covers([l1], act1)

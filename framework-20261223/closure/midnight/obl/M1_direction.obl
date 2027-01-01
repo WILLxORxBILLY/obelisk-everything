@@ -1,0 +1,19 @@
+# M1. Direction, sovereignty and refusal on one question (midnight sections V-VI; Admission.obl). Cases: A, B in F0, F1, free.
+model Direction {
+ case [c0,c1,c2,c3,c4,c5,c6,c7,c8]
+}
+read fA = [1,1,1,1,1,1,0,0,0]
+read fB = [1,1,0,1,1,0,1,1,0]
+read agree = [1,0,1,0,1,1,1,1,1]
+read unit = [1,1,1,1,1,1,1,1,1]
+read prodAB = [0,0,1,0,0,1,0,0,0]
+read refused = [0,1,0,1,0,0,0,0,0]
+# the midnight formula for "A alone can give B a new answer": change(fA, other(fA, fB))
+prove force(unit, 1, other(prodAB, change(fA, other(fA, fB))), 0)
+# the global reader (both forced statuses) decides it; the own-past reader of A (fA only) does not
+prove covers([fA, fB], prodAB)
+refute covers([fA], prodAB)
+# in agreement no send is refused; forced status alone does not see a refusal, agreement does
+prove force(agree, 1, refused, 0)
+refute covers([fA, fB], refused)
+prove covers([fA, fB, agree], refused)

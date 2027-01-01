@@ -1,0 +1,21 @@
+# M2. Force decides whether a meeting is a message or a link (language walkthrough step 20, in bits). b2 = other(a, b).
+# s = 0: side 1 forced, a message. s = 1: side 1 free and side 2 forced, a link.
+model Meeting {
+ case [c0,c1,c2,c3]
+}
+read a = [1,1,0,1]
+read b = [0,1,0,0]
+read s = [0,0,1,1]
+read b2 = other(a, b)
+prove force(s, 0, a, 1)
+refute force(s, 1, a, 0)
+refute force(s, 1, a, 1)
+prove force(s, 1, b, 0)
+# message: side 2 new column is its old column shifted by the sent answer
+prove force(s, 0, other(b2, b), 1)
+# link: side 2 is left free, and only the joint question is forced
+refute force(s, 1, b2, 0)
+refute force(s, 1, b2, 1)
+prove force(s, 1, other(a, b2), 0)
+refute force(s, 1, other(b2, b), 0)
+refute force(s, 1, other(b2, b), 1)
