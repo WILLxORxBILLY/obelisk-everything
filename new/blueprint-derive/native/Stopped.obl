@@ -1,0 +1,27 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [22,41,73,134,97,146,148,104]
+}
+read now = [0,0,0]
+read progress = [0,1,1]
+read choseA = [0,1,0]
+read choseC = [0,0,1]
+read next = [0,1,2]
+read single = [0,0]
+read performed = [0,1]
+read onlyE = [1,1]
+read admitted = [1,1]
+read denial = [0,0]
+refute covers(now,progress)
+refute covers(progress,next)
+refute derive([now],choseA)
+refute perp([progress])
+prove perp([choseA,choseC])
+prove force(now,0,progress,"free")
+prove force(progress,1,choseA,"free")
+prove force(progress,1,choseC,"free")
+prove force(single,0,onlyE,1)
+prove force(single,0,performed,"free")
+prove force(single,1,performed,"infeasible")
+prove force(single,0,denial,0)
+prove covers(performed,performed)

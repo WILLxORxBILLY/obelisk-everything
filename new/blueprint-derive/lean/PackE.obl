@@ -1,0 +1,31 @@
+model Calibration {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [22,41,73,134,97,146,148,104]
+}
+case axis0 = [other(other(other(p0,p1),p2),p3),other(other(other(p0,p1),p2),p3),other(other(other(p0,p1),p2),p3),other(other(other(p0,p1),p2),p3),other(other(other(p0,p1),p2),p3),other(other(other(p0,p1),p2),p3),other(p2,p5),other(p2,p5),other(p2,p5),other(p2,p5),other(p2,p5),other(p2,p5)]
+case axis1 = [other(p3,p6),other(p3,p6),other(other(other(p0,p1),p3),p6),other(other(other(p0,p1),p3),p6),other(other(other(other(p0,p1),p2),p3),p6),other(other(other(other(p0,p1),p2),p3),p6),other(p5,p6),other(p5,p6),other(other(other(p0,p1),p5),p6),other(other(other(p0,p1),p5),p6),other(other(p2,p5),p6),other(other(p2,p5),p6)]
+case axis3 = [other(other(other(p0,p1),p3),p6),other(other(other(other(p0,p1),p2),p3),p6),other(p3,p6),other(other(other(other(p0,p1),p2),p3),p6),other(p3,p6),other(other(other(p0,p1),p3),p6),other(other(other(p0,p1),p5),p6),other(other(p2,p5),p6),other(p5,p6),other(other(p2,p5),p6),other(p5,p6),other(other(other(p0,p1),p5),p6)]
+read a = compare(p0,axis0)
+read b = compare(p0,axis1)
+read c = compare(p1,axis1)
+read d = compare(p0,axis3)
+read e = compare(p1,axis3)
+read selected = other(c,change(other(a,b),other(c,e)))
+labels = [0,1,2,3,4,5,6,7,8,9,10,11]
+prove covers([a,b,d,selected],labels)
+prove derive([a,b,d,selected],c)
+prove derive([a,b,d,selected],e)
+refute covers([a,b,d],labels)
+refute covers([b,c,d,e],labels)
+refute derive([b,c,d,e],a)
+refute covers([a,c,d,e],labels)
+refute derive([a,c,d,e],b)
+refute covers([a,b,d,e],labels)
+refute derive([a,b,d,e],c)
+refute covers([a,b,c,e],labels)
+refute derive([a,b,c,e],d)
+refute covers([a,b,c,d],labels)
+refute derive([a,b,c,d],e)
+refute covers([a,b,d,other(c,other(a,b))],labels)
+refute covers([a,b,d,other(c,other(c,e))],labels)
+refute covers([a,b,d,other(c,change(b,other(c,e)))],labels)

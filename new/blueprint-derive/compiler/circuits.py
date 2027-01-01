@@ -58,7 +58,7 @@ def columns(tag,keys,targets):
     tree=sum(t['tree_change_cost'] for t in trees)
     print(tag,'native derive',len(roots),'outputs',k,'inputs',tree,'tree change',ands,'shared change',len(net.nodes)-ands,'other')
     return dict(k=k,nodes=net.nodes,roots=roots,tree=tree,ands=ands)
-def circuits(data,graph):
+def circuits(data,graph,permits):
     H,plans,v,rows,ph,hit=data
     # Choose a minimum grade projection from the available actor comparisons.
     gs=sorted({z['g'] for z in graph})
@@ -66,17 +66,19 @@ def circuits(data,graph):
     probes=r['probes'];print('Grade key minimum',probes,'ties',r['optimal_count'])
     w=(max(z['base']+z['n'] for z in graph)-1).bit_length()
     keys=[];targets=[]
-    for z in graph:
+    for q,z in enumerate(graph):
         for j in range(z['n']):
             old=z['base']+j
             keys.append([B(z['g'],H[i]) for i in probes]+bits(old,w))
             dest=[int(z['sign']>=0),int(z['sign']==1)]
             for a,t in enumerate(z['delta']):
                 c=old
-                if t>=0:
+                enabled=permits['q'+str(5*q+a)]
+                assert enabled==(t>=0)
+                if enabled:
                     low,=[lo for lo,hi,b,p in graph[t]['intervals'] if b==a]
                     c=graph[t]['base']+low+j
-                dest.extend([int(t>=0)]+bits(c,w))
+                dest.extend([int(enabled)]+bits(c,w))
             if z['intervals']:
                 (lo,hi,a,p),=[it for it in z['intervals'] if it[0]<=j<it[1]]
                 dest.extend([1]+bits(a,3)+bits(graph[p]['base']+j-lo,w))

@@ -14,14 +14,14 @@ def inputs():
     assert sorted(extend('',x0))==sorted(words)
     names=list(dict.fromkeys(w[:i] for w in words for i in range(len(w)+1)))
     pos={w:i for i,w in enumerate(names)}
-    grade=[x0];phase=[0];hit=[0];rows=[]
+    grade=[x0];phase=native_phase(axes,names);hit=[0];rows=[]
     for i,h in enumerate(names):
         p=pos[h[:-1]] if h else -1
         a=abc.index(h[-1]) if h else -1
         if h:
             b,x=v[grade[p]][a]
             hit.append(b);grade.append(x)
-            phase.append(phase[p]^X(B(axes[a],axes[abc.index(k)]) for k in h[:-1] if b and k!='E' and k>h[-1]))
+            assert phase[i]==(phase[p]^X(B(axes[a],axes[abc.index(k)]) for k in h[:-1] if b and k!='E' and k>h[-1]))
         rows.append(dict(h=h,g=grade[i],p=phase[i] if h in words else None,next=[pos.get(h+c,-1) for c in abc],parent=p,last=a))
     assert all(charge(a)==0 for a in axes) and all(z['g']==x0 for z in rows if z['p'] is not None)
     return axes,plans,v,rows,phase,hit

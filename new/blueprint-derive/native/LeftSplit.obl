@@ -1,0 +1,10 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [22,41,73,134,97,146,148,104]
+}
+read alone = [0,0]
+read symbol = [0,1]
+read shifted = [1,0]
+refute covers(alone,shifted)
+prove derive([symbol],shifted)
+prove force(alone,0,shifted,"free")

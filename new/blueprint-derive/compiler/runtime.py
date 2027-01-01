@@ -1,11 +1,12 @@
 from tools25 import *
+from geometry import section
 from pathlib import Path
 def emit(net,axes,plans):
     # Import the old host's Bank only. Excise every earlier controller and placement definition.
     template=(root/'pins/service.rs').read_text()
     header=template[:template.index('#[cfg(live)]')].replace('Blueprint 24.','Blueprint 25, host bank from 24.')
     s=header+template[template.index('const X:'):template.index('#[derive(Clone, Copy, Debug)]\nstruct Node')]
-    s=s[:s.index('const H:')]+f'const H:[u8;5]={axes};\nconst ROWS:[u8;8]={cfg["form"]};\n'+s[s.index('const PAIRS:'):]
+    s=s[:s.index('const H:')]+f'const H:[u8;5]={axes};\nconst ROWS:[u8;8]={cfg["form"]};\n'+f'const PAIRS:[(u8,u8);4]={section()};\n'+s[s.index('fn dot'): ]
     def switch(data):
         return 'match tag {'+''.join(f"'{t}'=>{data[t]}," for t in plans)+'_=>panic!()}'
     src='fn roots(tag:char)->[u8;8]{'+switch(cfg['roots'])+'}\n'

@@ -154,3 +154,39 @@ if __name__=='__main__':
     axes,prep=installations()
     for t in prep:print(orbit(t,axes,prep[t]))
 
+
+def section():
+    available=[i for i in range(1,256) if not charge(i)]
+    pairs=[]
+    while available:
+        a,b=next((i,j) for i in available for j in available if B(i,j))
+        pairs.append((a,b))
+        available=[x for x in available if not (B(x,a) or B(x,b))]
+    assert len(pairs)==4
+    x=[sum(B(v,b)<<i for i,(a,b) in enumerate(pairs)) for v in range(256)]
+    z=[sum(B(v,a)<<i for i,(a,b) in enumerate(pairs)) for v in range(256)]
+    assert all((x[v]&z[v]).bit_count()%2==charge(v) for v in range(256))
+    assert all(((x[v]&z[w])^(x[w]&z[v])).bit_count()%2==B(v,w) for v,w in product(range(256),repeat=2))
+    print('Generated signed section',pairs)
+    return pairs
+
+def native_phase(H,names):
+    # Column j,a is one exactly when the j-th paid actor is a. E and padding vanish.
+    lines=model('E')+['read z = '+arr([0]*len(names)),'read u = '+arr([1]*len(names))]
+    prior=['z']*4;p='z'
+    for i,j in combinations(range(4),2):
+        lines.append(f'read b{i}{j} = read([z,u],compare([{expr("E",H[i])}],[{expr("E",H[j])}]))')
+    for k in range(max(map(len,names))):
+        nex=[]
+        for i in range(4):
+            r=f'r{k}{i}';s=f's{k}{i}'
+            lines.extend([f'read {r} = '+arr(int(w[k:k+1]==abc[i]) for w in names),f'read {s} = other({r},{prior[i]})'])
+            nex.append(s)
+            for j in range(i+1,4):
+                t=f't{k}{i}{j}'
+                lines.append(f'read {t} = other({p},change(b{i}{j},change({r},{prior[j]})))')
+                p=t
+        prior=nex
+    lines+=['read phase = '+p,'refute covers(z,phase)','prove force(z,0,phase,"free")']
+    return lang('Phase','\n'.join(lines))['phase']
+
