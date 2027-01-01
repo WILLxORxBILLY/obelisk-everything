@@ -74,7 +74,7 @@ def replace(g,Y):
     print(info,flush=True)
     return out,info
 if __name__=='__main__':
-    Y=struct.unpack('<8192Q',Path('../discovery-marker/machine/raw.bin').read_bytes())
+    Y=struct.unpack('<8192Q',Path(sys.argv[2] if len(sys.argv)>2 else '../discovery-marker/machine/raw.bin').read_bytes())
     g=readnet(sys.argv[1]);report=[]
     for i in range(4):
         g,r=replace(g,Y);report.append(r)
