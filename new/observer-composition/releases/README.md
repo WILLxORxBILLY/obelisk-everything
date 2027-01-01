@@ -1,3 +1,9 @@
+# Report 45 · What can the original eight actually recombine?
+
+[Report](../REPORT-45.md) · [Interactive experiment](../aperture/index.html) · [Thirteen plates](../aperture/evidence/plates.pdf) · [CAD](../aperture/cad/README.md) · [Complete ZIP](obelisk-aperture-27f9edcf.zip) · [Offline replay](offline-27f9edcf.log) · [Source receipt](Receipt-27f9edcf.md)
+
+Run **bash REPLAY.sh** in the extracted directory. The release checks 52 Lean declarations, 744 native cases, 1,482 individual reversed judgments, two wrong-source panels and one type refusal. It includes the one-reply causal counterexample, 97-solid assembly and nine interactive views.
+
 # Report 44 · Which signed actions compose?
 
 [Report](../REPORT-44.md) · [Source 90be1e5e](https://github.com/WILLxORxBILLY/obelisk-everything/commit/90be1e5e215b86b429dc78b605c6153ee832e901) · [Interactive experiment](../contact/index.html) · [Seven plates](../contact/evidence/plates.pdf) · [Ledger](../contact/ATLAS.md) · [Complete ZIP](obelisk-contact-90be1e5e.zip) · [Offline replay](offline-90be1e5e.log) · [Receipt](Receipt-90be1e5e.md)
