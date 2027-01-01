@@ -1,134 +1,204 @@
-# Cross-family result: the genuine Rényi-2 multi-entropy of fermionic Gaussian states, and its Clifford ∩ Gaussian zero set
+# Fermionic multi-entropy: non-negativity when any party is maximally mixed, and the Clifford ∩ Gaussian zero set
 
 Agent-written, 2027-01-01 (UTC), at Billy's request of the same day: "Then actually pursue ONE stronger cross-manuscript generalization or sharp converse whose proof uses material from at least two previously separate result families."
 
-Pins use the form `commit:path:line`. `d92abba42` is the Codex base commit that holds the Dec 19 paper packages; the same files are in this branch under `4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/`.
+**Corrected after an independent referee's audit** (`audit-X1/X1.jsonl`: 3 high, 6 medium and 13 low findings, 11 confirmations; its scripts are in `audit-X1/mine/`). The main corrections:
+- The earlier "Theorem A" is the paper's own Schur formula, restated.
+- The three-party stabilizer result is credited to Akella, Gadde and Pandey.
+- The Dec 21 Atlas did grade this family, contrary to an earlier line here.
+- The link to the Bell-rigidity paper was nominal and is withdrawn.
+- Parity superselection is implied by Gaussianity, so it is not a separate premise.
 
-## 1. The two families and the question
+The proofs of Lemma F, Theorem G, Propositions B and D, and Theorem C all survived the audit.
 
-**Family 1, fermionic multi-entropy** (Dec 19 paper 03; register entries C007 to C009 at `2a6cc7027:new/joint-acquisition-frontier/UNPUBLISHED-THEOREM-REGISTER-20261231.md`). For a pure state on parties A, B, C, let Z be the four-replica contraction with g_A = (12)(34), g_B = (13)(24), g_C = e, and E_X = Tr ρ_X². Then GM₂ = −½ log(Z / (E_A E_B E_C)). The paper's Theorem 1 gives Z for any pure fermionic Gaussian state as one determinant (`d92abba42:.../paper-03-fermionic-multi-entropy/main.tex:40`). Its Theorem 4 proves 0 ≤ GM₂ ≤ ½ log(125/81) when one party has one mode (`main.tex:70-74`).
+Pins use the form `commit:path:line`. `d92abba42` holds the Dec 19 paper packages; the same files are on this branch under `4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/`.
 
-**Family 2, Bell and Clifford rigidity** (Dec 19 paper 07; register entries C017 and C018). Its pure-state classification is superseded by Haug, arXiv 2609.27128, Theorem 1 (the Dec 20 audit, `4-outside-problems/20261222-repo-obelisk-research-20261220/frontier-audit-20261220/field/Rigidity.md`). The part used here is the stabilizer side. For tripartite stabilizer states GM₂ = 0. This was conjectured by Akella, Iizuka and Miyata (arXiv 2607.06050) and proved by Eriksson (Zenodo, 17 December 2026, doi 10.5281/zenodo.25405040, for every prime dimension and every odd number of parties). It also follows at once from the tripartite stabilizer normal form (Bravyi, Fattal and Gottesman, 2006), as Czech, Feng, Harper, Ju and Zhao note (arXiv 2610.26814, §5.1).
+## 1. The families and the question
 
-**The question.** Is GM₂ ≥ 0 for every pure fermionic Gaussian state, in every tripartition, not only when one party has one mode? The Dec 20 frontier audit put it as the next test: "Test whether that value is an upper bound and whether nonnegativity survives." (`4-outside-problems/20261222-repo-obelisk-research-20261220/frontier-audit-20261220/field/M12.md:16`). Yang, Falstin and Dai (arXiv 2612.23129, 14 December 2026) compute the same invariant for free fermions (their h₂,₂ = 2 GM₂) and make no non-negativity claim for it. Only the von Neumann Markov gap is known to be non-negative in general.
+**Family 1, fermionic multi-entropy.** This is Dec 19 paper 03 (register entries C007 to C009 at `2a6cc7027:new/joint-acquisition-frontier/UNPUBLISHED-THEOREM-REGISTER-20261231.md`), graded in the Dec 21 Atlas as B71, B65, A75 and B60 (section 7).
+- *Definitions.* For a pure state on parties A, B, C, let Z be the four-replica contraction with g_A = (12)(34), g_B = (13)(24), g_C = e, and let E_X = Tr ρ_X². Then GM₂ = −½ log(Z / (E_A E_B E_C)).
+- *Theorem 1* (`d92abba42:.../paper-03-fermionic-multi-entropy/main.tex:40-50`) gives Z for any pure fermionic Gaussian state as a determinant. Its second display (`main.tex:46-49`) gives the ratio Z / (E_A E_B E_C) after eliminating A by a Schur complement.
+- *Theorem 4* (`main.tex:70-76`) claims 0 ≤ GM₂ ≤ ½ log(125/81) when one party has one mode. The Dec 20 frontier audit finds the reduction's proof incomplete (`4-outside-problems/20261222-repo-obelisk-research-20261220/frontier-audit-20261220/field/M12.md:14`), though the claim is numerically supported.
+
+**Family 2, stabilizer multi-entropy (the Clifford side).** For tripartite stabilizer states GM₂ = 0.
+- It follows from the Bravyi-Fattal-Gottesman normal form (2006).
+- Akella, Gadde and Pandey proved it explicitly by counting stabilizer subgroups (arXiv 2601.16258, January 2026, §V, Eqs. 32 and 45).
+- Eriksson extends the n = 2 factorization to every number of parties and every prime dimension (Zenodo, doi 10.5281/zenodo.25405040, 17 December 2026, a deposit that is not peer-reviewed).
+- The collapse for four or more parties was conjectured by Akella, Iizuka and Miyata (arXiv 2607.06050).
+- The Dec 21 Atlas graded an all-party factorization as A81, with independent review still pending.
+
+**What is not used.** No result of the Bell-rigidity paper (paper 07; Haug, arXiv 2609.27128) is used in any proof below. An earlier version of this file called that family "family 2"; that link was nominal (referee finding X1-07).
+
+**The question.** Is GM₂ ≥ 0 for every pure fermionic Gaussian state in every tripartition?
+- The Dec 20 frontier audit posed it: "Test whether that value is an upper bound and whether nonnegativity survives." (`frontier-audit-20261220/field/M12.md:16`)
+- The Dec 21 Atlas claims the case where some pair of parties has Majorana cross-covariance of rank at most 2, by a review argument whose proof text is not recovered. It records the general case as open: "The unrestricted sharp bound at arbitrary cross-covariance rank remains open. The source's trace argument requires an additional inequality that has yet to be established." (`5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!05-sprint30-completion/Atlas-morning-supplement.md:78`)
+- *Outside the collection.* Liu, Zhang, Ohyama, Kusuki and Ryu define the same invariant (their κ, Eq. 16) and compute it for free fermions by a covariance method (App. C). They conjecture κ ≥ ((c + c̄)/8) ln 2 only for (2+1)-dimensional topological ground states (arXiv 2410.08284, Oct 2024). Iizuka, Miyata and Nishida note GM₂ = ½ h₂,₂ and that the Rényi Markov gap can be negative in general (arXiv 2507.15262). Yang, Falstin and Dai make no positivity claim for h₂,₂ (arXiv 2612.23129).
+- No general proof was found anywhere.
 
 ## 2. What is proved here (written proofs, mine)
 
-**Setting.** Write the Majorana covariance of the AB marginal as Γ = [[X, Y], [−Yᵀ, W]], with X = Γ_AA, Y = Γ_AB and W = Γ_BB. Every real antisymmetric Γ with ‖Γ‖ ≤ 1 is such a marginal, because it has a Gaussian purification on C. So "every pure Gaussian state of every tripartition" means "every antisymmetric contraction Γ".
+**Setting.** Write the Majorana covariance of the AB marginal as Γ = [[X, Y], [−Yᵀ, W]], with X = Γ_AA, Y = Γ_AB and W = Γ_BB. Every real antisymmetric Γ with ‖Γ‖ ≤ 1 is such a marginal, because it has a Gaussian purification on C.
 
-**Theorem A (exact reduction).** Let K = Yᵀ(I − X)⁻¹Y and U = W − K. Then
+**The paper's Schur form, in one variable (a restatement, with two new identities).** Let K = Yᵀ(I − X)⁻¹Y and U = W − K. Paper 03's second display (`main.tex:46-49`) can be rewritten as
 
-  Z / (E_A E_B E_C) = det(I + UUᵀ) / ( det(I + WWᵀ)^½ · |det(I − U)| ),
+  Z / (E_A E_B E_C) = det(I + UUᵀ) / ( det(I + WWᵀ)^½ · det(I − U) ).
 
-so GM₂ = −½ log of the right side. Also U + Uᵀ = −2S with S = Yᵀ(I + XᵀX)⁻¹Y, and 0 ⪯ S ⪯ I.
+With the paper's sign convention, its K is the transpose of this K, and its numerator equals det(I + UUᵀ) by one determinant identity.
 
-*Proof.* Start from the paper's Theorem 1 determinant. Reorder the blocks as (A₁, A₂, B₁, B₂) and take the Schur complement over diag(I − X, I + X), which is invertible because X is real antisymmetric. Since (I + X)⁻¹ = ((I − X)⁻¹)ᵀ, the complement is [[I, −W − Kᵀ], [−W + K, I]], with determinant det(I − (W − K)(W + Kᵀ)). Since Wᵀ = −W, W + Kᵀ = −Uᵀ, so this equals det(I + UUᵀ). In the same way det(I − Γ²) = det(I − X²) det(I − U) det(I − Uᵀ). The purities of Gaussian states are E_X = 2^(−m_X) det(I − Γ_X²)^½. The factors det(I − X²) cancel. The symmetric part of (I − X)⁻¹ is (I − X²)⁻¹ = (I + XᵀX)⁻¹ ⪯ I, which gives U + Uᵀ = −2S. Finally S ⪯ YᵀY ⪯ I because ‖Y‖ ≤ ‖Γ‖ ≤ 1. ∎
+New here:
+- U + Uᵀ = −2S, with S = Yᵀ(I + XᵀX)⁻¹Y, because the symmetric part of (I − X)⁻¹ is (I − X²)⁻¹ = (I + XᵀX)⁻¹.
+- 0 ⪯ S ⪯ YᵀY ⪯ I.
+- det(I − U) ≥ det(I + S) ≥ 1, by the Ostrowski-Taussky inequality, so the ratio is continuous on the whole closed contraction ball.
 
-*Status.* This is a written proof from the paper's Theorem 1. I did not prove Theorem 1 itself. I checked it against my own state-vector contraction, a different route that applies Gaussian unitaries as Givens rotations to Jordan-Wigner state vectors. On 150 random states in six partitions, including (2,2,2), (1,3,2) and (3,1,2), the largest difference in GM₂ is 2.7·10⁻¹⁵ (`checks/detform.log`). Theorem A against Theorem 1: 1,600 random contractions, largest difference 2.0·10⁻¹⁵ (`checks/ureduce.log`).
+*Status:* written proof, given the paper's Theorem 1. That theorem is checked numerically, not proved:
+- against my state-vector contraction, a different route (largest difference in GM₂ 2.7·10⁻¹⁵ over 150 random states in six partitions, `checks/detform.log`);
+- against the restatement above (1,600 contractions, `checks/ureduce.log`);
+- by the referee, on ground states of random quadratic Hamiltonians and on parties that are not contiguous (finding X1-23).
 
-**Proposition B (a non-negative stratum of every size).** If the antisymmetric part of U is zero, then GM₂ ≥ 0. Equality holds exactly when W = 0 and S is an orthogonal projector.
-
-*Proof.* If U is symmetric, then U = −S, and the ratio is det(I + S²) / (det(I + WWᵀ)^½ det(I + S)). Here det(I + WWᵀ) ≥ 1. Each eigenvalue s of S is in [0, 1], so 1 + s² ≤ 1 + s, with equality only at s = 0 or s = 1. ∎
-
-The paper's special case Γ_AA = Γ_BB = 0 (`main.tex:114` onward) is the subcase X = 0, W = 0. At equality, W = 0 makes the B marginal maximally mixed, and S a projector makes each B direction either perfectly correlated with A or uncorrelated with A, hence paired with C. So B's Majorana operators pair up with A or with C. That is the Majorana-pairing structure of Theorem C, on B's side.
-
-**Proposition D (positive at high noise).** For any Γ, GM₂ of the depolarized marginal tΓ is (t²/2)‖Y‖²_F + O(t³) as t → 0. So every Gaussian state whose A and B are correlated (Y ≠ 0) has GM₂ > 0 once enough noise is added.
-
-*Proof.* In Theorem A with tΓ, U = tW − t²YᵀY + O(t³). Then log det(I + UUᵀ) = t²‖W‖²_F + O(t³), log det(I + t²WWᵀ)^½ = (t²/2)‖W‖²_F + O(t⁴), and log |det(I − U)| = −tr U − ½ tr U² + O(t³) = t²‖Y‖²_F + (t²/2)‖W‖²_F + O(t³), because tr W = 0 and −tr W² = ‖W‖²_F. So log R = −t²‖Y‖²_F + O(t³). ∎ Checked against Theorem A on 200 random contractions at t ≤ 0.01: largest relative error 1.8·10⁻⁴ (`checks/smallt.log`).
-
-**Theorem C (the Clifford ∩ Gaussian zero set).** Every pure fermionic Gaussian state that is also a stabilizer state has GM₂ = 0 in every tripartition. These are the Majorana-pairing states: every covariance entry is 0 or ±1.
-
-*Proof.* A Majorana-pairing state is fixed by a perfect matching of the Majorana operators. Each pair lies inside one party or joins two parties. Let n_AB, n_BC and n_CA count the pairs between parties. Each party has an even number of Majorana operators, so these three counts have the same parity. Local Gaussian unitaries may regroup a party's Majorana operators into modes in any way. If the counts are even, the pairs group into local modes and bipartite Bell pairs. If they are odd, one triangle (one AB, one BC and one CA pair, one mode per party) is left over. So the state is a tensor product of local pieces, bipartite pieces and triangles. GM₂ is additive under tensor products (the covariance is a direct sum of blocks, and the determinant of Theorem A factorizes over such blocks) and zero on local and bipartite pieces. On the triangle it is zero exactly: Z = 1/8 and every purity is 1/2 (`checks/exact_obstruction.log`, the even triangle equals local-Hadamard GHZ). ∎
-
-*Status.* This is the fermionic form of a known result: the stabilizer collapse (Eriksson; the Bravyi-Fattal-Gottesman normal form). The regrouping argument is mine. It is needed only where a party's modes are not contiguous in a Jordan-Wigner order. For contiguous parties the qubit stabilizer result applies directly.
-
-**A second proof of the qubit stabilizer collapse (known result, different method).** In Pauli coordinates, Z = 4^(−(n_A+n_B)) ‖C Cᵀ‖²_F with C_ab = ⟨P_a ⊗ P_b ⊗ I⟩. For a stabilizer state, C is a ±1 indicator of the subgroup G_AB of stabilizers acting trivially on C. The sign of C_a₁b C_a₂b does not depend on b. So ‖C Cᵀ‖²_F = |G_AB| |G_A| |G_B|, which equals the product of the three unnormalized purities. This uses only the group structure of the Bell-sampling support, the family-2 object. It is the Pauli form of the realignment bridge Z = Tr[(R R†)²] that the Dec 20 audit credits to Berthière and Gaudin.
-
-## 3. Local check at the zero set (script checks, not proofs)
-
-At three Majorana-pairing states in (2,2,2) (two triangles; one triangle, an AB Bell pair and a local C pair; three bipartite Bell pairs), GM₂ is 0 and its gradient along the 66-parameter Gaussian manifold is 0 (below 3·10⁻¹³). The Hessian has no negative eigenvalue (smallest 0, largest 2.0). A product control has an identically zero Hessian (`checks/hess2.log`). So GM₂ does not go negative near these points to second order.
-
-## 4. Evidence for the general statement (script checks, not proofs)
-
-- **All covariances, parties up to five modes.** I adversarially minimized GM₂ over all antisymmetric contractions, using Theorem A's evaluator (L-BFGS, random restarts), for (m_A, m_B) = (1,1), (2,1), (2,2), (3,2), (3,3), (4,4) and (5,5), with C of any size. Over 280 restarts the least value reached is 8.3·10⁻¹⁴, and none is negative (`checks/advdet2_*.log`, `checks/advdet_*_11.json`).
-- **State vectors, (2,2,2).** The same search with my state-vector evaluator, which does not use the paper's formula, over 80 restarts in both parity sectors: the least value is 10⁻¹⁰, and none is negative (`checks/adv2_a.log`, `checks/adv2_b.log`).
-- **A slice.** On a random two-dimensional slice through the two-triangle state, GM₂ is a bowl with minimum 2.2·10⁻¹⁶ at that state (`figures/gm2_gaussian_nonnegativity.svg`).
-
-**Conjecture E (the open obligation).** For every real antisymmetric contraction Γ on R^(2m_A) ⊕ R^(2m_B):
-
-  det(I + UUᵀ)² ≤ det(I + WWᵀ) · det(I − U)².
-
-Equivalently, GM₂ ≥ 0 for every pure fermionic Gaussian state in every tripartition. I expect equality exactly on local-unitary products of bipartite pieces and Majorana triangles. Status: open in general as far as checked. Proved: when any party's marginal is maximally mixed (Theorem G), on the stratum of Proposition B, and at high noise (Proposition D). The paper's Theorem 4 covers the case where one party has one mode (not rerun here; the fermionic dossier finds it supported by adversarial search, not yet fully proved).
-
-**Lemma F (proved here).** For every real square matrix M whose symmetric part P satisfies 0 ⪯ P ⪯ I, with antisymmetric part A:
+**Lemma F (proved).** For every real square matrix M whose symmetric part P satisfies 0 ⪯ P ⪯ I, with antisymmetric part A:
 
   det(I + MMᵀ) ≤ det(I + A) · det(I + M).
 
 *Proof.* Put B = I + A.
 1. Conjugating [[I, M], [−Mᵀ, I]] by the block Hadamard matrix gives [[B, −P], [P, Bᵀ]]. So det(I + MMᵀ) = det(B) · det(Bᵀ + P B⁻¹ P), by the Schur complement over B. Since det(I + M) = det(B + P), the lemma says det(Bᵀ + P B⁻¹ P) ≤ det(B + P).
-2. Write P = V D Vᵀ, where V has orthonormal columns spanning the range of P and D = diag(p₁, …, p_k) has entries in (0, 1]. Put G = Vᵀ B⁻¹ V. Sylvester's identity gives det(Bᵀ + P B⁻¹ P) = det(B) det(I + D G D Gᵀ) and det(B + P) = det(B) det(I + D G). With N = D^½ G D^½, these are det(B) det(I + NNᵀ) and det(B) det(I + N).
+2. Write P = V D Vᵀ, where V has orthonormal columns spanning the range of P and D = diag(p₁, …, p_k) with entries in (0, 1]. Put G = Vᵀ B⁻¹ V. Sylvester's identity gives det(Bᵀ + P B⁻¹ P) = det(B) det(I + D G D Gᵀ) and det(B + P) = det(B) det(I + D G). With N = D^½ G D^½ these are det(B) det(I + NNᵀ) and det(B) det(I + N).
 3. The key fact: 2B⁻¹ − I = (I + A)⁻¹(I − A) is orthogonal (the Cayley transform of A). So 2G − I, a compression of an orthogonal matrix, has norm at most 1. This gives GGᵀ ⪯ sym(G) and ‖G‖ ≤ 1.
 4. Since D ⪯ I: NNᵀ = D^½ G D Gᵀ D^½ ⪯ D^½ G Gᵀ D^½ ⪯ D^½ sym(G) D^½ = sym(N). Also ‖N‖ ≤ 1, so the eigenvalues x of NNᵀ lie in [0, 1].
 5. det(I + N)² = det(I + 2 sym(N) + NNᵀ) ≥ det(I + 3NNᵀ) ≥ det(I + NNᵀ)², because 1 + 3x ≥ (1 + x)² on [0, 1]. Both determinants are positive, so det(I + NNᵀ) ≤ det(I + N). ∎
 
-Equality needs sym(N) = NNᵀ with NNᵀ an orthogonal projector. Every step is also checked numerically on 400 random cases of sizes 2 to 8: identities to 3·10⁻¹⁴, and no inequality violated (`checks/lemmaF_proof_check.log`). An adversarial search of the lemma itself up to size 10 found no violation (`checks/lemmaF.log`).
+Equality needs sym(N) = NNᵀ with NNᵀ an orthogonal projector. The checks:
+- every step numerically, on 400 random cases of sizes 2 to 8 (`checks/lemmaF_proof_check.log`);
+- an adversarial search of the lemma itself up to size 10 (`checks/lemmaF.log`);
+- the referee's re-derivation by hand and its 3,000 independent cases, with no counterexample (finding X1-26).
 
-**Theorem G (proved here, given the paper's Theorem 1).** If any one party's marginal is maximally mixed, then GM₂ ≥ 0, in every mode tripartition.
+**Theorem G (proved, given the paper's Theorem 1).** If any one party's marginal is maximally mixed, then GM₂ ≥ 0, in every mode tripartition.
 
-*Proof.* GM₂ does not change when the three parties are permuted. The fermionic dossier gives a one-line proof on fixed-parity sectors (`fermion/DOSSIER.md`). For the determinant formula it is checked numerically: the largest spread over all six orderings is 1.9·10⁻¹⁴ on 60 random pure Gaussian states (`checks/lemmaF_proof_check.log`). So call the maximally mixed party A; then Γ_AA = 0. In Theorem A, U = W − YᵀY. Put M = −U, so that P = YᵀY with 0 ⪯ P ⪯ I, and A = −W. Since det(I − W) = det(I + WWᵀ)^½ for antisymmetric W, the ratio equals det(I + MMᵀ) / (det(I + A) det(I + M)), which is at most 1 by Lemma F. ∎
+*Proof.* GM₂ does not change when the three parties are permuted, as two facts show:
+- The qubit multi-entropy is symmetric in its three parties, and on fixed-parity sectors the Jordan-Wigner reordering sign is a product of local phases (`fermion/DOSSIER.md`; the referee verified the identity, finding X1-27).
+- For the determinant itself there is a one-line exact proof of the A ↔ B symmetry: conjugating the paper's matrix Q = I − (σ_z ⊗ Π_A + σ_x ⊗ Π_B)(I₂ ⊗ Γ) by H ⊗ I, with H = (σ_x + σ_z)/√2, swaps Π_A and Π_B and fixes I₂ ⊗ Γ (finding X1-21). As a numerical control, the largest spread over all six orderings is 1.9·10⁻¹⁴ on 60 random pure Gaussian states (`checks/lemmaF_proof_check.log`).
 
-This widens the paper's own special case, where both A and B are maximally mixed (Γ_AA = Γ_BB = 0), to any one party, with no condition on the mode numbers.
+So call the maximally mixed party A; then X = Γ_AA = 0. In the formula above U = W − YᵀY. Put M = −U, so that P = YᵀY with 0 ⪯ P ⪯ I, and A = −W. Since det(I − W) = det(I + WWᵀ)^½ for antisymmetric W, the ratio equals det(I + MMᵀ) / (det(I + A) det(I + M)), which is at most 1 by Lemma F. ∎
 
-**What a general proof must use.** Lemma F's route does not extend as it stands. When Γ_AA ≠ 0, Theorem A's ratio can exceed 1 if W = Γ_BB is decoupled from (X, Y): the largest log R found is 0.238, with ‖[X Y]‖ ≤ 1 but the full block matrix of norm 2.27, so not a covariance. For every true contraction Γ the same search finds none above zero (`checks/coupling_check.log`). So a proof of Conjecture E must use the contraction link between Γ_BB and the A-side blocks. Lemma F's case, Γ_AA = 0, is exactly the case where no link is needed.
+This widens the paper's special case, where both A and B are maximally mixed (Γ_AA = Γ_BB = 0, `main.tex:118-122`), to any one party, with no condition on the mode numbers.
 
-## 5. Sharp converse: each supplied premise is needed (exact rational checks)
+**Proposition B (a non-negative stratum of every size).** If the antisymmetric part of U is zero, then GM₂ ≥ 0. Equality holds exactly when W = 0 and S is an orthogonal projector.
 
-- **Parity superselection.** Read as plain qubit states, generalized GHZ states violate non-negativity. For (3/5)|000⟩ + (4/5)|111⟩: Z = 72097/390625, every purity is 337/625, and the ratio is 45060625/38272753 > 1, so GM₂ < 0. With weights 4/5 and 1/5 the ratio is 6425/4913 (`checks/exact_obstruction.log`). These states superpose fermion parities, so they are not fermionic states. Non-negativity is therefore not a property of the multi-entropy alone.
-- **Gaussianity.** The paper's even-parity (2,1,1) witness has ratio 16807/15979 > 1 (paper 03, Theorem 5a, `main.tex:81`). Every pure definite-parity state of three modes is Gaussian, so the smallest non-Gaussian witness needs four modes.
+*Proof.* Then U = −S, and the ratio is det(I + S²) / (det(I + WWᵀ)^½ det(I + S)). Here det(I + WWᵀ) ≥ 1, and each eigenvalue s of S lies in [0, 1], so 1 + s² ≤ 1 + s, with equality only at s = 0 or s = 1. ∎
+
+The referee checked the proof and the equality case on 2,933 contractions (finding X1-24).
+
+**Proposition D (weak correlation).** For any Γ, the pure Gaussian state whose AB covariance is tΓ (a Gaussian covariance-scaling channel followed by purification) has GM₂ = (t²/2)‖Y‖²_F + O(t⁴). The expansion is even in t, because the ratio does not change under Γ → −Γ.
+
+*Proof.* With tΓ:
+- U = tW − t²YᵀY + O(t³);
+- log det(I + UUᵀ) = t²‖W‖²_F + O(t⁴);
+- log det(I + t²WWᵀ)^½ = (t²/2)‖W‖²_F + O(t⁴);
+- log det(I − U) = −tr U − ½ tr U² + … = t²‖Y‖²_F + (t²/2)‖W‖²_F + O(t⁴), because tr W = 0 and −tr W² = ‖W‖²_F.
+
+So log R = −t²‖Y‖²_F + O(t⁴). ∎
+
+Checked on 200 contractions at t ≤ 0.01 (`checks/smallt.py`). A stronger form, the referee's: at fixed local covariances X and W, GM₂ = ½ tr(Yᵀ(I − X)⁻¹Y(I + W)⁻¹) + O(‖Y‖⁴). I checked it independently on 300 cases, with relative error 1.4·10⁻⁶ at ‖Y‖ = 10⁻³; the quadratic form was positive in every case, smallest value 0.18·‖Y‖² (`checks/smallcorr.log`). So weakly correlated A and B give GM₂ > 0 whatever the local covariances. A proof that the quadratic form is positive is not given here.
+
+**Theorem C (the Clifford ∩ Gaussian zero set; unconditional).** Every pure fermionic Gaussian state that is also a stabilizer state has GM₂ = 0 in every tripartition. These are the Majorana-pairing states, whose covariance entries are all 0 or ±1.
+
+*Proof.* Reordering fermionic modes is a product of fermionic swaps, which are Clifford operations. So the party-grouped Jordan-Wigner image of a Majorana-pairing state is a qubit stabilizer state, and the tripartite stabilizer collapse (Akella-Gadde-Pandey; the Bravyi-Fattal-Gottesman normal form) gives GM₂ = 0. ∎
+
+This needs neither the paper's Theorem 1 nor any regrouping (finding X1-12). A second route, through the determinant formula, regroups the Majorana pairs: the counts of pairs between parties have one parity, so the state is a product of local pieces, bipartite pieces and Majorana triangles, and the even triangle gives exactly Z = 1/8 and purities 1/2 (`checks/exact_obstruction.log`). The referee checked GM₂ = 0 to 2.8·10⁻¹⁶ on 2,275 random Majorana matchings in random non-contiguous tripartitions with 3 to 12 modes (`audit-X1/mine/t3_thmC.py`).
+
+**The counting argument in Pauli coordinates (known result, same mechanism).** In Pauli coordinates, Z = 4^(−(n_A+n_B)) ‖C Cᵀ‖²_F, with C_ab = ⟨P_a ⊗ P_b ⊗ I⟩. For a stabilizer state, C is a ±1 indicator of the subgroup G_AB of stabilizers acting trivially on C, and the sign of C_a₁b C_a₂b does not depend on b. So ‖C Cᵀ‖²_F = |G_AB| |G_A| |G_B|, which equals the product of the three unnormalized purities. This is the Akella-Gadde-Pandey count (arXiv 2601.16258, §V.A) written as a realignment; it is not a different method (finding X1-06).
+
+## 3. Local check at the zero set (script checks, not proofs)
+
+At three Majorana-pairing states in (2,2,2), GM₂ is 0 and its gradient is 0 (below 3·10⁻¹³). These are two triangles; one triangle with an AB Bell pair and a local C pair; and three bipartite Bell pairs. No Hessian eigenvalue falls below the threshold of −10⁻⁴; the smallest round to zero at five decimals, finite-difference noise (`checks/hess2.log`). The 66 Givens angles over-parametrize the 30-dimensional manifold, so many zero eigenvalues are gauge or zero-set directions, and this second-order test is weak. At product states the Hessian vanishes; the referee's fourth-order probe finds GM₂ ≈ cθ⁴ with c > 0 (`audit-X1/mine/t10_near_product.py`, `t11_quartic_min.py`).
+
+## 4. The general conjecture, and the evidence (script checks, not proofs)
+
+**Conjecture E.** For every real antisymmetric contraction Γ on R^(2m_A) ⊕ R^(2m_B):
+
+  det(I + UUᵀ)² ≤ det(I + WWᵀ) · det(I − U)².
+
+Equivalently, GM₂ ≥ 0 for every pure fermionic Gaussian state in every tripartition. I expect equality exactly on local-unitary products of bipartite pieces and Majorana triangles.
+
+**Status.**
+- *Open in general*, as far as checked.
+- *Proved:* when any party's marginal is maximally mixed (Theorem G, given the paper's Theorem 1); on the stratum of Proposition B; and for every Γ with Y ≠ 0 at all sufficiently small t (Proposition D).
+- *Claimed elsewhere, numerically supported, not proved here:* one party with one mode (paper 03, Theorem 4); some pair of parties with cross-covariance rank at most 2 (Dec 21 Atlas A75; the referee found no violation on rank-2 slices up to (4,4), `audit-X1/mine/t12_upper_rank2.py`).
+
+**Evidence.**
+- *My searches.* Adversarial minimization of GM₂ over all covariances with parties up to five modes (280 restarts) and over (2,2,2) state vectors (80 restarts) found no negative value (`checks/advdet2_*.log`, `checks/adv2_*.log`, `figures/gm2_gaussian_nonnegativity.svg`). But minimizing GM₂ itself converges to the large zero set Y = 0, so this is weak evidence (finding X1-14).
+- *The referee's stronger test.* It minimized the scale-free ratio GM₂ / ‖Γ_AB‖²_F with two new parametrizations up to (6,6): minimum 5.4·10⁻⁸ > 0 (`audit-X1/mine/t9_conjE.py`).
+
+**What a general proof must use.** Lemma F's route does not extend as it stands. When Γ_AA ≠ 0, the ratio can exceed 1 if W = Γ_BB is decoupled from (X, Y): the largest log R found is 0.238, with ‖[X Y]‖ ≤ 1 but the full block matrix of norm 2.27, so not a covariance. For every true contraction Γ the same search finds none above zero (`checks/coupling_check.log`). So a proof must use the contraction link between Γ_BB and the A-side blocks. Lemma F's case, Γ_AA = 0, is exactly the case where no link is needed. This is the "additional inequality" the Dec 21 Atlas recorded as missing.
+
+## 5. Gaussianity is needed; obstructions outside the fermionic setting (exact rational checks)
+
+- **Gaussianity is the load-bearing premise.** Every pure fermionic Gaussian state has definite total parity (eigenvalue Pf(Γ) = ±1), so parity superselection is implied by Gaussianity and is not a separate premise (finding X1-08). Weakening Gaussianity to definite parity admits the paper's even-parity (2,1,1) witness, with ratio 16807/15979 > 1, so GM₂ < 0 (paper 03, Theorem 5a, `main.tex:81`; rechecked exactly in `fermion/check_witnesses_exact.log`). Every definite-parity state of three modes is Gaussian, so the smallest such witness needs four modes.
+- **Without any fermionic structure.** As plain qubit states, generalized GHZ states have GM₂ < 0. For (3/5)|000⟩ + (4/5)|111⟩: Z = 72097/390625, every purity is 337/625, and the ratio is 45060625/38272753 > 1. With weights 4/5 and 1/5 the ratio is 6425/4913 (`checks/exact_obstruction.log`). Negativity of the Rényi Markov gap outside the Gaussian class is already known (arXiv 2507.15262, §2.2; arXiv 2410.08284, §V); the Gadde-Krishna-Sharma pair gives GM₂ = −0.1011 (`fermion/DOSSIER.md`).
 - **Controls.** The single-particle W state gives exactly 81/125 (GM₂ > 0), and the even Majorana triangle gives exactly 1 (GM₂ = 0).
 
 ## 6. Priority, as far as checked
 
 | Item | Status | Basis |
 |---|---|---|
-| GM₂ = 0 on stabilizer states (Theorem C, qubit form) | known | Eriksson, Zenodo 10.5281/zenodo.25405040 (17 Dec 2026); Bravyi-Fattal-Gottesman normal form (2006); conjectured in arXiv 2607.06050 |
-| Theorem C for non-contiguous fermionic parties | known kind | regrouping argument here |
-| Pauli-realignment proof of the stabilizer collapse | known result, different method | here |
-| Theorem A (reduction to a 2m_B-dimensional determinant) | not found in the works checked; known kind (Schur complements of Gaussian determinants) | searched arXiv 2612.23129, 2610.26814 and the Dec 20 audit's list |
-| Proposition B | not found in the works checked | as above |
-| Proposition D | not found in the works checked; an elementary expansion | as above |
-| Lemma F and Theorem G | not found in the works checked | Liu, Zhang, Ohyama, Kusuki and Ryu (arXiv 2410.08284, Oct 2024) define the same quantity (their κ), compute it for free fermions by a covariance method and conjecture κ ≥ ((c + c̄)/8) ln 2 for (2+1)-dimensional topological ground states; they make no general positivity claim |
-| Conjecture E | open as far as checked | arXiv 2410.08284 conjectures a positive bound only for topological ground states; arXiv 2612.23129 makes no such claim; OpenAlex and alphaXiv searches on "genuine multi-entropy", "Markov gap", "reflected entropy" with "stabilizer" or "Gaussian" found no proof |
+| The Schur form of Z / (E_A E_B E_C) | known | paper 03, Theorem 1, second display (`main.tex:46-49`); a covariance evaluation of the same Z in arXiv 2410.08284, App. C; the number-conserving case in arXiv 2307.11009 |
+| U + Uᵀ = −2S, 0 ⪯ S ⪯ I, det(I − U) ≥ 1 | new as far as checked (elementary) | here |
+| Lemma F | new as far as checked | no prior statement found in the works read by the referee (arXiv 2410.08284, 2507.15262, 2509.00593, 2601.16258, 2607.06050, 2610.26814, 2611.34715, 2612.15680, 2612.23129) |
+| Theorem G | new in the outside works checked; an in-collection precursor is possible | the Dec 21 Atlas lists a "Sharp maximally mixed subsystem bound" (B60) whose statement and proof are not recovered; its relation to Theorem G is unresolved |
+| Proposition B | new as far as checked | as above |
+| Proposition D and the small-correlation form | new as far as checked; elementary expansions | as above |
+| Theorem C | known kind | the tripartite stabilizer collapse (Akella-Gadde-Pandey 2026; Bravyi-Fattal-Gottesman 2006), applied through Clifford reordering; the Dec 21 Atlas A81 |
+| The Pauli form of the stabilizer count | known result, same mechanism | arXiv 2601.16258, §V.A |
+| Conjecture E | open as far as checked | the Dec 21 Atlas records the arbitrary-rank case as open; arXiv 2410.08284 conjectures a positive bound only for topological ground states |
 
-Convention. GM₂ here is the paper's: the ordinary four-replica contraction, equal to the Liu et al. κ. Tasuki (arXiv 2611.34715 v2, 14 Dec 2026) cites an unpublished paper that proposes a graded fermionic contraction restoring additivity; that convention may differ from this one (fermionic dossier, §4).
+Agreement between research lanes is not counted as evidence here. The atlas at `4a2d84ce2` on `claude/obelisk-visual-atlas-20270101` reports shared dependencies between every pair of its 43 lanes. Every check above is my own code, the referee's code, or a primary paper.
 
-Agreement between research lanes is not counted as evidence here. The new atlas (`4a2d84ce2` on `claude/obelisk-visual-atlas-20270101`) reports shared dependencies between every pair of its 43 lanes. Every check above is my own code or a primary paper.
+**Convention.** GM₂ here is the paper's: the ordinary four-replica contraction, equal to Liu et al.'s κ. Tasuki (arXiv 2611.34715 v2, 14 Dec 2026) cites an unpublished paper that proposes a graded fermionic contraction restoring additivity, and that convention may give different values. For the ordinary contraction, the referee checked additivity under fermionic products, including non-Gaussian factors (finding X1-32).
 
-## 7. The Obelisk algorithm reading (section 4.1 of `algorithm-20261223/ALGORITHM.md` on `claude/obelisk-algorithm-walkthrough`, lines 1283-1336; my reading)
+## 7. The Obelisk algorithm reading (section 4.1 of `37279a4ba:algorithm-20261223/ALGORITHM.md:1284-1336`; at the current tip `b6b825763` the section is at lines 1295-1348; my reading)
 
-- **Step 0, ground.** This is a quantum-information question. The 32 words, D1 to D7 and F1 to F22 give no reading of it beyond the protocol, and none of their words is used. All notation here is adjacent language, and no new `.obl` primitive is introduced. D7 applies in its own words: "Everything else must justify its existence through construction, a specific operational requirement, or an additional model assumption." Gaussianity and parity superselection are such additional model assumptions, and they are declared.
+- **Step 0, ground.** This is a quantum-information question. The 32 words, D1 to D7 and F1 to F22 give no reading of it beyond the protocol, and none of their words is used. All notation here is adjacent language, and no new `.obl` primitive is introduced. D7 applies in its own words: "Everything else must justify its existence through construction, a specific operational requirement, or an additional model assumption." Gaussianity is such an additional model assumption, and it is declared.
 - **Step 1, formulate.** X is the pure fermionic Gaussian states of a tripartition (equivalently, antisymmetric contractions Γ). S is Γ. T is the sign of GM₂. 𝒜 is local Gaussian unitaries and tensor products. C is not priced.
-- **Step 2, strip.** Both premises are load-bearing. Removing either admits a case with GM₂ < 0, named in section 5.
-- **Steps 3 and 4, test and force.** Is GM₂ ≥ 0? Is, when any party's marginal is maximally mixed (Theorem G), on Proposition B's stratum, at high noise (Proposition D), and with one party of one mode (paper 03, not rerun). Unknown in general, with the work bound stated in section 4: 360 restarts, parties of up to five modes. No collision has been found.
-- **Step 7, composition.** GM₂ is additive under tensor products, so the answer survives composition of blocks.
-- **Step 9, outcome.** *Reduce*: Theorem A turns a determinant of size 4(m_A + m_B) into one of size 2m_B. *Unify*: the zero set contains the Clifford ∩ Gaussian class, tying the stabilizer family to the fermionic family.
-- **Dec 21 foundations.** The Dec 21 Portfolio puts "Fisher transition, Majorana compression and constrained operator recovery" at the center of the longer program (`4-outside-problems/20261222-repo-obelisk-research-20261220/conversation/Portfolio.md:350`). This result is in the Majorana line. The recovered Dec 21 Atlas gradebook files (`5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip`, both Atlas files) do not mention the three manuscripts.
+- **Step 2, strip.** One premise is load-bearing: Gaussianity. Weakening it to definite parity admits the (2,1,1) witness. Parity is implied by Gaussianity, so it is not separately supplied.
+- **Steps 3 and 4, test and force.** Is GM₂ ≥ 0?
+  - *Is:* when any party's marginal is maximally mixed (Theorem G, given the paper's Theorem 1, with Lemma F as certificate); and on Proposition B's stratum.
+  - *Is for small t:* for every Γ with Y ≠ 0, at all sufficiently small t (Proposition D).
+  - *Unknown:* with one party of one mode, or at cross-covariance rank 2 (claimed elsewhere, numerically supported); and in general, with the work bound of section 4.
+  - No collision has been found.
+- **Step 7, composition.** For the ordinary contraction GM₂ is additive under tensor products, so the answer survives composition of blocks.
+- **Step 9, outcome.** *Prove:* Lemma F; Theorem G (given the paper's Theorem 1); Propositions B and D; Theorem C (unconditional). *Reduce:* none; the Schur form is the paper's. *Unify:* not claimed.
+- **Dec 21 foundations.** The Dec 21 Atlas graded this family directly. The deep pass's register already lists these entries (`deep-pass-20261222/claims/O-atlas.jsonl:29`, `:32`, `:35`).
+  - *Entries:* the three-mode extremum (B71) and the one-mode theorem (B65) (`Codex-Obelisk-recovery-MASTER-20261222.zip!05-sprint30-completion/Atlas-morning-supplement.md:9-21` and `:64`).
+  - *Rank 2:* sharp bounds at cross-covariance rank two with all parties arbitrarily large (A75, a review argument), and a "Sharp maximally mixed subsystem bound" (B60) (`Atlas-morning-supplement.md:61` and `:68`; `new-in-3.26GB-version.zip!14-sprint30j/Atlas-native-rate-crosswitnesses.md:32-45`).
+  - *Stabilizer side:* the all-party stabilizer factorization (A81, review pending) (`new-in-1.69GB-version.zip!12-sprint30h/Atlas-gradebook-chronology.md:149`).
+  - *Open:* it records the arbitrary-rank case as open (`Atlas-morning-supplement.md:78`).
+  - The Dec 21 Portfolio puts "Fisher transition, Majorana compression and constrained operator recovery" at the center of the longer program (`4-outside-problems/20261222-repo-obelisk-research-20261220/conversation/Portfolio.md:350`); this result is in the Majorana line.
 
 ## 8. Evidence roles
 
 | Item | Written proof | Our script check | Lean | Native `.obl` |
 |---|---|---|---|---|
-| Paper 03, Theorem 1 (determinant) | paper's sketch; the Dec 20 audit finds the bridge incomplete | yes: matches state vectors to 2.7·10⁻¹⁵ on 150 states | reported by the source, not rebuilt | none |
-| Theorem A | mine, above | yes: 1,600 contractions | none | none |
-| Proposition B | mine, above | implied by the Theorem A checks | none | none |
-| Proposition D | mine, above | yes: 200 contractions | none | none |
-| Theorem C | mine (regrouping) plus known results | exact triangle value; Hessian checks | none | none |
-| Local check at the zero set | none | yes (finite differences) | none | none |
-| Conjecture E | none | 360 adversarial restarts, no counterexample | none | none |
-| Lemma F | mine, above | every step checked on 400 random cases; adversarial search to size 10 | none | none |
-| Theorem G | mine, above (given the paper's Theorem 1) | party symmetry checked on 60 states | none | none |
+| Paper 03, Theorem 1 (determinant and Schur form) | the paper's sketch; the Dec 20 audit finds the bridge incomplete | yes: matches state vectors to 2.7·10⁻¹⁵ on 150 states; the referee's independent checks | reported by the source, not rebuilt | none |
+| U + Uᵀ = −2S, 0 ⪯ S ⪯ I | mine | yes: 1,600 contractions | none | none |
+| Lemma F | mine; the referee re-derived every step | every step on 400 cases; adversarial search to size 10; the referee's 3,000 cases | none | none |
+| Theorem G | mine (given Theorem 1); the referee checked it | party symmetry on 60 states; the referee's state-vector tests with each party maximally mixed | none | none |
+| Proposition B | mine | the referee's 2,933 cases | none | none |
+| Proposition D; small-correlation form | mine; the referee's | 200 and 300 cases | none | none |
+| Theorem C | unconditional, via Clifford reordering and the known collapse | exact triangle value; the referee's 2,275 matchings | none | none |
+| Conjecture E | none | 360 restarts; the referee's scale-free search to (6,6) | none | none |
 | Obstructions | exact arithmetic | yes (`fractions.Fraction`) | none | none |
 
 ## 9. Replay
 
-From `checks/`, with `OMP_NUM_THREADS=1`: `python3 detform.py` (Theorem 1 against state vectors), `python3 ureduce.py` (Theorem A), `python3 exact_obstruction.py` (section 5), `python3 hess2.py` (section 3), `python3 advdet.py MA MB RESTARTS 11` and `python3 adv2.py 6 2,2,2 20 SEED` (section 4), `python3 slice_fig.py` (the figure; needs matplotlib). The scripts use numpy and scipy. They are my own code and run nothing from the collection.
+From `checks/`, with `OMP_NUM_THREADS=1` (numpy and scipy; matplotlib for the figure). Each script is my own code and runs nothing from the collection.
+- `python3 detform.py`: Theorem 1 against state vectors.
+- `python3 ureduce.py`: the U form.
+- `python3 lemmaF_proof_check.py`: Lemma F step by step, and party symmetry.
+- `python3 lemmaF.py`: the Lemma F adversarial search and A ↔ B symmetry.
+- `python3 smallt.py` and `python3 smallcorr.py`: Proposition D and the small-correlation form.
+- `python3 coupling_check.py`: section 4.
+- `python3 exact_obstruction.py`: section 5.
+- `python3 hess2.py`: section 3.
+- `python3 advdet.py MA MB RESTARTS 11` and `python3 adv2.py 6 2,2,2 20 SEED`: section 4.
+- `python3 slice_fig.py`: the figure.
+
+The referee's scripts are in `audit-X1/mine/`.

@@ -1,6 +1,6 @@
 # Register update for candidates C001 to C003, C007 to C009 and C017 to C018, and one new candidate
 
-Agent-written, 2027-01-01 (UTC). This updates seven entries of the 137-headline register at `2a6cc7027:new/joint-acquisition-frontier/UNPUBLISHED-THEOREM-REGISTER-20261231.md` (by the Codex coordinating lane, 31 December) and adds one entry, X01. Each entry gives the exact source, what an independent check found, countermodels, originality, and the open obligations.
+Agent-written, 2027-01-01 (UTC); corrected after the independent audit X1 (`audit-X1/X1.jsonl`), which also led to the Dec 21 Atlas entries added below. This updates seven entries of the 137-headline register at `2a6cc7027:new/joint-acquisition-frontier/UNPUBLISHED-THEOREM-REGISTER-20261231.md` (by the Codex coordinating lane, 31 December) and adds one entry, X01. Each entry gives the exact source, what an independent check found, countermodels, originality, and the open obligations.
 
 The Dec 31 register lists only the overlap with the paper that posed each question. The Dec 20 frontier audit and the Dec 21 Portfolio (`4-outside-problems/20261222-repo-obelisk-research-20261220/`, `frontier-audit-20261220/` and `conversation/Portfolio.md`, both agent-written on those days) had already found priority collisions for two of the three papers. The Dec 31 register does not carry them. Those earlier verdicts are treated here as leads to check, not as evidence, because they come from the same family of sessions.
 
@@ -14,6 +14,13 @@ Status words: *superseded* (a public result covers the claim and predates it); *
 
 **Earlier verdict (lead).** Dec 21 Portfolio, `conversation/Portfolio.md:343`: "The full preparation threshold had already been publicly proved in October. The smaller hidden-state realization remains potentially valuable." Also line 138.
 
+**Dec 21 Atlas (in the collection; added after audit X1).** The Atlas graded the 24-cell material on Dec 21:
+- `new-in-1.69GB-version.zip!12-sprint30h/Atlas-gradebook-chronology.md:136`: "B60 single-frame threshold3/4, C59 noisy carrier uniqueness failure". The same line grades "B60 classical any two frames" (Theorem 3's first part), and a calibrated eight-setting Bell test, whose results are not claims of paper 01.
+- `Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Atlas-arc.md:33`: "noisy alternative preserves observations/affine equiv, sharp prep necessary".
+- `Atlas-gradebook-chronology.md:133`: the hyperbit-extension results, with "Hance commutator test prior; priority unresolved".
+
+So the Atlas had already found the lift's failure under noise, and had graded the one-frame threshold.
+
 **Independent check** (dossier `c24cell/`, by an independent checker with its own exact-fraction simplex code; replayed here: all eight scripts exit 0 and every log reproduces except a run time).
 - *What holds.* Preparation and universal (simplex-embedding) thresholds are both exactly 1/2. The 282 pairwise relations span all 19 dimensions. The 8-state model works for 0 < λ ≤ 1/2. At λ = 1/2 every universal model needs at least 8 ontic states (the checker's own proof plus exhaustive exact search), and at λ = 1 every measurement-noncontextual model needs at least 8 (proved by counting facet contacts). The frame hierarchy {1, 3/4, 2/3, 1/2} holds. The robustness of magic is max(1, 2λ) (66 exact LPs with checked duals), and the (4,1) parity-oblivious multiplexing score is (2 + λ)/4 against an LP-recomputed ceiling of 5/8. 133 exact checks, no failure (`c24cell/DOSSIER.md` §2).
 - *What fails or needs a fix.* The "unique lift" of Theorem 3 is false for every fixed λ < 1: adding a small multiple of ZI to every lifted state keeps all states valid and all statistics identical. It is true at λ = 1, with a proof that needs no rank assumption. At λ = 0 the 8-state model is measurement contextual if equivalences are read operationally; a one-state model works there. The outcome-determinism obstruction uses only four of its "six" equations, and three two-effect relations suffice (certified exhaustively). The minimum universal model is not unique (two symmetry classes, 27 supports); the minimum measurement-noncontextual model at λ = 1 is unique up to symmetry (the three dual 16-cells).
@@ -22,7 +29,8 @@ Status words: *superseded* (a public result covers the claim and predates it); *
 **Originality** (the checker read the primary sources, including the October file itself).
 - *Preparation threshold 1/2: superseded.* The October record is a public Lean file, `the-omega-institute/trureturing`, `D5/S3/QuantumContext/HanceTwentyFourCellThreshold.lean`, commit `8fb81fccf2887daa3f5aea28369130002676660e` (git author date 10 Oct 2026): for real λ and any measurable ontic space, a preparation-noncontextual model exists iff λ ≤ 1/2, with a 24-state model. The upper bound alone is a known kind since Spekkens et al., PRL 102, 010401 (2009). This confirms the Dec 21 Portfolio verdict from the primary file.
 - *Universal threshold 1/2:* known kind, a one-line corollary of the October model. *Measurement noncontextuality at λ = 1:* known (Spekkens 2005, §VIII.B). *Determinism obstruction and parity-oblivious multiplexing:* known kind.
-- *New as far as checked:* the 8-state compression, both minimum-count bounds and the classification of minimal models; the 19-dimension pairwise span; the 3/4 one-frame threshold; the magic value max(1, 2λ); the repaired lift uniqueness at λ = 1; and, beyond main.tex, that the one-frame fragment's universal threshold is 1/2, not 3/4.
+- *New as far as checked in outside works:* the 8-state compression, both minimum-count bounds and the classification of minimal models; the 19-dimension pairwise span; the 3/4 one-frame threshold; the magic value max(1, 2λ); the repaired lift uniqueness at λ = 1; and, beyond main.tex, that the one-frame fragment's universal threshold is 1/2, not 3/4.
+- *Already in the collection:* the Dec 21 Atlas graded the 3/4 one-frame threshold (B60), and it recorded the lift's failure under noise (C59). The checker's counterexample (adding εZI) is an independent confirmation of that finding, not a new one.
 
 **Open obligations.** An independent push timestamp for the October commit (the GitHub API was blocked for that repository); journals and non-English sources; the Lean build; the parts of the earlier draft outside main.tex.
 
@@ -36,6 +44,17 @@ Status words: *superseded* (a public result covers the claim and predates it); *
 
 **Earlier verdict (lead).** Dec 20 frontier audit, `frontier-audit-20261220/field/M12.md:3`: "The finite-mode witness is correct and answers the literal question in Camargo–Nishida §6, but the equal W calculation predates that question." It credits the W value to Gadde, Krishna and Sharma (arXiv 2206.09723).
 
+**Dec 21 Atlas (in the collection; added after audit X1, which found that an earlier line here said the Atlas does not mention this family).** The Atlas graded paper 03 and its extensions (`Codex-Obelisk-recovery-MASTER-20261222.zip!05-sprint30-completion/Atlas-morning-supplement.md`):
+- *The (1,1,1) results.* The sharp three-mode extremum is graded B71, "with external novelty still under assessment" (lines 9-21, 33).
+- *One-bit recovery.* It is graded B67 (line 34), and it comes from "a particularly relevant Obelisk recovery theorem" in a worktree: "Exactly one additional bit is necessary and sufficient for recovery." (lines 25-27).
+- *The one-mode theorem.* Graded B65, moved from C65 "following independent verification" (lines 64, 70).
+- *Rank two.* Sharp bounds at cross-covariance rank two are graded A75. The Atlas's statement (`new-in-3.26GB-version.zip!14-sprint30j/Atlas-native-rate-crosswitnesses.md:32-34`) covers "any two parties" of a pure tripartite fermionic Gaussian state, with "All parties arbitrarily large"; it is a review argument whose proof text is not recovered.
+- *Other bounds.* A "Sharp maximally mixed subsystem bound" (B60) and a "Rank-dependent mixed-marginal bound" (B60) are listed (lines 61-68).
+- *Open.* "The unrestricted sharp bound at arbitrary cross-covariance rank remains open." (line 78).
+- *Prior overlap.* The W-state calculation "has prior overlap" with an outside paper (line 47).
+
+The deep pass's own register already lists three of these entries (`deep-pass-20261222/claims/O-atlas.jsonl:29`, `:32`, `:35`).
+
 **Our own check (this folder).** The paper's Theorem 1 agrees with an independent state-vector contraction in six partitions, including three where no party has one mode: largest difference 2.7·10⁻¹⁵ over 150 random states (`checks/detform.log`). This is a script check, not a proof; the Dec 20 audit found the paper's bridge from determinant to contraction incomplete.
 
 **Independent check of the min = 1 claims and the witnesses** (dossier `fermion/`, by an independent checker; four of its eight checks replayed here with identical logs).
@@ -45,13 +64,13 @@ Status words: *superseded* (a public result covers the claim and predates it); *
 - *Party reordering:* a one-line proof on fixed-parity sectors (the block-swap sign is a product of local phases).
 - *Theorem 1 and Theorem 4:* numerical support only. Theorem 1 matches the direct contraction to 5·10⁻¹⁵ on ten partitions with a one-mode party; an adversarial optimizer reaches 0 and ½ log(125/81) on those partitions but never crosses either. The section's cross-family check adds partitions with no one-mode party for Theorem 1 (`CROSS-FAMILY.md` §2).
 - *What is overstated.* "All core theorems are machine-checked": the general bridges are prose, the Lean padding theorem covers only the even sector, and a Lean lemma called "sharp" (9/11) is not sharp (the true minimum is 2√2 − 2). The bibliography gives a wrong title and author name for arXiv 2609.30754. The bosonic collapse attributed to a December paper is already in 2609.30754 §4.
-- *Countermodels.* Over all three-qubit states, parity mixing allows GM₂ down to −0.1371; parity superselection is what gives GM₂ ≥ 0. The upper bound appears to hold for all three-qubit states, at W (`fermion/check_qubit_controls.log`).
+- *Countermodels.* Over all three-qubit states, parity mixing allows GM₂ down to −0.1371. Over three modes every definite-parity state is Gaussian, so there parity superselection is what gives GM₂ ≥ 0. At four modes parity alone does not suffice: the paper's (2,1,1) witness has definite parity and GM₂ < 0. The upper bound appears to hold for all three-qubit states, at W (`fermion/check_qubit_controls.log`).
 
-**Originality** (the checker's lookups in the primary sources, not rechecked here except Liu et al.). The headline, that fermionic Gaussian GM₂ is nonzero, is known: Liu, Zhang, Ohyama, Kusuki and Ryu (arXiv 2410.08284, Oct 2024; PRB 112, 125160) compute the same quantity (their κ) as nonzero for free-fermion Gaussian states by a Majorana covariance method (checked here). Iizuka and Nishida (arXiv 2502.07995, Feb 2025) give GM₂(W) and the GM₃ values; Harper et al. (arXiv 2506.10396) give an exact Ising two-site value. So the Camargo-Nishida §6 question was answered before it was asked. The determinant formula is known kind (Liu et al.; Berthière-Parez 2023); its exact closed form is new as far as checked. New as far as checked: the (1,1,1) closed form, bounds, zero set and maximizer classification (C008); the bound with a one-mode party (Theorem 4; not yet fully proved); the negative-GM₂ witness of non-Gaussianity (elementary); a within-Gaussian purity collision with a one-bit repair (below). The Dec 20 M12 verdict is accurate in what it cites but missed Liu et al. 2024, the Iizuka-Nishida values and the §4 precedence. A competitor is announced: Tasuki (arXiv 2611.34715 v2, 14 Dec 2026) cites an unpublished paper on a graded fermionic contraction that restores additivity.
+**Originality** (the checker's lookups in the primary sources, not rechecked here except Liu et al.). The headline, that fermionic Gaussian GM₂ is nonzero, is known: Liu, Zhang, Ohyama, Kusuki and Ryu (arXiv 2410.08284, Oct 2024; PRB 112, 125160) compute the same quantity (their κ) as nonzero for free-fermion Gaussian states by a Majorana covariance method (checked here). Iizuka and Nishida (arXiv 2502.07995, Feb 2025) give GM₂(W) and the GM₃ values; Harper et al. (arXiv 2506.10396) give an exact Ising two-site value. So the Camargo-Nishida §6 question was answered before it was asked. The determinant formula is known kind (Liu et al.; Berthière-Parez 2023); its exact closed form is new as far as checked. New as far as checked in outside works: the (1,1,1) closed form, bounds, zero set and maximizer classification (C008; graded B71 by the Dec 21 Atlas); the bound with a one-mode party (Theorem 4; not yet fully proved); the negative-GM₂ witness of non-Gaussianity (elementary). The within-Gaussian purity collision with a one-bit repair (below) is already in the collection: the Dec 21 Atlas records it as an Obelisk recovery theorem (B67). The Dec 20 M12 verdict is accurate in what it cites but missed Liu et al. 2024, the Iizuka-Nishida values and the §4 precedence. A competitor is announced: Tasuki (arXiv 2611.34715 v2, 14 Dec 2026) cites an unpublished paper on a graded fermionic contraction that restores additivity.
 
-**Open obligations.** A complete proof of Theorem 1 (the determinant formula) and of Theorem 4 (the reduction to the normal form and its singular boundary).
+**Open obligations.** A complete proof of Theorem 1 (the determinant formula) and of Theorem 4 (the reduction to the normal form and its singular boundary). The proof of the Atlas's rank-two claim (A75), which is not recovered.
 
-**Section 4.1 reading (the checker's, marked as a reading).** On 498 (1,1,1) cases with S = the three purities and T = Z, covers returns Collision(41, 43). The least twin is (a, b, c) = (−1/2, −1/4, ∓1/4), with Z = 121/1024 against 153/1024. Adding the single bit sign(ε·abc) makes the record determined: a minimum repair of one bit.
+**Section 4.1 reading (the checker's, marked as a reading).** On 498 (1,1,1) cases with S = the three purities and T = Z, covers returns Collision(41, 43). The least twin is (a, b, c) = (−1/2, −1/4, ∓1/4), with Z = 121/1024 against 153/1024. Adding the single bit sign(ε·abc) makes the record determined: a minimum repair of one bit. The Dec 21 Atlas records the same repair, from the collection's own recovery theorem (see above), so this reading confirms it independently.
 
 ---
 
@@ -76,19 +95,44 @@ Status words: *superseded* (a public result covers the claim and predates it); *
 - *N2 (mixed states, identical copies; the case the manuscript leaves open; checked, proof sketched):* the support depends only on the range of ρ; the exact constraints are the affine stabilizer equations plus partial swaps with pure marginals; the cuts form a Boolean ring whose top element is present exactly for pure states. No violation over 7,779 ranges at n = 2 and 48 at n = 3. The proof sketch relies on Haug's Theorem S4 and follows the same route as Rigidity.md line 33, so its idea is not independent of that lane. Aguilar et al. state their conjecture without a purity restriction; Haug treats pure states only.
 - *N3:* at n = 2 a c = 1 constraint exists exactly when ψᵀψ = 0 (classical: the Hill-Wootters magic basis in a Clifford frame); at n = 3 that condition is not sufficient (12 explicit countermodels).
 
+**Dec 21 Atlas.** No entry found. The recovered Atlas files were searched by name and by formula: Bell rigidity, quadratic Bell, Haug, the conjecture's authors, idempotence, Frobenius, identical copies, quadratic constraint. The Dec 21 Portfolio verdict above is the only Dec 21 mapping.
+
 **Open obligations.** A full proof of N2; a proof of the all-pure theorem beyond n = 4 that does not lean on Haug's S4; the Lean build (not attempted); the mixed case under the conjugated law.
 
 **Section 4.1 reading (the checker's, marked as a reading).** With `other` as XOR (free) and `change` as AND (paid), affine equations plus core-frame swaps give a Collision; `change` nodes repair it at a price of 1 (one stabilizer) or 5 (two) at n = 2; admitting swaps from all frames repairs it at no cost (N1). Force on "the origin is outside the support" gives Is at n = 2 and Both at n = 3.
 
 ---
 
-## X01 (new). Genuine Rényi-2 multi-entropy of fermionic Gaussian states: reduction, non-negative stratum, Clifford ∩ Gaussian zero set
+## X01 (new). Fermionic Gaussian multi-entropy: GM₂ ≥ 0 when any party is maximally mixed (Lemma F, Theorem G), and the Clifford ∩ Gaussian zero set
 
-**Statement and proofs.** `CROSS-FAMILY.md` in this folder.
-- Proved (written, mine): Theorem A, an exact reduction of the paper 03 determinant to det(I + UUᵀ) / (det(I + WWᵀ)^½ |det(I − U)|), given the paper's Theorem 1; Proposition B, GM₂ ≥ 0 on the stratum where U is symmetric, any mode numbers; Proposition D, positivity at high noise; Theorem C, GM₂ = 0 on Majorana-pairing (Clifford ∩ Gaussian) states in every tripartition.
-- Known parts: Theorem C's qubit form is the stabilizer collapse (Eriksson, Zenodo 10.5281/zenodo.25405040, 17 Dec 2026; the Bravyi-Fattal-Gottesman normal form).
-- Countermodels: without parity superselection, generalized GHZ states give GM₂ < 0 (exact ratio 45060625/38272753); without Gaussianity, the paper's (2,1,1) witness (ratio 16807/15979).
-- Proved later the same day: Lemma F, a matrix inequality (written proof; every step checked numerically), and from it Theorem G: GM₂ ≥ 0 whenever any one party's marginal is maximally mixed, in every tripartition (given the paper's Theorem 1).
-- Open obligations: Conjecture E in general (GM₂ ≥ 0 for every pure fermionic Gaussian state; 360 adversarial restarts with parties up to five modes found no counterexample); a proof of paper 03's Theorem 1.
-- Originality: Theorem A, Propositions B and D, Lemma F and Theorem G were not found in the works checked. Liu et al. (arXiv 2410.08284) is the key prior art for the quantity and its covariance method; they conjecture a positive bound only for topological ground states. Conjecture E is open as far as checked.
-- Independent adversarial audit: pending (`audit` of X01).
+**Statement and proofs.** `CROSS-FAMILY.md` in this folder, corrected after the independent audit X1 (`audit-X1/X1.jsonl`: 3 high, 6 medium and 13 low findings, 11 confirmations; the referee's scripts are in `audit-X1/mine/`).
+
+**Proved (written proofs, mine; each confirmed by the referee).**
+- *Lemma F*, a matrix inequality: det(I + MMᵀ) ≤ det(I + A) det(I + M) whenever the symmetric part P of M satisfies 0 ⪯ P ⪯ I and A is the antisymmetric part. The proof uses a block Hadamard conjugation, Sylvester's identity, and the fact that the Cayley transform of A is orthogonal. Every step was checked numerically; the referee re-derived every step and found no counterexample in 3,000 cases.
+- *Theorem G*: GM₂ ≥ 0 whenever any one party's marginal is maximally mixed, in every tripartition, with any mode numbers. It is given paper 03's Theorem 1, and it widens that paper's own special case, where two parties are maximally mixed.
+- *Proposition B* (a non-negative stratum of every size) and *Proposition D* (GM₂ = (t²/2)‖Y‖²_F + O(t⁴) under covariance scaling).
+- *Theorem C* (unconditional): GM₂ = 0 on Majorana-pairing (Clifford ∩ Gaussian) states in every tripartition, because fermionic reordering is Clifford and the tripartite stabilizer collapse applies.
+
+**Withdrawn or restated after the audit.**
+- The earlier "Theorem A" is paper 03's own Schur formula (`main.tex:46-49`), restated in one variable U. New in it are only the identities U + Uᵀ = −2S and 0 ⪯ S ⪯ I, and det(I − U) ≥ 1.
+- The "second proof" of the stabilizer collapse is the Akella-Gadde-Pandey count (arXiv 2601.16258, §V.A) in Pauli coordinates, not a different method.
+- The link to the Bell-rigidity family was nominal; no result of paper 07 or of Haug is used.
+- Parity superselection is not a separate premise: Gaussianity implies it.
+- The step 9 outcome "Reduce" and the "Unify" claim are withdrawn.
+
+**Countermodels (exact).**
+- *Without Gaussianity* (definite parity only): the paper's (2,1,1) witness, ratio 16807/15979 > 1, so GM₂ < 0.
+- *Without fermionic structure:* generalized GHZ qubit states, ratio 45060625/38272753 > 1. Negativity outside the Gaussian class is already known (arXiv 2507.15262; arXiv 2410.08284).
+
+**Originality.**
+- *Lemma F, Theorem G, Propositions B and D:* not found in the outside works checked (arXiv 2410.08284, 2507.15262, 2509.00593, 2601.16258, 2607.06050, 2610.26814, 2611.34715, 2612.15680, 2612.23129). The referee also found no prior proof of fermionic Gaussian GM₂ ≥ 0.
+- *Theorem G and the collection:* the Dec 21 Atlas lists a "Sharp maximally mixed subsystem bound" (B60) whose statement and proof text are not recovered. Theorem G may have an in-collection precursor, and their relation is unresolved.
+- *Theorem C:* known kind. The tripartite stabilizer collapse is due to Bravyi, Fattal and Gottesman (2006) and, explicitly, Akella, Gadde and Pandey (arXiv 2601.16258, Jan 2026). Eriksson's Zenodo deposit (17 Dec 2026, not peer-reviewed) extends it to all party numbers and prime dimensions. The Dec 21 Atlas graded an all-party factorization A81.
+
+**Open obligations.**
+- *Conjecture E:* GM₂ ≥ 0 for every pure fermionic Gaussian state. Evidence: 360 adversarial restarts, and the referee's scale-free search to (6,6), minimum 5.4·10⁻⁸. The Dec 21 Atlas claims the case of cross-covariance rank ≤ 2 (A75, proof not recovered), and records the arbitrary-rank case as open. A proof must use the contraction link between Γ_BB and the A-side blocks: with Γ_BB decoupled, the ratio exceeds 1.
+- *Paper 03's Theorem 1:* a proof. Theorem G and Propositions B and D rest on it; Theorem C does not.
+- *Positivity of the small-correlation form* ½ tr(Yᵀ(I − X)⁻¹Y(I + W)⁻¹): checked on 300 cases, not proved.
+- *The relation of Theorem G to the Atlas's B60 entry.*
+
+**Evidence roles.** Written proofs: mine, re-derived by the referee. Script checks: this folder's `checks/` and `audit-X1/mine/`. Lean: none. Native `.obl`: none.
