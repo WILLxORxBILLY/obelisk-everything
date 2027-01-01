@@ -30,8 +30,8 @@ The lower equality uses only $m=0,\pm1$. Upper equality for the sum requires con
 
 In D.4 keep $R=\ell(y)$, a linear bit with $\ell(w)=1$. In rank six use the original first coordinate on the **child**, in eight use bit mask 4. Since $y\mapsto y+w$ exchanges labels, exposures divide equally. Assign the means $a,b$ on those labels by the construction. The answer here is the relative sign $Z$, not the sign of $y$. Then
 $$
- d=|a+b|/2,\quad v=\sqrt V=|a-b|/2,\quad
- r^2=1-v^2,\quad U=1-d^2-v^2,\quad C=[g(a)+g(b)]/2.
+ d=|a+b|/2,\quad v=\sqrt V=|a-b|/2,\;
+ r^2=1-v^2,\; U=1-d^2-v^2,\; C=[g(a)+g(b)]/2.
 $$
 Consequently the exact reachable set is $d,v\ge0$, $d+v\le1$, or $2d-d^2\le r^2\le1$. Necessity follows from $|a|,|b|\le1$. Conversely take $a=d+v,b=d-v$. This is a complete region over the same observed births, with no limiting distribution assigned to order choices. In particular $(a,b)=(1,-1),(0,0),(1/\sqrt2,-1/\sqrt2)$ give respectively spectral maximum, conditional maximum and maximum of the sum. The first two are periodic, the third is an empirical limit. One exact deterministic witness uses $\lfloor j(1-1/\sqrt2)/2\rfloor$ differences as in D.4, computable by integer square comparisons. These choices witness feasibility only.
 

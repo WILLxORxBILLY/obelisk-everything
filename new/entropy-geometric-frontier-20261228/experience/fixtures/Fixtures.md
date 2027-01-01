@@ -28,7 +28,7 @@ The signed commutator discriminator therefore has a concrete eligibility test. I
 
 Testing existence counts each qualifying phase once. The cut vanishes when the bits are constant on every connected component of the silent-edge graph. Intersect this kernel with $c=1$. Exhaustion of the 64 and 256 inputs leaves no exceptions except U at six, where exactly 11 and 52 remain. Both occur 15 times with positive historical sign. Existence therefore counts $128:128$ in E at six but $98:128$ in U. At eight both give $129:129$. Counting **each ordered eligible pair** instead gives $1396:1288$, $732:776$, $2044:2088$, $900:1040$ respectively. This change alone moves the binary maximum at every balanced example. [Exact counts](audit.log) include $4pn/(p+n)^2$ for each pair of sign totals $p,n$.
 
-For exposure once per changed stage, the first, middle and last sign excesses are $(0,-16,20),(0,-16,12),(0,6,0),(0,6,-8)$ respectively. The middle/last determinants across frames are $128,-48$. Hence **among fixed frame-independent stage weights on changes**, balance in both frames of either rank forces both later weights to vanish. Positive first-only exposure suffices. The result makes no assertion about a clock with additional phase dependence.
+For exposure once per changed stage, the first, middle and last sign excesses are $(0,-16,20)$, $(0,-16,12)$, $(0,6,0)$ and $(0,6,-8)$ respectively. The middle/last determinants across frames are $128,-48$. Hence **among fixed frame-independent stage weights on changes**, balance in both frames of either rank forces both later weights to vanish. Positive first-only exposure suffices. The result makes no assertion about a clock with additional phase dependence.
 
 ## Limits of the embedding
 
