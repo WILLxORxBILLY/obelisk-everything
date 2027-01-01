@@ -1,0 +1,33 @@
+# How much of the signed bank must survive?
+
+## E.1 Membership and source
+
+A grade trace, a predicted formal sign, and a read of a returned signed bank answer different questions. In the [joint read theorem](https://github.com/WILLxORxBILLY/obelisk-everything/blob/57e822f004e8bfb68fc46c4157bc0aea56cf96c6/new/joint-acquisition-frontier/JOINT-CAUSAL-READ-PRICE-20270101.md) a common shift $z$ of H lies in its four-dimensional orthogonal complement. The target sees $B(x,z)=0$ by the fixed refusal after four hits. This leaves three independent bits, each readable by comparing a shifted axis against a different outer non-target resident. Their quotient classes together with the target span the complement. Each allowed shift therefore preserves the 16 choices, giving 128 worlds. An accepting leaf of scalar probes needs three shift directions and, projected on history, both half parities (two or four dimensions depending on available rows). Thus the joint prices are five or seven for sign, seven for history. This uses the certified distinct-prefix promise. A substituted actor with the same grade remains invisible. [Origin 67](https://github.com/WILLxORxBILLY/obelisk-everything/blob/10712fc7b43e69a5dd78ea73634067a052e59ac3/new/relational-origin/REPORT-67.md) puts a distinct obligation before installation. With one dependence $k$, lifting by $1+q$ yields independence precisely when $\sum k_i(1+q(x_i))=1$. An addition $i$ into $j$ changes that bit by $k_j(1+B(x_i,x_j))$. Thus a retained positive child cannot supply the required odd dependence by positive hits alone. The gate's refused E never adds. The seed remains supplied.
+
+## E.2 The signed return on the entire language
+
+Use [Blueprint 22](https://github.com/WILLxORxBILLY/obelisk-everything/blob/118f4ffbd13d11705ee9beadf2cc3b89a87dae2b/new/blueprint-gate/audit/README.md) and the [joint restoration audit](https://github.com/WILLxORxBILLY/obelisk-everything/blob/57e822f004e8bfb68fc46c4157bc0aea56cf96c6/new/joint-acquisition-frontier/JOINT-RESTORE-PARETO-20270101.md). Assume stable supplied signed representatives, central signs, right multiplication on hits, unchanged refusals and actual inverse undo. In that convention all H squares are positive. Any of the 44 words therefore leaves precisely $\nu e_t$ in sign difference at test end, where $\nu$ is inversion parity. In a different convention first remove the common product of squares.
+
+For two equally graded banks let $d$ be their discrepancy bits. A hit or inverse hit adds the actor bit to the target bit. For a recorded installation matrix $M$ the difference after undo is accordingly
+$$
+ d_{\rm out}=d_{\rm in}+\nu c_t,\qquad c_t=M^{-1}e_t.
+$$
+The eight hits themselves act as identity on incoming differences since each actor is used twice. Target preparation fixes $e_t$. The lift with rows $(v,1+q(v))$ transforms by the same row operations on positive hits, hence $M=L_1L_0^{-1}$ on the installed bases. [The replay](restore.py) compares reverse paths to all peer endpoint columns and checks every incoming discrepancy. With a clean reference the pinned negative words require respectively one, two, three and four late local corrections on 127, 117, 24 and 2 banks. Prompt local correction costs one. Positive words need none. This counts central flips, excluding the read and its authorization.
+
+## E.3 A sharp layout-blind receiver
+
+Suppose a receiver gets **only** the nine uncorrected discrepancy bits through a specified panel relative to a known clean reference, without learning the layout. On the pinned targets the possible negative masks are
+$$
+ 3,7,16,19,128,131,136,144,259,272,275,384,387
+$$
+with slot zero low. A positive always gives zero. Two fixed binary parities with masks 17 and 129 suffice by inspection. One fails because $3,16,19$ have zero sum and cannot all read one. Direct slot queries need three, since 3,16,128 are disjoint, and 0,4,7 suffice.
+
+Allow any of the peer's direct or one-preparation targets and silent refusals. Now there are 22 masks. Three parities with masks $1,28,140$ suffice, or direct slots $0,2,3,4,7$. For necessity $3,4,16,128$ and every pair sum of these four occur. Thus their images must be distinct nonzero vectors, requiring three bits. The five disjoint masks $3,4,8,16,128$ force five direct reads. These lower bounds hold even adaptively by following the all-zero branch. [All masks and certificates](restore.json) give the upper bounds, including a separate count over every projected panel space. The results price a hypothetical read interface. Computing parity from separately fetched slots costs the underlying reads.
+
+For one known layout any slot on the discrepancy support suffices. Thus the full signed endpoint (unrepaired) has exactly the sign fibres of A.3. A projection annihilating $c_t$ has exactly the coarse fibres. On the same ledger adding that projection either preserves the sign defect or collapses it to zero. With an unknown layout a read matrix $J$ can put only negatives in nonzero cells. The zero cell pools all positives with precisely the negative mass on $\ker J$. For normalized total positive mass $p$ and missed negative mass $n$, the defect is $4pn/(p+n)$, zero for an empty cell, and the conditional cost is $(p+n)h_2(p/(p+n))$. This is the F09 price of an incomplete signed reference.
+
+## E.4 Composition and the limit of the test
+
+For $l$ declared installed blocks returning the same ordered bank with known columns $C=[c_1,\ldots,c_l]$, the final discrepancy relative to the clean bank is $C\nu$. If all 16 choices per block are available, each attained syndrome has exactly $2^{4l-\operatorname{rank} C}$ histories. With 44 choices the count at $y$ is the sum over $C\nu=y$ of $28^{l-|\nu|}16^{|\nu|}$. A sign parity is recoverable precisely in the row span of $C$, by binary kernel separation. Two negative blocks at one target can cancel. Reading one final syndrome cannot certify the sequence of corrections or attempted refusals. Actual restoration erases this channel unless the operation or an exterior record retains its evidence.
+
+Finally, replacing just one occurrence by its negative leaves all grades, comparisons and ordered target grades unchanged and reverses the relative phase. Reorienting both occurrences cancels. Even a perfect phase reading may refer to an equally graded substituted source. With an unrestricted hidden one-bit insertion the same observed history admits either literal sign. With arbitrary recodings or exposures its literal conditional mean is unconstrained. This is an indistinguishability test on a claimed implementation, not a new allowed Obelisk pulse. No unsigned experiment above supplies a physical phase reference.
