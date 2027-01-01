@@ -1,0 +1,29 @@
+model Offer {
+ port [a,b,c,d]
+ compare = [[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]]
+}
+q = other(other(a,b),other(c,d))
+lc = turn(c,q)
+ab = produce(a,b)
+bc = produce(b,c)
+bd = produce(b,d)
+case l = [lc,lc,q,q]
+case r = [bd,ab,bc,ab]
+read il = compare(a,l)
+read ir = compare(a,r)
+read conflict = change(il,ir)
+read takeL = other(il,conflict)
+read takeR = other(ir,conflict)
+read hot = other(il,ir)
+read expectL = [0,0,1,0]
+read expectR = [0,1,0,0]
+prove force(takeL,0,expectL,0)
+prove force(takeL,1,expectL,1)
+prove force(takeR,0,expectR,0)
+prove force(takeR,1,expectR,1)
+refute covers(il,takeL)
+refute covers(ir,takeR)
+refute covers(hot,takeL)
+prove covers([il,ir],takeL)
+prove covers([il,ir],takeR)
+prove force(hot,0,conflict,"free")

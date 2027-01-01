@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What returns? · Origin 80–81</title>
+<style>
+:root{--paper:#f7f6f1;--ink:#132d35;--quiet:#48616a;--line:#c8d4d1;--teal:#006f68;--violet:#693fa3;--rust:#a84816}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:auto;max-width:1200px;font:16px/1.5 system-ui,sans-serif;padding:24px clamp(14px,3vw,36px) 50px}header,.bar,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header{padding-bottom:10px;border-bottom:1px solid var(--ink)}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(36px,5vw,64px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:22px 0 12px}h2{font-size:clamp(28px,3vw,42px);margin-top:0}h3,header,.cap{font:700 12px/1.45 ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase}p{color:var(--quiet);max-width:84ch;margin-bottom:12px}.big{font-size:18px;line-height:1.45}.bar{justify-content:flex-start;gap:12px;padding:14px 0}button,select{font:600 14px/1.4 ui-monospace,monospace;min-height:39px;border:1px solid #afbfbc;background:#fff;color:var(--ink);border-radius:6px;padding:8px 11px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:var(--ink);background:#e4efee}button.main{background:var(--ink);color:#fff}button:disabled{opacity:.48;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #406fdf;outline-offset:3px}label{display:flex;flex-wrap:wrap;align-items:center;gap:7px;color:var(--quiet);font-size:14px}
+section{border-top:1px solid var(--ink);margin-top:26px;padding-top:22px}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}.panel{padding:18px;background:#fff;border-radius:12px;border:1px solid var(--line);min-width:0}.panel p{margin:10px 0 0;font-size:14px}svg{display:block;width:100%;height:auto}svg text{font-family:"DejaVu Sans",sans-serif}#links{display:flex;gap:6px;flex-wrap:wrap}#links button{padding:5px 9px;min-height:35px}#links button[aria-current=true],.trio button[aria-current=true]{color:white;background:var(--teal)}#links span{font:14px monospace;align-self:center;color:var(--violet)}
+.track{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:14px}.track input{width:100px;flex:1;accent-color:var(--teal)}.track output{font:600 16px monospace;min-width:52px}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-bottom:1px solid var(--line);padding:16px 0}.val{font:600 clamp(19px,3.2vw,30px) ui-monospace,monospace}.facts small{display:block;font-size:13px}.purple{color:var(--violet)}.teal{color:var(--teal)}.rust{color:var(--rust)}
+#offers{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}#offers button{padding:10px 7px;text-align:left;white-space:normal;font-size:14px}#offers button span{display:block;font-size:13px;font-weight:400}#offers .go{background:#e5f4ef;border-color:#81bfb4}.go span{color:var(--teal)}#offers .warn{background:#fff2df;border-color:#d19768}.warn span{color:#923b15}#note{padding:10px 12px;background:#f0f3f5;border-left:3px solid #526779;color:var(--ink);min-height:62px}#fee{font:600 14px/1.6 ui-monospace,monospace;color:var(--ink)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.trio button{font-size:15px}.detail{margin-top:13px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}.tip{font-size:13px;color:var(--quiet)}a{color:var(--teal)}.line{height:1px;background:var(--line);margin:14px 0}#comparison{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.plot{background:#fff;padding:14px;border:1px solid var(--line);border-radius:10px}.plot h3{margin-bottom:8px}#chart{background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:12px;padding:16px}.under{margin-top:18px}.small{font-size:14px}footer{margin-top:26px;color:var(--quiet);font-size:13px}
+@media(max-width:780px){.grid,#comparison{grid-template-columns:1fr}.trio{grid-template-columns:1fr}.bar{gap:8px}.panel,#chart,.plot{padding:11px}.track{gap:6px}.track input{min-width:60px;width:60px}button{padding:7px}.facts{gap:4px}.panel h3{letter-spacing:.7px}.row h3{font-size:11px}header{font-size:10px}.big{font-size:16px}#offers button{font-size:13px}.trio button{font-size:14px}}
+</style></head>
+<body>
+<header><span>Obelisk &nbsp; / &nbsp; Relational origin</span><span>80 — 81 &nbsp; · &nbsp; Signed transport</span></header>
+<h1>What returns with the target?</h1>
+<p class="big">The target can return exactly, down to its sign, while the actor it carried has changed. Follow the marked vacancy to see why one of two current operands must respond.</p>
+<div class="bar">
+<label>Bank <select id="bank"><option>E</option><option>U</option></select></label>
+<label>History <select id="hist"></select></label>
+<label>Start transport <select id="origin"><option value="4">At the middle refusal</option><option value="0">At the initial 128</option></select></label>
+<button id="reset">Reset</button>
+</div>
+<div class="track"><button id="back" aria-label="Previous cut">←</button><button id="play" class="main">Play</button><button id="next" aria-label="Next cut">→</button>
+<input aria-label="Effective calls since transport began" id="step" type="range" min="0" max="4" value="1"><output id="pos"></output><div id="links"></div></div>
+<div class="grid">
+<div class="panel"><div class="row"><h3 id="stitle">Moving coordinates</h3><button id="download">Save SVG</button></div>
+<svg id="star" viewBox="0 0 500 370" role="img" aria-label="Hub exchanges of the occupied pair and the transported vacancy"></svg>
+<p id="legend"></p></div>
+<div class="panel">
+<h3>Two occupied roles &nbsp; / &nbsp; One logical product</h3>
+<div class="facts">
+<div class="purple"><small id="left"></small><div class="val" id="L"></div></div>
+<div class="rust"><small>R &nbsp;·&nbsp; role 7</small><div class="val" id="R"></div></div>
+<div class="teal"><small>X &nbsp;=&nbsp; LR</small><div class="val" id="X"></div></div>
+</div>
+<p id="probe"></p><div class="line"></div>
+<h3>Try a contact &nbsp; / &nbsp; Replies (L, R)</h3><div id="offers"></div>
+<p id="note" role="status"></p>
+<div class="row under"><button id="undo">Undo offer</button><button id="snap">Return to script</button></div>
+<p id="fee"></p><p>Conversion words act on role 7. Exposing X ends the packed service. Resetting L would surrender the transported distinction.</p>
+</div></div>
+<section><h2>Three ways home</h2><p>These words each use A, B, C and D twice. Each returns the same ordinary signed bank. Change the transport origin above or inspect the two experiments side by side. Choose a word to load its return.</p>
+<div id="comparison"><div class="plot"><h3>01 &nbsp; Transport from the initial 128</h3><svg id="early" viewBox="0 0 480 256" role="img" aria-label="Actor grades at return from the initial target"></svg></div>
+<div class="plot"><h3>02 &nbsp; Restart at the issued refusal</h3><svg id="late" viewBox="0 0 480 256" role="img" aria-label="Actor grades beginning at the actual gate refusal"></svg></div></div>
+<div class="trio" id="examples"></div>
+<div class="detail" id="details"></div></section>
+<section><h2>What the zero conceals</h2><p>In the six possible middle grades, the comparison against Q is always zero. At the return, B and D can distinguish three actors. Select a cell to inspect a history in that group.</p>
+<div id="chart"><div class="row"><h3>Transport from the middle &nbsp; / &nbsp; Counts by returned sign</h3>
+<label><input id="strict" type="checkbox"> Strict histories only</label></div>
+<div id="matrix"></div><p id="summary" class="small"></p></div>
+</section>
+<section><h2>The price of keeping the distinction</h2>
+<div class="grid"><div><p>Each vacancy carries a column of comparison coordinates. Distinct columns on a silent offer produce two unwanted hits. The marked column can be shared by at most two vacancies. Otherwise a twelve-call loop hides its movement even from signed operands.</p>
+<label>Vacancies <input id="count" type="range" min="3" max="15" value="3" step="2"><output id="n">3</output></label>
+<p class="under" id="bound"></p><p class="small">The oriented option assumes a chosen companion and signed access. Its pair encodes the actor. It does not install a usable actor for free.</p></div>
+<div class="plot"><svg id="pressure" viewBox="0 0 480 240" role="img" aria-label="Peak number of conflicting offers for literal and ordered encodings"></svg></div></div></section>
+<footer>Exact finite model · All-positive initial representatives · No random trials. A line on the star denotes an available mathematical offer in this experiment. The five positions are coordinates, not five new ports. Playback and undo are reader controls. The model neither selects its own actor nor verifies that a physical request occurred.</footer>
+<script>
+"use strict";
+const data=@DATA@, $=s=>document.getElementById(s), A="ABCD", fmt=x=>x<0?'−'+(-x):'+'+x;
+const ink="#132d35",dim="#48616a",lil="#693fa3",sea="#006f68",rust="#a84816",line="#c8d4d1";
+const txt=(x,y,v,s=14,f=ink,w=400,a="start")=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${f}" text-anchor="${a}">${v}</text>`;
+const dot=(x,y,r,f,k="none",sw=1)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="${k}" stroke-width="${sw}" fill="${f}"/>`;
+const rect=(x,y,w,h,f,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const path=(x,y,u,v,c,t,d='')=>`<path d="M${x} ${y}L${u} ${v}" stroke="${c}" stroke-width="${t}" stroke-dasharray="${d||'none'}" stroke-linecap="round"/>`;
+const btn=(v,f)=>{let b=document.createElement("button");b.textContent=v;b.onclick=f;return b};
+const examples=['ABCDDCBA','ABCDBADC','ADCBDABC'];
+let model,graph,word,seq,first,idx,extra=[],timer=null;
+for(const [w,v] of Object.entries(data.H.E))$("hist").add(new Option(w+(v.strict?' · strict':''),w))
+$("hist").value=examples[0];
+function trace(w,o){
+ let id=model.start;if(o===4){let s=data.H[bankName()][w].cuts[0];id=s.x+','+s.l}
+ let q=[id];for(let a of w.slice(o))q.push(graph[q.at(-1)].o[A.indexOf(a)][2]);return q
+}
+function bankName(){return $("bank").value}
+function load(phase=0){
+ stop();model=data.G[bankName()];graph=model.g;first=+$("origin").value;word=$("hist").value;
+ seq=trace(word,first);$("step").max=seq.length-1;goto(phase===-1?seq.length-1:phase);
+ for(let s of [0,4])$(s?'late':'early').innerHTML=returns(s);
+ $("examples").replaceChildren(...examples.map(w=>{let b=btn(w,()=>{$('hist').value=w;load(-1)});b.setAttribute("aria-current",w===word);return b}));
+ let q=graph[trace(word,0).at(-1)],z=graph[trace(word,4).at(-1)];
+ $("details").textContent=word+'   ·   From entry the actor ends at '+fmt(q.l)+'. From the middle it ends at '+fmt(z.l)+'. The same target ends at '+fmt(z.x)+' in both experiments.';
+ matrix()
+}
+function goto(i){idx=Math.min(seq.length-1,Math.max(0,i));extra=[];render()}
+function current(){return graph[extra.length?extra.at(-1).id:seq[idx]]}
+function offer(i){
+ stop();let s=current(),[l,r,id]=s.o[i];extra.push({id,i})
+ render(A[i]+(l!==r?' hits only '+(l?'L':'R')+'. The product changes from '+fmt(s.x)+' to '+fmt(current().x)+'.':l?' hits both operands. Two ungated writes would reverse the product sign. The guard blocks both.':' misses both operands. No write. The state cannot certify an attempt.'))
+}
+function star(s,next){
+ const points=[[250,158],[95,65],[405,65],[95,251],[405,251]];
+ let h='';
+ for(let i=0;i<4;i++){
+   let [l,r]=s.o[i],[x,y]=points[i+1],hot=l!==r;
+   let color=hot?(l?lil:sea):(l?rust:'#91a4a5');
+   if(next===i)h+=path(250,158,x,y,'#e0ebe8',17);
+   h+=path(250,158,x,y,color,hot?4:2,hot?'':'4 7');
+   let mx=(250+x)/2,my=(158+y)/2,lab=hot?(l?'→ L':'→ R'):(l?'11':'00');
+   h+=rect(mx-22,my-13,44,26,'white',9)+txt(mx,my+5,lab,14,color,700,"middle")
+ }
+ points.forEach(([x,y],i)=>{
+   let k=s.k===i,occ=s.p.includes(i),color=k?lil:occ?sea:rust;
+   if(i===next+1 && next>=0) h+=dot(x,y,39,'none',ink,2);
+   if(k)h+=dot(x,y,34,"none",lil,2);
+   h+=dot(x,y,29,color)+txt(x,y+7,i?A[i-1]:"∗",21,"white",700,"middle");
+   let label=i?fmt(model.actors[i-1]):'hub';
+   h+=txt(x+(i?x>250?48:-48:0),y+(i?5:52),label,15,ink,500,!i?'middle':x>250?'start':'end')
+ })
+ h+=path(12,309,488,309,line,1);
+ ['Occupied P','Other vacancy','Mark k'].forEach((v,i)=>{let x=[24,178,370][i];h+=dot(x,337,7,[sea,rust,lil][i])+txt(x+15,342,v,14,ink,500)});
+ return h
+}
+function render(message=''){
+ let s=current(),next=extra.length?-1:A.indexOf(word[first+idx]);
+ $('step').value=idx;$('pos').value=idx+' / '+(seq.length-1);$('back').disabled=!idx;$('next').disabled=idx===seq.length-1;
+ $('undo').disabled=$('snap').disabled=!extra.length;
+ $('links').replaceChildren(...Array.from(word,(v,i)=>{
+  let b=btn(v,()=>{stop();goto(i-first+1)});b.disabled=i<first;b.setAttribute('aria-current',i===first+idx-1&&idx>0);return b
+ }));
+ $('stitle').textContent=extra.length?'Manual branch · '+extra.length+' offers':next<0?'Returned target':'Next offer · '+A[next];
+ $('star').innerHTML=star(s,next);
+ $('legend').textContent='The mark is at '+(s.k?A[s.k-1]:'the hub')+'. A solid spoke exchanges unlike colors. A dotted spoke leaves X unchanged. The labels show routing or the two silent-offer replies.';
+ $('left').textContent='L  ·  role '+model.slot;
+ for(let v of 'LRX')$(v).textContent=fmt(s[v.toLowerCase()]);
+ $('probe').textContent='L against X stays 0. L against B and D gives '+s.probes.join(' and ')+', respectively.';
+ $('offers').replaceChildren(...s.o.map(([l,r],i)=>{
+   let b=btn('',()=>offer(i));b.className=l!==r?'go':l?'warn':'';
+   b.innerHTML=A[i]+' &nbsp; '+l+' '+r+'<span>'+(l!==r?'Write '+(l?'L':'R'):l?'Block both':'No hit')+'</span>';return b
+ }));
+ $('note').textContent=message||(extra.length?'Manual branch from cut '+idx+'. Use the offer buttons to continue.':next<0?'Returned. Try B or D to see how the relation can respond, or change the history.':'The scripted offer '+A[next]+' must write '+(s.o[next][0]?'L':'R')+' if served. Choose any offer to branch here.');
+ let root=graph[seq[0]];
+ $('fee').textContent='Pack at start '+root.into+'   ·   Expose here '+s.out+'   ·   Reset L '+(s.k?A[s.k-1]:'∅')
+}
+function returns(o){
+ let h=txt(12,24,'Eight hits',14,dim)+txt(158,24,'X',14,dim)+txt(247,24,'L',14,dim)+txt(350,24,'B',14,dim)+txt(428,24,'D',14,dim);
+ examples.forEach((w,i)=>{
+   let y=60+i*63,s=graph[trace(w,o).at(-1)];
+   h+=rect(4,y-22,472,51,word===w?'#e6f2ef':'#f6f7f5')+txt(12,y+9,w,15,ink,600)+txt(145,y+9,fmt(s.x),16,sea,700)+txt(232,y+9,fmt(s.l),16,lil,700);
+   s.probes.forEach((v,j)=>{let x=355+78*j;h+=dot(x,y+3,16,v?ink:'white',ink)+txt(x,y+9,v,15,v?'white':ink,700,'middle')})
+ });return h+txt(12,240,'Filled circles denote positive comparisons.',14,dim)
+}
+function matrix(){
+ let H=data.H[bankName()],list=Object.keys(H).filter(w=>!$('strict').checked||H[w].strict),m=$('matrix');m.replaceChildren()
+ for(let sign of [1,-1]){
+ let row=document.createElement('div');row.className='trio';
+ for(let g of [100,4,7]){
+ let ws=list.filter(w=>{let s=H[w].cuts[4];return sign*s.x>0&&Math.abs(s.l)===g});
+ let b=btn((sign===1?'+':'−')+'128  /  L '+g+'  ·  '+ws.length,()=>{$('origin').value=4;$('hist').value=ws[(ws.indexOf(word)+1)%ws.length];load(-1);$('hist').focus()});
+ b.disabled=!ws.length;b.title=ws.join(' ');b.setAttribute('aria-current',ws.includes(word)&&first===4);row.append(b)
+ }m.append(row)}
+ $('summary').textContent=list.length+' histories. L columns show unsigned grades. Each click advances through a cell. The ordinary signed X alone leaves '+($('strict').checked?'two':'three')+' possible actors at each sign.'
+}
+function pressure(){
+ let c=+$('count').value;$('n').value=c;
+ let h=txt(14,22,'Worst cut  /  conflicting miss offers',16,ink,600);
+ [c-1,Math.max(2,c-2)].forEach((n,j)=>{let y=62+j*87,color=j?sea:lil;
+ h+=txt(14,y,j?'Ordered pair · signed':'Literal transported actor',15,dim)+txt(464,y,n+' of '+(c-1),15,color,700,'end')
+ for(let i=0;i<c-1;i++)h+=rect(14+i*451/(c-1),y+14,451/(c-1)-4,28,i<n?color:'#e0e8e7',3)
+ });$('pressure').innerHTML=h+txt(14,228,'Both bounds count offers, not executed writes.',14,dim);
+ $('bound').textContent='With '+c+' vacancies, at least '+(c-1)+' of '+(c*(c-1)/2)+' vacancy pairs conflict somewhere. The literal actor attains that minimum. The signed pair minimizes the peak at a single cut.'
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+$('play').onclick=()=>{if(timer){stop();return}if(idx===seq.length-1)goto(0);else goto(idx);$('play').textContent='Pause';timer=setInterval(()=>{goto(idx+1);if(idx===seq.length-1)stop()},1100)}
+$('undo').onclick=()=>{extra.pop();render('The explorer returned to the previous cut. A real undo requires the actual inverse command.')};
+$('snap').onclick=()=>goto(idx);$('step').oninput=()=>{stop();goto(+$('step').value)};
+$('next').onclick=()=>{stop();goto(idx+1)};$('back').onclick=()=>{stop();goto(idx-1)};
+for(let s of ['origin','bank','hist'])$(s).onchange=()=>load(s==='bank'?idx:0);
+$('reset').onclick=()=>{$('origin').value=4;$('bank').value='E';$('hist').value=examples[0];$('strict').checked=false;$('count').value=3;pressure();load(1)}
+$('count').oninput=pressure;$('strict').onchange=matrix;
+$('download').onclick=()=>{
+ let s=current(),str='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 430" width="1000" height="860" font-family="DejaVu Sans,sans-serif">'+rect(0,0,500,430,'white')+txt(14,25,bankName()+'   /   '+word+'   ·   start '+first+'   ·   cut '+idx+'   ·   manual '+extra.length,14)+
+ '<g transform="translate(0,30)">'+$('star').innerHTML+'</g>'+txt(14,407,'L '+fmt(s.l)+'     R '+fmt(s.r)+'     X '+fmt(s.x),16,ink,600)+'</svg>';
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([str],{type:'image/svg+xml'}));a.download='transport-'+word+'-'+idx+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+load(1);pressure();
+</script></body></html>

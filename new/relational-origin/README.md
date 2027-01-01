@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[**Can the continuing expression be the transported relationship?**](RESIDUAL.md) · [Interactive experiment](residual.html) · [Exact memory](REPORT-80.md) · [Two-factor theorem](REPORT-81.md) · [Replay](RESIDUAL.md#replay)
+
 [**Can otherness make refusal persist?**](REFUSAL.md) · [Interactive cuts](refusal.html) · [Nearest breach](REPORT-78.md) · [Release boundaries](REPORT-79.md)
 
 [**Can a witness protect itself?**](CUSTODY.md) · [3D atlas](custody.html) · [Plates](evidence/cu-plates.pdf) · [CAD](evidence/cu-CAD.zip) · [Reuse](REPORT-76.md) · [Exact inputs](REPORT-77.md)
