@@ -1,0 +1,10 @@
+function base(n){let N=1<<n,fs=[];for(let p=0;p<6;p++)fs.push(Array(N).fill(p));for(let k=0;k<n;k++)fs.push(Array.from({length:N},(_,i)=>3*(i>>k&1)));return fs}function G(a,b){return a.map((x,i)=>x<6&&b[i]<6&&(x-b[i]+6)%6===2?(x+5)%6:6)}function key(a){return a.join("")}
+function closure(n){let a=base(n),s=new Set(a.map(key));for(let i=0;i<a.length;i++)for(let j=0;j<=i;j++)for(let [x,y] of [[a[i],a[j]],[a[j],a[i]]]){let z=G(x,y),k=key(z);if(!s.has(k)){s.add(k);a.push(z)}};return a}
+function ideal(n){let out=new Set([Array(1<<n).fill(6).join("")]);for(let k=0;k<3**n;k++){let p=k,t=[];for(let i=0;i<n;i++){t.push(p%3);p=Math.floor(p/3)}for(let phase=0;phase<6;phase++){let v=Array.from({length:1<<n},(_,x)=>t.every((d,i)=>d===2||d===(x>>i&1))?phase:6);out.add(key(v))}}for(let i=0;i<n;i++)out.add(key(base(n)[6+i]));return out}
+let census=[];for(let n=1;n<=4;n++){let a=closure(n),b=ideal(n);if(a.length!==b.size||a.some(v=>!b.has(key(v))))throw Error("class mismatch");census.push({n,actual:a.length,expected:1+n+6*3**n})}
+let a=base(2),x=a[6],y=a[7],C=i=>a[i];let A=G(C(2),x),F0=G(A,C(5)),H=G(x,C(1)),B=G(H,y),F1=G(B,C(5)),J=G(C(5),y),T=G(J,H);
+for(let i=0;i<4;i++){let vals=[F0[i],F1[i],T[i]].filter(x=>x<6);if(vals.length!==1||vals[0]!==((i===3)?3:0))throw Error("dual rail");}
+// At most two gates, any DAG: first product then second drawn from constants, inputs, and first.
+let lower=0,target=f=>f.every((x,i)=>(x<6)===(i===3));for(let f of a)if(target(f))throw Error("zero");for(let i=0;i<a.length;i++)for(let j=0;j<a.length;j++){let f=G(a[i],a[j]);if(target(f))throw Error("one");let b=[...a,f];for(let u of b)for(let v of b){if(target(G(u,v)))throw Error("two");lower++}}
+let O=G(y,G(H,C(0)));if(!target(O))throw Error("three");
+console.log(JSON.stringify({census,minAndPresence:3,lowerDagChecks:lower,sevenGateTruthRows:{F0,F1,T},threeGateTrueWitness:O},null,2))
