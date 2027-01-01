@@ -22,7 +22,9 @@ Not all of this text has the same root. This table says which part has what.
 | 31 | F22. Since Dec 28 the full state, with the reply of each forced charge, is F22's state: two states give the same replies to every list of questions exactly when they are the same (`obl/51-Futures`, `checks/Futures.lean`). Since Dec 28 the law itself is derived: it is what asking does to a table of amounts, from the sign rules of `word` (`checks/Law.lean`) | |
 | 32, 33 | `turn` on one target. Ends from pairs: `ends_grow`; `obl/50-Pairing` writes the ends it gives on four wires as words. Since Dec 28 the number of ports two sides share, and what is private, are theorems for any sides (`obl/52-Ports`, `checks/Ports.lean`); so are step 33's counts: what a full state holds, and what a meeting changes (`obl/53-Counts`, `checks/Counts.lean`) | |
 | 35 | `word` and `enact` (signed words; turns and comparisons written as `enact` and the commutator sign), `force`; register F15, F16, F18: the lift's action, the criterion, the five places, the meetings and the rooted comparison are all in these words (`obl/55-Contact`, `checks/Contact.lean`). The lift (x + y)/√2 itself is a sum of two words, not a word | The go-between and its one-sided action; own turns on a side's own parents only; the root pair, its forced start, its meetings and the final reading; that parents are questions (actual receipts may not be: the algorithm lane's ledger, K5) |
-| 36 | `word` and `enact`, `force`: each actual chart claimed axis by axis, then the receipts as products of axis words (`obl/56-Square`, `checks/Square.lean`) | The charts and receipts as Origin Reports 57 and 58, Report 20 and Blueprint 16 state them; the own turn of R; a root, to read the sign |
+| 36 | `word` and `enact`, `force`: each actual chart claimed axis by axis, then the receipts as products of axis words (`obl/56-Square`, `checks/Square.lean`) | The charts and pairs as Origin Reports 57 and 58, Report 20 and Blueprint 16 state them; the own turns; a root, to read the sign |
+| 37 | None: a ring statement, and a count over the 256 signed structures of J8 (`checks/RealTurns.lean`) | That the turns are real (no i) |
+| 38 | `word` and `enact`, `force`: the actual chart and a root on a fifth wire (`obl/57-Reading`) | The root, its start, its meetings and the reading; R's own turn |
 
 **A side is not an expression.** In Obelisk an expression is a running session: one launch, sovereign, with its own private context. It acts from inside. In steps 19 to 33 a "side" is only a set of charges. What is proved there about sides is not proved about expressions. In the record two expressions that meet remain two. In step 28 two sides that join act as one. So step 28 is not a description of expressions that meet.
 
@@ -903,7 +905,9 @@ In short:
 17. To hold a port is to have something left open. Ports come from otherness, and from nothing else.
 18. The number of pairs never changes. A side gets a new inner pair only by meeting, and each new answer costs one old one.
 19. Two contacts with independent grades: their lifts can differ in order by −1 only when the contacts share exactly one port. Silent sides never get one by their own turns; a meeting (supplied) makes the port, and a supplied root reads the sign.
-20. On the actual fixtures, only the rank-eight square carries that sign, one own turn of the held pair away; rank six and PairFold have two ports.
+20. On the actual squares the start is silent to the retained pair, the square's first step makes one port, and one own turn gives the sign.
+21. Real invertible turns force the signs the lifts need.
+22. A root that meets one contact reads the sign on the actual square.
 
 ## 35. Two contacts: when the order of their lifts shows
 
@@ -939,13 +943,25 @@ On the checkerboards the fusion of the two lines is silent to all four parents [
 
 The shared ledger ran the native battery on the actual receipts as given. Step 35 adds one tool: a side's own choice of parents changes the table, but never the number of ports.
 
-**Rank eight.** The held pair R = (3, 35) and the receipt (39, 103) of the square 7, 39, 103, 71 have independent grades and table 0101: one port [`one_port8`]. R's fusion, 3 xor 35, is the resident 32 itself. One own turn of R, 3 by 35, makes R's parents (35, 32), and the table becomes 1111. R's line is then 3, silent to the other line 64 [`turn_to_1111`]. So two actual contacts give the cover's witness: their turns commute and their lifts anticommute, for every choice of signs and phases. The order sign needs only the comparisons [`orders_constant`]. The same holds with (71, 7).
+**At both ranks, the start is silent and the later receipts share one port.** The hit (7, 39) and the retained pair of Report 20 ((36, 96) at rank eight, (10, 48) at rank six) have table 0000: silent sides, which no own turns ever join [`start_silent`]. Each of the three later receipts of the square shares exactly one port with the retained pair [`one_port`]. So the square's own first step makes the port, as the meeting of step 35 does. The middle receipt ((103, 71), or (55, 23)) reaches table 1111 by one own turn of the retained pair: 96 by 36 gives 68, 48 by 10 gives 58 [`middle_1111`].
 
-**The signed structure decides the kind of lift, not the sign.** Under Blueprint 16's declared charge, all four parents square to −1, and the two lifts are anticommuting square roots of −1: quaternions, with the central −1 as the double-cover bit [`quaternion`]. Under residents even, the pair (103, 39) mixes parities and its real lift is nilpotent (the ledger's K5). The phase i of `word` makes it an involution.
+**The held pair R at rank eight.** R = (3, 35) of Report 58 shares one port with (39, 103) and with (71, 7) [`R_one_port`]. One own turn of R reaches 1111 with each, but not the same turn: 3 by 35 gives (35, 32) and line 3, for (39, 103); 35 by 3 gives (3, 32) and line 35, for (71, 7) [`R_turns`]. (Report 20 lists R with its derived pair (4, 68) at 1111, with no turn.)
 
-**Rank six and PairFold: two ports.** R with the rank-six receipts (39, 55) and (23, 7) has independent grades, so an independent witness exists there after all, but the table is 1001: two ports [`two_ports6`]. No choice of parents gives a sign. The difference lives on 48, the fusion of the two lines, silent to all four parents: a bare port [`bare6`]. PairFold's (1, 2) and (4, 8) are the same, with 15 [`pairfold`].
+**In every 1111 case the turns by the lines commute and the lifts anticommute,** for every choice of signs and phases: the order sign needs only the comparisons [`orders_constant`]. The signed structure decides the kind of lift. Under Blueprint 16's declared charge each lift squares to −1, as a single contact already does. When resident 64 is even, the lift of (103, 39) is nilpotent (the ledger's K5). The phase i of `word` makes it an involution.
 
-So, among the actual fixtures, only the rank-eight square carries the convention-free double-cover sign, one own turn away. The own turn, and the root that would read the sign, are supplied. (`checks/Square.lean`, 9 theorems; `checks/square_checks.py`; `obl/56-Square.obl`, 206 claims, with every comparison of each chart claimed axis by axis; `contact/SQUARE.md`; plate 5.)
+**PairFold has two ports.** Its receipts (1, 2) and (4, 8) have table 1001: no choice of parents gives a sign, and the difference lives on the bare port 15 [`pairfold`]. (The cube chart is J8 [`cube_is_J8`].)
+
+The own turns, and a root to read the sign, are supplied. (`checks/Square.lean`, 11 theorems; `checks/square_checks.py`; `obl/56-Square.obl`, 295 claims, every comparison of each chart claimed axis by axis; `contact/SQUARE.md`; plate 5.)
+
+## 37. Real turns decide the signs
+
+In a real charge algebra there is no i, and the turn by g is conjugation by 1 + g. If g squares to +1, then (1 + g)(1 − g) = 0, so the turn is dead [`turn_dead`]. If g squares to −1, it is invertible, acts as `turn` does, and keeps squares [`turn_alive`, `turn_acts`, `square_kept`]. So a real turn needs an odd actor, and a hit by an odd actor keeps the parity of what it acts on [`hit_parity`].
+
+On the actual rank-eight chart, over all 256 signed structures: exactly 32 make the square's actors 32 and 64, and R's turning charge 35, odd [`turning_count`]. In each of them R's other turning charge 3 is odd too, R re-parented has both parents odd, and the other contacts have equal parities, so every lift is invertible [`forced_parities`]. Residents even, the ledger's K5 case, makes the square's own turns dead [`even_dead`]. **So real invertible dynamics forces the signs wherever the sign needs them.** With the phase i instead, parities do not matter. (`checks/RealTurns.lean`, 9 theorems; `checks/realturn_checks.py`; `contact/REALTURNS.md`.)
+
+## 38. A root reads the sign on the actual square
+
+On the actual rank-eight chart, R after its own turn 3 by 35, (35, 32), and the receipt (103, 39) have table 1111. A root on a fifth wire meets R only: 35 is branch-conditioned, 103 acts in both branches, then 35 again, then 103. Each branch-conditioned word is three signed quarter turns [`three_turns`], with every branch claimed and every block pinned. After the first meeting the root's charge is other to 103: the port passes on. The root's X ends as −X, so the root reads the −1 between the two orders of the lifts of the two contacts. A root that never meets stays silent, and R as given, with table 0011, has no sign to read. The root, its start and its reading are supplied. (`obl/57-Reading.obl`, 97 claims; `contact/READING.md`.)
 
 ## What is put in, and not derived
 
@@ -958,7 +974,7 @@ So, among the actual fixtures, only the rank-eight square carries the convention
 - Which charges a side can ask. Step 32 finds its ports from it.
 - How many pairs there are. Step 33 shows that this cannot be derived from inside.
 - In steps 19 to 28, that the questions of one side are silent to the questions of the other. Step 29 says when: off the shared port.
-- For step 36: that R's own turn happens and acts on R's parent only; the charts and receipts as their sources state them.
+- For steps 36 to 38: that the own turns happen and act on a side's own parents only; the charts and pairs as their sources state them; for step 37, that the turns are real; for step 38, the root, its start, its meetings and its reading.
 - For step 35: that parents are questions; the go-between and that it acts on one side only; own turns on a side's own parents only; the root pair, its forced start, its meetings and the final reading.
 
 ## Not done here

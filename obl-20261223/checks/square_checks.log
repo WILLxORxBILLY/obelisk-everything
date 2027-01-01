@@ -1,8 +1,9 @@
-1 the three charts are symmetric, zero on the diagonal, nondegenerate; the basis change to Pauli words keeps B: True
-2 the actual squares: rank eight 7, 39, 103, 71 by 64, 32; rank six 7, 39, 55, 23 by 16, 32; each step a hit; the actors silent: True
-3 rank eight: R with (39,103) and (71,7) has independent grades and exactly one port (tables 0101, 1010); the other pairs share a charge: True
-4 one own turn of R (3 by 35 gives the resident 32) makes the tables 1111; after it R's line is 3, silent to the line 64: True
-5 exact: for both re-parented pairs, (x+y)(z+w) = -(z+w)(x+y) for all 256 choices of signs and phases; the turns by the lines commute on all grades: True
-6 declared charge: the four parents square to -1, the lifts / sqrt2 square to -1 and anticommute (quaternions, central -1); residents even: (103, 39) real lift nilpotent, with i it squares to 2: True
-7 rank six: R with (39,55) and (23,7): independent grades, two ports (1001), never equal up to a sign for any parents and signs; the difference 48 is silent to all four parents: True
-8 PairFold (1,2), (4,8): independent grades, two ports (1001), never equal up to a sign; the difference 15 is silent to the four parents: True
+1 the charts are symmetric, zero on the diagonal, nondegenerate; J8 is the cube chart; the basis change keeps B on every pair: True
+2 the squares: rank eight 7, 39, 103, 71 by 32, 64; rank six 7, 39, 55, 23 by 32, 16; each step a hit; the actors silent: True
+3 silence at the start: at both ranks the hit (7, 39) is silent to the retained pair, with four independent grades: True
+4 one port after the first step: each later receipt has one port with the retained pair; the middle one reaches 1111 by one own turn of the retained pair, the others by one on each side: True
+5 R: one port with (39, 103) and (71, 7); 3 by 35 gives 1111 with the first (line 3), 35 by 3 with the second (line 35); no one turn serves both: True
+6 exact: in all 8 cases of table 1111 the lifts anticommute for all 256 signs and phases, and the turns by the lines commute: True
+7 declared charge: the R cases' lifts / sqrt2 square to -1, as one contact already does (K6); with 64 even, (103, 39) mixes parity (nilpotent real lift, K5); with i it squares to 2: True
+8 PairFold (1,2), (4,8): two ports; never equal up to a sign for any parents and signs; the difference has two terms 15 apart, 15 silent to all four: True
+9 R carried to rank six (as the ledger's K9): with (39, 55) and (23, 7), independent grades and two ports: True

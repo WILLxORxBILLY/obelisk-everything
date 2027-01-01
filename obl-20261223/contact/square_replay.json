@@ -1,36 +1,52 @@
 {
- "step": "DERIVATION step 36, contact/SQUARE.md",
- "written": "2027-01-01, agent-written",
+ "steps": "DERIVATION steps 36 to 38: contact/SQUARE.md, REALTURNS.md, READING.md",
+ "written": "2027-01-01, agent-written; step 36 revised after two independent reviews",
  "sources": {
   "J8, J6, R, targets": "Origin REPORT-57.md and REPORT-58.md at 2b239121e8c720454ac3caf33610ecc093173ab5",
-  "rank-six square": "Report 20 section 3 at b2f02922",
-  "cube chart, PairFold": "Blueprint 16 at 5bcfdd53",
+  "rank-six square, retained pairs (36,96), (10,48), R with (4,68)": "Report 20 section 3 at b2f02922",
+  "cube chart, PairFold": "Blueprint 16 at 5bcfdd53; pairing as the ledger K8",
   "ledger read": "algorithm-20261223/joint-closure/LEDGER.md and battery.py at 098ecbef (read, not run)"
  },
  "commands": [
   "python3 -I checks/square_checks.py",
+  "python3 -I checks/realturn_checks.py",
   "lean checks/Square.lean",
+  "lean checks/RealTurns.lean",
   "python3 -I contact/emit_square.py > obl/56-Square.obl",
+  "python3 -I contact/emit_reading.py > obl/57-Reading.obl",
   "python3 -I obl/check.py"
  ],
  "results": {
-  "square_checks.py": "8 of 8 lines True",
-  "Square.lean": "9 theorems, no sorry",
-  "56-Square.obl": "206 claims, all proved; each turned round is refused (obl/check.py)",
-  "generator": "emit_square.py reproduces 56-Square.obl byte for byte",
-  "full check": "ALL GOOD: 56 of 56 programs, 2475 claims, 2475 turned round refused, 35 plain-code scripts, 56 certificates, Lean files same as their logs"
+  "square_checks.py": "9 of 9 lines True",
+  "realturn_checks.py": "4 of 4 lines True",
+  "Square.lean": "11 theorems",
+  "RealTurns.lean": "9 theorems",
+  "56-Square.obl": "295 claims, every defined word reached by a claim",
+  "57-Reading.obl": "97 claims",
+  "generators": "both reproduce their programs byte for byte, also with python -O",
+  "full check": "ALL GOOD: 57 of 57 programs, 2661 claims, 2661 turned round refused, 36 plain-code scripts, 57 certificates, Lean files same as their logs"
  },
  "sha256": {
-  "checks/Square.lean": "0e315c6c4feae4672ce0b5a31b9ac348f26166f9a5ee7db47ec51c9f04dca4dc",
-  "checks/Square.log": "733ca831c804965270be2ad34fe557e10874eb31dae6ec315ab33357668ca6e0",
-  "checks/square_checks.py": "ea2f0f1f3599008ed5199163ce926fbbba8ec8b2d0d0ddff9883e5601e8deefe",
-  "checks/square_checks.log": "f5f77dab14f68d706962aadcbff1de5bb531142614a29f4ae2fea45129140258",
-  "obl/56-Square.obl": "330a1e0eaba75ffe82b108c6b2722019fc1a733cb06edf86c541b98728aeb9f5",
-  "obl/checked/56-Square.receipt.json": "93d7bd4c870bde0757720652820c527199052ee9bdeb7d485f17a5d5220e24f1",
-  "obl/checked/56-Square.cert.lean": "6bfaef3e7fc66d8ef22d8a3181dda050eb8ab71d491595a7ae6bd62ce6506a7a",
-  "contact/SQUARE.md": "47270df6f6c0be9b82f79c93ef63bd030f8675c78dd086d95671bf607243300b",
-  "contact/emit_square.py": "dc185a7449f9dcc6beb447fe1fcba81af45dc9f45a6a7287e979422e6d381293",
-  "contact/plates.py": "5edf69c6bc1639c40dfce113ea681fae0569371f0a9af15b708ce420e6240d22",
-  "contact/plate-5-square.svg": "1ce1e3131118953a350a740a4565aa8cf189ecc77265befb65ae2e2035b0d959"
+  "checks/Square.lean": "aac2809955f77cb3a9144c0f26f45a74f833c10801230c49232ef90477f09979",
+  "checks/Square.log": "4a583133e1400c696285dc68a7891382db7e4538cc965f7ea7f9e408fe5e0155",
+  "checks/square_checks.py": "0390ef0a6caae3c47e54aacdefda24409b4e42acab97d42891acb335519071ae",
+  "checks/square_checks.log": "b0820acafd281cf588864d471292639b1a43dd1eab13c11d347d6c1f26483d28",
+  "checks/RealTurns.lean": "f4c53dd768cd21fb007fb9bfa0f6900ce2946305952b8fea61fa8e57ab05915b",
+  "checks/RealTurns.log": "38d118be7f585eb7d2330aa9441554e62cf103fc2a7457a6ffd876c75bdf18fa",
+  "checks/realturn_checks.py": "8a2023ea7da838f87c4cf8a2167b432e65766175e814df3ce57db1d1b3d100f2",
+  "checks/realturn_checks.log": "e520a67fb59668586da9bdec739eeafb896fbad10ebf55c5eaa2a6ce69668ecd",
+  "obl/56-Square.obl": "cfd1c6d49f2babd709fb22a5d48fd2bff3883319e55ca66f913d70ea55dd369a",
+  "obl/checked/56-Square.receipt.json": "def87fa8ae4f17c8cece1be5d4a52b170702b43a72943632b7eba2729adcc266",
+  "obl/checked/56-Square.cert.lean": "41b1efcad99e90138706daf3e44bd2a668e7690379851651bb2311351b7944b5",
+  "obl/57-Reading.obl": "72d2bb771c3385b1f0558d6caab572555d7bedfa4e583a89c3f03e98924c5396",
+  "obl/checked/57-Reading.receipt.json": "58b37d3cadecf9594a9f5f9eda5ac75471d51f2dc5fab5e9e9e0867bdc96423f",
+  "obl/checked/57-Reading.cert.lean": "9494e4d1ab3bb87f3907cbb26a6c5dc5222d5b6d9395dace40af115c48ca4ed2",
+  "contact/SQUARE.md": "251dc2bfa5fcbc1330bfee50cd971404bff3b654016f978ebeae6387f4e181da",
+  "contact/REALTURNS.md": "d89d24bedfbabd7f9ffa52d35c1354018e9cf10dd438247cd0367bb2afb7474a",
+  "contact/READING.md": "bf36f6bb9f6ee4ccd848112e45ca133e0d7903c221dbdce990e0a59f942738b1",
+  "contact/emit_square.py": "4fcaa7cb294e41e44e2ec569cfbd82225d2492bef84fc87dbabe11752f663767",
+  "contact/emit_reading.py": "9fd8f70f3c8bfef3058c7dc9291fc868012b89661b331ea5c880366357d714df",
+  "contact/plates.py": "0f6ccc0bc6307ebc4063d043802f13b16cd5050db62a96564cfc637dba3596d3",
+  "contact/plate-5-square.svg": "1da1aa17c85353ffa142a6e9c9aa64af7913d1eb97040c9730d004f78088a7fa"
  }
 }
