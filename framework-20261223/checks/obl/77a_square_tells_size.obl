@@ -1,0 +1,110 @@
+# Step 318. Two pairs linked by a fifth thing, e = a + c, as signed words. The five start things square to plus. Each act joins two others. Then the sign of the square of a thing tells whether an odd or an even number of start things went into it.
+model Two {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+zero = other(a, a)
+case all = [a, b, c, d]
+read none = compare(zero, all)
+read nil = [0]
+word wa = word("XI")
+word wb = word("ZI")
+word wc = word("IX")
+word wd = word("IZ")
+word we = word("XX")
+# start thing a: size 1, its square is plus
+read b1 = [enact(enact(wa, wa), "sign")]
+prove force(nil, 0, b1, 0)
+# start thing b: size 1, its square is plus
+read b2 = [enact(enact(wb, wb), "sign")]
+prove force(nil, 0, b2, 0)
+# start thing c: size 1, its square is plus
+read b3 = [enact(enact(wc, wc), "sign")]
+prove force(nil, 0, b3, 0)
+# start thing d: size 1, its square is plus
+read b4 = [enact(enact(wd, wd), "sign")]
+prove force(nil, 0, b4, 0)
+# start thing e: size 1, its square is plus
+read b5 = [enact(enact(we, we), "sign")]
+prove force(nil, 0, b5, 0)
+wf = enact(we, wb)
+# f = [e, b] has size 2: its square is minus
+read b6 = [enact(enact(wf, wf), "sign")]
+prove force(nil, 0, b6, 1)
+wg = enact(we, wd)
+# g = [e, d] has size 2: its square is minus
+read b7 = [enact(enact(wg, wg), "sign")]
+prove force(nil, 0, b7, 1)
+wh = enact(wg, wb)
+# h = [g, b] has size 3: its square is plus
+read b8 = [enact(enact(wh, wh), "sign")]
+prove force(nil, 0, b8, 0)
+wi = enact(wg, wc)
+# i = [g, c] has size 3: its square is plus
+read b9 = [enact(enact(wi, wi), "sign")]
+prove force(nil, 0, b9, 0)
+wj = enact(wi, wb)
+# j = [i, b] has size 4: its square is minus
+read b10 = [enact(enact(wj, wj), "sign")]
+prove force(nil, 0, b10, 1)
+wk = enact(wi, wc)
+# k = [i, c] has size 4: its square is minus
+read b11 = [enact(enact(wk, wk), "sign")]
+prove force(nil, 0, b11, 1)
+wl = enact(wk, wb)
+# l = [k, b] has size 5: its square is plus
+read b12 = [enact(enact(wl, wl), "sign")]
+prove force(nil, 0, b12, 0)
+wm = enact(wk, wc)
+# m = [k, c] has size 5: its square is plus
+read b13 = [enact(enact(wm, wm), "sign")]
+prove force(nil, 0, b13, 0)
+wn = enact(wm, wb)
+# n = [m, b] has size 6: its square is minus
+read b14 = [enact(enact(wn, wn), "sign")]
+prove force(nil, 0, b14, 1)
+wo = enact(wn, wa)
+# o = [n, a] has size 7: its square is plus
+read b15 = [enact(enact(wo, wo), "sign")]
+prove force(nil, 0, b15, 0)
+wp = enact(wo, wa)
+# p = [o, a] has size 8: its square is minus
+read b16 = [enact(enact(wp, wp), "sign")]
+prove force(nil, 0, b16, 1)
+# a thread: always a with what was made last. However long, it means b or a + b by turns
+t0 = other(a, b)
+t1 = other(a, t0)
+# a and t0 are other: the act happens
+read z17 = compare(other(turn(a, t0), t1), all)
+prove force(none, 0, z17, 0)
+# t1 means b
+read z18 = compare(other(t1, b), all)
+prove force(none, 0, z18, 0)
+t2 = other(a, t1)
+# a and t1 are other: the act happens
+read z19 = compare(other(turn(a, t1), t2), all)
+prove force(none, 0, z19, 0)
+# t2 means a + b
+read z20 = compare(other(t2, other(a, b)), all)
+prove force(none, 0, z20, 0)
+t3 = other(a, t2)
+# a and t2 are other: the act happens
+read z21 = compare(other(turn(a, t2), t3), all)
+prove force(none, 0, z21, 0)
+# t3 means b
+read z22 = compare(other(t3, b), all)
+prove force(none, 0, z22, 0)
+t4 = other(a, t3)
+# a and t3 are other: the act happens
+read z23 = compare(other(turn(a, t3), t4), all)
+prove force(none, 0, z23, 0)
+# t4 means a + b
+read z24 = compare(other(t4, other(a, b)), all)
+prove force(none, 0, z24, 0)
+t5 = other(a, t4)
+# a and t4 are other: the act happens
+read z25 = compare(other(turn(a, t4), t5), all)
+prove force(none, 0, z25, 0)
+# t5 means b
+read z26 = compare(other(t5, b), all)
+prove force(none, 0, z26, 0)
