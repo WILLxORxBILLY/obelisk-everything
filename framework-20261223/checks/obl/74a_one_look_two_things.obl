@@ -1,0 +1,59 @@
+# Step 306. Two pairs, a with b and c with d, linked by e = a + c. Two acts of round three. The makers of both stand in round two. So a rule that sees only the depths of the makers does not tell the two acts apart.
+# But they make two different things. One step further down their pasts differ: [q, t] has two makers that were made with a start thing, [p, s] has one.
+model Two {
+  port [a, b, c, d, e]
+  compare = [[0, 1, 0, 0, 0], [1, 0, 0, 0, 1], [0, 0, 0, 1, 0], [0, 0, 1, 0, 1], [0, 1, 0, 1, 0]]
+}
+zero = other(a, a)
+case all = [a, b, c, d, e]
+read none = compare(zero, all)
+ab = other(a, b)
+# round 1: a and b are other, and the act makes ab
+read z1 = compare(other(turn(a, b), ab), all)
+prove force(none, 0, z1, 0)
+cd = other(c, d)
+# round 1: c and d are other, and the act makes cd
+read z2 = compare(other(turn(c, d), cd), all)
+prove force(none, 0, z2, 0)
+eb = other(e, b)
+# round 1: e and b are other, and the act makes eb
+read z3 = compare(other(turn(e, b), eb), all)
+prove force(none, 0, z3, 0)
+ed = other(e, d)
+# round 1: e and d are other, and the act makes ed
+read z4 = compare(other(turn(e, d), ed), all)
+prove force(none, 0, z4, 0)
+p = other(ab, a)
+# round 2: ab and a are other, and the act makes p
+read z5 = compare(other(turn(ab, a), p), all)
+prove force(none, 0, z5, 0)
+q = other(ab, e)
+# round 2: ab and e are other, and the act makes q
+read z6 = compare(other(turn(ab, e), q), all)
+prove force(none, 0, z6, 0)
+s = other(cd, eb)
+# round 2: cd and eb are other, and the act makes s
+read z7 = compare(other(turn(cd, eb), s), all)
+prove force(none, 0, z7, 0)
+t = other(cd, c)
+# round 2: cd and c are other, and the act makes t
+read z8 = compare(other(turn(cd, c), t), all)
+prove force(none, 0, z8, 0)
+u = other(q, t)
+# round 3: q and t are other, and the act makes u
+read z9 = compare(other(turn(q, t), u), all)
+prove force(none, 0, z9, 0)
+w = other(p, s)
+# round 3: p and s are other, and the act makes w
+read z10 = compare(other(turn(p, s), w), all)
+prove force(none, 0, z10, 0)
+# the two acts of round three do not make the same
+read z11 = compare(other(u, w), all)
+refute force(none, 0, z11, 0)
+# the two acts as cases. Depths of younger and older maker: two and two, for both. One step down: is one of the two makers made of two things of round one?
+case acts = [u, w]
+read depths = [1, 1]
+read down = [0, 1]
+read what = compare(a, acts)
+refute covers([depths], what)
+prove covers([down], what)
