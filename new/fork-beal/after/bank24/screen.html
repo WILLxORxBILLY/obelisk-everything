@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What does the full bank cost? · Report 24</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:#113246;font:16px/1.45 system-ui;font-variant-numeric:tabular-nums}
+nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:7px 2vw;background:#0d3040;color:white}
+nav strong{margin-right:8px;font-size:14px}button,select{background:white;border:1px solid #9bb3bd;color:inherit;padding:6px 9px;font:14px system-ui;border-radius:5px;cursor:pointer}nav button{background:transparent}
+button[aria-pressed=true]{background:#d3eceb;color:#113246;border-color:#578388}button:hover{outline:2px solid #de8f3e}
+iframe{width:100%;height:calc(100dvh - var(--h,50px));border:0;display:block}[hidden]{display:none!important}
+main{max-width:1330px;margin:auto;padding:16px 2vw}h1{font:normal clamp(1.7rem,3.4vw,2.9rem)/1.12 Georgia;margin:.14em 0}h2{font-size:19px;margin:0 0 8px}p{font-size:15px;margin:7px 0;max-width:108ch}
+a,summary{color:#065e6c}summary{cursor:pointer;font-weight:600}section{border:1px solid #cadadf;background:white;padding:15px;border-radius:7px;min-width:0}table{border-collapse:collapse;width:100%;font-size:14px;text-align:center}th,td{padding:5px;border-bottom:1px solid #d6e3e7}td:first-child,th:first-child{text-align:left}
+code{font-size:14px;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:1fr 1.12fr;gap:14px;align-items:start}.stack{display:grid;gap:14px;min-width:0}.controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:11px 0}.hint{background:#e6f2f2;padding:11px 12px;border-left:3px solid #166d79;margin:11px 0}.minor{color:#4b626d;font-size:14px}.bad{background:#f9ead7;border-color:#91602e}
+.on{background:#106877;color:white}.sense{font-weight:600;background:#ecf3f5}.highlight{background:#fbebd0}.bars{height:12px;display:block;background:#e2eaed}.bars b{display:block;height:12px;background:#106877}td.track{width:43%}.scale{display:flex;justify-content:space-between;font-size:13px}.data{overflow:auto;max-height:375px}.data th{background:#f1f5f5;position:sticky;top:0}
+#site td{text-align:center}#site td:first-child{text-align:left}#site button{min-width:34px}footer{margin-top:12px;font-size:14px}
+@media(max-width:910px){.grid{grid-template-columns:1fr}main{max-width:800px}section{padding:11px}}
+@media(max-width:540px){nav strong{display:none}button,select{font-size:13px;padding:5px}p{font-size:14px}nav{gap:4px}td,th{padding:3px 1px;font-size:12px}.scale{font-size:11px}td.track{width:31%}section{padding:7px}main{padding:9px 2vw}code{font-size:12px}#site button{min-width:26px}}
+</style>
+<nav><strong>OBELISK 24</strong><button onclick="view(0)">Joint bank</button><button onclick="view(1)">Native cells</button><button onclick="view(2)">CNF prices</button></nav>
+<main id="bank">
+<h1>How much can the outputs share?</h1>
+<p>Choose a routing of the acquired signs. Each site contributes two references to XOR folds and one to the terminal. Test which groups of sites a single product can distinguish. Then compare the cost of producing every answer at once.</p>
+<div class="controls"><label>Wiring <select id="case"></select></label><button id="flip" onclick="swap()">Compare parallel pair</button><span id="memory"></span></div>
+<div class="grid"><div class="stack">
+<section><h2>1 · Inspect the measured columns</h2>
+<div id="path"></div><p>Each column is the output change when just that site's sign flips. The last row includes every site. Select sites in the header to test their joint effect.</p>
+<table id="site"></table><div id="judge" class="hint"></div>
+<details open><summary>Check the actual sign corners</summary><p class="minor" id="rule"></p><div id="cube" class="data"></div></details></section>
+<section><h2>2 · Trace each input</h2>
+<p>For calibration, each 0 uses the first word realizing tap cell 0 and each 1 the first cell with negative sign. Every joint pattern is attained on independent sites.</p>
+<div id="detail"></div>
+<details><summary>Inspect switches and spelling counts</summary><div id="route"></div></details>
+</section></div>
+<div class="stack"><section><h2>3 · Compare shared product costs</h2>
+<div id="bill"></div><p id="limit" class="minor"></p><p><b>Now</b> means every product of the current outputs. <b>Four</b> and <b>Five</b> allow each site its own word of register turns, using one common future for the factors of a product. <b>Mixed</b> also permits products across different futures.</p>
+<p class="minor">Linear scale from zero. Inputs are the four taps per site. Unit and XOR are free. Issuing a context and acquiring a history are separate costs.</p></section>
+<section><h2>4 · Rebuild the five-turn total</h2><p>Each independent set of j columns contributes 14<sup>j</sup> directions. Select any row to open its underlying subsets. A filled site button above marks membership.</p>
+<div id="order"></div><div id="total" class="hint"></div>
+<div id="groups"></div><div id="setList" class="controls"></div>
+<details><summary>Occupied cells for the current outputs</summary><p class="minor">Counts below are over the equally enumerated 16 tap patterns per site. This is an arithmetic check of the denominator argument. It assigns no physical probabilities.</p><div id="mass" class="data"></div></details>
+</section></div></div>
+<footer>Exact discrete counts. Cell and wire IDs have no metric scale. Legal alternatives do not certify an occurred event or retrieve an erased history.
+<a href="@ROOT@FUTURES.md">Five-turn proof</a> · <a href="@ROOT@FOUR.md">Four-turn proof</a> · <a href="@ROOT@BODY.md">Current answers</a> · <a href="@ROOT@data.json">Raw cases</a> · <a href="@ROOT@bank.py">Compiler</a></footer></main>
+<iframe id="core" hidden title="44 sign histories and six-vertex turn action"></iframe><iframe id="encoding" hidden title="True CNF size, omission and recovery"></iframe>
+<script>
+const D=@DATA@,$=id=>document.getElementById(id),P=['bank','core','encoding']
+$('core').srcdoc=@CELLS@
+$('encoding').srcdoc=@CHARTS@
+new ResizeObserver(()=>document.body.style.setProperty('--h',document.querySelector('nav').offsetHeight+'px')).observe(document.querySelector('nav'))
+function view(i){P.forEach((s,j)=>{$(s).hidden=i!==j;document.querySelectorAll('nav button')[j].setAttribute('aria-pressed',i===j)});scrollTo(0,0)}
+const titles={chain:'Two edges · path',double:'Two edges · parallel',triangle:'Triangle',triple:'Three parallel edges',square:'Square',pad:'Triangle with padding',tree:'Four-edge path',loop:'One cancelled fold'}
+const range=n=>Array.from({length:n},(_,j)=>j),bit=(x,i)=>(x>>i)&1,ids=n=>range(24).filter(j=>bit(n,j)),wt=x=>ids(x).length
+const tr=(v,k='td',cls='')=>'<tr class="'+cls+'">'+v.map(x=>'<'+k+'>'+x+'</'+k+'>').join('')+'</tr>',table=(a,b)=>'<table>'+tr(a,'th')+b+'</table>'
+const parity=x=>wt(x)%2,sub=(x,s)=> (x&s)===x
+let z,M,order
+function ys(x){return ids(x).reduce((r,i)=>r^z.C[i],0)}
+function siteName(x){return ids(x).map(i=>i+1).join('·')}
+function output(y){return range(z.h).map(i=>bit(y,i)).join('')}
+function dependent(s){return range(s).map(i=>i+1).find(x=>sub(x,s)&&!ys(x))}
+function choose(m){M=m;order=wt(m);show()}
+function switchCase(k){$('case').value=k;z=D.cases[k];choose((1<<z.m)-1)}
+function swap(){switchCase($('case').value==='chain'?'double':'chain')}
+function show(){
+const m=z.m,r=z.r,K=$('case').value,all=range(1<<m),site=range(m),H=range(z.h)
+$('flip').textContent=K==='chain'?'Compare parallel pair':'Compare two-edge path'
+$('memory').textContent=(4*m)+' retained bits · '+16**m+' reusable states'
+$('path').innerHTML='Switch program · '+z.path.length+' bits<br><code>'+z.path+'</code>'
+$('site').innerHTML=tr(['Site',...site.map(i=>`<button aria-label="Site ${i+1}" onclick="choose(M^${1<<i})" aria-pressed="${!!bit(M,i)}">${i+1}</button>`)],'th')+H.map(i=>'<tr><td>'+(i===z.h-1?'Terminal':'Fold '+(i+1))+'</td>'+z.C.map(c=>'<td class="'+(bit(c,i)?'on':'')+'">'+bit(c,i)+'</td>').join('')+'</tr>').join('')+tr(['Mask',...z.C],'td','sense')
+const rel=dependent(M),X=all.filter(i=>sub(i,M)),Y=X.map(ys)
+const minor=range(1<<z.h).find(t=>wt(t)===wt(M)&&new Set(Y.map(y=>y&t)).size===X.length)
+$('judge').className='hint'+(rel?' bad':'')
+$('judge').textContent=!M?'Select a nonempty set to test a product.':rel?'Dependent. Flipping sites '+siteName(rel)+' leaves every output unchanged. No joint product can detect this whole set.':'Independent. Rows '+siteName(minor)+' give a product of minimum order '+wt(M)+' with odd contrast. The terminal is row '+z.h+'.'
+$('rule').textContent='Other signs are fixed to 0. Bits read left to right in site or row order. '+(rel?'Matched corners have identical answers.':'The product is 1 at exactly one corner.')
+const pat=x=>site.map(i=>bit(x,i)).join('')
+$('cube').innerHTML=table(['Signs','Answer',rel?'Matched signs':'Product'],X.map((x,i)=>tr([pat(x),output(Y[i]),rel?pat(x^rel):+sub(minor,Y[i])],'td',!rel&&sub(minor,Y[i])?'highlight':'')).join(''))
+$('detail').innerHTML=table(['Sign','Spelling','Tap cell'],D.words.map((w,i)=>tr([i,'<code>'+w[0]+'</code>',w[1]])).join(''))
+$('route').innerHTML='<p>Swap indices (zero based) · '+(z.ops.join(', ')||'none')+'<br>Cut flags with implicit end · '+z.cuts.join('')+'<br>All spellings · '+44**m+'</p>'
+const [lo,lower,four]=z.four,costs=[z.price[0],four,z.price[1],z.price[2]],max=costs[3]
+const bills=costs.map((v,i)=>`<tr><td>${['Now','Four','Five','Mixed'][i]}</td><td class="track"><span class="bars"><b style="width:${100*v/max}%"></b></span></td><td>${i===1&&four!==lower?lower+'–':''}${v}</td></tr>`)
+$('bill').innerHTML=table(['Bank',`<div class="scale"><span>0</span><span>${max}</span></div>`,'Products'],bills.join(''))
+$('limit').textContent=four!==lower?'Four-turn price unresolved. The bar ends at the achieved upper bound. The lower and upper bounds are shown in the last cell.':'All four minima are proved for this wiring.'
+const rows=range(m).map(i=>{let j=i+1,A=all.filter(x=>wt(x)===j),k=A.filter(x=>!dependent(x)).length;return tr([`<button onclick="choose(${A[0]})">${j}</button>`,A.length,k,k*14**j],'td',j===order?'sense':'')})
+$('order').innerHTML=table(['Order j','Sets','Independent','Directions'],rows.join(''))
+$('total').textContent=(z.price[1]+4*m)+' directions − '+4*m+' free inputs = '+z.price[1]+' products'
+$('groups').textContent=order?'Sites in each set of order '+order+' · ✓ independent, × dependent':'No sites selected'
+$('setList').innerHTML=order?all.filter(x=>wt(x)===order).map(x=>`<button aria-pressed="${x===M}" onclick="choose(${x})">${siteName(x)} ${dependent(x)?'×':'✓'}</button>`).join(''):''
+$('mass').innerHTML=table(['Answer','Patterns','Reduced fraction'],z.counts.map(([v,a])=>tr([output(v),a*2**m,(a/2**(m-r))+' / '+2**(2*m+r)])).join(''))
+}
+$('case').innerHTML=Object.entries(titles).map(([v,n])=>`<option value="${v}">${n}</option>`).join('')
+$('case').onchange=e=>switchCase(e.target.value)
+switchCase('chain');view(0)
+</script></html>
