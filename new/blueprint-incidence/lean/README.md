@@ -1,0 +1,13 @@
+# Lean proof of the generated parity tests
+
+Use Lean 4.36.0 with its bundled Std library. Run `python3 -B check.py` in this directory, or point `LEAN` at that version's executable. The script builds in a new temporary directory, checks Lean's dependency report for each theorem against the three standard principles listed in the script, and compares both the source digests and the exact reports with [receipts.log](receipts.log). Use `--record` only to intentionally regenerate that file.
+
+The theorem quantifies over every length, including zero. Site `i` is edge `i → i+1`.
+
+* [Realize.lean](Realize.lean) starts with the legal local records, their sign, passive observations and a list of signed observations shifted by the incoming sign. The terminal sign is observed. `Gate.diff` derives the two-state relation by asking for a local pair with matching readings. `Gate.sound` and `Gate.complete` identify precisely the paths realized by global pairs. `signed_characterization` proves that a requested XOR is determined by the observations if and only if its coefficients meet the group test.
+* [Trim.lean](Trim.lean) proves that the forward and backward reachability recurrences detect exactly the vertices and edges lying on complete paths. An unextendible local difference cannot constrain a query.
+* [Path.lean](Path.lean) works for **any** zero-preserving Boolean relations on the chain. `potential_iff` characterizes zero path sums by normalized vertex potentials. `observable_iff_grouped` eliminates the potentials. Coefficients on varying sites between consecutive pinned vertices must agree, with no constraint on individual sites whose sign cannot vary within a fibre. This describes the parity queries determined by the recordings. It does not require the set of paths to be a linear space.
+
+The lifting proof uses independent legality of local choices across sites and assumes all dependence of the local readings on earlier records factors through the incoming sign as stated. Correlated cross-site admissibility would require a separate lifting argument. Classical choice is used in existence proofs. The formalization covers the mathematical relation and its sweep, and makes no assertion about the running time or machine-level correctness of a specific implementation.
+
+[Folds.lean](Folds.lean) adds the adjacent exchange, a pinned fold, rigid and flexible image lemmas, the two padding identities and the triangle tests. The two numerical price functions there use the proved image facts and the shape multiplicities counted in the report. The graph complexity transfer and the executable are separate from these kernel statements.

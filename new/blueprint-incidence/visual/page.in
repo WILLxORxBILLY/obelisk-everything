@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Blueprint 28 · Which sign can survive?</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1140px;padding:28px 20px 46px;background:#ecf2ef;color:#132f3d;font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}h1,h2,h3{font-family:Georgia,serif;font-weight:500;line-height:1.15;margin:0 0 11px}h1{font-size:clamp(33px,5vw,52px);letter-spacing:-.022em}h2{font-size:27px}h3{font-size:22px}p{margin:.4em 0 .75em;max-width:89ch}small,.sub{color:#486675;font-size:14px}.k{font-size:13px;letter-spacing:2px;font-weight:750;color:#006e63;margin-bottom:11px;text-transform:uppercase}
+header{padding:0 11px 8px}.card{background:white;border-radius:10px;padding:20px;margin:10px}
+.flex{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.spaced{justify-content:space-between}
+button,select{appearance:auto;cursor:pointer;font:600 14px/1.4 system-ui;color:#143241;border:1px solid #a8c1bb;border-radius:6px;background:#fff;min-width:40px;min-height:38px;padding:8px 12px;transition:background .15s}
+button[aria-pressed=true],button[aria-selected=true]{background:#006e63;color:#fff;border-color:#006e63}
+button:hover{outline:2px solid #809c95;outline-offset:1px}button:focus-visible,select:focus-visible{outline:3px solid #c46622;outline-offset:2px}
+#asks button[aria-pressed=true]{background:#132f3d}
+#cells button{min-width:64px}.label{font-weight:700;margin-right:7px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.edit{display:block;border-top:1px solid #d4e4dd;padding-top:12px}#taps button,#phases button{padding:6px 10px}#taps,#phases{margin-top:10px}
+#verdict{font-weight:700;color:#006e63}.warn{color:#a44121!important}
+.scroll{overflow-x:auto}.scroll:focus-visible{outline:2px solid #66968a}svg{display:block;min-width:745px;width:100%}#fig{margin:0}
+.tiny{display:none}.audit{background:#fff1e6;border-radius:8px;padding:12px 15px;margin-bottom:13px;color:#853616}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:15px}th,td{text-align:left;border-bottom:1px solid #e4eeea;padding:8px 10px}th{color:#3f5764;font-weight:600}td code{font-size:15px;letter-spacing:1px}.tokens{font:600 15px ui-monospace,monospace;color:#006e63;overflow-wrap:anywhere}
+#matrix td{padding:3px}#matrix button{width:100%;background:#e4f4ed;border:1px solid transparent;color:#135942}
+#matrix button.high{background:#f7e9df;color:#8b3519}
+#matrix button[aria-pressed=true]{border:2px solid #132f3d;padding:7px 11px}
+#lookup{border-left:4px solid #006e63;background:#f2f7f4;padding:14px 16px;border-radius:4px;align-self:start}
+.card h2+small{display:block;margin-bottom:7px}strong{font-weight:700}
+details{margin:10px}summary{cursor:pointer;font-weight:700}details[open] summary{margin-bottom:16px}li{margin:9px 0}
+@media(max-width:810px){.grid{grid-template-columns:minmax(0,1fr)}body{padding:22px 6px}.card{padding:16px 12px;margin:9px 5px}.tiny{display:block;margin:8px 11px}#cells button{min-width:45px;padding-inline:9px}}
+@media print{body{padding:0;background:white;font-size:12pt}.card,.scroll,svg{break-inside:avoid}svg{min-width:0}.tiny{display:none}}
+</style>
+<header><div class="k">Obelisk &nbsp; / &nbsp; Blueprint 28</div>
+<h1>Which signs can the record recover?</h1>
+<p>Each gate admits 44 spellings. Choose which readings survive. The two lanes trace the possible differences between histories that agree on every retained reading, including the final sign.</p></header>
+<section class="card">
+<div class="flex spaced"><div class="flex"><label class="label" for="copies">Gates</label><select id="copies"></select>
+<button id="terminal">Final only</button><button id="cuts">Paired cuts</button><button id="mixed">Mixed</button><button id="all">All signs</button></div>
+<button id="reset">Reset</button></div>
+<div class="flex" id="cells" style="margin-top:14px"></div>
+<div class="grid">
+<div class="edit"><div class="flex spaced"><strong id="gate"></strong><button id="core">Four-tap repair</button></div>
+<small>Tap labels give the event number and comparison actor sum.</small>
+<div class="flex" id="taps"></div></div>
+<div class="edit"><div class="flex spaced"><strong>Signed checkpoints</strong><button id="clear">Clear this gate</button></div>
+<small>Event 0 is entry. Event 5 commits E with no payment. Event 9 is exit.</small>
+<div class="flex" id="phases"></div></div></div>
+<div class="edit flex spaced"><div class="flex" id="asks"></div><button id="complete">Complete groups</button></div>
+<div style="margin-top:10px" id="verdict" aria-live="polite"></div>
+</section>
+<small class="tiny">Scroll the diagram and tables sideways to read all columns.</small>
+<div class="scroll" tabindex="0" id="fig" aria-label="Boundary paths and generated groups"></div>
+<section class="card" id="proof"></section>
+<section class="card"><div class="k">Single gate &nbsp; / &nbsp; attained cells</div>
+<h2>How 44 histories give 16 cells</h2>
+<p>The four selected taps supply two early bits x and two late bits y. Each entry displays <strong>sign bit · spelling count</strong>. Select a cell to see every spelling in it.</p>
+<div class="grid"><div class="scroll" tabindex="0"><table id="matrix"></table></div><div id="lookup"></div></div></section>
+<section class="card">
+<h2>Two separate prices</h2>
+<p>Each row of the teal matrix asks for the XOR of the signs in that group. Every recoverable parity is a combination of these rows. The prices cover <strong>all</strong> recoverable parities even when you test just one request.</p>
+<div class="scroll" tabindex="0"><table id="prices"></table></div>
+<p><b>N</b> counts distinct early answer rows over every late vector. <b>C</b> is the largest number of actual spellings sharing an early row and a fixed late vector. Its encoder must see the spellings. The two prices refer to different times.</p></section>
+<section class="card"><div class="k">Scaling &nbsp; / &nbsp; exact integers</div>
+<h2>Repeat this panel</h2>
+<p>Retain each panel’s terminal sign. Each panel has independent choices of spellings. The curves show the bits for the joint alphabet with one rounding after multiplication.</p>
+<div class="flex"><label for="repeat">Copies</label><input id="repeat" type="range" min="1" max="128" value="64"><output id="total"></output></div>
+<div id="curve" class="scroll" tabindex="0"></div>
+</section>
+<details class="card">
+<summary>Inspect the exact compiler input and output</summary>
+<p>The input encodes the gate count in unary followed by zero. Each gate contributes seven tap bits and ten sign bits, in button order. Retaining the terminal sign is part of the contract. The request changes the collision test only.</p>
+<strong id="ilabel"></strong><p class="tokens" id="ibits"></p>
+<p>The output begins with a success bit, the unary row count and zero. It lists the matrix row by row. Each of N and C uses a unary width followed by zero and the binary integer, most significant bit first.</p>
+<strong id="olabel"></strong><p class="tokens" id="obits"></p>
+</details>
+<details class="card"><summary>Read the derivation and scope</summary>
+<ol><li>Both native installations start with comparison bits 10100 for A through E. Every distinct pair of actors has comparison 1. A paid letter must have current bit 1, can occur at most twice, and flips every other comparison. Only A through D are paid. At event 5, E must compare 0 and leaves the target unchanged. Each tap XORs the indicated comparisons after the indicated event. Expanding these tests for nine events yields exactly 44 histories. These initial conditions and legal opportunities belong to the experiment.</li>
+<li>The local sign q is the inversion parity of paid letters. Each complete gate has even multiplicities, so cross terms vanish at boundaries. The incoming bit is the XOR of preceding local signs. A signed checkpoint reads this bit XOR the current inversion parity.</li>
+<li>Try both incoming differences δ and all pairs of admitted spellings. Keep an edge when the two records agree. The exit difference equals the entry difference XOR the two local signs. Start and finish at zero. Erase edges lying on no complete path.</li>
+<li>A boundary where only zero survives pins the running difference. A gate that never changes the difference yields a singleton. Between two pins, group the remaining gates. Their changes XOR to zero. The group parity is therefore determined.</li>
+<li>Conversely, a forced request gives the same accumulated discrepancy to any two prefixes ending in the same live state. Attach a common ending to see why. This prefix value is zero on δ = 0 and one fixed coefficient times δ elsewhere. A live edge 1 → 1 equates neighbouring coefficients. A changing edge fixes its nonzero endpoint coefficient to the requested gate bit. Across a gap with both boundary values live but no 1 → 1, both changing edges survive. Thus skipped singletons transport the coefficient, and requested bits on each remaining group must agree.</li>
+<li>Two early tuples give identical XOR functions exactly when their local rows differ by constants of even total parity. Vary one late coordinate to prove necessity. Rows 00 and 10 are complements. The other two rows have no partners. Thus the three classes at each position admit two orientations whenever the complement pair appears, and just one on the 2ᵏ tuples where it does not. This gives 2·3ᵏ − 2ᵏ.</li>
+<li>With no complement position, the largest spelling count is 6ᵏ. With a ≥ 1 such positions, the 2ᵃ⁻¹ allowed choices of orientation contribute at most 4ᵃ · 6ᵏ⁻ᵃ spellings each. These maxima coincide at a common choice of late values because the paired rows have identical weights. The bound grows with a and reaches 8ᵏ/2 at a = k. Independent groups multiply for both costs.</li>
+<li>The group prices use a full product of admitted gate words and the grammar’s repaired four-tap x,y table. The passive record above determines which parity queries are recoverable. It does not become extra public information in the early-row pricing experiment. Taps and signed checkpoints require genuine same-case access. The explorer replays a mathematical observation contract and does not authenticate physical events or grant a scheduler.</li></ol></details>
+<script>const DATA=__DATA__;
+__ENGINE__
+__UI__</script></html>
