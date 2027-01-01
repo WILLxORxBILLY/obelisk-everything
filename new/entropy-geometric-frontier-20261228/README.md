@@ -76,6 +76,8 @@
 
 **38 · What a history can hide** · [Sharp participation threshold, hidden order signs and the exceptional 45-meaning closure](experience/README.md) · [Report](experience/Report.pdf) · [Interactive atlas](experience/atlas/Atlas.html) · [Eleven plates](experience/atlas/Plates.pdf) · [Replay and peer ledger](experience/Replay.md)
 
+**39 · Where the sign survives** · [Nine-role gate, lost pairing, exact late reference costs](gate/README.md) · [Report](gate/Report.pdf) · [Atlas](gate/atlas/Atlas.html) · [Eleven plates](gate/atlas/Plates.pdf) · [Replay](gate/Replay.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.
