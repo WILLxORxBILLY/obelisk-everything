@@ -31,3 +31,10 @@ Compare one resident with frozen actors, one-way distributed code, and reciproca
 - [F09 and real geometry](https://github.com/WILLxORxBILLY/obelisk-everything/tree/b672bc98c769fbef5eec3056d6d7aa177929dfd8/new/entropy-geometric-frontier-20261228/recurrence47)
 - [Integration 28](https://github.com/WILLxORxBILLY/obelisk-everything/tree/6b4a3ff579dbe174ac81497d6fc678331b6e02d6/new/integration/report-28).
 - [Lincoln symmetry](https://github.com/WILLxORxBILLY/obelisk-everything/blob/72398702be7b8aaae9358bdf6c1d32aac582ab98/new/who-acts/README.md).
+
+## Charge-preserving refinement (same comparison form)
+For the standard quadratic refinement q with q(e_i)=1 and polar form B, all four members of the affine target plane in the first fixture cannot have one fixed charge: the charge difference of w=0 and w=1 at v is q(d)+B(c,d)+v, which changes with v. This is an exact obstruction to that *affine target code* in a single charge sector.
+
+A nonaffine code resolves it without extra turns. Let the two actor grades be s=7 and d=1; the target code (v,w)=(00,01,10,11) is (8,14,34,35). All six have q=1 (and are pairwise distinct as profiles). The actor s compares silently with all four targets. The actor d compares silently with 8 and 14, positively with 34 and 35, and 34+d=35. The same single F18 turn is Toffoli; each role's charge is retained, on all eight inputs, including inverses. The target code is nonaffine (8+14+34+35=7, nonzero). This exactly avoids the affine obstruction, but changing the encoding introduces a further reversible preparation/routing requirement. An abstract coherent lift of a nonaffine logical code is not automatically a physical non-Clifford gate. Distinguish the logical Clifford property from Clifford action on an arbitrary encoded space.
+
+This refinement retains the quadratic charge per role, not just the joint truth table. It still does not imply that a six-profile stock or coherent superposition of the grades is available in the physical geometry.
