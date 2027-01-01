@@ -1,0 +1,51 @@
+== T1: Theorem 1 determinant / Schur formulas vs direct contraction (Gam in manuscript convention) ==
+  (1, 1, 1): max rel err det-Z 2.40e-15 | Schur ratio abs err 3.00e-15 | direct vs realign 2.2e-16 | purities 1.6e-15 | cov roundtrip 1.1e-15
+  (2, 1, 1): max rel err det-Z 9.75e-16 | Schur ratio abs err 2.89e-15 | direct vs realign 2.1e-16 | purities 1.1e-15 | cov roundtrip 1.0e-15
+  (1, 2, 1): max rel err det-Z 9.73e-16 | Schur ratio abs err 2.22e-15 | direct vs realign 3.9e-16 | purities 1.1e-15 | cov roundtrip 1.1e-15
+  (1, 1, 2): max rel err det-Z 3.56e-15 | Schur ratio abs err 1.89e-15 | direct vs realign 1.9e-16 | purities 1.2e-15 | cov roundtrip 1.0e-15
+  (2, 2, 1): max rel err det-Z 3.54e-15 | Schur ratio abs err 6.22e-15 | direct vs realign 2.1e-16 | purities 1.8e-15 | cov roundtrip 1.3e-15
+  (2, 1, 2): max rel err det-Z 2.26e-15 | Schur ratio abs err 3.11e-15 | direct vs realign 2.1e-16 | purities 1.6e-15 | cov roundtrip 1.2e-15
+  (1, 2, 2): max rel err det-Z 2.73e-15 | Schur ratio abs err 3.77e-15 | direct vs realign 3.5e-16 | purities 1.7e-15 | cov roundtrip 1.6e-15
+  (3, 1, 1): max rel err det-Z 3.77e-15 | Schur ratio abs err 3.22e-15 | direct vs realign 2.9e-16 | purities 1.2e-15 | cov roundtrip 1.1e-15
+  (1, 3, 1): max rel err det-Z 2.81e-15 | Schur ratio abs err 3.00e-15 | direct vs realign 4.6e-16 | purities 1.1e-15 | cov roundtrip 1.0e-15
+  (1, 1, 3): max rel err det-Z 4.30e-15 | Schur ratio abs err 2.55e-15 | direct vs realign 2.5e-16 | purities 1.7e-15 | cov roundtrip 1.3e-15
+  control: det formula with Gam -> -Gam (other sign convention) gives rel err 1.637e-15 (convention-dependent? no)
+== T4: Haar sampling of GM2 (both sectors) ==
+  (1, 1, 1): n=3000 min GM2=+3.781e-04 max GM2=0.214201 (bound 0.216932)
+  (2, 1, 1): n=3000 min GM2=+2.626e-03 max GM2=0.202825 (bound 0.216932)
+  (1, 2, 1): n=3000 min GM2=+2.324e-03 max GM2=0.208347 (bound 0.216932)
+  (1, 1, 2): n=3000 min GM2=+5.551e-04 max GM2=0.204682 (bound 0.216932)
+  (2, 2, 1): n=1200 min GM2=+8.577e-03 max GM2=0.197615 (bound 0.216932)
+  (2, 1, 2): n=1200 min GM2=+7.999e-03 max GM2=0.203591 (bound 0.216932)
+  (1, 2, 2): n=1200 min GM2=+1.574e-02 max GM2=0.199745 (bound 0.216932)
+  (3, 1, 1): n=1200 min GM2=+3.563e-03 max GM2=0.198130 (bound 0.216932)
+  (1, 3, 1): n=1200 min GM2=+1.102e-03 max GM2=0.184964 (bound 0.216932)
+  (1, 1, 3): n=1200 min GM2=+7.930e-04 max GM2=0.199535 (bound 0.216932)
+== K: party-reordering invariance (parity-definite, generic NON-Gaussian states) ==
+  (2, 1, 1): 6 contiguous block orders agree to 0.0e+00; interleaved JW order (spin contraction) differs by up to 0.415 (relative)
+  (1, 2, 1): 6 contiguous block orders agree to 0.0e+00; interleaved JW order (spin contraction) differs by up to 0.438 (relative)
+  (1, 1, 2): 6 contiguous block orders agree to 0.0e+00; interleaved JW order (spin contraction) differs by up to 0.521 (relative)
+  (2, 2, 1): 6 contiguous block orders agree to 0.0e+00; interleaved JW order (spin contraction) differs by up to 1.089 (relative)
+  (2, 1, 2): 6 contiguous block orders agree to 0.0e+00; interleaved JW order (spin contraction) differs by up to 0.399 (relative)
+  CONTROL parity-mixing state on (2,1,1): B<->A block swap changes Z by 0.066 (relative)
+== NG: the (2,1,1) witness ==
+  singular values of Gam (all 1 iff pure Gaussian): [0.515079 0.515079 0.515079 0.515079 0.515079 0.515079 0.515079 0.515079]
+  ||Gam Gam^T - I|| = 2.0780  -> non-Gaussian: True
+  GM2 = -0.025260 (exact value -(1/2)log(16807/15979) = -0.025260)
+  random parity-definite (2,1,1) states: most negative GM2 seen in 6000 samples = -0.0766
+== T4: adversarial optimisation over Gaussian states (both sectors; L-BFGS-B from random starts) ==
+  (1, 1, 1): adversarial max GM2=0.21693229 (bound 0.21693229, gap +3.42e-14); adversarial min GM2=+3.22e-15
+  (2, 1, 1): adversarial max GM2=0.21693229 (bound 0.21693229, gap +3.95e-13); adversarial min GM2=+1.56e-13
+  (1, 2, 1): adversarial max GM2=0.21693229 (bound 0.21693229, gap +3.46e-13); adversarial min GM2=+4.16e-13
+  (1, 1, 2): adversarial max GM2=0.21693229 (bound 0.21693229, gap +4.85e-12); adversarial min GM2=+8.51e-14
+  (2, 2, 1): adversarial max GM2=0.21693229 (bound 0.21693229, gap +5.22e-11); adversarial min GM2=+9.14e-11
+  (2, 1, 2): adversarial max GM2=0.21693229 (bound 0.21693229, gap +4.07e-12); adversarial min GM2=+1.17e-12
+  (1, 2, 2): adversarial max GM2=0.21693229 (bound 0.21693229, gap +9.41e-12); adversarial min GM2=+1.50e-10
+  (3, 1, 1): adversarial max GM2=0.21693229 (bound 0.21693229, gap +1.64e-10); adversarial min GM2=+4.22e-11
+  (1, 3, 1): adversarial max GM2=0.21693229 (bound 0.21693229, gap +3.14e-10); adversarial min GM2=+4.23e-12
+  (1, 1, 3): adversarial max GM2=0.21693229 (bound 0.21693229, gap +8.52e-11); adversarial min GM2=+1.17e-13
+DONE
+
+real	23m25.918s
+user	39m2.923s
+sys	0m3.030s

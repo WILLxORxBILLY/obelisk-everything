@@ -1,0 +1,22 @@
+== interior, plane b=a: lex Groebner basis in (a, c) ==
+   resultant degrees 23 23 ; exact real roots: 7 7
+real critical points with b=a inside open T+: [((-0.414213562373095, 0.414213562373095), 0.853553390593274), ((0, -0.643594252905583), 0.828427124746190), ((0, 0), 1.00000000000000), ((0, 0.643594252905583), 0.828427124746190), ((0.414213562373095, 0.414213562373095), 0.853553390593274)]
+== face p3=0 (c = a+b-1): lex Groebner basis in (a, b) ==
+   common factor: 4*(a**2*b + a*b**2 - a*b + 1)*(a**2 + a*b - a + b**2 - b + 1)
+   min of common factor on a grid of the face: 2.5717117147093846 (> 0)
+   resultant degrees 4 4 ; exact real roots: 3 3
+real critical points in the open face: [((0.333333333333333, 0.333333333333333), 0.648000000000000)]
+== numeric multi-start gradient search (independent sanity check) ==
+<lambdifygenerated-2>:2: RuntimeWarning: overflow encountered in scalar multiply
+  return [-2*a*(a**4 + 4*a*b*c + b**4 + c**4 + 1)/((a**2 + 1)**2*(b**2 + 1)*(c**2 + 1)) + (4*a**3 + 4*b*c)/((a**2 + 1)*(b**2 + 1)*(c**2 + 1)), -2*b*(a**4 + 4*a*b*c + b**4 + c**4 + 1)/((a**2 + 1)*(b**2 + 1)**2*(c**2 + 1)) + (4*a*c + 4*b**3)/((a**2 + 1)*(b**2 + 1)*(c**2 + 1)), -2*c*(a**4 + 4*a*b*c + b**4 + c**4 + 1)/((a**2 + 1)*(b**2 + 1)*(c**2 + 1)**2) + (4*a*b + 4*c**3)/((a**2 + 1)*(b**2 + 1)*(c**2 + 1))]
+distinct interior critical orbits found numerically (|coords| sorted, abc):
+    (np.float64(0.0), np.float64(0.0), np.float64(0.64359), 0.0)  F = 0.8284271247
+    (np.float64(0.41421), np.float64(0.41421), np.float64(0.41421), 0.071068)  F = 0.8535533906
+    (np.float64(0.0), np.float64(0.0), np.float64(0.0), 0.0)  F = 1.0
+face critical points found numerically: {(np.float64(0.333333), np.float64(0.333333)): 0.648}
+== manuscript certificates as identities (verification of their written certificate, not our proof) ==
+upper-bound certificate 3(eEE - S^2 z2) = 12T1+12T2+8T3+16T4 holds identically: True
+lower-bound certificate 125 S^2 z2 - 81 eEE = F0 + R_pos (ordered chart p3<=p2<=p1,p0) holds identically: True
+   note: the Lean statement covers only the ordered chart; the reduction to it uses the S4 symmetry of z2 and eA*eB*eC,
+   which holds (the three pairings are permuted): True
+DONE
