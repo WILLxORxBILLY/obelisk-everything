@@ -102,7 +102,7 @@ Indeed the displayed quadratic responses have the starting values and exactly th
 $$
  Ue_0=((1-c)/2,1/2),\qquad v_2/v_1=(1+c)/3 .
 $$
-This is a nonreal ratio from the same comparison algebra, with no external choice of $+\sqrt{-1}$. The normalized overlap with the conjugated ray is $1/2$. For every pair of points the algebraic squared overlap is
+This is a nonreal ratio from the same comparison algebra, with no external choice of $+\sqrt{-1}$. The normalized squared overlap with the conjugated ray is $1/2$. For every pair of points the algebraic squared overlap is
 $$
  |\langle v,w\rangle|^2=\tfrac12+\tfrac14 F(v)\cdot F(w).
 $$

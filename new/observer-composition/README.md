@@ -1,3 +1,7 @@
+# Can the original eight return the nonreal cross term?
+
+[47 · A nonreal comparison from the eight](REPORT-47.md) · [Run the experiment](relative/index.html) · [Plates](relative/evidence/plates.pdf) · [Proof and replay atlas](relative/ATLAS.md) · [Releases](releases/README.md)
+
 # Which comparisons force a quantum realization?
 
 [46 · The common reference](REPORT-46.md) · [Interactive experiments](quantum/index.html) · [Eight plates](quantum/evidence/plates.pdf) · [Dependency and replay atlas](quantum/ATLAS.md) · [Releases](releases/README.md)
