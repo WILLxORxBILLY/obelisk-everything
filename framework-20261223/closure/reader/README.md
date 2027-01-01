@@ -97,7 +97,7 @@ The framework session passed on step 334: on the net an edge link has rings of f
 
 [Program: `kinds.log`, three linked pairs, 20 things for each row] So no new line is needed, and no gap has to be measured in units of its own size.
 
-**What stays is the 1.18 to 1.23 of run 82.** It comes from two other things: two edge links in line share one ring, and the pieces are of length × gap.
+**What of the 1.18 to 1.23 of run 82? It is no fault.** (Corrected: I first listed it as what stays wrong.) Two edge links in line share one ring, so each counts half. The pieces are of length × gap, so a face link counts twice. Together a face link counts four times as much as an edge link. Run 75 had left just this weight free. It tried a quarter, one and four, and found the same verdict for each: told lengths keep their hold, and the price after two cuts is 1.50, 1.45 and 1.34. [Program: `../least-gap/weights.log`] So by its own price the rule of the rings is exactly the least, and 1.18 to 1.23 only says how far it is from the rule that weighs all links alike. **The rings fix a number that was open.** To count a shared ring half for each of its two links is what is done here already. It does not bring 1.18 to 1, and it need not.
 
 ### All layers together
 
@@ -117,6 +117,7 @@ The *signs* of things are not free from layer to layer. A thing, and its two mak
 ## 6. What is not shown
 
 - That a gap is such a count.
+- That depth brings many rings to one place. It does here, where the start has no room. With room in three directions it does so only when the past is large beside the start (run 85, `../place/README.md`).
 - That rings of two different gaps may share acts. On the net they do. Then the exact theorem does not hold, and the one of run 83 does: two gaps have nothing to do with each other, and the tie is small for weak news (run 82).
 - A bend of one past that needs no choice, beyond the first readers.
 - That the count at first readers tends to 1 for ever. Seen up to 16,384 things.

@@ -63,7 +63,7 @@ Gaps that come from lengths are not free. There are three identities at each pla
 
 **Two open numbers close.**
 - The identities have whole numbers in them just for length × gap. So the pieces are pieces of length × gap, and not of the angle. [Mine, from the program]
-- Two links in line have one ring. If each ring counts once, a link along an edge counts half. That fixes the weight of edge links beside face links, which run 81 left open. The rule then has 1.18 to 1.23 times the least sum of squared gaps. [Program: `weigh.lean`, five waves]
+- Two links in line have one ring. If each ring counts once, a link along an edge counts half. That fixes the weight of edge links beside face links, which run 81 left open. So in squared gaps a face link counts four times as much as an edge link. The rule then has 1.18 to 1.23 times the least of the plain sum of squared gaps. [Program: `weigh.lean`, five waves] **That is no fault.** It measures one allowed rule with the ruler of another. Run 75 left this weight free, tried four times too, and found the same verdict. [Program: `../least-gap/weights.log`]
 
 ### Can one link be turned alone?
 

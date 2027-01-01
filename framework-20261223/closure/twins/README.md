@@ -81,6 +81,8 @@ A deep past holds many copies of each link of a ring. That gives many rings in t
 
 [Program: `many.lean`, all ways weighed]
 
+**Corrected by run 85 (`../place/README.md`):** that depth brings many copies holds here because the start has no room. If the start has room in three directions, a past goes on to new places, and each place gets about one piece, as long as the past is small beside the start.
+
 **Mixed freely they fail, and depth does not mend it.** 160,000 rings are made of 80 signs only, so they are tied. Their mean is not a sum in what is told, and the theorem asks for that. **If each ring lies in the past of one nearer thing, it comes out,** better with each step of depth.
 
 So run 82's "many different rings" can come from depth. What must be said with it: a ring is read within one nearer thing. That is supplied.
