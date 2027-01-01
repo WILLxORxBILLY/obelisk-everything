@@ -1,0 +1,44 @@
+# G10. A thing and its twin in one past. p, q, r: p other to q, and r other to their sum.
+# 1: twins mean the same. 2: twins are silent to each other, so no act joins them. 3: a third thing r lets one thing hold both. 4: to put in the twin at one place deep in the past turns the sign of the whole; to do it at two places brings it back. 5: and the whole means the same all the while.
+model Past {
+  port [p, q, r]
+  compare = [[0,1,1], [1,0,0], [1,0,0]]
+}
+case res = [p, q, r]
+read none = [0, 0, 0]
+pq = other(p, q)
+qp = other(q, p)
+far = other(qp, r)
+read d1 = other(compare(pq, res), compare(qp, res))
+prove force(none, 0, d1, 0)
+case tw = [qp]
+read one = [0]
+read d2 = compare(pq, tw)
+prove force(one, 0, d2, 0)
+case third = [far]
+read d3 = other(compare(pq, third), [1])
+prove force(one, 0, d3, 0)
+wp = word("XI")
+wq = word("ZI")
+wr = word("ZX")
+a1 = enact(wp, wq)
+a2 = enact(wq, wp)
+b1 = enact(a2, wr)
+b2 = enact(a1, wr)
+w0 = enact(a1, b1)
+w1 = enact(a2, b1)
+w2 = enact(a1, b2)
+w3 = enact(a2, b2)
+s0 = enact(w0, "sign")
+s1 = enact(w1, "sign")
+s2 = enact(w2, "sign")
+s3 = enact(w3, "sign")
+read turns = [other(s0, s1), other(s0, s2), other(s0, s3)]
+read d4 = other(turns, [1, 1, 0])
+prove force(none, 0, d4, 0)
+whole = other(pq, far)
+whole2 = other(qp, other(pq, r))
+read d5 = other(compare(whole, res), compare(whole2, res))
+prove force(none, 0, d5, 0)
+read d6 = other(turns, [0, 0, 0])
+refute force(none, 0, d6, 0)

@@ -65,6 +65,15 @@ Gaps that come from lengths are not free. There are three identities at each pla
 - The identities have whole numbers in them just for length × gap. So the pieces are pieces of length × gap, and not of the angle. [Mine, from the program]
 - Two links in line have one ring. If each ring counts once, a link along an edge counts half. That fixes the weight of edge links beside face links, which run 81 left open. The rule then has 1.18 to 1.23 times the least sum of squared gaps. [Program: `weigh.lean`, five waves]
 
+### Can one link be turned alone?
+
+Lincoln asked this through the framework session. Lincoln's result: "most pairs other" and "least squared gaps" are the same just when one link can be turned round by itself. [Read: in the message; not rechecked here]
+
+**No. Not one link of the net can.** Each of the 384 links lies in a set of rings that closes up, and so does each of the 576. [Program: `netrings.lean`] In such a set, if all other rings keep their signs, the last one keeps its sign too. [Lean: `not_alone`] To take the other twin of one thing turns 4 to 6 links at once.
+
+- So "most pairs other" and "least squares" come apart here. The mean of all ways does not use it, and stays. [Lean: `ring_gaps_are_least`]
+- **Do the told signs come from this tie? For weak news, hardly.** Two links in line are tied fully: one ring, one count. But six rings round an even place are tied only by their product, and that fades as in section 2. So a sign that is told still comes from elsewhere. [Mine, from the program]
+
 ## 4. In the whole there is no bend
 
 H-all makes both twins of each. Then each ring comes out as often plus as minus. [Lean: `all_is_even`] So the count over all that is there is 0 for every link. **All of it together is flat.**
@@ -99,7 +108,7 @@ A bend needs somebody who holds [p, q] and not [q, p]. So:
 
 ## 8. How it was checked
 
-- `Rings.lean`: 6 theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. It uses run 81's `Ways.lean` as it is.
+- `Rings.lean`: 7 theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. It uses run 81's `Ways.lean` as it is.
 - `G9.obl`: 4 judgments, all satisfied, and each one turned round alone is refused.
 - `netrings.lean`: my first guess for the identities of the signs at even places was wrong. The program showed it, and gave the right ones.
 - `atlas.html` works without a net. `check_page.mjs` moves every control: 9 checks.
