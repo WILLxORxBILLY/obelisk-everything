@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report 22 · Signed controller</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.4 system-ui;color:#16333e;background:#f5f8f9;margin:0}
+nav{display:flex;align-items:center;background:#102f3a;flex-wrap:wrap;padding:6px 2%;gap:6px;color:white}
+nav b{margin-right:10px;font-size:13px;letter-spacing:1px}nav small{margin-left:auto}
+button,select,input{cursor:pointer;border:1px solid #82989c;color:inherit;font:inherit;font-size:14px;border-radius:4px;padding:7px;background:white}
+nav button{color:white;background:transparent}nav button[aria-pressed=true]{color:#063a40;background:#d4eeeb}
+iframe{display:block;width:100%;height:calc(100dvh - var(--nav,50px));border:0}
+[hidden]{display:none!important}
+main{max-width:1220px;margin:0 auto;padding:18px}
+h1,h2{line-height:1.15;margin:10px 0}h1{font-size:clamp(25px,3vw,36px)}h2{font-size:20px}
+a{color:#006660}p{max-width:84ch}
+section{background:white;border:1px solid #c2d4d9;padding:15px;min-width:0}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
+#hist button,.h{font-variant-numeric:tabular-nums;display:grid;grid-template-columns:3em 1fr 5em;gap:10px;align-items:center;width:100%;text-align:right;padding:4px 6px;border:1px solid transparent}
+#hist button:hover,#hist button[aria-pressed=true]{background:#e2f3f2;border-color:#006660}
+.h{font-size:14px}.h span{display:flex;justify-content:space-between}
+.track{height:13px;background:#e7eef2}.track span{display:block;height:100%;background:#006e67}
+#choices{display:flex;flex-wrap:wrap;gap:6px}#result{margin:14px 0;padding:10px;background:#e2f3f2}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}td,th{text-align:right;border-bottom:1px solid #cad8d9;padding:4px}td button{padding:3px 5px}
+input{width:8em}#chart{margin:4px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}main{padding:8px}section{padding:10px}nav small{display:none}nav b{margin-right:0}nav{gap:4px}nav button{font-size:13px;padding:6px}}
+</style>
+<nav><b>OBL 22</b><button onclick="view(0)">States</button><button onclick="view(1)">Wires</button><button onclick="view(2)">Prices</button><small>State and offer follow you between States and Wires.</small></nav>
+<iframe id="a" title="State and offer matrix" hidden></iframe>
+<iframe id="c" title="Shared product inspector" hidden></iframe>
+<main hidden id="s">
+<h1>How much does the private naming change the bill?</h1>
+<p>Each chart has <b>1,048,576</b> distinct shift settings after removing free affine changes. Each bar counts settings at one joint <b>lower bound</b>. The minima and the three unshifted bills are attained. Other keys show bounds only. No weights or sampling are involved.</p>
+<label>Base names <select id="chart"><option value="0">0 · kernel 11, 37, 46</option><option value="1" selected>1 · kernel 14, 37, 43</option><option value="2">2 · Report 21 loader</option></select></label>
+<p>Counts use the full quadratic state bank and a separated final offer layer. The smaller 44-product design drops some required observations. Its price belongs to a different contract.</p>
+<div class="grid">
+<section><h2>Settings by joint lower bound</h2>
+<p>Choose a row. The axis runs from zero to the largest count across all charts. Narrow bars can be thinner than a pixel. Every count is printed.</p>
+<div class="h">Gates<span><b>0</b><b id="hi"></b></span>Count</div><div id="hist"></div>
+</section>
+<section><h2 id="title"></h2><p>Inspect each occupied rank pair. Its first key loads a representative shift for direct calculation. Keys run from 0 to 1,048,575.</p>
+<table><thead><tr><th>State</th><th>Mixed</th><th>Count</th><th>First key</th></tr></thead><tbody id="rows"></tbody></table>
+<h2 style="margin-top:24px">Recompute any shift</h2>
+<label>Key <input id="key" type="number" min="0" max="1048575" step="1"></label>
+<p>Private XOR offsets for open masks 6, 7, 12, 13 and 15. The other five offsets are zero. Change any value to recompute both ranks on the 85 states.</p>
+<div id="choices"></div><div id="result"></div>
+<details><summary>Audit the calculation</summary>
+<p>State cost is the binary rank of all state monomials through degree two plus the outputs at every fixed offer, less the nine free dimensions. Mixed cost is the rank of the joint output differences against E modulo constants. A matching design needs to realize both bounds.</p>
+<p>Each key packs the five offsets one bit at a time in masks of five bits. The highest group is private bit zero, low to high in open-mask order.</p>
+<p><a href="@BASE@sweep/sweep.json">Counts and first keys</a> · <a href="@BASE@sweep/sweep.cpp">Exact enumeration</a> · <a href="@BASE@COMPILER.md">Price theorem</a> · <a href="@BASE@rows.json">Cases</a>. Source links use the pinned GitHub checkout. Computation works offline.</p>
+</details></section></div></main>
+<script>
+const $=id=>document.getElementById(id), frames=[$('a'),$('c')], panels=[...frames,$('s')],btns=document.querySelectorAll('nav button')
+let active=-1, i=4,a=4
+function view(j){
+ if(active>=0&&active<2){
+  const doc=frames[active].contentDocument
+  i=+doc.getElementById('state').value;a=+doc.getElementById('offer').value
+ }
+ panels.forEach((f,k)=>{f.hidden=k!==j;btns[k].setAttribute('aria-pressed',k===j)})
+ if(j<2&&active!==j){
+  const win=frames[j].contentWindow,doc=win.document
+  if(j===0){if(+doc.getElementById('state').value!==i||+doc.getElementById('offer').value!==a)win.selectState(i,a)}
+  else {doc.getElementById('state').value=i;doc.getElementById('offer').value=a;win.show()}
+ }
+ active=j;scrollTo(0,0)
+}
+let ready=0
+frames.forEach((f,k)=>{f.onload=()=>{if(++ready===2)view(1)};f.srcdoc=@PAGES@[k]})
+new ResizeObserver(()=>document.body.style.setProperty('--nav',document.querySelector('nav').offsetHeight+'px')).observe(document.querySelector('nav'))
+const D=@DATA@,S=D.states,C=D.charts,os=[6,7,12,13,15]
+function totals(j){
+ const map={}
+ C[j].pairs.forEach(([x,y,n])=>map[x+y]=(map[x+y]||0)+n)
+ return map
+}
+const high=Math.max(...C.flatMap((_,j)=>Object.values(totals(j))))
+const fmt=n=>n.toLocaleString('en-US')
+$('hi').textContent=fmt(high)
+const chart=()=>+$('chart').value
+function showCost(p,load){
+ const rows=C[chart()].pairs.filter(([x,y])=>x+y===p)
+ $('title').textContent=p+' products · rank lower bound'
+ $('rows').innerHTML=rows.map(([x,y,n,k])=>`<tr><td>${x}</td><td>${y}</td><td>${fmt(n)}</td><td><button onclick="setKey(${k})">${k}</button></td></tr>`).join('')
+ document.querySelectorAll('#hist button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===p))
+ if(load)setKey(rows[0][3])
+}
+function chartChange(){
+ const T=totals(chart())
+ $('hist').innerHTML=Object.entries(T).map(([p,n])=>`<button data-p="${p}" onclick="showCost(${p},true)">${p}<span class="track"><span style="width:${100*n/high}%"></span></span>${fmt(n)}</button>`).join('')
+ showCost(+Object.keys(T)[0],true)
+}
+function rank(cols){
+ const piv=new Map()
+ for(let x of cols)while(x){let u=x&-x;if(!piv.has(u)){piv.set(u,x);break}x^=piv.get(u)}
+ return piv.size
+}
+function compute(j,F){
+ const bits=(xs,n)=>Array.from({length:n},(_,k)=>xs.reduceRight((v,x)=>2n*v+BigInt((x>>k)&1),0n))
+ const z=S.map(s=>s.z[j]^(F[os.indexOf(s.o)]||0)), unit=(1n<<85n)-1n
+ const X=bits(S.map((s,k)=>s.o+16*z[k]),8),Q=[unit,...X],M=[unit]
+ for(let l=0;l<8;l++)for(let r=0;r<l;r++)Q.push(X[l]&X[r])
+ const R=Array.from({length:5},(_,a)=>bits(S.map((s,k)=>{
+  const v=s.next[a],t=S[v]
+  return t.o+16*z[v]+256*(k!==v)+512*s.done+1024*s.sign+2048*t.done+4096*t.sign
+ }),13))
+ for(let l=0;l<4;l++)M.push(...R[l].map((x,k)=>x^R[4][k]))
+ return [rank([...Q,...R.flat()])-9,rank(M)-1]
+}
+function setKey(k){
+ if(!Number.isInteger(k)||k<0||k>=1048576)return
+ $('key').value=k
+ const F=os.map((o,t)=>[0,1,2,3].reduce((v,r)=>v+(((k>>(15-5*r+t))&1)<<r),0))
+ F.forEach((x,t)=>$('f'+t).value=x)
+ const [x,y]=compute(chart(),F)
+ const minimum=x+y===C[chart()].minimum[2]
+ const design=k===0?'full'+chart():minimum?'opt'+chart()+F[4]:null
+ $('result').innerHTML=`<b>${x} state + ${y} mixed = ${x+y} products</b><br>${minimum?'Attained minimum for this chart and contract.':design?'Attained for the unshifted chart.':'Lower bound. Attainment at this key is unverified here.'}`
+ if(design){
+  const go=document.createElement('button');go.textContent='Inspect '+design+' →'
+  go.onclick=()=>{view(1);const w=frames[1].contentWindow;w.design(Array.from(w.document.getElementById('design').options).findIndex(o=>o.textContent===design))}
+  $('result').append(document.createElement('br'),go)
+ }
+ showCost(x+y,false)
+}
+$('choices').innerHTML=os.map((o,t)=>`<label>${o} <select id="f${t}">${Array.from({length:16},(_,v)=>'<option>'+v+'</option>').join('')}</select></label>`).join('')
+$('choices').onchange=()=>{let k=0;os.forEach((_,t)=>{for(let r=0;r<4;r++)k|=((+$('f'+t).value>>r)&1)<<(15-5*r+t)});setKey(k)}
+$('key').onchange=()=>setKey(+$('key').value)
+$('chart').onchange=chartChange
+chartChange()
+</script></html>
