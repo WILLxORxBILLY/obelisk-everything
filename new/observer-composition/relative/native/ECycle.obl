@@ -1,0 +1,117 @@
+model Cycle {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+v0 = turn(p4,p2)
+v1 = turn(v0,p3)
+t0 = compare([v0],[v1])
+t1 = compare([p1],[v1])
+t2 = compare([p0],[v1])
+v2 = turn(v0,v1)
+v3 = turn(p4,v0)
+v4 = turn(p1,v2)
+v5 = turn(p4,v3)
+v6 = turn(v5,v4)
+t3 = compare([v5],[v6])
+t4 = compare([p1],[v6])
+t5 = compare([p0],[v6])
+v7 = turn(v5,v6)
+v8 = turn(p4,v5)
+v9 = turn(p0,v7)
+v10 = turn(p4,v8)
+v11 = turn(v10,v9)
+t6 = compare([v10],[v11])
+t7 = compare([p1],[v11])
+t8 = compare([p0],[v11])
+v12 = turn(v10,v11)
+v13 = turn(p4,v10)
+v14 = turn(p0,v13)
+v15 = turn(p4,v14)
+v16 = turn(v15,v12)
+t9 = compare([v15],[v16])
+t10 = compare([p1],[v16])
+t11 = compare([p0],[v16])
+v17 = turn(v15,v16)
+v18 = turn(p4,v15)
+v19 = turn(p1,v18)
+v20 = turn(p4,v19)
+v21 = turn(v20,v17)
+t12 = compare([v20],[v21])
+t13 = compare([p1],[v21])
+t14 = compare([p0],[v21])
+v22 = turn(v20,v21)
+v23 = turn(p4,v20)
+v24 = turn(p0,v22)
+v25 = turn(p4,v23)
+v26 = turn(v25,v24)
+t15 = compare([v25],[v26])
+t16 = compare([p1],[v26])
+t17 = compare([p0],[v26])
+v27 = turn(v25,v26)
+v28 = turn(p4,v25)
+v29 = turn(p1,v28)
+v30 = turn(p4,v29)
+v31 = turn(v30,v27)
+t18 = compare([v30],[v31])
+t19 = compare([p1],[v31])
+t20 = compare([p0],[v31])
+v32 = turn(v30,v31)
+v33 = turn(p4,v30)
+v34 = turn(p1,v32)
+v35 = turn(p4,v33)
+v36 = turn(v35,v34)
+t21 = compare([v35],[v36])
+t22 = compare([p1],[v36])
+t23 = compare([p0],[v36])
+v37 = turn(v35,v36)
+v38 = turn(p4,v35)
+v39 = turn(p0,v38)
+read available = [1]
+read tap0 = [t0]
+read tap1 = [t1]
+read tap2 = [t2]
+read tap3 = [t3]
+read tap4 = [t4]
+read tap5 = [t5]
+read tap6 = [t6]
+read tap7 = [t7]
+read tap8 = [t8]
+read tap9 = [t9]
+read tap10 = [t10]
+read tap11 = [t11]
+read tap12 = [t12]
+read tap13 = [t13]
+read tap14 = [t14]
+read tap15 = [t15]
+read tap16 = [t16]
+read tap17 = [t17]
+read tap18 = [t18]
+read tap19 = [t19]
+read tap20 = [t20]
+read tap21 = [t21]
+read tap22 = [t22]
+read tap23 = [t23]
+prove force(available,1,tap0,1)
+prove force(available,1,tap1,1)
+prove force(available,1,tap2,1)
+prove force(available,1,tap3,1)
+prove force(available,1,tap4,1)
+prove force(available,1,tap5,0)
+prove force(available,1,tap6,0)
+prove force(available,1,tap7,0)
+prove force(available,1,tap8,1)
+prove force(available,1,tap9,0)
+prove force(available,1,tap10,0)
+prove force(available,1,tap11,1)
+prove force(available,1,tap12,0)
+prove force(available,1,tap13,0)
+prove force(available,1,tap14,1)
+prove force(available,1,tap15,1)
+prove force(available,1,tap16,0)
+prove force(available,1,tap17,0)
+prove force(available,1,tap18,0)
+prove force(available,1,tap19,1)
+prove force(available,1,tap20,1)
+prove force(available,1,tap21,1)
+prove force(available,1,tap22,0)
+prove force(available,1,tap23,0)

@@ -1,0 +1,33 @@
+model Contact {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+v0 = turn(p5,p2)
+v1 = turn(p3,v0)
+v2 = turn(v1,p3)
+a0 = compare([p1],[v1])
+a1 = compare([p1],[v2])
+v3 = turn(v1,v2)
+v4 = turn(v3,v1)
+v5 = turn(p5,v4)
+v6 = turn(p0,v5)
+v7 = turn(p0,v3)
+v8 = turn(p5,v6)
+v9 = turn(v7,v8)
+v10 = turn(v9,v7)
+a2 = compare([p1],[v9])
+a3 = compare([p1],[v10])
+v11 = turn(v9,v10)
+v12 = turn(v11,v9)
+v13 = turn(p5,v12)
+v14 = turn(p0,v11)
+v15 = turn(p0,v13)
+read available = [1]
+read tap0 = [a0]
+read tap1 = [a1]
+read tap2 = [a2]
+read tap3 = [a3]
+prove force(available,1,tap0,1)
+prove force(available,1,tap1,0)
+prove force(available,1,tap2,0)
+prove force(available,1,tap3,1)
