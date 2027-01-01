@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[**Did they meet?**](SUCCESSION.md) · [Interactive control](succession.html) · [Joint transfer](REPORT-71.md) · [Least quotient](REPORT-72.md) · [Original-eight deployment](REPORT-73.md)
+
 [**Which 128 returned?**](LIVE.md) · [Offline gate](live.html) · [Odd crossing](REPORT-67.md) · [Signed discharge](REPORT-70.md) · [Replay](LIVE.md#replay)
 
 [**A square before the act**](ENABLE.md) · [Offline experiments](enable.html) · [Proof ledger](ENABLE.md#shared-proof-ledger) · [Replay](ENABLE.md#replay)

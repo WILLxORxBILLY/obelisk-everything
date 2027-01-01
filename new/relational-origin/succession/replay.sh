@@ -18,3 +18,14 @@ if grep -qE 'sorryAx|declaration uses .*sorry' ../evidence/sc-formal.txt; then e
 table cut python3 cut.py
 table native python3 switch.py
 table reverse python3 ../native.py Transfer.obl
+table compose "$L" -DwarningAsError=true -o "$tmp/Composition.olean" Composition.lean
+if grep -qE 'sorryAx|declaration uses .*sorry' ../evidence/sc-compose.txt; then exit 1; fi
+table classes python3 compose.py
+table gates python3 gates.py
+table seams python3 seam.py
+table path python3 programs.py
+table revpaths python3 ../native.py Temporal*.obl Terminal*.obl Shadows*.obl
+(cd ../live && "$L" -DwarningAsError=true -o "$tmp/Version.olean" Version.lean | diff -u ../evidence/live-Tag.txt -)
+python3 render.py
+if [[ "${1:-}" == --visual ]]; then table visual python3 visual.py; fi
+echo 'Reports 71–73 replayed'
