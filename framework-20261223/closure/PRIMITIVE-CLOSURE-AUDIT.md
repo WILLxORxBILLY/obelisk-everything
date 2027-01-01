@@ -253,7 +253,7 @@ Hard problem 3 asks for a measure that comes from a law, not a convenient spread
 - **Step 290, the Pusey session:** a hit can be told from inside just when its actor is other to a third held thing.
 - **Common_10_Names, the Turok session:** step 286's names and step 290's third thing in one model. It finds that "only a name" needs a nondegenerate ambient, step 286's `full`.
 
-**Run 77, the Ellis session** (`closure/near-rule/` at `ebf3465f6`, merged here; its replay passes here: G2.obl with 5 judgments each refused when turned round; the page, 13 checks; the 12 patches found again; the control; `rule.log` in true fractions; the 16 price runs; `NearRule.lean` and `Patch.lean` as logged. The slices with one tick, `FULL=1`, are running here.) Run 76's page check now passes here too (8 of 8).
+**Run 77, the Ellis session** (`closure/near-rule/` at `ebf3465f6`, merged here; its replay passes here: G2.obl with 5 judgments each refused when turned round; the page, 13 checks; the 12 patches found again; the control; `rule.log` in true fractions; the 16 price runs; `NearRule.lean` and `Patch.lean` as logged. The slices with one tick, `FULL=1`, which the session had not finished, also pass here.) Run 76's page check now passes here too (8 of 8).
 - **A rule that is strictly near and meets the law exists,** with a reach of one new link: each old link gets a fixed patch on 16 or 24 new links beside it (`near_rule`, `one_step`, `old_stay`).
 - **Its hypothesis `flat`,** the told load (1, 2, 2, 1) in each of the twelve kinds, is checked by program in true fractions (2,188 conditions), not in Lean.
 - **Nearness does not pick the rule.** With a reach of 1, the squared gaps are 110 to 133 times those of the least; 1.4 to 2.2 times with a reach of 4.
