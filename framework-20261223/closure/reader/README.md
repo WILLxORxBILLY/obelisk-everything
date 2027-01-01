@@ -117,6 +117,7 @@ The *signs* of things are not free from layer to layer. A thing, and its two mak
 ## 6. What is not shown
 
 - That a gap is such a count.
+- That depth brings many rings to one place. It does here, where the start has no room. With room in three directions it does not (run 85, `../place/README.md`).
 - That rings of two different gaps may share acts. On the net they do. Then the exact theorem does not hold, and the one of run 83 does: two gaps have nothing to do with each other, and the tie is small for weak news (run 82).
 - A bend of one past that needs no choice, beyond the first readers.
 - That the count at first readers tends to 1 for ever. Seen up to 16,384 things.
