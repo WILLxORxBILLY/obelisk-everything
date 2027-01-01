@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One receipt, two directions · Integration 24</title>
+<style>
+:root{--ink:#152d39;--teal:#046c67;--pale:#d7ede6;--sand:#fbe5cb;--red:#9b4016;--rule:#cdd8d4;--light:#f2f5f2}
+*{box-sizing:border-box}body{margin:0;background:#dfe8e5;color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1170px;margin:auto;padding:24px 12px 80px}
+section,header{padding:clamp(16px,3vw,38px);background:#fff;margin-bottom:20px;border-radius:13px}header{background:var(--ink);color:white}header p{max-width:790px}a{color:#99e0cf;text-underline-offset:5px;margin-right:18px;line-height:2.2}
+h1,h2{font:normal clamp(31px,4vw,48px)/1.08 Georgia,serif;letter-spacing:-1px;margin:10px 0 14px}h2{font-size:clamp(27px,3vw,37px)}
+h3{font-size:17px;line-height:1.25;margin:0 0 12px}p{margin:10px 0}small,.cap,label{display:block;font-size:13px;font-weight:600}.cap{color:var(--teal);text-transform:uppercase;letter-spacing:2px}header .cap{color:#99e0cf}
+input,select,button{accent-color:var(--teal);font:inherit;color:inherit;max-width:100%}select,button{padding:8px;border:1px solid #9db5b0;border-radius:5px;background:white;font-weight:500;cursor:pointer}
+button:hover,select:hover{background:var(--pale)}label select{display:block;margin-top:5px;font-size:15px;width:100%}input[type=range]{width:100%;margin:10px 0}
+.controls,.lines{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:16px 0}.controls>*{flex:1 1 120px}.lines{align-items:center}
+.box,.note{padding:17px;border-radius:9px;background:var(--light);min-width:0}.note{background:var(--pale);margin-top:14px}.warn{background:var(--sand);color:var(--red)}
+.grid,.three{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}.three{grid-template-columns:repeat(3,1fr)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:12px 0}.tiles div,.badge{background:var(--light);padding:10px 0;text-align:center;border-radius:6px;border:1px solid transparent}
+.tiles b,.big{display:block;font:bold 25px/1.4 ui-monospace,monospace}.tiles .actor{background:var(--pale);color:var(--teal)}.tiles .active,.active{background:var(--ink);color:white}.tiles .bad{background:var(--sand);color:var(--red)}.tiles .mark{border-color:var(--teal);border-width:2px}
+.big{font-size:30px}.mono{font-family:ui-monospace,monospace;letter-spacing:1px}.calc{font-size:14px;color:#415860;margin-top:8px}
+.bars{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;align-items:end;height:150px;margin:10px 0 4px}.bars div{text-align:center;font:12px ui-monospace,monospace}.bars i{display:block;border-radius:4px 4px 0 0;background:var(--teal);margin:4px 0}.bars .sel i{background:#c66029}
+.track{display:flex;gap:4px;margin-top:14px}.track button{flex:1 1 0;padding:8px 0;font:14px ui-monospace,monospace;min-width:0}.track button b{display:block;font-size:16px}
+.bar{display:flex;gap:2px;margin:6px 0 12px;height:28px}.bar b{background:var(--teal);color:white;text-align:center;border-radius:3px}.bar b+ b{background:#384f73}.bar b:nth-child(3){background:var(--red)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}th,td{text-align:right;padding:7px;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left}tr.chosen{background:var(--pale)}svg{width:100%;height:auto;display:block}svg text{font:600 16px system-ui}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cf6b25}
+@media(max-width:740px){.grid,.three{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(3,1fr)}.track{display:grid;grid-template-columns:repeat(5,1fr)}.bars div{font-size:10px}.bars{gap:1px}th,td{font-size:13px;padding:5px}main{padding:8px}.controls>*{flex-basis:110px}}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:20px}.track button.hot{background:var(--sand);color:var(--red)}.pill{display:inline-block;border-radius:5px;padding:6px 10px;background:var(--pale);margin:2px;color:var(--teal);font-weight:bold}.bars div{min-width:0}.bars i{min-height:2px}.tools{display:flex;gap:8px;flex-wrap:wrap}.rank{display:flex;height:36px;gap:3px}.rank div{position:relative;min-width:4px;background:#9cc2bf;border-radius:4px}.rank div.sel{background:var(--teal)}.rank b{position:absolute;top:-3px;height:42px;width:3px;background:#e87229}.mini{font-size:13px}table{width:100%}#dots g{cursor:pointer}.metric{font:600 16px system-ui}.tag{background:var(--sand);color:var(--red)}.wide{overflow:auto} @media(max-width:740px){.panel{grid-template-columns:1fr}.bars div{font-size:10px}.rank{height:32px}} </style></head><body><main>
+<header><div class="cap">Obelisk &nbsp; / &nbsp; Integration 24</div>
+<h1>One receipt, two directions</h1><p>Which event happened, which questions can still be answered, and what must remain to undo it? Explore a finite service on the original eight. All prices are worst-case counts under the stated interfaces.</p>
+<nav><a href="#lift">01 · Inverse</a><a href="#balance">02 · Pareto</a><a href="#repair">03 · Return</a><a href="#boundary">04 · Access</a></nav></header>
+<section id="lift"><div class="cap">01 &nbsp; / &nbsp; Source-bound service</div><h2>Recover the actual letter after the transfer</h2>
+<div class="controls">
+<label>Original roster<select id="tag"><option>E</option><option>U</option></select></label>
+<label>Legal menu<select id="n"><option>2</option><option>16</option><option selected>44</option></select></label>
+<label>One execution<select id="w"></select></label>
+<label>Stale comparison<select id="miss"></select></label>
+</div><div class="track" id="trace"></div>
+<div class="lines"><button id="undo">← Decode predecessor</button><button id="go">Next commit →</button><button id="refuse">Stop at E</button><b id="status"></b></div>
+<div class="panel"><div class="box"><h3>Rank in the residual class</h3><div id="address"></div><div id="interval" class="rank"></div><div id="legend" class="calc"></div></div>
+<div class="box"><h3>Rollback from this address alone</h3><div id="previous"></div></div></div>
+<div class="grid"><div><h3>Controller states after each request</h3><div class="bars" id="bars" style="grid-template-columns:repeat(10,1fr)"></div><small>Teal counts rollback records. The orange column is the selected cut.</small></div>
+<div class="box"><h3>Read the answer at the right boundary</h3><div id="res"></div></div></div>
+<div id="line" class="note"></div><p class="calc">The target grade appears beneath the actor. The initial state is 0. E is a committed negative response. A lower-case letter marks the once-only mismatch. The selector belongs to the experiment, never to the inverse.</p></section>
+<section id="balance"><div class="cap">02 &nbsp; / &nbsp; Late target change and at most one further sign error</div><h2>What changes when a child is held?</h2>
+<div class="controls"><label>Plan<select id="plan"></select></label><label>Vertical price<select id="axis"><option>All stop states</option><option>Live marker states</option><option>Worst writes</option></select></label>
+<label>Signed read budget<input type="range" id="cap" min="5" max="17" value="12"></label><b id="money"></b></div>
+<div class="panel"><div><svg id="dots" viewBox="0 0 520 330" role="img" aria-label="Selectable exact cost points"></svg><small>Labels give the child count. A prime marks a smaller live memory option. Grey points exceed the slider budget. Coincident points can be selected by menu.</small></div>
+<div class="box"><h3>Least stop count within budget</h3><div id="best"></div><h3 style="margin-top:19px">Selected plan</h3><div id="budget"></div></div></div>
+<div id="totals" class="note"></div>
+<div class="box" style="margin-top:12px"><h3>Stronger task · reconstruct the private opening marker too</h3><label>Additional root samples allowed after restoration<input type="range" id="root" min="0" max="8" value="0"></label><div id="reread"></div></div>
+<p class="calc">The plan comparison fixes the genuine roster, independent initial orientations and the same nine requests. Each additional child is a possible fault location. Signed reads count sampled slots twice and terminal closed products once. All counts exclude installation of the protected socket.</p></section>
+<section id="repair"><div class="cap">03 &nbsp; / &nbsp; Same service, held roles and returned signs</div><h2>Locate a fault before releasing its parents</h2>
+<div class="controls"><label>Actual plan<select id="plan2"></select></label><label>Late target insertion<select id="flip"><option>No change</option><option>Invert</option></select></label>
+<label>Further fault<select id="loc"></select></label></div>
+<div id="shelf" class="track"></div>
+<p class="calc">Addresses run left to right. Each shows its grade. Navy marks target 7, amber the extra sign error. Later addresses are held children.</p>
+<div class="panel"><div class="box"><h3>Fixed diagnostic code</h3><div id="mask"></div></div><div class="box"><h3>Decoded correction</h3><div id="fix"></div></div></div>
+<div class="note" id="recovered"></div>
+<p class="calc">The diagram shows deviations from paid calibration. Products read the occupied roles after the fault. Each correction is local and trusted, and each child is closed against its same current parents in reverse order.</p></section>
+<section id="boundary"><div class="cap">04 &nbsp; / &nbsp; Evidence, access and adversaries</div><h2>What can the working port establish?</h2>
+<label>Weaken one premise<select id="attack"><option>Detach the refusal</option><option>Split a joint transfer</option><option>Retag an equal signed copy</option><option>Corrupt one trusted reference</option><option>Omit the reverse index</option><option>Change after the last read</option></select></label>
+<div id="counter" class="note warn"></div>
+<div class="grid"><div class="box"><h3>Actor and freshness comparisons</h3><div id="aperture"></div></div>
+<div class="box"><h3>Separate numerical stress test</h3><div id="shifts"></div></div></div>
+<div class="three"><div class="box"><h3>1 · Authorize</h3>Each credited request needs one actual joint use and continuity through the required connections.</div><div class="box"><h3>2 · Retain</h3>Take derivatives of legal futures. Incoming intervals recover letters and earlier mismatch status.</div><div class="box"><h3>3 · Repair</h3>Combine the rank with a calibrated marker. Actual observations classify the deviation. Retain a receipt across reset.</div></div>
+<p class="calc">These are conditional mathematical prices. No elapsed-time rule, physical lineage, frequency law or quantum structure follows from a value table.</p></section></main><script>const DATA=__DATA__;
+__JS__
+</script></body></html>
