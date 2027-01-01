@@ -1,0 +1,24 @@
+**Superseded.** The claims as they stood before the two audits. They were not published before them. The second one is the circle.
+
+# Claims to break: audit of section 13, "the three problems on two lines" (Jan 1, 2027 UTC). Not published.
+Text under audit: origin/claude/obelisk-framework-walkthrough, framework-20261223/closure/PRIMITIVE-CLOSURE-AUDIT.md, section 13, and checks/GoesOnOrder.lean. S1: it goes on. S2: first come, first served, by shapes (step 302).
+My Lean: own/w/Queue.lean (imports Both). My program: two/pub/replay.py.
+
+1. S2 can be tested and names nothing (`queue_testable`, `names_nothing`). It is not "only those two". And it reads how things were made, not what they mean. So it gives up "meanings only" (decision 4, P1) too, which section 13 does not say.
+2. S1 and S2 give all of it, both orders of each two, on any net with a finite start; and S2 never gets stuck (`queue_is_all`, `queue_world`). Core Lean. So the bridge that section 13 asks for holds.
+3. S2 is no fifth rule. It gives both "in step" and "own step" (`queue_is_in_step`, `queue_is_own_step`), and asks for more than both together (program: a record of the third round).
+4. **So items 1 and 2 of section 13 do not need S2.** S1 with any one of "in step", "own step" or "the past of one" gives all of it, and then the minus (rounds 46 and 48). S2 is needed for the measure only. "H-all drops out" means: it is traded for a stronger premise. Some worlds keep H-all and break S2 (`Audit46.no_weakest`).
+5. Item 3, "a native fact, not a supplied one", is too much. That [x, y] and [y, x] are both there follows. That they have opposite words takes signed words, which the chain lists as supplied, and that a thing says who was first. So the row "signed reference: supplied" becomes "signed words: supplied".
+6. Item 4, "the experienced measure is even at every moment", holds for the five linked starts tried, from round 9 or 10 on. Not for one x and one y: there the share of x + y stays free, in round 3 between 0.167 and 0.643, and does not settle (step 294). "The measure of experienced events is fixed" is too much.
+7. So the two lines do not carry the three problems. Problem 1: S1 is the answer put in. Problem 2: signed words, and a reading. Problem 3: linked starts only, and the lengths. What they do carry: one rule that can be tested, which with "it goes on" gives all of it, and on linked starts an even share at late moments.
+
+# Claims to break: is "it goes on" forced? (Jan 1, 2027 UTC). Not published.
+Lean: own/w/Forced.lean (imports AuditTwo, AuditBoth; 8 results). Text under audit: section 14 of origin/claude/obelisk-framework-walkthrough : framework-20261223/closure/PRIMITIVE-CLOSURE-AUDIT.md ("Forced, from the core"), checks/Settled.lean, checks/Now176.lean, CHAIN steps 52, 54, 176.
+
+1. **Yes, from Billy's own choices, and with no "now".** He was asked "Should whether two things get compared depend only on those two things?" and answered "Yes, only those two". Said of the whole run ("do they ever get compared"), with "what they mean only" (decision 4) and "no names" (decision 3): one act is enough. Each two others that are there get compared, and there is always a next act (`one_act_is_enough`, `bare_same`, `meeting_goes_on`). For a world that goes one way.
+2. **So the evidence that forces the next act is one act done.** That is Billy's own question of Dec 31: "Origin must pin down exactly what actual evidence forces the next interaction." The answer is under his three hypotheses.
+3. It holds whether [x, y] and [y, x] are two acts or one comparing. The gap of round 48 does not matter for going on.
+4. **This does not go against round 46.** There: nothing that can be found wrong forces a next act. The premise here can not be found wrong either (`it_can_not_be_found_wrong`). So the one untestable line is still there, but it is not an extra line any more: it is "only those two", said of the whole run.
+5. **Section 14 is right that progress is forced, but its road has "there is a next moment" in it:** in `Settled.RunBy` a run is a list of situations without end, and "goes now" is asked at each. The road without "now" does not need that.
+6. **Section 14 is not right that the order is forced.** From the premise without "now" nothing follows on order: every lawful record is the beginning of a world that keeps it (`any_beginning`). So "the states of the world are the ends of rounds", and "the experienced measure is the completed measure", rest on one moment for all. Step 176 itself says of that: "It is not a premise, and it is not forced."
+7. **Each of the three is needed.** Without "what they mean only": let just given things get compared (`made_so`). Without "no names": just x with y (`named`). Without "only those two": let two get compared just if nothing was compared before. In each the world stops after one act.

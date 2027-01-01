@@ -174,7 +174,7 @@ structure Rule (N : X → Finset X) (t : X → X → X) (G : ℕ → ℕ) (i0 : 
   one : 1 ≤ size lev 0
   far_on : ∀ n, 1 ≤ n → n < G n
   before : ∀ n m, upto lev (G n) m = start m + made N t (upto lev n) (upto lev n) m
-  shrink : ∀ i n, 1 ≤ i → n < G (i + 1) → big lev n ≤ 2 * big lev i ^ 2
+  shrink : ∀ i n, i0 ≤ i → n < G (i + 1) → big lev n ≤ 2 * big lev i ^ 2
   small : ∀ i, i0 ≤ i → ∑ x, start x ≤ big lev i * all lev i
   pos : 1 ≤ i0
 variable {G : ℕ → ℕ} {i0 : ℕ} {start : X → ℝ}
@@ -283,7 +283,7 @@ theorem a_pass (F : Frame N t h lam) (ne : 0 < Fintype.card X) (R : Rule N t G i
     linarith [Finset.sum_nonneg fun x (_ : x ∈ univ) => R.st x]
   have pn : part lev n ≤ 2 / s * (b * q) := by
     unfold part
-    have bb := R.shrink i n p hi; rw [bT] at bb
+    have bb := R.shrink i n pi hi; rw [bT] at bb
     calc _ ≤ 2 * (q * T) ^ 2 / all lev n := div_le_div_of_nonneg_right bb (sT.le.trans An)
       _ ≤ 2 * (q * T) ^ 2 / (s * T ^ 2) := div_le_div_of_nonneg_left (by positivity) sT An
       _ = 2 / s * (q * q) := by have := E.s0; field_simp; ring
@@ -483,6 +483,39 @@ theorem turns_rule (F : Frame N t h lam) {q : ℕ} (two : 1 ≤ q) {w : ℕ → 
   refine ⟨L.low, upto_nonneg L.low q, L.first.ge, L.far_on, turns_before F L, fun i n _ _ => by rw [b1, b1]; norm_num, fun i hi => ?_, two⟩
   rw [b1, one_mul]; exact Finset.sum_le_sum fun x _ => upto_mono L.low hi x
 
+/-! ## 5c. Groups that take their turn together (added with step 314) -/
+/-- **Groups.** A level is a group of at most g things. Turn i fills the next w i levels with all that the things of group i make with all before them and with one another, in any order -/
+structure Groups (N : X → Finset X) (t : X → X → X) (q i0 : ℕ) (g : ℝ) (w : ℕ → ℕ) (lev : ℕ → X → ℝ) : Prop where
+  low : ∀ n x, 0 ≤ lev n x
+  one : 1 ≤ size lev 0
+  most : ∀ n, size lev n ≤ g
+  grown : g ≤ 2 * big lev i0 ^ 2
+  late : q ≤ i0
+  pos : 1 ≤ i0
+  far_on : ∀ n, 1 ≤ n → n < Gt q w n
+  turn : ∀ i m, ∑ j ∈ range (w i), lev (Gt q w i + j) m = 2 * made N t (lev i) (upto lev i) m + made N t (lev i) (lev i) m
+theorem groups_before (F : Frame N t h lam) {q i0 : ℕ} {g : ℝ} {w : ℕ → ℕ} (L : Groups N t q i0 g w lev) (n : ℕ) (m : X) : upto lev (Gt q w n) m = upto lev q m + made N t (upto lev n) (upto lev n) m := by
+  induction n with
+  | zero => simp [Gt, made, upto]
+  | succ n ih =>
+    have e : upto lev (Gt q w (n + 1)) m = upto lev (Gt q w n) m + (2 * made N t (lev n) (upto lev n) m + made N t (lev n) (lev n) m) := by
+      show ∑ i ∈ range (Gt q w n + w n), lev i m = _
+      rw [Finset.sum_range_add, L.turn]; rfl
+    have u : upto lev (n + 1) = fun x => upto lev n x + lev n x := by funext x; exact Finset.sum_range_succ _ _
+    rw [e, ih, u, made_add, made_comm F (fun x => upto lev n x + lev n x) (upto lev n), made_comm F (fun x => upto lev n x + lev n x) (lev n), made_add, made_add, made_comm F (upto lev n) (lev n)]; ring
+/-- **Groups of bounded size are an order rule** -/
+theorem groups_rule (F : Frame N t h lam) {q i0 : ℕ} {g : ℝ} {w : ℕ → ℕ} (L : Groups N t q i0 g w lev) : Rule N t (Gt q w) i0 (upto lev q) lev := by
+  have up : ∀ i, 1 ≤ big lev i := fun i => L.one.trans (size_le_big (Nat.zero_le i))
+  have mono : ∀ {a b : ℕ}, a ≤ b → big lev a ≤ big lev b := fun h => big_le fun i hi => size_le_big (hi.trans h)
+  refine ⟨L.low, upto_nonneg L.low q, L.one, L.far_on, groups_before F L, fun i n hi _ => ?_, fun i hi => ?_, L.pos⟩
+  · have a : big lev n ≤ g := big_le fun k _ => L.most k
+    have b := mono hi
+    have c := up i0
+    nlinarith [L.grown]
+  · have a : ∑ x, upto lev q x ≤ all lev i := Finset.sum_le_sum fun x _ => upto_mono L.low (L.late.trans hi) x
+    have b : 0 ≤ all lev i := Finset.sum_nonneg fun x _ => upto_nonneg L.low i x
+    nlinarith [up i]
+
 /-! ## 6. There is such a frame -/
 /-- if any two different meanings have q others in common, the second number is the root of h - q -/
 theorem spread_of_common (q : ℕ) (qh : q ≤ h) (size : ∀ m, (N m).card = h) (sym : ∀ a m, a ∈ N m → m ∈ N a) (common : ∀ a b, a ≠ b → (N a ∩ N b).card = q) (δ : X → ℝ) (z : ∑ m, δ m = 0) :
@@ -530,5 +563,6 @@ end EvenWay
 #print axioms EvenWay.line_before
 #print axioms EvenWay.line_rule
 #print axioms EvenWay.turns_rule
+#print axioms EvenWay.groups_rule
 #print axioms EvenWay.spread_of_common
 #print axioms EvenWay.two_pairs

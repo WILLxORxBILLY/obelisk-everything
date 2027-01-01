@@ -1,0 +1,21 @@
+1. value and sign, beside the number of hits by fours
+   rank 6 E squares -1 | two colours: True | starts 63 | who hit odd and hits by fours give the sign: 63 | value and sign give the hits by fours: 63
+   rank 6 U squares -1 | two colours: False | starts 63 | who hit odd and hits by fours give the sign: 0 | value and sign give the hits by fours: 0
+   rank 6 E squares +1 | two colours: True | starts 63 | who hit odd and hits by fours give the sign: 63 | value and sign give the hits by fours: 0
+   rank 6 U squares +1 | two colours: False | starts 63 | who hit odd and hits by fours give the sign: 0 | value and sign give the hits by fours: 0
+   rank 8 E squares -1 | two colours: True | starts 255 | who hit odd and hits by fours give the sign: 255 | value and sign give the hits by fours: 255
+   rank 8 U squares -1 | two colours: False | starts 255 | who hit odd and hits by fours give the sign: 0 | value and sign give the hits by fours: 0
+   rank 8 E squares +1 | two colours: True | starts 255 | who hit odd and hits by fours give the sign: 255 | value and sign give the hits by fours: 0
+   rank 8 U squares +1 | two colours: False | starts 255 | who hit odd and hits by fours give the sign: 0 | value and sign give the hits by fours: 0
+2. there and back: 4864 cases | the same one can always hit again, the value is as before, the sign turns just when squares are -1
+3. rank 6 E from 7: laps of six with a minus: 116 | for example hits (1, 2, 1, 8, 2, 8) values [7, 6, 4, 5, 13, 15, 7]
+3. rank 6 U from 7: laps of six with a minus: 4 | for example hits (16, 14, 32, 14, 16, 32) values [7, 23, 25, 57, 55, 39, 7]
+3. rank 8 E from 7: laps of six with a minus: 52 | for example hits (2, 1, 64, 1, 2, 64) values [7, 5, 4, 68, 69, 71, 7]
+3. rank 8 U from 7: laps of six with a minus: 8 | for example hits (13, 11, 13, 64, 11, 64) values [7, 10, 1, 12, 76, 71, 7]
+3. laps of four, all starts, all rosters, both squares: 7168 | each is a, v, a, v with a and v silent, and none has a minus
+4. Origin gate, rank 8 hits (32, 64) three laps: values [7, 39, 103, 71, 7] | each value has one sign
+4. Origin gate, rank 6 hits (32, 16) three laps: values [7, 39, 55, 23, 7] | each value has one sign
+4. a round of three, rank 6 E, hits (32, 16, 8) twice: values [7, 39, 55, 63, 31, 15, 7] signs [0, 0, 0, 0, 1, 0, 1]
+4. starts on which three residents, silent to each other, can all hit: {'E6': 22, 'U6': 8, 'E8': 135, 'U8': 0}
+5. rank 8 values (7, 39, 103, 71) | held things in the product that shows the sign: E [4, 5, 6, 5] U [2, 3, 4, 3]
+5. rank 6 values (7, 39, 55, 23) | held things in the product that shows the sign: E [4, 5, 6, 5] U [2, 3, 4, 3]

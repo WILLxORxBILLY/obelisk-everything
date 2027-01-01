@@ -1,0 +1,6 @@
+judgments: 14 broken by some single flip: 9 never broken: 5
+  unbroken: refute covers([m11, m12, m21, m22], same)
+  unbroken: refute force(one, 1, other(same, change(change(other(one, other(m11, m12)), other(one, other(m11, m21))), other(one, other(m11, m22)))), 0)
+  unbroken: refute covers([m11, m12, m21, m22, zsum, ind], neg)
+  unbroken: refute force(change(zsum, other(one, hneg)), 1, neg, 0)
+  unbroken: refute covers([f8, m11, m12, m21, m22], same)
