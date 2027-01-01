@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk • Where the optimum changes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eaece7;color:#133445;font:16px Arial,sans-serif}main{max-width:1460px;margin:auto;padding:26px 36px 14px}.top,footer,.bar,nav,.kv{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,.sub,footer,button,.bar,.tag{font:600 12px/1.4 'DejaVu Sans Mono',monospace;letter-spacing:.6px;text-transform:uppercase}
+.top{padding-bottom:17px;border-bottom:1px solid #b3c6c3}header strong,.t{color:#007a78}.warn{color:#9d4c16}nav{justify-content:start;gap:6px;flex-wrap:wrap;margin:14px 0 22px}button{padding:9px 14px;background:transparent;border:1px solid #b9c8c4;border-radius:3px;color:#345059;cursor:pointer}
+button[aria-pressed=true]{background:#123c48;color:white;border-color:#123c48}
+h1{font:normal 43px/1.03 Georgia,serif;margin:0 0 12px;letter-spacing:-1px}
+h2{font:normal 26px/1.15 Georgia,serif;margin:10px 0 17px}
+.grid{display:grid;grid-template-columns: minmax(0,2.16fr) minmax(328px,1fr);gap:17px}
+figure,aside{margin:0;border-radius:5px;background:#092733;overflow:hidden}aside{background:#fbfbf5;padding:23px 25px;display:flex;flex-direction:column;justify-content:space-between}figure{display:flex;flex-direction:column;justify-content:center}
+canvas{width:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.bar{background:#113743;color:#dce8e6;padding:13px 20px;flex-wrap:wrap}
+input{flex:1;min-width:95px;accent-color:#62ddc9}.kv{border-top:1px solid #d8e1db;padding:11px 0;font-size:15px}.kv b{font:600 17px 'DejaVu Sans Mono',monospace;white-space:nowrap}.note{font:16px/1.46 Arial;color:#355465;margin:13px 0}.tag{color:#05716a}.sub{color:#6a797b}.caption{font:15px/1.4 Arial;margin:0 0 20px;color:#365864}footer{margin:16px 0 0;color:#486469;font-size:11px;letter-spacing:.25px}#read{font-size:14px;color:#135752;background:#e4f0e9;border-left:3px solid #168675;line-height:1.45;padding:12px}#reset{color:#d8efee;border-color:#58828a;padding:5px 9px}
+@media(max-width:920px){main{padding:14px}.grid{grid-template-columns:1fr}h1{font-size:33px}footer{flex-wrap:wrap}button{padding:7px 9px}aside{padding:16px}.sub{font-size:11px}}
+</style>
+<main><header class="top"><div><strong>OBELISK</strong> &nbsp; / &nbsp; Variational geometry &nbsp; 23</div><div id="seq"></div></header>
+<nav></nav><h1></h1><p class="caption"></p><div class="grid"><figure>
+<canvas width="1720" height="990" aria-label="Scientific figure. In three-dimensional views drag to rotate."></canvas>
+<div class="bar"><label for="range"></label><input id="range" type="range"><output></output><button id="reset">Reset</button></div>
+</figure><aside><div><div class="tag"></div><h2></h2><div id="stats"></div><div class="note"></div></div><div id="read" aria-live="polite"></div></aside></div>
+<footer><span id="source"></span><span>Teal · verified &nbsp; / &nbsp; Amber · control or open &nbsp; / &nbsp; Drawing precision only</span></footer></main>
+<script>
+const D=/*DATA*/;
+const $=s=>document.querySelector(s),cv=$('canvas'),c=cv.getContext('2d'),R=$('input'),m=Math;
+const W='#ebf4ed',T='#62e1c7',O='#ffb969',P='#a2c7ff',G='#93b1ba',B='#092733',L='#2b4a54',S='#ef8f92';
+let ix=0,yaw,pitch,drag,at;
+const tabs=[
+['01  Contacts','Two configurations, one crossing price','A common orthogonal projection from five dimensions. Bright edges join the selected root to contacts with nonzero derivative.','Root in D',1,16,6,'143   /   Moving walls','Every site needs a wall','Within a minimizing finite Clifford star, each nonsingular site needs a proper contact with another nonsingular site. An antipode alone has zero gradient. The active directions around every site must span all five dimensions.','Drag either view. The two projections rotate together. Edges are computed in the original space, before projection.'],
+['02  Transition','The price has a kink at the true endpoint','Independent physical prices of two realized populations. The left endpoint of unrestricted word optimality lies somewhere in the amber interval.','κ',0,16000,4070,'142   /   Unrestricted','A second phase must exist','At the true endpoint another law ties W. Its size T exceeds 9/80 by more than 10⁻¹⁰³³. No minimizing law occupies this intervening budget gap. The theorem does not identify that second law.','At 7/172, W and D give 47/2752. A cheaper third law would move the actual switch to the right.'],
+['03  Spectrum','Where a full involution frame pays','The surface gives the minimum positive split p needed for squared traceless radius 5/2. Height zero means every admissible p qualifies.','R × 1000',1000,1800,1470,'144   /   Matrix products','A sharp threshold for frames','Take one Hermitian spectrum in any eigenbasis and apply the sixteen Pauli conjugations. Every weighting on this orbit qualifies above the surface. Equality requires the balanced demicube.','Drag to rotate. The right slice uses the selected R. The amber area is outside this theorem. It need not beat W.'],
+['04  Certificate','An exact exclusion up to dimension four','A slice of the certified five-dimensional box. In each cell the verifier charges a polynomial or a weighted pair of polynomials against the same six Gram matrices.','x = y  × 100',0,100,66,'145   /   Bernstein cover','A fifth direction is necessary','The full test includes arbitrary spectral splitting, radius and orientation dependence. Any law at or below the target needs more than 1/1225 of its weighted directional second moment outside every real four-space.','Slice coordinates are the common normalized determinant v and the traceless cosine m. Only the display is rasterized. Both readers verified the entire cube.'],
+['05  Bracket','From a finite minimum to a global bound','Upper bound on the unresolved fraction of the interval from a finite crossing to 1/8. Each decade costs more tail slots, with 318,989 possible core sites.','log₁₀ m × 10',40,140,90,'146   /   Exact budget','Pay only for missing collisions','The theorem freezes the tail and compresses the core against its full interaction. Resampling the tail alone leaves a correction proportional to its squared mass. The uncertainty bound follows without a slope estimate.','The curve gives sufficient search budgets. No minimization over these large lists is claimed.'],
+['06  Shared choice','What a retained choice is worth','Exact information frontier for the aligned carriers. Within each context, take two independent draws from the same conditional law.','Word probability %',1,99,50,'147   /   Information','Two different information costs','At zero excess the choice of W or D must be determined by context. Conditional site bias only increases price. Fresh independent draws from the mixture pay the full excess at the right endpoint.','The two-carrier experiment is specified here. It does not identify the physical source of a turn or change the independent population problem.']
+];
+function text(x,y,t,n=15,col=W,a='left',wt='400'){c.fillStyle=col;c.font=wt+' '+n+'px Arial';c.textAlign=a;c.fillText(t,x,y)}
+function line(p,q,col=L,w=1,d=[]){c.beginPath();c.setLineDash(d);c.moveTo(...p);c.lineTo(...q);c.strokeStyle=col;c.lineWidth=w;c.stroke();c.setLineDash([])}
+function poly(v,col,s,w=1){c.beginPath();v.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();if(col){c.fillStyle=col;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}}
+function dot(p,r,col){let [x,y]=p;let g=c.createRadialGradient(x-r*.28,y-r*.36,0,x,y,r);g.addColorStop(0,W);g.addColorStop(.38,col);g.addColorStop(1,col+'a0');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.strokeStyle=B;c.lineWidth=1;c.stroke()}
+function tr([x,y,z],s=205,a=425,b=245){let u=x*m.cos(yaw)-y*m.sin(yaw),v=x*m.sin(yaw)+y*m.cos(yaw);return[a+s*u,b+s*(v*m.sin(pitch)-z*m.cos(pitch)),v*m.cos(pitch)+z*m.sin(pitch)]}
+function stats(rows){$('#stats').innerHTML=rows.map(([k,v])=>'<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>').join('')}
+function init(i){
+ ix=i;let [name,title,desc,lab,mn,mx,val,tag,h,no,re]=tabs[i];yaw=[.92,0,.73,0,0,0][i];pitch=[.28,0,.64,0,0,0][i];
+ $('h1').textContent=title;$('.caption').textContent=desc;$('.tag').textContent=tag;$('h2').textContent=h;$('.note').textContent=no;$('#read').textContent=re;$('#source').textContent='Source  /  Report '+tag.split(' ')[0]+'   •   aa1a22c9 → closure23';$('#seq').textContent='Plate  '+(154+i)+'  /  159';
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));R.step=1;R.min=mn;R.max=mx;R.value=val;$('label').textContent=lab;draw()
+}
+function draw(){
+ c.setTransform(2,0,0,2,0,0);c.fillStyle=B;c.fillRect(0,0,860,495);
+const t=+R.value;$('output').textContent=t;
+text(24,32,['EXACT ANGULAR INCIDENCE','ACTION   S + κT','RADIUS   /   SPLITTING','ACCEPTED PROOF CELLS','RESIDUAL UNCERTAINTY','MINIMUM INFORMATION   /   BITS'][ix],15,G,'left','bold');
+text(833,32,[0,2].includes(ix)?'↔   DRAG TO ROTATE':['','PHYSICAL UNITS','','v = w    /    x = y','LOGARITHMIC AXES','SHARP FRONTIERS'][ix],14,G,'right');
+const f=(x,n=4)=>x.toFixed(n),r=(n)=>Array.from({length:n},(_,i)=>i),curve=(u,a,b,col,d=[],w=3)=>{let p=u(a);for(let j=1;j<=240;j++){let q=u(a+(b-a)*j/240);line(p,q,col,w,d);p=q}};
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+if(ix===0){
+ for(let j=0;j<2;j++){
+ let a=j?639:217,vs=j?D.cuts:D.words,n=vs.length,k=(t-1)%n;
+ let v=vs.map(q=>tr(D.proj.map(b=>q.reduce((s,x,i)=>s+x*b[i],0)),178,a,252));
+ for(let rad of [.34,.67,1]){c.beginPath();c.arc(a,252,178*rad,0,m.PI*2);c.strokeStyle=L;c.stroke()}
+ text(a,66,j?'D    /    16 signs':'W    /    10 axes',20,W,'center');
+ for(let i=0;i<n;i++)for(let h=0;h<i;h++){
+ let z=vs[i].reduce((s,x,l)=>s+x*vs[h][l],0);
+ if((j&&z>.19)||(!j&&m.abs(z)<.01))line(v[i],v[h],i===k||h===k?T:'#427177',i===k||h===k?2.2:.75)
+ }
+ r(n).sort((i,h)=>v[i][2]-v[h][2]).forEach(i=>dot(v[i],i===k?12:7.5+v[i][2]*2,i===k?O:j?T:P));
+ text(a,469,j?'10 proper walls   ·   5 closed':'8 proper walls   ·   1 antipode',16,j?T:P,'center')
+ }
+ line([427,62],[427,455],L)
+ stats([['Scaled price, both','47 / 50'],['W   ·   physical T','9 / 80'],['D   ·   physical T','23 / 128'],['Selected sign',D.cuts[t-1].map(x=>x>0?'+':'−').join('')]])
+}
+if(ix===1){
+ let xx=k=>84+4600*k,yy=z=>431-11100*(z-.009),a=k=>(1+9*k)/80,b=k=>5/512+23*k/128,j=7/172,k=t===4070?j:t/1e5;$('output').textContent=t===4070?'7/172':f(k,5);
+ rect(xx(j),68,xx(.125)-xx(j),363,'#463e30');rect(xx(.125),68,xx(.14)-xx(.125),363,'#15534f');
+ for(let z of [.01,.015,.02,.025,.03,.035,.04]){line([84,yy(z)],[820,yy(z)],'#405458');text(70,yy(z)+5,f(z,3),15,G,'right')}
+ for(let z of [0,.02,.04,.06,.08,.10,.12,.14,.16])text(xx(z),457,f(z,2),15,G,'center')
+ for(let [F,col] of [[a,T],[b,P]]){line([84,yy(F(0))],[820,yy(F(.16))],col,3.5);dot([xx(k),yy(F(k))],7,col)}
+ line([xx(k),66],[xx(k),431],W,1,[4,5]);dot([xx(j),yy(a(j))],7,O)
+ text(121,364,'W',20,T);text(785,85,'D',20,P);text(340,102,'Unresolved endpoint',17,O)
+ text(285,371,'7 / 172',17,O);text(449,482,'Multiplier κ    ·    Teal band marks certified W',15,W,'center')
+ stats([['κ',t===4070?'7/172':f(k,5)],['W',f(a(k),7)],['D',f(b(k),7)],['Difference D − W',f(b(k)-a(k),7)]])
+}
+if(ix===2){
+ let radius=t/1000,p=(u,v)=>m.sqrt(m.max(0,5-2*u*u-((u-1)*v)**2)),mesh=(u,v)=>tr([(u-1.4)*2.2,(v-.5)*1.36,p(u,v)*.7-.57],168,258,257),patch=[];
+ for(let i=0;i<40;i++)for(let j=0;j<20;j++){
+ let u=1+i/50,v=j/20,z=p(u,v),V=[mesh(u,v),mesh(u+.02,v),mesh(u+.02,v+.05),mesh(u,v+.05)];
+ patch.push([V.reduce((s,q)=>s+q[2],0),V,z]);
+ }
+ for(let [_,v,z] of patch.sort((a,b)=>a[0]-b[0]))poly(v,'hsl('+(175+z*19)+' 53% '+(39+z*8)+'%)','#0b4759',.55);
+ curve(v=>mesh(radius,v),0,1,O,[],4)
+ text(40,76,'p  ↑',17,W);text(236,463,'R   1.0 → 1.8     /     q as a fraction of R − 1',15,W,'center')
+ let x=v=>540+256*v,y=a=>410-118*a;
+ rect(540,y(2.8),256,118*2.8,'#173240')
+ for(let i=0;i<256;i++){
+ let z=p(radius,i/256);rect(540+i,y(1+radius),1.1,118*(1+radius-z),'#18685f');rect(540+i,y(z),1.1,z*118,'#644e34')}
+ curve(v=>[x(v),y(p(radius,v))],0,1,T)
+ for(let z of [0,.5,1,1.5,2,2.5]){text(529,y(z)+5,f(z,1),14,G,'right');line([540,y(z)],[796,y(z)],'#ccecec40')}
+ for(let z of [0,.25,.5,.75,1])text(x(z),431,f(z,2),14,G,'center')
+ text(668,461,'Negative split   q / (R − 1)',15,W,'center');text(668,60,'p     /     R = '+f(radius,3),17,W,'center')
+ text(667,y((1+radius+p(radius,0))/2)+4,'Certified',16,W,'center','bold')
+ stats([['R',f(radius,3)],['p required at q = 0',f(p(radius,0))],['p at maximal q',f(p(radius,1))],['Threshold in a','5 / 2']])
+}
+if(ix===3){
+ let x=t/100,colors=['#6388ae','#e1bd80','#dda78a','#df7495','#967ecd','#287d95','#329c92'];
+ let leaves=0;
+ function slice(l,lo,hi){
+  let [a,b,d]=D.tree[l];
+  if(a<5){let z=(lo[a]+hi[a])/2,q=lo.slice(),p=hi.slice();q[a]=z;p[a]=z;
+   if((a<2&&x<z)||(a>2&&z>lo[7-a])||a===2)slice(b,lo,p)
+   if((a<2&&x>=z)||(a>2&&z<hi[7-a])||a===2)slice(d,q,hi)
+  }else{
+   let u=m.max(lo[3],lo[4]),v=m.min(hi[3],hi[4]);if(v<=u)return;
+   let X=60+424*lo[2],Y=418-333*v,w=424*(hi[2]-lo[2]),h=333*(v-u);
+   rect(X,Y,w+.4,h+.4,colors[b>=128?m.floor((a-5)/7):(a-5)%7]);c.strokeStyle='#071f2da0';c.lineWidth=.5;c.strokeRect(X,Y,w,h);leaves++;
+  }
+ }
+ slice(0,[0,0,0,0,0],[1,1,1,1,1]);
+ for(let z of [0,.25,.5,.75,1]){text(49,423-333*z,f(z,2),14,G,'right');text(60+424*z,440,f(2*z-1,1),14,G,'center')}
+ text(61,65,'v   /   determinant fraction',16,W);text(271,470,'Cosine m',16,W,'center');
+ text(540,65,'Dominant branch on slice',16,W);
+ let names=['Trace floor','Positive pole','Negative pole','Large trace','Half difference','Determinant','Four roots'];
+ names.forEach((name,i)=>{rect(542,91+42*i,27,19,colors[i]);text(580,107+42*i,(i+1)+'   '+name,16,W)});
+ text(542,421,leaves+' leaves intersect this section',15,P);text(542,449,'Black lines mark subdivisions',15,G)
+ stats([['Full cube leaves','21,322'],['Mixed certificates','16,891'],['Open leaves','0'],['Selected x = y',f(x,2)]])
+}
+if(ix===4){
+ let x=v=>90+72*v-288,y=v=>85-53*m.log10(v),F=l=>58720256/(58720256+10**l);
+ for(let z=0;z<=6;z++){line([90,y(10**-z)],[810,y(10**-z)],L);text(73,90+53*z,z===0?'1':'10⁻'+'⁰¹²³⁴⁵⁶'[z],16,G,'right')}
+ for(let i=4;i<=14;i++)text(x(i),442,i,16,G,'center')
+ let u=t/10;
+ curve(v=>[x(v),y(F(v))],4,14,T);line([x(u),65],[x(u),420],P,1.5,[4,4]);dot([x(u),y(F(u))],8,P)
+ text(450,477,'log₁₀ of tail slots m',16,W,'center')
+ text(121,194,'Maximum fraction left',18,T);text(121,230,'58,720,256 / (58,720,256 + m)',18,W)
+ text(121,371,'Finer resolution requires more sites',15,G)
+ stats([['Tail slots',m.round(10**u).toExponential(2)],['Fraction left',F(u).toPrecision(4)],['Bound on κ width',(F(u)*(1/8-7/172)).toExponential(3)],['Solved at 7/172','Open']])
+}
+if(ix===5){
+ let p=t/100,H=v=>v>0?-v*m.log2(v):0,h=v=>H(v)+H(1-v),x=z=>79+730*z,y=z=>422-340*z,d=z=>z*p*(1-p);
+ let a=z=>h(p)-h((1-m.sqrt(m.max(0,1-4*d(z))))/2),b=z=>2*h(p)-H(p-d(z))-H(1-p-d(z))-2*H(d(z));
+ for(let z of [0,.2,.4,.6,.8,1]){line([79,y(z)],[809,y(z)],L);text(59,y(z)+6,f(z,1),16,G,'right');text(x(z),446,f(z*26/25*d(1)),15,G,'center')}
+ curve(z=>[x(z),y(a(z))],0,1,T);curve(z=>[x(z),y(b(z))],0,1,P)
+ text(522,91,'Context and one site',17,T);text(522,123,'Two sampled sites',17,P);
+ text(442,479,'Allowed excess above 47/50',16,W,'center')
+ line([x(.5),145],[x(.5),422],G,1,[4,5]);dot([x(.5),y(a(.5))],7,T);dot([x(.5),y(b(.5))],7,P);
+ stats([['Word share',t+'%'],['Cost at zero excess',f(h(p))+' bits'],['Halfway   ·   context',f(a(.5))+' bits'],['Halfway   ·   sites',f(b(.5))+' bits']])
+}
+}
+tabs.forEach(([n],i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>init(i);$('nav').appendChild(b)});
+R.oninput=draw;$('#reset').onclick=()=>init(ix);cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pitch];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag){yaw=drag[2]+.011*(e.clientX-drag[0]);pitch=m.max(-1.4,m.min(1.4,drag[3]+.011*(e.clientY-drag[1])));draw()}};cv.onlostpointercapture=()=>drag=null;init(0)
+</script></html>
