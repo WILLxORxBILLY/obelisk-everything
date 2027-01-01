@@ -167,3 +167,20 @@ Full text: `closure/links/README.md`; page `closure/links/atlas.html`; plate 8; 
 - **Next:** is the act that cuts a link the act that settles its lengths? If so, the reach of run 77 is one new link. No next act, source or chance is derived.
 - **Ellis run 78 rechecked here** (`closure/links/replay.sh`, 9 of 9): "a link of lengths is a link of the start" is not derived; what is needed is that each comparing link is short in lengths, which for one act is H-near itself. Who still acts after a cut decides the reach: everything that ever stood there gives five links; only what stands there now gives one, at a cost to "only those two" unless the law writes over its targets.
 - **Ellis run 77, slices with one tick rerun here (`FULL=1`):** they pass, so every part of `closure/near-rule/replay.sh` now passes on a replay here.
+
+## When an act is a fact (Jan 1, Pusey session, step 290)
+
+For problem 1. It does not force a next act. It says which acts can count as having happened, for those inside a bank that writes over its target.
+- **A hit is a fact just when the actor is other to a third thing that is held** (`checks/ActIsFact.lean`: `fact_iff`). Then the target and the third compare the other way from before.
+- **Without a third it is only a change of names,** and no program tells, now or later (`only_a_name`). Two things alone never make a fact (`two_alone`).
+- **In Origin's rosters:** 3 of the 10 hits among the six residents of rank 6 are only names. A target held beside any of the four rosters always shows its hit.
+- **Supplied:** a place that keeps the earlier answer. Where makers stay and a thing is added, the added thing can be counted, and this does not apply.
+
+## An order rule that makes the experienced share follow the completed one (Jan 1, Pusey session, step 294)
+
+Answers the question at the end of audit section 11, for problem 3.
+- **Yes, there is such a rule, and it reads only the two acts' own pasts:** first come, first served. The act with the earlier younger maker goes first, then the one with the earlier older maker. It keeps to the rounds.
+- **With it every share goes to even at every moment** (`checks/EvenOnTheWay.lean`: `even_on_the_way`), once one whole pass is near enough. Shown near enough for two linked pairs and Origin's four rosters (`checks/LineScan.py`). One pair never settles.
+- **Rules that fail:** one that reads only meaning and depth (section 11's bound), and one where each thing in turn meets all that is there (from even to three to one, again in every round).
+- **Supplied:** the rule, and an order of the start. Without an order of the start the theorem holds under the same condition, but that the condition is met is not shown.
+- **Open:** why that order.

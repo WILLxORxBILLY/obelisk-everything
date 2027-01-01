@@ -1,0 +1,41 @@
+# Step 294. One pair, x and y. Round one makes [x, y] and [y, x]. Round two holds eight acts. In the line, [x, y] comes first and meets x and y, both ways; then [y, x] does.
+# Is which half of round two an act stands in told by what it makes? By the pasts of its makers?
+model Pair {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+word wx = word("X")
+word wy = word("Z")
+xy = other(x, y)
+yx = other(y, x)
+case first = [xy, yx]
+zero = other(x, x)
+read same = compare(zero, first)
+read dx = compare(other(xy, yx), first)
+# the two things of round one mean the same: no comparison tells them apart
+prove force(same, 0, dx, 0)
+# the eight acts in the order of the line
+a1 = other(xy, x)
+a2 = other(x, xy)
+a3 = other(xy, y)
+a4 = other(y, xy)
+a5 = other(yx, x)
+a6 = other(x, yx)
+a7 = other(yx, y)
+a8 = other(y, yx)
+case acts = [a1, a2, a3, a4, a5, a6, a7, a8]
+read byx = compare(x, acts)
+read byy = compare(y, acts)
+read half = [0, 0, 0, 0, 1, 1, 1, 1]
+# what an act makes, compared with x and with y, does not tell the half
+refute covers([byx, byy], half)
+# but it does tell the meaning made: y, y, x, x and again
+read what = [1, 1, 0, 0, 1, 1, 0, 0]
+prove covers([byx, byy], what)
+# the past of the younger maker does: x before y, or y before x, read as the sign of its word
+s1 = enact(enact(wx, wy), "sign")
+s2 = enact(enact(wy, wx), "sign")
+read past = [s1, s1, s1, s1, s2, s2, s2, s2]
+prove covers([past], half)
+# the past of the younger maker alone does not tell what is made
+refute covers([past], what)

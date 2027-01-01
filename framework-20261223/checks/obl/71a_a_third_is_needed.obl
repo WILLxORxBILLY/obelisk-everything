@@ -1,0 +1,153 @@
+# Step 290. Origin's six residents (rank 6, roster E; table from J6 = 36, 20, 11, 4, 2, 1). When is a hit a fact for those who are there?
+# A hit of a on b: b becomes [b, a]. What is read: the target, against everything else that is held, before and after. d is where the two readings differ.
+model Six {
+  port [p1, p2, p3, p4, p5, p6]
+  compare = [[0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0], [1, 1, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0], [0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0]]
+}
+zero = other(p1, p1)
+read none = [0, 0]
+# p1 hits p3. p1 is also other to p6: it shows there
+h1 = turn(p1, p3)
+case t1 = [p3, p3]
+read m1 = compare(other(h1, p3), t1)
+prove force(none, 0, m1, 1)
+case t2 = [p1, p2, p4, p5, p6]
+read d1 = compare(other(h1, p3), t2)
+case t3 = [p1, p2, p4, p5, p6]
+read z1 = compare(zero, t3)
+refute force(z1, 0, d1, 0)
+case t4 = [p1, p1]
+read s1 = compare(other(h1, p3), t4)
+prove force(none, 0, s1, 0)
+# p1 hits p6. p1 is also other to p3: it shows there
+h2 = turn(p1, p6)
+case t5 = [p6, p6]
+read m2 = compare(other(h2, p6), t5)
+prove force(none, 0, m2, 1)
+case t6 = [p1, p2, p3, p4, p5]
+read d2 = compare(other(h2, p6), t6)
+case t7 = [p1, p2, p3, p4, p5]
+read z2 = compare(zero, t7)
+refute force(z2, 0, d2, 0)
+case t8 = [p1, p1]
+read s2 = compare(other(h2, p6), t8)
+prove force(none, 0, s2, 0)
+# p2 hits p3. p2 is also other to p5: it shows there
+h3 = turn(p2, p3)
+case t9 = [p3, p3]
+read m3 = compare(other(h3, p3), t9)
+prove force(none, 0, m3, 1)
+case t10 = [p1, p2, p4, p5, p6]
+read d3 = compare(other(h3, p3), t10)
+case t11 = [p1, p2, p4, p5, p6]
+read z3 = compare(zero, t11)
+refute force(z3, 0, d3, 0)
+case t12 = [p2, p2]
+read s3 = compare(other(h3, p3), t12)
+prove force(none, 0, s3, 0)
+# p2 hits p5. p2 is also other to p3: it shows there
+h4 = turn(p2, p5)
+case t13 = [p5, p5]
+read m4 = compare(other(h4, p5), t13)
+prove force(none, 0, m4, 1)
+case t14 = [p1, p2, p3, p4, p6]
+read d4 = compare(other(h4, p5), t14)
+case t15 = [p1, p2, p3, p4, p6]
+read z4 = compare(zero, t15)
+refute force(z4, 0, d4, 0)
+case t16 = [p2, p2]
+read s4 = compare(other(h4, p5), t16)
+prove force(none, 0, s4, 0)
+# p3 hits p1. p3 is also other to p2, p4: it shows there
+h5 = turn(p3, p1)
+case t17 = [p1, p1]
+read m5 = compare(other(h5, p1), t17)
+prove force(none, 0, m5, 1)
+case t18 = [p2, p3, p4, p5, p6]
+read d5 = compare(other(h5, p1), t18)
+case t19 = [p2, p3, p4, p5, p6]
+read z5 = compare(zero, t19)
+refute force(z5, 0, d5, 0)
+case t20 = [p3, p3]
+read s5 = compare(other(h5, p1), t20)
+prove force(none, 0, s5, 0)
+# p3 hits p2. p3 is also other to p1, p4: it shows there
+h6 = turn(p3, p2)
+case t21 = [p2, p2]
+read m6 = compare(other(h6, p2), t21)
+prove force(none, 0, m6, 1)
+case t22 = [p1, p3, p4, p5, p6]
+read d6 = compare(other(h6, p2), t22)
+case t23 = [p1, p3, p4, p5, p6]
+read z6 = compare(zero, t23)
+refute force(z6, 0, d6, 0)
+case t24 = [p3, p3]
+read s6 = compare(other(h6, p2), t24)
+prove force(none, 0, s6, 0)
+# p3 hits p4. p3 is also other to p1, p2: it shows there
+h7 = turn(p3, p4)
+case t25 = [p4, p4]
+read m7 = compare(other(h7, p4), t25)
+prove force(none, 0, m7, 1)
+case t26 = [p1, p2, p3, p5, p6]
+read d7 = compare(other(h7, p4), t26)
+case t27 = [p1, p2, p3, p5, p6]
+read z7 = compare(zero, t27)
+refute force(z7, 0, d7, 0)
+case t28 = [p3, p3]
+read s7 = compare(other(h7, p4), t28)
+prove force(none, 0, s7, 0)
+# p4 hits p3. p4 is other to nothing else here: no comparison comes out other than before
+h8 = turn(p4, p3)
+case t29 = [p3, p3]
+read m8 = compare(other(h8, p3), t29)
+prove force(none, 0, m8, 1)
+case t30 = [p1, p2, p4, p5, p6]
+read d8 = compare(other(h8, p3), t30)
+case t31 = [p1, p2, p4, p5, p6]
+read z8 = compare(zero, t31)
+prove force(z8, 0, d8, 0)
+case t32 = [p4, p4]
+read s8 = compare(other(h8, p3), t32)
+prove force(none, 0, s8, 0)
+# now hold [p3, p1] as a third. p4 is other to it, and the same hit shows
+c8 = other(p3, p1)
+case t33 = [c8, c8]
+read q8 = compare(other(h8, p3), t33)
+prove force(none, 0, q8, 1)
+# p5 hits p2. p5 is other to nothing else here: no comparison comes out other than before
+h9 = turn(p5, p2)
+case t34 = [p2, p2]
+read m9 = compare(other(h9, p2), t34)
+prove force(none, 0, m9, 1)
+case t35 = [p1, p3, p4, p5, p6]
+read d9 = compare(other(h9, p2), t35)
+case t36 = [p1, p3, p4, p5, p6]
+read z9 = compare(zero, t36)
+prove force(z9, 0, d9, 0)
+case t37 = [p5, p5]
+read s9 = compare(other(h9, p2), t37)
+prove force(none, 0, s9, 0)
+# now hold [p2, p3] as a third. p5 is other to it, and the same hit shows
+c9 = other(p2, p3)
+case t38 = [c9, c9]
+read q9 = compare(other(h9, p2), t38)
+prove force(none, 0, q9, 1)
+# p6 hits p1. p6 is other to nothing else here: no comparison comes out other than before
+h10 = turn(p6, p1)
+case t39 = [p1, p1]
+read m10 = compare(other(h10, p1), t39)
+prove force(none, 0, m10, 1)
+case t40 = [p2, p3, p4, p5, p6]
+read d10 = compare(other(h10, p1), t40)
+case t41 = [p2, p3, p4, p5, p6]
+read z10 = compare(zero, t41)
+prove force(z10, 0, d10, 0)
+case t42 = [p6, p6]
+read s10 = compare(other(h10, p1), t42)
+prove force(none, 0, s10, 0)
+# now hold [p1, p3] as a third. p6 is other to it, and the same hit shows
+c10 = other(p1, p3)
+case t43 = [c10, c10]
+read q10 = compare(other(h10, p1), t43)
+prove force(none, 0, q10, 1)
