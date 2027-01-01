@@ -30,6 +30,12 @@ def rel(p):
     return os.path.relpath(p, REPO)
 
 
+# what never goes into a committed file: the check script looks for these, and the scanner leaves out any quote that holds one
+PRIVATE = {'e-mail address': r'[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}', 'home path': r'/(?:Users|home)/[A-Za-z0-9._-]+',
+           'scratch path': r'/tmp/claude|scratchpad/', 'key or token': r'\b(?:sk-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[bap]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{30,})',
+           'machine name': r'\b[A-Za-z0-9-]+\.local\b'}
+
+
 def git(*a):
     r = subprocess.run(['git', '-C', REPO] + list(a), capture_output=True)
     return r.stdout.decode('utf8', 'replace').rstrip() if r.returncode == 0 else ''  # only the end: 'git status' lines may start with a space

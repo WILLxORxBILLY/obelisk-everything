@@ -379,7 +379,8 @@
   function openEdge(k) {
     const e = edges[k], K = A.EDGE[e.kind], rests = e.kind === 'rests';
     S.sel = null; S.group = { N: new Set([e.source, e.target]), W: new Set([k]) };
-    drawer.open([h('span', { html: A.edgeSVG(e.kind) }), h('h2', {}, K.name.charAt(0).toUpperCase() + K.name.slice(1))], [h('p', { class: 'full' }, K.say), A.section(rests ? 'This claim' : 'From', list([rests ? e.target : e.source])), A.section(rests ? 'uses this one' : 'To', list([rests ? e.source : e.target])), (H.edges[e.source + '>' + e.target] || []).length ? A.section('What later editions changed', H.edges[e.source + '>' + e.target].map((c) => h('div', { class: 'edit' }, h('h4', {}, title(c.version)), A.diff(A.EDGE[c.old].name, A.EDGE[c.new].name)))) : null, A.section('Where this relation is written down', where(e.at))]);
+    const ag = e.kind === 'agrees' && A.reading && A.reading.agree(k);
+    drawer.open([h('span', { html: A.edgeSVG(e.kind) }), h('h2', {}, K.name.charAt(0).toUpperCase() + K.name.slice(1))], [h('p', { class: 'full' }, K.say), A.section(rests ? 'This claim' : 'From', list([rests ? e.target : e.source])), A.section(rests ? 'uses this one' : 'To', list([rests ? e.source : e.target])), ag ? A.section('Is this agreement independent?', h('p', { class: 'full' }, h('b', { style: 'font-weight:640' }, A.reading.verdict(ag.verdict) + '.')), h('p', { class: 'note' }, 'From the record of who read whom. ', h('a', { href: 'lanes.html' }, 'See it drawn'), '.'), ag.tests.map(A.reading.test)) : null, (H.edges[e.source + '>' + e.target] || []).length ? A.section('What later editions changed', H.edges[e.source + '>' + e.target].map((c) => h('div', { class: 'edit' }, h('h4', {}, title(c.version)), A.diff(A.EDGE[c.old].name, A.EDGE[c.new].name)))) : null, A.section('Where this relation is written down', where(e.at))]);
     refresh();
   }
   const light = (hit) => { S.sel = null; S.group = hit.length ? { N: new Set(hit), W: new Set(edges.map((e, i) => (hit.includes(e.source) && hit.includes(e.target) ? i : -1)).filter((i) => i >= 0)) } : null; };
@@ -479,5 +480,5 @@
   /* what is really drawn, for tools/check.py */
   window.atlasCounts = () => ({ nodes2d: svg.querySelectorAll('[data-n]').length, edges2d: svg.querySelectorAll('[data-e]').length, revisions2d: svg.querySelectorAll('.rev').length, rows: twin.querySelectorAll('tbody tr').length, ...(T3 ? { nodes3d: T3.count().cards, edges3d: T3.count().wires, glyphs3d: T3.count().glyphs, revisions3d: T3.count().revised, stats: T3.stage.stats() } : {}) });
   window.atlasReady = document.fonts.ready.then(() => true);
-  window.atlasView = { S, select, camera, setMode, withdraw, T3: () => T3 };
+  window.atlasView = { S, select, camera, setMode, withdraw, openEdge, T3: () => T3 };
 })();

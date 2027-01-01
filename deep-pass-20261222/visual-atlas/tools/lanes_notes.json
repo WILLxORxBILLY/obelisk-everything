@@ -1,0 +1,76 @@
+{
+ "_note": "Agent-written. 'writers' says which lane a writing session belongs to: each entry is one commit, and every commit with the same session line in its message belongs to the same lane. Codex lanes need no entry: their branches do not share commits, apart from the base that the branch name states. 'claims' gives the file behind a claim of the graph that cites no reader record, so that its lane and commit can be found.",
+ "deep": "claude/modest-ramanujan-xt1cwm",
+ "base": "codex/consolidated-20261228",
+ "writers": {
+  "claude/modest-ramanujan-xt1cwm": [
+   "004bfbbd4",
+   "d0e8d39a7",
+   "2c45d0788"
+  ],
+  "claude/obelisk-framework-walkthrough": [
+   "5d8bbb725",
+   "348e38ef6",
+   "0b80fd037"
+  ],
+  "claude/obelisk-algorithm-walkthrough": [
+   "1665b7813"
+  ],
+  "claude/obl-language-walkthrough": [
+   "811120fbe"
+  ],
+  "claude/charming-lamport-jwhw0a": [
+   "254357de4"
+  ],
+  "claude/turok-files": [
+   "80c4821e9"
+  ],
+  "claude/finster-ten-words": [
+   "af428fa80"
+  ],
+  "claude/lincoln-primitive-closure-20270101": [
+   "3f8d14c51"
+  ],
+  "claude/ellis-least-gap-20270101": [
+   "b0eafe164"
+  ]
+ },
+ "claims": {
+  "O1-happen": {
+   "lane": "claude/obelisk-framework-walkthrough",
+   "file": "Happen.lean"
+  }
+ },
+ "_files": "Each place where a lane names a file or a folder of another lane but no commit, read by hand. 'yes': the words show that the lane had it. Otherwise the reason why it does not count.",
+ "files": {
+  "5fe2781eb72d 5d8bbb725099": "It says that the file was not on the remote when it looked.",
+  "5fe2781eb72d 811120fbead3": "It says that the file was not on the remote when it looked.",
+  "811120fbead3 5d8bbb725099": "It says that the file was not on the remote when it looked.",
+  "ed19cf04a8f4 1210858e4092": "yes",
+  "cfe4c4a12af3 a7eb43883dc2": "yes",
+  "5dbbff2bf97d afbf68bd4ced": "yes",
+  "54f08edb9e36 5ddbdd6c5487": "yes",
+  "8bc8d06f901e 254357de45c6": "yes",
+  "0b80fd0374e1 699e3d566906": "yes",
+  "e8958e292c0d 5d8bbb725099": "yes",
+  "e8958e292c0d 1665b7813b59": "yes",
+  "e8958e292c0d 5debe61c2e82": "yes",
+  "770c750dd44a 988daa3b3ea9": "yes",
+  "af428fa80610 5d8bbb725099": "yes",
+  "1bf0a661dee7 3e06954d6306": "yes",
+  "1bf0a661dee7 0718de0bfb81": "yes",
+  "59e05119b45d e8958e292c0d": "yes",
+  "b1af243444e3 f68384304f26": "yes",
+  "d412c188ebbf f68384304f26": "yes",
+  "21f0823988c4 91eb665ace07": "yes",
+  "072acc818198 0718de0bfb81": "yes",
+  "cf2eac38bae8 b2371b26c67a": "yes",
+  "78825b1fb1f5 7cf7ab7467b2": "yes",
+  "2b5d7ff3cabd f68384304f26": "yes",
+  "e1e551728735 43022e8d4799": "yes",
+  "c4ad6090563b e8958e292c0d": "yes",
+  "001d6062b96e 254357de45c6": "yes",
+  "fa16408896f2 0718de0bfb81": "yes",
+  "b0eafe164392 3f8d14c51a3f": "yes"
+ }
+}

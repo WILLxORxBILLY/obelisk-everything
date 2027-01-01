@@ -208,6 +208,135 @@ def encoding_checks():
     same('nothing invented: layouts unchanged when the rows of dag.json are shuffled', '%d of 20' % good, '20 of 20')
 
 
+def lanes_checks():
+    """who read whom, worked out again with other means: plain sets and a count of arrows, where the builder uses bits and a search"""
+    say()
+    say('4e. Who read whom')
+    import base64, shutil
+    from collections import defaultdict, Counter
+    X, notes = read_js('lanes.js'), jload(os.path.join(HERE, 'lanes_notes.json'))
+    rows = lambda f: [l.split('\t') for l in read(os.path.join(ATLAS, 'data', f)).splitlines() if not l.startswith('#')]
+    K, E = rows('lanes-commits.tsv'), rows('lanes-reading.tsv')
+    lane, L = {t[0]: t[1] for t in K}, X['lanes']
+    down = {t[0]: [(p, lane[p] != t[1]) for p in (t[2].split() if len(t) > 2 else [])] for t in K}
+    for x, y, how, *_ in E:
+        if how != 'lists':
+            down[x].append((y, True))
+    need, up = {h: len(v) for h, v in down.items()}, defaultdict(list)
+    for h, v in down.items():
+        for y, s in v:
+            up[y].append((h, s))
+    rank, todo = {h: 0 for h in down}, [h for h, n in need.items() if not n]
+    done = 0
+    while todo:
+        y = todo.pop()
+        done += 1
+        for h, s in up[y]:
+            rank[h] = max(rank[h], rank[y] + s)
+            need[h] -= 1
+            if not need[h]:
+                todo.append(h)
+    same('commits that stand in one order of reading, with no circle', done, len(K))
+    want = [(r, b, c[:9]) for r, b, c, _ in pins()]
+    got = [(p['round'], l['branch'], p['commit']) for l in L for p in l['pins']]
+    same('pinned commits shown, and the lines of PINNED-COMMITS.tsv', Counter(g for g in got if g[0] != 'audit') == Counter(want) and len(want), len(want))
+    full = {h[:9]: h for h in lane}
+    ok('every pinned commit was written by the lane whose branch is pinned, or is the place where that lane starts', all(lane[full[c]] == b for _, b, c in got), [(b, c) for _, b, c in got if lane[full[c]] != b][:3] or '%d pins' % len(got))
+    seq = sorted(lane, key=lambda h: (rank[h], h))
+    ok('ranks shown are the ranks of the tables', [rank[h] for h in seq] == X['ranks'] and [L[i]['branch'] for i in X['of']] == [lane[h] for h in seq], 'highest %d' % max(rank.values()))
+    bad, pasts = [], {}
+    for l in L:
+        for p in l['pins']:
+            c = full[p['commit']]
+            seen, st = {c}, [c]
+            while st:
+                for y, _ in down[st.pop()]:
+                    if y not in seen:
+                        seen.add(y)
+                        st.append(y)
+            pasts[p['commit']] = seen
+            n, top = Counter(lane[h] for h in seen), defaultdict(lambda: -1)
+            for h in seen:
+                top[lane[h]] = max(top[lane[h]], rank[h])
+            b = int.from_bytes(base64.b64decode(p['past']), 'little')
+            direct = defaultdict(int)
+            for x, y, how, *_ in E:
+                if lane[x] == l['branch'] and x in seen:
+                    direct[lane[y]] = max(direct[lane[y]], dict(starts=4, merges=4, names=3, file=3, lists=2)[how])
+            t = [4 if m is l else max(direct[m['branch']], 1 if n[m['branch']] else 0) for m in L]
+            if p['known'] != [n[m['branch']] for m in L] or p['cut'] != [top[m['branch']] for m in L] or {seq[i] for i in range(len(seq)) if b >> i & 1} != seen or p['tight'] != t or p['rank'] != rank[c]:
+                bad.append(p['commit'])
+    ok('the past of every pinned commit: the set, the count for each lane, the highest rank and how direct it is', not bad, bad[:4] or '%d pasts, %d counts' % (len(pasts), len(pasts) * len(L)))
+    last = [l['pins'][-1]['commit'] for l in L]
+    ok('lanes stand in the order of the rank of their last pinned commit, then by name', L == sorted(L, key=lambda l: (l['pins'][-1]['rank'], l['id'].lower())))
+    apart = [(L[i]['id'], L[j]['id']) for i in range(len(L)) for j in range(i) if not pasts[last[i]] & pasts[last[j]]]
+    ok('the sentence "each pair of lanes shares a past" is true', not apart, '%d pairs' % (len(L) * (len(L) - 1) // 2))
+    dag = jload(os.path.join(AUDIT, 'dag.json'))
+    A = X['agree']
+    same('agreements judged, and relations of the kind "agrees" in dag.json', [(a['source'], a['target']) for a in A], [(e['source'], e['target']) for e in dag['edges'] if e['kind'] == 'agrees'])
+    wrong = []
+    for a in A:
+        for t in a['tests']:
+            x, y = full[t['ca']], full[t['cb']]
+            reach = lambda c: pasts.get(c[:9]) or pasts.setdefault(c[:9], walk(down, c))
+            px, py = reach(x), reach(y)
+            say_ = 'same' if lane[x] == lane[y] else 'had' if y in px or x in py else 'earlier' if any(lane[h] == lane[y] for h in px) or any(lane[h] == lane[x] for h in py) else 'shared' if px & py else 'none'
+            ch = t.get('chain') or []
+            links = all(ch[i][1] == ch[i + 1][0] or full[ch[i + 1][0]] in reach(full[ch[i][1]]) for i in range(len(ch) - 1))
+            goal = y if t.get('who') == 'a' else x              # the chain ends at the other commit, or at a later one of its lane that holds it
+            if say_ != t['say'] or not links or (t['say'] == 'had' and not (ch and lane[full[ch[-1][1]]] == lane[goal] and goal in reach(full[ch[-1][1]]))):
+                wrong.append((a['source'], a['target'], t['a'], t['b'], t['say'], say_))
+    ok('every comparison of an agreement says what the sets say, and its chain leads to the other side', not wrong, wrong[:3] or '%d comparisons' % sum(len(a['tests']) for a in A))
+    rk = ['none', 'shared', 'earlier', 'same', 'had']
+    ok('no agreement is shown as more independent than its most dependent comparison', all(a['tests'] and a['verdict'] == max((t['say'] for t in a['tests']), key=rk.index) for a in A), dict(Counter(a['verdict'] for a in A)))
+    ok('each place where a lane names a file, but no commit, was read by hand', all(notes['files'].get('%s %s' % (r[0], r[1])) == 'yes' for r in E if r[2] == 'file'), '%d places, and %d left out with a reason' % (sum(r[2] == 'file' for r in E), sum(v != 'yes' for v in notes['files'].values())))
+    with tempfile.TemporaryDirectory() as d:
+        os.mkdir(os.path.join(d, 'data'))
+        for f in ('claims.js', 'meta.js', 'lanes-files.tsv'):
+            shutil.copy(os.path.join(ATLAS, 'data', f), os.path.join(d, 'data', f))
+        r = random.Random(3)
+        for f in ('lanes-commits.tsv', 'lanes-reading.tsv'):
+            l = read(os.path.join(ATLAS, 'data', f)).splitlines()
+            head, body = [x for x in l if x.startswith('#')], [x for x in l if not x.startswith('#')]
+            r.shuffle(body)
+            open(os.path.join(d, 'data', f), 'w', encoding='utf8').write('\n'.join(head + body) + '\n')
+        q = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'build_lanes.py')], env={**os.environ, 'ATLAS_DIR': d}, capture_output=True, text=True)
+        ok('nothing invented: the same view when the rows of both tables are shuffled', q.returncode == 0 and read(os.path.join(d, 'data', 'lanes.js')) == read(os.path.join(ATLAS, 'data', 'lanes.js')), q.stderr[-200:])
+    clone = os.environ.get('ATLAS_LANES_GIT')
+    if clone and '--fast' not in sys.argv:
+        g = subprocess.Popen(['git', '-C', clone, 'cat-file', '--batch', '--buffer'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
+        import threading
+        R = [r for r in E if r[2] in ('names', 'lists', 'file')]
+        threading.Thread(target=lambda: (g.stdin.write(''.join('%s:%s\n' % (r[0], r[3]) for r in R).encode()), g.stdin.close()), daemon=True).start()
+        lost = []
+        for r in R:
+            h = g.stdout.readline().split()
+            t = g.stdout.read(int(h[2])).decode('utf8', 'replace') if len(h) == 3 and h[1] == b'blob' else ''
+            g.stdout.read(1) if t else None
+            s = (t.split('\n') + [''] * int(r[4]))[int(r[4]) - 1]
+            if not (r[1][:7] in s if r[2] != 'file' else re.search(r'20261\d{3}|new/', s)):
+                lost.append(r[:5])
+        ok('every named commit stands in the file and the line that the table gives, looked up again in git', not lost, lost[:2] or '%d places' % len(R))
+        par = {l.split(' ')[0][:12]: [p[:12] for p in l.split(' ')[1:]] for l in subprocess.run(['git', '-C', clone, 'log', '--format=%H %P', *[h for h in last]], capture_output=True, text=True).stdout.splitlines()}
+        ok('every start and every merge is a parent in git', all(r[1] in par.get(r[0], [r[1]]) for r in E if r[2] in ('starts', 'merges')) and all(r[0] in par for r in E if r[2] in ('starts', 'merges')), '%d places' % sum(r[2] in ('starts', 'merges') for r in E))
+    else:
+        say('  note the places of reading were not looked up again in git: set ATLAS_LANES_GIT to a clone that holds the lanes\' branches')
+    t = read(os.path.join(ATLAS, 'plates', 'lanes.svg'))
+    m = re.search(r'data-object="table" data-rows="(\d+)" data-fills="(\d+)" data-lists="(\d+)"', t)
+    same('lanes.svg: rows, filled cells, bare lists', [int(v) for v in m.groups()], [len(L), sum(k > 0 and i != j for i, l in enumerate(L) for j, k in enumerate(l['pins'][-1]['known'])), sum(v == 2 for l in L for v in l['pins'][-1]['tight'])])
+    same('lanes.svg: agreements listed', len(re.findall(r'data-agree="', t)), len(A))
+
+
+def walk(down, c):
+    seen, st = {c}, [c]
+    while st:
+        for y, _ in down[st.pop()]:
+            if y not in seen:
+                seen.add(y)
+                st.append(y)
+    return seen
+
+
 def algebra_checks():
     say()
     say('4c. The algebra exhibits')
@@ -331,6 +460,9 @@ def page_checks(dag):
     ok('claims: all 18 glyphs of role and recheck differ by shape alone, in one ink', e['glyphs'][0] > .1, 'least difference %.0f%% of the ink (%s, %s)' % (100 * e['glyphs'][0], *e['glyphs'][1:]))
     ok('claims: the five kinds of relation differ by shape alone', e['ties'][0] > .2, 'least difference %.0f%% of the ink (%s, %s)' % (100 * e['ties'][0], *e['ties'][1:]))
     algebra_page(P['algebra'])
+    lanes_page(P['lanes'])
+    g = read_js('lanes.js')['agree']
+    same('claims: each line of the kind "agrees" says whether its two sides are independent', [(a, b, t.startswith('Not independent')) for a, b, t in e['agree']], [(a['source'], a['target'], a['verdict'] != 'none') for a in g])
     c = P['claims']['counts']
     for k, w in (('nodes2d', 'nodes'), ('nodes3d', 'nodes'), ('rows', 'nodes'), ('edges2d', 'edges'), ('edges3d', 'edges')):
         same('claims: %s drawn' % {'nodes2d': 'claims on the plate', 'nodes3d': 'claims in 3D', 'rows': 'rows in the table twin', 'edges2d': 'relations on the plate', 'edges3d': 'relations in 3D'}[k], c[k], len(dag[w]))
@@ -348,6 +480,26 @@ def page_checks(dag):
     for k in P['claims']['keys']:
         want = {'Enter on a claim opens its panel': 'Shares even out', 'Escape closes it': 'false', 'Slash opens search and typing finds a claim': 'stopped world', 'Enter in search opens the claim': 'stopped world'}[k['name']]
         ok('claims, keyboard: ' + k['name'], want in str(k['got']), str(k['got'])[:90])
+
+
+def lanes_page(p):
+    X = read_js('lanes.js')
+    L, c, q = X['lanes'], p['counts'], p['probe']
+    same('lanes: lanes in the table, in the list and as threads', [c['lanes'], c['rows'], c['three']['threads']], [len(L)] * 3)
+    same('lanes: filled cells and bare lists in the table', [c['cells'], c['lists']], [sum(k > 0 and i != j for i, l in enumerate(L) for j, k in enumerate(l['pins'][-1]['known'])), sum(v == 2 for l in L for v in l['pins'][-1]['tight'])])
+    same('lanes: beads in 3D, one for each pinned commit', c['three']['beads'], sum(len(l['pins']) for l in L))
+    same('lanes: dark threads and lines of the chosen commit in 3D', [q['one']['drawn']['past'][0], q['one']['drawn']['ties']], [q['one']['want']['past'], q['one']['want']['ties']])
+    same('lanes: two chosen commits in 3D, filled and outlined threads', q['two']['drawn'], q['two']['want'])
+    ok('lanes: nothing hidden. Every single change of a fact changes exactly its own cell', not q['changed']['miss'] and q['changed']['tried'] > 60, q['changed']['miss'][:3] or '%d changes tried' % q['changed']['tried'])
+    s = q['sets']
+    ok('lanes: the page counts each past right, and says of two commits what the sets say', not (s['bad'] or s['top'] or s['off']) and s['pairs'] == 400, '%d pasts; %d pairs of commits: %s' % (s['pins'], s['pairs'], s['verdicts']))
+    a = X['agree']
+    same('lanes: agreements in the panel', [q['agree']['rows'], q['agree']['said']], [len(a), '%d agreements, %s independent' % (len(a), sum(v['verdict'] == 'none' for v in a) or 'none')])
+    ok('lanes: drawing budget', c['stats']['calls'] <= 90 and c['stats']['triangles'] <= 900000, '%d draw calls, %d triangles' % (c['stats']['calls'], c['stats']['triangles']))
+    bad = [h for h in p['hover'] if h['want'] != h['got']]
+    ok('lanes: pointing at a bead finds its lane', p['hover'] and not bad, bad or '%d of %d' % (len(p['hover']), len(p['hover'])))
+    for k in p['keys']:
+        ok('lanes, keyboard: ' + k['name'], {'Arrow keys read out a cell of the table': 'reading report-parity', 'Enter opens the places of that cell': 'finster ten words reading report-parity', 'Search opens the agreements': 'agreements'}[k['name']] in str(k['got']), k['got'])
 
 
 def algebra_page(p):
@@ -380,7 +532,7 @@ def algebra_page(p):
 def privacy():
     say()
     say('6. Privacy and scope')
-    pats = {'e-mail address': r'[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}', 'home path': r'/(?:Users|home)/[A-Za-z0-9._-]+', 'scratch path': r'/tmp/claude|scratchpad/', 'key or token': r'\b(?:sk-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[bap]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{30,})', 'machine name': r'\b[A-Za-z0-9-]+\.local\b'}
+    pats = PRIVATE
     allow = re.compile(r'@(?:types|import|media|font-face|page|keyframes|example\.com)')
     seen, n = [], 0
     for d, _, fs in os.walk(ATLAS):
@@ -392,7 +544,7 @@ def privacy():
             n += 1
             for k, pat in pats.items():
                 for m in re.finditer(pat, t):
-                    if f in ('check.py',) or allow.search(m.group(0)):
+                    if f in ('check.py', 'common.py') or allow.search(m.group(0)):
                         continue
                     seen.append('%s in %s: %s' % (k, os.path.relpath(p, ATLAS), m.group(0)[:3] + '...'))
     ok('no e-mail address, home path, scratch path, machine name or key in any text file', not seen, '; '.join(seen[:8]) or '%d files' % n)
@@ -414,6 +566,7 @@ def main():
     dag = data_checks()
     encoding_checks()
     algebra_checks()
+    lanes_checks()
     if full:
         page_checks(dag)
     privacy()

@@ -1,2 +1,2 @@
 /* Result of tools/check.py. Built by tools/build.py. Do not edit. */
-window.ATLAS=window.ATLAS||{};ATLAS.checks={"passed":180,"failed":0,"summary":"180 checks ran on the last build; all passed."};
+window.ATLAS=window.ATLAS||{};ATLAS.checks={"passed":218,"failed":0,"summary":"218 checks ran on the last build; all passed."};

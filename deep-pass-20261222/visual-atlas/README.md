@@ -17,6 +17,7 @@ Billy, 1 January 2027: "ALL COLORS AND REPRESENTATIONS MUST HAVE MATHEMATICAL OR
 |---|---|
 | `index.html` | The verdict, the four obligations, the views, the key, and what it was all built from |
 | `claims.html` | The claim graph, in 3D and as a plate. What rests on what. Withdraw a premise and see which claims lose it |
+| `lanes.html` | Who read whom before writing. Every lane is a thread, and a table holds the same facts. Choose a commit and see its past. Choose two and see what they share |
 | `algebra.html` | Five objects you can work by hand: the cover, the sixteen ways two contacts can meet, the quarter turns, the half twist, the odd ring |
 | `models/` | The same five objects as GLB, STEP and STL |
 | `plates/` | Print sheets as SVG and PDF, with a key and a title block |
@@ -33,6 +34,13 @@ More views are planned in `ROADMAP.md`. Changes are in `CHANGELOG.md`.
 - **A triangle with a number** marks a claim that later editions changed. Its panel shows the old text beside the new, and the audit findings that name it.
 - **Reading rounds are collection metadata.** There is no clock in Obelisk, and no view draws time as part of the theory.
 
+**Reading**
+- **A commit's hash cannot be known before the commit exists.** So a lane that writes down another lane's hash came after it. That gives an order with no clock.
+- **Height is the number of hand-overs** from lane to lane in the longest chain that leads to a commit.
+- **The dark part of a thread** lies in the past of the chosen commit, and so does everything under the edge line.
+- **In the table**, the height of a fill is the share of a lane that the reader had. The darkness says how direct the record is.
+- **Two commits are independent** only if neither is in the past of the other and the two pasts share nothing. No two lanes pass this test.
+
 **Algebra**
 - **White is +1, black is −1, grey has no sign.** A sign always names its reference.
 - **A black rod** joins two things that are other. **A bar with two beads** is one signed act with its two literal acts. **A coin** is the sign of going round a loop once.
@@ -47,6 +55,8 @@ python3 tools/check.py   # counts, quotes, roles, history, places, colours, alge
 - `tools/build_data.py` reads `../joint-audit-20270101/dag.json`, the reader records, the pins and the audit text. It keeps them word for word.
 - `tools/layout_claims.py` computes the place of every claim and routes the wires. The same data gives the same plate, in any order.
 - `tools/claims_notes.json` holds my short labels, and how far each claim was rechecked here. A new claim without an entry fails the check.
+- `tools/scan_lanes.py GIT_DIR` reads the lanes' own git history and writes two tables, `data/lanes-commits.tsv` and `data/lanes-reading.tsv`. It needs a clone that holds the lanes' branches, and it runs only when the pin list changes. `tools/build_lanes.py` computes the rest from the two tables.
+- `tools/lanes_notes.json` says which session writes for which lane, and holds my reading of each place where a lane names a file but no commit.
 - `tools/algebra.py` computes the five objects exactly, with integers, and writes one geometry file. `tools/algebra_notes.json` holds their texts, conditions and sources.
 - `tools/palette.py --write` computes the colours from the contract and writes them into the style sheet.
 - `tools/kit/` is the source of the 3D kit. `tools/kit/build.sh NODE_DIR` bundles it with three.js into `assets/kit.js`.
@@ -59,9 +69,12 @@ python tools/render_cycles.py stills algebra light 56 1680         # path-traced
 ```
 The checks fail if a CAD file or a picture is older than the geometry.
 
+To look up every place of reading again in git, set `ATLAS_LANES_GIT` to the clone before you run the checks.
+
 Building the pictures needs Node and Chromium with Playwright. Opening the pages needs neither.
 
 ## Limits
 - The atlas shows the record. It adds no mathematics and raises no evidence role. What `tools/algebra.py` computes again checks the pictures, not the claims.
 - The short labels are mine. The full label of `dag.json`, with its conditions, is always in the tooltip, the panel, the table and the print plate.
+- The record of reading shows what a lane names. It does not show how closely something was read, or what was read and never named. Files over 1 MB were not searched.
 - The links to source lines go to GitHub, so they need a connection and access to this repository.

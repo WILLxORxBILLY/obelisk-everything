@@ -72,6 +72,11 @@ FAULTS = [
     ('a hidden sign is claimed at rank two', edit('algebra.js', lambda o: o['exhibits']['cross']['rows'][9].update(first=[8, 'UV', 'VU'])), 'hidden sign exactly at rank one'),
     ('a CAD file is older than the geometry', edit('algebra.js', lambda o: o['exhibits']['ring']['groups'][0]['data'][0].__setitem__(0, 1.5)), 'made from the present geometry'),
     ('a condition is dropped from an exhibit', edit('algebra.js', lambda o: o['notes']['ring'].update(conditions=[])), 'names its conditions'),
+    ('a lane\'s past is cut short', edit('lanes.js', lambda o: o['lanes'][28]['pins'][-1]['known'].__setitem__(40, 12)), 'the past of every pinned commit'),
+    ('a reading is dropped from the table', text('data/lanes-reading.tsv', 'af428fa80610\t5d8bbb725099\tfile', '# af428fa80610\t5d8bbb725099\tfile'), 'the past of every pinned commit'),
+    ('an agreement is shown as independent', edit('lanes.js', lambda o: o['agree'][3].update(verdict='none')), 'more independent than'),
+    ('one comparison hides that a lane had the other', edit('lanes.js', lambda o: o['agree'][0]['tests'][0].update(say='shared')), 'says what the sets say'),
+    ('a named file counts although nobody read the place', text('data/lanes-reading.tsv', '59e05119b45d\te8958e292c0d\tfile', '59e05119b45d\t811120fbead3\tfile'), 'was read by hand'),
     ('a home path slips in', text('index.html', '</body>', '<!-- /' + 'Users/someone/x --></body>'), 'no e-mail address'),
     ('a claim vanishes from the print plate', text('plates/claims.svg', 'data-n="R5-any"', 'data-x="R5-any"'), 'claims.svg: claims drawn'),
 ]
@@ -87,7 +92,7 @@ def run(f):
                 os.symlink(os.path.join(ATLAS, 'models', f), os.path.join(d, 'models', f))
         if damage:
             damage(d)
-        r = subprocess.run([sys.executable, '-I', os.path.join(H, 'check.py'), '--no-pages'], capture_output=True, text=True, env={**os.environ, 'ATLAS_DIR': d})
+        r = subprocess.run([sys.executable, '-I', os.path.join(H, 'check.py'), '--no-pages'], capture_output=True, text=True, env={k: v for k, v in {**os.environ, 'ATLAS_DIR': d}.items() if k != 'ATLAS_LANES_GIT'})
         fails = [l for l in r.stdout.splitlines() if l.startswith('  FAIL')]
         good = (r.returncode == 1 and any(expect in l for l in fails)) if damage else (r.returncode == 0)
         return good, name, (fails or ['no failure reported'])[0].strip()[:110] if damage else 'passes'

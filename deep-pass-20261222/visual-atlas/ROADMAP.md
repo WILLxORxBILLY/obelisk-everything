@@ -8,12 +8,12 @@ Agent-written. Most valuable first. New data from the deep pass always comes bef
 | 2 | Claim graph, 3D and plate linked, with premise withdrawal | done |
 | 3 | The encoding contract: every colour and mark stands for one fact, tested by script | done for all built views |
 | 4 | The algebra as solid objects, with GLB, STL and STEP, a path-traced picture and a print plate | done, first version |
-| 5 | Who read whom: pins and citations per round, and a test of independence for each agreement | next |
-| 6 | Twin worlds for O1 to O4, each with the least known addition that tells them apart | |
+| 5 | Who read whom: an order of reading without a clock, and a test of independence for each agreement | done, first version |
+| 6 | Twin worlds for O1 to O4, each with the least known addition that tells them apart | next |
 | 7 | Shares in the simplex: orders that even out, orders that end anywhere, limit sets | |
 | 8 | Every record on one map: local embeddings, UMAP, search, lasso | |
 | 9 | Corrections: what each later round and audit changed, old text beside new | |
-| 10 | Print plates for every view | claims and algebra done |
+| 10 | Print plates for every view | claims, reading and algebra done |
 
 ## More algebra, later
 - The 15,625 four-mark sign charts, and why exactly 153 have a trivial kernel.

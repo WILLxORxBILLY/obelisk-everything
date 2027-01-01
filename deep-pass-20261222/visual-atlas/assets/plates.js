@@ -68,6 +68,36 @@
       S.push(block(W - pad - 440, H - 216 - 44, { title: 'The algebra as solid objects', source: 'tools/algebra.py, exact integer arithmetic; claims from ' + src.file, sum: 'sha256 ' + src.sha256, counts: Object.keys(V).map((k) => `${X.notes[k].name.toLowerCase()} ${X.exhibits[k].groups.reduce((n, g) => n + g.data.length, 0)}`).join(', ') + ' parts' }));
       const mm = 594;
       return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${mm}mm" height="${f((mm * H) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>The algebra as solid objects</title><desc>${esc(sub)}</desc><rect width="100%" height="100%" fill="#fff"/>${plain(S.join('\n'))}</svg>`, mm: [mm, f((mm * H) / W)] };
+    },
+    /* who read whom: the reading table, one commit with its past, and the agreements */
+    lanes: () => {
+      const X = D.lanes, R = A.reading, W = 1760, H = 1408, pad = 44, S = [], body = (t, x, y, w, n, size, c) => { const l = A.wrap(t, `400 ${size}px 'Inter Atlas'`, w, n); l.forEach((q, i) => S.push(T(x, y + i * (size + 3), q, size, { c: c || 'ink-2' }))); return y + l.length * (size + 3); };
+      const sub = `${X.lanes.length} lanes and ${A.fmt(X.commits)} commits. Who names whose commit gives an order of reading, and no clock is used. Every lane had other lanes in its past, and each pair of lanes shares a past. So no agreement between them is independent.`;
+      S.push(T(pad, 46, 'Who read whom before writing', 30, { w: 660 }), ...A.wrap(sub, "400 15px 'Inter Atlas'", W - 2 * pad, 2).map((t, i) => T(pad, 70 + i * 19, t, 15, { c: 'ink-2' })));
+      const t = A.readingTable({ cell: 19.2, font: 11, left: 176, top: 160, col }), rx = pad + t.w + 30, rw = W - pad - rx;
+      S.push(`<g data-object="table" data-rows="${t.counts.rows}" data-fills="${t.counts.fills}" data-lists="${t.counts.lists}" transform="translate(${pad} 92)">${t.svg}</g>`);
+      const best = X.lanes.map((l, i) => i).filter((i) => R.last(i).round !== 'audit').reduce((a, b) => (R.last(b).rank > R.last(a).rank ? b : a)), p = R.last(best), th = A.threadsDrawing(best, p, { w: rw, h: 372, col });
+      S.push(T(rx, 122, `The past of one commit: ${X.lanes[best].id}, ${p.commit}`, 14, { w: 640 }));
+      let y = body(`Across: the lanes, in the order of the table. Up: hand-overs before a commit. Dark: what lay in its past, ${R.others(p, best)} of ${X.lanes.length - 1} other lanes. Lines: what it holds itself (whole) or names (broken).`, rx, 139, rw, 3, 10.4);
+      S.push(`<g data-object="threads" data-threads="${th.counts.threads}" data-beads="${th.counts.beads}" data-past="${th.counts.past}" transform="translate(${f(rx)} ${f(y - 4)})">${th.svg}</g>`);
+      y += 372 + 24;
+      const by = new Map(D.claims.nodes.map((n) => [n.id, n])), cutTo = (s) => (s.length > 134 ? s.slice(0, 133) + '\u2026' : s);
+      S.push(T(rx, y, `${X.agree.length} agreements in the claim graph, ${X.agree.filter((a) => a.verdict === 'none').length || 'none'} independent`, 14, { w: 640 }));
+      y = body('For each, the lanes on its two sides, and what the record says.', rx, y + 17, rw, 1, 10.4) + 4;
+      for (const a of X.agree) {
+        const q = a.tests.find((u) => u.say === a.verdict), [m, n] = q.who === 'b' ? ['b', 'a'] : ['a', 'b'], c = q.chain && q.chain[0];
+        S.push(`<g data-agree="${a.source}>${a.target}">${T(rx, y, A.wrap(`${by.get(a.source).short} ~ ${by.get(a.target).short}`, "560 9.6px 'Inter Atlas'", rw - 4, 1)[0], 9.6, { w: 560 })}${T(rx, y + 11, cutTo(a.verdict === 'same' ? `One lane, ${X.lanes[q.la].id}, agreeing with itself` : `${X.lanes[q['l' + m]].id} had ${X.lanes[q['l' + n]].id} ${q['c' + n]} before it wrote ${q['c' + m]}${c ? `: ${c[0]}${c[3] ? ':' + c[3] + ':' + c[4] : ' ' + c[2]}` : ''}`), 7.6, { m: 1, c: 'ink-2' })}</g>`);
+        y += 23.6;
+      }
+      const ky = 92 + t.h + 26;
+      S.push(T(pad, ky, 'What each mark stands for', 13, { w: 640 }));
+      const V = D.encodings.views.lanes.filter((r) => !/Skin|3D/.test(r.look)), cw = (rx - pad - 30) / 4;
+      let col_ = 0, yy = ky + 19;
+      for (const r of V) { const need = 17 + 13 * Math.min(3, A.wrap(r.fact, "400 9.6px 'Inter Atlas'", cw - 18, 3).length); if (yy + need > H - 20) { col_++; yy = ky + 19; } S.push(T(pad + col_ * cw, yy, r.look, 10.6, { w: 600 })); yy = body(r.fact, pad + col_ * cw, yy + 12.5, cw - 18, 3, 9.6) + 7; }
+      const src = D.meta.sources.find((q) => q.file.endsWith('PINNED-COMMITS.tsv'));
+      S.push(block(W - pad - 440, H - 216 - 30, { title: 'Who read whom before writing', source: 'the lanes\u2019 own git history, tools/scan_lanes.py; pins from ' + src.file, sum: 'sha256 ' + src.sha256, counts: `${X.lanes.length} lanes, ${A.fmt(X.commits)} commits, ${A.fmt(X.readings)} places of reading` }));
+      const mm = 594;
+      return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${mm}mm" height="${f((mm * H) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>Who read whom before writing</title><desc>${esc(sub)}</desc><rect width="${W}" height="${H}" fill="${col('surface')}"/>${plain(S.join(''))}</svg>`, mm: [mm, f((mm * H) / W)] };
     }
   };
   const q = new URLSearchParams(location.search);

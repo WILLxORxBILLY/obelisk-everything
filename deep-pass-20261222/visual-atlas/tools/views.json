@@ -70,6 +70,68 @@
   ]
  },
  {
+  "id": "lanes",
+  "page": "lanes.html",
+  "stills": [
+   {
+    "w": 1680,
+    "h": 950,
+    "query": "panes=3d&unroll=0.72",
+    "clip": {
+     "x": 0,
+     "y": 230,
+     "width": 1680,
+     "height": 720
+    },
+    "out": 1680
+   }
+  ],
+  "plates": [
+   {
+    "name": "lanes",
+    "page": "plate.html?p=lanes"
+   }
+  ],
+  "probe": "PROBES.lanes()",
+  "hues": [
+   "",
+   "atlasView.choose(atlasView.idOf(28,7),'two',true)",
+   "atlasView.openAgree()"
+  ],
+  "hover": "(()=>{const t=atlasView.T3(),L=ATLAS.lanes.lanes;return [[1,0],[19,3],[28,5]].map(([i,k])=>{const [x,y]=t.where(i+'.'+k);return {x,y,want:L[i].id}})})()",
+  "keys": [
+   {
+    "focus": "#stage2 svg"
+   },
+   {
+    "press": "ArrowRight",
+    "wait": 80,
+    "name": "Arrow keys read out a cell of the table",
+    "read": "document.querySelector('[aria-live]').textContent"
+   },
+   {
+    "press": "Enter",
+    "wait": 300,
+    "name": "Enter opens the places of that cell",
+    "read": "document.querySelector('#drawer h2').textContent"
+   },
+   {
+    "press": "/",
+    "wait": 100
+   },
+   {
+    "type": "agreements",
+    "wait": 120
+   },
+   {
+    "press": "Enter",
+    "wait": 300,
+    "name": "Search opens the agreements",
+    "read": "document.querySelector('#drawer h2').textContent"
+   }
+  ]
+ },
+ {
   "id": "algebra",
   "page": "algebra.html",
   "probe": "PROBES.algebra()",

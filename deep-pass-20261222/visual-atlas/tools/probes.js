@@ -38,6 +38,9 @@ window.PROBES = {
       v.select('R1-adv');
       out.quotes = [...document.querySelectorAll('#drawer .rec')].map((e) => [e.dataset.rec, (e.querySelector('blockquote') || {}).textContent]);
       v.select(null);
+      /* every line of the kind "agrees" says whether its two sides are independent */
+      out.agree = C.edges.map((e, i) => [e, i]).filter(([e]) => e.kind === 'agrees').map(([e, i]) => { v.openEdge(i); const s = [...document.querySelectorAll('#drawer section')].find((x) => /independent/.test(x.querySelector('h3').textContent)); return [e.source, e.target, s ? s.querySelector('b').textContent : '']; });
+      v.select(null);
       return out;
     })();
   },
@@ -82,6 +85,49 @@ window.PROBES = {
     out.band = [0, 1].map((b) => [0, 6, 12].map((k) => V.made.band.test.at(b, k)[0]));
     V.select('cover', true);
     V.stage.settle();
+    return out;
+  },
+
+  /* who read whom: does the table obey the contract, and does the page say what the exact sets say? */
+  lanes() {
+    const A = Atlas, X = ATLAS.lanes, R = A.reading, L = X.lanes, N = L.length, V = atlasView, out = {};
+    const cells = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.innerHTML = A.readingTable({}).svg; const m = new Map(); s.querySelectorAll('[data-c],[data-l]').forEach((e) => { const k = e.dataset.c || e.dataset.l; m.set(k, (m.get(k) || '') + e.outerHTML); }); return m; };
+    /* nothing hidden: change one fact of one cell, and exactly that cell changes */
+    const base = cells(), miss = [];
+    let seed = 5, tried = 0;
+    const rnd = (n) => (seed = (seed * 16807) % 2147483647) % n;
+    for (let u = 0; u < 90; u++) {
+      const i = rnd(N), j = rnd(N), p = R.last(i);
+      if (i === j) continue;
+      const k0 = p.known[j], t0 = p.tight[j];
+      if (u % 2) p.known[j] = k0 === L[j].n ? 0 : L[j].n; else if (k0) p.tight[j] = { 4: 3, 3: 1, 2: 3, 1: 4 }[t0]; else p.tight[j] = t0 === 2 ? 0 : 2;
+      const now = cells(), d = [...new Set([...now.keys(), ...base.keys()])].filter((k) => now.get(k) !== base.get(k));
+      tried++;
+      if (d.length !== 1 || d[0] !== i + ',' + j) miss.push([i, j, k0, t0, d.length]);
+      p.known[j] = k0; p.tight[j] = t0;
+    }
+    out.changed = { tried, miss };
+    /* the sets: counts of each past by lane, and the meeting of two pasts, against a count bit by bit */
+    const bits = (p) => { const s = atob(p.past), o = []; X.of.forEach((l, i) => { if ((s.charCodeAt(i >> 3) >> (i & 7)) & 1) o.push(i); }); return o; };
+    const pins = L.flatMap((l, i) => l.pins.map((p, k) => ({ i, k, p, b: bits(p) })));
+    out.sets = { pins: pins.length, bad: 0, top: 0, pairs: 0, off: 0, verdicts: {} };
+    for (const c of pins) { const n = L.map(() => 0), t = L.map(() => -1); c.b.forEach((i) => { n[X.of[i]]++; t[X.of[i]] = Math.max(t[X.of[i]], X.ranks[i]); }); if (n.some((v, j) => v !== c.p.known[j])) out.sets.bad++; if (t.some((v, j) => v !== c.p.cut[j])) out.sets.top++; }
+    for (let u = 0; u < 400; u++) {
+      const a = pins[rnd(pins.length)], b = pins[rnd(pins.length)], s = new Set(b.b), both = a.b.filter((i) => s.has(i)).length, r = R.compare(a.i, a.p, b.i, b.p), inA = a.b.includes(b.p.bit), inB = s.has(a.p.bit);
+      const want = a.i === b.i ? 'same' : inA || inB ? 'had' : a.b.some((i) => X.of[i] === b.i) || b.b.some((i) => X.of[i] === a.i) ? 'earlier' : both ? 'shared' : 'none';
+      out.sets.pairs++; out.sets.verdicts[r.verdict] = (out.sets.verdicts[r.verdict] || 0) + 1;
+      if (r.verdict !== want || r.sum !== both || r.only[0] !== a.b.length - both || r.only[1] !== b.b.length - both) out.sets.off++;
+    }
+    /* the picture of the chosen commit, and of two */
+    const T3 = V.T3();
+    V.choose(V.S.one, 'one'); T3.stage.settle();
+    const P = (s) => { const [i, k] = s.split('.').map(Number); return L[i].pins[k]; };
+    out.one = { drawn: T3.count(), want: { past: P(V.S.one).cut.filter((c) => c >= 0).length, ties: P(V.S.one).ties.length } };
+    V.choose(V.idOf(28, L[28].pins.length - 1), 'two'); T3.stage.settle();
+    out.two = { drawn: T3.count().past, want: [V.S.one, V.S.two].map((s) => P(s).cut.filter((c) => c >= 0).length) };
+    V.S.two = null; V.choose(V.S.one, 'one'); T3.stage.settle();
+    V.openAgree();
+    out.agree = { said: document.querySelector('#drawer h2').textContent, rows: document.querySelectorAll('#drawer .ag').length };
     return out;
   }
 };

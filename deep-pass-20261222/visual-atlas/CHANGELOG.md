@@ -2,6 +2,17 @@
 
 Agent-written. Newest first.
 
+## 5. Who read whom before writing
+- `lanes.html`: 43 lanes and 2,950 commits, in the order of reading. The order comes from who names whose commit, and no clock is used. 6,283 places, each with its commit, file and line.
+- What it shows: every lane had other lanes in its past, and each of the 903 pairs of lanes shares a past.
+- Each of the 24 "agrees" relations of the claim graph is now judged. In 23, one side had the other's commit before it wrote. In one, a lane agrees with itself. None is independent. The claims page says so on each such line, with the exact places.
+- 3D: a ring of threads that unrolls into a drawing. Choose a commit, and its past turns dark. Choose two, and the overlap is what they share.
+- The reading table, a list, a print plate, and a picture for the home page.
+- Three errors of mine, found while I checked this view and repaired before it was published:
+  - My first scan found that one lane, "finster ten words", had read nobody. Its own text says that it uses a file of the framework lane, without naming a commit. Named files now count too. I read each of the 29 places by hand, and left out three that say the file was not there yet.
+  - I counted a past by its highest number. That is wrong for lanes that worked in parallel. The pasts are now exact sets.
+  - I compared time stamps of different time zones as text. They are used in one place only, to see whether a named file was there already.
+
 ## 4. Deep pass v110 and v111
 - Took in the afternoon and evening rounds of 1 January: 74 claims, 70 relations, 2,922 records, 139 pinned commits. Eleven new claims. None changes the verdict.
 - Shown as corrected, with the old text beside the new: seven reworded claims (audits N18 and N19), and one claim that moved from O1 to O2. My short labels of four claims now carry their condition, such as "on one supplied tape".

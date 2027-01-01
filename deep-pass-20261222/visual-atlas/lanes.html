@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who read whom · Obelisk visual atlas</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/atlas.css">
+<style>
+.pane.off { display: none; }
+#stage2 { background: var(--surface); overflow: auto; }
+#stage2 svg { display: block; margin: 8px auto; cursor: crosshair; outline-offset: -3px; }
+#stage2 .rl, #stage2 .cl { cursor: pointer; }
+#stage2 .mark { fill: none; stroke: var(--ink); stroke-width: 1.8; pointer-events: none; }
+#stage2 .mark.two { stroke-dasharray: 4 3; }
+.pick { display: flex; gap: 6px; align-items: center; }
+.pick select { height: 31px; max-width: 200px; }
+#stage3 { display: flex; flex-direction: column; }
+#stage3.off { display: none; }
+#ring { flex: 1 1 0; min-height: 0; position: relative; }
+.say2 { flex: none; font-size: 13.5px; line-height: 1.42; padding: 9px 16px; border-bottom: 1px solid var(--line); background: var(--surface); min-height: 2.84em; }
+.head .t { flex-basis: 100%; }
+.say2 b { font-weight: 640; }
+.ev { font-size: 12px; margin: 6px 0 8px; }
+.ev .how { color: var(--ink-2); }
+.ev .src { font-size: 11px; color: var(--ink-2); overflow-wrap: anywhere; display: block; }
+.ev blockquote { margin: 5px 0 0; padding: 5px 10px; border-left: 2px solid var(--line-2); font-size: 12.3px; line-height: 1.42; overflow-wrap: anywhere; }
+.step { border-left: 2px solid var(--line-2); padding-left: 10px; margin: 8px 0; font-size: 13px; }
+.ll { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.ll button { font: inherit; font-size: 12.3px; color: inherit; background: var(--surface-2); border: 0; border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+.ll button:hover { text-decoration: underline; }
+.ll small { color: var(--ink-2); }
+.ag { display: grid; gap: 2px; border-top: 1px solid var(--line); padding: 10px 0; }
+.ag p { margin: 0; font-size: 13px; line-height: 1.42; }
+.cellkey { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0 2px; font-size: 12.5px; }
+.cellkey span { display: flex; gap: 7px; align-items: center; }
+</style>
+</head>
+<body>
+<main class="view" id="main">
+  <div class="head">
+    <div class="t">
+      <h1>Who read whom before writing</h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="tools" role="group" aria-label="View controls">
+      <div class="seg" id="panes" role="group" aria-label="Panes"><button data-m="3d">3D</button><button data-m="both">Both</button><button data-m="2d">Table</button></div>
+      <label>Unroll the ring <input id="unroll" type="range" min="0" max="100" value="0"></label>
+      <span class="pick"><label for="one">Commit</label><select class="btn" id="one"></select></span>
+      <span class="pick"><label for="two">compare with</label><select class="btn" id="two"></select></span>
+      <button class="btn" id="agree">Agreements</button>
+      <button class="btn" id="table" aria-pressed="false">List</button>
+    </div>
+  </div>
+  <div class="main">
+    <section class="pane" id="stage3" aria-label="The lanes as threads, in 3D"><div class="say2" id="say"></div><div class="stage" id="ring"><div class="hud" style="pointer-events:none;color:var(--ink-3);font-size:11.5px">Each thread is a lane. Up: hand-overs before a commit. Bead: a commit that the deep pass read. Drag to turn, shift-drag to move, scroll to zoom.</div></div></section>
+    <section class="pane" id="stage2" aria-label="The reading table"></section>
+    <div class="twin" id="twin" hidden></div>
+    <aside id="drawer"></aside>
+  </div>
+</main>
+<script src="data/encodings.js"></script>
+<script src="data/meta.js"></script>
+<script src="data/claims.js"></script>
+<script src="data/lanes.js"></script>
+<script src="assets/font-msdf.js"></script>
+<script src="assets/kit.js"></script>
+<script src="assets/atlas.js"></script>
+<script src="assets/lanes2d.js"></script>
+<script src="assets/lanes.js"></script>
+</body>
+</html>

@@ -40,13 +40,14 @@
   A.PAGES = [
     { id: 'home', href: 'index.html', title: 'Atlas' },
     { id: 'claims', href: 'claims.html', title: 'Claims' },
+    { id: 'lanes', href: 'lanes.html', title: 'Reading' },
     { id: 'algebra', href: 'algebra.html', title: 'Algebra' }
   ];
 
   /* the views, for the home page. One without href is planned and shown as such */
   A.VIEWS = (C, M) => [
     { id: 'claims', href: 'claims.html', big: true, title: 'What rests on what', text: 'The claim graph as a building. Supplied premises are the floor, drawn hollow. Results stand on them. Countermodels carry the verdict across all four obligations. Withdraw a premise and see which claims lose it.', count: `${C.nodes.length} claims, ${C.edges.length} relations, 3D and plate linked`, alt: 'The claim graph in 3D: three sheets, one per reading round, crossed by a solid verdict beam and an open beam above it' },
-    { id: 'lanes', title: 'Who read whom', text: 'Which lane read which before it wrote, round by round, so that agreement that is not independent never looks independent.' },
+    { id: 'lanes', href: 'lanes.html', big: true, title: 'Who read whom', text: 'Every lane is a thread. Height is the order of reading, counted from who names whose commit, with no clock. Choose a commit and see everything that lay in its past. Choose two and see what they share. Agreement that is not independent cannot look independent here.', count: 'Every pinned commit, 3D and table linked', alt: 'Threads on a ring, one for each lane. For one chosen commit, the part of every thread in its past is dark, and a shaded wall stands under the edge of that past.' },
     { id: 'twins', title: 'Twin worlds', text: 'For each obligation, two worlds with the same observations and a different fact, and the least known addition that tells them apart.' },
     { id: 'algebra', href: 'algebra.html', big: true, title: 'The algebra as solid objects', text: 'The double cover, the sixteen ways two contacts can meet, the quarter turns, the half twist and the odd ring. Work them by hand, print them, or open them in CAD. Grey has no sign, white is +1, black is \u22121. Each object stands on a dashed frame, because its premises are supplied.', count: 'Five objects, exact, as GLB, STEP and STL', alt: 'Five grey, white and black objects on a table, each on a dashed amber frame: sixteen small graphs, a cage of twin beads, eight globes, two strips and a ring' },
     { id: 'shares', title: 'Shares in the simplex', text: 'What a supplied order does to the measure: paths that even out, and orders that end anywhere.' },
