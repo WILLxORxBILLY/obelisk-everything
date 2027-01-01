@@ -1,0 +1,18 @@
+# Report 20. A checkerboard carried by the real low six chart.
+cp0 = other(p0,other(p1,p2))
+cp1 = p3
+cp2 = other(p0,other(p1,p3))
+cp3 = other(other(p0,p1),other(p2,other(p4,p5)))
+firstAct = produce(cp0,cp1)
+secondAct = produce(cp2,cp3)
+contactEcho = other(firstAct,secondAct)
+read signal = compare(contactEcho,xs)
+read continues = compare(contactEcho,f4as)
+read erased = compare(contactEcho,pools)
+prove force(one,1,other(signal,mask),0)
+prove force(one,1,other(continues,signal),0)
+prove force(one,1,other(erased,signal),0)
+refute force(one,1,signal,0)
+refute covers([at9b0,at9b1],signal)
+refute covers([at9b0,at9b1,signal],phase9b0)
+prove covers([hit0,hit1,hit2,hit3,hit4],signal)

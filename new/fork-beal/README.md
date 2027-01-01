@@ -1,5 +1,7 @@
 # What survives a shared product?
 
+[Report 20 · Can the same encounter compare its two orders?](after/contact/REPORT.md) · [Verification](after/contact/README.md) · [Native comparator](after/contact/Cross.obl) · [Atlas](after/contact/atlas.html) · [Proof ledger](after/contact/LEDGER.md)
+
 [Report 19 · Can the record carry its own future?](after/joint/REPORT.md) · [Verification](after/joint/README.md) · [Installed expression](after/joint/Seam.obl) · [Atlas](after/joint/atlas.html)
 
 [Report 18 · Which distinctions survive a future program?](after/normal/REPORT.md) · [Verification](after/normal/README.md) · [Compiler](after/normal/normal.py) · [Contexts](after/normal/CONTEXT.md) · [One product](after/normal/PACKED.md) · [Confidence](after/normal/HOLDOUT.md) · [Atlas](after/normal/atlas.html)
