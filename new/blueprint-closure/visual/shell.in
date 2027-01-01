@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two signs, one action · Blueprint 21</title>
+<style>
+:root{color-scheme:light;--n:#112e42;--t:#006760;--light:#f3f5f5;--hair:#c4d3d8}
+*{box-sizing:border-box}
+body{margin:0;color:var(--n);background:var(--light);font:16px/1.55 Arial,sans-serif}
+main,.inner{width:min(1110px,94%);margin:auto}
+header{background:var(--n);color:white}
+.inner,.r,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.inner{padding:15px 0;justify-content:space-between;font:700 14px Arial,sans-serif;text-transform:uppercase;letter-spacing:2px}
+.inner span{color:#acdad2}
+nav{display:flex;gap:6px;margin-top:18px;flex-wrap:wrap}
+button,select{appearance:auto;border:1px solid #b7c9cd;border-radius:6px;background:white;color:inherit;font:bold 15px Arial,sans-serif;cursor:pointer;min-height:40px;padding:5px 12px;max-width:100%}
+button:hover,select:hover{border-color:var(--t);background:#e0f5f0}
+button:focus-visible,select:focus-visible{outline:3px solid #005cbd;outline-offset:1px}
+button:disabled{opacity:.55;cursor:default}
+button[aria-pressed=true]{background:var(--t);color:white;border-color:var(--t)}
+nav button{flex:1;white-space:nowrap;min-width:120px;border:0;background:#e4e9ea}
+button small{padding-right:6px;font:normal 14px monospace}
+h1{font:normal clamp(30px,4vw,45px)/1.13 Georgia,serif;letter-spacing:-.022em;margin:25px 0 8px}
+p{margin:0}
+#controls{padding:12px 15px;background:#e4ebee;border-radius:8px;margin:15px 0}
+.r+.r{margin-top:10px}
+label{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+label,b{font-size:15px;font-weight:bold}
+figure{margin:0;display:grid;grid-template-columns:1fr 1fr;background:white;gap:10px;border:1px solid var(--hair);border-radius:8px;overflow:hidden}
+svg{display:block;width:100%;height:auto;min-width:0}
+svg+svg{border-left:1px solid var(--hair)}
+output{display:block;background:var(--n);font-size:17px;font-weight:600;line-height:1.45;color:#fff;padding:14px 20px;margin:12px 0 15px;border-radius:7px}
+#note{max-width:92ch;color:#3b5364}
+footer{justify-content:space-between;color:#3b5364;border-top:1px solid var(--hair);padding:18px 0 28px;margin-top:19px;font-size:14px}
+code{font:600 17px monospace;min-width:9ch;color:var(--t)}
+@media(max-width:870px){figure{display:block}svg+svg{border-left:0;border-top:1px solid var(--hair)}main,.inner{max-width:600px}}
+@media(max-width:520px){h1{margin-top:16px}.r{gap:6px}#controls{padding:9px}nav button{font-size:14px;padding:5px;min-width:110px}button{padding:4px 8px}.inner{padding:10px 0;letter-spacing:1.2px}.inner span{font-size:12px}body{font-size:15px}output{font-size:15px;padding:12px}select{font-size:14px}}
+@media print{nav,footer{display:none}}
+</style></head><body>
+<header><div class="inner">Obelisk / Blueprint 21 <span>Two signs, one action</span></div></header>
+<main><nav aria-label="Plates" id="menu"></nav>
+<h1 id="title">Contact and reuse</h1><p id="sub"></p>
+<section id="controls" aria-label="Change assumptions"></section>
+<noscript>Enable JavaScript to use the offline calculator.</noscript>
+<figure id="fig"></figure>
+<output id="verdict" aria-live="polite"></output>
+<p id="note"></p>
+<footer><span>Offline calculator · Algebraic readout only · No physical sign test</span>
+<div class="r"><button id="reset">Reset all</button><button id="next">Next plate →</button></div></footer></main>
+<script>
+@@
+</script>
+</body></html>
