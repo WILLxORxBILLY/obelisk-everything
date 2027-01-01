@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [14, the length of a hidden sign](14/README.md)** · [23-page report](14/Notes.pdf) · [Sharp bound](14/Length.md) · [Working reference](14/Reference.md) · [Legal hits](14/Hits.md) · [Whole roles](14/Permutation.md) · [Atlas](14/atlas.html)
+**Latest · [15, the cost of a signed comparison](15/README.md)** · [Tree theorem](15/Tree.md) · [Incidence](15/Incidence.md) · [Prices](15/Prices.md) · [Discovery](15/Discovery.md) · [Atlas](15/atlas.html)
+
+**[14, the length of a hidden sign](14/README.md)** · [23-page report](14/Notes.pdf) · [Sharp bound](14/Length.md) · [Working reference](14/Reference.md) · [Legal hits](14/Hits.md) · [Whole roles](14/Permutation.md) · [Atlas](14/atlas.html)
 
 **[13, six calls and a hidden sign](13/README.md)** · [18-page report](13/Notes.pdf) · [Disconnected proof](13/Six.md) · [Sign obstruction](13/Sign.md) · [Experiment](13/Experiment.md) · [Ledger](13/Ledger.md) · [Atlas](13/atlas.html)
 

@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk 15 · The cost of a signed comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:30px 15px;max-width:1030px;color:#182f43;background:#f3f5f4;font:16px/1.55 system-ui,sans-serif}h1,h2{line-height:1.13;letter-spacing:-.035em;font-family:Georgia,serif}h1{font-size:clamp(34px,5vw,57px);margin:15px 0}h2{font-size:28px}section{background:white;border:1px solid #d4dfdf;border-radius:12px;padding:18px;margin:28px 0}nav,.tools{display:flex;align-items:center;gap:13px;flex-wrap:wrap}button,a{color:#096969;font:600 15px system-ui}button{background:white;border:1px solid #b3cecd;border-radius:6px;padding:8px 12px;cursor:pointer}select{font-size:16px;padding:5px;background:white;color:#173548}input{accent-color:#09746f;vertical-align:middle;width:115px}svg{display:block;width:100%;min-width:615px}small{font-weight:bold;letter-spacing:.1em;color:#09746f}.frame{overflow:auto}p{max-width:82ch}.tools{margin-bottom:10px}button:hover{background:#effafa}details{margin:12px}summary{cursor:pointer}output{font-variant-numeric:tabular-nums}
+</style>
+<small>OBELISK &nbsp; / &nbsp; PAPER FRONTIER 15</small>
+<h1>The cost of a signed comparison</h1>
+<p>Explore the same algebra through its shortest relations, distinguishing probes and uniform signs. All controls run offline.</p>
+<nav id=nav></nav><main id=pages></main>
+<footer>Scroll inside a figure on narrow screens. SVG exports preserve the current parameters.</footer>
+<script>
+const $=id=>document.getElementById(id),N=id=>+$(id).value,sel=id=>$(id).selectedIndex,ink='#182f43',g='#07736d',o='#b6461f',s='#52697e',bcol='#4265a6',pale='#dce5e9',sum=x=>x.reduce((a,b)=>a+b,0),dot=(x,y)=>sum(x.map((a,i)=>a*y[i])),fmt=(v,d=5)=>v.toFixed(d),T=__DATA__,seq=n=>Array.from({length:n},(_,i)=>i)
+let out
+function openFig(title,sub){out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 432" font-family="Liberation Sans,Arial,sans-serif" role="img" aria-label="'+title+'"><rect width="940" height="432" fill="white"/>';txt(22,34,title,ink,21,700);txt(915,34,sub,g,16,600,'end');line(22,52,915,52,pale)}
+function txt(x,y,t,col=ink,f=16,w=400,anc='start'){out+='<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+f+'" font-weight="'+w+'" text-anchor="'+anc+'">'+t+'</text>'}
+function line(x,y,u,v,col,width=1,dash=''){out+='<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
+function path(q,col,fill='none',w=2.8){out+='<path d="M'+q.map(pt=>pt.join(' ')).join(' L')+'" stroke="'+col+'" stroke-width="'+w+'" fill="'+fill+'"/>'}
+function point(x,y,col,r=5){out+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'"/>'}
+function show(id){$(id).innerHTML=out+'</svg>'}
+function rect(x,y,w,h,fill,st='none',sw=1){out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+st+'" stroke-width="'+sw+'"/>'}
+function save(id){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$(id).innerHTML],{type:'image/svg+xml'}));a.download=id+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const center=(x,y,t,c=ink,f=16,w=500)=>txt(x,y,t,c,f,w,'middle')
+const stat=(y,t,v,c=g)=>{txt(524,y,t,ink,17);txt(910,y,v,c,18,700,'end')}
+const bit=(x,j)=>(x>>j)&1, dot2=(a,b)=>{let v=0;for(;a;a>>=1,b>>=1)v^=a&b&1;return v}
+function block(id,short,title,controls,legend){
+ $('nav').innerHTML+='<a href="#p'+id+'">'+short+'</a>'
+ $('pages').insertAdjacentHTML('beforeend','<section id="p'+id+'"><h2>'+title+'</h2><div class="tools">'+controls+'<button onclick="save(\''+id+'\')">Export SVG</button></div><div class="frame" id="'+id+'"></div><p>'+legend+'</p></section>')
+}
+function choice(id,label,options,selected=0){return '<label>'+label+' <select id="'+id+'">'+options.map((v,i)=>'<option '+(i==selected?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'}
+function slider(id,label,l,h,v){return '<label>'+label+' <input type="range" id="'+id+'" min="'+l+'" max="'+h+'" value="'+v+'"></label>'}
+block('map','Proof map','01 · What follows from incidence?',choice('route','Focus',['All','Action','Length','Experiment']),'Rows summarize distinct dependencies. Only the last row assumes a permitted matched sign read.')
+function deps(){
+ openFig('Guarded calls in one signed algebra','15   /   dependencies')
+ const R=[[['Target and actor table','Independent grades'],['Affine action','Quadratic signs'],['Signed chain','Group order and rank']],
+ [['Tree comparison graph','Live subset layer'],['Fork distances','Overlapping cycle spaces'],['Minimum basis','Every budget, every layer']],
+ [['Two installed openings','Native compare'],['Core collision','Force and derive'],['Matched closed sign','5 probes or 4 loops']]]
+ R.forEach((r,i)=>r.forEach(([a,b],j)=>{
+ let x=24+310*j,y=77+105*i,c=sel('route')&&sel('route')!=i+1?s:[g,bcol,o][i]
+ rect(x,y,264,82,'#f6f9fa',pale);rect(x,y,4,82,c);txt(x+17,y+33,a,c,18,700);txt(x+17,y+60,b)
+ if(j<2){line(x+268,y+41,x+301,y+41,c,2);path([[x+294,y+35],[x+301,y+41],[x+294,y+47]],c)}
+ }))
+ txt(24,410,'Grade data alone cannot provide the last read. The binary group calculation requires no physical phase sensor.',s)
+ show('map')
+}
+const names=Object.keys(T.trees)
+block('tree','Carrier','02 · A shortest independent loop',choice('graph','Tree',names,5)+choice('layer','Subset size',[1,2],1)+slider('index','Basis index',1,20,20)+slider('time','Step',0,24,24),'Left shows tokens at physical vertices after the chosen prefix. The center records all pairs of original labels exchanged oddly so far. Right shows sorted minimum independent lengths after projection. Step through a word to see the transport cancel.')
+function polar(n,i,x,y,r){return [x+r*Math.sin(i*2*Math.PI/n),y-r*Math.cos(i*2*Math.PI/n)]}
+function node(pt,num,c){point(...pt,c,13);center(pt[0],pt[1]+5,num,'white',14,700)}
+function tree(){
+ const name=names[sel('graph')],{edges:E,rows:R,layers:L}=T.trees[name],n=E.length+1
+ let p=Math.min(Math.floor(n/2),N('layer')||2)
+ $('layer').innerHTML=Object.keys(L).map(v=>'<option>'+v+'</option>').join('');$('layer').value=p
+ const A=L[p].map(i=>R[i]),r=A.length
+ $('index').max=Math.max(1,r);$('index').disabled=!r
+ let j=N('index')-1,[len,w,k,c]=A[j]||[0,[],0,-1]
+ $('time').max=len;$('time').disabled=!len
+ let t=N("time"),V
+ // Store high pair bits with exact integer arithmetic.
+ let M=new Set
+ V=seq(n)
+ for(let i of w.slice(0,t)){let [a,b]=E[i],x=Math.min(V[a],V[b]),y=Math.max(V[a],V[b]),z=y*(y-1)/2+x;M.has(z)?M.delete(z):M.add(z);[V[a],V[b]]=[V[b],V[a]]}
+ let U=seq(n).map(i=>polar(n,i,474,205,113))
+ let P=seq(n).map(i=>name.includes('Star')?i?polar(n-1,i-1,157,205,113):[157,205]:
+ name.includes('Two')?[[77,205],[37,114],[37,296],[129,205],[181,205],[233,205],[275,114],[275,296]][i]:
+ name.includes('Path')?[34+i*47,200]:
+ [[70,150],[32,94],[32,217],[130,150],[190,150],[250,150],[250,222],[190,222],[130,222],[130,294]][i])
+ openFig(name+'   /   layer '+p,'rank '+r+'    ·    '+sum(A.map(a=>a[0]))+' calls for a basis')
+ E.forEach(([a,b],i)=>{line(...P[a],...P[b],i===w[t-1]?o:pale,i===w[t-1]?5:3);center((P[a][0]+P[b][0])/2,(P[a][1]+P[b][1])/2-6,String.fromCharCode(65+i),s,13,700)})
+ for(let i=0;i<n;i++)for(let j=0;j<i;j++)if(M.has(i*(i-1)/2+j))line(...U[i],...U[j],o,3)
+ V.forEach((v,i)=>{node(P[i],v,i==c?g:ink);node(U[i],i,ink)})
+ let dx=257/Math.max(r,1)
+ A.forEach(([cost],i)=>rect(650+i*dx,308-205*cost/32,dx*.8,205*cost/32,i==j?o:g))
+ line(645,308,908,308,s)
+ center(778,93,r?'Loop '+(j+1)+' of '+r+'   ·   '+len+' calls':'No sign survives',o,18,700)
+ center(157,352,'Tokens   /   step '+t+' of '+len);center(474,352,'Odd pairs   /   '+M.size);center(780,352,'Sorted lengths   /   max '+(A.at(-1)?.[0]||0))
+ txt(25,403,'Word',s,16,700);w.forEach((i,h)=>center(104+h*24,404,String.fromCharCode(65+i),h<t?o:s,19,700))
+ show('tree')
+ return [len,t,[...M].reduce((x,i)=>x+2**i,0),k,V.every((v,i)=>v==i)]
+}
+block('scale','Scaling','03 · Same rank, different prices',slider('size','Vertices',4,80,10)+choice('unit','Cost',['Total calls','Largest length']),'The full layer p = 2. Green is the star, orange the broom. Shaded gaps are attainable price differences at fixed rank. Costs include total calls, with each selected word bought separately.')
+function scale(){
+ let n=N('size'),m=n-3,r=n*m/2,u=sel('unit'),a=n=>u?8:4*n*(n-3),b=n=>u?4*n-8:a(n)+(n-3)*(n-4)*(n-1)
+ openFig('Extremal branching trees','N = '+n+'    ·    rank '+r)
+ let X=i=>65+405*(i-4)/Math.max(n-4,1),Y=v=>338-235*v/b(n),L=seq(n-3).map(i=>4+i)
+ for(let t of [0,.5,1]){line(65,Y(b(n)*t),470,Y(b(n)*t),pale);txt(59,Y(b(n)*t)+5,b(n)*t,s,12,500,'end')}
+ path(L.map(i=>[X(i),Y(a(i))]).concat([...L].reverse().map(i=>[X(i),Y(b(i))])),pale,'#f6f3ef',1)
+ for(let [f,c] of [[a,g],[b,o]]){path(L.map(i=>[X(i),Y(f(i))]),c);point(X(n),Y(f(n)),c)}
+ for(let i of new Set([4,n]))center(X(i),363,i)
+ txt(65,84,u?'Longest basis word':'Sum of basis lengths',ink,16,700)
+ stat(126,'Star',a(n));stat(171,'Broom',b(n),o);stat(216,'Difference',b(n)-a(n),s)
+ stat(261,'Binary probes',r);stat(306,'Minimum carrier dimension',n-1+(n%2==0?1:0))
+ center(263,397,'Vertices N',s);show('scale');return [a(n),b(n)]
+}
+const F=T.find
+block('probe','Duality','04 · Read a kernel element or identify a grade',slider('mix','Mixture',0,31,19)+choice('mode','Question',['Unknown loop','Unknown grade'])+slider('pick','Grade row',0,9,5),'The left matrix contains the discovered signs, with filled squares for negative. A mixture XORs columns. The five highlighted rows distinguish every loop mixture. Switch to the reverse task and vary the starting grade to inspect its four-bit answer.')
+function probes(){
+ let x=N('mix'),u=sel('mode'),z=N('pick'),I=F.repairs[u].repair.probes
+ $('pick').disabled=!u;$('mix').disabled=!!u
+ let c=F.loops.reduce((a,[w,y],i)=>a^(bit(x,i)*y),0)
+ openFig('Two directions of one evaluation matrix',u?'10 grades   /   4 loops':'32 mixtures   /   5 probes')
+ F.Q.forEach((q,i)=>{
+ let y=93+30*i,hi=u?z==i:I.includes(i)
+ if(hi)rect(20,y-4,408,29,'#fcece6')
+ txt(31,y+16,'S'+i,hi?o:s,15,700);txt(78,y+16,'x = '+q,s,14)
+ F.loops.forEach(([w,k],j)=>rect(153+46*j,y,22,21,bit(k,i)?(u?I.includes(j):bit(x,j))?o:g:'#e4ebef'))
+ if(!u)center(395,y+16,bit(c,i),hi?o:s,16,700)
+ })
+ F.loops.forEach(([w,k],i)=>{center(164+46*i,78,'L'+(i+1));txt(497,100+38*i,'L'+(i+1)+'     '+w,ink,18,600);txt(900,100+38*i,(u?I.includes(i):bit(x,i))?'selected':'–',o,16,700,'end')})
+ if(!u)center(395,78,'XOR')
+ let ans=I.map(i=>u?bit(F.loops[i][1],z):bit(c,i)).join('')
+ txt(497,310,u?'Row '+z+'   /   observed signs':'Mixture '+x+'   /   observed signs',s,18,700)
+ txt(497,354,ans.split('').join('   '),g,29,700);txt(497,397,F.repairs[u].repair.optimal_count+' optimal families in this menu',ink,16)
+ show('probe');return ans
+}
+block('ring','Windings','05 · The loop that closes both sheets',choice('order','Odd cycle',[3,5,7,9,11,13],2)+slider('other','Second token',1,6,3)+slider('tick','Step',0,24,24),'Move tokens 0 and j along complementary arcs, then repeat. After one round the positions return, but the extra mask bit can flip. At the end the sign is negative precisely for subsets containing one of the two marked tokens.')
+function ring(){
+ let n=N('order');$('other').max=n-1
+ let j=N('other'),pal=a=>a.concat(a.slice(0,-1).reverse()),r=pal(seq(j)).concat(pal(seq(n-j).map(i=>n-1-i))),w=r.concat(r)
+ $('tick').max=w.length;let t=N('tick'),A=seq(n),V=A.slice(),P=A.map(i=>polar(n,i,213,241,142)),D=A.map(()=>0),L=[D]
+ for(let i of w){
+ let k=(i+1)%n;D=D.slice();D[A[i]]++;D[A[k]]--;L.push(D);[A[i],A[k]]=[A[k],A[i]];if(L.length==t+1)V=A.slice()
+ }
+ openFig('Cycle of '+n+' actors   /   0 and '+j,'step '+t+' of '+w.length)
+ P.forEach((p,i)=>line(...p,...P[(i+1)%n],i==w[t-1]?o:pale,4))
+ const color=i=>i==0?o:i==j?g:s
+ V.forEach((a,i)=>node(P[i],a,color(a)))
+ let X=i=>448+426*i/w.length,Y=y=>225-y*105/n/2
+ for(let a of [-2,-1,0,1,2]){line(448,Y(n*a),874,Y(n*a),pale);txt(440,Y(n*a)+4,a,s,14,500,'end')}
+ line(X(t),110,X(t),340,ink,1,'3 4')
+ for(let i of [0,j]){path(L.map((v,x)=>[X(x),Y(v[i])]),color(i));point(X(t),Y(L[t][i]),color(i),6)}
+ txt(449,87,'Displacement in circuits',ink,17,700);center(X(0),365,'0');center(X(w.length/2),365,'First return');center(X(w.length),365,w.length)
+ txt(448,405,'Single start  '+(2*n)+' hits      /      All grades  '+(4*n-4)+' calls',g,17,700)
+ show('ring');return [L[t][0],L[t][j],V.every((v,i)=>v==i)]
+}
+block('scalar','Uniform sign','06 · Turn every row negative',choice('uni','Star size',[5,9],1)+slider('stage','Step',0,36,36),'Each edge denotes a direct exchange of two original labels an odd number of times. On the two-subset layer a complete graph at a permutation identity gives a uniform minus. The small star needs two calls above the edge bound.')
+function scalar(){
+ let n=N('uni'),w=T.extra['uniform'+n];$('stage').max=w.length;let t=N('stage'),M=new Set,V=seq(n)
+ for(let i of w.slice(0,t)){let j=i+1,z=[V[0],V[j]].sort().join(',');M.has(z)?M.delete(z):M.add(z);[V[0],V[j]]=[V[j],V[0]]}
+ openFig('One sign on every pair','star '+n+'    ·    step '+t+' of '+w.length)
+ let P=seq(n).map(i=>polar(n,i,213,235,150))
+ P.forEach((p,i)=>P.slice(i+1).forEach((q,j)=>line(...p,...q,M.has(i+','+(j+i+1))?o:pale,2)))
+ P.forEach((p,i)=>node(p,i,ink));let ok=V.every((a,i)=>a==i)
+ stat(108,'Pairs toggled oddly',M.size,o);stat(150,'All pairs',n*(n-1)/2,s);stat(192,'Permutation closed',ok?'yes':'no',ok?g:s)
+ stat(234,'Shortest uniform word',w.length);stat(276,'Shortest nonzero word',8)
+ txt(524,336,'Current labels, center first',s,17,600);txt(524,372,V.join('   '),ink,20,700)
+ show('scalar');return [M.size,ok]
+}
+const funcs=[deps,tree,scale,probes,ring,scalar]
+funcs.forEach((f,i)=>{document.querySelectorAll('section')[i].oninput=f;f()})
+</script></html>
