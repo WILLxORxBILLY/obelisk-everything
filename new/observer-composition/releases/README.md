@@ -1,3 +1,9 @@
+# Report 46 · Which comparisons force a quantum realization?
+
+[Report](../REPORT-46.md) · [Print edition with proofs and plates](Obelisk-46.pdf) · [Eight live experiments](../quantum/index.html) · [Dependency and replay atlas](../quantum/ATLAS.md) · [Complete source ZIP](obelisk-reference-3d31f13b.zip) · [Fresh replay](offline-3d31f13b.log) · [Source receipt](Receipt-3d31f13b.md)
+
+Run **bash REPLAY.sh** from the extracted folder. The ZIP includes the pinned source texts, Rust dependencies and the eight plates. The combined print edition and its [optional typesetting script](Edition-3d31f13b.py) are separately published here.
+
 # Report 45 · What can the original eight actually recombine?
 
 [Report](../REPORT-45.md) · [Interactive experiment](../aperture/index.html) · [Thirteen plates](../aperture/evidence/plates.pdf) · [CAD](../aperture/cad/README.md) · [Complete ZIP](obelisk-aperture-27f9edcf.zip) · [Offline replay](offline-27f9edcf.log) · [Source receipt](Receipt-27f9edcf.md)
