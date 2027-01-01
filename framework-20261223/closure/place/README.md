@@ -23,9 +23,9 @@ Runs 82 to 84 counted rings in one past. But a ring "round a link" hangs on what
 | What is "far"? | **The least number of acts that join the two, and one more** [Lean: `far`, and by hand] |
 | Why did our pasts have none? | Two linked pairs are four free start things. That is room for about four places (run 65) |
 | With room, are place and bend there together? | **Yes** [Program] |
-| Does each place get many pieces from depth? | **In one direction yes. In three directions no:** about one, at any depth [Program] |
+| Does each place get many pieces from depth? | **In one direction yes. In three directions not while the past is small beside the start:** then about one. In a closed start yes, as soon as the past has more steps than the start has things [Program] |
 
-**The last line corrects runs 83 and 84.** "Many rings come from depth" was true there only because their start has no room.
+**The last line corrects runs 83 and 84.** "Many rings come from depth" was true there because their start is so small. (Narrowed on the same evening. I first wrote "at any depth". The Pusey session found that this ends in a closed start, and my own count agrees.)
 
 ---
 
@@ -113,7 +113,21 @@ My cut nets start with places and not with links: one start thing for each place
 
 So a bend over a region of size b strays by about 1 / (2b). Large regions are smooth. At one link there is about one piece, so news is not weak there.
 
-**That hits run 81.** There I estimated that by Einstein's law each of the smallest gaps needs about 10¹²² pieces, or empty space weighs too much. A typical past gives about one. So one of these must go: that the smallest cells obey Einstein's law, that an experience reads one typical past, or that the start is such a net of points. By the law that Ellis argues for, that weight is not seen. [Mine]
+### If the start is closed
+
+The grids above have no end. Let the grid close after some links in each direction. Then a past can not go on to new places for ever.
+
+| Depth | Closed after 3 links, 81 start things | Closed after 8 links, 1,536 start things |
+|---|---|---|
+| 8 | 3.2 | 1.2 |
+| 10 | 12 | 1.5 |
+| 12 | 48 | 2.8 |
+| 14 | 193 | 10 |
+| 16 | | 41 |
+
+[Program: `closed.log`; the Pusey session found 51 and 2.9 at depth 12] **From about the depth where the past has as many steps as the start has things, each step of depth doubles the pieces at each place.**
+
+**What that means for run 81.** There I estimated that by Einstein's law each of the smallest gaps needs about 10¹²² pieces, or empty space weighs too much. The seen space has about 10¹⁸³ smallest cells. So a past must have about 10³⁰⁵ steps. That is a depth of about 1,000, and no more: two times as many steps for each round. [Mine] So with a closed start that number can be had. With an endless start it can not.
 
 ## 5. What is supplied now
 
@@ -121,7 +135,7 @@ So a bend over a region of size b strays by about 1 / (2b). Large regions are sm
 |---|---|
 | (not said) places | **A start with room:** as many free start things as places. Run 65 had it. It is what positions cost |
 | Each thing of one depth once | The same |
-| A gap is a count of ring signs | The same. But in three directions only for large regions are there many |
+| A gap is a count of ring signs | The same. Many for each place only if the start is closed and the past is deep beside it; else only for large regions |
 | At even places: the counts come from lengths | The same |
 
 ## 6. What is not shown
@@ -134,7 +148,9 @@ So a bend over a region of size b strays by about 1 / (2b). Large regions are sm
 
 ## 7. The next reduction
 
-**Is the square an accident?** In three directions the number of pieces in a region goes as its area. In run 81, the number that Einstein's law asks for was the square of a size in the smallest cells: (10⁶¹)². That is the same form, but for the whole seen space and not for each smallest gap. **So say that only what a region tells counts, and not each smallest gap. Are its pieces then enough?** That is the question to force now.
+**How finely can a bend have a place?** With a closed start and a deep past there are pieces enough. But then the lowest layers hold both twins, and they have no bend (run 83). A bend is there only in the layers above them, and the things there are longer. So a bend in one past can not have a place finer than such a thing is long. I call that the **grain**.
+
+A lead, and not a result: by hand the grain grows as the root of the depth. [Mine] If that holds, and if a round is one tick, it is a length that can be worked out and looked for. That is the question to force now.
 
 ## 8. How it was checked
 
@@ -147,7 +163,7 @@ So a bend over a region of size b strays by about 1 / (2b). Large regions are sm
 |---|---|
 | `Place.lean`, `Place.log` | Sections 1 and 2 |
 | `G12.obl`, `place_obl.awk` | A row of four start things |
-| `rows.lean`, `layers.log`, `room.log` | Sections 3 and 4 |
+| `rows.lean`, `layers.log`, `room.log`, `closed.log` | Sections 3 and 4 |
 | `sets.lean`, `sets.log`, `sets10.log` | Section 4, the start of places |
 | `page.mjs`, `atlas.src.html`, `atlas.html`, `PLATE-16-place.svg`, `check_page.mjs` | Page and plate |
 | `replay.sh`, `SHA256SUMS` | The replay |

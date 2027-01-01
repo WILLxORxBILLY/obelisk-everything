@@ -2,6 +2,7 @@ import Std.Data.HashMap
 /- Place and bend in one past, if the start has room. The start: points in a grid of D directions, without end, and one start thing for each link between two neighbours. Then a thing is a way from one point to another (Place.lean, two_ends), and [p, q] joins two ways at a common point.
    Things are drawn evenly from all of depth N at most that begin at one point, each once: draw two things of depth N - 1, the second from where the first ends, and draw both again if the way comes back to its beginning (that is never made). A start thing comes with its own exact part.
    rows.bin layers D N MANY : for each layer of their pasts: how long are the things there, how far from the middle, and how many have their twin in the same past?
+   rows.bin closed D N MANY SIDE : the same uses in a grid that closes after SIDE links in each direction. (The start part is that of the endless grid; it matters only at depth 1 to 4.)
    rows.bin room D N MANY : how often is each start link of the past used, and how many stand within b links of one that is used? -/
 abbrev P := Int × Int × Int
 def add (a b : P) : P := (a.1+b.1, a.2.1+b.2.1, a.2.2+b.2.2)
@@ -25,13 +26,15 @@ def startPart (D : Nat) : Array Float := Id.run do
 inductive Tr | st (d : P) | nd (o : Bool) (l r : Tr) (d : P)
 instance : Inhabited Tr := ⟨.st (0,0,0)⟩
 def Tr.disp : Tr → P | .st d => d | .nd _ _ _ d => d
-partial def draw (D : Nat) (sp : Array Float) (k : Nat) (s0 : UInt64) : Tr × UInt64 := Id.run do
+/-- does a way with this shift come back to its beginning? side 0 = an endless grid, else a grid closed after so many links in each direction -/
+def back (side : Int) (d : P) : Bool := if side == 0 then d == (0,0,0) else d.1 % side == 0 && d.2.1 % side == 0 && d.2.2 % side == 0
+partial def draw (D : Nat) (sp : Array Float) (k : Nat) (s0 : UInt64) (side : Int := 0) : Tr × UInt64 := Id.run do
   let mut s := next s0
   if k == 0 || unit s < sp.getD k 0 then s := next s; return (.st (dirs D)[(s >>> 20).toNat % (2*D)]!, s)
   let mut got : Option Tr := none
   while got.isNone do
-    let (l, s1) := draw D sp (k-1) s; let (r, s2) := draw D sp (k-1) s1; s := next s2
-    let d := add l.disp r.disp; if d != (0,0,0) then got := some (.nd (unit s < 0.5) l r d)
+    let (l, s1) := draw D sp (k-1) s side; let (r, s2) := draw D sp (k-1) s1 side; s := next s2
+    let d := add l.disp r.disp; if !back side d then got := some (.nd (unit s < 0.5) l r d)
   return (got.get!, s)
 abbrev Book := Std.HashMap (Nat × Nat) Nat
 abbrev Steps := Std.HashMap (P × P) Nat
@@ -48,7 +51,18 @@ partial def walk (t : Tr) (a : P) (down : Nat) (st : Book × Steps × Array (Nat
     let (i, bk) := match bk.get? k with | some i => (i, bk) | none => let i := 2 * (bk.size + 1); (i, bk.insert k i)
     return (i, (bk, sp, out.push (down, i, a, add a d)))
 def r1 (x : Float) : String := let y := (Float.round (x * 10)).toUInt64.toNat; s!"{y / 10}.{y % 10}"
+/-- a closed grid: how often is each start link used, those not used counted too? -/
+def closed (D N many side : Nat) : IO Unit := do
+  let sp := startPart D; let mut s : UInt64 := 88172645463325252 + 77 * D.toUInt64; let m := Int.ofNat side; let md := fun (a : P) => (a.1 % m, a.2.1 % m, a.2.2 % m); let links := D * side ^ D
+  let mut steps := 0; let mut used := 0
+  for _ in [0:many] do
+    let (t, s') := draw D sp N s m; s := s'; let (_, (_, _, out)) := walk t (0,0,0) 0 ({}, {}, #[])
+    let mut h : Std.HashMap (P × P) Unit := {}
+    for (_, i, a, b) in out do if i % 2 == 1 then { steps := steps + 1; let d := add b (neg a); let e := if d.1 + d.2.1 + d.2.2 > 0 then (md a, md b) else (md b, md a); h := h.insert e () }
+    used := used + h.size
+  IO.println s!"{D} directions, closed after {side} links ({links} start things), depth {N}, {many} things: {steps / many} start things behind each; each start link that is used is used {r1 (steps.toFloat / used.toFloat)} times; {r1 (100 * used.toFloat / (many * links).toFloat)} % of all are used"
 def main (args : List String) : IO Unit := do
+  if args[0]! == "closed" then return ← closed args[1]!.toNat! args[2]!.toNat! args[3]!.toNat! args[4]!.toNat!
   let D := args[1]!.toNat!; let N := args[2]!.toNat!; let many := args[3]!.toNat!; let sp := startPart D; let mut s : UInt64 := 88172645463325252 + 77 * D.toUInt64
   let z := Array.mkArray (N+1) 0.0; let mut len := z; let mut cnt := z; let mut far := z; let mut twin := z; let mut diff := z
   let mut steps := 0; let mut used := 0; let bs := [2, 4, 8, 16, 32]; let mut inb := Array.mkArray 5 0.0; let mut looks := 0
