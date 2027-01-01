@@ -20,5 +20,6 @@ for i in $(seq "$n"); do awk -v i="$i" '/^(prove|refute) /{k++; if(k==i){ if($0~
 [ $r -eq 0 ] && [ "$held" -eq "$n" ] || fail $f; say "Mirror.obl: exit $r, $n judgments, $held of $n refused when turned over"
 say "== program and plate"; cp mirror.py plates.py "$W/"; mkdir -p "$W/logs"; ( cd "$W" && python3 -I mirror.py ) > "$W/logs/mirror.log" || fail mirror.py
 cmp -s "$W/logs/mirror.log" logs/mirror.log || fail "mirror.log differs"; cat "$W/logs/mirror.log"
+cp symcheck.py "$W/"; ( cd "$W" && python3 -I symcheck.py ) > "$W/logs/symcheck.log" || fail symcheck.py; cmp -s "$W/logs/symcheck.log" logs/symcheck.log || fail "symcheck.log differs"; cat "$W/logs/symcheck.log"
 ( cd "$W" && python3 -I plates.py > /dev/null ) || fail plates.py; cmp -s "$W/plates/who-acts.svg" plates/who-acts.svg || fail plate; say "the plate is what plates.py writes"
 [ $bad -eq 0 ] && say "ALL PASS" || { say "SOMETHING FAILED"; exit 1; }

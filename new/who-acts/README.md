@@ -45,6 +45,16 @@ This part is mostly **old in this collection**: no thing is its own mirror ([rou
 ## What this does not do
 It does not give progress or "all of it" (H-all, [round 50](../goes-on/README.md)). It does not say which law. The principle that a rule treating symmetric things alike cannot break a symmetric start is old: Angluin (1980) for anonymous rings; the Echo Theorem in this collection (`1-obl-language/20261222-repo-obelisk-obl-foundations/participation-trace/selector/README.md`, Dec 2026).
 
+## Attack on the framework's symmetry law (asked by the framework session)
+Of `framework-20261223/closure/symmetry/SYMMETRY-LAW.md` at `c06c07078`, the same principle reached from the midnight side. Checked by the separate agent before it was sent ([audit](audit/AUDIT-symlaw.md)); program [`symcheck.py`](symcheck.py), log `logs/symcheck.log`.
+- **Their runtime counts reproduce** under their 96 maps: of 2,320 agreeing states with a productive send, 912 forced, 720 with several kept sends, 688 with none.
+- **But the 96 maps are not the full symmetry of their L.** All 16 translations f → f xor m keep every rule of L (0 broken in all 6,561 pairs, for single sends, sends at once and refusals; the audit). Their three-bit symmetry includes all translations; the runtime one leaves 14 of 16 out. What the 96 keep besides L is "these two questions have the same answer". **With the full group the counts are 1,136 forced, 0 several, 1,184 none.** The same holds with the 8 translations that keep "the rule is affine or not", which the runtime reads. So under the full symmetry a law that singles out nothing never has a choice among kept sends: where it exists, it is unique. The reason: all new answers of one side are alike, so a send is kept only if its side has just one, and if each side has just one, the exchange of roles swaps them.
+- **(a) P2 gives N, but not parts 1 and 2.** To see that an act is the only kept one, a law must look at the other acts. That is the company, which P2 forbids (CHAIN.md step 79: `noCopy` singles out nothing and still sees the company, so P2 is strictly stronger). Under P2 each send is decided alone, and what is left is "all of it". So the forced act belongs to the weaker reading of decision 3, "no names, no positions". *Not a decision of Billy's.*
+- **(b)** Their `NF` in `sym_core.py` already computes the exact criterion (reachable through kept moves). "Some end is kept" is necessary, and sufficient only in their full three-bit model. It should be stated in part 4.
+- **(c) stands** as a lower bound for any label that the symmetry moves. Their section 0's "always enough" is shown for three bits only.
+- **(d)** The tie-break is a name fixed once, for all states, so its size per state is not the whole of it. The seed is a coin in its distribution, and a name once its value is in the record and read in a fixed way.
+- **One more way on:** a law that reads the kept history (D7 allows the record) can tell apart what the present supports no longer do. So "four ways on, and no others" holds for laws that read the present state only.
+
 ## Replay
 ```sh
 OBL=/path/to/obelisk-lang LEAN=/path/to/lean [MATHLIB_LEAN_PATH=...] bash new/who-acts/replay.sh
