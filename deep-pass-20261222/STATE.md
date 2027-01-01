@@ -1,6 +1,6 @@
 # Deep pass: where things stand (start here)
 
-Agent-written, 2026-12-25 (UTC). Keep this page current: update it whenever a result is added or withdrawn, or an open item closes (corrected Dec 28, audit M3-02). `WRITE-UP.md` is the full record (104 versions, quotes Q1 to Q369; corrected Dec 28, audits L4-38, M3-01). This page is the short map.
+Agent-written, 2026-12-25 (UTC). Keep this page current: update it whenever a result is added or withdrawn, or an open item closes (corrected Dec 28, audit M3-02). `WRITE-UP.md` is the full record (105 versions, quotes Q1 to Q369; corrected Dec 28, audits L4-38, M3-01). This page is the short map.
 
 ## Readings and premises (Billy's earlier typed answers are history)
 
@@ -70,7 +70,7 @@ Why equal weight is a fixed point (`killing_check.py`): the number of family mem
 
 ## Open
 
-**Joint primitive closure (Jan 1).** The joint handoff (`new/joint-acquisition-frontier/NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md` at `20f037ea`) asks whether an actual positive encounter, under the existing primitives, forces progress, source identity, a readable relative sign and a measure. This lane's audit (`joint-audit-20270101/AUDIT.md`) finds a published countermodel for each of the four, with the key ones rechecked here. Open: whether minimal supplies for the four compose into one contract.
+**Joint primitive closure (Jan 1).** The joint handoff (`new/joint-acquisition-frontier/NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md` at `20f037ea`) asks whether an actual positive encounter, under the existing primitives, forces progress, source identity, a readable relative sign and a measure. This lane's audit (`joint-audit-20270101/AUDIT.md`) finds a published countermodel for each of the four, with the key ones rechecked here. The lanes' replies of Jan 1 (`BACKFILL-20261231.md` section 9, audit section 6) keep all four unforced and sharpen them: the actual rank-eight cycle is not the independent chart; the relative sign is a supplied presentation and the missing datum is the order of acts; a kept child of the first act (ten roles) or an interleaving receipt is a least addition, each inside its model. Open, partly answered: whether minimal supplies compose. The obligations are independent, two supplies can exclude each other in one model, and the literal order has no bounded test.
 
 **Sweep, Dec 31** (`open-questions/OPEN-SWEEP.md`; corrected after audit N9).
 - **Answered here with a verdict** (Free with witnesses, or a result under named conditions): contracts, the item reading, symmetry along runs, nothing supplied, enlistment, no adopted law, the supplied tie-break, the register's traces, P1, and the fair law. Each keeps the open parts the sweep lists.

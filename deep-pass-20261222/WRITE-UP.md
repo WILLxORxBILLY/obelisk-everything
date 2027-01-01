@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 104, 2027-01-01 (after the Dec 28 audits L1 to L5 and M1 to M5, and the Dec 29 to Jan 1 audits N1 to N14). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
+Agent-written. Version 105, 2027-01-01 (after the Dec 28 audits L1 to L5 and M1 to M5, and the Dec 29 to Jan 1 audits N1 to N14). **Start with `STATE.md`**: the short, current map of readings, results, withdrawals and open items, and how to rerun every check (corrected Dec 28, audit M3-35).
 
 **Where the deep pass stands (Dec 28).** The deep-pass sections (Dec 23 to 26, from "Following the math" to "The Obelisk algorithm run on this pass's own results") come right after the whole account. Billy, Dec 28: "what fucking law. what?? force everything with math and logic there are no adopted laws". So:
 
@@ -688,6 +688,8 @@ Newest first.
 In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open. By thread: Atlas 27, Blueprint 17, Beal 97, Fork 31, Portfolio 5 (Q91; the reports label the threads T01 Atlas, T02 Blueprint, T03 Beal, T04 Fork and T05 Portfolio, Q93 to Q96). On the Drive since Dec 22 (not in this repo), v11 says 121 remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (Q92, `ov-new-001`). Every thread went down; 121 is the recovery's newer count of the same kind of boundary. Whether they are a subset of the 891 is not stated. (corrected Dec 28, audit L5-10)
 
 ## Corrections
+
+**Version 105.** The dawn round of Jan 1 folded in (`BACKFILL-20261231.md` section 9): the lanes' answers to the joint handoff on 20 branches (13 Codex, 7 Claude; 2,239 file versions), read by readers R20 to R26 (435 records, all quotes checked); the New Year Drive index and archive (44 user-role messages read on the MacBook; the handoff went to all 13 Codex sessions); and the joint audit's section 6. No lane derives any of the four obligations from the primitives alone. The actual rank-eight cycle is not the independent four-mark chart, the relative sign is a supplied presentation, and the join is partly answered: the obligations are independent, and two supplies can exclude each other in one model.
 
 **Version 104.** Audit N14 applied to the night round (`audit-20261228/N14.jsonl`; 31 findings: 2 high, 9 medium, 20 low; all applied).
 - **High:** `Settle.lean` holds the ratio steps in Lean with the limit on paper, and `EveryRound.lean` holds the limit in Lean.
