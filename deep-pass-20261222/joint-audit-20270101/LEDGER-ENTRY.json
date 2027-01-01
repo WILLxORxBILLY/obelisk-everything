@@ -909,7 +909,7 @@
   {
    "id": "AF-kept15",
    "obligation": "O3",
-   "statement": "Afternoon Jan 1: Paper 15's sign read needs a retained recipient or a matched reference",
+   "statement": "Afternoon Jan 1: Paper 15's sign read needs a retained recipient or a matched reference, and a readable closed product",
    "status": "derived",
    "sources": "afternoon (R39-09, R39-34, R39-07)",
    "evidence": "written (reported)",
@@ -981,19 +981,19 @@
   {
    "id": "LT-occupant",
    "obligation": "O2",
-   "statement": "Late Jan 1: no material occupant need occur in the state description; identity returns only as an extra permission or output",
+   "statement": "Late Jan 1: for the addressed unsigned turn dynamics no material occupant need occur in the state description (one model); reader R47 reads identity as returning only with an extra permission or output",
    "status": "countermodel",
-   "sources": "late (R47-02, R47-10)",
+   "sources": "late (R47-02, R47-04, R47-07, R47-10)",
    "evidence": "written (reported)",
    "checked_here": "no"
   },
   {
    "id": "LT-budget",
    "obligation": "O2",
-   "statement": "Late Jan 1: under a supplied work budget of eight writes, terminal grades force the circuit (the budget cannot be enforced passively)",
+   "statement": "Late Jan 1: given a supplied installation, menu, terminal occasion and a work budget of eight writes, terminal grades force which live version acted on each witness (a dependence order, not the bearer); the budget cannot be enforced passively (one model)",
    "status": "derived",
-   "sources": "late (R50-26, R50-33)",
-   "evidence": "written; Lean for the obstruction (reported)",
+   "sources": "late (R50-26, R50-27, R50-32, R50-33)",
+   "evidence": "written; Lean for the passive-observer obstruction (reported)",
    "checked_here": "no"
   },
   {
@@ -1001,14 +1001,14 @@
    "obligation": "O3",
    "statement": "Late Jan 1: as the primitives stand, the literal action would be a new primitive (step 256)",
    "status": "supplied",
-   "sources": "late (R46-05, R46-06)",
+   "sources": "late (R46-04, R46-05, R46-38)",
    "evidence": "Lean for the act lemma; written for the rest (reported)",
    "checked_here": "no"
   },
   {
    "id": "LT-pinned",
    "obligation": "O4",
-   "statement": "Late Jan 1: on the 512-phase fixture two balance accounts leave zero free directions, so equal phase frequency follows (menu not all native)",
+   "statement": "Late Jan 1: on the 512-phase fixture, given two supplied balance demands on every cycle (neither follows from the primitives) and a menu whose extra moves need not be native, no free direction is left, so the limiting phase frequencies are equal on every infinite walk (one model)",
    "status": "derived",
    "sources": "late (R49-15, R49-20, R49-21)",
    "evidence": "written proofs; exhaustive scripts (reported)",
@@ -1016,16 +1016,16 @@
   }
  ],
  "files": {
-  "AUDIT.md": "1f95300e1bae26dfff66f562caa00def8435d9eb5293eed7d8d221c6dfb37b6c",
-  "RELEASES.md": "7106864273f9696eea56aca17de1dfd43fc326bf04c377d68522633d1065f6d4",
+  "AUDIT.md": "f5e8a73f7423f94b4338a36347648cc335817cdf8c9d53697f9670c24624c97c",
+  "RELEASES.md": "2cabc20736685726154ecb97187e63ee77198823bac6f4bf813a7fbedfb30dab",
   "REPLAY.md": "ae6e90fd75253ab5be742f0c8b3f28637d38870ae1430a86d51156d0c4f84525",
   "releases.tsv": "ea4b43f80ccc76b5b3d9e056dd0dd1cad3277620d660023be58b12ffa06e68d9",
-  "dag.json": "ace1358acc1911be128821dae631706117a069bccf041d7f9ea38b022b1a56f2",
-  "dag.svg": "303cd4b7217929b25002f4927cadcd98bb8fbbb7cba9041653ddaabe44126d6e",
+  "dag.json": "f6e6854b73f0e1bf21dfe10b64df9a03817343462036b8100e37b795b4eb36ce",
+  "dag.svg": "5f27fab1ff31fbd99ed48a6abf2e5bbd33516e4a45afef044413596da23e6eb6",
   "obligations.svg": "6f2c66e5a531aea4fec3bc3d4a5295a6963e846fe53b6141321d68f21cce0b5a",
   "discriminator.svg": "1ad44e5ff2f0a7d36d1ddbbdc551e77af07c4975cc4c980d766ac3656ee22b04",
-  "index.html": "e190382326f667b9420c38054254697570302c4554ec1b270c7ed79084946425",
-  "build_dag.py": "849feb7d470109d3436948feaaa3de8d9b770c646d1d0d4d7d7f903c0ae11dd1",
+  "index.html": "8e8056f4bbf249f2ade8e59a94c9291dc88437e3b8fc1b4dbb8e8f418a62bf4f",
+  "build_dag.py": "2478255b0c098b76fbcc1310e9d9b908e16aee5f411b0f81318412e7a45b6392",
   "finalize.py": "db503c3ce9bc87481051396cb1ef2b4dc288ae576e8ec51340e4d2dbb2584d11",
   "../tools/coherent_contact_check.py": "ea418bd28a7aecce67f767919cf6705d8e1da159b9bf4965162242f05198b82d",
   "../tools/coherent_contact_check.log": "e2e1d8d17ad0b4eee546a1449b3f9e1ba11fcb2e36d467345b974d466a62bc28",
@@ -1034,7 +1034,7 @@
   "../tools/joint_audit_sources_check.py": "3393694d875e10c87f8dfdf2e52ea5d2365dcfb19aa590f7966c59d1e685b786",
   "../tools/joint_audit_sources_check.log": "70ec997e2181a078f7e27bd5e2691031f718da17b4c012e9f8f341c538b81c71",
   "../tools/joint_audit_quotes_check.py": "3109fd6cd64abbca0fe9cd72af72427bea448fd88f16e4a3edf087a02fb784cf",
-  "../tools/joint_audit_quotes_check.log": "fb6241b87133c0c202b9de59d6e320143ed5a7d122b2872a605220d7965e21a0",
+  "../tools/joint_audit_quotes_check.log": "52c299d9f6c7fba4f9ef380d22c4df11566cc11507bc02748ac8c48f8a5416b5",
   "../tools/ratio_potential_check.py": "e686445a0434888fab6b48a166053cca873817c6ca10b623da2f0c4789e03b06",
   "../tools/ratio_potential_check.log": "61f52a0bdd3f8bfd588bded4bf0a0968f53aabf431ab2848e90205a1613f1949"
  }
