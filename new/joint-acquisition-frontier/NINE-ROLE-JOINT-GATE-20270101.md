@@ -55,3 +55,7 @@ Replay `nine-role-gate-replay-20270101.js` against the existing `all-seeds-short
 
 ## Follow-on exact history and acquisition result (Jan 1, 02:20 UTC)
 Read [the verified history-fibre supplement](https://github.com/WILLxORxBILLY/obelisk-everything/blob/2e87923de53b1842ae52498cfe61f4b7e87e0d71/new/joint-acquisition-frontier/NINE-ROLE-HISTORY-FIBRE-20270101.md) before repeating the gate. Two selected control tracks are only two of sixteen possible histories with distinct first four hits (44 without distinctness); four reads recover chronology, two or four predict faithful sign depending on available unchanged resident. Exact 270-layout read tradeoff, repeated-block counting, and hidden-phase negative control are incorporated into the existing six assignments. No change to the original gate or to the other branches.
+
+
+## Exact joint membership, sign and chronology (Jan 1)
+[Joint causal read price](https://github.com/WILLxORxBILLY/obelisk-everything/blob/24482b5c0e886d127153c3a62d7374c2de782027/new/joint-acquisition-frontier/JOINT-CAUSAL-READ-PRICE-20270101.md) gives the combined affine query bound on the same installed bank: the refused fifth axis already excludes eight shifts; remaining three shift bits plus four track bits. 5 or 7 reads for honest membership and faithful predicted sign, 7 for membership and full order, all sharp under the stated known-bank fixed-resident contract. The deep-board source ledger crosswalks every active/finished research lane. Native phase, physical source and enactment are explicitly open.
