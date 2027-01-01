@@ -1,6 +1,6 @@
 # Formal scope of the cycle test
 
-The [run](lean.log) checks 50 statements with Lean 4.36.0 and Mathlib at fc4f59e577feb1a4956671bc04ac18aaaf8cd842. From this directory set MATHLIB to the prepared checkout, then run `bash replay.sh | diff -u lean.log -`. The [driver](replay.sh) compiles into a fresh directory, treats warnings as errors and prints every theorem's axioms. Only the standard logical dependencies occur.
+The [run](lean.log) checks 50 statements with Lean 4.36.0 and Mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. From this directory set MATHLIB to the prepared checkout, then run `bash replay.sh | diff -u lean.log -`. The [driver](replay.sh) compiles into a fresh directory, treats warnings as errors and prints every theorem's axioms. Only the standard logical dependencies occur.
 
 ## From local moves to the long run
 

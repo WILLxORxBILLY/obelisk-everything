@@ -44,3 +44,32 @@ $$
 This follows by expanding the mean squared prediction error. For $K\ge4$ the two optimizing flow profiles differ. At the entropy solution write $p_i=q_i(+)$. Since $p_i(1-p_{i+1})=\lambda^{-2}$, the residual edge price is $2[1+(p_i-p_{i+1})^2-2/\lambda^2]$. The $p_i$ strictly decrease by the sine formula. Equal prices would force an arithmetic progression from one to zero. The required product would then vary with $i$ when $K\ge4$.
 
 [Exact enclosures](bounds.json) are in billionths. [The solver](bounds.py) uses numerical suggestions only to obtain positive integer test vectors. Ratios of the path adjacency applied to that vector enclose $\lambda$ by averaging with the positive sine eigenvector. Outward integer squaring encloses the logarithm. For $U_K$, the smallest and largest rational edge prices from a trial flow enclose the optimum by the two formulas above. The plots distinguish these bounds from attained counts. Both ceilings approach one, for example by using equal edge stocks with only the two ends pure. Neither gives exact full ambiguity with the whole finite recurrent controller exposed.
+
+## What a single trajectory has to reveal
+
+No periodicity or convergence of the edge frequencies is needed. In any **fixed** finite graph where all reachable cycles cancel, count the first $M$ credited edges on any walk. For label $f$ of positive stock $n_f$ let $m_f$ be its mean sign. Erasure leaves at most $K-1$ edges, hence
+$$
+       \sum_f n_f |m_f|\le K-1,\qquad
+       \min(U_F,C_F)\ge 1-(K-1)/M.
+$$
+Use $m^2\le |m|$ and the binary entropy chord $g(m)\ge1-|m|$. There is a sharper **exact finite horizon law**. Let $L=\sum_f n_f|m_f|$ and
+$$
+             A=M(1-U_F), \qquad B=M(1-C_F).
+$$
+If $M\le K-1$ the largest possible $A,B$ are both $M$, by a pure chain. If $M>K-1$ and $M-K+1$ is odd, both maxima are $K-2$. Otherwise for $M>K-1$, putting $s=M-K+2$, the sharp maxima are
+$$
+             A_{\max}=K-2+1/s,\qquad B_{\max}=K-2+s[1-g(1/s)] .
+$$
+
+Indeed $A,B\le L\le K-1$ and $L$ has the parity of $M$. Only $L=K-1$ needs further work. The erased path then spans every vertex, and its retained edges of the same label all have the same sign. Every label used by the original walk is represented on that path. To see this, any removed edge lies within a strongly connected component. Its two endpoints, now on the path, are joined there in one order inside that component. Their potential difference has the edge's label coordinate nonzero. Thus every visited label has positive discrepancy $d_f=n_f|m_f|$.
+
+Write $t_f=n_f-d_f$. The loss from $L$ in $A$ is the sum of $d_ft_f/(d_f+t_f)$. For $B$ it is the sum of $(d_f+t_f)g(d_f/(d_f+t_f))$. Each summand increases with $d_f$ at fixed $t_f$, and at $d_f=1$ is concave in $t_f$, vanishing at zero. For entropy, write the summand as the homogeneous binary entropy of the two stocks $d_f+t_f/2,t_f/2$. It increases with the first stock and is concave on this affine ray. Replacing each $d_f$ by one and combining all excess in one summand can therefore only decrease the loss. This gives the formulas. For both parities a chain of $K-2$ positive departures followed by alternation on the last two vertices with a fresh label attains both bounds, since the alternating tail of length $s$ has discrepancy zero or one. Labels for the first $K-2$ moves may even be identical. These extrema allow transient edges and two available labels.
+
+For visibility of the departure state $X$ the reverse inequalities apply asymptotically. Every subsequential limit of empirical edge fractions is a circulation by cancellation of internal visits. Intercomponent edges have zero limiting frequency. On each recurrent component the potential proof still applies, since a circulation cancels all potential differences. Restrict first to its support components if needed and translate each scalar height interval into $1,\ldots,K$. The state identifies the component. Conditional entropy and variance are continuous functions of the finite joint table, including vanishing rows. Consequently along every infinite walk
+$$
+ \liminf I(\sigma;X\mid F)\ge 1-C_K,\qquad
+ \liminf (U_F-U_{X,F})\ge1-U_K .
+$$
+These use the empirical tables at each length. They are sharp over finite graphs with $K$ states by the repeating Euler tours above. Thus a path can be forced to approach maximal ambiguity publicly and forced to expose a positive part of it internally, without ever having to choose a limiting law over the labels.
+
+The [independent horizon search](horizon.py) enumerates all 1,398,100 nonempty signed two-label words of length at most ten. The minimum size admitting any finite word is the number of distinct prefix heights, including the terminal height, by the same cut and translation argument. For each label inventory the search minimizes that size over orderings. It compares minimum public $U$ and $2^{MC}$ by rational arithmetic at every budget from two to eleven, verifying both formulas. [Longer prefixes](horizon.json) give attaining inventories and exact entropy products.
