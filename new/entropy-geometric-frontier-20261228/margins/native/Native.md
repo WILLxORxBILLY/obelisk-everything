@@ -1,0 +1,42 @@
+# Which balances can a service receipt certify?
+
+## 1. What is forced
+
+Use the sixteen actual attached words, including the fifth refusal, on the [installed eight-port comparison table](../../service/native/Native.md). Write the tap bits in packet order as $x=(y_0,y_2,y_1,y_4,y_3,y_5)$, using a bit one for a negative sign. The opening letters in order ABCD, ADCB, CBAD, CDAB use index $x_1+2x_0$. After E the return words in order DCBA, DABC, BCDA, BADC use index $x_4+2x_5$. Thus the issued operation trace reveals exactly $x_0,x_1,x_4,x_5$. The readings are
+$$
+ Q=(x_0\oplus x_1)+2x_5,\quad R=(x_0\oplus x_3)+2(x_2\oplus x_5),
+ \quad S=(-1)^{x_0+x_1+x_4+x_5}.
+$$
+The [native run](Margins.obl) realizes the ordered grade and word calculations. All eight paid calls hit. E compares zero and its turn is stationary. On both initial orientations the grade returns to 128, the relative sign is $S$, and the labelled inverse restores both grade and signed word. This last calculation assumes the stored calls and access to the inverses.
+
+In the read consisting of **current grade and relative prefix inversion**, cut seven is the unique single cut determining $(Q,S)$. The [verification](build.py) takes all ten boundaries, including the opening. At six each of four attained classes has both answers. At seven the eight classes give eight distinct pairs. At eight the four classes merge cut labels, and at nine only the sign survives. The native comparison uses eight port observations of each grade. Its signed word bit is converted to inversion by removing the installed opening bit and the sign of the increasing odd-actor product on that opening. The latter correction is grade-determined on each cut and explicitly tested. Relative inversion alone is a different reading from the raw carried sign.
+
+Even **every operation, every grade and every signed state** in one route leaves all four rim values possible. Each choice of the four visible bits allows every pair $x_2,x_3$. All 64 inputs occur in the original packet. This separates the operational identity of the turn from its additional rim attachment.
+
+## 2. What is supplied
+
+Apply [algorithm 4.1](https://github.com/WILLxORxBILLY/obelisk-everything/blob/4e55549d9fce8b6c72efdcfde647feca1faec91a/algorithm-20261223/ALGORITHM.md#L1283-L1336). In F12 the cases are 64 local inputs in increasing binary order with four copies, the last two on the opposite opening. The inputs include the installed E bank, its licensed initial shear, tap assignment, opening sign and named operation menu. The targets are single required bits. Use `compare`, `turn`, `other`, `produce` and signed `enact` in the supplied representation. Distinct `change` products would cost one in Boolean synthesis, `other` zero. We count missing labels separately. The signed reference is supplied. F14 preserves the stated operation trace when claimed and the identified counts otherwise. There is no reset, repetition or sampling right implicit in the nine calls.
+
+Here are [four minimal eight-event panels](panels.json). The occurrence index is the tuple $(l,a,t)$ of bits in lexical order. Put $b=l\oplus t$ for fair Q or $b=l$ for pure Q. Set $s=l\oplus a\oplus b$. Use $(u,v)=(t,l)$ for fair R or $(t\oplus l,t\oplus l\oplus s)$ for pure R. Issue the actual attached word for
+$$
+             x=(a,a\oplus l,v\oplus a,u\oplus a,b,a).
+$$
+Then $Q=l+2a,\ R=u+2v,\ S=(-1)^s$. Fair Q or R has zero charge in each cell. Pure Q has charges $(2,2,-2,-2)$ and pure R has $(2,-2,-2,2)$. In both records the four cells each contain two events. This is minimal for all four labels attained with a fair baseline. Each test independently takes active conditional entropy and mean F09 residual from one to zero. Every panel has equal sign totals and zero unsigned directional centre.
+
+All six tap totals are balanced. Each outward and return word occurs twice. Every separate unsigned grade histogram agrees, as does every separate signed grade histogram except cut seven when the Q switch changes. Indeed $l,a$ give all four outward choices, $a,b$ give all four returns, and both occur twice. Grade after the outward part is fixed. Signed stock at eight depends on $(l\oplus a,b)$, also uniform in both cases. The replay checks all counts independently. Switching only R leaves the complete ordered list of nine-call words unchanged pointwise. These are panels of individually legal records with actual phase witnesses. They do not assert arbitrary juxtaposition in a single overlapping stream.
+
+## 3. The minimum repair
+
+A single route needs four supplementary labels to recover R, attained by $x_2,x_3$. With shared unit-shift windows in the $y$ indexing, the preceding route supplies these as its second outward bit and first return bit. In the archived raw index this is the route two phases earlier. At the current sixth issue the missing pair suffices. A history storing less than four distinct values cannot work for arbitrary overlapping streams, since a fixed current route is compatible with all four hidden pairs and each previous window can be extended. This counts the extra alphabet after the previous route with the current trace available. Without a bound predecessor or equivalent attachment no repair computed from the isolated operation suffices.
+
+Native `cancel` tests nonempty even support and binary parity of each column. On two events with one sign each it fails on the answer bit, and on a pure pair it passes. In the native 32-row subpanels take two copies of each eight-row test plus two copies of the fair baseline. Every label now has stock eight. The answer bit cancels natively for each of the eight labels in every test, with both signs attained. The counts are four of each or six versus two. Eight per label is minimal for equal stock, both signs present, the native pass and a fair baseline versus a biased comparison. Both counts must be even, giving only the fair split at four and no fair split at six.
+
+A stronger [full-support test](stock.json) keeps $m$ copies of **each** of the 64 inputs and adds two copies of any of the four eight-row panels. Even the parity of every deterministic Boolean function of $x$, restricted to any fibre defined by $x$, now agrees across all four alternatives. Each input has the same parity of multiplicity. Each support-based determination and attained answer set also agrees. This argument covers compositions depending only on that local input. A supplied occurrence index, chronological order or new cross-event read changes the contract.
+
+For $m=1$, total 80, each fair cell has counts $(10,10)$ and each biased cell $(12,8)$ up to sign, giving residual $24/25$ when biased. For $m=2$, total 144, every nonempty such fibre passes every parity test, yet $(18,18)$ changes to $(20,16)$ up to sign, giving residual $80/81$. Both totals are sharp for full support, equal label stocks, a fair baseline and matched parity of every deterministic column. For the second bound require every parity sum to vanish too. The singleton indicators force at least $m$ copies per input. Each signed label contains eight distinct inputs, hence at least $8m$ copies. To become biased at fixed stock, some baseline signed count must lose at least two by parity. Thus $N/8\ge 8m+2$. These larger panels use integer arithmetic, with no assumption that a native evaluator accepts unbounded truth masks.
+
+## 4. The next irreducible reduction
+
+On a replenished service accepting arbitrary attached inputs, repeating a positive route with its same attachment already defeats both demands while restoring the sign. A negative route twice also restores it. A nonreplenished quota has no obligation to repeat. A required stream overlap changes the available histories and the acquisition cost above. Recovering a label on such histories still does not prescribe its occurrence frequency.
+
+Run `bash verify.sh` for saved evidence. In the source checkout `bash verify.sh --full` uses the prepared WORKDIR and [pins](pins.txt) for two Rust evaluations and the independent evaluator. The [receipts](receipts.json) cover 207 judgments, every polarity reversed, an omitted sign tap and a substituted rim tap. The [log](execute.log) lists all failing indices. Single-answer `covers`, `force`, `derive` and `perp` inspect the actual columns. The separate `reuse` and `compile` tests use the four total calls on their ten-grade closure, with stationary misses. These last tests give no right to replenish the quota. No computation here claims physical acquisition.
