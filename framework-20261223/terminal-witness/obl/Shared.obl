@@ -1,0 +1,218 @@
+# The whole run in 22 actions. Roster E. The axis 99 is the child of 67 and the target 32, and it is the witness. Written by gen.py. Table: Origin 2b239121e, resident/route.py.
+model Run {
+  port [p1, p2, p3, p4, p8, p16, p32, p35, p36, p48, p64, p67, p68, p96, p99, p100, p128]
+  compare = [[0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0], [1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0], [1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0], [1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0], [0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1], [1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0], [0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1], [1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 0, 1], [1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1], [0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1], [1, 1, 0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1], [1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1], [0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 0], [1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0], [1, 1, 0, 1, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0], [0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0]]
+}
+word w1 = word("JIIIIIII")
+word w2 = word("ZJIIIIII")
+word w3 = word("XJIIIIII")
+word w4 = word("ZIJIIIII")
+word w8 = word("IZZJIIII")
+word w16 = word("ZIIIJIII")
+word w32 = word("IZIIZJII")
+word w35 = word("XXIIZJII")
+word w36 = word("ZZJIZJII")
+word w48 = word("ZZIIXJII")
+word w64 = word("IIZIZIJI")
+word w67 = word("XJZIZIJI")
+word w68 = word("ZIXIZIJI")
+word w96 = word("IZZIIJJI")
+word w99 = word("XXZIIJJI")
+word w100 = word("ZZXIIJJI")
+word w128 = word("IIIZIZZJ")
+word m32 = word("-IZIIZJII")
+case all = [p1, p2, p4, p8, p16, p32, p64, p128]
+zero = other(p32, p32)
+read none = compare(zero, all)
+read nil = [0]
+# 1. the opening from the original eight
+c1 = turn(p1, p2)
+# 1 and 2 are other: their child 3, both kept
+read r1 = compare(other(c1, p3), all)
+prove force(none, 0, r1, 0)
+c2 = turn(p64, p3)
+# 64 is silent to 3: a turn leaves it
+read r2 = compare(other(c2, p3), all)
+prove force(none, 0, r2, 0)
+# the silent write is asked for: it gives 67
+read r3 = compare(other(other(p64, p3), p67), all)
+prove force(none, 0, r3, 0)
+c3 = turn(p67, p32)
+# 67 and 32 are other: their child 99, both kept
+read r4 = compare(other(c3, p99), all)
+prove force(none, 0, r4, 0)
+c4 = turn(p1, p2)
+# 1 hits 2: 3
+read r5 = compare(other(c4, p3), all)
+prove force(none, 0, r5, 0)
+c5 = turn(p99, p3)
+# 99 hits 3: 96
+read r6 = compare(other(c5, p96), all)
+prove force(none, 0, r6, 0)
+c6 = turn(p96, p4)
+# 96 hits 4: 100
+read r7 = compare(other(c6, p100), all)
+prove force(none, 0, r7, 0)
+c7 = turn(p100, p64)
+# 100 hits 64: 36
+read r8 = compare(other(c7, p36), all)
+prove force(none, 0, r8, 0)
+# the five axes add up to nothing
+read r9 = compare(other(other(other(p36, p67), other(p96, p99)), p100), all)
+prove force(none, 0, r9, 0)
+# the child 99 and its makers add up to nothing
+read r10 = compare(other(other(p67, p32), p99), all)
+prove force(none, 0, r10, 0)
+# 2. both routes: eight hits, the fifth axis refused, back at the start
+n0 = turn(p67, p32)
+# 67 hits: 99
+read r11 = compare(other(n0, p99), all)
+prove force(none, 0, r11, 0)
+n1 = turn(p96, n0)
+# 96 hits: 3
+read r12 = compare(other(n1, p3), all)
+prove force(none, 0, r12, 0)
+n2 = turn(p99, n1)
+# 99 hits: 96
+read r13 = compare(other(n2, p96), all)
+prove force(none, 0, r13, 0)
+n3 = turn(p36, n2)
+# 36 hits: 68
+read r14 = compare(other(n3, p68), all)
+prove force(none, 0, r14, 0)
+ne = turn(p100, n3)
+# 100 is silent: refused
+read r15 = compare(other(ne, n3), all)
+prove force(none, 0, r15, 0)
+n5 = turn(p36, n3)
+# 36 hits: 96
+read r16 = compare(other(n5, p96), all)
+prove force(none, 0, r16, 0)
+n6 = turn(p67, n5)
+# 67 hits: 35
+read r17 = compare(other(n6, p35), all)
+prove force(none, 0, r17, 0)
+n7 = turn(p96, n6)
+# 96 hits: 67
+read r18 = compare(other(n7, p67), all)
+prove force(none, 0, r18, 0)
+n8 = turn(p99, n7)
+# 99 hits: 32
+read r19 = compare(other(n8, p32), all)
+prove force(none, 0, r19, 0)
+q0 = turn(p67, p32)
+# 67 hits: 99
+read r20 = compare(other(q0, p99), all)
+prove force(none, 0, r20, 0)
+q1 = turn(p96, q0)
+# 96 hits: 3
+read r21 = compare(other(q1, p3), all)
+prove force(none, 0, r21, 0)
+q2 = turn(p99, q1)
+# 99 hits: 96
+read r22 = compare(other(q2, p96), all)
+prove force(none, 0, r22, 0)
+q3 = turn(p36, q2)
+# 36 hits: 68
+read r23 = compare(other(q3, p68), all)
+prove force(none, 0, r23, 0)
+qe = turn(p100, q3)
+# 100 is silent: refused
+read r24 = compare(other(qe, q3), all)
+prove force(none, 0, r24, 0)
+q5 = turn(p36, q3)
+# 36 hits: 96
+read r25 = compare(other(q5, p96), all)
+prove force(none, 0, r25, 0)
+q6 = turn(p99, q5)
+# 99 hits: 3
+read r26 = compare(other(q6, p3), all)
+prove force(none, 0, r26, 0)
+q7 = turn(p96, q6)
+# 96 hits: 99
+read r27 = compare(other(q7, p99), all)
+prove force(none, 0, r27, 0)
+q8 = turn(p67, q7)
+# 67 hits: 32
+read r28 = compare(other(q8, p32), all)
+prove force(none, 0, r28, 0)
+# 3. the one reading at the end: the child, the target of that moment and the other maker, multiplied. s0 is the same reading right after the birth
+s0 = enact(enact(enact(w99, w32), w67), "sign")
+s1 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w99, w32), w67), w96), w99), w36), w36), w67), w96), w99), w67), "sign")
+s2 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w99, w32), w67), w96), w99), w36), w36), w99), w96), w67), w67), "sign")
+# first route: a minus
+read b29 = [other(s0, s1)]
+prove force(nil, 0, b29, 1)
+# second route: none
+read b30 = [other(s0, s2)]
+prove force(nil, 0, b30, 0)
+word n99_1 = word("-XXZIIJJI")
+word i99_1 = word("XXZIIJJI")
+f1 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w99, w32), w67), n99_1), i99_1), w96), w99), w36), w36), w99), w96), w67), w67), "sign")
+e1 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w99, w32), w67), i99_1), i99_1), w96), w99), w36), w36), w99), w96), w67), w67), "sign")
+# a sign put in by stealth after hit 1: seen
+read b31 = [other(f1, e1)]
+prove force(nil, 0, b31, 1)
+word n68_4 = word("-ZIXIZIJI")
+word i68_4 = word("ZIXIZIJI")
+f4 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w99, w32), w67), w96), w99), w36), n68_4), i68_4), w36), w99), w96), w67), w67), "sign")
+e4 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w99, w32), w67), w96), w99), w36), i68_4), i68_4), w36), w99), w96), w67), w67), "sign")
+# a sign put in by stealth after hit 4: seen
+read b32 = [other(f4, e4)]
+prove force(nil, 0, b32, 1)
+word n32_8 = word("-IZIIZJII")
+word i32_8 = word("IZIIZJII")
+f8 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w99, w32), w67), w96), w99), w36), w36), w99), w96), w67), n32_8), i32_8), w67), "sign")
+e8 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w99, w32), w67), w96), w99), w36), w36), w99), w96), w67), i32_8), i32_8), w67), "sign")
+# a sign put in by stealth after hit 8: seen
+read b33 = [other(f8, e8)]
+prove force(nil, 0, b33, 1)
+sm = enact(enact(enact(w99, m32), w67), "sign")
+# a stranger, or the thing as it was at the start, in the place of the target
+# a stranger of the other sign: seen
+read b34 = [other(s0, sm)]
+prove force(nil, 0, b34, 1)
+# the thing as it was: reads none. On the first route that is not what the word foretells; on the second it is
+read b35 = [other(s0, s0)]
+prove force(nil, 0, b35, 0)
+# if target, child and all had the other sign from before the birth, nothing would be seen: that sign is a name
+word c99 = word("-XXZIIJJI")
+t1 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(c99, m32), w67), w96), w99), w36), w36), w67), w96), w99), w67), "sign")
+# a sign put in before the fork: not seen
+read b36 = [other(s1, t1)]
+prove force(nil, 0, b36, 0)
+# 4. turning the minus back
+a0 = enact(enact(w32, w32), "sign")
+a1 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w32, w67), w96), w99), w36), w36), w67), w96), w99), w32), "sign")
+a2 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w32, w67), w96), w99), w36), w36), w67), w96), w99), w16), w16), w32), "sign")
+a6 = enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(enact(w32, w67), w96), w99), w36), w36), w67), w96), w99), w67), w96), w99), w67), w96), w99), w32), "sign")
+# after the first route the target has the other sign
+read b37 = [other(a0, a1)]
+prove force(nil, 0, b37, 1)
+# two hits by 16, which is held, turn it back
+read b38 = [other(a0, a2)]
+prove force(nil, 0, b38, 0)
+h1 = turn(p16, p32)
+# the first is a hit
+read r39 = compare(other(h1, p48), all)
+prove force(none, 0, r39, 0)
+h2 = turn(p16, h1)
+# and the second
+read r40 = compare(other(h2, p32), all)
+prove force(none, 0, r40, 0)
+# six hits by axes do it too
+read b41 = [other(a0, a6)]
+prove force(nil, 0, b41, 0)
+# 5. what comparing tells at the end: nothing of the route. The one reading does
+read g0 = [0, 0]
+read g1 = [1, 1]
+read g2 = [0, 0]
+read g3 = [0, 0]
+read g4 = [1, 1]
+read g5 = [0, 0]
+read g6 = [0, 0]
+read g7 = [1, 1]
+read one = [s1, s2]
+read which = [0, 1]
+refute covers([g0, g1, g2, g3, g4, g5, g6, g7], which)
+prove covers([g0, g1, g2, g3, g4, g5, g6, g7, one], which)

@@ -121,3 +121,15 @@ For hard problem 3. Asked by the framework session: can H-read be grounded in th
 - **Ellis run 76 rechecked here** (`closure/near/replay.sh` with `FULL=1`: the large net rebuilt byte for byte, `Near.lean`, `G1.obl`; the browser check "no sideways scroll" fails here, a layout matter, reported). H-read splits: "only for what can be read" is free (`unseen_is_idle`), while testability alone does not give the least gap. That needs H-near, grounded by `by_acts` if acts settle lengths. The least gap now rests on three demands.
 - **Turok, Common_9_Cycle (hard problem 2; `claude/turok-files` at `4e4757ef9`, merged here):** one model, 256 cases, 19 judgments. `gen11.py` rebuilds it byte for byte here, and `obelisk-lang` decides all 19 as satisfied, each refused when flipped alone. It puts the cycle sign of step 236 and the three-act sign of step 282 into one source. For the cycle, comparisons plus order leave the sign open, and the holonomy closes it. For three hits, comparisons plus order fix it, and it is −1 just when the three are other to each other. The record of which hits were real does not fix it, and no single record fixes it alone.
 - **Rule (d) does not fix the experienced share (framework session, audit section 12; `closure/ownstep_share.py`):** an adversary that takes only acts allowed by Lincoln's own-step rule moves the share of x + y from 0.185 to 0.643 (92 things) and from 0.060 to 0.693 (5,084 things), while both runs end at step 58's shares. The swing is narrower than under "in step" but does not shrink with depth.
+
+## The witness that was there before (Jan 1, Pusey session, step 298)
+
+Referee of the joint frontier lane's `ORIGINAL-EIGHT-TERMINAL-WITNESS` at `236709c22`. Full text: `terminal-witness/README.md`; page `terminal-witness/ATLAS.html`; map `terminal-witness/PLATE-3-map.svg`; replay `terminal-witness/replay.sh`.
+- **The fork rule.** A closed product reads the calculation, times the signs put in at the acts that stand an odd number of times in the pasts of its things (`Fork.lean`: `reads`). So it tests only acts after the target's line has forked. The start things' signs drop out by themselves. This is the line between a prediction and a test.
+- **The page holds,** in all 44 histories with all signs on both rosters. Its 24 is sharp for the target 128, also if all is mixed.
+- **22 if the target may be chosen.** An axis can be the target's own child (99 from 67 and 32), so the second birth costs nothing extra.
+- **Turning a minus back takes two hits,** by a held thing of charge 1. Six is for axes only. So the worst case by hits is 26, not 30.
+- **Price for any size:** k independent patterns of signs need k more held things than the rank. The number of histories does not count.
+- **Strangers and old things:** a stranger of equal meaning and sign is never found out. An old thing is, just when the word foretells a minus.
+- **Two looks by one reader** in nine places carry the other line of the fork in the reader.
+- **Still supplied:** what binds the thing shown to the thing that was hit, and why a next act happens.

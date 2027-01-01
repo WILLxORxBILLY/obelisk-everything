@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The child that was there before</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#191919;--ink2:#666;--line:#e1e1e1;--a:#257de0;--b:#f47230;--soft:#f5f5f5}
+@media(prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;--bg:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#383838;--a:#338ced;--b:#e76624;--soft:#242424}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#383838;--a:#338ced;--b:#e76624;--soft:#242424}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:62rem;margin:auto;padding:2rem 1rem 4rem}h1{font-size:1.7rem;line-height:1.25;margin:0 0 .5rem}h2{font-size:1.2rem;margin:2.5rem 0 .4rem}p{max-width:45rem;margin:.4rem 0}.s{color:var(--ink2);font-size:.9rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0;align-items:center}button,select{font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:.4rem .7rem;cursor:pointer;max-width:100%}button[aria-pressed=true]{border-color:var(--ink);font-weight:600}button:disabled{opacity:.45;cursor:default}
+.wrap{overflow-x:auto;margin:.8rem 0}svg{display:block;width:100%;min-width:44rem;height:auto}svg text{fill:var(--ink);font:13px system-ui,sans-serif}svg .d{fill:var(--ink2)}
+.out{border-left:3px solid var(--ink);padding:.3rem .8rem;margin:.8rem 0}table{border-collapse:collapse;font-size:.9rem}td,th{padding:.35rem .7rem .35rem 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400;vertical-align:top}th{color:var(--ink2)}td.n{text-align:right;font-variant-numeric:tabular-nums}input[type=range]{width:min(22rem,55vw)}
+</style></head><body><main>
+<h1>The child that was there before</h1>
+<p>Eight hits bring the target back to what it meant. Did its sign turn? Nothing can tell, unless a child was made from the target <em>before</em> the hits and was kept. Then one product of three things tells.</p>
+<div class="row"><button id="k0">Target 128, 24 actions</button><button id="k1">Target 32, 22 actions</button><button id="r0">First route</button><button id="r1">Second route</button></div>
+<div class="row"><label for="f">Put a sign in by stealth</label><select id="f"></select></div>
+<div class="row"><label for="w">At the reading, show it</label><select id="w"><option value="0">the true thing</option><option value="1">a stranger of the same meaning and sign</option><option value="2">the thing as it was at the start</option></select></div>
+<div class="wrap"><svg id="v" viewBox="0 0 800 250" role="img" aria-label="Lines of the target and its child"></svg></div>
+<div class="row"><button id="back">Back</button><input type="range" id="t" min="0" max="10" value="10" aria-label="Step"><button id="next">Next</button><span id="what" aria-live="polite"></span></div>
+<div class="out" id="say" aria-live="polite"></div>
+<div class="wrap"><table id="tab"></table></div>
+<h2>What it costs</h2><p>Actions from the original eight to the gate and back, births and closings counted. The refusal and the reading are extra.</p>
+<div class="wrap"><table id="cost"></table></div>
+<p class="s">Proofs: <code>Fork.lean</code>. Searches: <code>entry.py</code>, <code>whole.py</code>, <code>mixed.py</code>. Runs with all signs: <code>signed.py</code>. Language: <code>obl/</code>. This page computes its signs itself and loads nothing.</p>
+</main><script>
+const J=[22,41,73,134,97,146,148,104],par=x=>{let n=0;for(;x;x&=x-1)n^=1;return n},B=(x,y)=>{let a=0;for(let i=0;i<8;i++)if(x>>i&1)a^=J[i];return par(a&y)},$=i=>document.getElementById(i);
+function table(R){const row=R.map((r,i)=>R.reduce((s,q,j)=>s|(i>j?B(r,q):i===j?1:0)<<j,0)),co=[],hi=[];for(let m=0;m<256;m++){let g=0,h=0;for(let i=0;i<8;i++)if(m>>i&1){g^=R[i];h^=row[i]}co[g]=m;hi[m]=h}return(a,b)=>par(hi[co[a]]&co[b])}
+const K=[{n:'U',c:table([14,13,11,7,16,32,64,128]),X:128,A:[36,96,67,99,100],W:[128,36],open:'the child 164 = 128 with 36',acts:24},{n:'E',c:table([1,2,4,8,16,32,64,128]),X:32,A:[67,96,99,36,100],W:[67,32],open:'the axis 99 = 67 with 32',acts:22}];
+let k=0,route=0,f=-2,who=0,t=10;const WORD=[[0,1,2,3,3,0,1,2],[0,1,2,3,3,2,1,0]];
+function calc(){const{c,X,A,W}=K[k],mul=(x,y)=>[x[0]^y[0],x[1]^y[1]^c(x[0],y[0])],inv=x=>[x[0],x[1]^c(x[0],x[0])];let x0=[X,0];if(f===-1)x0=[X,1];const o=W[0]===X?W[1]:W[0],pr=x=>W[0]===X?mul(x,[o,0]):mul([o,0],x),child=pr(x0);let x=x0,line=[x],clean=x0;WORD[route].forEach((i,q)=>{if(q===4&&B(A[4],x[0]))throw Error('not refused');if(!B(A[i],x[0]))throw Error('no hit');x=mul(x,[A[i],0]);clean=mul(clean,[A[i],0]);if(f===q)x=[x[0],x[1]^1];line.push(x)});const shown=who===2?x0:x,r=mul(inv(child),pr(shown));if(r[0])throw Error('not closed');return{line,child:child[0],read:r[1],told:clean[1]^x0[1],real:x[1]^x0[1]}}
+const sg=s=>s?'minus':'plus';
+function draw(){const r=calc(),q=K[k];[0,1].forEach(i=>{$('k'+i).setAttribute('aria-pressed',k===i);$('r'+i).setAttribute('aria-pressed',route===i)});$('f').value=f;$('w').value=who;$('t').value=t;$('back').disabled=!t;$('next').disabled=t===10;
+const g=$('v'),NS='http://www.w3.org/2000/svg',el=(n,a,s)=>{const e=document.createElementNS(NS,n);for(const i in a)e.setAttribute(i,a[i]);if(s!==undefined)e.textContent=s;g.append(e)};g.replaceChildren();const x=i=>90+i*72,Y=170,y=60,on=i=>i<=t?1:.25;
+el('text',{x:10,y:Y-34,class:'d'},'the target');el('text',{x:10,y:y-22,class:'d'},'its child, kept');
+if(t>=1){el('path',{d:`M${x(0)},${Y} C${x(.5)},${Y} ${x(.3)},${y} ${x(1)},${y} L${x(t>=10?8.6:Math.min(t,8.6))},${y}`,fill:'none',stroke:'var(--a)','stroke-width':4});el('circle',{cx:x(1),cy:y,r:6,fill:'var(--a)'});el('text',{x:x(1),y:y-12,'text-anchor':'middle'},r.child)}
+const shownTo=Math.max(0,Math.min(8,t-1));if(shownTo)el('line',{x1:x(0),y1:Y,x2:x(shownTo),y2:Y,stroke:'var(--b)','stroke-width':4});
+for(let i=0;i<=8;i++){const vis=i<=shownTo;el('circle',{cx:x(i),cy:Y,r:vis?7:3,fill:vis?(i?'var(--b)':'var(--ink)'):'var(--line)'});if(vis)el('text',{x:x(i),y:Y+25,'text-anchor':'middle'},r.line[i][0]);if(i)el('text',{x:x(i)-36,y:Y-12,'text-anchor':'middle',class:'d'},q.A[WORD[route][i-1]])}
+if(t>=5)el('text',{x:x(4),y:Y+46,'text-anchor':'middle',class:'d'},q.A[4]+' refused');
+if(f===-1||(f>=0&&t>=f+2)){const X=f===-1?x(0)-18:x(f+1);el('path',{d:`M${X-7},${Y-27} l14,14 m0,-14 l-14,14`,stroke:'var(--ink)','stroke-width':3});el('text',{x:X,y:Y-34,'text-anchor':'middle'},'sign put in')}
+if(t>=10){const from=who===2?0:8;el('path',{d:who===2?`M${x(0)},${Y} C${x(2)},${Y+95} ${x(8)},${Y+80} ${x(9.1)},${(Y+y)/2+18}`:`M${x(8)},${Y} L${x(9.1)},${(Y+y)/2+18}`,fill:'none',stroke:who===1?'var(--ink2)':'var(--b)','stroke-width':4,'stroke-dasharray':who?'6 5':'none'});el('path',{d:`M${x(8.6)},${y} L${x(9.1)},${(Y+y)/2-18}`,stroke:'var(--a)','stroke-width':4});el('circle',{cx:x(9.1),cy:(Y+y)/2,r:19,fill:'var(--bg)',stroke:'var(--ink)','stroke-width':2});el('text',{x:x(9.1),y:(Y+y)/2+5,'text-anchor':'middle'},r.read?'−':'+')}
+$('what').textContent=`Step ${t} of 10. `+(t===0?'The bank is installed.':t===1?'The child is born: '+q.open+'.':t===10?'The reading.':'Hit '+(t-1)+' by '+q.A[WORD[route][t-2]]+'.');
+const diff=r.read!==r.told;$('say').innerHTML=`The word foretells <b>${sg(r.told)}</b>. The reading says <b>${sg(r.read)}</b>. `+(f===-1?'The sign went in before the child was born, so the child has it too. It is only a name, and nothing sees it. ':'')+(who===1?'The stranger has the same meaning and sign as the true thing. No reading tells the two apart. ':who===2?(diff?'The old thing is found out, for this route should have turned the sign. ':'The old thing passes, for it reads just what this route foretells. '):f>=0?'The sign put in is seen. ':'')+(diff?'<b>It differs.</b>':'It agrees.');
+$('tab').innerHTML=`<tr><th>Roster</th><td>${q.n}</td></tr><tr><th>Three things multiplied</th><td>${r.child}, the target, ${q.W[0]===q.X?q.W[1]:q.W[0]}</td></tr><tr><th>Actions, there and back</th><td>${q.acts}</td></tr><tr><th>To turn a minus back</th><td>2 hits by a held thing of charge 1, or 6 by axes</td></tr>`;return r}
+const COST=[['10','target 128; also if gate and opening are mixed','24','the whole sign'],['10','the target may be one that the axes make (32)','22','the whole sign'],['10','gate mixed with the opening, one fixed history','20 (U), 22 (E)','the whole sign'],['9','one more hit, and four to bring back','27','only the last three hits'],['9','a reader looks twice, and keeps its own sign','22','the whole sign; the child is in the reader']];
+$('cost').innerHTML='<tr><th>Places</th><th>What is allowed</th><th>Actions</th><th>What is told</th></tr>'+COST.map(c=>'<tr>'+c.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+const F=$('f');F.add(new Option('nowhere',-2));F.add(new Option('before the child is born',-1));for(let i=0;i<8;i++)F.add(new Option('after hit '+(i+1),i));
+[0,1].forEach(i=>{$('k'+i).onclick=()=>{k=i;draw()};$('r'+i).onclick=()=>{route=i;draw()}});F.onchange=e=>{f=+e.target.value;draw()};$('w').onchange=e=>{who=+e.target.value;draw()};$('t').oninput=e=>{t=+e.target.value;draw()};$('back').onclick=()=>{t--;draw()};$('next').onclick=()=>{t++;draw()};draw();
+window.selftest=()=>{let n=0,bad=0;for(k=0;k<2;k++)for(route=0;route<2;route++)for(f=-2;f<8;f++)for(who=0;who<3;who++){const r=draw();n++;const want=who===2?0:(route===0?1:0)^(f>=0?1:0);if(r.read!==want||r.told!==(route===0?1:0))bad++}k=0;route=0;f=-2;who=0;draw();return[n,bad]};
+</script></body></html>
