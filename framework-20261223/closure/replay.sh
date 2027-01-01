@@ -5,6 +5,7 @@ set -uo pipefail
 D="$(cd "$(dirname "$0")" && pwd)"; cd "$D"; T="$(mktemp -d)"; fail=0
 ok() { echo "ok   $1"; }; bad() { echo "FAIL $1"; fail=1; }
 python3 -I cross_sign.py > "$T/log" && cmp -s "$T/log" cross_sign.log && ok "cross_sign.py matches cross_sign.log" || bad "cross_sign.py"
+python3 -I experienced.py > "$T/elog" && cmp -s "$T/elog" experienced.log && ok "experienced.py matches experienced.log" || bad "experienced.py"
 mkdir -p "$T/g/obl" && cp gen_obl.py plate.py cross_sign.py "$T/g/" && (cd "$T/g" && python3 -I gen_obl.py && python3 -I plate.py >/dev/null)
 for f in obl/X1_common.obl obl/X2_silent.obl obl/X3_mixed.obl PLATE-cross.svg; do cmp -s "$T/g/$f" "$f" && ok "$f rebuilt byte for byte" || bad "$f"; done
 if [ -n "${OBL:-}" ]; then
@@ -20,8 +21,8 @@ if [ -n "${OBL:-}" ]; then
   done
 else echo "skip .obl (set OBL)"; fi
 if [ -n "${MATHPROJ:-}" ] && [ -n "${LEAN_BIN:-}" ]; then
-  cp ../checks/ClosureSign.lean "$MATHPROJ/PClosureSign.lean"
-  (cd "$MATHPROJ" && PATH="$LEAN_BIN:$PATH" lake env lean PClosureSign.lean) > "$T/lean.log" 2>&1 && cmp -s "$T/lean.log" ../checks/ClosureSign.log && ok "ClosureSign.lean compiles, axioms as logged" || bad "ClosureSign.lean"
+  for f in ClosureSign ExperiencedShare; do cp ../checks/$f.lean "$MATHPROJ/P$f.lean"
+  (cd "$MATHPROJ" && PATH="$LEAN_BIN:$PATH" lake env lean P$f.lean) > "$T/lean.log" 2>&1 && cmp -s "$T/lean.log" ../checks/$f.log && ok "$f.lean compiles, axioms as logged" || bad "$f.lean"; done
 else echo "skip Lean (set MATHPROJ and LEAN_BIN)"; fi
 (sha256sum -c SHA256SUMS --quiet) && ok "SHA256SUMS" || bad "SHA256SUMS"
 rm -rf "$T"; exit $fail

@@ -165,3 +165,25 @@ Three more lanes published on the same question. All are rechecked here, and non
   - **It answers the least-gap item of section 6.** The bare register cannot pick the rule: every native reading goes by the table of comparisons, and no length is in it (`only_the_table`).
   - **Two roads lead to the least gap.** A told length keeps its hold through cuts just when the rule is acts × beatⁿ with n > 1 (`Told.lean`, plain model). And of lengths, only the gaps can be read place by place. So the least charge made of readings is the sum of squared gaps.
   - **The status changes but does not close:** H-gap now follows from two demands, not one. The first is "bring as little as the law allows", which runs 71 to 73 had, though they did not say little of what. The second is H-read, "charge only for what can be read", which says of what. H-read is near the sentence of run 57, "what changes no reading costs nothing", but not the same. Both demands are still hypotheses (corrected by the Ellis session at `909fc24f6`, after my review). The section 7 row on the measure should read: the least gap is supplied through these two demands.
+
+## 11. Experienced share in the growing register (Jan 1, later; Billy: "keep going, all sessions on the three hard problems")
+
+Hard problem 3 asks for a measure that comes from a law, not a convenient spread. Section 10 has the Pusey session's answer for parts that wait on a fixed net. This section is the other side.
+
+**The bound (checked here, `checks/ExperiencedShare.lean`, Mathlib, exit 0, standard axioms).**
+- **Set-up:** at a cut there are T things, C of them of one meaning. The next round adds L acts, d of them of that meaning. Under "in step", the acts of a round may come in any order.
+- **The range:** after p acts of the round, q of that meaning, the share lies between C / (T + L − d) and (C + d) / (T + d) (`share_bounds`). Both ends are reached: all other meanings first, or this meaning first.
+- **The small-round case:** if the round adds at most ε T acts, every share during it is within ε of the share at the cut (`round_small`).
+- **So:** the experienced share along a run is fixed by the completed shares at the cuts exactly as far as the rounds are small beside the total.
+
+**The numbers (checked here, `closure/experienced.py`, exact fractions, output `closure/experienced.log`).**
+- **One pair (step 58).** The counts are (1,1,0), (1,1,2), (5,5,2), (21,21,50), (2101,2101,882). The round is 0.50, 0.67, 0.87, 0.98, then 0.9997 of all things after it. So during the round from cut 4, the share of x can be anywhere from 0.0002 to 0.9992.
+- **Two pairs, linked start** (the four basis meanings and x1 + x3; step 224). At the cuts the shares close in on the even 1/15: by cut 4 they are between 0.052 and 0.082, as Entropy 37 section 1 says. During the next round, some meaning can reach 1.0000 and some can fall to 0.0000.
+- **Fixed net, parts that wait.** A round is N acts beside N t done, so `round_small` holds with ε = 1/t. This agrees with the Pusey session's `d_apart`.
+
+**The joint statement [Mine].**
+- **The completed measure is derived,** and in linked frames it goes to even.
+- **The experienced share between cuts is derived where the rounds are small:** parts that wait on a fixed net.
+- **In the growing register it is not derived.** There each round is almost all that exists, so any share from near 0 to near 1 is met along some run that keeps every rule. This is Entropy 37 Appendix B (which I had only reported), now rechecked in the register's own counts with the exact bound.
+- **What would fix it:** an occurrence law inside the round. That is a rule on the order of acts of one depth, which "in step" leaves free. No rule on the list of section 4 gives it.
+
