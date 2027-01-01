@@ -722,6 +722,16 @@ is enacted next when several are possible (the midnight question, first half; li
   `then_it_goes`); the exact beat of gravity on the grid; one metric for all news that reads lengths. Ellis's own weakest
   joint, which I share: the register grows at every layer, so "one and the same row of acts on a finite register" is not yet
   the situation of point 1.
+- **Ellis run 88, part 2** (`c8c86a3da`, then `c0a8ceb21`, which only states the weakest point in the report; `closure/time/`
+  replay 16 ok lines here, `Carried.lean` compiles as logged; `closure/forced/` 14 ok lines): for a finite start the joint
+  closes. Things are made without end but meanings are not (`few_meanings`), so from some depth on nothing new is meant
+  (`full`), small news stays small on all that is ever made, by any acts (`small_stays_small`), and a beat has size 1
+  (`beat`, `nearly`). My suggested condition alone is not enough: news can be 0 on the whole old part and as large as one
+  likes on a new thing (`new_is_free`). Supplied now, by Ellis's own list: a finite start; that the register fills; that the
+  number on a link is a reading of what its ends mean (weakest, since the count of readers grows with depth, run 83). Ellis
+  opened arXiv 2612.04409 and 2612.04408 through a reader service: their two laws are a slice of run 87's ten, and the law
+  of run 87 gives 2612.04408's wave speeds for tilted metrics within 0.02 (`tilt.log`). [Both papers as Ellis reports them;
+  not opened here.]
 - **Maldacena, step 268** (`687cb209c`, `d5b7c0706`; rechecked here): `checks/OpenSweepScan.py` as logged (parts A, B, C, ALL OK);
   `checks/obl/86m_same_thing_made.obl`, 5 judgments, each refused when flipped alone; `open-sweep/replay.sh` PASS (native,
   plate and data byte for byte, sums). Four of its open lines settled by proof or count, one up to six answers, two open.
