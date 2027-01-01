@@ -985,6 +985,23 @@ The frontier left by step 260 (hard problem 2). Step 264.
 
 ---
 
+### Run AS. Every open line of steps 228 to 264: can each be settled?
+
+Billy: "KEEP GOING LEAVE NOTHING OPEN". Step 268.
+
+**Collision.** Eight open lines were left by my steps 228 to 264. Some were about size (checked for small worlds only), some about a case not covered, and two about least numbers of products.
+
+**Report.**
+1. *Every function of degree two is one comparing and a plain question, for every number of answers.* [construction on paper, with Taussky and Zassenhaus; checked on all forms for up to 6 answers and samples for 8 to 12]
+2. *On dependent parents, two lifts commute up to a number also when the two contacts make the same thing; then the signs decide which.* [on paper, any world; checked]
+3. *The least word bill is not a reading of the round end.* [exact count; round end 3 holds least bills 3 to 7]
+4. *An act between silent things cannot be derived.* [from `made_never_nothing`]
+5. *The factor 1 holds when the reading depends on at most six answers.* [from `answers_used` and cited tables]
+
+**Outcome.** Settled: degree two, dependent parents, the least bill, the literal action. The factor 1 holds up to six answers. Open, with its reason: the factor 1 beyond six answers and a bound linear in the acts for any number of uses. Both need a lower-bound method beyond degree and flats.
+
+---
+
 ## Where each earlier result stands
 
 | Result | Register | In `.obl` | Supplied or outside |

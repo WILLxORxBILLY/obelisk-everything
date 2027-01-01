@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Step 268: the open lines of steps 228 to 264</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#d6dbe4;--bg:#fbfbfd;--card:#fff}
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:24px;max-width:980px}
+h1{font-size:21px;margin:0 0 4px}h2{font-size:16px;margin:0 0 8px}p.sub{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+table{border-collapse:collapse;font-size:13px;width:100%}td,th{border:1px solid var(--line);padding:4px 8px;text-align:left}
+.settled{color:#2f6f4f}.part{color:#b07a1f}.open{color:#b4461f}label{color:var(--mute);font-size:13px;margin-right:12px}
+button{font:inherit;padding:4px 10px;margin-right:6px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+#rel{font-weight:600}svg{display:block;margin-top:8px}
+</style></head><body>
+<h1>Step 268: the open lines of steps 228 to 264, settled where they can be</h1>
+<p class="sub">Four are settled by proof or an exact count, one is settled up to six answers, and two stay open, each with its reason.</p>
+<div class="card"><h2>Where each open line stands</h2><label><input type="checkbox" id="onlyOpen"> show only what is not settled</label><table id="ledger"></table></div>
+<div class="card"><h2>Step 232: two contacts that make the same thing</h2>
+<p class="sub">Contact e on the parents 1 and 2, contact f on 5 and 6, in the world of two pairs. Both make 3. Their cross comparisons are mixed, yet the lifts E = a·1 + b·2 and F = c·5 + d·6 always commute or anticommute. Click a sign to flip it.</p>
+<div id="signs"></div><p>Cross comparisons (1–5, 1–6, 2–5, 2–6): <span id="cmp"></span>. Product of the signs: <span id="prod"></span>. The lifts <span id="rel"></span>.</p></div>
+<div class="card"><h2>Step 248: least word bill against round end (exact)</h2><label>world <select id="world"></select></label>
+<svg id="plot" width="600" height="310"></svg><div id="sum"></div></div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+function ledger(){const only=$('onlyOpen').checked;let h='<tr><th>Step</th><th>Open line</th><th>Now</th></tr>';
+ for(const [s,q,st,how] of SWEEP.ledger){if(only&&st==='settled')continue;h+=`<tr class="row"><td>${s}</td><td>${q}</td><td class="${st}">${how}</td></tr>`}$('ledger').innerHTML=h}
+let sg=[1,1,1,1];const names=['a','b','c','d'];
+function signs(){$('signs').innerHTML='';sg.forEach((v,i)=>{const b=document.createElement('button');b.id='s'+i;b.textContent=names[i]+' = '+(v>0?'+1':'−1');b.onclick=()=>{sg[i]=-sg[i];signs()};$('signs').appendChild(b)});
+ const r=SWEEP.example.relations.find(x=>x[0].every((v,i)=>v===sg[i]))[1];$('cmp').textContent=SWEEP.example.comparisons.join('');
+ $('prod').textContent=sg.reduce((a,b)=>a*b)>0?'+1':'−1';$('rel').textContent=r===1?'commute':r===-1?'anticommute':'have no relation'}
+for(const w of Object.keys(SWEEP.C))$('world').add(new Option(w,w));$('world').value='three pairs and two links';
+function plot(){const svg=$('plot');svg.innerHTML='';const pts=SWEEP.C[$('world').value],x0=50,y0=270,em=Math.max(...pts.map(p=>p[0]))+1,lm=Math.max(...pts.map(p=>p[1]))+1,sx=520/em,sy=250/lm;
+ for(let k=0;k<em;k++){const t=el('text',{x:x0+(k+.5)*sx,y:y0+16,'font-size':11,fill:'#5b6577','text-anchor':'middle'});t.textContent=k;svg.appendChild(t)}
+ for(let k=0;k<lm;k++){const t=el('text',{x:x0-8,y:y0-(k+.5)*sy+4,'font-size':11,fill:'#5b6577','text-anchor':'end'});t.textContent=k;svg.appendChild(t)}
+ const ax=el('text',{x:x0+260,y:y0+30,'font-size':12,fill:'#5b6577','text-anchor':'middle'});ax.textContent='round end';svg.appendChild(ax);
+ const ay=el('text',{x:14,y:y0-125,'font-size':12,fill:'#5b6577','text-anchor':'middle',transform:`rotate(-90 14 ${y0-125})`});ay.textContent='least acts';svg.appendChild(ay);
+ const spread={};for(const [e,L,c] of pts){(spread[e]=spread[e]||[]).push(L);svg.appendChild(el('circle',{cx:x0+(e+.5)*sx,cy:y0-(L+.5)*sy,r:3+1.5*Math.sqrt(c),fill:'#2f6f4f','fill-opacity':.6,class:'pt'}))}
+ const worst=Object.entries(spread).map(([e,v])=>[+e,Math.max(...v)-Math.min(...v)]).sort((a,b)=>b[1]-a[1])[0];
+ $('sum').textContent=`${pts.reduce((a,p)=>a+p[2],0)} records. Largest spread of least bills at one round end: ${worst[1]} (round end ${worst[0]}).`}
+$('onlyOpen').onchange=ledger;$('world').onchange=plot;ledger();signs();plot();
+</script></body></html>

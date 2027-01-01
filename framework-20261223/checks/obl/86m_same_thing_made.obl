@@ -1,0 +1,23 @@
+# Step 268. Billy, Jan 1: "KEEP GOING LEAVE NOTHING OPEN" (step 232's open item: contacts on dependent parents).
+# The world of two pairs (a1 = 1, b1 = 2, a2 = 4, b2 = 8), squares -1. Contact e on the parents 1 and 2; contact f on 5 = a1 + a2 and
+#   6 = b1 + a2. They make the same thing (1 + 2 = 5 + 6 = 3), and their four cross comparisons are mixed: 1 is silent to 5 and other
+#   to 6; 2 is other to 5 and silent to 6. Step 232's criterion would say: no relation. Yet the lifts E = a 1 + b 2 and F = c 5 + d 6
+#   always commute or anticommute.
+# Cases: the 16 sign choices (a, b, c, d), p for +1 and m for -1. relation: 0 commute, 1 anticommute. signs: the product a b c d
+#   (0 for +1, 1 for -1). cross: the four comparisons, the same in every case (read as one value).
+# With one read, the number in a judgment is its value; with a list, the group of cases that read alike, numbered as they first come up.
+model Signs {
+  case [spppp, spppm, sppmp, sppmm, spmpp, spmpm, spmmp, spmmm, smppp, smppm, smpmp, smpmm, smmpp, smmpm, smmmp, smmmm]
+}
+read relation = [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0]
+read signs = [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0]
+read a = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read b = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read cross = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+# the product of the four signs settles it
+prove force(signs, 0, relation, 0)
+prove force(signs, 1, relation, 1)
+# the comparisons do not, and neither does one lift's own signs
+prove force(cross, 0, relation, "free")
+prove force([a, b], 0, relation, "free")
+prove force(a, 1, relation, "free")
