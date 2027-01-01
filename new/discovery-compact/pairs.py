@@ -74,7 +74,16 @@ def packpairs(A):
             if len(cur)>len(best):best=cur
             if len(best)==goal:return best,B,trace
     return best,B,trace
-def assemble(T,m,rep,paired):
+def rebase(chunks,order,transforms):
+    ids=sorted(chunks)
+    values=[[chunks[key].get(x,0) for x in order] for key in ids]
+    for i,j in transforms:values[i]=[u^v for u,v in zip(values[i],values[j])]
+    A=[]
+    for row in values:
+        b=Span()
+        A.append([z^row[0] for z in row if b.add(z^row[0])])
+    return {k:dict(zip(order,v)) for k,v in zip(ids,values)},A,[v[0] for v in values]
+def assemble(T,m,rep,paired,transforms=()):
     chunks,A,offset=groups(T,m)
     ids=sorted(chunks)
     L=[i for i in range(10) if not m>>i&1]
@@ -94,6 +103,14 @@ def assemble(T,m,rep,paired):
         lo=slices(a);hi=slices(w^a)
         return {x:mul(lo[x&a],hi[x&~a]) for x in sorted({k&w for k in ids})}
     high=slices(m);low=points(L);order=sorted(low)
+    masks={x:1<<x for x in ids}
+    def maskwire(U):
+        return n.parity([high[x] for x in sorted(high) if U>>x&1])
+    if transforms:
+        assert len(high)==1<<m.bit_count()
+        chunks,A,offset=rebase(chunks,order,transforms)
+        for a,b in transforms:
+            masks[ids[b]]^=masks[ids[a]]
     def func(z):
         return n.parity([low[x] for k,x in enumerate(order) if z>>k&1])
     # Choose the agreed columns first on both sides, then extend by original rows.
@@ -112,14 +129,16 @@ def assemble(T,m,rep,paired):
             e=get(target);assert e!=None
             for j in e:C[chosen[r][j]]|=1<<k
         coefficient.append(C)
-    terms=[(high[key],offset[i]) for i,key in enumerate(ids) if offset[i]]
+    terms=[(maskwire(masks[key]),offset[i]) for i,key in enumerate(ids) if offset[i]]
     for i,j,z in paired:
         a=coefficient[i].pop(z);b=coefficient[j].pop(z)
         # (h_i + b)(h_j + a) + ab
-        x=mul(add(high[ids[i]],func(b)),add(high[ids[j]],func(a)))
+        u,v=masks[ids[i]],masks[ids[j]]
+        x=mul(add(maskwire(u),func(b)),add(maskwire(v),func(a)))
+        x=add(x,maskwire(u&v))
         terms.append((add(x,func(a&b)),z))
     for key,C in zip(ids,coefficient):
-        for z,a in C.items():terms.append((mul(high[key],func(a)),z))
+        for z,a in C.items():terms.append((mul(maskwire(masks[key]),func(a)),z))
     n.roots=[n.parity([x for x,t in terms if t>>j&1]) for j in range(47+bool(rep))]
     if rep:
         live=n.roots.pop()
