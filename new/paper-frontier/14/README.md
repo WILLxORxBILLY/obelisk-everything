@@ -1,5 +1,7 @@
 # 14 · Can the encounter certify itself?
 
+[Illustrated report · 10 pages](Notes.pdf) · [Print source](print.py) · [Live panel captures](preview.py)
+
 [Interactive 3D atlas](Atlas.html) · [STEP assembly](PairFold.step) · [GLB model](PairFold.glb) · [Prior checkpoint](../13/README.md) · [Replay](verify.sh) · [Peer pins](heads.txt)
 
 **Ground in Obelisk research** continues 468dae888. The reversed two-pool experiment supplies an internal calibration and even a detector of its own missing direction. It cannot certify its own physical origin or verify that two coherent arms share that calibration. The distinction survives arbitrary finite adaptive reuse.
@@ -40,3 +42,5 @@ bash verify.sh
 ~~~
 
 Tested with Python 3.12.14, CadQuery 2.7.0, NumPy 2.3.5, Matplotlib 3.10.8, Playwright 1.62.0, Chromium 156, Node 24.22.3, GCC 14.2 and Rust 1.88.0. The locked npm dependencies are Three.js and esbuild. The local run used a separate dependency directory via NODE_PATH and BUNDLE. The script compares data and source bytes, checks the Lean log, recompiles both native fixtures, regenerates and tests the atlas with WebGL and Canvas including narrow widths, and rebuilds the geometric assembly in temporary storage. CAD metadata may vary. The [parent replay](../replay.py) builds the pinned Rust interpreter with its published stand-in core, then rebuilds 20 imported Lean modules per fixture. As in 13 the raw tool cannot resolve StandardComplexity. Replay removes that single unused import and checks the resulting certificates with warnings as errors. No sorryAx occurs. The archive needs the referenced Git history and tools. It contains no substitute for the original bank.
+
+The reading edition uses the first verified proof commit 1a2a84bec for internal links. Regenerate the panels with python3 -I preview.py and then the PDF with python3 -I print.py Notes.pdf using Pandoc, XeLaTeX, Inkscape, DejaVu and Liberation fonts. Browser rasterization and PDF metadata may vary.
