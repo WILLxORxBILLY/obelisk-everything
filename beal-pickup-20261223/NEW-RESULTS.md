@@ -3410,6 +3410,9 @@ cost of the actual reference against a same-image witness. Result, all exact on 
   does; the best fixed convention carries at most 4 bits. No convention-free signed record exists;
 - at the hold point the five-axis volume is ±1, path-dependent in 6 of 10 cases, and one supplied sign flips it with every
   grade unchanged; certifying the actual axes costs 4 adaptive or 5 fixed reads (peer result, re-derived).
+- guarded writes cannot record their own order: the only reordering invisible in grades but visible in signs (two
+  anticommuting actors writing one slot) is forbidden by the positivity guard itself (one-line proof; about 27.5 million
+  pairs replayed). This is why an inverse-signed undo restores every sign.
 Kernel-checked core: `lean/ExcursionSigns.lean`. Document: `joint-excursion-20270101/EXCURSION-KEEPS-NO-RECORD-20270101.md`.
 
 ## 6. What is still open after this pass

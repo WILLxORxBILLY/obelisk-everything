@@ -48,6 +48,21 @@
    "status": "peer result re-derived with own code"
   },
   {
+   "id": "EX-E4",
+   "statement": "Two writes allowed in either order that give the same grades give the same signed bank; the only grade-invisible, sign-visible reordering (two anticommuting actors writing one slot) is forbidden by the positivity guard",
+   "status": "derived (one-line proof); exhaustively replayed, about 27.5 million pairs, no violation"
+  },
+  {
+   "id": "EX-U",
+   "statement": "Every undo uses exactly the install's five turns; against the exact reverse it reorders only disjoint, same-actor or same-target pairs",
+   "status": "derived; exact enumeration"
+  },
+  {
+   "id": "EX-F",
+   "statement": "Forward signed writes are not path-independent (up to 46 sign patterns over one grade bank)",
+   "status": "derived; exact enumeration (countermodel to flatness)"
+  },
+  {
    "id": "EX-S",
    "statement": "the signed-turn rule G_j <- eps*i*G_i*G_j",
    "status": "supplied (modelling choice); other signed rules not tested"
@@ -59,7 +74,7 @@
   }
  ],
  "files": {
-  "EXCURSION-KEEPS-NO-RECORD-20270101.md": "24cada1fe0501c618dba7db192b302f64fb760186f679a9fa351fd5151e9b601",
+  "EXCURSION-KEEPS-NO-RECORD-20270101.md": "8b338cd64a580d4ac8cbe84153e701160fc04ca873c6e0f65beb8a7e0375d1f2",
   "excursion_census.py": "d927b6818d38de9386b39ba40b31d9ce11b6de3458e942b5683aeedf6ea4dc9c",
   "excursion_census.json": "84da9c1cdb181352ca6d04c5969184a5bc6ef8986a7efdb9d3eb03c1102047d8",
   "excursion_signs.py": "dd9a33631b2b18f464194569f120b0e5326f73a5b0161c8e9b78ef1d8c2da000",
@@ -72,6 +87,12 @@
   "certification_check.json": "42f91ff5a4e49f2e7cf9f3abb16db0b949d18cc11f8011c68940308471391ff8",
   "view.html": "37ae6675b130860304d1c733f1e5e78aba9e46af4f11e77301737ab866da55ea",
   "PLATE.svg": "c51abc50627947c00472c074cc3dfe7a77eb02e5de404503a438ec0bd12ad8ff",
-  "../lean/ExcursionSigns.lean": "c551c12510e952829a4426c790635503c8719d28f2ca6ccbdcff57c82be58ba5"
+  "../lean/ExcursionSigns.lean": "c551c12510e952829a4426c790635503c8719d28f2ca6ccbdcff57c82be58ba5",
+  "write_order_law.py": "5e54cf0534c1704daf5a724473ed41b504c0520f0f4dafe5446c590e95c49212",
+  "write_order_law.json": "b60b1e897396145dfbb19914971de7e5148584b58164c7b65e54375ae69b21d3",
+  "undo_structure.py": "3e8e90894f56db0e5c4e2ac392afe52e0d6b838582cef43351147e6f0a574b80",
+  "undo_structure.json": "b6dd673e43496da669bcbc77740d52f48dbdbd4e05a3a4fd02dcab0523adb589",
+  "signed_flatness.py": "422faf29dd1d09b394d32e7190ee00ed7116f74ab9849e31c0c30ed6e5ddce9b",
+  "signed_flatness.json": "8fc84c7f466545519680338c1d61d33eb5273676ab583311359ff062579a4cf7"
  }
 }

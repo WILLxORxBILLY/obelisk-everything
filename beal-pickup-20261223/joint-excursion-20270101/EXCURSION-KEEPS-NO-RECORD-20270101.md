@@ -61,7 +61,10 @@ with −ε is its inverse.
   G_j). No excursion restores every sign; the final sign pattern takes exactly two values for every seed, and the exact
   reverse itself leaves 3 or 5 residents negated. The grade-level reversal is not a signed reversal.
 - **Inverse-signed undo (convention B: install turns +1, undo turns −1).** Every one of the 9,544 excursions restores every
-  sign, exact reverse or not. No signed record at all.
+  sign, exact reverse or not. No signed record at all (section 4b proves why).
+- **Forward writes are not path-independent.** Over thousands of grade banks, different forward paths leave different signs
+  (up to 46 sign patterns over one grade bank; `signed_flatness.py`), for instance a write repeated twice. So the universal
+  restoration is not a general flatness of signs: it comes from the structure of the undo words (section 4b).
 - **Free supplied signs.** For each excursion the ten supplied signs reach 16 or 32 final patterns, always including "every
   sign restored"; the excursions fall into 3 classes by the set they reach.
 - **Best fixed convention.** Over all 1,024 position-wise conventions, the most distinct final patterns is 4, 7, 8, 13, 14 or
@@ -86,6 +89,37 @@ every sign.
   axes against all 160 bank, seed and shift worlds needs exactly 4 adaptive or 5 fixed reads, under the note's common-shift
   contract (re-derived with own code: `certification_check.py`; the peer's figure).
 
+## 4b. Theorem E4 (derived, one-line proof; exhaustively replayed): guarded writes cannot record their own order
+
+This explains section 3's sharpest fact (an inverse-signed undo restores every sign for every undo word), and it is the
+native-write form of this lane's earlier Theorem A (the order of two contacts is a retained sign exactly when their cross
+matrix is all one).
+
+Take two writes, both allowed at some state: actor i into slot j, and actor k into slot l.
+- **Disjoint slots, or the same actor:** both orders are allowed and give the same signed bank. Each write multiplies only
+  its own target by its own actor.
+- **The same target (j = l), different actors:** after the first write, slot j holds x_j + x_i, and actor k's comparison
+  with it is b(x_k, x_j) + b(x_k, x_i) = 1 + b(x_k, x_i). So the second write stays allowed exactly when the two actors
+  commute. When they commute, both orders give the same signs too: the two results are −G_k G_i G_j and −G_i G_k G_j, equal
+  because G_k G_i = G_i G_k. The supplied signs ε attached to each write multiply in either order.
+- **One writes the other's actor:** the grades differ, so the order is already visible in the grades.
+So **two allowed writes that can be taken in either order and give the same grades always give the same signed bank.** The
+only reordering that is invisible in grades and visible in signs, two anticommuting actors writing one slot, is forbidden by
+the positivity guard itself: the first write makes the second comparison negative.
+
+Replay (`write_order_law.py` → `.json`): every pair of writes allowed in both orders, on 4,000 reachable signed banks for
+each of the ten starts (up to three turns deep): 22,422,655 disjoint or same-actor pairs and 1,442,654 same-target pairs
+(all with commuting actors, as the proof says they must be) agree in grades and signs; 3,695,915 actor-target pairs differ in
+grades; no violation. For the excursions (`undo_structure.py`): every one of the 9,544 undo words uses exactly the install's
+five turns; 366 are the exact reverse, and the others differ from it only by reordering disjoint or same-actor pairs (6,100),
+same-target pairs (88), or both (2,990), never an actor-target pair.
+
+**Consequence.** In the native guarded write model the signed residents carry no information about the order of writes
+beyond what the grades carry. Any signed trace of an excursion comes from the supplied sign convention (which here attaches
+signs to positions), never from the order of its writes. Chronology can be kept only in the grades or in a record outside
+the bank. The all-one case of Theorem A, where order is a pure sign, has no counterpart among guarded local writes. Observer 44
+treats the two-path cancellation law, and this result does not restate it.
+
 ## 5. Exact costs: same-image witness against the actual object
 
 | what | same-image witness | cost to construct it | cost to obtain the actual |
@@ -96,6 +130,8 @@ every sign.
 | volume sign at the hold point | one install sign flipped, or one representative negated | one sign | one bit, relative to the actual retained representatives |
 
 ## 6. Consequence for the common target
+
+(Section 4b adds the reason the signed layer cannot help: the positivity guard forbids the only reordering signs could record.)
 
 A fully reversible release returns its carrier to a state that records nothing of the release: provably at the grade
 level, and at the signed level at most 4 bits and only by convention. So any source-bound claim about a completed
@@ -114,12 +150,14 @@ lane's Theorem C (no readout retrieves the history).
 | free signs: 16 or 32 patterns, 3 classes; best convention at most 16 patterns | derived; exact |
 | hold volume ±1, path dependence, flip by one supplied sign | derived; exact (kernel-checked for E, h = 96) |
 | 4 adaptive / 5 fixed certification over 160 worlds | peer result, re-derived with own code |
+| guarded writes cannot record their own order (E4) | derived (one-line proof); exhaustively replayed (about 27.5 million pairs) |
+| every undo uses the install's turns; reorderings only of disjoint, same-actor or same-target pairs | derived; exact enumeration |
 | the signed-turn rule G_j <- ε·i·G_i·G_j | **supplied** (a modelling choice consistent with the note's square-positive involutions); other signed rules not tested |
 | the excursion family (five install turns, five undo turns) | as defined in the note; longer excursions only enlarge N |
 | that native contact supplies a retained record or reference | **open**, not claimed |
 
 ## 8. Replay bundle
 
-`python3 excursion_census.py`, `excursion_signs.py`, `excursion_signs2.py`, `excursion_best_convention.py` (the last takes
+`python3 excursion_census.py`, `excursion_signs.py`, `write_order_law.py` (a few minutes), `undo_structure.py`, `signed_flatness.py`, `excursion_signs2.py`, `excursion_best_convention.py` (the last takes
 a few minutes) and `certification_check.py`; `../lean/ExcursionSigns.lean` (`lean -j1`, seconds); `view.html` (interactive)
 and `PLATE.svg` (static); `LEDGER-ENTRY.json`.
