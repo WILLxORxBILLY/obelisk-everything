@@ -199,6 +199,8 @@ out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" bash "$FW/../new/price-
 report "new/price-count/replay.sh (Lincoln: when a price is a count of comparings)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" bash "$FW/../new/which-class/replay.sh" 2>&1); rc=$?
 report "new/which-class/replay.sh (Lincoln: which class, and clocks)" $rc "$(echo "$out" | tail -1)"
+out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" bash "$FW/../new/twins/replay.sh" 2>&1); rc=$?
+report "new/twins/replay.sh (Lincoln: twins, and what a reading with a bend gives up)" $rc "$(echo "$out" | tail -1)"
 out=$(bash "$FW/primitive-closure/replay.sh" 2>&1); rc=$?
 report "primitive-closure/replay.sh (step 282: closure of one contact, odd rings, waiting, .obl and Lean if set)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(bash "$FW/nine-roles/replay.sh" 2>&1); rc=$?
