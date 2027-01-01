@@ -528,3 +528,11 @@ The distinction left open by these results concerns the domain of execution itse
 ## 122 · What a missing axis costs
 
 [123–126](finster/closure20/Ledger.md) join both coherent-contact proofs to the native 512 reconstruction, classify the faithful contact charts and solve the complementary mass frontier. Fifteen declared binary frame valuations exactly balance the demicube price on one record. The identity survives a projected source substitution and implies no occurrence.
+
+## 123 · Cubic moments of a common population
+
+[Reports 127–132](finster/cubic21/README.md) prove a sharp covariance bound, a three-space exclusion at 7/172 and a quartic countertest to a seven-pair relaxation. The angular tests apply on a full ellipsoid of marked changes to each inverse column. Eliminating the marked block gives a signed 26-shape relaxation and a quantitative angular spread term. The actual unrestricted minimum remains open.
+
+## 124 · Positive weights and the packing alternative
+
+[Reports 133–134](finster/cubic21/pack/README.md) give a second reduction with positive populations. Seventeen separated sites force a pair outside the reference tolerances. Otherwise sixteen small groups suffice, with a sharp general measured-scatter factor 11/80 at 26 sites. The two exact false controls through levels 270 and 258 are excluded on their original supports. No level has been proved empty.
