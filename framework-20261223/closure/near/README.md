@@ -82,14 +82,14 @@ By hand the powers 4, 5 and 6 are to be expected: each of the three charges has 
 ## 6. What is not shown
 
 - That new lengths *are* settled by acts of the register. It is the one link between H-near and `by_acts`.
-- That a link in the net of lengths is a link of the start's net. I use them as one.
+- That a link in the net of lengths is a link of the start's net. I use them as one. The framework session names this as a fourth premise, beside H-near: `by_acts` is about links of the start, and the net of lengths is added.
 - The reach is for lengths at one moment, without the law of the cut. With it the open numbers are fewer.
 - The three other charges are made of gaps and a smooth weight for the distance. For long waves they go as the acts and the energy, for short ones only about.
 - No next act, no source and no chance is derived.
 
 ## 7. The next reduction
 
-**Is there a rule that is near strictly and meets the law?** The law leaves 104 numbers open at a cut. If some choice of them has a finite reach, then the least gap is not needed at all. If none has, then a cut needs more than near acts. That is the question to force now.
+**Is there a rule that is near strictly and meets the law?** **Yes: run 77, `../near-rule/README.md`.** What follows is how the question stood here. The law leaves 104 numbers open at a cut. If some choice of them has a finite reach, then the least gap is not needed at all. If none has, then a cut needs more than near acts. That is the question to force now.
 
 ## 8. How it was checked
 

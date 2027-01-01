@@ -1,0 +1,23 @@
+// writes data.json, the two plates and the page from the patches and the runs: node page.mjs
+import fs from 'node:fs';
+const kind=(f,on)=>{const t=fs.readFileSync('patches/'+f,'utf8').trim().split('\n'),den=+t[0].split(' ')[2],y=t.slice(1).map(s=>{const n=s.split(' ').map(Number);return[n.slice(0,3),n.slice(3,6),n[6]/den]}),all=[...on,...y.flatMap(l=>[l[0],l[1]])];return{on,y,lo:[0,1,2].map(i=>Math.min(...all.map(a=>a[i]))),hi:[0,1,2].map(i=>Math.max(...all.map(a=>a[i])))}};
+const kinds=[kind('p_0_1_0_0',[0,1,2,3].map(i=>[i,0,0])),kind('p_0_1_1_0',[0,1,2,3].map(i=>[i,i,0]))];
+const W=[['4_2_2_1_0_0_1','4 links long'],['4_2_2_1_0_0_2','4 links long, other shape'],['4_4_2_1_1_0_1','2.8 links long, aslant'],['12_2_2_1_0_0_1','12 links long']];
+const price=[1,2,3,4].map(r=>({reach:r,v:W.map(([w])=>+fs.readFileSync(`runs/price_${r}_${w}`,'utf8').match(/least = ([\d.]+)/)[1])}));
+const data={kinds,price,waves:W.map(w=>w[1])};fs.writeFileSync('data.json',JSON.stringify(data)+'\n');
+fs.writeFileSync('atlas.html',fs.readFileSync('atlas.src.html','utf8').replace('/*DATA*/',JSON.stringify(data)));
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.size||13}" fill="${o.fill||'#191919'}" text-anchor="${o.a||'start'}" font-weight="${o.w||400}">${t}</text>`,doc=(w,h,label,b)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="${label}"><rect width="${w}" height="${h}" fill="#fff"/>${b}</svg>\n`;
+// plate 6: the patch
+{const ya=.62,pi=.42;let b=T(24,32,'Each old link mends itself, with new links next to it and no others',{size:17,w:600})+T(24,54,'Left: as the old lengths tell, the law fails at the two new places. Right: with the patch it holds at both.',{fill:'#666'});
+const draw=(q,mend,cx,cy,z)=>{const c=[0,1,2].map(i=>(q.lo[i]+q.hi[i])/2),P=a=>{const x=a[0]-c[0],y=a[1]-c[1],h=a[2]-c[2],u=x*Math.cos(ya)-y*Math.sin(ya),d=x*Math.sin(ya)+y*Math.cos(ya);return[cx+z*u,cy-z*(h*Math.cos(pi)-d*Math.sin(pi)),d*Math.cos(pi)+h*Math.sin(pi)]},L=(a,e,s)=>{const p=P(a),r=P(e);return`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${r[0].toFixed(1)}" y2="${r[1].toFixed(1)}" ${s}/>`};let s='';
+for(let i=q.lo[0];i<=q.hi[0];i++)for(let j=q.lo[1];j<=q.hi[1];j++)for(let k=q.lo[2];k<=q.hi[2];k++){const a=[i,j,k];[0,1,2].forEach(d=>{if(a[d]<q.hi[d]){const e=a.slice();e[d]++;s+=L(a,e,'stroke="#d4d4d4"')}})}
+s+=L(q.on[0],q.on[3],'stroke="#191919" stroke-width="2"');if(mend)[...q.y].sort((m,n)=>P(n[0])[2]-P(m[0])[2]).forEach(l=>s+=L(l[0],l[1],`stroke="${l[2]>0?'#257de0':'#f47230'}" stroke-width="${(1.5+Math.abs(l[2])*.75).toFixed(1)}" stroke-linecap="round"`));
+q.on.forEach((a,i)=>{const p=P(a),bad=!mend&&(i===1||i===2);s+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="6" fill="${bad?'#191919':'#fff'}" stroke="#191919" stroke-width="2"/>`});return s};
+b+=draw(kinds[0],false,200,215,62)+draw(kinds[0],true,560,215,62)+draw(kinds[1],false,200,500,62)+draw(kinds[1],true,560,500,62)+T(24,100,'along an edge',{w:600})+T(24,370,'across a face',{w:600});
+b+=`<line x1="24" x2="44" y1="662" y2="662" stroke="#257de0" stroke-width="4"/>`+T(52,666,'made longer')+`<line x1="150" x2="170" y1="662" y2="662" stroke="#f47230" stroke-width="4"/>`+T(178,666,'made shorter')+`<circle cx="292" cy="662" r="6" fill="#191919"/>`+T(306,666,'law fails here')+`<circle cx="422" cy="662" r="6" fill="#fff" stroke="#191919" stroke-width="2"/>`+T(436,666,'law holds if the old law did');
+fs.writeFileSync('PLATE-6-patch.svg',doc(760,690,'The patch of one old link',b))}
+// plate 7: the price
+{const w=760,h=420,l=80,t=84,bt=58,pw=w-l-30,ph=h-t-bt,X=i=>l+pw*(i+.5)/4,Y=v=>t+ph*(1-Math.log10(v)/2.3);let b=T(24,32,'One new link of reach is enough for the law, but it is dear. Two cost far less',{size:17,w:600})+T(24,54,'Squared gaps after the cut, beside the least there can be. Each dot is one wave. Each line ×10',{fill:'#666'});
+[1,10,100].forEach(v=>b+=`<line x1="${l}" x2="${l+pw}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="#e4e4e4"/>`+T(l-10,(Y(v)+4).toFixed(1),v+'×',{fill:'#666',size:12,a:'end'}));
+price.forEach((q,i)=>{const lo=Math.min(...q.v),hi=Math.max(...q.v),d=i?1:0;b+=T(X(i),h-bt+24,q.reach,{fill:'#666',size:12,a:'middle'})+q.v.map((v,j)=>`<circle cx="${(X(i)+(j-1.5)*12).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>`).join('')+T(X(i),(Y(hi)-14).toFixed(1),`${lo.toFixed(d)}–${hi.toFixed(d)}×`,{a:'middle'})});
+b+=T(l+pw/2,h-12,'reach, in new links',{fill:'#666',size:12,a:'middle'});fs.writeFileSync('PLATE-7-price.svg',doc(w,h,'What nearness costs',b))}

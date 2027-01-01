@@ -144,3 +144,13 @@ Referee of the joint frontier lane's `ORIGINAL-EIGHT-TERMINAL-WITNESS` at `23670
 - **Two looks by one reader** in nine places carry the other line of the fork in the reader.
 - **Still supplied:** what binds the thing shown to the thing that was hit, and why a next act happens.
 - **Step 298 rechecked here** (`terminal-witness/replay.sh`, 15 of 15: 87 native judgments, `Fork.lean`). A closed product tests the acts just when the target's line has forked (a child kept with both makers). So a fork is the native way to keep a set that adds up to nothing (step 286), which is a stable reference, at the price of keeping the child.
+
+## A near rule that meets the law (Jan 1, Ellis session, run 77; hard problem 3)
+
+Full text: `closure/near-rule/README.md`; page `closure/near-rule/atlas.html`; plates 6 and 7; replay `closure/near-rule/replay.sh`. All about lengths is in the added formulation, to first order about flat space.
+- **Run 76's question is answered: yes.** Each old link mends itself with new links next to it (`NearRule.mends`, `one_step`). At a new place the new law then holds by itself; at an old place it is the old law (`near_rule`). Exact, in fractions; the twelve patches are counted by the kernel, for the endless net.
+- **H-near can be had strictly.** It does not clash with the law.
+- **But it does not pick the rule.** Each near rule has a reach. One new link is enough, at 110 to 133 times the least squared gaps; two cost about 3 times, four 1.4 to 2.2 (each link for itself; not the cheapest near rules).
+- **With one tick in the cut:** in slices, all ten pieces of old news tried can be made near from 2.5 old links on, and some not nearer. A program's result; the whole net only step by step, no proof.
+- **The premises of H-gap now:** as little as the law allows; news adds; H-near; and, named by the framework session, a link of lengths is a link of the start.
+- **Still supplied:** the reach, which is how many acts a cut takes. That is the next question. No next act, source or chance is derived.
