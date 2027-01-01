@@ -103,7 +103,7 @@ The deep pass's own register already lists three of these entries (`deep-pass-20
 
 ---
 
-## X01 (new). Fermionic Gaussian multi-entropy: GM₂ ≥ 0 when any party is maximally mixed (Lemma F, Theorem G), and the Clifford ∩ Gaussian zero set
+## X01 (new). Fermionic Gaussian multi-entropy: GM₂ ≥ 0 and its exact zero set when any party is maximally mixed (Lemma F, Theorems G and H)
 
 **Statement and proofs.** `CROSS-FAMILY.md` in this folder, corrected after the independent audit X1 (`audit-X1/X1.jsonl`: 3 high, 6 medium and 13 low findings, 11 confirmations; the referee's scripts are in `audit-X1/mine/`).
 
@@ -112,6 +112,12 @@ The deep pass's own register already lists three of these entries (`deep-pass-20
 - *Theorem G*: GM₂ ≥ 0 whenever any one party's marginal is maximally mixed, in every tripartition, with any mode numbers. It is given paper 03's Theorem 1, and it widens that paper's own special case, where two parties are maximally mixed.
 - *Proposition B* (a non-negative stratum of every size) and *Proposition D* (GM₂ = (t²/2)‖Y‖²_F + O(t⁴) under covariance scaling).
 - *Theorem C* (unconditional): GM₂ = 0 on Majorana-pairing (Clifford ∩ Gaussian) states in every tripartition, because fermionic reordering is Clifford and the tripartite stabilizer collapse applies.
+
+**Proved after the audit (written proofs, mine; not yet independently audited).**
+- *Theorem H, a sharp converse:* on the strata of Theorem G and Proposition B, GM₂ = 0 exactly when the state is two-party decomposable. That is, after local orthogonal changes of Majorana basis, its covariance is a direct sum of blocks that each involve at most two parties. Otherwise GM₂ > 0. It is given paper 03's Theorem 1.
+- *The "if" direction holds for every state:* every two-party-decomposable state has GM₂ = 0, given Theorem 1. A pure A–B block has orthogonal U = −(I − W)(I + W)⁻¹ and contributes exactly 1.
+- *Proposition D′:* the weak-correlation form Q(Y) = ½ tr(Yᵀ(I − X)⁻¹Y(I + W)⁻¹) has eigenvalues (1 − ωξ)/((1 + ω²)(1 + ξ²)) ≥ 0. So GM₂ > 0 whenever A and B are weakly but not zero correlated.
+- *Checks* (`checks/zeroset.log`): state vectors, which do not use Theorem 1, on 52 zero-set cases, 36 positive cases and 20 decomposable states with odd and even shares; a constrained adversarial search finds GM₂ ≈ 0.4·δ² at distance δ from the zero set.
 
 **Withdrawn or restated after the audit.**
 - The earlier "Theorem A" is paper 03's own Schur formula (`main.tex:46-49`), restated in one variable U. New in it are only the identities U + Uᵀ = −2S and 0 ⪯ S ⪯ I, and det(I − U) ≥ 1.
@@ -132,7 +138,9 @@ The deep pass's own register already lists three of these entries (`deep-pass-20
 **Open obligations.**
 - *Conjecture E:* GM₂ ≥ 0 for every pure fermionic Gaussian state. Evidence: 360 adversarial restarts, and the referee's scale-free search to (6,6), minimum 5.4·10⁻⁸. The Dec 21 Atlas claims the case of cross-covariance rank ≤ 2 (A75, proof not recovered), and records the arbitrary-rank case as open. A proof must use the contraction link between Γ_BB and the A-side blocks: with Γ_BB decoupled, the ratio exceeds 1.
 - *Paper 03's Theorem 1:* a proof. Theorem G and Propositions B and D rest on it; Theorem C does not.
-- *Positivity of the small-correlation form* ½ tr(Yᵀ(I − X)⁻¹Y(I + W)⁻¹): checked on 300 cases, not proved.
+- *Conjecture E\* (the equality case):* GM₂ = 0 exactly on the two-party-decomposable states. It is proved on the strata of Theorem H and, by the fermion dossier, at (1,1,1). If true, GM₂ is a faithful witness of three-party blocks among Gaussian states, while it is identically 0 on qubit stabilizer states.
+- *An independent audit of Theorem H and Proposition D′.*
+- *The Atlas's four-party entries* ("Complete 105-matching classification", B60; "Strict positivity of binary replica contraction", B60; `new-in-3.26GB-version.zip!14-sprint30j/Atlas-native-rate-crosswitnesses.md:28-30`): statements not recovered.
 - *The relation of Theorem G to the Atlas's B60 entry.*
 
 **Evidence roles.** Written proofs: mine, re-derived by the referee. Script checks: this folder's `checks/` and `audit-X1/mine/`. Lean: none. Native `.obl`: none.

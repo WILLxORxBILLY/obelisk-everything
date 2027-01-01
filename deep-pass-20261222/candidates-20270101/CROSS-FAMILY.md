@@ -1,4 +1,4 @@
-# Fermionic multi-entropy: non-negativity when any party is maximally mixed, and the Clifford ∩ Gaussian zero set
+# Fermionic multi-entropy: GM₂ ≥ 0, and exactly when GM₂ = 0, when any party is maximally mixed
 
 Agent-written, 2027-01-01 (UTC), at Billy's request of the same day: "Then actually pursue ONE stronger cross-manuscript generalization or sharp converse whose proof uses material from at least two previously separate result families."
 
@@ -10,6 +10,8 @@ Agent-written, 2027-01-01 (UTC), at Billy's request of the same day: "Then actua
 - Parity superselection is implied by Gaussianity, so it is not a separate premise.
 
 The proofs of Lemma F, Theorem G, Propositions B and D, and Theorem C all survived the audit.
+
+**Added after the audit** (not yet independently audited): Theorem H, the exact zero set on the strata where GM₂ ≥ 0 is proved, and Proposition D′, a proof that the weak-correlation quadratic form is positive.
 
 Pins use the form `commit:path:line`. `d92abba42` holds the Dec 19 paper packages; the same files are on this branch under `4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/`.
 
@@ -87,6 +89,39 @@ This widens the paper's special case, where both A and B are maximally mixed (Γ
 
 The referee checked the proof and the equality case on 2,933 contractions (finding X1-24).
 
+**Theorem H (the exact zero set on the proved strata; given the paper's Theorem 1).** Call a pure fermionic Gaussian state *two-party decomposable* if, after a local orthogonal change of Majorana basis in each party, its covariance is a direct sum of blocks that each involve at most two parties. Then:
+- *(a)* If A's marginal is maximally mixed (X = 0), GM₂ = 0 exactly when P = YᵀY is an orthogonal projector and WP = 0.
+- *(b)* On Proposition B's stratum (U symmetric), GM₂ = 0 exactly when W = 0 and S is an orthogonal projector.
+- In both cases, GM₂ = 0 exactly when the state is two-party decomposable; otherwise GM₂ > 0.
+- By party symmetry, (a) applies to whichever party is maximally mixed.
+
+*Proof of (a).* In Theorem G's proof, R = det(I + NNᵀ) / det(I + N), with N = D^½ G D^½, by steps 1 and 2 of Lemma F. So GM₂ = 0 exactly when step 5 holds with equality. That needs two things:
+1. *Step 5's equalities.* First, sym(N) = NNᵀ, because for matrices S₁ ⪰ S₂ ≻ 0, det S₁ = det S₂ forces S₁ = S₂. Second, every eigenvalue x of NNᵀ satisfies 1 + 3x = (1 + x)², so NNᵀ is an orthogonal projector Π.
+2. *N = Π.* Write N = Π + J, with J antisymmetric. Then NNᵀ = Π gives JΠ − ΠJ = J². In blocks along range(Π) and ker(Π), the first diagonal block reads J₁₁² = J₁₂J₁₂ᵀ. The left side is ⪯ 0 and the right side is ⪰ 0, so J₁₁ = J₁₂ = 0, and then J₂₂² = 0. So J = 0.
+3. *Step 4 holds with equality.* So (I − D)^½ Gᵀ D^½ = 0: every column of G at an index with p_i < 1 is zero. But each diagonal entry of G is positive, because sym(G) = Vᵀ(I + AᵀA)⁻¹V ≻ 0. So D = I: P is a projector.
+4. *A vanishes on range(P).* Now G = N = Π is a positive definite projector, so G = I. So Vᵀ(I + AᵀA)⁻¹V = I, which forces AV = 0. That is, W vanishes on range(P).
+5. *Conversely,* if P is a projector and WP = 0, then G = I and N = I, so R = 2ᵏ / 2ᵏ = 1. ∎
+
+*Proof of (b).* Proposition B's ratio equals 1 exactly when det(I + WWᵀ) = 1 and every eigenvalue of S is 0 or 1. ∎
+
+*Structure.* In case (a):
+1. *Y is a partial isometry.* Let Π_B = YᵀY and Π_A = YYᵀ.
+2. *A pure block splits off.* The block on range(Π_A) ⊕ range(Π_B) has covariance [[0, Y₁], [−Y₁ᵀ, 0]] with Y₁ orthogonal, so its square is −I. Rows of the pure covariance have norm 1, so this block is decoupled from everything else.
+3. *The rest is a product.* What remains has A–B cross covariance 0 (Y = YΠ_B) and A covariance 0. So the rows of the remaining A Majoranas have all their weight in C, and they split off a block with part of C. The remainder is a block on B and C.
+
+So the covariance is the direct sum of an A–B block, an A–C block and a B–C block. Case (b) is the same argument, with Y mapping range(S) isometrically into ker(X).
+
+*Conversely, every two-party-decomposable state has GM₂ = 0* (given Theorem 1; this needs neither stratum). After the local change of basis, X, Y, W, K and U are all block diagonal, so the ratio is a product over blocks. Each block contributes exactly 1:
+- *A block seen in only one party's marginal.* The B part of a B–C block has Y = 0 and U = W, so its ratio is det(I + WWᵀ) / (det(I + WWᵀ)^½ det(I − W)) = 1. The A part of an A–C block does not enter the formula at all.
+- *A pure A–B block.* Purity gives YᵀY = I + W² and XY = −YW. So (I − X)⁻¹Y = Y(I + W)⁻¹, K = (I + W²)(I + W)⁻¹ and U = −(I − W)(I + W)⁻¹, which is orthogonal. Then det(I + UUᵀ) = 2ⁿ, det(I − U) = 2ⁿ / det(I + W) and det(I + WWᵀ)^½ = det(I + W), so the ratio is 1. This holds whatever the parity of each party's share of the block, so the closed Majorana ring and its partially entangled relatives are covered.
+
+The (1,1,1) case agrees. The fermion dossier's exact classification finds the zeros to be the biseparable states and the equal-weight dimer (the closed three-site Majorana ring). These are exactly the two-party-decomposable (1,1,1) states: the ring is three cross-party Majorana pairs.
+
+Checks (`checks/zeroset.log`):
+- *State vectors,* which do not use Theorem 1: on 36 zero-set cases of (a) and 16 of (b), |GM₂| ≤ 2.9·10⁻¹⁵; on 36 generic cases of (a), GM₂ ≥ 0.029.
+- *Decomposable states, by state vectors:* 20 random two-party-decomposable (2,2,2) states, with odd and even shares and random local rotations, give |GM₂| ≤ 1.7·10⁻¹⁵.
+- *Adversarial control on stratum (a),* constrained minimization with parties up to three modes: the least GM₂ at distance δ ≥ 0.05, 0.1 and 0.2 from the zero set was 0.0011, 0.0042 and 0.0146. Here δ = ‖P − P²‖_F + ‖WP‖_F. This is about 0.4·δ², so GM₂ grows quadratically away from the zero set.
+
 **Proposition D (weak correlation).** For any Γ, the pure Gaussian state whose AB covariance is tΓ (a Gaussian covariance-scaling channel followed by purification) has GM₂ = (t²/2)‖Y‖²_F + O(t⁴). The expansion is even in t, because the ratio does not change under Γ → −Γ.
 
 *Proof.* With tΓ:
@@ -97,7 +132,27 @@ The referee checked the proof and the equality case on 2,933 contractions (findi
 
 So log R = −t²‖Y‖²_F + O(t⁴). ∎
 
-Checked on 200 contractions at t ≤ 0.01 (`checks/smallt.py`). A stronger form, the referee's: at fixed local covariances X and W, GM₂ = ½ tr(Yᵀ(I − X)⁻¹Y(I + W)⁻¹) + O(‖Y‖⁴). I checked it independently on 300 cases, with relative error 1.4·10⁻⁶ at ‖Y‖ = 10⁻³; the quadratic form was positive in every case, smallest value 0.18·‖Y‖² (`checks/smallcorr.log`). So weakly correlated A and B give GM₂ > 0 whatever the local covariances. A proof that the quadratic form is positive is not given here.
+Checked on 200 contractions at t ≤ 0.01 (`checks/smallt.py`).
+
+**Proposition D′ (weak correlation at fixed local covariances; proved).** For fixed X and W,
+
+  GM₂ = Q(Y) + O(‖Y‖⁴), with Q(Y) = ½ tr(Yᵀ(I − X)⁻¹ Y (I + W)⁻¹).
+
+The form Q is positive semidefinite. Its eigenvalues are (1 − ωξ) / ((1 + ω²)(1 + ξ²)), where iξ runs over the eigenvalues of X and iω over those of W. So Q(Y) ≥ (1 − ‖X‖‖W‖) ‖Y‖²_F / 8. The expansion is the referee's (finding X1-11); the derivation and the positivity are mine.
+
+*Proof.* Put K = Yᵀ(I − X)⁻¹Y = O(‖Y‖²) and U = W − K.
+1. *The zeroth order vanishes.* ½ log det(I + WWᵀ) = log det(I − W), because det(I − W)² = det(I − W²).
+2. *The first order in K.* It is −tr[(I − W²)⁻¹(KWᵀ + WKᵀ)] − tr[(I − W)⁻¹K] = tr[K(2W(I − W²)⁻¹ − (I + W)(I − W²)⁻¹)] = −tr[K(I + W)⁻¹].
+3. *So* log R = −2Q(Y) + O(‖K‖²). The expansion is even in Y, because the parity operator of B maps Y to −Y and fixes X and W.
+4. *Positivity.* Q(Y) = ½ vec(Y)ᵀ (Rᵀ ⊗ L) vec(Y), with L = (I − X)⁻¹ and R = (I + W)⁻¹. Both are normal, with eigenvalues 1/(1 − iξ) and 1/(1 + iω). So the symmetric part of Rᵀ ⊗ L has the eigenvalues Re[(1 + iω)(1 + iξ)] / ((1 + ω²)(1 + ξ²)) = (1 − ωξ) / ((1 + ω²)(1 + ξ²)). These are ≥ 0, because |ω|, |ξ| ≤ 1. ∎
+
+An eigenvalue of Q is 0 only when |ω| = |ξ| = 1, that is, on a pure local mode of A paired with one of B. The contraction condition makes Y vanish on pure local modes, so Q is positive definite on every Y that the contraction condition allows.
+
+Checks:
+- The expansion, on 300 cases: relative error 1.4·10⁻⁶ at ‖Y‖ = 10⁻³ (`checks/smallcorr.log`).
+- The eigenvalue formula, on 200 cases: largest difference 1.3·10⁻¹⁵ (`checks/zeroset.log`).
+
+So GM₂ > 0 whenever A and B are weakly but not zero correlated, whatever the local covariances: every state with Y = 0 is a strict local minimum of GM₂ in the Y directions.
 
 **Theorem C (the Clifford ∩ Gaussian zero set; unconditional).** Every pure fermionic Gaussian state that is also a stabilizer state has GM₂ = 0 in every tripartition. These are the Majorana-pairing states, whose covariance entries are all 0 or ±1.
 
@@ -117,7 +172,12 @@ At three Majorana-pairing states in (2,2,2), GM₂ is 0 and its gradient is 0 (b
 
   det(I + UUᵀ)² ≤ det(I + WWᵀ) · det(I − U)².
 
-Equivalently, GM₂ ≥ 0 for every pure fermionic Gaussian state in every tripartition. I expect equality exactly on local-unitary products of bipartite pieces and Majorana triangles.
+Equivalently, GM₂ ≥ 0 for every pure fermionic Gaussian state in every tripartition.
+
+**Conjecture E\* (the equality case).** GM₂ = 0 exactly on the two-party-decomposable states.
+- *Proved:* the "if" direction for every state (Theorem H's converse, given Theorem 1), and both directions on the strata of Theorem H.
+- *Known at (1,1,1):* both directions, by the fermion dossier's exact classification.
+- *Consequence, if true:* among fermionic Gaussian states, GM₂ would be a faithful witness of blocks that involve all three parties. On qubit stabilizer states, by contrast, it is identically 0, even on genuinely tripartite states such as GHZ.
 
 **Status.**
 - *Open in general*, as far as checked.
@@ -146,6 +206,7 @@ Equivalently, GM₂ ≥ 0 for every pure fermionic Gaussian state in every tripa
 | Theorem G | new in the outside works checked; an in-collection precursor is possible | the Dec 21 Atlas lists a "Sharp maximally mixed subsystem bound" (B60) whose statement and proof are not recovered; its relation to Theorem G is unresolved |
 | Proposition B | new as far as checked | as above |
 | Proposition D and the small-correlation form | new as far as checked; elementary expansions | as above |
+| Proposition D′ (positivity of the form) and Theorem H (the zero set) | new as far as checked; added after the audit | not in the works above, nor in arXiv 2612.48143 (30 Dec 2026; spin models near product states, read for this); the Dec 21 Atlas's four-party fermionic entries, a "Complete 105-matching classification" (B60) and a "Strict positivity of binary replica contraction" (B60), have no recovered statements |
 | Theorem C | known kind | the tripartite stabilizer collapse (Akella-Gadde-Pandey 2026; Bravyi-Fattal-Gottesman 2006), applied through Clifford reordering; the Dec 21 Atlas A81 |
 | The Pauli form of the stabilizer count | known result, same mechanism | arXiv 2601.16258, §V.A |
 | Conjecture E | open as far as checked | the Dec 21 Atlas records the arbitrary-rank case as open; arXiv 2410.08284 conjectures a positive bound only for topological ground states |
@@ -161,15 +222,18 @@ Agreement between research lanes is not counted as evidence here. The atlas at `
 - **Step 2, strip.** One premise is load-bearing: Gaussianity. Weakening it to definite parity admits the (2,1,1) witness. Parity is implied by Gaussianity, so it is not separately supplied.
 - **Steps 3 and 4, test and force.** Is GM₂ ≥ 0?
   - *Is:* when any party's marginal is maximally mixed (Theorem G, given the paper's Theorem 1, with Lemma F as certificate); and on Proposition B's stratum.
+  - *Is = 0 exactly when:* on those strata, the state is two-party decomposable (Theorem H); the "if" direction holds everywhere.
+  - *Is locally:* near every state with Y = 0, in the Y directions (Proposition D′).
   - *Is for small t:* for every Γ with Y ≠ 0, at all sufficiently small t (Proposition D).
   - *Unknown:* with one party of one mode, or at cross-covariance rank 2 (claimed elsewhere, numerically supported); and in general, with the work bound of section 4.
   - No collision has been found.
 - **Step 7, composition.** For the ordinary contraction GM₂ is additive under tensor products, so the answer survives composition of blocks.
-- **Step 9, outcome.** *Prove:* Lemma F; Theorem G (given the paper's Theorem 1); Propositions B and D; Theorem C (unconditional). *Reduce:* none; the Schur form is the paper's. *Unify:* not claimed.
+- **Step 9, outcome.** *Prove:* Lemma F; Theorem G (given the paper's Theorem 1); Theorem H, a sharp converse on the same strata (given Theorem 1); Propositions B, D and D′; Theorem C (unconditional). *Reduce:* none; the Schur form is the paper's. *Unify:* not claimed.
 - **Dec 21 foundations.** The Dec 21 Atlas graded this family directly. The deep pass's register already lists these entries (`deep-pass-20261222/claims/O-atlas.jsonl:29`, `:32`, `:35`).
   - *Entries:* the three-mode extremum (B71) and the one-mode theorem (B65) (`Codex-Obelisk-recovery-MASTER-20261222.zip!05-sprint30-completion/Atlas-morning-supplement.md:9-21` and `:64`).
   - *Rank 2:* sharp bounds at cross-covariance rank two with all parties arbitrarily large (A75, a review argument), and a "Sharp maximally mixed subsystem bound" (B60) (`Atlas-morning-supplement.md:61` and `:68`; `new-in-3.26GB-version.zip!14-sprint30j/Atlas-native-rate-crosswitnesses.md:32-45`).
   - *Stabilizer side:* the all-party stabilizer factorization (A81, review pending) (`new-in-1.69GB-version.zip!12-sprint30h/Atlas-gradebook-chronology.md:149`).
+  - *Four-party fermionic audit:* a "Complete 105-matching classification" (B60) and a "Strict positivity of binary replica contraction" (B60) (`new-in-3.26GB-version.zip!14-sprint30j/Atlas-native-rate-crosswitnesses.md:28-30`). Their statements are not recovered; 105 is the number of Majorana pairings of eight Majoranas, so the first is likely related to Theorem C.
   - *Open:* it records the arbitrary-rank case as open (`Atlas-morning-supplement.md:78`).
   - The Dec 21 Portfolio puts "Fisher transition, Majorana compression and constrained operator recovery" at the center of the longer program (`4-outside-problems/20261222-repo-obelisk-research-20261220/conversation/Portfolio.md:350`); this result is in the Majorana line.
 
@@ -183,6 +247,9 @@ Agreement between research lanes is not counted as evidence here. The atlas at `
 | Theorem G | mine (given Theorem 1); the referee checked it | party symmetry on 60 states; the referee's state-vector tests with each party maximally mixed | none | none |
 | Proposition B | mine | the referee's 2,933 cases | none | none |
 | Proposition D; small-correlation form | mine; the referee's | 200 and 300 cases | none | none |
+| Proposition D′ | mine (not yet audited) | eigenvalue formula on 200 cases | none | none |
+| Theorem H and the decomposable converse | mine (not yet audited) | state vectors: 52 zero-set cases, 36 positive cases, 20 decomposable states; constrained adversarial search | none | none |
+| Conjecture E\* | the "if" direction and two strata | as for Theorem H; (1,1,1) by the fermion dossier | none | none |
 | Theorem C | unconditional, via Clifford reordering and the known collapse | exact triangle value; the referee's 2,275 matchings | none | none |
 | Conjecture E | none | 360 restarts; the referee's scale-free search to (6,6) | none | none |
 | Obstructions | exact arithmetic | yes (`fractions.Fraction`) | none | none |
@@ -195,6 +262,7 @@ From `checks/`, with `OMP_NUM_THREADS=1` (numpy and scipy; matplotlib for the fi
 - `python3 lemmaF_proof_check.py`: Lemma F step by step, and party symmetry.
 - `python3 lemmaF.py`: the Lemma F adversarial search and A ↔ B symmetry.
 - `python3 smallt.py` and `python3 smallcorr.py`: Proposition D and the small-correlation form.
+- `python3 zeroset.py`: Theorem H, the decomposable converse and Proposition D′.
 - `python3 coupling_check.py`: section 4.
 - `python3 exact_obstruction.py`: section 5.
 - `python3 hess2.py`: section 3.

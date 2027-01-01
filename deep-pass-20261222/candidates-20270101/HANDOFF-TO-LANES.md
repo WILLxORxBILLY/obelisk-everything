@@ -31,6 +31,8 @@ For a pure fermionic Gaussian state with AB covariance Γ = [[X, Y], [−Yᵀ, W
 - **The paper's Schur form** (paper 03, `main.tex:46-49`, restated): Z / (E_A E_B E_C) = det(I + UUᵀ) / (det(I + WWᵀ)^½ det(I − U)). New here: U + Uᵀ = −2S with S = Yᵀ(I + XᵀX)⁻¹Y, 0 ⪯ S ⪯ I, and det(I − U) ≥ 1.
 - **Lemma F (proved).** det(I + MMᵀ) ≤ det(I + A) det(I + M) whenever 0 ⪯ sym(M) ⪯ I and A = antisym(M).
 - **Theorem G (proved, given the paper's Theorem 1).** GM₂ ≥ 0 whenever any one party's marginal is maximally mixed, with any number of modes. It may have an in-collection precursor: the Dec 21 Atlas lists a "Sharp maximally mixed subsystem bound" (B60), whose text is not recovered.
+- **Theorem H (proved after the audit, given Theorem 1; not yet audited).** On the strata of Theorem G and Proposition B, GM₂ = 0 exactly when the state is two-party decomposable: after local orthogonal changes of Majorana basis, its covariance is a direct sum of blocks that each involve at most two parties. Every two-party-decomposable state has GM₂ = 0, in any stratum: a pure A–B block has orthogonal U = −(I − W)(I + W)⁻¹ and contributes exactly 1.
+- **Proposition D′ (proved).** At fixed local covariances, GM₂ = ½ tr(Yᵀ(I − X)⁻¹Y(I + W)⁻¹) + O(‖Y‖⁴), and the form has eigenvalues (1 − ωξ)/((1 + ω²)(1 + ξ²)) ≥ 0.
 - **Also proved.**
   - GM₂ ≥ 0 on the stratum where U is symmetric (Proposition B).
   - GM₂ = (t²/2)‖Y‖²_F + O(t⁴) under covariance scaling (Proposition D).
@@ -43,9 +45,10 @@ For a pure fermionic Gaussian state with AB covariance Γ = [[X, Y], [−Yᵀ, W
    - *Evidence:* 360 adversarial restarts, and the referee's scale-free search to (6,6), minimum 5.4·10⁻⁸; no counterexample.
    - *Atlas:* the Dec 21 Atlas claims the rank ≤ 2 case (A75, proof not recovered) and records the arbitrary-rank case as open.
    - *What a proof must use:* the contraction link between W and the A-side blocks; with W decoupled, the ratio exceeds 1.
-2. *A proof of the paper's Theorem 1.*
-3. *The proof text of the Atlas's A75 and B60 entries*, if any lane holds it.
-4. *A full proof of the Bell lane's mixed-state classification (N2).*
+2. *Conjecture E\*.* GM₂ = 0 exactly on the two-party-decomposable states. It is proved on Theorem H's strata and at (1,1,1). If true, GM₂ faithfully detects three-party blocks among Gaussian states, while it is identically 0 on qubit stabilizer states.
+3. *A proof of the paper's Theorem 1.*
+4. *The proof text of the Atlas's A75 and B60 entries, and of its four-party entries (the 105-matching classification; strict positivity of the binary replica contraction)*, if any lane holds it.
+5. *A full proof of the Bell lane's mixed-state classification (N2).*
 
 **Convention.** GM₂ here is the ordinary four-replica contraction, the same as Liu et al.'s κ. A graded fermionic convention is announced (Tasuki, arXiv 2611.34715 v2), and its values may differ.
 
