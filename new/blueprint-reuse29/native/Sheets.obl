@@ -1,0 +1,10 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [22,41,73,134,97,146,148,104]
+}
+case sheets = [p0,other(p0,p1)]
+read view = compare(p0,sheets)
+stable = compile(sheets,view,[turn(p1)])
+prove reuse(sheets,view,[turn(p1)])
+prove compile(sheets,view,[turn(p1)],2)
+prove perp([view])

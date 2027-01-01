@@ -1,0 +1,8 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [22,41,73,134,97,146,148,104]
+}
+case panel = [p0,p1]
+read view = compare(p0,panel)
+invalid = compile(panel,view,[[1,0]])
+prove covers(view,view)
