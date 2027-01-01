@@ -99,6 +99,46 @@
       const mm = 594;
       return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${mm}mm" height="${f((mm * H) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>Who read whom before writing</title><desc>${esc(sub)}</desc><rect width="${W}" height="${H}" fill="${col('surface')}"/>${plain(S.join(''))}</svg>`, mm: [mm, f((mm * H) / W)] };
     },
+    /* shares: five orders of the same acts as five tetrahedra, then the walks inside a level, and how far back a rule must look */
+    shares: () => {
+      const X = D.shares, N = X.notes, W = 1760, pad = 44, S = [], by = new Map(D.claims.nodes.map((n) => [n.id, n])), role = (c) => (N[c].claim ? by.get(N[c].claim).status : N[c].role), body = (t, x, y, w, n, size, c) => { const l = A.wrap(t, `400 ${size}px 'Inter Atlas'`, w, n); l.forEach((q, i) => S.push(T(x, y + i * (size + 3.2), q, size, { c: c || 'ink-2' }))); return y + l.length * (size + 3.2); };
+      const sub = 'Every act makes a new thing, so each meaning has a share of all things. Two questions are put to every thing: is it other to A, is it other to B? The four shares of the answers are one point in a tetrahedron, and each corner means that all things give that answer. Here the same acts are done in five orders. Every order is supplied, and nothing in the primitives picks one.';
+      S.push(T(pad, 46, 'Shares: what the order of acts does to them', 30, { w: 660 }), ...A.wrap(sub, "400 15px 'Inter Atlas'", W - 2 * pad, 2).map((t, i) => T(pad, 70 + i * 19, t, 15, { c: 'ink-2' })));
+      const cw = (W - 2 * pad) / 5, tw = cw - 26, y0 = 126, v = { spin: -0.42, pitch: 0.2, scale: 1.42 };
+      let deep = 0;
+      A.SHARE_CASES.forEach((c, i) => {
+        const x = pad + i * cw, n = N[c], runs = A.shareRuns(c, 'all').filter((r) => !r.control);
+        S.push(A.glyph(role(c), 'none', x + 8, y0 + 9, 6.8, col), T(x + 24, y0 + 14, n.nav, 15, { w: 640 }), T(x + 24 + A.textWidth(n.nav, "640 15px 'Inter Atlas'") + 8, y0 + 14, n.short, 12.5, { c: 'ink-2' }));
+        S.push(`<g transform="translate(${f(x + tw / 2)} ${y0 + 190})">${A.simplexDrawing(runs, v, col, { id: c, width: c === 'levels' ? 0.9 : 1.3 })}</g>`);
+        let y = y0 + 290;
+        S.push(A.glyph('supplied', 'none', x + 7, y - 3.5, 5.4, col));
+        y = body(n.order, x + 20, y, tw - 20, 7, 10.6, 'ink') + 7;
+        y = body(n.lead, x, y, tw, 9, 10.6) + 7;
+        y = body('On these terms: ' + n.conditions.join(' '), x, y, tw, 12, 9.4) + 3;
+        y = body(n.cites.join(', ') + '.', x, y, tw, 1, 9.4, 'ink');
+        deep = Math.max(deep, y);
+      });
+      /* second row */
+      const y1 = deep + 26, rule = (y) => S.push(`<path d="M${pad} ${f(y)}H${W - pad}" stroke="${col('line-2')}" stroke-width=".8"/>`);
+      rule(y1 - 18);
+      S.push(T(pad, y1 + 4, 'Level by level: each set of one piece that holds the equal point can come out', 13.5, { w: 640 }));
+      ['knot', 'edges', 'point'].forEach((s, i) => { const x = pad + i * 196; S.push(T(x, y1 + 26, N.levels.sets[s].name, 11.4, { w: 600 }), `<g transform="translate(${x + 88} ${y1 + 156})">${A.simplexDrawing(A.shareRuns('levels', s), { ...v, scale: 1.02 }, col, { id: 'levels/' + s, width: 1.2, names: ['', '', '', ''] })}</g>`); body(N.levels.sets[s].text, x, y1 + 228, 176, 4, 9.6); });
+      const sx = pad + 3 * 196 + 26, sw = W - pad - sx, half = (sw - 40) / 2;
+      S.push(T(sx, y1 + 4, 'The shares on the walk through everything', 13.5, { w: 640 }), `<g transform="translate(${f(sx)} ${y1 + 18})">${A.shareCharts(A.shareRuns('levels', 'all'), { w: half, h: 262, col, cols: 2, size: 9.8, gap: 20 })}</g>`);
+      S.push(T(sx + half + 40, y1 + 4, N.rule.look.title, 13.5, { w: 640 }), `<g transform="translate(${f(sx + half + 40)} ${y1 + 18})">${A.lookChart({ w: half, h: 232, col, cols: 3, size: 9.8 })}</g>`);
+      body('Across: the number of things. Up: the share of all things that give this answer. Dark line: the equal share.', sx, y1 + 292, half, 2, 9.6);
+      body('Across: the round. ' + N.rule.look.text + ' The heights agree with the log of the framework lane (step 306).', sx + half + 40, y1 + 264, half, 4, 9.6);
+      /* key and block */
+      const y2 = y1 + 330, H = y2 + 232, src = D.meta.sources.find((q) => q.file.endsWith('AUDIT.md'));
+      rule(y2 - 14);
+      S.push(T(pad, y2 + 8, 'What each mark stands for', 13, { w: 640 }));
+      const kw = (W - 2 * pad - 470) / 4;
+      let cc = 0, yy = y2 + 28;
+      for (const m of D.encodings.views.shares) { const need = 17 + 12.6 * Math.min(3, A.wrap(m.fact, "400 9.6px 'Inter Atlas'", kw - 18, 3).length); if (yy + need > H - 14) { cc++; yy = y2 + 28; } S.push(T(pad + cc * kw, yy, A.wrap(m.look, "600 10.4px 'Inter Atlas'", kw - 14, 1)[0], 10.4, { w: 600 })); yy = body(m.fact, pad + cc * kw, yy + 12.5, kw - 18, 3, 9.6) + 7; }
+      S.push(block(W - pad - 440, H - 216 - 12, { title: 'Shares', source: 'tools/shares.py, exact integer arithmetic; ' + src.file, sum: 'sha256 ' + src.sha256, counts: `5 orders, ${X.rounds.length + 1 + X.single.length + 4 + X.rule.length + X.lot.length} runs` }));
+      const mm = 594;
+      return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${f(H)}" width="${mm}mm" height="${f((mm * H) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>Shares</title><desc>${esc(sub)}</desc><rect width="${W}" height="${f(H)}" fill="${col('surface')}"/>${plain(S.join(''))}</svg>`, mm: [mm, f((mm * H) / W)] };
+    },
     /* the twin worlds: one row for each obligation, the common face, the two insides, and what tells them apart */
     twins: () => {
       const X = D.twins, W = 1760, rowh = 322, pad = 44, H = 120 + 4 * rowh + 20, S = [], body = (t, x, y, w, n, size, c) => { const l = A.wrap(t, `400 ${size}px 'Inter Atlas'`, w, n); l.forEach((q, i) => S.push(T(x, y + i * (size + 3), q, size, { c: c || 'ink-2' }))); return y + l.length * (size + 3); };

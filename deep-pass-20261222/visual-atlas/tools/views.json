@@ -12,14 +12,8 @@
   "stills": [
    {
     "w": 1680,
-    "h": 884,
+    "h": 720,
     "query": "panes=3d&view=angle",
-    "clip": {
-     "x": 0,
-     "y": 164,
-     "width": 1680,
-     "height": 720
-    },
     "out": 1680
    }
   ],
@@ -75,14 +69,8 @@
   "stills": [
    {
     "w": 1680,
-    "h": 884,
+    "h": 720,
     "query": "o=O2",
-    "clip": {
-     "x": 0,
-     "y": 164,
-     "width": 1680,
-     "height": 720
-    },
     "out": 1680
    }
   ],
@@ -125,19 +113,71 @@
   ]
  },
  {
+  "id": "shares",
+  "page": "shares.html",
+  "stills": [
+   {
+    "w": 1680,
+    "h": 720,
+    "out": 1680
+   }
+  ],
+  "plates": [
+   {
+    "name": "shares",
+    "page": "plate.html?p=shares"
+   }
+  ],
+  "probe": "PROBES.shares()",
+  "hues": [
+   "atlasView.select('all',true)",
+   "atlasView.select('rounds',true)",
+   "(atlasView.select('single',true),document.querySelector('#mine').click())",
+   "(atlasView.S.set='edges',atlasView.select('levels',true),atlasView.scrub(900))",
+   "atlasView.select('rule',true)",
+   "atlasView.select('lot',true)"
+  ],
+  "keys": [
+   {
+    "focus": "#ex button[data-id=\"rounds\"]"
+   },
+   {
+    "press": "Enter",
+    "wait": 250,
+    "name": "Enter on a tab opens the order",
+    "read": "document.querySelector('#console .who b').textContent"
+   },
+   {
+    "press": "f",
+    "wait": 250,
+    "name": "F shows the front",
+    "read": "document.querySelector('#cam [aria-pressed=\"true\"]').textContent"
+   },
+   {
+    "press": "3",
+    "wait": 250,
+    "name": "A number key opens an order",
+    "read": "document.querySelector('#console .who b').textContent"
+   },
+   {
+    "focus": "#num"
+   },
+   {
+    "press": "ArrowLeft",
+    "wait": 200,
+    "name": "An arrow key moves the slider",
+    "read": "document.querySelector('#out').textContent"
+   }
+  ]
+ },
+ {
   "id": "lanes",
   "page": "lanes.html",
   "stills": [
    {
     "w": 1680,
-    "h": 950,
+    "h": 720,
     "query": "panes=3d&unroll=0.72",
-    "clip": {
-     "x": 0,
-     "y": 230,
-     "width": 1680,
-     "height": 720
-    },
     "out": 1680
    }
   ],

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shares · Obelisk visual atlas</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/atlas.css">
+<style>
+.work { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+.work .pane { flex: 1 1 0; }
+@media (min-width: 1181px) { .work.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(440px, 41%); grid-template-rows: minmax(0, 1fr) auto; } .work.split .console { grid-column: 2; grid-row: 1 / 3; max-height: none; border-top: 0; border-left: 1px solid var(--line); grid-template-columns: 1fr; align-content: start; gap: 12px; padding: 16px 20px; } }
+#hint { color: var(--ink); opacity: .62; }
+.scrub { flex: none; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 8px 18px; background: var(--surface); border-top: 1px solid var(--line); font-size: 13px; }
+.scrub output { min-width: 21ch; font-variant-numeric: tabular-nums; }
+.scrub input { width: 100%; accent-color: var(--ink); }
+.console { flex: none; background: var(--surface); border-top: 1px solid var(--line); padding: 13px 18px 12px; display: grid; grid-template-columns: 1fr; gap: 8px 30px; max-height: 50vh; overflow: auto; }
+.console.all { grid-template-columns: repeat(5, minmax(170px, 1fr)); gap: 10px 22px; }
+.console h3 { font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin: 0 0 6px; }
+.console p { margin: 0 0 7px; font-size: 13.5px; line-height: 1.45; }
+.console svg text { font-family: 'Inter Atlas', Inter, system-ui, sans-serif; }
+.card { display: flex; flex-direction: column; gap: 5px; text-align: left; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; cursor: pointer; font-size: 13px; line-height: 1.42; }
+.card:hover { background: var(--surface-2); border-color: var(--line-2); }
+.card b { font-weight: 620; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+.card .by, .who { display: grid; grid-template-columns: 18px 1fr; gap: 7px; color: var(--ink-2); font-size: 12.6px; line-height: 1.42; }
+.who { margin-bottom: 8px; font-size: 13px; }
+.chart { min-width: 0; }
+.chart svg { display: block; width: 100%; height: auto; }
+.opt { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 0 0 8px; font-size: 13px; }
+.ask { display: grid; grid-template-columns: repeat(4, minmax(80px, 1fr)); gap: 4px 16px; font-size: 12.5px; flex: 1 1 100%; }
+.ask label { display: grid; gap: 1px; }
+.ask input { width: 100%; accent-color: var(--ink); }
+.lead2 { font-size: 14px; line-height: 1.52; }
+ul.free { margin: 0; padding-left: 17px; font-size: 13px; color: var(--ink-2); display: grid; gap: 5px; }
+@media (max-width: 1180px) { .console.all { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); } }
+</style>
+</head>
+<body>
+<main class="view" id="main">
+  <div class="head">
+    <div class="t">
+      <h1>Shares: what the order of acts does to them</h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="tools" role="group" aria-label="View controls">
+      <div class="seg" id="ex" role="group" aria-label="What decides the order"></div>
+      <div class="seg" id="cam" role="group" aria-label="Direction of view"><button data-v="angle" title="Key A">Angle</button><button data-v="front" title="Key F">Front</button><button data-v="top" title="Key T">From above</button></div>
+      <button class="btn" id="info" aria-pressed="false">What it shows</button>
+      <button class="btn" id="table" aria-pressed="false">Table</button>
+    </div>
+  </div>
+  <div class="main">
+    <div class="work">
+      <section class="pane stage" id="stage" aria-label="Shares as points in a tetrahedron, in 3D"><div class="hint" id="hint"></div></section>
+      <div class="scrub" id="scrub" hidden><label for="num">Number of things</label><input type="range" id="num" min="0" max="1000" value="1000"><output id="out" for="num"></output></div>
+      <section class="console" id="console" aria-label="What decides the order, and what comes out"></section>
+    </div>
+    <div class="twin" id="twin" hidden></div>
+    <aside id="drawer"></aside>
+  </div>
+</main>
+<script src="data/encodings.js"></script>
+<script src="data/meta.js"></script>
+<script src="data/claims.js"></script>
+<script src="data/twins.js"></script>
+<script src="data/shares.js"></script>
+<script src="assets/font-msdf.js"></script>
+<script src="assets/kit.js"></script>
+<script src="assets/atlas.js"></script>
+<script src="assets/shares2d.js"></script>
+<script src="assets/shares.js"></script>
+</body>
+</html>

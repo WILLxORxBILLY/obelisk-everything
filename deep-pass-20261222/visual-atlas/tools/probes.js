@@ -133,6 +133,35 @@ window.PROBES = {
   },
 
   /* the twin worlds: are the two faces equal on the glass, and are the insides different? */
+  shares() {
+    const V = atlasView, X = ATLAS.shares, A = Atlas, st = V.stage, out = { cases: {}, ask: 0, linear: 0, beads: [], solid: [], look: [], charts: {} }, near = (a, b) => Math.max(...a.map((v, i) => Math.abs(v - b[i])));
+    /* same shape: the place of a mix is the mix of the places */
+    for (let i = 0; i < 40; i++) { const p = X.rounds[i].path[0].slice(0, 4), q = X.rounds[63 - i].path[1].slice(0, 4), k = i / 39, mix = p.map((v, j) => v * k + q[j] * (1 - k)), a = A.sharePlace(mix), b = A.sharePlace(p).map((v, j) => v * k + A.sharePlace(q)[j] * (1 - k)); out.linear = Math.max(out.linear, near(a, b)); }
+    /* the recipe in the page and the recipe in the tool give the same numbers */
+    for (const r of X.single) { const m = A.shareAsk(r.weights); m.path.forEach((p, i) => { out.ask = Math.max(out.ask, near(p, r.path[i])); }); }
+    const at = (crowd, i) => { const m = crowd.mesh.instanceMatrix.array, o = i * 16; return [m[o + 12], m[o + 13], m[o + 14]].map((v) => +v.toFixed(4)); };
+    for (const key of ['rounds', 'single', 'levels/point', 'levels/knot', 'levels/edges', 'levels/all', 'rule', 'lot']) {
+      const [id, set] = key.split('/');
+      if (set) V.S.set = set;
+      V.select(id, true);
+      const m = V.cur(), runs = m.runs.filter((r) => !r.own);
+      out.cases[key] = { runs: runs.length, points: runs.reduce((n, r) => n + r.path.length, 0), pressed: document.querySelector('#ex [aria-pressed="true"]').dataset.id, role: runs[0].role };
+      for (const v of [310, 620, 880]) {
+        V.scrub(v); st.settle();
+        const d = V.S.at, want = m.seg.filter((s) => !m.runs[s.k].own && !m.runs[s.k].control && s.d1 <= d).length, got = m.seg.filter((s, i) => !m.runs[s.k].own && !m.runs[s.k].control && m.rods.goal[i] === 1 && m.cut[s.k] !== i).length;
+        out.solid.push([key, v, want, got]);
+        runs.forEach((r, k) => { if (k % 7 === 0 && m.beads.goal[k]) out.beads.push({ key, k, d, at: at(m.beads, k) }); });
+      }
+      V.scrub(1000);
+    }
+    V.select('rule', true);
+    document.querySelectorAll('#console svg [data-back]').forEach((g) => out.look.push([...g.querySelectorAll('[data-part]')].map((e) => +e.dataset.part)));
+    /* nothing invented: the order of the runs in the file leaves the drawing the same */
+    const col = (n) => A.css('--' + n), lines = (l) => [...A.shareCharts(l, { w: 640, h: 372, col, cols: 2, span: A.shareSpan(X.rounds) }).matchAll(/<path d="(M[^"]+)" stroke="[^"]+" stroke-width="[^"]+" stroke-linejoin/g)].map((m) => m[1]).sort().join('|'), R = A.shareRuns('rounds').slice(0, 40);
+    out.same = lines(R) === lines(R.slice().reverse());
+    V.S.set = 'all'; V.select('all', true); V.look('angle', true); st.settle();
+    return out;
+  },
   twins() {
     const V = atlasView, X = ATLAS.twins, [W, H, D] = V.box, st = V.stage, out = {};
     const shot = (k, spin, pitch) => { /* one box, straight in front of the eye, without perspective */

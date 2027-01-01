@@ -55,12 +55,17 @@ try {
       const ctx = await b.newContext({ viewport: { width: s.w, height: s.h }, deviceScaleFactor: s.dpr || 2, reducedMotion: 'reduce', offline: true }), log = [];
       const p = await open(ctx, v.page + (v.page.includes('?') ? '&' : '?') + 'still=1&theme=' + theme + (s.query ? '&' + s.query : ''), log);
       if (s.js) await p.evaluate(s.js);
+      /* the picture is the stage and nothing else: first make the window so high that the stage has the wanted height, then cut along its edges */
+      const stage = () => p.evaluate(() => { const r = document.querySelector('.stage').getBoundingClientRect(); return { x: r.left, y: r.top, width: r.width, height: r.height }; });
+      for (let k = 0; k < 2; k++) { const r = await stage(), v = p.viewportSize(), h = Math.round(v.height + s.h - r.height); if (h !== v.height) { await p.setViewportSize({ width: v.width, height: h }); await p.waitForTimeout(150); } }
       await p.waitForTimeout(s.wait || 500);
       await settle(p);
-      const png = await p.screenshot({ clip: s.clip });
+      const clip = await stage();
+      if (Math.abs(clip.width - s.w) > 1 || Math.abs(clip.height - s.h) > 1) throw new Error(`${v.id}: the stage is ${clip.width} by ${clip.height}, not ${s.w} by ${s.h}`);
+      const png = await p.screenshot({ clip });
       const q = await ctx.newPage();
       /* quality 1 is the lossless form: a lossy one mixes the hues of thin lines, and a hue is a fact here */
-      const webp = await q.evaluate(async ([d, w]) => { const i = new Image(); i.src = 'data:image/png;base64,' + d; await i.decode(); const k = w / i.width, c = document.createElement('canvas'); c.width = w; c.height = Math.round(i.height * k); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, c.width, c.height); return c.toDataURL('image/webp', 1).split(',')[1]; }, [png.toString('base64'), s.out || 1680]);
+      const webp = await q.evaluate(async ([d, w, h]) => { const i = new Image(); i.src = 'data:image/png;base64,' + d; await i.decode(); const k = w / i.width, c = document.createElement('canvas'); c.width = w; c.height = Math.round(h * k); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, c.width, c.height); return c.toDataURL('image/webp', 1).split(',')[1]; }, [png.toString('base64'), s.out || 1680, s.h * (s.dpr || 2)]);
       const f = path.join(ATLAS, 'stills', `${s.name || v.id}-${theme}.webp`);
       fs.writeFileSync(f, Buffer.from(webp, 'base64'));
       console.log(path.relative(ATLAS, f), fs.statSync(f).size, log.length ? log.join(' | ') : 'clean');

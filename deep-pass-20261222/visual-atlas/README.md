@@ -18,6 +18,7 @@ Billy, 1 January 2027: "ALL COLORS AND REPRESENTATIONS MUST HAVE MATHEMATICAL OR
 | `index.html` | The verdict, the four obligations, the views, the key, and what it was all built from |
 | `claims.html` | The claim graph, in 3D and as a plate. What rests on what. Withdraw a premise and see which claims lose it |
 | `twins.html` | Twin worlds. For each of the four obligations, two worlds with the same face and a different inside, and what it takes to tell them apart |
+| `shares.html` | What the order of acts does to the shares. The same acts in five supplied orders, as lines in a tetrahedron. Ask for shares of your own |
 | `lanes.html` | Who read whom before writing. Every lane is a thread, and a table holds the same facts. Choose a commit and see its past. Choose two and see what they share |
 | `algebra.html` | Five objects you can work by hand: the cover, the sixteen ways two contacts can meet, the quarter turns, the half twist, the odd ring |
 | `models/` | The same five objects as GLB, STEP and STL |
@@ -39,6 +40,12 @@ More views are planned in `ROADMAP.md`. Changes are in `CHANGELOG.md`.
 - **The face of a box is what can be read.** It is computed from the world behind it. Both faces come out the same, down to the pixel.
 - **The inside is the fact that the face does not show.** Turn the boxes to see it.
 - **A dashed amber frame is an addition.** It is supplied. A reading makes the faces differ. A rule leaves only one of the worlds.
+
+**Shares**
+- **A point in a tetrahedron is four shares.** Each corner means that all things give one answer. The map is linear, so a mix of shares is the same mix of places.
+- **A line is one order of the acts.** It is followed by the number of things. There is no clock.
+- **Dashed amber corners are a target.** It is supplied, and the order that reaches it is built for it.
+- **Pale means later than the chosen number of things.** Move the slider to follow a run.
 
 **Reading**
 - **A commit's hash cannot be known before the commit exists.** So a lane that writes down another lane's hash came after it. That gives an order with no clock.
@@ -62,6 +69,7 @@ python3 tools/check.py   # counts, quotes, roles, history, places, colours, alge
 - `tools/layout_claims.py` computes the place of every claim and routes the wires. The same data gives the same plate, in any order.
 - `tools/claims_notes.json` holds my short labels, and how far each claim was rechecked here. A new claim without an entry fails the check.
 - `tools/twins.py` computes the twin worlds from the models in the sources. `tools/twins_notes.json` holds their texts, terms and additions.
+- `tools/shares.py` computes the five orders with exact integers, and the table of how far a rule must look back. `tools/shares_notes.json` holds their texts and terms.
 - `tools/scan_lanes.py GIT_DIR` reads the lanes' own git history and writes two tables, `data/lanes-commits.tsv` and `data/lanes-reading.tsv`. It needs a clone that holds the lanes' branches, and it runs only when the pin list changes. `tools/build_lanes.py` computes the rest from the two tables.
 - `tools/lanes_notes.json` says which session writes for which lane, and holds my reading of each place where a lane names a file but no commit.
 - `tools/algebra.py` computes the five objects exactly, with integers, and writes one geometry file. `tools/algebra_notes.json` holds their texts, conditions and sources.

@@ -317,6 +317,141 @@ def twins_checks():
     same('twins.svg: worlds drawn, and the parts of each', dict(re.findall(r'data-object="(O\d-\d)" data-parts="(\d+)"', t)), {'%s-%d' % (o, k): str(sum(len(g['data']) for g in w['groups'])) for o, p in P.items() for k, w in enumerate(p['worlds'])})
 
 
+def shares_checks():
+    """the shares, checked with other means than tools/shares.py used"""
+    say()
+    say('4g. The shares')
+    import shares as sh
+    from collections import Counter
+    from fractions import Fraction as Fr
+    X, src, M = read_js('shares.js'), jload(os.path.join(HERE, 'shares_notes.json')), sh.make()
+    N = X['notes']
+    pt = lambda c: sh.point(sh.group(c))
+    near = lambda a, b, e=2e-6: len(a) == len(b) and all(abs(u - v) <= e for u, v in zip(a, b))
+    # a comparison written down by hand: two pairs of bits, 1 with 2 and 4 with 8
+    other = lambda a, b: bool((((a & 1) * (b >> 1 & 1)) ^ ((a >> 1 & 1) * (b & 1)) ^ ((a >> 2 & 1) * (b >> 3 & 1)) ^ ((a >> 3 & 1) * (b >> 2 & 1))))
+    things, sizes = [1, 2, 4, 8, 5], [5]
+    for _ in range(3):                                                                     # build the things one by one
+        things = [1, 2, 4, 8, 5] + [a ^ b for a in things for b in things if other(a, b)]
+        sizes.append(len(things))
+    n = Counter(things)
+    sizes.append(5 + sum(n[a] * n[b] for a in n for b in n if other(a, b)))
+    same('the start with five things: things after rounds 0 to 4, built one by one', X['sizes'][:5], [str(v) for v in sizes])
+    says = re.findall(r'gives ([\d, and]+) things', N['rounds']['recomputed'])
+    same('the numbers in the text are those numbers', re.findall(r'\d[\d,]*\d', says[0]), [format(v, ',') for v in sizes[1:]])
+    ans = lambda v: 2 * other(v, 1) + other(v, 2)
+    c3 = Counter(ans(v) for v in things)
+    ok('the four shares after three rounds, counted on the things themselves', near(X['rounds'][0]['path'][3][:4], [c3[a] / len(things) for a in range(4)]), dict(c3))
+    def slow(c, d):                                                                        # every ordered pair of meanings, added to the meaning that it makes
+        o = [0] * 16
+        for a in range(1, 16):
+            for b in range(1, 16):
+                if other(a, b):
+                    o[a ^ b] += c[a] * d[b]
+        return o
+    bad = 0
+    for (_, p), r in zip(M['rounds'] + [('', M['swing'])], X['rounds'] + [X['swing']]):
+        for i in range(1, 7):
+            bad += slow(p[i - 1], p[i - 1]) != [v - b for v, b in zip(p[i], p[0])]
+        bad += not all(near(pt(c), q) for c, q in zip(p, r['path'])) or len(p) != len(r['path'])
+    ok('rounds: every run follows the round law, and the page holds the computed shares', not bad, '%d runs' % (len(X['rounds']) + 1))
+    w = sorted(r['off'][-1] for r in X['rounds'])
+    ok('rounds: after twelve rounds most starts are within one hundredth of even, and each start is closer than it was at first', w[40] < .01 and all(r['off'][-1] < .25 * r['off'][0] for r in X['rounds']), 'median %.4f, last %.2f' % (w[32], w[-1]))
+    z = [q[1] for q in X['swing']['path'][4:]]
+    ok('with three meanings the shares go back and forth between two points', max(abs(z[i] - z[i + 2]) for i in range(len(z) - 2)) < 1e-5 and abs(z[0] - z[1]) > .2, [round(v, 4) for v in z[:3]])
+    # one act at a time
+    bad = []
+    for r, q in zip(M['single'], X['single']):
+        used = dict(enumerate(M['used']))
+        for a, b in zip(r['path'], r['path'][1:]):
+            ready = slow(a, a)
+            for v in range(1, 16):
+                used[v] += b[v] - a[v]
+                if b[v] < a[v] or used[v] >= ready[v]:
+                    bad.append((r['name'], v))
+        if not all(near(pt(c), p) for c, p in zip(r['path'], q['path'])) or max(abs(a - b) for a, b in zip(q['path'][-1][:4], q['target'])) > .005:
+            bad.append(r['name'])
+    ok('one at a time: at every stage a pair waits for each request, and all fifteen runs end within half a percent of their targets', not bad and len(X['single']) == 15, bad[:3] or '15 targets')
+    # level by level: nothing but free acts, all of them used by the end, and no closer walk of the same kind fits
+    bad, steps = [], 0
+    for name, runs in M['sets'].items():
+        x, old = sh.counts(sh.START), [0] * 16
+        for r, q in zip(runs, X['levels'][name]):
+            new = [a - b for a, b in zip(x, old)]
+            uneq, free = [a + b for a, b in zip(slow(new, old), slow(old, new))], slow(new, new)
+            T = [a + b for a, b in zip(x, uneq)]
+            end = [a + b for a, b in zip(T, free)]
+            p = r['path']
+            good = p[0] == sh.group(x) and p[1] == sh.group(T) and p[-1] == sh.group(end) and all(all(v >= u for u, v in zip(a, b)) for a, b in zip(p, p[1:]))
+            good &= all(near(sh.point(h), v) for h, v in zip(p, q['path'])) and len(p) == len(q['path']) == r['stops'] + 3 - (not r['stops'] and 0)
+            if not good:
+                bad.append((name, r['level']))
+            steps += len(p)
+            old, x = x, end
+    ok('level by level: every walk uses only the free acts of its level, and every level is completed', not bad, bad[:3] or '4 sets, %d states' % steps)
+    allw = M['sets']['all']
+    want, got = sh.lattice(9), [sh.share(h) for h in allw[-1]['path']]
+    far = max(min(max(abs(a - b) for a, b in zip(p, g)) for g in got) for p in want)
+    ok('the last walk through everything comes close to every point of its grid', far < 1 / 36 and len(want) == 220 == allw[-1]['stops'], '220 points, farthest %.4f in any one share' % far)
+    frames = [max(h[0] / sum(h) for h in r['path']) for r in M['sets']['edges'] if r['stops']]
+    ok('each level comes closer to the corners than the level before', all(a < b for a, b in zip(frames, frames[1:])), [str(round(1 - float(v), 12)) for v in frames])
+    lv = M['levels']
+    ok('no closer walk of the same kind fits in the free acts', sh.walk(lv[-1], [sh.toward(p, Fr(1, 40)) for p in sh.lattice(10)]) is None and sh.walk(lv[6], [sh.toward(p, Fr(1, 12)) for p in sh.lattice(3)]) is None, 'levels 7 and 10, one step finer')
+    same('digits of the last number of things, as the text says', re.search(r'has (\d+) digits', N['levels']['recomputed'])[1], str(len(str(sum(sh.group(lv[-1]['after']))))))
+    # how far back a rule must look: groups built from explicit shapes, for four rounds
+    shape, cnt, rounds_ = [()], [Counter([1, 2, 4, 8, 5])], [0]
+    for r in range(1, 5):
+        new = [(i, j) for i in range(len(shape)) if rounds_[i] == r - 1 for j in range(i + 1)]
+        for i, j in new:
+            k = Counter()
+            for a, u in cnt[i].items():
+                for b, v in cnt[j].items():
+                    if other(a, b):
+                        k[a ^ b] += u * v * (1 if i == j else 2)
+            shape.append((i, j)); cnt.append(k); rounds_.append(r)
+    def seen(i, k):
+        return rounds_[i] if k == 0 or not shape[i] else (seen(shape[i][0], k - 1), seen(shape[i][1], k - 1))
+    mine = []
+    for k in (0, 1, 2, 3, 4, 99):
+        row = []
+        for r in range(1, 5):
+            g = Counter()
+            for i in range(len(shape)):
+                if rounds_[i] == r:
+                    g[seen(i, k) if k < 99 else i] += sum(cnt[i].values())
+            row.append(max(g.values()) / sizes[r])
+        mine.append(row)
+    ok('the largest group that a rule cannot tell apart, from explicit shapes, rounds 1 to 4', all(near(a, b['part'][:4], 1e-6) for a, b in zip(mine, X['look']['rows'])), '%d groups' % len(shape))
+    rep = N['rule']['reported']
+    same('all 36 heights against the log of the framework lane, to its four decimals', [[round(v, 4) for v in r['part']] for r in X['look']['rows']], rep['rows'])
+    lg = os.environ.get('ATLAS_LANES_GIT')
+    if lg:
+        commit, path, line = rep['source'].split(':')
+        t = subprocess.run(['git', '-C', lg, 'show', '%s:%s' % (commit, path)], capture_output=True, text=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'}).stdout.splitlines()
+        same('the log itself, looked up again in git', [[float(v) for v in re.search(r'\[(.*)\]', l)[1].split(', ')] for l in t[int(line) - 1:int(line) + 5]], rep['rows'])
+    big = [sum(c) for c in M['shape']]
+    ok('by a rule: no thing is lost, and the last row ends with all things of six rounds', all(a <= b for a, b in zip(big, big[1:])) and M['shape'][-1] == sh.rounds(sh.counts(sh.START), 6)[-1], '%d states' % len(big))
+    bad = [i for i, (p, w) in enumerate(M['lot']) if sum(p[-1]) != 30005 or w != sum(slow(p[-1], p[-1])) - 30000 or not all(near(pt(c), q) for c, q in zip(p, X['lot'][i]['path']))]
+    ok('by lot: each run has 30,000 acts, and every pair is counted once: drawn or waiting', not bad, 'three simulated runs')
+    # the texts
+    C, R = {n['id']: n for n in read_js('claims.js')['nodes']}, read_js('claims.js')['records']
+    cases = [k for k in N if k != 'free']
+    role = {k: C[N[k]['claim']]['status'] if N[k]['claim'] else N[k]['role'] for k in cases}
+    same('the role of each order is the role of its claim', role, dict(rounds='derived', single='countermodel', levels='countermodel', rule='price', lot='price'))
+    ok('an order without a place in the claim graph takes the role of its record', R['R29-22']['role'] == N['levels']['role'] and 'R29-22' in N['levels']['cites'])
+    ok('each order says what decides it, on which terms, and with which records', all(N[k]['order'] and N[k]['conditions'] and N[k]['cites'] and all(c in R for c in N[k]['cites']) for k in cases), '%d orders' % len(cases))
+    ok('no order is called forced, and each page text says that the order is supplied', not any(re.search(r'\b(is|are) forced\b', N[k]['lead'] + N[k]['order']) for k in cases) and 'It is supplied.' in read(os.path.join(ATLAS, 'assets', 'shares.js')))
+    ok('the texts on the page are the reviewed texts', N == {k: v for k, v in src.items() if not k.startswith('_')})
+    link = dict(re.findall(r"'([\w-]+)': '(\w+)'", re.search(r'const SHARES = \{([^}]*)\}', read(os.path.join(ATLAS, 'assets', 'claims.js')))[1]))
+    ok('the links from the claim graph go to the order that shows the claim', all(i in C and (N[c]['claim'] == i or i in N[c]['premises']) for i, c in link.items()), link)
+    P = X['place']
+    d = [sum((P[a][k] - P[b][k]) ** 2 for k in range(3)) for a in range(4) for b in range(a)]
+    ok('the four corners are equally far apart, so no answer is favoured by the drawing', max(d) - min(d) < 1e-6)
+    t = read(os.path.join(ATLAS, 'plates', 'shares.svg'))
+    same('shares.svg: orders and sets drawn, and the runs of each', dict(re.findall(r'data-case="([^"]+)" data-runs="(\d+)"', t)), {'rounds': '64', 'single': '15', 'levels': '10', 'rule': '2', 'lot': '3', 'levels/knot': '10', 'levels/edges': '10', 'levels/point': '10'})
+    same('shares.svg: bars', len(re.findall(r'data-part=', t)), 36)
+
+
 def lanes_checks():
     """who read whom, worked out again with other means: plain sets and a count of arrows, where the builder uses bits and a search"""
     say()
@@ -571,6 +706,8 @@ def page_checks(dag):
     algebra_page(P['algebra'])
     lanes_page(P['lanes'])
     twins_page(P['twins'])
+    shares_page(P['shares'])
+    stills_check()
     g = read_js('lanes.js')['agree']
     same('claims: each line of the kind "agrees" says whether its two sides are independent', [(a, b, t.startswith('Not independent')) for a, b, t in e['agree']], [(a['source'], a['target'], a['verdict'] != 'none') for a in g])
     c = P['claims']['counts']
@@ -590,6 +727,51 @@ def page_checks(dag):
     for k in P['claims']['keys']:
         want = {'Enter on a claim opens its panel': 'Shares even out', 'Escape closes it': 'false', 'Slash opens search and typing finds a claim': 'stopped world', 'Enter in search opens the claim': 'stopped world'}[k['name']]
         ok('claims, keyboard: ' + k['name'], want in str(k['got']), str(k['got'])[:90])
+
+
+def stills_check():
+    """the pictures of the home page: one for each built view that has a card, light and dark, all of one size"""
+    def size(f):
+        b = open(f, 'rb').read(40)
+        if b[12:16] == b'VP8L':
+            n = int.from_bytes(b[21:25], 'little')
+            return [(n & 0x3fff) + 1, (n >> 14 & 0x3fff) + 1]
+        if b[12:16] == b'VP8X':
+            return [int.from_bytes(b[24:27], 'little') + 1, int.from_bytes(b[27:30], 'little') + 1]
+        return [int.from_bytes(b[26:28], 'little') & 0x3fff, int.from_bytes(b[28:30], 'little') & 0x3fff]  # the path-traced picture of the algebra, in the lossy form
+    ids = re.findall(r"\{ id: '(\w+)', href: '[\w.]+', big: true", read(os.path.join(ATLAS, 'assets', 'atlas.js')))
+    got = {'%s-%s' % (i, t): size(os.path.join(ATLAS, 'stills', '%s-%s.webp' % (i, t))) for i in ids for t in ('light', 'dark')}
+    ok('home page: every built view has a picture in light and in dark, each 1680 by 720, cut from the stage itself', len(ids) >= 5 and all(v == [1680, 720] for v in got.values()), ', '.join(ids))
+
+
+def shares_page(p):
+    import shares as sh
+    X, q = read_js('shares.js'), p['probe']
+    want = {k: dict(runs=len(v), points=sum(len(r['path']) for r in v)) for k, v in [('rounds', X['rounds'] + [X['swing']]), ('single', X['single']), ('rule', X['rule']), ('lot', X['lot'])] + [('levels/' + s, v) for s, v in X['levels'].items()]}
+    same('shares: runs and states in 3D', {k: dict(runs=v['runs'], points=v['points']) for k, v in q['cases'].items()}, want)
+    same('shares: the role of each order on the page', {k: v['role'] for k, v in q['cases'].items()}, {k: {'rounds': 'derived', 'single': 'countermodel', 'rule': 'price', 'lot': 'price'}.get(k, 'countermodel') for k in want})
+    ok('shares, same shape: the place of a mix is the mix of the places', q['linear'] < 1e-9, 'largest difference %.0e' % q['linear'])
+    ok('shares, nothing invented: another order of the runs in the file draws the same lines', q['same'])
+    ok('shares: the recipe in the page and the recipe in the tool give the same run for all fifteen targets', q['ask'] < 2e-6, 'largest difference %.0e' % q['ask'])
+    off = [s for s in q['solid'] if s[2] != s[3]]
+    ok('shares, nothing hidden: at each place of the slider exactly the acts up to it are solid', not off and len(q['solid']) == 24, off[:3] or '24 places')
+    R_, worst, n = {**{k: X[k] for k in ('single', 'rule', 'lot')}, 'rounds': X['rounds'] + [X['swing']], **{'levels/' + s: v for s, v in X['levels'].items()}}, 0, 0
+    for b in q['beads']:                                                                   # where should the bead be? By counting things, not by the formula of the page
+        path, d = R_[b['key']][b['k']]['path'], b['d']
+        j = max([i for i, v in enumerate(path) if v[4] <= d] or [0])
+        a = path[j]
+        if b['key'] != 'rounds' and j + 1 < len(path) and d > a[4]:
+            z = path[j + 1]
+            g = 10 ** (a[4] - z[4])                                                        # things at the earlier stop, for one thing at the later stop
+            m = 10 ** (d - z[4])
+            a = [(a[i] * g + (z[i] - a[i] * g) * (m - g) / (1 - g)) / m for i in range(4)]
+        worst, n = max([worst] + [abs(sum(a[c] * X['place'][c][k] for c in range(4)) * 100 - b['at'][k]) for k in range(3)]), n + 1
+    ok('shares: each bead sits at the shares for that number of things', worst < .02 and n >= 40, '%d beads, farthest %.4f of 100' % (n, worst))
+    same('shares: heights of the bars on the page', q['look'], [r['part'] for r in X['look']['rows']])
+    c = p['counts']['stats']
+    ok('shares: drawing budget', c['calls'] <= 90 and c['triangles'] <= 1000000, '%d draw calls, %d triangles' % (c['calls'], c['triangles']))
+    for k in p['keys']:
+        ok('shares, keyboard: ' + k['name'], {'Enter on a tab opens the order': 'In rounds', 'F shows the front': 'Front', 'A number key opens an order': 'Equal at each completed level', 'An arrow key moves the slider': 'level 10'}[k['name']] in str(k['got']), k['got'])
 
 
 def twins_page(p):
@@ -690,6 +872,7 @@ def main():
     encoding_checks()
     algebra_checks()
     twins_checks()
+    shares_checks()
     lanes_checks()
     if full:
         page_checks(dag)

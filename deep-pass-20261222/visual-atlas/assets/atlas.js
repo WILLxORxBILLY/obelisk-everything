@@ -41,6 +41,7 @@
     { id: 'home', href: 'index.html', title: 'Atlas' },
     { id: 'claims', href: 'claims.html', title: 'Claims' },
     { id: 'twins', href: 'twins.html', title: 'Twins' },
+    { id: 'shares', href: 'shares.html', title: 'Shares' },
     { id: 'lanes', href: 'lanes.html', title: 'Reading' },
     { id: 'algebra', href: 'algebra.html', title: 'Algebra' }
   ];
@@ -51,7 +52,7 @@
     { id: 'lanes', href: 'lanes.html', big: true, title: 'Who read whom', text: 'Every lane is a thread. Height is the order of reading, counted from who names whose commit, with no clock. Choose a commit and see everything that lay in its past. Choose two and see what they share. Agreement that is not independent cannot look independent here.', count: 'Every pinned commit, 3D and table linked', alt: 'Threads on a ring, one for each lane. For one chosen commit, the part of every thread in its past is dark, and a shaded wall stands under the edge of that past.' },
     { id: 'twins', href: 'twins.html', big: true, title: 'Twin worlds', text: 'For each obligation, two worlds that the primitives both allow. They show the same face, equal down to the pixel. Turn them, and the fact that the face does not show comes into view. Then add a reading or a rule, and see what it takes to tell them apart.', count: 'Four pairs of worlds, computed exactly', alt: 'Two boxes with the same words on their faces. Behind the left face two strands run straight. Behind the right face they wind round each other.' },
     { id: 'algebra', href: 'algebra.html', big: true, title: 'The algebra as solid objects', text: 'The double cover, the sixteen ways two contacts can meet, the quarter turns, the half twist and the odd ring. Work them by hand, print them, or open them in CAD. Grey has no sign, white is +1, black is \u22121. Each object stands on a dashed frame, because its premises are supplied.', count: 'Five objects, exact, as GLB, STEP and STL', alt: 'Five grey, white and black objects on a table, each on a dashed amber frame: sixteen small graphs, a cage of twin beads, eight globes, two strips and a ring' },
-    { id: 'shares', title: 'Shares in the simplex', text: 'What a supplied order does to the measure: paths that even out, and orders that end anywhere.' },
+    { id: 'shares', href: 'shares.html', big: true, title: 'What the order does to the shares', text: 'The same acts in five orders. In rounds the shares go to equal. One act at a time they go wherever you ask. Level by level they come to equal at each level, and can walk anywhere in between. Every order is supplied. Ask for shares of your own, and see them come out.', count: 'Five orders, exact up to numbers with 421 digits', alt: 'Three tetrahedra. In the first, blue lines run from many starts to one point. In the second, red lines run from one point to fifteen amber targets. In the third, a red line fills the whole solid.' },
     { id: 'records', title: 'Every record on one map', text: `All ${A.fmt(M.record_count)} quoted records, placed by meaning, with the quote one hover away.` }
   ];
 

@@ -1,0 +1,199 @@
+{
+ "_note": "Texts of the view 'Shares'. Agent-written. Each case names what decides the order of the acts. That is supplied in every case. Claims, roles and quotes come from the claim graph and from the reader records.",
+ "rounds": {
+  "nav": "In rounds",
+  "short": "equal",
+  "title": "In rounds the shares even out",
+  "order": "Every pair that is ready acts. Then the next round begins.",
+  "lead": "Each line is one start. Each ball is a completed round. From every start the lines go to one point, where each meaning is as frequent as any other.",
+  "claim": "R5-conv",
+  "premises": [
+   "S-proc"
+  ],
+  "conditions": [
+   "The rounds are supplied. So is it that the acts are done, that each new thing stays, and that things are counted one by one.",
+   "The meanings hang together, comparison tells any two of them apart, and there are more than three.",
+   "The repeat list gives the same result. It is not drawn."
+  ],
+  "control": {
+   "name": "Take a term away: only three meanings",
+   "text": "With three meanings, each two of them other, the result can fail. Here six things of one meaning meet one thing of each of the other two. The shares go back and forth between two points.",
+   "cites": [
+    "R17-01"
+   ]
+  },
+  "recomputed": "Twelve rounds from each of 64 starts, with exact integers. The start with five things gives 13, 85, 3,653 and 6,982,501 things, as the framework lane reports. Some starts are slow: one that holds a meaning many times needs more rounds.",
+  "cites": [
+   "R17-01",
+   "R17-04"
+  ]
+ },
+ "single": {
+  "nav": "One at a time",
+  "short": "anywhere",
+  "title": "One act at a time, any shares can come out",
+  "order": "A target says which meaning is asked for next. The pair that has waited longest for it acts.",
+  "lead": "Each amber mark is a target, and each line is an order of acts that goes there. Every ready pair gets its turn, and acts once. So in the end no act is left out. Only the order differs, and the shares differ with it.",
+  "claim": "R5-any",
+  "premises": [],
+  "conditions": [
+   "One act at a time. Each ordered pair acts once, and none waits for ever.",
+   "Nothing makes a thing meet its less deep partners first.",
+   "The targets show that no law is forced. No target is a law of Obelisk."
+  ],
+  "recomputed": "Fifteen targets, each with the recipe of the source (its section B.3): in block k each meaning is asked for k times, and the target k squared times. At each of the 24 stages drawn, more pairs wait for each request than it can use.",
+  "cites": [
+   "R17-05"
+  ]
+ },
+ "levels": {
+  "nav": "Level by level",
+  "short": "anywhere in between",
+  "title": "Equal at each completed level, anywhere in between",
+  "order": "A level is completed before the next one begins, and pairs of unequal depth go first. Inside a level the order is free.",
+  "lead": "At each completed level the shares are close to equal. In between, the free acts can lead them anywhere. Each level walks through the chosen set again, and more closely. So the shares never settle. The set is what they come back to, again and again.",
+  "claim": null,
+  "role": "countermodel",
+  "premises": [],
+  "conditions": [
+   "This is a strict order. Before a thing meets a partner, it has met all less deep things that are other to it. Even so the shares are not fixed.",
+   "The set must be closed, in one piece, and hold the point of equal shares. Every such set can come out, and no other.",
+   "The source proves this for its own start of 512 readings and for sixteen answers. Here the same construction runs from five things, and four answers are asked for."
+  ],
+  "sets": {
+   "point": {
+    "name": "Only the equal point",
+    "text": "An even order. The shares stay close to equal."
+   },
+   "knot": {
+    "name": "A knot",
+    "text": "The shares run along a knot, once in each level. A spoke joins it to the point of equal shares, for the set must hold that point."
+   },
+   "edges": {
+    "name": "All edges",
+    "text": "The shares run along all six edges. In each level the frame that they follow is closer to the full one."
+   },
+   "all": {
+    "name": "Everything",
+    "text": "The shares visit a grid that fills the whole tetrahedron. In each level the grid is finer. So no shares at all are left out in the end."
+   }
+  },
+  "recomputed": "Each stop is reached with exact integers, and the acts that it uses are free in that level. Each walk drawn is the closest of its kind that the free acts allow. The last level ends with a number of things that has 421 digits.",
+  "cites": [
+   "R29-22",
+   "R17-06"
+  ]
+ },
+ "rule": {
+  "nav": "By a rule",
+  "short": "close to equal",
+  "title": "A rule for all acts keeps the shares close to equal, if it looks back to the start",
+  "order": "The shapes of two pasts say which act comes first. Acts with pasts of one shape form a group, and inside a group the order is free. The second line is another rule: things stand in a line, and each in turn meets all before it.",
+  "lead": "The shares come close to equal and stay there, whatever happens inside a group. The price is memory. A rule that looks back a fixed number of steps leaves larger and larger groups, and then the order inside them can lead the shares away.",
+  "claim": "MD-memory",
+  "premises": [],
+  "conditions": [
+   "The rule is supplied. The one by shapes names no start item. The one by a line needs an order of the start.",
+   "It is about the growing register of the framework lane, where the makers stay.",
+   "For five starts a script of that lane shows that the shares stay close to even from round 9 or 10 on. Nothing is claimed for earlier moments."
+  ],
+  "look": {
+   "title": "How far back must a rule look?",
+   "text": "Height: the largest group of acts that the rule cannot tell apart, as a part of all things at the end of the round. A group that is nearly everything can lead the shares anywhere.",
+   "names": [
+    "sees the depth only",
+    "looks 1 step back",
+    "looks 2 steps back",
+    "looks 3 steps back",
+    "looks 4 steps back",
+    "looks back to the start"
+   ]
+  },
+  "reported": {
+   "source": "9845b11b6343e68e6ccc1abae36148e604b43f26:framework-20261223/checks/LookBackScan.log:2",
+   "rows": [
+    [
+     0.6154,
+     0.8471,
+     0.9767,
+     0.9995,
+     1.0,
+     1.0
+    ],
+    [
+     0.6154,
+     0.6588,
+     0.6658,
+     0.9514,
+     0.9989,
+     1.0
+    ],
+    [
+     0.6154,
+     0.6588,
+     0.3854,
+     0.4294,
+     0.9048,
+     0.9979
+    ],
+    [
+     0.6154,
+     0.6588,
+     0.3854,
+     0.2722,
+     0.2168,
+     0.8186
+    ],
+    [
+     0.6154,
+     0.6588,
+     0.3854,
+     0.2722,
+     0.0802,
+     0.0617
+    ],
+    [
+     0.6154,
+     0.6588,
+     0.3854,
+     0.2722,
+     0.0802,
+     0.0125
+    ]
+   ]
+  },
+  "recomputed": "All groups of six rounds from the start with five things, with exact integers. The 36 heights agree with the log of the framework lane to its four decimals. This checks the numbers, not the theorem.",
+  "cites": [
+   "R32-08",
+   "R32-05",
+   "R31-03",
+   "R36-24"
+  ]
+ },
+ "lot": {
+  "nav": "By lot",
+  "short": "equal, but slowly",
+  "title": "By lot the shares even out too, but it can take very long",
+  "order": "Each act is drawn from all pairs that wait. Each of them has the same chance.",
+  "lead": "Three simulated runs, each with 30,000 acts. The shares move towards equal, and slowly. A kind that is rare at first stays rare for long.",
+  "claim": "MD-memory",
+  "premises": [],
+  "conditions": [
+   "That chance picks at all, and one act at a time, is supplied.",
+   "Kinds even out, single acts do not. Of the pairs that wait, nearly all are never drawn. That goes against \"each pair gets its turn\".",
+   "The argument with chance is on paper in the framework lane. Its algebra is in Lean."
+  ],
+  "recomputed": "A pseudo-random generator with three fixed seeds draws the acts. These runs show what the claim says. They prove nothing.",
+  "cites": [
+   "R14-21",
+   "R14-32",
+   "R32-08"
+  ]
+ },
+ "free": [
+  "How the tetrahedron stands, and which answer has which corner.",
+  "The thickness of lines and the size of beads.",
+  "Light and shadow. They only help the eye with depth.",
+  "Which two things are A and B. Any two that are other to each other will do."
+ ]
+}

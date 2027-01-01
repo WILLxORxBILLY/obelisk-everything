@@ -118,6 +118,7 @@
       A.section('On these terms', h('ul', { class: 'free', style: 'color:var(--ink)' }, n.conditions.map((t) => h('li', {}, t)))),
       A.section('How sharp, in the words of the audit', h('p', { class: 'full' }, A.inline(p.sharp.text)), h('p', { class: 'src mono', style: 'font-size:11px;color:var(--ink-2)' }, p.sharp.at)),
       A.section('Claims it shows', A.claimLinks(n.claims)),
+      id === 'O4' ? A.section('More orders', h('a', { href: 'shares.html' }, 'See what five orders do to the shares')) : null,
       A.section('Additions in the graph', A.claimLinks([...new Set(n.adds.map((a) => a.node).filter(Boolean))])),
       A.section('Free in this drawing: it carries no fact', h('ul', { class: 'free' }, n.free.map((t) => h('li', {}, t)))),
       ...n.claims.map((i) => A.changes(i, `Changed later: \u201c${by.get(i).short}\u201d`)),

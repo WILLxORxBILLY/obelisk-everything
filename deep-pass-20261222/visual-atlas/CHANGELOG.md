@@ -2,6 +2,18 @@
 
 Agent-written. Newest first.
 
+## 8. What the order does to the shares
+- `shares.html`: the same acts in five orders, side by side and one at a time. Two questions are put to every thing, so the shares of the four answers are one point in a tetrahedron.
+  - In rounds, 64 starts go to equal shares. With only three meanings the shares swing between two points.
+  - One act at a time, fifteen targets are reached. Ask for shares of your own, and the page finds the order that gives them.
+  - Level by level, the shares come to equal at each completed level. In between they walk along a knot, along all edges, or through a grid that fills the whole tetrahedron. The last level ends with a number of things that has 421 digits. All of it is exact.
+  - By a rule, the shares stay close to equal if the rule looks back to the start. Six small charts show why a rule that looks back a fixed number of steps fails.
+  - By lot, three simulated runs go to equal, and slowly.
+- Every order is supplied, and each page state says so. The colour of a line is the role of the claim that the order shows.
+- The start is the one of the framework lane's steps 294 to 314. Its 36 numbers on rules that look back come out the same here, to all four decimals of its log.
+- Links from the claim graph and from the twin worlds of O4. A print plate and a picture for the home page.
+- The pictures of the home page are now cut from the stage itself. Before, a toolbar showed in the picture of the claim graph, and its top beam was cut off.
+
 ## 7. Deep pass v112
 - Took in the late-evening round of 1 January: 79 claims, 75 relations, 3,150 records, 158 pinned commits. Five new claims. None changes the verdict.
 - Three claims changed their role after audit N20, and four were reworded. The old role and the old text stand beside the new.

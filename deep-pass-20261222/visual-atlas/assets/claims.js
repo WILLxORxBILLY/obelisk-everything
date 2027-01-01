@@ -288,7 +288,7 @@
     look(q.get('view') || 'angle', true);
     addEventListener('atlas-theme', paint);
     paint();
-    if (q.get('still')) { /* framing for the home page's still image: near the verdict beam, looking along the storeys */ host3.querySelector('.hud').hidden = true; stage.onresize = null; const f = stage.rig.frame(box(), { yaw: -0.72, pitch: 0.17, persp: 1 }, 1); stage.rig.go({ ...f, span: f.span * 0.56, y: f.y + L.h * 0.16 }, true); Object.assign(stage.rig.cur, stage.rig.goal); }
+    if (q.get('still')) { /* framing for the home page's still image: the verdict beam in the middle, the open beam at the top */ host3.querySelector('.hud').hidden = true; stage.onresize = null; const f = stage.rig.frame(box(), { yaw: -0.62, pitch: 0.2, persp: 1 }, 1); stage.rig.go({ ...f, span: f.span * 0.86, y: f.y + L.h * 0.1 }, true); Object.assign(stage.rig.cur, stage.rig.goal); }
     const see = (ids) => {
       const b = new T.Box3();
       for (const id of ids) { if (BEAM(id)) continue; const x = L.boxes[id], z = lay(by.get(id)) * GAP * S.open; b.expandByPoint(new T.Vector3(X(x[0]), Y(x[1]), z)); b.expandByPoint(new T.Vector3(X(x[0] + x[2]), Y(x[1] + x[3]), z)); }
@@ -350,6 +350,7 @@
   const where = (...l) => h('p', { class: 'src mono', style: 'font-size:11px;color:var(--ink-2);overflow-wrap:anywhere' }, l.map((x, i) => [i ? h('br') : '', x]));
   const relCard = (r) => h('details', { class: 'rec' }, h('summary', {}, `${r.id}: ${r.headline}`), h('dl', {}, [['Lane and commit', `${r.lane}, ${r.commit}`], ['Premises it states', r.premises], ['Evidence', r.evidence], ['Missing', r.missing], ['Novelty', r.novelty], ['Status change', r.change]].flatMap(([a, b]) => [h('dt', {}, a), h('dd', {}, b)])), h('button', { class: 'disclose', onclick: () => openRelease(r) }, 'Light up this release in the graph'));
   const H = C.history, title = A.edition, changes = (n) => A.changes(n.id);
+  const SHARES = { 'S-proc': 'rounds', 'R5-conv': 'rounds', 'R5-any': 'single', 'MD-memory': 'rule' };
   const twinOf = (id) => Object.entries((window.ATLAS.twins || { notes: {} }).notes).filter(([, t]) => t.claims.includes(id) || t.adds.some((a) => a.node === id)).map(([o]) => o)[0];
   function openNode(n) {
     const e = E.get(n.id).map((k) => edges[k]), up = e.filter((x) => x.kind === 'rests' && x.target === n.id).map((x) => x.source), down = e.filter((x) => x.kind === 'rests' && x.source === n.id).map((x) => x.target), other = e.filter((x) => x.kind !== 'rests');
@@ -367,6 +368,7 @@
       n.status === 'supplied' ? h('p', { class: 'warn', style: 'margin-top:12px' }, 'Supplied. Nothing in the existing primitives forces it, and nobody adopted it.') : null,
       fall.length && n.status === 'supplied' ? h('div', { style: 'margin-top:12px' }, h('button', { class: 'btn', onclick: () => withdraw(n.id) }, 'Withdraw this premise and see what loses it')) : null,
       twinOf(n.id) ? h('p', { style: 'margin-top:12px' }, h('a', { class: 'btn', style: 'text-decoration:none;display:inline-flex;align-items:center', href: 'twins.html#' + twinOf(n.id) }, 'See the two worlds')) : null,
+      SHARES[n.id] ? h('p', { style: 'margin-top:8px' }, h('a', { class: 'btn', style: 'text-decoration:none;display:inline-flex;align-items:center', href: 'shares.html#' + SHARES[n.id] }, 'See what the order does to the shares')) : null,
       n.premises.length && n.status !== 'supplied' ? A.section('Stands on these supplied premises', list(n.premises)) : n.status === 'derived' ? A.section('Stands on', h('p', { class: 'note' }, 'The graph draws no premise here. The conditions are in the label above, in the records, and in the release\u2019s own premises below.')) : null,
       A.section('Who checked it', h('p', { class: 'note' }, h('b', {}, A.EVID[n.recheck].name + '. '), n.recheck === 'none' ? 'The evidence below is the source\u2019s own.' : n.recheck_why), h('dl', { class: 'ob' }, h('dt', {}, 'Evidence'), h('dd', {}, n.evidence), n.checked_here ? [h('dt', {}, 'Tool'), h('dd', {}, n.checked_here)] : null)),
       A.section('Rests on', list(up)), A.section('Used by', list(down)),
