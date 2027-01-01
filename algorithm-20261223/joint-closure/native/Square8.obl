@@ -1,0 +1,50 @@
+# Square8.obl - new code (Jan 1 2027). The rank-eight chart J8 of Origin REPORT-57 (2b239121); ports are the bit axes.
+model Rank8 {
+  port [e0 = [1,0,0,0,0,0,0,0], e1 = [0,1,0,0,0,0,0,0], e2 = [0,0,1,0,0,0,0,0], e3 = [0,0,0,1,0,0,0,0], e4 = [0,0,0,0,1,0,0,0], e5 = [0,0,0,0,0,1,0,0], e6 = [0,0,0,0,0,0,1,0], e7 = [0,0,0,0,0,0,0,1]]
+  compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+p3 = other(e0,e1)
+p7 = other(p3,e2)
+r32 = e5
+r64 = e6
+p35 = other(p3,r32)
+p39 = turn(r32, p7)
+p103 = turn(r64, p39)
+p71 = turn(r32, p103)
+p7b = turn(r64, p71)
+case one32 = [r32]
+read s = compare(r64, one32)      # the two residents compared
+prove force(s, 0, s, 0)
+refute force(s, 1, s, 1)
+case d_h1 = [p39]
+read h1 = compare(r64, d_h1)
+prove force(h1, 1, h1, 1)
+refute force(h1, 0, h1, 0)
+case d_h2 = [p103]
+read h2 = compare(r32, d_h2)
+prove force(h2, 1, h2, 1)
+refute force(h2, 0, h2, 0)
+case d_h3 = [p71]
+read h3 = compare(r64, d_h3)
+prove force(h3, 1, h3, 1)
+refute force(h3, 0, h3, 0)
+case d_h0 = [p7]
+read h0 = compare(r32, d_h0)
+prove force(h0, 1, h0, 1)
+refute force(h0, 0, h0, 0)
+case d_hR = [p35]
+read hR = compare(p3, d_hR)
+prove force(hR, 1, hR, 1)
+refute force(hR, 0, hR, 0)
+case back = [p7b]
+read ret = compare(e0, back)   # e0 reads bit pattern of 7 through J8
+case c_m1 = [p39]
+read m1 = compare(p3, c_m1)
+case c_m2 = [p103]
+read m2 = compare(p3, c_m2)
+case c_m3 = [p39]
+read m3 = compare(p35, c_m3)
+case c_m4 = [p103]
+read m4 = compare(p35, c_m4)
+case one64 = [r64]
+read act = compare(r32, one64)

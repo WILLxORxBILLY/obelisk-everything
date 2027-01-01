@@ -69,7 +69,7 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
    - `gravity-signed-queries`: the headline numbers and the sharp construction are checked (`ALGORITHM.md` 1.16 item 35); the necessity proof is not;
    - `grounding-29199`: the 41,006-pair regrowth run (its `.obl` judgments, including the 3-of-29 panel, all hold: `ALGORITHM.md` 1.16 item 31).
 2. **A semantics document.** Done Dec 28: `SEMANTICS.md` states the evaluator's rule for each word, marks each as same, narrower, my reading or the files' other form, and lists nine choices for Billy to rule on.
-3. **More general proofs in Lean.** `checks/lean/Chain.lean` uses Lean 4.15 core; `NoIdle.lean` and `Witness.lean` use Lean 4.36 core for `grind`; none uses Mathlib. Done so far: `ALGORITHM.md` 1.19 rows 1 to 103, L1 and L2. Still open, each checked only on finite cases so far:
+3. **More general proofs in Lean.** `checks/lean/Chain.lean` uses Lean 4.15 core; `NoIdle.lean` and `Witness.lean` use Lean 4.36 core for `grind`; none uses Mathlib. Done so far: `ALGORITHM.md` 1.19 rows 1 to 105, L1 and L2. Still open, each checked only on finite cases so far:
    - the rest of `descent-3e80-ports`: the Invisible Loop and Sharp Coherent Envelope Theorems (sections 4 and 5), which are operator-algebra results. They are now checked by exact computation of the algebra (`ALGORITHM.md` 1.16 item 34: every 5-site graph and sensor set, and both constructions through n = 7), not proved in general; the counting step of section 5 is proved in Lean for every k (1.19 row 64). A Lean proof needs matrix algebras over ℂ, which core Lean lacks. Section 3 is proved (rows 52, 53, 56, 58). The Junction Theorem in full (rows 45 to 48 and 51) is proved. The Minimum Placement Theorem is proved in full (rows 49, 50, 57). (The No Idle State Theorem, which this list once mislabeled as the Junction Theorem, is proved: row L1.)
 
    Each new theorem goes into the table in `ALGORITHM.md` 1.19. Then refresh `Chain.log` and run `checks/refresh_counts.py`, which refuses a named theorem that is missing from the axiom log.
@@ -80,7 +80,7 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
 
 8. **The joint primitive-closure lane (Jan 1, 2027).** `joint-closure/LEDGER.md` is the indexed ledger, and section H of it gives the lane's answer. Still open in that lane:
    - Report 19's 512-phase figures (residue sums, the 384 / 430 / 480 traces, the twelve menus, the record-9 prices) and Blueprint 20's bank costs. These need the pinned tape, packet and native binary.
-   - The native battery items: the rank-eight 7→39→103→71→7 cycle, PairFold at ranks six and eight, and the 512-phase geometry. Test whether each embeds the independent parent chart by computing its four parent comparisons (ledger J2).
+   - The native battery is done (ledger section K). The actual fixtures do not embed the independent four-mark model through their receipts. What remains is a signed structure that the fixtures themselves supply: resident uniformity leaves only two, and neither works.
    - Is there a native operation, short of a supplied reference, that makes the literal sign a function of the state? The ledger's countermodel says the present words have none.
 
 ## 5. How to resume in a new session

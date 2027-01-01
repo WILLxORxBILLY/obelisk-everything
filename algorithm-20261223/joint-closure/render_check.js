@@ -20,7 +20,7 @@ const report = (name, cond) => { ok = ok && !!cond; console.log(`${cond ? 'PASS'
   report('no page errors', errors.length === 0);
   if (process.argv[2]) {
     await pg.screenshot({ path: path.join(process.argv[2], 'atlas.png'), fullPage: true });
-    for (const name of ['plate-discriminator', 'plate-levels', 'plate-comparator']) {
+    for (const name of ['plate-discriminator', 'plate-levels', 'plate-comparator', 'plate-battery']) {
       await pg.goto('file://' + path.join(HERE, 'plates', name + '.svg')); await pg.screenshot({ path: path.join(process.argv[2], name + '.png') });
     }
   }

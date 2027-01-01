@@ -84,6 +84,29 @@ body.append(f'<rect x="170" y="{106 + 8 * 34 + 10}" width="14" height="14" rx="3
 cap, yend = para(24, 106 + 8 * 34 + 50, 'Every endpoint column holds both phases: the state does not decide the sign, the record does (Comparator4.obl; exact price 2 products).')
 body += cap
 out['plate-comparator.svg'] = svg(760, yend + 14, body, 'The phase lives in the record')
+# ---- plate 4: the native acceptance battery ----
+bat = json.load(open(os.path.join(HERE, 'battery.json')))
+cap, yy = para(24, 56, 'Cross matrices of the actual receipts (rows: parents of the first contact; columns: parents of the second). The cover needs all ones; genuine silence is all zeros. Every actual pair is mixed, while the native comparison of the two actors is 0.')
+body = [text(24, 34, 'Plate 4 · The actual fixtures against the cover', 18, weight='bold')] + cap
+cases = [('Square: R = (3,35) and (39,103)', bat['pairs']['(39,103) & R=(3,35)']['M'], ('39', '103'), ('3', '35')),
+         ('Square: R = (3,35) and (71,7)', bat['pairs']['(71,7) & R=(3,35)']['M'], ('71', '7'), ('3', '35')),
+         ('PairFold: (1,2) and (4,8)', bat['pairfold']['M'], ('1', '2'), ('4', '8'))]
+x = 40; top = yy + 30; cs2 = 44
+for title, M, rowp, colp in cases:
+    body.append(text(x, top, title, 13, weight='bold'))
+    for j, cp in enumerate(colp): body.append(text(x + 60 + j * cs2 + cs2 / 2, top + 22, cp, 12, INK2, 'middle'))
+    for i, rp in enumerate(rowp):
+        body.append(text(x + 52, top + 30 + i * cs2 + cs2 / 2 + 4, rp, 12, INK2, 'end'))
+        for j in range(2):
+            v = int(M[2 * i + j]); xx = x + 60 + j * cs2; yy2 = top + 30 + i * cs2
+            body.append(f'<rect x="{xx + 2}" y="{yy2 + 2}" width="{cs2 - 4}" height="{cs2 - 4}" rx="4" fill="{COL[1] if v else "#e5e5e5"}"><title>comparison {v}</title></rect>')
+            body.append(text(xx + cs2 / 2, yy2 + cs2 / 2 + 5, str(v), 15, '#ffffff' if v else INK, 'middle', 'bold'))
+    body.append(text(x, top + 30 + 2 * cs2 + 22, 'class: noncommuting', 12))
+    body.append(text(x, top + 30 + 2 * cs2 + 40, 'native actor comparison: 0', 12, INK2))
+    x += 240
+cap, yend = para(24, top + 30 + 2 * cs2 + 76, 'Signed structure: with every resident even, the actual hit (7,39) joins an even and an odd version and its real lift is nilpotent; with every resident odd (Blueprint 16\'s declared charge) both versions are odd and the lift squares to -1. Rows 104 and 105, battery.py.')
+body += cap
+out['plate-battery.svg'] = svg(760, yend + 14, body, 'The actual fixtures against the cover')
 ok = True
 for name, s in out.items():
     path = os.path.join(HERE, 'plates', name)

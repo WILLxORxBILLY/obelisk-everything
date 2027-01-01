@@ -21,6 +21,8 @@ The branch head when the handoff was written was 094ce322. The later commit a088
 | B20 | Blueprint 20 | `5bcfdd53:new/blueprint-lease/REPORT-20.md`, `.../delivery/README.md` |
 | SL | Shared ledger of the three hard problems (source, continuations, bill) | `ff000d23:framework-20261223/SHARED.md` |
 | TR | Joint theorem register | `20f037ea:new/joint-acquisition-frontier/UNPUBLISHED-THEOREM-REGISTER-20261231.md` |
+| O | Origin reports 57 and 58, and the native `next/Actual8.obl` | `2b239121:new/relational-origin/REPORT-57.md`, `.../REPORT-58.md`, `.../next/Actual8.obl` |
+| B16 | Blueprint 16 (PairFold, cube chart, declared charge) | `5bcfdd53:new/blueprint-aperture/REPORT-16.md` |
 | D21 | Dec 21 transcripts (master recovery zip) | `Codex-Obelisk-recovery-MASTER-20261222.zip!06-sprint30b/Fork-0527-to-0547-reconstruction.md` (5:47 AM), `!02-current/Midnight-foundation-excerpts-sprint30.md` (1:00 AM), `!06-sprint30b/Fork-0118-to-0124-contact-permission.md` (Junction) |
 
 Short commit names in this file stand for the full ones above. The peer `.js` and `.py` replays were read, not run. Every check in this folder is my own code.
@@ -80,7 +82,16 @@ Short commit names in this file stand for the full ones above. The peer `.js` an
 | E3 | Section 11: drop the silent slots, reverse the effective actors, and the start returns. The slot positions do not return. | derived in general | Lean row 103 |
 | E4 | Section 11.1 table for the 720 shortest words: slot placements C(5,k), extra bits 0 3 4 4 3 0, issued words remaining 720 240 60 20 5 1, return turns 0 1 2 1 2 1. | derived from the stated K6-star structure and a silent-actor model | `peer_checks.py` |
 | E5 | Section 5: pairwise sufficiency fails in general (parity of three bits). | derived | `peer_checks.py` |
-| E6 | On the 512-phase tape: residue sums −20 and +20; reversal changes 384 / 430 / 480 traces; twelve maximal menus; record 9's one-bit supplement; the prices 2 + 2k. | not rechecked (needs the pinned tape and packet) | open for this lane |
+| E6 | On the 512-phase tape, rechecked from the pinned inputs (`common/inputs.json` at 4c81047f):
+- the five actors take X to (DX, FX);
+- residue sums −20 and +20;
+- all 17 records balanced, and exactly the twelve maximal menus;
+- no family of one to three records (833) determines the bit, and exactly 12 of four do, with 22 union labels;
+- the tag kernel {0, 3, 48, 51}; record 9's occupancies 14/25/25 and 126/198/188, multiplicity 2, and its supplement r on all 31 pairs with the stated differences; every other record has a four-input collision;
+- reversal changes 384 / 430 / 480 traces with the endpoint and bill fixed;
+- erasure accepts 28 phases, all positive, with 228/256 in the failed cell and area 114/121;
+- the crossing root w = 4/147 is unique on [0, w]. | derived | `r19_tape.py` |
+| E7 | The product prices (two products for the sealed bit, 2 + 2k for continuing use, 273 shared changes) and the 720-word parity masks. | not rechecked (circuit minimality; the 720 words are not in the pinned inputs) | open for this lane |
 
 ## F. Blueprint 20 (B20)
 
@@ -120,14 +131,38 @@ Short commit names in this file stand for the full ones above. The peer `.js` an
 Nothing here stipulates a physical reference, an occurrence scheduler, a probability law or a Hilbert geometry. Where a reference or a record appears, it is marked **supplied**.
 
 **Open for this lane.**
-- E6 and F5: the 512-phase tape, the packet and the native binary are needed.
-- The native battery items "actual rank-eight 7→39→103→71→7", "rank-six/eight PairFold" and "512-phase geometry" are not replayed here. It is also not tested whether those fixtures embed the independent parent chart (J2 gives the test: compute the four parent comparisons).
+- E7 and F5: the product prices of Report 19 and the bank costs of Blueprint 20.
+- A signed structure that the fixtures themselves supply. Section K shows that resident uniformity leaves only two structures, and that neither makes the actual receipts valid parents.
+
+## K. The native acceptance battery (second pass, Jan 1, 2027)
+
+The handoff asks whether the actual fixtures embed the independent four-mark contact model ("embed or prove no embedding"). The check is `battery.py` (21 checks, log `battery.log`), with Lean rows 104 and 105 and the native program `native/Square8.obl`. Sources, read as data: Origin REPORT-57 and REPORT-58 and `next/Actual8.obl` at `2b239121`; Blueprint 16 at `5bcfdd53`; Report 19 at `4c81047f`.
+
+| ID | Result | Status | Evidence |
+|---|---|---|---|
+| K1 | **Receipt parity.** The signed structure of a real charge algebra is a quadratic refinement $q$ of the comparison ($g_p^2=(-1)^{q(p)}$). On every actual hit $x\to x+v$, $q(x+v)=q(x)\oplus\lnot q(v)$. The two versions of a hit have equal squares exactly when the actor is odd. This holds for every comparison structure. | derived | Lean row 104 |
+| K2 | **The rank-eight chart is the cube.** Report 57's $J_8$, the e-block of the native table in `Actual8.obl`, and Blueprint 16's chart ($\beta_{ij}=1$ when $i\oplus j\in\{1,2,4\}$) are one form. It is nondegenerate, so the centre of its charge algebra is scalar. | derived | `battery.py` |
+| K3 | **The square.** From the hit (7, 39), residents 64, 32, 64, 32 return through 103 and 71, and 32 and 64 are mutually silent. This holds natively and in Lean. | derived | `native/Square8.obl` (12 of 12 judgments); Lean row 105 |
+| K4 | **No independent pair inside the square.** Any two of the square's four receipts span only three dimensions. Four independent grades appear only with the held pair R = (3, 35) and a receipt of actor 64: (39, 103) or (71, 7). Their cross matrices are 0101 and 1010, both mixed. So their literal lifts do not commute: the commutator is neither scalar nor central. Yet the native comparison of the two actors is 0. The actual fixture is neither the cover's coordinate-disjoint witness (all one) nor genuinely silent (all zero). | derived | `battery.py`; Lean row 105 |
+| K5 | **Signed structure on the square.** Only two of the 256 refinements give every resident one square, in E and in U: all even, and all odd. The second is Blueprint 16's declared charge. With residents even, the hit (7, 39) joins an even and an odd version, and its real lift $(g_7+g_{39})/\sqrt2$ is nilpotent. With residents odd, both versions are odd, and the lift is a unitary square root of −1. 16 refinements make all six actual versions involutions, but each tells residents apart by their square. So the cover's premise (real unit lifts of involutive parents) is not met by the actual receipts under any resident-uniform structure. | countermodel | Lean rows 104, 105; exact algebra in `battery.py` |
+| K6 | Under Blueprint 16's declared charge, a single actual contact generates a group of order 4 that contains −1. So B3's "trivial kernel with at most one edge" does not hold for actual receipts there. | derived | `battery.py` |
+| K7 | **Embedding, as profiles.** The independent four-mark witness embeds in the chart as profiles: 2,048 ordered choices of parents $p_1,p_1+32,p_3,p_3+64$ with all six comparisons 1 and full rank. None uses only the actual retained versions. | derived | `battery.py` |
+| K8 | **PairFold** (Blueprint 15/16). Actor 3 on tap 1 and actor 12 on tap 4 leave the receipts (1, 2) and (4, 8). The cross matrix is 1001, mixed, and the native actor comparison is 0. Under the declared charge the parents are odd. With residents even they are involutions and the lifts are unit involutions, but the lifts do not commute. | derived | `battery.py`; Lean row 105 |
+| K9 | **Rank six.** The same hit 7 → 39, together with R, spans only three dimensions. No independent four-mark witness exists there. | derived | `battery.py` |
+| K10 | **The 512-phase transport.** The five actors 140, 538, 553, 708 and 884 are mutually silent in Report 19's ten-column form. The fixture exposes actors but no parent receipts. For every pair of actors, parent factorizations of all three classes exist. So the fixture does not determine whether its literal lifts commute (J2). | derived (existence, by exact comparisons on a sample of parents) | `battery.py` |
+
+**What K adds to section H.** The actual fixtures do not supply the cover's premise.
+- No actual pair of receipts has the all-one cross matrix.
+- Under any resident-uniform signed structure, actual receipts are not involutive parents of real unit lifts.
+- Where parents are missing (the 512-phase transport), the class is left undetermined.
+
+So the double-cover bit on the actual fixtures needs supplied premises: a signed structure that tells residents apart, or a complex phase, plus parent receipts. The cover's algebra itself is not in doubt; section B replays it exactly.
 
 ## I. Entry for the shared ledger (SL: source, continuations, bill)
 
 | Line of work | Source | Continuations | Bill | Hypotheses used |
 |---|---|---|---|---|
-| Literal comparator lane (this folder) | An even number of marks with pairwise comparisons (all 1 in the all-anticommuting chart), and contacts as parent pairs | Native: F18 turns issued by a supplied issuer. Optional: a supplied anchored two-sector reference | Products (`change`) for the phase register; retained width in bits (J6); turns | Unit lifts and their signs (CC and MC hypotheses); issuer; record retention; source identity |
+| Literal comparator lane (this folder) | An even number of marks with pairwise comparisons (all 1 in the all-anticommuting chart), and contacts as parent pairs | Native: F18 turns issued by a supplied issuer. Optional: a supplied anchored two-sector reference | Products (`change`) for the phase register; retained width in bits (J6); turns | Unit lifts and their signs (CC and MC hypotheses); a signed structure (quadratic refinement), which the actual fixtures do not supply (K5); issuer; record retention; source identity |
 
 ## J. Quotes used (each is checked by `ledger_check.py` against the pinned object)
 
@@ -147,5 +182,10 @@ Nothing here stipulates a physical reference, an occurrence scheduler, a probabi
 | Q12 | When I retain both `seesB` and `seesC`, the distinction survives and `reuse` succeeds. | `zip:06-sprint30b/Fork-0118-to-0124-contact-permission.md` |
 | Q13 | Integrate actual Dec21 5:47 centre work and 33 verified judgments with latest OBL Report 19, Blueprint 20 and phase-cover compiler obligations. | `20f037ea12ac5a8a34aeb5f2e763295319472c98:new/joint-acquisition-frontier/NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md` |
 | Q14 | Verify record distinctions/reuse/canonical refusal and actual chronological constraints; create a common indexed proof ledger and minimal literal comparator or inability result, without revising historic transcripts. | `20f037ea12ac5a8a34aeb5f2e763295319472c98:new/joint-acquisition-frontier/NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md` |
+
+| Q15 | The comparison matrices are $J_6=(36,20,11,4,2,1)$ and $J_8=(22,41,73,134,97,146,148,104)$. | `2b239121e8c720454ac3caf33610ecc093173ab5:new/relational-origin/REPORT-57.md` |
+| Q16 | Take actual retained target versions $x=7,y=39$ from one hit and the pair $R=\{3,35\}$ from another. | `2b239121e8c720454ac3caf33610ecc093173ab5:new/relational-origin/REPORT-58.md` |
+| Q17 | Charge $q$ is parity of occupied vertices plus occupied edges. | `5bcfdd53d1f7b4521da4d7f73e17d8ff9bcbcbcc:new/blueprint-aperture/REPORT-16.md` |
+| Q18 | Native acceptance battery: actual rank-eight 7→39→103→71→7 selection, actual rank-six/eight PairFold and actual 512-phase geometry, and independent four-mark contact model (embed or prove no embedding; do not identify them by analogy). | `20f037ea12ac5a8a34aeb5f2e763295319472c98:new/joint-acquisition-frontier/NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md` |
 
 `zip:` stands for `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!`.

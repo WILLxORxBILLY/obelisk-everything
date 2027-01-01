@@ -14095,6 +14095,53 @@ theorem effective_return (as : List V) (x : V) : C.applyList (C.runHits as x).2 
       have := ih (C.T a x); simp only [applyList] at this; rw [this, T_invol]
 end Comparison
 
+/-! Row 104 (Jan 1 2027): the signed structure of a real charge algebra on a comparison space is a quadratic refinement q
+of the comparison (g_p^2 = (-1)^(q p)). On an actual hit x -> x + v the two versions have equal squares exactly when
+the actor is odd. -/
+theorem Comparison.receipt_parity {V : Type} (C : Comparison V) (q : V → Bool)
+    (hq : ∀ a b, q (C.add a b) = xor (xor (q a) (q b)) (C.B a b)) (x v : V) (hit : C.B v x = true) :
+    q (C.add x v) = xor (q x) (!(q v)) := by
+  rw [hq, C.B_symm, hit]; cases q x <;> cases q v <;> rfl
+theorem Comparison.equal_squares_iff {V : Type} (C : Comparison V) (q : V → Bool)
+    (hq : ∀ a b, q (C.add a b) = xor (xor (q a) (q b)) (C.B a b)) (x v : V) (hit : C.B v x = true) :
+    q (C.add x v) = q x ↔ q v = true := by
+  rw [receipt_parity C q hq x v hit]; cases q x <;> cases q v <;> decide
+
+/-! Row 105: the actual rank-eight fixture (Origin REPORT-57/58 at 2b239121; Blueprint 16 at 5bcfdd53). The chart is the
+cube: B_ij = 1 when i xor j is 1, 2 or 4. The refinements are q_c(p) = sum c_i p_i + (cube edges inside p). -/
+namespace Rank8
+def B (x y : Nat) : Bool :=
+  (List.range 8).foldl (fun acc i => (List.range 8).foldl (fun acc' j =>
+    xor acc' ((i ^^^ j == 1 || i ^^^ j == 2 || i ^^^ j == 4) && x.testBit i && y.testBit j)) acc) false
+def T (a x : Nat) : Nat := if B a x then x ^^^ a else x
+def q (c x : Nat) : Bool :=
+  (List.range 8).foldl (fun acc i => xor acc (c.testBit i && x.testBit i)) false
+  |> fun s => (List.range 8).foldl (fun acc i => (List.range i).foldl (fun acc' j =>
+      xor acc' ((i ^^^ j == 1 || i ^^^ j == 2 || i ^^^ j == 4) && x.testBit i && x.testBit j)) acc) s
+def residentsE : List Nat := [1, 2, 4, 8, 16, 32, 64, 128]
+def residentsU : List Nat := [14, 13, 11, 7, 16, 32, 64, 128]
+def uniformStrict (c : Nat) (rs : List Nat) : Bool := match rs with
+  | [] => true
+  | r :: rest => rest.all (fun s => q c s == q c r)
+set_option maxRecDepth 100000 in
+/-- the square: 7 -> 39 (by 32), then 64, 32, 64, 32 return to (7, 39); 32 and 64 are mutually silent -/
+theorem square : T 32 7 = 39 ∧ T 64 39 = 103 ∧ T 32 103 = 71 ∧ T 64 71 = 7 ∧ B 32 64 = false ∧ B 3 35 = true := by decide
+set_option maxRecDepth 100000 in
+/-- only the all-even and the all-odd refinement give all residents one square, in E and in U -/
+theorem uniform_refinements : (List.range 256).all (fun c =>
+    (uniformStrict c residentsE || uniformStrict c residentsU) == (c == 0 || c == 255)) = true := by decide
+set_option maxRecDepth 100000 in
+/-- countermodel: under every resident-uniform refinement the actual hit (7, 39) does not join two involutions -/
+theorem no_uniform_involutive_receipt : [0, 255].all (fun c => !(q c 7 == false && q c 39 == false)) = true := by decide
+set_option maxRecDepth 100000 in
+/-- the actual cross matrices: the square's independent receipt pairs with R, and PairFold's receipts, are mixed,
+while the native actor comparisons are silent -/
+theorem mixed_cross : (B 3 39, B 35 39, B 3 103, B 35 103) = (false, true, false, true)
+    ∧ (B 3 71, B 35 71, B 3 7, B 35 7) = (true, false, true, false)
+    ∧ T 3 1 = 2 ∧ T 12 4 = 8 ∧ (B 1 4, B 1 8, B 2 4, B 2 8) = (true, false, false, true)
+    ∧ B 32 64 = false ∧ B 3 12 = false := by decide
+end Rank8
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -14550,3 +14597,9 @@ end ObeliskChain
 #print axioms ObeliskChain.Graded.assoc
 #print axioms ObeliskChain.Graded.phase_record
 #print axioms ObeliskChain.Comparison.effective_return
+#print axioms ObeliskChain.Comparison.receipt_parity
+#print axioms ObeliskChain.Comparison.equal_squares_iff
+#print axioms ObeliskChain.Rank8.square
+#print axioms ObeliskChain.Rank8.uniform_refinements
+#print axioms ObeliskChain.Rank8.no_uniform_involutive_receipt
+#print axioms ObeliskChain.Rank8.mixed_cross

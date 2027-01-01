@@ -10,14 +10,16 @@ Agent-written, Jan 1, 2027, on `claude/obelisk-algorithm-walkthrough`. New work,
 | [clifford.py](clifford.py) | Exact charge-word arithmetic (integers over powers of √2), shared by the checks |
 | [cover_replay.py](cover_replay.py) · [log](cover_replay.log) · [data](cover_replay.json) | Replays both coherent-contact proofs and the handoff's 16-pattern discriminator |
 | [native_comparator.py](native_comparator.py) · [log](native_comparator.log) · [data](native_comparator.json) | Generates the `.obl` fixtures in [native/](native/) and runs them through `../checks/obl_eval2.py`. It checks every native column against the exact arithmetic, and computes the compiler obligation (Report 19, theorem 19.1) |
+| [r19_tape.py](r19_tape.py) · [log](r19_tape.log) | Report 19's 512-phase figures, rechecked from its pinned inputs |
 | [peer_checks.py](peer_checks.py) · [log](peer_checks.log) | Report 19 and Blueprint 20 claims that follow from their stated structure |
+| [battery.py](battery.py) · [log](battery.log) · [data](battery.json) | The native acceptance battery: the rank-eight square, PairFold, rank six, and the 512-phase transport, tested against the independent four-mark model; signed structures; `native/Square8.obl` |
 | [ledger_check.py](ledger_check.py) · [log](ledger_check.log) | Checks each quote of the ledger against its pinned git object or zip member |
-| [plates.py](plates.py) · [log](plates.log) | Three static plates in [plates/](plates/) |
+| [plates.py](plates.py) · [log](plates.log) | Four static plates in [plates/](plates/) |
 | [atlas.py](atlas.py) · [log](atlas.log) · [atlas.html](atlas.html) | The interactive atlas. It recomputes everything in its own JavaScript and runs a self-test |
 | [render_check.js](render_check.js) · [log](render_check.log) | Opens the atlas in headless Chromium and checks its self-test and interactions |
 | [replay.sh](replay.sh) · [SHA256SUMS](SHA256SUMS) | The full replay, and checksums of this folder |
 
-Lean rows 99 to 103 are in `../checks/lean/Chain.lean` (log `../checks/lean/Chain.log`).
+Lean rows 99 to 105 are in `../checks/lean/Chain.lean` (log `../checks/lean/Chain.log`).
 
 ## Replay
 

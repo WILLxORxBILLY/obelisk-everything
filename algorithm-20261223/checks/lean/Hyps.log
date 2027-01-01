@@ -69,6 +69,7 @@ Comparison.detect_fails :: ∀ (e : V), e ∈ M → C.B e a = false ;; ∀ (e : 
 Comparison.detect_works :: ∀ (e : V), e ∈ M → ∀ (e' : V), e' ∈ M → C.B e e' = false ;; ∀ (a b : V), (∀ (e : V), e ∈ M → C.B e a = false) → (∀ (e : V), e ∈ M → C.B e b = false) → C.B a b = false ;; C.B a b = true
 Comparison.edges :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (x y z : V), C.add (C.add (F (F x y) z) (F (F y z) x)) (F (F z x) y) = C.zero
 Comparison.effective_return :: 
+Comparison.equal_squares_iff :: ∀ (a b : V), q (C.add a b) = (q a ^^ q b ^^ C.B a b) ;; C.B v x = true
 Comparison.even_rank :: S C.zero ;; ∀ (x y : V), S x → S y → S (C.add x y) ;; ∀ (g : V), g ∈ gens → S g ;; ∀ (v : V), S v → ∃ l, (∀ (x : V), x ∈ l → x ∈ gens) ∧ v = C.sumList l ;; ∀ (w : V), S w → (∀ (s : V), S s → C.B s w = false) → w = C.zero
 Comparison.fibres_are_radical_cosets :: 
 Comparison.fix_move :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; C.Ind2 x' y1 ;; C.Ind2 x' y' ;; C.B x' y1 = C.B x' y'
@@ -99,6 +100,7 @@ Comparison.prod_turn ::
 Comparison.produce_one_register :: C.add z (C.prod x y) = C.add z' (C.prod x y)
 Comparison.produce_one_register_out :: 
 Comparison.production_forced :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (x y z : V), C.add (C.add (F (F x y) z) (F (F y z) x)) (F (F z x) y) = C.zero ;; ∃ a b, F a b ≠ C.zero ∧ F a b ≠ a ∧ F a b ≠ b
+Comparison.receipt_parity :: ∀ (a b : V), q (C.add a b) = (q a ^^ q b ^^ C.B a b) ;; C.B v x = true
 Comparison.resid_add :: 
 Comparison.resid_fix :: C.B a p = false ;; C.B a d = false
 Comparison.resid_silent :: C.B d p = true
@@ -324,6 +326,10 @@ ProducePrice.pigeon ::
 ProducePrice.produce_needs_register :: ∀ (x y x' y' : Bool × Bool), s x y = s x' y' → x = x' ∧ y = y'
 ProducePrice.pts_dist :: i ≠ j
 ProducePrice.pts_zero :: 
+Rank8.mixed_cross :: 
+Rank8.no_uniform_involutive_receipt :: 
+Rank8.square :: 
+Rank8.uniform_refinements :: 
 RankCount.apply_length :: ∀ (c : List Bool), c ∈ cs → c.length = m
 RankCount.apply_xor :: ∀ (c : List Bool), c ∈ cs → c.length = m ;; v.length = cs.length ;; v'.length = cs.length
 RankCount.cnt_congr :: ∀ (v : List Bool), v.length = n → P v = Q v
