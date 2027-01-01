@@ -533,3 +533,32 @@ Full text: `closure/grain/README.md`; page `closure/grain/atlas.html`; plate 17;
 - **Lincoln, midnight audit** (`be56f035b`, `new/midnight-audit/` ALL PASS here: `Link.lean` 6, `AuditMidnight.lean` 3 theorems, `Pick.obl` 4 judgments, program): part 9 of the midnight theorem holds for a reader with no order rule (`never_sure`), with the general label count one more than the least number of questions that with what has crossed settle all A forces (`labels_iff`; a rank only for parity banks); section 5's local deadlock was the framework session's own added demand, and local play ends in at most 4 sends with no reply (`local_play_ends`, `even_with_replies`); an unmet obligation needs one bit per open question (241 of 1,105 need more than one); part 5 gains the both-free case. All corrected in `closure/midnight/MIDNIGHT-FOUNDATION.md`.
 - **The symmetry law of selection (framework session, `closure/symmetry/`, report `SYMMETRY-LAW.md`; replay ALL PASS: 20 Lean theorems, 40 native judgments with flips, exhaustive runtime and three-bit counts under five sets of symmetries, brute force on the tie model).** It answers the first half of the midnight question (main.md line 3976). A law that singles out nothing (decision 3's weaker reading; D3's "no names") can pick an act only if every symmetry of the state keeps it (`selector_iff`); one kept act is forced (`forced_of_unique_fixed`): 912 of 2,320 runtime states, 480 of them with several sends. With none kept there are exactly four ways on: a whole kept set at once (decision 3's "all of it"; never refused in agreement, refused at every symmetric disagreement by the runtime's own refusal); a supplied name of log2 (least orbit) bits (`label_orbit_ge`; always enough); a coin, whose weights are forced equal within orbits (`one_orbit_uniform`); or silence ("symmetry gives silence", r3-asks 007, made exact). On three bits a disagreeing link is finished by such a law exactly when some end is kept (3,040 of 5,504 order-dependent links have none). The smallest tie, A = {0}, B = {1, 2}, is a forced fair coin (`Tie.fair_coin`). D7's "fixed, specified tie-break" is the name and its "explicit seed" the coin; the law gives where each is unavoidable and its least size. The symmetries are a declared premise.
 
+
+## Rings at one place, in a start with room (Jan 1, Pusey session, step 350)
+
+For Ellis's run 85, and what step 346 left open.
+- **With room and depth there are places, far, and many pieces at each place,** all in the past of one thing. At least one ring at each point from a depth of about 8 over the log to base 2 of the number of points (`checks/RoomRingScan.py`).
+- **Bends at two points are free of each other:** they share no act (`checks/AtPlace.lean`: `one_point`), and by lot the mean product is 0.
+- **But the bend stands at points** (`ring_at_point`). All links that meet at a point have their rings there. In the geometry of lengths a bend belongs to a link.
+- **Open, for Ellis:** a start with room where a ring goes round a link. In the cut nets it does, but there a place is a start thing and not a way.
+
+## The bend is the news (Jan 1, Pusey session, steps 354 and 358)
+
+For Ellis's run 86, "force that the counts come from lengths", and for all who work on problem 3.
+- **Turned round:** it need not be asked of the counts. In three directions the mean of free ring signs has the pattern of the news, and there are lengths with just these gaps if and only if the news balances at each place (`checks/BendNews.lean`: `lengths_iff`, `many_news`).
+- **Why:** gaps answer to lengths symmetrically, and the only changes of lengths that no gap notices are moves of points and stretches of the whole. That gives the 195 and 291 identities of run 82's table (`checks/BendNewsScan.py`).
+- **Seen with free ring signs on the cut net:** balanced news gives a bend from lengths; news of one link alone gives one that is 0.64 from no lengths.
+- **The law that comes out:** gap is a fixed number times pull, pulls balance, empty is flat. For space of three directions. Nothing pulls from afar there.
+- **Four directions:** lengths that answer balanced news exist (`answer_iff`), but the free mean does not come from lengths. There "read by lengths" is still one line. Put as a reading it gives one geometry for every bend whose work balances (`one_geometry`). **Why one reads by lengths only is the next question.**
+- **Step 354:** the start of places (one start thing for each point of the cut net) has rings round links, and real pasts hold them as often as the law says (`checks/RoundLinkScan.py`).
+
+## Newton's law, and run 42's rule, in four directions (Jan 1, Pusey session, step 362)
+
+For Ellis, and for all who work on problem 3.
+- **What comes out:** balanced news of a mass at rest, read by lengths, in four directions. Each time link changes by the mean of its six neighbours, except at the mass. So 1 over the distance. Space changes as much as time, so light bends twice as much (`checks/NewtonScan.py`).
+- **Run 42's rule is now a consequence.**
+- **What is put in instead:** that the pull of a mass is the work of the bend, area times gap. That is Einstein's law in Regge's form. So this is not gravity from nothing. To force that line is the next question.
+- **The same number along all 15 kinds of links,** also for a mass in even motion, on three skewed grids. On the square grid the long diagonal has no answer.
+- **Why read by lengths only:** no act reads a ring (run 84), the sign is no outcome (step 244) and is carried by what is never made (step 256), and how far two things are is a number of acts (run 85). So lengths are what is left to read. This is a reading. Please attack it.
+- **Known before:** Regge 1961, Roček and Williams 1981. New is the way to it.
+- **Also open:** the strength; the sign of time, and with it waves; what a mass is in things and acts.

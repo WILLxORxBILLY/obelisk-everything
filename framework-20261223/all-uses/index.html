@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Step 264: any number of uses of x</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#d6dbe4;--bg:#fbfbfd;--card:#fff}
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:24px;max-width:980px}
+h1{font-size:21px;margin:0 0 4px}p.sub{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+label{color:var(--mute);font-size:13px;margin-right:12px}select{font:inherit;padding:3px 6px}
+table{border-collapse:collapse;font-size:13px;width:100%}td,th{border:1px solid var(--line);padding:4px 8px;text-align:left}
+#tip{font-size:13px;color:var(--mute);min-height:18px}
+</style></head><body>
+<h1>Step 264: for each number of uses of x, the register's count is a fixed multiple of the acts at most</h1>
+<p class="sub">Each point is a register program built gate by gate and checked (every product's inputs come from earlier wires; the output is the reading for every x). Proved for every program: products ≤ 8uP + 5u² + 3u + ⌊u²F/4⌋ ≤ (13u + u²/4)(turns + 1), whatever the world.</p>
+<div class="card"><label>uses</label><select id="u"><option value="all">all</option></select>
+<label><input type="checkbox" id="kA" checked> random comparings</label><label><input type="checkbox" id="kB" checked> caterpillar and balanced meetings</label>
+<svg id="plot" width="920" height="400"></svg><div id="tip">Hover a point.</div><div id="count"></div></div>
+<div class="card"><table>
+<tr><th>Claim</th><th>Status</th></tr>
+<tr><td>One use of x: products below the acts</td><td>derived (step 240, Lean)</td></tr>
+<tr><td>Two uses: at most 2 or 4 times the turns</td><td>built and checked (step 260)</td></tr>
+<tr><td>Any fixed number u of uses: at most (13u + u²/4)(turns + 1), whatever the world</td><td>count on paper; every program built and checked against it</td></tr>
+<tr><td>Any program (reuse, several comparings): at most turns × things</td><td>pair table built and checked</td></tr>
+<tr><td>A bound linear in the acts uniformly in the uses; the factor 1</td><td>open (no degree or flat bound can show a countermodel)</td></tr>
+</table></div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+const P=POINTS.filter(p=>p[0]==='A'||p[0]==='B');
+for(let u=1;u<=10;u++)$('u').add(new Option(u,u));
+function render(){const svg=$('plot');svg.innerHTML='';const uf=$('u').value,show={A:$('kA').checked,B:$('kB').checked};
+ const sel=P.filter(p=>show[p[0]]&&(uf==='all'||p[1]===+uf));
+ const xmax=Math.max(1,...sel.map(p=>p[2])),ymax=Math.max(1,...sel.map(p=>p[3]))*1.1,x0=60,y0=370,sx=(920-x0-40)/xmax,sy=(y0-20)/ymax;
+ for(let k=0;k<=5;k++){const xv=xmax*k/5,yv=ymax*k/5;svg.appendChild(el('line',{x1:x0+xv*sx,y1:y0,x2:x0+xv*sx,y2:20,stroke:'#eef0f4'}));svg.appendChild(el('line',{x1:x0,y1:y0-yv*sy,x2:x0+xmax*sx,y2:y0-yv*sy,stroke:'#eef0f4'}));
+  const a=el('text',{x:x0+xv*sx,y:y0+16,'font-size':11,fill:'#5b6577','text-anchor':'middle'});a.textContent=Math.round(xv);svg.appendChild(a);const b=el('text',{x:x0-6,y:y0-yv*sy+4,'font-size':11,fill:'#5b6577','text-anchor':'end'});b.textContent=Math.round(yv);svg.appendChild(b)}
+ const lab=el('text',{x:x0+xmax*sx/2,y:y0+30,'font-size':12,fill:'#5b6577','text-anchor':'middle'});lab.textContent='turns';svg.appendChild(lab);
+ let over=0;for(const [k,u,t,n,bd] of sel){if(n>bd)over++;const c=el('circle',{cx:x0+t*sx,cy:y0-n*sy,r:3,fill:k==='A'?'#2f6f4f':'#b4461f','fill-opacity':0.55,class:'pt'});
+  c.addEventListener('mouseenter',()=>{$('tip').textContent=`${u} uses, ${t} turns: ${n} products (${(n/Math.max(u*t,1)).toFixed(2)} × uses × turns); bound ${bd}`});svg.appendChild(c)}
+ const worst=sel.length?Math.max(...sel.map(p=>p[3]/Math.max(p[1]*p[2],1))):0;
+ $('count').textContent=`${sel.length} programs shown; above their bound: ${over}; largest products/(uses × turns): ${worst.toFixed(2)}.`}
+['u','kA','kB'].forEach(id=>$(id).onchange=render);render();
+</script></body></html>

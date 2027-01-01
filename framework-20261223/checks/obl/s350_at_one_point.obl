@@ -1,0 +1,70 @@
+# Step 350. A start with room: six ways p1 to p6 go out from one point b, and q1 to q4 go on from the ends of the first four. Two are other if they have one point in common. Round the link of p5 and p6 stand the things from b to somewhere else, and [p5, p6] itself. That last one is silent to all the others. So a ring round this link is made of things that all start at b.
+model Star {
+  port [p1, p2, p3, p4, p5, p6, q1, q2, q3, q4]
+  compare = [[0, 1, 1, 1, 1, 1, 1, 0, 0, 0], [1, 0, 1, 1, 1, 1, 0, 1, 0, 0], [1, 1, 0, 1, 1, 1, 0, 0, 1, 0], [1, 1, 1, 0, 1, 1, 0, 0, 0, 1], [1, 1, 1, 1, 0, 1, 0, 0, 0, 0], [1, 1, 1, 1, 1, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0, 0]]
+}
+case ends = [p5, p6]
+c1 = other(p1, q1)
+c2 = other(p2, q2)
+c3 = other(p3, q3)
+c4 = other(p4, q4)
+e = other(p5, p6)
+d = other(c1, c2)
+case four = [c1, c2, c3, c4]
+# c1 = [p1, q1] starts at b: other to both ends
+read r1 = compare(c1, ends)
+read w1 = [1, 1]
+prove force(r1, 1, w1, 1)
+prove force(w1, 1, r1, 1)
+# and other to the three others that start at b
+read r2 = compare(c1, four)
+read w2 = [0, 1, 1, 1]
+prove force(r2, 1, w2, 1)
+prove force(w2, 1, r2, 1)
+# c2 = [p2, q2] starts at b: other to both ends
+read r3 = compare(c2, ends)
+read w3 = [1, 1]
+prove force(r3, 1, w3, 1)
+prove force(w3, 1, r3, 1)
+# and other to the three others that start at b
+read r4 = compare(c2, four)
+read w4 = [1, 0, 1, 1]
+prove force(r4, 1, w4, 1)
+prove force(w4, 1, r4, 1)
+# c3 = [p3, q3] starts at b: other to both ends
+read r5 = compare(c3, ends)
+read w5 = [1, 1]
+prove force(r5, 1, w5, 1)
+prove force(w5, 1, r5, 1)
+# and other to the three others that start at b
+read r6 = compare(c3, four)
+read w6 = [1, 1, 0, 1]
+prove force(r6, 1, w6, 1)
+prove force(w6, 1, r6, 1)
+# c4 = [p4, q4] starts at b: other to both ends
+read r7 = compare(c4, ends)
+read w7 = [1, 1]
+prove force(r7, 1, w7, 1)
+prove force(w7, 1, r7, 1)
+# and other to the three others that start at b
+read r8 = compare(c4, four)
+read w8 = [1, 1, 1, 0]
+prove force(r8, 1, w8, 1)
+prove force(w8, 1, r8, 1)
+# e = [p5, p6] does not start at b, and is other to both ends
+read r9 = compare(e, ends)
+read w9 = [1, 1]
+prove force(r9, 1, w9, 1)
+prove force(w9, 1, r9, 1)
+# but e is silent to all four, so it is in no ring with them
+read r10 = compare(e, four)
+read w10 = [0, 0, 0, 0]
+prove force(w10, 0, r10, 0)
+# d = [c1, c2] does not start at b: silent to both ends
+read r11 = compare(d, ends)
+read w11 = [0, 0]
+prove force(w11, 0, r11, 0)
+# nor does q1
+read r12 = compare(q1, ends)
+read w12 = [0, 0]
+prove force(w12, 0, r12, 0)
