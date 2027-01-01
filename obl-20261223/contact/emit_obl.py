@@ -26,7 +26,8 @@ out = []
 def say(s=''): out.append(s)
 def resolve(expr): return re.sub(r'\b[A-Za-z_][A-Za-z0-9_]*\b', lambda m: R.get(m.group(0), m.group(0)), expr)
 def defw(name, expr, val):
-    V[name] = val; R[name] = '(' + resolve(expr) + ')'; say(f'word {name} = {expr}')
+    V[name] = val; say(f'word {name} = {expr}')
+    R[name] = R[expr] if expr in R else '(' + resolve(expr) + ')'  # a bare alias is the same word
 def lit(name, s): defw(name, f'word("{s}")', word(s))
 def comm(a, b): return f'enact(enact(enact({a}, {b}), enact(enact({b}, {a}), "inv")), "sign")'
 SEEN = set()
@@ -72,20 +73,29 @@ say('# meetings from silence, own turns, and controls.')
 say('model Contact { case 1 }')
 say('read zero = [0]')
 for p in PROBES: lit(p, ''.join(('X' if p[1] == 'x' else 'Z') if k == int(p[2]) - 1 else 'I' for k in range(4)))
-lit('i1', 'iIIII')
+lit('i1', 'iIIII'); lit('mone', '-IIII')
 lit('x', 'XIII'); lit('y', 'ZIII'); defw('lx', 'enact(x, y)', mul(V['x'], V['y']))
 say('# Side 1: x and y are questions and other. The probes X, Z on wires 1 and 2 give a triangular table of comparisons with')
 say('# x, y, z, w below, so the four grades are independent for every table')
 question('x'); question('y'); other('x', 'y')
 for p in ('pz1', 'px1', 'pz2', 'px2'):
     for q in ('x', 'y'): other(p, q)
-def act(L_name, parent, g, tag):
-    """the signed action of the lift (parent, line L) on the named word g; defines and returns the image's name"""
+def act(L_name, parent, partner, g, tag):
+    """the signed action of the lift (parent, partner; line L) on the named word g; defines and returns the image's name.
+    The image is computed by the turn by the line, then pinned to the rule by the two parents alone: g if silent to both,
+    -g if other to both, g partner parent if other to the parent only, g parent partner if other to the partner only."""
     t = f'{g}_{tag}t'
     if other(L_name, g): defw(t, f'enact({L_name}, {g})', mul(V[L_name], V[g]))
     else: defw(t, g, V[g])
     img = f'{g}_{tag}'
     defw(img, f'enact({parent}, {t}, enact({parent}, "inv"))', mul(mul(V[parent], V[t]), inv(V[parent])))
+    bp, bq = other(g, parent), other(g, partner)
+    if bp and bq: ex = (f'enact(mone, {g})', mul(V['mone'], V[g]))
+    elif bp: ex = (f'enact({g}, {partner}, {parent})', mul(mul(V[g], V[partner]), V[parent]))
+    elif bq: ex = (f'enact({g}, {parent}, {partner})', mul(mul(V[g], V[parent]), V[partner]))
+    else: ex = (g, V[g])
+    defw(img + 'e', ex[0], ex[1])
+    defw(img + 'd', f'enact({img}, enact({img}e, "inv"))', mul(V[img], inv(V[img + 'e']))); equal_sign(img + 'd', 0)
     return img
 counts = {}
 for M in itertools.product((0, 1), repeat=4):
@@ -114,8 +124,8 @@ for M in itertools.product((0, 1), repeat=4):
             assert other(f'd{k}', f'o{k}') == 1
             cands = ['x', 'y', z, w, f'o{k}']
         for g in cands:
-            a1 = act(lz, z, g, f'V{k}'); uv = act('lx', 'x', a1, 'U')
-            b1 = act('lx', 'x', g, f'U{k}'); vu = act(lz, z, b1, 'V')
+            a1 = act(lz, z, w, g, f'V{k}'); uv = act('lx', 'x', 'y', a1, 'U')
+            b1 = act('lx', 'x', 'y', g, f'U{k}'); vu = act(lz, z, w, b1, 'V')
             q = f'q{k}_{g}'; defw(q, f'enact({uv}, enact({vu}, "inv"))', mul(V[uv], inv(V[vu])))
             val = V[q]
             if L == 'stripe' and val == word('-IIII'):

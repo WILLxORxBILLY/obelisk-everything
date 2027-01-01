@@ -13,29 +13,29 @@
   "python3 -I contact/plates.py"
  ],
  "results": {
-  "contact_checks.py": "12 of 12 lines True",
+  "contact_checks.py": "13 of 13 lines True (about 12 s)",
   "Contact.lean": "25 theorems, no sorry (see Contact.log)",
-  "55-Contact.obl": "582 claims, each fact once after names are resolved; all proved; each turned round is refused (obl/check.py); every wrong sign pattern in the root blocks is refused",
+  "55-Contact.obl": "1137 claims, each fact once after names are resolved; all proved; each turned round is refused (obl/check.py); every change to a root block's output is refused; every set of branch flips within a stripe or checkerboard candidate is refused (0 of 210)",
   "generator": "emit_obl.py reproduces 55-Contact.obl byte for byte",
-  "full check": "ALL GOOD: 55 of 55 programs, 1290 claims, 1290 turned round refused, 33 plain-code scripts, 55 certificates, Lean files same as their logs"
+  "full check": "ALL GOOD: 55 of 55 programs, 1845 claims, 1845 turned round refused, 33 plain-code scripts, 55 certificates, Lean files same as their logs"
  },
  "sha256": {
-  "checks/Contact.lean": "d3cf3928c029ad4b6d18eb6bd08066e82c68165a0c9550e4fc3badfff63922d9",
-  "checks/Contact.log": "6d1974bf786860f436d1541463dacbe77b80f70057f7bd017851906516c3fd61",
-  "checks/contact_checks.py": "738ed5eb12bd341337af693b456a91fd8cb1dbfff6558b09ccfb9691cae47a0f",
-  "checks/contact_checks.log": "60cedba1efaa4b5823d29a861da1c677607bb819a0bee876f8368e2b62ca86c9",
-  "obl/55-Contact.obl": "8874058eb195c340600c0e99857d3d0e33fd0b016603bc1a3b4be92933320f3c",
-  "obl/checked/55-Contact.receipt.json": "01f35e700a3e669a3d107a9de3e183635b29dc1679d52370119003b968701fac",
-  "obl/checked/55-Contact.cert.lean": "9a3693c0f1434964e687c324ed5094dcd9b52360e5db90e8c49c50e37618f77a",
-  "contact/CONTACT.md": "434a110ce9c9628fefdcb62c6cd1289e8b49d40c52c12989129848ce612bee65",
-  "contact/emit_obl.py": "6b3789424c0c98ffd3467ffdd53884808181c04ba3564d418a10094d241b7da7",
+  "checks/Contact.lean": "c08a3dbc9a9d536107e2c278f7273625b1c41444b2e9ef9c058e0efc3f9003eb",
+  "checks/Contact.log": "e544703818a2e3d390dc5b3434f8dd5eb35d857d5cece9239651b5dd7bfdc87e",
+  "checks/contact_checks.py": "62025b20ac5ba440f587e5cfdbbe6450c5a27f38d3cd906e5ed6075add6992ad",
+  "checks/contact_checks.log": "f52cd44a422410dc748f14a564b115f4a0951a7b2b9632a6e16364d2d01c97b3",
+  "obl/55-Contact.obl": "331b45bf6a74827e0266e416f0d7a4f3384c76569772323d29f6aa4dbf920697",
+  "obl/checked/55-Contact.receipt.json": "1948fcea2d45c07afbe73d2f55c3f0bcc1c5ded95b02583742ba935203f7989f",
+  "obl/checked/55-Contact.cert.lean": "888948c30e794f0f052776e54ed8bbbe19fb6f0a6347637dbb4ff07a110bbbf5",
+  "contact/CONTACT.md": "30f13099d98554581b55f92bd8ab4a882bbf3660cbce56e4a63d42404529caf5",
+  "contact/emit_obl.py": "40a2d49fd75584f34e99b0c62f9c9011e92478204f7aaa1393303e40d05595ed",
   "contact/plates.py": "c9f5535bcdb4c10d66e237b9e1f7aeba41d66984006c2c3a255c8aad9fb2bdb9",
   "contact/table.json": "0e2ecfe21487cce541025fc803f77f00c7520efe43181d2566e4838c9fc50a7f",
-  "contact/contact.html": "d3c381b449b71cd6b0bd2e3a6119d639fc29d90d67939b76e5b13dd597b22f58",
+  "contact/contact.html": "0d591c952e65519010f701bf0686bc9fa1206ef8a6ba79aa9b6d6513a3841ff0",
   "contact/plate-1-atlas.svg": "c654116ec404cad74f77585ad71cf45c4547bf3d0abc9055963a39afd5dac089",
   "contact/plate-2-ends.svg": "d48d0e932053dd67961e4f258e8e1e426269d15a30ea87a111104a8d1bddfeaf",
   "contact/plate-3-root.svg": "12e1edf8e91ffac41ce3b4d1e5d661c018c557605a44fbdf05456b001d7a7d3f",
   "contact/plate-4-meeting.svg": "0dd6205c37410e4c7ebacfcbb47b0f47788becee926f9668dec68554fdade6c8"
  },
- "revised": "2027-01-01, after two reviews of 6f099f1d and two of 444d2577 (contact/CONTACT.md section 12)"
+ "revised": "2027-01-01, after three rounds of two independent reviews (6f099f1d, 444d2577, 8c15be32; contact/CONTACT.md section 12)"
 }

@@ -900,7 +900,7 @@ In short:
 16. One law: ask c, keep what is silent to c, add c. Meeting at a port without end is the same as asking.
 17. To hold a port is to have something left open. Ports come from otherness, and from nothing else.
 18. The number of pairs never changes. A side gets a new inner pair only by meeting, and each new answer costs one old one.
-19. Two contacts with independent grades: their lifts can differ in order by exactly a sign only when the contacts share exactly one port. Silent sides never get one by their own turns; a meeting makes the port, and a root reads the sign.
+19. Two contacts with independent grades: their lifts can differ in order by −1 only when the contacts share exactly one port. Silent sides never get one by their own turns; a meeting makes the port, and a root reads the sign.
 
 ## 35. Two contacts: when the order of their lifts shows
 
@@ -908,7 +908,7 @@ A **contact** is two parents that are other: x, y on one side, and z, w on the o
 
 Write the four cross comparisons as a table M: x to z, x to w, y to z, y to w. There are 16 tables.
 
-**If the two lines have different grades, the two orders of the lifts are equal up to a sign exactly when both lines are private:** each side's line is silent to the other side's parents. That is when the four comparisons are equal [`private_iff_constant`]. Then the sign is the sign between one parent of each side: + for 0000, − for 1111 [`orders_by_parents`, in any ring]. (The other direction needs lines of different grade, as in Report 20 of the Codex .obl lane. With lines of one grade, equal or opposite in sign, the table is a checkerboard and the orders always differ by a sign: `contact_checks.py`, lines 10 and 12.)
+**If the two lines have different grades, the two orders of the lifts are equal up to a sign exactly when both lines are private:** each side's line is silent to the other side's parents. That is when the four comparisons are equal [`private_iff_constant`]. Then the sign is the sign between one parent of each side: + for 0000, − for 1111 [`orders_by_parents`, in any ring]. (The other direction needs lines of different grade, as in Report 20 of the Codex .obl lane. With lines of one grade, equal or opposite in sign, the table is a checkerboard and the orders are always equal up to a sign, equal or opposite: `contact_checks.py`, lines 10 and 12.)
 
 **Where the difference lives, for given parents.** (Classes counted by [`level_counts`]; what each means is checked on fixtures in `contact_checks.py` and proved in Report 20.)
 
@@ -916,13 +916,13 @@ Write the four cross comparisons as a table M: x to z, x to w, y to z, y to w. T
 |---|---:|---|---|
 | odd parity: the lines are other | 8 | the grades | `turn` alone [`turns_differ`] |
 | stripes | 4 | a parent's sign | signed words of the two sides |
-| checkerboards 0110, 1001 | 2 | the fusion of the two lines | only a word from outside |
+| checkerboards 0110, 1001 | 2 | the fusion of the two lines (only a sign, if the lines have one grade) | only a word from outside |
 | 1111 | 1 | the scalar −1 | no action of the orders on a word; a root |
 | 0000 | 1 | nowhere | nothing |
 
 On the checkerboards the fusion of the two lines is silent to all four parents [`delta_silent`]. So it is a bare port of the joint side (step 33), and only something outside can be other to it.
 
-**For contacts with independent grades, the sign depends on the number of ports alone.** Each contact may use any two of its three charges as parents; turning one parent by the other reaches every choice (a turn on its own parents only, supplied). That never changes the number of ports between the two contacts [`own_rank`]. With no port the table is always 0000. With one port some choice gives 1111 [`sign_needs_one_port`]. With two ports the table is never constant [`two_ports_no_sign`]. If the four parent grades are independent, the lines always have different grades, so: **the two orders can differ by exactly a sign only when the two contacts share exactly one port.** (If the contacts share a charge, two ports can give a sign. A larger side can share two ports and still carry a 1111 contact.)
+**For contacts with independent grades, a −1 depends on the number of ports alone.** Each contact may use any two of its three charges as parents; turning one parent by the other reaches every choice (a turn on its own parents only, supplied). That never changes the number of ports between the two contacts [`own_rank`]. With no port the table is always 0000. With one port some choice gives 1111 [`sign_needs_one_port`]. With two ports the table is never constant [`two_ports_not_constant`]. If the four parent grades are independent, the lines always have different grades, so: **some choice of parents makes the two orders differ by −1 exactly when the two contacts share exactly one port.** Without the grade condition: exactly with one port or a shared charge, which forces two ports (`contact_checks.py` line 13, all pairs on three wires). A larger side can share two ports and still carry a 1111 contact.
 
 **Disjoint supports are not silent sides.** Sides that hold disjoint ends of one chart share one port: take one off, and nothing left is other [`ends_one_port`, for any two ends, so any sizes; the count is step 32's]. Their lines share no end, so the lines are silent and private (step 29) [`ends_lines_silent`]. That is table 1111 when all four parents are odd (on ends, the table is parity times parity). Sides that hold only their lines share no port, and their lifts commute. And silent sides stay silent under their own turns [`no_sign_from_silence`]. **So silent sides never get a sign by themselves.** Only a meeting with something outside both can make the port.
 
@@ -930,7 +930,7 @@ On the checkerboards the fusion of the two lines is silent to all four parents [
 
 **A root reads the sign.** For 0000 and 1111 only the parents need a branch; the line turns need none [`rooted_factor`]. A branch-conditioned word is exactly three signed quarter turns. The root's X, pushed through them, ends as +X on 0000 and −X on 1111 (`obl/55-Contact.obl`, every branch a claim). The root reads the comparison of the parents x and z, and `rooted_factor` ties it to the lifts. It must meet one contact; the port then passes on to the other (step 32). No action of the orders alone shows the sign: conjugation by −U is conjugation by U [`global_sign_hidden`]. A branch-conditioned quarter turn is not a turn, and it is not needed.
 
-(`checks/Contact.lean`, 25 theorems; `checks/contact_checks.py`, 12 lines; `obl/55-Contact.obl`, 582 claims, each also turned round; `contact/CONTACT.md` has the status of each claim, the controls, the ledger entry, the plates and the review; `contact/contact.html` is an interactive view. Report 20 of the Codex .obl lane proves the general relative return and builds a native comparator on installed data.)
+(`checks/Contact.lean`, 25 theorems; `checks/contact_checks.py`, 13 lines; `obl/55-Contact.obl`, 1,137 claims, each also turned round; `contact/CONTACT.md` has the status of each claim, the controls, the ledger entry, the plates and the review; `contact/contact.html` is an interactive view. Report 20 of the Codex .obl lane proves the general relative return and builds a native comparator on installed data.)
 
 ## What is put in, and not derived
 

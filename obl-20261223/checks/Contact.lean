@@ -21,7 +21,7 @@ table M of the four cross comparisons. Here:
    determinant one (joint_side); tables of rank at most one are exactly the go-between tables S βᵀ (one_meeting); adding
    one changes the rank by at most one (meeting_rank). Each side may take any two of its three charges as parents (what its
    own turns reach): that never changes the rank (own_rank), 1111 can be reached exactly at rank one (sign_needs_one_port),
-   and at rank two the table is never constant (two_ports_no_sign). So, for contacts with independent parent grades (where
+   and at rank two the table is never constant (two_ports_not_constant). So, for contacts with independent parent grades (where
    the lines always differ in grade), whether the orders can differ by a sign depends on the number of ports alone.
 With ../obl/55-Contact.obl and contact_checks.py. Report 20 of the Codex .obl lane (b2f02922) proves the general relative
 return and the criterion in its Contact20.lean and Echo.lean; they are not repeated here. -/
@@ -130,8 +130,8 @@ theorem turns_differ (a b : V) (h : S.B a b = true) (ha : a ≠ S.zero) :
   have := congrArg (S.add b) e
   rwa [S.add_self, ← S.assoc, S.add_self, S.zero_add, eq_comm] at this
 
-/-- **The fusion of the two lines, against each parent.** It is silent to x exactly when x's two cross comparisons
-differ, and so on. For pairs (x, y other; z, w other), it is silent to all four parents exactly on the checkerboards. -/
+/-- **The fusion of the two lines is silent to all four parents exactly on the checkerboards**, for pairs (x, y other;
+z, w other). (By hand, one parent at a time: it is silent to x exactly when x's two cross comparisons differ.) -/
 theorem delta_silent (x y z w : V) (xy : S.B x y = true) (zw : S.B z w = true) :
     let δ := S.add (S.add x y) (S.add z w)
     (S.B δ x = false ∧ S.B δ y = false ∧ S.B δ z = false ∧ S.B δ w = false) ↔
@@ -180,8 +180,9 @@ inductive Becomes (H G : V → Prop) (x : V) : V → Prop
 theorem B_turn (a x y : V) : S.B (S.turn a x) y = xor (S.B x y) (S.B a x && S.B a y) := by
   unfold turn; cases h : S.B a x <;> simp [S.B_add, h]
 /-- **No sign from silence.** If everything side 1 holds is silent to everything side 2 holds, then a parent of side 1,
-turned any number of times by either side's charges, stays silent to side 2: the table stays 0000, and the orders of the
-lifts stay equal. (The same proof as Obl.lean's no_port_from_silence.) -/
+turned any number of times by either side's charges, stays silent to side 2. Applied to each parent (and to side 2's with
+the roles swapped, the sets closed under their own turns), the table stays 0000, so the orders stay equal. (The same
+proof as Obl.lean's no_port_from_silence.) -/
 theorem no_sign_from_silence (H G : V → Prop) (hg : ∀ a, H a → ∀ g, G g → S.B a g = false) (x : V)
     (hx : ∀ g, G g → S.B x g = false) : ∀ y, S.Becomes H G x y → ∀ g, G g → S.B y g = false := by
   intro y h
@@ -204,8 +205,8 @@ def rank (m : Table) : Nat := if m = (false, false, false, false) then 0 else if
 def parity (m : Table) : Bool := xor (xor m.1 m.2.1) (xor m.2.2.1 m.2.2.2)
 def const (m : Table) : Bool := m.1 == m.2.1 && m.2.1 == m.2.2.1 && m.2.2.1 == m.2.2.2
 def checker (m : Table) : Bool := m.1 == m.2.2.2 && m.2.1 == m.2.2.1 && m.1 != m.2.1
-/-- Where the difference of the two orders lives: 4 in the grades (lines other), 3 in a parent's sign (stripe), 2 on a bare
-port of the joint side (checkerboard), 1 in the scalar (1111), 0 nowhere (0000). -/
+/-- Where the difference of the two orders lives, for lines of different grade: 4 in the grades (lines other), 3 in a
+parent's sign (stripe), 2 on a bare port of the joint side (checkerboard), 1 in the scalar (1111), 0 nowhere (0000). -/
 def level (m : Table) : Nat :=
   if parity m then 4 else if !const m then (if checker m then 2 else 3) else if m.1 then 1 else 0
 def count (f : Table → Bool) : Nat := (tables.filter f).length
@@ -215,7 +216,8 @@ theorem level_counts : count (level · == 4) = 8 ∧ count (level · == 3) = 4 �
 theorem rank_counts : count (rank · == 0) = 1 ∧ count (rank · == 1) = 9 ∧ count (rank · == 2) = 6 := by decide
 /-- **1111 is the one table with one port and both lines private.** -/
 theorem one_port_sign : ∀ m ∈ tables, (rank m = 1 ∧ const m = true) ↔ m = (true, true, true, true) := by decide
-/-- Six tables have determinant one, the checkerboards among them. (By hand: the form of x, y, z, w has Pfaffian 1 + det M,
+/-- Six tables have determinant one, the checkerboards among them. (By hand, for independent grades: the form of x, y, z, w
+has Pfaffian 1 + det M,
 so the joint side holds two inner pairs when det M = 0, and one inner pair and two bare ports otherwise; contact_checks.py
 line 5 checks this on the fixtures.) -/
 theorem joint_side : count (det · == true) = 6 ∧ ∀ m ∈ tables, checker m = true → det m = true := by decide
@@ -237,11 +239,13 @@ def reparent (m : Table) (i1 i2 j1 j2 : Fin 3) : Table := (ent m i1 j1, ent m i1
 /-- **Own choices of parents never change the number of ports.** -/
 theorem own_rank : ∀ m ∈ tables, ∀ i1 i2 j1 j2 : Fin 3, i1 ≠ i2 → j1 ≠ j2 →
     rank (reparent m i1 i2 j1 j2) = rank m := by decide
-/-- **The sign needs exactly one port**: some choice of parents gives 1111 exactly when the sides share one port. -/
+/-- **1111 needs exactly one port**: some choice of parents gives table 1111 exactly when the two contacts, taken as
+sides, share one port. (That the orders then differ by −1 is `orders_by_parents`; for lines of one grade see CONTACT.md.) -/
 theorem sign_needs_one_port : ∀ m ∈ tables, (∃ i1 i2 j1 j2 : Fin 3, i1 ≠ i2 ∧ j1 ≠ j2 ∧
     reparent m i1 i2 j1 j2 = (true, true, true, true)) ↔ rank m = 1 := by decide
-/-- **Two ports never give a constant table**, whatever the parents. -/
-theorem two_ports_no_sign : ∀ m ∈ tables, rank m = 2 → ∀ i1 i2 j1 j2 : Fin 3, i1 ≠ i2 → j1 ≠ j2 →
+/-- **Two ports never give a constant table**, whatever the parents. (With lines of different grade the orders then never
+differ by a sign; contacts that share a charge can, see CONTACT.md §4.) -/
+theorem two_ports_not_constant : ∀ m ∈ tables, rank m = 2 → ∀ i1 i2 j1 j2 : Fin 3, i1 ≠ i2 → j1 ≠ j2 →
     const (reparent m i1 i2 j1 j2) = false := by decide
 end Contact
 #print axioms Contact.lift_factor
@@ -268,4 +272,4 @@ end Contact
 #print axioms Contact.meeting_rank
 #print axioms Contact.own_rank
 #print axioms Contact.sign_needs_one_port
-#print axioms Contact.two_ports_no_sign
+#print axioms Contact.two_ports_not_constant

@@ -79,7 +79,7 @@ table { border-collapse:collapse; font-size:12px; width:100%; } th, td { border-
 </main>
 <script>
 const LV = {grades:['grades','the grades: turn alone sees it'], sign:['parent sign','a parent\u2019s sign: signed words of the two sides see it'],
-  bare:['bare port','a bare port of the joint side: only a word from outside, other to the fusion of the lines, sees it'],
+  bare:['bare port','a bare port of the joint side: only a word from outside, other to the fusion of the lines, sees it (if the lines had one grade, the difference would be only a sign)'],
   scalar:['scalar','the scalar \u22121: no action of the two orders on a word shows it; one comparison of the parents predicts it; only a root that meets a contact observes it'], none:['none','nowhere: the two orders are equal']};
 const P1 = {'00':'I','10':'Z','01':'X','11':'Y'};
 const Bw = (a,b) => { const s = a+b; return (a!=='I' && b!=='I' && a!==b) ? 1 : 0; };  // one wire: other iff two different non-I letters
@@ -95,7 +95,7 @@ const $ = id => document.getElementById(id);
 function render() {
   document.querySelectorAll('.cell').forEach(c => c.setAttribute('aria-pressed', M[+c.dataset.i] ? 'true' : 'false'));
   const r = info(M), k = M.join('');
-  const order = r.cst ? (M[0] ? '(x+y)(z+w) = \u2212(z+w)(x+y)' : '(x+y)(z+w) = (z+w)(x+y)') : 'not equal up to a sign';
+  const order = r.cst ? (M[0] ? '(x+y)(z+w) = \u2212(z+w)(x+y)' : '(x+y)(z+w) = (z+w)(x+y)') : 'not equal up to a sign (the lines of the fixture have different grades)';
   $('facts').innerHTML = `<dt>table</dt><dd>${k}</dd>
    <dt>two orders differ in</dt><dd><span class="badge" style="background:var(--${r.lv});color:var(--ink-${r.lv})">${LV[r.lv][0]}</span> ${LV[r.lv][1]}</dd>
    <dt>orders of the lifts</dt><dd>${order}</dd>

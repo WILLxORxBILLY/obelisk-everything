@@ -5,7 +5,8 @@
 #  1 the 16 tables on 3 wires: parents are questions, the relations are as stated, the four grades independent;
 #  2 the criterion: (ax+by)(cz+dw) = lam (cz+dw)(ax+by) for some sign lam iff M is constant, lam = (-1)^M, all 16 sign choices;
 #  3 the same iff both lines are private (each side's line silent to the other side's parents);
-#  4 where the difference lives: 8 tables with the lines other (grades differ), 4 stripes (a parent's signed image differs),
+#  4 where the difference lives: 8 tables with the lines other (grades differ), 4 stripes (grades agree on all 64 words, a
+#    parent's signed image differs),
 #    2 checkerboards (the orders agree on every word made of the four parents, and differ on an outside word other to the
 #    fusion of the two lines, a bare port of the joint side; there (x+y)(z+w) = c (z+w)(x+y) times that fusion), 1111
 #    (scalar -1), 0000 (equal); checked on all 64 words of three wires;
@@ -21,7 +22,8 @@
 #  9 the rooted comparison: branch-conditioned x, z, x, z send the root's X to +X or -X by the constant table, and so do
 #    x twice with z in both branches (one contact is enough); the branch-conditioned lift orders factor as
 #    branch-conditioned parents times unconditioned line turns; a branch-conditioned word v is exactly three signed quarter
-#    turns (by Z v with minus, by v, by Z), with signs; a branch-conditioned quarter turn is not a turn; a root that never
+#    turns (by Z v with minus, by v, by Z), with signs, for every v the program uses (x, -x and both z); in general
+#    (1 + iZ)(1 + iv)(1 - iZv) = 2(1 + i)(P0 + P1 v) for any question v silent to Z; a branch-conditioned quarter turn is not a turn; a root that never
 #    meets is silent by construction, and both orders leave its X as it is;
 # 10 controls: the reading depends only on comparisons, so the substituted source -x gives the same reading (it cannot be
 #    told apart); the lift's own action does change; dependent grades can make a checkerboard scalar;
@@ -34,7 +36,10 @@
 # 12 the criterion needs only that the two lines have different grades: on all contacts on 2 wires (one sign per parent;
 #    line 2 has the signs), it fails only when the lines have the same grade (equal, or opposite in sign), and then the
 #    orders always differ by a sign; example x = X, y = Z, z = XX, w = -ZX: lines opposite, table 0110, two ports, and
-#    the orders differ by -1.
+#    the orders differ by -1;
+# 13 all 112,896 ordered pairs of contacts on three wires (a contact: a plane of three charges, any two as parents), lift
+#    products computed: a -1 for some choice of parents (and signs) exactly when the contacts share one port, or share a
+#    charge (which forces two ports); with independent grades, exactly with one port.
 import itertools
 from fractions import Fraction as Fr
 
@@ -178,8 +183,9 @@ for M in PATS:
     span_differs = any(a != b for a, b in (orders(g) for g in span))
     any_differs = any(a != b for a, b in (orders(g) for g in all_words(N)))
     UV, VU = smul(U, V), smul(V, U)
+    all_grades_same = all(grade(a) == grade(b) for a, b in (orders(g) for g in all_words(N)))
     if L == 'lines other': ok4 &= B(lx, lz) == 1 and grades_differ
-    elif L == 'stripe': ok4 &= B(lx, lz) == 0 and not grades_differ and parent_differs
+    elif L == 'stripe': ok4 &= B(lx, lz) == 0 and all_grades_same and parent_differs
     elif L == 'checkerboard':
         delta = mul(lx, lz)
         ok4 &= not span_differs and any_differs and all(B(delta, v) == 0 for v in (x, y, z, w))
@@ -342,7 +348,8 @@ ok9 &= as_word(img, n1) is None and img == sadd(W(Xr), W(mul(Xr, mul(Zr, mul(x, 
 # a branch-conditioned word v is exactly three signed quarter turns, with signs: T = (1 + i Z)(1 + i v)(1 - i Z v), and
 # T g T^dagger / 8 = C_v g C_v for every word g of four wires
 def Rq(m, sg): return sadd(one(n1), S(((Fr(0), Fr(sg)), m)))
-for v in (up(fixture((1, 1, 1, 1))[0]), up(fixture((1, 1, 1, 1))[2])):
+xq = up(fixture((1, 1, 1, 1))[0])
+for v in (xq, ((xq[0] + 2) % 4, xq[1], xq[2]), up(fixture((0, 0, 0, 0))[2]), up(fixture((1, 1, 1, 1))[2])):  # x, -x, both z
     T = smul(smul(Rq(Zr, 1), Rq(v, 1)), Rq(mul(Zr, v), -1)); Td = smul(smul(Rq(mul(Zr, v), 1), Rq(v, -1)), Rq(Zr, -1))
     Cv = ctrl(W(v))
     ok9 &= all(sscale(smul(smul(T, W(g)), Td), Fr(1, 8)) == smul(smul(Cv, W(g)), Cv) for g in all_words(n1))
@@ -396,7 +403,7 @@ reach = set(); frontier = [(x, y)]
 while frontier:
     a, b = frontier.pop()
     if (a, b) in reach: continue
-    reach.add((a, b)); frontier += [(tq(b, a), b), (a, tq(a, b)), (b, a)]
+    reach.add((a, b)); frontier += [(tq(b, a), b), (a, tq(a, b))]  # turns only
 ok11 &= len(reach) == 24
 # the go-between ZZI makes 1000 from 0000 (other to x and z only); own turns then make 1111
 x, y, z, w = fixture((0, 0, 0, 0)); bz = word('ZZI'); i_ = (1, (0,) * N, (0,) * N)
@@ -414,7 +421,7 @@ for lab in itertools.product((0, 1, 2), repeat=8):  # each end: on side 1, on si
     SA = [k for k in range(8) if lab[k] == 1]; SB = [k for k in range(8) if lab[k] == 2]
     if SA and SB: npairs += 1; ok11 &= B(prod(SA), prod(SB)) == (odd(SA) & odd(SB))
 ok11 &= npairs == 6050
-print('11 re-parenting (all 24 signed pairs reached by turning one parent by the other) keeps the number of ports; 0 ports: always 0000; each 1-port table can become 1111, orders -1 (also by own turns after a meeting with ZZI); 2 ports: never constant, orders never by a sign; on ends parity x parity, all 6050 pairs of sets:', ok11, {r: len(v) for r, v in seen.items()})
+print('11 re-parenting (all 24 signed pairs reached by turns of one parent by the other alone) keeps the number of ports; 0 ports: always 0000; each 1-port table can become 1111, orders -1 (also by own turns after a meeting with ZZI); 2 ports: never constant, orders never by a sign; on ends parity x parity, all 6050 pairs of sets:', ok11, {r: len(v) for r, v in seen.items()})
 
 # 12 distinct lines suffice
 n = 2
@@ -436,3 +443,46 @@ M = (B(x, z), B(x, w), B(y, z), B(y, w))
 ok12 &= mul(x, y) == ((mul(z, w)[0] + 2) % 4, mul(z, w)[1], mul(z, w)[2]) and M == (0, 1, 1, 0) and rank2(M) == 2
 ok12 &= smul(lift(1, x, 1, y), lift(1, z, 1, w)) == sscale(smul(lift(1, z, 1, w), lift(1, x, 1, y)), -1)
 print('12 all', tot, 'contacts on 2 wires, one sign per parent: the criterion fails on', fail, 'of them, on', fail_distinct, 'with lines of different grade; all', same, 'with lines of one grade (', opp, 'opposite) have orders that differ by a sign; opposite lines give -1 with two ports:', ok12)
+
+n13 = 3
+pc = lambda v: bin(v).count('1')
+def q13(x, z): return (pc(x & z) % 4, x, z)  # the question of this grade
+def m13(a, b): return ((a[0] + b[0] + 2 * pc(a[2] & b[1])) % 4, a[1] ^ b[1], a[2] ^ b[2])
+def B13(a, b): return (pc(a[1] & b[2]) + pc(a[2] & b[1])) % 2
+I13 = [1, 1j, -1, -1j]
+grades13 = [(x, z) for x in range(8) for z in range(8) if x or z]
+planes = set()
+for (x1, z1), (x2, z2) in itertools.combinations(grades13, 2):
+    a, b = q13(x1, z1), q13(x2, z2)
+    if B13(a, b): planes.add(frozenset({(x1, z1), (x2, z2), (x1 ^ x2, z1 ^ z2)}))
+planes = sorted(tuple(sorted(p)) for p in planes)
+def lift_prod(p, q, r, s):
+    out = {}
+    for u in (p, q):
+        for v in (r, s):
+            w = m13(u, v); k = (w[1], w[2]); out[k] = out.get(k, 0) + I13[w[0]]
+    return {k: c for k, c in out.items() if c != 0}
+def rank13(P, Q):
+    rows = [[B13(q13(*g), q13(*h)) for h in Q[:2]] for g in P[:2]]
+    if not any(rows[0] + rows[1]): return 0
+    return 2 if (rows[0][0] & rows[1][1]) ^ (rows[0][1] & rows[1][0]) else 1
+ok13 = True; tally = {}
+for P in planes:
+    for Q in planes:
+        share = bool(set(P) & set(Q)); r = rank13(P, Q)
+        signs = (1, -1) if share else (1,)  # with independent grades the parents' signs cannot matter (line 2)
+        minus = False
+        for a, b in itertools.combinations(P, 2):
+            for c, d in itertools.combinations(Q, 2):
+                for sa, sc in itertools.product(signs, signs):
+                    pa, pb, pc_, pd = q13(*a), q13(*b), q13(*c), q13(*d)
+                    if sa < 0: pa = ((pa[0] + 2) % 4, pa[1], pa[2])
+                    if sc < 0: pc_ = ((pc_[0] + 2) % 4, pc_[1], pc_[2])
+                    UV, VU = lift_prod(pa, pb, pc_, pd), lift_prod(pc_, pd, pa, pb)
+                    if UV == {k: -v for k, v in VU.items()}: minus = True
+        key = (share, r); tally.setdefault(key, [0, 0]); tally[key][0] += 1; tally[key][1] += minus
+ok13 &= len(planes) == 336 and sum(v[0] for v in tally.values()) == 112896
+ok13 &= tally[(False, 0)][1] == 0 and tally[(False, 1)][1] == tally[(False, 1)][0] and tally[(False, 2)][1] == 0
+ok13 &= all(k[1] == 2 and v[1] == v[0] for k, v in tally.items() if k[0])
+print('13 all 112896 ordered pairs of contacts on three wires, products computed: a -1 for some choice of parents exactly with one port or a shared charge (which forces two ports):', ok13,
+      {('shares a charge' if k[0] else 'independent') + f', {k[1]} ports': v for k, v in sorted(tally.items())})
