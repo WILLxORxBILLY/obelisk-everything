@@ -1,0 +1,25 @@
+# Three start things x, y, z, and the eight ways in which they can be other or silent to each other. One world for each: the start is not known.
+model Any {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+read x_y = [0, 0, 0, 0, 1, 1, 1, 1]
+read x_z = [0, 0, 1, 1, 0, 0, 1, 1]
+read y_z = [0, 1, 0, 1, 0, 1, 0, 1]
+# comparing adds up: x with [y, z] is x with y and x with z, by odd and even; [x, y] with z the same way
+read x_yz = [0, 0, 1, 1, 1, 1, 0, 0]
+read xy_z = [0, 1, 1, 0, 0, 1, 1, 0]
+# [x, y] with [y, z]; and [x, y] with [y, x]
+read xy_yz = [0, 1, 1, 0, 1, 0, 0, 1]
+read xy_yx = [0, 0, 0, 0, 0, 0, 0, 0]
+# whoever has x with y and x with z behind it knows, whatever the start: x is never other to [y, z]
+prove force([x_y, x_z], 3, x_yz, 0)
+# one of the two is not enough
+refute covers([x_y], x_yz)
+# nor do the two tell of y with z
+prove force([x_y, x_z], 3, y_z, "free")
+# all three known, every further act is settled
+prove covers([x_y, x_z, y_z], xy_z)
+prove covers([x_y, x_z, y_z], xy_yz)
+# and twins never meet, whatever the start
+prove force([x_y], 1, xy_yx, 0)

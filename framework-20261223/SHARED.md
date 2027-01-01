@@ -336,6 +336,15 @@ Full text: `new/sure-of/README.md`; replay `new/sure-of/replay.sh` (with `MATHPR
 - **For the bend it does not help.** Who counts all it is sure of alike sees none; its own past still has one (`AuditSure.one_thing_two_readings`). Not every thing has a ring (`not_every_thing_has_a_ring`). So the weight on things stays there.
 - **Each two once, in step: the shares go to even as well** (`Rounds.once_even_out`, `once_shares`, Mathlib; step 162's proof for starts that are not whole). The numbers do not hang on who goes first, and all readers agree on the sign of every ring (`AuditSure.one_bend_for_all`). But "each way once" (step 334) is then supplied again (`no_turn_stays`).
 
+## What could anyone inside ever find wrong? Only who may act with whom (Jan 1, Lincoln session; all three hard problems)
+
+Full text: `new/caught-out/README.md`; replay `new/caught-out/replay.sh`. Audited by a separate agent before it was published. Evidence from inside: a thing that is there with all that went into it, or some such things together.
+- **What is missing never shows** (`Caught.only_forbids_things`, `nothing_missing_shows`; with notes `AuditCaught.notes_forbid_too`).
+- **If a rule leaves room for all of it, all that those inside can ever find wrong of it is who may act with whom** (`AuditCaught.just_the_law`). "All of it", "it goes on", "each two get compared", any clock and first come first served add nothing that could be caught (`Caught.none_of_these`, `nor_first_come`).
+- **That law can be caught, also by one who does not know the start:** nothing ever has behind it x with y, x with z, and x with [y, z] (`never_the_sum`; exact: `from_any_start`, `every_adding_net`). That find needs one bit for an answer and comparing that adds up. Two more, [u, v] with [v, u] and a thing with itself, need as well that nothing is other to itself. Only an act where there must be silence shows; that others do act can not be tested.
+- **It is sharp:** a thing ten deep (four in a row) has about 300 acts behind it, and about 294 had to agree with the rest.
+- **The lines of the three hard problems in five sorts:** found wrong by some thing (who may act with whom; who goes first, once given); found wrong, maybe by two that compare notes (each two only once; all fits one start); found right only (both orders happen; this gets made); neither (all of it, it goes on, order, one moment, makers first); not about which things there are (weight on readers, when one looks, gaps as ring signs, next to is other, lengths, the sign read as an outcome).
+
 ## What a thing has behind it (Jan 1, Pusey session, step 318)
 
 For problem 3, and for the audit's open point which class of things an experience reads.

@@ -1,0 +1,34 @@
+== sources
+all files match SHA256SUMS
+== Lean: Lean (version 4.15.0
+Caught: 13 theorems listed, axioms: Classical.choice Quot.sound propext 
+AuditCaught: 8 theorems listed, axioms: Classical.choice Quot.sound propext 
+== .obl: each file, then each judgment turned over alone
+Any.obl: exit 0, 6 judgments, 6 of 6 refused when turned over
+== program
+2 start items | 1 acts behind it | blind things      2 | could be there in some Obelisk     2 = 100.00 in 100
+2 start items | 2 acts behind it | blind things      8 | could be there in some Obelisk     8 = 100.00 in 100
+2 start items | 3 acts behind it | blind things     50 | could be there in some Obelisk    32 =  64.00 in 100
+2 start items | 4 acts behind it | blind things    440 | could be there in some Obelisk   224 =  50.91 in 100
+2 start items | 5 acts behind it | blind things   5090 | could be there in some Obelisk  1904 =  37.41 in 100
+3 start items | 1 acts behind it | blind things      6 | could be there in some Obelisk     6 = 100.00 in 100
+3 start items | 2 acts behind it | blind things     36 | could be there in some Obelisk    36 = 100.00 in 100
+3 start items | 3 acts behind it | blind things    318 | could be there in some Obelisk   264 =  83.02 in 100
+3 start items | 4 acts behind it | blind things   3720 | could be there in some Obelisk  2712 =  72.90 in 100
+4 start items | 1 acts behind it | blind things     12 | could be there in some Obelisk    12 = 100.00 in 100
+4 start items | 2 acts behind it | blind things     96 | could be there in some Obelisk    96 = 100.00 in 100
+4 start items | 3 acts behind it | blind things   1092 | could be there in some Obelisk   984 =  90.11 in 100
+4 start items | 4 acts behind it | blind things  15888 | could be there in some Obelisk 13152 =  82.78 in 100
+2 start items, 20000 blind runs | no fault after 2, 4, 6, 8, 10, 12 acts, all things together : [100.0, 60.0, 31.7, 15.6, 7.5, 3.5] in 100
+2 start items, 20000 blind runs | no fault after 2, 4, 6, 8, 10, 12 acts, each thing by itself: [100.0, 60.0, 31.7, 15.6, 7.5, 3.5] in 100
+4 start items, 20000 blind runs | no fault after 2, 4, 6, 8, 10, 12 acts, all things together : [100.0, 92.1, 72.7, 49.3, 29.0, 15.9] in 100
+4 start items, 20000 blind runs | no fault after 2, 4, 6, 8, 10, 12 acts, each thing by itself: [100.0, 94.7, 84.4, 71.2, 57.1, 44.4] in 100
+6 start items, 20000 blind runs | no fault after 2, 4, 6, 8, 10, 12 acts, all things together : [100.0, 97.8, 90.5, 78.3, 63.7, 49.1] in 100
+6 start items, 20000 blind runs | no fault after 2, 4, 6, 8, 10, 12 acts, each thing by itself: [100.0, 98.5, 95.3, 90.2, 84.0, 77.3] in 100
+Obelisk, four in a row | things 4 deep, 40 by lot, each with the same chance | acts behind one, on average    9.6 | of these had to agree with the rest    5.0
+Obelisk, four in a row | things 6 deep, 40 by lot, each with the same chance | acts behind one, on average   31.4 | of these had to agree with the rest   25.4
+Obelisk, four in a row | things 8 deep, 40 by lot, each with the same chance | acts behind one, on average   99.4 | of these had to agree with the rest   93.4
+Obelisk, four in a row | things 10 deep, 40 by lot, each with the same chance | acts behind one, on average  299.7 | of these had to agree with the rest  293.7
+== plate
+the plate is what plates.py writes
+ALL PASS
