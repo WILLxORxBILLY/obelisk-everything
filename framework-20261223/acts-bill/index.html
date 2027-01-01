@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Step 240: the acts bill</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#d6dbe4;--bg:#fbfbfd;--paid:#b4461f;--free:#2f6f4f;--card:#fff}
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:24px;max-width:980px}
+h1{font-size:21px;margin:0 0 4px}p.sub{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+label{color:var(--mute);font-size:13px;margin-right:6px}select,button{font:inherit;padding:4px 8px;margin:2px 4px 2px 0}
+#steps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;min-height:30px}
+.st{border-radius:14px;padding:3px 10px;font-size:13px;border:1px solid}
+.st.turns{color:var(--paid);border-color:var(--paid)}.st.by{color:var(--free);border-color:var(--free)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.num{font-size:26px;font-weight:600}.lab{color:var(--mute);font-size:12px}
+code{font:12.5px ui-monospace,Menlo,monospace;word-break:break-all}
+#verdict{font-weight:600}
+table{border-collapse:collapse;font-size:13px}td,th{border:1px solid var(--line);padding:4px 8px;text-align:left}
+</style></head><body>
+<h1>Step 240: does the register's count stay below the acts?</h1>
+<p class="sub">World: all 64 vectors of three pairs over F2. x is any of them. Build a way from x to the top: each step either turns the thing that carries x by a fixed thing σ (free), or lets the thing that carries x turn σ (one product). Then compare with w. The formula is built exactly as <code>checks/ActsBill.lean</code> builds it.</p>
+<div class="card">
+ <label>σ</label><select id="sigma"></select>
+ <button id="addby">add: the thing that carries x is turned by σ</button>
+ <button id="addturns">add: the thing that carries x turns σ</button>
+ <button id="undo">undo</button><button id="clear">clear</button><br>
+ <label>compare with w</label><select id="w"></select>
+ <label>presets</label><button id="chain">the chain of 4 acts (along)</button><button id="rand">a random way</button>
+ <div id="steps"></div>
+</div>
+<div class="card grid">
+ <div><div class="num" id="acts">1</div><div class="lab">acts (turns + the comparing)</div></div>
+ <div><div class="num" id="paid">0</div><div class="lab">turns made by the thing that carries x</div></div>
+ <div><div class="num" id="products">0</div><div class="lab">products in the formula</div></div>
+ <div><div class="num" id="degree">1</div><div class="lab">degree of the reading (so at least degree − 1 products)</div></div>
+</div>
+<div class="card"><div id="verdict"></div><div id="agree" class="lab"></div><p class="lab">Formula (ans g = x's answer to g; + is sum, · is product):</p><code id="formula"></code></div>
+<div class="card"><table>
+<tr><th>Claim</th><th>Status</th><th>Where</th></tr>
+<tr><td>A comparing depends on at most as many of x's answers as it has acts</td><td>derived, every world</td><td>Lean: factor, leaves, at_most_acts</td></tr>
+<tr><td>x used once: at most one product per turn made by the thing that carries x; sums add</td><td>derived, every world</td><td>Lean: one_product_per_paid, to_walk, bill</td></tr>
+<tr><td>The chain reaches degree = acts, so acts − 1 products are needed</td><td>computed (to 8 acts); exact for 4</td><td>ActsBillScan.py, ActsBillExact.py, 76a</td></tr>
+<tr><td>x used two or more times in one comparing</td><td>open; no countermodel up to 6 acts (exact)</td><td>ActsBillExact.py</td></tr>
+</table></div>
+<script>
+const D=6,N=64;
+const swap=v=>((v&0x15)<<1)|((v>>1)&0x15);
+const par=v=>{let c=0;while(v){c^=v&1;v>>=1}return c};
+const pop=v=>{let c=0;while(v){c+=v&1;v>>=1}return c};
+const B=(u,v)=>par(u&swap(v));
+const turn=(s,t)=>B(s,t)?t^s:t;
+let steps=[];
+function walk(l,x){for(const [k,s] of l)x=(k==='by')?turn(s,x):turn(x,s);return x}
+// formulas: ['ans',g] ['const',c] ['add',p,q] ['mul',p,q]
+function fev(p,x){switch(p[0]){case'ans':return B(p[1],x);case'const':return p[1];case'add':return fev(p[1],x)^fev(p[2],x);default:return fev(p[1],x)&fev(p[2],x)}}
+function fcost(p){return(p[0]==='ans'||p[0]==='const')?0:fcost(p[1])+fcost(p[2])+(p[0]==='mul'?1:0)}
+function fsub(p,sg){if(p[0]==='ans')return sg(p[1]);if(p[0]==='const')return p;return[p[0],fsub(p[1],sg),fsub(p[2],sg)]}
+function build(l,w){if(!l.length)return['ans',w];const[k,s]=l[0],rest=l.slice(1),phi=build(rest,w);
+ if(k==='by')return fsub(phi,g=>B(s,g)?['add',['ans',g],['ans',s]]:['ans',g]);
+ const c0=B(walk(rest,s),w);return['add',['const',c0],['mul',['ans',s],['add',['const',c0],fsub(phi,g=>['add',['ans',g],['const',B(s,g)]])]]]}
+function simp(p){if(p[0]==='ans'||p[0]==='const')return p;const a=simp(p[1]),b=simp(p[2]);
+ if(p[0]==='add'){if(a[0]==='const'&&a[1]===0)return b;if(b[0]==='const'&&b[1]===0)return a;if(a[0]==='const'&&b[0]==='const')return['const',a[1]^b[1]]}
+ return[p[0],a,b]}
+function show(p){switch(p[0]){case'ans':return'ans '+p[1];case'const':return String(p[1]);case'add':return'('+show(p[1])+' + '+show(p[2])+')';default:return show(p[1])+'·'+show(p[2])}}
+function deg(f){const a=f.slice();for(let i=0;i<D;i++)for(let r=0;r<N;r++)if(r>>i&1)a[r]^=a[r^(1<<i)];let d=-1;for(let r=0;r<N;r++)if(a[r])d=Math.max(d,pop(r));return d}
+const $=id=>document.getElementById(id);
+for(let v=1;v<N;v++){$('sigma').add(new Option(v,v));$('w').add(new Option(v,v))}
+$('sigma').value='1';$('w').value='4';
+function render(){const w=+$('w').value;const phi=build(steps,w);
+ const read=[],fv=[];let agree=true;for(let x=0;x<N;x++){const r=B(walk(steps,x),w);read.push(r);const v=fev(phi,x);fv.push(v);if(r!==v)agree=false}
+ const paid=steps.filter(s=>s[0]==='turns').length,pr=fcost(phi),d=deg(read);
+ $('acts').textContent=steps.length+1;$('paid').textContent=paid;$('products').textContent=pr;$('degree').textContent=Math.max(d,0);
+ $('steps').innerHTML=steps.length?steps.map(([k,s])=>`<span class="st ${k}">${k==='by'?'turned by '+s:'turns '+s}</span>`).join(''):'<span class="lab">x alone</span>';
+ $('agree').textContent=`Formula = comparing for all 64 x: ${agree?'yes':'NO'}.`;
+ $('verdict').textContent=`${pr} products ≤ ${paid} paid turns ≤ ${steps.length} = acts − 1`+(d-1===steps.length&&steps.length>0?'; the degree is '+d+' = acts, so the bound is met':'');
+ $('formula').textContent=show(simp(phi))}
+$('addby').onclick=()=>{steps.push(['by',+$('sigma').value]);render()};
+$('addturns').onclick=()=>{steps.push(['turns',+$('sigma').value]);render()};
+$('undo').onclick=()=>{steps.pop();render()};$('clear').onclick=()=>{steps=[];render()};$('w').onchange=render;
+$('chain').onclick=()=>{steps=[['turns',1],['turns',2],['turns',16]];$('w').value='8';render()};
+let seed=7;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed};
+$('rand').onclick=()=>{steps=[];const k=2+rnd()%6;for(let i=0;i<k;i++)steps.push([rnd()%2?'turns':'by',1+rnd()%63]);$('w').value=String(1+rnd()%63);render()};
+render();
+</script></body></html>

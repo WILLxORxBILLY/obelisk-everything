@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430">
+<rect width="900" height="430" fill="#fbfbfd"/>
+<text x="30" y="38" font-family="Helvetica,Arial,sans-serif" font-size="19" fill="#1d2433" text-anchor="start" font-weight="bold">Step 240. x used once: follow the way from x to the top</text>
+<text x="30" y="62" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#5b6577" text-anchor="start" font-weight="normal">Each step is one act. Only a turn made by the thing that carries x costs a product.</text>
+<rect x="30" y="85" width="405" height="250" rx="10" fill="#fff" stroke="#2f6f4f" stroke-width="2"/>
+<text x="46" y="113" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#2f6f4f" text-anchor="start" font-weight="bold">Turned by a fixed thing σ: free</text>
+<text x="46" y="141" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal">u becomes u + (σ's answer to u)·σ.</text>
+<text x="46" y="163" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal">For the rest of the way this only changes</text>
+<text x="46" y="185" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal">which answers are asked:</text>
+<text x="46" y="207" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal">   answer g  →  answer g + answer σ,</text>
+<text x="46" y="229" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal">   if σ is other to g; else unchanged.</text>
+<text x="46" y="251" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal">A change of answers: no product.</text>
+<text x="46" y="273" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal">Lean: one_product_per_paid, case by_</text>
+<rect x="465" y="85" width="405" height="250" rx="10" fill="#fff" stroke="#b4461f" stroke-width="2"/>
+<text x="481" y="113" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#b4461f" text-anchor="start" font-weight="bold">Turns σ itself: one product</text>
+<text x="481" y="141" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal">If x is silent to σ, the rest is fixed: c.</text>
+<text x="481" y="163" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal">If x is other to σ, x becomes x + σ.</text>
+<text x="481" y="185" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal">So the reading is</text>
+<text x="481" y="207" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal">   c + (x's answer to σ) · (c + rest at x + σ).</text>
+<text x="481" y="229" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal">One product; the rest is a shorter way.</text>
+<text x="481" y="251" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal">Both cases use only turn_is and placed.</text>
+<text x="481" y="273" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal">Lean: one_product_per_paid, case turns</text>
+<text x="30" y="370" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal">So a comparing that uses x once needs at most as many products as paid turns, and a sum of such comparings</text>
+<text x="30" y="392" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#1d2433" text-anchor="start" font-weight="normal">at most acts − comparings (Lean: bill). Any comparing depends on at most as many answers as it has acts (at_most_acts).</text>
+<text x="30" y="414" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#5b6577" text-anchor="start" font-weight="normal">Open: two or more uses of x in one comparing (no countermodel up to 6 acts, exact).</text>
+</svg>
