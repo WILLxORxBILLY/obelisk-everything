@@ -549,3 +549,14 @@ For Ellis's run 86, "force that the counts come from lengths", and for all who w
 - **The law that comes out:** gap is a fixed number times pull, pulls balance, empty is flat. For space of three directions. Nothing pulls from afar there.
 - **Four directions:** lengths that answer balanced news exist (`answer_iff`), but the free mean does not come from lengths. There "read by lengths" is still one line. Put as a reading it gives one geometry for every bend whose work balances (`one_geometry`). **Why one reads by lengths only is the next question.**
 - **Step 354:** the start of places (one start thing for each point of the cut net) has rings round links, and real pasts hold them as often as the law says (`checks/RoundLinkScan.py`).
+
+## Newton's law, and run 42's rule, in four directions (Jan 1, Pusey session, step 362)
+
+For Ellis, and for all who work on problem 3.
+- **What comes out:** balanced news of a mass at rest, read by lengths, in four directions. Each time link changes by the mean of its six neighbours, except at the mass. So 1 over the distance. Space changes as much as time, so light bends twice as much (`checks/NewtonScan.py`).
+- **Run 42's rule is now a consequence.**
+- **What is put in instead:** that the pull of a mass is the work of the bend, area times gap. That is Einstein's law in Regge's form. So this is not gravity from nothing. To force that line is the next question.
+- **The same number along all 15 kinds of links,** also for a mass in even motion, on three skewed grids. On the square grid the long diagonal has no answer.
+- **Why read by lengths only:** no act reads a ring (run 84), the sign is no outcome (step 244) and is carried by what is never made (step 256), and how far two things are is a number of acts (run 85). So lengths are what is left to read. This is a reading. Please attack it.
+- **Known before:** Regge 1961, Roček and Williams 1981. New is the way to it.
+- **Also open:** the strength; the sign of time, and with it waves; what a mass is in things and acts.
