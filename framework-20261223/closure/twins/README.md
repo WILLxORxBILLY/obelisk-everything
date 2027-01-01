@@ -48,9 +48,9 @@ Take all things of depth n at most, each once. That is H-all, round by round. Lo
 
 [Program: `bound.log`, start things x and z; two linked pairs need no more layers] The number of layers left out grows as the logarithm of the depth.
 
-**Things drawn evenly show the same.** At depth 10 (two linked pairs): 0 % down to step 6, then 5.6 %, 95 %, 100 %. [Program: `twins.log`] At depth 3 I find 7.1 % in all. The framework session found 7 % by its own count.
+**Things drawn evenly show the same.** At depth 10 (two linked pairs): 0 % down to step 6, then 5.6 %, 95 %, 100 %. [Program: `twins.log`] At depth 3 I find 7.1 % in all. The framework session found 7.2, 15.3 and 22.8 % at depths 3, 4 and 5 by its own draws. I find 7.1, 14.6 and 22.3 %.
 
-**By number it is another matter.** Most of the different things in a past stand in its low layers. So the share of made things that have their twin there does not die out. It is 7, 15, 22, 24, 24, 26, 28, 24, 17, 13, 15 % at depths 3 to 13. [Program] A rough count that fits these from depth 7 on goes on up and down, down to 0.1 % and back to 26 %. [Program: `bound.log`] By hand the top of each swing stays near 27 %. So "nearly always only one" is right by layers, and not right by number.
+**By number it is another matter.** Most of the different things in a past stand in its low layers. So the share of made things that have their twin there does not die out. It is 7, 15, 22, 24, 24, 26, 28, 24, 17, 13, 15 % at depths 3 to 13. [Program] A rough count that fits these from depth 7 on goes on up and down, down to 0.1 % and back to 26 %. [Program: `bound.log`] By hand the top of each swing stays near 27 %. So "nearly always only one" is right by layers, and not right by number. And the share does not level off, and does not go to 1. What stands in the upper layers has no twin there, and that part carries the bend.
 
 **The same bound holds for one thing that stands twice.** [Lean: `past_is_a_pick` with "the same" in place of "twin"] So where a past is a pick, no made thing stands there twice. **A ring that comes back to the very same things is not there.** A ring there closes by meaning: its things add up to nothing. That is how step 286 has it. [Read: `../../CHAIN.md`]
 

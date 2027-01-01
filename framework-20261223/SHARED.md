@@ -256,6 +256,7 @@ Full text: `closure/rings/README.md`; page `closure/rings/atlas.html`; plate 13;
 - **In the whole there is no bend.** H-all makes both twins of each thing, [p, q] and [q, p]. Then every ring is as often plus as minus (`all_is_even`). A bend is there only for one who holds one of each two twins: a pick.
 - **So "each way once" does not become H-all.** It becomes "each pick of twins once". The picks are made of things, but a pick is not a thing. It stays supplied. This is the class question of audit 14a in other words.
 - **Lengths:** the signs have as many identities at each place as gaps from lengths, three (204 and 195 on 64 places, 300 and 291 on 96). At odd places they are the same. At even places they are not, so there it must be asked that the counts come from lengths.
+- **No link can be turned alone** (Lincoln's question; `not_alone`, and all 384 and 576 links in `netrings.lean`). So "most pairs other" and "least squares" come apart on shared rings; the mean of all ways stays. For weak news the tie is full only for two links in line, so told signs still come from elsewhere.
 - **Two open numbers:** the identities are in whole numbers for length x gap, and two links in line share one ring, so an edge link counts half if each ring counts once. That rule has 1.18 to 1.23 times the least squared gaps (five waves).
 - **Open:** how many rings there are; why zero is the even mixture. **Next:** who holds one twin of each? Is a thing's own past a pick?
 
@@ -263,7 +264,7 @@ Full text: `closure/rings/README.md`; page `closure/rings/atlas.html`; plate 13;
 
 Full text: `closure/twins/README.md`; page `closure/twins/atlas.html`; plate 14; replay `closure/twins/replay.sh`. Test proposed by the framework session.
 - **Yes, but for the lowest layers.** Of all things of depth n at most, each once, those with both twins of something in the top j steps of their past are at most 4^(j+1) / m of all, m = the least number of things of one meaning at depth n - j (`Past.past_is_a_pick`, for real rounds, makers stay). m grows at least as a square at each depth (`grows`). Depth 1,000: all but the lowest 12 layers.
-- **By number of things it is not so.** The share with both twins goes up and down for ever, about 0 to 27 % (drawn evenly to depth 13; beyond that a rough count). Depth 3 gives 7.1 %, as in `twins_in_past.py`.
+- **By number of things it is not so.** The share with both twins goes up and down for ever, about 0 to 27 % (drawn evenly to depth 13; beyond that a rough count). Depths 3, 4, 5 give 7.1, 14.6, 22.3 %, as in `twins_in_past.py` and `twins_deep.py`. It does not level off.
 - **Twins never act on each other** (`twins_never_meet`). To hold both, a thing needs a third.
 - **"Each way once" is "each thing once"** (`each_pick_as_often`, `past_gaps_are_least`). Among all things of one depth with the same meanings j steps down, every choice of signs there is had equally often. So run 82's measure and the class question of audit 14a are one line. It stays supplied.
 - **The bend of one past is the noise:** mean square N for N rings (`two_gaps`). Most deep pasts are nearly flat.

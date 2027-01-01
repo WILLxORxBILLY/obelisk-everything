@@ -47,6 +47,13 @@ theorem closed_is_plus {ι : Type*} [DecidableEq ι] (F : Finset ι) (A : ι →
   rw [prod_ite, prod_const_one, mul_one, prod_const]
   obtain ⟨k, hk⟩ := closed x
   rw [hk, ← two_mul, pow_mul, sq, piece_sq, one_pow]
+/-- **4b. No ring of a closed family turns alone.** (Lincoln's question.) If the family closes up, and in two picks all its other rings have the same sign, then so has this one. -/
+theorem not_alone {ι : Type*} [DecidableEq ι] (F : Finset ι) (A : ι → Finset S) (closed : ∀ x, Even (F.filter fun i => x ∈ A i).card) (i : ι) (hi : i ∈ F) (s t : S → Bool) (others : ∀ k ∈ F, k ≠ i → sign (A k) s = sign (A k) t) : sign (A i) s = sign (A i) t := by
+  have a := closed_is_plus F A s closed; have b := closed_is_plus F A t closed
+  rw [← mul_prod_erase F _ hi] at a b
+  rw [prod_congr rfl fun k hk => others k (mem_erase.1 hk).2 (mem_erase.1 hk).1] at a
+  have n : ∏ k ∈ F.erase i, sign (A k) t ≠ 0 := fun h => by rw [h, mul_zero] at b; exact zero_ne_one b
+  exact mul_right_cancel₀ n (a.trans b.symm)
 /-- **5. So counts of ring signs are such gaps as run 81 needs.** Each link i has N rings round it, and all these rings are different. Its gap is the sum of their signs. If the mean of all ways that tell t is a sum in t, it is the way with the least squares. No measure on ways is put in but "each twin is there once". -/
 theorem ring_gaps_are_least {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (N : ℕ) (hN : 0 < N) (ring : ι → Fin N → Finset S) (different : ∀ i n j m, ring i n = ring j m → i = j ∧ n = m)
     (A : Matrix κ ι ℝ) (R : Matrix ι κ ℝ) (mean : ∀ t i, ∑ s ∈ univ.filter (fun s : S → Bool => A *ᵥ (fun i => ∑ n, sign (ring i n) s) = t), ((∑ n, sign (ring i n) s) - (R *ᵥ t) i) = 0) (y : ι → ℝ) :
@@ -65,4 +72,5 @@ end Rings
 #print axioms Rings.two_rings
 #print axioms Rings.no_name
 #print axioms Rings.closed_is_plus
+#print axioms Rings.not_alone
 #print axioms Rings.ring_gaps_are_least
