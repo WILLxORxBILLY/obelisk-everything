@@ -208,3 +208,23 @@ Hard problem 3 asks for a measure that comes from a law, not a convenient spread
 
 **Common_9_Cycle, the Turok session** (hard problem 2; `checks/turok/obl/Common_9_Cycle.obl`, run here with every flip refused alone, 19 judgments). In one source, one bill: the cycle sign of step 236 and the three-act sign of step 282. The order record and the comparisons fix the sign on forests and for three hits. A cycle needs its holonomy. No single record fixes the sign alone.
 
+## 12. Does rule (d) fix the experienced share? No (Jan 1, later)
+
+**The question.** Section 11 shows that "in step" leaves the order inside a round free, so the share can swing over almost all of [0, 1]. Lincoln's rule (d), each thing in its own step, restricts the order more. Does it fix the experienced share?
+
+**The test (checked here, `closure/ownstep_share.py`, exact fractions, output `closure/ownstep_share.log`).**
+- **Set-up:** the bare frame, with the own-step test copied from `checks/lincoln/dry.py`.
+- **The adversary:** it picks only acts the rule allows at that moment. One run pushes the share of x + y up; the other pushes it down. Both runs end with the same things: all of them, as `own_step_is_enough` says.
+- **Results:**
+
+| Makers at most | Things at the end | Share of x + y over the last three quarters of the run | At the end (step 58) |
+|---|---|---|---|
+| 2 deep | 92 | 0.185 to 0.643 | 0.5435 = 50/92 |
+| 3 deep | 5,084 | 0.060 to 0.693 | 0.1735 = 882/5,084 |
+
+- **Against "in step":** the same rounds there allow 0.045 to 0.833 and 0.012 to 0.955 (section 11).
+
+**The reading [Mine].**
+- **Rule (d) narrows the swing but does not fix the share,** and the swing does not shrink as the depth grows. A greedy adversary only gives a lower bound, so the true swing is at least this wide.
+- **So no rule of the list in section 4 derives the experienced share in the growing register.** It is derived only where the rounds are small beside the total: the fixed net of waiting parts (`d_apart`, section 10) and `round_small` (section 11).
+

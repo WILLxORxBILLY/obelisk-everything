@@ -6,6 +6,7 @@ D="$(cd "$(dirname "$0")" && pwd)"; cd "$D"; T="$(mktemp -d)"; fail=0
 ok() { echo "ok   $1"; }; bad() { echo "FAIL $1"; fail=1; }
 python3 -I cross_sign.py > "$T/log" && cmp -s "$T/log" cross_sign.log && ok "cross_sign.py matches cross_sign.log" || bad "cross_sign.py"
 python3 -I experienced.py > "$T/elog" && cmp -s "$T/elog" experienced.log && ok "experienced.py matches experienced.log" || bad "experienced.py"
+(python3 -I ownstep_share.py 2; python3 -I ownstep_share.py 3) > "$T/olog" && cmp -s "$T/olog" ownstep_share.log && ok "ownstep_share.py matches ownstep_share.log (about a minute)" || bad "ownstep_share.py"
 mkdir -p "$T/g/obl" && cp gen_obl.py plate.py cross_sign.py "$T/g/" && (cd "$T/g" && python3 -I gen_obl.py && python3 -I plate.py >/dev/null)
 for f in obl/X1_common.obl obl/X2_silent.obl obl/X3_mixed.obl PLATE-cross.svg; do cmp -s "$T/g/$f" "$f" && ok "$f rebuilt byte for byte" || bad "$f"; done
 if [ -n "${OBL:-}" ]; then
