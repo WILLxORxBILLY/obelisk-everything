@@ -6,9 +6,9 @@ This uses the same cases, tariff, two-call output program and independently sele
 
 **Theorem.** Including the unit, the exact dimension of the full joint-question span is
 $$ B=\sum_{j=0}^r a_j13^j2^{r-j}. $$
-Write $L=B-1-4m$. The unrestricted optimum S obeys
-$$ L+[p<m]\le S\le L+m-p. $$
-In particular the price is exact for every simple image and for one duplicate. Computing the price is #P-complete under polynomial-time Turing reductions on **simple images**, even when the supplied data consist only of the two-call switch program. The minimum continuing record is still $4m$ bits. For higher parallel multiplicities the displayed interval is a bound.
+Write $L=B-1-4m$. For each distinct column c let $k_c$ count the sites carrying c, and let $K=\max_c k_c$. The unrestricted optimum S obeys
+$$ L+K-1\le S\le L+[K>1]+\sum_c \max(k_c-2,0). $$
+In particular the price is exact for **any number of singletons and pairs and at most one larger class**, including the case of m parallel sites. Computing the price is #P-complete under polynomial-time Turing reductions on **simple images**, even when the supplied data consist only of the two-call switch program. The minimum continuing record is still $4m$ bits. With two or more classes of multiplicity at least three the displayed interval is a bound. This improves [the first interval](https://github.com/WILLxORxBILLY/obelisk-everything/blob/f1ceb6c49ca68dbaf499f62a4fa195e7d6e65f93/new/fork-beal/after/bank24/FOUR.md).
 
 ## Direct sum over exactly the available contrasts
 
@@ -28,9 +28,16 @@ The raw coordinates are among the demanded directions. Dimension gives L. [Elimi
 
 The result is a basis of V and $q=ad+$ the XOR at mask 4975. Every identity is checked on all sixteen cells. Build every pure tensor over independent supports of size at least two at one gate each, using its prefix. In particular **every cross term $a_i d_j$ for distinct nonparallel sites is now available**.
 
-For a basis row of H let J contain one representative per included column class. Calculate
+For any J containing at most one site per class calculate
 $$\sum_{i\in J}a_i d_i=\left(\sum_{i\in J}a_i\right)\left(\sum_{i\in J}d_i\right)+\sum_{i\ne j\in J}a_i d_j.$$
-This costs one more product, exactly its one new demanded direction. Pay once separately for $a_i d_i$ at each nonrepresentative site and reuse it in every row. Add the free corrections to obtain the baseline basis rows. Finally for each independent I choose a basis of row combinations vanishing on I by elimination. Products of those quotient coordinates span all its Boolean functions. Extend each pure tensor by these factors one at a time, one product per new direction. For empty I, singleton baseline factors have already been built. Thus all B directions beyond raw inputs and the unit cost exactly one each in the construction, plus $m-p$ extra gates. The proof uses earlier joint products in forming the baseline itself.
+Call this one-product sum D(J). Number each class locally starting at one.
+
+* Once for the entire bank, take D of the first sites of **all** nonsingleton classes together, omitting this step if there are none. Build individual diagonal terms for sites numbered three and up.
+* For each independent baseline row, take one new D. Include its active singletons. In each nonsingleton class take site two if the class participates and site one if it does not. XOR the shared sum and the terms from index three onwards for participating classes. An inactive pair cancels. An active pair contributes both sites. The chosen set is nonempty because the row is nonzero.
+
+This pays one extra product across all duplicated pairs, plus one for each site beyond the first two in its class. Two independent duplicated classes need just one shared correction. Charging one extra per duplicate would overstate the minimum. [Tests](defect.log) check 107,205 row patterns.
+
+Add the free corrections to obtain the baseline basis rows. Finally for each independent I choose a basis of row combinations vanishing on I by elimination. Products of those quotient coordinates span all its Boolean functions. Extend each pure tensor by these factors one at a time, one product per new direction. For empty I, singleton baseline factors have already been built. Thus all B directions beyond raw inputs and the unit cost exactly one each in the construction, plus the stated overhead. The proof uses earlier joint products in forming the baseline itself.
 
 ## Why duplicates cost something beyond rank
 
@@ -46,4 +53,20 @@ The subdivision in [24.5](FUTURES.md) has no repeated columns even for a looples
 
 `four.py compile` reads a path on one line. `four.py run` additionally reads the 45m spelling bits on the next line and emits basis values in support preorder starting with the empty support, lexicographic V labels, then increasing quotient mask with the global unit omitted. The initial 1 is status. `bounds` prints L, the lower and upper bounds on a validated path. The compiler materializes its outputs. Polynomial work per output by indexed operations and repeated elimination suffices, or $O((b+m+B+1)^8)$ tape steps and $O((b+m+B+1)^4)$ bits even with repeated full scans and writing the expressions. These are explicit-output bounds. The one-step continuing state update remains linear in the stored coordinates under a specified action.
 
-The [checker](four.py) evaluates every generated wire against the direct formula on all $16^m$ inputs for eight paths, using bit-parallel truth vectors, and replays the critical parallel instance natively with failed reversals. The [three-parallel example](four.log) remains between 29 and 30 products. No endpoint is inferred from that gap.
+The [checker](four.py) evaluates every generated wire against the direct formula on all $16^m$ inputs for nine paths, using bit-parallel truth vectors, and replays the critical parallel instance natively with failed reversals. The [three-parallel execution](Triple.obl) costs thirty. Every one of its forty output bits is compared against the direct formula on all 4,096 assignments. Both native runs include the failed opposites.
+
+## 24.8 · An exact charge for any one parallel class
+
+Here is a general lemma behind the sharper bound. Give the receiver every member of a local Boolean vector space V for free on each of k independent copies. Give it unit and XOR. Suppose $q\notin V+\langle1\rangle$. Even forming just $\bigoplus_i q(z_i)$ requires **at least k** shared products. The inputs can be arbitrary finite alphabets and V may contain nonlinear functions.
+
+Choose a binary functional zero on V and unit and one on q by extending a basis. Its support U has even cardinality. Count one copy of each point of U, adding two copies of any one point if needed to make the total divisible by four. Every v in V has even weight on this multiset, q has odd weight. Thus the sum of the signs of v is divisible by four, whereas the sum of the signs of q is twice an odd integer. For the Cartesian product multiset, the sum on **any affine combination of all initial readings** factors, up to a possible minus sign. It is divisible by $4^k$. On the required sum of q's it is $2^k$ times an odd integer. Each binary product loses at most one power of two by the reverse sign expansion in [24.3](BODY.md). This proves the lemma. [Lean](Defect.lean) proves the divisibility implication for any additive integer test and any output in the shared-gate model. Construction of the multiset and the next dimension argument are written proofs.
+
+**Apply it to an arbitrary bank.** Let W be the entire demanded span including the unit. Restrict inputs outside a largest equal-column class to zero. The restricted image of W is exactly
+$$ E+\langle Q\rangle,\quad E=\langle1,V_1,\ldots,V_K\rangle,\quad Q=\bigoplus_{i=1}^K q(z_i). $$
+Indeed every row now vanishes or equals the single class answer at the selected future. All these answers and the baseline can be read at the terminal. Changing a single site generates V there. Give E away for the restricted computation.
+
+Let A be the final affine span of all wires in an s-product program for W. It includes W and has dimension at most $1+4m+s$. Project by restriction and then modulo E. The dimension of that image is at most $1+\dim A-\dim W\le 1+s-L$. This is a bound on the number of actual products needed on the restricted domain with E free. Process the restricted wires in order, replacing every wire dependent on the available span by a free combination. The operands of every later product remain available, and exactly the rank increases can require multiplication. Thus $K\le 1+s-L$ by the lemma. No claim about removing gates from the unrestricted program follows.
+
+**Actual witness.** For the four-turn alphabet use cells $(0,0,0,5,13,12,14,10)$. Every original question has odd weight on the last five cells and is zero on cell zero. Every difference therefore has even weight. The sum on q is six. [Exhaustion](defect.py) over all 8,192 elements of V gives sign sums 0, 4, 8 with multiplicities 2,560, 5,120, 512. The extra turn has a difference of score six, breaking the premise. The repetitions are integer coefficients in a proof. They describe no observed frequencies.
+
+For m parallel sites $B=2+13m$, $L=1+9m$. Both bounds now give $10m$, even though the dimension shortfall grows without bound. On two pairs the floor is 767 and the answer is 768. On two independent triples [the remaining interval](defect.json) is 1,658–1,659. Taking the sum of the single-class lower bounds for the excess is invalid, as the two pairs already show.

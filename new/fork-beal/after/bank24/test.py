@@ -97,6 +97,7 @@ def test():
     paths={k:t['path']for k,t in catalog.items()}
     paths['chain']=route([(0,1),(1,2)])
     paths['double']=route([(0,1)]*2)
+    paths['pairs']=route([(0,1),(0,1),(1,2),(1,2)])
     paths['tree']=route([(0,1),(1,2),(2,3),(3,4)])
     stats0={k:stats(path)for k,path in paths.items()}
     for name,p in paths.items():

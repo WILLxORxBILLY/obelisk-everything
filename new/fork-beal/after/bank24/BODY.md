@@ -1,6 +1,6 @@
 # 24.3 · One occupied cell charges the entire bank
 
-[Acquisition](core/README.md) · [Blueprint 28 `3](https://github.com/WILLxORxBILLY/obelisk-everything/blob/3715d7ccca74d20d581dd4c8623802b26e3f0c5d/new/blueprint-incidence/REPORT-28.md) · [Protected calculation](../../PROTECTED.md) · [Benchmarks](bench/README.md)
+[Acquisition](core/README.md) · [Blueprint 28 §3](https://github.com/WILLxORxBILLY/obelisk-everything/blob/3715d7ccca74d20d581dd4c8623802b26e3f0c5d/new/blueprint-incidence/REPORT-28.md) · [Protected calculation](../../PROTECTED.md) · [Benchmarks](bench/README.md)
 
 ## A general pruning theorem
 

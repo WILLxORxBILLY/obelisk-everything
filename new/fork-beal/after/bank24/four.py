@@ -44,7 +44,8 @@ def codes(C,R):
 def bound(path):
     C,R=scan(path);m=len(C);r=len(R)
     v=(1<<r)-1-4*m+sum(13**len(S)<<(r-len(S)) for S in subsets(C,r))
-    return v,v+int(len(set(C))<m),v+m-len(set(C))
+    sizes=list(Counter(C).values())
+    return v,v+max(sizes)-1,v+int(max(sizes)>1)+sum(max(k-2,0) for k in sizes)
 def eval4(path,Z):
     C,R=scan(path)
     for S,f,K,mask in codes(C,R):
@@ -66,17 +67,25 @@ def build(path,op):
         for f in product(range(13),repeat=len(S)):
             h=L[S[-1]][f[-1]]
             T[S,f]=h if len(S)==1 else op([T[S[:-1],f[:-1]]],[h])
-    # Assemble row basis by cancellation. Repeated sites outside the representatives
-    # pay a separate quadratic direction. All representative cross terms are free now.
-    rep={x:C.index(x) for x in C}
-    extras={i:op([raw[i][0]],[raw[i][3]])for i,x in enumerate(C) if i!=rep[x]}
+    # One shared correction for the first site of all repeated classes.
+    classes=[[i for i,x in enumerate(C) if x==h]for h in dict.fromkeys(C)]
+    def diagonal(J):
+        J=sorted(J)
+        assert len(J)==len({C[i]for i in J})>0
+        w=[op([raw[i][0]for i in J],[raw[i][3]for i in J])]
+        for i,j in combinations(J,2):w+=[T[(i,j),(0,3)],T[(i,j),(3,0)]]
+        return w
+    starts=[g[0] for g in classes if len(g)>1]
+    common=diagonal(starts)if starts else []
+    extra={i:diagonal([i])[0] for g in classes for i in g[2:]}
     H=[]
     for row in R:
-        I=list(indices(row));J=[i for i in I if i not in extras]
-        w=[op([raw[i][0]for i in J],[raw[i][3]for i in J])]
-        w+=[extras[i]for i in I if i in extras]
+        I=list(indices(row))
+        J=[g[int(g[0] in I)] if len(g)>1 else g[0]
+           for g in classes if len(g)>1 or g[0] in I]
+        w=common+diagonal(J)
+        w+=[extra[i]for i in I if i in extra]
         w+=[L[i][k]for i in I for k in indices(c)]
-        for i,j in combinations(J,2):w+=[T[(i,j),(0,3)],T[(i,j),(3,0)]]
         H.append(w)
     V=Span(R);outputs=[]
     for S in chain([()],subsets(C,len(R))):
@@ -111,9 +120,9 @@ def verify(path):
         assert linear(z)==t
     assert cost==bound(path)[2] and len(out)==bound(path)[0]+4*m
     print('four turns',C,'cells',16**m,'outputs',len(out),'rank floor, lower, paid',bound(path))
-def native(path,exe):
+def native(path,exe,name='Parallel'):
     C,R=scan(path);m=len(C);size=16**m
-    u=['model Parallel { case %d }'%size]
+    u=['model %s { case %d }'%(name,size)]
     for i in range(4*m):u.append('read x%d = '%i+array(k>>i&1 for k in range(size)))
     G=[]
     def op(x,y):
@@ -125,7 +134,7 @@ def native(path,exe):
     want=list(zip(*(eval4(path,[k>>(4*i)&15 for i in range(m)])for k in range(size))))
     u+=['read zero = other(x0,x0)','read target = '+array(want[0]),'prove force(zero,0,other(target,y0),0)',
         'prove force(zero,0,y0,"free")','refute covers(y0,x0)','prove covers('+array('y'+str(i)for i in range(len(out)))+',x0)']
-    val,r=run(exe,'Parallel','\n'.join(u)+'\n')
+    val,r=run(exe,name,'\n'.join(u)+'\n')
     assert all(tuple(val['y%d'%i])==t for i,t in enumerate(want))
     assert r['cost']['checker']==bound(path)[2]
     return r
@@ -135,7 +144,8 @@ if __name__=='__main__':
         print('local factors',net,'q = ad plus',c)
         for x in X.values():verify(x['path'])
         rec=native(X['double']['path'],Path(sys.argv[2]).resolve())
-        save('four.json',dict(local=net,truth=B.cols,correction=c,bills={k:bound(x['path'])for k,x in X.items()},native=rec))
+        tri=native(X['triple']['path'],Path(sys.argv[2]).resolve(),'Triple')
+        save('four.json',dict(triple=tri,local=net,truth=B.cols,correction=c,bills={k:bound(x['path'])for k,x in X.items()},native=rec))
     else:
         path=input();G=[]
         def emit(x,y):
