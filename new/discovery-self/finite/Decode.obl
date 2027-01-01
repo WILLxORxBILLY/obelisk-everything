@@ -1,0 +1,20 @@
+model Origin {
+ port [p,q]
+ compare = [2,1]
+}
+read index = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+read works = [0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0]
+read rev = [0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+read silent = [1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read accept = change(rev,silent)
+read nil = other(accept,accept)
+prove force(nil,0,accept,"free")
+prove force(rev,1,silent,"free")
+read six = [0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0]
+prove force(accept,1,six,1)
+prove force(accept,0,six,0)
+refute covers(rev,accept)
+refute covers(silent,accept)
+prove covers([rev,silent],accept)
+law = derive([rev,silent],accept)
+prove derive([rev,silent],accept)
