@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[**A connection can carry its own condition**](CONTACT.md) · [Five experiments](contact.html) · [Two graphs](REPORT-82.md) · [Compiler](REPORT-83.md) · [Linear path and gate](REPORT-84.md) · [Replay](CONTACT.md#replay)
+
 [**Can the continuing expression be the transported relationship?**](RESIDUAL.md) · [Interactive experiment](residual.html) · [Exact memory](REPORT-80.md) · [Two-factor theorem](REPORT-81.md) · [Replay](RESIDUAL.md#replay)
 
 [**Can otherness make refusal persist?**](REFUSAL.md) · [Interactive cuts](refusal.html) · [Nearest breach](REPORT-78.md) · [Release boundaries](REPORT-79.md)

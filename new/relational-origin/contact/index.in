@@ -1,0 +1,252 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a relationship can decide · Obelisk 82–84</title>
+<style>
+:root{--ink:#152b35;--paper:#f5f5f0;--sea:#006e67;--dim:#4b626b;--line:#c7d3d1;--lil:#623b9b;--heat:#a44b15}
+*{box-sizing:border-box}body{max-width:1260px;margin:0 auto;padding:25px clamp(12px,3vw,44px) 50px;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}header,nav,.bar,.row,.track,.bunch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row,header{justify-content:space-between}header,h3,.cap{font:700 12px/1.45 ui-monospace,monospace;letter-spacing:1.2px;text-transform:uppercase}header{border-bottom:1px solid var(--ink);padding:0 0 12px}h1,h2{font:normal clamp(36px,5vw,66px)/1.11 Georgia,serif;letter-spacing:-.033em;margin:22px 0 10px}h2{font-size:clamp(28px,3vw,42px)}p{color:var(--dim);max-width:85ch;margin:10px 0}p.deck{font-size:18px}h3{margin:4px 0;color:var(--sea)}a{color:var(--sea)}section{border-top:1px solid var(--ink);margin-top:28px}button,select,nav a{font:600 14px/1.3 ui-monospace,monospace;border-radius:6px;border:1px solid #aabeba;background:white;color:var(--ink);min-height:38px;padding:8px 11px;max-width:100%;cursor:pointer;text-decoration:none}nav{margin:18px 0}button:hover,select:hover,nav a:hover{border-color:#172f35;background:#e4f1ed}button[aria-pressed=true],.solid,nav a:first-child{background:var(--ink);color:white}.solid:hover,nav a:first-child:hover{background:var(--sea)}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7276fc;outline-offset:2px}label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--dim)}.bar{margin:18px 0}.track{padding:10px 0;flex-wrap:wrap}.track input{accent-color:var(--sea);min-width:60px;flex:1;width:90px}.track output{min-width:58px;font:600 16px monospace}.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:14px}.panel{padding:18px;border:1px solid var(--line);border-radius:12px;min-width:0;background:white}.panel p,.detail{font-size:14px}.frame{background:#edf2f1;border-left:3px solid var(--sea);padding:13px 14px;color:var(--ink);margin:10px 0;font-size:15px}.metric{font:600 clamp(21px,3vw,31px) monospace}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.keys button{font-size:15px;padding:7px 3px}.keys button[aria-pressed=true]{background:var(--lil)}#calls{display:flex;flex-wrap:wrap;gap:5px}#calls button{padding:5px 8px;border-color:var(--line);font-size:13px}#calls .cold{border-style:dashed;color:var(--dim)}#calls button[aria-pressed=true]{color:white;background:var(--lil)}#pick{max-width:100%}svg{width:100%;height:auto;display:block}svg text{font-family:"DejaVu Sans",sans-serif}#table{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}#table button{padding:7px 4px}#table button small{display:block;color:inherit;font-size:13px;font-weight:400}#table button[aria-pressed=true]{background:var(--sea)}#compare button[aria-pressed=true]{background:#904314}.tip{color:var(--dim);font-size:13px}#connect,#compare{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:14px}#connect button,#compare button{padding:5px;font-size:13px}#connect button[aria-pressed=true]{background:var(--sea)}.textline{padding-top:10px;border-top:1px solid var(--line);margin:12px 0 5px}.detail{color:var(--dim)}.big{font-size:18px;color:var(--ink)}footer{font-size:13px;color:var(--dim);margin-top:25px}.sub{color:var(--lil);font-weight:650}.gap{margin:14px 0}.mini{padding:5px 8px;font-size:13px}#linecut{flex:1}.data{font-variant-numeric:tabular-nums}.mono{font:600 14px monospace;word-break:break-word}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.panel{padding:12px}.bar{gap:8px}nav a{padding:7px;font-size:12px}.track{gap:5px}.track button{padding:7px 9px}header{font-size:11px}h3{font-size:11px}.panel p{font-size:14px}button,select{font-size:13px}}
+</style></head>
+<body>
+<header><span>Obelisk &nbsp; / &nbsp; Relational origin</span><span>82 — 84 &nbsp; · &nbsp; Contact experiments</span></header>
+<h1>How a relationship can decide</h1>
+<p class="deck">A contact can create a comparison that controls the next contact. Follow the temporary changes, then test what survives when the original occupants must be restored.</p>
+<nav><a href="#gate">01 &nbsp; Eight calls</a><a href="#net">02 &nbsp; Two graphs</a><a href="#line">03 &nbsp; Original eight</a><a href="#trit">04 &nbsp; All predicates</a><a href="#price">05 &nbsp; Cost</a></nav>
+<section id="gate"><h2>The double hit that must leave no change</h2>
+<p>A is an offered actor. The two residents L and R represent the signed target X = LR. A must act on the positive side when exactly one responds. If both respond, two direct writes could reverse the product sign. This program opens a temporary connection and restores the rejected case.</p>
+<div class="bar"><label>Bank <select id="bank"><option>E</option><option>U</option></select></label><label>Replies <select id="bits"><option>11</option><option>00</option><option>10</option><option>01</option></select></label><label>Cut and actor <select id="pick"></select></label>
+<label>Program <select id="mode"><option value="bridge">8 · A held</option><option value="spokes">8 · Two spokes</option><option value="gate">10 · A² = +1</option><option value="forward">12 · Forward only</option></select></label></div>
+<div class="grid"><div class="panel"><div class="row"><h3>Current roles and positive pairs</h3><button class="mini" id="save">Save SVG</button></div>
+<svg id="triangle" viewBox="0 0 520 345" role="img" aria-label="Three current signed operands with positive and silent comparisons"></svg>
+<div class="track"><button id="prev" aria-label="Previous contact">←</button><button class="solid" id="play">Play</button><button id="next" aria-label="Next contact">→</button><input aria-label="Completed contacts" id="step" type="range" min="0" value="1"><output id="pos"></output></div>
+<p id="stat" role="status"></p></div>
+<div class="panel"><h3>One program for all four cases</h3>
+<div id="calls" class="gap"></div>
+<p>Pick a call to advance to its result. The plus or minus selects the actor or its inverse. A dashed button is a miss. The letters denote current roles.</p>
+<svg id="sheet" viewBox="0 0 480 183" role="img" aria-label="Hit and miss strings for all four possible comparison inputs"></svg>
+<div class="frame" id="result"></div>
+<div class="row"><button id="start">Start</button><button id="end">Terminal cut</button><button id="reset">Reset case</button></div>
+<p class="tip">The prefix label is the prior hit word from 128. At an intermediate cut the two slots need not supply a finished product. A rejection promises the final state only.</p></div></div>
+</section>
+<section id="net"><h2>Which edges can ever work?</h2>
+<p>Choose the permitted pairs and the positive comparisons independently. Two groups merge when there is a permission across them and a positive comparison across them. The edges may differ. The same two tables also drive an independent exhaustive search for a shortest sequence.</p>
+<div class="bar"><button id="cycle">Universal cycle</button><button id="dead">Connected but stuck</button><button id="five">Five roles</button><button id="empty">Clear permissions</button></div>
+<div class="grid"><div class="panel"><div class="row"><h3 id="nettitle">Five roles</h3><span class="tip" id="orbits"></span></div>
+<svg id="network" viewBox="0 0 520 336" role="img" aria-label="Two graphs over the same labeled vertices"></svg>
+<div class="track"><button id="np" aria-label="Back one network step">←</button><input id="nstep" aria-label="Network experiment step" type="range" min="0"><button id="nn" aria-label="Next network step">→</button><output id="npos"></output></div>
+<p class="mono" id="npath"></p><p class="tip">The search ends at the first live spanning forest with the predicted components. It does not assume that the attempted path is physically issued.</p></div>
+<div class="panel"><h3>Permitted pairs D</h3><div id="connect"></div><h3>Initial positives G</h3><div id="compare"></div>
+<div id="answer" class="frame"></div><p id="universal"></p><p>Universal means that any connected comparison table can be brought to a connected live cut on this menu. A disconnected graph of missing permissions is the exact test.</p></div></div></section>
+<section id="line"><h2>Two banks, one six-contact opening</h2>
+<p>Before either junction opens, the same adjacent calls work on both original preparations. All seven permissions on the line are supplied here. Their simultaneous positive availability is earned. Continue beyond six to undo the opening.</p>
+<div class="panel"><svg id="chain" viewBox="0 0 920 327" role="img" aria-label="Two signed banks on the line before and after six contacts"></svg>
+<div class="track"><button id="lp" aria-label="Back one line call">←</button><input id="linecut" type="range" min="0" max="12" value="6" aria-label="Line contact number"><button id="ln" aria-label="Next line call">→</button><output id="lpos"></output></div>
+<div class="row"><button id="zero">Entry</button><button id="six">All seven positive</button><button id="twelve">Restored</button></div>
+<p id="lineinfo"></p></div></section>
+<section id="trit"><h2>Program a decision with one changing role</h2>
+<p>Set a three-input truth table. The program uses only a source A and controls 1, 2 and 3 acting on the same prepared destination T. The source hits T initially. Change an input to replay the identical word on a different set of relations.</p>
+<div class="bar"><button id="and">AND</button><button id="major">Majority</button><button id="parity">Parity</button><button id="complement">Invert outputs</button></div>
+<div class="grid"><div class="panel"><h3>Truth table · click to flip a result</h3><div id="table" class="gap"></div>
+<h3>Input in order 1, 2, 3</h3><div class="keys gap" id="inputs"></div>
+<h3>Nonzero ternary coefficients</h3><div id="coeff" class="mono gap"></div><p id="cost"></p>
+<button id="wordfile">Save call list</button></div>
+<div class="panel"><div class="row"><h3>Three response states</h3><span class="tip" id="state"></span></div>
+<svg id="trits" viewBox="0 0 480 245" role="img" aria-label="Transition history of the three-state projection"></svg>
+<div class="track"><button id="tp" aria-label="Previous call">←</button><input id="scan" type="range" min="0" aria-label="Read-only program step"><button id="tn" aria-label="Next call">→</button><output id="tpos"></output></div>
+<div id="diagnosis" class="frame"></div><p id="reuse"></p></div></div>
+</section>
+<section id="price"><h2>The price of holding every control still</h2>
+<div class="grid"><div class="panel"><h3>AND · attempted contacts · log scale</h3><svg id="costplot" viewBox="0 0 520 315" role="img" aria-label="Fixed controls require at least two to the n plus one minus one contacts versus four n plus one along a mutable path"></svg>
+<div class="track"><span>Inputs</span><input id="size" aria-label="Number of controls" type="range" min="1" max="20" value="12"><output id="count"></output></div></div>
+<div class="panel"><h3>One destination, two access contracts</h3>
+<div id="numbers"></div><p>The fixed row is a lower bound on every admissible word. The path length is attained and exact with one destination contact, independent input grades and inverse commands. Temporary changes are reversed.</p>
+<h3 class="textline">Disable a comparison</h3><div class="bar"><label>First cold control <select id="failure"></select></label></div>
+<svg id="carrier" viewBox="0 0 450 108" role="img" aria-label="Path of the transmitted actor"></svg><p id="pass"></p></div></div></section>
+<footer>Obelisk · Origin 82–84. This laboratory evaluates declared pair operations. It provides no fresh identity, global measurement, scheduler or guarantee of occurrence. All playback is driven by reader controls. Representative signs start positive. The projections, signed arithmetic and physical rights have separate hypotheses in the accompanying reports.</footer>
+<script>
+"use strict";
+const G=@GATES@, lines=@LINE@,words=@WORDS@;
+const $=s=>document.getElementById(s), ink='#152b35',sea='#006e67',lil='#623b9b',rust='#a44b15',dim='#4b626b',rule='#c7d3d1',pale='#e3eeea',warm='#fff0dd';
+const tt=(x,y,t,s=14,f=ink,w=400,a="start")=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" font-weight="${w}" text-anchor="${a}">${t}</text>`;
+const dot=(x,y,r,f,c='none',sw=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${c}" stroke-width="${sw}"/>`;
+const rect=(x,y,w,h,f,r=5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const seg=(x,y,u,v,c,t=2,d='none')=>`<path d="M${x} ${y} L${u} ${v}" stroke="${c}" fill="none" stroke-width="${t}" stroke-dasharray="${d}" stroke-linecap="round"/>`;
+function button(label,fn,on=false){const b=document.createElement('button');b.textContent=label;b.onclick=fn;b.setAttribute('aria-pressed',on);return b}
+const fmt=n=>n<0?'−'+(-n):'+'+n,limit=(x,m)=>Math.min(m,Math.max(0,x)),sum=a=>a.reduce((i,j)=>i+j,0),range=n=>Array.from({length:n},(_,i)=>i);
+function download(data,name,mime){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:mime}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+let rec,acts,k=0,timer=null;
+function triangle(row,mode,i){
+ let q=row.modes[mode],s=i?q[i-1]:row.initial,c=s.cmd||'',h='',pt=[[260,66],[97,230],[423,230]];
+ [[0,1],[0,2],[1,2]].forEach(([j,l],n)=>{
+  let [x,y]=pt[j],[u,v]=pt[l],a=s.edges[n],color=a?sea:'#94a6aa',mx=(x+u)/2,my=(y+v)/2;
+  if(c.includes('ALR'[j])&&c.includes('ALR'[l]))h+=seg(x,y,u,v,'#eae1f7',18)
+  h+=seg(x,y,u,v,color,a?5:2,a?'none':'6 7')+dot(mx,my,16,'white',color,1.3)+tt(mx,my+6,a,17,a?sea:dim,700,'middle')
+ })
+ pt.forEach(([x,y],j)=>{
+  let label='ALR'[j],col=[ink,lil,rust][j];
+  if(c[1]===label)h+=dot(x,y,49,'none',s.hit?lil:rule,3);
+  h+=dot(x,y,42,col)+tt(x,y-6,label,16,'white',600,'middle')+tt(x,y+17,fmt(s.roles[j]),18,'white',700,'middle')
+ })
+ h+=tt(12,22,'CUT '+i+' / '+q.length,14,dim,700)+tt(508,22,i?c[0]+' → '+c[1]+'   '+(s.hit?'HIT':'MISS'):'ENTRY',14,i&&s.hit?sea:dim,700,'end');
+ h+=seg(12,298,508,298,rule,1)+tt(12,328,'LR '+fmt(s.x),19,ink,700)+tt(508,328,i===0?'Initial packed state':i===q.length?'Public return':'Intermediate product',15,dim,500,'end');
+ return h
+}
+function table(mode,sel,step){
+ let h='',w=G.E[0].modes[mode].length,d=356/w;
+ h+=tt(4,16,'(L,R)',13,dim,600)+tt(473,16,'Hits',13,dim,600,'end');
+ for(let j=0;j<w;j++)h+=tt(63+d*(j+.5),16,j+1,12,dim,500,'middle');
+ ['00','01','10','11'].forEach((v,i)=>{
+  let z=G.E.find(a=>a.bits===v).modes[mode],y=38+i*37;
+  if(sel===v)h+=rect(0,y-16,480,34,'#f0ebf8');
+  h+=tt(13,y+6,v,16,ink,700)+tt(464,y+6,sum(z.map(a=>a.hit)),16,ink,700,'end');
+  z.forEach((a,j)=>{let x=63+d*(j+.5);if(step===j+1&&sel===v)h+=dot(x,y,14,'none',lil,2);h+=dot(x,y,9,a.hit?sea:'white',a.hit?sea:'#a5b6bc')})
+ });return h
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function show(i){
+ k=limit(i,acts.length);$('step').value=k;$('pos').value=k+' / '+acts.length;$('prev').disabled=!k;$('next').disabled=k===acts.length;
+ $('triangle').innerHTML=triangle(rec,$('mode').value,k);$('sheet').innerHTML=table($('mode').value,rec.bits,k);
+ $('calls').replaceChildren(...acts.map((a,i)=>{let b=button(a.cmd,()=>{stop();show(i+1)},i+1===k);if(!a.hit)b.className='cold';return b}));
+ $('stat').textContent=k?acts[k-1].cmd+'   ·   '+(acts[k-1].hit?'Positive contact. Omitting it alters the signed endpoint.':'Silent. Omitting this attempted call is invisible at return.'):'Initial roles. A is the offered actor at this cut.';
+ let dest=rec.wanted,now=k?acts[k-1]:rec.initial;
+ $('result').textContent='Completed '+sum(acts.slice(0,k).map(a=>a.hit))+' positive writes. L–R now reads '+now.edges[2]+'. '+(rec.bits==='11'?'Both triggers were positive. ':rec.bits==='00'?'Both triggers were silent. ':'Exactly one side must respond. ')+'Required return is '+dest.roles.map(fmt).join(' / ')+'.';
+}
+function select(i=0){stop();rec=G[$('bank').value][+$('pick').value];acts=rec.modes[$('mode').value];$('step').max=acts.length;show(i)}
+function choose(){
+ let options=G[$('bank').value].filter(v=>v.bits===$('bits').value);
+ $('pick').replaceChildren(...options.map((v,i)=>new Option((i+1)+' · '+(v.history||'entry')+' / '+v.actor,v.xid)));
+ select(1)
+}
+$('reset').onclick=()=>{$('bank').value='E';$('bits').value='11';$('mode').value='bridge';choose()};
+$('bank').onchange=$('bits').onchange=choose;$('pick').onchange=$('mode').onchange=()=>select(1);
+$('step').oninput=()=>{stop();show(+$('step').value)};
+for(let [id,d] of [['prev',-1],['next',1],['start',-50],['end',50]])$(id).onclick=()=>{stop();show(k+d)};
+$('play').onclick=()=>{if(timer){stop();return}if(k===acts.length)show(0);$('play').textContent='Pause';timer=setInterval(()=>{show(k+1);if(k===acts.length)stop()},900)}
+$('save').onclick=()=>download('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 388" width="1040" height="776" font-family="DejaVu Sans,sans-serif">'+rect(0,0,520,388,'white')+$('triangle').innerHTML+tt(12,367,$('bank').value+' / '+(rec.history||'entry')+' · actor '+rec.actor+' · '+$('mode').value+' · '+rec.bits,15)+'</svg>','contact.svg','image/svg+xml');
+let n,D,g,edges,states,predicted;
+function pairs(n){let out=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)out.push([i,j]);return out}
+function bit(i,j,n){return 1<<(Math.min(i,j)*(2*n-Math.min(i,j)-1)/2+Math.abs(i-j)-1)}
+function join(d,b){
+ let c=range(n),across=(a,v,h)=>edges.some(([i,j],u)=>(h>>u&1)&&((c[i]===a&&c[j]===v)||(c[j]===a&&c[i]===v)));
+ while(true){let f=edges.find(([i,j])=>c[i]!==c[j]&&across(c[i],c[j],d)&&across(c[i],c[j],b));if(!f)return c;
+ let [i,j]=f;c=c.map(x=>x===c[j]?c[i]:x)}
+}
+function count(c){return new Set(c).size}
+function plan(d,b){
+ let target=count(join(d,b)),ss=[{g:b,w:[]}],seen=new Set([b]);
+ for(let row of ss){
+  if(count(join(d&row.g,d&row.g))===target)return [row.w,seen.size];
+  for(let [x,y]of edges)for(let [i,j]of [[x,y],[y,x]]){
+   if(!(d&row.g&bit(i,j,n)))continue;
+   let v=row.g;for(let k of range(n))if(i!==k&&j!==k&&row.g&bit(i,k,n))v^=bit(j,k,n);
+   if(!seen.has(v)){seen.add(v);ss.push({g:v,w:row.w.concat([{g:v,i,j}])})}
+  }
+ }throw Error('inconsistent closure')
+}
+function network(b){
+ let h='';
+ for(let i=0;i<2;i++){
+  let cx=130+260*i,cy=153;
+  h+=tt(cx,23,i?'Current positives G':'Permissions D',15,ink,700,'middle');
+  let pt=range(n).map(t=>[cx+98*Math.sin(t*2*Math.PI/n),cy-98*Math.cos(t*2*Math.PI/n)]);
+  edges.forEach(([x,y],j)=>{if(!((i?b:D)>>j&1))return;
+    let live=D&b&(1<<j);h+=seg(...pt[x],...pt[y],live?lil:(i?rust:sea),live?5:3)
+  });pt.forEach(([x,y],j)=>{h+=dot(x,y,18,ink)+tt(x,y+6,j,16,'white',600,'middle')})
+ }
+ h+=seg(260,36,260,268,rule,1)+dot(20,299,7,lil)+tt(37,305,'Purple edges are positive and permitted at this cut.',15);
+ return h
+}
+function netstep(i){
+ let m=states.length;i=limit(i,m);$('nstep').value=i;$('npos').value=i+' / '+m;$('network').innerHTML=network(i?states[i-1].g:g);
+ $('npath').textContent=states.map((s,j)=>(j===i-1?'[':'')+s.i+'→'+s.j+(j===i-1?']':'')).join('   ')||'Already at maximum connectivity';
+ $('np').disabled=!i;$('nn').disabled=i===m
+}
+function solve(){
+ let [steps,num]=plan(D,g);states=steps;predicted=join(D,g);
+ let blocks=[...new Set(predicted)].map(k=>'{'+range(n).filter(i=>predicted[i]===k).join(', ')+'}');
+ $('nettitle').textContent=n+' roles';$('orbits').textContent=num+' states examined';
+ $('nstep').max=steps.length;netstep(0);
+ $('answer').textContent='Best live partition   '+blocks.join('  ')+'   ·   shortest route '+steps.length+' hits.';
+ $('universal').textContent=count(join(~D,~D))>1?'Universal. The missing pairs form a disconnected graph.':'Not universal. The missing pairs contain a spanning tree. That tree alone can serve as a completely blocked input.';
+ for(let id of ['connect','compare'])$(id).replaceChildren(...edges.map(([x,y],j)=>button(x+'–'+y,()=>{if(id==='connect')D^=1<<j;else g^=1<<j;solve()},!!((id==='connect'?D:g)>>j&1))))
+}
+function preset(m,a,b){n=m;edges=pairs(n);D=a;g=b;solve()}
+$('cycle').onclick=()=>preset(4,45,23);$('dead').onclick=()=>preset(4,41,22);$('five').onclick=()=>preset(5,657,106);$('empty').onclick=()=>{D=0;solve()};
+$('nstep').oninput=()=>netstep(+$('nstep').value);$('np').onclick=()=>netstep(+$('nstep').value-1);$('nn').onclick=()=>netstep(+$('nstep').value+1);
+function lineSvg(t){
+ let h='';['E','U'].forEach((bank,j)=>{
+  let v=lines[bank][t],y=70+j*136;h+=tt(13,y+8,bank,24,ink,700)
+  for(let i=0;i<7;i++){let x=92+109*i,b=v.g&bit(i,i+1,8);if(v.cmd&&Math.min(...v.cmd.slice(0,2))===i)h+=seg(x,y,x+109,y,'#ebe2f6',19);
+    h+=seg(x,y,x+109,y,b?sea:'#93a8a7',b?5:2,b?'none':'6 6') }
+  v.values.forEach((q,i)=>{let x=92+109*i;h+=dot(x,y,32,v.cmd&&v.cmd[1]===i?lil:ink)+tt(x,y+6,fmt(q),17,'white',600,'middle')+tt(x,y+57,i,16,dim,500,'middle')})
+ });
+ h+=seg(12,279,907,279,rule,1)+tt(12,309,'Solid = live    /    dashed = silent    /    violet = recipient of last write',17,dim)+tt(905,309,'CUT '+t,17,ink,700,'end');return h
+}
+function lineStep(i){
+ i=limit(i,12);$('linecut').value=i;$('lpos').value=i+' / 12';$('chain').innerHTML=lineSvg(i);
+ let c=lines.E[i].cmd;$('lineinfo').textContent=(i?(i>6?'Undo ':'Open ')+c[0]+' → '+c[1]+'. ':'Initial adjacency. ')+['E','U'].map(t=>t+' has '+range(7).filter(x=>lines[t][i].g&bit(x,x+1,8)).length+' live edges').join(' and ')+'.'
+}
+for(let [id,d]of [['lp',-1],['ln',1],['zero',0],['six',6],['twelve',12]])$(id).onclick=()=>lineStep(Math.abs(d)===1?+$('linecut').value+d:d);
+$('linecut').oninput=()=>lineStep(+$('linecut').value);
+let mask=128,hot=7,trajectory,canReuse;
+function binary(i){return i.toString(2).padStart(3,'0').split('').reverse().join('')}
+function walkT(m,r){
+ let z=0,q=[0];for(let [i]of words[m]){z=i?((r>>(i-1)&1)?[0,2,1][z]:z):[1,0,2][z];q.push(z)}return q
+}
+function coeffs(m){
+ return range(8).map(i=>{let x=sum(range(8).map(j=>(m>>j&1)*(sum(binary(i&j).split('').map(Number))%2?-1:1)));return [0,-1,1][(x%3+3)%3]})
+}
+function tritSvg(i){
+ let h='';for(let k=0;k<3;k++){
+ let x=68+k*171,y=60,b=k===trajectory[i];
+ if(k<2)h+=seg(x,y,x+171,y,rule,2)+tt(x+85,46,k?'Hot leaf':'A',14,dim,600,'middle');
+ h+=dot(x,y,30,b?lil:'white',lil,2)+tt(x,y+7,k,22,b?'white':lil,700,'middle')+tt(x,y+55,['Base','After A','A silent'][k],14,ink,600,'middle')
+ }
+ for(let k=0;k<3;k++)h+=tt(6,222-33*k,k,14,dim)+seg(30,217-33*k,464,217-33*k,rule,1)
+ let xs=j=>30+j*434/Math.max(1,trajectory.length-1),ys=j=>217-trajectory[j]*33;
+ for(let j=1;j<trajectory.length;j++)h+=seg(xs(j-1),ys(j-1),xs(j),ys(j),j>i?'#b3c5c2':sea,1.8)
+ h+=dot(xs(i),ys(i),6,lil,'white',1);return h
+}
+function scan(i){
+ i=limit(i,trajectory.length-1);$('scan').value=i;$('tpos').value=i+' / '+(trajectory.length-1);
+ $('trits').innerHTML=tritSvg(i);$('state').textContent='z = '+trajectory[i];
+ let q=words[mask][i-1];$('diagnosis').textContent=(q?'Last actor '+(q[0]||'A')+(q[2]?'⁻¹':'')+'. ':'Entry. ')+'The terminal projection is '+trajectory.at(-1)+'. The required signed result is '+(mask>>hot&1?'TA.':'T.')+' Only the end is certified as clean.'
+}
+function edit(m){
+ mask=m;trajectory=walkT(mask,hot);$('table').replaceChildren(...range(8).map(i=>{let b=button('',()=>edit(mask^(1<<i)),!!(mask>>i&1));b.innerHTML='<small>'+binary(i)+'</small>'+(mask>>i&1);return b}));
+ $('inputs').replaceChildren(...range(8).map(i=>button(binary(i),()=>{hot=i;edit(mask)},i===hot)));
+ let c=coeffs(m),s=c.filter(x=>x).length;$('coeff').textContent=c.map((a,i)=>a?(a>0?'+':'−')+' χ['+binary(i)+']':'').filter(x=>x).join('   ')||'0';
+ $('cost').textContent='At least '+s+' A calls. The compiled example has '+words[m].length+' total calls, including cleanup. The list is not optimized.';
+ canReuse=range(8).every(i=>((mask>>i&1)===((mask&1)^range(3).reduce((x,j)=>x^((i>>j&1)*((m>>(1<<j)&1)^(m&1))),0))));
+ $('reuse').textContent=canReuse?'Affine. There is also a separate grade program for both starting values.':'Nonlinear. No fixed word in this menu can cleanly toggle both possible grade endpoints according to this table.';
+ $('scan').max=words[m].length;scan(words[m].length)
+}
+$('scan').oninput=()=>scan(+$('scan').value);$('tp').onclick=()=>scan(+$('scan').value-1);$('tn').onclick=()=>scan(+$('scan').value+1);
+$('and').onclick=()=>edit(128);$('major').onclick=()=>edit(232);$('parity').onclick=()=>edit(150);$('complement').onclick=()=>edit(255-mask);
+$('wordfile').onclick=()=>download(JSON.stringify({table:range(8).map(i=>[binary(i),mask>>i&1]),commands:words[mask].map(([i,j,e])=>[i||'A','destination',e?'-':'+'])},null,2),'turn-list.json','application/json');
+function priceSvg(n){
+ let h='',x=i=>58+(i-1)*23,y=v=>244-10*Math.log2(v);
+ for(let u of [0,5,10,15,20])h+=seg(58,y(2**u),501,y(2**u),rule,1)+tt(49,y(2**u)+5,2**u,12,dim,400,'end');
+ for(let i of [1,5,10,15,20])h+=tt(x(i),267,i,13,dim,500,'middle')
+ h+=seg(x(n),26,x(n),244,ink,1,'3 6');
+ [i=>2**(i+1)-1,i=>4*i+1].forEach((f,j)=>{let c=j?sea:lil;
+ for(let i=2;i<=20;i++)h+=seg(x(i-1),y(f(i-1)),x(i),y(f(i)),c,3);
+ h+=dot(x(n),y(f(n)),6,c,'white')+dot(65+251*j,297,6,c)+tt(79+251*j,302,j?'Restored path':'Fixed lower bound',14,ink,600)
+ });return h
+}
+function price(){
+ let s=+$('size').value;$('count').value=s;$('costplot').innerHTML=priceSvg(s);
+ $('numbers').innerHTML='<div class="textline">Fixed controls · at least</div><div class="metric" style="color:'+lil+'">'+(2**(s+1)-1).toLocaleString('en-US')+'</div><div class="textline">Restored path · one offer to T</div><div class="metric" style="color:'+sea+'">'+(4*s+1)+'</div>';
+ $('failure').replaceChildren(new Option('None',0),...range(s).map(i=>new Option('Control '+(i+1),i+1)));relay()
+}
+function relay(){
+ let s=+$('size').value,b=+$('failure').value,h='';
+ let x=i=>18+414*i/(s+1);
+ for(let i=1;i<=s+1;i++){let a=!b||i<b;h+=seg(x(i-1),48,x(i),48,a?sea:rule,4)}
+ for(let i=0;i<=s+1;i++){
+ let a=!b||i<b;h+=dot(x(i),48,Math.min(14,163/(s+1)),i===b&&b?rust:a?sea:'#cbd6d7')+tt(x(i),81,i===0?'A':i===s+1?'T':i,12,ink,500,'middle')
+ }
+ $('carrier').innerHTML=h;$('pass').textContent=b?'The handoff stops at control '+b+'. Later controls are mutually silent. T stays fixed.':'The offered source reaches the last control, up to inversion. The selected orientation delivers TA. All controls return.'
+}
+$('size').oninput=price;$('failure').onchange=relay;
+choose();$('cycle').click();lineStep(6);edit(128);price()
+</script></body></html>
