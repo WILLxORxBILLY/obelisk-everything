@@ -1,0 +1,16 @@
+model Limits {
+ port [x,y]
+ compare = [2,1]
+}
+read a = [0,1,0,1,0,1,0,1]
+read b = [0,0,1,1,0,0,1,1]
+read c = [0,0,0,0,1,1,1,1]
+read goal = [0,0,0,1,0,1,1,1]
+read zero = other(a,a)
+read left = other(a,change(other(a,b),other(a,c)))
+read right = other(change(a,b),change(c,other(a,b)))
+prove force(zero,0,other(left,goal),0)
+prove force(zero,0,other(right,goal),0)
+prove covers([a,b,c],goal)
+refute covers([a,b],goal)
+law = derive([a,b,c],goal)

@@ -1,0 +1,10 @@
+model Limits {
+ port [x,y]
+ compare = [2,1]
+}
+read p = [0,0]
+read q = [0,1]
+read z = other(q,q)
+prove covers(z,p)
+refute covers(z,q)
+local = force(z,0,q)
