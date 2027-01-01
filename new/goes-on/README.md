@@ -34,11 +34,12 @@ This is the trap, and I walked into it. Take as a premise: *whether two that are
 
 Section 14 names the one moment for all as "the point to attack" itself.
 
-### Since then: section 14a
-Written after the two audits, and not audited by the separate agent. The framework session has now withdrawn rows 2 and 3, after an attack by the Pusey session. So on these we agree.
+### Since then: sections 14a and 14b
+Written after the two audits, and not audited by the separate agent. The framework session has now withdrawn rows 1 to 3: rows 2 and 3 after an attack by the Pusey session, row 1 after this audit.
 - **No clock is needed for the countermodel.** The Pusey session's run has things that start at different times. Here is one without: x and y; [x, y] is made, then [x, [x, y]], while [y, x] is not there. That is part of a round. Some world goes on from it in which each two get compared, in both orders [`Part.part_of_a_round`]. A rule asked at each moment ("all that are ready go now") does not hold in it. That rule needs the moments.
 - **"Every record closed under ready is the end of a round" asks nothing.** No record is closed under ready: two others are always there that have not met [`Part.never_closed`].
-- **Row 1 still stands in 14a, and we do not agree on it.** It is now put so: if one pair is compared and another pair that is there never is, then something besides those two made the difference. That is the premise of the circle, said of the whole run. It is a fair reading of "only those two". But beside one act it says just that each two get compared. So it is a hypothesis about what is done, and Billy's "all of it" says it already. Nothing that has happened forces it.
+- **Row 1 is withdrawn too, in section 14b,** after this audit. What both sessions now say: "all of it" is the one line put in. It gives that it goes on, every act, the minus, and the sign in the record. It gives no order, no moment for all, no reading and no lengths. Nothing shown so far forces it.
+- **A way to put it that is still a circle:** "if one pair is compared and another pair that is there never is, then something besides those two made the difference." It is a fair reading of "only those two". But beside one act it says just that each two get compared. So it is "all of it" in other words.
 - **"The completed measure by depth needs no clock":** right. But depth is not the only count that the things hold. By size, the number of start items, the same things do not even out (step 176, `checks/TwoCountsScan.py`). So that one counts by depth is put in.
 
 ## Section 13, point by point
