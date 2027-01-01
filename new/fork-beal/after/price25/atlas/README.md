@@ -1,0 +1,17 @@
+# Report 25 · Two triples, one bank
+
+Open [index.html](index.html) offline. All data for the controls are embedded. The links to proof notes, CSV and native source need the repository paths. No data go to a server.
+
+* [Product bill](price.png). The 41 by 41 matrix indexes a basis of **functions**. It does not plot input frequencies. Every square has the same area. Color distinguishes roles. Choose a row and column or click a square for its value on the six captured cells. Except for the free unit the corresponding native output has index `41 × row + column − 1`. The bill uses the particular [compiler](../pair.py). Only its total is asserted to be optimal.
+* [Six histories](live.png). Select a spelling and future per site. Expand the route and trace to see the spelling indices, register actions, cells, masks and fold columns used in the simulation. The two collision buttons keep the original capture and change a single local future. Choose a diagonal for its two factors and correction. Native row loading selects a pivot triple on each side and a representative spelling for each tap pattern. It does not reconstruct the actual history. Native tests use 1,681 **inputs**. The [full independent check](../full.log) covers all 16,777,216 tap patterns.
+* [Class sizes](sizes.png). Select a cell of the integer gap table for the rank-two bill and disjoint recoveries. For the larger size k and smaller size ℓ the unrestricted lower bound exceeds the dimension floor by at least k − 1, strengthened to k when k = ℓ ≥ 3 by [two-axis rigidity](../PAIR.md). The upper excess is k + ⌈ℓ/2⌉ − 2 by [the code construction](../CODES.md). The endpoints in [bounds.csv](bounds.csv) agree for 33 of 136 pairs through 16. Positive entries are widths of these specific proved intervals. The diagonal lower bound alone does not exclude other nonlinear circuits.
+
+## Reproduction
+
+Run `bash replay.sh` in the study checkout with Python 3, Python Playwright and Chromium at `/usr/bin/chromium`. The test compares bytes with the archived PNGs, which requires matching browser and font versions. To regenerate on another renderer run `python3 -IB build.py --write` then `python3 -IB render.py --write` in a copy and inspect the logs before replacing reference hashes.
+
+[build.py](build.py) imports the [four-turn analysis](../../bank24/four.py), reconstructs the route, checks calibration, contrast masks and masks of all 60 turn representatives, derives the 41 pivot triples, and cross-checks the [receipt](../certificate.json) including the SHA-256 of [TwoTriples.obl](../TwoTriples.obl). [data.json](data.json) records input hashes, words, register actions, correction circuit, output columns and diagonal positions. [page.html](page.html) is the template.
+
+[render.py](render.py) loads the exact generated HTML in Chromium, compares the three plates, checks the product and direction counts, six viewport widths down to 320 pixels, 2,640 spelling/turn pairs, 64 sign corners, a separating turn and six probes of native rows against the 24 raw inputs and independent target. It verifies all 136 displayed codes and intervals against integer calculations. Tables scroll locally on narrow displays. See [build.log](build.log) and [render.log](render.log).
+
+The atlas checks the arithmetic and interface. The lower bound requires the [proof](../PAIR.md). The [arithmetic reversal](../derivative/README.md) explains why one of the tests alone cannot certify that bound. This visualization makes no timing, sampling or enactment claim.

@@ -1,0 +1,171 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two triples · The price of the four-turn bank</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f4;color:#122f42;font:16px/1.5 system-ui;font-variant-numeric:tabular-nums}header{background:#102e40;color:white}main,nav,footer{width:min(1210px,96vw);margin:auto}nav,.line{display:flex;flex-wrap:wrap;align-items:center;gap:8px}nav{padding:12px 0}nav strong{margin-right:auto;letter-spacing:.09em;font-size:13px}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #9cb3bf;border-radius:4px;padding:5px 9px;font-size:14px}button,select,summary{cursor:pointer}button:hover,select:hover,input:hover{outline:2px solid #cf8729}nav button{color:white;background:transparent}button[aria-pressed=true]{color:#102e40;background:#d2f2ea;border-color:#76ac9b}h1{font:normal clamp(1.8rem,4.3vw,3.15rem)/1.14 Georgia;margin:20px 0 8px}h2{font-size:20px;margin:0 0 8px}p{margin:6px 0 12px}a,summary{color:#085f6c}summary{font-weight:600}main>p{max-width:100ch}article{background:white;border:1px solid #cbd7dc;border-radius:6px;padding:17px;min-width:0}.grid{display:grid;grid-template-columns:1fr 1.05fr;gap:14px;align-items:start}.stack{display:grid;gap:14px;min-width:0}footer{font-size:14px;padding:15px 0 25px}table{width:100%;font-size:15px;border-collapse:collapse;text-align:right;white-space:nowrap}th,td{padding:5px 6px;border-bottom:1px solid #dbe4e7}td:first-child,th:first-child{text-align:left}td:last-child{font-weight:600}tr.pick{background:#e6f3f2}.hint{background:#edf6f6;border-left:3px solid #07837e;padding:10px;margin:12px 0}.small,details{font-size:14px}.small{color:#4f6570}.mono,code{font-family:monospace;overflow-wrap:anywhere}.data{overflow:auto;max-width:100%}.sw{display:inline-block;height:12px;width:12px;margin-right:6px}#canvas{display:block;width:min(492px,100%);height:auto;aspect-ratio:1/1;cursor:crosshair;margin:0 auto}input[type=number]{width:4.7em}article+article{margin-top:0}#cases select{font:14px monospace;max-width:145px}.cell{display:inline-block;min-width:22px;text-align:center;color:#45616d}.cell.on{background:#0d6574;color:white}#class td{padding:3px 8px}.headline{font-size:19px;font-weight:650;color:#064e5a}.aside{font-size:15px}details{margin-top:10px}details[open] summary{margin-bottom:7px}button[data-j]{padding:2px 8px}#sweep{text-align:center}#sweep button{padding:4px;width:100%;min-width:24px;border:0}#sweep td{padding:1px}#sweep button[aria-pressed=true]{outline:2px solid #981f1d}#bill tr:last-child{font-weight:700;background:#f3f6f6}.stack>article>p:last-child{margin-bottom:0}
+@media(max-width:880px){.grid{grid-template-columns:1fr}main,footer{width:min(690px,96vw)}article{padding:12px}}
+@media(max-width:560px){nav strong{width:100%}h2{font-size:18px}body{font-size:15px}table{font-size:13px}td,th{padding:4px 3px}nav button,select,input{padding:5px;font-size:13px}article{padding:9px}.line{gap:5px}#cases select{font-size:13px}#class td{padding:3px}nav{gap:5px}.cell{min-width:16px}}
+</style>
+<header><nav><strong>OBELISK · REPORT 25</strong><button onclick="tab(0)">Product bill</button><button onclick="tab(1)">Six histories</button><button onclick="tab(2)">Class sizes</button></nav></header>
+<main>
+<section id="price">
+<h1>Why two triples need 1,659 products</h1>
+<p>Six independent sites form two groups of three identical columns. At each site the receiver can turn its captured register in four ways. It must form all products for every common future, with only XOR and constants free after formation.</p>
+<div class="grid"><article>
+<h2>1,681 independent directions</h2>
+<p class="small">Each axis has a unit at index 0, thirteen contrast coordinates per site at 1–39, and the sum of the three signs at 40. Rows run down, columns run right. Select any square to see its source.</p>
+<canvas id="canvas" width="492" height="492" aria-label="41 by 41 matrix of basis functions. The selectors below operate the same matrix."></canvas>
+<div class="line" style="margin-top:11px"><label>A row <input type="number" min="0" max="40" id="row" value="40"></label><label>B column <input type="number" min="0" max="40" id="col" value="16"></label></div>
+<div class="hint" id="coordinate"></div>
+<p class="small">Every square is one basis direction. Color identifies its role. Index order carries no distance information. The bit shown uses the selected six histories before any subsequent turns.</p></article>
+<div class="stack"><article><h2>Which products can be shared?</h2>
+<p>Formation begins with 24 raw tap bits. Five diagonal products supply the two baseline directions after the cross terms are available. In this construction each other paid direction uses one product.</p>
+<div class="data"><table id="bill"></table></div>
+<p class="small">Select a row to inspect one of its directions. The bill counts distinct binary <code>change</code> gates in a shared straight-line program.</p>
+<div class="hint"><strong>1,681 − 1 − 24 = 1,656</strong> from dimension.<br>Two baseline directions cost 5 instead of 2.<br><span class="headline">1,656 + 3 = 1,659 products</span></div>
+<p>Both the construction and the lower bound matter. A five-diagonal program alone would leave open a cheaper nonlinear program.</p>
+<button onclick="tab(1)">Execute the five diagonals</button></article>
+<article><h2>Where the old bound stopped</h2>
+<p class="aside">Restricting to one triple gives at least 1,658. At that price the union of the two axes would have to recover both sums with four products, given the local contrasts. The rigidity proof rules this out.</p>
+<p class="aside">The signed arithmetic test alone has a five-dimensional counterexample. The additional three-site calculation excludes it for a product program.</p>
+<a href="../derivative/README.md">Rigidity argument</a> · <a href="../PAIR.md">Two-triple proof</a></article>
+</div></div></section>
+<section id="live" hidden>
+<h1>Five products recover two parities</h1>
+<p>Select a completed spelling at each site and a word of subsequent register turns. The 60 choices represent every distinct local sign question. The expression is compiled on the original tap cells. Changing a future changes only which recorded directions are read.</p>
+<div class="grid"><div class="stack"><article>
+<h2>From the 44 legal histories</h2>
+<div class="data"><table id="cases"></table></div>
+<p class="small">Sites A1–A3 and B1–B3 are position labels. Cell number = a + 2b + 4c + 8d. The four tap pairs (tick, mask) are (2,68), (3,103), (6,103), (7,68). The arrow shows current and future sign.</p>
+<div class="line"><button onclick="preset(0)">Reset</button><button onclick="preset(1)">Current collision</button><button onclick="preset(2)">Separating turn</button></div>
+<p id="collision" class="hint"></p>
+<details><summary>Inspect a native calibration case</summary>
+<div class="line"><label>Row <input id="sample" required type="number" min="0" max="1680" value="42"></label><button onclick="sampleRow()">Load row</button></div>
+<p>Rows 0–1680 of <a href="../TwoTriples.obl">TwoTriples.obl</a> cross 41 pivot triples on each side. Loading chooses the first spelling of each cell and resets turns. The basis matrix uses the same native y indices. A calibration row and an output index select different things.</p></details>
+<details><summary>Inspect word, turn and contrast masks</summary><div class="data"><table id="trace"></table></div><p>Turn digits 0,1,2,3 select roots p₀,p₄,p₅,p₂ in order. The dash means no turn. A mask selects an XOR of the thirteen V wires, low bit first. Core history IDs start at zero.</p></details></article>
+<article><h2>Recover the measured columns</h2>
+<p class="small">Each column is the change in the four output bits when that sign alone flips. The terminal is the XOR of all six signs. Binary rank = 2.</p>
+<div class="data"><table id="class"></table></div>
+<details><summary id="word"></summary><code id="path"></code><div id="route"></div></details></article></div>
+<div class="stack"><article><h2>Execute the shared diagonals</h2>
+<p>For a chosen set of sites compute P = (XOR of a) × (XOR of d). Remove cross terms C by XORing earlier products aᵢdⱼ at different sites. The result D = P ⊕ C is the sum of the local aᵢdᵢ.</p>
+<div class="data"><table id="gates"></table></div>
+<p id="gateInfo" class="hint"></p>
+<p class="small">Label bits specify which baseline sums receive D, in order A then B. Select a gate ID to see both factors.</p>
+<div class="data"><table id="outputs"></table></div>
+<p class="small">Local correction at each site = XOR mask 4975 on V. Add the future contrast to get the requested group parity.</p>
+<p class="hint" id="answer"></p>
+<p id="product"></p>
+<button onclick="tab(0)">Inspect the basis matrix</button></article></div></div></section>
+<section id="sizes" hidden>
+<h1>What survives at larger multiplicities?</h1><p>Change the numbers of sites with each column. The diagonal construction has a proved exact cost in its own class. The unrestricted interval below uses only the dimension, the largest-class bound and the two-class obstruction.</p>
+<div class="grid"><article>
+<h2>Rank-two family</h2>
+<div class="line"><label>Larger k <select id="k"></select></label> <label>Smaller ℓ <select id="l"></select></label><button onclick="sizes(3,3)">Two triples</button></div>
+<div class="hint" id="headline"></div>
+<div class="data"><table id="family"></table></div>
+<p id="formula"></p>
+<p class="small">The lower endpoint gains k − 1 over the dimension bound, or ℓ if k = ℓ ≥ 3. Equal endpoints certify the unrestricted optimum. A gap here describes the bounds displayed on this page only.</p>
+<a href="../CODES.md">Code construction</a> · <a href="../PAIR.md">Two-class lower proof</a> · <a href="../REPORT.md">Full result</a></article>
+<article><h2>Inspect the diagonal recovery sets</h2>
+<div class="data"><table id="code"></table></div><p id="capacity"></p>
+<p>Positions are numbered from 1. Each site’s selected labels must XOR to its group’s unit vector. Within a group the selections are disjoint. A shared position takes at most one site per group.</p>
+<p id="eq" class="hint"></p></article></div>
+<article style="margin-top:14px"><h2>Remaining interval width in products</h2>
+<p>Each cell shows the upper endpoint minus the lower. Zero means exact. Blank cells repeat the reflected problem. Select a cell to inspect its computation above. <a href="bounds.csv">All endpoints (CSV)</a></p>
+<div class="data"><table id="sweep"></table></div><p id="openCount" class="hint"></p></article></section>
+</main>
+<footer>Exact discrete counts. No sampling, physical provenance or timing estimates. The supplied wiring and context choices are explicit. All bit and gate calculations work offline. Local links require the study folder.<br>
+<a href="../REPORT.md">Report 25</a> · <a href="../../bank24/explorer.html">Report 24</a> · <a href="../CODES.md">Codes</a> · <a href="data.json">Source data</a> · <a href="README.md">Replay</a></footer>
+<script>
+const D=@DATA@, $=s=>document.getElementById(s),range=n=>Array.from({length:n},(_,i)=>i),bit=(v,j)=>v>>j&1,xor=a=>a.reduce((u,v)=>u^v,0),label=i=>'AB'[Math.floor(i/3)]+(i%3+1),fmt=x=>x.toLocaleString('en-US')
+const tr=(a,h=false,c='')=>'<tr class="'+c+'">'+a.map(v=>h?'<th>'+v+'</th>':'<td>'+v+'</td>').join('')+'</tr>',table=(id,h,b)=>$(id).innerHTML=tr(h,true)+b.join(''),binary=(x,n)=>range(n).map(i=>bit(x,i)).join('')
+function tab(i){['price','live','sizes'].forEach((v,j)=>{$(v).hidden=j!==i;document.querySelectorAll('nav button')[j].setAttribute('aria-pressed',i===j)});window.scrollTo(0,0)}
+let hist,turn,g=3,X,V,Q,F,Z,Y,M,G
+function preset(i){
+ hist=i?[14,4,14,14,14,14]:[0,3,8,7,9,12];turn=i===2?[0,1,0,0,0,0]:[0,0,0,0,0,0]
+ range(6).forEach(j=>{$('h'+j).value=hist[j];$('t'+j).value=turn[j]});update()
+}
+function sampleRow(){
+ const n=$('sample').valueAsNumber
+ if(!Number.isInteger(n)||n<0||n>1680){$('sample').reportValidity();return}
+ range(6).forEach(j=>{const value=(D.pivots[j<3?Math.floor(n/41):n%41]>>(4*(j%3)))&15;$('h'+j).value=D.z.indexOf(value);$('t'+j).value=0});update()
+}
+function calc(h,t){
+ let x=D.z[h],y=x
+ for(let j of D.steps[t])y=D.acts[j][y]
+ const v=D.basis.map(v=>bit(v,x)),lin=mask=>xor(v.map((a,i)=>bit(mask,i)&a))
+ return [x,y,lin(D.c),lin(D.dec[t]),D.q[x],D.q[y],v]
+}
+function update(){
+ hist=range(6).map(j=>+$('h'+j).value);turn=range(6).map(j=>+$('t'+j).value)
+ const A=hist.map((h,i)=>calc(h,turn[i]));[X,Y,Z,M,Q,F,V]=range(7).map(j=>A.map(v=>v[j]))
+ range(6).forEach(i=>{$('x'+i).textContent=X[i];$('q'+i).textContent=Q[i]+' → '+F[i]})
+ table('trace',['Site','ID','abcd','Turns','Cell after','Mask'],hist.map((h,i)=>tr([label(i),h,binary(X[i],4),D.steps[turn[i]].join('')||'–',Y[i],D.dec[turn[i]]])))
+ $('collision').textContent=hist.join(',')==='14,4,14,14,14,14'?'Cells 0 and 3 share sign 0. Turning cell 3 by root p₀ gives cell 2 and sign 1. Try the two collision presets.':'All 16 tap patterns are attained. The six choices are independent. A turn acts on the captured register after completion.'
+ G=D.groups.map(J=>{let u=xor(J.map(i=>V[i][0])),v=xor(J.map(i=>V[i][3])),w=xor(J.map(i=>xor(J.filter(j=>i!==j).map(j=>V[i][0]&V[j][3]))));return [u,v,u&v,w,(u&v)^w]})
+ table('gates',['Gate','Sites','Label','P','C','D'],G.map(([a,b,p,c,d],j)=>tr(['<button data-j="'+j+'" onclick="g='+j+';update()">'+(j+1)+'</button>',D.groups[j].map(label).join(' + '),binary(D.tags[j],2),p,c,d],false,j===g?'pick':'')))
+ let group=D.groups[g]
+ $('gateInfo').textContent='Gate '+(g+1)+' · a bits '+group.map(i=>V[i][0]).join(' ⊕ ')+' = '+G[g][0]+', d bits '+group.map(i=>V[i][3]).join(' ⊕ ')+' = '+G[g][1]+'. Diagonal = '+G[g][2]+' ⊕ '+G[g][3]+' = '+G[g][4]+'.'
+ let results=range(2).map(i=>{let a=xor(G.map((v,j)=>v[4]&bit(D.tags[j],i))),b=xor(Z.slice(3*i,3*i+3)),c=xor(M.slice(3*i,3*i+3));return [a,b,a^b,c,a^b^c]})
+ table('outputs',['Sum','D XOR','Local','Now','Contrast','Future'],results.map((v,i)=>tr(['AB'[i],...v])))
+ const answer=results.map(x=>x[4]),out=[answer[0],xor(answer),answer[1],xor(answer)]
+ $('answer').textContent='Folds 1, 2, 3 and terminal · '+out.join(' ')+'   (direct sign check '+range(4).map(j=>xor(F.map((v,i)=>bit(D.columns[i],j)&v))).join(' ')+')'
+ $('product').textContent='Joint product of folds 1 and 3 = '+answer[0]+' × '+answer[1]+' = '+(answer[0]&answer[1])+'.'
+ choose()
+}
+table('cases',['Site','Spelling','Turn ID','Cell','Sign'],range(6).map(i=>tr([label(i),'<select aria-label="History '+label(i)+'" id="h'+i+'" onchange="update()">'+D.words.map((w,j)=>'<option value="'+j+'">'+w+'</option>').join('')+'</select>','<select aria-label="Turn word '+label(i)+'" id="t'+i+'" onchange="update()">'+D.steps.map((w,j)=>'<option>'+j+'</option>').join('')+'</select>','<span id="x'+i+'"></span>','<span id="q'+i+'"></span>'])))
+table('class',['Reading',...range(6).map(label)],range(4).map(i=>tr([i===3?'Terminal':'Fold '+(i+1),...D.columns.map(v=>'<span class="cell '+(bit(v,i)?'on':'')+'">'+bit(v,i)+'</span>')])))
+$('word').textContent='Inspect the '+D.path.length+'-bit route';$('path').textContent=D.path;$('route').textContent='Adjacent swap indices (zero-based) · '+D.swaps.join(', ')+'. Cuts, including the implicit last cut · '+D.cuts.join('')+'.'
+const roles=['Unit','Raw taps','Local V products','A × B contrasts','Baseline sums','Sum × contrast','Sum × sum'],palette=['#202939','#b4c7d3','#487fa7','#bfdfd2','#b34814','#007367','#643497']
+function kind(r,c){if(!r||!c){let x=r+c;return !x?0:x===40?4:(x-1)%13<4?1:2}return (r===40||c===40)?(r===c?6:5):3}
+const coords=roles.map(()=>[])
+for(let i=0;i<41;i++)for(let j=0;j<41;j++)coords[kind(i,j)].push([i,j])
+const bill=coords.map((a,j)=>j<2?0:j===4?D.tags.length:a.length)
+function pick(i,j){$('row').value=i;$('col').value=j;choose()}
+function choose(){
+ let r=$('row').valueAsNumber,c=$('col').valueAsNumber
+ if(![r,c].every(v=>Number.isInteger(v)&&v>=0&&v<=40)){$('coordinate').textContent='Choose two indices from 0 to 40.';return}
+ let k=kind(r,c),ctx=$('canvas').getContext('2d')
+ coords.forEach((L,i)=>{ctx.fillStyle=palette[i];L.forEach(([x,y])=>ctx.fillRect(12*y,12*x,12,12))})
+ ctx.lineWidth=1;ctx.strokeStyle='#fffffff0'
+ for(let j of [1,14,27,40]){ctx.beginPath();ctx.moveTo(j*12+.5,0);ctx.lineTo(j*12+.5,492);ctx.moveTo(0,j*12+.5);ctx.lineTo(492,j*12+.5);ctx.stroke()}
+ ctx.strokeStyle='#071822';ctx.lineWidth=2;ctx.strokeRect(c*12+1,r*12+1,10,10);ctx.strokeStyle='white';ctx.strokeRect(c*12+3,r*12+3,6,6)
+ table('bill',['Role','Directions','Products'],[...roles.map((v,j)=>tr(['<button onclick="pick('+coords[j][0]+')"><span class="sw" style="background:'+palette[j]+'"></span>'+v+'</button>',fmt(coords[j].length),fmt(bill[j])],false,j===k?'pick':'')),tr(['Total','1,681',fmt(bill.reduce((a,b)=>a+b))])])
+ function read(x,i){
+  if(!x)return ['Unit',1]
+  if(x===40)return ['Sum '+'AB'[i],xor(Q.slice(3*i,3*i+3))]
+  let j=3*i+Math.floor((x-1)/13),h=(x-1)%13
+  return [label(j)+' · '+(h<4?'abcd'[h]:'V'+(h+1)),V[j][h]]
+ }
+ let a=read(r,0),b=read(c,1)
+ $('coordinate').textContent=roles[k]+'   /   '+a[0]+' × '+b[0]+'   →   '+a[1]+' × '+b[1]+' = '+(a[1]&b[1])+(r+c?'   /   y'+(41*r+c-1):'   /   free unit')
+}
+$('canvas').onclick=e=>{let r=e.target.getBoundingClientRect();pick(Math.min(40,Math.floor(41*(e.clientY-r.top)/r.height)),Math.min(40,Math.floor(41*(e.clientX-r.left)/r.width)))}
+$('row').oninput=$('col').oninput=choose
+const gap=(k,l)=>k+Math.ceil(l/2)-2-Math.max(k-1,l>=3?l:0)
+const tone=['#440154','#46327e','#365c8d','#277f8e','#1fa187','#4ac16d','#a0da39','#fde725']
+table('sweep',['ℓ ↓  k →',...range(16).map(i=>i+1)],range(16).map(j=>tr([j+1,...range(16).map(i=>{
+ if(i<j)return ''
+ const v=gap(i+1,j+1)
+ return '<button id="p'+i+'x'+j+'" aria-label="k '+(i+1)+' l '+(j+1)+' gap '+v+'" onclick="sizes('+(i+1)+','+(j+1)+');window.scrollTo(0,0)" style="background:'+tone[v]+';color:'+(v<4?'white':'#071822')+'">'+v+'</button>'
+})])))
+const exact=[...document.querySelectorAll('#sweep button')].filter(x=>x.textContent==='0').length
+$('openCount').textContent='The displayed endpoints agree for '+exact+' of 136 pairs. A positive width measures the remaining gap in these proofs. No sampling is involved.'
+function sizes(k,l){
+ document.querySelectorAll('#sweep button').forEach(x=>x.setAttribute('aria-pressed',x.id==='p'+(k-1)+'x'+(l-1)))
+ $('k').value=k;$('l').value=l
+ const m=k+l,a=k-Math.floor(l/2),b=Math.floor(l/2),c=Math.ceil(l/2),n=a+b+c,B=(13*k+2)*(13*l+2),L=B-1-4*m,lo=L+Math.max(k-1,l>=3?l:0),hi=L+n-2
+ $('headline').innerHTML='<span class="headline">'+(lo===hi?fmt(hi)+' products · exact':fmt(lo)+'–'+fmt(hi)+' products · bounds')+'</span><br>Diagonal construction · '+fmt(hi)+' products'
+ table('family',['Stage','Products'],[['Nine local products per site',9*m],['169 per cross-class pair',169*k*l],['Diagonal stage',n],['Baseline × local',13*m],['Baseline × baseline',1],['Total',hi]].map(([h,v])=>tr([h,fmt(v)])))
+ $('formula').textContent=fmt(B)+' directions − 1 unit − '+4*m+' raw bits = '+fmt(L)+' by dimension. The construction adds '+(n-2)+' beyond this floor.'
+ const A=range(a).map(i=>[i+1]),E=range(b).map(i=>[a+1+i])
+ range(k-a).forEach(i=>A.push([a+i+1,a+b+i+1]));range(l-b).forEach(i=>E.push([i+1,a+b+i+1]))
+ table('code',['Site','A positions','B positions'],range(k).map(j=>tr([j+1,A[j].join(' + '),E[j]?E[j].join(' + '):'–'])))
+ $('capacity').textContent='Labels, left to right · '+[...range(a).map(()=>'10'),...range(b).map(()=>'01'),...range(c).map(()=>'11')].join('  ')
+ $('eq').textContent='Every diagonal program requires at least k + ⌈ℓ/2⌉ = '+n+' positions. This bound is restricted to that stage. The two-triple proof separately excludes four unrestricted residual products.'
+}
+$('k').innerHTML=$('l').innerHTML=range(16).map(i=>'<option>'+(i+1)+'</option>').join('')
+$('k').onchange=()=>sizes(+$('k').value,Math.min(+$('k').value,+$('l').value))
+$('l').onchange=()=>sizes(Math.max(+$('k').value,+$('l').value),+$('l').value)
+sizes(3,3);preset(0);tab(0)
+</script></html>
