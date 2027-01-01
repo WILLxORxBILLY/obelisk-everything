@@ -18,4 +18,8 @@ pin 86fd730e "$study"/service/{README.md,monitor/peer.js,monitor/Cut.md,Orbit.md
 pin 81b50c1b "$joint"/UNLABELLED-ROLLBACK-20270101.md
 pin dae901c9 "$joint"/NEXT-COMPOSABLE-EXECUTION-20270101.md
 pin 32c90291 framework-20261223/terminal-witness/{README.md,Fork.lean}
+pin e5cc3399 framework-20261223/closure/{fcfs_check.py,PRIMITIVE-CLOSURE-AUDIT.md} framework-20261223/checks/EvenOnTheWay.lean
+pin 69b4a440 new/blueprint-transfer/{controller.tsv,runtime/README.md}
+pin d633ebf5 new/relational-origin/REPORT-{74,75}.md
+pin dd0e991a new/joint-acquisition-frontier/PROTECTED-CARRIER-EXTENSION-20270101.md
 } |LC_ALL=C sort -u
