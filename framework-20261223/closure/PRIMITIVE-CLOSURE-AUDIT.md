@@ -477,4 +477,11 @@ So the native condition is: full form, and the four parent grades do not add up 
   - Both counts can be read off the things, and they disagree. What could pick depth: it is the least count that puts each thing after its makers (step 176). Whether "least" is a reason or only a description is Billy's to say.
   - Whether the share on the way goes to even is an end question (item 3 above).
 - **Geometry.** One demand (a cut brings the least price) and one reading (P2 for prices) give H-near and squared gaps (14c). The reading is one line more unless a price is a count of comparings.
+- **Geometry, Ellis run 81** (`6cc803b5b`, `closure/ways/`; replay here: 14 checks, `G7.obl` 6 judgments, each refused when turned round, `Ways.lean` as logged, `allways.log`, the page). The demand and the reading are both replaced by one statement, H-pieces: a gap is a count of alike pieces that go one way or the other, as many for each link, and all ways are there, each once.
+  - The mean of all ways that fit what is told and the law is the way with the least sum of squared gaps, and only that one (`Ways.mean_is_least`). It takes that the mean is a sum in what is told.
+  - Two different gaps are unrelated over all ways (`two_readings`), so run 80's open number b/a is 0.
+  - The price is minus the log of the number of ways, and it adds (`price_adds`).
+  - A single way strays from the mean by about the square root of the number of pieces, so each cut brings noise.
+  - *My independent check* (`closure/ways_check.py`, exact, one identity g1 + 2 g2 = t): the mean of all ways is off the least-squares way by 0.48 % of t with 20 pieces, 0.048 % with 200 and 0.005 % with 2,000, and exact with 4. So "mean = least" holds in the limit of many pieces, off by about 1/n, as Ellis says it takes a linear mean.
+  - *My reading of Ellis's question 1 [Mine]:* "all ways, each once" is not H-all. H-all is about which pairs of things get compared. Counting each way of settling once is a weight on ways, that is a measure, and the handoff forbids supplying one. So H-pieces is a new line, of the same kind as 14a's question of which class is counted. Unless the ways are shown to be the runs that H-all allows, counted as things, it stays supplied.
 
