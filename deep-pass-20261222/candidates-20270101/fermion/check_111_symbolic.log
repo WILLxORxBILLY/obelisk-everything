@@ -1,0 +1,19 @@
+sector +1: direct==realign and phase-free: True; Z == (1+a^4+b^4+c^4+4*P*abc)/8 (homogenised): True; Z == (sum p^2)^2+16 p0p1p2p3: True; E_X == (1+x^2)/2: True
+sector -1: direct==realign and phase-free: True; Z == (1+a^4+b^4+c^4+4*P*abc)/8 (homogenised): True; Z == (sum p^2)^2+16 p0p1p2p3: True; E_X == (1+x^2)/2: True
+sector +1: Pauli-route Z equals p-form: True;  T block structure (nonzero entries): [(0, 0), (0, 3), (1, 1), (2, 2), (3, 0), (3, 3)]
+sector -1: Pauli-route Z equals p-form: True;  T block structure (nonzero entries): [(0, 0), (0, 3), (1, 1), (2, 2), (3, 0), (3, 3)]
+sector +1: Gam Gam^T = |psi|^4 I symbolically (pure Gaussian): True
+sector -1: Gam Gam^T = |psi|^4 I symbolically (pure Gaussian): True
+6 random exact complex-rational parity-definite 3-mode states are Gaussian: True
+CONTROL GHZ: Gam = 0 matrix? True -> Gam Gam^T != I, not a Gaussian (and not parity-definite)
+identity a*g_a - b*g_b = 2(a^2-b^2)Q_ab: True;  Q_ab - Q_ac = 2(b^2-c^2)(1+a^2+b^2+c^2): True
+  => at an interior critical point two of a^2,b^2,c^2 coincide; by the symmetry group of T+ (coordinate permutations, double sign flips) WLOG b = a.
+interior critical points on b=a inside open T+ and F there: [((0, 0, 0), 1), ((0, 0, -sqrt(-1 + sqrt(2))), -2 + 2*sqrt(2)), ((0, 0, sqrt(-1 + sqrt(2))), -2 + 2*sqrt(2)), ((1 - sqrt(2), 1 - sqrt(2), -1 + sqrt(2)), sqrt(2)/4 + 1/2), ((-1 + sqrt(2), -1 + sqrt(2), -1 + sqrt(2)), sqrt(2)/4 + 1/2)]
+face gradient numerators factored (degrees): 7 7
+critical points in the open face p3=0 and F there:
+   (a,b,c) = (1/3, 1/3, -1/3)  F = 81/125  ~ 0.648
+edge p2=p3=0 (a=1, b=c=t): F == 1 identically: True; vertices: F = 1
+all critical values (vertex/edge value 1, interior, face): [81/125, -2 + 2*sqrt(2), sqrt(2)/4 + 1/2, 1]
+=> min F = 81/125 (GM2 max = (1/2)log(125/81)), max F = 1 (GM2 min = 0)
+S^2 z2 - eA eB eC at p=(1/3,1/3,1/3,0): -44/729
+DONE

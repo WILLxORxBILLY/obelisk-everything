@@ -1,0 +1,32 @@
+== (a) Berthiere-Parez Eqs.(21)-(22), m=n=2, vs direct contraction ==
+  (1, 1, 1): max relative difference BP vs direct = 2.20e-15
+  (2, 1, 1): max relative difference BP vs direct = 3.37e-15
+  (1, 2, 1): max relative difference BP vs direct = 1.51e-15
+  (1, 1, 2): max relative difference BP vs direct = 1.15e-15
+  (2, 2, 1): max relative difference BP vs direct = 5.60e-15
+  (2, 1, 2): max relative difference BP vs direct = 3.01e-15
+  (1, 2, 2): max relative difference BP vs direct = 2.15e-15
+  (3, 1, 1): max relative difference BP vs direct = 4.58e-15
+  W: C_AB = [[0.333333, 0.333333], [0.333333, 0.333333]], Z_BP = 0.111111111111 (1/9 = 0.111111111111)
+== (b) Harper et al. 2025, critical TFIM, single sites at distance r ==
+  r=1: Harper closed-form kappa_2 = 0.0512220242 | our contraction of their correlators = 0.0512220242 | S2(A) check 0.352907 vs 0.352907 | rho_AB min eig 2.534e-03
+  r=2: Harper closed-form kappa_2 = 0.0524139129 | our contraction of their correlators = 0.0524139129 | S2(A) check 0.352907 vs 0.352907 | rho_AB min eig 8.667e-03
+  r=3: Harper closed-form kappa_2 = 0.0473969290 | our contraction of their correlators = 0.0473969290 | S2(A) check 0.352907 vs 0.352907 | rho_AB min eig 1.194e-02
+  r=5: Harper closed-form kappa_2 = 0.0396639320 | our contraction of their correlators = 0.0396639320 | S2(A) check 0.352907 vs 0.352907 | rho_AB min eig 1.594e-02
+  r=1 (adjacent, spin = fermion): GM2 = 0.0512220242, inside [0, 0.216932]: True
+== (c) ED, critical open TFIM, L=14: gap 0.2166 ==
+  global parity <prod Z> = +1.000000 (parity-definite)
+  adjacent sites (6,7): GM2 = 0.04120525
+  adjacent sites (2,3): GM2 = 0.03589906
+  JW image: Majorana covariance singular values in [1.0000000000, 1.0000000000] -> pure fermionic Gaussian
+== (d) Majorana canonical-purification formula (general paired states) vs direct contraction ==
+  (1, 1, 1): max relative difference purification-route vs direct = 6.55e-09
+check_literature_formulas.py:182: LinAlgWarning: Matrix is singular. The result might be inaccurate or the array might not have a square root.
+  R = np.real(sqrtm(I + G2 @ G2))
+  (2, 1, 1): max relative difference purification-route vs direct = 1.30e-08
+  (1, 2, 1): max relative difference purification-route vs direct = 7.16e-09
+  (1, 1, 2): max relative difference purification-route vs direct = 3.24e-14
+  (2, 2, 1): max relative difference purification-route vs direct = 9.43e-09
+  (2, 1, 2): max relative difference purification-route vs direct = 6.07e-09
+  (3, 1, 1): max relative difference purification-route vs direct = 5.58e-09
+DONE

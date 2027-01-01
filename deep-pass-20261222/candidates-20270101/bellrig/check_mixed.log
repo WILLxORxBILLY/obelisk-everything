@@ -1,0 +1,23 @@
+check_mixed.py  exact search over mixed-state ranges (seed 777)
+  n=2 law=ID: ranges analysed = 7779  (3.2s)
+      kind=pair                           rank=2 k=0 dimK=0 : 1079
+      kind=pair                           rank=2 k=0 dimK=1 : 49
+      kind=pair                           rank=2 k=1 dimK=4 : 96
+      kind=pure_marginal_hidden           rank=2 k=0 dimK=1 : 60
+      kind=stabilizer_eigenspace_hidden   rank=2 k=1 dimK=4 : 40
+      kind=triple                         rank=3 k=0 dimK=0 : 6455
+  n=2 law=CJ: ranges analysed = 7779  (7.0s)
+      kind=pair                           rank=2 k=0 dimK=0 : 1094
+      kind=pair                           rank=2 k=0 dimK=1 : 34
+      kind=pair                           rank=2 k=1 dimK=4 : 96
+      kind=pure_marginal_hidden           rank=2 k=0 dimK=0 : 25
+      kind=pure_marginal_hidden           rank=2 k=0 dimK=1 : 35
+      kind=stabilizer_eigenspace_hidden   rank=2 k=1 dimK=4 : 40
+      kind=triple                         rank=3 k=0 dimK=0 : 6455
+  n=3 law=ID mixed samples (7.7s):
+      alpha x span(g,g') (1 pure block)        k=0 dimK=1 core_idem=True interp=True identity=False : 12
+      0 x alpha x C2 (k=1, 1 pure block)       k=1 dimK=7 core_idem=None interp=None identity=None : 12
+      alpha x beta x C2 (2 pure blocks)        k=0 dimK=2 core_idem=True interp=True identity=False : 12
+      generic pair of 3-qubit vectors          k=0 dimK=0 core_idem=True interp=True identity=False : 12
+VIOLATIONS (tests or predictions): 0
+total time 7.7s

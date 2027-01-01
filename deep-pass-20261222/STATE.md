@@ -1,6 +1,6 @@
 # Deep pass: where things stand (start here)
 
-Agent-written, 2026-12-25 (UTC). Keep this page current: update it whenever a result is added or withdrawn, or an open item closes (corrected Dec 28, audit M3-02). `WRITE-UP.md` is the full record (113 versions, quotes Q1 to Q369; corrected Dec 28, audits L4-38, M3-01). This page is the short map.
+Agent-written, 2026-12-25 (UTC). Keep this page current: update it whenever a result is added or withdrawn, or an open item closes (corrected Dec 28, audit M3-02). `WRITE-UP.md` is the full record (114 versions, quotes Q1 to Q369; corrected Dec 28, audits L4-38, M3-01). This page is the short map.
 
 ## Readings and premises (Billy's earlier typed answers are history)
 
@@ -168,6 +168,10 @@ Quotes from Billy's Drive files need copies of them. `DRIVE-SOURCES-FOR-QUOTES.t
 
 - Its claim that "each performance is a turn (`Boundary.rigidity`)" has the premise the third audit flagged here (F-01): the rigidity theorem is about one map that rewrites every target, while the process adds new items. (Dec 31, night: the pick-up's §14v, Lean `TraceTurn.trace_is_turn` of Dec 26, now founds the link on the rule that makes the trace item, under its named conditions: the two-leaf form, a trace rule one-to-one over targets that keeps neither, and reading W; `BACKFILL-20261231.md` §8, R15-33.)
 - Its Lean theorem `witnessed_performs_every_positive` (`beal-pickup-20261223/lean/PairLaw.lean`) is proved for laws that "use only the four anchored leaves". That restriction is the no-priority premise (audit E-01), so it proves the classification, not that there is no priority.
+
+## Manuscript candidates (Jan 1)
+
+`candidates-20270101/` holds three Dec 19 papers checked against primary sources, and one new result: fermionic Gaussian GM₂ ≥ 0, with its exact zero set, whenever some party's marginal is maximally mixed (Lemma F; Theorems G and H). Start with its `README.md`; `HANDOFF-TO-LANES.md` is the note for the other lanes. The general case (Conjecture E) is open.
 
 ## Branches
 

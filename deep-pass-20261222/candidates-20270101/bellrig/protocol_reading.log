@@ -1,0 +1,17 @@
+== n = 2, law ID: 925 states in check_pure.py order
+  R_aff      : Collision; least failing case = state #0 (stabilizer, stab0); least exact polynomial outside the span: x1 + x0*x1
+  R_core_lin : Collision; least failing case = state #0 (stabilizer, stab0); least exact polynomial outside the span: x1 + x0*x1
+  R_core_ide : Determined on all 925 states
+  R_all_lin  : Determined on all 925 states
+  price of the repair by products (k = stabilizer rank, d = added independent product nodes): k=0: d=0 (570 states), k=1: d=1 (287 states), k=2: d=5 (68 states)
+  (d is measured against affine equations PLUS the core-lift swaps; against affine equations alone the ideal adds k(2n-k) + k(k-1)/2 nodes = 3 for k=1 and 5 for k=2 at n = 2)
+== n = 2, law CJ: 925 states in check_pure.py order
+  R_aff      : Collision; least failing case = state #0 (stabilizer, stab0); least exact polynomial outside the span: x1 + x0*x1
+  R_core_lin : Collision; least failing case = state #0 (stabilizer, stab0); least exact polynomial outside the span: x1 + x0*x1
+  R_core_ide : Determined on all 925 states
+  R_all_lin  : Determined on all 925 states
+  price of the repair by products (k = stabilizer rank, d = added independent product nodes): k=0: d=0 (570 states), k=1: d=1 (161 states), k=1: d=3 (126 states), k=2: d=5 (68 states)
+  (d is measured against affine equations PLUS the core-lift swaps; against affine equations alone the ideal adds k(2n-k) + k(k-1)/2 nodes = 3 for k=1 and 5 for k=2 at n = 2)
+== Force (F16): record r = 'origin II outside the ID support', target = 'an exact c = 1 quadratic exists', stabilizer-free pure states
+  n = 2: 10 compatible states; c = 1 in 10, not in 0 -> Is; least yes: clifford_hidden_product C32(NxN)
+  n = 3: 22 compatible states; c = 1 in 10, not in 12 -> Both; least yes: clifford_prod3 C0(NNN); least no: zero_origin_n3 Z0
