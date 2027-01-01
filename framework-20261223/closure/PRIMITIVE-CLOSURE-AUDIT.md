@@ -588,3 +588,23 @@ So the native condition is: full form, and the four parent grades do not add up 
 - **Whether a record can refute "experience counts by depth":** no, and not even the whole run settles it, since it is a weight on readers, not a fact about what happens. But it can be made as unlikely as one likes, given the weight: with x and y, each thing once, one reader in about 3.2 million has a start item as a maker when counted by depth up to 6, against 62.5 in 100 by size up to 60 (Lincoln). And by size the share of even-size things swings by a quarter or more at each step, for ever, in every such net (`AuditClock.by_size_swings`). That proves step 318's "no" for size.
   - *My reading of Ellis's question 1 [Mine]:* "all ways, each once" is not H-all. H-all is about which pairs of things get compared. Counting each way of settling once is a weight on ways, that is a measure, and the handoff forbids supplying one. So H-pieces is a new line, of the same kind as 14a's question of which class is counted. Unless the ways are shown to be the runs that H-all allows, counted as things, it stays supplied.
 
+## 16. The midnight foundation, restored (Jan 1, later; Billy's lane 9 of NEXT-TEN-RESTORED-FRONTIERS)
+
+The full report is `closure/midnight/MIDNIGHT-FOUNDATION.md`, with its own replay (ALL PASS here: 22 Lean theorems, 29 native
+judgments, exhaustive logs, plates and page). In short, one theorem, Force on a shared link, joins the midnight direction
+result (strict containment of forced-question sets), sovereignty, message against shared link, permissible-action covers and
+the recursive causal game of sends:
+- Force is the foundation: F15 is F16 read at every value, and Force at one value is not a function of F15.
+- In agreement the shared link's end is forced whatever the order: it is the least fixed point of the send operator, the
+  greatest jointly feasible set of local continuations. The next act is not forced (1,888 of 2,401 runtime pairs have two or
+  more productive first sends), and without a common case the order changes the end.
+- Lawful selection is a cover; from the own past it needs exactly (forced, not yet exchanged) + 1 labels, so the own-past
+  and global readers part at the first move. In the register world they part at depth 1 or 2 (Common_13's twin pair).
+- Backreaction turns the direction round only through a non-affine (product) receiver.
+
+This refines section 15's list: the next-act question is now priced exactly (labels), and the collection of acts and its end
+are forced.
+
+- **Step 260 rechecked here** (Maldacena, `two-uses/replay.sh --visual` all PASS: `TwoUses.lean` as logged, the scan,
+  `84m_two_uses.obl` with 5 of 5 reversed judgments refused, plate, page and sums): a comparing that uses x twice is bounded
+  by the acts. This closes the open item of step 240.
