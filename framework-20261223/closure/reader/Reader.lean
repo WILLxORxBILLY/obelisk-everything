@@ -190,6 +190,17 @@ theorem orders_free (both : ∀ v w, B v w = B w v) (e : V → V → ℝ) (turne
     congr 1; exact prod_congr rfl fun b hb => (order_swap_other μ e a b (Ne.symm (mem_erase.1 hb).1) (deep b (mem_erase.1 hb).2) x).symm
   rw [sum_neg_distrib] at s; linarith
 end layers
+/-- **10. The length of a ring does not matter, if no act counts twice.** Each ring takes at least one of the m copies of some act, and no two rings take the same one. So there are at most m rings, for rings of four and rings of six alike. -/
+theorem at_most_copies {κ : Type*} [Fintype κ] (A : κ → Finset (List Bool)) (K : Finset (List Bool)) (takes : ∀ k, (A k ∩ K).Nonempty) (apart : ∀ k l, k ≠ l → Disjoint (A k) (A l)) : Fintype.card κ ≤ K.card := by
+  classical
+  choose f hf using takes
+  refine card_le_card_of_injOn f (fun k _ => (mem_inter.1 (hf k)).2) fun k _ l _ h => ?_
+  by_contra ne; exact disjoint_left.1 (apart k l ne) (mem_inter.1 (hf k)).1 (h ▸ (mem_inter.1 (hf l)).1)
+/-- and m rings can be had, for each length: take the copies in turn -/
+theorem copies_give {P : Type*} [DecidableEq P] (len m : ℕ) (c : Fin len → Fin m → P) (one : ∀ i k i' k', c i k = c i' k' → i = i' ∧ k = k') (k l : Fin m) (ne : k ≠ l) : Disjoint (univ.image fun i => c i k) (univ.image fun i => c i l) := by
+  refine disjoint_left.2 fun x hx hy => ?_
+  obtain ⟨i, _, rfl⟩ := mem_image.1 hx; obtain ⟨i', _, h⟩ := mem_image.1 hy
+  exact ne (one _ _ _ _ h).2.symm
 end Reader
 #print axioms Reader.one_nearest
 #print axioms Reader.mostly_top
@@ -202,3 +213,5 @@ end Reader
 #print axioms Reader.tied
 #print axioms Reader.acts_once_are_ways
 #print axioms Reader.orders_free
+#print axioms Reader.at_most_copies
+#print axioms Reader.copies_give
