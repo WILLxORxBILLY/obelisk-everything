@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silent directions · Obelisk 17</title>
+<style>
+*{box-sizing:border-box}body{background:#091723;color:#e6f0f7;margin:auto;width:min(1190px,96%);font:16px/1.5 system-ui}header,nav,aside,footer,.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header,footer{justify-content:space-between;padding:20px 0;color:#9fb6c7}strong{color:#67e0d0}h1{font:clamp(34px,5vw,64px)/1.06 Georgia;margin:12px 0}header,small,footer{font:13px monospace;letter-spacing:1px}button,select{font:inherit;color:inherit;background:#102739;border:1px solid #325168;border-radius:5px;padding:8px 12px;cursor:pointer}button[aria-pressed=true]{background:#65e2d1;color:#081723}nav{padding:14px 0}aside{border-top:1px solid #375464;padding:12px 0}label{display:flex;align-items:center;gap:8px}input{accent-color:#69d8ce;max-width:35vw}main{border:1px solid #375464;border-radius:10px;overflow:auto}svg{display:block;width:100%;min-width:750px}#guide{max-width:960px;margin:14px 0;color:#bfd5e0}button:hover,select:hover{border-color:#fff}a{color:#6fded3}footer{line-height:1.7}section{background:#0c1e2d}#status{font-weight:600}details{margin:12px 0}summary{cursor:pointer}#export{margin-left:auto}
+</style>
+<header><strong>OBELISK / PAPERS &nbsp; 17</strong> DISCRETE TRANSPORT · 527 ACTORS · 512 PHASES</header>
+<h1>Silent directions</h1>How can identical comparisons conceal different signed motions?
+<nav><button>01 &nbsp; Fixed space</button><button>02 &nbsp; Recorded histories</button><button>03 &nbsp; Positive returns</button><button>04 &nbsp; Receiver</button><button id="export">Export SVG ↓</button></nav>
+<aside id="controls"></aside><main><section></section></main>
+<p id="status" aria-live="polite"></p><article id="guide"></article>
+<details><summary>Reading conventions and limits</summary><p>Phase and actor indices start at zero. Signs are relative to the canonical left-write lift. A hit means binary comparison one. The projected cube encodes address bits, with no physical distances. All plotted records are computed examples from the pinned alternating word. Signed queries, indexed copies and relative sign readout are explicit capabilities. No test here authenticates the source or guarantees an encounter.</p></details>
+<footer>ALTERNATING WORD · 501948c3 &nbsp; / &nbsp; LOCAL REPLAY <span><a href="Closure.md">Proof</a> · <a href="Cost.md">Prices</a> · <a href="Ledger.md">Sources</a></span></footer>
+<script>
+const data=DATAHERE;
+const $=s=>document.querySelector(s),seq=n=>Array.from({length:n},(_,i)=>i),sum=a=>a.reduce((p,q)=>p+q,0),xor=a=>sum(a)%2,par=n=>xor([...n.toString(2)].map(Number))
+let page=0,ink='#e5f1f7',mut='#9eb8cc',ice='#69e0d1',red='#ff956c',gold='#f8cf76',blue='#73aef9',grid='#2a475c',back='#0c1e2d',s
+const rect=(x,y,w,h,f,r=0)=>s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'"/>'
+const label=(x,y,t,c=ink,n=16,anchor='start',font='monospace')=>s+='<text x="'+x+'" y="'+y+'" font-size="'+n+'" fill="'+c+'" text-anchor="'+anchor+'" font-family="'+font+'">'+t+'</text>'
+const line=(x,y,u,v,c=grid,w=1)=>s+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'
+const dot=(x,y,r,c)=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+function start(title,tag){s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 632" role="img" aria-label="'+title+'"><title>'+title+'</title>';rect(0,0,1120,632,back);label(32,38,'0'+(page+1)+'    /    '+tag,ice,14);label(32,81,title,ink,33,'start','Georgia');line(32,104,1088,104)}
+function end(note,status,guide){line(32,576,1088,576);label(32,610,note,mut,15);$('section').innerHTML=s+'</svg>';$('#status').textContent=status;$('#guide').textContent=guide}
+function sign(x){return x?'−':'+'}
+function cube(){
+ const k=+$('#pattern').value,a=+$('#angle').value*Math.PI/180
+ start('Four signs survive every internal comparison','ONE MULTIPLICATIVE ADVANCE  /  TWIST '+k.toString(2).padStart(4,'0'))
+ const P=seq(8).map(i=>{let x=i&1?1:-1,y=i&2?1:-1,z=i&4?1:-1,u=x*Math.cos(a)+z*Math.sin(a),v=z*Math.cos(a)-x*Math.sin(a);return [263+126*u,328-116*y+51*v,v]})
+ for(let i of seq(8)) for(let j of [1,2,4]) if(!(i&j)){let [x,y]=P[i],[u,v]=P[i+j];line(x,y,u,v,(k&(j<<1))?red:'#43637c',j==1?4:2)}
+ for(let i of seq(8).sort((i,j)=>P[i][2]-P[j][2])){let [x,y]=P[i],t=par((k>>1)&i),c=t?red:ice;dot(x,y,24,back);dot(x,y,20,c);dot(x,y,18,back);label(x,y+6,i+sign(t),c,18,'middle')}
+ label(32,555,'Address · one-step drift relative to 0',mut)
+ line(499,127,499,553)
+ label(528,143,'FIXED GRADES    /    MEASURED SIGN',mut,15)
+ for(let i of seq(4)){let b=(k>>i)&1,x=588+i*134,c=b?red:ice;rect(x-59,165,119,80,'#132f41',6);label(x,192,['c','d₁','d₂','d₄'][i],mut,18,'middle');label(x,231,sign(b)+'1',c,30,'middle')}
+ label(528,293,'Exact calls by access contract',ink,23,'start','Georgia')
+ for(let [j,title,n] of [[0,'Prepared q = 1',5],[1,'Moving grades',7],[2,'Arbitrary table',4096]]){
+ let y=331+j*48;label(528,y,title,mut);line(715,y-5,992,y-5,grid,5);line(715,y-5,715+Math.log2(n)*23,y-5,j==2?gold:ice,5);label(1077,y,n,ink,19,'end')}
+ for(let i of [0,6,12]){label(715+23*i,459,2**i,mut,13,'middle');line(715+23*i,435,715+23*i,442,mut)}label(1077,459,'log₂',mut,13,'end')
+ label(528,506,k?'Actor signs cannot realize this lift':'Realizable by installed sign choices',k?red:ice,21,'start','Georgia')
+ label(528,540,'Ambient grade readout  /  identical in all 16 cases',mut,15)
+ end('Red edges carry address drift. The c sign is independent of all three cube axes.',k?'A nonzero fixed-grade sign rules out an installed reorientation.':'All four fixed-grade signs agree with the installed advance.','Rotate the address cube or select a twist. Bit zero changes the hidden c sign. The remaining bits describe address drift. The two short protocols require a single multiplicative lift. The last row tests an arbitrary stable sign table and has no such promise.')
+}
+const twist=new Set(data.twist),planes=[[0,1,2,3],[0,1,4,5],[0,2,4,6],[1,2,4,7]]
+function check(mode,t,a){
+ let z=seq(8).map(j=>seq(512).map(i=>+(mode==1?twist.has(i):mode==2?j==a&&i==t:mode==3?j==7:mode==4?j&i&1:0)))
+ let h=data.rows.map(R=>xor(R.map(i=>z[0][i])))
+ let d=z.map(r=>seq(511).map(i=>z[0][i]^z[0][i+1]^r[i]^r[i+1]))
+ let p=planes.map(R=>xor(R.map(j=>z[j][0])))
+ let any=h.every(x=>x==h[0])&&d.every((r,j)=>r.every(x=>x==((j&1?d[1][0]:0)^(j&2?d[2][0]:0)^(j&4?d[4][0]:0))))
+ return {z,h,d,p,any}
+}
+function history(){
+ let m=+$('#mode').value,t=+$('#phase').value,a=+$('#addr').value,{z,h,d,p,any}=check(m,t,a),n=sum(h)+sum(d.map(sum))
+ start('Does one motion explain the entire record?','4,096 VERSIONS  /  '+$('#mode').selectedOptions[0].text.toUpperCase())
+ let X=i=>69+i*1.94
+ for(let i of [0,64,128,192,256,320,384,448,511]){label(X(i),136,i,mut,14,'middle');line(X(i),146,X(i),400)}
+ for(let j of seq(8)){let y=150+j*31;label(32,y+16,j,mut);rect(69,y,994,23,'#142e41')
+ for(let i of seq(512)){if(z[j][i])rect(X(i),y,2,15,ice);if(d[j][i])rect(X(i),y+16,2,7,red)}}
+ if(m==2){dot(X(t),157+a*31,7,ice);dot(X(t),157+a*31,4,back);label(1082,85,'Fault at ('+t+', '+a+')',red,16,'end')}
+ label(69,422,'Cyan   changed sign      Orange   failed rectangle      Horizontal axis   phase',mut,15)
+ for(let i of seq(247))rect(69+4*i,440,3,17,h[i]?red:grid)
+ label(69,482,sum(h)+' / 247 timing failures',sum(h)?red:ice)
+ label(400,482,sum(d.map(sum))+' / 3577 rectangles',n-sum(h)?red:ice)
+ label(790,482,sum(p)+' / 4 planes',sum(p)?red:ice)
+ for(let [i,key,b] of [[0,'Any fixed lift',any],[1,'Installed · free starts',!n],[2,'One orientation',!n&&!sum(p)]]){let x=32+i*355;rect(x,503,343,49,'#142e41',4);label(x+13,533,key);label(x+328,533,b?'PASS':'FAIL',b?ice:red,17,'end')}
+ end('Thin strip below the addresses shows 247 consecutive timing checks, ordered by first phase.',(n+sum(p))+' of 3,828 relations fail under the strict contract.','Try phase 511 at address 0. Only one timing test detects the change. A constant offset at address 7 instead fails a single starting plane. A central twist violates all timing tests while still coming from a fixed algebra automorphism.')
+}
+function schedule(){
+ let mode=+$('#delay').value,j=+$('#row').value,[,cost,span]=data.schedules[mode],R=[...(mode?data.short:data.rows)[j]]
+ if(mode==1&&j>=240)R=data.rows[j-240]
+ let A=R.map((i,k)=>1^xor(R.slice(0,k).map(q=>(q^i)&1)))
+ start('Each return closes in grade and exposes a sign','CHRONOLOGICAL TEST '+(j+1)+'  /  SPAN '+(R.at(-1)-R[0])+'  /  '+R.length+' WRITES')
+ let X=i=>60+1.94*i
+ for(let i of seq(512)){let y=205-data.hit[i]*.19;line(X(i),205,X(i),y,'#3c6580',1.55);if(data.sign[i])rect(X(i),211,1.8,6,mut)}
+ label(60,131,'Hits per advance · peak '+Math.max(...data.hit)+'   /   pale ticks below show negative section signs',mut,15)
+ for(let i of [0,128,256,384,511])label(X(i),240,i,mut,14,'middle')
+ line(60,276,1052,276)
+ R.forEach((i,k)=>{let x=110+k*886/(R.length-1),c=i%2?gold:ice;dot(X(i),205,3,c);line(X(i),219,x,275,c,1.2);dot(x,276,6,c);label(x,306,i,c,20,'middle');label(x,333,'B₀ '+A[k],mut,15,'middle');label(x,359,'hit 1',ink,15,'middle')})
+ label(40,401,'Delay limit',mut,15);label(245,401,'Total parent writes · 247 independent checks',mut,15);label(1074,401,'Probe types',mut,15,'end')
+ data.schedules.forEach((r,i)=>{let y=437+46*i,c=i==mode?ice:mut;label(42,y,r[2]+' ticks',c,17);rect(245,y-15,r[1]*.29,16,i==mode?ice:'#395c72',3);label(910,y,r[1],c,18,'end');label(1060,y,3-i,c,19,'end')})
+ end('Even phases in cyan, odd in gold. B₀ is the initial target comparison before earlier writes.',cost+' writes at delay '+span+' using '+(3-mode)+' probe type'+(mode==2?'':'s')+'.','The timeline uses actual 527-turn hit counts. The expanded taps show why initial misses can become positive contacts. In the last seven tests compare delays 272 and 273. One extra tick groups like parities and makes the all-one actor sufficient.')
+}
+function receiver(){
+ const k=+$('#pattern').value,f=+$('#fault').value,a=+$('#addr').value,t=+$('#phase').value
+ let c=seq(248).map(i=>(k&1)^(+(f&&a==0&&[0,8,256,264].includes(t-i))))
+ let j=seq(7).map(l=>seq(512).map(i=>par((l+1)&(k>>1))^+(f&&i==t&&(!a||a==l+1))))
+ let u=c[0]+2*j[0][0]+4*j[1][0]+8*j[3][0]
+ let residual=sum(c.map(v=>v^c[0]))+sum(j.map((r,b)=>sum(r.map(v=>v^par((b+1)&(u>>1))))))
+ start('Does the shortcut survive a full audit?','RESPONSE PAIRS  /  '+(f?'ALTERED OUTPUT AT ('+t+', '+a+')':'COHERENT TABLE'))
+ label(42,147,'248 timing returns     /     b must be constant',mut)
+ c.forEach((v,i)=>rect(46+i*4.12,168,3.8,34,v!=c[0]?red:v?ice:grid))
+ label(42,247,'7 × 512 address returns     /     j must be constant in time and linear across addresses',mut)
+ j.forEach((r,b)=>{let y=268+b*25;label(43,y+15,b+1,mut);r.forEach((v,i)=>{let diff=v^par((b+1)&(u>>1));rect(67+i*1.95,y,2,19,diff?red:v?ice:grid);if(diff&&f&&i==t){dot(67+i*1.95,y+9,6,red)}})})
+ for(let i of [0,128,256,384,511])label(67+1.95*i,466,i,mut,14,'middle')
+ let msg=u?'Other lift':'Installed'
+ for(let [i,key,v,color]of [[0,'Seven calls',msg,ice],[1,'Full table',residual?'Inconsistent':msg,residual?red:ice],[2,'Failed equations',residual+' / 3828',residual?red:ice]]){
+ let x=36+i*355;rect(x,486,336,74,'#132f41',4);label(x+15,510,key,mut,15);label(x+15,545,v,color,23,'start','Georgia')}
+ end('Blue-gray  +1     Cyan  −1     Orange  disagrees with the four sampled signs     /     sampled twist '+u, residual?'No common multiplicative lift extends this record.':'A unique lift fits the roster span.','The seven queries supply one timing bit and three address bits. Each remaining return must follow from those four bits. Inject one changed output, then move it to phase 0, address 0. The shortcut changes its prediction while the complete receiver still rejects. This panel works with paired input-output records, distinct from the history panel.')
+}
+function render(){[cube,history,schedule,receiver][page]()}
+const select=(id,arr,j=0)=>'<select aria-label="'+id+'" id="'+id+'">'+arr.map((v,i)=>'<option value="'+i+'" '+(i==j?'selected':'')+'>'+v+'</option>').join('')+'</select>'
+const range=(id,n,j)=>'<label>'+id+' <input type="range" id="'+id+'" min="0" max="'+n+'" value="'+j+'"><output>'+j+'</output></label>'
+function go(i){page=i;document.querySelectorAll('nav button:not(#export)').forEach((b,k)=>b.setAttribute('aria-pressed',k==i))
+ $('#controls').innerHTML=['Twist '+select('pattern',seq(16).map(x=>x.toString(2).padStart(4,'0')),5)+range('angle',360,31),
+ select('mode',['Canonical','Central twist','One endpoint','Offset at 7','Address drift'],2)+range('phase',511,511)+'Address '+select('addr',seq(8)),
+ 'Delay '+select('delay',[265,272,273],2)+range('row',246,245), 'Twist '+select('pattern',seq(16).map(x=>x.toString(2).padStart(4,'0')),0)+select('fault',['Clean','One change'],1)+range('phase',511,511)+'Address '+select('addr',seq(8),7)][i]
+ render()}
+$('#controls').oninput=e=>{if(e.target.type=='range')e.target.nextElementSibling.value=e.target.value;if(page==1&&['phase','addr'].includes(e.target.id))$('#mode').value=2;render()}
+document.querySelectorAll('nav button:not(#export)').forEach((b,i)=>b.onclick=()=>go(i))
+$('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('svg').outerHTML],{type:'image/svg+xml'}));a.download='Obelisk-17-'+(page+1)+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+go(0)
+</script></html>
