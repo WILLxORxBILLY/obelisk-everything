@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Obelisk • Shift, sign and memory</title>
+<style>
+:root{--ink:#152e33;--teal:#076e69;--rust:#b34128;--muted:#536d70;--line:#c6d4ce;--paper:#f8f8f2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:26px 5% 60px}
+nav,header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,.cap,h3,small{font:600 12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.4px;color:var(--teal)}
+header{border-bottom:1px solid var(--ink);padding-bottom:15px}header b{display:inline-flex;align-items:center;gap:12px;color:var(--ink);font-size:17px;letter-spacing:4px}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:1.12}h1{font-size:clamp(40px,6vw,76px);margin:36px 0 10px}h2{font-size:34px;margin:12px 0 16px}
+p{margin:10px 0 20px;max-width:78ch}.lead{color:var(--muted);font-size:18px}
+nav{justify-content:start;border-bottom:1px solid var(--ink);margin:30px 0 22px;gap:22px}
+button,input,select{font:inherit;color:inherit;accent-color:var(--teal)}button,select,input[type=search]{cursor:pointer;border:1px solid var(--line);background:transparent;padding:8px 12px;border-radius:4px}
+nav button{border:none;border-bottom:3px solid transparent;padding:8px 0;border-radius:0}
+nav button.on{color:var(--teal);border-color:var(--teal);font-weight:600}
+button:hover{background:#e3ede7}.grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}article{min-width:0}
+figure{margin:0}svg{display:block;width:100%;height:auto;font:15px ui-monospace,monospace;fill:var(--ink)}figure svg{background:#eff3ec;border:1px solid var(--line)}
+label{display:inline-flex;align-items:center;gap:9px}figcaption,.note{margin:10px 0 24px;font-size:14px;color:var(--muted)}
+.value{font:38px Georgia;color:var(--rust)}.strip{padding:12px 0;border-block:1px solid var(--line);margin:18px 0}
+a{color:var(--teal);text-underline-offset:3px}strong{color:var(--rust)}.controls{display:flex;gap:22px;flex-wrap:wrap}input[type=range]{max-width:150px}
+#search{width:100%;margin-bottom:8px}#list{max-height:455px;overflow:auto}#list button,.edge{border:none;text-align:left;border-bottom:1px solid var(--line);border-radius:0;width:100%}.chosen{background:#e0ebe5!important}
+small{display:block;letter-spacing:.5px}.edge{font-size:14px}#proof{overflow-wrap:anywhere}section[hidden]{display:none}footer{border-top:1px solid var(--ink);padding:16px 0;margin-top:30px;color:var(--muted);font-size:13px}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:10px}nav{gap:12px}nav button{font-size:14px}#list{max-height:180px}header{font-size:10px}.controls{gap:8px}}
+@media print{body{background:white}nav,button,footer{display:none}section{break-inside:avoid}.grid{gap:14px}}
+</style></head><body><main>
+<header><b><svg style="width:24px" viewBox="0 0 24 33"><path d="M2 32 6 7 12 1 12 32Z"/><path fill="#13877a" d="M14 2 19 8 22 32 14 32Z"/></svg>OBELISK</b><span>Mathematical atlas &nbsp; / &nbsp; Research plate 01</span></header>
+<h1>Shift, sign &amp; memory</h1>
+<p class="lead">Which distinctions survive a future command? Explore the gap between storing an answer and preserving a signed operation.</p>
+<nav id="nav"><button class="on">01 &nbsp; Joint cost</button><button>02 &nbsp; Compass</button><button>03 &nbsp; Scaling</button><button>04 &nbsp; Proof map</button></nav>
+<section>
+<div class="row"><h2>Same single shifts. Different joint cost.</h2><label><input id="sign" type="checkbox" checked> Anticommuting lifts</label></div>
+<p>Each square is a four-value output bank. Lines connect labels exchanged by the two generators. For either family, each individual nonzero shift fixes one bank. The difference is whether both fix the <em>same</em> bank.</p>
+<div class="grid" id="panels"></div>
+<div class="strip row"><span><small>Each cyclic service</small>20 dimensions</span><span><small>Future records</small>16 labels</span><span><small>Uniform entropy</small>4 bits</span><span><small>Algebra dimension</small>64</span><span><small>Worst generation rank</small>1</span></div>
+<h3>Count using the carrier</h3>
+<div class="controls"><label>Accepting assignments out of 16 <input type="range" id="accept" min="0" max="16" value="5"></label><output id="eq"></output></div>
+<p id="why" class="note"></p></section>
+<section hidden><h2>From curvature to a nonlinear read</h2>
+<div class="grid"><article><figure><svg id="geometry" viewBox="0 0 465 310"></svg>
+<figcaption>Calibrated timelike angular ranks in 20 dimensions. The fifth velocity removes two ambiguities and a trace removes the last. The bars count independent scalar equations.</figcaption></figure>
+<p>The final three inverse columns give eight preparations <i>abt</i>. Their attained record counts are 1 → 4 → 8. The fifth velocity supplies a and b. The trace supplies t. The contact output z = t ⊕ ab needs all three.</p></article>
+<article><div class="row"><h3>Future partition</h3><select id="mode" aria-label="Available flips"><option>No flips</option><option selected>Flip a</option><option>Flip a or b</option></select></div>
+<figure><svg id="fibres" viewBox="0 0 465 255"></svg><figcaption>Each column groups preparations that give the same answer after every allowed word. Select a command menu to refine the partition.</figcaption></figure>
+<div id="prices"></div></article></div>
+<p class="note">These shifts act on a register after acquisition. The quantum calculation additionally requires spectral tests of the flips on arbitrary input states.</p></section>
+<section hidden><h2>Equal classical width can hide an exponential gap</h2>
+<div class="grid"><article><figure><svg id="plot" viewBox="0 0 500 335"></svg><figcaption>Vertical scale is log₂ of total dimension. Even h with m = h, for t ⊕ a·b. The nondegenerate curve coincides with classical label width.</figcaption></figure></article>
+<article><h3>Choose the shift dimension</h3><label>h <input type="range" id="order" min="2" step="2" max="20" value="8"> <output id="hv"></output></label>
+<div id="table"></div><p id="settings"></p></article></div></section>
+<section hidden><h2>Trace a claim to its assumptions</h2>
+<p id="total"></p><div class="grid"><article><input type="search" id="search" placeholder="Search claims or IDs, e.g. S10, Gauss, C035" aria-label="Search claims"><div id="list"></div></article>
+<article id="proof"></article></div></section>
+<footer>Independent research edition &nbsp; · &nbsp; Exact finite controls and conditional mathematical results &nbsp; · &nbsp; No physical enactment assumed</footer></main>
+<script>
+const [graph,records]=/*DATA*/;
+const el=id=>document.getElementById(id),nav=[...document.querySelectorAll('nav button')];
+nav.forEach((b,i)=>b.onclick=()=>{nav.forEach(a=>a.classList.toggle('on',a===b));document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!==j)});
+const ink='#152e33',teal='#076e69',rust='#b34128',paper='#eff3ec';
+const txt=(x,y,t,c=ink,size=15,anchor='middle')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+anchor+'" fill="'+c+'">'+t+'</text>';
+const line=(x,y,u,v,c,w=2)=>'<path stroke="'+c+'" stroke-width="'+w+'" d="M'+x+','+y+'L'+u+','+v+'"/>';
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+function joint(){
+let signed=el('sign').checked;
+el('panels').innerHTML=[[[0,0],[1,2],[2,3],[3,1]],[[1,2],[0,1],[2,0],[3,3]]].map((ms,i)=>{
+let sum=0,s='';
+ms.forEach(([a,b],j)=>{
+let x=58+114*j, pos=v=>[x+(v%2?26:-26),v>1?129:68],k=4/new Set([0,a,b,a^b]).size;
+let cost=(k===4&&signed?2:4)*k;sum+=cost;
+s+=txt(x,29,'y = '+j,teal);
+[a,b].forEach((d,t)=>{for(let v=0;v<4;v++)if(v<(v^d)){let [x1,y1]=pos(v),[x2,y2]=pos(v^d);s+=line(x1,y1+t*4,x2,y2+t*4,t?rust:teal,3)}});
+for(let v=0;v<4;v++){let [X,Y]=pos(v);s+=dot(X,Y,14,ink)+txt(X,Y+5,v,'white',14)}
+s+=txt(x,174,'|K| '+k,ink,14)+txt(x,210,'D '+cost,k===4&&signed?rust:teal,19)
+});
+return '<article><div class="row"><h3>Family '+(i?'B · accepts':'A · rejects')+'</h3><span class="value">D = '+sum+'</span></div><figure><svg viewBox="0 0 460 233">'+s+'</svg><figcaption>'+ (i?'Three line kernels and one trivial kernel. No stabilizer sees both signs.':'The first bank is fixed by both generators. Its contribution is '+(signed?'8 with the relative sign.':'16 with plain flips.'))+'</figcaption></figure></article>'
+}).join('');
+let n=+el('accept').value;
+el('eq').textContent=signed?'D = 20 × 16 + 8 × '+n+' = '+(320+8*n):'D = 28 × 16 = 448';
+el('why').textContent=signed?'The total signed dimension determines the accepting count exactly. The diagnostic is #P-complete for succinct circuit input.':'Without the commutator sign, both families cost 28 per assignment. The count disappears from the price.'}
+el('sign').oninput=el('accept').oninput=joint;joint();
+el('geometry').innerHTML=[5,10,14,17,19,20].map((n,i)=>{
+let x=52+71*i,y=257-10*n;
+return line(x,257,x,y,i===5?rust:teal,39)+txt(x,y-12,n,ink,18)+txt(x,286,i===5?'trace':'u'+i)
+}).join('')+line(20,258,448,258,ink,1);
+function compass(){
+let j=el('mode').selectedIndex,groups=Array.from({length:2<<j},()=>[]);
+for(let i=0;i<8;i++){
+ let a=i>>2,b=i>>1&1,z=(i&1)^(a&b);
+ groups[(z<<j)+(j?b:0)+(j===2?2*a:0)].push(i)}
+el('fibres').innerHTML=groups.map((g,k)=>{
+let x=(k+.5)*465/groups.length,c=k<groups.length/2?teal:rust;
+return txt(x,35,k.toString(2).padStart(j+1,0),c)+line(x-19,48,x+19,48,c)+g.map((i,t)=>txt(x,86+t*43,i.toString(2).padStart(3,0),ink,18)).join('')
+}).join('');
+el('prices').innerHTML='<div class="strip row"><span>Labels<br><b>'+groups.length+'</b></span><span>Reports<br><b>'+(groups.length-1)+'</b></span><span>Uniform bits<br><b>'+(j+1)+'</b></span><span>Signed D<br><strong>'+[2,6,8][j]+'</strong></span></div>'+['Two colours, no flips.','Four scalar blocks and one two-dimensional block. Rows 000 and 010 collide on z but disagree after flipping a.','Two four-dimensional blocks. Recording z,b alone misses rows 000 and 100 after flipping b.'][j]}
+el('mode').onchange=compass;compass();
+function scale(){
+let h=+el('order').value;el('hv').value=h;
+let x=i=>48+20.5*i,y=d=>285-6.25*d;
+let curves=[i=>i+1,i=>1+1.5*i,i=>i+Math.log2(1+2**i)],col=[ink,teal,rust];
+let s=txt(50,21,'log₂ D',ink,13,'start');
+for(let d=0;d<=40;d+=10)s+=line(48,y(d),466,y(d),'#bfcec6',1)+txt(28,y(d)+4,d,ink,12);
+for(let i=0;i<=20;i+=4)s+=txt(x(i),306,i,ink,13);
+s+=txt(250,327,'h')+line(x(h),35,x(h),285,'#95a9a2',1);
+curves.forEach((f,k)=>{for(let i=2;i<=20;i+=2)s+=line(x(i-2),y(f(i-2)),x(i),y(f(i)),col[k],3);
+s+=dot(x(h),y(f(h)),5,col[k])});
+el('plot').innerHTML=s;
+el('table').innerHTML=curves.map((f,k)=>'<div class="strip row" style="color:'+col[k]+'"><b>'+['Nondegenerate shifts','Isotropic · full twist','Isotropic · plain'][k]+'</b> '+Math.round(2**f(h)).toLocaleString('en-US')+'</div>').join('');
+el('settings').textContent='All three use '+h+' products for the explicit record and can generate every output from pure input. The full twist needs '+(1+h/2)+' distinct linear sign settings to attain all orbit maxima.'}
+el('order').oninput=scale;scale();
+const map=new Map(graph.nodes.map(v=>[v.id,v]));
+const all=graph.nodes.concat(records),div=el('list');
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+el('total').textContent=graph.nodes.length+' statement nodes · '+graph.edges.length+' typed edges · '+records.length+' additional source rows, kept separate by ledger. Select a linked claim to follow the proof.';
+function show(v){
+let links=graph.edges.filter(e=>e.from===v.id||e.to===v.id),p=el('proof');
+p.innerHTML='<small>'+esc(v.status)+'</small><h2>'+esc(v.title)+'</h2><p>'+esc(v.statement)+'</p>';
+let a=document.createElement('a');a.href=v.source;a.textContent='Open source ↗';a.target='_blank';a.rel='noopener noreferrer';p.append(a);
+if(links.length){
+let h=document.createElement('h3');h.textContent='Connected statements';p.append(h)}
+for(let e of links){
+let out=e.from===v.id,other=map.get(out?e.to:e.from);
+let b=document.createElement('button');b.className='edge';b.innerHTML='<small>'+esc(e.type)+'</small><b>'+(out?'→ ':'← ')+esc(other.title)+'</b><br>'+esc(e.claim);b.onclick=()=>show(other);p.append(b)}
+for(let b of div.children)b.classList.toggle('chosen',b.dataset.id===v.id)}
+function filter(){
+let q=el('search').value.toLowerCase(),vs=all.filter(v=>(v.id+' '+v.title+' '+v.statement).toLowerCase().includes(q));
+div.replaceChildren();for(let v of vs){let b=document.createElement('button');b.dataset.id=v.id;b.innerHTML='<small>'+esc(v.id)+'</small>'+esc(v.title);b.onclick=()=>show(v);div.append(b)}
+if(!vs.length)el('proof').textContent='No match in these indexed statements.';else show(q?vs[0]:map.get('orbit'))}
+el('search').oninput=filter;filter()
+</script></body></html>
