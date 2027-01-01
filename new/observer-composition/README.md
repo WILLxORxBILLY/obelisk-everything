@@ -1,3 +1,7 @@
+# Which signed actions compose?
+
+[44 · Opening, signed lifts and the missing phase comparison](REPORT-44.md) · [Interactive experiment](contact/index.html) · [Seven plates](contact/evidence/plates.pdf) · [Dependency and cost atlas](contact/ATLAS.md) · [Releases](releases/README.md)
+
 # Who performed the second turn?
 
 [43 · Same physical resident](REPORT-43.md) · [Interactive atlas](continuity/index.html) · [Seven plates](continuity/evidence/plates.pdf) · [Proof ledger](continuity/ATLAS.md) · [Releases](releases/README.md)

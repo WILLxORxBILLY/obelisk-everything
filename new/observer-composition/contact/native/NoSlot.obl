@@ -1,0 +1,11 @@
+model Lift {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+v4 = other(p0,p0)
+v5 = 0
+v6 = 1
+v7 = word("IIIIIIII")
+v8 = word("-IIIIIIII")
+child = produce(p0,p1)
+line failed = line(p0,child)

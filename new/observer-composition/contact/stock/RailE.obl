@@ -1,0 +1,49 @@
+model Rail {
+ port [h1,h2,h4,h8,h16,h32,h64,h128]
+ compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+w1 = word("JIIIIIII")
+w2 = word("ZJIIIIII")
+w4 = word("ZIJIIIII")
+w8 = word("IZZJIIII")
+w16 = word("ZIIIJIII")
+w32 = word("IZIIZJII")
+w64 = word("IIZIZIJI")
+w128 = word("IIIZIZZJ")
+test0 = compare([h1],[h4])
+h5 = produce(h1,h4)
+w5 = enact(w1,w4)
+test1 = compare([h2],[h8])
+h10 = produce(h2,h8)
+w10 = enact(w2,w8)
+test2 = compare([h4],[h8])
+h12 = produce(h4,h8)
+w12 = enact(w4,w8)
+test3 = compare([h16],[h32])
+h48 = produce(h16,h32)
+w48 = enact(w16,w32)
+test4 = compare([h128],[h10])
+h138 = produce(h128,h10)
+w138 = enact(w128,w10)
+test5 = compare([h5],[h48])
+h53 = produce(h5,h48)
+w53 = enact(w5,w48)
+test6 = compare([h10],[h53])
+h63 = produce(h10,h53)
+w63 = enact(w10,w53)
+test7 = compare([h12],[h138])
+h134 = produce(h12,h138)
+w134 = enact(w12,w138)
+k0 = enact(enact(w63,w63),"sign")
+case panel63 = [h1,h2,h4,h8,h16,h32,h64,h128]
+read probe63 = compare(h63,panel63)
+k1 = enact(enact(w134,w134),"sign")
+case panel134 = [h1,h2,h4,h8,h16,h32,h64,h128]
+read probe134 = compare(h134,panel134)
+k2 = enact(enact(enact(w63,w134),enact(enact(w134,w63),"inv")),"sign")
+read hits = [test0,test1,test2,test3,test4,test5,test6,test7]
+read minus = [k0,k1,k2]
+read eight = [1,1,1,1,1,1,1,1]
+read tri = [1,1,1]
+prove force(eight,1,hits,1)
+prove force(tri,1,minus,1)

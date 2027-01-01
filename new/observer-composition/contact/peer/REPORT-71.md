@@ -1,0 +1,61 @@
+# 71 · When does one authorized request have exactly one joint successor?
+
+[Origin 69](REPORT-69.md) · [Original-eight witness](https://github.com/WILLxORxBILLY/obelisk-everything/blob/236709c22440870b68d6deb5b2673135c3f27af8/new/joint-acquisition-frontier/ORIGINAL-EIGHT-TERMINAL-WITNESS-20270101.md) · [Lean](succession/Cut.lean) · [Enumeration](evidence/sc-cut.txt) · [Native guard](succession/Transfer.obl)
+
+A demand can be destroyed once while its actor and recipient are used in different encounters. Even testing the removal of **every subset** of the required ports from the entire experiment need not expose this. The missing distinction is local to one elementary transfer.
+
+The following result replaces the object-identity oracle of the simulation in 69. It derives a binary orientation of the boundary as a *necessary consequence* of exactly-once service and gives a local test for when that one orientation suffices for a joint event. It does not derive any physical coupling from profile arithmetic.
+
+## What a leg means
+
+Fix an authorized request with a nonempty finite set $L$ of required physical connections, including a request connection $r$. Use the actual channels at the working boundary. For a positive turn these can be the pending demand, actor input, current destination input and continuing write path. The demand specifies which incidence to use. We are not selecting it.
+
+A cut is a possible local configuration. An elementary transition has a *footprint* $S\subseteq L$ of the actual transfers it makes there. A port contributes only through the operand, response or output wire used for that operation. A shadow feeding the same word by a different wire does not use this wire. Edges with no interaction at this boundary are allowed. Splits, orphan transfers, duplicates and arbitrary changes away from the boundary are allowed initially.
+
+This is a semantics of **access**, not a proposed argument returning a correct-event flag. One operational realization has separately interruptible legs. At a fixed elementary alternative, disconnecting the working channel prevents that transfer through it. Remove the actual operand path while leaving other paths and shadows available. Interruption is a property of the apparatus with all alternatives considered, not an observation that can be accumulated by replaying another call. There are two limits.
+
+* Count only working transfers. A dummy permission wire polled while a copy provides the payload cannot witness the payload path. If either route can be selected, model the alternatives separately. The tested arithmetic must use those very operands, and release must use that very output. An intervention on an enable wire alone cannot justify that condition.
+* A relevant delivery must cross the working boundary. If a completely disjoint process can produce a credited response while leaving every monitored leg alone, it is observationally indistinguishable from unrelated activity. Include that egress among the required channels or the theorem concerns only the monitored boundary.
+
+These are explicit hypotheses about where the device is cut. They can be falsified by a torn route or bypass. If two supposed sources are interchangeable under **all** authorized interventions, including those at this cut, they define a single relative source. No assertion about an inaccessible further identity is meaningful in this formulation.
+
+## The factorization theorem
+
+Use a directed multigraph of possible continuations between opening this request and releasing it. Paths can be spliced at identical states, without filtering completed paths by an undisclosed history condition. Several starts or ends can be joined with inert edges. Assume there is a finite completion. In the theorem keep the trim part, all vertices and edges on some finite completion. Thus statements are conditional on release. For prefix safety on a plant with dead ends, check the same local conditions on all reachable edges or require every reachable state to admit completion. Neither alternative makes a run continue.
+
+Let $c_i(e)$ be one if leg $i$ transfers on elementary edge $e$, zero otherwise. The proposed exact property is that on **every** finite completion the sequence of nonempty footprints consists of the one set $L$, once. Arithmetic and the authorization of the selected operands are separate specifications.
+
+**Theorem.** Fix any strongly connected directed graph $R$ on the required legs. The exact property holds if and only if the following two conditions hold on the trim part.
+
+1. On each elementary transfer, for each arrow $i\to j$ in $R$, interrupting $j$ rules out an isolated use of $i$ on that alternative. In footprint notation $c_i\le c_j$. Equivalently, delete all transfers using $j$ and check that no remaining trim edge uses $i$. Trim **before** deletion.
+2. The request side admits a binary cut $p$, zero on entry and one at release, with
+   $$p(v)-p(u)=c_r(e)\quad(e:u\to v)$$
+   over the integers. This orientation is unique. It can be reconstructed by deleting every transfer through the request leg. The zero side is exactly the set still reachable from entry.
+
+**Necessity.** Each trim edge lies on a completion, so only empty and full footprints can occur. At a state $u$ append a common completing suffix to any two prefixes. The total request count must be one in both cases. Cancellation gives the same prefix count, necessarily zero or one. Call it $p(u)$. Extending by an edge gives the displayed law. The reachability formula and uniqueness follow. No time index, object identifier, freshness alphabet or stored trace is used in this proof.
+
+**Sufficiency.** Any nonempty footprint propagates around the implication paths, so contains every leg. Summing the integer increments along any completion gives exactly one request transfer. Thus the unique nonempty step is shared by all required legs. Conversely a split cannot be hidden by rearranging inert edges.
+
+**Algorithm.** For a finite graph, intersect forward reachability with backward reachability. On that subgraph search again without request edges and mark the unreached vertices one. Check the boundary values and every local equation. For each arrow forbid its single violation pattern $10$. This is linear in the graph size for a fixed interface. A certificate on the concrete graph descends to a retained local view precisely if no visible fibre straddles the two sides, by F15. Concrete necessity does not supply local readability.
+
+**Sharpness.** For unrestricted footprints, implication checks work exactly when $R$ is strongly connected. Otherwise the reachability set of a vertex that cannot reach all others is nonempty, proper and closed under all implications. If it contains $r$, let that partial step discharge the demand. Otherwise insert it as an orphan just before a full step. The request equation survives either fault. Thus $k$ directed tests are necessary and sufficient for $k\ge2$ legs, attained by a cycle. For bidirectional equality tests the corresponding condition is connectedness, costing $k-1$ pairs. If the task only checks the completeness of a step already using $r$ and expressly ignores all orphan uses, reachability from $r$ suffices and $k-1$ directed tests attain it. These counts describe constraints on the interface. They are not counts of repeated experimental runs or independent new bits of persistent state.
+
+## Why weaker controls fail
+
+**Whole-run interruption fails with two legs.** One system goes straight to release with footprint $\{r,a\}$. The other goes through a middle state with footprints $\{r\},\{a\}$. Both use each connection once. Both complete exactly when no leg is disconnected for the entire run. All their resulting words can coincide. Yet only the first has the joint transfer. Two legs and a two-step path are minimal. Trim after an interruption would wrongly delete the stranded first half.
+
+**Parity and free undo fail even with one leg.** An unguarded reversible flip can occur once or three times before release in the same state. The two-state cycle suffices. More generally the equation forbids any return path from the head to the tail of a positive edge in the same request. The inverse of a grade operation can be perfectly lawful in a *different* request. A full reversible command that maps pending to spent and leaves spent fixed is impossible by injectivity. A partial bijection pending → spent with its inverse separately authorized suffices. A rollback re-enabling an old demand is a separate physical permission and would break this proof.
+
+**Minimal retained distinction.** When an authentic refusal leaves every payload fixed, pending and discharged must still differ somewhere if both permit a compatible continuation test. Otherwise splicing omits or doubles the response. One binary distinction suffices with the local coupling above. It can be the presence versus absence of an outstanding demand. For $b$ independent outstanding stationary demands, with all subsets feasible and each individually testable or completable, there must be at least $2^b$ cuts. Distinct subsets have different future discharge requirements. The component cuts attain the bound. These are total distinctions, not necessarily added registers. The proof neither authenticates the next request nor prevents replay of a newly reissued identical request through its own authorized socket.
+
+## A constructive partial rule
+
+While the requested boundary is open, the implicated legs have to pass together. In the fully independent availability model the local enable is
+$$ (1+p)\prod_{i\in L} a_i $$
+in binary arithmetic, using one availability query per working leg and the demand phase. On the only enabled transfer, pass the actual operand data, apply the prescribed body and transfer the result on the continuing wire, advancing the demand cut. In particular a comparison returning zero transfers a **negative response**. A blocked leg leaves the request outstanding. All activity may stop. The mutual exclusions can be physical connections, with no per-leg receipt storage. An arbitration rule for competing enabled bodies is outside this assertion.
+
+The availability formula is a value implementation if current leg bits are provided. It is a physical implementation only if the same elementary transfer enforces it. A permission calculation followed by an independently routed write fails. In the declared independent input model every bit is pivotal on the all-ready call. The minimum number of binary Boolean multiplications with affine wiring is $k$ for the $k+1$ independent variables including phase, attained by a chain. For the lower bound, an AND/XOR circuit with $m$ AND gates has multilinear degree at most $m+1$. Eliminate AND outputs in reverse topological order in the Boolean polynomial ring. Each variable appears at most once per monomial after idempotence, and substituting its product of two affine forms increases degree by at most one. An output affine in inputs and gates starts with degree at most one. The top monomial here has degree $k+1$. If the demand itself is physically the sole readiness bit for its leg, combine them and pay $k-1$. None of these numbers prices access to a trusted data path.
+
+[Transfer.obl](succession/Transfer.obl) runs the latch on the original positive plane $2\to3\to2$ by actor 1. The 112 supplied availability/phase combinations test the directional vetoes and conjunction for three, four and five legs. The model cases are controlled data, not authenticated observations. [Lean](evidence/sc-formal.txt) proves the deletion reconstruction, uniqueness, no return edge, directed closure theorem and collision. [Python](succession/cut.py) independently compares the graph test with saturated path counting on 65,536 two-state multigraphs and 15,625 three-state graphs. Four of the latter pass separate exact counts while admitting a split. All [21 individual reversed judgments](evidence/sc-reverse.txt) fail as intended.
+
+This is an iff for a specified boundary and continuation class. It is stronger than testing joint arithmetic and weaker than retaining a history. It is consistent with the empty continuation, has no privileged observer, and does not manufacture its own physical access.
