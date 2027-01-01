@@ -244,7 +244,17 @@ Hard problem 3 asks for a measure that comes from a law, not a convenient spread
   - **"Stable" is not given by the fork.** The child must come from this very thing, and the other maker and the child must stay as they were. A stranger of equal meaning and sign passes, and a child made from a stranger shifts the zero of the reading.
   - **So:** a fork is the only native way to make a reference, and it tests the odd acts after it, if the child is kept and is the thing's own.
 
-**Reported, not yet on the branch (each awaits Billy's word in its session):**
+**Landed and rechecked (Jan 1, later): steps 290 and 294** (`e9d6e1c5e`).
+- **Step 290:** `checks/ActIsFact.lean`, Mathlib, 16 theorems, axioms as logged; `ActScan.py` as logged; `71a_a_third_is_needed.obl`, 33 judgments, each refused when flipped alone.
+- **Step 294:** `checks/EvenOnTheWay.lean`, Mathlib, 43 theorems, axioms as logged; `LineScan.py` as logged; `72a_order_from_the_past.obl`, 5 judgments, each refused when flipped alone.
+- **The one-pair curve of step 294, recomputed here independently** (`closure/fcfs_check.py`, my own code for "first come, first served"):
+  - the ends are 50/92 and 882/5,084, as in step 58;
+  - along the rounds the share of x + y runs from 0.222 to 0.543 (from 13 to 92 things) and from 0.173 to 0.538 (from 93 to 5,084);
+  - this agrees with the session's 0.167 to 0.544 and 0.174 to 0.544, once those windows include the cut points (2/12 = 0.167 at 12 things, and 50/92 at 92).
+  - The curve is one curve: the only tie, [u, v] against [v, u], makes the same meaning.
+- **So section 12 has its answer.** A full order read from the pasts fixes the experienced share; a partial one (rule (d)) does not. What is supplied is the rule and an order of the start. On one pair the start order does not change the shares (the session).
+
+**Earlier reports (now partly on the branch):**
 - **Step 294, the Pusey session: an order rule inside a round that fixes the experienced share.** The rule is "first come, first served". Of two acts, the one whose younger maker came earlier goes first; if equal, the one whose older maker came earlier. "Earlier" is asked of the makers the same way, down to an order of the start. The only tie left is [u, v] against [v, u], which make the same meaning, so no adversary can move a share.
   - On one pair it gives one fixed curve: 0.167 to 0.544 up to 92 things, 0.174 to 0.544 up to 5,084. It does not settle, because on one pair the completed shares swing for ever.
   - From two linked pairs on, every share goes to even at every moment (`even_on_the_way`, Lean, with a certificate for five starts).

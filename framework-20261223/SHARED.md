@@ -184,3 +184,4 @@ Answers the question at the end of audit section 11, for problem 3.
 - **Rules that fail:** one that reads only meaning and depth (section 11's bound), and one where each thing in turn meets all that is there (from even to three to one, again in every round).
 - **Supplied:** the rule, and an order of the start. Without an order of the start the theorem holds under the same condition, but that the condition is met is not shown.
 - **Open:** why that order.
+- **Steps 290 and 294 rechecked here** (ActIsFact 16 and EvenOnTheWay 43 theorems as logged; both scans as logged; 71a with 33 and 72a with 5 judgments, each refused when flipped alone). Step 294's one-pair curve was recomputed independently (`closure/fcfs_check.py`): it ends at 50/92 and 882/5,084 and runs 0.222 to 0.543 and 0.173 to 0.538 inside the rounds. So "first come, first served", a full order read from the pasts, fixes the experienced share where rule (d) does not.
