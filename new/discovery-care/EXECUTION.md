@@ -14,7 +14,7 @@ The [timing driver](timing.py) uses the previous exact C harness and the same fi
 | Repriced 238 Split | 28.06 | 27.83 |
 | Repriced 185 Split | 27.87 | 27.28 |
 
-Against repriced 238 Split the paired median savings were 0.497 / 0.592 ns, with 16 / 21 wins in 25 cells. The small advantage here is sensitive to timing noise. Against the previous 238 direct they were 1.76 / 2.09 ns and 24 / 25 wins. The first driver invocation used an obsolete summary key after the trials. The corrected run above is the complete reproducible result. Only this host and compiler were tested. These packed linear layers can erase scalar XOR differences.
+Against repriced 238 Split the paired median savings were 0.497 / 0.592 ns, with 16 / 21 wins in 25 cells. The small advantage here is sensitive to timing noise. Against the previous 238 direct they were 1.76 / 2.09 ns with 24 of 25 wins on returns and 25 of 25 on mixed. The first driver invocation used an obsolete summary key after the trials. The corrected run above is the complete reproducible result. Only this host and compiler were tested. These packed linear layers can erase scalar XOR differences.
 
 Use the [prepared runtime](../discovery-speed/README.md#replay) and the following commands in this directory. GCC 14.2.0 with -O3 -march=native -falign-functions=64 -std=gnu11 for timing, AMD EPYC 9V45, CPython 3.12.14, exit 0.
 
