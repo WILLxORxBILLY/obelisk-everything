@@ -1,0 +1,164 @@
+model ResidentU80 {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]]
+}
+v0 = other(other(p1,p2),p3)
+v1 = other(other(p0,p1),p2)
+v2 = other(other(p0,p2),p3)
+v3 = other(other(p0,p1),p3)
+v4 = p4
+v5 = p5
+v6 = p6
+v7 = p7
+z0q0 = turn(v6,v0)
+z0q1 = turn(v2,z0q0)
+z0q2 = turn(v6,z0q1)
+read x0r0 = [compare(z0q2,p0)]
+prove force([0],0,x0r0,0)
+read x0r1 = [compare(z0q2,p1)]
+prove force([0],0,x0r1,1)
+read x0r2 = [compare(z0q2,p2)]
+prove force([0],0,x0r2,1)
+read x0r3 = [compare(z0q2,p3)]
+prove force([0],0,x0r3,0)
+read x0r4 = [compare(z0q2,p4)]
+prove force([0],0,x0r4,0)
+read x0r5 = [compare(z0q2,p5)]
+prove force([0],0,x0r5,1)
+read x0r6 = [compare(z0q2,p6)]
+prove force([0],0,x0r6,1)
+read x0r7 = [compare(z0q2,p7)]
+prove force([0],0,x0r7,1)
+z1q0 = turn(v6,v1)
+z1q1 = turn(v2,z1q0)
+z1q2 = turn(v6,z1q1)
+read x1r0 = [compare(z1q2,p0)]
+prove force([0],0,x1r0,0)
+read x1r1 = [compare(z1q2,p1)]
+prove force([0],0,x1r1,1)
+read x1r2 = [compare(z1q2,p2)]
+prove force([0],0,x1r2,1)
+read x1r3 = [compare(z1q2,p3)]
+prove force([0],0,x1r3,0)
+read x1r4 = [compare(z1q2,p4)]
+prove force([0],0,x1r4,1)
+read x1r5 = [compare(z1q2,p5)]
+prove force([0],0,x1r5,1)
+read x1r6 = [compare(z1q2,p6)]
+prove force([0],0,x1r6,1)
+read x1r7 = [compare(z1q2,p7)]
+prove force([0],0,x1r7,0)
+z2q0 = turn(v6,v2)
+z2q1 = turn(v2,z2q0)
+z2q2 = turn(v6,z2q1)
+read x2r0 = [compare(z2q2,p0)]
+prove force([0],0,x2r0,0)
+read x2r1 = [compare(z2q2,p1)]
+prove force([0],0,x2r1,0)
+read x2r2 = [compare(z2q2,p2)]
+prove force([0],0,x2r2,1)
+read x2r3 = [compare(z2q2,p3)]
+prove force([0],0,x2r3,0)
+read x2r4 = [compare(z2q2,p4)]
+prove force([0],0,x2r4,1)
+read x2r5 = [compare(z2q2,p5)]
+prove force([0],0,x2r5,0)
+read x2r6 = [compare(z2q2,p6)]
+prove force([0],0,x2r6,0)
+read x2r7 = [compare(z2q2,p7)]
+prove force([0],0,x2r7,1)
+z3q0 = turn(v6,v3)
+z3q1 = turn(v2,z3q0)
+z3q2 = turn(v6,z3q1)
+read x3r0 = [compare(z3q2,p0)]
+prove force([0],0,x3r0,1)
+read x3r1 = [compare(z3q2,p1)]
+prove force([0],0,x3r1,0)
+read x3r2 = [compare(z3q2,p2)]
+prove force([0],0,x3r2,0)
+read x3r3 = [compare(z3q2,p3)]
+prove force([0],0,x3r3,1)
+read x3r4 = [compare(z3q2,p4)]
+prove force([0],0,x3r4,1)
+read x3r5 = [compare(z3q2,p5)]
+prove force([0],0,x3r5,1)
+read x3r6 = [compare(z3q2,p6)]
+prove force([0],0,x3r6,0)
+read x3r7 = [compare(z3q2,p7)]
+prove force([0],0,x3r7,1)
+z4q0 = turn(v6,v4)
+z4q1 = turn(v2,z4q0)
+z4q2 = turn(v6,z4q1)
+read x4r0 = [compare(z4q2,p0)]
+prove force([0],0,x4r0,1)
+read x4r1 = [compare(z4q2,p1)]
+prove force([0],0,x4r1,0)
+read x4r2 = [compare(z4q2,p2)]
+prove force([0],0,x4r2,0)
+read x4r3 = [compare(z4q2,p3)]
+prove force([0],0,x4r3,0)
+read x4r4 = [compare(z4q2,p4)]
+prove force([0],0,x4r4,0)
+read x4r5 = [compare(z4q2,p5)]
+prove force([0],0,x4r5,1)
+read x4r6 = [compare(z4q2,p6)]
+prove force([0],0,x4r6,1)
+read x4r7 = [compare(z4q2,p7)]
+prove force([0],0,x4r7,0)
+z5q0 = turn(v6,v5)
+z5q1 = turn(v2,z5q0)
+z5q2 = turn(v6,z5q1)
+read x5r0 = [compare(z5q2,p0)]
+prove force([0],0,x5r0,0)
+read x5r1 = [compare(z5q2,p1)]
+prove force([0],0,x5r1,1)
+read x5r2 = [compare(z5q2,p2)]
+prove force([0],0,x5r2,0)
+read x5r3 = [compare(z5q2,p3)]
+prove force([0],0,x5r3,0)
+read x5r4 = [compare(z5q2,p4)]
+prove force([0],0,x5r4,1)
+read x5r5 = [compare(z5q2,p5)]
+prove force([0],0,x5r5,0)
+read x5r6 = [compare(z5q2,p6)]
+prove force([0],0,x5r6,0)
+read x5r7 = [compare(z5q2,p7)]
+prove force([0],0,x5r7,1)
+z6q0 = turn(v6,v6)
+z6q1 = turn(v2,z6q0)
+z6q2 = turn(v6,z6q1)
+read x6r0 = [compare(z6q2,p0)]
+prove force([0],0,x6r0,1)
+read x6r1 = [compare(z6q2,p1)]
+prove force([0],0,x6r1,0)
+read x6r2 = [compare(z6q2,p2)]
+prove force([0],0,x6r2,0)
+read x6r3 = [compare(z6q2,p3)]
+prove force([0],0,x6r3,1)
+read x6r4 = [compare(z6q2,p4)]
+prove force([0],0,x6r4,1)
+read x6r5 = [compare(z6q2,p5)]
+prove force([0],0,x6r5,0)
+read x6r6 = [compare(z6q2,p6)]
+prove force([0],0,x6r6,1)
+read x6r7 = [compare(z6q2,p7)]
+prove force([0],0,x6r7,1)
+z7q0 = turn(v6,v7)
+z7q1 = turn(v2,z7q0)
+z7q2 = turn(v6,z7q1)
+read x7r0 = [compare(z7q2,p0)]
+prove force([0],0,x7r0,0)
+read x7r1 = [compare(z7q2,p1)]
+prove force([0],0,x7r1,0)
+read x7r2 = [compare(z7q2,p2)]
+prove force([0],0,x7r2,0)
+read x7r3 = [compare(z7q2,p3)]
+prove force([0],0,x7r3,1)
+read x7r4 = [compare(z7q2,p4)]
+prove force([0],0,x7r4,0)
+read x7r5 = [compare(z7q2,p5)]
+prove force([0],0,x7r5,1)
+read x7r6 = [compare(z7q2,p6)]
+prove force([0],0,x7r6,1)
+read x7r7 = [compare(z7q2,p7)]
+prove force([0],0,x7r7,0)

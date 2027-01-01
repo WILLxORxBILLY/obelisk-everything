@@ -1,0 +1,14 @@
+model Mix {
+ port [p0,p1]
+ compare = [[0, 1], [1, 0]]
+}
+c = other(p0,p1)
+x = turn(p1,p1)
+y = turn(p1,c)
+read offered = [compare(p1,p0),compare(c,p0)]
+read changed = [compare(x,p0),compare(y,p0)]
+read actor = [compare(p1,p1),compare(c,p1)]
+refute covers(offered,changed)
+prove force(offered,1,changed,"free")
+refute derive([offered],changed)
+prove derive([actor],changed)

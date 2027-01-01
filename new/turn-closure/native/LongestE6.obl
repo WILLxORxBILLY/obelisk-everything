@@ -1,0 +1,34 @@
+model LongestE6 {
+ port [p0,p1,p2,p3,p4,p5]
+ compare = [[0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0], [1, 1, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0], [0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0]]
+}
+x0 = p0
+x1 = p1
+x2 = p2
+x3 = p3
+x4 = p4
+x5 = p5
+x6 = turn(x2,x0)
+x7 = turn(x1,x6)
+x8 = turn(x3,x7)
+x9 = turn(x2,x8)
+x10 = turn(x4,x9)
+x11 = turn(x1,x10)
+x12 = turn(x5,x11)
+x13 = turn(x0,x12)
+x14 = turn(x2,x13)
+x15 = turn(x1,x14)
+x16 = turn(x3,x15)
+x17 = turn(x5,x16)
+read edger0 = [compare(x17,p0)]
+prove force([0],0,edger0,0)
+read edger1 = [compare(x17,p1)]
+prove force([0],0,edger1,0)
+read edger2 = [compare(x17,p2)]
+prove force([0],0,edger2,0)
+read edger3 = [compare(x17,p3)]
+prove force([0],0,edger3,1)
+read edger4 = [compare(x17,p4)]
+prove force([0],0,edger4,0)
+read edger5 = [compare(x17,p5)]
+prove force([0],0,edger5,0)

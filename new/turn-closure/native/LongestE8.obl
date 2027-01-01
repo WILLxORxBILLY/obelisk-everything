@@ -1,0 +1,39 @@
+model LongestE8 {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]]
+}
+x0 = p0
+x1 = p3
+x2 = p1
+x3 = p2
+x4 = p4
+x5 = p5
+x6 = p6
+x7 = p7
+x8 = turn(x2,x0)
+x9 = turn(x0,x8)
+x10 = turn(x4,x9)
+x11 = turn(x3,x10)
+x12 = turn(x1,x11)
+x13 = turn(x2,x12)
+x14 = turn(x7,x13)
+x15 = turn(x5,x14)
+x16 = turn(x6,x15)
+x17 = turn(x7,x16)
+x18 = turn(x1,x17)
+read edger0 = [compare(x18,p0)]
+prove force([0],0,edger0,0)
+read edger1 = [compare(x18,p1)]
+prove force([0],0,edger1,0)
+read edger2 = [compare(x18,p2)]
+prove force([0],0,edger2,0)
+read edger3 = [compare(x18,p3)]
+prove force([0],0,edger3,0)
+read edger4 = [compare(x18,p4)]
+prove force([0],0,edger4,0)
+read edger5 = [compare(x18,p5)]
+prove force([0],0,edger5,0)
+read edger6 = [compare(x18,p6)]
+prove force([0],0,edger6,0)
+read edger7 = [compare(x18,p7)]
+prove force([0],0,edger7,1)
