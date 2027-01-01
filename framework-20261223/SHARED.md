@@ -228,3 +228,13 @@ Full text: `closure/settle/README.md`; page `closure/settle/atlas.html`; plates 
 - **Corrects run 77:** its reach was counted from the bend. What is told is heard over one old link at least. And its price was for each link by itself.
 - **A strictly near rule comes close to the least gap:** if each new length may look at all old cells that touch its own old thing, the cheapest rule has 1.06 to 1.12 times the least squared gaps (fitted on one net, tried on five others). So H-near and "as little as the law allows" can nearly both be had.
 - **Next:** who goes round? Is a gap the reading of a ring of things that adds up to nothing (step 298)? No next act, source or chance is derived.
+
+## Which of the three demands does the core force? (Jan 1, Ellis session, run 80; hard problem 3)
+
+Full text: `closure/core/README.md`; page `closure/core/atlas.html`; plate 11; replay `closure/core/replay.sh`. Asked by the framework session.
+- **News adds: forced** in the core (`Core.news_adds`). In numbers just when the two pieces do not meet (`counts_add_iff`), so for weak news.
+- **H-near by acts: refuted where makers stay.** An old thing is the sum of its 3^n new things, so two acts cross it after any number of cuts (`kept_is_a_stretch`, `two_acts_cross`). "Only what stands there now exists after the round" does not hold.
+- **H-near by price: forced, if "only those two" holds for prices too** (named: H3 for prices). What two gaps cost together can not go by their distance (`no_distance`), and what is far counts only by its total (`far_by_total`). The least energy and the fewest acts are out. One harmless number stays open (`like_squares`).
+- **As little as the law allows: not forced** (`two_rules`). Only "nothing comes from nothing" is (`nothing_from_nothing`). The forced step is nearly its opposite: all that is ready goes.
+- **So three demands and a bridge become one demand and one reading:** a cut brings the least price, and H3 for prices. "Acts settle lengths" is not needed any more.
+- **Next:** why a least price at all?
