@@ -59,3 +59,7 @@ Read [the verified history-fibre supplement](https://github.com/WILLxORxBILLY/ob
 
 ## Exact joint membership, sign and chronology (Jan 1)
 [Joint causal read price](https://github.com/WILLxORxBILLY/obelisk-everything/blob/24482b5c0e886d127153c3a62d7374c2de782027/new/joint-acquisition-frontier/JOINT-CAUSAL-READ-PRICE-20270101.md) gives the combined affine query bound on the same installed bank: the refused fifth axis already excludes eight shifts; remaining three shift bits plus four track bits. 5 or 7 reads for honest membership and faithful predicted sign, 7 for membership and full order, all sharp under the stated known-bank fixed-resident contract. The deep-board source ledger crosswalks every active/finished research lane. Native phase, physical source and enactment are explicitly open.
+
+
+## Original-eight entry and return, no supplied singular seed
+[22-action exact eight-to-gate construction](https://github.com/WILLxORxBILLY/obelisk-everything/blob/e1699fd004a65437096ca13314bd456f1035c0d5/new/joint-acquisition-frontier/EIGHT-TO-GATE-20270101.md). Using Origin 67's precisely bound silent dependence crossing, the common E/U positive birth of 3 followed by the silent addition of held 64 produces 67. Five installation turns, eight accepted gate turns and seven reverse/closing actions give sharp 22 successful actions plus refusal in the separated model. Conditional on one actual positive birth, one permitted silent update and its inverse, stable grade roles. The physical sign and identity still need separate proof.
