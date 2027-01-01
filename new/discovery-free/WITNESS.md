@@ -17,7 +17,7 @@ The direct path took **0.5182 seconds** from a fresh Python process through load
 Against an already available 185 EarlyMask, the [paired median savings](race/results.json) of 8.696 / 8.463 ns give **59.6 / 61.2 million requests** for payback, returns then mixed. Against a ready 181 Cut, the 2.103 / 1.959 ns gains give 246 / 264 million. Charging the additional 0.721 s independent and native proof plus the 8.772 s full comparison to the 47 implementation gives 10.012 s in all, or 1.15 / 1.18 billion calls versus the old 185. These costs apply when the supplied compiler and raw relation are available. They exclude historical work, installation and development. They do not include the separately priced scalar discovery.
 
 ```bash
-export PYTHONPATH=../discovery-care:../discovery-speed:../discovery-compact
+export PYTHONPATH=../discovery-care:../discovery-speed:../discovery-compact:../discovery-marker:../force-discovery:../discovery-self
 export OBL="$build/engine/w/fundamental/rust/target/release/obelisk-lang"
 d=$(mktemp -d)
 OUT="$d/check" python3 -B witness.py
