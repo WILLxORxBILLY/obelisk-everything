@@ -76,6 +76,22 @@ ax.set_xticks(range(11)); ax.set_xticklabels([str(t) for t in range(11)]); ax.se
 ax.set_xlabel("turn (0 = start, 5 = hold point, 10 = back)")
 ax.set_title("Excursion E, h = 96: grades per slot (gold: axis H, blue: edge S); red box: sign negated under a uniform turn", loc="left", fontsize=10.3, color=INK)
 save(fig, "P6-excursion-anatomy")
+# P7 source price through the excursion (E5, E6)
+import os as _os
+JP = json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "joint-excursion-20270101", "joint_price.json")))
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2), gridspec_kw={"width_ratios": [1, 1.6]})
+a1.bar(["refused by the guard\n(one linear read)", "pass every guard\n(3-dim subspace)"], [8, 7], color=[GREEN, RED])
+a1.set_ylabel("substituted sources h + z (of 15)"); a1.set_title("E5: what the excursion's guard catches", loc="left", fontsize=10.5, color=INK)
+for x, v in enumerate([8, 7]): a1.text(x, v + 0.2, str(v), ha="center")
+kk = list(JP); bound = [JP[k]["information bound, source + history (bits)"] for k in kk]
+rec = [C[k]["bits"] for k in kk]
+a2.bar(range(len(kk)), [1] * len(kk), color=GREEN, label="1 read supplied by the guard")
+a2.bar(range(len(kk)), [3] * len(kk), bottom=[1] * len(kk), color=BLUE, label="3 paid trusted reads")
+a2.bar(range(len(kk)), rec, bottom=[4] * len(kk), color=GOLD, label="record bits (which excursion)")
+a2.plot(range(len(kk)), bound, "k_", markersize=22, mew=2, label="information bound log2(16(N+1))")
+a2.set_xticks(range(len(kk))); a2.set_xticklabels(kk, rotation=45, fontsize=8.5); a2.set_ylabel("bits")
+a2.set_title("E6: the joint price is additive and sharp (up to rounding)", loc="left", fontsize=10.5, color=INK); a2.legend(frameon=False, fontsize=8, loc="upper left")
+save(fig, "P7-source-price")
 # ---------- CAD meshes
 def sphere(c, r, col):
     m = trimesh.creation.icosphere(subdivisions=3, radius=r); m.apply_translation(c); m.visual.vertex_colors = col; return m

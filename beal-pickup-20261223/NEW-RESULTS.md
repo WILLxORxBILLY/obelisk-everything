@@ -3431,7 +3431,7 @@ cover every symmetric short list, of any size. Controls: the known symmetric par
   c + 21·Z.
 - **m = 34:** the cube-root law allows every multiset; the parity law removes half (2,480 survive).
 - The symmetric hunt of section 42 agrees: at 26 the class laws removed all 12,306 symmetric short lists up to half-width 40,
-  and at 34 no symmetric partner has been found up to half-width 12 and beyond (run stopped, see section 42).
+  and at 34 no symmetric partner has been found up to half-width 12 (a run from 13 was stopped before finishing it).
 
 Also recorded: adding the mod-7 law (r·c_r constant) and the cube-root splits as linear constraints to the B-only program
 (`b16_hunt_struct.py`) found the known partners no faster, and decided no undecided case that the plain program could not.

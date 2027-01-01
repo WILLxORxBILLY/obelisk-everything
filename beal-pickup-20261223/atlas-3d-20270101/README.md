@@ -13,7 +13,7 @@ Every object is computed and checked from the actual data by `build_atlas.py` be
 
 Also here:
 - `plates/` (matplotlib, PNG 220 dpi and SVG): P1 record cost, P2 history fibres, P3 guard law, P4 B16 order of agreement,
-  P5 cross matrices, P6 anatomy of one excursion.
+  P5 cross matrices, P6 anatomy of one excursion, P7 the source price (E5, E6).
 - `cad/` (trimesh): `selected-square-K5`, `cross-matrix-tesseract`, `b16-moment-curve-m47`, `bank-graph-E96-hold`, each as
   `.glb` (with colours; opens in any glTF or CAD viewer) and `.stl`.
 - `renders/`: high-resolution renders of each scene (headless Chromium, WebGL).

@@ -139,6 +139,20 @@ excursions of section 1 (`source_shift.py`, `source_shift2.py`, `source_shift3.p
 So the four reads of the note's law split exactly into one supplied by the excursion's own guard and three that must be
 paid. Authenticating the source costs the same before, during or after the reversible excursion.
 
+## 4d. Theorem E6 (derived, exact): the joint price of the actual excursion is additive and sharp
+
+(`joint_price.py` → `.json`.)
+- **Per excursion, the guard's free read is all or nothing.** Each install refuses either no substituted source or exactly the
+  same 8 (the one linear read of E5): on E with h = 96, 20 installs refuse none and 20 refuse those 8.
+- **The source test and the hold-point test are mostly the same question.** For unrefused substitutes the hold chart is exactly
+  the common shift H + z in 84 to 91% of installs (E, h = 96: 370 of 440). There, certifying the actual axes at the hold point
+  and authenticating the source are one question about z. In the rest the hold chart is not a common shift at all, outside the
+  note's contract.
+- **Reads cannot buy history, and a record cannot buy the source.** Every excursion ends on the same bank (E1), so no read sees
+  which excursion occurred. The record is about the path, not the seed. Identifying (source, history) among the 16 × (N + 1)
+  alternatives needs log2(16(N + 1)) bits. 4 reads (one of them supplied by the guard on a refusing install) plus a
+  ⌈log2(N + 1)⌉-bit record attain it, up to rounding: 8.75 to 16.40 bits over the ten cases.
+
 ## 5. Exact costs: same-image witness against the actual object
 
 | what | same-image witness | cost to construct it | cost to obtain the actual |
@@ -170,6 +184,7 @@ lane's Theorem C (no readout retrieves the history).
 | free signs: 16 or 32 patterns, 3 classes; best convention at most 16 patterns | derived; exact |
 | hold volume ±1, path dependence, flip by one supplied sign | derived; exact (kernel-checked for E, h = 96) |
 | 4 adaptive / 5 fixed certification over 160 worlds | peer result, re-derived with own code |
+| joint price: source reads and history record add; sharp up to rounding (E6) | derived; exact enumeration |
 | the source through the excursion: returned intact; guard refusals = one linear read; 3 paid reads for the rest (E5) | derived; exact enumeration |
 | guarded writes cannot record their own order (E4) | derived (one-line proof); exhaustively replayed (about 27.5 million pairs) |
 | every undo uses the install's turns; reorderings only of disjoint, same-actor or same-target pairs | derived; exact enumeration |
