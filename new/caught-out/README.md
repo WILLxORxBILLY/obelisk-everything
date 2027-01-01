@@ -13,7 +13,7 @@ Lincoln session, round 55. Agent-written, Jan 1, 2027 (UTC). Billy: "keep going,
    - *nothing ever has behind it x with y, x with z, and x with [y, z]* [`never_the_sum`];
    - nor [u, v] with [v, u], nor a thing with itself [`never_twins`, `never_itself`].
 
-**That is what Obelisk can be caught out on from inside: an act where there must be silence.** It is not one claim but three together: an answer is one bit, comparing adds up, and nothing is other to itself. With two bits for an answer, one thing can have x with y, x with z and x with [y, z] behind it [`AuditCaught.two_bits`]. By step 184 the adding up follows from: what [u, v] is to w hangs only on what u and v are to w, the same way everywhere, and the first made thing is new. That others *do* act, and both ways, can not be tested from inside.
+**That is what Obelisk can be caught out on from inside: an act where there must be silence.** It is not one claim but three together: an answer is one bit, comparing adds up, and nothing is other to itself. The first find above, x with y, x with z and x with [y, z], needs only the first two; twins that meet, and a thing with itself, need the third as well. With two bits for an answer, one thing can have x with y, x with z and x with [y, z] behind it [`AuditCaught.two_bits`]. By step 184 the adding up follows from: what [u, v] is to w hangs only on what u and v are to w, the same way everywhere, and the first made thing is new. That others *do* act, and both ways, can not be tested from inside.
 
 Not a decision of Billy's.
 
