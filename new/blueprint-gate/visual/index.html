@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · The nine-role gate</title>
+<style>
+:root{--n:#112e42;--g:#00655c;--skin:#eff4f4;--ink:#435d6c;--hair:#c8d7d9;--orange:#9b3713}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f6;font:16px/1.55 Arial,sans-serif;color:var(--n)}
+header{background:var(--n);color:white}
+main,.inner{max-width:1130px;width:94%;margin:auto}
+.inner,footer,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.inner{padding:14px 0;justify-content:space-between;text-transform:uppercase;font-weight:700;font-size:14px;letter-spacing:2.5px}
+.inner span{color:#9adaee}
+nav{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:18px auto}
+button,select{border:1px solid #afc2c6;border-radius:5px;color:inherit;background:white;font:600 15px Arial,sans-serif;min-height:38px;cursor:pointer;padding:7px 12px;max-width:100%}
+button:hover,select:hover{border-color:var(--g);background:#dcf2e9}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #407cd4;outline-offset:1px}
+button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+button:disabled{cursor:default;opacity:.55}
+nav button{min-width:0;border:0;background:#e3eaea;padding:7px 1px}
+nav small{font:14px monospace;margin-right:6px}
+h1{font:normal clamp(31px,4vw,47px)/1.1 Georgia,serif;margin:24px 0 10px;letter-spacing:-.03em}
+p{margin:0}
+.panel{background:#e4ebed;margin:16px 0;padding:12px 16px;border-radius:8px}
+label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px;font-weight:bold}
+.row+.row{margin-top:10px}
+.row[hidden],.group[hidden]{display:none}
+.row>.end{margin-left:auto}
+.grp{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+#step{accent-color:var(--g);flex:1;min-width:80px;display:block;width:100%;height:36px;cursor:ew-resize}
+#progress{font:600 15px monospace;color:var(--g);min-width:8ch}
+#pathbuttons{display:flex;gap:3px;align-items:stretch;width:100%}
+#pathbuttons button{min-width:0;flex:1;padding:3px 0;border:0;font:600 15px monospace;color:var(--n);background:#fff}
+#pathbuttons button.refuse{background:#ffebdf;color:var(--orange)}
+#pathbuttons button.hit{background:#d8f3e9;color:var(--g)}
+#pathbuttons button.prep{background:#d7e4ff;color:#244fa6}
+#pathbuttons button[aria-pressed=true]{background:var(--n);color:white}
+#key{color:var(--ink);font-size:14px;align-items:center}
+#key b{color:var(--n)}
+figure{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:8px;overflow:hidden;border:1px solid var(--hair);background:white}
+svg{display:block;width:100%;height:auto;min-width:0}
+svg+svg{border-left:1px solid var(--hair)}
+output{display:block;background:var(--n);color:white;padding:15px 18px;border-radius:6px;font-size:17px;font-weight:bold;margin:14px 0}
+#note{color:var(--ink);max-width:92ch}
+footer{justify-content:space-between;border-top:1px solid var(--hair);padding:17px 0 25px;margin-top:19px;color:var(--ink);font-size:14px}
+@media(max-width:1040px){nav{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:895px){main,.inner{max-width:620px}figure{display:block}svg+svg{border-left:0;border-top:1px solid var(--hair)}#pathbuttons{display:grid;grid-template-columns:repeat(10,1fr)}.row>.end{margin-left:0}}
+@media(max-width:490px){.inner{letter-spacing:1px}.inner span{font-size:12px}.panel{padding:9px 8px}.row{gap:6px}nav small{display:none}nav button{font-size:14px}.grp{gap:4px}button,select{padding:6px}button,select,label{font-size:14px}output{font-size:15px}#progress{min-width:6ch}h1{margin-top:15px}}
+@media(max-width:375px){nav{grid-template-columns:repeat(2,1fr)}nav small{display:inline}}
+@media print{nav,.panel,footer{display:none}figure{display:grid}}
+</style></head>
+<body><header><div class="inner">Obelisk / Blueprint 22 <span>Nine-role acceptance gate</span></div></header>
+<main><nav id="menu" aria-label="Views"></nav>
+<h1 id="title">Two routes, one signed difference</h1><p id="sub"></p>
+<section class="panel" aria-label="Explore execution">
+<div id="choose" class="row">
+<label>Layouts<select id="family"><option value="1">10 fixed</option><option value="0">270 arbitrary</option></select></label>
+<label>Bank<select id="tag"><option>E</option><option>U</option></select></label>
+<label>Seed<select id="seed"></select></label>
+<div class="grp"><button id="abc">ABC</button><button id="cba">CBA</button></div>
+<div class="grp end"><button id="shortcut">P7 · E36</button><button id="except">Prep · E191</button><button id="longest">Long · U</button></div>
+</div>
+<div class="row" id="navrow">
+<div class="grp"><button id="prev" aria-label="Previous step">←</button><span id="progress"></span><button id="next" aria-label="Next step">→</button></div>
+<input id="step" type="range" min="0" value="0" aria-label="Step through the program">
+<div class="grp"><button id="open">Installed</button><button id="refusal">Refusal</button><button id="closed">Restored</button></div>
+</div>
+<div class="row" id="turns"><div id="pathbuttons"></div></div>
+<div class="row" id="key"></div>
+<div class="row" id="counter"><label>Common shift<select id="shift"></select></label><button id="honest">True axes</button><button id="false">Matching prefix</button><button id="failed">First miss</button></div>
+<div class="row" id="deps"></div>
+</section>
+<noscript>Enable JavaScript to use the interactive atlas. The print edition contains eight static examples.</noscript>
+<figure id="fig"></figure>
+<output id="status" aria-live="polite"></output><p id="note"></p>
+<footer><span>Offline audit of the pinned schedule · Formal sign only · Separate executions</span><div class="grp"><button id="reset">Reset</button><button id="continue">Next plate →</button></div></footer>
+</main><script>
+const records=[["E",6,[[1,0],[5,1],[1,8],[8,6],[6,2],[2,0],[0,5]],0],["E",9,[[7,8],[3,8],[1,8],[6,8],[7,8],[1,0],[8,5],[5,0],[0,2],[2,6]],0],["E",15,[[0,1],[1,3],[5,3],[3,8],[8,6],[6,2],[2,1],[1,5]],0],["E",18,[[0,1],[0,4],[6,4],[4,8],[8,5],[5,1],[1,2],[2,6]],0],["E",20,[[0,1],[5,4],[4,8],[8,6],[6,2],[2,1],[1,5]],0],["E",24,[[0,1],[1,3],[3,4],[6,4],[4,8],[8,5],[5,1],[1,2],[2,6]],0],["E",25,[[0,8],[2,8],[3,8],[5,8],[4,8],[1,0],[8,6],[6,2],[2,0],[0,5]],0],["E",26,[[0,1],[0,4],[3,8],[6,4],[4,8],[8,5],[5,1],[1,2],[2,6]],0],["E",28,[[0,1],[3,8],[5,4],[4,8],[8,6],[6,2],[2,1],[1,5]],0],["E",30,[[1,0],[1,3],[3,8],[5,4],[4,8],[8,6],[6,2],[2,0],[0,5]],0],["E",31,[[0,1],[1,3],[3,8],[5,4],[4,8],[8,6],[6,2],[2,1],[1,5]],0],["E",33,[[0,1],[2,0],[0,8],[8,6],[6,2],[2,1],[1,5]],0],["E",36,[[8,6],[6,2],[0,1],[2,1],[1,5]],0],["E",37,[[0,8],[8,6],[6,2],[0,1],[2,1],[1,5]],0],["E",38,[[1,8],[8,6],[6,2],[0,1],[2,1],[1,5]],0],["E",40,[[0,1],[2,3],[3,8],[8,6],[6,2],[2,1],[1,5]],0],["E",44,[[3,8],[8,6],[6,2],[0,1],[2,1],[1,5]],0],["E",45,[[0,1],[0,8],[3,8],[8,6],[6,2],[2,1],[1,5]],0],["E",47,[[0,1],[1,3],[3,8],[8,6],[6,2],[2,1],[1,5]],0],["E",51,[[0,1],[6,4],[4,8],[8,1],[1,2],[2,6],[8,5]],0],["E",52,[[4,8],[8,6],[6,2],[0,1],[2,1],[1,5]],0],["E",54,[[1,0],[1,8],[4,8],[8,6],[6,2],[2,0],[0,5]],0],["E",55,[[0,1],[1,4],[4,8],[8,6],[6,2],[2,1],[1,5]],0],["E",56,[[0,1],[2,3],[3,8],[4,8],[8,6],[6,2],[2,1],[1,5]],0],["E",57,[[0,1],[0,4],[2,3],[3,4],[4,8],[8,6],[6,2],[2,1],[1,5]],0],["E",59,[[0,1],[3,8],[6,4],[4,8],[8,1],[1,2],[2,6],[8,5]],0],["E",60,[[0,1],[3,8],[4,8],[8,6],[6,2],[2,1],[1,5]],0],["E",65,[[1,8],[8,5],[0,1],[5,1],[1,2],[2,6]],0],["E",66,[[0,8],[8,5],[0,1],[5,1],[1,2],[2,6]],0],["E",67,[[8,5],[0,1],[5,1],[1,2],[2,6]],0],["E",70,[[0,1],[2,0],[0,8],[8,5],[5,1],[1,2],[2,6]],0],["E",72,[[0,1],[1,3],[3,8],[8,5],[5,1],[1,2],[2,6]],0],["E",74,[[0,1],[0,8],[3,8],[8,5],[5,1],[1,2],[2,6]],0],["E",75,[[3,8],[8,5],[0,1],[5,1],[1,2],[2,6]],0],["E",79,[[0,1],[2,3],[3,8],[8,5],[5,1],[1,2],[2,6]],0],["E",82,[[0,1],[0,4],[4,8],[8,5],[5,1],[1,2],[2,6]],0],["E",85,[[0,1],[0,4],[5,4],[4,8],[8,2],[2,1],[1,5],[8,6]],0],["E",86,[[0,1],[0,4],[2,4],[4,8],[8,5],[5,1],[1,2],[2,6]],0],["E",87,[[0,1],[0,4],[0,8],[2,4],[4,8],[8,5],[5,1],[1,2],[2,6]],0],["E",88,[[0,1],[1,3],[3,4],[4,8],[8,5],[5,1],[1,2],[2,6]],0],["E",89,[[0,1],[0,4],[1,3],[3,8],[4,8],[8,5],[5,1],[1,2],[2,6]],0],["E",90,[[0,1],[0,4],[3,8],[4,8],[8,5],[5,1],[1,2],[2,6]],0],["E",93,[[0,1],[0,4],[3,8],[5,4],[4,8],[8,2],[2,1],[1,5],[8,6]],0],["E",96,[[8,2],[2,6],[0,1],[8,1],[1,5]],0],["E",98,[[8,0],[1,8],[0,5],[8,2],[2,6]],0],["E",99,[[8,5],[0,1],[8,1],[1,2],[2,6]],0],["E",100,[[8,2],[8,6],[0,1],[2,1],[1,5]],0],["E",101,[[0,8],[8,2],[8,6],[0,1],[2,1],[1,5]],0],["E",102,[[1,8],[8,2],[8,6],[0,1],[2,1],[1,5]],0],["E",105,[[1,0],[1,3],[3,8],[8,0],[0,2],[2,6],[8,5]],0],["E",106,[[3,8],[8,0],[1,8],[0,5],[8,2],[2,6]],0],["E",107,[[3,8],[8,5],[0,1],[8,1],[1,2],[2,6]],0],["E",108,[[3,8],[8,2],[8,6],[0,1],[2,1],[1,5]],0],["E",109,[[0,1],[0,8],[3,8],[8,2],[2,1],[1,5],[8,6]],0],["E",111,[[0,1],[1,3],[3,8],[8,2],[2,1],[1,5],[8,6]],0],["E",115,[[4,8],[8,5],[0,1],[8,1],[1,2],[2,6]],0],["E",117,[[0,1],[0,4],[4,8],[8,2],[2,1],[1,5],[8,6]],0],["E",120,[[0,1],[1,3],[3,4],[4,8],[8,1],[1,2],[2,6],[8,5]],0],["E",121,[[1,0],[1,3],[3,8],[4,8],[8,0],[0,2],[2,6],[8,5]],0],["E",123,[[0,1],[3,8],[4,8],[8,1],[1,2],[2,6],[8,5]],0],["E",125,[[0,1],[0,4],[3,8],[4,8],[8,2],[2,1],[1,5],[8,6]],0],["E",126,[[0,1],[0,4],[1,3],[3,8],[4,8],[8,2],[2,1],[1,5],[8,6]],0],["E",127,[[0,1],[1,3],[3,4],[4,8],[8,2],[2,1],[1,5],[8,6]],0],["E",129,[[1,0],[1,8],[6,7],[7,8],[8,5],[5,0],[0,2],[2,6]],0],["E",130,[[0,1],[0,8],[6,7],[7,8],[8,5],[5,1],[1,2],[2,6]],0],["E",131,[[0,1],[6,7],[7,8],[8,5],[5,1],[1,2],[2,6]],0],["E",132,[[0,1],[5,7],[7,8],[8,6],[6,2],[2,1],[1,5]],0],["E",133,[[0,1],[0,8],[5,7],[7,8],[8,6],[6,2],[2,1],[1,5]],0],["E",135,[[0,1],[1,5],[5,7],[7,8],[8,6],[6,2],[2,1],[2,5]],0],["E",137,[[1,0],[1,3],[3,7],[6,7],[7,8],[8,5],[5,0],[0,2],[2,6]],0],["E",143,[[0,1],[1,3],[3,8],[5,7],[7,8],[8,6],[6,2],[2,1],[1,5]],0],["E",144,[[0,1],[1,4],[4,8],[6,7],[7,8],[8,5],[5,1],[1,2],[2,6]],0],["E",145,[[1,0],[1,8],[4,8],[6,7],[7,8],[8,5],[5,0],[0,2],[2,6]],0],["E",147,[[0,1],[4,8],[6,7],[7,8],[8,5],[5,1],[1,2],[2,6]],0],["E",149,[[0,1],[0,4],[4,8],[5,7],[7,8],[8,6],[6,2],[2,1],[1,5]],0],["E",150,[[1,0],[5,1],[1,4],[4,7],[7,8],[8,6],[6,2],[2,0],[0,5]],0],["E",151,[[0,1],[1,4],[4,8],[5,7],[7,8],[8,6],[6,2],[2,1],[1,5]],0],["E",152,[[2,8],[7,8],[3,8],[5,8],[4,8],[1,0],[8,6],[6,2],[2,0],[0,5]],0],["E",153,[[3,8],[1,8],[4,8],[6,8],[7,8],[1,0],[8,5],[5,0],[0,2],[2,6]],0],["E",154,[[7,8],[3,8],[6,8],[4,8],[0,8],[1,0],[8,5],[5,0],[0,2],[2,6]],0],["E",156,[[0,1],[3,7],[5,4],[4,7],[7,8],[8,6],[6,2],[2,1],[1,5]],0],["E",158,[[1,8],[7,8],[3,8],[5,8],[4,8],[1,0],[8,6],[6,2],[2,0],[0,5]],0],["E",159,[[3,8],[2,8],[4,8],[6,8],[7,8],[1,0],[8,5],[5,0],[0,2],[2,6]],0],["E",161,[[0,1],[2,0],[0,8],[7,8],[8,6],[6,2],[2,1],[1,5]],0],["E",164,[[7,8],[8,6],[6,2],[0,1],[2,1],[1,5]],0],["E",165,[[0,1],[0,8],[7,8],[8,6],[6,2],[2,1],[1,5]],0],["E",166,[[1,0],[1,8],[7,8],[8,6],[6,2],[2,0],[0,5]],0],["E",169,[[0,1],[2,0],[0,3],[3,7],[7,8],[8,6],[6,2],[2,1],[1,5]],0],["E",170,[[3,7],[6,7],[7,8],[8,0],[1,8],[0,5],[8,2],[2,6]],0],["E",171,[[0,1],[3,7],[6,7],[7,8],[8,1],[1,2],[2,6],[8,5]],0],["E",174,[[1,0],[1,3],[3,7],[7,8],[8,6],[6,2],[2,0],[0,5]],0],["E",179,[[0,1],[6,4],[4,7],[7,8],[8,1],[1,2],[2,6],[8,5]],0],["E",180,[[0,1],[4,8],[7,8],[8,6],[6,2],[2,1],[1,5]],0],["E",182,[[1,0],[1,8],[4,8],[7,8],[8,6],[6,2],[2,0],[0,5]],0],["E",183,[[0,1],[1,4],[4,8],[7,8],[8,6],[6,2],[2,1],[1,5]],0],["E",186,[[3,7],[4,8],[6,7],[7,8],[8,0],[1,8],[0,5],[8,2],[2,6]],0],["E",189,[[6,8],[4,8],[0,8],[7,8],[3,8],[1,0],[8,2],[2,0],[0,5],[8,6]],0],["E",190,[[1,0],[1,3],[3,7],[4,8],[7,8],[8,6],[6,2],[2,0],[0,5]],0],["E",191,[[0,1],[1,3],[3,4],[4,7],[7,8],[8,6],[6,2],[2,1],[1,5]],0],["E",193,[[1,0],[1,8],[7,8],[8,5],[5,0],[0,2],[2,6]],0],["E",194,[[0,1],[0,8],[7,8],[8,5],[5,1],[1,2],[2,6]],0],["E",195,[[7,8],[8,5],[0,1],[5,1],[1,2],[2,6]],0],["E",198,[[0,1],[2,0],[0,8],[7,8],[8,5],[5,1],[1,2],[2,6]],0],["E",201,[[1,0],[1,3],[3,7],[7,8],[8,5],[5,0],[0,2],[2,6]],0],["E",204,[[0,1],[3,7],[5,7],[7,8],[8,2],[2,1],[1,5],[8,6]],0],["E",205,[[0,1],[0,8],[3,7],[5,7],[7,8],[8,2],[2,1],[1,5],[8,6]],0],["E",206,[[0,1],[2,0],[0,3],[3,7],[7,8],[8,5],[5,1],[1,2],[2,6]],0],["E",210,[[0,1],[0,4],[4,8],[7,8],[8,5],[5,1],[1,2],[2,6]],0],["E",213,[[0,1],[0,4],[5,4],[4,7],[7,8],[8,2],[2,1],[1,5],[8,6]],0],["E",214,[[0,1],[0,4],[2,4],[4,8],[7,8],[8,5],[5,1],[1,2],[2,6]],0],["E",215,[[0,8],[2,8],[4,8],[0,8],[7,8],[1,0],[8,5],[5,0],[0,2],[2,6]],0],["E",219,[[0,1],[3,7],[5,4],[4,7],[7,8],[8,1],[1,2],[2,6],[8,5]],0],["E",220,[[0,1],[3,7],[4,8],[5,7],[7,8],[8,2],[2,1],[1,5],[8,6]],0],["E",222,[[3,8],[2,8],[4,8],[0,8],[7,8],[1,0],[8,5],[5,0],[0,2],[2,6]],0],["E",223,[[2,8],[5,8],[4,8],[7,8],[3,8],[1,0],[8,0],[0,2],[8,5],[2,6]],0],["E",225,[[1,0],[5,1],[1,7],[7,8],[8,5],[5,0],[0,2],[2,6]],0],["E",231,[[0,1],[3,7],[1,3],[3,8],[7,8],[8,2],[2,1],[1,5],[8,6]],0],["E",233,[[1,0],[1,3],[3,7],[7,8],[8,0],[0,2],[2,6],[8,5]],0],["E",234,[[3,7],[7,8],[8,0],[1,8],[0,5],[8,2],[2,6]],0],["E",235,[[0,1],[3,7],[7,8],[8,1],[1,2],[2,6],[8,5]],0],["E",236,[[0,1],[3,7],[7,8],[8,2],[2,1],[1,5],[8,6]],0],["E",237,[[0,1],[0,8],[3,7],[7,8],[8,2],[2,1],[1,5],[8,6]],0],["E",239,[[0,1],[1,3],[3,7],[7,8],[8,2],[2,1],[1,5],[8,6]],0],["E",240,[[0,1],[2,6],[6,4],[4,7],[7,8],[8,6],[6,1],[1,5],[6,2]],0],["E",241,[[1,0],[4,8],[5,1],[1,7],[7,8],[8,5],[5,0],[0,2],[2,6]],0],["E",242,[[0,1],[0,4],[5,4],[4,7],[7,8],[8,5],[5,1],[1,2],[2,6]],0],["E",244,[[0,1],[6,4],[4,7],[7,8],[8,6],[6,2],[2,1],[1,5]],0],["E",246,[[1,0],[1,8],[6,4],[4,7],[7,8],[8,6],[6,2],[2,0],[0,5]],0],["E",247,[[0,1],[1,4],[6,4],[4,7],[7,8],[8,6],[6,2],[2,1],[1,5]],0],["E",248,[[0,1],[1,3],[3,4],[4,7],[7,8],[8,1],[1,2],[2,6],[8,5]],0],["E",249,[[1,0],[1,3],[3,7],[4,8],[7,8],[8,0],[0,2],[2,6],[8,5]],0],["E",251,[[0,1],[3,7],[4,8],[7,8],[8,1],[1,2],[2,6],[8,5]],0],["E",253,[[0,1],[0,4],[3,7],[4,8],[7,8],[8,2],[2,1],[1,5],[8,6]],0],["E",254,[[3,8],[1,8],[6,8],[4,8],[7,8],[1,0],[8,6],[6,2],[2,0],[0,5]],0],["E",255,[[0,1],[1,3],[3,4],[4,7],[7,8],[8,2],[2,1],[1,5],[8,6]],0],["U",6,[[0,1],[0,2],[6,2],[2,8],[8,5],[5,1],[5,3],[3,6]],0],["U",9,[[1,0],[4,1],[1,8],[5,4],[4,8],[8,6],[6,3],[3,0],[3,5]],0],["U",15,[[0,1],[5,2],[2,8],[8,6],[6,3],[3,1],[3,5]],0],["U",18,[[1,0],[1,4],[2,8],[5,4],[4,8],[8,6],[6,3],[3,0],[3,5]],0],["U",20,[[0,1],[5,4],[4,8],[8,6],[6,3],[3,1],[3,5]],0],["U",24,[[0,1],[2,4],[6,4],[4,8],[8,5],[5,1],[5,3],[3,6]],0],["U",25,[[1,0],[1,4],[5,4],[4,8],[8,6],[6,3],[3,0],[3,5]],0],["U",26,[[0,1],[0,8],[5,4],[4,8],[8,6],[6,3],[3,1],[3,5]],0],["U",28,[[0,1],[1,2],[2,8],[5,4],[4,8],[8,6],[6,3],[3,1],[3,5]],0],["U",30,[[1,0],[1,4],[3,5],[5,4],[4,8],[8,6],[6,3],[3,0],[6,5]],0],["U",31,[[0,1],[2,8],[5,4],[4,8],[8,6],[6,3],[3,1],[3,5]],0],["U",33,[[0,1],[0,2],[2,8],[8,6],[6,3],[3,1],[3,5]],0],["U",36,[[8,6],[6,3],[3,5],[0,1],[3,1]],0],["U",37,[[0,1],[0,2],[6,2],[2,8],[8,1],[1,3],[1,5],[3,6]],0],["U",38,[[2,8],[6,8],[8,0],[1,8],[0,3],[0,5],[3,6]],0],["U",40,[[0,1],[3,2],[2,8],[8,6],[6,3],[3,1],[3,5]],0],["U",44,[[0,1],[1,2],[2,8],[8,6],[6,3],[3,1],[3,5]],0],["U",45,[[6,8],[8,0],[1,8],[0,3],[0,5],[3,6]],0],["U",47,[[2,8],[8,6],[6,3],[3,5],[0,1],[3,1]],0],["U",51,[[0,1],[3,4],[4,8],[8,6],[6,3],[3,1],[3,5]],0],["U",52,[[4,8],[8,6],[6,3],[3,5],[0,1],[3,1]],0],["U",54,[[2,4],[4,8],[6,8],[8,0],[1,8],[0,3],[0,5],[3,6]],0],["U",55,[[0,1],[1,4],[4,8],[8,6],[6,3],[3,1],[3,5]],0],["U",56,[[0,1],[2,4],[6,4],[4,8],[8,1],[8,3],[3,6],[8,5]],0],["U",57,[[1,0],[1,4],[4,8],[8,6],[6,3],[3,0],[3,5]],0],["U",59,[[0,1],[2,4],[6,4],[4,8],[8,1],[1,3],[1,5],[3,6]],0],["U",60,[[0,1],[1,2],[2,8],[4,8],[8,6],[6,3],[3,1],[3,5]],0],["U",65,[[0,1],[0,2],[3,2],[2,8],[8,5],[5,1],[5,3],[3,6]],0],["U",66,[[1,0],[1,8],[3,2],[2,8],[8,5],[5,0],[5,3],[3,6]],0],["U",67,[[8,5],[5,3],[3,6],[0,1],[5,1]],0],["U",70,[[0,1],[0,2],[2,8],[8,5],[5,1],[5,3],[3,6]],0],["U",72,[[2,8],[8,5],[5,3],[3,6],[0,1],[5,1]],0],["U",74,[[0,1],[5,0],[0,8],[8,3],[3,1],[3,5],[8,6]],0],["U",75,[[0,1],[1,2],[2,8],[8,5],[5,1],[5,3],[3,6]],0],["U",79,[[0,1],[3,2],[2,8],[8,5],[5,1],[5,3],[3,6]],0],["U",82,[[1,0],[1,4],[2,4],[3,4],[4,8],[8,5],[5,0],[5,3],[3,6]],0],["U",85,[[1,0],[1,4],[2,4],[4,8],[8,5],[5,0],[5,3],[3,6]],0],["U",86,[[0,1],[0,2],[2,4],[4,8],[8,5],[5,1],[5,3],[3,6]],0],["U",87,[[0,8],[1,0],[1,4],[5,4],[4,8],[8,3],[3,0],[3,5],[8,6]],0],["U",88,[[0,1],[2,4],[4,8],[8,5],[5,1],[5,3],[3,6]],0],["U",89,[[1,0],[1,4],[5,4],[4,8],[8,3],[3,0],[3,5],[8,6]],0],["U",90,[[0,1],[4,8],[5,0],[0,8],[8,3],[3,1],[3,5],[8,6]],0],["U",93,[[5,4],[4,8],[8,0],[1,8],[0,3],[0,5],[3,6]],0],["U",96,[[0,1],[8,1],[1,3],[1,5],[3,6]],0],["U",98,[[1,0],[1,8],[2,8],[8,3],[3,0],[3,5],[8,6]],0],["U",99,[[8,3],[3,6],[8,5],[0,1],[8,1]],0],["U",100,[[8,3],[3,5],[8,6],[0,1],[3,1]],0],["U",101,[[0,1],[0,2],[2,8],[8,1],[1,3],[1,5],[3,6]],0],["U",102,[[2,8],[8,0],[1,8],[0,3],[0,5],[3,6]],0],["U",105,[[1,8],[8,3],[3,5],[8,6],[0,1],[3,1]],0],["U",106,[[0,8],[8,3],[3,5],[8,6],[0,1],[3,1]],0],["U",107,[[2,8],[0,1],[8,1],[1,3],[1,5],[3,6]],0],["U",108,[[0,1],[1,2],[2,8],[8,3],[3,1],[3,5],[8,6]],0],["U",109,[[8,0],[1,8],[0,3],[0,5],[3,6]],0],["U",111,[[2,8],[8,3],[3,5],[8,6],[0,1],[3,1]],0],["U",115,[[4,8],[8,3],[3,6],[8,5],[0,1],[8,1]],0],["U",117,[[0,1],[0,2],[2,4],[4,8],[8,1],[1,3],[1,5],[3,6]],0],["U",120,[[0,1],[2,4],[4,8],[8,1],[8,3],[3,6],[8,5]],0],["U",121,[[1,0],[1,4],[4,8],[8,3],[3,0],[3,5],[8,6]],0],["U",123,[[0,1],[2,4],[4,8],[8,1],[1,3],[1,5],[3,6]],0],["U",125,[[4,8],[8,0],[1,8],[0,3],[0,5],[3,6]],0],["U",126,[[1,0],[1,4],[4,8],[8,0],[8,3],[3,6],[8,5]],0],["U",127,[[0,1],[2,4],[4,8],[8,3],[3,1],[3,5],[8,6]],0],["U",129,[[0,1],[0,2],[2,8],[5,7],[7,8],[8,6],[6,3],[3,1],[3,5]],0],["U",130,[[1,0],[1,7],[2,8],[5,7],[7,8],[8,6],[6,3],[3,0],[3,5]],0],["U",131,[[0,1],[6,7],[7,8],[8,5],[5,1],[5,3],[3,6]],0],["U",132,[[0,1],[5,7],[7,8],[8,6],[6,3],[3,1],[3,5]],0],["U",133,[[3,8],[1,8],[2,8],[5,8],[7,8],[1,0],[8,6],[6,3],[3,0],[3,5]],0],["U",135,[[0,1],[1,5],[5,7],[7,8],[8,6],[6,3],[3,1],[1,5]],0],["U",137,[[1,0],[1,7],[5,7],[7,8],[8,6],[6,3],[3,0],[3,5]],0],["U",143,[[0,1],[2,8],[5,7],[7,8],[8,6],[6,3],[3,1],[3,5]],0],["U",144,[[0,1],[1,4],[4,8],[6,7],[7,8],[8,5],[5,1],[5,3],[3,6]],0],["U",145,[[0,8],[4,8],[2,8],[5,8],[7,8],[1,0],[8,6],[6,3],[3,0],[3,5]],0],["U",147,[[0,1],[4,8],[6,7],[7,8],[8,5],[5,1],[5,3],[3,6]],0],["U",149,[[1,8],[2,8],[4,8],[6,8],[7,8],[1,0],[8,5],[5,0],[5,3],[3,6]],0],["U",150,[[0,8],[2,8],[4,8],[6,8],[7,8],[1,0],[8,5],[5,0],[5,3],[3,6]],0],["U",151,[[0,1],[1,4],[4,8],[5,7],[7,8],[8,6],[6,3],[3,1],[3,5]],0],["U",152,[[0,1],[2,4],[4,8],[6,7],[7,8],[8,5],[5,1],[5,3],[3,6]],0],["U",153,[[1,0],[1,4],[4,8],[5,7],[7,8],[8,6],[6,3],[3,0],[3,5]],0],["U",154,[[0,1],[0,7],[5,4],[4,8],[7,8],[8,6],[6,3],[3,1],[3,5]],0],["U",156,[[1,0],[0,8],[4,8],[2,8],[5,8],[7,8],[8,6],[6,3],[3,0],[3,5]],0],["U",158,[[1,0],[1,4],[4,7],[6,7],[7,8],[8,5],[5,0],[5,3],[3,6]],0],["U",159,[[0,1],[2,4],[4,7],[5,7],[7,8],[8,6],[6,3],[3,1],[3,5]],0],["U",161,[[0,1],[0,2],[2,8],[7,8],[8,6],[6,3],[3,1],[3,5]],0],["U",164,[[7,8],[8,6],[6,3],[3,5],[0,1],[3,1]],0],["U",165,[[0,1],[0,2],[6,2],[2,7],[7,8],[8,1],[1,3],[1,5],[3,6]],0],["U",166,[[2,7],[6,7],[7,8],[8,0],[1,8],[0,3],[0,5],[3,6]],0],["U",169,[[1,0],[1,7],[7,8],[8,6],[6,3],[3,0],[3,5]],0],["U",170,[[0,1],[0,7],[7,8],[8,6],[6,3],[3,1],[3,5]],0],["U",171,[[0,1],[2,7],[6,7],[7,8],[8,1],[1,3],[1,5],[3,6]],0],["U",174,[[1,0],[1,7],[3,7],[7,8],[8,6],[6,3],[3,0],[3,5]],0],["U",179,[[0,1],[3,4],[4,8],[7,8],[8,6],[6,3],[3,1],[3,5]],0],["U",180,[[0,1],[4,8],[7,8],[8,6],[6,3],[3,1],[3,5]],0],["U",182,[[2,4],[4,7],[6,8],[7,8],[8,0],[1,8],[0,3],[0,5],[3,6]],0],["U",183,[[0,1],[1,4],[4,8],[7,8],[8,6],[6,3],[3,1],[3,5]],0],["U",186,[[0,1],[0,7],[4,8],[7,8],[8,6],[6,3],[3,1],[3,5]],0],["U",189,[[6,4],[4,7],[7,8],[8,0],[1,8],[0,3],[0,5],[3,6]],0],["U",190,[[1,0],[1,4],[4,7],[6,7],[7,8],[8,0],[8,3],[3,6],[8,5]],0],["U",191,[[0,1],[2,4],[4,7],[7,8],[8,6],[6,3],[3,1],[3,5]],0],["U",193,[[0,1],[0,2],[3,2],[2,8],[7,8],[8,5],[5,1],[5,3],[3,6]],0],["U",194,[[1,0],[1,7],[2,8],[3,7],[7,8],[8,5],[5,0],[5,3],[3,6]],0],["U",195,[[7,8],[8,5],[5,3],[3,6],[0,1],[5,1]],0],["U",198,[[0,1],[0,2],[2,8],[7,8],[8,5],[5,1],[5,3],[3,6]],0],["U",201,[[1,0],[1,7],[3,7],[7,8],[8,5],[5,0],[5,3],[3,6]],0],["U",204,[[0,1],[1,2],[2,7],[5,7],[7,8],[8,3],[3,1],[3,5],[8,6]],0],["U",205,[[0,1],[0,7],[7,8],[8,5],[5,1],[5,3],[3,6]],0],["U",206,[[1,0],[1,7],[7,8],[8,5],[5,0],[5,3],[3,6]],0],["U",210,[[3,8],[2,8],[4,8],[1,8],[7,8],[1,0],[8,5],[5,0],[5,3],[3,6]],0],["U",213,[[1,0],[1,4],[2,4],[4,8],[7,8],[8,5],[5,0],[5,3],[3,6]],0],["U",214,[[0,1],[0,2],[2,4],[4,8],[7,8],[8,5],[5,1],[5,3],[3,6]],0],["U",215,[[5,8],[0,8],[4,8],[7,8],[1,8],[1,0],[8,3],[3,0],[3,5],[8,6]],0],["U",219,[[0,1],[2,4],[4,7],[5,7],[7,8],[8,1],[1,3],[1,5],[3,6]],0],["U",220,[[3,8],[5,8],[4,8],[7,8],[2,8],[1,0],[8,0],[0,3],[0,5],[3,6]],0],["U",222,[[1,0],[1,4],[4,7],[7,8],[8,5],[5,0],[5,3],[3,6]],0],["U",223,[[0,1],[2,4],[4,7],[5,7],[7,8],[8,3],[3,1],[3,5],[8,6]],0],["U",225,[[0,1],[0,7],[2,8],[7,8],[8,3],[3,1],[3,5],[8,6]],0],["U",231,[[0,7],[1,0],[1,8],[7,8],[8,3],[3,0],[3,5],[8,6]],0],["U",233,[[1,0],[1,7],[7,8],[8,3],[3,0],[3,5],[8,6]],0],["U",234,[[0,1],[0,7],[7,8],[8,3],[3,1],[3,5],[8,6]],0],["U",235,[[0,1],[2,7],[7,8],[8,1],[1,3],[1,5],[3,6]],0],["U",236,[[0,1],[1,2],[2,7],[7,8],[8,3],[3,1],[3,5],[8,6]],0],["U",237,[[7,8],[8,0],[1,8],[0,3],[0,5],[3,6]],0],["U",239,[[0,1],[2,7],[7,8],[8,3],[3,1],[3,5],[8,6]],0],["U",240,[[1,4],[4,7],[7,8],[8,0],[1,8],[0,3],[0,5],[3,6]],0],["U",241,[[0,1],[0,7],[2,4],[4,8],[7,8],[8,3],[3,1],[3,5],[8,6]],0],["U",242,[[1,0],[1,4],[2,7],[4,8],[7,8],[8,3],[3,0],[3,5],[8,6]],0],["U",244,[[0,1],[6,4],[4,7],[7,8],[8,6],[6,3],[3,1],[3,5]],0],["U",246,[[2,4],[4,7],[7,8],[8,0],[1,8],[0,3],[0,5],[3,6]],0],["U",247,[[0,1],[1,4],[6,4],[4,7],[7,8],[8,6],[6,3],[3,1],[3,5]],0],["U",248,[[0,1],[2,4],[4,7],[7,8],[8,1],[8,3],[3,6],[8,5]],0],["U",249,[[1,0],[1,4],[4,7],[7,8],[8,3],[3,0],[3,5],[8,6]],0],["U",251,[[0,1],[2,4],[4,7],[7,8],[8,1],[1,3],[1,5],[3,6]],0],["U",253,[[4,8],[7,8],[8,0],[1,8],[0,3],[0,5],[3,6]],0],["U",254,[[1,0],[1,4],[4,7],[7,8],[8,0],[8,3],[3,6],[8,5]],0],["U",255,[[0,1],[2,4],[4,7],[7,8],[8,3],[3,1],[3,5],[8,6]],0],["E",36,[[1,0],[8,6],[6,2],[2,0],[0,5]],1],["E",67,[[1,0],[8,5],[5,0],[0,2],[2,6]],1],["E",96,[[1,0],[8,0],[8,2],[0,5],[2,6]],1],["E",99,[[1,0],[8,0],[0,2],[8,5],[2,6]],1],["E",100,[[1,0],[8,2],[2,0],[0,5],[8,6]],1],["U",36,[[1,0],[8,6],[6,3],[3,0],[3,5]],1],["U",67,[[1,0],[8,5],[5,0],[5,3],[3,6]],1],["U",96,[[1,0],[8,0],[0,3],[0,5],[3,6]],1],["U",99,[[1,0],[8,0],[8,3],[8,5],[3,6]],1],["U",100,[[1,0],[8,3],[3,0],[3,5],[8,6]],1]]
+// Offline audit of the path contracts. The only route input is the label,
+// roster, extra grade and installation instructions. No target lookup table.
+const H=[36,67,96,99,100], standard=[36,96,67,99,100], names='ABCDE',
+      rows=[22,41,73,134,97,146,148,104], range=n=>Array.from({length:n},(_,i)=>i),
+      times=(n,f)=>range(n).map(f).join(''), equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b),
+      dot=(x,y)=>rows.reduce((p,r,i)=>p^((x>>i&1)*parity(y&r)),0),
+      rule=(b,i,j)=>dot(b[i],b[j]), gram=b=>b.map(a=>b.map(t=>dot(a,t))),
+      mask=(x,axes)=>axes.map(h=>dot(x,h)), wt=x=>mask(x,H).filter(Boolean).length,
+      signed=p=>p?'−':'+', compareWord=arr=>arr.join(''),
+      display=n=>n.toLocaleString('en-US');
+function parity(x){x^=x>>4;x^=x>>2;return (x^(x>>1))&1}
+function rank(bank){
+  let basis=Array(8).fill(0)
+  for(let x of bank)for(let j=7;j>=0&&x;j--)if(x>>j&1){
+    if(!basis[j]){basis[j]=x;break}
+    x^=basis[j]
+  }
+  return basis.filter(Boolean).length
+}
+function requireGate(q,msg){if(!q)throw Error(msg)}
+function trace(p,reverse=false){
+  let [tag,seed,ops,fixed]=p, init=tag==='E'?[1,2,4,8]:[14,13,11,7]
+  init.push(16,32,64,128,seed)
+  let g=gram(init), v=init.slice(), ver=init.map(()=>0), steps=[],actors=[],counts=H.map(()=>0),inversions=0,
+      entry={after:v.slice(),version:ver.slice(),rank:rank(v)}, w=[]
+  function act(i,j,kind,l=-1){
+    const before=v.slice(), oldver=ver.slice(), beforeG=g.map(row=>row.slice()), q=g[i][j]
+    requireGate(i!==j&&q===rule(v,i,j),'edge')
+    if(q){
+      for(let k=0;k<9;k++)if(k!==j&&k!==i&&g[i][k]){g[j][k]^=1;g[k][j]^=1}
+      v[j]^=v[i];ver[j]++
+    }
+    const n=rank(v),staticBit=rule(init,i,j)
+    requireGate(n===8&&equal(g,gram(v)),'rank or graph drift')
+    let delta=0
+    if(l>=0&&q){
+      delta=w.filter(x=>x>l).length
+      inversions+=delta
+      w.push(l);counts[l]++
+    }
+    steps.push({step:steps.length+1,i,j,q,staticBit,before,oldver,after:v.slice(),version:ver.slice(),
+      graph:beforeG,rank:n,kind,l,delta,inversions,counts:counts.slice()})
+  }
+  for(const [a,b] of ops)act(a,b,'Install')
+  const held=v.slice(), outside=range(9).filter(j=>!H.includes(v[j]))
+  let target=outside.find(j=>j===7&&wt(v[j])===2)??outside.find(j=>wt(v[j])===2)
+  const prep=target===undefined
+  if(prep){
+    target=outside.find(j=>wt(v[j])===4)
+    const h=H.find(x=>dot(v[target],x))
+    act(v.indexOf(h),target,'Prepare')
+  }
+  const ready=v.slice(), base=v[target], start=steps.length,
+        hits=H.filter(h=>dot(base,h)), miss=H.filter(h=>!dot(base,h)),
+        order=fixed?standard.slice():[hits[0],miss[0],hits[1],miss[1],miss[2]],
+        slots=order.map(h=>v.indexOf(h))
+  requireGate(new Set(slots).size===5&&!slots.includes(target)&&equal(mask(base,order),[1,0,1,0,0]),'placement')
+  for(const a of [0,1,2,3,4,3,...(reverse?[2,1,0]:[0,1,2])]) act(slots[a],target,'Gate',a)
+  const test=steps.slice(start), path=[base,...test.map(s=>s.after[target])]
+  requireGate(equal(ready,v)&&equal(counts,[2,2,2,2,0])&&test[4].q===0&&inversions%2===1-(+reverse),'gate')
+  if(prep)act(steps[start-1].i,target,'Undo prep')
+  for(const [a,b] of ops.slice().reverse())act(a,b,'Restore')
+  const stale=steps.filter(s=>s.q!==s.staticBit)
+  requireGate(equal(v,init)&&steps.filter(s=>!s.q).length===1,'closure')
+  return {tag,seed,ops,fixed,init,steps,entry,held,outside,target,prep,ready,base,start,order,slots,stale,
+          test,path,counts,inversions,reverse,sign:inversions%2,writes:steps.length-1,word:w.map(l=>names[l]).join('')}
+}
+function shift(z){
+  const axes=standard.map(h=>h^z), path=[128], bits=[]
+  for(let h of axes){
+    const x=path.at(-1),q=dot(x,h)
+    bits.push(q);path.push(q?x^h:x)
+    if(!q)break
+  }
+  return {z,axes,path,bits,read:dot(128,z)}
+}
+const shifted=range(256).filter(z=>[3,35,4,68].every(w=>!dot(w,z))).map(shift)
+function census(rows){
+  const classes=[{},{}],summary={preps:[],classes,stale:0,events:0,steps:0}
+  for(let p of rows)if(!p[3]){
+    for(let s of [false,true]){
+      const r=trace(p,s)
+      summary.stale+=r.stale.length
+      summary.events+=r.writes
+      summary.steps+=r.steps.length
+      if(!s){
+        let table=classes[+(r.tag==='U')]
+        table[r.writes]=(table[r.writes]||0)+1
+        if(r.prep)summary.preps.push(r.tag+' '+r.seed)
+      }
+    }
+  }
+  return summary
+}
+const find=(tag,seed,fixed=0)=>records.findIndex(r=>r[0]===tag&&r[1]===seed&&r[3]===fixed)
+function defaults(key=0){
+  const index=key===4?find('E',191):find('E',36,1),r=trace(records[index])
+  return {key,index,reverse:false,at:r.start+5,z:63,flow:0}
+}
+function current(o){
+  const p=records[o.index], neg=trace(p), pos=trace(p,true), r=o.reverse?pos:neg
+  return {...o,p,r,neg,pos,s:r.steps[o.at-1]||r.entry}
+}
+// The sign displayed is the real sign of a formal four-cell word, with
+// (+) canonical sections at input. Graph arithmetic does not itself read it.
+const pairs=[[6,33],[9,18],[105,106],[151,255]]
+function xz(v){return pairs.map(([p,q])=>2*dot(v,p)+dot(v,q))}
+function cross(u,v){
+  const a=xz(u),b=xz(v)
+  return a.reduce((s,w,i)=>s^((w>>1)&b[i]),0)
+}
+function site(v,phase){return signed(phase)+xz(v).map(k=>'IXZJ'[k]).join('')}
+function signedTrace(r){
+  let signs=r.init.map(()=>0), target=r.target, e,ex,repair
+  for(let s of r.steps){
+    if(s.step===r.start+1)e=signs[target]
+    const a=s.before[s.i],x=s.before[s.j], undo=s.step>r.start+9
+    s.actorsign=signs[s.i];s.inSign=signs[s.j]
+    if(s.q)signs[s.j]^=signs[s.i]^cross(x,a)^(undo?cross(a,a):0)
+    s.outSign=signs[s.j]
+    if(s.step===r.start+9){
+      ex=signs[target]
+      repair=e^ex
+      signs[target]^=repair
+    }
+  }
+  // Extra check of the emitted three-probe prediction, independent of exchange counting.
+  let z=0
+  for(let s of r.test)if(s.q&&s.l>=2)z^=dot(s.before[target],r.order[0]^r.order[[3,4,2][s.l-2]])
+  requireGate(z===repair,'one-bit predictor')
+  requireGate(signs.every(x=>!x)&&repair===r.sign,'signed restoration')
+  return {e,ex,repair,before:site(r.base,e),after:site(r.base,ex)}
+}
+const stats=census(records)
+// Type, colour and paired panels follow the Blueprint 21 reading edition.
+const navy='#112e42', green='#00655c', orange='#9b3713', cobalt='#244fa6', ink='#435d6c', line='#c8d7d9',
+      mist='#eff4f4', blue='#e3edff', mint='#d8f3e9', peach='#ffebdf', white='#fff',
+      esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),
+      txt=(x,y,t,c=navy,size=17,w=500,a='start',font='Arial,sans-serif')=>
+       `<text x="${x}" y="${y}" fill="${c}" font-size="${size}" font-family="${font}" font-weight="${w}" text-anchor="${a}">${esc(t)}</text>`,
+      num=(x,y,t,c=navy,size=17,w=600,a='middle')=>txt(x,y,t,c,size,w,a,'DejaVu Sans Mono,monospace'),
+      label=(x,y,t,c=ink,s=15)=>txt(x,y,t,c,s,700,'middle'),
+      box=(x,y,w,h,c=mist,r=4,b='none',bw=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}" stroke="${b}" stroke-width="${bw}"/>`,
+      circle=(x,y,r,c,b='none',bw=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${b}" stroke-width="${bw}"/>`,
+      lineTo=(x,y,xx,yy,c=line,w=2)=>`<line x1="${x}" y1="${y}" x2="${xx}" y2="${yy}" stroke="${c}" stroke-width="${w}"/>`,
+      tile=(x,y,t,bg=mist,c=navy,w=48,h=32,s=17,b='none')=>box(x-w/2,y-h/2,w,h,bg,4,b,2)+num(x,y+s*.34,t,c,s),
+      head=(t,k='')=>txt(20,33,t,navy,20,700)+txt(520,33,k,green,15,700,'end')+box(20,48,500,1,line,0),
+      foot=(t,n,c=green)=>box(20,352,500,62,c===orange?peach:c===cobalt?blue:mint)+txt(35,377,t,c,17,700)+txt(35,399,n,navy,16),
+      col=(x,y,t)=>txt(x,y,t,ink,15,700),
+      plate=(t,s)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 432" role="img"><title>${esc(t)}</title>${box(0,0,540,432,white,0)}${s}</svg>`,
+      tagline=r=>`${r.tag} bank · seed ${r.seed}`, coord=n=>'P'+n,
+      version=(j,n)=>'P'+j+'·'+n, fmtstep=s=>s.kind+(s.l>=0?' '+names[s.l]:'')
+function stateView({r,s,at}){
+  const q=s.q,stale=at&&q!==s.staticBit
+  let a=head('Nine occupied roles',tagline(r))+
+    ['Port','Input','Before','After','Writes','Use'].map((t,k)=>label([47,119,206,290,376,466][k],75,t)).join('')
+  for(let j=0;j<9;j++){
+    const y=96+29*j,isA=j===s.i,isT=j===s.j,changed=isT&&q,role=isA?'Actor':isT?'Target':'·',color=isA?green:isT?cobalt:ink
+    a+=box(21,y-13,497,26,isA?mint:isT?blue:j%2?mist:white)+
+        num(47,y+5,coord(j),color,16)+num(119,y+5,r.init[j],ink,16,400)+num(206,y+5,(s.before||s.after)[j],navy,16)+
+        num(290,y+5,s.after[j],changed?cobalt:navy,16,changed?800:500)+num(376,y+5,s.version[j],ink,16)+label(466,y+5,role,color)
+  }
+  a+=at?foot(fmtstep(s)+'   ·   '+version(s.i,s.oldver[s.i])+'  →  '+version(s.j,s.oldver[s.j]),
+    q?`${s.before[s.j]} ⊕ ${s.before[s.i]} = ${s.after[s.j]}    ·    write ${version(s.j,s.version[s.j])}`:
+    'The live comparison is zero. The target stays at '+s.after[s.j]+'.',q?green:orange):
+    foot('Before installation','Eight original residents plus the admitted seed.')
+  let b=head('Graph before this step','Rank '+s.rank+' after'),
+    g=s.graph||gram(r.init),orig=gram(r.init)
+  for(let j=0;j<9;j++){
+    const xy=93+j*29
+    b+=num(xy,72,j,s.j===j?cobalt:ink,15)+num(62,xy+5,j,s.i===j?green:ink,15)
+    for(let k=0;k<9;k++){
+      const x=93+k*29,live=g[j][k],chg=live!==orig[j][k],focus=j===s.i&&k===s.j
+      b+=box(x-13,xy-13,26,26,focus?orange:j===k?white:live?navy:mist,3)+
+        (j===k?'':num(x,xy+5,live,focus||live?white:ink,15,500))+
+        (chg?circle(x+9,xy-9,3.5,live||focus?'#ffbf55':orange):'')
+    }
+  }
+  b+=txt(361,101,'Current pair',ink,16,700)+num(360,127,at?coord(s.i)+' → '+coord(s.j):'—',navy,18,600,'start')+
+     txt(361,166,'Live bit',green,16,700)+num(491,167,at?q:'—',green,20)+txt(361,202,'Static bit',ink,16,700)+num(491,203,at?s.staticBit:'—',ink,20)+
+     circle(366,252,4,orange)+txt(379,258,'Dot means',ink,16)+txt(361,280,'changed since',ink,16)+txt(361,302,'the input table.',ink,16)+
+     foot(!at?'Both tables start equal':stale?'The original port lookup is stale':'The two bits agree at this step',
+       'Row = actor   ·   column = target   ·   diagonal omitted',stale?orange:green)
+  return [a,b,at?`Step ${at} of ${r.steps.length}. ${fmtstep(s)} ${q?'updates':'leaves unchanged'} the resident at P${s.j}. ${s.version.reduce((a,b)=>a+b)} successful writes so far.`:
+         'Start at the nine original addresses. The input table has rank eight.']
+}
+function chartView({r,at}){
+  const idx=Math.max(0,Math.min(8,at-r.start-1)),s=r.test[idx], x=s.before[r.target],h=mask(x,r.order),
+        points=range(5).map(j=>[169+118*Math.sin(j*2*Math.PI/5),206-114*Math.cos(j*2*Math.PI/5)])
+  let a=head('Five installed axes',tagline(r))
+  for(let j=0;j<5;j++)for(let k=j+1;k<5;k++)a+=lineTo(...points[j],...points[k],line,2.4)
+  for(let j=0;j<5;j++)if(h[j])a+=lineTo(169,206,...points[j],green,4)
+  a+=circle(169,206,28,navy)+num(169,212,x,white)
+  points.forEach(([xx,yy],j)=>{
+    const selected=s.l===j
+    a+=circle(xx,yy,26,selected?orange:h[j]?mint:mist,selected?orange:h[j]?green:line,2)+
+      num(xx,yy+6,names[j],selected?white:h[j]?green:ink,19)
+  })
+  a+=label(351,83,'Axis')+label(418,83,'Grade')+label(485,83,'Port')+
+     times(5,j=>{let y=113+36*j;return num(351,y,names[j],j===s.l?orange:ink)+num(418,y,r.order[j])+num(485,y,coord(r.slots[j]))})+
+     circle(342,282,5,green)+txt(357,288,'Hits target',ink,16)+circle(342,315,5,orange)+txt(357,321,'Requested',ink,16)+
+     foot('Target P'+r.target+' before '+names[s.l]+'   ·   '+compareWord(h),'All ten axis pairs hit. The center is the current target.',s.q?green:orange)
+  let b=head('Every live comparison','Gate only')+
+    ['Try','Axis','ABCDE','Live','Initial¹','After'].map((t,j)=>label([44,104,188,280,363,468][j],75,t)).join('')
+  r.test.forEach((v,j)=>{
+    const y=96+29*j, bits=mask(v.before[v.j],r.order)
+    b+=box(21,y-13,497,26,idx===j?blue:!v.q?peach:j%2?mist:white)+
+       num(44,y+5,j+1,ink,16)+num(104,y+5,names[v.l],idx===j?cobalt:navy,16)+
+       times(5,l=>num(164+l*12,y+5,bits[l],v.l===l?orange:ink,16,v.l===l?800:400))+
+       num(280,y+5,v.q,v.q?green:orange,16)+num(363,y+5,v.staticBit,v.q===v.staticBit?ink:orange,16)+num(468,y+5,v.after[v.j],navy,16)
+  })
+  b+=foot('¹ Original port pair at the same addresses',
+          'After four hits, the row is 01010. Axis E refuses.',orange)
+  return [a,b,'Request '+(idx+1)+' of 9. The live actor '+r.order[s.l]+(s.q?' hits ':' misses ')+x+'. The original ports disagree on '+r.test.filter(s=>s.q!==s.staticBit).length+' of the nine comparisons.']
+}
+function pairView({neg,pos,at,r}){
+  const idx=Math.min(9,Math.max(0,at-r.start))
+  let a=head('Two histories at P'+r.target,tagline(r))
+  let b=head('Count exchanges','Relative to paired squares')
+  for(let side of [0,1]){
+    let t=side?pos:neg,x=side?392:160
+    a+=label(x,73,side?'CBA return':'ABC return',side?green:cobalt)+label(x-55,96,'Axis')+label(x+34,96,'Grade')
+    b+=label(x,73,side?'CBA return':'ABC return',side?green:cobalt)+label(x-57,96,'Axis')+label(x+14,96,'New')+label(x+82,96,'Sum')
+    a+=num(x-55,118,'in',ink,15)+num(x+34,118,r.base,ink,15)
+    b+=num(x-57,118,'in',ink,15)+num(x+82,118,0,ink,15)
+    t.test.forEach((s,j)=>{
+      const y=135+j*24, diff=neg.path[j+1]!==pos.path[j+1],bg=!s.q?peach:diff?blue:j%2?mist:white,
+            focus=j+1===idx,mark=s.q?names[s.l]:'E ×'
+      a+=box(x-92,y-11,187,22,bg)+num(x-55,y+5,mark,s.q?ink:orange,15)+num(x+34,y+5,s.after[s.j],diff?cobalt:navy,16)
+      b+=box(x-92,y-11,208,22,bg)+num(x-57,y+5,mark,s.q?ink:orange,15)+num(x+14,y+5,s.q?s.delta:'—',s.delta%2?cobalt:ink,16)+num(x+82,y+5,s.inversions,navy,16)
+      if(focus&&t===r){a+=box(x-96,y-11,4,22,cobalt);b+=box(x-96,y-11,4,22,cobalt)}
+    })
+  }
+  a+=times(10,j=>num(34,118+j*24,j,ink,15,500))+foot('Same endpoint and successful counts','(2, 2, 2, 2, 0) for both. Two intermediate grades differ.')
+  b+=times(10,j=>num(34,118+j*24,j,ink,15,500))+foot('ABC gives '+neg.inversions+' exchanges (−)   ·   CBA gives '+pos.inversions+' (+)',
+        'Each earlier larger letter contributes one exchange.',cobalt)
+  return [a,b,'Three exchanges of the A, B, C triangle reverse the sign. The refused E is absent from both words.']
+}
+function restoreView({r,at,s}){
+  const n=r.start, selected=at>0&&(at<=n||at>n+9)?Math.min(at,r.steps.length+1-at):0
+  let a=head('Installation and inverse',tagline(r))+
+    ['Step','Operation','Before','After','Undo','Returns'].map((t,k)=>label([49,141,236,322,407,477][k],76,t)).join('')
+  for(let i=0;i<n;i++){
+    const y=96+i*25,f=r.steps[i],b=r.steps.at(-1-i)
+    a+=box(20,y-12,499,24,i+1===selected?blue:f.kind==='Prepare'?peach:i%2?mist:white)+
+       num(49,y+5,i+1,ink,15)+num(141,y+5,coord(f.i)+' → '+coord(f.j),navy,15)+num(236,y+5,f.before[f.j],ink,15)+
+       num(322,y+5,f.after[f.j],navy,15)+num(407,y+5,b.step,ink,15)+num(477,y+5,b.after[b.j],green,15)
+  }
+  a+=foot('Read left down and right up',r.prep?'The last forward row prepares the target for the gate.':'Each inverse uses the same two occupied positions.')
+  let b=head('Writes by address','Step '+at+' of '+r.steps.length)
+  const full=r.steps.at(-1).version, scale=272/Math.max(...full)
+  b+=label(49,77,'Port')+label(132,77,'To this step')+label(400,77,'Total')+label(484,77,'End')
+  for(let i=0;i<9;i++){
+    const y=98+i*28
+    b+=num(49,y+6,coord(i),ink,16)+box(91,y-8,full[i]*scale,16,line,1)+
+       box(91,y-8,s.version[i]*scale,16,i===r.target?cobalt:green,1)+
+       num(401,y+6,s.version[i]+'/'+full[i],ink,16)+num(482,y+6,r.steps.at(-1).after[i],green,16)
+  }
+  b+=foot(2*n+' setup and inverse writes + 8 gate writes','One further request tests E. All nine grades return.')
+  return [a,b,'Every role returns to its original grade. A successful inverse is another write. The formal sign correction is separate.']
+}
+function censusView({r}){
+  let a=head('Successful writes per route','270 layouts')
+  for(let k=0;k<=4;k++)a+=lineTo(102+k*80,87,102+k*80,330,line,1)+num(102+k*80,77,k*10,ink,15)
+  a+=col(22,77,'Writes')+label(481,77,'E / U')
+  for(let j=0;j<6;j++){
+    const w=18+j*2,y=106+j*41,sel=r.writes===w
+    a+=num(47,y+8,w,sel?orange:ink,18)+box(102,y-12,stats.classes[0][w]*8,13,green,2)+
+       box(102,y+4,stats.classes[1][w]*8,13,cobalt,2)+
+       num(483,y+7,stats.classes[0][w]+'/'+stats.classes[1][w],sel?orange:ink,15)
+  }
+  a+=foot('E above, U below   ·   one count per installation','Each installation has two routes with equal write cost.')
+  let b=head('Available targets',tagline(r))+
+       ['Port','Grade','Five bits','Weight','Pick'].map((t,i)=>label([55,143,258,375,474][i],78,t)).join('')
+  r.outside.forEach((j,i)=>{
+    let v=r.held[j], y=107+38*i,here=j===r.target
+    b+=box(22,y-17,494,34,here?blue:i%2?mist:white)+num(55,y+5,coord(j),ink)+num(143,y+5,v,navy)+
+       num(258,y+5,compareWord(mask(v,r.order)),ink)+num(375,y+5,wt(v),wt(v)===2?green:ink)+num(474,y+5,here?'→':'·',here?cobalt:ink)
+  })
+  b+=txt(24,265,'Column order',ink,16,700)+num(495,265,r.order.join(' '),ink,16,600,'end')+
+    tile(111,307,r.held[r.target],mist,ink,91,44,22)+num(222,313,r.prep?'⊕ 36 →':'→',orange,19)+
+    tile(322,307,r.base,mint,green,86,44,22)+num(438,313,'10100',green,18)+
+    foot(r.prep?'Preparation required   ·   +2 round trip':'Direct target   ·   no additional address',
+         r.prep?'All four outside grades have weight four.':'The selected grade already hits exactly two axes.',r.prep?orange:green)
+  return [a,b,'267 direct layouts. Three recorded E layouts need one preparation and its inverse, for seeds 191, 248 and 255.']
+}
+function shiftView({z}){
+  const chosen=shift(z), m=chosen.bits.length===5
+  let a=head('Sixteen common shifts','Fixed P7 target')+
+     col(25,88,'Which shifts leave the prefix unchanged?')
+  for(let i=0;i<16;i++){
+    const p=shifted[i],x=80+i%4*126,y=127+58*Math.floor(i/4)
+    a+=box(x-55,y-26,112,52,p.read?peach:mint,5,z===p.z?navy:'none',2)+
+       num(x,y-3,'z='+p.z,p.read?orange:green,16)+num(x,y+17,p.read?'0····':'11110',ink,15,500)
+  }
+  a+=foot('Exactly one linear constraint   ·   B(128, z) = 0','Eight shifts pass, including z = 0. A dot means no test.')
+  let b=head('Selected shift','z = '+z)+
+     ['Axis','True','Shifted','Before','Hit','After'].map((t,k)=>label([48,127,218,314,396,480][k],82,t)).join('')
+  chosen.axes.forEach((h,j)=>{
+    const y=109+j*39,active=j<chosen.bits.length
+    b+=box(20,y-17,499,34,!active?white:chosen.bits[j]?mint:peach)+num(48,y+5,names[j])+
+       num(127,y+5,standard[j],ink)+num(218,y+5,h,navy)+num(314,y+5,active?chosen.path[j]:'·',ink)+
+       num(396,y+5,active?chosen.bits[j]:'·',!active?ink:chosen.bits[j]?green:orange)+num(480,y+5,active?chosen.path[j+1]:'·')
+  })
+  b+=num(270,322,'B(128, '+z+') = '+chosen.read,navy,22)+
+     foot(z===0?'Original positive control':m?'Changed chart, same hit pattern':'The first hit fails',
+       m?'The same prefix does not authenticate the axes.':'The prefix stops here. Later rows were never issued.',z===0?green:orange)
+  return [a,b,'For the five requested comparison bits alone, seven distinct nonzero shifts mimic the reference. Other readouts may distinguish them.']
+}
+function wordView({r,at}){
+  const {e,ex,repair,before,after}=signedTrace(r)
+  let a=head('Formal word at P'+r.target,tagline(r))+
+      ['Axis','Actor','Incoming','Outgoing','Sign'].map((t,i)=>label([48,134,253,377,485][i],77,t)).join('')
+  r.test.forEach((s,j)=>{
+    let y=100+28*j
+    a+=box(20,y-12,500,25,s.step===at?blue:!s.q?peach:j%2?mist:white)+
+       num(48,y+5,names[s.l],s.q?ink:orange,16)+num(134,y+5,site(s.before[s.i],s.actorsign),ink,16)+
+       num(253,y+5,site(s.before[s.j],s.inSign),navy,16)+num(377,y+5,site(s.after[s.j],s.outSign),navy,16)+
+       num(485,y+5,s.outSign,ink,16)
+  })
+  a+=foot('On a hit, multiply the target by the actor','E selects the identity. J denotes XZ in a single cell.')
+  let b=head('Repair before teardown',r.reverse?'CBA return':'ABC return')
+  const labels=['Entry','Exit','Corrected'],tt=[before,after,before]
+  for(let i=0;i<3;i++){
+    const x=103+i*167,y=118
+    b+=label(x,81,labels[i])+tile(x,y,tt[i],i===1&&repair?peach:mint,i===1&&repair?orange:green,128,51,23)
+    if(i<2)b+=num(x+83,y+6,'→',ink,19)
+  }
+  b+=num(270,185,'observed = '+e+' ⊕ '+ex+' = '+repair,navy,20)+
+     num(270,221,'exchanges = '+r.inversions+' mod 2 = '+r.sign,navy,20)+
+     box(20,246,499,91,mist)+txt(36,273,'Signed repair',ink,17,700)+
+     num(35,309,after+' × '+(repair?'−':'+')+'IIII = '+before,navy,21,600,'start')+
+     foot('All nine initial words return after inverse setup','A physical comparison still needs a bound reference.',orange)
+  return [a,b,'The sign comparison drives repair. Exchange parity independently checks the native one-bit predictor.']
+}
+function proofView({flow}){
+  const steps=[
+    ['Input','Eight roles plus one admitted seed','Seed provenance','A label can be copied to another source.'],
+    ['Program','Fixed address pairs and suffix order','Occurrence','An unissued request has no effect.'],
+    ['State','Graph and current profiles evolve together','Version binding','A frozen port lookup can give the wrong bit.'],
+    ['Receipt','Successful word, tally and refusal','Order','The tally alone forgets the three swaps.'],
+    ['Sign','Compare the two formal word signs','Physical sign','A numerical copy can carry the same sign.'],
+    ['Undo','Repair the sign and reverse setup','History','Resetting grades does not erase a saved receipt.']]
+  let a=head('Execution dependencies','Scheduled inputs'),b=head('Remaining distinctions','Boundary')
+  steps.forEach(([t,d,q,n],j)=>{
+    const y=79+46*j
+    if(j<5)a+=lineTo(42,y,42,y+46,green)
+    a+=box(62,y-19,459,39,j===flow?blue:mist)+circle(42,y,14,j===flow?cobalt:green)+num(42,y+5,j+1,white,15)+
+       txt(74,y+5,t,j===flow?cobalt:navy,16,700)+txt(158,y+5,d,ink,15)
+    b+=box(20,y-19,500,39,j===flow?peach:mist)+txt(32,y+5,q,orange,15,700)+txt(169,y+5,n,ink,15)
+  })
+  a+=foot('The native program fixes the order of operations.','A returned distinction alone does not issue the next turn.')
+  b+=foot('A formal read does not authenticate its source.','Equal visible data leave an identical substitution possible.',orange)
+  return [a,b,steps[flow][2]+' · '+steps[flow][3]]
+}
+const panels=[
+  ['roles','Bank','Nine roles, two comparison tables','Read the active edge of the evolving Graph and compare it with the immutable input pair.',stateView,
+   'A label Pj·n means n successful writes at address j. The native program separately binds an output at every attempt, even the E alias. The live bit uses current profiles. The Graph independently applies the same operation to its rows.'],
+  ['chart','Axes','Why the fifth axis refuses','Ten gray edges join the five axes. Green spokes show which axes hit the center before the selected request.',chartView,
+   'The initial hit pattern is 10100. On each live hit all four other bits flip. After ABCD only B and D still hit. The request to E executes with no grade write, so the next D really can act.'],
+  ['pair','Histories','Where the sign enters','Read each return top to bottom. A blue row marks one of the two different intermediate grades.',pairView,
+   'The independent check counts inversions of successful actors ordered A through E. The signed words are compared relative to grouped squares under stable representatives. The runs are separately issued. There is no joint physical phase measurement.'],
+  ['restore','Undo','Restoration uses the same roles','Pair each setup step with its inverse in reverse order. The middle nine requests return the target grade.',restoreView,
+   'The bars count successful grade writes only. Their lengths share a linear scale within the chosen route. Blue marks the gate target, green the other roles, and gray the remaining writes. Comparisons, storage and repair cost extra.'],
+  ['census','Seeds','When the target needs preparation','The histogram counts labeled installations by round-trip write cost. The right panel lists all four non-axis slots.',censusView,
+   'These costs concern the published paths. In the exceptional layouts grade 1 in slot 0 becomes 37 under 36 and returns by the same turn. A different installation could change the target requirement.'],
+  ['shift','Boundary','A refusal does not identify the source','Run the fixed five-request prefix on 128 with the same shift z added to all five axes. Stop at the first miss.',shiftView,
+   'This control uses the fixed order 36, 96, 67, 99, 100. It tests only the binary prefix against the chosen target. The grade record, if separately available, can differ. Even full comparisons cannot exclude an identical replacement.'],
+  ['signed','Words','Check the formal sign before undo','Compare the entry and exit signs of the target word with the inversion parity of successful letters.',wordView,
+   'The native program executes SignedWord multiplication, sign extraction and correction. Its separate predictor uses three probes on current grades. The browser checks both against exchange parity. These operations do not certify the physical origin of a word.'],
+  ['map','Map','Which distinction survives each step?','Follow the inputs down the left column. The matching row on the right describes one limit at that step.',proofView,
+   'The diagrams are computed from pinned schedules. A successful execution is evidence about the program and its declared model. The installation, occurrence of further acts and access to physical signs require their own justification.']
+]
+const order=[0,1,2,6,3,4,5,7]
+function draw(o){
+  const [key,label,title,sub,f,note]=panels[o.key],v=current(o),
+        [left,right,summary]=f(v), joined=plate(title+' · left',left)+plate(title+' · right',right)
+  return {key,label,title,sub,note,summary,joined,svg:plate(title,left+box(541,0,1,432,line,0)+'<g transform="translate(542 0)">'+right+'</g>').replace('0 0 540 432','0 0 1082 432')}
+}
+function plates(){return order.map(i=>draw(defaults(i)))}
+let o=defaults()
+const el=id=>document.getElementById(id), click=(id,fn)=>el(id).onclick=()=>{fn();paint()},
+      change=(id,fn)=>el(id).onchange=()=>{fn(el(id).value);paint()},
+      mark=(x,b)=>x.setAttribute('aria-pressed',!!b), opt=n=>'<option>'+n+'</option>',
+      tab=i=>{o.key=i;clamp()},
+      updateIndex=index=>{o.index=index;o.at=trace(records[index]).start+5;clamp()}
+function limits(r){
+  if([1,6].includes(o.key))return [r.start+1,r.start+9]
+  if(o.key===2)return [r.start,r.start+9]
+  return [0,r.steps.length]
+}
+function clamp(){
+  const r=trace(records[o.index]),[a,b]=limits(r)
+  o.at=Math.min(b,Math.max(a,o.at))
+}
+function button(id,label,fn,container){
+  const b=document.createElement('button')
+  b.id=id;b.innerHTML=label;el(container).append(b);click(id,fn)
+}
+for(let [k,i] of order.entries())button('tab'+i,'<small>0'+(k+1)+'</small>'+panels[i][1],()=>tab(i),'menu')
+;['Input','Program','State','Receipt','Sign','Undo'].forEach((t,i)=>button('dep'+i,t,()=>o.flow=i,'deps'))
+function refreshPath(r){
+  const [a,b]=limits(r),sig=[o.index,o.reverse,a,b].join(',')
+  if(el('pathbuttons').dataset.sig!==sig){
+    el('pathbuttons').dataset.sig=sig
+    el('pathbuttons').innerHTML=''
+    for(let j=a;j<=b;j++){
+      const s=r.steps[j-1],gate=s&&s.kind==='Gate',label=gate?names[s.l]:j===0?'0':j
+      button('turn'+j,label,()=>o.at=j,'pathbuttons')
+      const node=el('turn'+j)
+      node.className=gate?(s.q?'hit':'refuse'):(s&&s.kind.includes('rep')?'prep':'')
+      node.title=j===0?'Initial roster':'Step '+j+' · '+fmtstep(s)+' · '+coord(s.i)+' → '+coord(s.j)
+      node.setAttribute('aria-label',node.title)
+    }
+  }
+  for(let i=a;i<=b;i++)mark(el('turn'+i),i===o.at)
+}
+function paint(){
+  const {r}=current(o),v=draw(o), [lo,hi]=limits(r),time=[0,1,2,3,6].includes(o.key)
+  for(let key of ['title','sub','note'])el(key).textContent=v[key]
+  el('fig').innerHTML=v.joined;el('status').textContent=v.summary
+  for(let i of order) mark(el('tab'+i),i===o.key)
+  el('choose').hidden=[5,7].includes(o.key)
+  for(let k of ['navrow','turns','key'])el(k).hidden=!time
+  el('counter').hidden=o.key!==5;el('deps').hidden=o.key!==7
+  for(let i=0;i<6;i++)mark(el('dep'+i),i===o.flow)
+  el('family').value=r.fixed;el('tag').value=r.tag
+  const seeds=records.filter(p=>p[0]===r.tag&&p[3]===r.fixed).map(p=>p[1])
+  if(el('seed').dataset.sig!==r.tag+r.fixed){
+    el('seed').innerHTML=seeds.map(opt).join('');el('seed').dataset.sig=r.tag+r.fixed
+  }
+  el('seed').value=r.seed
+  el('abc').parentElement.hidden=o.key===4
+  el('abc').parentElement.style.display=o.key===4?'none':''
+  mark(el('abc'),!o.reverse);mark(el('cba'),o.reverse)
+  el('shift').value=o.z
+  el('step').min=lo;el('step').max=hi;el('step').value=o.at
+  el('progress').textContent=o.at+' / '+r.steps.length
+  el('prev').disabled=o.at===lo;el('next').disabled=o.at===hi
+  el('open').hidden=lo>0;el('closed').hidden=lo>0
+  if(time){
+    const s=r.steps[o.at-1]
+    el('key').innerHTML='<b>'+(o.at===0?'Ready':fmtstep(s)+' · '+coord(s.i)+' → '+coord(s.j))+'</b><span>'+
+    (lo===0?'Numbers mark setup and undo. ':'')+'Letters mark gate requests. E is the refused axis.</span>'
+    refreshPath(r)
+  }
+}
+change('family',n=>{
+  const [tag,seed]=records[o.index],k=find(tag,seed,+n)
+  updateIndex(k<0?records.findIndex(x=>x[0]===tag&&x[3]===+n):k)
+})
+change('tag',t=>{const [,seed,,fixed]=records[o.index];updateIndex(find(t,seed,fixed))})
+change('seed',n=>{let [t,,,fixed]=records[o.index];updateIndex(find(t,+n,fixed))})
+click('abc',()=>o.reverse=false);click('cba',()=>o.reverse=true)
+click('shortcut',()=>updateIndex(find('E',36,1)));click('except',()=>updateIndex(find('E',191)))
+click('longest',()=>updateIndex(records.findIndex(x=>x[0]==='U'&&!x[3]&&x[2].length===10)))
+click('prev',()=>o.at--);click('next',()=>o.at++)
+click('open',()=>o.at=records[o.index][2].length)
+click('refusal',()=>o.at=trace(records[o.index]).start+5)
+click('closed',()=>o.at=trace(records[o.index]).steps.length)
+el('step').oninput=e=>{o.at=+e.target.value;paint()}
+el('shift').innerHTML=shifted.map(s=>opt(s.z)).join('')
+change('shift',z=>o.z=+z)
+click('honest',()=>o.z=0);click('false',()=>o.z=63);click('failed',()=>o.z=9)
+click('reset',()=>o=defaults());click('continue',()=>tab(order[(order.indexOf(o.key)+1)%order.length]))
+paint()
+</script></body></html>
