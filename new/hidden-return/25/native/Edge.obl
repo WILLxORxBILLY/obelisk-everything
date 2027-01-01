@@ -1,0 +1,19 @@
+model Edge { case [aabb,abab,abba,baab,baba,bbaa] }
+read gain = [1,2,3,3,5,5]
+read off = [4,6,6,6,6,4]
+read passes = [1,1,1,1,1,0]
+read balanced = [0,1,1,1,1,0]
+read first = [0,0,0,1,1,1]
+read last = [1,1,0,1,0,0]
+read diff = other(first,last)
+read flag = change(first,last)
+refute covers(gain,passes)
+prove covers([gain,balanced],passes)
+prove force(gain,5,passes,"free")
+prove force(gain,1,passes,1)
+prove force(gain,4,passes,"infeasible")
+prove force(balanced,1,passes,1)
+prove force(passes,0,balanced,0)
+refute covers(passes,balanced)
+refute covers(diff,flag)
+prove derive([first,last],flag)

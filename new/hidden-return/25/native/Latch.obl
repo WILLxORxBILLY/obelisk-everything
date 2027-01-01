@@ -1,0 +1,21 @@
+model Latch { case [ready,a,b,aa,ab,ba,bb] }
+read frame = [0,0,0,0,0,0,0]
+read fresh = [1,0,0,0,0,0,0]
+read last = [0,0,1,0,1,0,1]
+read after = [0,0,0,0,0,0,0]
+read order = [0,0,1,0,1,0,1]
+read num = [1,1,1,1,1,2,1]
+read count = [0,0,1,0,1,1,2]
+read len = [0,1,1,2,2,2,2]
+refute covers(frame,fresh)
+prove covers(fresh,after)
+refute covers(after,fresh)
+prove force(after,0,fresh,"free")
+prove force(frame,1,fresh,"infeasible")
+refute covers(fresh,order)
+prove covers([fresh,last],order)
+refute covers([len,count],num)
+prove covers([len,count,last],num)
+prove force(num,2,order,0)
+prove force(num,1,order,"free")
+prove derive([last],order)
