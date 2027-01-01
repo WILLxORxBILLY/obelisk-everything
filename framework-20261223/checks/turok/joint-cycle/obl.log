@@ -1,0 +1,20 @@
+Cycle    holds  refute covers([pieceP, c_xa, c_xb, c_xc, c_ab, c_bc, c_ac, o_hi, o_lo], lam) collision (h000000, h000001)
+Cycle    holds  prove covers([pieceP, c_xa, c_xb, c_xc, c_ab, c_bc, c_ac, o_hi, o_lo, hol], lam) determined
+Cycle    holds  prove force(other(one, pieceP), 1, other(lam, hol), 0)     Isn't
+Cycle    holds  prove covers([pieceP, loop4], hol)                         determined
+Cycle    holds  refute covers([pieceP, c_xa, c_xb, c_xc, c_ab, c_bc, c_ac, o_hi, o_lo], hol) collision (h000000, h000001)
+Cycle    holds  prove covers([pieceP, s_a0, s_b0, s_a1, s_b1, s_a2, s_b2, c_xa, c_xb, c_xc, c_ab, c_bc, c_ac, o_hi, o_lo], lam) determined
+Cycle    holds  refute covers([pieceP, s_a0, s_b0, s_a1, s_b1, s_a2, c_xa, c_xb, c_xc, c_ab, c_bc, c_ac, o_hi, o_lo], lam) collision (h000000, h000001)
+Cycle    holds  prove force(change(pieceP, both), 1, same, 1)              Is
+Cycle    holds  prove force(change(both, tri), 1, lam, 1)                  Is
+Cycle    holds  prove force(change(both, other(one, tri)), 1, lam, 0)      Isn't
+Cycle    holds  prove force(pusey, 1, both, 1)                             Is
+Cycle    holds  prove force(pusey, 1, lam, 1)                              Is
+Cycle    holds  refute covers([pieceP, s_a0, s_b0, s_a1, s_b1, s_a2, s_b2, k1, k2, k3, k4, k5, k6], lam) collision (p011111_bac, p111000_abc)
+Cycle    holds  refute covers([pieceP, s_a0, s_b0, s_a1, s_b1, s_a2, s_b2, o_hi, o_lo, k1, k2, k3, k4, k5, k6], lam) collision (p011111_bac, p111000_bac)
+Cycle    holds  refute covers([pieceP, s_a0, s_b0, s_a1, s_b1, s_a2, s_b2, c_xa, c_xb, c_xc, c_ab, c_bc, c_ac], lam) collision (p011111_abc, p011111_bac)
+Cycle    holds  refute covers([pieceP, s_a0, s_b0, s_a1, s_b1, s_a2, s_b2, o_hi, o_lo], lam) collision (p000000_abc, p101111_abc)
+Cycle    holds  refute covers([pieceP, s_a0, s_b0, s_a1, s_b1, s_a2, s_b2], lam) collision (p000000_abc, p011111_bac)
+Cycle    holds  refute covers([pieceP, c_xa, c_xb, c_xc, c_ab, c_bc, c_ac], lam) collision (h000000, h000001)
+Cycle    holds  refute covers([pieceP, o_hi, o_lo], lam)                   collision (h000000, h000001)
+all hold: True 19
