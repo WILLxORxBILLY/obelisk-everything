@@ -598,8 +598,8 @@ the recursive causal game of sends:
 - In agreement the shared link's end is forced whatever the order: it is the least fixed point of the send operator, the
   greatest jointly feasible set of local continuations. The next act is not forced (1,888 of 2,401 runtime pairs have two or
   more productive first sends), and without a common case the order changes the end.
-- Lawful selection is a cover; from the own past, with no order rule known, it needs (rank forced) − (rank crossed) + 1
-  labels ((forced, not yet exchanged) + 1 for independent questions), so the own-past and global readers part at the first
+- Lawful selection is a cover; from the own past, with no order rule known, it needs one more than the least number of
+  questions that, with what has crossed, settle all it forces (a rank for parities; (forced, not yet exchanged) + 1 for the runtime), so the own-past and global readers part at the first
   move. Local play needs no added condition (corrected after the Lincoln session's audit, `new/midnight-audit/`). In the register world they part at depth 1 or 2 (Common_13's twin pair).
 - Backreaction turns the direction round only through a non-affine (product) receiver.
 

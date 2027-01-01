@@ -91,9 +91,12 @@ a send happens, only which sends can follow which.
    link record that a send is productive. Its Force on "send q is productive" is never Is, for any bank, since some partner
    forces everything (`new/midnight-audit/`, `Link.never_sure`). It is Isn't for what is settled by what has crossed
    (`redundant_iff`), and Both for the rest. The global reader needs no labels. Lawful (productive) selection from the own past
-   needs, in general, (rank of what A forces) − (rank of what has crossed) + 1 labels (`labels_iff`; checked on all 1,537
-   states over three bits with seven parities). When the questions are independent, as in the runtime, this is (forced, not
-   yet exchanged) + 1. **[exhaustive]** `own_past.py`, items 1 and 2, for the runtime; `new/midnight-audit/replay.py`, item 3,
+   needs, in general, one more than the least number of questions that, together with what has crossed, settle all that A
+   forces (`labels_iff`). For a bank of parity questions this is (rank of what A forces) − (rank of what has crossed) + 1,
+   checked on all 1,537 states over three bits with seven parities. For the runtime's questions, where no answer settles
+   another, it is (forced, not yet exchanged) + 1. The rank form is not general: on three cases with the questions "is it 0?"
+   and "is it 1?", an A sure of case 0 needs 2 labels, not 3 (the Lincoln session's counterexample; checked here by my own
+   enumeration). **[exhaustive]** `own_past.py`, items 1 and 2, for the runtime; `new/midnight-audit/replay.py`, item 3,
    for the general bank. **[native]** `M3_own_past_select.obl`. If the reader does know an order rule (whoever sends, sends
    the least question it forces that has not crossed), it can be sure in 2,544 of 5,136 cases, but never before the other
    side has sent: 0 of 432 (`least_tells`).
@@ -183,9 +186,11 @@ shares a case with A and agrees with H; the Lincoln session's audit confirms thi
 "send q is productive" is Both for every q in K(A) not yet exchanged, Isn't for exchanged q, and never Is. The least number of
 labels for lawful selection is exactly (forced, not yet exchanged) + 1 in every one of 625 states: 81 need 1, 216 need 2, 216
 need 3, 96 need 4, 16 need 5 (`own_past.log`, item 2). These two statements use that the runtime's questions are independent.
-For a general bank, "exchanged" must read "settled by what has crossed" (`redundant_iff`), and the label count is (rank of what
-A forces) − (rank of what has crossed) + 1 (`labels_iff`). Over three bits with seven parities the runtime formula would be too
-high in 1,212 of 1,537 states (Lincoln's program, run here). So the own past and the global reader part at the very first move,
+For a general bank, "exchanged" must read "settled by what has crossed" (`redundant_iff`), and the label count is one more than
+the least number of questions that, with what has crossed, settle all that A forces (`labels_iff`). For parity questions that
+is (rank of what A forces) − (rank of what has crossed) + 1; over three bits with seven parities the runtime formula would be
+too high in 1,212 of 1,537 states (Lincoln's program, run here). The rank form does not hold for every bank: with the questions
+"is it 0?" and "is it 1?" on three cases, 2 labels suffice where the rank gives 3. So the own past and the global reader part at the very first move,
 and the gap is counted exactly.
 
 ## 4. What own-past counts can and cannot determine (register world)
@@ -225,7 +230,7 @@ send can close the open questions: the link has given all it can. **Repair [corr
 the end 864 pairs have one open question, 216 two, 24 three and 1 four (`own_past.log`, item 7). On each open question the
 joint support still answers both ways. With one open question, the archived `Boundary.oneBit` (proved in Lean for every type,
 ALGORITHM.md §1.19 row 94) says a one-bit addition works exactly when it is the open question itself, up to complement. With k
-open, independent questions, the repair is F24's K over them, 2^k distinct rows, so k bits. So one bit is too few in 241 of the
+open questions of the runtime (independent coordinates), the repair is F24's K over them, 2^k distinct rows, so k bits. So one bit is too few in 241 of the
 1,105 unmet cases. The content of the repair is forced (the open questions themselves); who supplies it is not.
 
 **Local play from the own past does not deadlock [corrected after the Lincoln session's audit].** My first version said it
@@ -286,9 +291,10 @@ The words used in the native files are all dictionary words: `model`, `case`, `r
    the order itself (part 7); that the expressions send at all and go on (§5); for an unmet obligation, the open questions
    themselves, one bit each (§5). Collision witnesses: `Disagree` for the order; `M1`'s `refute covers([fA], prodAB)`
    for the own past; the obligation failures in `own_past.log`, item 5.
-3. **The minimum repair.** For lawful selection from the own past: (rank of what A forces) − (rank of what has crossed) + 1
-   labels in general, which is (forced, not yet exchanged) + 1 for the runtime's independent questions, attained and necessary
-   in all 625 runtime states (`own_past.log`, item 2) and all 1,537 three-bit states (`new/midnight-audit/`). For an unmet
+3. **The minimum repair.** For lawful selection from the own past: one more than the least number of questions that, with what
+   has crossed, settle all that A forces (`labels_iff`). For the runtime's questions this is (forced, not yet exchanged) + 1,
+   attained and necessary in all 625 runtime states (`own_past.log`, item 2); for parity questions it is (rank of what A
+   forces) − (rank of what has crossed) + 1, in all 1,537 three-bit parity states (`new/midnight-audit/`). For an unmet
    obligation: one bit for each open question (F24's K; with one open question, `Boundary.oneBit`). For the order in disagreement: at least one bit separating the two ends (the countermodel
    has exactly two ends).
 4. **The next irreducible reduction.** The theorem leaves this implication open: for all sovereign expressions and all
