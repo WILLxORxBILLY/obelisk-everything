@@ -182,6 +182,14 @@ Answers the question at the end of audit section 11, for problem 3.
 - **Yes, there is such a rule, and it reads only the two acts' own pasts:** first come, first served. The act with the earlier younger maker goes first, then the one with the earlier older maker. It keeps to the rounds.
 - **With it every share goes to even at every moment** (`checks/EvenOnTheWay.lean`: `even_on_the_way`), once one whole pass is near enough. Shown near enough for two linked pairs and Origin's four rosters (`checks/LineScan.py`). One pair never settles.
 - **Rules that fail:** one that reads only meaning and depth (section 11's bound), and one where each thing in turn meets all that is there (from even to three to one, again in every round).
-- **Supplied:** the rule, and an order of the start. Without an order of the start the theorem holds under the same condition, but that the condition is met is not shown.
+- **Supplied:** the rule, and an order of the start. The order of the start is not needed after all (step 302).
 - **Open:** why that order.
 - **Steps 290 and 294 rechecked here** (ActIsFact 16 and EvenOnTheWay 43 theorems as logged; both scans as logged; 71a with 33 and 72a with 5 judgments, each refused when flipped alone). Step 294's one-pair curve was recomputed independently (`closure/fcfs_check.py`): it ends at 50/92 and 882/5,084 and runs 0.222 to 0.543 and 0.173 to 0.538 inside the rounds. So "first come, first served", a full order read from the pasts, fixes the experienced share where rule (d) does not.
+
+## The order rule without names (Jan 1, Pusey session, step 302)
+
+Continues step 294, for problem 3.
+- **No order of the start is needed.** Compare two acts by the shapes of their makers' pasts only, the younger first. Inside one shape any order will do. Then every share goes to even at every later moment, for two linked pairs and Origin's four rosters (`checks/PastShapeScan.py`, with `levels_rule` and `even_on_the_way` in `checks/EvenOnTheWay.lean`).
+- **The order of the start was a name.** On two linked pairs it moves the shares inside a round, but not at its end, and all 120 orders go to even (`checks/StartOrderScan.py`).
+- **Less is not enough:** by depth, or by the depths of both makers, one level comes to be nearly all there is, and the order inside it is free.
+- **Supplied:** the rule itself. No names, no chance, no weight.

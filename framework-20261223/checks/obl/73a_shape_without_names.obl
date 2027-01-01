@@ -1,0 +1,66 @@
+# Step 302. Two pairs, 1 with 2 and 4 with 8, linked by 5 = 1 + 4. Change the names of the pairs: 1 for 4, 2 for 8. Does anything that is there change?
+model Two {
+  port [a, b, c, d, e]
+  compare = [[0, 1, 0, 0, 0], [1, 0, 0, 0, 1], [0, 0, 0, 1, 0], [0, 0, 1, 0, 1], [0, 1, 0, 1, 0]]
+}
+case here = [a, b, c, d, e]
+case there = [c, d, a, b, e]
+zero = other(a, a)
+read none = compare(zero, here)
+ea = other(e, other(a, c))
+read link = compare(ea, here)
+# the link is the sum of one of each pair
+prove force(none, 0, link, 0)
+# a to all here is what c is to all under the other names
+read x1 = compare(a, here)
+read y1 = compare(c, there)
+prove force(x1, 1, y1, 1)
+prove force(y1, 1, x1, 1)
+# b to all here is what d is to all under the other names
+read x2 = compare(b, here)
+read y2 = compare(d, there)
+prove force(x2, 1, y2, 1)
+prove force(y2, 1, x2, 1)
+# c to all here is what a is to all under the other names
+read x3 = compare(c, here)
+read y3 = compare(a, there)
+prove force(x3, 1, y3, 1)
+prove force(y3, 1, x3, 1)
+# d to all here is what b is to all under the other names
+read x4 = compare(d, here)
+read y4 = compare(b, there)
+prove force(x4, 1, y4, 1)
+prove force(y4, 1, x4, 1)
+# e to all here is what e is to all under the other names
+read x5 = compare(e, here)
+read y5 = compare(e, there)
+prove force(x5, 1, y5, 1)
+prove force(y5, 1, x5, 1)
+m1 = other(a, b)
+m2 = other(c, d)
+m3 = other(e, b)
+m4 = other(e, d)
+# round one: [a, b] and [c, d] change places under the other names, and so do [e, b] and [e, d]. No rule that reads no names puts one before the other: they have one shape
+read u1 = compare(m1, here)
+read v1 = compare(m2, there)
+prove force(u1, 1, v1, 1)
+read du1 = compare(other(m1, m2), here)
+# but they are not one thing
+refute force(none, 0, du1, 0)
+read u2 = compare(m3, here)
+read v2 = compare(m4, there)
+prove force(u2, 1, v2, 1)
+read du2 = compare(other(m3, m4), here)
+# but they are not one thing
+refute force(none, 0, du2, 0)
+# round two has two shapes: a thing of round one with a start thing, and two things of round one. Both occur
+k1 = other(turn(m1, a), a)
+read h1 = compare(other(k1, m1), here)
+prove force(none, 0, h1, 0)
+k2 = other(turn(m1, m4), m4)
+read h2 = compare(other(k2, m1), here)
+prove force(none, 0, h2, 0)
+k3 = other(turn(m1, m2), m2)
+read h3 = compare(k3, here)
+# [a, b] and [c, d] are silent: that act is not done
+prove force(none, 0, h3, 0)
