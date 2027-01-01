@@ -10,6 +10,7 @@ Agent-written, Dec 23–29, 2026. This folder walks through every dimension of t
 
 | File | What it is |
 |---|---|
+| `closure/PRIMITIVE-CLOSURE-AUDIT.md` | Jan 1: the framework lane of the joint primitive-closure handoff. The relative sign of two contact words is read from the order record and retained parents' comparisons; progress and experienced measure stay supplied. Interactive page `closure/ATLAS.html`, replay `closure/replay.sh`. |
 | `CHAIN.md` | **Read first.** The chain, now 132 steps, with one line and one check per step, what is supplied, the contradictions the math settles, and how the chain is rooted in `.obl`. Steps 1–67 build the framework from one other pair. Steps 68–132 settle what happens next and what a view can read; see "Main results" below. Odd steps from 91 on are the framework session's; steps 92–128 (even) are the Pusey session's; 130 and 132 are the Maldacena session's. |
 | `STATUS.tsv` | Every step: the claim, its check files, the kind of check (all sizes, finite, or one object), and whether `.obl` states it. |
 | `NEXT.md` | The open work, best first. |
