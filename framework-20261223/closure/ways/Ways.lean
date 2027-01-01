@@ -31,6 +31,11 @@ theorem two_readings (i j : ι) : ∑ w : ι × Fin N → Bool, reading w i * re
   by_cases h : i = j
   · subst h; simp [Prod.ext_iff]
   · simp [Prod.ext_iff, h]
+/-- **1b. The squared gap is a count of comparings.** Compare each piece of a gap with each piece of the same gap. Then the square of the gap is N * N, less twice the number of comparings that come out "other". So the sum of squared gaps is least just when the most pieces of a gap are other to each other. (Asked for by the framework session.) -/
+theorem square_is_a_count (N : ℕ) (b : Fin N → Bool) : (∑ n, piece (b n)) ^ 2 = (N : ℝ) ^ 2 - 2 * ((univ.filter fun p : Fin N × Fin N => b p.1 ≠ b p.2).card : ℝ) := by
+  have e : ∀ x y : Bool, piece x * piece y = 1 - 2 * (if x ≠ y then (1:ℝ) else 0) := by intro x y; cases x <;> cases y <;> norm_num [piece]
+  rw [sq, sum_mul_sum, ← sum_product', sum_congr rfl fun p _ => e (b p.1) (b p.2), sum_sub_distrib, ← mul_sum, sum_boole]
+  simp [sq]
 end pieces
 section mean
 variable {W ι κ : Type*} [Fintype W] [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
@@ -145,6 +150,7 @@ theorem even_is_commonest (N a b : ℕ) (ab : a < b) (hb : b ≤ N) : N.choose a
 end most
 end Ways
 #print axioms Ways.two_readings
+#print axioms Ways.square_is_a_count
 #print axioms Ways.mean_is_least
 #print axioms Ways.two_alike
 #print axioms Ways.price_adds

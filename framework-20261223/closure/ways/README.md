@@ -54,6 +54,8 @@ The ways in which each gap has a given count are as many as the product of the w
 
 So the "price" of run 75 to 80 was the rarity of a way. The commonest way is the cheapest. If two gaps share what is told, each piece handed from the greater to the smaller makes more ways, or as many. [Lean: `even_is_commonest`]
 
+**The squared gap is a count of comparings** (asked by the framework session). Compare each piece of a gap with each piece of the same gap. The square of the gap is N × N, less twice the number of comparings that come out "other". [Lean: `square_is_a_count`, exact, for every N] So the sum of squared gaps is a fixed number less a count. **The least gap is the way in which the most pieces are other to each other.** Each of these comparings reads only its two. So "only those two" reaches the price by what the price is, and not as one more reading. What is taken here is that the pieces of one gap are compared, and not pieces of two gaps. Over all ways the second kind adds up to nothing. [Lean: `two_readings`]
+
 ## 3. What is supplied now
 
 | Before (run 80) | Now |
@@ -105,7 +107,7 @@ So with this ground a cut is not quiet. On top of the least gap each new link ge
 
 ## 7. How it was checked
 
-- `Ways.lean`: 10 theorems with the helpers, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms.
+- `Ways.lean`: 11 theorems with the helpers, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms.
 - `G7.obl`: 6 judgments, all satisfied, and each one turned round alone is refused.
 - `allways.lean`: every way is counted, up to 1,000 pieces for each link.
 - `atlas.html` works without a net, and counts all ways by itself. `page.mjs` stops if its count is not that of the program. `check_page.mjs` moves every control: 14 checks.
