@@ -1,0 +1,89 @@
+# Step 334. Two linked pairs as signed words, with e = a + c. A thing that holds two links of depth 1, each once. Turn none, one, the other, both: four things of one depth and meaning, and the four ways to give the two signs, each once. The sign of the whole turns with each.
+model Two {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+read nil = [0]
+word wa = word("XI")
+word wb = word("ZI")
+word wc = word("IX")
+word wd = word("IZ")
+word we = word("XX")
+m1 = enact(we, wd)
+m2 = enact(m1, wb)
+m3 = enact(we, wb)
+m4 = enact(m2, m3)
+# [[[e, d], b], [e, b]]: nothing turned
+read r1 = [enact(enact(m4, m4), "sign")]
+prove force(nil, 0, r1, 0)
+m5 = enact(wd, we)
+m6 = enact(m5, wb)
+m7 = enact(m6, m3)
+# [[[d, e], b], [e, b]]: one turned
+read r2 = [enact(enact(m4, m7), "sign")]
+prove force(nil, 0, r2, 1)
+m8 = enact(wb, we)
+m9 = enact(m2, m8)
+# [[[e, d], b], [b, e]]: one turned
+read r3 = [enact(enact(m4, m9), "sign")]
+prove force(nil, 0, r3, 1)
+m10 = enact(m6, m8)
+# [[[d, e], b], [b, e]]: both turned
+read r4 = [enact(enact(m4, m10), "sign")]
+prove force(nil, 0, r4, 0)
+m11 = enact(m1, wd)
+m12 = enact(m11, m3)
+# [[[e, d], d], [e, b]]: nothing turned
+read r5 = [enact(enact(m12, m12), "sign")]
+prove force(nil, 0, r5, 0)
+m13 = enact(m5, wd)
+m14 = enact(m13, m3)
+# [[[d, e], d], [e, b]]: one turned
+read r6 = [enact(enact(m12, m14), "sign")]
+prove force(nil, 0, r6, 1)
+m15 = enact(m11, m8)
+# [[[e, d], d], [b, e]]: one turned
+read r7 = [enact(enact(m12, m15), "sign")]
+prove force(nil, 0, r7, 1)
+m16 = enact(m13, m8)
+# [[[d, e], d], [b, e]]: both turned
+read r8 = [enact(enact(m12, m16), "sign")]
+prove force(nil, 0, r8, 0)
+m17 = enact(m1, we)
+m18 = enact(m17, m3)
+# [[[e, d], e], [e, b]]: nothing turned
+read r9 = [enact(enact(m18, m18), "sign")]
+prove force(nil, 0, r9, 0)
+m19 = enact(m5, we)
+m20 = enact(m19, m3)
+# [[[d, e], e], [e, b]]: one turned
+read r10 = [enact(enact(m18, m20), "sign")]
+prove force(nil, 0, r10, 1)
+m21 = enact(m17, m8)
+# [[[e, d], e], [b, e]]: one turned
+read r11 = [enact(enact(m18, m21), "sign")]
+prove force(nil, 0, r11, 1)
+m22 = enact(m19, m8)
+# [[[d, e], e], [b, e]]: both turned
+read r12 = [enact(enact(m18, m22), "sign")]
+prove force(nil, 0, r12, 0)
+m23 = enact(m1, wc)
+m24 = enact(wa, wb)
+m25 = enact(m23, m24)
+# [[[e, d], c], [a, b]]: nothing turned
+read r13 = [enact(enact(m25, m25), "sign")]
+prove force(nil, 0, r13, 0)
+m26 = enact(m5, wc)
+m27 = enact(m26, m24)
+# [[[d, e], c], [a, b]]: one turned
+read r14 = [enact(enact(m25, m27), "sign")]
+prove force(nil, 0, r14, 1)
+m28 = enact(wb, wa)
+m29 = enact(m23, m28)
+# [[[e, d], c], [b, a]]: one turned
+read r15 = [enact(enact(m25, m29), "sign")]
+prove force(nil, 0, r15, 1)
+m30 = enact(m26, m28)
+# [[[d, e], c], [b, a]]: both turned
+read r16 = [enact(enact(m25, m30), "sign")]
+prove force(nil, 0, r16, 0)
