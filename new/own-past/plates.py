@@ -33,13 +33,15 @@ for i,j,c,l,dy in ((0,1,A,'y',-14),(1,2,A,'x',-12),(0,3,B,'[x, y]',26),(3,4,B,'x
 for (x,y),l,w in zip(q,('x','means x + y','means y','means y','means x + y'),(68,128,128,128,128)): b+=[R(x-w/2,y-22,w,44,BG,22,INK),T(x,y+5,l,14,INK,600,'middle')]
 b+=[arrow(594,120,668,120,A),T(631,106,'[x, y]',13.5,SUB,400,'middle'),arrow(594,260,668,260,B),T(631,286,'y',13.5,SUB,400,'middle'),R(672,98,176,44,BG,22,A),T(760,125,'means x, word x',14,INK,600,'middle'),R(672,238,176,44,BG,22,B),T(760,265,'means x, word −x',14,INK,600,'middle')]
 e=D['early']
-b+=[T(28,328,'Both are there after 6 acts at the least. If the rule reads one past: %d. Own step: %d. In step: %d.'%(e['less'],e['own'],e['step']),13,INK,600),T(28,350,'It is the old minus: with w = [x, y], the two differ by [w, x] or [x, w]. Each two in both orders brings it.',13,SUB)]
+b+=[T(28,328,'Both are there after 6 acts at the least. If the rule reads one past: %d. Own step: %d. In step: %d.'%(e['less'],e['own'],e['step']),13,INK,600),T(28,350,'For this pair it is the old minus: with w = [x, y], the two differ by [w, x] or [x, w]. Each two in both orders brings it.',13,SUB)]
 svg('3-the-two-ways.svg',888,374,b,'The two ways')
-# 4 both orders, or once
-b=[T(28,38,'Each two in both orders, or each two once?',19,INK,600),T(28,60,'Where each two meet, only "once" can keep the minus out. But it needs a choice that neither the start nor the rule supplies.',13.5,SUB)]
-for k,(t,items,l1,l2) in enumerate((('In both orders',('x','y','[x, y]','[y, x]'),'Change the names x and y: the same things.','The minus is there from two acts on.'),('Once',('x','y','[x, y]'),'Change the names: [y, x], not [x, y]. Another thing.','No minus need come. Who is first is not said.'))):
-    X=28+k*430; b+=[R(X,84,402,170),T(X+20,112,t,15.5,INK,600)]
-    for j,l in enumerate(items): b+=[R(X+20+j*92,134,82,40,BG,20,INK if j<2 else (A if j==2 else B)),T(X+61+j*92,159,l,14,INK,600,'middle')]
-    b+=[T(X+20,206,l1,13,INK,600),T(X+20,230,l2,13,SUB)]
-svg('4-both-or-once.svg',888,278,b,'Both orders or once')
+# 4 when is no minus there
+n,total,free=D['once']
+b=[T(28,38,'When is no minus there at all? Just when all acts keep to one line',19,INK,600),T(28,60,'In each act, the one further left is named first. Or in every act the other way round.',13.5,SUB)]
+for k,(t,o,c) in enumerate((('One way','x|x + y|y'.split('|'),A),('Or the other','y|x + y|x'.split('|'),B))):
+    X=28+k*430; b+=[R(X,84,402,136),T(X+20,112,t,15.5,INK,600)]
+    for j,l in enumerate(o): b+=[R(X+28+j*128,136,90,44,BG,22,INK),T(X+73+j*128,163,l,14.5,INK,600,'middle')]+([arrow(X+120+j*128,158,X+154+j*128,158,c)] if j<2 else [])
+    b.append(T(X+20,206,('[x, y], [x, [x, y]] and [[x, y], y] are allowed' if k==0 else '[y, x], [y, [y, x]] and [[y, x], x] are allowed'),13,SUB))
+b+=[T(28,252,'Each two in both orders breaks it at the second act, [x, y] and [y, x].',13,INK,600),T(28,276,f'Each two once mostly breaks it too: of {total:,} sets of {n} acts, all but {free} have a minus.',13,INK,600),T(28,300,'So to keep the minus out, x or y has to come first for good.',13,SUB)]
+svg('4-when-no-minus.svg',888,322,b,'When no minus is there')
 print('plates',sorted(p.name for p in (H/'plates').glob('*.svg')))

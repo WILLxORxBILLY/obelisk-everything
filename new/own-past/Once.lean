@@ -4,7 +4,8 @@ The audit found a rule that can be tested, names nothing, makes each two that ar
 1. `all_is_even`     where all of it is made (each two in both orders), what is made in the end is the same when x and y change names.
 2. `once_leans`      where each two meet in one order only, and anything happens at all, what is made is NOT the same when x and y change names: one of the two was named first.
 3. `it_does_not_say` and the rule does not say which: for each world that keeps it there is one with the names changed that keeps it too, and goes on if the first does.
-So "once" needs a choice that the start and the rule do not supply. Both orders need none.
+(Header corrected after `AuditOnce`.) 2 is for a world that goes one way (`AuditOnce.side_by_side_does_not_lean`). One act at a time, the first act leans under any rule (`the_first_leans`); with both orders it is evened out over the whole run. 3 is so for own step too (`own_step_does_not_say_either`).
+"Once" does not keep every minus out (`once_lets_a_minus_in`). What does is in `Lead.lean`.
 -/
 import Audit48
 namespace Once

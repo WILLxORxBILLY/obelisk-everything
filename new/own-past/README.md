@@ -1,15 +1,18 @@
-# Is a thing's own past a part of the thing? And can any rule keep the minus out?
+# Is a thing's own past a part of the thing? And when is no minus there?
 
 Lincoln session, round 48. Agent-written, Jan 1, 2027 (UTC). Billy, Jan 1: "keep going, all sessions on the three hard problems". This is hard problem 1, actual enactment: the question that round 46 and steps 274 and 282 left open.
 
-**Read first:** [interactive page](atlas.html) · [plates](plates/) · [Lean: Own](Own.lean), [Once](Once.lean) · [audit](audit/AUDIT48.md) and [its Lean](Audit48.lean) · [native file](native/Own.obl) · [replay](#replay)
+**Read first:** [interactive page](atlas.html) · [plates](plates/) · [Lean: Own](Own.lean), [Once](Once.lean), [Lead](Lead.lean) · audits [1](audit/AUDIT48.md) and [2](audit/AUDIT48-once.md), and their Lean [1](Audit48.lean), [2](AuditOnce.lean) · [native file](native/Own.obl) · [replay](#replay)
+
+> **Corrected the same day.** The first version (`90b45ab2e`) said that "each two once" can keep the minus out, and that D7 settles it. Both were too much (second audit). What holds is in answers 3 to 5.
 
 ## Answer
 1. **If a thing is how it was made, then what it has done since is not in it.** That is so by definition. So the own-step rule of round 46 does not keep "only those two".
-2. **But it needs no memory.** Where makers stay, "x has met y" is the same as "[x, y] is there". So the rule reads what is there now, beside the two.
-3. **Each two in both orders: no rule can keep the minus out.** Each rule that gives "all of it" brings it.
-4. **Each two only once: a rule can keep it out.** It can be tested and names nothing. But since a thing says who was first, someone then has to choose who that is, and neither the start nor the rule does.
-5. None of this makes a next act happen. That is still put in.
+2. **Where makers stay, the things keep the record.** "x has met y" is "[x, y] is there". So the rule needs no memory beside the things. It does read how they were made, which comparing can not tell and decision 4 does not allow. And it has to know what can still be made.
+3. **No minus is there just when all acts keep to one line of who is named first:** x, then x + y, then y; or all acts the other way round [bare frame, `no_minus_is_one_lead`]. So x or y comes first for good.
+4. **So none of the four rules keeps the minus out.** With "it goes on", in the bare frame, each brings each two in both orders, and [x, y] with [y, x] is a minus already. "Each two only once" does not keep it out either. A rule that does is "no minus is there" itself. It reads the signed words, can be tested, names nothing, and lets the world go on for ever. The first act then says which of the two lines it is.
+5. **Which one holds** is not settled by D7. "Only those two" with decision 4 and "all of it" gives both orders, and then the minus comes.
+6. None of this makes a next act happen. That is still put in.
 
 Hypotheses used, all earlier choices of Billy's: a thing is how it was made; makers stay; an act adds one thing; "only those two"; "all of it". Not a decision of Billy's.
 
@@ -44,49 +47,52 @@ Hypotheses used, all earlier choices of Billy's: a thing is how it was made; mak
 Step 282 (Pusey session): three acts can leave a minus between two orders that can both happen, just when the actors have an odd ring.
 
 - **Among made things a ring of three is there from the first act on:** u, v and [u, v] are other to each other [`a_ring_after_one_act`]. So u, v and [u, v] can act on u in two orders. Both are lawful, both read alike, and the words are opposite [`two_ways`].
-- **It is the old minus.** With w = [u, v], the two ways differ by [w, u] or [u, w] [`Audit48.the_old_minus`]. So among made things step 282 adds no second kind of minus. (For residents that stay as they are, its case is its own.)
+- **For this pair it is the old minus.** With w = [u, v], the two ways differ by [w, u] or [u, w] [`Audit48.the_old_minus`]. With three other actors it need not be (below).
 - **Each two in both orders:** where all of it is made, both ways are there [`the_minus_comes`]. In step, own step, the past of one, and a promise for each two all bring them in the bare frame [`each_rule_brings_it`]; a beat does by the fourth beat [`by_beat_four`]. The fewest acts: 6 with no rule, 16, 17 and 91 (past of one, own step, in step). [x, y] and [y, x] are there from two acts on.
 - **"It goes on" alone** need not bring them [`it_can_wait`; for no u and v at all: `Audit48.none_at_all`].
-- **Each two once:** take "each two meet in one order only, and nothing goes deeper while two that are there and less deep have not met". It can be tested, names nothing, makes each two that are there meet, and the two ways are never both there [`Audit48.once_is_enough`, `once_world`].
+- **Each two once:** take "each two meet in one order only, and nothing goes deeper while two that are there and less deep have not met". It can be tested, names nothing, makes each two that are there meet, and keeps *these two ways* from both being there [`Audit48.once_is_enough`, `once_world`]. **It does not keep every minus out** [`AuditOnce.once_lets_a_minus_in`]: let c = [x, y] and b = [c, y]. On x act y, b, c; or c, b, y. Seven acts, each two met once, nothing turned round, one meaning, opposite words. Mostly there is one: of the 12,800 sets of nine acts that this rule allows, all but 50 have a minus.
 
-### Which of the two is it?
-Not settled by otherness alone: one meeting compares both. But "once" costs something [`Once.lean`]:
-- Where each two meet in both orders, what is made in the end is the same when x and y change names [`all_is_even`].
-- Where each two meet once, it is not, as soon as anything happens [`once_leans`].
-- And the rule does not say which is first. Change the names in any world that keeps it, and that world keeps it too [`it_does_not_say`].
+### When is no minus there at all?
+A minus is there when two things that are there mean the same and have opposite words. One x and one y, words with x x = y y = 1:
+- **A record has none just when all its acts go by one line** [`Lead.no_minus_is_one_lead`]: in each act the one named first comes earlier on the line x, x + y, y than the other. Or in each act it is the other way round. [Lean; and by program on all 5,390 lawful sets of up to five acts: 251 have none, just those.]
+- So then each two have met in one order only [`then_once`], and what has been done is not the same when x and y change names [`then_it_leans`]. An act and its turned round always bring a minus [`both_orders_bring_it`].
+- "No minus is there" can be tested, and some world keeps it, goes on for ever, and lets each two that are there meet [`no_minus_testable`, `no_minus_can_go_on`].
 
-So "once" needs a choice that nobody supplied. Two limits on this, both by hand:
-- In what order the acts come is a choice in both cases. With both orders it leaves no trace in what is made in the end. With "once" it does.
-- It holds because a thing says who was first: [x, y] and [y, x] are two things. If they were one thing, "once" would need no choice, and there would be no minus to speak of. That gives up a part of "a thing is how it was made".
-
-The chain's ground for a law is D7: "a function of (record/trace, interaction) with no unspecified choice". By that, and by "no priority", it is both orders (steps 26f and 90 take it so), and then the minus comes. [My reading. Both are hypotheses.]
+### Both orders, or once?
+Not settled by otherness alone: one meeting compares both.
+- *One act at a time, the first act takes a side under any rule* [`AuditOnce.the_first_leans`]. With both orders this is evened out, but only over the whole run [`Once.all_is_even`, `AuditOnce.never_even_twice`]. With "once" it stays in what is made, if the world goes one way [`Once.once_leans`]. Side by side it need not [`AuditOnce.side_by_side_does_not_lean`]. From three start items other to each other, "once" can treat all three alike: what is chosen is a way round, not who [`once_that_names_nobody`].
+- *D7 does not decide it.* "The law must be a function of (record/trace, interaction) with no unspecified choice" asks for a stated choice, not for none.
+- *What does:* "only those two" with decision 4 (meanings only). Otherness is mutual, so a law that reads only what the two mean to each other allows [x, y] just when it allows [y, x] (steps 51, 52). With "all of it", both are done. But the rules here that can be tested and give all of it give up "only those two". A beat, or a promise for each two, keeps it.
+- *If [x, y] and [y, x] were one thing,* "once" and "all of it" would be the same [`AuditOnce.once_is_one_form_of_each`], and there would be no minus to speak of. By decision 2 they are two.
 
 ## Derived, supplied, countermodel, open
 | | |
 |---|---|
-| **Derived** | 1 and 2 above from "a thing is how it was made"; what one demand gives, asked of each past; both orders bring the minus; "once" leans |
-| **Supplied** | that acts come; the demand, or a beat, or a promise; for "once", who is named first; that the words are signed |
-| **Countermodels** | the tower that leaves [y, x] out for ever; two pairs silent to each other; the world of "once" |
-| **Open** | the same where acts change things in place; the least demand; if anything native reads the minus |
+| **Derived** | 1 and 2 above from "a thing is how it was made"; what one demand gives, asked of each past; when no minus is there; both orders bring one |
+| **Supplied** | that acts come; the demand, or a beat, or a promise; that the words are signed, and x x = y y = 1 |
+| **Countermodels** | the tower that leaves [y, x] out for ever; two pairs silent to each other; three other actors under "once" |
+| **Open** | when no minus is there from other starts; the same where acts change things in place; the least demand; if anything native reads the minus |
 
 ## Not new
-The own-step rule, `only_those_two`, and that both orders of each act come just with "all of it": rounds 46 and 47. The three-act minus and the odd ring: Pusey session, step 282; the length law: step 286. That a law may not lean on a choice nobody supplied: D7, step 90. That [x, y] becomes [y, x] when the names change: step 102, `names_may_change`. In computing, a rule that waits for what must come first, and a rule that can be found wrong, are known ("safety": L. Lamport, 1977). [From memory]
+The own-step rule, `only_those_two`, and that both orders of each act come just with "all of it": rounds 46 and 47. The three-act minus and the odd ring: Pusey session, step 282; the length law: step 286. That the order decides what is there under a law that stops an allowed pair for good: step 93. The three ways when symmetry defeats a choice: step 102. That [x, y] becomes [y, x] when the names change: step 102, `names_may_change`. In computing, a rule that waits for what must come first, and a rule that can be found wrong, are known ("safety": L. Lamport, 1977). [From memory]
 
-**New, as far as we found:** that the past of one of the two can be enough, and which; that own step reads only what is there; that each two in both orders brings the three-act minus from the first ring on, and "once" can keep it out; what "once" costs.
+**New, as far as we found:** that the past of one of the two can be enough, and which; that an odd ring is there from the first act on; when no minus is there at all (`Lead.lean`); that "once" does not keep it out.
 
-## What the audit changed
-My first version was wrong in four sentences; its theorems were right.
+## What the audits changed
+**First audit.** My first version was wrong in four sentences; its theorems were right.
 - *"It has to be the right one"* (whose past). False: it depends on the demand.
 - *"No rule forbids the minus."* False: "each two once" does. And I had not seen that it is the old minus.
 - *"This record passes the test of round 47."* False: after x, a, v it says a, and after x, v, a it says v [`Audit48.who_tells_the_order`].
 - *"Nothing that can be read of it tells."* Too wide: comparing it with all that is there can tell that it has met.
 
-`Once.lean` was written after the audit, to answer what it left open. It has not been audited. The header of `Own.lean` was corrected; no theorem was changed.
+**Second audit,** of `Once.lean` and what I made of it. The theorems were right. Wrong, and published for a short time: "once can keep it out" (it keeps out one pair of ways, not every minus); "no second kind of minus"; "once needs a choice that nobody supplied" as what sets it apart (every first act needs one); "by D7 it is both orders"; and "it needs no memory" said as if it set own step apart (it holds for every rule that does not ask in which order the acts came, `AuditOnce.so_does_every_rule`).
+
+`Lead.lean` was written after that, to say just when no minus is there. It is checked by program, and not by a separate agent. Headers were corrected; no theorem was changed.
 
 **Round 47 is corrected too.** It said: "Nothing forces such a ring to be there, or both orders to come." Among made things the ring is there after one act. And both orders do come where each two meet in both orders.
 
 ## Limits
-- Finite starts. "Bare frame": one x and one y.
+- Finite starts. "Bare frame": one x and one y. `Once.lean` and `Lead.lean` are for the bare frame only.
 - "Opposite" says something only for words whose minus is something [`Closure.minus_is_something`].
 - The native evaluator is the collected Rust program with the stand-in for its missing core.
 
@@ -95,12 +101,12 @@ My first version was wrong in four sentences; its theorems were right.
 framework-20261223/tools/setup.sh        # once: Lean 4.15.0 and obelisk-lang, in a folder outside the repo
 OBL=/path/to/obelisk-lang LEAN=/path/to/lean bash new/own-past/replay.sh
 ```
-It checks the hashes, builds the three Lean files on those of the framework, runs the native file and turns each judgment over alone, and reruns the exact replay, the plates and the page. Under half a minute. Last run: [logs/run.log](logs/run.log).
+It checks the hashes, builds the five Lean files on those of the framework, runs the native file and turns each judgment over alone, and reruns the exact replay, the plates and the page. Under half a minute. Last run: [logs/run.log](logs/run.log).
 
 | File | What it is |
 |---|---|
-| `Own.lean`, `Once.lean` | this session's theorems, core Lean |
-| `Audit48.lean`, `audit/` | the audit by a separate agent, its programs, and the claims as they stood before |
+| `Own.lean`, `Once.lean`, `Lead.lean` | this session's theorems, core Lean |
+| `Audit48.lean`, `AuditOnce.lean`, `audit/` | the two audits by a separate agent, its programs, and the claims as they stood before each |
 | `native/Own.obl` | 14 judgments |
 | `replay.py`, `data.json` | exact replay, no code shared with the Lean |
 | `atlas.html`, `check_atlas.js` | the page, and a test that works every control |

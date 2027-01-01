@@ -152,4 +152,31 @@ def row8(h,left):
     if left:
         for e in acts(h): row8(h+(e,),left-1)
 row8((),4); print('8. records of up to 4 acts:',c8,'| x is other to more than one thing there just when x and y have met')
-(H/'data.json').write_text(json.dumps(dict(records=n,keep=rows,left_out={r:{show(o):k[0] for o,k in zip(outs,v)} for r,v in table.items()},early=early),separators=(',',':'))+'\n')
+# 9. when is no minus there? Every lawful record of up to 5 acts: just when all acts go by one lead (x before x + y before y), or all against it
+def clean(T):
+    w={}
+    for a in T:
+        if w.setdefault(kind(a),word(a)[0])!=word(a)[0]: return False
+    return True
+LEAD={(1,2),(1,3),(3,2)}; tot=free=0; seen=set()
+def go9(h,left):
+    global tot,free
+    k=frozenset(h)
+    if k in seen: return
+    seen.add(k); tot+=1; c=clean(list(start)+list(h)); p=[(kind(a),kind(b)) for a,b in h]
+    assert c==(all(e in LEAD for e in p) or all((b,a) in LEAD for a,b in p)); free+=c
+    if left:
+        for e in acts(h): go9(h+(e,),left-1)
+go9((),5); print('9. lawful sets of up to 5 acts:',tot,'| without a minus:',free,'| just those where all acts go by one lead, or all against it')
+# 10. each two once, in step: how many sets of acts have no minus
+F={frozenset()}; line=[]
+for m in range(1,10):
+    G=set()
+    for k in F:
+        T=list(start)+list(k); left=[(a,b) for a in T for b in T if other(a,b) and (a,b) not in k and (b,a) not in k]; d=min(max(depth(a),depth(b)) for a,b in left)
+        G|={k|{e} for e in left if max(depth(e[0]),depth(e[1]))==d}
+    F=G; line.append((m,len(F),sum(clean(list(start)+list(k)) for k in F)))
+print('10. each two once: acts, sets, sets without a minus:',line)
+b=(w,y); V1=(((x,y),b),w); V2=(((x,w),b),y); A=into(V1)|into(V2); assert all(other(*e) for e in A) and not any((q,p) in A for p,q in A) and kind(V1)==kind(V2) and word(V1)[0]!=word(V2)[0]
+print('10. on x act y, b, c, or c, b, y (c = [x, y], b = [c, y]):',len(A),'acts, each two once, same meaning, opposite words')
+(H/'data.json').write_text(json.dumps(dict(records=n,keep=rows,left_out={r:{show(o):k[0] for o,k in zip(outs,v)} for r,v in table.items()},early=early,once=line[-1]),separators=(',',':'))+'\n')
