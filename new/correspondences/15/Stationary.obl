@@ -1,0 +1,47 @@
+model Refusal { port [p0,p1,p2,p3,p4,p5,p6,p7,p8] case [c0,c1,c2] compare = [[0, 0, 1, 0, 1, 1, 1, 1, 1], [0, 0, 1, 0, 0, 1, 1, 1, 1], [1, 1, 0, 1, 0, 1, 1, 0, 1], [0, 0, 1, 0, 0, 1, 1, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0, 0], [1, 1, 1, 1, 1, 0, 1, 1, 1], [1, 1, 1, 1, 1, 1, 0, 0, 1], [1, 1, 0, 0, 0, 1, 0, 0, 0], [1, 1, 1, 1, 0, 1, 1, 0, 0]] }
+s1 = turn(p2,p7)
+s2 = turn(p2,s1)
+s3 = compare(p7,p0)
+s4 = compare(s1,p0)
+s5 = compare(s2,p0)
+read r0 = [s3,s4,s5]
+s7 = compare(p7,p1)
+s8 = compare(s1,p1)
+s9 = compare(s2,p1)
+read r1 = [s7,s8,s9]
+s11 = compare(p7,p2)
+s12 = compare(s1,p2)
+s13 = compare(s2,p2)
+read r2 = [s11,s12,s13]
+s15 = compare(p7,p3)
+s16 = compare(s1,p3)
+s17 = compare(s2,p3)
+read r3 = [s15,s16,s17]
+s19 = compare(p7,p4)
+s20 = compare(s1,p4)
+s21 = compare(s2,p4)
+read r4 = [s19,s20,s21]
+s23 = compare(p7,p5)
+s24 = compare(s1,p5)
+s25 = compare(s2,p5)
+read r5 = [s23,s24,s25]
+s27 = compare(p7,p6)
+s28 = compare(s1,p6)
+s29 = compare(s2,p6)
+read r6 = [s27,s28,s29]
+s31 = compare(p7,p7)
+s32 = compare(s1,p7)
+s33 = compare(s2,p7)
+read r7 = [s31,s32,s33]
+s35 = compare(p7,p8)
+s36 = compare(s1,p8)
+s37 = compare(s2,p8)
+read r8 = [s35,s36,s37]
+read exact = [0,1,0]
+read started = [0,1,1]
+read again = [0,0,1]
+refute covers([r0,r1,r2,r3,r4,r5,r6,r7,r8],exact)
+prove force(r2,0,exact,"free")
+refute covers(started,exact)
+refute covers(again,exact)
+prove derive([started,again],exact)

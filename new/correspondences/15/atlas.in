@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Obelisk 15 · Contact lab</title>
+<style>
+body{max-width:1060px;padding:3vw;margin:auto;background:#f7f6ee;color:#112e44;font:17px/1.55 system-ui}small,b{color:#007568}small{letter-spacing:.18em;font-weight:700}h1{font:600 clamp(34px,5vw,56px) Georgia;margin:12px 0}section,details{padding:19px;background:white;margin:20px 0;border-radius:14px}h2{font-size:23px;margin:0 0 12px}label{display:inline-block;margin:5px 12px 5px 0}select,button{padding:6px;font:inherit;background:#f7fafb;border:1px solid #a0b5bc;border-radius:6px;color:inherit}button{cursor:pointer}button.sel{color:white;background:#007568}strong{color:#a33e28}output{display:block;margin:12px 0}summary{cursor:pointer;font-weight:bold}svg{width:100%;height:auto}#graph{max-height:390px}#bits,#cards{display:flex;gap:6px;flex-wrap:wrap}#cards button{flex:1;min-width:120px}#path{overflow-wrap:anywhere;font:16px/1.7 monospace}input[type=range]{width:100%}#bits button{min-width:50px}.muted{color:#476074;font-size:15px}
+</style>
+<small>OBELISK &nbsp; / &nbsp; 15 &nbsp; • &nbsp; CONTACT LAB</small>
+<h1>Which write actually happened?</h1>
+Explore one of 48 original-bank contexts. A requested positive write changes X. Its cause depends on what the receiver can observe during the transaction.
+<section><h2>01 &nbsp; One elementary change</h2>
+<label>Bank <select id="bank"><option>E</option><option>U</option></select></label><label>Requested hit <select id="hit"></select></label>
+<label><input type="checkbox" id="reverse"> Reverse</label>
+<label><input type="checkbox" id="thin"> Shorter calibrated sums</label>
+<output id="masks"></output>
+<div id="cards"></div>
+<output id="collision"></output><div class="muted">Choose an outcome to see an example. Only one positive write or an unchanged bank is allowed in this test. Both bits are normalized to the chosen direction.</div>
+</section>
+<section><h2>02 &nbsp; Build the occupied witness</h2>
+A different experiment on the same nine roles. Drag through the preparation and the central write. The ring around J identifies the role that will take X’s grade.
+<svg id="graph" viewBox="0 0 700 380" role="img" aria-label="Changing comparison graph"></svg>
+<input type="range" id="cut" min="0" aria-label="Preparation step">
+<button id="prev">←</button> <button id="next">→</button> <button id="ready">Before contact</button> <button id="finish">After contact</button>
+<output id="event"></output><div id="path"></div>
+<details><summary>Compare protection levels</summary>PLATE_triangle</details></section>
+<section><h2>03 &nbsp; Corrupt a report</h2>
+<label>Two-bit discrepancy <select id="err"><option>00</option><option>01</option><option>10</option><option>11</option></select></label>
+<label>Leg groups <select id="group"></select></label> <button id="clear">Clear faults</button>
+<p>Equal digits mean the same elementary use. Toggle one or more of the nine output bits. Two toggles can already defeat the guarantee.</p>
+<div id="bits"></div><output id="answer"></output>
+<details><summary>Read the wiring table</summary>PLATE_receipt</details></section>
+<details open><summary>04 &nbsp; Dependency map</summary>PLATE_map</details>
+<script>
+const data=WINDOWS_JSON,el=id=>document.getElementById(id),range=n=>Array.from({length:n},(_,i)=>i),par=x=>x?1^par(x&(x-1)):0,B=(x,y)=>[22,41,73,134,97,146,148,104].reduce((z,v,k)=>z^((x>>k&1)*par(v&y)),0),code=i=>i.toString(2).padStart(2,'0'),act=i=>({6:'A',1:'B',8:'C',5:'D'})[i],options=(id,a)=>el(id).innerHTML=a.map(([i,n])=>'<option value="'+i+'">'+n+'</option>').join('');let r,wrong=0
+function tag(){options('hit',data.flatMap((x,i)=>x.tag===el('bank').value?[[i,act(x.a)+' on '+x.x]]:[]));el('hit').value=data.findIndex(x=>x.tag===el('bank').value&&x.a===6&&x.x===128);pick()}
+function pick(){r=data[+el('hit').value];el('cut').max=r.path.length+1;el('cut').value=r.path.length;draw();grid()}
+function grid(){
+let [,s,t]=el('thin').checked?r.short:r.cold,V=r.start.slice();if(el('reverse').checked)V[7]^=V[r.a]
+const list=m=>range(9).filter(i=>m>>i&1).join(' ⊕ '),measure=W=>[s,t].reduce((z,m,k)=>z+((range(9).reduce((v,i)=>v^((m>>i&1)*B(W[7],W[i])),0))<<k),0)
+el('masks').innerHTML='Compare X with slots <b>'+list(s)+'</b> and <b>'+list(t)+'</b>. Entry bits '+code(measure(V))+'.'
+let classes=[['unchanged'],[],[],[]];for(let i of range(9))for(let j of range(9))if(B(V[i],V[j])){let W=V.slice();W[j]^=V[i];classes[measure(V)^measure(W)].push(i+' → '+j)}
+if(classes[3].length!=1||classes[3][0]!=r.a+' → 7')throw Error('ambiguous')
+el('cards').innerHTML=classes.map((a,i)=>'<button>'+code(i)+' · '+a.length+' cases</button>').join('')
+function show(i){[...el('cards').children].forEach((x,j)=>x.classList.toggle('sel',i===j));el('collision').innerHTML=(i===3?'<b>Unique transfer</b> ':'<strong>Other outcomes</strong> ')+classes[i].slice(0,8).join(', ')+(classes[i].length>8?' …':'')}
+;[...el('cards').children].forEach((b,i)=>b.onclick=()=>show(i));show(3)}
+function draw(){let n=+el('cut').value,V=r.start.slice(),path=[...r.path,[r.a,7]],a=r.a,j=r.j;for(let [i,l]of path.slice(0,n))V[l]^=V[i]
+let rest=range(9).filter(i=>![a,j,7].includes(i))
+let xy=i=>i===a?[145,75]:i===7?[67,290]:i===j?[225,290]:[500+142*Math.sin(rest.indexOf(i)*Math.PI/3),186+134*Math.cos(rest.indexOf(i)*Math.PI/3)]
+let s='',count=0
+for(let i of range(9))for(let l of range(i))if(B(V[i],V[l])){
+let [x,y]=xy(i),[u,v]=xy(l),cross=rest.includes(i)!==rest.includes(l);count+=+cross
+s+='<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+(cross?'#c4623b':'#4c748a')+'" stroke-width="3"/>'}
+for(let i of range(9)){let [x,y]=xy(i);s+='<circle cx="'+x+'" cy="'+y+'" r="31" fill="'+(rest.includes(i)?'#294961':'#007568')+'" stroke="'+(i===j?'#eaa955':'white')+'" stroke-width="4"/><text x="'+x+'" y="'+(y+6)+'" font-size="17" fill="white" text-anchor="middle">'+(i===7?'X':i===j?'J':i===a?act(a):i)+'·'+V[i]+'</text>'}
+el('graph').innerHTML=s
+el('event').innerHTML='<b>Step '+n+'</b> · '+count+' edges to spectators · B(X,J) = '+B(V[7],V[j])+' · '+(n===0?'installed':n===path.length?'central hit':n===path.length-1?'silent write':'positive write')
+el('path').innerHTML=path.map(([i,l],k)=>'<'+(n===k+1?'strong':'span')+'>'+i+'→'+l+'</'+(n===k+1?'strong':'span')+'>').join(' · ')}
+function shift(v){el('cut').value=v;draw()}
+let partitions=[];function gen(s,k){if(s.length===4){partitions.push([s,s]);return}for(let i=0;i<=k+1;i++)gen(s+i,Math.max(i,k))}gen('0',0);options('group',partitions)
+function report(){let g=parseInt(el('err').value,2),p=el('group').value,w=(g&1?75:0)^(g&2?385:0)
+;['01','02','03','12','13','23'].forEach(([i,j],k)=>w^=+(p[i]!==p[j])<<k)
+let y=w^wrong,z=range(9).filter(i=>y>>i&1).length
+el('bits').innerHTML=range(9).map(i=>'<button onclick="wrong^=1<<'+i+';report()" class="'+(wrong>>i&1?'sel':'')+'">'+(y>>i&1)+'</button>').join('')
+el('answer').innerHTML=(z<=1?'<b>Accept</b>':'<strong>Reject</strong>')+' · weight '+z+' · '+((z<=1)===(w===0)?'correct':'outside guarantee · wrong answer')}
+el('bank').onchange=tag;el('hit').onchange=pick;el('thin').onchange=el('reverse').onchange=grid;el('cut').oninput=draw;el('prev').onclick=()=>shift(+el('cut').value-1);el('next').onclick=()=>shift(+el('cut').value+1);el('ready').onclick=()=>shift(r.path.length);el('finish').onclick=()=>shift(r.path.length+1);el('group').onchange=el('err').onchange=el('clear').onclick=()=>{wrong=0;report()};tag();report()
+</script></html>

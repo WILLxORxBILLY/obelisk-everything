@@ -1,0 +1,200 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Obelisk 15 · Contact lab</title>
+<style>
+body{max-width:1060px;padding:3vw;margin:auto;background:#f7f6ee;color:#112e44;font:17px/1.55 system-ui}small,b{color:#007568}small{letter-spacing:.18em;font-weight:700}h1{font:600 clamp(34px,5vw,56px) Georgia;margin:12px 0}section,details{padding:19px;background:white;margin:20px 0;border-radius:14px}h2{font-size:23px;margin:0 0 12px}label{display:inline-block;margin:5px 12px 5px 0}select,button{padding:6px;font:inherit;background:#f7fafb;border:1px solid #a0b5bc;border-radius:6px;color:inherit}button{cursor:pointer}button.sel{color:white;background:#007568}strong{color:#a33e28}output{display:block;margin:12px 0}summary{cursor:pointer;font-weight:bold}svg{width:100%;height:auto}#graph{max-height:390px}#bits,#cards{display:flex;gap:6px;flex-wrap:wrap}#cards button{flex:1;min-width:120px}#path{overflow-wrap:anywhere;font:16px/1.7 monospace}input[type=range]{width:100%}#bits button{min-width:50px}.muted{color:#476074;font-size:15px}
+</style>
+<small>OBELISK &nbsp; / &nbsp; 15 &nbsp; • &nbsp; CONTACT LAB</small>
+<h1>Which write actually happened?</h1>
+Explore one of 48 original-bank contexts. A requested positive write changes X. Its cause depends on what the receiver can observe during the transaction.
+<section><h2>01 &nbsp; One elementary change</h2>
+<label>Bank <select id="bank"><option>E</option><option>U</option></select></label><label>Requested hit <select id="hit"></select></label>
+<label><input type="checkbox" id="reverse"> Reverse</label>
+<label><input type="checkbox" id="thin"> Shorter calibrated sums</label>
+<output id="masks"></output>
+<div id="cards"></div>
+<output id="collision"></output><div class="muted">Choose an outcome to see an example. Only one positive write or an unchanged bank is allowed in this test. Both bits are normalized to the chosen direction.</div>
+</section>
+<section><h2>02 &nbsp; Build the occupied witness</h2>
+A different experiment on the same nine roles. Drag through the preparation and the central write. The ring around J identifies the role that will take X’s grade.
+<svg id="graph" viewBox="0 0 700 380" role="img" aria-label="Changing comparison graph"></svg>
+<input type="range" id="cut" min="0" aria-label="Preparation step">
+<button id="prev">←</button> <button id="next">→</button> <button id="ready">Before contact</button> <button id="finish">After contact</button>
+<output id="event"></output><div id="path"></div>
+<details><summary>Compare protection levels</summary><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 610" role="img" aria-label="When does a changed edge force contact?">
+<rect x="0" y="0" width="1060" height="610" rx="9" fill="#faf9f3"/>
+<text x="38" y="43" fill="#007568" font-size="18" font-weight="700" font-family="DejaVu Sans,sans-serif">OBELISK     /     CORRESPONDENCES 15                                         PLATE   01</text>
+<text x="37" y="99" fill="#112e44" font-size="34" font-weight="700" font-family="DejaVu Sans,sans-serif">When does a changed edge force contact?</text>
+<rect x="37" y="132" width="310" height="279" rx="9" fill="#e2ecee"/>
+<text x="57" y="169" fill="#112e44" font-size="21" font-weight="700" font-family="DejaVu Sans,sans-serif">Armed</text>
+<path d="M188 217L112 323" stroke="#266486" stroke-width="5"/>
+<path d="M188 217L263 323" stroke="#266486" stroke-width="5"/>
+<circle cx="188" cy="217" r="26" fill="#112e44"/>
+<text x="180" y="225" fill="white" font-size="22" font-weight="700" font-family="DejaVu Sans,sans-serif">A</text>
+<circle cx="112" cy="323" r="26" fill="#112e44"/>
+<text x="104" y="331" fill="white" font-size="22" font-weight="700" font-family="DejaVu Sans,sans-serif">X</text>
+<circle cx="263" cy="323" r="26" fill="#112e44"/>
+<text x="255" y="331" fill="white" font-size="22" font-weight="700" font-family="DejaVu Sans,sans-serif">J</text>
+<text x="58" y="390" fill="#112e44" font-size="19" font-weight="700" font-family="DejaVu Sans,sans-serif">J has X’s grade</text>
+<rect x="370" y="132" width="310" height="279" rx="9" fill="#e2ecee"/>
+<text x="390" y="169" fill="#112e44" font-size="21" font-weight="700" font-family="DejaVu Sans,sans-serif">Directed hit</text>
+<path d="M521 217L445 323" stroke="#266486" stroke-width="5"/>
+<path d="M521 217L596 323" stroke="#266486" stroke-width="5"/>
+<path d="M445 323L596 323" stroke="#007568" stroke-width="5"/>
+<circle cx="521" cy="217" r="26" fill="#112e44"/>
+<text x="513" y="225" fill="white" font-size="22" font-weight="700" font-family="DejaVu Sans,sans-serif">A</text>
+<circle cx="445" cy="323" r="26" fill="#007568"/>
+<text x="437" y="331" fill="white" font-size="22" font-weight="700" font-family="DejaVu Sans,sans-serif">X</text>
+<circle cx="596" cy="323" r="26" fill="#112e44"/>
+<text x="588" y="331" fill="white" font-size="22" font-weight="700" font-family="DejaVu Sans,sans-serif">J</text>
+<text x="391" y="390" fill="#007568" font-size="19" font-weight="700" font-family="DejaVu Sans,sans-serif">A writes X</text>
+<rect x="703" y="132" width="310" height="279" rx="9" fill="#e2ecee"/>
+<text x="723" y="169" fill="#112e44" font-size="21" font-weight="700" font-family="DejaVu Sans,sans-serif">Same Gram, rival</text>
+<path d="M854 217L778 323" stroke="#266486" stroke-width="5"/>
+<path d="M854 217L929 323" stroke="#266486" stroke-width="5"/>
+<path d="M778 323L929 323" stroke="#a33e28" stroke-width="5"/>
+<circle cx="854" cy="217" r="26" fill="#112e44"/>
+<text x="846" y="225" fill="white" font-size="22" font-weight="700" font-family="DejaVu Sans,sans-serif">A</text>
+<circle cx="778" cy="323" r="26" fill="#112e44"/>
+<text x="770" y="331" fill="white" font-size="22" font-weight="700" font-family="DejaVu Sans,sans-serif">X</text>
+<circle cx="929" cy="323" r="26" fill="#a33e28"/>
+<text x="921" y="331" fill="white" font-size="22" font-weight="700" font-family="DejaVu Sans,sans-serif">J</text>
+<text x="724" y="390" fill="#a33e28" font-size="19" font-weight="700" font-family="DejaVu Sans,sans-serif">A writes J</text>
+<text x="39" y="460" fill="#a33e28" font-size="21" font-weight="700" font-family="DejaVu Sans,sans-serif">No hold</text>
+<text x="260" y="460" fill="#112e44" font-size="19" font-weight="400" font-family="DejaVu Sans,sans-serif">A new incidence is visible. Its direction can still be ambiguous.</text>
+<text x="39" y="504" fill="#266486" font-size="21" font-weight="700" font-family="DejaVu Sans,sans-serif">Hold J</text>
+<text x="260" y="504" fill="#112e44" font-size="19" font-weight="400" font-family="DejaVu Sans,sans-serif">The first change of X requires A. An earlier rewrite of A can intervene.</text>
+<text x="39" y="548" fill="#007568" font-size="21" font-weight="700" font-family="DejaVu Sans,sans-serif">Hold J and A</text>
+<text x="260" y="548" fill="#112e44" font-size="19" font-weight="400" font-family="DejaVu Sans,sans-serif">The first X write uses both entry versions. Monotonicity excludes repeats.</text>
+<text x="39" y="590" fill="#266486" font-size="16" font-weight="400" font-family="DejaVu Sans,sans-serif">Lines show positive comparisons. The six remaining roles are orthogonal to this triple.</text>
+</svg></details></section>
+<section><h2>03 &nbsp; Corrupt a report</h2>
+<label>Two-bit discrepancy <select id="err"><option>00</option><option>01</option><option>10</option><option>11</option></select></label>
+<label>Leg groups <select id="group"></select></label> <button id="clear">Clear faults</button>
+<p>Equal digits mean the same elementary use. Toggle one or more of the nine output bits. Two toggles can already defeat the guarantee.</p>
+<div id="bits"></div><output id="answer"></output>
+<details><summary>Read the wiring table</summary><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 610" role="img" aria-label="Nine reports can protect one joint answer">
+<rect x="0" y="0" width="1060" height="610" rx="9" fill="#faf9f3"/>
+<text x="38" y="43" fill="#007568" font-size="18" font-weight="700" font-family="DejaVu Sans,sans-serif">OBELISK     /     CORRESPONDENCES 15                                         PLATE   03</text>
+<text x="37" y="99" fill="#112e44" font-size="34" font-weight="700" font-family="DejaVu Sans,sans-serif">Nine reports can protect one joint answer</text>
+<text x="38" y="150" fill="#112e44" font-size="19" font-weight="400" font-family="DejaVu Sans,sans-serif">Four working legs each appear once. A split is an arbitrary partition of those four uses.</text>
+<text x="39" y="234" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">Split pair</text>
+<rect x="223" y="197" width="72" height="54" rx="9" fill="#112e44"/>
+<text x="246" y="232" fill="white" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">01</text>
+<rect x="312" y="197" width="72" height="54" rx="9" fill="#112e44"/>
+<text x="335" y="232" fill="white" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">02</text>
+<rect x="401" y="197" width="72" height="54" rx="9" fill="#112e44"/>
+<text x="424" y="232" fill="white" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">03</text>
+<rect x="490" y="197" width="72" height="54" rx="9" fill="#112e44"/>
+<text x="513" y="232" fill="white" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">12</text>
+<rect x="579" y="197" width="72" height="54" rx="9" fill="#112e44"/>
+<text x="602" y="232" fill="white" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">13</text>
+<rect x="668" y="197" width="72" height="54" rx="9" fill="#112e44"/>
+<text x="691" y="232" fill="white" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">23</text>
+<rect x="757" y="197" width="72" height="54" rx="9" fill="#e2ecee"/>
+<text x="780" y="232" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">–</text>
+<rect x="846" y="197" width="72" height="54" rx="9" fill="#e2ecee"/>
+<text x="869" y="232" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">–</text>
+<rect x="935" y="197" width="72" height="54" rx="9" fill="#e2ecee"/>
+<text x="958" y="232" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">–</text>
+<text x="39" y="308" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">Error bit 0</text>
+<rect x="223" y="271" width="72" height="54" rx="9" fill="#007568"/>
+<text x="246" y="306" fill="white" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">1</text>
+<rect x="312" y="271" width="72" height="54" rx="9" fill="#007568"/>
+<text x="335" y="306" fill="white" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">1</text>
+<rect x="401" y="271" width="72" height="54" rx="9" fill="#e2ecee"/>
+<text x="424" y="306" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">0</text>
+<rect x="490" y="271" width="72" height="54" rx="9" fill="#007568"/>
+<text x="513" y="306" fill="white" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">1</text>
+<rect x="579" y="271" width="72" height="54" rx="9" fill="#e2ecee"/>
+<text x="602" y="306" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">0</text>
+<rect x="668" y="271" width="72" height="54" rx="9" fill="#e2ecee"/>
+<text x="691" y="306" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">0</text>
+<rect x="757" y="271" width="72" height="54" rx="9" fill="#007568"/>
+<text x="780" y="306" fill="white" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">1</text>
+<rect x="846" y="271" width="72" height="54" rx="9" fill="#e2ecee"/>
+<text x="869" y="306" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">0</text>
+<rect x="935" y="271" width="72" height="54" rx="9" fill="#e2ecee"/>
+<text x="958" y="306" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">0</text>
+<text x="39" y="382" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">Error bit 1</text>
+<rect x="223" y="345" width="72" height="54" rx="9" fill="#007568"/>
+<text x="246" y="380" fill="white" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">1</text>
+<rect x="312" y="345" width="72" height="54" rx="9" fill="#e2ecee"/>
+<text x="335" y="380" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">0</text>
+<rect x="401" y="345" width="72" height="54" rx="9" fill="#e2ecee"/>
+<text x="424" y="380" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">0</text>
+<rect x="490" y="345" width="72" height="54" rx="9" fill="#e2ecee"/>
+<text x="513" y="380" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">0</text>
+<rect x="579" y="345" width="72" height="54" rx="9" fill="#e2ecee"/>
+<text x="602" y="380" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">0</text>
+<rect x="668" y="345" width="72" height="54" rx="9" fill="#e2ecee"/>
+<text x="691" y="380" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">0</text>
+<rect x="757" y="345" width="72" height="54" rx="9" fill="#e2ecee"/>
+<text x="780" y="380" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">0</text>
+<rect x="846" y="345" width="72" height="54" rx="9" fill="#007568"/>
+<text x="869" y="380" fill="white" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">1</text>
+<rect x="935" y="345" width="72" height="54" rx="9" fill="#007568"/>
+<text x="958" y="380" fill="white" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">1</text>
+<text x="38" y="448" fill="#007568" font-size="21" font-weight="700" font-family="DejaVu Sans,sans-serif">XOR down each column. Accept exactly when at most one reported bit is set.</text>
+<text x="38" y="497" fill="#112e44" font-size="18" font-weight="400" font-family="DejaVu Sans,sans-serif">60 clean inputs     /     600 single-error cases including none     /     distance to rejection ≥ 3</text>
+<text x="38" y="550" fill="#a33e28" font-size="19" font-weight="400" font-family="DejaVu Sans,sans-serif">A common failed sensor upstream of several reports is outside this fault promise.</text>
+</svg></details></section>
+<details open><summary>04 &nbsp; Dependency map</summary><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 610" role="img" aria-label="One decision, three different boundaries">
+<rect x="0" y="0" width="1060" height="610" rx="9" fill="#faf9f3"/>
+<text x="38" y="43" fill="#007568" font-size="18" font-weight="700" font-family="DejaVu Sans,sans-serif">OBELISK     /     CORRESPONDENCES 15                                         PLATE   02</text>
+<text x="37" y="99" fill="#112e44" font-size="34" font-weight="700" font-family="DejaVu Sans,sans-serif">One decision, three different boundaries</text>
+<rect x="37" y="133" width="984" height="62" rx="9" fill="#e2ecee"/>
+<text x="56" y="172" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">Gram change</text>
+<text x="320" y="172" fill="#112e44" font-size="18" font-weight="400" font-family="DejaVu Sans,sans-serif">Elementary write, either direction</text>
+<text x="812" y="172" fill="#007568" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">2 linear bits</text>
+<rect x="37" y="206" width="984" height="62" rx="9" fill="#e2ecee"/>
+<text x="56" y="245" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">Occupied use</text>
+<text x="320" y="245" fill="#112e44" font-size="18" font-weight="400" font-family="DejaVu Sans,sans-serif">Reversible nine-role preparation</text>
+<text x="812" y="245" fill="#007568" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">1 held role</text>
+<rect x="37" y="279" width="984" height="62" rx="9" fill="#e2ecee"/>
+<text x="56" y="318" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">Entry versions</text>
+<text x="320" y="318" fill="#112e44" font-size="18" font-weight="400" font-family="DejaVu Sans,sans-serif">Same original actor and target</text>
+<text x="812" y="318" fill="#007568" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">2 held roles</text>
+<rect x="37" y="352" width="984" height="62" rx="9" fill="#e2ecee"/>
+<text x="56" y="391" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">Joint receipt</text>
+<text x="320" y="391" fill="#112e44" font-size="18" font-weight="400" font-family="DejaVu Sans,sans-serif">Four once-used legs, one bad report</text>
+<text x="812" y="391" fill="#007568" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">9 mixed bits</text>
+<rect x="37" y="425" width="984" height="62" rx="9" fill="#e2ecee"/>
+<text x="56" y="464" fill="#112e44" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">Physical handoff</text>
+<text x="320" y="464" fill="#112e44" font-size="18" font-weight="400" font-family="DejaVu Sans,sans-serif">Equal signed stranger or late release</text>
+<text x="812" y="464" fill="#a33e28" font-size="20" font-weight="700" font-family="DejaVu Sans,sans-serif">still open</text>
+<text x="39" y="543" fill="#007568" font-size="22" font-weight="700" font-family="DejaVu Sans,sans-serif">Core collision → minimum repair → continuation test → native expression</text>
+<text x="39" y="582" fill="#266486" font-size="17" font-weight="400" font-family="DejaVu Sans,sans-serif">These are conditional alternatives. No count of value observations establishes working custody.</text>
+</svg></details>
+<script>
+const data=[{"tag":"E","a":1,"x":132,"start":[1,96,100,8,16,99,36,132,67],"prepared":[161,96,192,8,16,132,64,132,39],"j":5,"path":[[1,5],[2,6],[7,5],[8,5],[2,0],[2,8],[5,0],[1,2],[5,2],[6,5]],"swap":1,"offset":1,"short":[3,4,272,3],"cold":[4,32,81,0],"counts":[53,49]},{"tag":"E","a":1,"x":163,"start":[1,96,100,8,16,99,36,163,67],"prepared":[129,96,102,8,16,224,163,163,32],"j":6,"path":[[1,2],[5,8],[7,6],[2,6],[5,0],[0,2],[6,5],[1,0],[6,0],[8,6]],"swap":1,"offset":0,"short":[3,4,272,0],"cold":[3,4,272,0],"counts":[49,53]},{"tag":"E","a":1,"x":164,"start":[1,96,100,8,16,99,36,164,67],"prepared":[17,96,167,8,151,7,64,164,164],"j":8,"path":[[1,8],[2,5],[4,0],[7,8],[8,4],[6,8],[2,6],[1,2],[8,2],[5,8]],"swap":1,"offset":1,"short":[3,4,272,3],"cold":[3,20,256,0],"counts":[55,51]},{"tag":"E","a":1,"x":195,"start":[1,96,100,8,16,99,36,195,67],"prepared":[161,96,192,8,16,7,195,195,39],"j":6,"path":[[1,6],[2,5],[7,6],[8,6],[2,0],[2,8],[6,0],[1,2],[6,2],[5,6]],"swap":1,"offset":0,"short":[3,4,272,3],"cold":[4,33,80,0],"counts":[53,49]},{"tag":"E","a":1,"x":196,"start":[1,96,100,8,16,99,36,196,67],"prepared":[17,96,167,8,119,7,64,196,196],"j":8,"path":[[2,5],[4,0],[6,8],[8,4],[7,8],[1,8],[2,6],[8,2],[5,8]],"swap":0,"offset":0,"short":[3,4,272,0],"cold":[3,4,272,0],"counts":[51,55]},{"tag":"E","a":1,"x":228,"start":[1,96,100,8,16,99,36,228,67],"prepared":[198,96,33,8,16,228,167,228,103],"j":5,"path":[[1,2],[6,8],[7,5],[2,5],[6,0],[0,2],[5,6],[1,0],[5,0],[8,5]],"swap":1,"offset":1,"short":[3,4,272,0],"cold":[3,4,272,0],"counts":[49,53]},{"tag":"E","a":5,"x":135,"start":[1,96,100,8,16,99,36,135,67],"prepared":[205,77,135,44,147,99,167,135,103],"j":2,"path":[[1,2],[6,3],[6,8],[7,2],[2,4],[2,6],[3,0],[0,1],[5,2],[2,0],[8,2]],"swap":0,"offset":0,"short":[3,2,33,2],"cold":[3,2,40,0],"counts":[55,49]},{"tag":"E","a":5,"x":160,"start":[1,96,100,8,16,99,36,160,67],"prepared":[66,196,4,44,52,99,160,160,35],"j":6,"path":[[1,2],[6,3],[6,4],[7,6],[8,0],[8,6],[1,8],[5,6],[6,1],[2,6]],"swap":1,"offset":0,"short":[3,2,33,2],"cold":[3,2,40,0],"counts":[51,53]},{"tag":"E","a":5,"x":164,"start":[1,96,100,8,16,99,36,164,67],"prepared":[37,68,4,168,17,99,164,164,75],"j":6,"path":[[0,4],[1,2],[6,0],[6,1],[7,6],[8,6],[3,8],[5,6],[6,3],[2,6]],"swap":1,"offset":1,"short":[3,2,33,1],"cold":[3,8,33,0],"counts":[55,49]},{"tag":"E","a":5,"x":195,"start":[1,96,100,8,16,99,36,195,67],"prepared":[66,196,4,207,52,99,44,195,195],"j":8,"path":[[1,2],[6,4],[8,0],[7,8],[6,8],[3,6],[8,1],[5,8],[8,3],[2,8]],"swap":1,"offset":0,"short":[3,2,33,1],"cold":[3,8,33,0],"counts":[53,51]},{"tag":"E","a":5,"x":199,"start":[1,96,100,8,16,99,36,199,67],"prepared":[37,163,4,75,17,99,68,199,199],"j":8,"path":[[0,4],[1,2],[6,0],[8,3],[7,8],[6,8],[1,6],[5,8],[8,1],[2,8]],"swap":1,"offset":1,"short":[3,2,33,2],"cold":[3,2,40,0],"counts":[49,55]},{"tag":"E","a":5,"x":228,"start":[1,96,100,8,16,99,36,228,67],"prepared":[205,13,64,108,52,99,228,228,39],"j":6,"path":[[2,3],[2,8],[6,2],[6,4],[1,6],[7,6],[3,0],[0,1],[6,0],[5,6],[8,6]],"swap":0,"offset":1,"short":[3,2,33,1],"cold":[3,8,33,0],"counts":[49,55]},{"tag":"E","a":6,"x":128,"start":[1,96,100,8,16,99,36,128,67],"prepared":[98,228,4,75,17,3,36,128,128],"j":8,"path":[[0,4],[1,2],[5,0],[8,3],[7,8],[5,8],[1,5],[6,8],[8,1],[2,8]],"swap":1,"offset":0,"short":[3,2,65,2],"cold":[3,2,72,0],"counts":[49,55]},{"tag":"E","a":6,"x":132,"start":[1,96,100,8,16,99,36,132,67],"prepared":[66,196,4,136,115,107,36,132,132],"j":8,"path":[[1,2],[5,4],[8,0],[7,8],[5,8],[3,5],[8,1],[6,8],[8,3],[2,8]],"swap":1,"offset":1,"short":[3,2,65,1],"cold":[3,8,65,0],"counts":[53,51]},{"tag":"E","a":6,"x":135,"start":[1,96,100,8,16,99,36,135,67],"prepared":[205,10,135,107,147,224,36,135,32],"j":2,"path":[[1,2],[5,3],[5,8],[7,2],[2,4],[2,5],[3,0],[0,1],[6,2],[2,0],[8,2]],"swap":0,"offset":1,"short":[3,2,65,2],"cold":[3,2,72,0],"counts":[55,49]},{"tag":"E","a":6,"x":160,"start":[1,96,100,8,16,99,36,160,67],"prepared":[66,196,4,107,115,160,36,160,35],"j":5,"path":[[1,2],[5,3],[5,4],[7,5],[8,0],[8,5],[1,8],[6,5],[5,1],[2,5]],"swap":1,"offset":1,"short":[3,2,65,2],"cold":[3,2,72,0],"counts":[51,53]},{"tag":"E","a":6,"x":163,"start":[1,96,100,8,16,99,36,163,67],"prepared":[205,13,7,108,115,163,36,163,39],"j":5,"path":[[2,3],[2,8],[5,2],[5,4],[1,5],[7,5],[3,0],[0,1],[5,0],[6,5],[8,5]],"swap":0,"offset":0,"short":[3,2,65,1],"cold":[3,8,65,0],"counts":[49,55]},{"tag":"E","a":6,"x":164,"start":[1,96,100,8,16,99,36,164,67],"prepared":[98,3,4,168,17,164,36,164,75],"j":5,"path":[[0,4],[1,2],[5,0],[5,1],[7,5],[8,5],[3,8],[6,5],[5,3],[2,5]],"swap":1,"offset":0,"short":[3,2,65,1],"cold":[3,8,65,0],"counts":[55,49]},{"tag":"E","a":8,"x":128,"start":[1,96,100,8,16,99,36,128,67],"prepared":[98,228,4,207,16,3,128,128,67],"j":6,"path":[[1,2],[5,0],[5,6],[7,6],[1,5],[6,3],[8,6],[6,1],[2,6]],"swap":0,"offset":0,"short":[3,1,20,0],"cold":[3,1,20,0],"counts":[49,53]},{"tag":"E","a":8,"x":132,"start":[1,96,100,8,16,99,36,132,67],"prepared":[194,163,4,107,16,132,37,132,67],"j":5,"path":[[1,2],[5,3],[6,5],[7,5],[0,6],[5,0],[5,1],[8,5],[2,5]],"swap":0,"offset":1,"short":[3,1,20,3],"cold":[3,8,257,0],"counts":[53,49]},{"tag":"E","a":8,"x":135,"start":[1,96,100,8,16,99,36,135,67],"prepared":[170,13,224,108,19,135,64,135,67],"j":5,"path":[[1,5],[2,6],[5,4],[7,5],[2,3],[5,2],[3,0],[0,1],[8,5],[5,0],[6,5]],"swap":0,"offset":1,"short":[3,1,20,0],"cold":[3,1,20,0],"counts":[55,51]},{"tag":"E","a":8,"x":195,"start":[1,96,100,8,16,99,36,195,67],"prepared":[98,3,4,207,16,195,44,195,67],"j":5,"path":[[1,2],[5,0],[5,1],[7,5],[6,5],[3,6],[8,5],[5,3],[2,5]],"swap":1,"offset":1,"short":[3,1,20,3],"cold":[3,8,257,0],"counts":[53,49]},{"tag":"E","a":8,"x":196,"start":[1,96,100,8,16,99,36,196,67],"prepared":[170,13,224,108,19,196,64,196,67],"j":5,"path":[[1,5],[2,6],[5,4],[7,5],[2,3],[8,5],[3,0],[0,1],[5,2],[8,0],[5,0],[6,5]],"swap":0,"offset":1,"short":[3,1,20,3],"cold":[3,8,257,0],"counts":[51,55]},{"tag":"E","a":8,"x":199,"start":[1,96,100,8,16,99,36,199,67],"prepared":[37,163,4,107,16,199,68,199,67],"j":5,"path":[[1,2],[5,3],[6,0],[7,5],[6,5],[1,6],[8,5],[5,1],[2,5]],"swap":1,"offset":0,"short":[3,1,20,0],"cold":[3,1,20,0],"counts":[49,53]},{"tag":"U","a":1,"x":132,"start":[14,96,11,100,16,99,36,132,67],"prepared":[14,96,111,64,16,132,167,132,103],"j":5,"path":[[3,2],[3,5],[6,8],[7,5],[6,3],[5,6],[1,5],[8,5]],"swap":0,"offset":0,"short":[3,4,34,3],"cold":[3,6,32,0],"counts":[51,45]},{"tag":"U","a":1,"x":163,"start":[14,96,11,100,16,99,36,163,67],"prepared":[137,96,47,192,16,7,163,163,39],"j":6,"path":[[3,5],[6,2],[7,6],[6,0],[8,6],[1,6],[3,8],[6,3],[5,6]],"swap":1,"offset":0,"short":[3,8,272,0],"cold":[3,8,272,0],"counts":[49,51]},{"tag":"U","a":1,"x":164,"start":[14,96,11,100,16,99,36,164,67],"prepared":[137,96,168,167,151,7,64,164,164],"j":8,"path":[[1,8],[3,5],[7,8],[8,0],[8,4],[6,8],[3,6],[1,3],[8,2],[8,3],[5,8]],"swap":1,"offset":1,"short":[3,8,272,3],"cold":[3,24,256,0],"counts":[53,51]},{"tag":"U","a":1,"x":195,"start":[14,96,11,100,16,99,36,195,67],"prepared":[142,96,207,192,16,7,47,195,195],"j":8,"path":[[3,5],[7,8],[8,0],[6,8],[2,6],[8,3],[1,8],[8,2],[5,8]],"swap":1,"offset":0,"short":[3,8,272,3],"cold":[3,64,257,0],"counts":[51,49]},{"tag":"U","a":1,"x":196,"start":[14,96,11,100,16,99,36,196,67],"prepared":[137,96,168,167,151,7,64,196,196],"j":8,"path":[[3,5],[7,8],[8,0],[8,4],[6,8],[3,6],[8,2],[1,8],[8,3],[5,8]],"swap":1,"offset":1,"short":[3,8,272,0],"cold":[3,8,272,0],"counts":[51,53]},{"tag":"U","a":1,"x":228,"start":[14,96,11,100,16,99,36,228,67],"prepared":[14,96,111,64,16,228,167,228,103],"j":5,"path":[[3,2],[3,5],[6,8],[7,5],[1,5],[6,3],[5,6],[8,5]],"swap":0,"offset":0,"short":[3,4,34,0],"cold":[3,4,34,0],"counts":[45,51]},{"tag":"U","a":5,"x":135,"start":[14,96,11,100,16,99,36,135,67],"prepared":[106,135,11,64,147,99,167,135,103],"j":1,"path":[[3,0],[3,1],[6,8],[7,1],[1,4],[6,3],[1,6],[5,1],[8,1]],"swap":0,"offset":1,"short":[2,1,8,3],"cold":[5,2,312,0],"counts":[53,45]},{"tag":"U","a":5,"x":160,"start":[14,96,11,100,16,99,36,160,67],"prepared":[170,196,11,4,52,99,160,160,35],"j":6,"path":[[1,3],[6,4],[7,6],[8,6],[1,8],[5,6],[6,0],[6,1],[3,6]],"swap":1,"offset":0,"short":[2,1,8,0],"cold":[2,1,8,0],"counts":[47,51]},{"tag":"U","a":5,"x":164,"start":[14,96,11,100,16,99,36,164,67],"prepared":[205,163,11,4,52,99,68,164,164],"j":8,"path":[[1,3],[6,4],[6,8],[7,8],[1,6],[8,0],[8,1],[5,8],[3,8]],"swap":0,"offset":0,"short":[2,1,8,3],"cold":[5,40,273,0],"counts":[53,45]},{"tag":"U","a":5,"x":195,"start":[14,96,11,100,16,99,36,195,67],"prepared":[170,196,11,4,52,99,195,195,35],"j":6,"path":[[1,3],[6,4],[8,6],[7,6],[1,8],[6,0],[6,1],[5,6],[3,6]],"swap":0,"offset":1,"short":[2,1,8,3],"cold":[2,16,64,0],"counts":[51,47]},{"tag":"U","a":5,"x":199,"start":[14,96,11,100,16,99,36,199,67],"prepared":[205,163,11,4,52,99,68,199,199],"j":8,"path":[[1,3],[6,4],[6,8],[1,6],[7,8],[5,8],[8,0],[8,1],[3,8]],"swap":0,"offset":0,"short":[2,1,8,0],"cold":[2,1,8,0],"counts":[45,53]},{"tag":"U","a":5,"x":228,"start":[14,96,11,100,16,99,36,228,67],"prepared":[106,228,11,64,147,99,167,228,103],"j":1,"path":[[3,0],[3,1],[6,8],[7,1],[5,1],[1,4],[6,3],[1,6],[8,1]],"swap":0,"offset":1,"short":[2,1,8,0],"cold":[2,1,8,0],"counts":[45,53]},{"tag":"U","a":6,"x":128,"start":[14,96,11,100,16,99,36,128,67],"prepared":[205,228,72,4,115,3,36,128,128],"j":8,"path":[[1,3],[5,4],[8,2],[7,8],[8,0],[5,8],[1,5],[6,8],[8,1],[3,8]],"swap":1,"offset":0,"short":[2,4,16,1],"cold":[2,16,32,0],"counts":[49,53]},{"tag":"U","a":6,"x":132,"start":[14,96,11,100,16,99,36,132,67],"prepared":[14,196,107,4,115,237,36,132,132],"j":8,"path":[[1,2],[1,3],[5,4],[7,8],[5,8],[8,1],[0,5],[6,8],[8,5],[3,8]],"swap":1,"offset":1,"short":[2,4,16,1],"cold":[2,16,32,0],"counts":[51,47]},{"tag":"U","a":6,"x":135,"start":[14,96,11,100,16,99,36,135,67],"prepared":[10,107,172,135,147,224,36,135,32],"j":3,"path":[[1,3],[3,0],[5,8],[7,3],[2,1],[3,4],[3,5],[6,3],[3,2],[8,3]],"swap":0,"offset":1,"short":[2,4,16,2],"cold":[3,2,257,0],"counts":[53,49]},{"tag":"U","a":6,"x":160,"start":[14,96,11,100,16,99,36,160,67],"prepared":[14,196,107,4,115,160,36,160,35],"j":5,"path":[[1,2],[1,3],[5,4],[7,5],[8,5],[1,8],[6,5],[5,1],[3,5]],"swap":1,"offset":1,"short":[2,4,16,2],"cold":[3,2,257,0],"counts":[47,51]},{"tag":"U","a":6,"x":163,"start":[14,96,11,100,16,99,36,163,67],"prepared":[205,163,107,192,180,7,36,163,39],"j":1,"path":[[1,2],[3,5],[7,1],[1,0],[8,1],[3,8],[6,1],[1,3],[1,4],[5,1]],"swap":1,"offset":1,"short":[2,4,16,1],"cold":[2,16,32,0],"counts":[49,53]},{"tag":"U","a":6,"x":164,"start":[14,96,11,100,16,99,36,164,67],"prepared":[41,227,172,4,147,3,36,164,164],"j":8,"path":[[1,5],[3,8],[8,0],[7,8],[1,3],[8,1],[8,4],[6,8],[8,2],[5,8]],"swap":0,"offset":0,"short":[2,4,16,2],"cold":[3,3,256,0],"counts":[53,49]},{"tag":"U","a":8,"x":128,"start":[14,96,11,100,16,99,36,128,67],"prepared":[73,228,47,4,16,3,128,128,67],"j":6,"path":[[1,3],[6,2],[5,6],[6,0],[7,6],[1,5],[8,6],[6,1],[3,6]],"swap":0,"offset":0,"short":[3,2,24,0],"cold":[3,2,24,0],"counts":[49,51]},{"tag":"U","a":8,"x":132,"start":[14,96,11,100,16,99,36,132,67],"prepared":[14,163,107,4,16,132,68,132,67],"j":5,"path":[[1,2],[1,3],[6,5],[7,5],[1,6],[5,1],[8,5],[3,5]],"swap":0,"offset":1,"short":[3,2,24,3],"cold":[3,32,260,0],"counts":[51,45]},{"tag":"U","a":8,"x":135,"start":[14,96,11,100,16,99,36,135,67],"prepared":[170,135,107,167,180,7,64,135,67],"j":1,"path":[[1,2],[3,5],[8,1],[7,1],[1,0],[1,4],[6,1],[3,6],[8,3],[1,3],[5,1]],"swap":1,"offset":0,"short":[3,2,24,0],"cold":[3,2,24,0],"counts":[53,51]},{"tag":"U","a":8,"x":195,"start":[14,96,11,100,16,99,36,195,67],"prepared":[73,228,47,4,16,3,195,195,67],"j":6,"path":[[1,3],[6,2],[5,6],[6,0],[7,6],[1,5],[6,1],[8,6],[3,6]],"swap":0,"offset":0,"short":[3,2,24,3],"cold":[3,3,64,0],"counts":[51,49]},{"tag":"U","a":8,"x":196,"start":[14,96,11,100,16,99,36,196,67],"prepared":[170,196,107,167,180,7,64,196,67],"j":1,"path":[[1,2],[3,5],[7,1],[1,0],[1,4],[6,1],[3,6],[8,1],[1,3],[5,1]],"swap":1,"offset":0,"short":[3,2,24,3],"cold":[3,3,64,0],"counts":[51,53]},{"tag":"U","a":8,"x":199,"start":[14,96,11,100,16,99,36,199,67],"prepared":[14,163,107,4,16,199,68,199,67],"j":5,"path":[[1,2],[1,3],[6,5],[1,6],[7,5],[8,5],[5,1],[3,5]],"swap":0,"offset":1,"short":[3,2,24,0],"cold":[3,2,24,0],"counts":[45,51]}]
+,el=id=>document.getElementById(id),range=n=>Array.from({length:n},(_,i)=>i),par=x=>x?1^par(x&(x-1)):0,B=(x,y)=>[22,41,73,134,97,146,148,104].reduce((z,v,k)=>z^((x>>k&1)*par(v&y)),0),code=i=>i.toString(2).padStart(2,'0'),act=i=>({6:'A',1:'B',8:'C',5:'D'})[i],options=(id,a)=>el(id).innerHTML=a.map(([i,n])=>'<option value="'+i+'">'+n+'</option>').join('');let r,wrong=0
+function tag(){options('hit',data.flatMap((x,i)=>x.tag===el('bank').value?[[i,act(x.a)+' on '+x.x]]:[]));el('hit').value=data.findIndex(x=>x.tag===el('bank').value&&x.a===6&&x.x===128);pick()}
+function pick(){r=data[+el('hit').value];el('cut').max=r.path.length+1;el('cut').value=r.path.length;draw();grid()}
+function grid(){
+let [,s,t]=el('thin').checked?r.short:r.cold,V=r.start.slice();if(el('reverse').checked)V[7]^=V[r.a]
+const list=m=>range(9).filter(i=>m>>i&1).join(' ⊕ '),measure=W=>[s,t].reduce((z,m,k)=>z+((range(9).reduce((v,i)=>v^((m>>i&1)*B(W[7],W[i])),0))<<k),0)
+el('masks').innerHTML='Compare X with slots <b>'+list(s)+'</b> and <b>'+list(t)+'</b>. Entry bits '+code(measure(V))+'.'
+let classes=[['unchanged'],[],[],[]];for(let i of range(9))for(let j of range(9))if(B(V[i],V[j])){let W=V.slice();W[j]^=V[i];classes[measure(V)^measure(W)].push(i+' → '+j)}
+if(classes[3].length!=1||classes[3][0]!=r.a+' → 7')throw Error('ambiguous')
+el('cards').innerHTML=classes.map((a,i)=>'<button>'+code(i)+' · '+a.length+' cases</button>').join('')
+function show(i){[...el('cards').children].forEach((x,j)=>x.classList.toggle('sel',i===j));el('collision').innerHTML=(i===3?'<b>Unique transfer</b> ':'<strong>Other outcomes</strong> ')+classes[i].slice(0,8).join(', ')+(classes[i].length>8?' …':'')}
+;[...el('cards').children].forEach((b,i)=>b.onclick=()=>show(i));show(3)}
+function draw(){let n=+el('cut').value,V=r.start.slice(),path=[...r.path,[r.a,7]],a=r.a,j=r.j;for(let [i,l]of path.slice(0,n))V[l]^=V[i]
+let rest=range(9).filter(i=>![a,j,7].includes(i))
+let xy=i=>i===a?[145,75]:i===7?[67,290]:i===j?[225,290]:[500+142*Math.sin(rest.indexOf(i)*Math.PI/3),186+134*Math.cos(rest.indexOf(i)*Math.PI/3)]
+let s='',count=0
+for(let i of range(9))for(let l of range(i))if(B(V[i],V[l])){
+let [x,y]=xy(i),[u,v]=xy(l),cross=rest.includes(i)!==rest.includes(l);count+=+cross
+s+='<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+(cross?'#c4623b':'#4c748a')+'" stroke-width="3"/>'}
+for(let i of range(9)){let [x,y]=xy(i);s+='<circle cx="'+x+'" cy="'+y+'" r="31" fill="'+(rest.includes(i)?'#294961':'#007568')+'" stroke="'+(i===j?'#eaa955':'white')+'" stroke-width="4"/><text x="'+x+'" y="'+(y+6)+'" font-size="17" fill="white" text-anchor="middle">'+(i===7?'X':i===j?'J':i===a?act(a):i)+'·'+V[i]+'</text>'}
+el('graph').innerHTML=s
+el('event').innerHTML='<b>Step '+n+'</b> · '+count+' edges to spectators · B(X,J) = '+B(V[7],V[j])+' · '+(n===0?'installed':n===path.length?'central hit':n===path.length-1?'silent write':'positive write')
+el('path').innerHTML=path.map(([i,l],k)=>'<'+(n===k+1?'strong':'span')+'>'+i+'→'+l+'</'+(n===k+1?'strong':'span')+'>').join(' · ')}
+function shift(v){el('cut').value=v;draw()}
+let partitions=[];function gen(s,k){if(s.length===4){partitions.push([s,s]);return}for(let i=0;i<=k+1;i++)gen(s+i,Math.max(i,k))}gen('0',0);options('group',partitions)
+function report(){let g=parseInt(el('err').value,2),p=el('group').value,w=(g&1?75:0)^(g&2?385:0)
+;['01','02','03','12','13','23'].forEach(([i,j],k)=>w^=+(p[i]!==p[j])<<k)
+let y=w^wrong,z=range(9).filter(i=>y>>i&1).length
+el('bits').innerHTML=range(9).map(i=>'<button onclick="wrong^=1<<'+i+';report()" class="'+(wrong>>i&1?'sel':'')+'">'+(y>>i&1)+'</button>').join('')
+el('answer').innerHTML=(z<=1?'<b>Accept</b>':'<strong>Reject</strong>')+' · weight '+z+' · '+((z<=1)===(w===0)?'correct':'outside guarantee · wrong answer')}
+el('bank').onchange=tag;el('hit').onchange=pick;el('thin').onchange=el('reverse').onchange=grid;el('cut').oninput=draw;el('prev').onclick=()=>shift(+el('cut').value-1);el('next').onclick=()=>shift(+el('cut').value+1);el('ready').onclick=()=>shift(r.path.length);el('finish').onclick=()=>shift(r.path.length+1);el('group').onchange=el('err').onchange=el('clear').onclick=()=>{wrong=0;report()};tag();report()
+</script></html>
