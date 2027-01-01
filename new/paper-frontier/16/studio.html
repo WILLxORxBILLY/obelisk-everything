@@ -1,0 +1,160 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Obelisk 16 · The exchange experiment</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9efee;color:#152c3b;font:16px/1.5 system-ui,sans-serif}main,header>div{width:min(1130px,96%);margin:auto}header{background:#122f3c;color:white;padding:34px 3% 26px}h1,h2{font:normal clamp(30px,4vw,52px)/1.07 Georgia;margin:12px 0}h2{font-size:clamp(24px,3vw,34px)}p{max-width:80ch;margin:10px 0 18px}.rubric,summary{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.13em;color:#006c66}header .rubric{color:#82dfcc}a{color:#beebe4;margin-right:22px}section,details{border:1px solid #c1cecc;border-radius:10px;background:white;margin:18px 0;padding:clamp(14px,3vw,34px)}.tools{display:flex;gap:9px 16px;align-items:center;flex-wrap:wrap;margin:18px 0}label{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600}select,button,input{background:white;color:#132e39;border-radius:6px;border:1px solid #839b9f;padding:7px;font:inherit;accent-color:#00776d}button,select,summary,input{cursor:pointer}button:hover,button:focus-visible,select:focus{background:#ddf2ea}input{max-width:132px}.save{margin-left:auto}.plot{overflow-x:auto}.plot svg{width:100%;min-width:680px;display:block;height:auto}output{background:#ecf5f1;border-left:3px solid #00776d;padding:14px;display:block;margin-top:8px;font-variant-numeric:tabular-nums}small{display:block;color:#4c646d;margin-top:14px}iframe{width:100%;height:760px;border:0}footer{margin:18px 0 40px}#fnum{width:32px}
+</style>
+<header><div><div class=rubric>Obelisk &nbsp; / &nbsp; Research frontier &nbsp; 016</div>
+<h1>Two moves. One hidden order.</h1>
+<p>Both paths reach the same grade. Follow the internal state to see exactly where they disagree. Every result below is computed from a finite mathematical model.</p>
+<a href=#joint>Shared grades</a><a href=#slots>Four endpoints</a><a href=#hard>Hard prescriptions</a><a href=#prior>Earlier 3D atlas</a></div></header>
+<main>
+<section id=joint><div class=rubric>01 / One rule across six charts</div><h2>At grade 216 the endpoint names disagree</h2>
+<p>At the left, each line demands equal or opposite moving endpoint labels on two transitions from grade 216. The cycle cannot close. At the right, one common table resolves the comparison without using a chart identifier. Change the panel or remove the central corrections.</p>
+<div class=tools><label>Panel <select id=panel><option>Early U8</option><option>Centre 55</option><option>Centre 86</option><option>Centre 105</option><option>Centre 231</option><option>Centre 239</option></select></label>
+<label>Face <input id=f type=range min=0 value=0><span id=fnum></span></label><label>Index <select id=start></select></label><label><input id=bare type=checkbox> Remove corrections</label>
+<button id=fail>Find failure</button><button class=save data-save=j>Save SVG</button></div>
+<div class=plot id=j></div><output id=outj aria-live=polite></output>
+<small>The chart selects the test. The same 810-entry table addresses transitions by their two grade values. Its seven bits per edge are static configuration. Displayed signs are formal state values.</small></section>
+<section id=slots><div class=rubric>02 / The four-endpoint exception</div><h2>Sixteen signs and indices fit into eight pairs</h2>
+<p>Each moving endpoint toggles one slot in sorted order. A crossing reorders slots and changes signs. The four-slot rule identifies complementary masks and corrects the signs of the reordering. Follow both orders, or disable the correction to expose its role.</p>
+<div class=tools><label>Slots <select id=k><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label><label>Initial index <select id=init></select></label><label>Moves <select id=route><option>Overtake</option><option>Nested</option><option>Separated</option></select></label><label><input type=checkbox id=defect>Omit swap repair</label><button class=save data-save=r>Save SVG</button></div>
+<div class=plot id=r></div><output id=outr></output><small>Upper constructions work at every size with enough empty letters. The matching lower bound is a stabilization theorem for sufficiently many available letters. Display positions are labels, not distances.</small></section>
+<section id=hard><div class=rubric>03 / Tight demand family</div><h2>A first difference is enough</h2>
+<p>Every red diagonal entry negates one history factor. Later factors commute with that row’s test, and the common prefix cancels. Grey squares show shared letters where no equation is used. Vary the first difference to see the exact witness.</p>
+<div class=tools><label>Letters <input id=n type=range min=6 max=20 value=12><span id=nnum></span></label><label>First difference <input id=pivot type=range min=0 value=4><span id=pnum></span></label><button class=save data-save=h>Save SVG</button></div>
+<div class=plot id=h></div><output id=outh></output><small>The lower bound uses linear independence of matrices as an algebraic count. It assumes no physical trace operation. The construction realizes the displayed bit cost.</small></section>
+<details id=prior><summary>04 / Open checkpoint 15 and the embedded 3D atlas</summary><p>Choose the final section of the previous lab to rotate the original assembly and inspect the five-letter obstruction.</p><iframe id=old title="Checkpoint 15"></iframe></details>
+<footer>Portable research lab · No network dependencies · No physical sign issuer</footer></main>
+<script>
+const D=INSERTJOINT,$=s=>document.getElementById(s),v=s=>+$(s).value,ink='#152e3c',teal='#007568',pale='#d8f0eb',gray='#546e7a',line='#d0dede',red='#b43f25',blush='#ffe6d9',blue='#23629a',light='#e4eef7';
+const label=(x,y,t,c=ink,z=17,a='start',w=400)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+z+'" text-anchor="'+a+'" font-weight="'+w+'">'+t+'</text>',
+mid=(x,y,t,c=ink,z=17)=>label(x,y,t,c,z,'middle',650),
+head=(x,y,t)=>label(x,y,t,teal,14,'start',700),
+rect=(x,y,w,h,c,r=5)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>',
+seg=(x,y,a,b,c=line,w=1,d='none')=>'<path d="M'+x+' '+y+' L'+a+' '+b+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>',
+circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',
+plot=(id,title,h,g)=>$(id).innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 '+h+'" width="980" height="'+h+'" style="height:auto" font-family="Liberation Sans, Arial, sans-serif"><title>'+title+'</title>'+rect(0,0,980,h,'white',0)+g+'</svg>',
+opts=(id,n)=>$(id).innerHTML=Array.from({length:n},(_,i)=>'<option>'+i+'</option>').join(''),
+sign=x=>x?'−':'+',pc=x=>x?1+pc(x&(x-1)):0,bin=(x,n)=>x.toString(2).padStart(n,'0');
+let Tab=new Map(D.table.map((r,i)=>[r[0]*256+r[1],i]));
+function faces(n){
+ let E=[],F=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)E.push([i,j]);
+ E.forEach(([i,j],r)=>E.slice(r+1).forEach(([k,l])=>{if(new Set([i,j,k,l]).size===4)F.push([i,j,k,l])}));return F
+}
+function pair(X,[i,j,k,l]){return [X[i]^X[k],X[j]^X[k],X[j]^X[l],X[i]^X[l]]}
+function compute(w,h,bare){
+ let index=h,s=0,res=[[w[0],index,s,'·','·']];
+ for(let i=0;i<4;i++){
+  let a=w[i],b=w[(i+1)%4],e=Tab.get(Math.min(a,b)*256+Math.max(a,b)),R=D.table[e],p=index>>1,u=index&1,z=R[2],t=p^z,[x,y,q]=R[3+(a<b?p:t)];
+  s^=(bare?0:q)^(y&(a<b?u:u^x));index=2*t+(u^x);
+  res.push([b,index,s,e,[x,y,q].join('')]);
+ }
+ return res
+}
+function joint(reset=false,find=false){
+ let j=$('panel').selectedIndex,X=D.letters[j],F=faces(X.length),h=v('start');
+ $('f').max=F.length-1;
+ if(reset)$('f').value=F.findIndex(f=>pair(X,f).includes(216));
+ if(find){$('bare').checked=true;$('f').value=F.findIndex(f=>compute(pair(X,f),h,true)[4][2]===0)}
+ let f=v('f'),w=pair(X,F[f]),B=$('bare').checked,t=compute(w,h,B);
+ $('fnum').textContent=f;
+ let a=head(20,28,'THREE TRANSITIONS AT GRADE 216')+head(471,28,'DIRECT REPLAY  /  FOUR MOVES')+seg(441,10,441,415);
+ let T=[[217,210,87],[185,72,315],[8,351,315]];
+ for(let [a0,i,b0] of [[0,1,1],[0,2,0],[1,2,0]]){
+  let [u,x,y]=T[a0],[z,q,r]=T[i],c=b0?red:teal;
+  a+=seg(x,y,q,r,c,4,b0?'9 6':'none')
+ }
+ for(let [g,x,y]of T)a+=circle(x,y,32,ink)+mid(x,y+7,g,'white',21);
+ for(let [x,y,t,c]of [[133,197,'U8  ≠',red],[287,197,'86  =',teal],[212,315,'105  =',teal]])a+=rect(x-41,y-17,82,34,'white')+mid(x,y+6,t,c,18);
+ a+=mid(212,256,'216',gray,20)+mid(212,390,'a ≠ b,   a = c,   b = c',red,21);
+ a+=label(471,70,'Actors '+(w[0]^w[1])+' and '+(w[0]^w[3]),ink,26);
+ ['Grade','Edge','x y k','p u','Sign'].forEach((x,i)=>a+=mid(511+93*i,113,x,gray,15));
+ t.forEach(([g,q,s,e,z],i)=>{
+  let y=151+i*43;a+=seg(470,y-25,953,y-25);
+  [g,e,z,bin(q,2),sign(s)].forEach((l,j)=>a+=mid(511+93*j,y,l,j===4&&s?red:ink,j===4?24:17))
+ });
+ let good=t[4][2]===1 && t[4][1]===h;
+ a+=rect(474,355,460,54,good?pale:blush)+mid(704,389,good?'Index restored   /   sign flipped':'Failure   /   equal signs',good?teal:red,20);
+ plot('j','The endpoint contradiction and shared transition table',428,a);
+ $('outj').textContent='Walk '+w.concat(w[0]).join(' → ')+'. '+(B?'Without central corrections, '+D.panels[j][2]+' of '+D.panels[j][1]+' input tests fail here.':'The common table passes all '+D.panels[j][1]+' inputs on this chart. All six panels together pass 16,800.')+' Edge numbers start at zero. Bit p chooses a sheet, u is the second internal bit.'
+}
+function mul(x,s,y,b,k){
+ for(let i=0;i<k;i++)if(x>>i&1)s^=pc(y&((1<<i)-1))%2;
+ return [x^y,s^b]
+}
+function norm(x,s,k){return k===4&&x>=8?mul(x,s,15,0,4):[x,s]}
+function move([t,x,s],[a,b],bad){
+ const k=t.length;
+ let i=t.indexOf(a),U=t.map(j=>j===a?b:j).sort((a,b)=>a-b),j=U.indexOf(b);
+ [x,s]=norm(...mul(1<<i,0,x,s,k),k);
+ while(i!==j){
+   let d=i<j?1:-1,l=Math.min(i,i+d),u=x>>l&1,v=x>>(l+1)&1;
+   x^=(u^v)*(3<<l);s^=u&v;
+   if(k===4&&!bad)[x,s]=mul(x,s,1<<[2,3,0][l],Number(l===0),k);
+   [x,s]=norm(x,s,k);i+=d
+ }
+ return [U,x,s]
+}
+function routes(reset=false){
+ let k=v('k'),d=k===4?8:1<<k;if(reset)opts('init',d);
+ $('defect').disabled=k!==4;if(k!==4)$('defect').checked=false;
+ let bad=$('defect').checked,i=$('route').selectedIndex,Y=[[[0,2],[1,3]],[[0,3],[1,2]],[[0,1],[2,3]]][i],U=[0,i===2?2:1,...Array.from({length:k-2},(_,l)=>l+4)];
+ if(k===4){Y=Y.map(q=>q.map(x=>x+2));U=[0,1,...Y.map(q=>q[0])]}
+ let P=[U,v('init'),0],W=Y.map((q,j)=>{let b=move(P,q,bad);return [P,b,move(b,Y[1-j],bad)]});
+ let a=head(18,27,'ORDERED SLOTS  /  '+k+' OCCUPIED LETTERS')+head(693,27,'MASK      SIGN');
+ W.forEach((list,i)=>{
+  let y=76+191*i;
+  a+=label(20,y+9,i?'BA':'AB',ink,23,'start',700);
+  let dx=480/(k+1);
+  list.forEach(([t,x,s],j)=>{
+    let h=y+j*53;
+    a+=seg(125,h,650,h);
+    for(let l=0;l<k+2;l++){
+      let p=142+l*dx,on=t.includes(l);
+      a+=circle(p,h,on?16:12,on?ink:'#edf2f2')+mid(p,h+5,l,on?'white':gray,14);
+    }
+    if(j<2){
+        let [l,r]=Y[i^j],c=i^j?red:teal;
+        a+=seg(142+l*dx,h+16,142+r*dx,h+37,c,4)+mid(77,h+31,(i^j?'B':'A')+'  '+l+'→'+r,c,15)
+    }
+    a+=mid(720,h+6,bin(x,k),ink,17)+mid(808,h+8,sign(s),s?red:teal,25)
+  })
+ });
+ let u=W[0][2],w=W[1][2],ok=u[1]===w[1]&&u[2]!==w[2];
+ a+=seg(20,224,950,224)+rect(851,60,108,338,pale)+mid(905,172,d,teal,31)+mid(905,202,'indices',teal,16)+mid(905,272,2*d,teal,31)+mid(905,301,'states',teal,16);
+ plot('r','The same endpoint set in opposite orders',419,a);
+ $('outr').textContent=(ok?'The two final masks agree and their signs are opposite.':'The modified rule fails this square.')+' '+(k===4?'The missing fourth bit is eliminated by complement reduction. The right multiplication in a swap corrects its sign.':'Each bit belongs to one sorted slot. A move toggles its old slot and then reorders the bits.')+' Masks are shown with the lowest slot at the right.';
+}
+
+function hard(){
+ let n=v('n'),m=n-2,A=[],B=[];
+ for(let j=2;j<m;j++)for(let i=1;i<Math.min(j,m-j);i++){A.push([j+1,m+1-i]);B.push([i,j])}
+ let r=A.length;$('pivot').max=r-1;let k=v('pivot'),d=360/r;
+ $('nnum').textContent=n;$('pnum').textContent=k+1;
+ let a=head(22,26,'RIGHT TESTS  ×  LEFT FACTORS')+head(485,26,'EXACT INDEX BUDGET')+label(482,83,Math.ceil(r/2)+' bits',ink,40);
+ for(let i=0;i<r;i++)for(let j=0;j<r;j++){
+    let t=B[i].some(x=>A[j].includes(x)),c=t?'#bdcacb':i===j?red:i===k?teal:pale;
+    a+=rect(53+d*j,64+d*i,d-.65,d-.65,c,0)
+ }
+ let y=64+(k+.5)*d;
+ a+=seg(24,y,49,y,ink,2)+mid(16,y+5,k+1,ink,13)+mid(53+(k+.5)*d,54,k+1,ink,13);
+ a+=label(485,119,r+' tests force 2^'+r+' independent matrices.',gray,17)+head(485,169,'FIRST DIFFERENCE   /   '+(k+1));
+ a+=label(485,207,'Test triangle    b, '+B[k].join(', '),ink,22)+label(485,242,'Pivot triangle   a, '+A[k].join(', '),red,22);
+ let dx=440/(m-1);
+ for(let j=1;j<=m;j++){
+   let c=A[k].includes(j)?red:B[k].includes(j)?teal:gray;
+   a+=mid(495+(j-1)*dx,292,j,c,15)
+ }
+ a+=seg(489,307,944,307)+label(485,336,'The pivot is negated. The '+(r-k-1)+' later factors commute.',ink,17);
+ for(let [i,c,t]of [[0,red,'Anticommutes'],[1,pale,'Commutes'],[2,'#bdcacb','Overlap']]){
+   a+=rect(485+i*154,388,16,16,c,2)+label(508+i*154,402,t,gray,15)
+ }
+ plot('h','Triangle tests and hard sign prescriptions',444,a);
+ $('outh').textContent='Here d² ≥ '+(1n<<BigInt(r)).toLocaleString('en-US')+'. The matching construction uses '+(1n<<BigInt(Math.ceil(r/2))).toLocaleString('en-US')+' indices. On the same '+n+' letters, uniform minus needs just '+(n<8?2:4)+' indices. White lines separate cells.'
+}
+opts('start',4);$('panel').onchange=()=>joint(true);$('start').onchange=$('f').oninput=$('bare').onchange=()=>joint();$('fail').onclick=()=>joint(false,true);
+$('k').onchange=()=>routes(true);$('init').onchange=$('route').onchange=$('defect').onchange=()=>routes();$('n').oninput=$('pivot').oninput=hard;
+for(let b of document.querySelectorAll('.save'))b.onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$(b.dataset.save).innerHTML],{type:'image/svg+xml'}));a.download='Obelisk16-'+b.dataset.save+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+$('prior').ontoggle=()=>{if($('prior').open&&!$('old').srcdoc)$('old').srcdoc=new TextDecoder().decode(Uint8Array.from(atob('OLDERLAB'),c=>c.charCodeAt(0)))};
+joint(true);routes(true);hard();
+</script></html>

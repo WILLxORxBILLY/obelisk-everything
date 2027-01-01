@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [15, what does a square remember?](15/README.md)** · [PDF](15/Notes.pdf) · [Offline lab](15/Lab.html) · [All-size reduction](15/Closure.md) · [Record](15/Memory.md) · [Replacement](15/Completions.md)
+**Latest · [16, how much state does exchange require?](16/README.md)** · [Interactive lab](16/Lab.html) · [Stable law](16/Size.md) · [Grades](16/Grades.md) · [Hard prescriptions](16/Hard.md)
+
+**[15, what does a square remember?](15/README.md)** · [PDF](15/Notes.pdf) · [Offline lab](15/Lab.html) · [All-size reduction](15/Closure.md) · [Record](15/Memory.md) · [Replacement](15/Completions.md)
 
 **[14, can the encounter certify itself?](14/README.md)** · [PDF](14/Notes.pdf) · [3D atlas](14/Atlas.html) · [Reference](14/Reference.md) · [Order signs](14/Orders.md) · [Obstruction](14/Boundary.md) · [CAD](14/PairFold.step)
 
