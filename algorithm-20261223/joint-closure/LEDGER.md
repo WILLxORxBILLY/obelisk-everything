@@ -96,7 +96,13 @@ Short commit names in this file stand for the full ones above. The peer `.js` an
 - both displayed one-bit codes are injective with tag and label and update exactly by their laws, with two products per load and per step;
 - the sealed r fails every binary hint at the stated witnesses;
 - tag 6's cycle 12, 60, 63, 15 rules out an autonomous one-bit code. | derived | `r19_tape.py` |
-| E8 | Section 9's lower bounds: the price 2 + 2k for k ≥ 1 is optimal, and the hint [L=0] fails for every code. Also the 273 shared changes and the 720-word parity masks. | not rechecked (the elimination certificate and the 720 words are not in the pinned inputs) | open for this lane |
+| E8 | Section 9's lower bounds, rechecked exactly by a method different from the report's certificate:
+- **No code for [L=0].** Fibre by fibre along the tag cycles, there are 0 one-bit codes with a constant hint or with [L=0], and 2²⁹ each with [L=1] and [L=2].
+- **Two products per update.** The update flips on the 28 covered points, and nonzero degree-≤2 polynomials on five bits have weight at least 8. So any update with at most two products is a toggle q + z(t, h). The feasible toggles over all 2²⁹ codes form an affine space (by elimination), and none of the 9,984 one-product functions lies in it.
+- **One product to load.** No valid code is affine in the 14 loader wires.
+- **A cheap load costs more per step.** For all 8,192 first factors of a one-product load, no valid code has a toggle among the 28,304 two-product classes.
+- **Conclusion.** The joint price is at least min(1 + 3k, 2 + 2k) = 2 + 2k, and the construction attains it. The one-product scratch loader admits an update under either hint. | derived | `r19_tape.py` |
+| E9 | Section 10's 273 shared changes, and section 7.3's parity masks over the 720 shortest words. | not rechecked | open for this lane |
 
 ## F. Blueprint 20 (B20)
 
@@ -136,7 +142,7 @@ Short commit names in this file stand for the full ones above. The peer `.js` an
 Nothing here stipulates a physical reference, an occurrence scheduler, a probability law or a Hilbert geometry. Where a reference or a record appears, it is marked **supplied**.
 
 **Open for this lane.**
-- E8 and F5: Report 19's lower bounds on continuing prices, and the bank costs of Blueprint 20.
+- E9 and F5: Report 19's bill of 273 shared changes and its 720-word parity masks, and the bank costs of Blueprint 20.
 - A signed structure that the fixtures themselves supply. Section K shows that resident uniformity leaves only two structures, and that neither makes the actual receipts valid parents.
 
 ## K. The native acceptance battery (second pass, Jan 1, 2027)

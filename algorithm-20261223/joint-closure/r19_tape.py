@@ -135,6 +135,122 @@ no_code = not any(all(qv[i] != qv[j] for i, j in ((0, 2), (1, 3))) and len({(qv[
 report("section 6: tag 6 is fixed and its four inputs cycle 12, 60, 63, 15 with labels 2, 1, 2, 1; no one-bit private code can update from the tag alone (constant or refusal-only hint)",
        cyc == [12, 60, 63, 15, 12] and labs == [2, 1, 2, 1] and all(tag(x) == 6 for x in cyc) and no_code)
 
+# ---- section 9: which hints allow a one-bit code, and the exact prices (lower bounds) ----
+Dx = [lin(D, x) for x in range(64)]
+fibT = {}
+for x in range(64): fibT.setdefault(tag(x), []).append(x)
+Mt = {tv: tag(Dx[xs[0]]) for tv, xs in fibT.items()}
+cycT, seenT = [], set()
+for tv in range(16):
+    if tv in seenT: continue
+    cyc_ = [tv]; seenT.add(tv)
+    while Mt[cyc_[-1]] != tv: cyc_.append(Mt[cyc_[-1]]); seenT.add(cyc_[-1])
+    cycT.append(cyc_)
+def colourings(tv):
+    xs = fibT[tv]
+    return [dict(zip(xs, bits)) for bits in itertools.product((0, 1), repeat=4)
+            if all(bits[i] != bits[j] for i, j in itertools.combinations(range(4), 2) if LAB[8][xs[i]] == LAB[8][xs[j]])]
+def compatible(qa, qb, tv, hd):
+    nxt = {}
+    for x in fibT[tv]:
+        if nxt.setdefault((qa[x], hd(x)), qb[Dx[x]]) != qb[Dx[x]]: return False
+    return True
+def count_codes(hd):
+    total = 1
+    for cyc_ in cycT:
+        opts = [colourings(tv) for tv in cyc_]; cnt = 0
+        for q0 in opts[0]:
+            cur = [q0]
+            for i in range(1, len(cyc_)): cur = [qb for qa in cur for qb in opts[i] if compatible(qa, qb, cyc_[i - 1], hd)]
+            cnt += sum(1 for qa in cur if compatible(qa, q0, cyc_[-1], hd))
+        total *= cnt
+    return total
+hintsall = {'constant': lambda x: 0, '[L=0]': hints[0], '[L=1]': hints[1], '[L=2]': hints[2]}
+counts = {k: count_codes(hd) for k, hd in hintsall.items()}
+report("section 9: exact count of one-bit private codes (injective with tag and label, updating from tag, code and one hint bit): none with a constant hint or with [L=0], 2^29 each with [L=1] and [L=2]",
+       counts == {'constant': 0, '[L=0]': 0, '[L=1]': 2 ** 29, '[L=2]': 2 ** 29}, str(counts))
+def basis_of(vecs):
+    bas = {}
+    for v in vecs:
+        for pv in sorted(bas, reverse=True):
+            if v >> pv & 1: v ^= bas[pv]
+        if v:
+            pv = v.bit_length() - 1
+            for qv in list(bas):
+                if bas[qv] >> pv & 1: bas[qv] ^= v
+            bas[pv] = v
+    return bas
+def toggle_constraints(hd, gens):
+    """constraints on the toggle z (a function on the 32 points t + 16h) over valid codes in span(gens); None if no valid code"""
+    pi = [tag(x) | (hd(x) << 4) for x in range(64)]; nq = len(gens)
+    qcol = lambda x: sum(1 << k for k, g in enumerate(gens) if g >> x & 1)
+    rows = [((qcol(x) ^ qcol(Dx[x])) << 32 | (1 << pi[x]), 0) for x in range(64)] + [((qcol(a) ^ qcol(b)) << 32, 1) for a, b in pairs9]
+    bas = {}
+    for v, cc in rows:
+        for pv in sorted(bas, reverse=True):
+            if v >> pv & 1: v ^= bas[pv][0]; cc ^= bas[pv][1]
+        if v:
+            pv = v.bit_length() - 1
+            for qv in list(bas):
+                if bas[qv][0] >> pv & 1: bas[qv] = (bas[qv][0] ^ v, bas[qv][1] ^ cc)
+            bas[pv] = (v, cc)
+        elif cc: return None
+    return [(v, cc) for pv, (v, cc) in bas.items() if pv < 32], pi
+var5 = [sum(1 << pt for pt in range(32) if pt >> i & 1) for i in range(5)]; ONES32 = (1 << 32) - 1
+aff5 = [functools.reduce(lambda u, v: u ^ v, [var5[i] for i in range(5) if m >> i & 1], ONES32 if m >> 5 & 1 else 0) for m in range(64)]
+mons = [ONES32] + var5 + [var5[i] & var5[j] for i in range(5) for j in range(i)]
+minw = min(bin(functools.reduce(lambda u, v: u ^ v, [mons[k] for k in range(16) if cw >> k & 1], 0)).count('1') for cw in range(1, 1 << 16))
+MC1 = {a & b ^ cc for a in aff5 for b in aff5 for cc in aff5}
+allq = [1 << x for x in range(64)]
+cov = {k: len({tag(a) | (hd(a) << 4) for a, b in pairs9}) for k, hd in (('[L=1]', hints[1]), ('[L=2]', hints[2]))}
+noMC1 = all(not any(all(bin(f & v).count('1') % 2 == cc for v, cc in toggle_constraints(hd, allq)[0]) for f in MC1) for hd in (hints[1], hints[2]))
+report("section 9.2: every code needs at least two products per update: the update must flip on the 28 of 32 points (t,h) covered by pairs, a nonzero polynomial of degree <= 2 on five bits has weight >= 8, so an update with <= 2 products is q + z(t,h); no feasible toggle z (over all 2^29 codes, by elimination) has <= 1 product (9,984 functions tried)",
+       cov == {'[L=1]': 28, '[L=2]': 28} and minw == 8 and len(MC1) == 9984 and noMC1)
+Wcols = [sum(wires(x)[k] << x for x in range(64)) for k in range(14)]
+Wv = list(basis_of(Wcols).values())
+pairvec = lambda f: sum(((f >> a ^ f >> b) & 1) << k for k, (a, b) in enumerate(pairs9))
+pb = basis_of([pairvec(w) for w in Wv]); onesv = (1 << 31) - 1
+for pv in sorted(pb, reverse=True):
+    if onesv >> pv & 1: onesv ^= pb[pv]
+report("section 9.2: no valid code is affine in the 14 loader wires (x, 1, the seven products of circuit 9), so loading costs at least one product", len(Wv) == 14 and onesv != 0)
+import numpy as np
+A5 = np.array(aff5, dtype=np.uint64); T1 = sorted({a & b for a in aff5 for b in aff5}); reps = set()
+for u in T1:
+    sp = np.concatenate([A5, A5 ^ np.uint64(u)]); prod = np.unique((sp[:, None] & sp[None, :]).ravel() ^ np.uint64(u))
+    reps.update((prod[:, None] ^ A5[None, :]).min(axis=1).tolist())
+reps = np.array(sorted(reps), dtype=np.uint64)
+elems = [0]
+for v in Wv: elems += [e ^ v for e in elems]
+firsts = {}
+for a in elems: firsts.setdefault(min(a, a ^ ((1 << 64) - 1)), a)
+affsig = [ONES32] + var5
+feasible_a = {}; mc2_hits = {}
+for hk, hd in (('[L=1]', hints[1]), ('[L=2]', hints[2])):
+    fa = hit = 0
+    for a in firsts.values():
+        out_ = toggle_constraints(hd, list(basis_of([a & w for w in Wv] + Wv).values()))
+        if out_ is None: continue
+        fa += 1; zc = out_[0]; piv = []; red = []
+        for v, cc in zc:
+            sg = sum((bin(v & g).count('1') % 2) << k for k, g in enumerate(affsig))
+            for (bs, bv, bc) in piv:
+                if sg >> (bs.bit_length() - 1) & 1: sg ^= bs; v ^= bv; cc ^= bc
+            if sg: piv.append((sg, v, cc)); piv.sort(key=lambda t_: -t_[0])
+            else: red.append((v, cc))
+        okm = np.ones(len(reps), dtype=bool)
+        for v, cc in red: okm &= (np.bitwise_count(reps & np.uint64(v)) % 2) == cc
+        hit += bool(okm.any())
+    feasible_a[hk] = fa; mc2_hits[hk] = hit
+report("section 9.2: no code loadable with one product on the loader wires has an update with <= 2 products (all 8,192 first factors; 28,304 two-product classes modulo affine); hence the joint price of loading and k >= 1 steps is at least min(1 + 3k, 2 + 2k) = 2 + 2k, and the construction attains it",
+       len(firsts) == 8192 and len(reps) == 28304 and mc2_hits == {'[L=1]': 0, '[L=2]': 0} and all(v > 0 for v in feasible_a.values()),
+       f"first factors with some valid code: {feasible_a}")
+q3 = lambda x: (lambda w: Sm(w, 1056) ^ (Sm(w, 540) & Sm(w, 14464)))(wires(x))
+def some_update(code, hd):
+    seen_ = {}
+    return len({(tag(x), code(x), LAB[8][x]) for x in range(64)}) == 64 and all(seen_.setdefault((tag(x), code(x), hd(x)), code(Dx[x])) == code(Dx[x]) for x in range(64))
+report("section 9.1: the scratch loader [1056] + [540][14464] costs one product and admits an update under either successful hint",
+       some_update(q3, hints[1]) and some_update(q3, hints[2]))
+
 # ---- section 11: reversal of the issuance order ----
 starts = X
 def trace(order, x):
