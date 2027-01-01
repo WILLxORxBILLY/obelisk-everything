@@ -1,6 +1,8 @@
-# Hidden history · Obelisk 01–19
+# Hidden history · Obelisk 01–20
 
-**Latest · [Report 19](19/README.md)** · [PDF](19/Report-19.pdf) · [Offline atlas](19/atlas/index.html) · [Live state](19/TRANSPORT.md) · [Delayed disclosure](19/DISCLOSURE.md) · [Stopping](19/SERVICE.md) · [Actual sequence](19/HISTORY.md) · [Evidence](19/LEDGER.md)
+**Latest · [Report 20](20/README.md)** · [PDF](20/Report-20.pdf) · [Offline atlas](20/atlas/index.html) · [Live handoff](20/LIVE.md) · [Held parents](20/FIXED.md) · [Joint source](20/PACKET.md) · [Chronology](20/ACTUAL.md) · [Changing banks](20/SHIFTS.md) · [Proof ledger](20/LEDGER.md)
+
+**[Report 19](19/README.md)** · [PDF](19/Report-19.pdf) · [Offline atlas](19/atlas/index.html) · [Live state](19/TRANSPORT.md) · [Delayed disclosure](19/DISCLOSURE.md) · [Stopping](19/SERVICE.md) · [Actual sequence](19/HISTORY.md) · [Evidence](19/LEDGER.md)
 
 **[Report 18](18/README.md)** · [PDF](18/Report-18.pdf) · [Offline atlas](18/atlas/index.html) · [Rooted contacts](18/CONTACT.md) · [Joint price](18/PRICE.md) · [Clean return](18/RESET.md) · [Source](18/SYSTEM.md) · [Actual routing](18/OFFERS.md) · [Evidence](18/LEDGER.md)
 

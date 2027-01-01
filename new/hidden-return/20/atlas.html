@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What comes back after a lap? · Hidden return 20</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f2ec;color:#152d46;font:16px/1.52 system-ui,sans-serif;--green:#006963;--blue:#245c8c;--ink:#152d46;--red:#b13e1a;--purple:#57418a;--dim:#425c71;--soft:#d2dedf}main{max-width:1250px;margin:auto;padding:22px 4%}
+header,.row,nav,.tools,.legend,.line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #b3c7ca;padding-bottom:10px}
+small,.eyebrow,header{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--green)}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.03em;line-height:1.13}h1{font-size:clamp(34px,5vw,61px);margin:21px 0 7px}h2{font-size:clamp(25px,3.1vw,33px);margin:5px 0 17px}h3{font-size:17px;margin:15px 0 8px}p{color:var(--dim);margin:10px 0}.sub{font-size:17px;max-width:800px}
+button,select,a{font:600 14px system-ui;border:1px solid #b6c7ce;border-radius:7px;background:#fff;color:var(--ink);cursor:pointer;padding:10px 12px;text-decoration:none;min-height:40px}button:hover,a:hover{border-color:var(--green);color:var(--green)}button.on,button.on:hover{background:var(--ink);color:white;border-color:var(--ink)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #dc692f;outline-offset:2px}select{max-width:100%;padding:7px}label{font-size:13px;color:var(--dim);font-weight:600;display:grid;gap:4px;max-width:100%}nav{gap:6px;margin:23px 0 12px}nav button{flex:1 1 auto}
+.tools{padding:14px 16px;border-radius:12px;background:#e3eae7;align-items:flex-end}.tools label{flex:1 1 105px}.tools label.wide{flex-grow:1.75;flex-basis:170px}input[type=range]{accent-color:var(--green);min-width:50px;width:100%;height:33px;margin:0}
+.row{margin-top:13px}.row button{width:82px}.row label{flex:1;min-width:70px}.row output{font:700 14px ui-monospace,monospace;color:var(--ink);text-align:center;min-width:114px}
+.stats,.panels{display:grid;gap:13px;grid-template-columns:repeat(4,minmax(0,1fr));margin:15px 0}
+.stats>div{border-left:3px solid var(--green);padding:0 12px;overflow-wrap:anywhere}
+.stats b{display:block;font:400 clamp(23px,3vw,34px) Georgia;color:var(--ink);line-height:1.18}
+.stats span{display:block;font-size:14px;color:var(--dim)}
+.panels{grid-template-columns:1.12fr 1fr;align-items:stretch}
+article{background:#fffefa;border:1px solid #d4dedb;border-radius:15px;min-width:0;padding:20px 22px}
+svg{width:100%;display:block}svg text{font-family:ui-monospace,monospace}
+.note{margin-top:15px;background:#e3f0eb;color:#095955;border-left:3px solid var(--green);padding:11px 15px;font-size:15px;overflow-wrap:anywhere}
+.warn{background:#f9e8e0;color:#893415;border-color:var(--red)}.chips{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}.chips span,.chips button{min-width:38px;padding:7px 9px;border-radius:5px;font:700 14px monospace;text-align:center}.chips span{background:#e8efee}.chips .active{background:var(--ink);color:white}.chips .neg{background:var(--red);color:white}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}td,th{padding:8px 7px;text-align:right;border-bottom:1px solid var(--soft)}td:first-child,th:first-child{text-align:left;padding-left:2px}th{font-weight:600;color:var(--dim)}tr.focus{background:#d8ece7;font-weight:600}
+.bar{display:grid;gap:8px;align-items:center;grid-template-columns:105px auto 65px;font-size:14px;margin:16px 0}.bar b{text-align:right}.bar i{background:#e8eeee;border-radius:3px}.bar span{display:block;height:13px;border-radius:3px}
+.legend{font-size:13px;color:var(--dim)}.legend i{display:inline-block;margin-right:6px;width:11px;height:11px;border-radius:2px}.answer{color:var(--green);font-weight:700}footer{font-size:14px;color:var(--dim);border-top:1px solid #bacaca;margin-top:26px;padding:14px 0}.heat{display:grid;gap:2px;grid-template-columns:repeat(32,1fr);margin:16px 0}.heat button{width:100%;padding:0;min-width:0;border:none;aspect-ratio:1;min-height:0;border-radius:2px}.heat .mark{outline:3px solid var(--red);outline-offset:1px;z-index:1}
+@media(max-width:800px){.panels{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}article{padding:16px}main{padding:17px 3.3%}.row{gap:5px}.row button{width:auto}.row output{min-width:85px;font-size:12px}.tools{padding:11px}td,th{font-size:13px;padding:7px 5px}nav button{font-size:13px;flex:1 0 29%;padding:8px 4px}header{font-size:10px}header button{padding:7px}.chips span{min-width:28px}.heat{gap:1px}}
+</style>
+<main>
+<header>OBELISK &nbsp; / &nbsp; HIDDEN RETURN &nbsp; 20 <button onclick="save()">Export data ↓</button></header>
+<h1>What comes back after a lap?</h1>
+<p class="sub">Follow a real grade word through a selected encounter, then ask which distinctions survive. Signed and anchored views show conditional predictions.</p>
+<nav id="tabs"></nav>
+<div id="tools" class="tools"></div>
+<div class="row"><button id="play" onclick="play()">Play</button><button onclick="jump(-1)" aria-label="Previous cut">←</button><label><input id="time" type="range" min="0" max="16" value="4" aria-label="Step" oninput="stop();draw()"></label><button aria-label="Next cut" onclick="jump(1)">→</button><output id="age"></output></div>
+<section id="body"></section>
+<footer><b>Evidence boundary.</b> Grade operations use exact replay data. A display tick moves this demonstration. It cannot authorize a contact, supply a phase reference or prove that an operation took place. Arrows and cells show incidence and sequence. No spatial embedding is assumed.</footer>
+</main>
+<script>
+const D=INLINE20
+const E=id=>document.getElementById(id),range=n=>Array.from({length:n},(_,i)=>i),fmt=n=>n.toLocaleString('en-US'),G='#006963',R='#b13e1a',P='#57418a',B='#245c8c',I='#152d46',S='#d2dedf'
+const tabs=['Live lap','Held pairs','Third move','512 starts','Joint cost','PairFold','Shift banks']
+let tab=0,timer=null,s={rank:8,mask:15,w:0,S:3,phase:1,rec:8,mode:0,view:1,root:0,square:0,attempt:8,plan:0,pair:0,bin:0,cut:3,duty:0,menu:65535,route:3}
+const pick=(k,text,a,wide=false)=>'<label class="'+(wide?'wide':'')+'">'+text+'<select id="'+k+'" onchange="setArg(\''+k+'\',+this.value)">'+a.map((v,i)=>{let [r,u]=Array.isArray(v)?v:[i,v];return '<option value="'+r+'" '+(s[k]===r?'selected':'')+'>'+u+'</option>'}).join('')+'</select></label>'
+const article=(k,t,b)=>'<article><div class="eyebrow">'+k+'</div><h2>'+t+'</h2>'+b+'</article>',note=(t,bad=false)=>'<div class="note '+(bad?'warn':'')+'">'+t+'</div>',stat=a=>'<div class="stats">'+a.map(([v,k])=>'<div><b>'+v+'</b><span>'+k+'</span></div>').join('')+'</div>',grid=(...a)=>'<div class="panels">'+a.join('')+'</div>'
+const table=(headers,a,selected=-1)=>'<table><thead><tr>'+headers.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+a.map((r,i)=>'<tr class="'+(i===selected?'focus':'')+'">'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const chips=(a,j)=>'<div class="chips">'+a.map((v,i)=>'<span class="'+(i===j?'active':'')+'">'+v+'</span>').join('')+'</div>'
+const bars=(a,j=0,m=Math.max(...a.map(x=>x[1])))=>a.map(([k,v],i)=>'<div class="bar">'+k+'<i><span style="width:'+100*v/m+'%;background:'+(j===i?P:G)+'"></span></i><b>'+fmt(v)+'</b></div>').join('')
+const text=(x,y,t,c=I,n=16,an='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+an+'" fill="'+c+'" font-size="'+n+'">'+t+'</text>'
+const line=(x,y,u,v,c,w=2)=>'<path d="M '+x+' '+y+' L '+u+' '+v+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>',box=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+c+'"/>'
+const svg=(h,t)=>'<svg viewBox="0 0 480 '+h+'" role="img">'+t+'</svg>',legend=a=>'<div class="legend">'+a.map(([k,c])=>'<span><i style="background:'+c+'"></i>'+k+'</span>').join('')+'</div>'
+function words(){let r=D.fixed[s.mask],k=r.sizes[1]/2;return ['AB','BA','AB'.repeat(k).slice(0,k),'BA'.repeat(k).slice(0,k),'AB'.repeat(k)]}
+function max(){return [16,words()[s.w].length*2,8,511,16,12,2*D.shift[s.rank].orders[s.route].length][tab]}
+function stop(){clearInterval(timer);timer=null;E('play').textContent='Play'}
+function jump(k){stop();E('time').value=Math.min(max(),Math.max(0,+E('time').value+k));draw()}
+function play(){if(timer)return stop();if(+E('time').value===max())E('time').value=0;draw();E('play').textContent='Pause';timer=setInterval(()=>{E('time').value=+E('time').value+1;draw();if(+E('time').value===max())stop()},tab===3?240:750)}
+function setArg(k,v){stop();s[k]=v;if(k==="rank"){s.menu=65535;s.route=3}tools();if(k==='mask'||k==='w')E('time').value=words()[s.w].length
+ if(k==='route')E('time').value=max()/2
+ if(k==='phase'&&tab===3)E('time').value=v;draw()}
+function show(i){stop();tab=i;E('tabs').innerHTML=tabs.map((t,k)=>'<button onclick="show('+k+')" class="'+(i===k?'on':'')+'">'+t+'</button>').join('')
+ tools();E('time').value=[4,words()[s.w].length,4,s.phase,4,2,max()/2][i];draw()}
+function tools(){
+ let rank=pick('rank','Rank',[[6,'Six'],[8,'Eight']]),view=pick('view','Readout',['Grade only','Signed chart','Anchored sign'],true)
+ let phase=pick('phase','Start',D.packet.phase.map((x,i)=>i+' · X₈ '+x.x))
+ let mask=pick('mask','Cross bits',D.fixed.map(r=>r.cross.join('')))
+ let X=rank+view
+ E('tools').innerHTML=[
+ X+pick('square','Parent signs',['Displayed section','Flip first vertex'],true)+pick('root','Execution model',['Original','Equal copy','Stopped'],true),
+ rank+mask+pick('w','Issued word',words().map((w,i)=>['First order','Reverse order','Match A','Match B','Signed loop'][i]+' · '+w),true)+view,
+ rank+pick('S','Negated vertices · mask',range(256).map(v=>v.toString(2).padStart(8,'0')),true)+view,
+ rank+phase+pick('rec','Public record',range(17).map(j=>'Record '+(j+1)))+pick('mode','Rank-eight supply',['Square only','Keep 3 and 35'],true),
+ phase+pick('plan','Committed letters',['GAGA GAGA','GGGG GGGG','AAGG AAGG','AGAG AGAG'])+pick('duty','Obligation',['Current values','Inverse return','Phase now'],true)+pick('attempt','Attempt cap',range(17)),
+ pick('pair','Votes',['EE','EU','UE','UU'])+pick('bin','Writer',['Six bins','Eight-bin extension'],true)+pick('cut','Cut',range(5+2*s.bin).map(i=>[i+1,'Cut '+(i+1)])),
+ rank+pick('route','Ordered shifts',D.shift[s.rank].orders.map(a=>a.join(' · ')),true)
+ ][tab]
+ if(tab===5&&s.cut>5+2*s.bin){s.cut=3;E('cut').value=3}
+ E('time').max=max()
+}
+function save(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='hidden-return-20.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+function lap(k){
+ let r=D.live[s.rank],t=s.root===2?0:Math.min(k,16-k),j=t%4,f=Math.floor(t/4)%2&&!s.square,pts=[[75,56],[405,56],[405,232],[75,232]]
+ let g=pts.map(([x,y],i)=>{let [a,b]=pts[(i+1)%4],c=i===j?G:S;return line(x,y,a,b,c,i===j?5:3)+text((x+a)/2+(i===1?43:i===3?-45:0),(y+b)/2+(i===0?-12:i===2?24:6),i%2?(s.rank===6?16:64):32,I,18)}).join('')
+ g+=pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="29" fill="'+(i===j?G:I)+'"/>'+text(x,y+6,r.square[i],'white',19)).join('')
+ g+=text(240,128,s.root===2?'No action':k===0?'Entrance':k===8?'Return':k>8?'Undo':'Forward',G,21)+text(240,164,'target '+r.square[j],I,22)
+ let states=s.view&&!s.square?8:4,probe=s.view?(f?'−':'+' ):'hidden'
+ return stat([[r.square[j],'apparent grade'],[s.root?'7':r.square[j],'original target'],[probe,'spectator 2 vs first visit'],[states,'live model states']])+
+ grid(article('Selected path · '+(s.root===1?'substitution':'installed grade'),'A square with memory',svg(291,g)+chips(r.square,t)+note(['The same mounted target is assumed for each turn.','All apparent readings agree. The original target never moved.','The request is still enabled. No commit was made.'][s.root],!!s.root)),
+ article('Signed sector · conditional','Does a lap close?',table(['Axis','One lap','Two laps'],r.signed.map(([x,v])=>[x,v&&!s.square?'−':'+','+']),1)+
+ '<p>These signs compare complete laps. Partial steps are calibrated against the first visit to the current vertex.</p>'+note(s.square?'A single vertex sign change removes the lap correction.':'The signed effect changes outside the four parents. A second lap restores it.',!s.square)) )+
+ grid(article('E and U · before next turn','Which residents are eligible?',table(['Frame','Both hits','Selected'],r.guard.map((a,i)=>[i?'U':'E',a[(j+3)%4].raw.join(' · '),a[(j+3)%4].chosen]))+'<p>At 7 this shows the returning cut. The initial mounting turn is supplied separately. The extra Origin test selects a unique offer.</p>'),
+ article('Chronology','What can the endpoint prove?',bars([['Grade',4],['Signed',s.square?4:8],['All prefixes',9]],2)+'<p>Through eight selected moves there are nine possible forward prefixes. Undo needs real inverse permission. Static states cannot establish a commit.</p>'))
+}
+function frozen(k){
+ const f=D.fixed[s.mask],data=f[s.rank],w=words()[s.w],p=data.parents,t=k<w.length?k:2*w.length-k
+ let run=[0];for(let a of w)run.push(f.machine[run.at(-1)].change[a==='A'?0:1])
+ let u=f.machine[run[t]],g='',c=f.central,e=f.sizes[1]/2,all=s.mask===15,quiet=s.mask===0
+ for(let i=0;i<2;i++){g+=text(100,96+76*i,p[i],I,22)+text(207+103*i,29,p[i+2],I,22)
+ for(let j=0;j<2;j++){let v=f.cross[2*i+j];g+=box(161+103*j,52+76*i,92,65,v?P:G)+text(207+103*j,94+76*i,v,'white',26)}}
+ let cost=f.sizes[s.view],d=f.sizes[0]/2
+ return stat([[u.grade,'grade class'],[s.view?u.effect:'hidden','signed class'],[s.view===2?run[t]:'hidden','literal class'],[cost,'required states']])+
+ grid(article('A · rows    /    B · columns','Compare the actual parents',svg(208,g)+legend([['Positive cross',P],['Silent cross',G]])+
+ '<p>Actors '+(p[0]^p[1])+' and '+(p[2]^p[3])+'. Minimum new independent grades for this pattern · '+data.extra+'.</p>'+note(all?'Opposite signs on AB and BA. They need a common reference to be distinguished.':quiet?'The two whole spans are silent. AB and BA agree literally.':'Mixed. AB and BA have different full signed actions. A scalar comparison is premature.',!all&&!quiet)),
+ article('Controller · state identifiers','Follow one word',chips(['∅',...w],t)+table(['Cut','Grade','Signed','Literal'],run.map((v,i)=>[i,f.machine[v].grade,f.machine[v].effect,v]),t)+
+ '<p>Private audit above. Each column has its own numbering. Playing past the end issues the reverse list.</p>'))+
+ grid(article('Exact closure','Memory by contract',bars(['Grade','Signed','Anchored'].map((k,j)=>[k,f.sizes[j]]),s.view)+'<p>The complete grade map can have more states than one current target.</p>'),
+ article('First matching signed pair','Is an order sign missing?',chips([words()[2],words()[3]],s.w-2)+note(c?'Opposite literal signs after '+e+' calls per route.':'There is no pure sign collision on this menu.',!!c)+'<p>The first grade loop takes '+2*d+' calls. Its missing map is '+(quiet?'zero':all?'identity':c?'half the identity':'a half-rank projector')+'. This is an algebraic route test.</p>'))
+}
+function cube(k){
+ let r=D.live[s.rank],c=r.cube[s.S],v=s.S,t=k>4?8-k:k
+ let walk=r.walks.map((path,i)=>path.map((z,j)=>{
+  let x=range(4).map(q=>{
+   const bit=m=>(v>>m&1)^odd(m&(q<<1))
+   let m=0
+   for(let b=0;b<j;b++){let a=path[b],u=path[b+1],[e,o]=odd(a)?[u,a]:[a,u]
+    m=(1-2*(bit(e)^bit(o))+4*bit(e)-m+8)%8}
+   return m
+  })
+  return {z,x}
+ }))
+ const diff=walk[0][4].x.map((n,j)=>(n-walk[1][4].x[j]+8)%8)
+ let classify=diff.every(v=>v===4)?'Opposite':diff.every(v=>v===0)?'Identical':'Signed effects differ'
+ let fig=walk.map((path,i)=>text(18,22+116*i,i?'3121':'1213',i?R:G,16,'start')+path.map(({z},j)=>line(j*94+54,i*116+67,Math.min(j+1,4)*94+54,i*116+67,S,3)).join('')+
+ path.map(({z},j)=>box(17+j*94,41+i*116,74,49,t===j?I:i?R:G)+text(54+j*94,72+i*116,r.points[z],'white',19)+text(54+94*j,109+116*i,'v'+z)).join('')).join('')
+ return stat([[r.points[walk[0][t].z],'upper grade'],[r.points[walk[1][t].z],'lower grade'],[[8,c.signed*8,c.literal*8][s.view],'integrated states'],[c.literal/c.signed,'phase fiber']])+
+ grid(article('Two issued sequences','Can the same actors disagree?',svg(240,fig)+'<p>Directions 1, 2 and 3 stand for '+(s.rank===6?'32, 16 and 8':'32, 64 and 22')+'. The third direction is a changed permission.</p>'+note('At the final cut · '+classify,classify!=='Identical')),
+ article('Toggle a sign in the commuting basis','Which faces survive?','<div class="chips">'+range(8).map(i=>'<button class="'+(v>>i&1?'neg':'')+'" onclick="setArg(\'S\',s.S^'+(1<<i)+')">v'+i+' '+(v>>i&1?'−':'+')+'</button>').join('')+'</div>'+table(['Base','Directions','Sign'],c.edges.map(([x,a,b,j])=>['v'+x,(Math.log2(a)+1)+' and '+(Math.log2(b)+1),j?'−':'+']))+'<p>Two links between the same directions with different signs force an extra phase. A cycle with odd sign parity does the same.</p>'))+
+ grid(article('Receipt law','Closed carrier',bars([['Vertex',8],['Signed',c.signed*8],['Anchored',c.literal*8]],s.view,64)+note('With a fixed production orientation and one output sign per actor, the independent phase disappears.')),
+ article('Four exact character substitutions','Relative effect at step four',table(['Character','First','Second','Difference'],diff.map((x,i)=>[i,walk[0][4].x[i],walk[1][4].x[i],x]))+'<p>Codes modulo eight multiply by the rule in the audit. A difference of four in every row is a scalar minus. The codes are algebraic.</p>'))
+}
+function source(k){
+ let d=D.packet.phase[k],u=d.x,rec=D.labels[s.rec],ev=D.packet.excess[s.rec][s.rank===6?0:1],r=s.rank===8&&s.mode?[3,35,4,68]:d[s.rank],pal=[S,B,G,P]
+ let cell=E('phase');cell.value=s.phase=k
+ const g=D.packet.phase.map((z,i)=>'<button onclick="setArg(\'phase\','+i+')" title="Start '+i+'" aria-label="Start '+i+'" class="'+(k===i?'mark':'')+'" style="background:'+pal[2*Number(!!z[6].length)+Number(!!z[8].length)]+'"></button>').join('')
+ return stat([[k,'original start'],[u%64+' / '+u,'X₆ and X₈'],[rec.labels[u%64],'public label'],[d.tag?'−':'+','protected sign']])+
+ grid(article('Reduced span · one square and one tap','Which starts can separate?','<div class="heat">'+g+'</div>'+legend(['Neither','8 only','6 only','Both'].map((v,i)=>[v,pal[i]]))+'<p>Choose any start above. There are 32 positions per row. The grid omits 3 and 35 in both tests.</p>'),
+ article('Chosen supply · rank '+s.rank,'Available positive pairs',r.length?table(['Cross','First pair','Second pair'],[['All one',r.slice(0,2).join(', '),r.slice(2).join(', ')],['Silent',r.slice(0,2).join(', '),r.slice(2).map(x=>x^32).join(', ')]])+note('Both possible. The grade comparison says nothing about issuing a coherent test.'):note('The sum of the two actors misses the entire supplied span. No constant cross witness with these actors.',true)) )+
+ grid(article('Reduced supply · record '+(1+s.rec),'Signed excess by release',table(['Label','Blocked','Available'],range(ev.length/2).map(i=>[i,ev[2*i],ev[2*i+1]]),rec.labels[u%64])+note('The public split spoils balance on at least one cell.',true)),
+ article('All 512 · count of starts','Two truthful releases',table(['At 6','At 8','Plus','Minus'],[[0,0,59,69],[0,1,69,59],[1,0,59,69],[1,1,69,59]],2*Number(!!d[6].length)+Number(!!d[8].length))+'<p>Rank-six availability alone is balanced. Keeping 3 and 35 makes the eight-dimensional test constantly available. These are counts under the declared inventory.</p>'))
+}
+function odd(t){let q=0;for(;t;t&=t-1)q^=1;return q}
+function lin(M,x){return M.reduce((v,z,i)=>v^((x>>i&1)*z),0)}
+function joint(k){
+ let d=D.packet,x=d.phase[s.phase].x,z=x%64,y=z,u=x,w=['GAGAGAGA','GGGGGGGG','AAGGAAGG','AGAGAGAG'][s.plan],t=k>8?16-k:k
+ const a=[96,80,136,308,522,521,68,131,304,651],r=[1,2,4,8,16,32,640,256,128,320],e=[22,41,73,134,97,146,148,104],n=[32,16,8,52,10,9]
+ let l=[[0,'·',z,y,u,7]]
+ for(let i=0;i<8;i++){
+  z=lin(a,w[i]==='A'?z:lin(r,z));y=lin(n,y);u=lin(e,u)
+  l.push([i+1,w[i],z,y,u,D.live[8].square[i+1]])
+ }
+ let prices=['baseline','joint','four','eight','free'].map((m,i)=>{let p=d[m][s.duty];return [['Rank 6','Both ranks','+ live grade','+ signed lap','Separate acts'][i],fmt(p.total),p.extra]})
+ let count=d.paths[s.attempt],c=D.bridge.coupled
+ return stat([[l[t][2],'ten-bit signal'],[l[t][3],'numerical duty'],[l[t][4],'eight-bit signal'],[l[t][5],'live grade at eight']])+
+ grid(article('Two ranks · issued advances','Which signal comes back?',table(['Step','Act','Live 6','Owed','Live 8','Cut'],l,t)+'<p>Reading up the table requires the actual reverse commands. Displaying the history would itself require more memory.</p>'),
+ article('Synchronized and separate clocks','Minimum controller size',table(['Obligation','Integrated','Extra'],prices,3)+'<p>Extra addresses assume the two physical signals and required live positions are already held. The final row allows a separate advance of both handoffs as a pair.</p>'+note('At every cut the grade and the owed input may require different readers.')))+
+ grid(article('Actual orders · cap '+s.attempt,'Phase and every prefix',table(['Retention','Addresses'],['Everything','Above signals and grades','Also given the numerical duty','Given signed lap as well'].map((v,i)=>[v,fmt(count[i+1])]))+'<p>The cap counts G or A choices. Refused attempts have a separate charge.</p>'),
+ article('Alternative · held parents','A different shared command',bars([['Grade',c.grade],['Anchored',c.literal]],1)+'<p>Pair G and A with the two fixed positive contacts instead. GAGA and GGGG preserve identical numerical and grade records, with opposite signs in the shared chart.</p>'))
+}
+function walk(k){
+ let w=D.bridge.walk[s.bin],v=w.values,i=s.cut-1,colors=[G,R,B,P],lab=['EE','EU','UE','UU']
+ const read=z=>z.includes('/')?Number(z.split('/')[0])/Number(z.split('/')[1]):Number(z)
+ let peak=Math.max(...v.flatMap(r=>r.map(z=>read(z[i]))),.001)
+ let f=range(5).map(a=>line(68,225-a*48,455,225-a*48,S)+text(60,230-a*48,(peak*a/4).toFixed(3),I,13,'end')).join('')
+ for(let a of range(4).sort((a,b)=>(a===s.pair)-(b===s.pair))){
+   let vals=v[a].map(r=>225-192*read(r[i])/peak)
+   f+=vals.map((y,j)=>(j?line(70+(j-1)*32,vals[j-1],70+j*32,y,colors[a],a===s.pair?4:1.6):'')+'<circle cx="'+(70+32*j)+'" cy="'+y+'" r="'+(j===k&&a===s.pair?6:2.3)+'" fill="'+colors[a]+'"/>').join('')
+ }
+ f+=line(70+32*k,20,70+32*k,229,I,1)+range(13).map(j=>text(70+32*j,247,j,I,13)).join('')
+ return stat([[lab[s.pair],'issued votes'],[v[s.pair][k][i],'exact count fraction'],[w.cuts[k][1],'snapshot classes'],[w.cuts[k][2],'prefix classes']])+
+ grid(article('Writer · cut '+s.cut,'Which distinction survives?',svg(261,f)+legend(lab.map((n,i)=>[n,colors[i]]))+'<p>Horizontal axis in ticks. Vertical axis in normalized counts. Identical values overlap. The bold series is selected.</p>'),
+ article('At tick '+k,'Exact readings',table(['Bank pair','Now','Tick 2','Tick 3'],lab.map((a,j)=>[a,v[j][k][i],v[j][2][i],v[j][3][i]]),s.pair)+note('A pair of votes can be recovered from designated readings. Their physical origin cannot be recovered by this writer.')))+
+ grid(article('Whole cut vector','Retained alternatives',bars([['Snapshot',w.cuts[k][1]],['History',w.cuts[k][2]],['Extra',w.cuts[k][3]]],1,4)+'<p>Extra counts the worst remaining multiplicity among the four inputs at this known tick.</p>'),
+ article('No time source supplied','What a tick means','<p>All four attempted moves count in the prescribed arithmetic update. No random arrival or motion law is inferred. The shared rank-six and rank-eight bank experiment uses six bins. Eight bins is an enlarged control.</p>'+note('Scrubbing back in playback does not invert the mass update.',true)))
+}
+D.shift[8].orders.push([63,94],[94,63],[63,94,63,94])
+function loadStock(){
+ s.rank=8;s.route=7
+ setArg('menu',D.stock.admitted.reduce((m,x)=>m|(1<<D.shift[8].shifts.indexOf(x)),0))
+ E('time').value=4;draw()
+}
+function banks(){
+ let r=D.shift[s.rank],menu=r.shifts.filter((v,i)=>s.menu>>i&1),nodes=[[0,0]],seen=new Set(['0,0'])
+ function act([a,c],z){
+   let j=r.shifts.indexOf(z)
+   return [a^z,(c+r.powers[j]+r.cocycle[j][r.shifts.indexOf(a)])%4]
+ }
+ for(let node of nodes)for(let z of menu){
+   let v=act(act(node,menu[0]),z)
+   if(!seen.has(String(v))){nodes.push(v);seen.add(String(v))}
+ }
+ return {menu,nodes,act,scale:nodes.filter(x=>!x[0]).length}
+}
+function shifts(k){
+ let r=D.shift[s.rank],{menu,nodes,act,scale}=banks()
+ let w=r.orders[s.route],L=w.length,t=k>L?2*L-k:k,ok=w.every(z=>menu.includes(z)),rows=[[0,0]]
+ for(let z of w)rows.push(act(rows.at(-1),z))
+ let p=rows[t],S=nodes.length/scale,phase=['1','i','−1','−i']
+ return stat([[menu.length,'admitted A choices'],[S,'even sums'],[scale,'scalar order'],[4*nodes.length,'literal states']])+
+ grid(article('Admission · nonempty menu','Which shifts are issued?', '<div class="chips"><button onclick="loadStock()">E or U stock · 8</button><button onclick="setArg(\'menu\',65535)">All</button></div><div class="chips">'+r.shifts.map((z,i)=>'<button class="'+(menu.includes(z)?'on':'')+'" onclick="setArg(\'menu\',s.menu^'+(1<<i)+')" '+(menu.length===1&&menu.includes(z)?'disabled':'')+'>'+z+'</button>').join('')+'</div><p>Each named bank shifts both final parents by the same grade. Each stays silent to the first pair. The unshifted pairs are '+r.parents.join(', ')+'.</p>'+note(s.rank===8&&menu.every(z=>D.stock.admitted.includes(z))?'Every parent belongs to positive stock. A minus is possible with 63 and 94. No scalar quarter turn is possible.':'At eight the stock preset keeps only positively generated parents. All restores the expanded supply.')),
+ article('Issued A calls · scripted test','Which effect remains?',chips(['∅',...w],ok?t:-1)+(ok?table(['Step','Grade','Shift sum','Coefficient'],rows.map(([v,h],i)=>[i,7^((i%2)*(s.rank===8?64:16)),v,phase[h]]),t)+note('At this step the extra ordered monomial has grade '+p[0]+' and coefficient '+phase[p[1]]+'. The unshifted route is a formal baseline.',p[1]!==0):note('This test requests an excluded bank. No trajectory is licensed. Add the missing shifts to run it.',true))))+
+ grid(article('Exact sizes · any admitted subset','What must be retained?',bars([['Grade',4],['Signed',4*S],['Literal',4*nodes.length]],2)+'<p>Literal includes every calibrated scalar. The sign test alone is weaker when quarter turns occur.</p>'),
+ article('Combined with numerical service','What changes on joint return?',s.rank===8?table(['Readout','Addresses','Extra per grade state'],[['Grade','7,956',1],['Signed',fmt(7956*S),S],['Literal',fmt(7956*nodes.length),nodes.length]])+'<p>Commands still advance both signals. Eight A calls return the numerical signals. Even products of shifts can survive.</p>':note('The coupled experiment attaches the bank at rank eight. Switch rank to see that bill.')))
+}
+function draw(){
+ let t=+E('time').value,m=max(),r=[0,1,2,4,6].includes(tab)
+ E('age').textContent=r?(t>m/2?'Undo ':'Step ')+Math.min(t,m-t)+' / '+m/2:(tab===3?'Start ':'Tick ')+t
+ E('body').innerHTML=[lap,frozen,cube,source,joint,walk,shifts][tab](t)
+}
+show(0)
+</script></html>

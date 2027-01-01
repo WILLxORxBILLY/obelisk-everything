@@ -130,3 +130,7 @@ Fifteen of nineteen masks now forbid a uniform period. Uniform bounds for 36789,
 ## Report 19 · Which history returned?
 
 [Evidence](19/LEDGER.md) · [Article](19/Report-19.pdf) · [Six experiments](19/atlas/index.html) · [Reproduction](19/README.md). Keeping the ten-bit point and all numerical queries under either advance requires 1,300 joint states in mixed service. Every balanced descending record lifts privately. A slide exposes the original sign statistically. The correct terminal clock and the actual orders have different prices. Exact phase and chronology together cost 15 times the largest class of histories modulo two or eight, according to the signals still present at the cut.
+
+## Report 20 · What comes back after a lap?
+
+[Shared ledger crosswalk](20/LEDGER.md) · [Article](20/Report-20.pdf) · [Seven experiments](20/atlas/index.html) · [Reproduction](20/README.md). In the displayed live square four grade states lift to eight signed and eight anchored states. A pure negative loop needs a changed permission. For held parents the full cross matrix determines the later order obstruction. The charge-one positive inventory forbids all scalar quarter turns on the specified algebra. Its ten rank-eight shifted alternatives require 64 signed and 128 literal states if commanded with calibrated reuse. Admitting one of the six missing banks doubles the latter price when all phases are read. Grade-only replay cannot authenticate those acts.
