@@ -145,6 +145,11 @@ Three more lanes published on the same question. All are rechecked here, and non
   - If the two made things are other, the pattern is mixed (`other_forces_mixed`).
   - The same made things can come from silent, all-other or mixed parents. So the made things do not decide the class, and the parents do.
   - Pairs alone never give a chart with two contacts, so there is no phase bit. Only linked starts carry it.
+  - *Addition from step 268 (Maldacena, rechecked here):* two invertible lifts of contacts commute up to a number exactly
+    when the four comparisons are alike (possible only on independent parents), **or** the two contacts make the same thing
+    (p + q = r + s). In the second case the comparisons are forced mixed (1001 or 0110), yet a relation always holds, and which
+    one flips with the product of the four signs. A shared parent, or three adding to nothing, never gives a relation
+    (`checks/OpenSweepScan.py`, part B; checked on all 3,540 contact pairs on two pairs; `checks/obl/86m_same_thing_made.obl`).
 - **The Lincoln session** (branch `claude/lincoln-primitive-closure-20270101` at `3f8d14c51`, merged here; `new/primitive-closure/`; its `replay.sh` gives ALL PASS here).
   - **Both orders, or a minus, never both, for two acts:** if two native acts on one thing can be done in both orders, their signed words are equal. If the two acts are other, not both orders are allowed. The reason is that B(x + a, v) = 1 + 1 = 0.
   - **The consequence, for two acts:** the minus of the contact proofs, and of section 3 here, is the minus of the supplied literal sums. *Corrected after step 282:* with three acts it breaks. Let a, b, c be other to each other, and x other to a and c but silent to b. Then x a b c and x c b a are allowed at each act, mean the same, read alike, and have opposite words (`ThreeHits.one_way_or_the_other`, on the Lincoln session's files, propext only; rechecked here). On Origin's U at rank eight, target 39: 14, 11, 32 against 32, 11, 14. This happens just when the residents have an odd ring; two colours give no sign for any number of hits.
