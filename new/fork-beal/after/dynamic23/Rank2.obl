@@ -1,0 +1,36 @@
+model Basis { case 20 }
+read x0 = [1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0]
+read x1 = [0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0]
+read x2 = [1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0]
+read x3 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read x4 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read g0 = change(x0,x3)
+read g1 = change(x1,x3)
+read g2 = change(x2,x4)
+read g3 = change(other(g1,g2),g0)
+read g4 = change(other(g1,other(g2,g3)),x1)
+read g5 = change(other(g1,g2),other(g0,g4))
+read zero = other(x0,x0)
+read y0 = other(x0,g0)
+read ref0 = [1,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0]
+read error0 = other(y0,ref0)
+prove force(zero,0,error0,0)
+read y1 = other(x1,g5)
+read ref1 = [0,0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0]
+read error1 = other(y1,ref1)
+prove force(zero,0,error1,0)
+read y2 = other(other(x2,g1),other(g2,g3))
+read ref2 = [1,1,0,1,1,1,0,0,1,0,0,1,0,0,0,0,0,0,0,0]
+read error2 = other(y2,ref2)
+prove force(zero,0,error2,0)
+read y3 = other(other(g0,g1),other(g2,g3))
+read ref3 = [0,1,1,1,0,0,1,1,0,1,1,0,0,1,0,1,0,0,0,0]
+read error3 = other(y3,ref3)
+prove force(zero,0,error3,0)
+prove force(zero,0,y3,"free")
+prove force(zero,1,y3,"infeasible")
+refute covers([x3,x4],y3)
+prove covers([x0,x1,x2,x3,x4],y3)
+refute covers([x1,x2,x3,x4],y3)
+refute covers([x0,x2,x3,x4],y3)
+refute covers([x0,x1,x3,x4],y3)
