@@ -1,12 +1,20 @@
 # Obelisk • the ten-bit controller below 1,000 binary XORs
 
-[Boolean program](finals/ext3/net.json) · [C function](native/step.h) · [Native checks](EXECUTION.md) · [Costs](#paying-for-discovery) · [Replay](#replay) · [All-length theorem](CAPACITY.md)
+[Boolean program](finals/ext3/net.json) · [Fast C function](speed/early_new.h) · [Split C function](native/step.h) · [Native checks](EXECUTION.md) · [Costs](#paying-for-discovery) · [Replay](#replay) · [All-length theorem](CAPACITY.md)
 
 The [full controller](../discovery-marker/ROUTE.md) now costs **185 products and 998 binary XORs**. All 64 outputs survive, including silence, undo, rejection, both idle codes and unused states. For one request call `obelisk_step(x,a,NULL)`, with key 0–1023 and request 0–7. Feed back `(reply >> 48) & 1023`. The C header belongs in one translation unit. The scalar count describes the source circuit. The C compiler packs its linear maps and uses constant vectors.
 
+## Latest result • postpone the guard across nonlinear logic
+
+The [guard search](REPAIR.md) finds exactly one distinct sufficient operand in each source. It also proves the minimum scalar repair costs **two new products per bypassed product** in the 185 circuit, holding speculative wires fixed. The [vector implementation](RELEASE.md) can mask the entire answer at once. With the same EarlyMask optimization on both circuits, 185 wins **142 of 160 paired cells** across two workloads and two runs. The [first trial](SPEED.md) took 24.727 / 24.487 ns per dependent request and the [detached GitHub repeat](repeat/README.md) took 25.095 / 24.652. Hardware and timing observations are shared, so these cells do not represent independent machines.
+
+![All matched EarlyMask measurements](paired.png)
+
+[Vector plot](paired.svg) · [Raw samples](speed/results.json) · [Repeat](repeat/results.json) · [Latest discovery price](SPEED.md#price-at-deployment). The next figure and the original ledger below describe the **earlier Split schedule**. The [exploratory permutation variant](lanes.py) replaced some indicator calculations with register shuffles and had [mixed results](exploratory/cpu.json). Its separate elapsed time is in that file.
+
 ![Source gate counts and measured throughput with queued inputs](frontier.png)
 
-## Which comparison survives?
+## Earlier Split results and queued execution
 
 * Against the [previous 185](../discovery-speed/README.md), 196 fewer XORs, down 16.4%. Against the [first compact 185](../discovery-compact/README.md), 1,237 fewer, down 55.3%.
 * Against the previous 238 / 1060, both costs fall. Apply the same main search budgets to 238 and it reaches **877 XORs**. In an additive model the new 185 wins exactly when one product costs more than 121/53 XORs. Neither result certifies minimum size.
@@ -49,11 +57,8 @@ cd new/discovery-care
 sha256sum --quiet -c SHA256SUMS
 build=$(mktemp -d)/build
 bash ../force-discovery/build.sh "$build"
-python3 -B replay.py "$build"
-tmp=$(mktemp -d)
-python3 -B blocks.py horizon "$tmp/blocks.json"
-python3 -B figure.py
+bash verify.sh "$build"
 sha256sum --quiet -c SHA256SUMS
 ```
 
-[replay.py](replay.py) isolates initial synthesis in a source-only scratch tree with the raw relation. It compares 34 deterministic files, Lean output and both benchmark checksums. Add `--short` to use stored plans and skip searches. The seed sweeps have separate commands in the linked notes. [Figures](figure.py) use archived measurements. Vector versions are [here](frontier.svg) and [here](capacity.svg).
+[replay.py](replay.py) isolates initial synthesis in a source-only scratch tree with the raw relation. It compares 34 deterministic files, Lean output and both benchmark checksums. [verify.sh](verify.sh) also runs the guard survey, both main header checks, the permutation experiment, width scan, latest comparison and all plots. Add `--short` to use stored plans and skip searches. The seed sweeps have separate commands in the linked notes. [Figures](figure.py) use archived measurements. Vector versions are [here](frontier.svg) and [here](capacity.svg).
