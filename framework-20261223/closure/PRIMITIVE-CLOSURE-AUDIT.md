@@ -310,6 +310,14 @@ From S1 and S2 follow, in the register:
 - The reading of a sign as an outcome, if that is wanted beyond a held fact. That means the two-sector control of the cover.
 - The lengths and geometry: the Ellis chain rests on three demands plus the bridge "acts settle lengths".
 
+**Reported, may remove the price (step 314, the Pusey session, awaiting Billy):** an order rule with neither names nor waiting for strangers. Things that a renaming of the start carries into one another look alike and take their turn together. Two old groups are meeting places: each thing meets one group first and the other last, turn about. So every act waits only for acts it shares a maker with.
+- **In Lean (`Meeting.lean`, not yet on the branch):** all things keep pace within two stages, in any order of the acts.
+- **If the run never stops, every act is done,** provided each old thing of a group meets someone first again and again. So H-all follows from S1 here as well.
+- **Every share goes to even at every later moment,** for the five starts.
+- **The cost:** it reads pasts all the way down. It is "in step" only but for a few last acts, so item 5 would not hold exactly. One joint is on paper: that the acts off the line are at most a constant times n, against about n² things.
+
+If it holds, S2 need not give up "only those two" in the sense of comparing with strangers.
+
 **What would break it.**
 - A linked start where FCFS in shape form leaves some act waiting. `ready_is_done` says this cannot happen if the key classes are finite.
 - A reading of H-all as one comparing per pair, not two acts (Lincoln, `AuditTable.done_and_no_minus`). Then item 2 needs "both orders" stated separately.
