@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [13, six calls and a hidden sign](13/README.md)** · [18-page report](13/Notes.pdf) · [Disconnected proof](13/Six.md) · [Sign obstruction](13/Sign.md) · [Experiment](13/Experiment.md) · [Ledger](13/Ledger.md) · [Atlas](13/atlas.html)
+**Latest · [14, the length of a hidden sign](14/README.md)** · [23-page report](14/Notes.pdf) · [Sharp bound](14/Length.md) · [Working reference](14/Reference.md) · [Legal hits](14/Hits.md) · [Whole roles](14/Permutation.md) · [Atlas](14/atlas.html)
+
+**[13, six calls and a hidden sign](13/README.md)** · [18-page report](13/Notes.pdf) · [Disconnected proof](13/Six.md) · [Sign obstruction](13/Sign.md) · [Experiment](13/Experiment.md) · [Ledger](13/Ledger.md) · [Atlas](13/atlas.html)
 
 **[12, what survives the next call?](12/README.md)** · [18-page report](12/Notes.pdf) · [Carrier](12/Carrier.md) · [Three calls](12/Roles.md) · [Six calls](12/Wide.md) · [Boundary](12/Boundary.md) · [Contexts](12/Contexts.md) · [Atlas](12/atlas.html)
 
