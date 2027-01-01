@@ -97,7 +97,7 @@ The framework session passed on step 334: on the net an edge link has rings of f
 
 [Program: `kinds.log`, three linked pairs, 20 things for each row] So no new line is needed, and no gap has to be measured in units of its own size.
 
-**What stays is the 1.18 to 1.23 of run 82.** It comes from two other things: two edge links in line share one ring, and the pieces are of length × gap.
+**What of the 1.18 to 1.23 of run 82? It is no fault.** (Corrected: I first listed it as what stays wrong.) Two edge links in line share one ring, so each counts half. The pieces are of length × gap, so a face link counts twice. Together a face link counts four times as much as an edge link. Run 75 had left just this weight free. It tried a quarter, one and four, and found the same verdict for each: told lengths keep their hold, and the price after two cuts is 1.50, 1.45 and 1.34. [Program: `../least-gap/weights.log`] So by its own price the rule of the rings is exactly the least, and 1.18 to 1.23 only says how far it is from the rule that weighs all links alike. **The rings fix a number that was open.** To count a shared ring half for each of its two links is what is done here already. It does not bring 1.18 to 1, and it need not.
 
 ### All layers together
 
