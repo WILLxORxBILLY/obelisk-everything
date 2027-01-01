@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blueprint 29 · Counting words through collisions</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:1190px;font:16px/1.52 system-ui,sans-serif;color:#112e40;background:#eaf1ef;padding:clamp(8px,3vw,36px);font-variant-numeric:tabular-nums}
+section,header{background:white;border-radius:14px;padding:clamp(14px,2.5vw,28px);margin-bottom:15px}header{background:#112e40;color:white}header p{color:#d9f2ed}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.15;margin:6px 0 15px}h1{font-size:clamp(33px,5vw,52px)}h2{font-size:clamp(24px,3.4vw,34px)}
+.tag{font-size:14px;letter-spacing:.12em;color:#00675f;font-weight:730;text-transform:uppercase}header .tag{color:#a2eadc}
+p{margin:9px 0 16px;max-width:90ch}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.wrap{overflow:auto}svg{min-width:825px;width:100%;display:block}button,input{cursor:pointer;font:inherit}input{max-width:100%;accent-color:#00675f}button{border:1px solid #a1c2bc;padding:7px 13px;color:#00675f;background:#fff;border-radius:8px}button[aria-pressed=true]{background:#00675f;color:#fff}
+small{color:#496578;font-size:14px}code{overflow-wrap:anywhere;font:14px/1.55 ui-monospace,monospace}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px;margin-top:18px}
+.metrics div,.note{background:#e6f2ee;padding:12px 16px;border-radius:10px}.metrics strong{display:block;font-size:28px;color:#00675f}.metrics div:first-child{background:#fcece3}.metrics div:first-child strong{color:#ab3b15}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:10px;border-bottom:1px solid #d7e4e2;text-align:left}th{color:#496578;font-size:14px}
+dl{display:grid;grid-template-columns:135px minmax(0,1fr);gap:10px}dd{margin:0;font-family:ui-monospace,monospace;overflow-wrap:anywhere;line-height:1.5}dt{color:#496578}details{margin-top:14px}summary{cursor:pointer;color:#00675f;font-weight:700}.badge{display:inline-block;color:#534599;background:#f1eff9;border-radius:6px;padding:8px 12px;font-size:18px}
+@media(max-width:620px){dl{display:block}dd{margin-bottom:10px}body{font-size:15px}.wrap{border-right:3px solid #dbebe7}}
+</style>
+<header><div class="tag">Obelisk &nbsp; / &nbsp; Blueprint 29 · A finite experiment</div>
+<h1>Where the hidden triples appear</h1>
+<p>Every request consumes one actor's quota. A hit flips all other comparison bits. The legal word total can vanish modulo a prime even when four labelled triple partitions survive. Follow the exact division and see which information returns.</p></header>
+<section><div class="tag">01 &nbsp; Choose a bank</div><h2>Same rules, different quotas</h2>
+<div id="menu" class="row"></div><p id="bank"></p><div class="row" id="labels"></div>
+<div id="metrics" class="metrics" aria-live="polite"></div><p id="meaning"></p>
+<details open><summary>Compare the two six-actor banks</summary>
+<div id="collision" class="wrap"></div></details></section>
+<section><div class="tag">02 &nbsp; Recover placements</div><h2>Spend one slot at a time</h2>
+<p>Each actor fills alternating slots a, b, a, … starting at a. Fill each unused a or b slot with a distinct actor of quota one and matching initial comparison. Their permutations supply the two factorials.</p>
+<div class="row"><label for="m">Pairs m</label><input id="m" type="range" min="0" max="38"><strong id="mt"></strong><button id="last">Final sample</button></div>
+<div id="points" class="row"></div><p id="allocation"></p>
+<div class="wrap"><table><thead><tr><th>Quantity</th><th>Exact</th><th id="prime"></th></tr></thead><tbody id="numbers"></tbody></table></div>
+<p id="verdict" class="note"></p><small>For m beyond the finite-difference order, the small three-actor padding tests remain available. Large padded totals here are obtained by exact multiplication from the placement recurrence. At p = 7 the Rust panel checks the totals directly too.</small></section>
+<section><div class="tag">03 &nbsp; Isolate the collision</div><h2>Take the whole difference</h2>
+<div class="wrap" id="fig"></div>
+<p id="delta"></p>
+<details><summary>All exact placement samples</summary><div class="wrap"><table><thead><tr><th>m</th><th>Cₘ</th><th>Residue</th></tr></thead><tbody id="all"></tbody></table></div></details>
+</section>
+<section><div class="tag">04 &nbsp; Check the labelled answer</div><h2>Equal quotas still have different owners</h2>
+<p id="part"></p><div class="row" id="browse"><button id="prev">Previous</button><strong id="position"></strong><button id="next">Next</button></div><div id="blocks" class="row" style="margin-top:12px"></div>
+<details open><summary>Why the factor is r! × (3/4)ʳ</summary><p>For the displayed all-positive, odd banks, one surviving triple contributes six ordered paths. The order-p difference assigns +1/8 per path, so the block factor is 3/4. Combining r blocks gives a further r! modulo p. The precise spacing and prime conditions are in the proof. Toggling a starting sign or using even quotas can change this factor.</p></details>
+<small>Data come from the Rust replay on five fixed cases. The order-rp integer difference is recomputed from all available samples. Independent labelled enumeration checks the last step. This is a finite mathematical diagnostic. No receipt or operation is supplied by a physical device.</small>
+</section>
+<script>const D=__SAMPLES__;
+__PLOTS__
+const $=x=>document.getElementById(x),letter=i=>'ABCDEFGHI'[i];
+const names={yes:'Four partitions',no:'No partition',three:'Nine equal',wide:'Nine mixed',seed:'Three actors'};
+let v,parts,pos,mode;
+function displayBlocks(){
+ $('browse').style.display=parts.length?'flex':'none';
+ $('part').textContent=parts.length+' partitions of the '+v.q.length+' labelled actors into '+R(v)+' triple'+(R(v)==1?'':'s')+' with sum '+(v.p+2)+' each. Group order and order inside a group do not count.';
+ $('position').textContent=(pos+1)+' of '+parts.length;
+ $('blocks').innerHTML=parts.length?parts[pos].map(group=>'<span class="badge">'+group.map(i=>letter(i)+'('+v.q[i]+')').join(' + ')+' = '+(v.p+2)+'</span>').join(''):'No triple cover exists. The padded word total is still positive.';
+}
+function inspect(m){
+ $('m').value=m;$('mt').textContent=m;$('prime').textContent='mod '+v.p;
+ const z=sample(v,m),p=v.p;
+ $('allocation').textContent=z.live?'Fresh actor counts for a and b slots are '+z.a+' and '+z.b+'. The padded bank pays '+(2*m)+' times.':'Insufficient slots. Cₘ is zero. No oracle call or negative padding is required.';
+ let tab=z.live?[['Padded T',z.t],['Factor '+z.a+'! · '+z.b+'!',z.f],['Placement Cₘ',z.c]]:[['Placement Cₘ',0n]];
+ $('numbers').innerHTML=tab.map(([k,x])=>'<tr><th>'+k+'</th><td style="max-width:460px;overflow-wrap:anywhere"><code>'+fmt(x)+'</code></td><td>'+frac(x,p)+'</td></tr>').join('');
+ $('verdict').textContent=!z.live?'This coefficient drops out by capacity.':(z.f%BigInt(p)===0n?'The factor vanishes modulo '+p+'. The residue of T cannot distinguish the placement counts. Divide over the integers first.':'The padding factor is invertible modulo '+p+'. Exact integer division works in every feasible case.');
+ for(let a of $('points').children)a.setAttribute('aria-pressed',+a.dataset.m===m);
+}
+function load(k){
+ mode=k;v=D[k];parts=partition(v);pos=0;
+ for(let a of $('menu').children)a.setAttribute('aria-pressed',a.id===k);
+ let p=v.p,r=R(v),z=sample(v,finalSample(v));
+ $('bank').textContent='Prime '+p+'   ·   '+r+' blocks   ·   '+v.q.reduce((a,b)=>a+b,0)+' original requests   ·   '+fmt(v.states)+' Rust placement states';
+ $('labels').innerHTML=v.q.map((q,i)=>'<span class="badge">'+letter(i)+'  '+q+'</span>').join('');
+ $('metrics').innerHTML=[['T mod '+p,z.u],['C'+String.fromCodePoint(0x2098)+' mod '+p,z.w],['Difference mod '+p,v.z],['Labelled partitions',v.count]].map(([x,n])=>'<div><small>'+x+'</small><strong>'+n+'</strong></div>').join('');
+ $('meaning').textContent='The first two values use m = '+finalSample(v)+' pairs. '+(r===3?'Earlier samples contribute. The final placement alone gives the wrong residue.':'All earlier multiples of p are below capacity here. The final placement supplies the residue.');
+ $('m').max=v.C.length-1;$('points').replaceChildren();
+ for(let a of cells(v)){let b=document.createElement('button');b.textContent='m = '+a.m;b.dataset.m=a.m;b.onclick=()=>inspect(a.m);$('points').append(b)}
+ $('all').innerHTML=v.C.map((n,i)=>'<tr><td>'+i+'</td><td style="max-width:360px;overflow-wrap:anywhere"><code>'+fmt(n)+'</code></td><td>'+frac(n,p)+'</td></tr>').join('');
+ let u=v.C.slice(0,finalSample(v)+1).map(BigInt);
+ while(u.length>1)u=u.slice(1).map((a,i)=>a-u[i]);
+ if(frac(u[0],p)!==v.z||parts.length!==v.count)throw Error('data mismatch');
+ $('delta').innerHTML='The exact forward difference of order '+finalSample(v)+' at zero is <code>'+fmt(u[0])+'</code>.';
+ $('fig').innerHTML=difference(v);inspect(finalSample(v));displayBlocks();
+}
+for(let [k,t] of Object.entries(names)){let a=document.createElement('button');a.id=k;a.textContent=t;a.onclick=()=>load(k);$('menu').append(a)}
+$('prev').onclick=()=>{pos=(pos+parts.length-1)%parts.length;displayBlocks()};$('next').onclick=()=>{pos=(pos+1)%parts.length;displayBlocks()};
+$('m').oninput=e=>inspect(+e.target.value);$('last').onclick=()=>inspect(finalSample(v));$('collision').innerHTML=collision(D);load('yes');
+</script></html>

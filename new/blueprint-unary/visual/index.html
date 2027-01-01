@@ -1,0 +1,157 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blueprint 29 · Counting words through collisions</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:1190px;font:16px/1.52 system-ui,sans-serif;color:#112e40;background:#eaf1ef;padding:clamp(8px,3vw,36px);font-variant-numeric:tabular-nums}
+section,header{background:white;border-radius:14px;padding:clamp(14px,2.5vw,28px);margin-bottom:15px}header{background:#112e40;color:white}header p{color:#d9f2ed}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.15;margin:6px 0 15px}h1{font-size:clamp(33px,5vw,52px)}h2{font-size:clamp(24px,3.4vw,34px)}
+.tag{font-size:14px;letter-spacing:.12em;color:#00675f;font-weight:730;text-transform:uppercase}header .tag{color:#a2eadc}
+p{margin:9px 0 16px;max-width:90ch}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.wrap{overflow:auto}svg{min-width:825px;width:100%;display:block}button,input{cursor:pointer;font:inherit}input{max-width:100%;accent-color:#00675f}button{border:1px solid #a1c2bc;padding:7px 13px;color:#00675f;background:#fff;border-radius:8px}button[aria-pressed=true]{background:#00675f;color:#fff}
+small{color:#496578;font-size:14px}code{overflow-wrap:anywhere;font:14px/1.55 ui-monospace,monospace}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px;margin-top:18px}
+.metrics div,.note{background:#e6f2ee;padding:12px 16px;border-radius:10px}.metrics strong{display:block;font-size:28px;color:#00675f}.metrics div:first-child{background:#fcece3}.metrics div:first-child strong{color:#ab3b15}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:10px;border-bottom:1px solid #d7e4e2;text-align:left}th{color:#496578;font-size:14px}
+dl{display:grid;grid-template-columns:135px minmax(0,1fr);gap:10px}dd{margin:0;font-family:ui-monospace,monospace;overflow-wrap:anywhere;line-height:1.5}dt{color:#496578}details{margin-top:14px}summary{cursor:pointer;color:#00675f;font-weight:700}.badge{display:inline-block;color:#534599;background:#f1eff9;border-radius:6px;padding:8px 12px;font-size:18px}
+@media(max-width:620px){dl{display:block}dd{margin-bottom:10px}body{font-size:15px}.wrap{border-right:3px solid #dbebe7}}
+</style>
+<header><div class="tag">Obelisk &nbsp; / &nbsp; Blueprint 29 · A finite experiment</div>
+<h1>Where the hidden triples appear</h1>
+<p>Every request consumes one actor's quota. A hit flips all other comparison bits. The legal word total can vanish modulo a prime even when four labelled triple partitions survive. Follow the exact division and see which information returns.</p></header>
+<section><div class="tag">01 &nbsp; Choose a bank</div><h2>Same rules, different quotas</h2>
+<div id="menu" class="row"></div><p id="bank"></p><div class="row" id="labels"></div>
+<div id="metrics" class="metrics" aria-live="polite"></div><p id="meaning"></p>
+<details open><summary>Compare the two six-actor banks</summary>
+<div id="collision" class="wrap"></div></details></section>
+<section><div class="tag">02 &nbsp; Recover placements</div><h2>Spend one slot at a time</h2>
+<p>Each actor fills alternating slots a, b, a, … starting at a. Fill each unused a or b slot with a distinct actor of quota one and matching initial comparison. Their permutations supply the two factorials.</p>
+<div class="row"><label for="m">Pairs m</label><input id="m" type="range" min="0" max="38"><strong id="mt"></strong><button id="last">Final sample</button></div>
+<div id="points" class="row"></div><p id="allocation"></p>
+<div class="wrap"><table><thead><tr><th>Quantity</th><th>Exact</th><th id="prime"></th></tr></thead><tbody id="numbers"></tbody></table></div>
+<p id="verdict" class="note"></p><small>For m beyond the finite-difference order, the small three-actor padding tests remain available. Large padded totals here are obtained by exact multiplication from the placement recurrence. At p = 7 the Rust panel checks the totals directly too.</small></section>
+<section><div class="tag">03 &nbsp; Isolate the collision</div><h2>Take the whole difference</h2>
+<div class="wrap" id="fig"></div>
+<p id="delta"></p>
+<details><summary>All exact placement samples</summary><div class="wrap"><table><thead><tr><th>m</th><th>Cₘ</th><th>Residue</th></tr></thead><tbody id="all"></tbody></table></div></details>
+</section>
+<section><div class="tag">04 &nbsp; Check the labelled answer</div><h2>Equal quotas still have different owners</h2>
+<p id="part"></p><div class="row" id="browse"><button id="prev">Previous</button><strong id="position"></strong><button id="next">Next</button></div><div id="blocks" class="row" style="margin-top:12px"></div>
+<details open><summary>Why the factor is r! × (3/4)ʳ</summary><p>For the displayed all-positive, odd banks, one surviving triple contributes six ordered paths. The order-p difference assigns +1/8 per path, so the block factor is 3/4. Combining r blocks gives a further r! modulo p. The precise spacing and prime conditions are in the proof. Toggling a starting sign or using even quotas can change this factor.</p></details>
+<small>Data come from the Rust replay on five fixed cases. The order-rp integer difference is recomputed from all available samples. Independent labelled enumeration checks the last step. This is a finite mathematical diagnostic. No receipt or operation is supplied by a physical device.</small>
+</section>
+<script>const D={"seed":{"p":7,"q":[3,3,3],"states":20,"count":1,"res":[0,6],"z":6,"exact":"2568","C":["0","0","0","0","0","0","552","6432","39696","173760","607200"]},"yes":{"p":19,"q":[5,5,7,7,9,9],"states":4088,"count":4,"res":[0,0,14],"z":14,"exact":"11892240324682547491390060240896","C":["0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","29639382267361736103936","2782652459700546653837312","120571203149148117653110784","3286657186774430947303239680","64381019426054406063609804800","977345777688061260266528602112","12075481445859257758063640072192","125682566387154105727011340107776","1130402382968301831203357933318144","8959814093905629131168343863939072","63565344270349941860754167261052928","408754681312436396302182386292858880","2407322929060591162558090689167650816","13098165062277980496804528493574090752","66327349106597467860960538491879448576"]},"no":{"p":19,"q":[5,5,5,9,9,9],"states":3850,"count":0,"res":[0,0,0],"z":0,"exact":"7088360208070304456187402608640","C":["0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","19606568379653069664768","1825994497547908467058176","78589186399777545013441536","2129922693689055527212121088","41511617390792000485059512832","627347528107940361672095436288","7719899933436358837485016387584","80056110909231184907404314279936","717635424685719448352856629505024","5670746037511163353863582704022528","40117612143094613685918836685821952","257300741664440943713710926102890496","1511665851747808934602816920293348352","8206268539231181266718211591594531840","41467219108709683035613952331724861440"]},"three":{"p":19,"q":[7,7,7,7,7,7,7,7,7],"states":11440,"count":280,"res":[0,0,16,11],"z":1,"exact":"9531721167075526594360280222133108974330785942152413184000","C":["0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","94445510281181152195644258261491466790502400","15197124937740876125467154964648383543896965120","1134321103025156205239330117492658362873523732480","53170096255888634528239490355006581755054097694720","1781075840265233382429857071691595116916798463672320","45882811328857163420195367548704051211393848961925120","953523439767770741769874049533298706816465309479731200","16534835705780955280937450962610714338202738259866419200","245359327311532533604551622280610102144159302259258163200","3177074862368604139058667124124971670409399668840595456000","36462719533874788862627439759836190200491733037407954534400","375662351684437993220318351474536296856035955516710164889600","3511318945059804817142492832495567659970652272611006663884800","30043139405921806989950907384447342745373201817330270181785600","237102411250532938191393613339035908800246522959271735748198400","1737411625723775313507111491920476351543309345025826178780364800","11888794559173765750774271033298027177309799605099856058017382400","76353692865077132955256493866590731763039021877767288196694016000","462290706785419992720917154631149318586932036859754369226532454400","2649206727961442465997346989149982512694882405998429231346037555200","14420280061809852143603918250685802493786640164276815511835744665600","74795446186383280103153598239746199410153580814926867610242698444800"]},"wide":{"p":31,"q":[9,11,11,11,11,11,11,11,13],"states":319096,"count":70,"res":[0,0,26,13],"z":28,"C":["0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","540020627544637328545655422794567720244229325641188383106944970260480","210349588106761839651643233052048716350042829996903937535282279255900160","36417086813915583121342560772997446900863838129007883959305358619086684160","3826674238006645965692186165054312990945611016509843255449304845443483566080","279299151748967377407848894832103508821360685597119550856718213838895505735680","15297478490881400650665492279533475611825867598829631575131167841327131834449920","661415381650818892558233717705430433215965353818745102988272450785818693630689280","23401852472186866972675755233815276482290792175113300503911854534619523370062970880","696046137493840653681675226790661784503219328564879378821961772873630751970956410880","17771671173612267314867249954719895535157259010072414072041083254230904589652443791360","396091952323735554721485131289688875544807529291668216154110491899199284378837408808960","7812603937321533038689307700110645424963829127717348396728693069940356751390030293893120","137940064024215361997538494287939217253571950360456513974878827541170372620288016210984960","2201295062911075073348575315907608221162915273174825767072937595656698160999371260506931200","32015168259545153056319008430243732313543818327215821597496416110640055966589594686508236800","427402308584643742453144281401753186942023766918616190530578878672545979014623811596860784640","5270385370852804729695395949723554639580155282451110273251645833730824690506626780567280025600","60362740366867923690037459444367103528421448472908554177303500194254312732172838372268446842880","645271586987306543053381892921143162604588887281088358147373175988036432332297488252136115404800","6466374008702854075500463075108852493035018431332689150894965471358008997467786762654827025530880","60985579678985052492075559881912648686221596602704437571142676303819742033265529732786037331066880","543223090889866242619076083891389715530057068180869375511084930767498099375577218108992009158000640","4584654437997767604766492120343444934131190205156350241611516179420714004856114247948216929615872000","36768807098988491160912284101290941582229868651450320237171628361348562708240441512971203417829539840","280966491477884716985997864077508110402622632893493894984966169482567010540781241397995012364372541440","2050654569019112163948016042499814895351447737880030714405875953698363821642696411575613574341501911040","14327453467438049820498912987593186407225586697920946990477493800435143140710512874246128553411257303040","96024849498753006503465535593962889611914914045261623456911696388083035339934712477750409741581481410560","618540687256075588600982217193867703565316334287870358245575399926835517236067903186105292912089859358720","3836136945248930901595625906629958321893524325234019203350700777141959198997795529991421311299957513256960","22944454091739678175652333048096297650665623782282882759471462096471707732166848294013084655654399146721280","132552067521733430781098854942786772211383599894435822141120829643877140130263965519367816942418250768056320","740701465425039913679260571631206809647990566109554437338596926258761023038318152794073446955442627852369920","4008945136626472315419658237170141073821310184524732926416536803353614437192879304789353645258037442138603520","21042273772365233989677007014950985924760327956925340730454192295426746167898547037743231376460526225656381440","107236505178608758484110140731887252819636471560496557935458802753806798928128445259819792837548234032954736640","531203663982067086071331071765064020069057096588717375624251920839535783769781520017440416891253776872405729280","2560357695156485868390452412647678946123232730623655424476455273152454889833611094712863815022760739140681072640","12019548965767711078864839035726627664478112110006660515274476933211330758305335449736744377290652243127487692800","55008081475725873332972257055946073694168168362417151699148330340763233777393601710694221163006170654270134681600"]}}
+;
+const ink='#112e40',mut='#496578', mint='#00675f',lil='#534599',rust='#ab3b15', pale='#e6f2ee', light='#f1eff9', hot='#fcece3';
+const fmt=n=>BigInt(n).toLocaleString('en-US'),frac=(a,p)=>Number(BigInt(a)%BigInt(p));
+function fact(k){let v=1n;for(let i=2n;i<=k;i++)v*=i;return v}
+function choose(n,k){return Number(fact(n)/(fact(k)*fact(n-k)))}
+const R=v=>v.q.length/3,finalSample=v=>v.p*R(v);
+const rem=(x,p)=>((x%p)+p)%p;
+function sample(v,m){
+ let a=m-v.q.reduce((s,x)=>s+(x+1)/2,0),b=a+v.q.length,c=BigInt(v.C[m]),live=a>=0&&b>=0;
+ let f=live?fact(a)*fact(b):0n,t=c*f;
+ return {m,a,b,c,f,t,live,u:frac(t,v.p),w:frac(c,v.p)}
+}
+function cells(v){
+ let r=R(v),p=v.p;
+ return v.res.map((z,j)=>{let h=sample(v,j*p),k=(-1)**(r-j)*choose(r,j);
+ return {...h,k,contribution:rem(k*z,p)}});
+}
+function partition(v){
+ let z=[];function go(xs,g){if(!xs.length){z.push(g);return}
+ for(let j=1;j<xs.length;j++)for(let k=j+1;k<xs.length;k++){
+ let a=[xs[0],xs[j],xs[k]];if(a.reduce((n,i)=>n+v.q[i],0)==v.p+2)go(xs.filter(i=>!a.includes(i)),[...g,a])
+ }}
+ go(v.q.map((_,i)=>i),[]);return z
+}
+function svg(h,label){
+ let code='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 '+h+'" role="img" aria-label="'+label+'" font-family="system-ui,sans-serif"><title>'+label+'</title>';
+ const box=(x,y,w,h,c='#fff',r=10)=>code+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>';
+ const t=(x,y,v,size=18,c=ink,b=500,a='start')=>code+='<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-weight="'+b+'" text-anchor="'+a+'">'+v+'</text>';
+ const line=(a,b,c,d,color='#a7c1c0')=>code+='<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-width="2"/>';
+ box(0,0,1100,h,'#f4f7f6',0);
+ return {box,t,line,done:()=>code+'</svg>'}
+}
+function collision(D){
+ let {box,t,line,done}=svg(555,'Two positive word totals vanish modulo 19, yet their normalized counts differ.');
+ t(32,37,'BLUEPRINT 29     /     01      •      TWO BLOCKS     /     p = 19',15,mint,750);
+ t(32,80,'The same residue hides two distinct answers',32,ink,700);
+ t(32,111,'Each labelled bank asks for 42 payments. Fill 38 alternating pairs with the bank and 34 fresh singletons.',18,mut);
+ for(let [x,s] of [[32,'ACTOR QUOTAS'],[340,'T MOD 19'],[505,'EXACT DIVISION'],[745,'C₃₈ MOD 19'],[945,'PARTITIONS']])t(x,161,s,15,mut,700);
+ [D.yes,D.no].forEach((v,i)=>{
+   let y=176+112*i,z=sample(v,38);box(24,y,1052,102);
+   v.q.forEach((q,j)=>{let x=38+j*44;box(x,y+15,39,40,q==5?pale:q==7?light:hot,6);t(x+19,y+42,q,22,q==5?mint:q==7?lil:rust,700,'middle');t(x+19,y+78,'ABCDEF'[j],14,mut,700,'middle')});
+   t(385,y+61,z.u,34,rust,750,'middle');line(461,y+13,461,y+89);
+   box(496,y+18,177,64,pale);t(584,y+57,'T ÷ (14! · 20!)',21,mint,700,'middle');line(698,y+49,733,y+49);t(725,y+55,'›',24,mut);
+   t(790,y+61,z.w,34,mint,750,'middle');t(883,y+44,'× 3',17,lil,700);t(871,y+65,'mod 19',14,lil,600);
+   t(995,y+61,v.count,34,lil,750,'middle');
+ });
+ box(24,420,1052,111,ink);
+ t(44,454,'20! contains 19.  Divide the integer T before reducing modulo the prime.',21,'#fff',650);
+ t(44,488,'C₀ and C₁₉ are both zero by capacity. Thus the order-38 difference has residue C₃₈ mod 19.',17,'#d8ebe8');
+ t(44,514,'The inverse of 2! · (3/4)² is 3 mod 19. The last column uses a separate enumeration of labelled triples.',17,'#d8ebe8');
+ return done()
+}
+function difference(v){
+ let p=v.p,r=R(v),{box,t,line,done}=svg(558,'Finite difference and recovery of the partition residue.');
+ let xs=cells(v),raw=xs.reduce((z,a)=>z+a.k*a.w,0),inv=1;
+ while(rem(inv*Number(fact(r))*3**r-4**r,p))inv++;
+ t(31,36,'BLUEPRINT 29     /     02      •      '+r+' BLOCK'+(r===1?'':'S')+'     /     p = '+p,15,mint,750);
+ t(31,80,'Which samples survive the finite difference?',32,ink,700);
+ t(31,113,'Only m = jp survives modulo p. Each retained sample has weight (−1)ʳ⁻ʲ times the binomial coefficient choose(r, j).',17,mut);
+ let step=1020/xs.length;
+ xs.forEach((z,j)=>{
+   let x=40+j*step,c=x+(step-12)/2;box(x,145,step-12,174,z.w?pale:'#e2eaee');
+   t(c,179,'m = '+z.m,20,z.w?mint:mut,700,'middle');
+   t(c,224,z.k+' × '+z.w,30,ink,700,'middle');
+   t(c,258,'coefficient × residue',16,mut,500,'middle');
+   t(c,296,'≡ '+z.contribution+'   mod '+p,20,mint,730,'middle');
+   line(c,319,c,340);if(j)line(c-step,340,c,340);
+ });
+ line(544,340,544,360);
+ box(28,358,1044,108,ink);
+ t(55,391,'DIFFERENCE',14,'#b4e2db',740);t(55,437,raw+' ≡ '+v.z+'   mod '+p,26,'#fff',700);
+ t(433,391,'INVERSE FACTOR',14,'#b4e2db',740);t(433,437,'× '+inv,26,'#fff',700);
+ t(735,391,'PARTITION RESIDUE',14,'#b4e2db',740);t(735,437,v.z+' × '+inv+' ≡ '+v.count%p+'   mod '+p,26,'#fff',700);
+ t(34,505,'Independent labelled count   '+v.count+'     •     '+v.count+' mod '+p+' = '+v.count%p,23,lil,700);
+ t(34,536,'One prime returns a remainder. The full proof combines enough different primes to cover the integer bound.',17,mut);
+ return done()
+}
+if(typeof module!=='undefined')module.exports={collision,difference,cells,sample,partition};
+
+const $=x=>document.getElementById(x),letter=i=>'ABCDEFGHI'[i];
+const names={yes:'Four partitions',no:'No partition',three:'Nine equal',wide:'Nine mixed',seed:'Three actors'};
+let v,parts,pos,mode;
+function displayBlocks(){
+ $('browse').style.display=parts.length?'flex':'none';
+ $('part').textContent=parts.length+' partitions of the '+v.q.length+' labelled actors into '+R(v)+' triple'+(R(v)==1?'':'s')+' with sum '+(v.p+2)+' each. Group order and order inside a group do not count.';
+ $('position').textContent=(pos+1)+' of '+parts.length;
+ $('blocks').innerHTML=parts.length?parts[pos].map(group=>'<span class="badge">'+group.map(i=>letter(i)+'('+v.q[i]+')').join(' + ')+' = '+(v.p+2)+'</span>').join(''):'No triple cover exists. The padded word total is still positive.';
+}
+function inspect(m){
+ $('m').value=m;$('mt').textContent=m;$('prime').textContent='mod '+v.p;
+ const z=sample(v,m),p=v.p;
+ $('allocation').textContent=z.live?'Fresh actor counts for a and b slots are '+z.a+' and '+z.b+'. The padded bank pays '+(2*m)+' times.':'Insufficient slots. Cₘ is zero. No oracle call or negative padding is required.';
+ let tab=z.live?[['Padded T',z.t],['Factor '+z.a+'! · '+z.b+'!',z.f],['Placement Cₘ',z.c]]:[['Placement Cₘ',0n]];
+ $('numbers').innerHTML=tab.map(([k,x])=>'<tr><th>'+k+'</th><td style="max-width:460px;overflow-wrap:anywhere"><code>'+fmt(x)+'</code></td><td>'+frac(x,p)+'</td></tr>').join('');
+ $('verdict').textContent=!z.live?'This coefficient drops out by capacity.':(z.f%BigInt(p)===0n?'The factor vanishes modulo '+p+'. The residue of T cannot distinguish the placement counts. Divide over the integers first.':'The padding factor is invertible modulo '+p+'. Exact integer division works in every feasible case.');
+ for(let a of $('points').children)a.setAttribute('aria-pressed',+a.dataset.m===m);
+}
+function load(k){
+ mode=k;v=D[k];parts=partition(v);pos=0;
+ for(let a of $('menu').children)a.setAttribute('aria-pressed',a.id===k);
+ let p=v.p,r=R(v),z=sample(v,finalSample(v));
+ $('bank').textContent='Prime '+p+'   ·   '+r+' blocks   ·   '+v.q.reduce((a,b)=>a+b,0)+' original requests   ·   '+fmt(v.states)+' Rust placement states';
+ $('labels').innerHTML=v.q.map((q,i)=>'<span class="badge">'+letter(i)+'  '+q+'</span>').join('');
+ $('metrics').innerHTML=[['T mod '+p,z.u],['C'+String.fromCodePoint(0x2098)+' mod '+p,z.w],['Difference mod '+p,v.z],['Labelled partitions',v.count]].map(([x,n])=>'<div><small>'+x+'</small><strong>'+n+'</strong></div>').join('');
+ $('meaning').textContent='The first two values use m = '+finalSample(v)+' pairs. '+(r===3?'Earlier samples contribute. The final placement alone gives the wrong residue.':'All earlier multiples of p are below capacity here. The final placement supplies the residue.');
+ $('m').max=v.C.length-1;$('points').replaceChildren();
+ for(let a of cells(v)){let b=document.createElement('button');b.textContent='m = '+a.m;b.dataset.m=a.m;b.onclick=()=>inspect(a.m);$('points').append(b)}
+ $('all').innerHTML=v.C.map((n,i)=>'<tr><td>'+i+'</td><td style="max-width:360px;overflow-wrap:anywhere"><code>'+fmt(n)+'</code></td><td>'+frac(n,p)+'</td></tr>').join('');
+ let u=v.C.slice(0,finalSample(v)+1).map(BigInt);
+ while(u.length>1)u=u.slice(1).map((a,i)=>a-u[i]);
+ if(frac(u[0],p)!==v.z||parts.length!==v.count)throw Error('data mismatch');
+ $('delta').innerHTML='The exact forward difference of order '+finalSample(v)+' at zero is <code>'+fmt(u[0])+'</code>.';
+ $('fig').innerHTML=difference(v);inspect(finalSample(v));displayBlocks();
+}
+for(let [k,t] of Object.entries(names)){let a=document.createElement('button');a.id=k;a.textContent=t;a.onclick=()=>load(k);$('menu').append(a)}
+$('prev').onclick=()=>{pos=(pos+parts.length-1)%parts.length;displayBlocks()};$('next').onclick=()=>{pos=(pos+1)%parts.length;displayBlocks()};
+$('m').oninput=e=>inspect(+e.target.value);$('last').onclick=()=>inspect(finalSample(v));$('collision').innerHTML=collision(D);load('yes');
+</script></html>
