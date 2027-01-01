@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk • The global word interval</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eaece7;color:#133445;font:16px Arial,sans-serif}main{max-width:1460px;margin:auto;padding:26px 36px 14px}.top,footer,.bar,nav,.kv{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,.sub,footer,button,.bar,.tag{font:600 12px/1.4 'DejaVu Sans Mono',monospace;letter-spacing:.6px;text-transform:uppercase}
+.top{padding-bottom:17px;border-bottom:1px solid #b3c6c3}header strong,.t{color:#007a78}.warn{color:#9d4c16}nav{justify-content:start;gap:6px;flex-wrap:wrap;margin:14px 0 22px}button{padding:9px 14px;background:transparent;border:1px solid #b9c8c4;border-radius:3px;color:#345059;cursor:pointer}
+button[aria-pressed=true]{background:#123c48;color:white;border-color:#123c48}
+h1{font:normal 43px/1.03 Georgia,serif;margin:0 0 12px;letter-spacing:-1px}
+h2{font:normal 26px/1.15 Georgia,serif;margin:10px 0 17px}
+.grid{display:grid;grid-template-columns: minmax(0,2.16fr) minmax(328px,1fr);gap:17px}
+figure,aside{margin:0;border-radius:5px;background:#092733;overflow:hidden}aside{background:#fbfbf5;padding:23px 25px;display:flex;flex-direction:column;justify-content:space-between}figure{display:flex;flex-direction:column;justify-content:center}
+canvas{width:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.bar{background:#113743;color:#dce8e6;padding:13px 20px;flex-wrap:wrap}
+input{flex:1;min-width:95px;accent-color:#62ddc9}.kv{border-top:1px solid #d8e1db;padding:11px 0;font-size:15px}.kv b{font:600 17px 'DejaVu Sans Mono',monospace;white-space:nowrap}.note{font:16px/1.46 Arial;color:#355465;margin:13px 0}.tag{color:#05716a}.sub{color:#6a797b}.caption{font:15px/1.4 Arial;margin:0 0 20px;color:#365864}footer{margin:16px 0 0;color:#486469;font-size:11px;letter-spacing:.25px}#read{font-size:14px;color:#135752;background:#e4f0e9;border-left:3px solid #168675;line-height:1.45;padding:12px}#reset{color:#d8efee;border-color:#58828a;padding:5px 9px}
+@media(max-width:920px){main{padding:14px}.grid{grid-template-columns:1fr}h1{font-size:33px}footer{flex-wrap:wrap}button{padding:7px 9px}aside{padding:16px}.sub{font-size:11px}}
+</style>
+<main><header class="top"><div><strong>OBELISK</strong> &nbsp; / &nbsp; Variational geometry &nbsp; 24</div><div id="seq"></div></header>
+<nav></nav><h1></h1><p class="caption"></p><div class="grid"><figure>
+<canvas width="1720" height="990" aria-label="Scientific figure. In three-dimensional views drag to rotate."></canvas>
+<div class="bar"><label for="range"></label><input id="range" type="range"><output></output><button id="reset">Reset</button></div>
+</figure><aside><div><div class="tag"></div><h2></h2><div id="stats"></div><div class="note"></div></div><div id="read" aria-live="polite"></div></aside></div>
+<footer><span id="source"></span><span>Teal · verified &nbsp; / &nbsp; Amber · control or open &nbsp; / &nbsp; Drawing precision only</span></footer></main>
+<script>
+const D=/*DATA*/;
+const $=s=>document.querySelector(s),cv=$('canvas'),c=cv.getContext('2d'),R=$('input'),m=Math;
+const W='#ebf4ed',T='#62e1c7',O='#ffb969',P='#a2c7ff',G='#93b1ba',B='#092733',L='#2b4a54',S='#ef8f92';
+let ix=0,yaw,pitch,drag,at;
+const tabs=[
+['01  Contacts','Two configurations, one crossing price','A common orthogonal projection from five dimensions. Bright edges join the selected site to contacts with nonzero derivative.','Site in D',1,16,6,'143   /   Moving walls','Contact directions span','Within a minimizing finite Clifford star, each nonsingular site needs a proper contact with another nonsingular site. An antipode alone has zero gradient. The active directions around every site must span all five dimensions.','Drag either view. The two projections rotate together. Edges are computed in the original space, before projection.'],
+['02  Transition','Global uniqueness reaches κ = 3/25','Independent physical prices of two realized populations. The left endpoint of unrestricted word optimality lies somewhere in the amber interval.','κ',0,16000,12000,'149   /   Unrestricted','A second phase must exist','At the true endpoint another law ties W. Its size T exceeds 9/80 by more than 10⁻¹⁰³³. No minimizing law occupies this intervening budget gap. The new comparison closes 5.93% of the old uncertainty interval.','At 7/172, W and D give 47/2752. A cheaper third law would move the actual switch to the right.'],
+TABSHERE
+];
+function text(x,y,t,n=15,col=W,a='left',wt='400'){c.fillStyle=col;c.font=wt+' '+n+'px Arial';c.textAlign=a;c.fillText(t,x,y)}
+function line(p,q,col=L,w=1,d=[]){c.beginPath();c.setLineDash(d);c.moveTo(...p);c.lineTo(...q);c.strokeStyle=col;c.lineWidth=w;c.stroke();c.setLineDash([])}
+function poly(v,col,s,w=1){c.beginPath();v.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();if(col){c.fillStyle=col;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}}
+function dot(p,r,col){let [x,y]=p;let g=c.createRadialGradient(x-r*.28,y-r*.36,0,x,y,r);g.addColorStop(0,W);g.addColorStop(.38,col);g.addColorStop(1,col+'a0');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.strokeStyle=B;c.lineWidth=1;c.stroke()}
+function tr([x,y,z],s=205,a=425,b=245){let u=x*m.cos(yaw)-y*m.sin(yaw),v=x*m.sin(yaw)+y*m.cos(yaw);return[a+s*u,b+s*(v*m.sin(pitch)-z*m.cos(pitch)),v*m.cos(pitch)+z*m.sin(pitch)]}
+function stats(rows){$('#stats').innerHTML=rows.map(([k,v])=>'<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>').join('')}
+function init(i){
+ ix=i;let [name,title,desc,lab,mn,mx,val,tag,h,no,re]=tabs[i];yaw=[.92,0,.73,0,0,0][i];pitch=[.28,0,.64,0,0,0][i];
+ $('h1').textContent=title;$('.caption').textContent=desc;$('.tag').textContent=tag;$('h2').textContent=h;$('.note').textContent=no;$('#read').textContent=re;$('#source').textContent='Source  /  Report '+tag.split(' ')[0]+'   •   5d8a09da → frontier24';$('#seq').textContent='Plate  '+(161+i)+'  /  168';
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));R.step=1;R.min=mn;R.max=mx;R.value=val;$('label').textContent=lab;draw()
+}
+function draw(){
+ c.setTransform(2,0,0,2,0,0);c.fillStyle=B;c.fillRect(0,0,860,495);
+const t=+R.value;$('output').textContent=t;
+text(24,32,['EXACT ANGULAR INCIDENCE','ACTION   S + κT','TRIMMED MESH   /   734 BOXES','UNORDERED ROOT PAIRS','EXCLUSION MARGIN','MARGINAL IMPROVEMENT','EXCESS OVER 47 / 50','ATTAINED FRACTION OF BOUND'][ix],15,G,'left','bold');
+text(833,32,[0,2].includes(ix)?'↔   DRAG TO ROTATE':['','PHYSICAL UNITS','','COMPUTER ASSISTED','15 DIMENSIONS','SLOPES AT 9 / 80','LOGARITHMIC SCALE','TWO MATCHED FAMILIES'][ix],14,G,'right');
+const f=(x,n=4)=>x.toFixed(n),r=(n)=>Array.from({length:n},(_,i)=>i),curve=(u,a,b,col,d=[],w=3)=>{let p=u(a);for(let j=1;j<=240;j++){let q=u(a+(b-a)*j/240);line(p,q,col,w,d);p=q}};
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+if(ix===0){
+ for(let j=0;j<2;j++){
+ let a=j?639:217,vs=j?D.cuts:D.words,n=vs.length,k=(t-1)%n;
+ let v=vs.map(q=>tr(D.proj.map(b=>q.reduce((s,x,i)=>s+x*b[i],0)),178,a,252));
+ for(let rad of [.34,.67,1]){c.beginPath();c.arc(a,252,178*rad,0,m.PI*2);c.strokeStyle=L;c.stroke()}
+ text(a,66,j?'D    /    16 signs':'W    /    10 words',20,W,'center');
+ for(let i=0;i<n;i++)for(let h=0;h<i;h++){
+ let z=vs[i].reduce((s,x,l)=>s+x*vs[h][l],0);
+ if((j&&z>.19)||(!j&&m.abs(z)<.01))line(v[i],v[h],i===k||h===k?T:'#427177',i===k||h===k?2.2:.75)
+ }
+ r(n).sort((i,h)=>v[i][2]-v[h][2]).forEach(i=>dot(v[i],i===k?12:7.5+v[i][2]*2,i===k?O:j?T:P));
+ text(a,469,j?'10 proper walls   ·   5 closed':'8 proper walls   ·   1 antipode',16,j?T:P,'center')
+ }
+ line([427,62],[427,455],L)
+ stats([['Scaled price, both','47 / 50'],['W   ·   physical T','9 / 80'],['D   ·   physical T','23 / 128'],['Selected sign',D.cuts[t-1].map(x=>x>0?'+':'−').join('')]])
+}
+if(ix===1){
+ let xx=k=>84+4600*k,yy=z=>431-11100*(z-.009),a=k=>(1+9*k)/80,b=k=>5/512+23*k/128,j=7/172,k=t===4070?j:t/1e5;$('output').textContent=t===4070?'7/172':f(k,5);
+ rect(xx(j),68,xx(.12)-xx(j),363,'#463e30');rect(xx(.12),68,xx(.14)-xx(.12),363,'#15534f');
+ for(let z of [.01,.015,.02,.025,.03,.035,.04]){line([84,yy(z)],[820,yy(z)],'#405458');text(70,yy(z)+5,f(z,3),15,G,'right')}
+ for(let z of [0,.02,.04,.06,.08,.10,.12,.14,.16])text(xx(z),457,f(z,2),15,G,'center')
+ for(let [F,col] of [[a,T],[b,P]]){line([84,yy(F(0))],[820,yy(F(.16))],col,3.5);dot([xx(k),yy(F(k))],7,col)}
+ line([xx(k),66],[xx(k),431],W,1,[4,5]);dot([xx(j),yy(a(j))],7,O)
+ text(121,364,'W',20,T);text(785,85,'D',20,P);text(315,99,'Transition location',17,O);text(665,99,'W',18,T,'center');text(666,121,'unique',15,T,'center')
+ text(285,371,'7 / 172',17,O);text(449,482,'Multiplier κ    ·    Teal band marks certified W',15,W,'center')
+ stats([['κ',t===4070?'7/172':f(k,5)],['W',f(a(k),7)],['D',f(b(k),7)],['Difference D − W',f(b(k)-a(k),7)]])
+}
+BODYHERE
+}
+tabs.forEach(([n],i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>init(i);$('nav').appendChild(b)});
+R.oninput=draw;$('#reset').onclick=()=>init(ix);cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pitch];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag){yaw=drag[2]+.011*(e.clientX-drag[0]);pitch=m.max(-1.4,m.min(1.4,drag[3]+.011*(e.clientY-drag[1])));draw()}};cv.onlostpointercapture=()=>drag=null;init(0)
+</script></html>
