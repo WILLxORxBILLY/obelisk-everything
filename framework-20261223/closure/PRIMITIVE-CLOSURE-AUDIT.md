@@ -363,3 +363,29 @@ So all ready ones go now, or none ever does. Decision 1 says one was performed. 
   - *From section 14 [Mine]:* an act reads exactly its two makers. "Only those two" (P2) is a premise of the forced step, so an act cannot read more, and Ellis's counts 2 and 4 are lower bounds that the core does not lower.
 - **Finster's price κ,** which is outside the register.
 
+### 14a. Section 14 attacked and corrected (the Pusey session; my own scan)
+
+**Items 1, 4, 5 and 6 stand.** Pusey adds that item 1 needs less than "now": if one pair of others is compared and another pair, both there, never is, then something besides those two made the difference. So P2 read over the whole run gives progress and "all of it".
+
+**Item 2 is withdrawn as stated.** `performed_now` says what goes. It does not say that there is one next moment for the whole world; that comes from `RunBy`, and step 176 says itself that `so_rounds` has it "built into what is called a run". Pusey's run: each pair goes as soon as both are there, making takes the same time for all, and the five start things come at 0, 0.2, 0.4, 0.6 and 0.8. At 1.5, [1, 2] is there and [4, 8] is not, so a state holds part of a round. It uses a clock that the core does not have. But the forced step does not rule such a run out, unless the start shares one moment.
+
+**What does stand without a clock [Mine].** A thing's depth is in the thing: its longest chain of makers. "All things of depth at most d" is fixed by the things alone, with no moment and no reader. It is the set the rounds have at round d. So the completed measure, counted by depth, is clock-free, and in linked frames it goes to even (step 162).
+
+**Item 3 is corrected: the share in the past of one thing is not forced to go to even** (`closure/past_share.py`, exact). A thing's past is its parts, with itself.
+- Two linked pairs: the counts at the round ends are 5, 13, 85 and 3,653, as in Pusey's step 302.
+- Sizes: a thing of round 3 has 5 to 11 things in its past. For every thing of rounds 1 to 3, the share is off even by at least 0.0667 and by up to 0.36.
+- There is a thing at every depth whose past holds only 3 of the 15 meanings: x, y, then always [x, the newest]. Each act is allowed (x and y + x are other), and each is done, since all ready ones go.
+
+So "experienced = completed" holds only for a reader that counts a depth class of things. A reader that sees only its own past does not get even shares.
+
+**The forced form of problem 3, as I now read it.**
+- The completed measure by depth is clock-free and even.
+- The share in one thing's past goes to even for some things and never for others.
+- So the open question is which class of things an experience reads. It is not which rule orders the acts.
+
+Pusey proposes to take it next, if Billy agrees.
+
+**Section 13, premises checked (Pusey):** the shape order ranks a level by its makers' levels alone, as 1 + i(i+1)/2 + j. [u, v] and [v, u] are in one level, and nothing is ranked by first appearance. A level is finite from a finite start. A thing made in level k acts only in later levels. So S2 in that form meets the premises of `all_done`, with "finite start" added. Step 310's order, and step 294's, need the order of the start fixed, and which of [u, v] and [v, u] stands first.
+
+**H-near is not brought by a fixed order inside the round** (Ellis, `closure/links/past.lean`, `25e9d0a79`; replay here ok, with `Links.lean` as logged). After each cut, the thing that stood first at an end is other to three of the newest things, and two of them were not made from it, so new ready pairs come up for it every time. The ways left are H-now, or writing over.
+

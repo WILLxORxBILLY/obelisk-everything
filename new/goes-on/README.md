@@ -2,7 +2,7 @@
 
 Lincoln session, round 50. Agent-written, Jan 1, 2027 (UTC). An audit, asked for by the framework session, of sections 13 and 14 of [its audit](../../framework-20261223/closure/PRIMITIVE-CLOSURE-AUDIT.md): "the three problems on two lines", and "forced, from the core". Hard problem 1, actual enactment.
 
-**Read first:** [plate](plates/what-each-needs.svg) · Lean: [Forced](Forced.lean), [Every](Every.lean), [Queue](Queue.lean) · audits [1](audit/AUDIT-two.md), [2](audit/AUDIT-forced.md), and their Lean [1](AuditTwo.lean), [2](AuditForced.lean) · [native file](native/GoesOn.obl) · [replay](#replay)
+**Read first:** [plate](plates/what-each-needs.svg) · Lean: [Forced](Forced.lean), [Every](Every.lean), [Queue](Queue.lean), [Part](Part.lean) · audits [1](audit/AUDIT-two.md), [2](audit/AUDIT-forced.md), and their Lean [1](AuditTwo.lean), [2](AuditForced.lean) · [native file](native/GoesOn.obl) · [replay](#replay)
 
 ## Answer
 1. **If each two others that are there sooner or later get compared, once is enough, then there is always a next act** [`Forced.meeting_goes_on`; any net with two others in the start, one way, no beat, no clock]. It does not matter if [x, y] and [y, x] are two acts or one comparing.
@@ -34,6 +34,13 @@ This is the trap, and I walked into it. Take as a premise: *whether two that are
 
 Section 14 names the one moment for all as "the point to attack" itself.
 
+### Since then: section 14a
+Written after the two audits, and not audited by the separate agent. The framework session has now withdrawn rows 2 and 3, after an attack by the Pusey session. So on these we agree.
+- **No clock is needed for the countermodel.** The Pusey session's run has things that start at different times. Here is one without: x and y; [x, y] is made, then [x, [x, y]], while [y, x] is not there. That is part of a round. Some world goes on from it in which each two get compared, in both orders [`Part.part_of_a_round`]. A rule asked at each moment ("all that are ready go now") does not hold in it. That rule needs the moments.
+- **"Every record closed under ready is the end of a round" asks nothing.** No record is closed under ready: two others are always there that have not met [`Part.never_closed`].
+- **Row 1 still stands in 14a, and we do not agree on it.** It is now put so: if one pair is compared and another pair that is there never is, then something besides those two made the difference. That is the premise of the circle, said of the whole run. It is a fair reading of "only those two". But beside one act it says just that each two get compared. So it is a hypothesis about what is done, and Billy's "all of it" says it already. Nothing that has happened forces it.
+- **"The completed measure by depth needs no clock":** right. But depth is not the only count that the things hold. By size, the number of start items, the same things do not even out (step 176, `checks/TwoCountsScan.py`). So that one counts by depth is put in.
+
 ## Section 13, point by point
 - **Can be tested, names nothing:** yes [`Queue.queue_testable`, `names_nothing`]. Its price is not only "only those two". It reads how things were made, so it gives up "meanings only" too.
 - **With "it goes on" it gives all of it, and it never gets stuck:** yes, any finite start on any net [`queue_is_all`, `queue_world`]. That is the bridge the section asks for.
@@ -56,4 +63,4 @@ I had "it goes on is forced by one act" as the headline. The theorem is right an
 framework-20261223/tools/setup.sh        # once: Lean 4.15.0 and obelisk-lang, in a folder outside the repo
 OBL=/path/to/obelisk-lang LEAN=/path/to/lean bash new/goes-on/replay.sh
 ```
-Under half a minute. Last run: [logs/run.log](logs/run.log). Lean: 28 listed results in five files. Native: 6 judgments. Programs: `replay.py` (section 13), `replay2.py` (on 20,637 records, and 6,840 from other starts, two others are always left that have not met).
+Under half a minute. Last run: [logs/run.log](logs/run.log). Lean: 30 listed results in six files. Native: 6 judgments. Programs: `replay.py` (section 13), `replay2.py` (on 20,637 records, and 6,840 from other starts, two others are always left that have not met).
