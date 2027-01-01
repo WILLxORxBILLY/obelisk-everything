@@ -1,0 +1,16 @@
+model State {
+ port [P,Q]
+ compare = [2,1]
+}
+zero = other(P,P)
+pq = other(P,Q)
+case inputs = [zero,P,Q,pq]
+read first = compare(P,inputs)
+read second = compare(Q,inputs)
+read meet = change(first,second)
+stable = compile(inputs,meet,[turn(P)])
+refute reuse(inputs,meet,[turn(P)])
+prove compile(inputs,meet,[turn(P)],3)
+refute compile(inputs,meet,[turn(P)],2)
+prove reuse(inputs,stable,[turn(P)])
+prove reversible(inputs,stable,meet,[turn(P)])

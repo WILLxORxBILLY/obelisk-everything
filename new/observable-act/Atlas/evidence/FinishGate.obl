@@ -1,0 +1,6 @@
+model FinishGate { case [c0,c1,c2,c3] }
+read six = [0,0,1,1]
+read bothD = [0,1,0,1]
+read finished = [0,0,0,1]
+prove build([six,bothD],[finished],1)
+refute build([six,bothD],[finished],0)

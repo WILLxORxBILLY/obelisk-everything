@@ -1,0 +1,12 @@
+model Transfer { case [c0,c1,c2,c3] }
+read scale = [1,1,1,1]
+read clock = [0,0,1,1]
+read arrival = [0,1,0,1]
+read both = [0,0,0,1]
+prove covers(scale,both)
+prove covers(clock,both)
+prove covers(arrival,both)
+refute covers([clock,arrival],both)
+refute force(scale,1,both,"free")
+prove build([clock,arrival],[both],0)
+refute build([clock,arrival],[both],1)

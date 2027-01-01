@@ -1,0 +1,8 @@
+model Residue { case [c0,c1] }
+read residue = [0,0]
+read high = [1,0]
+read rankTwo = [0,1]
+prove covers(residue,rankTwo)
+refute force(residue,0,rankTwo,"free")
+refute covers(high,rankTwo)
+refute perp([high])

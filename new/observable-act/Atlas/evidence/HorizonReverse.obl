@@ -1,0 +1,14 @@
+model Horizon { case [c0,c1,c2,c3,c4,c5,c6,c7] }
+read cross = [0,0,0,0,0,0,0,0]
+read high = [0,0,0,0,1,1,1,1]
+read mid = [0,0,1,1,0,0,1,1]
+read low = [0,1,0,1,0,1,0,1]
+read later = [0,1,2,3,4,5,6,7]
+prove covers(cross,low)
+refute force(cross,0,low,"free")
+refute force(cross,1,low,"infeasible")
+refute covers(later,low)
+refute covers(later,high)
+prove perp([high,mid])
+refute perp([high,mid,low])
+prove derive([high,mid],low)

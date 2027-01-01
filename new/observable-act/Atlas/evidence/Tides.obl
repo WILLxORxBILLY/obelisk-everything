@@ -1,0 +1,15 @@
+model Tides { case [c0,c1,c2,c3] }
+read plane = [0,0,0,0]
+read xz = [0,0,1,1]
+read yz = [0,1,0,1]
+read opposite = [0,1,1,0]
+read predicted = other(xz,yz)
+read gap = other(predicted,opposite)
+refute covers(plane,opposite)
+prove force(plane,0,opposite,"free")
+refute covers(xz,opposite)
+refute covers(yz,opposite)
+prove force(plane,0,gap,0)
+prove derive([xz,yz],opposite)
+prove build([xz,yz],[opposite],0)
+prove perp([xz,yz])

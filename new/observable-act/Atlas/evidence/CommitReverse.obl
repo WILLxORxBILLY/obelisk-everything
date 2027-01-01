@@ -1,0 +1,16 @@
+model Commit { case [c0,c1,c2,c3,c4] }
+read now = [0,0,0,1,1]
+read allowed = [1,1,1,1,1]
+read did = [0,1,1,0,1]
+read moved = [0,1,1,0,0]
+read receipt = [0,0,0,0,1]
+read actorA = [0,1,0,0,0]
+prove covers(now,did)
+refute force(now,1,did,"free")
+refute force(now,1,allowed,1)
+prove covers([now,moved],did)
+refute covers([now,moved,receipt],did)
+prove covers([now,did],actorA)
+refute force(did,1,actorA,"free")
+refute derive([moved,receipt],did)
+refute build([moved,receipt],[did],0)
