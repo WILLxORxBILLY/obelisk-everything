@@ -1,0 +1,75 @@
+{
+ "cells": [
+  0,
+  1,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0
+ ],
+ "full_mismatch": 274877906944,
+ "mismatch": [
+  [
+   256,
+   938
+  ]
+ ],
+ "native": {
+  "cost": {
+   "bytes": 325742,
+   "change": 4453,
+   "checker": 4453,
+   "compare": 0,
+   "other": 7895,
+   "produce": 0,
+   "turn": 0
+  },
+  "judgments": [
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=257)",
+    "head": "force",
+    "index": 0,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 256,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=1, domain=257)",
+    "head": "force",
+    "index": 1,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 256,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=257)",
+    "head": "force",
+    "index": 2,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "sha256": "f49e2bfdfaf9ba4166f08c7267cb4c9bae997c30c1415902cb98d2893bbc2869"
+ },
+ "tape": "100000001000100010000000101000001000001010000100000100000100000100000101000001000001010000100000001000100010000000101000001000001010000100000001000100010000000101000001000001010000100000001000100010000000101000001000001010000100000100000100000100000101000001000001010000100000001000100010000000101000001000001010000100000001000100010000000101000001000001010000100000001000100010000000101000001000001010000100000001000100010000000101000001000001010000"
+}
