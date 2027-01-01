@@ -92,7 +92,7 @@ Nothing new, and nothing less than after run 85: a start with room, and closed i
 
 ## 7. The next reduction
 
-The measure side of hard problem 3 now hangs on few lines, and I know of no further hole there that I could close from my side. The geometry side has one that I have put off for four runs. **At even places it is still asked that the counts come from lengths.** That is the question to force now, and on the other kind of start: one start thing for each place. It has room, and its rings go round links.
+The measure side of hard problem 3 now hangs on few lines, and I know of no further hole there that I could close from my side. The geometry side has one that I have put off for four runs. **At even places it is still asked that the counts come from lengths.** (Run 87, `../forced/README.md`: it comes out, and more.) That is the question to force now, and on the other kind of start: one start thing for each place. It has room, and its rings go round links.
 
 ## 8. How it was checked
 
