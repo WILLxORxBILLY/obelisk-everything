@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One offer inside the controller · Report 22</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#183140;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1380px;margin:auto;padding:24px 32px}header,nav,.cols,.line{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+h1,h2,p,h3{margin:0}h1{font-size:clamp(25px,3vw,39px);letter-spacing:-.045em;line-height:1.13}h2{font-size:19px;letter-spacing:-.025em}h3{font-size:14px}
+a,summary{color:#106260;text-underline-offset:3px;cursor:pointer}p,footer{color:#445967;font-size:14px}p+p{margin-top:7px}
+sup{line-height:0}header p{font-size:12px;font-weight:680;letter-spacing:.09em;text-transform:uppercase;color:#176662;margin-bottom:5px}
+nav{margin:18px 0 13px;background:#163642;color:#f6fbff;padding:11px 16px;border-radius:6px;justify-content:flex-start;gap:14px 22px}
+select,button{font:inherit;color:inherit;background:white;cursor:pointer;border:1px solid #b9c8ce;border-radius:4px}
+select{margin-left:6px;color:#153341;font-weight:650;padding:6px}button:hover,a:hover,summary:hover{outline:2px solid #508599;outline-offset:1px}
+:focus-visible{outline:3px solid #c44b0c!important;outline-offset:2px}
+#route{font-size:16px;margin-left:auto}#go{padding:6px 11px;color:#113542;font-weight:600}
+.cols{display:grid;grid-template-columns:minmax(363px,34%) 1fr;align-items:start}section{background:white;border:1px solid #cedade;border-radius:6px;padding:17px;min-width:0}
+#keys{display:flex;gap:4px 13px;flex-wrap:wrap;margin:10px 0;font-size:13px}i{display:inline-block;width:11px;height:11px;vertical-align:0;margin-right:4px}
+.q{background:#304766}.r{background:#1a8479}.m{background:#d89432}
+.row{display:grid;align-items:center;grid-template-columns:54px 1fr 28px;width:100%;border:0;padding:6px 5px;gap:9px;font-size:14px;text-align:left}
+.row b{justify-self:end}.row[aria-pressed=true]{box-shadow:inset 0 0 0 2px #25635f;background:#e7f4f1;font-weight:bold}
+.bar{display:flex;height:15px;background:#f0f3f5}.bar span{flex:none}#axis{position:relative;height:22px;margin:0 42px 0 68px;font-size:12px;color:#456174}
+#axis span{position:absolute;transform:translateX(-50%)}.sub{border-top:1px solid #dce4e7;margin:10px 0;padding-top:10px}#mix{display:block;font-size:18px;font-weight:680;margin:4px 0}
+#route b{color:#b6f2dd}#stateinfo{padding-top:3px}#bank{overflow-wrap:anywhere}#bank code{font-size:13px}details{margin-top:10px}
+.wires{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px;margin:5px 0 10px}.wire{font:12px/1.15 ui-monospace,monospace;padding:3px 0 4px;background:#f6f8f9;color:#304959}
+.wire b{display:block;font-size:15px;padding-top:1px}.on{background:#106b64;color:white;border-color:#106b64}.wire[aria-pressed=true]{outline:2px solid #b63f10;outline-offset:0}
+.idle{text-decoration:line-through;border-style:dashed}.idle b{text-decoration:none}
+#inspect{background:#f1f6f7;padding:12px;border-left:4px solid #b63f10;font-size:14px;margin-top:13px}
+#inspect h3{font-size:16px}#inspect div{margin-top:6px;overflow-wrap:anywhere}#inspect button{padding:2px 5px;margin:2px 0;font:13px/1.35 monospace}
+footer{margin-top:14px}footer code{overflow-wrap:anywhere}footer p{margin-top:5px}
+@media(max-width:1090px){main{padding:16px}.wires{grid-template-columns:repeat(12,minmax(0,1fr))}.cols{grid-template-columns:minmax(320px,36%) 1fr}#route{margin-left:0}}
+@media(max-width:845px){.cols{grid-template-columns:1fr}.cols section:first-child{order:1}nav{gap:9px}#route{font-size:14px}}
+@media(max-width:550px){main{padding:9px}.wires{grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}section{padding:10px}.row{font-size:13px}#axis{font-size:11px}nav{padding:10px}select{padding:4px}.line{gap:4px}.wire{font-size:11px}}
+</style>
+<main>
+<header><div><p>Report 22 · Shared products</p><h1>One offer inside the controller</h1></div>
+<div><a href="../atlas/index.html">State atlas</a>　<a href="../COMPILER.md">Cost proof</a>　<a href="plate.png">Static plate</a></div></header>
+<nav><label>Design<select id="design"></select></label><label>State<select id="state"></select></label><label>Offer<select id="offer"></select></label>
+<div id="route" aria-live="polite"></div><button id="go">Take step</button></nav>
+<div class="cols"><section>
+<h2>Products per offer</h2><p>One paid <code>change</code> per AND, even on refusal. XOR is free.</p>
+<div id="keys"><span><i class="q"></i>Required bank</span><span><i class="r"></i>Other state</span><span><i class="m"></i>Mixed</span></div>
+<div id="axis"></div><div id="bars"></div>
+<div class="sub" id="bill"></div>
+<p>Each minimum fixes the encoding, required quadratic span and separate final mixed layer. The unrestricted minimum remains open.</p>
+<details><summary>Quadratic bank and unused gates</summary><div id="bank"></div></details>
+</section><section>
+<div class="line"><h2>Signal values</h2><p id="sources"></p></div>
+<p id="stateinfo"></p><p id="words"></p>
+<div class="sub">
+<h3>17 inputs · grade, private name, one hot offer</h3><div id="xs" class="wires"></div>
+<h3 id="psname"></h3><div id="ps" class="wires"></div>
+<h3>18 outputs · updated register and six verdict bits</h3><div id="ys" class="wires"></div>
+</div><p>Choose a wire to trace its inputs and uses. Green means 1. A strike marks an unused product. Indices increase from the least significant bit.</p>
+<div id="inspect" aria-live="polite"></div>
+</section></div>
+<footer>Exact digital evaluation for 85 reachable states × 5 offers × 14 designs. No sampling, timing estimate or physical execution evidence. Only the supplied codes and one-hot offers are covered.
+<details><summary>Bit contract and source fingerprints</summary><p>x0–7 and y0–7 encode the grade. x8–11 and y8–11 encode the design’s private name. x12–16 select A–E. y12 admits, y13–14 give current completion and negative flag, y15–16 give the next pair, y17 refuses. Pending signs are zero. Each product takes the AND of two XOR sums. Empty sums are zero. The step button feeds the updated register back. Switching designs re-encodes the same state.</p><div id="proof"></div></details></footer>
+</main>
+<script>
+const {S,N,digests}=@@DATA@@, abc='ABCDE', el=id=>document.getElementById(id), names=Object.keys(N)
+const xor=(v,list)=>list.reduce((a,t)=>a^v[t],0)
+function values(n,i,j){
+ const v=Array.from({length:17},(_,b)=>b<8?S[i].grade>>b&1:b<12?n.private[i]>>(b-8)&1:+(b===12+j))
+ for(const [l,r] of n.gates)v.push(xor(v,l)&xor(v,r))
+ for(const list of n.outputs)v.push(xor(v,list))
+ return v
+}
+const options=(k,a,d)=>{el(k).replaceChildren(...a.map((s,i)=>new Option(s,i)));el(k).selectedIndex=d}
+options('state',S.map(s=>s.id),4);options('offer',[...abc],4);options('design',names,names.indexOf('cut11'))
+el('proof').innerHTML=['rows','nets'].map((f,i)=>`<p><a href="../${f}.json">${f}.json</a> · SHA-256 <code>${digests[i]}</code></p>`).join('')
+const parts=n=>[n.forced.length,n.rank-9-n.forced.length,n.price-n.rank+9]
+el('axis').innerHTML=Array.from({length:8},(_,i)=>`<span style="left:${100*i/7}%">${10*i}</span>`).join('')
+el('bars').innerHTML=names.map((k,i)=>`<button class="row" onclick="design(${i})" aria-label="${k}, ${parts(N[k]).join(' plus ')} products"><span>${k}</span><span class="bar">${parts(N[k]).map((n,j)=>`<span class="${'qrm'[j]}" style="width:${n*100/70}%"></span>`).join('')}</span><b>${N[k].price}</b></button>`).join('')
+const qnames=[]
+for(let i=0;i<8;i++)for(let j=i+1;j<8;j++)qnames.push('ABCDwxyz'[i]+'ABCDwxyz'[j])
+let pick='y12'
+function design(i){el('design').selectedIndex=i;pick='y12';show()}
+function wire(w){pick=w;show();el(w).focus({preventScroll:true})}
+function show(){
+ const t=+el('design').value,k=names[t],n=N[k],i=+el('state').value,a=+el('offer').value,s=S[i],d=s.next[a],v=values(n,i,a),stop=17+n.price
+ const lab=b=>b<17?'x'+b:b<stop?'p'+(b-17):'y'+(b-stop)
+ const roles=['admit','current completion','current negative','next completion','next negative','refuse']
+ const role=b=>b<8?'grade bit '+b:b<12?'private bit '+(b-8):b<17?'offer '+abc[b-12]:b<stop?((b-17<n.forced.length?'required '+qnames[n.forced[b-17]]:b-17<n.rank-9?'other state':'mixed')+' · AND depth '+n.layers[b-17]):b<stop+8?'next grade bit '+(b-stop):b<stop+12?'next private bit '+(b-stop-8):roles[b-stop-12]
+ const bin=w=>w.toString(2).padStart(4,'0')
+ el('route').innerHTML=`${i} + ${abc[a]} → ${d}　<b>${v[stop+12]?'Accepted':'Refused'}</b>`
+ el('stateinfo').innerHTML=`Grade <b>${s.grade} → ${S[d].grade}</b>　Private <b>${bin(n.private[i])} → ${bin(n.private[d])}</b> (binary, high bit first)`
+ el('words').textContent='Current prefixes · '+s.words.map(w=>w||'ε').join(' · ')
+ el('sources').innerHTML=`<a href="../cad/${k}.obl">${k}.obl</a>　<a href="../cad/${k}.v">${k}.v</a>`
+ document.querySelectorAll('.row').forEach((e,j)=>e.setAttribute('aria-pressed',j===t))
+ el('bill').innerHTML=`<b>${k} · ${n.Q.length} required quadratics</b><span id="mix">${parts(n).join(' + ')} = ${n.price} products</span><p>Mixed gates by offer · ${n.mixed.map((m,j)=>abc[j]+' '+m).join('　')}</p><p>${n.idle.length} unused, counted in full. Free combinations of earlier wires can supply dependent quadratics.</p>`
+ el('bank').innerHTML=`<p>Full and opt require all 28 pairs. Thin and cut use subsets. Opt and cut use shifted names. A–D denote open flags, w–z the private bits from low to high.</p><p>Required · <code>${n.Q.map(q=>qnames[q]).join(' ')}</code></p><p>Unused · ${n.idle.map(j=>'p'+j).join(', ')||'none'}</p>`
+ el('psname').textContent=`${n.price} shared products · ${n.rank-9} state gates then ${parts(n)[2]} mixed gates`
+ const tile=b=>`<button id="${lab(b)}" type="button" title="${role(b)}" aria-label="${lab(b)}, ${role(b)}, value ${v[b]}" aria-pressed="${lab(b)===pick}" class="wire ${v[b]?'on':''} ${n.idle.includes(b-17)?'idle':''}" onclick="wire('${lab(b)}')">${lab(b)}<b>${v[b]}</b></button>`
+ for(const [u,l,r] of [['xs',0,17],['ps',17,stop],['ys',stop,v.length]])el(u).innerHTML=Array.from({length:r-l},(_,j)=>tile(l+j)).join('')
+ const b=v.findIndex((_,j)=>lab(j)===pick),operands=j=>j<17?[]:j<stop?n.gates[j-17]:[n.outputs[j-stop]]
+ const link=b=>`<button onclick="wire('${lab(b)}')" class="${v[b]?'on':''}">${lab(b)}=${v[b]}</button>`
+ const uses=v.map((_,j)=>j).filter(j=>operands(j).flat().includes(b))
+ const expr=operands(b).map((w,j)=>`<div>${b<stop?['Left','Right'][j]:'Output'} XOR · ${w.map(link).join(' ⊕ ')||'∅'} = <b>${xor(v,w)}</b></div>`).join('')
+ const lit=operands(b).flat().filter(j=>j>=17&&v[j])
+ const nested=b>=stop&&lit.length===1?`<div class="sub"><h3>Only nonzero product term · ${lab(lit[0])} = 1</h3>${operands(lit[0]).map((w,j)=>`<div>${j?'Right':'Left'} XOR · ${w.map(link).join(' ⊕ ')||'∅'} = <b>${xor(v,w)}</b></div>`).join('')}</div>`:''
+ el('inspect').innerHTML=`<h3>${pick} = ${v[b]}　${role(b)}${b>=17&&b<stop?' · '+operands(b).map(w=>xor(v,w)).join(' AND '):''}</h3>${expr}${nested}${b<stop?'<div>Direct uses · '+(uses.map(link).join(' ')||'none')+'</div>':''}`
+}
+el('design').onchange=()=>design(+el('design').value)
+el('state').onchange=el('offer').onchange=show
+el('go').onclick=()=>{el('state').value=S[+el('state').value].next[+el('offer').value];show()}
+show()
+</script></html>
