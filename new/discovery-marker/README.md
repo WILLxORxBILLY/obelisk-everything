@@ -6,6 +6,8 @@
 
 ![Forward and reverse witness, gate counts and measured times](marker.png)
 
+**Replication caveat.** The [remote replay](verification/README.md) reproduced every functional result. The compact scalar timing advantage reversed in that run. All 15 subsequent pinned runs favoured the compact circuit. The figure includes all 18 run medians per stream, including the reversal. Only the operation counts are deterministic.
+
 ## The rule
 
 Start with s=0. Let L be the moving roles unavailable at the root. Write event for membership of the committed letter in L, with every letter pulse zero on denial. The same event covers pop as well as push.
@@ -50,7 +52,7 @@ The cut program tries both raw and transformed banks, examines every pin partiti
 
 All timings consume the full 64-bit response. The additional diagnostic was tested separately. The wide version also updates 230 bits. [Methods, first run and limitations](MACHINE.md) include state admission costs. These single-host medians differ between trials. No universal throughput or hardware claim is implied.
 
-Charging the entire repeat to one implementation, with the baseline already deployed, gives break-even at floor(13.253108876 × 10^9 / saved ns per request)+1. This is about 48.2 million return-stream or 49.3 million mixed requests for the compact gate circuit versus the prior split circuit. For dense versus direct lookup it is 23.5 billion or 38.8 billion. Charging an additional cold build multiplies those estimates by about 19.9. These are projections under the measured workloads. Hardware products have no supplied conversion to host nanoseconds. The actual total discovery threshold cannot be known without pricing the unmetered work.
+Charging the entire repeat to one implementation, with the baseline already deployed, gives break-even at floor(13.253108876 × 10^9 / saved ns per request)+1. This is about 48.2 million return-stream or 49.3 million mixed requests for the compact gate circuit versus the prior split circuit. For dense versus direct lookup it is 23.5 billion or 38.8 billion. Charging an additional cold build multiplies those estimates by about 19.9. In the slower remote run, the compact circuit has no CPU break-even. These are conditional projections using one replay bill. The additional remote replay and CPU sweep cost 14.142 and 19.996 seconds respectively, for 47.391 seconds across those three verification jobs alone. Hardware products have no supplied conversion to host nanoseconds. The actual total discovery threshold cannot be known without pricing the unmetered work.
 
 ## What is still supplied
 

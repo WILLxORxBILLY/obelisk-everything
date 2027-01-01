@@ -54,7 +54,7 @@ for j,(label,a,b) in enumerate([('47 answers',254,P['rank0']['parts'][0]),('Raw 
 text(.05,.046,'The wide record stores 230 bits. The raw circuit retains ten.',10,gray)
 bar(.49,.04,.001,.357)
 text(.518,.381,'B   /   Measured time per request',15,ink,True)
-text(.518,.34,'Nanoseconds, log scale. Each dot is a trial. Lines mark medians.',10,gray)
+text(.518,.34,'Nanoseconds, log scale. Dots show run medians. Lines mark their median.',10,gray)
 ax=fig.add_axes([.653,.101,.296,.204],facecolor='none')
 ax.set_xscale('log');ax.set_xlim(.9,4000);ax.set_ylim(-.55,4.55)
 ax.set_xticks([1,10,100,1000],['1','10','100','1,000']);ax.minorticks_off()
@@ -62,14 +62,15 @@ ax.set_yticks(range(5),['Dense table','Raw table','Slice rank','Previous split',
 ax.tick_params(length=0,pad=9,labelsize=10,colors=gray)
 ax.grid(axis='x',color=muted,lw=1)
 for s in ax.spines.values():s.set_visible(False)
-data=read('repeat')
+import statistics
+data=[read('bench'),read('repeat'),read('verification/bench')]+read('stability')['measurements']
 for j,m in enumerate(['packed','raw','small','split','wide']):
     for i,(k,col) in enumerate([('returns',blue),('mixed',red)]):
-        t=data[k]['ns'][m];y=j+.14-.28*i
+        t=[run[k]['median'][m] for run in data];y=j+.14-.28*i
         ax.scatter(t,[y]*len(t),s=22,alpha=.38,c=col,lw=0)
-        ax.vlines(data[k]['median'][m],y-.12,y+.12,color=col,lw=2)
+        ax.vlines(statistics.median(t),y-.12,y+.12,color=col,lw=2)
 text(.518,.041,'Returns and pops',10,blue,True)
 text(.674,.041,'Mixed requests',10,red,True)
-text(.95,.041,'11 trials per stream',9,gray,ha='right')
+text(.95,.041,'18 runs per stream',9,gray,ha='right')
 fig.savefig('marker.png',dpi=160)
 fig.savefig('marker.svg',metadata={'Date':None})
