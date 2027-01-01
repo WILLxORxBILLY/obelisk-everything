@@ -1,0 +1,2084 @@
+{
+ "actions": [
+  [
+   0,
+   1,
+   3,
+   2,
+   4,
+   5,
+   7,
+   6,
+   9,
+   8,
+   10,
+   11,
+   13,
+   12,
+   14,
+   15
+  ],
+  [
+   0,
+   3,
+   2,
+   1,
+   6,
+   5,
+   4,
+   7,
+   8,
+   11,
+   10,
+   9,
+   14,
+   13,
+   12,
+   15
+  ],
+  [
+   0,
+   1,
+   6,
+   7,
+   4,
+   5,
+   2,
+   3,
+   8,
+   9,
+   14,
+   15,
+   12,
+   13,
+   10,
+   11
+  ],
+  [
+   0,
+   9,
+   2,
+   11,
+   4,
+   13,
+   6,
+   15,
+   8,
+   1,
+   10,
+   3,
+   12,
+   5,
+   14,
+   7
+  ],
+  [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   13,
+   12,
+   15,
+   14,
+   9,
+   8,
+   11,
+   10
+  ]
+ ],
+ "monomials": [
+  43690,
+  52428,
+  34952,
+  61680,
+  41120,
+  49344,
+  32896,
+  65280,
+  43520,
+  52224,
+  34816,
+  61440,
+  40960,
+  49152
+ ],
+ "native": {
+  "cost": {
+   "bytes": 24453,
+   "change": 0,
+   "checker": 0,
+   "compare": 131,
+   "other": 218,
+   "produce": 352,
+   "turn": 434
+  },
+  "judgments": [
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      0,
+      3
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=44)",
+    "head": "covers",
+    "index": 0,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_twin": [
+      0,
+      6
+     ],
+     "status": "collision"
+    },
+    "goal": "derive(domain=44, reads=2)",
+    "head": "derive",
+    "index": 1,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 3,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=44)",
+    "head": "force",
+    "index": 2,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "status": "infeasible"
+    },
+    "goal": "force(fibre=1, domain=44)",
+    "head": "force",
+    "index": 3,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "attained_classes": 16,
+     "decoder": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       8,
+       1
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       11,
+       0
+      ],
+      [
+       12,
+       0
+      ],
+      [
+       13,
+       0
+      ],
+      [
+       14,
+       1
+      ],
+      [
+       15,
+       0
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=44)",
+    "head": "covers",
+    "index": 4,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "formula": "other(other(other(read(3), change(read(2), other(other(bit(1), read(3)), read(3)))), change(read(1), other(other(other(bit(1), read(3)), change(read(2), other(bit(0), other(bit(1), read(3))))), other(read(3), change(read(2), other(other(bit(1), read(3)), read(3))))))), change(read(0), other(other(other(other(bit(1), read(3)), change(read(2), other(read(3), other(bit(1), read(3))))), change(read(1), other(other(read(3), change(read(2), other(bit(0), read(3)))), other(other(bit(1), read(3)), change(read(2), other(read(3), other(bit(1), read(3)))))))), other(other(read(3), change(read(2), other(other(bit(1), read(3)), read(3)))), change(read(1), other(other(other(bit(1), read(3)), change(read(2), other(bit(0), other(bit(1), read(3))))), other(read(3), change(read(2), other(other(bit(1), read(3)), read(3))))))))))",
+     "status": "derived",
+     "tree_change_cost": 13
+    },
+    "goal": "derive(domain=44, reads=4)",
+    "head": "derive",
+    "index": 5,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=44)",
+    "head": "force",
+    "index": 6,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 1,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=1, domain=44)",
+    "head": "force",
+    "index": 7,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 3,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=2, domain=44)",
+    "head": "force",
+    "index": 8,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 4,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=3, domain=44)",
+    "head": "force",
+    "index": 9,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 6,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=4, domain=44)",
+    "head": "force",
+    "index": 10,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 7,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=5, domain=44)",
+    "head": "force",
+    "index": 11,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 8,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=6, domain=44)",
+    "head": "force",
+    "index": 12,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 9,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=7, domain=44)",
+    "head": "force",
+    "index": 13,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 12,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=8, domain=44)",
+    "head": "force",
+    "index": 14,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 13,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=9, domain=44)",
+    "head": "force",
+    "index": 15,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 14,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=10, domain=44)",
+    "head": "force",
+    "index": 16,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 17,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=11, domain=44)",
+    "head": "force",
+    "index": 17,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 18,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=12, domain=44)",
+    "head": "force",
+    "index": 18,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 19,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=13, domain=44)",
+    "head": "force",
+    "index": 19,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 20,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=14, domain=44)",
+    "head": "force",
+    "index": 20,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 21,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=15, domain=44)",
+    "head": "force",
+    "index": 21,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "answers": [
+      1,
+      0
+     ],
+     "collision": [
+      3,
+      21
+     ],
+     "shared_record": 2,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=44)",
+    "head": "covers",
+    "index": 22,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      0,
+      6
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=44)",
+    "head": "covers",
+    "index": 23,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      0,
+      3
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=44)",
+    "head": "covers",
+    "index": 24,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "answers": [
+      1,
+      0
+     ],
+     "collision": [
+      3,
+      4
+     ],
+     "shared_record": 1,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=44)",
+    "head": "covers",
+    "index": 25,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "actions": [
+      0,
+      0
+     ],
+     "colliding_states": [
+      0,
+      3
+     ],
+     "reason": "successor_divergence"
+    },
+    "goal": "reuse(cases=16, steps=5)",
+    "head": "reuse",
+    "index": 26,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "status": "reusable"
+    },
+    "goal": "reuse(cases=16, steps=5)",
+    "head": "reuse",
+    "index": 27,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "class_of": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "expected_classes": 15,
+     "is_reversible": true,
+     "num_classes": 16
+    },
+    "goal": "compile(classes=16/15)",
+    "head": "compile",
+    "index": 28,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "class_of": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "expected_classes": 16,
+     "is_reversible": true,
+     "num_classes": 16
+    },
+    "goal": "compile(classes=16/16)",
+    "head": "compile",
+    "index": 29,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "sha256": "a7d9eb528264f1c6323c2374aa2c7c60bdf57f4e7c644f4666301d553386de81"
+ },
+ "paths": [
+  [],
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   1,
+   0
+  ],
+  [
+   2,
+   0
+  ],
+  [
+   4,
+   0
+  ],
+  [
+   0,
+   1
+  ],
+  [
+   2,
+   1
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   0,
+   1,
+   0
+  ],
+  [
+   2,
+   1,
+   0
+  ],
+  [
+   4,
+   1,
+   0
+  ],
+  [
+   1,
+   2,
+   0
+  ],
+  [
+   4,
+   2,
+   0
+  ],
+  [
+   3,
+   4,
+   0
+  ],
+  [
+   2,
+   0,
+   1
+  ],
+  [
+   3,
+   0,
+   1
+  ],
+  [
+   4,
+   0,
+   1
+  ],
+  [
+   1,
+   2,
+   1
+  ],
+  [
+   3,
+   2,
+   1
+  ],
+  [
+   4,
+   2,
+   1
+  ],
+  [
+   0,
+   3,
+   1
+  ],
+  [
+   4,
+   3,
+   1
+  ],
+  [
+   3,
+   4,
+   1
+  ],
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3,
+   1,
+   2
+  ],
+  [
+   4,
+   1,
+   2
+  ],
+  [
+   4,
+   3,
+   2
+  ],
+  [
+   3,
+   4,
+   2
+  ],
+  [
+   3,
+   4,
+   3
+  ],
+  [
+   0,
+   3,
+   4
+  ],
+  [
+   2,
+   0,
+   1,
+   0
+  ],
+  [
+   3,
+   0,
+   1,
+   0
+  ],
+  [
+   4,
+   0,
+   1,
+   0
+  ],
+  [
+   1,
+   2,
+   1,
+   0
+  ],
+  [
+   4,
+   2,
+   1,
+   0
+  ],
+  [
+   3,
+   4,
+   1,
+   0
+  ],
+  [
+   0,
+   1,
+   2,
+   0
+  ],
+  [
+   4,
+   1,
+   2,
+   0
+  ],
+  [
+   3,
+   4,
+   2,
+   0
+  ],
+  [
+   0,
+   3,
+   4,
+   0
+  ],
+  [
+   1,
+   2,
+   0,
+   1
+  ],
+  [
+   3,
+   2,
+   0,
+   1
+  ],
+  [
+   4,
+   2,
+   0,
+   1
+  ],
+  [
+   0,
+   3,
+   0,
+   1
+  ],
+  [
+   4,
+   3,
+   0,
+   1
+  ],
+  [
+   3,
+   4,
+   0,
+   1
+  ],
+  [
+   0,
+   1,
+   2,
+   1
+  ],
+  [
+   3,
+   1,
+   2,
+   1
+  ],
+  [
+   4,
+   1,
+   2,
+   1
+  ],
+  [
+   0,
+   3,
+   2,
+   1
+  ],
+  [
+   4,
+   3,
+   2,
+   1
+  ],
+  [
+   3,
+   4,
+   2,
+   1
+  ],
+  [
+   4,
+   0,
+   3,
+   1
+  ],
+  [
+   3,
+   4,
+   3,
+   1
+  ],
+  [
+   0,
+   3,
+   4,
+   1
+  ],
+  [
+   3,
+   0,
+   1,
+   2
+  ],
+  [
+   4,
+   0,
+   1,
+   2
+  ],
+  [
+   0,
+   3,
+   1,
+   2
+  ],
+  [
+   4,
+   3,
+   1,
+   2
+  ],
+  [
+   3,
+   4,
+   1,
+   2
+  ],
+  [
+   3,
+   4,
+   3,
+   2
+  ],
+  [
+   0,
+   3,
+   4,
+   2
+  ],
+  [
+   0,
+   3,
+   4,
+   3
+  ],
+  [
+   1,
+   0,
+   3,
+   4
+  ],
+  [
+   1,
+   2,
+   0,
+   1,
+   0
+  ],
+  [
+   3,
+   2,
+   0,
+   1,
+   0
+  ],
+  [
+   4,
+   2,
+   0,
+   1,
+   0
+  ],
+  [
+   4,
+   3,
+   0,
+   1,
+   0
+  ],
+  [
+   3,
+   4,
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   1,
+   2,
+   1,
+   0
+  ],
+  [
+   4,
+   1,
+   2,
+   1,
+   0
+  ],
+  [
+   3,
+   4,
+   2,
+   1,
+   0
+  ],
+  [
+   0,
+   3,
+   4,
+   1,
+   0
+  ],
+  [
+   3,
+   0,
+   1,
+   2,
+   0
+  ],
+  [
+   4,
+   0,
+   1,
+   2,
+   0
+  ],
+  [
+   3,
+   4,
+   1,
+   2,
+   0
+  ],
+  [
+   0,
+   3,
+   4,
+   2,
+   0
+  ],
+  [
+   1,
+   0,
+   3,
+   4,
+   0
+  ],
+  [
+   0,
+   1,
+   2,
+   0,
+   1
+  ],
+  [
+   3,
+   1,
+   2,
+   0,
+   1
+  ],
+  [
+   4,
+   1,
+   2,
+   0,
+   1
+  ],
+  [
+   0,
+   3,
+   2,
+   0,
+   1
+  ],
+  [
+   4,
+   3,
+   2,
+   0,
+   1
+  ],
+  [
+   3,
+   4,
+   2,
+   0,
+   1
+  ],
+  [
+   4,
+   0,
+   3,
+   0,
+   1
+  ],
+  [
+   3,
+   4,
+   3,
+   0,
+   1
+  ],
+  [
+   0,
+   3,
+   4,
+   0,
+   1
+  ],
+  [
+   3,
+   0,
+   1,
+   2,
+   1
+  ],
+  [
+   4,
+   0,
+   1,
+   2,
+   1
+  ],
+  [
+   0,
+   3,
+   1,
+   2,
+   1
+  ],
+  [
+   4,
+   3,
+   1,
+   2,
+   1
+  ],
+  [
+   3,
+   4,
+   1,
+   2,
+   1
+  ],
+  [
+   1,
+   0,
+   3,
+   2,
+   1
+  ],
+  [
+   4,
+   0,
+   3,
+   2,
+   1
+  ],
+  [
+   3,
+   4,
+   3,
+   2,
+   1
+  ],
+  [
+   0,
+   3,
+   4,
+   2,
+   1
+  ],
+  [
+   3,
+   4,
+   0,
+   3,
+   1
+  ],
+  [
+   0,
+   3,
+   4,
+   3,
+   1
+  ],
+  [
+   1,
+   0,
+   3,
+   4,
+   1
+  ],
+  [
+   0,
+   3,
+   0,
+   1,
+   2
+  ],
+  [
+   4,
+   3,
+   0,
+   1,
+   2
+  ],
+  [
+   3,
+   4,
+   0,
+   1,
+   2
+  ],
+  [
+   4,
+   0,
+   3,
+   1,
+   2
+  ],
+  [
+   3,
+   4,
+   3,
+   1,
+   2
+  ],
+  [
+   0,
+   3,
+   4,
+   1,
+   2
+  ],
+  [
+   0,
+   3,
+   4,
+   3,
+   2
+  ],
+  [
+   1,
+   0,
+   3,
+   4,
+   2
+  ],
+  [
+   1,
+   0,
+   3,
+   4,
+   3
+  ],
+  [
+   2,
+   1,
+   0,
+   3,
+   4
+  ],
+  [
+   0,
+   1,
+   2,
+   0,
+   1,
+   0
+  ],
+  [
+   3,
+   1,
+   2,
+   0,
+   1,
+   0
+  ],
+  [
+   4,
+   1,
+   2,
+   0,
+   1,
+   0
+  ],
+  [
+   4,
+   3,
+   2,
+   0,
+   1,
+   0
+  ],
+  [
+   3,
+   4,
+   2,
+   0,
+   1,
+   0
+  ],
+  [
+   3,
+   4,
+   3,
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   3,
+   4,
+   0,
+   1,
+   0
+  ],
+  [
+   3,
+   0,
+   1,
+   2,
+   1,
+   0
+  ],
+  [
+   4,
+   0,
+   1,
+   2,
+   1,
+   0
+  ],
+  [
+   3,
+   4,
+   1,
+   2,
+   1,
+   0
+  ],
+  [
+   0,
+   3,
+   4,
+   2,
+   1,
+   0
+  ],
+  [
+   1,
+   0,
+   3,
+   4,
+   1,
+   0
+  ],
+  [
+   3,
+   0,
+   1,
+   2,
+   0,
+   1
+  ],
+  [
+   4,
+   0,
+   1,
+   2,
+   0,
+   1
+  ],
+  [
+   0,
+   3,
+   1,
+   2,
+   0,
+   1
+  ],
+  [
+   4,
+   3,
+   1,
+   2,
+   0,
+   1
+  ],
+  [
+   3,
+   4,
+   1,
+   2,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   3,
+   2,
+   0,
+   1
+  ],
+  [
+   4,
+   0,
+   3,
+   2,
+   0,
+   1
+  ],
+  [
+   3,
+   4,
+   3,
+   2,
+   0,
+   1
+  ],
+  [
+   0,
+   3,
+   4,
+   2,
+   0,
+   1
+  ],
+  [
+   3,
+   4,
+   0,
+   3,
+   0,
+   1
+  ],
+  [
+   0,
+   3,
+   4,
+   3,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   3,
+   4,
+   0,
+   1
+  ],
+  [
+   0,
+   3,
+   0,
+   1,
+   2,
+   1
+  ],
+  [
+   1,
+   0,
+   3,
+   1,
+   2,
+   1
+  ],
+  [
+   4,
+   0,
+   3,
+   1,
+   2,
+   1
+  ],
+  [
+   3,
+   4,
+   3,
+   1,
+   2,
+   1
+  ],
+  [
+   4,
+   1,
+   0,
+   3,
+   2,
+   1
+  ],
+  [
+   3,
+   4,
+   0,
+   3,
+   2,
+   1
+  ],
+  [
+   0,
+   3,
+   4,
+   3,
+   2,
+   1
+  ],
+  [
+   0,
+   3,
+   4,
+   0,
+   3,
+   1
+  ],
+  [
+   1,
+   0,
+   3,
+   4,
+   3,
+   1
+  ],
+  [
+   4,
+   0,
+   3,
+   0,
+   1,
+   2
+  ],
+  [
+   3,
+   4,
+   0,
+   3,
+   1,
+   2
+  ],
+  [
+   0,
+   3,
+   4,
+   3,
+   1,
+   2
+  ],
+  [
+   1,
+   0,
+   3,
+   4,
+   3,
+   2
+  ],
+  [
+   2,
+   1,
+   0,
+   3,
+   4,
+   3
+  ],
+  [
+   0,
+   3,
+   1,
+   2,
+   0,
+   1,
+   0
+  ],
+  [
+   4,
+   3,
+   1,
+   2,
+   0,
+   1,
+   0
+  ],
+  [
+   3,
+   4,
+   3,
+   2,
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   3,
+   4,
+   3,
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   3,
+   0,
+   1,
+   2,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   3,
+   1,
+   2,
+   0,
+   1
+  ],
+  [
+   4,
+   0,
+   3,
+   1,
+   2,
+   0,
+   1
+  ],
+  [
+   3,
+   4,
+   3,
+   1,
+   2,
+   0,
+   1
+  ],
+  [
+   4,
+   1,
+   0,
+   3,
+   2,
+   0,
+   1
+  ],
+  [
+   3,
+   4,
+   0,
+   3,
+   2,
+   0,
+   1
+  ],
+  [
+   0,
+   3,
+   4,
+   3,
+   2,
+   0,
+   1
+  ],
+  [
+   0,
+   3,
+   4,
+   0,
+   3,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   3,
+   4,
+   3,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   3,
+   0,
+   1,
+   2,
+   1
+  ],
+  [
+   4,
+   1,
+   0,
+   3,
+   1,
+   2,
+   1
+  ],
+  [
+   3,
+   4,
+   1,
+   0,
+   3,
+   2,
+   1
+  ],
+  [
+   0,
+   3,
+   4,
+   0,
+   3,
+   2,
+   1
+  ],
+  [
+   1,
+   0,
+   3,
+   4,
+   0,
+   3,
+   1
+  ],
+  [
+   1,
+   0,
+   3,
+   0,
+   1,
+   2,
+   0,
+   1
+  ],
+  [
+   4,
+   1,
+   0,
+   3,
+   1,
+   2,
+   0,
+   1
+  ],
+  [
+   3,
+   4,
+   1,
+   0,
+   3,
+   2,
+   0,
+   1
+  ],
+  [
+   0,
+   3,
+   4,
+   0,
+   3,
+   2,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   3,
+   4,
+   0,
+   3,
+   0,
+   1
+  ]
+ ],
+ "selected": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  9,
+  10,
+  12,
+  15,
+  16,
+  17,
+  21
+ ],
+ "transforms": [
+  4177,
+  1105,
+  65,
+  12305,
+  12336,
+  2335,
+  4185,
+  3100,
+  2959,
+  1044,
+  323,
+  2461,
+  10719,
+  339
+ ],
+ "truth": [
+  10518,
+  6682,
+  9036,
+  41298,
+  828,
+  24854,
+  19018,
+  37522,
+  21018,
+  5004,
+  9156,
+  2406,
+  12620,
+  41304,
+  1008,
+  9554,
+  12348,
+  17204,
+  18822,
+  34438,
+  22602,
+  51400,
+  5778,
+  23058,
+  5064,
+  39174,
+  12940,
+  10644,
+  33126,
+  12740,
+  2730,
+  24678,
+  6500,
+  37524,
+  2544,
+  9560,
+  12528,
+  1904,
+  14388,
+  17208,
+  34122,
+  49932,
+  26758,
+  35980,
+  38022,
+  23112,
+  51396,
+  19656,
+  38418,
+  26898,
+  18834,
+  39234,
+  13000,
+  43530,
+  26118,
+  38950,
+  6744,
+  33084,
+  24980,
+  33450,
+  9318,
+  37220,
+  20650,
+  25188,
+  10920,
+  37014,
+  5780,
+  2800,
+  24816,
+  3440,
+  45168,
+  1968,
+  14392,
+  6498,
+  34074,
+  4032,
+  42058,
+  15372,
+  49708,
+  35916,
+  50316,
+  38532,
+  27012,
+  49356,
+  19652,
+  52296,
+  42258,
+  13128,
+  19026,
+  49944,
+  26770,
+  43650,
+  26178,
+  39010,
+  21770,
+  17958,
+  43050,
+  6234,
+  21080,
+  33340,
+  9276,
+  49460,
+  34986,
+  5290,
+  9828,
+  41640,
+  64000,
+  20904,
+  10914,
+  41050,
+  1686,
+  37910,
+  20720,
+  57456,
+  3760,
+  45232,
+  3552,
+  25186,
+  37158,
+  34326,
+  3984,
+  42010,
+  61632,
+  3808,
+  7212,
+  49452,
+  3276,
+  50252,
+  52356,
+  42312,
+  13188,
+  16986,
+  22610,
+  49940,
+  15384,
+  49720,
+  43656,
+  21890,
+  18018,
+  43170,
+  24320,
+  17706,
+  41514,
+  10390,
+  34918,
+  5180,
+  11316,
+  17578,
+  48640,
+  5544,
+  63744,
+  20898,
+  1370,
+  61520,
+  53424,
+  57568,
+  9766,
+  3920,
+  61584,
+  53472,
+  11308,
+  16790,
+  39236,
+  15380,
+  7224,
+  21896,
+  55040,
+  17826,
+  28416,
+  5418,
+  8908,
+  17510,
+  60928,
+  48384,
+  62208,
+  4556,
+  26180,
+  56576,
+  59136,
+  16128
+ ]
+}

@@ -1,0 +1,384 @@
+{
+ "cases": {
+  "loop": {
+   "columns": [
+    2
+   ],
+   "observed": [
+    0,
+    2
+   ],
+   "path": "1000",
+   "rank": 1
+  },
+  "pad": {
+   "columns": [
+    19,
+    22,
+    21,
+    16
+   ],
+   "observed": [
+    0,
+    19,
+    22,
+    5,
+    21,
+    6,
+    3,
+    16,
+    16,
+    3,
+    6,
+    21,
+    5,
+    22,
+    19,
+    0
+   ],
+   "path": "11110111101000110100010101010",
+   "rank": 3
+  },
+  "square": {
+   "columns": [
+    19,
+    22,
+    28,
+    25
+   ],
+   "observed": [
+    0,
+    19,
+    22,
+    5,
+    28,
+    15,
+    10,
+    25,
+    25,
+    10,
+    15,
+    28,
+    5,
+    22,
+    19,
+    0
+   ],
+   "path": "1111011111101101011000110100010101010",
+   "rank": 3
+  },
+  "triangle": {
+   "columns": [
+    11,
+    14,
+    13
+   ],
+   "observed": [
+    0,
+    11,
+    14,
+    5,
+    13,
+    6,
+    3,
+    8
+   ],
+   "path": "11101111010001101000101010",
+   "rank": 3
+  },
+  "triple": {
+   "columns": [
+    7,
+    7,
+    7
+   ],
+   "observed": [
+    0,
+    7,
+    7,
+    0,
+    7,
+    0,
+    0,
+    7
+   ],
+   "path": "1110111000101101000100",
+   "rank": 1
+  }
+ },
+ "native": {
+  "cost": {
+   "bytes": 2775,
+   "change": 0,
+   "checker": 0,
+   "compare": 0,
+   "other": 86,
+   "produce": 0,
+   "turn": 0
+  },
+  "judgments": [
+   {
+    "evidence": {
+     "formula": "other(read(2), change(read(0), other(other(bit(1), read(2)), read(2))))",
+     "status": "derived",
+     "tree_change_cost": 1
+    },
+    "goal": "derive(domain=16, reads=3)",
+    "head": "derive",
+    "index": 0,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "attained_classes": 8,
+     "decoder": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       7,
+       7
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=16)",
+    "head": "covers",
+    "index": 1,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=16)",
+    "head": "force",
+    "index": 2,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "formula": "other(read(3), change(read(0), other(other(bit(1), read(3)), read(3))))",
+     "status": "derived",
+     "tree_change_cost": 1
+    },
+    "goal": "derive(domain=16, reads=4)",
+    "head": "derive",
+    "index": 3,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "answers": [
+      0,
+      15
+     ],
+     "collision": [
+      0,
+      15
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=16)",
+    "head": "covers",
+    "index": 4,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=16)",
+    "head": "force",
+    "index": 5,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "formula": "other(other(read(2), change(read(1), other(other(bit(1), read(2)), read(2)))), change(read(0), other(other(other(bit(1), read(2)), change(read(1), other(read(2), other(bit(1), read(2))))), other(read(2), change(read(1), other(other(bit(1), read(2)), read(2)))))))",
+     "status": "derived",
+     "tree_change_cost": 4
+    },
+    "goal": "derive(domain=16, reads=3)",
+    "head": "derive",
+    "index": 6,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "answers": [
+      0,
+      3
+     ],
+     "collision": [
+      0,
+      3
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 4
+    },
+    "goal": "covers(domain=16)",
+    "head": "covers",
+    "index": 7,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=16)",
+    "head": "force",
+    "index": 8,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "formula": "other(read(2), change(read(0), other(other(bit(1), read(2)), read(2))))",
+     "status": "derived",
+     "tree_change_cost": 1
+    },
+    "goal": "derive(domain=16, reads=4)",
+    "head": "derive",
+    "index": 9,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "answers": [
+      0,
+      15
+     ],
+     "collision": [
+      0,
+      15
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=16)",
+    "head": "covers",
+    "index": 10,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=16)",
+    "head": "force",
+    "index": 11,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "formula": "bit(0)",
+     "status": "derived",
+     "tree_change_cost": 0
+    },
+    "goal": "derive(domain=16, reads=1)",
+    "head": "derive",
+    "index": 12,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "attained_classes": 2,
+     "decoder": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=16)",
+    "head": "covers",
+    "index": 13,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=16)",
+    "head": "force",
+    "index": 14,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "sha256": "ac64bf6b2d0faac6dd406dfebda3374ec2201da0c83087015e9bce93a79bd49e"
+ }
+}

@@ -1,0 +1,56 @@
+// Obelisk Clockless QDI Dual-Rail Production Rule Set (.prs) — model Discovered
+// Ontology: (0,0)=spacer (no state), (1,0)=true differential, (0,1)=false differential; (1,1)=forbidden
+
+// --- QDI DUAL-RAIL BLOCK j1 (outputs: ["j1_w16"]) ---
+j1_w1.f -> j1_w4.t+
+~j1_w1.f -> j1_w4.t-
+j1_w1.t -> j1_w4.f+
+~j1_w1.t -> j1_w4.f-
+(j1_w0.t & j1_w3.f) | (j1_w0.f & j1_w3.t) -> j1_w5.t+
+~j1_w0.t & ~j1_w0.f & ~j1_w3.t & ~j1_w3.f -> j1_w5.t-
+(j1_w0.t & j1_w3.t) | (j1_w0.f & j1_w3.f) -> j1_w5.f+
+~j1_w0.t & ~j1_w0.f & ~j1_w3.t & ~j1_w3.f -> j1_w5.f-
+j1_w4.t & j1_w5.t -> j1_w6.t+
+~j1_w4.t & ~j1_w5.t -> j1_w6.t-
+(j1_w4.f & j1_w5.t) | (j1_w4.f & j1_w5.f) | (j1_w4.t & j1_w5.f) -> j1_w6.f+
+~j1_w4.t & ~j1_w4.f & ~j1_w5.t & ~j1_w5.f -> j1_w6.f-
+(j1_w0.t & j1_w3.f) | (j1_w0.f & j1_w3.t) -> j1_w7.t+
+~j1_w0.t & ~j1_w0.f & ~j1_w3.t & ~j1_w3.f -> j1_w7.t-
+(j1_w0.t & j1_w3.t) | (j1_w0.f & j1_w3.f) -> j1_w7.f+
+~j1_w0.t & ~j1_w0.f & ~j1_w3.t & ~j1_w3.f -> j1_w7.f-
+(j1_w7.t & j1_w6.f) | (j1_w7.f & j1_w6.t) -> j1_w8.t+
+~j1_w7.t & ~j1_w7.f & ~j1_w6.t & ~j1_w6.f -> j1_w8.t-
+(j1_w7.t & j1_w6.t) | (j1_w7.f & j1_w6.f) -> j1_w8.f+
+~j1_w7.t & ~j1_w7.f & ~j1_w6.t & ~j1_w6.f -> j1_w8.f-
+(j1_w0.t & j1_w2.f) | (j1_w0.f & j1_w2.t) -> j1_w9.t+
+~j1_w0.t & ~j1_w0.f & ~j1_w2.t & ~j1_w2.f -> j1_w9.t-
+(j1_w0.t & j1_w2.t) | (j1_w0.f & j1_w2.f) -> j1_w9.f+
+~j1_w0.t & ~j1_w0.f & ~j1_w2.t & ~j1_w2.f -> j1_w9.f-
+(j1_w9.t & j1_w3.f) | (j1_w9.f & j1_w3.t) -> j1_w10.t+
+~j1_w9.t & ~j1_w9.f & ~j1_w3.t & ~j1_w3.f -> j1_w10.t-
+(j1_w9.t & j1_w3.t) | (j1_w9.f & j1_w3.f) -> j1_w10.f+
+~j1_w9.t & ~j1_w9.f & ~j1_w3.t & ~j1_w3.f -> j1_w10.f-
+j1_w10.f -> j1_w11.t+
+~j1_w10.f -> j1_w11.t-
+j1_w10.t -> j1_w11.f+
+~j1_w10.t -> j1_w11.f-
+j1_w8.t & j1_w11.t -> j1_w12.t+
+~j1_w8.t & ~j1_w11.t -> j1_w12.t-
+(j1_w8.f & j1_w11.t) | (j1_w8.f & j1_w11.f) | (j1_w8.t & j1_w11.f) -> j1_w12.f+
+~j1_w8.t & ~j1_w8.f & ~j1_w11.t & ~j1_w11.f -> j1_w12.f-
+(j1_w0.t & j1_w1.f) | (j1_w0.f & j1_w1.t) -> j1_w13.t+
+~j1_w0.t & ~j1_w0.f & ~j1_w1.t & ~j1_w1.f -> j1_w13.t-
+(j1_w0.t & j1_w1.t) | (j1_w0.f & j1_w1.f) -> j1_w13.f+
+~j1_w0.t & ~j1_w0.f & ~j1_w1.t & ~j1_w1.f -> j1_w13.f-
+(j1_w13.t & j1_w2.f) | (j1_w13.f & j1_w2.t) -> j1_w14.t+
+~j1_w13.t & ~j1_w13.f & ~j1_w2.t & ~j1_w2.f -> j1_w14.t-
+(j1_w13.t & j1_w2.t) | (j1_w13.f & j1_w2.f) -> j1_w14.f+
+~j1_w13.t & ~j1_w13.f & ~j1_w2.t & ~j1_w2.f -> j1_w14.f-
+(j1_w14.t & j1_w3.f) | (j1_w14.f & j1_w3.t) -> j1_w15.t+
+~j1_w14.t & ~j1_w14.f & ~j1_w3.t & ~j1_w3.f -> j1_w15.t-
+(j1_w14.t & j1_w3.t) | (j1_w14.f & j1_w3.f) -> j1_w15.f+
+~j1_w14.t & ~j1_w14.f & ~j1_w3.t & ~j1_w3.f -> j1_w15.f-
+(j1_w15.t & j1_w12.f) | (j1_w15.f & j1_w12.t) -> j1_w16.t+
+~j1_w15.t & ~j1_w15.f & ~j1_w12.t & ~j1_w12.f -> j1_w16.t-
+(j1_w15.t & j1_w12.t) | (j1_w15.f & j1_w12.f) -> j1_w16.f+
+~j1_w15.t & ~j1_w15.f & ~j1_w12.t & ~j1_w12.f -> j1_w16.f-
