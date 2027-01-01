@@ -1,0 +1,18 @@
+model Carry { case [aa,ab,ac,ba,bb,bc,ca,cb,cc] }
+read hitLeft = [0,0,0,0,0,0,1,1,1]
+read hitRight = [0,0,1,0,0,1,0,0,1]
+read unlike = other(hitLeft,hitRight)
+read exceptional = [0,0,0,0,0,0,0,0,1]
+read indicator = change(hitLeft,hitRight)
+read errorRead = other(indicator,exceptional)
+read suppliedAll = [1,1,1,1,1,1,1,1,1]
+prove force(suppliedAll,1,errorRead,0)
+refute covers(hitLeft,exceptional)
+refute covers(hitRight,exceptional)
+prove force(unlike,0,exceptional,"free")
+prove force(unlike,1,exceptional,0)
+refute covers(unlike,exceptional)
+prove covers([unlike,hitLeft],exceptional)
+prove derive([unlike,hitLeft],exceptional)
+prove covers([hitLeft,hitRight],exceptional)
+prove covers([unlike,hitLeft],[hitLeft,hitRight])
