@@ -22,12 +22,17 @@ article:last-child{font-size:13.25px;line-height:1.33}
 '''
 out='<meta charset="utf-8"><title>Integration 27 · What a reversible device has to remember</title><style>'+theme+'</style>'
 for p in [Path('README.md')]+sorted(Path('.').glob('0*.md')):
-    s=p.read_text()
+    s=p.read_text().replace(' · [Paper](figures/Report.pdf)','')
     if len(sys.argv)>2:
         base='https://github.com/WILLxORxBILLY/obelisk-everything/blob/'+sys.argv[2]+'/new/integration/report-27/'
         s=re.sub(r'\]\((?!https://)([^)]+)\)',lambda m:']('+urljoin(base,m[1])+')',s)
     s=subprocess.check_output(['pandoc','-f','markdown-implicit_figures','--mathml','-t','html'],input=s,text=True)
-    out+='<article>' +s+'</article>'
+    if p.name in ('01-limits.md','02-execution.md'):
+        plates=['01-contact.png','02-geometry.png'] if p.name.startswith('01') else ['03-parity.png']
+        for plate in plates:
+            blob=base64.b64encode((Path('figures')/plate).read_bytes()).decode()
+            s+='<img style="height:auto;width:91%;display:block;margin:12px auto" src="data:image/png;base64,'+blob+'">'
+    out+='<article>'  +s+'</article>'
 with sync_playwright()as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM',shutil.which('chromium')),args=['--no-sandbox'])
     a=b.new_page(offline=True,viewport={'width':655,'height':980})
