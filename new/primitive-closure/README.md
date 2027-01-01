@@ -27,7 +27,7 @@ Let a and v act on one thing x, in either order.
 **Three acts can** [Pusey session: `ThreeHits.one_way_or_the_other`, step 282; written again here in `native/Three.obl` and `replay.py`]. Let a, b, c be other to each other, and x other to a and c and silent to b. Then a, b, c and c, b, a can both be done. Both end at the same meaning. The words are opposite.
 - *On the real rank-eight square:* from 39, the acts 14, 11, 32 go 41, 34, 2. The acts 32, 11, 14 go 7, 12, 2.
 - *When:* just when the actors have an odd ring. If they fall in two colours, and only different colours are other, no number of acts leaves a minus. [Step 282. Checked here with separate code, on all 52 graphs of one to five actors, each actor up to two to four times.]
-- *It is a possibility, not a must.* Nothing forces such a ring to be there, or both orders to come.
+- *For residents that stay as they are, it is a possibility, not a must.* Nothing forces such a ring to be there, or both orders to come. *Among made things it is otherwise* (corrected in round 48, [new/own-past](../own-past/README.md)): u, v and [u, v] are such a ring after one act, and where each two meet in both orders, both ways come.
 
 So with two acts the minus of the contact proofs comes from the literal sum (x + y)/√2, which those proofs state as a condition. With three acts a native minus needs no sum. On Origin's two real squares the actors are silent to each other, so the two orders have one native word there [`native/Square8.obl`, `native/Square6.obl`]. A whole lap leaves only the squares of the two actors, and nothing of the order [`Audit47.a_lap`]; on the star below that is +1.
 
