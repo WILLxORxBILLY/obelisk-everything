@@ -1,0 +1,29 @@
+# The five supplied match bits and the choice of first three are external.
+model Majority { case [s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16,s17,s18,s19,s20,s21,s22,s23,s24,s25,s26,s27,s28,s29,s30,s31] }
+read a = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read b = [1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0]
+read c = [1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0]
+read d = [1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0]
+read e = [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0]
+read live = [1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0]
+read heavy = [1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read yes = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read ab = other(a,b)
+read ac = other(a,c)
+read both = change(ab,ac)
+read selected = other(a,both)
+read parity = other(ab,c)
+read large = change(selected,parity)
+read loss = other(selected,live)
+read errorRead = other(large,heavy)
+prove force(yes,1,loss,0)
+prove force(yes,1,errorRead,0)
+prove force(large,1,selected,1)
+prove force(selected,1,large,"free")
+prove covers([a,b,c],[selected,large])
+refute covers([a,b,d,e],selected)
+refute covers([a,c,d,e],selected)
+refute covers([b,c,d,e],selected)
+refute covers([ab,ac],selected)
+refute covers(selected,large)
+refute covers(large,selected)
