@@ -317,6 +317,15 @@ Full text: `new/which-class/README.md`; replay `new/which-class/replay.sh`. Audi
 - **Such a rule is not enough for an even share.** By size the share of things of even size moves by a quarter or more at each step for ever, in every net where each start item is other to some start item (`AuditClock.by_size_swings`).
 - **Which class and which order stay two questions.** One run goes by more than one clock (`AuditClock.one_run_two_clocks`). At which moments one looks is left. And what one thing has behind it is never all things up to some depth or size (`no_past_is_a_class`).
 
+## A reading that goes by meanings only, and names nothing, is everything, and flat (Jan 1, Lincoln session; asked by the framework session, after run 82)
+
+Full text: `new/twins/README.md`; replay `new/twins/replay.sh`. Audited by a separate agent before it was published. Each reading here has the makers of whatever it has.
+- **Having the parts forces no twins.** A reading can hold one of each two and leave no two out (`Twins.a_pick`, any net). How many a typical past holds is a count (step 326). A thread is closed under parts, and has no ring.
+- **What does force them:** if whether [u, v] is held hangs on what the two mean only, and is the same for any two others, both twins of all are held (`Twins.by_meaning_all_twins`), and the reading is all that can be made (`AuditTwins.by_meaning_it_is_all`). So to be a part, or to have a ring with a sign, a reading must go by how things were made, or not treat any two others alike.
+- **No names by itself** forces just the twins of two things that a renaming makes change places (`AuditTwins.no_names_any_net`).
+- **"In the whole there is no bend" rests on each order being an act of its own.** If each two are compared once, the whole has one sign for each ring; which one is the choice of who goes first, and that is put in (`Twins.the_whole_can_be_a_pick`, `AuditTwins.the_choice_is_free`).
+- **"An experience reads its own past" can be found wrong:** a past has one thing that all the rest went into (`AuditTwins.not_a_past`). If a world need only be lawful, each past is the whole of some world (`Twins.a_past_is_a_world`); if its acts go by depth, size or the level of step 302, no past of two acts or more is (`no_past_goes_by_a_clock`).
+
 ## What a thing has behind it (Jan 1, Pusey session, step 318)
 
 For problem 3, and for the audit's open point which class of things an experience reads.
