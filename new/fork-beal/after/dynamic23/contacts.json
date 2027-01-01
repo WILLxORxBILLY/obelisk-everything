@@ -1,0 +1,4275 @@
+{
+ "allEight": [
+  [
+   0,
+   135,
+   163,
+   135,
+   0,
+   132,
+   0,
+   164
+  ],
+  [
+   128,
+   164,
+   0,
+   135,
+   0,
+   132,
+   0,
+   164
+  ]
+ ],
+ "macros": [
+  "CBAAEBDDC",
+  "AACBEBDDC"
+ ],
+ "native": {
+  "cost": {
+   "bytes": 15001,
+   "change": 2,
+   "checker": 2,
+   "compare": 76,
+   "other": 26,
+   "produce": 352,
+   "turn": 206
+  },
+  "judgments": [
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=44)",
+    "head": "force",
+    "index": 0,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "status": "infeasible"
+    },
+    "goal": "force(fibre=1, domain=44)",
+    "head": "force",
+    "index": 1,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_false": 22,
+     "least_true": 0,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=44)",
+    "head": "force",
+    "index": 2,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "answers": [
+      1,
+      0
+     ],
+     "collision": [
+      3,
+      4
+     ],
+     "shared_record": 1,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=44)",
+    "head": "covers",
+    "index": 3,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "attained_classes": 16,
+     "decoder": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       8,
+       1
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       11,
+       0
+      ],
+      [
+       12,
+       0
+      ],
+      [
+       13,
+       0
+      ],
+      [
+       14,
+       1
+      ],
+      [
+       15,
+       0
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=44)",
+    "head": "covers",
+    "index": 4,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "formula": "other(other(other(read(3), change(read(2), other(other(bit(1), read(3)), read(3)))), change(read(1), other(other(other(bit(1), read(3)), change(read(2), other(bit(0), other(bit(1), read(3))))), other(read(3), change(read(2), other(other(bit(1), read(3)), read(3))))))), change(read(0), other(other(other(other(bit(1), read(3)), change(read(2), other(read(3), other(bit(1), read(3))))), change(read(1), other(other(read(3), change(read(2), other(bit(0), read(3)))), other(other(bit(1), read(3)), change(read(2), other(read(3), other(bit(1), read(3)))))))), other(other(read(3), change(read(2), other(other(bit(1), read(3)), read(3)))), change(read(1), other(other(other(bit(1), read(3)), change(read(2), other(bit(0), other(bit(1), read(3))))), other(read(3), change(read(2), other(other(bit(1), read(3)), read(3))))))))))",
+     "status": "derived",
+     "tree_change_cost": 13
+    },
+    "goal": "derive(domain=44, reads=4)",
+    "head": "derive",
+    "index": 5,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "budget": 1,
+     "reason": "shared_budget_insufficient"
+    },
+    "goal": "build(|V|=4, |T|=1, budget=1)",
+    "head": "build",
+    "index": 6,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   }
+  ],
+  "sha256": "8857da192473a5d801b5569f047244961339990e94eb20d9686168457448cd2c"
+ },
+ "one": [
+  [
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1
+  ],
+  [
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1
+  ]
+ ],
+ "walks": {
+  "AACBEBDDC": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 2432,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 2499,
+    "read": 0,
+    "slot": 3
+   },
+   {
+    "actor": 135,
+    "letter": "B",
+    "post": 163,
+    "pre": 195,
+    "profile": 30,
+    "raw": 2467,
+    "read": 1,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 163,
+    "pre": 163,
+    "profile": 0,
+    "raw": 3491,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 195,
+    "pre": 163,
+    "profile": 0,
+    "raw": 3779,
+    "read": 0,
+    "slot": 6
+   },
+   {
+    "actor": 132,
+    "letter": "D",
+    "post": 160,
+    "pre": 195,
+    "profile": 33,
+    "raw": 3744,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 195,
+    "pre": 160,
+    "profile": 0,
+    "raw": 3267,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "AACDEDBBC": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 2432,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 2499,
+    "read": 0,
+    "slot": 3
+   },
+   {
+    "actor": 132,
+    "letter": "D",
+    "post": 160,
+    "pre": 195,
+    "profile": 33,
+    "raw": 2464,
+    "read": 1,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 160,
+    "pre": 160,
+    "profile": 0,
+    "raw": 3488,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 195,
+    "pre": 160,
+    "profile": 0,
+    "raw": 4035,
+    "read": 0,
+    "slot": 6
+   },
+   {
+    "actor": 135,
+    "letter": "B",
+    "post": 163,
+    "pre": 195,
+    "profile": 30,
+    "raw": 4003,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 195,
+    "pre": 163,
+    "profile": 0,
+    "raw": 3267,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "ABBAECDDC": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 196,
+    "pre": 164,
+    "profile": 0,
+    "raw": 196,
+    "read": 0,
+    "slot": 2
+   },
+   {
+    "actor": 128,
+    "letter": "B",
+    "post": 164,
+    "pre": 196,
+    "profile": 104,
+    "raw": 932,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 2688,
+    "read": 1,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 128,
+    "pre": 128,
+    "profile": 0,
+    "raw": 3712,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 3779,
+    "read": 0,
+    "slot": 6
+   },
+   {
+    "actor": 132,
+    "letter": "D",
+    "post": 160,
+    "pre": 195,
+    "profile": 33,
+    "raw": 3744,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 195,
+    "pre": 160,
+    "profile": 0,
+    "raw": 3267,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "ABBDECADC": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 196,
+    "pre": 164,
+    "profile": 0,
+    "raw": 196,
+    "read": 0,
+    "slot": 2
+   },
+   {
+    "actor": 128,
+    "letter": "B",
+    "post": 164,
+    "pre": 196,
+    "profile": 104,
+    "raw": 932,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 199,
+    "pre": 164,
+    "profile": 0,
+    "raw": 967,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 199,
+    "pre": 199,
+    "profile": 0,
+    "raw": 1991,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 160,
+    "letter": "C",
+    "post": 132,
+    "pre": 199,
+    "profile": 250,
+    "raw": 1668,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 132,
+    "letter": "A",
+    "post": 160,
+    "pre": 132,
+    "profile": 33,
+    "raw": 1696,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 195,
+    "pre": 160,
+    "profile": 0,
+    "raw": 1219,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 1408,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "ABBDECCDA": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 196,
+    "pre": 164,
+    "profile": 0,
+    "raw": 196,
+    "read": 0,
+    "slot": 2
+   },
+   {
+    "actor": 128,
+    "letter": "B",
+    "post": 164,
+    "pre": 196,
+    "profile": 104,
+    "raw": 932,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 199,
+    "pre": 164,
+    "profile": 0,
+    "raw": 967,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 199,
+    "pre": 199,
+    "profile": 0,
+    "raw": 1991,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 160,
+    "letter": "C",
+    "post": 132,
+    "pre": 199,
+    "profile": 250,
+    "raw": 1668,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 199,
+    "pre": 132,
+    "profile": 0,
+    "raw": 1735,
+    "read": 0,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "D",
+    "post": 164,
+    "pre": 199,
+    "profile": 104,
+    "raw": 1188,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "ABBDEDACC": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 196,
+    "pre": 164,
+    "profile": 0,
+    "raw": 196,
+    "read": 0,
+    "slot": 2
+   },
+   {
+    "actor": 128,
+    "letter": "B",
+    "post": 164,
+    "pre": 196,
+    "profile": 104,
+    "raw": 932,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 199,
+    "pre": 164,
+    "profile": 0,
+    "raw": 967,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 199,
+    "pre": 199,
+    "profile": 0,
+    "raw": 1991,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 128,
+    "letter": "D",
+    "post": 164,
+    "pre": 199,
+    "profile": 104,
+    "raw": 1444,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 3200,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 3267,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "ABCAEBDDC": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 196,
+    "pre": 164,
+    "profile": 0,
+    "raw": 196,
+    "read": 0,
+    "slot": 2
+   },
+   {
+    "actor": 163,
+    "letter": "C",
+    "post": 135,
+    "pre": 196,
+    "profile": 197,
+    "raw": 391,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 135,
+    "letter": "A",
+    "post": 163,
+    "pre": 135,
+    "profile": 30,
+    "raw": 419,
+    "read": 1,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 163,
+    "pre": 163,
+    "profile": 0,
+    "raw": 1443,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 195,
+    "pre": 163,
+    "profile": 0,
+    "raw": 1731,
+    "read": 0,
+    "slot": 6
+   },
+   {
+    "actor": 132,
+    "letter": "D",
+    "post": 160,
+    "pre": 195,
+    "profile": 33,
+    "raw": 1696,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 195,
+    "pre": 160,
+    "profile": 0,
+    "raw": 1219,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 1408,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "ABCCEBDDA": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 196,
+    "pre": 164,
+    "profile": 0,
+    "raw": 196,
+    "read": 0,
+    "slot": 2
+   },
+   {
+    "actor": 163,
+    "letter": "C",
+    "post": 135,
+    "pre": 196,
+    "profile": 197,
+    "raw": 391,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 196,
+    "pre": 135,
+    "profile": 0,
+    "raw": 452,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 196,
+    "pre": 196,
+    "profile": 0,
+    "raw": 1476,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 128,
+    "letter": "B",
+    "post": 164,
+    "pre": 196,
+    "profile": 104,
+    "raw": 1700,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 199,
+    "pre": 164,
+    "profile": 0,
+    "raw": 1735,
+    "read": 0,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "D",
+    "post": 164,
+    "pre": 199,
+    "profile": 104,
+    "raw": 1188,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "ABCDEBADC": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 196,
+    "pre": 164,
+    "profile": 0,
+    "raw": 196,
+    "read": 0,
+    "slot": 2
+   },
+   {
+    "actor": 163,
+    "letter": "C",
+    "post": 135,
+    "pre": 196,
+    "profile": 197,
+    "raw": 391,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 228,
+    "pre": 135,
+    "profile": 0,
+    "raw": 484,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 228,
+    "pre": 228,
+    "profile": 0,
+    "raw": 1508,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 160,
+    "letter": "B",
+    "post": 132,
+    "pre": 228,
+    "profile": 250,
+    "raw": 3716,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 132,
+    "letter": "A",
+    "post": 160,
+    "pre": 132,
+    "profile": 33,
+    "raw": 3744,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 195,
+    "pre": 160,
+    "profile": 0,
+    "raw": 3267,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "ABCDEBCDA": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 196,
+    "pre": 164,
+    "profile": 0,
+    "raw": 196,
+    "read": 0,
+    "slot": 2
+   },
+   {
+    "actor": 163,
+    "letter": "C",
+    "post": 135,
+    "pre": 196,
+    "profile": 197,
+    "raw": 391,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 228,
+    "pre": 135,
+    "profile": 0,
+    "raw": 484,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 228,
+    "pre": 228,
+    "profile": 0,
+    "raw": 1508,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 160,
+    "letter": "B",
+    "post": 132,
+    "pre": 228,
+    "profile": 250,
+    "raw": 3716,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 199,
+    "pre": 132,
+    "profile": 0,
+    "raw": 3783,
+    "read": 0,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "D",
+    "post": 164,
+    "pre": 199,
+    "profile": 104,
+    "raw": 3236,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 1408,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "ABCDEDABC": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 196,
+    "pre": 164,
+    "profile": 0,
+    "raw": 196,
+    "read": 0,
+    "slot": 2
+   },
+   {
+    "actor": 163,
+    "letter": "C",
+    "post": 135,
+    "pre": 196,
+    "profile": 197,
+    "raw": 391,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 228,
+    "pre": 135,
+    "profile": 0,
+    "raw": 484,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 228,
+    "pre": 228,
+    "profile": 0,
+    "raw": 1508,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 163,
+    "letter": "D",
+    "post": 135,
+    "pre": 228,
+    "profile": 197,
+    "raw": 1927,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 135,
+    "letter": "A",
+    "post": 163,
+    "pre": 135,
+    "profile": 30,
+    "raw": 1955,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 195,
+    "pre": 163,
+    "profile": 0,
+    "raw": 1219,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 1408,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "ABCDEDCBA": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 196,
+    "pre": 164,
+    "profile": 0,
+    "raw": 196,
+    "read": 0,
+    "slot": 2
+   },
+   {
+    "actor": 163,
+    "letter": "C",
+    "post": 135,
+    "pre": 196,
+    "profile": 197,
+    "raw": 391,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 228,
+    "pre": 135,
+    "profile": 0,
+    "raw": 484,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 228,
+    "pre": 228,
+    "profile": 0,
+    "raw": 1508,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 163,
+    "letter": "D",
+    "post": 135,
+    "pre": 228,
+    "profile": 197,
+    "raw": 1927,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 196,
+    "pre": 135,
+    "profile": 0,
+    "raw": 1988,
+    "read": 0,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "B",
+    "post": 164,
+    "pre": 196,
+    "profile": 104,
+    "raw": 1188,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "ADCAEDBBC": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 199,
+    "pre": 164,
+    "profile": 0,
+    "raw": 199,
+    "read": 0,
+    "slot": 2
+   },
+   {
+    "actor": 160,
+    "letter": "C",
+    "post": 132,
+    "pre": 199,
+    "profile": 250,
+    "raw": 388,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 132,
+    "letter": "A",
+    "post": 160,
+    "pre": 132,
+    "profile": 33,
+    "raw": 416,
+    "read": 1,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 160,
+    "pre": 160,
+    "profile": 0,
+    "raw": 1440,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 195,
+    "pre": 160,
+    "profile": 0,
+    "raw": 1987,
+    "read": 0,
+    "slot": 6
+   },
+   {
+    "actor": 135,
+    "letter": "B",
+    "post": 163,
+    "pre": 195,
+    "profile": 30,
+    "raw": 1955,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 195,
+    "pre": 163,
+    "profile": 0,
+    "raw": 1219,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 1408,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "ADCBEBADC": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 199,
+    "pre": 164,
+    "profile": 0,
+    "raw": 199,
+    "read": 0,
+    "slot": 2
+   },
+   {
+    "actor": 160,
+    "letter": "C",
+    "post": 132,
+    "pre": 199,
+    "profile": 250,
+    "raw": 388,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 228,
+    "pre": 132,
+    "profile": 0,
+    "raw": 2532,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 228,
+    "pre": 228,
+    "profile": 0,
+    "raw": 3556,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 160,
+    "letter": "B",
+    "post": 132,
+    "pre": 228,
+    "profile": 250,
+    "raw": 1668,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 132,
+    "letter": "A",
+    "post": 160,
+    "pre": 132,
+    "profile": 33,
+    "raw": 1696,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 195,
+    "pre": 160,
+    "profile": 0,
+    "raw": 1219,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 1408,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "ADCBEBCDA": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 199,
+    "pre": 164,
+    "profile": 0,
+    "raw": 199,
+    "read": 0,
+    "slot": 2
+   },
+   {
+    "actor": 160,
+    "letter": "C",
+    "post": 132,
+    "pre": 199,
+    "profile": 250,
+    "raw": 388,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 228,
+    "pre": 132,
+    "profile": 0,
+    "raw": 2532,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 228,
+    "pre": 228,
+    "profile": 0,
+    "raw": 3556,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 160,
+    "letter": "B",
+    "post": 132,
+    "pre": 228,
+    "profile": 250,
+    "raw": 1668,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 199,
+    "pre": 132,
+    "profile": 0,
+    "raw": 1735,
+    "read": 0,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "D",
+    "post": 164,
+    "pre": 199,
+    "profile": 104,
+    "raw": 1188,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "ADCBEDABC": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 199,
+    "pre": 164,
+    "profile": 0,
+    "raw": 199,
+    "read": 0,
+    "slot": 2
+   },
+   {
+    "actor": 160,
+    "letter": "C",
+    "post": 132,
+    "pre": 199,
+    "profile": 250,
+    "raw": 388,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 228,
+    "pre": 132,
+    "profile": 0,
+    "raw": 2532,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 228,
+    "pre": 228,
+    "profile": 0,
+    "raw": 3556,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 163,
+    "letter": "D",
+    "post": 135,
+    "pre": 228,
+    "profile": 197,
+    "raw": 3975,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 135,
+    "letter": "A",
+    "post": 163,
+    "pre": 135,
+    "profile": 30,
+    "raw": 4003,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 195,
+    "pre": 163,
+    "profile": 0,
+    "raw": 3267,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "ADCBEDCBA": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 199,
+    "pre": 164,
+    "profile": 0,
+    "raw": 199,
+    "read": 0,
+    "slot": 2
+   },
+   {
+    "actor": 160,
+    "letter": "C",
+    "post": 132,
+    "pre": 199,
+    "profile": 250,
+    "raw": 388,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 228,
+    "pre": 132,
+    "profile": 0,
+    "raw": 2532,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 228,
+    "pre": 228,
+    "profile": 0,
+    "raw": 3556,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 163,
+    "letter": "D",
+    "post": 135,
+    "pre": 228,
+    "profile": 197,
+    "raw": 3975,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 196,
+    "pre": 135,
+    "profile": 0,
+    "raw": 4036,
+    "read": 0,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "B",
+    "post": 164,
+    "pre": 196,
+    "profile": 104,
+    "raw": 3236,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 1408,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "ADCCEDBBA": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 199,
+    "pre": 164,
+    "profile": 0,
+    "raw": 199,
+    "read": 0,
+    "slot": 2
+   },
+   {
+    "actor": 160,
+    "letter": "C",
+    "post": 132,
+    "pre": 199,
+    "profile": 250,
+    "raw": 388,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 199,
+    "pre": 132,
+    "profile": 0,
+    "raw": 455,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 199,
+    "pre": 199,
+    "profile": 0,
+    "raw": 1479,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 128,
+    "letter": "D",
+    "post": 164,
+    "pre": 199,
+    "profile": 104,
+    "raw": 1956,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 196,
+    "pre": 164,
+    "profile": 0,
+    "raw": 1988,
+    "read": 0,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "B",
+    "post": 164,
+    "pre": 196,
+    "profile": 104,
+    "raw": 1188,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "ADDAECBBC": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 199,
+    "pre": 164,
+    "profile": 0,
+    "raw": 199,
+    "read": 0,
+    "slot": 2
+   },
+   {
+    "actor": 128,
+    "letter": "D",
+    "post": 164,
+    "pre": 199,
+    "profile": 104,
+    "raw": 676,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 2944,
+    "read": 1,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 128,
+    "pre": 128,
+    "profile": 0,
+    "raw": 3968,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 4035,
+    "read": 0,
+    "slot": 6
+   },
+   {
+    "actor": 135,
+    "letter": "B",
+    "post": 163,
+    "pre": 195,
+    "profile": 30,
+    "raw": 4003,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 195,
+    "pre": 163,
+    "profile": 0,
+    "raw": 3267,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "ADDBEBACC": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 199,
+    "pre": 164,
+    "profile": 0,
+    "raw": 199,
+    "read": 0,
+    "slot": 2
+   },
+   {
+    "actor": 128,
+    "letter": "D",
+    "post": 164,
+    "pre": 199,
+    "profile": 104,
+    "raw": 676,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 196,
+    "pre": 164,
+    "profile": 0,
+    "raw": 708,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 196,
+    "pre": 196,
+    "profile": 0,
+    "raw": 1732,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 128,
+    "letter": "B",
+    "post": 164,
+    "pre": 196,
+    "profile": 104,
+    "raw": 1444,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 3200,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 3267,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "ADDBECABC": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 199,
+    "pre": 164,
+    "profile": 0,
+    "raw": 199,
+    "read": 0,
+    "slot": 2
+   },
+   {
+    "actor": 128,
+    "letter": "D",
+    "post": 164,
+    "pre": 199,
+    "profile": 104,
+    "raw": 676,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 196,
+    "pre": 164,
+    "profile": 0,
+    "raw": 708,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 196,
+    "pre": 196,
+    "profile": 0,
+    "raw": 1732,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 163,
+    "letter": "C",
+    "post": 135,
+    "pre": 196,
+    "profile": 197,
+    "raw": 1927,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 135,
+    "letter": "A",
+    "post": 163,
+    "pre": 135,
+    "profile": 30,
+    "raw": 1955,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 195,
+    "pre": 163,
+    "profile": 0,
+    "raw": 1219,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 1408,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "ADDBECCBA": [
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 164,
+    "read": 1,
+    "slot": 1
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 199,
+    "pre": 164,
+    "profile": 0,
+    "raw": 199,
+    "read": 0,
+    "slot": 2
+   },
+   {
+    "actor": 128,
+    "letter": "D",
+    "post": 164,
+    "pre": 199,
+    "profile": 104,
+    "raw": 676,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 196,
+    "pre": 164,
+    "profile": 0,
+    "raw": 708,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 196,
+    "pre": 196,
+    "profile": 0,
+    "raw": 1732,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 163,
+    "letter": "C",
+    "post": 135,
+    "pre": 196,
+    "profile": 197,
+    "raw": 1927,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 196,
+    "pre": 135,
+    "profile": 0,
+    "raw": 1988,
+    "read": 0,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "B",
+    "post": 164,
+    "pre": 196,
+    "profile": 104,
+    "raw": 1188,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CBAAEBDDC": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 135,
+    "letter": "B",
+    "post": 163,
+    "pre": 195,
+    "profile": 30,
+    "raw": 163,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 163,
+    "letter": "A",
+    "post": 135,
+    "pre": 163,
+    "profile": 197,
+    "raw": 2439,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 135,
+    "letter": "A",
+    "post": 163,
+    "pre": 135,
+    "profile": 30,
+    "raw": 2467,
+    "read": 1,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 163,
+    "pre": 163,
+    "profile": 0,
+    "raw": 3491,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 195,
+    "pre": 163,
+    "profile": 0,
+    "raw": 3779,
+    "read": 0,
+    "slot": 6
+   },
+   {
+    "actor": 132,
+    "letter": "D",
+    "post": 160,
+    "pre": 195,
+    "profile": 33,
+    "raw": 3744,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 195,
+    "pre": 160,
+    "profile": 0,
+    "raw": 3267,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CBACEBDDA": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 135,
+    "letter": "B",
+    "post": 163,
+    "pre": 195,
+    "profile": 30,
+    "raw": 163,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 163,
+    "letter": "A",
+    "post": 135,
+    "pre": 163,
+    "profile": 197,
+    "raw": 2439,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 196,
+    "pre": 135,
+    "profile": 0,
+    "raw": 2500,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 196,
+    "pre": 196,
+    "profile": 0,
+    "raw": 3524,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 128,
+    "letter": "B",
+    "post": 164,
+    "pre": 196,
+    "profile": 104,
+    "raw": 3748,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 199,
+    "pre": 164,
+    "profile": 0,
+    "raw": 3783,
+    "read": 0,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "D",
+    "post": 164,
+    "pre": 199,
+    "profile": 104,
+    "raw": 3236,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 1408,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CBADEBADC": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 135,
+    "letter": "B",
+    "post": 163,
+    "pre": 195,
+    "profile": 30,
+    "raw": 163,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 163,
+    "letter": "A",
+    "post": 135,
+    "pre": 163,
+    "profile": 197,
+    "raw": 2439,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 228,
+    "pre": 135,
+    "profile": 0,
+    "raw": 2532,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 228,
+    "pre": 228,
+    "profile": 0,
+    "raw": 3556,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 160,
+    "letter": "B",
+    "post": 132,
+    "pre": 228,
+    "profile": 250,
+    "raw": 1668,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 132,
+    "letter": "A",
+    "post": 160,
+    "pre": 132,
+    "profile": 33,
+    "raw": 1696,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 195,
+    "pre": 160,
+    "profile": 0,
+    "raw": 1219,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 1408,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CBADEBCDA": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 135,
+    "letter": "B",
+    "post": 163,
+    "pre": 195,
+    "profile": 30,
+    "raw": 163,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 163,
+    "letter": "A",
+    "post": 135,
+    "pre": 163,
+    "profile": 197,
+    "raw": 2439,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 228,
+    "pre": 135,
+    "profile": 0,
+    "raw": 2532,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 228,
+    "pre": 228,
+    "profile": 0,
+    "raw": 3556,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 160,
+    "letter": "B",
+    "post": 132,
+    "pre": 228,
+    "profile": 250,
+    "raw": 1668,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 199,
+    "pre": 132,
+    "profile": 0,
+    "raw": 1735,
+    "read": 0,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "D",
+    "post": 164,
+    "pre": 199,
+    "profile": 104,
+    "raw": 1188,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CBADEDABC": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 135,
+    "letter": "B",
+    "post": 163,
+    "pre": 195,
+    "profile": 30,
+    "raw": 163,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 163,
+    "letter": "A",
+    "post": 135,
+    "pre": 163,
+    "profile": 197,
+    "raw": 2439,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 228,
+    "pre": 135,
+    "profile": 0,
+    "raw": 2532,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 228,
+    "pre": 228,
+    "profile": 0,
+    "raw": 3556,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 163,
+    "letter": "D",
+    "post": 135,
+    "pre": 228,
+    "profile": 197,
+    "raw": 3975,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 135,
+    "letter": "A",
+    "post": 163,
+    "pre": 135,
+    "profile": 30,
+    "raw": 4003,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 195,
+    "pre": 163,
+    "profile": 0,
+    "raw": 3267,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CBADEDCBA": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 135,
+    "letter": "B",
+    "post": 163,
+    "pre": 195,
+    "profile": 30,
+    "raw": 163,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 163,
+    "letter": "A",
+    "post": 135,
+    "pre": 163,
+    "profile": 197,
+    "raw": 2439,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 228,
+    "pre": 135,
+    "profile": 0,
+    "raw": 2532,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 228,
+    "pre": 228,
+    "profile": 0,
+    "raw": 3556,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 163,
+    "letter": "D",
+    "post": 135,
+    "pre": 228,
+    "profile": 197,
+    "raw": 3975,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 196,
+    "pre": 135,
+    "profile": 0,
+    "raw": 4036,
+    "read": 0,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "B",
+    "post": 164,
+    "pre": 196,
+    "profile": 104,
+    "raw": 3236,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 1408,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CBBCEADDA": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 135,
+    "letter": "B",
+    "post": 163,
+    "pre": 195,
+    "profile": 30,
+    "raw": 163,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 195,
+    "pre": 163,
+    "profile": 0,
+    "raw": 963,
+    "read": 0,
+    "slot": 3
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 640,
+    "read": 1,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 128,
+    "pre": 128,
+    "profile": 0,
+    "raw": 1664,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 1700,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 199,
+    "pre": 164,
+    "profile": 0,
+    "raw": 1735,
+    "read": 0,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "D",
+    "post": 164,
+    "pre": 199,
+    "profile": 104,
+    "raw": 1188,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CBBDEAADC": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 135,
+    "letter": "B",
+    "post": 163,
+    "pre": 195,
+    "profile": 30,
+    "raw": 163,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 195,
+    "pre": 163,
+    "profile": 0,
+    "raw": 963,
+    "read": 0,
+    "slot": 3
+   },
+   {
+    "actor": 132,
+    "letter": "D",
+    "post": 160,
+    "pre": 195,
+    "profile": 33,
+    "raw": 928,
+    "read": 1,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 160,
+    "pre": 160,
+    "profile": 0,
+    "raw": 1952,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 160,
+    "letter": "A",
+    "post": 132,
+    "pre": 160,
+    "profile": 250,
+    "raw": 3716,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 132,
+    "letter": "A",
+    "post": 160,
+    "pre": 132,
+    "profile": 33,
+    "raw": 3744,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 195,
+    "pre": 160,
+    "profile": 0,
+    "raw": 3267,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CBBDEACDA": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 135,
+    "letter": "B",
+    "post": 163,
+    "pre": 195,
+    "profile": 30,
+    "raw": 163,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 195,
+    "pre": 163,
+    "profile": 0,
+    "raw": 963,
+    "read": 0,
+    "slot": 3
+   },
+   {
+    "actor": 132,
+    "letter": "D",
+    "post": 160,
+    "pre": 195,
+    "profile": 33,
+    "raw": 928,
+    "read": 1,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 160,
+    "pre": 160,
+    "profile": 0,
+    "raw": 1952,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 160,
+    "letter": "A",
+    "post": 132,
+    "pre": 160,
+    "profile": 250,
+    "raw": 3716,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 199,
+    "pre": 132,
+    "profile": 0,
+    "raw": 3783,
+    "read": 0,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "D",
+    "post": 164,
+    "pre": 199,
+    "profile": 104,
+    "raw": 3236,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 1408,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CBBDEDCAA": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 135,
+    "letter": "B",
+    "post": 163,
+    "pre": 195,
+    "profile": 30,
+    "raw": 163,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 195,
+    "pre": 163,
+    "profile": 0,
+    "raw": 963,
+    "read": 0,
+    "slot": 3
+   },
+   {
+    "actor": 132,
+    "letter": "D",
+    "post": 160,
+    "pre": 195,
+    "profile": 33,
+    "raw": 928,
+    "read": 1,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 160,
+    "pre": 160,
+    "profile": 0,
+    "raw": 1952,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 195,
+    "pre": 160,
+    "profile": 0,
+    "raw": 1475,
+    "read": 0,
+    "slot": 6
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 1152,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 1188,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CCABEBDDA": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 384,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 420,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 196,
+    "pre": 164,
+    "profile": 0,
+    "raw": 452,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 196,
+    "pre": 196,
+    "profile": 0,
+    "raw": 1476,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 128,
+    "letter": "B",
+    "post": 164,
+    "pre": 196,
+    "profile": 104,
+    "raw": 1700,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 199,
+    "pre": 164,
+    "profile": 0,
+    "raw": 1735,
+    "read": 0,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "D",
+    "post": 164,
+    "pre": 199,
+    "profile": 104,
+    "raw": 1188,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CCADEDBBA": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 384,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 420,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 199,
+    "pre": 164,
+    "profile": 0,
+    "raw": 455,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 199,
+    "pre": 199,
+    "profile": 0,
+    "raw": 1479,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 128,
+    "letter": "D",
+    "post": 164,
+    "pre": 199,
+    "profile": 104,
+    "raw": 1956,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 196,
+    "pre": 164,
+    "profile": 0,
+    "raw": 1988,
+    "read": 0,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "B",
+    "post": 164,
+    "pre": 196,
+    "profile": 104,
+    "raw": 1188,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CDAAEDBBC": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 132,
+    "letter": "D",
+    "post": 160,
+    "pre": 195,
+    "profile": 33,
+    "raw": 160,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 160,
+    "letter": "A",
+    "post": 132,
+    "pre": 160,
+    "profile": 250,
+    "raw": 2436,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 132,
+    "letter": "A",
+    "post": 160,
+    "pre": 132,
+    "profile": 33,
+    "raw": 2464,
+    "read": 1,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 160,
+    "pre": 160,
+    "profile": 0,
+    "raw": 3488,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 195,
+    "pre": 160,
+    "profile": 0,
+    "raw": 4035,
+    "read": 0,
+    "slot": 6
+   },
+   {
+    "actor": 135,
+    "letter": "B",
+    "post": 163,
+    "pre": 195,
+    "profile": 30,
+    "raw": 4003,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 195,
+    "pre": 163,
+    "profile": 0,
+    "raw": 3267,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CDABEBADC": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 132,
+    "letter": "D",
+    "post": 160,
+    "pre": 195,
+    "profile": 33,
+    "raw": 160,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 160,
+    "letter": "A",
+    "post": 132,
+    "pre": 160,
+    "profile": 250,
+    "raw": 2436,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 228,
+    "pre": 132,
+    "profile": 0,
+    "raw": 484,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 228,
+    "pre": 228,
+    "profile": 0,
+    "raw": 1508,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 160,
+    "letter": "B",
+    "post": 132,
+    "pre": 228,
+    "profile": 250,
+    "raw": 3716,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 132,
+    "letter": "A",
+    "post": 160,
+    "pre": 132,
+    "profile": 33,
+    "raw": 3744,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 195,
+    "pre": 160,
+    "profile": 0,
+    "raw": 3267,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CDABEBCDA": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 132,
+    "letter": "D",
+    "post": 160,
+    "pre": 195,
+    "profile": 33,
+    "raw": 160,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 160,
+    "letter": "A",
+    "post": 132,
+    "pre": 160,
+    "profile": 250,
+    "raw": 2436,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 228,
+    "pre": 132,
+    "profile": 0,
+    "raw": 484,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 228,
+    "pre": 228,
+    "profile": 0,
+    "raw": 1508,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 160,
+    "letter": "B",
+    "post": 132,
+    "pre": 228,
+    "profile": 250,
+    "raw": 3716,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 199,
+    "pre": 132,
+    "profile": 0,
+    "raw": 3783,
+    "read": 0,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "D",
+    "post": 164,
+    "pre": 199,
+    "profile": 104,
+    "raw": 3236,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 1408,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CDABEDABC": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 132,
+    "letter": "D",
+    "post": 160,
+    "pre": 195,
+    "profile": 33,
+    "raw": 160,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 160,
+    "letter": "A",
+    "post": 132,
+    "pre": 160,
+    "profile": 250,
+    "raw": 2436,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 228,
+    "pre": 132,
+    "profile": 0,
+    "raw": 484,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 228,
+    "pre": 228,
+    "profile": 0,
+    "raw": 1508,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 163,
+    "letter": "D",
+    "post": 135,
+    "pre": 228,
+    "profile": 197,
+    "raw": 1927,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 135,
+    "letter": "A",
+    "post": 163,
+    "pre": 135,
+    "profile": 30,
+    "raw": 1955,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 195,
+    "pre": 163,
+    "profile": 0,
+    "raw": 1219,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 1408,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CDABEDCBA": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 132,
+    "letter": "D",
+    "post": 160,
+    "pre": 195,
+    "profile": 33,
+    "raw": 160,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 160,
+    "letter": "A",
+    "post": 132,
+    "pre": 160,
+    "profile": 250,
+    "raw": 2436,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 228,
+    "pre": 132,
+    "profile": 0,
+    "raw": 484,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 228,
+    "pre": 228,
+    "profile": 0,
+    "raw": 1508,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 163,
+    "letter": "D",
+    "post": 135,
+    "pre": 228,
+    "profile": 197,
+    "raw": 1927,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 196,
+    "pre": 135,
+    "profile": 0,
+    "raw": 1988,
+    "read": 0,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "B",
+    "post": 164,
+    "pre": 196,
+    "profile": 104,
+    "raw": 1188,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CDACEDBBA": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 132,
+    "letter": "D",
+    "post": 160,
+    "pre": 195,
+    "profile": 33,
+    "raw": 160,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 160,
+    "letter": "A",
+    "post": 132,
+    "pre": 160,
+    "profile": 250,
+    "raw": 2436,
+    "read": 1,
+    "slot": 3
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 199,
+    "pre": 132,
+    "profile": 0,
+    "raw": 2503,
+    "read": 0,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 199,
+    "pre": 199,
+    "profile": 0,
+    "raw": 3527,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 128,
+    "letter": "D",
+    "post": 164,
+    "pre": 199,
+    "profile": 104,
+    "raw": 4004,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 196,
+    "pre": 164,
+    "profile": 0,
+    "raw": 4036,
+    "read": 0,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "B",
+    "post": 164,
+    "pre": 196,
+    "profile": 104,
+    "raw": 3236,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 1408,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CDDBEAABC": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 132,
+    "letter": "D",
+    "post": 160,
+    "pre": 195,
+    "profile": 33,
+    "raw": 160,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 195,
+    "pre": 160,
+    "profile": 0,
+    "raw": 707,
+    "read": 0,
+    "slot": 3
+   },
+   {
+    "actor": 135,
+    "letter": "B",
+    "post": 163,
+    "pre": 195,
+    "profile": 30,
+    "raw": 675,
+    "read": 1,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 163,
+    "pre": 163,
+    "profile": 0,
+    "raw": 1699,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 163,
+    "letter": "A",
+    "post": 135,
+    "pre": 163,
+    "profile": 197,
+    "raw": 3975,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 135,
+    "letter": "A",
+    "post": 163,
+    "pre": 135,
+    "profile": 30,
+    "raw": 4003,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 195,
+    "pre": 163,
+    "profile": 0,
+    "raw": 3267,
+    "read": 0,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CDDBEACBA": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 132,
+    "letter": "D",
+    "post": 160,
+    "pre": 195,
+    "profile": 33,
+    "raw": 160,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 195,
+    "pre": 160,
+    "profile": 0,
+    "raw": 707,
+    "read": 0,
+    "slot": 3
+   },
+   {
+    "actor": 135,
+    "letter": "B",
+    "post": 163,
+    "pre": 195,
+    "profile": 30,
+    "raw": 675,
+    "read": 1,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 163,
+    "pre": 163,
+    "profile": 0,
+    "raw": 1699,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 163,
+    "letter": "A",
+    "post": 135,
+    "pre": 163,
+    "profile": 197,
+    "raw": 3975,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 196,
+    "pre": 135,
+    "profile": 0,
+    "raw": 4036,
+    "read": 0,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "B",
+    "post": 164,
+    "pre": 196,
+    "profile": 104,
+    "raw": 3236,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 1408,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CDDBEBCAA": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 132,
+    "letter": "D",
+    "post": 160,
+    "pre": 195,
+    "profile": 33,
+    "raw": 160,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 195,
+    "pre": 160,
+    "profile": 0,
+    "raw": 707,
+    "read": 0,
+    "slot": 3
+   },
+   {
+    "actor": 135,
+    "letter": "B",
+    "post": 163,
+    "pre": 195,
+    "profile": 30,
+    "raw": 675,
+    "read": 1,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 163,
+    "pre": 163,
+    "profile": 0,
+    "raw": 1699,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 195,
+    "pre": 163,
+    "profile": 0,
+    "raw": 1475,
+    "read": 0,
+    "slot": 6
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 1152,
+    "read": 1,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 1188,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ],
+  "CDDCEABBA": [
+   {
+    "actor": 0,
+    "letter": "C",
+    "post": 195,
+    "pre": 128,
+    "profile": 0,
+    "raw": 195,
+    "read": 0,
+    "slot": 1
+   },
+   {
+    "actor": 132,
+    "letter": "D",
+    "post": 160,
+    "pre": 195,
+    "profile": 33,
+    "raw": 160,
+    "read": 1,
+    "slot": 2
+   },
+   {
+    "actor": 0,
+    "letter": "D",
+    "post": 195,
+    "pre": 160,
+    "profile": 0,
+    "raw": 707,
+    "read": 0,
+    "slot": 3
+   },
+   {
+    "actor": 164,
+    "letter": "C",
+    "post": 128,
+    "pre": 195,
+    "profile": 179,
+    "raw": 896,
+    "read": 1,
+    "slot": 4
+   },
+   {
+    "actor": 0,
+    "letter": "E",
+    "post": 128,
+    "pre": 128,
+    "profile": 0,
+    "raw": 1920,
+    "read": 0,
+    "slot": 5
+   },
+   {
+    "actor": 128,
+    "letter": "A",
+    "post": 164,
+    "pre": 128,
+    "profile": 104,
+    "raw": 1956,
+    "read": 1,
+    "slot": 6
+   },
+   {
+    "actor": 0,
+    "letter": "B",
+    "post": 196,
+    "pre": 164,
+    "profile": 0,
+    "raw": 1988,
+    "read": 0,
+    "slot": 7
+   },
+   {
+    "actor": 128,
+    "letter": "B",
+    "post": 164,
+    "pre": 196,
+    "profile": 104,
+    "raw": 1188,
+    "read": 1,
+    "slot": 8
+   },
+   {
+    "actor": 164,
+    "letter": "A",
+    "post": 128,
+    "pre": 164,
+    "profile": 179,
+    "raw": 3456,
+    "read": 1,
+    "slot": 9
+   }
+  ]
+ }
+}
