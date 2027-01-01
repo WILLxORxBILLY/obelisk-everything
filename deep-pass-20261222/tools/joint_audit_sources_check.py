@@ -4,8 +4,9 @@ Run from the repository root: python3 -I deep-pass-20261222/tools/joint_audit_so
 (2) each of the twelve Codex releases the handoff pins is the same commit the night round read (PINNED-COMMITS.tsv), so the
     night readers' records, whose quotes the backfill quote check verifies, cover exactly these releases;
 (3) the handoff's one-line description of each release: each key phrase is searched verbatim (with listed variants) in the
-    release's own folder at the pinned commit, Markdown files first; a phrase not found is reported, not judged, and a hit on
-    a bare number is weak evidence only;
+    release's folder, or, for eight releases whose studies are spread over the branch, in the branch's whole new/ tree (a hit
+    there may come from another study), Markdown files first; a phrase not found is reported, not judged, a hit on a bare
+    number is weak evidence only, and this part is reported, not part of the PASS;
 (4) every SHA256SUMS file inside the pinned release folders: each listed file's bytes at that commit are hashed and
     compared (the releases' own replay bundles, checked byte for byte);
 (5) the current peer heads: which cite the coherent-contact proofs' commit or the handoff, and whether any holds a shared
@@ -17,7 +18,7 @@ def git(*a, check=True):
     return r.stdout
 HANDOFF = ('20f037ea12ac5a8a34aeb5f2e763295319472c98', 'new/joint-acquisition-frontier/NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md')
 text = git('show', '%s:%s' % HANDOFF).decode('utf8')
-print('handoff %s:%s  sha256 %s  %d lines' % (HANDOFF[0][:12], HANDOFF[1], hashlib.sha256(text.encode('utf8')).hexdigest(), text.count('\n')))
+print('handoff %s:%s  sha256 %s  %d lines' % (HANDOFF[0][:12], HANDOFF[1], hashlib.sha256(text.encode('utf8')).hexdigest(), len(text.splitlines())))
 ok = True
 # (1)
 shas = sorted(set(re.findall(r'\b[0-9a-f]{40}\b', text)))

@@ -26,6 +26,8 @@ anticommuting chart" is B(i, j) = 1 for all i != j (the Clifford chart of the pr
 (5) Its graded concurrency law for k disjoint pairs (k = 2, 3, 4): u^x u^y = (-1)^(sum_{i>j} x_i y_j) u^(x+y) for the ordered
     products u^x = u_1^x1 ... u_k^xk, and the commutator form J + I has rank k (even k) or k - 1 (odd k) over F2.
 (6) The F09 defect example: T = diag(1, -1), P the plus projector; PTP = 0 and D = P T^2 P - (PTP)^2 = P (exact rationals).
+(7) COHERENT-CONTACT-COVER's totals, all-positive lifts: over all 64 four-mark graphs (8,581 literal elements and 4,297 projective
+    classes counted across graphs), K6 (46,080 / 23,040), and the six-mark path and star (1,440 / 720 each).
 """
 import itertools, random
 from fractions import Fraction as Fr
@@ -248,4 +250,16 @@ mm = lambda A, B: [[sum(A[i][t] * B[t][j] for t in range(2)) for j in range(2)] 
 PTP = mm(mm(P, T), P); D = [[mm(mm(P, mm(T, T)), P)[i][j] - mm(PTP, PTP)[i][j] for j in range(2)] for i in range(2)]
 print('(6) F09 defect: PTP = %s, D = P: %s' % ('0' if all(v == 0 for r in PTP for v in r) else PTP, D == P))
 ok &= all(v == 0 for r in PTP for v in r) and D == P
+print('(7) COHERENT-CONTACT-COVER totals (all-positive lifts):')
+E4 = list(itertools.combinations(range(4), 2)); tl = tg = 0
+for mask in range(64):
+    es = [(i, j, 1, 1) for k, (i, j) in enumerate(E4) if mask >> k & 1]
+    if es: l, g, _ = counts(4, es)
+    else: l, g = 1, 1
+    tl += l; tg += g
+k6 = counts(6, [(i, j, 1, 1) for i, j in itertools.combinations(range(6), 2)])
+path6 = counts(6, [(i, i + 1, 1, 1) for i in range(5)]); star6 = counts(6, [(0, j, 1, 1) for j in range(1, 6)])
+print('    64 four-mark graphs: %d literal / %d projective (the proof: 8,581 / 4,297); K6: %d / %d (46,080 / 23,040); path: %d / %d, star: %d / %d (1,440 / 720)'
+      % (tl, tg, k6[0], k6[1], path6[0], path6[1], star6[0], star6[1]))
+ok &= (tl, tg) == (8581, 4297) and k6[:2] == (46080, 23040) and path6[:2] == (1440, 720) and star6[:2] == (1440, 720)
 print(('PASS' if ok else 'FAIL') + ' the discriminator (UV proportional to VU, and commuting conjugations, exactly for constant cross matrices), the cover relations and counts, the kernel criterion, the graded law and the F09 example, checked independently')

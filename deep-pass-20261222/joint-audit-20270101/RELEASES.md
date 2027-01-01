@@ -1,6 +1,6 @@
 # The releases, one by one
 
-Built by `build_dag.py` from its RELEASES list (the same list gives `releases.tsv`, the plates and the interactive view). Each quote is exact and names its record: R.. records are the night round's readers (`../backfill-20261231/readers/`), M-65 to M-83 are quotes taken by script from the handoff, the two proofs and Correspondences 09 (`../backfill-20261231/readers/M.jsonl`). "Not rerun" means I read the claim and did not run its check. Obligations: O1 progress, O2 source identity and attachment, O3 signed reference and control, O4 time and measure.
+Built by `build_dag.py` from its RELEASES list (the same list gives `releases.tsv`, the plates and the interactive view). Each quote is exact and names its record: R.. records are the night round's readers (`../backfill-20261231/readers/`), M-65 to M-83 are quotes taken by script from the handoff, the two proofs and Correspondences 09 (`../backfill-20261231/readers/M.jsonl`). "Not rerun" means I read the claim and did not run its check. Obligations: O1 progress, O2 source identity and attachment, O3 signed reference and control, O4 time and measure. *Derived under its supplied premises* means derived in the release's own model; no release derives an obligation from the primitives alone.
 
 ## R1 · Chat casually in this fork
 
@@ -8,15 +8,15 @@ Built by `build_dag.py` from its RELEASES list (the same list gives `releases.ts
 - **Result:** Selection without priority, but no advance; the tenth act cannot be guaranteed in both rank-eight worlds. "A requirement to remain capable of serving can select the next actor without a priority. It cannot make the boundary advance." (R18-01)
 - **Premises:** One model of the two Blueprint alternatives: a supplied contact interface, an unordered held reference pair, no immediate undo (N14-13). An authentic one-step premise that a terminal comparison "cannot force" (R18-22).
 - **Evidence:** Written proofs with exhaustive finite search (not rerun). Lean present: Contact.lean (propext). Ten.lean proves the census and the obstruction with native_decide, so it trusts Lean.ofReduceBool: "The census, last layer and therefore the obstruction use Lean's native evaluation trust" (R18-23). Native fixtures Select6.obl and Select8.obl reported, not rerun.
-- **Obligations:** O1 countermodel; O2 derived; O3 derived.
-- **Missing:** O1: an advance is not forced. O2: the interface is supplied.
-- **Novelty:** The stopped-world core is standard and was already in the first backfill (R5-168, N14-28). The tenth-act count and the single-port theorem are new in the collection (no wider claim checked).
+- **Obligations:** O1 countermodel; O2 supplied; O3 derived under its supplied premises.
+- **Missing:** O1: an advance is not forced. For a fixed finite installation REPORT-60 gives the weakest monotone progress promise that guarantees service (R18-06; a written proof, with Lean for the monotone logic only; not rerun here): a least addition in that model, not in general. O2: the contact interface is supplied; the single-port theorem characterizes exactly-one offers under uniform eligibility (R18-17).
+- **Novelty:** The stopped-world core is standard and was already in the first backfill (R5-168, N14-28). The tenth-act count is new in the collection as far as these records show. The single-port theorem gives an exact iff form, for offers, of a point the collection already had: a uniform rule cannot single out one of several equal copies (R18-17, agreeing with the evening wave's identity results, BACKFILL section 7). No wider claim checked.
 - **Status change:** The tenth-act obstruction is a computation trusted by native evaluation, not a kernel-only proof. O1 stays Free.
 
 ## R2 · Review math and physics plugins
 
 - **Lane and commit:** observer-composition (Report 42), `270b4326dda250fc033ce445262355b032202381`.
-- **Result:** Whole-source replacement defeats every internal test; no bounded reversible terminal counter suffices. "None of those reductions proves that a physical source cannot be replaced wholesale or that a permitted call must occur." (R18-29)
+- **Result:** A permanent equal-profile replacement of the whole source and its monitor defeats every internal test; no bounded reversible terminal counter suffices. "None of those reductions proves that a physical source cannot be replaced wholesale or that a permitted call must occur." (R18-29)
 - **Premises:** Prescribed operations; reversible unary updates for the counter result (R18-32).
 - **Evidence:** Written proofs; Lean present (Common.permit, CommonBoundary, Common.probe0 to probe3), not rerun; native fault programs (Switched.obl.xz, Split.obl.xz) reported, not rerun. The release bundle: 1,687 files in two SHA256SUMS, all match.
 - **Obligations:** O1 countermodel; O2 countermodel; O4 price.
@@ -30,7 +30,7 @@ Built by `build_dag.py` from its RELEASES list (the same list gives `releases.ts
 - **Result:** An answer is forced on a partial record exactly when its fibre is attained and the answer is constant there; the moved bit is read from adjacent versions. "A public answer is forced on a partial record precisely when the fibre is attained and the answer is constant there." (R17-26)
 - **Premises:** The schedule is issued, dependent references retained, contacts allowed (R17-27).
 - **Evidence:** Written proofs; Lean present: Seam.lean (144 theorems), Future.lean, Even.lean, Return.lean, not rerun; Seam.obl native run reported, not rerun.
-- **Obligations:** O1 supplied; O3 derived.
+- **Obligations:** O1 supplied; O3 derived under its supplied premises.
 - **Missing:** O1: "A1 and A2 require an explicit law and, if autonomous selection is claimed, a specified deterministic issuer including tie handling." (R17-28)
 - **Novelty:** The force characterization is the .obl words covers and force (the collection's own); the Seam transcription is new Lean.
 - **Status change:** None to primitive status.
@@ -51,8 +51,8 @@ Built by `build_dag.py` from its RELEASES list (the same list gives `releases.ts
 - **Lane and commit:** entropy-geometric-frontier (Report 37), `501948c398fe9a21cdd55bf1f5a75d75e3af059a`.
 - **Result:** A complete inventory tends to equal shares on connected, told-apart families with more than three meanings; without lower-partner checks any limit law is possible. "converges to equal shares of the meanings" (R17-01)
 - **Premises:** Each process's ingredients: S0 to S5 or the repeat-round list, readings W and I, P2, produce, persistence, enlistment, individual counting (R17-04, N14-21).
-- **Evidence:** Written proof of the limit (Appendix A); Lean for the ratio steps only: "The formal check ends at the two-step comparison." (R17-03). The limit is in Lean elsewhere: EveryRound.lean (framework lane, Dec 30, N14-03). Census.obl native run reported, not rerun.
-- **Obligations:** O4 derived.
+- **Evidence:** Written proof of the limit (Appendix A); Lean for the ratio steps only: "The formal check ends at the two-step comparison." (R17-03). The limit is in Lean elsewhere for the framework's own round process (EveryRound.lean, Dec 30, N14-03); for Report 37's processes the passage is written (A.3). Census.obl native run reported, not rerun.
+- **Obligations:** O4 derived under its supplied premises.
 - **Missing:** O4 as experienced measure: which completed expressions are experienced is not derived. "Even demanding eventual use of every positive individual pair once permits" any limit law (R17-05).
 - **Novelty:** A second route to the framework lane's Dec 27 ratio (Settle.lean); the limit also in EveryRound.lean. Not new to the collection as a result.
 - **Status change:** The deep pass's convergence item: answered on stated terms. Equal weight needs a supplied order (N14-04).
@@ -62,8 +62,8 @@ Built by `build_dag.py` from its RELEASES list (the same list gives `releases.ts
 - **Lane and commit:** hidden-return (Report 19), `2dea1b93648c52dce8ec7322b332930272285d80`.
 - **Result:** A round can keep the right sign and label while losing history; unrestricted history needs unbounded memory. "For unrestricted successful repetition the history demand is impossible at finite capacity." (R17-42)
 - **Premises:** A fixed resident label set; the native mounted read (R17-38, R17-41).
-- **Evidence:** Written proofs A to D with finite controls (not rerun); Lean 4.36.0 for 14 results (Time.lean), not rerun here; 43 pinned source triples (R17-44). Bundle: 2,935 files in 19 SHA256SUMS, all match.
-- **Obligations:** O2 countermodel; O3 derived; O4 countermodel.
+- **Evidence:** Written proofs A to D with finite controls (not rerun); Lean 4.36.0 for 14 results (Time.lean), not rerun here; 8 of them, including lemmas behind the order-16 group, trust bv_decide's native evaluation, an extra axiom beyond the standard three (R17-43, R17-46); 43 pinned source triples (R17-44). Bundle: 2,935 files in 19 SHA256SUMS, all match.
+- **Obligations:** O2 countermodel; O3 derived under its supplied premises; O4 countermodel.
 - **Missing:** Authentication of an occurrence: a replayed result is not an occurrence (the lane's next task).
 - **Novelty:** "The two full actions generate the dihedral group of order 16." (R17-46): new in the collection.
 - **Status change:** None to primitive status.
@@ -96,15 +96,15 @@ Built by `build_dag.py` from its RELEASES list (the same list gives `releases.ts
 - **Result:** Pairwise compatibility does not give three-way closure; complete refusal partitions by present answers. "Three roles with all off-diagonal blocks $(0,8,8,6)$ have a valid rank-eight Gram and every two-role restriction works forever." (R18-47)
 - **Premises:** Its own scope: fresh projected advances, the dirty role test keeps the residual; neither gives a physical source (R18-45).
 - **Evidence:** Written proofs with exhaustive enumeration (closure.py, census.json, not rerun); Lean present.
-- **Obligations:** O3 countermodel.
-- **Missing:** A dimension-independent closure test (the lane's next task).
+- **Obligations:** none of the four.
+- **Missing:** A dimension-independent closure test (the lane's next task). Not one of the four obligations: a result about composing roles in a supplied transport model.
 - **Novelty:** New in the collection.
-- **Status change:** Composition: pairwise is not enough (a countermodel that bears on joining the four obligations).
+- **Status change:** My reading, by analogy only: in one supplied transport model, pairwise compatibility of three roles does not give a joint solution (R18-47), so pairwise success of the four supplies would not by itself show that they compose.
 
 ## R10 · Ground in Obelisk research
 
 - **Lane and commit:** pairfold-arithmetic (joint service), `560c721dd4dfafa05f01aecf28b5fd124dedafd0`.
-- **Result:** Separate optima compose exactly when the two success regions share a supporting distribution. "At a fixed deterministic seal the separate optima compose exactly when the two correct-probability regions share a supporting distribution." (R18-49)
+- **Result:** At a fixed deterministic seal, and in the release's supplied plant, the separate optima compose exactly when the two success regions share a supporting distribution. "At a fixed deterministic seal the separate optima compose exactly when the two correct-probability regions share a supporting distribution." (R18-49)
 - **Premises:** "Written derivations and finite tests under explicit paid premises." (R18-48) Success probabilities are supplied: a measure the handoff forbids inventing.
 - **Evidence:** Written proof; rational computations (game.py, witness.json), not rerun.
 - **Obligations:** O2 supplied; O3 supplied; O4 supplied.
@@ -114,8 +114,8 @@ Built by `build_dag.py` from its RELEASES list (the same list gives `releases.ts
 
 ## R11 · Papers
 
-- **Lane and commit:** correspondences 08, `977036eaad551b1e066db17b3b3c0fa0f81f4b78`.
-- **Result:** Quadratic acquisition on dense charts; native .obl cannot certify both width and endpoint identity from the 06 interface. "Native .obl cannot independently certify both physical width and original endpoint identity from the 06 interface at any cost." (R18-38)
+- **Lane and commit:** correspondences 07 and 08, `977036eaad551b1e066db17b3b3c0fa0f81f4b78`.
+- **Result:** Quadratic total acquisition on every dense binary orthogonal chart at fixed surplus, given a genuine common comparison space (08); native .obl cannot certify both width and endpoint identity from the 06 interface (07). "Native .obl cannot independently certify both physical width and original endpoint identity from the 06 interface at any cost." (R18-38)
 - **Premises:** The original-root cut, completeness of the event stream, END, role-to-actuator attachment, clean capture (R18-40).
 - **Evidence:** Written proofs (Theorems A to F); Lean present; standard results cited (R18-37). Bundle: 281 files in 16 SHA256SUMS, all match.
 - **Obligations:** O2 countermodel; O4 price.
@@ -137,10 +137,10 @@ Built by `build_dag.py` from its RELEASES list (the same list gives `releases.ts
 ## P1 · coherent-contact cover
 
 - **Lane and commit:** joint-acquisition-frontier, `32e210f90bccaf2cfb0d2fa3cc487a9ff799f61c`.
-- **Result:** Literal contact lifts form a double cover of the signed actions; disjoint contacts carry a sign that conjugation cannot see. "The availability of these unit lifts and actual legal controls remains a hypothesis." (M-71)
-- **Premises:** Unit lifts as legal acts (M-71); an explicitly supplied common two-sector control for readout (M-72).
-- **Evidence:** Exact JavaScript enumeration in the study ("No fresh Lean, native runtime or laboratory replay.", M-74). Reproduced here by own code: relations, and K4 counts 384 / 192 / 24 (M-75).
-- **Obligations:** O3 derived.
+- **Result:** In the even-rank, all-anticommuting (all-positive) chart, literal contact lifts form a double cover of the signed actions; coordinate-disjoint contacts carry a sign that conjugation cannot see (not silent sides). "The availability of these unit lifts and actual legal controls remains a hypothesis." (M-71)
+- **Premises:** The even-rank independent all-positive-comparison chart (every pair of generators anticommutes); unit lifts as legal acts (M-71); an explicitly supplied common two-sector control for readout (M-72).
+- **Evidence:** Exact JavaScript enumeration in the study ("No fresh Lean, native runtime or laboratory replay.", M-74). Reproduced here by own code: the relations; the K4 counts 384 / 192 / 24 (M-75); two disjoint edges 8 / 4 / 4; and the totals over all 64 four-mark graphs and the six-mark K6, path and star (coherent_contact_check.py (7)).
+- **Obligations:** O3 derived under its supplied premises.
 - **Missing:** "If ordinary conjugations are the only admitted probes, the two phases remain exactly indistinguishable." (M-73)
 - **Novelty:** "No worldwide novelty claim." (M-76) The counts have the orders of classical reflection groups (n! and n! 2^(n-1); my reading, not checked beyond the replayed cases).
 - **Status change:** Restricted by the handoff to coordinate-disjoint supports, not silent sides (M-70); silent sides carry no sign (checked here).
@@ -148,13 +148,13 @@ Built by `build_dag.py` from its RELEASES list (the same list gives `releases.ts
 ## P2 · mixed-contact concurrency
 
 - **Lane and commit:** joint-acquisition-frontier, `32e210f90bccaf2cfb0d2fa3cc487a9ff799f61c`.
-- **Result:** Kernel {+1, -1} exactly when two contacts are disjoint or share a vertex with equal coefficients; disjoint contacts compose by a graded law. "Exactly 15,472 charts possess a two-element scalar kernel; 153 have trivial kernel." (M-78)
+- **Result:** For a simple graph with one fixed literal lift per edge and real coefficients, the kernel is {+1, -1} exactly when two contacts are disjoint or two incident contacts have the same coefficient at their shared mark (parallel contacts can add central relations); disjoint contacts compose by a graded law. "Exactly 15,472 charts possess a two-element scalar kernel; 153 have trivial kernel." (M-78)
 - **Premises:** "Literal normalized unit enactment and anchored readout are still explicit conditions." (M-77) The dimension bound assumes a linear realization (M-80).
 - **Evidence:** Exhaustive JavaScript replay in the study ("not a Lean replay", M-79). Reproduced here by own code on all 15,625 charts, with the same totals (4,132,273 and 2,066,545).
-- **Obligations:** O3 derived.
+- **Obligations:** O3 derived under its supplied premises.
 - **Missing:** Whether .obl's native semantics keeps the common algebra for jointly enacted contacts (the note's own next target).
 - **Novelty:** The Clifford algebra and its representation size are standard (the note cites them); the graph kernel classification is new in the collection.
-- **Status change:** The kernel criterion and totals: reproduced exactly by an independent implementation.
+- **Status change:** Before: the study's exhaustive replay, "not a Lean replay" (M-79), and the shared ledger's own reproduction (C1, aa0f78587). Now: a third, independent implementation here gives the same result on all 15,625 charts, with the same totals. Derived, exact, for four marks; for every even rank, a written proof.
 
 ## C09 · Review attached file (running)
 
@@ -162,7 +162,7 @@ Built by `build_dag.py` from its RELEASES list (the same list gives `releases.ts
 - **Result:** One marked central sector fixes all eight twists; the unmarked wall fixes only three orbits; a grade-only observer can miss C76. "A grade-only native observer can nevertheless miss the difference between C76 and the zero twist for its entire history." (M-82)
 - **Premises:** "This conclusion uses the v6 spin lift, a specified compactification and the pointed model." (M-81)
 - **Evidence:** Written proofs; Lean Wall.lean (5 theorems) rechecked here: compiles on Lean 4.15.0 with no axioms. Bundle: 47 files in 2 SHA256SUMS, all match.
-- **Obligations:** O3 derived.
+- **Obligations:** O3 derived under its supplied premises.
 - **Missing:** "The next decisive experiment is independent identification of the marked central sector with a stable reference." (M-83)
 - **Novelty:** Uses established fusion-category results (Xu; Turaev-Virelizier, as its README names them); the cone recovery is new in the collection.
 - **Status change:** Wall.lean: reported before, rechecked here.
@@ -177,19 +177,19 @@ Read by readers R20 to R26 (`../backfill-20261231/readers/`); one key record per
 | Review math and physics plugins | observer-composition (Report 43) | `72a4c563a` | "Thus an independent physical witness that remembers which arm was taken can defeat the intended comparator." (R22-14) | O2 countermodel; O3 supplied |
 | obl research | fork-beal | `b2f029225` | "A single word-valued native term, even at arbitrarily padded width, cannot implement the K4 parent action on a comparison-faithful rooted encoding." (R25-48) | O3 countermodel |
 | go ahead and boot up and familiarize with the obelisk work | shared-boundary (Blueprints 21, 22) | `aa2bd2e08` | "An interleaving receipt, or an equivalent joint measurement, is indispensable." (R21-12) | O2 countermodel; O3 supplied |
-| entropy | entropy (Reports 38, 39) | `0d69b63de` | "The empirical birth law converges to the uniform completed-expression law if and only if both tests pass." (R20-02) | O4 derived |
+| entropy | entropy (Reports 38, 39) | `0d69b63de` | "The empirical birth law converges to the uniform completed-expression law if and only if both tests pass." (R20-02) | O4 derived under its supplied premises |
 | hidden return | hidden-return (Report 20) | `e2c9311ee` | "The actual square cannot generate a pure relative minus sign" (R24-44) | O3 countermodel |
 | Check What to Pursue Next | integrative (Integration 21, 22) | `d1683268c` | "This statement needs linear combination and an accessible zero distinction. It needs no probability, scalar product or pre-existing occurrence law." (R25-28) | O3 supplied |
 | Review Codex Sessions | shared-evidence (new branch) | `cf2eac38b` | "With an unbound sensor that moves with the copy the price is infinite." (R23-72) | O2 price |
 | Review Symmetry and Entropy Papers | frontier-symmetry (paper 13) | `2897ceb24` | "no dimension-independent testing depth works for the" (R20-32) | O3 countermodel |
 | Ground in Obelisk research | pairfold-arithmetic (paper 13) | `468dae888` | "One such operand suffices even when only positive sums may be formed after obtaining it." (R20-42) | O3 price |
-| Papers / Review attached file | correspondences (10 to 12) | `c81cebcb7` | "The primitives determine the relevant central pair and compute the signed dual. They do not independently bind either to installed hardware." (R23-10) | O2 countermodel; O3 derived |
-| Papers (cross) | papers-cross (Papers 11, new branch) | `1bf0a661d` | "Two contacts admit opposite literal words of the same multiset and identical full signed effect exactly when the cross map has binary rank one." (R23-51) | O3 derived |
+| Papers / Review attached file | correspondences (10 to 12) | `c81cebcb7` | "The primitives determine the relevant central pair and compute the signed dual. They do not independently bind either to installed hardware." (R23-10) | O2 countermodel; O3 derived under its supplied premises |
+| Papers (cross) | papers-cross (Papers 11, new branch) | `1bf0a661d` | "Two contacts admit opposite literal words of the same multiset and identical full signed effect exactly when the cross map has binary rank one." (R23-51) | O3 derived under its supplied premises |
 | Explain current state and priorities | open-exploration (Finster 119 to 123) | `a6b90b8cc` | "This is a countermodel to determining contact composition by the geometric labels, even supplemented by the two internal hits in each rank." (R26-92) | O3 countermodel |
 | (coordinating lane) | joint-acquisition-frontier (Jan 1 notes) | `2f2a5a5c5` | "no fixed k-ary check below full cycle length guarantees actual common-carrier rank" (R24-05) | O3 countermodel |
 | claude/obelisk-framework-walkthrough | framework (closure audit, steps 278 to 286) | `35ed93aaf` | "None of this depends on c. But the literal sign is +1 for c = 0 and −1 for c = 1." (R26-03) | O3 countermodel |
 | claude/lincoln-primitive-closure-20270101 | Lincoln lane (merged into the framework walkthrough) | `35ed93aaf` | "No law that treats the two makers alike depends on it." (R26-24) | O3 countermodel |
-| claude/obl-language-walkthrough | obl-language | `6f099f1d6` | "A sum of words would be a new construct." (R26-74) | O3 derived |
-| claude/charming-lamport-jwhw0a | Beal pick-up (joint closure) | `90f560d8b` | "retrieving which order occurred needs a coherent reference exactly when M is all one." (R26-65) | O3 derived |
+| claude/obl-language-walkthrough | obl-language | `6f099f1d6` | "A sum of words would be a new construct." (R26-74) | O3 derived under its supplied premises |
+| claude/charming-lamport-jwhw0a | Beal pick-up (joint closure) | `90f560d8b` | "retrieving which order occurred needs a coherent reference exactly when M is all one." (R26-65) | O3 derived under its supplied premises |
 | claude/obelisk-algorithm-walkthrough | the shared proof ledger | `aa0f78587` | "Take two histories with the same native state and opposite literal sign (ab and ba, or a·b and a*·b)." (R26-84) | O2 countermodel; O3 countermodel |
 | claude/turok-files | turok (Common 8, 9) | `4e4757ef9` | "an order record between silent sides can only be supplied." (R22-33) | O3 supplied |

@@ -10,7 +10,7 @@ for l in open(os.path.join(dp, 'tools', 'joint_audit_sources_check.log'), encodi
     if m: heads[m.group(1)] = {'head': m.group(2), 'committed': m.group(3), 'files_citing_proofs_or_handoff': int(m.group(4))}
 BUNDLE = ['AUDIT.md', 'RELEASES.md', 'REPLAY.md', 'releases.tsv', 'dag.json', 'dag.svg', 'obligations.svg', 'discriminator.svg', 'index.html', 'build_dag.py', 'finalize.py',
           '../tools/coherent_contact_check.py', '../tools/coherent_contact_check.log', '../tools/joint_lean_replay.py', '../tools/joint_lean_replay.log',
-          '../tools/joint_audit_sources_check.py', '../tools/joint_audit_sources_check.log', '../tools/joint_audit_quotes_check.py', '../tools/ratio_potential_check.py',
+          '../tools/joint_audit_sources_check.py', '../tools/joint_audit_sources_check.log', '../tools/joint_audit_quotes_check.py', '../tools/joint_audit_quotes_check.log', '../tools/ratio_potential_check.py',
           '../tools/ratio_potential_check.log']
 sha = lambda p: hashlib.sha256(open(os.path.join(here, p), 'rb').read()).hexdigest()
 entry = {
@@ -23,7 +23,7 @@ entry = {
  'peer_heads_read': heads,
  'shared_proof_ledger': {'branch': 'claude/obelisk-algorithm-walkthrough', 'commit': 'aa0f78587', 'file': 'algorithm-20261223/joint-closure/LEDGER.md', 'note': 'absent at a0887be1d (00:04 UTC), published at aa0f78587 (00:46 UTC); this entry maps onto its IDs and adds rows for O1, O2 and O4'},
  'ledger_cross_reference': {'P1-cover': ['B1', 'B3'], 'P2-kernel': ['C1'], 'P2-graded': ['C2'], 'H-disc': ['D1'], 'S-amb': ['D2'], 'P1-read': ['J9', 'A7'], 'R2-repl': ['J8'], 'R4-subst': ['J8'], 'R11-id': ['J8'], 'Q': ['H']},
- 'verdict': 'Under the existing primitives none of the four obligations (progress, source identity and attachment, signed reference and control, time and measure) is forced; each has a published countermodel, the key ones rechecked here. Open: whether minimal supplies for the four compose.',
+ 'verdict': 'Under the existing primitives none of the four obligations (progress, source identity and attachment, signed reference and control, time and measure) is forced; each has a published countermodel (rechecked here for O1 in Lean and O3 with own exact code; those for O2 and O4 are written proofs with native runs reported by their releases). Open, partly answered on Jan 1: whether minimal supplies for the four compose.',
  'claims': [{'id': n['id'], 'obligation': n['obligation'], 'statement': n['label'], 'status': n['status'], 'sources': n['sources'], 'evidence': n['evidence'],
              'checked_here': n['checked_here'] or 'no'} for n in data['nodes']],
  'files': {p: sha(p) for p in BUNDLE},

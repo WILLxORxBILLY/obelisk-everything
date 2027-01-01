@@ -173,13 +173,13 @@ pool_drive = [norm(open(x, encoding='utf8', errors='replace').read()) for x in (
 exceptions = {'there are no adopted laws': "Billy's words of Dec 28, kept in STATE.md; a Codex audit quotes them too (R11-15)",
               'selection reads the present state': "STATE.md's own words (the P1 line); a pick-up file quotes them too (R15-06)"}
 typed = {'Fold in the backfill', 'KEEP GOING FINISH ALL THE THINGS YOU WERE SETTING OUT TO ACHIEVE', 'Try the 5-mark proof', 'Force convergence next', 'Fold in new commits'}
-n2 = {'in a cited record': 0, 'typed by Billy in this conversation': 0, 'in the reviewed exception list': 0, 'in no record; in the deep pass, CLAUDE.md or the saved listings': 0, 'in no record; in a Drive note, on a line citing no record': 0}
+n2 = {'in a cited record': 0, 'recorded by the main session as typed by Billy in this conversation (not checkable from the repository)': 0, 'in the reviewed exception list': 0, 'in no record; in the deep pass, CLAUDE.md or the saved listings': 0, 'in no record; in a Drive note, on a line citing no record': 0}
 listed = []; bad2 = []
 for no, line in enumerate(open(os.path.join(root, 'BACKFILL-20261231.md'), encoding='utf8'), 1):
     ids = re.findall(r'\b(R\d+-\d+|M-\d+)\b', line)
     for q in [s for s in line.split('"')[1::2] if len(s) >= 12]:
         k = norm(q)
-        if q in typed: n2['typed by Billy in this conversation'] += 1; listed.append((no, 'typed', q)); continue
+        if q in typed: n2['recorded by the main session as typed by Billy in this conversation (not checkable from the repository)'] += 1; listed.append((no, 'typed', q)); continue
         if any(k in claims.get(i, '') for i in ids): n2['in a cited record'] += 1; continue
         if q in exceptions: n2['in the reviewed exception list'] += 1; listed.append((no, 'exception: ' + exceptions[q], q)); continue
         holders = sorted(i for i, c in claims.items() if k in c)

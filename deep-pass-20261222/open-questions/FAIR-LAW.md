@@ -27,7 +27,7 @@ So the Open item was stale. This file restates the answer with its conditions, a
   - the act form `produce`;
   - the start with one item per member, which MEASURE calls "a modelling choice";
   - the session-built process S0 to S6, with the counting convention S2.
-  - From other connected starts with more than 3 meanings, equal weight is checked up to rank 8 (edges up to 9 marks). It was proved first for every census start up to 6 items and 600 starts with twins (Dec 31, `CONVERGENCE.md` §6), and since the night of Dec 31 for every start whose reach is connected, told apart by comparison and has more than 3 meanings (`../BACKFILL-20261231.md` §8). Beyond that it is known only from one item per member.
+  - From other connected starts with more than 3 meanings, equal weight is checked up to rank 8 (edges up to 9 marks). It was proved first for every census start up to 6 items and 600 starts with twins (Dec 31, `CONVERGENCE.md` §6), and answered on the night of Dec 31, on stated terms (the processes' ingredients), for every start whose reach is connected, told apart by comparison and has more than 3 meanings: Report 37's written proof, with the limit in Lean for the framework's round process; not rerun here (`../BACKFILL-20261231.md` §8). Beyond that it is known only from one item per member.
 - **The families.** The classification is a written derivation, not Lean, resting on Seven's theorem and leaving out infinite rank (`3-studies/otherness/Otherness-Actuality/Zoom/Classification.md` l.3 and l.23). Its families are:
   - the full family (every nonzero meaning);
   - the quadratic sets (where a hyperbolic or an elliptic quadratic form refining the comparison is 1);
