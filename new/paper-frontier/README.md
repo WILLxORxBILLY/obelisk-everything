@@ -1,6 +1,6 @@
 # Obelisk • paper frontier
 
-**Latest · [15, the cost of a signed comparison](15/README.md)** · [Tree theorem](15/Tree.md) · [Incidence](15/Incidence.md) · [Prices](15/Prices.md) · [Discovery](15/Discovery.md) · [Atlas](15/atlas.html)
+**Latest · [15, the cost of a signed comparison](15/README.md)** · [19-page report](15/Notes.pdf) · [Tree theorem](15/Tree.md) · [Incidence](15/Incidence.md) · [Prices](15/Prices.md) · [Discovery](15/Discovery.md) · [Atlas](15/atlas.html)
 
 **[14, the length of a hidden sign](14/README.md)** · [23-page report](14/Notes.pdf) · [Sharp bound](14/Length.md) · [Working reference](14/Reference.md) · [Legal hits](14/Hits.md) · [Whole roles](14/Permutation.md) · [Atlas](14/atlas.html)
 
