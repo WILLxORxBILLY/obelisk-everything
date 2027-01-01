@@ -1,0 +1,308 @@
+check_pure.py  exact checks, pure states  (seed 20270101)
+========================================================================================
+PART A  The manuscript's c = 1 witness psi = (1,2,2,3i)/sqrt18 under both laws
+========================================================================================
+  supp_ID (9 labels, our names, qubit 0 first): IZ ZI ZZ IX ZX XI XZ XX YY
+  supp_CJ (16 labels, our names, qubit 0 first): II IZ ZI ZZ IX IY ZX ZY XI XZ YI YZ XX XY YX YY
+  origin II in supp_ID: False | origin II in supp_CJ: True
+  psi^T psi = 0  psi^dag psi = 18
+  max_{u != 0} |<P_u>| = 12.0/18.0 (exact check (12)^2 vs 18^2: True )
+  stabilizers: []
+  M=[15,14,4,8], c=1, reading=script_interleaved_lsb   exact_ID=True  exact_CJ=False CJ violations=['II', 'ZY', 'YI', 'XY']
+  M=[15,14,4,8], c=0, reading=script_interleaved_lsb   exact_ID=False exact_CJ=False CJ violations=['IZ', 'ZI', 'ZZ', 'IX', 'IY', 'ZX', 'XI', 'XZ', 'YZ', 'XX', 'YX', 'YY']
+  M=[15,14,4,8], c=1, reading=paper_interleaved_msb    exact_ID=True  exact_CJ=False CJ violations=['II', 'IY', 'YZ', 'YX']
+  M=[15,14,4,8], c=0, reading=paper_interleaved_msb    exact_ID=False exact_CJ=False CJ violations=['IZ', 'ZI', 'ZZ', 'IX', 'ZX', 'ZY', 'XI', 'XZ', 'YI', 'XX', 'XY', 'YY']
+  M=[15,14,4,8], c=1, reading=block_x_then_z           exact_ID=False exact_CJ=False CJ violations=['II', 'ZZ', 'XY', 'YX']
+  M=[15,14,4,8], c=0, reading=block_x_then_z           exact_ID=False exact_CJ=False CJ violations=['IZ', 'ZI', 'IX', 'IY', 'ZX', 'ZY', 'XI', 'XZ', 'YI', 'YZ', 'XX', 'YY']
+  T = J B for the script reading: idempotent = True | class = projection
+  image(T), our names: ['II', 'IY', 'YX', 'YZ'] | script names: ['II', 'XY', 'YI', 'ZY']
+  unit purity on image(T): True | Arf(kappa|W) = 1 | f == s_W: True
+  shortest gate word making psi a product: [('S', 0), ('H', 0), ('S', 1), ('CX', 0, 1)]
+  C psi = (1 + 2*z^6, -1*z^6, 5*z^6, 1 + -2*z^6) | ID label map sends II to YY | kappa_A(t) for A={0},{1}: 1 1
+    pull-back of kappa_[0] through the frame equals f_M: False; exact on supp_ID: True
+    pull-back of kappa_[1] through the frame equals f_M: True; exact on supp_ID: True
+    factor on qubit 0: unnormalized Bloch components ['X:24', 'Y:12', 'Z:-24'], norm^2 = 36
+    factor on qubit 1: unnormalized Bloch components ['X:-24', 'Y:-12', 'Z:24'], norm^2 = 36
+  planes W with Arf(kappa|W)=1: [['II', 'IY', 'YX', 'YZ'], ['II', 'XY', 'YI', 'ZY']]
+    s_W vanishes on quadric minus origin: True; s_W(0) = 1
+    s_W vanishes on quadric minus origin: True; s_W(0) = 1
+========================================================================================
+PART B  Pull-backs of kappa_A through explicit Cliffords vs the symplectic formulas
+========================================================================================
+  n=1 ID: group of label maps has 6 elements; affine-symplectic: True; all linear (no shift): False; distinct pull-backs 2; equal to formula family: True
+     generator shifts (image of II): {"('H', 0)": 'I', "('S', 0)": 'Z'}
+  n=1 CJ: group of label maps has 6 elements; affine-symplectic: True; all linear (no shift): True; distinct pull-backs 4; equal to formula family: True
+     generator shifts (image of II): {"('H', 0)": 'I', "('S', 0)": 'I'}
+  n=2 ID: group of label maps has 720 elements; affine-symplectic: True; all linear (no shift): False; distinct pull-backs 22; equal to formula family: True
+     generator shifts (image of II): {"('H', 0)": 'II', "('S', 0)": 'ZI', "('H', 1)": 'II', "('S', 1)": 'IZ', "('CX', 0, 1)": 'II', "('CX', 1, 0)": 'II'}
+  n=2 CJ: group of label maps has 720 elements; affine-symplectic: True; all linear (no shift): True; distinct pull-backs 71; equal to formula family: True
+     generator shifts (image of II): {"('H', 0)": 'II', "('S', 0)": 'II', "('H', 1)": 'II', "('S', 1)": 'II', "('CX', 0, 1)": 'II', "('CX', 1, 0)": 'II'}
+========================================================================================
+PART C  Census of the 64 alternating polar forms at n = 2
+========================================================================================
+  classes: {'zero': 1, 'nilpotent': 15, 'projection': 20, 'shifted-nilpotent': 15, 'T2+T+I=0': 12, 'identity': 1} (manuscript Lean: 1 zero + 1 global + 20 projections + 15 nilpotent + 15 shifted + 12 irreducible)
+========================================================================================
+PART D  State families, n = 1, 2, 3, both laws
+========================================================================================
+  n=1 law=ID: 632 states  (0.1s)
+      char                 passed 632/632
+      affine_ok            passed 632/632
+      family_exact         passed 632/632
+      gen_ideal            passed 632/632
+      gen_lin              passed 632/632
+      dim_formula          passed 8/8
+      core_idem            passed 488/488
+      interp               passed 488/488
+      c_equals_arf         passed 488/488
+      boolean_commute      passed 488/488
+      boolean_closed       passed 488/488
+      dimK_eq_atoms        passed 488/488
+      gen_ideal_core_only  passed 144/144
+      gen_lin_core_only    (diagnostic, states with stabilizers) holds 0/144
+      [gauss_all] n=624 k-dist={0: 480, 1: 144} dimK-dist={1: 480, 2: 144} gen_lin=624 gen_ideal=624 'affine-span-only' fails=624
+      [nonstab_pool] n=8 k-dist={0: 8} dimK-dist={1: 8} gen_lin=8 gen_ideal=8 'affine-span-only' fails=8
+  n=1 law=CJ: 632 states  (0.3s)
+      char                 passed 632/632
+      affine_ok            passed 632/632
+      family_exact         passed 632/632
+      gen_ideal            passed 632/632
+      gen_lin              passed 632/632
+      core_idem            passed 488/488
+      interp               passed 488/488
+      boolean_commute      passed 488/488
+      boolean_closed       passed 488/488
+      gen_ideal_core_only  passed 144/144
+      gen_lin_core_only    (diagnostic, states with stabilizers) holds 0/144
+      [gauss_all] n=624 k-dist={0: 480, 1: 144} dimK-dist={0: 384, 1: 96, 2: 144} gen_lin=624 gen_ideal=624 'affine-span-only' fails=240
+      [nonstab_pool] n=8 k-dist={0: 8} dimK-dist={0: 4, 1: 4} gen_lin=8 gen_ideal=8 'affine-span-only' fails=4
+    [ID n=2] witness(1,2,2,3i): k=0 dimK=2 c1=True classes={'zero': 1, 'identity': 1, 'projection': 2} gen_lin=True origin_zero=True
+    [ID n=2] chi(0,1,w,w^2): k=0 dimK=2 c1=True classes={'zero': 1, 'identity': 1, 'projection': 2} gen_lin=True origin_zero=True
+    [ID n=2] (3,4,5i,0): k=0 dimK=2 c1=True classes={'zero': 1, 'identity': 1, 'projection': 2} gen_lin=True origin_zero=True
+    [ID n=2] (1,1+i,1-i,i): k=1 dimK=5 c1=True classes=None gen_lin=True origin_zero=True
+    [ID n=2] TxT: k=0 dimK=2 c1=False classes={'zero': 1, 'projection': 2, 'identity': 1} gen_lin=True origin_zero=False
+  n=2 law=ID: 925 states  (1.3s)
+      char                 passed 925/925
+      affine_ok            passed 925/925
+      family_exact         passed 925/925
+      gen_ideal            passed 925/925
+      gen_lin              passed 925/925
+      dim_formula          passed 522/522
+      core_idem            passed 570/570
+      interp               passed 570/570
+      c_equals_arf         passed 570/570
+      boolean_commute      passed 570/570
+      boolean_closed       passed 570/570
+      dimK_eq_atoms        passed 570/570
+      gen_ideal_core_only  passed 355/355
+      gen_lin_core_only    (diagnostic, states with stabilizers) holds 0/355
+      [stabilizer] n=60 k-dist={2: 60} dimK-dist={7: 60} gen_lin=60 gen_ideal=60 'affine-span-only' fails=60
+      [prod_stab_nonstab] n=96 k-dist={1: 96} dimK-dist={5: 96} gen_lin=96 gen_ideal=96 'affine-span-only' fails=96
+      [prod_nonstab] n=64 k-dist={0: 64} dimK-dist={2: 64} gen_lin=64 gen_ideal=64 'affine-span-only' fails=64
+      [clifford_hidden_product] n=150 k-dist={0: 150} dimK-dist={2: 150} gen_lin=150 gen_ideal=150 'affine-span-only' fails=150
+      [clifford_one_stabilizer] n=150 k-dist={1: 150} dimK-dist={5: 150} gen_lin=150 gen_ideal=150 'affine-span-only' fails=150
+      [generic_complex] n=300 k-dist={0: 290, 1: 10} dimK-dist={1: 278, 2: 12, 5: 10} gen_lin=300 gen_ideal=300 'affine-span-only' fails=300
+      [generic_real] n=100 k-dist={0: 62, 1: 30, 2: 8} dimK-dist={1: 62, 5: 30, 7: 8} gen_lin=100 gen_ideal=100 'affine-span-only' fails=100
+      [special] n=5 k-dist={0: 4, 1: 1} dimK-dist={2: 4, 5: 1} gen_lin=5 gen_ideal=5 'affine-span-only' fails=5
+    [CJ n=2] witness(1,2,2,3i): k=0 dimK=0 c1=False classes={'zero': 1} gen_lin=True origin_zero=False
+    [CJ n=2] chi(0,1,w,w^2): k=0 dimK=0 c1=False classes={'zero': 1} gen_lin=True origin_zero=False
+    [CJ n=2] (3,4,5i,0): k=0 dimK=2 c1=False classes={'zero': 1, 'identity': 1, 'projection': 2} gen_lin=True origin_zero=False
+    [CJ n=2] (1,1+i,1-i,i): k=1 dimK=4 c1=False classes=None gen_lin=True origin_zero=False
+    [CJ n=2] TxT: k=0 dimK=2 c1=False classes={'zero': 1, 'projection': 2, 'identity': 1} gen_lin=True origin_zero=False
+  n=2 law=CJ: 925 states  (2.6s)
+      char                 passed 925/925
+      affine_ok            passed 925/925
+      family_exact         passed 925/925
+      gen_ideal            passed 925/925
+      gen_lin              passed 925/925
+      core_idem            passed 570/570
+      interp               passed 570/570
+      boolean_commute      passed 570/570
+      boolean_closed       passed 570/570
+      gen_ideal_core_only  passed 355/355
+      gen_lin_core_only    (diagnostic, states with stabilizers) holds 0/355
+      [stabilizer] n=60 k-dist={2: 60} dimK-dist={7: 60} gen_lin=60 gen_ideal=60 'affine-span-only' fails=60
+      [prod_stab_nonstab] n=96 k-dist={1: 96} dimK-dist={4: 48, 5: 48} gen_lin=96 gen_ideal=96 'affine-span-only' fails=96
+      [prod_nonstab] n=64 k-dist={0: 64} dimK-dist={0: 16, 1: 32, 2: 16} gen_lin=64 gen_ideal=64 'affine-span-only' fails=48
+      [clifford_hidden_product] n=150 k-dist={0: 150} dimK-dist={0: 34, 1: 82, 2: 34} gen_lin=150 gen_ideal=150 'affine-span-only' fails=116
+      [clifford_one_stabilizer] n=150 k-dist={1: 150} dimK-dist={4: 69, 5: 81} gen_lin=150 gen_ideal=150 'affine-span-only' fails=150
+      [generic_complex] n=300 k-dist={0: 290, 1: 10} dimK-dist={0: 273, 1: 17, 4: 8, 5: 2} gen_lin=300 gen_ideal=300 'affine-span-only' fails=27
+      [generic_real] n=100 k-dist={0: 62, 1: 30, 2: 8} dimK-dist={1: 62, 5: 30, 7: 8} gen_lin=100 gen_ideal=100 'affine-span-only' fails=100
+      [special] n=5 k-dist={0: 4, 1: 1} dimK-dist={0: 2, 2: 2, 4: 1} gen_lin=5 gen_ideal=5 'affine-span-only' fails=3
+    [ID n=3] GHZ: k=3 dimK=15 c1=None classes=None gen_lin=True origin_zero=False
+    [ID n=3] W: k=1 dimK=7 c1=False classes=None gen_lin=True origin_zero=False
+    [ID n=3] witness x N0: k=0 dimK=3 c1=True classes={'zero': 1, 'projection': 6, 'identity': 1} gen_lin=True origin_zero=True
+    [ID n=3] Z0: k=0 dimK=1 c1=False classes={'zero': 1, 'identity': 1} gen_lin=True origin_zero=True
+    [ID n=3] Z1: k=0 dimK=1 c1=False classes={'zero': 1, 'identity': 1} gen_lin=True origin_zero=True
+    [ID n=3] Z2: k=0 dimK=1 c1=False classes={'zero': 1, 'identity': 1} gen_lin=True origin_zero=True
+    [ID n=3] Z3: k=0 dimK=1 c1=False classes={'zero': 1, 'identity': 1} gen_lin=True origin_zero=True
+    [ID n=3] Z4: k=0 dimK=1 c1=False classes={'zero': 1, 'identity': 1} gen_lin=True origin_zero=True
+    [ID n=3] Z5: k=0 dimK=1 c1=False classes={'zero': 1, 'identity': 1} gen_lin=True origin_zero=True
+    [ID n=3] Z6: k=0 dimK=1 c1=False classes={'zero': 1, 'identity': 1} gen_lin=True origin_zero=True
+    [ID n=3] Z7: k=0 dimK=1 c1=False classes={'zero': 1, 'identity': 1} gen_lin=True origin_zero=True
+    [ID n=3] Z8: k=0 dimK=1 c1=False classes={'zero': 1, 'identity': 1} gen_lin=True origin_zero=True
+    [ID n=3] Z9: k=0 dimK=1 c1=False classes={'zero': 1, 'identity': 1} gen_lin=True origin_zero=True
+    [ID n=3] Z10: k=0 dimK=1 c1=False classes={'zero': 1, 'identity': 1} gen_lin=True origin_zero=True
+    [ID n=3] Z11: k=0 dimK=1 c1=False classes={'zero': 1, 'identity': 1} gen_lin=True origin_zero=True
+  n=3 law=ID: 246 states  (5.6s)
+      char                 passed 11/11
+      affine_ok            passed 246/246
+      family_exact         passed 246/246
+      gen_ideal            passed 246/246
+      gen_lin              passed 246/246
+      dim_formula          passed 193/193
+      core_idem            passed 173/173
+      interp               passed 173/173
+      c_equals_arf         passed 173/173
+      boolean_commute      passed 173/173
+      boolean_closed       passed 173/173
+      dimK_eq_atoms        passed 173/173
+      gen_ideal_core_only  passed 73/73
+      gen_lin_core_only    (diagnostic, states with stabilizers) holds 0/73
+      [stabilizer] n=2 k-dist={3: 2} dimK-dist={15: 2} gen_lin=2 gen_ideal=2 'affine-span-only' fails=2
+      [one_stabilizer] n=1 k-dist={1: 1} dimK-dist={7: 1} gen_lin=1 gen_ideal=1 'affine-span-only' fails=1
+      [prod3_nonstab] n=20 k-dist={0: 20} dimK-dist={3: 20} gen_lin=20 gen_ideal=20 'affine-span-only' fails=20
+      [clifford_prod3] n=40 k-dist={0: 40} dimK-dist={3: 40} gen_lin=40 gen_ideal=40 'affine-span-only' fails=40
+      [prod_1x2] n=20 k-dist={0: 20} dimK-dist={2: 20} gen_lin=20 gen_ideal=20 'affine-span-only' fails=20
+      [clifford_1x2] n=30 k-dist={0: 30} dimK-dist={2: 30} gen_lin=30 gen_ideal=30 'affine-span-only' fails=30
+      [generic_complex] n=40 k-dist={0: 40} dimK-dist={1: 40} gen_lin=40 gen_ideal=40 'affine-span-only' fails=40
+      [clifford_k1_r1] n=20 k-dist={1: 20} dimK-dist={7: 20} gen_lin=20 gen_ideal=20 'affine-span-only' fails=20
+      [clifford_k1_r2] n=20 k-dist={1: 20} dimK-dist={8: 20} gen_lin=20 gen_ideal=20 'affine-span-only' fails=20
+      [clifford_k2_r1] n=15 k-dist={2: 15} dimK-dist={12: 15} gen_lin=15 gen_ideal=15 'affine-span-only' fails=15
+      [clifford_stabilizer] n=15 k-dist={3: 15} dimK-dist={15: 15} gen_lin=15 gen_ideal=15 'affine-span-only' fails=15
+      [T3] n=10 k-dist={0: 10} dimK-dist={3: 10} gen_lin=10 gen_ideal=10 'affine-span-only' fails=10
+      [special] n=1 k-dist={0: 1} dimK-dist={3: 1} gen_lin=1 gen_ideal=1 'affine-span-only' fails=1
+      [zero_origin_n3] n=12 k-dist={0: 12} dimK-dist={1: 12} gen_lin=12 gen_ideal=12 'affine-span-only' fails=12
+    [CJ n=3] GHZ: k=3 dimK=15 c1=None classes=None gen_lin=True origin_zero=False
+    [CJ n=3] W: k=1 dimK=7 c1=False classes=None gen_lin=True origin_zero=False
+    [CJ n=3] witness x N0: k=0 dimK=1 c1=False classes={'zero': 1, 'projection': 1} gen_lin=True origin_zero=False
+    [CJ n=3] Z0: k=0 dimK=0 c1=False classes={'zero': 1} gen_lin=True origin_zero=False
+    [CJ n=3] Z1: k=0 dimK=0 c1=False classes={'zero': 1} gen_lin=True origin_zero=False
+    [CJ n=3] Z2: k=0 dimK=0 c1=False classes={'zero': 1} gen_lin=True origin_zero=False
+    [CJ n=3] Z3: k=0 dimK=0 c1=False classes={'zero': 1} gen_lin=True origin_zero=False
+    [CJ n=3] Z4: k=0 dimK=0 c1=False classes={'zero': 1} gen_lin=True origin_zero=False
+    [CJ n=3] Z5: k=0 dimK=0 c1=False classes={'zero': 1} gen_lin=True origin_zero=False
+    [CJ n=3] Z6: k=0 dimK=0 c1=False classes={'zero': 1} gen_lin=True origin_zero=False
+    [CJ n=3] Z7: k=0 dimK=0 c1=False classes={'zero': 1} gen_lin=True origin_zero=False
+    [CJ n=3] Z8: k=0 dimK=0 c1=False classes={'zero': 1} gen_lin=True origin_zero=False
+    [CJ n=3] Z9: k=0 dimK=0 c1=False classes={'zero': 1} gen_lin=True origin_zero=False
+    [CJ n=3] Z10: k=0 dimK=0 c1=False classes={'zero': 1} gen_lin=True origin_zero=False
+    [CJ n=3] Z11: k=0 dimK=0 c1=False classes={'zero': 1} gen_lin=True origin_zero=False
+  n=3 law=CJ: 246 states  (8.1s)
+      char                 passed 11/11
+      affine_ok            passed 246/246
+      family_exact         passed 246/246
+      gen_ideal            passed 246/246
+      gen_lin              passed 246/246
+      core_idem            passed 173/173
+      interp               passed 173/173
+      boolean_commute      passed 173/173
+      boolean_closed       passed 173/173
+      gen_ideal_core_only  passed 73/73
+      gen_lin_core_only    (diagnostic, states with stabilizers) holds 0/73
+      [stabilizer] n=2 k-dist={3: 2} dimK-dist={15: 2} gen_lin=2 gen_ideal=2 'affine-span-only' fails=2
+      [one_stabilizer] n=1 k-dist={1: 1} dimK-dist={7: 1} gen_lin=1 gen_ideal=1 'affine-span-only' fails=1
+      [prod3_nonstab] n=20 k-dist={0: 20} dimK-dist={1: 8, 2: 10, 3: 2} gen_lin=20 gen_ideal=20 'affine-span-only' fails=20
+      [clifford_prod3] n=40 k-dist={0: 40} dimK-dist={0: 3, 1: 22, 2: 13, 3: 2} gen_lin=40 gen_ideal=40 'affine-span-only' fails=37
+      [prod_1x2] n=20 k-dist={0: 20} dimK-dist={0: 7, 1: 13} gen_lin=20 gen_ideal=20 'affine-span-only' fails=13
+      [clifford_1x2] n=30 k-dist={0: 30} dimK-dist={0: 15, 1: 13, 2: 2} gen_lin=30 gen_ideal=30 'affine-span-only' fails=15
+      [generic_complex] n=40 k-dist={0: 40} dimK-dist={0: 40} gen_lin=40 gen_ideal=40 'affine-span-only' fails=0
+      [clifford_k1_r1] n=20 k-dist={1: 20} dimK-dist={6: 20} gen_lin=20 gen_ideal=20 'affine-span-only' fails=20
+      [clifford_k1_r2] n=20 k-dist={1: 20} dimK-dist={6: 4, 7: 12, 8: 4} gen_lin=20 gen_ideal=20 'affine-span-only' fails=20
+      [clifford_k2_r1] n=15 k-dist={2: 15} dimK-dist={11: 9, 12: 6} gen_lin=15 gen_ideal=15 'affine-span-only' fails=15
+      [clifford_stabilizer] n=15 k-dist={3: 15} dimK-dist={15: 15} gen_lin=15 gen_ideal=15 'affine-span-only' fails=15
+      [T3] n=10 k-dist={0: 10} dimK-dist={3: 10} gen_lin=10 gen_ideal=10 'affine-span-only' fails=10
+      [special] n=1 k-dist={0: 1} dimK-dist={1: 1} gen_lin=1 gen_ideal=1 'affine-span-only' fails=1
+      [zero_origin_n3] n=12 k-dist={0: 12} dimK-dist={0: 12} gen_lin=12 gen_ideal=12 'affine-span-only' fails=0
+  control: for 200 real 2-qubit states the ID and CJ supports coincide: True
+  c=1 analysis n=2 (ID, stabilizer-free): 570 states; c=1 and origin-zero: 10; origin-zero without c=1: 0; c=1 without origin-zero: 0
+  c=1 analysis n=3 (ID, stabilizer-free): 173 states; c=1 and origin-zero: 10; origin-zero without c=1: 12; c=1 without origin-zero: 0
+      origin-zero but no c=1 constraint: zero_origin_n3 Z0 dimK=1
+      origin-zero but no c=1 constraint: zero_origin_n3 Z1 dimK=1
+      origin-zero but no c=1 constraint: zero_origin_n3 Z2 dimK=1
+      origin-zero but no c=1 constraint: zero_origin_n3 Z3 dimK=1
+      origin-zero but no c=1 constraint: zero_origin_n3 Z4 dimK=1
+  distinct ID supports realized at n=2: 41
+      size  4 k=[2] dimK=[7] c1=[False] families=['generic_real', 'stabilizer'] labels=II IZ ZI ZZ
+      size  4 k=[2] dimK=[7] c1=[False] families=['stabilizer'] labels=II ZI IX ZX
+      size  4 k=[2] dimK=[7] c1=[True] families=['stabilizer'] labels=IZ ZZ IX ZX
+      size  4 k=[2] dimK=[7] c1=[False] families=['generic_real', 'stabilizer'] labels=II IZ XI XZ
+      size  4 k=[2] dimK=[7] c1=[True] families=['stabilizer'] labels=ZI ZZ XI XZ
+      size  4 k=[2] dimK=[7] c1=[False] families=['generic_real', 'stabilizer'] labels=II IX XI XX
+      size  4 k=[2] dimK=[7] c1=[True] families=['stabilizer'] labels=ZI ZX XI XX
+      size  4 k=[2] dimK=[7] c1=[True] families=['stabilizer'] labels=IZ IX XZ XX
+      size  4 k=[2] dimK=[7] c1=[True] families=['stabilizer'] labels=ZZ ZX XZ XX
+      size  4 k=[2] dimK=[7] c1=[True] families=['stabilizer'] labels=ZZ IX XI YY
+      size  4 k=[2] dimK=[7] c1=[True] families=['stabilizer'] labels=IZ ZX XI YY
+      size  4 k=[2] dimK=[7] c1=[True] families=['stabilizer'] labels=ZI IX XZ YY
+      size  4 k=[2] dimK=[7] c1=[False] families=['generic_real', 'stabilizer'] labels=II ZX XZ YY
+      size  4 k=[2] dimK=[7] c1=[True] families=['stabilizer'] labels=IZ ZI XX YY
+      size  4 k=[2] dimK=[7] c1=[False] families=['stabilizer'] labels=II ZZ XX YY
+      size  6 k=[1] dimK=[5] c1=[False] families=['clifford_one_stabilizer', 'generic_real', 'prod_stab_nonstab'] labels=II IZ ZI ZZ IX ZX
+      size  6 k=[1] dimK=[5] c1=[False] families=['clifford_one_stabilizer', 'generic_complex', 'generic_real', 'prod_stab_nonstab'] labels=II IZ ZI ZZ XI XZ
+      size  6 k=[1] dimK=[5] c1=[False] families=['clifford_one_stabilizer', 'generic_complex', 'generic_real', 'prod_stab_nonstab'] labels=II ZI IX ZX XI XX
+      size  6 k=[1] dimK=[5] c1=[True] families=['clifford_one_stabilizer', 'prod_stab_nonstab'] labels=IZ ZZ IX ZX XZ XX
+      size  6 k=[1] dimK=[5] c1=[False] families=['clifford_one_stabilizer', 'generic_complex', 'generic_real', 'prod_stab_nonstab'] labels=II IZ IX XI XZ XX
+      size  6 k=[1] dimK=[5] c1=[True] families=['clifford_one_stabilizer', 'prod_stab_nonstab'] labels=ZI ZZ ZX XI XZ XX
+      size  6 k=[1] dimK=[5] c1=[True] families=['clifford_one_stabilizer'] labels=IZ ZZ IX ZX XI YY
+      size  6 k=[1] dimK=[5] c1=[False] families=['clifford_one_stabilizer', 'generic_real'] labels=II ZI IX ZX XZ YY
+      size  6 k=[1] dimK=[5] c1=[True] families=['clifford_one_stabilizer', 'generic_complex'] labels=ZI ZZ IX XI XZ YY
+      size  6 k=[1] dimK=[5] c1=[False] families=['clifford_one_stabilizer', 'generic_complex', 'generic_real'] labels=II IZ ZX XI XZ YY
+      size  6 k=[1] dimK=[5] c1=[False] families=['clifford_one_stabilizer', 'generic_complex', 'generic_real'] labels=II IZ ZI ZZ XX YY
+      size  6 k=[1] dimK=[5] c1=[False] families=['clifford_one_stabilizer', 'generic_real'] labels=II ZZ IX XI XX YY
+      size  6 k=[1] dimK=[5] c1=[True] families=['clifford_one_stabilizer'] labels=IZ ZI ZX XI XX YY
+      size  6 k=[1] dimK=[5] c1=[True] families=['clifford_one_stabilizer', 'generic_complex', 'special'] labels=IZ ZI IX XZ XX YY
+      size  6 k=[1] dimK=[5] c1=[False] families=['clifford_one_stabilizer', 'generic_complex', 'generic_real'] labels=II ZZ ZX XZ XX YY
+      size  9 k=[0] dimK=[2] c1=[False] families=['clifford_hidden_product', 'generic_complex', 'prod_nonstab', 'special'] labels=II IZ ZI ZZ IX ZX XI XZ XX
+      size  9 k=[0] dimK=[2] c1=[False] families=['clifford_hidden_product', 'generic_complex'] labels=II IZ ZI ZZ IX ZX XI XZ YY
+      size  9 k=[0] dimK=[2] c1=[False] families=['clifford_hidden_product'] labels=II IZ ZI ZZ IX ZX XI XX YY
+      size  9 k=[0] dimK=[2] c1=[False] families=['clifford_hidden_product', 'generic_complex'] labels=II IZ ZI ZZ IX ZX XZ XX YY
+      size  9 k=[0] dimK=[2] c1=[False] families=['clifford_hidden_product', 'generic_complex'] labels=II IZ ZI ZZ IX XI XZ XX YY
+      size  9 k=[0] dimK=[2] c1=[False] families=['clifford_hidden_product'] labels=II IZ ZI ZZ ZX XI XZ XX YY
+      size  9 k=[0] dimK=[2] c1=[False] families=['clifford_hidden_product', 'generic_complex'] labels=II IZ ZI IX ZX XI XZ XX YY
+      size  9 k=[0] dimK=[2] c1=[False] families=['clifford_hidden_product', 'generic_complex'] labels=II IZ ZZ IX ZX XI XZ XX YY
+      size  9 k=[0] dimK=[2] c1=[False] families=['clifford_hidden_product', 'generic_complex'] labels=II ZI ZZ IX ZX XI XZ XX YY
+      size  9 k=[0] dimK=[2] c1=[True] families=['clifford_hidden_product', 'special'] labels=IZ ZI ZZ IX ZX XI XZ XX YY
+      size 10 k=[0] dimK=[1] c1=[False] families=['generic_complex', 'generic_real'] labels=II IZ ZI ZZ IX ZX XI XZ XX YY
+========================================================================================
+PART E  Adversarial controls: fake supports and mutations
+========================================================================================
+  all nonempty subsets of F2^4 as fake supports: 65535
+  ... with no exact affine function (look stabilizer-free): 60229
+  ... of which have an exact quadratic with NON-idempotent T: 50108
+  ... and of those, realized by some pure state in Part D (must be 0): 0
+  example fake support: ['II', 'IZ', 'ZI', 'IX', 'XI']; offending T class: nilpotent
+  mutation control: delete one label from a realized stabilizer-free support (and keep it affine-free): 100 mutants, 90 acquire a non-idempotent exact quadratic
+========================================================================================
+PART F  n = 4 samples (Higuchi-Sudbery M4 named in the manuscript script docstring, line 18)
+========================================================================================
+  ID M4 Higuchi-Sudbery     k=2 dimK=17 r_obs=2 affine_ok=True gen_lin=True gen_ideal=True core_idem=None closed=None identity=None dim_formula=None (4.1s)
+  ID TxTxTxT                k=0 dimK=4 r_obs=4 affine_ok=True gen_lin=True gen_ideal=True core_idem=True closed=True identity=True dim_formula=True (0.1s)
+  ID C0(TTTT)               k=0 dimK=4 r_obs=4 affine_ok=True gen_lin=True gen_ideal=True core_idem=True closed=True identity=True dim_formula=True (0.1s)
+  ID C1(TTTT)               k=0 dimK=4 r_obs=4 affine_ok=True gen_lin=True gen_ideal=True core_idem=True closed=True identity=True dim_formula=True (0.1s)
+  ID C2(TTTT)               k=0 dimK=4 r_obs=4 affine_ok=True gen_lin=True gen_ideal=True core_idem=True closed=True identity=True dim_formula=True (0.1s)
+  ID C0(G2xG2)              k=0 dimK=2 r_obs=2 affine_ok=True gen_lin=True gen_ideal=True core_idem=True closed=True identity=True dim_formula=True (0.1s)
+  ID C1(G2xG2)              k=0 dimK=2 r_obs=2 affine_ok=True gen_lin=True gen_ideal=True core_idem=True closed=True identity=True dim_formula=True (0.1s)
+  ID C2(G2xG2)              k=0 dimK=2 r_obs=2 affine_ok=True gen_lin=True gen_ideal=True core_idem=True closed=True identity=True dim_formula=True (0.1s)
+  ID C0(0xG2xN)             k=1 dimK=10 r_obs=2 affine_ok=True gen_lin=True gen_ideal=True core_idem=None closed=None identity=None dim_formula=True (0.1s)
+  ID C1(0xG2xN)             k=1 dimK=10 r_obs=2 affine_ok=True gen_lin=True gen_ideal=True core_idem=None closed=None identity=None dim_formula=True (0.1s)
+  ID C0(00xG2)              k=2 dimK=16 r_obs=1 affine_ok=True gen_lin=True gen_ideal=True core_idem=None closed=None identity=None dim_formula=True (2.3s)
+  ID C1(00xG2)              k=2 dimK=16 r_obs=1 affine_ok=True gen_lin=True gen_ideal=True core_idem=None closed=None identity=None dim_formula=True (2.0s)
+  ID G0 generic             k=0 dimK=1 r_obs=1 affine_ok=True gen_lin=True gen_ideal=True core_idem=True closed=True identity=True dim_formula=None (0.1s)
+  ID G1 generic             k=0 dimK=1 r_obs=1 affine_ok=True gen_lin=True gen_ideal=True core_idem=True closed=True identity=True dim_formula=None (0.1s)
+  CJ M4 Higuchi-Sudbery     k=2 dimK=15 r_obs=0 affine_ok=True gen_lin=True gen_ideal=True core_idem=None closed=None identity=None dim_formula=None (1.1s)
+  CJ TxTxTxT                k=0 dimK=4 r_obs=4 affine_ok=True gen_lin=True gen_ideal=True core_idem=True closed=True identity=True dim_formula=None (0.1s)
+  CJ C0(TTTT)               k=0 dimK=4 r_obs=4 affine_ok=True gen_lin=True gen_ideal=True core_idem=True closed=True identity=True dim_formula=None (0.2s)
+  CJ C1(TTTT)               k=0 dimK=4 r_obs=4 affine_ok=True gen_lin=True gen_ideal=True core_idem=True closed=True identity=True dim_formula=None (0.2s)
+  CJ C2(TTTT)               k=0 dimK=4 r_obs=4 affine_ok=True gen_lin=True gen_ideal=True core_idem=True closed=True identity=True dim_formula=None (0.1s)
+  CJ C0(G2xG2)              k=0 dimK=0 r_obs=0 affine_ok=True gen_lin=True gen_ideal=True core_idem=True closed=True identity=False dim_formula=None (0.1s)
+  CJ C1(G2xG2)              k=0 dimK=0 r_obs=0 affine_ok=True gen_lin=True gen_ideal=True core_idem=True closed=True identity=False dim_formula=None (0.1s)
+  CJ C2(G2xG2)              k=0 dimK=0 r_obs=0 affine_ok=True gen_lin=True gen_ideal=True core_idem=True closed=True identity=False dim_formula=None (0.1s)
+  CJ C0(0xG2xN)             k=1 dimK=9 r_obs=1 affine_ok=True gen_lin=True gen_ideal=True core_idem=None closed=None identity=None dim_formula=None (0.1s)
+  CJ C1(0xG2xN)             k=1 dimK=8 r_obs=0 affine_ok=True gen_lin=True gen_ideal=True core_idem=None closed=None identity=None dim_formula=None (0.1s)
+  CJ C0(00xG2)              k=2 dimK=15 r_obs=0 affine_ok=True gen_lin=True gen_ideal=True core_idem=None closed=None identity=None dim_formula=None (0.9s)
+  CJ C1(00xG2)              k=2 dimK=15 r_obs=0 affine_ok=True gen_lin=True gen_ideal=True core_idem=None closed=None identity=None dim_formula=None (0.8s)
+  CJ G0 generic             k=0 dimK=0 r_obs=0 affine_ok=True gen_lin=True gen_ideal=True core_idem=True closed=True identity=False dim_formula=None (0.1s)
+  CJ G1 generic             k=0 dimK=0 r_obs=0 affine_ok=True gen_lin=True gen_ideal=True core_idem=True closed=True identity=False dim_formula=None (0.1s)
+========================================================================================
+COUNTEREXAMPLES to any test: 0
+total time 26.2s
