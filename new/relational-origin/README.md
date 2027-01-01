@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[**Which 128 returned?**](LIVE.md) · [Offline gate](live.html) · [Odd crossing](REPORT-67.md) · [Signed discharge](REPORT-70.md) · [Replay](LIVE.md#replay)
+
 [**A square before the act**](ENABLE.md) · [Offline experiments](enable.html) · [Proof ledger](ENABLE.md#shared-proof-ledger) · [Replay](ENABLE.md#replay)
 
 [62 · Intrinsic chart](REPORT-62.md) · [63 · Local progress](REPORT-63.md) · [64 · Archived comparison](REPORT-64.md) · [65 · Reversible pulse](REPORT-65.md) · [66 · Shift cancellation](REPORT-66.md)

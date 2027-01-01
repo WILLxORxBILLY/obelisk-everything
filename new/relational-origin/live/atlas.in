@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which 128 returned? · Relational origin 67–70</title>
+<style>@@STYLE@@
+header p{font-size:18px}header{padding-top:38px}nav{margin-top:24px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d38922}
+section{box-shadow:0 2px 4px #18352d10}.plate{border:1px solid #dfebe6}
+input[type=range]{width:275px;flex:1 1 140px}.readout{font:600 15px ui-monospace,monospace;color:#07655d}
+select{max-width:min(100%,300px)}.row{margin:12px 0}label{min-width:0}button{min-height:44px}
+summary{font-weight:650;cursor:pointer;color:#09645f}aside{font-size:16px}
+@media(max-width:670px){header{padding-top:22px}header p{font-size:16px} svg{min-width:720px}}
+@media print{section{break-inside:avoid}nav,button,input{display:none}.plate{overflow:visible}svg{min-width:0}}
+</style>
+<header><div class="over">Obelisk &nbsp; / &nbsp; Relational origin &nbsp; · &nbsp; 67 – 70</div>
+<h1>Which 128 returned?</h1>
+<p>A target returns to the grade it started with. Trace the incidence that lets it move, then try replacing the returning target by the one you kept at entry.</p>
+<nav><a href="#birth">01 &nbsp; Crossing</a><a href="#route">02 &nbsp; Live bank</a><a href="#returns">03 &nbsp; Versions</a><a href="#signed">04 &nbsp; Discharge</a><a href="#claims">05 &nbsp; Premises</a></nav>
+<p class="muted">Offline mathematical replay · 10 axis paths + 270 general paths · 44 possible test words each. Playback is a viewer control. No physical issuance or probability law is inferred.</p><div class="only">Swipe within a plate to inspect it.</div></header>
+<main>
+<section id="birth"><div class="over">01 &nbsp; / &nbsp; The odd crossing theorem</div>
+<h2>Where does the silent sum land?</h2>
+<p>Both banks have the same wedge. The central resident hits each leaf. The leaves miss one another. Follow the only nonzero dependence among the nine roles.</p>
+<div class="row"><label>Entry rule <select id="mode"><option>Toggle on the junction</option><option>Recode the original 64</option><option>Positive turn only</option><option>Compute and stop</option><option>Direct silent birth</option></select></label></div>
+<div class="plate" id="entry"></div><aside id="entrynote" aria-live="polite"></aside>
+<details><summary>How to calculate the obstruction</summary><p>On the support of the sole relation, add the number of roles and the number of hitting pairs, modulo two. Every positive turn leaves that bit unchanged. Adding a silent actor toggles it precisely when the recipient belongs to the support. The five axes require (5 + 10) mod 2 = 1.</p></details></section>
+<section id="route"><div class="over">02 &nbsp; / &nbsp; Compiled requests from the pinned bank</div>
+<h2>Eight rows, nine participating roles</h2>
+<p>Inspect the actual grade changes on the supplied trajectory. One role is recovered from the marked dependence. Its live authority must travel with its logical address, even if the stored rows exchange places.</p>
+<div class="row"><label>Layout <select id="layout"></select></label><label>Successful actors <select id="history"></select></label><button id="neg">Negative</button><button id="pos">Positive</button></div>
+<div class="row"><button id="entry96">E · 96</button><button id="entry100">U · 100</button><button id="hard">Extra preparation</button><button id="static">Stale control</button><button id="wide">Four returns</button></div>
+<div class="row"><button id="start">Start</button><button id="back" aria-label="Previous cut">−</button><input aria-label="Completed requests" type="range" id="seek" min="0" value="0"><button id="forth" aria-label="Next cut">+</button><button id="play" class="primary">Play</button><button id="refuse">Refusal</button><button id="end">End</button></div>
+<div id="call" class="readout" aria-live="polite"></div>
+<div class="plate" id="bank"></div><div class="results" id="totals"></div><aside id="note"></aside>
+<p class="muted">Versions count modeled handoffs for the audit. The open and close are counted as actions. Two storage exchanges, where needed, are folded into the adjacent display cuts and priced separately.</p></section>
+<section id="returns"><div class="over">03 &nbsp; / &nbsp; Same test word as above</div>
+<h2>What could the old target impersonate?</h2>
+<div class="row"><label>Version rule <select id="tag"><option>Refusal bit</option><option>Five reversible colors</option><option>Six blind colors</option><option>Grade alone</option></select></label>
+<label>Physical alternative <select id="world"><option>Bound succession</option><option>Retained entry copy</option><option>Equal-profile actor</option><option>Omitted refusal</option><option>Stop before refusal</option><option>Hidden sign flip</option></select></label></div>
+<div class="plate" id="versions"></div><div class="results" id="score"></div><aside aria-live="polite" id="meaning"></aside>
+<p class="muted">The five-color update reads the levels of successive targets against the two initial hit roles and three initial misses. The six-color update advances on completed attempts alone. Neither validates a copied tag or supplies a trusted issuer.</p>
+</section>
+<section id="signed"><div class="over">04 &nbsp; / &nbsp; Conditional signed products</div><h2>The child passes. Is the bank restored?</h2>
+<p>Compare the two signed branches on the selected layout. Each red cell differs by a central sign. Follow the discrepancy beyond inverse installation, all the way back to the eight original roles.</p>
+<div class="row"><button id="s96">E · 96</button><button id="s150">E · 150</button><button id="s165">U · 165</button><label><input type="checkbox" id="repair">Correct the target immediately</label></div>
+<div id="signplate" class="plate"></div><aside id="closetext" aria-live="polite"></aside></section>
+<section id="claims"><div class="over">05 &nbsp; / &nbsp; Logical dependencies</div><h2>Which step needs an extra law?</h2>
+<div id="deps" class="plate"></div>
+<p>Compare the computed event with a release that demands its genuine delivery. Even a sound release can wait forever if no one continues.</p></section></main>
+<footer>Relational origin · 67–70 &nbsp; / &nbsp; Joint gate 8dfdc649 &nbsp; / &nbsp; History supplement 40fa2e77</footer>
+<script>
+'use strict'
+const D=@@DATA@@
+@@UTIL@@
+const B=(x,y)=>dot(mul(D.J,x),y), active=(k,i)=>k>>i&1
+const set=(id,v)=>$(id).textContent=v
+const tri=(x,y,c=teal)=>`<path d="M${x-8} ${y-4} l8 4 -8 4z" fill="${c}"/>`
+function entry(){
+ const m=index('mode')
+ let s=line(191,125,85,268,teal,3)+line(191,125,298,268,teal,3)
+ s+=`<path d="M85 268H298" fill="none" stroke="${red}" stroke-width="2" stroke-dasharray="6 6"/>`
+ for(let [x,y,v]of [[191,125,16],[85,268,32],[298,268,64]])s+=circ(x,y,32,navy)+mid(x,y+7,v,22,white)
+ s+=mid(191,253,'silent',15,red)+mid(191,339,'The occupied wedge',17,grey)
+ let A=[
+ [['Open on 16 and 32','48','4 · 5 · m',0],['Turn by 64','112','4 · 5 · 6 · m',0],['Toggle 16','96','5 · 6 · m',1]],
+ [['Open on 16 and 32','48','4 · 5 · m',0],['32 into role 6','96 in 6','4 · 5 · m',0],['Mobile unchanged','48','4 · 5 · m',0]],
+ [['Open on 16 and 32','48','4 · 5 · m',0],['Turn by 64','112','4 · 5 · 6 · m',0],['Turn by 16 misses','112','4 · 5 · 6 · m',0]],
+ [['Read 32 and 64','—','none','—'],['Compute XOR','96 term','none','—'],['No attached role','—','none','—']],
+ [['Read 32 and 64','—','none','—'],['Attach silent sum','96','5 · 6 · m',1],['Ready if granted','96','5 · 6 · m',1]]][m]
+ for(let [x,t]of [[414,'Operation'],[662,'Value'],[804,'Role support'],[930,'D']])s+=text(x,103,t,15,grey,x==414?'start':'middle',650)
+ A.forEach(([p,v,r,b],i)=>{let y=149+72*i,c=b===1?teal:i==2?red:navy;s+=box(395,y-30,570,58,i==2?b===1?pale:'#f7e8dd':white)+text(414,y+6,p,17,c)+mid(662,y+6,v,18,c)+mid(804,y+6,r,16,c)+circ(930,y,18,c)+mid(930,y+6,b,17,white)})
+ s+=line(30,367,970,367)+text(36,401,'Required at installation',17,grey)+text(273,401,'Five dependent roles   +   ten hitting pairs',18,navy)+mid(913,401,'D = 1',20,teal)
+ plate('entry',430,'A movable grade needs a live recipient','01   /   E AND U',s)
+ set('entrynote',['The only silent addition acts on the occupied junction m. One authorized reversible edge connects the positive and singular mobile components.','The original role really becomes 96. It lies outside the sole relation, so no sequence of positive turns can finish the installation.','The last comparison is zero. The ordinary turn does nothing and positive production yields zero. The mobile stays at 112.','The expression denotes the right profile. No new mutable recipient has been bound. A stop remains possible even if the sum can be computed.','An alternative contract lets a silent meeting create an occupied incidence. It starts at D = 1 immediately and pays for that new capability.'][m])
+}
+const word=w=>w.map(i=>'ABCD'[i]).join(''),sgn=w=>sum(w.map((x,i)=>w.slice(0,i).filter(y=>y>x).length))%2
+options('layout',D.plans.map(([f,t,h],i)=>[i,(f=='axis'?'Axis':'General')+' · '+t+' · '+h]))
+options('history',D.words.map((w,i)=>[i,word(w)+(new Set(w.slice(0,4)).size==4?'   · strict':'   · broad')]))
+const nameMap={open:'Open junction',lead:'Lead hit',fuse:'Silent write',route:'Route seed',install:'Install',prepare:'Prepare',test:'Test',miss:'Refuse',close:'Return junction'}
+function fmt(s){return (s.startsWith('undo-')?'Undo · ':'')+nameMap[s.replace('undo-','')]}
+let path, timer=null
+function build(f,w){
+ let [g,t,h,L,P,F,j,a,O,rr,d,k0]=f,X=D.R[t].slice(),k=0,V=X.map(()=>0),S=[],Y=X.concat([h]),test=[],samples=[],stale=0
+ let diff=0,pivot=8
+ const snap=(p,i,l,b,u)=>S.push({p,i,l,b,u,X:X.slice(),k,V:V.slice(),diff,pivot})
+ snap('start',-1,-1,null,0)
+ const step=([p,i,l])=>{
+  let b=B(X[i],X[l]),u=X[l]
+  if(p==='open'){X.push(X[i]^X[l]);V.push(0);k=256|1<<i|1<<l}
+  else if(p==='close'){X.pop();V.pop();k=0}
+  else{
+   if((p==='miss'||p.includes('fuse'))?b:!b)throw Error('unmet '+p)
+   if(p!=='miss'){X[l]^=X[i];diff^=active(k,l)&(1-b);k^=active(k,l)<<i}
+   V[l]++
+  }
+  if(k&&!active(k,pivot))throw Error('invalid omitted index')
+  snap(p,i,l,b,u)
+ }
+ const undo=A=>[...A].reverse().forEach(([p,i,l])=>step([p=='open'?'close':'undo-'+p,i,l]))
+ L.forEach(step);pivot=d
+ const inst=P.map(([i,l])=>['install',i,l]);inst.forEach(step)
+ if(String(X)!==String(F))throw Error('installation')
+ if(a)step(['prepare',X.indexOf(a),j])
+ const begin=S.length-1
+ test.push(X[j])
+ ;[...w.slice(0,4),4,...w.slice(4)].forEach((b,n)=>{
+   step([b===4?'miss':'test',X.indexOf(O[b]),j]);test.push(X[j])
+   if(n===1||n===6)samples.push(...rr.map(i=>B(X[i],X[j])))
+ })
+ if(a)step(['undo-prepare',X.indexOf(a),j])
+ undo(inst);pivot=8;undo(L)
+ if(String(X)!==String(D.R[t])||k||diff)throw Error('restore')
+ for(let e of S.slice(L.length+1,-L.length))stale+=e.b^B(Y[e.i],Y[e.l])
+ let strict=new Set(w.slice(0,4)).size===4,parity=add(samples)
+ if(strict&&parity!==sgn(w))throw Error('strict')
+ return {g,t,h,L,P,F,j,a,O,rr,d,w,S,test,begin,samples,parity,strict,stale}
+}
+function show(n){
+ let {S,t,j,h,d,L,begin,stale}=path
+ let r=S.length-1
+ n=Math.max(0,Math.min(r,n));$('seek').max=r;$('seek').value=n
+ const {p,i,l,b,u,X,k,V,diff,pivot}=S[n],dest=p=='open'||p=='close'?8:l
+ let msg=p==='start'?'Starting bank':fmt(p)+'   ·   '+(dest===8&&['open','close'].includes(p)?'roles '+i+' and '+l:'role '+i+' → '+l+'    /    '+u+' → '+X[l])
+ set('call',n+' / '+r+'    '+msg)
+ let body=text(32,102,'Role',15,grey)+text(32,159,'Grade',15,grey)+text(32,202,'Version',15,grey)+text(32,249,'Relation',15,grey)
+ for(let a=0;a<9;a++){
+  let x=191+90*a,lit=active(k,a),c=a==dest?teal:a===i?gold:navy
+  body+=box(x-39,77,78,192,lit?pale:white,7)+mid(x,103,a===8?'m · 8':a,16,c)
+  if(a<X.length)body+=box(x-32,123,64,48,c)+mid(x,155,X[a],22,white)+mid(x,202,'v'+V[a],15,grey)+circ(x,241,lit?8:4,lit?teal:'#bfccc8')
+  else body+=mid(x,155,'∅',22,grey)
+  if(a===pivot&&k)body+=mid(x,295,'implicit',14,teal)
+  if(a===j)body+=mid(x,295,'target',14,grey)
+ }
+ body+=line(30,315,970,315)+text(34,351,k?'Implicit role '+pivot+'   =   '+seq(9).filter(i=>i!==pivot&&active(k,i)).map(i=>'role '+i).join('  ⊕  '):'All eight original grades are explicit',18,navy)
+ body+=box(840,326,124,36,diff?teal:navy)+mid(902,350,k?'D = '+diff:'no D',17,white)
+ let x=49,dx=904/r
+ S.forEach((s,m)=>{let c=s.p==='miss'||s.p.includes('fuse')?red:m<=n?teal:'#cbd7d3';body+=box(x+m*dx-dx*.39,394,dx*.78,17,c,3);if(m===n)body+=circ(x+m*dx,384,6,navy)})
+ body+=text(40,441,'Entry',14,grey)+mid(x+(begin+4.5)*dx,441,'Eight hits · one refusal',14,grey)+text(960,441,'Restore',14,grey,'end')
+ plate('bank',467,'Bank '+t+'   /   seed '+h+'   ·   '+(n?fmt(p):'Initial bank'),'02   /   CUT '+n+' OF '+r,body)
+ cards('totals',[['gate writes',r-2*L.length-1],['entry + exit',2*L.length],['basis exchanges',d===8?0:2],['stale disagreements',stale]])
+ set('note',(k?'Green dots mark the unique relation. ':'')+(b===null?'The incidence is absent.':p==='miss'?'The negative response advances the version, preserving the grade.':p==='close'?'The same logical incidence is discharged. The original grades have returned.':p.includes('fuse')?'A silent comparison becomes a write only with the additional local permission.':'This contact has a positive comparison.')+' The stale count compares this gate’s contacts with the original nine-port table, excluding entry and exit.')
+ return [n,X,k,diff,V]
+}
+function versions(){
+ let {w,O,j,rr,strict,test,samples,parity}=path
+ let m=index('tag'),world=index('world'),k=0,cols=[],conf=[],sig=sgn(w)
+ let levels=test.map(x=>sum(seq(4).map(i=>B(x,O[i])^B(x,O[4])^(i%2===0))))
+ let A=[...w.slice(0,4),4,...w.slice(4)]
+ let s=''
+ for(let i=0;i<10;i++){
+  if(i){
+   let l=levels[i-1],v=levels[i]
+   if(m===1&&l>=v)k=+(l===v?D.ref[l]:D.down[v])[k]
+   if(m===0&&i===5)k=1
+   if(m===2)k=i%6
+  }
+  cols.push(k)
+  for(let q=0;q<i;q++)if(test[i]===test[q]&&cols[i]===cols[q])conf.push([q,i])
+ }
+ let x=i=>65+96.5*i
+ for(let [i,v]of test.entries()){
+  let c=conf.some(p=>p.includes(i))?red:teal,h=x(i),disable=world===4&&i>=5
+  if(i){s+=line(h-62,179,h-35,179,i===5?red:grey,2)+tri(h-34,179,i===5?red:grey)+mid(h-48,163,i===5?'E ×':'ABCD'[A[i-1]],15,i===5?red:grey)}
+  s+=mid(h,103,'cut '+i,14,grey)+box(h-33,148,66,62,disable?'#d5dcda':i===5?red:navy)+mid(h,186,v,21,disable?grey:white)
+  s+=mid(h,236,'L'+levels[i],15,grey)+circ(h,271,17,c)+mid(h,277,cols[i],16,white)
+  if(i===2||i===7)s+=circ(h,124,5,gold)
+ }
+ for(let [i,j]of conf.slice(0,10))s+=`<path d="M${x(i)} 292 Q${(x(i)+x(j))/2} ${310+10*(j-i)} ${x(j)} 292" stroke="${red}" stroke-width="1.7" opacity=".7" fill="none"/>`
+ if(!conf.length)s+=mid(500,322,'Every grade and color pair is unique in this window.',17,teal)
+ s+=line(30,362,970,362)+text(35,392,'Gold dots   ·   requested comparison cuts',15,grey)+text(964,392,'L = level      /      circles = tags',15,grey,'end')
+ s+=box(30,411,940,54,world?'#f7e8dd':pale)+text(47,444,['Conditional chain intact','Equal grade at return, but the old authority is stale','Same actor grade, different physical issuer','Stationary sample remains possible without a delivered refusal','Only a prefix occurred. Faded grades are proposed.','Grade predictions survive a hidden phase reversal.'][world],18,world?red:teal)
+ plate('versions',488,'Role '+j+'    /    '+word(w)+'    ·    '+(strict?'distinct prefix':'repeated prefix'),'03   /   VERSION CHECK',s)
+ cards('score',[['colliding pairs',conf.length],['reads on '+rr.map(i=>'role '+i).join(' + '),samples.join(' ')],['read parity',parity],['formal word',sig?'negative':'positive']])
+ set('meaning',(strict?'On this language the two cuts predict the formal sign. ':('On this broader language the predictor '+(parity===sig?'agrees here but fails on other words.':'fails on this word. ')))+['The display assumes genuine issue and exclusive succession at each step.','The old grade can mimic the new one. A protected tag comparison rejects this particular copy only if the endpoint tags differ.','Substitution defeats all grade and target-tag tests. The very actor needs a bound route.','Deleting the refusal preserves the successful grade sequence. A tag advanced by a synthetic response cannot authenticate its own cause.','All results beyond the stop are projections of the requested experiment. A possible continuation may stay pending.','The predicted sign is relative to grouped squares. An independent literal-phase read would need additional structure.'][world])
+ return [cols,levels,conf.length,parity,sig]
+}
+
+function signed(){
+ const [z,s,c,r]=D.signs[val('layout')],{t,h,j}=path
+ let clear=$('repair').checked
+ const rows=[1<<j,s,c,r].map((x,i)=>clear&&i?0:x)
+ let a=text(41,103,'Discrepancy',16,grey),x=i=>322+i*72
+ seq(9).forEach(i=>a+=mid(x(i),103,i===8?'m':i,16,grey))
+ rows.forEach((v,l)=>{
+  let y=146+60*l
+  a+=text(42,y+6,['At target return','After inverse install','Before child check','Eight roots at close'][l],18,navy)
+  seq(9).forEach(i=>{
+   let on=active(v,i)
+   if(l===3&&i===8){a+=mid(x(i),y+6,'—',18,grey);return}
+   a+=box(x(i)-27,y-20,54,40,on?red:pale)+mid(x(i),y+6,on?'−':'+',22,on?white:teal)
+  })
+ })
+ a+=line(34,377,965,377)+text(40,416,'Child versus current parent product',17,grey)+text(413,416,'MATCH',18,teal,'start',700)+text(593,416,'Residual root changes',17,grey)+mid(928,416,sum(seq(8).map(i=>active(rows[3],i))),22,rows[3]?red:teal)
+ plate('signplate',455,'Signed return   /   '+t+' · '+h+'   /   target '+j,'04   /   '+(clear?'PROMPT CORRECTION':'NO CORRECTION'),a)
+ set('closetext',clear?'The prompt correction is a supplied central operation. Its correct delivery and the diagnosis of the discrepancy require separate authority.':'The difference is the linear character B('+z+', · ). It vanishes on every closed grade relation. Testing the child against the current parents alone misses the error.')
+ return rows
+}
+$('repair').onchange=signed
+for(let [id,ix] of [['s96',2],['s150',D.plans.findIndex(a=>a[1]==='E'&&a[2]===150)],['s165',D.plans.findIndex(a=>a[1]==='U'&&a[2]===165)]])
+ $(id).onclick=()=>choose(ix,'ABCDDABC')
+
+function deps(){
+ let s=''
+ let rows=[
+ ['32 words','Compare the wedge · compute the silent sum','Value 96 is defined',navy],
+ ['One attached role','A positive child can occupy its own incidence','Support includes m',teal],
+ ['Writable incidence','Add the silent parent on that very role','D crosses to one',teal],
+ ['Demanded turns','Resolve each read on the successor bank','The route is legal',navy],
+ ['Bound delivery','Exclude copies and acknowledge the refusal','Same lineage returns',teal],
+ ['Still open','Initiation · absolute source · physical sign','No forced firing',red]]
+ rows.forEach(([l,v,r,c],i)=>{let y=94+i*67
+ s+=box(30,y-19,205,45,c)+mid(132,y+9,l,17,white)+text(260,y+9,v,17,navy)+text(963,y+9,r,17,c,'end',650)
+ if(i<5)s+=line(132,y+26,132,y+48,grey,2)+line(255,y+37,965,y+37,'#dbe2de',1)})
+ s+=text(34,497,'Teal marks the supplied operational conditions. A completed execution is a separate fact.',17,grey)
+ plate('deps',524,'From comparison to a credited return','05   /   PROOF LEDGER',s)
+}
+function pause(){clearInterval(timer);timer=null;set('play','Play')}
+function refresh(){pause();path=build(D.plans[val('layout')],D.words[val('history')]);show(path.begin+5);versions();signed()}
+function choose(l,w){$('layout').value=l;$('history').value=D.words.findIndex(v=>word(v)==w);refresh()}
+$('mode').onchange=entry
+$('layout').onchange=$('history').onchange=refresh
+$('tag').onchange=$('world').onchange=versions
+for(let [i,n]of [['back',-1],['forth',1]])$(i).onclick=()=>{pause();show(val('seek')+n)}
+$('seek').oninput=()=>{pause();show(val('seek'))}
+for(let [i,f]of [['start',()=>0],['end',()=>path.S.length-1],['refuse',()=>path.begin+5]])$(i).onclick=()=>{pause();show(f())}
+$('play').onclick=()=>{if(timer!==null){pause();return}
+ if(val('seek')===path.S.length-1)show(0)
+ set('play','Pause');timer=setInterval(()=>{show(val('seek')+1);if(val('seek')===path.S.length-1)pause()},650)}
+$('neg').onclick=()=>choose(val('layout'),'ABCDDABC')
+$('pos').onclick=()=>choose(val('layout'),'ABCDDCBA')
+$('wide').onclick=()=>choose(val('layout'),'ABBACDDC')
+$('hard').onclick=()=>choose(D.plans.findIndex(a=>a[7]),'ABCDDABC')
+$('static').onclick=()=>choose(6,'ABCDDABC')
+$('entry96').onclick=()=>choose(2,'ABCDDABC')
+$('entry100').onclick=()=>choose(9,'ABCDDABC')
+entry();deps();choose(2,'ABCDDABC')
+</script></html>

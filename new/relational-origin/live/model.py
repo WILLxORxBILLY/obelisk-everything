@@ -251,7 +251,7 @@ def packing(f,log):
     assert c.x==R[t] and not c.k and c.d==8
     return d,common
 def vtest():
-    conflicts=set();mult=Counter();
+    conflicts=set();mult=Counter()
     for w in wide:
         x=128;X=[x];colors=[0];k=0
         for i in w[:4]+(4,)+w[4:]:
