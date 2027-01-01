@@ -118,6 +118,26 @@ theorem root (t u : ℝ) (l : 16*t ≤ 1) (eq : 1-u=16*t)
 theorem ratio : (8192/9261:ℝ)/(512/441)=16/21 := by norm_num
 
 
+def det3 (x y z : E) : ℝ :=
+  x.a*(y.b*z.c-y.c*z.b)+x.b*(y.c*z.a-y.a*z.c)+x.c*(y.a*z.b-y.b*z.a)
+
+def scale (r : ℝ) (b : E) : E := ⟨r*b.a,r*b.b,r*b.c⟩
+
+theorem twoRounds (x y z : E) :
+    K (K x y) (K y z) = scale (32*det3 x y z) y := by
+  ext <;> simp only [K,scale,det3] <;> ring
+
+theorem feedback (x : ℕ → E) (h : ∀ n : ℕ, x (n+5) = K (x (n+4)) (x n)) (n : ℕ) :
+    x (n+10) = scale (32*det3 (x (n+8)) (x (n+4)) (x n)) (x (n+4)) := by
+  calc
+    x (n+10) = K (x (n+9)) (x (n+5)) := h (n+5)
+    _ = K (K (x (n+8)) (x (n+4))) (K (x (n+4)) (x n)) :=
+      congrArg₂ K (h (n+4)) (h n)
+    _ = _ := twoRounds _ _ _
+
+theorem spectrum (x : ℝ) :
+    x^5-x^4-1 = (x^2-x+1)*(x^3-x-1) := by ring
+
 end
 end R47
 #print axioms R47.start
@@ -136,3 +156,6 @@ end R47
 #print axioms R47.viable
 #print axioms R47.root
 #print axioms R47.ratio
+#print axioms R47.twoRounds
+#print axioms R47.feedback
+#print axioms R47.spectrum

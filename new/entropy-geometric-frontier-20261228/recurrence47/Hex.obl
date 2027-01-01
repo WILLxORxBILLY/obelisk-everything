@@ -1,0 +1,18 @@
+model Hex { case 6 }
+read g0 = [0,1,0,0,1,0]
+read g1 = [0,0,1,0,0,1]
+read sheet = [0,0,0,1,1,1]
+read p0 = [0,0,1,0,0,0]
+read p1 = [0,0,0,1,0,0]
+read p2 = [0,0,0,0,1,0]
+read p3 = [0,0,0,0,0,1]
+read p4 = [1,0,0,0,0,0]
+read p5 = [0,1,0,0,0,0]
+refute covers([g0,g1],sheet)
+refute derive([g0,g1],sheet)
+prove covers([g0,g1,p0,p1,p2],sheet)
+prove derive([g0,g1,p0,p1,p2],sheet)
+refute covers([g0,g1,p0,p1],sheet)
+prove force([g0,g1],0,sheet,"free")
+prove force([g0,g1],1,sheet,"free")
+prove force([g0,g1],2,sheet,"free")

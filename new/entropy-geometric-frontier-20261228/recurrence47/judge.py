@@ -3,6 +3,7 @@ import os,json,subprocess,re,hashlib,runpy,tempfile,sys
 from pathlib import Path
 assert __debug__
 for name,n,old,new in [
+    ('Hex',8,'g1,p0,p1,p2','g1,p0,p1,p1'),
     ('Gate',9,'other(hit,take)','other(hit,hit)'),
     ('Orders',10,'left0,left1,left2','rate0,rate1'),
     ('Grade',8,'read v = compare(b','read v = compare(a'),
