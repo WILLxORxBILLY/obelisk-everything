@@ -874,6 +874,22 @@ The framework session's audit (83ac3960c) left it open. Step 236.
 
 ---
 
+### Run AL. Turns by the thing that carries x, and several comparings: do products stay below acts?
+
+Step 228 left it open. Step 240.
+
+**Collision.** A turn by a thing that carries x can raise the degree by more than one. If the register's count grew faster than the acts, "count every act" would not be one bill.
+
+**Report.**
+1. *Any comparing depends on at most as many answers as it has acts.* [Lean: `ActsBill.factor`, `leaves`, `at_most_acts`]
+2. *x used once: one product per turn made by the thing that carries x, none for the rest; sums add.* [Lean: `one_product_per_paid`, `to_walk`, `bill`; scan]
+3. *The bound is met: the chain of `along` reaches degree = acts.* [scan to 8 acts; exact for 4; `.obl` 76a]
+4. *Two or more uses of x in one comparing: no countermodel up to 6 acts (exact), no proof.* [`ActsBillExact.py`; open]
+
+**Outcome.** Force for one use of x: the register's count stays below the acts, and the bound acts - 1 is reached. Open for two or more uses of x.
+
+---
+
 ## Where each earlier result stands
 
 | Result | Register | In `.obl` | Supplied or outside |
