@@ -163,6 +163,8 @@ out=$(LEAN="$(command -v lean)" OBL="$OBL" bash "$FW/coherent-source/replay.sh" 
 report "coherent-source/replay.sh (step 232, Maldacena session)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" bash "$FW/../new/primitive-closure/replay.sh" --no-browser 2>&1); rc=$?
 report "new/primitive-closure/replay.sh (Lincoln session, joint handoff: both orders or a minus, never both)" $rc "$(echo "$out" | tail -1)"
+out=$(bash "$FW/primitive-closure/replay.sh" 2>&1); rc=$?
+report "primitive-closure/replay.sh (step 282: closure of one contact, odd rings, waiting, .obl and Lean if set)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 
 # 5. every quote from a local source must match word for word (Drive quotes have no local copy)
 (cd "$REPO" && python3 -I "$HERE/quote_check.py" "$WORK/extras" | head -1)
