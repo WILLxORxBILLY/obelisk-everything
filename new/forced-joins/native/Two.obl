@@ -1,0 +1,10 @@
+model Two {
+ port [p0,p1]
+ compare = [[0, 1], [1, 0]]
+}
+c = turn(p0,p1)
+read before = [compare(p0,p1),compare(p0,p1)]
+read next = [compare(p0,c),compare(c,c)]
+refute covers(before,next)
+prove force(before,1,next,"free")
+refute derive([before],next)

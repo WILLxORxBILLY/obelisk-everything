@@ -1,0 +1,20 @@
+model YesCancel {
+ port [p0,p1,p2,p3,p4]
+ compare = [[0, 0, 0, 1, 1], [0, 0, 1, 0, 0], [0, 1, 0, 1, 1], [1, 0, 1, 0, 0], [1, 0, 1, 0, 0]]
+}
+h0 = p0
+h1 = p1
+h2 = p2
+h3 = p3
+h4 = p4
+z0 = produce(h3,h0)
+z1 = produce(h4,z0)
+z2 = produce(z1,h3)
+z3 = produce(h2,z2)
+z4 = produce(z3,h0)
+z5 = produce(z4,h3)
+z6 = produce(h1,z5)
+z7 = produce(z6,h3)
+z8 = produce(z7,h0)
+read verdict = [compare(z8,z1)]
+prove force([0],0,verdict,1)

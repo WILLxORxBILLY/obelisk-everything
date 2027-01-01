@@ -1,0 +1,11 @@
+model YesTriangle {
+ port [p0,p1,p2]
+ compare = [[0, 1, 1], [1, 0, 1], [1, 1, 0]]
+}
+h0 = p0
+h1 = p1
+h2 = p2
+z0 = produce(h1,h0)
+z1 = produce(h2,h0)
+read verdict = [compare(z1,z0)]
+prove force([0],0,verdict,1)

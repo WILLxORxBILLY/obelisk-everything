@@ -1,0 +1,8 @@
+model YesPair {
+ port [p0,p1]
+ compare = [[0, 1], [1, 0]]
+}
+h0 = p0
+h1 = p1
+read verdict = [compare(h1,h0)]
+prove force([0],0,verdict,1)

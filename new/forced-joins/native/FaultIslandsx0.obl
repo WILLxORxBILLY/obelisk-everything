@@ -1,0 +1,42 @@
+model FaultIslandsx0 {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [[0, 1, 1, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1, 0, 1], [0, 0, 0, 0, 0, 0, 1, 0]]
+}
+h0 = p0
+h1 = p1
+h2 = p2
+h3 = p3
+h4 = p4
+h5 = p5
+h6 = p6
+h7 = p7
+a1 = other(h1,h0)
+z0 = produce(h2,h0)
+z1 = produce(a1,z0)
+z2 = produce(z1,h0)
+z3 = produce(h3,z2)
+z4 = produce(z3,h0)
+z5 = produce(z4,h2)
+z6 = produce(h5,z5)
+z7 = produce(z6,h2)
+z8 = produce(z7,h0)
+z9 = produce(z8,z1)
+z10 = produce(h4,z9)
+z11 = produce(z10,a1)
+z12 = produce(z11,h2)
+z13 = produce(z12,h0)
+z14 = produce(z13,z4)
+z15 = produce(h6,z14)
+z16 = produce(z15,h2)
+z17 = produce(z16,h0)
+z18 = produce(z17,z1)
+z19 = produce(z18,h3)
+z20 = produce(z19,z7)
+z21 = produce(h7,z20)
+z22 = produce(z21,h0)
+z23 = produce(z22,h2)
+z24 = produce(z23,z1)
+z25 = produce(z24,z4)
+z26 = produce(z25,h5)
+read verdict = [compare(z26,h4)]
+prove force([0],0,verdict,0)

@@ -1,0 +1,22 @@
+model Gap {
+ port [p0,p1,p2,p3]
+ compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+a = p0
+b = p1
+z = other(p1,p2)
+c = turn(a,b)
+w = turn(a,z)
+s = turn(z,a)
+t = turn(w,a)
+restored = turn(a,w)
+read entry = [compare(a,c),compare(a,c)]
+read second = [compare(z,a),compare(w,a)]
+read link = [compare(z,c),compare(w,c)]
+read tap = [compare(s,c),compare(t,c)]
+read afterundo = [compare(restored,c),compare(z,c)]
+refute covers(entry,tap)
+prove force(second,1,link,"free")
+refute derive([entry,second],link)
+prove derive([tap],link)
+prove force(entry,1,afterundo,1)

@@ -1,0 +1,14 @@
+model Future {
+ port [p0,p1]
+ compare = [[0, 1], [1, 0]]
+}
+o = other(p0,p0)
+c = other(p0,p1)
+case all = [o,p0,p1,c]
+read x = compare(p0,all)
+read y = compare(p1,all)
+read exact = [0,1,2,3]
+refute reuse(all,x,[turn(p0),turn(p1)])
+prove reuse(all,exact,[turn(p0),turn(p1)])
+prove compile(all,x,[turn(p0),turn(p1)],4)
+prove reversible(all,exact,x,[turn(p0),turn(p1)])

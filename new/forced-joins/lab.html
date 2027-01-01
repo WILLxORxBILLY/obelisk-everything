@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a relation compel its own return? · Obelisk</title>
+<style>
+:root{color-scheme:light;--fg:#103143;--muted:#496873;--sea:#007874;--warm:#b44a22;--rule:#cadae0;--blue:#22456b;--paper:#f5f8f7}
+*{box-sizing:border-box}body{margin:0;color:var(--fg);background:var(--paper);font:15px/1.48 'Open Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header{max-width:1480px;margin:auto;padding:0 clamp(16px,4vw,70px)}
+header,.row,nav,.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{padding-top:19px;padding-bottom:13px;justify-content:space-between}
+strong,button,b,th{font-weight:650}
+label,.small,small,output{font:12px/1.5 'DejaVu Sans Mono',monospace;color:var(--muted)}
+label,.small,small{letter-spacing:.055em;text-transform:uppercase}
+.logo{letter-spacing:.2em;font:700 15px monospace}.logo span{margin-left:13px;color:var(--sea);font-size:11px}
+button,select{cursor:pointer;padding:7px 12px;font:600 13px system-ui;background:white;border:1px solid var(--rule);color:inherit;border-radius:5px}button:hover,select:hover{border-color:var(--sea)}button[aria-pressed=true]{background:var(--sea);color:white}
+nav{border-bottom:1px solid var(--rule);flex-wrap:nowrap;overflow:auto;gap:4px}
+nav button{padding:13px 15px;border:none;white-space:nowrap;background:transparent;border-radius:0}
+nav button[aria-pressed=true]{background:transparent;color:var(--sea);box-shadow:inset 0 -3px var(--sea)}
+h1{margin:22px 0 3px;font:400 clamp(30px,3.3vw,49px)/1.12 Georgia,serif;letter-spacing:-.02em}
+h2{font:400 26px/1.18 Georgia,serif;margin:7px 0 15px}p{margin:5px 0 12px;color:var(--muted)}
+#lead{font-size:16px;max-width:106ch;margin-bottom:22px}
+#view{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(314px,1fr);gap:15px;align-items:start}
+article,aside{border:1px solid var(--rule);border-radius:10px;min-width:0;background:white;overflow:hidden}
+aside{padding:22px}aside p{font-size:14px}
+#board{background:#0e2533;min-height:230px;position:relative;display:flex;align-items:center}
+#board svg{width:100%;height:auto;display:block;cursor:grab;touch-action:none}
+#board svg:active{cursor:grabbing}
+#legend{background:#0e2533;padding:8px 18px 15px;color:#bbd7e1;font-size:12px;line-height:1.5}
+#board svg text{font-family:'DejaVu Sans Mono',monospace}#set{padding:13px 15px}
+input{accent-color:var(--sea);width:100%}#scrub{display:grid;grid-template-columns:auto auto 1fr auto auto;align-items:center;gap:9px;padding:12px 15px;border-bottom:1px solid var(--rule)}
+output{min-width:61px;text-align:right}table{width:100%;font-size:13px;border-collapse:collapse;margin:12px 0}td,th{padding:7px 4px;text-align:left;border-bottom:1px solid #e0e9eb}th{color:var(--muted);font-size:12px}
+.note{background:#e6f3f1;padding:12px;border-left:3px solid var(--sea);margin:14px 0;font-size:14px}
+.stat{font:500 34px/1.2 monospace;color:var(--sea);letter-spacing:-.035em}
+#more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:20px 0;padding:20px 0;border-top:1px solid var(--rule)}
+#more p{font-size:14px}#more small{color:var(--sea)}footer{border-top:1px solid var(--rule);padding:14px 0 26px;display:flex;justify-content:space-between;color:var(--muted);font-size:12px;flex-wrap:wrap;gap:8px}
+[hidden]{display:none!important}.printonly{display:none}
+@media(max-width:880px){#view,#more{grid-template-columns:1fr}#more{gap:11px}aside{padding:16px}#lead{font-size:14px}.logo span{display:none}#scrub{padding:10px 8px;gap:5px}#scrub button{padding:6px 9px}nav button{padding:13px 10px}#board{min-height:unset}output{font-size:11px;min-width:48px}header button{font-size:12px;padding:5px 8px}}
+@media print{@page{size:1250px 1060px;margin:0}*{print-color-adjust:exact}body{background:white}header,main{padding-left:48px;padding-right:48px}header{padding-top:29px}#view{grid-template-columns:1.8fr 1fr}#more{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:17px 0 4px;padding:14px 0 0}#more p{font-size:13px}#more small{font-size:11px}#lead{margin-bottom:15px}h1{font-size:41px}nav,.tools,#scrub,#set,button,select,input{display:none!important}.printonly{display:block}aside{padding:20px}footer{padding-top:10px}}
+</style>
+<header><div class="logo">OBELISK<span>REUSE  /  05</span></div><div class="tools"><button id="reset">Reset angle</button><button id="save">Export SVG</button></div><small id="plate" class="printonly"></small></header>
+<main>
+<nav id="tabs"></nav><h1 id="title"></h1><p id="lead"></p>
+<div id="view"><article><div id="board"></div><div id="legend"></div><div id="scrub"><button id="play">Play</button><button aria-label="Previous" id="prev">−</button><input type="range" min="0" id="slider" aria-label="Step"><button aria-label="Next" id="next">+</button><output id="at"></output></div><div class="row" id="set"></div></article>
+<aside><small id="sub"></small><h2 id="question"></h2><div id="facts"></div></aside></div>
+<div id="more"></div><footer><b>OBELISK &nbsp; / &nbsp; REVIEW CODEX SESSIONS</b><span>Input 7d0803f7 &nbsp; · &nbsp; F₂ &nbsp; · &nbsp; Diagram coordinates are illustrative</span></footer></main>
+<script>
+const D=DATA_HERE, $=s=>document.getElementById(s), put=(id,s)=>$(id).innerHTML=s
+const ink='#e7f3fa',sub='#9bbdce',sea='#5ae0ce',sun='#ffab69',violet='#beacff',muted='#416377',bg='#0e2533'
+let page=0,t=0,bank="E8",theta=0,tilt=.18,play=0,mode=0,limit=1,fault=-1
+const range=n=>Array.from({length:n},(_,i)=>i),clone=a=>[...a],bit=(M,i,j)=>M[i]>>j&1, pairs=n=>range(n).flatMap(i=>range(i).map(j=>[j,i])),number=n=>n.toLocaleString('en-US')
+const box=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>'
+const label=(x,y,s,c=ink,f=14,a='middle')=>'<text x="'+x+'" y="'+y+'" font-family="monospace" font-size="'+f+'" fill="'+c+'" text-anchor="'+a+'">'+s+'</text>'
+const line=(x,y,u,v,c,w=2,opacity=1)=>'<line stroke-linecap="round" x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+opacity+'"/>'
+const circle=(x,y,r,c,s='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="1.7"/>'
+const table=(h,r)=>'<table><thead><tr>'+h.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+r.map(a=>'<tr>'+a.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const note=s=>'<div class="note">'+s+'</div>',stat=s=>'<div class="stat">'+s+'</div>',p=s=>'<p>'+s+'</p>'
+function text(title,lead,question,legend,facts,notes){
+ put('title',title);put('lead',lead);put('question',question);put('facts',facts);put('legend',legend)
+ put('more',notes.map((v,i)=>'<div><small>'+['01  /  Observation','02  /  Deduction','03  /  Limit'][i]+'</small>'+p(v)+'</div>').join(''))
+}
+function graph(n,edges){let M=range(n).map(()=>0);for(let [i,j] of edges){M[i]|=1<<j;M[j]|=1<<i}return M}
+function act(M,[i,j]){let A=clone(M);if(bit(M,i,j))for(let r=0;r<M.length;r++)if(r!==j&&bit(M,i,r)){A[j]^=1<<r;A[r]^=1<<j}return A}
+const run=(M,w)=>w.reduce(act,M),tap=M=>bit(M,0,1),seq=w=>w.map(a=>a.join('→')).join('  ')
+function matrix(M,x,y,h){
+ let s=h/M.length,a=''
+ for(let i in M)for(let j in M){let b=bit(M,+i,+j);a+=box(x+j*s,y+i*s,s-2,s-2,b?sea:'#203d4e',2)
+ if(s>17)a+=label(x+j*s+s*.46,y+i*s+s*.67,b,b?bg:sub,12)}
+ return a
+}
+function net(M,x,y,r,hot=[],shown=true){
+ let N=M.length,pts=range(N).map(i=>{
+   let a=2*Math.PI*i/N-1.571-.5*Math.PI/N+theta
+   let h=Math.sin(a)*r,z=(i%2-.5)*r*.6
+   return [x+Math.cos(a)*r,y+h*Math.cos(tilt)-z*Math.sin(tilt),z*Math.cos(tilt)+h*Math.sin(tilt)]})
+ let u=''
+ for(let [i,j] of pairs(N)){
+  let on=bit(M,i,j);if(!on||(!shown&&j!==1))continue
+  let a=pts[i],b=pts[j]
+  u+=line(a[0],a[1],b[0],b[1],j===1?sun:sea,j===1?5:2.6,.87)
+ }
+ for(let i of range(N).sort((a,b)=>pts[a][2]-pts[b][2])){
+   let [a,b,z]=pts[i],d=13+z/75,c=i===hot[0]?violet:i===hot[1]?sun:i<2?ink:sub
+   u+=circle(a,b,d+3,bg)+circle(a,b,d,'#1b374a',c)+label(a,b+5,i,c,15)
+ }
+ return u
+}
+function scene(body){
+ put('board','<svg role="img" aria-label="'+$('title').textContent+'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430">'+box(0,0,760,430,bg)+body+'</svg>')
+}
+function button(name,f,active){
+ let b=document.createElement('button');b.textContent=name;b.onclick=()=>{stop();f();update()}
+ if(active!==undefined)b.setAttribute('aria-pressed',active);$('set').append(b)
+}
+
+const E=n=>range(n).flatMap(i=>range(n-i-1).map(j=>[i,i+j+1]))
+const edit=(G,f)=>G.map((x,i)=> f<0?x:E(G.length)[f].includes(i)?x^(1<<E(G.length)[f].find(j=>j!==i)):x)
+function bankButtons(A){for(let b of A)button(b,()=>{bank=b;fault=-1;t=page===2?D.programs[b].gates.length:0},bank===b)}
+function gap(){
+ limit=3
+ let A=graph(3,[[0,1],[0,2]]),P=act(A,[0,1]),Q=act(P,[0,2]),held=[A,P,P,act(P,[2,0])][t],drift=[A,P,Q,act(Q,[2,0])][t]
+ let s=line(380,25,380,400,muted,1)
+ ;[held,drift].forEach((G,i)=>{
+ let x=190+i*380
+ s+=label(x,37,i?'II   /   EXTRA TURN':'I   /   DIRECT',sub,16)+net(G,x,180,118,t===1?[0,1]:t===3?[2,0]:t===2&&i?[0,2]:[])+label(x,344,'TAP  0–1    '+tap(G),tap(G)?sun:ink,20)
+ for(let j=0;j<4;j++)s+=box(x-132+68*j,372,60,6,j<=t?[sea,sea,i?sun:sea,ink][j]:muted,2)+label(x-102+j*68,403,['start','0→1',i?'0→2':'hold','2→0'][j],j===t?ink:sub,13)
+ })
+ scene(s)
+ text('Does the relation have to continue?','Start from the same three grades. Execute the same first request and retain its exact output. Insert a single lawful turn on the right. The next scheduled request still fires on both banks.',
+ ['Identical entry','The shared result','A hidden separation','The next tap differs'][t],
+ 'Drag either bank to rotate. Orange line = tap. Lavender ring = actor. The additional request is part of the larger actual trace.',
+ stat(t===3?'0 versus 1':'Same tap')+p(['The variable pair is 0–1. Both banks have hits 0–1 and 0–2.','The first output is a + b in slot 1 on both branches.','The direct bank keeps the 1–2 edge. Acting on 2 with 0 removes that edge.','Both banks execute 2 → 0 positively. One tap falls to zero and the other remains at one.'][t])+
+ table(['Entry','Direct','Extra'],[['0–1',tap(held),tap(drift)],['1–2',bit(held,1,2),bit(drift,1,2)]])+note('Keeping the actual first output leaves a choice of the other operands. Two slots would have no hidden edge behind a fixed tap.'),
+ ['The first positive turn places c = a + b in slot 1. Nothing in this example replaces c. All three roles stay independent in a rank-four space.','For the extra turn, slot 2 changes from b + d to c + d, where d pairs silently with a and b. The next answer depends on that change.','The two actual traces differ. The countermodel concerns the inference from local calls and their reported answers. A complete event log distinguishes the traces.'])
+ ;['Entry','Shared result','Intervene','Read again'].forEach((x,i)=>button(x,()=>t=i,t===i))
+}
+function syntax(a){return Array.isArray(a)?'('+syntax(a[0])+'⋆'+syntax(a[1])+')':a}
+function recipe(){
+ let C=D.programs[bank],r=D.recipes[bank],G=C.start,n=C.n,all=E(n),f=t-1
+ limit=all.length
+ let H=edit(G,f),miss=f<0?[]:r.trial[t+1][1],q=r.eq[miss[0]??0],w=q.slice(1).flat(Infinity)
+ let s=label(184,34,'REFERENCE  /  '+bank,sub,15)+label(568,34,t?'ONE PAIR CHANGED':'SAME BANK',sub,15)
+ s+=net(G,187,165,104,f<0?[]:all[f])+net(H,570,165,104,f<0?[]:all[f])
+ let expr=syntax(q[1])+'  =  '+syntax(q[2])
+ s+=label(380,316,expr,miss.length?sun:ink,Math.min(17,1050/expr.length))
+ let dx=684/r.eq.length
+ r.eq.forEach(([ty],i)=>{s+=box(38+i*dx,349,dx-2,28,miss.includes(i)?sun:ty==='edge'?sea:ty==='path'?violet:'#679cbb',1)})
+ s+=label(380,406,'EDGE    /    FORK    /    PATH      ·      ORANGE = FAILURE',sub,13)
+ scene(s)
+ text('The original zeros are recoverable from hits','Compile equalities of turn recipes that use only positive comparisons on the reference. Flip an edge in an independent realization. The equations inspect the offered profiles, including any newly silent turns.',
+ bank+'   ·   '+(t?'flip '+all[f].join('–'):'unchanged'),
+ 'Drag to rotate. The strip has one cell per equation. The equation above it is the first failure, or a passing example if none fail.',
+ stat(miss.length+' broken')+p(r.eq.length+' equations   ·   maximum width '+r.width+' roles')+
+ note(bank==='Islands'?'Separate components cannot test one another with these positive recipes. A new edge across them can escape.':'Passing every equation forces the original table or complete collapse to one profile. Any remaining hit rules out collapse.')+
+ p(t&&miss.length?'First failure involves '+new Set(w).size+' roles. Each ⋆ is one directed turn.':'Select Path and test the far endpoints to see the sharp width bound.'),
+ ['An edge requires Tₓy = Tᵧx. If the profiles cease to hit, that equation can still hold when they coincide.','Two overlapping edges transmit the collapse through a three-role identity. On a shortest path, a sum of interior roles tests a missing endpoint edge.','Equality of recipes at the handoff is a separate service promise. A comparison algebra that can express the test does not ensure that it is obeyed.'])
+ bankButtons(['Path','E8','U8','E6','U6','Islands'])
+ button('First pair',()=>t=1);button('No change',()=>t=0)
+}
+function circuit(){
+ const C=D.programs[bank],G=C.start,n=C.n,m=C.gates.length,H=edit(G,fault)
+ limit=m;t=Math.min(t,m)
+ let log=fault<0?range(m).map(()=>1):C.faults[fault],stop=log.indexOf(0),S=log.slice(0,t),last=S.at(-1)
+ let s=label(38,29,'ROLE',sub,12,'start')+label(730,29,'NAMED PRODUCTION DEPENDENCIES',sub,13,'end')
+ const point=i=>i<n?[59,54+i*268/(n-1)]:[152+(i-n)*556/(m-1),55+((i-n)%4)*84]
+ let [a,b]=C.gates[Math.max(t-1,0)]
+ C.gates.forEach(([x,y],i)=>{
+  let [u,v]=point(n+i)
+  for(let j of [x,y]){
+   let [r,h]=point(j),cur=t===i+1
+   s+=line(r,h,u,v,cur?sun:i<t?sea:muted,cur?3:1.4,cur?1:i<t?.43:.27)
+  }
+ })
+ for(let i=0;i<m+n;i++){
+  let [x,y]=point(i),c=i<n?ink:i-n>=t?muted:log[i-n]?sea:sun
+  s+=circle(x,y,i<n?14:10,bg,c)+label(x,y+4,i<n?i:i-n+1,c,i<n?14:10)
+ }
+ for(let i=0;i<m;i++)s+=box(32+i*696/m,357,696/m-3,23,i<t?log[i]?sea:sun:muted,2)
+ s+=label(380,407,'INTERNAL PAIRINGS     /     '+t+' OF '+m,ink,13)
+ scene(s)
+ let tag=i=>i<n?'role '+i:'gate '+(i-n+1)
+ text('One bit can certify a specified table','For one coherent evaluation, select a reference and optionally flip one comparison. The compiler uses only successful productions on the reference. Every gate feeds the terminal comparison.',
+ bank+'   ·   '+(fault<0?'reference':'flip '+E(n)[fault].join('–')),
+ 'Numbered white circles are inputs. Other numbers are gate indices. Orange dependencies identify the selected gate. Orange cells show missed internal tests.',
+ stat(t<m?'Pending':last?'Accept · 1':'Reject · 0')+p(t?'Step '+t+' uses '+tag(a)+' and '+tag(b)+'.':'The program is fixed before evaluating the offered bank.')+
+ table(['Production','Compare','XOR prep'],[[m-1,1,C.prep.length]])+note(stop>=0&&t>stop?'First failure at '+(stop+1)+'. Any descendant using that zero also returns zero. Independent branches can still succeed.':'Every pairing is internal except the last. Only the final bit is exposed to the controller.')+
+ p('The program encodes the proposed table. One bit decides equality to that proposal.'),
+ ['Each new block introduces a role and tests one independent equation for each older role. The preceding root is used in one of the first two steps of the block.','The resulting m rows are independent. Fewer than m pairing evaluations leave an untested direction on the accepting branch.','The exposed answer is one bit. Intermediate profiles, pairing evaluations, preparation, and the expected program are additional resources.'])
+ bankButtons(['E8','U8','E6','U6','Path','Islands'])
+ button('Flip next pair',()=>{fault=(fault+1)%m;t=m});button('Find first miss',()=>t=stop<0?m:stop+1)
+ button('Restore input',()=>{fault=-1;t=m})
+}
+function relief(){
+ limit=28;let C=D.programs.E8,m=28
+ let a=theta-.63,b=.49+tilt,j=Math.sin(a),h=Math.cos(a),u=Math.cos(b),v=Math.sin(b)
+ const P=(x,y,z)=>[214+2.32*((x-54)*h-(y-54)*j),210+2.14*(((x-54)*j+(y-54)*h)*v-z*u),((x-54)*j+(y-54)*h)*u+z*v]
+ const square=z=>[[-4,-4],[112,-4],[112,112],[-4,112]].map(([x,y])=>P(x,y,z).slice(0,2).join(',')).join(' ')
+ let s=label(210,32,'ORTHOGRAPHIC   /   116 mm',sub,13)+label(585,32,'BINARY ROWS   /   28 × 28',sub,13)
+ s+='<polygon points="'+square(-2)+'" fill="'+muted+'"/><polygon points="'+square(0)+'" fill="#25475b"/>'
+ let poles=[],count=0
+ for(let i=0;i<m;i++)for(let l=0;l<m;l++){
+  let [x,y]=E(8)[l],on=(C.rows[i]>>l)&1,live=bit(C.start,x,y),z=live?8:4
+  let c=i>=t?muted:live?sun:sea
+  s+=box(451+l*9.6,79+i*9.6,8.45,8.45,on?c:'#1d3a4d',1)
+  if(on)poles.push([P(4*l,4*i,0),P(4*l,4*i,z),c,i])
+  if(on&&live&&i===t-1)count++
+ }
+ poles.sort((x,y)=>x[0][2]-y[0][2]).forEach(([X,Y,c,i])=>{s+=line(X[0],X[1],Y[0],Y[1],c,5.1,.73)+circle(Y[0],Y[1],2.8,c,i===t-1?ink:'none')})
+ if(t)s+=line(433,74+t*9.6,444,74+t*9.6,ink,2)
+ s+=label(382,401,'TALL   /   PRESENT EDGE        SHORT   /   ABSENT EDGE',ink,14)
+ scene(s)
+ text('The 28 hidden equations inside the E8 test','Read the model row by row. Each post represents one contributing pair in a nominal gate equation. An odd number of tall posts means that the equation passes on the reference.',
+ 'What makes the test exact?','Drag the solid model to orbit. Both panels encode the same 124 posts. The STEP file stores the 28-by-28 binary system at a 4 mm pitch.',
+ stat('Rank '+t+' / 28')+p(t?'Row '+t+' contains '+count+' tall '+(count===1?'post.':'posts.'):'No rows included yet.')+
+ note('Each new row raises rank by one. At this stage '+number(2**(28-t))+' labeled tables satisfy the first '+t+' nominal equations.')+p('The row masks are compiled on the all-positive reference branch. A missed gate changes the subsequent runtime operands.'),
+ ['The reference has twelve edges. Each gate reads a parity of these and other entries, indexed by unordered role pairs in lexicographic order.','Column rank 28 leaves exactly one solution. The production tree ensures any failure reaches the output, so the individual results need never be disclosed.','Post heights are 4 and 8 mm. These are explanatory data coordinates. The algebra supplies no physical embedding for the role graph.'])
+ button('First row',()=>t=1);button('Penultimate',()=>t=27);button('All rows',()=>t=28);button('Plan view',()=>{theta=.63;tilt=Math.PI/2-.49})
+}
+
+function splice(){
+ limit=3
+ let s=line(380,30,380,394,muted,1)
+ let A=graph(3,[[0,1],[1,2]]),B=graph(3,[[0,1],[0,2]])
+ ;[A,B].forEach((G,i)=>{
+ let x=190+i*380,c=i&&mode===1?0:1
+ s+=label(x,33,i?(mode===1?'II    /    NO INTERVENTION':'II    /    ONE EXTRA TURN'):'I    /    HELD INPUTS',sub,14)+net(G,x,147,88,i&&mode===0&&t>=3?[1,0]:[])
+ let ops=['u = a + b','v = '+(i?'a + d':'b + d'),i&&!mode?'compare(v, a + b)':'compare(v, a)']
+ for(let j=0;j<3;j++){
+  let Y=263+j*44,tone=t<=j?muted:j===2&&!c?sun:sea
+  s+=box(x-140,Y,280,36,'#1a3849',3)+label(x-125,Y+23,ops[j],t<=j?sub:ink,15,'start')+circle(x+113,Y+18,11,tone)+label(x+113,Y+23,t>j?j===2?c:1:'?',bg,14)
+ }
+ })
+ scene(s)
+ text('Every call can succeed on the wrong table','Both runs compute u from slots 1 and 0, then v from slot 2 and u. In the second run let slot 1 act on slot 0 before the final comparison. The first two returned values in each run are used exactly as produced.',
+ 'Does acceptance prove the history?','The graphs track the original three roles only. The computed intermediate v remains available. Switch off the extra turn to see the fixed-input control.',
+ stat(t<3?'In progress':mode?'1 versus 0':'1 versus 1')+p('Requested graph edges 01 and 12. The second bank has edges 01 and 02 at every cut.')+
+ note(mode?'With fixed inputs the scalar test rejects the wrong table, as predicted.':'The intervening turn changes a into a + b while keeping the three original comparisons unchanged. Its comparison against v changes.')+
+ p('A larger table tracking all live arguments, including v, would expose the change.'),
+ ['Both right-hand productions are actual hits. With d independent and orthogonal to a and b, they give u = a + b and v = a + d.','B(v,a) = 0 and B(v,a + b) = 1. The terminal bit alone cannot distinguish a coherent program from this sequence of separately bound calls.','The two evaluations bind the last argument differently. A single fixed expression cannot make this substitution. No physical event is inferred from software replay.'])
+ button('Intervene',()=>{mode=0;t=3},!mode);button('Hold operands',()=>{mode=1;t=3},!!mode)
+}
+function fibre(){
+ let D0=D.fibre[bank],n=D0.length-1;limit=n;t=Math.min(t,n)
+ let max=n*(n-1)/2,tot=x=>Object.values(x).map(v=>v[0]),count=tot(D0[t])
+ let s=label(36,34,'RETAINED ROLES     /     '+bank,sub,14,'start')+label(724,34,'LOG₂  TABLE COUNT',sub,14,'end')
+ for(let i of range(5)){
+  let y=331-i*63
+  s+=line(77,y,723,y,muted,1)+label(59,y+5,(i*max/4).toFixed(2),sub,12,'end')
+ }
+ D0.forEach((a,i)=>{
+  let x=100+i*599/n,b=tot(a).map(k=>Math.log2(k)*252/max)
+  s+=box(x-16,331-Math.max(...b),32,Math.max(2,Math.max(...b)),i===t?sun:sea,2)+line(x-16,331-Math.min(...b),x+16,331-Math.min(...b),ink,2)
+  s+=label(x,362,i,i===t?sun:ink,15)
+ })
+ s+=label(389,407,'NUMBER OF FIXED INPUTS',sub,13)
+ scene(s)
+ text('How much does a retained operand constrain?','Hold a subset of actual, independent input profiles fixed. Fill the other roles with arbitrary profiles in the same ambient space. Count the possible labeled comparison tables, allowing dependent additions.',
+ bank+'    ·    '+t+' held roles','The bar reaches the largest log count over all held subsets of this size. A white line marks the smallest. Exact counts by retained rank are on the right.',
+ stat(number(Math.max(...count)))+p('maximum number of completions')+
+ table(['Rank','Subsets','Tables each'],Object.entries(D0[t]).map(([r,[a,b]])=>[r,b,number(a)]))+
+ note(t===1?'Even retaining one exact nonzero input allows every possible table.':'The answer depends on both the dimension held and the rank of its restricted comparison form.'),
+ ['The horizontal axis counts held profiles. Each bar summarizes every subset at that size. The inputs use the same role orders as the earlier cold-start experiment.','With one retained nonzero vector, a dual direction sets its entire comparison row. The complementary space realizes the remaining alternating table.','Newly offered profiles are unrestricted. The figures would change under a fixed inventory, a requirement of independence, or a different ambient dimension.'])
+ bankButtons(['E8','U8','E6','U6']);button('One fixed',()=>t=1);button('All fixed',()=>t=limit)
+}
+const names=['Handoff','Positive recipes','One-bit test','3D matrix','Interrupted test','Retention']
+function update(){
+ put('set','');$('reset').hidden=page===2||page===5
+ let code='0'+(page+1)+'   /   '+names[page]
+ put('sub',code);put('plate',code)
+ ;[gap,recipe,circuit,relief,splice,fibre][page]()
+ $('slider').max=limit;$('slider').value=t;$('at').value=t+' / '+limit
+ Array.from($('tabs').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===page))
+}
+function stop(){clearInterval(play);play=0;put('play','Play')}
+function goto(j){stop();page=j;bank=j===1?'Path':'E8';mode=0;fault=-1;t=[3,1,28,28,3,1][j];theta=0;tilt=.18;update()}
+const order=range(6);names.forEach((name,i)=>{let b=document.createElement('button');b.textContent='0'+(i+1)+'   '+name;b.onclick=()=>goto(i);$('tabs').append(b)})
+$('slider').oninput=e=>{stop();t=+e.target.value;update()}
+$('play').onclick=()=>{if(play){stop();return}if(t===limit)t=0;update();put('play','Pause');play=setInterval(()=>{t++;update();if(t>=limit)stop()},limit<=8?950:310)}
+$('prev').onclick=()=>{stop();t=Math.max(0,t-1);update()}
+$('next').onclick=()=>{stop();t=Math.min(limit,t+1);update()}
+$('reset').onclick=()=>{theta=0;tilt=.18;update()}
+$('save').onclick=()=>{
+ let blob=new Blob([$('board').innerHTML],{type:'image/svg+xml'}),a=document.createElement('a')
+ a.href=URL.createObjectURL(blob);a.download='Join-'+page+'-'+t+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+let drag
+$('board').onpointerdown=e=>{if(page===2||page===5)return;drag=[e.clientX,e.clientY,theta,tilt];$('board').setPointerCapture(e.pointerId)}
+$('board').onpointermove=e=>{if(drag){theta=drag[2]+(e.clientX-drag[0])*.009;tilt=Math.max(-1.3,Math.min(1.3,drag[3]+(e.clientY-drag[1])*.008));update()}}
+$('board').onlostpointercapture=()=>drag=null
+goto(0)
+</script></html>

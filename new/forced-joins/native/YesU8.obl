@@ -1,0 +1,41 @@
+model YesU8 {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]]
+}
+h0 = other(other(p1,p2),p3)
+h1 = other(other(p0,p1),p2)
+h2 = other(other(p0,p2),p3)
+h3 = other(other(p0,p1),p3)
+h4 = p4
+h5 = p5
+h6 = p6
+h7 = p7
+z0 = produce(h2,h0)
+z1 = produce(h3,z0)
+z2 = produce(z1,h2)
+z3 = produce(h5,h0)
+z4 = produce(z3,z2)
+z5 = produce(z4,z1)
+z6 = produce(h6,h2)
+z7 = produce(z6,z5)
+z8 = produce(z7,h5)
+z9 = produce(z8,h3)
+z10 = produce(h7,z9)
+z11 = produce(z10,h0)
+z12 = produce(z11,z0)
+z13 = produce(z12,z1)
+z14 = produce(z13,h5)
+z15 = produce(h1,z0)
+z16 = produce(z15,z14)
+z17 = produce(z16,h5)
+z18 = produce(z17,h0)
+z19 = produce(z18,z2)
+z20 = produce(z19,z9)
+z21 = produce(h4,h6)
+z22 = produce(z21,z20)
+z23 = produce(z22,h0)
+z24 = produce(z23,h2)
+z25 = produce(z24,z1)
+z26 = produce(z25,z4)
+read verdict = [compare(z26,h7)]
+prove force([0],0,verdict,1)

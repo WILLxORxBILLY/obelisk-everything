@@ -1,0 +1,26 @@
+model YesU6 {
+ port [p0,p1,p2,p3,p4,p5]
+ compare = [[0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0], [1, 1, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0], [0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0]]
+}
+h0 = other(other(p1,p2),p3)
+h1 = other(other(p0,p2),p3)
+h2 = other(other(p0,p1),p3)
+h3 = other(other(p0,p1),p2)
+h4 = p4
+h5 = p5
+z0 = produce(h2,h0)
+z1 = produce(h4,h0)
+z2 = produce(z1,z0)
+z3 = produce(h1,z2)
+z4 = produce(z3,h4)
+z5 = produce(z4,h0)
+z6 = produce(h3,z5)
+z7 = produce(z6,h0)
+z8 = produce(z7,z0)
+z9 = produce(z8,z2)
+z10 = produce(h5,z9)
+z11 = produce(z10,h2)
+z12 = produce(z11,h0)
+z13 = produce(z12,h4)
+read verdict = [compare(z13,h1)]
+prove force([0],0,verdict,1)

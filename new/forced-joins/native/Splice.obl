@@ -1,0 +1,24 @@
+model Splice {
+ port [p0,p1,p2,p3]
+ compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+a = p0
+b = p1
+d = other(p0,p2)
+z = other(p1,p2)
+v = produce(a,b)
+held = produce(v,d)
+loose = produce(v,z)
+u = turn(b,a)
+read receipt = [compare(held,a),compare(loose,u)]
+read first = [compare(a,b),compare(a,b)]
+read second = [compare(v,d),compare(v,z)]
+read honest = [compare(held,a),compare(loose,a)]
+read chord = [compare(a,d),compare(a,z)]
+read finalchord = [compare(a,d),compare(u,z)]
+read cross = [compare(b,d),compare(b,z)]
+read finalcross = [compare(b,d),compare(b,z)]
+refute derive([first,second,receipt],chord)
+refute covers(receipt,cross)
+prove force(receipt,1,finalchord,"free")
+prove derive([honest],cross)

@@ -1,0 +1,41 @@
+model FaultPathx0 {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [[0, 1, 0, 0, 0, 0, 0, 1], [1, 0, 1, 0, 0, 0, 0, 0], [0, 1, 0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0, 1, 0], [0, 0, 0, 0, 0, 1, 0, 1], [1, 0, 0, 0, 0, 0, 1, 0]]
+}
+h0 = p0
+h1 = p1
+h2 = p2
+h3 = p3
+h4 = p4
+h5 = p5
+h6 = p6
+h7 = p7
+z0 = produce(h7,h0)
+z1 = produce(h6,z0)
+z2 = produce(z1,h0)
+z3 = produce(h5,z2)
+z4 = produce(z3,h0)
+z5 = produce(z4,z0)
+z6 = produce(h4,z5)
+z7 = produce(z6,h7)
+z8 = produce(z7,h0)
+z9 = produce(z8,z1)
+z10 = produce(h3,z9)
+z11 = produce(z10,h6)
+z12 = produce(z11,h7)
+z13 = produce(z12,h0)
+z14 = produce(z13,z4)
+z15 = produce(h2,z14)
+z16 = produce(z15,h5)
+z17 = produce(z16,h6)
+z18 = produce(z17,h7)
+z19 = produce(z18,h0)
+z20 = produce(z19,z8)
+z21 = produce(h1,z20)
+z22 = produce(z21,h4)
+z23 = produce(z22,h5)
+z24 = produce(z23,h6)
+z25 = produce(z24,h7)
+z26 = produce(z25,h0)
+read verdict = [compare(z26,z13)]
+prove force([0],0,verdict,0)
