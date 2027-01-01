@@ -1,0 +1,19 @@
+Rounds   holds  prove force(change(rd1, change(mx, my)), 1, sgn, "free")   Both (t2: no, t3: yes)
+Rounds   holds  prove force(start, 1, sgn, 0)                              Isn't
+Rounds   holds  prove force(other(one, start), 1, tw, 1)                   Is
+Rounds   holds  prove force(other(one, start), 1, other(sgn, other(other(other(fs, ss), change(fy, sx)), other(change(fx, sx), change(fy, sy)))), 0) Isn't
+Rounds   holds  refute force(other(one, start), 1, other(sgn, other(other(fs, ss), change(fy, sx))), 0) Both (t2: no, t4: yes)
+Rounds   holds  refute force(other(one, start), 1, other(sgn, plus), 0)    Both (t2: no, t4: yes)
+Rounds   holds  prove force(one, 1, other(rd1, change(change(change(change(other(one, p6), other(one, p5)), other(one, p4)), other(one, p3)), other(one, p2))), 0) Isn't
+Rounds   holds  prove force(one, 1, other(rd2, change(change(change(other(one, p6), other(one, p5)), other(one, p4)), other(one, change(p3, p2)))), 0) Isn't
+Rounds   holds  prove force(one, 1, gsame, 1)                              Is
+Rounds   holds  refute force(one, 1, other(rd2, change(change(change(other(one, g6), other(one, g5)), other(one, g4)), other(one, change(g3, g2)))), 0) Both (x: no, t2: yes)
+Rounds   holds  refute force(one, 1, other(rd1, change(change(change(change(other(one, g6), other(one, g5)), other(one, g4)), other(one, g3)), other(one, g2))), 0) Both (x: no, t2: yes)
+Rounds   holds  prove covers([start, fx, fy, fs, sx, sy, ss], sgn)         determined
+Rounds   holds  prove force(other(one, start), 1, other(mx, other(fx, sx)), 0) Isn't
+Rounds   holds  prove force(other(one, start), 1, other(my, other(fy, sy)), 0) Isn't
+Rounds   holds  refute covers([start, rd1, rd2, mx, my, sgn], fx)          collision (t6, t11)
+Rounds   holds  refute covers([start, rd1, rd2, mx, my, sgn], fs)          collision (t4, t9)
+Rounds   holds  refute covers([start, rd1, rd2, mx, my, sgn, fx, fy, fs, sx, sy, ss], p0) collision (t12, t31)
+Rounds   holds  refute covers([start, rd1, rd2, mx, my], sgn)              collision (t2, t3)
+all hold: True 18
