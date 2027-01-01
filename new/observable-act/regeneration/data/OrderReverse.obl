@@ -1,0 +1,14 @@
+model Order { case [c0,c1,c2,c3,c4,c5] }
+read snap = [0,0,0,0,0,0]
+read lo = [1,1,0,0,1,0]
+read outer = [1,1,1,0,0,0]
+read hi = [1,0,1,1,0,0]
+read idx = [1,1,1,0,0,0]
+read o0 = [0,1,0,1,0,1]
+read o1 = [0,0,1,1,0,0]
+read o2 = [0,0,0,0,1,1]
+prove covers([snap],idx)
+prove covers([lo,hi],idx)
+refute derive([lo,outer,hi],o0)
+refute derive([lo,outer,hi],o1)
+refute derive([lo,outer,hi],o2)
