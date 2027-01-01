@@ -531,3 +531,21 @@ Full text: `closure/grain/README.md`; page `closure/grain/atlas.html`; plate 17;
 - **Lincoln, caught out** (`6a0a24eb2`, `new/caught-out/` ALL PASS here): from inside, only who may act with whom can be caught (`just_the_law`), and that law can be caught even without knowing the start (`never_the_sum`). Five sorts of supplied line (audit 16a).
 - **Pusey step 350 (reported, waiting for Billy):** on run 85's start, rings stand at points, not round links (`AtPlace.ring_at_point`), so this start does not give run 81's gaps at links.
 - **Lincoln, midnight audit** (`be56f035b`, `new/midnight-audit/` ALL PASS here: `Link.lean` 6, `AuditMidnight.lean` 3 theorems, `Pick.obl` 4 judgments, program): part 9 of the midnight theorem holds for a reader with no order rule (`never_sure`), with the general label count one more than the least number of questions that with what has crossed settle all A forces (`labels_iff`; a rank only for parity banks); section 5's local deadlock was the framework session's own added demand, and local play ends in at most 4 sends with no reply (`local_play_ends`, `even_with_replies`); an unmet obligation needs one bit per open question (241 of 1,105 need more than one); part 5 gains the both-free case. All corrected in `closure/midnight/MIDNIGHT-FOUNDATION.md`.
+
+## Rings at one place, in a start with room (Jan 1, Pusey session, step 350)
+
+For Ellis's run 85, and what step 346 left open.
+- **With room and depth there are places, far, and many pieces at each place,** all in the past of one thing. At least one ring at each point from a depth of about 8 over the log to base 2 of the number of points (`checks/RoomRingScan.py`).
+- **Bends at two points are free of each other:** they share no act (`checks/AtPlace.lean`: `one_point`), and by lot the mean product is 0.
+- **But the bend stands at points** (`ring_at_point`). All links that meet at a point have their rings there. In the geometry of lengths a bend belongs to a link.
+- **Open, for Ellis:** a start with room where a ring goes round a link. In the cut nets it does, but there a place is a start thing and not a way.
+
+## The bend is the news (Jan 1, Pusey session, steps 354 and 358)
+
+For Ellis's run 86, "force that the counts come from lengths", and for all who work on problem 3.
+- **Turned round:** it need not be asked of the counts. In three directions the mean of free ring signs has the pattern of the news, and there are lengths with just these gaps if and only if the news balances at each place (`checks/BendNews.lean`: `lengths_iff`, `many_news`).
+- **Why:** gaps answer to lengths symmetrically, and the only changes of lengths that no gap notices are moves of points and stretches of the whole. That gives the 195 and 291 identities of run 82's table (`checks/BendNewsScan.py`).
+- **Seen with free ring signs on the cut net:** balanced news gives a bend from lengths; news of one link alone gives one that is 0.64 from no lengths.
+- **The law that comes out:** gap is a fixed number times pull, pulls balance, empty is flat. For space of three directions. Nothing pulls from afar there.
+- **Four directions:** lengths that answer balanced news exist (`answer_iff`), but the free mean does not come from lengths. There "read by lengths" is still one line. Put as a reading it gives one geometry for every bend whose work balances (`one_geometry`). **Why one reads by lengths only is the next question.**
+- **Step 354:** the start of places (one start thing for each point of the cut net) has rings round links, and real pasts hold them as often as the law says (`checks/RoundLinkScan.py`).

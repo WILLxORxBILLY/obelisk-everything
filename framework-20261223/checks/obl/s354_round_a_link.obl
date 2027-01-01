@@ -1,0 +1,76 @@
+# Step 354. Points of a net as start things, other if next to each other. The link of p and q has four places round it: each is other to both ends, and to the next and the one before. Round another link at p stand other places. And made things can mean one point.
+model Round {
+  port [p, q, c1, c2, c3, c4]
+  compare = [[0, 1, 1, 1, 1, 1], [1, 0, 1, 1, 1, 1], [1, 1, 0, 1, 0, 1], [1, 1, 1, 0, 1, 0], [1, 1, 0, 1, 0, 1], [1, 1, 1, 0, 1, 0]]
+}
+case all = [p, q, c1, c2, c3, c4]
+case ends = [p, q]
+case ring = [c1, c2, c3, c4]
+case next = [p, c1]
+zero = other(p, p)
+read none = compare(zero, all)
+# c1 is other to both ends
+read r1 = compare(c1, ends)
+read w1 = [1, 1]
+prove force(r1, 1, w1, 1)
+prove force(w1, 1, r1, 1)
+# c1 is other to the one before and the next, and silent to the one across
+read r2 = compare(c1, ring)
+read w2 = [0, 1, 0, 1]
+prove force(r2, 1, w2, 1)
+prove force(w2, 1, r2, 1)
+# c2 is other to both ends
+read r3 = compare(c2, ends)
+read w3 = [1, 1]
+prove force(r3, 1, w3, 1)
+prove force(w3, 1, r3, 1)
+# c2 is other to the one before and the next, and silent to the one across
+read r4 = compare(c2, ring)
+read w4 = [1, 0, 1, 0]
+prove force(r4, 1, w4, 1)
+prove force(w4, 1, r4, 1)
+# c3 is other to both ends
+read r5 = compare(c3, ends)
+read w5 = [1, 1]
+prove force(r5, 1, w5, 1)
+prove force(w5, 1, r5, 1)
+# c3 is other to the one before and the next, and silent to the one across
+read r6 = compare(c3, ring)
+read w6 = [0, 1, 0, 1]
+prove force(r6, 1, w6, 1)
+prove force(w6, 1, r6, 1)
+# c4 is other to both ends
+read r7 = compare(c4, ends)
+read w7 = [1, 1]
+prove force(r7, 1, w7, 1)
+prove force(w7, 1, r7, 1)
+# c4 is other to the one before and the next, and silent to the one across
+read r8 = compare(c4, ring)
+read w8 = [1, 0, 1, 0]
+prove force(r8, 1, w8, 1)
+prove force(w8, 1, r8, 1)
+# c3 is other to p and silent to c1: it does not stand round the link of p and c1
+read r9 = compare(c3, next)
+read w9 = [1, 0]
+prove force(r9, 1, w9, 1)
+prove force(w9, 1, r9, 1)
+# q does
+read r10 = compare(q, next)
+read w10 = [1, 1]
+prove force(r10, 1, w10, 1)
+prove force(w10, 1, r10, 1)
+# [[p, q], q] means p
+read r11 = compare(other(turn(turn(p, q), q), p), all)
+prove force(none, 0, r11, 0)
+# [[c1, c2], c2] means c1
+read r12 = compare(other(turn(turn(c1, c2), c2), c1), all)
+prove force(none, 0, r12, 0)
+# [[c2, q], q] means c2
+read r13 = compare(other(turn(turn(c2, q), q), c2), all)
+prove force(none, 0, r13, 0)
+m1 = turn(turn(c1, c2), c2)
+# so a made thing can stand in the ring in place of c1: other to both ends
+read r14 = compare(m1, ends)
+read w14 = [1, 1]
+prove force(r14, 1, w14, 1)
+prove force(w14, 1, r14, 1)
