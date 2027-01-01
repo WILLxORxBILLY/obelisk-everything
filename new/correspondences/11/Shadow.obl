@@ -1,0 +1,17 @@
+model Shadow { port [x,y,z,w,o,v,s] compare = [[0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0, 1], [1, 1, 1, 1, 0, 1, 0], [0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 1, 0, 0, 0]] }
+a0 = produce(x,o)
+a1 = produce(y,o)
+a2 = produce(z,o)
+a3 = produce(w,o)
+hidden = other(other(a0,a1),other(a2,a3))
+empty = other(x,x)
+case pair = [empty,hidden]
+read b0 = compare(x,pair)
+read b1 = compare(y,pair)
+read b2 = compare(z,pair)
+read b3 = compare(w,pair)
+read b4 = compare(o,pair)
+read b5 = compare(v,pair)
+read b6 = compare(s,pair)
+refute covers([b0,b1,b2,b3,b4,b5],b6)
+prove covers([b6],b6)

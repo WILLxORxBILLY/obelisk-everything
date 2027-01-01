@@ -1,0 +1,12 @@
+model Lag { port [x,y,z,w,p,q,r] compare = [[0, 1, 0, 1, 0, 1, 1], [1, 0, 1, 0, 1, 0, 1], [0, 1, 0, 1, 1, 1, 0], [1, 0, 1, 0, 1, 1, 0], [0, 1, 1, 1, 0, 1, 0], [1, 0, 1, 1, 1, 0, 1], [1, 1, 0, 0, 0, 1, 0]] }
+f = produce(q,p)
+a = produce(x,y)
+b = produce(r,f)
+c = produce(z,w)
+u = produce(p,q)
+read seen = [compare(x,y),compare(x,r),compare(x,f),compare(y,r),compare(y,f),compare(r,f),compare(z,w),compare(z,p),compare(z,q),compare(w,p),compare(w,q),compare(p,q)]
+read actors = [compare(a,b),compare(c,u)]
+read check = [compare(x,turn(a,x)),compare(r,turn(b,r)),compare(z,turn(c,z)),compare(p,turn(u,p))]
+prove force(actors,0,actors,0)
+prove force(check,1,check,1)
+prove force(seen,1,seen,1)

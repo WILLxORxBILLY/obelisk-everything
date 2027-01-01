@@ -1,0 +1,52 @@
+model Cross { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]] }
+c0a = produce(p0,p1)
+c0b = produce(p6,p7)
+c0t0 = turn(c0b,turn(c0a,p0))
+c0t0r = turn(c0a,turn(c0b,c0t0))
+c0t1 = turn(c0b,turn(c0a,p1))
+c0t1r = turn(c0a,turn(c0b,c0t1))
+c0t2 = turn(c0b,turn(c0a,p2))
+c0t2r = turn(c0a,turn(c0b,c0t2))
+c0t3 = turn(c0b,turn(c0a,p3))
+c0t3r = turn(c0a,turn(c0b,c0t3))
+c0t4 = turn(c0b,turn(c0a,p4))
+c0t4r = turn(c0a,turn(c0b,c0t4))
+c0t5 = turn(c0b,turn(c0a,p5))
+c0t5r = turn(c0a,turn(c0b,c0t5))
+c0t6 = turn(c0b,turn(c0a,p6))
+c0t6r = turn(c0a,turn(c0b,c0t6))
+c0t7 = turn(c0b,turn(c0a,p7))
+c0t7r = turn(c0a,turn(c0b,c0t7))
+c1a = produce(other(p1,other(p2,p3)),other(p0,other(p2,p3)))
+c1b = produce(p6,p7)
+c1t0 = turn(c1b,turn(c1a,p0))
+c1t0r = turn(c1a,turn(c1b,c1t0))
+c1t1 = turn(c1b,turn(c1a,p1))
+c1t1r = turn(c1a,turn(c1b,c1t1))
+c1t2 = turn(c1b,turn(c1a,p2))
+c1t2r = turn(c1a,turn(c1b,c1t2))
+c1t3 = turn(c1b,turn(c1a,p3))
+c1t3r = turn(c1a,turn(c1b,c1t3))
+c1t4 = turn(c1b,turn(c1a,p4))
+c1t4r = turn(c1a,turn(c1b,c1t4))
+c1t5 = turn(c1b,turn(c1a,p5))
+c1t5r = turn(c1a,turn(c1b,c1t5))
+c1t6 = turn(c1b,turn(c1a,p6))
+c1t6r = turn(c1a,turn(c1b,c1t6))
+c1t7 = turn(c1b,turn(c1a,p7))
+c1t7r = turn(c1a,turn(c1b,c1t7))
+read m0 = [compare(p0,p6),compare(other(p1,other(p2,p3)),p6)]
+read m1 = [compare(p0,p7),compare(other(p1,other(p2,p3)),p7)]
+read m2 = [compare(p1,p6),compare(other(p0,other(p2,p3)),p6)]
+read m3 = [compare(p1,p7),compare(other(p0,other(p2,p3)),p7)]
+read s0 = [compare(c0a,p6),compare(c1a,p6)]
+read s1 = [compare(c0a,p7),compare(c1a,p7)]
+read s2 = [compare(c0b,p0),compare(c1b,other(p1,other(p2,p3)))]
+read s3 = [compare(c0b,p1),compare(c1b,other(p0,other(p2,p3)))]
+read paid = [compare(p0,p1),compare(p6,p7),compare(other(p1,other(p2,p3)),other(p0,other(p2,p3))),compare(p6,p7)]
+read err = [compare(p0,other(p0,c0t0r)),compare(p1,other(p0,c0t0r)),compare(p2,other(p0,c0t0r)),compare(p3,other(p0,c0t0r)),compare(p4,other(p0,c0t0r)),compare(p5,other(p0,c0t0r)),compare(p6,other(p0,c0t0r)),compare(p7,other(p0,c0t0r)),compare(p0,other(p1,c0t1r)),compare(p1,other(p1,c0t1r)),compare(p2,other(p1,c0t1r)),compare(p3,other(p1,c0t1r)),compare(p4,other(p1,c0t1r)),compare(p5,other(p1,c0t1r)),compare(p6,other(p1,c0t1r)),compare(p7,other(p1,c0t1r)),compare(p0,other(p2,c0t2r)),compare(p1,other(p2,c0t2r)),compare(p2,other(p2,c0t2r)),compare(p3,other(p2,c0t2r)),compare(p4,other(p2,c0t2r)),compare(p5,other(p2,c0t2r)),compare(p6,other(p2,c0t2r)),compare(p7,other(p2,c0t2r)),compare(p0,other(p3,c0t3r)),compare(p1,other(p3,c0t3r)),compare(p2,other(p3,c0t3r)),compare(p3,other(p3,c0t3r)),compare(p4,other(p3,c0t3r)),compare(p5,other(p3,c0t3r)),compare(p6,other(p3,c0t3r)),compare(p7,other(p3,c0t3r)),compare(p0,other(p4,c0t4r)),compare(p1,other(p4,c0t4r)),compare(p2,other(p4,c0t4r)),compare(p3,other(p4,c0t4r)),compare(p4,other(p4,c0t4r)),compare(p5,other(p4,c0t4r)),compare(p6,other(p4,c0t4r)),compare(p7,other(p4,c0t4r)),compare(p0,other(p5,c0t5r)),compare(p1,other(p5,c0t5r)),compare(p2,other(p5,c0t5r)),compare(p3,other(p5,c0t5r)),compare(p4,other(p5,c0t5r)),compare(p5,other(p5,c0t5r)),compare(p6,other(p5,c0t5r)),compare(p7,other(p5,c0t5r)),compare(p0,other(p6,c0t6r)),compare(p1,other(p6,c0t6r)),compare(p2,other(p6,c0t6r)),compare(p3,other(p6,c0t6r)),compare(p4,other(p6,c0t6r)),compare(p5,other(p6,c0t6r)),compare(p6,other(p6,c0t6r)),compare(p7,other(p6,c0t6r)),compare(p0,other(p7,c0t7r)),compare(p1,other(p7,c0t7r)),compare(p2,other(p7,c0t7r)),compare(p3,other(p7,c0t7r)),compare(p4,other(p7,c0t7r)),compare(p5,other(p7,c0t7r)),compare(p6,other(p7,c0t7r)),compare(p7,other(p7,c0t7r)),compare(p0,other(p0,c1t0r)),compare(p1,other(p0,c1t0r)),compare(p2,other(p0,c1t0r)),compare(p3,other(p0,c1t0r)),compare(p4,other(p0,c1t0r)),compare(p5,other(p0,c1t0r)),compare(p6,other(p0,c1t0r)),compare(p7,other(p0,c1t0r)),compare(p0,other(p1,c1t1r)),compare(p1,other(p1,c1t1r)),compare(p2,other(p1,c1t1r)),compare(p3,other(p1,c1t1r)),compare(p4,other(p1,c1t1r)),compare(p5,other(p1,c1t1r)),compare(p6,other(p1,c1t1r)),compare(p7,other(p1,c1t1r)),compare(p0,other(p2,c1t2r)),compare(p1,other(p2,c1t2r)),compare(p2,other(p2,c1t2r)),compare(p3,other(p2,c1t2r)),compare(p4,other(p2,c1t2r)),compare(p5,other(p2,c1t2r)),compare(p6,other(p2,c1t2r)),compare(p7,other(p2,c1t2r)),compare(p0,other(p3,c1t3r)),compare(p1,other(p3,c1t3r)),compare(p2,other(p3,c1t3r)),compare(p3,other(p3,c1t3r)),compare(p4,other(p3,c1t3r)),compare(p5,other(p3,c1t3r)),compare(p6,other(p3,c1t3r)),compare(p7,other(p3,c1t3r)),compare(p0,other(p4,c1t4r)),compare(p1,other(p4,c1t4r)),compare(p2,other(p4,c1t4r)),compare(p3,other(p4,c1t4r)),compare(p4,other(p4,c1t4r)),compare(p5,other(p4,c1t4r)),compare(p6,other(p4,c1t4r)),compare(p7,other(p4,c1t4r)),compare(p0,other(p5,c1t5r)),compare(p1,other(p5,c1t5r)),compare(p2,other(p5,c1t5r)),compare(p3,other(p5,c1t5r)),compare(p4,other(p5,c1t5r)),compare(p5,other(p5,c1t5r)),compare(p6,other(p5,c1t5r)),compare(p7,other(p5,c1t5r)),compare(p0,other(p6,c1t6r)),compare(p1,other(p6,c1t6r)),compare(p2,other(p6,c1t6r)),compare(p3,other(p6,c1t6r)),compare(p4,other(p6,c1t6r)),compare(p5,other(p6,c1t6r)),compare(p6,other(p6,c1t6r)),compare(p7,other(p6,c1t6r)),compare(p0,other(p7,c1t7r)),compare(p1,other(p7,c1t7r)),compare(p2,other(p7,c1t7r)),compare(p3,other(p7,c1t7r)),compare(p4,other(p7,c1t7r)),compare(p5,other(p7,c1t7r)),compare(p6,other(p7,c1t7r)),compare(p7,other(p7,c1t7r))]
+read grade = [compare(c0a,c0b),compare(c1a,c1b)]
+prove force(paid,1,paid,1)
+prove force(err,0,err,0)
+prove covers([s0,s1,s2,m0],[m0,m1,m2,m3])
+refute covers([s0,s1,s2,s3,grade],m0)

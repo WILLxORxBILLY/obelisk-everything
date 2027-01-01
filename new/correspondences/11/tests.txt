@@ -1,0 +1,36 @@
+mask 0 ports 0 first scalar 2 sign 1
+mask 1 ports 1 first scalar 6 sign -1
+mask 2 ports 1 first scalar 6 sign -1
+mask 3 ports 1 first scalar 4 sign -1
+mask 4 ports 1 first scalar 6 sign -1
+mask 5 ports 1 first scalar 4 sign -1
+mask 6 ports 2 first scalar 4 sign 1
+mask 7 ports 2 first scalar 6 sign 1
+mask 8 ports 1 first scalar 6 sign -1
+mask 9 ports 2 first scalar 4 sign 1
+mask 10 ports 1 first scalar 4 sign -1
+mask 11 ports 2 first scalar 6 sign 1
+mask 12 ports 1 first scalar 4 sign -1
+mask 13 ports 2 first scalar 6 sign 1
+mask 14 ports 2 first scalar 6 sign 1
+mask 15 ports 1 first scalar 2 sign -1
+signed patterns 256 actor fibres 8 nonconstant sign fibres 5
+square rank 3 actors 32 64 32 64, repeated state returned
+rack 6 edges 5 pools 59 58 bit 1 direct masks [0, 1, 2, 4, 8]
+rack 6 edges 9 pools 59 48 bit 0 direct masks [0, 1, 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 14]
+rack 8 edges 12 pools 118 100 bit 1 direct masks [0, 1, 2, 4, 6, 8, 9]
+rack 8 edges 20 pools 118 109 bit 0 direct masks [0, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15]
+balanced 7/9, frame 6/12 and equal-count duplicate alternatives verified
+same terminal, ordered hit differs 384 of 512
+PairFold bank commits 0 0 prefix counts 3 21 of 96 and 384
+PairFold bank commits 0 1 prefix counts 3 18 of 96 and 384
+PairFold bank commits 1 0 prefix counts 4 21 of 96 and 384
+PairFold bank commits 1 1 prefix counts 4 18 of 96 and 384
+fixed PairFold taps, cuts 5 all basis trades 10
+fixed PairFold taps, cuts 6 all basis trades 15
+fixed PairFold taps, cuts 7 all basis trades 21
+fixed PairFold taps, cuts 8 all basis trades 28
+isotropic addresses 8, phases 512 advance 528 rank 265 reader span 264 keys 16 build XOR 353
+alternating addresses 8, phases 512 advance 527 rank 265 reader span 264 keys 16 build XOR 353
+rank of centre 263, relation tests 247 support 4/8 240 7
+actual advance positive edges 526 lag one 0 lag three 432 positive repairs 512
