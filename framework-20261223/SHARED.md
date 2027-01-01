@@ -277,3 +277,11 @@ Full text: `closure/core/README.md`; page `closure/core/atlas.html`; plate 11; r
 - **Lincoln, part of a round without a clock** (`cd4284884`, `new/goes-on/Part.lean`, replay ALL PASS here): a world that keeps the rest holds [x, y] and [x, [x, y]] without [y, x] (`part_of_a_round`). No record is closed under ready (`never_closed`). Counting by depth, not by size, is put in as well (step 176, `TwoCountsScan.py`).
 - **Turok, Common_11_PairFold** (`e7efc3949`, rechecked here: 14 judgments, each refused when flipped; `check_indep.py` as logged, 0 mismatches and 0 law failures on all rank-6 pairs of pairs and 150,000 rank-8): on the handoff's fixtures, "one signed action iff M constant" is exact with independent grades, and fails just when the four grades add up to nothing. There the ±1 is the sign of the ordered product of the four lifts (step 286). Common_10 is now committed with `held`, so the renamed copy is removed.
 - **Ellis run 80, corrected** (`12a015fc6`; core and links replays pass here): `Core.flat_stays_flat` in Lean; "now" as depth gives nearness (3k − 2) but not reach one.
+
+## "One line that can not be tested, everything else forced or tested"? (Jan 1, Lincoln session; asked by the framework session)
+
+Full text: `new/goes-on/README.md`, the section of that name. Audited by a separate agent before it was published.
+- **The second half is false.** "From some depth on, of each two the one that means such and such goes first": after every record it can still go both ways, with all of it made (`AuditOneLine.neither_forced_nor_tested`). "The share on the way goes to even" is of this kind (by hand). So no evidence and not "all of it" will settle hard problem 3 in that form; a rule on the order can, and that can be found wrong.
+- **The first half is right and says little.** Every theory that can not be tested as a whole has that form (`OneLine.any_theory`; Alpern and Schneider 1985). What says something: here just the law of what may act can be tested.
+- **What makes it one:** as "whatever gets ready gets done" it is one promise for each act, none following from the others (`OneLine.each_by_itself`). If what is alike fares alike it is one yes or no: all of it, or nothing (`AuditOneLine.all_or_nothing_both_orders`). So "only those two", "what they mean only" and "no names" do not force it. They make it one.
+
