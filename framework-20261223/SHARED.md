@@ -217,3 +217,4 @@ For problem 3, and a little for problem 1.
 - **It is the thread that counts, not whom one waits for.** If each thing meets the others in order and nothing else waits, one thing can meet all first, and even shares go to three to one, in every round (`a_star`). Lincoln's rule (d) is of that free kind.
 - **The price is a choice:** names and a first act, with no waiting for strangers (here), or no names, with waiting for strangers (step 302). Whether one can have neither is open.
 - **Which act is next** is told by the last act and the line: one of the two that have just acted goes on. That it comes is supplied.
+- **Step 310 rechecked here** (`Passing.lean` 5 and `EvenOnTheWay.lean` 45 theorems, axioms as logged; `PassingScan.py` as logged; `75a`, 30 judgments, each refused when flipped alone): each act waits for one act only, with which it shares a maker, and every share still goes to even.
