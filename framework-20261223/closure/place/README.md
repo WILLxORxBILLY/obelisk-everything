@@ -20,6 +20,7 @@ Runs 82 to 84 counted rings in one past. But a ring "round a link" hangs on what
 | Places by "who has both in the past"? | **No.** There is no row in it: small steps never lead far [Lean: `readers_no_row`] |
 | Places by "made from the same"? | **No.** In the whole, any two made things are 3 such steps apart at most [Lean: `whole_is_small`]. In one past, above its lowest layers, nothing is made from the same |
 | What then gives places? | **The start things.** Each thing stands where its start things are [Lean: `has_a_place`] |
+| What is "far"? | **The least number of acts that join the two, and one more** [Lean: `far`, and by hand] |
 | Why did our pasts have none? | Two linked pairs are four free start things. That is room for about four places (run 65) |
 | With room, are place and bend there together? | **Yes** [Program] |
 | Does each place get many pieces from depth? | **In one direction yes. In three directions no:** about one, at any depth [Program] |
@@ -46,6 +47,14 @@ What is made is a sum of start things. So no plain net has more places than the 
 **And each thing stands where its start things are.** All start things behind it hang together through the start, by fewer links than it has start things. [Lean: `has_a_place`] A thing of depth k has 2ᵏ of them at most. [Lean: `items_behind`]
 
 Take a start of points, with one start thing for each link between two neighbours. Two are other if they have one point in common. **Then each thing is a way from one point to another, and it means its two ends.** [Lean: `two_ends`, for any such net of points] In the row of four, [1, 2] and [3, 4] are alike in all but their place, and acts tell them apart. [.obl: G12, 2] Such a way answers at its ends and is silent in its middle. [.obl: G12, 4]
+
+### What is far?
+
+The framework session passed this on while the run was under way: with "joined by an act" for "next to", a past of two linked pairs has places, but nothing in it is far. Is distance a number of cuts, or a number of joining acts?
+
+**Of joining acts.** Let a thing join the points a and c, made by any acts in any order. Then there is a way from a to c of just as many start links as it has start things behind it. [Lean: `far`] So no fewer acts than the distance less one can join the two. And so many are enough: join the links of a shortest way one after the other. [Mine] So far is the least number of joining acts, and one more. With room it has no bound. With four free start things there are 15 meanings in all, so nothing can be far.
+
+**Not of cuts.** How many cuts ago two places parted is a tree again, and has no row in it (section 1). Two places next to each other can have parted at the first cut, if an old place stands between their links. [Mine]
 
 ## 3. Place and bend in one past
 
