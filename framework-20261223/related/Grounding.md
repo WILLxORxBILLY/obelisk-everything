@@ -939,6 +939,21 @@ The framework session's lead for step 244's open item. Step 252.
 
 ---
 
+### Run AP. Can any native operation give the literal action?
+
+The last signed question, left by steps 244 and 252. Step 256.
+
+**Collision.** Native runs read what words do to held things (244), and pasts hold the order (252). Is there another native way to the sign?
+
+**Report.**
+1. *An act never makes nothing, in any world.* [Lean: `UnmadeSign.act_never_nothing`, `made_never_nothing`]
+2. *The sign is the scalar of the loop word, so it is carried wholly by unmade terms: a thing with itself, or two silent things.* [Lean: `repeat_twins`, `chart_loop`, `braid_loop`, `holonomy_loop`; scan over 3,156 word pairs; `.obl` 83m]
+3. *A contact done twice: its acts make exactly the twins, which cancel; its value is the squares.* [Lean: `repeat_twins`]
+
+**Outcome.** Force: no native operation gives it, by the definition of the act. The supplied item is an act between silent things. The value stays native through comparisons.
+
+---
+
 ## Where each earlier result stands
 
 | Result | Register | In `.obl` | Supplied or outside |

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Step 256: where the literal sign lives</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#d6dbe4;--bg:#fbfbfd;--a:#b4461f;--b:#2f6f4f;--card:#fff}
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:24px;max-width:980px}
+h1{font-size:21px;margin:0 0 4px}p.sub{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+label{color:var(--mute);font-size:13px;margin-right:6px}select{font:inherit;padding:3px 6px;margin-right:12px}
+table{border-collapse:collapse;font-size:13px}td,th{border:1px solid var(--line);padding:3px 8px;text-align:left}
+.made{color:var(--b)}.un{color:var(--a)}#verdict{font-weight:600}
+</style></head><body>
+<h1>Step 256: the literal sign lives in products no act makes</h1>
+<p class="sub">A word of contacts is a sum of terms: one parent from each call, multiplied in order. A term is <span class="made">made</span> if each step joins the product so far to the next parent and the two are other: what acts do. An act never makes a thing that means nothing. The relative sign of two words is the scalar (meaning nothing) of their loop word, so it is carried only by <span class="un">unmade</span> terms.</p>
+<div class="card"><label>loop word</label><select id="loop">
+<option value="ee">a contact done twice: e e</option>
+<option value="chart" selected>the chart pair: f e f e (V = f e, U = e f)</option>
+<option value="braid">contacts sharing a parent: f e f e f e (V = f e f, U = e f e)</option>
+<option value="tri">step 236's triangle, e2 = x + z</option>
+<option value="tri2">step 236's triangle, e2 = x − z</option></select>
+<label>squares</label><select id="sq"><option value="1">+1 (the cover)</option><option value="-1">−1</option></select></div>
+<div class="card"><div id="sums"></div><div id="verdict"></div></div>
+<div class="card"><table id="tab"></table></div>
+<script>
+const L={ee:{n:2,w:[[[1,1],[2,1]],[[1,1],[2,1]]]},chart:{n:4,w:[[[4,1],[8,1]],[[1,1],[2,1]],[[4,1],[8,1]],[[1,1],[2,1]]]},
+ braid:{n:3,w:Array(3).fill([[[2,1],[4,1]],[[1,1],[2,1]]]).flat()},
+ tri:{n:3,w:[[[1,1],[4,1]],[[1,1],[2,1]],[[2,1],[4,1]],[[1,1],[2,1]],[[1,1],[4,1]],[[1,1],[2,1]],[[2,1],[4,1]],[[1,1],[2,1]]]},
+ tri2:{n:3,w:[[[1,1],[4,-1]],[[1,1],[2,1]],[[2,1],[4,1]],[[1,1],[2,1]],[[1,1],[4,-1]],[[1,1],[2,1]],[[2,1],[4,1]],[[1,1],[2,1]]]}};
+function bits(m,n){const r=[];for(let i=0;i<n;i++)if(m>>i&1)r.push(i);return r}
+function sgn(s,t,n,sq){let k=0;for(let i=0;i<n;i++)if(t>>i&1)for(let j=i+1;j<n;j++)if(s>>j&1)k^=1;if(sq<0)for(let i=0;i<n;i++)if((s>>i&1)&&(t>>i&1))k^=1;return k?-1:1}
+function other(u,v,n){let c=0;for(const i of bits(u,n))for(const j of bits(v,n))if(i!==j)c^=1;return c===1}
+const nm=m=>bits(m,4).map(i=>'x'+(i+1)).join('')||'nothing';
+const $=id=>document.getElementById(id);
+function render(){const {n,w}=L[$('loop').value],sq=+$('sq').value;let rows=[],madeSum={},uScalar=0,mScalar=0,count=0,made=0;
+ const rec=(k,ps,co)=>{if(k===w.length){let m=0,c=co,acc=null,ok=true;for(const p of ps){c*=sgn(m,p,n,sq);m^=p;if(acc===null)acc=p;else if(ok&&other(acc,p,n))acc^=p;else ok=false}
+  count++;if(ok){made++;madeSum[m]=(madeSum[m]||0)+c;if(m===0)mScalar++}else if(m===0)uScalar+=c;
+  if(rows.length<64)rows.push(`<tr><td>${ps.map(p=>nm(p)).join(' · ')}</td><td class="${ok?'made':'un'}">${ok?'made':'unmade'}</td><td>${nm(m)}</td><td>${c>0?'+':'−'}${Math.abs(c)}</td></tr>`);return}
+  for(const [p,a] of w[k])rec(k+1,ps.concat([p]),co*a)};rec(0,[],1);
+ const nz=Object.entries(madeSum).filter(([k,v])=>v!==0);
+ $('sums').textContent=`${count} terms, ${made} made. Made terms that mean nothing: ${mScalar}. The made terms add up to ${nz.length?nz.map(([k,v])=>v+'·'+nm(+k)).join(' + '):'zero (they cancel)'}. The scalar, all from unmade terms: ${uScalar}.`;
+ $('verdict').textContent=`So the sign is ${uScalar<0?'−1':'+1'}, carried wholly by products that no act makes.`;
+ $('tab').innerHTML='<tr><th>term</th><th>made?</th><th>means</th><th>value</th></tr>'+rows.join('')+(count>64?`<tr><td colspan="4">… ${count-64} more</td></tr>`:'')}
+['loop','sq'].forEach(id=>$(id).onchange=render);render();
+</script></body></html>
