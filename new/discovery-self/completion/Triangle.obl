@@ -1,0 +1,15 @@
+model Origin {
+ port [p,q]
+ compare = [2,1]
+}
+read a = [0,1,1]
+read b = [1,0,1]
+read c = other(a,b)
+read product = change(a,b)
+read unit = other(c,product)
+read zero = other(c,c)
+prove force(zero,0,unit,1)
+prove force(zero,0,product,"free")
+prove covers([a,b],product)
+law = derive([a,b],product)
+prove derive([a,b],product)
