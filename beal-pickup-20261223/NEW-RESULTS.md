@@ -3364,6 +3364,22 @@ do not rule partners out:
 - Ordering B searches by the product of the sampler's hit counts does not help: the found partners' short lists would
   have come 19th of 22 (47) and 11th of 24 (40).
 - 23 and 24 were not run. `b16_hunt_queue.sh m K_from K_to` resumes.
+- Resumed again on 1 January (`b16_hunt_queue2.sh`, which restarts a K at a given list: the order is deterministic):
+  - 34 at K = 10 is complete: no partner among its 461 short lists. The last 221 gave 218 "no partner in the window" and 3
+    time-outs; the first 240 were searched before outcomes were counted.
+  - 33 at K = 12: lists 21 to 100 of 232 searched, no partner (stopped).
+  - A rerun of the 22 undecided K = 14 searches with a 15-minute limit (`b16_hunt_rerun.py`) was stopped before its
+    first search ended; it decided nothing.
+- **Symmetric mode** (`b16_hunt_sym.py`). By the symmetric law (16c), symmetric pairs are impossible at 23, 30 (class 2)
+  and 24 (class 3) but possible at 26, 33 and 34. For a symmetric pair, A = 7·{0, ±a1, ±a2, ±a3} and B is fixed by its
+  pair counts and its number of zeros: 4 linear equations (count and the means of powers 2, 4, 6). The solver finds
+  the known symmetric partners at 39 and 71 in 0.1 and 2.2 s. Short lists failing the class laws at 2, 3 or 5 are
+  skipped (necessary conditions); B within 12 of A's span:
+  - 33: half-values up to 26. The class laws remove 3,374 symmetric short lists; of the rest, 49 + 185 have no partner
+    in the window and 11 timed out (from half-value about 20 on). No partner.
+  - 34: half-values up to 12. The class laws remove 212; 208 have no partner in the window. No partner.
+  - 26: not run in this mode.
+  - Timed-out searches are listed in `b16_hunt_undecided_m<m>.jsonl` (marked "symmetric").
 - The heuristic count of partners, X^(m − 21), grows slowly for the open lengths (exponent 2 to 13,
   against 19 and 26 for 40 and 47). This is consistent with their needing larger short lists than
   this hunt reached. It is a reading, not a proof.

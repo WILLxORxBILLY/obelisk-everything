@@ -27,6 +27,7 @@ def local_ok(A, m, p, budget, rng):
 
 if __name__ == "__main__":
     m, K, e, secs = map(int, sys.argv[1:5]); budget = int(sys.argv[5]) if len(sys.argv) > 5 else 3000
+    start = int(sys.argv[6]) if len(sys.argv) > 6 else 0   # skip short lists already searched (the order is deterministic)
     SPL3 = split3(m, 7)
     def comps(n, k):
         if k == 1: yield (n,); return
@@ -43,7 +44,7 @@ if __name__ == "__main__":
         key = min(u, r)
         if key in seen: continue
         seen.add(key); cands.append(key)
-    log = open(f"b16_hunt_m{m}_K{K}.out", "w")
+    log = open(f"b16_hunt_m{m}_K{K}.out" if start == 0 else f"b16_hunt_m{m}_K{K}_from{start}.out", "w")
     def say(s): print(s, flush=True); log.write(s + "\n"); log.flush()
     t0 = time.time()
     c1 = [u for u in cands if all(allowed_b([7 * x for x in u], m, p) for p in (2, 3, 5))]
@@ -55,6 +56,7 @@ if __name__ == "__main__":
     say(f"m={m} K={K}: {len(c2)} pass the local sampler at 3, 2, 5 (budget {budget}) ({time.time()-t0:.0f}s)")
     found = []; tally = {}
     for i, u in enumerate(c2):
+        if i < start: continue
         A = [7 * x for x in u]
         st, B = solve_B(A, m, min(A) - e, max(A) + e, secs)
         tally[st] = tally.get(st, 0) + 1
@@ -65,4 +67,4 @@ if __name__ == "__main__":
             json.dump({"m": m, "A": A, "B": B}, open(f"b16_hunt_found_m{m}.json", "w"))
             break
         if (i + 1) % 20 == 0: say(f"  {i+1}/{len(c2)} searched, none yet ({time.time()-t0:.0f}s)")
-    say(f"m={m} K={K}: B searched for {len(c2) if not found else i + 1} short lists, window e={e}, {secs}s each: {'FOUND' if found else 'none'}; outcomes {tally} ({time.time()-t0:.0f}s)")
+    say(f"m={m} K={K}: B searched for short lists {start + 1} to {len(c2) if not found else i + 1} of {len(c2)}, window e={e}, {secs}s each: {'FOUND' if found else 'none'}; outcomes {tally} ({time.time()-t0:.0f}s)")

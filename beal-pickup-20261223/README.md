@@ -21,6 +21,7 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 - `b16_symmetric_law.py`: the symmetric law, its exclusions and checks (section 16c).
 - `b16_lattice_general.py`, `b16_scan_general.py`, `b16_p7_general.json`, `b16_p7_state.json`, `b16_local7.py`, `lean/Collision37.lean`, `lean/B16SevenAll.lean`: pairs that are not symmetric; p = 7 down to 17 open lengths (section 19).
 - `joint-closure-20270101/` (theorem, `replay.py`, `replay.json`, `view.html`, `PLATE.svg`, `LEDGER-ENTRY.json`) and `lean/ReplacementRetrieval.lean`: joint primitive closure, replacement is not retrieval (section 43).
+- `b16_hunt_sym.py` (symmetric mode), `b16_hunt_queue2.sh`, `b16_hunt_rerun.py` (and `b16_hunt_sym_m<m>_*.out`): the hunt resumed (section 42).
 - `b16_hunt_pipeline.py`, `b16_hunt_fixedA.py`, `b16_hunt.py`, `b16_hunt_queue.sh` (and `b16_hunt_m<m>_K<K>.out`, `b16_hunt_found_m<m>.json`), `lean/B16SevenHunt.lean`: explicit partners, 40 and 47 (section 42).
 - `b16_open_local.py` (and `b16_open_local_m<m>.json`, `.out`, `b16_open_local_recheck.py`, `.out`): the seven open p = 7 lengths have no local obstruction (section 41).
 - `b16_m47_wooley_cert.py` (and `.out`, `.json`, `b16_m47_wooley_recheck.out`): length 47 is a collision length by Wooley's theorem; every hypothesis certified for one short list (section 40).
