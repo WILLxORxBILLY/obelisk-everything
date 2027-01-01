@@ -1,0 +1,42 @@
+# Three acts on one x. a, b, c are other to each other. x is other to a and c, and silent to b. `produce` is the making of two others: nothing if the two are silent, and nothing from nothing.
+model Three {
+  port [x, a, b, c]
+  compare = [[0, 1, 0, 1], [1, 0, 1, 1], [0, 1, 0, 1], [1, 1, 1, 0]]
+}
+read nothing = [bit(0), bit(0), bit(0), bit(0)]
+# both orders can be done to the end, and both mean the same
+abc = produce(produce(produce(x, a), b), c)
+cba = produce(produce(produce(x, c), b), a)
+g1 = other(abc, cba)
+read both_same = g1
+read first_way = abc
+read other_way = cba
+prove force([nothing], 0, both_same, 0)
+prove force([nothing], 0, first_way, "free")
+prove force([nothing], 0, other_way, "free")
+# b can not begin, and a can not follow c at once: these orders give nothing
+bac = produce(produce(produce(x, b), a), c)
+acb = produce(produce(produce(x, a), c), b)
+read b_first = bac
+read a_then_c = acb
+prove force([nothing], 0, b_first, 0)
+prove force([nothing], 0, a_then_c, 0)
+# the words stand to each other as the ports do
+word X = word("XI", "ZI", "IX")
+word A = word("XI")
+word M = word("XI", "ZI")
+word C = word("ZI")
+c1 = other(enact(enact(X, A), "sign"), enact(enact(A, X), "sign"))
+c2 = other(enact(enact(X, M), "sign"), enact(enact(M, X), "sign"))
+c3 = other(enact(enact(X, C), "sign"), enact(enact(C, X), "sign"))
+c4 = other(enact(enact(A, M), "sign"), enact(enact(M, A), "sign"))
+c5 = other(enact(enact(M, C), "sign"), enact(enact(C, M), "sign"))
+c6 = other(enact(enact(A, C), "sign"), enact(enact(C, A), "sign"))
+read off = [other(c1, 1), c2, other(c3, 1), other(c4, 1)]
+read off2 = [other(c5, 1), other(c6, 1), other(c5, 1), other(c6, 1)]
+prove force([nothing], 0, off, 0)
+prove force([nothing], 0, off2, 0)
+# and the two words are opposite. x comes first in both, so it is left out: the language takes three words in one act
+m = other(enact(enact(A, M, C), "sign"), enact(enact(C, M, A), "sign"))
+read minus = [m, m, m, m]
+prove force([nothing], 0, minus, 1)

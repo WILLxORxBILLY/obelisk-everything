@@ -1,6 +1,8 @@
-# Both orders can happen, or there is a minus. Never both.
+# Two acts leave no minus between their orders. Three can.
 
 Joint primitive closure, the Lincoln session's part. Agent-written, Jan 1, 2027 (UTC). Nothing outside this folder was changed, but for one entry in the shared ledger.
+
+> **Corrected the same day.** The first version (`3f8d14c51`) had the title "Both orders can happen, or there is a minus. Never both." That holds for two acts only. The Pusey session broke it with three acts ([step 282](../../framework-20261223/primitive-closure/README.md)). What it changes is in section 1 and in the tables below.
 
 **Read first:** [interactive page](atlas.html) · [plates](plates/) · [Lean](Closure.lean) · [audit](audit/AUDIT47.md) and [its Lean](Audit47.lean) · [native files](native/) · [replay](#replay)
 
@@ -15,14 +17,19 @@ Joint primitive closure, the Lincoln session's part. Agent-written, Jan 1, 2027 
 
 **No.** Three separate reasons.
 
-### 1. A native minus stands only between two orders that can not both happen
+### 1. Two acts never leave a native minus between two orders that can both happen. Three can, and that is not forced
 Let a and v act on one thing x, in either order.
 - **If both orders are allowed, the two native words are equal.** No minus. [`Audit47.two_orders_no_minus`]
 - **If a and v are other to each other, the words would be opposite. But then not both orders are allowed.** [`Audit47.not_both_allowed`]
 
 *Why.* After a has acted, x has become x + a. If a and v are other, v is now silent to it, for B(x + a, v) = B(x, v) + B(a, v) = 1 + 1 = 0.
 
-So the minus of the contact proofs does not come from native making. It comes from the literal sum (x + y)/√2, which those proofs state as a condition. That is the missing act. On Origin's two real squares the actors are silent to each other, so the two orders have one native word there [`native/Square8.obl`, `native/Square6.obl`]. A whole lap leaves only the squares of the two actors, and nothing of the order [`Audit47.a_lap`]; on the star below that is +1.
+**Three acts can** [Pusey session: `ThreeHits.one_way_or_the_other`, step 282; written again here in `native/Three.obl` and `replay.py`]. Let a, b, c be other to each other, and x other to a and c and silent to b. Then a, b, c and c, b, a can both be done. Both end at the same meaning. The words are opposite.
+- *On the real rank-eight square:* from 39, the acts 14, 11, 32 go 41, 34, 2. The acts 32, 11, 14 go 7, 12, 2.
+- *When:* just when the actors have an odd ring. If they fall in two colours, and only different colours are other, no number of acts leaves a minus. [Step 282. Checked here with separate code, on all 52 graphs of one to five actors, each actor up to two to four times.]
+- *It is a possibility, not a must.* Nothing forces such a ring to be there, or both orders to come.
+
+So with two acts the minus of the contact proofs comes from the literal sum (x + y)/√2, which those proofs state as a condition. With three acts a native minus needs no sum. On Origin's two real squares the actors are silent to each other, so the two orders have one native word there [`native/Square8.obl`, `native/Square6.obl`]. A whole lap leaves only the squares of the two actors, and nothing of the order [`Audit47.a_lap`]; on the star below that is +1.
 
 ### 2. Where a native minus does stand, nothing native depends on it
 It stands inside one making: [u, v] is minus [v, u]. Both can be there.
@@ -56,7 +63,7 @@ The second row is the handoff's discriminator. It was checked before by Origin, 
 | | Makers stay (H2) | Acts change things in place (F18) |
 |---|---|---|
 | Who acted, who came first | free | who acted may be kept; who came first may not |
-| A minus | inside a making only | the sum-lift, with its signs kept on reuse |
+| A minus | inside a making; between orders of three or more acts, if the actors have an odd ring | an odd ring of actors; or the sum-lift, with its signs kept on reuse |
 | Something hangs on it | a rule that asks who was first | a route, a recombining, and no record of which came first |
 | It happens | "it goes on", and a rule on what may not wait | a promise that it is done |
 
@@ -67,10 +74,10 @@ H2 is one of Billy's earlier choices and is used as a hypothesis. So are the sum
 ## Derived, supplied, countermodel, open
 | | |
 |---|---|
-| **Derived** | both orders or a minus; the twin worlds; which signs need no reference; what may be kept |
+| **Derived** | for two acts, both orders or a minus; the twin worlds; which signs need no reference; what may be kept |
 | **Supplied** | makers that stay (H2); the sum-lift, its signs on reuse, the route, the recombining; a rule that asks; that it goes on |
-| **Countermodels** | the world with a making turned round; the world that stops; the two orders on the real rank-eight square |
-| **Open** | whether the list above is the least; whether anything native can do the sum; what sees to the same signs on reuse |
+| **Countermodels** | three acts round an odd ring (step 282), against the first title of this page; the world with a making turned round; the world that stops; the two orders on the real rank-eight square |
+| **Open** | whether the list above is the least; whether the native minus of an odd ring can be read by anything native, when the value that is held tells the order; for the sums, what sees to the same signs on reuse |
 
 ## The handoff's list of controls
 | Asked for | Where |
@@ -83,7 +90,7 @@ H2 is one of Billy's earlier choices and is used as a hypothesis. So are the sum
 | substituted source that looks the same | the twin worlds, `no_sign_without_asking` |
 | no-action world | `four_worlds` |
 | silent, mixed and all-other cross matrix | `native/Cross.obl`, all sixteen |
-| opposite signed words | `native/Encounter.obl`, `native/Orders.obl` |
+| opposite signed words | `native/Encounter.obl`, `native/Orders.obl`, `native/Three.obl` |
 | a shared causal ledger with prices; PairFold; the 512-phase record | **not done here** |
 
 ## Measure, one remark
@@ -96,10 +103,15 @@ In a whole level just half of the made things of each meaning have each sign, si
 - What two pairs make, compared, is the sum of the four cross comparisons, and where it is other the pattern is mixed: step 232. Also there: which starts can carry the sum-lifts' minus at all (those that link their pairs), and that a reference must keep the parents. That fits what is found here: the parents, who acted, may be kept.
 - A record of which way against a shown sign, and the eraser: W. Wootters and W. Zurek (1979), M. Scully and K. Drühl (1982). [Both exist as named, checked against OpenAlex. What they say is from memory.]
 
-**New, as far as we found:** both orders or a minus; `needs_no_reference` as an "if and only if"; the twin worlds for every law that treats the makers alike; that the handoff's held value is the record that hides the sign; which of the round 46 rules ask who was first.
+**New, as far as we found:** for two acts, both orders or a minus; `needs_no_reference` as an "if and only if"; the twin worlds for every law that treats the makers alike; that the handoff's held value is the record that hides the sign; which of the round 46 rules ask who was first.
 
 ## What the audit changed
-My first version said that two of the demands exclude each other: to keep the origin, and to show the sign. That was wrong. It mixed up *who acted* with *who acted first*, and the order inside a making with the order of two acts. It also said that the gate's bit makes the kept values differ. They differ since the actors differ. The audit found `two_orders_no_minus`, which is the main result now.
+My first version said that two of the demands exclude each other: to keep the origin, and to show the sign. That was wrong. It mixed up *who acted* with *who acted first*, and the order inside a making with the order of two acts. It also said that the gate's bit makes the kept values differ. They differ since the actors differ. The audit found `two_orders_no_minus`.
+
+## What changed after publishing
+The audit and I both took `two_orders_no_minus` for more than it is. It is right for two acts, and we wrote it as if it held for native making as such. Three acts break that (step 282). Also wrong for that reason: "the minus of the contact proofs does not come from native making", said without "for two acts". The Lean files are unchanged but for one line of the header of `Closure.lean`. The audit in `audit/` is left as it was written.
+
+The test for receipts still stands, and it bites on the three acts too: the square's handoff then holds 34 after one order and 12 after the other. So while that value is held and left alone, the native minus can not show by recombining either [`one_or_the_other`; numbers from `replay.py`].
 
 ## Limits
 - Exact algebra and finite native runs. No claim that any device does this.
@@ -120,7 +132,7 @@ It checks the hashes, builds the Lean files on those in `framework-20261223/chec
 |---|---|
 | `Closure.lean` | the theorems of this session, core Lean |
 | `Audit47.lean`, `audit/` | the audit by a separate agent, what it proved, its small script, and the claims as they stood before |
-| `native/*.obl`, `gen.py` | six native files and their generator; `native/source/` holds Origin's two tables |
+| `native/*.obl`, `gen.py` | seven native files and their generator; `native/source/` holds Origin's two tables |
 | `replay.py`, `data.json` | exact replay, no code shared with the Lean; the numbers of the page |
 | `atlas.html` (from `atlas.in.html`), `check_atlas.js` | the page, and a test that works every control |
-| `plates/`, `plates.py` | seven static plates |
+| `plates/`, `plates.py` | eight static plates |

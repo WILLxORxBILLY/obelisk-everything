@@ -1,7 +1,7 @@
 """Exact replay, integers only. Shares no code with Closure.lean. Writes data.json for the atlas."""
 import json,random,re
 from collections import Counter
-from itertools import combinations,product
+from itertools import permutations, combinations,product
 from pathlib import Path
 H=Path(__file__).resolve().parent
 rnd=random.Random(47)
@@ -140,4 +140,36 @@ print('9. two acts on one thing: both orders can be done in',both,'cases, a minu
 for s in (1,-1):
     f=found(0,1,s); q={(c,d):f[c,0]+(-1)**d*f[c,1] for c in (0,1) for d in (0,1)}; assert all(bool(q[c,d])==((c==d)==(s==1)) for c,d in q)
 print('10. route and left-over recombined together: they agree for the same word, and differ for the opposite one')
+# 11. three acts and more: an odd ring of actors, or no minus. Every graph of one to five actors, every way a target can stand to them, every allowed run with each actor at most so often
+def signs(n,A,cap):
+    got=0
+    for r in range(1<<n):
+        seen={((0,)*n,0)}; todo=list(seen)
+        while todo:
+            c,s=todo.pop(); b=r
+            for i in range(n):
+                if c[i]&1: b^=A[i]
+            for i in range(n):
+                if b>>i&1 and c[i]<cap:
+                    k=(c[:i]+(c[i]+1,)+c[i+1:],s^(sum(c[j] for j in range(i+1,n) if A[i]>>j&1)&1))
+                    if k not in seen: seen.add(k); todo.append(k)
+        got+=any((c,1-s) in seen for c,s in seen)
+    return got
+ring=two=0
+for n,cap in ((1,3),(2,4),(3,3),(4,2),(5,2)):
+    E=list(combinations(range(n),2)); known=set()
+    for e in product((0,1),repeat=len(E)):
+        L=[x for x,b in zip(E,e) if b]; key=min(tuple(sorted(tuple(sorted((p[i],p[j]))) for i,j in L)) for p in permutations(range(n)))
+        if key in known: continue
+        known.add(key); A=[sum(1<<j for j in range(n) if (min(i,j),max(i,j)) in L) for i in range(n)]
+        colours=any(all((m>>i^m>>j)&1 for i,j in L) for m in range(1<<n)); assert (signs(n,A,cap)>0)==(not colours); two+=colours; ring+=not colours
+print('11. more acts, on all graphs of one to five actors:',ring,'have an odd ring and each can leave a minus;',two,'have two colours and none does')
+B=real(8); way={}
+for w in ((14,11,32),(32,11,14)):
+    z=39; path=[z]
+    for g in w: assert B(z,g); z^=g; path.append(z)
+    way[w]=path
+p,q=way.values(); G=[[B(i,j) for j in (39,14,11,32)] for i in (39,14,11,32)]; a=word(G,(((0,1),2),3)); b=word(G,(((0,3),2),1)); assert p[-1]==q[-1] and a[1]==b[1] and a[0]!=b[0]
+lap=word(G,(((((( 0,1),2),3),1),2),3)); assert lap==(1,1)
+print('11. rank eight, target 39:','; '.join(' then '.join(map(str,w))+' goes '+', '.join(map(str,x)) for w,x in way.items()),'| same end, opposite words | held at the end',p[-2],'or',q[-2],'| 14, 11, 32 done twice comes back to 39 with -1')
 (H/'data.json').write_text(json.dumps(dict(patterns=rows,squares=sq),separators=(',',':'))+'\n')
