@@ -1,5 +1,7 @@
 # 13 · What survives the encounter?
 
+[Illustrated report · 11 pages](Notes.pdf) · [Print source](print.py)
+
 [Square theorem](Square.md) · [Signed and anchored effects](Effect.md) · [Joint price](Price.md) · [Shared proof and cost ledger](Ledger.md) · [Offline lab](lab.html) · [Replay](verify.sh) · [Previous checkpoint](../12/README.md)
 
 **Ground in Obelisk research** continues 560c721dd under [the assigned handoff](https://github.com/WILLxORxBILLY/obelisk-everything/blob/20f037ea12ac5a8a34aeb5f2e763295319472c98/new/joint-acquisition-frontier/NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md#L89-L94). The evidence ledger links to the common proofs and records the boundaries of each transfer. This branch does not edit historical material.
@@ -28,3 +30,5 @@
 Run **bash verify.sh** here after fetching the pinned commits. Use the [parent toolchain and build notes](../README.md), Python 3.12 with Playwright and system Chromium, Node, Cargo with the locked crates, and LEAN36 set to the absolute Lean 4.36.0 executable. The source bundle requires Git objects for the related branches. The verification runs both original JavaScript enumerators, all four Python calculations and their file comparisons, the Lean lemmas, the Markdown audit, both generated trials and [native replay](../replay.py) including individual inversions, and the figure checks. For the arithmetic alone run python3 -I prices.py from this directory and compare stdout with prices.json.
 
 The rebuild uses the pinned Rust interpreter with the published stand-in core. As in checkpoint 12, certificate rechecking removes the single unused unavailable StandardComplexity import. Twenty imported modules are rebuilt per fixture. The two checked certificates contain 58 and 290 statements. The positive acted domain, replacement and stop labels are explicit fixture inputs. These are executable grade and finite derivability controls. No physical occurrence, fresh noise, signed instrument or phase comparison is implemented by them.
+
+To regenerate the reading edition run **python3 -I print.py Notes.pdf** after the plots. This uses Pandoc, Inkscape, XeLaTeX with Liberation and DejaVu fonts, and links to the verified proof commit 281b48bcb. PDF metadata can vary across builds.
