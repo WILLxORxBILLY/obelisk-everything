@@ -167,7 +167,7 @@ out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" bash "$FW/closure/near-r
 report "closure/near-rule/replay.sh (Ellis run 77: a near rule that meets the law)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" bash "$FW/closure/links/replay.sh" 2>&1); rc=$?
 report "closure/links/replay.sh (Ellis run 78: who still acts after a cut)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
-out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$WORK/mathproj/mathlib" bash "$FW/closure/settle/replay.sh" 2>&1); rc=$?
+out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/settle/replay.sh" 2>&1); rc=$?
 report "closure/settle/replay.sh (Ellis run 79: the cutting act settles only the thirds it cuts)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(LEAN="$(command -v lean)" OBL="$OBL" bash "$FW/coherent-source/replay.sh" 2>&1); rc=$?
 report "coherent-source/replay.sh (step 232, Maldacena session)" $rc "$(echo "$out" | tail -1)"
