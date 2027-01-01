@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk 23 · When a shared column changes the answer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.46 system-ui;color:#143447;background:#f3f7f7;font-variant-numeric:tabular-nums}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:6px 2%;background:#0b2e3e;color:white;align-items:center}nav b{font-size:14px;margin-right:10px}
+button,select{padding:6px 9px;border-radius:4px;min-height:32px;color:inherit;font:inherit;font-size:14px;border:1px solid #97aeb7;background:white;cursor:pointer}button:hover{outline:2px solid #fead61}
+nav button{background:transparent}nav button[aria-pressed=true]{background:#d8eeee;color:#0a3345}
+iframe{width:100%;height:calc(100dvh - var(--h,52px));border:0;display:block}[hidden]{display:none!important}
+main{max-width:1340px;margin:auto;padding:18px 2%}h1{font:normal clamp(26px,4vw,44px)/1.1 Georgia;margin:.15em 0}h2{font-size:20px;margin:4px 0 10px}p{margin:9px 0;font-size:15px;max-width:96ch}section{border:1px solid #cadadd;background:white;border-radius:6px;padding:16px;min-width:0}.grid{display:grid;grid-template-columns:1fr 1.18fr;gap:14px;align-items:start}.stack{display:grid;gap:14px;min-width:0}a,summary{color:#086071}summary{cursor:pointer;font-weight:600;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:center}th,td{padding:5px 3px;border-bottom:1px solid #d8e1e5}th{font-weight:600}td.on,.on{background:#0f6c76;color:white}code{font-size:15px}td button{width:100%}button[aria-pressed=true]{background:#d7edef;border-color:#125b67;color:#103445}.answer{background:#edf5f5;padding:12px;border-left:3px solid #0e616b;margin:10px 0}.muted{color:#466170;font-size:14px}
+.bar{background:#e2eaef;height:12px;display:block}.bar i{background:#106579;height:12px;display:block}.scale{display:flex;justify-content:space-between}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}.off{background:#f1f5f6}#lanes td{padding:4px 2px}#lanes button{font:14px monospace}#lanes td:nth-child(n+3){font-family:monospace}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.cell{background:#eef3f4;text-align:center;padding:6px 1px;font-size:14px}.cell b{display:block}.diff{background:#f8e5c8;color:#673719}.src{margin:10px 0;font-size:14px}#part tr.s{background:#fae5c2}
+@media(max-width:890px){.grid{grid-template-columns:1fr}section{padding:10px}.row{grid-template-columns:1fr 1fr}nav b{margin:0}nav button{font-size:13px;padding:5px}nav{gap:4px}}
+@media(max-width:490px){td,th{font-size:12px;padding:4px 1px}#lanes td,#lanes th{font-size:11px}#lanes button{padding:3px;font-size:12px}section{padding:7px}nav b{display:none}code{font-size:12px}p{font-size:14px}}
+</style>
+<nav><b>OBL 23</b><button onclick="view(0)">One controller</button><button onclick="view(1)">Shared columns</button><button onclick="view(2)">Pairs only</button><button onclick="view(3)">Moving actor</button></nav>
+<iframe id="finite" title="Original 85-state collision and repair"></iframe>
+<main id="block" hidden>
+<h1>What the next block can still detect</h1>
+<p>Each lane takes one of two complete words. Their terminal grades and signs agree. Change a lane to see the new column, then commit the block to see what survives. All eight paid positions contribute. E changes no rank.</p>
+<div class="grid"><div class="stack"><section>
+<h2>1 · Choose real histories</h2>
+<div class="controls"><label>Variable lanes <select id="b"></select></label><button onclick="reset()">Restore example</button><button onclick="load([])">Clear past</button></div>
+<p>The fixed last lane follows the zero word. A filled cell is a 1 from comparison with A. Select a word to toggle it.</p>
+<table id="lanes"></table><div id="symbol" class="answer"></div>
+<div class="controls"><button onclick="commit()">Commit and advance</button><button id="undo" onclick="past.pop();draw()">Undo last block</button></div>
+<div id="story"></div>
+</section>
+<section><h2>2 · New directions per paid hit</h2><div id="gain"></div><p>Gains are binary rank increments, in paid order. They are measured against all earlier receipts in the same service. The fixed first block already contributes rank 1 or 4.</p>
+<details><summary>Eight root readings per lane</summary><p>Decimal eight-bit masks, low bit at root 0. Each column stacks one mask from each lane.</p><div id="full"></div></details></section></div>
+<div class="stack"><section><h2>3 · The update on the stored bits</h2>
+<div id="D"></div><p>Each matrix is a projection. A 1 marks a coefficient present in that row. The input vector lists the first comparisons, from lane 0 down. A zero remainder means the block adds no direction.</p></section>
+<section><h2>4 · Memory and formation</h2><div id="bill"></div>
+<p>Bit counts are for a saturated cut with another block available. The triangular implementation pays the listed number of products. The interval applies to canonical state outputs, raw state and comparison inputs, and a shared XOR/product circuit.</p>
+<details><summary>All computed sizes</summary><div id="sizes"></div></details></section></div></div>
+<p class="src">Exact finite computations, with no sampling. These actions are a digital model of synchronized offers. They do not establish a physical clock or that an event occurred. <a href="@ROOT@STREAM.md">Proof</a> · <a href="@ROOT@contacts.json">Native traces</a> · <a href="@ROOT@stream.py">Transducer</a></p></main>
+<main id="pair" hidden><h1>How a future pair distinguishes two pasts</h1>
+<p>Eight variable lanes and one fixed lane. In this order, 16 pair slots have passed and 12 remain. The remaining graph has a five-lane component. All 52 ways of grouping those five lanes occur at the cut.</p>
+<div class="grid"><section>
+<h2>Choose two groupings at the cut</h2><p>Labels in each row identify a group, with no numerical distance. Lanes in the same group have already been joined through a common center.</p>
+<div class="controls"><label>Left <select id="l"></select></label><label>Right <select id="r"></select></label></div>
+<div id="sets"></div><div id="witness" class="answer"></div>
+<p>Different groupings use different earlier stars. The same next offer sequence must work on both. The highlighted pair gives the first unequal gain on the chosen test.</p>
+<details open><summary>Past offers, in slot order</summary><div id="edges"></div></details></section>
+<section><h2>Common continuation</h2><p>Select sends AACBEBDDC on both lanes of the first distinguishing pair. All other lanes and all Zero slots use CBAAEBDDC. In this example every pair on the five lanes remains available.</p><div id="part"></div><p>With the fixed diagonal removed, the cut rank is <b id="rank"></b> dimensions. A selected pair merges two components exactly when the first A reading gains one direction. Both paths are legal. Equal groupings have no separating pair.</p>
+<a href="@ROOT@PAIRS.md">All-order proof</a> · <a href="@ROOT@graph.json">Exact order and all stars</a> · <a href="@ROOT@graph.py">Generator</a></section></div></main>
+<main id="moves" hidden><h1>Which distinctions survive the next offer?</h1>
+<p>The moving actor is the offered letter turned by a fixed profile. Compare its product with the new grade against all eight roots. At the installed profile 128, distinct intersections can give the same answers forever.</p>
+<div class="grid"><div class="stack"><section><h2>1 · Change the turning profile</h2>
+<div class="controls"><label>Eight-bit mask p <select id="probe" onchange="probeCase()"></select></label><button onclick="$('probe').value='128';probeCase()">Installed root</button></div>
+<div id="counts"></div><p id="range"></p>
+<p class="muted">Exact counts over the full set of 256 mathematical profiles. No probability is assigned. Changing p here affects only this panel.</p></section>
+<section><h2>2 · Replay the installed root</h2>
+<div class="controls"><label>Pair <select style="max-width:100%" id="example" onchange="paths()"><option>Different lines, same answers</option><option>First old collision</option><option>Why both taps are forced</option></select></label></div><div id="paths"></div>
+<p>F and Q are old and repaired state IDs. L lists masks in the intersection of past and future spans. Refusal holds the state. The remaining successful suffix is compulsory.</p>
+</section></div>
+<div class="stack"><section><h2>3 · How many pasts look identical?</h2>
+<p>In a separate experiment with synchronized lanes, permit every past, then require lanes to act one at a time in order. Each row counts the distinct subspaces giving exactly that gain string.</p>
+<div class="controls"><label>Variable lanes <select id="chain" onchange="flagView()"></select></label></div><div id="summary"></div>
+<div id="chart"></div><p class="muted">Bars start at zero and scale linearly. Bit 1 means a new direction. A zero fixes a pivot in the past subspace. Neither rank nor the size of a class is a likelihood.</p>
+</section></div></div>
+<p class="src"><a href="@ROOT@MOVING.md">Proof</a> · <a href="@ROOT@moving.json">Profiles and cases</a> · <a href="@ROOT@Update.obl">105-product update</a> · <a href="@ROOT@flags.json">Exact classes</a></p></main>
+<script>
+const $=s=>document.getElementById(s),F=$('finite'),panels=[F,$('block'),$('pair'),$('moves')],D=@DATA@
+F.srcdoc=@FINITE@
+new ResizeObserver(()=>document.body.style.setProperty('--h',document.querySelector('nav').offsetHeight+'px')).observe(document.querySelector('nav'))
+function view(i){panels.forEach((x,j)=>{x.hidden=j!==i;document.querySelectorAll('nav button')[j].setAttribute('aria-pressed',j===i)});scrollTo(0,0)}
+const seq=n=>Array.from({length:n},(_,i)=>i),bit=(v,j)=>v>>j&1,vec=(x,b)=>seq(b).map(i=>bit(x,i)),arr=u=>u.map(x=>'<td>'+x+'</td>').join(''),tr=l=>'<tr>'+arr(l)+'</tr>',head=l=>'<tr>'+l.map(x=>'<th>'+x+'</th>').join('')+'</tr>'
+function gain(D,x){let v=0;D.forEach((u,i)=>{if(bit(x,i))v^=u});return [D.map(u=>u&v&-v?u^v:u),v]}
+let b=3,x,past=[]
+function load(a){past=a;draw()}
+function reset(){b=+$('b').value;x=6;load([3,5])}
+function commit(){past.push(x);draw()}
+function table(u){return '<table>'+u+'</table>'}
+function cells(v){return v.map(a=>'<td class="'+(a?'on':'off')+'">'+a+'</td>').join('')}
+function draw(){
+ const R=seq(b+1),w=R.map(i=>bit(x,i)),g=seq(8).map(i=>i+1)
+ $('lanes').innerHTML=head(['Lane','Word',...g])+R.map(i=>`<tr><td>${i===b?'Fixed':i}</td><td>${i===b?'<code>'+D.words[0]+'</code>':'<button onclick="x^='+2**i+';draw()">'+D.words[w[i]]+'</button>'}</td>${cells(D.bits[w[i]])}</tr>`).join('')
+ $('full').innerHTML=table(head(['Lane',...g])+R.map(i=>tr([i===b?'Fixed':i,...D.raw[w[i]]])).join(''))
+ let P=seq(b).map(i=>1<<i),r=0
+ for(const z of past){const [B,v]=gain(P,z);P=B;r+=+(v!==0)}
+ const [Q,v]=gain(P,x),k=+(v!==0)
+ $('undo').disabled=!past.length
+ $('symbol').innerHTML=`First comparison mask <b>${x}</b> · ${k?'new direction':'already in the span'}`
+ $('story').textContent='Committed masks after initialization · '+(past.join(', ')||'none')
+ const row=(label,u,m)=>'<tr><td>'+label+'</td>'+cells(u)+'<td>'+m+'</td></tr>'
+ $('gain').innerHTML=table(head(['Probe',...g,'Rank after'])+row('A',[k,0,0,0,0,0,0,0],1+r+k)+row('8 roots',[k,k,0,0,0,0,0,0],4+2*r+2*k))
+ const col=(A,i)=>cells(A.map(c=>bit(c,i)))
+ $('D').innerHTML=table(`<tr><th colspan="${b}">Before D</th><th>x</th><th>Dx</th><th colspan="${b}">After</th></tr>`+seq(b).map(i=>'<tr>'+col(P,i)+arr([w[i],bit(v,i)])+col(Q,i)+'</tr>').join(''))+`<div class="answer">Variable rank <b>${r} → ${r+k}</b> of ${b} dimensions</div>`
+ const t=D.levels[b-1]
+ $('bill').innerHTML=`<p><b>${t.states}</b> possible subspaces at saturation</p>`+table(head(['Quantity','Value','Unit'])+tr(['Exact minimum memory',t.bits,'bits'])+tr(['Triangular storage',t.register,'bits'])+tr(['Proved interval',t.bits+' – '+t.paid,'products'])+tr(['Emitted update',t.paid,'products']))
+}
+$('sizes').innerHTML=table(head(['Lanes','Min bits','Stored bits','Products'])+D.levels.map(t=>tr([t.b,t.bits,t.register,t.paid])).join(''))
+$('b').innerHTML=[3,4,5,6,7,8].map(x=>'<option>'+x+'</option>').join('')
+$('b').onchange=reset;reset()
+const G=D.graph, sides=['l','r'],pairName=e=>seq(G.n).filter(i=>bit(e,i)).join('–')
+function split(){
+ const P=sides.map(s=>+$(s).value),cards=P.map(i=>G.partitions[i])
+ const T=G.edges.slice(G.cut)
+ function acts(v,e){return G.choices[v].includes(e)}
+ const dec=(j,e)=>{let v=0;for(const f of G.choices[P[j]])v|=f
+ const [a,b]=seq(G.n).filter(i=>bit(e,i));return cards[j][a]!==cards[j][b]}
+ const y=T.find(e=>e<32&&dec(0,e)!==dec(1,e))
+ $('sets').innerHTML=table(head(['Lane',...G.S])+tr(['Left',...cards[0]])+tr(['Right',...cards[1]]))
+ $('witness').innerHTML=y?`Pair <b>${pairName(y)}</b> · left gain <b>${+dec(0,y)}</b> · right gain <b>${+dec(1,y)}</b>`:'Same partition. All continuation answers agree.'
+ $('edges').innerHTML=table(head(['Slot','Pair','Left','Right'])+G.edges.slice(0,G.cut).map((e,i)=>tr([i+1,pairName(e),...P.map(v=>acts(v,e)?'Selected':'Zero')])).join(''))
+ $('part').innerHTML=table(head(['Slot','Pair','Offer','Left gain','Right gain'])+T.map((e,i)=>'<tr class="'+(e===y?'s':'')+'">'+arr([1+i+G.cut,pairName(e),e===y?'Select':'Zero',...P.map((_,j)=>e===y?+dec(j,e):0)])+'</tr>').join(''))
+ $('rank').textContent=G.rank
+ return y||0
+}
+sides.forEach((s,i)=>{$(s).innerHTML=G.partitions.map((p,j)=>'<option value="'+j+'">'+p.join(' ')+'</option>').join('');$(s).selectedIndex=i;$(s).onchange=split})
+const M=D.moving
+function probeCase(){
+ const [q,l,k]=M.probes[+$('probe').value]
+ $('counts').innerHTML=table(head(['Quantity','Count','Unit'])+tr(['Exact continuation',q,'states'])+tr(['Keep the intersection',l,'states'])+tr(['Largest grade fibre',k,'states'])+tr(['Minimum at fixed grade',Math.ceil(Math.log2(k)),'private bits']))
+ $('range').textContent=M.probes.filter(t=>t[0]<t[1]).length+' profiles overcount with intersections. '+M.probes.filter(t=>t[2]>16).length+' require five bits.'
+}
+$('probe').innerHTML=seq(256).map(i=>'<option>'+i+'</option>').join('')
+$('probe').value='128';probeCase()
+function paths(){
+ const i=$('example').selectedIndex
+ const [ids,offers]=[[[27,41],'CDC'],[[6,20],'DDC'],[[7,21,157],'DC']][i]
+ const rows=ids.map(j=>tr([j,M.P[j],M.F[j],M.q[j],'{'+M.L[j].join(', ')+'}'])).join('')
+ let J=ids.slice(),steps=''
+ for(const a of offers){
+  const k='ABCDE'.indexOf(a)
+  const y=J.map(j=>M.inc[j][k])
+  const u=J.map(j=>M.N[j][k]),h=J[0]===u[0]?'Denied':M.h[u[0]]
+  steps+='<tr class="'+(new Set(y).size>1?'diff':'')+'">'+arr([a,h,...y])+'</tr>'
+  J=u
+ }
+ $('paths').innerHTML=table(head(['Row','Prefix','F','Q','L'])+rows)+'<br>'+table(head(['Offer','Mask',...ids.map(j=>'Gain '+j)])+steps)+'<div class="answer">'+[
+ 'C alone is denied. After D, both spans already contain 67. These two pasts can share one state.',
+ 'The same old state gives opposite gains on the first D. The records must split.',
+ 'Each nonzero line must separate from row 7. Testing both 67 and 227 also separates rows 21 and 157, which give identical future answers.'][i]+'</div>'
+}
+paths()
+function flagView(){
+ const b=+$('chain').value,T=Object.entries(D.flags[b]).sort(([x],[y])=>x.localeCompare(y)),n=T.reduce((s,[w,z])=>s+z,0),m=Math.max(...T.map(t=>t[1]))
+ $('summary').innerHTML=`<div class="answer"><b>${n}</b> intersections · <b>${T.length}</b> legal classes · <b>${b}</b> bits</div>`
+ $('chart').innerHTML=table(head(['Gains','<div class="scale"><span>0</span><span>Subspaces</span><span>'+m+'</span></div>','Count'])+T.map(([w,z])=>tr(['<code>'+w+'</code>',`<span class="bar"><i style="width:${100*z/m}%"></i></span>`,z])).join(''))
+}
+$('chain').innerHTML=seq(6).map(i=>'<option>'+(i+1)+'</option>').join('')
+$('chain').value='4';flagView()
+split();view(0)
+</script></html>
