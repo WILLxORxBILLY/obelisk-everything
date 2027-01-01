@@ -1,0 +1,16 @@
+model Origin {
+ port [p,q]
+ compare = [2,1]
+}
+read early = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+read available = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+read target = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+read zero = other(early,early)
+read bothok = change(early,available)
+prove force(zero,0,other(bothok,target),0)
+prove force(early,1,target,"free")
+prove force(available,1,target,"free")
+refute covers(early,target)
+refute covers(available,target)
+prove covers([early,available],target)
+prove derive([early,available],target)
