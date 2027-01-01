@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PairFold · Three contracts</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f2ec;color:#102e40;margin:0 auto;padding:22px 3%;max-width:1080px;font:17px/1.5 system-ui}h1{font:600 clamp(32px,5vw,56px) Georgia;margin:8px 0}h2{font:600 26px Georgia;margin:0 0 12px}small{letter-spacing:.14em;font-weight:700;color:#006960}section{background:white;margin:30px 0;border-top:3px solid #19394b;padding:18px}button,select{font:inherit;border:1px solid #98aaa9;background:#f9fcfb;color:#12384a;border-radius:5px;padding:4px 9px;cursor:pointer}button:hover{background:#cef2ec}nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}button{margin-left:auto}svg{display:block;width:100%;height:auto}p{max-width:80ch}output{color:#006960;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:700px){.chart{overflow-x:auto}svg{min-width:700px}section{padding:10px}}
+</style>
+<small>OBELISK &nbsp; / &nbsp; EXPERIMENT 13</small>
+<h1>What survives the encounter?</h1>
+<p>A grade comparison can reveal a route. Its result alone cannot certify who took it or which signed operation occurred. Explore the distinction on the two original banks.</p>
+<section><h2>1 &nbsp; The four parent grades</h2>
+<nav><label>Rank <select id="rank"></select></label><label>Support <select id="mask"></select></label><button data-id="marks">Save SVG</button></nav>
+<div id="marks" class="chart"></div><output id="why"></output>
+<p>The two mounted choices use the same square. The other 16 examples are independent charts on the chosen bank. A line denotes a positive comparison. Counts range over all sign assignments and both orders in the formal lift.</p></section>
+<section><h2>2 &nbsp; Memory after a paid encounter</h2>
+<nav><label>Duty <select id="duty"></select></label><label>Historical lag <select id="lag"></select></label><label>Copies <select id="stock"></select></label><label>Bits <select id="bits"></select></label><button data-id="price">Save SVG</button></nav>
+<div id="price" class="chart"></div><output id="bound"></output>
+<p>Each line requires prior authentication and access to everything it promises. The horizontal axis excludes the payload. A new numerical vote costs another bank pass. Renewal also needs the opposite signed calibration. The 512 starts retain their original multiplicities. Vertical scores count completed scripts in the stated decision game.</p></section>
+<section><h2>3 &nbsp; Paying for a missing operand</h2>
+<nav><label>Visit cap <select id="vis"></select></label><label>Last lag <select id="last"></select></label><button data-id="holds">Save SVG</button></nav>
+<div id="holds" class="chart"></div><output id="schedule"></output><p>Only the square and chronological profiles are released here. The first visit is mandatory. Bars optimize the common schedule anew at each deadline. Storing a separate witness on each bank requires protected registers. The reversed pool bypasses this search on the mounted frames.</p></section>
+<script>
+const [C,W,P]=DATA_HERE
+const $=id=>document.getElementById(id),ink='#13344a',teal='#00766f',red='#bf4b29',muted='#496479',pale='#e2e9e9'
+function txt(x,y,t,size=16,c=ink,anchor='start',w=400){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+anchor+'" font-weight="'+w+'">'+t+'</text>'}
+function rect(x,y,w,h,c,r=2){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>'}
+function put(id,h,body){$(id).innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 '+h+'" font-family="Liberation Sans,Arial,sans-serif" role="img" aria-label="'+id+'">'+rect(0,0,960,h,'white')+body+'</svg>'}
+function opts(id,l,i){$(id).innerHTML=l.map((v,j)=>'<option value="'+j+'">'+v+'</option>').join('');$(id).value=i}
+const range=n=>Array.from({length:n},(_,i)=>i),ix=range(8),val=id=>+$(id).value
+const mid=(x,y,t,c=ink,s=17)=>txt(x,y,t,s,c,'middle',600)
+const line=(x,y,u,v,c,w=2)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'
+const fmt=x=>x.toLocaleString('en-US'), title=t=>txt(24,38,t,23,ink,'start',700)
+const pct=x=>(100*x).toFixed(3)+'%',dot=(x,y,c)=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/>'
+const path=(P,c,w=3)=>'<polyline points="'+P.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>'
+const tagline=t=>txt(932,38,t,16,teal,'end',700)
+opts('rank',[6,8],1)
+opts('mask',[...range(16).map(k=>'Chart '+k),'Mounted · shared','Mounted · silent'],16)
+opts('duty',['Grades','Signed (silent order)','Signed + two orders'],2)
+opts('lag',P.lags.map(i=>i<0?'None':i),2)
+opts('stock',P.games.slice(0,8).map(g=>g.n),5)
+opts('bits',range(17),12)
+opts('vis',range(12).map(i=>i+1),11)
+opts('last',range(12),7)
+function marks(){
+ const n=6+2*val('rank'),k=val('mask'),c=n===6?C.six:C.eight,
+ [m,u,v,w]=W[n][k],r=c.rows[1],a=k<16?c.charts[k]:k===16?r.parents:r.silent
+ let s=title('Rank '+n+'    /    '+(k<16?'independent chart '+k:c.square.join('  →  ')))+tagline('01    CROSS COMPARISONS')
+ let pos=[[110,112],[110,292],[390,112],[390,292]]
+ for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
+  if(i>>1===j>>1)s+=line(...pos[i],...pos[j],ink,4)
+  else if(m>>(2*i+j-2)&1)s+=line(...pos[i],...pos[j],red,4)
+ }
+ pos.forEach(([x,y],i)=>s+=rect(x-51,y-23,102,46,ink,11)+mid(x,y+6,'pqrs'[i]+'  '+a[i],'white',19))
+ s+=mid(250,352,'Actors  '+(a[0]^a[1])+'  and  '+(a[2]^a[3]),ink,20)
+ s+=txt(502,94,'Across pairs',19,teal,'start',700)
+ for(let i=0;i<4;i++){let x=526+58*(i%2),y=160+58*(i>>1),h=m>>i&1
+ s+=rect(x-24,y-24,48,48,h?red:pale)+mid(x,y+7,h,h?'white':ink,21)}
+ for(let i=0;i<2;i++)s+=mid(526+58*i,125,'rs'[i])+mid(488,166+58*i,'pq'[i])
+ ;['Literal words','Parent actions','Ambient actions'].forEach((t,i)=>s+=txt(657,129+i*50,t,18)+mid(881,129+i*50,[u,v,w][i],teal,26))
+ s+=txt(487,295,m===15?'Opposite sign, same action':m===0?'Equal words, same action':u===16?'Action determines order':'Order needs calibration',21,red,'start',700)
+ s+=txt(487,329,k<16?'Chart examples require the indicated grades.':'U pool    '+r.old+'  →  '+r.new+'      •      K = '+r.K,17)
+ put('marks',375,s)
+ $('why').textContent=k<16?'At fixed signs, order changes the action exactly for a nonconstant matrix.':(r.oldWitness?'The old pool already permits a separator.':'The old U pool cannot supply a separator.')+' The reversed pool supplies one. Silent parents also use general XOR.'
+}
+function price(){
+ let i=val('lag'),n=val('stock'),M=2**val('bits'),d=val('duty')
+ const m=Math.floor(P.curves[n][i].length/3),D=[1,16,64][d],lo=Math.log2(m*(d?D/4:D))-.25,hi=Math.log2(m*D*4)+.25
+ const X=z=>84+832*(Math.log2(z)-lo)/(hi-lo),Y=z=>343-300*z
+ let s=title('Joint score on 512 starts')+tagline('02    LAG '+(P.lags[i]<0?'OFF':P.lags[i])+'   /   '+P.games[n].n+' COPIES   /   '+val('bits')+' BITS')
+ for(let p=0;p<=4;p++){let y=Y(.2*p);s+=line(84,y,918,y,pale)+txt(67,y+5,p*20+'%',15,muted,'end')}
+ for(let k=Math.ceil(lo);k<=hi;k++)s+=mid(X(2**k),368,fmt(2**k),muted,15)
+ if(M>=2**lo&&M<=2**hi)s+=line(X(M),67,X(M),343,ink,1.5)
+ let out=[]
+ ;['Archive','New vote','Vote + signed renewal'].forEach((t,j)=>{
+   let f=j===2&&d?D/4:D,H=P.curves[n+(j?8:0)][i],b=Math.floor(M/f),c=[muted,red,teal][j],p=[]
+   if(j===2&&!d)return
+   H.forEach((v,k)=>{let x=X(f*(m+k));if(k)p.push([x,Y(H[k-1])]);p.push([x,Y(v)])})
+   s+=path(p,c,3)
+   let z=H[Math.min(b,4*m)-m],x0=32+j*310
+   if(b>=m&&b<=4*m)s+=dot(X(M),Y(z),c)
+   s+=txt(x0,428,t,18,c,'start',700)+txt(x0,456,'D = '+f+'     '+(b<m?'infeasible':pct(z)),18,ink)
+   out.push(t+' needs ≥ '+fmt(m*f))
+ })
+ put('price',479,s+mid(498,395,'Retained symbols  ·  log scale',muted,16))
+ $('bound').textContent=fmt(M)+' available. '+out.join('   /   ')+'. Each staircase ends at saturation.'
+}
+function holds(){
+ let d=val('last'),k=val('vis'),s=title('Starts with usable operands')+tagline('03    UP TO '+(k+1)+' VISITS   /   THROUGH LAG '+d)
+ const X=i=>99+71*i,Y=n=>339-n*.46,H=i=>C.lag.table[i][Math.min(k,i)]
+ s+=rect(X(d)-34,63,68,286,'#f0f4ee')
+ for(let p=0;p<=512;p+=128)s+=line(62,Y(p),936,Y(p),pale)+txt(51,Y(p)+5,p,15,muted,'end')
+ for(let i=0;i<12;i++){
+  let x=X(i),a=H(i)[2][0],b=H(i)[3][0]
+  s+=rect(x-25,Y(a),24,339-Y(a),red)+rect(x+1,Y(b),24,339-Y(b),teal)+mid(x,366,i)+mid(x,Y(b)-11,b,teal,15)+mid(x-13,330,a,'white',12)
+ }
+ s+=mid(485,393,'Last permitted lag from mandatory visit 0',muted,16)
+ let out=[]
+ ;['Same visit','Retain separately'].forEach((t,j)=>{
+  let [v,z]=H(d)[2+j],c=j?teal:red,x=32+j*468
+  let a=range(12).filter(i=>-z>>i&1).join(' ')
+  s+=txt(x,432,t+'    '+v+' / 512',20,c,'start',700)+txt(x,461,'Lags    '+a,17)
+  out.push(t+' covers '+v+' starts')
+ })
+ put('holds',484,s)
+ $('schedule').textContent=out.join('. ')+'. Each bank alone covers '+H(d)[0][0]+' and '+H(d)[1][0]+', respectively.'
+}
+for(let f of [marks,price,holds]){f();$(f.name).closest('section').querySelectorAll('select').forEach(e=>e.oninput=f)}
+for(let b of document.querySelectorAll('button'))b.onclick=()=>{let id=b.dataset.id,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$(id).innerHTML],{type:'image/svg+xml'}));a.download=id+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+</script></html>

@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [12, one paid service](12/README.md)** · [PDF](12/Notes.pdf) · [Joint law](12/Joint.md) · [Weighted source](12/Source.md) · [Geometry](12/Bridge.md) · [Bill](12/Plant.md) · [Lab](12/lab.html)
+**Latest · [13, what survives the encounter](13/README.md)** · [Square](13/Square.md) · [Signs](13/Effect.md) · [Price](13/Price.md) · [Proof ledger](13/Ledger.md) · [Lab](13/lab.html)
+
+**[12, one paid service](12/README.md)** · [PDF](12/Notes.pdf) · [Joint law](12/Joint.md) · [Weighted source](12/Source.md) · [Geometry](12/Bridge.md) · [Bill](12/Plant.md) · [Lab](12/lab.html)
 
 **[11, paid acquisition](11/README.md)** · [PDF](11/Notes.pdf) · [Contact](11/Contact.md) · [Frames](11/Frames.md) · [Minimax](11/Paid.md) · [Cuts](11/Cuts.md) · [Storage](11/Storage.md) · [Lab](11/lab.html)
 
