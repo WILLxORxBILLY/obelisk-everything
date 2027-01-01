@@ -1,0 +1,39 @@
+# G9. A ring round a link, in signed words. r1, r2, r3, r4: the places round the link, each other to the next. On each link of the ring two things are made, one for each order: twins.
+# 1: round the ring the four things add up to nothing. 2: the twins on each link have opposite signs. 3: so the sign of the ring turns if one of its things is taken from the other twin, and comes back if two are. 4: two of the four places are silent to each other, so not all rings of places are such rings.
+model Rings {
+  port [r1, r2, r3, r4]
+  compare = [[0,1,0,1], [1,0,1,0], [0,1,0,1], [1,0,1,0]]
+}
+case res = [r1, r2, r3, r4]
+read none = [0, 0, 0, 0]
+read d1 = compare(other(other(other(r1, r2), other(r2, r3)), other(other(r3, r4), other(r4, r1))), res)
+prove force(none, 0, d1, 0)
+w1 = word("XI")
+w2 = word("ZI")
+w3 = word("XX")
+w4 = word("ZX")
+p1 = enact(enact(w1, w2), "sign")
+m1 = enact(enact(w2, w1), "sign")
+t1 = other(p1, m1)
+p2 = enact(enact(w2, w3), "sign")
+m2 = enact(enact(w3, w2), "sign")
+t2 = other(p2, m2)
+p3 = enact(enact(w3, w4), "sign")
+m3 = enact(enact(w4, w3), "sign")
+t3 = other(p3, m3)
+p4 = enact(enact(w4, w1), "sign")
+m4 = enact(enact(w1, w4), "sign")
+t4 = other(p4, m4)
+read twins = [t1, t2, t3, t4]
+read d2 = other(twins, [1, 1, 1, 1])
+prove force(none, 0, d2, 0)
+ringp = other(other(p1, p2), other(p3, p4))
+ring1 = other(other(m1, p2), other(p3, p4))
+ring2 = other(other(m1, m2), other(p3, p4))
+ring3 = other(other(m1, m2), other(m3, p4))
+ring4 = other(other(m1, m2), other(m3, m4))
+read picks = [other(ring1, ringp), other(ring2, ringp), other(ring3, ringp), other(ring4, ringp)]
+read d3 = other(picks, [1, 0, 1, 0])
+prove force(none, 0, d3, 0)
+read d4 = other(compare(r1, res), [0, 1, 1, 1])
+refute force(none, 0, d4, 0)

@@ -173,6 +173,8 @@ out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW
 report "closure/core/replay.sh (Ellis run 80: one demand and one reading for the lengths)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/ways/replay.sh" 2>&1); rc=$?
 report "closure/ways/replay.sh (Ellis run 81: the mean of all ways is the least-squares way)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
+out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/rings/replay.sh" 2>&1); rc=$?
+report "closure/rings/replay.sh (Ellis run 82: ring signs as pieces; all_is_even)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(LEAN="$(command -v lean)" OBL="$OBL" bash "$FW/coherent-source/replay.sh" 2>&1); rc=$?
 report "coherent-source/replay.sh (step 232, Maldacena session)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" bash "$FW/../new/primitive-closure/replay.sh" --no-browser 2>&1); rc=$?
@@ -183,6 +185,8 @@ out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" bash "$FW/../new/goes-o
 report "new/goes-on/replay.sh (Lincoln: it goes on, audits of sections 13 and 14)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" bash "$FW/../new/in-place/replay.sh" --no-browser 2>&1); rc=$?
 report "new/in-place/replay.sh (Lincoln: Origin's square)" $rc "$(echo "$out" | tail -1)"
+out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" bash "$FW/../new/price-count/replay.sh" 2>&1); rc=$?
+report "new/price-count/replay.sh (Lincoln: when a price is a count of comparings)" $rc "$(echo "$out" | tail -1)"
 out=$(bash "$FW/primitive-closure/replay.sh" 2>&1); rc=$?
 report "primitive-closure/replay.sh (step 282: closure of one contact, odd rings, waiting, .obl and Lean if set)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(bash "$FW/nine-roles/replay.sh" 2>&1); rc=$?

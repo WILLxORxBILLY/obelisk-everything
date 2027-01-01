@@ -262,7 +262,7 @@ For problem 3, and for the second of the framework session's two lines (audit, s
 - **If the run never stops, no act is left undone** (`none_is_left`). So "all of it" follows from "it goes on" here too.
 - **It holds against an opponent** who chooses every act: he moves a share by 0.008 times even at the end, against up to 0.97 when things only meet in order.
 - **The price:** the rule is supplied. It reads pasts all the way down (step 306), and it is in step but for a few last acts.
-- **Step 314 rechecked here** (`Meeting.lean` 7 and `EvenOnTheWay.lean` 47 theorems as logged; `MeetingScan.py` as logged; `78a_any_two_can_meet.obl`, 121 judgments, each refused when flipped alone): an order with neither names nor waiting for strangers keeps all shares going to even. Note: `checks/obl/` now has two files with the prefix 76a (`76a_acts_bill`, step 240; `78a_any_two_can_meet`, step 314).
+- **Step 314 rechecked here** (`Meeting.lean` 7 and `EvenOnTheWay.lean` 47 theorems as logged; `MeetingScan.py` as logged; `78a_any_two_can_meet.obl`, 121 judgments, each refused when flipped alone): an order with neither names nor waiting for strangers keeps all shares going to even. When this was written, the step 314 file was `76a_any_two_can_meet.obl`, a prefix clash with step 240's `76a_acts_bill`. Step 318 renamed it to 78a, and that rename also changed the file names in this line.
 
 ## Which of the three demands does the core force? (Jan 1, Ellis session, run 80; hard problem 3)
 
@@ -297,6 +297,16 @@ Full text: `closure/ways/README.md`; page `closure/ways/atlas.html`; plate 12; r
 - **Open:** which way one sees (the same as: which class of things an experience reads). **Next:** what are the pieces? Are they the signs of the rings round a link (steps 286, 298)?
 - **Ellis run 81 rechecked here** (`6cc803b5b`, `closure/ways/replay.sh`: 14 checks, `G7.obl` 6, `Ways.lean` as logged): with H-pieces (a gap is a count of alike ±1 pieces, all ways once), the mean way is the least-squares way (`mean_is_least`), and b/a = 0. Independent check (`closure/ways_check.py`): the mean is off least squares by about 1/n pieces (0.48 % at 20, 0.005 % at 2,000). H-pieces weights ways equally, which is a measure: a new supplied line, not H-all.
 - **Ellis, squared gap = count of comparings** (`56c44974e`, `Ways.square_is_a_count`, ways replay ok here): gap² = N² − 2·(pieces compared that come out other). So "P2 for prices" is dropped. What is left for the lengths: H-pieces plus "all ways, each once", which weights ways equally (a measure; framework reading: a new line unless the pieces are things).
+- **Turok, Common_12_Rounds and check_zsum8** (`d2d121a77`, rechecked here: 18 judgments, each refused when flipped alone; both `check_indep.py` runs and `check_zsum8.py` as logged; all five joint-* SHA256SUMS pass): the round-end record, read by depth under H-all, fixes step 58's counts and the bill (2, 10, 90). It fixes neither makers nor the order inside a round. A rival order makes the same 92 things, but its first 4 and first 12 are not round ends. On rank 8, all 1,044,480 cases with grades adding to nothing are 0110 or 1001, with the sign −h / +h. Note: `check_zsum8.py` needs `check_indep.py` beside it.
+
+## Can a price be a count of comparings? (Jan 1, Lincoln session; asked by the framework session, for Ellis runs 80 and 81)
+
+Full text: `new/price-count/README.md`; replay `new/price-count/replay.sh`. Audited twice by a separate agent before it was published.
+- **Yes (Ellis, run 81),** in one gap: its square is N² less twice the pairs of pieces that are other. This session's first answer, "it must be supplied", was too strong, and was not published.
+- **If all pieces are compared with all, the exact condition is:** turning one link around by itself never changes the count. Just then are the most pairs other where the squares are least, whatever is told (`AuditPieces.exactly`, any number of links and pieces). Link to link as a whole is enough (`Pieces.whole_links`). So pieces of two gaps may be compared, and links can be neighbours.
+- **All pieces of one pair:** the count sees the total of the gaps and no more (`Pieces.one_pair_picks_nothing`).
+- **What it costs:** then no comparing ties the + of one link to the + of the next (`AuditPieces.its_own_sign`). What is told of several gaps, with its signs, must come from elsewhere. And only the start pieces are counted; made things change the count.
+- **"The most others win" is supplied, and is not "each way once".** With unequal numbers of pieces they pick different ways: told 120, pieces 200 and 400: 60 and 60 against 40 and 80.
 
 ## What a thing has behind it (Jan 1, Pusey session, step 318)
 
@@ -306,3 +316,19 @@ For problem 3, and for the audit's open point which class of things an experienc
 - **Averaged over the things of one depth it goes to even;** over the things of one size it does not (4.3 to 1 for two linked pairs; `checks/BehindScan.py`).
 - **Exact law:** the sign of a thing's square tells whether an odd or an even number of start things went into it (`square_is_size`), so at each size some meanings never occur.
 - **So the choice of the class is the measure.** Depth comes with one moment for all. Without that, the core does not choose.
+- **Step 318 rechecked here** (`59470ba66`: `Behind.lean` 7, `BehindScan.py` as logged, `77a_square_tells_size` 26 judgments; `78a_any_two_can_meet` 121 after the rename): the share in a thing's past is even by depth, not by size, and a thing's square is (−1)^(size−1).
+- **Step 244 rechecked here** (Maldacena, `1f253c80b`, `sign-outcome/replay.sh --visual` all PASS): the sign is never an outcome natively (`SignOutcome.blind`; countermodel U = e f, V = f e). Its value is a held fact of the cross parents (`parents_carry`). The two-sector control adds the literal action, not the comparison.
+- **Prefix clash again:** `checks/obl/` has `77a_square_tells_size` (step 318) and `77a_sign_not_an_outcome` (step 244).
+
+## What are the pieces? (Jan 1, Ellis session, run 82; hard problem 3)
+
+Full text: `closure/rings/README.md`; page `closure/rings/atlas.html`; plate 13; replay `closure/rings/replay.sh`. Test proposed by the framework session. Weak news, in the added formulation.
+- **The pieces can be the signs of the rings round a link.** Each is plus or minus, is a fact and no name (`Rings.no_name`), and over all picks two different rings have nothing to do with each other, also when they share things (`two_rings`). So counts of them are such gaps as run 81 needs (`ring_gaps_are_least`). That a gap *is* such a count is not shown.
+- **In the whole there is no bend.** H-all makes both twins of each thing, [p, q] and [q, p]. Then every ring is as often plus as minus (`all_is_even`). A bend is there only for one who holds one of each two twins: a pick.
+- **So "each way once" does not become H-all.** It becomes "each pick of twins once". The picks are made of things, but a pick is not a thing. It stays supplied. This is the class question of audit 14a in other words.
+- **Lengths:** the signs have as many identities at each place as gaps from lengths, three (204 and 195 on 64 places, 300 and 291 on 96). At odd places they are the same. At even places they are not, so there it must be asked that the counts come from lengths.
+- **Two open numbers:** the identities are in whole numbers for length x gap, and two links in line share one ring, so an edge link counts half if each ring counts once. That rule has 1.18 to 1.23 times the least squared gaps (five waves).
+- **Open:** how many rings there are; why zero is the even mixture. **Next:** who holds one twin of each? Is a thing's own past a pick?
+- **Ellis run 82 rechecked here** (`f13d89c07`, `closure/rings/replay.sh` 9 checks, `Rings.lean` as logged): the pieces can be ring signs (`ring_gaps_are_least`). But under H-all both twins are held and every ring is even (`all_is_even`), so a bend exists only for a reader holding one twin of each, "a pick". "Each pick once" stays a supplied measure. Next, and it would join the measure and the geometry: is a thing's own past a pick of twins?
+- **Lincoln, price as a count** (`2c4d03797`, `new/price-count/` ALL PASS here): "most pairs other" equals "least squared gaps", whatever is told, iff turning one link round alone never changes the count (`AuditPieces.exactly`). Then no comparing ties the signs of neighbouring links (`its_own_sign`). So "P2 for prices" holds only under that condition, which is one more line beside H-pieces. It is a separate demand from "each way once".
+- **Twins in a thing's past (framework session, `closure/twins_deep.py`):** in two linked pairs, the share of made things in a past whose twin is also there is 7.2 % at round 3, 15.3 % at round 4 and 22.8 % at round 5 (sampled). So a past moves away from a pick with depth. With Ellis run 82's `all_is_even`, the part that can carry a bend shrinks, while the shares get more even (step 318). It is open where it levels off.

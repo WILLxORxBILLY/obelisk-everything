@@ -1,0 +1,11 @@
+count of comparings, 200 runs: 2000 times two that are other go 0, 1, 2; 1200 times two that are silent stay 0 (in 1200 of them both mean the same)
+readings that mean (1,) | least price, gaps up to 1, 2, 3, 4: [0, 0, 0, 0]
+readings that mean (1, 1) | least price, gaps up to 1, 2, 3, 4: [0, 0, 0, 0]
+readings that mean (1, 2) | least price, gaps up to 1, 2, 3, 4: [-4, -16, -36, -64]
+readings that mean (1, 2, 3) | least price, gaps up to 1, 2, 3, 4: [-4, -16, -36, -64]
+readings that mean (1, 1, 2) | least price, gaps up to 1, 2, 3, 4: [-8, -32, -72, -128]
+readings that mean (1, 1, 1) | least price, gaps up to 1, 2, 3, 4: [0, 0, 0, 0]
+a gap by itself costs 0 | floor just for b in [0]
+a gap by itself costs 1 | floor just for b in [-1, 0, 1]
+a gap by itself costs 2 | floor just for b in [-2, -1, 0, 1, 2]
+a gap by itself costs 3 | floor just for b in [-3, -2, -1, 0, 1, 2, 3]
