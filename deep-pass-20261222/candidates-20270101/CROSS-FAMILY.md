@@ -79,6 +79,8 @@ Equality needs sym(N) = NNᵀ with NNᵀ an orthogonal projector. Every step is 
 
 This widens the paper's own special case, where both A and B are maximally mixed (Γ_AA = Γ_BB = 0), to any one party, with no condition on the mode numbers.
 
+**What a general proof must use.** Lemma F's route does not extend as it stands. When Γ_AA ≠ 0, Theorem A's ratio can exceed 1 if W = Γ_BB is decoupled from (X, Y): the largest log R found is 0.238, with ‖[X Y]‖ ≤ 1 but the full block matrix of norm 2.27, so not a covariance. For every true contraction Γ the same search finds none above zero (`checks/coupling_check.log`). So a proof of Conjecture E must use the contraction link between Γ_BB and the A-side blocks. Lemma F's case, Γ_AA = 0, is exactly the case where no link is needed.
+
 ## 5. Sharp converse: each supplied premise is needed (exact rational checks)
 
 - **Parity superselection.** Read as plain qubit states, generalized GHZ states violate non-negativity. For (3/5)|000⟩ + (4/5)|111⟩: Z = 72097/390625, every purity is 337/625, and the ratio is 45060625/38272753 > 1, so GM₂ < 0. With weights 4/5 and 1/5 the ratio is 6425/4913 (`checks/exact_obstruction.log`). These states superpose fermion parities, so they are not fermionic states. Non-negativity is therefore not a property of the multi-entropy alone.
