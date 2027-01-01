@@ -12,7 +12,7 @@ def arrow(x1,y1,x2,y2,c,w=2):
     d=hypot(x2-x1,y2-y1); u,v=(x2-x1)/d,(y2-y1)/d; a,b=x2-9*u,y2-9*v
     return f'<line x1="{x1}" y1="{y1}" x2="{a:.1f}" y2="{b:.1f}" stroke="{c}" stroke-width="{w}" stroke-linecap="round"/><path d="M{x2} {y2} L{a-5*v:.1f} {b+5*u:.1f} L{a+5*v:.1f} {b-5*u:.1f} Z" fill="{c}"/>'
 # 0 both orders, or a minus
-b=[T(28,38,'Both orders can happen, or there is a minus. Never both.',19,INK,600),T(28,60,'Two native acts on one thing x. Each act needs the two to be other to each other.',13.5,SUB)]
+b=[T(28,38,'Two acts: both orders can happen, or there is a minus. Never both.',19,INK,600),T(28,60,'Two native acts on one thing x. Each act needs the two to be other to each other.',13.5,SUB)]
 for k,(t,o,end,say) in enumerate((('The two actors are silent to each other',('x','x + a','x + v','x + a + v'),True,'Both orders can be done. The words are equal: no minus.'),('The two actors are other to each other',('x','x + a','x + u','?'),False,'Opposite words, but neither order can be finished.'))):
     x=28+k*430; c=('a','v') if end else ('a','u'); b+=[R(x,84,402,318),T(x+20,112,t,15.5,INK,600)]
     q={'s':(x+80,300),'r':(x+310,300),'u':(x+80,165),'e':(x+310,165)}
@@ -24,6 +24,14 @@ for k,(t,o,end,say) in enumerate((('The two actors are silent to each other',('x
         w=100 if n=='e' else 80; b+=[R(q[n][0]-w/2,q[n][1]-22,w,44,BG,22,INK),T(q[n][0],q[n][1]+5,l,14.5,INK,600,'middle')]
     b.append(T(x+20,376,say,13,INK,600))
 svg('0-both-or-minus.svg',888,420,b,'Both orders or a minus')
+# 0b three acts
+b=[T(28,38,'Three acts: both orders can happen, and there is a minus',19,INK,600),T(28,60,'On the real rank-8 square. The actors 14, 11 and 32 are other to each other. 39 is other to 14 and 32, and silent to 11.',13.5,SUB)]
+q=((80,190),(290,120),(500,120),(290,260),(500,260),(710,190))
+for i,j,c,l,dy in ((0,1,A,'14',-14),(1,2,A,'11',-12),(2,5,A,'32',-14),(0,3,B,'32',24),(3,4,B,'11',24),(4,5,B,'14',24)):
+    (x1,y1),(x2,y2)=q[i],q[j]; d=((x2-x1)**2+(y2-y1)**2)**.5; u,v=(x2-x1)/d,(y2-y1)/d; b+=[arrow(round(x1+33*u,1),round(y1+33*v,1),round(x2-33*u,1),round(y2-33*v,1),c),T((x1+x2)/2,(y1+y2)/2+dy,l,13.5,SUB,400,'middle')]
+for (x,y),l in zip(q,('39','41','34','7','12','2')): b+=[f'<circle cx="{x}" cy="{y}" r="27" fill="{BG}" stroke="{INK}" stroke-width="1.5"/>',T(x,y+5,l,15,INK,600,'middle')]
+b+=[T(28,330,'Every act is allowed when it comes. Both ways end at 2, and nothing that compares tells them apart. The words are opposite.',13,INK,600),T(28,352,'In general: a minus like this can come just when the actors have an odd ring.',13,SUB),T(28,372,'Found by the Pusey session (step 282). Checked here on every graph of one to five actors.',13,SUB)]
+svg('0b-three-acts.svg',888,394,b,'Three acts')
 # 1 the square
 def square(n):
     q=[s for s in D['squares'] if s['rank']==n]; L=q[0]['lap']; a,v=q[0]['order']; M=q[1]['lap']
@@ -81,7 +89,7 @@ b=[T(28,38,'What is free, and what has to be put in',19,INK,600),T(28,60,'Enough
 def box(x,y,w,t,sub,put): return R(x,y,w,64,'#fff' if put else SOFT,8,INK if put else 'none')+T(x+14,y+26,t,13.5,INK,600)+T(x+14,y+46,sub,12.5,SUB)
 b+=[T(28,98,'Makers stay (H2)',16,INK,600),T(466,98,'Acts change things in place (F18)',16,INK,600)]
 Lf=[('Origin','the thing is its own receipt',0),('The sign inside a making','in the record, needs no reference',0),('A rule that asks who was first','else nothing ever hangs on that sign',1),('It goes on; a rule on what may not wait','else both orders need not come',1)]
-Rt=[('The sum-lift, its signs kept on reuse','native acts have no minus to show',1),('A route and a recombining','else the sign is not shown',1),('No record left of which came first','who acted may be kept',1),('A promise that it is done','else nothing happens',1)]
+Rt=[('An odd ring of actors, or the sum-lift','else the two orders have no minus',1),('A route and a recombining','else the sign is not shown',1),('No record left of which came first','who acted may be kept',1),('A promise that it is done','else nothing happens',1)]
 for i,(t,s,p) in enumerate(Lf): b.append(box(28,114+i*76,394,t,s,p))
 for i,(t,s,p) in enumerate(Rt): b.append(box(466,114+i*76,394,t,s,p))
 b+=[R(28,430,22,16,SOFT,4),T(58,443,'free, from F2, F8 and makers that stay',12.5,SUB),R(330,430,22,16,'#fff',4,INK),T(360,443,'has to be put in',12.5,SUB)]

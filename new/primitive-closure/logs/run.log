@@ -10,6 +10,7 @@ Orders.obl: exit 0, 9 judgments, 9 of 9 refused when turned over
 Recombine.obl: exit 0, 5 judgments, 5 of 5 refused when turned over
 Square6.obl: exit 0, 10 judgments, 10 of 10 refused when turned over
 Square8.obl: exit 0, 10 judgments, 10 of 10 refused when turned over
+Three.obl: exit 0, 8 judgments, 8 of 8 refused when turned over
 == exact replay
 1. worlds turned round 3000 made things compared 12497 lawful, told the same, one minus for each making turned: all
 2. pairs of things whose sign to each other needs no reference 564 and pairs that need one 2589 : just those made from different start items, by twos
@@ -26,8 +27,10 @@ Square8.obl: exit 0, 10 judgments, 10 of 10 refused when turned over
 8. left over different | sums (sector, left over): {1: {(0, 0): 1, (0, 1): 1, (1, 0): 1, (1, 1): -1}, -1: {(0, 0): 1, (0, 1): -1, (1, 0): 1, (1, 1): 1}} | the sector says the sign False
 9. two acts on one thing: both orders can be done in 10338 cases, a minus stands between the words in 43080 , both at once in 0
 10. route and left-over recombined together: they agree for the same word, and differ for the opposite one
+11. more acts, on all graphs of one to five actors: 26 have an odd ring and each can leave a minus; 26 have two colours and none does
+11. rank eight, target 39: 14 then 11 then 32 goes 39, 41, 34, 2; 32 then 11 then 14 goes 39, 7, 12, 2 | same end, opposite words | held at the end 34 or 12 | 14, 11, 32 done twice comes back to 39 with -1
 == plates
-7 plates are what plates.py writes
+8 plates are what plates.py writes
 == atlas: browser check skipped
 ALL PASS
 == atlas
