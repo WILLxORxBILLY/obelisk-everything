@@ -114,7 +114,17 @@ Let s be a state, H the symmetries in S that keep s, and "kept" mean kept by eve
    `keeps_state`, `swaps_ends`, `A_sure_B_free`, `swaps_sends`, `singles_accepted`, `joint_refused`, `no_fixed_end`,
    `fair_coin` (on the three-case form of the same tie). **[native]** `obl/S1_tie.obl`, 23 judgments.
 
-Part 8 is the count under each set of symmetries, in section 6.
+8. **The count under each set of symmetries** is in section 6.
+9. **The bare frame: twins come together, and the twin is forced.** In Turok's bare frame (start x, y; an act makes [u, v]
+   from two things whose meanings differ; both orders, each once; to depth 3, 92 things) take two symmetries: s exchanges x
+   and y inside every thing, and r reverses the order inside every thing. Both keep the rules. **[exhaustive]**
+   `register_sym.py`: made in step, the world keeps all its symmetries at every round, no ready act is ever kept, every orbit
+   of ready acts has 2 or 4 acts, and every round is a kept set that nothing refuses. So a law that singles out nothing and
+   makes one act cannot start; it can only step, each act with its orbit: twins together. Made one act at a time, the fewest
+   supplied bits are exactly 1 if the law may read the order of making (symmetries {1, s}), and exactly 2 if it may not
+   ({1, s, r, sr}); the search gives the histories, and the exhaustive first three acts give the lower bounds. With {1, s, r, sr},
+   after the first act [x, y] the only act a law that singles out nothing can make is its twin [y, x]. **[Lean]**
+   `Bare.start_no_kept`, `sr_keeps_W1`, `s_breaks_W1`, `r_breaks_W1`, `only_twin_kept`.
 
 ## 4. What this settles, and how it joins the canon [mine, on the results above]
 
@@ -144,6 +154,10 @@ Part 8 is the count under each set of symmetries, in section 6.
   refusal that blocks the step here. Then only the name (an order), the coin ("they weigh the same", line 228) or silence
   remain, which is where the chain's open question about an order stands. What is new here is the general law, with the
   step as a fourth way, its exact cost and weights, and its counts on the link. [mine]
+- **One global bit, again.** Steps 22 and 45 found that "a firing bit that respects relabelling is one global bit", and step
+  26a that "the sign is one global bit". Part 9 gives the same number for making the bare frame one act at a time, when the
+  law may read the order of making; if it may not, it is two bits, and the twin of each free choice is forced. Lincoln's
+  result that "in step" can never be found wrong from inside fits: in step is what a law that singles out nothing does. [mine]
 - **Backreaction.** In agreement each answer received enlarges the receiver's sure set, the sends commute, and the step
   works. In disagreement one answer can disable another, so a kept set can be refused. The tie needs both: a symmetry that
   swaps the ends, and answers that disable each other.
@@ -174,7 +188,7 @@ Part 8 is the count under each set of symmetries, in section 6.
   three bits and fails in 168 pairs for a smaller set of maps; both are reported.
 - **The general law is checked against brute force** on every orbit of the tie model (part 1).
 - **The native files** hold 40 judgments; each is satisfied, and each, turned round alone, gives exactly one failure.
-- **The Lean file** prints the axioms of all 20 theorems; none uses `sorryAx`.
+- **The Lean file** prints the axioms of all 25 theorems; none uses `sorryAx`.
 - **Numbers on the plates** are read from the logs by `plates.py`, not typed.
 
 ## 7. Limits
@@ -200,6 +214,7 @@ every native judgment with the flip test, compiles the Lean file, and checks `SH
 - `sym_runtime.py`, `sym_runtime.log`: the runtime, four sets of symmetries and the control.
 - `sym_general.py`, `sym_general.log`: every support on three bits, five sets of symmetries.
 - `brute_check.py`, `brute_check.log`: brute force against the law on the tie model.
-- `lean/SymmetryLaw.lean`, `lean/SymmetryLaw.log`: 20 theorems.
+- `register_sym.py`, `register_sym.log`: the bare frame (part 9).
+- `lean/SymmetryLaw.lean`, `lean/SymmetryLaw.log`: 25 theorems.
 - `gen_obl.py` → `obl/S1_tie.obl` (23), `obl/S2_agree_tie.obl` (11), `obl/S3_runtime_pick.obl` (6).
 - `plates.py` → the three plates; `shot.cjs` renders them for a visual check.

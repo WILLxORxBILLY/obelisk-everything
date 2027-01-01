@@ -181,6 +181,32 @@ theorem fair_coin (w : Finset (Fin 3) → ℝ) (hw : ∀ e, w (e.image σ) = w e
   constructor <;> linarith
 end Tie
 
+/-! ## The bare frame (Turok's Common_13): the twin is forced
+Things are x, y and [u, v]. s exchanges x and y inside every thing; r reverses the order inside every thing. Both keep the
+rules of the bare frame. At the start the two acts [x, y] and [y, x] are exchanged by s, so none is kept. After [x, y] is made,
+the world {x, y, [x, y]} is kept by s∘r but by neither s nor r; of the five acts then ready, s∘r keeps only [y, x], the twin.
+So a law that may not read the order of making (it commutes with s and r) and makes one act must make the twin next. -/
+namespace Bare
+inductive Tm | x | y | mk : Tm → Tm → Tm
+  deriving DecidableEq
+def sw : Tm → Tm
+  | .x => .y
+  | .y => .x
+  | .mk u v => .mk (sw u) (sw v)
+def rv : Tm → Tm
+  | .x => .x
+  | .y => .y
+  | .mk u v => .mk (rv v) (rv u)
+def xy : Tm := .mk .x .y
+def W1 : List Tm := [.x, .y, xy]
+def acts1 : List Tm := [.mk .y .x, .mk .x xy, .mk xy .x, .mk .y xy, .mk xy .y]
+theorem start_no_kept : sw (.mk .x .y) = .mk .y .x ∧ sw (.mk .y .x) = .mk .x .y := by decide
+theorem sr_keeps_W1 : ∀ t ∈ W1, sw (rv t) ∈ W1 := by decide
+theorem s_breaks_W1 : sw xy ∉ W1 := by decide
+theorem r_breaks_W1 : rv xy ∉ W1 := by decide
+theorem only_twin_kept : acts1.filter (fun a => decide (sw (rv a) = a)) = [.mk .y .x] := by decide
+end Bare
+
 #print axioms Curie.fixed_of_namefree
 #print axioms Curie.selector_iff
 #print axioms Curie.whole_set_fixed
@@ -201,3 +227,8 @@ end Tie
 #print axioms Tie.joint_refused
 #print axioms Tie.no_fixed_end
 #print axioms Tie.fair_coin
+#print axioms Bare.start_no_kept
+#print axioms Bare.sr_keeps_W1
+#print axioms Bare.s_breaks_W1
+#print axioms Bare.r_breaks_W1
+#print axioms Bare.only_twin_kept

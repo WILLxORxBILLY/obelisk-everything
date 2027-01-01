@@ -648,6 +648,10 @@ is enacted next when several are possible (the midnight question, first half; li
   bound is Lean; one end of a least orbit is enough in 3,040 of 3,040), and the coin's weights are fully forced in 2,256
   pairs (1/2, 1/3, 1/4, 1/6, 1/7).
 - **The smallest tie is a forced fair coin** (A = {0}, B = {1, 2}; Lean `Tie.*`, native `S1_tie.obl`).
+- **The bare frame (part 9):** a law that singles out nothing makes it in step, twins together (no ready act is ever kept;
+  every round is a kept set). One act at a time needs exactly 1 supplied bit if the law may read the order of making, and
+  exactly 2 if it may not; then, after the first act, the twin is forced (`Bare.only_twin_kept`). This is steps 22, 45 and
+  26a's "one global bit" again.
 - **Canon placed.** "Symmetry gives silence" (r3-asks 007; Foundations p. 3) is one of the four ways, forced only where no act
   is kept, no step is possible and nothing is supplied. D7's tie-break is the name and its seed the coin. Decision 3's
   "all of it" is the step. The trace rule's one half (step 26) and the fair coin are one principle.
