@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coherent source · step 232 · two contacts and their cross comparisons</title>
+<style>
+  :root { --ink:#1d1f23; --soft:#4a4f57; --line:#d5d8dd; --bg:#ffffff; --panel:#f4f5f7; --zero:#2a7f62; --one:#2f5d9e; --mixed:#8a8f98; --hot:#c2410c; }
+  body { font-family: Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 20px 48px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  p.lead { color: var(--soft); margin: 0 0 18px; line-height: 1.45; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; }
+  .panel { background: var(--panel); border-radius: 10px; padding: 14px 16px; flex: 1 1 280px; }
+  label { display: block; font-size: 13px; color: var(--soft); margin: 8px 0 4px; }
+  select { font-size: 15px; padding: 4px 6px; min-width: 220px; }
+  table.m { border-collapse: separate; border-spacing: 6px; margin-top: 6px; }
+  table.m td { width: 46px; height: 46px; text-align: center; font-size: 18px; border: 1px solid var(--ink); border-radius: 4px; }
+  table.m td.on { background: var(--ink); color: #fff; }
+  table.m th { font-weight: normal; color: var(--soft); font-size: 13px; }
+  .verdict { font-size: 17px; font-weight: bold; margin-top: 10px; }
+  .zero { color: var(--zero); } .one { color: var(--one); } .mixed { color: var(--mixed); } .warn { color: var(--hot); }
+  .small { font-size: 13px; color: var(--soft); line-height: 1.45; }
+  code { background: #eceef1; padding: 1px 4px; border-radius: 3px; }
+  table.status { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: 14px; }
+  table.status td { border-top: 1px solid var(--line); padding: 7px 6px; vertical-align: top; }
+  table.grid { border-collapse: separate; border-spacing: 4px; }
+  table.grid td { width: 54px; height: 30px; text-align: center; color: #fff; font-size: 12px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Two contacts: what they make, and how their lifts compose</h1>
+<p class="lead">Step 232 of the chain, for the joint handoff <code>20f037ea1</code> (lane <code>claude/obelisk-framework-walkthrough</code>, checkpoint <code>ff000d232</code>). Things are vectors of four bits, first pair first; two things are <em>other</em> when the usual form gives 1. A contact is two things that are other; it makes their sum. The coherent-contact proofs (<code>32e210f9</code>) lift a contact to <code>(a x + b y)/√2</code>. On four independent parents, two lifts commute up to a scalar just when the four cross comparisons are alike. Pick a world and two contacts.</p>
+
+<div class="row">
+  <div class="panel">
+    <label for="world">World (made from a start by making, step 224)</label>
+    <select id="world">
+      <option value="alone">two pairs alone: 6 things</option>
+      <option value="linked" selected>two pairs and one link: 15 things</option>
+    </select>
+    <label for="c1">First contact x, y</label><select id="c1"></select>
+    <label for="c2">Second contact z, w</label><select id="c2"></select>
+    <p class="small" id="chart"></p>
+  </div>
+  <div class="panel">
+    <div id="made"></div>
+    <table class="m" id="mat"></table>
+    <div class="verdict" id="verdict"></div>
+    <p class="small" id="why"></p>
+  </div>
+</div>
+
+<div class="row" style="margin-top:16px">
+  <div class="panel">
+    <strong>All sixteen cross patterns</strong>
+    <p class="small">Rows (x·z, x·w), columns (y·z, y·w). Green: commute. Blue: anticommute. Grey: no scalar relation. Rechecked exactly in <code>checks/CoherentSourceScan.py</code>.</p>
+    <table class="grid" id="grid"></table>
+  </div>
+  <div class="panel">
+    <strong>What is derived, supplied, a countermodel, open</strong>
+    <table class="status">
+      <tr><td><b>derived</b></td><td>What two contacts make, compared, is the sum of the four cross comparisons (<code>cross_sum</code>, any world). So if the made things are other, the pattern is mixed (<code>other_forces_mixed</code>).</td></tr>
+      <tr><td><b>countermodel</b></td><td>The same made things come from parents of all three classes (<code>same_made_three_classes</code>): no reading of what the contacts made decides how they compose. The parents must be kept.</td></tr>
+      <tr><td><b>derived</b></td><td>Pairs alone give charts of at most two independent things all other to each other: no coherent phase bit. One link gives a chart of four (384 literal effects over 192 signed actions).</td></tr>
+      <tr><td><b>supplied</b></td><td>The signed lift, literal enactment and the two-sector comparator (the two proofs' own hypotheses). Progress itself (Origin 60; Lincoln's <code>Happen</code>).</td></tr>
+      <tr><td><b>open</b></td><td>Contacts on dependent parents (inside one pair's plane); the time and measure obligations (the framework session's part of this lane).</td></tr>
+    </table>
+  </div>
+</div>
+<p class="small" style="margin-top:18px">Offline page: all data and code are in this file. Plates: <a href="plates/01-criterion.svg">1</a> · <a href="plates/02-same-made.svg">2</a> · <a href="plates/03-source.svg">3</a> · <a href="plates/04-obligations.svg">4</a>. Report: <a href="README.md">README.md</a>. Replay: <code>bash replay.sh</code>.</p>
+</main>
+<script>
+"use strict";
+const m = 2;
+function B(u, v) { let s = 0; for (let i = 0; i < m; i++) s ^= (((u >> 2*i) & 1) & ((v >> (2*i+1)) & 1)) ^ (((u >> (2*i+1)) & 1) & ((v >> 2*i) & 1)); return s; }
+function closure(start) { const K = [...new Set(start)], seen = new Set(K); for (let i = 0; i < K.length; i++) for (let j = 0; j < i; j++) { const w = K[i] ^ K[j]; if (B(K[i], K[j]) && !seen.has(w)) { seen.add(w); K.push(w); } } return K; }
+function indep(vs) { const rows = []; for (let v of vs) { for (const r of rows) v = Math.min(v, v ^ r); if (v === 0) return false; rows.push(v); } return true; }
+function bits(v) { let s = ""; for (let k = 0; k < 2*m; k++) s += (v >> k) & 1; return s; }
+const worlds = { alone: closure([1, 2, 4, 8]), linked: closure([1, 2, 4, 8, 5]) };
+function contacts(W) { const out = []; for (const x of W) for (const y of W) if (x < y && B(x, y)) out.push([x, y]); return out; }
+function largestChart(W) { let best = [W[0]]; const rec = (c, start) => { if (c.length > best.length) best = c.slice(); for (let i = start; i < W.length; i++) { const v = W[i]; if (c.every(x => B(x, v)) && indep(c.concat([v]))) rec(c.concat([v]), i + 1); } }; rec([], 0); return best; }
+const $ = id => document.getElementById(id);
+function fill() {
+  const W = worlds[$("world").value]; const C = contacts(W);
+  for (const id of ["c1", "c2"]) { const s = $(id), keep = s.value; s.innerHTML = ""; C.forEach(([x, y]) => { const o = document.createElement("option"); o.value = x + "," + y; o.textContent = `${bits(x)} (${x}), ${bits(y)} (${y})  →  makes ${x ^ y}`; s.appendChild(o); }); if ([...s.options].some(o => o.value === keep)) s.value = keep; }
+  if ($("world").value === "linked" && !$("c2").dataset.touched) { $("c1").value = "2,3"; $("c2").value = "11,15"; }
+  const ch = largestChart(W); $("chart").innerHTML = `Largest chart of independent things, all other to each other: <b>{${ch.join(", ")}}</b>, ${ch.length} marks. ` + (ch.length < 3 ? "At most one contact in a chart: the cover theorem gives <b>no</b> coherent phase bit here." : "Two or more contacts in a chart: the double cover appears.");
+  show();
+}
+function show() {
+  const [x, y] = $("c1").value.split(",").map(Number), [z, w] = $("c2").value.split(",").map(Number);
+  const e = x ^ y, f = z ^ w, t = [B(x, z), B(x, w), B(y, z), B(y, w)], ind = indep([x, y, z, w]);
+  $("made").innerHTML = `Made things: <b>${e}</b> and <b>${f}</b>; they are <b>${B(e, f) ? "other" : "silent"}</b> to each other. Sum of the four cross comparisons: ${(t[0] ^ t[1] ^ t[2] ^ t[3])} (<code>cross_sum</code>).`;
+  $("mat").innerHTML = `<tr><th></th><th>z</th><th>w</th></tr><tr><th>x</th><td class="${t[0] ? "on" : ""}">${t[0]}</td><td class="${t[1] ? "on" : ""}">${t[1]}</td></tr><tr><th>y</th><td class="${t[2] ? "on" : ""}">${t[2]}</td><td class="${t[3] ? "on" : ""}">${t[3]}</td></tr>`;
+  const cl = t.every(v => v === 0) ? "zero" : t.every(v => v === 1) ? "one" : "mixed";
+  const name = { zero: "the lifts commute", one: "the lifts anticommute", mixed: "no scalar relation between the lifts" }[cl];
+  if (!ind) { $("verdict").className = "verdict warn"; $("verdict").textContent = "parents not independent: outside the criterion"; $("why").textContent = "The criterion needs four independent parents (four distinct grades). With dependent parents, grades can collide; this case is open here."; return; }
+  $("verdict").className = "verdict " + cl; $("verdict").textContent = name;
+  $("why").textContent = B(e, f) ? "The made things are other, so the pattern is mixed whatever the parents are (other_forces_mixed)." : "The made things are silent. Other parents with these same made things can give the other two classes (same_made_three_classes): only the parents decide.";
+}
+(function grid() { let h = "<tr><th></th><th>00</th><th>01</th><th>10</th><th>11</th></tr>"; for (const [a, c] of [[0,0],[0,1],[1,0],[1,1]]) { h += `<tr><th>${a}${c}</th>`; for (const [d, e] of [[0,0],[0,1],[1,0],[1,1]]) { const t = [a, c, d, e], col = t.every(v => !v) ? "var(--zero)" : t.every(v => v) ? "var(--one)" : "var(--mixed)"; h += `<td style="background:${col}">${t.join("")}</td>`; } h += "</tr>"; } $("grid").innerHTML = h; })();
+$("world").addEventListener("change", fill); $("c1").addEventListener("change", show); $("c2").addEventListener("change", () => { $("c2").dataset.touched = "1"; show(); });
+fill();
+</script>
+</body>
+</html>

@@ -845,6 +845,20 @@ Billy, Dec 31: "keep going, forcibly answer the next open question". Step 228, p
 
 **Outcome.** Force for 1; computed for 2 and 3. Counting every act, the two bills agree within a factor of two for one comparing. With turns by things that carry x, open.
 
+### Run AJ. Can native otherness and contact force progress and a stable reference?
+
+Billy, Jan 1: execute the joint handoff `20f037ea1` for this branch. Step 232, with the coherent-contact proofs at `32e210f9`.
+
+**Collision.** The proofs lift contacts to literal words with a phase bit. Is that bit, and the reference that reads it, forced by otherness and contact alone?
+
+**Report.**
+1. *Products other: the cross pattern is mixed.* [Lean: `CoherentSource.cross_sum`, `other_forces_mixed`]
+2. *Same products, all three classes: the parents decide.* [Lean: `same_made_three_classes`; scan]
+3. *Pairs alone: no chart of three, no phase bit; links: charts of 2m.* [Lean: `pairs_alone_no_chart`, `linked_chart4`, `linked_chart6`; scan]
+4. *Progress: not forced.* [Lincoln `Happen`; Origin REPORT-60]
+
+**Outcome.** Countermodel for forcing; force for what a reference must keep and where a bit can live. The reference itself stays supplied.
+
 ---
 
 ## Where each earlier result stands
