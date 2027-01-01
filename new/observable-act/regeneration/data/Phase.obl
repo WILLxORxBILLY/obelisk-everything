@@ -1,0 +1,15 @@
+model Source { port [p0,p1,p2,p3,p4,p5,p6,p7]
+compare = [22,41,73,134,97,146,148,104] }
+case raw = [p0,p1,p2,other(p1,p2),other(other(p0,p1),p2),p3,other(p0,p3),other(other(p0,p1),p3),other(other(p0,p2),p3),other(other(p1,p2),p3),other(p1,p4),other(other(p0,p1),p4),other(p2,p4),other(other(p1,p2),p4),other(other(other(p0,p1),p2),p4),other(other(p0,p3),p4),other(other(other(p1,p2),p3),p4),other(other(other(other(p0,p1),p2),p3),p4),other(p0,p5),other(other(p0,p1),p5),other(other(p1,p2),p5),other(p3,p5),other(other(p0,p3),p5),other(other(other(p0,p1),p3),p5),other(other(other(p0,p2),p3),p5),other(other(other(other(p0,p1),p2),p3),p5),other(other(p0,p4),p5),other(other(p1,p4),p5),other(other(other(p0,p1),p4),p5),other(other(other(p1,p2),p4),p5),other(other(other(other(p0,p1),p2),p4),p5),other(other(other(p0,p3),p4),p5),other(other(other(other(p0,p1),p3),p4),p5),other(other(other(other(p0,p2),p3),p4),p5),other(other(other(other(p1,p2),p3),p4),p5),other(other(other(other(other(p0,p1),p2),p3),p4),p5),other(other(p0,p1),p6),other(other(p1,p2),p6),other(other(p0,p3),p6),other(other(other(other(p0,p1),p2),p3),p6),other(other(other(p1,p2),p4),p6),other(other(other(p0,p3),p5),p6),other(other(other(other(p0,p1),p4),p5),p6),other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p6),other(other(p0,p1),p7),other(other(p1,p2),p7),other(other(p0,p3),p7),other(other(other(other(p0,p1),p2),p3),p7),other(other(other(p1,p2),p4),p7),other(other(other(p0,p3),p5),p7),other(other(other(other(p0,p1),p4),p5),p7),other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p7),other(other(p0,p6),p7),other(other(p1,p6),p7),other(other(other(p0,p1),p6),p7),other(other(other(other(p0,p1),p2),p6),p7),other(other(other(other(p0,p1),p3),p6),p7),other(other(other(other(p0,p2),p3),p6),p7),other(other(other(other(p1,p2),p3),p6),p7),other(other(other(other(other(p0,p1),p2),p3),p6),p7),other(other(other(other(p0,p1),p4),p6),p7),other(other(other(other(other(other(p0,p1),p2),p3),p4),p6),p7),other(other(other(other(p0,p1),p5),p6),p7),other(other(other(other(other(other(p0,p1),p2),p3),p5),p6),p7)]
+read q0 = compare(p0,raw)
+read q1 = compare(p1,raw)
+read q2 = compare(p2,raw)
+read q3 = compare(p3,raw)
+read q4 = compare(p4,raw)
+read q5 = compare(p5,raw)
+read q6 = compare(p6,raw)
+read q7 = compare(p7,raw)
+read value = [0,1,1,1,1,0,0,0,0,1,1,1,1,1,1,0,1,1,0,1,1,0,0,0,0,1,1,1,1,1,1,0,1,1,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([q0,q1,q2,q3,q4,q5,q6,q7],value)
+read phase = [0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,1,0,0,0,0,0,1,1,1,1,0,1,0,1,1,1,1,1,0,0,1,0,0,1,1,1,0,0,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+prove derive([q0,q1,q2,q3,q4,q5,q6,q7],phase)
