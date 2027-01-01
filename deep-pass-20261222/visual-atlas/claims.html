@@ -10,7 +10,7 @@
 <style>
 .w, .n { transition: opacity .16s; }
 .n { cursor: pointer; outline: none; }
-.n:focus-visible .bx, .n:focus-visible > rect:first-of-type { stroke: var(--accent); stroke-width: 3; stroke-dasharray: none; }
+.n:focus-visible .bx, .n:focus-visible > rect:first-of-type { stroke: var(--ink); stroke-width: 3; stroke-dasharray: none; }
 .w { cursor: pointer; }
 .w.hot .l { stroke-width: 2.8; }
 svg.focus .n, svg.focus .w { opacity: .13; }
@@ -58,6 +58,7 @@ svg .n.fall .bx { stroke: var(--countermodel); stroke-width: 1.6; stroke-dasharr
     <aside id="drawer"></aside>
   </div>
 </main>
+<script src="data/encodings.js"></script>
 <script src="data/meta.js"></script>
 <script src="data/claims.js"></script>
 <script src="data/claims-layout.js"></script>

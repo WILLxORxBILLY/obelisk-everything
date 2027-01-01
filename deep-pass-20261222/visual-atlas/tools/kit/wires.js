@@ -66,14 +66,15 @@ export class MeshBuilder {
   }
 }
 
+/* end marks: +y points at the claim the wire touches, tip at the origin. Kinds without a direction carry their mark at both ends */
 const ENDS = {
   rests: () => new THREE.ConeGeometry(0.72, 1.75, 18).translate(0, -0.875, 0),
+  refines: () => { const P = (k) => [[0, 0], [0.78, -1.75], [-0.78, -1.75]].map(([x, y]) => new THREE.Vector2(x * k, -1.14 + (y + 1.14) * k)), s = new THREE.Shape(P(1)); s.holes.push(new THREE.Path(P(0.5).reverse())); return new THREE.ExtrudeGeometry(s, { depth: 0.5, bevelEnabled: false }).translate(0, 0, -0.25); },
   restricts: () => new THREE.BoxGeometry(2, 0.5, 0.9).translate(0, -0.3, 0),
-  refines: () => new THREE.TorusGeometry(0.66, 0.2, 10, 24).translate(0, -0.8, 0),
   agrees: () => new THREE.SphereGeometry(0.62, 16, 12).translate(0, -0.7, 0),
-  analogy: () => { const a = new THREE.CylinderGeometry(0.17, 0.17, 1.6, 8).rotateZ(-0.52).translate(-0.4, -0.72, 0); const b = new THREE.CylinderGeometry(0.17, 0.17, 1.6, 8).rotateZ(0.52).translate(0.4, -0.72, 0); return [a, b]; }
+  analogy: () => new THREE.TorusGeometry(0.52, 0.16, 10, 28).translate(0, -0.72, 0)
 };
-const BACK = { rests: 1.5, restricts: 0.3, refines: 1.45, agrees: 0.7, analogy: 0.3 };
+const BACK = { rests: 1.5, refines: 1.7, restricts: 0.3, agrees: 0.7, analogy: 1.3 }, BOTH = { agrees: 1, analogy: 1 };
 
 /* list: [{points:[[x,y,layer]...], kind, dash:[on,off,on,off], id}] */
 export class Wires {
@@ -82,12 +83,12 @@ export class Wires {
     opt = { radius: 0.9, round: 7, end: 5, ...opt };
     const b = new MeshBuilder();
     list.forEach((w, i) => {
-      const P = w.points.map((p) => new V3(...p)), n = P.length, d = P[n - 1].clone().sub(P[n - 2]), flat = new V3(d.x, d.y, 0);
-      const dir = flat.length() > 1e-6 ? flat.normalize() : new V3(0, 1, 0), tip = P[n - 1].clone();
-      P[n - 1].addScaledVector(dir, -opt.end * BACK[w.kind]);
+      const P = w.points.map((p) => new V3(...p)), n = P.length;
+      const head = (i, j) => { const d = P[i].clone().sub(P[j]), flat = new V3(d.x, d.y, 0); return flat.length() > 1e-6 ? flat.normalize() : new V3(0, 1, 0); };
+      const ends = [[n - 1, head(n - 1, n - 2)], ...(BOTH[w.kind] ? [[0, head(0, 1)]] : [])].map(([k, dir]) => ({ k, dir, tip: P[k].clone() }));
+      for (const e of ends) P[e.k].addScaledVector(e.dir, -opt.end * BACK[w.kind]);
       b.tube(roundPolyline(P, opt.round, 7), w.radius || opt.radius, i, w.dash || [0, 0, 0, 0], opt.sides || 8);
-      const e = ENDS[w.kind]();
-      for (const g of Array.isArray(e) ? e : [e]) b.solid(g, tip, dir, opt.end, i);
+      for (const e of ends) b.solid(ENDS[w.kind](), e.tip, e.dir, opt.end, i);
     });
     this.count = list.length;
     this.state = new Float32Array(this.count * 4);

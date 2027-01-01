@@ -280,6 +280,9 @@ def build_claims(recs, rnds):
         for r in dag[k]:
             want.add(r['record'])
     want |= set(cites(aud))
+    for f in sorted(os.listdir(HERE)):                     # records that the other views cite, listed in their reviewed text files
+        if f.endswith('_notes.json') and f != 'claims_notes.json':
+            want |= set(re.findall(r'"((?:R\d+|M)-\d+)"', read(os.path.join(HERE, f))))
     rmap = {r['id']: r for r in recs}
     cited = {i: rmap[i] for i in sorted(want) if i in rmap}
     finds = {}

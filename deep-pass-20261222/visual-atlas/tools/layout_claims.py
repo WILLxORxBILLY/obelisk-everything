@@ -1,13 +1,15 @@
-"""Places the claim graph on a grid and routes its edges like wires on a schematic. Own code, Python 3 with numpy.
-Deterministic: fixed seeds, no clock. Writes data/claims-layout.js.
+"""Places the claim graph and routes its relations like wires on a schematic. Own code, Python 3 standard library. Deterministic: no clock,
+no search over places. Writes data/claims-layout.js.
 
-Reading rules, all computed from dag.json and the layout itself:
-  - one block of columns per obligation (O1 to O4), in that order; nodes of obligation "all" go in the band between the two beams;
-  - three bands from the floor up: what is supplied; results below the verdict; what bears on the join;
-  - a claim sits higher than every claim it rests on ("rests" edges go up);
-  - the verdict Q and the open join Q-join are beams across all columns, because many claims of every column touch them;
-  - depth (the third axis) is the reading round: collection metadata, not time in the theory.
-The same routed polylines draw the 2D plate and the 3D view, so the front view of the 3D scene is the plate."""
+Every coordinate is a fact (tools/encodings.json, view 'claims'):
+  across   the obligation: one block of columns each, O1 to O4. A claim about all four is a bar across all four
+  up       the storey first: below the verdict beam, is it forced; above it, do the supplies join (a claim whose only drawn relations go to
+           Q-join, or a claim about all four). Then the support level: 0 for a supplied premise, otherwise one more than the highest claim
+           that it rests on. So a claim always stands above what it rests on
+  in a box reading order, left to right and down: by role (along the axes u and v of the logic plane), then round, then short name
+  depth    (the third axis) the reading round: collection metadata, not time in the theory
+Only the wires are routed by search, because a route carries no fact: the ends and the kind of line do. The same polylines draw the plate and
+the 3D view, so the front view of the 3D scene is the plate."""
 import heapq, itertools, json, math, os, random, sys
 from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -15,170 +17,89 @@ from common import *
 
 OBS = ['O1', 'O2', 'O3', 'O4']
 BEAMS = ('Q', 'Q-join')
+PLANE = {r: x['at'] for r, x in jload(os.path.join(HERE, 'encodings.json'))['colour']['roles'].items()}
+ROUNDS = ['backfill', 'evening', 'night', 'dawn', 'morning', 'midday']
 
 
-def bands(nodes, edges):
-    """band of each node: 'sup', 'res' or 'join' (a claim whose only outgoing edges go to Q-join, or an 'all' claim)"""
-    out = defaultdict(list)
+def levels(nodes, edges):
+    """support level of every claim: 0 if supplied, otherwise one more than the highest claim it rests on"""
+    st = {n['id']: n['status'] for n in nodes}
+    under = defaultdict(list)
     for e in edges:
-        out[e['source']].append(e['target'])
-    b = {}
-    for n in nodes:
-        if n['id'] in BEAMS:
-            continue
-        if n['status'] == 'supplied':
-            b[n['id']] = 'sup'
-        elif n['obligation'] == 'all' or (out[n['id']] and set(out[n['id']]) <= {'Q-join'}):
-            b[n['id']] = 'join'
-        else:
-            b[n['id']] = 'res'
-    return b
+        if e['kind'] == 'rests':
+            under[e['target']].append(e['source'])
+    lev = {}
+
+    def f(i, path=()):
+        assert i not in path, 'the supports run in a circle at ' + i
+        if i not in lev:
+            lev[i] = 0 if st[i] == 'supplied' else 1 + max([f(j, path + (i,)) for j in under[i]] or [0])
+        return lev[i]
+    for i in st:
+        f(i)
+    return lev
 
 
-def grid(nodes, b):
-    """how many columns each obligation gets, and how many rows each band gets"""
-    cnt = {(o, k): sum(1 for n in nodes if n['id'] in b and n['obligation'] == o and b[n['id']] == k) for o in OBS + ['all'] for k in ('sup', 'res', 'join')}
-    best = None
-    for cols in itertools.product(range(1, 4), range(1, 4), range(2, 8), range(1, 4)):
-        c = dict(zip(OBS, cols))
-        rows = {k: max(math.ceil(cnt[o, k] / c[o]) for o in OBS) for k in ('sup', 'res', 'join')}
-        tot = sum(cols)
-        while rows['join'] * tot < sum(cnt[o, 'join'] for o in OBS + ['all']):
-            rows['join'] += 1
-        w, h = tot * 250, (sum(rows.values()) + 2) * 92
-        waste = tot * sum(rows.values()) - len(b)
-        score = 0.6 * waste + 16 * abs(math.log((w / h) / 1.85))
-        if best is None or score < best[0]:
-            best = (score, c, rows)
-    return best[1], best[2]
+def storeys(nodes, edges):
+    """'sup' for the ground floor, 'res' for claims under the verdict, 'join' for claims that bear on the join, 'bar' for claims about all four"""
+    out = defaultdict(set)
+    for e in edges:
+        out[e['source']].add(e['target'])
+    return {n['id']: 'bar' if n['obligation'] == 'all' else 'sup' if n['status'] == 'supplied' else 'join' if out[n['id']] == {'Q-join'} else 'res' for n in nodes if n['id'] not in BEAMS}
 
 
-def place(nodes, edges, seed=7, iters=160000):
-    """simulated annealing over the grid cells of each band"""
-    rnd = random.Random(seed)
-    b = bands(nodes, edges)
-    cols, rows = grid(nodes, b)
-    colof = {}
-    c = 0
+def order_key(n, rounds):
+    u, v = PLANE[n['status']]
+    return (-u, -v, rounds.index(n['round']), n['short'].lower(), n['id'])
+
+
+def boxes_of(nodes, edges):
+    """the boxes of the sheet, each with its claims in reading order; and the bars"""
+    lev, st = levels(nodes, edges), storeys(nodes, edges)
+    rounds = ROUNDS + sorted({n['round'] for n in nodes} - set(ROUNDS))
+    boxes = defaultdict(list)                  # (storey, level, obligation) -> claims
+    for n in sorted((n for n in nodes if st.get(n['id'], 'bar') != 'bar'), key=lambda n: order_key(n, rounds)):
+        boxes[st[n['id']], lev[n['id']], n['obligation']].append(n['id'])
+    bars = [n['id'] for n in sorted((n for n in nodes if st.get(n['id']) == 'bar'), key=lambda n: order_key(n, rounds))]
+    kinds = sorted({(s, l) for s, l, _ in boxes}, key=lambda t: (('join', 'res', 'sup').index(t[0]), -t[1]))
+    return lev, st, boxes, bars, kinds
+
+
+def lines_of(boxes, kinds, c):
+    return {k: max(math.ceil(len(boxes[(*k, o)]) / c[o]) for o in OBS) for k in kinds}
+
+
+def place(nodes, edges, cols):
+    """every claim on the grid, for a given number of columns per obligation"""
+    lev, st, boxes, bars, kinds = boxes_of(nodes, edges)
+    lines = lines_of(boxes, kinds, cols)
+    colof, c = {}, 0
     for o in OBS:
         colof[o] = list(range(c, c + cols[o]))
         c += cols[o]
-    C = c
-    # rows from the top: join beam, join rows, verdict beam, result rows, supplied rows
-    R = [('beam', 'Q-join')] + [('cards', 'join')] * rows['join'] + [('beam', 'Q')] + [('cards', 'res')] * rows['res'] + [('cards', 'sup')] * rows['sup']
-    bandrows = {k: [i for i, r in enumerate(R) if r == ('cards', k)] for k in ('join', 'res', 'sup')}
-    beamrow = {r[1]: i for i, r in enumerate(R) if r[0] == 'beam'}
-    byid = {n['id']: n for n in nodes}
-    cells = {}
-    for i, k in b.items():
-        o = byid[i]['obligation']
-        cells[i] = [(r, x) for r in bandrows[k] for x in (colof[o] if o != 'all' else range(C))]
-    pos, used = {}, {}
-    for i in sorted(b, key=lambda i: (byid[i]['obligation'] == 'all', len(cells[i]), i)):
-        free = [q for q in cells[i] if q not in used]
-        q = free[rnd.randrange(len(free))]
-        pos[i] = q
-        used[q] = i
-    E = [(e['source'], e['target'], e['kind']) for e in edges]
+    R = [('beam', 'Q-join')] + [('bar', b) for b in bars]
+    pos = {}
+    for k in kinds:
+        if k[0] == 'res' and ('beam', 'Q') not in R:
+            R.append(('beam', 'Q'))
+        for o in OBS:
+            for i, n in enumerate(boxes[(*k, o)]):
+                pos[n] = (len(R) + i // cols[o], colof[o][i % cols[o]])
+        R += [('cards', k[0], k[1])] * lines[k]
+    return dict(pos=pos, C=c, R=R, colof=colof, cols=cols, beamrow={r[1]: i for i, r in enumerate(R) if r[0] != 'cards'}, band=st, level=lev)
 
-    def xy(i, other=None):
-        if i in beamrow:
-            return (beamrow[i], pos[other][1] if other in pos else (C - 1) / 2)
-        return pos[i]
 
-    EI = defaultdict(list)
-    for k, (a_, d_, _) in enumerate(E):
-        EI[a_].append(k)
-        EI[d_].append(k)
-    plain = [a_ not in beamrow and d_ not in beamrow for a_, d_, _ in E]
-
-    def ecost(k):
-        a_, d_, kind = E[k]
-        (r1, x1), (r2, x2) = xy(a_, d_), xy(d_, a_)
-        t = (1.0 if kind == 'rests' else 0.8) * (1.6 * abs(x1 - x2) + abs(r1 - r2))
-        if d_ in beamrow:
-            t += 0.7 * abs(r1 - r2)
-        if kind == 'rests' and r2 >= r1:
-            t += 9 + 4 * (r2 - r1)
-        if r1 == r2 and abs(x1 - x2) > 1:
-            t += 1.5
-        if x1 == x2 and abs(r1 - r2) > 1 and plain[k]:
-            t += 0.8 * sum(1 for r in range(min(r1, r2) + 1, max(r1, r2)) if (r, x1) in used)
-        return t
-
-    def cross(k, l):
-        if not (plain[k] and plain[l]):
-            return 0.0
-        (ay, ax), (by_, bx), (cy, cx), (dy, dx) = pos[E[k][0]], pos[E[k][1]], pos[E[l][0]], pos[E[l][1]]
-        if E[k][0] in E[l][:2] or E[k][1] in E[l][:2]:
-            return 0.0
-        d1 = (bx - ax) * (cy - ay) - (by_ - ay) * (cx - ax)
-        d2 = (bx - ax) * (dy - ay) - (by_ - ay) * (dx - ax)
-        if d1 * d2 >= 0:
-            return 0.0
-        d3 = (dx - cx) * (ay - cy) - (dy - cy) * (ax - cx)
-        d4 = (dx - cx) * (by_ - cy) - (dy - cy) * (bx - cx)
-        return 2.2 if d3 * d4 < 0 else 0.0
-
-    def part(ids_):
-        """the share of the total cost that depends on where these claims are"""
-        K = sorted({k for i in ids_ for k in EI[i]})
-        t = sum(ecost(k) for k in K) + sum(0.15 * abs(pos[i][1] - (C - 1) / 2) for i in ids_ if byid[i]['obligation'] == 'all')
-        S = set(K)
-        for n_, k in enumerate(K):
-            for l in range(len(E)):
-                if l not in S:
-                    t += cross(k, l)
-            for l in K[n_ + 1:]:
-                t += cross(k, l)
-        return t
-
-    def cost():
-        return sum(ecost(k) for k in range(len(E))) + sum(cross(k, l) for k in range(len(E)) for l in range(k + 1, len(E))) + sum(0.15 * abs(pos[i][1] - (C - 1) / 2) for i in pos if byid[i]['obligation'] == 'all')
-
-    cur = cost()
-    best = (cur, dict(pos))
-    T = 4.0
-    cool = (0.03 / T) ** (1.0 / (0.8 * iters))
-    ids = sorted(b)
-    for it in range(iters):
-        i = ids[rnd.randrange(len(ids))]
-        q = cells[i][rnd.randrange(len(cells[i]))]
-        p = pos[i]
-        if q == p:
-            continue
-        j = used.get(q)
-        if j is not None and p not in cells[j]:
-            continue
-        mv = [i] if j is None else [i, j]
-        was = part(mv)
-        pos[i] = q
-        used[q] = i
-        if j is not None:
-            pos[j] = p
-            used[p] = j
-        else:
-            del used[p]
-        new = cur + part(mv) - was
-        if new <= cur or rnd.random() < math.exp((cur - new) / T):
-            cur = new
-            if cur < best[0] - 1e-9:
-                best = (cur, dict(pos))
-        else:
-            pos[i] = p
-            used[p] = i
-            if j is not None:
-                pos[j] = q
-                used[q] = j
-            else:
-                del used[q]
-        T = max(0.03, T * cool)
-    pos.clear()
-    pos.update(best[1])
-    used.clear()
-    used.update({tuple(v): k for k, v in pos.items()})
-    best = (cost(), dict(pos))
-    return dict(pos=best[1], cost=best[0], C=C, R=R, colof=colof, beamrow=beamrow, band=b)
+def grids(nodes, edges, ratio, keep=12):
+    """how many columns each obligation gets is not a fact, so it may be chosen for short and uncrossed wires: the best few sheets by empty space and shape"""
+    _, _, boxes, bars, kinds = boxes_of(nodes, edges)
+    out = []
+    for cols in itertools.product(range(1, 4), range(1, 4), range(2, 7), range(1, 5)):
+        c = dict(zip(OBS, cols))
+        n = sum(lines_of(boxes, kinds, c).values())
+        w, h = sum(cols) * 250 + 124, n * 92 + 200 + 50 * len(bars)
+        empty = n * sum(cols) - sum(map(len, boxes.values()))
+        out.append((empty * .6 + 22 * abs(math.log(w / h / ratio)), cols))
+    return [dict(zip(OBS, c)) for _, c in sorted(out)[:keep]]
 
 
 # ------------------------------------------------------------------------------------------------ routing
@@ -203,7 +124,7 @@ def route(L, edges, seed=3):
                 out.append((('c', h, x + 1), pitch_x, 'h'))
             for r, h2 in ((h - 1, h - 1), (h, h + 1)):
                 if 0 <= r < len(R):
-                    if R[r][0] == 'beam':
+                    if R[r][0] != 'cards':
                         if x % 2 == 0:
                             out.append((('c', h2, x), 2 * pitch_y + 30, 'v'))
                     elif x % 2 == 0:
@@ -303,7 +224,7 @@ def route(L, edges, seed=3):
     return sol
 
 
-def geometry(L, edges, sol, card=(214, 64), beam=58, gutter=26, channel=24, step=7.5, seed=5, patience=400):
+def geometry(L, edges, sol, card=(214, 64), beam=58, bar=34, margin=124, gutter=26, channel=24, step=7.5, seed=5, patience=400):
     """tracks inside channels and gutters, then real coordinates. Returns node boxes and edge polylines (y down)."""
     C, R = L['C'], L['R']
     # split every path into straight runs: ('h', channel, x0, x1) and ('v', xpos, h0, h1) in lattice units
@@ -348,8 +269,7 @@ def geometry(L, edges, sol, card=(214, 64), beam=58, gutter=26, channel=24, step
                 ends.append(hi)
     ntr = {key: max(track[i, k] for i, k, _, _ in items) + 1 for key, items in lanes.items()}
     cw, chh = card
-    xg = []
-    x = 0.0
+    x = float(margin)                       # the left margin holds the names of the levels
     xs = {}
     for g in range(C + 1):
         w = gutter + step * max(0, ntr.get(('v', 2 * g), 0) - 1)
@@ -368,7 +288,7 @@ def geometry(L, edges, sol, card=(214, 64), beam=58, gutter=26, channel=24, step
         ys[h] = y + w / 2
         y += w
         if h < len(R):
-            hh = beam if R[h][0] == 'beam' else chh
+            hh = {'beam': beam, 'bar': bar}.get(R[h][0], chh)
             rowy[h] = (y, y + hh)
             y += hh
     H = y
@@ -530,27 +450,29 @@ def geometry(L, edges, sol, card=(214, 64), beam=58, gutter=26, channel=24, step
         boxes[i] = [round(xs[2 * c + 1] - cw / 2, 2), round(rowy[r][0], 2), cw, chh]
     gx = gutter / 2
     for b_, r in L['beamrow'].items():
-        boxes[b_] = [round(gx, 2), round(rowy[r][0], 2), round(W - 2 * gx, 2), beam]
+        boxes[b_] = [round(margin + gx, 2), round(rowy[r][0], 2), round(W - margin - 2 * gx, 2), round(rowy[r][1] - rowy[r][0], 2)]
     bays = {}
     for o, cs in L['colof'].items():
         bays[o] = [round(xs[2 * cs[0]], 2), round(xs[2 * cs[-1] + 2], 2)]
     rows = [[round(a, 2), round(b_, 2)] for a, b_ in (rowy[r] for r in range(len(R)))]
-    return dict(w=round(W, 2), h=round(H, 2), boxes=boxes, paths=[[[round(x_, 2), round(y_, 2)] for x_, y_ in P[i]] for i in range(len(edges))], bays=bays, rows=rows, rowkind=[list(r) for r in R], crossings=best)
-
-
-def trial(job):
-    nodes, edges, seed, iters = job
-    L = place(nodes, edges, seed=seed, iters=iters)
-    sol = route(L, edges)
-    g = geometry(L, edges, sol, seed=seed, patience=150)
-    bends = sum(len(p) - 2 for p in g['paths'])
-    length = sum(abs(a[0] - b[0]) + abs(a[1] - b[1]) for p in g['paths'] for a, b in zip(p, p[1:]))
-    return (30 * g['crossings'] + 6 * bends + length / 60, seed, L, sol, g, bends, length)
+    return dict(w=round(W, 2), h=round(H, 2), margin=margin, boxes=boxes, paths=[[[round(x_, 2), round(y_, 2)] for x_, y_ in P[i]] for i in range(len(edges))], bays=bays, rows=rows, rowkind=[list(r) for r in R], crossings=best)
 
 
 def final(job):
     L, edges, sol, seed, kw = job
-    return geometry(L, edges, sol, seed=seed, patience=420, **kw)
+    g = geometry(L, edges, sol, seed=seed, **kw)
+    bends = sum(len(p) - 2 for p in g['paths'])
+    return (g['crossings'], bends, seed), g
+
+
+def trial(job):
+    nodes, edges, cols, ratio = job
+    L = place(nodes, edges, cols)
+    sol = route(L, edges)
+    g = geometry(L, edges, sol, seed=1, patience=30)
+    length = sum(abs(a[0] - b[0]) + abs(a[1] - b[1]) for p in g['paths'] for a, b in zip(p, p[1:]))
+    empty = sum(1 for r in L['R'] if r[0] == 'cards') * L['C'] - len(L['pos'])
+    return g['crossings'] + .25 * sum(len(p) - 2 for p in g['paths']) + length / 900 + .5 * empty + 30 * abs(math.log(g['w'] / g['h'] / ratio)), tuple(cols.values()), g['crossings'], (g['w'], g['h']), L, sol
 
 
 def main():
@@ -558,23 +480,26 @@ def main():
     import hashlib
     cl = read_js('claims.js')
     nodes, edges = cl['nodes'], cl['edges']
-    key = hashlib.sha256(json.dumps([[(n['id'], n['obligation'], n['status'], n['round']) for n in nodes], [(e['source'], e['target'], e['kind']) for e in edges], read(os.path.abspath(__file__))]).encode()).hexdigest()
+    key = hashlib.sha256(json.dumps([[(n['id'], n['obligation'], n['status'], n['round'], n['short']) for n in nodes], [(e['source'], e['target'], e['kind']) for e in edges], PLANE, read(os.path.abspath(__file__))]).encode()).hexdigest()
     try:
         if read_js('claims-layout.js').get('key') == key and '--force' not in sys.argv:
             print('layout: the graph and this script are unchanged, so the layout is kept')
             return
     except (OSError, ValueError):
         pass
+    big = dict(card=(250, 104), beam=74, bar=50, margin=150, gutter=28, channel=28, step=8)
+    sheets = {'screen': (1.2, {}), 'print': (1.75, big)}     # the shape of half a window, and the shape of a wide page
     with Pool(min(4, os.cpu_count() or 1)) as pool:
-        cand = []
-        for t in pool.imap_unordered(trial, [(nodes, edges, s, 30000) for s in range(1, 13)]):
-            cand.append(t)
-            print('  seed %d: cost %.1f, crossings %d, bends %d, wire %.0f, score %.0f' % (t[1], t[2]['cost'], t[4]['crossings'], t[5], t[6], t[0]), flush=True)
-        cand.sort(key=lambda t: (t[0], t[1]))
-        _, seed, L, sol = cand[0][:4]
-        g, pr = pool.map(final, [(L, edges, sol, seed, {}), (L, edges, sol, seed, dict(card=(250, 104), beam=74, gutter=28, channel=28, step=8))])
-    write_js('claims-layout.js', 'claimsLayout', dict(key=key, seed=seed, band=L['band'], screen=g, print=pr), 'Grid places and wire routes for the claim graph.')
-    print('layout: seed %d, %d x %d, %d crossings on screen, %d on the plate' % (seed, g['w'], g['h'], g['crossings'], pr['crossings']))
+        jobs = [(k, (nodes, edges, c, r)) for k, (r, _) in sheets.items() for c in grids(nodes, edges, r)]
+        res = pool.map(trial, [j for _, j in jobs], chunksize=1)
+        pick = {k: min((t for (q, _), t in zip(jobs, res) if q == k), key=lambda t: t[:2]) for k in sheets}
+        fin = [(k, (pick[k][4], edges, pick[k][5], s, dict(patience=260, **kw))) for k, (_, kw) in sheets.items() for s in range(1, 9)]
+        res = pool.map(final, [j for _, j in fin], chunksize=1)
+        out = {k: min((t for (q, _), t in zip(fin, res) if q == k), key=lambda t: t[0])[1] for k in sheets}
+    L = pick['screen'][4]
+    write_js('claims-layout.js', 'claimsLayout', dict(key=key, band=L['band'], level=L['level'], **out), 'Places of the claims, computed from the facts, and the routes of the relations.')
+    for k in sheets:
+        print('layout %s: columns %s, %.0f x %.0f, %d crossings' % (k, pick[k][1], out[k]['w'], out[k]['h'], out[k]['crossings']))
 
 
 if __name__ == '__main__':

@@ -1,0 +1,129 @@
+"""Path-traced stills of the algebra models, from models/*.glb. Needs the bpy module (Blender 5.3) in an environment of its own.
+usage: python tools/render_cycles.py OUT_DIR NAME light|dark [samples] [width]      writes OUT_DIR/NAME-light.webp or NAME-dark.webp
+For the home page: OUT_DIR is stills, NAME is 'algebra' (all five on one table), 56 samples, 1680 wide; about two minutes each on four cores.
+NAME can also be one exhibit. Every lamp, the sky and the backdrop are pure greys, so the only colour in a
+picture is the amber of supplied premises."""
+import math, os, sys
+import bpy
+from mathutils import Vector
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT, NAME, THEME = sys.argv[1:4]
+SAMPLES, WIDTH = int(sys.argv[4]) if len(sys.argv) > 4 else 64, int(sys.argv[5]) if len(sys.argv) > 5 else 1400
+DARK = THEME == 'dark'
+# direction the camera looks from (azimuth, elevation in degrees), lens in mm, aspect, tightness
+VIEW = {'cover': (16, 9, 70, 16 / 9, .98), 'cross': (22, 12, 70, 16 / 9, 1.0), 'turns': (22, 15, 70, 16 / 9, 1.0), 'band': (10, 30, 75, 21 / 9, 1.0), 'ring': (14, 38, 70, 16 / 9, 1.0), 'algebra': (4, 21, 95, 21 / 9, .93)}
+# where each model stands in the family portrait: x, y in millimetres, turn in degrees. The places carry no fact
+TABLE = {'cross': (-140, 56, -17), 'cover': (14, 62, -13), 'turns': (136, 58, -20), 'band': (-62, -84, 0), 'ring': (96, -76, 0)}
+az, el, lens, aspect, tight = VIEW[NAME]
+bpy.ops.wm.read_factory_settings(use_empty=True)
+S = bpy.context.scene
+for n in (TABLE if NAME == 'algebra' else [NAME]):
+    was = set(S.objects)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(HERE, '..', 'models', n + '.glb'))
+    if NAME == 'algebra':
+        new = [o for o in S.objects if o not in was]
+        S.view_layers[0].update()
+        low = min((o.matrix_world @ Vector(c)).z for o in new if o.type == 'MESH' for c in o.bound_box)
+        x, y, turn = TABLE[n]
+        for o in new:
+            if o.parent is None:
+                o.rotation_mode = 'XYZ'
+                o.location = (x / 1000, y / 1000, -low)
+                o.rotation_euler = (o.rotation_euler.x, o.rotation_euler.y, o.rotation_euler.z + math.radians(turn))
+for o in S.objects:                                          # smooth normals come with the file; only the materials get a little more body
+    o.select_set(False)
+for m in bpy.data.materials:
+    b = m.node_tree.nodes.get('Principled BSDF') if m.node_tree else None
+    if not b:
+        continue
+    if m.name.startswith('grey'):
+        b.inputs['Coat Weight'].default_value = .12
+        b.inputs['Coat Roughness'].default_value = .3
+    if m.name.startswith('white'):
+        b.inputs['Coat Weight'].default_value = .5
+        b.inputs['Coat Roughness'].default_value = .08
+    if m.name.startswith('black'):
+        b.inputs['Coat Weight'].default_value = .3
+        b.inputs['Coat Roughness'].default_value = .2
+S.view_layers[0].update()
+pts = [o.matrix_world @ Vector(c) for o in S.objects if o.type == 'MESH' for c in o.bound_box]
+lo, hi = [Vector(f(p[i] for p in pts) for i in range(3)) for f in (min, max)]
+c, size = (lo + hi) / 2, (hi - lo).length
+# a seamless backdrop: floor, a wide curve, and a wall
+back_m = bpy.data.materials.new('backdrop')
+back_m.use_nodes = True
+bb = back_m.node_tree.nodes['Principled BSDF']
+bb.inputs['Base Color'].default_value = (.105, .105, .105, 1) if DARK else (.50, .50, .50, 1)
+bb.inputs['Roughness'].default_value = .55 if DARK else .8
+bb.inputs['Specular IOR Level'].default_value = .35 if DARK else .2
+Rb, zf = size * 1.2, lo.z - size * .004
+prof = [(-size * 6, zf)] + [(size * 1.6 + Rb * math.sin(t), zf + Rb * (1 - math.cos(t))) for t in [math.pi / 2 * k / 24 for k in range(25)]] + [(size * 1.6 + Rb, zf + size * 8)]
+dir_y, dir_x = Vector((-math.sin(math.radians(az)), math.cos(math.radians(az)), 0)), Vector((math.cos(math.radians(az)), math.sin(math.radians(az)), 0))
+V, F = [], []
+for i, (y, z) in enumerate(prof):
+    for sx in (-1, 1):
+        p = Vector((c.x, c.y, 0)) + dir_y * y + dir_x * sx * size * 14
+        V.append((p.x, p.y, z))
+    if i:
+        F.append((2 * i - 2, 2 * i - 1, 2 * i + 1, 2 * i))
+me = bpy.data.meshes.new('backdrop')
+me.from_pydata(V, [], F)
+me.polygons.foreach_set('use_smooth', [True] * len(F))
+me.materials.append(back_m)
+S.collection.objects.link(bpy.data.objects.new('backdrop', me))
+
+
+def light(a, e, d, w, power):
+    p = c + Vector((math.sin(math.radians(a)) * math.cos(math.radians(e)), -math.cos(math.radians(a)) * math.cos(math.radians(e)), math.sin(math.radians(e)))) * size * d
+    L = bpy.data.lights.new('soft box', 'AREA')
+    L.shape, L.size, L.size_y, L.energy = 'RECTANGLE', size * w, size * w * .7, power * size * size
+    o = bpy.data.objects.new('soft box', L)
+    o.location = p
+    o.rotation_euler = (c - p).to_track_quat('-Z', 'Y').to_euler()
+    S.collection.objects.link(o)
+
+
+light(az - 48, 56, 2.0, 1.3, 32 if DARK else 38)      # the table is a middle grey in both themes, so that white and black both stand out
+light(az + 66, 26, 2.1, 1.0, 10 if DARK else 9)
+light(az + 172, 46, 2.1, 1.6, 20 if DARK else 16)
+W = bpy.data.worlds.new('studio')
+S.world = W
+W.use_nodes = True
+W.node_tree.nodes['Background'].inputs[0].default_value = (.84, .84, .84, 1)
+W.node_tree.nodes['Background'].inputs[1].default_value = .34 if DARK else .62
+cam = bpy.data.cameras.new('camera')
+cam.lens, cam.sensor_width = lens, 36
+C = bpy.data.objects.new('camera', cam)
+S.collection.objects.link(C)
+S.camera = C
+a, e = math.radians(az), math.radians(el)
+back = Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)))
+C.rotation_euler = back.to_track_quat('Z', 'Y').to_euler()
+S.render.resolution_x, S.render.resolution_y, S.render.resolution_percentage = WIDTH, round(WIDTH / aspect), 100
+right, up = back.to_track_quat('Z', 'Y') @ Vector((1, 0, 0)), back.to_track_quat('Z', 'Y') @ Vector((0, 1, 0))
+t = 18 / lens                                                 # half width over distance
+d, m = size * 2, c.copy()
+for _ in range(12):                                           # move the camera until every corner just fits
+    xs = [(p - m).dot(right) / (d - (p - m).dot(back)) / t for p in pts]
+    ys = [(p - m).dot(up) / (d - (p - m).dot(back)) / t * aspect for p in pts]
+    m += right * (min(xs) + max(xs)) / 2 * d * t + up * (min(ys) + max(ys)) / 2 * d * t / aspect
+    d *= max((max(xs) - min(xs)) / 2, (max(ys) - min(ys)) / 2) * 1.16 * tight
+C.location = m + back * d
+S.render.engine = 'CYCLES'
+S.cycles.device, S.cycles.samples, S.cycles.use_denoising = 'CPU', SAMPLES, True
+S.cycles.adaptive_threshold, S.cycles.max_bounces, S.cycles.seed = .02, 8, 1
+S.view_settings.view_transform, S.view_settings.exposure = 'Khronos PBR Neutral', .1 if DARK else 0
+S.render.image_settings.file_format, S.render.image_settings.color_mode, S.render.image_settings.quality = 'WEBP', 'RGB', 92
+S.render.use_stamp = False                                    # no host name or date inside the picture
+for k in ('date', 'time', 'render_time', 'filename', 'hostname', 'scene', 'camera', 'frame', 'memory'):
+    if hasattr(S.render, 'use_stamp_' + k):
+        setattr(S.render, 'use_stamp_' + k, False)
+S.render.filepath = os.path.join(OUT, '%s-%s.webp' % (NAME, THEME))
+bpy.ops.render.render(write_still=True)
+import json
+idx = os.path.join(OUT, 'renders.json')
+rec = json.load(open(idx)) if os.path.exists(idx) else {}
+spec = {r['id']: r['spec'] for r in json.load(open(os.path.join(HERE, '..', 'models', 'index.json')))}
+rec['%s-%s' % (NAME, THEME)] = {n: spec[n] for n in (TABLE if NAME == 'algebra' else [NAME])}
+json.dump(rec, open(idx, 'w'), indent=1, sort_keys=True)
+print('rendered', NAME, S.render.resolution_x, S.render.resolution_y)

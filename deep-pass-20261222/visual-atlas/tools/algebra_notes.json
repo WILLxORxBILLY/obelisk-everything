@@ -1,0 +1,71 @@
+{
+ "_note": "Agent-written texts for the algebra exhibits. 'claims' and 'limits' are node ids of dag.json, 'cites' are reader record ids; the page shows both word for word. 'conditions' must stay next to every statement. 'recomputed' says what tools/algebra.py computed again for the picture: that checks the picture, and it raises no evidence role. 'free' lists every choice in the drawing that carries no fact.",
+ "exhibits": {
+  "cover": {
+   "name": "The cover",
+   "title": "Two shells that cannot be kept apart",
+   "lead": "Four marks. A contact swaps two of them. Each signed act has two literal acts over it, and they differ only by a sign. If the two never mixed, there would be two separate shells, and the shell would tell you the sign. They do mix: some contacts must cross from one shell to the other, wherever you try to put the crossings.",
+   "read": [["Corner", "A signed act: where the marks go, and which of them turn negative. Conjugation sees this much."], ["Bar with two beads", "The two literal acts over that signed act. Conjugation cannot tell them apart, so both are plain grey."], ["White bead, black bead", "The unit, +1, and the act \u22121 over it. Only here is a sign given, because the unit is the reference."], ["Edge, drawn as two tracks", "One contact. It joins the two beads at one end to the two beads at the other."], ["Crossed tracks", "Here the contact goes from the outer shell to the inner one."], ["Face with a black coin", "A relation between two contacts. Going once round it brings every mark home, and turns the sign: \u22121. All fourteen faces do this."]],
+   "free": ["Which bead of a pair is drawn outside is free, and no choice fits everywhere. Click a bar to swap its two beads: the crossings move, and every face still has an odd number of them. Seven is the least.", "The chain 12, 23, 34 is one choice of three contacts. Any three that link the four marks without a loop give 48 over 24 over 24."],
+   "conditions": [["S-acc", "The chart is supplied: even rank, and every pair of marks anticommutes."], ["S-lift", "That contact lifts are legal acts is supplied."], ["S-ref", "Reading the sign needs a supplied reference that does the same act."]],
+   "claims": ["P1-cover", "P1-blind", "P1-read"],
+   "limits": ["L-batteryK"],
+   "formulas": ["u_{ij}=\\tfrac{1}{\\sqrt2}\\,(g_i+g_j),\\qquad u_{ij}^2=1", "u_{12}\\,u_{34}=-\\,u_{34}\\,u_{12}\\quad\\text{(a square face)}", "(u_{12}\\,u_{23})^3=-1\\quad\\text{(a hexagon face)}", "\\text{chain: }48\\to24\\to24,\\qquad \\text{all six contacts: }384\\to192\\to24", "24-36+14=2\\quad\\text{(the faces close up into a sphere)}"],
+   "recomputed": "All 384 literal acts and every contact step between them. The 14 faces, each with its sign. That seven crossings are needed and enough. That all six contacts give eight copies of this shell.",
+   "cites": ["M-75", "M-73", "M-71", "M-72", "M-70", "R31-30", "R26-36"]
+  },
+  "cross": {
+   "name": "Sixteen meetings",
+   "title": "Sixteen ways two contacts can meet",
+   "lead": "Contact U has two parents, and so has contact V. Each case draws the four parents and a black rod wherever two of them are other. What does it cost to swap U and V? The pattern of rods decides.",
+   "read": [["Four grey beads", "The four parents. The two of U are on the left, the two of V on the right."], ["Black rod", "These two parents are other: swapping them costs \u22121. No rod: they are silent."], ["Half white, half black ball", "Two words with the same contacts give the same signed act and opposite signs. The number is the fewest contacts where that happens."], ["No ball", "That never happens, at any length."], ["Height", "How many of the four crossings are other: none at the bottom, four at the top."], ["Hairline", "One comparison changes, and nothing else. Parallel hairlines change the same comparison."]],
+   "free": ["Which direction stands for which comparison is free. Comparisons that share a parent are next to each other.", "Which corner of a case is which parent is free, as long as U stays left and V right."],
+   "conditions": [["S-amb", "The four parents are independent, and the space around them has no hidden central direction. Both are supplied."], [null, "Inside each contact the two parents are other. The signed lifts are hypotheses."]],
+   "claims": ["H-disc", "D-rank1", "silent"],
+   "limits": ["D-fixture"],
+   "formulas": ["U=\\tfrac{1}{\\sqrt2}(x+y),\\qquad V=\\tfrac{1}{\\sqrt2}(z+w)", "M=\\begin{pmatrix}B(x,z)&B(x,w)\\\\ B(y,z)&B(y,w)\\end{pmatrix}", "UV=\\lambda\\,VU\\iff M\\ \\text{constant}", "\\text{a hidden sign at some length}\\iff\\operatorname{rank}_{\\mathbb F_2}M=1"],
+   "recomputed": "All 16 cases with all 16 sign choices, and every pair of words up to eight contacts. For longer words the written proof is the source.",
+   "cites": ["M-69", "M-70", "R23-51", "R24-46", "R22-32"]
+  },
+  "turns": {
+   "name": "Quarter turns",
+   "title": "One quarter turn or three",
+   "lead": "Two meanings that are other, x and y, and their sum xy. Each is kept with one sign bit. What each of them squares to is a free answer, and so is which of the two orders carries the sign. Three yes-or-no questions give eight rules, one at each corner of a cube. Six have one quarter turn. Two have three.",
+   "read": [["White bead, black bead", "A meaning with sign +, and the same meaning with sign \u2212. The poles are +1 and \u22121."], ["Black ring", "This meaning squares to \u22121. It takes four steps to come home: a quarter turn."], ["White arcs", "This meaning squares to +1. Two steps and it is home."], ["Left or right", "What x squares to: \u22121 on the left, +1 on the right."], ["Down or up", "What y squares to: \u22121 below, +1 above."], ["Front or back", "Which order is written with the sign: yx in front, xy behind. The globes are the same, so this answer changes no square."]],
+   "free": ["Where x, y and xy stand round the middle is free. The angles are equal, because none of the three is special until the squares are given."],
+   "conditions": [[null, "The outcome of a comparison is kept as one bit that composes."], [null, "The squares are supplied. The comparison table does not choose between the cases."]],
+   "claims": [],
+   "limits": ["D-charge"],
+   "formulas": ["xy=-\\,yx", "(xy)^2=-\\,x^2y^2"],
+   "check": ["Rechecked here", "deep-pass-20261222/tools/record_group_check.log: eight one-bit rules for one pair, six dihedral and two quaternion. deep-pass-20261222/tools/record_premise_check.log: the same eight from weaker premises."],
+   "recomputed": "All eight one-bit rules, each checked to be a group, with the square of every meaning.",
+   "cites": ["R6-143", "R6-130", "R20-33", "R24-49"]
+  },
+  "band": {
+   "name": "The half twist",
+   "title": "Home with the same sign, or with the other one",
+   "lead": "Two contacts that share a mark, done in turn: u, v, u, v. After six contacts every mark is home. The literal word is home too, or it is \u22121. The shared mark decides which. Draw a line between every two acts that differ only by a sign, and the lines sweep out a strip. On the left the strip closes with half a twist. On the right it closes without one.",
+   "read": [["Bar across the strip", "One signed act. Its two ends are its two literal acts."], ["Bead", "A literal act that the word reaches. On the left all twelve are reached. On the right only six are, so the other edge stays bare."], ["White bead", "The start, +1: the reference."], ["Black bead", "One lap later: the same signed act, sign \u22121."], ["Coin", "The sign you pick up by going round once: black \u22121, white +1."]],
+   "free": ["Which edge is up at the start is free. Whether the strip has a half twist is not."],
+   "conditions": [["S-acc", "The chart is supplied: even rank, and every pair of marks anticommutes."], ["S-lift", "That contact lifts are legal acts is supplied."], [null, "One fixed lift for each contact, real coefficients, and no two contacts on the same pair of marks."]],
+   "claims": ["P2-kernel", "P1-cover"],
+   "limits": [],
+   "formulas": ["u=\\tfrac{1}{\\sqrt2}(g_1+g_2),\\qquad v=\\tfrac{1}{\\sqrt2}(\\pm g_2+g_3)", "+:\\quad uv+vu=1,\\quad (uv)^3=-1", "-:\\quad uv+vu=-1,\\quad (uv)^3=+1"],
+   "recomputed": "Both cases in full: 12 literal acts over 6 signed acts when the shared signs are equal, 6 over 6 when they are opposite.",
+   "cites": ["M-78", "M-77", "M-71"]
+  },
+  "ring": {
+   "name": "The odd ring",
+   "title": "Same hits, opposite signs",
+   "lead": "Residents stand in a ring. Neighbours are other to each other. In the middle is the thing they hit. A resident may hit the thing only while the two are other. Each hit turns the relation between the thing and both neighbours of the one who hit. Two different orders of the same hits can leave opposite signs, but only on an odd ring, and only from a start that fits.",
+   "read": [["Grey bead", "A resident, and in the middle the thing."], ["Black rod on the ring", "These two residents are other, so swapping their hits costs \u22121."], ["Black rod to the middle", "This resident and the thing are other, so it may hit now."], ["No rod to the middle", "They are silent: it may not hit now."], ["Arrow on the ring", "Of these two neighbours, the one at the tail hits first. This is an order of hits, not time."], ["Coin", "The sign between the two orders: \u22121 to the power of the number of arrows that turned round."]],
+   "free": ["Where the ring starts, and which way round it is drawn, is free."],
+   "conditions": [[null, "The signed lift is supplied."], [null, "A resident acts only on a thing it is other to. There are no other residents and no shortcuts across the ring."], [null, "A thing keeps the order of its makers. This is a hypothesis of the chain."], [null, "The start must fit: an even number of rods to the middle, and not zero."]],
+   "claims": ["D-oddring"],
+   "limits": ["S-ref"],
+   "formulas": ["h\\neq 0,\\qquad \\sum_i h_i\\equiv 0 \\pmod 2", "\\text{sign}=(-1)^{\\text{neighbour pairs whose order changed}}"],
+   "recomputed": "All 680 starts on rings of 3, 5, 7 and 9: an exhaustive search agrees with the start condition every time. On rings of 4, 6 and 8 no start gives opposite signs.",
+   "cites": ["R26-99", "R24-33", "R26-14", "R35-31"]
+  }
+ }
+}

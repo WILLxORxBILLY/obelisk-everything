@@ -91,6 +91,7 @@ float d=md(texture(uA,vUv).rgb)-.5;float a=clamp(d*sp+.5+.06,0.,1.);a*=vC.a;if(a
       this.geo.setAttribute('gU', new THREE.InstancedBufferAttribute(U, 4));
       this.geo.setAttribute('gL', new THREE.InstancedBufferAttribute(L, 1));
       this.geo.instanceCount = n;
+      this.geo._maxInstanceCount = undefined; // three.js keeps the count of the first, shorter text otherwise, and cuts the rest off
       this._dirtyG = false;
     }
     const ppu = s.rig.pxPerUnit;

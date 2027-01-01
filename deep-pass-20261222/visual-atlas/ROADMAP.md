@@ -1,19 +1,25 @@
 # Roadmap
 
-Agent-written. Most valuable first. New data from the deep pass always comes before this list.
+Agent-written. Most valuable first. New data from the deep pass always comes before this list. Every new view starts with its lines in `tools/encodings.json`: no mark without a fact.
 
 | # | Item | State |
 |---|---|---|
 | 1 | Data layer, design system, checks, self-test | done |
-| 2 | Claim graph, 3D and plate linked, with premise withdrawal | done, first version |
-| 3 | The algebra as solid objects: the cover 384 / 192 / 24, the sixteen cross matrices, quaternion and dihedral groups, the double cover, the odd ring. GLB, STL and STEP. Path-traced stills | next |
-| 4 | Who read whom: pins and citations per round, and a test of independence for each agreement | |
-| 5 | Twin worlds for O1 to O4, each with the least known addition that tells them apart | |
-| 6 | Shares in the simplex: orders that even out, orders that end anywhere, limit sets | |
-| 7 | Every record on one map: local embeddings, UMAP, search, lasso | |
-| 8 | Corrections: what each later round and audit changed, old text beside new | |
-| 9 | Print plates for every view | claims done |
-| 10 | Home page hero and stills from a path tracer | |
+| 2 | Claim graph, 3D and plate linked, with premise withdrawal | done |
+| 3 | The encoding contract: every colour and mark stands for one fact, tested by script | done for all built views |
+| 4 | The algebra as solid objects, with GLB, STL and STEP, a path-traced picture and a print plate | done, first version |
+| 5 | Who read whom: pins and citations per round, and a test of independence for each agreement | next |
+| 6 | Twin worlds for O1 to O4, each with the least known addition that tells them apart | |
+| 7 | Shares in the simplex: orders that even out, orders that end anywhere, limit sets | |
+| 8 | Every record on one map: local embeddings, UMAP, search, lasso | |
+| 9 | Corrections: what each later round and audit changed, old text beside new | |
+| 10 | Print plates for every view | claims and algebra done |
+
+## More algebra, later
+- The 15,625 four-mark sign charts, and why exactly 153 have a trivial kernel.
+- The rank-eight lap 7, 39, 103, 71, and why it is not the free chart.
+- The graded law for k disjoint pairs, and its dimension.
+- The ring as a tower: one floor for each hit, so that two orders can be compared floor by floor.
 
 ## Ideas kept for later
 - One linked selection across all views, so a record lit on the map is lit in the graph.

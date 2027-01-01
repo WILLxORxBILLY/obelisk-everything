@@ -1,0 +1,564 @@
+"""The algebra exhibits: exact computation first, then one geometry specification per object. Own code, Python 3 standard library,
+integers only (powers of 1/sqrt 2 are kept as an exponent). The browser scene, the GLB, STL and STEP files and the path-traced stills
+are all made from the specification written here (data/algebra.js), so they cannot drift apart.
+
+One grammar for every exhibit (tools/encodings.json, view 'algebra'):
+  bead               one element: an act, a meaning, a resident or a thing
+  grey, white, black    no sign given; sign +1; sign -1, always against a named reference
+  half and half      both signs occur over the same signed act
+  black rod          the two beads are other: swapping them costs -1. No rod: silent
+  bar, bead at each end   one signed act and its two literal acts
+  thin track         one step, one more contact
+  coin in a loop     the sign picked up by going round the loop once
+  hairline           an axis: one yes-or-no question
+  dashed amber frame the premises under the object are supplied
+
+  cover   contacts 12, 23 and 34 on four marks: the corners, edges and faces of a truncated octahedron are the acts, contacts and relations
+  cross   the sixteen ways two contacts on independent parents can meet, each drawn as its own comparison graph, on a cube of four questions
+  turns   the eight one-bit rules for a pair that is other, on a cube of three questions
+  band    two contacts that share a mark: the strip of twin acts closes with half a twist, or without one
+  ring    residents round a ring and the thing they hit"""
+import itertools, math, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import *
+import palette
+
+# physically based materials, one table for the page, the GLB files and the path-traced stills: base colour (linear), metalness, roughness.
+# Pure greys, and the one colour of a supplied premise
+MAT = {'grey': ((.30, .30, .30), .45, .46), 'white': ((.87, .87, .87), 0, .30), 'black': ((.022, .022, .022), 0, .38), 'hair': ((.30, .30, .30), 0, .6),
+       'supplied': (tuple(round(c, 4) for c in palette.lin(palette.colours('light')['supplied'])), 0, .55)}
+
+
+# ------------------------------------------------------------------------------------------------ exact twisted group algebra
+class Algebra:
+    """basis e_a for a in F2^n, e_a e_b = (-1)^beta(a, b) e_(a+b), beta the strict upper triangle of the comparison form, so e_i^2 = 1"""
+
+    def __init__(self, B):
+        self.n = n = len(B)
+        self.row = [sum(1 << j for j in range(n) if j > i and B[i][j]) for i in range(n)]
+
+    def sign(self, a, b):
+        s = 0
+        i = 0
+        while a >> i:
+            if a >> i & 1:
+                s ^= bin(self.row[i] & b).count('1') & 1
+            i += 1
+        return -1 if s else 1
+
+    def mul(self, x, y):
+        (k, c), (l, d) = x, y
+        o = {}
+        for a, u in c:
+            for b, v in d:
+                o[a ^ b] = o.get(a ^ b, 0) + self.sign(a, b) * u * v
+        return norm(k + l, o)
+
+
+def norm(k, o):
+    """(1/sqrt2)^k times an integer combination, reduced so that equal elements have equal keys"""
+    o = {a: v for a, v in o.items() if v}
+    while k >= 2 and o and all(v % 2 == 0 for v in o.values()):
+        o = {a: v // 2 for a, v in o.items()}
+        k -= 2
+    return (k if o else 0, tuple(sorted(o.items())))
+
+
+neg = lambda x: (x[0], tuple((a, -v) for a, v in x[1]))
+ONE = (0, ((0, 1),))
+chart = lambda m: Algebra([[int(i != j) for j in range(m)] for i in range(m)])       # every pair of marks anticommutes
+contact = lambda i, j, a=1, b=1: norm(1, {1 << i: a, 1 << j: b})
+
+
+def orbit(A, gens):
+    """all products of the generators (each its own inverse), with the table of right multiplications and the inverse of each"""
+    idx, elems, inv, nxt = {ONE: 0}, [ONE], [ONE], []
+    i = 0
+    while i < len(elems):
+        row = []
+        for g in gens:
+            y = A.mul(elems[i], g)
+            if y not in idx:
+                idx[y] = len(elems)
+                elems.append(y)
+                inv.append(A.mul(g, inv[i]))
+            row.append(idx[y])
+        nxt.append(row)
+        i += 1
+    return elems, inv, nxt
+
+
+def action(A, x, xi):
+    """conjugation on the marks: [(image mark, sign)]"""
+    out = []
+    for j in range(A.n):
+        k, c = A.mul(A.mul(x, (0, ((1 << j, 1),))), xi)
+        assert k == 0 and len(c) == 1 and abs(c[0][1]) == 1
+        out.append((c[0][0].bit_length() - 1, c[0][1]))
+    return tuple(out)
+
+
+# ------------------------------------------------------------------------------------------------ geometry specification (millimetres)
+add3 = lambda *v: [sum(c) for c in zip(*v)]
+mul3 = lambda k, v: [k * c for c in v]
+dot3 = lambda a, b: sum(x * y for x, y in zip(a, b))
+cross3 = lambda a, b: [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+unit3 = lambda v: mul3(1 / math.sqrt(dot3(v, v)), v)
+
+
+class Spec:
+    """parts grouped by primitive and material. kinds and their numbers:
+    ball [p] r; rod [a, b] r; arc [c, u, v, R, a0, a1] r; slab [p, w, h, d] r = rounding; coin [c, n, t] r; half [c, n] r, the half ball on
+    the side of n; band [c, R, w, t, half turns]"""
+
+    def __init__(self, id, title):
+        self.d = dict(id=id, title=title, groups=[])
+        self.g = {}
+
+    def add(self, kind, mat, name, data, r=None, tag=None):
+        key = (kind, mat, name, r)
+        if key not in self.g:
+            self.g[key] = dict(kind=kind, mat=mat, name=name, r=r, data=[], tags=[])
+            self.d['groups'].append(self.g[key])
+        self.g[key]['data'].append([round(float(x), 4) for x in data])
+        self.g[key]['tags'].append(tag)
+
+    def ball(self, mat, name, p, r, tag=None):
+        self.add('ball', mat, name, p, r, tag)
+
+    def rod(self, mat, name, a, b, r, tag=None):
+        self.add('rod', mat, name, [*a, *b], r, tag)
+
+    def arc(self, mat, name, c, u, v, R, r, a0, a1, tag=None):
+        self.add('arc', mat, name, [*c, *u, *v, R, a0, a1], r, tag)
+
+    def bow(self, mat, name, a, m, b, r, tag=None):
+        """the circular arc from a through m to b"""
+        p, q = add3(b, mul3(-1, a)), add3(m, mul3(-1, a))
+        n = cross3(p, q)
+        d = 2 * dot3(n, n)
+        c = add3(a, mul3(dot3(p, p) / d, cross3(q, n)), mul3(dot3(q, q) / d, cross3(n, p)))
+        u = add3(a, mul3(-1, c))
+        R = math.sqrt(dot3(u, u))
+        u = mul3(1 / R, u)
+        w = add3(b, mul3(-1, c))
+        v = unit3(add3(w, mul3(-dot3(w, u), u)))
+        if dot3(add3(m, mul3(-1, c)), v) < 0:
+            v = mul3(-1, v)
+        t = math.atan2(dot3(w, v), dot3(w, u)) % (2 * math.pi)
+        self.arc(mat, name, c, u, v, R, r, 0, t, tag)
+
+    def coin(self, mat, name, c, n, r, t, tag=None):
+        self.add('coin', mat, name, [*c, *unit3(n), t], r, tag)
+
+    def half(self, mat, name, c, n, r, tag=None):
+        self.add('half', mat, name, [*c, *unit3(n)], r, tag)
+
+    def frame(self, x0, x1, z0, z1, y):
+        """the dashed amber frame of supplied premises, with the same dashes as in the claim graph"""
+        on, off, t = 5, 3.4, 1.0
+        for lo, hi, sides, put in ((x0, x1, (z0, z1), lambda m, L, e: [m, y, e, L, t, t]), (z0, z1, (x0, x1), lambda m, L, e: [e, y, m, t, t, L])):
+            n = max(2, round((hi - lo) / (on + off)))
+            pitch = (hi - lo) / n
+            for e in sides:
+                for i in range(n):
+                    self.add('slab', 'supplied', 'frame: the premises under this object are supplied', put(lo + (i + .5) * pitch, pitch * on / (on + off), e), .3, None)
+
+
+# ------------------------------------------------------------------------------------------------ 1. the cover
+MARKS = [(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)]      # four marks as the corners of a tetrahedron: every two are equally far apart
+OUT, IN = 41.0, 30.0
+
+
+def corner(p):
+    """where the symmetry of the tetrahedron that does p takes one fixed point. Turned so that the first square faces the viewer"""
+    x, y, z = (sum(c * MARKS[p[m]][k] for m, c in enumerate((1.5, .5, -.5, -1.5))) for k in range(3))
+    return unit3([z, -y, x])
+
+
+def cover():
+    A, E = chart(4), list(itertools.combinations(range(4), 2))
+    el, inv, nxt = orbit(A, [contact(i, j) for i, j in E])
+    acts = [action(A, x, y) for x, y in zip(el, inv)]
+    pos = {x: i for i, x in enumerate(el)}
+    twin = [pos[neg(x)] for x in el]
+    perms = sorted({tuple(a for a, _ in s) for s in acts})
+    CH = [E.index(e) for e in ((0, 1), (1, 2), (2, 3))]                       # the chain 12, 23, 34
+    base = [0]                                                               # the 48 literal acts that the chain alone can reach
+    for x in base:
+        for k in CH:
+            if nxt[x][k] not in base:
+                base.append(nxt[x][k])
+    vert = [perms.index(tuple(a for a, _ in s)) for s in acts]
+    over = {}
+    for x in base:
+        over.setdefault(vert[x], []).append(x)
+    assert len(base) == 48 and len(over) == 24 and all(acts[a] == acts[b] and twin[a] == b for a, b in over.values())
+    P = [corner(p) for p in perms]
+    edges = sorted({(min(v, vert[nxt[over[v][0]][k]]), max(v, vert[nxt[over[v][0]][k]]), i) for v in range(24) for i, k in enumerate(CH)})
+    # faces: do two contacts in turn until the signed act comes back. What did the literal act do?
+    faces = {}
+    for v in range(24):
+        for a, b in itertools.combinations(range(3), 2):
+            x, cyc, k = over[v][0], [], 0
+            while True:
+                cyc.append(vert[x])
+                x = nxt[x][CH[(a, b)[k % 2]]]
+                k += 1
+                if vert[x] == v and k % 2 == 0:
+                    break
+            sign = 1 if x == over[v][0] else -1 if x == twin[over[v][0]] else 0
+            faces.setdefault((a, b, tuple(sorted(cyc))), dict(pair=[a, b], ring=cyc, sign=sign))
+    faces = [faces[k] for k in sorted(faces)]
+    assert len(edges) == 36 and len(faces) == 14 and 24 - len(edges) + len(faces) == 2 and all(f['sign'] == -1 for f in faces)
+    # which literal act is drawn on the outer shell is free. An edge is crossed where that choice fails to fit the contact. Every face must
+    # have an odd number of crossed edges, so seven is the least, and a perfect matching of the faces gives it
+    rim = lambda f: {tuple(sorted((a, b))) for a, b in zip(f['ring'], f['ring'][1:] + f['ring'][:1])}
+    R = [rim(f) for f in faces]
+    shared = {}
+    for a, b, k in edges:
+        i, j = (n for n in range(14) if (a, b) in R[n])
+        shared.setdefault((i, j), []).append((a, b))
+
+    def match(todo, got):
+        if not todo:
+            return got
+        i = todo[0]
+        for j in todo[1:]:
+            for e in shared.get((i, j), []):
+                r = match([t for t in todo if t not in (i, j)], got + [e])
+                if r:
+                    return r
+        return None
+    crossed = set(match(list(range(14)), []))
+    outer = {vert[0]: 0}                                                     # the unit is drawn outside
+    todo = [vert[0]]
+    con = {(a, b): CH[k] for a, b, k in edges}
+    for v in todo:
+        for (a, b), k in con.items():
+            if v in (a, b):
+                w, x = b if v == a else a, nxt[outer[v]][k]
+                if (a, b) in crossed:
+                    x = twin[x]
+                if w not in outer:
+                    outer[w] = x
+                    todo.append(w)
+                assert outer[w] == x
+    for v, x in outer.items():
+        assert v == vert[x]
+    bad = [(a, b) for (a, b), k in con.items() if nxt[outer[a]][k] != outer[b]]
+    assert set(bad) == crossed and len(crossed) == 7 and all(len(r & crossed) % 2 for r in R)
+    # all six contacts: eight copies of the shell, one for each set of marks that turned negative
+    plain = {}
+    for x, s in enumerate(acts):
+        if all(a == j for j, (a, _) in enumerate(s)):
+            plain.setdefault(tuple(b for _, b in s), x)                       # the first literal act that only changes signs in this way
+    side, shell, pats = [0] * len(el), [0] * len(el), sorted(plain, key=lambda n: (n.count(-1), n), reverse=False)
+    for i, n in enumerate(pats):
+        for y in base:
+            x = pos[A.mul(el[plain[n]], el[y])]
+            side[x], shell[x] = 1 if outer[vert[y]] == y else -1, i
+            assert vert[x] == vert[y]
+    assert all(side) and sorted(shell) == [i for i in range(8) for _ in range(48)] and all(side[x] == -side[twin[x]] and shell[x] == shell[twin[x]] for x in range(len(el)))
+    at8 = []
+    for n in pats:
+        a = n[0] == -1
+        b = a != (n[1] == -1)
+        at8.append([50 * (2 * q - 1) for q in (a, b, n[3] == -1)])            # which marks are negative, as three yes-or-no answers: {1,2}, {2,3}, {3,4}
+    S = Spec('cover', 'The cover of the chain 12, 23, 34: 24 signed acts, 48 literal acts')
+    unit = vert[0]
+    for v in range(24):
+        o, i = mul3(OUT, P[v]), mul3(IN, P[v])
+        S.rod('grey', 'bar: one signed act', o, i, .8, v)
+        for p, sgn in ((o, 1), (i, -1)):
+            S.ball('grey' if v != unit else 'white' if sgn == 1 else 'black', 'literal act' if v != unit else 'the unit, +1: the reference' if sgn == 1 else 'the other act over the unit, -1', p, 2.5, [v, sgn])
+    for a, b, k in edges:
+        for sa in (1, -1):
+            sb = -sa if (a, b) in crossed else sa
+            p, q = mul3(OUT if sa > 0 else IN, P[a]), mul3(OUT if sb > 0 else IN, P[b])
+            if sa == sb:
+                S.rod('grey', 'track: one contact', p, q, .55, [a, b, k])
+            else:
+                m = add3(mul3(.5, add3(p, q)), mul3(2.3 * sa, unit3(cross3(P[a], P[b]))))
+                S.bow('grey', 'track: one contact, crossing over', p, m, q, .55, [a, b, k])
+    for i, f in enumerate(faces):
+        c = mul3(1 / len(f['ring']), add3(*[P[v] for v in f['ring']]))
+        f['n'] = [round(t, 5) for t in unit3(c)]
+        f['c'] = [round(t, 4) for t in mul3((OUT + IN) / 2, c)]
+        S.coin('black', 'coin: once round this face costs -1', f['c'], f['n'], 5.0, 1.3, i)
+    S.frame(-46, 46, -46, 46, -48)
+    dist, todo = [0] + [None] * (len(el) - 1), [0]
+    for x in todo:
+        for y in nxt[x]:
+            if dist[y] is None:
+                dist[y] = dist[x] + 1
+                todo.append(y)
+    return dict(S.d, size=[len(el), len(set(acts)), len(perms)], chain=[48, 24, 24], contacts=[[i + 1, j + 1] for i, j in E], chainOf=CH, next=nxt, twin=twin, vert=vert, side=side, shell=shell, perm=[[a + 1 for a, _ in s] for s in acts], sign=[[b for _, b in s] for s in acts],
+                dir=[[round(t, 5) for t in p] for p in P], R=[OUT, IN], edges=[list(e) for e in edges], faces=faces, unit=unit, at8=at8, patterns=[list(n) for n in pats], fewest=[dist.count(k) for k in range(max(dist) + 1)])
+
+
+# ------------------------------------------------------------------------------------------------ 2. sixteen meetings
+def cross():
+    rows = []
+    for m in range(16):
+        M = [[m & 1, m >> 1 & 1], [m >> 2 & 1, m >> 3 & 1]]
+        B4 = [[0, 1, M[0][0], M[0][1]], [1, 0, M[1][0], M[1][1]], [M[0][0], M[1][0], 0, 1], [M[0][1], M[1][1], 1, 0]]
+        B8 = [[0] * 8 for _ in range(8)]
+        for i in range(4):
+            for j in range(4):
+                B8[i][j] = B4[i][j]
+            B8[i][4 + i] = B8[4 + i][i] = 1               # a dual partner for each parent: no hidden central direction
+        A8, A4 = Algebra(B8), Algebra(B4)
+        two = set()
+        central, scalar4 = True, True
+        for a, b, c, d in itertools.product((1, -1), repeat=4):
+            U, V = norm(1, {1: a, 2: b}), norm(1, {4: c, 8: d})
+            uv, vu = A8.mul(U, V), A8.mul(V, U)
+            two.add(1 if uv == vu else -1 if uv == neg(vu) else 0)
+            K = A4.mul(A4.mul(A4.mul(U, V), U), V)        # the commutator, inside the four parents alone
+            central &= all(A4.mul(K, (0, ((g, 1),))) == A4.mul((0, ((g, 1),)), K) for g in (1, 2, 4, 8))
+            scalar4 &= set(x for x, _ in K[1]) == {0}
+        assert len(two) == 1                                # the same answer for all sixteen sign choices
+        # the shortest pair of words with the same contacts, the same length and opposite value
+        U, V = norm(1, {1: 1, 2: 1}), norm(1, {4: 1, 8: 1})
+        first, layer = None, {(): ONE}
+        for n in range(1, 9):
+            layer = {w + (g,): A8.mul(x, (U, V)[g]) for w, x in layer.items() for g in (0, 1)}
+            seen = {}
+            for w, x in layer.items():
+                seen.setdefault((sum(w), x), w)
+            hit = [(w, seen[k[0], neg(k[1])]) for k, w in seen.items() if (k[0], neg(k[1])) in seen]
+            if hit:
+                w, v = min(hit)
+                first = [n, ''.join('UV'[g] for g in w), ''.join('UV'[g] for g in v)]
+                break
+        det = (M[0][0] & M[1][1]) ^ (M[0][1] & M[1][0])
+        rank = 0 if m == 0 else 2 if det else 1
+        rows.append(dict(m=m, M=M, ones=bin(m).count('1'), rank=rank, two=two.pop(), first=first, central4=central, scalar4=scalar4))
+    S = Spec('cross', 'Sixteen ways two contacts can meet')
+    # position is linear in the four answers: each comparison has its own direction, 45 degrees from the next (the usual eightfold view of a
+    # cube in four dimensions), and each one that is other lifts the case by one step
+    TURN, A, H = {0: 0, 1: 45, 3: 90, 2: 135}, 50.0, 27.0                     # bit 0: xz, 1: xw, 3: yw, 2: yz. Neighbours share a parent
+    axis = {k: [A * math.cos(math.radians(t)), H, A * math.sin(math.radians(t))] for k, t in TURN.items()}
+    at = [add3(*[mul3((m >> k & 1) - .5, axis[k]) for k in range(4)]) for m in range(16)]
+    near = min(math.dist(a, b) for a, b in itertools.combinations(at, 2))
+    t = 6.0                                                                  # four parents as the corners of a tetrahedron: every pair is equally far apart
+    assert near > 2 * (t * math.sqrt(3) + 2.3), near
+    par = [mul3(t, v) for v in ((-1, 1, 1), (-1, -1, -1), (1, 1, -1), (1, -1, 1))]     # x, y of U on the left; z, w of V on the right
+    for r in rows:
+        c = at[r['m']]
+        q = [add3(c, v) for v in par]
+        for i, n in enumerate('xyzw'):
+            S.ball('grey', 'a parent of U' if i < 2 else 'a parent of V', q[i], 2.3, [r['m'], n])
+        S.rod('black', 'other: the two parents of one contact', q[0], q[1], .9, [r['m'], 'xy'])
+        S.rod('black', 'other: the two parents of one contact', q[2], q[3], .9, [r['m'], 'zw'])
+        for i in range(2):
+            for j in range(2):
+                if r['M'][i][j]:
+                    S.rod('black', 'other: a parent of U and a parent of V', q[i], q[2 + j], .9, [r['m'], 'xy'[i] + 'zw'[j]])
+        if r['rank'] == 1:
+            S.half('white', 'both signs occur over one signed act', c, [-1, 0, 0], 3.1, r['m'])
+            S.half('black', 'both signs occur over one signed act', c, [1, 0, 0], 3.1, r['m'])
+    for a in range(16):
+        for k in range(4):
+            if not a >> k & 1:
+                S.rod('hair', 'axis: this one comparison changes', at[a], at[a | 1 << k], .16, [a, a | 1 << k, k])
+    S.frame(-72, 72, -72, 72, -68)
+    return dict(S.d, rows=rows, at=[[round(x, 3) for x in p] for p in at], parents=[[round(x, 3) for x in p] for p in par], axis={str(k): [round(x, 3) for x in v] for k, v in axis.items()})
+
+
+# ------------------------------------------------------------------------------------------------ 3. quarter turns
+def turns():
+    """every one-bit rule beta on two meanings x, y with swap sign -1: (s, u)(t, v) = (s + t + beta(u, v), u + v)"""
+    rules = []
+    for bxx, bxy, byy in itertools.product((0, 1), repeat=3):
+        byx = bxy ^ 1
+        beta = lambda u, v: (bxx & u[0] & v[0]) ^ (bxy & u[0] & v[1]) ^ (byx & u[1] & v[0]) ^ (byy & u[1] & v[1])
+        mult = lambda a, b: (a[0] ^ b[0] ^ beta(a[1], b[1]), (a[1][0] ^ b[1][0], a[1][1] ^ b[1][1]))
+        els = [(s, (a, b)) for s in (0, 1) for a in (0, 1) for b in (0, 1)]
+        assert all(mult(mult(a, b), c) == mult(a, mult(b, c)) for a in els for b in els for c in els)       # it is a group
+        sq = [-1 if mult((0, u), (0, u))[0] else 1 for u in ((1, 0), (0, 1), (1, 1))]
+        name = {(0, (0, 0)): '+1', (1, (0, 0)): '-1', (0, (1, 0)): 'x', (1, (1, 0)): '-x', (0, (0, 1)): 'y', (1, (0, 1)): '-y', (0, (1, 1)): 'xy', (1, (1, 1)): '-xy'}
+        table = {name[a]: {name[b]: name[mult(a, b)] for b in els if b in ((0, (1, 0)), (0, (0, 1)), (0, (1, 1)))} for a in els}
+        n = sq.count(-1)
+        rules.append(dict(beta=[bxx, bxy, byx, byy], squares=sq, quarter=n, name='quaternion' if n == 3 else 'dihedral', times=table))
+        assert n in (1, 3)
+    S = Spec('turns', 'The eight one-bit rules for a pair that is other')
+    R0, D = 15.0, 25.0
+    globes = []
+    for i, K in enumerate(rules):
+        c = [D * K['squares'][0], D * K['squares'][1], D * (1 - 2 * K['beta'][1])]            # three questions: what is x squared, y squared, and which order carries the sign
+        pts = {'+1': add3(c, [0, R0, 0]), '-1': add3(c, [0, -R0, 0])}
+        S.ball('white', 'the unit, +1', pts['+1'], 2.3, [i, '+1'])
+        S.ball('black', 'the unit with the sign, -1', pts['-1'], 2.3, [i, '-1'])
+        for a, (nm, sq) in enumerate(zip(('x', 'y', 'xy'), K['squares'])):
+            t = math.radians((30, 90, 150)[a])                                 # three meanings, equal angles: none of them is special
+            u = [math.sin(t), 0, math.cos(t)]
+            pts[nm], pts['-' + nm] = add3(c, mul3(R0, u)), add3(c, mul3(-R0, u))
+            S.ball('white', 'a meaning, sign +', pts[nm], 2.3, [i, nm])
+            S.ball('black', 'the same meaning, sign -', pts['-' + nm], 2.3, [i, '-' + nm])
+            if sq == -1:
+                S.arc('black', 'its square is -1: a quarter turn, four steps to come home', c, [0, 1, 0], u, R0, .75, 0, 2 * math.pi, [i, nm])
+            else:
+                S.arc('white', 'its square is +1: a half turn, two steps and home', c, [0, 1, 0], u, R0, .75, 0, math.pi / 2, [i, nm])
+                S.arc('white', 'its square is +1: a half turn, two steps and home', c, [0, 1, 0], u, R0, .75, math.pi, 1.5 * math.pi, [i, '-' + nm])
+        globes.append({n: [round(x, 3) for x in p] for n, p in pts.items()})
+    for a in itertools.product((-1, 1), repeat=3):
+        for k in range(3):
+            if a[k] == -1:
+                b = list(a)
+                b[k] = 1
+                S.rod('hair', 'axis: this one answer changes', mul3(D, a), mul3(D, b), .16, [k])
+    S.frame(-46, 46, -46, 46, -47)
+    return dict(S.d, rules=rules, at=globes, D=D, radius=R0)
+
+
+# ------------------------------------------------------------------------------------------------ 4. the strip of twin acts
+def band():
+    A = chart(4)
+    out = []
+    S = Spec('band', 'The strip of twin acts, with and without the half twist')
+    R, wd, th, gap = 27.0, 15.0, 1.8, 46.0
+    for b, shared in enumerate((1, -1)):
+        gens = contact(0, 1, 1, 1), contact(1, 2, shared, 1)                   # both contacts touch mark 2; 'shared' is the second one's coefficient there
+        el, inv, nxt = orbit(A, gens)
+        acts = [action(A, x, y) for x, y in zip(el, inv)]
+        words, x = [0], 0                                                      # u, then v, then u, ... each word one contact longer
+        while True:
+            x = nxt[x][(len(words) - 1) % 2]
+            if x == 0:
+                break
+            words.append(x)
+        signed = sorted(set(acts))
+        six = el[words[6]] if len(words) > 6 else ONE                            # after one lap of six contacts, every mark is home
+        lap = -1 if six == neg(ONE) else 1 if six == ONE else 0
+        assert len(signed) == 6 and [signed.index(acts[w]) for w in words[:6]] == [signed.index(acts[w]) for w in words[6:12]] or len(words) == 6
+        tot = dict(A.mul(*gens)[1])
+        for a, c in A.mul(gens[1], gens[0])[1]:
+            tot[a] = tot.get(a, 0) + c
+        anti = norm(2, tot)
+        out.append(dict(shared=shared, lap=lap, literal=len(el), signed=len(signed), order=len(words) // 2, anti=1 if anti == ONE else -1 if anti == neg(ONE) else 0, marks=[[[a + 1, s] for a, s in acts[w][:3]] for w in words]))
+        half = 1 if lap == -1 else 0
+        c = [(-gap, gap)[b], 0, 0]
+        S.add('band', 'grey', 'strip: every line across it joins two acts that differ only by a sign', [*c, R, wd, th, half], None, b)
+
+        def edge(k, s=1):
+            a, t = math.pi * k / 3, math.pi * k / 6 * half
+            r = R + s * math.sin(t) * wd / 2
+            return [c[0] + r * math.sin(a), s * math.cos(t) * wd / 2, r * math.cos(a)]
+        for k in range(6):
+            S.rod('grey', 'bar: one signed act', edge(k), edge(k, -1), 1.5, [b, k])
+        beads = [[round(x, 3) for x in edge(k)] for k in range(len(words))]
+        for k, p in enumerate(beads):
+            S.ball('white' if k == 0 else 'black' if k == 6 else 'grey', 'the unit, +1: the reference' if k == 0 else 'one lap later: the same signed act, sign -1' if k == 6 else 'literal act', p, 2.5, [b, k])
+        S.coin('black' if half else 'white', 'coin: once round costs -1' if half else 'coin: once round costs nothing, +1', c, [0, 1, 0], 5.0, 1.3, b)
+        out[-1]['at'] = beads
+    S.frame(-84, 84, -40, 40, -17)
+    return dict(S.d, bands=out, R=R, width=wd, thick=th, centres=[[-gap, 0, 0], [gap, 0, 0]])
+
+
+# ------------------------------------------------------------------------------------------------ 5. the ring
+def ring_reach(g, h):
+    """every (parity of visits, sign) a legal list of hits can reach from readings h on a ring of g residents. A hit at i is legal when
+    its reading is 1; it flips the readings of both neighbours. The sign is that of the word against the sorted word: moving actor i past
+    the actors already there with an odd count costs a sign for each neighbour with a higher place."""
+    nb = [(1 << ((i - 1) % g)) | (1 << ((i + 1) % g)) for i in range(g)]
+    up = [nb[i] & ~((1 << (i + 1)) - 1) for i in range(g)]
+    start = (0, 0)
+    seen, todo = {start}, [start]
+    while todo:
+        y, s = todo.pop()
+        for i in range(g):
+            r = (h >> i & 1) ^ (bin(y & nb[i]).count('1') & 1)
+            if r:
+                t = (y ^ (1 << i), s ^ (bin(y & up[i]).count('1') & 1))
+                if t not in seen:
+                    seen.add(t)
+                    todo.append(t)
+    return seen
+
+
+def ring_orders(g, h):
+    """two legal orders with one hit each and opposite sign, by the construction of Hits.md; None if the start does not fit"""
+    bits = [h >> i & 1 for i in range(g)]
+    if g % 2 == 0 or not any(bits) or sum(bits) % 2:
+        return None
+    f = [0] * g
+    for i in range(1, g):
+        f[i] = f[i - 1] ^ bits[i]                          # f[i-1] + f[i] = h[i]; edge i,i+1 points forward when f[i] = 1
+    before = {i: set() for i in range(g)}
+    for i in range(g):
+        a, b = (i, (i + 1) % g) if f[i] else ((i + 1) % g, i)
+        before[b].add(a)
+    order, done = [], set()
+    while len(order) < g:
+        i = next(k for k in range(g) if k not in done and before[k] <= done)
+        order.append(i)
+        done.add(i)
+    return order, order[::-1]
+
+
+def legal(g, h, order):
+    for i in order:
+        if not h >> i & 1:
+            return False
+        h ^= (1 << ((i - 1) % g)) | (1 << ((i + 1) % g))
+    return h
+
+
+def ring_check():
+    """all 680 starts on rings of 3, 5, 7 and 9: the criterion of R35-31 against exhaustive search, and the two orders where they exist"""
+    good = bad = 0
+    for g in (3, 5, 7, 9):
+        for h in range(1 << g):
+            seen = ring_reach(g, h)
+            both = any((y, 1 - s) in seen for y, s in seen)
+            fit = h != 0 and bin(h).count('1') % 2 == 0
+            bad += both != fit
+            good += fit
+            o = ring_orders(g, h)
+            if fit:
+                a, b = (legal(g, h, x) for x in o)
+                flips = sum(1 for i in range(g) if (o[0].index(i) < o[0].index((i + 1) % g)) != (o[1].index(i) < o[1].index((i + 1) % g)))
+                bad += a is False or a != b or flips % 2 == 0
+            else:
+                bad += o is not None
+    even = sum(1 for g in (4, 6, 8) for h in range(1 << g) for seen in [ring_reach(g, h)] if any((y, 1 - s) in seen for y, s in seen))
+    return dict(starts=680, fit=good, failures=bad, even_rings_with_opposite_orders=even)
+
+
+def ring():
+    S = Spec('ring', 'A ring of five residents and the thing they hit')
+    R = 34.0
+    sizes = {g: [[round(R * math.sin(2 * math.pi * i / g), 3), 0, round(R * math.cos(2 * math.pi * i / g), 3)] for i in range(g)] for g in range(3, 10)}
+    g, h = 5, 0b10001                                                          # residents 1 and 5 may hit at the start: two of them, so the start fits
+    for i in range(g):
+        S.ball('grey', 'a resident', sizes[g][i], 2.9, i)
+        S.rod('black', 'other: these two residents', sizes[g][i], sizes[g][(i + 1) % g], .95, i)
+        if h >> i & 1:
+            S.rod('black', 'other: this resident and the thing, so it may hit now', sizes[g][i], [0, 0, 0], .95, [i, 'thing'])
+    S.ball('grey', 'the thing', [0, 0, 0], 2.9, 'thing')
+    S.frame(-42, 42, -42, 42, -8)
+    return dict(S.d, sizes=sizes, radius=R, start=h, check=ring_check())
+
+
+def main():
+    o = dict(cover=cover(), cross=cross(), turns=turns(), band=band(), ring=ring())
+    notes = jload(os.path.join(HERE, 'algebra_notes.json'))['exhibits']
+    recs = {r['id'] for _, f in readers() for r in jsonl(f)}
+    lost = sorted({c for n in notes.values() for c in n['cites'] if c not in recs})
+    assert not lost, 'records not found: %s' % lost
+    write_js('algebra.js', 'algebra', dict(exhibits=o, materials=MAT, notes=notes), 'The algebra exhibits: exact results, one geometry specification per object, and the texts.')
+    c = o['cover']
+    print('cover: all six contacts %d literal / %d signed / %d places; chain 12, 23, 34: %d / %d / %d, %d edges, %d faces, every face -1, least crossings 7; fewest contacts to each literal act %s' % (*c['size'], *c['chain'], len(c['edges']), len(c['faces']), c['fewest']))
+    print('cross: two-call answer %s; first hidden sign %s; central inside the four parents for M = %s, not a scalar for M = %s' % (
+        ' '.join({1: '+', -1: '-', 0: '.'}[r['two']] for r in o['cross']['rows']), {r['m']: r['first'][0] for r in o['cross']['rows'] if r['first']}, [r['m'] for r in o['cross']['rows'] if r['central4']], [r['m'] for r in o['cross']['rows'] if r['central4'] and not r['scalar4']]))
+    print('turns: %d rules; %d dihedral, %d quaternion' % (len(o['turns']['rules']), sum(r['name'] == 'dihedral' for r in o['turns']['rules']), sum(r['name'] == 'quaternion' for r in o['turns']['rules'])))
+    print('band: %s' % [(b['shared'], 'one lap %+d' % b['lap'], '%d literal over %d signed' % (b['literal'], b['signed']), 'uv+vu = %+d' % b['anti']) for b in o['band']['bands']])
+    print('ring: %s' % o['ring']['check'])
+    for k, x in o.items():
+        print('  %-5s %4d parts, %s' % (k, sum(len(g['data']) for g in x['groups']), sorted({g['mat'] for g in x['groups']})))
+
+
+if __name__ == '__main__':
+    main()

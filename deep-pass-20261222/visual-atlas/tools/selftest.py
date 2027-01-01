@@ -36,6 +36,16 @@ def raise_role(o):
     n['recheck'], n['recheck_why'] = 'full', 'not true'
 
 
+def swap(o, a, b):
+    B = o['screen']['boxes']
+    B[a], B[b] = B[b], B[a]
+
+
+def misstep(o):
+    n = o['exhibits']['cover']['next']
+    n[5][0], n[6][0] = n[6][0], n[5][0]
+
+
 FAULTS = [
     ('a claim is missing', edit('claims.js', lambda o: o['nodes'].pop()), 'nodes in dag.json'),
     ('a relation changes its kind', edit('claims.js', lambda o: o['edges'][3].update(kind='rests')), 'edge is kept'),
@@ -50,7 +60,18 @@ FAULTS = [
     ('the atlas is older than its source', edit('meta.js', lambda o: o['sources'][0].update(sha256='0' * 64)), 'checksums the atlas was built from'),
     ('a card covers another card', edit('claims-layout.js', lambda o: o['screen']['boxes'].update({'S-lift': o['screen']['boxes']['S-acc']})), 'no two cards overlap'),
     ('a wire ends at the wrong claim', edit('claims-layout.js', lambda o: o['screen']['paths'][0].__setitem__(-1, [0, 0])), 'every wire starts'),
-    ('two role colours become alike', text('assets/atlas.css', '--price: #9d3cb3', '--price: #3a5fe0'), 'palette light'),
+    ('a claim stands in the wrong column', edit('claims-layout.js', lambda o: swap(o, 'R5-any', 'O1-happen')), 'stands in the column'),
+    ('a claim stands above its support level', edit('claims-layout.js', lambda o: swap(o, 'P1-read', 'R3-force')), 'higher means a higher storey'),
+    ('two claims in a box change places', edit('claims-layout.js', lambda o: swap(o, 'S-lift', 'S-acc')), 'reading order is role'),
+    ('a decorative colour slips into the style sheet', text('assets/atlas.css', '.chip { display', '.chip { background: #ffe8d0; display'), 'no colour in any style'),
+    ('a named colour slips into a page', text('index.html', '.hero { padding', '.hero { color: teal; padding'), 'no colour in any style'),
+    ('a role loses its computed colour', text('assets/atlas.css', '--price: #542954', '--price: #2e5a90'), 'holds exactly the colours'),
+    ('the key tells another story than the contract', edit('encodings.js', lambda o: o['ties']['kinds']['agrees'].update(quarters=4)), 'contract, word for word'),
+    ('a face of the cover changes its sign', edit('algebra.js', lambda o: o['exhibits']['cover']['faces'][3].update(sign=1)), 'once round each'),
+    ('one contact of the cover leads to the wrong act', edit('algebra.js', misstep), 'contact steps that agree'),
+    ('a hidden sign is claimed at rank two', edit('algebra.js', lambda o: o['exhibits']['cross']['rows'][9].update(first=[8, 'UV', 'VU'])), 'hidden sign exactly at rank one'),
+    ('a CAD file is older than the geometry', edit('algebra.js', lambda o: o['exhibits']['ring']['groups'][0]['data'][0].__setitem__(0, 1.5)), 'made from the present geometry'),
+    ('a condition is dropped from an exhibit', edit('algebra.js', lambda o: o['notes']['ring'].update(conditions=[])), 'names its conditions'),
     ('a home path slips in', text('index.html', '</body>', '<!-- /' + 'Users/someone/x --></body>'), 'no e-mail address'),
     ('a claim vanishes from the print plate', text('plates/claims.svg', 'data-n="R5-any"', 'data-x="R5-any"'), 'claims.svg: claims drawn'),
 ]
@@ -60,7 +81,10 @@ def run(f):
     name, damage, expect = f
     with tempfile.TemporaryDirectory() as t:
         d = os.path.join(t, 'visual-atlas')
-        shutil.copytree(ATLAS, d, ignore=shutil.ignore_patterns('stills', 'models', '__pycache__'))
+        shutil.copytree(ATLAS, d, ignore=shutil.ignore_patterns('*.webp', '*.stl', '*.step', '*.glb', '__pycache__'))
+        for f in os.listdir(os.path.join(ATLAS, 'models')):      # the large files are only read, so the copy points at them
+            if not f.endswith('.json'):
+                os.symlink(os.path.join(ATLAS, 'models', f), os.path.join(d, 'models', f))
         if damage:
             damage(d)
         r = subprocess.run([sys.executable, '-I', os.path.join(H, 'check.py'), '--no-pages'], capture_output=True, text=True, env={**os.environ, 'ATLAS_DIR': d})

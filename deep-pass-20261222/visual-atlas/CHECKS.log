@@ -1,5 +1,5 @@
 Obelisk visual atlas: checks. Agent-written log of tools/check.py.
-Built from deep pass v109, commit 1522167eb3f826caa103eabae82a0d0a9a5b99ea. Run at 2027-01-01 19:25 UTC (when the check ran; not part of the theory).
+Built from deep pass v109, commit 1522167eb3f826caa103eabae82a0d0a9a5b99ea. Run at 2027-01-01 20:26 UTC (when the check ran; not part of the theory).
 
 1. Data modules against their sources
   pass the source files still have the checksums the atlas was built from: 6 files
@@ -13,7 +13,7 @@ Built from deep pass v109, commit 1522167eb3f826caa103eabae82a0d0a9a5b99ea. Run 
   pass every lane reply kept word for word: 39 in 3 groups
   pass records per reader: {'M': 106, 'R1': 120, 'R2': 90, 'R3': 91, 'R4': 209, 'R5': 177, 'R6': 147, 'R7': 66, 'R8': 95, 'R9': 98, 'R10': 87, 'R11': 108, 'R12': 43, 'R13': 45, 'R14': 37, 'R15': 33, 'R16': 70, 'R17': 47, 'R18': 52, 'R19': 41, 'R20': 56, 'R21': 48, 'R22': 41, 'R23': 81, 'R24': 55, 'R25': 54, 'R26': 100, 'R27': 40, 'R28': 41, 'R29': 50, 'R30': 50, 'R31': 46, 'R32': 40, 'R33': 31, 'R34': 28, 'R35': 34}
   pass every record is kept word for word (quote, source, status, premises, view): 2557 records, all ids different
-  pass the records a claim cites are the same text as in the reader files: 149 cited records
+  pass the records a claim cites are the same text as in the reader files: 153 cited records
   pass every record id named by a claim, a release, a reply or AUDIT.md is found: none missing
   pass pinned branches per round: {'backfill': 23, 'evening': 16, 'night': 19, 'dawn': 20, 'morning': 14, 'midday': 12}
   pass readers in rounds: ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'R16', 'R17', 'R18', 'R19', 'R20', 'R21', 'R22', 'R23', 'R24', 'R25', 'R26', 'R27', 'R28', 'R29', 'R30', 'R31', 'R32', 'R33', 'R34', 'R35']
@@ -41,12 +41,26 @@ Built from deep pass v109, commit 1522167eb3f826caa103eabae82a0d0a9a5b99ea. Run 
   pass screen layout: no two cards overlap
   pass screen layout: every wire starts on its source and ends on its target: 59 wires
   pass screen layout: every claim sits above what it rests on
+  pass screen layout: every claim stands in the column of its obligation: 58 claims
+  pass screen layout: a claim about all four runs across all four columns: D-indep, D-clash, L-nocomp
+  pass screen layout: higher means a higher storey, then a higher support level, and nothing else: levels [(0, 0), (0, 1), (0, 2), (0, 3), (1, 1)]
+  pass screen layout: the levels shown are the levels of the graph
+  pass screen layout: in each box, reading order is role, then round, then name
+  pass screen layout: one claim, one size of card
   pass screen layout: no wire runs through a card
+  pass screen layout: no wire ends at a beam or a bar that it only passes behind
   pass print layout: one place per claim: 63
   pass print layout: no two cards overlap
   pass print layout: every wire starts on its source and ends on its target: 59 wires
   pass print layout: every claim sits above what it rests on
+  pass print layout: every claim stands in the column of its obligation: 58 claims
+  pass print layout: a claim about all four runs across all four columns: D-indep, D-clash, L-nocomp
+  pass print layout: higher means a higher storey, then a higher support level, and nothing else: levels [(0, 0), (0, 1), (0, 2), (0, 3), (1, 1)]
+  pass print layout: the levels shown are the levels of the graph
+  pass print layout: in each box, reading order is role, then round, then name
+  pass print layout: one claim, one size of card
   pass print layout: no wire runs through a card
+  pass print layout: no wire ends at a beam or a bar that it only passes behind
   pass claims.svg: claims drawn: 63
   pass claims.svg: relations drawn: 59
   pass claims.svg: revision triangles: 23
@@ -54,29 +68,117 @@ Built from deep pass v109, commit 1522167eb3f826caa103eabae82a0d0a9a5b99ea. Run 
   pass claims.pdf holds every claim as real text
 
 4. Colours
-  pass palette light, normal vision: worst of all 10 pairs: 21.3 (supplied and countermodel), floor 15
-  pass palette light, protan: worst of all 10 pairs: 11.3 (derived and price), floor 8
-  pass palette light, deutan: worst of all 10 pairs: 11.4 (derived and price), floor 8
-  pass palette light, tritan: worst of all 10 pairs: 9.8 (derived and open), floor 7
-  pass palette light: contrast of fills with the surface: 2.48 to 1 at worst (supplied); every mark also has a text label
-  pass palette light: contrast of outlines with the surface: 4.48 to 1 at worst (supplied-line)
-  pass palette light: contrast of body text: 6.86 to 1 at worst (ink-2)
-  pass palette dark, normal vision: worst of all 10 pairs: 19.3 (derived and price), floor 15
-  pass palette dark, protan: worst of all 10 pairs: 10.0 (derived and price), floor 8
-  pass palette dark, deutan: worst of all 10 pairs: 10.1 (derived and price), floor 8
-  pass palette dark, tritan: worst of all 10 pairs: 8.8 (derived and open), floor 7
-  pass palette dark: contrast of fills with the surface: 4.26 to 1 at worst (countermodel); every mark also has a text label
-  pass palette dark: contrast of outlines with the surface: 4.26 to 1 at worst (countermodel)
-  pass palette dark: contrast of body text: 8.12 to 1 at worst (ink-2)
+  pass colour: no two roles share a point of the logic plane: {'derived': [1, 0], 'supplied': [-1, 0], 'countermodel': [0, 1], 'open': [0, -1], 'price': [1, 1], 'control': [0, 0]}
+  pass palette light: the style sheet holds exactly the colours of the contract: 17 colours
+  pass palette light: opposite roles have opposite colours, and price is derived plus countermodel: largest error 0.0012 in OKLab, from rounding to 8 bits
+  pass palette light: every colour that is not a role is a pure grey: surface
+  pass palette light, normal vision: worst of all 15 pairs: 15.1 (countermodel and price), floor 15
+  pass palette light, protan: worst of all 15 pairs: 13.1 (countermodel and price), floor 8
+  pass palette light, deutan: worst of all 15 pairs: 11.6 (countermodel and control), floor 8
+  pass palette light, tritan: worst of all 15 pairs: 12.4 (derived and control), floor 8
+  pass palette light: contrast of every role colour with the surface: 3.05 to 1 at worst (open)
+  pass palette light: contrast of text: 4.54 to 1 at worst (ink-3 on page)
+  pass palette dark: the style sheet holds exactly the colours of the contract: 17 colours
+  pass palette dark: opposite roles have opposite colours, and price is derived plus countermodel: largest error 0.0035 in OKLab, from rounding to 8 bits
+  pass palette dark: every colour that is not a role is a pure grey: ink
+  pass palette dark, normal vision: worst of all 15 pairs: 17.3 (supplied and control), floor 15
+  pass palette dark, protan: worst of all 15 pairs: 15.2 (countermodel and price), floor 8
+  pass palette dark, deutan: worst of all 15 pairs: 12.4 (open and control), floor 8
+  pass palette dark, tritan: worst of all 15 pairs: 13.4 (supplied and control), floor 8
+  pass palette dark: contrast of every role colour with the surface: 3.40 to 1 at worst (price)
+  pass palette dark: contrast of text: 5.43 to 1 at worst (ink-3 on surface)
+
+4b. The encoding contract (tools/encodings.json): every colour and every mark stands for one fact
+  pass no colour in any style, script, page or plate that is not a role or a pure grey: 6330 colours read in 20 files
+  pass colour tokens in the style sheet and in the contract: ['control', 'countermodel', 'derived', 'ink', 'ink-2', 'ink-3', 'line', 'line-2', 'open', 'page', 'price', 'stage-bottom', 'stage-top', 'supplied', 'surface', 'surface-2', 'surface-3']
+  pass the key on the pages is the contract, word for word
+  pass relation kinds: five different shares of a line, from whole to none: {'rests': 4, 'refines': 3, 'restricts': 2, 'agrees': 1, 'analogy': 0}
+  pass every view that is built has its marks in the contract: claims 13, algebra 9
+  pass nothing invented: layouts unchanged when the rows of dag.json are shuffled: 20 of 20
+
+4c. The algebra exhibits
+  pass cover: literal, signed, places, and the log of coherent_contact_check.py: [384, 192, 24]
+  pass cover: four 8 x 8 integer matrices square to one and anticommute
+  pass cover: contact steps that agree with the matrices: 2304
+  pass cover: the two literal acts on a bar differ by exactly -1
+  pass cover: where the marks go and which turn negative, by conjugation with the matrices: 128
+  pass cover: once round each of the 14 faces is -1, and the faces close up (24 - 36 + 14 = 2)
+  pass cover: eight shells of 48: [48, 48, 48, 48, 48, 48, 48, 48]
+  pass meetings: one swap costs a pure sign only for: [0, 15]
+  pass meetings: central inside the four parents, and the log: [0, 6, 9, 15]
+  pass meetings: central but not a number, and the log: [6, 9]
+  pass meetings: a hidden sign exactly at rank one (R23-51): nine cases
+  pass meetings: four first hide a sign at four contacts and four at six, as R24-46 says
+  pass turns: rules, with one quarter turn, with three, and the log of record_group_check.py: [8, 6, 2]
+  pass half twist: one lap of six contacts, by the matrices: [-1, 1]
+  pass ring: the start condition holds on all 680 starts and no even ring has opposite orders (R35-31): {'starts': 680, 'fit': 336, 'failures': 0, 'even_rings_with_opposite_orders': 0}
+  pass every claim and record that an exhibit cites exists
+  pass every exhibit names its conditions, what is free in it, and says that the recomputation raises no role
+  pass materials: pure greys, and the one colour of a supplied premise
+
+4d. CAD files and pictures of the exhibits
+  pass the CAD files were made from the present geometry
+  pass cover: parts in the geometry, in the GLB and in the STEP assembly: 202
+  pass cover: exact solids valid, mesh closed, in the expected number of pieces: 15 pieces, 43136 triangles, volume within 4.6% of exact
+  pass cross: parts in the geometry, in the GLB and in the STEP assembly: 246
+  pass cross: exact solids valid, mesh closed, in the expected number of pieces: 35 pieces, 57052 triangles, volume within 6.5% of exact
+  pass turns: parts in the geometry, in the GLB and in the STEP assembly: 156
+  pass turns: exact solids valid, mesh closed, in the expected number of pieces: 8 pieces, 68160 triangles, volume within 6.5% of exact
+  pass band: parts in the geometry, in the GLB and in the STEP assembly: 94
+  pass band: exact solids valid, mesh closed, in the expected number of pieces: 4 pieces, 15004 triangles, volume within 2.4% of exact
+  pass ring: parts in the geometry, in the GLB and in the STEP assembly: 53
+  pass ring: exact solids valid, mesh closed, in the expected number of pieces: 1 pieces, 5028 triangles, volume within 2.5% of exact
+  pass the path-traced pictures show the present geometry
+  pass algebra.svg: parts drawn of each object: {'cover': 202, 'cross': 246, 'turns': 156, 'band': 94, 'ring': 53}
 
 5. Pages, opened from file:// in Chromium with the network off
-  pass index.html: no error, no warning, no network request: ready in 0.8 s with software rendering
+  pass index.html: no error, no warning, no network request: ready in 0.9 s with software rendering
   pass index.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass claims.html: no error, no warning, no network request: ready in 4.2 s with software rendering
+  pass claims.html: no error, no warning, no network request: ready in 7.6 s with software rendering
   pass claims.html: nothing wider than the window, every control named: overflow 0, unnamed 0
+  pass algebra.html: no error, no warning, no network request: ready in 8.5 s with software rendering
+  pass algebra.html: nothing wider than the window, every control named: overflow 0, unnamed 0
   pass home: obligations shown: 4
   pass home: records counted: 2557
-  pass home: every view card has both of its pictures: 2
+  pass home: every view card has both of its pictures: 4
+  pass index.html, light: every coloured pixel has the hue of a role (as opened): 6378 coloured pixels, 15 of another hue [['#dbfbfb', 1], ['#85a4a5', 1]]
+  pass index.html, dark: every coloured pixel has the hue of a role (as opened): 6861 coloured pixels, 21 of another hue [['#2a4647', 2], ['#133738', 1]]
+  pass claims.html, light: every coloured pixel has the hue of a role (as opened): 1272 coloured pixels, 0 of another hue 
+  pass claims.html, light: every coloured pixel has the hue of a role (select('P1-cover')): 8515 coloured pixels, 0 of another hue 
+  pass claims.html, dark: every coloured pixel has the hue of a role (as opened): 12068 coloured pixels, 2 of another hue [['#584536', 1], ['#574336', 1]]
+  pass claims.html, dark: every coloured pixel has the hue of a role (select('P1-cover')): 12068 coloured pixels, 2 of another hue [['#584536', 1], ['#574336', 1]]
+  pass algebra.html, light: every coloured pixel has the hue of a role (select('cover')): 2063 coloured pixels, 0 of another hue 
+  pass algebra.html, light: every coloured pixel has the hue of a role (select('cross')): 2346 coloured pixels, 0 of another hue 
+  pass algebra.html, light: every coloured pixel has the hue of a role (select('turns')): 4272 coloured pixels, 0 of another hue 
+  pass algebra.html, light: every coloured pixel has the hue of a role (select('band')): 8602 coloured pixels, 0 of another hue 
+  pass algebra.html, light: every coloured pixel has the hue of a role (select('ring')): 13413 coloured pixels, 0 of another hue 
+  pass algebra.html, dark: every coloured pixel has the hue of a role (select('cover')): 2104 coloured pixels, 0 of another hue 
+  pass algebra.html, dark: every coloured pixel has the hue of a role (select('cross')): 2396 coloured pixels, 0 of another hue 
+  pass algebra.html, dark: every coloured pixel has the hue of a role (select('turns')): 4296 coloured pixels, 0 of another hue 
+  pass algebra.html, dark: every coloured pixel has the hue of a role (select('band')): 8692 coloured pixels, 0 of another hue 
+  pass algebra.html, dark: every coloured pixel has the hue of a role (select('ring')): 13514 coloured pixels, 0 of another hue 
+  pass claims: nothing invented. Shuffled rows give the same picture
+  pass claims: nothing hidden. Every single change of a fact changes exactly its own mark: 242 changes tried
+  pass claims: all 18 glyphs of role and recheck differ by shape alone, in one ink: least difference 16% of the ink (derived part, derived full)
+  pass claims: the five kinds of relation differ by shape alone: least difference 31% of the ink (refines, rests)
+  pass algebra: exhibits: 5
+  pass algebra: the cover in 3D, acts, bars, tracks, coins: [48, 24, 72, 14]
+  pass algebra: all six contacts in 3D, acts, bars, tracks, coins: [384, 192, 576, 112]
+  pass algebra: sixteen meetings in 3D, parents, rods, axes, half balls: {'beads': 64, 'rods': 64, 'axes': 32, 'halves': 18}
+  pass algebra: eight globes in 3D, beads, black rings, white arcs: {'beads': 64, 'rings': 12, 'arcs': 24}
+  pass algebra: the strips in 3D: {'strips': 2, 'beads': 18, 'bars': 12, 'coins': 2}
+  pass algebra: the ring in 3D: {'residents': 5, 'rods': 5}
+  pass algebra: every word of up to five contacts against the shortest word to the same act: sign, number of faces between, and the sentence all agree: 364 pairs, 114 with opposite signs
+  pass algebra: bars turned at random never leave a face with an even number of crossings, and never fewer than seven crossings: {'flips': 60, 'least': 8, 'odd': [14]}
+  pass algebra: on all six contacts, 12 and 34 swapped, and 12 13 12 against 13 12 13: [-1, -1]
+  pass algebra: the ring on the page, starts, starts that fit, faults, even rings: [680, 336, 0, 0, -1]
+  pass algebra: steps to come home on the page: [[2, 2, 4], [2, 4, 2], [2, 2, 4], [2, 4, 2], [4, 2, 2], [4, 4, 4], [4, 2, 2], [4, 4, 4]]
+  pass algebra: signs of the strips at start, one lap, two laps: [[1, -1, 1], [1, 1, 1]]
+  pass algebra: the sentence for each meeting says what was computed
+  pass algebra: drawing budget: at most 592326 triangles and 21 draw calls
+  pass algebra: pointing at a bead finds that act: 1 of 1
+  pass algebra, keyboard: Enter on a tab opens the exhibit: Same hits, opposite signs
+  pass algebra, keyboard: A number key opens an exhibit: One quarter turn or three
   pass claims: claims on the plate drawn: 63
   pass claims: claims in 3D drawn: 63
   pass claims: rows in the table twin drawn: 63
@@ -85,7 +187,7 @@ Built from deep pass v109, commit 1522167eb3f826caa103eabae82a0d0a9a5b99ea. Run 
   pass claims: revision triangles on the plate: 23
   pass claims: revision triangles in 3D (the two beams show theirs on the plate): 21
   pass claims: role glyphs in 3D (the two beams carry their own): 61
-  pass claims: drawing budget: 32 draw calls (at most 90), 251986 triangles (at most 900,000)
+  pass claims: drawing budget: 41 draw calls (at most 90), 296956 triangles (at most 900,000)
   pass claims: the panel shows the exact quote of each record: R18-01
   pass claims: pointing at a mark finds that mark (GPU picking in 3D, and the plate): 9 of 9
   pass claims, keyboard: Enter on a claim opens its panel: Shares even out, given the process
@@ -94,10 +196,10 @@ Built from deep pass v109, commit 1522167eb3f826caa103eabae82a0d0a9a5b99ea. Run 
   pass claims, keyboard: Enter in search opens the claim: The stopped world, restated with no axioms
 
 6. Privacy and scope
-  pass no e-mail address, home path, scratch path, machine name or key in any text file: 43 files
+  pass no e-mail address, home path, scratch path, machine name or key in any text file: 59 files
   pass no record quotes the protected lines of founder-message-locators.jsonl
   pass nothing outside visual-atlas is changed
-  pass no file over 50 MB: atlas total 7.5 MB in 54 files
+  pass no file over 50 MB: atlas total 20.0 MB in 89 files
 
 7. Would these checks notice damage? One fault planted at a time in a copy of the data (tools/selftest.py)
   pass an undamaged copy: passes
@@ -110,13 +212,24 @@ Built from deep pass v109, commit 1522167eb3f826caa103eabae82a0d0a9a5b99ea. Run 
   caught a removed relation is hidden: FAIL every relation that was redrawn or removed is shown: 17 redrawn, 9 removed
   caught a quote is altered: FAIL every record is kept word for word (quote, source, status, premises, view): 2557 records, all ids differe
   caught a record is dropped: FAIL records per reader: page or data has {'M': 105, 'R1': 120, 'R2': 90, 'R3': 91, 'R4': 209, 'R5': 177, 'R6'
-  caught a cited quote is altered: FAIL the records a claim cites are the same text as in the reader files: 149 cited records
+  caught a cited quote is altered: FAIL the records a claim cites are the same text as in the reader files: 153 cited records
   caught the atlas is older than its source: FAIL the source files still have the checksums the atlas was built from: 6 files
-  caught a card covers another card: FAIL screen layout: no two cards overlap: [('S-acc', 'S-lift')]
+  caught a card covers another card: FAIL screen layout: no two cards overlap: [('S-lift', 'S-acc')]
   caught a wire ends at the wrong claim: FAIL screen layout: every wire starts on its source and ends on its target: ['S-lift>P1-cover']
-  caught two role colours become alike: FAIL palette light, normal vision: worst of all 10 pairs: 4.3 (derived and price), floor 15
+  caught a claim stands in the wrong column: FAIL screen layout: every wire starts on its source and ends on its target: ['O1-happen>Q', 'R5-any>Q', 'D-sto
+  caught a claim stands above its support level: FAIL screen layout: every wire starts on its source and ends on its target: ['S-ref>P1-read', 'P1-blind>P1-rea
+  caught two claims in a box change places: FAIL screen layout: every wire starts on its source and ends on its target: ['S-lift>P1-cover', 'S-acc>P1-cove
+  caught a decorative colour slips into the style sheet: FAIL no colour in any style, script, page or plate that is not a role or a pure grey: #ffe8d0 in atlas.css
+  caught a named colour slips into a page: FAIL no colour in any style, script, page or plate that is not a role or a pure grey: color: teal in index.htm
+  caught a role loses its computed colour: FAIL palette light: the style sheet holds exactly the colours of the contract: {'price': ('#2e5a90', '#542954'
+  caught the key tells another story than the contract: FAIL the key on the pages is the contract, word for word
+  caught a face of the cover changes its sign: FAIL cover: once round each of the 14 faces is -1, and the faces close up (24 - 36 + 14 = 2)
+  caught one contact of the cover leads to the wrong act: FAIL cover: contact steps that agree with the matrices: page or data has 2228, source has 2304
+  caught a hidden sign is claimed at rank two: FAIL meetings: a hidden sign exactly at rank one (R23-51): nine cases
+  caught a CAD file is older than the geometry: FAIL the CAD files were made from the present geometry
+  caught a condition is dropped from an exhibit: FAIL every exhibit names its conditions, what is free in it, and says that the recomputation raises no role
   caught a home path slips in: FAIL no e-mail address, home path, scratch path, machine name or key in any text file: home path in index.html
   caught a claim vanishes from the print plate: FAIL claims.svg: claims drawn: page or data has 62, source has 63
-  pass every planted fault is caught: PASS self-test: 16 planted faults, 16 caught
+  pass every planted fault is caught: PASS self-test: 27 planted faults, 27 caught
 
-PASS 85 checks, 0 failed
+PASS 181 checks, 0 failed

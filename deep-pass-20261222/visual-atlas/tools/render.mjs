@@ -24,6 +24,26 @@ async function open(ctx, page, log) {
 }
 const settle = (p) => p.evaluate(() => { const v = window.atlasView, t = v && v.T3 && v.T3(); if (t && t.stage) t.stage.settle(); });
 
+/* which hues does a picture really hold? Every pixel, in OKLab: a pixel with colour must have the hue of a role (tools/encodings.json) */
+const hues = (page, png, allow) => page.evaluate(async ([d, allow]) => {
+  const i = new Image(); i.src = 'data:image/png;base64,' + d; await i.decode();
+  const c = document.createElement('canvas'); c.width = i.width; c.height = i.height;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0);
+  const p = x.getImageData(0, 0, c.width, c.height).data, lin = new Float64Array(256), seen = new Map();
+  for (let k = 0; k < 256; k++) { const v = k / 255; lin[k] = v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }
+  for (let k = 0; k < p.length; k += 4) { if (Math.max(p[k], p[k + 1], p[k + 2]) - Math.min(p[k], p[k + 1], p[k + 2]) < 9) continue; const q = (p[k] << 16) | (p[k + 1] << 8) | p[k + 2]; seen.set(q, (seen.get(q) || 0) + 1); }
+  let colour = 0, bad = 0, grey = p.length / 4; const by = {}, odd = [];
+  for (const [q, n] of seen) {
+    const r = lin[q >> 16], g = lin[(q >> 8) & 255], b = lin[q & 255], l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s, C = Math.hypot(A, B);
+    if (C < 0.03) continue;
+    const h = ((Math.atan2(B, A) * 180) / Math.PI + 360) % 360, [name, off] = Object.entries(allow).map(([k, v]) => [k, Math.abs(((h - v + 540) % 360) - 180)]).sort((u, v) => u[1] - v[1])[0];
+    colour += n; grey -= n;
+    if (off > 15) { bad += n; odd.push(['#' + q.toString(16).padStart(6, '0'), n]); } else by[name] = (by[name] || 0) + n;
+  }
+  return { colour, bad, by, odd: odd.sort((u, v) => v[1] - u[1]).slice(0, 4) };
+}, [png.toString('base64'), allow]);
+
 /* run jobs side by side, a few at a time */
 const pool = async (jobs, n = 3) => { const q = jobs.slice(), run = async () => { while (q.length) await q.shift()(); }; await Promise.all(Array.from({ length: Math.min(n, q.length) }, run)); };
 const b = await chromium.launch({ args: ['--ignore-gpu-blocklist'] });
@@ -58,7 +78,7 @@ try {
     });
     await pool(jobs);
   } else if (mode === 'probe') {
-    const res = Object.fromEntries(VIEWS.map((v) => [v.id, null]));
+    const res = Object.fromEntries(VIEWS.map((v) => [v.id, null])), C = JSON.parse(fs.readFileSync(path.join(ATLAS, 'tools', 'encodings.json'), 'utf8')).colour, ang = (u, v) => ((Math.atan2(u * Math.sin((C.hue.u * Math.PI) / 180) + v * Math.sin((C.hue.v * Math.PI) / 180), u * Math.cos((C.hue.u * Math.PI) / 180) + v * Math.cos((C.hue.v * Math.PI) / 180)) * 180) / Math.PI + 360) % 360, allow = Object.fromEntries(Object.entries(C.roles).filter(([, r]) => r.at[0] || r.at[1]).map(([k, r]) => [k, ang(...r.at)]));
     await pool(VIEWS.map((v) => async () => {
       const ctx = await b.newContext({ viewport: { width: 1500, height: 950 }, deviceScaleFactor: 1, reducedMotion: 'reduce', offline: true }), log = [], t0 = Date.now();
       const p = await open(ctx, v.page, log), o = (res[v.id] = { page: v.page });
@@ -66,12 +86,18 @@ try {
       await settle(p);
       o.ms = Date.now() - t0;
       o.counts = await p.evaluate(() => (window.atlasCounts ? window.atlasCounts() : null));
-      if (v.probe) o.probe = await p.evaluate(v.probe);
+      if (v.probe) { await p.addScriptTag({ path: path.join(ATLAS, 'tools', 'probes.js') }); o.probe = await p.evaluate(v.probe); await settle(p); }
       if (v.hover) { /* point at marks where the page says they are, and read back what the page thinks is under the pointer */
         o.hover = [];
         for (const t of await p.evaluate(v.hover)) { await p.mouse.move(t.x, t.y); await p.waitForTimeout(60); o.hover.push({ want: t.want, got: await p.evaluate(() => { const e = document.querySelector('#tip'); return e && e.classList.contains('on') ? e.querySelector('.h').textContent : null; }) }); }
       }
       if (v.keys) { o.keys = []; for (const k of v.keys) { if (k.press) await p.keyboard.press(k.press); if (k.type) await p.keyboard.type(k.type); if (k.focus) await p.focus(k.focus); await p.waitForTimeout(k.wait || 60); if (k.read) o.keys.push({ name: k.name, got: await p.evaluate(k.read) }); } }
+      if (v.hues) { /* the colours on the glass, in both themes and in every state listed */
+        o.hues = [];
+        const eye = await ctx.newPage();
+        for (const theme of ['light', 'dark']) for (const js of v.hues) { await p.evaluate((t) => Atlas.setTheme(t, true), theme); if (js) await p.evaluate(js); await p.waitForTimeout(120); await settle(p); o.hues.push({ theme, state: js || 'as opened', ...(await hues(eye, await p.screenshot(), allow)) }); }
+        await eye.close();
+      }
       o.log = log;
       o.overflow = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       o.unnamed = await p.evaluate(() => [...document.querySelectorAll('button,a[href],input,select,canvas,img')].filter((e) => !(e.getAttribute('aria-label') || e.getAttribute('title') || (e.textContent || '').trim() || e.getAttribute('alt') != null || (e.labels && e.labels.length))).length);

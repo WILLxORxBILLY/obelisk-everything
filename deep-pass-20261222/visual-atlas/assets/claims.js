@@ -12,7 +12,7 @@
   const q = new URLSearchParams(location.search);
   if (q.get('panes')) S.mode = q.get('panes');
 
-  A.bar('claims', { search: true, key: () => A.openKey(['roles', 'evidence', 'changes', 'edges', 'rounds', 'words'], h('p', { class: 'note' }, 'The two beams run across all four obligations. The lower beam is the verdict: countermodels carry it. The upper beam is the open question, so its outline does not close.')) });
+  A.bar('claims', { search: true, key: () => A.openKey(['colour', 'roles', 'evidence', 'changes', 'edges', 'rounds', 'words', 'contract:claims'], h('p', { class: 'note' }, 'Everything here stands for one fact. Two beams run across all four obligations. The lower one is the verdict, and countermodels carry it. The upper one is the open question, so its outline does not close.')) });
   A.$('#sub').textContent = `${nodes.length} claims and ${edges.length} relations from the joint audit. Countermodels carry the verdict. No claim is derived from the primitives alone. ${A.builtFrom()}.`;
 
   /* ---------------------------------------------------------------- questions to the graph */
@@ -113,26 +113,34 @@
   function build3() {
     const K = window.Kit, T = K.THREE, stage = new K.Stage(host3, { label: 'Claim graph in 3D. The plate beside it holds the same claims as text. Arrow keys turn, shift and arrow keys move, plus and minus zoom, zero shows all, one to four choose a direction.', shadows: false });
     const X = (x) => x - L.w / 2, Y = (y) => L.h / 2 - y, mid = (layers.length - 1) / 2, lay = (n) => layers.indexOf(n.round) - mid, GAP = 300;
-    const cards = nodes.filter((n) => !BEAM(n.id)), solid = cards.filter((n) => n.status !== 'supplied'), hollow = cards.filter((n) => n.status === 'supplied');
-    const bw = L.boxes[cards[0].id][2], bh = L.boxes[cards[0].id][3], mats = {}, crowds = [], pick = new K.Picker(stage);
-    const M = (name, o) => (mats[name] = K.solids.dimmable(stage, o));
+    const cards = nodes.filter((n) => !BEAM(n.id)), BODY = (n) => (n.status === 'supplied' ? 'dashed' : n.status === 'open' ? 'broken' : 'solid'), FLAT = (n) => BODY(n) !== 'solid';
+    const mats = {}, crowds = [], pick = new K.Picker(stage);
+    const M = (name, o) => mats[name] || (mats[name] = K.solids.dimmable(stage, o));
     const crowd = (list, geo, mat, place, shade) => { if (!list.length) return null; const c = new K.solids.Crowd(stage, geo, mat, list.length); c.list = list; c.place = place; c.mesh.castShadow = shade !== false; crowds.push(c); return c; };
     const center = (n) => { const b = L.boxes[n.id]; return [X(b[0] + b[2] / 2), Y(b[1] + b[3] / 2)]; };
-    const cc = crowd(solid, K.solids.card(bw, bh, 5, 8), M('card', { roughness: 0.72, emissive: 0xffffff }), (n) => [...center(n), 0, 1]);
-    pick.add(cc.mesh, solid.map((n) => ({ n: n.id })));
-    const hc = crowd(hollow, K.solids.dashedFrame(bw, bh, 8, 1.7, 5, 3.4), M('frame', { roughness: 0.6 }), (n) => [...center(n), 0, 1]);
-    /* supplied claims have no body, only a frame; this unseen plane makes them easy to hit with the pointer */
-    const pad = crowd(hollow, K.solids.part(new T.PlaneGeometry(bw, bh), 0), M('pad', { depthWrite: false, colorWrite: false }), (n) => [...center(n), 0, 1], false);
-    pick.add(pad.mesh, hollow.map((n) => ({ n: n.id })));
-    const sh = K.solids.softShadow(bw, bh, 9, 9, 0.3), shade = crowd(solid, sh.geometry, sh.material, (n) => [center(n)[0] + 2, center(n)[1] - 5, -7.5, 1], false);
-    shade.mesh.renderOrder = 3;
+    /* bodies: one claim, one card of one size; a claim about all four is a bar. Supplied claims have only a dashed frame, open ones only a broken one */
+    const groups = new Map(), shades = [];
+    for (const n of cards) { const b = L.boxes[n.id], k = BODY(n) + b[2] + 'x' + b[3]; if (!groups.has(k)) groups.set(k, { body: BODY(n), w: b[2], h: b[3], list: [] }); groups.get(k).list.push(n); }
+    for (const { body, w, h: hh, list } of groups.values()) {
+      const at = (n) => [...center(n), 0, 1], ids = list.map((n) => ({ n: n.id }));
+      if (body === 'solid') {
+        pick.add(crowd(list, K.solids.card(w, hh, 5, 8), M('card', { roughness: 0.72, emissive: 0xffffff }), at).mesh, ids);
+        const sh = K.solids.softShadow(w, hh, 9, 9, 0.3), c = crowd(list, sh.geometry, sh.material, (n) => [center(n)[0] + 2, center(n)[1] - 5, -7.5, 1], false);
+        c.mesh.renderOrder = 3;
+        shades.push(c);
+      } else {
+        crowd(list, K.solids.outline(w, hh, 8, 1.7, body === 'dashed' ? { on: 5, off: 3.4 } : { gap: 32 }), M(body, { roughness: 0.6 }), at);
+        /* no body, so this unseen plane makes them easy to hit with the pointer */
+        pick.add(crowd(list, K.solids.part(new T.PlaneGeometry(w, hh), 0), M('pad', { depthWrite: false, colorWrite: false }), at, false).mesh, ids);
+      }
+    }
     const r = 8.4, gx = (n) => X(L.boxes[n.id][0] + 21), glyphs = [];
-    for (const role of Object.keys(A.ROLE)) { const c = crowd(cards.filter((n) => n.status === role), K.solids.GLYPH[role](), M(role, {}), (n) => [gx(n), center(n)[1], n.status === 'supplied' ? 0 : 9, r]); if (c) glyphs.push(c); }
-    for (const ev of ['full', 'part']) crowd(cards.filter((n) => n.recheck === ev), K.solids.GLYPH[ev](), M('ring-' + ev, {}), (n) => [gx(n), center(n)[1], n.status === 'supplied' ? 0 : 8, r]);
+    for (const role of Object.keys(A.ROLE)) { const c = crowd(cards.filter((n) => n.status === role), K.solids.GLYPH[role](), M(role, {}), (n) => [gx(n), center(n)[1], FLAT(n) ? 0 : 9, r]); if (c) glyphs.push(c); }
+    for (const ev of ['full', 'part']) crowd(cards.filter((n) => n.recheck === ev), K.solids.GLYPH[ev](), M('ring-' + ev, {}), (n) => [gx(n), center(n)[1], FLAT(n) ? 0 : 8, r]);
 
     /* revision triangles at the corner of every claim that a later edition changed */
-    const revised = cards.filter((n) => n.changes), corner = (n) => { const b = L.boxes[n.id]; return [X(b[0] + b[2] - 11), Y(b[1] + 12.5)]; };
-    crowd(revised, K.solids.GLYPH.revision(), M('revision', { roughness: 0.6 }), (n) => [...corner(n), n.status === 'supplied' ? 0 : 1.5, 7.2], false);
+    const revised = cards.filter((n) => n.changes), corner = (n) => { const b = L.boxes[n.id]; return [X(b[0] + b[2] - 11), Y(n.obligation === 'all' ? b[1] + b[3] / 2 : b[1] + 12.5)]; };
+    crowd(revised, K.solids.GLYPH.revision(), M('revision', { roughness: 0.6 }), (n) => [...corner(n), FLAT(n) ? 0 : 1.5, 7.2], false);
 
     /* beams: a box whose edges are drawn in the fragment shader. The open one is only its edges, with a gap */
     const beams = [], hits = [], Qb = L.boxes['Q'], Jb = L.boxes['Q-join'];
@@ -143,7 +151,7 @@
         Object.assign(s.uniforms, u);
         s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vL;uniform vec3 half_;').replace('#include <begin_vertex>', 'vec3 transformed=position;transformed.z+=sign(position.z)*(half_.z-10.);vL=transformed;');
         s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vL;uniform vec3 half_,edge,uBg;uniform vec2 cut;uniform float uA,th;')
-          .replace('#include <color_fragment>', `vec3 w_=max(fwidth(vL),vec3(1e-3)),t_=half_-max(vec3(th),w_*1.25),k_=smoothstep(t_-w_*.5,t_+w_*.5,abs(vL));float ed=clamp(max(k_.x*k_.y,max(k_.y*k_.z,k_.z*k_.x)),0.,1.);${open ? 'if(ed<.5||abs(vL.x-cut.x)<cut.y)discard;' : ''}diffuseColor.rgb=mix(diffuseColor.rgb,edge,ed);`)
+          .replace('#include <color_fragment>', `vec3 w_=max(fwidth(vL),vec3(1e-3)),t_=half_-max(vec3(th),w_*1.25),k_=smoothstep(t_-w_*.5,t_+w_*.5,abs(vL));float ed=clamp(max(k_.x*k_.y,max(k_.y*k_.z,k_.z*k_.x)),0.,1.);${open ? 'if(ed<.5||(vL.y>0.&&abs(vL.x-cut.x)<cut.y))discard;' : ''}diffuseColor.rgb=mix(diffuseColor.rgb,edge,ed);`)
           .replace('#include <dithering_fragment>', 'gl_FragColor.rgb=mix(uBg,gl_FragColor.rgb,uA);');
         s.uniforms.half_ = u.half;
       };
@@ -165,22 +173,17 @@
     };
     for (const o of ['O1', 'O2', 'O3', 'O4']) addBeam('Q', Math.max(Qb[0], L.bays[o][0]) + 2.5, Math.min(Qb[0] + Qb[2], L.bays[o][1]) - 2.5, Qb, false, o);
     const jb = addBeam('Q-join', Jb[0], Jb[0] + Jb[2], Jb, true);
-    {
-      const at = edges.map((e, i) => (e.target === 'Q-join' ? L.paths[i].at(-1)[0] : null)).filter((v) => v != null).concat([Jb[0] + 40, Jb[0] + Jb[2] - 40]).sort((a, b) => a - b), c = Jb[0] + Jb[2] / 2;
-      let best = [0, c];
-      for (let i = 1; i < at.length; i++) { const m = (at[i] + at[i - 1]) / 2, k = Math.min(at[i] - at[i - 1], 260) - Math.abs(m - c) * 0.12; if (k > best[0]) best = [k, m]; }
-      jb.material.userData.u.cut.value.set(X(best[1]) - jb.position.x, 46);
-    }
+    jb.material.userData.u.cut.value.set(0, 46); // the gap of the open question, in the middle of its top edge, as on the plate
 
     /* wires stay on their own sheet, and go through to an older sheet just before they arrive */
-    const DASH = { rests: [0, 0, 0, 0], restricts: [8, 4.5, 8, 4.5], refines: [5, 3.8, 5, 3.8], agrees: [1.9, 3, 1.9, 3], analogy: [10, 3.6, 1.9, 3.6] };
+    const DASH = (k) => { if (!A.EDGE[k].dash) return [0, 0, 0, 0]; let [a, b] = A.EDGE[k].dash.split(' ').map(Number); if (a < 1) { a += 2.2; b -= 2.2; } return [a, b, a, b]; };
     const wires = new K.Wires(stage, edges.map((e, i) => {
       const la = BEAM(e.source) ? 0 : lay(by.get(e.source)), lb = BEAM(e.target) ? la : lay(by.get(e.target)), pts = L.paths[i].map(([x, y]) => [X(x), Y(y), la]);
       if (Math.abs(la - lb) > 1e-6) {
         const z = pts.pop(), y = pts[pts.length - 1], l = Math.hypot(z[0] - y[0], z[1] - y[1]), t = Math.max(0.12, 1 - 15 / l), m = [y[0] + (z[0] - y[0]) * t, y[1] + (z[1] - y[1]) * t];
         pts.push([...m, la], [...m, lb], [z[0], z[1], lb]);
       }
-      return { points: pts, kind: e.kind, dash: DASH[e.kind], radius: e.kind === 'agrees' ? 1.15 : 1 };
+      return { points: pts, kind: e.kind, dash: DASH(e.kind), radius: e.kind === 'analogy' ? 1.2 : 1 };
     }), { radius: 1, round: 7, end: 5.2 });
     const wp = pick.add(wires.mesh, edges.map((e, i) => ({ e: i })), 4.5);
     wp.material.vertexShader = wp.material.vertexShader.replace('p.xyz=axis+(position-axis)*grow;', 'p.xyz=vec3(axis.xy+(position.xy-axis.xy)*grow,position.z*grow+axis.z*uGap);').replace('uniform float base,grow;', 'uniform float base,grow,uGap;');
@@ -188,13 +191,13 @@
 
     /* text: on the cards, on the beams, on the sheets */
     const lab = new K.Labels(stage, D.msdf, 512), text = {}, beamText = [];
-    for (const n of cards) { const b = L.boxes[n.id], fs = 12.2; text[n.id] = lab.add({ lines: lab.wrap(n.short || n.label, (b[2] - (n.changes ? 62 : 50)) / fs, 3), at: [X(b[0] + 42), center(n)[1], 0], size: fs, world: true, line: 1.2, token: 'ink' }); }
+    for (const n of cards) { const b = L.boxes[n.id], fs = n.obligation === 'all' ? 12.6 : 12.2; text[n.id] = lab.add({ lines: lab.wrap(n.short || n.label, (b[2] - (n.changes ? 62 : 50)) / fs, 3), at: [X(b[0] + 42), center(n)[1], 0], size: fs, world: true, line: 1.2, token: 'ink' }); }
     const mark = {};
     for (const n of revised) mark[n.id] = lab.add({ text: String(n.changes), at: [corner(n)[0], corner(n)[1] - 1.1, 0], size: 7.4, world: true, align: 'center', token: 'ink-2' });
     for (const m of beams) {
       const u = m.userData, bx = m.position.x - u.w / 2, y = m.position.y;
       if (u.id === 'Q') beamText.push(lab.add({ text: `${u.part} ${A.OBL[u.part].name}`, at: [bx + 15, y + 9, 0], size: 20, world: true, token: 'ink' }), lab.add({ text: `not forced: ${carriers[u.part].rests.length} countermodels`, at: [bx + 15, y - 14, 0], size: 12.5, world: true, token: 'ink-2' }));
-      else beamText.push(lab.add({ text: 'Open: do the four supplies join into one contract?', at: [m.position.x, y, 0], size: 23, world: true, align: 'center', token: 'open-line' }));
+      else beamText.push(lab.add({ text: 'Open: do minimal supplies for the four join into one contract?', at: [m.position.x, y, 0], size: 23, world: true, align: 'center', token: 'ink' }));
     }
     const sheets = layers.map((id, i) => {
       const g = new T.Group(), w = L.w + 60, hh = L.h + 66;
@@ -207,6 +210,18 @@
       return { g, sh, ln, i, t: lab.add({ text: `${A.roundName(id)}: ${k} claims`, at: [-w / 2 + 14 + i * 300, -hh / 2 - 15, 0], size: 19, world: true, token: 'ink-2' }) };
     });
 
+    /* the floors of the building: one line around each support level, and its name at the left edge of the sheet furthest back */
+    const floors = [];
+    L.rowkind.forEach((k, i) => { if (k[0] !== 'cards') return; const z = floors[floors.length - 1]; if (z && z.k === k[1] && z.l === k[2]) z.b = L.rows[i][1]; else floors.push({ k: k[1], l: k[2], a: L.rows[i][0], b: L.rows[i][1] }); });
+    const slab = new T.LineBasicMaterial({ transparent: true, opacity: 0.9 });
+    for (const z of floors) {
+      const y = Y(z.b + 13), a = -L.w / 2, b = L.w / 2;
+      z.line = new T.LineLoop(new T.BufferGeometry().setFromPoints([[a, -1], [b, -1], [b, 1], [a, 1]].map(([x, q]) => new T.Vector3(x, y, q))), slab);
+      stage.scene.add(z.line);
+      const [t1, t2] = A.LEVEL_SAY(z.k, z.l);
+      z.t = [lab.add({ text: t1, at: [a, Y(z.a + 7), 0], size: 15, world: true, token: 'ink' }), lab.add({ lines: lab.wrap(t2, (L.margin - 16) / 10.8, 5), at: [a, Y(z.a + 19), 0], size: 10.8, world: true, valign: 'top', token: 'ink-2' })];
+    }
+
     let gap = -1;
     function spread(z, force) {
       if (!force && Math.abs(z - gap) < 1e-4) return;
@@ -218,6 +233,7 @@
       for (const n of revised) mark[n.id].at.z = Z(n) + 3;
       beams.forEach((m, i) => { m.material.userData.u.half.value.set(m.userData.w / 2, m.userData.h / 2, half); hits[i].scale.z = half * 2; });
       for (const t of beamText) t.at.z = half + 1;
+      for (const f of floors) { f.line.scale.z = half; for (const t of f.t) t.at.z = -half; }
       const on = Math.min(1, z * 4);
       for (const s of sheets) { const zz = (s.i - mid) * GAP * z; s.g.position.z = zz; s.t.at.z = zz - 8; s.sh.material.opacity = (stage.dark ? 0.035 : 0.13) * on; s.ln.material.opacity = on * 0.9; s.t.alpha = on; }
       stage.radius = Math.hypot(L.w, L.h, GAP * 2 * z) / 2 + 80;
@@ -231,17 +247,17 @@
     stage.rig.home = () => stage.rig.frame(box(), DIR[stage.view || 'angle'], 1.04);
 
     function paint() {
-      const c = (n) => A.css('--' + n), blend = (a, b, t) => '#' + new T.Color(a).lerp(new T.Color(b), t).getHexString(), dark = A.theme() === 'dark', paper = dark ? '#3b4049' : '#ffffff';
+      const c = (n) => A.css('--' + n), dark = A.theme() === 'dark', paper = dark ? '#414141' : '#ffffff';
       stage.theme(dark, c('page'));
       const set = (m, a, b) => { m.userData.u.c0.value.set(a); m.userData.u.c1.value.set(b || a); };
-      set(mats.card, paper); mats.card.emissiveIntensity = dark ? 0.012 : 0.16; set(mats.frame, c('supplied-line')); set(mats.pad, paper);
-      for (const k of Object.keys(A.ROLE)) if (mats[k]) set(mats[k], k === 'supplied' ? c('supplied-line') : k === 'open' ? c('open-line') : c(k), k === 'derived' ? c('supplied-line') : blend(c(k), dark ? '#14161a' : '#ffffff', 0.55));
+      set(mats.card, paper); mats.card.emissiveIntensity = dark ? 0.012 : 0.16; set(mats.dashed, c('supplied')); if (mats.broken) set(mats.broken, c('open')); set(mats.pad, paper); slab.color.set(c('line-2'));
+      for (const k of Object.keys(A.ROLE)) if (mats[k]) set(mats[k], c(k), k === 'derived' ? c('supplied') : c(k));
       for (const k of ['full', 'part']) set(mats['ring-' + k], c('ink'));
       set(mats.revision, c('ink-2'));
-      for (const m of beams) { m.material.color.set(paper); m.material.userData.u.edge.value.set(m.userData.id === 'Q' ? c('countermodel') : c('open-line')); }
+      for (const m of beams) { m.material.color.set(paper); m.material.userData.u.edge.value.set(m.userData.id === 'Q' ? c('countermodel') : c('open')); }
       for (const t of lab.items) t.color.set(c(t.token));
-      for (const s of sheets) { s.sh.material.color.set(dark ? '#9fb0d0' : '#ffffff'); s.ln.material.color.set(c('line-2')); }
-      shade.mesh.material.uniforms.k.value = dark ? 0.75 : 0.26;
+      for (const s of sheets) { s.sh.material.color.set(dark ? '#b4b4b4' : '#ffffff'); s.ln.material.color.set(c('line-2')); }
+      for (const k of shades) k.mesh.material.uniforms.k.value = dark ? 0.75 : 0.26;
       stage.aim(new T.Vector3(-0.55, 0.9, 1.3), L.w * 0.62);
       spread(gap < 0 ? S.open : gap, true);
       light3();
@@ -272,7 +288,7 @@
     look(q.get('view') || 'angle', true);
     addEventListener('atlas-theme', paint);
     paint();
-    if (q.get('still')) { /* framing for the home page's still image */ host3.querySelector('.hud').hidden = true; stage.onresize = null; stage.rig.go({ ...stage.rig.frame(box(), { yaw: -0.5, pitch: 0.2, persp: 0.8 }, 1.04), span: stage.rig.frame(box(), { yaw: -0.5, pitch: 0.2, persp: 0.8 }, 1.04).span * 0.72 }, true); stage.rig.pan(-30, 46); Object.assign(stage.rig.cur, stage.rig.goal); }
+    if (q.get('still')) { /* framing for the home page's still image: near the verdict beam, looking along the storeys */ host3.querySelector('.hud').hidden = true; stage.onresize = null; const f = stage.rig.frame(box(), { yaw: -0.72, pitch: 0.17, persp: 1 }, 1); stage.rig.go({ ...f, span: f.span * 0.56, y: f.y + L.h * 0.16 }, true); Object.assign(stage.rig.cur, stage.rig.goal); }
     const see = (ids) => {
       const b = new T.Box3();
       for (const id of ids) { if (BEAM(id)) continue; const x = L.boxes[id], z = lay(by.get(id)) * GAP * S.open; b.expandByPoint(new T.Vector3(X(x[0]), Y(x[1]), z)); b.expandByPoint(new T.Vector3(X(x[0] + x[2]), Y(x[1] + x[3]), z)); }
@@ -284,7 +300,7 @@
     };
     /* where a point of a claim's card is on the screen, and which claims lie on the front sheet (used by the page probe) */
     const where3 = (id, u, v) => { const b = L.boxes[id], p = stage.project(new T.Vector3(X(b[0] + b[2] * u), Y(b[1] + b[3] * v), lay(by.get(id)) * GAP * S.open)), c = stage.canvas.getBoundingClientRect(); return [c.left + p[0], c.top + p[1]]; };
-    return { stage, look, light3, see, pick, where: where3, front: cards.filter((n) => n.round === layers[layers.length - 1]).map((n) => n.id), count: () => ({ cards: cc.mesh.count + hc.mesh.count + new Set(beams.map((m) => m.userData.id)).size, wires: wires.count, glyphs: glyphs.reduce((s, k) => s + k.mesh.count, 0), revised: revised.length }) };
+    return { stage, look, light3, see, pick, where: where3, front: cards.filter((n) => n.round === layers[layers.length - 1]).map((n) => n.id), count: () => ({ cards: [...groups.values()].reduce((s, g) => s + g.list.length, 0) + new Set(beams.map((m) => m.userData.id)).size, wires: wires.count, glyphs: glyphs.reduce((s, k) => s + k.mesh.count, 0), revised: revised.length }) };
   }
 
   /* ---------------------------------------------------------------- one state, both drawings */
@@ -333,18 +349,7 @@
   const cards = (ids) => ids.map((i) => (C.records[i] ? A.recordCard(C.records[i]) : C.findings[i] ? A.findingCard(C.findings[i]) : null));
   const where = (...l) => h('p', { class: 'src mono', style: 'font-size:11px;color:var(--ink-2);overflow-wrap:anywhere' }, l.map((x, i) => [i ? h('br') : '', x]));
   const relCard = (r) => h('details', { class: 'rec' }, h('summary', {}, `${r.id}: ${r.headline}`), h('dl', {}, [['Lane and commit', `${r.lane}, ${r.commit}`], ['Premises it states', r.premises], ['Evidence', r.evidence], ['Missing', r.missing], ['Novelty', r.novelty], ['Status change', r.change]].flatMap(([a, b]) => [h('dt', {}, a), h('dd', {}, b)])), h('button', { class: 'disclose', onclick: () => openRelease(r) }, 'Light up this release in the graph'));
-  const FIELD = { label: 'Wording', status: 'Role', obligation: 'Obligation', evidence: 'Evidence', sources: 'Sources', checked_here: 'Tool' }, H = C.history;
-  const edition = (v) => H.editions.find((e) => e.version === v);
-  const title = (v) => { const e = edition(v); return `Edition v${v}${e && e.audits.length ? ', after audit ' + e.audits.join(' and ') : ''}`; };
-  function changes(n) {
-    const own = H.nodes[n.id] || [], vs = [...new Set(own.map((c) => c.version))].reverse(), rel = Object.entries(H.edges).filter(([k]) => k.split('>').includes(n.id)).flatMap(([k, l]) => l.map((c) => ({ ...c, a: k.split('>')[0], b: k.split('>')[1] })));
-    if (!vs.length && !rel.length) return null;
-    const nm = (i) => '\u201c' + (by.has(i) ? by.get(i).short : i) + '\u201d';
-    return A.section('What later editions changed', vs.map((v) => {
-      const l = own.filter((c) => c.version === v), why = [...new Set(l.flatMap((c) => c.why))].map((i) => H.findings[i]);
-      return h('div', { class: 'edit' }, h('h4', {}, title(v)), l.map((c) => [h('div', { class: 'f' }, FIELD[c.field] || c.field), c.field === 'status' ? A.diff(A.ROLE[c.old] ? A.ROLE[c.old].name : c.old, A.ROLE[c.new] ? A.ROLE[c.new].name : c.new) : A.diff(c.old, c.new)]), why.length ? h('details', { class: 'f' }, h('summary', { style: 'cursor:pointer' }, `Audit findings that name this claim: ${why.map((w) => w.id).join(', ')}`), why.map(A.findingCard)) : null);
-    }), rel.length ? h('div', { class: 'edit' }, h('h4', {}, 'Relations'), rel.map((c) => h('p', { class: 'note', style: 'margin-top:5px' }, c.field === 'removed' ? `v${c.version} removed: ${nm(c.b)} ${c.old === 'rests' ? 'rests on' : A.EDGE[c.old].name} ${nm(c.a)}${edition(c.version) && edition(c.version).audits.length ? ', after audit ' + edition(c.version).audits.join(' and ') : ''}.` : `v${c.version} redrew ${nm(c.a)} and ${nm(c.b)}: from \u201c${A.EDGE[c.old].name}\u201d to \u201c${A.EDGE[c.new].name}\u201d.`))) : null);
-  }
+  const H = C.history, title = A.edition, changes = (n) => A.changes(n.id);
   function openNode(n) {
     const e = E.get(n.id).map((k) => edges[k]), up = e.filter((x) => x.kind === 'rests' && x.target === n.id).map((x) => x.source), down = e.filter((x) => x.kind === 'rests' && x.source === n.id).map((x) => x.target), other = e.filter((x) => x.kind !== 'rests');
     const head = [h('div', { class: 'chips' }, h('span', { class: 'chip' }, h('span', { html: A.glyphSVG(n.status, 'none', 16) }), A.ROLE[n.status].name), h('span', { class: 'chip q' }, A.EVID[n.recheck].name), h('span', { class: 'chip q' }, n.obligation === 'all' ? 'All four' : n.obligation + ' ' + A.OBL[n.obligation].name)), h('h2', { style: 'margin-top:8px' }, n.short || n.label)];

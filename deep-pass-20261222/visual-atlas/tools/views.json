@@ -1,7 +1,10 @@
 [
  {
   "id": "home",
-  "page": "index.html"
+  "page": "index.html",
+  "hues": [
+   ""
+  ]
  },
  {
   "id": "claims",
@@ -26,7 +29,7 @@
     "page": "plate.html?p=claims"
    }
   ],
-  "probe": "(()=>{const v=atlasView;v.select('R1-adv');const t=[...document.querySelectorAll('#drawer .rec')].map(e=>[e.dataset.rec,(e.querySelector('blockquote')||{}).textContent]);v.select(null);return {quotes:t}})()",
+  "probe": "PROBES.claims()",
   "hover": "(()=>{const t=atlasView.T3(),N=Object.fromEntries(ATLAS.claims.nodes.map(n=>[n.id,n.short])),out=t.front.map(i=>{const [x,y]=t.where(i,.62,.5);return {x,y,want:N[i]}});for(const i of ['H-disc','O1-happen','S-iss']){const g=document.querySelector(`#stage2 [data-n=\"${i}\"]`).getBoundingClientRect();out.push({x:g.x+g.width*.7,y:g.y+g.height/2,want:N[i]})}return out})()",
   "keys": [
    {
@@ -59,6 +62,46 @@
     "wait": 400,
     "name": "Enter in search opens the claim",
     "read": "document.querySelector('#drawer h2').textContent"
+   }
+  ],
+  "hues": [
+   "",
+   "atlasView.select('P1-cover')"
+  ]
+ },
+ {
+  "id": "algebra",
+  "page": "algebra.html",
+  "probe": "PROBES.algebra()",
+  "hues": [
+   "atlasView.select('cover',true)",
+   "atlasView.select('cross',true)",
+   "atlasView.select('turns',true)",
+   "atlasView.select('band',true)",
+   "atlasView.select('ring',true)"
+  ],
+  "hover": "(()=>{const V=atlasView,s=V.stage,c=V.made.cover.test,b=s.canvas.getBoundingClientRect();c.set([],[]);s.settle();const K=Kit.THREE,pt=(v)=>{const p=s.project(v);return {x:b.left+p[0],y:b.top+p[1]}};return [0,ATLAS.algebra.exhibits.cover.next[0][0]].filter(x=>c.at(x).length()>36).map(x=>({...pt(c.at(x)),want:x?'Shortest word: 12':'The unit, +1'}))})()",
+  "keys": [
+   {
+    "focus": "#ex button[data-id=\"ring\"]"
+   },
+   {
+    "press": "Enter",
+    "wait": 250,
+    "name": "Enter on a tab opens the exhibit",
+    "read": "document.querySelector('#drawer h2').textContent"
+   },
+   {
+    "press": "3",
+    "wait": 250,
+    "name": "A number key opens an exhibit",
+    "read": "document.querySelector('#drawer h2').textContent"
+   }
+  ],
+  "plates": [
+   {
+    "name": "algebra",
+    "page": "plate.html?p=algebra"
    }
   ]
  }

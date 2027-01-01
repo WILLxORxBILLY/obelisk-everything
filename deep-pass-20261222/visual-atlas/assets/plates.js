@@ -4,39 +4,70 @@
   'use strict';
   const A = window.Atlas, D = window.ATLAS, f = (n) => +n.toFixed(2), esc = A.esc;
   A.setTheme('light', true);
-  const HEX = { ink: '#14171c', 'ink-2': '#525b69', 'ink-3': '#7b8493', line: '#e0e4ea', 'line-2': '#c2c9d3', surface: '#ffffff', derived: '#015ef5', supplied: '#db9727', countermodel: '#d22f1d', open: '#12a298', price: '#9d3cb3', control: '#7b8493', 'supplied-line': '#a8690a', 'open-line': '#0b7d75', accent: '#015ef5' };
+  const HEX = D.encodings.hex.light;
   const col = (c) => HEX[c] || '#000', plain = (s) => s.replace(/var\(--([\w-]+)\)/g, (m, c) => HEX[c] || '#000');
   const T = (x, y, s, size, o) => { o = o || {}; return `<text x="${f(x)}" y="${f(y)}" font-size="${size}"${o.w ? ` font-weight="${o.w}"` : ''}${o.a ? ` text-anchor="${o.a}"` : ''}${o.m ? ` font-family="'Mono Atlas', ui-monospace, monospace"` : ''} fill="${col(o.c || 'ink')}">${esc(s)}</text>`; };
+  const block = (bx, by, o) => {
+    const S = [], bh = 216, M = D.meta, rows = [['Drawing', o.title], ['Source', o.source], ['Checksum', o.sum], ['Counts', o.counts], ['Built from', `deep pass v${M.deep_pass_version}, commit ${M.deep_pass_commit.slice(0, 12)}`], ['Made by', 'tools/build.py, agent-written']];
+    S.push(`<rect x="${f(bx)}" y="${f(by)}" width="440" height="${bh}" fill="none" stroke="${col('ink')}" stroke-width="1.2"/><path d="M${f(bx + 84)} ${f(by)}v${bh}" stroke="${col('ink')}" stroke-width="0.7"/>`);
+    rows.forEach(([a, b], i) => { const yy = by + (i * bh) / rows.length; if (i) S.push(`<path d="M${f(bx)} ${f(yy)}h440" stroke="${col('ink')}" stroke-width="0.7"/>`); S.push(T(bx + 9, yy + 22, a, 10.5, { c: 'ink-2' }), ...A.wrap(b, `${i ? 400 : 640} ${i === 2 ? 8 : 11.2}px 'Inter Atlas'`, 340, 2).map((t, k, l) => T(bx + 93, yy + (l.length > 1 ? 15 : 22) + k * 12.5, t, i === 2 ? 8 : 11.2, { w: i ? 400 : 640, m: i === 2 }))); });
+    return S.join('');
+  };
   /* sheet: drawing on top, key and title block below */
   A.sheet = function (draw, o) {
     const pad = 44, W = draw.w + 2 * pad, y0 = 96, ky = y0 + draw.h + 34, S = [];
     S.push(T(pad, 46, o.title, 30, { w: 660 }), ...A.wrap(o.sub, "400 15px 'Inter Atlas'", W - 2 * pad, 2).map((t, i) => T(pad, 70 + i * 19, t, 15, { c: 'ink-2' })));
     S.push(`<g transform="translate(${pad} ${y0})">${draw.svg}</g>`);
-    /* key */
-    let x = pad, y = ky + 20;
-    const colw = (W - 2 * pad - 470) / 3, head = (t, xx) => S.push(T(xx, ky, t, 13, { w: 640 }));
-    head('Shape and colour: what kind of claim', x);
-    Object.entries(A.ROLE).forEach(([k, v], i) => { S.push(A.glyph(k, 'none', x + 11, y + i * 37, 8, col), T(x + 31, y + i * 37 + 1, v.name, 12.2, { w: 600 })); A.wrap(v.say, "400 9.6px 'Inter Atlas'", colw - 50, 2).forEach((t, k) => S.push(T(x + 31, y + i * 37 + 13 + k * 11.3, t, 9.6, { c: 'ink-2' }))); });
+    /* key: the same contract as on the pages */
+    const colw = (W - 2 * pad - 470) / 4, head = (t, xx) => S.push(T(xx, ky, t, 13, { w: 640 })), body = (t, xx, yy, wd, n, size) => A.wrap(t, `400 ${size || 10.2}px 'Inter Atlas'`, wd, n).forEach((l, k) => S.push(T(xx, yy + k * ((size || 10.2) + 2.2), l, size || 10.2, { c: 'ink-2' }))), y = ky + 22;
+    let x = pad;
+    head('Colour is a map of two answers', x);
+    S.push(A.planeSVG(Math.min(330, colw - 24)).replace('<svg ', `<svg x="${f(x - 4)}" y="${f(ky + 2)}" height="206" preserveAspectRatio="xMinYMin meet" `).replace(/ role="img" aria-label="[^"]*"/, ''));
     x += colw;
-    head('Ring: who checked it', x);
-    Object.entries(A.EVID).forEach(([k, v], i) => { S.push(A.glyph('derived', k, x + 13, y + i * 34, 7.6, col), T(x + 37, y + i * 34 + 1, v.name, 12.2, { w: 600 })); A.wrap(v.say, "400 10.2px 'Inter Atlas'", colw - 66, 1).forEach((t) => S.push(T(x + 37, y + i * 34 + 14, t, 10.2, { c: 'ink-2' }))); });
-    S.push(...A.wrap('There are no adopted laws here. A premise is supplied, never forced. Rounds are collection metadata; no plate draws time as part of the theory.', "400 10.8px 'Inter Atlas'", colw - 30, 4).map((t, i) => T(x, y + 112 + i * 14, t, 10.8, { c: 'ink-2' })));
+    head('Shape and colour: what kind of claim', x);
+    Object.entries(A.ROLE).forEach(([k, v], i) => { S.push(A.glyph(k, 'none', x + 11, y + i * 37, 8, col), T(x + 31, y + i * 37 + 1, v.name, 12.2, { w: 600 })); body(v.say, x + 31, y + i * 37 + 13, colw - 46, 2, 9.4); });
+    x += colw;
+    head('Ring: how much was rechecked here', x);
+    Object.entries(A.EVID).forEach(([k, v], i) => { S.push(A.glyph('derived', k, x + 13, y + i * 36, 7.6, col), T(x + 37, y + i * 36 + 1, v.name, 12.2, { w: 600 })); body(v.say, x + 37, y + i * 36 + 13.5, colw - 56, 2, 9.4); });
+    S.push(A.revision(2, x + 13, y + 113, col, 1.1).replace('class="rev"', 'class="sample"'), T(x + 37, y + 112, 'Changed since it was first written', 12.2, { w: 600 }));
+    body('The number says how many later editions changed the claim.', x + 37, y + 124.5, colw - 56, 2, 9.4);
+    body('There are no adopted laws here. A premise is supplied, never forced. Rounds are collection metadata. No plate draws time as part of the theory.', x, y + 156, colw - 34, 4, 10.8);
     x += colw;
     if (o.edges !== false) {
-      head('Lines: how claims relate', x);
-      Object.entries(A.EDGE).forEach(([k, v], i) => { const yy = y + i * 31; S.push(`<path d="M${f(x)} ${f(yy)}h${k === 'rests' ? 36 : 40}" stroke="${col('ink-2')}" stroke-width="1.7" stroke-dasharray="${v.dash}" stroke-linecap="${k === 'agrees' || k === 'analogy' ? 'round' : 'butt'}" fill="none"/>`, A.edgeEnd(k, x + 42, yy, 1, 0, 4.8, col('ink-2')), T(x + 54, yy + 1, v.name, 12.2, { w: 600 })); A.wrap(v.say, "400 10.2px 'Inter Atlas'", colw - 76, 1).forEach((t) => S.push(T(x + 54, yy + 14, t, 10.2, { c: 'ink-2' }))); });
+      head('Lines: how tightly two claims are tied', x);
+      Object.entries(A.EDGE).forEach(([k, v], i) => { const yy = y + i * 36; S.push(A.edgeSVG(k).replace('<svg ', `<svg x="${f(x)}" y="${f(yy - 8)}" `), T(x + 78, yy + 1, v.name, 12.2, { w: 600 })); body(v.say, x + 78, yy + 13.5, colw - 96, 2, 9.4); });
     }
-    /* title block */
-    const bx = W - pad - 440, by = ky - 14, bh = 216, M = D.meta, rows = [['Drawing', o.title], ['Source', o.source], ['Checksum', o.sum], ['Counts', o.counts], ['Built from', `deep pass v${M.deep_pass_version}, commit ${M.deep_pass_commit.slice(0, 12)}`], ['Made by', 'tools/build.py, agent-written']];
-    S.push(`<rect x="${f(bx)}" y="${f(by)}" width="440" height="${bh}" fill="none" stroke="${col('ink')}" stroke-width="1.2"/><path d="M${f(bx + 84)} ${f(by)}v${bh}" stroke="${col('ink')}" stroke-width="0.7"/>`);
-    rows.forEach(([a, b], i) => { const yy = by + (i * bh) / rows.length; if (i) S.push(`<path d="M${f(bx)} ${f(yy)}h440" stroke="${col('ink')}" stroke-width="0.7"/>`); S.push(T(bx + 9, yy + 22, a, 10.5, { c: 'ink-2' }), ...A.wrap(b, `${i ? 400 : 640} ${i === 2 ? 8 : 11.2}px 'Inter Atlas'`, 340, 2).map((t, k, l) => T(bx + 93, yy + (l.length > 1 ? 15 : 22) + k * 12.5, t, i === 2 ? 8 : 11.2, { w: i ? 400 : 640, m: i === 2 }))); });
-    const H = ky + 20 + 6 * 37 + 14, mmw = o.mm || 841;
+    S.push(block(W - pad - 440, ky - 14, o));
+    const H = ky + 20 + 6 * 37 + 18, mmw = o.mm || 841;
     return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f(W)} ${f(H)}" width="${mmw}mm" height="${f((mmw * H) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>${esc(o.title)}</title><desc>${esc(o.sub)}</desc><rect width="100%" height="100%" fill="#fff"/>${plain(S.join('\n'))}</svg>`, mm: [mmw, f((mmw * H) / W)] };
   };
   const PLATES = {
     claims: () => {
       const C = D.claims, src = D.meta.sources.find((s) => s.file.endsWith('dag.json'));
-      return A.sheet(A.claimPlate(C, D.claimsLayout.print, { print: true, col }), { title: 'What rests on what', sub: 'The claim graph of the joint primitive-closure audit. Each claim sits above what it rests on. Supplied premises are the floor. Countermodels carry the verdict: under the existing primitives none of the four obligations is forced.', source: src.file, sum: 'sha256 ' + src.sha256, counts: `${C.nodes.length} claims, ${C.edges.length} relations, ${C.releases.length} releases`, mm: 841 });
+      return A.sheet(A.claimPlate(C, D.claimsLayout.print, { print: true, col }), { title: 'What rests on what', sub: 'The claim graph of the joint primitive-closure audit. Across: the obligation. Up: the support level, so each claim stands above what it rests on. In a box: by role, then round, then name. Countermodels carry the verdict: under the existing primitives none of the four obligations is forced.', source: src.file, sum: 'sha256 ' + src.sha256, counts: `${C.nodes.length} claims, ${C.edges.length} relations, ${C.releases.length} releases`, mm: 841 });
+    },
+    /* the five objects of the algebra, each with what it says and what it stands on */
+    algebra: () => {
+      const X = D.algebra, W = 1720, H = 1290, pad = 44, S = [], cw = (W - 2 * pad) / 3, body = (t, x, y, w, n, size, c) => { const l = A.wrap(t, `400 ${size}px 'Inter Atlas'`, w, n); l.forEach((q, i) => S.push(T(x, y + i * (size + 3), q, size, { c: c || 'ink-2' }))); return y + l.length * (size + 3); };
+      const V = { cover: [0, 0, 0.3, 0.16, 3.3, -22], cross: [1, 0, 0.36, 0.14, 2.25, -12], turns: [2, 0, 0.42, 0.2, 2.75, -14], band: [0, 1, 0.12, 0.5, 2.9, -40], ring: [1, 1, 0.16, 0.66, 3.6, -46] }, rowY = [112, 660];
+      const sub = 'Five objects, computed exactly and drawn in parallel projection from the same geometry as the CAD files. Grey: no sign is given. White: +1. Black: \u22121. Amber dashes: the premises under the object are supplied. Nothing here is derived from the primitives alone.';
+      S.push(T(pad, 46, 'The algebra as solid objects', 30, { w: 660 }), ...A.wrap(sub, "400 15px 'Inter Atlas'", W - 2 * pad, 2).map((t, i) => T(pad, 70 + i * 19, t, 15, { c: 'ink-2' })));
+      for (const [id, [cx, cy, yaw, pitch, scale, dy]] of Object.entries(V)) {
+        const x = pad + cx * cw, y = rowY[cy], n = X.notes[id], ty = y + (cy ? 330 : 388);
+        S.push(`<g transform="translate(${f(x + cw / 2 - 12)} ${f(y + 190 + dy)})">${A.objectDrawing(id, { yaw, pitch, scale }, col, A.objectLabels(id))}</g>`);
+        S.push(T(x, ty, n.title, 16, { w: 640 }));
+        const e = body(n.lead, x, ty + 19, cw - 30, 7, 11.2);
+        S.push(A.glyph('supplied', 'none', x + 7, e + 7, 6.4, col));
+        body('Stands on: ' + n.conditions.map((c) => c[1]).join(' '), x + 21, e + 11, cw - 52, 6, 10.4);
+      }
+      const kx = pad + 2 * cw, ky = rowY[1] - 6;
+      S.push(T(kx, ky + 12, 'What each mark stands for', 13, { w: 640 }));
+      let yy = ky + 32;
+      for (const r of D.encodings.views.algebra) { S.push(T(kx, yy, r.look, 11.6, { w: 600 })); yy = body(r.fact, kx, yy + 13.5, cw - 10, 2, 10.4) + 8; }
+      const src = D.meta.sources.find((q) => q.file.endsWith('dag.json'));
+      S.push(block(W - pad - 440, H - 216 - 44, { title: 'The algebra as solid objects', source: 'tools/algebra.py, exact integer arithmetic; claims from ' + src.file, sum: 'sha256 ' + src.sha256, counts: Object.keys(V).map((k) => `${X.notes[k].name.toLowerCase()} ${X.exhibits[k].groups.reduce((n, g) => n + g.data.length, 0)}`).join(', ') + ' parts' }));
+      const mm = 594;
+      return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${mm}mm" height="${f((mm * H) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>The algebra as solid objects</title><desc>${esc(sub)}</desc><rect width="100%" height="100%" fill="#fff"/>${plain(S.join('\n'))}</svg>`, mm: [mm, f((mm * H) / W)] };
     }
   };
   const q = new URLSearchParams(location.search);

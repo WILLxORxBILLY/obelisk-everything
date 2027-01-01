@@ -1,0 +1,8 @@
+# For tools/models.py (CAD files) and tools/fonts.py. The rest of the build needs only the Python standard library, Node and Chromium.
+cadquery==2.8.0
+manifold3d
+numpy
+fonttools
+brotli
+# For tools/render_cycles.py (path-traced stills), in an environment of its own:
+#   pip install bpy==5.3.1 --index-url https://download.blender.org/pypi/

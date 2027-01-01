@@ -3,12 +3,13 @@ import * as THREE from 'three';
 
 const V3 = THREE.Vector3;
 
-/* A small light studio, rendered once into an environment map: big soft boxes over a neutral dome. No image files. */
+/* A small light studio, rendered once into an environment map: big soft boxes over a dome. Every light is a pure grey, so a colour that
+   shows in a picture comes from the thing itself. No image files. */
 export function studio(renderer, dark) {
   const s = new THREE.Scene();
   const dome = new THREE.Mesh(new THREE.SphereGeometry(40, 32, 20), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false,
-    uniforms: { a: { value: new THREE.Color(dark ? 0x5b6475 : 0xffffff) }, b: { value: new THREE.Color(dark ? 0x10131a : 0xaab3c2) }, k: { value: dark ? 0.75 : 0.95 } },
+    uniforms: { a: { value: new THREE.Color(dark ? 0x646464 : 0xffffff) }, b: { value: new THREE.Color(dark ? 0x131313 : 0xb2b2b2) }, k: { value: dark ? 0.75 : 0.95 } },
     vertexShader: 'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader: 'varying vec3 p;uniform vec3 a,b;uniform float k;void main(){gl_FragColor=vec4(mix(b,a,smoothstep(-.55,.85,p.y))*k,1.);}'
   }));
@@ -22,7 +23,7 @@ export function studio(renderer, dark) {
   box(16, 12, -14, 16, 14, dark ? 7 : 6);
   box(9, 18, 20, 6, 6, dark ? 3.4 : 2.6);
   box(22, 5, 0, 10, -20, dark ? 3.2 : 2.2);
-  box(30, 30, 0, -24, 0, dark ? 0.12 : 0.6, 0xdfe6f2);
+  box(30, 30, 0, -24, 0, dark ? 0.12 : 0.6);
   const g = new THREE.PMREMGenerator(renderer);
   const t = g.fromScene(s, 0.035).texture;
   g.dispose();
