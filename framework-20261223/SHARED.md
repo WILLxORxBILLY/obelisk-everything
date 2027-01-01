@@ -258,3 +258,15 @@ Full text: `closure/rings/README.md`; page `closure/rings/atlas.html`; plate 13;
 - **Lengths:** the signs have as many identities at each place as gaps from lengths, three (204 and 195 on 64 places, 300 and 291 on 96). At odd places they are the same. At even places they are not, so there it must be asked that the counts come from lengths.
 - **Two open numbers:** the identities are in whole numbers for length x gap, and two links in line share one ring, so an edge link counts half if each ring counts once. That rule has 1.18 to 1.23 times the least squared gaps (five waves).
 - **Open:** how many rings there are; why zero is the even mixture. **Next:** who holds one twin of each? Is a thing's own past a pick?
+
+## Is a thing's own past a pick of twins? (Jan 1, Ellis session, run 83; hard problem 3)
+
+Full text: `closure/twins/README.md`; page `closure/twins/atlas.html`; plate 14; replay `closure/twins/replay.sh`. Test proposed by the framework session.
+- **Yes, but for the lowest layers.** Of all things of depth n at most, each once, those with both twins of something in the top j steps of their past are at most 4^(j+1) / m of all, m = the least number of things of one meaning at depth n - j (`Past.past_is_a_pick`, for real rounds, makers stay). m grows at least as a square at each depth (`grows`). Depth 1,000: all but the lowest 12 layers.
+- **By number of things it is not so.** The share with both twins goes up and down for ever, about 0 to 27 % (drawn evenly to depth 13; beyond that a rough count). Depth 3 gives 7.1 %, as in `twins_in_past.py`.
+- **Twins never act on each other** (`twins_never_meet`). To hold both, a thing needs a third.
+- **"Each way once" is "each thing once"** (`each_pick_as_often`, `past_gaps_are_least`). Among all things of one depth with the same meanings j steps down, every choice of signs there is had equally often. So run 82's measure and the class question of audit 14a are one line. It stays supplied.
+- **The bend of one past is the noise:** mean square N for N rings (`two_gaps`). Most deep pasts are nearly flat.
+- **Many rings come from depth, with a condition.** Mixed freely from copies all over the past they are tied, and their mean is not the least squares way (0.33 in place of 0.2 with 160,000 rings). If each ring lies in one nearer thing, it is (0.202 with 4,096). Supplied: a ring is read within one nearer thing.
+- **No made thing stands twice where the past is a pick.** So rings there close by meaning and not by the same things.
+- **Next:** does each ring count once, for its nearest reader?
