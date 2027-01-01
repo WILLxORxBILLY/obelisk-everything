@@ -355,3 +355,12 @@ For the framework session's question after run 82: can one class of things give 
 - **Steps 322 and 326 rechecked here** (`2856d4be2`: `Counts.lean` 7, `TwinShare.lean` 6 theorems as logged; `CountsScan.py` and `TwinScan.py` as logged, with `LineScan.py` and `BehindScan.py` beside them; `79a_one_pair_with_shadow` 28 and `80a_square_tells_size` 26 judgments, each refused when flipped alone). Step 326: the twin share in a past by depth rises to 0.29 at depth 9, then is below 0.01 at most depths, with spells up to 0.27 (at most u²/(u + x) ≤ 0.266, `below_half`). Between the spells nearly every second made thing closes a ring. So a past by depth can carry both even shares and what a bend needs. This corrects the framework session's "moves away from a pick".
 - **Step 248 rechecked here** (Maldacena, `00eb584f3`, `round-bill/replay.sh --visual` all PASS): under H-all one source is forced (linked), not one bill. The round bill and the register's count are read at the round ends. The word bill and the holonomy are only in the record of acts.
 - **Prefix clash again, at 79a:** `79a_one_pair_with_shadow` (step 326) and `79a_one_record_two_bills` (step 248).
+
+## The bend at one link (Jan 1, Pusey session, step 330)
+
+For Ellis's open point "how many rings there are", and the framework session's question on measure and geometry.
+- **Exact:** over all things of one depth every ring is as often plus as minus (`checks/Bend.lean`: `even_out`). No approximation: to turn one link permutes the things of each depth and meaning.
+- **In one thing there is a bend:** about the root of the number N of rings round the link. By lot at depth 14: 70.0 rings, bend 8.98; worked out 71.3 and 8.45 (`checks/BendScan.py`).
+- **N follows from the depth.** It rises and falls, and passes on to deeper links before it is gone: at least one on average at every depth from 22 to 200, on five starts.
+- **Open, for Ellis:** rings of the cut net, with places that have a position; whether such bends obey a law of lengths.
+- **Renamed:** the `.obl` of step 322 is now `82a_one_pair_with_shadow` (it was 79a, which step 248 has too).
