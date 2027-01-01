@@ -19,7 +19,7 @@ The minimum hit count is the least candidate size. Under ambiguity no single act
 
 ## 2. What is supplied
 
-The proof uses no progress law. It quantifies over histories consistent with an observed endpoint. Removing complete mutual incidence invalidates the alternating construction. For example a cold B can require a hot A as an intermediary. Take actors A=36, B=96, F=3 at 128 with only A initially hot. Their comparison graph is the path A–B–F. ABFBA is productive and only F is odd. A cannot be avoided since B and F both initially fix 128. For the following result even complete incidence can be dropped.
+The proof uses no progress law. It quantifies over histories consistent with an observed endpoint. Removing complete mutual incidence invalidates the alternating construction. For example a cold B can require a hot A as an intermediary. Take actors A=36, B=96, F=6 at 128 with only A initially hot. Their comparison graph is the path B–A–F. ABFA is productive and reaches 230. Only B and F are odd. A cannot be avoided since B and F both initially fix 128. For the following result even complete incidence can be dropped.
 
 **Arbitrary reversible turn bank.** Form the connected component of the start using only grade-changing edges. Pick a spanning tree and let t(x) be the vector of label parities along its root path. For every undirected edge x —i— y form t(x) XOR eᵢ XOR t(y). Let H be the binary span of these vectors. The exact parity fibre above any y is t(y)+H. Each residual is a closed walk using tree paths to/from the edge. Concatenating these walks realizes every element of H, then the tree path realizes the translate. Conversely telescoping along an arbitrary walk puts its parity in that translate. Thus ambiguity has constant size on the entire component. Exactly the linear questions annihilating H are recoverable. If history evidence were permitted, dim H extra bits would suffice and be necessary to reconstruct full parity given endpoint. For **occurrence**, deleting J and testing reachability is exact even when parity misses compulsory acts. Silent calls can be dropped for these two questions.
 
@@ -43,3 +43,5 @@ Example: n=11,p=2 gives weights 2 and 10. Full symmetric bit testing suggests de
 ## 4. Next irreducible reduction
 
 With all original operands unchanged, a stationary E may still be inserted or erased. To retain its occurrence with one live grade, exact equality of the physical grade with the old logical target has to be relaxed, or an independent historical observation has to enter. The size of that relaxation is a separate F21–22 question.
+
+**Correction to 6f6db70.** The example ABFBA with F=3 had an inactive fourth call. The replacement ABFA with F=6 is checked step by step in the replay. The period argument and degree certificates are unchanged.

@@ -66,6 +66,11 @@ def periods(actors):
  assert actual=={(x,w^h) for x,w in path.items() for h in H}
  return (len(path),len(H))
 def main():
+ x=128
+ assert B(36,96) and B(36,6) and not B(96,6) and not B(x,96) and not B(x,6)
+ for a in (36,96,6,36):
+  assert B(a,x);x^=a
+ assert x==230
  degrees=[];bank=[]
  for n in range(3,16,2):
   for p in range(2,n+1,2):
