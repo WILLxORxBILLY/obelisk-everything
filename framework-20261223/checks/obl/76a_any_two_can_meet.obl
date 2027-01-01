@@ -1,0 +1,267 @@
+# Step 314. Two pairs linked by a fifth thing. The 42 things made first have the 12 meanings 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 15. They are an old group: do any two of the 15 meanings have one of them other to both?
+# For two meanings x and y: "where x is other, y is silent" is asked over the group, and must fail.
+model Fifteen {
+  port [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15]
+  compare = [[0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1], [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1], [1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1], [0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0], [1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0], [1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1], [0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1], [0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0], [1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0], [1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0], [0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1], [1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1], [1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0]]
+}
+case old = [p1, p2, p3, p4, p5, p6, p7, p8, p9, p12, p13, p15]
+read r1 = compare(p1, old)
+read r2 = compare(p2, old)
+read r3 = compare(p3, old)
+read r4 = compare(p4, old)
+read r5 = compare(p5, old)
+read r6 = compare(p6, old)
+read r7 = compare(p7, old)
+read r8 = compare(p8, old)
+read r9 = compare(p9, old)
+read r10 = compare(p10, old)
+read r11 = compare(p11, old)
+read r12 = compare(p12, old)
+read r13 = compare(p13, old)
+read r14 = compare(p14, old)
+read r15 = compare(p15, old)
+# 1 has someone to meet
+refute force(r1, 1, r1, 0)
+# 1 and 2 can meet
+refute force(r1, 1, r2, 0)
+# 1 and 3 can meet
+refute force(r1, 1, r3, 0)
+# 1 and 4 can meet
+refute force(r1, 1, r4, 0)
+# 1 and 5 can meet
+refute force(r1, 1, r5, 0)
+# 1 and 6 can meet
+refute force(r1, 1, r6, 0)
+# 1 and 7 can meet
+refute force(r1, 1, r7, 0)
+# 1 and 8 can meet
+refute force(r1, 1, r8, 0)
+# 1 and 9 can meet
+refute force(r1, 1, r9, 0)
+# 1 and 10 can meet
+refute force(r1, 1, r10, 0)
+# 1 and 11 can meet
+refute force(r1, 1, r11, 0)
+# 1 and 12 can meet
+refute force(r1, 1, r12, 0)
+# 1 and 13 can meet
+refute force(r1, 1, r13, 0)
+# 1 and 14 can meet
+refute force(r1, 1, r14, 0)
+# 1 and 15 can meet
+refute force(r1, 1, r15, 0)
+# 2 has someone to meet
+refute force(r2, 1, r2, 0)
+# 2 and 3 can meet
+refute force(r2, 1, r3, 0)
+# 2 and 4 can meet
+refute force(r2, 1, r4, 0)
+# 2 and 5 can meet
+refute force(r2, 1, r5, 0)
+# 2 and 6 can meet
+refute force(r2, 1, r6, 0)
+# 2 and 7 can meet
+refute force(r2, 1, r7, 0)
+# 2 and 8 can meet
+refute force(r2, 1, r8, 0)
+# 2 and 9 can meet
+refute force(r2, 1, r9, 0)
+# 2 and 10 can meet
+refute force(r2, 1, r10, 0)
+# 2 and 11 can meet
+refute force(r2, 1, r11, 0)
+# 2 and 12 can meet
+refute force(r2, 1, r12, 0)
+# 2 and 13 can meet
+refute force(r2, 1, r13, 0)
+# 2 and 14 can meet
+refute force(r2, 1, r14, 0)
+# 2 and 15 can meet
+refute force(r2, 1, r15, 0)
+# 3 has someone to meet
+refute force(r3, 1, r3, 0)
+# 3 and 4 can meet
+refute force(r3, 1, r4, 0)
+# 3 and 5 can meet
+refute force(r3, 1, r5, 0)
+# 3 and 6 can meet
+refute force(r3, 1, r6, 0)
+# 3 and 7 can meet
+refute force(r3, 1, r7, 0)
+# 3 and 8 can meet
+refute force(r3, 1, r8, 0)
+# 3 and 9 can meet
+refute force(r3, 1, r9, 0)
+# 3 and 10 can meet
+refute force(r3, 1, r10, 0)
+# 3 and 11 can meet
+refute force(r3, 1, r11, 0)
+# 3 and 12 can meet
+refute force(r3, 1, r12, 0)
+# 3 and 13 can meet
+refute force(r3, 1, r13, 0)
+# 3 and 14 can meet
+refute force(r3, 1, r14, 0)
+# 3 and 15 can meet
+refute force(r3, 1, r15, 0)
+# 4 has someone to meet
+refute force(r4, 1, r4, 0)
+# 4 and 5 can meet
+refute force(r4, 1, r5, 0)
+# 4 and 6 can meet
+refute force(r4, 1, r6, 0)
+# 4 and 7 can meet
+refute force(r4, 1, r7, 0)
+# 4 and 8 can meet
+refute force(r4, 1, r8, 0)
+# 4 and 9 can meet
+refute force(r4, 1, r9, 0)
+# 4 and 10 can meet
+refute force(r4, 1, r10, 0)
+# 4 and 11 can meet
+refute force(r4, 1, r11, 0)
+# 4 and 12 can meet
+refute force(r4, 1, r12, 0)
+# 4 and 13 can meet
+refute force(r4, 1, r13, 0)
+# 4 and 14 can meet
+refute force(r4, 1, r14, 0)
+# 4 and 15 can meet
+refute force(r4, 1, r15, 0)
+# 5 has someone to meet
+refute force(r5, 1, r5, 0)
+# 5 and 6 can meet
+refute force(r5, 1, r6, 0)
+# 5 and 7 can meet
+refute force(r5, 1, r7, 0)
+# 5 and 8 can meet
+refute force(r5, 1, r8, 0)
+# 5 and 9 can meet
+refute force(r5, 1, r9, 0)
+# 5 and 10 can meet
+refute force(r5, 1, r10, 0)
+# 5 and 11 can meet
+refute force(r5, 1, r11, 0)
+# 5 and 12 can meet
+refute force(r5, 1, r12, 0)
+# 5 and 13 can meet
+refute force(r5, 1, r13, 0)
+# 5 and 14 can meet
+refute force(r5, 1, r14, 0)
+# 5 and 15 can meet
+refute force(r5, 1, r15, 0)
+# 6 has someone to meet
+refute force(r6, 1, r6, 0)
+# 6 and 7 can meet
+refute force(r6, 1, r7, 0)
+# 6 and 8 can meet
+refute force(r6, 1, r8, 0)
+# 6 and 9 can meet
+refute force(r6, 1, r9, 0)
+# 6 and 10 can meet
+refute force(r6, 1, r10, 0)
+# 6 and 11 can meet
+refute force(r6, 1, r11, 0)
+# 6 and 12 can meet
+refute force(r6, 1, r12, 0)
+# 6 and 13 can meet
+refute force(r6, 1, r13, 0)
+# 6 and 14 can meet
+refute force(r6, 1, r14, 0)
+# 6 and 15 can meet
+refute force(r6, 1, r15, 0)
+# 7 has someone to meet
+refute force(r7, 1, r7, 0)
+# 7 and 8 can meet
+refute force(r7, 1, r8, 0)
+# 7 and 9 can meet
+refute force(r7, 1, r9, 0)
+# 7 and 10 can meet
+refute force(r7, 1, r10, 0)
+# 7 and 11 can meet
+refute force(r7, 1, r11, 0)
+# 7 and 12 can meet
+refute force(r7, 1, r12, 0)
+# 7 and 13 can meet
+refute force(r7, 1, r13, 0)
+# 7 and 14 can meet
+refute force(r7, 1, r14, 0)
+# 7 and 15 can meet
+refute force(r7, 1, r15, 0)
+# 8 has someone to meet
+refute force(r8, 1, r8, 0)
+# 8 and 9 can meet
+refute force(r8, 1, r9, 0)
+# 8 and 10 can meet
+refute force(r8, 1, r10, 0)
+# 8 and 11 can meet
+refute force(r8, 1, r11, 0)
+# 8 and 12 can meet
+refute force(r8, 1, r12, 0)
+# 8 and 13 can meet
+refute force(r8, 1, r13, 0)
+# 8 and 14 can meet
+refute force(r8, 1, r14, 0)
+# 8 and 15 can meet
+refute force(r8, 1, r15, 0)
+# 9 has someone to meet
+refute force(r9, 1, r9, 0)
+# 9 and 10 can meet
+refute force(r9, 1, r10, 0)
+# 9 and 11 can meet
+refute force(r9, 1, r11, 0)
+# 9 and 12 can meet
+refute force(r9, 1, r12, 0)
+# 9 and 13 can meet
+refute force(r9, 1, r13, 0)
+# 9 and 14 can meet
+refute force(r9, 1, r14, 0)
+# 9 and 15 can meet
+refute force(r9, 1, r15, 0)
+# 10 has someone to meet
+refute force(r10, 1, r10, 0)
+# 10 and 11 can meet
+refute force(r10, 1, r11, 0)
+# 10 and 12 can meet
+refute force(r10, 1, r12, 0)
+# 10 and 13 can meet
+refute force(r10, 1, r13, 0)
+# 10 and 14 can meet
+refute force(r10, 1, r14, 0)
+# 10 and 15 can meet
+refute force(r10, 1, r15, 0)
+# 11 has someone to meet
+refute force(r11, 1, r11, 0)
+# 11 and 12 can meet
+refute force(r11, 1, r12, 0)
+# 11 and 13 can meet
+refute force(r11, 1, r13, 0)
+# 11 and 14 can meet
+refute force(r11, 1, r14, 0)
+# 11 and 15 can meet
+refute force(r11, 1, r15, 0)
+# 12 has someone to meet
+refute force(r12, 1, r12, 0)
+# 12 and 13 can meet
+refute force(r12, 1, r13, 0)
+# 12 and 14 can meet
+refute force(r12, 1, r14, 0)
+# 12 and 15 can meet
+refute force(r12, 1, r15, 0)
+# 13 has someone to meet
+refute force(r13, 1, r13, 0)
+# 13 and 14 can meet
+refute force(r13, 1, r14, 0)
+# 13 and 15 can meet
+refute force(r13, 1, r15, 0)
+# 14 has someone to meet
+refute force(r14, 1, r14, 0)
+# 14 and 15 can meet
+refute force(r14, 1, r15, 0)
+# 15 has someone to meet
+refute force(r15, 1, r15, 0)
+# with the five start things alone it does not hold: 1 and 4 have none of them in common
+case start = [p1, p2, p4, p8, p5]
+read a1 = compare(p1, start)
+read a4 = compare(p4, start)
+prove force(a1, 1, a4, 0)
