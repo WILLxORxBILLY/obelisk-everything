@@ -1002,6 +1002,23 @@ Billy: "KEEP GOING LEAVE NOTHING OPEN". Step 268.
 
 ---
 
+### Run AT. The symmetry law of selection: does it give hard problem 2 one common implementation?
+
+Billy: "Yes rigorously". Step 272.
+
+**Collision.** The symmetry law says that in the runtime a law that singles out nothing is unique wherever it exists. Hard problem 2 asks for one source, one set of continuations and one bill in the register.
+
+**Report.**
+1. *In the runtime the uniqueness holds on all 6,561 states.* [exhaustive, rebuilt from the premises]
+2. *In the register, one act at a time, laws that single out nothing may differ from the first or second act on.* [exhaustive; native]
+3. *At round ends no single act is kept; any union of orbits may be made.* [exhaustive]
+4. *Such laws spend differently before a reading first exists.* [exhaustive]
+5. *Each pair read alone, the present, and "it goes on" give all of it, in rounds.* [on paper]
+
+**Outcome.** Not forced by the symmetry law in the register. One implementation comes from P2, P and "it goes on" together, and then step 248's source and round bill. Those hypotheses cannot be caught from inside.
+
+---
+
 ## Where each earlier result stands
 
 | Result | Register | In `.obl` | Supplied or outside |

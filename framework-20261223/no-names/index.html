@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Step 272: the symmetry law against hard problem 2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#d6dbe4;--bg:#fbfbfd;--card:#fff}
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:24px;max-width:980px}
+h1{font-size:21px;margin:0 0 4px}h2{font-size:16px;margin:0 0 8px}p.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+table{border-collapse:collapse;font-size:13px;width:100%}td,th{border:1px solid var(--line);padding:4px 8px;text-align:left}
+button{font:inherit;font-size:13px;padding:3px 8px;margin:2px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+button.kept{border-color:#2f6f4f;background:#e6f2ec}#status{font-weight:600}
+</style></head><body>
+<h1>Step 272: the symmetry law of selection, tested against hard problem 2</h1>
+<p class="sub">In the runtime a law that singles out nothing is unique wherever it exists (rechecked here from the premises, all 6,561 states). In the register, hard problem 2's own source and acts, it is not: after one or two acts most states have two or more kept acts.</p>
+<div class="card"><h2>Make acts on the start that links its pairs</h2>
+<p class="sub">Things 1, 2, 4, 8 and the link 5 = 1 + 4. Symmetries: the relabeling p (1↔4, 2↔8), the reversal r of every word, and p r. Green acts are kept by every symmetry of the present state: a law that singles out nothing may pick one of those only. Click an act to make it.</p>
+<p id="status"></p><div id="acts"></div><p><button id="reset">start again</button><button id="all">make all ready acts at once</button></p><p id="things" class="sub"></p></div>
+<div class="card"><h2>States by kept acts</h2><table id="counts"></table></div>
+<div class="card"><h2>What three laws that single out nothing spend before each meaning first exists</h2><p class="sub">Two pairs and one link, three steps. "Fewest others first" and "most others first" read comparisons only.</p><table id="bill"></table></div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const START=[1,2,4,8,5],PI={1:4,2:8,4:1,8:2,5:5},ID={1:1,2:2,4:4,8:8,5:5};
+const Bf=(u,v)=>{let s=0;for(let i=0;i<2;i++)s^=((u>>2*i)&1)&((v>>2*i+1)&1)^((u>>2*i+1)&1)&((v>>2*i)&1);return s};
+const mean=w=>typeof w==='number'?w:mean(w[0])^mean(w[1]);
+const G=[[ID,0],[ID,1],[PI,0],[PI,1]];
+function gw(g,w){if(typeof w==='number')return g[0][w];const x=[gw(g,w[0]),gw(g,w[1])];return g[1]?[x[1],x[0]]:x}
+const key=w=>JSON.stringify(w),show=w=>typeof w==='number'?String(w):'['+show(w[0])+', '+show(w[1])+']';
+let state;
+function readyActs(){const ks=new Set(state.map(key)),out=[];for(const u of state)for(const v of state)if(Bf(mean(u),mean(v))&&!ks.has(key([u,v])))out.push([u,v]);return out}
+function stab(){const ks=new Set(state.map(key));return G.filter(g=>state.every(w=>ks.has(key(gw(g,w)))))}
+function render(){const rd=readyActs(),H=stab(),kept=rd.filter(a=>H.every(g=>key(gw(g,a))===key(a)));
+ $('status').textContent=`${H.length} of 4 symmetries keep the state. Kept acts: ${kept.length} of ${rd.length}.`+(kept.length===0?' No single act can be picked without a name: a set, a name or a coin.':kept.length===1?' The next act is forced.':' Laws that single out nothing may differ here.');
+ const keptK=new Set(kept.map(key));$('acts').innerHTML='';
+ rd.slice(0,60).forEach(a=>{const b=document.createElement('button');b.textContent=show(a);if(keptK.has(key(a)))b.className='kept';b.onclick=()=>{state.push(a);render()};$('acts').appendChild(b)});
+ if(rd.length>60){const s=document.createElement('span');s.textContent=` … and ${rd.length-60} more`;$('acts').appendChild(s)}
+ $('things').textContent=`${state.length} things.`}
+$('reset').onclick=()=>{state=START.slice();render()};$('all').onclick=()=>{state=state.concat(readyActs());render()};
+let h='<tr><th>Model</th><th>acts made</th><th>no act kept</th><th>one kept (forced)</th><th>two or more kept</th></tr>';
+h+=`<tr><td>runtime, agreeing</td><td>any</td><td>${NONAMES.A.agree.join('</td><td>')}</td></tr><tr><td>runtime, disagreeing</td><td>any</td><td>${NONAMES.A.disagree.join('</td><td>')}</td></tr>`;
+for(const [k,v] of Object.entries(NONAMES.B)){if(!k.endsWith('|rev'))continue;v.forEach((c,i)=>{if(i>0)h+=`<tr class="reg"><td>register, ${k.split('|')[0]}</td><td>${i}</td><td>${c.join('</td><td>')}</td></tr>`})}
+$('counts').innerHTML=h;
+const L=['all of it','fewest others first','most others first'];let t='<tr><th>meaning</th>'+L.map(l=>`<th>${l}</th>`).join('')+'</tr>';
+for(let m=1;m<16;m++){t+=`<tr class="m"><td>${m}</td>`+L.map(l=>{const e=NONAMES.D[l].find(x=>x[0]===m);return `<td>${e?e[1]:'not made'}</td>`}).join('')+'</tr>'}
+$('bill').innerHTML=t;state=START.slice();render();
+</script></body></html>
