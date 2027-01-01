@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
+python3 -I seed.py | diff -u seed.log -
 python3 -I audit.py | diff -u audit.log -
 case "$#" in
   0) ;;

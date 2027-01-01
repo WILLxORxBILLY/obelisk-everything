@@ -17,6 +17,7 @@ with TemporaryDirectory()as td:
     Prog=runpy.run_path(str(td/'obl_eval2.py'))['Prog']
     for i in (6,8):
         (td/('Roles%d.obl'%i)).write_bytes((root/('Roles%d.obl'%i)).read_bytes())
+    (td/"Seed.obl").write_bytes((root/"Seed.obl").read_bytes())
     for f in sorted(td.glob('*.obl')):
         src=f.read_text();res=run(f,td);n=len(res['judgments'])
         prog=Prog(src);answers=prog.run()

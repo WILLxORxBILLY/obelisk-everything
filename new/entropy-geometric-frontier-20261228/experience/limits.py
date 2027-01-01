@@ -1,7 +1,7 @@
 """Production laws, independently reconstructed from packet rows. No random calls."""
 from fractions import Fraction as Fr
 from collections import Counter
-from itertools import combinations
+
 from pathlib import Path
 from csv import DictReader
 import json

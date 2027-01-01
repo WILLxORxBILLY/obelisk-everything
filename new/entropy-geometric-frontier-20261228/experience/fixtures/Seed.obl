@@ -1,0 +1,22 @@
+model Seed {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+case errors = [other(produce(other(p0,p1),other(other(p0,p1),p5)),other(other(p0,p1),other(other(p0,p1),p5))),other(produce(other(p0,p1),p2),other(other(p0,p1),p2)),other(produce(other(p0,p1),other(p2,p6)),other(other(p0,p1),other(p2,p6))),other(produce(other(other(p0,p1),p5),p2),other(other(other(p0,p1),p5),p2)),other(produce(other(other(p0,p1),p5),other(p2,p6)),other(other(other(p0,p1),p5),other(p2,p6))),other(produce(p2,other(p2,p6)),other(p2,other(p2,p6))),other(produce(other(p0,p1),produce(other(p5,p6),other(p2,p6))),other(p0,p0)),other(produce(other(p0,p1),produce(other(p5,p6),p2)),other(p0,p0)),other(produce(other(other(p0,p1),p5),produce(other(p5,p6),other(p2,p6))),other(p0,p0)),other(produce(other(other(p0,p1),p5),produce(other(p5,p6),p2)),other(p0,p0)),other(produce(other(p5,p6),other(p2,p6)),other(p2,p5)),other(produce(other(p5,p6),p2),other(other(p2,p5),p6)),other(produce(produce(other(p5,p6),other(p2,p6)),produce(other(p5,p6),p2)),produce(p2,other(p2,p6))),other(turn(other(p5,p6),turn(other(p5,p6),p2)),p2),other(turn(other(p5,p6),turn(other(p5,p6),other(p2,p6))),other(p2,p6)),other(produce(other(p0,p1),other(p0,p1)),other(p0,p0)),other(produce(other(other(other(p0,p1),p2),p5),other(other(other(other(p0,p1),p2),p5),p6)),other(other(other(other(p0,p1),p2),p5),other(other(other(other(p0,p1),p2),p5),p6))),other(produce(other(other(other(p0,p1),p2),p5),other(p2,p4)),other(other(other(other(p0,p1),p2),p5),other(p2,p4))),other(produce(other(other(other(p0,p1),p2),p5),other(other(p3,p4),p7)),other(other(other(other(p0,p1),p2),p5),other(other(p3,p4),p7))),other(produce(other(other(other(other(p0,p1),p2),p5),p6),other(p2,p4)),other(other(other(other(other(p0,p1),p2),p5),p6),other(p2,p4))),other(produce(other(other(other(other(p0,p1),p2),p5),p6),other(other(p3,p4),p7)),other(other(other(other(other(p0,p1),p2),p5),p6),other(other(p3,p4),p7))),other(produce(other(p2,p4),other(other(p3,p4),p7)),other(other(p2,p4),other(other(p3,p4),p7))),other(produce(other(other(other(p0,p1),p2),p5),produce(other(other(other(p2,p3),p6),p7),other(other(p3,p4),p7))),other(p0,p0)),other(produce(other(other(other(p0,p1),p2),p5),produce(other(other(other(p2,p3),p6),p7),other(p2,p4))),other(p0,p0)),other(produce(other(other(other(other(p0,p1),p2),p5),p6),produce(other(other(other(p2,p3),p6),p7),other(other(p3,p4),p7))),other(p0,p0)),other(produce(other(other(other(other(p0,p1),p2),p5),p6),produce(other(other(other(p2,p3),p6),p7),other(p2,p4))),other(p0,p0)),other(produce(other(other(other(p2,p3),p6),p7),other(other(p3,p4),p7)),other(other(p2,p4),p6)),other(produce(other(other(other(p2,p3),p6),p7),other(p2,p4)),other(other(other(p3,p4),p6),p7)),other(produce(produce(other(other(other(p2,p3),p6),p7),other(other(p3,p4),p7)),produce(other(other(other(p2,p3),p6),p7),other(p2,p4))),produce(other(p2,p4),other(other(p3,p4),p7))),other(turn(other(other(other(p2,p3),p6),p7),turn(other(other(other(p2,p3),p6),p7),other(p2,p4))),other(p2,p4)),other(turn(other(other(other(p2,p3),p6),p7),turn(other(other(other(p2,p3),p6),p7),other(other(p3,p4),p7))),other(other(p3,p4),p7)),other(produce(other(other(other(p0,p1),p2),p5),other(other(other(p0,p1),p2),p5)),other(p0,p0))]
+read allRows = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read b0 = compare(p0,errors)
+read b1 = compare(p1,errors)
+read b2 = compare(p2,errors)
+read b3 = compare(p3,errors)
+read b4 = compare(p4,errors)
+read b5 = compare(p5,errors)
+read b6 = compare(p6,errors)
+read b7 = compare(p7,errors)
+prove force(allRows,1,b0,0)
+prove force(allRows,1,b1,0)
+prove force(allRows,1,b2,0)
+prove force(allRows,1,b3,0)
+prove force(allRows,1,b4,0)
+prove force(allRows,1,b5,0)
+prove force(allRows,1,b6,0)
+prove force(allRows,1,b7,0)
