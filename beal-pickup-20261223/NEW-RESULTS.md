@@ -3363,7 +3363,7 @@ do not rule partners out:
   47's at 40), proved in a window 20 beyond their span (`b16_hunt_downward.out`).
 - Ordering B searches by the product of the sampler's hit counts does not help: the found partners' short lists would
   have come 19th of 22 (47) and 11th of 24 (40).
-- 23 was not run. `b16_hunt_queue.sh m K_from K_to` resumes.
+- 23 (run on 1 January): no partner through K = 12, every search decided (section 49).
 - 24 (run on 1 January, window e = 12): no partner through K = 10; every B search was decided "no partner in the
   window" (3, 15, 18, 38, 75, 88 and 141 short lists at K = 4 to 10, no time-outs). K = 11: 60 of 255 searched, none
   (stopped) (`b16_hunt_m24_K*.out`).
@@ -3598,6 +3598,18 @@ distinguishes the selected counts therefore needs ⌈log₂(m + 1)⌉ bits, exac
 log₂ m + O(1)). The determinants have mixed signs (m = 3 to 7: about half each), so total positivity cannot give a general
 proof. Their 2-adic valuations follow no simple rule either, so a unique dominant 2-adic term is not evident. **Conjecture:**
 the minimum is m + 1 for every m ≥ 2. Open for m ≥ 14.
+
+## 49. Two controls on the new laws, and the first hunt at length 23
+
+- **No one-class law at 5 at the residue level** (`b16_oneclass5.py`, `.out`, `.json`). Same lattice method as section 46,
+  at p = 5, with orders 1 to 6. If B's off-class entries lie in a single class, their number must be divisible by 25.
+  But balanced patterns survive: (N₁, N₂, N₃, N₄) = (5, 5, 5, 5) is allowed at every open length, and more patterns from
+  m = 26 on. So the one-class law of section 46 depends on the structure at 3 and does not transfer to 5 at this level.
+  Whether an exact 5-adic test removes (5, 5, 5, 5) at 23 and 24 is not decided here.
+- **Length 23, first hunt** (pipeline of section 42, window e = 12). The local sampler passes very few short lists: 0, 2,
+  1, 1, 0, 4, 3, 5 and 6 at K = 4 to 12 (of 385 and 509 that pass the class laws at K = 11 and 12). Every B search was
+  decided "no partner in the window"; no time-outs. K = 13 was stopped as it started (`b16_hunt_m23_K*.out`). This is a
+  bounded negative search, not nonexistence.
 
 ## 6. What is still open after this pass
 
