@@ -203,3 +203,4 @@ For problem 3, after step 302.
 - **A look of fixed length is not enough.** Late in the register nearly all pasts look alike for any fixed number of steps down (`both_inside`, `steps_down`). Looking 3 steps down, one level is 0.82 of all there is in round 6; with the whole shape 0.0125 (`checks/LookBackScan.py`).
 - **So:** an even share at every moment, in the growing register in step, costs a look back without a bound, or chance. Step 302 shows that the whole shape is enough.
 - **Supplied still:** that there is such an order.
+- **Step 306 rechecked here** (`LookBack.lean` 6 theorems as logged; `LookBackScan.py` as logged, which needs `LineScan.py` beside it; `74a`, 13 judgments, each refused when flipped alone): in the growing register no order rule with a bounded number of levels, or a bounded look back, keeps all shares near even. So step 302's rule needs the shape of the whole past, or chance takes its place.
