@@ -1,3 +1,7 @@
+# Which comparisons force a quantum realization?
+
+[46 · The common reference](REPORT-46.md) · [Interactive experiments](quantum/index.html) · [Eight plates](quantum/evidence/plates.pdf) · [Dependency and replay atlas](quantum/ATLAS.md) · [Releases](releases/README.md)
+
 # What can the original eight actually recombine?
 
 [45 · The reversible trit mixer and its limits](REPORT-45.md) · [Nine interactive views](aperture/index.html) · [Thirteen plates](aperture/evidence/plates.pdf) · [3D assembly](aperture/cad/README.md) · [Proof and cost atlas](aperture/ATLAS.md) · [Releases](releases/README.md)
