@@ -107,6 +107,24 @@ for title, M, rowp, colp in cases:
 cap, yend = para(24, top + 30 + 2 * cs2 + 76, 'Signed structure: with every resident even, the actual hit (7,39) joins an even and an odd version and its real lift is nilpotent; with every resident odd (Blueprint 16\'s declared charge) both versions are odd and the lift squares to -1. Rows 104 and 105, battery.py.')
 body += cap
 out['plate-battery.svg'] = svg(760, yend + 14, body, 'The actual fixtures against the cover')
+
+# ---- plate 5: where the substrate stops being classical ----
+cap, yy = para(24, 56, 'Each rung is a layer of the Obelisk substrate. Blue rungs are classically simulable (proved); the orange rung leaves every finite group and the Clifford group (proved). Universality of the orange rung is open; numerical evidence says yes.')
+body = [text(24, 34, 'Plate 5 · The quantum frontier of the Obelisk substrate', 18, weight='bold')] + cap
+rungs = [(0, 'Native turns (F18 on profiles)', 'the symplectic shadow of Clifford circuits: all of Sp(4,2), Sp(6,2) (720; 1,451,520)'),
+         (0, 'Literal contacts (g_i + g_j)/sqrt2', 'Majorana braid x Majorana: a finite Clifford and free-fermion group; the sign is a classical register'),
+         (0, 'Coherent two-sector control, same native endpoint', 'diag(U, V) is Clifford: 16 of 384 controlled elements of K4, exactly those with trivial endpoint'),
+         (1, 'Coherent two-sector control, different endpoints', 'non-Clifford; words of infinite order (exact, over Q(omega)); u(8) reached numerically')]
+y = yy + 24
+for k, (cl, title, sub) in enumerate(rungs):
+    body.append(f'<rect x="40" y="{y}" width="680" height="56" rx="6" fill="{COL[cl]}"><title>{html.escape(title)}</title></rect>')
+    body.append(text(56, y + 23, title, 15, '#ffffff', 'start', 'bold'))
+    body.append(text(56, y + 43, sub, 12, '#ffffff'))
+    if k < len(rungs) - 1: body.append(f'<line x1="380" y1="{y + 56}" x2="380" y2="{y + 72}" stroke="{INK2}" stroke-width="2"/>')
+    y += 72
+cap, yend = para(24, y + 12, 'The first step beyond classical simulation is the premise this lane found missing: coherent control of contact words whose native endpoints differ (quantum_frontier.py; ledger section M).')
+body += cap
+out['plate-frontier.svg'] = svg(760, yend + 14, body, 'The quantum frontier')
 ok = True
 for name, s in out.items():
     path = os.path.join(HERE, 'plates', name)

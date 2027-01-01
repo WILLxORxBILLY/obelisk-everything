@@ -14,10 +14,11 @@ Agent-written, Jan 1, 2027, on `claude/obelisk-algorithm-walkthrough`. New work,
 | [enum5.c](enum5.c) · [enum5_check.py](enum5_check.py) · [log](enum5_check.log) | Exhaustive C search over all five-turn words for Report 19's transport (needs gcc) |
 | [enum6.c](enum6.c) · [enum6_check.py](enum6_check.py) · [log](enum6_check.log) | Exhaustive meet-in-the-middle search: no six-turn word gives Report 19's full extension with even parity (needs gcc) |
 | [b20_checks.py](b20_checks.py) · [log](b20_checks.log) | Blueprint 20: the bill reconciled from its own prices, and the entropy appendix rechecked |
+| [quantum_frontier.py](quantum_frontier.py) · [log](quantum_frontier.log) · [sp_gen.c](sp_gen.c) · [sp_words.c](sp_words.c) | Where the substrate stops being classical: native turns as Clifford conjugation, contacts as Majorana braids, the comparator criterion, exact infinite order (needs gcc; ledger section M) |
 | [peer_checks.py](peer_checks.py) · [log](peer_checks.log) | Report 19 and Blueprint 20 claims that follow from their stated structure |
 | [battery.py](battery.py) · [log](battery.log) · [data](battery.json) | The native acceptance battery: the rank-eight square, PairFold, rank six, and the 512-phase transport, tested against the independent four-mark model; signed structures; `native/Square8.obl` |
 | [ledger_check.py](ledger_check.py) · [log](ledger_check.log) | Checks each quote of the ledger against its pinned git object or zip member |
-| [plates.py](plates.py) · [log](plates.log) | Four static plates in [plates/](plates/) |
+| [plates.py](plates.py) · [log](plates.log) | Five static plates in [plates/](plates/) |
 | [atlas.py](atlas.py) · [log](atlas.log) · [atlas.html](atlas.html) | The interactive atlas. It recomputes everything in its own JavaScript and runs a self-test |
 | [render_check.js](render_check.js) · [log](render_check.log) | Opens the atlas in headless Chromium and checks its self-test and interactions |
 | [replay.sh](replay.sh) · [SHA256SUMS](SHA256SUMS) | The full replay, and checksums of this folder |

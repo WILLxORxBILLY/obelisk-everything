@@ -82,6 +82,7 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
    - Report 19's and Blueprint 20's figures are now all checked (ledger sections E and F).
    - The native battery is done (ledger section K). The actual fixtures do not embed the independent four-mark model through their receipts. What remains is a signed structure that the fixtures themselves supply: resident uniformity leaves only two, and neither works.
    - Is there a native operation, short of a supplied reference, that makes the literal sign a function of the state? The ledger's countermodel says the present words have none.
+   - Is the controlled contact set (contacts, their two-sector controls, the routing Hadamard) universal? Ledger M5: it leaves every finite group (proved) and reaches all of u(8) numerically, but its Clifford part is too small for the known theorem. A proof, or a larger native Clifford set, is the next quantum question.
 
 ## 5. How to resume in a new session
 

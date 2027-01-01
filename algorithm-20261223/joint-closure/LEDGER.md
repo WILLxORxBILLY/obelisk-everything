@@ -208,6 +208,26 @@ The handoff asks whether the actual fixtures embed the independent four-mark con
 
 So the double-cover bit on the actual fixtures needs supplied premises: a signed structure that tells residents apart, or a complex phase, plus parent receipts. The cover's algebra itself is not in doubt; section B replays it exactly.
 
+## M. Where the substrate stops being classical (Jan 1, 2027)
+
+`quantum_frontier.py` (log `quantum_frontier.log`; `sp_gen.c` and `sp_words.c` are its C helpers). My code, exact arithmetic, except the one line marked as numerical evidence.
+
+| ID | Result | Status | Evidence |
+|---|---|---|---|
+| M1 | **The native turn is Clifford conjugation with the phases forgotten.** The cube chart has a symplectic basis, so profiles are Pauli labels on four qubits, and the comparison is their commutation. For every actor a and every profile x, the Clifford unitary (I + iP_a)/√2 conjugates P_x to a unit multiple of P_(T_a x). The turns generate the whole symplectic group: 720 = \|Sp(4,2)\| and 1,451,520 = \|Sp(6,2)\|. So native words are exactly Clifford circuits as tracked without phases: the Gottesman–Knill picture. | derived | A |
+| M2 | **The literal contacts are Clifford and free-fermion.** On 4 and 6 Majorana modes, every contact (a g_i + b g_j)/√2 is unitary. It sends every Pauli to a unit multiple of a Pauli, and every Majorana to a signed Majorana. Each equals g_i times the Majorana braid (1 + g_i g_j)/√2, which is the operator of the Dec 21 1:00 AM report. With the cover's finite groups (B3, C1), all native and literal computation lies in a finite part of both fragments. It is classically simulable, and the relative sign is carried by the classical register of J4 and J6. | derived | B |
+| M3 | **The supplied premise is the boundary.** The anchored two-sector comparator diag(U, V) of two contact words is Clifford exactly when U and V have the same native endpoint: 16 of the 384 controlled elements of $K_4$, exactly those with trivial endpoint. Where the native state cannot tell two words apart, coherent comparison stays classical. Where it can, coherent control gives non-Clifford gates. | derived | C |
+| M4 | **Coherent control leaves every finite group.** Words in the contacts, their two-sector controls and the routing Hadamard include elements of infinite order. Exact arithmetic over Q(ω) gives a characteristic-polynomial coefficient outside Z[ω]. | derived | D |
+| M5 | The Clifford part of that gate set reaches a symplectic image of order 1,920 only, so the theorem "Clifford group plus any non-Clifford gate is universal" does not apply. **Universality is not proved.** Numerically, the Lie algebra spanned by logarithms of the infinite-order words, their conjugates and their commutators reaches all 64 dimensions of u(8). | numerical evidence; open | D2, E |
+| M6 | Consistency with the record: the Dec 19 Pauli paper's full signed group 11520 is 720 × 2⁴, the two-qubit Clifford group modulo phases, and its four frame bits are that Pauli frame. | derived (arithmetic) | D2 |
+
+**What M says for the whole programme (my reading).**
+- **Native level.** Everything the native primitives can do, with any retained record, is classically simulable. The native turns are the symplectic shadow of Clifford circuits. The literal contacts are Majorana braids times Majoranas, which form a finite Clifford free-fermion group, and the relative sign is a classical register.
+- **Resource ladder.** A claim of quantum advantage that rests only on these is ruled out. The first step beyond classical simulation is exactly the premise this lane found missing: coherent two-sector control of contact words whose native endpoints differ. It produces non-Clifford, infinite-order operations. Whether the resulting set is universal is open, with numerical evidence that it is.
+- **Connection to other lanes.** This answers the lane that asked for the regime where a conditional quantum advantage appears and where it disappears. It disappears without coherent control, and also under coherent control of words with equal native endpoints. It can appear only under coherent control of words with different native endpoints.
+
+Prior art for the quantum facts: Gottesman (1998) and Aaronson–Gottesman (2004) on stabilizer simulation; Valiant (2002) and Terhal–DiVincenzo (2002) on free fermions; Ivanov (2001) on Majorana braiding; Bravyi–Kitaev (2005) on magic states. What is new is the identification of the Obelisk layers with these fragments, and of the supplied premise with the boundary.
+
 ## L. The handoff's battery checklist
 
 The handoff asks every candidate to carry the items below. Each row says where this lane carries it.
@@ -258,5 +278,8 @@ The handoff asks every candidate to carry the items below. Each row says where t
 | Q16 | Take actual retained target versions $x=7,y=39$ from one hit and the pair $R=\{3,35\}$ from another. | `2b239121e8c720454ac3caf33610ecc093173ab5:new/relational-origin/REPORT-58.md` |
 | Q17 | Charge $q$ is parity of occupied vertices plus occupied edges. | `5bcfdd53d1f7b4521da4d7f73e17d8ff9bcbcbcc:new/blueprint-aperture/REPORT-16.md` |
 | Q18 | Native acceptance battery: actual rank-eight 7→39→103→71→7 selection, actual rank-six/eight PairFold and actual 512-phase geometry, and independent four-mark contact model (embed or prove no embedding; do not identify them by analogy). | `20f037ea12ac5a8a34aeb5f2e763295319472c98:new/joint-acquisition-frontier/NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md` |
+
+| Q19 | 673/720 canonical symplectic words have residual Pauli; four frame bits necessary/sufficient; SS-free subgroup order576 contains all16 Paulis, full signed group 11520. | `20f037ea12ac5a8a34aeb5f2e763295319472c98:new/joint-acquisition-frontier/UNPUBLISHED-THEOREM-REGISTER-20261231.md` |
+| Q20 | Obelisk Core reproduced all 36 contact actions through this signed construction. | `zip:02-current/Midnight-foundation-excerpts-sprint30.md` |
 
 `zip:` stands for `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!`.
