@@ -1,0 +1,225 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One irrational ceiling · Obelisk 26</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#112f42;background:#f5f4ec;font:15px/1.5 system-ui,sans-serif;--sea:#00695d;--ink:#102f42;--rust:#ae4021;--line:#cbd8d5;--mono:ui-monospace,'DejaVu Sans Mono',monospace}
+main{max-width:1480px;margin:auto;padding:18px 3vw}
+header,nav,.row,.top,.rail,.command,footer{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,.top,footer{justify-content:space-between}
+header,.tag,output,footer{font:600 12px/1.5 var(--mono);letter-spacing:.07em;color:var(--sea);text-transform:uppercase}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400;line-height:1.08}h1{font-size:clamp(34px,4.7vw,76px);margin:18px 0 6px}h2{font-size:clamp(25px,2.1vw,36px);margin:8px 0 14px}h3{font-size:17px}
+p{color:#425d68;max-width:84ch}b{font-weight:650}
+button,select,input{accent-color:#00746b;color:inherit;cursor:pointer;font:600 14px system-ui;border-radius:6px;min-width:0}
+button,select{padding:8px 13px;background:#fff;border:1px solid #b5c8c8}
+button:hover,select:hover{border-color:#249384;color:var(--sea)}button.on{color:white;background:var(--ink);border-color:var(--ink)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d46922}
+nav{border-bottom:1px solid var(--line);gap:2px;margin:18px 0}
+nav button{border:0;background:none;border-bottom:3px solid transparent;padding:10px 14px;border-radius:0}
+nav button.on{color:var(--sea);background:#e2ede8;border-bottom-color:var(--sea)}
+.rail,.command{padding:11px 14px;background:#e2eae6;border-radius:9px;margin:12px 0}
+.rail input{flex:1}.rail button{min-width:50px}.rail output{min-width:84px;text-align:center}
+.split{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(350px,1fr);gap:16px}
+article,aside{padding:clamp(14px,1.6vw,26px);background:#fffefa;border:1px solid var(--line);border-radius:13px;min-width:0}
+aside{display:flex;flex-direction:column;justify-content:space-between;gap:13px}
+.dark{background:#0c2637;color:#fbfaf3}.dark .tag,.dark p{color:#a2d7d0}.dark button{background:#173a4b;border-color:#567481;color:white}
+.call{border-left:3px solid var(--sea);background:#e8f3eb;padding:12px 14px;color:#164e44;margin-top:10px}.warn{border-color:var(--rust);background:#faece0;color:#833317}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font:14px var(--mono)}
+#orb{touch-action:none;cursor:grab}#orb:active{cursor:grabbing}
+.num{font:500 clamp(22px,2.4vw,36px)/1.36 var(--mono);letter-spacing:-.04em;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td{border-bottom:1px solid var(--line);padding:7px 0}td:last-child{text-align:right;font-family:var(--mono)}
+#tape{overflow:auto;padding:3px 2px 8px;display:flex;gap:3px}#tape button,.bit{flex:0 0 auto;border-radius:4px;background:#dcece6;color:#075d54;font:600 14px var(--mono);padding:7px 8px;border:1px solid transparent}
+#tape .b,.bit.b{background:#f6dfce;color:#993612}#tape .past{box-shadow:inset 0 -3px #4c7579}#tape .here{background:#17374e;color:white}#tape button:hover{border-color:#127870}
+details{margin:14px 0 0}summary{cursor:pointer;font-weight:600;color:var(--sea)}details p{margin:6px 0}
+code{font-family:var(--mono);overflow-wrap:anywhere}
+.legend{font-size:13px;color:#4b6270;display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}
+.stack{display:grid;gap:7px}.stage{display:grid;grid-template-columns:48px auto;align-items:center;gap:10px;padding:12px;background:#edf2ee;border-radius:8px}.stage .num{color:var(--sea)}.stage.hot{background:#fbebd9}
+footer{border-top:1px solid var(--line);margin-top:20px;padding:14px 0;font-size:11px}
+#legacy{width:100%;height:86vh;border:0}label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:880px){.split{grid-template-columns:1fr}main{padding:11px 3vw}nav button,button,select{padding:8px 10px;font-size:13px}.rail input{order:5;flex-basis:100%}.rail output{margin-left:auto}.rail,.command{padding:9px}#orb{margin:15px 0}svg text{font-size:17px}.scroll{overflow-x:auto}.scroll svg{min-width:500px}td{font-size:13px}}
+</style>
+<main>
+<header><span>Obelisk  /  Hidden return &nbsp; · &nbsp; 26</span><span>Stationary devices &nbsp; / &nbsp; ℚ</span></header>
+<h1>One irrational ceiling</h1>
+<p>A finite quantum optimum exists exactly when a finite classical one does. Both require the same rational series to equal <i>m</i>. The equality itself remains open.</p>
+<nav id="tabs" aria-label="Views"></nav>
+<section id="lab">
+<div class="command"><span class="tag">Wait history</span><select aria-label="Examples" id="preset" onchange="choose(this.value)"><option value="rotation">Rotation · A²⁴</option><option value="contact">Extreme suffix · 21 letters</option><option value="split">Single mismatch</option><option value="mix">Mixed · 10 letters</option><option value="blank">No waits</option><option value="custom" disabled>Edited</option></select><button onclick="edit('A')">+ A</button><button onclick="edit('B')">+ B</button><button onclick="edit('-')">Delete</button><button onclick="edit('r')">Reverse</button><span id="status"></span></div>
+<div id="tape" aria-label="Select an earlier cut"></div>
+<div class="rail"><button id="play" class="on" onclick="animate()">Play</button><button onclick="jump(j-1)" aria-label="Previous cut">−</button><input id="cut" aria-label="Selected cut" type="range" min="0" oninput="jump(+value)"><button onclick="jump(j+1)" aria-label="Next cut">+</button><output id="pos"></output><button onclick="exportRows()">Save CSV ↓</button></div>
+<div id="out"></div>
+</section>
+<iframe title="Offline archive of Report 25" id="legacy" hidden></iframe>
+<footer><span>Report 26 · All views run offline · Rounded display</span><span>Exact rational controls in the replay bundle</span></footer>
+</main>
+<script>
+const D=/*DATA*/,archive='/*PREV*/'
+const $=s=>document.getElementById(s),L=D.L,fract=s=>{let [n,d=1]=String(s).split('/');return +n/+d}
+const [u,b,C,E,m]=['u','b','C','error','mid'].map(k=>+D.values[k][0])
+const sea='#00695d',ink='#133246',red='#b54120',purple='#695093',gray='#cad8d4',aqua='#59debd',gold='#ffba68'
+let w='A'.repeat(24),j=8,tab=0,branch=1,cap=256,yaw=-.65,pitch=.43,timer=0,flag=false,site=0,message='',loaded=false
+const rev=s=>[...s].reverse().join(''),fmt=(x,k=6)=>Number(x).toFixed(k),sci=x=>x.toExponential(3)
+const line=(x,y,X,Y,c=gray,t=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+t+'"/>'
+const path=(pts,c,t=2)=>'<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+t+'"/>'
+const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const txt=(x,y,t,c=ink,a='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" fill="'+c+'">'+t+'</text>'
+const svg=(g,h=300,W=620)=>'<svg viewBox="0 0 '+W+' '+h+'">'+g+'</svg>'
+const tag=t=>'<div class="tag">'+t+'</div>',call=(s,warn=false)=>'<div class="call '+(warn?'warn':'')+'">'+s+'</div>'
+const table=rows=>'<table>'+rows.map(([k,v])=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('')+'</table>'
+const hint=(k,v)=>'<details><summary>'+k+'</summary><p>'+v+'</p></details>'
+const btn=(s,fn,on=false)=>'<button class="'+(on?'on':'')+'" onclick="'+fn+'">'+s+'</button>'
+function all(){
+ let rows=[],x=1,y=0,t=1,z=1,X=.5,Y=0,F=.5,r=1,s=0,h=0,d=1,g=1
+ for(let i=0;i<=w.length;i++){
+  if(i){
+   if(w[i-1]=='A'){x+=y;t*=u;z=z/2+.25;[X,Y]=[(3*X-4*Y)/5,(4*X+3*Y)/5];[r,s,h,d]=[(3*r-4*h)/5,(3*s-4*d)/5,(4*r+3*h)/5,(4*s+3*d)/5]}
+   else{y+=x;t*=b;z=z/2+.125;Y=-Y;h=-h;d=-d;g=-g}
+   F/=2
+  }
+  let str=w.slice(0,i),k=0;while(k<i&&str[i-k-1]==L[k])k++
+  let e=[1,r+d,g]
+  for(let f of [g,1,2*F])e=Array.from({length:e.length+1},(_,l)=>(e[l]||0)+f*(e[l-1]||0))
+  let R=.5,S=0,px=0,py=0,pf=0
+  for(let l=1;l<=4;l++){
+   [R,S]=[r*R+s*S,h*R+d*S]
+   let coeff=(l%2?1:-1)*e[4-l]*e[4];px+=coeff*R;py+=coeff*S;pf+=coeff*(2*F)**l/2
+  }
+  rows.push({cut:i,word:str||'empty',signal:x*t,target:.5+x*t/8,matched:k,filtered:z,forecast:.5+z/8,X,Y,F,px,py,pf})
+ }
+ return rows
+}
+function stop(){clearInterval(timer);timer=0;$('play').textContent='Play'}
+function jump(n){stop();j=Math.max(0,Math.min(w.length,n));draw()}
+function animate(){if(timer)return stop();if(!w.length)return;if(j>=w.length)j=0;draw();$('play').textContent='Pause';timer=setInterval(()=>{j++;draw();if(j>=w.length)stop()},490)}
+function choose(s){
+ if(flag){message='Wait edit refused while closed';draw();return}
+ let v=L.slice(0,21)
+ if(s=='split')v=v.slice(0,7)+(v[7]=='A'?'B':'A')+v.slice(8)
+ w=s=='rotation'?'A'.repeat(24):s=='mix'?'BAABABAABA':s=='blank'?'':rev(v)
+ $('preset').value=s;message='';jump(w.length)
+}
+function edit(s){
+ if(flag){message='Closed · refused, no state change';draw();return}
+ $('preset').value='custom';message='';w=w.slice(0,j)
+ w=s=='-'?w.slice(0,-1):s=='r'?rev(w):(w+s).slice(0,48)
+ if(w.length==48)message='Display cap 48'
+ jump(w.length)
+}
+function move(){
+ if(flag){message='Move refused';draw();return}
+ w=w.slice(0,j);site=(site+branch)%52;flag=true;message='Issued +'+branch+' · closed';stop();draw()
+}
+function repair(){
+ message=flag?'Reopened at '+site:'Open · repair refused'
+ if(flag){w='';flag=false;$('preset').value='blank';jump(0)}else draw()
+}
+function exportRows(){
+ let a=all(),s=Object.keys(a[0]).join(',')+'\n'+a.map(r=>Object.values(r).join(',')).join('\n')
+ let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));link.download='cuts-26.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),800)
+}
+function chart(lines,n,lo,hi,focus,unit,format=v=>fmt(v,2)){
+ let g='',X=i=>66+533*i/Math.max(1,n),Y=y=>235-210*(y-lo)/(hi-lo)
+ for(let i=0;i<=4;i++){let v=lo+i*(hi-lo)/4;g+=line(66,Y(v),599,Y(v))+txt(57,Y(v)+5,format(v),ink,'end')}
+ for(let i=0;i<=n;i+=Math.max(1,Math.ceil(n/6)))g+=txt(X(i),259,i,ink,'middle')
+ g+=line(X(focus),18,X(focus),237,ink,1.25)
+ for(let [a,c]of lines){g+=path(a.map((v,i)=>[X(i),Y(v)]),c,2.7);if(a[focus]!=null)g+=circle(X(focus),Y(a[focus]),5,c)}
+ return svg(g+txt(330,288,unit,ink,'middle'))
+}
+function scene(rows){
+ let co=Math.cos(yaw),si=Math.sin(yaw),c=Math.cos(pitch),s=Math.sin(pitch)
+ function P(x,y,z){return [315+234*(co*x-si*y),308-234*(c*z-s*(si*x+co*y))]}
+ let o='',ring=(a,z)=>P((1-z)*Math.cos(a),(1-z)*Math.sin(a),z)
+ for(let k=0;k<12;k++)o+=line(...ring(k*Math.PI/6,0),...P(0,0,1),'#274655')
+ for(let z of [0,.25,.5,.75])o+=path(Array.from({length:121},(_,i)=>ring(i*Math.PI/60,z)),z?'#38616f':'#548696',1.4)
+ for(let [x,y,t] of [[1,0,'X'],[0,1,'Y']])o+=line(...P(-x,-y,0),...P(x,y,0),'#548697')+txt(...P(x*1.09,y*1.09,0),t,'#d2e5e5','middle')
+ o+=txt(315,46,'Flag  =  1','#b3d9db','middle')
+ let pts=rows.map(r=>P(r.X,r.Y,r.F)),z=rows[j],p=pts[j],q=P(.5,0,0)
+ o+=path(pts,'#597889',1.4)+path(pts.slice(0,j+1),aqua,3)
+ pts.forEach(([x,y],i)=>o+=circle(x,y,i<=j?3.3:2,i<=j?aqua:'#88aabc'))
+ o+=line(...p,...P(z.X,z.Y,0),gold,1.8)+circle(...q,9,gold)+circle(...q,5,'#0c2637')+circle(...p,10,aqua)+circle(...p,4,'#0c2637')
+ return '<svg id="orb" role="img" aria-label="Rotating density coordinates with decaying flag" viewBox="0 0 630 480">'+o+'</svg>'
+}
+function rotate(){
+ let e=$('orb'),a
+ e.onpointerdown=v=>{a=[v.clientX,v.clientY,yaw,pitch];e.setPointerCapture(v.pointerId)}
+ e.onpointermove=v=>{if(!a)return;yaw=a[2]+(v.clientX-a[0])/110;pitch=Math.min(.64,Math.max(.05,a[3]+(v.clientY-a[1])/160));e.innerHTML=scene(all()).split('480">')[1].split('</svg>')[0]}
+ e.onlostpointercapture=()=>a=null
+}
+function plotScore(r){
+ let v=rev(r.word=='empty'?'':r.word),n=Math.min(Math.max(j,12),22),g=''
+ let W=(i,k)=>k*(k+1)*(2*k+1)/6-3*i*k*(k+1)/2+i*i*k
+ for(let i=0;i<=n;i++){
+  let t=L.slice(0,i).split('B').length-1
+  for(let k=0;k<=i;k++){
+   let z=W(i,t)-W(i,k),x=45+k*545/n,y=20+i*360/n
+   let c=z?'hsl('+(185+Math.min(60,Math.log10(1+z)*14))+' 40% '+(86-Math.log10(1+z)*11)+'%)':gold
+   g+='<rect x="'+x+'" y="'+y+'" width="'+(530/n)+'" height="'+(336/n)+'" rx="2" fill="'+c+'"><title>n '+i+' • B '+k+' • loss '+z+'</title></rect>'
+   if(i<=j&&k==v.slice(0,i).split('B').length-1)g+=circle(x+265/n,y+168/n,5,i>r.matched?red:ink)
+  }
+  if(i%2==0)g+=txt(34,26+i*360/n+168/n,i,ink,'end')+txt(45+i*545/n+265/n,433,i,ink,'middle')
+ }
+ return svg(g+txt(340,466,'B count  ·  prefix length along left',ink,'middle'),475)
+}
+function draw(){
+ if(tab==5)return
+ const rows=all(),r=rows[j],k=r.matched,n=w.length,v=rev(w.slice(0,j)),out=$('out')
+ $('pos').textContent='Cut '+j+' / '+n;$('cut').max=n;$('cut').value=j
+ $('status').textContent='Site '+site+' · '+(flag?'closed':'open')+'   '+message
+ $('tape').innerHTML=btn('∅','jump(0)',j==0)+[...w].map((ch,i)=>'<button title="Through wait '+(i+1)+'" class="'+(ch=='B'?'b ':'')+(i<j?'past ':'')+(i+1==j?'here':'')+'" onclick="jump('+(i+1)+')">'+ch+'</button>').join('')
+ let focus=document.querySelector('#tape .here');if(focus)$('tape').scrollLeft=Math.max(0,focus.offsetLeft-$('tape').clientWidth*.72)
+ let left='',right='',extra=''
+ if(tab==0){
+  left='<div class="top">'+tag('01 / Illustrative qutrit · drag to orbit')+btn('Home view','yaw=-.65;pitch=.43;draw()')+'</div>'+scene(rows)+'<p>● Current state &nbsp; <span style="color:'+gold+'">○ Phase removed</span> &nbsp; · &nbsp; Gray segments are future commands.</p>'
+  right=tag('Physical coordinates · Z = 0')+'<h2>Keep the surviving space</h2>'+table([['Coherence X',fmt(r.X)],['Coherence Y',fmt(r.Y)],['Flag population',sci(r.F)],['Polynomial X',fmt(r.px)],['Polynomial Y',fmt(r.py)]])+chart([[rows.map(a=>a.X),sea],[rows.map(a=>a.F),red]],n,-.5,.5,j,'Wait index   /   X in teal   ·   flag in red')+call('The gold marker is a limiting projection. Finite polynomial evaluations can lie outside the cone.',true)
+  extra=hint('Read the geometry and the phase test','The flag halves into a maximally mixed two-level sector. A multiplies X+iY by (3+4i)/5. B conjugates X+iY. The cone is X²+Y² ≤ (1−flag)². The displayed polynomial uses s = 4 on the five-coordinate block model, including at cut zero where the peripheral hypothesis fails. No physical inverse or source geometry is assumed.')
+ }else if(tab==1){
+  left=tag('02 / Prefix score W · first 22 reversed letters')+'<h2>The first wrong letter</h2><div class="scroll">'+plotScore(r)+'</div><p>Gold marks the maximizing count. Dots turn red after the first mismatch. Hover a cell for the exact integer loss.</p>'
+  right=tag('Reverse suffix against L')+'<p><code>'+ (v||'∅')+'<br>'+L.slice(0,Math.max(1,j))+'</code></p>'+table([['Matched letters',k],['Next required',L[k]],['Signal',fmt(r.signal,9)],['Target read',fmt(r.target,9)],['C − signal',fmt(C-r.signal,9)],['Loss bound',k<j?sci(2**(-16-3*k)):'no mismatch']])
+  right+='<div class="row">'+btn('Extreme suffix',"choose('contact')")+btn('Change one letter',"choose('split')")+'</div>'+call(k==j?'The finite word matches. The synthesis proof adds 16⁻ⁿ to protect this case.':'The signal loses at least 8⁻ᵏ / 65,536. The constructed correction decays faster.',k<j)
+  right+=hint('Why compare two scores?','At each length n, the count k maximizing W is floor(nγ). Replacing the history x by Aφ⁴(x after the first symbol) preserves L and delays mistakes. Subtract the two discounted evaluations. No stored value of the infinite maximum is needed.')
+ }else if(tab==2){
+  let z=D.records.filter(a=>a.D<=cap).at(-1),a=z.p/z.q
+  let g='',X=x=>61+518*Math.log2(x)/12,Y=y=>28-26*Math.log10(y),points=[]
+  for(let i=0;i<=8;i+=2)g+=txt(49,33+26*i,i?'−'+i:'0',ink,'end')+line(61,28+26*i,579,28+26*i)
+  for(let i=0;i<=12;i+=3)g+=txt(X(2**i),265,2**i,ink,'middle')
+  for(let r of D.records){let x=X(r.D),y=Y(fract(r.gap_lo));if(points.length)points.push([x,points.at(-1)[1]]);points.push([x,y])}
+  points.push([X(4096),points.at(-1)[1]])
+  g+=path(points,sea,3)+line(X(cap),15,X(cap),240,red,1.6)+circle(X(cap),Y(fract(z.gap_lo)),6,red)+txt(324,295,'Denominator cap  /  vertical log₁₀ excess error',ink,'middle')
+  left=tag('03 / Rational latch · exact breakpoint data')+'<h2>A staircase with no last step</h2>'+svg(g,318)+'<label>Cap <input aria-label="Denominator cap" type="range" min="1" max="4096" value="'+cap+'" onchange="cap=+value;draw()" style="flex:1"><b>'+cap+'</b></label><div class="row">'+[8,64,256,4096].map(i=>btn(String(i),'cap='+i+';draw()',i==cap)).join('')+'</div>'
+  right=tag('Best constant spent read')+'<div class="num">'+z.p+' / '+z.q+'</div>'+table([['Exact excess ≈',sci(fract(z.gap_lo))],['Tail worst case',fmt(E+fract(z.gap_lo),10)],['Current read',fmt(j?a:.625,9)],['Error at this cut',fmt(Math.abs((j?a:.625)-r.target),9)],['Forced m',fmt(m,12)],['Competing m′',fmt(fract(D.control[0]),12)]])+call('A denominator cap on one probability does not cap the denominators generated by a dynamic device.')
+  extra=hint('A real obstruction with a false converse','The late ceiling must be transcendental. Section 26.18 builds a competing rational law with a transcendental maximum at exactly L. Its height m′ is too low. Matching the maximizing address is insufficient.')
+ }else if(tab==3){
+  let y=branch==1?r.forecast:1-r.forecast
+  let post=rows.slice(0,j+1).map((a,i)=>a.filtered+(branch==1?1:-1)*a.filtered*(1-a.filtered)*.5**(j-i)/8/y)
+  let g=txt(15,22,'Public gate',sea)+txt(15,112,'Private mass',purple)
+  for(let [x,text]of [[130,'Open'],[451,'Closed']]){
+   g+='<rect x="'+x+'" y="5" rx="7" width="137" height="44" fill="'+((x==130)!=flag?ink:'#dceae7')+'"/>'+txt(x+68,33,text,(x==130)!=flag?'white':ink,'middle')
+  }
+  g+=txt(358,20,'move  →',ink,'middle')+txt(358,45,'←  repair',ink,'middle')+txt(185,91,'A  →  x/2 + ¼',ink)+txt(391,91,'B  →  x/2 + ⅛',ink)+txt(185,119,'read  ½ + x/8  ·  reopen  x = 1',purple)
+  left=tag('04 / Rational classical control')+'<h2>Inference and intervention</h2>'+svg(g,149)+chart([[rows.map(a=>a.filtered),sea],[post,red]],n,0,1,j,'Wait index  /  filtered in teal  ·  smoothed in red')
+  right=tag('Condition on a move at the selected cut')+'<div class="row">'+[1,2].map(i=>btn('Shift '+i,'branch='+i+';draw()',branch==i)).join('')+'</div>'+table([['Filtered high mass',fmt(r.filtered)],['Smoothed at cut',fmt(post[j])],['Answer probability',fmt(y)],['Target for this answer',fmt(branch==1?r.target:1-r.target)]])+'<div class="row">'+btn('Issue move','move()')+btn('Repair','repair()')+'</div>'+call('Select an answer to inspect a branch. Issue move advances the site and closes. Earlier cuts remain available for retrospective comparisons. Repair resets the hidden state.')
+  extra=hint('What is supplied here?','The rational classical control and the qutrit are separate comparators on the same waits. The simulator starts with all mass high. The red curve conditions on one selected future answer. Changing the conditioning branch does not change the enacted site.')
+ }else{
+  left=tag('05 / The two implications')+'<h2>Exactly one arithmetic question</h2><div class="stack">'+[
+   ['Start with a finite optimum','A return with two shared ends carries the ceiling.'],
+   ['Cancel the phases','A polynomial recovers the surviving projection in the limit.'],
+   ['Does Σ c D[L[:n]] d equal m?','Rational data. Uniform exponential decay over all words.'],
+   ['Delay every disagreement','Accelerate by substitution, then charge the first mismatch.'],
+   ['Compile a finite classical law','A rational invariant polytope supplies stochastic alternatives.']].map(([s,t],i)=>'<div class="stage '+(i==2?'hot':'')+'"><div class="num">0'+(i+1)+'</div><div><b>'+s+'</b><p>'+t+'</p></div></div>').join('')+'</div>'
+  right=tag('Select two ranks')+'<h2>Can this survive?</h2><label>Long limit s <input type="range" min="1" max="5" value="'+ss+'" onchange="ss=+value;dd=Math.max(dd,ss);draw()">'+ss+'</label><label>Least finite rank <input type="range" min="'+ss+'" max="8" value="'+dd+'" onchange="dd=+value;draw()">'+dd+'</label>'+table([['Classical',dd<ss+2?'Excluded':'Open'],['Quantum',dd==ss||ss==1&&dd==2?'Excluded':'Open'],['Selected cut',j],['Matching depth',k]])+call('These are linear ranks on the extremal tape. Open means this test alone gives no exclusion. A shared rational quadratic contraction metric rules out all sizes.')
+ }
+ out.innerHTML='<div class="split"><article class="'+(tab==0?'dark':'')+'">'+left+'</article><aside>'+right+'</aside></div>'+extra
+ if(tab==0)rotate()
+}
+let dd=2,ss=1
+async function show(i){
+ stop();tab=i;$('lab').hidden=i==5;$('legacy').hidden=i!=5
+ document.querySelectorAll('#tabs button').forEach((b,k)=>{b.className=k==i?'on':'';b.setAttribute('aria-pressed',String(k==i))})
+ if(i!=5)return draw()
+ if(loaded)return
+ let raw=Uint8Array.from(atob(archive),c=>c.charCodeAt(0))
+ $('legacy').srcdoc=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).text();loaded=true
+}
+$('tabs').innerHTML=['3D phase','First disagreement','Precision','Smoothing','Rank test','Report 25'].map((k,i)=>btn(k,'show('+i+')')).join('')
+show(0)
+</script></html>

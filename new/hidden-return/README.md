@@ -1,6 +1,8 @@
-# Hidden history · Obelisk 01–25
+# Hidden history · Obelisk 01–26
 
-**Latest · [Report 25](25/README.md)** · [PDF](25/Report-25.pdf) · [Interactive atlas](25/atlas/index.html) · [Six plates](25/atlas/Atlas-25.pdf) · [Attainment](25/ATTAIN.md) · [Order](25/RIGIDITY.md) · [Sharp thresholds](25/TRANSPORT.md) · [Evidence](25/LEDGER.md)
+**Latest · [Report 26](26/README.md)** · [PDF](26/Report-26.pdf) · [Interactive atlas](26/atlas/index.html) · [Six plates](26/atlas/Atlas-26.pdf) · [Extraction](26/EXTRACTION.md) · [Synthesis](26/SYNTHESIS.md) · [Obstructions](26/OBSTRUCTIONS.md) · [Ledger](26/LEDGER.md)
+
+**[Report 25](25/README.md)** · [PDF](25/Report-25.pdf) · [Interactive atlas](25/atlas/index.html) · [Six plates](25/atlas/Atlas-25.pdf) · [Attainment](25/ATTAIN.md) · [Order](25/RIGIDITY.md) · [Sharp thresholds](25/TRANSPORT.md) · [Evidence](25/LEDGER.md)
 
 **[Report 24](24/README.md)** · [PDF](24/Report-24.pdf) · [Atlas](24/atlas/index.html) · [Seven plates](24/atlas/Atlas-24.pdf) · [Two waits](24/OBSTRUCTION.md) · [Uniform separation](24/UNIFORM.md) · [Optimal error](24/MINIMAX.md) · [Evidence](24/LEDGER.md)
 

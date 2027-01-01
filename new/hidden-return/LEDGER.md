@@ -154,3 +154,7 @@ Fifteen of nineteen masks now forbid a uniform period. Uniform bounds for 36789,
 ## 25 · Exact attainment
 
 [Report](25/Report-25.pdf) · [Proof ledger](25/LEDGER.md) · [Finite envelope](25/ATTAIN.md) · [Two-state rigidity](25/RIGIDITY.md) · [Transport thresholds](25/TRANSPORT.md) · [Controls](25/checks/core.log). The single-read minimax infimum of Report 24 is attained. The basic minimum is two classical states or one qubit with computable real calibration.
+
+## 26 · One irrational ceiling
+
+[Report](26/Report-26.pdf) · [Proof ledger](26/LEDGER.md) · [Extraction](26/EXTRACTION.md) · [Synthesis](26/SYNTHESIS.md) · [Obstructions](26/OBSTRUCTIONS.md) · [Atlas](26/atlas/index.html). Finite rational quantum and classical minimax attainment are equivalent to one fixed Fibonacci series value. An all-size obstruction excludes any rank-two extremal factor. The exact arithmetic membership and minimum rational attainment dimensions remain unresolved.
