@@ -1,0 +1,125 @@
+# Step 342. Two linked pairs as signed words, with e = a + c. A ring of four links between p, q, r, s. If the two links at q meet in the same thing q, then to turn q inside changes nothing: the sign of the ring is the four orders, and squares. If one link has another thing q2 of the same meaning in place of q, the sign turns with q inside. So that ring has one comparing more in it: q with q2.
+model Two {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+read nil = [0]
+word wa = word("XI")
+word wb = word("ZI")
+word wc = word("IX")
+word wd = word("IZ")
+word we = word("XX")
+m1 = enact(wb, we)
+m2 = enact(wa, wb)
+m3 = enact(wa, m2)
+m4 = enact(m1, m3)
+m5 = enact(m3, m2)
+m6 = enact(m2, wb)
+m7 = enact(wb, m1)
+# p = [b, e], q = [a, [a, b]], r = [a, b], s = b; the same thing at q; q as it is
+x1 = enact(m4, m5)
+y1 = enact(m6, m7)
+read r1 = [enact(enact(x1, y1), "sign")]
+prove force(nil, 0, r1, 0)
+m8 = enact(m2, wa)
+m9 = enact(m1, m8)
+m10 = enact(m8, m2)
+# p = [b, e], q = [a, [a, b]], r = [a, b], s = b; the same thing at q; q turned inside
+x2 = enact(m9, m10)
+y2 = enact(m6, m7)
+read r2 = [enact(enact(x2, y2), "sign")]
+prove force(nil, 0, r2, 0)
+m11 = enact(we, m1)
+m12 = enact(m11, m2)
+# p = [b, e], q = [a, [a, b]], r = [a, b], s = b; q2 = [e, [b, e]]; another thing at q; q as it is
+x3 = enact(m4, m12)
+y3 = enact(m6, m7)
+read r3 = [enact(enact(x3, y3), "sign")]
+prove force(nil, 0, r3, 1)
+# p = [b, e], q = [a, [a, b]], r = [a, b], s = b; q2 = [e, [b, e]]; another thing at q; q turned inside
+x4 = enact(m9, m12)
+y4 = enact(m6, m7)
+read r4 = [enact(enact(x4, y4), "sign")]
+prove force(nil, 0, r4, 0)
+m13 = enact(wd, wc)
+m14 = enact(wc, wd)
+m15 = enact(wc, m14)
+m16 = enact(m13, m15)
+m17 = enact(m15, we)
+m18 = enact(m1, m13)
+# p = [d, c], q = [c, [c, d]], r = e, s = [b, e]; the same thing at q; q as it is
+x5 = enact(m16, m17)
+y5 = enact(m11, m18)
+read r5 = [enact(enact(x5, y5), "sign")]
+prove force(nil, 0, r5, 0)
+m19 = enact(m14, wc)
+m20 = enact(m13, m19)
+m21 = enact(m19, we)
+# p = [d, c], q = [c, [c, d]], r = e, s = [b, e]; the same thing at q; q turned inside
+x6 = enact(m20, m21)
+y6 = enact(m11, m18)
+read r6 = [enact(enact(x6, y6), "sign")]
+prove force(nil, 0, r6, 0)
+m22 = enact(wd, we)
+m23 = enact(we, m22)
+m24 = enact(m23, we)
+# p = [d, c], q = [c, [c, d]], r = e, s = [b, e]; q2 = [e, [d, e]]; another thing at q; q as it is
+x7 = enact(m16, m24)
+y7 = enact(m11, m18)
+read r7 = [enact(enact(x7, y7), "sign")]
+prove force(nil, 0, r7, 1)
+# p = [d, c], q = [c, [c, d]], r = e, s = [b, e]; q2 = [e, [d, e]]; another thing at q; q turned inside
+x8 = enact(m20, m24)
+y8 = enact(m11, m18)
+read r8 = [enact(enact(x8, y8), "sign")]
+prove force(nil, 0, r8, 0)
+m25 = enact(wb, wa)
+m26 = enact(we, m2)
+m27 = enact(m25, m26)
+m28 = enact(m26, m2)
+m29 = enact(wa, m25)
+# p = [b, a], q = [e, [a, b]], r = [a, b], s = a; the same thing at q; q as it is
+x9 = enact(m27, m28)
+y9 = enact(m8, m29)
+read r9 = [enact(enact(x9, y9), "sign")]
+prove force(nil, 0, r9, 0)
+m30 = enact(m2, we)
+m31 = enact(m25, m30)
+m32 = enact(m30, m2)
+# p = [b, a], q = [e, [a, b]], r = [a, b], s = a; the same thing at q; q turned inside
+x10 = enact(m31, m32)
+y10 = enact(m8, m29)
+read r10 = [enact(enact(x10, y10), "sign")]
+prove force(nil, 0, r10, 0)
+m33 = enact(wa, m1)
+m34 = enact(m33, m2)
+# p = [b, a], q = [e, [a, b]], r = [a, b], s = a; q2 = [a, [b, e]]; another thing at q; q as it is
+x11 = enact(m27, m34)
+y11 = enact(m8, m29)
+read r11 = [enact(enact(x11, y11), "sign")]
+prove force(nil, 0, r11, 1)
+# p = [b, a], q = [e, [a, b]], r = [a, b], s = a; q2 = [a, [b, e]]; another thing at q; q turned inside
+x12 = enact(m31, m34)
+y12 = enact(m8, m29)
+read r12 = [enact(enact(x12, y12), "sign")]
+prove force(nil, 0, r12, 0)
+# p = [b, a], q = [[a, b], e], r = [a, b], s = a; the same thing at q; q as it is
+x13 = enact(m31, m32)
+y13 = enact(m8, m29)
+read r13 = [enact(enact(x13, y13), "sign")]
+prove force(nil, 0, r13, 0)
+# p = [b, a], q = [[a, b], e], r = [a, b], s = a; the same thing at q; q turned inside
+x14 = enact(m27, m28)
+y14 = enact(m8, m29)
+read r14 = [enact(enact(x14, y14), "sign")]
+prove force(nil, 0, r14, 0)
+# p = [b, a], q = [[a, b], e], r = [a, b], s = a; q2 = [a, [b, e]]; another thing at q; q as it is
+x15 = enact(m31, m34)
+y15 = enact(m8, m29)
+read r15 = [enact(enact(x15, y15), "sign")]
+prove force(nil, 0, r15, 0)
+# p = [b, a], q = [[a, b], e], r = [a, b], s = a; q2 = [a, [b, e]]; another thing at q; q turned inside
+x16 = enact(m27, m34)
+y16 = enact(m8, m29)
+read r16 = [enact(enact(x16, y16), "sign")]
+prove force(nil, 0, r16, 1)

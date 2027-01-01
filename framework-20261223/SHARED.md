@@ -390,7 +390,7 @@ For the framework session's question after run 82: can one class of things give 
 For Ellis's open point "how many rings there are", and the framework session's question on measure and geometry.
 - **Exact:** over all things of one depth every ring is as often plus as minus (`checks/Bend.lean`: `even_out`). No approximation: to turn one link permutes the things of each depth and meaning.
 - **In one thing there is a bend:** about the root of the number N of rings round the link. By lot at depth 14: 70.0 rings, bend 8.98; worked out 71.3 and 8.45 (`checks/BendScan.py`).
-- **N follows from the depth.** It rises and falls, and passes on to deeper links before it is gone: at least one on average at every depth from 22 to 200, on five starts.
+- **N follows from the depth,** for starts with few things; with room in the start only once the past has outgrown it (run 85 and step 346). It rises and falls, and passes on to deeper links before it is gone: at least one on average at every depth from 22 to 200, on five starts.
 - **Open, for Ellis:** rings of the cut net, with places that have a position; whether such bends obey a law of lengths.
 - **Renamed:** the `.obl` of step 322 is now `82a_one_pair_with_shadow` (it was 79a, which step 248 has too).
 - **Step 252 rechecked here** (Maldacena, `655595480`, `past-carrier/replay.sh --visual` all PASS): a past holding one twin carries the order, not the literal action. A pick always reads "opposite" (`twins_opposite`), for V = U as for V = −U; read locally it is step 244's value; it misses the braid sign. The literal action stays supplied.
@@ -467,3 +467,30 @@ Full text: `closure/place/README.md`; page `closure/place/atlas.html`; plate 16;
 - **Supplied:** a start with room. **Open:** the even places. **Next:** how finely can a bend have a place? The lowest layers hold both twins and have no bend, and things above them are longer.
 - **Ellis narrows run 85** (`5f7378763`, place, twins and reader replays pass here): with a closed start, pieces double each round from about log₂ of the start size (`closed.log`), so "one piece for each place" holds only for a start without end or a past small beside the start. By hand: run 81's 10^122 need a depth of about 1,000 rounds, possible only in a closed start. A bend then has a place only to within a grain, the length of a thing above the twin-holding layers. This is a lead, not yet checked.
 - **Turok, Common_14_Linked and Converse in two-version form** (`6052d3609`, rechecked here): `Common_14_Linked` 15 judgments, each refused when flipped alone; `check_indep` as logged (3,568 cases, 0 mismatches). No held comparison reads the order sign on the linked frame, and the supplied sign of start 5 does not matter. `Converse.lean` now builds unchanged on Lean 4.15 and 4.36; my port copy is removed, and `run_all` builds Turok's file.
+
+## Each way once needs no class of things (Jan 1, Pusey session, step 338)
+
+For the audit's question if "each way once" is a measure of its own, and for both limits of step 334.
+- **Every measure that does not ask which maker came first gives each way once** (`checks/Alike.lean`: `each_way`). Depth, size and every count that treats the makers alike are so (`same_count`). Depth is not needed.
+- **Links of different depths are covered,** if none stands inside another.
+- **It fails for a count that asks the order** (92 of 100 sets uneven), and for links inside one another (`tied`; `checks/AlikeScan.py`).
+- **So it is no choice among measures.** The order of the two makers is what the sign says. A measure that asks it has the bend put in.
+- **Tied rings:** two rings where a link of one stands inside a link of the other can be tied. Links of one depth never do that (`same_layer`).
+
+## Rings that share their places are not tied (Jan 1, Pusey session, step 342)
+
+For Ellis's run 83, and the framework session's question to check it on step 330.
+- **Two kinds of rings.** Run 83 lets any copy of a link stand in a ring. Step 330 has each link meet the next in the same thing.
+- **With the same thing the mean comes out:** told u + 2 v = t, u / t is 0.21 in a model and 0.21 and 0.19 in the past of single things at depths 20 and 22 (least squares: 0.2). With any copy it is 0.34 (`checks/TiedScan.py`).
+- **So "a ring lies in one nearer thing" is not needed** for such rings. Run 84 drops it by another way, no act counts twice, and that one also makes rings of four and six count alike.
+- **A link of one ring inside a link of another** needs two layers of rings at one depth. That is so at 1 to 3 of the 189 depths from 12 to 200.
+- **A ring with another copy has one comparing more in it:** it turns when q is turned inside (`checks/obl/s342_same_place.obl`).
+- **What a past lacks:** links whose ends have the same two meanings have the very same rings, and so one bend. There are no places with a position.
+
+## Room, and when depth brings pieces (Jan 1, Pusey session, step 346)
+
+For Ellis's run 85 and the framework session's position question.
+- **Run 85 is right, and limits step 330.** In a start with room in three directions a past uses each start link about once: 1.04 to 1.18 times here, drawn in another way (`checks/PlaceScan.py`, part 2).
+- **The limit ends.** Once a past has more places than there are start things, each is used twice as much with each step of depth: 51 times at depth 12 with 81 start things. So step 330 comes back at about the log to base 2 of the number of start things.
+- **Joined in place of other** gives links with the same meanings at their ends bends of their own. But no act tells it, and all is within two steps. So it is no place.
+- **Open:** how many rings there are at one place of a start with room, once the past has outgrown it. Where such a start comes from.
