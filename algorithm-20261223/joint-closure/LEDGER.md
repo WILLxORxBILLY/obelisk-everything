@@ -127,7 +127,20 @@ Section 10's bill, counted in the pinned `Seam.obl`:
 | F2 | The sticky monitor has $2^r+1$ residual states. | derived (r ≤ 5) | `peer_checks.py` |
 | F3 | $F_A=I+UAU^t$ is orthogonal, and the triangular schedule reads $A_{ij}$. | derived (all 72 matrices at ranks six and eight) | `peer_checks.py` |
 | F4 | A moved monitor or an equal-valued copy cannot be detected from the numbers. Attachment is a supplied condition. | derived in its own model; here J8 gives the same failure for a substituted contact | `native/Worlds.obl` |
-| F5 | The bank costs (144 / 176 turns, the matched-request table). | not rechecked | open for this lane |
+| F5 | **The bill reconciles exactly from its own stated prices.** The setup is 144 / 1,126 and 176 / 1,440 per session, with 8 and 6 sessions and 1,575 + 186 requests:
+- the frontier's turn column: 2,208 / 53,922 / 75,798 / 143,187 / 149,487 / 168,039;
+- the first table's turns, and its native assignments up to the same 28 in every row (2 per session, my reading);
+- root visits 96 and 11,034;
+- the formulas 6k, 2r + 6k and 2r + 6r + 6k + 1;
+- section 7's allowances (50,913 calls), 34 writes, 784 bank turns, and the orbit costs 269,824 / 538,594 / 5,396,480. | derived (as reconciliation; the per-request and setup prices are stated inputs) | `b20_checks.py` |
+| F6 | **The entropy appendix**, from the pinned phases (the same 512 inputs as Report 19):
+- 1,057 / 77 / 3 / 3 / 1 balanced tag subsets for one to five tests, with minimum private alternatives 16 / 16 / 48 / 48 / 64;
+- the unique two-test partition, with masses 122 / 120 / 134 / 136 and lag-2 excesses 26 / −4 / −18 / −4;
+- the release code and its decoder (a permutation of all 64 states);
+- no one-gate release survives both tests;
+- readers 15 and 60 are each fair but not jointly;
+- the refusal area 114/121. | derived | `b20_checks.py` |
+| F7 | The per-request and setup prices themselves (the native emission counts), and the historical Dwire and Blueprint 19 totals. | not rechecked (measured on emitted programs) | open |
 
 ## G. New results of this lane (J)
 
@@ -157,7 +170,7 @@ Section 10's bill, counted in the pinned `Seam.obl`:
 Nothing here stipulates a physical reference, an occurrence scheduler, a probability law or a Hilbert geometry. Where a reference or a record appears, it is marked **supplied**.
 
 **Open for this lane.**
-- E11 and F5: the m + 2 half of Report 19's parity repair, and the bank costs of Blueprint 20.
+- E11 and F7: the m + 2 half of Report 19's parity repair, and Blueprint 20's measured emission prices.
 - A signed structure that the fixtures themselves supply. Section K shows that resident uniformity leaves only two structures, and that neither makes the actual receipts valid parents.
 
 ## K. The native acceptance battery (second pass, Jan 1, 2027)

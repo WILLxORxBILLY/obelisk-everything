@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 fail=0
-for s in cover_replay native_comparator battery r19_tape enum5_check peer_checks ledger_check plates atlas; do
+for s in cover_replay native_comparator battery r19_tape enum5_check b20_checks peer_checks ledger_check plates atlas; do
   if python3 -I "$s.py" | diff -u "$s.log" - > /dev/null; then echo "SAME    $s.py"; else echo "CHANGED $s.py"; fail=1; fi
 done
 if node render_check.js | diff -u render_check.log - > /dev/null; then echo "SAME    render_check.js"; else echo "CHANGED render_check.js"; fail=1; fi

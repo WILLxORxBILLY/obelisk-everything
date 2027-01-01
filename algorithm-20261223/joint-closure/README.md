@@ -12,6 +12,7 @@ Agent-written, Jan 1, 2027, on `claude/obelisk-algorithm-walkthrough`. New work,
 | [native_comparator.py](native_comparator.py) · [log](native_comparator.log) · [data](native_comparator.json) | Generates the `.obl` fixtures in [native/](native/) and runs them through `../checks/obl_eval2.py`. It checks every native column against the exact arithmetic, and computes the compiler obligation (Report 19, theorem 19.1) |
 | [r19_tape.py](r19_tape.py) · [log](r19_tape.log) | Report 19's 512-phase figures, rechecked from its pinned inputs |
 | [enum5.c](enum5.c) · [enum5_check.py](enum5_check.py) · [log](enum5_check.log) | Exhaustive C search over all five-turn words for Report 19's transport (needs gcc) |
+| [b20_checks.py](b20_checks.py) · [log](b20_checks.log) | Blueprint 20: the bill reconciled from its own prices, and the entropy appendix rechecked |
 | [peer_checks.py](peer_checks.py) · [log](peer_checks.log) | Report 19 and Blueprint 20 claims that follow from their stated structure |
 | [battery.py](battery.py) · [log](battery.log) · [data](battery.json) | The native acceptance battery: the rank-eight square, PairFold, rank six, and the 512-phase transport, tested against the independent four-mark model; signed structures; `native/Square8.obl` |
 | [ledger_check.py](ledger_check.py) · [log](ledger_check.log) | Checks each quote of the ledger against its pinned git object or zip member |
