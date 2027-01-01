@@ -17,19 +17,20 @@ All about lengths is in the added formulation, for weak news. Whether to keep th
 1. **Nothing has to be least. The way with the least squares is the mean of all ways.** Say that a gap is a count of alike pieces, and that each piece goes one way or the other. Take all ways that fit what is told and what the law asks. Count each once. Their mean is the way with the least sum of squared gaps, and only that one. [Lean: `mean_is_least`]
 2. **Then far does not count, and that is no demand either.** Over all ways two different gaps have nothing to do with each other, however near or far they are. [Lean: `two_readings`] So "only those two", said of prices (run 80), is not needed. Nor is its open number.
 3. **The price has a meaning: it is the number of ways.** The fewer ways, the dearer. It adds over the gaps one by one. [Lean: `price_adds`] The more even, the more ways. [Lean: `even_is_commonest`]
-4. **So what was three demands and a bridge is now one statement about what a gap is,** and "all of it, each once":
+4. **So what was three demands and a bridge is now two statements:**
    - **H-pieces:** a gap is a count of alike pieces that go one way or the other, as many for each link.
+   - **Each way once:** all ways of settling are there, and each counts once. **Corrected:** I first called this "all of it" (H-all). The framework session is right that it is not. H-all says which pairs of things get compared. This puts one weight on each way, and that is a measure. It is supplied.
 5. **It can fail.** A single way is not the mean. It strays from it by about the root of the number of pieces. So each cut brings noise. The old demand had none.
 
 ---
 
 ## 1. All ways, each once
 
-A **way** says for each piece of each gap which way it goes. N pieces for each of m gaps make 2^(N m) ways. All are there ("all of it"), and the law can not tell alike pieces apart, so each counts once (run 74).
+A **way** says for each piece of each gap which way it goes. N pieces for each of m gaps make 2^(N m) ways. Say that all are there, and that each counts once. (That is supplied. Run 74 forces an even measure only where a law moves things about and can not tell them apart, and no law moves ways about here.)
 
 **Two different gaps have nothing to do with each other.** Sum their product over all ways: it is 0. And each gap has the same mean square, N. [Lean: `two_readings`, every number of gaps and pieces] In the register's own words: to know one piece tells nothing of another. And told that two pieces differ, one still does not know which went which way. [.obl: G7]
 
-Now something is told. The told lengths, the law at the new places, and that gaps come from lengths: all of these are sums of gaps with fixed numbers. Write A g for what is told of g.
+Now something is told. The told lengths, the law at the new places, and that gaps come from lengths: all of these are sums of gaps with fixed numbers. (That gaps come from lengths is so to first order: then the identities of the gaps are such sums too. The theorem holds for any such sums, so it does not matter that one counts first and asks for the identities after.) Write A g for what is told of g.
 
 > **Theorem.** Let the mean of all ways that tell t be a sum in t. Then it is the way with the least squares among all that tell t, and the only one. [Lean: `mean_is_least`]
 
@@ -46,7 +47,7 @@ Nothing in it asks for a least. It uses that over all ways different gaps have n
 | 1,000 | 100 | 0.02 % |
 | 1,000 | 600 (strong) | 0.63 % |
 
-[Program: `allways.lean`, a net of six links, every way counted]
+[Program: `allways.lean`, a net of six links, every way counted. The framework session counted another case by itself, g1 + 2 g2 = t: off by 0.48 % with 20 pieces, 0.048 % with 200, 0.005 % with 2,000.]
 
 ## 2. The price is a count
 
@@ -65,7 +66,7 @@ So the "price" of run 75 to 80 was the rarity of a way. The commonest way is the
 | b / a, an open number | It is 0 |
 | News adds, for weak news | Forced (run 80), and used here |
 | | **H-pieces:** a gap is a count of alike pieces, one way or the other |
-| | **All ways are there, each once:** H-all, and no names |
+| | **Each way once:** all ways are there, and each counts once. A measure, and not H-all |
 
 **Is H-pieces forced?** Not by the core alone, for the core has no lengths. But the core has only bits. The one way to make a number there is to count. So if a gap is to be anything in the register, it is a count. [Mine] By D7 that is the least that one can add: it makes a gap by construction.
 
@@ -96,6 +97,7 @@ So with this ground a cut is not quiet. On top of the least gap each new link ge
 
 - That a gap is a count of pieces. It is the one new statement.
 - What the pieces are.
+- That each way counts once. If the pieces were things of the register, "each way once" might become "each thing once". That is the way in for the next run.
 - That the world follows the mean. If all ways are there, one who sees one way sees the mean and a stray. Which way one sees is not said here. That is the same open question as in the framework session's audit: which class of things an experience reads.
 - That the mean is a sum in t, for a general net and strong news. It is off a little (section 1).
 - All is for weak news, to first order, in the added formulation. The lengths and their law are not derived.
