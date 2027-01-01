@@ -2,6 +2,8 @@
 
 [Previous study](../README.md) · [Verification](../INDEX.md) · [December 21 sources](../PROVENANCE.md)
 
+[Report 23 · What can the next legal comparison distinguish?](dynamic23/REPORT.md) · [Moving actor](dynamic23/MOVING.md) · [Uniform transducer](dynamic23/STREAM.md) · [Interactive atlas](dynamic23/explorer.html) · [Verification](dynamic23/README.md)
+
 [Report 22 · A four-bit record that updates itself](controller22/REPORT.md) · [Joint cost](controller22/COMPILER.md) · [Flags](controller22/FLAGS.md) · [Interactive atlas](controller22/explorer.html) · [Verification](controller22/README.md)
 
 [Report 21 · When can a record compute its own future?](closure21/REPORT.md) · [Verification](closure21/README.md) · [Five cases](closure21/Five.obl) · [Prefix theorem](closure21/PREFIX.md) · [Clocks](closure21/CLOCKS.md) · [Atlas](closure21/atlas.html)
