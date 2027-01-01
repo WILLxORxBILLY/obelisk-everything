@@ -1,0 +1,27 @@
+# Reading a return
+
+## What the solids encode
+
+The [atlas](atlas.html) recomputes both prefixes and lets you choose any starting guard. In the top view at 75 calls the six marked rows and six marked columns form a square array with gaps. Its binary rank is one. Select a panel guard. The final mask is zero even when the final sign is negative. Select the off-orbit control. One column of that very same matrix now leaves the radical mask behind. The off-orbit control has no status as a granted observation.
+
+The [A](A.step) and [B](B.step) CAD models extrude the binary sections of $X$. For a maximal consecutive run $a,\ldots,b$ of ones at row $i$, column $j$, [cad.py](cad.py) places a box centered laterally at $(4j,4i)$, width 3.2 on both axes, vertical interval $[a-1,b]$. Slice halfway through a unit band to avoid boundary ambiguity. The checked STEP compounds contain 184 and 180 valid solids, with 2,485 and 2,612 occupied cells. Lengths are drawing units. The WebGL view takes time up, centers the object and clips it to a selected prefix. Colors distinguish diagonal entries and through-runs at the current section.
+
+The [traffic plate](traffic.svg) shows dimension 24. For [23 growing examples](tail.json) through dimension 520, [the constructor](tail.py) actually routes three nontrivial translated directions through the core, expands all seven factors and tests every row of the final matrix. The longest word here has 797,233 calls against a compulsory 131,841. These are construction costs and lower bounds for that family. No optimality of the construction is assumed. The first 17 examples include every letter for browser replay. The heat map averages samples at subpixel widths. The scrubber and CSV use exact integer states.
+
+## What is purchased by the last direction?
+
+There is a conditional consequence for the [shared-reference grant theorem](https://github.com/WILLxORxBILLY/obelisk-everything/blob/9482c83c9a6ad3cfd634c27f2df10d38a773f95f/new/joint-acquisition-frontier/SHARED-REFERENCE-GRANTS-20270101.md#L3-L16). Work on the full even-dimensional binary guard space $U=\operatorname{im}\Gamma$ in the nonbipartite core case with live set $U$ minus zero. Extend zero-constant loop signs by zero. Let the quadratic demand have polar form $\beta(\Gamma x,\Gamma z)=x^t\Gamma z$. Its inverse pairs covectors $a,\ell$ by $a^t\Gamma\ell$. Therefore
+$$
+ T((a\cdot y)(\ell\cdot y))=\beta^{-1}(a,\ell).
+$$
+For a fixed nonzero reference $a$ suppose the supplier can grant only final products sharing that reference, each synthesized as a sum of loop columns individually of price at most $L$. The consumer has free affine reads and receives just those finished products. Up to the first trace-one relation, excluding that relation itself, the consumer still needs $\dim(U)/2$ paid products. After the trace-zero span and one trace-one column are available, the supplier can give a paired product, cutting the price by exactly one. This follows from the peer theorem, including its lower bound for arbitrary product cascades. The demand and the full-cube contract are essential.
+
+In both examples the drop is exactly **four to three at 75**. The cost cap is per loop in a synthesis. The raw 75-call sign need not itself be a factored grant. Giving the consumer every intermediate sign changes the answer. In a symplectic basis the demand is a sum of four paired products modulo affine terms and has trace zero. The unrestricted consumer could therefore synthesize it with no further product once the trace-zero span was available, by 40 calls per loop. There is no contradiction. What passes through the interface matters.
+
+## Evidence and boundaries
+
+The word convention follows the [joint normal form](https://github.com/WILLxORxBILLY/obelisk-everything/blob/e0bec729ef48cdebdecca142ad4bb9af8d9504c7/new/joint-acquisition-frontier/GUARDED-WORD-NORMAL-FORM-20270101.md#L3-L22) and [subset kernel](https://github.com/WILLxORxBILLY/obelisk-everything/blob/986a078bcdcce356377cf79030f1ba26130b0a1c/new/joint-acquisition-frontier/GUARDED-SUBSET-KERNEL-20270101.md#L3-L18). The ambient trace and parity identities and the original example come from [Checkpoint 16](../16/Frontier.md). The saturation argument, family, cost bounds and finite search are deductions here. Binary transvections, symplectic frames, breadth-first search, root diagrams and quadratic rank methods are established tools. No publication priority is asserted.
+
+[Lean](Law.lean) checks the seven-square entry, the potential arithmetic under the one-step premise, the two lengths, panel results, panel Gram matrices and residuals for every guard. The general graph reduction, combinatorial potential argument and exhaustive search are written or computational results outside Lean.
+
+[Native](Witness.obl) multiplies the selected hits in two independent five-slot word charts. The declared port table is A. The product charts are built from words directly for A and B. [Emission](emit.py) specializes the hit lists from the binary replay. Force compares against the expected readings, derive rejects recovery from a constant, and one cross-panel implication fails. Each judgment is separately inverted in the [rebuild](native.py). The [Lean certificate](Witness.cert.lean) uses the pinned comparison stand-in and the inherited removal of the unused unavailable StandardComplexity import. Neither these checks nor the rendered trajectories authenticate the source, provide a common reference, schedule a repeated occurrence or implement the final observation.
