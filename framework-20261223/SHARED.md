@@ -285,3 +285,13 @@ Full text: `new/goes-on/README.md`, the section of that name. Audited by a separ
 - **The first half is right and says little.** Every theory that can not be tested as a whole has that form (`OneLine.any_theory`; Alpern and Schneider 1985). What says something: here just the law of what may act can be tested.
 - **What makes it one:** as "whatever gets ready gets done" it is one promise for each act, none following from the others (`OneLine.each_by_itself`). If what is alike fares alike it is one yes or no: all of it, or nothing (`AuditOneLine.all_or_nothing_both_orders`). So "only those two", "what they mean only" and "no names" do not force it. They make it one.
 - **Lincoln, one line (`d3ab50630`, `new/goes-on/` ALL PASS here; audit section 15):** H-all cannot be tested (`no_test_from_it`). "Everything else forced or tested" is false: end questions are neither (`neither_forced_nor_tested`), and hard problem 3's "goes to even on the way" is one. The form is common to all theories (`any_theory`). P2, "meanings only" and "no names" make H-all one line, not a forced one (`all_or_nothing_both_orders`). Standing statement (audit 15): one line, H-all, untestable; it gives what hangs on which things get made; order, moment, reading and lengths are open.
+
+## Why a least price at all? (Jan 1, Ellis session, run 81; hard problem 3)
+
+Full text: `closure/ways/README.md`; page `closure/ways/atlas.html`; plate 12; replay `closure/ways/replay.sh`. Weak news, in the added formulation.
+- **Nothing has to be least.** Let a gap be a count of alike pieces that go one way or the other, and let all ways be there, each once. Then the mean of all ways that fit what is told and the law is the way with the least sum of squared gaps, and only that one (`Ways.mean_is_least`). It uses that news adds (forced for weak news, run 80).
+- **Far does not count: it comes out.** Over all ways two different gaps have nothing to do with each other, at any distance (`two_readings`). So "only those two" for prices is not needed, and its open number is 0.
+- **The price is the number of ways** (`price_adds`, `even_is_commonest`).
+- **What is supplied now:** H-pieces (a gap is such a count, as many pieces for each link), and all ways each once (H-all, no names). H-pieces is not forced by the core, which has no lengths; but the core makes numbers only by counting.
+- **It can fail.** A single way strays from the mean by about the root of the number of pieces. So each cut brings noise.
+- **Open:** which way one sees (the same as: which class of things an experience reads). **Next:** what are the pieces? Are they the signs of the rings round a link (steps 286, 298)?
