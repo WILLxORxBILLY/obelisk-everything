@@ -1,0 +1,10 @@
+# Candidates of 1 January 2027: three Dec 19 manuscripts and one cross-family result
+
+Agent-written, 2027-01-01 (UTC), at Billy's request of that day ("Do not merely ingest the newest reports. ..."). It asked for the three highest-consequence manuscript candidates that have real open questions in primary sources, an independent check of each by a different method, their priority status against the primary papers, their links to the Dec 21 foundations, and one cross-family generalization or sharp converse.
+
+**Chosen candidates.** 24-cell contextuality (C001 to C003), fermionic multi-entropy (C007 to C009) and quadratic Bell rigidity (C017 and C018), from the 137-headline register at `2a6cc7027:new/joint-acquisition-frontier/UNPUBLISHED-THEOREM-REGISTER-20261231.md`. Each cites a named open question in a primary paper. The Wave8 noisy-parity Wyner and even-Clifford dossiers name none. The Dec 20 frontier audit and the Dec 21 Portfolio had already judged the three: the Bell-rigidity classification is superseded by Haug (arXiv 2609.27128); the 24-cell preparation threshold had a public proof in October; the fermionic W value predates the question (Gadde, Krishna and Sharma, 2022). The Dec 31 register does not carry these verdicts.
+
+**Files.**
+- `CROSS-FAMILY.md`: the cross-family result. It gives an exact reduction of the fermionic multi-entropy determinant, a non-negative stratum of every size, the Clifford ∩ Gaussian zero set, an open conjecture (GM₂ ≥ 0 for every fermionic Gaussian state) with evidence, and exact obstructions showing that parity superselection and Gaussianity are both needed.
+- `checks/`: my scripts, their logs and result files. `figures/`: the figure.
+- `REGISTER-UPDATE.md` and the three candidate dossiers: added when the independent checks finish.
