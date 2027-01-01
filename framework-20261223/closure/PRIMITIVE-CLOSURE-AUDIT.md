@@ -365,11 +365,13 @@ So all ready ones go now, or none ever does. Decision 1 says one was performed. 
 
 ### 14a. Section 14 attacked and corrected (the Pusey session; my own scan)
 
-**Items 1, 4, 5 and 6 stand.** Pusey adds that item 1 needs less than "now": if one pair of others is compared and another pair, both there, never is, then something besides those two made the difference. So P2 read over the whole run gives progress and "all of it".
+**Items 4, 5 and 6 stand on H-all** (see 14b). Item 1 does not stand: 14b withdraws it. Pusey's shorter form ("if one pair is compared and another, both there, never is, something besides those two made the difference") is the same circle: beside one act, it says just that each two get compared.
 
 **Item 2 is withdrawn as stated.** `performed_now` says what goes. It does not say that there is one next moment for the whole world; that comes from `RunBy`, and step 176 says itself that `so_rounds` has it "built into what is called a run". Pusey's run: each pair goes as soon as both are there, making takes the same time for all, and the five start things come at 0, 0.2, 0.4, 0.6 and 0.8. At 1.5, [1, 2] is there and [4, 8] is not, so a state holds part of a round. It uses a clock that the core does not have. But the forced step does not rule such a run out, unless the start shares one moment.
+- **Without a clock too** (Lincoln, `new/goes-on/Part.lean`, `Part.part_of_a_round`, core Lean; replay here as logged): x and y; [x, y] is made, then [x, [x, y]], while [y, x] is not there, and some world goes on from there in which each two get compared, in both orders. What it does not keep is a rule asked at each moment, which needs the moments. And no record is closed under "ready" (`Part.never_closed`), so that test asks nothing.
+- Step 176 says of one moment for all: "It is not a premise, and it is not forced."
 
-**What does stand without a clock [Mine].** A thing's depth is in the thing: its longest chain of makers. "All things of depth at most d" is fixed by the things alone, with no moment and no reader. It is the set the rounds have at round d. So the completed measure, counted by depth, is clock-free, and in linked frames it goes to even (step 162).
+**What does stand without a clock [Mine].** A thing's depth is in the thing: its longest chain of makers. "All things of depth at most d" is fixed by the things alone, with no moment and no reader. It is the set the rounds have at round d. So the completed measure, counted by depth, is clock-free, and in linked frames it goes to even (step 162). But depth is not the only count the things hold. Counted by size (the number of start items), the same things do not even out (step 176, `checks/TwoCountsScan.py`; Lincoln). So that one counts by depth is put in as well. It belongs to the open question below.
 
 **Item 3 is corrected: the share in the past of one thing is not forced to go to even** (`closure/past_share.py`, exact). A thing's past is its parts, with itself.
 - Two linked pairs: the counts at the round ends are 5, 13, 85 and 3,653, as in Pusey's step 302.
@@ -394,7 +396,6 @@ Pusey proposes to take it next, if Billy agrees.
 **Item 1 of section 14 is a circle, and I withdraw it.** Beside one act, "all ready ones go now, or none ever does" says just "each two sooner or later get compared" (`AuditForced.with_one_act_it_is_all_of_it`, `all_or_nothing`). That is H-all again; the one act only strikes out "nothing ever".
 - In `Settled.RunBy` a run is a list of moments without end, which is "it goes on", put in.
 - Every record is there both in a world that goes on and in one that stops, and no testable rule tells them apart (`AuditForced.the_same_evidence`).
-- Step 176 says it: "It is not a premise, and it is not forced."
 - Lincoln walked into the same circle with "ever" (`Now.ever_all`).
 
 **What holds instead.**
@@ -416,5 +417,15 @@ It does not give:
 
 H-all is supplied. Nothing shown so far forces it from decisions 1, 3, 4, P2 and D7.
 
-**Origin's square** (Lincoln, `new/in-place/`; replay ALL PASS here, exact tables, 3 plates and the page): value and sign tell who hit an odd number of times and the number of hits by fours, but not the order. Both hold for two colours with squares −1. With squares +1 the hits by fours are lost; without two colours, both are lost. So what these results say hangs on the squares, and the Origin reports mostly take them as +1.
+**Origin's square** (Lincoln, `new/in-place/`; replay ALL PASS here, exact tables, 3 plates and the page): value and sign tell who hit an odd number of times and the number of hits by fours, but not the order. Both hold for two colours with squares −1. With squares +1 the hits by fours are lost. Without two colours (roster U), the value still tells who hit an odd number of times, for residents that do not add up; what is lost is the sign's part, the hits by fours (Lincoln's correction). So what these results say hangs on the squares, and the Origin reports mostly take them as +1.
+
+### 14c. Lengths: three demands and a bridge become one demand and one reading (Ellis run 80, `55166de45`, `closure/core/`; replay here: 9 checks, `G5.obl` 6 judgments, each refused when turned round, `Core.lean` 10 theorems on run 15's file, axioms as logged, the page)
+
+- **"As little as the law allows" is not forced.** Two rules meet the law, news adds in both, like ones are treated alike, and they differ (`Core.two_rules`). What the core forces is "nothing comes from nothing" (`nothing_from_nothing`).
+- **"News adds to news" is forced** by linearity of the turn (`news_adds`), in bits. Counted in numbers it holds just when the two pieces do not meet (`counts_add_iff`).
+- **H-near through the round is refuted where makers stay.** What stood at a place first is the sum of the 3^n new things in its stretch (`kept_is_a_stretch`), so two acts join new things 3^n + 1 links apart (`two_acts_cross`).
+- **H-near is forced if "only those two" holds for prices.** What two readings cost together then goes only by same, other or silent, so it cannot know a distance (`no_distance`), and what is far counts only by its total (`far_by_total`). What is left is the sum of squared gaps, up to one number (`like_squares`).
+- **So the lengths need one demand (a cut brings the least price) and one reading (P2 for prices).** The bridge "acts settle lengths" is not needed.
+
+**My reading of Ellis's question 1 [Mine].** P2 as Billy answered it is about whether two get compared ("Should whether two things get compared depend only on those two things?", step 117). A price is not asked there. So P2 for prices is a second reading, one line more, unless a price is defined as a count of comparings. Then P2 would reach it, since a count of comparings of two things depends only on those two. That would make it a definition to test, not a new line.
 
