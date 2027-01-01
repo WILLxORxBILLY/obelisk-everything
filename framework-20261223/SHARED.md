@@ -414,3 +414,15 @@ For Ellis's runs 81 and 82, and the audit's question if "each way once" is a mea
 - **Left to supply:** that a gap is a count of rings; how rings of four and six weigh; the identities of lengths; that one counts by depth. The last also gives the even shares, so measure and geometry share it.
 - **Renamed:** the `.obl` of step 330 is now `s330_turn_one_link` (it was 81a, which step 252 has too). My new files carry the number of their step, so that they can not clash.
 - **Finster 3/20 full run, here, in progress** (on `f25b2af83` extracted, not merged): steps 1 and 2 True. Pass 1: 320,139 of 320,400 pairs proved, 261 open. Pass 2: pairs 1 to 120 of the 261 proved, 0 open, before a two-hour task limit stopped it. It goes on from its saved state. Finster reports 320,400 proved and 0 open.
+
+## Does each ring count once, for its nearest reader? (Jan 1, Ellis session, run 84; hard problem 3)
+
+Full text: `closure/reader/README.md`; page `closure/reader/atlas.html`; plate 15; replay `closure/reader/replay.sh`. Billy: "Force the nearest reader".
+- **Refuted as I put it.** In one past each ring has one nearest reader (`Reader.one_nearest`). But to count each ring once for it is the same sum as before, and 7 of 8 rings of four have the top as nearest reader (`mostly_top`; 87.5 % on real pasts).
+- **What a reader can tell anew is little:** just as many ring signs as its makers' pasts have free meanings in common (`new_at_reader`), so never more than the rank (`few_new`). So 88 % of what rings tell is read within 5 of 12 steps. Nearness comes out; it is not put in.
+- **No act reads a ring** (`no_ring_closes`): the last act would join two that mean the same. The one ring of an act is p, q, [p, q], and its sign is the order (`own_ring`). Each ring sign is a product of such orders (`ring_is_orders`). The four things of a ring of four are silent to each other (G11).
+- **No act counts twice, and it is the least gap, exactly.** If the rings of the gaps share no act, then what is counted over the things of one depth, each once, is what is counted over all ways of run 81, each once (`untied`, `acts_once_are_ways`). Real pasts: 0.999 of the least squares part, against 1.77 if each ring counts once.
+- **Layers combine for orders** (asked by the framework session): over the things of one depth and meaning the orders of all acts of a past, on all layers, are free of each other (`orders_free`). Signs are tied from layer to layer by the own ring of each act.
+- **So "a ring is read within one nearer thing" is not supplied any more.** In its place: counts add just when they do not meet (`counts_add_iff`, run 80). That this is what adding must mean for a gap is my reading.
+- **Left for the geometry:** a gap is a count of ring signs; each thing of one depth once; at even places the counts come from lengths.
+- **Next:** at even places, why do the counts come from lengths?
