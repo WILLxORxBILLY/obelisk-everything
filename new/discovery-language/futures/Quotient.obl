@@ -1,0 +1,16 @@
+model Response {
+ port [x,y]
+ compare = [2,1]
+}
+read seen = [1, 0, 0]
+read span = [1, 1, 0]
+read cls = [0, 1, 2]
+read fresh = other(seen,span)
+read overlap = change(seen,span)
+prove covers([seen,span],cls)
+refute covers(seen,cls)
+refute covers(span,cls)
+prove covers(seen,overlap)
+prove force(span,1,seen,"free")
+form = derive([seen,span],fresh)
+prove derive([seen,span],fresh)
