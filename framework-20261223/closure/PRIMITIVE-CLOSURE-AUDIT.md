@@ -322,3 +322,42 @@ If it holds, S2 need not give up "only those two" in the sense of comparing with
 - A linked start where FCFS in shape form leaves some act waiting. `ready_is_done` says this cannot happen if the key classes are finite.
 - A reading of H-all as one comparing per pair, not two acts (Lincoln, `AuditTable.done_and_no_minus`). Then item 2 needs "both orders" stated separately.
 
+## 14. Forced, from the core (Jan 1, later; Billy: "the math and core primitives answer all questions, forcibly")
+
+Sections 11 to 13 asked what rule must be supplied for progress and for the order inside a round. Billy's word sends us back to what the core already forces. The chain proved it, in step 176. These sections did not use it.
+
+**The forced step (step 176, first road; `checks/Settled.lean`, `performed_now`, no axioms; rechecked in this folder's run before):** whether u with v is performed now can depend on nothing:
+- not on what they mean: a turn carries any two others to any two others (decision 3, no names);
+- not on how they were made or how long they waited (decision 4, P1);
+- not on what else is there (P2, "only those two");
+- not on a coin or a clock: D7 allows chance only "as an explicit seed in the record", and a seed is a third thing beside the two, which P2 forbids.
+
+So all ready ones go now, or none ever does. Decision 1 says one was performed. So **all ready ones go, in every situation.**
+
+**What follows, forcibly [Mine, from the cited, rechecked parts]:**
+1. **Progress is forced.**
+   - New ready pairs appear after every act (`Happen.always_left`: something is always left), and by the forced step they go.
+   - So "it goes on" (S1) is a consequence of decisions 1, 3, 4, P2 and D7. It is not an added line.
+   - This does not contradict Lincoln's `no_evidence_forces_a_next`: the forced step is not a testable rule on records. It is the law's own decision, which the premises leave no room to withhold.
+2. **The states of the world are the ends of rounds.** After a situation, all that was ready in it is done. So no state holds part of a round without the rest. An order inside a round is not in any state.
+   - The things agree: they hold only "a part comes before the whole" (`before_is_part`).
+   - Any two runs that leave nothing out make the same things (`same_things`).
+3. **So the experienced measure is the completed measure at the round ends.**
+   - The swings of sections 11 and 12 are in states the forced law never makes.
+   - In linked frames the shares go to even (step 162; Entropy 37 section 1).
+   - On one pair and its copies they swing for ever, the one exception, as step 162 says.
+   - No order rule needs to be supplied. FCFS and the shape order (steps 294 to 314) refine a present that the forced law does not have.
+4. **"All of it" is forced** (all ready ones go), in every run, with both orders of each two. So the native minus is forced (Lincoln, `Both.all_brings_it`).
+5. **The sign is a held fact:** [x, y] and [y, x] are held, mean the same and have opposite words, which is a set adding up to nothing (step 286). It needs no supplied reference.
+6. **"Only those two" is kept:** it is a premise of the forced step, not a price.
+
+**So sections 11 to 13 change.**
+- Section 11: the growing register's "not derived" holds only for orders that one act at a time puts in. The forced law does not put them in.
+- Section 12: rule (d) is not needed.
+- Section 13: S1 and S2 are not supplied. S1 is forced, and S2 is replaced by the forced rounds.
+
+**What is still open, as I read it.**
+- **Lincoln's note on step 176** (`Now176.again_at_every_beat`, `rounds_say_more`) says that one common moment for all is built into what a run is. I read the forced step as fixing the states (all ready done together), not a clock. This is the point to attack.
+- **The lengths and geometry** (the Ellis chain), which the register does not reach.
+- **Finster's price κ,** which is outside the register.
+
