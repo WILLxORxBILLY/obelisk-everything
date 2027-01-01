@@ -6,7 +6,9 @@ In the signed product bank of [the local theorem](Return.md), let both side dept
 $$
  Z=\begin{cases}1&E\ge w,\\ w E+t\sqrt{1-E^2}&E<w,\end{cases}
  \quad c_*=\frac{2t}{E+\sqrt{E^2+8t^2}},
- \quad z=\min\{Z,\sqrt{1-c_*^2}\},\quad p=E+t\sqrt{1-z^2}.
+ $$
+$$
+ z=\min\{Z,\sqrt{1-c_*^2}\},\quad p=E+t\sqrt{1-z^2}.
 $$
 Then the criterion is
 $$

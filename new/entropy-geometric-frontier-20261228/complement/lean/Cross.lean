@@ -23,6 +23,58 @@ theorem return_middle (k : ℝ) (A B C : E) :
     K k (K k A B) (K k B C) = scale (gain k A B C) B := by
   ext <;> simp only [K, gain, scale] <;> ring
 
+def pair (A B : E) := A.d*B.d-A.x*B.x-A.z*B.z
+
+theorem first_projection (k : ℝ) (A B H : E) :
+    K k (K k A B) H =
+    ⟨k^2*(pair A H * B.d - pair B H * A.d),
+     k^2*(pair A H * B.x - pair B H * A.x),
+     k^2*(pair A H * B.z - pair B H * A.z)⟩ := by
+  ext <;> simp only [pair,K] <;> ring
+
+theorem first_repair_iff (k : ℝ) (A B H : E) (hb : B.d ≠ 0) :
+    K k (K k A B) H = B ↔ pair B H = 0 ∧ k^2 * pair A H = 1 := by
+  have h : pair (K k (K k A B) H) H = 0 := by simp only [pair,K]; ring
+  rw [first_projection] at h ⊢
+  constructor
+  · intro e
+    rw [e] at h
+    refine ⟨h, mul_right_cancel₀ hb ?_⟩
+    have v := congrArg E.d e
+    simp only [h,zero_mul,sub_zero] at v
+    rw [one_mul,mul_assoc]
+    exact v
+  · rintro ⟨b,a⟩
+    ext <;> simp only [b,zero_mul,sub_zero,← mul_assoc,a,one_mul]
+
+theorem double_repair_gain (k : ℝ) (A B C : E) :
+    gain k A B C = k^2 * pair A (K k B C) := by
+  simp only [gain,K,pair]; ring
+
+theorem gain_squared (k : ℝ) (A B C : E) :
+    gain k A (K k (K k A B) (K k B C)) C = (gain k A B C)^2 := by
+  rw [return_middle]
+  simp only [gain,scale]
+  ring
+
+theorem positive_injective (k : ℝ) (A B C Y : E)
+    (bp : 0 < gain k A B C) (yp : 0 < gain k A Y C)
+    (e : K k (K k A B) (K k B C) = K k (K k A Y) (K k Y C)) : B = Y := by
+  have h := gain_squared k A B C
+  rw [e, gain_squared] at h
+  have he : gain k A Y C = gain k A B C := by nlinarith
+  rw [return_middle,return_middle,he] at e
+  ext
+  · exact mul_left_cancel₀ bp.ne' (congrArg E.d e)
+  · exact mul_left_cancel₀ bp.ne' (congrArg E.x e)
+  · exact mul_left_cancel₀ bp.ne' (congrArg E.z e)
+
+theorem paired_excess (p q u v w x : ℝ) :
+    q*u + (p-q)*v + (p-q)*w + (1-2*p+q)*x -
+    (p^2*u+p*(1-p)*v+p*(1-p)*w+(1-p)^2*x) =
+    (u-v-w+x)*((q-(p-q)-(p-q)+(1-2*p+q))-(2*p-1)^2)/4 := by
+  ring
+
 theorem middle_scale (k s : ℝ) (A B C : E) :
     K k (K k A (scale s B)) (K k (scale s B) C) =
       scale (gain k A B C * s^2) B := by
@@ -179,3 +231,9 @@ end R46
 #print axioms R46.unit_gain_limit
 #print axioms R46.raw_bound
 #print axioms R46.counted_bound
+#print axioms R46.first_projection
+#print axioms R46.first_repair_iff
+#print axioms R46.double_repair_gain
+#print axioms R46.gain_squared
+#print axioms R46.positive_injective
+#print axioms R46.paired_excess

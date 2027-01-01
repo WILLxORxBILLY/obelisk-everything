@@ -30,7 +30,9 @@ Indeed the result is perpendicular to $C$. Substituting $C=(v,tv,q)$ into the li
 
 For every $0<d\le r\le1$ the following construction works in the real generated bank. It also works on the extended disk. Set
 $$
- a=1/(2k),\quad h=a/(2k),\quad y=\sqrt{1-h^2},\qquad
+ a=1/(2k),\quad h=a/(2k),\quad y=\sqrt{1-h^2},
+$$
+$$
  A=(ay,-ah,ay),\quad C=(v,tv,-v),\quad v=\frac1{k^2a(2y+th)} .
 $$
 $A$ is a first cross with radius $a$ and the exact first-shell slope $y$. The first contact has $u=ry/2,\ p=r(y+th)/2$. It is positive and exterior for $t>0$, on the cone for $t=0$, and capped since $t^2y^2+(y+th)^2\le1+(1+1/16)^2<4$. For $C$ the defect is $t^2v^2$ and squared radius at most $2/(k^2 y^2)<1-1/(4k^2)$. It therefore fits the [two-level inverse](../native/README.md#recovering-the-frontier). The pairing equalities follow by substitution. This proves generation without division of a constructed output by its length. Both depths are below the unit leaf depth. If either also has to be below $d$, impose that extra inequality on the line test.
@@ -72,3 +74,21 @@ $$
 Their exterior test follows from $y+th\ge y$. The line test gives the required return. This proves optimal maximum generation level of the auxiliary inputs. It uses an algebraic root to **choose real leaves**, with no assertion of a native selector acquiring them.
 
 At zero slope $r_0=1/(2k^3)$ and on the cone $r_0=2/(3\sqrt3 k^3)$. Below the threshold, two contacts with a single use remain possible while double use fails. A small coefficient is not interchangeable with a large coefficient on the same ray.
+
+## A single comparison of the two return experiments
+
+The relation between the wirings is exact. Expansion gives
+$$
+ K(K(A,B),H)=k^2\big([A,H]B-[B,H]A\big).
+$$
+Thus the same **one-use** repair has to lie on $B^\perp$ and on the affine plane $[A,H]=1/k^2$. Double use adds exactly the obligation to **generate H through B itself**. Since $K(B,\cdot)$ has image $B^\perp$ and kernel the line of B, every algebraic solution H lifts to a whole line of candidate inputs $C_0+\lambda B$. The linear facts follow by the ordinary three minor equations for proportionality and rank two. What can fail is intersection with the actual jointly usable menu, including its cap, construction history and depth. This obstruction applies at every bank size. In the disk example it is exactly the two depth inequalities of [the price theorem](Depth.md).
+
+For fixed A and H with the correct pairing, the one-use operation is a projection onto $H^\perp$ along A. It preserves every admitted target in that plane. For fixed A and C put $\ell(B)=k^2[A,K(B,C)]$. The double-use map is $B\mapsto\ell(B)B$. It preserves every legal target on $\ell(B)=1$ with legal intermediates. In particular no fixed pair can serve two different positive scales on the same ray. On a finite list of $m$ such scales with an available repair at each, a record controlling one fixed double pair per answer requires exactly $m$ classes, attained by remembering the scale index. This is a cover lower bound even with many possible actions per scale. A single-use pair that works at the largest scale works at every smaller positive scale, provided the same sides are available. The first intermediate just shrinks by the same factor.
+
+## Does the repair preserve the input?
+
+For a fixed applied pair and retention of the result alone, the one-use projection identifies exactly those inputs differing by a multiple of A. A reversible implementation on a finite admitted domain must additionally separate each such fibre. A hidden alphabet of size the largest fibre is necessary and sufficient for an injective encoding, by distinct local indices. This is a capacity statement. It produces no allowed inverse word.
+
+The double map, in contrast, is injective wherever both initial and final depths are positive. For output Y one has $\ell(Y)=\ell(B)^2$ and the positive root recovers the multiplier uniquely. The paired intermediate map also separates inputs, since independent A and C have disjoint kernel lines apart from zero. Dependence of A and C would make the multiplier zero. These inverses are mathematical tests only. No square-root gate or copying step is granted. A varying chosen action has to be included in the joint test. A key that identifies the action can carry information itself.
+
+On a fixed finite invariant population an injective total map permutes it. On every cycle of this fixed double map the multiplier squares at each step. Positivity then forces multiplier one at every point. Thus **finite recurrence for a single fixed pair is equivalent to pointwise exact return** under the positive legal tests. This is the finite permutation boundary of Algorithm 1.13. A varying sequence of contacts is a different action. No common positive inner product is needed for the calculation.

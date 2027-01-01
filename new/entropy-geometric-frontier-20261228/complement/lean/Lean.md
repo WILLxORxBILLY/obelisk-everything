@@ -1,10 +1,12 @@
 # What the proof checker establishes
 
-Run `bash replay.sh | diff -u lean.log -` here with Lean 4.36.0 and MATHLIB pointing to a prepared Mathlib checkout at fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The [driver](replay.sh) checks all 40 explicit theorem statements, treats warnings as errors, lists the axioms of each and rejects placeholders and compiler shortcuts. The [record](lean.log) includes hashes.
+Run `bash replay.sh | diff -u lean.log -` here with Lean 4.36.0 and MATHLIB pointing to a prepared Mathlib checkout at fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The [driver](replay.sh) checks all 46 explicit theorem statements, treats warnings as errors, lists the axioms of each and rejects placeholders and compiler shortcuts. The [record](lean.log) includes hashes.
 
 ## Real coefficients
 
-[Cross.lean](Cross.lean) proves the signed determinant formula, scale equation and exact criterion for every nonzero middle. Align the middle with $(d,r,0)$ for $r>0$. The two incident results have the form $(u,du/r,p)$ and $(v,dv/r,q)$. Their separate cap conditions and $k(pv-uq)=r$ test exact return. The disk calculation includes the missing orientation and exterior conditions and shows that return to a disk target fails strict positive depth. The separate `witness` identity proves the proposed two-use return $K(K(A,B),C)=B$ with $B=(tr,r,0)$, $A=(ay,-ah,ay)$ and $C=(v,tv,-v)$ under $k^2a(2y+th)v=1$. Construction and permission to use these factors are separate obligations.
+[Cross.lean](Cross.lean) proves the signed determinant formula, scale equation and exact criterion for every nonzero middle. Align the middle with $(d,r,0)$ for $r>0$. The two incident results have the form $(u,du/r,p)$ and $(v,dv/r,q)$. Their separate cap conditions and $k(pv-uq)=r$ test exact return. The disk calculation includes the missing orientation and exterior conditions and shows that return to a disk target fails strict positive depth. The separate `witness` identity proves the proposed one-use return with two gates $K(K(A,B),C)=B$ with $B=(tr,r,0)$, $A=(ay,-ah,ay)$ and $C=(v,tv,-v)$ under $k^2a(2y+th)v=1$. Construction and permission to use these factors are separate obligations.
+
+The proofs also check the one-use projection and its repair equivalence, the gain functional for the two wirings, squaring under repetition, injectivity for positive gains and the two-shift covariance expansion in [the alignment theorem](../Alignment.md).
 
 For unit triples the cap is derived algebraically. The gain bound for the two fitted incident arcs holds at all $k\ge1$ with $4k^2m^2=4k^2-1$ and $m\ge0$. Both the raw and counted constants are checked. The hypotheses concern incident unit arcs before any rescaling.
 

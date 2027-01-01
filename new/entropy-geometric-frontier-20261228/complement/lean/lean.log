@@ -1,6 +1,6 @@
 fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-6dc6fc588967da8b1d634f076212d3a4540c20cf1954ddff41c33c16b54e62a5  Cross.lean
+08f9a4947d9c043a319700b43a254c6560ad040d2d222cc385bd4146fa4d71aa  Cross.lean
 lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Cross.olean Cross.lean
 'R46.return_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'R46.middle_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -19,7 +19,13 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o C
 'R46.unit_gain_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'R46.raw_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'R46.counted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-17 theorems in Cross
+'R46.first_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R46.first_repair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R46.double_repair_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R46.gain_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R46.positive_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R46.paired_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+23 theorems in Cross
 2989098f0d034e101b623a14c15228f1e8384b1094d3ce19baeb381f830482ff  Dyadic.lean
 lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Dyadic.olean Dyadic.lean
 'R46.S_int' depends on axioms: [propext, Classical.choice, Quot.sound]
