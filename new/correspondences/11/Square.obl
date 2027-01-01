@@ -1,0 +1,59 @@
+model Square { case [clockwise,counter]
+ port [left,aux,blind,e0,e1,e2,e3,e4,e5,e6,e7,u0,u1,u2,u3,u4,u5,u6,u7,v1,v2,v4,v8,v16,v32,v64,v128]
+ compare = [[0,1,0,0,1,1,0,1,1,1,0,0,1,1,0,1,1,1,0,0,1,1,0,1,1,1,0],[1,0,1,1,1,1,1,1,1,0,0,1,1,1,1,1,1,0,0,1,1,1,1,1,1,0,0],[0,1,0,0,1,1,0,1,0,0,0,0,1,1,0,1,0,0,0,0,1,1,0,1,0,0,0],[0,1,0,0,1,1,0,1,0,0,0,0,1,1,0,1,0,0,0,0,1,1,0,1,0,0,0],[1,1,1,1,0,0,1,0,1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0,1,0,0],[1,1,1,1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0],[0,1,0,0,1,1,0,0,0,0,1,0,1,1,0,0,0,0,1,0,1,1,0,0,0,0,1],[1,1,1,1,0,0,0,0,1,1,0,0,1,1,1,0,1,1,0,1,0,0,0,0,1,1,0],[1,1,0,0,1,0,0,1,0,0,1,1,0,1,1,1,0,0,1,0,1,0,0,1,0,0,1],[1,0,0,0,0,1,0,1,0,0,1,1,1,0,1,1,0,0,1,0,0,1,0,1,0,0,1],[0,0,0,0,0,0,1,0,1,1,0,1,1,1,0,0,1,1,0,0,0,0,1,0,1,1,0],[0,1,0,0,1,1,0,0,1,1,1,0,1,1,0,0,1,1,1,0,1,1,0,0,1,1,1],[1,1,1,1,0,0,1,1,0,1,1,1,0,0,1,1,0,1,1,1,0,0,1,1,0,1,1],[1,1,1,1,0,0,1,1,1,0,1,1,0,0,1,1,1,0,1,1,0,0,1,1,1,0,1],[0,1,0,0,1,1,0,1,1,1,0,0,1,1,0,1,1,1,0,0,1,1,0,1,1,1,0],[1,1,1,1,0,0,0,0,1,1,0,0,1,1,1,0,1,1,0,1,0,0,0,0,1,1,0],[1,1,0,0,1,0,0,1,0,0,1,1,0,1,1,1,0,0,1,0,1,0,0,1,0,0,1],[1,0,0,0,0,1,0,1,0,0,1,1,1,0,1,1,0,0,1,0,0,1,0,1,0,0,1],[0,0,0,0,0,0,1,0,1,1,0,1,1,1,0,0,1,1,0,0,0,0,1,0,1,1,0],[0,1,0,0,1,1,0,1,0,0,0,0,1,1,0,1,0,0,0,0,1,1,0,1,0,0,0],[1,1,1,1,0,0,1,0,1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0,1,0,0],[1,1,1,1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0],[0,1,0,0,1,1,0,0,0,0,1,0,1,1,0,0,0,0,1,0,1,1,0,0,0,0,1],[1,1,1,1,0,0,0,0,1,1,0,0,1,1,1,0,1,1,0,1,0,0,0,0,1,1,0],[1,1,0,0,1,0,0,1,0,0,1,1,0,1,1,1,0,0,1,0,1,0,0,1,0,0,1],[1,0,0,0,0,1,0,1,0,0,1,1,1,0,1,1,0,0,1,0,0,1,0,1,0,0,1],[0,0,0,0,0,0,1,0,1,1,0,1,1,1,0,0,1,1,0,0,0,0,1,0,1,1,0]]
+}
+gzero = aux
+gone = turn(e5,aux)
+gtwo = turn(aux,left)
+gthree = turn(e6,gtwo)
+start = [left,left,gzero,left]
+aa = other(gzero,gone)
+vv = other(gtwo,gthree)
+read hits = [compare(gzero,gone),compare(gzero,gtwo),compare(gzero,gthree),compare(gone,gtwo),compare(gone,gthree),compare(gtwo,gthree)]
+r0e0b = compare(other(left,left),gtwo)
+r0e0d = braid(start,[0,r0e0b,r0e0b,0,r0e0b,r0e0b])
+r0e0 = turn(aa,left)
+r0e1 = turn(vv,r0e0)
+d0 = compare(r0e0d,braid(r0e0d,[2, 2, 1, 1, 0, 0]))
+t0 = r0e1
+r1e0 = turn(vv,left)
+r1e1b = compare(other(r1e0,left),gtwo)
+r1e1d = braid(start,[0,r1e1b,r1e1b,0,r1e1b,r1e1b])
+r1e1 = turn(aa,r1e0)
+d1 = compare(r1e1d,braid(r1e1d,[2, 2, 1, 1, 0, 0]))
+t1 = r1e1
+r2e0b = compare(other(left,left),gtwo)
+r2e0d = braid(start,[0,r2e0b,r2e0b,0,r2e0b,r2e0b])
+r2e0 = turn(aa,left)
+r2e1 = turn(vv,r2e0)
+r2e2b = compare(other(r2e1,left),gtwo)
+r2e2d = braid(r2e0d,[0,r2e2b,r2e2b,0,r2e2b,r2e2b])
+r2e2 = turn(aa,r2e1)
+r2e3 = turn(vv,r2e2)
+r2e4b = compare(other(r2e3,left),gtwo)
+r2e4d = braid(r2e2d,[0,r2e4b,r2e4b,0,r2e4b,r2e4b])
+r2e4 = turn(aa,r2e3)
+r2e5 = turn(vv,r2e4)
+r2e6b = compare(other(r2e5,left),gtwo)
+r2e6d = braid(r2e4d,[0,r2e6b,r2e6b,0,r2e6b,r2e6b])
+r2e6 = turn(aa,r2e5)
+r2e7 = turn(vv,r2e6)
+d2 = compare(r2e6d,braid(r2e6d,[2, 2, 1, 1, 0, 0]))
+t2 = r2e7
+r3e0b = compare(other(left,left),gtwo)
+r3e0d = braid(start,[0,0,0,0,0,0])
+r3e0 = turn(aa,left)
+r3e1 = turn(vv,r3e0)
+r3e2b = compare(other(r3e1,left),gtwo)
+r3e2d = braid(r3e0d,[0,0,0,0,0,0])
+r3e2 = turn(aa,r3e1)
+r3e3 = turn(vv,r3e2)
+d3 = compare(r3e2d,braid(r3e2d,[2, 2, 1, 1, 0, 0]))
+t3 = r3e3
+read pathbits = [compare(r0e0d,braid(r0e0d,[2, 2, 1, 1, 0, 0])),compare(r0e0d,braid(r0e0d,[2, 2, 1, 1, 0, 0])),compare(start,braid(start,[2, 2, 1, 1, 0, 0])),compare(r1e1d,braid(r1e1d,[2, 2, 1, 1, 0, 0])),compare(r2e0d,braid(r2e0d,[2, 2, 1, 1, 0, 0])),compare(r2e0d,braid(r2e0d,[2, 2, 1, 1, 0, 0])),compare(r2e2d,braid(r2e2d,[2, 2, 1, 1, 0, 0])),compare(r2e2d,braid(r2e2d,[2, 2, 1, 1, 0, 0])),compare(r2e4d,braid(r2e4d,[2, 2, 1, 1, 0, 0])),compare(r2e4d,braid(r2e4d,[2, 2, 1, 1, 0, 0])),compare(r2e6d,braid(r2e6d,[2, 2, 1, 1, 0, 0])),compare(r2e6d,braid(r2e6d,[2, 2, 1, 1, 0, 0])),compare(r3e0d,braid(r3e0d,[2, 2, 1, 1, 0, 0])),compare(r3e0d,braid(r3e0d,[2, 2, 1, 1, 0, 0])),compare(r3e2d,braid(r3e2d,[2, 2, 1, 1, 0, 0])),compare(r3e2d,braid(r3e2d,[2, 2, 1, 1, 0, 0]))]
+read states = [compare(r0e0,e0),compare(r0e0,e1),compare(r0e0,e2),compare(r0e0,e3),compare(r0e0,e4),compare(r0e0,e5),compare(r0e0,e6),compare(r0e0,e7),compare(r0e1,e0),compare(r0e1,e1),compare(r0e1,e2),compare(r0e1,e3),compare(r0e1,e4),compare(r0e1,e5),compare(r0e1,e6),compare(r0e1,e7),compare(r1e0,e0),compare(r1e0,e1),compare(r1e0,e2),compare(r1e0,e3),compare(r1e0,e4),compare(r1e0,e5),compare(r1e0,e6),compare(r1e0,e7),compare(r1e1,e0),compare(r1e1,e1),compare(r1e1,e2),compare(r1e1,e3),compare(r1e1,e4),compare(r1e1,e5),compare(r1e1,e6),compare(r1e1,e7),compare(r2e0,e0),compare(r2e0,e1),compare(r2e0,e2),compare(r2e0,e3),compare(r2e0,e4),compare(r2e0,e5),compare(r2e0,e6),compare(r2e0,e7),compare(r2e1,e0),compare(r2e1,e1),compare(r2e1,e2),compare(r2e1,e3),compare(r2e1,e4),compare(r2e1,e5),compare(r2e1,e6),compare(r2e1,e7),compare(r2e2,e0),compare(r2e2,e1),compare(r2e2,e2),compare(r2e2,e3),compare(r2e2,e4),compare(r2e2,e5),compare(r2e2,e6),compare(r2e2,e7),compare(r2e3,e0),compare(r2e3,e1),compare(r2e3,e2),compare(r2e3,e3),compare(r2e3,e4),compare(r2e3,e5),compare(r2e3,e6),compare(r2e3,e7),compare(r2e4,e0),compare(r2e4,e1),compare(r2e4,e2),compare(r2e4,e3),compare(r2e4,e4),compare(r2e4,e5),compare(r2e4,e6),compare(r2e4,e7),compare(r2e5,e0),compare(r2e5,e1),compare(r2e5,e2),compare(r2e5,e3),compare(r2e5,e4),compare(r2e5,e5),compare(r2e5,e6),compare(r2e5,e7),compare(r2e6,e0),compare(r2e6,e1),compare(r2e6,e2),compare(r2e6,e3),compare(r2e6,e4),compare(r2e6,e5),compare(r2e6,e6),compare(r2e6,e7),compare(r2e7,e0),compare(r2e7,e1),compare(r2e7,e2),compare(r2e7,e3),compare(r2e7,e4),compare(r2e7,e5),compare(r2e7,e6),compare(r2e7,e7),compare(r3e0,e0),compare(r3e0,e1),compare(r3e0,e2),compare(r3e0,e3),compare(r3e0,e4),compare(r3e0,e5),compare(r3e0,e6),compare(r3e0,e7),compare(r3e1,e0),compare(r3e1,e1),compare(r3e1,e2),compare(r3e1,e3),compare(r3e1,e4),compare(r3e1,e5),compare(r3e1,e6),compare(r3e1,e7),compare(r3e2,e0),compare(r3e2,e1),compare(r3e2,e2),compare(r3e2,e3),compare(r3e2,e4),compare(r3e2,e5),compare(r3e2,e6),compare(r3e2,e7),compare(r3e3,e0),compare(r3e3,e1),compare(r3e3,e2),compare(r3e3,e3),compare(r3e3,e4),compare(r3e3,e5),compare(r3e3,e6),compare(r3e3,e7)]
+read orders = [d0,d1]
+read endgrade = [compare(t0,gzero),compare(t1,gzero)]
+read asks = [0,1]
+prove covers(orders,asks)
+refute covers(endgrade,asks)
