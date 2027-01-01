@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Step 248: one source, not one bill</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#d6dbe4;--bg:#fbfbfd;--a:#b4461f;--b:#2f6f4f;--card:#fff}
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:24px;max-width:980px}
+h1{font-size:21px;margin:0 0 4px}p.sub{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+label{color:var(--mute);font-size:13px;margin-right:6px}select{font:inherit;padding:3px 6px;margin-right:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.num{font-size:26px;font-weight:600}.lab{color:var(--mute);font-size:12px}
+.w{color:var(--a)}.r{color:var(--b)}code{font:12.5px ui-monospace,Menlo,monospace}
+</style></head><body>
+<h1>Step 248: under H-all, one source is forced, not one bill</h1>
+<p class="sub">Every act of two things that are other is done, both orders (H-all, supplied). A round end is all things of depth at most d: a reading of the things, with no clock. Its record keeps each thing's meaning, sign and depth. Squares −1.</p>
+<div class="card"><label>start</label><select id="start"><option value="one">one pair</option><option value="alone">two pairs alone</option><option value="linked" selected>two pairs and one link</option></select>
+<label>round end</label><select id="d"><option>0</option><option>1</option><option selected>2</option><option>3</option></select></div>
+<div class="card grid">
+ <div><div class="num r" id="acts"></div><div class="lab">round bill: acts up to this round end (<span id="things"></span> things)</div></div>
+ <div><div class="num r" id="meanings"></div><div class="lab">meanings held (which source carries costs)</div></div>
+ <div><div class="num r" id="cost"></div><div class="lab">register's count of step 220's p1 q1 + p2 q2 on these cases</div></div>
+ <div><div class="num w" id="classes"></div><div class="lab">records (meaning, sign, depth) that hold two word bills</div></div>
+</div>
+<div class="card"><div id="example" class="lab"></div><div id="both"></div></div>
+<div class="card"><label>lift the contact x, z from</label><select id="hol"><option value="z">z</option><option value="mz">the held −z = [x, [z, x]]</option></select>
+<div id="holout"></div></div>
+<script>
+const starts={one:{m:1,s:[1,2]},alone:{m:2,s:[1,2,4,8]},linked:{m:2,s:[1,2,4,8,5]}};
+function B(m,u,v){let s=0;for(let i=0;i<m;i++)s^=((u>>2*i&1)&(v>>(2*i+1)&1))^((u>>(2*i+1)&1)&(v>>2*i&1));return s}
+function beta(m,u,v){let s=0;for(let i=0;i<2*m;i++)if(u>>i&1)for(let j=0;j<2*m;j++)if((v>>j&1)&&(i===j||(i%2===1&&j===i-1)))s^=1;return s}
+const cache={};
+function build(key){if(cache[key])return cache[key];const {m,s}=starts[key];let th=s.map(x=>[x,0,0,0]);let nl=th.length;
+ for(let d=1;d<=3;d++){const lo=th.length-nl,nw=[];for(let i=0;i<th.length;i++)for(let j=0;j<th.length;j++)if((i>=lo||j>=lo)&&B(m,th[i][0],th[j][0]))
+  nw.push([th[i][0]^th[j][0],th[i][1]^th[j][1]^beta(m,th[i][0],th[j][0]),th[i][2]+th[j][2]+1,d]);th=th.concat(nw);nl=nw.length}
+ return cache[key]=th}
+const par=v=>{let c=0;while(v){c^=v&1;v>>=1}return c};
+function cost(X){const f=x=>(B(2,x,1)&B(2,x,2))^(B(2,x,4)&B(2,x,8));const mask=g=>X.reduce((a,x,k)=>a+(g(x)?2**k:0),0);
+ const A=[];for(let a=0;a<16;a++)for(const c of[0,1])A.push(mask(x=>par(x&a)^c));const F=mask(f),S=new Set(A);
+ if(S.has(F))return 0;for(const p of A)for(const q of A)if(S.has(F^(p&q)))return 1;return 2}
+const $=id=>document.getElementById(id);
+function render(){const key=$('start').value,d=+$('d').value,th=build(key).filter(t=>t[3]<=d),n0=starts[key].s.length;
+ $('things').textContent=th.length;$('acts').textContent=th.length-n0;const M=[...new Set(th.map(t=>t[0]))].sort((a,b)=>a-b);$('meanings').textContent=M.length;
+ $('cost').textContent=key==='one'?'–':cost(M);
+ const cls={};for(const t of th){const k=t[0]+','+t[1]+','+t[3];(cls[k]=cls[k]||new Set()).add(t[2])}
+ const multi=Object.entries(cls).filter(([k,v])=>v.size>1);$('classes').textContent=multi.length;
+ $('example').textContent=multi.length?`e.g. meaning ${multi[0][0].split(',')[0]}, sign ${multi[0][0].split(',')[1]==='1'?'−':'+'}, depth ${multi[0][0].split(',')[2]}: words of ${[...multi[0][1]].sort().join(' and ')} acts. The record fixes only the parity.`:'No record holds two word bills at this round end.';
+ const both=M.filter(mm=>new Set(th.filter(t=>t[0]===mm).map(t=>t[1])).size===2);$('both').textContent=`Meanings held with both signs: ${both.length} of ${M.length}.`;
+ const h=$('hol').value;$('holout').textContent=h==='z'?'Triangle e0 = x + y, e1 = y + z, e2 = x + z: e0 e1 e0 e2 and e2 e0 e1 e0 have one signed action and differ by −1 (holonomy −1).':
+  'e2 = x + (−z), with −z = [x, [z, x]], a held thing: one signed action again, and now the two words are equal (holonomy +1). Same round end, either holonomy. (Lean: RoundBill.holonomy_choice.)'}
+['start','d','hol'].forEach(id=>$(id).onchange=render);render();
+</script></body></html>
