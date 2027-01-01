@@ -1,0 +1,36 @@
+{
+ "step": "DERIVATION step 36, contact/SQUARE.md",
+ "written": "2027-01-01, agent-written",
+ "sources": {
+  "J8, J6, R, targets": "Origin REPORT-57.md and REPORT-58.md at 2b239121e8c720454ac3caf33610ecc093173ab5",
+  "rank-six square": "Report 20 section 3 at b2f02922",
+  "cube chart, PairFold": "Blueprint 16 at 5bcfdd53",
+  "ledger read": "algorithm-20261223/joint-closure/LEDGER.md and battery.py at 098ecbef (read, not run)"
+ },
+ "commands": [
+  "python3 -I checks/square_checks.py",
+  "lean checks/Square.lean",
+  "python3 -I contact/emit_square.py > obl/56-Square.obl",
+  "python3 -I obl/check.py"
+ ],
+ "results": {
+  "square_checks.py": "8 of 8 lines True",
+  "Square.lean": "9 theorems, no sorry",
+  "56-Square.obl": "206 claims, all proved; each turned round is refused (obl/check.py)",
+  "generator": "emit_square.py reproduces 56-Square.obl byte for byte",
+  "full check": "ALL GOOD: 56 of 56 programs, 2475 claims, 2475 turned round refused, 35 plain-code scripts, 56 certificates, Lean files same as their logs"
+ },
+ "sha256": {
+  "checks/Square.lean": "0e315c6c4feae4672ce0b5a31b9ac348f26166f9a5ee7db47ec51c9f04dca4dc",
+  "checks/Square.log": "733ca831c804965270be2ad34fe557e10874eb31dae6ec315ab33357668ca6e0",
+  "checks/square_checks.py": "ea2f0f1f3599008ed5199163ce926fbbba8ec8b2d0d0ddff9883e5601e8deefe",
+  "checks/square_checks.log": "f5f77dab14f68d706962aadcbff1de5bb531142614a29f4ae2fea45129140258",
+  "obl/56-Square.obl": "330a1e0eaba75ffe82b108c6b2722019fc1a733cb06edf86c541b98728aeb9f5",
+  "obl/checked/56-Square.receipt.json": "93d7bd4c870bde0757720652820c527199052ee9bdeb7d485f17a5d5220e24f1",
+  "obl/checked/56-Square.cert.lean": "6bfaef3e7fc66d8ef22d8a3181dda050eb8ab71d491595a7ae6bd62ce6506a7a",
+  "contact/SQUARE.md": "47270df6f6c0be9b82f79c93ef63bd030f8675c78dd086d95671bf607243300b",
+  "contact/emit_square.py": "dc185a7449f9dcc6beb447fe1fcba81af45dc9f45a6a7287e979422e6d381293",
+  "contact/plates.py": "5edf69c6bc1639c40dfce113ea681fae0569371f0a9af15b708ce420e6240d22",
+  "contact/plate-5-square.svg": "1ce1e3131118953a350a740a4565aa8cf189ecc77265befb65ae2e2035b0d959"
+ }
+}

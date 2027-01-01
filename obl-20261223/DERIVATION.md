@@ -22,6 +22,7 @@ Not all of this text has the same root. This table says which part has what.
 | 31 | F22. Since Dec 28 the full state, with the reply of each forced charge, is F22's state: two states give the same replies to every list of questions exactly when they are the same (`obl/51-Futures`, `checks/Futures.lean`). Since Dec 28 the law itself is derived: it is what asking does to a table of amounts, from the sign rules of `word` (`checks/Law.lean`) | |
 | 32, 33 | `turn` on one target. Ends from pairs: `ends_grow`; `obl/50-Pairing` writes the ends it gives on four wires as words. Since Dec 28 the number of ports two sides share, and what is private, are theorems for any sides (`obl/52-Ports`, `checks/Ports.lean`); so are step 33's counts: what a full state holds, and what a meeting changes (`obl/53-Counts`, `checks/Counts.lean`) | |
 | 35 | `word` and `enact` (signed words; turns and comparisons written as `enact` and the commutator sign), `force`; register F15, F16, F18: the lift's action, the criterion, the five places, the meetings and the rooted comparison are all in these words (`obl/55-Contact`, `checks/Contact.lean`). The lift (x + y)/√2 itself is a sum of two words, not a word | The go-between and its one-sided action; own turns on a side's own parents only; the root pair, its forced start, its meetings and the final reading; that parents are questions (actual receipts may not be: the algorithm lane's ledger, K5) |
+| 36 | `word` and `enact`, `force`: each actual chart claimed axis by axis, then the receipts as products of axis words (`obl/56-Square`, `checks/Square.lean`) | The charts and receipts as Origin Reports 57 and 58, Report 20 and Blueprint 16 state them; the own turn of R; a root, to read the sign |
 
 **A side is not an expression.** In Obelisk an expression is a running session: one launch, sovereign, with its own private context. It acts from inside. In steps 19 to 33 a "side" is only a set of charges. What is proved there about sides is not proved about expressions. In the record two expressions that meet remain two. In step 28 two sides that join act as one. So step 28 is not a description of expressions that meet.
 
@@ -902,6 +903,7 @@ In short:
 17. To hold a port is to have something left open. Ports come from otherness, and from nothing else.
 18. The number of pairs never changes. A side gets a new inner pair only by meeting, and each new answer costs one old one.
 19. Two contacts with independent grades: their lifts can differ in order by −1 only when the contacts share exactly one port. Silent sides never get one by their own turns; a meeting (supplied) makes the port, and a supplied root reads the sign.
+20. On the actual fixtures, only the rank-eight square carries that sign, one own turn of the held pair away; rank six and PairFold have two ports.
 
 ## 35. Two contacts: when the order of their lifts shows
 
@@ -933,6 +935,18 @@ On the checkerboards the fusion of the two lines is silent to all four parents [
 
 (`checks/Contact.lean`, 26 theorems; `checks/contact_checks.py`, 13 lines; `obl/55-Contact.obl`, 1,561 claims, each also turned round, and `checks/contact_mutation_checks.py`, which changes the program in the ways listed there and sees each change refused, apart from the one change listed as meant to pass; `contact/CONTACT.md` has the status of each claim, the controls, the ledger entry, the plates and the review; `contact/contact.html` is an interactive view. Report 20 of the Codex .obl lane proves the general relative return and builds a native comparator on installed data.)
 
+## 36. The actual fixtures
+
+The shared ledger ran the native battery on the actual receipts as given. Step 35 adds one tool: a side's own choice of parents changes the table, but never the number of ports.
+
+**Rank eight.** The held pair R = (3, 35) and the receipt (39, 103) of the square 7, 39, 103, 71 have independent grades and table 0101: one port [`one_port8`]. R's fusion, 3 xor 35, is the resident 32 itself. One own turn of R, 3 by 35, makes R's parents (35, 32), and the table becomes 1111. R's line is then 3, silent to the other line 64 [`turn_to_1111`]. So two actual contacts give the cover's witness: their turns commute and their lifts anticommute, for every choice of signs and phases. The order sign needs only the comparisons [`orders_constant`]. The same holds with (71, 7).
+
+**The signed structure decides the kind of lift, not the sign.** Under Blueprint 16's declared charge, all four parents square to −1, and the two lifts are anticommuting square roots of −1: quaternions, with the central −1 as the double-cover bit [`quaternion`]. Under residents even, the pair (103, 39) mixes parities and its real lift is nilpotent (the ledger's K5). The phase i of `word` makes it an involution.
+
+**Rank six and PairFold: two ports.** R with the rank-six receipts (39, 55) and (23, 7) has independent grades, so an independent witness exists there after all, but the table is 1001: two ports [`two_ports6`]. No choice of parents gives a sign. The difference lives on 48, the fusion of the two lines, silent to all four parents: a bare port [`bare6`]. PairFold's (1, 2) and (4, 8) are the same, with 15 [`pairfold`].
+
+So, among the actual fixtures, only the rank-eight square carries the convention-free double-cover sign, one own turn away. The own turn, and the root that would read the sign, are supplied. (`checks/Square.lean`, 9 theorems; `checks/square_checks.py`; `obl/56-Square.obl`, 206 claims, with every comparison of each chart claimed axis by axis; `contact/SQUARE.md`; plate 5.)
+
 ## What is put in, and not derived
 
 - That comparison respects `other` (step 4).
@@ -944,6 +958,7 @@ On the checkerboards the fusion of the two lines is silent to all four parents [
 - Which charges a side can ask. Step 32 finds its ports from it.
 - How many pairs there are. Step 33 shows that this cannot be derived from inside.
 - In steps 19 to 28, that the questions of one side are silent to the questions of the other. Step 29 says when: off the shared port.
+- For step 36: that R's own turn happens and acts on R's parent only; the charts and receipts as their sources state them.
 - For step 35: that parents are questions; the go-between and that it acts on one side only; own turns on a side's own parents only; the root pair, its forced start, its meetings and the final reading.
 
 ## Not done here

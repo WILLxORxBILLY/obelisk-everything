@@ -109,4 +109,19 @@ b += text(24, 324, 'In one meeting, with no own turns after it, 1111 needs b oth
 b += text(24, 344, 'both parents of a pair, it breaks it exactly when it acts on one (pair_breaks). A meeting adds at most one port.', 13)
 b += text(24, 364, 'Own turns never leave 0000, and never change the number of ports; with one port they can always reach 1111.', 13)
 open(os.path.join(HERE, 'plate-4-meeting.svg'), 'w').write(svg(840, 390, b, 'Meetings from silence'))
-print('wrote 4 plates and table.json:', len(ROWS), 'rows')
+# Plate 5: the actual fixtures (step 36)
+b = text(24, 36, 'Plate 5. The actual fixtures: one own turn to the sign at rank eight; two ports at rank six and PairFold', 18, weight='600')
+def box(x, y, w, h, fill, lines, ink='#191919'):
+    o = f"<rect x='{x}' y='{y}' width='{w}' height='{h}' rx='6' fill='{fill}'/>"
+    for k, (t, sz, wt) in enumerate(lines): o += text(x + 12, y + 24 + k * 20, t, sz, ink, weight=wt)
+    return o
+b += box(24, 60, 330, 160, COL['parent sign'], [('Rank eight, as given', 14, '600'), ('R = (3, 35), S = (39, 103)', 13, 'normal'), ('table 0101: one port', 13, 'normal'), ('R\'s fusion 3 xor 35 = 32', 13, 'normal'), ('= the resident 32', 13, 'normal'), ('difference: a parent\'s sign', 13, 'normal')], '#ffffff')
+b += f"<line x1='374' y1='140' x2='504' y2='140' stroke='#666666' stroke-width='2'/><path d='M504,134 L514,140 L504,146 z' fill='#666666'/>"
+b += text(444, 128, 'one own turn', 12, '#666666', 'middle') + text(444, 160, '3 by 35 \u2192 32', 12, '#666666', 'middle')
+b += box(524, 60, 330, 160, COL['scalar'], [('Rank eight, R as (35, 32)', 14, '600'), ('table 1111 with (103, 39)', 13, 'normal'), ('lines 3 and 64: silent', 13, 'normal'), ('turns commute, lifts anticommute', 13, 'normal'), ('declared charge: quaternions', 13, 'normal'), ('central \u22121: the double-cover bit', 13, 'normal')], '#ffffff')
+b += box(24, 240, 400, 140, COL['bare port'], [('Rank six: R with (39, 55), (23, 7)', 14, '600'), ('independent grades (K9 missed these)', 13, 'normal'), ('table 1001: two ports, never a sign', 13, 'normal'), ('difference on the bare port 48', 13, 'normal'), ('= 16 xor 32, silent to all four', 13, 'normal')], '#ffffff')
+b += box(454, 240, 400, 140, COL['bare port'], [('PairFold: (1, 2) and (4, 8)', 14, '600'), ('independent grades', 13, 'normal'), ('table 1001: two ports, never a sign', 13, 'normal'), ('difference on the bare port 15', 13, 'normal'), ('silent to all four parents', 13, 'normal')], '#ffffff')
+b += text(24, 410, 'Step 35: for independent grades, a \u22121 between the two orders needs exactly one port, and own choices of parents never', 13)
+b += text(24, 430, 'change the number of ports. Square.lean; square_checks.py; obl/56-Square.obl (206 claims, the charts claimed axis by axis).', 13)
+open(os.path.join(HERE, 'plate-5-square.svg'), 'w').write(svg(920, 450, b, 'The actual fixtures'))
+print('wrote 5 plates and table.json:', len(ROWS), 'rows')

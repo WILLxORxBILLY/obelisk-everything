@@ -63,6 +63,7 @@ Agent-written, 2026-12-24 to 26. Forty-nine programs, in the 32-word language, r
 | `53-Counts` | Three wires: asking a free X X costs exactly one old answer of the start; two bare ports met by one outside charge become an inner pair, and become bare again | F15, F16 | |
 | `54-Copy` | A state and its copy: one draw is never other to itself; a forced state is never other to its copy; one that is not forced can be, and the first answer does not settle it | F1, F2, F15, F16 | |
 | `55-Contact` | Two contacts: all 16 tables of cross comparisons on three wires, where the two orders of the lifts differ, ends of one chart, meetings from silence and own turns, and a root that reads the sign through signed quarter turns | F15, F16, F18 | 35 |
+| `56-Square` | The actual fixtures: the rank-eight and rank-six charts of Origin Report 57 and Blueprint 16's cube, claimed axis by axis; at rank eight the held pair and a receipt share one port, and one own turn makes the table 1111; rank six and PairFold have two ports and a bare port | F15, F16, F18 | 36 |
 
 ## What was proved here before, and by whom it should be credited
 
@@ -659,6 +660,14 @@ The Dec 31 peer proofs (coherent contact cover, mixed-sign concurrency, pinned a
 - **Steps 29, 32, 33**: sides holding disjoint ends share one port and silent lines (`ends_one_port`, `ends_lines_silent`), and give 1111 when all four parents are odd; silent sides get no sign from their own turns (`no_sign_from_silence`); one meeting from silence makes exactly the tables with at most one port (`meeting`, `one_meeting`, `from_silence`, `pair_breaks`, `meeting_rank`); the go-between and its one-sided action are supplied.
 - **The rooted comparison** (the root is supplied): only the parents need a branch (`rooted_factor`); a branch-conditioned word is three signed quarter turns (`three_turns`); on the constant tables the root reads the sign, +1 or −1, and needs to meet one contact; no action of the orders alone reads the sign (`global_sign_hidden`).
 - **In .obl** (`55-Contact`, 1,561 claims, each fact once; `../checks/contact_mutation_checks.py` sees each listed change refused, apart from the one meant to pass): all 16 tables on three wires with their relations and independence proved; stripes and checkerboards with the two orders computed in words, every image pinned by two word identities that force it; the root's X pushed through signed quarter turns for 0000 and 1111, pinned after each block, also with one contact; ends g1 to g4; meetings from silence and own turns to 1111; the substitute −x, which the root cannot tell apart.
+
+## The actual fixtures (step 36)
+
+Step 35's port count applied to the actual receipts (`../checks/Square.lean`, 9 theorems; `56-Square`, 206 claims; `../checks/square_checks.py`; `../contact/SQUARE.md`).
+
+- **Rank eight**: the held pair R = (3, 35) and the receipt (39, 103) share one port (`one_port8`); one own turn of R (3 by 35, giving the resident 32) makes the table 1111 (`turn_to_1111`): commuting turns, anticommuting lifts, for every choice of signs (`orders_constant`); under the declared charge the lifts are quaternions (`quaternion`).
+- **Rank six and PairFold**: independent grades, two ports, never a sign; the difference lives on a bare port, 48 and 15 (`two_ports6`, `bare6`, `pairfold`).
+- **In .obl** (`56-Square`): each chart's axis words with every comparison claimed; the squares built by turns; independence by probes; the tables before and after the own turn; the bare ports.
 
 ## What could not be written in .obl
 
