@@ -57,3 +57,7 @@ g++ -std=c++17 -O3 sparse.cpp -o /tmp/cold-sparse
 ~~~
 
 The small C++ programs accept only the stated sizes. The correctness claim is attached to the published finite witnesses, not to a search stopping rule or a random generator.
+
+## Typeset companion
+
+The [paper PDF](plates/Proof.pdf) typesets the mathematical text at research checkpoint `b2af2ad8`. This documentation follow-up corrects one figure link in the source and adds the typesetting recipe. With Pandoc 3.1.11.1, XeTeX 0.999996 (TeX Live 2025/dev/Debian), the standard LaTeX packages including titlesec and fancyhdr, and PyMuPDF 1.26.6, run `python3 typeset.py --check` alongside the main replay. It verifies text and pixels of all eight pages, page bounds and TeX diagnostics. Running without the flag regenerates the PDF. All source links in the PDF resolve relative to the research commit.

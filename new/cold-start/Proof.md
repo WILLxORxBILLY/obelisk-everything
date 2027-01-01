@@ -1,6 +1,6 @@
 # Recovering the entire observable future from a silent pair
 
-[Ledger and precedent](LEDGER.md) · [Replay](Replay.md) · [Lab](index.html) · [Plates](plates/Field-notes.pdf)
+[Ledger and precedent](LEDGER.md) · [Replay](Replay.md) · [Lab](index.html) · [Plates](plates/Cold-start.pdf)
 
 ## 1. What is forced
 

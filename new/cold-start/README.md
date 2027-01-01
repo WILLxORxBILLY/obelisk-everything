@@ -2,7 +2,7 @@
 
 **Yes, under the stated turn menu. And even perfect recovery leaves the identity of the source open.**
 
-[Proof](Proof.md) · [Offline interactive experiment](index.html) · [Six scientific plates](plates/Cold-start.pdf) · [STEP data model](plates/Reading-60.step) · [Joint ledger](LEDGER.md) · [Verified replay](Replay.md)
+[Proof](Proof.md) · [Typeset proof](plates/Proof.pdf) · [Offline interactive experiment](index.html) · [Six scientific plates](plates/Cold-start.pdf) · [STEP data model](plates/Reading-60.step) · [Joint ledger](LEDGER.md) · [Verified replay](Replay.md)
 
 The [previous result](../continuation/README.md) let us learn the observable state once we knew a pair that compared positively. Remove that starting point. Give the controller just one fixed pair that reads zero, the number of current roles and the ability to request directed turns. Every hit inside a command stays private. The controller can now decide whether **any** future word could make the pair positive, learn the exact state needed to predict **every** future reply, and undo all its requests.
 
