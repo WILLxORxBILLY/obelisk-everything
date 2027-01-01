@@ -195,5 +195,7 @@ Hard problem 3 asks for a measure that comes from a law, not a convenient spread
 - **Memory can be brought back in four hits, but the way back depends on the answer.** So one bit stays outside.
 - **With a tenth place** holding one maker of the target, step 282's method works: one more hit, one reading of two things, and the whole sign.
 
+**When a sign is a fact at all** (step 286, `signs_that_are_names`, Lean, rechecked here): a pattern of signs is only a name just when every set of held things that adds up to nothing has an even number of them. So there is one real sign for each independent set of held things that adds up to nothing. This makes the section 7 entry "signed reference: supplied" exact. The reference is a fact only where held things add up to nothing; elsewhere it is a name.
+
 **So the price of a stable reference is exact on this fixture [Mine, from the cited parts]:** one more hit, a three-thing reading, and half the sign. Or: a tenth place, a two-thing reading, and the whole sign. It is not free, and not absent.
 
