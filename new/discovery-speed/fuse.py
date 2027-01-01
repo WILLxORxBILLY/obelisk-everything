@@ -1,9 +1,9 @@
 """Extract repeated restoration directly from operands, before scheduling the two halves."""
 from early import *
 class Fuse(Early):
-    def compile(self,name,g):
+    def compile(self,name,g,view=lower):
         self.memo={}
-        blocks,layers,roots,pure=lower(g)
+        blocks,layers,roots,pure=view(g)
         first,middle,last=layers
         # Recover a common operand paired with raw pins in the middle products.
         w,=set(y for x,y in middle if sum(a==y or b==y for a,b in middle)>=6)
