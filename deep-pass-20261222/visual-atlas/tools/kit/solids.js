@@ -24,6 +24,7 @@ export const GLYPH = {
   price: () => { const s = new THREE.Shape(); for (let i = 0; i < 6; i++) s[i ? 'lineTo' : 'moveTo'](0.98 * Math.cos((i * Math.PI) / 3), 0.98 * Math.sin((i * Math.PI) / 3)); s.closePath(); return join(part(new THREE.ExtrudeGeometry(s, { depth: 0.5, bevelEnabled: true, bevelThickness: 0.14, bevelSize: 0.1, bevelSegments: 4, steps: 1 }).translate(0, 0, -0.25), 0)); },
   open: () => { const a0 = 0.15, arc = 5.1, r = 0.8, t = 0.21, cap = (a) => new THREE.SphereGeometry(t, 16, 12).translate(r * Math.cos(a), r * Math.sin(a), 0); return join([new THREE.TorusGeometry(r, t, 18, 72, arc), cap(0), cap(arc)].map((g) => part(g.rotateZ(a0), 0))); },
   control: () => join(part(new THREE.OctahedronGeometry(1.02, 0), 0)),
+  revision: () => { const P = (k) => [[0, 1.03], [1, -0.69], [-1, -0.69]].map(([x, y]) => new THREE.Vector2(x * k, y * k + (k - 1) * 0.1)), s = new THREE.Shape(P(1)); s.holes.push(new THREE.Path(P(0.78).reverse())); return join(part(new THREE.ExtrudeGeometry(s, { depth: 0.16, bevelEnabled: false }), 0)); },
   full: () => join(part(new THREE.TorusGeometry(1.5, 0.085, 12, 72), 0)),
   part: () => join(part(new THREE.TorusGeometry(1.5, 0.085, 12, 40, Math.PI).rotateZ(-Math.PI / 2), 0))
 };

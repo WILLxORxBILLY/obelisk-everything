@@ -12,7 +12,7 @@ from collections import OrderedDict, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 
-ROUND_TITLES = {'backfill': 'First fold-in', 'evening': 'Evening round', 'night': 'Night round', 'dawn': 'Dawn round', 'morning': 'Morning round'}
+ROUND_TITLES = {'backfill': 'First fold-in'}  # every other round is named after its prefix in PINNED-COMMITS.tsv
 
 
 def lineno(text, needle, start=0):
@@ -146,17 +146,70 @@ def cites(*texts):
     return out
 
 
-def node_round(n):
-    """The round whose readers brought the claim in, read off the node's own 'sources' field (computed here)."""
-    w = re.match(r'(\w+) \(', n['sources'])
-    if w and w.group(1).lower() in ROUND_TITLES and w.group(1).lower() != 'handoff':
-        return w.group(1).lower()
-    if w and re.match(r'^[A-Z]-', n['id']) and not n['id'].startswith('S-') and not re.match(r'^(R|P|C)\d', w.group(1)) and w.group(1).lower() not in ('handoff', 'this', 'framework'):
-        return w.group(1).lower()
-    return 'night'
+def node_round(n, names, first):
+    """The round whose readers brought the claim in. Claims of the first edition of the graph belong to the audit of the Dec 31 handoff,
+    which read the night round (AUDIT.md section 0). For later claims it is the first round named in their own 'sources' field. Computed here."""
+    w = [x.lower() for x in re.findall(r'\b([A-Za-z]+) \(', n['sources'])]
+    hit = [x for x in w if x in names and x != 'backfill']
+    return ('night', hit) if first or not hit else (hit[0], hit[1:])
 
 
-def build_claims(recs):
+AUDIT_OF = re.compile(r'audits? (N\d+)')
+
+
+def editions():
+    """Every committed edition of dag.json, oldest first: version, commit, what the commit says it did"""
+    out = []
+    path = rel(os.path.join(AUDIT, 'dag.json'))
+    for l in git('log', '--reverse', '--format=%H%x09%s', '--', path).splitlines():
+        c, subj = l.split('\t', 1)
+        v = re.search(r'\bv(\d+)', subj)
+        out.append(dict(version=int(v.group(1)) if v else None, commit=c, subject=re.sub(r'^\[skip ci\] ', '', subj), audits=AUDIT_OF.findall(subj), dag=json.loads(git('show', '%s:%s' % (c, path)))))
+    return out
+
+
+def history():
+    """What later editions changed, claim by claim and relation by relation, old text beside new. Read from git; nothing is inferred
+    except 'why': the audit findings, among those the commit says it applied, whose text names the claim."""
+    E = editions()
+    finds = {}
+    adir = os.path.join(DEEP, 'audit-20261228')
+    for f in os.listdir(adir):
+        if re.fullmatch(r'N\d+\.jsonl', f):
+            finds[f[:-6]] = [dict(r, at='%s:%d' % (rel(os.path.join(adir, f)), i)) for i, r in enumerate(map(json.loads, filter(str.strip, read(os.path.join(adir, f)).splitlines())), 1)]
+    nodes, edges, log = defaultdict(list), defaultdict(list), []
+    kind = lambda d: {(e['source'], e['target']): e.get('kind', 'rests') for e in d['edges']}
+    for old, new in zip([None] + E, E):
+        nn, tag = {n['id']: n for n in new['dag']['nodes']}, dict(version=new['version'], commit=new['commit'])
+        on = {n['id']: n for n in old['dag']['nodes']} if old else {}
+        ok_, nk = kind(old['dag']) if old else {}, kind(new['dag'])
+        # an id that is also an English word ('silent', 'prices', 'Q') counts only where the finding uses it as an id
+        pat = lambda i: r'(?<![\w-])%s(?![\w-])' % re.escape(i) if re.search(r'[-\d]', i) else r'(?:\bnodes? |[\'"`]|-> ?|→ ?)%s(?![\w-])|(?<![\w-])%s(?:[\'"`]| ?->| ?→| node)' % (re.escape(i), re.escape(i))
+        why = lambda i: [dict(id=f['id']) for a in new['audits'] for f in finds.get(a, []) if re.search(pat(i), ' '.join(str(f.get(k, '')) for k in ('section', 'claim', 'problem', 'fix', 'evidence')))]
+        ent = dict(tag, subject=new['subject'], audits=new['audits'], nodes=len(nn), edges=len(nk), added=[i for i in nn if i not in on] if old else [], removed=[i for i in on if i not in nn], reworded=[], roles=[], moved=[], edges_added=[], edges_removed=[], edges_changed=[])
+        for i, n in nn.items():
+            if i in on and n != on[i]:
+                for k in n:
+                    if n[k] != on[i].get(k):
+                        nodes[i].append(dict(tag, field=k, old=on[i].get(k), new=n[k], why=[w['id'] for w in why(i)]))
+                        ent['roles' if k == 'status' else 'moved' if k == 'obligation' else 'reworded'].append(i) if k in ('status', 'obligation', 'label') else None
+        if old:
+            for k in nk:
+                if k not in ok_:
+                    ent['edges_added'].append([*k, nk[k]])
+                elif ok_[k] != nk[k]:
+                    edges['%s>%s' % k].append(dict(tag, field='kind', old=ok_[k], new=nk[k]))
+                    ent['edges_changed'].append([*k, ok_[k], nk[k]])
+            for k in ok_:
+                if k not in nk:
+                    edges['%s>%s' % k].append(dict(tag, field='removed', old=ok_[k], new=None))
+                    ent['edges_removed'].append([*k, ok_[k]])
+        log.append(ent)
+    used = {w for l in nodes.values() for c in l for w in c['why']}
+    return dict(editions=log, nodes=nodes, edges=edges, findings={f['id']: dict(id=f['id'], severity=f['severity'], problem=f['problem'], fix=f['fix'], section=f['section'], at=f['at']) for l in finds.values() for f in l if f['id'] in used}), E
+
+
+def build_claims(recs, rnds):
     dag = jload(os.path.join(AUDIT, 'dag.json'))
     raw, builder = read(os.path.join(AUDIT, 'dag.json')), read(os.path.join(AUDIT, 'build_dag.py'))
     notes = jload(os.path.join(HERE, 'claims_notes.json'))['nodes']
@@ -184,11 +237,15 @@ def build_claims(recs):
             lvl[i] = max([base] + [level(s) + 1 for s in ins[i]])
         return lvl[i]
 
-    nodes = []
+    nodes, names = [], {r['id'] for r in rnds}
+    hist, eds = history()
+    first = {n['id'] for n in eds[0]['dag']['nodes']}
+    replies = [k for k in dag if k.endswith('replies')]
     for n in dag['nodes']:
         x = notes.get(n['id'], {})
+        rnd, later = node_round(n, names, n['id'] in first)
         rk = x.get('recheck') or ('none' if not n['checked_here'] else 'unreviewed')
-        nodes.append(dict(n, short=x.get('short') or '', tex=x.get('tex', ''), recheck=rk, recheck_why=x.get('why', ''), round=node_round(n), level=level(n['id']),
+        nodes.append(dict(n, short=x.get('short') or '', tex=x.get('tex', ''), recheck=rk, recheck_why=x.get('why', ''), round=rnd, also=later, level=level(n['id']), changes=len({c['version'] for c in hist['nodes'].get(n['id'], [])}),
                           premises=sorted(s for s in up(n['id']) if byid[s]['status'] == 'supplied'), cites=cites(n['sources'], n['evidence'], n['checked_here']),
                           releases=[r for r in OrderedDict.fromkeys(REL.findall(n['sources'])) if r in rel_ids],
                           at='%s:%d' % (rel(os.path.join(AUDIT, 'dag.json')), lineno(raw, '"id": "%s"' % n['id'], raw.index('"nodes"'))),
@@ -219,8 +276,9 @@ def build_claims(recs):
         want |= set(n['cites'])
     for r in releases:
         want |= set(r['cites'])
-    for r in dag['replies'] + dag['later_replies']:
-        want.add(r['record'])
+    for k in replies:
+        for r in dag[k]:
+            want.add(r['record'])
     want |= set(cites(aud))
     rmap = {r['id']: r for r in recs}
     cited = {i: rmap[i] for i in sorted(want) if i in rmap}
@@ -234,14 +292,13 @@ def build_claims(recs):
                     if r['id'] in want and r['id'] not in cited:
                         finds[r['id']] = dict(id=r['id'], severity=r['severity'], section=r['section'], claim=r['claim'], problem=r['problem'], fix=r['fix'], at='%s:%d' % (rel(os.path.join(adir, f)), i))
     missing = sorted(w for w in want if w not in cited and w not in finds)
-    return dict(title=dag['title'], obligations=dag['obligations'], status=status, checks=checks, verdict=verdict, open=open_line, nodes=nodes, edges=edges, releases=releases, replies=dag['replies'],
-                later_replies=dag['later_replies'], records=cited, findings=finds, unresolved=missing)
+    return dict(title=dag['title'], obligations=dag['obligations'], status=status, checks=checks, verdict=verdict, open=open_line, nodes=nodes, edges=edges, releases=releases, replies=[dict(r, group=k) for k in replies for r in dag[k]], history=hist, records=cited, findings=finds, unresolved=missing)
 
 
 def main():
     rnds = rounds()
     recs, files = build_records(rnds)
-    claims = build_claims(recs)
+    claims = build_claims(recs, rnds)
     deep = git('log', '-1', '--format=%H%x09%s', '--', 'deep-pass-20261222/joint-audit-20270101', 'deep-pass-20261222/backfill-20261231', 'deep-pass-20261222/BACKFILL-20261231.md', 'deep-pass-20261222/STATE.md')
     sha, _, subj = deep.partition('\t')
     ver = re.search(r'v(\d+)', subj)
@@ -251,8 +308,10 @@ def main():
     write_js('claims.js', 'claims', claims, 'The claim graph of joint-audit-20270101/dag.json.')
     write_js('records.js', 'records', recs, 'Every reader record, word for word.')
     print('rounds %s' % ', '.join('%s(%s, %d pins)' % (r['id'], ' '.join(r['readers'][:1] + r['readers'][-1:]), r['pins']) for r in rnds))
-    print('records %d from %d reader files; claim graph %d nodes, %d edges, %d releases, %d + %d replies; cited records %d, audit findings %d, unresolved %s' %
-          (len(recs), len(files), len(claims['nodes']), len(claims['edges']), len(claims['releases']), len(claims['replies']), len(claims['later_replies']), len(claims['records']), len(claims['findings']), claims['unresolved'] or 'none'))
+    print('records %d from %d reader files; claim graph %d nodes, %d edges, %d releases, %d replies; cited records %d, audit findings %d, unresolved %s' %
+          (len(recs), len(files), len(claims['nodes']), len(claims['edges']), len(claims['releases']), len(claims['replies']), len(claims['records']), len(claims['findings']), claims['unresolved'] or 'none'))
+    for e in claims['history']['editions']:
+        print('  edition v%s: %d claims, %d relations; +%d claims, %d reworded, %d roles, %d moved; relations +%d, -%d, %d redrawn' % (e['version'], e['nodes'], e['edges'], len(e['added']), len(e['reworded']), len(e['roles']), len(e['moved']), len(e['edges_added']), len(e['edges_removed']), len(e['edges_changed'])))
 
 
 if __name__ == '__main__':

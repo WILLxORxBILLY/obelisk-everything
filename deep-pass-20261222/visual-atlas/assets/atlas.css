@@ -147,6 +147,14 @@ code, .mono { font-family: var(--mono); font-size: 0.9em; }
 .formula { overflow-x: auto; padding: 10px 2px 4px; font-size: 15px; }
 .disclose { border: 0; background: none; padding: 0; color: var(--accent); cursor: pointer; font-weight: 520; font-size: 13px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 
+/* old text beside new */
+.diff { font-size: 13px; line-height: 1.5; margin: 4px 0 0; }
+.diff del { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 1px; }
+.diff ins { color: var(--ink); font-weight: 560; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 2.5px; }
+.edit { border-left: 2px solid var(--line-2); padding: 1px 0 2px 12px; margin-top: 12px; }
+.edit h4 { font-size: 12.5px; font-weight: 620; }
+.edit .f { font-size: 11.5px; color: var(--ink-3); margin-top: 7px; }
+
 /* tooltip */
 #tip { position: fixed; z-index: 80; max-width: 340px; pointer-events: none; background: var(--surface); border: 1px solid var(--line-2); border-radius: 9px; box-shadow: var(--shadow); padding: 9px 12px; font-size: 12.5px; line-height: 1.42; opacity: 0; transition: opacity 0.1s; left: 0; top: 0; }
 #tip.on { opacity: 1; }

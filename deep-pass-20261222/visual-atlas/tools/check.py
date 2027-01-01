@@ -37,8 +37,9 @@ def data_checks():
     ok('every dag.json edge is kept: source, target, kind, in order', [(e['source'], e['target'], e['kind']) for e in cl['edges']] == [(e['source'], e['target'], e['kind']) for e in dag['edges']])
     same('claims per obligation and role', dict(sorted(Counter('%s %s' % (n['obligation'], n['status']) for n in cl['nodes']).items())), dict(sorted(Counter('%s %s' % (n['obligation'], n['status']) for n in dag['nodes']).items())))
     same('relations per kind', dict(sorted(Counter(e['kind'] for e in cl['edges']).items())), dict(sorted(Counter(e['kind'] for e in dag['edges']).items())))
-    for k in ('releases', 'replies', 'later_replies'):
-        ok('%s kept word for word' % k.replace('_', ' '), all(all(c[x] == d[x] for x in d) for c, d in zip(cl[k], dag[k])) and len(cl[k]) == len(dag[k]), '%d' % len(dag[k]))
+    ok('releases kept word for word', all(all(c[x] == d[x] for x in d) for c, d in zip(cl['releases'], dag['releases'])) and len(cl['releases']) == len(dag['releases']), '%d' % len(dag['releases']))
+    rep = [(k, r) for k in dag if k.endswith('replies') for r in dag[k]]
+    ok('every lane reply kept word for word', [{x: v for x, v in c.items() if x != 'group'} for c in cl['replies']] == [r for _, r in rep], '%d in %d groups' % (len(rep), len({k for k, _ in rep})))
     src, per = {}, {}
     for name, path in readers():
         rows = jsonl(path)
@@ -53,11 +54,29 @@ def data_checks():
     same('pinned branches per round', {r['id']: r['pins'] for r in meta['rounds']}, dict(Counter(p[0] for p in P)))
     same('readers in rounds', sorted((x for r in meta['rounds'] for x in r['readers']), key=lambda s: int(s[1:])), sorted((n for n, _ in readers() if n != 'M'), key=lambda s: int(s[1:])))
     txt = read(os.path.join(DEEP, 'BACKFILL-20261231.md'))
-    for rnd, pat in (('evening', r'Their (\d+) records'), ('dawn', r'\(R20 to R26; (\d+) records'), ('morning', r'Readers R27 to R31 \((\d+) records')):
+    for rnd, pat in (('evening', r'Their (\d+) records'), ('dawn', r'\(R20 to R26; (\d+) records'), ('morning', r'Readers R27 to R31 \((\d+) records'), ('midday', r'Readers R32 to R35 \((\d+) records')):
         m = re.search(pat, txt)
         want = {x for r in meta['rounds'] if r['id'] == rnd for x in r['readers']}
         if m:
             same('records of the %s round and the number BACKFILL-20261231.md states' % rnd, sum(per[x] for x in want), int(m.group(1)))
+    say()
+    say('1b. Edit history: old text is kept beside the new')
+    H = cl['history']
+    log = git('log', '--reverse', '--format=%H', '--', rel(os.path.join(AUDIT, 'dag.json'))).split()
+    same('editions of dag.json shown and commits that wrote it', [e['commit'] for e in H['editions']], log)
+    eds = [json.loads(git('show', '%s:%s' % (c, rel(os.path.join(AUDIT, 'dag.json'))))) for c in log]
+    at = [{n['id']: n for n in d['nodes']} for d in eds]
+    want = {}
+    for a, b in zip(at, at[1:]):
+        for i in a:
+            for k in (b.get(i) or {}):
+                if a[i].get(k) != b[i][k]:
+                    want.setdefault(i, []).append((k, a[i].get(k), b[i][k]))
+    ok('every change to a claim is shown with its exact old and new text', {i: [(c['field'], c['old'], c['new']) for c in l] for i, l in H['nodes'].items()} == want, '%d changes to %d claims' % (sum(map(len, want.values())), len(want)))
+    ek = [{(e['source'], e['target']): e.get('kind', 'rests') for e in d['edges']} for d in eds]
+    wantk = [(k, a[k], b.get(k)) for a, b in zip(ek, ek[1:]) for k in a if b.get(k) != a[k]]
+    ok('every relation that was redrawn or removed is shown', sorted((tuple(k.split('>')), c['old'], c['new']) for k, l in H['edges'].items() for c in l) == sorted(wantk, key=lambda t: (t[0], t[1])), '%d redrawn, %d removed' % (sum(1 for w in wantk if w[2]), sum(1 for w in wantk if not w[2])))
+    same('claims with a revision triangle', sum(1 for n in cl['nodes'] if n['changes']), sum(1 for i in want if i in at[-1]))
     say()
     say('2. Evidence roles are never raised')
     notes = jload(os.path.join(HERE, 'claims_notes.json'))['nodes']
@@ -95,6 +114,7 @@ def data_checks():
         t = read(svg)
         same('claims.svg: claims drawn', len(re.findall(r'data-n="', t)), len(dag['nodes']))
         same('claims.svg: relations drawn', len(re.findall(r'data-e="', t)), len(dag['edges']))
+        same('claims.svg: revision triangles', len(re.findall(r'class="rev"', t)), sum(1 for n in read_js('claims.js')['nodes'] if n['changes']))
         ok('claims.svg names the checksum of its source', sha256(os.path.join(AUDIT, 'dag.json')) in re.sub(r'</text>\s*<text[^>]*>', '', t))
         pdf = subprocess.run(['pdftotext', '-layout', svg[:-3] + 'pdf', '-'], capture_output=True, text=True)
         if pdf.returncode == 0:
@@ -129,6 +149,9 @@ def page_checks(dag):
     c = P['claims']['counts']
     for k, w in (('nodes2d', 'nodes'), ('nodes3d', 'nodes'), ('rows', 'nodes'), ('edges2d', 'edges'), ('edges3d', 'edges')):
         same('claims: %s drawn' % {'nodes2d': 'claims on the plate', 'nodes3d': 'claims in 3D', 'rows': 'rows in the table twin', 'edges2d': 'relations on the plate', 'edges3d': 'relations in 3D'}[k], c[k], len(dag[w]))
+    rv = [n['id'] for n in read_js('claims.js')['nodes'] if n['changes']]
+    same('claims: revision triangles on the plate', c['revisions2d'], len(rv))
+    same('claims: revision triangles in 3D (the two beams show theirs on the plate)', c['revisions3d'], len([i for i in rv if i not in ('Q', 'Q-join')]))
     same('claims: role glyphs in 3D (the two beams carry their own)', c['glyphs3d'], len(dag['nodes']) - 2)
     st = c['stats']
     ok('claims: drawing budget', st['calls'] <= 90 and st['triangles'] <= 900000, '%d draw calls (at most 90), %d triangles (at most 900,000)' % (st['calls'], st['triangles']))
@@ -174,12 +197,23 @@ def main():
     say('Obelisk visual atlas: checks. Agent-written log of tools/check.py.')
     say('Built from deep pass v%s, commit %s. Run at %s UTC (when the check ran; not part of the theory).' % (meta['deep_pass_version'], meta['deep_pass_commit'], datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M')))
     say()
+    full = '--no-pages' not in sys.argv
+    st = subprocess.Popen([sys.executable, '-I', os.path.join(HERE, 'selftest.py')], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) if full else None
     dag = data_checks()
-    if '--no-pages' not in sys.argv:
+    if full:
         page_checks(dag)
     privacy()
+    if st:
+        out = st.communicate()[0].rstrip().splitlines()
+        say()
+        say('7. Would these checks notice damage? One fault planted at a time in a copy of the data (tools/selftest.py)')
+        for l in out[:-1]:
+            say(l)
+        ok('every planted fault is caught', st.returncode == 0, out[-1] if out else 'no output')
     say()
     say('%s %d checks, %d failed%s' % ('FAIL' if FAILS else 'PASS', N[0], len(FAILS), (': ' + '; '.join(FAILS)) if FAILS else ''))
+    if not full:
+        sys.exit(1 if FAILS else 0)  # a partial run does not replace the log
     open(os.path.join(ATLAS, 'CHECKS.log'), 'w', encoding='utf8').write('\n'.join(LINES) + '\n')
     write_js('checks.js', 'checks', dict(passed=N[0] - len(FAILS), failed=len(FAILS), summary='%d checks ran on the last build; %s.' % (N[0], 'all passed' if not FAILS else '%d failed' % len(FAILS))), 'Result of tools/check.py.')
     sys.exit(1 if FAILS else 0)

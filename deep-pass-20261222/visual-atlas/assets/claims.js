@@ -12,7 +12,7 @@
   const q = new URLSearchParams(location.search);
   if (q.get('panes')) S.mode = q.get('panes');
 
-  A.bar('claims', { search: true, key: () => A.openKey(['roles', 'evidence', 'edges', 'rounds', 'words'], h('p', { class: 'note' }, 'The two beams run across all four obligations. The lower beam is the verdict: countermodels carry it. The upper beam is the open question, so its outline does not close.')) });
+  A.bar('claims', { search: true, key: () => A.openKey(['roles', 'evidence', 'changes', 'edges', 'rounds', 'words'], h('p', { class: 'note' }, 'The two beams run across all four obligations. The lower beam is the verdict: countermodels carry it. The upper beam is the open question, so its outline does not close.')) });
   A.$('#sub').textContent = `${nodes.length} claims and ${edges.length} relations from the joint audit. Countermodels carry the verdict. No claim is derived from the primitives alone. ${A.builtFrom()}.`;
 
   /* ---------------------------------------------------------------- questions to the graph */
@@ -130,6 +130,10 @@
     for (const role of Object.keys(A.ROLE)) { const c = crowd(cards.filter((n) => n.status === role), K.solids.GLYPH[role](), M(role, {}), (n) => [gx(n), center(n)[1], n.status === 'supplied' ? 0 : 9, r]); if (c) glyphs.push(c); }
     for (const ev of ['full', 'part']) crowd(cards.filter((n) => n.recheck === ev), K.solids.GLYPH[ev](), M('ring-' + ev, {}), (n) => [gx(n), center(n)[1], n.status === 'supplied' ? 0 : 8, r]);
 
+    /* revision triangles at the corner of every claim that a later edition changed */
+    const revised = cards.filter((n) => n.changes), corner = (n) => { const b = L.boxes[n.id]; return [X(b[0] + b[2] - 11), Y(b[1] + 12.5)]; };
+    crowd(revised, K.solids.GLYPH.revision(), M('revision', { roughness: 0.6 }), (n) => [...corner(n), n.status === 'supplied' ? 0 : 1.5, 7.2], false);
+
     /* beams: a box whose edges are drawn in the fragment shader. The open one is only its edges, with a gap */
     const beams = [], hits = [], Qb = L.boxes['Q'], Jb = L.boxes['Q-join'];
     const beamMat = (open) => {
@@ -184,7 +188,9 @@
 
     /* text: on the cards, on the beams, on the sheets */
     const lab = new K.Labels(stage, D.msdf, 512), text = {}, beamText = [];
-    for (const n of cards) { const b = L.boxes[n.id], fs = 12.2; text[n.id] = lab.add({ lines: lab.wrap(n.short || n.label, (b[2] - 50) / fs, 3), at: [X(b[0] + 42), center(n)[1], 0], size: fs, world: true, line: 1.2, token: 'ink' }); }
+    for (const n of cards) { const b = L.boxes[n.id], fs = 12.2; text[n.id] = lab.add({ lines: lab.wrap(n.short || n.label, (b[2] - (n.changes ? 62 : 50)) / fs, 3), at: [X(b[0] + 42), center(n)[1], 0], size: fs, world: true, line: 1.2, token: 'ink' }); }
+    const mark = {};
+    for (const n of revised) mark[n.id] = lab.add({ text: String(n.changes), at: [corner(n)[0], corner(n)[1] - 1.1, 0], size: 7.4, world: true, align: 'center', token: 'ink-2' });
     for (const m of beams) {
       const u = m.userData, bx = m.position.x - u.w / 2, y = m.position.y;
       if (u.id === 'Q') beamText.push(lab.add({ text: `${u.part} ${A.OBL[u.part].name}`, at: [bx + 15, y + 9, 0], size: 20, world: true, token: 'ink' }), lab.add({ text: `not forced: ${carriers[u.part].rests.length} countermodels`, at: [bx + 15, y - 14, 0], size: 12.5, world: true, token: 'ink-2' }));
@@ -209,6 +215,7 @@
       wires.uniforms.uGap.value = Math.max(GAP * z, 0.001);
       for (const c of crowds) c.list.forEach((n, i) => { const [x, y, dz, s] = c.place(n); c.put(i, x, y, Z(n) + dz, s); });
       for (const n of cards) text[n.id].at.z = Z(n) + 2.2;
+      for (const n of revised) mark[n.id].at.z = Z(n) + 3;
       beams.forEach((m, i) => { m.material.userData.u.half.value.set(m.userData.w / 2, m.userData.h / 2, half); hits[i].scale.z = half * 2; });
       for (const t of beamText) t.at.z = half + 1;
       const on = Math.min(1, z * 4);
@@ -230,6 +237,7 @@
       set(mats.card, paper); mats.card.emissiveIntensity = dark ? 0.012 : 0.16; set(mats.frame, c('supplied-line')); set(mats.pad, paper);
       for (const k of Object.keys(A.ROLE)) if (mats[k]) set(mats[k], k === 'supplied' ? c('supplied-line') : k === 'open' ? c('open-line') : c(k), k === 'derived' ? c('supplied-line') : blend(c(k), dark ? '#14161a' : '#ffffff', 0.55));
       for (const k of ['full', 'part']) set(mats['ring-' + k], c('ink'));
+      set(mats.revision, c('ink-2'));
       for (const m of beams) { m.material.color.set(paper); m.material.userData.u.edge.value.set(m.userData.id === 'Q' ? c('countermodel') : c('open-line')); }
       for (const t of lab.items) t.color.set(c(t.token));
       for (const s of sheets) { s.sh.material.color.set(dark ? '#9fb0d0' : '#ffffff'); s.ln.material.color.set(c('line-2')); }
@@ -243,6 +251,7 @@
       const al = (id) => (!shown(by.get(id)) ? 0.05 : S.cut ? (id === S.cut ? 0.25 : fall.has(id) ? 0.3 : 1) : lit ? (lit.N.has(id) ? 1 : 0.12) : 1);
       for (const k of crowds) k.list.forEach((n, i) => k.fade(i, al(n.id)));
       for (const n of cards) text[n.id].alpha = Math.max(0.08, al(n.id));
+      for (const n of revised) mark[n.id].alpha = Math.max(0.05, al(n.id));
       beams.forEach((m) => { m.material.userData.u.uA.value = lit && !lit.N.has(m.userData.id) ? 0.3 : 1; });
       edges.forEach((e, i) => {
         const on = shown(by.get(e.source)) && shown(by.get(e.target)), lost = S.cut && e.kind === 'rests' && (e.source === S.cut || fall.has(e.source)), hot = S.hover && (S.hover.e === i || S.hover.n === e.source || S.hover.n === e.target);
@@ -273,7 +282,9 @@
       f.span = Math.max(f.span, 420);
       stage.rig.go(f);
     };
-    return { stage, look, light3, see, pick, count: () => ({ cards: cc.mesh.count + hc.mesh.count + new Set(beams.map((m) => m.userData.id)).size, wires: wires.count, glyphs: glyphs.reduce((s, k) => s + k.mesh.count, 0) }) };
+    /* where a point of a claim's card is on the screen, and which claims lie on the front sheet (used by the page probe) */
+    const where3 = (id, u, v) => { const b = L.boxes[id], p = stage.project(new T.Vector3(X(b[0] + b[2] * u), Y(b[1] + b[3] * v), lay(by.get(id)) * GAP * S.open)), c = stage.canvas.getBoundingClientRect(); return [c.left + p[0], c.top + p[1]]; };
+    return { stage, look, light3, see, pick, where: where3, front: cards.filter((n) => n.round === layers[layers.length - 1]).map((n) => n.id), count: () => ({ cards: cc.mesh.count + hc.mesh.count + new Set(beams.map((m) => m.userData.id)).size, wires: wires.count, glyphs: glyphs.reduce((s, k) => s + k.mesh.count, 0), revised: revised.length }) };
   }
 
   /* ---------------------------------------------------------------- one state, both drawings */
@@ -322,11 +333,24 @@
   const cards = (ids) => ids.map((i) => (C.records[i] ? A.recordCard(C.records[i]) : C.findings[i] ? A.findingCard(C.findings[i]) : null));
   const where = (...l) => h('p', { class: 'src mono', style: 'font-size:11px;color:var(--ink-2);overflow-wrap:anywhere' }, l.map((x, i) => [i ? h('br') : '', x]));
   const relCard = (r) => h('details', { class: 'rec' }, h('summary', {}, `${r.id}: ${r.headline}`), h('dl', {}, [['Lane and commit', `${r.lane}, ${r.commit}`], ['Premises it states', r.premises], ['Evidence', r.evidence], ['Missing', r.missing], ['Novelty', r.novelty], ['Status change', r.change]].flatMap(([a, b]) => [h('dt', {}, a), h('dd', {}, b)])), h('button', { class: 'disclose', onclick: () => openRelease(r) }, 'Light up this release in the graph'));
+  const FIELD = { label: 'Wording', status: 'Role', obligation: 'Obligation', evidence: 'Evidence', sources: 'Sources', checked_here: 'Tool' }, H = C.history;
+  const edition = (v) => H.editions.find((e) => e.version === v);
+  const title = (v) => { const e = edition(v); return `Edition v${v}${e && e.audits.length ? ', after audit ' + e.audits.join(' and ') : ''}`; };
+  function changes(n) {
+    const own = H.nodes[n.id] || [], vs = [...new Set(own.map((c) => c.version))].reverse(), rel = Object.entries(H.edges).filter(([k]) => k.split('>').includes(n.id)).flatMap(([k, l]) => l.map((c) => ({ ...c, a: k.split('>')[0], b: k.split('>')[1] })));
+    if (!vs.length && !rel.length) return null;
+    const nm = (i) => '\u201c' + (by.has(i) ? by.get(i).short : i) + '\u201d';
+    return A.section('What later editions changed', vs.map((v) => {
+      const l = own.filter((c) => c.version === v), why = [...new Set(l.flatMap((c) => c.why))].map((i) => H.findings[i]);
+      return h('div', { class: 'edit' }, h('h4', {}, title(v)), l.map((c) => [h('div', { class: 'f' }, FIELD[c.field] || c.field), c.field === 'status' ? A.diff(A.ROLE[c.old] ? A.ROLE[c.old].name : c.old, A.ROLE[c.new] ? A.ROLE[c.new].name : c.new) : A.diff(c.old, c.new)]), why.length ? h('details', { class: 'f' }, h('summary', { style: 'cursor:pointer' }, `Audit findings that name this claim: ${why.map((w) => w.id).join(', ')}`), why.map(A.findingCard)) : null);
+    }), rel.length ? h('div', { class: 'edit' }, h('h4', {}, 'Relations'), rel.map((c) => h('p', { class: 'note', style: 'margin-top:5px' }, c.field === 'removed' ? `v${c.version} removed: ${nm(c.b)} ${c.old === 'rests' ? 'rests on' : A.EDGE[c.old].name} ${nm(c.a)}${edition(c.version) && edition(c.version).audits.length ? ', after audit ' + edition(c.version).audits.join(' and ') : ''}.` : `v${c.version} redrew ${nm(c.a)} and ${nm(c.b)}: from \u201c${A.EDGE[c.old].name}\u201d to \u201c${A.EDGE[c.new].name}\u201d.`))) : null);
+  }
   function openNode(n) {
     const e = E.get(n.id).map((k) => edges[k]), up = e.filter((x) => x.kind === 'rests' && x.target === n.id).map((x) => x.source), down = e.filter((x) => x.kind === 'rests' && x.source === n.id).map((x) => x.target), other = e.filter((x) => x.kind !== 'rests');
     const head = [h('div', { class: 'chips' }, h('span', { class: 'chip' }, h('span', { html: A.glyphSVG(n.status, 'none', 16) }), A.ROLE[n.status].name), h('span', { class: 'chip q' }, A.EVID[n.recheck].name), h('span', { class: 'chip q' }, n.obligation === 'all' ? 'All four' : n.obligation + ' ' + A.OBL[n.obligation].name)), h('h2', { style: 'margin-top:8px' }, n.short || n.label)];
     if (n.id === 'Q') {
       drawer.open(head, [h('p', { class: 'full' }, C.verdict), where('deep-pass-20261222/joint-audit-20270101/AUDIT.md, section 1'),
+        changes(n),
         ...C.status.map((s) => A.section(`${s.id} ${A.OBL[s.id].name}: ${A.OBL[s.id].ask}`, h('dl', { class: 'ob' }, h('dt', {}, 'Audit'), h('dd', {}, s.before), h('dt', {}, 'Replies'), h('dd', {}, s.added), h('dt', {}, 'Now'), h('dd', {}, h('b', {}, s.now))), h('p', { class: 'note', style: 'margin:10px 0 2px' }, 'Carried by'), list(carriers[s.id].rests), carriers[s.id].agrees.length ? [h('p', { class: 'note', style: 'margin:8px 0 2px' }, 'Later claims that agree. The lanes read each other, so this is not independent support.'), list(carriers[s.id].agrees)] : null))]);
       return;
     }
@@ -340,15 +364,16 @@
       A.section('Who checked it', h('p', { class: 'note' }, h('b', {}, A.EVID[n.recheck].name + '. '), n.recheck === 'none' ? 'The evidence below is the source\u2019s own.' : n.recheck_why), h('dl', { class: 'ob' }, h('dt', {}, 'Evidence'), h('dd', {}, n.evidence), n.checked_here ? [h('dt', {}, 'Tool'), h('dd', {}, n.checked_here)] : null)),
       A.section('Rests on', list(up)), A.section('Used by', list(down)),
       A.section('Other relations', other.length ? h('ul', { class: 'links' }, other.map((x) => link(x.source === n.id ? x.target : x.source, x.source === n.id ? 'this claim ' + A.EDGE[x.kind].from + ' it' : 'it ' + A.EDGE[x.kind].from + ' this claim'))) : null),
+      changes(n),
       n.cites.length ? A.section('Records: the exact words', cards(n.cites)) : null,
       A.section('Releases', n.releases.map((r) => relCard(C.releases.find((x) => x.id === r)))),
-      A.section('Where this claim is written down', where(n.at, n.built_at), h('p', { class: 'note', style: 'margin-top:6px' }, `Read in the ${A.roundName(n.round).toLowerCase()}. That is when it was collected, not when it holds.`))
+      A.section('Where this claim is written down', where(n.at, n.built_at), h('p', { class: 'note', style: 'margin-top:6px' }, `Read in the ${A.roundName(n.round).toLowerCase()}${n.also.length ? ', corrected with the ' + n.also.map((r) => A.roundName(r).toLowerCase()).join(' and ') : ''}. That is when it was collected, not when it holds.`))
     ]);
   }
   function openEdge(k) {
     const e = edges[k], K = A.EDGE[e.kind], rests = e.kind === 'rests';
     S.sel = null; S.group = { N: new Set([e.source, e.target]), W: new Set([k]) };
-    drawer.open([h('span', { html: A.edgeSVG(e.kind) }), h('h2', {}, K.name.charAt(0).toUpperCase() + K.name.slice(1))], [h('p', { class: 'full' }, K.say), A.section(rests ? 'This claim' : 'From', list([rests ? e.target : e.source])), A.section(rests ? 'uses this one' : 'To', list([rests ? e.source : e.target])), A.section('Where this relation is written down', where(e.at))]);
+    drawer.open([h('span', { html: A.edgeSVG(e.kind) }), h('h2', {}, K.name.charAt(0).toUpperCase() + K.name.slice(1))], [h('p', { class: 'full' }, K.say), A.section(rests ? 'This claim' : 'From', list([rests ? e.target : e.source])), A.section(rests ? 'uses this one' : 'To', list([rests ? e.source : e.target])), (H.edges[e.source + '>' + e.target] || []).length ? A.section('What later editions changed', H.edges[e.source + '>' + e.target].map((c) => h('div', { class: 'edit' }, h('h4', {}, title(c.version)), A.diff(A.EDGE[c.old].name, A.EDGE[c.new].name)))) : null, A.section('Where this relation is written down', where(e.at))]);
     refresh();
   }
   const light = (hit) => { S.sel = null; S.group = hit.length ? { N: new Set(hit), W: new Set(edges.map((e, i) => (hit.includes(e.source) && hit.includes(e.target) ? i : -1)).filter((i) => i >= 0)) } : null; };
@@ -424,10 +449,10 @@
   const twin = A.$('#twin');
   const toggle = (on) => { twin.hidden = !on; A.$('#table').setAttribute('aria-pressed', String(on)); };
   twin.append(h('table', { class: 't' }, h('caption', {}, `Every claim of the graph, with its role, its evidence and its relations. ${nodes.length} rows. Select a claim to open its record.`),
-    h('thead', {}, h('tr', {}, ['Claim', 'Full label with conditions', 'Obligation', 'Role', 'Checked', 'Rests on', 'Other relations', 'Records', 'Round (collection metadata)'].map((t) => h('th', { scope: 'col' }, t)))),
+    h('thead', {}, h('tr', {}, ['Claim', 'Full label with conditions', 'Obligation', 'Role', 'Checked', 'Rests on', 'Other relations', 'Records', 'Changed by editions', 'Round (collection metadata)'].map((t) => h('th', { scope: 'col' }, t)))),
     h('tbody', {}, nodes.map((n) => {
       const e = E.get(n.id).map((k) => edges[k]);
-      return h('tr', { 'data-row': n.id }, h('td', {}, h('button', { onclick: () => { toggle(false); select(n.id); } }, n.short || n.label), h('div', { class: 'mono', style: 'color:var(--ink-3);font-size:11px' }, n.id)), h('td', {}, n.label), h('td', {}, n.obligation), h('td', {}, A.ROLE[n.status].name), h('td', {}, A.EVID[n.recheck].name), h('td', {}, e.filter((x) => x.kind === 'rests' && x.target === n.id).map((x) => x.source).join(', ')), h('td', {}, e.filter((x) => x.kind !== 'rests').map((x) => `${x.source} ${A.EDGE[x.kind].from} ${x.target}`).join('; ')), h('td', { class: 'mono', style: 'font-size:11px' }, n.cites.join(' ')), h('td', {}, A.roundName(n.round)));
+      return h('tr', { 'data-row': n.id }, h('td', {}, h('button', { onclick: () => { toggle(false); select(n.id); } }, n.short || n.label), h('div', { class: 'mono', style: 'color:var(--ink-3);font-size:11px' }, n.id)), h('td', {}, n.label), h('td', {}, n.obligation), h('td', {}, A.ROLE[n.status].name), h('td', {}, A.EVID[n.recheck].name), h('td', {}, e.filter((x) => x.kind === 'rests' && x.target === n.id).map((x) => x.source).join(', ')), h('td', {}, e.filter((x) => x.kind !== 'rests').map((x) => `${x.source} ${A.EDGE[x.kind].from} ${x.target}`).join('; ')), h('td', { class: 'mono', style: 'font-size:11px' }, n.cites.join(' ')), h('td', {}, [...new Set((H.nodes[n.id] || []).map((c) => 'v' + c.version))].join(', ')), h('td', {}, A.roundName(n.round)));
     }))));
   A.$('#table').addEventListener('click', () => toggle(twin.hidden));
 
@@ -436,7 +461,7 @@
   A.finder([
     ...nodes.map((n) => ({ id: n.id, title: n.short || n.label, sub: n.label, text: n.evidence + ' ' + n.sources, icon: A.glyphSVG(n.status, n.recheck, 20), boost: 4, go: go(() => select(n.id)) })),
     ...C.releases.map((r) => ({ id: r.id, title: r.headline, sub: 'Release: ' + r.label + ', ' + r.lane, text: r.premises + r.evidence, boost: 1, go: go(() => openRelease(r)) })),
-    ...C.replies.concat(C.later_replies).map((r) => ({ id: r.record, title: r.quote, sub: 'Lane reply: ' + r.lane, boost: 0.5, go: go(() => openReply(r)) })),
+    ...C.replies.map((r) => ({ id: r.record, title: r.quote, sub: 'Lane reply: ' + r.lane, boost: 0.5, go: go(() => openReply(r)) })),
     ...Object.values(C.records).map((r) => ({ id: r.id, title: r.claim.length > 150 ? r.claim.slice(0, 150) + '\u2026' : r.claim, sub: 'Record: ' + r.lane, text: r.source, go: go(() => openRecord(r)) }))
   ], 'Search claims, releases and records');
   addEventListener('atlas-layout', () => setTimeout(() => { if (T3) T3.stage.resize(); }, 230));
@@ -446,7 +471,7 @@
   const m = /n=([\w-]+)/.exec(location.hash);
   if (m && by.has(m[1])) select(m[1]);
   /* what is really drawn, for tools/check.py */
-  window.atlasCounts = () => ({ nodes2d: svg.querySelectorAll('[data-n]').length, edges2d: svg.querySelectorAll('[data-e]').length, rows: twin.querySelectorAll('tbody tr').length, ...(T3 ? { nodes3d: T3.count().cards, edges3d: T3.count().wires, glyphs3d: T3.count().glyphs, stats: T3.stage.stats() } : {}) });
+  window.atlasCounts = () => ({ nodes2d: svg.querySelectorAll('[data-n]').length, edges2d: svg.querySelectorAll('[data-e]').length, revisions2d: svg.querySelectorAll('.rev').length, rows: twin.querySelectorAll('tbody tr').length, ...(T3 ? { nodes3d: T3.count().cards, edges3d: T3.count().wires, glyphs3d: T3.count().glyphs, revisions3d: T3.count().revised, stats: T3.stage.stats() } : {}) });
   window.atlasReady = document.fonts.ready.then(() => true);
   window.atlasView = { S, select, camera, setMode, withdraw, T3: () => T3 };
 })();

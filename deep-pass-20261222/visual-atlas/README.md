@@ -17,13 +17,13 @@ More views are planned in `ROADMAP.md`. Changes are in `CHANGELOG.md`.
 - **Shape and colour** say what kind of claim it is: derived under its premises, supplied, countermodel, price, open, control.
 - **The ring** says who checked it. A full ring: rechecked here. A half ring: rechecked here in part. No ring: reported, which means read and quoted.
 - **Supplied premises are hollow and dashed.** Nothing forces them, and nobody adopted them.
+- **A triangle with a number** marks a claim that later editions changed. Its panel shows the old text beside the new, and the audit findings that name it.
 - **Reading rounds are collection metadata.** There is no clock in Obelisk, and no view draws time as part of the theory.
 
 ## How it is built
 ```
-python3 tools/build.py      # data, layout, print plates, stills (about 30 seconds)
-python3 tools/check.py      # counts, quotes, roles, colours, pages, privacy; writes CHECKS.log
-python3 tools/selftest.py   # plants faults in a copy and expects check.py to catch each one
+python3 tools/build.py   # data, layout, print plates, stills
+python3 tools/check.py   # counts, quotes, roles, history, colours, pages, privacy, and a self-test that plants faults; writes CHECKS.log
 ```
 - `tools/build_data.py` reads `../joint-audit-20270101/dag.json`, the reader records, the pins and the audit text. It keeps them word for word.
 - `tools/layout_claims.py` places the claims and routes the wires. Fixed seeds, so the same data gives the same plate.

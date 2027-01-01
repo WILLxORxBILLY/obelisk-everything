@@ -32,7 +32,7 @@ def rel(p):
 
 def git(*a):
     r = subprocess.run(['git', '-C', REPO] + list(a), capture_output=True)
-    return r.stdout.decode('utf8', 'replace').strip() if r.returncode == 0 else ''
+    return r.stdout.decode('utf8', 'replace').rstrip() if r.returncode == 0 else ''  # only the end: 'git status' lines may start with a space
 
 
 def write_js(name, key, obj, note):

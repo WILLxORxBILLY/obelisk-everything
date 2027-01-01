@@ -1,48 +1,55 @@
 Obelisk visual atlas: checks. Agent-written log of tools/check.py.
-Built from deep pass v108, commit ab6506d9183cf8c514e4c0546bcda9767ae18253. Run at 2027-01-01 19:17 UTC (when the check ran; not part of the theory).
+Built from deep pass v109, commit 1522167eb3f826caa103eabae82a0d0a9a5b99ea. Run at 2027-01-01 19:25 UTC (when the check ran; not part of the theory).
 
 1. Data modules against their sources
   pass the source files still have the checksums the atlas was built from: 6 files
-  pass claims in claims.js and nodes in dag.json: 57
-  pass relations in claims.js and edges in dag.json: 53
+  pass claims in claims.js and nodes in dag.json: 63
+  pass relations in claims.js and edges in dag.json: 59
   pass every field of every dag.json node is kept word for word
   pass every dag.json edge is kept: source, target, kind, in order
-  pass claims per obligation and role: {'O1 countermodel': 5, 'O1 supplied': 1, 'O2 countermodel': 4, 'O2 price': 1, 'O2 supplied': 2, 'O3 control': 1, 'O3 countermodel': 9, 'O3 derived': 12, 'O3 price': 1, 'O3 supplied': 7, 'O4 countermodel': 2, 'O4 derived': 1, 'O4 open': 2, 'O4 price': 2, 'O4 supplied': 2, 'all countermodel': 4, 'all open': 1}
-  pass relations per kind: {'agrees': 13, 'analogy': 2, 'refines': 6, 'restricts': 3, 'rests': 29}
+  pass claims per obligation and role: {'O1 countermodel': 7, 'O1 supplied': 2, 'O2 countermodel': 5, 'O2 price': 1, 'O2 supplied': 2, 'O3 control': 1, 'O3 countermodel': 8, 'O3 derived': 12, 'O3 price': 2, 'O3 supplied': 7, 'O4 countermodel': 3, 'O4 derived': 1, 'O4 open': 2, 'O4 price': 3, 'O4 supplied': 2, 'all countermodel': 4, 'all open': 1}
+  pass relations per kind: {'agrees': 16, 'analogy': 3, 'refines': 8, 'restricts': 3, 'rests': 29}
   pass releases kept word for word: 15
-  pass replies kept word for word: 20
-  pass later replies kept word for word: 9
-  pass records per reader: {'M': 99, 'R1': 120, 'R2': 90, 'R3': 91, 'R4': 209, 'R5': 177, 'R6': 147, 'R7': 66, 'R8': 95, 'R9': 98, 'R10': 87, 'R11': 108, 'R12': 43, 'R13': 45, 'R14': 37, 'R15': 33, 'R16': 70, 'R17': 47, 'R18': 52, 'R19': 41, 'R20': 56, 'R21': 48, 'R22': 41, 'R23': 81, 'R24': 55, 'R25': 54, 'R26': 100, 'R27': 40, 'R28': 41, 'R29': 50, 'R30': 50, 'R31': 46}
-  pass every record is kept word for word (quote, source, status, premises, view): 2417 records, all ids different
-  pass the records a claim cites are the same text as in the reader files: 127 cited records
+  pass every lane reply kept word for word: 39 in 3 groups
+  pass records per reader: {'M': 106, 'R1': 120, 'R2': 90, 'R3': 91, 'R4': 209, 'R5': 177, 'R6': 147, 'R7': 66, 'R8': 95, 'R9': 98, 'R10': 87, 'R11': 108, 'R12': 43, 'R13': 45, 'R14': 37, 'R15': 33, 'R16': 70, 'R17': 47, 'R18': 52, 'R19': 41, 'R20': 56, 'R21': 48, 'R22': 41, 'R23': 81, 'R24': 55, 'R25': 54, 'R26': 100, 'R27': 40, 'R28': 41, 'R29': 50, 'R30': 50, 'R31': 46, 'R32': 40, 'R33': 31, 'R34': 28, 'R35': 34}
+  pass every record is kept word for word (quote, source, status, premises, view): 2557 records, all ids different
+  pass the records a claim cites are the same text as in the reader files: 149 cited records
   pass every record id named by a claim, a release, a reply or AUDIT.md is found: none missing
-  pass pinned branches per round: {'backfill': 23, 'evening': 16, 'night': 19, 'dawn': 20, 'morning': 14}
-  pass readers in rounds: ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'R16', 'R17', 'R18', 'R19', 'R20', 'R21', 'R22', 'R23', 'R24', 'R25', 'R26', 'R27', 'R28', 'R29', 'R30', 'R31']
+  pass pinned branches per round: {'backfill': 23, 'evening': 16, 'night': 19, 'dawn': 20, 'morning': 14, 'midday': 12}
+  pass readers in rounds: ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'R16', 'R17', 'R18', 'R19', 'R20', 'R21', 'R22', 'R23', 'R24', 'R25', 'R26', 'R27', 'R28', 'R29', 'R30', 'R31', 'R32', 'R33', 'R34', 'R35']
   pass records of the evening round and the number BACKFILL-20261231.md states: 283
   pass records of the dawn round and the number BACKFILL-20261231.md states: 435
   pass records of the morning round and the number BACKFILL-20261231.md states: 227
+  pass records of the midday round and the number BACKFILL-20261231.md states: 133
+
+1b. Edit history: old text is kept beside the new
+  pass editions of dag.json shown and commits that wrote it: ['5ae7eb8a078fb260161eb87eec54e998066a280e', '4590720a042550ca92b8d0c681773f83b27c9363', '8ce5c630152191c2853791adb9983afb7e2295f6', '89351b53cc048332db6efd90c9013683c604e6ba', 'ab6506d9183cf8c514e4c0546bcda9767ae18253', '1522167eb3f826caa103eabae82a0d0a9a5b99ea']
+  pass every change to a claim is shown with its exact old and new text: 44 changes to 23 claims
+  pass every relation that was redrawn or removed is shown: 17 redrawn, 9 removed
+  pass claims with a revision triangle: 23
 
 2. Evidence roles are never raised
-  pass every claim has a reviewed short label: 57 labels
+  pass every claim has a reviewed short label: 63 labels
   pass no note is left over from a claim that is gone: none
-  pass a claim counts as rechecked only where dag.json names a check: {'none': 46, 'part': 8, 'full': 3}
+  pass a claim counts as rechecked only where dag.json names a check: {'none': 52, 'part': 8, 'full': 3}
   pass each recheck says what was covered
   pass a check that dag.json calls partial is shown as partial
   pass every derived claim is labelled as standing on its premises
 
 3. The plate
-  pass screen layout: one place per claim: 57
+  pass screen layout: one place per claim: 63
   pass screen layout: no two cards overlap
-  pass screen layout: every wire starts on its source and ends on its target: 53 wires
+  pass screen layout: every wire starts on its source and ends on its target: 59 wires
   pass screen layout: every claim sits above what it rests on
   pass screen layout: no wire runs through a card
-  pass print layout: one place per claim: 57
+  pass print layout: one place per claim: 63
   pass print layout: no two cards overlap
-  pass print layout: every wire starts on its source and ends on its target: 53 wires
+  pass print layout: every wire starts on its source and ends on its target: 59 wires
   pass print layout: every claim sits above what it rests on
   pass print layout: no wire runs through a card
-  pass claims.svg: claims drawn: 57
-  pass claims.svg: relations drawn: 53
+  pass claims.svg: claims drawn: 63
+  pass claims.svg: relations drawn: 59
+  pass claims.svg: revision triangles: 23
   pass claims.svg names the checksum of its source
   pass claims.pdf holds every claim as real text
 
@@ -63,22 +70,24 @@ Built from deep pass v108, commit ab6506d9183cf8c514e4c0546bcda9767ae18253. Run 
   pass palette dark: contrast of body text: 8.12 to 1 at worst (ink-2)
 
 5. Pages, opened from file:// in Chromium with the network off
-  pass index.html: no error, no warning, no network request: ready in 0.5 s with software rendering
+  pass index.html: no error, no warning, no network request: ready in 0.8 s with software rendering
   pass index.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass claims.html: no error, no warning, no network request: ready in 2.5 s with software rendering
+  pass claims.html: no error, no warning, no network request: ready in 4.2 s with software rendering
   pass claims.html: nothing wider than the window, every control named: overflow 0, unnamed 0
   pass home: obligations shown: 4
-  pass home: records counted: 2417
+  pass home: records counted: 2557
   pass home: every view card has both of its pictures: 2
-  pass claims: claims on the plate drawn: 57
-  pass claims: claims in 3D drawn: 57
-  pass claims: rows in the table twin drawn: 57
-  pass claims: relations on the plate drawn: 53
-  pass claims: relations in 3D drawn: 53
-  pass claims: role glyphs in 3D (the two beams carry their own): 55
-  pass claims: drawing budget: 28 draw calls (at most 90), 228690 triangles (at most 900,000)
+  pass claims: claims on the plate drawn: 63
+  pass claims: claims in 3D drawn: 63
+  pass claims: rows in the table twin drawn: 63
+  pass claims: relations on the plate drawn: 59
+  pass claims: relations in 3D drawn: 59
+  pass claims: revision triangles on the plate: 23
+  pass claims: revision triangles in 3D (the two beams show theirs on the plate): 21
+  pass claims: role glyphs in 3D (the two beams carry their own): 61
+  pass claims: drawing budget: 32 draw calls (at most 90), 251986 triangles (at most 900,000)
   pass claims: the panel shows the exact quote of each record: R18-01
-  pass claims: pointing at a mark finds that mark (GPU picking in 3D, and the plate): 8 of 8
+  pass claims: pointing at a mark finds that mark (GPU picking in 3D, and the plate): 9 of 9
   pass claims, keyboard: Enter on a claim opens its panel: Shares even out, given the process
   pass claims, keyboard: Escape closes it: false
   pass claims, keyboard: Slash opens search and typing finds a claim: The stopped world, restated with no axiomsJan 1: axiom-free restatement (R25-02) and a wri
@@ -88,24 +97,26 @@ Built from deep pass v108, commit ab6506d9183cf8c514e4c0546bcda9767ae18253. Run 
   pass no e-mail address, home path, scratch path, machine name or key in any text file: 43 files
   pass no record quotes the protected lines of founder-message-locators.jsonl
   pass nothing outside visual-atlas is changed
-  pass no file over 50 MB: atlas total 7.0 MB in 53 files
+  pass no file over 50 MB: atlas total 7.5 MB in 54 files
 
-PASS 77 checks, 0 failed
-
-Self-test of the check (tools/selftest.py): one fault planted at a time in a copy of the data
+7. Would these checks notice damage? One fault planted at a time in a copy of the data (tools/selftest.py)
   pass an undamaged copy: passes
-  caught a claim is missing: FAIL claims in claims.js and nodes in dag.json: page or data has 56, source has 57
+  caught a claim is missing: FAIL claims in claims.js and nodes in dag.json: page or data has 62, source has 63
   caught a relation changes its kind: FAIL every dag.json edge is kept: source, target, kind, in order
   caught a supplied premise is shown as derived: FAIL every field of every dag.json node is kept word for word
-  caught a reported claim is shown as rechecked: FAIL a claim counts as rechecked only where dag.json names a check: {'none': 45, 'part': 8, 'full': 4}
+  caught a reported claim is shown as rechecked: FAIL a claim counts as rechecked only where dag.json names a check: {'none': 51, 'part': 8, 'full': 4}
   caught a partial recheck is shown as full: FAIL a check that dag.json calls partial is shown as partial
-  caught a quote is altered: FAIL every record is kept word for word (quote, source, status, premises, view): 2417 records, all ids differe
-  caught a record is dropped: FAIL records per reader: page or data has {'M': 98, 'R1': 120, 'R2': 90, 'R3': 91, 'R4': 209, 'R5': 177, 'R6':
-  caught a cited quote is altered: FAIL the records a claim cites are the same text as in the reader files: 127 cited records
+  caught an old wording is dropped from the history: FAIL every change to a claim is shown with its exact old and new text: 44 changes to 23 claims
+  caught a removed relation is hidden: FAIL every relation that was redrawn or removed is shown: 17 redrawn, 9 removed
+  caught a quote is altered: FAIL every record is kept word for word (quote, source, status, premises, view): 2557 records, all ids differe
+  caught a record is dropped: FAIL records per reader: page or data has {'M': 105, 'R1': 120, 'R2': 90, 'R3': 91, 'R4': 209, 'R5': 177, 'R6'
+  caught a cited quote is altered: FAIL the records a claim cites are the same text as in the reader files: 149 cited records
   caught the atlas is older than its source: FAIL the source files still have the checksums the atlas was built from: 6 files
   caught a card covers another card: FAIL screen layout: no two cards overlap: [('S-acc', 'S-lift')]
   caught a wire ends at the wrong claim: FAIL screen layout: every wire starts on its source and ends on its target: ['S-lift>P1-cover']
   caught two role colours become alike: FAIL palette light, normal vision: worst of all 10 pairs: 4.3 (derived and price), floor 15
   caught a home path slips in: FAIL no e-mail address, home path, scratch path, machine name or key in any text file: home path in index.html
-  caught a claim vanishes from the print plate: FAIL claims.svg: claims drawn: page or data has 56, source has 57
-PASS self-test: 14 planted faults, 14 caught
+  caught a claim vanishes from the print plate: FAIL claims.svg: claims drawn: page or data has 62, source has 63
+  pass every planted fault is caught: PASS self-test: 16 planted faults, 16 caught
+
+PASS 85 checks, 0 failed

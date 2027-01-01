@@ -185,6 +185,19 @@
     };
     return api;
   };
+  /* old and new wording as one line, word by word: what went is struck out, what came is underlined */
+  A.diff = function (a, b) {
+    const x = String(a == null ? '' : a).split(/(\s+)/), y = String(b == null ? '' : b).split(/(\s+)/), n = x.length, m = y.length, L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = x[i] === y[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const words = (l) => l.filter((w) => w.trim()).length;
+    if (a == null || a === '' || L[0][0] / 2 < 0.45 * Math.max(words(x), words(y))) return h('div', {}, a ? h('p', { class: 'diff' }, 'Was: ', h('del', {}, a)) : null, h('p', { class: 'diff' }, a ? 'Now: ' : 'Added: ', h('ins', { style: 'text-decoration:none' }, b == null || b === '' ? 'nothing' : b)));
+    const out = h('p', { class: 'diff' });
+    let i = 0, j = 0, cur = null, buf = '';
+    const put = (t, w) => { if (t !== cur) { flush(); cur = t; } buf += w; }, flush = () => { if (buf) out.append(cur === 'same' ? buf : h(cur, {}, buf)); buf = ''; };
+    while (i < n || j < m) { if (i < n && j < m && x[i] === y[j]) { put('same', x[i]); i++; j++; } else if (i < n && (j >= m || L[i + 1][j] >= L[i][j + 1])) put('del', x[i++]); else put('ins', y[j++]); }
+    flush();
+    return out;
+  };
   A.section = (t, ...kids) => { const k = kids.flat(9).filter(Boolean); return k.length ? h('section', {}, h('h3', {}, t), ...k) : null; };
 
   /* ------------------------------------------------------------------ key: how to read this */
@@ -193,6 +206,7 @@
     evidence: () => h('div', {}, h('h3', {}, 'Ring: who checked it'), h('ul', {}, Object.entries(A.EVID).map(([k, v]) => h('li', {}, h('span', { html: A.glyphSVG('derived', k, 26) }), h('span', {}, h('b', {}, v.name), h('small', {}, v.say)))))),
     edges: () => h('div', {}, h('h3', {}, 'Lines: how claims relate'), h('ul', {}, Object.entries(A.EDGE).map(([k, v]) => h('li', {}, h('span', { html: A.edgeSVG(k) }), h('span', {}, h('b', {}, v.name), h('small', {}, v.say)))))),
     rounds: () => h('div', {}, h('h3', {}, 'Sheets: reading rounds'), h('p', { class: 'note' }, 'Each sheet is a batch that the deep pass read together: ' + ((D.meta && D.meta.rounds) || []).map((r) => r.title.toLowerCase()).join(', ') + '. This is collection metadata. There is no clock in Obelisk, and no view draws time as part of the theory.')),
+    changes: () => h('div', {}, h('h3', {}, 'Triangle: changed since it was first written'), h('ul', {}, h('li', {}, h('span', { html: '<svg width="24" height="22" viewBox="-12 -12 24 22" aria-hidden="true"><path d="M0 -8.6L8.4 5.8H-8.4z" fill="var(--surface)" stroke="var(--ink-2)" stroke-width="1.3" stroke-linejoin="round"/><text y="3.9" font-size="8.8" font-weight="640" text-anchor="middle" fill="var(--ink-2)">2</text></svg>' }), h('span', {}, h('b', {}, 'Revision triangle'), h('small', {}, 'The number says how many later editions changed this claim. Its panel shows the old text beside the new, and the audit findings that name it.'))))),
     words: () => h('div', {}, h('h3', {}, 'Words that matter'), h('p', { class: 'note' }, 'There are no adopted laws here. A premise is supplied, never forced. A result is derived only under the premises it names. \u201cReported\u201d means read and quoted, not rechecked.'))
   };
   A.openKey = function (parts, extra) {

@@ -42,6 +42,8 @@ FAULTS = [
     ('a supplied premise is shown as derived', edit('claims.js', lambda o: node(o, 'S-lift').update(status='derived')), 'per obligation and role'),
     ('a reported claim is shown as rechecked', edit('claims.js', raise_role), 'rechecked only where'),
     ('a partial recheck is shown as full', edit('claims.js', lambda o: node(o, 'P1-read').update(recheck='full')), 'calls partial'),
+    ('an old wording is dropped from the history', edit('claims.js', lambda o: o['history']['nodes']['D-indep'].pop(0)), 'every change to a claim is shown'),
+    ('a removed relation is hidden', edit('claims.js', lambda o: o['history']['edges'].pop('S-prog>O1-happen')), 'redrawn or removed is shown'),
     ('a quote is altered', edit('records.js', lambda o: o[700].update(claim=o[700]['claim'] + ' indeed')), 'every record is kept'),
     ('a record is dropped', edit('records.js', lambda o: o.pop(5)), 'records per reader'),
     ('a cited quote is altered', edit('claims.js', lambda o: o['records']['R18-01'].update(claim='Something else.')), 'same text as in the reader files'),
@@ -74,7 +76,4 @@ for g, n, why in res:
     print('  %s %s: %s' % ('caught' if g and n != 'an undamaged copy' else 'pass' if g else 'MISSED', n, why))
 line = '%s self-test: %d planted faults, %d caught' % ('FAIL' if bad else 'PASS', len(FAULTS), sum(1 for r in res[1:] if r[0]))
 print(line)
-p = os.path.join(ATLAS, 'CHECKS.log')
-t = read(p).split('\nSelf-test of the check')[0].rstrip('\n')
-open(p, 'w', encoding='utf8').write(t + '\n\nSelf-test of the check (tools/selftest.py): one fault planted at a time in a copy of the data\n' + '\n'.join('  %s %s: %s' % ('caught' if g and n != 'an undamaged copy' else 'pass' if g else 'MISSED', n, why) for g, n, why in res) + '\n' + line + '\n')
 sys.exit(1 if bad else 0)

@@ -39,7 +39,7 @@ def grid(nodes, b):
     """how many columns each obligation gets, and how many rows each band gets"""
     cnt = {(o, k): sum(1 for n in nodes if n['id'] in b and n['obligation'] == o and b[n['id']] == k) for o in OBS + ['all'] for k in ('sup', 'res', 'join')}
     best = None
-    for cols in itertools.product(range(1, 3), range(1, 3), range(2, 8), range(1, 4)):
+    for cols in itertools.product(range(1, 4), range(1, 4), range(2, 8), range(1, 4)):
         c = dict(zip(OBS, cols))
         rows = {k: max(math.ceil(cnt[o, k] / c[o]) for o in OBS) for k in ('sup', 'res', 'join')}
         tot = sum(cols)
@@ -47,7 +47,7 @@ def grid(nodes, b):
             rows['join'] += 1
         w, h = tot * 250, (sum(rows.values()) + 2) * 92
         waste = tot * sum(rows.values()) - len(b)
-        score = waste + 14 * abs(math.log((w / h) / 1.75))
+        score = 0.6 * waste + 16 * abs(math.log((w / h) / 1.85))
         if best is None or score < best[0]:
             best = (score, c, rows)
     return best[1], best[2]
@@ -86,36 +86,55 @@ def place(nodes, edges, seed=7, iters=160000):
             return (beamrow[i], pos[other][1] if other in pos else (C - 1) / 2)
         return pos[i]
 
-    def cost():
-        t = 0.0
-        seg = []
-        for a, d, k in E:
-            (r1, x1), (r2, x2) = xy(a, d), xy(d, a)
-            w = 1.0 if k == 'rests' else 0.8
-            t += w * (1.6 * abs(x1 - x2) + abs(r1 - r2))
-            if d in beamrow:
-                t += 0.7 * abs(r1 - r2)
-            if k == 'rests' and r2 >= r1:
-                t += 9 + 4 * (r2 - r1)
-            if r1 == r2 and abs(x1 - x2) > 1:
-                t += 1.5
-            if x1 == x2 and abs(r1 - r2) > 1 and d not in beamrow and a not in beamrow:
-                t += 0.8 * sum(1 for r in range(min(r1, r2) + 1, max(r1, r2)) if (r, x1) in used)
-            if d not in beamrow and a not in beamrow:
-                seg.append((x1, r1, x2, r2))
-        for (ax, ay, bx, by), (cx, cy, dx, dy) in itertools.combinations(seg, 2):
-            if {(ax, ay), (bx, by)} & {(cx, cy), (dx, dy)}:
-                continue
-            d1 = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
-            d2 = (bx - ax) * (dy - ay) - (by - ay) * (dx - ax)
-            d3 = (dx - cx) * (ay - cy) - (dy - cy) * (ax - cx)
-            d4 = (dx - cx) * (by - cy) - (dy - cy) * (bx - cx)
-            if d1 * d2 < 0 and d3 * d4 < 0:
-                t += 2.2
-        for i in pos:                       # a little order: 'all' claims near the middle, rounds not mixed for no reason
-            if byid[i]['obligation'] == 'all':
-                t += 0.15 * abs(pos[i][1] - (C - 1) / 2)
+    EI = defaultdict(list)
+    for k, (a_, d_, _) in enumerate(E):
+        EI[a_].append(k)
+        EI[d_].append(k)
+    plain = [a_ not in beamrow and d_ not in beamrow for a_, d_, _ in E]
+
+    def ecost(k):
+        a_, d_, kind = E[k]
+        (r1, x1), (r2, x2) = xy(a_, d_), xy(d_, a_)
+        t = (1.0 if kind == 'rests' else 0.8) * (1.6 * abs(x1 - x2) + abs(r1 - r2))
+        if d_ in beamrow:
+            t += 0.7 * abs(r1 - r2)
+        if kind == 'rests' and r2 >= r1:
+            t += 9 + 4 * (r2 - r1)
+        if r1 == r2 and abs(x1 - x2) > 1:
+            t += 1.5
+        if x1 == x2 and abs(r1 - r2) > 1 and plain[k]:
+            t += 0.8 * sum(1 for r in range(min(r1, r2) + 1, max(r1, r2)) if (r, x1) in used)
         return t
+
+    def cross(k, l):
+        if not (plain[k] and plain[l]):
+            return 0.0
+        (ay, ax), (by_, bx), (cy, cx), (dy, dx) = pos[E[k][0]], pos[E[k][1]], pos[E[l][0]], pos[E[l][1]]
+        if E[k][0] in E[l][:2] or E[k][1] in E[l][:2]:
+            return 0.0
+        d1 = (bx - ax) * (cy - ay) - (by_ - ay) * (cx - ax)
+        d2 = (bx - ax) * (dy - ay) - (by_ - ay) * (dx - ax)
+        if d1 * d2 >= 0:
+            return 0.0
+        d3 = (dx - cx) * (ay - cy) - (dy - cy) * (ax - cx)
+        d4 = (dx - cx) * (by_ - cy) - (dy - cy) * (bx - cx)
+        return 2.2 if d3 * d4 < 0 else 0.0
+
+    def part(ids_):
+        """the share of the total cost that depends on where these claims are"""
+        K = sorted({k for i in ids_ for k in EI[i]})
+        t = sum(ecost(k) for k in K) + sum(0.15 * abs(pos[i][1] - (C - 1) / 2) for i in ids_ if byid[i]['obligation'] == 'all')
+        S = set(K)
+        for n_, k in enumerate(K):
+            for l in range(len(E)):
+                if l not in S:
+                    t += cross(k, l)
+            for l in K[n_ + 1:]:
+                t += cross(k, l)
+        return t
+
+    def cost():
+        return sum(ecost(k) for k in range(len(E))) + sum(cross(k, l) for k in range(len(E)) for l in range(k + 1, len(E))) + sum(0.15 * abs(pos[i][1] - (C - 1) / 2) for i in pos if byid[i]['obligation'] == 'all')
 
     cur = cost()
     best = (cur, dict(pos))
@@ -131,6 +150,8 @@ def place(nodes, edges, seed=7, iters=160000):
         j = used.get(q)
         if j is not None and p not in cells[j]:
             continue
+        mv = [i] if j is None else [i, j]
+        was = part(mv)
         pos[i] = q
         used[q] = i
         if j is not None:
@@ -138,7 +159,7 @@ def place(nodes, edges, seed=7, iters=160000):
             used[p] = j
         else:
             del used[p]
-        new = cost()
+        new = cur + part(mv) - was
         if new <= cur or rnd.random() < math.exp((cur - new) / T):
             cur = new
             if cur < best[0] - 1e-9:
@@ -152,6 +173,11 @@ def place(nodes, edges, seed=7, iters=160000):
             else:
                 del used[q]
         T = max(0.03, T * cool)
+    pos.clear()
+    pos.update(best[1])
+    used.clear()
+    used.update({tuple(v): k for k, v in pos.items()})
+    best = (cost(), dict(pos))
     return dict(pos=best[1], cost=best[0], C=C, R=R, colof=colof, beamrow=beamrow, band=b)
 
 
@@ -516,7 +542,7 @@ def trial(job):
     nodes, edges, seed, iters = job
     L = place(nodes, edges, seed=seed, iters=iters)
     sol = route(L, edges)
-    g = geometry(L, edges, sol, seed=seed, patience=260)
+    g = geometry(L, edges, sol, seed=seed, patience=150)
     bends = sum(len(p) - 2 for p in g['paths'])
     length = sum(abs(a[0] - b[0]) + abs(a[1] - b[1]) for p in g['paths'] for a, b in zip(p, p[1:]))
     return (30 * g['crossings'] + 6 * bends + length / 60, seed, L, sol, g, bends, length)
@@ -524,22 +550,30 @@ def trial(job):
 
 def final(job):
     L, edges, sol, seed, kw = job
-    return geometry(L, edges, sol, seed=seed, patience=700, **kw)
+    return geometry(L, edges, sol, seed=seed, patience=420, **kw)
 
 
 def main():
     from multiprocessing import Pool
+    import hashlib
     cl = read_js('claims.js')
     nodes, edges = cl['nodes'], cl['edges']
+    key = hashlib.sha256(json.dumps([[(n['id'], n['obligation'], n['status'], n['round']) for n in nodes], [(e['source'], e['target'], e['kind']) for e in edges], read(os.path.abspath(__file__))]).encode()).hexdigest()
+    try:
+        if read_js('claims-layout.js').get('key') == key and '--force' not in sys.argv:
+            print('layout: the graph and this script are unchanged, so the layout is kept')
+            return
+    except (OSError, ValueError):
+        pass
     with Pool(min(4, os.cpu_count() or 1)) as pool:
         cand = []
-        for t in pool.imap_unordered(trial, [(nodes, edges, s, 26000) for s in range(1, 13)]):
+        for t in pool.imap_unordered(trial, [(nodes, edges, s, 30000) for s in range(1, 13)]):
             cand.append(t)
             print('  seed %d: cost %.1f, crossings %d, bends %d, wire %.0f, score %.0f' % (t[1], t[2]['cost'], t[4]['crossings'], t[5], t[6], t[0]), flush=True)
         cand.sort(key=lambda t: (t[0], t[1]))
         _, seed, L, sol = cand[0][:4]
         g, pr = pool.map(final, [(L, edges, sol, seed, {}), (L, edges, sol, seed, dict(card=(250, 104), beam=74, gutter=28, channel=28, step=8))])
-    write_js('claims-layout.js', 'claimsLayout', dict(seed=seed, band=L['band'], screen=g, print=pr), 'Grid places and wire routes for the claim graph.')
+    write_js('claims-layout.js', 'claimsLayout', dict(key=key, seed=seed, band=L['band'], screen=g, print=pr), 'Grid places and wire routes for the claim graph.')
     print('layout: seed %d, %d x %d, %d crossings on screen, %d on the plate' % (seed, g['w'], g['h'], g['crossings'], pr['crossings']))
 
 

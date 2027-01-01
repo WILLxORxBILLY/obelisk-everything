@@ -38,6 +38,9 @@
   A.VERDICT_EV = { O1: 'full', O2: 'none', O3: 'part', O4: 'none' };
   A.VERDICT_SAY = { O1: 'rechecked here in Lean', O2: 'written proofs, reported', O3: 'rechecked here in part, own exact code', O4: 'written proofs, reported' };
 
+  /* the revision triangle of engineering drawings: how many later editions changed this claim */
+  A.revision = (n, x, y, col, k) => `<g class="rev"><path d="M${f(x)} ${f(y - 7.4 * k)}L${f(x + 7.2 * k)} ${f(y + 5 * k)}H${f(x - 7.2 * k)}z" fill="${col('surface')}" stroke="${col('ink-2')}" stroke-width="${f(1.1 * k)}" stroke-linejoin="round"/><text x="${f(x)}" y="${f(y + 3.3 * k)}" font-size="${f(7.6 * k)}" font-weight="640" text-anchor="middle" fill="${col('ink-2')}">${n}</text></g>`;
+
   A.claimPlate = function (claims, L, opt) {
     opt = opt || {};
     const print = !!opt.print, col = opt.col || ((c) => 'var(--' + c + ')');
@@ -72,10 +75,11 @@
       s += A.glyph('countermodel', A.VERDICT_EV[o], a + 24, cy, print ? 10.5 : 9, col);
       const narrow = b - a < 300;
       s += txt(a + 47, cy - (print ? 9 : 5), `${o} ${A.OBL[o].name}: not forced`, big, { w: 640 });
-      const line = `${c.rests.length} countermodel${c.rests.length === 1 ? '' : 's'}${c.agrees.length ? `, ${c.agrees.length} later ${narrow && !print ? '' : 'claims '}agree` : ''}`;
+      const line = `${c.rests.length} countermodel${c.rests.length === 1 ? '' : 's'}${c.agrees.length ? `, ${c.agrees.length} later ${narrow && !print ? '' : c.agrees.length === 1 ? 'claim ' : 'claims '}agree${c.agrees.length === 1 ? 's' : ''}` : ''}`;
       s += txt(a + 47, cy + (print ? 10 : 12.5), narrow ? line : `${line}; ${A.VERDICT_SAY[o]}`, print ? 12.5 : 11.5, { c: 'ink-2' });
       if (print && narrow) s += txt(a + 47, cy + 26, A.VERDICT_SAY[o], 12, { c: 'ink-2' });
     }
+    if (by.get('Q').changes) s += A.revision(by.get('Q').changes, Qb[0] + Qb[2] - 14, Qb[1] + 14, col, 1);
     beam('Q', s, 'Verdict: under the existing primitives none of the four obligations is forced');
     {
       /* the outline does not close: a gap in the top and the bottom edge, in the widest stretch where no wire arrives */
@@ -87,6 +91,7 @@
       let j = `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(hh)}" rx="8" fill="${col('surface')}" stroke="none"/>`;
       j += `<path d="M${f(a)} ${f(y)}H${f(x + 8)}A8 8 0 0 0 ${f(x)} ${f(y + 8)}V${f(yb - 8)}A8 8 0 0 0 ${f(x + 8)} ${f(yb)}H${f(a)}M${f(b)} ${f(y)}H${f(xr - 8)}A8 8 0 0 1 ${f(xr)} ${f(y + 8)}V${f(yb - 8)}A8 8 0 0 1 ${f(xr - 8)} ${f(yb)}H${f(b)}" fill="none" stroke="${o}" stroke-width="2.4" stroke-linecap="round"/>`;
       j += A.glyph('open', 'none', mid - tw / 2 - 22, y + hh / 2, print ? 11 : 9.5, col) + txt(mid - tw / 2, y + hh / 2 + fs * 0.35, t, fs, { w: 640 });
+      if (by.get('Q-join').changes) j += A.revision(by.get('Q-join').changes, xr - 15, y + 15, col, 1);
       beam('Q-join', j, 'Open: whether minimal supplies for the four obligations join into one contract');
     }
     /* cards */
@@ -97,16 +102,17 @@
       c += A.glyph(n.status, n.recheck, gx, gy, print ? 9.5 : 8.4, col);
       const tag = n.round !== 'night' ? A.roundName(n.round).toLowerCase() : '';
       if (print) {
-        const fs = 13, ti = A.wrap(n.short || n.label, `640 ${fs}px ${font}`, tw, 2);
+        const fs = 13, ti = A.wrap(n.short || n.label, `640 ${fs}px ${font}`, tw - (n.changes ? 12 : 0), 2);
         ti.forEach((t, i) => (c += txt(tx, y + 20 + i * 15.5, t, fs, { w: 640 })));
-        const y2 = y + 20 + ti.length * 15.5 + 1, room = Math.floor((y + hh - 7 - y2) / 12.2) + 1;
+        const y2 = y + 20 + ti.length * 15.5 + 1, room = Math.floor((y + hh - 7 - y2) / 12.2) + 1; // the title keeps clear of the revision triangle
         A.wrap(n.label, `400 10.4px ${font}`, tw, room).forEach((t, i) => (c += txt(tx, y2 + 1 + i * 12.2, t, 10.4, { c: 'ink-2' }))); // the label of dag.json, word for word
         c += txt(x + 25, y + hh - 9, tag.replace(' round', ''), 9, { c: 'ink-3', a: 'middle' }) + txt(x + 25, y + hh - 20, n.id, n.id.length > 8 ? 7.4 : 8.6, { c: 'ink-3', a: 'middle', m: true });
       } else {
-        const fs = 12.2, ti = A.wrap(n.short || n.label, `560 ${fs}px ${font}`, tw, 3), lh = 14.6, y0 = y + hh / 2 - ((ti.length - 1) * lh) / 2 + fs * 0.35 - (tag && ti.length < 3 ? 5 : 0);
+        const fs = 12.2, ti = A.wrap(n.short || n.label, `560 ${fs}px ${font}`, tw - (n.changes ? 9 : 0), 3), lh = 14.6, y0 = y + hh / 2 - ((ti.length - 1) * lh) / 2 + fs * 0.35 - (tag && ti.length < 3 ? 5 : 0);
         ti.forEach((t, i) => (c += txt(tx, y0 + i * lh, t, fs, { w: 560 })));
         if (tag && ti.length < 3) c += txt(tx, y0 + ti.length * lh - 0.5, tag, 10.4, { c: 'ink-3' });
       }
+      if (n.changes) c += A.revision(n.changes, x + w - 11, y + 11.5, col, print ? 1 : 0.92);
       S.push(`<g class="n" data-n="${esc(n.id)}"${print ? '' : ` tabindex="0" role="button" aria-label="${esc(A.ROLE[n.status].name + ', ' + A.EVID[n.recheck].name + ': ' + (n.short || n.label))}"`}>${c}</g>`);
     }
     S.push('</g>');
