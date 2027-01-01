@@ -1,0 +1,39 @@
+verified six pinned sources
+matched pins/nine-role-gate-results-20270101.json
+matched evidence/sparse.log
+matched ../blueprint-dec21/evidence/archive.tsv
+Four-cell real word encoding checked on 256 grades, 65536 ordered pairs
+Endpoint-lift propagation checked on nine defect columns per route. Every same-cost direct/one-H-prepared target replayed within each frozen bank.
+all: routes 540, attempts 13296, preparations 6, grade writes 12756, refusals 540
+  Original-port errors: 540 routes, 4338 attempts, 478 tests, 270 false hit at E
+  First errors [install/prep, first four, fifth, later] [526, 14, 0, 0]
+  Frozen pretest matrix fails at B in every route
+  Late local sign costs (negative only, indexed by weight) [0, 127, 117, 24, 2, 0, 0, 0, 0, 0]
+  Maximums above three [bank seed : mask] ["U231:387", "U240:275"]
+  Same write budget, reassigning target only, improves 66. Histogram [0, 190, 71, 8, 1, 0, 0, 0, 0, 0]
+  Optimal late weight 1 at minimum writes, 1 allowing a prepared target: 190 layouts
+  Optimal late weight 2 at minimum writes, 1 allowing a prepared target: 34 layouts
+  Optimal late weight 2 at minimum writes, 2 allowing a prepared target: 37 layouts
+  Optimal late weight 3 at minimum writes, 1 allowing a prepared target: 5 layouts
+  Optimal late weight 3 at minimum writes, 2 allowing a prepared target: 3 layouts
+  Optimal late weight 4 at minimum writes, 1 allowing a prepared target: 1 layouts
+  4320 single-use sign substitutions flipped relative sign without changing grade input
+ten: routes 20, attempts 380, preparations 0, grade writes 360, refusals 20
+  Original-port errors: 18 routes, 92 attempts, 18 tests, 4 false hit at E
+  First errors [install/prep, first four, fifth, later] [14, 4, 0, 0]
+  Frozen pretest matrix fails at B in every route
+  Late local sign costs (negative only, indexed by weight) [0, 10, 0, 0, 0, 0, 0, 0, 0, 0]
+  Maximums above three [bank seed : mask] []
+  Same write budget, reassigning target only, improves 0. Histogram [0, 10, 0, 0, 0, 0, 0, 0, 0, 0]
+  Optimal late weight 1 at minimum writes, 1 allowing a prepared target: 10 layouts
+  160 single-use sign substitutions flipped relative sign without changing grade input
+560 matching pinned routes, events verified against the supplied installed and restored banks
+traces.jsonl SHA256 b1554cfcb2ac96b82c4c740c9872450b0cd172fb64053d45f4c33a69e0c45158
+matched evidence/controls.log
+matched evidence/tour.log
+matched visual/audit.log
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+85 Lean dependency receipts, a3f24dadb749dd06e4f0277c46365e42b8f9f26545bdadb2507dbb9c0b57a308
+270 arbitrary and 10 designated layouts, both addressed paths per layout
+matched evidence/native.log
+Gate, controls, sparse lift, native tour, Rust traces, Lean checks and visualization verified

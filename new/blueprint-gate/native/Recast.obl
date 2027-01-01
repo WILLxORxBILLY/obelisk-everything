@@ -1,0 +1,5 @@
+model Guard { port [a,b,c] compare = [6,1,1] }
+g = turn(a,b,compare)
+x = turn(a,b)
+y = turn(x,b,g)
+prove covers([0,0],[0,0])

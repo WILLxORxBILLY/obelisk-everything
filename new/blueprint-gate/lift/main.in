@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The one-bit return • Blueprint 22</title><style>
+*{box-sizing:border-box}body{margin:auto;padding:clamp(12px,3vw,45px);background:#f1f6f6;color:#142e41;font:16px/1.52 system-ui,sans-serif;max-width:1320px}
+header,main,footer{margin:auto;background:white;padding:clamp(14px,2.5vw,38px)}header{border-top:6px solid #12665f;padding-bottom:0}
+small{letter-spacing:.13em;color:#12665f;font-weight:750}h1,h2{font-weight:500;font-family:Georgia,serif;line-height:1.13;margin:10px 0 12px}h1{font-size:clamp(32px,4vw,56px)}h2{font-size:27px}
+main{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:center}figure{margin:0}svg{width:100%;display:block}.active circle{stroke:#df7225;stroke-width:7}figcaption,footer{font-size:15px}footer{border-top:1px solid #d6e3e6}p{margin:10px 0 0}section{padding:20px;background:#f3f7f8}
+button{cursor:pointer;padding:9px 12px;background:#fff;font:inherit;color:inherit;border:1px solid #a8bec4;border-radius:5px;margin:3px 0}button:hover,button:focus{background:#d9edea}button:focus-visible{outline:3px solid #ac451d}button:disabled{opacity:.5}#buttons{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:14px 0}#buttons button{padding:8px 0}b{font-weight:680}.go{background:#0d615a;color:white}.go:hover,.go:focus{color:#092e32}
+#event{background:white;border-left:4px solid #c15423;margin:8px 0 14px;padding:14px;min-height:82px}#path{overflow-wrap:anywhere;font:15px/1.5 monospace;max-height:95px;overflow:auto}
+.numeric{display:flex;gap:14px;flex-wrap:wrap;font-variant-numeric:tabular-nums}.numeric b{display:block;font-size:25px}#status{font-weight:700;margin-top:14px}strong{color:#ac451d}button span{display:block;font-size:.83em}
+@media(max-width:880px){main{grid-template-columns:1fr}section{padding:12px}small{font-size:11px}main{gap:12px}}
+@page{size:A4 landscape;margin:8mm}@media print{body{padding:0;background:white;font-size:14px}main{grid-template-columns:1.25fr 1fr;padding:6px 12px}header,footer{padding:10px 12px}svg{height:445px}h1{font-size:37px}button,#path,#buttons,#event{display:none}figcaption,footer{font-size:13px}section{padding:15px}footer{font-size:12px;padding:4px} .online{display:none}}
+</style><header><small>OBELISK / BLUEPRINT 22   E96 · SLOT 7</small><h1>Fifteen grades, two signs each</h1>
+<span class="online">Pick an actor or run the verified native tour.</span> A return to 128 can carry either sign. One bit records the difference.</header>
+<main><figure>@@GRAPH@@<figcaption>Dark nodes lack one hit (¬A means A is missing). Light nodes have exactly two hits. Each edge names its actor. <strong>Rust-colored edges toggle the bit.</strong> Crossings without nodes have no effect.</figcaption></figure>
+<section><small>LIVE TARGET</small><div class="numeric"><p>Grade<b id="g"></b></p><p>ABCDE<b id="row"></b></p><p>Bit<b id="z"></b></p><p>Word sign<b id="s"></b></p></div>
+<div id="buttons"></div><div id="event" aria-live="polite"></div>
+<button id="neg">Run ABC</button> <button id="pos">Run CBA</button> <button id="tour">Tour 150</button><br><button id="back">Undo</button> <button id="restart">Reset</button>
+<div id="status"></div><p id="path"></p><h2>Three comparison profiles</h2>
+<p>A and B preserve the bit. On a hit by C, test A + D. For D, test A + E. For E, test A + C. Compare against the incoming target, then toggle on a positive result. A refusal leaves both fields unchanged.</p>
+<p>At an intermediate grade the stored bit and the word sign can differ. On return to 128 they agree. Each triangle traverses six half-edges and changes the sign.</p></section></main>
+<footer><b>Evidence from Tour.obl.</b> All 150 transitions come from the checked native tour. The buttons issue requests in this viewer. They do not verify a physical source or schedule interactions autonomously. Undo removes the displayed request and is charged a history in this viewer.</footer>
+<script>
+const data=@@DATA@@,names='ABCDE',H=[36,96,67,99,100],$=s=>document.getElementById(s)
+let historyRows=[],x=128,z=0
+function next(i){return data.find(r=>r[0]===x&&r[2]===z&&r[3]===i)}
+function go(i,paint=true){let t=next(i);historyRows.push(t);x=t[5];z=t[7];if(paint)show()}
+function undo(){let t=historyRows.pop();if(t){x=t[0];z=t[2]}show()}
+function run(word){historyRows=[];x=128;z=0;for(let i of word)go(i,false);show()}
+function show(){
+document.querySelectorAll('svg g').forEach(g=>g.classList.toggle('active',g.id==='grade'+x))
+$('g').textContent=x;$('z').textContent=z;$('s').textContent=next(0)[1]?'−':'+'
+$('row').textContent=H.map((_,i)=>next(i)[4]).join('')
+H.forEach((h,i)=>{$('hit'+i).innerHTML='<b>'+names[i]+'</b><span>'+h+'</span><span>'+(next(i)[4]?'hit':'stay')+'</span>'})
+let t=historyRows.at(-1)
+$('event').textContent=t?names[t[3]]+'  ·  '+t[0]+' → '+t[5]+(t[4]?'  ·  hit':'  ·  refused')+(t[2]===t[7]?'  ·  bit held':'  ·  bit toggled'):'The target starts at 128. A and C can act here.'
+$('path').textContent=historyRows.map(t=>t[4]?names[t[3]]:'('+names[t[3]]+')').join(' ')
+$('path').scrollTop=$('path').scrollHeight
+$('status').textContent=historyRows.length+' attempts · '+historyRows.filter(t=>t[4]).length+' hits · '+(x===128?(z?'negative return':'positive sheet'):'open path')
+$('back').disabled=!historyRows.length
+}
+H.forEach((h,i)=>{let b=document.createElement('button');b.id='hit'+i;b.onclick=()=>go(i);$('buttons').append(b)})
+$('neg').onclick=()=>run([0,1,2,3,4,3,0,1,2]);$('pos').onclick=()=>run([0,1,2,3,4,3,2,1,0]);$('back').onclick=undo;$('restart').onclick=()=>run([]);$('tour').onclick=()=>run(data.map(t=>t[3]));show()
+</script></html>
