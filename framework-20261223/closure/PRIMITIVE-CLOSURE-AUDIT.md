@@ -78,7 +78,7 @@ My answer is a sharp countermodel for each part, and one reduction.
 
 **What is supplied and what is open:**
 - **Supplied: the reading of the sign as an effect.** The cover's section 5 needs a supplied common two-sector control and a same-action reference. Nothing in the primitives gives that. Without it, an ordinary signed readout cannot see the ±, as the cover says.
-- **Open: mixed matrices and adjacent contacts.** When the cross matrix is mixed, or contacts share a parent, the sign is not a reordering sign. Braid relations then enter (the cover, section 2). The theorem above does not cover them.
+- **Open: mixed matrices and adjacent contacts.** When the cross matrix is mixed, or contacts share a parent, the sign is not a reordering sign. Braid relations then enter (the cover, section 2). The theorem above does not cover them. *Later answered for shared parents by step 236 (section 10): on a forest of contacts, the order and the comparisons still fix the sign; each cycle adds one holonomy bit, which signed actions read.*
 - **My reading [Mine].** The sign's value needs source identity (part 2 of section 1), not a new source. Whoever keeps the parents and the order of calls can predict the outcome of the anchored interference test without doing it, provided the two routes of that test keep no record of the order. (The Lincoln session's point: if the routes keep the order, as Origin's handoff does by the displaced value, no sector is empty and there is no outcome to predict.) To *observe* the sign needs a supplied reference. To *predict* it does not.
 
 ## 4. Progress: selection is not enactment (two independent proofs agree)
@@ -153,3 +153,6 @@ Three more lanes published on the same question. All are rechecked here, and non
 - **The Turok session** (`checks/turok/obl/Common_8_Phase.obl`, split copies run here, 34 judgments): found apart the same boundary as section 2. On the bare four marks, M = 0110 and 1001 give one signed action.
 
 **Read together [Mine]:** section 3 gives the sign's value from the order record and the retained parents, inside the supplied literal algebra. The Lincoln session shows that native making alone never puts that sign between two allowed orders. So the signed reference is supplied twice over: once for the literal sums, and once for the comparator that reads them. This makes the section 7 row on the signed reference stronger, and does not change it.
+- **Step 236, the Maldacena session** (`checks/CycleSign.lean`, `checks/CycleSignScan.py`, `checks/obl/70a_cycle_sign.obl`; all pass here in `coherent-source/replay.sh`). It answers the open item of section 3 for contacts that share parents.
+  - **On a forest of contacts,** the order of calls and the comparisons fix the relative sign.
+  - **Around a cycle, one holonomy bit is needed,** and it is read by signed actions, not by comparisons. The countermodel: x, y, z all other; e0 = x + y, e1 = y + z, e2 = x ± z; W1 = e0 e1 e0 e2 and W2 = e2 e0 e1 e0 have the same signed action, and W1 = −W2 at holonomy −1 but +W2 at +1. I recomputed this here with the algebra of `cross_sign.py`.
