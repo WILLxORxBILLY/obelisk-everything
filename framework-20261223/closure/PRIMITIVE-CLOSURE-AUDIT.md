@@ -712,7 +712,9 @@ is enacted next when several are possible (the midnight question, first half; li
   changes of squared lengths that read one cell, are alike at each place, two-way, and blind to moving a point: 0, 1, 10
   (and 81 in decimals) for 2 to 5 directions; the ten are one to one with symmetric 4 x 4 tables S, and Regge's law is S
   the metric of the net. Two sessions, two programs, one count. [The agreement is mine to note; neither file rechecks the
-  other.]
+  other.] Pusey has since rewritten 366 as a second check of run 87, citing it in its first lines; it adds the ten laws by
+  hand in whole numbers (the one law of three directions laid into the ten families of flat slices), and takes from run 88
+  that one sign of the metric is turned. Still unpushed.
 - **Ellis run 88** (`91e25e890`; `closure/time/` tree `d8fdd12bd`; replay passes, 11 checks, 0 not ok; Time.lean as logged):
   news never grows in the core (`Time.acts_never_grow`: a turn done twice is nothing, so a row of acts shuffles meanings, and
   on a finite register no reading grows); if each layer is settled by the ones before and news of each shape has a real
