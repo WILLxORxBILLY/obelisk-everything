@@ -2,7 +2,7 @@
 
 [Report](../../REPORT-47.md) · [Trit group](Group.lean) · [Additive lift and projectors](Project.lean) · [Lean driver](verify.sh) · [46 conventions](../../quantum/Bridge.md) · [46 calibration theorem](../../quantum/Calibration.md)
 
-Run **bash verify.sh** with Lean 4.36.0 and Std. The driver checks 57 declarations with warnings as errors and reports the dependencies of each. All dependency lists are empty or use only ordinary Lean principles among propext, Classical.choice and Quot.sound. Finite decisions use kernel reduction. The following mathematics is adjacent language. No native amplitude rule, external phase calibration, complex numbers or division is used by the Lean statements.
+Run **bash verify.sh** with Lean 4.36.0 and Std. The driver checks 66 declarations with warnings as errors and reports the dependencies of each. All dependency lists are empty or use only ordinary Lean principles among propext, Classical.choice and Quot.sound. Finite decisions use kernel reduction. The following mathematics is adjacent language. No native amplitude rule, external phase calibration, complex numbers or division is used by the Lean statements.
 
 ## What is added to the clean cut?
 
@@ -45,3 +45,7 @@ A different ray avoids the denominator three. Put $E_\pm=I\pm H$. They satisfy $
 Write $B_+=E_+(I+Z)E_-$, $B_-=E_-(I+Z)E_+$. Lean proves $B_+^2=4B_+$ and $B_+B_-B_+=8B_+$. The normalized sandwich now has coefficient $1/2$. In the two-dimensional model the ratio of the second to first coordinate of $E_+(1,0)$ is $(1+c)/3$ and conjugation exchanges its two versions. The signed differences are operative only when the indicated preparations, transformations and tests are supplied consistently.
 
 The kernel proofs verify identities of operators. They do not determine a physical reference assignment, require a shared source, install an experiment, compel an interaction or establish quantum measurement from a classical trit return.
+
+## Adjacent frames
+
+[Seam.lean](Seam.lean) adds nine independent declarations to the 57 group and additive results. It proves the two-element fibre, reconstruction and endpoint parity for arbitrary adjacent differences. [Continuity](../Continuity.md) identifies the physical comparisons needed by that abstract theorem.

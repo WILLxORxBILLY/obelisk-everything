@@ -1,6 +1,6 @@
 # Can the original eight return the nonreal cross term?
 
-[47 · A nonreal comparison from the eight](REPORT-47.md) · [Run the experiment](relative/index.html) · [Plates](relative/evidence/plates.pdf) · [Proof and replay atlas](relative/ATLAS.md) · [Releases](releases/README.md)
+[47 · A nonreal comparison from the eight](REPORT-47.md) · [Continuity theorem](relative/Continuity.md) · [64 histories](relative/seam.html) · [Run the experiment](relative/index.html) · [Plates](relative/evidence/plates.pdf) · [Proof and replay atlas](relative/ATLAS.md) · [Releases](releases/README.md)
 
 # Which comparisons force a quantum realization?
 

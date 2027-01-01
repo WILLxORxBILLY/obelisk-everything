@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 lean --version
 count=0
-for file in Group.lean Project.lean; do
+for file in Group.lean Project.lean Seam.lean; do
   if grep -Eq 'sorry|admit|native_decide|^axiom |^unsafe |implemented_by' "$file"; then exit 1; fi
   result=$(lean -j2 -DwarningAsError=true "$file") || { printf '%s\n' "$result";exit 1; }
   echo "$file"

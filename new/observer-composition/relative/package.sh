@@ -71,11 +71,11 @@ chmod +x "$root/REPLAY.sh"
 cat >"$root/README.txt" <<'README'
 The nonreal comparison | Obelisk, Report 47
 From new/observer-composition open relative/ATLAS.md, REPORT-47.md or relative/index.html.
-The eight static plates are in new/observer-composition/relative/evidence/plates.pdf.
+Open relative/seam.html for the 64 histories. Nine plates are in relative/evidence/plates.pdf and seam.pdf.
 
 Use bash REPLAY.sh from this unzipped directory on Linux. Extract hidden
 directories too. No Git checkout or network is needed to run the checks.
-The two literal programs are in complete-native/. Supply Lean 4.36.0, Rust/Cargo 1.90, g++ with C++20, a linker, Bash, GNU coreutils, grep,
+The twelve literal programs are in complete-native/. Supply Lean 4.36.0, Rust/Cargo 1.90, g++ with C++20, a linker, Bash, GNU coreutils, grep,
 awk, Python 3 with SymPy 1.14, Playwright, pypdf, and Chromium at /usr/bin/chromium.
 Checkout tests used Python 3.12.14 and pypdf 6.21.4.
 Keep the output path printed at the start for the rebuilt results.

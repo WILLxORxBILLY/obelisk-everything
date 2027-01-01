@@ -19,7 +19,7 @@ for folder in audit native formal; do
   cmp "$d/$folder" "evidence/$folder.log"
   cat "$d/$folder"
 done
-for study in seek proof routing anon feedback walk experiment tour drift complete;do
+for study in seam bypass seek proof routing anon feedback walk experiment tour drift complete;do
  echo "$study"
  python3 -B "$study.py"
 done

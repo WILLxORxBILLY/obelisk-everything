@@ -1,6 +1,6 @@
 # 47 · The return experiment
 
-[Theorem](../REPORT-47.md) · [Interactive laboratory](index.html) · [Eight vector plates](evidence/plates.pdf) · [The two literal programs](complete-native.zip) · [Releases](../releases/README.md)
+[Theorem](../REPORT-47.md) · [Interactive laboratory](index.html) · [Eight vector plates](evidence/plates.pdf) · [Twelve literal programs](complete-native.zip) · [Releases](../releases/README.md)
 
 Open the downloaded HTML directly. Everything runs locally. Change the bank, rotate either projection, choose an occupied point, advance one call, inspect rival operations and export a vector drawing or the exact data. The controls drive a previously verified transition table. To execute the native programs use the replay below.
 
@@ -14,6 +14,12 @@ Open the downloaded HTML directly. Everything runs locally. Change the bank, rot
 | 6 · Wiring | Compare depth two in E and U. Inspect the two extra triples on U | [Static assignments](wire.py), [graphs](routing.py), [future refinement](feedback.py) |
 | 7 · Tour | Choose a block. Its first eight calls identify the state at entry. The next block certifies the endpoint | [Tour and spoof](tour.py), [full generator](complete.py), [prices and digests](complete.json) |
 | 8 · Drift | Hide the names, move to cut 17 and then show audited labels. Inspect cut 46 for full restoration | [Exact substitutions](drift.py), [E](controls/EDriftGraph.obl), [U](controls/UDriftGraph.obl) |
+
+## The ninth experiment
+
+[Open the 64 histories](seam.html) · [Proof and compiler](Continuity.md) · [Sheet](evidence/seam.pdf) · [Native costs](prices.json) · [Exact gluing](formal/Seam.lean)
+
+Toggle the third switch. All local typed views survive. The joint reply at cut 16 changes, the opening-frame d becomes zero and the final grades are restored. Toggle the first switch as well. The parity at 17 recovers while the history differs. In the compiled replacement no internal switch is possible. The verified scope requires an observed actual contact and complete typed comparison at each step. This is an alternative to the bounded machine experiment in plate 7.
 
 ## Dependence and limits
 
@@ -67,16 +73,17 @@ The arrow into the sweeps requires actual access and complete coverage. The sign
 
 ## Replay
 
-Download the source archive from [releases](../releases/README.md), extract with hidden directories and run `bash REPLAY.sh` at its root. The release includes the locked Rust source, the repository stand-in core, vendored dependencies, pinned texts and both uncompressed literal programs in `complete-native/`. See `README.txt` for host tools. The scientific replay requires no Git checkout. Results are rebuilt in the printed temporary directory.
+Download the source archive from [releases](../releases/README.md), extract with hidden directories and run `bash REPLAY.sh` at its root. The release includes the locked Rust source, the repository stand-in core, vendored dependencies, pinned texts and twelve uncompressed literal programs in `complete-native/`. See `README.txt` for host tools. The scientific replay requires no Git checkout. Results are rebuilt in the printed temporary directory.
 
 To replay in this source directory set B to the absolute path of that Rust release evaluator and run `bash verify.sh`. Optional `CHECK_REFS=1` also reads the original Git objects. In a checkout containing the source pins and cached Cargo dependencies, `bash package.sh /absolute/fresh.zip` exports the committed revision. [Build](build.py) and [browser replay](render.py) rebuild the visualization from the same evidence, run interaction and layout tests and compare the regenerated plate text. PDF binary timestamps can vary.
 
 | Evidence | Scope |
 |---|---|
-| [Formal log](evidence/formal.log) | 57 declarations. Group calculation and additive implication in both directions. No physical occurrence result |
+| [Formal log](evidence/formal.log) | 66 declarations. Group calculation, additive implication in both directions and abstract gluing. No physical occurrence result |
 | [Echo](evidence/audit.log) | Two native models, 14 individual reversals and 1,310,720 signed assignments audited |
 | [Older c-ray test](native/README.md) · [Log](evidence/native.log) | 60 panels plus two cycles, 388 flipped judgments and 20 causal prefixes. Signed decoding across launches is external |
 | [Main run](evidence/core.log) | 106 direct or anonymous models, four drift controls, two tour runs and two full receivers. 228 individual reversals in this group |
-| [Visual log](evidence/visual.log) | 48 layouts, both banks over 48 occupied inputs, drift, slider, keyboard and export checks |
+| [Link controls](evidence/joins.log) · [Bypasses](evidence/bypass.log) | Ten further native models and 20 reversals. Finite role classes, complete history counts, shortest paths, 30 local rewrites and 2,268 compiler trials |
+| [Visual log](evidence/visual.log) | 48 layouts, both banks over 48 occupied inputs, drift, slider, keyboard and export checks. Additional 128 switch settings and six layouts |
 
-Total 178 native model runs and 630 reversed judgments, apart from prefix checks. Operations within one compiled schedule are separately priced in [Custody](Custody.md). A reversed judgment is a negative control. Literal restoration is tested by executing the inverse calls.
+Total 188 native model runs and 650 reversed judgments, apart from prefix checks. Operations within one compiled schedule are separately priced in [Custody](Custody.md). A reversed judgment is a negative control. Literal restoration is tested by executing the inverse calls.
