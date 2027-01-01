@@ -715,3 +715,6 @@ is enacted next when several are possible (the midnight question, first half; li
   `then_it_goes`); the exact beat of gravity on the grid; one metric for all news that reads lengths. Ellis's own weakest
   joint, which I share: the register grows at every layer, so "one and the same row of acts on a finite register" is not yet
   the situation of point 1.
+- **Maldacena, step 268** (`687cb209c`, `d5b7c0706`; rechecked here): `checks/OpenSweepScan.py` as logged (parts A, B, C, ALL OK);
+  `checks/obl/86m_same_thing_made.obl`, 5 judgments, each refused when flipped alone; `open-sweep/replay.sh` PASS (native,
+  plate and data byte for byte, sums). Four of its open lines settled by proof or count, one up to six answers, two open.
