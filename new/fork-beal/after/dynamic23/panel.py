@@ -2,7 +2,12 @@
 import sys,pathlib,subprocess,hashlib
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
 from stream import *
-def price(t,w):return max(0,t-(w-1)//2)
+def price(t,w):
+    assert t>=1 and w>=1
+    return 0 if w>=2*t else t-(w-1)//2
+def direct(t,w):
+    # Cost of the cheapest split into one computed parity and surviving pairs.
+    return next(k for k in range(t+1)if int(k!=0)+2*(t-k)<=w)
 def test(t):
     pairs=list(product(range(1<<t),repeat=2))
     lines=['model Joint { case %d }'%len(pairs)]
@@ -37,6 +42,7 @@ if __name__=='__main__':
     key='f7c6fc1923667eb9f6220ed490b0656221150e32:4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Developer/obelisk-v7/ObeliskV6/Analysis/Record/PanelCost.lean'
     body=subprocess.check_output(['git','-C',sys.argv[2],'show',key])
     assert hashlib.sha256(body).hexdigest()=='37c17fafe0d8f14e6963315f356f0cca99962454ea16f1a088b248f4524aae6c'
+    assert all(price(t,w)==direct(t,w) for t in range(1,65) for w in range(1,2*t+3))
     G=[(w,price(3,w),3-price(3,w)) for w in range(1,7)]
     print('width / encoder / decoder',G)
     save('panel.json',dict(archive=key,tariff=G,native=test(3)))

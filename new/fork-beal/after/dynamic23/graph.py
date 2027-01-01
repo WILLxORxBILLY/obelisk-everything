@@ -132,6 +132,8 @@ def tests():
     print('example',ex['cut'],ex['S'],len(ex['partitions']),'full K4 repeated twice m N C',m,joint(case),c)
     save('graph.json',dict(cut=ex,k4=dict(bits=case,columns=read_contacts(case),m=m,N=str(joint(case)),C=str(c))))
 if __name__=='__main__':
+    # Output has O(input length) digits. Permit valid tapes beyond the interpreter decimal cap.
+    sys.set_int_max_str_digits(0)
     if sys.argv[1]=='test':tests()
     if sys.argv[1]=='generate':print(graph(*map(int,sys.argv[2:])))
     if sys.argv[1]in ['N','C']:

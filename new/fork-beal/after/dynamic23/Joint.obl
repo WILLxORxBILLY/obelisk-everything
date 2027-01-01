@@ -28,7 +28,6 @@ refute covers([head4,s2],value)
 read head5 = g0
 prove covers([head5,s1,s2,q1,q2],value)
 refute covers([head5,s1,s2,q1],value)
-read head6 = g0
-prove covers([head6,s1,s2,q1,q2],value)
-refute covers([head6,s1,s2,q1],value)
+prove covers([s0,s1,s2,q0,q1,q2],value)
+refute covers([s0,s1,s2,q0,q1],value)
 refute build([s0,s1,s2,q0,q1,q2],[value],1)
