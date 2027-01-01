@@ -1,0 +1,39 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [22,41,73,134,97,146,148,104]
+}
+read b0 = [0,0,0,0,1,1,1,1]
+read b1 = [0,0,1,1,0,0,1,1]
+read b2 = [0,1,0,1,0,1,0,1]
+prove perp([b0,b1,b2])
+read label = [0,1,2,3,4,5,6,7]
+read y0 = [0,1,1,0,1,0,0,1]
+prove covers(label,y0)
+w0 = derive([b0,b1,b2],y0)
+prove derive([b0,b1,b2],y0)
+refute derive([b1,b2],y0)
+refute derive([b0,b2],y0)
+refute derive([b0,b1],y0)
+f0x0 = force(label,0,y0)
+f0x1 = force(label,1,y0)
+f0x2 = force(label,2,y0)
+f0x3 = force(label,3,y0)
+f0x4 = force(label,4,y0)
+f0x5 = force(label,5,y0)
+f0x6 = force(label,6,y0)
+f0x7 = force(label,7,y0)
+read y1 = [0,0,0,1,0,1,1,1]
+prove covers(label,y1)
+w1 = derive([b0,b1,b2],y1)
+prove derive([b0,b1,b2],y1)
+refute derive([b1,b2],y1)
+refute derive([b0,b2],y1)
+refute derive([b0,b1],y1)
+f1x0 = force(label,0,y1)
+f1x1 = force(label,1,y1)
+f1x2 = force(label,2,y1)
+f1x3 = force(label,3,y1)
+f1x4 = force(label,4,y1)
+f1x5 = force(label,5,y1)
+f1x6 = force(label,6,y1)
+f1x7 = force(label,7,y1)

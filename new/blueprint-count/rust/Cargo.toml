@@ -1,0 +1,11 @@
+[package]
+name = "count27"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+num-bigint = "=0.4.8"
+
+[profile.release]
+overflow-checks = true

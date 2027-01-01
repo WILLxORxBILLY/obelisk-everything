@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counting complete cross-hits · Blueprint 27</title><style>
+*{box-sizing:border-box}body{margin:0;background:#edf1ef;color:#142e3b;font:17px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1090px;margin:auto;padding:25px 24px 60px}
+h1,h2{font-family:Georgia,serif;margin:.23em 0;font-weight:400;line-height:1.12}h1{font-size:clamp(36px,4.2vw,56px)}h2{font-size:31px}
+p{margin:.55em 0}small,.sub{color:#49646c}.cap{font-size:13px;font-weight:750;letter-spacing:2px;color:#006c61}
+button,select{font:inherit;font-weight:620;padding:9px 14px;border-radius:6px;border:1px solid #a9c1be;color:#142e3b;background:#fff;cursor:pointer}
+button:hover,select:hover{background:#e6f5ef}button:focus-visible,select:focus-visible{outline:3px solid #d8a23f}
+button:disabled{opacity:.56;cursor:default}button.pos{background:#006c61;color:white}button.neg{background:#9e4327;color:white}
+.control,.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.control{justify-content:space-between}
+.actions{margin:16px 0}section{background:white;padding:20px;border-radius:10px;margin:16px 0}
+#inputs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.actor{display:flex;gap:8px;align-items:center}
+.actor button,.actor select{flex:1}button.go{background:#142e3b;color:white}
+#plate{overflow:auto}svg{width:100%;min-width:730px;display:block}#status{font-weight:700;color:#006c61}
+.raw{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.card{background:#ebf6f1;padding:14px;border-radius:7px;display:flex;flex-direction:column;gap:6px}
+.card.closed{background:#f2f2f1;color:#596b70}.card button{margin-top:auto}.big{font-size:24px;font-weight:700}
+.keep{color:#006c61}.drop{color:#9e4327}.scroll{display:none}
+@media(max-width:820px){#inputs,.raw{grid-template-columns:repeat(2,1fr)}main{padding:19px 12px}.scroll{display:block}section{padding:14px}.actor{flex-wrap:wrap}.actor button,.actor select{min-width:55px}.actions{gap:6px}.actions button{padding:7px 9px}}
+@media(max-width:420px){.actor{display:grid}.card{padding:9px}.raw{grid-template-columns:1fr}.big{font-size:21px}button{font-size:16px}}
+@media print{.actions,.control button,.scroll,.card button{display:none}main{padding:0}svg{min-width:0}#plate,section{break-inside:avoid}}
+</style>
+<main><div class="cap">OBELISK  /  BLUEPRINT 27</div>
+<h1>Which actor paid last?</h1>
+<p class="sub">Each actor changes all the other comparisons. Count every legal history once, then separate even and odd inversions in the order A, B, C, D.</p>
+<section><div class="control"><h2>Choose an exact histogram</h2><span id="status"></span></div>
+<div class="actions"><button id="original">Original 44</button><button id="mixed" class="go">Mixed 180</button><button id="swap">Sign exchange</button><button id="zero">No history</button><button id="undo">Undo</button></div>
+<div id="inputs"></div>
+<p><small>Click a letter to switch its initial comparison. Use the menu beside it to set its required count. A positive actor can start. Both installed charts begin with A and C positive.</small></p>
+</section>
+<div id="plate" tabindex="0"></div><small class="scroll">Scroll the figure sideways to read each column.</small>
+<section><div class="cap">DECLARED ORDER  /  BEFORE GROUPING</div><h2>Inspect a final branch</h2>
+<p>Remove one copy, then test its last payment. The gate computes initial hit ⊕ predecessor length parity ⊕ previous copies parity. Every larger letter in the predecessor adds an inversion.</p>
+<div id="raw" class="raw"></div>
+<p id="explain" aria-live="polite"></p></section>
+<section><h2>What is actually measured?</h2><p id="work"></p>
+<p>The browser calculates the result by grouping equal quotas within each initial class. A bucket of equal odd quotas alternates between keeping and exchanging the signs. Equal even quotas share a single orientation. Only the declared input order requires the final sign correction.</p>
+<p>The separate E and U programs use the archived language to form the comparison columns and run a bounded binary circuit. Both programs returned the same 2,304 triples. The badge checks each new browser result against that evidence. Additional target profiles are algebraic probes. No extra resident or physical event is inferred.</p></section>
+</main>
+<script>/*ENGINE*/
+const recorded=/*DATA*/;
+const receipts=new Map(recorded.map(a=>[a.slice(0,5).join(','),a.slice(5)]));
+let p=5,q=[3,3,2,2];const prev=[];
+const by=id=>document.getElementById(id);
+function set(m,c){prev.push([p,q.slice()]);p=m;q=c.slice();render()}
+function render(){
+ const g=solve(p,q),n=q.reduce((v,t)=>t+v,0);
+ const b=receipts.get([p,...q].join(','));
+ if(!b||g.ways.some((x,i)=>x!==b[i])||g.ways[0]+g.ways[1]!==b[2])throw Error('Native disagreement');
+ by('status').textContent='✓ E and U match  ·  '+b[2]+(b[2]===1?' word':' words');
+ by('undo').disabled=!prev.length;
+ by('inputs').innerHTML=q.map((r,i)=>{
+   const on=(p>>i)&1;
+   return '<div class="actor"><button id="m'+i+'" class="'+(on?'pos':'neg')+'" aria-pressed="'+!!on+'">'+label(i)+' '+(on?'+':'−')+'</button><select id="q'+i+'" aria-label="Quota '+label(i)+'">'+Array.from({length:i<2?4:3},(_,j)=>'<option '+(j===r?'selected':'')+'>'+j+'</option>').join('')+'</select></div>';
+ }).join('');
+ by('plate').innerHTML=diagram(p,q);
+ by('raw').innerHTML=g.branches.map((v,i)=>{
+    const h=v.y?(''+(v.s?'Exchange':'Keep')):(v.room?'Denied':'Absent');
+    const test=v.room?v.on+' ⊕ '+v.k+' ⊕ '+v.own+' = '+v.y:'No required copy';
+    return '<div class="card '+(v.y?'':'closed')+'"><div class="'+(v.y?'keep':'drop')+'"><b>'+label(i)+' · '+h+'</b></div><div>'+test+'</div><small>Even / odd contribution</small><div class="big">'+v.part.join(' / ')+'</div><button id="step'+i+'" '+(v.y?'':'disabled')+'>Remove '+label(i)+'</button></div>';
+ }).join('');
+ for(let i=0;i<4;i++){
+    by('m'+i).onclick=()=>set(p^(1<<i),q);
+    by('q'+i).onchange=e=>{const nc=q.slice();nc[i]=+e.target.value;set(p,nc)};
+    by('step'+i).onclick=()=>set(p,g.branches[i].prev);
+ }
+ by('explain').textContent=!n?'The empty word contributes one even history.':!b[2]?'No complete word meets these quotas. A locally enabled final branch may have zero predecessors.':'The four contributions sum to '+b[0]+' even and '+b[1]+' odd histories. The signed difference is '+(b[0]-b[1])+'.';
+ by('work').textContent='This query visited '+g.canonicalStates+' grouped keys, including the requested key, before computing the explanatory branch cards. The full labelled box contains '+q.reduce((s,x)=>s*(x+1),1)+' histograms. The box size does not measure how many are reachable.';
+}
+by('undo').onclick=()=>{if(prev.length){[p,q]=prev.pop();render()}};
+by('original').onclick=()=>set(5,[2,2,2,2]);
+by('mixed').onclick=()=>set(5,[3,3,2,2]);
+by('swap').onclick=()=>set(11,[2,2,1,1]);
+by('zero').onclick=()=>set(5,[3,2,1,2]);
+render();
+</script></html>
