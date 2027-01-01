@@ -164,7 +164,7 @@ report "closure/least-gap/replay.sh (Ellis run 75: a ground for the least gap)" 
 out=$(LEAN="$(command -v lean)" OBL="$OBL" bash "$FW/coherent-source/replay.sh" 2>&1); rc=$?
 report "coherent-source/replay.sh (step 232, Maldacena session)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" bash "$FW/../new/primitive-closure/replay.sh" --no-browser 2>&1); rc=$?
-report "new/primitive-closure/replay.sh (Lincoln session, joint handoff: both orders or a minus, never both)" $rc "$(echo "$out" | tail -1)"
+report "new/primitive-closure/replay.sh (Lincoln session, joint handoff: both orders or a minus, never both, for two acts; three can leave a minus)" $rc "$(echo "$out" | tail -1)"
 out=$(bash "$FW/primitive-closure/replay.sh" 2>&1); rc=$?
 report "primitive-closure/replay.sh (step 282: closure of one contact, odd rings, waiting, .obl and Lean if set)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 
