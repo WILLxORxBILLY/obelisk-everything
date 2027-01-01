@@ -1,0 +1,31 @@
+model Graph {
+ port [p0,q0,p1,q1,p2,q2,p3,q3,p4,q4,p5,q5,p6,q6]
+ compare = [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]]
+ case 36
+}
+blank = other(p0,p0)
+case domain = [blank,q0,other(p0,q0),q1,other(p1,q1),q2,other(p2,q2),q3,other(p3,q3),q4,other(p4,q4),q5,other(p5,q5),q6,other(p6,q6),other(p0,p1),other(p0,p2),other(p0,p3),other(p0,p4),other(p0,p5),other(p0,p6),other(p1,p2),other(p1,p3),other(p1,p4),other(p1,p5),other(p1,p6),other(p2,p3),other(p2,p4),other(p2,p5),other(p2,p6),other(p3,p4),other(p3,p5),other(p3,p6),other(p4,p5),other(p4,p6),other(p5,p6)]
+read x0 = compare(q0,domain)
+read x1 = compare(q1,domain)
+read x2 = compare(q2,domain)
+read x3 = compare(q3,domain)
+read x4 = compare(q4,domain)
+read x5 = compare(q5,domain)
+read x6 = compare(q6,domain)
+read zero = other(x0,x0)
+read edge = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read g = other(change(other(other(x0,x2),other(x3,x5)),other(other(x1,x2),other(x4,x5))),other(x2,x5))
+read mark = other(g,other(change(other(other(other(x0,x1),other(x2,x6)),g),other(other(x3,x4),other(x5,x6))),x6))
+refute covers(zero,edge)
+refute derive([zero],edge)
+prove force(zero,0,edge,"free")
+prove force(zero,1,edge,"infeasible")
+prove force(one,1,other(mark,edge),0)
+prove covers(mark,edge)
+prove derive([mark],edge)
+prove force(mark,0,edge,0)
+prove force(mark,1,edge,1)
+prove compile(domain,edge,[turn(p0),turn(p1),turn(p2),turn(p3),turn(p4),turn(p5),turn(p6)],2)
+prove reuse(domain,mark,[turn(p0),turn(p1),turn(p2),turn(p3),turn(p4),turn(p5),turn(p6)])
+prove reversible(domain,mark,edge,[turn(p0),turn(p1),turn(p2),turn(p3),turn(p4),turn(p5),turn(p6)])

@@ -1,0 +1,3125 @@
+{
+ "K3collapse": {
+  "cost": {
+   "bytes": 1122,
+   "change": 1,
+   "checker": 1,
+   "compare": 3,
+   "other": 17,
+   "produce": 3,
+   "turn": 0
+  },
+  "judgments": [
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      0,
+      10
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=13)",
+    "head": "covers",
+    "index": 0,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_twin": [
+      0,
+      10
+     ],
+     "status": "collision"
+    },
+    "goal": "derive(domain=13, reads=1)",
+    "head": "derive",
+    "index": 1,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 10,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=13)",
+    "head": "force",
+    "index": 2,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "status": "infeasible"
+    },
+    "goal": "force(fibre=1, domain=13)",
+    "head": "force",
+    "index": 3,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "attained_classes": 7,
+     "decoder": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       1
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=13)",
+    "head": "covers",
+    "index": 4,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "actions": [
+      0,
+      0
+     ],
+     "colliding_states": [
+      1,
+      2
+     ],
+     "reason": "successor_divergence"
+    },
+    "goal": "reuse(cases=13, steps=1)",
+    "head": "reuse",
+    "index": 5,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "class_of": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "expected_classes": 2,
+     "is_reversible": false,
+     "num_classes": 2
+    },
+    "goal": "compile(classes=2/2)",
+    "head": "compile",
+    "index": 6,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "attained_classes": 2,
+     "decoder": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=13)",
+    "head": "covers",
+    "index": 7,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "formula": "read(0)",
+     "status": "derived",
+     "tree_change_cost": 0
+    },
+    "goal": "derive(domain=13, reads=1)",
+    "head": "derive",
+    "index": 8,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "status": "reusable"
+    },
+    "goal": "reuse(cases=13, steps=1)",
+    "head": "reuse",
+    "index": 9,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=13)",
+    "head": "force",
+    "index": 10,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 10,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=1, domain=13)",
+    "head": "force",
+    "index": 11,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "budget": 1,
+     "gates_used": 1,
+     "status": "synthesized"
+    },
+    "goal": "build(|V|=3, |T|=1, budget=1)",
+    "head": "build",
+    "index": 12,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "sha256": "340ff378edd7b4840d14b4a381a26f79117e7372a8fb07298810945284775163"
+ },
+ "K3swap": {
+  "cost": {
+   "bytes": 1070,
+   "change": 1,
+   "checker": 1,
+   "compare": 3,
+   "other": 11,
+   "produce": 0,
+   "turn": 12
+  },
+  "judgments": [
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      0,
+      7
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=10)",
+    "head": "covers",
+    "index": 0,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_twin": [
+      0,
+      7
+     ],
+     "status": "collision"
+    },
+    "goal": "derive(domain=10, reads=1)",
+    "head": "derive",
+    "index": 1,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 7,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=10)",
+    "head": "force",
+    "index": 2,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "status": "infeasible"
+    },
+    "goal": "force(fibre=1, domain=10)",
+    "head": "force",
+    "index": 3,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "attained_classes": 7,
+     "decoder": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       1
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=10)",
+    "head": "covers",
+    "index": 4,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "actions": [
+      0,
+      0
+     ],
+     "colliding_states": [
+      0,
+      1
+     ],
+     "reason": "successor_divergence"
+    },
+    "goal": "reuse(cases=10, steps=3)",
+    "head": "reuse",
+    "index": 5,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "class_of": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "expected_classes": 2,
+     "is_reversible": true,
+     "num_classes": 2
+    },
+    "goal": "compile(classes=2/2)",
+    "head": "compile",
+    "index": 6,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "attained_classes": 2,
+     "decoder": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=10)",
+    "head": "covers",
+    "index": 7,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "formula": "read(0)",
+     "status": "derived",
+     "tree_change_cost": 0
+    },
+    "goal": "derive(domain=10, reads=1)",
+    "head": "derive",
+    "index": 8,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "status": "reusable"
+    },
+    "goal": "reuse(cases=10, steps=3)",
+    "head": "reuse",
+    "index": 9,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "status": "bijective_two_sided_congruence"
+    },
+    "goal": "reversible(domain=10, transforms=3)",
+    "head": "reversible",
+    "index": 10,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=10)",
+    "head": "force",
+    "index": 11,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 7,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=1, domain=10)",
+    "head": "force",
+    "index": 12,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "budget": 1,
+     "gates_used": 1,
+     "status": "synthesized"
+    },
+    "goal": "build(|V|=3, |T|=1, budget=1)",
+    "head": "build",
+    "index": 13,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "sha256": "ff2958d1911ccb291fa88546c77727ec0ae73d5bf013e06d661811e8738e1f8c"
+ },
+ "K4collapse": {
+  "cost": {
+   "bytes": 1482,
+   "change": 2,
+   "checker": 2,
+   "compare": 4,
+   "other": 27,
+   "produce": 3,
+   "turn": 0
+  },
+  "judgments": [
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      0,
+      13
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=19)",
+    "head": "covers",
+    "index": 0,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_twin": [
+      0,
+      13
+     ],
+     "status": "collision"
+    },
+    "goal": "derive(domain=19, reads=1)",
+    "head": "derive",
+    "index": 1,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 13,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=19)",
+    "head": "force",
+    "index": 2,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "status": "infeasible"
+    },
+    "goal": "force(fibre=1, domain=19)",
+    "head": "force",
+    "index": 3,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "attained_classes": 11,
+     "decoder": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       8,
+       1
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       10,
+       1
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=19)",
+    "head": "covers",
+    "index": 4,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "actions": [
+      0,
+      0
+     ],
+     "colliding_states": [
+      1,
+      2
+     ],
+     "reason": "successor_divergence"
+    },
+    "goal": "reuse(cases=19, steps=1)",
+    "head": "reuse",
+    "index": 5,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "class_of": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "expected_classes": 2,
+     "is_reversible": false,
+     "num_classes": 2
+    },
+    "goal": "compile(classes=2/2)",
+    "head": "compile",
+    "index": 6,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "attained_classes": 4,
+     "decoder": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=19)",
+    "head": "covers",
+    "index": 7,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "formula": "other(read(1), change(read(0), other(bit(1), read(1))))",
+     "status": "derived",
+     "tree_change_cost": 1
+    },
+    "goal": "derive(domain=19, reads=2)",
+    "head": "derive",
+    "index": 8,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "status": "reusable"
+    },
+    "goal": "reuse(cases=19, steps=1)",
+    "head": "reuse",
+    "index": 9,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=19)",
+    "head": "force",
+    "index": 10,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 13,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=1, domain=19)",
+    "head": "force",
+    "index": 11,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 15,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=2, domain=19)",
+    "head": "force",
+    "index": 12,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 17,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=3, domain=19)",
+    "head": "force",
+    "index": 13,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "sha256": "c0f70ec800d68e6fed57dd134c94498f29d6e9e8b6cb0f5b2f1a7d88cc28c865"
+ },
+ "K4swap": {
+  "cost": {
+   "bytes": 1421,
+   "change": 2,
+   "checker": 2,
+   "compare": 4,
+   "other": 19,
+   "produce": 0,
+   "turn": 16
+  },
+  "judgments": [
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      0,
+      9
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=15)",
+    "head": "covers",
+    "index": 0,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_twin": [
+      0,
+      9
+     ],
+     "status": "collision"
+    },
+    "goal": "derive(domain=15, reads=1)",
+    "head": "derive",
+    "index": 1,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 9,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=15)",
+    "head": "force",
+    "index": 2,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "status": "infeasible"
+    },
+    "goal": "force(fibre=1, domain=15)",
+    "head": "force",
+    "index": 3,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "attained_classes": 11,
+     "decoder": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       8,
+       1
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       10,
+       1
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=15)",
+    "head": "covers",
+    "index": 4,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "actions": [
+      0,
+      0
+     ],
+     "colliding_states": [
+      0,
+      1
+     ],
+     "reason": "successor_divergence"
+    },
+    "goal": "reuse(cases=15, steps=4)",
+    "head": "reuse",
+    "index": 5,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "class_of": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "expected_classes": 2,
+     "is_reversible": true,
+     "num_classes": 2
+    },
+    "goal": "compile(classes=2/2)",
+    "head": "compile",
+    "index": 6,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "attained_classes": 4,
+     "decoder": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=15)",
+    "head": "covers",
+    "index": 7,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "formula": "other(read(1), change(read(0), other(bit(1), read(1))))",
+     "status": "derived",
+     "tree_change_cost": 1
+    },
+    "goal": "derive(domain=15, reads=2)",
+    "head": "derive",
+    "index": 8,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "status": "reusable"
+    },
+    "goal": "reuse(cases=15, steps=4)",
+    "head": "reuse",
+    "index": 9,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "status": "bijective_two_sided_congruence"
+    },
+    "goal": "reversible(domain=15, transforms=4)",
+    "head": "reversible",
+    "index": 10,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=15)",
+    "head": "force",
+    "index": 11,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 9,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=1, domain=15)",
+    "head": "force",
+    "index": 12,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 11,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=2, domain=15)",
+    "head": "force",
+    "index": 13,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 13,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=3, domain=15)",
+    "head": "force",
+    "index": 14,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "sha256": "dff7d57cf77925c79ae0106ea4aae9bc51e303e245a39c560964f5e3501af15d"
+ },
+ "Rim3": {
+  "cost": {
+   "bytes": 979,
+   "change": 1,
+   "checker": 1,
+   "compare": 0,
+   "other": 6,
+   "produce": 0,
+   "turn": 0
+  },
+  "force": {
+   "dst": {
+    "0": [
+     3,
+     4
+    ],
+    "1": [
+     5,
+     0
+    ],
+    "2": [
+     1,
+     2
+    ]
+   },
+   "fused": {
+    "0": [
+     1,
+     4
+    ],
+    "1": [
+     3,
+     0
+    ]
+   },
+   "src": {
+    "0": [
+     1,
+     0
+    ],
+    "1": [
+     3,
+     2
+    ],
+    "2": [
+     5,
+     4
+    ]
+   }
+  },
+  "judgments": [
+   {
+    "evidence": {
+     "answers": [
+      1,
+      0
+     ],
+     "collision": [
+      0,
+      1
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=6)",
+    "head": "covers",
+    "index": 0,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "answers": [
+      1,
+      0
+     ],
+     "collision": [
+      0,
+      5
+     ],
+     "shared_record": 1,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=6)",
+    "head": "covers",
+    "index": 1,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_false": 1,
+     "least_true": 0,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=6)",
+    "head": "force",
+    "index": 2,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "status": "infeasible"
+    },
+    "goal": "force(fibre=1, domain=6)",
+    "head": "force",
+    "index": 3,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "attained_classes": 6,
+     "decoder": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=6)",
+    "head": "covers",
+    "index": 4,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "answers": [
+      1,
+      0
+     ],
+     "collision": [
+      0,
+      3
+     ],
+     "shared_record": 1,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=6)",
+    "head": "covers",
+    "index": 5,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_twin": [
+      0,
+      3
+     ],
+     "status": "collision"
+    },
+    "goal": "derive(domain=6, reads=1)",
+    "head": "derive",
+    "index": 6,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "budget": 0,
+     "reason": "panel_budget_below_jw",
+     "width": 1
+    },
+    "goal": "encode(width=1, budget=0)",
+    "head": "encode",
+    "index": 7,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "j_w": 1,
+     "panel_width": 1,
+     "status": "encoded"
+    },
+    "goal": "encode(width=1, budget=1)",
+    "head": "encode",
+    "index": 8,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_false": 3,
+     "least_true": 0,
+     "status": "free"
+    },
+    "goal": "force(fibre=1, domain=6)",
+    "head": "force",
+    "index": 9,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=1, domain=6)",
+    "head": "force",
+    "index": 10,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 1,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=6)",
+    "head": "force",
+    "index": 11,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=1, domain=6)",
+    "head": "force",
+    "index": 12,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "sha256": "5522b315ad1af35348e64767c7a5bcc5379a0bf7b5645e0db92f3b13df79fe06"
+ },
+ "Rim52": {
+  "cost": {
+   "bytes": 2523,
+   "change": 0,
+   "checker": 0,
+   "compare": 0,
+   "other": 4,
+   "produce": 0,
+   "turn": 0
+  },
+  "force": {
+   "dst": {
+    "0": [
+     101,
+     102
+    ],
+    "1": [
+     103,
+     0
+    ],
+    "10": [
+     17,
+     18
+    ],
+    "11": [
+     19,
+     20
+    ],
+    "12": [
+     21,
+     22
+    ],
+    "13": [
+     23,
+     24
+    ],
+    "14": [
+     25,
+     26
+    ],
+    "15": [
+     27,
+     28
+    ],
+    "16": [
+     29,
+     30
+    ],
+    "17": [
+     31,
+     32
+    ],
+    "18": [
+     33,
+     34
+    ],
+    "19": [
+     35,
+     36
+    ],
+    "2": [
+     1,
+     2
+    ],
+    "20": [
+     37,
+     38
+    ],
+    "21": [
+     39,
+     40
+    ],
+    "22": [
+     41,
+     42
+    ],
+    "23": [
+     43,
+     44
+    ],
+    "24": [
+     45,
+     46
+    ],
+    "25": [
+     47,
+     48
+    ],
+    "26": [
+     49,
+     50
+    ],
+    "27": [
+     51,
+     52
+    ],
+    "28": [
+     53,
+     54
+    ],
+    "29": [
+     55,
+     56
+    ],
+    "3": [
+     3,
+     4
+    ],
+    "30": [
+     57,
+     58
+    ],
+    "31": [
+     59,
+     60
+    ],
+    "32": [
+     61,
+     62
+    ],
+    "33": [
+     63,
+     64
+    ],
+    "34": [
+     65,
+     66
+    ],
+    "35": [
+     67,
+     68
+    ],
+    "36": [
+     69,
+     70
+    ],
+    "37": [
+     71,
+     72
+    ],
+    "38": [
+     73,
+     74
+    ],
+    "39": [
+     75,
+     76
+    ],
+    "4": [
+     5,
+     6
+    ],
+    "40": [
+     77,
+     78
+    ],
+    "41": [
+     79,
+     80
+    ],
+    "42": [
+     81,
+     82
+    ],
+    "43": [
+     83,
+     84
+    ],
+    "44": [
+     85,
+     86
+    ],
+    "45": [
+     87,
+     88
+    ],
+    "46": [
+     89,
+     90
+    ],
+    "47": [
+     91,
+     92
+    ],
+    "48": [
+     93,
+     94
+    ],
+    "49": [
+     95,
+     96
+    ],
+    "5": [
+     7,
+     8
+    ],
+    "50": [
+     97,
+     98
+    ],
+    "51": [
+     99,
+     100
+    ],
+    "6": [
+     9,
+     10
+    ],
+    "7": [
+     11,
+     12
+    ],
+    "8": [
+     13,
+     14
+    ],
+    "9": [
+     15,
+     16
+    ]
+   },
+   "fused": {
+    "0": [
+     1,
+     null
+    ],
+    "1": [
+     null,
+     0
+    ]
+   },
+   "src": {
+    "0": [
+     1,
+     0
+    ],
+    "1": [
+     3,
+     2
+    ],
+    "10": [
+     21,
+     20
+    ],
+    "11": [
+     23,
+     22
+    ],
+    "12": [
+     25,
+     24
+    ],
+    "13": [
+     27,
+     26
+    ],
+    "14": [
+     29,
+     28
+    ],
+    "15": [
+     31,
+     30
+    ],
+    "16": [
+     33,
+     32
+    ],
+    "17": [
+     35,
+     34
+    ],
+    "18": [
+     37,
+     36
+    ],
+    "19": [
+     39,
+     38
+    ],
+    "2": [
+     5,
+     4
+    ],
+    "20": [
+     41,
+     40
+    ],
+    "21": [
+     43,
+     42
+    ],
+    "22": [
+     45,
+     44
+    ],
+    "23": [
+     47,
+     46
+    ],
+    "24": [
+     49,
+     48
+    ],
+    "25": [
+     51,
+     50
+    ],
+    "26": [
+     53,
+     52
+    ],
+    "27": [
+     55,
+     54
+    ],
+    "28": [
+     57,
+     56
+    ],
+    "29": [
+     59,
+     58
+    ],
+    "3": [
+     7,
+     6
+    ],
+    "30": [
+     61,
+     60
+    ],
+    "31": [
+     63,
+     62
+    ],
+    "32": [
+     65,
+     64
+    ],
+    "33": [
+     67,
+     66
+    ],
+    "34": [
+     69,
+     68
+    ],
+    "35": [
+     71,
+     70
+    ],
+    "36": [
+     73,
+     72
+    ],
+    "37": [
+     75,
+     74
+    ],
+    "38": [
+     77,
+     76
+    ],
+    "39": [
+     79,
+     78
+    ],
+    "4": [
+     9,
+     8
+    ],
+    "40": [
+     81,
+     80
+    ],
+    "41": [
+     83,
+     82
+    ],
+    "42": [
+     85,
+     84
+    ],
+    "43": [
+     87,
+     86
+    ],
+    "44": [
+     89,
+     88
+    ],
+    "45": [
+     91,
+     90
+    ],
+    "46": [
+     93,
+     92
+    ],
+    "47": [
+     95,
+     94
+    ],
+    "48": [
+     97,
+     96
+    ],
+    "49": [
+     99,
+     98
+    ],
+    "5": [
+     11,
+     10
+    ],
+    "50": [
+     101,
+     100
+    ],
+    "51": [
+     103,
+     102
+    ],
+    "6": [
+     13,
+     12
+    ],
+    "7": [
+     15,
+     14
+    ],
+    "8": [
+     17,
+     16
+    ],
+    "9": [
+     19,
+     18
+    ]
+   }
+  },
+  "judgments": [
+   {
+    "evidence": {
+     "answers": [
+      1,
+      0
+     ],
+     "collision": [
+      0,
+      1
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=104)",
+    "head": "covers",
+    "index": 0,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "answers": [
+      1,
+      0
+     ],
+     "collision": [
+      0,
+      103
+     ],
+     "shared_record": 1,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=104)",
+    "head": "covers",
+    "index": 1,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_false": 1,
+     "least_true": 0,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=104)",
+    "head": "force",
+    "index": 2,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "status": "infeasible"
+    },
+    "goal": "force(fibre=1, domain=104)",
+    "head": "force",
+    "index": 3,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "attained_classes": 104,
+     "decoder": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       7,
+       0
+      ],
+      [
+       8,
+       1
+      ],
+      [
+       9,
+       0
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       11,
+       0
+      ],
+      [
+       12,
+       1
+      ],
+      [
+       13,
+       0
+      ],
+      [
+       14,
+       1
+      ],
+      [
+       15,
+       0
+      ],
+      [
+       16,
+       1
+      ],
+      [
+       17,
+       0
+      ],
+      [
+       18,
+       1
+      ],
+      [
+       19,
+       0
+      ],
+      [
+       20,
+       1
+      ],
+      [
+       21,
+       0
+      ],
+      [
+       22,
+       1
+      ],
+      [
+       23,
+       0
+      ],
+      [
+       24,
+       1
+      ],
+      [
+       25,
+       0
+      ],
+      [
+       26,
+       1
+      ],
+      [
+       27,
+       0
+      ],
+      [
+       28,
+       1
+      ],
+      [
+       29,
+       0
+      ],
+      [
+       30,
+       1
+      ],
+      [
+       31,
+       0
+      ],
+      [
+       32,
+       1
+      ],
+      [
+       33,
+       0
+      ],
+      [
+       34,
+       1
+      ],
+      [
+       35,
+       0
+      ],
+      [
+       36,
+       1
+      ],
+      [
+       37,
+       0
+      ],
+      [
+       38,
+       1
+      ],
+      [
+       39,
+       0
+      ],
+      [
+       40,
+       1
+      ],
+      [
+       41,
+       0
+      ],
+      [
+       42,
+       1
+      ],
+      [
+       43,
+       0
+      ],
+      [
+       44,
+       1
+      ],
+      [
+       45,
+       0
+      ],
+      [
+       46,
+       1
+      ],
+      [
+       47,
+       0
+      ],
+      [
+       48,
+       1
+      ],
+      [
+       49,
+       0
+      ],
+      [
+       50,
+       1
+      ],
+      [
+       51,
+       0
+      ],
+      [
+       52,
+       1
+      ],
+      [
+       53,
+       0
+      ],
+      [
+       54,
+       1
+      ],
+      [
+       55,
+       0
+      ],
+      [
+       56,
+       1
+      ],
+      [
+       57,
+       0
+      ],
+      [
+       58,
+       1
+      ],
+      [
+       59,
+       0
+      ],
+      [
+       60,
+       1
+      ],
+      [
+       61,
+       0
+      ],
+      [
+       62,
+       1
+      ],
+      [
+       63,
+       0
+      ],
+      [
+       64,
+       1
+      ],
+      [
+       65,
+       0
+      ],
+      [
+       66,
+       1
+      ],
+      [
+       67,
+       0
+      ],
+      [
+       68,
+       1
+      ],
+      [
+       69,
+       0
+      ],
+      [
+       70,
+       1
+      ],
+      [
+       71,
+       0
+      ],
+      [
+       72,
+       1
+      ],
+      [
+       73,
+       0
+      ],
+      [
+       74,
+       1
+      ],
+      [
+       75,
+       0
+      ],
+      [
+       76,
+       1
+      ],
+      [
+       77,
+       0
+      ],
+      [
+       78,
+       1
+      ],
+      [
+       79,
+       0
+      ],
+      [
+       80,
+       1
+      ],
+      [
+       81,
+       0
+      ],
+      [
+       82,
+       1
+      ],
+      [
+       83,
+       0
+      ],
+      [
+       84,
+       1
+      ],
+      [
+       85,
+       0
+      ],
+      [
+       86,
+       1
+      ],
+      [
+       87,
+       0
+      ],
+      [
+       88,
+       1
+      ],
+      [
+       89,
+       0
+      ],
+      [
+       90,
+       1
+      ],
+      [
+       91,
+       0
+      ],
+      [
+       92,
+       1
+      ],
+      [
+       93,
+       0
+      ],
+      [
+       94,
+       1
+      ],
+      [
+       95,
+       0
+      ],
+      [
+       96,
+       1
+      ],
+      [
+       97,
+       0
+      ],
+      [
+       98,
+       1
+      ],
+      [
+       99,
+       0
+      ],
+      [
+       100,
+       1
+      ],
+      [
+       101,
+       0
+      ],
+      [
+       102,
+       1
+      ],
+      [
+       103,
+       0
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=104)",
+    "head": "covers",
+    "index": 4,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "attained_classes": 4,
+     "decoder": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=104)",
+    "head": "covers",
+    "index": 5,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "formula": "other(read(1), change(read(0), other(other(bit(1), read(1)), read(1))))",
+     "status": "derived",
+     "tree_change_cost": 1
+    },
+    "goal": "derive(domain=104, reads=2)",
+    "head": "derive",
+    "index": 6,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 1,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=104)",
+    "head": "force",
+    "index": 7,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=1, domain=104)",
+    "head": "force",
+    "index": 8,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=1, domain=104)",
+    "head": "force",
+    "index": 9,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "answers": [
+      3,
+      4
+     ],
+     "collision": [
+      0,
+      2
+     ],
+     "shared_record": 1,
+     "status": "collision",
+     "supplement_labels": 52
+    },
+    "goal": "covers(domain=104)",
+    "head": "covers",
+    "index": 10,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   }
+  ],
+  "sha256": "e5c5fed6702f2075537ba0c03b28f14f477d290cbe185c7e7084af82ce2335f5"
+ },
+ "five": {
+  "cost": {
+   "bytes": 2081,
+   "change": 4,
+   "checker": 4,
+   "compare": 12,
+   "other": 8,
+   "produce": 10,
+   "turn": 16
+  },
+  "judgments": [
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      0,
+      4
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=5)",
+    "head": "covers",
+    "index": 0,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_twin": [
+      0,
+      4
+     ],
+     "status": "collision"
+    },
+    "goal": "derive(domain=5, reads=1)",
+    "head": "derive",
+    "index": 1,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 4,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=5)",
+    "head": "force",
+    "index": 2,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "status": "infeasible"
+    },
+    "goal": "force(fibre=1, domain=5)",
+    "head": "force",
+    "index": 3,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "attained_classes": 4,
+     "decoder": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=5)",
+    "head": "covers",
+    "index": 4,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "formula": "other(bit(0), change(read(0), other(read(1), bit(0))))",
+     "status": "derived",
+     "tree_change_cost": 1
+    },
+    "goal": "derive(domain=5, reads=2)",
+    "head": "derive",
+    "index": 5,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "actions": [
+      0,
+      0
+     ],
+     "colliding_states": [
+      0,
+      1
+     ],
+     "reason": "successor_divergence"
+    },
+    "goal": "reuse(cases=5, steps=1)",
+    "head": "reuse",
+    "index": 6,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "status": "reusable"
+    },
+    "goal": "reuse(cases=5, steps=1)",
+    "head": "reuse",
+    "index": 7,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "class_of": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "expected_classes": 2,
+     "is_reversible": false,
+     "num_classes": 2
+    },
+    "goal": "compile(classes=2/2)",
+    "head": "compile",
+    "index": 8,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 4,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=1, domain=5)",
+    "head": "force",
+    "index": 9,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=5)",
+    "head": "force",
+    "index": 10,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=1, domain=5)",
+    "head": "force",
+    "index": 11,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=1, domain=5)",
+    "head": "force",
+    "index": 12,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "budget": 0,
+     "reason": "panel_budget_below_jw",
+     "width": 1
+    },
+    "goal": "encode(width=1, budget=0)",
+    "head": "encode",
+    "index": 13,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "j_w": 0,
+     "panel_width": 2,
+     "status": "encoded"
+    },
+    "goal": "encode(width=2, budget=0)",
+    "head": "encode",
+    "index": 14,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "j_w": 1,
+     "panel_width": 1,
+     "status": "encoded"
+    },
+    "goal": "encode(width=1, budget=1)",
+    "head": "encode",
+    "index": 15,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "cancellation_subset": [
+      0,
+      2,
+      3,
+      4
+     ],
+     "reason": "cancellation_obstruction"
+    },
+    "goal": "build(|V|=2, |T|=1, budget=0)",
+    "head": "build",
+    "index": 16,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "budget": 1,
+     "gates_used": 1,
+     "status": "synthesized"
+    },
+    "goal": "build(|V|=2, |T|=1, budget=1)",
+    "head": "build",
+    "index": 17,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      0,
+      4
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=5)",
+    "head": "covers",
+    "index": 18,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "actions": [
+      0,
+      0
+     ],
+     "colliding_states": [
+      0,
+      1
+     ],
+     "reason": "successor_divergence"
+    },
+    "goal": "reuse(cases=5, steps=1)",
+    "head": "reuse",
+    "index": 19,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "status": "reusable"
+    },
+    "goal": "reuse(cases=5, steps=1)",
+    "head": "reuse",
+    "index": 20,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "status": "bijective_two_sided_congruence"
+    },
+    "goal": "reversible(domain=5, transforms=1)",
+    "head": "reversible",
+    "index": 21,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "class_of": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "expected_classes": 2,
+     "is_reversible": true,
+     "num_classes": 2
+    },
+    "goal": "compile(classes=2/2)",
+    "head": "compile",
+    "index": 22,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 4,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=1, domain=5)",
+    "head": "force",
+    "index": 23,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=5)",
+    "head": "force",
+    "index": 24,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 4,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=1, domain=5)",
+    "head": "force",
+    "index": 25,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=5)",
+    "head": "force",
+    "index": 26,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 1,
+     "status": "free"
+    },
+    "goal": "force(fibre=1, domain=5)",
+    "head": "force",
+    "index": 27,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=1, domain=5)",
+    "head": "force",
+    "index": 28,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "status": "reusable"
+    },
+    "goal": "reuse(cases=5, steps=2)",
+    "head": "reuse",
+    "index": 29,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "status": "reusable"
+    },
+    "goal": "reuse(cases=5, steps=2)",
+    "head": "reuse",
+    "index": 30,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "attained_classes": 4,
+     "decoder": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=5)",
+    "head": "covers",
+    "index": 31,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "formula": "other(bit(0), change(read(0), other(other(bit(1), read(1)), bit(0))))",
+     "status": "derived",
+     "tree_change_cost": 1
+    },
+    "goal": "derive(domain=5, reads=2)",
+    "head": "derive",
+    "index": 32,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "sha256": "bc7a83c56c0297902e0b05c357010e0fef19ae9c5c8c57063b10f488f12f408e"
+ },
+ "static": {
+  "cost": {
+   "bytes": 435,
+   "change": 1,
+   "checker": 1,
+   "compare": 0,
+   "other": 2,
+   "produce": 0,
+   "turn": 0
+  },
+  "judgments": [
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      0,
+      3
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=4)",
+    "head": "covers",
+    "index": 0,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 3,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=4)",
+    "head": "force",
+    "index": 1,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "status": "infeasible"
+    },
+    "goal": "force(fibre=1, domain=4)",
+    "head": "force",
+    "index": 2,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      2,
+      3
+     ],
+     "shared_record": 1,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=4)",
+    "head": "covers",
+    "index": 3,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      1,
+      3
+     ],
+     "shared_record": 1,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=4)",
+    "head": "covers",
+    "index": 4,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      0,
+      3
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=4)",
+    "head": "covers",
+    "index": 5,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "budget": 0,
+     "reason": "panel_budget_below_jw",
+     "width": 1
+    },
+    "goal": "encode(width=1, budget=0)",
+    "head": "encode",
+    "index": 6,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "j_w": 0,
+     "panel_width": 2,
+     "status": "encoded"
+    },
+    "goal": "encode(width=2, budget=0)",
+    "head": "encode",
+    "index": 7,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "j_w": 1,
+     "panel_width": 1,
+     "status": "encoded"
+    },
+    "goal": "encode(width=1, budget=1)",
+    "head": "encode",
+    "index": 8,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "formula": "other(bit(0), change(read(0), other(read(1), bit(0))))",
+     "status": "derived",
+     "tree_change_cost": 1
+    },
+    "goal": "derive(domain=4, reads=2)",
+    "head": "derive",
+    "index": 9,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=4)",
+    "head": "force",
+    "index": 10,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 3,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=1, domain=4)",
+    "head": "force",
+    "index": 11,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "sha256": "aa067c06afeeeae34d64cca1d671f388b3bba2274f1686aaa5a274492c3f7d95"
+ }
+}

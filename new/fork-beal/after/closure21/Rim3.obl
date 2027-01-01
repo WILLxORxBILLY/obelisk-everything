@@ -1,0 +1,33 @@
+model Joint { case 6 }
+read src = [0,0,1,1,2,2]
+read srcBit = [0,0,1,1,0,0]
+read dst = [1,2,2,0,0,1]
+read dstBit = [1,0,0,0,0,1]
+read blank = other(srcBit,srcBit)
+read ones = [1,1,1,1,1,1]
+read first = [1,0,1,0,1,0]
+read fused = other(srcBit,dstBit)
+read later = [0,0,1,1,2,2]
+read nextBit = [0,1,0,0,1,0]
+read nextFused = other(dstBit,nextBit)
+refute covers(src,first)
+refute covers(dst,first)
+prove force(blank,0,first,"free")
+prove force(blank,1,first,"infeasible")
+prove covers([src,dst],first)
+read l0 = [1,1,0,0,0,0]
+read l1 = [0,0,1,1,0,0]
+read l2 = [0,0,0,0,1,1]
+read r0 = [0,0,0,1,1,0]
+read r1 = [1,0,0,0,0,1]
+read r2 = [0,1,1,0,0,0]
+read amend = change(l0,r1)
+read out = other(amend,other(l1,r0))
+refute covers(fused,first)
+refute derive([fused],first)
+refute encode([l0,l1,l2,r0,r1,r2],first,1,0)
+prove encode([l0,l1,l2,r0,r1,r2],first,1,1)
+prove force(fused,1,first,"free")
+prove force(ones,1,other(first,out),0)
+prove force(out,0,first,0)
+prove force(out,1,first,1)

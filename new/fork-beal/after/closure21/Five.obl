@@ -1,0 +1,68 @@
+# D7 cut sees x,y only. Profile operations are controls.
+model Five {
+ port [p,q,r,s]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+ case 5
+}
+blank = other(p,p)
+c = other(p,q)
+d = other(p,r)
+case rows = [blank,q,c,r,d]
+read x = compare(s,rows)
+read y = compare(q,rows)
+read one = [1,1,1,1,1]
+read base = other(x,x)
+read hit = change(x,y)
+read parity = other(x,y)
+u0 = compare(q,turn(blank,s))
+u1 = compare(q,turn(q,s))
+u2 = compare(q,turn(c,s))
+u3 = compare(q,turn(r,s))
+u4 = compare(q,turn(d,s))
+read live = [u0,u1,u2,u3,u4]
+case stepped = [produce(p,blank),produce(p,q),produce(p,c),produce(p,r),produce(p,d)]
+read after = compare(s,stepped)
+read nextY = compare(q,stepped)
+refute covers(base,hit)
+refute derive([base],hit)
+prove force(base,0,hit,"free")
+prove force(base,1,hit,"infeasible")
+prove covers([x,y],hit)
+prove derive([x,y],hit)
+refute reuse(rows,[x,y],[produce(p)])
+prove reuse(rows,hit,[produce(p)])
+prove compile(rows,hit,[produce(p)],2)
+prove force(hit,1,hit,1)
+prove force(hit,0,hit,0)
+prove force(one,1,other(live,hit),0)
+prove force(one,1,after,0)
+refute encode([x,y],hit,1,0)
+prove encode([x,y],hit,2,0)
+prove encode([x,y],hit,1,1)
+refute build([x,y],[hit],0)
+prove build([x,y],[hit],1)
+refute covers(parity,hit)
+# Same raw alias, now a reversible context
+refute reuse(rows,[x,y],[turn(p)])
+prove reuse(rows,hit,[turn(p)])
+prove reversible(rows,hit,hit,[turn(p)])
+prove compile(rows,hit,[turn(p)],2)
+case reversibleNext = [turn(p,blank),turn(p,q),turn(p,c),turn(p,r),turn(p,d)]
+read tx = compare(s,reversibleNext)
+read ty = compare(q,reversibleNext)
+read qBoth = change(tx,ty)
+prove force(hit,1,qBoth,1)
+prove force(hit,0,qBoth,0)
+read qNext = change(after,nextY)
+prove force(hit,1,qNext,0)
+prove force(hit,0,qNext,0)
+read notY = other(one,y)
+read notX = other(one,x)
+read fibre00 = change(notX,notY)
+prove force(fibre00,1,ty,"free")
+prove force(fibre00,1,hit,0)
+read hidden = compare(p,rows)
+prove reuse(rows,[x,y,hidden],[turn(p),produce(p)])
+prove reuse(rows,[y,hidden],[turn(p),produce(p)])
+prove covers([y,hidden],hit)
+prove derive([y,hidden],hit)

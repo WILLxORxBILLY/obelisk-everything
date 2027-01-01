@@ -1,0 +1,30 @@
+model Graph {
+ port [p0,q0,p1,q1,p2,q2,p3,q3,a,b]
+ compare = [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0, 0, 1, 0]]
+ case 19
+}
+blank = other(p0,p0)
+case domain = [blank,p0,other(b,p0),other(a,other(b,p0)),p1,other(b,p1),other(a,other(b,p1)),p2,other(b,p2),other(a,other(b,p2)),p3,other(b,p3),other(a,other(b,p3)),other(p0,p1),other(p0,p2),other(p0,p3),other(p1,p2),other(p1,p3),other(p2,p3)]
+read x0 = compare(q0,domain)
+read x1 = compare(q1,domain)
+read x2 = compare(q2,domain)
+read x3 = compare(q3,domain)
+read zero = other(x0,x0)
+read edge = [0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read g0 = other(change(other(x0,other(x2,x3)),other(x1,x2)),x2)
+read g1 = other(change(other(x0,other(x1,x2)),x3),zero)
+refute covers(zero,edge)
+refute derive([zero],edge)
+prove force(zero,0,edge,"free")
+prove force(zero,1,edge,"infeasible")
+prove covers([x0,x1,x2,x3],edge)
+refute reuse(domain,[x0,x1,x2,x3],[produce(a)])
+prove compile(domain,edge,[produce(a)],2)
+prove covers([g0,g1],edge)
+prove derive([g0,g1],edge)
+prove reuse(domain,[g0,g1],[produce(a)])
+prove force([g0,g1],0,edge,0)
+prove force([g0,g1],1,edge,1)
+prove force([g0,g1],2,edge,1)
+prove force([g0,g1],3,edge,1)

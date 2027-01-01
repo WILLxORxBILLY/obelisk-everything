@@ -1,0 +1,28 @@
+model Graph {
+ port [p0,q0,p1,q1,p2,q2]
+ compare = [[0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 1, 0]]
+ case 10
+}
+blank = other(p0,p0)
+case domain = [blank,q0,other(p0,q0),q1,other(p1,q1),q2,other(p2,q2),other(p0,p1),other(p0,p2),other(p1,p2)]
+read x0 = compare(q0,domain)
+read x1 = compare(q1,domain)
+read x2 = compare(q2,domain)
+read zero = other(x0,x0)
+read edge = [0,0,0,0,0,0,0,1,1,1]
+read one = [1,1,1,1,1,1,1,1,1,1]
+read g0 = other(change(other(x0,x2),other(x1,x2)),x2)
+refute covers(zero,edge)
+refute derive([zero],edge)
+prove force(zero,0,edge,"free")
+prove force(zero,1,edge,"infeasible")
+prove covers([x0,x1,x2],edge)
+refute reuse(domain,[x0,x1,x2],[turn(p0),turn(p1),turn(p2)])
+prove compile(domain,edge,[turn(p0),turn(p1),turn(p2)],2)
+prove covers([g0],edge)
+prove derive([g0],edge)
+prove reuse(domain,[g0],[turn(p0),turn(p1),turn(p2)])
+prove reversible(domain,[g0],edge,[turn(p0),turn(p1),turn(p2)])
+prove force([g0],0,edge,0)
+prove force([g0],1,edge,1)
+prove build([x0,x1,x2],[edge],1)

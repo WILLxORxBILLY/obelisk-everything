@@ -1,0 +1,17 @@
+c1f933a5861ad81c6aa9864153a18506f087e9bc:new/blueprint-transfer/REPORT-24.md 37f290fd9b0976ae91a15da28e357678958bb8effe42d308f83b99050f272a39
+bc825ccfdf9ec7c90484b1b83bf0a92663ba313a:new/entropy-geometric-frontier-20261228/rollback/Charge.md b793ad8705f6a99e4c8d88c2a3c89831286bf536a351eac0d417940a40edeab6
+bc825ccfdf9ec7c90484b1b83bf0a92663ba313a:new/entropy-geometric-frontier-20261228/rollback/ledger.json e9c682c6fa51855f7edab6af5cf5ec36320e2c121700e0bb4b98f5e4b0a5e710
+bank rank 15 distinct differences 628 six [0, 1, 2, 3, 34, 35]
+target size 16 annihilating columns 32
+target size 28 annihilating columns 1
+translated unordered factor pairs 24 all occupancies [4, 4, 16, 20]
+records U+2V {0: 4, 1: 20, 2: 4, 3: 16} first full-undo conflict [0, 19]
+attached sixteen affine mask 1275201
+first full-undo conflict with sign only [0, 1]
+data.json fe0ae2c6a4644f0f388a95d26fa8b236040b0fc3942df1789bfb1e17837d6085
+Gate.obl 2e52060fa75d5dc6b1205cc7973871a9860a7607015fb43d9082e31d735263cc
+checker 1 explicit 1 enact 352 other 134
+evidence [{'answers': [0, 1], 'collision': [0, 3], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}, {'least_twin': [0, 3], 'status': 'collision'}, {'least_false': 0, 'least_true': 3, 'status': 'free'}, {'status': 'infeasible'}]
+post-repair [{'formula': 'other(bit(0), change(read(0), other(read(1), bit(0))))', 'status': 'derived', 'tree_change_cost': 1}, {'least_witness': 0, 'status': 'forced', 'value': False}, {'least_witness': 1, 'status': 'forced', 'value': False}, {'least_witness': 2, 'status': 'forced', 'value': False}, {'least_witness': 3, 'status': 'forced', 'value': True}]
+pop [{'answers': [0, 19], 'collision': [0, 19], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 20}, {'answers': [0, 1], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 28}]
+PASS 153 native judgments and polarity twins

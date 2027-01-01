@@ -2,6 +2,8 @@
 
 [Study](README.md) · Branch `codex/fork-beal-saturation-24d3d68` · Lean 4.36.0. Each dependency log is the compiler's output for `#print axioms`. Standard Lean axioms only or none. No placeholder proofs, compiler trust shortcuts or CI reliance.
 
+[Report 21 · When can a record compute its own future?](after/closure21/REPORT.md) · [Verification](after/closure21/README.md) · [Five cases](after/closure21/Five.obl) · [Prefix theorem](after/closure21/PREFIX.md) · [Clocks](after/closure21/CLOCKS.md) · [Atlas](after/closure21/atlas.html)
+
 [Report 20 · Can the same encounter compare its two orders?](after/contact/REPORT.md) · [Verification](after/contact/README.md) · [Native comparator](after/contact/Cross.obl) · [Atlas](after/contact/atlas.html) · [Proof ledger](after/contact/LEDGER.md)
 
 [Report 19 · Can the record carry its own future?](after/joint/REPORT.md) · [Verification](after/joint/README.md) · [Installed expression](after/joint/Seam.obl) · [Atlas](after/joint/atlas.html)

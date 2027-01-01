@@ -1,0 +1,17 @@
+model Static { case 4 }
+read x = [0,0,1,1]
+read y = [0,1,0,1]
+read blank = other(x,x)
+read ask = change(x,y)
+refute covers(blank,ask)
+prove force(blank,0,ask,"free")
+prove force(blank,1,ask,"infeasible")
+refute covers(x,ask)
+refute covers(y,ask)
+refute covers(other(x,y),ask)
+refute encode([x,y],ask,1,0)
+prove encode([x,y],ask,2,0)
+prove encode([x,y],ask,1,1)
+prove derive([x,y],ask)
+prove force(ask,0,ask,0)
+prove force(ask,1,ask,1)

@@ -2,6 +2,8 @@
 
 [Previous study](../README.md) · [Verification](../INDEX.md) · [December 21 sources](../PROVENANCE.md)
 
+[Report 21 · When can a record compute its own future?](closure21/REPORT.md) · [Verification](closure21/README.md) · [Five cases](closure21/Five.obl) · [Prefix theorem](closure21/PREFIX.md) · [Clocks](closure21/CLOCKS.md) · [Atlas](closure21/atlas.html)
+
 [Report 20 · Can the same encounter compare its two orders?](contact/REPORT.md) · [Verification](contact/README.md) · [Native comparator](contact/Cross.obl) · [Atlas](contact/atlas.html) · [Proof ledger](contact/LEDGER.md)
 
 [Report 19 · Can the record carry its own future?](joint/REPORT.md) · [Verification](joint/README.md) · [Installed expression](joint/Seam.obl) · [Atlas](joint/atlas.html)
