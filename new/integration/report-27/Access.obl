@@ -1,0 +1,14 @@
+model Access { case 16 }
+read old = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read newer = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read which = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read tail = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read selected = [0,1,0,1,0,1,1,0,1,0,0,1,1,0,1,0]
+read on = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read choice = other(old,change(which,other(old,newer)))
+prove force(on,1,other(other(choice,tail),selected),0)
+refute covers([old,which,tail],selected)
+refute covers([newer,which,tail],selected)
+refute covers([old,newer,tail],selected)
+refute covers([old,newer,which],selected)
+prove derive([old,newer,which,tail],selected)

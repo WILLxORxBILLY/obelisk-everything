@@ -1,0 +1,16 @@
+model Sign { case 8 }
+read origin = [0,0,0,0,1,1,1,1]
+read left = [0,0,1,1,0,0,1,1]
+read right = [0,1,0,1,0,1,0,1]
+read active = [0,0,1,1,0,1,0,1]
+read unused = [0,1,0,1,0,0,1,1]
+read side = [0,0,0,0,1,1,1,1]
+read on = [1,1,1,1,1,1,1,1]
+read calc = other(left,change(origin,other(left,right)))
+prove force(on,1,other(calc,active),0)
+prove force(active,1,origin,"free")
+refute covers([left,right],active)
+refute covers([active],side)
+prove covers([origin],side)
+refute covers([origin,active],unused)
+prove force(on,1,other(other(calc,unused),other(left,right)),0)

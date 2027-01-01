@@ -87,6 +87,7 @@ Zero-overlap entries can only add cost. For $x\ne0$ the residual takes value $2x
 ## Limits of transfer
 
 For simultaneous ports at growing width with joint tolerance taken to zero sufficiently slowly, binning and gentle recovery reach $L$. Already width $2^{48}$ with joint tolerance $2^{-32}$ beats 1.270434 per port [01 §05](../report-01/05-parallel.md). The proof of A uses a single sequential sign command and the old one readable vertex. Regrouping updates changes the service. Neither result changes the classical balanced-flow penalty $I(I;A\mid J,Y)$ or supplies a command to the terminal decoder. The matching unrestricted sequential primal and converse remain open.
+
 ## A measured witness for A
 
 For the rational 48-dimensional frame, the unequal-level weight is in

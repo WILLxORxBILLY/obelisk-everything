@@ -1,0 +1,10 @@
+model Parity { case 4 }
+read first = [0,0,1,1]
+read second = [0,1,0,1]
+read last = [0,1,1,0]
+read on = [1,1,1,1]
+refute covers([first],last)
+refute covers([second],last)
+prove covers([first,second],last)
+prove derive([first,second],last)
+prove force(on,1,other(other(first,second),last),0)

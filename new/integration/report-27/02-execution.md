@@ -25,7 +25,7 @@ $$
 $$
 for **all** common extensions even at unequal depths. The terminal effects are PSD sub-Grams $L^x$ summing to $K$, with diagonal sums over $r$ giving the required output probabilities. Minimum rank is exactly the paid horizon dimension. Necessity follows by taking effect square roots. Sufficiency follows by realizing the Gram, extending common-letter isometries to unitaries, and using $0\le L^x\le K$ to define effects on its span. Alternate late requests have separate splittings of the **same** Gram. Joint requests require a joint splitting.
 
-Run any independent letter law $\nu$ on a feasible kernel realization. Each new mean entropy minus the old one is the Holevo information of the conjugated old means. Reading the terminal law bounds this below by $I_\nu-o(1)$ uniformly by finite-alphabet continuity. Sum, retain the initial entropy on the lower side, bound final entropy by log rank and **maximize**. The converse uses no independence of actual plays. Conversely the [latest command code](../capacity/Commands.md) simultaneously serves all histories with rate $E$. For diagonal targets the construction uses counting in one basis, keeping failed subspaces separately. All prescribed injections on basis indices extend to permutations, using an initially mixed index. For faithful letters the [fresh-block correction](../report-05/01-reset.md) also works classically. On one of $B$ internally selected blocks keep a literal tape and at a stop there emit $B Q_w-(B-1)\omega_{\rm prefix}$, positive for sufficiently small uniform error. Take block length large first, then $B$ large enough to amortize the one tape, with $B$ increasing slowly enough to preserve positivity. All branches and the position are charged. Thus both classical and quantum rates equal $E$. Boundary zeros in arbitrary designs require the vanishing-error convention unless separately proved. The optimal small binary construction below is faithful.
+Run any independent letter law $\nu$ on a feasible kernel realization. Each new mean entropy minus the old one is the Holevo information of the conjugated old means. Reading the terminal law bounds this below by $I_\nu-o(1)$ uniformly by finite-alphabet continuity. Sum, retain the initial entropy on the lower side, bound final entropy by log rank and **maximize**. The converse uses no independence of actual plays. Conversely the [latest command code](../capacity/Commands.md) simultaneously serves all histories with rate $E$. For diagonal targets the construction uses counting in one basis, keeping failed subspaces separately. All prescribed injections on basis indices extend to permutations, using an initially mixed index. For faithful letters the [fresh-block correction](../report-05/01-reset.md) also works classically. On one of $B$ internally selected blocks keep a literal tape and at a stop there emit $B Q_w-(B-1)\omega_{\mathrm{prefix}}$, positive for sufficiently small uniform error. Take block length large first, then $B$ large enough to amortize the one tape, with $B$ increasing slowly enough to preserve positivity. All branches and the position are charged. Thus both classical and quantum rates equal $E$. Boundary zeros in arbitrary designs require the vanishing-error convention unless separately proved. The optimal small binary construction below is faithful.
 
 If instead only the unconditioned law $P$ can be requested, one terminal sampler and a constant state suffice. Under the diagnostic $\pi$ alone the telescope gives $G$, generally weaker. A continuing source emitting each step, a distributed generator, and a controller constrained to a fixed type each change the problem.
 
@@ -48,6 +48,8 @@ $$
  2n(1-\mathbb E\Lambda(y))
  \ge \mathbb E\|y-\nabla\Lambda(y)\|^2
  \ge \|\mu-\nabla\Lambda(\mu)\|^2
+$$
+$$
  =\|\mu\|^2+\|\nabla\Lambda(\mu)\|^2-2n\Lambda(\mu).
 $$
 The second inequality uses precisely the proper moments. Discard the nonnegative gradient square.
@@ -120,7 +122,9 @@ $$
 $$
 By averaging and Minkowski, $\mathbb E y_i^2\le(v+\sqrt{(v^3-1)/v})^2<1.42$. Cross moments vanish. The higher Walsh coordinates of $(Q_y-P_t)/(rU)$ have norm $\le28r$ (three bounded by $16r$, one by $65r^2$). Taylor now gives
 $$
- d\le(200r+(28r)^2)/(2(1-16r))<0.0002,\qquad
+ d\le(200r+(28r)^2)/(2(1-16r))<0.0002,
+$$
+$$
  \|\ln(C/P_t)\|_2^2\le 2(1+16r)r^2d/(1-16r)^2\le2.001r^2d .
 $$
 Thus $|p|\le d+(\sqrt3 v+28r)\sqrt{2.001d}<0.05$ and $\mathbb E p^2\le d^2+(\sqrt{1.42}+28r)^2 2.001d\le3d$. On $[0.9,1.1]$, $F'\ge0.95$ and $F''\ge-0.41$. Indeed the first series term gives $z^{-1/3}$ before subtracting $r\operatorname{atanh}(r^3)$, and the second derivative's remaining power-series terms are nonnegative after $-z^{-4/3}/3$. The inverse exists throughout $[-0.05,0.05]$, has quadratic Taylor upper coefficient at most $0.41/(2\cdot0.95^3)<0.24$, and $F'(1)\le1.01$. As $v^3<1.1$ the averaging contradiction is strict for $d>0$.
@@ -133,6 +137,6 @@ $$
 $$
 The selector belongs to the bound, not to the controller's observations. Independent local design and monotonicity allow simultaneous replacement by the minima $R_{*,j}$ or, under the Wyner constraint, $R_{W,j}$. Suppose all the local sources have the form of C with common $n,t$. For every maximizing unweighted selector and positive critical irreducible diagonal block normalize left and right Perron vectors by $l^t v=1$. If the unweighted maximum is $\lambda_0$, optimal execution costs
 $$
- \ln\lambda_0+t^{2/n}\max_{\rm tied}\sum_j l_jv_j\, n\gamma_j^{2/n}/2+o(t^{2/n}).
+ \ln\lambda_0+t^{2/n}\max_{\mathrm{tied}}\sum_j l_jv_j\, n\gamma_j^{2/n}/2+o(t^{2/n}).
 $$
 Indeed each irreducible block has a simple positive Perron root even in the periodic case. Differentiating row weights gives the displayed log derivative. There are finitely many selectors and blocks and all strict losers stay below the maximum for small $t$. A complete two-state reset graph has price $\ln(e^{E_1}+e^{E_2})$ when each destination has a constant reset command. This illustrates the failure of simply adding the largest local price to the sharp price. Hidden-edge signals as in §27.1 break the independent-destination premise. No scalar weight derived here replaces the transport problem there.
