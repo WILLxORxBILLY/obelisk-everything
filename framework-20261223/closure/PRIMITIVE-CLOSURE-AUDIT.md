@@ -238,5 +238,18 @@ Hard problem 3 asks for a measure that comes from a law, not a convenient spread
 - **A closed product is a test, not a calculation, just when the target's line has forked.** A child was made from this very target, both makers were kept, and the child is still there. Then child, target and other maker multiplied together test every later act on the target. Without a fork, nothing does (`Fork.lean`).
 - **The joint frontier lane's run from the original eight to the gate holds with all signs,** in all 44 histories on both rosters (90,112 signed runs).
 - **Two of its prices are narrower than stated:** 24 actions if the target is 128, 22 if the target may be one the axes make; a minus is turned back by 6 hits on true axes, or by 2 with a held thing of charge 1.
-- **Reading with section 10 [Mine]:** the reference is a fact where held things add up to nothing (step 286). A fork makes such a set (child, target and other maker) and keeps it. So a fork is the native way to make a stable reference, at the price of keeping the child.
+- **Reading with section 10, as corrected by the Pusey session:**
+  - **A fork is needed.** From an independent start every closed product needs one (`no_fork`). So whatever native reference there is, it is a fork.
+  - **A fork is not enough.** The product tests only the acts that stand an odd number of times in the pasts of its things. It never tests acts before the fork (`before_the_fork`).
+  - **"Stable" is not given by the fork.** The child must come from this very thing, and the other maker and the child must stay as they were. A stranger of equal meaning and sign passes, and a child made from a stranger shifts the zero of the reading.
+  - **So:** a fork is the only native way to make a reference, and it tests the odd acts after it, if the child is kept and is the thing's own.
+
+**Reported, not yet on the branch (each awaits Billy's word in its session):**
+- **Step 294, the Pusey session: an order rule inside a round that fixes the experienced share.** The rule is "first come, first served". Of two acts, the one whose younger maker came earlier goes first; if equal, the one whose older maker came earlier. "Earlier" is asked of the makers the same way, down to an order of the start. The only tie left is [u, v] against [v, u], which make the same meaning, so no adversary can move a share.
+  - On one pair it gives one fixed curve: 0.167 to 0.544 up to 92 things, 0.174 to 0.544 up to 5,084. It does not settle, because on one pair the completed shares swing for ever.
+  - From two linked pairs on, every share goes to even at every moment (`even_on_the_way`, Lean, with a certificate for five starts).
+  - What is supplied is the rule and an order of the start.
+  - If it holds, it answers section 12. A partial order on acts (rule (d)) leaves the swing; a full order read from the pasts removes it.
+- **Step 290, the Pusey session:** a hit can be told from inside just when its actor is other to a third held thing.
+- **Common_10_Names, the Turok session:** step 286's names and step 290's third thing in one model. It finds that "only a name" needs a nondegenerate ambient, step 286's `full`.
 
