@@ -12,7 +12,7 @@ Runs 82 to 84 counted rings in one past. But a ring "round a link" hangs on what
 
 ## The answer
 
-**Nothing in the past does. A place is what a thing means, and the start must have room for it.** With room, place and bend are both there in one past. But in three directions something else is missing.
+**Nothing in the past does. A place is what a thing means, and the start must have room for it.** With room, place and bend are both there in one past. But in three directions something else is missing, as long as the past is small beside the start: pieces.
 
 | Question | Answer |
 |---|---|
@@ -83,7 +83,7 @@ How often does one past use each start link that it uses at all?
 | 12 | 18.6 | 1.8 | 1.2 |
 | 14 | 36.8 | 1.9 | 1.2 |
 
-[Program: `room.log`, 20 things for each] In a row, depth brings as many as one likes. **In three directions it brings none.** A deeper past goes further, and does not come back.
+[Program: `room.log`, 20 things for each] In a row, depth brings as many as one likes. **In three directions, in a grid without end, it brings none.** A deeper past goes further, and does not come back. (A closed grid: below.)
 
 What does bring pieces is size. Within b links of a place, in three directions, at depth 14:
 
@@ -111,7 +111,7 @@ My cut nets start with places and not with links: one start thing for each place
 
 ### What it means
 
-So a bend over a region of size b strays by about 1 / (2b). Large regions are smooth. At one link there is about one piece, so news is not weak there.
+All this holds for a grid without end, or for a past that is small beside the start. There a bend over a region of size b strays by about 1 / (2b). Large regions are smooth. At one link there is about one piece, so news is not weak there.
 
 ### If the start is closed
 
