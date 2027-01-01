@@ -2,6 +2,7 @@
 Start.lean -- must the one who reads know the start? Lean 4.15.0, core only. No `sorry`. Imports AuditSure.
 `AuditSure.sure_without_the_start`: if z knows that the acts go in step, and not which start items there are, it is sure of just the less deep things made of start items that went into it.
 `all_went_in`: so a thing into which every start item went is sure of all that is less deep, as if it knew the start. It can not tell that there is no further start item.
+(Added after `AuditInside`: `used` here runs over every start item that there COULD be. For those that there ARE, which is what the page means: `AuditInside.all_there_went_in`.)
 -/
 import AuditSure
 namespace Start

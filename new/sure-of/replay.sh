@@ -10,7 +10,7 @@ say "== sources"; sha256sum -c --quiet SHA256SUMS && say "all files match SHA256
 say "== Lean: $($LEAN --version | cut -c1-20)"
 C="Worlds Past Flight Count Audit44 Happen Two Audit46"; for f in $C OnlyThoseTwo; do cp "$R/framework-20261223/checks/$f.lean" "$W/"; done
 cp "$R/new/primitive-closure/Closure.lean" "$R/new/primitive-closure/Audit47.lean" "$R/framework-20261223/primitive-closure/ThreeHits.lean" "$W/"; D="Own Audit48 Once AuditOnce Lead Both AuditBoth"; for f in $D; do cp "$R/new/own-past/$f.lean" "$W/"; done; for f in Queue AuditTwo Forced Part OneLine; do cp "$R/new/goes-on/$f.lean" "$W/"; done; cp "$R/new/which-class/Clock.lean" "$R/new/twins/Twins.lean" "$R/new/twins/AuditTwins.lean" "$W/"; cp ./*.lean "$W/"
-M="Sure SureOnce AuditSure Start"
+M="Sure SureOnce AuditSure Start Inside AuditInside"
 ( cd "$W"; export LEAN_PATH=$W; for f in $C Closure Audit47 ThreeHits $D OnlyThoseTwo Queue AuditTwo Forced Part OneLine Clock Twins AuditTwins $M; do "$LEAN" -o $f.olean $f.lean > $f.log 2>&1 || { echo "FAIL $f"; exit 1; }; done ) || bad=1
 for f in $M; do grep -qE 'error|sorryAx' "$W/$f.log" && fail "$f has an error or a gap"; say "$f: $(grep -c "^'" "$W/$f.log") theorems listed, axioms: $(grep -o 'propext\|Classical.choice\|Quot.sound\|sorryAx\|Lean.ofReduceBool' "$W/$f.log" | sort -u | tr '\n' ' ')"; cmp -s "$W/$f.log" "logs/$f.log" || fail "$f.log differs"; done
 say "== .obl: each file, then each judgment turned over alone"
