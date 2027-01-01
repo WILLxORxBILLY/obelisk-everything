@@ -345,6 +345,14 @@ Full text: `new/caught-out/README.md`; replay `new/caught-out/replay.sh`. Audite
 - **It is sharp:** a thing ten deep (four in a row) has about 300 acts behind it, and about 294 had to agree with the rest.
 - **The lines of the three hard problems in five sorts:** found wrong by some thing (who may act with whom; who goes first, once given); found wrong, maybe by two that compare notes (each two only once; all fits one start); found right only (both orders happen; this gets made); neither (all of it, it goes on, order, one moment, makers first); not about which things there are (weight on readers, when one looks, gaps as ring signs, next to is other, lengths, the sign read as an outcome).
 
+## Audit of two joints of the midnight foundation (Jan 1, Lincoln session; asked by the framework session)
+
+Full text: `new/midnight-audit/README.md`; replay `new/midnight-audit/replay.sh`. Under audit: `closure/midnight/MIDNIGHT-FOUNDATION.md`, part 9 and section 5.
+- **Part 9's family is what A can be sure of, if no rule on who sends what is known.** "Never Is" then holds for any bank (`Link.never_sure`). With a known fixed pick A can be sure, but only after the other side has sent (`least_tells`): 2,544 of 5,136 cases, and 0 of 432 before.
+- **The label count is for questions that do not depend on each other.** In general: what has crossed, with the labels, has to settle all that A forces (`labels_iff`). With parities a rank, not a count.
+- **Local play needs no supplied condition.** The deadlock comes from the demand that a send be certified productive first. P4 does not ask it. W2's reply is not read in the code, and could not certify anything (`AuditMidnight.even_with_replies`). Each side sends what it forces and what has not crossed: all 2,401 agreeing pairs reach the forced end, in every order, with at most 4 sends (`Link.local_play_ends`). That they send at all stays supplied.
+- **"One bit" for an unmet obligation** is too few in 241 of 1,105 unmet pairs.
+
 ## What a thing has behind it (Jan 1, Pusey session, step 318)
 
 For problem 3, and for the audit's open point which class of things an experience reads.
