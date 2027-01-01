@@ -1,5 +1,7 @@
 # 15 · What does a square remember?
 
+[Illustrated report · 11 pages](Notes.pdf) · [Scaling](Scaling.svg) · [Repair plate](Repair.svg)
+
 [Open the offline laboratory](Lab.html) · [A · Scalar closure and internal state](Closure.md) · [B · Storage and failures](Memory.md) · [C · Five replacements](Completions.md) · [Predecessor](../14/README.md) · [Fetched heads](heads.txt)
 
 ## 1 · What is forced
@@ -45,3 +47,5 @@ The outstanding physical implication is whether some permitted operation disting
 Download Lab.html and open it locally. It embeds [14's atlas](../14/Atlas.html) with its [Three.js licence](../14/THREE-LICENSE.txt). The first exhibit accepts central flips even with the controller active. The middle shows the [storage plate](Record.svg) and exact disjoint repair addresses. The last exports actual zero-based late and early menus. See [template](studio.html) and [browser checks](viewer.py).
 
 Use the tools and pinned Git objects of the [parent replay](../README.md), Python 3.12 with NumPy, GCC with C++17, Playwright and Chromium. Put Lean 4.15.0 on PATH, set LEAN36 to the absolute Lean 4.36.0 executable, and run **bash verify.sh** here. The [driver](verify.sh) regenerates the evidence, compares the native sources and figures, runs the pinned independent interpreter and invokes [native replay](../replay.py). The original Rust interpreter uses the published stand-in core. All 34 inverted judgments must fail individually. The Lean certificates [six](6/Return6.cert.lean) and [eight](8/Return8.cert.lean) check 63 and 173 statements against 20 rebuilt imports per fixture. See [six log](6/cert.log) and [eight log](8/cert.log). As in 14 one unused import is removed before checking. [StandardComplexity source exists](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d92abba426b55635cc47e15e88d22c280556e9bf/1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/lean/StandardComplexity.lean#L1-L6) as the [peer restoration](https://github.com/WILLxORxBILLY/obelisk-everything/blob/a7ff74d57add84850142bfd5aeb94fa0c2842527/new/joint-acquisition-frontier/STANDARD-COMPLEXITY-RESTORATION-20270101.md#L1-L9) records. The raw import is unresolved in this build. No proof relies on that module.
+
+The [reading edition generator](print.py) uses the verified 76f5ade87 proof commit for links. Run **python3 -I plates.py** and **python3 -I print.py Notes.pdf** with Inkscape, Pandoc, XeLaTeX, Liberation and DejaVu fonts. The [additional plates](plates.py) use the verified numerical records. PDF metadata may vary.
