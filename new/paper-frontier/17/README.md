@@ -1,6 +1,6 @@
 # 17 · One controller for every target
 
-[Interactive laboratory](Lab.html) · [A · Construction](Construction.md) · [B · Divisibility by four](Dimension.md) · [C · Four-index obstruction](Four.md) · [Peer heads](heads.txt)
+[Illustrated report · eight pages](Notes.pdf) · [Interactive laboratory](Lab.html) · [A · Construction](Construction.md) · [B · Divisibility by four](Dimension.md) · [C · Four-index obstruction](Four.md) · [Peer heads](heads.txt)
 
 **Eight indices are necessary and sufficient.** Relative to [checkpoint 16](../16/Grades.md) at e0515154d, one more mutable index bit is forced. All six charts and every ambient target share one transition law. It uses the actor, a grade correction and three index bits plus sign. The actual test on grade 6 is shown below.
 
@@ -31,3 +31,5 @@ These are repository-specific deductions. The prior constructions and background
 ## Replay
 
 After fetching the [pinned repository history](../README.md), run **bash verify.sh** here. Use Python 3.12 with SymPy 1.14, Playwright and Chromium, Lean 4.15 on PATH, LEAN36 pointing at Lean 4.36.0, and the Rust build tools. The [script](verify.sh) regenerates and compares data, Lean, native source and plots and runs the independent evaluator and [parent replay](../replay.py). The interpreter uses the published core stand-in. As in 16, replay removes the unresolved unused StandardComplexity import from raw generated Lean and compares the result byte for byte before checking. The complete lower test needs no SAT solver. Open Lab.html locally for the interactive plates. The chart menu selects questions only. The exclusion bar plot reads the checked log. The browser recomputes the common controller and integer cancellations.
+
+[Print source](print.py) uses the checked proof snapshot e095464c7. Rebuild with **python3 -I print.py Notes.pdf** using Pandoc, XeLaTeX, Inkscape and the Liberation and DejaVu fonts. PDF metadata may vary.

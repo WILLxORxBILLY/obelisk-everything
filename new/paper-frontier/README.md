@@ -1,6 +1,6 @@
 # Obelisk • paper frontier
 
-**Latest · [17, one optimal controller for every target](17/README.md)** · [Lab](17/Lab.html) · [Construction](17/Construction.md) · [Dimension](17/Dimension.md) · [Exclusion](17/Four.md)
+**Latest · [17, one optimal controller for every target](17/README.md)** · [PDF](17/Notes.pdf) · [Lab](17/Lab.html) · [Construction](17/Construction.md) · [Dimension](17/Dimension.md) · [Exclusion](17/Four.md)
 
 **[16, how much state does exchange require?](16/README.md)** · [PDF](16/Notes.pdf) · [Interactive lab](16/Lab.html) · [Stable law](16/Size.md) · [Grades](16/Grades.md) · [Hard prescriptions](16/Hard.md)
 
