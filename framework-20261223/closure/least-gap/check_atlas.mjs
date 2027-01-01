@@ -1,0 +1,12 @@
+// opens the page without a net, compares what it works out with the run files, moves every control. node check_atlas.mjs [folder for pictures]
+import fs from 'node:fs';import path from 'node:path';import {createRequire} from 'node:module';const {chromium}=createRequire(import.meta.url)('playwright');
+const b=await chromium.launch(),cx=await b.newContext({viewport:{width:1000,height:900},offline:true}),p=await cx.newPage(),errs=[];p.on('pageerror',e=>errs.push(String(e)));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto('file://'+path.resolve('atlas.html'));let bad=0,n=0;const ok=(t,c)=>{n++;if(!c){bad++;console.log('NOT OK',t)}};
+const rep=fs.readFileSync('runs/reply.txt','utf8').trim().split('\n').slice(1).map(l=>l.split(' ').map(Number)).filter(r=>r[1]<=3);
+for(const r of rep){const g=await p.evaluate(([n,J])=>ATLAS.reply(n,J),[r[0],r[1]]);g.forEach((v,i)=>ok('reply '+r.slice(0,2),Math.abs(v-r[2+i])<2e-6))}
+const mk=fs.readFileSync('makers.log','utf8');for(const R of['8','6']){await p.selectOption('#R',R);const t=await p.textContent('#t4');const c=R==='8'?2048:128;ok('makers '+R,t.includes('sign −1'+c)&&t.includes('sign +1'+c)&&t.includes('no one sign'+6*c)&&mk.includes(`1111 ${c} `))}
+await p.selectOption('#R','8');for(const[r,w]of[['4','sign −1'],['5','sign +1'],['6','No one sign']]){await p.selectOption('#r',r);ok('maker '+r,(await p.textContent('#v4')).includes(w))}
+for(const c of['1','2','3'])for(const v of['0','1','2','3','5']){await p.selectOption('#c',c);await p.fill('#n',v);const t=await p.textContent('#v1');const keep=+v>+c-1;ok(`verdict c=${c} n=${v}`,t.includes('keeps its hold')===keep);const q=await p.evaluate(([c,n])=>ATLAS.prices(c,n),[+c,+v]);ok(`price c=${c} n=${v}`,keep?q.at(-1)>.9*q.at(-2):q.at(-1)<q.at(-2))}
+await p.selectOption('#c','2');await p.fill('#n','3');await p.hover('#f1 svg');ok('tip',await p.isVisible('#f1 .tip'));
+const out=process.argv[2];if(out){await p.screenshot({path:out+'/atlas-light.png',fullPage:true});await p.emulateMedia({colorScheme:'dark'});await p.waitForTimeout(300);await p.screenshot({path:out+'/atlas-dark.png',fullPage:true});await p.emulateMedia({colorScheme:'light'});await p.setViewportSize({width:390,height:800});await p.waitForTimeout(200);await p.screenshot({path:out+'/atlas-phone.png',fullPage:true});ok('no sideways scroll',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))}
+ok('no errors: '+errs.join('; '),errs.length===0);await b.close();console.log(`${n} checks, ${bad} not ok`);process.exit(bad?1:0);

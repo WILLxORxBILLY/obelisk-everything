@@ -1,0 +1,5 @@
+# price after J cuts beside no cut, for each told wave; then the mean over the waves (of the logarithm), the least and the greatest. Also what each cut adds to the sum
+/^q/{k=FILENAME" "$3; for(n=0;n<6;n++)S[$2,k,n]=$(4+n); if($2==0)K[k]=$3; if($2>top)top=$2}
+END{split("fewest acts|least energy|acts x beat^2|acts x beat^3|acts x beat^4|the squared gaps themselves",N,"|")
+print "price of shifting a told length, beside no cut: mean (least to greatest; waves)"; for(n=0;n<6;n++){printf "%-28s",N[n+1]; for(J=1;J<=top;J++){m=0;c=0;lo=1e9;hi=0; for(k in K) if((J SUBSEP k SUBSEP n) in S){x=S[0,k,n]/S[J,k,n]; m+=log(x); c++; if(x<lo)lo=x; if(x>hi)hi=x} if(c)printf "  %d: %.3f (%.3f to %.3f; %d)",J,exp(m/c),lo,hi,c} print ""}
+print "what each cut adds to the sum (1 / price): mean, least, greatest"; for(n=0;n<6;n++){printf "%-28s",N[n+1]; for(J=1;J<=top;J++){m=0;c=0;lo=1e99;hi=-1e99; for(k in K) if((J SUBSEP k SUBSEP n) in S && ((J-1) SUBSEP k SUBSEP n) in S){x=S[J,k,n]-S[J-1,k,n]; m+=x; c++; if(x<lo)lo=x; if(x>hi)hi=x} if(c)printf "  %d: %.5g (%.5g to %.5g)",J,m/c,lo,hi} print ""}}
