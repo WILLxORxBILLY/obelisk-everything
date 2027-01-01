@@ -85,7 +85,7 @@ def main (args : List String) : IO Unit := do
     let mut cnt := Array.mkArray L 0; for e in [0:L] do { let (a, d) := dirs[e]!; if a == p || wrap (add a d) == p then for f in ring[e]! do cnt := cnt.modify f (· + 1) }
     if cnt.any (· % 2 == 1) then odd := odd + 1
   -- the three identities at a place. Odd place: the two links in line have one ring, and one gap. Even place, for each of the three directions: twice (one link in line less the other) plus the eight links across that go along or against it, each with its sign, is 0 in length x gap. The signs have another form there: for each of the three planes, the rings of the four links across in it and of the two links square to it close up.
-  let at_ := fun (p d : P) => (ix.get? (name p (add p d))).getD 99999; let mut badS := 0; let mut badG := 0; let mut looked := 0; let mut own := 0
+  let at_ := fun (p d : P) => (ix.get? (name p (add p d))).getD 99999; let mut badS := 0; let mut badG := 0; let mut looked := 0; let mut tied := Array.mkArray L false
   let row : Nat → Int → Array (Nat × Nat) := fun e k => G[e]!.map fun (f, x) => (f, x * (k % (pm : Int)).toNat % pm)
   let zero := fun (rs : Array (Nat × Nat)) => Id.run do { let mut v := Array.mkArray L 0; for (f, x) in rs do { v := v.modify f fun y => (y + x) % pm }; return v.all (· == 0) }
   let evenly := fun (rs : Array Nat) => Id.run do { let mut v := Array.mkArray L 0; for f in rs do { v := v.modify f (· + 1) }; return v.all (· % 2 == 0) }
@@ -95,15 +95,15 @@ def main (args : List String) : IO Unit := do
       let u := fun (a b c : Int) => if ax == 0 then ((a,b,c) : P) else if ax == 1 then (b,a,c) else (b,c,a); looked := looked + 1
       if !even p then
         let a := at_ p (u 1 0 0); let b := at_ p (u (-1) 0 0)
-        if sorted[a]! != sorted[b]! then badS := badS + 1
+        if sorted[a]! != sorted[b]! then badS := badS + 1 else tied := (tied.set! a true).set! b true
         let r : Array (Nat × Nat) := row a 1 ++ row b (-1); if !zero r then badG := badG + 1
       else
         let ds : List P := [(1,1,0),(1,-1,0),(1,0,1),(1,0,-1),(-1,1,0),(-1,-1,0),(-1,0,1),(-1,0,-1)]; let across : List (Int × Nat) := ds.map fun d => (d.1, at_ p (u d.1 d.2.1 d.2.2))
         let mut rs : Array Nat := #[]; for d in ([(0,1,1),(0,1,-1),(0,-1,1),(0,-1,-1),(1,0,0),(-1,0,0)] : List P) do rs := rs ++ ring[at_ p (u d.1 d.2.1 d.2.2)]!
-        if !evenly rs then badS := badS + 1
+        if !evenly rs then badS := badS + 1 else for d in ([(0,1,1),(0,1,-1),(0,-1,1),(0,-1,-1),(1,0,0),(-1,0,0)] : List P) do tied := tied.set! (at_ p (u d.1 d.2.1 d.2.2)) true
         let mut r : Array (Nat × Nat) := row (at_ p (u 1 0 0)) 2 ++ row (at_ p (u (-1) 0 0)) (-2); for (a, e) in across do r := r ++ row e a
         if !zero r then badG := badG + 1
-  let _ := own
+  IO.println s!"  links that are in a closed set of rings, and so can not be turned alone: {(tied.filter (· == true)).size} of {L}. To change one thing to its twin turns {(ring.foldl (fun m r => min m r.size) 99)} to {(ring.foldl (fun m r => max m r.size) 0)} links"
   let rk2 := rank 2 (ring.map fun r => r.map fun f => (f, 1)) L; let rkp := rank pm G L
   -- gaps from lengths: at each place, sum of gap x direction (by squares: length x gap x direction / length) = 0
   IO.println s!"{places} places, {L} links, {cellsN} cells. Rings of 3, 4, 5, 6 things: {sizes}; a thing twice in a ring: {twice}; pairs of links with the same ring: {same}; places whose rings do not close up: {odd}"

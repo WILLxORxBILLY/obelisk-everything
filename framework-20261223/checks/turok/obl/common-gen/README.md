@@ -16,3 +16,4 @@ Agent-written, 2026-12-31. Each script writes its `.obl` file into the folder it
 | gen12.py | Common_10_Names.obl (and replay.json); one model | 7bh |
 | gen13.py | Common_11_PairFold.obl (and replay.json); one model; reads the two handoff fixtures C | 7bi |
 | gen14.py | Common_12_Rounds.obl (and replay.json); one model; the bare frame to round end 3 | 7bj |
+| gen15.py | Common_13_Past.obl (and replay.json); one model; round-3 things of the bare frame and their pasts | 7bm |

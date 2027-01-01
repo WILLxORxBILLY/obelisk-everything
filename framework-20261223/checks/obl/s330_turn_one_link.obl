@@ -1,0 +1,87 @@
+# Step 330. Two linked pairs as signed words, with e = a + c. In a thing, the link [c, d] is turned: [d, c] is put for it. The meaning stays. The sign turns if the link stands in the thing an odd number of times, and stays if even.
+model Two {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+read nil = [0]
+word wa = word("XI")
+word wb = word("ZI")
+word wc = word("IX")
+word wd = word("IZ")
+word we = word("XX")
+m1 = enact(we, wd)
+m2 = enact(wd, we)
+# [e, d]: the link [e, d] stands in it 1 time
+read p1 = [enact(enact(m1, m1), "sign")]
+prove force(nil, 0, p1, 1)
+read q1 = [enact(enact(m1, m2), "sign")]
+prove force(nil, 0, q1, 0)
+m3 = enact(m1, wb)
+m4 = enact(m2, wb)
+# [[e, d], b]: the link [e, d] stands in it 1 time
+read p2 = [enact(enact(m3, m3), "sign")]
+prove force(nil, 0, p2, 0)
+read q2 = [enact(enact(m3, m4), "sign")]
+prove force(nil, 0, q2, 1)
+m5 = enact(m1, wc)
+m6 = enact(m2, wc)
+# [[e, d], c]: the link [e, d] stands in it 1 time
+read p3 = [enact(enact(m5, m5), "sign")]
+prove force(nil, 0, p3, 0)
+read q3 = [enact(enact(m5, m6), "sign")]
+prove force(nil, 0, q3, 1)
+m7 = enact(m3, wa)
+m8 = enact(m4, wa)
+# [[[e, d], b], a]: the link [e, d] stands in it 1 time
+read p4 = [enact(enact(m7, m7), "sign")]
+prove force(nil, 0, p4, 1)
+read q4 = [enact(enact(m7, m8), "sign")]
+prove force(nil, 0, q4, 0)
+m9 = enact(we, wb)
+m10 = enact(m9, wa)
+m11 = enact(wb, we)
+m12 = enact(m11, wa)
+# [[e, b], a]: the link [e, b] stands in it 1 time
+read p5 = [enact(enact(m10, m10), "sign")]
+prove force(nil, 0, p5, 0)
+read q5 = [enact(enact(m10, m12), "sign")]
+prove force(nil, 0, q5, 1)
+m13 = enact(m9, wd)
+m14 = enact(m13, wa)
+m15 = enact(m11, wd)
+m16 = enact(m15, wa)
+# [[[e, b], d], a]: the link [e, b] stands in it 1 time
+read p6 = [enact(enact(m14, m14), "sign")]
+prove force(nil, 0, p6, 1)
+read q6 = [enact(enact(m14, m16), "sign")]
+prove force(nil, 0, q6, 0)
+m17 = enact(m3, m7)
+m18 = enact(m4, m8)
+# [[[e, d], b], [[[e, d], b], a]]: the link [e, d] stands in it 2 times
+read p7 = [enact(enact(m17, m17), "sign")]
+prove force(nil, 0, p7, 0)
+read q7 = [enact(enact(m17, m18), "sign")]
+prove force(nil, 0, q7, 0)
+m19 = enact(m5, we)
+m20 = enact(m5, m19)
+m21 = enact(m6, we)
+m22 = enact(m6, m21)
+# [[[e, d], c], [[[e, d], c], e]]: the link [e, d] stands in it 2 times
+read p8 = [enact(enact(m20, m20), "sign")]
+prove force(nil, 0, p8, 0)
+read q8 = [enact(enact(m20, m22), "sign")]
+prove force(nil, 0, q8, 0)
+m23 = enact(m7, m3)
+m24 = enact(m8, m4)
+# [[[[e, d], b], a], [[e, d], b]]: the link [e, d] stands in it 2 times
+read p9 = [enact(enact(m23, m23), "sign")]
+prove force(nil, 0, p9, 0)
+read q9 = [enact(enact(m23, m24), "sign")]
+prove force(nil, 0, q9, 0)
+m25 = enact(m19, m5)
+m26 = enact(m21, m6)
+# [[[[e, d], c], e], [[e, d], c]]: the link [e, d] stands in it 2 times
+read p10 = [enact(enact(m25, m25), "sign")]
+prove force(nil, 0, p10, 0)
+read q10 = [enact(enact(m25, m26), "sign")]
+prove force(nil, 0, q10, 0)
