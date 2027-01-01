@@ -213,6 +213,8 @@ out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" MATHPROJ="$ML" bash "$F
 report "new/sure-of/replay.sh (Lincoln: what a thing can be sure of; in step)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" MATHPROJ="$ML" bash "$FW/../new/caught-out/replay.sh" 2>&1); rc=$?
 report "new/caught-out/replay.sh (Lincoln: which supplied lines can be caught from inside)" $rc "$(echo "$out" | tail -1)"
+out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" bash "$FW/../new/midnight-audit/replay.sh" 2>&1); rc=$?
+report "new/midnight-audit/replay.sh (Lincoln: audit of the midnight link theorem)" $rc "$(echo "$out" | tail -1)"
 out=$(bash "$FW/primitive-closure/replay.sh" 2>&1); rc=$?
 report "primitive-closure/replay.sh (step 282: closure of one contact, odd rings, waiting, .obl and Lean if set)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(bash "$FW/nine-roles/replay.sh" 2>&1); rc=$?

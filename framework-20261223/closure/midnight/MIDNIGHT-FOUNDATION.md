@@ -67,7 +67,10 @@ a send happens, only which sends can follow which.
    2,401 agreeing pairs; every refusal is of that form. **[native]** `M1`.
 5. **Message or link: Force decides.** In the meeting b becomes `other(a, b)`. If side 1 is forced, side 2's question stays
    forced or free as before (a message). If side 1 is free and side 2 is forced, side 2 becomes free and only the joint
-   question is forced (a link). **[Lean]** `meeting_message`, `meeting_link`. **[native]** `M2_message_link.obl`.
+   question is forced (a link). **[Lean]** `meeting_message`, `meeting_link`. **[native]** `M2_message_link.obl`. A third
+   case (added after the Lincoln session's audit): if both sides are free, side 2 ends forced exactly when `other(a, b)` was
+   already forced, for instance a = b on every open case. Then the meeting turns an existing link into a forced answer, which
+   is neither a message nor a new link **[written: b2 is `other(a, b)` itself]**.
 6. **The shared link's end is forced; the act is not.** If the supports share a case, every committable send stays
    committable after any other sends. Any run after which every committable send is committed is the least fixed point of
    the send operator, whatever its order. Every run of productive sends that cannot go on ends in the same two supports.
@@ -83,11 +86,17 @@ a send happens, only which sends can follow which.
    covered by k sets, each with a permitted act common to its cases. If two acts are permitted throughout, two different
    lawful selectors exist; choosing one is D7's "fixed, specified tie-break", a supplied choice. **[Lean]**
    `selector_iff_cover`, `two_lawful`.
-9. **The own-past reader and the global reader part at the first move.** From its own support and the link record, an
-   expression can never certify that a send is productive: its Force on "send q is productive" is Both for every q it forces
-   and has not yet exchanged, Isn't for exchanged q, and never Is. Lawful (productive) selection from the own past needs
-   exactly (forced, not yet exchanged) + 1 labels. The global reader needs none. **[exhaustive]** `own_past.py`, items 1 and
-   2, 0 exceptions. **[native]** `M3_own_past_select.obl`.
+9. **The own-past reader and the global reader part at the first move.** For a reader that knows no rule on who sends what
+   (scope made explicit after the Lincoln session's audit), an expression can never certify from its own support and the
+   link record that a send is productive. Its Force on "send q is productive" is never Is, for any bank, since some partner
+   forces everything (`new/midnight-audit/`, `Link.never_sure`). It is Isn't for what is settled by what has crossed
+   (`redundant_iff`), and Both for the rest. The global reader needs no labels. Lawful (productive) selection from the own past
+   needs, in general, (rank of what A forces) − (rank of what has crossed) + 1 labels (`labels_iff`; checked on all 1,537
+   states over three bits with seven parities). When the questions are independent, as in the runtime, this is (forced, not
+   yet exchanged) + 1. **[exhaustive]** `own_past.py`, items 1 and 2, for the runtime; `new/midnight-audit/replay.py`, item 3,
+   for the general bank. **[native]** `M3_own_past_select.obl`. If the reader does know an order rule (whoever sends, sends
+   the least question it forces that has not crossed), it can be sure in 2,544 of 5,136 cases, but never before the other
+   side has sent: 0 of 432 (`least_tells`).
 
 **What the theorem joins [mine].** The midnight result (strict containment decides direction) is part 2. Sovereignty is part 3.
 "Message vs shared link" is part 5: the same Force that decides direction decides whether a meeting is a message or a link.
@@ -168,12 +177,16 @@ the cover number is the number of distinct answers behind one record value; ALGO
 form in Lean).
 
 For the link, the permitted acts of A are its productive sends, which depend on B. The own-past reader of A knows its support
-and the link record H (the questions exchanged so far). Its partner family is every profile that shares a case with A and
-agrees with H. **[exhaustive]** over all 81 supports and all link records (2,500 checks): Force on "send q is productive" is
-Both for every q in K(A) not yet exchanged, Isn't for exchanged q, and never Is. The least number of labels for lawful
-selection is exactly (forced, not yet exchanged) + 1 in every one of 625 states: 81 need 1, 216 need 2, 216 need 3, 96 need 4,
-16 need 5 (`own_past.log`, item 2). So the own past and the global reader part at the very first move, and the gap is counted
-exactly.
+and the link record H (the questions exchanged so far), and no rule on who sends what. Its partner family is every profile that
+shares a case with A and agrees with H; the Lincoln session's audit confirms this is what A can be sure of under that scope
+(`new/midnight-audit/`, joint 1). **[exhaustive]** over all 81 runtime supports and all link records (2,500 checks): Force on
+"send q is productive" is Both for every q in K(A) not yet exchanged, Isn't for exchanged q, and never Is. The least number of
+labels for lawful selection is exactly (forced, not yet exchanged) + 1 in every one of 625 states: 81 need 1, 216 need 2, 216
+need 3, 96 need 4, 16 need 5 (`own_past.log`, item 2). These two statements use that the runtime's questions are independent.
+For a general bank, "exchanged" must read "settled by what has crossed" (`redundant_iff`), and the label count is (rank of what
+A forces) − (rank of what has crossed) + 1 (`labels_iff`). Over three bits with seven parities the runtime formula would be too
+high in 1,212 of 1,537 states (Lincoln's program, run here). So the own past and the global reader part at the very first move,
+and the gap is counted exactly.
 
 ## 4. What own-past counts can and cannot determine (register world)
 
@@ -208,29 +221,37 @@ even changes the end (part 7).
 
 **An obligation can fail at the forced end.** Let the obligation be that both expressions derive the rule (force all four
 questions). It is met at the forced end in 1,296 of the 2,401 agreeing runtime pairs (`own_past.log`, item 5). In the rest no
-send can close the open question: the link has given all it can. **Weakest repair [written, with ALGORITHM.md §1.19 row 94]:**
-on the open question the joint support still answers both ways, so by the archived `Boundary.oneBit` (now proved in Lean for
-every type) a one-bit addition works exactly when it is the open question itself, up to complement. Its content is forced; who
-supplies it is not.
+send can close the open questions: the link has given all it can. **Repair [corrected after the Lincoln session's audit].** At
+the end 864 pairs have one open question, 216 two, 24 three and 1 four (`own_past.log`, item 7). On each open question the
+joint support still answers both ways. With one open question, the archived `Boundary.oneBit` (proved in Lean for every type,
+ALGORITHM.md §1.19 row 94) says a one-bit addition works exactly when it is the open question itself, up to complement. With k
+open, independent questions, the repair is F24's K over them, 2^k distinct rows, so k bits. So one bit is too few in 241 of the
+1,105 unmet cases. The content of the repair is forced (the open questions themselves); who supplies it is not.
 
-**Local deadlock, from the own past.** If a send must be certified productive before it is made, no own-past reader can ever
-certify one (part 9). So every one of the 2,320 agreeing pairs with a productive send stalls at once (`own_past.log`, item 3).
-Two added conditions each restore completion in every case (item 4):
-- **(W1) admit redundant sends:** each side sends every question it forces until nothing changes. All 2,401 reach the forced
-  end, in at most 16 sends.
-- **(W2) a one-bit "already forced" reply to a redundant send:** each side tries each question it forces once. All 2,401
-  reach the forced end, in at most 8 attempts.
+**Local play from the own past does not deadlock [corrected after the Lincoln session's audit].** My first version said it
+did, and that one of two added conditions was needed. That was wrong. The deadlock came from a demand I added, that a send
+must first be certified productive. P4 makes no such demand. Under P4 as it stands:
+- each side may send any question it forces (a redundant send is committed and changes nothing; the runtime says "Repetition
+  records another occurrence even if nothing further is learned"). Sending every forced question again and again reaches the
+  forced end in all 2,401 agreeing pairs, in at most 16 sends;
+- better, each side sends each forced question that has not crossed the link yet, by its own link record, and reads no reply.
+  All 2,401 agreeing pairs reach the forced end, in every order, in at most 4 sends (`own_past.log`, item 4; the Lincoln
+  session, `local_play_ends`, 111,393 runs).
+- A reply such as "already forced" could not certify anything even if it were read: with every reply told, some partner with
+  the same replies forces everything (`AuditMidnight.even_with_replies`). My first script did not read such a reply either.
 
-Neither is a consequence of the register; each is a supplied premise, and W2 is one bit per attempt.
+So neither of my two conditions is needed, and neither follows from "each two once". What is still supplied is that the
+expressions send at all, and go on. In Lincoln's sorts (audit 16a) that is of the kind no thing can find wrong.
 
 **Comparison with the original refusal and backreaction results [mine].**
 - The runtime's refusal ("An attempted restriction with empty support is refused") carries the disagreement bit, not the
-  productivity bit. By part 4 it never fires in agreement. So it cannot serve as W2: W2 asks the receiver to answer a
-  *redundant* send, which the runtime commits silently ("Repetition records another occurrence even if nothing further is
-  learned").
-- Backreaction in sense 1 (a write changes later admissibility) is what W1 and W2 exploit: each received answer enlarges the
+  productivity bit. By part 4 it never fires in agreement. A redundant send is committed silently, and that silence is what
+  lets local play end without any test.
+- Backreaction in sense 1 (a write changes later admissibility) is what local play runs on: each received answer enlarges the
   receiver's K and so its later sends. By §3.6 this can turn the direction round only through a product; in the runtime it
   never does.
+- "Already forced" is something that is there, so it could be shown; "productive" says that something is missing, and that
+  never shows from inside (the Lincoln session's remark; a likeness to its rounds, not a theorem).
 - The archived Direction-Probe theorem (ALGORITHM.md, "The exact statements behind items 1, 3 and 8") says complete present
   data reads the direction only if all enabled actions share it, and a record repairs it exactly when it separates enabled
   actions of different direction. Part 9 is that theorem for the own-past reader of a link, with the separating record
@@ -262,12 +283,13 @@ The words used in the native files are all dictionary words: `model`, `case`, `r
    premises: P1 to P5 (P6 for part 5). Certificates: the Lean theorems, the native judgments, the exhaustive logs.
 2. **What is supplied.** The room capability (`allowed`); the cases and questions (P1); the supports (P2); which productive
    send comes next (part 6: 1,888 of 2,401 runtime pairs have two or more); D7's tie-break for it (part 8); in disagreement,
-   the order itself (part 7); for local play, either redundant sends or a one-bit reply (§5); for an unmet obligation, the
-   open question itself as one bit (§5). Collision witnesses: `Disagree` for the order; `M1`'s `refute covers([fA], prodAB)`
+   the order itself (part 7); that the expressions send at all and go on (§5); for an unmet obligation, the open questions
+   themselves, one bit each (§5). Collision witnesses: `Disagree` for the order; `M1`'s `refute covers([fA], prodAB)`
    for the own past; the obligation failures in `own_past.log`, item 5.
-3. **The minimum repair.** For lawful selection from the own past: exactly (forced, not yet exchanged) + 1 labels, attained
-   and necessary in all 625 states (`own_past.log`, item 2). For an unmet obligation: one bit, the open question up to
-   complement (`Boundary.oneBit`). For the order in disagreement: at least one bit separating the two ends (the countermodel
+3. **The minimum repair.** For lawful selection from the own past: (rank of what A forces) − (rank of what has crossed) + 1
+   labels in general, which is (forced, not yet exchanged) + 1 for the runtime's independent questions, attained and necessary
+   in all 625 runtime states (`own_past.log`, item 2) and all 1,537 three-bit states (`new/midnight-audit/`). For an unmet
+   obligation: one bit for each open question (F24's K; with one open question, `Boundary.oneBit`). For the order in disagreement: at least one bit separating the two ends (the countermodel
    has exactly two ends).
 4. **The next irreducible reduction.** The theorem leaves this implication open: for all sovereign expressions and all
    supports, if K(A) and K(B) are incomparable, does some property of the two constructions, and not a supplied tie-break, fix
@@ -287,6 +309,11 @@ The words used in the native files are all dictionary words: `model`, `case`, `r
 - The register test uses two different lawful orders that provably make the same things, so any difference is order, not
   content.
 - The Lean file prints the axioms of all 22 theorems; none uses `sorryAx`.
+- An independent audit (the Lincoln session, `new/midnight-audit/`, draft pull request 13, replay ALL PASS here: `Link.lean`
+  6 and `AuditMidnight.lean` 3 theorems, `Pick.obl` 4 judgments, its program) broke three claims of the first version: the
+  local deadlock and its two conditions (§5), the one-bit repair of an unmet obligation (§5, §7), and the generality of part
+  9's label count. It also added the both-free case of part 5. All four are corrected above. It found nothing against parts 1
+  to 4 and 6 to 8, without searching them.
 
 ## 9. Replay
 

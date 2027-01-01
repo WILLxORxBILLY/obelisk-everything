@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """The own-past reader against the global reader, lawful selection, and deadlock against completion (framework session).
 Model of link_model.py (the midnight runtime: 16 functions, 4 questions, 81 private profiles). Standard library only.
+Scope (after the Lincoln session's audit, new/midnight-audit/): the reader knows no rule on who sends what, and the runtime's
+questions are independent coordinates. For other banks see new/midnight-audit/ (labels = rank forced - rank crossed + 1).
 Own-past reader of A: knows its own support A and the link record H (the questions exchanged on the link, with values).
 Partner family consistent with that: every profile B' whose support shares a case with A and forces each exchanged question
 to its exchanged value. Global reader: knows the actual B. 'Send q is productive' = q in K(A) and q not in K(B)."""
@@ -51,7 +53,7 @@ def main():
                ', '.join(f'{d}->{k}: {n}' for (d, k), n in sorted(hist.items())))
     # 3. local play: a send must be certified productive from the own past. Then no send is ever certified: deadlock at once.
     dead = sum(1 for A in P for B in P if (A & B) and (M.K(A) - M.K(B) or M.K(B) - M.K(A)))
-    out.append(f'3. pairs sharing a case with a productive send available to the global reader: {dead}; of these, pairs where an own-past reader can certify one: 0 (by 1)')
+    out.append(f'3. if a send had first to be certified productive (a demand P4 does not make): pairs sharing a case with a productive send for the global reader: {dead}; pairs where an own-past reader can certify one: 0 (by 1)')
     # 4. two weakest added conditions, each enough for completion from the own past; count the sends they take
     red = fb = 0; worst_red = worst_fb = 0
     for A in P:
@@ -69,23 +71,31 @@ def main():
                         a2, b2 = M.apply(a, b, (d, q, v))
                         if (a2, b2) != (a, b): changed = True; a, b = a2, b2
             red += (a, b) == (Ae, Be); worst_red = max(worst_red, n)
-            # (b) transported refusal: the receiver replies 'already forced' to a redundant send; each side never repeats a question
-            a, b, n = A, B, 0; tried = {'AB': set(), 'BA': set()}; changed = True
+            # (b) P4 as it stands, by the shared link record: each side sends what it forces and what has not crossed yet; no reply is read
+            a, b, n = A, B, 0; crossed = set(); changed = True
             while changed:
                 changed = False
                 for d in ('AB', 'BA'):
                     S_, R_ = (a, b) if d == 'AB' else (b, a)
-                    for q in sorted(M.K(S_) - tried[d]):
-                        tried[d].add(q); n += 1
+                    for q in sorted(M.K(S_) - crossed):
+                        crossed.add(q); n += 1
                         a2, b2 = M.apply(a, b, (d, q, M.val(S_, q)))
                         if (a2, b2) != (a, b): changed = True; a, b = a2, b2
             fb += (a, b) == (Ae, Be); worst_fb = max(worst_fb, n)
-    out.append(f'4. completion from the own past: with redundant sends admitted {red} of 2401 reach the forced end (at most {worst_red} sends); '
-               f'with a one-bit "already forced" reply {fb} of 2401 (at most {worst_fb} attempts)')
+    out.append(f'4. completion from the own past under P4 as it stands: sending every forced question again and again, {red} of 2401 reach the forced end (at most {worst_red} sends); '
+               f'sending each forced question that has not crossed yet, by the link record, no reply read, {fb} of 2401 (at most {worst_fb} sends)')
     # 5. obligation: both must force every question (derive the rule). Completion iff the forced end has K = all four
     done = sum(1 for A in P for B in P if (A & B) and len(M.K(next(iter(M.terminals(A, B)))[0])) == 4)
     agree = sum(1 for A in P for B in P if (A & B))
     out.append(f'5. obligation "both derive the rule": completed at the forced end in {done} of {agree} agreeing pairs; the rest end with an open question no send can close')
+    opn = {}
+    for A in P:
+        for B in P:
+            if not (A & B): continue
+            (Ae, Be), = M.terminals(A, B)
+            k = 4 - len(M.K(Ae)); opn[k] = opn.get(k, 0) + 1
+    out.append('7. agreeing pairs by the number of questions still open at the forced end: ' + ', '.join(f'{k}: {n}' for k, n in sorted(opn.items())) +
+               '; the repair is F24\'s K over the open questions, here 2 to the number open, so that many bits, not always one')
     # 6. the runtime's split example (Runtime.md): AB knows f(00), f(01); BC knows f(10), f(11); rule 0110
     rule = 0b0110
     AB = M.support((rule & 1, (rule >> 1) & 1, None, None)); BC = M.support((None, None, (rule >> 2) & 1, (rule >> 3) & 1))
