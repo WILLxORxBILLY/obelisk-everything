@@ -93,6 +93,24 @@ What does bring pieces is size. Within b links of a place, in three directions, 
 
 **Twice the size, four times the pieces. They go as the square of the size, as an area does, and not as the space inside.** [Program; the law itself is by hand: a way of chance steps]
 
+### The other kind of start
+
+My cut nets start with places and not with links: one start thing for each place, other to the places next to it. Then a thing means a *set* of places, and not two ends. The framework session asked for the same count there.
+
+| Directions | Depth | Uses of each start thing that is used | Uses within 2, 4, 8, 16 steps of one |
+|---|---|---|---|
+| One | 8 | 4.9 | 34, 57, 97, 148 |
+| One, start of links (`room.log`) | 8 | 4.8 | 34, 57, 95, 143 |
+| Two | 10 | 1.4 | 14, 41, 119, 325 |
+| Three | 8 | 1.1 | 11, 39, 122, 224 |
+| Three | 10 | 1.1 | 12, 45, 171, 525 |
+
+[Program: `sets.log`, `sets10.log`; drawn from a finite pool, so nearly even and not exactly] In a row the two starts are the same thing, and the two programs agree. **In three directions it is the same as before:** one use for each place, and nearly four times as many for twice the size. So the bad news does not hang on the kind of start.
+
+**How large must a region be?** A rough count. [Mine] The mean of all ways is off the least squares way by about 0.1 / N (by the framework session's count: 0.48 % with 20 pieces). For 1 % that asks for about 10 pieces, so a region of 2 or 3 links. But one single past strays by about 1 / √N. For 1 % that asks for 10,000 pieces, so a region of 50 to 100 links. This leaves out that a ring takes several pieces.
+
+### What it means
+
 So a bend over a region of size b strays by about 1 / (2b). Large regions are smooth. At one link there is about one piece, so news is not weak there.
 
 **That hits run 81.** There I estimated that by Einstein's law each of the smallest gaps needs about 10¹²² pieces, or empty space weighs too much. A typical past gives about one. So one of these must go: that the smallest cells obey Einstein's law, that an experience reads one typical past, or that the start is such a net of points. By the law that Ellis argues for, that weight is not seen. [Mine]
@@ -108,7 +126,7 @@ So a bend over a region of size b strays by about 1 / (2b). Large regions are sm
 
 ## 6. What is not shown
 
-- Other starts. I took links between points. The cut nets of runs 75 to 82 start with places, next to each other or not, and their things are sets and not ways. There the count may be another one.
+- Other starts than these two: links between points, and places next to each other. Both are plain grids.
 - That pieces go as the square for ever. Seen up to 16 links.
 - That the bends at many places of one past give the law of lengths. Only that they have places, and have nothing to do with each other.
 - Pasts that are not typical. A past that stays in one region has many pieces there, and is rare.
@@ -130,5 +148,6 @@ So a bend over a region of size b strays by about 1 / (2b). Large regions are sm
 | `Place.lean`, `Place.log` | Sections 1 and 2 |
 | `G12.obl`, `place_obl.awk` | A row of four start things |
 | `rows.lean`, `layers.log`, `room.log` | Sections 3 and 4 |
+| `sets.lean`, `sets.log`, `sets10.log` | Section 4, the start of places |
 | `page.mjs`, `atlas.src.html`, `atlas.html`, `PLATE-16-place.svg`, `check_page.mjs` | Page and plate |
 | `replay.sh`, `SHA256SUMS` | The replay |
