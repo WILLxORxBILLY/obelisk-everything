@@ -93,3 +93,4 @@ The one box that `closure/PRIMITIVE-CLOSURE-AUDIT.md` left to the Ellis session 
 - **Beside the sign:** the same two real actors (32 and 64 at rank 8, 32 and 16 at rank 6) can be made with sign −1, with +1, or with no one sign; no reading of the actors tells which (`not_in_the_made`; `obl/G8.obl`, `obl/G6.obl`, 16 judgments each, each flip refused). All 512 starts of Dec 21 read the same for makers of both kinds.
 - **To correct in the joint pages:** `PRIMITIVES-AUDIT.md` (section 7, at `20f037ea`) still cites Ellis run 72, "a cut can be taken back at once". Run 73 struck it.
 - **Not derived:** a next act, a source, a chance law, or that told lengths must keep their hold.
+- **Ellis run 75, three-cut waves rerun here:** `closure/least-gap/runs/run3_1` to `run3_3` rebuilt with `cost.lean` (`leanc -O3`) match byte for byte; so the prices after three cuts (least energy 0.39, squared gaps 1.58) stand on a replay here as well.
