@@ -187,3 +187,13 @@ Hard problem 3 asks for a measure that comes from a law, not a convenient spread
 - **In the growing register it is not derived.** There each round is almost all that exists, so any share from near 0 to near 1 is met along some run that keeps every rule. This is Entropy 37 Appendix B (which I had only reported), now rechecked in the register's own counts with the exact bound.
 - **What would fix it:** an occurrence law inside the round. That is a rule on the order of acts of one depth, which "in step" leaves free. No rule on the list of section 4 gives it.
 
+**Step 286, the Pusey session** (`framework-20261223/nine-roles/`; its `replay.sh` passes all 11 parts here: the pinned 270 banks, `nine.py`, `length.c`, `Nine.obl` with 107 judgments each refused when flipped alone, `OddRing.lean` and `NineRoles.lean`, plates, and SHA256SUMS). Hard problem 1, source and reference.
+- **The odd-girth length law holds for all sizes.** A native minus between two allowed orders needs at least g hits, where g is the shortest odd ring. This closes step 282's count on 1,099 rosters ("twice the ring") for all sizes.
+- **In the nine-role bank, the same-source reference of step 282 is not available.** No two things mean the same, and no thing stands beside both its makers.
+- **As the gate stands, nothing inside tells the two routes apart,** now or later.
+- **One more hit plus one reading of three things tells the second half. The first half is lost for good.**
+- **Memory can be brought back in four hits, but the way back depends on the answer.** So one bit stays outside.
+- **With a tenth place** holding one maker of the target, step 282's method works: one more hit, one reading of two things, and the whole sign.
+
+**So the price of a stable reference is exact on this fixture [Mine, from the cited parts]:** one more hit, a three-thing reading, and half the sign. Or: a tenth place, a two-thing reading, and the whole sign. It is not free, and not absent.
+

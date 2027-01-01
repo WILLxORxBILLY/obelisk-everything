@@ -106,3 +106,4 @@ Continues step 282 on the joint frontier lane's `87e2079c0` and `8dfdc649b`. Ful
 - **Restoring** takes four more hits and must use the answer (`no_common_way_back`). So "all memory restored" and "the answer kept nowhere" exclude each other.
 - **A tenth place** holding a maker of the target gives step 282's reference, two things, and the whole sign.
 - **Still supplied:** the act, the reading, the sign with which the seed is let in, a place for the answer.
+- **Step 286 rechecked here** (`nine-roles/replay.sh`, 11 of 11: 107 native judgments, `OddRing.lean`, `NineRoles.lean`). The length law holds for all sizes, which closes step 282's "twice the ring" count. On the nine-role bank: the routes cannot be told apart from inside as the gate stands; one more hit and a three-thing reading tell the second half only; a tenth place gives the whole sign with a two-thing reading.
