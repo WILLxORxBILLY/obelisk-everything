@@ -13,7 +13,7 @@ with sync_playwright() as pw:
     assert ev('D')==D
     assert ev('coords.map(L=>L.length)')==[1,24,54,1521,2,78,1]
     assert ev('bill')==[0,0,54,1521,5,78,1]
-    for i,s in enumerate(['price','live','sizes']):
+    for i,s in enumerate(['price','live','sizes','answer']):
         ev(f'tab({i})')
         png=p.screenshot(full_page=True)
         path=Path(s+'.png')
@@ -22,7 +22,7 @@ with sync_playwright() as pw:
         print(path,len(png),hashlib.sha256(png).hexdigest())
     for w in (1280,1024,880,720,390,320):
         p.set_viewport_size({'width':w,'height':850})
-        for i in range(3):
+        for i in range(4):
             p.locator('nav button').nth(i).click()
             ev("document.querySelectorAll('details').forEach(e=>e.open=true)")
             assert ev('document.documentElement.scrollWidth')<=w,(w,i)
@@ -86,6 +86,26 @@ with sync_playwright() as pw:
         row,val=ev("j=>{$('sample').value=j;sampleRow();pick(40,40);return [X,$('coordinate').textContent]}",j)
         assert row==[sum(raw[4*i+t][j]<<t for t in range(4))for i in range(6)]
         assert val.endswith(' = '+str(target[j])+'   /   y1679')
+    assert ev('ax')==json.loads(Path('answers.json').read_text())
+    ev('tab(3)')
+    for m in range(1,16):
+        p.select_option('#question',str(m))
+        vals=ev("[...document.querySelectorAll('#patterns button')].map(b=>[+b.dataset.t,+b.textContent])")
+        assert sorted(i for i,x in vals)==list(range(256))
+        eq=ev("sample25.map(s=>xor(ax.lists[idx25-1].map(j=>s.y[j])))")
+        for i,x in vals:
+            a,b1=i%16,i//16
+            a=D['acts'][2][D['acts'][1][a]]
+            b1=D['acts'][2][b1]
+            u,v=[int(z in [1,2,4,8,11,13]) for z in (a,b1)]
+            assert x==eq[i]==int(all(bit for j,bit in enumerate([u,u^v,v,u^v]) if m>>j&1))
+    p.select_option('#question','5')
+    p.locator('[data-t="127"]').click()
+    assert ev('who25')==127
+    p.locator('#trace25 button').last.click()
+    assert ev('term25')==219
+    assert ev('sample25.every(s=>s.z.every(x=>ax.sign[ax.pi[x]]===ax.sign[x]))')
+    assert ev('sample25.some(s=>s.f.some((x,k)=>ax.sign[x]!==ax.sign[s.p[k]]))')
     b.close()
     assert not errors,errors
-print("PASS 3 PNGs, 6 viewport widths, 2640 history/turn pairs, 136 codes (58 exact by endpoints), 64 corners, collision reversal and 6 native pivot probes")
+print("PASS 4 PNGs, 3840 joint answers, 6 viewport widths, 2640 history/turn pairs, 136 codes (58 exact by endpoints), 64 corners, collision reversal and 6 native pivot probes")

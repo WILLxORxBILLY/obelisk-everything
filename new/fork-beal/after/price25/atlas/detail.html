@@ -1,0 +1,30 @@
+<section id="detail25" hidden>
+<style>
+#patterns{display:grid;grid-template-columns:repeat(17,1fr);font-size:13px;align-items:center;text-align:center;max-width:535px;margin:8px auto}
+#patterns>*{font-size:inherit;padding:0;aspect-ratio:1;line-height:1;display:flex;align-items:center;justify-content:center;border-radius:0;min-width:0}
+#patterns button.on{background:#156174;color:white}#patterns button.chosen{outline:3px solid #ec9d38;z-index:1}
+@media(max-width:560px){#patterns{font-size:clamp(10px,2.8vw,13px)}}
+#details25{overflow-wrap:anywhere}#trace25{display:flex;flex-wrap:wrap;gap:5px}
+</style>
+<h1>Which bank outputs answer this request?</h1>
+<p>The calibrated two-site route <code>1100101</code> has two independent columns. Turn site A by indices 1 then 2, site B by 2. Both raw cells range from 0 to 15. Every entry below is checked against the requested product on this same future.</p>
+<div class="grid"><article>
+<h2>All 256 attainable inputs</h2>
+<div class="line"><label>Product of rows <select id="question"></select></label></div>
+<p class="small">Rows index A, columns index B. Dark means 1. Select any square to read its native case. The orange line marks your selection.</p>
+<div id="patterns"></div>
+<p class="hint" id="count25"></p>
+<p class="small">F1, F2 and F3 are ordered folds. T is the terminal. Each square is one cell pair, irrespective of how many histories give the cells. Counts have no probability interpretation.</p>
+</article><div class="stack"><article id="details25">
+<h2 id="case25"></h2><div class="data"><table id="taps25"></table></div>
+<p id="fold25" class="hint"></p>
+<h2>Exact XOR readout</h2>
+<p id="weight25"></p><div id="trace25"></div>
+<p class="small">Each button is an output index and its bit. Pick a term to test its omission. A mismatch on one input disproves agreement.</p>
+<p id="omit25" class="hint"></p>
+<details><summary>Trace a chosen term to its product operands</summary><p id="mask25"></p></details>
+</article><article>
+<h2>Why six cells suffice for pricing</h2>
+<p id="pull25"></p><p class="small">The retraction preserves the initial sign exactly. It need not preserve every future. The compiler restores the full contrast basis on all 16 cells before decoding these requests.</p>
+<a href="../EXACT.md">Six-cell proof</a> · <a href="../Requests.obl">Native execution</a> · <a href="../requests.json">Index lists</a> · <a href="answers.json">Gate data</a>
+</article></div></div></section>

@@ -71,5 +71,12 @@ data=dict(path=p,pivots=pivots,swaps=ops,cuts=cuts,columns=C,words=words,z=cell[
           hashes={f:hashlib.sha256((old_bank/f).read_bytes()).hexdigest() for f in ['core/cell.json','core/orbit.json','defect.json','four.py','obtain.py']})
 emit('bounds.csv','\n'.join(sweep)+'\n')
 emit('data.json',json.dumps(data,indent=1)+'\n')
-emit('index.html',Path('page.html').read_text().replace('@DATA@',json.dumps(data,separators=(',',':'))))
+from price import pi,emit as circuit
+req=json.loads(Path('../requests.json').read_text())
+G,Y,_=circuit(req['path'])
+assert len(G)==216 and len(Y)==224
+answers=dict(gates=[[indices(x),indices(y)]for x,y in G],out=list(map(indices,Y)),pi=pi,sign=cell['signs'],lists=req['indices'])
+emit('answers.json',json.dumps(answers,separators=(',',':'))+'\n')
+detail=Path('detail.js').read_text().replace('@ANSWERS@',json.dumps(answers,separators=(',',':')))
+emit('index.html',Path('page.html').read_text().replace('@DETAIL@',Path('detail.html').read_text()).replace('@DRILL@',detail).replace('@DATA@',json.dumps(data,separators=(',',':'))))
 print('PASS 44 spellings, 16 cell rows, 960 action words on cells, 64 calibrated sign corners and 136 routed bounds and rank-two diagonal counts')

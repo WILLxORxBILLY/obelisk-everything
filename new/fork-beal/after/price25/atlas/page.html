@@ -6,7 +6,7 @@
 @media(max-width:560px){nav strong{width:100%}h2{font-size:18px}body{font-size:15px}table{font-size:13px}td,th{padding:4px 3px}nav button,select,input{padding:5px;font-size:13px}article{padding:9px}.line{gap:5px}#cases select{font-size:13px}#class td{padding:3px}nav{gap:5px}.cell{min-width:16px}}
 @media(max-width:560px){#sweep{table-layout:fixed;font-size:clamp(11px,3.1vw,13px)}#sweep th{padding:3px 0}#sweep th:first-child{width:3.8em}#sweep button{padding:6px 0;min-width:0;font-size:inherit}}
 </style>
-<header><nav><strong>OBELISK · REPORT 25</strong><button onclick="tab(0)">Product bill</button><button onclick="tab(1)">Six histories</button><button onclick="tab(2)">Class sizes</button></nav></header>
+<header><nav><strong>OBELISK · REPORT 25</strong><button onclick="tab(0)">Product bill</button><button onclick="tab(1)">Six histories</button><button onclick="tab(2)">Class sizes</button><button onclick="tab(3)">Joint request</button></nav></header>
 <main>
 <section id="price">
 <h1>Why two triples need 1,659 products</h1>
@@ -75,13 +75,13 @@
 <p>Each cell shows the upper endpoint minus the lower. Zero means exact. Blank cells repeat the reflected problem. Select a cell to inspect its computation above. <a href="bounds.csv">All endpoints (CSV)</a></p>
 <div class="data"><table id="sweep"></table></div><p id="openCount" class="hint"></p>
 <p>The <a href="../EXACT.md">general exact algorithm</a> terminates on every valid instance. No efficient closed form is claimed. The displayed values use only the bounds above.</p></article></section>
-</main>
+@DETAIL@</main>
 <footer>Exact discrete counts. No sampling, physical provenance or timing estimates. The supplied wiring and context choices are explicit. All bit and gate calculations work offline. Local links require the study folder.<br>
 <a href="../REPORT.md">Report 25</a> · <a href="../../bank24/explorer.html">Report 24</a> · <a href="../CODES.md">Codes</a> · <a href="data.json">Source data</a> · <a href="README.md">Replay</a></footer>
 <script>
 const D=@DATA@, $=s=>document.getElementById(s),range=n=>Array.from({length:n},(_,i)=>i),bit=(v,j)=>v>>j&1,xor=a=>a.reduce((u,v)=>u^v,0),label=i=>'AB'[Math.floor(i/3)]+(i%3+1),fmt=x=>x.toLocaleString('en-US')
 const tr=(a,h=false,c='')=>'<tr class="'+c+'">'+a.map(v=>h?'<th>'+v+'</th>':'<td>'+v+'</td>').join('')+'</tr>',table=(id,h,b)=>$(id).innerHTML=tr(h,true)+b.join(''),binary=(x,n)=>range(n).map(i=>bit(x,i)).join('')
-function tab(i){['price','live','sizes'].forEach((v,j)=>{$(v).hidden=j!==i;document.querySelectorAll('nav button')[j].setAttribute('aria-pressed',i===j)});window.scrollTo(0,0)}
+function tab(i){['price','live','sizes','detail25'].forEach((v,j)=>{$(v).hidden=j!==i;document.querySelectorAll('nav button')[j].setAttribute('aria-pressed',i===j)});window.scrollTo(0,0)}
 let hist,turn,g=3,X,V,Q,F,Z,Y,M,G
 function preset(i){
  hist=i?[14,4,14,14,14,14]:[0,3,8,7,9,12];turn=i===2?[0,1,0,0,0,0]:[0,0,0,0,0,0]
@@ -169,5 +169,6 @@ function sizes(k,l){
 $('k').innerHTML=$('l').innerHTML=range(16).map(i=>'<option>'+(i+1)+'</option>').join('')
 $('k').onchange=()=>sizes(+$('k').value,Math.min(+$('k').value,+$('l').value))
 $('l').onchange=()=>sizes(Math.max(+$('k').value,+$('l').value),+$('l').value)
+@DRILL@
 sizes(3,3);preset(0);tab(0)
 </script></html>
