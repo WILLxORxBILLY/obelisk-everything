@@ -1,0 +1,1339 @@
+{
+ "cost": {
+  "answer": 1,
+  "constant": 0,
+  "live0": 0,
+  "live100": 0,
+  "one": 0,
+  "only00": 0,
+  "only01": 0,
+  "only10": 0,
+  "p": 0,
+  "parity": 0,
+  "q": 0
+ },
+ "judgments": [
+  {
+   "evidence": {
+    "answers": [
+     0,
+     1
+    ],
+    "collision": [
+     0,
+     3
+    ],
+    "shared_record": 0,
+    "status": "collision",
+    "supplement_labels": 2
+   },
+   "goal": "covers(domain=4)",
+   "head": "covers",
+   "index": 0,
+   "kind": "covers",
+   "mode": "refute",
+   "name": "none",
+   "satisfied": true,
+   "source": "refute covers(constant,answer)",
+   "verdict": "refuted"
+  },
+  {
+   "evidence": {
+    "least_twin": [
+     0,
+     3
+    ],
+    "status": "collision"
+   },
+   "goal": "derive(domain=4, reads=1)",
+   "head": "derive",
+   "index": 1,
+   "kind": "derive",
+   "mode": "refute",
+   "name": "none",
+   "satisfied": true,
+   "source": "refute derive([constant],answer)",
+   "verdict": "refuted"
+  },
+  {
+   "evidence": {
+    "least_false": 0,
+    "least_true": 3,
+    "status": "free"
+   },
+   "goal": "force(fibre=0, domain=4)",
+   "head": "force",
+   "index": 2,
+   "kind": "attained",
+   "mode": "prove",
+   "name": "none",
+   "satisfied": true,
+   "source": "prove force(constant,0,answer,\"free\")",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "status": "infeasible"
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 3,
+   "kind": "absent",
+   "mode": "prove",
+   "name": "none",
+   "satisfied": true,
+   "source": "prove force(constant,1,answer,\"infeasible\")",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_false": 1,
+    "least_true": 0,
+    "status": "free"
+   },
+   "goal": "force(fibre=0, domain=4)",
+   "head": "force",
+   "index": 4,
+   "kind": "opposite",
+   "mode": "prove",
+   "name": "none",
+   "satisfied": true,
+   "source": "prove force(constant,0,only00,\"free\")",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_false": 0,
+    "least_true": 1,
+    "status": "free"
+   },
+   "goal": "force(fibre=0, domain=4)",
+   "head": "force",
+   "index": 5,
+   "kind": "opposite",
+   "mode": "prove",
+   "name": "none",
+   "satisfied": true,
+   "source": "prove force(constant,0,only01,\"free\")",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_false": 0,
+    "least_true": 2,
+    "status": "free"
+   },
+   "goal": "force(fibre=0, domain=4)",
+   "head": "force",
+   "index": 6,
+   "kind": "opposite",
+   "mode": "prove",
+   "name": "none",
+   "satisfied": true,
+   "source": "prove force(constant,0,only10,\"free\")",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=0, domain=4)",
+   "head": "force",
+   "index": 7,
+   "kind": "support0",
+   "mode": "prove",
+   "name": "none",
+   "satisfied": true,
+   "source": "prove force([live0,constant],0,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_false": 1,
+    "least_true": 3,
+    "status": "free"
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 8,
+   "kind": "support100",
+   "mode": "prove",
+   "name": "none",
+   "satisfied": true,
+   "source": "prove force([live100,constant],1,answer,\"free\")",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "answers": [
+     0,
+     1
+    ],
+    "collision": [
+     2,
+     3
+    ],
+    "shared_record": 1,
+    "status": "collision",
+    "supplement_labels": 2
+   },
+   "goal": "covers(domain=4)",
+   "head": "covers",
+   "index": 9,
+   "kind": "covers",
+   "mode": "refute",
+   "name": "p",
+   "satisfied": true,
+   "source": "refute covers(p,answer)",
+   "verdict": "refuted"
+  },
+  {
+   "evidence": {
+    "least_twin": [
+     2,
+     3
+    ],
+    "status": "collision"
+   },
+   "goal": "derive(domain=4, reads=1)",
+   "head": "derive",
+   "index": 10,
+   "kind": "derive",
+   "mode": "refute",
+   "name": "p",
+   "satisfied": true,
+   "source": "refute derive([p],answer)",
+   "verdict": "refuted"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=0, domain=4)",
+   "head": "force",
+   "index": 11,
+   "kind": "attained",
+   "mode": "prove",
+   "name": "p",
+   "satisfied": true,
+   "source": "prove force(p,0,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_false": 2,
+    "least_true": 3,
+    "status": "free"
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 12,
+   "kind": "attained",
+   "mode": "prove",
+   "name": "p",
+   "satisfied": true,
+   "source": "prove force(p,1,answer,\"free\")",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "status": "infeasible"
+   },
+   "goal": "force(fibre=2, domain=4)",
+   "head": "force",
+   "index": 13,
+   "kind": "absent",
+   "mode": "prove",
+   "name": "p",
+   "satisfied": true,
+   "source": "prove force(p,2,answer,\"infeasible\")",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 2,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 14,
+   "kind": "opposite",
+   "mode": "prove",
+   "name": "p",
+   "satisfied": true,
+   "source": "prove force(p,1,only00,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 2,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 15,
+   "kind": "opposite",
+   "mode": "prove",
+   "name": "p",
+   "satisfied": true,
+   "source": "prove force(p,1,only01,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_false": 3,
+    "least_true": 2,
+    "status": "free"
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 16,
+   "kind": "opposite",
+   "mode": "prove",
+   "name": "p",
+   "satisfied": true,
+   "source": "prove force(p,1,only10,\"free\")",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=0, domain=4)",
+   "head": "force",
+   "index": 17,
+   "kind": "support0",
+   "mode": "prove",
+   "name": "p",
+   "satisfied": true,
+   "source": "prove force([live0,p],0,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 2,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 18,
+   "kind": "support0",
+   "mode": "prove",
+   "name": "p",
+   "satisfied": true,
+   "source": "prove force([live0,p],1,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 1,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 19,
+   "kind": "support100",
+   "mode": "prove",
+   "name": "p",
+   "satisfied": true,
+   "source": "prove force([live100,p],1,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_false": 2,
+    "least_true": 3,
+    "status": "free"
+   },
+   "goal": "force(fibre=2, domain=4)",
+   "head": "force",
+   "index": 20,
+   "kind": "support100",
+   "mode": "prove",
+   "name": "p",
+   "satisfied": true,
+   "source": "prove force([live100,p],2,answer,\"free\")",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "answers": [
+     0,
+     1
+    ],
+    "collision": [
+     1,
+     3
+    ],
+    "shared_record": 1,
+    "status": "collision",
+    "supplement_labels": 2
+   },
+   "goal": "covers(domain=4)",
+   "head": "covers",
+   "index": 21,
+   "kind": "covers",
+   "mode": "refute",
+   "name": "q",
+   "satisfied": true,
+   "source": "refute covers(q,answer)",
+   "verdict": "refuted"
+  },
+  {
+   "evidence": {
+    "least_twin": [
+     1,
+     3
+    ],
+    "status": "collision"
+   },
+   "goal": "derive(domain=4, reads=1)",
+   "head": "derive",
+   "index": 22,
+   "kind": "derive",
+   "mode": "refute",
+   "name": "q",
+   "satisfied": true,
+   "source": "refute derive([q],answer)",
+   "verdict": "refuted"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=0, domain=4)",
+   "head": "force",
+   "index": 23,
+   "kind": "attained",
+   "mode": "prove",
+   "name": "q",
+   "satisfied": true,
+   "source": "prove force(q,0,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_false": 1,
+    "least_true": 3,
+    "status": "free"
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 24,
+   "kind": "attained",
+   "mode": "prove",
+   "name": "q",
+   "satisfied": true,
+   "source": "prove force(q,1,answer,\"free\")",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "status": "infeasible"
+   },
+   "goal": "force(fibre=2, domain=4)",
+   "head": "force",
+   "index": 25,
+   "kind": "absent",
+   "mode": "prove",
+   "name": "q",
+   "satisfied": true,
+   "source": "prove force(q,2,answer,\"infeasible\")",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 1,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 26,
+   "kind": "opposite",
+   "mode": "prove",
+   "name": "q",
+   "satisfied": true,
+   "source": "prove force(q,1,only00,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_false": 3,
+    "least_true": 1,
+    "status": "free"
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 27,
+   "kind": "opposite",
+   "mode": "prove",
+   "name": "q",
+   "satisfied": true,
+   "source": "prove force(q,1,only01,\"free\")",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 1,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 28,
+   "kind": "opposite",
+   "mode": "prove",
+   "name": "q",
+   "satisfied": true,
+   "source": "prove force(q,1,only10,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=0, domain=4)",
+   "head": "force",
+   "index": 29,
+   "kind": "support0",
+   "mode": "prove",
+   "name": "q",
+   "satisfied": true,
+   "source": "prove force([live0,q],0,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 1,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 30,
+   "kind": "support0",
+   "mode": "prove",
+   "name": "q",
+   "satisfied": true,
+   "source": "prove force([live0,q],1,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_false": 1,
+    "least_true": 3,
+    "status": "free"
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 31,
+   "kind": "support100",
+   "mode": "prove",
+   "name": "q",
+   "satisfied": true,
+   "source": "prove force([live100,q],1,answer,\"free\")",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 2,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=2, domain=4)",
+   "head": "force",
+   "index": 32,
+   "kind": "support100",
+   "mode": "prove",
+   "name": "q",
+   "satisfied": true,
+   "source": "prove force([live100,q],2,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "answers": [
+     0,
+     1
+    ],
+    "collision": [
+     0,
+     3
+    ],
+    "shared_record": 0,
+    "status": "collision",
+    "supplement_labels": 2
+   },
+   "goal": "covers(domain=4)",
+   "head": "covers",
+   "index": 33,
+   "kind": "covers",
+   "mode": "refute",
+   "name": "xor",
+   "satisfied": true,
+   "source": "refute covers(parity,answer)",
+   "verdict": "refuted"
+  },
+  {
+   "evidence": {
+    "least_twin": [
+     0,
+     3
+    ],
+    "status": "collision"
+   },
+   "goal": "derive(domain=4, reads=1)",
+   "head": "derive",
+   "index": 34,
+   "kind": "derive",
+   "mode": "refute",
+   "name": "xor",
+   "satisfied": true,
+   "source": "refute derive([parity],answer)",
+   "verdict": "refuted"
+  },
+  {
+   "evidence": {
+    "least_false": 0,
+    "least_true": 3,
+    "status": "free"
+   },
+   "goal": "force(fibre=0, domain=4)",
+   "head": "force",
+   "index": 35,
+   "kind": "attained",
+   "mode": "prove",
+   "name": "xor",
+   "satisfied": true,
+   "source": "prove force(parity,0,answer,\"free\")",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 1,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 36,
+   "kind": "attained",
+   "mode": "prove",
+   "name": "xor",
+   "satisfied": true,
+   "source": "prove force(parity,1,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "status": "infeasible"
+   },
+   "goal": "force(fibre=2, domain=4)",
+   "head": "force",
+   "index": 37,
+   "kind": "absent",
+   "mode": "prove",
+   "name": "xor",
+   "satisfied": true,
+   "source": "prove force(parity,2,answer,\"infeasible\")",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_false": 3,
+    "least_true": 0,
+    "status": "free"
+   },
+   "goal": "force(fibre=0, domain=4)",
+   "head": "force",
+   "index": 38,
+   "kind": "opposite",
+   "mode": "prove",
+   "name": "xor",
+   "satisfied": true,
+   "source": "prove force(parity,0,only00,\"free\")",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=0, domain=4)",
+   "head": "force",
+   "index": 39,
+   "kind": "opposite",
+   "mode": "prove",
+   "name": "xor",
+   "satisfied": true,
+   "source": "prove force(parity,0,only01,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=0, domain=4)",
+   "head": "force",
+   "index": 40,
+   "kind": "opposite",
+   "mode": "prove",
+   "name": "xor",
+   "satisfied": true,
+   "source": "prove force(parity,0,only10,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=0, domain=4)",
+   "head": "force",
+   "index": 41,
+   "kind": "support0",
+   "mode": "prove",
+   "name": "xor",
+   "satisfied": true,
+   "source": "prove force([live0,parity],0,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 1,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 42,
+   "kind": "support0",
+   "mode": "prove",
+   "name": "xor",
+   "satisfied": true,
+   "source": "prove force([live0,parity],1,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 1,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 43,
+   "kind": "support100",
+   "mode": "prove",
+   "name": "xor",
+   "satisfied": true,
+   "source": "prove force([live100,parity],1,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 3,
+    "status": "forced",
+    "value": true
+   },
+   "goal": "force(fibre=2, domain=4)",
+   "head": "force",
+   "index": 44,
+   "kind": "support100",
+   "mode": "prove",
+   "name": "xor",
+   "satisfied": true,
+   "source": "prove force([live100,parity],2,answer,1)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "attained_classes": 4,
+    "decoder": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "status": "determined"
+   },
+   "goal": "covers(domain=4)",
+   "head": "covers",
+   "index": 45,
+   "kind": "covers",
+   "mode": "prove",
+   "name": "pair",
+   "satisfied": true,
+   "source": "prove covers([p,q],answer)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "formula": "other(bit(0), change(read(0), other(read(1), bit(0))))",
+    "status": "derived",
+    "tree_change_cost": 1
+   },
+   "goal": "derive(domain=4, reads=2)",
+   "head": "derive",
+   "index": 46,
+   "kind": "derive",
+   "mode": "prove",
+   "name": "pair",
+   "satisfied": true,
+   "source": "prove derive([p,q],answer)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=0, domain=4)",
+   "head": "force",
+   "index": 47,
+   "kind": "attained",
+   "mode": "prove",
+   "name": "pair",
+   "satisfied": true,
+   "source": "prove force([p,q],0,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 1,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 48,
+   "kind": "attained",
+   "mode": "prove",
+   "name": "pair",
+   "satisfied": true,
+   "source": "prove force([p,q],1,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 2,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=2, domain=4)",
+   "head": "force",
+   "index": 49,
+   "kind": "attained",
+   "mode": "prove",
+   "name": "pair",
+   "satisfied": true,
+   "source": "prove force([p,q],2,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 3,
+    "status": "forced",
+    "value": true
+   },
+   "goal": "force(fibre=3, domain=4)",
+   "head": "force",
+   "index": 50,
+   "kind": "attained",
+   "mode": "prove",
+   "name": "pair",
+   "satisfied": true,
+   "source": "prove force([p,q],3,answer,1)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "status": "infeasible"
+   },
+   "goal": "force(fibre=4, domain=4)",
+   "head": "force",
+   "index": 51,
+   "kind": "absent",
+   "mode": "prove",
+   "name": "pair",
+   "satisfied": true,
+   "source": "prove force([p,q],4,answer,\"infeasible\")",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 3,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=3, domain=4)",
+   "head": "force",
+   "index": 52,
+   "kind": "opposite",
+   "mode": "prove",
+   "name": "pair",
+   "satisfied": true,
+   "source": "prove force([p,q],3,only00,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 3,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=3, domain=4)",
+   "head": "force",
+   "index": 53,
+   "kind": "opposite",
+   "mode": "prove",
+   "name": "pair",
+   "satisfied": true,
+   "source": "prove force([p,q],3,only01,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 3,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=3, domain=4)",
+   "head": "force",
+   "index": 54,
+   "kind": "opposite",
+   "mode": "prove",
+   "name": "pair",
+   "satisfied": true,
+   "source": "prove force([p,q],3,only10,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=0, domain=4)",
+   "head": "force",
+   "index": 55,
+   "kind": "support0",
+   "mode": "prove",
+   "name": "pair",
+   "satisfied": true,
+   "source": "prove force([live0,p,q],0,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 1,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 56,
+   "kind": "support0",
+   "mode": "prove",
+   "name": "pair",
+   "satisfied": true,
+   "source": "prove force([live0,p,q],1,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 2,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=2, domain=4)",
+   "head": "force",
+   "index": 57,
+   "kind": "support0",
+   "mode": "prove",
+   "name": "pair",
+   "satisfied": true,
+   "source": "prove force([live0,p,q],2,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 1,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 58,
+   "kind": "support100",
+   "mode": "prove",
+   "name": "pair",
+   "satisfied": true,
+   "source": "prove force([live100,p,q],1,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 2,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=2, domain=4)",
+   "head": "force",
+   "index": 59,
+   "kind": "support100",
+   "mode": "prove",
+   "name": "pair",
+   "satisfied": true,
+   "source": "prove force([live100,p,q],2,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 3,
+    "status": "forced",
+    "value": true
+   },
+   "goal": "force(fibre=3, domain=4)",
+   "head": "force",
+   "index": 60,
+   "kind": "support100",
+   "mode": "prove",
+   "name": "pair",
+   "satisfied": true,
+   "source": "prove force([live100,p,q],3,answer,1)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "attained_classes": 2,
+    "decoder": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "status": "determined"
+   },
+   "goal": "covers(domain=4)",
+   "head": "covers",
+   "index": 61,
+   "kind": "covers",
+   "mode": "prove",
+   "name": "and",
+   "satisfied": true,
+   "source": "prove covers(answer,answer)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "formula": "read(0)",
+    "status": "derived",
+    "tree_change_cost": 0
+   },
+   "goal": "derive(domain=4, reads=1)",
+   "head": "derive",
+   "index": 62,
+   "kind": "derive",
+   "mode": "prove",
+   "name": "and",
+   "satisfied": true,
+   "source": "prove derive([answer],answer)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=0, domain=4)",
+   "head": "force",
+   "index": 63,
+   "kind": "attained",
+   "mode": "prove",
+   "name": "and",
+   "satisfied": true,
+   "source": "prove force(answer,0,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 3,
+    "status": "forced",
+    "value": true
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 64,
+   "kind": "attained",
+   "mode": "prove",
+   "name": "and",
+   "satisfied": true,
+   "source": "prove force(answer,1,answer,1)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "status": "infeasible"
+   },
+   "goal": "force(fibre=2, domain=4)",
+   "head": "force",
+   "index": 65,
+   "kind": "absent",
+   "mode": "prove",
+   "name": "and",
+   "satisfied": true,
+   "source": "prove force(answer,2,answer,\"infeasible\")",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 3,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 66,
+   "kind": "opposite",
+   "mode": "prove",
+   "name": "and",
+   "satisfied": true,
+   "source": "prove force(answer,1,only00,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 3,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 67,
+   "kind": "opposite",
+   "mode": "prove",
+   "name": "and",
+   "satisfied": true,
+   "source": "prove force(answer,1,only01,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 3,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 68,
+   "kind": "opposite",
+   "mode": "prove",
+   "name": "and",
+   "satisfied": true,
+   "source": "prove force(answer,1,only10,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=0, domain=4)",
+   "head": "force",
+   "index": 69,
+   "kind": "support0",
+   "mode": "prove",
+   "name": "and",
+   "satisfied": true,
+   "source": "prove force([live0,answer],0,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 1,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=4)",
+   "head": "force",
+   "index": 70,
+   "kind": "support100",
+   "mode": "prove",
+   "name": "and",
+   "satisfied": true,
+   "source": "prove force([live100,answer],1,answer,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 3,
+    "status": "forced",
+    "value": true
+   },
+   "goal": "force(fibre=2, domain=4)",
+   "head": "force",
+   "index": 71,
+   "kind": "support100",
+   "mode": "prove",
+   "name": "and",
+   "satisfied": true,
+   "source": "prove force([live100,answer],2,answer,1)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "budget": 0,
+    "reason": "panel_budget_below_jw",
+    "width": 1
+   },
+   "goal": "encode(width=1, budget=0)",
+   "head": "encode",
+   "index": 72,
+   "kind": "encode",
+   "mode": "refute",
+   "name": "budget",
+   "satisfied": true,
+   "source": "refute encode([p,q],answer,1,0)",
+   "verdict": "refuted"
+  },
+  {
+   "evidence": {
+    "j_w": 0,
+    "panel_width": 2,
+    "status": "encoded"
+   },
+   "goal": "encode(width=2, budget=0)",
+   "head": "encode",
+   "index": 73,
+   "kind": "encode",
+   "mode": "prove",
+   "name": "budget",
+   "satisfied": true,
+   "source": "prove encode([p,q],answer,2,0)",
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "j_w": 1,
+    "panel_width": 1,
+    "status": "encoded"
+   },
+   "goal": "encode(width=1, budget=1)",
+   "head": "encode",
+   "index": 74,
+   "kind": "encode",
+   "mode": "prove",
+   "name": "budget",
+   "satisfied": true,
+   "source": "prove encode([p,q],answer,1,1)",
+   "verdict": "proved"
+  }
+ ],
+ "values": {
+  "answer": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "constant": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "live0": [
+   1,
+   1,
+   1,
+   0
+  ],
+  "live100": [
+   0,
+   1,
+   1,
+   1
+  ],
+  "one": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "only00": [
+   1,
+   0,
+   0,
+   0
+  ],
+  "only01": [
+   0,
+   1,
+   0,
+   0
+  ],
+  "only10": [
+   0,
+   0,
+   1,
+   0
+  ],
+  "p": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "parity": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "q": [
+   0,
+   1,
+   0,
+   1
+  ]
+ }
+}
