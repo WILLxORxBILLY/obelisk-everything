@@ -1,0 +1,47 @@
+matched ../blueprint-dec21/evidence/archive.tsv
+matched core/smoke.log
+matched lean/checks.log
+matched lean/probe.log
+matched visual/audit.log
+Stripped build 1 matched 35 files byte for byte
+Stripped build 2 matched 35 files byte for byte
+Ordered comparisons from admitted guards [(2520, False, True), (44, True, False), (2520, False, False), (44, True, True)]
+Common stocks [(15, 67, 72, 75, 79), (36, 67, 96, 99, 100)] ordered installations 12
+Fixed calibration [(0, 1), (1, 1), (1, 2), (3, 1), (3, 2)] answer (36, 96, 67, 99, 100) cost 5 optimal subsets 24 universal cuts 19 one fewer Counter({10: 3135, 6: 426, 8: 270, 5: 45}) adaptive Counter({4: 8, 3: 4})
+E {'path': ((8, 5), (0, 1), (5, 1), (1, 2), (2, 6)), 'slots': [6, 1, 8, 5, 2], 'bank': (1, 96, 100, 8, 16, 99, 36, 128, 67), 'count': 6, 'total': 36}
+U {'path': ((8, 5), (5, 3), (3, 6), (0, 1), (5, 1)), 'slots': [6, 1, 8, 5, 3], 'bank': (14, 96, 11, 100, 16, 99, 36, 128, 67), 'count': 30, 'total': 448}
+Native one-probe closure 15 on both layouts
+Legal live classes 1 16 51 55 57 59 60
+End live classes 3 21 58 68 75 82 85
+GradeEnd live classes 12 42 65 73 78 83 85
+Edges 116 stationary 18 nodes 231 width [(128, 59), (132, 8), (135, 8), (160, 19), (163, 19), (164, 36), (195, 36), (196, 19), (199, 19), (228, 8)]
+Pop live classes 6 27 91 159 195 219 231
+Legal collision {'collision': [0, 2]} raw position repair [0, 2, 4, 5, 7] 3
+Prediction collision {'collision': [0, 2]} raw position repair [0, 1, 2, 3, 4, 6, 7] 8
+Full collision {'collision': [0, 2]} raw position repair [0, 1, 2, 3, 4, 6, 7] 8
+Inventory compiler 85 viable 6 dead complete 44 abstract symmetries ['ABCDE', 'ADCBE', 'CBADE', 'CDABE']
+Under progress on live proper signed cells 56 unique, 27 ambiguous
+legalFragments factors 820 with denial 328 [2, 17, 52, 56, 58, 60, 61] [2, 21, 96, 180, 262, 315, 328] left split ['B', 'D', 'A', 14, 33]
+signedFragments factors 820 with denial 453 [4, 22, 59, 69, 76, 83, 86] [4, 30, 121, 235, 350, 436, 453] left split ['B', 'D', 'A', 14, 43]
+reversibleFragments factors 820 with denial 821 None None left split None
+One-slot closure 2, both-slot closure 3. Decision applied on all nine pairs.
+Legal suffix cover = partition 60 selector maps 21233664
+Signed suffix cover = partition 85 selector maps 1528823808
+One response by grade 4 actual prefix menu degrees [(0, 44), (1, 150), (2, 31), (3, 6)]
+legalFragments intrinsic factors 327 nonzero products 2741 checks with zero 107584 locally compatible but dead 7418
+signedFragments intrinsic factors 452 nonzero products 3707 checks with zero 205209 locally compatible but dead 10704
+legalFragments distinct actions for root-admitted prefixes 60
+signedFragments distinct actions for root-admitted prefixes 85
+Joint permission fibres g {'forcedFalse': 20, 'forcedTrue': 4, 'free': 26}
+Joint permission fibres q {'forcedFalse': 309, 'forcedTrue': 116}
+Grade twins 3739 A conflicts 629 first (0, 2)
+Root-denied fragments B D separated by A _ B
+Grade key minimum [0, 1, 2, 3] ties 5
+Control native derive 47 outputs 10 inputs 36006 tree change 1163 shared change 1917 other
+Generated signed section [(6, 33), (9, 18), (105, 106), (151, 255)]
+704 restored runs, 231 prefix keys, 103 distinct grade-128 tags
+Matched the pinned service on 352 full signed executions and 6336 events
+One signed bank E proper 15 all demands 103
+One signed bank U proper 15 all demands 103
+Core requests 31 native sources 14 individual reversals 86
+PASS two independent builds and native, Core, Rust, Lean and atlas replay
