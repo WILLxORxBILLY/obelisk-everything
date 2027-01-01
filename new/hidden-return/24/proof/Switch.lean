@@ -93,3 +93,40 @@ theorem squeeze (r s d unit : Nat) (h : unit ≤ r+s+d) (k : s ≤ 3*d) :
 #print axioms square
 #print axioms squeeze
 end Switch
+namespace Switch
+variable {X : Type}
+/-- In the return proof, equal ranges give Q T = T. Factoring through T gives Q T = Q. -/
+theorem same_projection (T Q S : X → X)
+    (pt : ∀ x, T (T x) = T x) (pq : ∀ x, Q (Q x) = Q x)
+    (fact : ∀ x, Q x = S (T x)) (onto : ∀ x, ∃ y, Q y = T x) : Q = T := by
+  funext x
+  obtain ⟨y,h⟩ := onto x
+  calc
+    Q x = S (T x) := fact x
+    _ = S (T (T x)) := by rw [pt]
+    _ = Q (T x) := (fact _).symm
+    _ = Q (Q y) := by rw [h]
+    _ = Q y := pq y
+    _ = T x := h
+
+/-- Algebraic forward stability on the tuple, once secured, propagates to every power. -/
+theorem preserve (F : X → X) (V : X → Prop)
+    (step : ∀ x, V x → V (F x)) (x : X) (hx : V x) (n : Nat) :
+    V (Nat.repeat F n x) := by
+  induction n with
+  | zero => exact hx
+  | succ n ih => exact step _ ih
+
+/-- Boundary gain identity for integer shear blocks. -/
+theorem gain (a b c d x y u v : Int) :
+    u*(d*x+b*y)+v*(c*x+a*y)-(u*(a*x+b*y)+v*(c*x+d*y)) =
+    (d-a)*(u*x-v*y) := by grind
+
+theorem uniform_gap (p q u v err : Int)
+    (a : p-u ≤ err) (b : v-q ≤ err) (e : u = v) : p-q ≤ 2*err := by omega
+
+#print axioms same_projection
+#print axioms preserve
+#print axioms gain
+#print axioms uniform_gap
+end Switch
