@@ -132,3 +132,14 @@ Hard problem 1, the question left open at step 276 and in `Two.lean`: is a thing
 - **Both orders, or once?** D7 does not settle it: it asks for a stated choice, not for none. "Only those two" with decision 4 and "all of it" gives both orders (steps 51, 52), and then the minus comes. (The first version of this entry said that D7 decides it, and that "once" keeps the minus out. Both were too much.)
 - **Corrects round 47:** "nothing forces such a ring, or both orders" holds for residents that stay as they are, not for made things.
 - **Lincoln, own past and the lead (rechecked here: `new/own-past/replay.sh` ALL PASS; `Lead.no_minus_is_one_lead` checked independently on all 5,389 nonempty lawful sets of up to five acts, 250 without a minus, exactly the one-lead sets):** a thing's own past is not in it, so own step does not keep "only those two". No rule of the four keeps the native minus out. "No minus" holds exactly when all acts keep one lead; then each two meet once, and x or y comes first for good.
+## The witness that was there before (Jan 1, Pusey session, step 298)
+
+Referee of the joint frontier lane's `ORIGINAL-EIGHT-TERMINAL-WITNESS` at `236709c22`. Full text: `terminal-witness/README.md`; page `terminal-witness/ATLAS.html`; map `terminal-witness/PLATE-3-map.svg`; replay `terminal-witness/replay.sh`.
+- **The fork rule.** A closed product reads the calculation, times the signs put in at the acts that stand an odd number of times in the pasts of its things (`Fork.lean`: `reads`). So it tests only acts after the target's line has forked. The start things' signs drop out by themselves. This is the line between a prediction and a test.
+- **The page holds,** in all 44 histories with all signs on both rosters. Its 24 is sharp for the target 128, also if all is mixed.
+- **22 if the target may be chosen.** An axis can be the target's own child (99 from 67 and 32), so the second birth costs nothing extra.
+- **Turning a minus back takes two hits,** by a held thing of charge 1. Six is for axes only. So the worst case by hits is 26, not 30.
+- **Price for any size:** k independent patterns of signs need k more held things than the rank. The number of histories does not count.
+- **Strangers and old things:** a stranger of equal meaning and sign is never found out. An old thing is, just when the word foretells a minus.
+- **Two looks by one reader** in nine places carry the other line of the fork in the reader.
+- **Still supplied:** what binds the thing shown to the thing that was hit, and why a next act happens.

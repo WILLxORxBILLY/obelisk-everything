@@ -173,6 +173,8 @@ out=$(bash "$FW/primitive-closure/replay.sh" 2>&1); rc=$?
 report "primitive-closure/replay.sh (step 282: closure of one contact, odd rings, waiting, .obl and Lean if set)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(bash "$FW/nine-roles/replay.sh" 2>&1); rc=$?
 report "nine-roles/replay.sh (step 286: the length law, names and real signs, the 270 nine-role banks, .obl and Lean if set)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
+out=$(bash "$FW/terminal-witness/replay.sh" 2>&1); rc=$?
+report "terminal-witness/replay.sh (step 298: the fork rule, 22 and 24 actions, all signed runs, .obl and Lean if set)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 
 # 5. every quote from a local source must match word for word (Drive quotes have no local copy)
 (cd "$REPO" && python3 -I "$HERE/quote_check.py" "$WORK/extras" | head -1)
