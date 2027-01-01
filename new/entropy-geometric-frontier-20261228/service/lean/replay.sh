@@ -12,7 +12,7 @@ build=$(mktemp -d "$work/service40.XXXXXXXX")
 trap 'rm -rf -- "$build"' EXIT
 export LEAN_PATH="$build:$(lake env printenv LEAN_PATH)"
 cd "$build"
-cp "$gate/lean/Gate.lean" "$here"/{Terminal,Service}.lean .
+cp "$gate/lean/Gate.lean" "$here"/{Terminal,Service,Orbit}.lean .
 python3 -I - "$gate/centre.json" <<'PY'
 import json, sys, re, ast
 from pathlib import Path
@@ -27,7 +27,7 @@ index=[r[2] for r in p['phases']]
 assert len(index)==512 and [index.count(i) for i in range(16)]==literal('frequencies')==p['counts']
 print('Report 39 path order and 512-phase table match the literal fixtures')
 PY
-for f in Gate Terminal Service;do
+for f in Gate Terminal Service Orbit;do
     sha256sum "$f.lean"
     echo "lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o $f.olean $f.lean"
     lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$f.olean" "$f.lean" >"$f.log" || { cat "$f.log";exit 1; }

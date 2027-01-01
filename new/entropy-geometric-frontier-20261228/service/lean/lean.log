@@ -67,4 +67,13 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o S
 'Receipt.best_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Receipt.conditional_extrema' depends on axioms: [propext, Classical.choice, Quot.sound]
 24 theorems in Service
+b563aa0c1b3f64dc6d9b4c5d41c839191a43a23647a5b0329199c1fd2af7275c  Orbit.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Orbit.olean Orbit.lean
+'Orbit.invariant' depends on axioms: [propext, Quot.sound]
+'Orbit.repair' depends on axioms: [propext, Quot.sound]
+'Orbit.costs' depends on axioms: [propext, Quot.sound]
+'Orbit.both' depends on axioms: [propext, Quot.sound]
+'Orbit.inverse' depends on axioms: [propext, Quot.sound]
+'Orbit.reverse_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+6 theorems in Orbit
 exit 0

@@ -35,3 +35,5 @@ The last term is between zero and $4n$. Hence $e_n=o(n)$ iff the cumulative scor
 ## Rebuild contract
 
 Use Lean 4.36.0 with Mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. In the service directory set `MATHLIB` to the prepared checkout and run `bash lean/replay.sh | diff -u lean/lean.log -`. The build recompiles Report 39's 39 theorems, then checks 33 signed and 24 measurement and service theorems. No physical sample, witness integrity, clock, tie-breaking permission or compulsory service is inferred.
+
+[Orbit](Orbit.lean) adds six theorems. It uses the same sixteen literal frequencies and checks the invariant mask, equalization, 16 and 24 changes, sign totals in the disclosed plan and the inverse of a controlled swap. The final lemma formalizes the permutation step of the reverse-cycle argument from the pure-output support condition. The positive circulation and perturbation arguments are proved in Appendix J.
