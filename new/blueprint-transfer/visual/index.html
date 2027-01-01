@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · The reversible transfer</title>
+<style>
+:root{--n:#112e42;--g:#00655c;--skin:#eff4f4;--ink:#435d6c;--hair:#c8d7d9;--orange:#9b3713}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f6;font:16px/1.55 Arial,sans-serif;color:var(--n)}
+header{background:var(--n);color:white}
+main,.inner{max-width:1130px;width:94%;margin:auto}
+.inner,footer,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.inner{padding:14px 0;justify-content:space-between;text-transform:uppercase;font-weight:700;font-size:14px;letter-spacing:2.5px}
+.inner span{color:#9adaee}
+nav{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:18px auto}
+button,select{border:1px solid #afc2c6;border-radius:5px;color:inherit;background:white;font:600 15px Arial,sans-serif;min-height:38px;cursor:pointer;padding:7px 12px;max-width:100%}
+button:hover,select:hover{border-color:var(--g);background:#dcf2e9}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #407cd4;outline-offset:1px}
+button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+button:disabled{cursor:default;opacity:.55}
+nav button{min-width:0;border:0;background:#e3eaea;padding:7px 1px}
+nav small{font:14px monospace;margin-right:6px}
+h1{font:normal clamp(31px,4vw,47px)/1.1 Georgia,serif;margin:24px 0 10px;letter-spacing:-.03em}
+p{margin:0}
+.panel{background:#e4ebed;margin:16px 0;padding:12px 16px;border-radius:8px}
+label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px;font-weight:bold}
+.row+.row{margin-top:10px}
+.row[hidden],.group[hidden]{display:none}
+.row>.end{margin-left:auto}
+.grp{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+#step{accent-color:var(--g);flex:1;min-width:80px;display:block;width:100%;height:36px;cursor:ew-resize}
+#progress{font:600 15px monospace;color:var(--g);min-width:8ch}
+#pathbuttons{display:flex;gap:3px;align-items:stretch;width:100%}
+#pathbuttons button{min-width:0;flex:1;padding:3px 0;border:0;font:600 15px monospace;color:var(--n);background:#fff}
+#pathbuttons button.refuse{background:#ffebdf;color:var(--orange)}
+#pathbuttons button.hit{background:#d8f3e9;color:var(--g)}
+#pathbuttons button.prep{background:#d7e4ff;color:#244fa6}
+#pathbuttons button[aria-pressed=true]{background:var(--n);color:white}
+#key{color:var(--ink);font-size:14px;align-items:center}
+#key b{color:var(--n)}
+figure{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:8px;overflow:hidden;border:1px solid var(--hair);background:white}
+svg{display:block;width:100%;height:auto;min-width:0}
+svg+svg{border-left:1px solid var(--hair)}
+output{display:block;background:var(--n);color:white;padding:15px 18px;border-radius:6px;font-size:17px;font-weight:bold;margin:14px 0}
+#note{color:var(--ink);max-width:92ch}
+footer{justify-content:space-between;border-top:1px solid var(--hair);padding:17px 0 25px;margin-top:19px;color:var(--ink);font-size:14px}
+@media(max-width:1040px){nav{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:895px){main,.inner{max-width:620px}figure{display:block}svg+svg{border-left:0;border-top:1px solid var(--hair)}#pathbuttons{display:grid;grid-template-columns:repeat(10,1fr)}.row>.end{margin-left:0}}
+@media(max-width:490px){.inner{letter-spacing:1px}.inner span{font-size:12px}.panel{padding:9px 8px}.row{gap:6px}nav small{display:none}nav button{font-size:14px}.grp{gap:4px}button,select{padding:6px}button,select,label{font-size:14px}output{font-size:15px}#progress{min-width:6ch}h1{margin-top:15px}}
+@media(max-width:375px){nav{grid-template-columns:repeat(2,1fr)}nav small{display:inline}}
+@media print{nav,.panel,footer{display:none}figure{display:grid}}
+#calls{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}#calls button{padding:4px 1px;font:600 15px monospace;min-height:32px}#calls button.miss[aria-pressed=false]{color:var(--orange);background:#ffebdf}#decoded{font:600 15px monospace}#lookup{flex-wrap:wrap}#fault{max-width:170px} .row[hidden]{display:none} #history{font-family:monospace} @media(max-width:600px){#choose label,#options label{flex-grow:1;justify-content:space-between}} </style></head>
+<body><header><div class="inner">Obelisk / Blueprint 24 <span>Source and return</span></div></header>
+<main><nav id="menu" aria-label="Views"></nav>
+<h1 id="title">The reversible transfer</h1><p id="sub"></p>
+<section class="panel">
+<div id="choose" class="row">
+<label>Bank <select id="tag"><option>E</option><option>U</option></select></label>
+<label>Forward word <select id="history"></select></label>
+<div class="grp"><button id="abc">ABC</button><button id="cba">CBA</button></div>
+<label class="end">Late fault <select id="fault"></select></label>
+</div>
+<div class="row" id="frames">
+<div class="grp"><button id="prev" aria-label="Previous frame">←</button><span id="progress"></span><button id="next" aria-label="Next frame">→</button></div>
+<input type="range" id="step" min="0" max="38" aria-label="Review frame">
+<div class="grp" id="goto"></div></div>
+<div class="row" id="calls"></div>
+<div class="row" id="lookup">
+<label>Grade <select id="grade"></select></label>
+<label>Code <select id="code"></select></label>
+<button id="pop">Pop one letter</button><button id="terminal">Finish state</button>
+<button id="joint">Joint faults</button><span class="end" id="decoded"></span></div>
+<div class="row" id="challenge"><label>Delivery <select id="attack"></select></label></div>
+</section>
+<noscript>Use the print edition for eight static examples.</noscript>
+<figure id="fig"></figure>
+<output id="status" aria-live="polite"></output><p id="note"></p>
+<footer><span>Offline execution · Conditional custody · No physical sensor</span><div class="grp"><button id="reset">Reset</button><button id="continue">Next plate →</button></div></footer>
+</main><script>
+const table="id grade code q local j size parent letter hit sign\n0 128 0 0 0 0 1 -1 -1 0 0\n1 164 0 1 0 0 1 0 0 1 0\n2 128 1 2 1 0 1 1 0 1 0\n3 195 0 3 0 0 1 2 2 1 0\n4 163 1 4 0 1 2 3 1 1 1\n5 163 3 5 1 1 2 4 4 0 1\n6 195 2 6 1 1 3 5 1 1 0\n7 160 4 7 0 4 6 6 3 1 0\n8 195 16 8 2 12 14 7 3 1 0\n9 128 28 9 2 26 28 8 2 1 0\n10 160 7 10 1 1 2 3 3 1 0\n11 160 9 11 2 1 2 10 4 0 0\n12 195 20 12 3 2 3 11 3 1 0\n13 163 9 13 2 5 6 12 1 1 1\n14 195 9 8 2 5 14 13 1 1 0\n15 128 21 9 2 19 28 14 2 1 0\n16 196 0 14 0 0 1 1 1 1 0\n17 164 1 15 1 0 1 16 1 1 0\n18 128 30 16 3 0 1 17 0 1 0\n19 128 31 17 4 0 1 18 4 0 0\n20 195 3 6 1 2 3 19 2 1 0\n21 160 5 7 0 5 6 20 3 1 0\n22 195 17 8 2 13 14 21 3 1 0\n23 128 29 9 2 27 28 22 2 1 0\n24 199 0 18 0 0 1 17 3 1 0\n25 199 1 19 1 0 1 24 4 0 0\n26 132 2 20 0 2 3 25 2 1 1\n27 160 12 21 3 2 4 26 0 1 1\n28 195 27 22 4 6 8 27 3 1 1\n29 128 46 23 5 14 16 28 2 1 1\n30 199 4 24 2 2 6 26 2 1 0\n31 164 12 25 2 10 14 30 3 1 0\n32 128 12 9 2 10 28 31 0 1 0\n33 164 17 26 3 1 2 25 3 1 0\n34 128 49 27 6 1 2 33 0 1 0\n35 195 11 8 2 7 14 34 2 1 0\n36 128 23 9 2 21 28 35 2 1 0\n37 135 0 28 0 0 1 16 2 1 0\n38 163 10 29 3 0 1 37 0 1 0\n39 163 11 30 4 0 1 38 4 0 0\n40 195 29 31 5 0 1 39 1 1 1\n41 160 13 21 3 3 4 40 3 1 1\n42 195 28 22 4 7 8 41 3 1 1\n43 128 47 23 5 15 16 42 2 1 1\n44 196 2 32 1 1 2 37 2 1 0\n45 196 4 33 2 1 2 44 4 0 0\n46 164 20 34 4 2 3 45 1 1 0\n47 199 7 24 2 5 6 46 3 1 0\n48 164 15 25 2 13 14 47 3 1 0\n49 128 15 9 2 13 28 48 0 1 0\n50 228 1 35 0 1 2 37 3 1 0\n51 228 3 36 1 1 2 50 4 0 0\n52 132 5 37 1 2 3 51 1 1 0\n53 160 2 7 0 2 6 52 0 1 0\n54 195 14 8 2 10 14 53 3 1 0\n55 128 26 9 2 24 28 54 2 1 0\n56 199 10 38 3 2 4 52 2 1 1\n57 164 27 39 5 6 8 56 3 1 1\n58 128 38 23 5 6 16 57 0 1 1\n59 135 3 40 1 2 3 51 3 1 0\n60 163 14 41 5 2 4 59 0 1 0\n61 195 23 22 4 2 8 60 1 1 1\n62 128 42 23 5 10 16 61 2 1 1\n63 196 10 42 3 5 6 59 2 1 0\n64 164 9 25 2 7 14 63 1 1 0\n65 128 9 9 2 7 28 64 0 1 0\n66 199 12 43 4 0 1 1 3 1 0\n67 132 6 44 2 0 1 66 2 1 1\n68 160 14 45 4 0 1 67 0 1 1\n69 160 15 46 5 0 1 68 4 0 1\n70 195 30 47 6 0 1 69 3 1 1\n71 163 15 41 5 3 4 70 1 1 0\n72 195 24 22 4 3 8 71 1 1 1\n73 128 43 23 5 11 16 72 2 1 1\n74 228 4 48 2 0 2 67 1 1 1\n75 228 6 49 3 0 2 74 4 0 1\n76 132 0 20 0 0 3 75 1 1 1\n77 160 10 21 3 0 4 76 0 1 1\n78 195 25 22 4 4 8 77 3 1 1\n79 128 44 23 5 12 16 78 2 1 1\n80 199 2 24 2 0 6 76 2 1 0\n81 164 10 25 2 8 14 80 3 1 0\n82 128 10 9 2 8 28 81 0 1 0\n83 135 5 50 2 1 3 75 3 1 1\n84 163 5 13 2 1 6 83 0 1 1\n85 195 5 8 2 1 14 84 1 1 0\n86 128 17 9 2 15 28 85 2 1 0\n87 196 13 51 4 2 4 83 2 1 1\n88 164 23 39 5 2 8 87 1 1 1\n89 128 34 23 5 2 16 88 0 1 1\n90 199 13 52 5 0 2 67 2 1 0\n91 199 15 53 6 0 2 90 4 0 0\n92 164 30 54 6 1 3 91 3 1 0\n93 196 6 42 3 1 6 92 1 1 0\n94 164 5 25 2 3 14 93 1 1 0\n95 128 5 9 2 3 28 94 0 1 0\n96 164 32 55 7 0 1 66 3 1 0\n97 128 50 56 7 0 1 96 0 1 0\n98 128 51 57 8 0 1 97 4 0 0\n99 195 18 12 3 0 3 98 2 1 0\n100 163 7 13 2 3 6 99 1 1 1\n101 195 7 8 2 3 14 100 1 1 0\n102 128 19 9 2 17 28 101 2 1 0\n103 196 15 58 5 0 1 96 1 1 0\n104 196 16 59 6 0 1 103 4 0 0\n105 164 16 26 3 0 2 104 1 1 0\n106 128 48 27 6 0 2 105 0 1 0\n107 195 10 8 2 6 14 106 2 1 0\n108 128 22 9 2 20 28 107 2 1 0\n109 135 1 40 1 0 3 104 2 1 0\n110 163 12 41 5 0 4 109 0 1 0\n111 195 21 22 4 0 8 110 1 1 1\n112 128 40 23 5 8 16 111 2 1 1\n113 196 8 42 3 3 6 109 2 1 0\n114 164 7 25 2 5 14 113 1 1 0\n115 128 7 9 2 5 28 114 0 1 0\n116 195 31 60 7 0 1 0 2 1 0\n117 163 16 61 6 0 1 116 1 1 1\n118 135 7 62 3 0 1 117 0 1 1\n119 163 0 4 0 0 2 118 0 1 1\n120 163 2 5 1 0 2 119 4 0 1\n121 195 1 6 1 0 3 120 1 1 0\n122 160 3 7 0 3 6 121 3 1 0\n123 195 15 8 2 11 14 122 3 1 0\n124 128 27 9 2 25 28 123 2 1 0\n125 196 17 63 7 0 1 118 2 1 1\n126 196 18 64 8 0 1 125 4 0 1\n127 164 33 65 8 0 1 126 1 1 1\n128 199 11 38 3 3 4 127 3 1 1\n129 164 28 39 5 7 8 128 3 1 1\n130 128 39 23 5 7 16 129 0 1 1\n131 228 5 48 2 1 2 118 3 1 1\n132 228 7 49 3 1 2 131 4 0 1\n133 132 1 20 0 1 3 132 1 1 1\n134 160 11 21 3 1 4 133 0 1 1\n135 195 26 22 4 5 8 134 3 1 1\n136 128 45 23 5 13 16 135 2 1 1\n137 199 3 24 2 1 6 133 2 1 0\n138 164 11 25 2 9 14 137 3 1 0\n139 128 11 9 2 9 28 138 0 1 0\n140 135 6 50 2 2 3 132 3 1 1\n141 163 6 13 2 2 6 140 0 1 1\n142 195 6 8 2 2 14 141 1 1 0\n143 128 18 9 2 16 28 142 2 1 0\n144 196 14 51 4 3 4 140 2 1 1\n145 164 24 39 5 3 8 144 1 1 1\n146 128 35 23 5 3 16 145 0 1 1\n147 195 32 66 8 0 1 117 1 1 0\n148 128 52 67 9 0 1 147 2 1 0\n149 128 53 68 10 0 1 148 4 0 0\n150 164 18 34 4 0 3 149 0 1 0\n151 199 5 24 2 3 6 150 3 1 0\n152 164 13 25 2 11 14 151 3 1 0\n153 128 13 9 2 11 28 152 0 1 0\n154 160 16 69 6 0 1 147 3 1 0\n155 160 17 70 7 0 1 154 4 0 0\n156 132 3 37 1 0 3 155 0 1 0\n157 160 0 7 0 0 6 156 0 1 0\n158 195 12 8 2 8 14 157 3 1 0\n159 128 24 9 2 22 28 158 2 1 0\n160 199 8 38 3 0 4 156 2 1 1\n161 164 25 39 5 4 8 160 3 1 1\n162 128 36 23 5 4 16 161 0 1 1\n163 195 34 71 9 1 2 155 3 1 0\n164 128 55 72 11 1 2 163 2 1 0\n165 164 3 25 2 1 14 164 0 1 0\n166 128 3 9 2 1 28 165 0 1 0\n167 128 56 73 12 0 1 116 2 1 0\n168 164 34 74 9 0 1 167 0 1 0\n169 196 1 32 1 0 2 168 1 1 0\n170 196 3 33 2 0 2 169 4 0 0\n171 164 19 34 4 1 3 170 1 1 0\n172 199 6 24 2 4 6 171 3 1 0\n173 164 14 25 2 12 14 172 3 1 0\n174 128 14 9 2 12 28 173 0 1 0\n175 199 14 52 5 1 2 168 3 1 0\n176 199 16 53 6 1 2 175 4 0 0\n177 164 31 54 6 2 3 176 3 1 0\n178 196 7 42 3 2 6 177 1 1 0\n179 164 6 25 2 4 14 178 1 1 0\n180 128 6 9 2 4 28 179 0 1 0\n181 160 18 75 8 0 1 116 3 1 0\n182 132 7 76 3 0 1 181 0 1 0\n183 160 6 10 1 0 2 182 0 1 0\n184 160 8 11 2 0 2 183 4 0 0\n185 195 19 12 3 1 3 184 3 1 0\n186 163 8 13 2 4 6 185 1 1 1\n187 195 8 8 2 4 14 186 1 1 0\n188 128 20 9 2 18 28 187 2 1 0\n189 228 0 35 0 0 2 182 1 1 0\n190 228 2 36 1 0 2 189 4 0 0\n191 132 4 37 1 1 3 190 1 1 0\n192 160 1 7 0 1 6 191 0 1 0\n193 195 13 8 2 9 14 192 3 1 0\n194 128 25 9 2 23 28 193 2 1 0\n195 199 9 38 3 1 4 191 2 1 1\n196 164 26 39 5 5 8 195 3 1 1\n197 128 37 23 5 5 16 196 0 1 1\n198 135 2 40 1 1 3 190 3 1 0\n199 163 13 41 5 1 4 198 0 1 0\n200 195 22 22 4 1 8 199 1 1 1\n201 128 41 23 5 9 16 200 2 1 1\n202 196 9 42 3 4 6 198 2 1 0\n203 164 8 25 2 6 14 202 1 1 0\n204 128 8 9 2 6 28 203 0 1 0\n205 199 17 77 7 0 1 182 2 1 1\n206 199 18 78 8 0 1 205 4 0 1\n207 164 35 79 10 0 1 206 3 1 1\n208 196 11 51 4 0 4 207 1 1 1\n209 164 21 39 5 0 8 208 1 1 1\n210 128 32 23 5 0 16 209 0 1 1\n211 195 35 80 10 0 1 181 3 1 0\n212 163 17 81 7 0 1 211 1 1 1\n213 163 18 82 8 0 1 212 4 0 1\n214 135 4 50 2 0 3 213 0 1 1\n215 163 4 13 2 0 6 214 0 1 1\n216 195 4 8 2 0 14 215 1 1 0\n217 128 16 9 2 14 28 216 2 1 0\n218 196 12 51 4 1 4 214 2 1 1\n219 164 22 39 5 1 8 218 1 1 1\n220 128 33 23 5 1 16 219 0 1 1\n221 195 33 71 9 0 2 213 1 1 0\n222 128 54 72 11 0 2 221 2 1 0\n223 164 2 25 2 0 14 222 0 1 0\n224 128 2 9 2 0 28 223 0 1 0\n225 128 57 83 13 0 1 211 2 1 0\n226 128 58 84 14 0 1 225 4 0 0\n227 164 29 54 6 0 3 226 0 1 0\n228 196 5 42 3 0 6 227 1 1 0\n229 164 4 25 2 2 14 228 1 1 0\n230 128 4 9 2 2 28 229 0 1 0\n";
+const H=[36,67,96,99,100], standard=[36,96,67,99,100], names='ABCDE',
+      rows=[22,41,73,134,97,146,148,104], range=n=>Array.from({length:n},(_,i)=>i),
+      times=(n,f)=>range(n).map(f).join(''), equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b),
+      dot=(x,y)=>rows.reduce((p,r,i)=>p^((x>>i&1)*parity(y&r)),0),
+      rule=(b,i,j)=>dot(b[i],b[j]), gram=b=>b.map(a=>b.map(t=>dot(a,t))),
+      mask=(x,axes)=>axes.map(h=>dot(x,h)), wt=x=>mask(x,H).filter(Boolean).length,
+      signed=p=>p?'−':'+', compareWord=arr=>arr.join(''),
+      display=n=>n.toLocaleString('en-US');
+function parity(x){x^=x>>8;x^=x>>4;x^=x>>2;return (x^(x>>1))&1}
+function rank(bank){
+  let basis=Array(8).fill(0)
+  for(let x of bank)for(let j=7;j>=0&&x;j--)if(x>>j&1){
+    if(!basis[j]){basis[j]=x;break}
+    x^=basis[j]
+  }
+  return basis.filter(Boolean).length
+}
+function requireGate(q,msg){if(!q)throw Error(msg)}
+const pairs=[[6,33],[9,18],[105,106],[151,255]]
+function xz(v){return pairs.map(([p,q])=>2*dot(v,p)+dot(v,q))}
+function cross(u,v){
+  const a=xz(u),b=xz(v)
+  return a.reduce((s,w,i)=>s^((w>>1)&b[i]),0)
+}
+function site(v,phase){return signed(phase)+xz(v).map(k=>'IXZJ'[k]).join('')}
+// This JS reader independently checks the requested abstract binding contract.
+// A designated delivery and its exclusive authority are external inputs.
+function enumerate(){
+  let histories=[]
+  function walk(g=128,w='',sig=0,path=[128]){
+    if(w.length===4&&dot(g,100))return
+    if(w.length===8){
+      requireGate(g===128,'open history')
+      histories.push({w,sig,path,unique:new Set(w.slice(0,4)).size===4,
+        cuts:[2,6].map(k=>dot(16,path[k])),abcd:[2,6].flatMap(k=>[36,96].map(t=>dot(t,path[k])))})
+      return
+    }
+    for(let a of 'ABCD'){
+      let v=standard[names.indexOf(a)]
+      if(w.split(a).length>2||!dot(v,g))continue
+      walk(g^v,w+a,sig^([...w].filter(b=>b>a).length%2),[...path,g^v])
+    }
+  }
+  walk()
+  return histories
+}
+const histories=enumerate(), distinct=histories.filter(h=>h.unique)
+const first='ABCDDABC',otherRoute='ABCDDCBA', HN=standard
+function kernel(v){
+  let out=[]
+  for(let b=1;b<1<<v.length;b++)
+    if(!v.reduce((r,x,i)=>r^((b>>i&1)*x),0))out.push(b)
+  return out
+}
+function dependency(v){
+  let [k]=kernel(v),d=parity(k)
+  for(let i=0;i<v.length;i++)if(k>>i&1)for(let j=0;j<i;j++)if(k>>j&1)d^=dot(v[i],v[j])
+  return {k,d}
+}
+const ix=(a,i)=>a[i]??'·', role=j=>'R'+j,
+      wordOf=h=>h.w.slice(0,4)+' (E) '+h.w.slice(4),
+      each=(u,f)=>u.map(f).join(''),
+      prod=([x,a],[y,b])=>[x^y,a^b^cross(x,y)],
+      inv=([x,a])=>[x,a^cross(x,x)]
+// Load controller and derive the incoming tiling. Rollback takes only grade and code.
+const data=table.trim().split('\n'),heading=data.shift().trim().split(/\s+/),
+ nodes=data.map(line=>Object.fromEntries(line.trim().split(/\s+/).map((x,i)=>[heading[i],+x]))).sort((a,b)=>a.id-b.id),
+ lookup={},byGrade={},Q=[],outEdges=new Map()
+function findNode(grade,code){
+  let n=lookup[grade+':'+code];requireGate(n,'invalid packed code');return n
+}
+for(let n of nodes){
+  requireGate(!lookup[n.grade+':'+n.code],'duplicate')
+  lookup[n.grade+':'+n.code]=n
+  ;(byGrade[n.grade]??=[])[n.code]=n
+  let q=Q[n.q]??={id:n.q,grade:n.grade,size:n.size,sub:[],prev:{},next:{}}
+  requireGate(q.size===n.size&&q.grade===n.grade&&!q.sub[n.j],'inconsistent fibre')
+  q.sub[n.j]=n
+}
+for(let n of nodes)if(n.parent>=0){
+  let p=nodes[n.parent],q=Q[n.q],a=n.letter,edge={a,src:p.q,dst:q.id,offset:n.j-p.j,len:p.size,hit:n.hit}
+  requireGate(!q.prev[a]||equal(q.prev[a],edge),'reverse collision')
+  requireGate(!Q[p.q].next[a]||equal(Q[p.q].next[a],edge),'forward collision')
+  q.prev[a]=Q[p.q].next[a]=edge
+  outEdges.set([p.q,a].join('/'),edge)
+}
+function outgoing(grade,code,a){
+  const u=findNode(grade,code),e=Q[u.q].next[a]
+  return e?Q[e.dst].sub[e.offset+u.j]:null
+}
+function incoming(grade,code){
+  let n=findNode(grade,code)
+  if(!n.id)return null
+  const active=Object.values(Q[n.q].prev).filter(e=>e.offset<=n.j&&n.j<e.offset+e.len)
+  requireGate(active.length===1,'broken tiling')
+  const edge=active[0],source=Q[edge.src].sub[n.j-edge.offset]
+  return {edge,source}
+}
+function path(n){
+  let str=''
+  while(n.id){
+    let x=incoming(n.grade,n.code)
+    str=names[x.edge.a]+str;n=x.source
+    if(str.length>9)throw Error('cycle')
+  }
+  return str
+}
+const level=range(10).map(i=>nodes.filter(n=>path(n).length===i)),codes=Object.values(byGrade).sort((a,b)=>b.length-a.length)
+const faultNames=['Clean','Late X flip','W corruption','Both signs'],trials=['Genuine','Omission','Duplicate','Split','Equal copy','Full forgery']
+function trace({tag,history,fault,initialX=0}){
+  let held=tag==='U'?[14,13,11,7,16,32,64,128]:[1,2,4,8,16,32,64,128],
+      install=tag==='U'?[[8,5],[5,3],[3,6],[0,1],[5,1]]:[[8,5],[0,1],[5,1],[1,2],[2,6]],
+      h=histories.find(v=>v.w===history)
+  let v=held.slice(),z=v.map(()=>0),versions=z.slice(),g=gram(v),steps=[],cost=0,repairs=0,read=0,code=nodes[0].code
+  z[7]=initialX
+  const word=j=>[v[j],z[j]],save=()=>({after:v.slice(),ph:z.slice(),versions:versions.slice(),graph:g.map(t=>t.slice()),cost,repairs,read,code})
+  const entry=save()
+  function step(label,kind,i,j,action,l=-1,m=null){
+    let s={label,kind,i,j,l,m,before:save(),hit:g[i]?.[j]}
+    action(s)
+    requireGate(rank(v)===8&&equal(g,gram(v)),'drifting graph')
+    steps.push({...save(),...s})
+  }
+  function open(a,b){
+    const child=v.length,kind=child===8?'Open junction':'Hold witness'
+    step(kind,'open',a,b,s=>{
+      requireGate(s.hit===1,'positive opening')
+      let [x,u]=prod(word(a),word(b))
+      let row=g[a].map((r,i)=>r^g[b][i])
+      g.forEach((r,k)=>r.push(row[k]));row.push(0);g.push(row)
+      v.push(x);z.push(u);versions.push(1);cost++
+    })
+  }
+  function close(a,b){
+    let idx=v.length-1
+    step(idx===8?'Close junction':'Close witness','close',a,b,()=>{
+      requireGate(equal(prod(word(a),word(b)),word(idx)),'live parents')
+      v.pop();z.pop();versions.pop();g.pop();g.forEach(r=>r.pop());cost++
+    })
+  }
+  const slots=tag==='U'?[6,1,8,5,3]:[6,1,8,5,2],bank=()=>v.map((x,i)=>word(i))
+  function turn(i,j,kind,back=false,l=-1,dest=null){
+    const label=kind==='gate'?(back?'Undo ':'Send ')+names[l]:kind==='silent'?(back?'Undo silent':'Silent shear'):back?'Undo install':'Install'
+    step(label,kind,i,j,s=>{
+      s.back=back
+      if(dest)code=dest.code
+      if(kind==='silent')requireGate(!s.hit&&(dependency(v).k>>j&1),'silent support')
+      else if(!s.hit){
+        requireGate(l===4&&kind==='gate'&&dest.grade===v[j],'miss')
+        return
+      }
+      let [x,u]=prod(word(j),back?inv(word(i)):word(i))
+      if(dest)requireGate(dest.grade===x,'grade mismatch')
+      v[j]=x;z[j]=u;versions[j]++
+      for(let k=0;k<v.length;k++)if(k!==j){g[j][k]^=g[i][k];g[k][j]=g[j][k]}
+      cost++
+    },l)
+  }
+  open(0,1);turn(6,8,'silent')
+  for(let [a,b] of install)turn(a,b,'install')
+  requireGate(equal(slots.map(i=>v[i]),HN),'wrong residents')
+  const actor=slots[0],X=word(7),A=word(actor)
+  open(7,actor)
+  const W=word(9),installed=bank()
+  let early
+  step('Sample X','read',7,7,()=>{early=z[7];read++})
+  const start=steps.length,seq=h.w.slice(0,4)+'E'+h.w.slice(4)
+  for(let c of seq){
+    let l=names.indexOf(c),dest=outgoing(v[7],code,l)
+    requireGate(dest&&g[slots[l]][7]===dest.hit,'denied')
+    turn(slots[l],7,'gate',false,l,dest)
+  }
+  let gate=steps.slice(start),end=findNode(v[7],code),p=end.sign
+  requireGate(p===h.sig&&v[7]===128,'terminal')
+  step('Fault window','read',7,9,()=>{z[7]^=fault&1;z[9]^=fault>>1})
+  let rel,time,tx,w
+  const Y=word(7),R=word(9)
+  step('Read X and W','read',7,9,()=>{
+    const r=prod(prod(inv(R),Y),A);requireGate(!r[0],'central')
+    rel=r[1];time=early^z[7];read+=2
+    tx=p^time;w=rel^time
+  })
+  step('Apply repair','repair',7,9,()=>{z[7]^=tx;z[9]^=w;repairs+=tx+w})
+  const mid=steps.length
+  // The live return loop consumes no forward call list or saved snapshots.
+  for(let pred;(pred=incoming(v[7],code));){
+    const {source,edge}=pred
+    let l=edge.a
+    requireGate(g[slots[l]][7]===edge.hit,'bad inverse')
+    turn(slots[l],7,'gate',true,l,source)
+  }
+  const undo=steps.slice(mid)
+  requireGate(equal(bank(),installed),'return after ninth pop')
+  close(7,actor)
+  for(let [a,b] of install.slice().reverse())turn(a,b,'install',true)
+  turn(6,8,'silent',true);close(0,1)
+  requireGate(equal(held,v)&&equal(z,entry.ph)&&cost===32,'restore')
+  return {tag,h,entry,steps,slots,gate,undo,start,mid,seq,p,tx,w,rel,time,X,Y,W,R,A,installed,restored:bank()}
+}
+function defaults(key=0){return {tag:'E',history:first,key,fault:key===5?2:0,at:[14,14,18,18,14,20,38,9][key],attack:1,pick:null,expanded:0}}
+function current(o){
+  let r=trace(o),at=o.at,s=r.steps[at-1]||{...r.entry,before:r.entry,kind:'start',label:'Eight residents'},
+      focus=s.kind==='gate'?s:r.gate[Math.min(8,Math.max(0,at-r.start-1))],
+      dest=focus.back?focus.before:focus,
+      f=findNode(dest.after[7],dest.code),
+      n=o.pick!=null?nodes[o.pick]:f
+  return {...o,r,at,s,focus,n}
+}
+// Type, colour and paired panels follow the Blueprint 21 reading edition.
+const navy='#112e42', green='#00655c', orange='#9b3713', cobalt='#244fa6', ink='#435d6c', line='#c8d7d9',
+      mist='#eff4f4', blue='#e3edff', mint='#d8f3e9', peach='#ffebdf', white='#fff',
+      esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),
+      txt=(x,y,t,c=navy,size=17,w=500,a='start',font='Arial,sans-serif')=>
+       `<text x="${x}" y="${y}" fill="${c}" font-size="${size}" font-family="${font}" font-weight="${w}" text-anchor="${a}">${esc(t)}</text>`,
+      num=(x,y,t,c=navy,size=17,w=600,a='middle')=>txt(x,y,t,c,size,w,a,'DejaVu Sans Mono,monospace'),
+      label=(x,y,t,c=ink,s=15)=>txt(x,y,t,c,s,700,'middle'),
+      box=(x,y,w,h,c=mist,r=4,b='none',bw=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}" stroke="${b}" stroke-width="${bw}"/>`,
+      circle=(x,y,r,c,b='none',bw=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${b}" stroke-width="${bw}"/>`,
+      lineTo=(x,y,xx,yy,c=line,w=2)=>`<line x1="${x}" y1="${y}" x2="${xx}" y2="${yy}" stroke="${c}" stroke-width="${w}"/>`,
+      tile=(x,y,t,bg=mist,c=navy,w=48,h=32,s=17,b='none')=>box(x-w/2,y-h/2,w,h,bg,4,b,2)+num(x,y+s*.34,t,c,s),
+      head=(t,k='')=>txt(20,33,t,navy,20,700)+txt(520,33,k,green,15,700,'end')+box(20,48,500,1,line,0),
+      foot=(t,n,c=green)=>box(20,352,500,62,c===orange?peach:c===cobalt?blue:mint)+txt(35,377,t,c,17,700)+txt(35,399,n,navy,16),
+      col=(x,y,t)=>txt(x,y,t,ink,15,700),
+      plate=(t,s)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 432" role="img"><title>${esc(t)}</title>${box(0,0,540,432,white,0)}${s}</svg>`;
+const titleRow=(labels,xs,y=76)=>each(labels.split(' '),(x,k)=>label(xs[k],y,x))
+function bankView({r,s,at,mode}){
+  let xs=[46,117,191,269,359,461],b=s.before,
+      a=head('Live register',r.tag+' bank · '+s.after.length+' occupied')+titleRow('Role In Out Version Word Use',xs,72),
+      before=b.after,add=s.kind==='open',drop=s.kind==='close',end=Math.max(s.after.length,b.after.length)
+  for(let j=0;j<10;j++){
+    const y=96+26*j, birth=(add||drop)&&j===end-1, focus=j===s.i||j===s.j,
+      bg=birth?blue:focus?mint:j%2?mist:white,
+      t=birth?(add?'Bound':'Closed'):j===s.i?(add||drop?'Left':s.i===s.j||s.kind==='read'?'Target':'Actor'):j===s.j?(add||drop?'Right':'Target'):j===8?'Junction':j===9?'Witness':j===7?'Target':'·'
+    a+=box(20,y-17,500,25,bg)+num(46,y,'R'+j,ink,15)+num(117,y,ix(before,j),ink,15,400)+
+       num(191,y,ix(s.after,j),birth?cobalt:focus?green:navy,16)+num(269,y,ix(s.versions,j),ink,15)+
+       num(359,y,j>=s.after.length?'·':site(s.after[j],s.ph[j]),navy,15)+label(461,y,j>=end?'·':t,focus?green:ink)
+  }
+  a+=foot('Structural actions  '+s.cost+'    ·    repair  '+s.repairs+'    ·    sign reads  '+s.read,
+       s.kind==='silent'?'Authorized update despite a zero live bit.':'Grades and formal words appear separately.')
+  let q=head('Comparison after this step','Rank '+rank(s.after))
+  for(let i=0;i<10;i++){
+    const y=88+i*26
+    q+=num(36,y+5,i,ink,14)+num(66+26*i,67,i,ink,14)
+    for(let j=0;j<10;j++){
+      const v=s.graph[i]?.[j],x=66+26*j,on=v!==undefined,changed=v!==b.graph[i]?.[j]
+      q+=box(x-12,y-12,24,24,!on||i===j?white:v?navy:mist,3,changed?orange:line,changed?2:.5)
+      if(i!==j&&on)q+=num(x,y+5,v,v?white:ink,15,500)
+    }
+  }
+  let read=['read','repair','start'].includes(s.kind)||s.i===s.j
+  q+=txt(344,98,'Step '+at+' / '+r.steps.length,ink,15,700)+txt(344,128,s.label,navy,17,700)
+    +txt(344,171,'Incoming pair',ink,15,700)+num(344,199,read?'—':role(s.i)+'  ·  '+role(s.j),navy,18,700,'start')
+    +txt(344,234,'Live comparison',ink,15,700)+num(344,262,read?'—':s.hit,green,21,700,'start')
+    +box(344,291,17,17,white,2,orange,2)+txt(371,306,'Changed',ink,15)+
+    foot(at===2?"Silent pair   ·   3 ⊕ 64 = 67":"Every filled cell uses current grades.",at===2?"Actual mutation requires the supported write.":"Version counts grade writes in this display.")
+  return [a,q,s.label+" · "+s.after.length+" occupied roles. All current comparisons have rank eight."]
+}
+
+const gradeText=n=>n.grade+' / '+n.code,
+      field=(x,y,k,v,c=green)=>label(x,y,k)+num(x,y+30,v,c,19),
+      card=(x,y,w,h,t,v,color=green,bg=mint)=>box(x,y,w,h,bg,6)+txt(x+14,y+24,t,color,15,700)+txt(x+14,y+52,v,navy,19,700)
+function transfer({r,focus:f}){
+  const x=f.before,n=findNode(f.after[7],f.code),p=findNode(x.after[7],x.code),rev=f.back,
+        miss=!f.hit,mode=rev?'Pop':'Forward',c=miss?orange:green
+  let a=head('One occupied pair',mode+'  ·  '+names[f.l]),
+      b=head(rev?'Derive the prior actor':'Advance the record','Accepted event')
+  a+=card(20,68,235,74,'Actor '+names[f.l]+'   /   '+role(f.i),x.after[f.i]+'   '+site(x.after[f.i],x.ph[f.i]))
+    +card(270,68,250,74,'Recipient X   /   R7',x.after[7]+'   '+site(x.after[7],x.ph[7]),cobalt,blue)
+    +lineTo(136,142,213,200,green,2)+lineTo(398,142,326,200,cobalt,2)
+    +tile(270,200,'B = '+f.hit+'   '+(miss?'refuse':'apply'),miss?peach:mint,c,217,47)
+    +lineTo(270,224,270,263,c,2)
+    +card(89,263,362,70,'Returned X   /   R7',f.after[7]+'   '+site(f.after[7],f.ph[7]),cobalt,blue)
+    +foot('Held W    '+site(f.after[9],f.ph[9])+'    ·    grade 164','Check the ordered fork against the same A and X.')
+  b+=titleRow(['Input','Output'].join(' '),[291,449])
+  let rows=[['Grade',p.grade,n.grade],['Packed code',p.code,n.code],['Residual q',p.q,n.q],['Index j',p.j,n.j],['Fibre size',p.size,n.size]]
+  rows.forEach(([l,u,v],k)=>{
+    let y=109+k*36
+    b+=box(20,y-22,500,32,k===1?blue:(k%2?white:mist))+txt(32,y,l,ink,16,600)+num(291,y,u,ink)+num(449,y,v,k===1?cobalt:navy)
+  })
+  b+=box(22,273,496,57,navy)+txt(38,308,(rev?'Recovered':'Supplied')+' letter   '+names[f.l],white,17,600)+txt(504,308,'Guard   '+f.hit,white,17,600,'end')
+    +foot(miss?'Grade fixed. The code must change.':'A positive comparison changes the grade.',rev?'The inverse uses the current grade and packed code.':'The accepted edge and payload use the same pair.',c)
+  return [a,b,mode+' '+names[f.l]+'   ·   '+gradeText(p)+' → '+gradeText(n)+'   (grade / code). '+(miss?'A genuine refusal is a distinct event.':'The operator and code advance together.')]
+}
+function inverseView({n}){
+  const q=Q[n.q],pred=incoming(n.grade,n.code),edges=Object.values(q.prev).sort((a,b)=>a.offset-b.offset)
+  let a=head('Current grade and code','No incoming label'),
+      b=head('Incoming intervals','q'+n.q+'   ·   '+n.size+' possible')
+  a+=card(20,68,237,75,'Current grade',n.grade,cobalt,blue)+card(269,68,251,75,'Packed code',n.code)
+  a+=field(81,184,'Class','q'+n.q)+field(253,184,'Local class',n.local)+field(438,184,'Index j',n.j)
+  a+=lineTo(20,243,520,243)+col(30,279,'Recovered prefix')+num(30,317,path(n)||'∅',navy,23,600,'start')
+  a+=foot('Choose any valid (grade, code) above.','Step back repeatedly to recover the actual letters.')
+  let scale=474/n.size
+  for(let [k,e] of edges.entries()){
+    let selected=pred.edge===e,y=79+45*k,color=selected?green:ink
+    b+=box(20,y-19,500,36,selected?mint:mist)+tile(45,y,names[e.a],selected?green:ink,white,34,26,15)+num(151,y+6,'from q'+e.src,color,16)
+      +num(311,y+6,'['+e.offset+', '+(e.offset+e.len)+')',color,16)+num(462,y+6,e.len+' paths',color,15)
+    b+=box(33+scale*e.offset,238,scale*e.len-2,31,selected?green:line,2)
+  }
+  if(pred){
+    let u=pred.source,e=pred.edge
+    b+=num(33,298,0,ink,15)+num(507,298,n.size,ink,15)
+      +tile(33+scale*(n.j+.5),217,n.j,peach,orange,38,28)+lineTo(33+scale*(n.j+.5),230,33+scale*(n.j+.5),274,orange,3)
+      +num(269,328,'j′ = '+n.j+' − '+e.offset+' = '+u.j,navy,18)
+      +foot('Recover '+names[e.a]+'   ·   previous '+gradeText(u),'One interval contains j. Subtract its lower endpoint.')
+  }else b+=txt(270,201,'Root reached',green,28,700,'middle')+foot('There is no earlier event.','No out-of-range code is treated as the root.')
+  return [a,b,pred?'At '+gradeText(n)+', pop '+names[pred.edge.a]+' and recover '+gradeText(pred.source)+'.':'Initial state. There is no reverse label.']
+}
+function widthView({n,expanded}){
+  if(expanded)return hiddenView()
+  let a=head('Classes and prefixes','Across cuts'),b=head('All 231 live indices','By grade')
+  a+=titleRow('Cut Classes Prefixes',[40,391,475])
+  level.forEach((l,i)=>{
+    let cnt=new Set(l.map(x=>x.q)).size,y=94+25*i
+    a+=num(40,y+7,i,ink,15)+box(64,y-9,l.length*6.6,17,blue,0)+box(64,y-9,cnt*6.6,17,green,0)+num(391,y+7,cnt,green,16)+num(475,y+7,l.length,cobalt,16)
+  })
+  a+=foot('85 classes    ·    116 labelled edges','The full tree has 231 prefixes and 230 edges.')
+  b+=titleRow('Grade Codes',[50,489])
+  codes.forEach((l,i)=>{
+    let y=94+25*i
+    b+=num(50,y+7,l[0].grade,ink,15)+num(489,y+7,l.length,green,16)
+    for(let j=0;j<59;j++){
+      const p=l[j],focus=p&&p.id===n.id
+      b+=box(86+j*6.2,y-10,5.5,18,p?p.q===n.q?green:blue:mist,0)
+      if(focus)b+=box(86+j*6.2,y-12,5.5,22,orange,0)
+    }
+  })
+  b+=foot('Selected '+gradeText(n)+'   ·   green is q'+n.q,'Six bits cover the peak of 59 above grade 128.')
+  return [a,b,'Four local-class bits plus five index bits would overcharge by three bits. Grade and code together distinguish every prefix.']
+}
+function refusal({r,attack}){
+  let h=r.gate[4],x=h.after[7],d=h.before.code,f=h.code,
+      a=head('Same unsigned response','E on '+x),b=head('Which event commits?','Trusted service'),
+      details=[['The bound pair compares silently.','One pending call becomes consumed.'],['No E delivery occurred.','The suffix has no authorization.'],['One commit already consumed E.','The repeated demand must be rejected.'],['A detached path supplies the zero.','The occupied pair did not serve it.'],['The offered word and grade match.','The commissioned owner differs.'],['Every exposed field matches.','This defeats the source premise.']]
+  a+=titleRow('Offer Grade Sign Code Service',[84,204,276,355,460])
+  trials.forEach((name,i)=>{
+    let y=112+i*39,yes=i===0||i===2||i===5
+    a+=box(20,y-23,500,34,i===attack?peach:i%2?white:mist)+txt(34,y,name,navy,15,600)+num(204,y,x)+num(276,y,signed(h.ph[7]))+num(355,y,yes?f:d)+label(460,y,['Commit','Wait','Reject 2nd','Reject','Reject','Fooled'][i],i===0?green:orange)
+  })
+  a+=foot('The grade and sign remain unchanged.','A duplicate leaves the first accepted code intact.',orange)
+  b+=card(20,68,237,75,'Pending code',d,cobalt,blue)+card(270,68,250,75,'Committed code',f)
+  b+=txt(26,190,trials[attack],navy,26,700)+txt(26,232,details[attack][0],ink,18)+txt(26,262,details[attack][1],ink,18)
+    +num(270,318,'B(100, '+x+') = 0',orange,21)
+    +foot('Require an exclusive handoff.','A zero answer alone cannot identify who returned it.')
+  return [a,b,trials[attack]+'   ·   '+details[attack].join(' ')]
+}
+
+function witness({r,fault}){
+  const {X,A,W,Y,R,p,time,rel,tx,w}=r
+  let a=head('One fork, two comparisons',r.tag+' bank'),b=head('Two independent errors','p = '+p)
+  a+=lineTo(120,126,350,126,cobalt,2)+lineTo(120,126,232,230,green,2)+lineTo(120,310,232,230,green,2)+lineTo(232,230,397,230,green,2)
+  const node=(x,y,title,word,color)=>box(x-65,y-35,130,68,color===orange?peach:color===green?mint:blue)
+    +label(x,y-10,title,color,15)+num(x,y+16,site(...word),navy,18)
+  a+=node(117,108,'X  ·  128',X,cobalt)+node(117,299,'A  ·  36',A,green)
+    +node(230,214,'W  ·  164',W,green)+node(427,108,'Returned X',Y,tx?orange:cobalt)
+    +node(427,214,'Held W',R,w?orange:green)
+    +num(386,302,'W⁻¹ X′ A = '+signed(rel)+'1',navy,18)
+    +foot('Calibrated X change   '+time+'    ·    relation   '+rel,'A reference must be held apart from the moving X.')
+  b+=titleRow('X– W– Temporal Relative',[76,167,285,435])
+  for(let i=0;i<4;i++){
+    let t=i&1,s=i>>1,y=116+i*43
+    b+=box(20,y-24,500,38,i===fault?mint:mist)+num(76,y,t,t?orange:ink)+num(167,y,s,s?orange:ink)
+      +num(285,y,p^t)+num(435,y,p^t^s)
+  }
+  b+=num(270,284,'X– = p ⊕ temporal = '+tx,cobalt,18)+num(270,319,'W– = temporal ⊕ relative = '+w,green,18)
+    +foot('Before rollback, correct '+(tx&&w?'both signs':tx?'X only':w?'W only':'neither sign')+'.','Restore the faithful terminal X, including its order sign.')
+  return [a,b,'Formal minus bit '+p+'. '+faultNames[fault]+' gives temporal '+time+' and relative '+rel+'. A single relative test cannot locate the error.']
+}
+function ledger({r}){
+  let a=head('Working chronology','Action counts'),b=head('Record and readout','Distinct units'),
+      jobs=[['J open + silent + five turns',7],['W birth',1],['Forward hits',8],['Recovered inverse hits',8],['W close',1],['Return J and discharge',7]]
+  jobs.forEach(([t,n],i)=>{
+    const y=86+i*43
+    a+=txt(27,y,t,navy,16,600)+box(255,y-15,212,17,mist,2)+box(255,y-15,26.5*n,17,i<3?green:cobalt,2)+num(499,y,n)
+  })
+  a+=foot('32 structural actions   +   '+(r.tx+r.w)+' sign corrections','Also handle the refusal once in each direction.')
+  const items=[['Occupants','Eight roots, J and W'],['Code','Six bits above the live grade'],['Early X','One calibrated bit'],['Return','Late X and one relation sign'],['Inverse','Actor recovered from current code'],['Audit','Separate copies for replay only']]
+  items.forEach(([t,n],i)=>{
+    let y=83+i*44
+    b+=box(20,y-21,500,35,i%2?white:mist)+txt(32,y,t,green,16,700)+txt(160,y,n,ink,16)
+  })
+  b+=foot('Keep outputs outside the restored bank.','Joint faults can require 103 classes above one bank.')
+  return [a,b,'The eight original words and grades return exactly. A separately retained answer or transcript must still be accounted for.']
+}
+function proofView({r,at}){
+  let steps=[
+    ['Open J','produce and ordered enact','Attach','Retain the two actual parents.'],
+    ['3 → 67','other with 64, signed product','Write','Ordinary turn would stutter.'],
+    ['Install','Five positive turns, then XA','Fork','Hold the true child and early X.'],
+    ['Transfer','compare, turn, enact, index','Commit','Act on this pair once, even on zero.'],
+    ['Return','Read relation and X, repair','Reference','Use a stable sign convention.'],
+    ['Undo','Decode actor, invert, discharge','Custody','Hand back the restored roles.']]
+  let flow=at<=1?0:at===2?1:at<=9?2:at<=18?3:at<=21?4:5
+  let a=head('Calculation','Dictionary path'),b=head('Operational obligations','Trusted host')
+  steps.forEach(([t,d,q,n],j)=>{
+    const y=79+46*j
+    if(j<5)a+=lineTo(42,y,42,y+46,green)
+    a+=box(62,y-19,459,39,j===flow?blue:mist)+circle(42,y,14,j===flow?cobalt:green)+num(42,y+5,j+1,white,15)+
+       txt(74,y+5,t,j===flow?cobalt:navy,16,700)+txt(166,y+5,d,ink,15)
+    b+=box(20,y-19,500,39,j===flow?peach:mist)+txt(32,y+5,q,orange,15,700)+txt(161,y+5,n,ink,15)
+  })
+  a+=foot('One declared caller supplies forward letters.','The inverse recovers every letter from the live state.')
+  b+=foot('No physical activation follows from a grade.','These obligations are separate from the dictionary.',orange)
+  return [a,b,steps[flow][2]+' · '+steps[flow][3]]
+}
+const panels=[
+ ['transfer','Transfer','One event, two kinds of change','Compare the signed target and the continuation record at each transfer. The fifth request is a genuine miss.',transfer,
+  'A positive pair writes its product. A refusal changes only the continuation. Rollback derives the actor from the packed state. This mathematical execution assumes the host owns the actual endpoints.'],
+ ['bank','Bank','Eight original residents, restored','Inspect every ordered role, signed representative and live comparison from the opening through discharge.',bankView,
+  'Version here counts grade writes and births. Sign repair is shown separately. The silent shear requires a bound write. Display frames include fault and measurement windows and supply no clock to the controller.'],
+ ['index','Inverse','Recover a letter without a tape','Select a packed state and inspect the interval that identifies the predecessor and its actor.',inverseView,
+  'Each incoming edge owns exactly as many positions as its source has prefixes. A half-open interval includes its left endpoint. No previous actor, cutoff or history is supplied to this decoder.'],
+ ['width','Capacity','Where the six bits go','Green bars count continuation classes. Blue extents count actual prefixes, including the empty one. The right grid groups the same prefixes by grade.',widthView,
+  'Each of the 44 complete words is recoverable. The 59-state peak includes intermediate routes through grade 128. Joint faults allows unknown initial X with independent late X and W flips, and requires restoring that sign. Counts use no weighting or free clock.'],
+ ['refusal','Refusal','The receipt needs an owner','Compare alternative deliveries around E. Each can leave the same grade and sign. Service verdicts depend on exclusive endpoint custody.',refusal,
+  'A duplicate here means resubmitting E after it has committed once. Full forgery represents a source outside the trusted interface with all visible evidence copied. A stable witness alone cannot detect the substitution.'],
+ ['witness','Witness','Two reads locate two independent faults','Flip X or W after the last transfer. Their relative sign has only two outcomes. The earlier X sample and the returned X sign separate the four cases.',witness,
+  'Minus flags mark an independently injected central sign change. The fault window is after the genuine fork. The early sample, actor A and calibrated late observation must remain trusted.'],
+ ['ledger','Resources','What crosses the return boundary?','Count successful actions, refused transfers, sign correction, working memory and observed bits separately.',ledger,
+  'The 32 structural actions are for a full forward and inverse traversal. This includes eight additional inverse hits compared with direct central repair after a closed word. The six-bit route code plus the calibrated sample cover the 103 cases in the joint fault example. Custody, control and audit remain separate.'],
+ ['map','Map','From calculated values to occupied effects','The left path follows the declared calculation. The right identifies the host obligations at each connection.',proofView,
+  'The viewer runs independent arithmetic on the compiler table. It does not establish the origin of a real contact. A profile cannot be silently converted into an occupied port.']
+]
+const order=range(8)
+function draw(o){
+  const [key,label,title,sub,f,note]=panels[o.key],v=current(o),
+        [left,right,summary]=f(v), joined=plate(title+' · left',left)+plate(title+' · right',right)
+  return {key,label,title,sub,note,summary,joined,svg:plate(title,left+box(541,0,1,432,line,0)+'<g transform="translate(542 0)">'+right+'</g>').replace('0 0 540 432','0 0 1082 432')}
+}
+function plates(){return order.map(i=>draw(defaults(i)))}
+
+function hiddenView(){
+  let a=head('One identical signed bank','No cut supplied'),
+      b=head('Supplementary states','Unknown initial X')
+  for(let [i,[l,total]] of [['15 unfinished, including the empty prefix',15],['44 terminal words with initial sign +',44],['44 terminal words with initial sign −',44]].entries()){
+    let y=88+i*90
+    a+=txt(22,y,l,navy,17,600)
+    for(let j=0;j<total;j++)a+=box(23+j%22*22,y+11+20*Math.floor(j/22),18,17,[orange,green,cobalt][i],2)
+  }
+  a+=foot('15 + 44 + 44 = 103   ·   seven bits required','Each rectangle has a different prefix or restoration.')
+  b+=col(27,87,'At completion let u be the initial sign bit of X.')
+  b+=num(270,136,'X flip = u ⊕ p',green,20)+num(270,174,'W flip = u',green,20)
+  b+=txt(27,217,'Each terminal now looks like the positive start.',ink,17)+txt(27,247,'Neither final sign gives the initial orientation.',ink,17)
+  b+=box(20,273,500,56,navy)+txt(270,307,'6 packed bits  +  1 calibrated sample',white,19,700,'middle')
+  b+=foot('A flip of the baseline X also flips its child.','Require both actual prefix and correct initial signs.')
+  return [a,b,'With no independent stage, revision or transcript, 103 obligations share an identical signed bank. Seven supplementary bits attain the bit bound.']
+}
+const $=id=>document.getElementById(id),options=(items,value,lab)=>each(items,(t,i)=>'<option value="'+value(t,i)+'">'+lab(t,i)+'</option>'),
+ byIndex=(t,i)=>i,same=t=>t,click=(id,f)=>$(id).onclick=()=>{f();paint()},
+ change=(id,f)=>$(id).onchange=()=>{f($(id).value);paint()},
+ button=(id,t,s='')=>'<button id="'+id+'" '+s+'>'+t+'</button>',
+ show=(id,v)=>$(id).hidden=!v
+let o=defaults()
+$('menu').innerHTML=each(panels,([,label],i)=>button('tab'+i,'<small>0'+(i+1)+'</small>'+label))
+$('attack').innerHTML=options(trials,byIndex,same)
+$('history').innerHTML=options(histories,t=>t.w,t=>wordOf(t)+'  '+signed(t.sig))
+$('fault').innerHTML=options(faultNames,byIndex,same)
+$('grade').innerHTML=options(codes,l=>l[0].grade,l=>l[0].grade)
+const cuts={'Original':0,'Install':7,'E':14,'Read':20,'Pop':22,'Finish':38}
+$('goto').innerHTML=each(Object.keys(cuts),s=>button('go'+s,s))
+function goto(i){
+  let d=defaults(i)
+  if(i===1||i===7)d.at=o.at
+  o={...d,tag:o.tag,history:o.history,fault:o.fault,attack:o.attack}
+}
+function jump(j){
+  o.at=j;o.pick=null
+  if(o.key===0&&!(j>=10&&j<=18||j>=22&&j<=30))o.key=1
+}
+function paint(){
+  const q=draw(o),{r,n}=current(o),gate=o.key===0,
+  memory=[2,3].includes(o.key)
+  for(let x of ['title','sub','note'])$(x).textContent=q[x]
+  $('fig').innerHTML=q.joined;$('status').textContent=q.summary
+  order.forEach(i=>$('tab'+i).setAttribute('aria-pressed',i===o.key))
+  $('tag').value=o.tag;$('history').value=o.history
+  $('fault').value=o.fault;$('attack').value=o.attack
+  show('frames',[1,7].includes(o.key));show('calls',gate)
+  show('lookup',memory);show('challenge',o.key===4)
+  $("joint").style.display=o.key===3?"inline":"none";$("joint").setAttribute("aria-pressed",!!o.expanded)
+  show('choose',!memory)
+  $('fault').parentElement.hidden=![1,5,6].includes(o.key)
+  $('fault').parentElement.style.display=[1,5,6].includes(o.key)?'flex':'none'
+  $('progress').textContent=' '+o.at+' / '+r.steps.length
+  $('step').value=o.at;$('prev').disabled=!o.at;$('next').disabled=o.at===38
+  if(memory){
+    for(let el of [$("grade").parentElement,$("code").parentElement,$("pop"),$("terminal"),$("decoded")])el.style.display=o.expanded?"none":""
+    $('grade').value=n.grade
+    $('code').innerHTML=options(byGrade[n.grade],t=>t.code,t=>t.code)
+    $('code').value=n.code;$('pop').disabled=!n.id
+    $('decoded').textContent='Prefix   '+(path(n)||'∅')
+  }
+  if(gate){
+    $('calls').innerHTML=each([...r.gate,...r.undo],(s,i)=>{
+      let k=i<9?10+i:i+13
+      return button('call'+k,(i<9?'→ ':'← ')+names[s.l],'class="'+(s.hit?'hit':'miss')+'" aria-pressed="'+(o.at===k)+'" title="'+s.label+'"')
+    })
+    for(let i=0;i<9;i++)for(let j of [10+i,22+i])click('call'+j,()=>jump(j))
+  }
+}
+click("joint",()=>{o.expanded^=1;o.pick=null;o.at=18})
+click('pop',()=>{let n=current(o).n;o.pick=incoming(n.grade,n.code).source.id})
+click('terminal',()=>{o.pick=null;o.at=18})
+click('reset',()=>{o=defaults()})
+click('continue',()=>goto((o.key+1)%8))
+click('abc',()=>{o.history=first;o.pick=null})
+click('cba',()=>{o.history=otherRoute;o.pick=null})
+click('prev',()=>jump(o.at-1));click('next',()=>jump(o.at+1))
+for(let k in cuts)click('go'+k,()=>jump(cuts[k]))
+order.forEach(i=>click('tab'+i,()=>goto(i)))
+change('grade',k=>{o.pick=byGrade[k][0].id})
+change('code',k=>{o.pick=findNode(+$('grade').value,+k).id})
+for(let k of ['tag','history','fault','attack'])change(k,v=>{o[k]=['fault','attack'].includes(k)?+v:v;o.pick=null})
+$('step').oninput=()=>{jump(+$('step').value);paint()}
+paint()
+</script></body></html>
