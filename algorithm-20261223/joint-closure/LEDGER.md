@@ -117,7 +117,13 @@ Section 10's bill, counted in the pinned `Seam.obl`:
 - 88 comparisons, and 69 force and 53 coverage judgments;
 - its table is the ten-column form with the six residents. | derived | `r19_tape.py` |
 | E10 | Six fixed turns are necessary for the clean parity repair. This is checked exhaustively: of the 9,999,360 ordered bases of the displacement space, exactly 720 five-turn words give the clean transport, which also confirms the six sets without Blueprint's equality case. All 720 have parity mask 63 and none is even. | derived | `enum5.c`, `enum5_check.py` |
-| E11 | That seven turns are necessary for the full extension (the m + 2 case), and the three-product cost of the repaired count. | not rechecked (written proofs; an exhaustive six-turn search over 1,023⁶ words is out of reach) | open for this lane |
+| E11 | **Seven turns are necessary for the full extension** (the m + 2 case), checked exhaustively on all 1,024 inputs:
+- U = im(A − I) has 32 elements and is totally isotropic, and the transport's own parity is not identically zero.
+- 720 five-turn words give A, and none has even parity.
+- An even six-turn word has linear moved bits whose image is the whole even hyperplane, so all its actors lie in b₆ + U. A meet-in-the-middle search over all b₆ finds 22,320 six-turn words there that give A, all of odd parity.
+- The seven-turn word attains the bound.
+
+**The exact count circuit.** The bits of a five-bit count are (p, q + s, qs), with three products. The high bit has degree 4, and k shared products give degree at most k + 1, so three are necessary; the five moved bits are independent. The repaired count's digits (0, p+q+s, (p+q)(p+s)+p) again have a degree-4 high digit. | derived | `enum6.c`, `enum6_check.py`, `r19_tape.py` |
 
 ## F. Blueprint 20 (B20)
 
@@ -171,7 +177,7 @@ Section 10's bill, counted in the pinned `Seam.obl`:
 Nothing here stipulates a physical reference, an occurrence scheduler, a probability law or a Hilbert geometry. Where a reference or a record appears, it is marked **supplied**.
 
 **Open for this lane.**
-- E11 and F7: the m + 2 half of Report 19's parity repair, and Blueprint 20's measured emission prices.
+- F7: Blueprint 20's measured emission prices.
 - A signed structure that the fixtures themselves supply. Section K shows that resident uniformity leaves only two structures, and that neither makes the actual receipts valid parents.
 
 ## K. The native acceptance battery (second pass, Jan 1, 2027)

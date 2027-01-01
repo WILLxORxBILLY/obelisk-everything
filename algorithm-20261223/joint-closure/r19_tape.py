@@ -319,6 +319,25 @@ report("section 10 bill, counted in the pinned Seam.obl: 1,062,346 bytes; 30,730
        and [sum(sD[spi[j]][spi[i]] << j for j in range(10)) for i in range(10)] == cols10
        and [sum(sD[svi[k]][spi[i]] << i for i in range(10)) for k in range(6)] == [Jv(v) for v in (14, 13, 11, 7, 16, 32)])
 
+# ---- common audit: the exact binary count of five moved bits, and of the repaired count ----
+def anf_degree(tt, n):
+    c = list(tt)
+    for i in range(n):
+        for m in range(1 << n):
+            if m >> i & 1: c[m] ^= c[m ^ (1 << i)]
+    return max((bin(m).count('1') for m in range(1 << n) if c[m]), default=-1)
+def cnt_bits(a, b, c_, d_, e):
+    hh = a ^ b ^ c_; q = ((a ^ c_) & (b ^ c_)) ^ c_; pp = hh ^ d_ ^ e; ss = ((hh ^ e) & (d_ ^ e)) ^ e
+    return pp, q ^ ss, q & ss, q, ss
+ins = list(itertools.product((0, 1), repeat=5))
+formula_ok = all(a + b + c_ + d_ + e == cnt_bits(a, b, c_, d_, e)[0] + 2 * cnt_bits(a, b, c_, d_, e)[1] + 4 * cnt_bits(a, b, c_, d_, e)[2] for a, b, c_, d_, e in ins)
+tt = lambda f: [f(*[m >> i & 1 for i in range(5)]) for m in range(32)]
+high = tt(lambda *v: cnt_bits(*v)[2])
+rep_ok = all((lambda k, pp, q, ss: (k + k % 2) == 2 * (pp ^ q ^ ss) + 4 * (((pp ^ q) & (pp ^ ss)) ^ pp))(sum(v), cnt_bits(*v)[0], cnt_bits(*v)[3], cnt_bits(*v)[4]) for v in ins)
+high2 = tt(lambda *v: (lambda pp, q, ss: ((pp ^ q) & (pp ^ ss)) ^ pp)(cnt_bits(*v)[0], cnt_bits(*v)[3], cnt_bits(*v)[4]))
+report("common audit: with h = a+b+c, q = (a+c)(b+c)+c, p = h+d+e, s = (h+e)(d+e)+e the count of five bits is (p, q+s, qs), using three products; the high bit qs has algebraic degree 4 and a circuit with k shared products has degree at most k + 1, so three are necessary; the five moved bits are independent (all 32 trace words occur), so this applies to the actual count; the repaired count k + (k mod 2) has digits 0, p+q+s, (p+q)(p+s)+p, whose high digit again has degree 4 and three products",
+       formula_ok and anf_degree(high, 5) == 4 and len({trace(x, acts) for x in range(64)}) == 32 and rep_ok and anf_degree(high2, 5) == 4)
+
 # ---- section 11: reversal of the issuance order ----
 starts = X
 def trace(order, x):
