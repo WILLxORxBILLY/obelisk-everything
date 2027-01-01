@@ -1,0 +1,46 @@
+Python 3.12.14
+Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
+14.2.0
+'ForceDiscovery.forced_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForceDiscovery.full_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+{
+  "medians": {
+    "first": {
+      "wall": 0.091468091,
+      "cpu": 0.09723499999999988,
+      "problem": 0.015403305999825534,
+      "find": 0.0007617239998580771,
+      "stops": 0.0073177559997930075,
+      "verify": 0.031243240000549122
+    },
+    "discover": {
+      "wall": 0.979898563,
+      "cpu": 0.9817110000000002,
+      "controls": 0.010626760000377544,
+      "source": 0.011813123999672825,
+      "discovery": 0.108169318000364,
+      "verification": 0.7373299609998867,
+      "aux": 0.08157914499952312,
+      "total": 0.9510356790005972
+    },
+    "decoder": {
+      "wall": 0.167784932,
+      "cpu": 0.17305100000000007
+    },
+    "benchmark": {
+      "wall": 5.726323925,
+      "cpu": 5.720980999999999
+    }
+  },
+  "eval_ns": {
+    "base": 171.353505,
+    "candidate": 295.097326,
+    "negative": 1.424996,
+    "prior": 366.861755,
+    "shortbit": 1.408428,
+    "table": 1.385391
+  },
+  "decoderBreakEvenCalls": 987156
+}
+Verified 440 cancellations and 522753 unordered pairs, 12 nonfree hits in 4 planes, seconds 0.09430435800004489
+All deterministic artefacts match.
