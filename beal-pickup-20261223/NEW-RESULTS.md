@@ -3563,8 +3563,11 @@ bound is 2m − 1 for m ≤ 4 and 2m for every m ≥ 5, by the test function F(j
 **What is and is not connected.** The parity term d comes from the eigenvalue near −1/2, a sign-alternating mode of J. It
 makes the first detectable crossing depend on the phase of t against m, at the cost of one extra count for even m. In
 section 46 the readout at the cube root ω sees the class imbalance only to depth ⌈J/2⌉. Both are phase readouts of limited
-resolution. This is a parallel between the two problems, not a derived relation between them. No link to the
-minimum-memory quarter turn (B14) or to entropy-rate stability is derived here. Still open: the exact minimum number of
+resolution. This is a parallel between the two problems, not a derived relation between them. The link from the same two spectral
+signs to what a selector must carry is the Codex lane's (commit `ef1eaedc0`, `beal/Memory.md` and `beal/predictive/`):
+every exact selector needs at least 3m/4 − O(log m) counts, and it has a predictive-clock and stability analysis. This
+section adds no link of its own to the minimum-memory quarter turn (B14) or to entropy-rate stability, and it does not run
+the native algorithm (§4.1) on these results. Still open: the exact minimum number of
 counts (the Codex lane brackets it between 3m/4 − O(log m) and m + 1), and a Lean proof of any part of F18 attainment.
 
 ## 6. What is still open after this pass
