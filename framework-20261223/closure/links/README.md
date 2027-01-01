@@ -16,7 +16,7 @@ All about lengths is in the added formulation. Whether to keep that is Billy's t
 
 1. **It is not derived, and there is a countermodel at every length.** Let all things be next to all, and put the lengths as a row. Then each link of lengths *is* a comparing link, and `by_acts` holds. Yet one act joins the two ends of the row. [Lean: `premise_not_enough`; .obl: G3]
 2. **So the sentence points the wrong way.** What is needed is the other way round: **each comparing link is short in lengths.** And that is not a further demand. For one act it is H-near itself, said in other words. [Lean: `near_iff_short`]
-3. **So the least gap rests on three demands, not four.** But the third, H-near, has no ground in the speed limit alone. What I said in run 76 is withdrawn in that form.
+3. **So the least gap rests on three demands, and no fourth about links.** But the third, H-near, has no ground in the speed limit alone. To give it one, "new lengths are settled by acts" must be added, and that is not derived (the framework session asks to count it by name). What I said in run 76 is withdrawn in that form.
 4. **What decides it is who still acts after a cut.**
    - If all that ever stood at a place still acts, five acts bring news over any distance, however many cuts there were. H-near fails for every fixed number of acts.
    - If only what stands there now acts, one act is one new link. H-near holds. [Lean: `link_for_act`, `five_links`; Program]
@@ -77,16 +77,18 @@ If in addition all that is made acts as well, then whatever is linked gets near 
 **H-now:** only what stands at a place now acts. With it, and with lengths settled by acts, H-near follows with one new link for each act.
 
 - H-now does not go against "things are kept". What stood there before can stay in the record. It only acts no more.
-- **It goes against "only those two".** s and t are other. To say that they do not act, the law must see that s was turned since. That is not in the two. [Mine] Lincoln found the same for a thing's own past (`../../SHARED.md`, own past).
+- **Where the makers stay, it goes against "only those two".** s and t are other. To say that they do not act, the law must see that s was turned since. That is not in the two. [Mine] Lincoln found the same for a thing's own past (`../../SHARED.md`, own past).
+- **Where a turn writes over its target, it costs nothing of that kind** (found by the framework session, from Pusey's step 290). Then s is gone after the turn, and it can not act. But then things are not kept. The bare register only builds, so writing over is an addition that needs its own reason (`CHAIN.md`, step 83).
 
-So there are two ways to have H-near, and both are paid for:
+So there are three ways to have H-near, and each is paid for:
 
 | | What is assumed | What it costs |
 |---|---|---|
 | H-near as it is | what is settled here does not go by what is told far away | a demand with no ground yet |
 | H-now, and lengths are settled by acts | only what stands there now acts | "only those two", for what stood there before |
+| Writing over, and lengths are settled by acts | a turn puts the new thing in place of the old one | "things are kept" |
 
-Nothing in the register picks one of them. I do not pick either.
+Nothing in the register that I found picks one of them. I do not pick either.
 
 ## 5. What is not shown
 
