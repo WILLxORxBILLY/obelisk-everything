@@ -90,6 +90,20 @@ So there are three ways to have H-near, and each is paid for:
 
 Nothing in the register that I found picks one of them. I do not pick either.
 
+**Two ways that do not help** (added Jan 1, later; the first was asked by the framework session). [Program: `past.lean`, five cuts]
+
+- **A fixed order of the acts inside a round.** Then an old thing may have met all old things before the cut. But each cut brings new things that it is other to. What stood first at an end is other to three of the newest things after each cut tried, and two of them were not made from it. So it is not done.
+- **"No thing acts with what it was made from."** That makes the way from end to end longer: 2n − 1 acts after n cuts, and not five. But from a place near the middle two acts still cross a third of the whole row, and three acts two thirds, after each cut tried.
+
+| Cuts | New links | Farthest in two acts | In three acts |
+|---|---|---|---|
+| 2 | 9 | 4 | 7 |
+| 3 | 27 | 10 | 19 |
+| 4 | 81 | 28 | 55 |
+| 5 | 243 | 82 | 163 |
+
+So only what takes old things out of play gives H-near.
+
 ## 5. What is not shown
 
 - That new lengths are settled by acts at all.
@@ -114,5 +128,6 @@ Run 77 left one thing open: how far may a near rule reach? Here each end of each
 | `Links.lean`, `Links.log` | Sections 1 to 3 |
 | `G3.obl`, `links_obl.awk` | The cut by turns, and the countermodel |
 | `kept.lean`, `kept.log` | The table of section 3 |
+| `past.lean`, `past.log` | The two ways in section 4 that do not help |
 | `ways.js`, `page.mjs`, `atlas.src.html`, `atlas.html`, `PLATE-8-links.svg`, `check_page.mjs` | Page and plate |
 | `replay.sh`, `SHA256SUMS` | The replay |

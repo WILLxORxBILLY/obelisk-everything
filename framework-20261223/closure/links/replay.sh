@@ -11,8 +11,9 @@ if NODE_PATH="${NODE_PATH:-$(npm root -g 2>/dev/null)}" node -e 'require("playwr
 if [ -n "${OBL:-}" ]; then F=G3.obl; "$OBL" run $F > "$T/o.json" 2>&1; grep -q '"all_satisfied": *true' "$T/o.json" || bad "$F not satisfied"
   n=$(grep -cE '^(prove|refute) ' $F); b=0; for k in $(seq 1 "$n"); do awk -v k="$k" '/^(prove|refute) /{c++; if(c==k){ if($1=="prove") sub(/^prove/,"refute"); else sub(/^refute/,"prove")}} {print}' $F > "$T/flip.obl"; "$OBL" run "$T/flip.obl" > "$T/f.json" 2>/dev/null; [ "$(grep -o '"satisfied": *false' "$T/f.json" | wc -l)" = 1 ] || b=$((b+1)); done
   [ "$b" = 0 ] && ok "$F: $n judgments satisfied, each turned round alone is refused" || bad "$F: $b"; else echo "skip .obl (set OBL)"; fi
-if [ -n "${LEAN_BIN:-}" ]; then export PATH="$LEAN_BIN:$PATH"; ulimit -s unlimited; cp kept.lean Links.lean "$T/"
+if [ -n "${LEAN_BIN:-}" ]; then export PATH="$LEAN_BIN:$PATH"; ulimit -s unlimited; cp kept.lean past.lean Links.lean "$T/"
   (cd "$T" && lean -c k.c kept.lean > /dev/null && leanc -O3 k.c -o kept.bin && ./kept.bin 7 > kept.log); same "$T/kept.log" kept.log "kept.log"
+  (cd "$T" && lean -c q.c past.lean > /dev/null < /dev/null && leanc -O3 q.c -o past.bin && ./past.bin 5 | sed 's/, by \[.*clashes/; clashes/' > past.log); same "$T/past.log" past.log "past.log"
   P="${SPEED:-$D/../../checks/EllisSpeed.lean}"
   if [ -n "${MATHPROJ:-}" ] && [ -f "$P" ]; then export LEAN_PATH="$(cd "$MATHPROJ" && lake env printenv LEAN_PATH | sed "s#\./\./#$MATHPROJ/#g"):$T"; cp "$P" "$T/Speed.lean"
     (cd "$T" && lean -o Speed.olean Speed.lean > /dev/null && (lean Links.lean; echo "exit $?") > Links.log 2>&1); same "$T/Links.log" Links.log "Links.lean compiles on run 15's file, axioms as logged"; else echo "skip the proofs (set MATHPROJ; needs checks/EllisSpeed.lean)"; fi
