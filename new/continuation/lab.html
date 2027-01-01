@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which relations survive? · Obelisk</title>
+<style>
+:root{color-scheme:light;--fg:#103143;--muted:#496873;--sea:#007874;--warm:#b44a22;--rule:#cadae0;--blue:#22456b;--paper:#f5f8f7}
+*{box-sizing:border-box}body{margin:0;color:var(--fg);background:var(--paper);font:15px/1.48 'Open Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header{max-width:1480px;margin:auto;padding:0 clamp(16px,4vw,70px)}
+header,.row,nav,.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{padding-top:19px;padding-bottom:13px;justify-content:space-between}
+strong,button,b,th{font-weight:650}
+label,.small,small,output{font:12px/1.5 'DejaVu Sans Mono',monospace;color:var(--muted)}
+label,.small,small{letter-spacing:.055em;text-transform:uppercase}
+.logo{letter-spacing:.2em;font:700 15px monospace}.logo span{margin-left:13px;color:var(--sea);font-size:11px}
+button,select{cursor:pointer;padding:7px 12px;font:600 13px system-ui;background:white;border:1px solid var(--rule);color:inherit;border-radius:5px}button:hover,select:hover{border-color:var(--sea)}button[aria-pressed=true]{background:var(--sea);color:white}
+nav{border-bottom:1px solid var(--rule);flex-wrap:nowrap;overflow:auto;gap:4px}
+nav button{padding:13px 15px;border:none;white-space:nowrap;background:transparent;border-radius:0}
+nav button[aria-pressed=true]{background:transparent;color:var(--sea);box-shadow:inset 0 -3px var(--sea)}
+h1{margin:22px 0 3px;font:400 clamp(30px,3.3vw,49px)/1.12 Georgia,serif;letter-spacing:-.02em}
+h2{font:400 26px/1.18 Georgia,serif;margin:7px 0 15px}p{margin:5px 0 12px;color:var(--muted)}
+#lead{font-size:16px;max-width:106ch;margin-bottom:22px}
+#view{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(314px,1fr);gap:15px;align-items:start}
+article,aside{border:1px solid var(--rule);border-radius:10px;min-width:0;background:white;overflow:hidden}
+aside{padding:22px}aside p{font-size:14px}
+#board{background:#0e2533;min-height:230px;position:relative;display:flex;align-items:center}
+#board svg{width:100%;height:auto;display:block;cursor:grab;touch-action:none}
+#board svg:active{cursor:grabbing}
+#legend{background:#0e2533;padding:8px 18px 15px;color:#bbd7e1;font-size:12px;line-height:1.5}
+#board svg text{font-family:'DejaVu Sans Mono',monospace}#set{padding:13px 15px}
+input{accent-color:var(--sea);width:100%}#scrub{display:grid;grid-template-columns:auto auto 1fr auto auto;align-items:center;gap:9px;padding:12px 15px;border-bottom:1px solid var(--rule)}
+output{min-width:61px;text-align:right}table{width:100%;font-size:13px;border-collapse:collapse;margin:12px 0}td,th{padding:7px 4px;text-align:left;border-bottom:1px solid #e0e9eb}th{color:var(--muted);font-size:12px}
+.note{background:#e6f3f1;padding:12px;border-left:3px solid var(--sea);margin:14px 0;font-size:14px}
+.stat{font:500 34px/1.2 monospace;color:var(--sea);letter-spacing:-.035em}
+#more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:20px 0;padding:20px 0;border-top:1px solid var(--rule)}
+#more p{font-size:14px}#more small{color:var(--sea)}footer{border-top:1px solid var(--rule);padding:14px 0 26px;display:flex;justify-content:space-between;color:var(--muted);font-size:12px;flex-wrap:wrap;gap:8px}
+[hidden]{display:none!important}.printonly{display:none}
+@media(max-width:880px){#view,#more{grid-template-columns:1fr}#more{gap:11px}aside{padding:16px}#lead{font-size:14px}.logo span{display:none}#scrub{padding:10px 8px;gap:5px}#scrub button{padding:6px 9px}nav button{padding:13px 10px}#board{min-height:unset}output{font-size:11px;min-width:48px}header button{font-size:12px;padding:5px 8px}}
+@media print{@page{size:1250px 1060px;margin:0}*{print-color-adjust:exact}body{background:white}header,main{padding-left:48px;padding-right:48px}header{padding-top:29px}#view{grid-template-columns:1.8fr 1fr}#more{margin:17px 0 4px;padding:14px 0 0}#more p{font-size:13px}#more small{font-size:11px}#lead{margin-bottom:15px}h1{font-size:41px}nav,.tools,#scrub,#set,button,select,input{display:none!important}.printonly{display:block}aside{padding:20px}footer{padding-top:10px}}
+</style>
+<header><div class="logo">OBELISK<span>CONTINUATION  /  03</span></div><div class="tools"><button id="reset">Reset angle</button><button id="save">Export SVG</button></div><small id="plate" class="printonly"></small></header>
+<main>
+<nav id="tabs"></nav><h1 id="title"></h1><p id="lead"></p>
+<div id="view"><article><div id="board"></div><div id="legend"></div><div id="scrub"><button id="play">Play</button><button aria-label="Previous" id="prev">−</button><input type="range" min="0" id="slider" aria-label="Step"><button aria-label="Next" id="next">+</button><output id="at"></output></div><div class="row" id="set"></div></article>
+<aside><small id="sub"></small><h2 id="question"></h2><div id="facts"></div></aside></div>
+<div id="more"></div><footer><b>OBELISK &nbsp; / &nbsp; REVIEW CODEX SESSIONS</b><span>Input 3301c195 &nbsp; · &nbsp; F₂ &nbsp; · &nbsp; Diagram coordinates are illustrative</span></footer></main>
+<script>
+const D=DATA_HERE, $=s=>document.getElementById(s), put=(id,s)=>$(id).innerHTML=s
+const ink='#e7f3fa',sub='#9bbdce',sea='#5ae0ce',sun='#ffab69',violet='#beacff',muted='#416377',bg='#0e2533'
+let page=0,t=6,n=7,limit=6,bank='E8',k=4,theta=0,tilt=.18,play=0,mode=0,config=0,show=true
+const range=n=>Array.from({length:n},(_,i)=>i),clone=a=>[...a],bit=(M,i,j)=>M[i]>>j&1, pairs=n=>range(n).flatMap(i=>range(i).map(j=>[j,i])),number=n=>n.toLocaleString('en-US')
+const box=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>'
+const label=(x,y,s,c=ink,f=14,a='middle')=>'<text x="'+x+'" y="'+y+'" font-family="monospace" font-size="'+f+'" fill="'+c+'" text-anchor="'+a+'">'+s+'</text>'
+const line=(x,y,u,v,c,w=2,opacity=1)=>'<line stroke-linecap="round" x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+opacity+'"/>'
+const circle=(x,y,r,c,s='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="1.7"/>'
+const table=(h,r)=>'<table><thead><tr>'+h.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+r.map(a=>'<tr>'+a.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const note=s=>'<div class="note">'+s+'</div>',stat=s=>'<div class="stat">'+s+'</div>',p=s=>'<p>'+s+'</p>'
+function text(title,lead,question,legend,facts,notes){
+ put('title',title);put('lead',lead);put('question',question);put('facts',facts);put('legend',legend)
+ put('more',notes.map((v,i)=>'<div><small>'+['01  /  Observation','02  /  Deduction','03  /  Limit'][i]+'</small>'+p(v)+'</div>').join(''))
+}
+function graph(n,edges){let M=range(n).map(()=>0);for(let [i,j] of edges){M[i]|=1<<j;M[j]|=1<<i}return M}
+function act(M,[i,j]){let A=clone(M);if(bit(M,i,j))for(let r=0;r<M.length;r++)if(r!==j&&bit(M,i,r)){A[j]^=1<<r;A[r]^=1<<j}return A}
+const run=(M,w)=>w.reduce(act,M),tap=M=>bit(M,0,1),seq=w=>w.map(a=>a.join('→')).join('  ')
+function matrix(M,x,y,h){
+ let s=h/M.length,a=''
+ for(let i in M)for(let j in M){let b=bit(M,+i,+j);a+=box(x+j*s,y+i*s,s-2,s-2,b?sea:'#203d4e',2)
+ if(s>17)a+=label(x+j*s+s*.46,y+i*s+s*.67,b,b?bg:sub,12)}
+ return a
+}
+function net(M,x,y,r,hot=[],shown=true){
+ let N=M.length,pts=range(N).map(i=>{
+   let a=2*Math.PI*i/N-1.571-.5*Math.PI/N+theta
+   let h=Math.sin(a)*r,z=(i%2-.5)*r*.6
+   return [x+Math.cos(a)*r,y+h*Math.cos(tilt)-z*Math.sin(tilt),z*Math.cos(tilt)+h*Math.sin(tilt)]})
+ let u=''
+ for(let [i,j] of pairs(N)){
+  let on=bit(M,i,j);if(!on||(!shown&&j!==1))continue
+  let a=pts[i],b=pts[j]
+  u+=line(a[0],a[1],b[0],b[1],j===1?sun:sea,j===1?5:2.6,.87)
+ }
+ for(let i of range(N).sort((a,b)=>pts[a][2]-pts[b][2])){
+   let [a,b,z]=pts[i],d=13+z/75,c=i===hot[0]?violet:i===hot[1]?sun:i<2?ink:sub
+   u+=circle(a,b,d+3,bg)+circle(a,b,d,'#1b374a',c)+label(a,b+5,i,c,15)
+ }
+ return u
+}
+function scene(body){
+ put('board','<svg role="img" aria-label="'+$('title').textContent+'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430">'+box(0,0,760,430,bg)+body+'</svg>')
+}
+function button(name,f,active){
+ let b=document.createElement('button');b.textContent=name;b.onclick=()=>{stop();f();update()}
+ if(active!==undefined)b.setAttribute('aria-pressed',active);$('set').append(b)
+}
+function tail(){
+ limit=n-1;t=Math.min(t,limit)
+ const w=[...range(n-3).map(i=>[i+2,1]),[1,0],[n-1,0]]
+ let m=[n,n-1].map(q=>graph(n,range(q-1).map(i=>[i,i+1]))),z=w.slice(0,t),a=m.map(G=>run(G,z)),choice=z.at(-1)||[]
+ text('How long can one missing edge stay hidden?','Two banks share a positive comparison between 0 and 1. Only the final link of the original path differs. Each command turns one current role by another.','When can the tap tell?', 'Drag to rotate. Orange edge = observed pair. Lilac ring = actor. Orange ring = recipient. Other links are visible only in the audit.',
+ stat(t===limit?'Separated':'Same reply')+p('After '+t+' of '+limit+' turns. '+(choice.length?'Last request '+choice.join(' → ')+'.':'The initial reply is one.'))+
+ table(['Bank','Roles','Tap 0–1'],[['Path',n,tap(a[0])],['Cut',n,tap(a[1])]])+note('Every word of length below '+limit+' has equal replies on this pair. The displayed word attains the sharp bound.')+
+ p('Choose any size from 3 to 10. Tap only hides the network inside each instrument.'),
+ ['The path starts at 0, 1, 2 and runs to the final role. In the second bank the last role is isolated. Only the orange comparison is read.','A shorter word either misses a necessary role or spends every turn bringing in a new operand. In the latter case the initial comparison stays one.','Each request addresses a current role. Its value changes by the turn rule. The model imposes no requirement that a material individual persist.'])
+ let body=''
+ a.forEach((A,i)=>{
+   let x=195+i*370
+   body+=label(x,31,i?'II    /    CUT':'I    /    PATH',sub,15)+net(A,x,179,113,choice,show)
+   let bw=Math.min(35,276/(limit+1))
+   for(let j=0;j<=limit;j++){
+     let h=x+bw*(j-(limit+1)/2),b=tap(run(m[i],w.slice(0,j)))
+     body+=box(h,329,bw-3,31,j>t?'#233f50':b?sea:sun,3)+label(h+bw*.45,350,j<=t?b:'·',j<=t?bg:sub,16)
+     if(j===t)body+=box(h,365,bw-3,3,ink)
+   }
+ })
+ body+=line(380,18,380,373,muted,1)+label(380,404,'WORD    '+seq(w),ink,15)
+ scene(body)
+ for(let j=3;j<=10;j++)button(j,()=>{n=j;t=j-1},n===j)
+ button(show?'Tap only':'Reveal network',()=>show=!show,!show)
+}
+function live(){
+ let R=D.banks[bank],Z=R.trace
+ limit=Z.length;t=Math.min(t,limit)
+ let chosen=Z[t],step=chosen?chosen.step:R.word.length,G=run(R.start,R.word.slice(0,step)),N=G.length
+ text('Recovering a bank with one comparison','Every assay ends at the same two addressed roles. The decoder chooses its next request from the previous one-bit replies.','What reached the learner?', 'Current table and graph are audit views. Only the single reply at each white cursor enters the decoder. The last cut follows complete restoration.',
+ stat(chosen?'Bit '+chosen.bit:'Restored')+p(chosen?chosen.label:'All comparison rows and every original grade have returned.')+table(['Account','Count'],[['Scalar replies',limit],['Turn prefix',step],['Logical turns',R.word.length],['Relaunched prefix turns',Z.reduce((s,v)=>s+v.step,0)]])+
+ note('Original slot order in this diagram<br>'+R.order.join(' · '))+p('The first hot pair was supplied for this run. Each native launch recomputes a prefix.'),
+ ['Select E6, U6, E8 or U8. The current graph and its adjacency table describe the same state. Each learner query reads the top two roles.','First discover direct attachments. Use exposed neighbors to find more roles. Reverse every temporary turn and undo the permanent admissions in reverse order.','The harness holds the case and can audit every value. The learner receives only a scalar. Restoration verifies computed grades. Physical continuity is unobserved.'])
+ let body=label(194,34,'CURRENT ROLES',sub)+label(553,34,'COMPARISON TABLE',sub)
+ body+=net(G,193,188,119,R.word[step-1]||[])+matrix(G,434,69,240)
+ let w=668/Z.length
+ Z.forEach((a,i)=>{
+    body+=box(45+i*w,355,w-3,29,i>t?'#254456':a.bit?sea:muted,2)+label(45+(i+.42)*w,375,i>t?'·':a.bit,i>t?sub:a.bit?bg:ink,13)
+    if(i===t)body+=box(45+i*w,388,w-3,3,ink)
+ })
+ body+=label(380,416,(chosen?'ASSAY '+(t+1)+' / '+limit:'RETURN')+'     ·     '+bank+'     ·     '+step+' TURNS',ink,13)
+ scene(body);for(let s of Object.keys(D.banks))button(s,()=>{bank=s;t=0},bank===s)
+ button('Restoration',()=>t=limit)
+}
+function quotient(){
+ const a=D.counts[n-2];limit=a.depth.length-1;t=Math.min(t,limit)
+ let total=2**(n*(n-1)/2),q=a.depth[t],body=''
+ text('One bit can require the entire comparison table','Two states share a class at depth d when every command word of at most d turns ends with the same observed bit.','How many futures remain?', 'Bars use a logarithmic scale. Labels give exact class counts. Every number shown here was obtained by direct finite refinement.',
+ stat(number(q))+p('distinguishable classes at depth '+t)+table(['Classes','Size'],[['All tables',number(total)],['At closure',number(a.classes)],['Initially hot',number(a.hot)],['Fixed-length bits at closure',a.bits]])+
+ note('With eight roles the all-size theorem gives 263,161,844 classes. Storing their identities takes 28 bits.')+p('The extra indistinguishable case contains every table with the tap endpoints disconnected.'),
+ ['At depth zero only the present reply matters. Each additional layer splits classes by the entire list of successor classes.','The final record consists of the labeled connected component containing both observed roles. All other components disappear from the answer.','Fixed role addresses and free choice of ordered turns define the experiment. A restricted menu or a further reader changes the quotient.'])
+ body+=label(44,31,'LOG₂  /  NUMBER OF CLASSES',sub,13,'start')
+ for(let j=0;j<=n*(n-1)/2;j+=n<=4?1:3){
+  let y=347-j*266/Math.log2(total)
+  body+=line(65,y,723,y,muted,1,.6)+label(46,y+5,j,sub,13)
+ }
+ a.depth.forEach((r,i)=>{
+  let w=625/a.depth.length,x=80+w*(i+.5),h=266*Math.log2(r)/Math.log2(total)
+  body+=box(x-w*.32,347-h,w*.64,h,i===t?sun:i<t?sea:muted,3)+label(x,335-h,number(r),i===t?sun:ink,15)+label(x,373,i,ink,15)
+ })
+ scene(body+label(385,411,'DEPTH   /   MAXIMUM TURNS',sub))
+ for(let j=3;j<=6;j++)button(j+' roles',()=>{n=j;t=j-1},n===j)
+}
+function fixed(){
+ let a=D.fixed[bank],R=D.banks[bank],x=R.order.indexOf(4),M=R.start
+ let d=range(M.length).map(i=>i===x?0:Infinity)
+ for(let j in M)for(let [u,v] of pairs(M.length))if(bit(M,u,v)){d[u]=Math.min(d[u],d[v]+1);d[v]=Math.min(d[v],d[u]+1)}
+ limit=a.length-1;t=Math.min(t,limit)
+ text('When only the target can change','The reader stays at grade 16. Each command offers one of the fixed bank actors to the same variable target. The visible distinctions spread one graph layer per turn.','Which grades can be told apart?', 'A circle is a fixed actor in original bank order. The orange reader is at slot 4. Teal actors have entered the observable span.',
+ stat(number(a[t])+' classes')+p('at depth '+t+' on '+bank)+table(['Bank','Classes by depth'],Object.entries(D.fixed).map(([k,v])=>[k,v.join(' → ')]))+
+ note('The native compile judgment gives '+a.at(-1)+' classes for '+bank+'. Every possible target grade is distinguished at closure.')+p('This chart uses the original actor indices.'),
+ ['The variable target is the only changing role. Compare it to the same reader before or after a word of actor turns.','Each turn adds at most one graph layer to the observable span. Acting across a hit gives the next actor as a difference of two observable readers.','This interface supplies fixed actors and a reader. Its counts concern possible target grades. The mutable-bank experiment counts whole comparison tables.'])
+ let P=d.map((r,i)=>{let S=range(M.length).filter(j=>d[j]===r);return [74+605*r/limit,191+Math.min(69,245/S.length)*(S.indexOf(i)-(S.length-1)/2)]})
+ let body=label(380,29,'DEPTH FROM THE READER',sub)
+ for(let [i,j] of pairs(M.length))if(bit(M,i,j))body+=line(...P[i],...P[j],Math.max(d[i],d[j])<=t?sea:muted,1.8)
+ P.forEach(([x,y],i)=>{body+=circle(x,y,17,d[i]===0?sun:d[i]<=t?sea:muted,bg)+label(x,y+5,R.order[i],d[i]<=t?bg:ink,15)})
+ a.forEach((r,i)=>{let x=74+605*i/limit;body+=label(x,362,'d = '+i,sub,14)+label(x,395,r,i===t?sun:ink,20)})
+ scene(body);for(let s of Object.keys(D.banks))button(s,()=>{bank=s;t=10},bank===s)
+}
+function cold(){
+ const row=D.cold[k-1],L=row.orders;limit=L.length;t=Math.min(t,limit)
+ const factorial=z=>z===0?1:z*factorial(z-1)
+ const paths=new Map()
+ for(let i=0;i<t;i++){
+  let p=L[i],G=[[p.at(-1)]]
+  for(let j=k-2;j>=0;j--)G=G.flatMap(h=>[0,1].map(o=>{let s=clone(h);s.splice(h.indexOf(p[j+1])+o,0,p[j]);return s}))
+  for(let a of G)if(!paths.has(a.join('')))paths.set(a.join(''),i)
+ }
+ let N=factorial(k),lower=Math.ceil(N/2**(k-1))
+ text('The cost of finding the first hit','The hidden bank is either disconnected at the tap or a path through all roles. Each fresh experiment is limited to the shortest possible connecting length.','How many paths are covered?', 'Each tile represents one possible order of the internal vertices. Teal orders were reached earlier. Orange orders were first reached by this experiment.',
+ stat(number(paths.size)+' / '+number(N))+p('path orders detected after '+t+' experiments')+table(['At '+k+' internal roles','Count'],[['Maximum per word',2**(k-1)],['Necessary words ≥',lower],['Constructed cover',L.length],['Turns per word',k]])+
+ note('All commands before the final step return the same tap value, zero. The order of the internal roles is unknown.')+p('The constructive cover is greedy. A larger count than the lower bound leaves an optimality gap.'),
+ ['Each experiment starts again at the same table. A successful shortest word deletes one interior vertex from the unique shortest path per turn.','Reverse the sequence and insert each vertex beside its specified neighbor. The first position is forced. Each additional insertion has at most two choices.','The lower bound is specific to the shortest deadline. It does not apply to an unrestricted sequence of longer experiments.'])
+ let body='',columns=Math.ceil(Math.sqrt(N*2.1)),u=Math.min(650/columns,282/Math.ceil(N/columns)),j=0
+ function tile(a,b){
+  if(!b.length){
+    let z=paths.get(a)
+    body+=box(380-columns*u/2+(j%columns)*u,67+Math.floor(j/columns)*u,u*.86,u*.86,z===undefined?muted:z===t-1?sun:sea,Math.min(3,u/6));j++;return
+  }
+  for(let i of b)tile(a+i,b.filter(v=>v!==i))
+ }
+ tile('',range(k));scene(body+label(380,32,'LEXICOGRAPHIC ORDER    /    '+N+' PATHS',sub)+label(380,397,t?'REMOVAL ORDER    '+L[t-1].map(x=>x+2).join('   '):'START',ink,16))
+ for(let j=2;j<=7;j++)button('k = '+j,()=>{k=j;t=1},k===j)
+}
+function lineage(){
+ limit=2;t=Math.min(t,2)
+ const G=graph(3,[[0,1],[1,2]]),H=graph(3,[[0,1],[0,2]]),W=[[1,0],[2,0]],a=[mode?H:G,G],trace=a.map(m=>range(3).map(i=>run(m,W.slice(0,i))))
+ text('What comes back after a return?','Both histories return exactly the same ordered grades. The first exchanges two incoming strands. Switch the meaning of an address, then step through two more turns.','What does a name follow?', 'Upper numbers give the addresses. Orange is the single observed comparison. Links are drawn in the selected address convention. Drag either network to rotate.',
+ stat(tap(trace[0][t])===tap(trace[1][t])?'Equal replies':'Different replies')+
+ p(mode?'Commands follow the incoming strands. The next two turns can detect the difference.':'Commands follow the current slots. Every possible continuation agrees.')+
+ note('First turn 1 → 0. Second turn 2 → 0. Compare 0 with 1 at the selected cut.')+
+ table(['Bank','Routings','Futures','Bits'],Object.entries(D.routing).map(([k,x])=>[k,number(x.order),mode?x.classes:1,mode?x.bits:0]))+
+ p('Table entries count possible futures above a single fixed ordered bank. Each routing is realized by positive loops.'),
+ ['The two returned triples are (1, 2, 5). Three positive crossings exchange the first two strands. Six restore them. A single visible comparison gives one at both returns.',
+ 'With incoming addresses, the first turn still gives equal observations. The second splits them. For a connected bank two assignments agree forever precisely when their relative permutation preserves the comparison graph.',
+ 'Following incoming strands is an extra addressing rule. Slot-based operation needs zero carrier bits. Neither convention authenticates a material source.'])
+ let body=''
+ trace.forEach((a,i)=>{
+   let x=192+376*i
+   body+=label(x,32,(i?'SIX':'THREE')+' CROSSINGS',sub,15)+net(a[t],x,176,111,[],true)
+   a.forEach((m,j)=>{
+     let y=x+(j-1)*76
+     body+=box(y-34,317,68,39,j>t?'#243e4e':tap(m)?sea:sun,4)+label(y,343,j<=t?tap(m):'·',j>t?sub:bg,20)+label(y,383,['entry','1 → 0','2 → 0'][j],sub,14)
+     if(j===t)body+=box(y-33,361,66,3,ink)
+   })
+ })
+ scene(body+line(380,16,380,396,muted,1)+label(380,414,mode?'INCOMING STRANDS':'CURRENT SLOTS',ink,13))
+ button('Current slots',()=>mode=0,mode===0);button('Incoming strands',()=>mode=1,mode===1)
+}
+
+const names=['Hidden edge','One-bit acquisition','All futures','Fixed actors','First hit','Returned roles']
+function update(){
+ put('set','');$('reset').hidden=page>1&&page!==5
+ let code='0'+(page===5?1:page+2)+'   /   '+names[page]
+ put('sub',code);put('plate',code)
+ ;[tail,live,quotient,fixed,cold,lineage][page]()
+ $('slider').max=limit;$('slider').value=t;$('at').value=t+' / '+limit
+ Array.from($('tabs').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===page))
+}
+function stop(){clearInterval(play);play=0;put('play','Play')}
+function goto(j){stop();page=j;n=j===2?6:7;k=6;bank='E8';mode=1;t=[6,10,5,1,9,2][j];theta=0;tilt=.18;show=true;update()}
+const order=[5,0,1,2,3,4];order.map(j=>names[j]).forEach((name,i)=>{let b=document.createElement('button');b.textContent='0'+(i+1)+'   '+name;b.onclick=()=>goto(order[i]);$('tabs').append(b)})
+$('slider').oninput=e=>{stop();t=+e.target.value;update()}
+$('play').onclick=()=>{if(play){stop();return}if(t===limit)t=0;update();put('play','Pause');play=setInterval(()=>{t++;update();if(t>=limit)stop()},page===1?390:850)}
+$('prev').onclick=()=>{stop();t=Math.max(0,t-1);update()}
+$('next').onclick=()=>{stop();t=Math.min(limit,t+1);update()}
+$('reset').onclick=()=>{theta=0;tilt=.18;update()}
+$('save').onclick=()=>{
+ let blob=new Blob([$('board').innerHTML],{type:'image/svg+xml'}),a=document.createElement('a')
+ a.href=URL.createObjectURL(blob);a.download='Continuation-'+page+'-'+t+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+let drag
+$('board').onpointerdown=e=>{if(page>1&&page!==5)return;drag=[e.clientX,e.clientY,theta,tilt];$('board').setPointerCapture(e.pointerId)}
+$('board').onpointermove=e=>{if(drag){theta=drag[2]+(e.clientX-drag[0])*.009;tilt=Math.max(-1.3,Math.min(1.3,drag[3]+(e.clientY-drag[1])*.008));update()}}
+$('board').onlostpointercapture=()=>drag=null
+goto(5)
+</script></html>

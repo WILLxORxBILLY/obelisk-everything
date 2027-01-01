@@ -1,0 +1,62 @@
+Python 3.12.14
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+numpy 2.3.5 playwright 1.62.0 PyMuPDF 1.26.6
+'Continuation.project' depends on axioms: [propext, Quot.sound]
+'Continuation.words' depends on axioms: [propext, Quot.sound]
+'Continuation.sameFuture' depends on axioms: [propext, Quot.sound]
+'Continuation.exchange' depends on axioms: [propext]
+'Continuation.noBridge' depends on axioms: [propext]
+'Continuation.hotColumn' does not depend on any axioms
+'Continuation.bothAttached' does not depend on any axioms
+'Continuation.oneLink' does not depend on any axioms
+'Continuation.refine' depends on axioms: [propext]
+hot 2 reads:cases {0: 1}
+hot 3 reads:cases {1: 1, 2: 1, 3: 2}
+hot 4 reads:cases {3: 2, 4: 4, 5: 10, 6: 10, 7: 6}
+hot 5 reads:cases {6: 8, 7: 24, 8: 72, 9: 118, 10: 144, 11: 96, 12: 50}
+hot 6 reads:cases {10: 64, 11: 256, 12: 960, 13: 1848, 14: 3192, 15: 3664, 16: 3528, 17: 1992, 18: 880}
+E6 tap 0 2 reads 17 turns including restoration 76
+U6 tap 0 2 reads 16 turns including restoration 66
+E8 tap 0 1 reads 31 turns including restoration 142
+U8 tap 0 1 reads 27 turns including restoration 116
+alias denied exit 2 type/semantic error at 5:5: NoIdleState: 1-end collapse line(p0, p0) cannot form a state; active state requires two dist
+exhaustive graph/profile directed steps at n=2,3,4 820
+tail depth 2..7 reached
+Lineage equal returns and all one-turn answers agree, two-turn answer splits
+E6 compile from one reader [2, 4, 8, 32, 64]
+U6 compile from one reader [2, 16, 64]
+E8 compile from one reader [2, 16, 128, 256]
+U8 compile from one reader [2, 64, 256]
+E6 actual feedback launches 17 logical turns 76 recomputed prefix turns 534
+U6 actual feedback launches 16 logical turns 66 recomputed prefix turns 455
+E8 actual feedback launches 31 logical turns 142 recomputed prefix turns 1838
+U8 actual feedback launches 27 logical turns 116 recomputed prefix turns 1356
+native files 20 judgments individually reversed 41
+E6 {'order': 720, 'classes': 360, 'automorphisms': 2, 'bits': 9, 'hot': 120, 'edges': 5}
+U6 {'order': 720, 'classes': 360, 'automorphisms': 2, 'bits': 9, 'hot': 216, 'edges': 9}
+E8 {'order': 40320, 'classes': 840, 'automorphisms': 48, 'bits': 10, 'hot': 360, 'edges': 12}
+U8 {'order': 40320, 'classes': 315, 'automorphisms': 128, 'bits': 9, 'hot': 225, 'edges': 20}
+depth classes 2 [2] hot classes 1
+depth classes 3 [2, 4, 6] hot classes 4
+depth classes 4 [2, 8, 38, 48] hot classes 31
+depth classes 5 [2, 16, 416, 808, 856] hot classes 496
+depth classes 6 [2, 32, 8158, 26150, 29598, 29862] hot classes 16093
+cold 1 internal roles, largest cover 1 of 1
+cold 2 internal roles, largest cover 2 of 2
+cold 3 internal roles, largest cover 4 of 6
+cold 4 internal roles, largest cover 8 of 24
+cold 5 internal roles, largest cover 16 of 120
+explicit cold cover 1 1
+explicit cold cover 2 1
+explicit cold cover 3 2
+explicit cold cover 4 3
+explicit cold cover 5 10
+explicit cold cover 6 31
+explicit cold cover 7 134
+bounded horizon inverse 2 all 2 distinct words summed, max [2, 1]
+bounded horizon inverse 3 all 8 distinct words summed, max [24, 4]
+bounded horizon inverse 4 all 64 distinct words summed, max [487, 10]
+bounded horizon inverse 5 all 1024 distinct words summed, max [16437, 19]
+bounded horizon inverse 6 all 32768 distinct words summed, max [963460, 65]
+six printable plates, two viewport sizes, SVG exports, all fixture and depth controls pass
+Matched native files, data, offline lab, plate text and every rendered page. All checks exited zero.

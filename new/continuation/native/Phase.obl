@@ -1,0 +1,16 @@
+model Phase {
+ port [p0,p1]
+ compare = [[0, 1], [1, 0]]
+}
+c = produce(p0,p1)
+v = [p0,p1]
+s = braid(v,[0])
+t = braid(s,[0])
+case three = [v,s,t]
+read internal = [compare(p0,p1),compare(c,p0),compare(p1,c)]
+read against = [compare(p0,p0),compare(p0,c),compare(p0,p1)]
+prove compile(three,internal,[braid([0])],1)
+prove reversible(three,internal,internal,[braid([0])])
+refute covers(internal,against)
+prove force(internal,1,against,"free")
+prove compile(three,against,[braid([0])],3)

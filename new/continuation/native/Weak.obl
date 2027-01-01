@@ -1,0 +1,16 @@
+model Weak {
+ port [p0,p1,p2,p3]
+ compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+case all = [other(p0,p0),p0,p1,other(p0,p1),p2,other(p0,p2),other(p1,p2),other(other(p0,p1),p2),p3,other(p0,p3),other(p1,p3),other(other(p0,p1),p3),other(p2,p3),other(other(p0,p2),p3),other(other(p1,p2),p3),other(other(other(p0,p1),p2),p3)]
+read tap = compare(p0,all)
+read opposite = compare(p1,all)
+read outside = compare(p2,all)
+read both = [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+read truth = [0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0]
+prove compile(all,tap,[turn(p0),turn(p1),turn(p2),turn(p3)],4)
+prove reversible(all,both,tap,[turn(p0),turn(p1),turn(p2),turn(p3)])
+refute covers(both,outside)
+prove force(both,0,outside,"free")
+refute derive([tap],opposite)
+prove derive([tap,opposite],truth)

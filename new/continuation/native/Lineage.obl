@@ -1,0 +1,18 @@
+model Lineage {
+ port [a,b,u,v]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+c = other(a,u)
+entry = [a,b,c]
+odd = braid(entry,[0,0,0])
+even = braid(odd,[0,0,0])
+read local = [compare(a,b),compare(a,b)]
+read incoming = [compare(b,a),compare(a,b)]
+read once = [compare(turn(a,b),a),compare(turn(b,a),b)]
+read twice = [compare(turn(c,turn(a,b)),a),compare(turn(c,turn(b,a)),b)]
+read orientation = [1,0]
+prove force(local,1,twice,"free")
+refute covers(local,twice)
+refute covers(once,twice)
+prove covers(orientation,twice)
+prove derive([orientation],twice)

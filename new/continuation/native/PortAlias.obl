@@ -1,0 +1,7 @@
+model PortAlias {
+ port [p0,p1,p2]
+ compare = [[0, 0, 1], [0, 0, 1], [1, 1, 0]]
+}
+h = line(p0,p1)
+read equalrows = [compare(p0,p2),compare(p1,p2)]
+prove force(equalrows,1,equalrows,1)
