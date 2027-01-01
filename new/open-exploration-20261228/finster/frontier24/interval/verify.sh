@@ -2,15 +2,13 @@
 # Check a sealed certificate. No search required.
 set -eu
 cd "$(dirname "$0")"
+name=mid;price=3/25;fraction=1/2;p=.
 origin=$(realpath "$1")
-name="${2:-mid}"
-if test "$name" = mid;then price=3/25; fraction=1/2; p=.
-else test "$name" = low; price=23/200; fraction=1; p=../lower;fi
 work=$(mktemp -d);trap 'rm -rf "$work"' EXIT
 ulimit -c 0
 python3 -B prepare.py "$work" "$price"
 sh "$work/wide/build" "$work/reader" "$work/wide/read.cpp"
-python3 -B gram.py "$origin" "$work/levels.csv" "$price" >"$work/gram.log"
+python3 -B gram.py "$origin" "$work/levels.csv" >"$work/gram.log"
 python3 -B tensors.py "$origin" "$fraction" >"$work/tensors"
 python3 -B coefficients.py "$origin" "$work/tensors" "$fraction" >"$work/coefficients.log"
 python3 -B effort.py "$p/ledger" >"$work/effort.csv"
