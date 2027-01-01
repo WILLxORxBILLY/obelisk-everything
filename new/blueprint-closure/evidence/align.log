@@ -1,0 +1,26 @@
+ranks, samples, rank over fresh bits, records, errors, target mask
+[6] 1 4 16 96 None
+[6] 2 8 176 87 None
+[6] 3 11 390 0 2056
+[6] 4 14 512 0 2056
+[8] 1 4 16 230 None
+[8] 2 8 237 166 None
+[8] 3 12 499 0 1021
+[8] 4 14 512 0 1021
+[6, 8] 1 7 128 94 None
+[6, 8] 2 12 512 0 838
+[6] all representations 2 minimum site-time comparisons 2 [2056, 3854]
+[8] all representations 1 minimum site-time comparisons 3 [1021]
+[6, 8] all representations 16 minimum site-time comparisons 3 [838, 943]
+6 E least extra resident comparisons 1 [(2,), (4,)]
+6 U least extra resident comparisons 2 [(14, 13), (14, 11)]
+8 E least extra resident comparisons 2 [(8, 128)]
+8 U least extra resident comparisons 2 [(11, 128)]
+common mask 12 334 2
+common mask 13 356 0
+common mask 38 508 0
+common mask 39 512 0
+arbitrary pairings, wrong / legal-looking / legal-looking wrong 131072 4963 1449
+9-bit key, all 262144 equality cases independently checked 0
+{"assignments": 1271, "bytesFull": 90130, "flips": ["dc125b4317aff199c3313f3deaf781abf7ebb3fd4206a2683407966660e8a699", "cde1fa82bbc8224bbc4259e89389d73ec52067d4370a01a9ef70020ce78ab122"], "full": "f9b89421ba40ea3f8ffd4f6315117f62631205b17f64f6a68d874cd56a74cd09", "label": "Aligned", "preparation": {"compare": 78, "other": 981, "produce": 5, "turn": 28}, "result": "56463467480c47d17f71936580537bb0181687c97bb85f2f9ef19e170adaa506", "save": true, "test": {"change": 31, "force": 2, "other": 94}, "verify": {"change": 9, "compare": 32, "other": 128}}
+{"assignments": 1271, "bytesFull": 79618, "flips": ["7dad76a78c7d79cbe248462c4fbb9eb63cdc33d8faacfa8b34efb95803966547", "203ed8448ca5137fc6db7c741f954250dfb2c65043c9b02968ce358f205b4d7c"], "full": "50fd62d87fd7452879721ed43d1b4a53eefb30d15960d75e606b33ac94fc1a10", "label": "Torn", "preparation": {"compare": 78, "other": 981, "produce": 5, "turn": 28}, "result": "a0e3b5678e52507fbe8be7baac2808773e8037043186b7b68dfab5c58a8f41b0", "save": true, "test": {"change": 22, "force": 2, "other": 67}, "verify": {"change": 9, "compare": 32, "other": 128}}

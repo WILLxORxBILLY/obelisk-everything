@@ -1,7 +1,9 @@
-# Blueprint 21 · What a contact bank can retain
+# Blueprint 21 · Which sign can a bank keep?
 
-[Joint handoff](peers/Handoff.md) · [Verified source pins](evidence/pins.tsv) · [Interactive atlas](visual/index.html) · [Print plates](visual/plates.pdf) · [Lean](lean/README.md) · [Historical tests](fixtures/README.md)
+[Read the proof](REPORT-21.md) · [Resource ledger](COST.md) · [Shared proof ledger](LEDGER.md) · [Replay](REPLAY.md)
 
-This is the Blueprint compiler lane from [5bcfdd53](https://github.com/WILLxORxBILLY/obelisk-everything/tree/5bcfdd53d1f7b4521da4d7f73e17d8ff9bcbcbcc/new/blueprint-lease). The native [bound program](native/Bound8.obl) takes its input from Origin's actual selected outputs. [Contact leases](contact.py) use the earlier tagged bank. [Tokens](tokens.py) implements the finite signature for two simultaneous tokens per site. These compute predictions of the specified signed algebra. No physical phase measurement is implicit.
+[Execution atlas](visual/index.html) · [Independent-start explorer](scope/index.html) · [Seven plates](visual/plates.pdf) · [Alignment plate](scope/alignment.pdf)
 
-First checkpoint tests use the archived compiler recovered by [December replay](../blueprint-dec21/replay.py). Run `python3 -B verify.py /path/to/obelisk-lang` and repeat with `--peers`. Run `rustc -O --edition=2021 audit.rs -o /path/to/audit` and the resulting executable for the independent charge and embedding checks. [Exact bills](evidence/native.log) separate turns, products and source contacts.
+This is the compiler lane from [5bcfdd53](https://github.com/WILLxORxBILLY/obelisk-everything/tree/5bcfdd53d1f7b4521da4d7f73e17d8ff9bcbcbcc/new/blueprint-lease) under the exact [handoff](peers/Handoff.md). Shared records reduce acquisition cost. The literal effect can be priced as a function of calibration without granting a physical reference. A source replacement preserving the comparison interface defeats unconditional authentication.
+
+Start with [bound selection](native/Bound8.obl), [four actual tagged turns](native/shared8.obl), [symbolic renewal](native/Token1.obl), [shifted seed](native/Seed8u1.obl) and [slipped windows](native/Torn.obl). The [historical battery](fixtures/README.md), [formal proofs](lean/README.md), [source receipts](evidence/pins.tsv) and [control inventory](evidence/jobs.jsonl) state what was executed. No foundation or historical source has been modified.

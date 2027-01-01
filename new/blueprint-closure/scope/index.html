@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alignment · Blueprint 21</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112e42;--teal:#006760;--ice:#e5edfe;--blue:#2654ac;--sea:#d8f3e9;--rose:#ffebdf;--rust:#a13717;--line:#ccd7dd}
+body{margin:0;background:#f3f5f5;color:var(--ink);font:16px/1.5 Arial,sans-serif}
+main,.inner{width:min(1100px,94%);margin:auto}
+header{background:var(--ink);color:white}
+header .inner, .row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header .inner{padding:15px 0;justify-content:space-between;text-transform:uppercase;font:bold 14px Arial,sans-serif;letter-spacing:1.7px}
+header span{color:#acdad2}
+h1,h2{font:normal clamp(31px,4vw,45px)/1.13 Georgia,serif;letter-spacing:-.02em;margin:24px 0 8px}
+h2{font-size:30px;margin-top:30px}
+p{margin:7px 0 12px;max-width:96ch}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+section,article{border:1px solid var(--line);background:white;border-radius:8px;padding:14px 17px;min-width:0}
+article{background:var(--ink);color:white;margin-top:12px}
+button,input,select{font:600 15px Arial,sans-serif;min-height:38px;max-width:100%;cursor:pointer;color:var(--ink);accent-color:var(--teal)}
+button,input[type=number],select{border:1px solid #aabac3;padding:6px 10px;border-radius:6px;background:white}
+input[type=range]{flex:1;min-width:65px}
+button:hover,button[aria-pressed=true]{background:var(--teal);color:white}
+label,.label{font-weight:700;font-size:15px}
+.panel{padding:12px 14px;border-radius:8px;background:#e4ebee;margin-top:12px}
+label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+section label{justify-content:space-between}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:center}
+th,td{padding:7px 5px;border-bottom:1px solid #e1e8ea}
+th{font-size:14px;color:#415969}
+td{font:600 16px monospace}
+td:first-child,th:first-child{text-align:left}
+.focus{background:var(--ice);color:var(--blue)}
+.good,.bad,.idle{padding:8px 10px;border-radius:5px;margin-top:8px;color:var(--teal);background:var(--sea);font-weight:600}
+.bad{color:var(--rust);background:var(--rose)}.idle{background:#edf3f5;color:#42576a}
+b{color:var(--teal)}article b{color:#acdad2}
+small{display:block;color:#465d6a;font-size:14px;margin-top:6px}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600}
+#bits{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;margin:12px 0}
+#bits span{font:600 15px/1.7 monospace;text-align:center;border-radius:5px;background:var(--sea);color:var(--teal)}
+#bits .diff{background:var(--rose);color:var(--rust)}
+#bits .untested{background:#eff3f6;color:#92a4ad}
+svg{width:100%;display:block;height:auto;border-radius:8px;margin:14px 0}
+footer{border-top:1px solid var(--line);padding:15px 0 34px;color:#465d6a;font-size:14px;margin-top:24px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}main,.inner{max-width:560px}.grid>section{padding:12px}svg{min-width:900px}.art{overflow-x:auto}}
+@media(max-width:480px){header .inner{font-size:12px}body{font-size:15px}button{font-size:14px;padding:5px 8px}#bits{grid-template-columns:repeat(8,1fr)}.row{gap:6px}td{font-size:14px}th{font-size:13px}section{padding:10px}}
+</style>
+<header><div class="inner">Obelisk / Blueprint 21 <span>512 ordered starts</span></div></header>
+<main>
+<h1>Two readings can look aligned and still be wrong</h1>
+<p>Change the starts independently. The analyst sees the indices and the hidden bit h. Each bank receives only its own four comparisons per issued reading. The target is the first bank’s h, measured by parity of 51 against X8 at its start.</p>
+<div class="row panel">
+<button id="torn">Torn example</button><button id="match">Same visible record</button><button id="align">Set j = i</button><button id="amb">Ambiguous start</button><button id="late">38-bit collision</button>
+</div>
+<div class="grid">
+<section><label>Rank six · i <input type="range" min="0" max="511" id="i"><input aria-label="Phase i" type="number" min="0" max="511" id="iv"></label><div id="a"></div></section>
+<section><label>Rank eight · j <input type="range" min="0" max="511" id="j"><input aria-label="Phase j" type="number" min="0" max="511" id="jv"></label><div id="b"></div></section>
+</div>
+<div class="row panel">
+<label>Readings per bank <select id="n"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<button id="advance">Advance both starts</button><button id="expire">Expire window</button><button id="fresh">Open new window</button>
+</div>
+<article id="result" aria-live="polite"></article>
+<div class="grid"><section id="joint"></section><section id="possible"></section></div>
+<small>The tables retain analyst views after expiry. A closed service withholds all responses until a separate new window opens. Changing a slider edits the experiment. It cannot reopen a lease. Four full readings per bank distinguish every start. For a unique local match the lookup displays the next nine low bits beginning there. The 512 keys are all distinct. No probability weight is assigned to the indices.</small>
+<h2>What can the two banks check together?</h2>
+<p>The only common nonzero linear mask is 57. Test its prefix on a separate pair of windows. A match checks the projected values. It need not identify the same phase, much less the same physical resident.</p>
+<div class="grid"><section>
+<label id="spanLabel">Prefix length <input aria-label="Common bit count" id="span" min="1" max="39" type="range"><output id="len"></output></label>
+<div class="row"><button class="k">12</button><button class="k">13</button><button class="k">38</button><button class="k">39</button></div>
+<div id="bits"></div><small>Each cell gives the rank-six and rank-eight answers in that order. A dash is an unrequested comparison.</small><div id="test"></div>
+</section><section id="threshold"></section></div>
+<h2>Global costs of ambiguity</h2>
+<p>For each identical record, choose its majority bit. The smaller of the two counts is the minimum number of wrong answers in that class if every start must receive a bit. The table sums those errors over all 512 starts. No frequency assumption is needed.</p>
+<section id="counts"></section>
+<div class="art"><svg xmlns="http://www.w3.org/2000/svg" width="1150" height="806" viewBox="0 0 1150 806" role="img"><title>Alignment and ambiguity on 512 ordered starts</title><rect x="0" y="0" width="1150" height="806" rx="5" fill="#fff"/><text x="38" y="42" fill="#006760" font-size="16" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">OBELISK   /   BLUEPRINT 21</text><text x="1112" y="42" fill="#006760" font-size="16" font-weight="700" font-family="Arial,sans-serif" text-anchor="end">ALIGNMENT   /   512 STARTS</text><text x="38" y="101" fill="#112e42" font-size="38" font-weight="500" font-family="Georgia,serif" text-anchor="start">The same measured history can demand opposite bits</text><text x="38" y="140" fill="#465d6a" font-size="19" font-weight="500" font-family="Arial,sans-serif" text-anchor="start">Two issued readings at each rank determine h when the starts coincide. With independent starts the same rule fails.</text><rect x="38" y="161" width="1074" height="1" rx="5" fill="#cddadb"/><text x="112" y="196" fill="#465d6a" font-size="15" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle">Scenario</text><text x="262" y="196" fill="#465d6a" font-size="15" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle">Starts i, j</text><text x="468" y="196" fill="#465d6a" font-size="15" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle">Six · time 0 / 1</text><text x="715" y="196" fill="#465d6a" font-size="15" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle">Eight · time 0 / 1</text><text x="919" y="196" fill="#465d6a" font-size="15" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle">XOR</text><text x="1048" y="196" fill="#465d6a" font-size="15" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle">True h at i</text><rect x="38" y="206" width="1074" height="53" rx="5" fill="#ffebdf"/><text x="112" y="238" fill="#a13717" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">Torn</text><text x="262" y="238" fill="#112e42" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">1, 41</text><text x="468" y="238" fill="#112e42" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">1101 / 0100</text><text x="715" y="238" fill="#112e42" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">1000 / 0101</text><text x="919" y="238" fill="#112e42" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">0</text><text x="1048" y="238" fill="#a13717" font-size="23" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">1</text><rect x="38" y="267" width="1074" height="53" rx="5" fill="#d8f3e9"/><text x="112" y="299" fill="#006760" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">Aligned</text><text x="262" y="299" fill="#112e42" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">151, 151</text><text x="468" y="299" fill="#112e42" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">1101 / 0100</text><text x="715" y="299" fill="#112e42" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">1000 / 0101</text><text x="919" y="299" fill="#112e42" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">0</text><text x="1048" y="299" fill="#006760" font-size="23" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">0</text><text x="38" y="356" fill="#a13717" font-size="18" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">4,963 of 262,144 independent pairs fit an aligned record. The shortcut fails for 1,449 of those pairs.</text><text x="38" y="414" fill="#112e42" font-size="21" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">Minimum h errors by window length</text><text x="615" y="414" fill="#112e42" font-size="21" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">Only shared mask · 57</text><rect x="38" y="432" width="514" height="1" rx="5" fill="#cddadb"/><rect x="615" y="432" width="497" height="1" rx="5" fill="#cddadb"/><rect x="47" y="452" width="14" height="14" rx="5" fill="#2654ac"/><text x="68" y="465" fill="#465d6a" font-size="15" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">Six</text><rect x="186" y="452" width="14" height="14" rx="5" fill="#a13717"/><text x="207" y="465" fill="#465d6a" font-size="15" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">Eight</text><rect x="325" y="452" width="14" height="14" rx="5" fill="#006760"/><text x="346" y="465" fill="#465d6a" font-size="15" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">Aligned</text><text x="669" y="465" fill="#465d6a" font-size="15" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle">Length</text><text x="798" y="465" fill="#465d6a" font-size="15" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle">Classes</text><text x="927" y="465" fill="#465d6a" font-size="15" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle">h errors</text><text x="1056" y="465" fill="#465d6a" font-size="15" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle">73 errors</text><rect x="41" y="633" width="508" height="2" rx="5" fill="#cddadb"/><rect x="615" y="478" width="497" height="38" rx="5" fill="#ecf1f4"/><text x="669" y="502" fill="#006760" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">12</text><text x="798" y="502" fill="#006760" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">334</text><text x="927" y="502" fill="#a13717" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">2</text><text x="1056" y="502" fill="#a13717" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">86</text><rect x="56" y="578.28" width="26" height="54.72" rx="5" fill="#2654ac"/><text x="69" y="568.28" fill="#2654ac" font-size="15" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">96</text><rect x="91" y="501.9" width="26" height="131.1" rx="5" fill="#a13717"/><text x="104" y="491.9" fill="#a13717" font-size="15" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">230</text><rect x="126" y="579.42" width="26" height="53.58" rx="5" fill="#006760"/><text x="139" y="569.42" fill="#006760" font-size="15" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">94</text><text x="104" y="661" fill="#112e42" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">1</text><rect x="615" y="522" width="497" height="38" rx="5" fill="#ecf1f4"/><text x="669" y="546" fill="#006760" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">13</text><text x="798" y="546" fill="#006760" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">356</text><text x="927" y="546" fill="#006760" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">0</text><text x="1056" y="546" fill="#a13717" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">78</text><rect x="185" y="583.41" width="26" height="49.589999999999996" rx="5" fill="#2654ac"/><text x="198" y="573.41" fill="#2654ac" font-size="15" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">87</text><rect x="220" y="538.38" width="26" height="94.61999999999999" rx="5" fill="#a13717"/><text x="233" y="528.38" fill="#a13717" font-size="15" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">166</text><text x="268" y="623" fill="#006760" font-size="15" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">0</text><text x="233" y="661" fill="#112e42" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">2</text><rect x="615" y="566" width="497" height="38" rx="5" fill="#ecf1f4"/><text x="669" y="590" fill="#006760" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">38</text><text x="798" y="590" fill="#006760" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">508</text><text x="927" y="590" fill="#006760" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">0</text><text x="1056" y="590" fill="#a13717" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">2</text><text x="327" y="623" fill="#2654ac" font-size="15" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">0</text><text x="362" y="623" fill="#a13717" font-size="15" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">0</text><text x="397" y="623" fill="#006760" font-size="15" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">0</text><text x="362" y="661" fill="#112e42" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">3</text><rect x="615" y="610" width="497" height="38" rx="5" fill="#d8f3e9"/><text x="669" y="634" fill="#006760" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">39</text><text x="798" y="634" fill="#006760" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">512</text><text x="927" y="634" fill="#006760" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">0</text><text x="1056" y="634" fill="#006760" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">0</text><text x="456" y="623" fill="#2654ac" font-size="15" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">0</text><text x="491" y="623" fill="#a13717" font-size="15" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">0</text><text x="526" y="623" fill="#006760" font-size="15" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">0</text><text x="491" y="661" fill="#112e42" font-size="17" font-weight="600" font-family="DejaVu Sans Mono,monospace" text-anchor="middle">4</text><text x="38" y="700" fill="#465d6a" font-size="17" font-weight="500" font-family="Arial,sans-serif" text-anchor="start">Each identical record contributes its minority count.</text><text x="615" y="674" fill="#465d6a" font-size="17" font-weight="500" font-family="Arial,sans-serif" text-anchor="start">At length 13, h is fixed. At length 39, every start is fixed.</text><text x="615" y="700" fill="#a13717" font-size="17" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">At 38, distinct starts 1 and 41 still match.</text><rect x="38" y="721" width="1074" height="1" rx="5" fill="#cddadb"/><text x="38" y="754" fill="#112e42" font-size="17" font-weight="500" font-family="Arial,sans-serif" text-anchor="start">The grouped histories cover all 512 ordered starts. These are counts of errors under compulsory answers.</text><text x="38" y="781" fill="#465d6a" font-size="17" font-weight="500" font-family="Arial,sans-serif" text-anchor="start">The analyst sees both indices. The services receive only issued comparisons. An agreeing index cannot prove attachment.</text></svg></div>
+<details><summary>How the readout is calculated</summary>
+<p>Each listed mask denotes a binary dot product with the corresponding profile. At six, XOR mask 29 at offsets 0 and 2. At eight, XOR masks 171, 6 and 146 at offsets 0, 1 and 2. The second formula gives h for the second start. The joint shortcut uses 58 at six, 73 at eight, then 1 at six one step later. Only the 73 reading may be borrowed from the wrong phase.</p>
+<p>Each of these masks is an XOR of measured masks. In particular 58 = 37 ⊕ 31 and 1 = 36 ⊕ 37. The mask 57 uses 36 ⊕ 29 at six and 173 ⊕ 73 ⊕ 221 at eight. The 39-reading comparison is a separate experiment. It requires 39 issued readings on each side. The service receives no external phase identifier. Congruence on the declared cyclic record cannot attest provenance or guarantee a next reading.</p>
+</details>
+<footer>Offline replay · packet.csv · label 286 · independent cyclic starts · no physical sign readout</footer>
+</main><script>
+const samples=[[36,36],[50,114],[9,137],[14,14],[16,208],[21,21],[2,66],[35,163],[36,164],[12,76],[9,73],[49,49],[16,16],[42,42],[2,130],[28,156],[4,68],[19,83],[33,161],[6,6],[8,200],[5,5],[16,80],[33,33],[2,2],[40,168],[36,36],[56,120],[9,9],[58,58],[16,144],[30,30],[2,194],[23,151],[36,228],[39,103],[41,233],[45,45],[56,120],[25,25],[26,26],[50,178],[54,182],[14,206],[47,239],[21,213],[61,125],[35,99],[27,155],[12,140],[54,118],[49,241],[47,47],[42,234],[61,189],[28,92],[59,123],[19,147],[30,158],[6,198],[55,247],[5,197],[47,111],[33,225],[61,61],[40,104],[27,27],[56,184],[54,54],[58,250],[47,175],[30,222],[61,253],[23,87],[27,219],[39,167],[22,214],[45,237],[7,71],[57,249],[37,37],[26,90],[41,169],[54,54],[24,216],[15,15],[18,210],[21,149],[38,102],[35,227],[45,173],[12,76],[25,89],[49,49],[18,18],[42,170],[38,166],[28,220],[45,109],[51,115],[57,185],[14,14],[26,218],[21,149],[54,118],[35,227],[47,175],[12,204],[61,125],[49,113],[27,27],[42,170],[54,182],[28,220],[47,111],[51,243],[61,189],[46,110],[59,251],[61,189],[30,94],[27,219],[23,151],[54,246],[39,231],[15,207],[45,237],[21,85],[25,89],[35,35],[18,146],[12,140],[38,102],[49,241],[45,45],[42,106],[25,153],[28,28],[18,82],[51,179],[6,134],[14,206],[37,229],[21,85],[9,73],[35,35],[16,144],[12,12],[2,66],[49,177],[36,36],[42,106],[9,137],[28,28],[16,80],[51,51],[2,130],[46,174],[4,196],[61,125],[33,97],[59,59],[40,168],[62,62],[56,248],[63,63],[58,250],[63,191],[30,222],[63,255],[23,215],[63,255],[7,199],[63,255],[5,197],[63,127],[33,225],[63,63],[8,200],[31,31],[16,208],[23,23],[34,226],[39,167],[12,204],[45,109],[49,113],[25,25],[42,42],[18,146],[28,156],[38,102],[51,243],[45,173],[14,78],[25,217],[21,21],[18,82],[3,131],[38,166],[4,196],[45,109],[33,97],[25,25],[40,40],[18,18],[56,184],[38,38],[58,250],[45,173],[30,94],[25,217],[23,23],[18,210],[7,135],[6,198],[37,229],[37,101],[41,105],[9,9],[56,56],[16,16],[58,58],[2,130],[30,158],[36,228],[23,87],[9,201],[7,7],[16,208],[5,5],[2,66],[33,161],[4,4],[40,104],[1,1],[56,56],[0,0],[58,58],[0,128],[30,30],[0,192],[23,23],[0,192],[7,7],[0,192],[5,5],[0,64],[33,33],[0,0],[8,8],[32,32],[16,16],[40,40],[34,34],[56,184],[12,12],[26,90],[49,177],[54,54],[42,234],[47,175],[28,220],[61,125],[51,115],[27,155],[14,142],[54,246],[21,213],[47,111],[35,227],[61,189],[44,108],[59,123],[25,153],[62,62],[50,242],[63,191],[14,206],[63,255],[21,213],[63,127],[35,227],[63,191],[12,204],[63,127],[49,241],[63,63],[42,234],[63,191],[28,220],[31,95],[19,211],[23,151],[38,230],[7,199],[13,205],[37,101],[49,113],[9,9],[42,42],[16,144],[28,28],[2,66],[51,179],[36,164],[14,78],[9,201],[21,21],[16,80],[35,35],[2,130],[44,172],[4,68],[25,89],[1,1],[50,50],[0,128],[14,14],[0,192],[21,21],[0,64],[35,35],[0,128],[12,12],[0,64],[49,49],[0,0],[42,42],[0,128],[28,28],[32,96],[19,19],[40,168],[38,38],[24,216],[13,13],[50,114],[17,145],[14,14],[34,226],[53,181],[12,76],[11,75],[49,177],[52,52],[42,106],[11,139],[28,156],[52,116],[51,115],[11,139],[14,142],[52,244],[21,85],[11,75],[3,131],[52,180],[4,68],[11,75],[33,161],[52,52],[40,104],[11,11],[56,184],[52,52],[58,122],[11,139],[30,158],[52,244],[23,87],[11,203],[7,135],[20,212],[37,101],[35,99],[9,137],[12,12],[16,80],[49,49],[34,34],[10,138],[12,140],[52,116],[49,113],[11,11],[42,170],[52,180],[28,92],[11,75],[51,179],[52,180],[14,78],[11,203],[21,149],[52,116],[3,67],[11,139],[4,132],[52,116],[33,97],[11,11],[40,168],[52,52],[56,120],[11,11],[58,186],[52,180],[30,94],[11,203],[23,151],[52,244],[7,71],[43,235],[37,165],[28,92],[9,73],[19,19],[16,144],[6,6],[2,194],[5,133],[36,100],[33,97],[9,9],[40,40],[16,16],[56,56],[2,2],[58,186],[36,164],[30,94],[9,201],[23,23],[48,240],[39,39],[42,234],[45,173],[60,124],[57,121],[27,27],[58,186],[54,182],[30,222],[47,239],[23,215],[61,253],[7,71],[27,219],[5,133],[54,118],[33,225],[47,47],[40,232],[29,29],[56,120],[19,19],[58,186],[38,166],[30,222],[45,237],[23,87],[25,217],[7,7],[18,210],[5,133],[38,102],[33,225],[45,45],[40,104],[25,25],[24,24],[50,50],[50,178],[46,174],[14,206],[61,253],[21,85],[27,91],[35,163],[54,182],[12,204],[47,111],[49,241],[61,61],[42,106],[27,155],[28,156],[54,118],[19,211],[47,175],[6,198],[61,253],[5,69],[27,91],[33,161],[54,54],[40,232],[47,47],[56,248],[61,61],[58,122],[27,155],[30,158],[54,246],[23,215],[15,207],[39,231],[21,213],[45,109],[3,67],[25,153]]
+const six=[36,37,31,29], eight=[63,173,73,221]
+const range=n=>Array.from({length:n},(_,i)=>i)
+function parity(x){let b=0;while(x){b^=x&1;x>>=1}return b}
+const f=(i,m,r=1)=>parity(samples[i&511][r]&m), h=i=>f(i,51)
+const xor=(a,slots)=>slots.reduce((s,k)=>s^a[k],0)
+const bank=samples.map(([a,b])=>[six.map(m=>parity(m&a)),eight.map(m=>parity(m&b))])
+const read=(r,i)=>bank[i&511][r]
+const u=(i,...k)=>xor(read(0,i),k),v=(i,...k)=>xor(read(1,i),k)
+function answer(i,j){
+  return {a:[u(i,3),u(i+2,3)], b:[v(j,0,2,3),v(j+1,0,1,2,3),v(j+2,0,1)],
+    joint:[u(i,1,2),v(j,2),u(i+1,0,1)]}
+}
+const toBit=a=>a.reduce((s,k)=>s^k,0)
+const wrap=i=>(i+512)&511
+const common=(r,i)=>r?v(i,1,2,3):u(i,0,3)
+function history(r,i,n){
+  return range(n).map(d=>read(r,i+d).join(''))
+}
+function group(keys,mask=51){
+  const groups=new Map()
+  keys.forEach((x,i)=>{
+    if(!groups.has(x))groups.set(x,[])
+    groups.get(x).push(i)
+  })
+  let errors=0
+  for(const g of groups.values()){
+    const ones=g.filter(i=>f(i,mask)).length;errors+=Math.min(ones,g.length-ones)
+  }
+  return {count:groups.size,errors,get:i=>groups.get(keys[i])}
+}
+const all=range(512)
+function table(n){
+  const a=all.map(i=>history(0,i,n).join('')),b=all.map(i=>history(1,i,n).join(''))
+  return [group(a),group(b),group(all.map(i=>a[i]+b[i]))]
+}
+const windows=range(4).map(i=>table(i+1))
+function commonTable(n){
+  const keys=all.map(i=>range(n).map(t=>common(0,i+t)).join(''))
+  return {...group(keys),loss:group(keys,73).errors,keys}
+}
+const sync=range(39).map(i=>commonTable(i+1))
+function candidates(i,j,n){
+  const [a,b]=windows[n-1],left=a.get(i),right=b.get(j),both=left.filter(k=>right.includes(k));
+  return {left,right,both}
+}
+function torn(){
+  const [a,b,ab]=windows[1]
+  let plausible=0,bad=0
+  for(const k of all){
+    const left=a.get(k),right=b.get(k)
+    plausible+=left.length*right.length
+    bad+=left.filter(i=>h(i)!==h(k)).length*right.length
+  }
+  const ones=all.filter(i=>v(i,2)).length
+  return {plausible,bad,flips:2*ones*(512-ones)}
+}
+const census=torn()
+function classify(indices){
+ if(!indices.length)return 'no match'
+ const vals=new Set(indices.map(h))
+ return vals.size===1?'h = '+h(indices[0]):'both h bits'
+}
+function absoluteMinimum(prop,value){
+ return sync.findIndex(g=>g[prop]===value)+1
+}
+const phaseKeys=all.map(i=>range(9).map(t=>samples[(i+t)&511][1]&1).join(''))
+const by=k=>document.getElementById(k), set=(k,v)=>by(k).innerHTML=v,
+  status=(t,type='idle')=>'<div class="'+type+'">'+t+'</div>',
+  tableHTML=(heads,rows,highlight=-1)=>'<table><thead><tr>'+heads.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+
+    rows.map((row,i)=>'<tr class="'+(i===highlight?'focus':'')+'">'+row.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table>',
+  list=v=>v.length?'['+v.slice(0,9).join(', ')+(v.length>9?' …':'')+']':'∅'
+let i=1,j=41,n=2,len=38,closed=false
+const verdict=(...args)=>closed?status('Window closed · no reply','bad'):status(...args)
+function render(){
+  for(const [el,val] of Object.entries({i,j,iv:i,jv:j,n,span:len}))by(el).value=val
+  by('expire').disabled=closed;by('fresh').disabled=!closed
+  const {a,b,joint}=answer(i,j), {left,right,both}=candidates(i,j,n)
+  for(let r=0;r<2;r++){
+    const start=r?j:i, local=r?right:left, bits=r?b:a
+    set(r?'b':'a','<small>Analyst · X'+(r?8:6)+' = '+samples[start][r]+' · h = '+h(start)+'</small>'+
+    tableHTML(['Offset',...(r?eight:six)],range(n).map(d=>['+'+d,...read(r,start+d)]))+
+    '<small>'+local.length+' compatible starts · '+list(local)+'</small>'+
+    verdict(n>=3?'Solo XOR · '+bits.join(' ⊕ ')+' = '+toBit(bits):'Solo record · '+classify(local),n>=3?'good':'idle'))
+  }
+  const t=toBit(joint),bad=t!==h(i), matched=i===j
+  const slogan=n<2?'One reading cannot guarantee recovery for every start.':matched?'The two issued windows start together in this experiment.':bad?'The shortcut flips h because the two mask-73 readings disagree.':'The shortcut agrees by coincidence. The two starts differ.'
+  set('result',closed?'<b>Expired</b> · no bit is released. The analyst can still inspect the evidence below.':'<b>Analyst check</b> · '+slogan)
+  set('joint','<b>Shortcut under an alignment premise</b>'+
+    tableHTML(['Mask','58 · i','73 · j','1 · i+1'],[['Bit',joint[0],joint[1],n>1?joint[2]:'—']])+
+    verdict(n<2?'Need a second reading':joint.join(' ⊕ ')+' = '+t+' · true h at i is '+h(i),n<2?'idle':bad?'bad':'good')+
+    '<small>Shared start candidates · '+list(both)+'<br>Assuming alignment · '+classify(both)+'</small>')
+  const exact=classify(left)
+  set('possible','<b>Without an alignment premise</b>'+
+    '<p>The observed local histories admit '+left.length+' × '+right.length+' = '+left.length*right.length+' ordered start pairs. The rank-six record governs the target bit.</p>'+
+    verdict(exact==='both h bits'?'Ambiguous · withhold h':'Exact on this record · '+exact,exact==='both h bits'?'bad':'good')+
+    (left.length===1&&right.length===1?
+        verdict('Nine-bit keys · '+phaseKeys[left[0]]+' / '+phaseKeys[right[0]],left[0]===right[0]?'good':'bad'):
+        '<small>To check index equality, try four local readings per side. With independent starts use the full Cartesian product.</small>'))
+  set('len',len)
+  const g=sync[len-1],a57=g.keys[i],b57=g.keys[j], hit=a57===b57
+  set('bits',range(39).map(k=>k<len?'<span class="'+(a57[k]===b57[k]?'':'diff')+'">'+a57[k]+b57[k]+'</span>':'<span class="untested">–</span>').join(''))
+  set('test',verdict(!hit?'Different prefixes · reject alignment':g.get(i).length===1?'Unique start on this orbit':'Same prefix · '+g.get(i).length+' starts remain',!hit?'bad':g.get(i).length===1?'good':'idle')+
+    '<small>Left candidates · '+list(g.get(i))+'<br>Right candidates · '+list(g.get(j))+'</small>')
+  const ks=[...new Set([12,13,38,39,len])].sort((x,y)=>x-y)
+  set('threshold','<b>One shared linear question</b>'+
+    tableHTML(['Length','Classes','h errors','73 errors'],ks.map(k=>[k,sync[k-1].count,sync[k-1].errors,sync[k-1].loss]),ks.indexOf(len))+
+    '<p>Thirteen bits always determine h on this record. Thirty-nine are needed to determine mask 73 and the phase index in the worst case.</p>')
+  set('counts',tableHTML(['Length','Six','Eight','Aligned'],windows.map((gs,k)=>[k+1,...gs.map(g=>g.count+' / '+g.errors)]),n-1)+
+    '<small>Each cell gives distinct records / unavoidable errors. Across 262,144 independent pairs, '+census.plausible.toLocaleString('en-US')+' two-reading records also fit an aligned start. In '+census.bad.toLocaleString('en-US')+' of those cases, the shortcut gives the wrong h.</small>')
+}
+function preset(x,y,m=2,k=38){i=x;j=y;n=m;len=k;render()}
+for(const el of ['i','iv','j','jv','n','span']){
+ by(el).addEventListener('input',e=>{
+    const x=Number(e.target.value)
+    if(!e.target.value||!Number.isInteger(x)||x<+e.target.min||x>511)return
+    if(el[0]==='i')i=x
+    if(el[0]==='j')j=x
+    if(el==='n')n=x
+    if(el==='span')len=x
+    render()
+ })
+ by(el).addEventListener('blur',()=>render())
+}
+for(const btn of document.querySelectorAll('.k'))btn.onclick=()=>{len=+btn.textContent;render()}
+by('torn').onclick=()=>preset(1,41)
+by('match').onclick=()=>preset(151,151)
+by('align').onclick=()=>preset(i,i,n,len)
+by('amb').onclick=()=>preset(1,1,1,12)
+by('late').onclick=()=>preset(1,41,2,38)
+by('advance').onclick=()=>preset(wrap(i+1),wrap(j+1),n,len)
+by('expire').onclick=()=>{closed=true;render()}
+by('fresh').onclick=()=>{closed=false;render()}
+render()
+</script></html>

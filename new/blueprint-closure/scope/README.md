@@ -1,0 +1,13 @@
+# Blueprint 21 · Alignment on the 512-start orbit
+
+[Open the offline calculator](index.html) · [Print plate](alignment.pdf) · [Vector plate](alignment.svg)
+
+The calculator reads the 512 consecutive rows named 286 from [packet.csv](../fixtures/inputs/packet.csv) at build time. Start indices are analyst inputs for choosing a case. The displayed receiver classes come from grouping the measured histories. Phase labels, new observations and source authority do not arrive through those classes.
+
+* Compare **Torn example** (1, 41) and **Same visible record** (151, 151) with two readings. Identical observations demand opposite first-bank bits. The latter pair is one legal aligned explanation of the former record.
+* With independent starts, the candidate set is the Cartesian product of the two local classes. Aligned starts restrict it to their intersection. The two-reading aligned signatures are injective. Thus the number of independent pairs that look aligned is the sum over aligned starts k of the two class sizes multiplied together. To count wrong answers among those pairs, replace each first class size by the number in it with h different from h(k). The direct enumeration agrees at 4,963 and 1,449 respectively.
+* With four readings per bank, each local class identifies one index on this declared record. The calculator uses a lookup and displays its nine successive low bits as an equality key. There are 512 keys, all distinct. The two keys compare indices only. A second source running at the same phase can supply identical values.
+* The shared mask test is a separate observation contract. Equal prefixes decide a requested function exactly when each prefix class has one value of it. Enumerating all starts gives two unavoidable h errors at length 12 and zero at 13. For mask 73 the corresponding transition is 38 to 39. Indeed starts 1 and 41 still share 38 answers but disagree on that mask. Equality for the first 38 therefore cannot universally protect the joint shortcut. Longer prefixes refine shorter ones, proving the sharp thresholds. These statements concern the finite record.
+* **Expire window** withholds the service answers. Analyst views remain visible. Opening and advancing are externally issued controls. No common clock, next occurrence, named source, coherent sign or probability measure follows from this arithmetic.
+
+Run `python3 -B check.py` to regenerate the HTML and SVG in memory and verify all 262,144 pairs with Node. Add `--browser` to check interactions, terminal expiry, print bounds and eight widths with Playwright and Chromium. `python3 -B build.py` deliberately writes the three rendered artifacts. PDF font and Chromium versions can affect the bytes. The native verification is separate.

@@ -1,0 +1,4 @@
+model Invalid { port [p,q] compare = [[0,1],[1,0]] }
+a = produce(p,q)
+w = enact(word("X"),a)
+prove covers([0,0],[0,0])

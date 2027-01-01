@@ -22,6 +22,10 @@ def main():
         for s in ['js','json']:
             q=p+'-replay.'+s
             put(rows,q,co,J+q)
+    for a in ['seed-enlistment','selected-square-duality']:
+        for ext in ['js','json']:
+            f=a+'-replay.'+ext
+            put(rows,f,'c72524da',J+f)
     for line in """Handoff 20f037ea12 new/joint-acquisition-frontier/NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md
 Synthesis 20f037ea12 new/joint-acquisition-frontier/FOUNDATIONAL-SYNTHESIS-20261231.md
 Shared ff000d23 framework-20261223/SHARED.md
@@ -42,6 +46,23 @@ Symmetry 087f97e0 new/paper-frontier/12/README.md
 Ground 560c721d new/paper-frontier/12/Bridge.md
 Papers08 977036ea new/correspondences/08/README.md
 Papers09 b09fba25 new/correspondences/09/README.md
+IntegrationLedger 5bf2c2f2 new/integration/capacity/Ledger.md
+Origin62 2bc94076 new/relational-origin/REPORT-62.md
+Origin63 2bc94076 new/relational-origin/REPORT-63.md
+Ground13 281b48bc new/paper-frontier/13/Effect.md
+GroundLedger 281b48bc new/paper-frontier/13/Ledger.md
+Correspondences10 a110dfc4 new/correspondences/10/Contacts.md
+CorrespondencesLoop a110dfc4 new/correspondences/10/Loop.md
+Entropy38 e0b522dc new/entropy-geometric-frontier-20261228/experience/Coherence.md
+Threshold38 e0b522dc new/entropy-geometric-frontier-20261228/experience/Threshold.md
+Hidden20 072acc81 new/hidden-return/20/checks/core.log
+AlgorithmLatest a0887be1 algorithm-20261223/README.md
+Duality c72524da new/joint-acquisition-frontier/SELECTED-SQUARE-DUALITY-20270101.md
+FalseBridge c72524da new/joint-acquisition-frontier/FALSE-GEOMETRIC-BRIDGE-20270101.md
+OBL20 b2f02922 new/fork-beal/after/contact/REPORT.md
+OBLLedger20 b2f02922 new/fork-beal/after/contact/LEDGER.md
+Entropy38c 10cb17d7 new/entropy-geometric-frontier-20261228/experience/Geometry.md
+Symmetry13 2897ceb2 new/paper-frontier/13/Ledger.md
 Blueprint20 5bcfdd53d new/blueprint-lease/REPORT-20.md""".splitlines():
         k,r,q=line.split()
         put(rows,k+'.md',r,q)

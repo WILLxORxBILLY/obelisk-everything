@@ -1,0 +1,18 @@
+model Local {
+ port [left,right]
+ compare = [[0,1],[1,0]]
+}
+a = produce(left,right)
+t = turn(a,left)
+u = turn(a,t)
+v = turn(a,u)
+w = turn(a,v)
+first = compare([left],[t])
+second = compare([t],[u])
+third = compare([u],[v])
+fourth = compare([v],[w])
+diff = other(w,left)
+checkx = compare([left],[diff])
+checky = compare([right],[diff])
+read packet = [first,second,third,fourth,checkx,checky]
+prove force([0,0,0,0,0,0],0,other(packet,[1,1,1,1,0,0]),0)
