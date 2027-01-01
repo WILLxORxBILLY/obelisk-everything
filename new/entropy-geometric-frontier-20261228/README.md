@@ -92,6 +92,8 @@
 
 **46 · Which expressions can return?** · [Sharp depth and alignment laws](complement/README.md) · [Report](complement/Report.pdf) · [Interactive atlas](complement/atlas/Atlas.html) · [Ten plates](complement/atlas/Plates.pdf)
 
+**47 · Four directions, one crossing** · [Dense coefficients and the price of phase logic](recurrence47/README.md) · [Report](recurrence47/Report.pdf) · [Interactive atlas](recurrence47/atlas/Atlas.html) · [Nine plates](recurrence47/atlas/Plates.pdf)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.
