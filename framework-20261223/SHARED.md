@@ -238,3 +238,13 @@ Full text: `closure/core/README.md`; page `closure/core/atlas.html`; plate 11; r
 - **As little as the law allows: not forced** (`two_rules`). Only "nothing comes from nothing" is (`nothing_from_nothing`). "All of it" is nearly its opposite: all that is ready goes. With the least squares, flat stays flat (`flat_stays_flat`).
 - **So three demands and a bridge become one demand and one reading:** a cut brings the least price, and H3 for prices. "Acts settle lengths" is not needed any more.
 - **Next:** why a least price at all?
+
+## Why a least price at all? (Jan 1, Ellis session, run 81; hard problem 3)
+
+Full text: `closure/ways/README.md`; page `closure/ways/atlas.html`; plate 12; replay `closure/ways/replay.sh`. Weak news, in the added formulation.
+- **Nothing has to be least.** Let a gap be a count of alike pieces that go one way or the other, and let all ways be there, each once. Then the mean of all ways that fit what is told and the law is the way with the least sum of squared gaps, and only that one (`Ways.mean_is_least`). It uses that news adds (forced for weak news, run 80).
+- **Far does not count: it comes out.** Over all ways two different gaps have nothing to do with each other, at any distance (`two_readings`). So "only those two" for prices is not needed, and its open number is 0.
+- **The price is the number of ways** (`price_adds`, `even_is_commonest`).
+- **What is supplied now:** H-pieces (a gap is such a count, as many pieces for each link), and all ways each once (H-all, no names). H-pieces is not forced by the core, which has no lengths; but the core makes numbers only by counting.
+- **It can fail.** A single way strays from the mean by about the root of the number of pieces. So each cut brings noise.
+- **Open:** which way one sees (the same as: which class of things an experience reads). **Next:** what are the pieces? Are they the signs of the rings round a link (steps 286, 298)?

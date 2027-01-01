@@ -1,0 +1,26 @@
+# G7. All ways. p, q, r: three pieces of news, each read by a probe of its own. x, y, z: what makes each piece go the one way. s is silent to all. A way = any of x, y, z together, or none: eight ways, and all are there.
+# 1 and 2: to know one piece tells nothing of another, neither that it went the one way nor that it did not. 3 and 4: also when something is told of the two together: told that they differ, neither of them is known. 5: but then what one did fixes what the other did. 6: and a third piece is not touched by what is told of the two.
+model Ways {
+  port [p, q, r, x, y, z, s]
+  compare = [
+    [0,0,0,1,0,0,0],
+    [0,0,0,0,1,0,0],
+    [0,0,0,0,0,1,0],
+    [1,0,0,0,0,0,0],
+    [0,1,0,0,0,0,0],
+    [0,0,1,0,0,0,0],
+    [0,0,0,0,0,0,0]
+  ]
+}
+case ways = [s, x, y, other(x, y), z, other(x, z), other(y, z), other(x, other(y, z))]
+read a = compare(p, ways)
+read b = compare(q, ways)
+read c = compare(r, ways)
+read told = other(a, b)
+refute force(a, 0, b, 0)
+refute force(a, 0, b, 1)
+refute force(told, 1, a, 0)
+refute force(told, 1, a, 1)
+read both = change(told, a)
+prove force(both, 1, b, 0)
+refute force(told, 1, c, 0)
