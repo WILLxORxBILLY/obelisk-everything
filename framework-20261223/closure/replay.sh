@@ -5,6 +5,7 @@ set -uo pipefail
 D="$(cd "$(dirname "$0")" && pwd)"; cd "$D"; T="$(mktemp -d)"; fail=0
 ok() { echo "ok   $1"; }; bad() { echo "FAIL $1"; fail=1; }
 python3 -I cross_sign.py > "$T/log" && cmp -s "$T/log" cross_sign.log && ok "cross_sign.py matches cross_sign.log" || bad "cross_sign.py"
+python3 -I two_lines.py > "$T/tlog" && cmp -s "$T/tlog" two_lines.log && ok "two_lines.py matches two_lines.log" || bad "two_lines.py"
 python3 -I experienced.py > "$T/elog" && cmp -s "$T/elog" experienced.log && ok "experienced.py matches experienced.log" || bad "experienced.py"
 (python3 -I ownstep_share.py 2; python3 -I ownstep_share.py 3) > "$T/olog" && cmp -s "$T/olog" ownstep_share.log && ok "ownstep_share.py matches ownstep_share.log (about a minute)" || bad "ownstep_share.py"
 mkdir -p "$T/g/obl" && cp gen_obl.py plate.py cross_sign.py "$T/g/" && (cd "$T/g" && python3 -I gen_obl.py && python3 -I plate.py >/dev/null)
@@ -22,7 +23,7 @@ if [ -n "${OBL:-}" ]; then
   done
 else echo "skip .obl (set OBL)"; fi
 if [ -n "${MATHPROJ:-}" ] && [ -n "${LEAN_BIN:-}" ]; then
-  for f in ClosureSign ExperiencedShare; do cp ../checks/$f.lean "$MATHPROJ/P$f.lean"
+  for f in ClosureSign ExperiencedShare GoesOnOrder; do cp ../checks/$f.lean "$MATHPROJ/P$f.lean"
   (cd "$MATHPROJ" && PATH="$LEAN_BIN:$PATH" lake env lean P$f.lean) > "$T/lean.log" 2>&1 && cmp -s "$T/lean.log" ../checks/$f.log && ok "$f.lean compiles, axioms as logged" || bad "$f.lean"; done
 else echo "skip Lean (set MATHPROJ and LEAN_BIN)"; fi
 (sha256sum -c SHA256SUMS --quiet) && ok "SHA256SUMS" || bad "SHA256SUMS"
