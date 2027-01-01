@@ -206,3 +206,5 @@ Hard problem 3 asks for a measure that comes from a law, not a convenient spread
 - **The least gap now rests on three demands:** bring as little as the law allows; news adds to news; H-near. This corrects run 75, whose "sum of squared gaps" left out that news must add.
 - **The reach of one told length on the net:** about 1/D⁴ by the acts, 1/D⁵ by the energy, and 4.4 times less per link with the squared gaps.
 
+**Common_9_Cycle, the Turok session** (hard problem 2; `checks/turok/obl/Common_9_Cycle.obl`, run here with every flip refused alone, 19 judgments). In one source, one bill: the cycle sign of step 236 and the three-act sign of step 282. The order record and the comparisons fix the sign on forests and for three hits. A cycle needs its holonomy. No single record fixes the sign alone.
+
