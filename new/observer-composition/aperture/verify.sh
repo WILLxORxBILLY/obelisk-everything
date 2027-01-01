@@ -10,7 +10,7 @@ while IFS=$'\t' read -r file sha commit path;do
  if [[ "${CHECK_REFS:-0}" == 1 ]];then git show "$commit:$path"|cmp - "$file";fi
 done <pins.tsv
 echo 'Pinned inputs verified.'
-snap=$(sha256sum full.json routing.json results.json trit.json native/traces.json index.html)
+snap=$(sha256sum feedback.json full.json routing.json results.json trit.json native/traces.json index.html)
 python3 --version
 rustc --version
 echo "Interpreter $(sha256sum "$B" | cut -c1-64)"
@@ -21,6 +21,7 @@ if grep -Eq 'sorryAx|_native|implemented_by|ofReduceBool|trustCompiler' "$d"/lea
 python3 -B bridge.py
 python3 -B trit.py
 python3 -B routing.py
+python3 -B feedback.py
 bash native/verify.sh
 python3 -B cad/verify.py
 bash cad/rebuild.sh "$d/solids" --solids-only

@@ -62,7 +62,17 @@ with sync_playwright()as pl:
  assert p.evaluate('facts.key==="1001111011" && facts.offered[1]===facts.tests[1].goal[1]')
  p.locator('[data-key=plan]').filter(has_text='Intended').click()
  assert p.evaluate('facts.key==="1101111011"')
- print('Routing substitution and recovery passed.')
+ p.evaluate('''()=>{
+  for (let bank of [0,1])for (let rail of [0,1,2]){
+    Object.assign(s,{bank,rail})
+    show()
+    const k=facts.feedback.change
+    if(!facts.indistinguishable[rail].includes(k))throw Error('wrong substitution')
+    action('plan',891^(1024>>k))
+    if(facts.offered[rail]!=facts.tests[1].goal[rail])throw Error('broken launch')
+  }
+ }''')
+ print('Routing substitution and recovery passed on both banks and every launch.')
  for w in [320,390,768,900,1170,1440]:
   p.set_viewport_size(dict(width=w,height=970))
   for i in range(9):

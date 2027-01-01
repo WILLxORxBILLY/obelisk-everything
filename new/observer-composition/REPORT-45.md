@@ -122,7 +122,18 @@ The price is **five scalar readings** in this particular menu. It does not inclu
 | 1 | 2,8 | 6,10 |
 | 2 | 3,10 | 2,9 |
 
-Independently choose such a replacement for each input. Every observed path is now right and every schedule is wrong. The quantified distinction is one common implementation versus a different hidden selection for each test. To verify the word on one launch from state changes alone one would need a menu with singleton compatible directions at every step. Indeed a competing transition to the identical complete state can be spliced into the same suffix whenever that substitution is permitted. Conversely a known start and such singleton directions at each observed step reconstruct the word by induction. For correlated permissions use reachable prefix **and co-reachable suffix** constraints, keeping the hidden state. A local substitute might otherwise have no permissible completion.
+**One earlier reply is necessary and sufficient to defeat this rigidity on every launch.** This is a cost in observed binary guard replies to a selector with a fixed program and no other input information. Choose E or U once as the public bank. No access to the colour, input preparation or future result is allowed. Read the guard at one fixed visit. Conditional on just that bit, switch exactly one later choice and repeat that substitution in the reversed execution.
+
+| Bank | One-based sampled visit | Guard on 0,1,2 | Change if zero | Change if one |
+|---|---:|---|---:|---:|
+| E | 1 | 0,0,1 | 2 | 3 |
+| U | 3 | 1,0,1 | 6 | 9 |
+
+Check the preceding table. Each chosen visit is silent for both possible actors on the given preparation. The prefix before the decision is the genuine intended prefix. The entire forward grade and guard trace, each held role and every reverse state agree. The tap can be cleared by disagreement with the same comparison upon return since the guard survives its own turn. With zero feedback a deterministic selector has just one word, and the unique-word test precludes an altered word passing all three. One bit is sharp even when the permitted policy may otherwise choose any number of substitutions. This proves a bound on external control information, not an occupied-memory lower bound with arbitrary additional state access.
+
+[Feedback replay](aperture/feedback.py) runs the native prefix to obtain that bit, selects the two affected actor addresses externally and runs the completed native program, checking identical prefix, all values and both reversed judgments. See [E](aperture/runs/FE1011.obl), [U](aperture/runs/FU1011.obl) and [all 18 cases](aperture/feedback.json). Prefix replay is a way of checking a causal rule. A physical interleaving would require access to the guard and a live selector at that point. The executor is not assumed to compile a reading into a physical route. If the actual address or the written program is observed the words can be distinguished.
+
+Every observed path is now right and every schedule is wrong. The quantified distinction is one common implementation versus a different hidden selection for each test. To verify the word on one launch from state changes alone one would need a menu with singleton compatible directions at every step. Indeed a competing transition to the identical complete state can be spliced into the same suffix whenever that substitution is permitted. Conversely a known start and such singleton directions at each observed step reconstruct the word by induction. For correlated permissions use reachable prefix **and co-reachable suffix** constraints, keeping the hidden state. A local substitute might otherwise have no permissible completion.
 
 **Even rigidity of the values leaves the resident open.** During the third letter of the phase block, replace the reference call as follows.
 

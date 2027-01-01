@@ -11,10 +11,10 @@ function routes(){
  return rect(x,y,49,57,+key[i]?ink:'#dae8e3',4,'class=hit data-key="plan" data-val="'+(s.plan^(512>>i))+'"')+text(x+24,y+20,types[i]+key[i],+key[i]?muted:ink,14)+text(x+24,y+44,vals[+key[i]],+key[i]?'white':ink,18)});
  chart+=text(458,394,'Select a grade to switch its offer.',ink,16,'start')+text(458,420,'Z0 is the original base. Z1 is D.',ink,15,'start');
  put('under',sv(760,453,chart));
- let twin=grid.indistinguishable[s.rail][0];
- panel('Change the permissions',bankSwitch()+sel('want',['Identity','Reflection'])+cap('Compare full recipient grades')+tab(['Trit','Start','Goal','Here'],g.map((v,i)=>[sym[i],grid.inp[i],test.goal[i],v+(v==test.goal[i]?' ✓':' ×')]),s.rail)+cap('Single input · reflection test')+sel('rail',sym)+row(btn('plan',891,'Intended'),btn('plan',891^(1024>>twin),'Silent substitution'))+tip('For '+sym[s.rail]+', switching visit '+twin+' in the intended word changes no grade at any step. The other launches expose the change.',1)+cap('Five binary probes for the selected goal')+math(test.panel.map(t=>sym[t>>3]+' / p'+t%8).join('   ·   ')));
+ let feedback=data.feedback[bank()+[0,1,2][s.rail]+'011'],twin=feedback.change;
+ panel('Change the permissions',bankSwitch()+sel('want',['Identity','Reflection'])+cap('Compare full recipient grades')+tab(['Trit','Start','Goal','Here'],g.map((v,i)=>[sym[i],grid.inp[i],test.goal[i],v+(v==test.goal[i]?' ✓':' ×')]),s.rail)+cap('Single input · reflection test')+sel('rail',sym)+row(btn('plan',891,'Intended'),btn('plan',891^(1024>>twin),'Silent substitution'))+tip('At visit '+feedback.tap+' the guard is '+feedback.reply+'. That one earlier bit selects visit '+twin+' for substitution. Every grade on input '+sym[s.rail]+' stays identical.',1)+cap('Five binary probes for the selected goal')+math(test.panel.map(t=>sym[t>>3]+' / p'+t%8).join('   ·   ')));
  track('plan',1023,'Move through all 1,024 words or select any cell. Releasing the two-choice restriction gives '+test.any6[0].toLocaleString('en-US')+' exact schedules out of 6¹⁰.');
  meters(['Word',key],['Right here',3-error(g)+' / 3'],['Typed exact',test.winners.length],['Distinct maps',grid.maps]);
  method('At V or U choose the low or high actor independently, even on repeated visits. At Z choose the original base or its partner. The five probes compare the indicated outputs to original bank profiles. They test one common word across preparations. No observation forces that word to repeat, and the test is conditional on faithful probes. A different word per input can pass every launch. Counts in the six-choice test use forward and backward enumeration at depth five.');
- facts={key,offered:g,...grid}
+ facts={key,offered:g,feedback,...grid}
 }
