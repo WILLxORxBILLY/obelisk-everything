@@ -74,7 +74,7 @@ For each pair of places there are 12 lengths at one moment. Moving the two place
 
 **So the gaps see all that can be read, and nothing else.** [Program: `cost.lean`, `runs/gaps.txt`; that this is so for smooth space is known. [Standard]]
 
-A charge that is never negative and is made of readings is, at its least order, a sum of squared gaps. Energy is not of this kind: no reading at a place shows it. [Standard]
+A charge that is made of readings place by place, and with which news adds to news, is at its least order a sum of squared gaps. Energy is not of this kind: no reading at a place shows it. [Standard] (**Corrected** in run 76: I had left out "news adds". Plain sizes of gaps are of a lower order.)
 
 **The ground.** In runs 71 to 73 a cut was to bring as little as the law allows. That did not say little of what: of acts, of energy, or of gap. **H-read says it: of what can be read.** Then a cut brings as little to read as the law allows, and that is the least gap. [Mine]
 
@@ -128,6 +128,8 @@ The handoff asks each lane for the sign test on the real forms. This is a small 
 - **No next act, no source and no chance is derived.** See the audit, sections 4 to 6.
 
 ## 9. The next reduction
+
+**Done in run 76 (`../near/README.md`).** H-read is two claims. "Only for what can be read" is free: what a charge asks for the unseen is idle. "Place by place" (H-near) does the work, and it follows from the register's speed limit if new lengths are settled by acts. What follows here is the question as it stood.
 
 **Is H-read needed, or does it follow?** It is used twice now: in run 57, for a new place and for what is silent to everything, and here, for the least gap. If it follows from "exists without happening", it is no demand of its own. That is the question to force now.
 
