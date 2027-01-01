@@ -91,7 +91,12 @@ Short commit names in this file stand for the full ones above. The peer `.js` an
 - reversal changes 384 / 430 / 480 traces with the endpoint and bill fixed;
 - erasure accepts 28 phases, all positive, with 228/256 in the failed cell and area 114/121;
 - the crossing root w = 4/147 is unique on [0, w]. | derived | `r19_tape.py` |
-| E7 | The product prices (two products for the sealed bit, 2 + 2k for continuing use, 273 shared changes) and the 720-word parity masks. | not rechecked (circuit minimality; the 720 words are not in the pinned inputs) | open for this lane |
+| E7 | Section 6: the sealed supplement costs exactly two products on the eight wires (no affine function and no one-product form ab + c separates the 31 pairs). Section 9:
+- circuit 9 (pinned `paid/circuits.json`) encodes record 9, and labels 1 and 2 swap under D with tag law t′ = (t3, t2, t1+t3, t0);
+- both displayed one-bit codes are injective with tag and label and update exactly by their laws, with two products per load and per step;
+- the sealed r fails every binary hint at the stated witnesses;
+- tag 6's cycle 12, 60, 63, 15 rules out an autonomous one-bit code. | derived | `r19_tape.py` |
+| E8 | Section 9's lower bounds: the price 2 + 2k for k ≥ 1 is optimal, and the hint [L=0] fails for every code. Also the 273 shared changes and the 720-word parity masks. | not rechecked (the elimination certificate and the 720 words are not in the pinned inputs) | open for this lane |
 
 ## F. Blueprint 20 (B20)
 
@@ -131,7 +136,7 @@ Short commit names in this file stand for the full ones above. The peer `.js` an
 Nothing here stipulates a physical reference, an occurrence scheduler, a probability law or a Hilbert geometry. Where a reference or a record appears, it is marked **supplied**.
 
 **Open for this lane.**
-- E7 and F5: the product prices of Report 19 and the bank costs of Blueprint 20.
+- E8 and F5: Report 19's lower bounds on continuing prices, and the bank costs of Blueprint 20.
 - A signed structure that the fixtures themselves supply. Section K shows that resident uniformity leaves only two structures, and that neither makes the actual receipts valid parents.
 
 ## K. The native acceptance battery (second pass, Jan 1, 2027)
@@ -144,7 +149,7 @@ The handoff asks whether the actual fixtures embed the independent four-mark con
 | K2 | **The rank-eight chart is the cube.** Report 57's $J_8$, the e-block of the native table in `Actual8.obl`, and Blueprint 16's chart ($\beta_{ij}=1$ when $i\oplus j\in\{1,2,4\}$) are one form. It is nondegenerate, so the centre of its charge algebra is scalar. | derived | `battery.py` |
 | K3 | **The square.** From the hit (7, 39), residents 64, 32, 64, 32 return through 103 and 71, and 32 and 64 are mutually silent. This holds natively and in Lean. | derived | `native/Square8.obl` (12 of 12 judgments); Lean row 105 |
 | K4 | **No independent pair inside the square.** Any two of the square's four receipts span only three dimensions. Four independent grades appear only with the held pair R = (3, 35) and a receipt of actor 64: (39, 103) or (71, 7). Their cross matrices are 0101 and 1010, both mixed. So their literal lifts do not commute: the commutator is neither scalar nor central. Yet the native comparison of the two actors is 0. The actual fixture is neither the cover's coordinate-disjoint witness (all one) nor genuinely silent (all zero). | derived | `battery.py`; Lean row 105 |
-| K5 | **Signed structure on the square.** Only two of the 256 refinements give every resident one square, in E and in U: all even, and all odd. The second is Blueprint 16's declared charge. With residents even, the hit (7, 39) joins an even and an odd version, and its real lift $(g_7+g_{39})/\sqrt2$ is nilpotent. With residents odd, both versions are odd, and the lift is a unitary square root of −1. 16 refinements make all six actual versions involutions, but each tells residents apart by their square. So the cover's premise (real unit lifts of involutive parents) is not met by the actual receipts under any resident-uniform structure. | countermodel | Lean rows 104, 105; exact algebra in `battery.py` |
+| K5 | **Signed structure on the square.** Only two of the 256 refinements give every resident one square, in E and in U: all even, and all odd. The second is Blueprint 16's declared charge. With residents even, the hit (7, 39) joins an even and an odd version, and its real lift $(g_7+g_{39})/\sqrt2$ is nilpotent. With residents odd, both versions are odd, and the lift is a unitary square root of −1. 16 refinements make all six actual versions involutions, but each tells residents apart by their square. So the cover's premise (real unit lifts of involutive parents) is not met by the actual receipts under any resident-uniform structure. Both uniform structures have Arf invariant 0, so the chart's symmetries do not prefer either. Native judgments never read q, so the signed structure is a supplied reference. | countermodel | Lean rows 104, 105; exact algebra in `battery.py` |
 | K6 | Under Blueprint 16's declared charge, a single actual contact generates a group of order 4 that contains −1. So B3's "trivial kernel with at most one edge" does not hold for actual receipts there. | derived | `battery.py` |
 | K7 | **Embedding, as profiles.** The independent four-mark witness embeds in the chart as profiles: 2,048 ordered choices of parents $p_1,p_1+32,p_3,p_3+64$ with all six comparisons 1 and full rank. None uses only the actual retained versions. | derived | `battery.py` |
 | K8 | **PairFold** (Blueprint 15/16). Actor 3 on tap 1 and actor 12 on tap 4 leave the receipts (1, 2) and (4, 8). The cross matrix is 1001, mixed, and the native actor comparison is 0. Under the declared charge the parents are odd. With residents even they are involutions and the lifts are unit involutions, but the lifts do not commute. | derived | `battery.py`; Lean row 105 |

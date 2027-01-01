@@ -81,6 +81,10 @@ report("countermodel: under both resident-uniform structures the actual versions
 report("the structures that do make all six actual versions involutions exist (q(32) = q(64) = 1, q(7) = q(3) = 0) but none gives all residents one square: they tell residents apart by their square",
        len(good) > 0 and not any(cv in uniform['E'] or cv in uniform['U'] for cv in good) and all(q_c(cv, 32) == 1 and q_c(cv, 64) == 1 for cv in good),
        f"{len(good)} of 256")
+ones = {c_: sum(q_c(cv, p_) for p_ in range(256)) for c_, cv in (('even', (0,) * 8), ('odd', (1,) * 8))}
+arf = {cv: sum(q_c(cv, p_) for p_ in range(256)) for cv in refs}
+report("both resident-uniform structures have Arf invariant 0 (q = 1 on 120 of 256 profiles), like 136 of the 256 refinements, so the chart's own symmetries do not prefer either; native judgments read only profiles and the comparison, never q",
+       ones == {'even': 120, 'odd': 120} and sum(1 for v in arf.values() if v == 120) == 136 and sum(1 for v in arf.values() if v == 136) == 120)
 out['refinements'] = {'uniform_E': [''.join(map(str, v)) for v in uniform['E']], 'uniform_U': [''.join(map(str, v)) for v in uniform['U']], 'involutive_versions': len(good)}
 # ---- 4. exact algebra: the parent-sum lift of the actual hit (7,39) ----
 def chart(cv):

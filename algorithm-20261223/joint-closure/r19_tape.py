@@ -81,6 +81,60 @@ report("theorem 19.4: tag kernel {0,3,48,51}; record 9 has occupancies 14, 25, 2
        f"occupancies {occ_in} / {occ_ph}; other maxima {sorted(set(others))}")
 report("theorem 19.4: the supplement r = x4 + x0 (t0+t1+t2+t3+t0(t1+t2)) separates all 31 colliding pairs of record 9; the pair differences by tag 0..15 are 51,3,48,3,3,3,51,3,48,51,48,51,48,51,48,51",
        len(pairs9) == 31 and all(r(a) != r(b) for a, b in pairs9) and diffs == [51, 3, 48, 3, 3, 3, 51, 3, 48, 51, 48, 51, 48, 51, 48, 51], str(diffs))
+
+# ---- section 6: exactly two products for the sealed supplement ----
+W = [[x >> i & 1 for i in range(6)] + [int(LAB[8][x] != 0), int(LAB[8][x] == 2), 1] for x in range(64)]
+aff = [[sum(W[x][k] for k in range(9) if m >> k & 1) % 2 for x in range(64)] for m in range(512)]
+deltas = [a ^ b for a, b in pairs9]
+cpat = {tuple(aff[m][a] ^ aff[m][b] for a, b in pairs9) for m in range(512)}
+one_product = sum(1 for ma in range(512) for mb in range(ma, 512)
+                  if tuple(1 ^ ((aff[ma][a] & aff[mb][a]) ^ (aff[ma][b] & aff[mb][b])) for a, b in pairs9) in cpat)
+report("section 6: on the eight wires (six inputs, the two public code bits) no affine function and no ab + c with one product separates the 31 pairs; the stated r uses two, so the encoder price is exactly two",
+       len(cpat) == 4 and not any(all(v) for v in cpat) and one_product == 0)
+# ---- section 9: the continuing private bit on the seven products of circuit 9 ----
+circ = json.loads(blob('new/fork-beal/after/joint/paid/circuits.json'))['9']
+def wires(x):
+    w = [x >> i & 1 for i in range(6)] + [1]
+    for ma, mb in circ['gates']:
+        w.append((sum(w[k] for k in range(len(w)) if ma >> k & 1) % 2) & (sum(w[k] for k in range(len(w)) if mb >> k & 1) % 2))
+    return w
+Sm = lambda w, m: sum(w[k] for k in range(len(w)) if m >> k & 1) % 2
+enc = {}
+for x in range(64): enc.setdefault(tuple(Sm(wires(x), m) for m in circ['out']), set()).add(LAB[8][x])
+sig = {}
+for x in range(64): sig.setdefault(LAB[8][x], set()).add(LAB[8][lin(D, x)])
+tb = lambda x, i: tag(x) >> i & 1
+report("section 9: circuit 9's two outputs encode record 9; under D the labels 1 and 2 swap and the tag moves as t' = (t3, t2, t1+t3, t0)",
+       len(enc) == 3 and all(len(v) == 1 for v in enc.values()) and sig == {0: {0}, 1: {2}, 2: {1}}
+       and all([tb(lin(D, x), i) for i in range(4)] == [tb(x, 3), tb(x, 2), tb(x, 1) ^ tb(x, 3), tb(x, 0)] for x in range(64)))
+def sol(qf, upd, hdef):
+    return (len({(tag(x), qf(x), LAB[8][x]) for x in range(64)}) == 64
+            and all(qf(lin(D, x)) == upd(qf(x), [tb(x, i) for i in range(4)], hdef(x)) for x in range(64)))
+q1 = lambda x: (lambda w: Sm(w, 14981) ^ (Sm(w, 15) & (Sm(w, 5810) ^ (Sm(w, 4) & Sm(w, 817)))))(wires(x))
+u1 = lambda q, t, hh: q ^ t[1] ^ ((t[3] ^ hh) & (t[2] ^ ((t[1] ^ t[2] ^ t[3]) & hh)))
+q2 = lambda x: (lambda w: Sm(w, 4241) ^ (Sm(w, 1) & (Sm(w, 2178) ^ (Sm(w, 50) & Sm(w, 10124)))))(wires(x))
+u2 = lambda q, t, hh: q ^ t[1] ^ ((t[2] ^ t[3]) & (t[0] ^ hh ^ ((t[0] ^ t[3]) & (t[0] ^ t[1] ^ t[2] ^ hh))))
+report("section 9: both displayed one-bit codes (hint [L=2], and hint [L=1]) are injective together with the tag and the label, and update exactly by their displayed laws under D; each law has two products, as does each load on the circuit-9 wires",
+       sol(q1, u1, lambda x: int(LAB[8][x] == 2)) and sol(q2, u2, lambda x: int(LAB[8][x] == 1)))
+def hint_ok(code, hdef):
+    seen = {}
+    for x in range(64):
+        k = (tag(x), code(x), hdef(x)); v = code(lin(D, x))
+        if seen.setdefault(k, v) != v: return False
+    return True
+hints = {0: lambda x: int(LAB[8][x] == 0), 1: lambda x: int(LAB[8][x] == 1), 2: lambda x: int(LAB[8][x] == 2)}
+wit = {0: (12, 15), 1: (24, 27), 2: (0, 3)}
+report("section 9: the sealed code r of section 6 fails every binary hint; the stated witnesses (12,15), (24,27), (0,3) have equal old data and equal hint but unequal next r",
+       not any(hint_ok(r, hd) for hd in hints.values())
+       and all((tag(a), r(a), hints[k](a)) == (tag(b), r(b), hints[k](b)) and r(lin(D, a)) != r(lin(D, b)) for k, (a, b) in wit.items()))
+cyc = [12]
+while len(cyc) < 5: cyc.append(lin(D, cyc[-1]))
+labs = [LAB[8][x] for x in cyc[:4]]
+no_code = not any(all(qv[i] != qv[j] for i, j in ((0, 2), (1, 3))) and len({(qv[i], qv[(i + 1) % 4]) for i in range(4)}) == len({qv[i] for i in range(4)})
+                  for qv in itertools.product((0, 1), repeat=4))
+report("section 6: tag 6 is fixed and its four inputs cycle 12, 60, 63, 15 with labels 2, 1, 2, 1; no one-bit private code can update from the tag alone (constant or refusal-only hint)",
+       cyc == [12, 60, 63, 15, 12] and labs == [2, 1, 2, 1] and all(tag(x) == 6 for x in cyc) and no_code)
+
 # ---- section 11: reversal of the issuance order ----
 starts = X
 def trace(order, x):
