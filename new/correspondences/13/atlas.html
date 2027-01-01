@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the minus lives · Correspondences 13</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f1ec;color:#122d3a;font:16px/1.5 system-ui,sans-serif}main{max-width:1120px;padding:22px;margin:auto}h1{font:600 clamp(28px,5vw,54px) Georgia,serif;margin:0 0 10px}small{color:#22645e;letter-spacing:.12em;font-weight:bold}nav,aside,form{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0}button,select,label{padding:7px 11px;border-radius:6px;border:1px solid #adbcb9;background:white;color:inherit;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#153348;color:white}input{accent-color:#127465}figure{margin:0;border:1px solid #cbd3cc;border-radius:12px;overflow:auto;background:#fffefa}svg{display:block;width:100%;min-width:740px}p{max-width:880px}#desc{font-size:17px}#bill{color:#14655f;font-weight:700} [hidden]{display:none}select{max-width:100%}label select{padding:2px}
+</style><main><small>OBELISK　 /　 CORRESPONDENCES 13</small><h1>Where the minus lives</h1>
+<nav><button>01　Timing</button><button>02　Fault location</button><button>03　Signed carrier</button></nav>
+<aside><label>Roots <select id="tag"><option>E</option><option>U</option></select></label><label>History <select id="route"></select></label><button id="next">Next history →</button></aside>
+<form id="tim"><label><input id="early" type="checkbox"> Flip before cut 7</label><label><input id="last" type="checkbox" checked> Flip on hit 8</label><label><input id="late" type="checkbox" checked> Flip after read</label></form>
+<form id="loc"><label>Other fault <select id="error"></select></label><label><input id="target" type="checkbox" checked> Invert target return</label></form>
+<form id="car"><label><input id="small" type="checkbox"> Distinct first four</label></form>
+<figure id="plate"></figure><p id="bill"></p><p id="desc"></p><p>All readings assume the specified interfaces. An equally signed replacement passes every value check. On small screens scroll within the plate.</p></main>
+<script>
+const model={"clean":{"10":[[23,35],{"10":["11234231",["ABCDBADC","CDABBADC"]],"00":["2",["ABCDDCBA","ADCBBCDA","CDABDCBA"]],"01":["123012110",["ADCBDABC","CBADBCDA"]],"11":["3343",["CBADDABC"]]},[23,[5,"2","123012110"],[35,"11234231","3343"]]],"11":[[11,20],{"01":["443310",["ABCDBCDA","ADCBBADC","CDABBCDA"]],"10":["0012341",["ABCDDABC","CDABDABC"]],"11":["3410",["ADCBDCBA"]],"00":["3400112",["CBADBADC","CBADDCBA"]]},[11,[5,"3400112","443310"],[17,"0012341","3410"]]],"00":[[5,9,18,35],{"1101":["123012110",["AACBBDDC","ADCBDABC","ADDBBACC","ADDBCCBA","CBADBCDA","CBBDAADC","CDDBAABC","CDDCABBA"]],"1111":["3343",["AACDDBBC","ABBACDDC","CBADDABC","CCADDBBA"]],"1010":["",["ABBDCCDA"]],"0110":["2",["ABBDDACC","ABCDDCBA","ADCBBCDA","ADDACBBC","CCABBDDA","CDAADBBC","CDABDCBA"]],"0000":["01200",["ABCCBDDA","CBBCADDA"]],"1110":["11234231",["ABCDBADC","ADCCDBBA","CBAABDDC","CBBDDCAA","CDABBADC","CDDBBCAA"]]},[5,[9,"01200","2"],[27,[9,"","123012110"],[35,"11234231","3343"]]]],"01":[[5,11,17],{"110":["0012341",["ABBDCADC","ABCDDABC","CDABDABC"]],"001":["3400112",["ABCABDDC","ADCADBBC","CBACBDDA","CBADBADC","CBADDCBA"]],"101":["443310",["ABCDBCDA","ADCBBADC","CDABBCDA","CDACDBBA"]],"111":["3410",["ADCBDCBA","ADDBCABC","CDDBACBA"]],"000":["34120",["CBBDACDA"]]},[5,[17,"34120","3400112"],[11,"443310",[17,"0012341","3410"]]]]},"routes":{"AACBBDDC":[0,[128,164,128,195,163,195,160,195,128]],"AACDDBBC":[0,[128,164,128,195,160,195,163,195,128]],"ABBACDDC":[0,[128,164,196,164,128,195,160,195,128]],"ABBDCADC":[1,[128,164,196,164,199,132,160,195,128]],"ABBDCCDA":[0,[128,164,196,164,199,132,199,164,128]],"ABBDDACC":[0,[128,164,196,164,199,164,128,195,128]],"ABCABDDC":[1,[128,164,196,135,163,195,160,195,128]],"ABCCBDDA":[0,[128,164,196,135,196,164,199,164,128]],"ABCDBADC":[0,[128,164,196,135,228,132,160,195,128]],"ABCDBCDA":[1,[128,164,196,135,228,132,199,164,128]],"ABCDDABC":[1,[128,164,196,135,228,135,163,195,128]],"ABCDDCBA":[0,[128,164,196,135,228,135,196,164,128]],"ADCADBBC":[1,[128,164,199,132,160,195,163,195,128]],"ADCBBADC":[1,[128,164,199,132,228,132,160,195,128]],"ADCBBCDA":[0,[128,164,199,132,228,132,199,164,128]],"ADCBDABC":[0,[128,164,199,132,228,135,163,195,128]],"ADCBDCBA":[1,[128,164,199,132,228,135,196,164,128]],"ADCCDBBA":[0,[128,164,199,132,199,164,196,164,128]],"ADDACBBC":[0,[128,164,199,164,128,195,163,195,128]],"ADDBBACC":[0,[128,164,199,164,196,164,128,195,128]],"ADDBCABC":[1,[128,164,199,164,196,135,163,195,128]],"ADDBCCBA":[0,[128,164,199,164,196,135,196,164,128]],"CBAABDDC":[0,[128,195,163,135,163,195,160,195,128]],"CBACBDDA":[1,[128,195,163,135,196,164,199,164,128]],"CBADBADC":[1,[128,195,163,135,228,132,160,195,128]],"CBADBCDA":[0,[128,195,163,135,228,132,199,164,128]],"CBADDABC":[0,[128,195,163,135,228,135,163,195,128]],"CBADDCBA":[1,[128,195,163,135,228,135,196,164,128]],"CBBCADDA":[0,[128,195,163,195,128,164,199,164,128]],"CBBDAADC":[0,[128,195,163,195,160,132,160,195,128]],"CBBDACDA":[1,[128,195,163,195,160,132,199,164,128]],"CBBDDCAA":[0,[128,195,163,195,160,195,128,164,128]],"CCABBDDA":[0,[128,195,128,164,196,164,199,164,128]],"CCADDBBA":[0,[128,195,128,164,199,164,196,164,128]],"CDAADBBC":[0,[128,195,160,132,160,195,163,195,128]],"CDABBADC":[0,[128,195,160,132,228,132,160,195,128]],"CDABBCDA":[1,[128,195,160,132,228,132,199,164,128]],"CDABDABC":[1,[128,195,160,132,228,135,163,195,128]],"CDABDCBA":[0,[128,195,160,132,228,135,196,164,128]],"CDACDBBA":[1,[128,195,160,132,199,164,196,164,128]],"CDDBAABC":[0,[128,195,160,195,163,135,163,195,128]],"CDDBACBA":[1,[128,195,160,195,163,135,196,164,128]],"CDDBBCAA":[0,[128,195,160,195,163,195,128,164,128]],"CDDCABBA":[0,[128,195,160,195,128,164,196,164,128]]},"E":{"v":[1,96,100,8,16,99,36,128,67,101,17,107,136,136,52,195],"labels":[6,1,3,5,11,9,14,0,12,2,4,8,7,10,15,13],"raw":[[[1,2,3,4,5,12,14,15],256],[[0,2,4,6,9,12,13,14],0],[[0,3,6,8,10,12,14,15],0],[[4,5,6,8,11,13,14,15],256],[[3,7,12],256]]},"U":{"v":[14,96,11,100,16,99,36,128,67,106,142,107,27,139,115,164],"labels":[6,9,5,3,11,13,15,0,1,2,4,8,7,10,12,14],"raw":[[[1,2,3,4,5,6,8,12],256],[[0,3,4,6,9,12,13,15],256],[[0,2,5,6,10,12,14,15],0],[[1,4,5,6,11,13,14,15],256],[[0,7,10],256]]}}
+const $=k=>document.getElementById(k),T=()=>model[$('tag').value],bit=k=>+$(k).checked
+let s,page=0,ink='#142f41',sea='#08796d',rust='#b04123',sand='#f4d69a',mist='#e1efea',stone='#e8eae7'
+let tx=(x,y,t,f=18,c=ink,w=500,a='start')=>s+='<text x="'+x+'" y="'+y+'" font-size="'+f+'" fill="'+c+'" font-weight="'+w+'" text-anchor="'+a+'" font-family="Arial,sans-serif">'+t+'</text>'
+let box=(x,y,w,h,c=stone)=>s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="7" fill="'+c+'"/>'
+let mid=(x,y,t,c=ink,f=19)=>tx(x,y,t,f,c,700,'middle')
+let pm=a=>a?'−':'+'
+function begin(t,u){s='<svg viewBox="0 0 1040 560" xmlns="http://www.w3.org/2000/svg" aria-label="'+t+'" role="img">';box(0,0,1040,560,'#fffefa');tx(28,44,t,28,ink,700);tx(28,76,u,18)}
+function end(a,b,c){box(24,485,992,53,ink);tx(42,519,a,20,'white',700);$('plate').innerHTML=s+'</svg>';$('bill').textContent=b;$('desc').textContent=c}
+function render(){
+ let w=$('route').value,[p,grades]=model.routes[w],tag=$('tag').value
+ if(page==0){
+ let u=bit('early'),f=bit('last'),l=bit('late'),q=p^u^f
+ begin('01     Which interval did the comparison cover?',tag+' roots     /     3 → 67 by silent addition     /     '+w.slice(0,4)+'  ·  E refused  ·  '+w.slice(4)+'     /     formal sign  '+pm(p))
+ grades.forEach((x,i)=>{let a=28+i*110;mid(a+49,122,i?w[i-1]:'start');box(a,136,98,52,i==7?sand:i==8?ink:mist);mid(a+49,170,x,i==8?'white':ink,23)})
+ tx(30,223,'Accepted cuts',17);tx(482,223,'Refusal after 4',17,rust,700);tx(805,223,'Borrow E ↑',17,sea,700)
+ let lines=[['Route marker',p,'Only the order survives'],['Borrow E after seven',p^f,'Early phase is already inside both factors'],['Child or temporal samples',q,'Covers the gate through the read'],['After correction by that read',l,'Unseen late phase remains']]
+ lines.forEach(([a,d,h],i)=>{let y=247+54*i;box(25,y,990,46,i%2?mist:stone);tx(40,y+30,a,19,ink,650);box(342,y+5,58,36,d?rust:sea);mid(371,y+30,pm(d),'white',25);tx(430,y+30,h,18)})
+ end(l?'Guarded child close must refuse. The original junction alone would accept.':'The residual sign is clean under the trusted suffix.', '22 structural actions plus the chosen reference, read and repair.','The nine-role detour assumes a faithful prefix and a paid order bit. The tenth child checks the entire interval. A post-read change still requires a protected close or another comparison.')
+ return [p,p^f,q,l]
+ }
+ if(page==1){
+ let a=+$('error').value,t=p^bit('target'),{raw,labels,v}=T(),bits=[]
+ begin('02     Five closed products locate two sign changes',tag+' roots     /     target #7 has net bit '+t+'     /     '+(a<0?'no other fault':'other fault at #'+a)+'     /     columns are physical role indices')
+ for(let i=0;i<16;i++){
+ let x=144+i*53;mid(x+23,116,'#'+i,ink,15);box(x,126,46,40,i==a?rust:i==7?ink:i>=9?sand:stone);mid(x+23,153,v[i],i==a||i==7?'white':ink,17)}
+ raw.forEach(([row],j)=>{let y=180+j*48,b=(+row.includes(a))^(t&+row.includes(7));bits.push(b)
+ tx(30,y+26,j==4?'Target test':'Locator '+(j+1),17,ink,600)
+ for(let i=0;i<16;i++){let fill=row.includes(i);box(144+i*53,y,46,38,fill?((i==a||i==7&&t)?rust:sea):stone);if(fill)mid(167+i*53,y+26,'1','white')}
+ mid(1010,y+26,b,b?rust:sea)})
+ let loc=bits.slice(0,4).reduce((z,b,i)=>z+(b<<i),0),who=labels.indexOf(loc),theta=bits[4]^(who!=7&&raw[4][0].includes(who))
+ tx(30,454,'Green = measured factor      Red = contributes a change      Gold = child      Right = calibrated bit',17)
+ end('Locator '+loc+'     /     '+(who==7?'no other correction':'correct #'+who)+'     /     '+(theta?'correct #7':'leave #7')+'     /     close seven children in reverse','16 occupied roles · 36 structural actions · 5 reads · '+(theta+(who!=7))+' local sign changes','Each row multiplies its selected signed representatives in increasing slot order. Subtract the calibrated central sign. The first four bits form a little-endian address. The fifth resolves the independent target bit.')
+ return [who,theta]
+ }
+ let strict=bit('small'),[M,P,A]=model.clean[''+strict+p],key=Object.keys(P).find(k=>P[k][1].includes(w)),[path,names]=P[key]
+ begin('03     Grade return leaves a signed cleanup problem',tag+' roots     /     '+w+'     /     212 crossings     /     marker '+p+'     /     '+Object.keys(P).length+' signed states with this marker')
+ let cells=Object.entries(P)
+ cells.forEach(([k,[r,ws]],i)=>{let x=28+i%3*332,y=106+Math.floor(i/3)*144;let active=k==key
+ box(x,y,318,130,active?ink:stone)
+ tx(x+14,y+30,'Panel  '+k,20,active?sand:sea,700)
+ tx(x+14,y+65,'Restore   '+(r||'empty'),20,active?'white':ink,650)
+ tx(x+14,y+101,ws.length+' histories   ·   '+r.length+' crossings',16,active?'white':ink)})
+ tx(28,417,'Fixed masks    '+M.join('   /   ')+'       ·       zero-based socket j belongs when bit j is set',18)
+ tx(28,456,'Same signed endpoint     '+names.join('   '),14,ink,700)
+ end('Execute   '+(path||'no further crossings')+'     then close four children in reverse','The order marker predicts the formal route. The cleanup panel identifies the signed state.','The full carrier preserves more information than a single parity. Fixed panels here use binary signs of closed products. The adaptive decoder reduces the worst case on the 44 to three queries.')
+ return path
+}
+function routes(){
+ let w=$('route').value;$('route').innerHTML=''
+ Object.keys(model.routes).filter(w=>page!=2||!bit('small')||new Set(w.slice(0,4)).size==4).forEach(w=>$('route').add(new Option(w,w)))
+ $('route').value=[...$('route').options].some(o=>o.value==w)?w:'ABCDDABC'
+}
+function show(i){page=i;['tim','loc','car'].forEach((k,j)=>{$(k).hidden=i!=j;document.querySelectorAll('nav button')[j].setAttribute('aria-pressed',i==j)});routes();render()}
+document.querySelectorAll('nav button').forEach((b,j)=>b.onclick=()=>show(j))
+for(let i=-1;i<16;i++)if(i!=7)$('error').add(new Option(i<0?'None':'Slot '+i,i))
+$('error').value='3';$('next').onclick=()=>{let x=$('route');x.selectedIndex=(x.selectedIndex+1)%x.length;render()}
+document.onchange=()=>{routes();render()}; show(0)
+</script></html>
