@@ -120,7 +120,8 @@ The (1,1,1) case agrees. The fermion dossier's exact classification finds the ze
 Checks (`checks/zeroset.log`):
 - *State vectors,* which do not use Theorem 1: on 36 zero-set cases of (a) and 16 of (b), |GM₂| ≤ 2.9·10⁻¹⁵; on 36 generic cases of (a), GM₂ ≥ 0.029.
 - *Decomposable states, by state vectors:* 20 random two-party-decomposable (2,2,2) states, with odd and even shares and random local rotations, give |GM₂| ≤ 1.7·10⁻¹⁵.
-- *Adversarial control on stratum (a),* constrained minimization with parties up to three modes: the least GM₂ at distance δ ≥ 0.05, 0.1 and 0.2 from the zero set was 0.0011, 0.0042 and 0.0146. Here δ = ‖P − P²‖_F + ‖WP‖_F. This is about 0.4·δ², so GM₂ grows quadratically away from the zero set.
+- *Adversarial control on stratum (a),* constrained minimization with parties up to three modes: the least GM₂ at distance δ ≥ 0.05, 0.1 and 0.2 from the zero set was 0.0011, 0.0042 and 0.0146. Here δ = ‖P − P²‖_F + ‖WP‖_F. This is about 0.4·δ², so GM₂ grows at least quadratically away from the zero set in these searches.
+- *Figure:* `figures/gm2_zero_set.svg`. Left: 600 random states with A maximally mixed, with GM₂ plotted against δ, above the constrained minima. Right: GM₂ / Q(Y) → 1 along 40 random rays (Proposition D′).
 
 **Proposition D (weak correlation).** For any Γ, the pure Gaussian state whose AB covariance is tΓ (a Gaussian covariance-scaling channel followed by purification) has GM₂ = (t²/2)‖Y‖²_F + O(t⁴). The expansion is even in t, because the ratio does not change under Γ → −Γ.
 
@@ -263,6 +264,7 @@ From `checks/`, with `OMP_NUM_THREADS=1` (numpy and scipy; matplotlib for the fi
 - `python3 lemmaF.py`: the Lemma F adversarial search and A ↔ B symmetry.
 - `python3 smallt.py` and `python3 smallcorr.py`: Proposition D and the small-correlation form.
 - `python3 zeroset.py`: Theorem H, the decomposable converse and Proposition D′.
+- `python3 zeroset_fig.py`: the figure for Theorem H and Proposition D′.
 - `python3 coupling_check.py`: section 4.
 - `python3 exact_obstruction.py`: section 5.
 - `python3 hess2.py`: section 3.
