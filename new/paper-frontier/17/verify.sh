@@ -19,6 +19,6 @@ python3 bundle.py
 python3 figures.py
 python3 browser.py "$t"
 for fn in sectionA sectionB frontier scaling;do cmp "$fn.svg" "$t/$fn.svg";done
-git diff --exit-code -- atlas.html traffic.svg probes.svg map.svg
+git diff --exit-code -- atlas.html traffic.svg probes.svg map.svg flat.svg chord.svg core.svg cut.svg repair.svg
 echo 'Controls passed'
 if [[ ${1:-} != --controls ]];then ./exact.sh;fi

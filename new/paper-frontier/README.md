@@ -1,6 +1,6 @@
 # Obelisk • paper frontier
 
-**Latest · [17, the hidden cost of a return](17/README.md)** · [Quadratic law](17/Growth.md) · [Exact 75](17/Ten.md) · [3D atlas](17/atlas.html) · [Shared grants](17/Reading.md)
+**Latest · [17, the hidden cost of a return](17/README.md)** · [Report](17/Notes.pdf) · [Quadratic law](17/Growth.md) · [Exact 75](17/Ten.md) · [3D atlas](17/atlas.html) · [Shared grants](17/Reading.md)
 
 **[16, when a sign survives](16/README.md)** · [22-page report](16/Notes.pdf) · [3D atlas](16/atlas.html) · [Film](16/Nine.mp4) · [STEP](16/K9.step) · [Exact star tours](16/Star.md) · [Sharp census](16/Frontier.md) · [Trace panels](16/Panel.md)
 

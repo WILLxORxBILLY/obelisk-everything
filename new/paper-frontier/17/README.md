@@ -1,6 +1,6 @@
 # 17 · The hidden cost of a return
 
-[General theorem](Growth.md) · [Dimension ten](Ten.md) · [Interactive 3D atlas](atlas.html) · [Reading guide and shared grants](Reading.md) · [Proof map](map.svg) · [Source heads](upstream.txt) · [Checkpoint 16](https://github.com/WILLxORxBILLY/obelisk-everything/blob/cda60b132202680df2edde664393a4697a9e9c36/new/paper-frontier/16/README.md#L1-L7)
+[21-page report](Notes.pdf) · [Print source](print.py) · [General theorem](Growth.md) · [Dimension ten](Ten.md) · [Interactive 3D atlas](atlas.html) · [Reading guide and shared grants](Reading.md) · [Proof map](map.svg) · [Source heads](upstream.txt) · [Checkpoint 16](https://github.com/WILLxORxBILLY/obelisk-everything/blob/cda60b132202680df2edde664393a4697a9e9c36/new/paper-frontier/16/README.md#L1-L7)
 
 **The last independent sign costs $\Theta(d^2)$ in the worst case, and $B(10)=75$.** The price is per relation in a spanning family, with independent actors, total normalized calls, arbitrary guard and full live-grade return. The sharp leading constant remains open.
 
@@ -42,3 +42,5 @@ export GENG="$work/nauty2_8_9/geng"
 [Controls](verify.sh) with `--controls` run everything except [the full census and parity searches](exact.sh), which can also run independently. The latter rebuilds the graphs, reruns the residual certificates and reconstructs the actual letters. AVX-512 VBMI is used where supported. A scalar variant implements the same permutation. Timings will vary. The ambient proof uses the six-vertex lemma, and the computation through ten inherits the previously settled low-dimensional strata. See [the scope statement](Reading.md#evidence-and-boundaries) for the division between written, computational and formally checked results.
 
 The next problems are the sharp asymptotic coefficient, exact intermediate costs for several independent residual directions, and the change in the price of a grant when only whole executable loops may cross the interface. No priority claim.
+
+**Checked release.** Both replay stages passed separately. The searches reproduce both 38-layer logs and the two words. The control run checked 20 Lean imports, 43 restricted certificate statements, five judgments and all their separate inversions, 152 prefix sections and 17 interactive transport words. The [standalone log](law.log) and [certificate log](cert.log) record dependencies. For print use Inkscape, Pandoc and XeLaTeX with Liberation and DejaVu fonts, then run `python3 print.py Notes.pdf`. The links inside the PDF point to the proof commit. The [plate source](figures.py) generates the [six-root charts](core.svg), [cut](cut.svg), [repair](repair.svg), [seven squares](flat.svg), [chord action](chord.svg), probe, traffic and dependency diagrams.
