@@ -1,5 +1,7 @@
 # December 21 continuation · auditing the ten words
 
+[Bundle 20 · Contact and price on the selected square](closure20/README.md) · [Atlas](closure20/atlas/Closure.html) · [Ledger](closure20/Ledger.md) · [Replay](closure20/Replay.md)
+
 [Bundle 19 · The lower crossing and its inverse partners](partners/README.md) · [Atlas](partners/atlas/Partners.html) · [Replay](partners/Replay.md)
 
 [Bundle 18 · One-sided price bounds and inverse matching](oneside/README.md) · [Atlas](oneside/atlas/OneSide.html) · [Replay](oneside/Replay.md)

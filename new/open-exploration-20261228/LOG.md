@@ -520,3 +520,11 @@ The distinction left open by these results concerns the domain of execution itse
 ## 120 · Fair release and conditional prices
 
 [Report 118](finster/partners/transport/README.md) compares the public planes on the pinned six-tap record under an explicit demicube valuation. The sharp replication factor concerns phase-aware recovery with no conditional price gain. Neither the geometric valuation nor that replication is an enacted turn.
+
+## 121 · A wider two-endpoint theorem
+
+[119–122](finster/closure20/README.md) replay the endpoint comparison, replace every weak lower leaf, and prove unique W optimality from 1/8 minus 2⁻²⁸ through 7/50 plus 2⁻³⁹. Both unrestricted transitions remain open. The new actual-pair obstructions separate six-block certification from independent populations.
+
+## 122 · What a missing axis costs
+
+[123–126](finster/closure20/Ledger.md) join both coherent-contact proofs to the native 512 reconstruction, classify the faithful contact charts and solve the complementary mass frontier. Fifteen declared binary frame valuations exactly balance the demicube price on one record. The identity survives a projected source substitution and implies no occurrence.
