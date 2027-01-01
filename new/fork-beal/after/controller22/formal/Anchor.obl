@@ -1,0 +1,28 @@
+# Grade 128 and offer B are fixed. All rows deny and hold their state.
+model Anchor { case 15 }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read x0 = [0,0,0,1,0,1,1,1,0,0,1,0,1,0,1]
+read x1 = [0,1,0,1,1,1,0,1,1,0,0,1,0,0,0]
+read x2 = [0,0,0,1,1,0,0,1,1,1,1,0,0,1,1]
+read x3 = [0,1,1,1,1,1,0,0,0,1,1,0,1,0,0]
+read blank = other(x0,x0)
+read positive = [0,0,1,0,0,0,0,0,0,0,0,0,0,0,0]
+read negative = [0,0,0,0,0,1,0,0,0,0,0,0,0,0,0]
+read z0 = x0
+read z1 = other(x0,x3)
+read z2 = other(x0,other(x1,one))
+read z3 = other(x2,one)
+read shared = change(z2,z3)
+read pos = change(shared,z1)
+read neg = change(shared,z0)
+read done = other(pos,neg)
+refute covers(blank,[positive,negative])
+prove force(blank,0,positive,"free")
+prove force(blank,1,negative,"infeasible")
+prove force(one,1,other(positive,pos),0)
+prove force(one,1,other(negative,neg),0)
+refute covers(done,[positive,negative])
+prove force(done,1,negative,"free")
+prove covers([done,neg],[positive,negative])
+prove covers([positive,negative],[done,neg])
+prove force(done,0,negative,0)
