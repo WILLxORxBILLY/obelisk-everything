@@ -16,3 +16,13 @@ assert.equal(T(a,y),x);
 }}
 check(1,2,6,8);
 console.log('8 forward and inverse rows passed');
+
+const q=a=>{let z=parity(a);for(let i=0;i<8;i++)if(a>>i&1)z^=parity((a&J[i])&((1<<i)-1));return z};
+const A=[7,1], X=[8,14,34,35];
+assert.equal(new Set(A.concat(X)).size,6);
+assert(A.concat(X).every(a=>q(a)===1));
+for(let u=0;u<2;u++)for(let v=0;v<2;v++)for(let w=0;w<2;w++){
+const a=A[u],x=X[2*v+w],y=T(a,x);
+assert.equal(y,X[2*v+(w^(u&v))]);assert.equal(T(a,y),x);assert.equal(q(y),1);
+}
+console.log('8 fixed-charge forward and inverse rows passed');
