@@ -1,0 +1,150 @@
+model Local {
+ port [v1,v2,v4,v8,v16,v32,v64,v128]
+ compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+spent = turn(v1,v2)
+repeatX = turn(v1,spent)
+case latch = [v2,spent,repeatX]
+read latchRead = compare(v2,latch)
+read uses = [0,1,1]
+refute covers(latchRead,uses)
+prove force(latchRead,0,uses,"free")
+case s3 = [v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent]
+read s3R = compare(v2,s3)
+case o3 = [spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent]
+read o3R = compare(v2,o3)
+case leg3n0 = [v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent]
+read leg3n0R = compare(v2,leg3n0)
+case leg3n1 = [v2,v2,v2,v2,spent,spent,spent,spent,v2,v2,v2,v2,spent,spent,spent,spent]
+read leg3n1R = compare(v2,leg3n1)
+case leg3n2 = [v2,v2,v2,v2,v2,v2,v2,v2,spent,spent,spent,spent,spent,spent,spent,spent]
+read leg3n2R = compare(v2,leg3n2)
+read u21 = other(s3R,o3R)
+read u22 = change(u21,leg3n0R)
+read u23 = change(u22,leg3n1R)
+read u24 = change(u23,leg3n2R)
+read u25 = other(s3R,u24)
+read u26 = other(s3R,o3R)
+read u27 = change(leg3n0R,u26)
+read u28 = other(leg3n1R,o3R)
+read u29 = change(leg3n0R,u28)
+read u30 = other(u29,o3R)
+read u31 = change(u27,u30)
+read u32 = other(leg3n2R,o3R)
+read u33 = change(leg3n1R,u32)
+read u34 = other(u33,o3R)
+read u35 = change(u31,u34)
+read u36 = other(leg3n0R,o3R)
+read u37 = change(leg3n2R,u36)
+read u38 = other(u37,o3R)
+read u39 = change(u35,u38)
+read want3 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0]
+prove force(u24,0,want3,0)
+prove force(u24,1,want3,1)
+prove force(u39,0,want3,0)
+prove force(u39,1,want3,1)
+refute covers(s3R,u24)
+read result3 = other(u25,s3R)
+case s4 = [v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent]
+read s4R = compare(v2,s4)
+case o4 = [spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent]
+read o4R = compare(v2,o4)
+case leg4n0 = [v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent]
+read leg4n0R = compare(v2,leg4n0)
+case leg4n1 = [v2,v2,v2,v2,spent,spent,spent,spent,v2,v2,v2,v2,spent,spent,spent,spent,v2,v2,v2,v2,spent,spent,spent,spent,v2,v2,v2,v2,spent,spent,spent,spent]
+read leg4n1R = compare(v2,leg4n1)
+case leg4n2 = [v2,v2,v2,v2,v2,v2,v2,v2,spent,spent,spent,spent,spent,spent,spent,spent,v2,v2,v2,v2,v2,v2,v2,v2,spent,spent,spent,spent,spent,spent,spent,spent]
+read leg4n2R = compare(v2,leg4n2)
+case leg4n3 = [v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent]
+read leg4n3R = compare(v2,leg4n3)
+read u59 = other(s4R,o4R)
+read u60 = change(u59,leg4n0R)
+read u61 = change(u60,leg4n1R)
+read u62 = change(u61,leg4n2R)
+read u63 = change(u62,leg4n3R)
+read u64 = other(s4R,u63)
+read u65 = other(s4R,o4R)
+read u66 = change(leg4n0R,u65)
+read u67 = other(leg4n1R,o4R)
+read u68 = change(leg4n0R,u67)
+read u69 = other(u68,o4R)
+read u70 = change(u66,u69)
+read u71 = other(leg4n2R,o4R)
+read u72 = change(leg4n1R,u71)
+read u73 = other(u72,o4R)
+read u74 = change(u70,u73)
+read u75 = other(leg4n3R,o4R)
+read u76 = change(leg4n2R,u75)
+read u77 = other(u76,o4R)
+read u78 = change(u74,u77)
+read u79 = other(leg4n0R,o4R)
+read u80 = change(leg4n3R,u79)
+read u81 = other(u80,o4R)
+read u82 = change(u78,u81)
+read want4 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0]
+prove force(u63,0,want4,0)
+prove force(u63,1,want4,1)
+prove force(u82,0,want4,0)
+prove force(u82,1,want4,1)
+refute covers(s4R,u63)
+read result4 = other(u64,s4R)
+case s5 = [v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent,v2,spent]
+read s5R = compare(v2,s5)
+case o5 = [spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent]
+read o5R = compare(v2,o5)
+case leg5n0 = [v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent,v2,v2,spent,spent]
+read leg5n0R = compare(v2,leg5n0)
+case leg5n1 = [v2,v2,v2,v2,spent,spent,spent,spent,v2,v2,v2,v2,spent,spent,spent,spent,v2,v2,v2,v2,spent,spent,spent,spent,v2,v2,v2,v2,spent,spent,spent,spent,v2,v2,v2,v2,spent,spent,spent,spent,v2,v2,v2,v2,spent,spent,spent,spent,v2,v2,v2,v2,spent,spent,spent,spent,v2,v2,v2,v2,spent,spent,spent,spent]
+read leg5n1R = compare(v2,leg5n1)
+case leg5n2 = [v2,v2,v2,v2,v2,v2,v2,v2,spent,spent,spent,spent,spent,spent,spent,spent,v2,v2,v2,v2,v2,v2,v2,v2,spent,spent,spent,spent,spent,spent,spent,spent,v2,v2,v2,v2,v2,v2,v2,v2,spent,spent,spent,spent,spent,spent,spent,spent,v2,v2,v2,v2,v2,v2,v2,v2,spent,spent,spent,spent,spent,spent,spent,spent]
+read leg5n2R = compare(v2,leg5n2)
+case leg5n3 = [v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent]
+read leg5n3R = compare(v2,leg5n3)
+case leg5n4 = [v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,v2,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent,spent]
+read leg5n4R = compare(v2,leg5n4)
+read u104 = other(s5R,o5R)
+read u105 = change(u104,leg5n0R)
+read u106 = change(u105,leg5n1R)
+read u107 = change(u106,leg5n2R)
+read u108 = change(u107,leg5n3R)
+read u109 = change(u108,leg5n4R)
+read u110 = other(s5R,u109)
+read u111 = other(s5R,o5R)
+read u112 = change(leg5n0R,u111)
+read u113 = other(leg5n1R,o5R)
+read u114 = change(leg5n0R,u113)
+read u115 = other(u114,o5R)
+read u116 = change(u112,u115)
+read u117 = other(leg5n2R,o5R)
+read u118 = change(leg5n1R,u117)
+read u119 = other(u118,o5R)
+read u120 = change(u116,u119)
+read u121 = other(leg5n3R,o5R)
+read u122 = change(leg5n2R,u121)
+read u123 = other(u122,o5R)
+read u124 = change(u120,u123)
+read u125 = other(leg5n4R,o5R)
+read u126 = change(leg5n3R,u125)
+read u127 = other(u126,o5R)
+read u128 = change(u124,u127)
+read u129 = other(leg5n0R,o5R)
+read u130 = change(leg5n4R,u129)
+read u131 = other(u130,o5R)
+read u132 = change(u128,u131)
+read want5 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0]
+prove force(u109,0,want5,0)
+prove force(u109,1,want5,1)
+prove force(u132,0,want5,0)
+prove force(u132,1,want5,1)
+refute covers(s5R,u109)
+read result5 = other(u110,s5R)
+case endpoint = [v128,v128,v128,v128,v128,v128]
+read payload = compare(v32,endpoint)
+read ordered = [1,0,0,0,0,0]
+read attempted = [1,0,1,1,1,1]
+read crossed = [1,0,1,0,0,0]
+read terminal = [1,0,1,1,1,1]
+refute covers(payload,ordered)
+refute covers(terminal,ordered)
+refute covers(crossed,ordered)
+prove force(terminal,1,ordered,"free")
