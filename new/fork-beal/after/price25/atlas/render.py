@@ -26,6 +26,8 @@ with sync_playwright() as pw:
             p.locator('nav button').nth(i).click()
             ev("document.querySelectorAll('details').forEach(e=>e.open=true)")
             assert ev('document.documentElement.scrollWidth')<=w,(w,i)
+            if i==2:
+                assert ev("$('sweep').scrollWidth<=$('sweep').parentElement.clientWidth")
             if i==0:
                 box=p.locator('#canvas').bounding_box()
                 assert abs(box['width']-box['height'])<.01
@@ -44,11 +46,16 @@ with sync_playwright() as pw:
     assert len(sets)==136
     sweep=ev("[...document.querySelectorAll('#sweep button')].map(b=>[b.id,+b.textContent])")
     assert len(sweep)==136
+    widths=[n for _,n in sweep]
+    assert [widths.count(i) for i in range(7)]==[58,23,19,15,11,7,3]
+    assert ev("exact===58 && $('openCount').textContent.includes('58 of 136')")
+    assert p.locator('#sizes a[href="../SLICE.md"]').count()==1
+    assert p.locator('#sizes a[href="../EXACT.md"]').count()==1
     bounds=list(csv.reader(Path('bounds.csv').read_text().splitlines()))[1:]
     assert len(bounds)==len(sets)
     for (k,l,s,rows),line in zip(sets,bounds):
         L=(13*k+2)*(13*l+2)-1-4*(k+l)
-        lo=L+max(k-1,(l if l>=3 else 0))
+        lo=L+(k if l>=3 else k-1)
         hi=L+k+(l+1)//2-2
         assert list(map(int,line))==[k,l,L+1+4*(k+l),L,lo,hi,hi-lo,hi-L+2]
         assert dict(sweep)[f'p{k-1}x{l-1}']==hi-lo
@@ -81,4 +88,4 @@ with sync_playwright() as pw:
         assert val.endswith(' = '+str(target[j])+'   /   y1679')
     b.close()
     assert not errors,errors
-print("PASS 3 PNGs, 6 viewport widths, 2640 history/turn pairs, 136 codes, 64 corners, collision reversal and 6 native pivot probes")
+print("PASS 3 PNGs, 6 viewport widths, 2640 history/turn pairs, 136 codes (58 exact by endpoints), 64 corners, collision reversal and 6 native pivot probes")

@@ -4,6 +4,7 @@
 *{box-sizing:border-box}body{margin:0;background:#f5f6f4;color:#122f42;font:16px/1.5 system-ui;font-variant-numeric:tabular-nums}header{background:#102e40;color:white}main,nav,footer{width:min(1210px,96vw);margin:auto}nav,.line{display:flex;flex-wrap:wrap;align-items:center;gap:8px}nav{padding:12px 0}nav strong{margin-right:auto;letter-spacing:.09em;font-size:13px}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #9cb3bf;border-radius:4px;padding:5px 9px;font-size:14px}button,select,summary{cursor:pointer}button:hover,select:hover,input:hover{outline:2px solid #cf8729}nav button{color:white;background:transparent}button[aria-pressed=true]{color:#102e40;background:#d2f2ea;border-color:#76ac9b}h1{font:normal clamp(1.8rem,4.3vw,3.15rem)/1.14 Georgia;margin:20px 0 8px}h2{font-size:20px;margin:0 0 8px}p{margin:6px 0 12px}a,summary{color:#085f6c}summary{font-weight:600}main>p{max-width:100ch}article{background:white;border:1px solid #cbd7dc;border-radius:6px;padding:17px;min-width:0}.grid{display:grid;grid-template-columns:1fr 1.05fr;gap:14px;align-items:start}.stack{display:grid;gap:14px;min-width:0}footer{font-size:14px;padding:15px 0 25px}table{width:100%;font-size:15px;border-collapse:collapse;text-align:right;white-space:nowrap}th,td{padding:5px 6px;border-bottom:1px solid #dbe4e7}td:first-child,th:first-child{text-align:left}td:last-child{font-weight:600}tr.pick{background:#e6f3f2}.hint{background:#edf6f6;border-left:3px solid #07837e;padding:10px;margin:12px 0}.small,details{font-size:14px}.small{color:#4f6570}.mono,code{font-family:monospace;overflow-wrap:anywhere}.data{overflow:auto;max-width:100%}.sw{display:inline-block;height:12px;width:12px;margin-right:6px}#canvas{display:block;width:min(492px,100%);height:auto;aspect-ratio:1/1;cursor:crosshair;margin:0 auto}input[type=number]{width:4.7em}article+article{margin-top:0}#cases select{font:14px monospace;max-width:145px}.cell{display:inline-block;min-width:22px;text-align:center;color:#45616d}.cell.on{background:#0d6574;color:white}#class td{padding:3px 8px}.headline{font-size:19px;font-weight:650;color:#064e5a}.aside{font-size:15px}details{margin-top:10px}details[open] summary{margin-bottom:7px}button[data-j]{padding:2px 8px}#sweep{text-align:center}#sweep button{padding:4px;width:100%;min-width:24px;border:0}#sweep td{padding:1px}#sweep button[aria-pressed=true]{outline:2px solid #981f1d}#bill tr:last-child{font-weight:700;background:#f3f6f6}.stack>article>p:last-child{margin-bottom:0}
 @media(max-width:880px){.grid{grid-template-columns:1fr}main,footer{width:min(690px,96vw)}article{padding:12px}}
 @media(max-width:560px){nav strong{width:100%}h2{font-size:18px}body{font-size:15px}table{font-size:13px}td,th{padding:4px 3px}nav button,select,input{padding:5px;font-size:13px}article{padding:9px}.line{gap:5px}#cases select{font-size:13px}#class td{padding:3px}nav{gap:5px}.cell{min-width:16px}}
+@media(max-width:560px){#sweep{table-layout:fixed;font-size:clamp(11px,3.1vw,13px)}#sweep th{padding:3px 0}#sweep th:first-child{width:3.8em}#sweep button{padding:6px 0;min-width:0;font-size:inherit}}
 </style>
 <header><nav><strong>OBELISK · REPORT 25</strong><button onclick="tab(0)">Product bill</button><button onclick="tab(1)">Six histories</button><button onclick="tab(2)">Class sizes</button></nav></header>
 <main>
@@ -57,22 +58,23 @@
 <p id="product"></p>
 <button onclick="tab(0)">Inspect the basis matrix</button></article></div></div></section>
 <section id="sizes" hidden>
-<h1>What survives at larger multiplicities?</h1><p>Change the numbers of sites with each column. The diagonal construction has a proved exact cost in its own class. The unrestricted interval below uses only the dimension, the largest-class bound and the two-class obstruction.</p>
+<h1>What survives at larger multiplicities?</h1><p>Change the numbers of sites with each column. The diagonal construction has a proved exact cost in its own class. The unrestricted interval below uses only the dimension, the largest-class bound and the slice argument.</p>
 <div class="grid"><article>
 <h2>Rank-two family</h2>
 <div class="line"><label>Larger k <select id="k"></select></label> <label>Smaller ℓ <select id="l"></select></label><button onclick="sizes(3,3)">Two triples</button></div>
 <div class="hint" id="headline"></div>
 <div class="data"><table id="family"></table></div>
 <p id="formula"></p>
-<p class="small">The lower endpoint gains k − 1 over the dimension bound, or ℓ if k = ℓ ≥ 3. Equal endpoints certify the unrestricted optimum. A gap here describes the bounds displayed on this page only.</p>
-<a href="../CODES.md">Code construction</a> · <a href="../PAIR.md">Two-class lower proof</a> · <a href="../REPORT.md">Full result</a></article>
+<p class="small">The lower endpoint exceeds the dimension bound by k − 1 for ℓ ≤ 2 and by k for every k ≥ ℓ ≥ 3. The endpoints agree exactly when ℓ ≤ 4.</p>
+<a href="../CODES.md">Code construction</a> · <a href="../SLICE.md">Slice lower bound</a> · <a href="../REPORT.md">Full result</a></article>
 <article><h2>Inspect the diagonal recovery sets</h2>
 <div class="data"><table id="code"></table></div><p id="capacity"></p>
 <p>Positions are numbered from 1. Each site’s selected labels must XOR to its group’s unit vector. Within a group the selections are disjoint. A shared position takes at most one site per group.</p>
 <p id="eq" class="hint"></p></article></div>
 <article style="margin-top:14px"><h2>Remaining interval width in products</h2>
 <p>Each cell shows the upper endpoint minus the lower. Zero means exact. Blank cells repeat the reflected problem. Select a cell to inspect its computation above. <a href="bounds.csv">All endpoints (CSV)</a></p>
-<div class="data"><table id="sweep"></table></div><p id="openCount" class="hint"></p></article></section>
+<div class="data"><table id="sweep"></table></div><p id="openCount" class="hint"></p>
+<p>The <a href="../EXACT.md">general exact algorithm</a> terminates on every valid instance. No efficient closed form is claimed. The displayed values use only the bounds above.</p></article></section>
 </main>
 <footer>Exact discrete counts. No sampling, physical provenance or timing estimates. The supplied wiring and context choices are explicit. All bit and gate calculations work offline. Local links require the study folder.<br>
 <a href="../REPORT.md">Report 25</a> · <a href="../../bank24/explorer.html">Report 24</a> · <a href="../CODES.md">Codes</a> · <a href="data.json">Source data</a> · <a href="README.md">Replay</a></footer>
@@ -142,19 +144,19 @@ function choose(){
 }
 $('canvas').onclick=e=>{let r=e.target.getBoundingClientRect();pick(Math.min(40,Math.floor(41*(e.clientY-r.top)/r.height)),Math.min(40,Math.floor(41*(e.clientX-r.left)/r.width)))}
 $('row').oninput=$('col').oninput=choose
-const gap=(k,l)=>k+Math.ceil(l/2)-2-Math.max(k-1,l>=3?l:0)
-const tone=['#440154','#46327e','#365c8d','#277f8e','#1fa187','#4ac16d','#a0da39','#fde725']
+const gap=(k,l)=>k+Math.ceil(l/2)-2-(l>=3?k:k-1)
+const tone=['#440154','#443983','#31688e','#21918c','#35b779','#90d743','#fde725']
 table('sweep',['ℓ ↓  k →',...range(16).map(i=>i+1)],range(16).map(j=>tr([j+1,...range(16).map(i=>{
  if(i<j)return ''
  const v=gap(i+1,j+1)
- return '<button id="p'+i+'x'+j+'" aria-label="k '+(i+1)+' l '+(j+1)+' gap '+v+'" onclick="sizes('+(i+1)+','+(j+1)+');window.scrollTo(0,0)" style="background:'+tone[v]+';color:'+(v<4?'white':'#071822')+'">'+v+'</button>'
+ return '<button id="p'+i+'x'+j+'" aria-label="k '+(i+1)+' l '+(j+1)+' gap '+v+'" onclick="sizes('+(i+1)+','+(j+1)+');window.scrollTo(0,0)" style="background:'+tone[v]+';color:'+(v<3?'white':'#071822')+'">'+v+'</button>'
 })])))
 const exact=[...document.querySelectorAll('#sweep button')].filter(x=>x.textContent==='0').length
 $('openCount').textContent='The displayed endpoints agree for '+exact+' of 136 pairs. A positive width measures the remaining gap in these proofs. No sampling is involved.'
 function sizes(k,l){
  document.querySelectorAll('#sweep button').forEach(x=>x.setAttribute('aria-pressed',x.id==='p'+(k-1)+'x'+(l-1)))
  $('k').value=k;$('l').value=l
- const m=k+l,a=k-Math.floor(l/2),b=Math.floor(l/2),c=Math.ceil(l/2),n=a+b+c,B=(13*k+2)*(13*l+2),L=B-1-4*m,lo=L+Math.max(k-1,l>=3?l:0),hi=L+n-2
+ const m=k+l,a=k-Math.floor(l/2),b=Math.floor(l/2),c=Math.ceil(l/2),n=a+b+c,B=(13*k+2)*(13*l+2),L=B-1-4*m,lo=L+(l>=3?k:k-1),hi=L+n-2
  $('headline').innerHTML='<span class="headline">'+(lo===hi?fmt(hi)+' products · exact':fmt(lo)+'–'+fmt(hi)+' products · bounds')+'</span><br>Diagonal construction · '+fmt(hi)+' products'
  table('family',['Stage','Products'],[['Nine local products per site',9*m],['169 per cross-class pair',169*k*l],['Diagonal stage',n],['Baseline × local',13*m],['Baseline × baseline',1],['Total',hi]].map(([h,v])=>tr([h,fmt(v)])))
  $('formula').textContent=fmt(B)+' directions − 1 unit − '+4*m+' raw bits = '+fmt(L)+' by dimension. The construction adds '+(n-2)+' beyond this floor.'
@@ -162,7 +164,7 @@ function sizes(k,l){
  range(k-a).forEach(i=>A.push([a+i+1,a+b+i+1]));range(l-b).forEach(i=>E.push([i+1,a+b+i+1]))
  table('code',['Site','A positions','B positions'],range(k).map(j=>tr([j+1,A[j].join(' + '),E[j]?E[j].join(' + '):'–'])))
  $('capacity').textContent='Labels, left to right · '+[...range(a).map(()=>'10'),...range(b).map(()=>'01'),...range(c).map(()=>'11')].join('  ')
- $('eq').textContent='Every diagonal program requires at least k + ⌈ℓ/2⌉ = '+n+' positions. This bound is restricted to that stage. The two-triple proof separately excludes four unrestricted residual products.'
+ $('eq').textContent='Every diagonal program requires at least k + ⌈ℓ/2⌉ = '+n+' positions. This bound is restricted to that stage. For two triples this meets the unrestricted lower bound of five residual products.'
 }
 $('k').innerHTML=$('l').innerHTML=range(16).map(i=>'<option>'+(i+1)+'</option>').join('')
 $('k').onchange=()=>sizes(+$('k').value,Math.min(+$('k').value,+$('l').value))

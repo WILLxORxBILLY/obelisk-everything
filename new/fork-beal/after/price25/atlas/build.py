@@ -4,6 +4,8 @@ import json,sys,hashlib
 old_bank=Path(__file__).resolve().parents[2]/'bank24'
 sys.path.insert(0,str(old_bank))
 from four import *
+sys.path.insert(0,str(old_bank.parent/'price25'))
+from price import prices
 def source(path):return json.loads((old_bank/path).read_text())
 def emit(name,payload):
     b=payload.encode()
@@ -44,8 +46,13 @@ for k in range(1,17):
         assert min(a+b,a+d)>=k and b+d==l and n==k+d
         Bdim=(13*k+2)*(13*l+2)
         L=Bdim-1-4*(k+l)
-        lo=L+max(k-1,l if l>=3 else 0)
+        lo=L+k-1+int(l>=3)
         hi=L+n-2
+        tape=route([(0,1)]*k+[(1,2)]*l)
+        assert columns(tape)==[11]*k+[14]*l
+        b0,_,L0,lower,upper=prices(tape)
+        assert (b0,L0,L0+lower,L0+upper)==(Bdim,L,lo,hi)
+        assert (lo==hi)==(l<=4)
         assert hi==9*(k+l)+169*k*l+n+13*(k+l)+1
         sweep.append(','.join(map(str,(k,l,Bdim,L,lo,hi,hi-lo,n))))
         assert all(min(u+v,u+y)<k or v+y<l for u in range(n) for v in range(n-u)for y in [n-1-u-v])
@@ -65,4 +72,4 @@ data=dict(path=p,pivots=pivots,swaps=ops,cuts=cuts,columns=C,words=words,z=cell[
 emit('bounds.csv','\n'.join(sweep)+'\n')
 emit('data.json',json.dumps(data,indent=1)+'\n')
 emit('index.html',Path('page.html').read_text().replace('@DATA@',json.dumps(data,separators=(',',':'))))
-print('PASS 44 spellings, 16 cell rows, 960 action words on cells, 64 calibrated sign corners and 136 rank-two diagonal counts')
+print('PASS 44 spellings, 16 cell rows, 960 action words on cells, 64 calibrated sign corners and 136 routed bounds and rank-two diagonal counts')
