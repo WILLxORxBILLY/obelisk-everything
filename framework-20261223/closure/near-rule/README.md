@@ -19,6 +19,7 @@ All about lengths is in the added formulation. Whether to keep that is Billy's t
 3. **This is exact.** In squares of lengths the law has only fractions in it, and so has each patch. There are twelve kinds of old link, and each patch is 16 or 24 whole or half numbers. Nothing is rounded.
 4. **The old law is what makes it possible.** What a near change does to the law always adds up to nothing. So a miss can be mended near only if the miss itself adds up to nothing. [Lean: `needs_the_old_law`]
 5. **But near does not pick the rule.** There are many near rules, and each has its reach. One new link is enough for the law, but then the squared gaps are 110 to 133 times the least. With two it is about 3 times, with four 1.4 to 2.2 times. [Program]
+   **Run 79 (`../settle/README.md`) adds two things.** These prices are for each link by itself: the cheapest rule of nearly the same reach costs 2.4 to 2.7 times the least, and a rule that looks at all old cells that touch costs 1.06 to 1.12 times. And the reach is counted from the bend here; a bend is itself read from all round its old link, so what is told is heard over one old link at least.
 6. **So H-near and "as little as the law allows" do not clash, but they do not close the choice together.** One number is now open in place of a whole rule: how many acts a cut takes.
 
 ---
@@ -122,7 +123,7 @@ Nothing in the register picks one of them so far. I do not pick either.
 
 ## 7. The next reduction
 
-**How many acts does a cut take?** That number is the reach. If the register fixes it, the rule is fixed with no free number left: as little as the law allows within that reach. If it does not, the reach is one more thing that must be given.
+**How many acts does a cut take?** (Run 78 and run 79 take this up. The act that cuts a link does not settle the new lengths.) That number is the reach. If the register fixes it, the rule is fixed with no free number left: as little as the law allows within that reach. If it does not, the reach is one more thing that must be given.
 
 ## 8. How it was checked
 
