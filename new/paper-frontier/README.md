@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [18, the price of passing through](18/README.md)** · [18-page report](18/Notes.pdf) · [Transport](18/Transport.md) · [Three passes](18/Passes.md) · [Universal ceiling](18/Ceiling.md) · [Controller](18/Controller.md) · [Memory](18/Memory.md) · [3D atlas](18/atlas.html)
+**Latest · [19, the price of reversal](19/README.md)** · [Limit theorem](19/Theorem.md) · [Four readings](19/Controls.md) · [3D atlas](19/atlas.html) · [CAD](19/Flow.step)
+
+**[18, the price of passing through](18/README.md)** · [18-page report](18/Notes.pdf) · [Transport](18/Transport.md) · [Three passes](18/Passes.md) · [Universal ceiling](18/Ceiling.md) · [Controller](18/Controller.md) · [Memory](18/Memory.md) · [3D atlas](18/atlas.html)
 
 **[17, the hidden cost of a return](17/README.md)** · [Report](17/Notes.pdf) · [Quadratic law](17/Growth.md) · [Exact 75](17/Ten.md) · [3D atlas](17/atlas.html) · [Shared grants](17/Reading.md)
 
