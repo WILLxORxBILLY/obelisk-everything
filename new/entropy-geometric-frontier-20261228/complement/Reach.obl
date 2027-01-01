@@ -1,0 +1,25 @@
+model Reach {
+ port [p0,p1,p2,p3]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+a1 = p0
+a2 = p1
+a3 = other(p0,p1)
+a5 = other(p0,p2)
+a6 = other(p1,p2)
+a7 = other(other(p0,p1),p2)
+a8 = p3
+a13 = other(other(p0,p2),p3)
+a14 = other(other(p1,p2),p3)
+a15 = other(other(other(p0,p1),p2),p3)
+case roles = [a1,a2,a3,a5,a6,a7,a8,a13,a14,a15]
+read b1 = compare(a1,roles)
+read b2 = compare(a2,roles)
+read b5 = compare(a5,roles)
+read b6 = compare(a6,roles)
+read b8 = compare(a8,roles)
+prove perp([b1,b2,b5,b6,b8])
+refute reuse(roles,[b1],[turn(a1),turn(a2),turn(a5),turn(a6),turn(a8)])
+prove reuse(roles,[b1,b2,b5,b6,b8],[turn(a1),turn(a2),turn(a5),turn(a6),turn(a8)])
+prove compile(roles,b1,[turn(a1),turn(a2),turn(a5),turn(a6),turn(a8)],10)
+prove reversible(roles,[b1,b2,b5,b6,b8],b1,[turn(a1),turn(a2),turn(a5),turn(a6),turn(a8)])

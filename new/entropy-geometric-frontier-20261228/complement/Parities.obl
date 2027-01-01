@@ -1,0 +1,7 @@
+model Parities { case 4 }
+read a = [0,0,1,1]
+read b = [0,1,0,1]
+read high = [0,1,1,0]
+prove build([a,b],[high],0)
+refute build([a],[high],0)
+refute build([b],[high],0)
