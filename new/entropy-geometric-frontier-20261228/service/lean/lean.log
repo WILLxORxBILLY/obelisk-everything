@@ -1,0 +1,70 @@
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Report 39 path order and 512-phase table match the literal fixtures
+37c8aa69b165089303c27a666da05843ef6d229a72fb00e9ae0b3d0b3a3a5ee0  Gate.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Gate.olean Gate.lean
+39 theorems in Gate
+74067bf31250da69d651003e060ed5c5a23239b3c717a93fd069f2a4cc878734  Terminal.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Terminal.olean Terminal.lean
+'Paired.lower_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.par_add' depends on axioms: [propext, Quot.sound]
+'Paired.product_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.inverse' depends on axioms: [propext, Quot.sound]
+'Paired.character_mul' depends on axioms: [propext, Quot.sound]
+'Paired.character_rev' depends on axioms: [propext, Quot.sound]
+'Paired.covariance' depends on axioms: [propext, Quot.sound]
+'Paired.invariant_blind' depends on axioms: [propext, Quot.sound]
+'Paired.terminal_read' depends on axioms: [propext, Quot.sound]
+'Paired.temporal_read' does not depend on any axioms
+'Paired.drift' depends on axioms: [propext, Quot.sound]
+'Paired.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.destructive_repair' depends on axioms: [propext]
+'Paired.hidden_fault' does not depend on any axioms
+'Paired.return_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.occupied_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.conventions' depends on axioms: [propext, Quot.sound]
+'Paired.swapped_witness' depends on axioms: [propext, Quot.sound]
+'Paired.all_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.service' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.patch_restores' depends on axioms: [propext, Quot.sound]
+'Paired.shorter_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.noNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.omit_refusal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.first_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.reverse_convention' depends on axioms: [propext, Quot.sound]
+'Paired.forged_release' depends on axioms: [propext, Quot.sound]
+'Paired.true_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.true_witness' depends on axioms: [propext, Quot.sound]
+'Paired.all_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.exposed_first' depends on axioms: [propext]
+'Paired.exposed_second' depends on axioms: [propext]
+33 theorems in Terminal
+ab108a4ec3ce282ceda143be19938ba72b486f9674d1ba56367b2acf0be19648  Service.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Service.olean Service.lean
+'Receipt.operator_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.no_extra_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.remedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.radius_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.phase_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.all_parities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.maximal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.exact_feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.comparator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.finite_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.online' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.excursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.greedy_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.best_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.conditional_extrema' depends on axioms: [propext, Classical.choice, Quot.sound]
+24 theorems in Service
+exit 0
