@@ -1,8 +1,14 @@
 # The observable act · acquisition, history and motion
 
-[Original eight-view atlas](Atlas/Atlas.html) · [Joint laboratory](joint/Laboratory.html) · [Contact replay](boundary/Act.html) · [3D comparison](boundary/cad/Contact.html) · [Complete archive](Observable-Act-Complete.zip) · [Checksums](SHA256SUMS)
+[Unavoidable acts](primitive/One.html) · [Original eight-view atlas](Atlas/Atlas.html) · [Joint laboratory](joint/Laboratory.html) · [Contact replay](boundary/Act.html) · [3D comparison](boundary/cad/Contact.html) · [Complete archive](Observable-Act-Complete.zip) · [Checksums](SHA256SUMS)
 
-Download the ZIP, extract it and open any of the HTML views in a browser. The graphics and measurements run offline. The three STEP assemblies are [FourReads](Atlas/cad/FourReads.step), [HiddenPair](joint/figures/HiddenPair.step) and [Contact](boundary/cad/Contact.step). No solver or server is needed to explore the reports.
+Download the ZIP, extract it and open any of the HTML views in a browser. The graphics and measurements run offline. The four STEP assemblies are [FourReads](Atlas/cad/FourReads.step), [HiddenPair](joint/figures/HiddenPair.step), [Contact](boundary/cad/Contact.step) and [Unavoidable](primitive/cad/Unavoidable.step). No solver or server is needed to explore the reports.
+
+## What remains after both motion laws and the joint write are removed
+
+[The fourth study](primitive/README.md) proves the obstruction to spontaneous onset and classifies the smallest unavoidable families of prior turns. At 128→228 with unrestricted F18 actors, every path must hit each of 64 minimum families oddly. Each family has 119 members. A separate reversible construction encodes all 44 original tasks in one grade, with exact state and direction bounds. [Proofs and source](primitive/UNIVERSAL.md) · [Replay](primitive/replay.sh) · [Earlier distribution](https://github.com/WILLxORxBILLY/obelisk-everything/tree/eeb2347176e9ea9ff3deee7c38108e32fa366eba/new/observable-act)
+
+![Removing and restoring a single direction](primitive/Plate.png)
 
 ## From a silent service to a forced return
 
@@ -60,6 +66,7 @@ sha256sum -c --quiet CONTENTS.sha256
 sha256sum -c ORIGINAL.sha256
 bash joint/replay.sh
 bash boundary/replay.sh
+bash primitive/replay.sh
 ~~~
 
 The replay runs in a fresh staging directory, compiles the archived Rust interpreter with the repository's stand-in dependency, builds the separate upstream Swift finite compiler, regenerates the original and new records and compares bytes. Reversed judgments intentionally print mismatch messages and exit 2. The runner checks those exits. The tested tools were Python 3.12.14, Rust 1.90.0 with Cargo.lock, Swift 6.0.3 in Swift 5 mode, GNU coreutils and Bash on Linux. Set TMPDIR outside the study to keep its files clean. Optional MATH points to an openai/math Git checkout at a2bbc6fd79ca59f967fa6599169d1e688ca75185 for checking the exact source blobs. Otherwise the archived text selections are used. See [the original tests and scope](Atlas/REPLAY.md). The joint study has written proofs and finite controls. The third study adds four local Lean files. The external OpenAI Lean series was not rebuilt.

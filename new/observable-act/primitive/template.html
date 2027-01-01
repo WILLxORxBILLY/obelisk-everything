@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · What must have happened?</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f2ec;color:#142f41;max-width:1380px;padding:2.6vw 3.5vw;margin:auto;font:16px/1.45 system-ui}header,.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}h1,h2{font:normal 34px/1.08 Georgia;margin:16px 0}h1{font-size:clamp(36px,5vw,74px);letter-spacing:-.04em}.lead{max-width:1020px;font-size:18px;margin:0 0 24px}header,small,label,b,code{font:600 13px/1.5 monospace;color:#05665e}header{letter-spacing:.1em}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}section{background:#fff;border:1px solid #d5dedc;border-radius:15px;padding:22px;min-width:0}#geometry{position:relative;background:#102537;overflow:hidden;min-height:540px;touch-action:none;border-radius:15px}canvas{position:absolute;inset:0}#note,#legend{position:absolute;z-index:1;left:20px;right:20px;top:17px;color:#d4edf0;pointer-events:none;font:13px/1.5 monospace}#legend{top:auto;bottom:17px}#bright{color:#ffc379}.tag{background:#e2f3ec;color:#13554e;border-radius:7px;padding:12px;margin:12px 0}button,select{border:1px solid #adbec1;background:white;border-radius:6px;color:#143549;font:600 14px system-ui;padding:8px 12px;cursor:pointer}button:hover,button.active{background:#086c62;color:white}a{color:#086c62}nav{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.fine{font-size:14px;color:#51646a}.route{display:flex;flex-wrap:wrap;align-items:center;margin:8px 0;gap:5px}.route span{background:#153449;border-radius:6px;color:white;padding:7px 9px;font:16px monospace}.route i{font:13px monospace;color:#096761}.route i.pick{color:#8d4300;background:#fff0d7;padding:3px;border-radius:4px}#chart{width:100%;overflow:auto}svg{display:block;width:100%;min-width:720px}#tree{margin-top:16px}#geohead{font:23px Georgia}#mat{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;margin:6px 0}#mat div{font:12px/1.6 monospace;text-align:center;background:#e3e9eb;border-radius:2px}#mat .on{background:#f3cc91}#mat .sel{background:#00776d;color:white}footer{margin-top:18px;font-size:14px}#dec{font:15px monospace} @media(max-width:890px){.grid{grid-template-columns:1fr}section{padding:15px}#geometry{min-height:95vw}#mat div{font-size:10px}.lead{font-size:16px}#legend,#note{left:10px;right:10px;font-size:10px}}
+</style>
+<header>OBELISK &nbsp; / &nbsp; OBSERVABLE ACT &nbsp; · &nbsp; 04<span>F18 &nbsp; / &nbsp; ONE LIVE GRADE</span></header>
+<h1>What must have happened?</h1>
+<p class=lead>Start at grade 128. Observe 228. No individual actor is indispensable, yet every route must use an odd number of turns from the 119 amber profiles. Try removing the entire family, then restore just one member.</p>
+<main class=grid>
+<div id=geometry><div id=note class=line><span>01 &nbsp; / &nbsp; 255 AVAILABLE PROFILES</span><span id=bright>119 IN THE CUT</span></div><div id=legend>Drag to orbit · Teal marks the restored profile<br>Heights 7 and 2 mm · Empty corner is zero · STEP reference in plan order</div></div>
+<section><small>02 &nbsp; / &nbsp; MINIMUM UNAVOIDABLE SET</small>
+<h2>One contact reopens the path</h2>
+<nav><button id=block>Remove all 119</button><button id=restore>Restore one</button><select aria-label="Restored profile" id=member></select></nav>
+<div class=tag id=message></div><div id=route class=route></div>
+<div class=fine>Boxes are grades. Arrows name the turn profiles. Each step is an actual change in the enumerated path. There is no clock or requirement to traverse it.</div>
+<div class=line style="margin-top:17px"><label>PROFILE NUMBER &nbsp; / &nbsp; ROWS OF 16</label><nav><button id=plan>Plan</button><button id=orbit>Oblique</button></nav></div>
+<div id=mat></div>
+<div class=fine>One of 64 minimum separating families for these endpoints. Choose any amber cell to test it. The height plot shows family membership. It does not represent energy.</div></section></main>
+<section id=tree><div class=line><small>03 &nbsp; / &nbsp; REINSTALL THE REVERSIBLE CONTACT TABLE</small><nav><label for=word>Terminal</label><select id=word></select><button id=keep>With contacts</button><button id=free>Remove table</button></nav></div>
+<h2 id=claim></h2><div id=trace class=route></div><div id=dec></div><div id=chart></div>
+<div class=fine>All 231 physical grades in the dedicated design. Columns run from the initial grade to the 44 terminals. Lines work in both directions. The vertical amber band is the service by profile 100. Removing the table permits every direction in the same ten-profile pool at every grade. The tree remains as a reference.</div></section>
+<footer><b>LIMIT</b> &nbsp; Both experiments condition on an observed endpoint. Preparation alone still admits no movement. &nbsp; <a href="UNIVERSAL.md">Proof</a> · <a href="cad/Unavoidable.step">STEP</a> · <a href="data/cuts.json">Exact paths</a></footer>
+<script>__THREE__</script><script>
+const $=s=>document.getElementById(s),d=__DATA__,tr=d.tree,C=d.cuts.restored,keys=Object.keys(C).map(Number),mat=$('mat'),V=d.form
+let a=9,blocked=false,keep=true,el=.91,az=-.36,draw=()=>{}
+function option(v,s){return '<option value="'+v+'">'+s+'</option>'}
+function hit(x,y){let r=0;for(let i=0;i<8;i++)if(x>>i&1)r^=V[i];r&=y;let s=0;while(r){s^=1;r&=r-1}return s}
+function arrows(id,mask,from,pick){
+ let txt='<span>'+from+'</span>'
+ for(let i of mask){if(!hit(from,i))throw Error('cold edge');from^=i;txt+='<i class="'+(i===pick?'pick':'')+'">→ '+i+' →</i><span>'+from+'</span>'}
+ $(id).innerHTML=txt;return from
+}
+$('member').innerHTML=keys.map(x=>option(x,'Actor '+x)).join('')
+mat.innerHTML=Array.from({length:256},(_,i)=>'<div data-key="'+i+'">'+(i||'·')+'</div>').join('')
+function paint(){
+ $('member').value=a
+ $('block').className=blocked?'active':'';$('restore').className=blocked?'':'active'
+ for(let i=1;i<=255;i++){let t=mat.children[i];t.className=blocked||a!==i?(C[i]?'on':''):'sel';if(C[i])t.style.cursor='pointer'}
+ $('message').textContent=blocked?'Disconnected. The 136 remaining profiles preserve the same quadratic value. No path reaches 228.':'Restore '+a+'. The shortest route takes '+C[a].length+' changes and crosses the family exactly once.'
+ if(blocked)$('route').innerHTML='<span>128</span> &nbsp; × &nbsp; <span>228</span>'
+ else if(arrows('route',C[a],128,a)!==228)throw Error('end')
+ draw()
+}
+$('block').onclick=()=>{blocked=true;paint()};$('restore').onclick=()=>{blocked=false;paint()}
+$('member').onchange=()=>{a=+$('member').value;blocked=false;paint()}
+mat.onclick=e=>{let i=+e.target.dataset.key;if(C[i]){a=i;blocked=false;paint()}}
+const stage=$('geometry')
+try{
+ const renderer=new THREE.WebGLRenderer({antialias:true}),scene=new THREE.Scene(),cam=new THREE.OrthographicCamera(-130,130,130,-130,1,800)
+ renderer.setClearColor(0x102537);renderer.setPixelRatio(Math.min(2,devicePixelRatio));stage.append(renderer.domElement);cam.up.set(0,0,1)
+ const light=new THREE.DirectionalLight(0xfff7ea,2.1);light.position.set(-40,-50,70);scene.add(light);scene.add(new THREE.HemisphereLight(0xf2f8ff,0x99bad0,1.9))
+ const items={}
+ function part(i,g,x,y,z,c){let m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,roughness:.6}));m.position.set(x,y,z);items[i]=m;scene.add(m)}
+ part(0,new THREE.BoxGeometry(176,176,4),0,0,-2,0x24435a)
+ const hi=new THREE.CylinderGeometry(3.9,3.9,7,24);hi.rotateX(Math.PI/2)
+ const lo=new THREE.BoxGeometry(7.8,7.8,2)
+ for(let [i,x,y,h] of d.cad.values)part(i,h===7?hi:lo,x,y,h/2,h===7?0xffb251:0x426684)
+ draw=()=>{let w=stage.clientWidth,h=stage.clientHeight,s=Math.max(az===0?110:126,(az===0?97:121)*h/w)
+ for(let u of keys)items[u].material.color.set(!blocked&&u===a?0x00e0ad:0xffb251)
+ renderer.setSize(w,h);Object.assign(cam,{left:-s*w/h,right:s*w/h,top:s,bottom:-s});cam.position.set(350*Math.sin(az)*Math.cos(el),-350*Math.cos(az)*Math.cos(el),350*Math.sin(el));cam.lookAt(0,0,2);cam.updateProjectionMatrix();renderer.render(scene,cam)}
+ window.onresize=draw;let last=null
+ stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY]}
+ stage.onpointermove=e=>{if(last){az-=(e.clientX-last[0])*.01;el=Math.max(.2,Math.min(1.5707,el+(e.clientY-last[1])*.01));last=[e.clientX,e.clientY];draw()}}
+ stage.onpointerup=stage.onpointercancel=()=>{last=null}
+ $('plan').onclick=()=>{el=1.5707;az=0;draw()};$('orbit').onclick=()=>{el=.91;az=-.36;draw()}
+}catch(e){stage.style.background='center/contain no-repeat #102537 url(cad/Reference.png)';$('legend').textContent='Static view · See grid for selected profile'}
+paint()
+const words=Object.keys(tr.shortcuts).sort()
+$('word').innerHTML=words.map(x=>option(x,x)).join('')
+$('word').value='ABCDEBCDA'
+function tree(){
+ const w=$('word').value,seq=keep?Array.from(w,(_,j)=>tr.code[w.slice(0,j)]^tr.code[w.slice(0,j+1)]):tr.shortcuts[w]
+ $('keep').className=keep?'active':'';$('free').className=keep?'':'active'
+ $('claim').textContent=keep?'Nine ordered contacts are compulsory':'A shorter route reaches the same grade'
+ if(arrows('trace',seq,128,100)!==tr.code[w])throw Error('bad shortcut')
+ $('dec').textContent=keep?'Required subsequence · '+w.split('').join('   ')+'   /   Immediate reversals can add pairs of steps.':'Only '+seq.length+' changes needed here. The table supplied the original order constraint.'
+ let Y={},n=0,links=[],dots=[]
+ function layout(h,x){
+  let kids='ABCDE'.split('').map(a=>h+a).filter(a=>tr.code[a])
+  let ys=kids.map(k=>layout(k,x+116))
+  let y=kids.length?(ys[0]+ys.at(-1))/2:32+9.25*n++
+  let live=keep&&w.startsWith(h)
+  ys.forEach((v,i)=>{const active=keep&&w.startsWith(kids[i]);links.push('<path d="M'+x+' '+y+' C'+(x+55)+' '+y+' '+(x+61)+' '+v+' '+(x+116)+' '+v+'" stroke="'+(active?'#00766b':'#c6d3d8')+'" stroke-width="'+(active?3:1.1)+'" fill="none"/>')})
+  dots.push('<circle cx="'+x+'" cy="'+y+'" r="'+(live||h===w?4.6:2.7)+'" fill="'+(live||h===w?'#00766b':h.length===5?'#d38b2b':'#668198')+'"><title>'+(h||'start')+' · '+tr.code[h]+'</title></circle>')
+  return y
+ }
+ layout('',36)
+ $('chart').innerHTML='<svg viewBox="0 0 1120 452"><rect x="537" y="25" width="42" height="415" fill="#fff0d5"/>'+links.join('')+dots.join('')+Array.from({length:10},(_,i)=>'<text x="'+(36+116*i)+'" y="19" font-family="monospace" text-anchor="middle" fill="#456371">'+i+'</text>').join('')+'</svg>'
+}
+$('word').onchange=tree;$('keep').onclick=()=>{keep=true;tree()};$('free').onclick=()=>{keep=false;tree()};tree()
+</script></html>
