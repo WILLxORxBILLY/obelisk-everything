@@ -2,6 +2,8 @@
 
 [Previous study](../README.md) · [Verification](../INDEX.md) · [December 21 sources](../PROVENANCE.md)
 
+[Report 25 · Why two triples cost 1,659 products](price25/REPORT.md) · [Exact general price](price25/EXACT.md) · [Unequal groups](price25/SLICE.md) · [Many triples](price25/MANY.md) · [Atlas](price25/atlas/index.html) · [Replay](price25/README.md)
+
 [Report 24 · What does the full joint bank cost?](bank24/REPORT.md) · [Early bank](bank24/EARLY.md) · [Continuing price](bank24/FUTURES.md) · [Literal CNFs](bank24/encoding/README.md) · [Atlas](bank24/explorer.html) · [Replay](bank24/README.md)
 
 [Report 23 · What can the next legal comparison distinguish?](dynamic23/REPORT.md) · [Moving actor](dynamic23/MOVING.md) · [Uniform transducer](dynamic23/STREAM.md) · [Interactive atlas](dynamic23/explorer.html) · [Verification](dynamic23/README.md)
