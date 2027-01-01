@@ -1,0 +1,26 @@
+model Local {
+ port [r,s]
+ compare = [[0,1],[1,0]]
+}
+case inputs = [r,r,r,r,r,r,r,r]
+read added = [0,0,0,0,1,1,1,1]
+read major = [0,0,1,1,0,0,1,1]
+read medium = [0,1,0,1,0,1,0,1]
+read failure = [0,0,0,0,0,0,0,1]
+read together = change(added,major)
+read denied = change(together,medium)
+read err = other(failure,denied)
+read allcases = [1,1,1,1,1,1,1,1]
+prove force(allcases,1,err,0)
+prove force(together,1,failure,"free")
+prove force(together,0,failure,0)
+prove force(denied,1,failure,1)
+prove covers(denied,failure)
+refute covers([added,major],failure)
+refute derive([added,major],failure)
+refute covers([added,medium],failure)
+refute derive([added,medium],failure)
+refute covers([major,medium],failure)
+refute derive([major,medium],failure)
+prove covers([added,major,medium],failure)
+prove derive([added,major,medium],failure)
