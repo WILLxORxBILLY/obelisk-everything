@@ -310,7 +310,7 @@ From S1 and S2 follow, in the register:
 - The reading of a sign as an outcome, if that is wanted beyond a held fact. That means the two-sector control of the cover.
 - The lengths and geometry: the Ellis chain rests on three demands plus the bridge "acts settle lengths".
 
-**Reported, may remove the price (step 314, the Pusey session, awaiting Billy):** an order rule with neither names nor waiting for strangers. Things that a renaming of the start carries into one another look alike and take their turn together. Two old groups are meeting places: each thing meets one group first and the other last, turn about. So every act waits only for acts it shares a maker with.
+**Step 314 (the Pusey session; landed at `c7572b000`, rechecked here: `Meeting.lean` 7 and `EvenOnTheWay.lean` 47 theorems, axioms as logged; `MeetingScan.py` as logged; `76a_any_two_can_meet.obl`, 121 judgments, each refused when flipped alone):** an order rule with neither names nor waiting for strangers. Things that a renaming of the start carries into one another look alike and take their turn together. Two old groups are meeting places: each thing meets one group first and the other last, turn about. So every act waits only for acts it shares a maker with.
 - **In Lean (`Meeting.lean`, not yet on the branch):** all things keep pace within two stages, in any order of the acts.
 - **If the run never stops, every act is done,** provided each old thing of a group meets someone first again and again. So H-all follows from S1 here as well.
 - **Every share goes to even at every later moment,** for the five starts.
