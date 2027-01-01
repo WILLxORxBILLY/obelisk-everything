@@ -333,6 +333,6 @@ Full text: `closure/time/README.md`; page `closure/time/atlas.html`; plate 19; r
 - **"Near" goes down to "finite reach, seen from afar"** (`kinds.lean`): lengths have no law of order 0 or 1, and 0, 1, 10, 50 of order 2.
 - **One metric for all news that reads lengths** (`one_metric`; the step to it by hand, lowest order). Kinds that travel in four directions: number at a place 1, arrow 2, length 2.
 - **Supplied still:** a start with room and a number of directions; the order of making is one of them; one number for each link, and that it is a reading of what the ends mean; a finite start; two-way for numbers; each thing of one depth once; for arrows also: the same when turned over (else laws of order 1). First order only.
-- **Not shown:** why four; which way time points; strong news; matter. Novelty not claimed. Nearest paper: Washburn and Allahyarov, arXiv 2612.04409, whose two first-order laws on the same grid are a slice of the ten of run 87.
+- **Not shown:** why four; which way time points; strong news; matter. Novelty not claimed. Nearest paper: Washburn and Allahyarov, arXiv 2612.04409, whose two first-order laws on the same grid are a slice of the ten of run 87. Their companion, arXiv 2612.04408, gives the two wave speeds for a tilted metric; the law of run 87 gives the same ones (`tilt.log`, two metrics, five directions).
 - **To test:** if light goes by the same sum, a regular grid has a step below about 10^-27 m, or there is none.
 - **Next:** why four directions?

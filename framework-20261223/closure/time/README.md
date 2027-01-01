@@ -71,6 +71,8 @@ For a metric square to the grid, the law of gravity on the net splits in three: 
 
 [Program: exact modulo 2³¹ − 1, for 60 drawn waves and four metrics, `exact.log`] News can go on only where that sum is 0. The square says: two kinds of news. So on this net gravity has two kinds of waves, as in nature. [Standard]
 
+**If the metric is tilted against the grid,** the two kinds go apart when the waves are short. Washburn and Allahyarov give a formula for that, with time along the long diagonal of the grid. [Read: [arXiv 2612.04408](https://arxiv.org/abs/2612.04408), formula 22, main text by a reader service] The law of run 87 gives the same two speeds: for two metrics and five directions, to less than 0.02 in their coefficient, which runs from 1.4 to -8.6. [Program: `tilt.log`] So that law now stands on a check by others, made in another way and published before it. The paper is theirs; only the check is mine.
+
 From the sum follows which news stays and which grows. [Lean: `stays`, `grows`] And for all shapes of news at once: each other direction must stand against t, and their squared speeds must add up to 1 at most. [Lean: `time_and_speed`] So time and the speed limit are one and the same demand.
 
 | Speed, links for each layer | 0.3 | 0.5 | 0.55 | 0.57 | **0.577 = 1/√3** | 0.58 | 0.6 | 0.7 | 1 |
@@ -119,7 +121,7 @@ The sum of section 3 is not quite the smooth law. Short waves are a little slowe
 |---|---|---|---|
 | Slower by, of the top speed | p²/12 | p²/48 | 0 |
 
-[By hand, checked by numbers] Light from a bright burst in the sky sets a limit: no such delay down to about 5 × 10⁻⁸ of the Planck energy. [Search: LHAASO data, [Piran and Ofengeim](https://arxiv.org/abs/2308.03031); see also [the LHAASO paper](https://arxiv.org/abs/2402.06009)] If light goes by this sum, then **a regular grid has a step below about 10⁻²⁷ m, or there is no regular grid.** [Mine] Run 86 had already found no grain. This is a limit on one pattern and not a prediction. But it can be measured, and a delay that depends on the direction would speak for a grid.
+[By hand, checked by numbers] Light from a bright burst in the sky sets a limit: no such delay down to about 5 × 10⁻⁸ of the Planck energy. [Search: LHAASO data, [Piran and Ofengeim](https://arxiv.org/abs/2308.03031); see also [the LHAASO paper](https://arxiv.org/abs/2402.06009)] If light goes by this sum, then **a regular grid has a step below about 10⁻²⁷ m, or there is no regular grid.** [Mine] Run 86 had already found no grain. Washburn and Allahyarov get a far stronger limit for this grid, about the Planck length (10⁻³⁵ m), from cosmic rays, under assumptions that they list. [Read, as above] This is a limit on one pattern and not a prediction. But it can be measured, and a delay that depends on the direction would speak for a grid.
 
 ## 7. What is supplied now
 
@@ -138,7 +140,7 @@ The sum of section 3 is not quite the smooth law. Short waves are a little slowe
 - **Why four directions.** Four is where laws and metrics are equally many, and the first number where gravity has waves. That says what is special in four. It does not say that there must be four.
 - **Which way time points.**
 - **Strong news.** All is to first order.
-- The exact beat is for metrics square to this one grid. For other metrics only long waves are treated. There the two kinds of waves may go apart when they are short: a companion paper to the one named below has that in its title. [Not opened]
+- The exact beat is for metrics square to this one grid. For other metrics only long waves are treated. There the two kinds of waves go apart when they are short (section 3).
 - That the core makes just such a net. On the net each place has 15 links, and a metric has 10 numbers. The laws of run 87 hold the other five in place, for each of four metrics tried that are not square to the grid. For square ones they hold four, and do not see the fifth, the link along the long diagonal. [Program: `five.log`] Washburn and Allahyarov say the same for their metrics. [Read: [arXiv 2612.04409](https://arxiv.org/abs/2612.04409), 1 Dec 2026] For laws that reach farther it is not proved.
 - What makes the news: matter. Only three kinds of news are treated. There are more.
 - **That it is new.** For smooth space each part has near relatives: one cone from a well-set beginning, light and gravity with one metric, the step limit for waves on a grid. [Standard] What I have not seen is the chain from acts that can be taken back to one time. I did not search for it.
@@ -162,6 +164,6 @@ One number of the world stands now on top of the list: **why four directions?** 
 | `Carried.lean`, `Carried.log`, `full.mjs`, `full.log` | Section 1: the growing register |
 | `G15.obl`, `time_obl.awk` | Two-way, and yet an order |
 | `kinds.lean`, `laws.log`, `travel.log` | Sections 4 and 5 |
-| `beat.mjs`, `exact.log`, `signs.log`, `speed.log`, `five.log` | Sections 2, 3 and 8 |
+| `beat.mjs`, `exact.log`, `signs.log`, `speed.log`, `five.log`, `tilt.log` | Sections 2, 3 and 8 |
 | `page.mjs`, `atlas.src.html`, `atlas.html`, `PLATE-19-time.svg`, `check_page.mjs` | Page and plate |
 | `replay.sh`, `SHA256SUMS` | The replay |
