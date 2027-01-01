@@ -359,5 +359,7 @@ So all ready ones go now, or none ever does. Decision 1 says one was performed. 
 **What is still open, as I read it.**
 - **Lincoln's note on step 176** (`Now176.again_at_every_beat`, `rounds_say_more`) says that one common moment for all is built into what a run is. I read the forced step as fixing the states (all ready done together), not a clock. This is the point to attack.
 - **The lengths and geometry** (the Ellis chain), which the register does not reach.
+  - *Ellis run 79* (`a411d7ca9`, `closure/settle/`; replay here 16 parts ok, `Settle.lean` as logged, `G4.obl` 6 judgments, each refused when flipped alone): the act that cuts a link settles the three thirds it cuts, and nothing else. The two ends do not see the bend (`Settle.ends_blind_edge`, `ends_blind_face`). At least 2 acts settle a link along an edge and 4 a link across a face, *if* acts settle lengths. That bridge stays underived.
+  - *From section 14 [Mine]:* an act reads exactly its two makers. "Only those two" (P2) is a premise of the forced step, so an act cannot read more, and Ellis's counts 2 and 4 are lower bounds that the core does not lower.
 - **Finster's price κ,** which is outside the register.
 
