@@ -168,6 +168,7 @@ fn main() {
                             &[0, 1, 2, 3, 4, 5, 6, 7, 8, 9][..],
                         ] {
                             reach(&f, start, m, dest);
+                            detector(&f, start, m);
                         }
                     }
                     count += 1;
@@ -177,4 +178,87 @@ fn main() {
     }
     assert_eq!(count, 3840);
     println!("Independent formulas at {count} signed endpoints");
+}
+// Grade-only reachability, followed by an upward closure on omitted reads.
+// A set of omitted coordinates is unsafe if it contains a difference support.
+fn detector(f: &[u16], start: State, menu: &[u8]) {
+    let clean = |s: State| s.map(|u| u & 255);
+    let profile = |s: State| {
+        let r = [s[0], s[1], s[2], f[0], f[1], f[2], f[4]];
+        let mut p = 0usize;
+        for i in 0..3 {
+            for j in i + 1..7 {
+                p = p * 2 + dot(r[i], r[j]) as usize;
+            }
+        }
+        p
+    };
+    let goals = [profile([7, f[4], f[1]]), profile([7, f[2], f[0]])];
+    let mut rows = HashSet::from([clean(start)]);
+    for i in 1..=14 {
+        let old = rows.clone();
+        for s in old {
+            for &a in menu {
+                if let Some(z) = step(f, s, a) {
+                    rows.insert(clean(z));
+                }
+            }
+        }
+        if i != 8 && i != 14 {
+            continue;
+        }
+        let n = 1 << 15;
+        let mut bad = vec![0u8; n];
+        let mut seen = HashSet::new();
+        for &s in &rows {
+            let r = profile(s);
+            assert!(seen.insert(r));
+            for j in 0..2 {
+                if r != goals[j] {
+                    bad[r ^ goals[j]] |= 1 << j
+                }
+            }
+        }
+        for b in 0..15 {
+            for k in 0..n {
+                bad[k] |= bad[k & !(1 << b)]
+            }
+        }
+        let mut fixed = 16;
+        let mut cost = [[16; 15]; 2];
+        for m in 0..n {
+            let d = 15 - m.count_ones();
+            if bad[m] == 0 {
+                fixed = fixed.min(d);
+            }
+            for j in 0..2 {
+                if bad[m] & (1 << j) == 0 {
+                    for b in 0..15 {
+                        if (!m) & (goals[0] ^ goals[1]) & (1 << b) != 0 {
+                            cost[j][b] = cost[j][b].min(d)
+                        }
+                    }
+                }
+            }
+        }
+        let adaptive = (0..15).map(|b| cost[0][b].max(cost[1][b])).min().unwrap();
+        assert_eq!(
+            (rows.len(), adaptive, fixed),
+            if i == 14 {
+                (400, 7, 9)
+            } else if menu.len() == 8 {
+                (245, 6, 8)
+            } else {
+                (273, 7, 8)
+            }
+        );
+        println!(
+            "Rust {} letters, cap {} grade profiles {}, adaptive {} fixed {}",
+            menu.len(),
+            i,
+            rows.len(),
+            adaptive,
+            fixed
+        );
+    }
 }

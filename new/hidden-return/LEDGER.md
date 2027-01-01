@@ -138,3 +138,7 @@ Fifteen of nineteen masks now forbid a uniform period. Uniform bounds for 36789,
 ## Report 21 · The order witness
 
 [Shared proof ledger](21/LEDGER.md) · [Article](21/Report-21.pdf) · [3D atlas](21/atlas/index.html) · [Replay](21/README.md). On either positive roster three in-place changes select the other pair and one additional child retains the aligned order sign. Thirteen roles and five closed signs identify both the witnessed order and any one late sign fault. Legal reselection can put the opposite service behind the same complete terminal bank. Source continuity and actual delivery remain independent obligations.
+
+## Report 22 · Can a service prove its own order?
+
+[Proof ledger](22/LEDGER.md) · [Article](22/Report-22.pdf) · [3D atlas](22/atlas/index.html) · [Replay](22/README.md). In a factored positive service eight effective writes and a terminal read force actual value continuity. The four-edge reader needs six adaptive or eight fixed comparisons including refusal. For n covered interior vertices on a complete graph the tight grade price is 2n − 2 taps. Over unrestricted words even a passive finite reversible observer can be reset by opposite powered loops. No material identity or deadline follows.

@@ -36,6 +36,9 @@ def gen(k):
         for h in range(3):
             for e,r in enumerate(start):save('grades',comp(r[0],J[h][0]),b(initial[e],s[h][0]))
         save('order',comp(P[0],J[1][0]),1-t)
+        R={l:d for l,d in zip("XYZUVPQ",J+[U,V,P,A[4]])}
+        for test,bit0 in zip(["ZP","XY","XZ","XU"]+(["YP","ZQ"] if t else ["XV","YU"]),[t,0,1,1,1-t,0]):
+            save("reader",comp(R[test[0]][0],R[test[1]][0]),bit0)
         save('left',sign(A[4-2*t][1],J[1][1]),a^t)
         save('right',sign(A[1-t][1],J[2][1]),1^c)
         save('returned',sign(X[1],J[0][1]),a^c)

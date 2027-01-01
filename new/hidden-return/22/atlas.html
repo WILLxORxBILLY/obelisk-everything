@@ -1,0 +1,298 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>The two witnesses · Obelisk 22</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#112d40;font:15px/1.48 "Segoe UI",system-ui,sans-serif;--ink:#112d40;--sea:#006f69;--foam:#dcece6;--amb:#b24d0a;--edge:#ced7d3;--wash:#e7ebe7;--red:#aa3c26;--steel:#506974;--code:ui-monospace,"DejaVu Sans Mono",monospace}
+button,input,select{font:inherit;color:inherit;cursor:pointer;accent-color:var(--sea);min-width:0}button,select{padding:8px 13px;border-radius:6px;background:white;border:1px solid #b5c4c2;font-size:14px;font-weight:600;transition:background .15s}button:hover,select:hover{border-color:var(--sea);color:var(--sea)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ce6d2b;outline-offset:2px}button.on{background:var(--ink);border-color:var(--ink);color:white}
+main{max-width:1530px;margin:auto;padding:18px clamp(12px,3.5vw,57px)}
+header,nav,.row,.tools,.between,.rail,.spread,footer,.legend,.dims{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header,.between,footer,.spread{justify-content:space-between}header{padding-bottom:12px;border-bottom:1px solid #bdcbc7}
+.k,header,th,.meta,.label,output,.flag{font:600 11.5px/1.42 var(--code);text-transform:uppercase;letter-spacing:1.2px;color:var(--sea)}header button{font:600 13px/1.45 system-ui,sans-serif}
+.emblem{display:inline-grid;background:var(--ink);color:#fff;place-items:center;width:30px;height:30px;letter-spacing:0;font-size:15px;border-radius:50%}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.09;letter-spacing:-.035em}h1{font-size:clamp(40px,4.9vw,73px);margin:18px 0 8px}h2{font-size:clamp(24px,2.5vw,38px);margin:6px 0 14px}p{color:var(--steel)}.sub{font-size:17px;max-width:760px}.spread{padding-bottom:15px}
+nav{gap:0;border-bottom:1px solid var(--edge);margin-bottom:17px}nav button{border:0;background:none;padding:11px 16px;border-radius:0;border-bottom:3px solid transparent;color:var(--steel)}nav button.on{background:none;color:var(--ink);border-color:var(--sea)}
+#stock,.split,.pair{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(330px,1fr);gap:16px;margin-bottom:16px}.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}article,.dark{padding:clamp(15px,1.5vw,26px);border:1px solid #d7ddd7;border-radius:14px;background:#fffefa;min-width:0}article p{margin-top:10px}.dark{position:relative;overflow:hidden;display:flex;flex-direction:column;border:0;background:#0f2333;color:white;isolation:isolate;min-height:490px;background-image:linear-gradient(90deg,#9bd6ea09 1px,transparent 1px),linear-gradient(#9bd6ea09 1px,transparent 1px),radial-gradient(ellipse at 50% 50%,#203e50,#0b1f2f);background-size:36px 36px,36px 36px,100% 100%}
+.dark .k,.dark .meta{color:#92d6ce}.dark .meta{color:#adbfcc;font-size:11px;letter-spacing:.5px}.dark button{background:#132d40;border-color:#426073;color:#daeaed;font-size:13px;padding:6px 10px}.dark button.on,.dark button:hover{background:#c2ede6;border-color:#c2ede6;color:#062d3a}.dark input{accent-color:#e58c42}.dark h2{margin:3px 0 5px;font-size:28px}.dark p{color:#b5cbd7;font-size:13px}.dark label{font:600 12px var(--code);color:#cde7ea}
+#scene{flex:1;position:relative;min-height:350px;touch-action:none;cursor:grab;user-select:none}canvas,#tags,#drawing{position:absolute;inset:0;width:100%;height:100%}#tags{pointer-events:none}#tags button{pointer-events:auto;position:absolute;border-color:#77929a80;transform:translate(-50%,-50%);font:600 12px var(--code);padding:3px 6px;background:#112539d9;color:#e9f3f9}
+#tags .orange{background:#ffac61;color:#17242e}#tags .jade{background:#57dfc7;color:#142a34}.legend{gap:12px;color:var(--steel);font-size:13px;margin-top:11px}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--sea)}.dark .legend{color:#d3e5e9}
+.tools{margin:0 0 14px;background:#e2eae6;padding:13px;border-radius:10px;gap:10px}label{display:grid;gap:5px;font-weight:600;color:var(--steel);font-size:12px}.tools label{flex:1 1 97px}.tools label.wide{flex-basis:185px}.tools select{width:100%;min-height:38px}select{color:var(--ink);text-overflow:ellipsis}
+.matrix{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;max-width:420px;width:100%;margin:10px auto 6px;font:13px var(--code)}.matrix>*{display:grid;place-items:center;font-weight:600;min-width:0;min-height:24px}.matrix button{padding:0;border:1px solid transparent;border-radius:3px;font:500 16px var(--code);min-height:clamp(22px,2.16vw,33px)}.matrix .neg{color:#fff;background:#156c70}.matrix .plus{color:#385c69;background:#dfe9eb}.matrix .pick{background:#f2a153;color:#132b3e;outline:2px solid var(--ink);outline-offset:0}.matrix .sel{background:#ffddb9;color:#692e04}.matrix .diag{background:#fbfbf7;color:#6e858c}
+.call{margin:14px 0 2px;border-left:3px solid var(--sea);padding:10px 14px;background:#e8f2ee;color:#174a49;line-height:1.46;font-size:14px}.warn{background:#fbebde;color:#863718;border-color:#c95e1d}.numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:15px 0;gap:12px}.numbers div{padding:5px 0 5px 14px;border-left:2px solid var(--sea);min-width:0}.numbers b{display:block;font:400 clamp(25px,2.65vw,42px)/1.05 Georgia,serif;letter-spacing:-.03em}.numbers span{color:var(--steel);display:block;margin-top:6px;font-size:13px}
+.rail{margin:14px 0;gap:9px}.rail input{flex:1;min-width:50px}.rail button{min-width:43px}.rail button:first-child{min-width:74px}.rail output{color:var(--ink);font-size:13px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}th,td{text-align:right;border-bottom:1px solid #d9e1df;padding:8px 5px}th:first-child,td:first-child{text-align:left}th{font-size:11px;letter-spacing:.4px}tr.focus{background:#d7ebe6;font-weight:650}.stripe{margin:10px 0;display:grid;gap:8px;grid-template-columns:115px 1fr 65px;align-items:center}.stripe span{background:#e6ece8;border-radius:3px}.stripe i{height:15px;background:#146865;display:block;border-radius:3px}.stripe b{text-align:right;font:600 14px var(--code)}
+#details svg,article svg{width:100%;display:block;height:auto}#stock[hidden],#page[hidden],#legacy[hidden],.rail[hidden]{display:none}#legacy{width:100%;height:92vh;border:0}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.chips button{min-width:38px}.chips .bad{background:#ad4421;color:white}
+.dims span{color:#cfdee2;font:13px var(--code)}.scroll{overflow-x:auto}.scroll svg{min-width:590px}.grid512{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px;margin:14px 0}.grid512 button{aspect-ratio:1;padding:0;border:0;border-radius:1px}.grid512 .selected{outline:3px solid #d86822;outline-offset:1px;z-index:1}
+footer{font-size:13px;color:var(--steel);border-top:1px solid #cad6d1;padding:17px 0;margin-top:20px}footer span{max-width:850px}small{font-size:12px;color:var(--steel)}.brand{display:flex;align-items:center;gap:9px}kbd{background:white;border:1px solid #c6d1cd;border-radius:4px;padding:2px 6px}
+@media(max-width:940px){#stock,.split,.pair{grid-template-columns:1fr}.dark{min-height:480px}.matrix{max-width:500px}.matrix button{min-height:30px}nav button{padding:10px}.numbers{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:530px){header{font-size:10px;letter-spacing:.7px}header button{font-size:12px;padding:6px 8px}nav{gap:4px}nav button{font-size:13px;padding:8px 9px}.dark{min-height:460px;padding:12px}#scene{min-height:314px}#tags button{font-size:10px;padding:2px 4px}.matrix{font-size:11px}.matrix button{min-height:24px}.rail{gap:5px}.rail button{min-width:31px;padding:7px}.rail button:first-child{min-width:52px}.rail output{font-size:11px;letter-spacing:0}.dark h2{font-size:23px}td,th{font-size:12px;padding:7px 3px}.tools{padding:8px}.sub{font-size:15px}.numbers span{font-size:12px}footer{gap:16px}.row button{font-size:12px}.stripe{grid-template-columns:95px 1fr 56px;font-size:13px}}
+#stock{grid-template-columns:minmax(0,1.42fr) minmax(370px,1fr)}.numbers{grid-template-columns:repeat(3,1fr)}button:disabled{cursor:default;opacity:.48}.tight{padding:12px 16px;background:#dcebe8;border-radius:8px;font:15px var(--code)}.dark{min-height:465px}.dark input{max-width:112px}
+#tags button{font-size:14px;padding:5px 9px;background:#0e2336d9;cursor:default;border:1px solid #789dab}#tags .orange{border-color:#ffb771;box-shadow:0 0 0 7px #fc985831}#pulse{position:absolute;pointer-events:none;border-radius:50%;box-shadow:0 0 16px #fff;background:#fff;border:3px solid #fd9c53;width:19px;height:19px;transform:translate(-50%,-50%)}.jump{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:9px 0}.jump button{padding:7px 2px;font:600 13px var(--code)}.jump button.good{color:#044e49;background:#d6eee4}.jump button.long{color:#853715;background:#faead7}article+article{min-width:0}.guide{color:#65808f;font:13px var(--code);margin:10px 0}.badge{display:inline-block;border-radius:5px;padding:2px 7px;background:var(--foam);font:13px var(--code)}.taps{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.taps button{padding:7px;font:13px var(--code)}.tools label{flex:1 1 118px}.tools label.wide{flex:2 1 200px}.rail{margin:10px 0 15px}#controls[hidden]{display:none}.scroll svg{min-width:530px}#side h2{font-size:30px}h1{font-size:clamp(38px,4vw,65px)}#details>.pair{margin-top:12px}.dark h2{font-size:28px}.dark .meta{color:#bbd1e4}.row.ruler{width:100%}.row.ruler input{flex:1}footer{margin-top:15px}.card{padding:12px;background:#edf3ef;border-radius:7px}
+@media(max-width:940px){#stock{grid-template-columns:1fr}.dark{min-height:445px}}@media(max-width:500px){.dark{min-height:410px}#scene{min-height:263px}.tools label{flex:1 1 40%}.tools label.wide{flex:1 1 90%}.dark h2{font-size:22px}.numbers span{font-size:12px}.numbers div{padding-left:7px}#tags button{font-size:12px;padding:4px 6px}.taps button{padding:6px 0}#side h2{font-size:25px}}
+</style><main>
+<header><div class=brand><span class=emblem>22</span> OBELISK　/　HIDDEN RETURN</div><div class=row><button onclick="download('data')">Exact data ↓</button><button onclick="download('step')">STEP ↓</button></div></header>
+<div class=spread><div><h1>Can a route prove its own order?</h1><p class=sub>Two witnesses receive the live target. Try to reach the same signed endpoint through the other bank.</p></div></div>
+<nav id=tabs></nav>
+<div id=controls><div id=tools class=tools></div>
+<div class=rail><button id=play onclick="toggle()">Play</button><button onclick="jump(-1)" aria-label="Previous write">←</button><input id=time type=range min=0 max=16 value=3 oninput="stopPlay();draw()" aria-label="Playback position"><button onclick="jump(1)" aria-label="Next write">→</button><output id=age></output></div></div>
+<div id=stock>
+<div class=dark><div class=between><div><div class=k>01　/　Target X</div><h2 id=pairtitle></h2></div><div class=row><button onclick="home()">Home</button><button id=spin onclick="orbit()">Orbit</button><button id=xray onclick="filterRods()">Diagonals</button></div></div>
+<div id=scene tabindex=0 aria-label="Rotatable tetrahedron of target states. Use arrows or drag. Gold marks the current vertex."><div id=drawing></div><div id=tags></div><div id=pulse hidden></div></div>
+<div class=between><div class=row><button id=names onclick="labels()">Labels</button><label>Zoom<input id=zoom type=range min=60 max=160 value=100 oninput="paint()"></label></div><span class=meta id=renderinfo></span></div>
+<p>Drag to rotate. Each edge is one possible change of X. The grey alternatives are extra permissions. Only the endpoints are states.</p></div>
+<article id=side></article>
+</div>
+<div id=details></div>
+<iframe id=legacy title="Report 21 archive" hidden></iframe>
+<footer><span>Replay uses exact signed products. The simplex preserves the incidence of the four grades. Neither camera time nor display length supplies a clock or an observation law.</span><div class=row><button onclick="download('frame')">CAD coordinates ↓</button><button onclick="download('svg')">Diagram ↓</button></div></footer></main>
+<script>/*THREE*/</script><script>
+const D=/*DATA*/,F=D.frame,$=i=>document.getElementById(i),range=n=>Array.from({length:n},(_,i)=>i),fmt=x=>x.toLocaleString('en-US')
+const I='#122f42',G='#006e69',O='#b54a10',L='#69818a',P='#69548d',pale='#ddeae8'
+const tabs=['Live route','Try a bypass','Equal records','Order theorem','Unbounded walks','Report 21']
+let tab=0,s={stock:0,pair:0,t:0,a:1,b:0,k:0,wide:0,scenario:0,n:5,mask:0,i:0,j:0},timer=null,custom=[],anim=0
+const keys=Object.keys(D.mounts).filter(x=>x.startsWith('E-'))
+const mount=()=>D.mounts[(s.stock?'U':'E')+keys[s.pair].slice(1)]
+const pairID=()=>keys[s.pair].slice(2).split('-')
+const shown=()=>mount().grades
+const msg=(t,b=false)=>'<div class="call '+(b?'warn':'')+'">'+t+'</div>',block=(k,t,h)=>'<article><div class=k>'+k+'</div><h2>'+t+'</h2>'+h+'</article>',pair=(a,b)=>'<div class=pair>'+a+b+'</div>'
+const stat=rows=>'<div class=numbers>'+rows.map(([x,y])=>'<div><b>'+x+'</b><span>'+y+'</span></div>').join('')+'</div>'
+const table=(h,a,r=-1)=>'<table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+a.map((z,i)=>'<tr class="'+(i===r?'focus':'')+'">'+z.map(u=>'<td>'+u+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const bars=(a,m=Math.max(...a.map(v=>v[1])))=>a.map(([t,n],i)=>'<div class=stripe>'+t+'<span><i style="width:'+100*n/m+'%;background:'+(i===a.length-1?O:G)+'"></i></span><b>'+fmt(n)+'</b></div>').join('')
+const text=(x,y,t,c=I,n=15,anchor='middle')=>'<text x="'+x+'" y="'+y+'" font-size="'+n+'" text-anchor="'+anchor+'" fill="'+c+'">'+t+'</text>'
+const line=(x,y,a,b,c=G,w=2,attr='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'" '+attr+'/>'
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const box=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5" fill="'+c+'"/>'
+const svg=(w,h,t)=>'<svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" viewBox="0 0 '+w+' '+h+'" role="img">'+t+'</svg>'
+function download(k){
+ let blob,name='Route-22-'+k
+ if(k==='step')blob=new Blob([atob('/*STEP*/')]),name+='.step'
+ else if(k==='svg'){const v=$('details').querySelector('svg');if(!v||tab===5)return download('data');blob=new Blob([v.outerHTML],{type:'image/svg+xml'});name+='.svg'}
+ else{blob=new Blob([JSON.stringify(k==='frame'?F:D)],{type:'application/json'});name+='.json'}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+const mesh=/*MESH*/,scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-100,100,100,-100,.1,1500),H=$('scene')
+let yaw,pitch,drag,auto=false,iso=false,renderer,ctx
+camera.up.set(0,0,1)
+try{renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});$('drawing').append(renderer.domElement)}
+catch(e){const el=document.createElement('canvas');$('drawing').append(el);ctx=el.getContext('2d')}
+$('renderinfo').textContent=renderer?'STEP mesh  /  orthographic':'Axial fallback  /  orthographic'
+scene.add(new THREE.HemisphereLight(0xe2faff,0x345371,1.55))
+for(const [x,y,z,pow,col] of [[4,-3,6,2.4,0xfff2e2],[-3,4,2,3,0xa5d7ff],[1,3,-3,.9,0xffffff]]){
+ const l=new THREE.DirectionalLight(col,pow);l.position.set(x,y,z);scene.add(l)
+}
+const objects=mesh.map(([name,v,t],i)=>{
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v.flat(),3));g.setIndex(t.flat());g.computeVertexNormals()
+ const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({roughness:.31,metalness:.19,side:THREE.DoubleSide}));scene.add(m);return m
+})
+$('tags').innerHTML=range(4).map(i=>'<button tabindex=-1></button>').join('')
+function paint(){
+ if(tab>1)return
+ const w=H.clientWidth,h=H.clientHeight,unit=Math.min(w,h)*$('zoom').value/22800,scale=Math.min(2,devicePixelRatio||1)
+ if(!w||!shown())return
+ Object.assign(camera,{left:-w/2/unit,right:w/2/unit,bottom:-h/2/unit,top:h/2/unit})
+ camera.position.set(Math.cos(yaw)*Math.cos(pitch),Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch)).multiplyScalar(450)
+ camera.lookAt(0,0,0);camera.updateProjectionMatrix();camera.updateMatrixWorld()
+ const pts=F.centers.map(v=>{let q=new THREE.Vector3(...v).project(camera);return [(1+q.x)*w/2,(1-q.y)*h/2,q.z]})
+ let pulse=$('pulse');pulse.hidden=!(anim>0&&s.i!==s.j)
+ if(!pulse.hidden){const a=pts[s.j],b=pts[s.i];pulse.style.left=(a[0]*(1-anim)+b[0]*anim)+'px';pulse.style.top=(a[1]*(1-anim)+b[1]*anim)+'px'}
+ let taken=[]
+ for(const i of [...new Set([s.i,s.j,...range(4)])]){
+  let [x,y]=pts[i],b=$('tags').children[i];b.className=i===s.i?'orange':i===s.j?'jade':''
+  b.textContent=shown()[i];b.hidden=x<0||y<0||x>w||y>h
+  x=Math.max(19,Math.min(w-19,x));y=Math.max(13,Math.min(h-13,y))
+  for(let r=0;r<12&&taken.some(([u,v])=>Math.abs(u-x)<38&&Math.abs(v-y)<24);r++)y+=y>h-32?-48:24
+  taken.push([x,y]);b.style.left=x+'px';b.style.top=y+'px'
+ }
+ let rows=objects.map((m,i)=>{
+  const [a,b]=i<4?[i,i]:F.rods[i-4],sel=j=>j===s.i||j===s.j,both=sel(a)&&sel(b)
+  const diag=b-a===2
+  const color=i<4?(i===s.i?'#ff942f':i===s.j?'#22c4ae':'#b5ceda'):both?'#ffb052':diag?'#678fa2':'#53b6b7'
+  m.material.color.set(color);m.material.transparent=diag&&!both;m.material.opacity=diag&&!both?.32:1;m.visible=!diag||!iso||both
+  return {a,b,color,z:pts[a][2]+pts[b][2],on:m.visible}
+ })
+ if(renderer){
+  if(renderer.domElement.width!==Math.floor(w*scale)||renderer.domElement.height!==Math.floor(h*scale)){renderer.setPixelRatio(scale);renderer.setSize(w,h)}
+  renderer.render(scene,camera)
+ }else{
+  const c=ctx;c.canvas.width=w*scale;c.canvas.height=h*scale;c.scale(scale,scale)
+  for(let {a,b,color,on} of rows.sort((x,y)=>y.z-x.z))if(on){
+   let [x,y]=pts[a],[u,v]=pts[b];c.beginPath()
+   if(a===b){const r=15*unit,g=c.createRadialGradient(x-r*.4,y-r*.4,0,x,y,r);g.addColorStop(0,'white');g.addColorStop(.45,color);g.addColorStop(1,'#233744');c.fillStyle=g;c.arc(x,y,r,0,2*Math.PI);c.fill()}
+   else{c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=color;c.lineWidth=4.8*unit;c.stroke()}
+  }
+ }
+}
+function home(){yaw=.225;pitch=.14;$('zoom').value=100;paint()}
+function labels(){$('tags').hidden=!$('tags').hidden;$('names').classList.toggle('on',!$('tags').hidden)}
+function filterRods(){iso=!iso;$('xray').classList.toggle('on',iso);paint()}
+function spin(){if(!auto)return;yaw+=.007;paint();requestAnimationFrame(spin)}
+function orbit(){auto=!auto;$('spin').classList.toggle('on',auto);if(auto)spin()}
+function move(dx,dy){yaw+=dx;pitch=Math.max(-1.54,Math.min(1.54,pitch+dy));paint()}
+H.onpointerdown=e=>{if(e.target.closest('button'))return;if(auto)orbit();H.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
+H.onpointermove=e=>{if(drag){move((drag[0]-e.clientX)*.009,(e.clientY-drag[1])*.009);drag=[e.clientX,e.clientY]}}
+H.onlostpointercapture=()=>drag=null
+H.onkeydown=e=>{let k=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(e.key);if(k>=0){e.preventDefault();move([-.15,.15,0,0][k],[0,0,.15,-.15][k])}}
+const par=x=>x?1^par(x&x-1):0,prod=([x,i],[y,j])=>[x^y,i^j^par(D.tri[x]&y)],hot=([x],[y])=>par((D.tri[x]&y)^(D.tri[y]&x)),q=x=>(x[1]?'−':'+')+x[0]
+const key=u=>u.flat().join(','),same=(v,w)=>key(v)===key(w),perm=i=>i<8?0:i-7
+const menu=()=>s.wide?range(10):[0,1,2,3,4,5,8,9]
+function step(v,i,back=false){
+ const u=v.slice(),k=perm(i),a=k?v[0]:mount().actors[i]
+ if(!hot(a,u[k]))return null
+ u[k]=prod(u[k],a);u[k][1]^=+back
+ return u
+}
+function plan(t=s.t,a=s.a,b=s.b,k=s.k){return [t,8,2+2*t+a,8+k,9-k,4-2*t+b,9,1-t]}
+const tr=(path)=>path.reduce((p,i)=>p.concat([step(p.at(-1),i)]),[mount().start])
+const target=()=>tr(plan(s.t,1,0,0)).at(-1)
+let cache={}
+function distances(){
+ const id=[s.stock,s.pair,s.t,s.wide].join('-')
+ if(cache.id===id)return cache.r
+ let l=[target()],r=new Map([[key(l[0]),0]])
+ for(const u of l)for(const a of menu()){
+  const v=step(u,a,true)
+  if(v&&!r.has(key(v))){l.push(v);r.set(key(v),1+r.get(key(u)))}
+ }
+ cache={id,r};return r
+}
+const signed=(u)=>u.map(q).join('　')
+const acts=i=>i<8?D.names[i]+' → X':'X → '+D.names[i]
+function select(k,t,opt,wide=false){return '<label class="'+(wide?'wide':'')+'">'+t+'<select id="c'+k+'" onchange="changeOpt(\''+k+'\',+this.value)">'+opt.map((o,j)=>'<option value="'+j+'" '+(s[k]===j?'selected':'')+'>'+o+'</option>').join('')+'</select></label>'}
+function controls(){
+ const ids=pairID()
+ $('tools').innerHTML=select('stock','Stock',['E','U'])+select('pair','Bank pair',keys.map(x=>x.slice(2).replace('-',' / ')))+select('t','First bank',ids)+(tab===0?select('a','First left',['Positive','Negative'])+select('b','Second left',['Positive','Negative'])+select('k','Middle taps',['Y then Z','Z then Y']):select('wide','Target edges',['Square · 4','Complete · 6']))
+}
+function changeOpt(k,v){if(k==='n')s.missing=0;s[k]=v;stopPlay();if(tab===1)custom=[];if(tab<=1){controls();if(tab===1)$('time').value=0}draw()}
+function readCut(v,h){
+ const panel=D.reader[(tab&&s.wide?'diagonals':'square')+(h<=8?8:14)]
+ const bank=Object.fromEntries(Array.from('XYZUVPQ',(l,i)=>[l,i<3?v[i]:mount().actors[[0,1,2,4][i-3]]]))
+ const bit=k=>hot(bank[k[0]],bank[k[1]]),root=panel.root,t=+(bit(root)!==panel.branches[0][root][0])
+ const list=panel.branches[t],keys=[root,...Object.keys(list).filter(k=>k!==root)],yes=keys.every(k=>bit(k)===list[k][t])
+ return block('06　/　Terminal reader · '+panel.count+' possible grade profiles',yes?('Matches '+pairID()[t]+(h<=8?' first':' endpoint only')):'Outside both signatures',
+ table(['Compare',...keys],[['Here',...keys.map(bit)],['Required',...keys.map(k=>list[k][t])]])+
+ '<p>Stop at this cut. Ask '+root+' first, then use its answer to choose a row. The cheapest adaptive reader takes '+panel.adaptive+' comparisons in the worst case. A fixed panel needs '+panel.fixed+'. '+(h<=8?'Assumes at most eight effective writes from entry.':'With unrestricted work the same grades cannot certify a history.')+' The display simulates a fresh terminal test at each cut. No earlier answer is retained.</p>')
+}
+function tape(w,states,h,focus){
+ const width=Math.max(580,52*w.length+113),dx=(width-65)/(w.length+1)
+ let g=''
+ for(let j=0;j<3;j++){
+  let y=72+43*j;g+=text(18,y+6,'XYZ'[j],I,19)
+  for(let i=0;i<states.length;i++){
+   const a=states[i][j],x=57+dx*(i+.5),active=i&&perm(w[i-1])===j
+   if(active&&j)g+=line(x,70,x,y,G,2)
+   const color=active?[O,G,P][j]:i===h?I:pale
+   g+=box(x-dx*.46,y-16,dx*.92,33,color)+text(x,y+5,q(a),color===pale?I:'white',14)
+  }
+ }
+ for(let i=0;i<=w.length;i++){
+  const x=57+dx*(i+.5)
+  g+=text(x,20,i,i===h?O:L,13)+text(x,42,i?D.names[w[i-1]]:'IN',i?[O,G,P][perm(w[i-1])]:L,14)
+ }
+ if(focus)g+='<rect x="'+(57+dx*h)+'" y="3" width="'+dx+'" height="176" rx="6" fill="none" stroke="#d97432" stroke-width="2"/>'
+ return '<div class=scroll>'+svg(width,184,g)+'</div>'
+}
+function stateView(){
+ let w=tab?custom:plan(),a=tr(w),n=w.length,slider=$('time')
+ slider.max=2*n
+ const idx=+slider.value,back=idx>n,h=back?2*n-idx:idx,v=a[h],prev=back?h+1:Math.max(0,h-1),i=w[Math.min(prev,h)],action=idx?acts(i):'Mounted',ids=pairID()
+ s.i=shown().indexOf(v[0][0]);s.j=shown().indexOf(a[prev][0][0])
+ $('age').textContent=idx+' / '+2*n
+ $('pairtitle').textContent=(back?'Inverse  ·  ':'')+action+'　 '+q(v[0])
+ let upper='<div class=k>02　/　'+(back?'Actual inverse':'Forward')+' · cut '+h+'</div><h2>'+ (tab?'Find another route':'What the children receive')+'</h2>'+stat(v.map((x,j)=>[q(x),['Target X','Child Y','Child Z'][j]]))
+ if(!tab){
+  const m=s.t?3:1,o=4-m
+  let g=''
+  for(let [j,list] of [[1,[m,2]],[2,[2,o]]]){
+    let y=j===1?37:102,c=j===1?G:P
+    g+=text(14,y+6,'XYZ'[j],c,18)
+    let val=mount().start[j][0],z=0,labels=[val]
+    for(let r of list){val^=shown()[r];labels.push(val)}
+    for(let l=0;l<3;l++){
+     let X=65+l*149,on=l===0||w.slice(0,h).filter(r=>perm(r)===j).length>=l
+     if(l)g+=line(X-118,y,X-30,y,on?c:L)+text(X-74,y-7,'⊕ '+shown()[list[l-1]],c,14)
+     g+=box(X-29,y-19,58,38,on?c:pale)+text(X,y+6,labels[l],on?'white':I,18)
+    }
+  }
+  const correct=s.a&&!s.b
+  upper+=svg(404,140,g)+msg('At the terminal cut, '+(s.t?ids[1]:ids[0])+' first is forced by the grades. '+(correct?'Both service signs pass.':'The order passes, but a signed service fails.'),!correct)+'<p>Each line shows two required hits on a child. At the shared middle grade the writes commute. The certificate uses only the final bank and the eight-write limit.</p>'
+ }else{
+  const ds=distances(),d=ds.get(key(v)),success=!d,choices=menu().map(i=>{let p=step(v,i);if(!p)return '<button disabled>'+D.names[i]+' · miss</button>'
+   let cost=ds.get(key(p))
+   return '<button class="'+(cost<d?'good':'long')+'" onclick="pushAct('+i+')">'+D.names[i]+' · '+cost+'</button>'}).join('')
+  upper+='<div class=tight>Goal　'+signed(target())+'</div><div class=jump>'+choices+'</div><div class=row><button onclick="finishPath()">Shortest suffix</button><button onclick="resetPath()">Clear</button><button onclick="undoAct()">Undo</button></div>'+msg((success?'Same signed bank. ':'At least '+d+' more writes. ')+(d+h>8?'This path exceeds the eight-write limit.':'A shortest completion fits.'),d+h>8)+'<p>Each button gives the remaining distance after the write. Teal shortens it. Y and Z receive X. The other buttons write to X. Branching from an earlier cut replaces the displayed suffix.</p>'
+ }
+ $('side').innerHTML=upper
+ $('details').innerHTML=block('03　/　Occupied roles',n+' writes · '+(back?'retracing':'issued')+' list',tape(w,a,h,true)+'<p>Amber changes X. Teal and purple are the two witnesses. The reverse half uses the issued actors in reverse with their actual inverses. Scrubbing the display supplies no intermediate information to the decoder.</p>')+pair(block('04　/　Positive installation',ids.join(' / ')+' · stock '+(s.stock?'U':'E'),table(['Role','U','V','P','Q'],[['Signed grade',...[0,1,2,4].map(i=>q(mount().actors[i]))]])+'<p>The verified mount uses '+mount().load+' positive basis writes. Five children put both left polarities and the two witnesses in place. The complete graph adds two fixed copies.</p>'),block('05　/　Observation limit','An effect can be shared','<p>To reproduce the original signed service choose negative first left and positive second left. Try extra writes or allow a diagonal shortcut. The read certifies only histories admitted by the stated menu and work bound.</p><div class=chips><button onclick="show(2)">See the equal-record attack →</button></div>'))
+ $("details").innerHTML+=readCut(v,h)
+ paint()
+}
+function nowPath(){let k=+$('time').value;return custom.slice(0,Math.min(k,2*custom.length-k))}
+function setPath(w){stopPlay();custom=w;$('time').max=w.length*2;$('time').value=w.length;draw()}
+function pushAct(i){setPath(nowPath().concat(i))}
+function resetPath(){setPath([])}
+function undoAct(){setPath(nowPath().slice(0,-1))}
+function finishPath(){
+ let w=nowPath(),u=tr(w).at(-1),r=distances()
+ while(r.get(key(u))>0){
+  let i=menu().find(i=>{let v=step(u,i);return v&&r.get(key(v))<r.get(key(u))});u=step(u,i);w.push(i)
+ }
+ setPath(w)
+}
+function rival(){
+ let tests=[['Same signed bank · 10',D.rivals.normal.opposite],['Same instruction counts · 12',D.rivals.outer.same],['With extra diagonals · 11',D.rivals.complete.same],['Two minimum schedules · 8',[plan(0,1,0,0),plan(0,1,0,1)]]]
+ let [u,words]=tests[s.scenario]
+ const equal=JSON.stringify(words[0].slice().sort())===JSON.stringify(words[1].slice().sort())
+ let h=words.map((w,i)=>block('0'+(i+1)+'　/　All hits','First actor '+D.names[w[0]],tape(w,tr(w),w.length,false)+'<div class=tight>Final　'+signed(tr(w).at(-1))+'</div><div class=chips><button onclick="importRival('+i+')">Replay these writes →</button></div>')).join('')
+ window.testRoutes=words
+ const layers=D[s.scenario===2?'complete':'normal'].layers
+ $('details').innerHTML='<div class=tools>'+select('scenario','Compare two histories',tests.map(([n])=>n),true)+select('stock','Stock',['E','U'])+select('pair','Bank pair',keys.map(k=>k.slice(2)))+'</div><div class=pair>'+h+'</div>'+pair(block('03　/　Addressed writes',equal?'The counts agree':'The counts differ',table(['Path',...D.names],words.map((w,i)=>[i+1,...range(10).map(j=>w.filter(x=>x===j).length)]))+msg(s.scenario===3?'Only the order of the two middle taps differs. Both certify the same service.':s.scenario===1?'Both signed services occur in opposite orders. Extra work in the middle makes their complete terminal banks and all instruction counts identical.':'The first actors differ, yet the same complete signed record survives.',s.scenario!==3)),block('04　/　Canonical goal · U first','How many explanations?',table(['Writes','All paths','Full goal','V first'],layers.slice(8,13).map(([n,a,b,c,d,e])=>[n,fmt(a),fmt(c),e]),words[0].length-8)+'<p>Counts use the selected edge menu. Each effective sequence counts once. All 30 mounted pairs share this transition table after relabeling.</p>'))
+}
+function importRival(i){let w=testRoutes[i];s.t=0;s.wide=+(s.scenario===2);show(1);setPath(w)}
+function cube(){
+ const n=s.n,all=range(n-1).map(i=>i+1)
+ s.mask&=(1<<(n-1))-1
+ const order=[1];for(let j of all){if(s.mask>>(j-1)&1)order.unshift(j+1);else order.push(j+1)}
+ let d=461/(n+1),g=''
+ for(let i=0;i<n;i++){
+  let x=d*(i+1),y=d*(order.indexOf(i+1)+1),c=x===y?G:P
+  g+=line(x,43,y,145,c,2.4)+dot(x,29,15,c)+text(x,34,i+1,'white')+dot(y,159,15,c)+text(y,164,i+1,'white')
+ }
+ let m=s.missing??0,r=m?2:1
+ let t=all.map(j=>[j+' → '+(j+1),'2',j===m?'Omitted':order.indexOf(j)<order.indexOf(j+1)?'Pass':'Fails'])
+ $('details').innerHTML='<div class=tools>'+select('n','Interior visits',range(11).map(i=>2+i)).replace(/value="(\d+)"/g,(_,n)=>'value="'+(+n+2)+'"').replaceAll(' selected','').replace('value="'+n+'"','value="'+n+'" selected')+select('missing','Remove a witness',['Keep them all',...all.map(j=>j+' → '+(j+1))])+'</div>'+pair(block('01　/　Left or right insertion','Build a competing order',svg(461,188,g)+'<div class=taps>'+all.map(j=>'<button onclick="s.mask^='+(1<<(j-1))+';draw()" class="'+(s.mask>>(j-1)&1?'on':'')+'">'+(j+1)+' '+(s.mask>>(j-1)&1?'left':'right')+'</button>').join('')+'</div>'+msg(t.some(x=>x[2]==='Fails')?'Rejected by an adjacent witness.':s.mask?'The missing witness lets this alternative through.':'The intended order passes.',!!s.mask)+'<p>Starting at 1, insert each new number on the left or the right. Every setting gives a distinct order in this family.</p>'),block('02　/　Terminal constraints','The price of uniqueness',table(['Pair','Taps if kept','Test'],t)+bars([['Taps used',2*(n-1-Number(!!m))],['Minimum',2*n-2]],2*n-2)+'<p>Among '+fmt(2**(n-1))+' insertion orders, '+r+' survive the indicated tests. A child receiving k distinct visits supplies at most floor(k/2) parity equations. Exact order requires at least '+(n-1)+' equations, attained by adjacent tests.</p>'))
+}
+function unlimited(){
+ const data=D[s.wide?'complete':'normal'],p=data.distance
+ let h=text(250,23,'Shortest effective writes from entry',L,14)
+ for(let [i,v]of p.entries()){
+  let w=482/p.length,y=201-147*v/Math.max(...p)
+  h+=box(10+w*i,y,w-3,202-y,i===8?O:G)+text(9+w*(i+.5),y-5,v,I,11)+text(9+w*(i+.5),218,i,L,12)
+ }
+ let k=s.steps??10,[n,total,all,goal,u,v]=data.layers[k]
+ $('details').innerHTML='<div class=tools>'+select('wide','Target graph',['Square','Complete'])+select('steps','Counted writes',range(17))+'</div>'+pair(block('01　/　All positive walks','3,200 signed states',svg(506,232,h)+stat([['4','Target grades'],['10','Per witness'],['8','Sign patterns']])+'<p>Each witness occupies a two-element subset or a one-element subset. Writing from the current target removes or restores one element. Every combination occurs with sufficiently many writes.</p>'),block('02　/　Terminal filter','Cut '+k+' · exact path counts',table(['Demand','Histories'],[['Every effective path',fmt(total)],['Either service grade record',fmt(all)],['Specific signed goal',fmt(goal)],['Goal starting U',fmt(u)],['Goal starting V',fmt(v)],['Goal starting C',fmt(goal-u-v)]])+msg(goal===0?'This endpoint cannot be reached at this length.':v||goal-u-v?'A different first edge reaches the same goal.':'All completions to this signed goal start with U.',!!(v||goal-u-v))+'<p>The right-hand counts are retrospective. The terminal condition does not choose a path or reverse an event.</p>'))
+const H=s.limit??24,del=H-8,price=d=>2*Math.floor((d+2)/4)+1,clock=s.wide?del+1:price(del)
+ const chart=range(33).map(i=>{const c=s.wide?i+1:price(i),x=14+i*13.8,y=152-4*c;return box(x,y,11,153-y,del===i?O:G)+(i%4?'':text(x+6,171,i+8,I,11))+(del===i?text(x+6,y-7,c,O,13):'')}).join('')
+ $('details').innerHTML+=pair(block('03　/　Optional hit signal','Minimum reversible clock',svg(474,181,chart)+'<label>Horizon · '+H+' writes<input aria-label="Horizon" type="range" min="8" max="40" value="'+H+'" onchange="changeOpt(\'limit\',+this.value)"></label>'),block('04　/　Exact shortest-run check',clock+' clock state'+(clock===1?'':'s'),'<p>Each successful write advances the same permutation. This assumes a reliable pulse. The reader sees only the final clock and signed bank. It accepts the eight-write run and rejects longer arrivals at that goal.</p>'+msg('At this period the next collision occurs at '+(8+clock*(s.wide||clock%2===0?1:2))+' writes.')+'<p>Without a horizon every finite reversible clock eventually repeats. An irreversible counter saturating at nine uses ten states.</p>'))
+ $("csteps").value=k
+}
+function draw(){if(tab<2)stateView();else if(tab<5)[rival,cube,unlimited][tab-2]()}
+function stopPlay(){clearInterval(timer);timer=null;anim=0;$('play').textContent='Play'}
+function jump(i){stopPlay();$('time').value=+$('time').value+i;draw()}
+function toggle(){
+ if(timer)return stopPlay()
+ const el=$('time');if(+el.max===0)return
+ if(+el.value===+el.max)el.value=0
+ $('play').textContent='Pause';draw()
+ timer=setInterval(()=>{if(+el.value===+el.max){stopPlay();paint();return}
+ el.value=+el.value+1;draw()
+ const t=performance.now()
+ function frame(u){if(!timer)return;let a=Math.min(1,Math.max(.001,(u-t)/530));anim=a<1?a:0;paint();if(a<1)requestAnimationFrame(frame)}
+ requestAnimationFrame(frame)
+ },850)
+}
+function show(i){
+ stopPlay();if(auto)orbit();tab=i;$('stock').hidden=$('controls').hidden=i>1;$('legacy').hidden=i!==5;$('details').hidden=i===5
+ if(i===5&&!$('legacy').srcdoc)$('legacy').srcdoc=new TextDecoder().decode(Uint8Array.from(atob('/*PREV*/'),c=>c.charCodeAt(0)))
+ $('tabs').innerHTML=tabs.map((t,j)=>'<button class="'+(i===j?'on':'')+'" onclick="show('+j+')">'+t+'</button>').join('')
+ if(i<2){controls();$('time').max=16;$('time').value=i?0:3}
+ draw()
+}
+home();show(0);new ResizeObserver(paint).observe(H)
+</script></html>
