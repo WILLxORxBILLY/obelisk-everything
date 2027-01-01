@@ -10,11 +10,14 @@ Every object is computed and checked from the actual data by `build_atlas.py` be
 | 3 | the 16 cross matrices as the vertices of a 4-cube | all zero: UV = VU; all one: UV = −VU (one retained sign); 14 mixed: signed actions differ (kernel-checked, `../lean/ReplacementRetrieval.lean`) |
 | 4 | B16 partners on the normalized moment curve (t, t², t³) | A (7 points) and B (m points) have the same centroid in all six coordinates, checked in exact fractions, for the eight Lean-checked partners (31, 37, 39, 40, 41, 47, 54, 71) |
 | 5 | record-cost landscape | bits needed to say which excursion occurred (4 to 13) against the most a fixed sign convention can carry (at most 4) |
+| 6 | B16 symmetric short lists: the 4,960 residue triples mod 30 as a voxel tetrahedron, by which class law fails, for m = 26, 33, 34, 39, 71 | NEW-RESULTS section 45: no symmetric partner at 26 or 33 (cube-root law, then a descent by 3); 39 and 71 controls pass |
+| 7 | the 16 silent shifts of the source as a 4-cube: 8 refused by the guard (one linear read), 7 blind (a 3-dim subspace) with the paid reads that catch each | theorems E5, E6 (`../joint-excursion-20270101/`) |
 
 Also here:
 - `plates/` (matplotlib, PNG 220 dpi and SVG): P1 record cost, P2 history fibres, P3 guard law, P4 B16 order of agreement,
-  P5 cross matrices, P6 anatomy of one excursion, P7 the source price (E5, E6).
-- `cad/` (trimesh): `selected-square-K5`, `cross-matrix-tesseract`, `b16-moment-curve-m47`, `bank-graph-E96-hold`, each as
+  P5 cross matrices, P6 anatomy of one excursion, P7 the source price (E5, E6), P8 symmetric short lists and the class laws (section 45).
+- `cad/` (trimesh): `selected-square-K5`, `cross-matrix-tesseract`, `b16-moment-curve-m47`, `bank-graph-E96-hold`,
+  `b16-symmetric-m33-voxels`, `source-shift-tesseract`, each as
   `.glb` (with colours; opens in any glTF or CAD viewer) and `.stl`.
 - `renders/`: high-resolution renders of each scene (headless Chromium, WebGL).
 - Rebuild: `python3 build_atlas.py && python3 build_plates_cad.py && python3 build_html.py` (needs numpy, matplotlib, trimesh,

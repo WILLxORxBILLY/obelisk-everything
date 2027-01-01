@@ -124,6 +124,53 @@ out["costs"] = {k: {"N": C[k]["excursions (install, undo)"], "bits": C[k]["recor
 RP = json.load(open(os.path.join(ROOT, "joint-closure-20270101", "replay.json")))
 out["fibres"] = RP["history_fibres_all_one_chart"]
 out["guard"] = WL
+# ---------- section 45: symmetric short lists, class laws over residues mod 30
+sys.path.insert(0, ROOT)
+from b16_sym_classlaw import laws
+sym = {}
+for m in (26, 33, 34, 39, 71):
+    ck = laws(m); cells = []
+    for a in itertools.combinations_with_replacement(range(30), 3):
+        ok2, ok3, ok5 = ck([0] + [7 * x for x in a] + [-7 * x for x in a])
+        cells.append((0 if ok2 else 1) | (0 if ok3 else 2) | (0 if ok5 else 4))
+    sym[str(m)] = "".join(str(c) for c in cells)
+    if m == 39: assert cells[list(itertools.combinations_with_replacement(range(30), 3)).index((1, 1, 2))] == 0   # control A4
+    if m == 71: assert cells[list(itertools.combinations_with_replacement(range(30), 3)).index((1, 1, 3))] == 0   # control A1
+    if m in (26, 33): assert all(c & 2 or all(x % 3 == 0 for x in a) for c, a in zip(cells, itertools.combinations_with_replacement(range(30), 3)))
+out["sym"] = sym
+# ---------- E5: the silent shifts Z as a 4-cube; refused by the guard vs blind (bank E, h = 96)
+from excursion_census import installs
+Zs = [z for z in range(1, 256) if all(not b(z, g) for g in G)]
+start = BANKS["E"] + [96]; refused = set()
+for path, _ in installs(start):
+    word = list(path) + list(reversed(path))
+    for z in Zs:
+        V = list(start); V[8] ^= z
+        for (i, j) in word:
+            if not b(V[i], V[j]): refused.add(z); break
+            V[j] ^= V[i]
+blind = [z for z in Zs if z not in refused]
+def span(vs):
+    sp = {0}
+    for v in vs: sp |= {x ^ v for x in sp}
+    return sp
+basis = []
+for z in blind:
+    if z not in span(basis): basis.append(z)
+assert len(basis) == 3 and span(basis) == set(blind) | {0}
+fourth = next(z for z in sorted(refused))
+basis.append(fourth); assert len(span(basis)) == 16 and span(basis) == set(Zs) | {0}
+coords = {}
+for z in span(basis):
+    for bits in itertools.product((0, 1), repeat=4):
+        v = 0
+        for bb, e in zip(bits, basis): v ^= e if bb else 0
+        if v == z: coords[z] = bits
+reads = [8, 16, 128]
+assert all(any(b(t, z) for t in reads) for z in blind) and all(b(1, z) == (z in refused) for z in Zs)
+out["shift"] = {"basis": basis, "points": [{"z": z, "c": coords[z], "kind": "zero" if z == 0 else ("refused" if z in refused else "blind"),
+                "paid": [t for t in reads if b(t, z)]} for z in sorted(coords)], "guard_read": 1, "paid_reads": reads}
 json.dump(out, open(os.path.join(HERE, "atlas-data.json"), "w"))
+print("symmetric residue maps for", list(sym), "| silent shifts:", len(refused), "refused,", len(blind), "blind")
 print("atlas-data.json: square, %d runs, %d cross matrices, %d B16 partners (all six means equal; seventh differs in %d)" %
       (len(runs), len(cross), len(partners), sum(p["seventh_mean_differs"] for p in partners)))

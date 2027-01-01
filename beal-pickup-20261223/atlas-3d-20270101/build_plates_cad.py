@@ -92,6 +92,25 @@ a2.plot(range(len(kk)), bound, "k_", markersize=22, mew=2, label="information bo
 a2.set_xticks(range(len(kk))); a2.set_xticklabels(kk, rotation=45, fontsize=8.5); a2.set_ylabel("bits")
 a2.set_title("E6: the joint price is additive and sharp (up to rounding)", loc="left", fontsize=10.5, color=INK); a2.legend(frameon=False, fontsize=8, loc="upper left")
 save(fig, "P7-source-price")
+# P8 symmetric short lists: class laws over residues mod 30 (section 45)
+TRIP = list(itertools.combinations_with_replacement(range(30), 3))
+fig, axs = plt.subplots(1, 3, figsize=(15, 4.6), gridspec_kw={"width_ratios": [1.25, 1, 1]}); fig.subplots_adjust(wspace=0.32)
+ms = ["26", "33", "34", "39", "71"]; cats = [("pass all three laws", GOLD, lambda k: k == 0), ("fail the cube-root law", INK, lambda k: k & 2),
+        ("fail only parity", BLUE, lambda k: k == 1), ("fail the fifth-root law, not the cube root", RED, lambda k: (k & 4) and not k & 2)]
+bottom = np.zeros(len(ms))
+for name, col, f in cats:
+    v = np.array([sum(1 for c in D["sym"][m] if f(int(c))) for m in ms]); axs[0].bar(ms, v, bottom=bottom, color=col, label=name); bottom += v
+axs[0].set_ylabel("residue triples (a1 ≤ a2 ≤ a3) mod 30"); axs[0].set_xlabel("length m")
+axs[0].set_title("Symmetric short lists: which class laws hold", loc="left", fontsize=10.5, color=INK); axs[0].legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2)
+for ax, m in ((axs[1], "33"), (axs[2], "34")):
+    G2 = np.full((30, 30), np.nan)
+    for (a1, a2, a3), c in zip(TRIP, D["sym"][m]):
+        if a1 == 0: G2[a3, a2] = 0 if c == "0" else (3 if int(c) & 2 else 1 if c == "1" else 2)
+    from matplotlib.colors import ListedColormap
+    ax.imshow(G2, origin="lower", cmap=ListedColormap([GOLD, BLUE, RED, "#e6e9ef"]), vmin=-0.5, vmax=3.5)
+    ax.set_xlabel("a2"); ax.set_ylabel("a3"); ax.set_title(f"m = {m}, slice a1 = 0\ngold: passes · blue: parity fails · grey: cube root fails", loc="left", fontsize=9.5, color=INK)
+fig.text(0.01, -0.24, "At 26 and 33 the cube-root law leaves symmetric lists only in one class mod 3; B is then forced into the same class, the pair reduces by 3, and descent ends at the trivial pair: no symmetric partner. Controls 39 and 71 pass.", fontsize=9, color=MUTE)
+save(fig, "P8-symmetric-class-laws")
 # ---------- CAD meshes
 def sphere(c, r, col):
     m = trimesh.creation.icosphere(subdivisions=3, radius=r); m.apply_translation(c); m.visual.vertex_colors = col; return m
@@ -133,4 +152,20 @@ parts = [sphere(pos[k], 0.25, gold if st["grades"][k] in Hs else blue if st["gra
 for a, c in itertools.combinations(range(9), 2):
     if st["adj"][a][c]: parts.append(rod(pos[a], pos[c], 0.03, ink))
 export(parts, "bank-graph-E96-hold")
+# section 45: passing residue triples at m = 33 as voxels, inside the tetrahedron a1 <= a2 <= a3
+parts = []
+for (a1, a2, a3), c in zip(TRIP, D["sym"]["33"]):
+    if c == "0":
+        bx = trimesh.creation.box(extents=[0.8, 0.8, 0.8]); bx.apply_translation([a1, a3, a2]); bx.visual.vertex_colors = gold; parts.append(bx)
+T = [np.array(v, float) for v in ([0, 0, 0], [0, 29, 0], [0, 29, 29], [29, 29, 29])]
+for i, j in itertools.combinations(range(4), 2): parts.append(rod(T[i], T[j], 0.12, grey))
+export(parts, "b16-symmetric-m33-voxels")
+# E5: the silent shifts as a tesseract (green: refused by the guard; red: the blind 3-dim subspace)
+pts = D["shift"]["points"]; verts = np.array([p["c"] for p in pts], float) - 0.5
+V4 = verts @ R4; P3 = V4[:, :3] / (2.2 - V4[:, 3:4]) * 4.0
+parts = [sphere(P3[k], 0.12 if pts[k]["kind"] == "zero" else 0.18, {"zero": grey, "refused": green, "blind": red}[pts[k]["kind"]]) for k in range(16)]
+for a, c in itertools.combinations(range(16), 2):
+    if np.sum(np.abs(verts[a] - verts[c])) == 1:
+        same = pts[a]["c"][3] == pts[c]["c"][3]; parts.append(rod(P3[a], P3[c], 0.03 if same else 0.015, (green if pts[a]["c"][3] else red) if same else grey))
+export(parts, "source-shift-tesseract")
 print("plates:", sorted(os.listdir("plates"))); print("cad:", sorted(os.listdir("cad")))
