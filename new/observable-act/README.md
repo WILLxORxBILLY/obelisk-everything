@@ -1,8 +1,16 @@
 # The observable act · acquisition, history and motion
 
-[Unavoidable acts](primitive/One.html) · [Original eight-view atlas](Atlas/Atlas.html) · [Joint laboratory](joint/Laboratory.html) · [Contact replay](boundary/Act.html) · [3D comparison](boundary/cad/Contact.html) · [Complete archive](Observable-Act-Complete.zip) · [Checksums](SHA256SUMS)
+[Regeneration laboratory](regeneration/Lab.html) · [Unavoidable acts](primitive/One.html) · [Original eight-view atlas](Atlas/Atlas.html) · [Joint laboratory](joint/Laboratory.html) · [Contact replay](boundary/Act.html) · [3D comparison](boundary/cad/Contact.html) · [Complete archive](Observable-Act-Complete.zip) · [Checksums](SHA256SUMS)
 
-Download the ZIP, extract it and open any of the HTML views in a browser. The graphics and measurements run offline. The four STEP assemblies are [FourReads](Atlas/cad/FourReads.step), [HiddenPair](joint/figures/HiddenPair.step), [Contact](boundary/cad/Contact.step) and [Unavoidable](primitive/cad/Unavoidable.step). No solver or server is needed to explore the reports.
+Download the ZIP, extract it and open any of the HTML views in a browser. The graphics and measurements run offline. The five STEP assemblies are [FourReads](Atlas/cad/FourReads.step), [HiddenPair](joint/figures/HiddenPair.step), [Contact](boundary/cad/Contact.step), [Unavoidable](primitive/cad/Unavoidable.step) and [Window](regeneration/cad/Window.step). No solver or server is needed to explore the reports.
+
+## How much progress is recoverable?
+
+The [fifth study](regeneration/README.md) starts a uniform line with a single marked site. Conditional on continued productive activity, every legal order returns and the sites infer their own inward direction. A frozen snapshot after k root updates needs exactly k+3 decoded phase probes in the worst case. Even the complete final state can omit the order in which the work occurred. The remaining physical question is what initiates and sustains productive activity.
+
+[Single-seed construction](regeneration/SEED.md) · [Acquisition proof](regeneration/CLOCK.md) · [Computing tape](regeneration/TAPE.md) · [Independent transfer checks](regeneration/LIMIT.md) · [Verified replay](regeneration/replay.log) · [Previous release](https://github.com/WILLxORxBILLY/obelisk-everything/tree/5d897ac81595f06a1f1b38c39aadb389ad6d8137/new/observable-act)
+
+![Clockless acquisition from a computing tape](regeneration/Plate.png)
 
 ## What remains after both motion laws and the joint write are removed
 
@@ -67,14 +75,16 @@ sha256sum -c ORIGINAL.sha256
 bash joint/replay.sh
 bash boundary/replay.sh
 bash primitive/replay.sh
+bash regeneration/replay.sh
 ~~~
 
-The replay runs in a fresh staging directory, compiles the archived Rust interpreter with the repository's stand-in dependency, builds the separate upstream Swift finite compiler, regenerates the original and new records and compares bytes. Reversed judgments intentionally print mismatch messages and exit 2. The runner checks those exits. The tested tools were Python 3.12.14, Rust 1.90.0 with Cargo.lock, Swift 6.0.3 in Swift 5 mode, GNU coreutils and Bash on Linux. Set TMPDIR outside the study to keep its files clean. Optional MATH points to an openai/math Git checkout at a2bbc6fd79ca59f967fa6599169d1e688ca75185 for checking the exact source blobs. Otherwise the archived text selections are used. See [the original tests and scope](Atlas/REPLAY.md). The joint study has written proofs and finite controls. The third study adds four local Lean files. The external OpenAI Lean series was not rebuilt.
+The replay runs in a fresh staging directory, compiles the archived Rust interpreter with the repository's stand-in dependency, builds the separate upstream Swift finite compiler, regenerates the original and new records and compares bytes. Reversed judgments intentionally print mismatch messages and exit 2. The runner checks those exits. The tested tools were Python 3.12.14, Rust 1.90.0 with Cargo.lock, Swift 6.0.3 in Swift 5 mode, GNU coreutils and Bash on Linux. Set TMPDIR outside the study to keep its files clean. Optional MATH points to an openai/math Git checkout at a2bbc6fd79ca59f967fa6599169d1e688ca75185 for checking the exact source blobs. Without MATH the joint study uses the archived text selections and the regeneration study runs the arithmetic without rechecking the two external blobs. See [the original tests and scope](Atlas/REPLAY.md). The joint study has written proofs and finite controls. The third through fifth studies add local Lean checks. Use Lean 4.15.0 with Std. The external OpenAI Lean series was not rebuilt.
 
 For CAD and graphics use CadQuery 2.7.0 and Playwright 1.62.0 with /usr/bin/chromium 156.0.8078.79. Run in a copy. STEP metadata and GPU rasterization can vary. The CAD checks validate STEP reimport, bounding dimensions, part count and input-solid intersection tests. See [109 parts](Atlas/cad/validation.json) and [95 parts](joint/figures/cad.json).
 
 ~~~sh
 (cd joint && python3 cad.py && python3 render.py)
+(cd regeneration && python3 plate.py && python3 lab.py && python3 test_lab.py)
 python3 release.py
 ~~~
 

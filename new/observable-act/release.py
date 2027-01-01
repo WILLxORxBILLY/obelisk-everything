@@ -1,10 +1,10 @@
-"""Deterministic distribution from the preserved Atlas and three sequels."""
+"""Deterministic distribution from the preserved Atlas and four sequels."""
 from pathlib import Path
 import hashlib,zipfile
 root=Path(__file__).resolve().parent
 archive=root/'Observable-Act-Complete.zip'
 files=[root/f for f in ('README.md','release.py','ORIGINAL.sha256','Obelisk-Atlas.zip')]
-files+=sorted(p for s in ['Atlas','joint','boundary','primitive'] for p in (root/s).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc')
+files+=sorted(p for s in ['Atlas','joint','boundary','primitive','regeneration'] for p in (root/s).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc')
 def digest(bs):return hashlib.sha256(bs).hexdigest()
 def line(p):return digest(p.read_bytes())+'  '+p.relative_to(root).as_posix()+'\n'
 inside=root/'CONTENTS.sha256';inside.write_text(''.join(map(line,files)))
