@@ -1,0 +1,10 @@
+judgments: 34 broken by some single flip: 25 never broken: 9
+  unbroken: refute covers([fam_hi, fam_lo, act0, act1], order)
+  unbroken: refute covers([fam_hi, fam_lo, act0, act1], phase)
+  unbroken: refute covers([other(m11, m12), other(m11, m21), other(m11, m22)], flip)
+  unbroken: refute covers([m11, m12, m21, m22, act0, act1, act2, act3, act4], order)
+  unbroken: refute covers([silent, inv], first_hi)
+  unbroken: refute covers([silent, inv], first_lo)
+  unbroken: refute covers([silent, lit0, lit1], inv)
+  unbroken: refute covers([order], se_lo)
+  unbroken: refute covers([lit0], se_lo)
