@@ -1,0 +1,22 @@
+# Joint proof ledger · Cold start
+
+**Review Codex Sessions** · Direct child of [7d38eda2](https://github.com/WILLxORxBILLY/obelisk-everything/tree/7d38eda279c3640ef6e23567fee118f00a62fa43/new/continuation) · [Previous proof ledger](../continuation/LEDGER.md) · [Shared evidence](../shared-evidence/) · [Proof](Proof.md) · [Replay](Replay.md)
+
+| Result | Status and location |
+|---|---|
+| CS1 | section 1.1–1.2. Full and sampled rank criteria, one-sided lower bounds. [Lean](Cold.lean) checks the pulse algebra, silence and the unit witness. [Verifier](verify.cpp) checks the two ranks and all partner columns through k=6. |
+| CS2 | section 1.3–1.4. Common polynomial-length word via finite counting and exact exponential preprocessing. Composition removes the positive initial tap from CT4. [Integer counting and finite searches](verify.py), [feedback traces](data/traces.json). |
+| CS3 | section 1.5. A fixed scan plus inverse row decoding gives the exact forward command and bit minima on the separate ordered braid menu. Lean verifies the operand reversal and row identities. [Interpreter receipts](data/native.json) cover every issued braid of eight fixtures. |
+| CS4 | section 2. The entire table history admits realization by replacement. [Native mixed fibre](native/Individuals.obl), [smallest menu separation](native/Exchange.obl). No external proof of physical occurrence. |
+| CS5 | section 3.1. Sparse tape deletion witnesses. Exact informed residual readings and waiting time. [Paired execution](native/Omission.obl) and [independent shortest-word checks](repair.py). |
+| CS6 | section 3.2. Path theorem extending CT6 to longer trials with fixed interiors. Written lower bound, Lean local swap, [46,233 path orders](data/paths.json) through eight interiors. |
+
+## Framework alignment
+
+The [protocol](https://github.com/WILLxORxBILLY/obelisk-everything/blob/0915b42525b9813d12ab2dc58effe1f08fc95a93/algorithm-20261223/ALGORITHM.md#41-the-protocol) and [register](https://github.com/WILLxORxBILLY/obelisk-everything/tree/d92abba426b55635cc47e15e88d22c280556e9bf/1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec) fix the algebra. F12–F14 specify the information and permitted actions before an inference. F15–F17 apply to the joint zero transcript versus the existence of a route, and separately versus retention. Native `covers`, `force` and `derive` give collision and repair controls. For F18–F22 the proof repeats the test after arbitrary permitted composition by constructing the exact successor representation and a distinguishing strategy. The native unary `compile` judgment has a different input type from this varying-table controller. The all-word proof and finite acquisition checks are reported separately from native judgments.
+
+The [restored charter](https://github.com/WILLxORxBILLY/obelisk-everything/blob/562874d68ebe1188b66bd3533fd4e9915302ef62/new/joint-acquisition-frontier/RESTORED-FOUNDATIONAL-CHARTER-20270101.md) separates Force Logic from optional objectives. Here the primary question is the existence of an executable distinction from a refusal. Recovery of the full future is a consequence. The singular current reply does not entail a global refusal. A universal finite certificate needs the declared finite size and rule. No statement about all possible unsupplied encounters follows.
+
+[Origin 78](https://github.com/WILLxORxBILLY/obelisk-everything/blob/70a9dba335fd5d7130c96ae8c798be6ccc74546b/new/relational-origin/REPORT-78.md) computes the earliest possible breach from a **given** comparison graph, also obtained in parent CT1. [Origin 79](https://github.com/WILLxORxBILLY/obelisk-everything/blob/70a9dba335fd5d7130c96ae8c798be6ccc74546b/new/relational-origin/REPORT-79.md) tests a particular legal gate. CS2 chooses one blind string for every graph. CS5 replaces the particular breach target by a fresh direction outside the measured span. CT6 counted minimal-depth paths under a broader menu. CS6 changes both depth and the fixed-interior hypothesis, with no claim for mutating interiors. The construction does not import a selected physical frame, sampled occurrence law, geometric clock or quantum state space.
+
+Elementary annihilator duality, real symmetric matrix bounds, counting by conditional expectations and martingale tail estimates are standard mathematics. The claimed results concern their explicit reductions to these operational menus. No external priority claim.

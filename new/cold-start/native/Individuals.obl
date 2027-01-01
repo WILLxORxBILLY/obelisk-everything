@@ -1,0 +1,10 @@
+model Individuals {
+ port [p0,p1,p2]
+ compare = [[0, 0, 1], [0, 0, 1], [1, 1, 0]]
+}
+read ports0 = [p0,p1]
+read replies = [compare(p0,p2),compare(p1,p2)]
+read retained = [1,0]
+refute covers(replies,retained)
+prove force(replies,1,retained,"free")
+refute derive([replies],retained)

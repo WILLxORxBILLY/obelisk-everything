@@ -1,0 +1,66 @@
+Python 3.12.14
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+cadquery 2.7.0 playwright 1.62.0 PyMuPDF 1.26.6
+g++ (Debian 14.2.0-19) 14.2.0
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+'Cold.invert' depends on axioms: [Quot.sound]
+'Cold.linear' depends on axioms: [Quot.sound]
+'Cold.allTimes' depends on axioms: [propext, Quot.sound]
+'Cold.unitWitness' depends on axioms: [propext, Quot.sound]
+'Cold.swapCell' does not depend on any axioms
+'Cold.restores' depends on axioms: [propext]
+'Cold.row' depends on axioms: [propext]
+'Cold.recover' depends on axioms: [propext]
+cold 1 cases 4 bottom 3 turns 1 samples 1 sole last 1
+cold 2 cases 32 bottom 16 turns 4 samples 3 sole last 2
+cold 3 cases 512 bottom 150 turns 13 samples 7 sole last 1
+cold 4 cases 16384 bottom 2504 turns 32 samples 15 sole last 8
+cold 5 cases 1048576 bottom 77472 turns 103 samples 32 sole last 5
+cold 6 cases 134217728 bottom 4677904 turns 262 samples 60 sole last 9
+exact minimum full observation 1 0 counting bound 4 compiled 0
+exact minimum full observation 2 0101 counting bound 80 compiled 0101
+exact minimum full observation 3 0100201201212 counting bound 486 compiled 0120120121002
+paths 1 1 deadline 1 max observed 1
+paths 2 2 deadline 2 max observed 2
+paths 3 6 deadline 5 max observed 5
+paths 4 24 deadline 8 max observed 8
+paths 5 120 deadline 13 max observed 13
+paths 6 720 deadline 18 max observed 18
+paths 7 5040 deadline 25 max observed 25
+paths 8 40320 deadline 32 max observed 32
+informed completion tests 16932
+informed repair after 59 samples, local actor and displacement [([3], 16)]
+infinite repeated sweep miss ((24, 4, 26, 5, 5), (3, 6, 1), 2)
+E6 [('turn', 15, 64, 3), ('braid', 15, 28, 14)]
+U6 [('turn', 19, 78, 5), ('braid', 15, 28, 14)]
+E8 [('turn', 28, 112, 1), ('braid', 28, 54, 27)]
+U8 [('turn', 26, 96, 1), ('braid', 28, 54, 27)]
+Last [('turn', 89, 636, 262), ('braid', 28, 54, 27)]
+Islands [('turn', 60, 524, 262), ('braid', 28, 54, 27)]
+Path [('turn', 38, 174, 26), ('braid', 28, 54, 27)]
+Cancel [('turn', 12, 44, 3), ('braid', 10, 18, 9)]
+3 braid bijection 8 cold composite worst reads on these inputs 2
+4 braid bijection 64 cold composite worst reads on these inputs 8
+5 braid bijection 1024 cold composite worst reads on these inputs 17
+6 braid bijection 32768 cold composite worst reads on these inputs 31
+SeekE6 bits 15 actions incl undo 64 assay launches 15 assay prefix actions 372
+ScanE6 bits 15 actions incl undo 28 assay launches 1 assay prefix actions 14
+SeekU6 bits 19 actions incl undo 78 assay launches 19 assay prefix actions 551
+ScanU6 bits 15 actions incl undo 28 assay launches 1 assay prefix actions 14
+SeekE8 bits 28 actions incl undo 112 assay launches 28 assay prefix actions 1324
+ScanE8 bits 28 actions incl undo 54 assay launches 1 assay prefix actions 27
+SeekU8 bits 26 actions incl undo 96 assay launches 26 assay prefix actions 1038
+ScanU8 bits 28 actions incl undo 54 assay launches 1 assay prefix actions 27
+SeekLast bits 89 actions incl undo 636 assay launches 89 assay prefix actions 16327
+ScanLast bits 28 actions incl undo 54 assay launches 1 assay prefix actions 27
+SeekIslands bits 60 actions incl undo 524 assay launches 60 assay prefix actions 7292
+ScanIslands bits 28 actions incl undo 54 assay launches 1 assay prefix actions 27
+SeekPath bits 38 actions incl undo 174 assay launches 38 assay prefix actions 2545
+ScanPath bits 28 actions incl undo 54 assay launches 1 assay prefix actions 27
+SeekCancel bits 12 actions incl undo 44 assay launches 12 assay prefix actions 191
+ScanCancel bits 10 actions incl undo 18 assay launches 1 assay prefix actions 9
+native files 19 individual judgment reversals 25
+STEP recovered 119 posts on 60 x 6 grid, ranks [5, 6] read 0x10
+six printable plates, two viewport sizes, SVG exports, all fixture and depth controls pass
+STEP recovered 119 posts on 60 x 6 grid, ranks [5, 6] read 0x10
+Matched native files, data, offline lab, plate text and every rendered page. All checks exited zero.

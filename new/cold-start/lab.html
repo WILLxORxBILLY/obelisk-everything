@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When does silence decide? · Obelisk</title>
+<style>
+:root{color-scheme:light;--fg:#103143;--muted:#496873;--sea:#007874;--warm:#b44a22;--rule:#cadae0;--blue:#22456b;--paper:#f5f8f7}
+*{box-sizing:border-box}body{margin:0;color:var(--fg);background:var(--paper);font:15px/1.48 'Open Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header{max-width:1480px;margin:auto;padding:0 clamp(16px,4vw,70px)}
+header,.row,nav,.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{padding-top:19px;padding-bottom:13px;justify-content:space-between}
+strong,button,b,th{font-weight:650}
+label,.small,small,output{font:12px/1.5 'DejaVu Sans Mono',monospace;color:var(--muted)}
+label,.small,small{letter-spacing:.055em;text-transform:uppercase}
+.logo{letter-spacing:.2em;font:700 15px monospace}.logo span{margin-left:13px;color:var(--sea);font-size:11px}
+button,select{cursor:pointer;padding:7px 12px;font:600 13px system-ui;background:white;border:1px solid var(--rule);color:inherit;border-radius:5px}button:hover,select:hover{border-color:var(--sea)}button[aria-pressed=true]{background:var(--sea);color:white}
+nav{border-bottom:1px solid var(--rule);flex-wrap:nowrap;overflow:auto;gap:4px}
+nav button{padding:13px 15px;border:none;white-space:nowrap;background:transparent;border-radius:0}
+nav button[aria-pressed=true]{background:transparent;color:var(--sea);box-shadow:inset 0 -3px var(--sea)}
+h1{margin:22px 0 3px;font:400 clamp(30px,3.3vw,49px)/1.12 Georgia,serif;letter-spacing:-.02em}
+h2{font:400 26px/1.18 Georgia,serif;margin:7px 0 15px}p{margin:5px 0 12px;color:var(--muted)}
+#lead{font-size:16px;max-width:106ch;margin-bottom:22px}
+#view{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(314px,1fr);gap:15px;align-items:start}
+article,aside{border:1px solid var(--rule);border-radius:10px;min-width:0;background:white;overflow:hidden}
+aside{padding:22px}aside p{font-size:14px}
+#board{background:#0e2533;min-height:230px;position:relative;display:flex;align-items:center}
+#board svg{width:100%;height:auto;display:block;cursor:grab;touch-action:none}
+#board svg:active{cursor:grabbing}
+#legend{background:#0e2533;padding:8px 18px 15px;color:#bbd7e1;font-size:12px;line-height:1.5}
+#board svg text{font-family:'DejaVu Sans Mono',monospace}#set{padding:13px 15px}
+input{accent-color:var(--sea);width:100%}#scrub{display:grid;grid-template-columns:auto auto 1fr auto auto;align-items:center;gap:9px;padding:12px 15px;border-bottom:1px solid var(--rule)}
+output{min-width:61px;text-align:right}table{width:100%;font-size:13px;border-collapse:collapse;margin:12px 0}td,th{padding:7px 4px;text-align:left;border-bottom:1px solid #e0e9eb}th{color:var(--muted);font-size:12px}
+.note{background:#e6f3f1;padding:12px;border-left:3px solid var(--sea);margin:14px 0;font-size:14px}
+.stat{font:500 34px/1.2 monospace;color:var(--sea);letter-spacing:-.035em}
+#more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:20px 0;padding:20px 0;border-top:1px solid var(--rule)}
+#more p{font-size:14px}#more small{color:var(--sea)}footer{border-top:1px solid var(--rule);padding:14px 0 26px;display:flex;justify-content:space-between;color:var(--muted);font-size:12px;flex-wrap:wrap;gap:8px}
+[hidden]{display:none!important}.printonly{display:none}
+@media(max-width:880px){#view,#more{grid-template-columns:1fr}#more{gap:11px}aside{padding:16px}#lead{font-size:14px}.logo span{display:none}#scrub{padding:10px 8px;gap:5px}#scrub button{padding:6px 9px}nav button{padding:13px 10px}#board{min-height:unset}output{font-size:11px;min-width:48px}header button{font-size:12px;padding:5px 8px}}
+@media print{@page{size:1250px 1060px;margin:0}*{print-color-adjust:exact}body{background:white}header,main{padding-left:48px;padding-right:48px}header{padding-top:29px}#view{grid-template-columns:1.8fr 1fr}#more{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:17px 0 4px;padding:14px 0 0}#more p{font-size:13px}#more small{font-size:11px}#lead{margin-bottom:15px}h1{font-size:41px}nav,.tools,#scrub,#set,button,select,input{display:none!important}.printonly{display:block}aside{padding:20px}footer{padding-top:10px}}
+</style>
+<header><div class="logo">OBELISK<span>COLD START  /  04</span></div><div class="tools"><button id="reset">Reset angle</button><button id="save">Export SVG</button></div><small id="plate" class="printonly"></small></header>
+<main>
+<nav id="tabs"></nav><h1 id="title"></h1><p id="lead"></p>
+<div id="view"><article><div id="board"></div><div id="legend"></div><div id="scrub"><button id="play">Play</button><button aria-label="Previous" id="prev">−</button><input type="range" min="0" id="slider" aria-label="Step"><button aria-label="Next" id="next">+</button><output id="at"></output></div><div class="row" id="set"></div></article>
+<aside><small id="sub"></small><h2 id="question"></h2><div id="facts"></div></aside></div>
+<div id="more"></div><footer><b>OBELISK &nbsp; / &nbsp; REVIEW CODEX SESSIONS</b><span>Input 7d38eda2 &nbsp; · &nbsp; F₂ &nbsp; · &nbsp; Diagram coordinates are illustrative</span></footer></main>
+<script>
+const D=DATA_HERE, $=s=>document.getElementById(s), put=(id,s)=>$(id).innerHTML=s
+const ink='#e7f3fa',sub='#9bbdce',sea='#5ae0ce',sun='#ffab69',violet='#beacff',muted='#416377',bg='#0e2533'
+let page=0,t=59,k=6,bank="Last",theta=0,tilt=.18,play=0,mode=0,show=true,limit=60
+const range=n=>Array.from({length:n},(_,i)=>i),clone=a=>[...a],bit=(M,i,j)=>M[i]>>j&1, pairs=n=>range(n).flatMap(i=>range(i).map(j=>[j,i])),number=n=>n.toLocaleString('en-US')
+const box=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>'
+const label=(x,y,s,c=ink,f=14,a='middle')=>'<text x="'+x+'" y="'+y+'" font-family="monospace" font-size="'+f+'" fill="'+c+'" text-anchor="'+a+'">'+s+'</text>'
+const line=(x,y,u,v,c,w=2,opacity=1)=>'<line stroke-linecap="round" x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+opacity+'"/>'
+const circle=(x,y,r,c,s='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="1.7"/>'
+const table=(h,r)=>'<table><thead><tr>'+h.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+r.map(a=>'<tr>'+a.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const note=s=>'<div class="note">'+s+'</div>',stat=s=>'<div class="stat">'+s+'</div>',p=s=>'<p>'+s+'</p>'
+function text(title,lead,question,legend,facts,notes){
+ put('title',title);put('lead',lead);put('question',question);put('facts',facts);put('legend',legend)
+ put('more',notes.map((v,i)=>'<div><small>'+['01  /  Observation','02  /  Deduction','03  /  Limit'][i]+'</small>'+p(v)+'</div>').join(''))
+}
+function graph(n,edges){let M=range(n).map(()=>0);for(let [i,j] of edges){M[i]|=1<<j;M[j]|=1<<i}return M}
+function act(M,[i,j]){let A=clone(M);if(bit(M,i,j))for(let r=0;r<M.length;r++)if(r!==j&&bit(M,i,r)){A[j]^=1<<r;A[r]^=1<<j}return A}
+const run=(M,w)=>w.reduce(act,M),tap=M=>bit(M,0,1),seq=w=>w.map(a=>a.join('→')).join('  ')
+function matrix(M,x,y,h){
+ let s=h/M.length,a=''
+ for(let i in M)for(let j in M){let b=bit(M,+i,+j);a+=box(x+j*s,y+i*s,s-2,s-2,b?sea:'#203d4e',2)
+ if(s>17)a+=label(x+j*s+s*.46,y+i*s+s*.67,b,b?bg:sub,12)}
+ return a
+}
+function net(M,x,y,r,hot=[],shown=true){
+ let N=M.length,pts=range(N).map(i=>{
+   let a=2*Math.PI*i/N-1.571-.5*Math.PI/N+theta
+   let h=Math.sin(a)*r,z=(i%2-.5)*r*.6
+   return [x+Math.cos(a)*r,y+h*Math.cos(tilt)-z*Math.sin(tilt),z*Math.cos(tilt)+h*Math.sin(tilt)]})
+ let u=''
+ for(let [i,j] of pairs(N)){
+  let on=bit(M,i,j);if(!on||(!shown&&j!==1))continue
+  let a=pts[i],b=pts[j]
+  u+=line(a[0],a[1],b[0],b[1],j===1?sun:sea,j===1?5:2.6,.87)
+ }
+ for(let i of range(N).sort((a,b)=>pts[a][2]-pts[b][2])){
+   let [a,b,z]=pts[i],d=13+z/75,c=i===hot[0]?violet:i===hot[1]?sun:i<2?ink:sub
+   u+=circle(a,b,d+3,bg)+circle(a,b,d,'#1b374a',c)+label(a,b+5,i,c,15)
+ }
+ return u
+}
+function scene(body){
+ put('board','<svg role="img" aria-label="'+$('title').textContent+'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430">'+box(0,0,760,430,bg)+body+'</svg>')
+}
+function button(name,f,active){
+ let b=document.createElement('button');b.textContent=name;b.onclick=()=>{stop();f();update()}
+ if(active!==undefined)b.setAttribute('aria-pressed',active);$('set').append(b)
+}
+
+function same(){
+ limit=60; let tr=D.traces.Last.turn,at=t?D.read[6][t-1]:0
+ let root=tr.start,other=root.map((m,i)=>i===1?0:m&~2),w=tr.word.slice(0,at)
+ let a=run(root,w),b=run(other,w),u=w.at(-1)||[]
+ text('When does silence settle the question?','Two banks begin with the same zero at slots 0 and 1. One has a route between them. The other isolates slot 1. Apply exactly the same commands to both and advance from reading 59 to 60.',
+ 'Can the tap tell them apart?','Drag to orbit. Orange edge = measured relation. Lavender ring = last actor. Small squares record only the scheduled replies.',
+ stat(t===60?'Yes · 1 vs 0':'Still equal')+p('Reading '+t+' of 60  ·  command '+at+' of 262.')+table(['Hidden bank','Tap','Reachable'],[['A',tap(a),'Yes'],['B',tap(b),'No']])+note(t===60?'The last observation eliminates every connected explanation of an all-zero record. Bank A gives 1, so we can begin reconstruction.':'Both banks still fit every answer. A zero on its own cannot distinguish a missing link from cancellation.')+p('Select the tap-only view to remove the hidden edges. Each request addresses current slots.'),
+ ['A turn adds the actor to its recipient if they compare positively. The tap is fixed. Which commands fired is hidden.','At command 262 the sampled changes in A span all six reachable directions for the first time. Slot 1 tests a direction missed by the first 59 readings.','Knowing this particular table would let us separate it in one turn, 6 → 0. This tape works without knowing the table. Its length is an upper bound.'])
+ let s=line(380,30,380,390,muted,1)
+ ;[a,b].forEach((M,j)=>{
+  let c=190+380*j;s+=label(c,37,j?'B   /   ISOLATED':'A   /   CONNECTED',sub,15)+net(M,c,186,112,u,show)+label(c,339,'TAP   '+tap(M),tap(M)?sun:ink,19)
+  for(let i=0;i<60;i++)s+=box(c-151+i%30*10.1,358+Math.floor(i/30)*14,8,10,i<t?(i===59&&!j?sun:sea):muted,1)
+  s+=label(c,410,t+'   SAMPLES',sub,12)
+ })
+ scene(s);button(show?'Tap only':'Reveal hidden edges',()=>show=!show);button('First 59',()=>t=59,t===59);button('Separate',()=>t=60,t===60)
+}
+function relief(){
+ limit=60;let U=D.relief,z=t?U.columns[t-1]:0,rank=t?U.rank[t-1]:0,B=j=>z>>j&1
+ let a=theta-.21,c=.73+tilt,h=Math.cos(a),q=Math.sin(a),sc=Math.min(2.68,115/(Math.abs(Math.sin(c))*(122*Math.abs(Math.sin(a))+22*Math.abs(Math.cos(a)))+10))
+ function P(x,y,z){x-=118;y-=17.5;return [380+sc*(h*x-q*y),164+sc*((q*x+h*y)*Math.sin(c)-z*Math.cos(c)),(q*x+h*y)*Math.cos(c)+z*Math.sin(c)]}
+ const poly=(v,c)=>'<polygon points="'+v.map(u=>u.slice(0,2).join(',')).join(' ')+'" fill="'+c+'"/>'
+ let s=label(28,28,'01  /  SAMPLING RELIEF',sub,14,'start')+label(732,28,'244 × 44 mm     /     STEP',sub,14,'end')
+ let rect=d=>[[-4,-4],[240,-4],[240,40],[-4,40]].map(([x,y])=>P(x,y,d))
+ s+=poly(rect(-2),muted)+poly(rect(0),'#24485c')
+ for(let j=0;j<6;j++){
+  let A=P(-4,7*j,0),Y=P(240,7*j,0),col=j===3||j===4?sun:sub
+  s+=line(A[0],A[1],Y[0],Y[1],col,.9,.33)
+ }
+ let bars=U.posts.map(([x,y,z])=>[P(x,y,0),P(x,y,z),x/4+1,z]).sort((a,b)=>a[0][2]-b[0][2])
+ for(let [A,Y,i,z] of bars){
+  let col=i>t?'#507184':i===t?ink:z>3?sun:sea
+  s+=line(A[0],A[1],Y[0],Y[1],col,6.8,.65)+circle(Y[0],Y[1],3.45,col)
+ }
+ s+=label(33,305,'02  /  TWO SELECTED ROWS',sub,13,'start')+label(728,305,'1  —  60',sub,13,'end')
+ for(let j of [3,4,6]){
+  let y=320+(j===6?56:(j-3)*23);s+=label(43,y+12,j===6?'XOR':'z'+j,ink,14)
+  U.columns.forEach((v,i)=>{
+   let u=j===6?(v>>3^v>>4)&1:v>>j&1
+   s+=box(80+i*10.7,y,8.5,16,i>=t?'#193242':u?sun:muted,1)
+  })
+ }
+ if(t)s+=line(84+(t-1)*10.7,399,84+(t-1)*10.7,408,ink,3)
+ scene(s)
+ text('What the zero bits were hiding','Each post marks a 1 in the formal change to slot 0. The partner tests the parity of channels 3 and 4. Those two rows agree for 59 consecutive samples, even while the bank changes.',
+ 'Which distinction remains?','Drag the 3D relief. Orange posts mark the two selected channels. Pale posts show the present sample. Dark posts lie ahead. Projection is orthographic.',
+ stat('Rank '+rank+' / 6')+p('Sample '+t+'   ·   command '+(t?D.read[6][t-1]:0))+table(['Channel 3','Channel 4','Tap XOR'],[[B(3),B(4),B(3)^B(4)]])+note((1<<(6-rank))+' possible partner column'+(rank===6?'':'s')+' would give an all-zero record at this fixed interior table and starting column.')+
+ p('The STEP file carries 119 posts on six rows. Reimporting their solid centers and heights recovers the full binary array.'),
+ ['These are model coordinates of the change to x. The learner sees only the XOR row. Multiple positive contributions can cancel.','At sample 59 the missing direction is mask 24. At sample 60 the change is mask 16, so it pairs positively with 24.','The relief encodes measured positions in the command tape. Dimensions are for inspection only. They carry no claim about the physical shape of a bank.'])
+ button('59 samples',()=>t=59,t===59);button('All samples',()=>t=60,t===60);button('Plan view',()=>{theta=.21;tilt=Math.PI/2-.73})
+}
+function census(){
+ let u=D.cert[k-1],v=u.first;limit=v.length;t=Math.min(t,limit)
+ let found=v.slice(0,t).reduce((a,b)=>a+b,0),left=u.cases-u.disconnected-found
+ text('How much does one more reading buy?','The verifier checks every initial table with a cold tap. Each bar counts connected tables detected for the first time at that sample. The lower strip counts tables that only that sample detects.','What if we omit a sample?',
+ 'Vertical axis uses powers of ten. Upper bars show first detection. Orange strip shows the number of sole detections, linearly scaled within this size.',
+ stat(number(left))+p('connected cases still consistent with all zeros.')+
+ table(['Census','Tables'],[['Cold',number(u.cases)],['Disconnected',number(u.disconnected)],['Detected',number(found)]])+
+ note(t?'Sample '+t+' at command '+D.read[k][t-1]+' is the sole witness for '+number(u.unique[t-1])+' connected case'+(u.unique[t-1]===1?'':'s')+'.':'No readings taken yet.')+p('All '+limit+' retained readings have a witness. Every reading matters for this schedule.'),
+ ['The independent verifier packs the replies of up to 64 possible partner columns into each machine word. Connectivity is calculated separately.','Two rank checks and a direct comparison against reachability agree for every tested table. There are no false positives or missed connected cases.','Counts refer to labeled binary tables. No input distribution is assumed. A different schedule might use fewer total readings.'])
+ let dx=648/limit,max=Math.max(1,Math.ceil(Math.log10(Math.max(...v)))),val=z=>221*Math.log10(z)/max
+ let s=label(80,33,(k+2)+' ROLES    /    '+limit+' SAMPLES',sub,14,'start')+label(728,33,'FIRST HITS',sub,14,'end')
+ for(let e=0;e<=max;e+=Math.ceil(max/5))s+=line(79,285-221*e/max,729,285-221*e/max,muted,1)+label(61,290-221*e/max,'10^'+e,sub,12,'end')
+ v.forEach((r,i)=>{let x=80+dx*i,z=3+val(r),w=dx*.78,b=u.unique[i]*46/Math.max(...u.unique)
+ s+=box(x,288-z,w,z,i===t-1?ink:i<t?sea:muted,1)+box(x,375-b,w,b,i<t?sun:muted,1)
+ if((i+1)%Math.ceil(limit/8)===0||!i)s+=label(x+w/2,398,i+1,sub,12)})
+ s+=label(80,317,'SOLE HITS',sun,13,'start')+label(728,317,'MAX  '+Math.max(...u.unique),sun,13,'end')
+ scene(s);for(let i of range(6))button((i+3)+' roles',()=>{k=i+1;t=D.read[k].length},k===i+1)
+}
+function sweeps(){
+ let c=D.paths[k-1],path=mode===1?range(k):mode===2?range(k).reverse():c.example
+ let L=c.deadline;limit=L;t=Math.min(t,L)
+ let s=label(34,31,'HIDDEN ORDER     '+path.map(i=>i+2).join('  '),ink,16,'start'),tt=[]
+ for(let d of [0,1]){
+  let pos=0,Y=100+148*d,steps=[],id=0
+  for(let i=0;i<k*k;i++){
+   let u=d?k-1-i%k:i%k
+   if(path[pos]===u)pos++;else if(path[pos-1]===u)pos--
+   if(pos===k&&!id)id=i+1
+   steps.push(pos)
+  }
+  tt.push(id);let cur=t?steps[t-1]:0
+  s+=label(34,Y-32,(d?'DESCENDING':'ASCENDING')+'     /     FIRST ENTRY  '+id,sub,13,'start')
+  for(let j=0;j<=k;j++){let x=64+630*j/k
+   if(j<k)s+=line(x,Y,x+630/k,Y,muted,2)+label(x+315/k,Y-8,path[j]+2,sub,13)
+   s+=circle(x,Y,12,j===cur?sun:'#163445',j===k?sun:ink)
+  }
+  let width=658/L
+  for(let i=0;i<L;i++){let x=51+i*width
+   s+=box(x,Y+25,width*.85,20,i<t?steps[i]===k?sun:sea:muted,2)
+   if(!((i+1)%k)||i+1===L)s+=circle(x+width*.42,Y+54,3,ink)}
+ }
+ s+=label(36,356,'ORDERS BY EARLIEST ENTRY',sub,12,'start')
+ let max=Math.max(...c.counts)
+ c.counts.forEach((n,i)=>{let h=n*47/max;s+=box(52+i*658/L,413-h,570/L,h,i<t?violet:muted,1)})
+ scene(s)
+ text('Two opposite sweeps find every hidden path','Assume a path through the interiors in unknown order, or disconnection. An interior command swaps two adjacent cells of a hidden line. Follow the single token in both trials from restored starts.',
+ 'When is entry guaranteed?','Orange token at the rightmost cell means tap 1. Dots mark scheduled readings. Lavender bars count permutations by the faster entry time.',
+ stat('D = '+L)+p(k+' fixed interiors   ·   forward deadline per trial')+
+ table(['Up','Down','Sum'],[[tt[0],tt[1],tt[0]+tt[1]]])+note('The times sum to k² + 1. At least one is at most '+L+'. Two sweeps repeated to this deadline need at most '+(2*Math.ceil(L/k))+' reads in total.')+p('The lower histogram covers all '+number(c.counts.reduce((x,y)=>x+y))+' hidden orders.'),
+ ['A just-used edge cannot pull the token back before the next required edge arrives. The first arrival persists until at least the sweep end.','Below any fixed leading constant less than ½ in front of k², exact search needs exponentially many trials. The counting proof even allows both tap endpoints to move.','The path family and fixed interiors are essential here. A connected five-role example can defeat a single repeated order forever on a different graph.'])
+ for(let i of [3,4,5,6,7,8])button('k = '+i,()=>{k=i;t=D.paths[i-1].deadline},i===k)
+ ;['Tight example','Sorted','Reversed'].forEach((s,i)=>button(s,()=>mode=i,mode===i))
+}
+
+function crossing(M,[i,j]){
+ let A=act(M,[i,j]),p=range(M.length);p[i]=j;p[j]=i
+ return p.map(a=>p.reduce((m,b,l)=>m|(bit(A,a,b)<<l),0))
+}
+function bankTrace(){
+ let braid=page===5,g=D.traces[bank][braid?'braid':'turn'],n=g.start.length
+ limit=g.steps;t=Math.min(limit,t)
+ let w=g.word.slice(0,t),G=w.reduce(braid?crossing:act,g.start),u=w.at(-1)||[],v=g.trace.filter(q=>q.step<=t),r=v.at(-1),done=t===limit
+ let stage=done?'Restored':braid?(t>g.depth?'Reversing':'Reading rows'):t<g.depth?'Searching':t>=limit-g.depth?'Reversing':g.hit?'Reconstructing':'Disconnected'
+ let usable=v.length===g.reads
+ text(braid?'A crossing opens the entire table':'From one hit to all future answers',
+ braid?'Allow the ordered pair to exchange positions even when its comparison is zero. Pass each fresh actor through slot 0, read its link to slot 1, then retire the pivot and shrink the active bank.':
+ 'After the first 1, use the hot procedure to learn the common component. Undo the search to obtain its original table. A disconnected pair gives the single permanently silent state.',
+ bank+'    ·    '+stage,
+ 'Drag to rotate. Left = current bank, visible in the audit. Right = decoded initial '+(braid?'table':'observable state')+'. Orange cells below are 1s. Gray cells are future readings.',
+ stat(v.length+' / '+g.reads+' bits')+
+ table(['Last action','Latest bit','Step'],[[t?u.join(braid?' ⇄ ':' → '):'Entry',r?r.bit:'—',t]])+
+ note(braid?'The word is fixed. The last bit arrives after '+g.depth+' crossings. Inverting every request restores the original bank.':(g.hit?'First positive at turn '+g.depth+'. The remaining observations depend on replies.':'Every selected reading is zero. The visible state is bottom, even though internal edges exist.'))+
+ p('The audit includes '+limit+' actions with undo. The display reveals the final inference as soon as all readings are available.'),
+ braid?['The old actor enters the other slot unchanged. The ejected profile may be transformed. The next row is therefore measured in a changed basis.','Invert each row scan on the smaller learned table before reinserting its measured pivot. Every bit string of the correct length corresponds to exactly one input table.','With n unrestricted roles the exact price is n(n−1)/2 bits. Exchange on a miss is additional access. Profile outputs cannot certify individual continuity.']:
+ ['Only comparisons of current roles 0 and 1 are returned. Unobserved internal hits and the display of hidden edges are excluded from the controller.','After restoration two original banks are predictively equal precisely when the recovered tables agree, with all disconnected cases identified.','A fresh set of occupants can realize the same table after every action. The full transcript, including inverse commands, then agrees.'])
+ let s=label(190,35,'AUDIT   /   CURRENT',sub,14)+label(570,35,'INFERENCE   /   ORIGINAL',sub,14)+net(G,190,180,114,u)+line(380,30,380,303,muted,1)
+ if(usable)s+=matrix(g.answer,460,70,220)
+ else s+=label(570,166,'AWAITING',muted,19)+label(570,195,(g.reads-v.length)+' READS',sub,20)
+ s+=label(35,339,'TAP HISTORY    /    '+(braid?'BRAID':'TURN')+'    /    '+bank.toUpperCase(),ink,14,'start')
+ let width=Math.min(31,690/Math.min(g.reads,45))
+ g.trace.forEach((e,i)=>s+=box(35+(i%45)*width,356+Math.floor(i/45)*26,width-3,20,e.step>t?muted:e.bit?sun:'#238f93',2))
+ scene(s)
+ for(let nm in D.traces)button(nm,()=>{bank=nm;t=0},nm===bank)
+ button('Next read',()=>{t=g.trace.find(a=>a.step>t)?.step??limit})
+ button('Last read',()=>t=g.trace.at(-1).step);button('Undo all',()=>t=limit)
+}
+const names=['The last bit','3D evidence','Full census','Path deadline','Turn recovery','Braid recovery']
+function update(){
+ put('set','');$('reset').hidden=page===2||page===3
+ let code='0'+(page+1)+'   /   '+names[page]
+ put('sub',code);put('plate',code)
+ ;[same,relief,census,sweeps,bankTrace,bankTrace][page]()
+ $('slider').max=limit;$('slider').value=t;$('at').value=t+' / '+limit
+ Array.from($('tabs').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===page))
+}
+function stop(){clearInterval(play);play=0;put('play','Play')}
+function goto(j){
+ stop();page=j;k=j===3?8:6;bank=j===5?'Islands':'U8';mode=0;t=[60,60,60,32,96,27][j]
+ theta=0;tilt=.18;show=true;update()
+}
+const order=range(6);names.forEach((name,i)=>{let b=document.createElement('button');b.textContent='0'+(i+1)+'   '+name;b.onclick=()=>goto(i);$('tabs').append(b)})
+$('slider').oninput=e=>{stop();t=+e.target.value;update()}
+$('play').onclick=()=>{if(play){stop();return}if(t===limit)t=0;update();put('play','Pause');play=setInterval(()=>{t++;update();if(t>=limit)stop()},page===3?360:limit>200?45:155)}
+$('prev').onclick=()=>{stop();t=Math.max(0,t-1);update()}
+$('next').onclick=()=>{stop();t=Math.min(limit,t+1);update()}
+$('reset').onclick=()=>{theta=0;tilt=.18;update()}
+$('save').onclick=()=>{
+ let blob=new Blob([$('board').innerHTML],{type:'image/svg+xml'}),a=document.createElement('a')
+ a.href=URL.createObjectURL(blob);a.download='Cold-start-'+page+'-'+t+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+let drag
+$('board').onpointerdown=e=>{if(page===2||page===3)return;drag=[e.clientX,e.clientY,theta,tilt];$('board').setPointerCapture(e.pointerId)}
+$('board').onpointermove=e=>{if(drag){theta=drag[2]+(e.clientX-drag[0])*.009;tilt=Math.max(-1.3,Math.min(1.3,drag[3]+(e.clientY-drag[1])*.008));update()}}
+$('board').onlostpointercapture=()=>drag=null
+goto(0)
+</script></html>
