@@ -1,0 +1,88 @@
+Python 3.12.14
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+v24.22.3
+inputs/all-seeds-shortest-replay.json: OK
+inputs/engine.txt: OK
+inputs/history-fibre-replay-20270101.js: OK
+inputs/joint-restore-pareto-20270101.js: OK
+inputs/nine-role-gate-replay-20270101.js: OK
+inputs/nine-role-gate-results-20270101.json: OK
+inputs/simultaneous-axis-replay.json: OK
+c2813b3a553f2421f90f62dbb15a859aae89b92a104b0f6c4d685d8825d42d00  -
+bf21c894fe63ed6b97343f83839a05ab6d493b2ccb74c7d190e9b9eb4afdfa78  -
+peer replays matched
+'Nine.source' does not depend on any axioms
+'Nine.returnBit' does not depend on any axioms
+'Nine.dummy' depends on axioms: [propext, Quot.sound]
+'Nine.shortFail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.correct' depends on axioms: [propext]
+Ten layouts × 16 shifts × 44 offers. Complete 3520 first-miss 3520
+words, attempted E, full effects, sizes 16 0 6 [2, 2, 2, 2, 4, 4]
+words, attempted E, full effects, sizes 16 1 8 [2, 2, 2, 2, 2, 2, 2, 2]
+words, attempted E, full effects, sizes 44 0 6 [2, 2, 4, 6, 6, 24]
+words, attempted E, full effects, sizes 44 1 13 [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 10, 10]
+Restored execution counts by grade writes Counter({24: 158, 22: 130, 26: 124, 20: 58, 28: 46, 18: 24})
+F19 all 729 tuples, 192 oriented pairs, return distances {8: 42, 6: 102, 4: 48} total cases 176
+positive minimum 25 0221001223443223411230012
+positive minimum 25 0013221034432234112301122
+positive minimum 25 0112210344322341123011220
+positive minimum 31 0010012210332100433422310012210
+positive minimum 12 334334100100
+16sign 2 2
+16word 4 4
+clean bit conversions 16 4
+44sign 5 6
+44word 6 8
+clean bit conversions 44 7
+two-layout joint fixed obstruction {'d': 9, 'witness': [(2, 4), (3, 'H2'), (3, 'H0'), (5, 1), (5, 'H0'), (5, 3), (6, 4), (5, 'H2'), (1, 'H0')], 'constraints': 1260, 'minimal': 234, 'states': 45742}
+obligations 0 six reads feasible in relaxation True
+obligations 1 six reads feasible in relaxation False
+obligations 2 six reads feasible in relaxation True
+obligations 3 six reads feasible in relaxation False
+subproblems 21191
+2 moving hub, exact terminal labels [1, 1] [21, 21]
+16 moving hub, exact terminal labels [8, 8] [161, 161]
+44 moving hub, exact terminal labels [16, 20] [369, 417]
+adaptive clock [1, 1, 1, 1, 1, 2, 13, 17, 17, 17, 17, 17, 32, 64, 64, 64, 64, 64, 64, 64] 585
+signed and F19, histories × shifts × orientations × interventions 14080
+raw terminal counts 65 177 internal levels [1, 1, 1, 1, 1, 2, 17, 17, 17, 17, 17, 17, 32, 64, 64, 64, 64, 64, 64, 64] 589
+Gate.obl 23e7916bcaa4475a61166c5da9605c1b3418ed428a7e40a16f96ec130766d221 16 judgments
+original exit 0
+reverse 0 exit 2
+reverse 1 exit 2
+reverse 2 exit 2
+reverse 3 exit 2
+reverse 4 exit 2
+reverse 5 exit 2
+reverse 6 exit 2
+reverse 7 exit 2
+reverse 8 exit 2
+reverse 9 exit 2
+reverse 10 exit 2
+reverse 11 exit 2
+reverse 12 exit 2
+reverse 13 exit 2
+reverse 14 exit 2
+reverse 15 exit 2
+Rail.obl 9f14e1d5e6d1b002816ad5a2c862931717804643a6597d3ec002f1d37f645d4f 17 judgments
+original exit 0
+reverse 0 exit 2
+reverse 1 exit 2
+reverse 2 exit 2
+reverse 3 exit 2
+reverse 4 exit 2
+reverse 5 exit 2
+reverse 6 exit 2
+reverse 7 exit 2
+reverse 8 exit 2
+reverse 9 exit 2
+reverse 10 exit 2
+reverse 11 exit 2
+reverse 12 exit 2
+reverse 13 exit 2
+reverse 14 exit 2
+reverse 15 exit 2
+reverse 16 exit 2
+PASS · standalone atlas
+PASS · four plates, 375/768/1200 px, 7040 timelines per width, no remote loads
+PASS · Integration 22

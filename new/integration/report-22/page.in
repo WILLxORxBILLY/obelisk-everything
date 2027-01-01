@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One execution · Integration 22</title>
+<style>
+:root{--ink:#152d39;--teal:#046c67;--pale:#d7ede6;--sand:#fbe5cb;--red:#9b4016;--rule:#cdd8d4;--light:#f2f5f2}
+*{box-sizing:border-box}body{margin:0;background:#dfe8e5;color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1170px;margin:auto;padding:24px 12px 80px}
+section,header{padding:clamp(16px,3vw,38px);background:#fff;margin-bottom:20px;border-radius:13px}header{background:var(--ink);color:white}header p{max-width:790px}a{color:#99e0cf;text-underline-offset:5px;margin-right:18px;line-height:2.2}
+h1,h2{font:normal clamp(31px,4vw,48px)/1.08 Georgia,serif;letter-spacing:-1px;margin:10px 0 14px}h2{font-size:clamp(27px,3vw,37px)}
+h3{font-size:17px;line-height:1.25;margin:0 0 12px}p{margin:10px 0}small,.cap,label{display:block;font-size:13px;font-weight:600}.cap{color:var(--teal);text-transform:uppercase;letter-spacing:2px}header .cap{color:#99e0cf}
+input,select,button{accent-color:var(--teal);font:inherit;color:inherit;max-width:100%}select,button{padding:8px;border:1px solid #9db5b0;border-radius:5px;background:white;font-weight:500;cursor:pointer}
+button:hover,select:hover{background:var(--pale)}label select{display:block;margin-top:5px;font-size:15px;width:100%}input[type=range]{width:100%;margin:10px 0}
+.controls,.lines{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:16px 0}.controls>*{flex:1 1 120px}.lines{align-items:center}
+.box,.note{padding:17px;border-radius:9px;background:var(--light);min-width:0}.note{background:var(--pale);margin-top:14px}.warn{background:var(--sand);color:var(--red)}
+.grid,.three{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}.three{grid-template-columns:repeat(3,1fr)}
+.tiles{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:12px 0}.tiles div,.badge{background:var(--light);padding:10px 0;text-align:center;border-radius:6px;border:1px solid transparent}
+.tiles b,.big{display:block;font:bold 25px/1.4 ui-monospace,monospace}.tiles .actor{background:var(--pale);color:var(--teal)}.tiles .active,.active{background:var(--ink);color:white}.tiles .bad{background:var(--sand);color:var(--red)}.tiles .mark{border-color:var(--teal);border-width:2px}
+.big{font-size:30px}.mono{font-family:ui-monospace,monospace;letter-spacing:1px}.calc{font-size:14px;color:#415860;margin-top:8px}
+.bars{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;align-items:end;height:150px;margin:10px 0 4px}.bars div{text-align:center;font:12px ui-monospace,monospace}.bars i{display:block;border-radius:4px 4px 0 0;background:var(--teal);margin:4px 0}.bars .sel i{background:#c66029}
+.track{display:flex;gap:4px;margin-top:14px}.track button{flex:1 1 0;padding:8px 0;font:14px ui-monospace,monospace;min-width:0}.track button b{display:block;font-size:16px}
+.bar{display:flex;gap:2px;margin:6px 0 12px;height:28px}.bar b{background:var(--teal);color:white;text-align:center;border-radius:3px}.bar b+ b{background:#384f73}.bar b:nth-child(3){background:var(--red)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}th,td{text-align:right;padding:7px;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left}tr.chosen{background:var(--pale)}svg{width:100%;height:auto;display:block}svg text{font:600 16px system-ui}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cf6b25}
+@media(max-width:740px){.grid,.three{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(3,1fr)}.track{display:grid;grid-template-columns:repeat(5,1fr)}.bars div{font-size:10px}.bars{gap:1px}th,td{font-size:13px;padding:5px}main{padding:8px}.controls>*{flex-basis:110px}}
+</style></head><body><main>
+<header><div class="cap">Obelisk &nbsp; / &nbsp; Integration 22</div><h1>One execution, two kinds of sign</h1>
+<p>Follow the actual occupied grades through a single mathematical play. Choose the offer, change the chart or intervene on the borrowed register. The controls explore alternatives. They supply no second trial to the receiver.</p>
+<nav><a href="#gate">01 · Live bank</a><a href="#price">02 · Clean price</a><a href="#map">03 · Full effect</a><a href="#signal">04 · Signal return</a></nav></header>
+<section id="gate"><div class="cap">01 &nbsp; / &nbsp; Installed chart &nbsp; · &nbsp; zero-based slots</div><h2>What can the target detect?</h2>
+<div class="controls">
+<label>Layout<select id="layout"></select></label><label>Shift z<select id="shift"></select></label>
+<label>Offer set<select id="n"><option>2</option><option selected>16</option><option>44</option></select></label>
+<label>Successful letters<select id="word"></select></label>
+</div>
+<div class="lines"><button id="odd">ABCDDABC · odd</button><button id="even">ABCDDCBA · even</button><button id="hidden">Silent shift</button><button id="early">Early miss</button><button id="reset">True chart</button></div>
+<div id="slots" class="tiles"></div>
+<div class="lines"><button id="prev" aria-label="Previous delivery">−</button><b id="now"></b><button id="next" aria-label="Next delivery">+</button><button id="end">Return bank</button></div>
+<label>Actual deliveries<input id="tick" type="range" min="0" max="19" value="12"></label>
+<div id="track" class="track"></div>
+<div id="caption" class="note"></div>
+<p class="calc">Green marks installed axes, dark marks slot 7. The trace buttons jump to an attempted move. The panels below analyze the whole offered run, even if the cursor is earlier.</p>
+<div class="grid"><div class="box"><h3>Protected delivery</h3><div id="deliver"></div></div><div class="box"><h3>What the ordinary interface misses</h3><label>Adversary<select id="attack"><option>Equal resident substituted</option><option>No act, report copied</option><option>Only the central sign changed</option></select></label><p id="counter"></p></div></div>
+</section>
+<section id="price"><div class="cap">02 &nbsp; / &nbsp; One receiver &nbsp; · &nbsp; unknown bank</div><h2>Where the source bits go</h2>
+<div class="controls"><label>Query policy<select id="policy"><option>Adaptive</option><option>Fixed panel</option></select></label><label>History language<select id="set"><option>2</option><option selected>16</option><option>44</option></select></label></div>
+<div class="grid"><div class="box"><h3>Extra grade comparisons</h3><div id="cost"></div>
+<p class="calc">Green is the stationary opening. Blue is the clean continuation. Two more orientation reads are charged separately. Counts are worst case, with no replays.</p></div>
+<div class="box"><h3>Clean answer support</h3><table><thead><tr><th>Words</th><th>Faithful</th><th>Late flip</th><th>Bits</th></tr></thead><tbody id="memory"></tbody></table>
+<p class="calc">One extra label for restored abort. Pending states live in the clock. The initial orientation is borrowed.</p></div></div>
+<div id="panel" class="note"></div>
+<div class="grid"><div class="box"><h3>16 words · clock and data together</h3><div class="bars" id="levels"></div><small>Attempt index · <span id="bill">585</span> labels at the read minimum</small></div>
+<div class="box"><h3>44 words · can six more reads suffice?</h3><div id="tail"></div><p class="calc">Exact relaxed tree search on E67 and U67, shift 134. Discharging u alone already excludes six. A real seven-read continuation works.</p></div></div>
+</section>
+<section id="map"><div class="cap">03 &nbsp; / &nbsp; Counterfactual linear action</div><h2>Which effects remember the shift?</h2>
+<div class="controls"><label>Map convention<select id="include"><option>Successful transvections</option><option>Include E transvection</option></select></label><label>Executed word<select id="replay"></select></label><button id="swap">Try ABBACDDC</button></div>
+<div class="grid"><div class="box"><h3>Tokens before and after the word</h3><svg id="perm" viewBox="0 0 480 205" aria-label="Permutation of hub and leaf tokens"></svg>
+<small>Orange follows the hub token. Green follows A and C.</small></div>
+<div class="box"><h3>Exact terminal support with full map</h3><table><thead><tr><th>Words</th><th>Moving hub</th><th>Base</th><th>With map</th></tr></thead><tbody id="maps"></tbody></table><p id="probe"></p></div></div>
+<div id="mapnote" class="note"></div><p class="calc">The probe is mathematical evaluation of the complete map. The installed receiver has no second target and cannot run that test for free. The slot-7 endpoint alone is always 128 on completion.</p>
+</section>
+<section id="signal"><div class="cap">04 &nbsp; / &nbsp; Two orientations &nbsp; · &nbsp; conditional access</div><h2>Return the borrowed register</h2>
+<div class="controls"><label>Orientation<select id="start"><option>X · 010012</option><option>Y · 101210</option></select></label><label>Late intervention<select id="flip"><option>None</option><option>Central flip</option></select></label><label>Carrier word<select id="chosen"></select></label></div>
+<div id="rail"></div><svg id="paths" viewBox="0 0 930 138" aria-label="Six F19 tracks at the eight accepted cuts and the final return"></svg>
+<label>Positive crossings, including the repair<input type="range" id="pulse" min="0" max="216" value="212"></label>
+<div id="signnote" class="note"></div>
+<div class="grid"><div class="box"><h3>Two words · one membership sector</h3><label>Terminal dimensions<input id="dim" type="range" min="1" max="4" value="3"></label><div id="budget"></div><p class="calc">Conditional Born scoring and a late flip. Exact return transfers orthogonality. The previous 80% fringe and 90% order point used a different port.</p></div>
+<div class="box"><h3>Dependencies of the theorem</h3>
+<p><b>Bound roles + live attempts</b> → valid word, real refusal, no inferred progress.</p>
+<p><b>Stable chart + paid comparisons</b> → membership, order, predicted sign.</p>
+<p><b>Coupled register + two reads</b> → enacted sign, corrected register.</p>
+<p><b>Actual inverse + protected receipt</b> → restored endpoint and late answer.</p>
+</div></div><small>F19 realizes the sign of its own tuple. Without a causal link it cannot attest to an independent target. No scheduler, law of occurrence or physical reference is derived.</small>
+</section></main><script>const D=__DATA__;</script><script>__JS__</script></body></html>
