@@ -308,6 +308,15 @@ Full text: `new/price-count/README.md`; replay `new/price-count/replay.sh`. Audi
 - **What it costs:** then no comparing ties the + of one link to the + of the next (`AuditPieces.its_own_sign`). What is told of several gaps, with its signs, must come from elsewhere. And only the start pieces are counted; made things change the count.
 - **"The most others win" is supplied, and is not "each way once".** With unequal numbers of pieces they pick different ways: told 120, pieces 200 and 400: 60 and 60 against 40 and 80.
 
+## Can "experience counts by depth" be found wrong? (Jan 1, Lincoln session; asked by the framework session, after step 318)
+
+Full text: `new/which-class/README.md`; replay `new/which-class/replay.sh`. Audited by a separate agent before it was published.
+- **Not by a record of acts, and it is not of the kind of "all of it".** That one the whole run would settle. This is a weight on those who read, and the whole run does not settle it.
+- **But one who reads how it was made can find it unlikely, as unlikely as one likes.** "Is one of my two makers a start item?" One x and one y: counted by depth up to 6, one in 3 million; by size up to 60, 62 in 100. (That the one who reads is any of them, by that weight, is supplied.)
+- **Every clock** (a count that puts a thing after its makers: depth, size, the level of step 302, the acts that went in) **gives a rule on the order that can be found wrong,** with a world that keeps it, and all of it if it goes on. Some record then holds just the things up to n (`Clock.by_world`, `by_is_all`, `class_is_order`). Price: "only those two" and "what they mean only".
+- **Such a rule is not enough for an even share.** By size the share of things of even size moves by a quarter or more at each step for ever, in every net where each start item is other to some start item (`AuditClock.by_size_swings`).
+- **Which class and which order stay two questions.** One run goes by more than one clock (`AuditClock.one_run_two_clocks`). At which moments one looks is left. And what one thing has behind it is never all things up to some depth or size (`no_past_is_a_class`).
+
 ## What a thing has behind it (Jan 1, Pusey session, step 318)
 
 For problem 3, and for the audit's open point which class of things an experience reads.
