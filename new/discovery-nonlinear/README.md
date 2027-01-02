@@ -2,7 +2,9 @@
 
 [Build from the relation](kit/README.md) · [C header](final/tree.h) · [Proof of width](WIDTH.md) · [Encoder separation](BOUNDARY.md) · [Time trials](RESULTS.md) · [Native and presentation checks](NATIVE.md) · [Cost ledger](bill.json)
 
-**14.108 ns returns and 14.102 ns mixed**, versus 15.435 and 15.450 for the recompiled 47-feature baseline. Tree won every matched cell against it. 78 of 80 cell medians were below 16 ns. The code returns all 64 bits for all 8192 inputs, including silent, idle, undo, rejected and unused cases. This preserves the [full contract](../discovery-marker/ROUTE.md) with ten persistent state bits. No additional cached state or input-indexed memory loads are used by Tree. Allow input-indexed memory and the raw 64 KiB table is much faster here.
+**14.108 ns returns and 14.102 ns mixed**, versus 15.435 and 15.450 for the recompiled 47-feature baseline. Tree won every matched cell against it in the original trial. 78 of 80 cell medians were below 16 ns. The code returns all 64 bits for all 8192 inputs, including silent, idle, undo, rejected and unused cases. This preserves the [full contract](../discovery-marker/ROUTE.md) with ten persistent state bits. No additional cached state or input-indexed memory loads are used by Tree. Allow input-indexed memory and the raw 64 KiB table is much faster here.
+
+**[Detached GitHub replay](repeat/README.md)** measured 14.629 and 14.654 ns. Both studies together favor Tree in 157/160 pairs. Logged costs including the second replay are 60.493 s.
 
 ![Every matched timing pair](pairs.png)
 
