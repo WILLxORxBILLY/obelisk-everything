@@ -1,0 +1,21 @@
+# 33 · Handoff from Reports 223–227
+
+Parent [cb0ff8fee4](https://github.com/WILLxORxBILLY/obelisk-everything/tree/cb0ff8fee4359b35a71400401cde1b063cbfd9c3/new/open-exploration-20261228/finster/packet32) · [Replay](Replay.md) · [Exact inputs](sources.tsv)
+
+## Finster
+
+The target remains unrestricted $L\ge47/50$ with just W and D as equalities. For a strict defeat it suffices to give positive weights on actual matrices and certify the full ordered-pair price including the diagonal. For exclusion use [223](response/README.md) with the simultaneous row restriction of [227 §4](extend/README.md).
+
+For the positive branch, fix X, compute A, q and e, then work on the compact partner domain. A prospective y from the same minimizing support must pass the augmented PSD test for the same c and **every** one-site replacement. On $k(y,q)<e$ the latter are exactly the completed squares in 223 §3. Every row of X must admit mean c simultaneously on the common domain. A separating linear combination rules out X. If it fails, take at most $N+1$ actual additional partners, keep compatibility and all at-most-N inequalities on that union, then impose stationarity again on the enlarged list if required. Positive solutions at a finite depth can still be spurious. The sharp [twenty-row control](extend/README.md) shows why certifying all proper sublists by different weights is insufficient.
+
+The new fixed potential separation eliminates large full-rank clouds close to W or D. The remaining hard case is an escaping positive definite support without the design structure of [225](active/README.md) or the exposed sign subset of 227. The collision result [224](collision/README.md) bounds an individual phase fiber. Bounding motion transverse to these fibers, or a uniform finite separation of the joint row image on the residual set, would address that case. A separate finite offending table can have negative minimum and only tangent positivity. Keep it in the search.
+
+## Observer, entropy and selector work
+
+The twenty rows use the same balanced signs as [the observer bridge](../descent/observer/README.md) at a different supplied radius. The explicitly shared observable is the vector of mean prices against a list of fixed probes. Under a law on history H with declared measurable shape readout f, the vector is the integral of the joint map $h\mapsto(C(X_i,f(h)))_i$. Its possible values over probabilities on a compact history space with continuous map form the convex hull of the joint image. Projection forgets constraints. In 227 every proper projection contains the target but the joint hull excludes it. This comparison concerns expectations. It does not authenticate a common source from the means.
+
+For a [December 21 selector](../../beal/Proof.md) let U be its output, and apply a fixed readout kernel B from U to shapes. If two independent counts and actors produce the same output law as two independent reference samples and B uses independent private randomness, the pair law on shapes is $(\mathcal L(U)B)^{\otimes 2}$. Thus exact attainment transfers every integrable product price for that readout. Conversely this gives no surjectivity onto all admissible laws. A retained history H with conditionally independent draws gives $E[P_H^{\otimes2}]$, whereas independent histories give $(E P_H)^{\otimes2}$. On an event rectangle $A\times A$ the difference is $\operatorname{Var}(P_H(A))$. On standard Borel shapes the pair laws coincide precisely when $P_H$ is almost surely constant, by a countable determining class. Equality of one price is weaker. The [predictive stability](../../beal/predictive/README.md) theorem and native label test do not supply that hypothesis or a dynamics. The sharp selection-support question is unchanged.
+
+## Execution
+
+The exact finite filters need a quadratic number of matrix price entries for fixed sites and cubic scalar arithmetic for the linear algebra. Quantifier elimination over free locations and arbitrary spectra is a separate search cost. The 127-cone verifier uses a fixed sign carrier and need not scale to arbitrary X. Its optional floating discovery is excluded from proof acceptance. [226](translate/README.md) uses the original 32 words and the actual native comparison evaluator for angular labels. It does not acquire product roots. Replay contains no claims of laboratory execution.
