@@ -1,0 +1,13 @@
+model Prices { case 16 }
+read left = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read right = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read mid = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read tag = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read hit = other(left,right)
+read jump = other(tag,change(hit,mid))
+read swap = other(tag,other(change(other(left,mid),other(right,mid)),mid))
+prove build([left,right,mid,tag],[right,left,tag,hit],0)
+refute build([left,right,mid,tag],[right,left,jump,hit],0)
+prove build([left,right,mid,tag],[right,left,jump,hit],1)
+refute build([left,right,mid,tag],[right,left,swap,hit],0)
+prove build([left,right,mid,tag],[right,left,swap,hit],1)
