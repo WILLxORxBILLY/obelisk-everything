@@ -20,8 +20,10 @@ python3 -I canonical/tools/explore.py trace 31
 
 The run regenerates the [native program](canonical/composition/composition.obl) and its [32 case receipts](canonical/composition/receipt.json). Eight offers lead to writes. Two [closed port loop constructions](canonical/COMPOSITION.md#the-same-turn-from-closed-port-loops) give the receiver’s transition modulo two. The archived Rust engine finds two cases with the same record and different answers, synthesizes a repair using one additional bit, and derives three classes for reversible reuse. The build supplies two missing v8 interfaces through a documented substitute.
 
+Compare [three experiments on those same cases](canonical/COMPOSITION.md#three-experiments-on-the-same-cases). The compiled states encode a two-element order. The readout and independent redraw experiments make their additional assumptions explicit.
+
 For the [109-return experiment](canonical/registry/THEOREMS.md#u26), run `python3 -I canonical/tools/temporal_probes.py`.
 
-Follow [Core XCI through CXXX](canonical/CONTINUATIONS.md), the [J8 orbit check](canonical/registry/THEOREMS.md#u31) and earlier concordance results in the [claim registry](canonical/registry/THEOREMS.md). For a guided lookup by claim or research branch, see [Explore the registry](canonical/EXPLORE.md). The [audit](canonical/AUDIT.md) records the latest reviewed sources and remaining gaps.
+Follow [Core XCI through CXXXIII](canonical/CONTINUATIONS.md), the [J8 orbit check](canonical/registry/THEOREMS.md#u31) and earlier concordance results in the [claim registry](canonical/registry/THEOREMS.md). For a guided lookup by claim or research branch, see [Explore the registry](canonical/EXPLORE.md). The [audit](canonical/AUDIT.md) records the latest reviewed sources and remaining gaps.
 
 For new work, start with [historical definitions and evaluator differences](canonical/FOUNDATION-REVIEW.md), [controllers and receiver access](canonical/RECEIVERS.md) or [recovering a Lean project](canonical/MODULES.md).

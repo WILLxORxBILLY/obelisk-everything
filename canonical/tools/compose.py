@@ -396,6 +396,67 @@ def spectral_records(rows):
                 scope='Assume coherent uniform cases. The chosen generator resolves exactly the named blocks.')
 
 
+def observation_laws(rows, guard):
+    """CXXXI–III on the same 32 preparations, with distinct added laws."""
+    from collections import Counter
+
+    # CXXXII. Failures of the pair tests activate the top and bottom.
+    ideals, sizes, grades = {}, Counter(), Counter()
+    fixed, redraw = Counter(), Counter()
+    for r in rows:
+        h, k = divmod(r['profile'], 2)
+        ideal = (1 - (h & k), 1 - h)
+        require(ideals.setdefault(ideal, r['quotient']) == r['quotient'], 'ideal class')
+        sizes[ideal] += 1
+        grades[r['grade']] += 1
+        fixed[r['next_grade']] += 1
+    require(len(set(ideals.values())) == 3 and sizes == {(1,1):24, (1,0):6, (0,0):2},
+            'failure law')
+    # CXXXIII. Use native p0 and p1 comparison columns. The sum actor
+    # has the XOR comparison by bilinearity on this four-grade plane.
+    def step(actor, target):
+        hit = ((actor & 1) & guard['hit'][target]) ^ ((actor >> 1) & guard['paid'][target])
+        return target ^ (actor if hit else 0)
+
+    require(all(step(1,r['grade']) == r['next_grade'] for r in rows), 'fixed actor')
+    for a, x in product(grades, repeat=2):
+        redraw[step(a,x)] += grades[a] * grades[x]
+    def counts(table):
+        return [table[x] for x in range(4)]
+    require(counts(grades) == [18,6,2,6] and counts(fixed) == [18,6,6,2]
+            and counts(redraw) == [576,168,112,168], 'redraw weights')
+    # CXXXI. Four noisy public characters and one unreported input bit.
+    # Store integer amplitudes with one common denominator 25 sqrt(2).
+    labels = [sum(b << j for j,b in enumerate(r['characters'])) + 16*r['preparation']
+              for r in rows]
+    require(sorted(labels) == list(CASES), 'flag coordinates')
+    def sign(a,x):
+        return (-1)**((a & x).bit_count() % 2)
+
+    columns = {}
+    for x in labels:
+        amplitudes = [1 << (4 - ((x ^ g) & 15).bit_count()) for g in CASES]
+        columns[x] = [sign(g,x)*amplitudes[g] for g in CASES]
+        for g in range(16):
+            weight = columns[x][g]**2 + columns[x][g+16]**2
+            require(weight == 2*4**(4 - ((x ^ g) & 15).bit_count()), 'report calibration')
+    for x,y in product(labels, repeat=2):
+        products = [a*b for a,b in zip(columns[x], columns[y], strict=True)]
+        require(sum(products) == 1250 * (x == y), 'flag completeness')
+        shift = x ^ y
+        score = sum(sign(g,shift)*v for g,v in enumerate(products))
+        d = (shift & 15).bit_count()
+        require(score == sum(map(abs,products)) == 2*4**d*5**(4-d), 'flag affinity')
+        if shift == 16:
+            # With the private bit erased, each report cancels separately.
+            require(all(products[g]+products[g+16] == 0 for g in range(16)), 'forgotten flag')
+    return dict(ideal_counts={str(a)+str(b):sizes[a,b] for a,b in sorted(sizes)},
+                initial_over_32=counts(grades), fixed_over_32=counts(fixed),
+                redraw_over_1024=counts(redraw), public_reports=16, private_symbols=2,
+                checked_column_pairs=len(columns)**2, hidden_shift_score=[1,0],
+                scope='Uniform cases. Redraw and calibrated measurement are separate supplied experiments.')
+
+
 def compute(records):
     execution = execution_join.run(records)
     geometry = geo.run(records)
@@ -427,7 +488,8 @@ def compute(records):
         rejected.append(['transposed shear', str(exc)])
     else:
         raise ValueError('accepted wrong loop orientation')
-    receipt = dict(schema=1, loops=loops, nappe_shifts=nappe_turns(), spectral=spectral_records(rows), execution=execution, geometry=geometry, annulus=annulus,
+    receipt = dict(schema=1, laws=observation_laws(rows, records['guarded.obl']['values']),
+                   loops=loops, nappe_shifts=nappe_turns(), spectral=spectral_records(rows), execution=execution, geometry=geometry, annulus=annulus,
                    cases=rows, quotient_map=mapping, compiler=result['values']['machine'],
                    judgments=result['judgments'], reversals=flips, corruptions=rejected,
                    annulus_controls=controls, native_program_sha256=hashlib.sha256(source.encode()).hexdigest(),

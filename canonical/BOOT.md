@@ -17,7 +17,7 @@ cmp canonical/composition/composition.obl ../obelisk-replay/composition.obl
 cmp canonical/composition/receipt.json ../obelisk-replay/receipt.json
 ```
 
-The proof imports Guarded from this checkout. The check expects eleven axiom-free reports, two using only propositional extensionality and two using propositional extensionality and quotient soundness. The Lean flag is optional. The receipt flag can be used independently.
+The proof imports Guarded from this checkout. The check expects thirteen axiom-free reports, three using only propositional extensionality and two using propositional extensionality and quotient soundness. The Lean flag is optional. The receipt flag can be used independently.
 
 The boot check also runs [continuous ports and higher fusion](PORTS-AND-FUSION.md) controls on thirteen native banks. These cover the cone, composition, phase, sector, wall and projective-spin readings. It reverses all 449 judgments individually. The separate historical Lean builds are optional.
 

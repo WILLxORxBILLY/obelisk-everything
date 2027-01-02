@@ -75,3 +75,38 @@ For the first three partitions, Walsh orthogonality equates mean F09 defect and 
 4. The next experiment needs a source-bound realization of the coherent quarter and unknown return on this same carrier, with an authenticated preparation sign and recorded accessible memory. Hide the sign, withhold the memory or repeat the slot to reproduce the corresponding failure before accepting a new implementation.
 
 The [closed-loop quaternion calculation](ANNULUS-JOIN.md#closed-loops-on-the-same-signed-carrier) identifies the generated signed basis with the native orbit operators. The [receipt](composition/receipt.json) includes the Rust judgments and machine, rejected reversals, seven damaged-column controls, a transposed-shear control, five annulus controls, case rows and model assumptions. The [audit](AUDIT.md) records the separate corpus review. A successful run covers this composition only.
+## Three experiments on the same cases
+
+The [receipt](composition/receipt.json) records these under `laws`. [The checker](tools/compose.py) takes the character values, preparation, transition and classes from the run. Only the first identification below is independent of the sampling or measurement law.
+
+### The three states are the ideals of a chain
+
+Use the failure of the first pair test as the top activation and the failure of the second as the bottom activation. Downward closure sets the bottom whenever either fails. Read bottom first. The two bits are **(¬(h ∧ k), ¬h)**. They tell us whether the receiver answers zero and whether it is cold.
+
+| Ideal | Class | Answers now and next | Uniform case count |
+|---|---|---|---:|
+| 00 | hot one | 1, 0 | 2 |
+| 10 | hot zero | 0, 1 | 6 |
+| 11 | cold | 0, 0 | 24 |
+
+[Lean](fixture/Composition.lean) proves equality of ideals iff equality of compiled classes and iff equality of the two answers. It also identifies the bits after any number of turns. Thus three ideals require two bits of fixed binary storage. Now weight the 32 preparations uniformly. Each pair fails with probability 3/4 independently, as the two pairs use disjoint coordinates of a full binary cube. [F03 and CXXXII](CONTINUATIONS.md#historical-questions-on-the-compiled-cases) give entropy **(1 + 1/4) h₂(3/4)** bits, about 1.014. The top bit always costs its binary entropy. The bottom is free to vary only when the top is off. This distribution is for the initial cases. A fixed turn swaps the counts of the two hot classes.
+
+### One private bit for the preparation coordinate
+
+Keep all five binary coordinates x, including the preparation bit. Supply a separate [S12 experiment](registry/THEOREMS.md#b55) in which the four characters pass through independent crossover at 1/5. The 16 public reports g omit preparation. Ask any binary shift after the measurement. The minimum private alphabet for simultaneous saturation in [CXXXI](registry/THEOREMS.md#c131) has **two symbols** here.
+
+For private bit b use the row indexed by a = (g,b). Its amplitude at x is (−1) to the binary dot product a·x times 2 to the number of matching public coordinates, divided by 25√2. This is a product of four tilted bases and a two-point character basis. Its columns are orthonormal. Squaring and summing over b gives the required crossover law. Answer a shift s by the sign of a·s. Every product now has positive sign, giving affinity (4/5) to the number of changed public coordinates. The replay checks calibration and all 1,024 ordered column pairs with integer numerators. For a shift changing only preparation, forgetting b reduces the score from one to zero.
+
+For minimality, saturation and strict positivity force one character per active accessible flag by CXXXI. Even if several unobserved rows share a flag, they must be proportional because the requested shifts generate the domain. Completeness has rank 32. Sixteen reports with one symbol each can supply rank at most 16. Two suffice by the construction. This bit pays for the specified readout. The compiler’s extra bit for reversible reuse answers a different question.
+
+### Fixed turn and independent redraw disagree
+
+Use the four grades in the order zero, p0, p1, p0+p1. The native comparison columns with p0 and p1 give the sum actor’s comparison by XOR. The checker verifies the p0 action against every actual successor. For the alternative [U1 experiment](registry/THEOREMS.md#b57) it weights each ordered pair of grades by the product of the two initial counts.
+
+| Experiment | Zero | p0 | p1 | p0+p1 | Denominator |
+|---|---:|---:|---:|---:|---:|
+| Initial | 18 | 6 | 2 | 6 | 32 |
+| One native p0 turn | 18 | 6 | 6 | 2 | 32 |
+| Redraw both inputs independently | 576 | 168 | 112 | 168 | 1,024 |
+
+The fixed turn has period two. Redraw preserves zero mass 9/16, while the other three grades start with conditional masses 3/7, 1/7, 3/7. [CXXXIII](registry/THEOREMS.md#c133) gives the all-time contraction bound 13/16 and local factor 9/16 including zero actors. The initial nonzero minimum gives θ = 3/7, so the conditional bound before adding zero actors is 4/7. Substituting one law for the other would predict mixing for a permutation that just swaps two grades.

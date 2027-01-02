@@ -69,7 +69,10 @@ def sample_tables():
                  'core-cxxvii-quaternion-port-loop-annulus/replay',
                  'core-cxxviii-uniform-physical-tail-certificate/replay',
                  'core-cxxix-relative-reset-certificate/replay',
-                 'core-cxxx-nappe-resolvability/replay'):
+                 'core-cxxx-nappe-resolvability/replay',
+                 'core-cxxxi-s12-minimum-classical-flag/replay',
+                 'core-cxxxii-biased-activation-width/replay',
+                 'core-cxxxiii-native-markov-redraw-rate/replay'):
         with tempfile.TemporaryDirectory() as tmp:
             program = git('cat-file', 'blob', pins[name+'.py']['blob'])
             extension = '.out' if name+'.out' in pins else '.txt'

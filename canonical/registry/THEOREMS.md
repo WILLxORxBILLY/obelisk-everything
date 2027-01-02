@@ -10911,3 +10911,93 @@ Four finite sector families, four tolerances and the pure two-qubit Bell prepara
 Exact spectral tests achieve the rank cap and reject one fewer when possible. The hidden nappe example has input rank one and output I₄/4.
 
 Depends on [C130](#c130).
+
+## B55
+
+**historical-S12** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8de022d471f67a481a2bd96e3844c7040e960a61/20261222-repo-obelisk-research-20261220/programs/S12.md) · Fixed classical reports and recoverable pair coherence
+
+Even eight-bit inputs, delayed weight-two query, calibrated product crossover at one fifth, accessible classical flags.
+
+The tilted product basis attains 16/25 with the public report and zero output qubits. The flat-affine optimum 13148/78125 imposes a writer restriction. Seven private bits suffice for arbitrary public laws.
+
+Depends on [B53](#b53), [W09](#w09).
+
+## B56
+
+**historical-F03** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8de022d471f67a481a2bd96e3844c7040e960a61/20261222-repo-obelisk-research-20261220/programs/F03.md) · Sharp entropy bounds at fixed binary encoding width
+
+Finite poset with independent fair activations, ideal record and optimal affine width d at least one.
+
+With d points the minimum in bits is min over b of b+(d−b)/2^b. Allowing more points at width d gives the different minimum 2−2^(1−2^(d−1)).
+
+Depends on [B53](#b53).
+
+## C131
+
+**Core-CXXXI, s12-private-flags** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d79cd021435288ed423015be75f2c250a2295bff/new/joint-acquisition-frontier/core-concordance-v1/core-cxxxi-s12-minimum-classical-flag/README.md) · Exact attainment theorem and sharp critical exponential accounting
+
+Strictly positive calibrated reports on the full binary rank r space, scalar Kraus rows, accessible private flags and generating shifts with simultaneous affinity saturation.
+
+Every active row is a character times a fixed phase and the square root of its weighted report law. Completeness gives the weighted off-diagonal equations. Minimum worst support per report gives the private alphabet. For independent uniform public ell-bit reports it equals 2^max(r−ell,0).
+
+Depends on [B55](#b55), [C121](#c121).
+
+## G97
+
+**flag-controls** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d79cd021435288ed423015be75f2c250a2295bff/new/joint-acquisition-frontier/core-concordance-v1/core-cxxxi-s12-minimum-classical-flag/replay.py) · Character mass and calibrated column products
+
+Uniform public reports in ranks one through seven and the even-sector crossover at one fifth in two through six coordinates.
+
+All 49 public alphabet tests give uniform character mass. The tilted product sums give the identity on each tested even sector.
+
+Depends on [C131](#c131).
+
+## C132
+
+**Core-CXXXII, biased-activation-width** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d79cd021435288ed423015be75f2c250a2295bff/new/joint-acquisition-frontier/core-concordance-v1/core-cxxxii-biased-activation-width/README.md) · Signed difference criterion, biased entropy and fixed width
+
+Finite partial order with independent activation p strictly between zero and one, q=1−p, affine injectivity on the ideal record and arbitrary decoding.
+
+The kernel must avoid every nonempty order-convex difference. Entropy divided by binary entropy is the sum of q to the strict upper count. At width equal to size n the minimum is min over b of b+(n−b)q^b. At unrestricted size and width three it is min of 1+2q and 1+q+q²+q³. The sufficient chain bound covers small p at any fixed width.
+
+Depends on [B56](#b56).
+
+## G98
+
+**order-controls** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d79cd021435288ed423015be75f2c250a2295bff/new/joint-acquisition-frontier/core-concordance-v1/core-cxxxii-biased-activation-width/replay.py) · Ideal differences and linear kernel search
+
+All topologically numbered posets through size five and q in {1/5,1/2,4/5,9/10}.
+
+Full affine width agrees with height at most two and the rational lower envelope is attained at every tested size and bias.
+
+Depends on [C132](#c132).
+
+## B57
+
+**historical-U1-redraw** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8de022d471f67a481a2bd96e3844c7040e960a61/20261222-repo-obelisk-research-20261220/programs/U1.md) · Independent redraw on countable quandles
+
+Both arguments drawn independently from the same current law. Eventual actors generate the orbit partition.
+
+The program reports asymptotic uniformity on finite positive-mass orbits and vanishing largest atoms on infinite ones. The countable extension needs its own review.
+
+Depends on [B53](#b53).
+
+## C133
+
+**Core-CXXXIII, redraw-rate** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/7587cbc09a39da85743e98c3ee8d48b8274869af/new/joint-acquisition-frontier/core-concordance-v1/core-cxxxiii-native-markov-redraw-rate/README.md) · All-time exact contraction and local rate
+
+Nondegenerate binary alternating bank of size M=4^n, independent current-law redraw and full support on K=M−1 nonzero grades with initial minimum mass m.
+
+Distance to uniform in Euclidean norm contracts by at most 1−Km(1−λ) per step. The sharp local factor λ is zero at n=1 and (M/2−1+2^(n−1))/K otherwise. Preserved zero mass w adds laziness, replacing a factor f by w+(1−w)f.
+
+Depends on [B57](#b57), [G02](#g02), [N45](#n45).
+
+## G99
+
+**redraw-controls** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/7587cbc09a39da85743e98c3ee8d48b8274869af/new/joint-acquisition-frontier/core-concordance-v1/core-cxxxiii-native-markov-redraw-rate/replay.py) · Integer comparison matrices
+
+Full nonzero symplectic banks of ranks two through ten in steps of two.
+
+The positive comparison matrix squares to M/4 times identity plus M/4 times the all-ones matrix. Explicit turn counts agree through rank six.
+
+Depends on [C133](#c133).

@@ -54,6 +54,33 @@
     "check": "tools/compose.py"
   },
   {
+    "step": "encode failures",
+    "after": ["compile"],
+    "kind": "Lean equivalence",
+    "sources": ["B56", "C132", "G98"],
+    "fields": ["profile", "phase", "quotient"],
+    "premise": "The top activation is failure of the first test. The initial entropy uses a uniform case law.",
+    "check": "fixture/Composition.lean"
+  },
+  {
+    "step": "read a delayed shift",
+    "after": ["calibrate"],
+    "kind": "conditional measurement",
+    "sources": ["B55", "C131", "G97"],
+    "fields": ["characters", "preparation"],
+    "premise": "Add crossover of one fifth on the four public coordinates. One private bit suffices for every delayed shift.",
+    "check": "tools/compose.py"
+  },
+  {
+    "step": "compare redraw",
+    "after": ["compile", "transport"],
+    "kind": "alternative dynamics",
+    "sources": ["B57", "C133", "G99"],
+    "fields": ["grade", "next_grade"],
+    "premise": "Replace the fixed actor by independent samples of actor and target from the current grade distribution.",
+    "check": "tools/compose.py"
+  },
+  {
     "step": "vary access",
     "after": ["decode", "pinch"],
     "kind": "scope comparison",

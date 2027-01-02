@@ -92,8 +92,8 @@ def proof_check():
                 cwd=tmp, env=dict(os.environ, LEAN_PATH=tmp), text=True)
             if unit == "Composition":
                 lines = [s for s in report.splitlines() if s.startswith("'Composition.")]
-                if (len(lines) != 15 or sum(s.endswith("does not depend on any axioms") for s in lines) != 11
-                        or sum(s.endswith("depends on axioms: [propext]") for s in lines) != 2
+                if (len(lines) != 18 or sum(s.endswith("does not depend on any axioms") for s in lines) != 13
+                        or sum(s.endswith("depends on axioms: [propext]") for s in lines) != 3
                         or sum(s.endswith("depends on axioms: [propext, Quot.sound]") for s in lines) != 2):
                     raise ValueError("Unexpected Composition axiom report")
                 print(report, end="")

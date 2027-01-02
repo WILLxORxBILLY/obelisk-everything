@@ -110,6 +110,32 @@ theorem threeNecessary {α : Type} (encode : Bits → α) (read : α → Bool ×
     rw [correct, correct] at result
     cases result
 
+/-- Down-closure in the two-element chain. The inputs are failures of
+    the two pair tests, with failure of the first at the top. -/
+def failureIdeal (s : Bits) : Bool × Bool := ((!s.live || !s.hit), !s.hit)
+
+theorem idealIffClass (s t : Bits) :
+    failureIdeal s = failureIdeal t ↔ classify s = classify t := by
+  obtain ⟨h, k⟩ := s
+  obtain ⟨j, l⟩ := t
+  cases h <;> cases k <;> cases j <;> cases l <;> decide
+
+theorem idealIffTrace (s t : Bits) :
+    failureIdeal s = failureIdeal t ↔ traceTwo s = traceTwo t :=
+  (idealIffClass s t).trans (classIffTrace s t)
+
+theorem idealAtTurn (s : Bits) (n : Nat) :
+    failureIdeal (iterate turn n s) =
+      (!(classPhase (iterate classTurn n (classify s))), !s.hit) := by
+  rw [← classIterate, classReads, ← invariantHit s n]
+  generalize iterate turn n s = x
+  obtain ⟨h, k⟩ := x
+  cases h <;> cases k <;> decide
+
+#print axioms idealIffClass
+#print axioms idealIffTrace
+#print axioms idealAtTurn
+
 def sector (phaseValue xMinus : Bool) : Bool := phaseValue ^^ xMinus
 
 theorem decode (phaseValue xMinus s : Bool)
