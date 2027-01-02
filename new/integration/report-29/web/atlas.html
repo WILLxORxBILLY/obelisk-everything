@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One frame · Integration 29</title>
+<style>
+:root{--ink:#102d40;--dim:#446172;--rule:#bbcfd3;--blue:#066ca5;--green:#007464;--amber:#b34511;--mint:#58e5c0;--peach:#ffab73}*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;color:var(--ink);background:#cfdbdb;margin:0;line-height:1.54;font-size:16px;font-variant-numeric:tabular-nums}
+nav{position:sticky;top:0;z-index:4;background:#071e2c;display:flex;justify-content:center;flex-wrap:wrap;gap:5px 26px;padding:13px}
+nav a{font-weight:600;color:#a1efe5;text-decoration:none;font-size:14px}a:focus-visible,button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #ca9e31}
+article{max-width:1250px;margin:16px auto 30px;padding:34px 44px;background:#fcfdf9;scroll-margin-top:80px;box-shadow:0 6px 24px #112f3922}
+article.dark{--ink:#f2faf5;--dim:#b2cdd7;--rule:#31546b;--green:#58e5c0;--blue:#85ceff;--amber:#ffab73;color:var(--ink);background:#0b2434}
+header,footer,.line,.cap{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header,.cap,footer,.mono,output{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.03em}
+header,.cap{color:var(--green);text-transform:uppercase;letter-spacing:.085em}header{border-bottom:1px solid var(--rule);padding-bottom:13px}footer{border-top:1px solid var(--rule);color:var(--dim);padding-top:15px;margin-top:19px}
+h1,h2,h3,p{margin:0}h1,h2{font-size:clamp(29px,4.2vw,50px);line-height:1.1;letter-spacing:-.048em;font-weight:650;margin:20px 0 10px}
+h3{font-size:18px;font-weight:660;margin:0 0 9px}p{color:var(--dim);max-width:93ch}h1+p,h2+p{font-size:18px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:27px;margin:12px 0 20px}.half{grid-template-columns:1fr 1fr}.grid>*{min-width:0}
+.panel{border-top:1px solid var(--rule);padding-top:14px}.inset{padding:13px 16px;background:#678ea614;border-radius:7px}.stack{display:grid;gap:14px;align-content:start}
+button,select{color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:5px;font:600 14px system-ui;padding:7px 10px;cursor:pointer}
+option{background:#fff;color:#132f45}button:hover,button.on{background:var(--green);color:#fff}
+.dark button:hover,.dark button.on{color:#0a2737}label{font-size:14px;color:var(--dim);font-weight:580}input{accent-color:var(--green)}input[type=range]{width:100%;cursor:pointer}
+.wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}strong{color:var(--ink)}.hl{color:var(--green)}.warn{color:var(--amber)}.sky{color:var(--blue)}
+.big{font-size:clamp(20px,2.5vw,33px);line-height:1.15;letter-spacing:-.035em;font-weight:650;overflow-wrap:anywhere}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric{border-left:2px solid var(--rule);padding-left:13px}
+small,.note{display:block;font-size:14px;line-height:1.46;color:var(--dim);margin-top:6px}
+figure{margin:0;min-width:0}figcaption{font-size:13px;color:var(--dim)}svg,canvas{display:block;width:100%;height:auto;overflow:hidden}svg text{fill:var(--dim);font:14px system-ui}svg .v{font:600 15px monospace;fill:var(--ink)}canvas{touch-action:none;cursor:grab}
+.band{display:flex;height:15px;gap:2px;margin:10px 0}.band i{display:block;min-width:1px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}
+th,td{border-bottom:1px solid var(--rule);padding:8px 4px}th{color:var(--dim);font-weight:550}td:first-child,th:first-child{text-align:left}
+.strip{padding:14px 0;border-block:1px solid var(--rule);margin:10px 0 20px}
+.key{font-size:13px;font-weight:620}#proof{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;gap:16px}#proof div{border-top:2px solid var(--green);padding:10px 0}#proof b{font-size:15px}
+@media(max-width:820px){article{padding:24px 19px;margin-top:0}.grid{grid-template-columns:1fr;gap:20px}.metrics{grid-template-columns:1fr 1fr}.metric:last-child{grid-column:span 2}.note,small{font-size:13px}#proof{grid-template-columns:1fr 1fr}nav{padding:8px;gap:4px 12px}nav a{font-size:12px}.big{font-size:23px}h1+p,h2+p{font-size:16px}select{max-width:100%}.metric{padding-left:9px}header,footer{font-size:11px}.grid figure{overflow:hidden}}
+@media print{nav{display:none}article{break-before:page;box-shadow:none}*{print-color-adjust:exact}}
+</style></head>
+<body><nav><a href="#panel">01 · Common frame</a><a href="#rates">02 · Price frontier</a><a href="#lift">03 · Writer</a><a href="#depth">04 · Rigidity</a></nav>
+<main>
+<article class="dark" id="panel">
+<header><span>Obelisk / Integration 29</span><span>01 &nbsp; Charged comparison atlas</span></header>
+<h1>One frame, two occupied ports</h1>
+<p>Write two odd grades. Move both with the same turn. At the stop, compare their difference to a late target. The signed distance can change while the return probability stays fixed.</p>
+<div class="grid"><div class="stack"><figure class="panel">
+<div class="cap"><span>120 generated readers</span><span>Drag to rotate</span></div>
+<canvas id="cloud" width="1230" height="695" tabindex="0" aria-label="Rotatable scatterplot in mask coordinates. Arrow keys rotate."></canvas>
+<div class="line key"><span class="hl">● Agree</span><span class="warn">● Disagree</span><span class="sky">◎ Focus &amp; its 56 edges</span><button id="view">Reset view</button></div>
+<figcaption>Coordinates are the three mask blocks of 3, 3 and 2 bits, spaced for inspection. Lines show actual positive comparisons to the focused reader. Distances on screen have no metric meaning.</figcaption>
+</figure><div class="line"><label>Focus <select id="reader"></select></label><output id="path"></output></div></div>
+<div class="stack panel">
+<div class="line"><label>Left <select id="left"></select></label><label>Right <select id="right"></select></label><label>Target z <select id="z"></select></label></div>
+<div class="wrap"><button id="odd">Odd</button><button id="even">Even</button><button id="equal">Coincidence</button><button id="twin">Same distance twin</button></div>
+<div><div class="cap">Issue an original F18 turn</div><div class="wrap" style="margin-top:8px" id="turns"></div>
+<label><input id="detach" type="checkbox"> Move the left port alone · adversary</label></div>
+<div class="inset"><div class="cap" id="source"></div><div class="big" style="margin:9px 0" id="difference"></div><div id="trace" class="note"></div></div>
+<div><div class="cap">Joint stop · denominator 225</div><div class="band" id="bar"></div><div id="law"></div></div>
+<div class="note" id="wrong"></div>
+</div></div>
+<div class="metrics strip"><div class="metric"><div class="big">8 → 20 → 68 → 120</div><small>Retained actors by production depth</small></div><div class="metric"><div class="big">14,400 → 256</div><small>Ordered writes into all future profiles</small></div><div class="metric"><div class="big">1 · 120 · 135</div><small>Profile counts at distance 0, 56 and 64</small></div></div>
+<div class="grid half"><div><div class="cap"><span>Entropy 48 · repaired cycle</span><output id="tourtext"></output></div><input id="tour" aria-label="Position in reader tour" type="range" min="0" max="119" value="0"><div id="tourstrip" class="band" style="gap:1px"></div></div><div><strong id="moving"></strong><small>Orange marks eight parity-preserving turns. The original-axis optimum is 1/196. The repaired tour minimizes the worst squared return at 1/225.</small></div></div>
+<footer><span>Native production · 7,140 pair trials · 112 new profiles</span><span>§29.1 &nbsp; / &nbsp; counts before probabilities</span></footer>
+</article>
+<article id="rates">
+<header><span>Obelisk / Integration 29</span><span>02 &nbsp; Exact rates</span></header>
+<h2>Where integer lists cost more</h2>
+<p>Every true match must return. Limit the false return on every distinct grade. Both devices must reproduce the same signed agreement on the same trial.</p>
+<div class="line strip"><div class="wrap"><button id="native">Charged calibration</button><button id="peak">Largest gap</button><button id="tie">Upper tie</button></div><label><input type="checkbox" id="vertex" checked> Read destination · hide predecessor</label></div>
+<div class="grid"><div><figure><div class="cap">Persistent bits per write</div><div id="curve"></div></figure><figure><div class="cap">Classical excess · millibits per write</div><div id="gap"></div></figure></div>
+<div class="stack"><label>Effective number of candidates s = 1 + 255c <input id="s" type="range" min="2" max="3" step="any" value="2.13333333333333"></label><div class="line"><output id="parameter"></output><output id="cap"></output></div>
+<div class="inset"><div class="cap">Permutation memory</div><div class="big warn" id="cr"></div><small>Whole lists of size two or three, with a paid selector.</small></div>
+<div class="inset"><div class="cap">Unitary memory</div><div class="big sky" id="qr"></div><small>Overlapping subspaces with a common terminal read.</small></div>
+<div class="panel"><div class="cap">Gap in bits per write</div><div class="big hl" id="excess"></div><p class="note" id="hint"></p></div>
+<div><div class="cap">Classical selector · first 30 writes</div><div id="plan" class="band"></div><div class="line key"><span class="sky">Two candidates</span><span class="warn">Three candidates</span></div><small>One possible schedule. A charged initial offset gives exact marginals for every arrival time.</small></div>
+</div></div>
+<footer><span>False cap c ∈ [1/255, 2/255] · logarithms base 2</span><span>§29.2 &nbsp; / &nbsp; asymptotic · exact stop</span></footer>
+</article>
+<article id="lift" class="dark">
+<header><span>Obelisk / Integration 29</span><span>03 &nbsp; Exact construction</span></header>
+<h2>Keep the entire output in range</h2>
+<p>A spectral construction sets the subspace sizes. A separate reversible writer protects their supports. Test what fails when its correction would require negative probabilities.</p>
+<div class="grid half">
+<div class="stack panel"><div class="line"><h3>Rational frame lift</h3><label>Sum <select id="frame"></select></label></div>
+<figure><div id="blocks"></div><figcaption>First nine block rows. Tile width gives that column’s squared weight in the row. Twin columns cross adjacent rows with opposite phases. Every row has total weight s.</figcaption></figure>
+<div class="inset" id="frameStats"></div>
+<small>The four-square construction replaces each scalar by a rational 4 × 4 block. These are local factorization dimensions. The charged point also has a direct 120-coordinate realization.</small>
+</div>
+<div class="stack panel"><div class="line"><h3>Correction control</h3><button id="sign">Remove signs</button></div>
+<figure><div id="correction"></div><figcaption>Each bar shows an outward bound on the largest entry error, in parts per million, for one of 30 prefixes. Orange indicates a failed positivity test on the correction matrix.</figcaption></figure>
+<div class="inset" id="ablation"></div>
+<small>This independent three-dimensional example checks two noncommuting rank-two projections. It uses 512 installed schedules and eight correction branches. The exact positivity checks use integer determinants.</small>
+</div></div>
+<div class="strip" id="proof"><div><b>1 · Embed</b><small>Map every input into the prescribed range and a charged index.</small></div><div><b>2 · Mix</b><small>Average over an internal finite list of signed permutations.</small></div><div><b>3 · Repair</b><small>One branch stores a short word for an exact residual state.</small></div><div><b>4 · Stop</b><small>Decode the current block once. No earlier memory is discarded.</small></div></div>
+<footer><span>Two independent finite controls · frame and writer</span><span>§§29.3–4 &nbsp; / &nbsp; support and positivity</span></footer>
+</article>
+<article id="depth">
+<header><span>Obelisk / Integration 29</span><span>04 &nbsp; Causal constraints</span></header>
+<h2>Equality forces a frame at every depth</h2><p>At the squared-contrast calibration, every optimal quantum machine has nested reachable spans. The first frame in each destination sector spans 120 dimensions and survives in every later layer.</p>
+<div class="grid"><div class="stack panel">
+<div class="line"><label>Write horizon <output id="t"></output></label><label><input type="checkbox" id="guard" checked> Hidden origin</label></div>
+<input id="horizon" type="range" min="1" max="24" value="5" aria-label="Write horizon">
+<figure><svg viewBox="0 0 570 112" role="img" aria-label="For a common command to either destination, the old vertex zero loads the difference, vertex one applies the guard."><defs><marker id="m" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path fill="#477080" d="M0,0 L0,6 L8,3 Z"/></marker></defs>
+<g stroke="#477080" stroke-width="1.7" fill="none" marker-end="url(#m)"><path d="M42 25 H201"/><path d="M42 86 H201"/><path d="M320 25 L403 51"/><path d="M320 86 L403 60"/><path d="M447 55 H541"/></g>
+<g fill="#e3efee" stroke="#508887"><circle cx="24" cy="25" r="17"/><circle cx="24" cy="86" r="17"/><rect x="205" y="8" width="115" height="34" rx="5"/><rect x="205" y="69" width="115" height="34" rx="5"/><circle cx="427" cy="55" r="19"/></g>
+<g text-anchor="middle"><text class="v" x="24" y="30">0</text><text class="v" x="24" y="91">1</text><text x="121" y="18">same write</text><text x="121" y="79">same write</text><text class="v" x="262" y="30">x = u ⊕ v</text><text class="v" x="262" y="91">Tᵦ x</text><text class="v" x="427" y="60">j</text><text x="498" y="44">stop</text><text x="428" y="98">read destination</text></g></svg><figcaption>Guarded game only. The late test receives neither incoming path nor write label.</figcaption></figure><div id="depthplot"></div><div class="note">Under diagnostic commands the sharp return projector has rank bᵗ⁻¹ in a bᵗ-dimensional span. The future test at each depth is the restriction of the same projector.</div>
+</div><div class="stack panel"><label>Extra independent sharp input <select id="payload"><option value="1">None</option><option value="16">Rank-eight Clifford · 16</option><option value="425">Aligned · 425</option><option value="7680">Intermediate · 7,680</option><option value="10920">All odd · 10,920</option></select></label>
+<div class="inset"><div class="cap">Exact joint quantum dimension</div><div class="big hl" id="total"></div><small id="formula"></small></div>
+<div><h3>Which actors give a silent cover?</h3><div id="guardtest" class="wrap"><button id="seeds">Eight installed axes</button><button id="three">1, 2 and 3</button></div><p id="guardnote" class="note"></p></div>
+<div class="panel"><h3>Independent six-coordinate control</h3><div id="reducer"></div></div></div></div>
+<div class="metrics strip"><div class="metric"><div class="big">28 / 28</div><small>Native claims and individual negative controls</small></div><div class="metric"><div class="big">9 / 9</div><small>Individually reversed Lean claims rejected</small></div><div class="metric"><div class="big">65,536</div><small>Integer checks of the joint decision table</small></div></div>
+<footer><span>Sharp input prices require full access and transported algebra</span><span>§29.5 &nbsp; / &nbsp; exact horizon</span></footer>
+</article></main>
+<script>const data=@@DATA@@;</script><script>@@JS@@</script></body></html>

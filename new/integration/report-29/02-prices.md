@@ -44,7 +44,7 @@ $$
 By relative entropy data processing for that binary measurement,
 $D_2(\rho_x\Vert\rho)\ge\log_2(N/s)$. Average in $x$ and telescope to obtain
 $$
- \log_2 D_T\ge S(M_{\rm initial})+T(\nu+\log_2(N/s)).
+ \log_2 D_T\ge S(M_{\mathrm{initial}})+T(\nu+\log_2(N/s)).
 $$
 This is stronger than a packing bound on a chosen collection of pure states.
 

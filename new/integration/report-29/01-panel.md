@@ -32,9 +32,9 @@ One version has no vertex. A write replaces the current pair. Between writes any
 
 The stop accepts a freely chosen pair $w,t$ once. Set $d=x+z$ in the current chart. Supply a uniform common comparison index $a\in A$ as the definition of the **law** of agreement. The bit of disagreement is the XOR of its four comparisons. The index is not an additional output, input, shared coin or free stored register. Only the distribution is required. Asking for a correlation with an independently held index is a different contract. The reference law is equivalently given by these three exclusive outcomes
 $$
- \Pr(\text{return})=p_d,\quad
- \Pr(\text{other agreement})=m_d-p_d,\quad
- \Pr(\text{disagree})=1-m_d,\qquad m_d=1-D(d)/120 .
+ \begin{aligned}\Pr(\text{return})&=p_d,\\
+ \Pr(\text{other agreement})&=m_d-p_d,\\
+ \Pr(\text{disagree})&=1-m_d,\end{aligned}\qquad m_d=1-D(d)/120 .
 $$
 A return indicates a proposed coincidence of the two differences. It is always required on zero. For $d\ne0$ require $p_d\le c$. The adversary chooses every write, transport and late pair. The exact frontier below even attains $p_d=c$ for each nonzero $d$. The distinguished calibration is
 $$

@@ -34,7 +34,7 @@ $$
 the union bound and Hoeffding leave positive probability that every entry of every prefix average is within $\delta$ in both components. A list exists with $L$ polynomial in $m,B$ for fixed family. Use its indices as an **internal uniform seed**, with a separate register per alternative. For rational data the list can be found by exhaustive testing of rational inequalities (round $L$ up conservatively). With output $\omega_w$ for a prefix word $w$ this gives
 $$
  \operatorname{supp}\omega_w\subseteq\operatorname{ran}P_x,\qquad
- \|\omega_w-P_x/r\|_{\rm op}\le1/(2rB).
+ \|\omega_w-P_x/r\|_{\mathrm{op}}\le1/(2rB).
 $$
 
 **Exact repair.** The [Report 05 correction](../report-05/01-reset.md) can now be made *within each range*. Divide the horizon into $B$ consecutive blocks with independent work registers. Add a uniform branch among $B$ alternatives. Branch $b$ uses the above writers except that block $b$ stores its input word literally. If the stop falls inside that block, return
