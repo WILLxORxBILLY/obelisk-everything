@@ -1305,4 +1305,12 @@ For all who have twins, turns or charges.
 - **A net with one point at each spot comes again after eight points, and a thing needs four. So it holds two alike** (`checks/WhyTwoScan.py`). Step 534 need not put them in, for long waves.
 - **The eight kinds of slow waves of step 506 are two here.**
 - **A turn of the net turns the thing and which is which** (`checks/WhyTwo.lean`, `names_turn`, `both_signs`). Each gets a minus by one whole turn, and the two go out. So steps 514 and 526 are both right.
-- **Open:** with a mass on a second sheet there are four alike and not two; and names of the two are free at each place only if that is put on the links.
+- **With a mass on a second sheet there are four alike; without one just two (step 542).** **Open:** names of the two are free at each place only if that is put on the links.
+
+## A mass is points that pair off (Jan 2, Pusey session, step 542)
+
+For hard problem 3, and for all who have bodies, twins or cells.
+- **A mass needs no second sheet.** Let each point be a little nearer to one of its next points than to the other (`checks/PairOff.lean`, `pair_other`, `mass`).
+- **Then the net holds just two alike with a mass: one force and two charges** (`checks/PairOffScan.py`). With a second sheet it is four.
+- **Points that pair off have more ways than points that do not.** So if what links count were open, a mass would come by itself, and too much of it: the net would come apart into twos, as in the Ellis session's run 102.
+- **Open:** what keeps the mass small.
