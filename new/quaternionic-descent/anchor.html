@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Physical anchors · Obelisk</title>
+<style>
+:root{--ink:#142d38;--t:#016957;--r:#af3919;--sub:#50666e;--line:#d3dcd6;--wash:#e3f0e8;--warn:#fbe7da;--paper:#fcfbf6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.48 system-ui,sans-serif;background:#f1f2eb}
+header{background:var(--ink);color:var(--paper)}
+.wrap,main{max-width:1120px;margin:auto;padding:clamp(16px,3vw,36px)}
+header .wrap{position:relative;padding-bottom:0}
+h1,h2,p,h3,figure{margin:0}
+h1,h2{font:normal clamp(36px,5vw,62px)/1.06 Georgia,serif;letter-spacing:-.035em}
+h2{font-size:clamp(27px,3.3vw,38px);max-width:910px}
+h3{font-size:1rem}
+header p{max-width:730px;color:#dce8e6;margin:14px 0 24px}
+.eyebrow,small,.tag{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#9edfc8;margin-bottom:15px}
+.eyebrow:before{content:"";border:2px solid #9edfc8;border-radius:50%;width:8px;height:8px;box-shadow:7px 0 #9edfc8;margin-right:8px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+button,select{cursor:pointer;font:inherit;font-weight:600;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:9px 13px}
+button:hover{border-color:var(--t)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d47e30;outline-offset:2px}
+nav button{border-radius:10px 10px 0 0;background:#28434e;color:#e1ebe4;border:none;font-weight:500;display:flex;gap:12px;align-items:center;padding:15px 18px;text-align:left}
+nav button:hover{background:#355865}
+nav button[aria-pressed=true]{background:#f1f2eb;color:var(--ink);font-weight:700}
+nav small{color:#9edfc8}
+nav button[aria-pressed=true] small{color:var(--t)}
+section[hidden]{display:none}
+.lede{margin:10px 0 22px;max-width:865px;color:#384f56}
+.grid{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.55fr);gap:16px;align-items:start}
+article{padding:clamp(15px,2vw,24px);border-radius:14px;border:1px solid var(--line);background:var(--paper);min-width:0}
+.bench{display:grid;gap:22px}
+label span,.label{font-weight:600;display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+output{color:var(--t);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:7px 0 0;accent-color:var(--t);cursor:ew-resize}
+select{width:100%;margin-top:6px}
+small,.tag{color:var(--sub)}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.presets button{font-size:13px;padding:7px 10px}
+.help,figcaption,footer{font-size:.88rem;color:var(--sub)}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.summary>div+div{padding-left:18px;border-left:1px solid var(--line)}
+strong.value{font-size:clamp(24px,3vw,36px);font-weight:650;letter-spacing:-.04em;line-height:1.15;display:block;margin:6px 0;font-variant-numeric:tabular-nums}
+.card{display:grid;gap:18px}
+.chart{display:block;width:100%;height:auto}
+.chart text{font-family:system-ui,sans-serif;fill:var(--sub);font-size:13px}
+.chart .tick{font-size:12px}
+.gridline{stroke:var(--line);stroke-width:1}
+.call{background:var(--wash);padding:14px 16px;border-left:4px solid var(--t);border-radius:0 8px 8px 0}
+.call.bad{background:var(--warn);border-color:var(--r)}
+.math{font:14px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
+details{border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:650;color:var(--t)}
+details p{margin:9px 0 2px}
+a{color:var(--t);text-underline-offset:3px}
+footer{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+footer strong{margin-right:auto}
+.glyphs{width:100%;display:grid;grid-template-columns:repeat(32,1fr);gap:2px;margin:10px 0}
+.glyphs i{display:block;aspect-ratio:1;border-radius:1px;background:#dee4df}
+.glyphs i.on{background:var(--t)}
+@media(max-width:760px){
+.grid{grid-template-columns:1fr}
+nav button{padding:12px 9px;font-size:14px;display:grid;gap:3px}
+nav{gap:4px}.bench{gap:14px}
+.chart text,.chart .tick{font-size:17px}
+.summary>div+div{padding-left:12px}
+small{font-size:11px}
+}
+@media(max-width:380px){.wrap,main{padding:12px}.summary{gap:8px}.help,figcaption{font-size:.83rem}.chart text,.chart .tick{font-size:19px}}
+</style></head>
+<body><header><div class="wrap"><div class="eyebrow">Obelisk · physical occurrence</div>
+<h1>Where does the anchor come from?</h1>
+<p>A substitute can copy every exposed response. Change what can survive the cut, what stays private or which paths remain possible. Each experiment below forces a different conclusion.</p>
+<nav aria-label="Choose an experiment">
+<button data-page="erase" aria-pressed="true"><small>01</small>Erase twice</button>
+<button data-page="retain" aria-pressed="false"><small>02</small>Keep a token</button>
+<button data-page="region" aria-pressed="false"><small>03</small>Remove a region</button>
+</nav></div></header>
+<main>
+<section id="erase">
+<h2>Can a hidden carrier survive two erasures?</h2>
+<p class="lede">An unknown writer receives half of a 16-level Bell pair. Apply secret grade masks at handles A then B on the same specimen. An unknown reader tries to return the state to the isolated Bell referee. Count all extra dimensions through the cut, including side channels.</p>
+<div class="grid">
+<article class="bench">
+<label><span>Mask choices</span><select id="masks"><option value="independent">Independent · 8 + 8 bits</option><option value="reuse">Reuse one · 8 bits</option></select></label>
+<label><span>Bell pass f <output id="fOut"></output></span><input id="f" type="range" min="0" max="256" value="256"></label>
+<label><span>Hidden limit m <output id="mOut"></output></span><input id="m" type="range" min="1" max="31" value="16"></label>
+<div class="presets">
+<button id="equal">Perfect return</button><button id="extra">One spare level</button><button id="edge">Threshold</button><button id="copied">Reuse failure</button>
+</div>
+<p class="help">The score is a population probability in steps of 1/256. The specimen has at most 16m levels. Keep masks private from writer and reader. Allow no actions between the masks and no uncounted bypass.</p>
+</article>
+<article class="card">
+<div class="summary" aria-live="polite">
+<div><small>Required dimension</small><strong class="value" id="need"></strong><div class="help">Minimum forced by the score</div></div>
+<div><small>Factor overlap p</small><strong class="value" id="overlap"></strong><div class="help" id="overtext"></div></div>
+</div>
+<div class="call" id="eraseNote"></div>
+<figure><h3 id="eraseTitle"></h3><svg class="chart" id="egraph" role="img" aria-label="Hidden dimension against Bell pass"></svg><figcaption id="ecap"></figcaption></figure>
+<details open><summary>Why setting reuse fails</summary>
+<p class="help">Control case with A = B and one hidden level. For an unchanged input and ordinary readout, the residual grade is the XOR of the two masks. Each tile is one possible grade, with identity first. Green tiles show possible grades. Only identity returns the Bell pair.</p>
+<div class="glyphs" id="residues" aria-hidden="true"></div><p id="residueNote" class="math"></p>
+</details>
+<details><summary>Read the inequalities</summary>
+<p>Independent erasures require m ≥ ⌈16√f⌉. With m = 1 the first erasure makes the output independent of the input, giving exactly 1/256. Deliberate failure at f = 0 needs two levels. A single transmitted bit, inverted and re-prepared on one wire, suffices. Above 225/256 with m ≤ 16, the extra space must have exactly 16 dimensions and the overlap is bounded below by [1 + (256f − 1)²/255]/256. At f = 1 and 17 ≤ m ≤ 31 the sharp minimum is 257/m².</p>
+<p>Overlap measures agreement of operator algebras. A shared algebra can still be relayed by different microscopic bodies. <a href="ERASE.md">Erasure proof</a></p></details>
+</article></div></section>
+
+<section id="retain" hidden>
+<h2>Write the distinction onto an unmarked body</h2>
+<p class="lede">Prepare a correlation between the 16-level body and a private register. The verifier sacrifices the prior payload and retains every setting needed to compare the return. A substitute may transfer some of this correlation to a spare.</p>
+<div class="grid">
+<article class="bench">
+<label><span>Private classical values <output id="cOut"></output></span><input id="c" type="range" min="1" max="16" value="1"></label>
+<label><span>Private qubits <output id="kOut"></output></span><input id="k" type="range" min="0" max="4" value="4"></label>
+<label><span>Correlation budget <output id="bOut"></output></span><input id="b" type="range" min="0" max="8" step=".05" value="0"></label>
+<label><span>Genuine pass <output id="gOut"></output></span><input id="g" type="range" min="0" max="100" value="100"></label>
+<div class="presets"><button id="oneBit">One bit</button><button id="oneQubit">One qubit</button><button id="full">Full Bell pair</button><button id="leak">Transfer everything</button></div>
+<p class="help">The budget counts bits of mutual information in the presented body and the retained reference. No extra private seed passes between the two stages.</p>
+</article>
+<article class="card">
+<div class="summary" aria-live="polite">
+<div><small>Best false pass</small><strong class="value" id="false"></strong><div class="help">Worst substitute, optimal verifier</div></div>
+<div><small>Imitation threshold</small><strong class="value" id="sat"></strong><div class="help">Correlation sufficient to match genuine pass</div></div>
+</div><div class="call" id="tokenNote"></div>
+<figure><h3>False pass as the information budget grows</h3><svg class="chart" id="tgraph" role="img" aria-label="Worst case substitute pass against correlation budget"></svg><figcaption>Green shows the sharp minimax curve. The dashed line is genuine pass. The substitute can mix transfer with erasure to reach the selected point.</figcaption></figure>
+<div class="math" id="tokenMath"></div>
+<details><summary>How the curve is computed</summary><p>Keep one of c block labels and a quantum register of dimension k. Use r = min(c, 16/k) disjoint blocks, each holding a Bell pair of rank k. Set N = rk². For budget b, find the largest t ≥ 1/N with binary relative entropy D₂(t ‖ 1/N) ≤ b. False pass equals t times genuine pass. An intact swap can preserve all correlation.</p><p><a href="TOKEN.md">Retained token proof</a></p></details>
+</article></div></section>
+<section id="region" hidden>
+<h2>Could the signal have gone around the region?</h2>
+<p class="lede">Remove the proposed region from a causal network. Count the minimum capacity separating the two endpoints along all surviving routes. An excessive Bell score rules out every such bypass without any probe at the site.</p>
+<div class="grid">
+<article class="bench">
+<label><span>Bypass capacity C <output id="capOut"></output></span><input id="cap" type="range" min="0" max="9" value="7"></label>
+<label><span>Endpoint Bell pass <output id="scoreOut"></output></span><input id="score" type="range" min="0" max="256" value="256"></label>
+<div class="presets"><button id="gone">Disconnected</button><button id="missing">One bit short</button><button id="enough">Free bypass</button></div>
+<p class="help">One classical bit counts as one capacity unit, one qubit as two. Prior entanglement is unlimited. Include timing and all forward communication, with a fresh isolated input and no postselection.</p>
+</article>
+<article class="card">
+<div class="summary" aria-live="polite">
+<div><small>Bypass ceiling</small><strong class="value" id="ceiling"></strong><div class="help">Best pass after deletion</div></div>
+<div><small>Minimum capacity</small><strong class="value" id="mincap"></strong><div class="help">Needed to reproduce this statistic</div></div>
+</div><div id="result" class="call"></div>
+<figure><h3>Correction grades reachable by a bypass</h3><div class="glyphs" id="reachable" aria-hidden="true"></div><figcaption id="count"></figcaption></figure>
+<figure><h3>Bypass ceiling by capacity</h3><svg class="chart" id="cgraph" role="img" aria-label="Bypass ceiling and selected score"></svg><figcaption>The dashed line is the proposed pass probability. When C = 0 the only possible score is 1/256, so even a lower score can establish influence.</figcaption></figure>
+<details><summary>What does the regional result force?</summary><p>Teleportation with the available comparisons realizes min(1, 2<sup>C</sup>/256). A forced region may carry only a classical correction. No endpoint statistic identifies which physical body crossed the region or where the operation ran.</p>
+<p><a href="CAUSAL.md">Regional capacity proof</a></p></details>
+</article></div></section>
+<footer><strong>Exact models and numerical illustrations · No physical measurements</strong><a href="WORDS-ANCHOR.md">Original words</a><a href="ERASE.md">Erasures</a><a href="TOKEN.md">Token</a><a href="CAUSAL.md">Region</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), n=id=>Number(el(id).value), set=(id,v)=>el(id).textContent=v;
+const range=count=>Array.from({length:count},(_,j)=>j);
+const percent=x=>x===1?'100%':x===0?'0%':(100*x).toFixed(x<.01?3:2)+'%';
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const frac=(a,b)=>a%b===0?String(a/b):(a/gcd(a,b))+'/'+(b/gcd(a,b));
+const alertBox=(id,v,bad)=>{set(id,v);el(id).classList.toggle('bad',bad)};
+const j8=[22,41,73,134,97,146,148,104];
+function profile(i){let r=0;for(let j=0;j<8;j++)if(i>>j&1)r^=j8[j];return r}
+const V=range(256), profiles=V.map(profile);
+function grid(id,flags){
+  if(!el(id).childElementCount)el(id).innerHTML='<i></i>'.repeat(256);
+  flags.forEach((flag,i)=>el(id).children[i].classList.toggle('on',flag));
+}
+function plot(id,xmax,ymax,xt,yt,f,now,dash,bars=false){
+ const w=540,h=214,left=53,right=510,bottom=176,top=20;
+ const x=v=>left+v/xmax*(right-left),y=v=>bottom-v/ymax*(bottom-top);
+ const line=(a,b,c,d,stroke='var(--line)',width=1,extra='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+stroke+'" stroke-width="'+width+'" '+extra+'/>';
+ const label=(a,b,t,anchor='middle')=>'<text x="'+a+'" y="'+b+'" class="tick" text-anchor="'+anchor+'">'+t+'</text>';
+ let shape='';
+ for(const [v,t] of yt)shape+=line(left,y(v),right,y(v))+label(left-9,y(v)+5,t,'end');
+ for(const [v,t] of xt)shape+=label(x(v),bottom+25,t);
+ if(bars){
+   for(const [j] of xt)shape+='<rect x="'+(x(j)-15)+'" y="'+y(f(j))+'" width="30" height="'+Math.max(1,bottom-y(f(j)))+'" fill="'+(j===now?'#016957':'#a2cabb')+'" rx="2"/>';
+ }else{
+   const points=range(257).map(i=>[x(xmax*i/256),y(f(xmax*i/256))]);
+   let d='M'+points[0].join(',');
+   points.slice(1).forEach(([xx,yy])=>{d+=id==='egraph'?'H'+xx+'V'+yy:'L'+xx+','+yy});
+   shape+='<path d="'+d+'V'+bottom+'H'+left+'Z" fill="#91c5b5" opacity=".24"/><path d="'+d+'" fill="none" stroke="#016957" stroke-width="3"/>';
+ }
+ shape+=line(left,y(dash),right,y(dash),'#af3919',2,'stroke-dasharray="5 5"');
+ shape+='<circle cx="'+x(now)+'" cy="'+y(f(now))+'" r="6.5" fill="#af3919" stroke="#fff" stroke-width="2"/>';
+ el(id).setAttribute('viewBox','0 0 '+w+' '+h);
+ el(id).innerHTML=shape;
+}
+const qTicks=[[0,'0'],[.25,'¼'],[.5,'½'],[.75,'¾'],[1,'1']];
+function eraseScore(z,m,free){
+ if(!free)return {min:1,p:null};
+ const min=z===0?2:Math.ceil(Math.sqrt(z));
+ let p=null;
+ if(min<=m&&m===16&&z>225)p=(1+(z-1)**2/255)/256;
+ if(z===256&&m>16)p=257/(m*m);
+ return {min,p};
+}
+function erase(){
+ const free=el('masks').value==='independent',z=n('f'),m=n('m');
+ const {min,p}=eraseScore(z,m,free);
+ set('fOut',frac(z,256)+' · '+percent(z/256));set('mOut',m);
+ set('need',min);set('overlap',p===null?'—':p===1?'1':'≥ '+percent(p));
+ set('overtext',p===null?'No bound displayed':p===1?'Equal algebras forced':z===256?'Sharp minimum '+frac(257,m*m):'Lower limit on agreement');
+ if(!free)alertBox('eraseNote','Reusing the mask allows perfect return with one hidden level. An identical pair of grade actions cancels up to a scalar. No independent memory is forced.',true);
+ else if(m<min)alertBox('eraseNote','Incompatible. This score requires at least '+min+' extra dimensions. Recheck the cap, setting independence and isolation.',true);
+ else if(p===1)alertBox('eraseNote','Exact return at the minimum width forces A = B. The entire 16-level complement must carry the protected input. This says which algebra is shared.',false);
+ else if(z===256)alertBox('eraseNote','Extra levels can hide disagreement. At this width two unequal algebras can support perfect return. The overlap can fall to '+frac(257,m*m)+'.',true);
+ else if(p!==null)alertBox('eraseNote','Above 225/256 the score forces all 16 hidden dimensions under this cap. The two handles must overlap. This lower bound leaves room for disagreement.',false);
+ else alertBox('eraseNote','The score fits the dimension bound. This setting falls outside the displayed overlap guarantee. The lower bound alone does not identify a body.',false);
+ set('eraseTitle',free?'Required hidden dimension vs Bell pass':'Trivial dimension floor under mask reuse');
+ plot('egraph',256,32,[[0,'0'],[64,'¼'],[128,'½'],[192,'¾'],[256,'1']],range(5).map(i=>[i*8,i*8]),v=>free?(v===0?2:Math.ceil(Math.sqrt(v))):1,z,m);
+ set('ecap','The marker shows the chosen score. The dashed line is the supplied limit of '+m+' dimension'+(m===1?'':'s')+'.');
+ grid('residues',V.map(i=>free||!i));
+ set('residueNote',free?'256 equally likely grades · Bell pass 1/256':'Identity only · Bell pass 1');
+}
+const log2=Math.log2;
+function rel(t,u){
+ if(t===u)return 0;
+ if(t===1)return -log2(u);
+ return t*log2(t/u)+(1-t)*log2((1-t)/(1-u));
+}
+function limit(N,b){
+ if(b===0)return 1/N;
+ if(b>=log2(N))return 1;
+ let a=1/N,h=1;
+ for(let i=0;i<54;i++){
+   const z=(a+h)/2;
+   if(rel(z,1/N)>b)h=z;else a=z;
+ }
+ return (a+h)/2;
+}
+function resource(c,q){const k=2**q,r=Math.min(c,16/k);return {r,k,N:r*k*k}}
+function retain(){
+ const c=n('c'),q=n('k'),b=n('b'),g=n('g')/100;
+ const {r,k,N}=resource(c,q),t=limit(N,b),sat=log2(N);
+ set('cOut',c);set('kOut',q+' · k = '+k);set('bOut',b.toFixed(2)+' bits');set('gOut',percent(g));
+ set('false',percent(t*g));set('sat',Number(sat.toFixed(3))+' bits');
+ if(!g)alertBox('tokenNote','Rejecting everything gives zero false passes, including zero genuine passes.',true);
+ else if(t===1)alertBox('tokenNote',N===1?'Nothing private is retained. Independent replacement can already imitate the whole score.':'The budget is sufficient for a spare to preserve the entire tested correlation.',true);
+ else alertBox('tokenNote','A gap of '+percent(g*(1-t))+' separates genuine return from the strongest permitted substitute. This tests survival of information across the cut.',false);
+ set('tokenMath',r+' block'+(r===1?'':'s')+' × '+k+'² = '+N+' alternatives · independent pass '+frac(n('g'),100*N)+'.');
+ plot('tgraph',8,1,[0,2,4,6,8].map(j=>[j,j+' bit'+(j===1?'':'s')]),qTicks,v=>g*limit(N,v),b,g);
+}
+function causal(c,z){
+ const top=Math.min(256,2**c);
+ const req=z===1?0:z===0?1:Math.ceil(log2(z));
+ return {top,req,ok:c>=req};
+}
+function region(){
+ const c=n('cap'),z=n('score'),{top,req,ok}=causal(c,z);
+ set('capOut',c+' bit'+(c===1?'':'s'));set('scoreOut',frac(z,256)+' · '+percent(z/256));
+ set('ceiling',frac(top,256));set('mincap',req+' bit'+(req===1?'':'s'));
+ alertBox('result',ok?'A bypass can reproduce this score. The observed probability alone cannot force the deleted region.':
+ 'The region is necessary under this network model. Deleting it leaves a probability gap of '+frac(Math.abs(z-top),256)+'. This establishes influence, allowing relays and teleportation.',!ok);
+ const seen=new Set();
+ grid('reachable',profiles.map(v=>{const bitstring=v&(top-1);if(seen.has(bitstring))return false;seen.add(bitstring);return true}));
+ set('count',top+' of 256 grades corrected exactly. For each prefix of '+Math.min(c,8)+' native comparison bits the receiver inverts the first compatible grade. The green tiles are those representatives.');
+ plot('cgraph',9,1,range(10).map(i=>[i,i]),qTicks,v=>Math.min(1,2**(v-8)),c,z/256,true);
+}
+const update={erase,retain,region};
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(a=>a.setAttribute('aria-pressed',a===b?'true':'false'));
+ document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==b.dataset.page);
+}));
+document.querySelectorAll('input,select').forEach(control=>control.addEventListener('input',()=>update[control.closest('section').id]()));
+function preset(id,values){
+ el(id).addEventListener('click',()=>{
+   Object.entries(values).forEach(([key,val])=>el(key).value=val);
+   update[el(id).closest('section').id]();
+ });
+}
+preset('equal',{masks:'independent',m:16,f:256});
+preset('extra',{masks:'independent',m:17,f:256});
+preset('edge',{masks:'independent',m:16,f:225});
+preset('copied',{masks:'reuse',m:1,f:256});
+preset('oneBit',{k:0,c:2,b:0,g:100});
+preset('oneQubit',{k:1,c:1,b:0,g:100});
+preset('full',{k:4,c:1,b:0,g:100});
+preset('leak',{b:8});
+preset('gone',{cap:0,score:256});
+preset('missing',{cap:7,score:256});
+preset('enough',{cap:8,score:256});
+erase();retain();region();
+</script>
+</body></html>
