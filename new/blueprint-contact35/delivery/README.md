@@ -1,0 +1,7 @@
+# Blueprint 35 · Release
+
+[Open the self-contained report](Report.html) in a browser after downloading. It embeds three interactive experiments and four vector plates, with proofs typeset as MathML. The [print PDF](Plates.pdf) collects the plates. Source links in the report point to commit `9b4f7318a58627028722c7c52d9b03c89761a107`. The reader runs without network access. [Responsive layout and control checks](browser.log) cover four viewport widths.
+
+[Replay ZIP](Obelisk-Contact-35.zip) contains 412 entries, 2,455,895 bytes. Its SHA-256 is `422f9bdedd425a719e2a30bb65fdc8e9c1c9ef7989e53237c98a18dab279926c`. The ZIP includes the study, standalone experiments, print SVGs, proofs and pinned sources. It excludes this publication directory. Check the [source inventory](inventory.log), [source rebuild log](../logs/cold.log) and [extracted replay](bundle.log). The latter uses the prebuilt native interpreter and Swift bridge. The cold run builds both and replays all 77 baseline programs.
+
+From this directory run `sha256sum --quiet -c SHA256SUMS`, then `python3 -B inventory.py` to compare every historical source against the repository. The two extra files inside the archive are its root README and its own manifest. Inside the extracted directory follow [REPLAY.md](../REPLAY.md). The publication scripts use Pandoc, Python Playwright and Chromium. Printing may vary in PDF metadata across installations.
