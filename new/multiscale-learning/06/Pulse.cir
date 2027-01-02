@@ -1,0 +1,40 @@
+VI floating reservoir, low-side switch, pessimistic path and two parallel indicator loads
+Cbank cap 0 0.0376 ic=5.19
+Rfeed cap j 0.20
+Rbleed j ret 10000
+Rgate ctrl g 270
+Rdown g src 100k
+Cgate g src 3n
+Cgd g ret 100p
+Cds ret src 500p
+Mgate ret g src src logic W=1m L=1m
+.model logic NMOS(level=1 Vto=2 Kp=10 Rd=.01 Rs=.01)
+Vsense src sh 0
+Rshunt sh 0 .22
+Vkey ctrl 0 pulse(0 5 1m 50u 50u 20m 1)
+Rroute j a 2
+Rcoil a w 112.5
+L1 w ret 0.05 ic=0
+Rother b u 112.5
+L2 ret u 0.05 ic=0
+Kcouple L1 L2 0.95
+D1 a ca tv
+D2 ret ca tv
+D3 b cb tv
+D4 ret cb tv
+.model tv D(Bv=11.5 Ibv=1m Rs=1 Is=1n N=1.5 Cjo=1n)
+Rlamps a h 891
+Dred h ret led
+Dguard ret h guard
+.model led D(Is=1e-17 N=2 Rs=15)
+.model guard D(Is=1n N=1.8 Rs=2)
+Cwire j ret 100p
+.control
+set wr_vecnames
+set wr_singlescale
+set noaskquit
+tran 5u 35m uic
+wrdata run.dat v(cap) v(j,ret) v(a,ret) v(b,ret) i(L1) i(L2) i(Vsense)
+quit
+.endc
+.end
