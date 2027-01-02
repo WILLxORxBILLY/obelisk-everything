@@ -24,15 +24,17 @@ python3 controls.py
 python3 perfect.py
 python3 nine.py
 python3 geometry.py
+python3 audit.py
 python3 residue.py
 python3 native.py
 lean -DwarningAsError=true Components.lean
 lean -DwarningAsError=true Path.lean
 lean -DwarningAsError=true Nine.lean
+lean -DwarningAsError=true Audit.lean
 python3 test_atlas.py
 python3 test_paths.py
 python3 test_nine.py
-cp typeset.py NINE.md NINE-CHECKS.md THICKENING.md "$work"
+cp typeset.py AUDIT.md NINE.md NINE-CHECKS.md THICKENING.md "$work"
 (cd "$work" && python3 typeset.py)
 cmp "$work/nine.pdf" nine.pdf
 echo "Nine-strand typeset proof matches."

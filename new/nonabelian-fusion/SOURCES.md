@@ -39,3 +39,9 @@ lake build ObeliskV6.Bridges.PairingPlanarCompleteness ObeliskV6.Bridges.Pairing
 ```
 
 The selected Lake build reported 115 jobs. No edits to imports, historical core, guardrails, main or consolidated. There is no whole-project build or worldwide priority assertion.
+
+## N, O and P audit
+
+[The revised geometric argument](THICKENING.md) uses the individual complex variation from Godfard, [Hodge structures on conformal blocks v2](https://arxiv.org/pdf/2406.07459v2), Theorems 2.34, 3.19 and 5.9, SHA-256 `0e4ba8cdbc6e550bf8bc13175bbf154b94b100f34cb0e110571cda98276d303d`. The paper's Definition 2.30 convention issue is avoided at the level of the grading. [Semisimplicity v2](https://arxiv.org/pdf/2507.06318v2), Definitions 2.8–2.10, SHA-256 `a81a2a2a013d72b56ff2a88d07c72127b3adca898ccd9ff809482548f3bdc18f`, clarifies the flat gluing dual. [Construction v1](https://arxiv.org/pdf/2402.16804v1), Corollary 1.4 and Theorem 3.12, SHA-256 `56028071813a03178d016cf850e7ae6ad1a235be48ef90eec8a2532ac42527ee`, is an alternative comparison for the even sector.
+
+Ng's Hexagon paper above supplies the six-point precedent, especially Proposition 3.1 and §§4–7. The direct nine-point index argument does not invoke Ng Theorem 1.1. The last-arrow bound, disk completion, three-pair restriction, complete diagram transport and [finite subgroup count](AUDIT.md) are arguments of these notes. See [the checks](NINE-CHECKS.md) for the quantitative bound, source boundaries and the distinction between paper proofs, finite arithmetic and native replay.

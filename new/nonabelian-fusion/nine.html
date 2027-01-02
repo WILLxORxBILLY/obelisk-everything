@@ -39,6 +39,11 @@ textarea{cursor:text;width:100%;margin:.4em 0;font:16px/1.5 monospace;resize:ver
 <p>Start in the row vacuum line. Each bar is its squared projection onto a column label. Exact coefficients use the basis 1, φ. Bars are rounded. The last residue is zero at the prime over 5 even when the last weight is strictly positive.</p>
 <div id=weights></div>
 </section>
+<section id=cuts hidden><small>03 &nbsp; / &nbsp; Simultaneous transport</small><h2>Which cuts share a boundary point?</h2>
+<p>Keep the three upper pairs fixed. Select any combination of the row cut and the three column cuts. Each test uses the braid entered above. A common point describes simultaneous charge cuts. It does not assert physical preparation.</p>
+<div class=flex><button data-mask=8>Row</button><button data-mask=4>Column 1</button><button data-mask=2>Column 2</button><button data-mask=1>Column 3</button></div>
+<p id=answer role=status></p>
+<div class=flex><button id=rowOnly>Row tree</button><button id=colOnly>Column tree</button><button id=both>All cuts</button></div></section>
 <footer><a href="nine.pdf">Proof and plate</a> · <a href="atlas.html">Six active labels</a> · <a href="paths.html">Other charge sectors</a></footer></main>
 <script>
 'use strict';
@@ -98,7 +103,24 @@ function draw(w){
  $('plot').innerHTML=out+'</svg>';return p
 }
 function message(h,p,bad){$('headline').textContent=h;$('explain').textContent=p;$('out').className=bad?'bad':''}
+const toggles=Array.from(document.querySelectorAll('[data-mask]'));
+let mask=15,clashes=[];
+function renderCuts(newMask){
+ mask=newMask;
+ toggles.forEach(b=>{
+  const on=Boolean(mask & +b.dataset.mask);
+  b.setAttribute('aria-pressed',String(on));b.classList.toggle('primary',on)
+ });
+ const bad=clashes.filter(([pair])=>(mask&pair)===pair).map(([,name])=>name);
+ const dim=3-toggles.filter(b=>mask & +b.dataset.mask).length;
+ $('answer').textContent=mask.toString(2).padStart(4,'0')+' · '+(bad.length?
+  'No common point. Noncommuting cuts include '+bad.join(', ')+'.':
+  'Common point exists. Fixed locus has complex dimension '+dim+'.');
+}
+toggles.forEach(b=>b.onclick=()=>renderCuts(mask ^ +b.dataset.mask));
+$('rowOnly').onclick=()=>renderCuts(8);$('colOnly').onclick=()=>renderCuts(7);$('both').onclick=()=>renderCuts(15);
 function run(){
+ $('cuts').hidden=true;
  $('panel').hidden=true;for(let id of ['weights','plot','note','test'])$(id).innerHTML='';
  let w=$('word').value.trim().split(/\s+/).filter(Boolean);
  if(w.length>96||w.some(t=>!/^[-+]?[1-8]$/.test(t)))return message('Check the word','Use at most 96 signed integers from 1 to 8.',true);
@@ -120,6 +142,9 @@ function run(){
  if(!nil(sub(weights.reduce(plus),one))||weights.some(nil))throw Error('Unexpected zero or normalization failure');
  message('Index 6 · inclusion holds',w.length+' crossings. '+(endpoint?'Pair projectors reach their prescribed endpoints.':'Individual pair transport fails. The column algebra still contains the transported cells.'),false);
  $('panel').hidden=false;
+ const R=tx(Q(7));
+ clashes=D.flatMap((B,i)=>eq(mm(R,B),mm(B,R))?[]:[[8|(4>>i),'row × column '+(i+1)]]);
+ $('cuts').hidden=false;renderCuts(mask);
  weights.forEach((v,i)=>{
   let t=dec(v),display=t<1e-6?'below 0.000001':t.toFixed(6),r=(v.reduce((a,b)=>a+b)+0n)%5n;
   $('weights').innerHTML+='<div class="line"><b>'+names[i]+'</b><span>'+display+'</span><span class="tag">residue '+(r+5n)%5n+'</span></div><div class="bar"><i style="width:'+100*t+'%"></i></div><div class="value">'+str(v)+'</div>'

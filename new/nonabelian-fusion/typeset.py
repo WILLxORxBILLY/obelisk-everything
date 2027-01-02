@@ -61,7 +61,7 @@ dot/.style={circle,fill=sea,inner sep=2pt}, label/.style={font=\small\sffamily}]
 \node[fill=white] at (3.58,-5.97) {$1$};
 \node[label] at (3.58,-7.05) {Rows $\cdot$ both triples in vacuum};
 \node[label] at (10.7,-7.05) {Columns $\cdot$ three pair charges $\tau$};
-\node at (7.2,-7.85) {The two lines have $|v^*\rho_6(b)e|^2>0$ for every allowed transport.};
+\node at (7.2,-7.85) {The row and column lines satisfy $p=\mathrm{Tr}(URV)>0$ for every allowed transport.};
 \draw[ink!35] (0,-8.42)--(14.4,-8.42);
 \node[anchor=west,font=\sffamily\bfseries,text=sea] at (0,-8.9) {03\quad THE FOUR MISSING DIRECTIONS};
 \foreach \x/\r/\c/\j in {0/1/sea/0,2.6/6/rust/1,6/10/sea/2,10.4/4/rust/3}{
@@ -70,11 +70,26 @@ dot/.style={circle,fill=sea,inner sep=2pt}, label/.style={font=\small\sffamily}]
 \node[anchor=west,label] at (\x,-10.82) {Rank \r};
 }
 \node[anchor=west,label] at (0,-11.55) {Negative index $10=6+4$. The open disk in $\mathrm{Hom}(E_0,E_3)$ supplies the last four.};
-\draw[sea,line width=1.4pt] (0,-12.12)--(14.4,-12.12);
+\draw[ink!35] (0,-12.12)--(14.4,-12.12);
+\node[anchor=west,font=\sffamily\bfseries,text=sea] at (0,-12.61) {04\quad WHICH CUTS CAN COEXIST?};
+\node[label,anchor=west] at (0,-13.29) {Keep $U_1,U_2,U_3$ and choose the indicated column cuts.};
+\foreach \j/\name in {0/000,1/001,2/010,3/011,4/100,5/101,6/110,7/111}{
+\pgfmathsetmacro{\x}{4.35+1.32*\j}
+\node at (\x,-14.05) {\small\ttfamily \name};
+\fill[sea] (\x,-14.68) circle (.11);
+\ifnum\j=0\fill[sea] (\x,-15.33) circle (.11);
+\else\draw[rust,line width=1.3pt] (\x-.1,-15.43)--(\x+.1,-15.23) (\x-.1,-15.23)--(\x+.1,-15.43);\fi
+}
+\node[label,anchor=west] at (0,-14.05) {Column mask};
+\node[label,anchor=west] at (0,-14.68) {Without row cut};
+\node[label,anchor=west] at (0,-15.33) {With row cut};
+\node[label,anchor=west] at (0,-16.05) {Nine common fixed loci. Each cross marks a choice containing incompatible splits.};
+\draw[sea,line width=1.4pt] (0,-16.56)--(14.4,-16.56);
 \end{tikzpicture}
 \end{center}
 """
 replace=dict(zip('∈≡→φδ⊗λ−τ⊕ζ≤ξ↦θπα≥σ',r'\in \equiv \to \varphi \delta \otimes \lambda - \tau \oplus \zeta \le \xi \mapsto \theta \pi \alpha \ge \sigma'.split()))
+replace.update({'≠':r'\ne','ω':r'\omega'})
 def texmath(m):
     t=m[0]
     t=t.replace('√λ',r'\sqrt{\lambda}').replace('√φ',r'\sqrt{\varphi}').replace('√5',r'\sqrt{5}')
@@ -90,8 +105,8 @@ def read(name):
 def raw(s):return '\n\n```{=latex}\n'+s+'\n```\n\n'
 def build(folder):
     note='# The nine-strand obstruction\n\nArbitrary constituent braids on the three-column Fibonacci grid at fixed vacuum. Under the represented cell inclusion the complete index is **six at every word length**.\n\n'+raw(plate)
-    note+='The argument proceeds from commuting cut twists to a motion of six marked points. The geometric proof follows the application. The final section gives a direct six-point check, a quantitative bound, and the native replay.\n'
-    for name in ['NINE','THICKENING','NINE-CHECKS']:note+=raw(r'\clearpage' if name!='NINE-CHECKS' else r'\medskip')+read(name)
+    note+='The index follows on the three-pair fixed locus. A separate transport proof identifies the whole algebra diagram. The audit includes the classification of finite subgroups, an independent residue argument and tests of the sharp curvature bound.\n'
+    for name in ['NINE','THICKENING','AUDIT','NINE-CHECKS']:note+=raw(r'\clearpage' if name!='NINE-CHECKS' else r'\medskip')+read(name)
     (folder/'header.tex').write_text(header)
     cmd=['pandoc','--from=markdown+tex_math_dollars','--to=latex','--standalone','-H','header.tex','-V','geometry:margin=23mm','-V','fontsize=11pt','-V','papersize=a4','-o','proof.tex']
     subprocess.run(cmd,cwd=folder,input=note.encode(),check=True)

@@ -34,6 +34,14 @@ n, rooted shapes, ranks, F partitions, determinant: 8 11 [1, 5, 6, 1] 5 7
 n, rooted shapes, ranks, F partitions, determinant: 9 23 [1, 6, 10, 4] 6 4
 n, rooted shapes, ranks, F partitions, determinant: 10 46 [1, 7, 15, 10, 1] 9 9
 Curvature and horizontal-metric negative controls passed.
+Jets, sharp symmetric cube, root orders, radial cross terms and excessive-arrow control passed.
+Specialization p, zeta, b, commutant dimension, overlap: 31 2 7 17 29
+Specialization p, zeta, b, commutant dimension, overlap: 71 25 24 17 52
+Specialization p, zeta, b, commutant dimension, overlap: 101 36 27 17 49
+n, trees by edges, finite subgroup classes by rank: 6 [1, 25, 105, 105] [1, 2125, 3045, 105]
+n, trees by edges, finite subgroup classes by rank: 7 [1, 56, 490, 1260, 945] [1, 82656, 685930, 144900, 945]
+n, trees by edges, finite subgroup classes by rank: 8 [1, 119, 1918, 9450, 17325, 10395] [1, 3928911, 184493638, 205719570, 8083845, 10395]
+n, trees by edges, finite subgroup classes by rank: 9 [1, 246, 6825, 56980, 190575, 270270, 135135] [1, 220703386, 58407254185, 334908689500, 68285527695, 527296770, 135135]
 F5 residue free strands, ambient, partitions, pairs checked: 2 2 2 3
 F5 residue free strands, ambient, partitions, pairs checked: 3 5 5 15
 F5 residue free strands, ambient, partitions, pairs checked: 4 13 15 120
@@ -63,6 +71,7 @@ Cup contractions by loop count: [(1, 3840), (2, 4384), (3, 1800), (4, 340), (5, 
 Fields native judgments and individual flips checked: 8
 Nine-strand all-tau test, weights in (1,phi): [(1, 0), (0, 0), (0, 0), (-3, 2), (0, 0), (-3, 2), (-3, 2), (-11, 7)]
 Nine native judgments and individual flips checked: 17
+Boundary native judgments and individual flips checked: 11
 'Fusion.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Fusion.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Fusion.positiveSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -86,8 +95,13 @@ Nine native judgments and individual flips checked: 17
 'Nine.sharedRatio' does not depend on any axioms
 'Nine.nonlinearRepair' does not depend on any axioms
 'Nine.linearObstruction' does not depend on any axioms
+'Audit.noRamification' depends on axioms: [propext, Quot.sound]
+'Audit.residue' depends on axioms: [propext]
+'Audit.boundaryFormula' does not depend on any axioms
+'Audit.noHiddenTranslation' depends on axioms: [propext, Quot.sound]
+'Audit.liftLaw' does not depend on any axioms
 Atlas passes at 375 and 1280 px, including exact comparisons up to 128 letters.
 Paths explorer: desktop and phone, all 32 masks, flexible, forced, empty, free outputs and all 120 turns passed.
-Nine-strand browser verification at 375 and 1280 px: inclusion, endpoint, exact weights and input guards passed.
+Nine-strand browser verification at 375 and 1280 px: inclusion, endpoint, 16 boundary masks, exact weights and input guards passed.
 Nine-strand typeset proof matches.
 Plate files match.

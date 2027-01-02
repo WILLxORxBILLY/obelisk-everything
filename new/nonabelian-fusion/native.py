@@ -34,7 +34,7 @@ assert n==14
 assert Path('Reference.receipt.json').read_bytes()==r.stdout
 print('Native: 14 judgments, 14 individual sign reversals refused. Receipt and fusion support agree.')
 
-for name,count in [('Diagonals',4),('Path',11),('Fields',8),('Nine',17)]:
+for name,count in [('Diagonals',4),('Path',11),('Fields',8),('Nine',17),('Boundary',11)]:
     source=Path(name+'.obl')
     r=run(source)
     assert r.returncode==0 and source.with_suffix('.receipt.json').read_bytes()==r.stdout
@@ -51,6 +51,17 @@ for name,count in [('Diagonals',4),('Path',11),('Fields',8),('Nine',17)]:
         for (a,b,c,e),tot in zip(cases,zip(*v['totals'])):
             # With precisely two active leaves, the double must itself fuse to tau.
             assert tot==(a or b,c or e,a or c,b or e)
+    elif name=='Boundary':
+        import nine as w
+        U=[w.P[j] for j in (1,3,5)]
+        X=[w.Q[7]]+w.conj_by((6,7,3,4,5,6),[w.Q[j] for j in (1,4,7)])
+        masks=list(product(range(2),repeat=4))
+        assert list(zip(*v['together']))==masks
+        def compatible(mask):
+            L=U+[op for s,op in zip(mask,X) if s]
+            return int(all(w.comm(x,y) for i,x in enumerate(L) for y in L[:i]))
+        assert list(map(compatible,masks))==v['hit']==v['ok']
+        assert len({tuple(v['hit'][i^j] for j in range(16)) for i in range(16)})==16
     elif name=='Nine':
         import nine as w
         V=w.pull(w.cable((4,2,3)),w.sector([w.Q[j] for j in (1,4,7)],(1,1,1)))
