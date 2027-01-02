@@ -47,7 +47,7 @@ def run(mathlib):
         # Later Flow and Chern are separate variants, never replacements for
         # the modules used to establish Assembly and NineLink.
         sources('supplement',root,[root/'fusion',*extra])
-        for name in ('Join','JoinLater','PlaceKeeps','Weave','ComesBack','NobodyGoes','AloneCosts'):
+        for name in ('Join','JoinLater','PlaceKeeps','Weave','ComesBack','NobodyGoes','AloneCosts','SameAgain'):
             check(PROOFS/'framework'/(name+'.lean'),root,extra,compile_module=True)
 
 if __name__=='__main__':

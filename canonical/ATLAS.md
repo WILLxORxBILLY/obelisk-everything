@@ -242,3 +242,22 @@ Take the orthogonal comparison model of [F09](registry/THEOREMS.md#f09). Remove 
 Now take T = iΓ for a pure three-party Gaussian covariance. The two opposite off-diagonal blocks for each omitted party have equal squared norm. Their total over all omissions is 2Σ in the notation of [G11](registry/THEOREMS.md#g11). In the manuscript's cyclic sign convention, twice each off-diagonal block of N = I − S²/2 equals the corresponding missing path. [U16](registry/THEOREMS.md#u16) checks both descriptions on the same six coordinates. The [determinant calculation](REPLAY.md#three-party-return) reaches the one-mode extremum using the manuscript's identity. Transferring this test to fusion or physical memory would require identifying the actual orthogonal parties and reversible action.
 
 There is a related limitation in the geometry lane. [E32](registry/THEOREMS.md#e32) exhibits a translation net where every relation has even exponents but one direction closes. The homomorphism sending each generator to 1 modulo two survives the quotient, while the free rank drops to two. Using [E31](registry/THEOREMS.md#e31) to exclude this geometry requires verifying the growth of shell cuts and the energy budget of an isolated charge on that net.
+
+### One return, two measurements
+
+[Core LXXV](registry/THEOREMS.md#c75) allows the ninth actuator to be any charged lift of a nonzero neutral grade. Permuting basis axes while preserving the comparison matrix preserves charge because all basis values are one. It therefore conjugates the whole menu and preserves word length. The 135 candidates in each chart reduce to 13 orbits in E and 11 in U. The depth-nine test excludes a shorter word throughout. The 21-turn witness from grade 6 still works.
+
+[U17](registry/THEOREMS.md#u17) uses that same word for a test of what the native outputs determine. Add f to each of 0, 1 and 2 to make the first triple of states. Add e to that triple for the second. Decode the ten comparison readings on each basis vector. By linearity, the word exchanges the two triples pointwise, and its repetition fixes all six states.
+
+Now **supply** a complex orthonormal basis indexed by these six states. Let X be the matrix of the observed exchange. For an orthogonal three-by-three U choose measurement basis B = diag(I, iU). A multiplication gives
+
+```text
+             [ 0   I ]                         [  0    U ]
+         X = [ I   0 ]      Γ = −i B* X B  =   [ −Uᵀ   0 ]
+```
+
+Pair coordinates j and j+3 in this measurement basis. With U = I every path through a third party vanishes. With U = I − 2J/3 for the all-ones matrix J we recover exactly the six-dimensional Gaussian witness above. The [paired test](REPLAY.md#joint-actuator-and-party-test) changes the party subspaces while keeping the native outputs fixed. Rotating the action and projectors together would leave the answer invariant.
+
+The recovered exchange admits both readings. Neither the relative phases nor the projectors follow from the binary record. The [source obligation](registry/THEOREMS.md#u04) therefore survives. A measurement of L2/L3 motion and connectivity would also need the actual time-dependent variables. This example does not supply them.
+
+The same care applies to spatial claims. [E33](registry/THEOREMS.md#e33) formalizes the parity step and a monotone count of unsigned returns. [E34](registry/THEOREMS.md#e34) withdraws an argument from the number of ways to the number of open directions. The [numerical comparison](registry/THEOREMS.md#e35) shows why the class of allowed nets matters. The two charge assumptions remain explicit.

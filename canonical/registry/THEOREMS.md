@@ -3291,3 +3291,53 @@ Three pairwise anticommuting steps with relations silent to each step, no odd ri
 Pairwise parity constraints force relation exponents all even or all odd. Odd total length excludes the latter. The quotient still has six distinct neighbours and no odd closed walk, yet only two free translation directions. The shell energy argument needs its own persistent isolated charge and bounded energy hypotheses.
 
 Depends on [E30](#e30), [E31](#e31).
+
+## C75
+
+**Core-LXXV** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/29e0909a2efec69b53640dd07e90db7480325a05/new/joint-acquisition-frontier/core-concordance-v1/CORE-LXXV-NINTH-ACTOR-OPTIMUM.md) · Orbit enumeration and all-menu bound
+
+Keep the eight basis actors, allow one charged lift of any of the 135 nonzero neutral grades per chart, deny direct e, price a turn at one.
+
+The minimum over ninth actors is 21 on E and U. Basis symmetries reduce the menus to 13 and 11 orbits. No representative has a same-depth edge through depth nine. Grade 6 supplies a matching upper bound. This does not assert that every menu attains 21.
+
+Depends on [C73](#c73), [U15](#u15).
+
+## U17
+
+**party-choice** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/29e0909a2efec69b53640dd07e90db7480325a05/new/joint-acquisition-frontier/CROSS-BOARD-20270102-1615.md) · Next common test, integration construction in tools/party.py
+
+Linearly extend native basis readings, take the complex permutation representation on three f-bearing pairs and admit the indicated unitary measurements. Use the same fixed ninth actor in each chart.
+
+Both charts induce the same exchange. A coordinate party split yields Σ=0. Mixing only the second triple by I−2J/3 yields Σ=32/27. The corrected action is identity in both descriptions. Turn data alone do not select an entropy, and no sourced phase or measurement apparatus follows.
+
+Depends on [C75](#c75), [U16](#u16), [U04](#u04).
+
+## E33
+
+**repeat-steps** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/c28536cb84fb1007bf55f9898480234eef6b13ac/framework-20261223/checks/SameAgain.lean) · SameAgain.lean, squares_add, no_odd_row, more_come_back and fewer_ways
+
+Ring steps anticommute pairwise and have two-sided inverses for squares_add. For parity take three right-invertible steps, 1 distinct from −1, ordered nonnegative powers multiplying to ±1.
+
+The square of the summed forward-minus-backward steps has only single-axis terms. Each pair of exponents has even sum. Separately an additive quotient can only increase the count of zero-sum words at each length and hence their positively weighted partial sums. Signed cancellations need separate control.
+
+Depends on [E32](#e32).
+
+## E34
+
+**dimension-retraction** · corrected · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/7e024546fa26da411d8f9798703e8264cae24520/framework-20261223/closure/join/README.md) · Run 109, update on step 646
+
+Six neighbours may include partners and closed directions. Do not restrict the network to a single lattice family.
+
+The proposed upper restriction by counting ways is withdrawn. Isolated charge with bounded cost and two charges bound by weak coupling are independent requirements of the remaining argument. Neither is established as a primitive necessity.
+
+Depends on [E24](#e24), [E31](#e31), [E32](#e32).
+
+## E35
+
+**six-link-comparison** · physical-model · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/c28536cb84fb1007bf55f9898480234eef6b13ac/framework-20261223/checks/WhichNetScan.py) · WhichNetScan and SameAgainScan, printed comparisons
+
+Use the pinned sample grids to evaluate log ways per site. Compare the open three-axis net, flat triangles, and the two diagonal closures with opposite signs.
+
+The open value rounds to 0.93544. Triangles and the minus closure both round to 0.9447 with positive sampled minimum energy. The plus closure rounds to 0.9253 with a zero mode. These finite numerical comparisons leave the physical selection law open.
+
+Depends on [E33](#e33), [E34](#e34).

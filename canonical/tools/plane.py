@@ -77,6 +77,7 @@ def central(rows, bank, word=None):
         after = before.copy()
         after[9] ^= before[8]
         require(data['values'][f'ybit{i}']==after and data['values'][f'zbit{i}']==before,i)
+    return data["values"]
 
 def main():
     with tempfile.TemporaryDirectory(dir=WORK) as tmp:

@@ -191,3 +191,19 @@ Run `python3 -B canonical/tools/menu.py` after the Rust build. This uses g++ 14.
 ### Three-party return
 
 Run `python3 -I canonical/tools/cross_return.py` with SymPy 1.14.0 and assertions enabled. The [pinned script](concordance/core74-cross-return.py) checks the reflection, pair-only and coordinate signed permutation cases. The [additional check](tools/cross_return.py) builds the symmetric matrix using AB, BC and CA in cyclic order. It verifies positivity and the off-diagonal signs and computes the product of the three diagonal block determinants divided by the full determinant. Expect 15625/6561 for the reflection and 1 for the pair control. By equation (1) in the [Gaussian manuscript](registry/THEOREMS.md#g11) this is exp(4 GM₂). The calculation assumes that contraction identity and uses exact rational arithmetic.
+
+### Joint actuator and party test
+
+After the Rust build, run the [orbit reduction](concordance/core75-basis-orbits.js), the [exhaustive lower bound](concordance/core75-all-menu-bound.cpp) and the [combined fixture](tools/party.py) from the repository root.
+
+```sh
+node canonical/concordance/core75-basis-orbits.js
+out="$(mktemp -d)"
+g++ -O3 -std=c++17 canonical/concordance/core75-all-menu-bound.cpp -o "$out/bound"
+"$out/bound"
+python3 -B canonical/tools/party.py
+```
+
+Check 48 and 128 automorphisms, then compare the representative lists with the two C++ arrays. The depth-nine searches must print zero hits across 19,093,633 and 53,858,168 matrix placements. These counts sum separate searches. The upper witnesses are the words printed by menu.py. The combined fixture runs their frozen copies through Fundamental with inversions, decodes the six states, checks correction and computes both party choices using SymPy. Expect Σ equal to 0 and 32/27 respectively in each chart. Only the basis comparisons are native.
+
+The charge build also compiles [SameAgain](proofs/framework/SameAgain.lean) with the seven historical imports replaced by Mathlib 4.36. The five printed axiom reports use subsets of propext, Classical.choice and Quot.sound. For [E35](registry/THEOREMS.md#e35), retrieve WhichNetScan.py, SameCubeScan.py and SameAgainScan.py together from the same pinned checks directory. Run WhichNetScan.py and SameAgainScan.py with Python in isolated mode, NumPy 2.3.5 and OPENBLAS_NUM_THREADS=1. Both outputs matched the corresponding .log files byte for byte.

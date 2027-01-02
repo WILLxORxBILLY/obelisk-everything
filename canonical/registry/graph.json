@@ -6470,6 +6470,107 @@
         "commit": "243fae31bc8e599d98b1567976acc31908c74ef1",
         "path": "framework-20261223/closure/PRIMITIVE-CLOSURE-AUDIT.md"
       }
+    },
+    {
+      "id": "C75",
+      "aliases": [
+        "Core-LXXV"
+      ],
+      "uses": [
+        "C73",
+        "U15"
+      ],
+      "status": "finite-acquisition",
+      "source": "C75",
+      "locator": "Orbit enumeration and all-menu bound",
+      "hypotheses": "Keep the eight basis actors, allow one charged lift of any of the 135 nonzero neutral grades per chart, deny direct e, price a turn at one.",
+      "statement": "The minimum over ninth actors is 21 on E and U. Basis symmetries reduce the menus to 13 and 11 orbits. No representative has a same-depth edge through depth nine. Grade 6 supplies a matching upper bound. This does not assert that every menu attains 21.",
+      "evidence": {
+        "blob": "4911353d20ca104de0f95b7138c21c3c59da2fa7",
+        "commit": "29e0909a2efec69b53640dd07e90db7480325a05",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/CORE-LXXV-NINTH-ACTOR-OPTIMUM.md"
+      }
+    },
+    {
+      "id": "U17",
+      "aliases": [
+        "party-choice"
+      ],
+      "uses": [
+        "C75",
+        "U16",
+        "U04"
+      ],
+      "status": "conditional",
+      "source": "U17",
+      "locator": "Next common test, integration construction in tools/party.py",
+      "hypotheses": "Linearly extend native basis readings, take the complex permutation representation on three f-bearing pairs and admit the indicated unitary measurements. Use the same fixed ninth actor in each chart.",
+      "statement": "Both charts induce the same exchange. A coordinate party split yields Σ=0. Mixing only the second triple by I−2J/3 yields Σ=32/27. The corrected action is identity in both descriptions. Turn data alone do not select an entropy, and no sourced phase or measurement apparatus follows.",
+      "evidence": {
+        "blob": "efdab39ca7220b450b44cfe384f15ed7a4f38c50",
+        "commit": "29e0909a2efec69b53640dd07e90db7480325a05",
+        "path": "new/joint-acquisition-frontier/CROSS-BOARD-20270102-1615.md"
+      }
+    },
+    {
+      "id": "E33",
+      "aliases": [
+        "repeat-steps"
+      ],
+      "uses": [
+        "E32"
+      ],
+      "status": "lean-replay",
+      "source": "E33",
+      "locator": "SameAgain.lean, squares_add, no_odd_row, more_come_back and fewer_ways",
+      "hypotheses": "Ring steps anticommute pairwise and have two-sided inverses for squares_add. For parity take three right-invertible steps, 1 distinct from −1, ordered nonnegative powers multiplying to ±1.",
+      "statement": "The square of the summed forward-minus-backward steps has only single-axis terms. Each pair of exponents has even sum. Separately an additive quotient can only increase the count of zero-sum words at each length and hence their positively weighted partial sums. Signed cancellations need separate control.",
+      "evidence": {
+        "blob": "9b251aa0d02758424158ec433adf54bf0e1e34fb",
+        "commit": "c28536cb84fb1007bf55f9898480234eef6b13ac",
+        "path": "framework-20261223/checks/SameAgain.lean"
+      }
+    },
+    {
+      "id": "E34",
+      "aliases": [
+        "dimension-retraction"
+      ],
+      "uses": [
+        "E24",
+        "E31",
+        "E32"
+      ],
+      "status": "corrected",
+      "source": "E34",
+      "locator": "Run 109, update on step 646",
+      "hypotheses": "Six neighbours may include partners and closed directions. Do not restrict the network to a single lattice family.",
+      "statement": "The proposed upper restriction by counting ways is withdrawn. Isolated charge with bounded cost and two charges bound by weak coupling are independent requirements of the remaining argument. Neither is established as a primitive necessity.",
+      "evidence": {
+        "blob": "765bad77d1ba29bd25da0cb8b01b6e2507367ca5",
+        "commit": "7e024546fa26da411d8f9798703e8264cae24520",
+        "path": "framework-20261223/closure/join/README.md"
+      }
+    },
+    {
+      "id": "E35",
+      "aliases": [
+        "six-link-comparison"
+      ],
+      "uses": [
+        "E33",
+        "E34"
+      ],
+      "status": "physical-model",
+      "source": "E35",
+      "locator": "WhichNetScan and SameAgainScan, printed comparisons",
+      "hypotheses": "Use the pinned sample grids to evaluate log ways per site. Compare the open three-axis net, flat triangles, and the two diagonal closures with opposite signs.",
+      "statement": "The open value rounds to 0.93544. Triangles and the minus closure both round to 0.9447 with positive sampled minimum energy. The plus closure rounds to 0.9253 with a zero mode. These finite numerical comparisons leave the physical selection law open.",
+      "evidence": {
+        "blob": "aad7279393ce2cf68ea9cb127cba201355b84e9d",
+        "commit": "c28536cb84fb1007bf55f9898480234eef6b13ac",
+        "path": "framework-20261223/checks/WhichNetScan.py"
+      }
     }
   ],
   "discovery": {
@@ -6492,7 +6593,7 @@
     "audit": "audit.json",
     "advances": "advances.json",
     "supplementary_native": "advance-native.json",
-    "supplement_cutoff": "2027-01-02T16:16:18Z",
+    "supplement_cutoff": "2027-01-02T16:20:29Z",
     "further": "further.json"
   }
 }
