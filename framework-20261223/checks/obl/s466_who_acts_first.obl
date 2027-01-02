@@ -1,0 +1,39 @@
+# Step 466. Who acts first makes no difference. Six start things, E6: m joins a, b and d, c is beside b and e beside d. In a beat each acts once. turn(y, x) is what y makes of x.
+# One order: m, a, b, c, d, e. The other: c, e, m and then a, b, d. The change of names between them is made by acts of the start things: c, e.
+# For each start thing: first a beat in the one order and then the change of names, or first the change of names and then a beat in the other order. It comes to the same.
+model Beat {
+  port [m, a, b, c, d, e]
+  compare = [[0, 1, 1, 0, 1, 0], [1, 0, 0, 0, 0, 0], [1, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0], [1, 0, 0, 0, 0, 1], [0, 0, 0, 0, 1, 0]]
+}
+case all = [m, a, b, c, d, e]
+zero = other(m, m)
+read none = compare(zero, all)
+one_m = turn(e, turn(c, turn(e, turn(d, turn(c, turn(b, turn(a, turn(m, m))))))))
+two_m = turn(d, turn(b, turn(a, turn(m, turn(e, turn(c, turn(e, turn(c, m))))))))
+read a1 = compare(other(one_m, two_m), all)
+prove force(none, 0, a1, 0)
+one_a = turn(e, turn(c, turn(e, turn(d, turn(c, turn(b, turn(a, turn(m, a))))))))
+two_a = turn(d, turn(b, turn(a, turn(m, turn(e, turn(c, turn(e, turn(c, a))))))))
+read a2 = compare(other(one_a, two_a), all)
+prove force(none, 0, a2, 0)
+one_b = turn(e, turn(c, turn(e, turn(d, turn(c, turn(b, turn(a, turn(m, b))))))))
+two_b = turn(d, turn(b, turn(a, turn(m, turn(e, turn(c, turn(e, turn(c, b))))))))
+read a3 = compare(other(one_b, two_b), all)
+prove force(none, 0, a3, 0)
+one_c = turn(e, turn(c, turn(e, turn(d, turn(c, turn(b, turn(a, turn(m, c))))))))
+two_c = turn(d, turn(b, turn(a, turn(m, turn(e, turn(c, turn(e, turn(c, c))))))))
+read a4 = compare(other(one_c, two_c), all)
+prove force(none, 0, a4, 0)
+one_d = turn(e, turn(c, turn(e, turn(d, turn(c, turn(b, turn(a, turn(m, d))))))))
+two_d = turn(d, turn(b, turn(a, turn(m, turn(e, turn(c, turn(e, turn(c, d))))))))
+read a5 = compare(other(one_d, two_d), all)
+prove force(none, 0, a5, 0)
+one_e = turn(e, turn(c, turn(e, turn(d, turn(c, turn(b, turn(a, turn(m, e))))))))
+two_e = turn(d, turn(b, turn(a, turn(m, turn(e, turn(c, turn(e, turn(c, e))))))))
+read a6 = compare(other(one_e, two_e), all)
+prove force(none, 0, a6, 0)
+# and without the change of names the two orders are not the same: what becomes of m, told by b
+read b1 = [compare(other(turn(e, turn(d, turn(c, turn(b, turn(a, turn(m, m)))))), turn(d, turn(b, turn(a, turn(m, turn(e, turn(c, m))))))), b)]
+read c1 = [1]
+prove force(b1, 1, c1, 1)
+prove force(c1, 1, b1, 1)

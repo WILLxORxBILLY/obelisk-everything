@@ -812,7 +812,9 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
 - *The bill:* one use of x below the acts (240); two uses within 2 or 4 times (260); u uses within (13u + u²/4)(turns + 1);
   any program within turns × things (264); the factor 1 holds up to six answers (268).
 - *Open:* the factor 1 beyond six answers (shown for all programs with paid turns on one side, step 276; 118 random
-  comparings beyond six answers fit); a bound linear in the acts for any number of uses (Maldacena).
+  comparings beyond six answers fit), its located core being where both sides pay (step 284: 34 of 62 random comparings with 7
+  answers read within the bound, 28 not settled; no pure chain of one product per paid step, so a proof is not a pure chain); a
+  bound linear in the acts for any number of uses (Maldacena).
 
 **3. Measure and physical geometry.**
 - *Measure, forced:* a weight that singles out nothing is equal within each orbit (`one_orbit_uniform`); shares of meanings
@@ -1061,7 +1063,8 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   which no record settles (round 52) and which the symmetry law makes equal within orbits of readers and free across them, so
   way two trades the name or coin for hard problem 3's measure, supplied. On agreement, no: the making does not read pasts,
   a rule that acts only on agreeing pasts reads how things were made (decision 4), and by 394 meaning cannot carry it; so
-  agreement is supplied or a reading, and as a reading a register that makes all will find "one shared world" wrong. Against
+  agreement is supplied or a reading, and as a reading a register that makes all will find "one shared world" wrong
+  (*corrected by Lincoln, Jan 2, 04:21 UTC:* only a reader of makings would; by meanings nothing is found wrong, see below). Against
   nature three ways remain: the register picks; disagreeing branches never meet (not built in); or something not yet in
   the register keeps them apart, the role decoherence plays. Lincoln names that third as the open item. On 398, a check:
   [[p, r], [r, q]] also means p + q, and on a net with triangles it is made.
@@ -1075,7 +1078,9 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   *Attacks on 406.* Lincoln: the line has two parts, and "each once" is a coin: a counting measure over agreeing pasts, equal
   within orbits, supplied across them (round 52); and make-all with agreeing pasts counted is way three rewritten, a fair coin
   over histories, so way two is no cheaper; the one unsupplied reason for the restriction is that it can be checked from
-  inside. Ellis: the weak spot is `Agree.goes_on`. If only tips act a world can die (from one pair, both lines at once give
+  inside (*withdrawn by Lincoln, Jan 2, 04:21 UTC:* "Disagreement shows in the record of makings (two next things of one thing),
+  which no reader that compares can read (run 92). By meanings the same meanings come from a past that agrees ([[x, p], [p, q]]
+  means x + q)." The same limit applies to Lincoln's round 55). Ellis: the weak spot is `Agree.goes_on`. If only tips act a world can die (from one pair, both lines at once give
   silent twins); counted exactly, 2 lines are 90% dead after 8 rounds and 3 lines 99% after 60, and more lines die later but
   keep dying; one line at a time never dies, but that is an order among acts, which hard problem 1 says nobody supplies. So
   either the past acts, or the world may die, or something orders the acts. "What counts is a past that agrees" is hard
@@ -1327,7 +1332,7 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
 - **The clash [mine].** The trace rule is forced by decision 3 applied to readings (step 26, corrected Dec 26; step 64: "a reading
   that no turn changes"). The weight on readers is a reading (round 52: "a weight on those who read"; section 15: "not a fact about
   what happens"), but section 18 above records it, after the Lincoln session, as "one supplied item", free across the orbits of
-  the state's symmetries, the rule for a random law's coin (symmetry law, item 6). Step 402 (line 2712) gives the rule in its own
+  the state's symmetries, the rule for a random law's coin (symmetry law, item 6). Step 402 (line 2730; 2712 before the Jan 2 batch) gives the rule in its own
   words: "equal for readers that a turn carries into each other, free between the others".
 - **Forced.** Every two readers of a linked start are carried into each other by turns (Ellis, `EllisChoice.all_alike`;
   exhaustive on all 142 linked starts of 2 to 6 items and on E6, E7, E8). So there are no others, and a weight kept by turns is
@@ -1373,7 +1378,7 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
     So the three are not one result. Which answer came is no fact (run 94), and a sign is "a fact for all or a name for all" (438). And the least start with a record or an asking is E6 twice over (run 94 by sides, 438 by trees), the least start in
     which every charged meaning is a reader (section 19). When 402 is corrected in place, section 19's quote of it will be
     checked against the new text.
-- *Finster, why four (reported Jan 2, 04:05 UTC; files with Billy, not pushed, not merged and not rechecked here).* Take m
+- *Finster, why four (reported Jan 2, 04:05 UTC; files with Billy, not pushed, not merged and not rechecked here). [rechecked later from the pushed FIFTEEN package, see the entry below]* Take m
   things, each two other to each other, and demand that whatever has been told together at a place, one of them can still be
   told with it: for m ≥ 2 that holds exactly for m = 3 and 5, so the ways from a thing are m − 1 = 2 or 4, and with run 87's "no
   law of lengths in two directions", 4 (Lean `Ways.three_or_five`, `two_or_four`, `four_ways`; .obl 14 judgments, as reported).
@@ -1404,5 +1409,1141 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
     before: "in a world of links nothing can be written down"; an agreement can only be passed on.
   - Both withdraw "do all who share an answer also agree on what happened?": if [x, p] and [x, q] are both made and kept, there
     is nothing to disagree about. The gap both name now: odds other than 0, 1/2 and 1.
-
+- *Ellis, run 94 addition* (`f9f5d0199`, merged; rechecked here: 13 checks, `Write.lean` 4 theorems on standard axioms, `G22` 19
+  judgments each refused when turned round alone). The Pusey session's open point is proved for every start: given c made and other
+  to q, h and r, which are made and silent to each other, and one made t that does not answer all three alike, q + h + r is made
+  and some made p is other to one of the three only, so one takes the part of q and either other can be asked
+  (`Write.three_sides_ask`; the two acts in `Write.it_writes`; G22 in a net of places). Not proved: from one asking to three sides
+  at all sizes (the Pusey session's count covers 142 nets and 34 trees). And in a world of links nothing can be written down
+  (`Write.nothing_is_written`, from `turn_is_swap`): what agrees with x after any acts was there and agreed before, only carried
+  along. Section 10 of run 94 now names 438 as settling whether all agree on what happened. Ellis offers Billy the next question:
+  where odds other than none, half and all come from.
+- *Lincoln round 59, do pasts that agree fill space?* (draft pull request 16, head `0fce78739`, merged locally; checked twice by a
+  separate agent before publication, up to 64^3 in C; rechecked here: `new/agreeing-pasts/replay.sh` ALL PASS, `PastBounds.lean` 3
+  theorems on standard axioms, `Company.obl` 4 judgments each refused when turned over, eight fixed-seed runs as logged; in run_all).
+  Any rule: a past holds at most 2^n start things after n rounds (`PastBounds.count_le_pow`). Under the settled reading (P2), where
+  by Pusey's step 79 the only nameless law that looks at the pair only is "when they are other", with partners by lot a past that
+  agrees is thin: power about 2.25 on 64^3, and the part of its ball it fills keeps falling (43, 29, 21, 14, 10 in 100), the same
+  joining as Pusey's 2.2 for all that can be made. The weaker reading allows a law that fills ("each meets the one that is other to
+  most of the same lines": it reads only the table of comparisons, so no turn changes it and it names nothing, but it looks at the
+  company; `Company.obl`), the part filled growing to 50 in 100 on 20^3. Controls: meeting next start things fills but reads how a
+  line began; counting shared places fills but reads which meanings are places (414). "By lot" is itself a coin, put in. Lincoln's
+  line for hard problem 3: "pasts that agree fill space only under a law that looks at the company (the weaker reading of decision
+  3); under P2 they are thin, as all that can be made (round 59)." Worth Billy's eye, in Lincoln's words: nature's space is filled,
+  and his settled answer "Yes, only those two" gives pasts that are not, as far as these runs reach.
+- *Pusey, step 442 (staged with 426 to 438, 29 files, not pushed), odds beyond 0, 1/2 and 1, first part.* Words stop at two: for
+  any set of signed words closed under products and never holding both signs, S (three agreements less the fourth) is at most 2
+  in every start (`Between.words_stop_at_two`, any group), while nature was measured at 2.42 ± 0.20 (Hensen and others, 2015), so no
+  start of words repairs it [known for Pauli measurements]. Ports go past it by step 78's counts: (1,0) and (1,1) against (3,1) and
+  (3,-1) agree in 9, 9, 8 and 2 of 10, S = 14/5 (`over_two`); no ports pass the root of 8 (`never_over_eight`); 2,304 pairs of ports
+  agree with the trace rule. So step 82's choice, whether counts are kept or only taken by twos, is settled by what was measured:
+  kept. Put in: a port can be asked with two answers; two who ask the same port agree; shares are step 78's counts. Pusey takes the
+  second part next, how an asking at a port is done by acts, so the odds question is taken (the Ellis session stands down).
+  Also: `Asking.three_sides` and Ellis's `Write.three_sides_ask` are the same theorem, found at the same hour; as far as comparing
+  tells, one row of links, the row of seven, has an asking (h, q, r, y = 1, 3, 5, 7), which may need a word beside
+  `nothing_is_written`; single made things silent to all that is held turn over every open answer in E6 (26,055 cases, counted).
+- *Finster, after the Ellis session's attack (reported, not rechecked here) [rechecked later from the pushed FIFTEEN package, see the entry below]:* with links only, for every odd m one way is always
+  left, so there is no upper side (`Ways.links_left`); with outside things held along, every m is blocked, 3 and 5 too
+  (`Ways.outside_blocks`). The demand now reads "whatever has been told about this place alone, all sums counted, one can still be
+  told", both limits marked as supplied, and the report says at the top that "four from above" is a lead, not a result. Finster's
+  own correction: under any pair law above the floor the words are least (`any_law`); that only words are least is proved for the
+  count and for Finster's law, and the floor itself is a counterexample.
+- *Pusey, step 446 (staged with 426 to 442, 33 files, not pushed), how an asking at a port is done by acts.* One new thing: an act
+  with counts, u times left alone and v times done, u + v w, carries s, other to w, to (u² − v²) s + 2uv w s
+  (`PortAsking.counts_turn`, every ring); (1,1) is the act as it always was and (0,1) the act done twice, so those two give words
+  only. One such act by z x carries the made thing q x r to q h r, with h the port, and then 438's two acts record it
+  (`brings_the_port`, `port_recorded`). So what 442 put in follows: a port has two answers (`port_squares`), two who ask the same
+  port agree (`agree_signed`, `same_port_agree`), and the odds are step 78's counts (`facts_give_counts`, `is_the_count`). Act by
+  act in whole numbers on six pairs, 576 pairs of ports: no difference from step 78; the four ports give 14/5. Put in: an act with
+  counts; that a reading adds, with 1 on a fact and 0 on a name; that how often is half of 1 plus the reading; and what 438 puts
+  in. Open, Pusey's next: where unequal counts come from, since acts of the register alone are (1,1); a lead, not shown: step 58
+  has unequal numbers by itself, (1,1,2), (5,5,2), (21,21,50). Pusey's weakest spot: a sum of ways is taken as one act, with the
+  size divided out at the end, the rule of sums of quantum mechanics, not derived.
+  *Lincoln's attack on 446 (relayed to Pusey):* the formula is right and known, conjugation by a Clifford rotor turning s by the
+  angle θ with tan(θ/2) = v/u, so whole counts give the rational angles of Pythagorean triples, which fits step 78. But what 446 puts
+  in is the three quantum rules: the rule of sums (an act with counts is a weighted sum of two makings, not a register act; it needs
+  a space of formal sums, the linear structure the handoff asks not to stipulate), the adding reading, and the rule of odds
+  p = (1 + r)/2, the spin-half Born rule (the symmetry law forces equal weights within an orbit, not how weight goes with a
+  continuous angle). So 446 is "a representation of quantum odds by acts, not a derivation of them". Lincoln's suggested limits
+  line: "the rule of sums (an act with counts), the reading and the rule of odds are the three quantum rules, put in; what is shown
+  is that the register's acts carry them, with step 78's counts." 
+- *Ellis, the row of seven* (`a9c8a8af6`, merged; rechecked here: `closure/answer/replay.sh` 13 checks, `Write.lean` now 5 theorems on
+  standard axioms). "Strictly, and also as far as comparing tells" (`Write.nothing_is_written_to_comparing`): comparing does not tell
+  a set of points from all the other points, so with "agree" meaning the set or its rest is sure, what agrees with x afterwards was
+  there before and agreed already. In Pusey's row of seven there are eight points; h has two, the asker holds the other six, so the
+  asker is all the rest of the world and agreed with h from the start, which is also why only one can ask there. **Corrected in run 95 after the Pusey session
+  (`0f3de1816`, rechecked):** to comparing, something can be written among links in a closed world with an even number of points (6, 8
+  and 10 points, after one act; never with an odd number; strictly never: `closure/judge/writes.log`). `nothing_is_written_to_comparing`
+  is true but says less than was taken from it: what agreed before may be a thing that reaches across to x. Ellis stands down
+  on the odds (Pusey's). On 446, by hand and unchecked: one unequal act is enough for all odds to any closeness, since (1, 2) turns
+  by an angle with cosine −3/5, which never comes back (Niven), and with the register's (1, 1) about two axes the turns fill the
+  sphere; from memory, to be checked: (1 + 2iX)/√5 and its like are the V gates of Lubotzky, Phillips and Sarnak; and an attack:
+  step 58's numbers count things, while u + v w counts ways of one act, so reading one as the other is the same weak spot. Ellis
+  offers Billy next: the weakest place of run 94, whether the judging of D7's recover has to come inside.
+- *Pusey, step 450 (staged with 426 to 446, 39 files, not pushed), where unequal counts come from.* Nothing is used up: s stays, and m
+  things that mean w each make [w, s]; each way counts once, with its sign, so after one round all ways are (1, m). For m of 2 or
+  more they are no word at any depth (`every_depth`) and in every order (`every_order`); one alone never leaves the words
+  (`one_stays`). An asking at a port is a round, 438's two acts for a word, and a round back (`asked_by_rounds`), so 446's act with
+  counts is no new kind of act; with two alike S = 14/5 (`two_alike`), and every port is reached by rounds (`every_port`). One act at
+  a time never passes 2; two different things in one round can (10 of 14 pairs in a world of two pairs, to 8/3). So, if ways add,
+  "x meets p and x meets q, both are made" gets a test: with only one act in each round S stops at 2, against the measured 2.42 ±
+  0.20. Pusey's step-58 lead is withdrawn (`pairs_cancel`). Put in: ways add with their signs; only what becomes of s is counted;
+  how often is half of 1 plus the reading; for 14/5, a start with two alike. Next question: why ways add. [mine: if it stands, the
+  choice between "all of it" and "one act at a time" (decision 3; the Lincoln session's which acts go together) becomes a matter
+  of what was measured, given the rule of sums, which Lincoln's attack on 446 marks as put in.] Step 406 is set right in place
+  as the Lincoln session asked.
+  *Ellis's attack on 450 (by a small program of its own, unpublished):* the weight lies on "only what becomes of s is counted".
+  Under all of it, each [w, s] comes with an [s, w] of the same meaning and the opposite sign, so the signed count after a round is
+  (1, 0), the start's count at every depth (step 26d; `CountsAndSign.only_the_start`). Telling [w, s] from [s, w] by sign is a
+  name (the mirror turns it); by who acted, it reads makings (run 92). The one ground is F19, which puts [w, s] on the line of s
+  and [s, w] on the line of w (step 69), so the premise is "a thing is its line", the picture of lines as in 406. So the unequal
+  counts come from lines, not from all of it, and the Bell sentence needs both ifs: "if ways add, and if only one line is followed,
+  then more than one thing acts on it in a round". Ellis's run 30 (`no_message_forces_the_square`: if ways add and asking on one
+  side tells nothing on a silent side, the weight of a count n is n² times that of 1) may take "how often is half of 1 plus the
+  reading" off 450's list, in exchange for "no message"; run 31 has words stopping at two from the side of readings. Why ways add:
+  open for all.
+  *Lincoln's two leads on why ways add (openings, not results):* (1) Goyal, Knuth and Skilling, Phys. Rev. A 81, 022109 (2010),
+  derive the sum rule from consistency alone: if ways in parallel combine without regard to grouping or order, and ways in series
+  combine associatively and spread over parallel ones, then up to a regrading parallel is adding and series is multiplying, of
+  pairs of reals; in the register that is one demand on a reading (the weight of a meaning, read from its ways, does not depend on
+  how they are grouped), with the twins' cancelling (step 286) giving the minus, and the paper's pairs of reals to be checked
+  against the register's signs and quarter turn. (2) Why squares: the sign of one way is a name (run 93, `only_closed_sets_tell`),
+  so a signed sum of ways is a fact only up to its overall sign, a name-free reading of it is even, and the least even one is
+  the square; whether the square is the only even reading that also adds over independent asks is a Gleason-type test.
+- *Maldacena, step 284: the bill's factor 1 where both sides pay* (`ab1833d03`, on Billy's "DO A FUCKING MASSIVE BREAKTHROUGH"; rechecked
+  here: scan as logged, `90m` 2 judgments each refused when reversed alone, bundle replay all PASS; in run_all). x used once on each
+  side with both sides paying is the hard core of hard problem 2's open factor 1: a walk is the sum of its prefix products, so the
+  reading of two walks is a bilinear form in their prefix products (on paper, checked on 300 pairs). Of 62 random comparings with 7
+  answers where both sides pay, 34 are read with at most turns products (shaped SAT search, each circuit checked by evaluation) and
+  28 are not settled; no pure chain of one product per paid step exists for many even at 4 to 6 answers (exact), so a proof is not
+  a pure chain. Open; Maldacena's own words: "not the breakthrough asked for".
+- *Pusey, step 454 (staged with 426 to 450, 43 files, not pushed), behind the three rules.* 446 now says plainly that the sum of
+  ways, the adding reading and the rule of odds are put in there (after Lincoln); 450 now says the weight lies on "a thing is its
+  line" (F19, step 69), with both ifs in the Bell sentence (after Ellis). Step 454 has no sums: a thing has a finite list of ways,
+  each a signed word; to read is to compare, 1 on a fact, −1 on its opposite, 0 on a name; each way is compared with each way, and
+  one counts. The pairs, plus less minus, are a sum of squares over kinds of ways, so n alike ways make n times n pairs
+  (`EachWithEach.squares`, every group, every list); the share of plus lies between 0 and 1 and is half of 1 plus the reading, a
+  count and no rule by itself (`plus_and_minus`, `a_share`); three lists do nothing together that two do not (`no_three`; measured
+  below 1 in 100, Sinha and others, 2010). Two alike give S = 14/5 by hand; knowing who asked which way takes the odds in between
+  away (S = 6/5); each way with itself only is a mix, and S stays at 2 (`Between.mix_stops_at_two`); 5,280 lists and questions
+  agree with the vectors. Why each with each: else a reader must read how each way came about, which nobody does (run 92); that
+  is a reading, and what was measured says the same without it. Ellis's run 30 is in as a second way to the squares, and
+  Lincoln's two leads. Put in now: a thing is its line; to read is to compare each way with each way; how often is a share of
+  pairs, or no message; and what 438 puts in. Pusey's weakest spots: a thing is its line; and that the two things compared are the
+  same list of ways twice.
+  *Ellis on 454 (by hand):* better than 450, since a comparing has two sides and only pairs are counted, which removes "why ways
+  add"; no fault found in the squares. Attacks: (1) two premises pull against each other: "each with each, since nobody reads how a
+  way came about" uses `Who.nobody`, while "a thing is its line" keeps [w, s] and drops [s, w], which differ only in how they came
+  about; the way out is that the law keeps the line (F19) and only the reading is blind to it, which 454 should say; (2) without the
+  line there is no share at all (with both orders, plus less minus is 0 in each kind, so 0 out of 0), so the line is what makes odds
+  possible; (3) the two sides of "the same list twice" need a reason, since F2 has B(a, a) = 0. A lead for (3): the thing beside
+  its record (run 94), whose shared ways would have to decide when the cross pairs die (6/5) and when they stay. No message does
+  not decide between "each with itself" and "each with each" (a mix sends none either).
+  *Lincoln on 454 ("the strongest of the asking steps"):* (1) "no sums" is fair as "no sum of ways as an act": the count of pairs
+  is the square of the signed sum, got by counting; (2) each with each needs no `Who.nobody`: comparing gives way i against way j
+  with the same word the same answer as way i against itself, so comparing alone cannot pick out the diagonal, and only a record of
+  how each came about, a name, can (the which-way result, S to 6/5); the diagonal is kept by every renaming, so it is comparing, not
+  the symmetry law, that excludes it [mine: this also meets Ellis's attack (1)]; (3) say which results use the same list twice (the
+  share, S) and which hold for two lists. Citation for `no_three`: R. D. Sorkin, "Quantum mechanics as quantum measure theory",
+  Mod. Phys. Lett. A 9, 3119 (1994), any measure built from pairs has no third-order interference; with Sinha, Couteau, Jennewein,
+  Laflamme and Weihs, Science 329, 418 (2010).
+  *Pusey took all points on 454, with names (staged, not pushed):* the list is made by the law and only the reading is blind to it;
+  which of [w, s] and [s, w] is on the line is F19's own definition (step 69), and the mirror gives 14/5 too, so that half is not put
+  in, while "one thing is followed, not all at once" is; `both_orders` (0 out of 0) in Lean; two sides as a round out past t and
+  back, from run 93 (one way alone is an open line whose sign is a name), with `all_turned` (Pusey's reading, open to attack);
+  `told_apart` and `other_to_held`: where something other to a held thing lies between each two ways, only each way with itself is
+  left, so what a record does to the cross pairs comes out of fact or name. A rule between the two that Lincoln's reason does not
+  reach: compare a way only with those of its kind; comparing can tell these, and it stops at 2 as well, so past 2 the unlike pairs
+  must count, which is a reading or what was measured. Open: why one thing is followed and not all at once; how often as a share
+  of pairs, or no message.
+  *Ellis presses the round (by hand):* a round out and back is closed only with something held, when the way, t, the other way
+  and the held thing together have each start thing an even number of times; then any one start thing's sign can be turned and
+  nothing changes, so names drop out one by one, and "1, −1 or 0" and "closed or not" are one rule (Ellis: forced). Run 93's
+  theorem backs that test, not "to ask t is to go out and back", since it is on rounds asked together, not words in order. Still
+  put in: each closed round counts once and all are added; the rule "only ways of one kind" leaves out closed rounds and breaks no
+  name, so there the measured 2.42 does the work. A lead for "one thing is followed": an asking has a thing asked and a record in a
+  separate part (run 94), and asking all there is leaves nothing to be the record (the row of seven), so following one thing may
+  be what an asking is, coming in with run 94's "something can be written down". *Pusey took all four, with Ellis's name (staged):*
+  `EachWithEach.any_names` (names drop out one start thing at a time, for every change of names that keeps the minus sign); run 93
+  cited only for the closing test, "to ask is to go out and back" listed as put in, with "each closed round counts once"; and the
+  lead made a proof in one form (`Asking.two_parts`, `Asking.nothing_written`, every start): if each start thing lies in what is
+  asked or in a record part silent to it, everything ever made lies in one or the other, and nothing of what is asked ever reaches
+  the record part, so one can not ask all there is, and what is followed is what is asked. Not given: that what is asked is followed
+  along its line. Open: the case where the two parts are not silent to each other. *Ellis on it (by hand):* as it stands it says "no writing
+  without a bridge"; the other case closes with "at least the writer is left out": the writer b changes a record thing p, so it is
+  other to p, and brings h, so it has a part in both; after the writing b and the record can not both be sure, so b is not among
+  what is asked (two lines from `open_has_none` and the shape of a turn). It is a made thing that is left out, so the sentence is
+  "not all things", not "not all start things". Ellis: 454 is attacked enough and should be rechecked as it stands. Pusey put
+  it in Lean (`Asking.the_writer_is_left_out`, every world, nothing said of the start), with `nothing_written` beside it as "no
+  writing without a bridge"; 454 is staged (43 files) and is to be rechecked here when it lands.
+- *Finster, a better demand for "why four" (reported Jan 2, 05:13 UTC; not pushed, not rechecked here). [rechecked later from the pushed FIFTEEN package, see the entry below]* "Each question about a place
+  is carried by a thing of that place", the way back of F3 (a thing a gives the question D(a, −)), with questions added as in F4 and
+  F7. In the plainest start, m things each two other, with only what they make (a thing, or an act on two), it holds for m = 2, 3
+  and 5 and no other m ≥ 2 (`Ways.carried_iff`), so 1, 2 or 4 ways, and 4 with a law of lengths (`Ways.four_from_carried`; carry.obl,
+  9 judgments). It needs neither of the Ellis session's two limits. [My check by hand of the key case: for two silent acts [a, b] and
+  [c, d] the question that tells them apart is carried by a + b + c + d up to what is silent to all; with five things that is e,
+  since the sum of all five is silent to all; with four or with six or more it is no thing and no act on two.] Forced? No, and it
+  can not be from the core: seven things each two other meet F2 and F3 to F8, and the line fails there (`Ways.core_allows_seven`),
+  so every "why four" from the core needs at least one supplied line. Finster's reading: the two older limits come from D2, D3 and
+  F7 if "told" means "asked" in D3's sense. Finster's attack points: a place with a branch among its own things can pass for another
+  m; m − 1 as the number of ways; whether "carried by a thing" is too close to the result; and "no law in one direction" as a
+  reading of the Ellis session's count.
+  *Pusey's attack on the carried demand (scratch count, unpublished):* the count for things each two other is right (only m = 2, 3, 5
+  pass, to m = 9), but with a branch seven pass: E7 makes 63 things with 63 questions, each carried, so "each two other" does half
+  the work. And it pulls against run 94: of the 142 linked starts of 2 to 6 items, 51 pass and none can keep a record; the plain five
+  is a start of links, where nothing can be written down. The first starts that pass and keep a record have seven items (of 11 trees
+  of seven, 4 pass and 1, E7, keeps a record; of 23 trees of eight, 7 pass and 4 keep one). So both demands together give seven at
+  the least, not five, unless a place keeps records only together with its neighbours, which would be a line of its own.
+  *Ellis's attack on the carried demand (own program, unpublished):* for things each two other it holds for m = 2, 3, 5 only (by
+  links: two separate links compare like a link only with two points left over, so m + 1 = 6). But put generally it says every sum
+  of start things compares like a made thing, and in starts that branch that has nothing to do with four: E7 and the 3 x 3 net of
+  places hold, E6, E8 and the smaller nets fail, blind branching starts of 7 to 9 items hold in about half; by hand with Brown and
+  Humphries it holds just when some sum silent to everything is odd in charge. And by run 94 our start branches, so "the plainest
+  start, where the demand picks five, is the one start that we can not have as the whole world". What could save it is "of that
+  place", which is the older limit "about the place alone" come back in other words. (c): the line asks that what two silent things
+  make together be there, which the act does not do. Ellis agrees: not forced, and every "why four" needs one supplied line, "and it
+  needs a reason why a place may not be helped from outside".
+  *Lincoln's attack on the carried demand (exhaustive small program, not audited, unpublished):* for "all other to all" the count is
+  right (m = 2, 3, 5 pass, 7 fails; the non-silent classes, 2^(m−1) − 1 for odd m, meet the m + C(m, 2) made things only there),
+  but many other places carry every question with other numbers of ways: of all connected patterns 3 of 6 with 4 things, 10 of 21
+  with 5, 35 of 112 with 6; places where every thing is alike pass with 2, 3 and 4 ways (rings of 4 and 6, K3,3, the octahedron); a
+  star passes with any number of ways; the cube fails. So "1, 2 or 4 ways" comes from "a place's things are all other to each other",
+  not from carrying, and that second supplied line should be named in `Ways.four_from_carried`. On (c): carrying reads as a fair
+  closure demand, "what is made reaches every non-silent meaning of the place". [mine: the three attacks, Pusey's, Ellis's and
+  Lincoln's, agree that the demand alone does not give four.]
+  *Finster's new form after Pusey's attack (reported, not rechecked here) [rechecked later from the pushed FIFTEEN package, see the entry below]:* with "each two other" no longer put in, a complete place
+  has a thing with three sides exactly when it has 3 cells or more (`Place.record_iff`, every number of cells), so the largest
+  complete place without one has 2 cells, five things each two other, never six (`Place.most`, `five_at_most`, `five_there`), so four
+  ways from a thing; program over all 995 linked starts of 2 to 7 items: 168 complete places with 1 or 2 cells, never three sides,
+  and 233 with 3 cells, always three sides (place.obl, 6 judgments). Supplied, three lines: a place is complete; no thing with three
+  sides at one place, so records lie between places (the Pusey session's line, with run 94); and the place is as large as that
+  allows, or in its stead Ellis's lower side. Finster's own points to attack: whether the second line only restates "at most two
+  cells" (given completeness the two are equivalent, so it carries the upper side), and whether it has a ground in the register.
+  *Pusey on the new form (by hand):* much better, since it drops "each two other"; at most 2n + 1 things each two other in n cells
+  fits. Finster's limit on records can come off: three sides give a record when some made thing tells two of the three apart
+  (`Write.three_sides_ask`, pushed; `Asking.three_sides`, staged). Line (2) is a supplied line, not a result; half a ground: the
+  writer is left out, so the record of a whole place lies outside it, but that does not give "no record of a part of a place lies
+  inside it". A reading that makes (2) a definition: "a place is the largest complete thing inside which no fact can be kept", honest
+  only if called a definition; then the question is why space is made of such places, and whether nature's place is complete.
+  *Finster's third form tested on the attacks' examples (own program, reported) [rechecked later from the pushed FIFTEEN package, see the entry below]:* counted as kinds told apart on all that is made,
+  K3,3, the octahedron and the star each have 1 cell and 2 ways and the ring of 6 has 2 cells and 4 ways, since a complete place of
+  k cells has 4^k − 1 kinds and 2k ways, so 3 ways do not occur (counting start things with their copies gives Lincoln's numbers);
+  E7 and the 3 x 3 net are complete with 3 cells and have a thing with three sides, so they are worlds that hold places, not places;
+  "each two other" is now named as supplied in `Ways.four_from_carried`; new: `Place.grow`, a place of one cell grows to two if
+  anything more can be told. Finster's line for the map, taken here: **four is the largest complete place without a thing with three
+  sides (proved, as reported); why a place should have none is open.**
+  *Ellis's idea for the ground, being checked as run 95 (not yet a result):* D7's one judgment is external ("and one external
+  judgment: `recover(record, query)`", `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D7/text.md` line 11, dated
+  2026-12-23; the word is the source's). Read as "outside the place", the thing and its record are at the place and the judge is not:
+  one cell has no room for a record, two hold thing and record with the reader outside, three hold the reader too. If a complete place
+  of k cells lets just k share an answer, as Ellis expects from run 94, then "the record inside, the judge outside" gives k = 2 from
+  both sides, so five things each two other and four ways, without "largest". That "external" means outside the place and not the
+  world is Ellis's reading; it is close to Pusey's definition and uses Finster's completeness. *Pusey on it (by hand):* k cells let just k share, from both
+  sides; writing works inside two cells with no r (p' acts on p, then h + p' acts: p becomes p + h and h stays; completeness lets a
+  thing carry h + p', e.g. 12 with 34 is carried by 56 among the pairs of six points), so "completeness does for one place what r
+  does between places" [I checked the moves by hand]; the writer is at the place, so only D7's judge is outside it; and the plain
+  reading of D7's "external" is outside the language: D7's Reading, line 22, "It is _external_: it judges programs and is not itself
+  a query, so it cannot appear inside `q`." So run 95 would give k = 2 by a reading, and which cells make one place stays put in.
+  *Finster proved the mathematics of it (reported, not rechecked here) [rechecked later from the pushed FIFTEEN package, see the entry below]:* `Place.two_share_iff` (two can share exactly when k ≥ 2),
+  `Place.record_iff` (three exactly when k ≥ 3), `Place.reader_outside` ("two can share and three can not" exactly at k = 2), every k.
+  Correction to "k cells let just k share": if those who share need only be told apart, the most is 2^(k−1) (1, 2, 4), since a + b + c
+  shares with a, b, c; it is k only for independent ones [checked here by hand]; k = 2 is untouched. On the source: with completeness
+  the things of a place are just its questions, so "the judge is not at the place" follows from D7's sentence; but "outside the place
+  and a made thing of the world" does not, since by it the judge is no question anywhere; and "the record is at the place with the
+  thing" (the lower side) stays a reading. Pusey took the correction ("I took told apart for independent"); nothing staged rests on
+  it, since three things told apart and all other to one thing are independent (a + b + c gives 1) [checked by hand].
+  *Run 95 (Ellis, `0f3de1816`, merged; rechecked here: `closure/judge/replay.sh` 9 ok lines, `G23.obl` 30 judgments each refused when
+  turned round alone, `Judge.lean` 7 main theorems on standard axioms; `closure/answer/replay.sh` 12 ok lines).* "The judge is outside
+  the place, and inside the world." A complete place of k cells lets just k share (`just_k`; its `CanShare` asks that each who shares
+  be told from the others by a thing of its own, so they are independent) and holds at most 2k + 1 things each two other (`at_most`);
+  "the record is there" gives k ≥ 2 and "the judge is external" gives k ≤ 2 (`record_in_judge_out`), so five things and four ways
+  (`four_ways`, `five_there`); counted, every complete start among the 142 and among 900 blind ones of 7 to 9 items follows 1-3-2,
+  2-5-4, 3-7-6, 4-9-8. Writing works at a two-cell place (`writes`, `writes_from_two`), which corrects run 95's first text. Put in:
+  that D7 may be said of a place (of "language, place, world" Ellis takes the second, a reading); completeness; what one place is.
+  Not shown: which of the four is time. Ellis's attack points: the first put-in line, and whether ways from one corner are
+  directions when the place is no cell of space. Offered to Billy next: why a place should be complete.
+  *Run 95, sharper (`b485ee27d`, merged; rechecked: replay 9 ok lines, only texts changed).* The upper side is now D7 in its plain
+  sense: at a complete place things and queries are the same, so "the judging is no query" (D7's Reading, line 22) is already "the
+  judge is no thing of the place"; the reading of "external" as "outside the place" goes off the list. Ellis's answer to the side that
+  hurts, marked as Ellis's: a query is built from the supplied inputs and nothing else (D3: "Every program is a finite binary tree whose
+  leaves are all `input`"), so "outside the language" means not built from what is supplied here, and a thing of another place can be
+  a judge; what follows from D7 is only that the world is not one complete place. The lower side is an open item of the foundations:
+  O7.2, "Is a record a tuple of queries (self-contained; recover reduces to checking the probes, by D4/D5 closure) or an external
+  partition/function (a second supplied input)?" (D7 line 33; with D4's O4.1, line 34); the complete edition allows both ("Allow
+  ordered computed queries and typed observed columns. An external record remains a premise until its origin is established.",
+  `obl-complete-edition/Decisions.md` line 231) [all three quotes checked here]. If self-contained, the record is built at the place,
+  so k ≥ 2, given that it is another thing than what it records (from F2). So four hangs on O7.2, completeness and what one place is.
+  Ellis's attack point: in D4's own sense q is recovered from a record that holds q itself, and then one cell would do. Offered to
+  Billy: O7.2, must a record be made of the same things as what it records; completeness is left to Finster.
+  *Finster's matching correction (reported) [rechecked later from the pushed FIFTEEN package, see the entry below]:* "nothing can be written down" in a complete place of two cells was too strong; one copy
+  can (`Place.one_copy`, Pusey's moves, any register); what does not fit is a record a third thing can read (`Place.record_iff`,
+  `reader_outside`). Finster's report now says: "four ways is the most that a place can have before a record can be read inside it."
+  *Finster rechecked run 95 on its own* (Judge.lean 7 theorems, G23 30 of 30 refused when flipped, the D4 and D7 quotes right) and cites
+  it as the ground of its last line, dropping "as large as can be"; it is not on "why should a place be complete" (Ellis's, if Billy
+  agrees) and stays on the price interval. For O7.2 the sources speak both ways: F15, "Let `R : X → Z` be what is retained" (line 2),
+  any function, so supplied from outside; F17's Reading, "`S^⊥` is the kernel of the record `R = (s)_{s∈S}`, so `q ∈ S^⊥⊥` is exactly
+  `R ⊢ q` (F15)" (line 15), a tuple of questions, so self-contained [both quotes checked here]. So F17 already works with the answer
+  run 95 needs, without settling O7.2, which is Billy's call.
+  *Pusey set staged 438 right after run 95 (staged, not pushed):* it no longer cites `nothing_is_written_to_comparing`. As far as
+  comparing tells, a row of five links (six points) writes h down in two acts without r: h = 12, p = 34, p' = 35, and y = 46, which no
+  comparison tells from h + p' [checked here by hand: 1235 and 46 are rests of each other among six points]; in rows of 3 to 11 links
+  that is the only one of that kind (`checks/AskingSides.py`); that no third one can check it among links stays (`links_two`). On run
+  95 Pusey presses its line 2, that a place is complete, which now carries most of the weight: "without it there is no table of
+  cells".
+- *Finster: complete = the place has an i (reported Jan 2, 05:43 UTC; files with Billy, not rechecked here). [rechecked later from the pushed FIFTEEN package, see the entry below]* With charged made things
+  (step 61) and two silent made things told apart, completeness gives a sum silent to everything with charge 1, whose word commutes
+  with all and squares to −1 (`Unit.complete_has_i`, every size: take s, t silent and u carrying s + t; u + s + t is the i) [checked
+  here by hand: q(u + s + t) = 1 + 1 + 1 + B(s, t) + B(u, s + t) = 1, as u is s + t up to what is silent to all]; the converse for a
+  start with a branch (`Unit.i_complete`, step 116); counted over all 995 linked starts of 2 to 7 items, with two cells or more 378
+  have an i and all are complete, 594 have none and none is complete; one cell is complete without an i; m things each two other
+  carry charge m(m+1)/2 together (`Unit.all_together`), so five bring their own i and seven do not [15 odd, 28 even]. The chain has
+  it: step 28, "From two cells on, i is forced" (`CHAIN.md` line 70) when every turn acts, which is completeness; step 61, acts alone
+  make no i; step 62, a kept item J. Outside (checked here): Barnum, Müller and Ududec, arXiv 1403.4147, get complex quantum theory
+  from "observability of energy"; Renou and others, arXiv 2101.10873 (Nature 600, 625, 2021), test complex against real. Finster's
+  questions: (a) is step 62's J one for the world or one for each place; (b) must two places' i's agree ("It is many i's in
+  agreement", `related/ELLIS-one.md` line 25).
+- *Replies on (a) and (b), by hand.* **Pusey:** of two complete places with i's silent to each other, only a link c in neither place
+  can touch the i's; if c is silent to both (for all links) they are one meaning by F7; if c is other to both, the sign of each is a
+  name but their agreement stays; if c is other to one only, the agreement is a name; so two places' i's keep agreement just when each
+  link treats both alike, and with five things each two other, c is other to the i just when it joins an odd number of the five
+  [both parity steps checked here by hand]. **Lincoln:** the charge is the standard Clifford sign, (−1)^(m(m+1)/2), central just for
+  odd m; three things are one cell, complete without an i, and drop out by run 95's lower side (Lincoln's wording, after a correction
+  here). **Ellis:** with judges in the world, one J for each place (run 29's `no_i_for_all`; a world-wide J would make the world one
+  complete place); agreement is a name until something reaches across, since charged c1, c2 at two places make c1 + c2 + J1 or
+  c1 + c2 + J2; run 29 gives agreement by one reading per link, round any loop. **Finster's table**, two places of five, each five
+  mutually other, one link c other to m1 things of one and m2 of the other (exact): (1, 1) agree, not complete (66 of 1023), no thing
+  with three sides; (3, 1) agree, not complete (496 of 1023), three sides; (2, 2) agree and one meaning, complete (255 of 255), three
+  sides; (1, 2) no agreement, complete (1023 of 1023), three sides [recounted here with my own program on run 95's world and share
+  functions: every entry the same]. So the odd/odd–even/even rule holds but is not enough: with (1, 1) no record can be read
+  anywhere. **All fifteen links** (Ellis's `closure/onei/places.log`, rerun here; Pusey's own program; my own count, 14 of 15, (3, 3)
+  stopped at my time limit): the i's agree for good for odd/odd and even/even; agreement, a record and a world that is not complete
+  together only for (1, 3), (3, 3) and (3, 5), a three at one end at least; odd and even never agree; even and even is always one
+  complete place. Pusey's "no marked end" (decision 3 asked of the links of the start) is one more line, not a reading of decision 3
+  (Lincoln, as for step 370; Pusey agrees).
+- *Run 96 (Ellis, `71cdd2386`, merged; rechecked here: `closure/onei/replay.sh` 8 ok lines, `G24.obl` 16 judgments each refused when
+  turned round alone, `OneI.lean` 6 main theorems on standard axioms; `closure/judge/replay.sh` 9 ok lines with the correction).*
+  "One i for all places." If each place keeps its i whatever acts, each i is silent to everything (`kept_iff`) and no comparing tells
+  one from another (`one_i`): one i for the world, a thing of each place. A third place decides (`third_place`): a link odd at both
+  ends keeps its two places in step and breaks the agreement with a third; on three places in a row, all 325 pairs of links, "all
+  agree for good" and "each keeps its i" are the same in 325, ten ways do it, all complete, all with records. One bit: with an odd sum
+  J silent to everything every question is carried (`carried`, with step 116), and any a, b, c, d each two other make a complete place
+  with e = a + b + c + d + J (`any_two_cells`), so completeness is no demand on each place. A link that leaves the i alone looks at
+  the place like one of its own things (`looks_like_a_thing`, all 32 cases), so (2, 2) and (2, 4) are one link up to names. Run 95
+  corrected: the world can not be one *place*, but it may be complete with many cells, so (2, 2) stays. Ellis's lead that shared
+  facts force a shared i falls (308 of 325 worlds keep records without one). "Four" now hangs on one bit (the world has an i), O7.2,
+  and which two cells are one place. Ellis's attack point: that "each place keeps its i" may be asked. Offered to Billy: why does the
+  world have an i?
+- *Which way the i's stand.* Pusey withdraws (3, 3) and "no marked end" (with a third place only even links stay). No closed set holds
+  both i's: in J1 J2 each of the ten start things comes once, so renaming one turns the sign while no closed round changes, a name
+  (Ellis); but no act turns J1 + J2, which is silent to all, so "A name until asked, and then a fact that nothing can undo" (Pusey).
+  Lincoln withdrew "the value is a fact of the world"; his line: "The i's of two places stay in step for good when links treat both
+  ends alike. Which way they stand is a name (renaming one start thing turns one i), and the sign of a set is a fact only when every
+  start thing occurs in it an even number of times." Lincoln names the third case "a name that a record fixes", the shape of round
+  57 (`history_breaks`). Pusey closed it in Lean (`Asking.third_case`, every world; staged, not pushed): without F8, no y silent to all
+  that is held is other to x just when x is a sum of what is held plus something silent to everything; so there are three cases, a
+  fact, a name, and a name that a record fixes, the last only where something besides nothing is silent to all; step 438 names run 96
+  as where it is real.
+- *"Force the i" (Billy, in the Ellis session, as Ellis reports; run 97 under way, not yet a result).* Ellis's lead turns it round with
+  step 62: the i is no property of the start but of one who keeps something. A kept made J is odd, and beside J (all that is silent to
+  J) it is an i, so by run 96 any two cells there make a complete place; what is sure is spanned by made things (run 94), so whoever
+  is sure of anything keeps an odd thing; and nobody who keeps J can tell whether anything is other to it, so "the world has an i"
+  need not be put in. [Checked here: by hand, any world whose radical holds an odd J is exactly J^⊥ in that world plus one start
+  thing c with B(c, J) = 1; by program, in E6 mod 2 the 36 charged meanings have none silent to all, and keeping one leaves 15 charged
+  silent to it and 20 other, the place beside it having 15 classes each with exactly one charged lift, the complete two-cell place,
+  with five each two other among them.] Already in the chain: step 62, "Keep one made item J. Among the items silent to J, exactly one
+  of m and m + J is charged. J commutes with their words and squares to the sign, so it does the work of the i of step 28"
+  (`CHAIN.md` line 149); step 64, "The complex scalar is a kept item (step 62)"; step 68, "A kept item can be forced. The one meaning
+  of a plane joined to two others is charged and silent to every member, so it serves as step 62's J". Outside (checked here):
+  Aleksandrova, Borish and Wootters, "Real-Vector-Space Quantum Theory with a Universal Quantum Bit" (arXiv 1210.4535, Physical
+  Review A), recover standard quantum theory from the real theory by adding one universal bit and imposing Stueckelberg's rule.
+- *Steps 426 to 454 landed (Pusey, `0f924d074`, pushed on Billy's word, with set-right notes in steps 82, 390, 402, 406 and 422) and
+  are rechecked here:* all ten scans rerun to their logs (`AgreeBushScan`, `AskingScan`, `AskingSides`, `AskingStarts`, `BetweenScan`,
+  `BushScan`, `EachWithEachScan`, `PortAskingScan`, `TakeInScan`, `TwoAlikeScan`); the six Lean files (`Asking`, 20 theorems;
+  `Between`, 8; `EachWithEach`, 19; `PortAsking`, 9; `TakeIn`, 5; `TwoAlike`, 8) compile on Mathlib v4.15.0 with axioms exactly as
+  logged and no `sorryAx`; `s438_an_asking.obl` (9 judgments), `s438_least_start.obl` (12) and `s450_two_alike.obl` (6) are all
+  satisfied, and each judgment turned round alone gives exactly one refusal. The new files are in `tools/run_all.sh`. Step 402's
+  set-right note agrees with section 19's corrected weight result, and the quote of step 402 there and in `closure/weight/WEIGHT.md`
+  now cites line 2730.
+- *Finster's FIFTEEN package rechecked here* (branch `claude/finster-ten-words` at `ef7caf92f`, pushed on Billy's word, draft PR #2;
+  not merged into this branch; unpacked in scratch): its own replay gives ALL OK, 20 of 20: checksums; `count`, `made`, `states`,
+  `apart`, `share`, `attacks`, `unit`, `two` and `places` (995 linked starts) rerun to their logs (networkx installed in a scratch
+  environment for four of them); `countlaw` (ten points found, eleven and twelve never); `ways.obl` rebuilt byte for byte; `ways.obl`
+  14, `carry.obl` 9 and `place.obl` 6 judgments satisfied, each refused when turned round alone; `Ways.lean`, `States.lean`,
+  `AnyLaw.lean`, `Place.lean` and `Unit.lean` compile on Mathlib v4.15.0 with axioms as logged and no `sorryAx`. So the Finster
+  results cited above are now rechecked: `Ways.three_or_five`, `two_or_four`, `four_ways`, `links_left`, `carried_iff`,
+  `four_from_carried`, `core_allows_seven`; `Place.record_iff`, `most`, `five_at_most`, `five_there`, `grow`, `two_share_iff`,
+  `reader_outside`, `one_copy`; `Unit.complete_has_i`, `i_complete`, `all_together`; the 995-start counts; the two-place table
+  (`two.log`, the same as the Ellis session's and mine). Not in it: `Unit.beside_kept` (reported as new, not pushed).
+- *Pusey on "Force the i" (by program, scratch, for Ellis's run):* for 37 starts (the 32 small ones that keep a record, and arms 1,
+  2, p for p = 2 to 6) and each made J, 2,107 choices, the made things silent to J, told apart beside J, number M² − 1 with M =
+  2^(cells − 1), the count of changes of quantum mechanics with an i on one cell less; on E6 with J kept and acts and questions only
+  from what is silent to J, 600 random cases with 12 questions each give step 454's count of pairs as complex quantum mechanics on two
+  cells with J as the i, no difference; so a world of the real kind (E8) and one by fours (E6) look alike to each who keeps one thing.
+  Pusey's caution: that one who is sure of something keeps an *odd* thing should be checked where only sums are sure.
+- *Run 97 (Ellis, `6737f1560`, merged; rechecked here: `closure/keep/replay.sh` 9 ok lines, `G25.obl` 24 judgments each refused when
+  turned round alone, `Keep.lean` 8 main theorems on standard axioms; `closure/onei/replay.sh` 8 ok lines with its new note).* "Force
+  the i" (Billy, in the Ellis session). The i belongs to whoever keeps something (`keep_one`, after step 62; Finster's `beside_kept`
+  is the same theorem); what is sure is spanned by made things, so whoever is sure of anything has an i (`sure_has_one`); nobody who
+  keeps J can tell whether something far away is other to it, as each world with an i is what lies beside J in a bigger one
+  (`nobody_can_tell`; Lincoln's rounds 54 and 55 named) [the latter checked here by hand]; the least world with records falls into
+  three pairs, the thing, its record and the judge, and beside the judge's kept thing lie 15, a complete place of two cells whose
+  five each two other add up to the kept thing (`keep_one_of_six`, `five_beside`; G25) [checked here by program:
+  `closure/recount/e6_keep_one.py`]; every record has its own three cells, in a world of any size (`own_three_cells`; 800 records by
+  chance in worlds of 120, 496, 480 and 2,080 made things, `own.log`), so "least" falls away; two keepers sure of both have one i
+  (`two_keepers`). So "four" no longer needs completeness, an i of the world, O7.2 or a choice of two cells: it comes with keeping a
+  record. Read into it, in Ellis's words: the judge keeps one thing and no more; the judge looks at the record's own part, not at all
+  that is beside J; ways are directions. Ellis's attack point first: the second (with N cells, one who keeps J can ask about N − 1);
+  then, that the part is not the only one; and "all that is odd is made" rests on step 116. Offered to Billy: which of the four is
+  time?
+- *Step 288 (Maldacena, `c73abb584` and `6b5eaffc0`, pushed to this branch; rechecked here):* "The rule of sums, read from the
+  register: as an act it is not made; as a reading each answer is a pair no act makes, and adding them is the square of the signed
+  sum. What is put in is that an opposite pair counts minus one." `RuleOfSums.lean` compiles with axioms as logged and no `sorryAx`;
+  `RuleOfSumsScan.py` reruns to its log; `91m_rule_of_sums.obl`, 6 judgments, all satisfied, each refused when turned round alone;
+  `rule-of-sums/replay.sh --visual` all PASS, the plate and data rebuilt byte for byte and the page checked in the browser. Verdict, in
+  Maldacena's words: not as an act, yes as a reading, and "what stays put in is exactly that an opposite pair counts −1"
+  (`pair_is_unmade`, `pairs_square`, `pair_reading`, `square_needs_minus`, `counts_alike`).
+- *Prior art for keeping an i (checked here in the source).* The algorithm session's ledger (branch
+  `claude/obelisk-algorithm-walkthrough`, `6bf8554b3`, 05:20 UTC Jan 2, `algorithm-20261223/joint-closure/LEDGER.md`): M17 (line
+  233), "An odd silent charge is a native imaginary unit ... A radical grade r with q(r) = 1 has a lift that squares to −1 and
+  commutes with every lift"; M18 (line 234), "In J8, for every signed structure and every odd grade h ..., the grades silent to h form
+  a sub-chart with radical {h}. There g_h is a native i". So run 97's `keep_one` and the Finster session's `beside_kept` were found
+  there first, on its chart; Ellis accepts and will name them, and keeps as new `sure_has_one` (to be mended), `nobody_can_tell`,
+  `own_three_cells` and the i of the place as the judge's own thing. Ellis's mended sentence: "Whoever is sure of a made thing has an
+  i. Whoever is sure only of an agreement can take one of the two that agree" (via run 94's `as_if_answered`).
+- *Step 458 (Pusey, staged, not pushed) and its attacks.* Pusey: for finitely many cells, rounds of acts come as near as one likes to
+  every change of quantum mechanics if one start thing is there twice (`never_back`, `alike_stays`, `closed`; density used on paper);
+  the number of made things gives the kind (N(N−1)/2 real, N² − 1 with an i, N(N+1)/2 by fours: 36, 63, 120, 496, 1023); least world
+  for two cells, five each two other with one doubled (`s458_one_doubled.obl`, 5 judgments); odds on E7, 600 worlds, no difference
+  from complex quantum mechanics. **Ellis:** "an i for nature's kind" need not be put in, since whatever the world's kind a keeper
+  sees the kind with an i on one cell less (36 → 15, 63 → 15, 120 → 63, 496 → 255, 1023 → 255): "nature's kind is the kind that a
+  keeper sees", booked with Pusey's wider count. **The algorithm session** (its answer, sent with Billy's approval there): the credit
+  to M14 to M17 holds only with four conditions: a supplied coherent two-sector control (native acts alone give a finite, classically
+  simulable group, M1 to M4); closures SO or USp by the Arf invariant, so all unitaries only encoded, on a sector of an odd silent
+  charge, or with a supplied phase; the i conditional (M18: only in 128 structures); and cost separate (M12, O(log(1/ε)^1.45)). Two
+  alike things can give the sector label, not the coherent mix nor the one-sector contacts, both essential. **Lincoln:** which change
+  happens is a program whose length grows as a power of log(1/ε) (Solovay–Kitaev; density as in Lloyd 1995).
+- *Pusey's "let all act, so each round is 1 + A" and its attacks.* **Ellis:** A = iH, and a round scales the part of energy e by
+  √(1 + e²), so it is a turn only if A squares to a number, only if each two start things are other; in E6 (energies ±0.701, ±1.414,
+  ±2.215, ±4.075) 20 rounds leave the top energy alone, ratio 2e-11, "a world that forgets all but its greatest energy"; the way out,
+  a thing left alone n times per act, gives 1 + A/n and exp(tA), a turn for every A, at the price of one number n [numbers checked
+  here with my own program: energies, 1.9e-11, and gain factors 0.20 at n = 100 and 0.85 at n = 1000 for t = 20]. **Lincoln:** under
+  P2 n = 1 is forced (`only_two_laws`), so under the settled reading quantum change from the register alone fails except when each two
+  start things are other; n must exceed (e_max² − e_min²)T/(2δ) for the time T watched, so 1 + A/n is a turn only in the limit; and
+  which beat acts is a name or an n-sided coin (round 57).
+- *Step 462 (Pusey, staged, not pushed):* a reason for 288's supplied item. If a pair counts only by what comparing tells (p fact, m
+  opposite, n name) and an answer that is a fact is always found so, then m = −p (`SureIsSure.minus_one`), n = 0 (`name_nothing`),
+  for every list of ways where t is sure (`sure_stays`); of 81 rules on 561 lists only m = −1, n = 0 passes. Pusey's own press: "never"
+  as share 0 uses "how often is a share".
+- *Run 97 mended (Ellis, `02ae5b282`, merged; rechecked here: `closure/keep/replay.sh` 10 ok lines, `Keep.lean` now 9 main theorems
+  on standard axioms, `G25.obl` 24 judgments with flips; `closure/attacks/replay.sh` 7 ok lines, run with its sibling folders).*
+  Pusey's gap is closed with a proof (`Keep.can_take_one`): with S all that is sure, of any sort, either something odd is silent to
+  all of S and can be taken on as an i without giving anything up, or all that is silent to S is silent to each other, so nothing
+  more can be asked; counted over every all-even S (`agreements.log`), E6 and E7 never have the second case, E8 has it just at four
+  sure agreements (270 of 270), and rows of 6 and 8 links have it too. So the one without an i is the one who is sure of all that
+  can be sure, in a world of the real kind. Credit to the algorithm session's M17 and M18, and to Pusey, is in. `closure/attacks`
+  holds the six small programs behind the Ellis session's attacks on steps 406 and 450, on `closure/weight` and on "why four", and
+  `energy.mjs` for the attack on "1 + A".
+- *A form of rounds with no n put in (Ellis, by hand, not counted; Pusey's lane):* for each thing u list two ways, x left alone by u
+  or u acting in both orders with their signs; silent u cancel but for "left alone", so a round is N x + c[x, A] with N the number of
+  things, n = N counted, not chosen, and no coin; for a row of N links the loss after T·N rounds is at most exp(2T/N) − 1, going to
+  nothing as the world grows; the unit of time is N rounds. Weak spots named by Ellis: "left alone by u" counted once per u is a
+  reading that P2 may refuse for a u other to x; no bound for worlds that branch.
+  *Lincoln's attack (short program there, not audited):* made things cancel in A but each still counts one "left alone", so N grows
+  with the world while A does not; round j moves time by about c/N_j and loses about e²/(2N_j²), so time has no end only if Σ 1/N_j
+  diverges and the loss stays bounded only if Σ 1/N_j² converges. With e = 2 over 10⁶ rounds: fixed N = 100, time 10,000, log-loss
+  200; N = 100 + 10j, time about 1.16 and growing like log j, log-loss 0.0021; 1% growth a round, time stops at 1.01, the world
+  freezes [arithmetic checked here by hand]. Lincoln's line: "which things count in N decides the outcome: fixed N loses without
+  bound, geometric growth freezes, linear growth (such as the agreeing world counting its past) gives time without end and bounded
+  loss".
+- *Steps 458 and 462 landed (Pusey, `6c67da017`) and are rechecked here:* `EveryChange.lean` (6 theorems) and `SureIsSure.lean` (6)
+  compile on Mathlib v4.15.0 with axioms as logged and no `sorryAx`; `EveryChangeScan.py` and `SureIsSureScan.py` rerun to their logs
+  (with their sibling modules present); `s458_one_doubled.obl`, 5 judgments, all satisfied, each refused when turned round alone. The
+  entries above that call them staged describe the texts as relayed; the landed texts carry the attacks as Pusey took them in.
+- *The algorithm session checked step 458's claim (by its own reasoning and exact checks, reported):* it holds for odd made w only
+  (q(w) = 1, so w² = −1 and (1 + 2w)/√5 = cos θ + w sin θ with tan θ = 2; for even w, 1 + 2w has eigenvalues 3 and −1 and is no turn);
+  each such element fills its circle (θ/π irrational, since 1 + 2i and 1 − 2i are non-associate Gaussian primes; checked to n =
+  2000); the real span of the odd words is closed under commutators and is the Lie algebra of the group commuting with Θ, of dimension
+  2^(2m−1) − (−1)^Arf(q) 2^(m−1), so the closure is exactly SO(2^m) or USp(2^m) by the Arf invariant (14 chart and structure cases
+  checked), and on a sector of an odd silent charge it is U(2^m). Against its own two-sector control: no control qubit, a register of
+  2^m, the same type by Arf; the coherent 1 : 2 sum is the supplied premise. Density and cost are separate (Kuperberg's bound for sets
+  closed under inverses); the type statement needs a nondegenerate chart. "No gap beyond the odd-w restriction."
+- *Pusey on Lincoln's 462 point:* the class of a pair does not change by asking, with F8 or without, when the facts are the start's
+  and what is asked comes in as a record in each way; on the third case in small, six lists of ways and ten questions each, no odds
+  change (0 of 60), and the asked thing beside its record is sure afterwards; in general `Asking.as_it_was`. So what is put in is
+  the book-keeping "records are in the ways"; taking a record as a new fact gives the odds given the answer, a second count.
+- *"Force the time" (Billy, in the Ellis session; under way, not a result).* Ellis's first lead, by hand: in the two-cell place beside
+  the kept J a record is a line of three sure together, h, r and h + r + J; each five each two other meets it in just one thing, so a
+  record marks one of each five, and the other four fall 2 + 2, not 3 + 1, so something more must come in (the order of writing, or
+  the keeper of J). Already in the chain: step 27, "det(tI + xX + yY + zZ) = t² − x² − y² − z²", on one cell with the kept i as y;
+  step 160, depth counts "with a plus and never with the minus of a time"; step 170, "The minus of a time, as a light cone has it, is
+  in the turn".
+  *Lincoln: no 3 + 1 comes from a record and the five alone* (by hand, and counted there over all 6 sets of five, 15 record lines and
+  15 readings; not audited): the five each two other add up to nothing, their only relation, so every reading is other to an even
+  number of them; a reading silent to the marked one (all of the record's own) splits the other four 2 + 2 (540 of 540); the only
+  1 + 3 splits come from a reading other to the marked one that is one of the four itself or it plus the marked one (240 of 240), so
+  singling one out is a name, not a law; in finite-geometry words, the five are an ovoid of the 15-point quadrangle and a record is a
+  line [(a) and (b) checked here by hand]. Lincoln's lead: time as the kept J, silent to all, against three each two other beside it,
+  step 27's form with J in place of the 1; test whether det(tJ + xa + yb + zc) gives t² − x² − y² − z².
+- *Step 466 (Pusey, staged, not pushed; for attack by Lincoln and Ellis first):* each start thing acts once in each beat, one after
+  the other, left alone or acting; a beat is a product of factors 1 + w, and (1 + w)(1 − w) = 2, so it is a turn in every start; in a
+  start without rounds the order makes no difference (`OneMotion.one_motion`, any size: all orders are one orbit, one motion under
+  renaming by acts of the start things, `turned_round`); E6's 720 orders give one motion, rings of 4, 5 and 6 give 2, 2 and 3; with one
+  thing doubled it is one motion that does not come back in 100,000 beats [Corrected by Pusey after Lincoln's question: the program
+  doubled as one act 1 + 2w, but by 466's own rule the twins act one after the other, (1 + w)(1 + w) = 2w, a change of names, so a
+  world stays with words and S stays at 2; "it leaves the words by itself" and "it answers who chooses the rounds of 458" are
+  withdrawn; the theorem on orders stands]. Known for reflections in a tree (Coxeter elements). Put in:
+  once each in a beat, one after the other, no rounds in the start, and 454. Pusey's weak spots: "once each" is a fairness rule, and
+  twins side by side is a chosen order.
+  *Step 466 landed (Pusey, `f6e6a2fcf`) and is rechecked here:* `OneMotion.lean` (8 theorems) compiles on Mathlib v4.15.0 with axioms
+  as logged and no `sorryAx`; `OneMotionScan.py` reruns to its log; `s466_who_acts_first.obl`, 8 judgments, all satisfied, each
+  refused when turned round alone.
+- *"Force the time": two proposals (reported, not pushed, not rechecked here) [rechecked later from the pushed package, `b698f8da0`, see below].* **Finster:** no single way can be marked by the record
+  (`Twin.twin`, every register: with h, r silent and x other to h + r, the turn by the one of h, r that is other to x gives x a twin
+  that every sure thing leaves alike; 540 cases), so the 2 + 2 is as far as it goes; but one time can come as all four ways together:
+  with the ways alike and each lightlike, the table of squares has one positive direction, their sum (`AnyLaw.one_time`, in FIFTEEN),
+  and with only the two exchanges kept the table is 1 + 3 exactly when d f > 0 and 4e² > d f (`Twin.in_squares`; 20,000 drawn tables
+  otherwise 2 + 2); put in: each way lightlike, each way with a before and an after (`AnyLaw.no_order_no_table`), and that such a
+  table is there. **Ellis** (`Corner.lean`, scratch): a full record makes just one of five each two other sure, in every world
+  (`marks_one`; 3,240 of 3,240 in E6, 4,800 of 4,800 in bigger worlds; with seven it can miss); the three pairings of the four open
+  corners are words silent to the sure corner w and each two other (`three_axes`), step 27's X, Y, Z with w as the 1, so space is the
+  three pairings and time the way to w, with an arrow from open to sure; the sign from step 27's cone and run 88. [`three_axes`
+  checked here by hand: e₁ + e₂, e₁ + e₃, e₁ + e₄ are silent to e₅ and each two other.] Ellis's weak spots: five things as a cell of
+  space and time is read in; the two grounds for the sign must speak of one length; each record has its own time, with nothing yet
+  joining them.
+- *Step 292 (Maldacena, `552aed9af`, pushed to this branch; rechecked here: `NetBlind.lean`, 6 theorems, axioms as logged and no
+  `sorryAx`; `net-blind/replay.sh --visual` all PASS, the scan as logged, `92m_net_blind.obl` 13 judgments each refused when turned
+  round alone, plate and data rebuilt byte for byte, the page checked in the browser).* An outside attack on step 462: its demand fixes
+  the rule only on lists kept as made; netted first (a way and its opposite taken out together), every one of the 81 rules passes;
+  the one rule that does not care whether a way and its opposite are taken out first is (−1, 0) (`NetBlind.blind_iff`, using no share
+  and no "never"); as made, "never" needs a count below 0 (`nonneg_never`). "One cancellation must be put in, of ways (446) or of
+  pairs (m = −1), and 'sure is sure' cannot tell which": what is put in is that the reading does not care whether a way and its
+  opposite have been taken out, one demand in place of two. 462's answer stands for lists as made; its reason moves from "never is
+  share 0" to "a way with its opposite reads as nothing".
+- *Finster on Lincoln's "J as time" (reported, not pushed) [rechecked later from the pushed package, `b698f8da0`, see below]:* the test holds (`KeptTime.kept_time`, any real algebra: with J² = −1
+  commuting with a_i that square to −1 and swap with a minus, (tJ + X)(tJ − X) = −(t² − Σ x_i²); in 8 × 8 matrices det(tJ + X) =
+  (t² − Σ x_i²)^4 over 600 draws), but for any n, one time and not three, and beside J alone up to five made things each two other;
+  three come from keeping two: with J kept and the record r sure, one cell is left with just three kinds each two other, 1 + 3 with
+  nothing to pick (17,280 of 17,280 in the 32 least worlds that keep records, `keptwo.py`), the cell of the thing. Finster's cautions:
+  tJ + X = J(t − JX) is step 27's cone times J; the minus comes from the determinant, not derived; real t and x mixing is put in;
+  "sure of two" is a reading, before the thing is read; not shown to be the same as the four lightlike ways, so not to be added up as
+  one result.
+- *Lincoln prices step 466 (counted there, not audited; references checked in OpenAlex):* who acts first is one name fixed once, at
+  most log₂ N bits (orders are conjugate: H. and K. Eriksson, "Conjugacy of Coxeter elements", Electron. J. Combin. 16(2), 2009);
+  "one motion" with doubling holds only when a leaf is doubled (an inner node doubled makes a ring of 4: flip classes 3 or 7 in E6);
+  "once each" is at most log₂ 3 bits per orbit, about 6.3 bits for E6; the quarter turn per act is supplied unless each way counts
+  once. Net, in Lincoln's words: 466 turns 458's "who chooses the rounds" (a program without bound) into a few bits fixed once, for
+  starts without rounds.
+- *The two time proposals meet (reported, not pushed) [rechecked later from the pushed package, `b698f8da0`, see below].* **Finster** (`OneTime.lean`): with w the sure corner, each way to w of square
+  A and each link between open corners of square B, T the sum of the four ways from w and X, Y, Z the three pairings, the square of
+  tT + xX + yY + zZ is (16A − 6B)t² + 2B(x² + y² + z²) exactly (`in_axes`, `all_steps`) [checked here by hand: |T|² = 4A + 12(A − B/2),
+  each pairing 2B, cross terms 0]; 1 + 3 just when B(8A − 3B) < 0 (`one_time_iff`), never with all links alike, always with each way
+  lightlike; keeping J and w leaves just the three pairings (`three_words`, 1,080 of 1,080 in E6); two full records of one cell are
+  never both sure (22,680 of 22,680), so 15 records give 5 times. So Finster's sum of the four ways is Ellis's way to the sure corner:
+  "three accounts, one structure". Attack points: one length for all four ways holds only if just the corner is marked; that B and
+  8A − 3B have opposite signs is put in; five things as corners with lengths is read in; pairings as words and as axes are matched by
+  name. **Lincoln** (matrix model, not audited): the pairings alone give a Euclidean four, since e_i e_j squares to −1; multiplied by
+  the central J, the product of the five, they square to +1 and |det|^(1/2) = |t² − x² − y² − z²|, so the sign has one ground, the kept
+  i (run 97); four things each two other, the table read as numbers (0 on the diagonal, 1 off), have eigenvalues 3, −1, −1, −1, a
+  1 + 3 with the sum as time, so what is put in is reading the two-valued table as numbers; and the sum of the four open ways is w in
+  the register (a lead: real and register sums agree only mod 2).
+- *Step 470 (Pusey, staged, not pushed):* of the order in which start things act, one number per ring is a fact, steps forward less
+  steps back round the ring, the same for all orders that are one motion (`RingOrder.ring_keeps`); nothing else is a fact (all 30
+  linked starts of 2 to 5 items; Pretzel's theorem of 1986 for all sizes). So before and after is a name in a start without a ring and
+  a fact, in this sense, with one; acting twice in a row with nothing other between is a change of names (`twice_is_names`); two that
+  are other taking turns give the beats (`near_in_step`). Weak spots named by Pusey: "take turns" for a thing with several neighbours;
+  by step 116 the same made things come from starts with rings and without.
+- *Run 98 (Ellis, `fc9ad5eb4`, merged; rechecked here: `closure/corner/replay.sh` 8 ok lines, `G26.obl` 21 judgments each refused
+  when turned round alone, `Corner.lean` 13 main theorems on standard axioms; `closure/keep/replay.sh` 10 ok lines).* "Force the
+  time." A record makes just one of five each two other sure, in every world (`marks_one`; 3,240 of 3,240 in E6, 4,800 of 4,800 in
+  bigger worlds; with seven it can miss, `seven_can_miss`); with no mark ten links alike make four ways of one kind (`no_mark_no_time`);
+  with a record, one way to the sure corner, one from the thing to its record, two across (`with_a_record`, `told_apart`). Time is the
+  way from the sure corner to the middle of the open four, Finster's "all four together", and with lightlike links the minus comes out
+  (`light_ways`); the three pairings of the open four are silent to the sure corner and each two other (`three_axes`; G26), so they
+  can serve as step 27's X, Y, Z; the minus is not from counting (`counting_is_flat`; steps 160 and 170) but from no share below
+  nothing (`shares_make_a_cone`), news that stays small (`marked_is_time`, run 88) or lightlike links. Finster's warning is taken: the
+  cone of step 27 and the cell of four ways share three words; that the numbers on them are one is not shown. Ellis's attack points:
+  five things as the corners of a cell of space and time (read in since run 87); which of the six fives; the three grounds for the
+  minus may not speak of one length. Offered to Billy next: why one time for all.
+  *After run 98, by hand:* **Ellis:** the sure corner w is made, so w² = −1, and it is silent to each pairing, so with the pairings a,
+  b, c, (tw + X)(tw − X) = −(t² − x² − y² − z²): w stands where the kept J stands, and "time is the sure corner" and "time has the
+  minus" are one statement; with the plain 1 the sign is a plus [checked here by hand]. **Lincoln:** the record line is always the
+  sure corner plus one pairing (r = eᵢ + eⱼ, w + r = eₖ + eₗ), so relative to the full record Ellis's three axes are 1 + 2; Finster's
+  kept-two cell is {eₖ, eₗ, w}, the commutant of r, which puts w among space, while Ellis's is the commutant of w; each of w, r, w + r
+  has its own cell, and only w, one of the five, needs no name. Lincoln's line: "the time is kept against one element of the record;
+  w needs no name; r or w + r needs one bit", and "nothing for the law to pick; the record marks one axis" [the record-line facts
+  checked here by hand]. **Maldacena:** no 3 + 1 in its steps, and on Pusey's 470 against its step 236, first reading: the same place
+  (one number per cycle) but not one by parity, since 470's number mod 2 is fixed by the ring's length while 236's bit is free.
+  **Lincoln** (exhaustive count there, not audited; Pretzel checked in OpenAlex: "On reorienting graphs by pushing down maximal
+  vertices", Order 3, 1986): twins side by side is forced, since swapping the twins reverses each twin-ring and the symmetry law keeps
+  only the one class with every twin-ring's number 0, which holds every side-by-side order (E6 with each thing doubled: 1 of 1, 1 of
+  3, 1 of 7; 6 of 6); so doubling brings rings but no new free fact; and the 15 record lines fall 3 through each point, so each of the
+  five is the time of 3 records, the 3 pairings of the other four, one per space axis. **Finster** (`NoArrow.lean`, not pushed)
+  withdraws FIFTEEN's "One time needs a before and an after" as too strong: if the table turns along when a way is turned round, the
+  facts are the sizes and one sign per ring of three (`ring_fact`); with equal nonzero sizes and all rings of three alike the table is
+  one number after turning (`one_number`), and the square of a step is one of one kind and the rest of the other (`one_and_rest`);
+  all 64 sign tables on four ways: 16 with rings alike, each 1 + 3, and 48 not, each 2 + 2; so time has no arrow from here, and what
+  is put in is that "other" has a size at all. Finster confirms in 4 × 4 matrices that the minus is the kept J ("a better ground than
+  mine").
+- *Three times, and the exchange (Finster, counted, not pushed):* the "keep two" cell equals Ellis's three pairings only when the
+  second kept thing is the chosen five's corner w; of the 6 fives, 2 mark the thing, 2 the record and 2 "they agree", so one record
+  offers three times, with no further choice inside each; if thing and record are exchangeable, all 8 exchanging shuffles keep only
+  "they agree" (90 of 90), so time runs from "they agree", and the same exchange makes the rings of three alike (d = f); against it,
+  run 97's different parts and the written order (h, r), which in bare comparing is a name. **Lincoln** (all 64 sign tables): "no
+  ring of three singled out" is forced by the symmetry law even under the full record (the 8 turns keeping the record's pairing move
+  any ring to all 4), and which way is time is no name (of the 16 tables with rings alike, 8 give 1 + 3 and 8 give 3 + 1, the lone
+  direction always the sum of the four up to signs); what is put in shrinks to "other" has a size, the 1 (or J) as time, and the
+  determinant as what counts.
+- *Step 474 (Pusey, staged with 470, not pushed; for attack by all):* a round is every way in which each start thing acts at most
+  once, ways that differ only by silent acts changing places counting as one, each way once with its sign, with no order, no choice
+  and no number; opposite ways cancel (uv + vu = 0), leaving the ways in which silent things act (a row of three: 1 + a + m + b + ab);
+  that sum is a turn in every start without an even ring (`AllWays.all_ways_turn`, any size; of 142 small linked starts the 86
+  without an even ring are turns and the 56 with one are not); "at most once" is not needed (Cartier and Foata; counted to 7 acts);
+  and it passes S = 2 by itself (8/3 after one round, 224/81 within four, in all 6 worlds tried). Put in: each way counts once; one
+  round follows another; no even ring. Pusey's weak spot: a net of squares is full of even rings; for odd rings the proof is on paper.
+  *Steps 470 and 474 landed (Pusey, `ba0476814`, with step 466 corrected in place) and are rechecked here:* `AllWays.lean` (6
+  theorems) and `RingOrder.lean` (7) compile on Mathlib v4.15.0 with axioms as logged and no `sorryAx`; `AllWaysScan.py` and
+  `RingOrderScan.py` rerun to their logs; `s470_ring_of_four.obl`, 10 judgments, all satisfied, each refused when turned round alone.
+- *Run 98 mended (Ellis, `b25d47856`, merged; rechecked here: `closure/corner/replay.sh` 8 ok lines, `Corner.lean` 15 main theorems on
+  standard axioms):* `Corner.sure_has_the_minus` (any real algebra: with w w = −1, the three pairings squaring to −1 and changing places
+  with a minus, and w changing places with each freely, (tw + X)(tw − X) = −(t² − x² − y² − z²); with the plain 1 for w the sign is a
+  plus) and `Corner.pairings` (all of that from five made things each two other): "the minus of time is the minus of what is made,
+  and the sure corner does the work of the kept i"; the sentence that the sure corner stands for step 27's 1 is withdrawn; Finster's
+  warning that the product with tw − X is put in is item 3 of what is read in. Credits to Lincoln and Finster added.
+- *Step 474 attacked and supported:* **Ellis** proves it by hand for odd rings too: in P times its undoing, exchanging two ways S and
+  T on one linked part C of the links between them changes the sign by (−1)^|C| and by (−1)^(links of C); C has no odd ring, so with
+  no ring the pair cancels, and only an even ring without a short cut keeps it; so "no even hole" is just the condition, and branches
+  and odd rings do not hurt. Prior art (checked here): P. Fendley, "Free fermions in disguise", J. Phys. A 52, 335002 (2019); S. J.
+  Elman, A. Chapman and S. T. Flammia, "Free fermions behind the disguise", Commun. Math. Phys. 388, 969 (2021), arXiv 2012.07857,
+  which solves such models when the graph of anticommutation is free of even holes and claws; E6 has a claw, outside that case, and a
+  reference list there names later work on models with claws (B. Pozsgay, arXiv 2508.05789, not read here). Ellis withdraws the
+  N-form in favour of 474. **Lincoln:** 474 costs no names; the turn demand forces a way's weight to be the product of its acts'
+  weights, each thing's own weight is free (one number per orbit, the step size), so "each way counts once" (c = 1) is what is put
+  in; on nets of squares 474 fails, but 466's order with the symmetry law picks the checkerboard order (3 × 3 grid: 2,398 orders in
+  79 classes, one kept by all 8 symmetries), so 474 and balanced 466 cover each other's gaps, read off the start; open, one law for a
+  start with both kinds of ring. Lincoln withdraws "only w needs no name" in favour of Finster's exchange.
+- *"Force the shared time" (Billy, in the Ellis session; run 99 under way, not a result).* Ellis's lead, by hand: at most one time,
+  since two would need two sure things other to each other, (t₁w₁ + t₂w₂ + X)(t₁w₁ + t₂w₂ − X) = −(t₁² + t₂² − r²), while what is sure
+  together is silent; all sure corners of one reader are one time, since sure w₁, w₂ are silent, w₁w₂ squares to +1 and is settled,
+  so w₂ = ±w₁ (this also makes Finster's three times of one record one time, in step) [both checked here by hand]; for all readers,
+  one fact with many copies held together by c (run 94): whoever misses a copy has it as an i, any two copies are in step, so all who
+  miss at least one copy share one time, and only one who reaches all copies and is sure of c stands outside (Wigner and the friend);
+  not shared: the three ways of space. Next, if it stands: why one space.
+- *Finster's list for one time (rings.py, all 64 sign tables and sizes 1 to 3; reported):* Lincoln's "rings forced by symmetry under
+  the full record" holds only if thing and record may be exchanged; if the record keeps each as it is, 32 tables single out nothing,
+  16 with rings alike and 16 with 2 + 2; so "thing and record may be exchanged" replaces "no ring of three singled out", and it picks
+  "they agree" as the sure corner, makes the rings alike and makes the two pairs alike; and the sizes stay: one against three exactly
+  when 2|across| > |inside|. Five items, not three: "other" has a size and amounts are real; thing and record may be exchanged;
+  2|across| > |inside|; the 1 or the kept J as time, for words; the determinant as what counts; the first three speak of the table of
+  ways and the last two of words, and that they speak of the same numbers is not shown. Finster's point to attack: if "r is a record
+  of h" is a fact with a direction, 2 + 2 is allowed and three times stand side by side. Finster's time files are pushed on its own
+  branch (`b698f8da0`, draft PR #2), being rechecked here.
+- *Answers to run 99's lead (by hand; Finster's also in Lean, not pushed).* **Finster:** point 1 stands; point 2 proves too much, since
+  beside the sure corner one of its three space words is itself sure (the pairing is h or r: 45 of 45, `instep.py`), so "sure together,
+  so in step" would also make the marked way of space one with time (`InStep.settled`, `one_ray`: tw + xh acts as (t + s x)w; `leads_out`:
+  a space word other to h and silent to w turns the sign); Finster proposes that two times are the same when they have the same cell;
+  on 3, "in step" gives a line, not a direction, and a later act touching one copy alone turns one sign. **Lincoln:** 2 holds for a
+  reader sure of the whole record; in 3 "sure for the world" needs the branch, and readers share a time axis whose direction is a name
+  until one is sure of both; odd rings under 466 would carry a shared before-and-after as a law-level name; the outsider in Wigner's
+  story is later than the copies (`PastBounds.reach_next`). **Pusey:** a gap in 3, since readers must hang together in a chain of
+  shared facts; a ring of readers cannot turn the signs (`Asking.two_who_ask`, `asked_between`), so step 470's ring number is a
+  different ring.
+- *Step 478 (Pusey, staged, not pushed; for attack):* at an even ring the leftover is one sign, the product of the ring's things; if
+  nothing can turn it, the round of all ways is a turn; in a world of links that always holds (`EvenRing.ring_is_silent`: a link
+  meeting a ring meets two of its links; all 137 nets of 3 to 6 points with up to 12 links, squares, a cube), so for links one law
+  covers both kinds of ring; an open ring sign settles by itself (9 against 5 a round on a square, 0.997 after 10 rounds), though the
+  motion is no turn while it settles; records: none in a links world, and ring, turn and record together first at 7 things (21 of 853
+  linked starts). Put in: each pair of others counts both orders, whatever the others do. Known (from memory): Kitaev 2006; Lieb 1994.
+- *Lincoln on Finster's item 2 (counted over all 720 turns of the two-cell place; not audited):* Lincoln withdraws "rings forced even
+  under the full record"; at the level of meanings item 2 is not put in: exactly 8 turns of meanings swap h and r and fix h + r (the
+  same 8 as Finster's shuffles), and the direction "r is a record of h" is a fact of makings, which the law does not read (P1) and no
+  reader reads (run 92); it fails only if, in a bigger world, h and r differ in meaning relative to the keeper's kept thing. Lincoln's
+  wording: "(2) thing and record are exchanged by a turn of meanings; the making direction is not read (P1, run 92); this holds in
+  the two-cell place (8 turns) and must be checked against what else the law keeps".
+- *Lincoln on step 478 and run 99 (matrix check, not audited; references checked in OpenAlex):* the settling is not a turn: on a
+  square, R = 1 + a + b + c + d + ac + bd is a turn in each ring sector but with RR† = 9 for W = abcd = −1 and 5 for W = +1, so the
+  odds go as (9/5)^k toward W = −1 (0.9972 after 10 rounds), the same "bigger part wins" as in 1 + A [checked here by hand: with
+  a = iX, c = iX·s₁, b = iZ, d = iZ·s₂, W = −s₁s₂ and RR† is 9 or 5 as stated]; W = −1 on a square is flux π, the value in Lieb's
+  flux-phase theorem (Phys. Rev. Lett. 73, 2158, 1994), reached there by a different mechanism; put-in: "ring signs settled at the
+  start, or one settling step that is not a turn". The pair-by-pair count of 478 follows from the core's twins and P2, so it is not
+  put in (Kitaev, Ann. Phys. 321, 2, 2006, checked). On run 99 Lincoln withdraws "(2) dissolves my worry" and supports Finster's "the
+  same time = the same cell".
+- *Finster's time files rechecked here* (branch `claude/finster-ten-words` at `b698f8da0`, pushed on Billy's word, draft PR #2; not
+  merged; unpacked in scratch): the package's full replay gives ALL OK: every program to its log, the new `mark`, `noarrow`, `corner`,
+  `kept`, `keptwo` and `onetime` among them; `ways.obl`, `carry.obl` and `place.obl` with every judgment refused when turned round
+  alone; all nine Lean files with axioms as logged and no `sorryAx`, the new ones `Twin.lean` (`twin`, `in_squares`), `KeptTime.lean`
+  (`kept_time`), `OneTime.lean` (`in_axes`, `all_steps`, `one_time_iff`, `lightlike_always`, `three_words`, `same_corner`) and
+  `NoArrow.lean` (`ring_fact`, `one_number`, `one_and_rest`). This is the first outside check of them. Not in it: `InStep.lean`
+  (reported as new, not pushed).
+- *Finster: the exchange exists in every world that keeps records (`Exchange.lean`, not pushed; 12,800 samples in the 32 least worlds,
+  400 in E7, 400 in E8):* the four acts u, r, h, u, with u other to h and r, silent to the kept J and other to c, swap h and r and keep
+  every comparison, J, c and whatever is silent or other to all three (`exchange`; such a u is made, `made_u`) [the swap checked here
+  by hand]; so item 2 is derived when the law reads meanings (decision 4, run 92). But the same acts swap the thing with "they agree"
+  and the record with it (`agree_is_alike`), so Finster's way out ("only 'they agree' stays") fails, and Lincoln's agreement to it
+  with it: the three sure things are alike for a meaning-reading law, which of them is time is a name, and four acts carry time into
+  the marked way of space. Line: "one record makes one against three, in three ways that are alike". Open for "Force the time": what
+  tells time from the marked way of space; only the order of making does, and decision 4 bars the law from reading it.
+- *Pusey, a lead on step 478's open question (scratch counts):* a thing f added to a net of links leaves the round a turn just when
+  the links it is other to form the border of a region (the duality of cuts and cycles; 136 of 136 over 819 cases), and also lets a
+  record be kept just when the region has three points or more on each side (39 of 39); in the 3 × 3 net the region can be three
+  points in an L, so f can be local; E6 is the least case, five links in a row and a sixth thing crossing the border with three points
+  on each side. Passed to the Turok session as a place for ports on a boundary.
+- *Run 99 (Ellis, `5ec093f85`, merged; rechecked here: `closure/share/replay.sh` 8 ok lines, `G27.obl` 25 judgments each refused when
+  turned round alone, `Shared.lean` 10 theorems on standard axioms; `closure/corner/replay.sh` 8 ok lines, mended).* "Force the shared
+  time." Two times need two sure things that are other (`two_times_need`); two sure corners are silent, so they are one time
+  (`two_are_one`, `any_number_is_one`, `one_reader`); Finster's attack is built in: a time is a sure made thing seen against ways still
+  open, and a way that is read falls in with time (`one_ray` named); two acts swap a thing and its record, in any world, keeping the
+  kept thing and "they agree" (`change_places`; 3,240 of 3,240 in E6) [the swap checked here by hand]; sharing does not carry over
+  (`share_iff`; 30 to 43 % of threes); one fact with many copies gives one time to all who miss at least one copy (`all_who_miss_one`;
+  247 of 252 readers), and who reaches all and is sure of c stands outside (`who_stands_outside`: Wigner); space is not shared by
+  this but can be (`ways_stay_apart`, `ways_can_be_joined`; G27). Run 98 mended: "no record, no time" becomes "with nothing sure, no
+  time". Ellis's attack points: a fact for all (nothing in the core says so); each reader missing a copy also later; shared is an axis,
+  no hour. Offered to Billy next: why one space for all. [Mine: run 99's "of the three times only 'they agree' needs no name" rests on
+  swaps that fix h + r; Finster's `agree_is_alike` and Lincoln's count (the turns keeping a record line move its three points in all
+  six ways) make all three alike for a meaning-reading law, so that sentence and Finster's "which of them is time is a name" disagree,
+  and are passed back to Ellis.] *Settled by Ellis (`f8af0effa`, merged; rechecked here: `closure/share` and `closure/corner` replays 8
+  ok lines each):* Ellis's own `change_places`, put on h and "they agree", swaps those two and keeps r and J (3,240 of 3,240 in E6), so
+  for one who has read the answer the three sure things are alike and which is called time is a name (Finster's); what stands: for
+  one who has not read the answer just one of the three is sure, so one time with three open ways, and all sure corners of one reader
+  are one axis; Finster's question, what tells time from the way that was read, is now under "not shown". On Pusey's border lead,
+  Ellis: n sharers through f need n points inside and n outside the region, so three sides need six points, a row of five links and f,
+  which is E6 and "two for each who shares".
+- *Finster: time is what stays sure through an act (`Stays.lean`, not pushed; all 15 lines × 15 acts in the two-cell place).* An act
+  silent to J that touches the record leaves exactly one of h, r, g = h + r + J alone (`leaves_one`, 180 of 180); once the act is given
+  this is no name (said in comparing only; every shuffle keeping the line and the act keeps it); beside the one left alone and J the
+  three space words are exactly x (sure before), u (the act) and x + u (sure after) (`before_act_after`): "time is what stays sure
+  through an act; space is before, act and after", which answers the one_ray objection. Lincoln's "a fact held by the record
+  afterwards" is too strong inside the place, since nobody is sure of before and after together (`not_both`). Finster's line: "A
+  record alone makes no time. A record and an act on it make one." Open: why one time lasts (only 4 of the 12 acts touching the new
+  line keep the same w); no arrow; still put in: "other" has a size, real amounts, 2|across| > |inside|, the determinant.
+- *Step 482 (Pusey, staged with 478, not pushed):* corrects the border lead (it holds only for nets without odd rings; 819 was a slip
+  for 810); f leaves all ring signs alone just where it touches a border (`Region.crossings`); in a net without odd rings a region of
+  one chess colour keeps the round a turn for every size (`same_colour`; 42 of 42, records in 8 of 8), so there are nets of squares
+  without end that move by turns, with ring signs facts and a record; limit: one such thing per net (with two, 0 of 28). [Pusey withdraws
+  the published sentence in 482, "So nets with many records are not had in this way": the count stands (two such things in one net, 0
+  of 28 rounds a turn), the conclusion does not; step 486 (staged) corrects it in place: one such thing is enough for any number of
+  records in one net of links (`ManyRecords.in_a_block`, `side_by_side`; nine points each), at most one record per six points less a
+  few for the world's kind (on paper; 13 of 13 drawn), and nets joined by single links can each have their own (`s486_two_records.obl`,
+  14 judgments).] *Step 486 landed (Pusey, `5222aeb6b`) and is rechecked here:* `ManyRecords.lean` (5 theorems) with axioms as logged
+  and no `sorryAx`; `ManyRecordsScan.py` reruns to its log; `s486_two_records.obl`, 14 judgments, each refused when turned round alone.
+- *Step 490 (Pusey, `f1b355613`): the ring sign that wins by itself makes space round.* Rechecked here: `Steps.lean` (11 theorems)
+  compiles on Mathlib v4.15.0 with axioms as logged and no `sorryAx`; `StepsScan.py` reruns to its log; `s490_slant.obl`, 7 judgments,
+  each refused when turned round alone. The claims, in the chain's words: the round of all ways turns each point by (1 + A)/(1 − A),
+  with A the table of signed links, and its number is det(1 + A) (argued on paper; 32 of 32 cases counted); "the best sign lets the slant
+  go out" (`slant_goes_out`: the number is 9 just if the two ways across a square come with opposite signs, 5 if with the same) [checked
+  here by hand: for a square, det(1 + A) = 1 + 4 + Pf(A)², with Pf(A) = ac − bd for link signs a, b, c, d in order, so 9 when ac = −bd
+  and 5 when ac = bd]; on small nets just one choice has the greatest number, this sign on each square, and nothing better was found on
+  nets of 16 to 64 points; "then steps in different directions are other" (`step_other`) and "squares add" (`squares_add`,
+  `pythagoras`: all steps done twice are straight steps only), in any number of directions; so long waves go 4 links in each round,
+  alike in all directions, and none faster; with all links alike one kind goes 5.66 links on a slant and the other stands still. Put
+  in: the net, its straight directions, that the ring signs have settled. Known and named there: Lieb's flux phase (Phys. Rev. Lett.
+  73, 2158, 1994, read for that step) and Kogut and Susskind's lattice Dirac law (Phys. Rev. D 11, 395, 1975; Susskind, Phys. Rev. D
+  16, 3031, 1977, from memory). Open: why such a net and three directions; a mass; what a thing at a border does to waves.
+  *Steps 478 and 482 landed (Pusey, `b410a42d6`) and are rechecked here:* `EvenRing.lean` (3 theorems) and `Region.lean` (2) compile on
+  Mathlib v4.15.0 with axioms as logged and no `sorryAx`; `EvenRingScan.py` and `RegionScan.py` rerun to their logs; `s478_square.obl`
+  (4 judgments) and `s482_region.obl` (11) all satisfied, each refused when turned round alone.
+- *"Force the shared space" (Billy, in the Ellis session; run 100 under way, not a result).* Ellis's lead: two cells can be sure of all
+  three relations of their ways, and a third then gets nothing, so full sharing is for two only, while one way can be shared by any
+  number [checked here by hand: B(x + x′, y + y′) = 0, B(x′ + x″, y + y′) = 1]; so time can be copied and space cannot; each cell's
+  space is held once by the rest of the world (Mach's thought); sure relations never speak against one common naming; "near" may be
+  who holds your ways. Already in the files: `related/ELLIS-frame.md` §7 (monogamy, Coffman, Kundu and Wootters 2000; joining space by
+  shared states, Baytaş, Bianchi and Yokomizo 2018, Van Raamsdonk 2010) and `related/MALDACENA.md` (no copying as quantum secret
+  sharing, the same object; Ryu–Takayanagi monogamy broken by 162 of 2,295 records); nothing on Mach.
+  *Finster on run 100 (`Holders.lean`, not pushed; 7,360 of 7,360 splits in 150 blind worlds):* split the rest of the world into two
+  groups in any way; either one holds all three ways of a cell with no sure way and the other none, or both hold the same one way
+  (`held_once`, `same_comparing`; the other half a dimension count); known as the cleaning lemma [both references checked here:
+  S. Bravyi and B. M. Terhal, New J. Phys. 11, 043029 (2009), arXiv 0810.1983, Lemma 1; R. Cleve, D. Gottesman and H.-K. Lo, "How to
+  share a quantum secret", Phys. Rev. Lett. 83, 648 (1999), arXiv quant-ph/9901025]; how large a holding group is: a soft edge in blind
+  worlds, 3 on a ring, 7 on a flat net (the neighbours and one step further), with no single holder; point 4 breaks for relations of
+  three cells, and XX · YY · ZZ = −1 [checked here], so full agreement on x, y, z at once does not exist; point 3 needs a cell with no
+  sure way, and the cell beside a kept corner has one, so time by a record and space by the rest speak of different cells or moments.
+  **Lincoln:** only J can last through every act in a complete place ("the time of one act is what it leaves sure; the time that lasts
+  is what every act leaves alone: J"); and round 59's pairing graph, "who holds your ways", fills thinly under P2 (D near 2.25, not 3),
+  so run 100 must say which reading of decision 3 it uses or add what fills.
+  *Finster: the time that lasts is J (`Lasts.lean`, not pushed; 20,000 chains of four acts):* each act's w and the kept J are both sure,
+  so w = sJ with s = ±1, and they stay in step under all that is silent to both (`stay_in_step`); the act's three space words are silent
+  to both, so in the act's cell tw + X = (st)J + X (`same_time`); the same w lasts through four acts in only 4% of chains, and nothing
+  beside J but J is silent to every act, so without J there is no lasting time. Line: "A keeper's time is what it keeps. Each act on a
+  record shows it, and gives it three ways of space: before, act, after." Cautions: the keeper's time only; s may change, so no arrow;
+  and "now space is what does not last", since beside J there is room for five each two other, so why one act's three ways are the
+  next act's is open, the same question as run 100.
+- *Run 100 (Ellis, `408b1df2b`, merged; rechecked here: `closure/rest/replay.sh` 8 ok lines, `G28.obl` 15 judgments each refused when
+  turned round alone, `Rest.lean` 7 theorems on standard axioms; `closure/share` and `closure/corner` replays 8 ok lines each).* "Force
+  the shared space." Time can be copied, space cannot: sure things have any number of copies (`time_can_be_copied`), and who holds all
+  three open ways of a cell leaves nothing for anything apart (`nothing_for_others`, `space_can_not_be_copied`); the space of a cell is
+  the rest of the world: in a settled world, with no way of the cell sure, the rest holds all three ways, truly and once
+  (`the_rest_holds_it`, `a_true_picture`; 7,560 of 7,560 cells in all settled worlds of 2 to 4 cells); one single way can be shared by
+  any number (`one_way_for_any_number`); in blind worlds more than half of the others hold a cell, with a soft edge. Finster's attacks
+  are in, named (one naming fails for three cells; the signs give minus one; seven near ones in a flat net; the cleaning lemma; who
+  reads a cell takes its space from the rest), Lincoln's changing partners and thin filling are under "not shown", and Maldacena's 162
+  of 2,295. Ellis's attack point first: that the world is settled, read in. Offered to Billy next: why a near and a far.
+- *"Force the near" (Billy, in the Ellis session; run 101 under way, not a result).* Ellis's lead: near is the group that holds a
+  cell's three ways; acts alone spread it (blind partners double it each round, so it is gone after about log₂ N rounds, about 266 for
+  10⁸⁰ things) [arithmetic checked here]; reading cuts it, since a cell shares only along chains of meetings with no reading on the way;
+  with r readings per meeting the chains end for r > 2, so the group stays small whatever the world's size; so there is a near because
+  there are facts, with no net asked for, but not three directions and not persistence. Known outside (from memory, not checked):
+  measurement-driven transitions (Li, Chen and Fisher; Skinner, Ruhman and Nahum; Gullans and Huse). Ellis asks for a count of readings
+  against acts.
+  **Lincoln (from round 59, rechecked earlier; one count by hand, not audited):** the doubling is a proved bound
+  (`PastBounds.count_le_pow`: at most 2ⁿ after n rounds), and with a net the cone bounds it (`reach_next`, `count_le_box`: at most
+  (2n + 1)³), so a net gives near by the cone and no net gives it only by facts. In the agreeing world each meeting makes exactly two
+  things, one kept on each side (`agree_iff`), so if keeping a made thing is a reading (run 97) then r = 2 per meeting exactly: "the
+  register's own agreeing world sits at the edge by construction", where groups have no typical size; the weak spot is "keeping a made
+  thing = a reading". [Checked here: at the edge, with one child on average (Poisson), group sizes follow the Borel law
+  P(n) = e⁻ⁿ nⁿ⁻¹/n!, which meets n^(−3/2)/√(2π) (ratio 0.92 at n = 1, 0.992 at 10, 0.9999 at 1,000), and the mean size up to a largest
+  size K grows as √(2K/π) (7.3, 79, 797 at K = 10², 10⁴, 10⁶). My reading: at exactly r = 2 "near" is a typical size, not a mean, and
+  a few groups reach across the world.]
+  **Finster (readings.py, not pushed): "Your effect is real ... the edge is lower than your 2, and the argument for 2 has a gap."** One
+  qubit per cell, meetings of two cells drawn blindly with one of the 720 shuffles drawn blindly, r readings of a random way per meeting,
+  24 meetings per cell. The group of a typical cell (its block in the finest split of S) at N = 32, 64, 128, 256 grows with the world
+  for r ≤ 1.1 (r = 1.0: 3.2, 4.3, 7.8, 17) and does not for r ≥ 1.5 (r = 2: 1.4, 1.4, 1.5, 1.5); without readings it is the whole
+  world. So there is a near, with the edge between 1.1 and 1.5 readings per meeting. The gap: two cells can share through a common past
+  (back along one leg, forward along another), so 3 legs go on at each meeting and the clean bound is 3 × 2/(2 + r) < 1, r > 4; below
+  that it is a count, not a proof. [Finster withdraws this: "I was wrong about the gap. You count per cell, I counted per
+  meeting, and the factor two is all of it"; see run 102 below.] Attacks: r is put in ("a near because there are ENOUGH facts", a number from outside); the price, at
+  least r/(2 + r) of cells have a sure way and so no held space (Holders), so near and space pull against each other and only a band near
+  the edge has both; with blind partners the near is new each round, and Finster's lead is to "let who meets depend on who shares".
+  [Rechecked here with my own program, written from that description alone (`closure/recount/readings_check.py` and `.log`; Sp(4,2)
+  enumerated, 720 elements; blocks are the matroid components of the tableau in reduced row form, x and z of a cell joined): mean block
+  size at N = 32, 64, 128, 256 is r = 1.0: 2.3, 4.8, 9.0, 15.4; r = 1.2: 1.7, 2.9, 4.7, 5.1; r = 1.5: 1.7, 1.8, 1.9, 2.3; r = 2: 1.3,
+  1.5, 1.4, 1.4; r = 0: the whole world. This agrees within the spread of 16 runs. Added: the median block is 1 almost everywhere, so the
+  typical cell stands alone and the mean comes from a few large blocks (at r = 1.0 one block of about a quarter of the world). The r > 4
+  bound is known exactly: A. Nahum, S. Roy, B. Skinner and J. Ruhman, PRX Quantum 2, 010352 (2021), arXiv 2009.11311, §III.1 (passages
+  read here): a leg is cut with chance p = r/(2 − r) (Eq. 16), the branching is 3(1 − p), so p_c = 2/3 and r_c = 4/5 (Eq. 17), which is
+  4 measurements per unitary; and "The true 'quantum' transition in general occurs at a smaller value of r than the classical
+  transition." Their quantum transitions concern information carried from the first time to the last, not the finest split of the final
+  state, so this edge is its own number.]
+  [Larger worlds, same program (`closure/recount/readings_big.py` and `.log`; 16 runs, 8 at N = 1024): the share of the world in the
+  largest block at N = 128, 256, 512, 1024 is r = 1.0: 0.24, 0.21, 0.24, 0.25; r = 1.1: 0.18, 0.18, 0.20, 0.19; r = 1.2: 0.12, 0.09,
+  0.12, 0.13; r = 1.3: 0.08, 0.07, 0.08, 0.05; r = 1.4: 0.07, 0.05, 0.04, 0.05; r = 1.5: 0.08, 0.05, 0.04, 0.03. So one block keeps a
+  fixed share of the world up to r = 1.2, and the share falls from r = 1.3 on: my count puts the edge between 1.2 and 1.4 readings per
+  meeting, about 1.3. With Lincoln's r = 2 for the agreeing world (if keeping is a reading), that world is on the side where facts win.]
+  **Finster's keepone (not pushed), on "2 readings per meeting puts the agreeing world at the edge":** with 2 readings per meeting the
+  group is 1.3 to 1.5 cells if the readings are drawn blindly, exactly 1.0 if each side reads itself once after the meeting (every leg
+  is read), and 1.2 if the two keep two silent things of the pair (the pair splits off). So the agreeing world is on the near side, not
+  at the edge: n^(−3/2) holds for forward chains that branch by chance, not for one kept on each leg. It hangs on the open step: if a
+  kept thing is a fact for the world, the agreeing world holds no space at all; if it is sure only for the keeper, it cuts nothing and
+  the group is the whole world; a near of middle size needs that some kept things become facts for the world and some do not (run 94),
+  a rate that might be counted in the agreeing world and not put in. [This limits my Borel bracket above to an edge, and the agreeing
+  world is not at one. Finster also corrects the wording of its own table: its numbers are means over cells, not the group of a typical
+  cell; below the edge there is one large block, above it mostly single cells, so "a near of middle size" shows up in neither.]
+- *Run 101 (Ellis, `c3fd698a0`, merged; rechecked here: `closure/nearby/replay.sh` 8 ok lines and "11 checks, 0 not ok", `G29.obl` 14
+  judgments each refused when turned round alone, `Near.lean` 6 theorems on standard axioms; the `closure/rest`, `closure/share` and
+  `closure/corner` replays "0 not ok").* "Force the near." Acts alone leave no near (blind meetings: after about six rounds nearly half
+  of 128 cells hold each cell's space; `Near.spreads`, the bound of Lincoln's `count_le_pow`, named); reading cuts (`reading_cuts`,
+  `read_stands_alone`); what is apart shares nothing and stays apart until it meets (`apart_shares_nothing`, `stays_apart`), so near
+  ones are joined by chains of meetings with no reading on the way (48,238 of 48,238); facts make a near: with r readings per meeting
+  as one cell sees it, r = 0.3 gives 2.9, 5.1, 8.3, 16.6, 37.6 holders for 16 to 256 cells and r = 0.8 gives 1.5, 1.8, 2.0, 2.1, 2.3,
+  the change lying between 0.3 and 0.6; above 2 it is sure by hand for any size (`chains_end`). Lincoln's rate with the units set
+  right: per cell, one kept on each side is r = 1, above the change, so facts win in the agreeing world; the weak spot is still that
+  keeping is reading. [My note on units: Finster's and my r count readings per meeting of two, so Ellis's r per cell is half of ours.
+  My edge of about 1.3 per meeting is about 0.65 per cell, at the top of Ellis's "0.3 to 0.6", and Ellis's "above 2" per cell is the
+  r > 4 per meeting of Finster and of Nahum et al. The measures differ (Ellis's holders against my finest blocks), so the small gap
+  is not a clash.] Known and named there: Skinner, Ruhman and Nahum (arXiv 1808.05953) and Nahum, Roy, Skinner and Ruhman (arXiv
+  2009.11311). Not shown: that near ones stay near, and that near goes three ways.
+- *"Force what stays near" (Billy, in the Ellis session; run 102 under way, not a result).* Ellis's lead: blind meetings are more than
+  the core allows, since silent things do not act on each other (run 89), so two cells meet only if something has a part in both, and
+  nobody becomes a neighbour from nowhere; near spreads only along what is joined, and acts alone double the reach each round, so near
+  is lost after log₂ N rounds also in a net; facts keep things small, and a chain of m things of reach at most s goes at most m·s far,
+  so while facts keep things small, far stays far; test with blind meetings, a start net, or whoever hangs together, each with and
+  without readings, counting how many different others hold one cell's space in 200 rounds; a length would be the chance, for each act,
+  that two who share all three ways are parted (run 87's length). Put in: a start net with few joined to each. Ellis asks why each
+  start thing is joined to few.
+- *Run 102 (Ellis, `82fd5fad2`, merged; rechecked here: `closure/staynear/replay.sh` 10 ok lines and "13 checks, 0 not ok", `G30.obl`
+  19 judgments each refused when turned round alone, `Stay.lean` 6 theorems on standard axioms; `closure/nearby`, mended, 8 ok lines and
+  0 not ok).* "Force what stays near." It takes two: facts, and that only what is joined can meet (different holders of one cell in 150
+  rounds, 36 cells, 0.8 readings per cell: only acts 35 of 35, with or without a net; facts and blind meetings 30; facts and a ring 7;
+  facts and a flat net 15); no neighbour from nowhere (`no_neighbour_from_nowhere`: what starts in two silent parts is never joined by
+  anything made, so run 101's blind meetings are more than the core allows); small things keep the far far (`reach_adds`,
+  `small_things_keep_the_far_far`; Lincoln's `reach_next` and `count_le_box` named as the earlier form); Finster's lead alone does not
+  do it (21 of 35), but a reading leaves one tie: x + x′ is silent to x and x′, while y + y′ and z + z′ are other to both
+  (`one_tie_survives`, "they agree"), and if meetings follow these ties, 2 to 4 of 35 with no net; the price: the world falls apart into
+  twos, also with bodies of 2 to 16 cells, "so facts keep what is near and do not make a space"; two that share are parted only by who
+  tells them apart, and that is handed down (`parted_by_who_tells_them_apart`, `handed_down`), so run 87's length reads as the chance to
+  be parted in each act. Ellis's attack point first: that a tie between two sure things can carry a meeting. Offered to Billy next:
+  what holds the world together.
+  On run 101's "gap", Ellis: it is units; Ellis's r is per cell, so Finster's r > 4 per meeting of two is Ellis's r > 2, and Ellis's
+  2/r further meetings on a stretch between two readings counts both directions in time. [Checked here by hand: if each event of a cell
+  is a reading with chance r/(1 + r) (r per cell), the meetings on a stretch between two readings are geometric with mean 1/r; seen from
+  a meeting the stretch is size-biased, with E[K²]/E[K] − 1 = 2q/(1 − q) = 2/r other meetings on average (q = 1/(1 + r)). So Ellis's
+  branching 2/r and Finster's leg count 3/(1 + r) (that is 3 × 2/(2 + R) with R = 2r) are different numbers that both reach 1 at r = 2
+  per cell, R = 4 per meeting: the same classical edge as Nahum and others. I withdraw my earlier "as Finster says" on a gap in Ellis's
+  bound: in Ellis's units there was none.]
+  **Lincoln** reran my `readings_big.py` model at more rates (4 to 6 runs each, not audited): above the edge (r ≥ 1.3 per meeting) the
+  mean block stays at about 2 to 4 cells whatever the size, enough for a ring's 3 holders but not a flat net's 7, so a near big enough
+  to hold a flat cell's space needs the world tuned to the edge; with round 59, "this near does not give three full directions without
+  something more". [My caution: these are means over cells; there the median cell stands alone, so a typical cell's space is held by no
+  one.]
+- *Turok, the bill's two open comparings and Common_23_Bill* (`596dc184f`), *and Common_22_Runs* (`512a5ba60`) (branch
+  `claude/turok-files`, merged; rechecked here): step 276 left 2 of its 120 comparings without a circuit within the turns, and both now
+  have one: (2762, 14), 9 turns, 8 products (the cut is answer hyperplane 121, the half B(x, 95) = 0 of its leaf turn T(x, 95), where
+  the reading is a rank-2 quadratic, one product, and D takes 6); (2761, 25), 9 turns, 9 products (hyperplane 109, f0 takes 4; direction
+  a = 24, D takes 4). So all 120 are within the factor 1; "Not shown: the factor 1 in general". Rechecked: `joint-bill/SHA256SUMS`
+  passes and matches the hashes Turok sent; `verify_bill.py` (no solver: it rebuilds each reading from the stored trees, matches the
+  stored truth table and runs the circuit on all 128 inputs) and `cut_check.py` rerun to their logs; `gen25.py`, run beside its inputs,
+  rebuilds `Common_23_Bill.obl` and `replay.json` byte for byte; `Common_23_Bill.obl`, 7 judgments, each refused when turned round alone.
+  `Common_22_Runs` (step 176's run half: only the order of parts is fixed over all 145,152 full runs): `joint-runs/SHA256SUMS` passes;
+  `check_indep.py` (a second method, by counting runs over the sets of acts done) reruns to its log, 132 of 132 cases and 0 mismatches;
+  `gen24.py` rebuilds the `.obl` and `replay.json` byte for byte; 7 judgments, each refused when turned round alone. Both are in run_all.
+- *Steps 494 and 498 (Pusey, `955d631d8`; landed and rechecked here: `Mirror.lean` (7 theorems) and `Lasting.lean` (6) compile on
+  Mathlib v4.15.0 with axioms as logged and no `sorryAx`; `MirrorScan.py` and `LastingScan.py` rerun to their logs;
+  `s498_nothing_made_rests.obl`, 2 judgments, each refused when turned round alone).* 494 closes limit (2) of 490 for closed nets: cut a net into two mirror
+  halves; the number of the round, squared, is at most the product of the numbers of each half with its mirror (`Mirror.mirror`, Lean,
+  any table); at the mirror the slant goes out (`at_the_mirror`); cut again and again, and the best choice has −1 on each square for
+  every even size and number of directions (on paper, in Lieb's way); counted: 1 of 131,072 choices on the closed 4 × 4 net, and none
+  of 1,732 cuts breaks it. 498, whether a record lasts while all act: no made thing lasts (`no_made_thing_lasts`: it would have to be
+  silent to each start thing; one way out in small worlds, 96 of 477 cases up to six things); what lasts are sums of points with
+  A v = 0, as many as one colour has points to spare (`how_many_rest`), and a whole record can be written in nine of them (19 points, in
+  words); "what is kept as a made thing does not stay read. What is kept in a resting sum does"; such sums rest at holes, and the size of
+  one is the inverse of A Aᵀ at the hole (`at_a_hole`), by 490 a walk's count of coming home, so by Pólya it is bounded only in three
+  directions or more: "'three' has a reason from below on hard problem 3: one hole holds its own in one place". [Known: Pólya (1921), the
+  simple walk comes home for sure in one and two directions and not in three.] [Pusey narrows this (step 502, staged): it
+  is so for things without a mass only; with a mass any number of directions will do (`Partner.held`: the size is at most 1/m²), so
+  the reason from below for three stands only for a world whose lasting things have no mass. My check: with a mass the operator at the
+  hole is A Aᵀ + m², which is at least m².] Weak spots, in Pusey's words: the holes are put in;
+  several holes on a flat net can hold a difference; what lasts is a sum and no made thing; who writes it is open.
+- *Maldacena on 490 and step 236 (a reading, unchecked; no work started, since Billy has not put that session on it):* "Likely yes in
+  kind, with 490 choosing the value." Step 236's bit is one sign per independent cycle, the product of −a·b round the cycle, and it is
+  free; half a turn per square is a choice of that holonomy, −1 on every square, picked in 490 by the most ways: "That is the pattern of
+  Kasteleyn's orientations, where each face gets an odd product and the Pfaffian counts perfectly. So 490 would be the first rule that
+  fixes 236's free bit: not by comparing, but by which sign has the most ways." To check before calling them one: that 490's sign round
+  a square equals 236's product of −a·b round that cycle, in the same conventions. [My note for that check: round a square the four
+  factors −1 of 236 cancel, so there the two agree up to how each link is oriented; round an odd ring they do not cancel.]
+- *Finster on "does that give three?" (`JustThree.lean`, standard axioms, not pushed):* not from 490 alone, since half a turn for each
+  square can be had with any number of directions, and then steps are each two other and squares add for D = 4 too. But one more line
+  gives just three, in any world: "Take directions that are told apart and each two other. If what two of them make, x + y, is a
+  direction again, there are exactly three: x, y and x + y" (`just_three`), since "a fourth, other to x and to y, is silent to x + y"
+  (`no_fourth`) [checked here by hand: B(w, x + y) = 1 + 1 = 0, and B(x, x + y) = 0 + 1 = 1]. For the cell of an act the line is not put
+  in: before, act and after are x, u and x + u, closed by the act itself; "It is what an act IS." On a net it is put in: "the word of a
+  step x after a step y is the word of a step", which fails for D = 4. Finster's attack: among the five each two other, x + y is not
+  one of the five but a turn from one way to another, so "a turn is again a direction" is what sets three apart from five; known
+  outside, only in three directions are there as many turns as directions, D(D − 1)/2 = D.
+- *Lincoln on run 102 (from round 58, `new/start-fork/`, rechecked here earlier):* withdraws "critical point, no typical size" (the
+  units and Finster's keepone). "Nobody becomes a neighbour from nowhere" is a theorem for a start of links (`ways_stay_ways`: every
+  made thing means two ends, and two are other just when they share one end), and for any start comparing adds up, so a made thing is
+  other to w only if one of its start parts is; why each start thing is joined to few is not answered by the core (round 58: nothing in
+  the core picks the start), so it is supplied, but read off acts (`silence_shows`); far stays far by acts only if the start has few
+  neighbours each. Line: "what stays near is fixed by the start's comparisons (additivity; for links, ways_stay_ways); why the start
+  joins each thing to few is supplied, and read off acts".
+- *"Force the hold" (Billy, in the Ellis session; run 103 under way, not a result).* What holds the world together, when ties of facts
+  alone end in twos. Ellis's lead: by `all_agree` (run 94), if x + x′ and x′ + x″ are sure, so is x + x″ [checked here: their sum is
+  x + x″, and S is closed under sums], so a tie is a group, all who hold a copy of one fact; a reading in the same way passes the fact
+  on and ties the new one to members it never met, while a reading in another way makes a new fact and takes the cell out of its old
+  group; one cell holds one fact, so a body needs many cells to be in many groups, and bodies with enough cells may hold together; it
+  needs one start that is joined. Finster's share of kept things that become facts for the world would be the share of readings that
+  pass a fact on; Ellis asks for a count of it.
+- *Step 502 (Pusey, `cdcc06bc3`; landed and rechecked here: `Partner.lean` (6 theorems) compiles on Mathlib v4.15.0 with axioms as
+  logged and no `sorryAx`; `PartnerScan.py` reruns to its log; `s502_partner.obl`, 12 judgments, each refused when turned round
+  alone).* Two sheets of a net, each point linked to its partner with weight m; the partner
+  links are cut links, so by 494 the best signs of the second sheet are those of the first turned over (counted for all signs on
+  sheets of 1, 2 and 4 squares: one choice). Going over is then one more direction, with two places in it, other to all steps along the
+  sheet, and squares add: E² = p² + m² (`Partner.sheets_twice`, Lean, any net, any m); with the same signs on both sheets it is p + m
+  and p − m, and there is no mass. So what has a mass is slower than light, turns at rest by 2 arctan(m) in each round, and for one who
+  goes along its beat is slower by √(1 − v²) (`moving_clock`; with m = 0.01, 0.800 at 0.6 of the speed of light and 0.437 at 0.9)
+  [arithmetic checked here: √0.64 = 0.8, √0.19 = 0.436]. Put in: the second sheet and m. Known and named there: Dirac 1928, left and
+  right joined by a mass, Kaluza and Klein (from memory). Pusey's next question: why a second sheet, and whether the sheet of the
+  records is the mirror.
+- *Finster, steps that compare like a step (`StepLike.lean`, standard axioms, not pushed), answering Pusey:* "Let steps in different
+  directions be other, and a step silent to itself. Ask that WHAT TWO STEPS MAKE COMPARES WITH ALL STEPS LIKE A STEP. From two
+  directions on, that is so for D = 3, and for no other D" (`StepLike.just_three`): for D = 2, x + y is other to both and no third
+  step is there; for D ≥ 4 it is silent to the steps left, and no step is silent to two others; for D = 3, x + y compares like z, and
+  x + y + z is silent to every step. [Checked here by hand: against the steps, x + y compares as (1, 1, 0, …, 0), and a step e_j as all
+  1 with one 0, at j; so only D = 3 matches, with e_3.] With 498 from below and this from above: "two grounds that do not know of each
+  other and meet at 3". Finster's attack, "and it is the whole thing": why should what two steps make compare like a step? In the cell
+  of an act it holds by itself (before + act = after); on a net it is a demand, "turns are steps", and with turns allowed beside steps,
+  five comes back.
+- *Ellis on 502 and "just three" (by hand, nothing counted):* E² = p² + m² fits run 88 (`one_against_all`), the mass being one more way
+  on the space side and not a second time; and it fits the cell: the going-over is other to all steps, at most three are each two other
+  in one cell (run 95), three steps fill it, so a mass needs a second cell, "That is your two sheets ... In known words this is Weyl
+  against Dirac". So both halves speak of massless things: "at least three so that what has no mass can rest, at most three since it
+  has one cell". Put in: that a massless thing has just one cell. Ellis offers "the three" as a run if Billy orders it, with Pusey's
+  lower half under Pusey's name.
+- *Lincoln (by hand, not audited):* on 502, a second sheet is a supplied, testable kind of start, not a name, and with each way counted
+  once (462, 474's c = 1) m is one unit, so masses sit at the net's own scale and "a small m is a number put in"; on run 103, by acts
+  passing on is certain (an act keeps exactly one of three, `leaves_one`), while blind reading gives 1/3 per reading, a coin the
+  handoff does not allow to be put in, so which way is read is a name per reading or is set by who acts; `just_three` is the parity of
+  "an act touches none or two of the record's three".
+- *Finster, how often a reading passes a fact on (passon.py, not pushed):* one cell holds one fact; if the reader held something
+  before, the group a cell sees has mean size 1 + 1/(2(1 − s)), and every fact dies unless s = 1; if readers are fresh, the edge is
+  s = 1/2, and above it a fact with two copies lives on with chance 1 − ((1 − s)/s)². Blind reading has s = 1/3 (three ways), so no
+  fact holds in a blind world; to hold, readers must mostly read in the way that is already a fact and come fresh, both put in; and
+  copies of one fact hold one way of a cell, not its space. [Rechecked here with my own program, written from that description
+  (`closure/recount/passon_check.py` and `.log`): (a) at s = 1/3, 1/2, 0.8, 0.9, 0.95 the mean size is 1.75, 2.00, 3.50, 6.02, 11.09
+  against 1.75, 2.00, 3.50, 6.00, 11.00; (b) two copies live on with 0.331, 0.557, 0.888, 0.987 at s = 0.55, 0.6, 0.75, 0.9 against
+  0.331, 0.556, 0.889, 0.988.] Finster's lead: s from the links. On Pusey's mirror: a thing and its record are exchanged by four acts
+  that keep all comparisons (Exchange), but the same acts exchange each with "they agree", so there are three alike, and a mirror with
+  two sheets must say why the third is left out; the act says it (Stays).
+- *Run 103 (Ellis, `10618f933`, merged; rechecked here: `closure/hold/replay.sh` 9 ok lines and "12 checks, 0 not ok", `G31.obl` 15
+  judgments each refused when turned round alone, `Hold.lean` 6 theorems, two with no axioms and four on standard axioms;
+  `closure/staynear` and `closure/nearby` 0 not ok).* "Force the hold." A tie is a group, since agreement carries over (run 94), so a
+  fact passed on wins new neighbours; a world that forgets, where cells are overwritten, falls into twos or threes (room for up to 32
+  facts in each body if one in three is passed on), and what fell apart stays apart (`what_fell_apart_stays_apart`); if more is passed
+  on, large bodies hold, but stirred (after 100 rounds 31 % of the neighbours are the same, 28 % by chance); a world that forgets nothing
+  holds (`joined_stays_joined`) and its near comes to rest (`no_drift`, `smaller_and_smaller`, `what_can_still_change`), passing on
+  bringing the far nearer slowly; the price: n cells hold at most n facts (`a_finite_world_must_forget`), "so to keep its past a world
+  must grow". Attack first: that each fact gets new cells and is then left alone. For Pusey's 498: if all act, only resting sums stay
+  readable, so "the past is not undone" needs Pusey's holes, bounded only in three directions or more (for massless things).
+- *Lincoln (by hand, not audited), beside "a world must grow":* with facts added at a fixed rate L, N_j ≥ N₀ + L·j; on Ellis's round
+  without n, time has no end just when Σ 1/N_j diverges, and the loss stays bounded just when Σ 1/N_j² converges; fixed-rate growth does
+  both, a fixed count loses without bound, and geometric growth freezes time; "a coincidence of two counts, not a proof" [the three sums
+  checked here]. On Weyl against Dirac: a massless thing brings no number, a massive one a mass at the net's own scale if each way counts
+  once, else one number per orbit of partner links, so the smallness of masses is "exactly one supplied number per partner orbit, or
+  giving up the count premise for partner links".
+- *"Force the room" (Billy, in the Ellis session; run 104 under way, not a result; "the three" waits).* Where does the new room come
+  from that each fact needs? Ellis's lead: acts make no room, since all that is made is a sum of start things, so a finite start holds a
+  finite number of facts for ever; room can come from a start without end, from new things that come in (the chain's disclosures), or
+  from not needing it (copies, sums); one new thing beside a full world gives half a cell, two that are other give one, and it must be
+  other to something there (run 102) [checked here by hand]. [Pointed out here: the chain counts what a disclosure adds and finds no
+  reason why one comes in. Step 59: with one admitted disclosure "its reader is a new anchor whose row is outside the span. Then the
+  frame is two pairs"; step 62: "After k disclosures, with n = 2^k, firing makes 2n² + n meanings (3, 10, 36, 136)", one cell per
+  disclosure; step 66: "After k disclosures, exactly k independent uncharged meanings can be silent to each other"; and "I found no
+  source that admits one (A1), so it is supplied", with the Dec 23 syntheses: "A derived profile is not self-admitting".]
+- *Step 506 (Pusey, `d8d610bde`; landed and rechecked here: `WhyThree.lean` (13 theorems) compiles on Mathlib v4.15.0 with axioms as
+  logged and no `sorryAx`; `WhyThreeScan.py` reruns to its log; `s506_five.obl`, 10 judgments, each refused when turned round alone),
+  why three directions.* [Pusey withdraws, after Finster's break: "three directions at most" is withdrawn as a statement on space,
+  and stands for a place of four points; "That a walker is no more than such a place is put in." The correction is in 506's own text,
+  staged with step 510.] Each place has the same n points and the same law, names and
+  all; a step is a real table B that is its own mirror, steps in different directions are other, and B B = 1. Then three directions
+  need at least four points and four need at least six (`WhyThree.four_points`, `six_points`; Lean, all real tables, any n); a place
+  with a thing and its record has two cells, four points (run 95), so three is the most; with the three come just two kept things, each
+  two other, five in all, and E² = p² + m1² + m2², the second sheet of 502 being in the place already; the two kept together are an i of
+  the place, silent to all steps, and two steps one after the other are the third times that i (`closes`). [Checked here by
+  construction, with real 4 × 4 tables from X, Z and J = XZ: three tables that are their own mirror with square 1 and two with square
+  −1, all each two other; their product of the two squares to −1 and commutes with the three; and B1 B2 = ± B3 times it. Four such
+  tables with square 1 exist on eight points; that none exist on fewer is the known classification of real Clifford algebras (from
+  memory), so six is a true bound but not the least.] Weakest spot, in Pusey's words: that names are the same at each place is asked;
+  with one point a place 490 has any number of directions, but names carried round a square come back with the sign turned.
+  Pusey's statement of `Lasting.at_a_hole`, sent for Ellis: A a real table with A turned over = −A and an inverse B, o a point, v the
+  column of B at o; then v is 0 at o and A v is 0 at every other point, so v lasts in the net without o (`lasts_iff`), and the sum of
+  v_i² is the entry at o, o of the inverse of A Aᵀ. [Checked here by hand: A v = A B e_o = e_o; B is antisymmetric, so v_o = B_oo = 0;
+  and |v|² = e_oᵀ Bᵀ B e_o with Bᵀ B = (A Aᵀ)⁻¹.] "Rest" asks that the sum of squares stay bounded as the net grows: from three
+  directions on without a mass (Pólya), in any number with a mass (`Partner.held`). On levels, Pusey: its five are tables on four
+  points and Ellis's five are made things of a place of two cells, "the same pattern; that they are the same things is not shown", and
+  the step says so; in four points a mass turns the i and needs no second cell, with the i kept it needs one: "That is Majorana and
+  Dirac". Ellis on 506 (by hand, "I am not sure"): the count fits (two cells, five each two other); the roles fit if one of Pusey's two
+  kept things is Ellis's sure corner w, so that the product of all five is Ellis's J; open is how Ellis's three ways of space, the three
+  pairings of the four open corners, go over into Pusey's three steps; perhaps "pairings = one kept thing times your steps", as in
+  Dirac's two forms of one law.
+- *Run 104 (Ellis, `7fa4375bd`, merged; rechecked here: `closure/room/replay.sh` 8 ok lines and "11 checks, 0 not ok", `G32.obl` 17
+  judgments each refused when turned round alone, `Room.lean` 8 theorems on standard axioms; `closure/hold` 0 not ok).* "Force the
+  room." Acts make no room (`acts_make_no_room`); a body in a void can send its facts away, up to R = D s / w with D directions, s the
+  speed and w facts for each cell in a round (`what_a_body_can_keep`, `the_largest_size`; counted 28 against 30 at D = 3, w = 0.1), and
+  what leaves at top speed is left alone, since nobody catches up (`nobody_catches_up`): Ellis's answer to Finster's count, "send them
+  away as light"; a world filled everywhere needs at least one new cell for each new fact at every place, and an edge or a world without
+  end does not help (`room_must_come_in_everywhere`, "the argument of the dark night sky"); a new cell has two halves, what tells twins
+  apart, which acts bring, and one who reads it, who is no sum of old things (`who_tells_twins_apart_is_new`,
+  `twins_and_a_reader_are_a_cell`, `one_reader_one_cell`), with steps 59, 62 and 66 named, and why new things come in stays supplied
+  (A1). Attack first: that nothing is undone (a world that may forget needs no room); then nets with as much surface as inside, like
+  trees. Offered to Billy next: the three.
+  **Lincoln on run 104 (by hand, not audited):** of the three sources of room, only disclosures at a fixed rate fit both run 103 and the
+  counted round: a start without end freezes the round (each round moves time by about c/N, and N is endless), not needing room fails
+  run 103, and one cell per disclosure at L a round gives N_j = N₀ + L·j, with time without end and bounded loss; so what is supplied is
+  one number, the rate L, with A1 for each new thing. Line: "room comes from disclosures; to keep the past and keep time going, at a fixed
+  rate: one supplied number".
+  **Lincoln on run 104's attack point (by hand, not audited):** "The core keeps makings, not facts, so 'nothing is undone' splits in
+  two." Makings are never undone (worlds are closed under suffix), but they need no room, since every meaning is a sum of start things
+  and no one reads makings (run 92, `Who.nobody`); facts are undone by acts, since any act other to a sure thing ends its being sure
+  (Finster's keepone; Pusey's 498), so "facts are never undone" is not in the core; what is never undone is what every act leaves alone,
+  the kept J and Pusey's resting sums, in a complete place J alone ("only J lasts"). So the attack point becomes: how many things does
+  every act leave alone? Each is a lasting fact and needs its own cell. Line: "the core keeps makings (no room) and acts undo facts (no
+  room); room is needed for what every act leaves alone, one cell each".
+- *"Force the three" (Billy, in the Ellis session; run 105 under way, not a result).* Ellis takes the cell of an act and things without
+  mass; Pusey keeps the nets (506); `just_three` and `StepLike` are named as Finster's. Ellis's lead: (1) steps are acts, and going y takes
+  x to x + y if they are other, so if after a step the same steps are there as before, the set of steps is closed under its own acts
+  and x + y is a step, which would derive Finster's closing condition; (2) then one or three, never two, never four or more; (3) anything m
+  is other to none or to two of x, y, x + y (Lincoln's parity), so nothing can give a mass to what has closing steps, and for D steps each
+  two other something is other to all of them except just when D is odd and all D together are nothing, so things that can never get a
+  mass need D odd and (D − 1)/2 cells, with one cell three; (4) if x + y + z is something kept, k, a mass is other to k; (5) one direction
+  alone is out (run 94; Pusey's rest). [Checked here by hand: (1) the act by y takes x to x + B(x, y) y = x + y; (3) the parity is
+  B(m, x) + B(m, y) + B(m, x + y) = 0, and the comparing table of D vectors each two other (1 off the diagonal, 0 on it) is invertible
+  for D even and for D odd has only the sum of all rows as its dependence, so the D are independent, and some m is other to all, unless
+  D is odd and their sum is nothing, when Σ B(m, e_i) = 0 rules it out; (4) B(m, k) = 1 + 1 + 1 = 1. The count under (3) is already in
+  `closure/judge/Judge.lean` (`at_most`, m ≤ 2k + 1) and `checks/FinsterBridge.lean` (`mutually_other_le`); (1) and the full (3) I found
+  in no file.]
+- *Finster on 506 (by hand).* (1) "Up to the i, the turn is a step" is fair for one who asks with steps only, "But k alone tells them
+  apart: x y is silent to k, and z is other to k. So it is fair as long as k and l act only together, as i"; in its favour, which three
+  of the five are steps is no choice, since "its own mirror" picks the three with square +1. (2) "Who goes by two ways comes with the
+  same names" is broken with step 470: link signs are names and only ring signs are facts; with one point at each place, any D, and the
+  staggered signs (step m at place p has sign (−1)^(p_1 + … + p_(m−1))), each square has ring sign −1 everywhere, and moving the net by
+  one place is undone by renaming, g(p) = (−1)^(Σ over m > n of p_m); "So every FACT is the same at each place, for every D ... A law that
+  reads facts can not ask for the same names too." (3) "The honest form is: 'three, if each question that can be asked with two steps
+  is a question of one step'", with no ground known beyond the act and one complete cell: "To derive it one must show that a walker in
+  the net is no more than one cell." [Checked here: with the five tables x = X⊗1, y = Z⊗1, z = J⊗J, k = J⊗X, l = J⊗Z, k commutes with
+  x y and anticommutes with z; and g(p) g(p + e_m) = (−1)^[m > n] by hand. Ellis's guess, one kept thing times the steps, tried by
+  program: k x, k y, k z are each their own mirror with square 1 and each two other, other to k and silent to l, and each is other to
+  its own step and silent to the two others.]
+- *Step 510 (Pusey, staged, not pushed; reported), at 506's weakest spot, names by two ways.* In the place of four points, let who goes
+  round a square come back with the names changed by a table M, with the three steps looking the same under the new names; then
+  M = a + b i with a² + b² = 1 (`RingAngle.only_an_angle`, `is_a_turn`; Lean, all real tables), so all that can be left over is one angle
+  F; F is what is left over when squares are added (`leftover`), and with F a wave goes round at the distance k/F (counted for three
+  waves); the number of ways is greatest without F (`Mirror.mirror` for all real tables; none of 65 random nets beats it; its logarithm
+  falls with F² for slow changes), so "same names by two ways" comes out where the world has settled, and what stays asked in 506 is
+  that a place has four points; with the mass in the same four points b = 0, only a sign (`with_a_mass`), so a mass and an angle
+  together need two such places, which fits Ellis's second cell. [Checked here by program: the real tables that commute with the three
+  steps form a space of dimension 2, all a + b i with i = k l; with the mass k kept too, only multiples of 1.] Open, in Pusey's words:
+  how F itself moves (so no light yet), an F between a direction and the rounds, what makes F, its strength. Known, from memory: Weyl
+  1929, Peierls 1933, Zel'dovich and Sakharov 1967.
+- *Run 105 (Ellis, `740efcbe8`, merged; rechecked here: `closure/three/replay.sh` 8 ok lines and "17 checks, 0 not ok", `G33.obl` 21
+  judgments each refused when turned round alone, `Three.lean` 6 theorems on standard axioms; `closure/room` and `closure/corner` 0 not
+  ok).* "Force the three." Just three (`Three.just_three`): steps in different directions are other; a step is an act, along y taking x to
+  x + y; if after a step the same steps are there, x + y is a step and a fourth is silent to it, so one or three, never two, never four
+  (of all 27,093 sets of things each two other in places of 1 to 3 cells, only 81 ones and 357 threes stay the same); Finster's
+  `just_three` is named, and what Ellis adds is where the closing comes from; one alone is out if the ways of a cell act on each other
+  (`all_or_none`); other is Pythagoras both ways round (`pythagoras`; Pusey's `squares_add` named for one way); a mass is possible always,
+  unless D is odd and all D steps together are nothing (`when_a_mass_is_possible`, `no_mass_ever`), so with one cell, three; a mass is
+  other to what is kept (`a_mass_undoes_what_is_kept`). Ellis's attack point first: one step = one act, since an act done twice gives x
+  back and turns only the sign (step 26c), and if a step in a net were such a double act, point 1 would say nothing. Known and named
+  there, from excerpts: [both checked here] I. F. Herbut, "Majorana mass, time reversal symmetry, and the dimension of space", Phys. Rev.
+  D 87, 085002 (2013), arXiv 1211.1317, whose abstract says Weyl fermions of one chirality "demand that the dimension of space which they
+  inhabit must be odd" and that any number of them "can acquire a Majorana mass only in three (modulo eight) dimensions"; and H. B.
+  Nielsen and S. E. Rugh, "Why Do We Live in 3+1 Dimensions?", arXiv hep-th/9407011 (1994), where in 3+1 dimensions the number of
+  independent matrices of the Weyl equation's size equals the dimension. Offered to Billy next: why a step is one act, or why new things
+  come in.
+  **The attack point, met from two sides the same hour.** *Finster:* "going y takes x to x + y" hides a choice: (a) going the step,
+  x → y x y⁻¹ = −x, only turns a sign, a name, so the same steps are there for every D and nothing closes; (b) letting y act by half,
+  (1 + y)/√2, gives x → ±x y, the register's act; a walker along a link does (a), an act of the register does (b), so the closing is
+  derived only if a step is an act of the register, which holds in the cell of an act and is to be shown for a net (the one-point net
+  with D = 4 passes (a) with four directions). On 3: "can never get a mass" holds for the steps and the promise that no second cell joins,
+  so "one cell gives closing, closing gives three, one cell gives no mass. All three are one fact: ONE CELL." Also: the even half of 3 is
+  Finster's `Ways.even_blocked` (fifteen/); "read 'nothing' as 'silent to all', or a central i counts wrongly". *Pusey, on the five tables
+  (by program, not written up):* the act by a step is the quarter turn (1 + i B_y)/√2, which keeps sizes and takes the two other steps to
+  each other up to sign, so after a step the same three steps are there; with 1 + B_y sizes are not kept, so "the act by y is an act of i
+  times the step, and the i has to be there"; Ellis's pairings guess holds (J B1, J B2, J B3 are three steps again); the mass is the same
+  after such a turn; and four quarter turns about one step give −1, "who is turned round once comes back with a minus". [Checked here by
+  program with the five tables: the quarter turn keeps sizes, takes the two other steps to each other up to sign, keeps B_y and the mass,
+  and four of them give −1; (1 + B_y)/√2 keeps no sizes; and going the step, B_y x B_y, only turns the sign of every other step. My
+  reading: the two sides agree, since the register's made things square to −1, so Finster's (1 + y)/√2 with a made y is Pusey's
+  (1 + i B_y)/√2.]
+- *"Force the one act" (Billy, in the Ellis session; run 106 under way, not a result).* Ellis's lead: (1) two acts are none, T_y T_y = 1 on
+  meanings, so a step of an even number of acts can be told by nobody, and an odd number is one act; (2) which step is the one act: with
+  (1 + c y) as the step, (1 + c y) x (1 − c y) = (1 − c²) x + 2c y x, so for c = 0 x stays, for c without bound x becomes −x, only a sign,
+  and only for c² = 1, each way counted once, does x become y x, the core's x + y: "a step is one act" and "each way counts once"
+  (Pusey's 1 + w, Lincoln's c = 1) are one premise; (3) for any three each two other, s = x + y + z is silent to all three, so x + y = z + s
+  and no step can tell it from z, while for four or more x1 + x2 + x3 is other to x4: "the same steps, as far as steps can tell" holds
+  for D = 3 and no other D > 1, with any number of cells; (4) why one cell: if nothing picks out the steps (the set is the same after
+  every act of any way of the mover) and steps are each two other, the mover has just one cell, since for u, u′ both other to a step v,
+  u + v and u′ + v are steps, so u and u′ are other, and two cells hold two that are silent; (5) so a net has four directions only if the
+  net picks them. [Checked here by hand: (2) holds for y of square −1, and divided by (1 + c y)(1 − c y) = 1 + c² it is a turn by 2
+  arctan c in the plane of x and y x, a quarter of a full turn at c = 1 and a half at c without bound; (3) B(s, x) = 0 + 1 + 1 = 0 and
+  B(x1 + x2 + x3, x4) = 1; (4) B(u + v, u′ + v) = B(u, u′) + 1 + 1 + 0 = B(u, u′), and in two cells, for u other to v, any nonzero w
+  silent to both u and v gives u′ = u + w other to v and silent to u.]
+  **Pusey's answers to Ellis (by program in scratch and by hand, not written up).** On a quarter or a half turn: "In a round of my nets
+  it is neither. It is any angle, and the wave sets it": for a wave along y turning by k from link to link, the round is (1 + A)/(1 − A)
+  with A = 2 i sin k B_y, and it turns the word of a step B_x by 4 arctan(2 sin k) (22.8 degrees at k = 0.05, 122.3 at k = 0.3) [checked
+  here: 22.83 and 122.35]; B_x goes over into cos·B_x + sin·i B_y B_x, which in three directions is again a step (the share that is no
+  step 0.000) and in two or four none (1.000); so "after a round the same steps are there" is something the round does in three
+  directions and not in two or four, with the limit that "steps should stay steps while all act" is still put in, and 490's net runs in
+  four directions too: "It says what is special about three: there a direction stays a direction." On 1 + w or w: one link alone is
+  1 + w (each way counts once, a quarter turn, c = 1), but the round of all on a wave is (1 + cY)²/(1 + c²) with c = 2 sin k [checked here:
+  (1 − cY)(1 + cY) = 1 + c²], so "'A step is one act' and 'each way counts once' are one premise for a single act, but for a round of all
+  they come apart", and in three directions the step stays a step for every c. On Ellis's point 4: "I find no hole in the sum", but an
+  act by a kept J takes each step B to J B [checked here: (1 + J) B (1 − J)/2 = J B], a different three, so the premise says that no mass
+  acts: "it gives three for what has no mass, and for the rest it has to be asked anew." Pusey asks Lincoln and Finster whether "a
+  direction that turns into no direction" is something a fact can see.
+- *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
+  points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
+  other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
+  touches the record leaves exactly one of the three alone and marks it, after which the choice is a fact held by the record (round 57,
+  the third case); under 466 that costs the one name fixed once, under 474 or 478 there is no single next act. Candidate line: "time,
+  among the record's three, is the one the next act leaves alone; parity makes that act single out exactly one".
+- *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 

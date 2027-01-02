@@ -1,0 +1,33 @@
+# Step 502. Two sheets of a square of links. The first: a is 1-2, b is 2-3, c is 3-4, d is 4-1. The second: e is 5-6, f is 6-7, g is 7-8, h is 8-5. And each point is linked to its partner: p is 1-5, q is 2-6, r is 3-7, s is 4-8.
+# The partner links are one more direction, like the two others. Each square across, of a link, its mirror link and two partner links, is silent as a whole to everything. And both ways over to the partner of the next point make one meaning, a link on the slant. By step 494 the best sign lets it go out, so nothing goes along and across at once.
+model TwoSheets {
+  port [a, b, c, d, e, f, g, h, p, q, r, s]
+  compare = [[0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0], [1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1], [1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1], [0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0], [0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0], [0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1], [1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0], [1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0], [0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0], [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0]]
+}
+case all = [a, b, c, d, e, f, g, h, p, q, r, s]
+zero = other(a, a)
+read none = compare(zero, all)
+read s1 = compare(other(a, other(q, other(e, p))), all)
+prove force(none, 0, s1, 0)
+read u1 = compare(turn(q, a), all)
+read v1 = compare(turn(e, p), all)
+prove force(u1, 1, v1, 1)
+prove force(v1, 1, u1, 1)
+read s2 = compare(other(b, other(r, other(f, q))), all)
+prove force(none, 0, s2, 0)
+read u2 = compare(turn(r, b), all)
+read v2 = compare(turn(f, q), all)
+prove force(u2, 1, v2, 1)
+prove force(v2, 1, u2, 1)
+read s3 = compare(other(c, other(s, other(g, r))), all)
+prove force(none, 0, s3, 0)
+read u3 = compare(turn(s, c), all)
+read v3 = compare(turn(g, r), all)
+prove force(u3, 1, v3, 1)
+prove force(v3, 1, u3, 1)
+read s4 = compare(other(d, other(p, other(h, s))), all)
+prove force(none, 0, s4, 0)
+read u4 = compare(turn(p, d), all)
+read v4 = compare(turn(h, s), all)
+prove force(u4, 1, v4, 1)
+prove force(v4, 1, u4, 1)

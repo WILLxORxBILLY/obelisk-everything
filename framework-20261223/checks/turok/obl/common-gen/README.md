@@ -25,3 +25,5 @@ Agent-written, 2026-12-31. Each script writes its `.obl` file into the folder it
 | gen21.py | Common_19_Weigh.obl (and replay.json); one model; weights and acts of 2 to 4 things, weight x way under every antisymmetric exchange, with a symmetric control | 7bt |
 | gen22.py | Common_20_Clocks.obl (and replay.json); one model; every ordered pair of the bare frame things of depth <= 4 and size <= 6, with three counts | 7bu |
 | gen23.py | Common_21_Balance.obl (and replay.json); one model; weights and general parts of 2 or 3 things, weight x way under every antisymmetric exchange | 7bv |
+| gen24.py | Common_22_Runs.obl (and replay.json); one model; every ordered pair of the bare frame things to depth 2, over all 145,152 full runs | 7bw |
+| gen25.py | Common_23_Bill.obl (and replay.json); one model; the two comparings step 276 left open, each with a circuit within its turns | 7bx |

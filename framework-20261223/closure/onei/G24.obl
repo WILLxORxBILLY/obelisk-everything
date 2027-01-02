@@ -1,0 +1,53 @@
+# G24. Three places, a, b and g, of five things each, each two of a place other to each other. Their i's: the sum of the five of a place. Two links: c between a and b, other to two things of each. And m between b and g, other to one thing of each.
+# 1 to 3: each i is silent to the things of all three places. 4, 5: c is silent to the i of a and to the i of b. 6: and to the i of g.
+# 7, 8: m is other to the i of b and to the i of g. 9: and silent to the i of a.
+# 10: m leaves alone that b and g agree: it turns both. 11: but that a and b agree, it does not leave alone. So a link that is odd at both ends breaks the agreement with a third place.
+# 12: without m, the i of a and the i of b answer everything alike: they are one. 13: m is the only one that tells them apart.
+# 14, 15: c looks at a like a thing of a: it answers the five of a as a1 and a2 together do. The same at b.
+# 16: no thing of b, and no sum of them, looks like m there. For each is silent to the i of b, and m is not: it is not so that m answers the i of b with nothing.
+model Places {
+  port [a1, a2, a3, a4, a5, b1, b2, b3, b4, b5, g1, g2, g3, g4, g5, c, m]
+  compare = [[0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0], [1,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0], [1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0], [1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0], [1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0], [0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,1,0], [0,0,0,0,0,1,0,1,1,1,0,0,0,0,0,1,0], [0,0,0,0,0,1,1,0,1,1,0,0,0,0,0,0,1], [0,0,0,0,0,1,1,1,0,1,0,0,0,0,0,0,0], [0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,1], [0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,0,0], [0,0,0,0,0,0,0,0,0,0,1,1,0,1,1,0,0], [0,0,0,0,0,0,0,0,0,0,1,1,1,0,1,0,0], [0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0], [1,1,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0]]
+}
+case things = [a1, a2, a3, a4, a5, b1, b2, b3, b4, b5, g1, g2, g3, g4, g5]
+case nomirror = [a1, a2, a3, a4, a5, b1, b2, b3, b4, b5, g1, g2, g3, g4, g5, c]
+case ofa = [a1, a2, a3, a4, a5]
+case ofb = [b1, b2, b3, b4, b5]
+case cc = [c]
+case cm = [m]
+read one = [0]
+read z5 = [0, 0, 0, 0, 0]
+read z15 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read z16 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read d1 = compare(other(other(other(a1, a2), other(a3, a4)), a5), things)
+prove force(z15, 0, d1, 0)
+read d2 = compare(other(other(other(b1, b2), other(b3, b4)), b5), things)
+prove force(z15, 0, d2, 0)
+read d3 = compare(other(other(other(g1, g2), other(g3, g4)), g5), things)
+prove force(z15, 0, d3, 0)
+read d4 = compare(other(other(other(a1, a2), other(a3, a4)), a5), cc)
+prove force(one, 0, d4, 0)
+read d5 = compare(other(other(other(b1, b2), other(b3, b4)), b5), cc)
+prove force(one, 0, d5, 0)
+read d6 = compare(other(other(other(g1, g2), other(g3, g4)), g5), cc)
+prove force(one, 0, d6, 0)
+read d7 = other(compare(other(other(other(b1, b2), other(b3, b4)), b5), cm), [1])
+prove force(one, 0, d7, 0)
+read d8 = other(compare(other(other(other(g1, g2), other(g3, g4)), g5), cm), [1])
+prove force(one, 0, d8, 0)
+read d9 = compare(other(other(other(a1, a2), other(a3, a4)), a5), cm)
+prove force(one, 0, d9, 0)
+read d10 = compare(other(other(other(other(b1, b2), other(b3, b4)), b5), other(other(other(g1, g2), other(g3, g4)), g5)), cm)
+prove force(one, 0, d10, 0)
+read d11 = other(compare(other(other(other(other(a1, a2), other(a3, a4)), a5), other(other(other(b1, b2), other(b3, b4)), b5)), cm), [1])
+prove force(one, 0, d11, 0)
+read d12 = compare(other(other(other(other(a1, a2), other(a3, a4)), a5), other(other(other(b1, b2), other(b3, b4)), b5)), nomirror)
+prove force(z16, 0, d12, 0)
+read d13 = other(compare(other(other(other(other(a1, a2), other(a3, a4)), a5), other(other(other(b1, b2), other(b3, b4)), b5)), cm), [1])
+prove force(one, 0, d13, 0)
+read d14 = compare(other(c, other(a1, a2)), ofa)
+prove force(z5, 0, d14, 0)
+read d15 = compare(other(c, other(b1, b2)), ofb)
+prove force(z5, 0, d15, 0)
+read d16 = compare(other(other(other(b1, b2), other(b3, b4)), b5), cm)
+refute force(one, 0, d16, 0)

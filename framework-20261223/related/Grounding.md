@@ -1052,6 +1052,54 @@ Billy: "Attack step 374". Step 280.
 
 ---
 
+### Run AW. The bill's factor 1 where both sides pay
+
+Billy: "DO A FUCKING MASSIVE BREAKTHROUGH". Step 284.
+
+**Collision.** The factor 1 beyond six answers was proved when one side does not pay (step 276). Where both sides pay was untested.
+
+**Report.**
+1. *The reading of two walks is a bilinear form in their prefix products.* [on paper; checked]
+2. *Of 62 comparings with 7 answers where both sides pay, 34 fit, and 28 are not settled.* [circuits checked]
+3. *A shaped search certifies in seconds what the unconstrained one cannot.* [checked]
+4. *No pure chain of one product per paid step exists for many comparings.* [exact]
+
+**Outcome.** Open. The hard core is located, with a normal form and a fast certificate. Not the breakthrough asked for.
+
+---
+
+### Run AX. The rule of sums: can "ways add with their signs" be got from the register?
+
+Billy: "Attack rule of sums". Step 288.
+
+**Collision.** Pusey's steps 446 to 454 put in the rule of sums (446, 450) or replace it by counting pairs (454).
+
+**Report.**
+1. *As an act, a sum of ways is made words with weights; under all of it each meaning's makings cancel.* [exact]
+2. *A pair of ways of one meaning is never made; comparing reads its sign.* [Lean, from step 256]
+3. *Adding the answers over pairs is the square of the signed sum.* [Lean]
+4. *Only "opposite counts minus" makes a reading over pairs a square of a signed sum.* [Lean]
+
+**Outcome.** Not made as an act; read as a reading. What is put in is that an opposite pair counts minus one.
+
+---
+
+### Run AY. What may an opposite pair count: step 462 with and without netting
+
+Billy: "DO EVERYTHING DO BOTH". Step 292.
+
+**Collision.** Pusey's step 462 forces m = −1 and n = 0 from "a sure answer is always found so".
+
+**Report.**
+1. *Lists as made: only (−1, 0) passes.* [exact, 462's cases]
+2. *Netted first: every rule passes.* [exact]
+3. *Netting is what the vectors do.* [exact]
+4. *Not caring whether one nets holds exactly for (p, −p, 0).* [Lean]
+
+**Outcome.** 462 stands for lists as made. Put in: the reading does not care whether a way and its opposite are taken out.
+
+---
+
 ## Where each earlier result stands
 
 | Result | Register | In `.obl` | Supplied or outside |

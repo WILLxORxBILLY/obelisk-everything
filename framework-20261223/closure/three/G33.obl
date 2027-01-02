@@ -1,0 +1,63 @@
+# G33. Just three. The least world with records: a row a, b, m, c, d, and j beside the middle. j is kept. The five beside j are a, b, u = a b c j, v = a b d j, and w = a b c d j, which is sure (run 98).
+# The three ways of the open cell: x = a b, y = b c j, z = b d j.
+# 1 to 3: each two of them are other. So they can be steps in different directions.
+# 4: x, y, z, w and j together are nothing. So a step along y turns x into x y, and beside w and j that is z: a step again. The three close, up to what is kept.
+# 5 to 7: a fourth has no place. a is other to x and to y, and to z too. But then it is other to w, which is kept.
+# 8 to 12: what leaves w and j alone is other to none of the three or to two: b with a (that is x) is silent to w; m is other to x and y, and silent to z.
+# 13 to 18: four of the five, a, b, u, v, are each two other. 19: but a turned by b is a b, and that is silent to u. So it is no step beside them. Four do not stay the same after a step.
+# 20: it is not so that m is other to z. 21: it is not so that a b is other to u.
+model Six {
+  port [a, b, m, c, d, j]
+  compare = [[0,1,0,0,0,0], [1,0,1,0,0,0], [0,1,0,1,0,1], [0,0,1,0,1,0], [0,0,0,1,0,0], [0,0,1,0,0,0]]
+}
+case ca = [a]
+case cb = [b]
+case cm = [m]
+case cc = [c]
+case cd = [d]
+case cj = [j]
+case all = [a, b, m, c, d, j]
+read one = [0]
+read none = [0, 0, 0, 0, 0, 0]
+read q1 = other(other(other(compare(other(a, b), cb), compare(other(a, b), cc)), compare(other(a, b), cj)), [1])
+prove force(one, 0, q1, 0)
+read q2 = other(other(other(compare(other(a, b), cb), compare(other(a, b), cd)), compare(other(a, b), cj)), [1])
+prove force(one, 0, q2, 0)
+read q3 = other(other(other(compare(other(other(b, c), j), cb), compare(other(other(b, c), j), cd)), compare(other(other(b, c), j), cj)), [1])
+prove force(one, 0, q3, 0)
+read q4 = compare(other(other(other(a, b), other(other(b, c), j)), other(other(other(b, d), j), other(other(other(other(other(a, b), c), d), j), j))), all)
+prove force(none, 0, q4, 0)
+read q5 = other(other(compare(a, ca), compare(a, cb)), [1])
+prove force(one, 0, q5, 0)
+read q6 = other(other(other(other(compare(a, cb), compare(a, cc)), compare(a, cj)), other(other(other(compare(a, cb), compare(a, cd)), compare(a, cj)), [1])), [1])
+prove force(one, 0, q6, 0)
+read q7 = other(other(other(other(other(compare(a, ca), compare(a, cb)), compare(a, cc)), compare(a, cd)), compare(a, cj)), [1])
+prove force(one, 0, q7, 0)
+read q8 = other(other(other(other(compare(other(a, b), ca), compare(other(a, b), cb)), compare(other(a, b), cc)), compare(other(a, b), cd)), compare(other(a, b), cj))
+prove force(one, 0, q8, 0)
+read q9 = compare(other(a, b), cj)
+prove force(one, 0, q9, 0)
+read q10 = other(other(compare(m, ca), compare(m, cb)), [1])
+prove force(one, 0, q10, 0)
+read q11 = other(other(other(compare(m, cb), compare(m, cc)), compare(m, cj)), [1])
+prove force(one, 0, q11, 0)
+read q12 = other(other(compare(m, cb), compare(m, cd)), compare(m, cj))
+prove force(one, 0, q12, 0)
+read q13 = other(compare(a, cb), [1])
+prove force(one, 0, q13, 0)
+read q14 = other(other(other(other(compare(a, ca), compare(a, cb)), compare(a, cc)), compare(a, cj)), [1])
+prove force(one, 0, q14, 0)
+read q15 = other(other(other(other(compare(a, ca), compare(a, cb)), compare(a, cd)), compare(a, cj)), [1])
+prove force(one, 0, q15, 0)
+read q16 = other(other(other(other(compare(b, ca), compare(b, cb)), compare(b, cc)), compare(b, cj)), [1])
+prove force(one, 0, q16, 0)
+read q17 = other(other(other(other(compare(b, ca), compare(b, cb)), compare(b, cd)), compare(b, cj)), [1])
+prove force(one, 0, q17, 0)
+read q18 = other(other(other(other(compare(other(other(other(a, b), c), j), ca), compare(other(other(other(a, b), c), j), cb)), compare(other(other(other(a, b), c), j), cd)), compare(other(other(other(a, b), c), j), cj)), [1])
+prove force(one, 0, q18, 0)
+read q19 = other(other(other(compare(other(a, b), ca), compare(other(a, b), cb)), compare(other(a, b), cc)), compare(other(a, b), cj))
+prove force(one, 0, q19, 0)
+read q20 = other(other(other(compare(m, cb), compare(m, cd)), compare(m, cj)), [1])
+refute force(one, 0, q20, 0)
+read q21 = other(other(other(other(compare(other(a, b), ca), compare(other(a, b), cb)), compare(other(a, b), cc)), compare(other(a, b), cj)), [1])
+refute force(one, 0, q21, 0)

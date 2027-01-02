@@ -1,0 +1,45 @@
+# Step 486. Two nets of two squares, each the net of s482_region.obl with its own thing h at a border, joined by one link j. Two records at once, and none knows of the other.
+# In each net: a is 00-10, b is 01-11, c is 02-12, d is 00-01, e is 01-02, f is 10-11, g is 11-12, and h touches the border of 00, 11, 02. The link j goes from 02 of the first net to 00 of the second.
+model TwoNets {
+  port [a1, b1, c1, d1, e1, f1, g1, h1, a2, b2, c2, d2, e2, f2, g2, h2, j]
+  compare = [[0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1], [1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1], [1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0]]
+}
+case all = [a1, b1, c1, d1, e1, f1, g1, h1, a2, b2, c2, d2, e2, f2, g2, h2, j]
+zero = other(a1, a1)
+read none = compare(zero, all)
+# no square's sign can be turned, by nothing in the world
+read s1 = compare(other(a1, other(d1, other(b1, f1))), all)
+prove force(none, 0, s1, 0)
+read s2 = compare(other(b1, other(e1, other(c1, g1))), all)
+prove force(none, 0, s2, 0)
+read s3 = compare(other(a2, other(d2, other(b2, f2))), all)
+prove force(none, 0, s3, 0)
+read s4 = compare(other(b2, other(e2, other(c2, g2))), all)
+prove force(none, 0, s4, 0)
+# a record in net 1: h1 is other to three things that are silent to each other
+read r1 = [compare(h1, a1), compare(h1, b1), compare(h1, c1)]
+read o1 = [1, 1, 1]
+prove force(r1, 1, o1, 1)
+prove force(o1, 1, r1, 1)
+read k1 = [compare(a1, b1), compare(a1, c1), compare(b1, c1)]
+read z1 = [0, 0, 0]
+prove force(z1, 0, k1, 0)
+# a record in net 2: h2 is other to three things that are silent to each other
+read r2 = [compare(h2, a2), compare(h2, b2), compare(h2, c2)]
+read o2 = [1, 1, 1]
+prove force(r2, 1, o2, 1)
+prove force(o2, 1, r2, 1)
+read k2 = [compare(a2, b2), compare(a2, c2), compare(b2, c2)]
+read z2 = [0, 0, 0]
+prove force(z2, 0, k2, 0)
+# and all that is in the one is silent to all that is in the other
+case second = [h2, a2, b2, c2]
+read nothing = compare(zero, second)
+read x1 = compare(h1, second)
+prove force(nothing, 0, x1, 0)
+read x2 = compare(a1, second)
+prove force(nothing, 0, x2, 0)
+read x3 = compare(b1, second)
+prove force(nothing, 0, x3, 0)
+read x4 = compare(c1, second)
+prove force(nothing, 0, x4, 0)

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Time is the way between sure and open</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#191919;--soft:#666;--grid:#cfcfcf;--s1:#257de0;--s2:#d9541a}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--soft:#9c9c9c;--grid:#4a4a4a;--s1:#4a9bf2;--s2:#f08040}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:820px;margin:0 auto;padding:32px 20px 64px;overflow-x:clip}h1{font-size:26px;line-height:1.25;margin:0 0 8px}h2{font-size:19px;margin:44px 0 4px}p{margin:8px 0;max-width:68ch}.soft{color:var(--soft);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--grid);border-radius:6px;padding:6px 14px;min-height:40px;cursor:pointer}button:hover{border-color:var(--soft)}button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.verdict{font-weight:600;min-height:4.5em}figure{margin:0;max-width:560px}svg{width:100%;height:auto;display:block}svg text{font-size:15px;fill:var(--ink)}svg .s{fill:var(--soft);font-size:13px}
+label{display:block;margin:12px 0;max-width:460px}input[type=range]{width:100%;accent-color:var(--s1);margin:6px 0 0}table{border-collapse:collapse;margin:12px 0;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:6px 18px 6px 0;border-bottom:1px solid var(--grid);vertical-align:top}
+</style></head><body><main>
+<h1>Time is the way between sure and open</h1>
+<p>Five things, each two other. They are the corners of a cell with four ways. Nothing tells one way from another, until something is written down.</p>
+<h2>1. What is sure?</h2><div class="row" id="b"><button data-m="0">Nothing</button><button data-m="1">Only the thing</button><button data-m="2">The thing and its record</button></div><div class="row"><button id="next">Another record</button></div>
+<figure id="g"></figure><p class="verdict" id="say" aria-live="polite"></p>
+<h2>2. Three ways and one</h2><p>Put a number on each link: 1 from the thing to its record, and two that you choose. The cell then has four numbers, one for each way. If one stands against the other three, that one is time.</p>
+<label>To the sure corner: <b id="tv"></b><input id="t" type="range" min="-1" max="1.5" step="0.05" value="0"></label><label>Inside the thing and inside its record: <b id="pv"></b><input id="p" type="range" min="0.2" max="1.8" step="0.1" value="1"></label>
+<table id="n"></table><p class="verdict" style="min-height:3em" id="kind" aria-live="polite"></p>
+<h2>3. With five it is always so, with seven not</h2><table id="k"></table><p class="soft">A full record: all that can be sure together. With seven or nine, some full records leave every corner open. Then nothing marks a time.</p>
+</main><script>
+const K=[{"n":3,"ways":2,"all":3,"one":3,"none":0},{"n":5,"ways":4,"all":15,"one":15,"none":0},{"n":7,"ways":6,"all":135,"one":105,"none":30},{"n":9,"ways":8,"all":2295,"one":1215,"none":1080}],$=i=>document.getElementById(i),css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim(),N=['a','b','u','v','w'];
+const par=x=>{let c=0;while(x){c^=1;x&=x-1}return c},B=(s,t)=>par(s)&par(t)^par(s&t),REC=[];for(const m of[4,0,1,2,3]){const o=[0,1,2,3,4].filter(i=>i!==m);for(const k of[1,2,3]){const rest=o.filter((_,i)=>i&&i!==k);REC.push([m,[o[0],o[k]],rest])}}
+let mode=2,at=0;const bits=l=>l.reduce((a,i)=>a|1<<i,0);
+function show(){const[m,h,r]=REC[at],H=bits(h),R=bits(r),sure=mode<2?[]:[H,R];if(mode===1)sure.push(H);const open=[0,1,2,3,4].filter(i=>sure.some(x=>B(1<<i,x))),marked=mode===2?[0,1,2,3,4].filter(i=>!open.includes(i)):[];
+ let P;if(mode===0){P={};[m,...h,...r].forEach((c,i)=>{const a=(-90+72*i)*Math.PI/180;P[c]=[250+120*Math.cos(a),165+120*Math.sin(a)]})}else P={[m]:[250,42],[h[0]]:[70,232],[h[1]]:[170,292],[r[0]]:[335,222],[r[1]]:[430,282]};
+ const ln=(a,b,c,w,d='',k='')=>`<line${k?` class="${k}"`:''} x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${css(c)}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`,mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],tx=(x,y,s,c='s',a='middle')=>`<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;let s='';
+ for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)s+=ln(P[i],P[j],mode===0?'--soft':'--grid',mode===0?1.5:1.5);
+ if(mode>=1){s+=ln(P[h[0]],P[h[1]],'--s1',5,'','thing')+tx(74,290,'the thing')}if(mode===2){const a=mid(P[h[0]],P[h[1]]),c=mid(P[r[0]],P[r[1]]),o=mid(a,c);s+=ln(P[r[0]],P[r[1]],'--s1',5,'','record')+tx(430,236,'its record')+ln(a,c,'--s1',2,'5 5')+ln(o,P[m],'--s2',3,'7 5','time')+tx(o[0]+10,150,'time','','start')}
+ for(let i=0;i<5;i++){const z=marked.includes(i);s+=`<circle class="${z?'sure':'dot'}" cx="${P[i][0]}" cy="${P[i][1]}" r="15" fill="${z?css('--ink'):css('--bg')}" stroke="${css(z?'--ink':'--soft')}" stroke-width="2"/><text x="${P[i][0]}" y="${P[i][1]+5}" text-anchor="middle"${z?` style="fill:${css('--bg')}"`:''}>${N[i]}</text>`}
+ if(mode===2)s+=tx(P[m][0]+24,P[m][1]+5,'sure: “they agree”','s','start');$('g').innerHTML=`<svg viewBox="0 0 500 320" role="img" aria-label="the five corners and what is sure">${s}</svg>`;
+ for(const b of $('b').children)b.setAttribute('aria-pressed',+b.dataset.m===mode);$('next').style.visibility=mode?'visible':'hidden';$('next').textContent=mode===2?'Another record':'Another thing';
+ const nm=l=>l.map(i=>N[i]).join(' and ');$('say').textContent=mode===0?'Nothing is sure. All five corners are alike, and so are all four ways. There is no time here.':mode===1?`The thing joins ${nm(h)}, and it is sure. ${nm(h)} are open. The three others are silent to the thing, and nothing tells them apart. No corner is marked.`:`The thing joins ${nm(h)}, its record joins ${nm(r)}. All four of these corners are open. ${marked.length} corner is sure with them: ${N[marked[0]]}. The four open corners span three ways: space. The way from them to the sure corner is the fourth: time.`}
+function nums(){const t=+$('t').value,p=+$('p').value,T=t-1/4-p/8,A=1/4-p/8,C=p/8,f=v=>(Math.abs(v)<5e-4?0:v).toFixed(3).replace('-','−');$('tv').textContent=String(t).replace('-','−');$('pv').textContent=p;
+ $('n').innerHTML='<tr><th>Way</th><th>Number</th></tr>'+[['To the sure corner',T],['From the thing to its record',A],['Across',C],['Across',C]].map(([a,v])=>`<tr><td>${a}</td><td>${f(v)}</td></tr>`).join('');
+ $('kind').textContent=Math.abs(T)<1e-9?'The way to the sure corner has length 0. This is the edge between the two kinds.':T<0?(t===0?'Each link to the sure corner is a ray of light. ':'')+'One way stands against three. This cell has one time and three ways of space.':'All four ways are of one kind. This cell has no time.'}
+for(const b of $('b').children)b.onclick=()=>{mode=+b.dataset.m;show()};$('next').onclick=()=>{at=(at+1)%15;show()};$('t').oninput=$('p').oninput=nums;
+$('k').innerHTML='<tr><th>Things each two other</th><th>Ways</th><th>Full records</th><th>Mark one corner</th><th>Mark none</th></tr>'+K.map(r=>`<tr><td>${r.n}</td><td>${r.ways}</td><td>${r.all.toLocaleString('en')}</td><td>${r.one.toLocaleString('en')}</td><td>${r.none.toLocaleString('en')}</td></tr>`).join('');
+show();nums();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',show);
+</script></body></html>

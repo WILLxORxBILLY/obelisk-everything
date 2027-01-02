@@ -1,0 +1,18 @@
+m things, each two other: the demand holds for m = 2, 3, 5
+a row of 5 and a sixth at its middle (E6): 36 kinds of 63. The demand fails
+a row of 6 with a branch at the third (E7): 63 kinds of 63. The demand holds
+a row of 7 with a branch at the third (E8): 120 kinds of 255. The demand fails
+places, 2 x 2: 3 kinds of 3. The demand holds
+places, 2 x 3: 36 kinds of 63. The demand fails
+places, 3 x 3: 63 kinds of 63. The demand holds
+places, 2 x 4: 120 kinds of 255. The demand fails
+places, 2 x 5: 120 kinds of 255. The demand fails
+places, 3 x 4: 2080 kinds of 4095. The demand fails
+2 start things, 1 linked nets: {"links, holds":1}
+3 start things, 2 linked nets: {"links, holds":2}
+4 start things, 6 linked nets: {"links, holds":3,"links, fails":3}
+5 start things, 21 linked nets: {"links, holds":10,"links, fails":11}
+6 start things, 112 linked nets: {"links, holds":35,"links, fails":45,"branch, fails":32}
+7 start things, 500 blind linked nets: {"branch, holds":176,"branch, fails":221,"links, fails":59,"links, holds":44}
+8 start things, 500 blind linked nets: {"branch, fails":290,"branch, holds":187,"links, fails":15,"links, holds":8}
+9 start things, 500 blind linked nets: {"branch, fails":235,"branch, holds":263,"links, holds":1,"links, fails":1}
