@@ -1487,4 +1487,14 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   choice between "all of it" and "one act at a time" (decision 3; the Lincoln session's which acts go together) becomes a matter
   of what was measured, given the rule of sums, which Lincoln's attack on 446 marks as put in.] Step 406 is set right in place
   as the Lincoln session asked.
+  *Ellis's attack on 450 (by a small program of its own, unpublished):* the weight lies on "only what becomes of s is counted".
+  Under all of it, each [w, s] comes with an [s, w] of the same meaning and the opposite sign, so the signed count after a round is
+  (1, 0), the start's count at every depth (step 26d; `CountsAndSign.only_the_start`). Telling [w, s] from [s, w] by sign is a
+  name (the mirror turns it); by who acted, it reads makings (run 92). The one ground is F19, which puts [w, s] on the line of s
+  and [s, w] on the line of w (step 69), so the premise is "a thing is its line", the picture of lines as in 406. So the unequal
+  counts come from lines, not from all of it, and the Bell sentence needs both ifs: "if ways add, and if only one line is followed,
+  then more than one thing acts on it in a round". Ellis's run 30 (`no_message_forces_the_square`: if ways add and asking on one
+  side tells nothing on a silent side, the weight of a count n is n² times that of 1) may take "how often is half of 1 plus the
+  reading" off 450's list, in exchange for "no message"; run 31 has words stopping at two from the side of readings. Why ways add:
+  open for all.
 
