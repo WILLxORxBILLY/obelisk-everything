@@ -52,6 +52,8 @@ def tetra():
         for j in z:
             if i!=j:add(-half(i),half(j),*[d(k)for k in z if k!=i and k!=j])
 s=Solver(name='cadical195')
+extended=bool(os.environ.get('EXTRA_CUTS'))
+if extended:s.configure({'check':1,'checkproof':3})
 tag,anti,h,add,v=build(s)
 def axis(a,c):return [v(a,1),v(a,0),v(a,'par')][c-1]
 for a in triangles+U:
@@ -63,7 +65,9 @@ tetra()
 def local_tests(maximum=100):
     perms=list(orbit())
     total=0
-    for L0 in json.load(open('sets.json')):
+    templates=json.load(open('sets.json'))
+    if extended:templates=sorted(templates+json.load(open('extra.json')),key=len)
+    for L0 in templates:
         if len(L0)>maximum:continue
         A=[triangles[i]for i in L0]
         assert any(all((a,t)in X for a in A)for t in range(256))

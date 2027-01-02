@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk 20 · The stripe obstruction</title>
+<style>svg text{pointer-events:none}
+*{box-sizing:border-box}body{margin:0;background:#edf2f3;color:#172f43;font:16px/1.48 system-ui}main{max-width:1240px;margin:auto;padding:3vw}header{font:bold 13px monospace;letter-spacing:1px;color:#06776f}h1{font:normal clamp(34px,4.6vw,55px)/1.08 Georgia;margin:18px 0}p{max-width:88ch}nav,#controls,footer{display:flex;gap:12px;flex-wrap:wrap;align-items:center}nav{margin:22px 0}section{border:1px solid #ccdcdf;background:#fff;border-radius:8px;padding:2%}button,input,select{background:#fff;color:#133b4d;border-radius:5px;border:1px solid #9eb6bd;padding:8px 12px;cursor:pointer;font:inherit;max-width:100%}label{font-size:14px;max-width:100%}button.sel,button:hover{background:#17445b;color:#fff}input[type=range]{vertical-align:middle;accent-color:#00756e}#window{overflow:auto;margin:15px 0}svg{width:100%;min-width:735px;display:block}#note{border-left:4px solid teal;padding:14px;background:#edf6f6;font-size:15px}footer{margin:18px 0;font-size:14px}#detail{font:14px/1.6 monospace;overflow-wrap:anywhere;color:#3c596a}svg [data-i]{cursor:pointer}svg [data-i]:hover{stroke:#b64128;stroke-width:2.5}small{color:#485f70}
+</style><main><header>OBELISK &nbsp; / &nbsp; RESEARCH 20 &nbsp; · &nbsp; EXACT FINITE EXPERIMENTS</header>
+<h1>Which order signs can survive?</h1>
+<p>Follow the rank exclusion, audit a 73-square contradiction, then reconstruct the remaining product tables. All grades and loops come from the mounted six-chart geometry.</p>
+<nav><button>01 · Projection</button><button>02 · Signed relation</button><button>03 · Readout</button></nav>
+<section><div id="controls"></div><div id="window"></div><div id="note" aria-live="polite"></div><p id="detail"></p>
+<footer><button id="save">Save SVG</button><button id="csv">Export data</button><button id="test">Check data</button><span id="audit"></span></footer></section>
+<p><small>Offline experiment. The 254 records are product possibilities. Their global realizability is open. A resolved spin bit is a supplied measurement.</small></p>
+</main><script>
+const {cases:C,relation:R,paths:P,data:D,edges:E}=INPUT20,$=id=>document.getElementById(id),range=n=>Array.from({length:n},(_,i)=>i)
+const ink='#142f45',green='#00786e',blue='#3558a2',rust='#ac431f',pale='#dfebef',gray='#466577',gold='#eab646'
+let page=0,s="",rows=[],ix=14,face=20,omit=false,mask=0,record=79,stage=1
+function box(x,y,w,h,c,k='',r=0){s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'" '+(k===''?'':'data-i="'+k+'"')+'/>'}
+function line(x,y,u,v,c=pale,w=1){s+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function txt(x,y,v,n=16,c=ink,w=400,a='start'){s+='<text x="'+x+'" y="'+y+'" font-family="DejaVu Sans" font-size="'+n+'" font-weight="'+w+'" fill="'+c+'" text-anchor="'+a+'">'+v+'</text>'}
+function head(title,tag){s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" role="img" aria-label="'+title+'">';box(0,0,1100,620,'white');txt(24,29,'OBELISK   /   20.'+(page+1),14,green,700);txt(1076,29,tag,14,gray,700,'end');txt(24,77,title,29,ink,700);line(24,100,1076,100)}
+function sel(k,n,t,v){return '<label>'+n+' <select id="'+k+'">'+t.map((x,i)=>'<option value="'+i+'" '+(i===v?'selected':'')+'>'+x+'</option>').join('')+'</select></label>'}
+function bind(k,f){$(k).onchange=e=>{f(+e.target.value);draw()}}
