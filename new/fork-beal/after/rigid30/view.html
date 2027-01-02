@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>30 · What a shared product must remember</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f8f4;color:#132d38;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:30px 26px}header,nav,.row,.key{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;font:600 13px ui-monospace,monospace;letter-spacing:.09em}
+.tag{color:#875317;background:#ffebc4;padding:4px 9px}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(28px,4.4vw,48px)/1.15 Georgia,serif;letter-spacing:-.025em;margin:18px 0 7px}h2{font:normal 28px/1.15 Georgia;margin-bottom:13px}h3{font-size:16px}
+nav{border-bottom:1px solid #b4c1c1;margin:18px 0 25px;gap:0}
+button,select,input{color:inherit;background:white;border:1px solid #b4c1c1;border-radius:4px;font:inherit;padding:5px 9px;max-width:100%}button{cursor:pointer}nav button{font-weight:600;font-size:14px;padding:11px 15px;border:none;border-radius:0;background:none}nav button.active{background:#123841;color:white}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e08d00;z-index:5}
+article{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:42px;align-items:start}
+.side{background:white;padding:20px;border:1px solid #d6dfda;min-width:0}p{max-width:82ch}p+p,.side p,.row,.key{margin-top:12px}
+.small,.key,footer,summary{font-size:13px;color:#435961}.key{gap:14px}.key span:before{content:"";display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:5px;background:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:100%;max-width:var(--s,385px);font:13px ui-monospace,monospace;margin:9px 0;gap:1px}
+.grid>*{aspect-ratio:1;display:grid;place-items:center;line-height:1}
+.grid button{border:none;border-radius:0;padding:0;background:var(--c);color:var(--text,#fff)}
+.grid button:hover,.grid .on,.grid .on:focus{outline:2px solid #df6600;outline-offset:1px;z-index:1}
+.grid .empty{background:#e2e7e5;color:#60736f}.grid .found{box-shadow:inset 0 0 0 2px #dc6a12}
+.num,td{font-variant-numeric:tabular-nums}.big{font:36px/1.3 Georgia;color:#104f56}.em{font-weight:700;color:#905019}td,th{padding:6px 7px;border-bottom:1px solid #d7dfdf;text-align:right}table{font-size:14px;border-collapse:collapse;width:100%;margin:10px 0}td:first-child,th:first-child{text-align:left}
+label{font-size:14px}input{width:86px}code,pre{font:14px/1.45 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}footer{border-top:1px solid #cdd5d4;margin-top:24px;padding-top:13px}summary{cursor:pointer;font-weight:bold}details{margin-top:8px}#status{font:14px ui-monospace,monospace;background:#e1ede8;padding:9px;margin:12px 0}
+@media(max-width:770px){article{grid-template-columns:minmax(0,1fr);gap:19px}main{padding:19px 14px}nav button{font-size:13px;padding:9px}header{font-size:11px}td,th{font-size:12px;padding:4px 3px}.side{padding:13px}.grid{font-size:11px}}
+</style><main>
+<header><span>OBELISK &nbsp;/&nbsp; FORK + BEAL &nbsp;/&nbsp; 30</span><span class=tag>OPEN &nbsp; 4,453 or 4,454 products</span></header>
+<h1>Twelve readings or no saving</h1>
+<p>On a line where the sixth product gives the hard answer, all twelve raw operand directions must be independent. Six views trace the distinction between keeping the answer and computing it.</p>
+<nav></nav><div id=stage></div>
+<footer>Exact finite data · binary arithmetic · no statistical sampling. Squares within each grid have equal weight. The price is for the entire joint bank. The lower endpoint has no known executable witness here.<details><summary>Replay files and SHA-256 digests</summary><pre id=hash></pre></details></footer>
+</main><script>
+const D=___PAYLOAD___,Q=x=>document.querySelector(x),ST=Q('#stage'),G=[0,1,2,4,8,15],hex=n=>n.toString(16).toUpperCase(),fmt=x=>x.toLocaleString('en-US'),int=(sel,n)=>Math.min(n,Math.max(0,Math.trunc(+Q(sel).value)||0)),range=n=>Array.from({length:n},(_,i)=>i),sum=a=>a.reduce((x,y)=>x+y,0), options=a=>a.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join(''), sw=(c,l)=>'<span style="--c:'+c+'">'+l+'</span>',cell=(i,c,t='',k='',alt='')=>`<button data-cell="${i}" class="${k}" aria-label="${alt||i}" title="${alt||i}" style="--c:${c}">${t}</button>`;
+Q('#hash').textContent=Object.entries(D.hashes).map(x=>x.join('\n')).join('\n\n')
+function section(){
+ST.innerHTML=`<article><div><h2>Which extra bit occurs?</h2><p class=small>Row Z, column W · hexadecimal labels, 0 to F</p>
+<div id=cube class=grid style="--n:17"></div><div class=key>${sw('#1d5258','both bits')}${sw('#687789','only 0')}${sw('#a04914','only 1')}</div></div>
+<div class=side><h3>Two coupled pairs · normalized minority bit</h3><p>Each pair emits the XOR of its labels. The extra bit h is the XOR of the first labels’ low bits. Choose a square to see its actual presentations.</p>
+<div id=detail></div><h3>Why the orange cells matter</h3><p>Setting h to zero misses 12 words here. A different legal section through each plane tests what one fixed circuit could do on the missing words.</p><p class=small>Source · sections.json / grid and Double.obl. One choice of two nonzero functionals, with the singleton on its zero section. Counts refer to the four labels only.</p></div></article>`
+let s='<span></span>'+range(16).map(i=>'<span>'+hex(i)+'</span>').join('')
+D.s.grid.forEach((v,i)=>{if(i%16===0)s+='<span>'+hex(i>>4)+'</span>';s+=cell(i,v.length===2?'#1d5258':v[0]?'#a04914':'#687789',v.length===2?'·':v[0],'','Z '+hex(i>>4)+' W '+hex(i%16)+' h '+v)})
+Q('#cube').innerHTML=s
+function pick(i){
+let z=i>>4,w=i%16,rows=[]
+for(let a of G)if(G.includes(a^z))for(let b of G)if(G.includes(b^w))rows.push([a,a^z,b,b^w,(a^b)&1])
+let a=D.s.grid[i]
+Q('#detail').innerHTML=`<div id=status>Z ${hex(z)} · W ${hex(w)} · h ${a.length===2?'has both values':'only '+a[0]}</div><p class=big>${rows.length} tuples</p><p>${rows.filter(r=>!r[4]).length} with h = 0 &nbsp;·&nbsp; ${rows.filter(r=>r[4]).length} with h = 1</p><details><summary>List every tuple in hexadecimal</summary><pre> x y   u v    h\n${rows.map(([x,y,u,v,h])=>` ${hex(x)} ${hex(y)}   ${hex(u)} ${hex(v)}    ${h}`).join('\n')}</pre></details><br>`
+document.querySelectorAll('[data-cell]').forEach(b=>b.classList.toggle('on',+b.dataset.cell===i))}
+Q('#cube').onclick=e=>{if(e.target.dataset.cell)pick(+e.target.dataset.cell)};pick(226)
+}
+function spectrum(){
+ST.innerHTML=`<article><div><h2>Only four masks pass locally</h2><p>Each switch marks one possible wrong answer among 12 positions. Rows give the three nonzero points of a binary plane. Columns give the four singleton words.</p><div id=bits class=grid style="--n:5;--s:260px"></div><div class=row><label>Mask <input type=number id=which value=255 min=0 max=4095></label><button id=flip>Flip first bit</button></div><div class=row>${[0,255,3855,4080].map(x=>'<button data-v="'+x+'">'+x+'</button>').join('')}</div><p class=small>Shortcuts show the four local survivors. Bit 0 is the top left switch. Each dark cell counts one mistaken bit.</p></div>
+<div class=side><h3>Signed sums · 16 frequencies</h3><div id=detail></div>
+<p>There are 4,032 fractional masks and 60 with a nonaffine odd spectrum. Each frequency here represents 32 in the nine-bit section.</p><p class=small>Source · sections.json / spectra. Values are integer sums before division by four. All sections use the same earlier-product matrix. Its rank cannot be both 3 and 4.</p></div></article>`
+function change(n){
+let [tag,w]=D.s.spectra[n],g='<span></span>'+range(4).map(i=>'<span>'+i+'</span>').join('')
+for(let i=0;i<12;i++){if(i%4===0)g+='<span>'+((i>>2)+1)+'</span>';g+=cell(i,n>>i&1?'#114854':'#81938f',n>>i&1,'','position '+i+' is '+(n>>i&1))}
+Q('#bits').innerHTML=g
+Q('#detail').innerHTML=`<div id=status>${n} · ${tag} ${tag=='full'?'· rank 3':tag=='half'?'· rank 4':'· impossible'}</div><table><thead><tr><th>v ∖ u</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>${range(4).map(i=>'<tr><th>'+i+'</th>'+w.slice(4*i,4*i+4).map(z=>'<td style="background:'+(z%4?'#fae0bd':z%8?'#f0f0eb':'#ccdfd9')+'">'+z+'</td>').join('')+'</tr>').join('')}</tbody></table><div class=key>${sw('#fae0bd','fractional')}${sw('#f0f0eb','even')}${sw('#ccdfd9','odd')}</div>`
+}
+function set(n){Q('#which').value=n;change(n)}
+Q('#bits').onclick=e=>{if(e.target.dataset.cell)set(int('#which',4095)^(1<<+e.target.dataset.cell))}
+Q('#which').oninput=()=>change(int('#which',4095));Q('#flip').onclick=()=>set(int('#which',4095)^1)
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>set(+b.dataset.v));change(255)
+}
+function active(){return D.blocks[+Q('#name').value]}
+function map(b,x){
+let r=0,q=b.sites%2
+b.pins.forEach((m,i)=>{if(x>>i&1){r^=m;q^=b.correct>>i&1}})
+for(let a=0;a<b.sites;a++)q^=Number((x>>(4*a)&15)==2)
+return [r,q]
+}
+function auditShift(){
+let b=active()
+return b.shifts.every(([h,...p])=>p.every(([x,y],i)=>{let [a,v]=map(b,x),[r,w]=map(b,y);return (a^r)===h&&(v^w)===i}))
+}
+function fibres(){
+ST.innerHTML=`<div class=row><label>Block <select id=name>${options(D.blocks.map(b=>b.name))}</select></label><label>Direction to forget <input id=shift type=number min=1 value=1></label><button id=next>Next shift</button></div><br><article><div><h2 id=cover></h2>
+<p class=small id=axis></p><div class=grid id=fibre></div><div class=key>${sw('#38568a','answer 0')}${sw('#027663','answer 1')}${sw('#e2e7e5','absent')}${sw('#dc6a12','tested endpoints')}</div></div><div class=side><h3>Why this direction must stay</h3><div id=detail></div><div id=raw></div><p class=small>Source · records.json / shifts and words. Inputs use the historical cell numbers in site order. Answers include the indicated affine correction. Select a word for its first input and exact multiplicity.</p></div></article>`
+function draw(){
+let b=active(),N=b.shifts.length+1,n=Math.sqrt(N),h=Math.max(1,int('#shift',N-1))
+Q('#shift').max=N-1;Q('#axis').textContent=`Word number = ${n} × row + column, both starting at zero.`
+let pairs=b.shifts[h-1].slice(1),W=Object.fromEntries(b.words.map(([x,...s])=>[x,s])),hit=pairs.flat().map(x=>map(b,x)[0])
+let src=x=>range(b.sites).map(i=>b.star[G.indexOf(x>>(4*i)&15)]).join('·')
+Q('#cover').textContent=`${b.words.length} of ${N} words attained`
+let fig=Q('#fibre');fig.style.setProperty('--n',n)
+fig.innerHTML=range(N).map(i=>cell(i,W[i]?(W[i][0]?'#027663':'#38568a'):'#e2e7e5','',hit.includes(i)?'found':'','word '+i+' · '+(W[i]?W[i][1]+' inputs':'absent'))).join('')
+Q('#detail').innerHTML=`<p>Dropping shift <b>${h}</b> identifies each pair below. One answer changes and one stays fixed. A single affine correction would have to give the same change on both.</p><table id=witness><thead><tr><th>Input pair</th><th>Words</th><th>Δ</th></tr></thead><tbody>${pairs.map(([x,y],i)=>`<tr><td>${src(x)}<br>${src(y)}</td><td>${map(b,x)[0]}<br>${map(b,y)[0]}</td><td>${i}</td></tr>`).join('')}</tbody></table>`
+function choose(i){
+let v=W[i];Q('#raw').innerHTML=`<div id=status>Word ${i} · ${v?'answer '+v[0]+' · '+v[1]+' input'+(v[1]>1?'s':'')+'<br>First input '+src(v[2]):'absent, no forced answer'}</div>`}
+fig.onclick=e=>{if(e.target.dataset.cell)choose(+e.target.dataset.cell)};choose(hit[0])
+}
+Q('#name').onchange=()=>{Q('#shift').value=1;draw()};Q('#shift').oninput=draw;Q('#next').onclick=()=>{Q('#shift').value=int('#shift',active().shifts.length)%active().shifts.length+1;draw()};draw()
+}
+function products(){
+let names=Object.keys(D.p)
+ST.innerHTML=`<h2>The last two products cannot fit</h2><p>These four-site blocks each have an appended two-bit singleton. The tests run on the full five-site input. A displacement pass is provisional. The next test asks for compatible triples on every coset.</p><table><thead><tr><th>Form</th><th>Last planes¹</th><th>After shifts</th><th>Slopes²</th><th>Pass</th></tr></thead><tbody>${names.map(t=>{let p=D.p[t];return `<tr><td>${t}</td><td>${fmt(p.length)}</td><td>${fmt(p.filter(r=>r[2]).length)}</td><td>${fmt(sum(p.map(r=>r[3])))}</td><td>${sum(p.map(r=>r[4]))}</td></tr>`}).join('')}</tbody></table><p class=small>¹ Representatives after the first parity test. ² Penultimate planes with slopes, summed over surviving representatives. The columns use different units.</p><br>
+<article><div><h3>All last-plane representatives · one square each</h3><div class=row><select id=form>${options(names)}</select><label>Row index <input id=trial type=number value=0 min=0></label></div><div id=strip class=grid style="--s:410px;--n:48"></div><div class=key>${sw('#adbab7','fails directions')}${sw('#166473','fails slopes or cosets')}</div></div><div class=side id=detail></div></article>`
+function pick(){
+let t=names[+Q('#form').value],p=D.p[t],i=int('#trial',p.length-1),[a,b,d,h]=p[i]
+Q('#trial').max=p.length-1;Q('#strip').innerHTML=p.map(([a,b,v],j)=>cell(j,v?'#166473':'#adbab7','',i===j?'on':'','representative '+j)).join('')
+Q('#detail').innerHTML=`<h3>${t} · representative ${i} · rejected</h3><div id=status>L = (${a}, ${b}) · rank ${b?2:a?1:0}</div><p class=big>${fmt(h)} tests</p><p>${d?d+' displacements survive for c = 4. No other coefficient has two possible directions.':'No nonzero coefficient has two possible displacements.'} ${h?'No plane and slope choice satisfies every coset.':'No compatible slopes reach the coset test.'}</p><p class=small>Source · peel.csv, row index within each block, read across 48 columns from zero. L lists the two ten-bit images in decimal. The blank end of a partial row contains no data.</p>`}
+Q('#trial').oninput=pick;Q('#form').onchange=()=>{Q('#trial').value=0;pick()};Q('#strip').onclick=e=>{if(e.target.dataset.cell){Q('#trial').value=e.target.dataset.cell;pick()}};pick()
+}
+function general(){
+ ST.innerHTML=`<h2>Why the eight exceptions disappear</h2><p>Attach any number of singleton or coupled blocks. With only singletons, the penultimate plane needs three nonzero directions. With a coupled block, occupied odd sections constrain the very same gate matrix.</p><br><article><div>
+ <label>Exceptional block <select id=orbit>${options(D.blocks.map(b=>b.name))}</select></label>
+ <div id=panel></div></div><div class=side id=detail></div></article>`
+ function draw(){
+ let i=+Q('#orbit').value,b=D.blocks[i],n=b.name,t=D.terminal[i],o=D.odd[n],m=o?o.certificate.length:1
+ Q('#panel').innerHTML=`<p class=small>Singleton case · counts of (plane, image, column) tests by number of viable displacements. Rows give the size of the smallest symplectic space used for the image.</p><table><thead><tr><th>Bits</th><th>None</th><th>One</th><th>≥ 2</th></tr></thead><tbody>${t.map(row=>'<tr>'+row.map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>').join('')}</tbody></table><p>${fmt(sum(t.map(x=>x[1]+x[2])))} tests. No four-space allows a second terminal. No single terminal can supply its predecessor.</p><p class=small>Source · terminal.log and Pressure.md §§2–4. A test is one possible combination of the final directions with how the prior product is used. Extra singleton coordinates are eliminated by the proof.</p>`
+ Q('#detail').innerHTML=`<h3>Coupled case · ${o?'four':'six'}-dimensional sections</h3>${o?`<p>Every colored direction is covered. Only <b>12</b> of 255 escape, but a common complementary space needs <b>15</b>.</p><div class=row><label>Witness <input id=proof type=number min=0 max="${m-1}" value=0></label><button id=forward>Next</button></div>`:'<p>On this entire six-flat, the answer has odd weight. That forces a denominator of 32. Adding one coupled block would need eight powers of two, with only seven available before any extra singletons.</p>'}<div id=proofGrid class=grid style="--n:${o?16:8};--s:260px"></div><div id=oddinfo></div>`
+ function grid(){
+ let idx=o?int('#proof',m-1):0,[z,...l]=o?o.certificate[idx]:D.six[n],v=[0]
+ l.forEach(a=>v.push(...v.map(x=>x^a)))
+ let W=Object.fromEntries(b.words.map(x=>[x[0],x[1]])),w=sum(v.map(a=>W[a^z]))
+ let panel=Q('#proofGrid')
+ panel.innerHTML=(o?range(256):v).map((x,j)=>cell(x,o?(o.missing.includes(x)?'#dadee0':v.includes(x)?'#aa4c16':'#196367'):W[x^z]?'#027663':'#38568a',o?'':W[x^z],'',o?'direction '+x:'word '+(x^z))).join('')
+ Q('#oddinfo').innerHTML=`<div class=key>${o?sw('#aa4c16','selected span')+sw('#196367','other covered')+sw('#dadee0','missed'):sw('#38568a','answer 0')+sw('#027663','answer 1')}</div><div id=status>Base ${z} · weight ${w} / ${v.length}<br>Basis ${l.join(', ')}</div><p class=small>${o?'Select a direction for a covering witness. Row major from zero, 16 across. Zero belongs to every span.':'Basis subset masks in row order, 8 across. Select a word for its index.'} Sources · odd.json, odd.log and records.json.</p>`
+ panel.onclick=e=>{if(!e.target.dataset.cell)return
+ let x=+e.target.dataset.cell
+ if(o){let k=o.certificate.findIndex(([z,...r])=>{let a=[0];r.forEach(b=>a.push(...a.map(u=>u^b)));return a.includes(x)})
+ if(k<0){Q('#status').textContent='Direction '+x+' · no witness in the cover';return}
+ Q('#proof').value=k;grid();Q('#status').innerHTML+=' · direction '+x}
+ else Q('#status').textContent='Word '+(x^z)+' · answer '+W[x^z]}
+ }
+ if(o){Q('#proof').oninput=grid;Q('#forward').onclick=()=>{Q('#proof').value=(int('#proof',m-1)+1)%m;grid()}}
+ grid()}
+ Q('#orbit').onchange=draw;draw()
+}
+
+function frontier(){
+ let L=D.profiles
+ ST.innerHTML=`<h2>What can the two spare readings see?</h2><p>Choose a description of a rank-twelve line with ten sufficient readings. Each square is one base word. A four-bit mask says which residuals occur. Counts give set sizes, with no assumption about frequency.</p><br><article><div><label>Profile <select id=profile>${options(L.map((x,i)=>i+' · '+x.coupled.length+' pairs · '+x.test))}</select></label><div id=chart class=grid style="--n:32"></div>
+ <div class=key>${['#440154','#31688e','#35b779','#fde725'].map((c,i)=>sw(c,i+1+' residual'+(i?'s':''))).join('')}</div><p class=small>Base words 0–1023 · row major, 32 across. Select a word to inspect the actual residual set.</p></div><div class=side id=detail></div></article>`
+ function draw(){
+ let i=+Q('#profile').value,v=L[i],count=x=>range(4).filter(t=>x>>t&1),sizes=v.h.map(h=>count(h).length)
+ Q('#chart').innerHTML=sizes.map((s,j)=>cell(j,['#440154','#31688e','#35b779','#fde725'][s-1],'','','base '+j+', residuals '+count(v.h[j]).join(' '))).join('')
+ Q('#detail').innerHTML=`<h3>${v.test=='unresolved'?'Unresolved':'Excluded · '+v.test}</h3><div class=big>${fmt(v.attained)} / 4,096</div><p>Single tags &nbsp; ${v.singles.join(', ')}<br>Coupled tags &nbsp; ${v.coupled.join(', ')||'none'}</p><div id=status></div><p class=small>0 is trivial. Tags 1–3 denote residual lines. Tag 4 denotes full variation, symplectic in the coupled case. Tag 5 denotes a coupled isotropic image.</p><p>15 descriptions excluded, 110 pending. A pending entry has no certified circuit here. Different descriptions may coincide under another choice of ten readings.</p><p class=small>Source · profiles.json, row ${i} from zero · Profiles.md. The last two operand slots of gate seven are outside this view.</p>`
+ function pick(j){Q('#status').textContent='Word '+j+' · mask '+v.h[j].toString(2).padStart(4,'0')+' · residuals '+count(v.h[j]).join(', ');Q('#chart').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.cell===j))}
+ Q('#chart').onclick=e=>{if(e.target.dataset.cell)pick(+e.target.dataset.cell)}
+ pick(0)}
+ Q('#profile').onchange=draw;Q('#profile').value=L.findIndex(x=>x.coupled.length==2&&x.test=='unresolved');draw()
+}
+
+const tabs=[section,spectrum,fibres,products,general,frontier]
+Q('nav').innerHTML=['01  Attainment','02  Section errors','03  Record collisions','04  Last products','05  All sizes','06  Frontier'].map(t=>'<button>'+t+'</button>').join('')
+let buttons=document.querySelectorAll('nav button')
+buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(c=>{c.classList.toggle('active',c===b);c.setAttribute('aria-pressed',c===b)});tabs[i]()});buttons[0].click()
+</script></html>
