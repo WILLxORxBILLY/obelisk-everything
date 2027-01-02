@@ -1,0 +1,8 @@
+strip grades 128 silent 2
+92 grades 128 silent 2
+67 grades 256 silent 1
+chart 0 two setting failures [((False, True), 15), ((True, False), 15), ((True, True), 225)]
+chart 1 two setting failures [((False, True), 31), ((True, False), 31), ((True, True), 961)]
+coherent faults, twice mismatch [(0, 128), (1, 128)]
+physical gauges, echo, inverse-order, scalar and hidden chart controls passed
+zero failures, simultaneous 95%, 51+51, conservative fidelity lower bound 0.510865

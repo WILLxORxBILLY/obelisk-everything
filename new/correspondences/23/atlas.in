@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exceptional echo · Obelisk 23</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:2vw;max-width:1250px;background:#f4f2ea;color:#112d3c;font:16px/1.5 system-ui}h1{font:500 clamp(25px,4vw,48px) Georgia;margin:.4em 0}nav,section{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:15px 0}
+button,select{font:inherit;border:1px solid #829797;border-radius:4px;padding:6px 12px;background:white;color:#123849}button{cursor:pointer}button.on{background:#123849;color:white}input{accent-color:#007e74;vertical-align:middle}label{white-space:nowrap}section[hidden]{display:none}svg{width:100%;height:auto;display:block}#note{max-width:83ch}a{color:#075e62}summary{cursor:pointer}details{padding:12px 0}
+</style>
+<header>OBELISK &nbsp; / &nbsp; PAPERS 23</header><h1>The cost of one joint turn</h1>
+<nav><button onclick="view(0)">01 · Access</button><button onclick="view(1)">02 · Echo</button><button onclick="view(2)">03 · Compiler</button><button onclick="view(3)">04 · Witness</button></nav>
+<section><label>Open edge <select id="edge" onchange="draw()"><option value="-1">None</option><option value="6">67</option><option value="9">92</option></select></label><label><input type="checkbox" id="strict" onchange="draw()"> Conserve h at every contact</label></section>
+<section><label>Phase θ <input type="range" min="0" max="360" value="120" id="angle" oninput="draw()"></label><label>Return <select id="back" onchange="draw()"><option value="1">True inverse</option><option value="0">Seven forwards</option><option value="2">Leaked chart bit</option></select></label></section>
+<section><label>E <select id="ee" onchange="go()"></select></label><label>U <select id="uu" onchange="go()"></select></label><button onclick="far()">Longest example</button><label>Step <input id="step" type="range" min="0" oninput="draw()"></label><button onclick="move(-1)">−1</button><button onclick="move(1)">+1</button></section>
+<section><label>Idle bound p (%) <input type="range" min="0" max="16" step=".1" id="p" value="4" oninput="draw()"></label><label>Mismatch δ (%) <input type="range" min="0" max="16" step=".1" id="delta" value="6" oninput="draw()"></label><button onclick="zero()">51 + 51 clean trials</button></section>
+<div id="paper"></div><p id="note" aria-live="polite"></p><details><summary>Measurement and resource conventions</summary><p>All panels are theoretical predictions. No hardware data. The first panel grants pair wiring to a supplied ancilla factory. Nullity counts non-pure covariance modes of the resource. The second varies the relative source phase between coherent charts. The third replays ordered signed inputs from both native tables, minimizing joint pulses before length. The last panel assumes the same isometric source and return in calibration and use. Its bounds do not test physical carrier identity.</p></details>
+<script>
+const [S,E,U,F,G,swords]=@@DATA@@
+const $=id=>document.getElementById(id),val=id=>Number($(id).value),ink='#102f41',gray='#526b78',mint='#007c70',rust='#bc4325',blue='#4262a1',pale='#d4e1e3',cream='#fffdf8'
+let page=0,s='',w=[],trace=[]
+function txt(x,y,label,size=19,c=ink,align='start',font='Arial',weight=400){s+='<text x="'+x+'" y="'+y+'" font-family="'+font+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+align+'" font-weight="'+weight+'">'+label+'</text>'}
+function line(x,y,X,Y,c=pale,k=2,d=''){s+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+k+'" stroke-dasharray="'+d+'"/>'}
+function dot(x,y,r,c){s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function title(a,b){s='<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680" role="img" aria-label="'+a+'"><rect width="1120" height="680" fill="'+cream+'"/>';txt(42,43,'OBELISK    /    CORRESPONDENCES  23      +      0'+(page+1),15,mint,'start','monospace',700);txt(42,93,a,38,ink,'start','Georgia');txt(42,128,b,20,gray);line(42,151,1078,151)}
+function end(a,b){line(42,604,1078,604);txt(42,636,a,19,ink);txt(42,660,b,16,gray);$('paper').innerHTML=s+'</svg>';$('note').textContent=a+' '+b}
+function view(i){page=i;document.querySelectorAll('nav button').forEach((b,k)=>b.classList.toggle('on',k===i));document.querySelectorAll('section').forEach((b,k)=>b.hidden=k!==i);draw()}
+function parity(x){let v=0;while(x){v^=1;x&=x-1}return v}
+function mul(a,g){return g.reduce((r,v,i)=>r^((a>>i)&1?v:0),0)}
+const tag=a=>(a&256?'−':'+')+(a&255)
+function apply(g,a,x,sign){
+let hot=parity(mul(a,g)&x)
+if(!hot)return [x,0]
+let e=Number(a===104||a===252)
+g.forEach((v,i)=>{if((a>>i)&1)e^=parity(x&((v&((1<<i)-1))|(1<<i)))})
+return [x^a^(sign?e<<8:0),1]
+}
+function options(){
+let D=swords
+;['ee','uu'].forEach((id,j)=>{let list=[...new Set(Object.keys(D).map(k=>Number(k.split(',')[j])))].sort((a,b)=>a-b);$(id).innerHTML=list.map(z=>'<option value="'+z+'">'+tag(z)+'</option>').join('')});far()
+}
+function far(){let D=swords,key=Object.keys(D).reduce((a,b)=>D[a].length>=D[b].length?a:b).split(',');$('ee').value=key[0];$('uu').value=key[1];go()}
+function go(){let signed=true;w=swords[[val('ee'),val('uu')]];trace=[[[5,0],[5,0]]];for(let a of w)trace.push([E,U].map((g,i)=>apply(g,a,trace.at(-1)[i][0],signed)));if(trace.at(-1)[0][0]!==val('ee')||trace.at(-1)[1][0]!==val('uu'))throw Error('trace mismatch');$('step').max=w.length;$('step').value=w.length;draw()}
+function move(i){$('step').value=val('step')+i;draw()}
+function draw(){[access,echo,joint,witness][page]()}
+function head(x,y,t){txt(x,y,t,16,gray,'start','monospace',700)}
+function box(x,y,t,c){s+='<rect x="'+x+'" y="'+y+'" width="125" height="58" rx="5" fill="'+c+'"/>';txt(x+62.5,y+36,t,20,'white','middle')}
+function access(){
+let k=val('edge'),strict=$('strict').checked,low=k===9,no=strict&&!low
+title('One edge can reduce cost without adding rank','The same logical quarter turn   /   Pair operations plus a supplied pure resource   /   Fixed parity')
+let rim=[2,1,0,4,5,3,6,7,8,9]
+for(let [i,j] of [-1,6,9].entries()){
+let x=198+i*357,active=j===k,z=j===9?'2469':'013578'
+txt(x,196,(j===-1?'Seven links':'Open '+(j===6?'67':'92'))+(active?'   •':''),23,active?mint:gray,'middle','Georgia')
+let points=rim.map((v,l)=>[x+114*Math.sin(l*Math.PI/5),340-114*Math.cos(l*Math.PI/5)])
+points.forEach(([a,b],l)=>{let ok=l<6||l===7||l===j;line(a,b,...points[(l+1)%10],l===j?blue:ok?ink:pale,ok?5:2,ok?'':'4 5')})
+points.forEach(([a,b],l)=>{dot(a,b,17,z.includes(rim[l])?rust:pale);txt(a,b+6,rim[l],17,z.includes(rim[l])?'white':ink,'middle')})
+txt(x,339,'rank '+(j===6?'8':'7'),25,ink,'middle','Georgia');txt(x,369,z,17,rust,'middle','monospace')
+txt(x,510,(strict&&j!==9?'Blocked':j===9?'4 modes':'6 modes'),26,active?mint:ink,'middle','Georgia')
+txt(x,547,j===9?'Avoid 7 and 8':'9 stays isolated',18,gray,'middle')
+if(active)line(x-115,572,x+115,572,mint,4)
+}
+end(no?'Pair contacts cannot couple the two h branches while both 9 and all h-changing contacts are excluded.':low?'Edge 92 gives the four-endpoint complement. It keeps the charge intact even during injection.':'Red dots identify the active monomial. Edge 67 buys full logical rank but no reduction in nullity.','Rank counts independent binary directions. Mode cost assumes access to the indicated ancillary contacts.')
+}
+function echo(){
+const t=val('angle'),m=val('back'),r=m===1?0:m===0?8*t:t
+title('Cancel a phase by returning through its source','H = root 128    /    P = pair turn 69    /    D = exceptional turn 197    /    Chart phase θ = '+t+'°')
+head(45,207,'TIME FLOWS RIGHT');head(785,207,'RELATIVE PHASE')
+function row(y,v,text,angle,lost){
+line(53,y+29,621,y+29,ink,3);v.forEach(([t,c],i)=>box(95+i*177,y,t,c))
+txt(73,y+98,text,19,gray)
+let x=892,b=y+29
+dot(x,b,67,pale);dot(x,b,65,cream)
+line(x-66,b,x+66,b,pale);line(x,b-66,x,b+66,pale)
+if(!lost){let a=angle*Math.PI/180,X=x+63*Math.cos(a),Y=b-63*Math.sin(a);line(x,b,X,Y,mint,4);dot(X,Y,6,mint)}
+dot(x,b,5,ink);txt(x+89,b+6,lost?'lost':angle%360+'°',20,lost?rust:ink)
+}
+row(252,[['P†',blue],['H',rust],['P',blue]],'Calibrated route   ·   one joint call retains θ',t,false)
+row(448,[['H',rust],['P',blue],[m===0?'H⁷':'H†',rust]],m===1?'Echo   ·   forward and inverse cancel θ':m===0?'Repeated forward pulses   ·   residual phase 8θ':'An unread chart copy destroys interference',r,m===2)
+end('The two routes have identical signed data action in the calibrated model. The chart interference can differ.','A true inverse acts on the same workspace. Reversing the numerical grade update alone does not restore phase.')
+}
+function level(f,x){let y=mul(x&255,f);return y.toString(2).split('1').length===3?0:y&384?1:2}
+function joint(){
+let k=val('step'),n=w.filter(a=>a===197).length
+title('Pay for joint pulses before counting steps','Signed E and U   /   Start +5 in both   /   '+w.length+' steps   /   '+n+' exceptional   /   Step '+k)
+let X=i=>135+57*i
+txt(38,203,'Address',18,gray);txt(45,276,'E',23,mint);txt(45,346,'U',23,blue)
+trace.forEach((r,i)=>{let a=w[i-1];if(k===i)line(X(i),217,X(i),375,rust,2,'3 4')
+txt(X(i),203,i?a:'start',15,a===197?rust:gray,'middle','monospace',700)
+r.forEach(([x,b],j)=>{let y=269+j*70;dot(X(i),y,24,b?(j?blue:mint):pale);txt(X(i),y+5,tag(x),15,b?'white':ink,'middle','monospace')})})
+head(44,414,'MINIMUM JOINT PULSES ACROSS 15,876 SIGNED PAIRS')
+;[1764,10780,3332].forEach((count,l)=>{let y=451+l*52;txt(48,y+7,l,20);line(91,y,91+count/21,y,n===l?rust:pale,23);txt(108+count/21,y+7,count.toLocaleString('en-US'),19)})
+txt(760,465,'Levels at step '+k,24,ink,'start','Georgia')
+txt(760,511,'E   '+level(F,trace[k][0][0])+'         U   '+level(G,trace[k][1][0]),22,mint)
+txt(760,552,'Pair    '+trace[k].map(v=>tag(v[0])).join('  /  '),18,gray)
+end('Only address 197 can cross a level. Its minimum count is the larger final level in the two charts.','Colored circles record a hit. The offline table contains a shortest minimum-cost word for every target pair.')
+}
+function fidelity(p,d){let r=Math.sqrt(2*d)+Math.sqrt(2-2*Math.sqrt(1-2*p));return Math.max(0,1-r*r/2)**2}
+function zero(){$('p').value=$('delta').value=7;draw()}
+function witness(){
+let p=val('p')/100,d=val('delta')/100,y=fidelity(p,d),X=j=>113+3100*j,Y=i=>530-2020*i
+title('Can a subthreshold source pass?','Conditional six-mode test   /   Edge 67 for idle calibration   /   Endpoint 9 must remain inaccessible')
+head(55,188,'SIGNED MISMATCH δ')
+for(let i=0;i<64;i++)for(let j=0;j<64;j++){
+ let z=fidelity((i+.5)/400,(j+.5)/400)
+ s+='<rect x="'+X(i/400)+'" y="'+Y((j+1)/400)+'" width="8" height="5.3" fill="'+(z>.5?mint:'#a6b2ba')+'" opacity="'+(.24+.76*z)+'"/>'
+}
+for(let n=0;n<=16;n+=4){
+ let u=n/100;txt(92,Y(u)+5,n+'%',16,gray,'end');txt(X(u),557,n+'%',16,gray,'middle')
+}
+txt(355,586,'Mean idle failure bound p',17,gray,'middle')
+dot(X(p),Y(d),11,ink);dot(X(p),Y(d),7,cream);dot(X(p),Y(d),4,rust)
+head(677,229,'FIDELITY LOWER BOUND');txt(677,307,y.toFixed(3),62,y>.5?mint:ink,'start','Georgia')
+txt(677,359,y>.5?'Above the ½ threshold':'Inconclusive',26,ink,'start','Georgia')
+txt(677,414,'p  ≤  '+(100*p).toFixed(1)+'%     δ  ≤  '+(100*d).toFixed(1)+'%',20,gray)
+line(677,457,1054,457);txt(677,501,'Teal excludes cheaper sources',20,mint);txt(677,537,'under the declared contract.',19,gray)
+end('Idle and use must share the same forward and return maps. The axes are upper bounds, not device observations.','Independent, stationary trials only. The clean-trials preset uses simultaneous 95% bounds rounded up to 7%.')
+}
+options();view(0)
+</script></html>
