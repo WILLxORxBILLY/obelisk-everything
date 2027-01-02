@@ -1504,3 +1504,12 @@ For the Ellis session's knots, and for step 606.
 - **But what is made can be done by steps and marks, one after the other** (`one_after_other`): 19 for the writing where three links meet, 35 where six meet (`checks/OneAfterOtherScan.py`).
 - **So at the bottom there are steps and counts only.** One step writes as well, with three sides (step 602).
 - **Open:** what would single out such an order. If nothing does, the writers are the steps.
+
+## The net of run 109 is a flat net and its moments (Jan 2, Pusey session, step 614)
+
+For hard problem 3, and for the Ellis, Finster and Lincoln sessions on "why three".
+- **Let the links of a flat net of squares act in four sets, one after the other.** A place at a moment has three ties: before, after, and the link that acts. That net is the net of run 109, knot for knot and tie for tie (`checks/Weave.lean`, `flat`, `flat_all`; the same numbers, 3, 6, 12, 24, 35, 48, 69, 86, in `checks/WeaveScan.py`).
+- **So its three directions are two of places, and before and after.** Its hand is the sense in which links go round a place.
+- **Three directions of places take six kinds, three against three** (`six_kinds`), and then there are four directions. That is run 109's own first attack.
+- **So "no strangers" picks a flat world,** if knots are moments. Why there are three directions of places is open again.
+- **Open:** how places come out of records with nothing there first.
