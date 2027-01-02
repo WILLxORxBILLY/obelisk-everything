@@ -845,7 +845,18 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   text and the fourth demand of published step 366 (both go up together), and left the counts untouched. Run 87's premise 2
   ("No position ... (No names.)") carries the same label; passed to Ellis.
 
-**Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, why four directions;
+- *Ellis, run 89: why four directions* (`e6086dbce`; `closure/four/` tree `0867c2393`, replay 9 ok lines here, `Four.lean`
+  11 theorems as logged, `G16.obl` 5 judgments each refused when flipped; notes only in `closure/forced/` `3502e99b4` and
+  `closure/time/` `81872cda2`, both replays passing). Four is squeezed from two sides. From below: in three directions, where
+  the law is still, nothing can be told (`Four.nothing_left`); in two there is no law. From above: two pasts whose start
+  things do not touch are silent in all that is made of them (`silent`); in a start of links a past is a way of about c L²
+  places, so two share c² L^(4 - d) places in d directions of space (`more`, `edge`, `less`). Together: waves, and ever more
+  in common, hold for D = 4 and no other (`vise`). The hole, as Ellis states it: in a start of places (the cut nets' kind) a
+  past is a bush, and the squeeze from above fails; so all hangs on "the start is made of links", and run 86 speaks against
+  that. Ellis's own attack points: whether the core picks links or places; "at each size alike"; the chance is drawn for
+  chance ways, not proved for pasts; that the order of making is one more direction. Run 87's premise 2 is relabelled after
+  Lincoln's attack (more than no names).
+**Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, links or places in the start (run 89's hole, if Billy says so);
 Pusey, what a mass is (first try, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
 history (the shared count is step 176's, not open); Turok, last on Common_14 (no report since); Finster, the ten words (not merged here).
