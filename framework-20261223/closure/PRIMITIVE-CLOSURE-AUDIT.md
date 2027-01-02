@@ -787,8 +787,15 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   act), when a law must still choose (two or more kept), and when only a name, a coin with forced weights, or silence is left
   (`closure/symmetry/`, with the Lincoln and Maldacena audits). One act at a time costs log₂ |G| bits of name
   (`ChainRound.total`).
-- *Supplied:* the present itself. "Which act is next" needs a global now, which the premises do not give (step 176). [mine:
-  so the question "which act next" is answered exactly where a now is supplied, and dissolves where it is not.]
+- *A shared count is forced, a shared moment is not* (step 176: `checks/Settled.lean`, `Now176.lean`, `Audit27.lean`; the
+  Lincoln session re-proved it, with `depth_mir`, and did not publish the duplicate). Depth, the least count that puts each
+  thing after its makers, is held by every thing and kept by every symmetry (`least_clock`); size is another count, and the
+  two order some things the other way (`two_clocks`); there is no moment that all share. Decision 4 gives the law a present
+  state, a world ("the law of what is performed reads the meanings (profiles) of the present state, not derivations",
+  `CHAIN.md`, line 430). It gives no thing the present it stands in (`Inside`) and no present its successor (step 176).
+  Where a successor is picked one act at a time, the symmetry law decides what is forced and what needs a name; under the
+  step law there is nothing to pick, and the present is the depth (`so_rounds`, `no_sooner`, step 272). (Wording after the
+  Lincoln session, Jan 2; it replaces my "the present itself is supplied".)
 
 **2. One common implementation.**
 - *Forced, given P2, P and "it goes on":* all of it, in rounds (step 272). "It goes on" is what decision 3's "all of it"
@@ -833,4 +840,4 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, why four directions;
 Pusey, what a mass is (first try, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
-history; Turok, last on Common_14 (no report since); Finster, the ten words (not merged here).
+history (the shared count is step 176's, not open); Turok, last on Common_14 (no report since); Finster, the ten words (not merged here).

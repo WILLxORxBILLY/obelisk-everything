@@ -75,7 +75,9 @@ to 4).
   weaker reading. (The Lincoln session's audit, point a.)
 - **P (the present state).** The law reads the present state only: decision 4, "Selection reads the present state only
   (P1)" (`CHAIN.md`, line 430). D7 lets a law read the whole record; a kept history can tell apart what the present no
-  longer does, and then the four ways of section 0 are not all (the Lincoln session, round 57, `history_breaks`).
+  longer does, and then the four ways of section 0 are not all (the Lincoln session, round 57, `history_breaks`). P1 as its
+  source says ("reads meanings only, not derivations") keeps the law from reading depth, size or history, so decision 4
+  itself excludes `history_breaks` (the Lincoln session, Jan 2).
 - **Not assumed:** no clock; no uniform weight (equal weights are derived, section 3, part 6); no simultaneous actual
   occurrence (making a set at once is tested, not assumed; where it is refused, it is not used); no new primitive; no
   tie-break (its least size is derived).
