@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reflection at sixteen rings | Track T</title>
+<style>
+*{box-sizing:border-box}body{margin:4vw auto;padding:0 4vw;max-width:1120px;color:#132f46;font:17px/1.5 system-ui}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.16;margin:.3em 0}header{color:#006f62;font-weight:700;font-size:.88rem;letter-spacing:.07em}
+main{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-top:1.5rem}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;align-self:start;text-align:center}
+#grid>*{display:grid;place-items:center;aspect-ratio:1;font-size:clamp(.75rem,1.7vw,1rem)}
+.cell{background:#f3f5f6;color:#5b7180}.one{background:#132f46;color:white}.pivot{background:#006f62;color:white}.slow{background:#b44912;color:white}
+button{border:1px solid #9bb4bc;border-radius:6px;background:white;color:#132f46;cursor:pointer;font:inherit;padding:5px}
+button[aria-pressed=true]{background:#d7f3ef;border:2px solid #006f62;font-weight:bold}button:focus-visible{outline:3px solid #db7200}
+#out{padding:.75rem;background:#eff5f6;margin-top:1rem;font-variant-numeric:tabular-nums}label{display:block;margin:.5rem 0}
+a{color:#006f62}footer{margin-top:1.5rem;border-top:1px solid #9bb4bc;padding:1em 0;font-size:.9rem}
+@media(max-width:740px){main{grid-template-columns:1fr}body{font-size:16px}#grid{width:min(100%,460px);margin:auto}}
+</style>
+<header>TRACK T &nbsp; / &nbsp; EXACT OBSERVABILITY</header>
+<h1>How reflection breaks at sixteen rings</h1>
+Passive Cone3D &nbsp;·&nbsp; g = 0 &nbsp;·&nbsp; orders 2–17
+<main><div id="grid" aria-label="Binary matrix with toggleable column headings"></div>
+<section><b>Eight tests remain after 232 unit pivots.</b>
+<p>Toggle the column headings to combine state directions by binary addition. The fast columns c use the even moments after division by 32. E is the exterior column after division by 64. The printed minor omits c14.</p>
+<label><input type=checkbox id="wall" checked> Include the reflecting wall term</label>
+<label><input type=checkbox id="slow" checked> Include the exterior column</label>
+<button id="reset">Clear inputs</button> <button id="witness">Show exterior impulse</button>
+<div id="out" aria-live="polite"></div>
+<p id="explain"></p></section></main>
+<footer>The two switches compare proof calculations. They do not change the host or add controls. Full high rank leaves a 31 by 32 value and slope test at this size. The all-size kernel line remains open. &nbsp; <a href="WINDOW.md">Theorem</a> · <a href="FOLD.md">Derivation</a> · <a href="fold.pdf">Print plate</a></footer>
+<script>
+const {A,B,labels}={"A": [[1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 0, 0, 0, 0, 0, 0], [1, 0, 1, 1, 0, 0, 0, 0, 0], [0, 0, 1, 0, 1, 0, 0, 0, 0], [1, 0, 1, 0, 1, 1, 0, 0, 0], [1, 0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0, 1, 1, 1]], "B": [[1, 0, 0, 0, 0, 0, 0, 0, 1], [0, 1, 0, 0, 0, 0, 0, 0, 0], [1, 0, 1, 0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 1, 1, 0, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0, 0], [0, 1, 0, 1, 0, 0, 1, 1, 1]], "labels": ["E", "c12", "c10", "c8", "c6", "c4", "c2", "c0", "c14"]};
+const el=id=>document.getElementById(id),bits=[1,0,0,0,0,0,0,0,0];
+function rank(rows){
+ const pivots=new Map();
+ for(const row of rows){let v=parseInt(row.join(''),2);
+ while(v){let j=31-Math.clz32(v);if(!pivots.has(j)){pivots.set(j,v);break}v^=pivots.get(j)}}
+ return pivots.size
+}
+function render(){
+ const wall=el('wall').checked,slow=el('slow').checked;
+ const M=(wall?A:B).map(row=>row.map((v,j)=>j||slow?v:0));
+ const y=M.map(row=>row.reduce((s,v,j)=>s^(v&bits[j]),0));
+ const g=el('grid');g.replaceChildren();
+ function add(t,c,tag='span'){const h=document.createElement(tag);h.className=c;h.textContent=t;g.append(h);return h}
+ add('','');
+ labels.forEach((t,j)=>{let h=add(t,'','button');h.disabled=!j&&!slow;h.setAttribute('aria-pressed',!!bits[j]);h.onclick=()=>{bits[j]^=1;render();g.children[j+1].focus()}});
+ M.forEach((row,i)=>{add('X'+(i+1),y[i]?'pivot':'');row.forEach((v,j)=>add(v,v?(!j?'slow':i===j?'pivot':'one'):'cell'))});
+ el('out').textContent='Displayed rank '+rank(M)+' / 8  ·  Output '+y.join(' ');
+ el('explain').textContent=!wall?'Deliberate error. Omitting the endpoint term makes the first test respond to c14. Its rank cannot certify the grid.':slow?'The triangular diagonal gives 232 + 8 = 240 independent high readings. The restricted determinant has valuation 41.':'The fast columns miss the first row at this digit. No conclusion about later digits follows.';
+}
+el('slow').onchange=()=>{bits[0]=+el('slow').checked;render()};el('wall').onchange=render;
+el('reset').onclick=()=>{bits.fill(0);render()};el('witness').onclick=()=>{bits.fill(0);bits[0]=1;el('slow').checked=el('wall').checked=true;render()};render();
+</script></html>

@@ -1,5 +1,7 @@
 # Track T → joint frontier, entropy, Finster and observer lanes
 
+**All dyadic high windows are now full over the rationals.** [WINDOW](passive/WINDOW.md) uses the exterior slow curvature to fill the row left by [FOLD](passive/FOLD.md). For n=2^a≥4 every n consecutive positive orders have rank n(n−1). For the pooled line, the precise remaining question is whether value and slope on ker A have rank 2n−1. No extra controls. [Interactive check](passive/fold.html) and [plate](passive/fold.pdf).
+
 **Power-of-two breakthrough on the fast part.** [FOLD](passive/FOLD.md) proves that exactly n/2−1 fast pivots arrive together at valuation 1+v₂(n), after a forced delay. The final fast pivot needs at least another digit. Equation (2) includes a wall cancellation essential to the count. The joint slow correction in §5 can lose the full 1+v₂(n) bits. The all-size pooled line and odd η residual remain open. No changes to the arena, controls, entropy or clock.
 
 ## Passive g=0 update

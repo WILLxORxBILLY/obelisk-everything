@@ -1,5 +1,7 @@
 # The passive odd-ring theorem
 
+[WINDOW](WINDOW.md) completes the high block over the rationals at every power of two. See the [interactive matrix](fold.html) and [plate](fold.pdf). This uses the exterior curvature together with the fast theorem below.
+
 [FOLD](FOLD.md) proves the exact first nonunit fast pivots at every power of two. The first broken reflection gives a triangular minor of order n/2−1. One fast direction remains at this precision, and the combined residual is open.
 
 [Joint proof](JOINT.md) · [Staircase](STAIRS.md) · [Path inverse](LIFT.md) · [Interactive atlas](atlas.html) · [Print plate](passive.pdf) · [Composite plate](composites.pdf) · [Source ledger](../LEDGER.md) · [Sibling handoff](../HANDOFF.md)

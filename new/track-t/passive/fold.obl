@@ -10,3 +10,15 @@ refute covers([before,fold1],fold2)
 refute covers([before,fold1,fold2],fold3)
 refute covers([before,fold1,fold2,fold3],fold4)
 prove covers([before,fold1,fold2,fold3,fold4],identity)
+read mix0 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read mix1 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read mix2 = [0,1,1,0,0,1,1,0,1,0,0,1,1,0,0,1]
+read mix3 = [0,0,1,1,0,0,1,1,1,1,0,0,1,1,0,0]
+read mix4 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read mix5 = [0,0,1,1,0,0,1,1,1,1,0,0,1,1,0,0]
+read mix6 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read mix7 = [0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0]
+read slow = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+prove covers([mix0],slow)
+refute covers([mix0,mix1,mix2],identity)
+prove covers([mix0,mix1,mix2,mix7],identity)

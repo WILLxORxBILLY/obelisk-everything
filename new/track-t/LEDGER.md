@@ -1,5 +1,7 @@
 # Sources, assumptions and claim ledger
 
+**Dyadic high determinant.** [WINDOW](passive/WINDOW.md) is a computer-assisted rational rank theorem for the consecutive positive blocks. It combines FOLD with PRIMES §2 and the checked MIRROR stencil. [Direct replay](passive/check_window.py) tests one restricted minor independently of the polynomial evaluation, using pinned v6 links and the shared witness columns. [Historical interpreter](passive/fold.json) checks eight judgments. The high window and the combined stack have different ranks and different open obligations. This is a mathematical construction using the arena clock and exact arithmetic.
+
 **Fast reflection.** [FOLD](passive/FOLD.md) uses JOINT normalization, the integral graph of PRECISION, binary paths in STAIRS, nilpotent coordinates in EVEN and reciprocal and kernel formulas in DYADIC. The reflection lift, first variation, wall term and triangular pivot family are hand derivations. [Host check](passive/fold.py), [finite native comparisons](passive/fold.obl) and [Lean components](passive/Fold.lean) have the distinct scopes in §6. The v6 source remains 5ef91bb9. At fetch joint was 6085908e, entropy a14ff3aa and Finster 4a5fb3f2. No physical equivalence or benchmark is asserted.
 
 ## Passive odd-ring update

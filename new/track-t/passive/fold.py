@@ -128,7 +128,30 @@ def fixture():
             x = (x+(back(r)<<bit))%g.mod
     direct = mismatch(g,y>>bit&1)
     assert np.array_equal(delta,direct)
-    data = dict(n=n,modulus=g.mod,c=c.tolist(),polynomial=B.tolist(),
+    # Rational last column from WINDOW. Compute Q_i(C) by its recurrence.
+    mod = g.mod
+    g.mod = 128
+    origin = np.zeros((g.N,m),dtype='int64')
+    origin[pos['E',0,0],0] = 1
+    for _ in range(7):
+        for i in range(1,n):
+            p,q = origin,(tick(origin)+origin)%g.mod
+            for j in range(1,i):
+                p,q = q,(tick(q)+p)%g.mod
+            origin = q
+    z = tick(tick(origin))
+    impulse = []
+    for _ in range(n):
+        impulse.append(read(z))
+        z = tick(z)
+    impulse = np.array(impulse)
+    assert not (impulse%64).any() and not impulse[1:].any()
+    last = mismatch(g,impulse//64)[:,0]
+    assert last[0] == 1
+    solve(np.column_stack((delta[:,:-1],last)))
+    g.mod = mod
+    data = dict(last_column_mod128=origin[:,0].tolist(),
+                curvature_mod128=impulse[0,:,0].tolist(),last_test=last.tolist(),n=n,modulus=g.mod,c=c.tolist(),polynomial=B.tolist(),
                 residual=delta.tolist(),without_wall=(wrong@c%2).tolist(),
                 input_density=state.tolist(),sites=sites)
     (here/'fold_data.json').write_text(json.dumps(data,indent=1)+'\n')
@@ -148,6 +171,16 @@ def fixture():
         src.append('refute covers(['+','.join(names)+'],'+name+')')
         names.append(name)
     src.append('prove covers(['+','.join(names)+'],identity)')
+    # Two independent fast directions, the highest even moment, and the
+    # slow column. First test sees only the slow bit.
+    bits = cases >> np.arange(4)[:,None]&1
+    mix = np.column_stack((delta[:,[6,5,7]],last))@bits%2
+    for j in range(m):
+        src.append(line('mix'+str(j),mix[j]))
+    src.append(line('slow',bits[-1]))
+    src.append('prove covers([mix0],slow)')
+    src.append('refute covers([mix0,mix1,mix2],identity)')
+    src.append('prove covers([mix0,mix1,mix2,mix7],identity)')
     (here/'fold.obl').write_text('\n'.join(src)+'\n')
     print('Host and formula match entrywise at modulus',g.mod)
     print(delta)

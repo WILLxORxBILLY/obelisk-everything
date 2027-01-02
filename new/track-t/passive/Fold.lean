@@ -27,3 +27,19 @@ theorem leading (m j : Nat) (hj : 0 < j) (hm : j < m) :
 #print axioms minorCost
 #print axioms leading
 end TrackT.Fold
+
+namespace TrackT.Fold
+def L (i j : Nat) : Nat :=
+  let a := #[30000000,33320000,21310000,232000,23200,1312,2333,3]
+  (a[i]! / 10^(7-j))%2
+
+def tau (i : Nat) : Nat := if i%4 == 1 || i%4 == 2 then 1 else 0
+
+def step (w : Nat → Nat) (j : Nat) : Nat :=
+  ((List.range 8).map fun i => w i * L i j).sum % 2
+
+set_option maxHeartbeats 1000000 in
+theorem exteriorImpulse : step (step tau) 0 = 1 := by decide +kernel
+
+#print axioms exteriorImpulse
+end TrackT.Fold
