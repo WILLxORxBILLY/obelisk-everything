@@ -2059,5 +2059,13 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   reader reads (run 92); it fails only if, in a bigger world, h and r differ in meaning relative to the keeper's kept thing. Lincoln's
   wording: "(2) thing and record are exchanged by a turn of meanings; the making direction is not read (P1, run 92); this holds in
   the two-cell place (8 turns) and must be checked against what else the law keeps".
+- *Lincoln on step 478 and run 99 (matrix check, not audited; references checked in OpenAlex):* the settling is not a turn: on a
+  square, R = 1 + a + b + c + d + ac + bd is a turn in each ring sector but with RR† = 9 for W = abcd = −1 and 5 for W = +1, so the
+  odds go as (9/5)^k toward W = −1 (0.9972 after 10 rounds), the same "bigger part wins" as in 1 + A [checked here by hand: with
+  a = iX, c = iX·s₁, b = iZ, d = iZ·s₂, W = −s₁s₂ and RR† is 9 or 5 as stated]; W = −1 on a square is flux π, the value in Lieb's
+  flux-phase theorem (Phys. Rev. Lett. 73, 2158, 1994), reached there by a different mechanism; put-in: "ring signs settled at the
+  start, or one settling step that is not a turn". The pair-by-pair count of 478 follows from the core's twins and P2, so it is not
+  put in (Kitaev, Ann. Phys. 321, 2, 2006, checked). On run 99 Lincoln withdraws "(2) dissolves my worry" and supports Finster's "the
+  same time = the same cell".
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
