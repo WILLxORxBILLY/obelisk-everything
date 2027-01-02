@@ -97,7 +97,7 @@ There a past in a start of links is a thin way, and in four directions of space 
 ## 6. What is left of "why four"
 
 - **From below it stands.** With fewer than four directions in all, lengths have nothing of their own to tell (run 89, section 1).
-- **From above nothing forces it any more.** That the law of lengths is made of lengths only in four (10 = 10) marks four, but may not force it.
+- **From above nothing forces it any more.** That the law of lengths is made of lengths only in four (10 = 10) marks four. It does not force it: by Pusey's step 378 strong news leaves one law in five directions too, seen from afar. [Reported to me, not published, not checked]
 - **The grounding rule says the rest.** "Everything else must justify its existence through construction, a specific operational requirement, or an additional model assumption." That lengths tell something of their own is such a requirement, and it asks for four directions. Nothing we know asks for a fifth. **So four is the least that does what is asked. It is not the only number that could.** [Mine]
 
 That is less than run 89 seemed to give, and it is what I can stand behind.
@@ -122,6 +122,8 @@ That is less than run 89 seemed to give, and it is what I can stand behind.
 ## 9. The next reduction
 
 The plainest start fails, and one small exception mends it. **What makes the first pair silent?** A law that singles out nothing keeps an even start even (the symmetry law, `../symmetry/`). So the exception is either supplied, or it comes by the one thing that the law leaves open. That is the question to force now.
+
+**Run 91 (`../first/README.md`): nothing has to, silence comes by itself.** What does not come by itself is to read how a thing was made. One pair can bear one reading and stay a world of links. A second one always makes a branch.
 
 ## 10. How it was checked
 

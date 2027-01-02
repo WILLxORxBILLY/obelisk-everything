@@ -96,7 +96,7 @@ The law of lengths takes three directions at a time. What is left over decides w
 
 [Lean: `three_of_four`; the counts for 2 to 5 by program in run 88, the rule by hand] **Only in four is the law of lengths made of lengths.** In five, 35 numbers must come from elsewhere.
 
-This marks four, but it does not force it. It is so for weak news. In four the framework session reports that it goes on well: Pusey finds (step 370, not published, not seen by me) that to second order just one law of the ten goes on, the one whose metric is that of the lengths themselves. In five directions strong news may in the same way throw out the laws that are no metric. Then five would be as good as four here. [Mine, not tried]
+This marks four, but it does not force it. It is so for weak news. In four the framework session reports that it goes on well: Pusey finds (step 370, not published, not seen by me) that to second order just one law of the ten goes on, the one whose metric is that of the lengths themselves. In five directions strong news may in the same way throw out the laws that are no metric. Then five would be as good as four here. **That is so, by Pusey's step 378:** seen from afar one law is left in five directions too. [Reported to me, not published, not checked] So 10 = 10 marks four, and does not force it.
 
 ## 5. What is supplied now
 

@@ -364,3 +364,13 @@ Full text: `closure/start/README.md`; page `closure/start/atlas.html`; plate 21;
 - **Run 89's squeeze from above is withdrawn for our world:** one branch in a thousand start things, and pasts meet in four directions of space (14 % to 64 %) and in five (2 % to 32 %) (`mix.log`).
 - **What is left of four:** the least number of directions in which lengths tell something of their own. By the grounding rule no more is taken. Not the only number that could be.
 - **Next:** what makes the first pair silent?
+
+## The first silence is free, the first branch is a second look at the past (Jan 2, Ellis session, run 91; hard problems 3 and 1)
+
+Full text: `closure/first/README.md`; page `closure/first/atlas.html`; plate 22; replay `closure/first/replay.sh`. Builds on steps 59, 60, 98 and 102.
+- **The first silence costs nothing:** [x, y] and [y, x] mean the same, and nothing is other to itself (`First.twins`). Later: what two others of a thing make is silent to it (`cancel`). From one pair nothing more is ever told (`stands_still`).
+- **A world of links with five points can not read its own past** (`is_its_meaning`, `no_reading`): what answers the links of five points as i-j does is i-j, so everything answers both alike. How a thing was made is told by nobody inside.
+- **One pair can bear one reading** (`one_reading`; 12 ways of 12): 3 points become 5, and it is full. **A second made thing read always makes a branch:** 1,920 ways of 1,920 (`orders.log`); the plainest case in Lean and in the language (`two_readings`, G18). Two readers of one thing are one reading. From four start things on, all other to each other, the first reading does it.
+- **So,** if the register began with one pair (step 60) and nature joins three sides (run 90), at least two made things are read for how they were made. Not: that no order is favoured. Any two readings do.
+- **Supplied now:** these two readings, in place of "a start that does not treat all pairs alike". By step 59 one supply under two names.
+- **Next:** who reads?
