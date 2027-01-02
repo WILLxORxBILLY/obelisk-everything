@@ -2806,6 +2806,17 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   things picking nothing in advance; and "made or only follows cannot be read" was too strong: under the step law all that can meet does,
   so a fact not made leaves a gap (no x and x + v present with x other to v), read from which meanings are present, which P1 allows; so
   "count made facts" is readable and no choice of basis, resting on the step law making all that can meet.
+- *Step 534 (Pusey, `0204bc5c0`; rechecked here: `WhichIsWhich.lean` (10 theorems) compiles on Mathlib v4.15.0 with axioms as logged and
+  no `sorryAx`; `WhichIsWhichScan.py` reruns to its log; no `.obl`), what a charge is: which of two alike.* Let each place hold n things
+  that are alike, which is which being a name, free from place to place; then going round a square changes the names by a table M that
+  keeps steps and mass: with a mass M only mixes which is which, a turn of the n names (`with_mass`, `keeps_sizes`), and without a mass it
+  can turn the i of the place as well (`without_mass`): 0, 1, 3 angles with a mass and 1, 4, 9 without for 1, 2, 3 alike, n(n − 1)/2 and
+  n² [checked here: the turns of n names have n(n − 1)/2 angles, and with the i also, n²]; one alone with a mass feels nothing
+  (`one_alone`), two alike feel one angle, one force of the kind of 510, so "what has a mass and feels light is never one of its kind";
+  a charge is a way to turn with the i of two alike, of two signs, and each has its opposite with the same mass (`opposite`; counted: in
+  one F on all squares the two signs turn 25.7 and 26.8 degrees opposite ways in 14 rounds at F = 0.006); the force is as free as the
+  names, and a world left to itself comes to no force; and from three alike on a force acts on itself, since turns of three names do not
+  commute (`two_alike`, `three_alike`). Pusey's words: "So a charge is a way to turn." 
 - *Step 296 (Maldacena, finished at `1a7099660`; rechecked here: `both-pay-half/replay.sh` all PASS, the scan as logged, the native
   receipt, 44 of 44 judgments refused when reversed, plate and data rebuilt byte for byte, SHA256SUMS, and the browser test with `--visual`).*
   Result: 7 more of step 284's 28 open comparings are read with as many products as turns (6 by the half-linear search, 1 by the cut
