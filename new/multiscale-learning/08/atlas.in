@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk VIII · Magnetic comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#153349;font:16px/1.5 system-ui}main{max-width:1140px;margin:auto;padding:30px 4% 60px}header{border-top:4px solid #007468;padding-top:14px}small,h3{color:#007468;font:700 12px/1.6 monospace;letter-spacing:1.4px;text-transform:uppercase}h1,h2{font:normal clamp(33px,5vw,60px)/1.09 Georgia;margin:22px 0 12px}h2{font-size:30px}p{max-width:70ch;margin:10px 0 18px}button,select{background:#fff;color:inherit;border:1px solid #b1c3c5;border-radius:6px;font:inherit;cursor:pointer;padding:.5em .8em}button:hover,button:focus-visible,button[aria-pressed=true]{background:#d3ebe7}button.primary{background:#007468;color:white}button:disabled{opacity:.5;cursor:default}section{padding:22px 0;border-bottom:1px solid #bdccca}.pair{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}.panel{padding:20px;background:#fff;border-radius:10px;min-width:0;box-shadow:0 3px 12px #1833480c}svg,img{display:block;width:100%;height:auto}svg text{font:600 13px monospace;fill:#153349}svg circle{stroke-width:2}svg g{cursor:pointer}svg g:focus circle{stroke:#c55330;stroke-width:4}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#status{font-size:22px;margin:14px 0;font-weight:600}output,code{font:600 16px/1.7 monospace}.bad{color:#b63e20}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:6px 4px;border-bottom:1px solid #cfdbdc}td{font-family:monospace}input[type=range]{width:100%;accent-color:#007468}a{color:#007468}summary{cursor:pointer}#lap button{font:600 15px monospace;flex:1}button.now{background:#153349;color:white}#trace{min-height:4.7em}figure{margin:0}figcaption{font-size:14px;color:#466375}label{cursor:pointer}input[type=checkbox]{width:18px;height:18px;accent-color:#007468}
+@media(max-width:720px){.pair{grid-template-columns:1fr;gap:10px}main{padding:18px 4%}.panel{padding:14px}td,th{font-size:12px}#lap button{padding:7px}button{font-size:14px}}@media print{.panel{box-shadow:none}section{break-inside:avoid}}
+</style><main>
+<header><small>Obelisk &nbsp; / &nbsp; VIII &nbsp; · &nbsp; Multiscale Geometry and Learning</small>
+<h1>Seven contacts choose<br>the next move.</h1>
+<p>Inspect the hardwired relay design. Every demonstration below uses equations or simulation. Physical qualification remains open.</p></header>
+<section class="pair"><div class="panel">
+<small>01 &nbsp; / &nbsp; Live parity map</small>
+<svg id="plane" viewBox="0 0 360 316" aria-label="Seven positions on the Fano plane"></svg>
+<figcaption>Pick a cell to flip its contact. Rust marks failed lines. The circle is also a line. The digit after K gives the relay number.</figcaption>
+</div>
+<div><h2>Who can fire?</h2>
+<div class="row"><label>Initial record <select id="label"></select></label><button id="clear">Restore</button></div>
+<div id="status" aria-live="polite"></div><output id="code"></output>
+<p id="explain"></p><div class="row"><button class="primary" id="repair">Apply repair</button><button id="two">Half-written</button><button id="three">Three errors</button></div>
+<p>Each cell reads its three lines. A single error fails a full star. Two errors share a passing line. An all-star guard blocks the complement.</p></div></section>
+<section><small>02 &nbsp; / &nbsp; Actuation and identification</small><h2>Read the residual before driving B</h2>
+<div class="pair"><div class="panel">
+<div class="row" id="lap"></div>
+<p>Each digit below represents one cell, K1 first.</p>
+<label for="orientation">A assignment map &nbsp; <output id="assignment"></output></label><input type="range" min="0" max="127" value="85" id="orientation">
+<table><thead><tr><th>From</th><th>To</th><th>A mask</th><th>B mask</th><th>Maps left</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="total"></p><div class="row"><button id="reset">Restart lap</button><button class="primary" id="advance">Next transition</button></div>
+</div><div><p id="trace" aria-live="polite"></p>
+<svg id="time" viewBox="0 0 420 144" aria-label="Simulated timing chart"></svg>
+<figcaption>First cold transaction in the event model. Each dark test interval sits inside a longer drive interval. Times are relative to the rising supply in milliseconds. A wave can have a zero mask.</figcaption>
+<h3>Test a silent failure</h3><select id="dead" aria-label="Disabled winding"><option value="">No failure</option></select><p id="stop"></p>
+</div></div></section>
+<section class="pair"><div><small>03 &nbsp; / &nbsp; Open service</small><h2>Store a relation, wait, then return.</h2>
+<p>With J9 strapped, ready lines choose the data phase. The product survives the removal of X and Y.</p>
+<div class="row"><label>X<input id="x" type="checkbox" checked></label><label>Y<input id="y" type="checkbox" checked></label><button id="pair">Accept pair</button></div>
+<div class="row"><label>T<input id="t" type="checkbox"></label><button id="target" disabled>Accept target</button></div><p id="reply" aria-live="polite">E · Request XY</p></div>
+<div class="panel"><small>04 &nbsp; / &nbsp; Voltage comparison</small><h2>Equal current, different winding drop</h2>
+<label for="ohm">Coil resistance &nbsp; <output id="res"></output></label><input id="ohm" type="range" min="113" max="119" value="119" step=".1">
+<p id="voltage"></p><figcaption>DC illustration. A 120 Ω loop at 5.20 V draws 43.33 mA. The remaining series loss is outside the sense points. The shaded uncertainty in the plate includes component tolerances.</figcaption>
+</div></section>
+<section><h2>From local decisions to the bench</h2><img src="data:image/png;base64,GRAPH_IMG" alt="Information, local minimax error, fault counts and simulated winding voltage">
+<details><summary>Inspect unpopulated boards</summary><div class="pair"><figure><img alt="Mesh board" src="data:image/png;base64,MESH_IMG"><figcaption>One Mesh · 261.62 × 266.70 mm</figcaption></figure><figure><img alt="Cell board" src="data:image/png;base64,CELL_IMG"><figcaption>Seven Cells · each 96.52 × 104.14 mm</figcaption></figure></div></details></section>
+<p>Rev C · Fixed gates, volatile timing and magnetic state · Read BUILD.md before any bench work.</p></main>
+<script>
+const db=MODEL_DATA,$=s=>document.getElementById(s),name=x=>db.labels[x],bits=n=>n.toString(2).padStart(7,'0').split('').reverse().join(''),weight=x=>bits(x).split('1').length-1;
+const pts=[[180,32],[30,292],[105,162],[255,162],[180,205.333],[180,292],[330,292]];
+// Construct a Fano drawing by assigning three corners to independent columns.
+const corners=[0,1,6],coords=[],cols=[1,2,3,5,6,7,4];
+for(let i=0;i<7;i++){let chosen=corners.filter(j=>cols[i]&cols[j]);coords[i]=[0,1].map(k=>chosen.reduce((a,j)=>a+pts[j][k],0)/chosen.length)}
+let base=0,raw=0,fix=null;
+for(let x in db.labels)$('label').add(new Option(name(x)+' · '+x,x));
+function draw(){
+let fails=db.lines.filter(l=>weight(l&raw)%2),s='';
+for(let l of db.lines){
+let col=fails.includes(l)?'#bd4930':'#afc6c9',ps=coords.filter((_,i)=>l>>i&1),c=coords[cols.indexOf(7)];
+if(ps.every(p=>!corners.includes(coords.indexOf(p))))s+='<circle cx="180" cy="205.333" r="86.667" fill="none" stroke="'+col+'"/>';
+else {let a=ps.find(p=>corners.includes(coords.indexOf(p)));let b=ps.sort((p,q)=>Math.hypot(q[0]-a[0],q[1]-a[1])-Math.hypot(p[0]-a[0],p[1]-a[1]))[0];s+='<line stroke="'+col+'" stroke-width="3" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>'}}
+
+let center=Object.keys(db.labels).map(Number).find(w=>weight(w^raw)<=1);
+fix=center===undefined?null:center^raw;
+coords.forEach(([x,y],i)=>{let on=raw>>i&1;s+='<g id="k'+i+'" role="button" tabindex="0" aria-label="Flip K'+(i+1)+'" transform="translate('+x+' '+y+')"><circle r="22" fill="'+(on?'#153349':'white')+'" stroke="'+(fix===1<<i?'#bd4930':'#007468')+'"/><text text-anchor="middle" y="4" style="fill:'+(on?'white':'#153349')+'">K'+(i+1)+'·'+on+'</text></g>'});
+$('plane').innerHTML=s;
+coords.forEach((_,i)=>{let el=$('k'+i);el.onclick=()=>{raw^=1<<i;draw();$('k'+i).focus()};el.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();el.onclick()}}});
+$('status').textContent=fix===null?'Stop · no safe correction':fix?'Flip K'+(1+Math.log2(fix))+' → '+name(center):'Ready · '+name(raw);
+$('code').textContent=bits(raw)+'   /   '+fails.length+' failed lines';
+$('repair').disabled=!fix;
+$('explain').textContent=raw===5?'5 lies halfway along two edges. It can also be an ordinary double fault.':center!==undefined&&center!==base?'The decoder picks the wrong origin. Three changes can imitate one.':'The check sees only the present contacts. The demonstration remembers your starting record for comparison.';
+}
+function change(v){base=+$('label').value;raw=v??base;draw()}
+$('label').onchange=$('clear').onclick=()=>change();
+$('repair').onclick=()=>{raw^=fix;draw()};$('two').onclick=()=>{$('label').value=0;change(5)};$('three').onclick=()=>{$('label').value=0;change(13)};draw();
+let index=0;
+for(let i=0;i<14;i++)$('dead').add(new Option('K'+(1+i%7)+' · '+(i<7?'A':'B'),String(i)));
+function render(){
+let a=+$('orientation').value,n=0,mask=0,rows='',stop=0,dead=$('dead').value;
+$('assignment').textContent=bits(a);$('lap').innerHTML='';
+for(let i=0;i<4;i++){
+let v=db.lap[i+1],w=db.lap[i],u=w^v,z=u&(a^v);n+=weight(u)+weight(z);mask|=u;
+let btn=document.createElement('button');btn.textContent=name(w);if(i===index%4)btn.className='now';btn.onclick=()=>{index=i;render()};$('lap').appendChild(btn);
+rows+='<tr style="background:'+(i<index?'#dbede8':'white')+'"><td>'+name(w)+'</td><td>'+name(v)+'</td><td>'+bits(u)+'</td><td>'+bits(z)+'</td><td>'+2**(7-weight(mask))+'</td></tr>';
+if(dead!==''&&!stop&&((+dead<7?u^z:z)>>(+dead%7)&1))stop=i+1;
+}
+$('rows').innerHTML=rows;$('total').textContent='Healthy lap · '+n+' energized windings';
+$('stop').textContent=stop?'A silent no-op first prevents completion at transition '+stop+'. Final verification latches a stop.':'Disable one winding while its voltage bit still reads normally.';
+$('trace').textContent='After '+index+' transitions · '+name(db.lap[index])+' · '+[128,8,2,1,1][index]+' compatible assignment map(s). The second mask reveals which assignments were still missing.'}
+$('reset').onclick=()=>{index=0;render()};$('advance').onclick=()=>{index=(index+1)%5;render()};$('orientation').oninput=$('dead').onchange=render;render();
+let svg='';for(let i=0;i<4;i++){let [k,t,w]=db.windows[[1,0,3,2][i]];svg+='<text x="0" y="'+(22+30*i)+'">'+k+'</text><rect x="'+(64+(t-90)*1.81)+'" y="'+(9+30*i)+'" width="'+w*1.81+'" height="16" fill="'+(i%2?'#153349':'#008773')+'"/>'}
+for(let x=100;x<=260;x+=40)svg+='<text x="'+(52+(x-90)*1.81)+'" y="141">'+x+'</text>';$('time').innerHTML=svg;
+let held=0;
+$('pair').onclick=()=>{held=Number($('x').checked&&$('y').checked);$('pair').disabled=true;$('target').disabled=false;$('reply').textContent='P'+held+' · Request T. Changing X and Y now has no effect.'};
+$('target').onclick=()=>{let d=held^Number($('t').checked);$('reply').textContent='F'+held+d+' · n = '+held+'   d = '+d+'   return = '+(held^d)+' · Request XY';$('target').disabled=true;$('pair').disabled=false};
+$('ohm').oninput=()=>{let r=+$('ohm').value,v=5.2*r/120;$('res').textContent=r.toFixed(1)+' Ω';$('voltage').textContent=v.toFixed(3)+' V · '+(v>db.trip[1]+.01?'Above all modeled trip points':v<db.trip[0]-.01?'Below all modeled trip points':'Inside the uncertainty band')};$('ohm').oninput()
+</script></html>

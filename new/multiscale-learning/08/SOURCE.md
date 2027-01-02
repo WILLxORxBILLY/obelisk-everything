@@ -1,0 +1,41 @@
+# VIII · Evidence and scope
+
+## Starting record
+
+This continuation lives on research/multiscale-geometry-learning-d92abba-6668 after [VII, 3db8062e](https://github.com/WILLxORxBILLY/obelisk-everything/tree/3db8062ef59dad5aacbfa3227030d0ab4df9916b/new/multiscale-learning/07). The [previous provenance](../07/SOURCE.md) and [foundations ledger](../06/SOURCE.md) map the Dec 20–21 exports, original words, F1–22, old v3/v5/v6 coherent bridge, L2/L3 geometry and response, and sibling results. [Coordinated routing](https://github.com/WILLxORxBILLY/obelisk-everything/blob/42b948df6bdf8d5c523135e0b606ebafbd14ac54/new/joint-acquisition-frontier/FULL-RESEARCH-ROUTING-20270102-0204.md) and [restoration](https://github.com/WILLxORxBILLY/obelisk-everything/blob/50eaba19154defe7ba0881858de4385bd964c2b1/new/joint-acquisition-frontier/OLDER-FOUNDATIONS-RECOVERY-20270102.md) give the historical routes. See [III](../03/NATIVE.md) for the grade reduction. The original comparison → collision → minimal repair → closure rule from algorithm-20261223/ALGORITHM.md is applied to local error views, unobserved winding order and power interruption.
+
+[heads.tsv](heads.tsv) records the 64-head starting refresh. Sibling checks include 123cd0b2 new/joint-acquisition-frontier/core-concordance-v1/MARKOV-REFINEMENT-VERSUS-SIGNED-CARRIER.md on the cost of distinguishing states, 4c659974 new/relational-origin/REPORT-96.md on present records and b96ad091 new/protected-realization/verification/HANDOFF.md on the qualification boundary. The history available here includes repository exports and accessible Codex and Claude branches. I cannot establish coverage of private, unexported sessions. No relevant Rev B bench record surfaced in the connected file search, repository or attached instrumentation. The VII UART example is simulated. No component purchases, fabrication, lab sessions or empirical fits were made.
+
+## Exact and conditional claims
+
+| Question | Evidence | Limit |
+|---|---|---|
+| Does ordinary turn supply the required comparison algebra? | native.py, Lift.obl, native.json and closure.py, Stars.obl, closure.json. Archive built from d92abba426b55635cc47e15e88d22c280556e9bf, 1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust, with obl-20261223/obl/obelisk-core-stand-in as in VII. Dictionary count 32, 193 + 1,025 judgments, deliberately false proof rejected. | Finite representatives and parities. The interpreter does not synthesize or execute the PCB. |
+| Which checks and states are necessary? | THEOREM.md, closure.py, Seven.lean and lean.log. Kernel checks include Boolean restoration, distance, point localization, threshold arithmetic, two assignments, paired pulse count and period. | General incidence, midpoint, rank and lower-bound arguments also use written proofs. No formalization of physics. |
+| Does wiring implement the Boolean map? | logic.py generates 56 packages. circuit.py independently reads Mesh/net.xml and values checked against pins.csv. Hard-coded package pin functions are separate from the compiler. All 2,048 raw-word/mode/data cases, 896 permitted, plus 896 one-cell contact disagreements. The Cell logic is audited as pin assignments. | Zero-delay settle with ideal contact and voltage bits. The Card plant is a contract. Stress samples are deterministic challenges, no statistical inference. |
+| Does the circuit catch failure? | circuit.json, diagnose.json. 49 repair sequences, 56 two-command live cases, 128 full laps, 72 invalid words, additional open, sag A/B and stuck tests, and 1,792 silent no-ops. | Conditional on observers and clocks. No automatic certificate of the live interface or physical health. |
+| Do the manufacturing files agree? | KiCad CLI ERC, DRC including parity, regenerated CAD and independently parsed Gerber/Excellon connectivity in audit.py. Copper budget uses 1.6 mΩ per grid step and 10 mΩ per layer jump as in VII. Equivalent length charges a via as 6.25 steps. | Custom symbol pin types passive, checks share published pin plans. No manufacturer acceptance, solderability or transient guarantee. |
+| What can the winding sensor distinguish? | ELECTRICAL.md, load.py, Load.cir, load.json, scope.py. | Threshold corners and electrical surrogate. No calibrated magnetic response or actual readings. |
+
+## Prior art and design choices
+
+Shannon's [relay circuit synthesis](https://tubes.mit.edu/6S917/_static/2025/resources/shannon38.pdf) already relates Boolean operations and switching networks. [Hamming](https://doi.org/10.1002/j.1538-7305.1950.tb00463.x) and [Plotkin](https://doi.org/10.1109/TIT.1960.1057584) supply the error-correction and cut-count context. [Reed's decoding scheme](https://doi.org/10.1109/TIT.1954.1057465) is prior art for voting using orthogonal checks. Here the extra rejection layer changes the voting requirement, with a local deletion witness and a full-star threshold. [Sutherland's Micropipelines](https://doi.org/10.1145/63526.63532) is precedent for event-driven circuitry. Our RC chain relies on explicit timing inequalities. Reed and Sutherland metadata checked via Crossref. No priority claim for asynchronous logic, simplex codes, relay storage, majority logic or loop tests. Contributions are the protocol-specific tight bounds, orientation observability and interrupted-write analysis, and a concrete realization proposal. The affine translation, tour policy, two-wave actuator contract, bias, RC values and screen limits are design choices. The physical implementation is classical. No new assumption of a primitive geometric metric or probability law.
+
+## Primary component records
+
+* [Panasonic ATQ229](https://industry.panasonic.com/global/en/products/control/relay/signal/number/atq229) and [standard TQ catalog](https://industry.panasonic.com/ac/cdn/e/control/relay/signal/catalog/mech_eng_tq.pdf), [Infineon IRLZ44NPbF](https://www.infineon.com/assets/row/public/documents/24/49/infineon-irlz44n-datasheet-en.pdf), [Kingbright](https://www.kingbrightusa.com/images/catalog/SPEC/WP710A10LID.pdf) and [TI LM4040-N](https://www.ti.com/lit/ds/symlink/lm4040-n.pdf). See VI and VII ledgers for hashes and test conditions. Relay initial time excludes bounce. Rated 5 V, ≥10 ms recommendation, 125 Ω ±10% at 20 °C and dual-coil orientation inform BUILD.md.
+* Additional manufacturer PDF hashes below. Check pin functions, HC14 switching thresholds, transition times, tied inputs, package drawings, LM393P ordinary (non-B) offset, bias and common-mode notes, and Vishay band, DO-35 outline and current ratings. Values in the SPICE diode equation are illustrative. The catalog does not identify a measured specimen.
+
+* [1N4148](https://www.vishay.com/docs/81857/1n4148.pdf)  aefe85400a427ed886a4e1c88205ceabb9f9b38044b29c6acee4bb00146a44b7
+* [LM393B](https://www.ti.com/lit/ds/symlink/lm393b.pdf)  2f28cd8c18e853f4cb4131ed7d635eb4d5b7705862735df353f4d76fd5c353ab
+* [SN74HC08](https://www.ti.com/lit/ds/symlink/sn74hc08.pdf)  61e3783665201164613b7f3a036738fd0d53a07b44fd9d667944ba53712072fc
+* [SN74HC14](https://www.ti.com/lit/ds/symlink/sn74hc14.pdf)  0b71140cd1b7b794aaaf637f21dea12c6953ee2bab856999d98c60d977952ebf
+* [SN74HC157](https://www.ti.com/lit/ds/symlink/sn74hc157.pdf)  b538506b021f7c25c9a5f76e014b69ac9ff9fcb9a8a031ba989d8a8989e40fe3
+* [SN74HC32](https://www.ti.com/lit/ds/symlink/sn74hc32.pdf)  83229e012c65200f79e401931ea22bcdbfba61532a40942d0401e418e1646d50
+* [SN74HC574](https://www.ti.com/lit/ds/symlink/sn74hc574.pdf)  41dc3007ca8c8f8e801784e554cd496a4e8037b92563144db608ed257fe399a8
+* [SN74HC74](https://www.ti.com/lit/ds/symlink/sn74hc74.pdf)  2969fe023cfb9a9bc56f7e23e0a0a2de0be14ba8ef301c5cb0ce7dd61d36db89
+* [SN74HC86](https://www.ti.com/lit/ds/symlink/sn74hc86.pdf)  56dcd61a511557742866200c2b0880747042a1b085944d6896fb87d4f74ea914
+
+## Reproduction environment
+
+Debian 13 x86-64, Python 3.12.14, NumPy 2.3.5, Matplotlib 3.10.8, Lean 4.36.0, Cargo and rustc 1.90.0, g++ 14.2.0, KiCad CLI 9.0.2, ngspice 44.2. The optional UI checks use Playwright and Chromium. Binary plot comparison assumes the same fonts and plotting libraries. Time stamps in CAD exports can vary. The replay checks canonical sources and independently recomputed copper results.

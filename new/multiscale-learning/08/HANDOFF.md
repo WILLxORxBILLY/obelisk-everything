@@ -1,0 +1,10 @@
+# VIII · For sibling lanes
+
+Start at [the theorem](THEOREM.md), [fault run](diagnose.json) and [electrical boundary](ELECTRICAL.md). Branch research/multiscale-geometry-learning-d92abba-6668. VII remains intact. The first VIII increment a1563754 carries the native and Lean fixtures. 32a938ba adds the routed boards and pin-level tests.
+
+* Use c(n,j,b) with K1 least significant, j=1⊕d and b=completion. Decimal E=0, P₀=54, P₁=45, F₀⁰=78, F₀¹=120, F₁⁰=99, F₁¹=85. Translate VII words by XOR 78. Never merge raw traces across revisions without the translation and acquisition contract.
+* At settled boundaries repair stutters and future labels commute with operation and readout. At the local line interface deleting any check collapses “repair here” with “reject double”. Under full motion sensing the unknown orientation fiber has size 2^(2^(q−rank)−1). Three transitions identify all seven directions. Four are necessary and sufficient for all single silent winding identities to become detectable. These are conditional classical results.
+* Native replay uses the archived 32-word interpreter. The board implements fixed Boolean logic and a timed sequencer. There is no stored program. Automatic mode is a destructive closed challenge. Live data remains external. Unpowered state holds only the magnetic word. Recovery at an interrupted midpoint is impossible together with double rejection unless a reliable distinguishing observation survives. No such witness is fitted.
+* No physical measurements. Do not transfer the software current and voltage traces into an evidence table of measured components. First falsifiers are idle pickup or reversal, RC edge hazards on repeated cycles, level/ramp failure under simultaneous loads, and actual comparator disagreement with differential winding voltage. Capture both winding currents separately. A common feed measurement misses circulating paths. Use BUILD.md and scope.py for intake. For the next theoretical step, charge the physical cost of preserving an interruption witness atomically under the same upset model.
+
+Main, consolidated, historical cores and imports were left untouched.
