@@ -1,0 +1,39 @@
+L=4: kernel 8, diagonal span 6
+   alternate rows         lasts True   outside the diagonals False
+   alternate cols         lasts True   outside the diagonals False
+   rows 0 and 1 mod 4     lasts False  outside the diagonals True
+   cols 0 and 1 mod 4     lasts False  outside the diagonals True
+   x even and y even      lasts True   outside the diagonals False
+   x even and y odd       lasts True   outside the diagonals False
+   diagonals + the two 'x even' patterns span 6
+L=6: kernel 12, diagonal span 10
+   alternate rows         lasts True   outside the diagonals True
+   alternate cols         lasts True   outside the diagonals True
+   rows 0 and 1 mod 4     lasts False  outside the diagonals True
+   cols 0 and 1 mod 4     lasts False  outside the diagonals True
+   x even and y even      lasts True   outside the diagonals True
+   x even and y odd       lasts True   outside the diagonals True
+   diagonals + the two 'x even' patterns span 12
+L=8: kernel 16, diagonal span 14
+   alternate rows         lasts True   outside the diagonals False
+   alternate cols         lasts True   outside the diagonals False
+   rows 0 and 1 mod 4     lasts False  outside the diagonals True
+   cols 0 and 1 mod 4     lasts False  outside the diagonals True
+   x even and y even      lasts True   outside the diagonals False
+   x even and y odd       lasts True   outside the diagonals False
+   diagonals + the two 'x even' patterns span 14
+--- kernel vectors outside the diagonal span, as grids
+L=4, a light one (4 places):
+   #...
+   ....
+   #...
+   .#.#
+L=8, a light one (16 places):
+   #.......
+   ........
+   #.......
+   .#.....#
+   #.#...#.
+   .#.#.#.#
+   #.#...#.
+   .#.....#

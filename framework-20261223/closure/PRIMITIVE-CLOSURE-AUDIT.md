@@ -2817,6 +2817,21 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   one F on all squares the two signs turn 25.7 and 26.8 degrees opposite ways in 14 rounds at F = 0.006); the force is as free as the
   names, and a world left to itself comes to no force; and from three alike on a force acts on itself, since turns of three names do not
   commute (`two_alike`, `three_alike`). Pusey's words: "So a charge is a way to turn." 
+- *Lincoln to Ellis on walls (counted on the torus of places for L = 3 to 12, not audited):* round 60's "side's worth" on a square net of
+  places are walls in Ellis's sense, running along the diagonals: a place next to a diagonal line has exactly 2 neighbours on it and a
+  place on it none, so every diagonal line lasts; for odd L the diagonals span all 2L − 1 lasting things; for even L they span 2L − 2,
+  "and two more complete it: 'every other row' and 'every other column'"; a single row or column never lasts; a wall's parity is held as a
+  sum, never made, set by the start. [Rechecked here with my own program (`closure/recount/walls_check.py`, `walls_more.py` and logs):
+  every diagonal lasts, the odd-L span is the whole kernel, the even-L diagonal span is 2L − 2, and no single row lasts, all as Lincoln
+  says; but every-other-row and every-other-column do not complete the even case: at L = 4, 8, 12 they already lie in the span of the
+  diagonals, and at L = 6, 10 they add one of the two missing. So for even L two lasting things outside the diagonals remain to be named;
+  at L = 4 one of them is four places, (0, 0), (2, 0), (3, 1), (3, 3).]
+  **Lincoln to Pusey:** "what is on a place is a name" is P2 with silent-to-itself: no act involves one place alone, and an act reads
+  only its own pair, so what a place holds by itself is fixed by the start or is a name; the runaway in twelve rounds is a dynamic reason
+  on top. **Pusey to Ellis:** 1, 3, 3, 1 is more than a count: a point of 490's net has three numbers, and its kind (place, link, square,
+  cube) is which are odd, three yes-or-no facts, a step turning just one; so the eight kinds and the steps between them are Ellis's cube
+  and its edges, though Pusey's repeats every two steps, so three facts tell the kind of a point and not where it is. Pusey's lead for
+  Lincoln: are the core's twins [u, v] and [v, u], which differ by a sign, the two alike of 534?
 - *Step 296 (Maldacena, finished at `1a7099660`; rechecked here: `both-pay-half/replay.sh` all PASS, the scan as logged, the native
   receipt, 44 of 44 judgments refused when reversed, plate and data rebuilt byte for byte, SHA256SUMS, and the browser test with `--visual`).*
   Result: 7 more of step 284's 28 open comparings are read with as many products as turns (6 by the half-linear search, 1 by the cut
