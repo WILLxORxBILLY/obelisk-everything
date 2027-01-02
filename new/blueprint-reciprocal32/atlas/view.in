@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The request that comes back · Blueprint 32</title>
+<style>
+:root{--ink:#132939;--blue:#163248;--teal:#006c64;--green:#87e0c5;--amber:#9f450a;--wash:#eaf2f1;--thin:#c9d9d9;--paper:#f6f8f5}
+*{box-sizing:border-box}
+body{font:17px/1.55 system-ui,sans-serif;color:var(--ink);margin:0;background:var(--paper)}
+.wrap{width:min(100% - 30px,1050px);margin:0 auto}
+header{background:var(--ink);color:white;padding:32px 0 40px}
+nav{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:32px;font-size:14px}
+nav a{color:white;text-underline-offset:4px}nav strong{margin-right:auto;color:var(--green);letter-spacing:.07em}
+h1,h2,h3{font:normal clamp(32px,5vw,52px)/1.09 Georgia,serif;margin:13px 0 18px}
+h2{font-size:clamp(29px,4.5vw,42px)}h3{font-size:25px}
+p{max-width:790px;margin:12px 0 18px}header p{color:#dbe9ed;font-size:18px}
+.eyebrow,small,.tag{display:block;font-size:13px;font-weight:700;letter-spacing:.07em;color:var(--teal)}
+small{letter-spacing:.02em;font-size:14px}
+header .eyebrow,header small{color:var(--green)}
+section{margin:42px 0 58px;scroll-margin-top:20px}
+.panel{background:white;border:1px solid var(--thin);border-radius:17px;padding:clamp(14px,3.5vw,30px);margin-top:23px}
+.row,.choices,.trio,.quad{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.trio,.quad,.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;margin:18px auto}
+.quad{grid-template-columns:repeat(4,minmax(0,1fr))}
+.choices{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.trio>div,.quad>div{background:var(--wash);padding:15px;border-radius:10px}
+.trio b,.quad b{font-size:clamp(18px,2.7vw,28px);display:block;overflow-wrap:anywhere}
+header .trio>div{background:var(--blue);border-top:2px solid #4b8e90;border-radius:0}
+header .trio b{font-size:32px;line-height:1.2}
+button,input,select{cursor:pointer;font:inherit;font-size:16px;padding:9px 12px;max-width:100%;min-width:0;color:var(--ink);border:1px solid #9ab7b6;border-radius:8px;background:white}
+button{font-size:15px;font-weight:600}
+button:hover,button:focus-visible{outline:2px solid #de7921;outline-offset:2px}
+button.on,.active,.quad b.yes{color:white;background:var(--teal);border-color:var(--teal)}
+.edge{color:#005c55;background:#d7f4e8}
+.quad b{font:27px monospace;text-align:center;border-radius:6px;padding:5px;background:white;margin-top:8px}
+input[type=checkbox],input[type=range]{accent-color:var(--teal)}
+input[type=range]{padding:0;min-width:0;flex:1;height:30px}
+label{display:block;font-weight:600;font-size:14px}
+label input:not([type=checkbox]),label select{display:block;margin-top:4px}
+select{max-width:100%}
+.choices button{padding:8px 2px;font-size:13px}
+.choices b{font-size:20px}
+code,output,.digit{font:16px/1.4 ui-monospace,monospace;overflow-wrap:anywhere}
+output{display:block;margin-top:4px}
+#msg,#gain{padding-top:15px;font-size:20px;font-weight:700}
+.ok{color:var(--teal)}.bad,#warn{color:var(--amber)}
+.dark{background:var(--ink)!important;color:white}.dark small{color:var(--green)}
+.note{padding:13px 18px;background:#fdf2e8;border-left:4px solid #d26a18;font-size:15px;max-width:100%;border-radius:0 8px 8px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+svg{width:100%;height:auto;display:block}
+label:has(select){max-width:100%}
+#callout,#odd,#span{font-weight:700}
+#repair{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;margin-top:12px}
+#repair button{font:14px monospace;padding:8px 0}
+footer{font-size:14px;padding:22px 0 45px;border-top:1px solid #aac3c1}
+.break{overflow-wrap:anywhere}
+@media(max-width:820px){.pair{grid-template-columns:1fr}.choices{grid-template-columns:repeat(4,minmax(0,1fr))}#repair{grid-template-columns:repeat(8,minmax(0,1fr))}.trio>div,.quad>div{padding:10px}}
+@media(max-width:640px){.trio{grid-template-columns:1fr}.quad{grid-template-columns:1fr 1fr}.choices button{font-size:12px}.wrap{width:calc(100% - 22px)}.pair{gap:10px}.row{gap:7px}nav{gap:10px}nav strong{width:100%}.trio b{font-size:22px}header .trio>div{display:flex;align-items:center;justify-content:space-between;gap:10px}header small{text-align:right}.trio>div{padding:11px}body{font-size:16px}header p{font-size:16px}header{padding:18px 0 14px}#manual{width:145px}.row>label{max-width:100%}}
+@media print{.row,nav,#repair{display:none}section{break-before:page}header *{color:var(--ink)!important}body{background:white}.panel{break-inside:avoid}.dark{color:var(--ink)}}
+</style></head><body>
+<header><div class="wrap">
+<nav><strong>OBELISK　 /　 BLUEPRINT 32</strong><a href="#packet">Packets</a><a href="#horizon">Continuations</a><a href="#rank">Linear repair</a></nav>
+<span class="eyebrow">EXACT RELATION　 ·　 INTERACTIVE ATLAS</span>
+<h1>The request that comes back</h1>
+<p>A push returns the request for its own undo. A pop returns the letter that restores its child. Keep those three bits with the key and the same operation reverses itself.</p>
+<div class="trio"><div><b>8,192</b><small>key and request pairs</small></div><div><b>230</b><small>edges paired both ways</small></div><div><b>7,732</b><small>fixed packets</small></div></div>
+</div></header>
+<main class="wrap">
+<section id="packet"><span class="eyebrow">01　 /　 THE RECIPROCAL STEP</span>
+<h2>Test an edge in either direction</h2>
+<p>Pick a ten-bit key and a request. Letters A–E are 0–4. Code 5 pops. Codes 6 and 7 are distinct idle requests. The preview computes both steps. Advance once to use the result as the next input.</p>
+<div class="panel">
+<div class="row">
+<label>Key <input id="key" type="number" min="0" max="1023" step="1" value="5"></label>
+<label>Request<select id="cmd"><option value="0">0 · A</option><option value="1">1 · B</option><option value="2">2 · C</option><option value="3">3 · D</option><option value="4">4 · E</option><option value="5">5 · Pop</option><option value="6">6 · Idle</option><option value="7">7 · Idle</option></select></label>
+<button data-pair="5,0">Push A</button><button data-pair="11,5">Pop A</button><button data-pair="5,4">Deny E</button><button data-pair="5,6">Idle</button><button data-pair="0,0">Unused key</button>
+</div>
+<div class="choices" id="choices" aria-label="All requests at this key"></div>
+<div class="trio">
+<div><small>1　/　INPUT</small><b id="q0"></b><output id="s0"></output></div>
+<div class="dark"><small>2　/　AFTER STEP</small><b id="q1"></b><output id="s1"></output></div>
+<div><small>3　/　AFTER RETURN</small><b id="q2"></b><output id="s2"></output></div>
+</div>
+<div class="row"><button class="on" id="apply">Advance once →</button><button id="undo">Apply both steps</button><label><input type="checkbox" id="fault"> Fault · keep the old request on step one</label></div>
+<div id="msg" aria-live="polite"></div>
+<p id="defect"></p>
+<div class="row"><small>INPUT ROW　/　64-BIT REPLY IN HEX</small><code id="receipt"></code></div>
+<div class="quad"><div><small>Current 47 · hex</small><output id="reply"></output></div><div><small>Success</small><output id="success"></output></div><div><small>Letter E…A</small><output id="choice"></output></div><div><small>Pop</small><output id="pop"></output></div></div>
+<p class="note">The packet transformation R carries the destination key and the reverse request. This derived output differs from the 64-bit reply displayed above. Each fresh external request would need its own handoff.</p>
+</div></section>
+<section id="horizon"><span class="eyebrow">02　 /　 CONTINUATION DEPTH</span>
+<h2>One sensor can tell 1,848 live packets apart</h2>
+<p>Keep the success bit as the only final question. Permit R and a second operation C that moves the request to the next digit of a fixed ring. Changing the ring changes how soon the hardest pair can be separated.</p>
+<div class="panel">
+<div class="row"><label>Request cycle<select id="rot"><option value="01234567">Standard · +1</option><option value="01235674">Fastest · example</option><option value="01432675">Slowest · example</option><option value="off">Remove rotation</option><option value="manual">Custom</option></select></label>
+<label>All eight digits<input id="manual" type="text" maxlength="8" value="01234567" size="10"></label><button id="custom">Use this cycle</button></div>
+<div id="warn" aria-live="polite"></div>
+<p class="digit" id="rotation"></p>
+<div class="trio"><div><small>Worst separation depth</small><b id="metric1"></b></div><div><small>Antipodal disagreements</small><b id="metric2"></b></div><div class="dark"><small>Stable classes</small><b id="metric3"></b></div></div>
+<div class="pair"><div>
+<svg viewBox="0 0 570 221" role="img" aria-label="Packet classes distinguishable through each depth"><path d="M50 18 H550 M50 99 H550 M50 180 H550" fill="none" stroke="#bed3d1"/><g fill="#163248" font-family="system-ui" font-size="15"><text x="1" y="23">1,848</text><text x="10" y="104">924</text><text x="29" y="184">0</text><text x="50" y="208">Start</text><text id="xlab" text-anchor="end" x="550" y="208"></text></g><polyline id="line" stroke="#007870" stroke-width="4" fill="none"/><circle id="dot" r="7" fill="#af510f"/></svg>
+<div id="callout"></div>
+<div class="row"><button id="minus" aria-label="Earlier">−</button><input type="range" id="time" min="0" max="34" value="34" aria-label="Continuation step"><button id="plus" aria-label="Later">+</button></div></div>
+<div><small>HARDEST PAIR　 /　 PACKET → SUCCESS</small><h3 id="left"></h3><h3 id="right"></h3>
+<small>Commands so far, read left to right</small><output id="trail"></output><p id="nextcall"></p></div></div>
+<p id="caption" class="note"></p>
+<p>With C available, each calculation tests all 1,848 live packets. Projection at depth zero gives two classes. At each further depth, retain the current class and refine by the two successor classes. The first depth with all singletons is the exact worst-case cost of a pair-specific separating word.</p>
+<p>There are 5,040 possible rings after fixing the first digit to 0. All work. The 32 fastest need 33 steps, the 16 slowest need 51. Even an imprimitive permutation group can separate every pair. In the tour R then C, opposite points would agree if the success sequence had a shorter period. The 1,848 positions contain 460 successes, so the number of repeated periods divides four.</p>
+<h3>How many linear measurements?</h3>
+<div class="trio"><div><small>Tour alone · rank</small><b id="baseRank"></b></div><div><small>Further shifts tested</small><b id="trials"></b></div><div class="dark"><small>All futures · rank</small><b id="finalRank"></b></div></div>
+<p>With rotation, number the tour positions modulo eight. A return preserves the residue. Every success occurs with its partner in the same residue, leaving eight separate even-parity equations. At most 1,840 independent success questions remain. To certify equality, take all tour shifts, apply R separately to a few of them, then take their shifts too. The reader computes their exact rank in binary polynomial arithmetic.</p>
+<p class="note">The 11-bit packed packet and 1,840-bit linear interface answer different questions. The latter permits all future success questions by XOR from the original features without stepping the packet. Neither count prices physical execution.</p>
+</div></section>
+<section id="rank"><span class="eyebrow">03　 /　 FOUR-KEY WITNESS</span>
+<h2>The last direction hidden from idle</h2>
+<p>Remove the unchanged key from bits 48–57 of each reply by XOR. Over the 231 live keys, stack all 512 resulting columns. A single additional response bit can complete the span of idle columns, raw pins and the binary unit. Try to find one on a request other than pop.</p>
+<div class="panel">
+<div class="trio"><div><small>Pins and unit</small><b>11</b></div><div><small>With idle response</small><b>57</b></div><div class="dark"><small>With all requests</small><b>58</b></div></div>
+<div class="row"><label>Request 0–7<select id="action"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option selected value="5">5 · Pop</option><option>6</option><option>7</option></select></label>
+<label>Delta bit<input id="column" type="number" min="0" max="63" step="1" value="48"></label></div>
+<div id="repair" aria-label="Select a response column"></div>
+<div class="quad" id="wires"></div>
+<div class="row"><b id="odd"></b><span id="span"></span></div>
+<div id="gain" aria-live="polite"></div>
+<p>Mint marks successful repairs for this request. Each of the four keys contributes one bit. Their XOR vanishes for every pin, the unit and every idle column. A 1 proves a new direction. Exactly eight bits repair the gap, all on pop. The unit forces an even witness size, and distinct keys differ in some pin, excluding a two-key witness.</p>
+<p class="note">The combined rank gives 58 − 11 = 47 additional features in a command-dependent linear decoder. The delta alone has rank 53. Neither number prices nonlinear feature generation. The ten key bits are a separate persistent interface.</p>
+</div>
+</section>
+<footer>
+<b>Input and scope</b>
+<p>Every calculation above uses the embedded 65,536-byte relation from commit <code>58ec3fec</code>. The reader accesses it directly for inspection. The separate compiler report prices discovery, installation and execution. R and C are declared controls. A successful row says nothing about physical issuance.</p>
+<small>SHA-256 OF RAW RELATION</small><code class="break">RAWSHA</code>
+</footer>
+</main>
+<script>APPSRC</script></body></html>
