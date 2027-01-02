@@ -1,0 +1,133 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Non-Abelian Fusion and Global Descent</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#122e3b;font:16px/1.48 system-ui,sans-serif}main{width:min(1120px,94%);margin:36px auto}h1,h2,p{margin:0 0 12px}h1,h2{font:normal clamp(32px,4vw,51px)/1.08 Georgia,serif;letter-spacing:-.025em}h2{font-size:28px}header{border-top:5px solid #122e3b;padding:18px 0}small,.cap{font:bold 12px ui-monospace,monospace;letter-spacing:.09em;color:#006c67;text-transform:uppercase}.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}section{background:#fffefa;padding:clamp(16px,2.6vw,30px);border:1px solid #d6ddda;min-width:0;border-radius:8px}input,button{font:inherit;color:inherit}button{cursor:pointer;padding:6px 11px;margin:3px 2px 5px 0;border:1px solid #adc3bc;background:#f3f7f2;border-radius:5px;font-size:14px}button:hover,button:focus{background:#cbe6e2}input{width:100%;accent-color:#006c67}#word{font:17px monospace;background:white;border:1px solid #70918f;margin:6px 0 10px;border-radius:4px;padding:10px}.bar{height:9px;background:#e5ebe9;border-radius:4px;overflow:hidden}.bar i{background:#007d74;display:block;height:100%}.pair{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.value{font:bold 15px ui-monospace,monospace;overflow-wrap:anywhere;text-align:right}.stat{margin:14px 0}.small,details{font-size:14px;color:#445e67}details{margin-top:15px;overflow-wrap:anywhere}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}#braid{overflow-x:auto}svg{display:block}#curve{width:100%}.bad,#error{color:#aa3319}.good{color:#006c67}.box{padding:12px;background:#eff3ef;border-left:3px solid currentColor;margin:12px 0;overflow-wrap:anywhere}hr{border:0;border-bottom:1px solid #d6ddda;margin:24px 0}.tag{padding:6px 9px;background:#e8eeee;border-radius:5px;font:14px monospace}footer{padding:18px 0;font-size:14px}a{color:#006c67}@media(max-width:760px){.grid{grid-template-columns:1fr}main{margin:16px auto}.pair{flex-wrap:wrap;gap:4px}}
+</style>
+<main><header><p class=cap>Obelisk &nbsp; / &nbsp; Fibonacci &nbsp; · &nbsp; Six active strands</p>
+<h1>Non-Abelian Fusion and Global Descent</h1><p>Follow a braid through the five vacuum channels. Then test whether three charge measurements can share one preparation.</p></header>
+<div class=grid><section><p class=cap>01 &nbsp; / &nbsp; Finite braid</p><h2>Where does the row vacuum go?</h2>
+<label for=word>Signed generators · rightmost acts first</label>
+<input id=word value="4 2 3" spellcheck=false autocomplete=off>
+<div id=presets><button data-w="4 2 3">Matched shuffle</button><button data-w="3">One crossing</button><button data-w="3 2 1 1 2 3">Leak and return</button><button data-w="">Identity</button><button id=undo>Undo last letter</button></div>
+<p class=small>Enter ±1 through ±5 separated by spaces. Empty gives identity. Up to 128 letters. The drawing reads left to right in execution order.</p>
+<div id=error role=alert></div><div id=out>
+<div id=braid tabindex=0></div><div class=box id=match></div>
+<div class=pair><b>Column charges</b><small>Squared weights</small></div><div id=slots></div>
+<p class=small>0 means vacuum and 1 means τ. Every output pair receives one strand from each input row in a matched shuffle.</p>
+<hr><h2>Leakage from the code</h2>
+<div id=leak aria-live=polite></div>
+<p class=small>The first two rows test the entered braid. The third tests its conjugated column reflection. A zero probe certifies exact return under the six-strand theorem. Rounded weights alone cannot certify it.</p>
+<details><summary>Exact coefficients and precision certificate</summary><pre id=exact></pre></details></div>
+</section>
+<section><p class=cap>02 &nbsp; / &nbsp; Global charge test</p><h2>Can the three readouts coexist?</h2>
+<p>On four τ’s of total vacuum, P and Q test the vacuum channels of pairs 12 and 23. Their lines have overlap 1/φ.</p>
+<div class=box>X = (I + Q)/2<br>Y = (I + P)/2<br>Z = (P + Q)/2</div>
+<p>Set the visibility of each readout. The rest is a fair bit. Every pair admits a joint measurement throughout.</p>
+<div class=pair><label for=r>Visibility r</label><output id=rv for=r class=value></output></div>
+<input id=r type=range min=0 max=10000 step=1 value=8500>
+<div><button data-r=5000>Half</button><button data-r=7827>Below root</button><button data-r=7828>Above root</button><button data-r=10000>Full visibility</button></div>
+<svg id=curve viewBox="0 0 390 255" role=img aria-label="Upper constraint determinant at the least symmetric candidate, plotted against visibility"></svg>
+<div id=verdict role=status class=box></div><p class=small id=gap></p>
+<hr><p class=cap>03 &nbsp; / &nbsp; Native record</p><h2>Why one extra bit?</h2>
+<p>The first two columns hide two possible futures. Exchange the last two columns to expose the difference.</p>
+<div class=pair><span class=tag id=one></span><span class=tag id=two></span></div>
+<p></p><button id=swap>Exchange y and z</button><button id=repair>Show reference bit</button>
+<div id=notice class=box></div><p class=small>This classical fixture uses two profile turns and an independent tag. It preserves label permutations. Coherent fusion amplitudes require a separate carrier.</p></section></div>
+<footer>Exact braid arithmetic in ℤ[ζ₅]. Plots and decimal values are rounded. φ = (1 + √5)/2. The all-length argument uses <a href="https://hexagonmath.org/2612.12609v1">Ng, Hexagon v1</a>. See BRAIDS.md and DESCENT.md for the model and proofs.</footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),zero=[0n,0n,0n,0n],one=[1n,0n,0n,0n],a=[-1n,0n,-1n,-1n],q=[1n,1n,1n,1n];
+function plus(x,y){return x.map((v,i)=>v+y[i])}
+function sub(x,y){return x.map((v,i)=>v-y[i])}
+function mul(x,y){
+ const r=[0n,0n,0n,0n,0n];
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++)r[(i+j)%5]+=x[i]*y[j];
+ return r.slice(0,4).map(v=>v-r[4])
+}
+const bar=([w,x,y,z])=>[w-x,-x,z-x,y-x],sq=x=>mul(x,bar(x)),nil=x=>x.every(t=>!t);
+function act(v,i){
+ const k=Math.abs(i),g=i<0?bar(q):q,r=v.slice();
+ for(const j of [[],[1,2],[],[1],[],[1,3]][k])r[j]=mul(g,v[j]);
+ for(const [x,y] of [[],[],[[1,3],[2,4]],[[0,4]],[[1,2],[3,4]],[]][k]){
+  const u=mul(sub(g,one),plus(mul(mul(a,a),v[x]),mul(a,v[y])));
+  r[x]=plus(v[x],u);r[y]=plus(v[y],u)
+ }
+ return r
+}
+const real=x=>[x[0],-x[2]], str=x=>real(x).join(', ');
+function sqrtInt(n){let a=n,b=(n+1n)/2n;while(b<a){a=b;b=(a+n/a)/2n}return a}
+const scale=10n**350n,phi=(sqrtInt(5n*scale*scale)+scale)/2n;
+function dec(x){let [A,B]=real(x);return Number((A*scale+B*phi)/(scale/1000000000000n))/1e12}
+function item(name,x){
+ let p=dec(x),v=nil(x)?'0 exact':nil(sub(x,one))?'1 exact':p<1e-6?'&lt; 0.000001':p>1-1e-6?'&gt; 0.999999':p.toFixed(6);
+ return '<div class=stat><div class=pair><span>'+name+'</span><span class=value>'+v+'</span></div><div class=bar><i style="width:'+100*p+'%"></i></div></div>'
+}
+function cert(r){
+ if(nil(r))return 'exact zero';
+ let [A,B]=real(r),n=-(A*A+A*B-B*B),d=0;
+ if(n<=0n)throw Error('Norm sign failure');
+ while(n%5n===0n){d++;n/=5n}
+ return 'valuation '+d
+}
+function draw(w){
+ let p=[0,1,2,3,4,5],y=j=>16+j*22,W=Math.max(270,w.length*29+62),unit=(W-62)/Math.max(w.length,1);
+ const color=i=>i<3?'#007d74':'#bb552c';
+ let txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'" font-size="12" fill="#183745" text-anchor="middle">'+t+'</text>';
+ let s=p.map(i=>txt(14,y(i)+4,i+1)).join('');
+ w.forEach((i,t)=>{
+  const j=Math.abs(i)-1,x=31+t*unit,u=i>0?j:j+1;
+  for(const k of [...p.keys()].filter(k=>k!==u).concat(u)){
+   let h=k===j?j+1:k===j+1?j:k;
+   let d='M'+x+' '+y(k)+' l'+unit+' '+(y(h)-y(k));
+   if(k===u)s+='<path stroke="#fffefa" stroke-width="9" d="'+d+'"/>';
+   s+='<path stroke="'+color(p[k])+'" stroke-width="3" d="'+d+'"/>'
+  }
+  s+=txt(x+unit/2,151,i);[p[j],p[j+1]]=[p[j+1],p[j]]
+ });
+ if(!w.length)s+=p.map(j=>'<path stroke-width="3" stroke="'+color(j)+'" d="M31 '+y(j)+'H'+(W-31)+'"/>').join('');
+ s+=p.map((i,j)=>txt(W-16,y(j)+4,i+1)).join('');
+ $('braid').innerHTML='<svg role="img" aria-label="Six strands in execution order" style="min-width:'+W+'px;width:100%" viewBox="0 0 '+W+' 162">'+s+'</svg>';
+ return p
+}
+function render(){
+ const raw=$('word').value.trim(),ts=raw?raw.split(/\s+/):[];
+ let ok=ts.length<=128&&ts.every(t=>/^[+-]?[1-5]$/.test(t));
+ $('error').textContent=ok?'':'Use up to 128 signed integers from 1 to 5.';$('out').hidden=!ok;if(!ok)return;
+ let w=ts.map(Number).reverse(),c=[one,zero,zero,zero,zero],h=[zero,zero,zero,zero,one];
+ for(let i of w){c=act(c,i);h=act(h,i)}
+ const [x,u,v,m,y]=c,p=mul(a,sq(sub(x,y))),L=sub(one,sq(x)),l=mul(a,sq(h[0])),D=mul([4n,0n,0n,0n],mul(p,sub(one,p)));
+ const weights=[mul(a,sq(u)),sq(v),sq(m),sq(plus(mul(a,x),y)),p],all=weights.concat([l,L,D]);
+ if(!nil(sub(weights.reduce(plus,zero),one)))throw Error('Unitarity failure');
+ let order=draw(w),matched=[0,2,4].every(i=>(order[i]<3)!==(order[i+1]<3));
+ $('match').textContent=matched?'Matched · Index 6 in the label-consistent model':'Unmatched · No three-column index inferred';
+ const names=['000','011','110','101','111 · all τ','Product probe h','Worst input','Conjugated reflection'];
+ $('slots').innerHTML=weights.map((e,i)=>item(names[i],e)).join('');
+ $('leak').innerHTML=[l,L,D].map((e,i)=>item(names[i+5],e)).join('');
+ $('exact').textContent='Basis (1, φ)\n'+all.map((x,i)=>names[i]+'   '+str(x)).join('\n')+'\nMixing letters k = '+w.filter(i=>[2,3,4].includes(Math.abs(i))).length+'\nAll τ · '+cert(p)+'\nProbe · '+cert(l);
+}
+function threshold(){
+ let r=$('r').value/10000,c=(Math.sqrt(5)-1)/2,root=4/(1+3*c+Math.sqrt((1+3*c)**2+8*(c-1)));
+ let x=r=>40+322*r,y=d=>155-420*d;
+ let det=r=>(1-r*r)/4-Math.max(0,r*c-(1-r)/2)*(1-r*c)/2;
+ let curve=Array.from({length:201},(_,i)=>x(i/200)+','+y(det(i/200))).join(' ');
+ let lines='<g font-size="12" fill="#375565">';
+ for(let j of [-.1,0,.1,.2]) lines+='<path d="M40 '+y(j)+'H362" stroke="#cad5d5"/><text x="2" y="'+(y(j)+4)+'">'+j.toFixed(1)+'</text>';
+ for(let j of [0,.25,.5,.75,1])lines+='<text x="'+x(j)+'" y="223" text-anchor="middle">'+j+'</text>';
+ $('curve').innerHTML=lines+'<text x="40" y="21">Upper difference determinant</text><text x="200" y="247" text-anchor="middle">Visibility</text><text x="'+x(root)+'" y="42" text-anchor="middle">0.782742</text></g><path d="M'+x(root)+' 50V205" stroke="#a3321a" stroke-dasharray="4 3"/><polyline stroke="#006c67" stroke-width="3" fill="none" points="'+curve+'"/><circle cx="'+x(r)+'" cy="'+y(det(r))+'" r="6" fill="#122e3b" stroke="white" stroke-width="2"/>';
+ $('rv').textContent=r.toFixed(4);$('verdict').className='box '+(r<=root?'good':'bad');
+ $('verdict').textContent=r<=root?'Feasible · One preparation serves all three.':'Infeasible · No common five-slot preparation.';
+ $('gap').textContent='Determinant '+det(r).toFixed(7)+' at the least symmetric candidate. Negative excludes every completion.';
+}
+let flip=false,tag=false;
+function fixture(){
+ $('one').textContent='Case 3   '+(flip?'10':'11')+(tag?' | 0':'');$('two').textContent='Case 4   11'+(tag?' | 1':'');
+ $('notice').textContent=tag?'The tag separates the cases in either order.':flip?'The next observation separates the cases.':'Same record, different third charge.';
+ $('repair').textContent=(tag?'Hide':'Show')+' reference bit'
+}
+$('word').oninput=render;$('r').oninput=threshold;
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{$('word').value=b.dataset.w;render()});
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{$('r').value=b.dataset.r;threshold()});
+$('undo').onclick=()=>{$('word').value=$('word').value.trim().split(/\s+/).slice(0,-1).join(' ');render()};
+$('swap').onclick=()=>{flip=!flip;fixture()};$('repair').onclick=()=>{tag=!tag;fixture()};
+render();threshold();fixture();
+</script></html>
