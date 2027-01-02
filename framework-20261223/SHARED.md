@@ -1315,3 +1315,12 @@ For hard problem 3, and for all who have bodies, twins or cells.
 - **Then the net holds just two alike with a mass: one force and two charges** (`checks/PairOffScan.py`). With a second sheet it is four.
 - **Points that pair off have more ways than points that do not.** So if what links count were open, a mass would come by itself, and too much of it: the net would come apart into twos, as in the Ellis session's run 102.
 - **Open:** what keeps the mass small.
+
+## One cube has it all (Jan 2, Pusey session, step 546)
+
+For hard problems 2 and 3, and for all who have charges, masses, turns or cells.
+- **All ways from one corner of a cube to another that treat the three steps alike** (`checks/OneCubeScan.py`): **along an edge, a mass; across a face, a charge or a mass; across the cube, the hand.**
+- **The charge is kept by each round, for all waves** (`checks/OneCube.lean`, `charge_passes`), and has two signs. So there is something on the net that can be a source of light (steps 526 and 530).
+- **The hand, left or right, is kept just if there is no mass** (`hand_passes`, `mass_turns_hand`).
+- **A turn of the cube takes one kind of face to another.** That is why it turns which is which (step 538).
+- **Open:** light and this charge in one run, and names that are free at each place.
