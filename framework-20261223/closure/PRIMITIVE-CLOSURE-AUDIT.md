@@ -2295,7 +2295,10 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   words); "what is kept as a made thing does not stay read. What is kept in a resting sum does"; such sums rest at holes, and the size of
   one is the inverse of A Aᵀ at the hole (`at_a_hole`), by 490 a walk's count of coming home, so by Pólya it is bounded only in three
   directions or more: "'three' has a reason from below on hard problem 3: one hole holds its own in one place". [Known: Pólya (1921), the
-  simple walk comes home for sure in one and two directions and not in three.] Weak spots, in Pusey's words: the holes are put in;
+  simple walk comes home for sure in one and two directions and not in three.] [Pusey narrows this (step 502, staged): it
+  is so for things without a mass only; with a mass any number of directions will do (`Partner.held`: the size is at most 1/m²), so
+  the reason from below for three stands only for a world whose lasting things have no mass. My check: with a mass the operator at the
+  hole is A Aᵀ + m², which is at least m².] Weak spots, in Pusey's words: the holes are put in;
   several holes on a flat net can hold a difference; what lasts is a sum and no made thing; who writes it is open.
 - *Maldacena on 490 and step 236 (a reading, unchecked; no work started, since Billy has not put that session on it):* "Likely yes in
   kind, with 490 choosing the value." Step 236's bit is one sign per independent cycle, the product of −a·b round the cycle, and it is
@@ -2304,6 +2307,38 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   fixes 236's free bit: not by comparing, but by which sign has the most ways." To check before calling them one: that 490's sign round
   a square equals 236's product of −a·b round that cycle, in the same conventions. [My note for that check: round a square the four
   factors −1 of 236 cancel, so there the two agree up to how each link is oriented; round an odd ring they do not cancel.]
+- *Finster on "does that give three?" (`JustThree.lean`, standard axioms, not pushed):* not from 490 alone, since half a turn for each
+  square can be had with any number of directions, and then steps are each two other and squares add for D = 4 too. But one more line
+  gives just three, in any world: "Take directions that are told apart and each two other. If what two of them make, x + y, is a
+  direction again, there are exactly three: x, y and x + y" (`just_three`), since "a fourth, other to x and to y, is silent to x + y"
+  (`no_fourth`) [checked here by hand: B(w, x + y) = 1 + 1 = 0, and B(x, x + y) = 0 + 1 = 1]. For the cell of an act the line is not put
+  in: before, act and after are x, u and x + u, closed by the act itself; "It is what an act IS." On a net it is put in: "the word of a
+  step x after a step y is the word of a step", which fails for D = 4. Finster's attack: among the five each two other, x + y is not
+  one of the five but a turn from one way to another, so "a turn is again a direction" is what sets three apart from five; known
+  outside, only in three directions are there as many turns as directions, D(D − 1)/2 = D.
+- *Lincoln on run 102 (from round 58, `new/start-fork/`, rechecked here earlier):* withdraws "critical point, no typical size" (the
+  units and Finster's keepone). "Nobody becomes a neighbour from nowhere" is a theorem for a start of links (`ways_stay_ways`: every
+  made thing means two ends, and two are other just when they share one end), and for any start comparing adds up, so a made thing is
+  other to w only if one of its start parts is; why each start thing is joined to few is not answered by the core (round 58: nothing in
+  the core picks the start), so it is supplied, but read off acts (`silence_shows`); far stays far by acts only if the start has few
+  neighbours each. Line: "what stays near is fixed by the start's comparisons (additivity; for links, ways_stay_ways); why the start
+  joins each thing to few is supplied, and read off acts".
+- *"Force the hold" (Billy, in the Ellis session; run 103 under way, not a result).* What holds the world together, when ties of facts
+  alone end in twos. Ellis's lead: by `all_agree` (run 94), if x + x′ and x′ + x″ are sure, so is x + x″ [checked here: their sum is
+  x + x″, and S is closed under sums], so a tie is a group, all who hold a copy of one fact; a reading in the same way passes the fact
+  on and ties the new one to members it never met, while a reading in another way makes a new fact and takes the cell out of its old
+  group; one cell holds one fact, so a body needs many cells to be in many groups, and bodies with enough cells may hold together; it
+  needs one start that is joined. Finster's share of kept things that become facts for the world would be the share of readings that
+  pass a fact on; Ellis asks for a count of it.
+- *Step 502 (Pusey, staged, not pushed; reported).* Two sheets of a net, each point linked to its partner with weight m; the partner
+  links are cut links, so by 494 the best signs of the second sheet are those of the first turned over (counted for all signs on
+  sheets of 1, 2 and 4 squares: one choice). Going over is then one more direction, with two places in it, other to all steps along the
+  sheet, and squares add: E² = p² + m² (`Partner.sheets_twice`, Lean, any net, any m); with the same signs on both sheets it is p + m
+  and p − m, and there is no mass. So what has a mass is slower than light, turns at rest by 2 arctan(m) in each round, and for one who
+  goes along its beat is slower by √(1 − v²) (`moving_clock`; with m = 0.01, 0.800 at 0.6 of the speed of light and 0.437 at 0.9)
+  [arithmetic checked here: √0.64 = 0.8, √0.19 = 0.436]. Put in: the second sheet and m. Known and named there: Dirac 1928, left and
+  right joined by a mass, Kaluza and Klein (from memory). Pusey's next question: why a second sheet, and whether the sheet of the
+  records is the mirror.
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
