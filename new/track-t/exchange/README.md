@@ -2,7 +2,7 @@
 
 [Fixed exchange proof](FIXED.md) · [Periodic sampling proof](CYCLES.md) · [Decoder](CONTROL.md) · [Blind curves](PERSISTENCE.md) · [Offline atlas](atlas.html) · [Print plate](exchange.pdf) · [Original sources](../LEDGER.md)
 
-**An all-size result for the supplied arena.** Strict ascent and mean faces suffice to recover every amount with a periodic choice of two exchange strengths. The sensor never changes. One can even choose a single constant strength outside a finite set. The passive free case g=0 on the odd-ring sequence is still open in general. On arbitrary increasing real rings [it fails](../COUNTEREXAMPLE.md).
+**An all-size result for the supplied arena.** Strict ascent and mean faces suffice to recover every amount with a periodic choice of two exchange strengths. The sensor never changes. One can even choose a single constant strength outside a finite set. The later [passive theorem](../passive/JOINT.md) settles joint observability at g=0 on the odd-ring sequence. On arbitrary increasing real rings [it fails](../COUNTEREXAMPLE.md).
 
 ![Blind curve, critical root, hidden contrast and inverse gain](exchange.png)
 
