@@ -1662,4 +1662,20 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   that D7 may be said of a place (of "language, place, world" Ellis takes the second, a reading); completeness; what one place is.
   Not shown: which of the four is time. Ellis's attack points: the first put-in line, and whether ways from one corner are
   directions when the place is no cell of space. Offered to Billy next: why a place should be complete.
+  *Run 95, sharper (`b485ee27d`, merged; rechecked: replay 9 ok lines, only texts changed).* The upper side is now D7 in its plain
+  sense: at a complete place things and queries are the same, so "the judging is no query" (D7's Reading, line 22) is already "the
+  judge is no thing of the place"; the reading of "external" as "outside the place" goes off the list. Ellis's answer to the side that
+  hurts, marked as Ellis's: a query is built from the supplied inputs and nothing else (D3: "Every program is a finite binary tree whose
+  leaves are all `input`"), so "outside the language" means not built from what is supplied here, and a thing of another place can be
+  a judge; what follows from D7 is only that the world is not one complete place. The lower side is an open item of the foundations:
+  O7.2, "Is a record a tuple of queries (self-contained; recover reduces to checking the probes, by D4/D5 closure) or an external
+  partition/function (a second supplied input)?" (D7 line 33; with D4's O4.1, line 34); the complete edition allows both ("Allow
+  ordered computed queries and typed observed columns. An external record remains a premise until its origin is established.",
+  `obl-complete-edition/Decisions.md` line 231) [all three quotes checked here]. If self-contained, the record is built at the place,
+  so k ≥ 2, given that it is another thing than what it records (from F2). So four hangs on O7.2, completeness and what one place is.
+  Ellis's attack point: in D4's own sense q is recovered from a record that holds q itself, and then one cell would do. Offered to
+  Billy: O7.2, must a record be made of the same things as what it records; completeness is left to Finster.
+  *Finster's matching correction (reported):* "nothing can be written down" in a complete place of two cells was too strong; one copy
+  can (`Place.one_copy`, Pusey's moves, any register); what does not fit is a record a third thing can read (`Place.record_iff`,
+  `reader_outside`). Finster's report now says: "four ways is the most that a place can have before a record can be read inside it."
 
