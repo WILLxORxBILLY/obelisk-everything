@@ -1,0 +1,21 @@
+\usepackage{fancyhdr,titlesec}
+\definecolor{ink}{HTML}{123344}
+\definecolor{teal}{HTML}{006D69}
+\definecolor{rust}{HTML}{AA4523}
+\setlength{\headheight}{16pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}\bfseries OBELISK\quad /\quad RESPONSE}
+\fancyhead[R]{\sffamily\small\color{ink}Review Codex Sessions \quad · \quad source 3421ea64}
+\fancyfoot[L]{\sffamily\small\color{teal}COMPARISON DYNAMICS\quad / \quad TECHNICAL PROOF}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\titleformat{\section}{\color{ink}\LARGE\bfseries}{}{0em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries\sffamily}{}{0em}{}
+\titleformat{\subsubsection}{\color{ink}\bfseries\large}{}{0em}{}
+\titleformat{\paragraph}{\color{teal}\bfseries\sffamily}{}{0em}{}
+\AtBeginDocument{\color{ink}\hypersetup{colorlinks=true,urlcolor=rust}}
+\linespread{1.03}
+\raggedbottom
+\setlength{\emergencystretch}{4em}
+\widowpenalty=10000
+\clubpenalty=10000

@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When one expression changes · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ebf0eb;color:#163447;font:16px/1.42 system-ui,sans-serif}main{max-width:1290px;margin:auto;padding:22px 25px}header,nav,.tools,footer{display:flex;gap:9px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between}
+small,.tag{color:#116960;font:bold 12px/1.5 monospace;letter-spacing:.08em}h1{font:normal clamp(32px,4.6vw,58px)/1.1 Georgia,serif;margin:8px 0 18px}button,select{cursor:pointer;appearance:auto;color:#18394c;border:1px solid #bccfc8;border-radius:6px;background:white;padding:8px 12px;font-size:14px}button[aria-pressed=true],button:hover{background:#163447;color:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ce642d}input{vertical-align:middle;accent-color:#007669;max-width:135px}nav{margin:8px 0 14px}label{font-size:14px;display:inline-flex;align-items:center;gap:7px}
+article{border-radius:12px;background:#fffefa;border:1px solid #cddbd6;overflow:hidden}.tools{padding:12px 22px;min-height:55px;border-bottom:1px solid #d9e5de;background:#f5f7f2;gap:20px}svg{display:block;width:100%;min-width:760px}#stage{overflow:auto}footer{border-top:1px solid #cddbd6;padding:12px 20px;gap:19px}#caption{max-width:900px;font-size:15px;margin:0}.note{font-size:13px;color:#465b69}a{color:#036963}#save{flex-shrink:0}
+@media(max-width:650px){main{padding:15px 10px}.tools{gap:8px;padding:11px}button{padding:7px}nav{gap:4px}footer{padding:14px}svg{min-width:850px}}
+@media print{@page{size:1250px 885px;margin:0}body{background:white;-webkit-print-color-adjust:exact}main{width:1250px;padding:16px 24px}nav,button,.note,.tools{display:none}article{border:0}h1{font-size:40px;margin-bottom:5px}#stage{overflow:visible}footer{padding:8px 20px}#caption{max-width:1140px;font-size:17px}}
+</style>
+<main><header><small>OBELISK &nbsp; / &nbsp; COMPARISON DYNAMICS</small><small id="ref">3421EA64 &nbsp; + &nbsp; COUPLED RESPONSE</small></header>
+<h1>When one expression changes</h1><nav id="nav" aria-label="Figures"></nav>
+<article><div class="tools" id="panel"></div><div id="stage" tabindex="0" aria-label="Scrollable mathematical diagram"></div><footer><p id="caption" aria-live="polite"></p><button id="save">Save SVG</button></footer></article>
+<p class="note">Offline lab · Use the controls to vary assumptions. On narrow screens scroll across each diagram. Each plate is a mathematical model. No physical run is inferred.</p></main>
+<script>
+const data={"cases":{"demo":[{"A":[2,1],"B":[2,1],"U":[0,1,2,3],"V":[0,1,3,2],"X":[1,2],"Y":[1,3],"both":1,"k":1,"name":"Positive pair","r":2,"row":[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],"s":0},{"A":[6,1,1],"B":[6,5,3],"U":[0,1,2,3,2,3,0,1],"V":[0,1,3,2,2,3,1,0],"X":[1,2,2],"Y":[1,3,2],"both":2,"k":1,"name":"Retain old b","r":2,"row":[[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,1,1,1,1],[0,0,0,0,1,1,1,1],[0,0,1,1,0,0,1,1],[0,0,1,1,0,0,1,1],[0,0,1,1,1,1,0,0],[0,0,1,1,1,1,0,0]],"s":2},{"A":[2,1,0],"B":[6,1,1],"U":[0,2,1,3,4,6,5,7],"V":[0,11,1,10,4,15,5,14],"X":[2,1,4],"Y":[11,1,4],"both":2,"k":1,"name":"One changed comparison","r":4,"row":[[0,0,0,0,0,0,0,0],[0,0,0,0,1,1,1,1],[0,0,0,0,0,0,0,0],[0,0,0,0,1,1,1,1],[0,1,0,1,0,1,0,1],[0,1,0,1,1,0,1,0],[0,1,0,1,0,1,0,1],[0,1,0,1,1,0,1,0]],"s":2},{"A":[0,0,0],"B":[0,0,0],"U":[0,1,4,5,5,4,1,0],"V":[0,1,4,5,4,5,0,1],"X":[1,4,5],"Y":[1,4,4],"both":1,"k":1,"name":"Silent dependency","r":4,"row":[[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0]],"s":0},{"A":[2,1],"B":[0,0],"U":[0,1,2,3],"V":[0,0,0,0],"X":[1,2],"Y":[0,0],"both":2,"k":2,"name":"Total erasure","r":2,"row":[[0,0,0,0],[0,0,1,1],[0,1,0,1],[0,1,1,0]],"s":2},{"A":[2,1,8,4],"B":[2,1,8,4],"U":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"V":[0,1,3,2,4,5,7,6,12,13,15,14,8,9,11,10],"X":[1,2,4,8],"Y":[1,3,4,12],"both":2,"k":2,"name":"Two turns","r":4,"row":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"s":0}],"moves":[{"Y":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"edges":[],"order":[2,3,6,7,10,11,14,15]},{"Y":[0,1,3,3,4,5,6,7,8,9,10,11,12,13,14,15],"edges":[[2,3],[2,6],[2,7],[2,10],[2,11],[2,14],[2,15]],"order":[2,3,6,7,10,11,14,15]},{"Y":[0,1,3,2,4,5,6,7,8,9,10,11,12,13,14,15],"edges":[[2,6],[2,7],[2,10],[2,11],[2,14],[2,15],[3,6],[3,7],[3,10],[3,11],[3,14],[3,15]],"order":[2,3,6,7,10,11,14,15]},{"Y":[0,1,3,2,4,5,7,7,8,9,10,11,12,13,14,15],"edges":[[2,7],[2,10],[2,11],[2,14],[2,15],[3,7],[3,10],[3,11],[3,14],[3,15],[6,7],[6,10],[6,11],[6,14],[6,15]],"order":[2,3,6,7,10,11,14,15]},{"Y":[0,1,3,2,4,5,7,6,8,9,10,11,12,13,14,15],"edges":[[2,10],[2,11],[2,14],[2,15],[3,10],[3,11],[3,14],[3,15],[6,10],[6,11],[6,14],[6,15],[7,10],[7,11],[7,14],[7,15]],"order":[2,3,6,7,10,11,14,15]},{"Y":[0,1,3,2,4,5,7,6,8,9,11,11,12,13,14,15],"edges":[[2,11],[2,14],[2,15],[3,11],[3,14],[3,15],[6,11],[6,14],[6,15],[7,11],[7,14],[7,15],[10,11],[10,14],[10,15]],"order":[2,3,6,7,10,11,14,15]},{"Y":[0,1,3,2,4,5,7,6,8,9,11,10,12,13,14,15],"edges":[[2,14],[2,15],[3,14],[3,15],[6,14],[6,15],[7,14],[7,15],[10,14],[10,15],[11,14],[11,15]],"order":[2,3,6,7,10,11,14,15]},{"Y":[0,1,3,2,4,5,7,6,8,9,11,10,12,13,15,15],"edges":[[2,15],[3,15],[6,15],[7,15],[10,15],[11,15],[14,15]],"order":[2,3,6,7,10,11,14,15]},{"Y":[0,1,3,2,4,5,7,6,8,9,11,10,12,13,15,14],"edges":[],"order":[2,3,6,7,10,11,14,15]}]},"costs":[{"grid":[[0,-1,-1,-1],[-1,0,-1,-1],[-1,-1,-1,0],[-1,-1,0,-1]],"states":1,"xs":[0,1,2,3],"ys":[0,1,2,3]},{"grid":[[0,0,1,1],[0,0,1,1],[1,1,0,0],[1,1,0,0]],"states":2,"xs":[0,1,2,3],"ys":[0,1,2,3]},{"grid":[[0,2,1,1,1,1,1,1],[2,0,1,1,1,1,1,1],[1,1,1,1,2,0,1,1],[1,1,1,1,0,2,1,1],[1,1,0,2,1,1,1,1],[1,1,2,0,1,1,1,1],[1,1,1,1,1,1,2,0],[1,1,1,1,1,1,0,2]],"states":15,"xs":[0,1,2,3,4,5,6,7],"ys":[0,1,4,5,10,11,14,15]},{"grid":[[0,0,-1,-1],[0,0,-1,-1],[-1,-1,0,0],[-1,-1,0,0]],"states":1,"xs":[0,1,4,5],"ys":[0,1,4,5]},{"grid":[[0],[0],[0],[0]],"states":1,"xs":[0,1,2,3],"ys":[0]},{"grid":[[0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1],[-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1,-1,-1]],"states":1,"xs":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"ys":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}]}, $=id=>document.getElementById(id)
+const names=["A dependent peer","All fusions","Response cost","Moved grades"]
+const ink='#173848',teal='#00786d',rust='#b5461d',slate='#526774',sand='#fffefa',pale='#e2f1eb',rose='#fbe7d8',rule='#c6d7d2',blue='#405e99'
+let art='',page=0
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;')
+function txt(x,y,s,size=19,c=ink,w=400,a='start',font='Arial,sans-serif'){art+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-family="'+font+'" fill="'+c+'" font-weight="'+w+'" text-anchor="'+a+'">'+esc(s)+'</text>'}
+const mono=(x,y,s,c=slate,sz=15,a='start')=>txt(x,y,s,sz,c,600,a,'monospace')
+function box(x,y,w,h,c=rule,r=0){art+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+function line(x,y,a,b,c=rule,w=2){art+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function dot(x,y,r,c){art+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function title(a,b){mono(27,31,'0'+(page+1)+'   /   '+names[page].toUpperCase(),teal);txt(26,77,a,36,ink,400,'start','Georgia,serif');txt(28,110,b,19,slate);line(27,135,1172,135)}
+function banner(a,b){box(26,546,1148,73,ink,8);mono(45,575,a,'#89e6cf',16);txt(45,603,b,19,'white')}
+function range(id,l,min,max,val){return '<label>'+l+' <input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+val+'"><output id="'+id+'out">'+val+'</output></label>'}
+function menu(id,l,list){return '<label>'+l+' <select id="'+id+'">'+list.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')+'</select></label>'}
+const get=id=>Number($(id).value)
+function go(p){
+ page=p
+ $('nav').innerHTML=names.map((n,i)=>'<button aria-pressed="'+(p===i)+'" onclick="go('+i+')">'+(i+1)+' &nbsp;'+n+'</button>').join('')
+ $('panel').innerHTML=[
+ menu('first','Initial input',['a','b','h'])+menu('retain','Last probe',['Fixed b','Travels with the pair','Unavailable']),
+ menu('case','Inputs',data.cases.demo.map(d=>d.name))+range('mask','Mask',0,7,1),
+ menu('case','Inputs',data.cases.demo.map(d=>d.name))+range('old','Old row',0,7,0)+range('new','New column',0,7,1),
+ range('n','Moved slots',0,8,4)
+ ][p]
+ if(p===0)$('first').value=1
+ if(p===1)$('case').value=1
+ if(p===2)$('case').value=2
+ $('panel').oninput=draw
+ draw();$('stage').scrollLeft=0
+}
+const list=n=>Array.from({length:n},(_,i)=>i),lab=['0','a','b','h']
+const mid=(x,y,s,c=ink,sz=21)=>txt(x,y,s,sz,c,600,'middle')
+function draw(){
+ art='';box(0,0,1200,638,sand)
+ let note=[orbit,masks,price,cut][page]()
+ document.querySelectorAll('input').forEach(i=>$(i.id+'out').value=i.value)
+ $('stage').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+names[page]+'" viewBox="0 0 1200 638"><title>'+names[page]+'</title><desc>'+esc(note)+'</desc>'+art+'</svg>'
+ $('caption').innerText=note
+}
+function edge(x,y,x1,y1,c){
+ line(x,y,x1,y1,c,2.6)
+ let a=Math.atan2(y1-y,x1-x)
+ for(let t of [-.5,.5])line(x1,y1,x1-10*Math.cos(a+t),y1-10*Math.sin(a+t),c,2.6)
+}
+function orbit(){
+ let x=get('first')+1,i=get('retain'),y=x>>1,j=x^y,m=x!==j
+ let a=x&1,b=i===0?j&1:i===1?a:'–'
+ title('A computed peer can stay fixed','The pair is constrained by y = B(a, x) a. Turn x by y, then compute y again. The sum h means a + b.')
+ mono(33,174,'ALLOWED PAIRS  (x, y)',teal)
+ let pos=[[225,266],[102,444],[349,444]]
+ list(3).forEach(k=>{
+   let [u,v]=pos[k],z=k+1
+   dot(u,v,54,x===z?ink:j===z?blue:pale)
+   mid(u,v+7,'('+lab[z]+', '+lab[z>>1]+')',x===z||j===z?sand:teal,20)
+ })
+ art+='<path d="M 189 227 C 132 162 318 162 261 227" fill="none" stroke="'+slate+'" stroke-width="2.6"/>'
+ edge(266,220,261,227,slate)
+ edge(164,431,287,431,x===2?teal:slate);edge(287,455,164,455,x===3?teal:slate)
+ mid(225,366,'Same y for b and h',slate,17)
+ line(467,160,467,520)
+ ;['Quantity','First','Second','Change'].forEach((v,k)=>mono([495,806,930,1094][k],182,v.toUpperCase(),teal,16,k===0?'start':'middle'))
+ let rows=[['Input x',lab[x],lab[j]],['Peer y(x)',lab[y],lab[j>>1]],['Comparison B(x, y)',y,y],['Fusion x + y',lab[j],lab[x]],[['Fixed probe b','Transported probe','No extra probe'][i],i===2?'–':a,b]]
+ rows.forEach(([s,v,w],k)=>{
+   let l=235+k*62
+   if(k===4)line(495,l-37,1150,l-37)
+   txt(495,l,s,20);mid(806,l,v);mid(930,l,w)
+   let ch=v!==w
+   box(1030,l-28,128,40,ch?rose:pale,5);mid(1094,l-1,v==='–'?'Missing':ch?'Changed':'Same',ch?rust:teal,17)
+ })
+ banner((m?'REVERSIBLE CHANGE':'FIXED POINT')+'    /    '+(i===0&&m?'THE EXTRA PROBE DISTINGUISHES':'NO OBSERVED BIT FLIPS'),
+    m?'The input and the fusion exchange values. The computed peer stays fixed, and the pair still compares positively.':'The single allowed pair with y = 0 is fixed. The other two pairs are exchanged.')
+ return ['The previous b is retained as an extra grade.','The extra probe moves by the same turn as the other grades, preserving the comparison.','Only the original two expressions are available for comparison.'][i]+' The three possible pairs arise from a single varying nonzero input.'
+}
+function masks(){
+ let d=data.cases.demo[get('case')],n=d.U.length
+ $('mask').max=n-1;let m=get('mask'),s=314/n,X=111,Y=202
+ title('Which formulas can tell the difference?','Compare every sum of inputs with every other sum. An orange square marks a comparison that flips between evaluations.')
+ mono(33,171,'CHANGED COMPARISONS',teal)
+ list(n).forEach(i=>{
+    let x=X+s*(i+.5),y=Y+s*(i+.5)
+    mid(x,195,i,slate,14);mid(86,y+5,i,slate,14)
+    d.row[i].forEach((v,j)=>box(X+s*j+1,Y+s*i+1,s-2,s-2,v?rust:i===m||j===m?'#a6d8c9':'#e5ece9',1.2))
+    if(d.U[i]!==d.V[i])dot(53,y,6,blue)
+ })
+ line(X-4,Y+m*s,X-4,Y+(m+1)*s,teal,4)
+ line(467,160,467,520)
+ mono(497,171,d.name.toUpperCase(),teal,16)
+ let vals=[['Changed value',n-(n>>d.k),blue],['Changed comparison row',n-(n>>d.s),rust],['Both preserved',n>>d.both,teal]]
+ vals.forEach(([l,t,c],k)=>{
+    let y=222+k*56
+    txt(498,y,l,19)
+    box(755,y-15,293,15,'#e4eae7',3)
+    if(t)box(755,y-15,293*t/n,15,c,3)
+    mono(1157,y,t+' / '+n,c,19,'end')
+ })
+ box(496,376,666,140,pale,8)
+ let mask= list(d.X.length).filter(i=>(m>>i)&1).map(i=>'x'+(i+1)).join(' + ')||'0'
+ mono(514,406,'MASK '+m+'   /   '+mask,teal,16)
+ txt(514,450,'Grade '+d.U[m]+'  →  '+d.V[m]+'       ·       '+d.row[m].filter(Boolean).length+' of '+n+' comparisons flip',22,ink,600)
+ mono(514,491,'INPUTS    ['+d.X+']   →   ['+d.Y+']',slate)
+ banner('VALUE RANK  '+d.k+'   /   ROW RANK  '+d.s+'   /   COMBINED RANK  '+d.both,'Blue dots mark value changes. Counts are over fusion formulas. Two formulas can denote the same grade.')
+ return 'Each mask selects input positions by binary digits, with the first input in the lowest bit. The selected row is '+m+'. The first two examples differ only by access to a fixed copy of the old b.'
+}
+function price(){
+ let i=get('case'),t=data.costs[i],d=data.cases.demo[i],X=t.xs,Y=t.ys
+ $('old').max=X.length-1;$('new').max=Y.length-1
+ let u=get('old'),v=get('new'),p=t.grid[u][v],s=Math.min(324/X.length,324/Y.length),x0=225-s*Y.length/2,y0=357-s*X.length/2
+ title('One program for two specified inputs','Rows give the required old output. Columns give the required new output. Each cell is the least number of turns with XOR free.')
+ mono(32,167,'OLD ↓   /   NEW →',teal)
+ const palette=['#ddebe4','#70b9a8',ink]
+ Y.forEach((k,j)=>mid(x0+s*(j+.5),y0-7,k,slate,14))
+ t.grid.forEach((row,a)=>{
+   mid(x0-21,y0+s*(a+.5)+5,X[a],slate,14)
+   row.forEach((q,b)=>{
+     let x=x0+b*s,y=y0+a*s
+     if(u===a&&v===b)box(x-1,y-1,s+2,s+2,rust,2)
+     box(x+1.6,y+1.6,s-3.2,s-3.2,q<0?'#f6e7d8':palette[q],2)
+     mid(x+s/2,y+s/2+Math.min(7,s*.2),q<0?'×':q,q<0?rust:q===2?sand:ink,Math.min(21,s*.65))
+   })
+ })
+ line(442,162,442,516)
+ mono(479,171,d.name.toUpperCase(),teal,16)
+ txt(480,221,'Old grade '+X[u]+'     →     New grade '+Y[v],30,ink,600)
+ txt(480,261,['Unreachable','Free fusion','One turn','Two turns'][p+1],24,p<0?rust:teal,600)
+ line(479,289,1160,289)
+ let all=t.grid.flat()
+ ;['No shared term','Zero turns','One turn','Two turns'].forEach((l,j)=>{
+   let n=all.filter(z=>z===j-1).length
+   let y=335+j*51
+   txt(480,y,l,19)
+   box(670,y-14,319,15,'#edf0ed')
+   if(n)box(670,y-14,319*n/all.length,15,[rust,blue,teal,ink][j])
+   mono(1158,y,n+' / '+all.length,slate,19,'end')
+ })
+ banner('COMPARISON TABLE   /   '+(d.s?'CHANGED':'PRESERVED')+'    ·    '+t.states+' REACHABLE CIRCUIT SPAN'+(t.states===1?'':'S'),
+   d.s?'One changed bit suffices to select any output pair in the two spans. Two turns are enough.':'A common term gives exactly the two evaluations of one shared fusion mask. Crosses are forbidden pairs.')
+ return 'The grid uses an independent search over circuits. The input lists are ['+d.X+'] and ['+d.Y+']. These are compiled cases. The program does not receive the list index as a control.'
+}
+function cut(){
+ let m=get('n'),d=data.cases.moves[m],H=d.order,S=H.slice(0,m),P=H.slice(m),E=d.edges
+ title('How much change can be hidden?','Rank four has sixteen grades. Select m of the eight positive to grade 1 and turn just those slots. The other eight are silent to 1.')
+ mono(31,170,'MOVED',teal);mono(336,170,'STATIONARY',slate)
+ const pos=i=>[S.includes(i)?116:396,345+(S.includes(i)?S:P).indexOf(i)*41-((S.includes(i)?S:P).length-1)*20.5]
+ E.forEach(([i,j])=>line(...pos(i),...pos(j),'#db906e',1.9))
+ H.forEach(k=>{
+   let [x,y]=pos(k)
+   dot(x,y,17,x===116?teal:ink);mid(x,y+6,k,sand,16)
+   if(x===116)mono(84,y+5,'→ '+d.Y[k],teal,15,'end')
+ })
+ line(504,163,504,522)
+ mono(541,170,'MINIMUM FLIPPED UNORDERED PAIRS',teal)
+ let X=i=>590+65*i,Y=j=>477-j*16
+ ;[0,4,8,12,16].forEach(k=>{
+   line(586,Y(k),1120,Y(k),'#d5dfda',1.4);mono(568,Y(k)+5,k,slate,15,'end')
+ })
+ list(9).forEach(i=>{
+    let n=i*(8-i)
+    if(i)line(X(i-1),Y((i-1)*(9-i)),X(i),Y(n),teal,3)
+    dot(X(i),Y(n),6,teal);mid(X(i),505,i,m===i?rust:slate,17)
+ })
+ dot(X(m),Y(E.length),10,rust)
+ mono(1150,509,'m',slate)
+ banner('m = '+m+'    /    m (8 − m) = '+E.length+'    /    '+(m%2?'ONE OUTPUT COLLISION':'DISTINCT OUTPUTS'),
+  'Every orange line flips. At the right endpoint all eight positive grades move together and no comparison changes.')
+ return 'Only the positive half is drawn. Moved slots are listed with their new grades. The selection is supplied. With fixed slots the operation is reversible even when two output values coincide.'
+}
+$('save').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([document.querySelector('svg').outerHTML],{type:'image/svg+xml'}));a.href=url;a.download='Obelisk-'+(page+1)+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+go(0)
+</script></html>

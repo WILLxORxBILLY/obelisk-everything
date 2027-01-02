@@ -96,3 +96,25 @@ if __name__=='__main__':
         for i in range(len(M.V)//2+1):trade(M,i)
     print('Sharp movement and changed-pair counts at every budget through half the bank for ranks 2, 4, 8.')
     save('cases',dict(demo=D,moves=tradeoffs))
+
+if __name__=='__main__':
+    # Restricted actions, actual classes and joint consequences in the smallest example.
+    orbit=[small.T(1,x) for x in (1,2,3)]
+    assert orbit==[1,3,2]
+    def check(R):
+        proper=R[1]!=R[2]
+        update=all(R[i]!=R[j] or R[orbit[i]-1]==R[orbit[j]-1] for i in range(3) for j in range(3))
+        return proper,update
+    assert check(small.B[2][1:])==(True,False)
+    counts=[]
+    for n in (1,2,3):
+        table=[check(v) for v in it.product(range(n),repeat=3)]
+        counts.append([sum(p for p,u in table),sum(p and u for p,u in table)])
+    assert counts==[[0,0],[4,0],[18,6]]
+    print('Plane record maps by alphabet sizes 1, 2, 3. Counts [proper, proper and autonomous]',counts)
+    def apart(a):return {(x,y)for x,y in it.combinations(small.V,2)if small.B[a][x]!=small.B[a][y]}
+    for a,b in it.combinations((1,2,3),2):
+        c=a^b
+        assert small.B[c][a] and small.B[c][b] and apart(c)==apart(a)^apart(b)
+        assert apart(c)-apart(a) and apart(c)-apart(b)
+    print('All three positive edges have a represented reciprocal joint consequence.')

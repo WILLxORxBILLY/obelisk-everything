@@ -121,4 +121,22 @@ theorem anyPair (p q s t : Term I) (h : B (ev X p) (ev X q) ≠ B (ev Y p) (ev Y
 #print axioms same
 #print axioms switched
 #print axioms anyPair
+
+-- The exact record needed, with no independence or realizability of a product assumed.
+theorem record {Ω A H : Type} [DecidableEq A] (x : Ω → A) (r : Ω → H) :
+    (∀ s t, x s ≠ x t → r s ≠ r t) ↔
+    (∀ s t, r s = r t → x s = x t) := by
+  constructor
+  · intro h s t he
+    exact Decidable.byContradiction fun hx => h s t hx he
+  · intro h s t hx he
+    exact hx (h s t he)
+
+theorem orbit_peer (a b : V) (h : B a b = true) :
+    P a b = a ∧ turn (P a b) b = a+b ∧ P a (a+b) = a ∧
+    B a (a+b) = B a b ∧ B b (a+b) ≠ B b b := by
+  simp only [coord,h,ite_true,turn,right,silent,recp b a]
+  simp
+#print axioms record
+#print axioms orbit_peer
 end Response
