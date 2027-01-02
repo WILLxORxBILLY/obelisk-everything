@@ -1,0 +1,7 @@
+# Blueprint 38 • Delivery and independent replay
+
+The [interactive reader](Report.html) embeds the proofs, mathematical plates and experiment. It makes no network requests on load. External source links target the [verified source tree](https://github.com/WILLxORxBILLY/obelisk-everything/tree/a2a7da7310cbeb0693cb056b114cce4eef566434/new/blueprint-issuer38). See also the [print plates](Plates.pdf) and [source replay](Obelisk-Issuer-38.zip).
+
+The source and independent Git checkout generated identical ZIP bytes. [Inventory](inventory.log) covers every entry. [Bundle replay](bundle.log) ran from the extracted ZIP using the pinned prebuilt executables. [Full rebuild](../logs/cold.log) includes historical transcript reconstruction and both compiler builds. [Browser checks](browser.log) cover the standalone report, scrolling and zoom, two banks, both detector verdicts, the positive cycle, the earlier silent offer, and undo.
+
+From this directory run `sha256sum --quiet -c SHA256SUMS` and `python3 -B inventory.py`. Reader and print regeneration use Pandoc, Python, Playwright and Chromium. The PDF may contain changing export metadata. From the study directory run `python3 -B delivery/reader.py`, `python3 -B delivery/check.py` and `python3 -B delivery/plates.py`. The ZIP excludes this delivery directory and contains the original executable atlas and vector plates. See [the guide](../REPLAY.md).
