@@ -81,7 +81,7 @@ def native(bits):
         assert packet['sha256']==sha256(json.dumps(data,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
         return sha256(file.read_bytes()).hexdigest()
 
-fixed=[24,25,26,65,66,67,70,186]
+fixed=[24,25,26,65,66,70,186,210]
 rectangle=[a^b for a in L[2:] for b in R[1:]]
 perms=list(permutations(range(5)))
 chars=[sum(B(t,x)<<x for x in sym) for t in V]
@@ -99,8 +99,9 @@ for m in [0,1,32,33]:
             allrays.add(h^c)
             labels[read(h^c,P)]+=1
     assert len({read(h,rectangle) for h in bits})==60
-    if m:continue
     assert len({read(h,fixed) for h in bits})==60
+    assert len({read(h,fixed[:-1]+[67]) for h in bits})==(54 if m&32 else 60)
+    if m:continue
     print('native covers on ten, eight, twelve and all omissions',native(bits))
     cols={x:sum(get(b,x)<<i for i,b in enumerate(bits)) for x in hidden+cross}
     hist=Counter((cols[x]^cols[y]).bit_count() for x,y in combinations(hidden,2))

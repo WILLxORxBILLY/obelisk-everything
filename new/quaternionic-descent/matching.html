@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ten signs · Obelisk</title>
+<style>
+:root{--ink:#172f36;--soft:#516a6c;--line:#cdddd9;--teal:#007467;--rust:#ad4828;--sand:#f6f5ef}
+*{box-sizing:border-box}body{margin:0;background:var(--sand);font:16px/1.5 system-ui,sans-serif;color:var(--ink)}
+main{max-width:1110px;margin:auto;padding:24px 24px 40px}
+header,nav,.row,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:14px;font:600 12px monospace;text-transform:uppercase;letter-spacing:1.8px;color:var(--teal)}
+h1,h2,p{margin:0} h1{font:normal clamp(36px,6vw,69px)/1.03 Georgia,serif;letter-spacing:-2px;margin:28px 0 12px}
+h2{font-size:19px;letter-spacing:-.4px}p{color:var(--soft);max-width:70ch;margin:7px 0 14px}
+nav{justify-content:start;gap:7px;margin:24px 0 14px}button,select{background:#fff;border:1px solid var(--line);border-radius:6px;color:var(--ink);font:600 14px system-ui;padding:10px 14px;cursor:pointer}button:hover,select:hover{border-color:var(--teal)}
+button:focus-visible,select:focus-visible{outline:3px solid #db8c27}
+button.on,.strong{color:white;background:var(--ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+article{padding:22px;border:1px solid var(--line);border-radius:12px;background:#fff;min-width:0}
+small,.sub{color:var(--soft);font-size:13px}
+.kicker{color:var(--teal);text-transform:uppercase;letter-spacing:1.5px;font:600 12px/1.5 monospace;margin-bottom:6px}
+.line{border-top:1px solid var(--line);padding:12px 0}
+.bignum{color:var(--teal);font:normal 37px Georgia}
+.mono,output{font:600 15px/1.5 monospace;overflow-wrap:anywhere}
+#loom{display:grid;grid-template-columns:auto 1fr auto;gap:4px;margin:12px 0}
+#loom button{padding:0 12px;min-height:41px;display:block;width:100%;margin:5px 0;font:600 15px monospace}
+#loom svg{width:100%;height:230px;margin-top:2px}
+.minus{background:#fbe8e1;color:var(--rust);border-color:#f1cdbf}
+.plus{background:#dcf3eb;color:var(--teal);border-color:#b3e1d6}
+#amp,#cross,#hidden,#lost{display:grid;gap:3px;margin:14px 0 9px}
+#amp{grid-template-columns:repeat(16,1fr);height:111px;align-items:end}
+#amp span{text-align:center;border-radius:2px;font:600 12px/22px monospace}
+#cross{grid-template-columns:repeat(5,1fr)}
+#hidden{grid-template-columns:repeat(10,1fr)}
+#cross span,#hidden span{display:grid;place-items:center;border-radius:3px;font:bold 13px monospace;min-height:25px}
+#lost{grid-template-columns:repeat(30,1fr);gap:2px}
+#lost i{aspect-ratio:1;border-radius:1px;background:#b3e1d6}
+#lost i.gone{background:var(--rust)} #lost i.peeled{background:#edbd68}
+.note{margin-top:16px;background:#e6efeb;color:#284b48;padding:16px;border-radius:8px;font-size:14px}
+#answers button{flex:1;font-size:18px}#question{font:normal 32px Georgia;margin:23px 0}
+#history{margin:17px 0} .hint{font-size:13px;color:var(--rust)}input{accent-color:var(--teal);width:100%}
+[hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:14px}article{padding:15px}nav button{font-size:13px;padding:9px 10px}#loom button{padding:0 10px}#amp{gap:1px}#amp span{font-size:11px}#hidden span{font-size:11px}h1{letter-spacing:-1px}}
+</style>
+<main>
+<header><span>Obelisk / Quaternionic descent</span><span>J8 · 8 → 20 → 68 → 120</span></header>
+<h1>Ten signs and a matching</h1>
+<p>Every flat real ray is a choice of ten local signs and one of sixty allowed matchings. Explore the lift, learn which measurements identify it, or remove whole equations.</p>
+<nav><button class="on">01 &nbsp; Reconstruct</button><button>02 &nbsp; Acquire</button><button>03 &nbsp; Erase</button></nav>
+<section>
+<div class="grid">
+<article>
+<div class="kicker">Two quaternionic cells</div><h2>Choose the local signs</h2>
+<p>Flip a sign at either end. The allowed permutation parity changes with it. The two outer columns show singular grade numbers.</p>
+<div id="loom"><div id="left"></div><svg id="wires" viewBox="0 0 220 230" preserveAspectRatio="none" aria-label="Matching between the five left and five right grades"></svg><div id="right"></div></div>
+<div class="line"><span>Matching <strong id="par"></strong></span><span><button id="prev" aria-label="Previous matching">←</button> <output id="index"></output> <button id="next" aria-label="Next matching">→</button></span></div>
+<div class="row"><button id="random">Random ray</button><button id="reset">All positive</button><button class="strong" id="go">Acquire this ray</button></div>
+<div class="note">The printed signs are the signs of exact means of magnitude ⅓. They are not single-shot outcomes. The permutation sign is independent of any physical parity assignment.</div>
+</article>
+<article>
+<div class="kicker">Real lift / 16 coordinates</div>
+<div class="row"><h2>Primitive amplitude</h2><span id="norm" class="mono"></span></div>
+<div id="amp"></div>
+<div class="line"><b>25 corrected products</b><small>One minus per row</small></div>
+<div id="cross"></div>
+<div class="line"><b>100 hidden means</b><small>Ordered section J</small></div>
+<div id="hidden"></div>
+<small>Cells show the sign. Hover for the grade. The hidden rows and columns are edge pairs in lexicographic order in each displayed five-set.</small>
+</article>
+</div>
+</section>
+<section hidden>
+<div class="grid">
+<article>
+<div class="kicker">Exact query tree</div>
+<h2>Which matching was prepared?</h2>
+<p>Keep the ten signs. A query reveals one more expectation sign from the ray on the first tab. Use the actual sign or try either branch.</p>
+<select id="menu" aria-label="Measurement menu"><option value="hidden">Hidden grades</option><option value="cross">Local products</option></select>
+<div id="question"></div><div class="row" id="answers"><button class="plus" id="pos">+</button><button class="minus" id="neg">−</button></div>
+<div id="history" class="mono"></div><div class="row"><button id="take" class="strong">Read chosen ray</button><button id="restart">Start over</button></div>
+<p class="hint" id="hint"></p>
+</article>
+<article>
+<div class="kicker">Candidate matchings</div>
+<div id="remaining" class="bignum"></div><p id="info"></p><div id="dots" style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px"></div>
+<div class="note" id="prices"></div>
+</article>
+</div>
+</section>
+<section hidden>
+<div class="grid"><article><div class="kicker">Exact line recovery</div>
+<h2>Erase from 600 equations</h2><p>Each square below is one line in increasing order of its three grades. Compare one erased star with a pair whose shared line remains visible.</p>
+<select id="damage" aria-label="Erasure pattern"><option value="17">17 of one star</option><option value="18">18 · whole star</option><option value="33">33 of two stars</option><option value="34">34 · two flips</option><option value="54">54 · random sample</option></select>
+<div id="lost"></div><small>Teal retained · Gold restored by cancellation · Rust unresolved</small>
+</article><article><div class="kicker">Pasch cancellation</div><h2>Any three lines force the fourth</h2>
+<p>In each four-line configuration the intermediate operator occurs twice in sequence and cancels. Repeat until no further deduction is available.</p>
+<div class="line">Recovered <span class="bignum" id="recovered"></span></div>
+<div class="line">Labels still queried <span class="bignum" id="asked"></span></div>
+<div class="note" id="obstruction"></div>
+<p>For all these patterns the surviving operators still contain a full 16-dimensional matrix factor. The exhaustive proof covers every pattern through 54 deletions.</p>
+</article></div>
+</section>
+<p class="sub">Offline computation · Real signed section · Conditional mathematical model · No physical device is connected.</p>
+</main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),range=n=>Array.from({length:n},(_,i)=>i),five=range(5),D=range(16),grades=range(256);
+const pop=x=>x?1+pop(x&(x-1)):0,sg=n=>1-2*(n&1),raw=[22,41,73,134,97,146,148,104],axes=range(8).map(i=>1<<i);
+const prof=x=>axes.reduce((z,a,i)=>x&a?z^raw[i]:z,0), B=(x,y)=>pop(prof(x)&y)%2;
+const eta=(x,y)=>axes.reduce((z,a,i)=>x&a?z^pop(y&((raw[i]&(a-1))|a)):z,0)&1;
+const X=[24,205,242,132,96,144,72,88,152,219], block=m=>X.filter((x,i)=>m>>i&1).map(prof),L=block(542),R=block(481);
+const pairs=[[6,33],[9,18],[105,106],[151,255]],vec=(x,k)=>pairs.reduce((a,p,i)=>a+(B(x,p[k])<<i),0);
+const J=grades.map(t=>{
+ let x=vec(t,1),z=vec(t,0),s=0;
+ for(let a of axes)for(let b of axes)if(a<b&&(t&a)&&(t&b))s^=eta(a,b)^pop(vec(a,0)&vec(b,1));
+ return D.map(i=>[i^x,sg(s^pop(z&i))])
+});
+const op=(a,v)=>J[a].map(([k,s],i)=>v[k]*J[a][k][1]),add=(u,v,s=1)=>u.map((x,i)=>x+s*v[i]),dot=(u,v)=>u.reduce((a,x,i)=>a+x*v[i],0);
+const permutations=a=>a.length?a.flatMap(x=>permutations(a.filter(y=>x!=y)).map(p=>[x,...p])):[[]],perms=permutations(five);
+const parity=p=>p.reduce((s,x,i)=>s+p.slice(i+1).filter(y=>x>y).length,0)&1;
+const edges=A=>A.flatMap((x,i)=>A.slice(i+1).map(y=>x^y)),H=edges(L).flatMap(x=>edges(R).map(y=>x^y)),ordered=[...H].sort((a,b)=>a-b);
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function lift(m,p){
+ let w;
+ for(let j of D){
+  w=D.map(i=>+(i===j));
+  for(let i=0;i<4;i++) w=add(w,op(L[i],op(R[p[i]],w)),sg((m>>i)^(m>>(5+p[i]))));
+  if(w.some(Boolean))break;
+ }
+ let v=L.reduce((v,a,i)=>add(v,op(a,w),sg(m>>i)),w);
+ let d=v.reduce(gcd)*Math.sign(v.find(Boolean));return v.map(x=>x/d);
+}
+const test=(v,x)=>Math.sign(dot(v,op(x,v)));
+let mask=0,index=0,list,ray,states,alive,historyLog,query;
+function draw(){
+ let odd=1^(pop(mask)&1);list=perms.filter(p=>parity(p)==odd);let p=list[index];ray=lift(mask,p);
+ $('par').textContent=odd?'odd':'even';$('index').textContent=(index+1)+' / 60';
+ for(let k of [0,1]){
+  let box=$(k?'right':'left');box.replaceChildren();
+  (k?R:L).forEach((x,i)=>{let b=document.createElement('button'),a=i+5*k,s=sg(mask>>a);b.className=s>0?'plus':'minus';b.textContent=(s>0?'+ ':'− ')+x;b.onclick=()=>{mask^=1<<a;draw();$(k?'right':'left').children[i].focus()};box.append(b)});
+ }
+ $('wires').innerHTML=p.map((j,i)=>'<path d="M2 '+(24+i*46)+' C100 '+(24+i*46)+' 120 '+(24+j*46)+' 218 '+(24+j*46)+'" stroke="'+['#026e61','#bd663d','#446395','#a33c62','#807737'][i]+'" fill="none" stroke-width="3"/>').join('');
+ $('amp').innerHTML=ray.map(a=>'<span class="'+(a<0?'minus':'plus')+'" style="height:'+(23+Math.abs(a)*28)+'px">'+a+'</span>').join('');
+ $('norm').textContent='‖v‖² = '+dot(ray,ray);
+ const cell=(x,s)=>'<span title="Grade '+x+'" class="'+(s>0?'plus':'minus')+'">'+(s>0?'+':'−')+'</span>';
+ $('cross').innerHTML=L.flatMap((x,i)=>R.map((y,j)=>cell(x^y,test(ray,x^y)*sg(eta(x,y)^(mask>>i)^(mask>>(5+j)))))).join('');
+ $('hidden').innerHTML=H.map(x=>cell(x,test(ray,x))).join('');
+ start();
+}
+function start(){
+ states=list.map(p=>lift(mask,p));alive=range(60);historyLog=[];refresh();
+}
+function refresh(){
+ let hidden=$('menu').value==='hidden',best=100;
+ query=null;
+ // Orient the probing order by the two possible local volume flips.
+ let relabel=(A,bit)=>edges(bit?[A[1],A[0],...A.slice(2)]:A),hl=relabel(L,pop(mask&31)%2),hr=relabel(R,pop(mask>>5)%2);
+ let mapping=new Map(H.map((g,i)=>[g,hl[Math.floor(i/10)]^hr[i%10]]));
+ let menu=hidden?ordered.map(x=>mapping.get(x)):L.flatMap(x=>R.map(y=>x^y));
+ for(let x of menu){
+  let split=Math.abs(alive.reduce((v,i)=>v+test(states[i],x),0));
+  if(split<alive.length&&split<best){best=split;query=x;if(!hidden)break}
+ }
+ let n=alive.length;
+ $('remaining').textContent=n+' / 60';
+ $('info').textContent=(Math.log2(n)).toFixed(3)+' bits left under uniform conditioning';
+ $('dots').innerHTML=range(60).map(i=>'<div style="aspect-ratio:1;display:grid;place-items:center;font:11px monospace;color:'+(alive.includes(i)?'#fff':'#809693')+';border-radius:4px;background:'+(alive.includes(i)?'#007467':'#e9efeb')+'">'+(i+1)+'</div>').join('');
+ $('prices').textContent=hidden?'Hidden menu · fixed 8, adaptive 7, uniform mean 358/60. Each hidden grade splits the initial candidates evenly.':'Product menu · fixed 12, adaptive 9, uniform mean 403/60. A product tests one possible edge of the matching.';
+ $('history').textContent=historyLog.join('  ·  ');
+ $('question').textContent=n>1?'Read grade '+query:'Matching '+(alive[0]+1)+' identified';
+ $('hint').textContent=alive.includes(index)?'': 'This branch has excluded the ray selected on the first tab.';
+ $('answers').hidden=n===1;$('take').disabled=!alive.includes(index)||n===1;
+}
+function answer(s){if(query===null)return;alive=alive.filter(i=>test(states[i],query)==s);historyLog.push(query+(s>0?' +':' −'));refresh()}
+$('pos').onclick=()=>answer(1);$('neg').onclick=()=>answer(-1);$('restart').onclick=start;
+$('take').onclick=()=>answer(test(ray,query));$('menu').onchange=start;
+$('prev').onclick=()=>{index=(index+59)%60;draw()};$('next').onclick=()=>{index=(index+1)%60;draw()};
+$('random').onclick=()=>{mask=Math.floor(Math.random()*1024);index=Math.floor(Math.random()*60);draw()};
+$('reset').onclick=()=>{mask=index=0;draw()};
+let lines=ordered.flatMap(x=>ordered.filter(y=>x<y&&y<(x^y)&&H.includes(x^y)).map(y=>[x,y,x^y]));
+let checks=new Map(),pairIndex=new Map;
+for(let [i,l] of lines.entries())for(let x of l)for(let y of l)if(x!==y)pairIndex.set(256*x+y,i);
+for(let [i,l] of lines.entries())for(let z of l){
+ let [x,y]=l.filter(g=>g!==z);
+ for(let u of H)if(u!==x&&u!==y&&H.includes(u^z)&&H.includes(u^x)){
+  let t=[i,pairIndex.get(256*u+z),pairIndex.get(256*u+x),pairIndex.get(256*y+(u^z))].sort((a,b)=>a-b);
+  checks.set(t.join(),t)
+ }
+}
+function erase(){
+ let n=+$('damage').value,[x,y]=lines[0], pool=range(600).filter(i=>n<19?lines[i].includes(x):lines[i].includes(x)!==lines[i].includes(y));
+ if(n===54){
+  pool=range(600);let r=120;
+  for(let i=599;i>0;i--){r=(r*16807)%2147483647;let j=r%(i+1);[pool[i],pool[j]]=[pool[j],pool[i]]}
+ }
+ let lost=new Set(pool.slice(0,n)),remain=new Set(lost),count;
+ do{
+  count=remain.size;
+  for(let t of checks.values()){let k=t.filter(i=>remain.has(i));if(k.length===1)remain.delete(k[0])}
+ }while(count!==remain.size);
+ $('lost').innerHTML=range(600).map(i=>'<i title="'+lines[i].join(' · ')+'" class="'+(remain.has(i)?'gone':lost.has(i)?'peeled':'')+'"></i>').join('');
+ $('recovered').textContent=(n-count)+' / '+n;$('asked').textContent=new Set(lines.filter((l,i)=>!lost.has(i)).flat()).size+' / 100';
+ $('obstruction').textContent=count===0?'Every erased equation follows by cancellation. All labeled signs remain constrained by the complete presentation.':n===18?'Grade '+x+' has disappeared. Reverse its sign and no surviving line detects the change.':'Flip both '+x+' and '+y+'. Their shared line survives and its product stays unchanged. Every equation that detects this flip has been erased.';
+}
+$('damage').onchange=erase;
+let nav=[...document.querySelectorAll('nav button')];function show(i){nav.forEach((b,j)=>{b.classList.toggle('on',i===j);document.querySelectorAll('section')[j].hidden=i!==j})}
+nav.forEach((b,i)=>b.onclick=()=>show(i));$('go').onclick=()=>{start();show(1)};
+draw();erase();
+</script></html>

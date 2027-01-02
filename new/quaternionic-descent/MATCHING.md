@@ -2,7 +2,7 @@
 
 **Result.** Choose any current minimum nonzero ten-case chart of the original plus-type bank. On the pure flat locus of [FLAT](FLAT.md), every assignment of signs on its ten dual singular grades occurs. Exactly 60 rays give those signs. The remaining degree of freedom is a bijection between the two five-sets with one prescribed parity. It has a closed inverse on the real amplitude space. The two quaternionic cells and their relative matching therefore come from one case record and a precisely priced repair.
 
-This uses exact expectation signs on repeatable preparations, with the flat promise. A single binary shot need not give the sign of its mean. Count one additional specified symmetric grade per query and allow the ten initial signs to determine the menu. The price of installing, moving and measuring an entire panel is a different problem.
+This uses exact expectation signs on repeatable preparations, with the flat promise. A single binary shot need not give the sign of its mean. Count one additional specified symmetric grade per query and allow the ten initial signs to determine the menu. Both fixed optima even admit a single panel common to all 1,024 sign assignments. The price of installing, moving and measuring an entire panel is a different problem.
 
 | Legal additional grades | Minimum fixed | Minimum adaptive worst case | Minimum uniform mean |
 |---|---:|---:|---:|
@@ -60,7 +60,9 @@ On product readings the question is exactly “is π(i)=j?” Three whole rows w
 
 For hidden grades work in the all-positive ten-sign fiber. Use [matching.py](matching.py) to construct the 60 columns of states directly by §2, with integer vectors before normalization. A fixed separating panel is
 
-    24,25,26,65,66,67,70,186.
+    24,25,26,65,66,70,186,210.
+
+This panel works **unchanged for all ten-sign assignments**. The replay verifies the four representatives with negative sets ∅, {L₀}, {R₀}, {L₀,R₀}. Every other assignment differs from one of these by an even number of signs within each cell. These are exactly the 256 characters B(t,−) on the two simplexes. They change each query by a known constant sign, preserving separation. As a negative control the panel obtained by replacing 210 with 67 distinguishes 60 cases in the all-positive fiber but only 54 when just R₀ is negative.
 
 A seven-test fixed panel would need a hidden grade by the product bound. Independent even permutations of the two blocks are transitive on the hidden edge pairs, so include 24 first. [panel.cpp](panel.cpp) tries every increasing continuation from the other 124 columns. Keep only nonsingleton classes of candidates with equal answers, discarding a branch only if a class exceeds the capacity of the remaining bits. At two bits left, both columns must individually leave classes of size at most two, and the second must split every surviving pair of the first. No panel passes. The same argument rules out smaller padded panels.
 
