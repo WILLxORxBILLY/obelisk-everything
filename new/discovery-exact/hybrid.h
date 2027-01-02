@@ -1,6 +1,11 @@
 #include "viability.h"
+#ifdef CERT
+using I=Z;
+I W,BIG;
+#else
 using I=long long;
 constexpr I W=1000000000LL, BIG=1LL<<60;
+#endif
 I minCost;I terminal[12096];
 unordered_map<Key,vector<I>,Hash> prices;
 long long steps,lowercalls;
@@ -41,11 +46,18 @@ I lowerPrice(S s,H h,int f){
 I bias[300];I rate;
 void start(const char*file,const char*priceFile){
  init(file);
- ifstream in(priceFile);Q r;in>>r>>unit;rate=llround(r.get_d()*W);
+ ifstream in(priceFile);Q r;in>>r>>unit;string ignored;getline(in,ignored);
+#ifdef CERT
+ W=unit;BIG=unit*100000;
+ Q m=r*unit*270;assert(m.get_den()==1);rate=m.get_num();
+ for(int f:roots){int j;Z a;in>>j>>a;assert(j==f);bias[label[f]]=a;}
+#else
+ rate=llround(r.get_d()*W);
  for(int f:roots){int j;Z a;in>>j>>a;assert(j==f);bias[label[f]]=llround(Q(a,unit).get_d()*W);}
+#endif
  minCost=*min_element(bias,bias+N);assert(*max_element(bias,bias+N)-minCost<W);
  for(int f=0;f<12096;f++)terminal[f]=label[f]<0?BIG:bias[label[f]];
- for(int d=0;d<=10;d++)for(int f=0;f<12096;f++)for(int g:chart[f].to)terminal[f]=min(terminal[f],terminal[g]+W);
+ for(int d=0;d<=10;d++)for(int f=0;f<12096;f++)for(int g:chart[f].to)terminal[f]=min(terminal[f],I(terminal[g]+W));
  for(int f=0;f<12096;f++)assert(terminal[f]<BIG/2);
 }
 struct Result{I v;int a;};
