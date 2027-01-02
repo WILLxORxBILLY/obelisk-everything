@@ -1,7 +1,8 @@
 """Learn candidate responses with force. No hidden actor supplied to candidate enumeration."""
 from acquire import *
 def main():
- D,c,B=load();g=[D['rows'][e]for e in E]
+ r=json.loads((data/'rows.json').read_text());g=[r[e]for e in E]
+ B=lambda x,y:(r[x]&y).bit_count()%2
  O=json.loads((data/'search.json').read_text())['orbits']
  h=head(g)+['case bank = '+vec(f'a{i}'for i in range(256)),
              'read blank = '+vec([0]*256)]
@@ -45,7 +46,10 @@ def main():
    survivor=[]
   assert survivor==[a for a in X if B(x,a)and all(not B(a,b)for b in row['hot'])]
   row['live']=survivor
-  assert survivor==([c]if B(x,c)else [])
+ c,={a for row in summary for a in row['live']}
+ assert all(row['live']==([c]if B(row['x'],c)else [])for row in summary)
+ save('input',dict(rows=r,c=c))
+ print('actor from native candidate fibres',c)
  checks('Fibre',h,[(r['satisfied'],q)for r,q in zip(results,qs)])
  # Check predicted shifts on their entire bank. A positive-only assertion on every row
  # is sufficient. The additional equality tests ensure no silent discrepancy is hidden.

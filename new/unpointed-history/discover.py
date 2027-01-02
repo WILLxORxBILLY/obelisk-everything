@@ -1,6 +1,6 @@
 """Read native contacts and movements, then infer the anonymous one-step maps."""
 from layers import *
-def search(D,c,B):
+def search(D,B):
  G=symmetry(D)
  # Retain only the translations. Cube coordinates are tested against the acquired graph.
  T=[[sum(1<<(j^v)for j in range(8) if x>>j&1)for x in range(256)]for v in range(8)]
@@ -55,9 +55,13 @@ def search(D,c,B):
   print('shifts',dict(shifts))
   assert all(not B(x,y) or B(m[x],m[y])for x,y in combinations(X,2))
   assert all(m[f[x]]==f[m[x]]for f in G for x in X)
+ c,={x^m[x]for m in answers for x in X if m[x]!=x}
  assert sorted(answers)==sorted([list(range(256)),[x^(c if B(x,c)else 0)for x in range(256)]])
  save('search',dict(orbits=O,initial=initial,rounds=rounds,solutions=answers,nodes=visits))
  return answers
 def main():
- D,c,B=load();search(D,c,B)
+ # This is the first program in a fresh replay. No stored observations.
+ g,r=acquire()
+ save('rows',r)
+ search(dict(rows=r),lambda x,y:(r[x]&y).bit_count()%2)
 if __name__=='__main__':main()
