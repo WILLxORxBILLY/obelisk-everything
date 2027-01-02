@@ -807,6 +807,7 @@ Full text: `closure/minus/README.md`; page `closure/minus/atlas.html`; plate 24;
 - **Where it can be seen:** at once only in a start that joins three sides, or by asking the whole world (`links_have_none`). In two goes from five points on, if an answer lasts (`two_goes`, `goes.log`: 142 nets, all as step 26b says).
 - **Failed:** to force the branch from this. Left is an exchange: the start joins three sides, or an answer lasts.
 - **Supplied now:** not an outside view of the minus, only that an asking gives an answer.
+- **Settled by run 94:** an answer is an agreement, and a record that stays forces the branch.
 - **Next:** why does an asking give an answer?
 
 ## The weight on readers is forced: it stands or falls with the trace rule (Jan 2, framework session; hard problems 1 and 3)
@@ -820,3 +821,15 @@ Full text: `closure/weight/WEIGHT.md`; plate `closure/weight/PLATE-weight.svg`; 
 - **Each premise removed.** Decision 3 only for laws: the weight is free, and the trace rule goes back on the supplied list with it. A start not linked: one free weight between pieces. An endless start: no kept weight sums to one (`no_kept_probability_endless`); only shares.
 - **What it removes [mine]:** the one supplied item of hard problem 1 as the Lincoln session left it, and the measure row's "occurrence law for experienced events". The least gap stays open. Attack points are in `WEIGHT.md`, section 6.
 
+## Facts force the shape of the world: an answer is an agreement (Jan 2, Ellis session, run 94; hard problems 1 and 3)
+
+Full text: `closure/answer/README.md`; page `closure/answer/atlas.html`; plate 25; replay `closure/answer/replay.sh`. Builds on D7, F16, step 92, runs 85, 90 and 93, the older step 68 (`related/not-obelisk/Ties.md`), and the Lincoln session's rounds 52 and 54.
+- **The sharing theorem** (`Answer.as_many_as_sides`; any world, any number): made things, silent to each other, can share an answer that was open just when one made thing is other to all of them.
+- **A record that can be read and is still there needs a thing with three sides** (`a_record_needs_three_sides`). A world of links has none, whatever is made (`links_keep_no_record`).
+- **Two start things for each who shares** (`needs_room`), so the least start with a record has six (`six`): the six of runs 32 and 90, now with a reason.
+- **Places in two directions: any number of readers** (`any_number`; G21, 26 judgments).
+- **Nearly every start has records:** drawn blindly, 96 % at eight start things, 99.8 % at ten (`generic.log`); the share without goes to nothing (by blocks of six, by hand).
+- **Did one answer come?** Whoever reaches all who share can tell that none did; whoever leaves one out finds all as if one had (`as_if_answered`, `only_who_reaches_all`). Which one is no fact (`which_is_no_fact`).
+- **One demand for four supplied lines** (an asking gives an answer; somebody reads; the start branches; it has room): something open can be written down, read by any number, and is still there. It is D7's `recover`, asked inside the world. That "inside" is my step, and the place to attack.
+- **Open:** a weight on the ways; which start ours is; whether all who share agree on what happened (step 406).
+- **Next:** do all who share also agree on what happened?
