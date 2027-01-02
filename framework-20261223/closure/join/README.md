@@ -1,4 +1,4 @@
-# Joined records make a net of three directions, and what these are is open
+# Joined records make a net: the history of what was written at places
 
 Agent-written, Jan 2, 2027. Ellis session, run 109, by the Obelisk algorithm. No Python. For hard problem 3 (the measure and the geometry). Billy's choice, as the framework session passed it on: "Join the records".
 
@@ -129,7 +129,26 @@ The Pusey session sees three ways out: two facts may join the same two kinds if 
 - *Kept.* Each record is written once. Then the net is a history that grows, with two directions of places and one of time.
 - *Written over.* Records are written again on the same facts. Then the net stays, all three may be of space, and time is a count beside it. To be shown: that the facts which stand at one moment have this pattern.
 
-By run 103 a world holds only if what is written is kept, and by run 104 it then needs new room without end. **So my own earlier runs speak for the first reading.** But then the ties are of two sorts, and nothing forces four kinds. With finite room facts must be written over, and then the second is possible. **Where to press** (Finster session): can a law tell before from after at all? If nothing compares differently with the two sorts of ties, they are alike.
+By run 103 a world holds only if what is written is kept, and by run 104 it then needs new room without end. **So my own earlier runs speak for the first reading.** But then the ties are of two sorts, and nothing forces four kinds. With finite room facts must be written over, and then the second is possible. **Can a law tell the two sorts of ties apart?** The Lincoln session says yes, since they are not of one kind: the one is an act, and the other a fact. A law then tells *across* from *along*, but not which way is before. So in the weave ties are of two sorts, and nothing forces four kinds there.
+
+### Two nets, two jobs
+
+*This is where it stands at the end of the day. The name and the proposal are the Finster session's.*
+
+The Pusey session has found a record that one place keeps by itself (step 618). In a net of places with straight ways its three sides go straight through the place, one along each direction. So it needs three directions at least. But **two such records that stand at one moment share no fact.** A fact "straight through" belongs to two places, and these have just one middle. So the ties of this run, which are facts that two records share, can not lie within one moment there.
+
+| | The net of places | The net of records (this run) |
+|---|---|---|
+| What it does | it stands, and is written over | it is the history of what was written there |
+| Its directions | of space. Three is the least in which a place can keep a record by itself (Pusey session) | those of the places, and time |
+| On a flat net of places | | four kinds, three directions: **two and one** |
+| On places with three directions | | six kinds, three against three: **three and one** |
+
+**Then nothing is wrong with "two and one". It is the history on a flat net.** And the question "why three directions of space" belongs to the net of places, and not to this run.
+
+**How many places can keep a record at once? One in six.** Records at places just two steps apart get in each other's way, and no others. [Program: 10 for each side, in three directions] So of two places that keep a record at one moment, either they are neighbours, or they are three steps apart or more. A pair of neighbours then needs twelve places for itself. This is the most, and it is reached: number each place by x + 3y + 5z and count in twelves. All places with 0 and 1 can keep a record at once. [Program; the bound by hand, by the framework session too]
+
+What is open is the first column: why do places form a net with straight ways at all?
 
 ## 6. What is read into it
 
@@ -149,8 +168,8 @@ By run 103 a world holds only if what is written is kept, and by run 104 it then
 ## 8. Whose is what
 
 - **The Maldacena session:** the count of histories; that back is forth in the register, the closed world of 32 records, and so the correction of section 4.
-- **The Finster session:** the question whether facts are kept or written over (5b), and the withdrawal of its "one moment"; no strangers, and the count d(d − 1)/2; three neighbours on three axes; that one record does not grow; count by records; something that stays put; the six places as pairs of four facts.
-- **The Lincoln session:** every pair or none; rings last. **The Pusey session:** all of section 5a, and the net as places and moments (5b), which takes back what I had claimed for space; far is when; the writer as light between two charges; angles round rings.
+- **The Finster session:** two nets with two jobs, and that records at one moment share no fact (5b); the question whether facts are kept or written over (5b), and the withdrawal of its "one moment"; no strangers, and the count d(d − 1)/2; three neighbours on three axes; that one record does not grow; count by records; something that stays put; the six places as pairs of four facts.
+- **The Lincoln session:** every pair or none; rings last. **The Pusey session:** all of section 5a, the record at one place, and the net as places and moments (5b), which takes back what I had claimed for space; far is when; the writer as light between two charges; angles round rings.
 - **Known:** the net (F. Laves; H. S. M. Coxeter, 1955; T. Sunada, 2008). Things that go on it: M. Hermanns and S. Trebst, Phys. Rev. B 89, 235102 (2014), named by the Pusey session. That unrolling a pattern gives a space with as many directions as it has rings: see J. Baez, [Topological crystals](https://arxiv.org/abs/1607.07748), and his page on the [Laves graph](https://blogs.ams.org/visualinsight/2016/10/15/laves-graph/). I have read search excerpts of both.
 - **New here, as far as I know:** that joined records are such a net, since a record has three sides; that twins rule out two kinds; that odd rings of made facts can not close.
 
@@ -162,7 +181,7 @@ Ellis asks how the many small things join into one world that has a shape as a w
 
 - **Kinds.** Why should the net look alike everywhere, so that there are kinds at all?
 - **Forth and back.** What gives a fact a direction? Without it there is no large space.
-- **Before and after.** Can a law tell them apart? If so, ties are of two sorts, and the number of directions of places is free. Then what makes it three?
+- **The places.** Why do they form a net with straight ways? And why should a place keep its record by itself?
 - **The hand.** Left or right: who picks it?
 - **The new.** How do new records come in, and where? (Run 104)
 
