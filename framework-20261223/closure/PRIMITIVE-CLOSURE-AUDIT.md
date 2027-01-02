@@ -1970,5 +1970,16 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   w needs no name; r or w + r needs one bit", and "nothing for the law to pick; the record marks one axis" [the record-line facts
   checked here by hand]. **Maldacena:** no 3 + 1 in its steps, and on Pusey's 470 against its step 236, first reading: the same place
   (one number per cycle) but not one by parity, since 470's number mod 2 is fixed by the ring's length while 236's bit is free.
+  **Lincoln** (exhaustive count there, not audited; Pretzel checked in OpenAlex: "On reorienting graphs by pushing down maximal
+  vertices", Order 3, 1986): twins side by side is forced, since swapping the twins reverses each twin-ring and the symmetry law keeps
+  only the one class with every twin-ring's number 0, which holds every side-by-side order (E6 with each thing doubled: 1 of 1, 1 of
+  3, 1 of 7; 6 of 6); so doubling brings rings but no new free fact; and the 15 record lines fall 3 through each point, so each of the
+  five is the time of 3 records, the 3 pairings of the other four, one per space axis. **Finster** (`NoArrow.lean`, not pushed)
+  withdraws FIFTEEN's "One time needs a before and an after" as too strong: if the table turns along when a way is turned round, the
+  facts are the sizes and one sign per ring of three (`ring_fact`); with equal nonzero sizes and all rings of three alike the table is
+  one number after turning (`one_number`), and the square of a step is one of one kind and the rest of the other (`one_and_rest`);
+  all 64 sign tables on four ways: 16 with rings alike, each 1 + 3, and 48 not, each 2 + 2; so time has no arrow from here, and what
+  is put in is that "other" has a size at all. Finster confirms in 4 × 4 matrices that the minus is the kept J ("a better ground than
+  mine").
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
