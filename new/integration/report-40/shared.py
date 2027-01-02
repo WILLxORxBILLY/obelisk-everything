@@ -63,6 +63,7 @@ def check(a,b,p,ok,t,v):
     unit=int(row[0,0])
     floor=int(-np.max(row[ok & ~p]))
     assert floor>0 and 5*unit<312*floor
+    assert 9*(v[-2]+v[-1])<=floor
     # If every comparison were dropped the strict test would fail.
     assert np.any(ok & ~p)
     return dict(floor=floor,unit=unit,cells=int(ok.sum()),terms=sum(i>0 for i in v))

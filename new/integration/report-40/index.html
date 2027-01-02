@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can five qubits recover two writes? • Obelisk 40</title>
+<style>
+*{box-sizing:border-box}body{background:#e2e8e8;margin:0;font:16px/1.48 system-ui,sans-serif;color:#152c3a;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto}article{background:#fcfcfa; padding:clamp(16px,4vw,48px);margin:18px 0;box-shadow:0 3px 16px #20384012}
+h1{font-size:clamp(28px,3.7vw,45px);line-height:1.07;letter-spacing:-.04em;max-width:960px;margin:13px 0}p{max-width:900px;margin:10px 0 18px}b{color:#075a58}.k,nav,label{font:bold 13px/1.5 ui-monospace,monospace;color:#126662;letter-spacing:.03em}
+nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:16px 0 0}a{color:inherit}
+.box{background:#eaf2f1;padding:18px 22px;border-top:3px solid #08776c}h2{font-size:20px;letter-spacing:-.025em;margin:0 0 9px}
+.row{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:center}.ctrl{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:14px 0}
+button,select,input{accent-color:#00776b;font:600 15px system-ui;background:white;color:#183545;border:1px solid #97adad;padding:9px;border-radius:4px;max-width:100%;cursor:pointer}
+button{background:#133547;color:white}svg{width:100%;display:block}svg text{font:14px system-ui;fill:#19384a}svg .tiny{font:12px monospace}svg .val{font:bold 17px system-ui}
+.fact{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d2e0df;margin:15px 0}
+.fact div{padding:15px;background:#eef3f3;font-size:14px}.fact b{font-size:clamp(24px,3vw,35px);line-height:1.1;display:block;margin-bottom:5px}
+footer{margin-top:20px;padding-top:13px;border-top:1px solid #bdcece;font-size:14px;color:#425967}
+.warn{color:#993d23}.notice{padding:14px;background:#153446;color:#f4f8f7}
+@media(max-width:790px){.row{grid-template-columns:1fr;gap:12px}.fact{grid-template-columns:1fr}.fact div{padding:9px}.fact b{display:inline-block;margin-right:15px}.box{padding:13px}.ctrl{gap:8px}article{margin:10px 0}nav{font-size:12px}svg text{font-size:15px}}
+svg .sm{font:13px monospace}button.on{background:#097a70}button:focus-visible{outline:4px solid #d88d44}.wide{overflow-wrap:anywhere;font:14px/1.4 monospace}details{margin:14px 0}summary{cursor:pointer;font-weight:600}input[type=range]{width:140px}
+input[type=range]{width:190px}h1{line-height:1.1}
+.hero{background:#113347;color:#f6faf9;padding:32px clamp(16px,4vw,48px);margin:18px 0 0}
+.hero p{color:#bedbdc}.hero .k{color:#72dec5}
+@media print{article{break-inside:avoid}nav{display:none}}
+svg text.light{fill:white;font-weight:bold}svg text.val{font-size:16px}
+[aria-live]{min-height:42px}.ctrl output{font-weight:bold}svg text.sm{font-size:14px}
+</style><body><main>
+<header class=hero><div class=k>OBELISK &nbsp; / &nbsp; INTEGRATION 40 &nbsp; / &nbsp; TWO WRITES</div>
+<h1>What the full Gram forces</h1><p>The 256-column test couples the sent and retained responses. Explore a sharp failed construction, the information any five-qubit solution must keep, and the point at which the scalar test breaks down. Feasibility remains open.</p></header>
+<nav><a href="#gram">01 Joint loss</a><a href="#map">02 Fourier tables</a><a href="#law">03 Resources</a><a href="#zero">04 Geometry</a><a href="#native">05 Force</a><a href="#shared">06 Shared bit</a></nav>
+<article id=gram><div class=k>01 &nbsp; / &nbsp; THE OCTONION EXPERIMENT &nbsp; · &nbsp; §40.4</div>
+<h1>One missing reading can reverse the ranking</h1><p>All nine arrays satisfy the two separate tests and the real product marginal. The global Gram needs zero loss. Compare its actual squared error with the lower bound obtained from joint signs alone.</p>
+<div class=row><div id=plot></div><div><div class=ctrl><label for=n>Phases equal to i</label><input type=range id=n min=0 max=8 value=4><output id=nv></output></div>
+<div class=box id=loss aria-live=polite></div><p>Blue dots give ‖V*V − I‖². Orange shows the nonnegative lower bound from sign energy. Equality holds at the center.</p></div></div>
+<footer>Each join has four 8 × 8 blocks and a common eight-dimensional remainder. Defects and exchange weights are calculated with exact matrix entries.</footer></article>
+<article id=map><div class=k>02 &nbsp; / &nbsp; THE SCALAR RELAXATION &nbsp; · &nbsp; §40.3</div>
+<h1>Every coefficient passes. The sender fails.</h1><p>One transform pairs the two responses. Each entry below is a mean squared coefficient per word in its class. Local classes contain 1 identity, 135 nonidentity symmetric and 120 skew words.</p>
+<div class=row><div id=table></div><div><div class=ctrl><button id=lo>16 levels</button><button id=hi>32 levels</button></div>
+<div class=box id=trial aria-live=polite></div><p>Both tables pass the Fourier, sign and positivity tests. The transformation is checked on all 65,536 labels before the final class comparison.</p></div></div>
+<footer>These exact trial values describe a relaxation. No preparation, private seed or coherent encoder is inferred from them.</footer></article>
+<article id=law><div class=k>03 &nbsp; / &nbsp; NECESSARY PRICES &nbsp; · &nbsp; §§40.1–3, 5</div>
+<h1>The response must spread</h1><p>The 14,400 joint skew questions cannot all disappear. The sign game uses equally likely normalized projectors on opposite answers. The observer gets only the retained system.</p>
+<div class=row><div id=prices></div><div><div class=ctrl><label for=q>Actual message</label><select id=q></select></div>
+<div class=box id=price aria-live=polite></div><p>Span counts independent binary labels. Rank measures a linear response map. Actual message support counts complex dimensions.</p></div></div>
+<footer>The lower bound on span uses divisibility of active message sectors. A padded dimension can change without changing any of these sector costs.</footer></article>
+<article id=zero><div class=k>04 &nbsp; / &nbsp; THE COMMON PLANE &nbsp; · &nbsp; §40.2</div>
+<h1>Seven bits force a plane. Six can fail.</h1><p>Rows separate the seventh bit of the native example. Each square labels one of 128 words. Nonzero common zeros appear in teal. A plane requires three of them of the form u, v and u ⊕ v.</p>
+<div class=row><div id=geom></div><div><div class=ctrl><button id=six>Six bits</button><button id=seven>Seven bits</button></div>
+<div class=box id=plane aria-live=polite></div><p>Across all 255 hyperplanes of the extended eight-space, the histogram counts how many common planes are available. The general proof is independent of this fixture.</p></div></div>
+<footer>Four equally weighted character restrictions give a bound of 32 on the normalized retained sum in a seven-space. Averaging forces at least 3/254 of the total outside any eight-space.</footer></article>
+<article id=native><div class=k>05 &nbsp; / &nbsp; NATIVE RECORD REPAIR &nbsp; · &nbsp; §40.5</div>
+<h1>Which reading lost the answer?</h1><p>Group the 128 cases by their available record. Teal counts simultaneous charge zeros. Orange counts the other cases. Any mixed row leaves both answers possible.</p>
+<div class=row><div id=bar></div><div><div class=ctrl><button id=only>Total sign</button><button id=both>Add first charge</button></div>
+<div id=answer class=box aria-live=polite></div><p>One additional binary charge suffices. The collision rules out every repair computed solely from the old record.</p></div></div>
+<footer>F8 charge • F9 change • other • covers • derive • force. The source comparison has no authority to add a physical branch or a free measurement.</footer></article>
+<article id=shared><div class=k>06 &nbsp; / &nbsp; THE NINE-SPACE EXCLUSION &nbsp; · &nbsp; §40.1B</div>
+<h1>One shared bit cuts off the last cases</h1><p>Each dot bounds the total normalized response of a candidate nine-space. A five-qubit isometry needs at least 64. The first three comparisons use kernel membership alone. The other fourteen also force a single bit to agree between slots.</p>
+<div class=row><div id=dots></div><div><div class=ctrl><label for=caseid>Restriction</label><select id=caseid></select></div><div class=box id=cert aria-live=polite></div><p>X and Y are three-dimensional kernels with a singular or skew radical. L is a skew line. The mask specifies a binary dot product in the second projection.</p></div></div><footer>Caps are rounded upward. The proofs compare integers on all 44,733 allowed cells. Remaining senders require at least ten binary dimensions of retained response.</footer></article>
+</main><script>const data={"direct": [{"defect": 0, "n": null, "name": "quaternion", "signed": "1", "values": ["64", "4", "384", "576"]}, {"defect": 448, "n": 0, "name": "octets", "signed": "-3/4", "values": ["32", "8", "280", "896"]}, {"defect": 336, "n": 1, "name": "octets", "signed": "-19/16", "values": ["32", "8", "266", "840"]}, {"defect": 256, "n": 2, "name": "octets", "signed": "-3/2", "values": ["32", "8", "256", "800"]}, {"defect": 208, "n": 3, "name": "octets", "signed": "-27/16", "values": ["32", "8", "250", "776"]}, {"defect": 192, "n": 4, "name": "octets", "signed": "-7/4", "values": ["32", "8", "248", "768"]}, {"defect": 208, "n": 5, "name": "octets", "signed": "-27/16", "values": ["32", "8", "250", "776"]}, {"defect": 256, "n": 6, "name": "octets", "signed": "-3/2", "values": ["32", "8", "256", "800"]}, {"defect": 336, "n": 7, "name": "octets", "signed": "-19/16", "values": ["32", "8", "266", "840"]}, {"defect": 448, "n": 8, "name": "octets", "signed": "-3/4", "values": ["32", "8", "280", "896"]}], "force": {"U": [1, 2, 6, 33], "X": [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [1, 1], [2, 1], [3, 1], [0, 2], [1, 2], [2, 2], [3, 2], [0, 3], [1, 3], [2, 3], [3, 3], [0, 6], [1, 6], [2, 6], [3, 6], [0, 7], [1, 7], [2, 7], [3, 7], [0, 4], [1, 4], [2, 4], [3, 4], [0, 5], [1, 5], [2, 5], [3, 5], [0, 33], [1, 33], [2, 33], [3, 33], [0, 32], [1, 32], [2, 32], [3, 32], [0, 35], [1, 35], [2, 35], [3, 35], [0, 34], [1, 34], [2, 34], [3, 34], [0, 39], [1, 39], [2, 39], [3, 39], [0, 38], [1, 38], [2, 38], [3, 38], [0, 37], [1, 37], [2, 37], [3, 37], [0, 36], [1, 36], [2, 36], [3, 36], [6, 0], [7, 0], [4, 0], [5, 0], [6, 1], [7, 1], [4, 1], [5, 1], [6, 2], [7, 2], [4, 2], [5, 2], [6, 3], [7, 3], [4, 3], [5, 3], [6, 6], [7, 6], [4, 6], [5, 6], [6, 7], [7, 7], [4, 7], [5, 7], [6, 4], [7, 4], [4, 4], [5, 4], [6, 5], [7, 5], [4, 5], [5, 5], [6, 33], [7, 33], [4, 33], [5, 33], [6, 32], [7, 32], [4, 32], [5, 32], [6, 35], [7, 35], [4, 35], [5, 35], [6, 34], [7, 34], [4, 34], [5, 34], [6, 39], [7, 39], [4, 39], [5, 39], [6, 38], [7, 38], [4, 38], [5, 38], [6, 37], [7, 37], [4, 37], [5, 37], [6, 36], [7, 36], [4, 36], [5, 36]], "checks": [{"heads": {"covers": 2, "derive": 2, "force": 4}, "isolated": [0, 1, 2, 3, 4, 5, 6, 7], "sha256": "ddef1ab3f43502977d6825829cecd3f7f5c5198255ab3ba5aa680c1f103bc1b6", "total": 8}, {"heads": {"covers": 5}, "isolated": [0, 1, 2, 3, 4], "sha256": "b9b60ac6210f22aa300f5ade06766c7fce0818b9f9e92862d15088d4fa5c0f9f", "total": 5}], "counts": [15, 15, 15, 15, 9, 9, 9, 15, 9, 9, 9, 15, 9, 9, 9, 5, 3, 3, 3, 15, 9, 9, 9, 15, 9, 9, 9, 15, 9, 9, 9, 5, 3, 3, 3, 15, 9, 9, 9, 15, 9, 9, 9, 15, 9, 9, 9, 15, 9, 9, 9, 5, 3, 3, 3, 5, 3, 3, 3, 5, 3, 3, 3, 5, 15, 15, 15, 3, 9, 9, 9, 3, 9, 9, 9, 3, 9, 9, 9, 1, 3, 3, 3, 3, 9, 9, 9, 3, 9, 9, 9, 3, 9, 9, 9, 1, 3, 3, 3, 3, 9, 9, 9, 3, 9, 9, 9, 3, 9, 9, 9, 3, 9, 9, 9, 1, 3, 3, 3, 1, 3, 3, 3, 1, 3, 3, 3, 5, 15, 15, 15, 3, 9, 9, 9, 3, 9, 9, 9, 3, 9, 9, 9, 1, 3, 3, 3, 3, 9, 9, 9, 3, 9, 9, 9, 3, 9, 9, 9, 1, 3, 3, 3, 3, 9, 9, 9, 3, 9, 9, 9, 3, 9, 9, 9, 3, 9, 9, 9, 1, 3, 3, 3, 1, 3, 3, 3, 1, 3, 3, 3, 15, 5, 5, 5, 9, 3, 3, 3, 9, 3, 3, 3, 9, 3, 3, 3, 3, 1, 1, 1, 9, 3, 3, 3, 9, 3, 3, 3, 9, 3, 3, 3, 3, 1, 1, 1, 9, 3, 3, 3, 9, 3, 3, 3, 9, 3, 3, 3, 9, 3, 3, 3, 3, 1, 1, 1, 3, 1, 1, 1, 3, 1, 1, 1], "labels": [0, 2, 2, 2, 1, 3, 3, 3, 1, 3, 3, 3, 1, 3, 3, 3, 0, 2, 2, 2, 1, 3, 3, 3, 1, 3, 3, 3, 1, 3, 3, 3, 0, 2, 2, 2, 1, 3, 3, 3, 1, 3, 3, 3, 1, 3, 3, 3, 1, 3, 3, 3, 0, 2, 2, 2, 0, 2, 2, 2, 0, 2, 2, 2, 0, 2, 2, 2, 1, 3, 3, 3, 1, 3, 3, 3, 1, 3, 3, 3, 0, 2, 2, 2, 1, 3, 3, 3, 1, 3, 3, 3, 1, 3, 3, 3, 0, 2, 2, 2, 1, 3, 3, 3, 1, 3, 3, 3, 1, 3, 3, 3, 1, 3, 3, 3, 0, 2, 2, 2, 0, 2, 2, 2, 0, 2, 2, 2], "plane": [16, 64, 80], "planes": [[16, 64, 80], [32, 64, 96], [52, 64, 116], [56, 64, 120], [60, 64, 124]], "sixfail": [64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127], "twin": [0, 5], "zeros": [16, 32, 52, 56, 60, 64, 80, 96, 116, 120, 124, 128, 144, 160, 180, 184, 188, 193, 194, 195, 209, 210, 211, 225, 226, 227, 245, 246, 247, 249, 250, 251, 253, 254, 255]}, "rates": {"rows": [{"cap": "2877137/131072", "cases": [[0, 0, 1], [1, 1, 1], [2, 0, 2], [2, 2, 1], [3, 1, 2], [3, 3, 1], [4, 2, 2], [4, 4, 1], [5, 3, 2]], "count": 51, "error": "439/8192", "h": 11, "joint": "14382/13", "jr": 43, "local": "3183/26", "lr": 5, "q": 26}, {"cap": "48623985/2097152", "cases": [[0, 0, 1], [1, 1, 1], [2, 2, 1], [3, 3, 1], [4, 4, 1]], "count": 46, "error": "1639/32768", "h": 12, "joint": "28583/27", "jr": 40, "local": "12191/108", "lr": 5, "q": 27}, {"cap": "201793/8192", "cases": [[0, 0, 1], [1, 1, 1], [2, 0, 2], [2, 2, 1], [3, 1, 2], [3, 3, 1], [4, 0, 4], [4, 2, 2], [4, 4, 1], [5, 1, 4], [5, 3, 2], [6, 2, 4]], "count": 42, "error": "95/2048", "h": 10, "joint": "7100/7", "jr": 37, "local": "727/7", "lr": 4, "q": 28}, {"cap": "55134545/2097152", "cases": [[0, 0, 1], [1, 1, 1], [2, 2, 1], [3, 3, 1], [4, 4, 1]], "count": 38, "error": "1399/32768", "h": 12, "joint": "28215/29", "jr": 34, "local": "11055/116", "lr": 4, "q": 29}, {"cap": "3569409/131072", "cases": [[0, 0, 1], [1, 1, 1], [2, 0, 2], [2, 2, 1], [3, 1, 2], [3, 3, 1], [4, 2, 2], [4, 4, 1], [5, 3, 2]], "count": 35, "error": "319/8192", "h": 11, "joint": "14014/15", "jr": 32, "local": "523/6", "lr": 3, "q": 30}, {"cap": "58317313/2097152", "cases": [[0, 0, 1], [1, 1, 1], [2, 2, 1], [3, 3, 1], [4, 4, 1]], "count": 33, "error": "1151/32768", "h": 12, "joint": "27839/31", "jr": 29, "local": "9847/124", "lr": 3, "q": 31}, {"cap": "57/2", "cases": [[0, 0, 1], [1, 1, 1], [2, 0, 2], [2, 2, 1], [3, 1, 2], [3, 3, 1], [4, 0, 4], [4, 2, 2], [4, 4, 1], [5, 1, 4], [5, 3, 2], [5, 5, 1], [6, 0, 8], [6, 2, 4], [6, 4, 2]], "count": 31, "error": "1/32", "h": 10, "joint": "864", "jr": 27, "local": "72", "lr": 3, "q": 32}], "transform": [[1, 135, 120], [1, 7, -8], [1, -9, 8]], "trials": [{"den": 900, "m": [["16", "0", "67/60"], ["0", "0", "53/900"], ["67/60", "53/900", "119/900"]], "p": [["16", "0", "67/60"], ["0", "0", "53/900"], ["67/60", "53/900", "119/900"]], "q": 16}, {"den": 150, "m": [["8", "0", "1/2"], ["0", "8/75", "19/150"], ["1/2", "19/150", "7/50"]], "p": [["32", "0", "3/10"], ["0", "0", "1/30"], ["3/10", "1/30", "3/50"]], "q": 32}]}, "shared": [{"cells": 11773, "ell": 0, "floor": 999999646, "left": "L", "n": 8, "right": "X", "terms": 2935, "unit": 59800000114}, {"cells": 11825, "ell": 0, "floor": 999999999, "left": "L", "n": 8, "right": "Y", "terms": 2264, "unit": 56333333727}, {"cells": 2609, "ell": 0, "floor": 999999868, "left": "Y", "n": 6, "right": "Y", "terms": 1027, "unit": 57094162116}, {"cells": 1305, "ell": 8, "floor": 999999980, "left": "X", "n": 6, "right": "X", "terms": 365, "unit": 52333333420}, {"cells": 1305, "ell": 16, "floor": 999999974, "left": "X", "n": 6, "right": "X", "terms": 606, "unit": 62255813998}, {"cells": 1305, "ell": 24, "floor": 999999974, "left": "X", "n": 6, "right": "X", "terms": 606, "unit": 62255813998}, {"cells": 1305, "ell": 32, "floor": 999999974, "left": "X", "n": 6, "right": "X", "terms": 606, "unit": 62255813998}, {"cells": 1305, "ell": 40, "floor": 999999974, "left": "X", "n": 6, "right": "X", "terms": 606, "unit": 62255813998}, {"cells": 1329, "ell": 48, "floor": 999999977, "left": "X", "n": 6, "right": "X", "terms": 622, "unit": 61315789455}, {"cells": 1329, "ell": 56, "floor": 999999977, "left": "X", "n": 6, "right": "X", "terms": 622, "unit": 61315789455}, {"cells": 1345, "ell": 2, "floor": 999999948, "left": "X", "n": 6, "right": "Y", "terms": 499, "unit": 55275862168}, {"cells": 1321, "ell": 16, "floor": 999999915, "left": "X", "n": 6, "right": "Y", "terms": 686, "unit": 56302325517}, {"cells": 1345, "ell": 18, "floor": 999999998, "left": "X", "n": 6, "right": "Y", "terms": 608, "unit": 55216216162}, {"cells": 1321, "ell": 32, "floor": 999999915, "left": "X", "n": 6, "right": "Y", "terms": 686, "unit": 56302325517}, {"cells": 1345, "ell": 34, "floor": 999999998, "left": "X", "n": 6, "right": "Y", "terms": 608, "unit": 55216216162}, {"cells": 1345, "ell": 48, "floor": 999999998, "left": "X", "n": 6, "right": "Y", "terms": 608, "unit": 55216216162}, {"cells": 1321, "ell": 50, "floor": 999999915, "left": "X", "n": 6, "right": "Y", "terms": 686, "unit": 56302325517}]};
+const $=id=>document.getElementById(id), put=(id,s)=>$(id).innerHTML=s
+const on=(ids,k)=>ids.forEach((id,i)=>$(id).classList.toggle("on",i===k))
+const red='#b84421',teal='#08776c',navy='#19394d',gray='#e2e9ea'
+const svg=(h,s)=>'<svg viewBox="0 0 580 '+h+'" role="img">'+s+'</svg>'
+const text=(x,y,t,a='start',c='')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" class="'+c+'">'+t+'</text>'
+const line=(x,y,u,v,c=gray,w=1)=>'<path d="M'+x+','+y+'L'+u+','+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'
+const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const range=(n,start=0)=>Array.from({length:n},(_,i)=>i+start)
+const gold='#c48525',blue='#416ca3',pale='#b2dcd2'
+function loss(){
+ let k=+$('n').value, p=text(10,20,'Squared loss','start','val'),y=x=>282-x*.51
+ for(let v=0;v<=448;v+=64)p+=line(45,y(v),566,y(v))+text(37,y(v)+5,v,'end','sm')
+ for(let a of data.direct.slice(1)){
+  let x=62+60*a.n,d=a.defect,h=Math.max(0,2*(864-Number(a.values[3])))
+  if(a.n===k)p+=rect(x-19,34,38,264,'#08776c20')
+  p+=line(x,y(d),x,y(h),navy,2)+dot(x,y(d),8,blue)+dot(x,y(h),5,red)+text(x,319,a.n,'middle','sm')
+ }
+ $('nv').value=k
+ let b=data.direct[k+1],a=2*(864-Number(b.values[3]))
+ put('plot',svg(360,p+text(310,350,'Phases i per join','middle')))
+ put('loss','<h2>Gram loss '+b.defect+'</h2>Joint energy '+b.values[3]+' • signed return '+b.signed+'<br>Exact split <b>'+a+' + '+(b.defect-a)+'</b> including the symmetric exchange term.<br>'+(a===b.defect?'The sign bound is tight.':a<0?'Signs alone give only zero.':'Signs alone miss part of the loss.'))
+}
+$('n').oninput=loss;loss()
+function trial(k){
+ on(['lo','hi'],k);let p='',v=data.rates.trials[k],cls=['I','S','K']
+ for(let b of [0,1]){
+  let x=b*288+39,arr=b?v.m:v.p
+  p+=text(x+115,22,b?'Sent':'Retained','middle','val')
+  for(let i=0;i<3;i++){
+   p+=text(x+39+i*80,58,cls[i],'middle','val')+text(x-14,104+i*66,cls[i],'middle','val')
+   for(let j=0;j<3;j++){
+    let z=arr[i][j],y=68+66*i,u=x+80*j
+    p+=rect(u,y,77,63,z==='0'?gray:i+j===0?navy:b?blue:teal)+text(u+38,y+37,z,'middle',z==='0'?'sm':'light')
+   }
+  }
+ }
+ put('table',svg(312,p+text(289,295,'I identity   /   S symmetric   /   K skew','middle','sm')))
+ put('trial',k?'<h2>Rejected by four copies</h2>The local price is exactly 72. A physical sender at this budget requires more than 72.010.':'<h2>Rejected by dimension</h2>The scalar threshold is 16, below the independent 26-level lower bound.')
+}
+$('lo').onclick=()=>trial(0);$('hi').onclick=()=>trial(1);trial(1)
+const rows=data.rates.rows
+put('q',rows.map(a=>'<option>'+a.q+'</option>').join(''));$('q').value='32'
+function law(){
+ let q=+$('q').value,a=rows[q-26],p=text(12,20,'Lower counts by actual message size','start','val')
+ for(let [i,v]of rows.entries()){
+  let x=42+74*i
+  if(v.q===q)p+=rect(x-18,32,72,254,'#08776c18')
+  for(let [j,key]of ['h','lr','jr','count'].entries()){
+   let n=v[key],h=3.8*n
+   p+=rect(x+j*13,250-h,11,h,[navy,gold,teal,blue][j])+text(x+j*13+5,245-h,n,'middle','tiny')
+  }
+  p+=text(x+25,277,v.q,'middle','val')
+ }
+ ;['Binary span','Local rank','Joint rank','Joint words'].forEach((z,i)=>p+=rect(17+i*142,307,12,12,[navy,gold,teal,blue][i])+text(33+i*142,318,z,'start','tiny'))
+ put('prices',svg(340,p))
+ put('price','<h2>At least '+a.count+' joint words</h2>Binary span ≥ '+a.h+' • local rank ≥ '+a.lr+' • joint rank ≥ '+a.jr+'<br>Every joint sign has error ≥ <b>'+a.error+'</b>.')
+}
+$('q').onchange=law;law()
+function geo(k){
+ on(['six','seven'],k)
+ let p=text(10,20,'Addresses 0–63 and 64–127','start','val'),f=data.force
+ f.labels.forEach((v,i)=>{
+  let x=12+(i%16)*35,y=38+Math.floor(i/16)*23+(i>=64?10:0)
+  let c=i>=64&&!k?'#f4f4f3':i===0?navy:v?gray:k&&f.plane.includes(i)?red:teal
+  p+=rect(x,y,32,20,c)
+  if(!v&&(k||i<64))p+=text(x+16,y+15,i,'middle','light')
+ })
+ p+=text(14,271,'Hyperplanes by number of common planes','start','sm')
+ ;[1,3,5,9,15].forEach((n,j)=>{
+  let a=f.counts.filter(x=>x===n).length,x=30+j*109
+  p+=rect(x,357-a*.6,64,a*.6,blue)+text(x+32,350-a*.6,a,'middle','sm')+text(x+32,379,n,'middle','val')
+ })
+ put('geom',svg(391,p))
+ put('plane',k?'<h2>Five planes</h2>First witness in orange<br><b>16 ⊕ 64 = 80</b>. All three nonzero words vanish on both readings.':'<h2>No plane</h2>Five nonzero common zeros survive. Every sum of two distinct survivors fails a charge test.')
+}
+$('six').onclick=()=>geo(0);$('seven').onclick=()=>geo(1);geo(1)
+function answer(k){
+ on(['only','both'],k)
+ let p=text(12,22,'Cases per record','start','val')
+ for(let j=0;j<(k?4:2);j++){
+  let l=data.force.labels.filter(z=>((z>>1)^(z&1))+(k?z&2:0)===j),a=l.filter(v=>!v).length,b=l.length-a,y=49+55*j
+  p+=text(39,y+24,k?((j&1)+' · '+(j>>1)):j,'middle','val')+rect(83,y,5*a,34,teal)+rect(83+5*a,y,b*5,34,red)+text(93+l.length*5,y+23,a+' / '+b,'start','sm')
+ }
+ put('bar',svg(315,p+text(15,286,k?'Total · first charge':'Total charge','start','sm')+text(556,286,'Joint zero / other','end','sm')))
+ put('answer',k?'<h2>Determined</h2>Every record value forces a single answer.':'<h2>0 and 5 collide</h2>Both have total charge zero. Their joint zero answers are opposite.')
+}
+$('only').onclick=()=>answer(0);$('both').onclick=()=>answer(1);answer(0)
+const names=a=>a.left+a.right+(a.ell?' · mask '+a.ell:'')
+put('caseid',data.shared.map((a,i)=>'<option value="'+i+'">'+names(a)+'</option>').join(''))
+function shared(){
+ const k=+$('caseid').value,a=data.shared[k],y=n=>302-(n-46)*13.5
+ let p=text(13,24,'Normalized response cap','start','val')+text(561,44,'Required','end','val')
+ for(let h=48;h<=64;h+=4)p+=line(41,y(h),560,y(h),h===64?red:gray,h===64?2:1)+text(32,y(h)+5,h,'end','sm')
+ p+=rect(47+30*k,55,25,246,'#08776c18')
+ data.shared.forEach((b,i)=>{
+  let x=59+30*i,c=i===k?red:i<3?navy:i<10?blue:teal,h=1+b.unit/b.floor
+  p+=line(x,y(64),x,y(h),c,1.3)+dot(x,y(h),i===k?7:5,c)+text(x,318,b.ell||b.left+b.right,'middle','tiny')
+ })
+ put('dots',svg(360,p+text(235,349,'X X   /   mask','middle','sm')+text(448,349,'X Y   /   mask','middle','sm')))
+ let cap=Math.ceil(10000*(1+a.unit/a.floor))/10000
+ put('cert','<h2>Cap ≤ '+cap.toFixed(4)+' &lt; 64</h2>'+names(a)+' • '+a.cells+' allowed cells<br>Origin weight '+a.unit+'<br>Minimum penalty '+a.floor+'<br>'+a.terms+' positive dual coefficients')
+}
+$('caseid').value='4';$('caseid').onchange=shared;shared()
+</script></body></html>

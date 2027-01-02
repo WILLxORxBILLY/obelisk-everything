@@ -34,6 +34,8 @@ theorem clipped (h k y d s u : Int) (defect : d = 2*(128*k-h-128*u-y)+512*s)
 theorem noSeven (u a b : Int) (pos : u > 0) (need : a+b ≤ -52*u)
     (a7 : a ≥ -16*u) (b6 : b ≥ -32*u) : False := by omega
 theorem dualCap (m t : Int) (ok : 5*m < 312*t) (pos : t > 0) : m < 63*t := by omega
+theorem leakage (p o u : Int) (lo : 64*u ≤ p) (cap : 5*(p-o) ≤ 317*u + 5*o) :
+    3*p ≤ 640*o := by omega
 #print axioms clipped
 #print axioms repair
 end Integration40

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can five qubits recover two writes? • Obelisk 40</title>
+<style>
+*{box-sizing:border-box}body{background:#e2e8e8;margin:0;font:16px/1.48 system-ui,sans-serif;color:#152c3a;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto}article{background:#fcfcfa; padding:clamp(16px,4vw,48px);margin:18px 0;box-shadow:0 3px 16px #20384012}
+h1{font-size:clamp(28px,3.7vw,45px);line-height:1.07;letter-spacing:-.04em;max-width:960px;margin:13px 0}p{max-width:900px;margin:10px 0 18px}b{color:#075a58}.k,nav,label{font:bold 13px/1.5 ui-monospace,monospace;color:#126662;letter-spacing:.03em}
+nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:16px 0 0}a{color:inherit}
+.box{background:#eaf2f1;padding:18px 22px;border-top:3px solid #08776c}h2{font-size:20px;letter-spacing:-.025em;margin:0 0 9px}
+.row{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:center}.ctrl{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:14px 0}
+button,select,input{accent-color:#00776b;font:600 15px system-ui;background:white;color:#183545;border:1px solid #97adad;padding:9px;border-radius:4px;max-width:100%;cursor:pointer}
+button{background:#133547;color:white}svg{width:100%;display:block}svg text{font:14px system-ui;fill:#19384a}svg .tiny{font:12px monospace}svg .val{font:bold 17px system-ui}
+.fact{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d2e0df;margin:15px 0}
+.fact div{padding:15px;background:#eef3f3;font-size:14px}.fact b{font-size:clamp(24px,3vw,35px);line-height:1.1;display:block;margin-bottom:5px}
+footer{margin-top:20px;padding-top:13px;border-top:1px solid #bdcece;font-size:14px;color:#425967}
+.warn{color:#993d23}.notice{padding:14px;background:#153446;color:#f4f8f7}
+@media(max-width:790px){.row{grid-template-columns:1fr;gap:12px}.fact{grid-template-columns:1fr}.fact div{padding:9px}.fact b{display:inline-block;margin-right:15px}.box{padding:13px}.ctrl{gap:8px}article{margin:10px 0}nav{font-size:12px}svg text{font-size:15px}}
+svg .sm{font:13px monospace}button.on{background:#097a70}button:focus-visible{outline:4px solid #d88d44}.wide{overflow-wrap:anywhere;font:14px/1.4 monospace}details{margin:14px 0}summary{cursor:pointer;font-weight:600}input[type=range]{width:140px}
+input[type=range]{width:190px}h1{line-height:1.1}
+.hero{background:#113347;color:#f6faf9;padding:32px clamp(16px,4vw,48px);margin:18px 0 0}
+.hero p{color:#bedbdc}.hero .k{color:#72dec5}
+@media print{article{break-inside:avoid}nav{display:none}}
+svg text.light{fill:white;font-weight:bold}svg text.val{font-size:16px}
+[aria-live]{min-height:42px}.ctrl output{font-weight:bold}svg text.sm{font-size:14px}
+</style><body><main>
+<header class=hero><div class=k>OBELISK &nbsp; / &nbsp; INTEGRATION 40 &nbsp; / &nbsp; TWO WRITES</div>
+<h1>What the full Gram forces</h1><p>The 256-column test couples the sent and retained responses. Explore a sharp failed construction, the information any five-qubit solution must keep, and the point at which the scalar test breaks down. Feasibility remains open.</p></header>
+<nav><a href="#gram">01 Joint loss</a><a href="#map">02 Fourier tables</a><a href="#law">03 Resources</a><a href="#zero">04 Geometry</a><a href="#native">05 Force</a><a href="#shared">06 Shared bit</a></nav>
+<article id=gram><div class=k>01 &nbsp; / &nbsp; THE OCTONION EXPERIMENT &nbsp; · &nbsp; §40.4</div>
+<h1>One missing reading can reverse the ranking</h1><p>All nine arrays satisfy the two separate tests and the real product marginal. The global Gram needs zero loss. Compare its actual squared error with the lower bound obtained from joint signs alone.</p>
+<div class=row><div id=plot></div><div><div class=ctrl><label for=n>Phases equal to i</label><input type=range id=n min=0 max=8 value=4><output id=nv></output></div>
+<div class=box id=loss aria-live=polite></div><p>Blue dots give ‖V*V − I‖². Orange shows the nonnegative lower bound from sign energy. Equality holds at the center.</p></div></div>
+<footer>Each join has four 8 × 8 blocks and a common eight-dimensional remainder. Defects and exchange weights are calculated with exact matrix entries.</footer></article>
+<article id=map><div class=k>02 &nbsp; / &nbsp; THE SCALAR RELAXATION &nbsp; · &nbsp; §40.3</div>
+<h1>Every coefficient passes. The sender fails.</h1><p>One transform pairs the two responses. Each entry below is a mean squared coefficient per word in its class. Local classes contain 1 identity, 135 nonidentity symmetric and 120 skew words.</p>
+<div class=row><div id=table></div><div><div class=ctrl><button id=lo>16 levels</button><button id=hi>32 levels</button></div>
+<div class=box id=trial aria-live=polite></div><p>Both tables pass the Fourier, sign and positivity tests. The transformation is checked on all 65,536 labels before the final class comparison.</p></div></div>
+<footer>These exact trial values describe a relaxation. No preparation, private seed or coherent encoder is inferred from them.</footer></article>
+<article id=law><div class=k>03 &nbsp; / &nbsp; NECESSARY PRICES &nbsp; · &nbsp; §§40.1–3, 5</div>
+<h1>The response must spread</h1><p>The 14,400 joint skew questions cannot all disappear. The sign game uses equally likely normalized projectors on opposite answers. The observer gets only the retained system.</p>
+<div class=row><div id=prices></div><div><div class=ctrl><label for=q>Actual message</label><select id=q></select></div>
+<div class=box id=price aria-live=polite></div><p>Span counts independent binary labels. Rank measures a linear response map. Actual message support counts complex dimensions.</p></div></div>
+<footer>The lower bound on span uses divisibility of active message sectors. A padded dimension can change without changing any of these sector costs.</footer></article>
+<article id=zero><div class=k>04 &nbsp; / &nbsp; THE COMMON PLANE &nbsp; · &nbsp; §40.2</div>
+<h1>Seven bits force a plane. Six can fail.</h1><p>Rows separate the seventh bit of the native example. Each square labels one of 128 words. Nonzero common zeros appear in teal. A plane requires three of them of the form u, v and u ⊕ v.</p>
+<div class=row><div id=geom></div><div><div class=ctrl><button id=six>Six bits</button><button id=seven>Seven bits</button></div>
+<div class=box id=plane aria-live=polite></div><p>Across all 255 hyperplanes of the extended eight-space, the histogram counts how many common planes are available. The general proof is independent of this fixture.</p></div></div>
+<footer>Four equally weighted character restrictions give a bound of 32 on the normalized retained sum in a seven-space. Averaging forces at least 3/254 of the total outside any eight-space.</footer></article>
+<article id=native><div class=k>05 &nbsp; / &nbsp; NATIVE RECORD REPAIR &nbsp; · &nbsp; §40.5</div>
+<h1>Which reading lost the answer?</h1><p>Group the 128 cases by their available record. Teal counts simultaneous charge zeros. Orange counts the other cases. Any mixed row leaves both answers possible.</p>
+<div class=row><div id=bar></div><div><div class=ctrl><button id=only>Total sign</button><button id=both>Add first charge</button></div>
+<div id=answer class=box aria-live=polite></div><p>One additional binary charge suffices. The collision rules out every repair computed solely from the old record.</p></div></div>
+<footer>F8 charge • F9 change • other • covers • derive • force. The source comparison has no authority to add a physical branch or a free measurement.</footer></article>
+<article id=shared><div class=k>06 &nbsp; / &nbsp; THE NINE-SPACE EXCLUSION &nbsp; · &nbsp; §40.1B</div>
+<h1>One shared bit cuts off the last cases</h1><p>Each dot bounds the total normalized response of a candidate nine-space. A five-qubit isometry needs at least 64. The first three comparisons use kernel membership alone. The other fourteen also force a single bit to agree between slots.</p>
+<div class=row><div id=dots></div><div><div class=ctrl><label for=caseid>Restriction</label><select id=caseid></select></div><div class=box id=cert aria-live=polite></div><p>X and Y are three-dimensional kernels with a singular or skew radical. L is a skew line. The mask specifies a binary dot product in the second projection.</p></div></div><footer>Caps are rounded upward. The proofs compare integers on all 44,733 allowed cells. Remaining senders require at least ten binary dimensions of retained response.</footer></article>
+</main><script>const data=@@DATA@@;
+@@JS@@</script></body></html>
