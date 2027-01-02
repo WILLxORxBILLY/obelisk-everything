@@ -1158,6 +1158,30 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   the pick (402) now meet at one door: who reads, and what a reader holds. Nearest held: round 54 (`new/sure-of/`), a thing
   that does not know the start things is sure only of what went into it (`AuditSure.sure_without_the_start`), but a thing
   into which every start item went need not know that (`AuditInside.all_there_went_in`).
+- *Turok, Common_19_Weigh* (`0b8974148`, merged; rechecked here: 10 judgments satisfied, each refused when turned round alone,
+  `gen21.py` rebuilds it byte for byte; in run_all): step 390's "each thing acts as it weighs", as Ellis checked it by hand, in
+  the case where the part hangs on the thing acted on alone (t(u, v) = s(v)): the change stays nothing for every exchange
+  exactly when s is in proportion to p (22,491 cases of 2 to 4 things). Turok's stated limit: the rule and the form of the
+  change are taken from step 390 and Ellis's hand check, not derived from register acts.
+- *Pusey corrects step 374 in place after step 280 (staged, not pushed):* what the law sees is N and P together, and M alone
+  only for bodies that go alike; falling alike is shown for bodies at rest (a body that goes pulls a thing at rest with
+  N + P²/N); "each can be got from the other" is withdrawn (law to balanced is proved, the way back is not). Pusey rechecked
+  280 with an independent program: all 28 pulls as Maldacena gives them.
+- *What a reader holds (after 414 and run 92).* Lincoln: the start-fork E6 agrees with 414 and gives no way out. E6 tells the
+  kind of the start, not where anything is, since a turn changes which meanings are start items and keeps the kind. In a
+  start whose tree holds E6 every charged, not-silent meaning is made (step 116, citing Brown and Humphries), and all of them
+  lie in one orbit of turns, so no property that turns keep tells a place from any other made meaning. So holding the start
+  things is holding names, which by the symmetry law must be moved by the symmetries and have at least as many values as
+  the orbit they pick from (`AuditChain.no_use`, `at_least`). *Checked here by program, not from the source:* in all 880
+  trees of 6 to 12 items that hold E6, the orbit of one start item under turns is exactly the set of charged, not-silent
+  meanings; without E6 it fails for some trees (`closure/one_orbit.py`, with its log; in `closure/replay.sh`). Ellis reads it
+  otherwise: a finished thing holds only the sum of what went in, but a past holds each start thing that went in, still
+  there and still comparable (step 83: items are kept, and firing uses nothing up). So "can a reader hold the start things?"
+  is "may kept things still act?", and that one demand would pay for two: 406's first way out (the past acts, so the world
+  goes on) and the places of 414. Ellis's price, not worked out: a kept start thing that acts must weigh, or the balance of
+  374 and 390 breaks at its place. *My note:* the two readings differ on whether a kept start thing is a name (Lincoln) or
+  already there (Ellis); the difference is whether a law may treat a kept start item otherwise than a made thing with the
+  same meaning, which 414's `made_alike` says a name-free law can not do by meaning alone.
 - *Billy's word to Ellis, Jan 2: "Force the reader".* Ellis takes who reads how things were made; Pusey takes what keeps a
   thing at a place (in 410's nets a meaning soon holds about half of all places).
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);

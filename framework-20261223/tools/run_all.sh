@@ -147,6 +147,12 @@ for k in $(seq 1 "$n"); do awk -v k="$k" '/^(prove|refute) /{c++; if(c==k){ if($
   "$OBL" run "$T18/flip.obl" > "$T18/f.json" 2>&1; [ "$(grep -o '"satisfied": *false' "$T18/f.json" | wc -l)" = 1 ] || b=$((b+1)); done
 [ "$b" = 0 ] || rc=1; rm -rf "$T18"
 report "checks/turok/obl/Common_18_Bend.obl (Ellis run 87, the bend half: one reading left round a ring, native, $n judgments, flips)" $rc "not satisfied or a flip not refused"
+F="$FW/checks/turok/obl/Common_19_Weigh.obl"; T19=$(mktemp -d); "$OBL" run "$F" > "$T19/o.json" 2>&1; rc=0; grep -q '"all_satisfied": *true' "$T19/o.json" || rc=1
+n=$(grep -c '^\(prove\|refute\) ' "$F"); b=0
+for k in $(seq 1 "$n"); do awk -v k="$k" '/^(prove|refute) /{c++; if(c==k){ if($1=="prove") sub(/^prove/,"refute"); else sub(/^refute/,"prove")}} {print}' "$F" > "$T19/flip.obl"
+  "$OBL" run "$T19/flip.obl" > "$T19/f.json" 2>&1; [ "$(grep -o '"satisfied": *false' "$T19/f.json" | wc -l)" = 1 ] || b=$((b+1)); done
+[ "$b" = 0 ] || rc=1; rm -rf "$T19"
+report "checks/turok/obl/Common_19_Weigh.obl (step 390, each thing acts as it weighs, native, $n judgments, flips)" $rc "not satisfied or a flip not refused"
 out=$(OBL="$OBL" bash "$FW/mass-attack/replay.sh" 2>&1); rc=$?
 report "mass-attack/replay.sh (step 280, Maldacena: step 374 attacked, what a mass is)" $rc "$(echo "$out" | grep -c '^PASS') PASS lines"
 
