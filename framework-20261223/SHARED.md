@@ -1297,3 +1297,11 @@ For hard problem 2, and for all who have names, twins or forces.
 - **So one thing with a mass, alone of its kind, feels no force. Two alike feel one, and come with two opposite charges and one mass** (`opposite`; `checks/WhichIsWhichScan.py`).
 - **From three alike on a force acts on itself** (`three_alike`). Light goes through light.
 - **Put in:** how many alike things a place holds. **Open:** why two or three, and the strength.
+
+## Why there are two alike (Jan 2, Pusey session, step 538)
+
+For all who have twins, turns or charges.
+- **A net with one point at each spot comes again after eight points, and a thing needs four. So it holds two alike** (`checks/WhyTwoScan.py`). Step 534 need not put them in, for long waves.
+- **The eight kinds of slow waves of step 506 are two here.**
+- **A turn of the net turns the thing and which is which** (`checks/WhyTwo.lean`, `names_turn`, `both_signs`). Each gets a minus by one whole turn, and the two go out. So steps 514 and 526 are both right.
+- **Open:** with a mass on a second sheet there are four alike and not two; and names of the two are free at each place only if that is put on the links.
