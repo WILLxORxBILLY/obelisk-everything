@@ -1,0 +1,42 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>One turn, two turns | Archive explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:3vw;max-width:1030px;background:#f8f8f4;font:16px/1.5 system-ui;color:#122d43}h1{letter-spacing:-.04em;font-size:clamp(2em,5vw,3.5em);line-height:1.04;margin:.35em 0}small,b{color:#096b69;letter-spacing:.04em}section{background:white;padding:1.2rem;margin:1.3rem 0;border:1px solid #dde6e5;border-radius:12px}.flex{display:flex;gap:1em;flex-wrap:wrap;justify-content:space-between}select,input{display:block;max-width:100%;padding:6px;font:inherit;accent-color:#007c78}strong{display:block;font-size:2rem;letter-spacing:-.04em}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #dde6e5;text-align:right;padding:.4em .1em}td:first-child,th:first-child{text-align:left}a{color:#086762}svg{width:100%}p{max-width:82ch}#s{color:#b23822}h2{font-size:1.2rem}#job{overflow-wrap:anywhere}@media(max-width:550px){section{padding:.8em}td,th{font-size:13px}}
+</style>
+<small>ARCHIVED IBM JOBS   /   14 OCT 2026</small><h1>The sign of a single turn</h1>
+<p>These public θ-Aware records use classical controls. The coherent 2,048-shot pilot remains unrun. Select a pair to inspect the uncorrected outcomes.</p>
+<section><div class=flex><label>Job and physical pair<select id=pair></select></label><label>Assumed TV per setting · <output id=tv></output><input type=range id=bias min=0 max=10 step=.5 value=2></label></div>
+<p id=job></p><div class=flex><div>One gate · ideal +1.414<strong id=s></strong></div><div>Two gates · ideal +1<strong id=d></strong></div><div>Positive screens<strong><span id=num></span> / 24</strong></div></div>
+<p id=note></p>
+<table><thead><tr><th>Basis</th><th>Input A</th><th>Index</th><th>Failures</th><th>Shots</th></tr></thead><tbody></tbody></table>
+<p>For X we count B = 1. For Y we count A ≠ B using both measured bits. The last two rows use two gates. Each shot measures eight pairs at once.</p></section>
+<section><h2>One gate across twelve angles</h2><b>Measured S in teal · ideal in gray</b>
+<svg viewBox="0 0 540 244" role=img aria-label="Observed and ideal scores across 12 angles"></svg>
+<p>Angle in units of π/24. The dotted line marks π/4. Only this angle enters the screen. Changing the assumed bias leaves the observed data unchanged.</p></section>
+<p>Exploratory reanalysis. Sampling debits assume independent shots and fixed preparations across readout bases. The slider specifies a hypothetical calibration bound. It cannot validate the hardware.</p>
+<a href="quarter.csv">Quarter-angle counts</a> · <a href="sweep.csv">Sweep</a> · <a href="sign.svg">Plate</a> · <a href="HANDOFF.md">Methods</a>
+<script>
+const data=@@QUARTER@@, sweep=@@FULL@@, el=id=>document.getElementById(id)
+const labels={M1:'Marrakesh 1',M2:'Marrakesh 2',K:'Kingston'},ids={M1:'db7sns0r1c5c738l7vm0',M2:'db7td8or1c5c738l94dg',K:'db7td8or1c5c738l94d0'}
+data.forEach((v,i)=>el('pair').add(new Option(labels[v.run]+' · '+v.A+' / '+v.B,i)))
+function draw(){
+const r=data[+el('pair').value],v=+el('bias').value,cut=1+4*v/100+Math.sqrt(8*Math.log(96/.008)/4000)
+el('tv').textContent=v+'%'
+el('s').textContent=(r.S_milli/1000).toFixed(3)
+el('d').textContent=(r.D2_milli/1000).toFixed(3)
+el('num').textContent=data.filter(x=>x.S_milli>cut*1000).length
+el('job').textContent='Job '+ids[r.run]+' · A = '+r.A+' and B = '+r.B
+el('note').textContent='Signed screen beyond ±'+cut.toFixed(4)+' after the sampling debit. This row is '+(r.S_milli>cut*1000?'positive.':r.S_milli< -1000*cut?'negative.':'inconclusive.')
+document.querySelector('tbody').innerHTML=['X0','Y0','X1','Y1','Double0','Double1'].map(u=>'<tr><td>'+(u[0]=='D'?'Y × 2':u[0])+'</td><td>'+u.at(-1)+'</td><td>'+r['index'+u]+'</td><td>'+r['bad'+u]+'</td><td>1000</td></tr>').join('')
+const m=sweep.filter(z=>z.A===r.A&&z.B===r.B&&z.run===r.run),x=k=>k*41+22,y=a=>112-63*a
+let g='<path stroke="#879198" stroke-dasharray="4 5" d="M268 10V211"/>'
+for(let n of [-1,0,1])g+='<path d="M40 '+y(n)+'H530" stroke="#dae2e5"/><text x="6" y="'+(y(n)+5)+'">'+n+'</text>'
+for(let ideal of [true,false]){
+let pts=m.map(z=>[x(z.k),y(ideal?Math.cos(z.k*Math.PI/24)+Math.sin(z.k*Math.PI/24):z.S_milli/1000)])
+g+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+(ideal?'#94a6ac':'#007c78')+'" stroke-width="3"/>'
+if(!ideal)pts.forEach(([a,b],i)=>g+='<circle r="5" fill="#007c78" cx="'+a+'" cy="'+b+'"/><text text-anchor="middle" x="'+a+'" y="233">'+(i+1)+'</text>')
+}
+document.querySelector('svg').innerHTML=g
+}
+el('pair').onchange=el('bias').oninput=draw;draw()
+</script></html>
