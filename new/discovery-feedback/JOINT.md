@@ -1,0 +1,19 @@
+# Simultaneous attainment with a single moving frame
+
+With the [same stable signed object and open reader frame](../discovery-walk/EXECUTION.md), allow each answer to control the next reading or turn. For this bank the componentwise minimum of worst-case readings, uniform mean readings and worst-case turns is **(19, 11.5, 6)**. One deterministic policy attains the three minima simultaneously. No knowledge of the sign or support is available before the first read.
+
+[First policy](evidence/first.json) · [Exhaustive replay](evidence/first.log) · [Discovery](discover_tree.py) · [Turn lower bound](turn.py) · [Search](safe.py)
+
+Start with the ten original readers reconstructed in [world.py](world.py). At a negative node [−1−j, child] apply positive actor of grade 2^j to every reader and continue. At [x, absent, present] read the current slot of grade x. Follow the first child on absence (code 1), the second for either sign (0 or 2). Save the actual sign. Stop at null on a reachable path. The replay visits every state and proves injectivity of the raw answer transcript without passing any node identifiers as observations.
+
+## Why this is a lower bound even with arbitrary use of signs
+
+Readings are the only source of information. Fix any realized history. The remaining supports S contain every hit and omit every miss. Let H be the span of the hits. On each support in S the sign pattern extends in exactly 16/|H| ways. Indeed the common ordered multiplication law determines dependent signs on H and the ratios on each support are all linear characters. See [bank check](../discovery-37/bank.py) and [reconstruction](../discovery-37/roots.py). A query outside H either misses, discarding supports that contain it, or hits, retaining those supports and doubling H. Each possible hit sign gives exactly the same residual support and span problem. Requiring success in every branch therefore does not grant an advantage to sign-dependent steering. Exactly dimension four is terminal because the hits then span the unique support and fix its signs.
+
+By the [neighbor charge theorem](../discovery-recursion/STATE.md) each correct policy needs at least 19 readings on some path and at least 49,680 total over the uniform bank. Moving to other readers changes neither bound. Even if readings are free, read every useful current slot before each move. This can simulate every less informed policy by ignoring surplus information. The exact recurrence in turn.py splits on the two possible membership results, requiring both when feasible. Once all slots are determined, it needs one successful continuation among the eight moves. Unchanged grade sets offer no new observations because reference signs and permutations are tracked. Zero remaining turns and unresolved signs fail. The root fails for every budget through five and succeeds at six.
+
+## Deriving a policy
+
+For each surviving support and a possible miss at x, check whether the unique neighbor containing x is still present. If it is absent, that miss cannot be charged to the first separation of that pair. The [search](safe.py) keeps only queries for which every miss can still be charged. Each such miss separates its pair forever. This is a constructive filter for the upper bound. The turn lower bound never requires this filter. Search tries the largest available incidence first, then the remaining choices and moves, rejecting any residual problem that already fails with free readings. No previous policy, fixed panel, movement path, ovoid or branch table is used as input.
+
+The first witness takes 22,208 total turns, with maximum six. The turn sum is an upper bound. The 38-reading lower bound is for fixed panels. The change of contract is permission to adapt, with the state still fixed and no resets. Movement of the hidden object, irreversible physical sampling and noise are outside this theorem.
