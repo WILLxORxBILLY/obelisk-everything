@@ -1553,4 +1553,12 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   reach: compare a way only with those of its kind; comparing can tell these, and it stops at 2 as well, so past 2 the unlike pairs
   must count, which is a reading or what was measured. Open: why one thing is followed and not all at once; how often as a share
   of pairs, or no message.
+  *Ellis presses the round (by hand):* a round out and back is closed only with something held, when the way, t, the other way
+  and the held thing together have each start thing an even number of times; then any one start thing's sign can be turned and
+  nothing changes, so names drop out one by one, and "1, −1 or 0" and "closed or not" are one rule (Ellis: forced). Run 93's
+  theorem backs that test, not "to ask t is to go out and back", since it is on rounds asked together, not words in order. Still
+  put in: each closed round counts once and all are added; the rule "only ways of one kind" leaves out closed rounds and breaks no
+  name, so there the measured 2.42 does the work. A lead for "one thing is followed": an asking has a thing asked and a record in a
+  separate part (run 94), and asking all there is leaves nothing to be the record (the row of seven), so following one thing may
+  be what an asking is, coming in with run 94's "something can be written down".
 
