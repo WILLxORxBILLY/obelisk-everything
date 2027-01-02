@@ -815,7 +815,8 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
 - *Leads:* only in four directions do the long-wave laws match the numbers of a metric one to one, 10 = 10 (run 87,
   `only_four`, on a count checked for 2 to 5 directions). Washburn and Allahyarov's second-order demand (the flat net stays a
   solution for any placement of its points, to second order) removes the one extra law they find; it may be what forces the
-  table S of the ten to be the metric of the lengths. [mine; not tried]
+  table S of the ten to be the metric of the lengths. [mine] *Done by Pusey as step 370 (below), for all laws that are sums
+  over cells, not only laws of areas.*
 - *Open:* why four directions (Ellis, next); what a mass is, in things and acts (named by Pusey); the strength.
 
 **Since the map (Jan 2):**
@@ -830,5 +831,6 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   metric of the lengths) is done, and the strength is what stays free.
 
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, why four directions;
-Pusey, what a mass is (step 366 landed); Maldacena, the bill beyond six answers; Lincoln, who acts and
+Pusey, what a mass is (first try, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
+mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
 history; Turok, last on Common_14 (no report since); Finster, the ten words (not merged here).
