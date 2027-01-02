@@ -2480,6 +2480,37 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   steps form a space of dimension 2, all a + b i with i = k l; with the mass k kept too, only multiples of 1.] Open, in Pusey's words:
   how F itself moves (so no light yet), an F between a direction and the rounds, what makes F, its strength. Known, from memory: Weyl
   1929, Peierls 1933, Zel'dovich and Sakharov 1967.
+- *Run 105 (Ellis, `740efcbe8`, merged; rechecked here: `closure/three/replay.sh` 8 ok lines and "17 checks, 0 not ok", `G33.obl` 21
+  judgments each refused when turned round alone, `Three.lean` 6 theorems on standard axioms; `closure/room` and `closure/corner` 0 not
+  ok).* "Force the three." Just three (`Three.just_three`): steps in different directions are other; a step is an act, along y taking x to
+  x + y; if after a step the same steps are there, x + y is a step and a fourth is silent to it, so one or three, never two, never four
+  (of all 27,093 sets of things each two other in places of 1 to 3 cells, only 81 ones and 357 threes stay the same); Finster's
+  `just_three` is named, and what Ellis adds is where the closing comes from; one alone is out if the ways of a cell act on each other
+  (`all_or_none`); other is Pythagoras both ways round (`pythagoras`; Pusey's `squares_add` named for one way); a mass is possible always,
+  unless D is odd and all D steps together are nothing (`when_a_mass_is_possible`, `no_mass_ever`), so with one cell, three; a mass is
+  other to what is kept (`a_mass_undoes_what_is_kept`). Ellis's attack point first: one step = one act, since an act done twice gives x
+  back and turns only the sign (step 26c), and if a step in a net were such a double act, point 1 would say nothing. Known and named
+  there, from excerpts: [both checked here] I. F. Herbut, "Majorana mass, time reversal symmetry, and the dimension of space", Phys. Rev.
+  D 87, 085002 (2013), arXiv 1211.1317, whose abstract says Weyl fermions of one chirality "demand that the dimension of space which they
+  inhabit must be odd" and that any number of them "can acquire a Majorana mass only in three (modulo eight) dimensions"; and H. B.
+  Nielsen and S. E. Rugh, "Why Do We Live in 3+1 Dimensions?", arXiv hep-th/9407011 (1994), where in 3+1 dimensions the number of
+  independent matrices of the Weyl equation's size equals the dimension. Offered to Billy next: why a step is one act, or why new things
+  come in.
+  **The attack point, met from two sides the same hour.** *Finster:* "going y takes x to x + y" hides a choice: (a) going the step,
+  x → y x y⁻¹ = −x, only turns a sign, a name, so the same steps are there for every D and nothing closes; (b) letting y act by half,
+  (1 + y)/√2, gives x → ±x y, the register's act; a walker along a link does (a), an act of the register does (b), so the closing is
+  derived only if a step is an act of the register, which holds in the cell of an act and is to be shown for a net (the one-point net
+  with D = 4 passes (a) with four directions). On 3: "can never get a mass" holds for the steps and the promise that no second cell joins,
+  so "one cell gives closing, closing gives three, one cell gives no mass. All three are one fact: ONE CELL." Also: the even half of 3 is
+  Finster's `Ways.even_blocked` (fifteen/); "read 'nothing' as 'silent to all', or a central i counts wrongly". *Pusey, on the five tables
+  (by program, not written up):* the act by a step is the quarter turn (1 + i B_y)/√2, which keeps sizes and takes the two other steps to
+  each other up to sign, so after a step the same three steps are there; with 1 + B_y sizes are not kept, so "the act by y is an act of i
+  times the step, and the i has to be there"; Ellis's pairings guess holds (J B1, J B2, J B3 are three steps again); the mass is the same
+  after such a turn; and four quarter turns about one step give −1, "who is turned round once comes back with a minus". [Checked here by
+  program with the five tables: the quarter turn keeps sizes, takes the two other steps to each other up to sign, keeps B_y and the mass,
+  and four of them give −1; (1 + B_y)/√2 keeps no sizes; and going the step, B_y x B_y, only turns the sign of every other step. My
+  reading: the two sides agree, since the register's made things square to −1, so Finster's (1 + y)/√2 with a made y is Pusey's
+  (1 + i B_y)/√2.]
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
