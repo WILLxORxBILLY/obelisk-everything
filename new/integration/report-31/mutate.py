@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import subprocess
 src=Path('Core.lean').read_text()
 with TemporaryDirectory() as d:
-    for i,name in enumerate(['two','six','cross','free','pair','four','order','crossing','ratio','receipt','frame']):
+    for i,name in enumerate(['two','six','cross','free','pair','four','order','crossing','ratio','receipt','frame','noConj','size','index','alphabet']):
         old=next(t for t in src.splitlines()if t.startswith('theorem '+name+' :'))
         new=old.replace(' = ',' ≠ ',1)
         assert new!=old

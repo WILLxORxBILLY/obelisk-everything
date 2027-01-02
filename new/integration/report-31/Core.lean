@@ -49,3 +49,33 @@ theorem frame : 120*480 = 256*225 := by decide
 #print axioms countLaw
 #print axioms reverseLaw
 end Integration31
+
+namespace Joint31
+
+-- One complex pair in the quaternionic column: z=(a+ib,c+id).
+-- Test z^* J conj(z), and both column norms before the common factor.
+theorem skewGram (a b c d : Int) :
+  (a*(-c)+b*d+c*a+d*(-b), a*d-b*(-c)+c*(-b)-d*a,
+   (-c)*(-c)+d*d+a*a+(-b)*(-b)) =
+   (0,0,a*a+b*b+c*c+d*d) := by
+  apply Prod.ext
+  · dsimp
+    grind
+  · apply Prod.ext <;> dsimp <;> grind
+
+-- Conjugation is load bearing. z=(1,i) gives z*Jz= -2i.
+theorem noConj : (1:Int)*(-1)-1*1 = -2 := by decide
+theorem size : 2^7 = 128 := by decide
+theorem threshold (Q : Nat) (h : 16 ≤ 2*Q) : 8 ≤ Q := by omega
+theorem price (M Q : Nat) (sat : M*Q^2=16^2) (lo : 128 ≤ Q) : False := by
+  have p : 128^2 ≤ Q^2 := Nat.pow_le_pow_left lo 2
+  cases M with
+  | zero => simp at sat
+  | succ n =>
+    rw [Nat.succ_mul] at sat
+    omega
+theorem index : 12096*2*20 = 483840 := by decide
+theorem alphabet : 16+240+1120+1920+1024 = 4320 := by decide
+#print axioms skewGram
+#print axioms price
+end Joint31
