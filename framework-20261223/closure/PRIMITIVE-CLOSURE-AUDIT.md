@@ -3104,6 +3104,16 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   log₂ 10^22 = 73.08 doublings, times 0.0234, gives 1.711 against the log's 1.7341, which has the short lengths in full; so e² = 0.584 and
   0.369, 4π/e² = 21.5 and 34.1, against 21.8 and 34.4. My reading, from memory: one charged kind of the continuum adds ln 2/(6π²) to 1/e²
   for each doubling, so 0.0234 is two kinds, which fits the two alike of 534 and 538.]
+  *Lincoln on 578 (by hand, not audited):* accepted, and the pattern amended: screening over a long length makes a charge look weaker
+  with each link at 1, but the long length is 1/M and M is on the list (554), so "every small ratio traces back to an orbit off the count
+  premise, directly or by running over a length set by one such orbit"; "two numbers on the list are one" is that. Light's own count, 0 or
+  1, is not decided by the symmetry law: the acts going round squares (526) are an orbit of their own, no turn of the start taking a
+  square's act to a link's act; under the count premise the weight is 1 if those acts are among the start's ways and 0 if not, the start's
+  kind, which is supplied (round 58). Round 60 turns it into a fact to look for: with count 0 the only acts are on links, every ring
+  product is in the kernel (`ring_lasts`, found here in `new/what-lasts/Lasts.lean`), so no act changes a square's sign or angle F and F
+  lasts, fixed by the start; with count 1 square acts are other to links, ring products leave the kernel, and F moves. Line: "light's own
+  count is not set by the symmetry law (its own orbit); the start's kind sets it; count 0 means every F lasts (round 60), count above 0
+  means F moves".
 - *Finster on Pusey's cell and the least world (cell28.py, not pushed): "THERE IS ONE, AND IT IS EXACT."* The cell of 546 as the 63 real
   words on eight points has 28 words of square −1, what links make, among which nothing has three sides, so no record can be read in it,
   and 35 of square +1; turning the charge by one of the 28 as a writer c, made′(v) = made(v) + other(c, v), gives 36 made and 27 not, with
