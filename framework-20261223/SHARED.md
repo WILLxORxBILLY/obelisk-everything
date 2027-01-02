@@ -518,4 +518,17 @@ Full text: `closure/hold/README.md`; page `closure/hold/atlas.html`; plate 34; r
 - **A world that forgets nothing holds** (`joined_stays_joined`), **and its near comes to rest:** shares have no drift (`no_drift`) and move less and less (`smaller_and_smaller`, `what_can_still_change`). With one in three passed on, a tie in a ring of 60 goes 3.2 steps after 3,000 rounds (`keep.log`).
 - **The price:** n cells hold at most n facts at once (`a_finite_world_must_forget`). To keep its past, a world must grow.
 - **Read into it:** each fact gets new cells (attack this first); a joined start; how often a fact is passed on.
+- **Left alone** (Finster session, counted twice): if copies are read again blindly, one in three passed on, every fact dies. The edge is one in two.
+- **Settled by run 104:** it must come in everywhere.
 - **Next:** where does the new room come from?
+
+## New room must come in everywhere (Jan 2, Ellis session, run 104; hard problem 3)
+
+Full text: `closure/room/README.md`; page `closure/room/atlas.html`; plate 35; replay `closure/room/replay.sh`. Builds on run 103, steps 59, 62 and 66, and counts of the Finster and Lincoln sessions.
+- **Acts make no room** (`Room.acts_make_no_room`).
+- **A body in a void** can send its facts away, up to R = D s / w (`what_a_body_can_keep`, `the_largest_size`; counted in 1, 2 and 3 directions, `room.log`). What leaves at top speed is left alone (`nobody_catches_up`).
+- **A world filled everywhere** needs at least one new cell for each new fact, at every place. An edge or a world without end does not help (`room_must_come_in_everywhere`). It is the argument of the dark night sky.
+- **A new cell has two halves:** what tells twins apart, and one who reads it, who is no sum of old things (`who_tells_twins_apart_is_new`, `twins_and_a_reader_are_a_cell`, `one_reader_one_cell`; G32, 17 judgments). Step 59 had it.
+- **Steady growth twice:** the least growth that keeps the past is also the one that gives time without end and a bounded loss (Lincoln session). No proof that they must meet.
+- **Read into it:** that nothing is undone (attack this first). Why new things come in is supplied, as in the chain (A1).
+- **Next:** why just three directions; why do new things come in?
