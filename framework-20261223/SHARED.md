@@ -831,8 +831,9 @@ Full text: `closure/answer/README.md`; page `closure/answer/atlas.html`; plate 2
 - **A record that can be read and is still there needs a thing with three sides** (`a_record_needs_three_sides`). A world of links has none, whatever is made (`links_keep_no_record`).
 - **Two start things for each who shares** (`needs_room`), so the least start with a record has six (`six`): the six of runs 32 and 90, now with a reason.
 - **Places in two directions: any number of readers** (`any_number`; G21, 26 judgments).
+- **Added the same day, after the Pusey session's step 438:** one made thing with three sides is enough for an asking by two acts, in every world (`Write.three_sides_ask`; G22, 19 judgments). In a world of links nothing can be written down at all: what agrees with x afterwards, agreed with it before (`Write.nothing_is_written`).
 - **Nearly every start has records:** drawn blindly, 96 % at eight start things, 99.8 % at ten (`generic.log`); the share without goes to nothing (by blocks of six, by hand).
 - **Did one answer come?** Whoever reaches all who share can tell that none did; whoever leaves one out finds all as if one had (`as_if_answered`, `only_who_reaches_all`). Which one is no fact (`which_is_no_fact`).
 - **One demand for four supplied lines** (an asking gives an answer; somebody reads; the start branches; it has room): something open can be written down, read by any number, and is still there. It is D7's `recover`, asked inside the world. That "inside" is my step, and the place to attack.
-- **Open:** a weight on the ways; which start ours is; whether all who share agree on what happened (step 406).
-- **Next:** do all who share also agree on what happened?
+- **Open:** a weight on the ways; which start ours is.
+- **Next:** where do odds other than none, half and all come from? (That all who share agree on what happened is settled by step 438: all of it is made and kept.)
