@@ -1585,4 +1585,10 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   F7 if "told" means "asked" in D3's sense. Finster's attack points: a place with a branch among its own things can pass for another
   m; m − 1 as the number of ways; whether "carried by a thing" is too close to the result; and "no law in one direction" as a
   reading of the Ellis session's count.
+  *Pusey's attack on the carried demand (scratch count, unpublished):* the count for things each two other is right (only m = 2, 3, 5
+  pass, to m = 9), but with a branch seven pass: E7 makes 63 things with 63 questions, each carried, so "each two other" does half
+  the work. And it pulls against run 94: of the 142 linked starts of 2 to 6 items, 51 pass and none can keep a record; the plain five
+  is a start of links, where nothing can be written down. The first starts that pass and keep a record have seven items (of 11 trees
+  of seven, 4 pass and 1, E7, keeps a record; of 23 trees of eight, 7 pass and 4 keep one). So both demands together give seven at
+  the least, not five, unless a place keeps records only together with its neighbours, which would be a line of its own.
 
