@@ -1,0 +1,29 @@
+model Native { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [22,41,73,134,97,146,148,104] }
+read nil = [0]
+read zero = [0,0,0,0,0,0,0,0]
+case basis = [p0,p1,p2,p3,p4,p5,p6,p7]
+case result = [other(other(other(p0,other(turn(p1,p0),p0)),other(turn(p2,p0),p0)),other(turn(p4,p0),p0)),other(other(other(p1,other(turn(p0,p1),p1)),other(turn(p3,p1),p1)),other(turn(p5,p1),p1)),other(other(other(p2,other(turn(p0,p2),p2)),other(turn(p3,p2),p2)),other(turn(p6,p2),p2)),other(other(other(p3,other(turn(p1,p3),p3)),other(turn(p2,p3),p3)),other(turn(p7,p3),p3)),other(other(other(p4,other(turn(p0,p4),p4)),other(turn(p5,p4),p4)),other(turn(p6,p4),p4)),other(other(other(p5,other(turn(p1,p5),p5)),other(turn(p4,p5),p5)),other(turn(p7,p5),p5)),other(other(other(p6,other(turn(p2,p6),p6)),other(turn(p4,p6),p6)),other(turn(p7,p6),p6)),other(other(other(p7,other(turn(p3,p7),p7)),other(turn(p5,p7),p7)),other(turn(p6,p7),p7))]
+read r0 = [0,0,0,0,0,0,0,0]
+read r1 = [0,0,0,0,0,0,0,0]
+read r2 = [0,0,0,0,0,0,0,0]
+read r3 = [0,0,0,0,0,0,0,0]
+read r4 = [0,0,0,0,0,0,0,0]
+read r5 = [0,0,0,0,0,0,0,0]
+read r6 = [0,0,0,0,0,0,0,0]
+read r7 = [0,0,0,0,0,0,0,0]
+refute force(zero,0,other(compare(other(other(other(p0,other(turn(p1,p0),p0)),other(turn(p2,p0),p0)),other(turn(p4,p0),p0)),basis),compare(other(other(other(p0,p1),p2),p4),basis)),0)
+refute force(zero,0,other(compare(other(other(other(p1,other(turn(p0,p1),p1)),other(turn(p3,p1),p1)),other(turn(p5,p1),p1)),basis),compare(other(other(other(p0,p1),p3),p5),basis)),0)
+refute force(zero,0,other(compare(other(other(other(p2,other(turn(p0,p2),p2)),other(turn(p3,p2),p2)),other(turn(p6,p2),p2)),basis),compare(other(other(other(p0,p2),p3),p6),basis)),0)
+refute force(zero,0,other(compare(other(other(other(p3,other(turn(p1,p3),p3)),other(turn(p2,p3),p3)),other(turn(p7,p3),p3)),basis),compare(other(other(other(p1,p2),p3),p7),basis)),0)
+refute force(zero,0,other(compare(other(other(other(p4,other(turn(p0,p4),p4)),other(turn(p5,p4),p4)),other(turn(p6,p4),p4)),basis),compare(other(other(other(p0,p4),p5),p6),basis)),0)
+refute force(zero,0,other(compare(other(other(other(p5,other(turn(p1,p5),p5)),other(turn(p4,p5),p5)),other(turn(p7,p5),p5)),basis),compare(other(other(other(p1,p4),p5),p7),basis)),0)
+refute force(zero,0,other(compare(other(other(other(p6,other(turn(p2,p6),p6)),other(turn(p4,p6),p6)),other(turn(p7,p6),p6)),basis),compare(other(other(other(p2,p4),p6),p7),basis)),0)
+refute force(zero,0,other(compare(other(other(other(p7,other(turn(p3,p7),p7)),other(turn(p5,p7),p7)),other(turn(p6,p7),p7)),basis),compare(other(other(other(p3,p5),p6),p7),basis)),0)
+refute force(zero,0,other(compare(other(other(other(p0,other(turn(p1,p0),p0)),other(turn(p2,p0),p0)),other(turn(p4,p0),p0)),result),r0),0)
+refute force(zero,0,other(compare(other(other(other(p1,other(turn(p0,p1),p1)),other(turn(p3,p1),p1)),other(turn(p5,p1),p1)),result),r1),0)
+refute force(zero,0,other(compare(other(other(other(p2,other(turn(p0,p2),p2)),other(turn(p3,p2),p2)),other(turn(p6,p2),p2)),result),r2),0)
+refute force(zero,0,other(compare(other(other(other(p3,other(turn(p1,p3),p3)),other(turn(p2,p3),p3)),other(turn(p7,p3),p3)),result),r3),0)
+refute force(zero,0,other(compare(other(other(other(p4,other(turn(p0,p4),p4)),other(turn(p5,p4),p4)),other(turn(p6,p4),p4)),result),r4),0)
+refute force(zero,0,other(compare(other(other(other(p5,other(turn(p1,p5),p5)),other(turn(p4,p5),p5)),other(turn(p7,p5),p5)),result),r5),0)
+refute force(zero,0,other(compare(other(other(other(p6,other(turn(p2,p6),p6)),other(turn(p4,p6),p6)),other(turn(p7,p6),p6)),result),r6),0)
+refute force(zero,0,other(compare(other(other(other(p7,other(turn(p3,p7),p7)),other(turn(p5,p7),p7)),other(turn(p6,p7),p7)),result),r7),0)
