@@ -1,0 +1,43 @@
+import Std
+namespace Rounds
+-- Any protocol preserving a partition in each round preserves it forever.
+def Respects {X C A : Type} (c : X → C) (s : X → A) : Prop :=
+  ∀ i j, c i = c j → s i = s j
+
+theorem blockade {X C A : Type} (c : X → C) (s : Nat → X → A)
+    (start : Respects c (s 0))
+    (step : ∀ n, Respects c (s n) → Respects c (s (n+1)))
+    (i j u v : X) (hs : c i = c u) (ht : c j = c v)
+    (n : Nat) (test : A → A → Bool) :
+    test (s n i) (s n j) = test (s n u) (s n v) := by
+  have all : ∀ k, Respects c (s k) := by
+    intro k
+    induction k with
+    | zero => exact start
+    | succ k ih => exact step k ih
+  rw [all n i u hs, all n j v ht]
+
+-- Compute directly from the unsigned nine rows.
+def edge (h : List Nat) (i j : Nat) := (h[i]!).testBit j
+def inside (h : List Nat) : List Nat → Nat
+  | [] => 0
+  | a::l => (l.filter (edge h a)).length + inside h l
+def reply (g : Nat) (h c : List Nat) (i mask : Nat) : Bool :=
+  let l := (List.range 9).filter fun j => edge h i j && mask.testBit (c[j]!)
+  let p := l.length % 2
+  g.testBit (p + 2 * ((p + inside h l) % 2))
+def cert (g : Nat) (h c : List Nat) (r a b u v : Nat) : Bool :=
+  let nodes := List.range 9
+  (nodes.all fun i => c[i]! < r) &&
+  edge h a b && edge h u v && (a != u || b != v) &&
+  c[a]! == c[u]! && c[b]! == c[v]! &&
+  (nodes.all fun i => nodes.all fun j =>
+    i >= j || c[i]! != c[j]! ||
+    (List.range (2^r)).all fun m => reply g h c i m == reply g h c j m)
+
+theorem chargeGuard (p q : Bool) : (q && p) = true ↔ q = true ∧ p = true := by
+  cases p <;> cases q <;> decide
+#print axioms blockade
+#print axioms chargeGuard
+set_option maxRecDepth 8000
+set_option maxHeartbeats 40000000
