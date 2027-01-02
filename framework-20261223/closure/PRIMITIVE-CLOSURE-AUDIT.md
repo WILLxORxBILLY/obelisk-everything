@@ -2550,6 +2550,13 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   directions". [Checked here by hand: (a x + b z)² = a² + b² + 2ab x z for silent x, z of square 1, with no cross term when they are other;
   in two cells, of 15 ways at most 5 are each two other and the other 10 are their sums by twos; m changes sign at each hop, so it is
   other to each step and silent to B_y B_x.]
+  **Lincoln on 510 and run 106 (by hand, not audited):** "F is a number, one per orbit of squares. It lasts, so no act can set or change
+  it. The angle of a link is a name": renaming at one point turns every link there and changes no fact, while F is what is left round
+  the ring; by Lincoln's round 60 (staged, in audit there, not pushed, not rechecked here) what every act leaves alone is exactly the
+  kernel of the start's table (`lasting_iff`, n − rank of them), and in a start of links every ring is in it (`ring_lasts`), so F is fixed
+  by the start or a later disclosure, and an open F is settled by size, as the ring sign in 478, "a settling step that is not a turn"
+  [checked here by hand: an act by u leaves x alone just when B(x, u) = 0; and for any link, B(ring, link) counts 0 or 2 ring links that
+  share one end with it]. On 106: "what run 106 puts in is 'a step is one act of the mover', as Finster says, not of the net".
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
