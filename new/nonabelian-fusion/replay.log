@@ -72,6 +72,7 @@ Fields native judgments and individual flips checked: 8
 Nine-strand all-tau test, weights in (1,phi): [(1, 0), (0, 0), (0, 0), (-3, 2), (0, 0), (-3, 2), (-3, 2), (-11, 7)]
 Nine native judgments and individual flips checked: 17
 Boundary native judgments and individual flips checked: 11
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 'Fusion.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Fusion.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Fusion.positiveSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -100,8 +101,76 @@ Boundary native judgments and individual flips checked: 11
 'Audit.boundaryFormula' does not depend on any axioms
 'Audit.noHiddenTranslation' depends on axioms: [propext, Quot.sound]
 'Audit.liftLaw' does not depend on any axioms
+'Grading.rankTwo' does not depend on any axioms
+'Grading.allPairings' does not depend on any axioms
+'Grading.flip' does not depend on any axioms
+'Grading.Tree.propagation' depends on axioms: [propext, Quot.sound]
+'Grading.combValid' depends on axioms: [propext]
+'Grading.combFailures' depends on axioms: [propext, Quot.sound]
+'Grading.Tree.normalize' depends on axioms: [propext, Quot.sound]
+'Grading.Tree.back' depends on axioms: [propext, Quot.sound]
+'Grading.Tree.reachable' depends on axioms: [propext, Quot.sound]
+'Grading.fromComb' depends on axioms: [propext, Quot.sound]
+'Grading.treeGrade' depends on axioms: [propext, Quot.sound]
+'Grading.atGradeSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grading.wordsComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grading.wordsUnique' depends on axioms: [propext, Quot.sound]
+'Grading.rankRec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grading.combRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grading.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grading.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Analytic.adjBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Analytic.singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Analytic.middleBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Analytic.extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Analytic.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Analytic.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Analytic.diskComplete' depends on axioms: [propext]
+'Analytic.radialCoordinates' does not depend on any axioms
+'Analytic.radialEquivariant' does not depend on any axioms
+'Support.Atlas.intrinsic' depends on axioms: [propext]
+'Support.Atlas.persist' depends on axioms: [propext]
+'Support.Atlas.codeInvariant' depends on axioms: [propext]
+'Support.Atlas.normalizer' depends on axioms: [propext]
+'Support.Atlas.normalizerIff' depends on axioms: [propext]
+'Support.Atlas.matchFrames' depends on axioms: [propext]
+'Support.Atlas.classification' depends on axioms: [propext]
+'Support.Atlas.simultaneous' depends on axioms: [propext]
+'RootChart.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootChart.cut_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootChart.joint_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootChart.joint_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootChart.hom_inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifthRoot.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifthRoot.local_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifthRoot.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifthRoot.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifthRoot.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifthRoot.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifthRoot.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifthRoot.no_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifthRoot.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiskGeometry.complete_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiskGeometry.unique_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiskGeometry.fixed_contractible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineBlocks.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineBlocks.masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineBlocks.commutant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndexProof.exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndexProof.no_missing_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndexProof.gram_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndexProof.complete_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndexProof.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Connect.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Connect.lastArrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Connect.chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Connect.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
 Atlas passes at 375 and 1280 px, including exact comparisons up to 128 letters.
 Paths explorer: desktop and phone, all 32 masks, flexible, forced, empty, free outputs and all 120 turns passed.
 Nine-strand browser verification at 375 and 1280 px: inclusion, endpoint, 16 boundary masks, exact weights and input guards passed.
 Nine-strand typeset proof matches.
 Plate files match.
+Normal characters: 15625 vectors. One specified coordinate leaves 3125 choices.
+Discarding any one coordinate hides 4 nontrivial rotations. Rank 1 and rank 6 can fix the same origin.
+Abstract rational controls (commutant dimension, shared cost): zero (24,11), nonzero (17,6).
+Includes exact 5^80 and 10^-80 components. These are support controls, not braid realizations.

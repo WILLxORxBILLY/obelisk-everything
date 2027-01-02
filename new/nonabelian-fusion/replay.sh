@@ -27,14 +27,11 @@ python3 geometry.py
 python3 audit.py
 python3 residue.py
 python3 native.py
-lean -DwarningAsError=true Components.lean
-lean -DwarningAsError=true Path.lean
-lean -DwarningAsError=true Nine.lean
-lean -DwarningAsError=true Audit.lean
+sh proofs.sh
 python3 test_atlas.py
 python3 test_paths.py
 python3 test_nine.py
-cp typeset.py AUDIT.md NINE.md NINE-CHECKS.md THICKENING.md "$work"
+cp typeset.py REFEREE.md AUDIT.md NINE.md NINE-CHECKS.md THICKENING.md "$work"
 (cd "$work" && python3 typeset.py)
 cmp "$work/nine.pdf" nine.pdf
 echo "Nine-strand typeset proof matches."
@@ -45,3 +42,4 @@ cmp "$work/plate.svg" plate.svg
 cmp "$work/paths.pdf" paths.pdf
 cmp "$work/paths.svg" paths.svg
 echo "Plate files match."
+python3 stress.py

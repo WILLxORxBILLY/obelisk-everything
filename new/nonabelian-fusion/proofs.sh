@@ -19,10 +19,11 @@ if [ "${MATHLIB_OFFLINE:-0}" != 1 ]; then
    Mathlib/RingTheory/RootsOfUnity/PrimitiveRoots.lean \
    Mathlib/Topology/Homotopy/Contractible.lean Mathlib/Topology/MetricSpace/ProperSpace.lean) >&2
 fi
+obj=$(mktemp -d "${TMPDIR:-/tmp}/fusion-lean.XXXXXXXX")
 for file in Components Path Nine Audit Grading Analytic Support; do
-  lean -DwarningAsError=true "$file.lean"
+  lean -DwarningAsError=true -o "$obj/$file.olean" "$file.lean"
 done
 lp=$(cd "$MATHLIB_DIR" && lake env printenv LEAN_PATH)
-for file in Root Degree Geometry Index; do
-  LEAN_PATH="$lp" lean -DwarningAsError=true "$file.lean"
+for file in Root Degree Geometry Blocks Index Connect; do
+  LEAN_PATH="$obj:$lp" lean -DwarningAsError=true "$file.lean"
 done
