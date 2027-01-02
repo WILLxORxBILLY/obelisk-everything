@@ -583,4 +583,6 @@ Full text: `closure/far/README.md`; page `closure/far/atlas.html`; plate 39; rep
 - **Written, not following:** with all seven sure things of the cube nothing is near (`all_that_follows`). Ground: records have cells; or least reach (Lincoln session).
 - **Read into it:** that the agreements of facts and records last while somebody goes (attack this first).
 - **Not shown:** which facts there are. Without facts at very many places the world stays small (`no_farther_than`).
-- **Next:** why should there be walls; why do new things come in?
+- **Added the same day, on the Finster session's rule to count only made facts:** eight places lie on four axes (`four_axes`), three to go along, with made links among their six places, and one, c, which is other to all four made facts. The 36 choices of places of run 107 belong to the 36 made things, each to one (`made.log`). So whoever writes picks the places, and no choice is left. The cube rests on a choice.
+- **Put right:** for a thing at rest the pull is only half, unless clocks are slow there too (Pusey session).
+- **Next:** how do the axes of many records join; why should there be walls; why do new things come in?

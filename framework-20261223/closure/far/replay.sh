@@ -5,9 +5,9 @@ set -uo pipefail
 D="$(cd "$(dirname "$0")" && pwd)"; cd "$D"; T="$(mktemp -d)"; fail=0; export LC_ALL=C
 ok() { echo "ok   $1"; }; bad() { echo "FAIL $1"; fail=1; }; same() { cmp -s "$1" "$2" && ok "$3" || bad "$3"; }
 (sha256sum -c SHA256SUMS --quiet) && ok "SHA256SUMS" || bad "SHA256SUMS"
-for f in far; do node --max-old-space-size=6000 $f.mjs > "$T/$f.log" & done; wait; for f in far; do same "$T/$f.log" $f.log "$f.log"; done
+for f in far made; do node --max-old-space-size=6000 $f.mjs > "$T/$f.log" & done; wait; for f in far made; do same "$T/$f.log" $f.log "$f.log"; done
 awk -f far_obl.awk > "$T/G36.obl"; same "$T/G36.obl" G36.obl "G36.obl rebuilt byte for byte"
-mkdir "$T/p"; cp page.mjs atlas.src.html far.log "$T/p/"; (cd "$T/p" && node page.mjs) || bad "page.mjs"; for f in atlas.html PLATE-39-far.svg; do same "$T/p/$f" $f "$f rebuilt byte for byte"; done
+mkdir "$T/p"; cp page.mjs atlas.src.html far.log made.log "$T/p/"; (cd "$T/p" && node page.mjs) || bad "page.mjs"; for f in atlas.html PLATE-39-far.svg PLATE-40-axes.svg; do same "$T/p/$f" $f "$f rebuilt byte for byte"; done
 if [ -n "${LEAN_BIN:-}" ] && [ -n "${MATHPROJ:-}" ]; then cp Far.lean "$T/"
   (export PATH="$LEAN_BIN:$PATH"; cd "$T"; LEAN_PATH="$(cd "$MATHPROJ" && lake env printenv LEAN_PATH | sed "s#\./\./#$MATHPROJ/#g")"; export LEAN_PATH; (lean Far.lean < /dev/null; echo "exit $?") > Far.log 2>&1) & P=$!
 else echo "skip the proofs (set LEAN_BIN and MATHPROJ)"; P=; fi
