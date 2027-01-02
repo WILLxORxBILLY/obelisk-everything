@@ -1,6 +1,6 @@
 # Deep pass: where things stand (start here)
 
-Agent-written, 2026-12-25 (UTC). Keep this page current: update it whenever a result is added or withdrawn, or an open item closes (corrected Dec 28, audit M3-02). `WRITE-UP.md` is the full record (122 versions, quotes Q1 to Q369; corrected Dec 28, audits L4-38, M3-01). This page is the short map.
+Agent-written, 2026-12-25 (UTC). Keep this page current: update it whenever a result is added or withdrawn, or an open item closes (corrected Dec 28, audit M3-02). `WRITE-UP.md` is the full record (123 versions, quotes Q1 to Q369; corrected Dec 28, audits L4-38, M3-01). This page is the short map.
 
 ## Readings and premises (Billy's earlier typed answers are history)
 
