@@ -1,0 +1,1025 @@
+model Inner { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [22,41,73,134,97,146,148,104] }
+case basis = [p0,p1,p2,p3,p4,p5,p6,p7]
+read zero = [0,0,0,0,0,0,0,0]
+read nil = [0]
+a0 = other(p0,p0)
+a1 = p0
+a2 = p1
+a3 = other(p0,p1)
+a4 = p2
+a5 = other(p0,p2)
+a6 = other(p1,p2)
+a7 = other(other(p0,p1),p2)
+a8 = p3
+a9 = other(p0,p3)
+a10 = other(p1,p3)
+a11 = other(other(p0,p1),p3)
+a12 = other(p2,p3)
+a13 = other(other(p0,p2),p3)
+a14 = other(other(p1,p2),p3)
+a15 = other(other(other(p0,p1),p2),p3)
+a16 = p4
+a17 = other(p0,p4)
+a18 = other(p1,p4)
+a19 = other(other(p0,p1),p4)
+a20 = other(p2,p4)
+a21 = other(other(p0,p2),p4)
+a22 = other(other(p1,p2),p4)
+a23 = other(other(other(p0,p1),p2),p4)
+a24 = other(p3,p4)
+a25 = other(other(p0,p3),p4)
+a26 = other(other(p1,p3),p4)
+a27 = other(other(other(p0,p1),p3),p4)
+a28 = other(other(p2,p3),p4)
+a29 = other(other(other(p0,p2),p3),p4)
+a30 = other(other(other(p1,p2),p3),p4)
+a31 = other(other(other(other(p0,p1),p2),p3),p4)
+a32 = p5
+a33 = other(p0,p5)
+a34 = other(p1,p5)
+a35 = other(other(p0,p1),p5)
+a36 = other(p2,p5)
+a37 = other(other(p0,p2),p5)
+a38 = other(other(p1,p2),p5)
+a39 = other(other(other(p0,p1),p2),p5)
+a40 = other(p3,p5)
+a41 = other(other(p0,p3),p5)
+a42 = other(other(p1,p3),p5)
+a43 = other(other(other(p0,p1),p3),p5)
+a44 = other(other(p2,p3),p5)
+a45 = other(other(other(p0,p2),p3),p5)
+a46 = other(other(other(p1,p2),p3),p5)
+a47 = other(other(other(other(p0,p1),p2),p3),p5)
+a48 = other(p4,p5)
+a49 = other(other(p0,p4),p5)
+a50 = other(other(p1,p4),p5)
+a51 = other(other(other(p0,p1),p4),p5)
+a52 = other(other(p2,p4),p5)
+a53 = other(other(other(p0,p2),p4),p5)
+a54 = other(other(other(p1,p2),p4),p5)
+a55 = other(other(other(other(p0,p1),p2),p4),p5)
+a56 = other(other(p3,p4),p5)
+a57 = other(other(other(p0,p3),p4),p5)
+a58 = other(other(other(p1,p3),p4),p5)
+a59 = other(other(other(other(p0,p1),p3),p4),p5)
+a60 = other(other(other(p2,p3),p4),p5)
+a61 = other(other(other(other(p0,p2),p3),p4),p5)
+a62 = other(other(other(other(p1,p2),p3),p4),p5)
+a63 = other(other(other(other(other(p0,p1),p2),p3),p4),p5)
+a64 = p6
+a65 = other(p0,p6)
+a66 = other(p1,p6)
+a67 = other(other(p0,p1),p6)
+a68 = other(p2,p6)
+a69 = other(other(p0,p2),p6)
+a70 = other(other(p1,p2),p6)
+a71 = other(other(other(p0,p1),p2),p6)
+a72 = other(p3,p6)
+a73 = other(other(p0,p3),p6)
+a74 = other(other(p1,p3),p6)
+a75 = other(other(other(p0,p1),p3),p6)
+a76 = other(other(p2,p3),p6)
+a77 = other(other(other(p0,p2),p3),p6)
+a78 = other(other(other(p1,p2),p3),p6)
+a79 = other(other(other(other(p0,p1),p2),p3),p6)
+a80 = other(p4,p6)
+a81 = other(other(p0,p4),p6)
+a82 = other(other(p1,p4),p6)
+a83 = other(other(other(p0,p1),p4),p6)
+a84 = other(other(p2,p4),p6)
+a85 = other(other(other(p0,p2),p4),p6)
+a86 = other(other(other(p1,p2),p4),p6)
+a87 = other(other(other(other(p0,p1),p2),p4),p6)
+a88 = other(other(p3,p4),p6)
+a89 = other(other(other(p0,p3),p4),p6)
+a90 = other(other(other(p1,p3),p4),p6)
+a91 = other(other(other(other(p0,p1),p3),p4),p6)
+a92 = other(other(other(p2,p3),p4),p6)
+a93 = other(other(other(other(p0,p2),p3),p4),p6)
+a94 = other(other(other(other(p1,p2),p3),p4),p6)
+a95 = other(other(other(other(other(p0,p1),p2),p3),p4),p6)
+a96 = other(p5,p6)
+a97 = other(other(p0,p5),p6)
+a98 = other(other(p1,p5),p6)
+a99 = other(other(other(p0,p1),p5),p6)
+a100 = other(other(p2,p5),p6)
+a101 = other(other(other(p0,p2),p5),p6)
+a102 = other(other(other(p1,p2),p5),p6)
+a103 = other(other(other(other(p0,p1),p2),p5),p6)
+a104 = other(other(p3,p5),p6)
+a105 = other(other(other(p0,p3),p5),p6)
+a106 = other(other(other(p1,p3),p5),p6)
+a107 = other(other(other(other(p0,p1),p3),p5),p6)
+a108 = other(other(other(p2,p3),p5),p6)
+a109 = other(other(other(other(p0,p2),p3),p5),p6)
+a110 = other(other(other(other(p1,p2),p3),p5),p6)
+a111 = other(other(other(other(other(p0,p1),p2),p3),p5),p6)
+a112 = other(other(p4,p5),p6)
+a113 = other(other(other(p0,p4),p5),p6)
+a114 = other(other(other(p1,p4),p5),p6)
+a115 = other(other(other(other(p0,p1),p4),p5),p6)
+a116 = other(other(other(p2,p4),p5),p6)
+a117 = other(other(other(other(p0,p2),p4),p5),p6)
+a118 = other(other(other(other(p1,p2),p4),p5),p6)
+a119 = other(other(other(other(other(p0,p1),p2),p4),p5),p6)
+a120 = other(other(other(p3,p4),p5),p6)
+a121 = other(other(other(other(p0,p3),p4),p5),p6)
+a122 = other(other(other(other(p1,p3),p4),p5),p6)
+a123 = other(other(other(other(other(p0,p1),p3),p4),p5),p6)
+a124 = other(other(other(other(p2,p3),p4),p5),p6)
+a125 = other(other(other(other(other(p0,p2),p3),p4),p5),p6)
+a126 = other(other(other(other(other(p1,p2),p3),p4),p5),p6)
+a127 = other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p6)
+a128 = p7
+a129 = other(p0,p7)
+a130 = other(p1,p7)
+a131 = other(other(p0,p1),p7)
+a132 = other(p2,p7)
+a133 = other(other(p0,p2),p7)
+a134 = other(other(p1,p2),p7)
+a135 = other(other(other(p0,p1),p2),p7)
+a136 = other(p3,p7)
+a137 = other(other(p0,p3),p7)
+a138 = other(other(p1,p3),p7)
+a139 = other(other(other(p0,p1),p3),p7)
+a140 = other(other(p2,p3),p7)
+a141 = other(other(other(p0,p2),p3),p7)
+a142 = other(other(other(p1,p2),p3),p7)
+a143 = other(other(other(other(p0,p1),p2),p3),p7)
+a144 = other(p4,p7)
+a145 = other(other(p0,p4),p7)
+a146 = other(other(p1,p4),p7)
+a147 = other(other(other(p0,p1),p4),p7)
+a148 = other(other(p2,p4),p7)
+a149 = other(other(other(p0,p2),p4),p7)
+a150 = other(other(other(p1,p2),p4),p7)
+a151 = other(other(other(other(p0,p1),p2),p4),p7)
+a152 = other(other(p3,p4),p7)
+a153 = other(other(other(p0,p3),p4),p7)
+a154 = other(other(other(p1,p3),p4),p7)
+a155 = other(other(other(other(p0,p1),p3),p4),p7)
+a156 = other(other(other(p2,p3),p4),p7)
+a157 = other(other(other(other(p0,p2),p3),p4),p7)
+a158 = other(other(other(other(p1,p2),p3),p4),p7)
+a159 = other(other(other(other(other(p0,p1),p2),p3),p4),p7)
+a160 = other(p5,p7)
+a161 = other(other(p0,p5),p7)
+a162 = other(other(p1,p5),p7)
+a163 = other(other(other(p0,p1),p5),p7)
+a164 = other(other(p2,p5),p7)
+a165 = other(other(other(p0,p2),p5),p7)
+a166 = other(other(other(p1,p2),p5),p7)
+a167 = other(other(other(other(p0,p1),p2),p5),p7)
+a168 = other(other(p3,p5),p7)
+a169 = other(other(other(p0,p3),p5),p7)
+a170 = other(other(other(p1,p3),p5),p7)
+a171 = other(other(other(other(p0,p1),p3),p5),p7)
+a172 = other(other(other(p2,p3),p5),p7)
+a173 = other(other(other(other(p0,p2),p3),p5),p7)
+a174 = other(other(other(other(p1,p2),p3),p5),p7)
+a175 = other(other(other(other(other(p0,p1),p2),p3),p5),p7)
+a176 = other(other(p4,p5),p7)
+a177 = other(other(other(p0,p4),p5),p7)
+a178 = other(other(other(p1,p4),p5),p7)
+a179 = other(other(other(other(p0,p1),p4),p5),p7)
+a180 = other(other(other(p2,p4),p5),p7)
+a181 = other(other(other(other(p0,p2),p4),p5),p7)
+a182 = other(other(other(other(p1,p2),p4),p5),p7)
+a183 = other(other(other(other(other(p0,p1),p2),p4),p5),p7)
+a184 = other(other(other(p3,p4),p5),p7)
+a185 = other(other(other(other(p0,p3),p4),p5),p7)
+a186 = other(other(other(other(p1,p3),p4),p5),p7)
+a187 = other(other(other(other(other(p0,p1),p3),p4),p5),p7)
+a188 = other(other(other(other(p2,p3),p4),p5),p7)
+a189 = other(other(other(other(other(p0,p2),p3),p4),p5),p7)
+a190 = other(other(other(other(other(p1,p2),p3),p4),p5),p7)
+a191 = other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p7)
+a192 = other(p6,p7)
+a193 = other(other(p0,p6),p7)
+a194 = other(other(p1,p6),p7)
+a195 = other(other(other(p0,p1),p6),p7)
+a196 = other(other(p2,p6),p7)
+a197 = other(other(other(p0,p2),p6),p7)
+a198 = other(other(other(p1,p2),p6),p7)
+a199 = other(other(other(other(p0,p1),p2),p6),p7)
+a200 = other(other(p3,p6),p7)
+a201 = other(other(other(p0,p3),p6),p7)
+a202 = other(other(other(p1,p3),p6),p7)
+a203 = other(other(other(other(p0,p1),p3),p6),p7)
+a204 = other(other(other(p2,p3),p6),p7)
+a205 = other(other(other(other(p0,p2),p3),p6),p7)
+a206 = other(other(other(other(p1,p2),p3),p6),p7)
+a207 = other(other(other(other(other(p0,p1),p2),p3),p6),p7)
+a208 = other(other(p4,p6),p7)
+a209 = other(other(other(p0,p4),p6),p7)
+a210 = other(other(other(p1,p4),p6),p7)
+a211 = other(other(other(other(p0,p1),p4),p6),p7)
+a212 = other(other(other(p2,p4),p6),p7)
+a213 = other(other(other(other(p0,p2),p4),p6),p7)
+a214 = other(other(other(other(p1,p2),p4),p6),p7)
+a215 = other(other(other(other(other(p0,p1),p2),p4),p6),p7)
+a216 = other(other(other(p3,p4),p6),p7)
+a217 = other(other(other(other(p0,p3),p4),p6),p7)
+a218 = other(other(other(other(p1,p3),p4),p6),p7)
+a219 = other(other(other(other(other(p0,p1),p3),p4),p6),p7)
+a220 = other(other(other(other(p2,p3),p4),p6),p7)
+a221 = other(other(other(other(other(p0,p2),p3),p4),p6),p7)
+a222 = other(other(other(other(other(p1,p2),p3),p4),p6),p7)
+a223 = other(other(other(other(other(other(p0,p1),p2),p3),p4),p6),p7)
+a224 = other(other(p5,p6),p7)
+a225 = other(other(other(p0,p5),p6),p7)
+a226 = other(other(other(p1,p5),p6),p7)
+a227 = other(other(other(other(p0,p1),p5),p6),p7)
+a228 = other(other(other(p2,p5),p6),p7)
+a229 = other(other(other(other(p0,p2),p5),p6),p7)
+a230 = other(other(other(other(p1,p2),p5),p6),p7)
+a231 = other(other(other(other(other(p0,p1),p2),p5),p6),p7)
+a232 = other(other(other(p3,p5),p6),p7)
+a233 = other(other(other(other(p0,p3),p5),p6),p7)
+a234 = other(other(other(other(p1,p3),p5),p6),p7)
+a235 = other(other(other(other(other(p0,p1),p3),p5),p6),p7)
+a236 = other(other(other(other(p2,p3),p5),p6),p7)
+a237 = other(other(other(other(other(p0,p2),p3),p5),p6),p7)
+a238 = other(other(other(other(other(p1,p2),p3),p5),p6),p7)
+a239 = other(other(other(other(other(other(p0,p1),p2),p3),p5),p6),p7)
+a240 = other(other(other(p4,p5),p6),p7)
+a241 = other(other(other(other(p0,p4),p5),p6),p7)
+a242 = other(other(other(other(p1,p4),p5),p6),p7)
+a243 = other(other(other(other(other(p0,p1),p4),p5),p6),p7)
+a244 = other(other(other(other(p2,p4),p5),p6),p7)
+a245 = other(other(other(other(other(p0,p2),p4),p5),p6),p7)
+a246 = other(other(other(other(other(p1,p2),p4),p5),p6),p7)
+a247 = other(other(other(other(other(other(p0,p1),p2),p4),p5),p6),p7)
+a248 = other(other(other(other(p3,p4),p5),p6),p7)
+a249 = other(other(other(other(other(p0,p3),p4),p5),p6),p7)
+a250 = other(other(other(other(other(p1,p3),p4),p5),p6),p7)
+a251 = other(other(other(other(other(other(p0,p1),p3),p4),p5),p6),p7)
+a252 = other(other(other(other(other(p2,p3),p4),p5),p6),p7)
+a253 = other(other(other(other(other(other(p0,p2),p3),p4),p5),p6),p7)
+a254 = other(other(other(other(other(other(p1,p2),p3),p4),p5),p6),p7)
+a255 = other(other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p6),p7)
+case c1 = [other(a1,a3)]
+case c2 = [other(a2,a3)]
+case c3 = [other(a3,a2)]
+case c4 = [other(a4,a5)]
+case c5 = [other(a5,a4)]
+case c6 = [other(a6,a38)]
+case c7 = [other(a7,a5)]
+case c8 = [other(a8,a10)]
+case c9 = [other(a9,a25)]
+case c10 = [other(a10,a11)]
+case c11 = [other(a11,a10)]
+case c12 = [other(a12,a13)]
+case c13 = [other(a13,a12)]
+case c14 = [other(a14,a12)]
+case c15 = [other(a15,a31)]
+case c16 = [other(a16,a17)]
+case c17 = [other(a17,a16)]
+case c18 = [other(a18,a26)]
+case c19 = [other(a19,a17)]
+case c20 = [other(a20,a28)]
+case c21 = [other(a21,a23)]
+case c22 = [other(a22,a23)]
+case c23 = [other(a23,a22)]
+case c24 = [other(a24,a25)]
+case c25 = [other(a25,a24)]
+case c26 = [other(a26,a24)]
+case c27 = [other(a27,a19)]
+case c28 = [other(a28,a30)]
+case c29 = [other(a29,a21)]
+case c30 = [other(a30,a31)]
+case c31 = [other(a31,a30)]
+case c32 = [other(a32,a34)]
+case c33 = [other(a33,a37)]
+case c34 = [other(a34,a35)]
+case c35 = [other(a35,a34)]
+case c36 = [other(a36,a37)]
+case c37 = [other(a37,a36)]
+case c38 = [other(a38,a36)]
+case c39 = [other(a39,a35)]
+case c40 = [other(a40,a44)]
+case c41 = [other(a41,a43)]
+case c42 = [other(a42,a43)]
+case c43 = [other(a43,a42)]
+case c44 = [other(a44,a45)]
+case c45 = [other(a45,a44)]
+case c46 = [other(a46,a42)]
+case c47 = [other(a47,a45)]
+case c48 = [other(a48,a49)]
+case c49 = [other(a49,a48)]
+case c50 = [other(a50,a48)]
+case c51 = [other(a51,a55)]
+case c52 = [other(a52,a54)]
+case c53 = [other(a53,a49)]
+case c54 = [other(a54,a55)]
+case c55 = [other(a55,a54)]
+case c56 = [other(a56,a57)]
+case c57 = [other(a57,a56)]
+case c58 = [other(a58,a62)]
+case c59 = [other(a59,a57)]
+case c60 = [other(a60,a56)]
+case c61 = [other(a61,a63)]
+case c62 = [other(a62,a63)]
+case c63 = [other(a63,a62)]
+case c64 = [other(a64,a68)]
+case c65 = [other(a65,a67)]
+case c66 = [other(a66,a67)]
+case c67 = [other(a67,a66)]
+case c68 = [other(a68,a69)]
+case c69 = [other(a69,a68)]
+case c70 = [other(a70,a66)]
+case c71 = [other(a71,a69)]
+case c72 = [other(a72,a74)]
+case c73 = [other(a73,a77)]
+case c74 = [other(a74,a75)]
+case c75 = [other(a75,a74)]
+case c76 = [other(a76,a77)]
+case c77 = [other(a77,a76)]
+case c78 = [other(a78,a76)]
+case c79 = [other(a79,a75)]
+case c80 = [other(a80,a81)]
+case c81 = [other(a81,a80)]
+case c82 = [other(a82,a86)]
+case c83 = [other(a83,a81)]
+case c84 = [other(a84,a80)]
+case c85 = [other(a85,a87)]
+case c86 = [other(a86,a87)]
+case c87 = [other(a87,a86)]
+case c88 = [other(a88,a89)]
+case c89 = [other(a89,a88)]
+case c90 = [other(a90,a88)]
+case c91 = [other(a91,a95)]
+case c92 = [other(a92,a94)]
+case c93 = [other(a93,a89)]
+case c94 = [other(a94,a95)]
+case c95 = [other(a95,a94)]
+case c96 = [other(a96,a98)]
+case c97 = [other(a97,a113)]
+case c98 = [other(a98,a99)]
+case c99 = [other(a99,a98)]
+case c100 = [other(a100,a101)]
+case c101 = [other(a101,a100)]
+case c102 = [other(a102,a100)]
+case c103 = [other(a103,a119)]
+case c104 = [other(a104,a224)]
+case c105 = [other(a105,a107)]
+case c106 = [other(a106,a107)]
+case c107 = [other(a107,a106)]
+case c108 = [other(a108,a109)]
+case c109 = [other(a109,a108)]
+case c110 = [other(a110,a78)]
+case c111 = [other(a111,a109)]
+case c112 = [other(a112,a113)]
+case c113 = [other(a113,a112)]
+case c114 = [other(a114,a112)]
+case c115 = [other(a115,a123)]
+case c116 = [other(a116,a118)]
+case c117 = [other(a117,a125)]
+case c118 = [other(a118,a119)]
+case c119 = [other(a119,a118)]
+case c120 = [other(a120,a121)]
+case c121 = [other(a121,a120)]
+case c122 = [other(a122,a114)]
+case c123 = [other(a123,a121)]
+case c124 = [other(a124,a116)]
+case c125 = [other(a125,a127)]
+case c126 = [other(a126,a127)]
+case c127 = [other(a127,a126)]
+case c128 = [other(a128,a136)]
+case c129 = [other(a129,a131)]
+case c130 = [other(a130,a131)]
+case c131 = [other(a131,a130)]
+case c132 = [other(a132,a133)]
+case c133 = [other(a133,a132)]
+case c134 = [other(a134,a142)]
+case c135 = [other(a135,a133)]
+case c136 = [other(a136,a138)]
+case c137 = [other(a137,a129)]
+case c138 = [other(a138,a139)]
+case c139 = [other(a139,a138)]
+case c140 = [other(a140,a141)]
+case c141 = [other(a141,a140)]
+case c142 = [other(a142,a140)]
+case c143 = [other(a143,a135)]
+case c144 = [other(a144,a145)]
+case c145 = [other(a145,a144)]
+case c146 = [other(a146,a178)]
+case c147 = [other(a147,a145)]
+case c148 = [other(a148,a208)]
+case c149 = [other(a149,a151)]
+case c150 = [other(a150,a151)]
+case c151 = [other(a151,a150)]
+case c152 = [other(a152,a153)]
+case c153 = [other(a153,a152)]
+case c154 = [other(a154,a152)]
+case c155 = [other(a155,a139)]
+case c156 = [other(a156,a158)]
+case c157 = [other(a157,a141)]
+case c158 = [other(a158,a159)]
+case c159 = [other(a159,a158)]
+case c160 = [other(a160,a162)]
+case c161 = [other(a161,a165)]
+case c162 = [other(a162,a163)]
+case c163 = [other(a163,a162)]
+case c164 = [other(a164,a165)]
+case c165 = [other(a165,a164)]
+case c166 = [other(a166,a164)]
+case c167 = [other(a167,a163)]
+case c168 = [other(a168,a172)]
+case c169 = [other(a169,a171)]
+case c170 = [other(a170,a171)]
+case c171 = [other(a171,a170)]
+case c172 = [other(a172,a173)]
+case c173 = [other(a173,a172)]
+case c174 = [other(a174,a170)]
+case c175 = [other(a175,a173)]
+case c176 = [other(a176,a177)]
+case c177 = [other(a177,a176)]
+case c178 = [other(a178,a176)]
+case c179 = [other(a179,a183)]
+case c180 = [other(a180,a182)]
+case c181 = [other(a181,a177)]
+case c182 = [other(a182,a183)]
+case c183 = [other(a183,a182)]
+case c184 = [other(a184,a185)]
+case c185 = [other(a185,a184)]
+case c186 = [other(a186,a190)]
+case c187 = [other(a187,a185)]
+case c188 = [other(a188,a184)]
+case c189 = [other(a189,a191)]
+case c190 = [other(a190,a191)]
+case c191 = [other(a191,a190)]
+case c192 = [other(a192,a196)]
+case c193 = [other(a193,a195)]
+case c194 = [other(a194,a195)]
+case c195 = [other(a195,a194)]
+case c196 = [other(a196,a197)]
+case c197 = [other(a197,a196)]
+case c198 = [other(a198,a194)]
+case c199 = [other(a199,a197)]
+case c200 = [other(a200,a202)]
+case c201 = [other(a201,a205)]
+case c202 = [other(a202,a203)]
+case c203 = [other(a203,a202)]
+case c204 = [other(a204,a205)]
+case c205 = [other(a205,a204)]
+case c206 = [other(a206,a204)]
+case c207 = [other(a207,a203)]
+case c208 = [other(a208,a209)]
+case c209 = [other(a209,a208)]
+case c210 = [other(a210,a214)]
+case c211 = [other(a211,a209)]
+case c212 = [other(a212,a208)]
+case c213 = [other(a213,a215)]
+case c214 = [other(a214,a215)]
+case c215 = [other(a215,a214)]
+case c216 = [other(a216,a217)]
+case c217 = [other(a217,a216)]
+case c218 = [other(a218,a216)]
+case c219 = [other(a219,a223)]
+case c220 = [other(a220,a222)]
+case c221 = [other(a221,a217)]
+case c222 = [other(a222,a223)]
+case c223 = [other(a223,a222)]
+case c224 = [other(a224,a226)]
+case c225 = [other(a225,a233)]
+case c226 = [other(a226,a227)]
+case c227 = [other(a227,a226)]
+case c228 = [other(a228,a229)]
+case c229 = [other(a229,a228)]
+case c230 = [other(a230,a228)]
+case c231 = [other(a231,a239)]
+case c232 = [other(a232,a224)]
+case c233 = [other(a233,a235)]
+case c234 = [other(a234,a235)]
+case c235 = [other(a235,a234)]
+case c236 = [other(a236,a237)]
+case c237 = [other(a237,a236)]
+case c238 = [other(a238,a230)]
+case c239 = [other(a239,a237)]
+case c240 = [other(a240,a241)]
+case c241 = [other(a241,a240)]
+case c242 = [other(a242,a240)]
+case c243 = [other(a243,a227)]
+case c244 = [other(a244,a246)]
+case c245 = [other(a245,a229)]
+case c246 = [other(a246,a247)]
+case c247 = [other(a247,a246)]
+case c248 = [other(a248,a249)]
+case c249 = [other(a249,a248)]
+case c250 = [other(a250,a218)]
+case c251 = [other(a251,a249)]
+case c252 = [other(a252,a184)]
+case c253 = [other(a253,a255)]
+case c254 = [other(a254,a255)]
+case c255 = [other(a255,a254)]
+prove force(zero,0,other(compare(turn(a2,a1),basis),compare(a3,basis)),0)
+refute force(nil,0,compare(a3,c1),0)
+prove force(zero,0,other(compare(turn(a1,a2),basis),compare(a3,basis)),0)
+refute force(nil,0,compare(a3,c2),0)
+prove force(zero,0,other(compare(turn(a1,a3),basis),compare(a2,basis)),0)
+refute force(nil,0,compare(a3,c3),0)
+prove force(zero,0,other(compare(turn(a1,a4),basis),compare(a5,basis)),0)
+refute force(nil,0,compare(a3,c4),0)
+prove force(zero,0,other(compare(turn(a1,a5),basis),compare(a4,basis)),0)
+refute force(nil,0,compare(a3,c5),0)
+prove force(zero,0,other(compare(turn(a32,a6),basis),compare(a38,basis)),0)
+refute force(nil,0,compare(a3,c6),0)
+prove force(zero,0,other(compare(turn(a2,a7),basis),compare(a5,basis)),0)
+refute force(nil,0,compare(a3,c7),0)
+prove force(zero,0,other(compare(turn(a2,a8),basis),compare(a10,basis)),0)
+refute force(nil,0,compare(a3,c8),0)
+prove force(zero,0,other(compare(turn(a16,a9),basis),compare(a25,basis)),0)
+refute force(nil,0,compare(a3,c9),0)
+prove force(zero,0,other(compare(turn(a1,a10),basis),compare(a11,basis)),0)
+refute force(nil,0,compare(a3,c10),0)
+prove force(zero,0,other(compare(turn(a1,a11),basis),compare(a10,basis)),0)
+refute force(nil,0,compare(a3,c11),0)
+prove force(zero,0,other(compare(turn(a1,a12),basis),compare(a13,basis)),0)
+refute force(nil,0,compare(a3,c12),0)
+prove force(zero,0,other(compare(turn(a1,a13),basis),compare(a12,basis)),0)
+refute force(nil,0,compare(a3,c13),0)
+prove force(zero,0,other(compare(turn(a2,a14),basis),compare(a12,basis)),0)
+refute force(nil,0,compare(a3,c14),0)
+prove force(zero,0,other(compare(turn(a16,a15),basis),compare(a31,basis)),0)
+refute force(nil,0,compare(a3,c15),0)
+prove force(zero,0,other(compare(turn(a1,a16),basis),compare(a17,basis)),0)
+refute force(nil,0,compare(a3,c16),0)
+prove force(zero,0,other(compare(turn(a1,a17),basis),compare(a16,basis)),0)
+refute force(nil,0,compare(a3,c17),0)
+prove force(zero,0,other(compare(turn(a8,a18),basis),compare(a26,basis)),0)
+refute force(nil,0,compare(a3,c18),0)
+prove force(zero,0,other(compare(turn(a2,a19),basis),compare(a17,basis)),0)
+refute force(nil,0,compare(a3,c19),0)
+prove force(zero,0,other(compare(turn(a8,a20),basis),compare(a28,basis)),0)
+refute force(nil,0,compare(a3,c20),0)
+prove force(zero,0,other(compare(turn(a2,a21),basis),compare(a23,basis)),0)
+refute force(nil,0,compare(a3,c21),0)
+prove force(zero,0,other(compare(turn(a1,a22),basis),compare(a23,basis)),0)
+refute force(nil,0,compare(a3,c22),0)
+prove force(zero,0,other(compare(turn(a1,a23),basis),compare(a22,basis)),0)
+refute force(nil,0,compare(a3,c23),0)
+prove force(zero,0,other(compare(turn(a1,a24),basis),compare(a25,basis)),0)
+refute force(nil,0,compare(a3,c24),0)
+prove force(zero,0,other(compare(turn(a1,a25),basis),compare(a24,basis)),0)
+refute force(nil,0,compare(a3,c25),0)
+prove force(zero,0,other(compare(turn(a2,a26),basis),compare(a24,basis)),0)
+refute force(nil,0,compare(a3,c26),0)
+prove force(zero,0,other(compare(turn(a8,a27),basis),compare(a19,basis)),0)
+refute force(nil,0,compare(a3,c27),0)
+prove force(zero,0,other(compare(turn(a2,a28),basis),compare(a30,basis)),0)
+refute force(nil,0,compare(a3,c28),0)
+prove force(zero,0,other(compare(turn(a8,a29),basis),compare(a21,basis)),0)
+refute force(nil,0,compare(a3,c29),0)
+prove force(zero,0,other(compare(turn(a1,a30),basis),compare(a31,basis)),0)
+refute force(nil,0,compare(a3,c30),0)
+prove force(zero,0,other(compare(turn(a1,a31),basis),compare(a30,basis)),0)
+refute force(nil,0,compare(a3,c31),0)
+prove force(zero,0,other(compare(turn(a2,a32),basis),compare(a34,basis)),0)
+refute force(nil,0,compare(a3,c32),0)
+prove force(zero,0,other(compare(turn(a4,a33),basis),compare(a37,basis)),0)
+refute force(nil,0,compare(a3,c33),0)
+prove force(zero,0,other(compare(turn(a1,a34),basis),compare(a35,basis)),0)
+refute force(nil,0,compare(a3,c34),0)
+prove force(zero,0,other(compare(turn(a1,a35),basis),compare(a34,basis)),0)
+refute force(nil,0,compare(a3,c35),0)
+prove force(zero,0,other(compare(turn(a1,a36),basis),compare(a37,basis)),0)
+refute force(nil,0,compare(a3,c36),0)
+prove force(zero,0,other(compare(turn(a1,a37),basis),compare(a36,basis)),0)
+refute force(nil,0,compare(a3,c37),0)
+prove force(zero,0,other(compare(turn(a2,a38),basis),compare(a36,basis)),0)
+refute force(nil,0,compare(a3,c38),0)
+prove force(zero,0,other(compare(turn(a4,a39),basis),compare(a35,basis)),0)
+refute force(nil,0,compare(a3,c39),0)
+prove force(zero,0,other(compare(turn(a4,a40),basis),compare(a44,basis)),0)
+refute force(nil,0,compare(a3,c40),0)
+prove force(zero,0,other(compare(turn(a2,a41),basis),compare(a43,basis)),0)
+refute force(nil,0,compare(a3,c41),0)
+prove force(zero,0,other(compare(turn(a1,a42),basis),compare(a43,basis)),0)
+refute force(nil,0,compare(a3,c42),0)
+prove force(zero,0,other(compare(turn(a1,a43),basis),compare(a42,basis)),0)
+refute force(nil,0,compare(a3,c43),0)
+prove force(zero,0,other(compare(turn(a1,a44),basis),compare(a45,basis)),0)
+refute force(nil,0,compare(a3,c44),0)
+prove force(zero,0,other(compare(turn(a1,a45),basis),compare(a44,basis)),0)
+refute force(nil,0,compare(a3,c45),0)
+prove force(zero,0,other(compare(turn(a4,a46),basis),compare(a42,basis)),0)
+refute force(nil,0,compare(a3,c46),0)
+prove force(zero,0,other(compare(turn(a2,a47),basis),compare(a45,basis)),0)
+refute force(nil,0,compare(a3,c47),0)
+prove force(zero,0,other(compare(turn(a1,a48),basis),compare(a49,basis)),0)
+refute force(nil,0,compare(a3,c48),0)
+prove force(zero,0,other(compare(turn(a1,a49),basis),compare(a48,basis)),0)
+refute force(nil,0,compare(a3,c49),0)
+prove force(zero,0,other(compare(turn(a2,a50),basis),compare(a48,basis)),0)
+refute force(nil,0,compare(a3,c50),0)
+prove force(zero,0,other(compare(turn(a4,a51),basis),compare(a55,basis)),0)
+refute force(nil,0,compare(a3,c51),0)
+prove force(zero,0,other(compare(turn(a2,a52),basis),compare(a54,basis)),0)
+refute force(nil,0,compare(a3,c52),0)
+prove force(zero,0,other(compare(turn(a4,a53),basis),compare(a49,basis)),0)
+refute force(nil,0,compare(a3,c53),0)
+prove force(zero,0,other(compare(turn(a1,a54),basis),compare(a55,basis)),0)
+refute force(nil,0,compare(a3,c54),0)
+prove force(zero,0,other(compare(turn(a1,a55),basis),compare(a54,basis)),0)
+refute force(nil,0,compare(a3,c55),0)
+prove force(zero,0,other(compare(turn(a1,a56),basis),compare(a57,basis)),0)
+refute force(nil,0,compare(a3,c56),0)
+prove force(zero,0,other(compare(turn(a1,a57),basis),compare(a56,basis)),0)
+refute force(nil,0,compare(a3,c57),0)
+prove force(zero,0,other(compare(turn(a4,a58),basis),compare(a62,basis)),0)
+refute force(nil,0,compare(a3,c58),0)
+prove force(zero,0,other(compare(turn(a2,a59),basis),compare(a57,basis)),0)
+refute force(nil,0,compare(a3,c59),0)
+prove force(zero,0,other(compare(turn(a4,a60),basis),compare(a56,basis)),0)
+refute force(nil,0,compare(a3,c60),0)
+prove force(zero,0,other(compare(turn(a2,a61),basis),compare(a63,basis)),0)
+refute force(nil,0,compare(a3,c61),0)
+prove force(zero,0,other(compare(turn(a1,a62),basis),compare(a63,basis)),0)
+refute force(nil,0,compare(a3,c62),0)
+prove force(zero,0,other(compare(turn(a1,a63),basis),compare(a62,basis)),0)
+refute force(nil,0,compare(a3,c63),0)
+prove force(zero,0,other(compare(turn(a4,a64),basis),compare(a68,basis)),0)
+refute force(nil,0,compare(a3,c64),0)
+prove force(zero,0,other(compare(turn(a2,a65),basis),compare(a67,basis)),0)
+refute force(nil,0,compare(a3,c65),0)
+prove force(zero,0,other(compare(turn(a1,a66),basis),compare(a67,basis)),0)
+refute force(nil,0,compare(a3,c66),0)
+prove force(zero,0,other(compare(turn(a1,a67),basis),compare(a66,basis)),0)
+refute force(nil,0,compare(a3,c67),0)
+prove force(zero,0,other(compare(turn(a1,a68),basis),compare(a69,basis)),0)
+refute force(nil,0,compare(a3,c68),0)
+prove force(zero,0,other(compare(turn(a1,a69),basis),compare(a68,basis)),0)
+refute force(nil,0,compare(a3,c69),0)
+prove force(zero,0,other(compare(turn(a4,a70),basis),compare(a66,basis)),0)
+refute force(nil,0,compare(a3,c70),0)
+prove force(zero,0,other(compare(turn(a2,a71),basis),compare(a69,basis)),0)
+refute force(nil,0,compare(a3,c71),0)
+prove force(zero,0,other(compare(turn(a2,a72),basis),compare(a74,basis)),0)
+refute force(nil,0,compare(a3,c72),0)
+prove force(zero,0,other(compare(turn(a4,a73),basis),compare(a77,basis)),0)
+refute force(nil,0,compare(a3,c73),0)
+prove force(zero,0,other(compare(turn(a1,a74),basis),compare(a75,basis)),0)
+refute force(nil,0,compare(a3,c74),0)
+prove force(zero,0,other(compare(turn(a1,a75),basis),compare(a74,basis)),0)
+refute force(nil,0,compare(a3,c75),0)
+prove force(zero,0,other(compare(turn(a1,a76),basis),compare(a77,basis)),0)
+refute force(nil,0,compare(a3,c76),0)
+prove force(zero,0,other(compare(turn(a1,a77),basis),compare(a76,basis)),0)
+refute force(nil,0,compare(a3,c77),0)
+prove force(zero,0,other(compare(turn(a2,a78),basis),compare(a76,basis)),0)
+refute force(nil,0,compare(a3,c78),0)
+prove force(zero,0,other(compare(turn(a4,a79),basis),compare(a75,basis)),0)
+refute force(nil,0,compare(a3,c79),0)
+prove force(zero,0,other(compare(turn(a1,a80),basis),compare(a81,basis)),0)
+refute force(nil,0,compare(a3,c80),0)
+prove force(zero,0,other(compare(turn(a1,a81),basis),compare(a80,basis)),0)
+refute force(nil,0,compare(a3,c81),0)
+prove force(zero,0,other(compare(turn(a4,a82),basis),compare(a86,basis)),0)
+refute force(nil,0,compare(a3,c82),0)
+prove force(zero,0,other(compare(turn(a2,a83),basis),compare(a81,basis)),0)
+refute force(nil,0,compare(a3,c83),0)
+prove force(zero,0,other(compare(turn(a4,a84),basis),compare(a80,basis)),0)
+refute force(nil,0,compare(a3,c84),0)
+prove force(zero,0,other(compare(turn(a2,a85),basis),compare(a87,basis)),0)
+refute force(nil,0,compare(a3,c85),0)
+prove force(zero,0,other(compare(turn(a1,a86),basis),compare(a87,basis)),0)
+refute force(nil,0,compare(a3,c86),0)
+prove force(zero,0,other(compare(turn(a1,a87),basis),compare(a86,basis)),0)
+refute force(nil,0,compare(a3,c87),0)
+prove force(zero,0,other(compare(turn(a1,a88),basis),compare(a89,basis)),0)
+refute force(nil,0,compare(a3,c88),0)
+prove force(zero,0,other(compare(turn(a1,a89),basis),compare(a88,basis)),0)
+refute force(nil,0,compare(a3,c89),0)
+prove force(zero,0,other(compare(turn(a2,a90),basis),compare(a88,basis)),0)
+refute force(nil,0,compare(a3,c90),0)
+prove force(zero,0,other(compare(turn(a4,a91),basis),compare(a95,basis)),0)
+refute force(nil,0,compare(a3,c91),0)
+prove force(zero,0,other(compare(turn(a2,a92),basis),compare(a94,basis)),0)
+refute force(nil,0,compare(a3,c92),0)
+prove force(zero,0,other(compare(turn(a4,a93),basis),compare(a89,basis)),0)
+refute force(nil,0,compare(a3,c93),0)
+prove force(zero,0,other(compare(turn(a1,a94),basis),compare(a95,basis)),0)
+refute force(nil,0,compare(a3,c94),0)
+prove force(zero,0,other(compare(turn(a1,a95),basis),compare(a94,basis)),0)
+refute force(nil,0,compare(a3,c95),0)
+prove force(zero,0,other(compare(turn(a2,a96),basis),compare(a98,basis)),0)
+refute force(nil,0,compare(a3,c96),0)
+prove force(zero,0,other(compare(turn(a16,a97),basis),compare(a113,basis)),0)
+refute force(nil,0,compare(a3,c97),0)
+prove force(zero,0,other(compare(turn(a1,a98),basis),compare(a99,basis)),0)
+refute force(nil,0,compare(a3,c98),0)
+prove force(zero,0,other(compare(turn(a1,a99),basis),compare(a98,basis)),0)
+refute force(nil,0,compare(a3,c99),0)
+prove force(zero,0,other(compare(turn(a1,a100),basis),compare(a101,basis)),0)
+refute force(nil,0,compare(a3,c100),0)
+prove force(zero,0,other(compare(turn(a1,a101),basis),compare(a100,basis)),0)
+refute force(nil,0,compare(a3,c101),0)
+prove force(zero,0,other(compare(turn(a2,a102),basis),compare(a100,basis)),0)
+refute force(nil,0,compare(a3,c102),0)
+prove force(zero,0,other(compare(turn(a16,a103),basis),compare(a119,basis)),0)
+refute force(nil,0,compare(a3,c103),0)
+prove force(zero,0,other(compare(turn(a8,turn(a128,a104)),basis),compare(a224,basis)),0)
+refute force(nil,0,compare(a3,c104),0)
+prove force(zero,0,other(compare(turn(a2,a105),basis),compare(a107,basis)),0)
+refute force(nil,0,compare(a3,c105),0)
+prove force(zero,0,other(compare(turn(a1,a106),basis),compare(a107,basis)),0)
+refute force(nil,0,compare(a3,c106),0)
+prove force(zero,0,other(compare(turn(a1,a107),basis),compare(a106,basis)),0)
+refute force(nil,0,compare(a3,c107),0)
+prove force(zero,0,other(compare(turn(a1,a108),basis),compare(a109,basis)),0)
+refute force(nil,0,compare(a3,c108),0)
+prove force(zero,0,other(compare(turn(a1,a109),basis),compare(a108,basis)),0)
+refute force(nil,0,compare(a3,c109),0)
+prove force(zero,0,other(compare(turn(a32,a110),basis),compare(a78,basis)),0)
+refute force(nil,0,compare(a3,c110),0)
+prove force(zero,0,other(compare(turn(a2,a111),basis),compare(a109,basis)),0)
+refute force(nil,0,compare(a3,c111),0)
+prove force(zero,0,other(compare(turn(a1,a112),basis),compare(a113,basis)),0)
+refute force(nil,0,compare(a3,c112),0)
+prove force(zero,0,other(compare(turn(a1,a113),basis),compare(a112,basis)),0)
+refute force(nil,0,compare(a3,c113),0)
+prove force(zero,0,other(compare(turn(a2,a114),basis),compare(a112,basis)),0)
+refute force(nil,0,compare(a3,c114),0)
+prove force(zero,0,other(compare(turn(a8,a115),basis),compare(a123,basis)),0)
+refute force(nil,0,compare(a3,c115),0)
+prove force(zero,0,other(compare(turn(a2,a116),basis),compare(a118,basis)),0)
+refute force(nil,0,compare(a3,c116),0)
+prove force(zero,0,other(compare(turn(a8,a117),basis),compare(a125,basis)),0)
+refute force(nil,0,compare(a3,c117),0)
+prove force(zero,0,other(compare(turn(a1,a118),basis),compare(a119,basis)),0)
+refute force(nil,0,compare(a3,c118),0)
+prove force(zero,0,other(compare(turn(a1,a119),basis),compare(a118,basis)),0)
+refute force(nil,0,compare(a3,c119),0)
+prove force(zero,0,other(compare(turn(a1,a120),basis),compare(a121,basis)),0)
+refute force(nil,0,compare(a3,c120),0)
+prove force(zero,0,other(compare(turn(a1,a121),basis),compare(a120,basis)),0)
+refute force(nil,0,compare(a3,c121),0)
+prove force(zero,0,other(compare(turn(a8,a122),basis),compare(a114,basis)),0)
+refute force(nil,0,compare(a3,c122),0)
+prove force(zero,0,other(compare(turn(a2,a123),basis),compare(a121,basis)),0)
+refute force(nil,0,compare(a3,c123),0)
+prove force(zero,0,other(compare(turn(a8,a124),basis),compare(a116,basis)),0)
+refute force(nil,0,compare(a3,c124),0)
+prove force(zero,0,other(compare(turn(a2,a125),basis),compare(a127,basis)),0)
+refute force(nil,0,compare(a3,c125),0)
+prove force(zero,0,other(compare(turn(a1,a126),basis),compare(a127,basis)),0)
+refute force(nil,0,compare(a3,c126),0)
+prove force(zero,0,other(compare(turn(a1,a127),basis),compare(a126,basis)),0)
+refute force(nil,0,compare(a3,c127),0)
+prove force(zero,0,other(compare(turn(a8,a128),basis),compare(a136,basis)),0)
+refute force(nil,0,compare(a3,c128),0)
+prove force(zero,0,other(compare(turn(a2,a129),basis),compare(a131,basis)),0)
+refute force(nil,0,compare(a3,c129),0)
+prove force(zero,0,other(compare(turn(a1,a130),basis),compare(a131,basis)),0)
+refute force(nil,0,compare(a3,c130),0)
+prove force(zero,0,other(compare(turn(a1,a131),basis),compare(a130,basis)),0)
+refute force(nil,0,compare(a3,c131),0)
+prove force(zero,0,other(compare(turn(a1,a132),basis),compare(a133,basis)),0)
+refute force(nil,0,compare(a3,c132),0)
+prove force(zero,0,other(compare(turn(a1,a133),basis),compare(a132,basis)),0)
+refute force(nil,0,compare(a3,c133),0)
+prove force(zero,0,other(compare(turn(a8,a134),basis),compare(a142,basis)),0)
+refute force(nil,0,compare(a3,c134),0)
+prove force(zero,0,other(compare(turn(a2,a135),basis),compare(a133,basis)),0)
+refute force(nil,0,compare(a3,c135),0)
+prove force(zero,0,other(compare(turn(a2,a136),basis),compare(a138,basis)),0)
+refute force(nil,0,compare(a3,c136),0)
+prove force(zero,0,other(compare(turn(a8,a137),basis),compare(a129,basis)),0)
+refute force(nil,0,compare(a3,c137),0)
+prove force(zero,0,other(compare(turn(a1,a138),basis),compare(a139,basis)),0)
+refute force(nil,0,compare(a3,c138),0)
+prove force(zero,0,other(compare(turn(a1,a139),basis),compare(a138,basis)),0)
+refute force(nil,0,compare(a3,c139),0)
+prove force(zero,0,other(compare(turn(a1,a140),basis),compare(a141,basis)),0)
+refute force(nil,0,compare(a3,c140),0)
+prove force(zero,0,other(compare(turn(a1,a141),basis),compare(a140,basis)),0)
+refute force(nil,0,compare(a3,c141),0)
+prove force(zero,0,other(compare(turn(a2,a142),basis),compare(a140,basis)),0)
+refute force(nil,0,compare(a3,c142),0)
+prove force(zero,0,other(compare(turn(a8,a143),basis),compare(a135,basis)),0)
+refute force(nil,0,compare(a3,c143),0)
+prove force(zero,0,other(compare(turn(a1,a144),basis),compare(a145,basis)),0)
+refute force(nil,0,compare(a3,c144),0)
+prove force(zero,0,other(compare(turn(a1,a145),basis),compare(a144,basis)),0)
+refute force(nil,0,compare(a3,c145),0)
+prove force(zero,0,other(compare(turn(a32,a146),basis),compare(a178,basis)),0)
+refute force(nil,0,compare(a3,c146),0)
+prove force(zero,0,other(compare(turn(a2,a147),basis),compare(a145,basis)),0)
+refute force(nil,0,compare(a3,c147),0)
+prove force(zero,0,other(compare(turn(a4,turn(a64,a148)),basis),compare(a208,basis)),0)
+refute force(nil,0,compare(a3,c148),0)
+prove force(zero,0,other(compare(turn(a2,a149),basis),compare(a151,basis)),0)
+refute force(nil,0,compare(a3,c149),0)
+prove force(zero,0,other(compare(turn(a1,a150),basis),compare(a151,basis)),0)
+refute force(nil,0,compare(a3,c150),0)
+prove force(zero,0,other(compare(turn(a1,a151),basis),compare(a150,basis)),0)
+refute force(nil,0,compare(a3,c151),0)
+prove force(zero,0,other(compare(turn(a1,a152),basis),compare(a153,basis)),0)
+refute force(nil,0,compare(a3,c152),0)
+prove force(zero,0,other(compare(turn(a1,a153),basis),compare(a152,basis)),0)
+refute force(nil,0,compare(a3,c153),0)
+prove force(zero,0,other(compare(turn(a2,a154),basis),compare(a152,basis)),0)
+refute force(nil,0,compare(a3,c154),0)
+prove force(zero,0,other(compare(turn(a16,a155),basis),compare(a139,basis)),0)
+refute force(nil,0,compare(a3,c155),0)
+prove force(zero,0,other(compare(turn(a2,a156),basis),compare(a158,basis)),0)
+refute force(nil,0,compare(a3,c156),0)
+prove force(zero,0,other(compare(turn(a16,a157),basis),compare(a141,basis)),0)
+refute force(nil,0,compare(a3,c157),0)
+prove force(zero,0,other(compare(turn(a1,a158),basis),compare(a159,basis)),0)
+refute force(nil,0,compare(a3,c158),0)
+prove force(zero,0,other(compare(turn(a1,a159),basis),compare(a158,basis)),0)
+refute force(nil,0,compare(a3,c159),0)
+prove force(zero,0,other(compare(turn(a2,a160),basis),compare(a162,basis)),0)
+refute force(nil,0,compare(a3,c160),0)
+prove force(zero,0,other(compare(turn(a4,a161),basis),compare(a165,basis)),0)
+refute force(nil,0,compare(a3,c161),0)
+prove force(zero,0,other(compare(turn(a1,a162),basis),compare(a163,basis)),0)
+refute force(nil,0,compare(a3,c162),0)
+prove force(zero,0,other(compare(turn(a1,a163),basis),compare(a162,basis)),0)
+refute force(nil,0,compare(a3,c163),0)
+prove force(zero,0,other(compare(turn(a1,a164),basis),compare(a165,basis)),0)
+refute force(nil,0,compare(a3,c164),0)
+prove force(zero,0,other(compare(turn(a1,a165),basis),compare(a164,basis)),0)
+refute force(nil,0,compare(a3,c165),0)
+prove force(zero,0,other(compare(turn(a2,a166),basis),compare(a164,basis)),0)
+refute force(nil,0,compare(a3,c166),0)
+prove force(zero,0,other(compare(turn(a4,a167),basis),compare(a163,basis)),0)
+refute force(nil,0,compare(a3,c167),0)
+prove force(zero,0,other(compare(turn(a4,a168),basis),compare(a172,basis)),0)
+refute force(nil,0,compare(a3,c168),0)
+prove force(zero,0,other(compare(turn(a2,a169),basis),compare(a171,basis)),0)
+refute force(nil,0,compare(a3,c169),0)
+prove force(zero,0,other(compare(turn(a1,a170),basis),compare(a171,basis)),0)
+refute force(nil,0,compare(a3,c170),0)
+prove force(zero,0,other(compare(turn(a1,a171),basis),compare(a170,basis)),0)
+refute force(nil,0,compare(a3,c171),0)
+prove force(zero,0,other(compare(turn(a1,a172),basis),compare(a173,basis)),0)
+refute force(nil,0,compare(a3,c172),0)
+prove force(zero,0,other(compare(turn(a1,a173),basis),compare(a172,basis)),0)
+refute force(nil,0,compare(a3,c173),0)
+prove force(zero,0,other(compare(turn(a4,a174),basis),compare(a170,basis)),0)
+refute force(nil,0,compare(a3,c174),0)
+prove force(zero,0,other(compare(turn(a2,a175),basis),compare(a173,basis)),0)
+refute force(nil,0,compare(a3,c175),0)
+prove force(zero,0,other(compare(turn(a1,a176),basis),compare(a177,basis)),0)
+refute force(nil,0,compare(a3,c176),0)
+prove force(zero,0,other(compare(turn(a1,a177),basis),compare(a176,basis)),0)
+refute force(nil,0,compare(a3,c177),0)
+prove force(zero,0,other(compare(turn(a2,a178),basis),compare(a176,basis)),0)
+refute force(nil,0,compare(a3,c178),0)
+prove force(zero,0,other(compare(turn(a4,a179),basis),compare(a183,basis)),0)
+refute force(nil,0,compare(a3,c179),0)
+prove force(zero,0,other(compare(turn(a2,a180),basis),compare(a182,basis)),0)
+refute force(nil,0,compare(a3,c180),0)
+prove force(zero,0,other(compare(turn(a4,a181),basis),compare(a177,basis)),0)
+refute force(nil,0,compare(a3,c181),0)
+prove force(zero,0,other(compare(turn(a1,a182),basis),compare(a183,basis)),0)
+refute force(nil,0,compare(a3,c182),0)
+prove force(zero,0,other(compare(turn(a1,a183),basis),compare(a182,basis)),0)
+refute force(nil,0,compare(a3,c183),0)
+prove force(zero,0,other(compare(turn(a1,a184),basis),compare(a185,basis)),0)
+refute force(nil,0,compare(a3,c184),0)
+prove force(zero,0,other(compare(turn(a1,a185),basis),compare(a184,basis)),0)
+refute force(nil,0,compare(a3,c185),0)
+prove force(zero,0,other(compare(turn(a4,a186),basis),compare(a190,basis)),0)
+refute force(nil,0,compare(a3,c186),0)
+prove force(zero,0,other(compare(turn(a2,a187),basis),compare(a185,basis)),0)
+refute force(nil,0,compare(a3,c187),0)
+prove force(zero,0,other(compare(turn(a4,a188),basis),compare(a184,basis)),0)
+refute force(nil,0,compare(a3,c188),0)
+prove force(zero,0,other(compare(turn(a2,a189),basis),compare(a191,basis)),0)
+refute force(nil,0,compare(a3,c189),0)
+prove force(zero,0,other(compare(turn(a1,a190),basis),compare(a191,basis)),0)
+refute force(nil,0,compare(a3,c190),0)
+prove force(zero,0,other(compare(turn(a1,a191),basis),compare(a190,basis)),0)
+refute force(nil,0,compare(a3,c191),0)
+prove force(zero,0,other(compare(turn(a4,a192),basis),compare(a196,basis)),0)
+refute force(nil,0,compare(a3,c192),0)
+prove force(zero,0,other(compare(turn(a2,a193),basis),compare(a195,basis)),0)
+refute force(nil,0,compare(a3,c193),0)
+prove force(zero,0,other(compare(turn(a1,a194),basis),compare(a195,basis)),0)
+refute force(nil,0,compare(a3,c194),0)
+prove force(zero,0,other(compare(turn(a1,a195),basis),compare(a194,basis)),0)
+refute force(nil,0,compare(a3,c195),0)
+prove force(zero,0,other(compare(turn(a1,a196),basis),compare(a197,basis)),0)
+refute force(nil,0,compare(a3,c196),0)
+prove force(zero,0,other(compare(turn(a1,a197),basis),compare(a196,basis)),0)
+refute force(nil,0,compare(a3,c197),0)
+prove force(zero,0,other(compare(turn(a4,a198),basis),compare(a194,basis)),0)
+refute force(nil,0,compare(a3,c198),0)
+prove force(zero,0,other(compare(turn(a2,a199),basis),compare(a197,basis)),0)
+refute force(nil,0,compare(a3,c199),0)
+prove force(zero,0,other(compare(turn(a2,a200),basis),compare(a202,basis)),0)
+refute force(nil,0,compare(a3,c200),0)
+prove force(zero,0,other(compare(turn(a4,a201),basis),compare(a205,basis)),0)
+refute force(nil,0,compare(a3,c201),0)
+prove force(zero,0,other(compare(turn(a1,a202),basis),compare(a203,basis)),0)
+refute force(nil,0,compare(a3,c202),0)
+prove force(zero,0,other(compare(turn(a1,a203),basis),compare(a202,basis)),0)
+refute force(nil,0,compare(a3,c203),0)
+prove force(zero,0,other(compare(turn(a1,a204),basis),compare(a205,basis)),0)
+refute force(nil,0,compare(a3,c204),0)
+prove force(zero,0,other(compare(turn(a1,a205),basis),compare(a204,basis)),0)
+refute force(nil,0,compare(a3,c205),0)
+prove force(zero,0,other(compare(turn(a2,a206),basis),compare(a204,basis)),0)
+refute force(nil,0,compare(a3,c206),0)
+prove force(zero,0,other(compare(turn(a4,a207),basis),compare(a203,basis)),0)
+refute force(nil,0,compare(a3,c207),0)
+prove force(zero,0,other(compare(turn(a1,a208),basis),compare(a209,basis)),0)
+refute force(nil,0,compare(a3,c208),0)
+prove force(zero,0,other(compare(turn(a1,a209),basis),compare(a208,basis)),0)
+refute force(nil,0,compare(a3,c209),0)
+prove force(zero,0,other(compare(turn(a4,a210),basis),compare(a214,basis)),0)
+refute force(nil,0,compare(a3,c210),0)
+prove force(zero,0,other(compare(turn(a2,a211),basis),compare(a209,basis)),0)
+refute force(nil,0,compare(a3,c211),0)
+prove force(zero,0,other(compare(turn(a4,a212),basis),compare(a208,basis)),0)
+refute force(nil,0,compare(a3,c212),0)
+prove force(zero,0,other(compare(turn(a2,a213),basis),compare(a215,basis)),0)
+refute force(nil,0,compare(a3,c213),0)
+prove force(zero,0,other(compare(turn(a1,a214),basis),compare(a215,basis)),0)
+refute force(nil,0,compare(a3,c214),0)
+prove force(zero,0,other(compare(turn(a1,a215),basis),compare(a214,basis)),0)
+refute force(nil,0,compare(a3,c215),0)
+prove force(zero,0,other(compare(turn(a1,a216),basis),compare(a217,basis)),0)
+refute force(nil,0,compare(a3,c216),0)
+prove force(zero,0,other(compare(turn(a1,a217),basis),compare(a216,basis)),0)
+refute force(nil,0,compare(a3,c217),0)
+prove force(zero,0,other(compare(turn(a2,a218),basis),compare(a216,basis)),0)
+refute force(nil,0,compare(a3,c218),0)
+prove force(zero,0,other(compare(turn(a4,a219),basis),compare(a223,basis)),0)
+refute force(nil,0,compare(a3,c219),0)
+prove force(zero,0,other(compare(turn(a2,a220),basis),compare(a222,basis)),0)
+refute force(nil,0,compare(a3,c220),0)
+prove force(zero,0,other(compare(turn(a4,a221),basis),compare(a217,basis)),0)
+refute force(nil,0,compare(a3,c221),0)
+prove force(zero,0,other(compare(turn(a1,a222),basis),compare(a223,basis)),0)
+refute force(nil,0,compare(a3,c222),0)
+prove force(zero,0,other(compare(turn(a1,a223),basis),compare(a222,basis)),0)
+refute force(nil,0,compare(a3,c223),0)
+prove force(zero,0,other(compare(turn(a2,a224),basis),compare(a226,basis)),0)
+refute force(nil,0,compare(a3,c224),0)
+prove force(zero,0,other(compare(turn(a8,a225),basis),compare(a233,basis)),0)
+refute force(nil,0,compare(a3,c225),0)
+prove force(zero,0,other(compare(turn(a1,a226),basis),compare(a227,basis)),0)
+refute force(nil,0,compare(a3,c226),0)
+prove force(zero,0,other(compare(turn(a1,a227),basis),compare(a226,basis)),0)
+refute force(nil,0,compare(a3,c227),0)
+prove force(zero,0,other(compare(turn(a1,a228),basis),compare(a229,basis)),0)
+refute force(nil,0,compare(a3,c228),0)
+prove force(zero,0,other(compare(turn(a1,a229),basis),compare(a228,basis)),0)
+refute force(nil,0,compare(a3,c229),0)
+prove force(zero,0,other(compare(turn(a2,a230),basis),compare(a228,basis)),0)
+refute force(nil,0,compare(a3,c230),0)
+prove force(zero,0,other(compare(turn(a8,a231),basis),compare(a239,basis)),0)
+refute force(nil,0,compare(a3,c231),0)
+prove force(zero,0,other(compare(turn(a8,a232),basis),compare(a224,basis)),0)
+refute force(nil,0,compare(a3,c232),0)
+prove force(zero,0,other(compare(turn(a2,a233),basis),compare(a235,basis)),0)
+refute force(nil,0,compare(a3,c233),0)
+prove force(zero,0,other(compare(turn(a1,a234),basis),compare(a235,basis)),0)
+refute force(nil,0,compare(a3,c234),0)
+prove force(zero,0,other(compare(turn(a1,a235),basis),compare(a234,basis)),0)
+refute force(nil,0,compare(a3,c235),0)
+prove force(zero,0,other(compare(turn(a1,a236),basis),compare(a237,basis)),0)
+refute force(nil,0,compare(a3,c236),0)
+prove force(zero,0,other(compare(turn(a1,a237),basis),compare(a236,basis)),0)
+refute force(nil,0,compare(a3,c237),0)
+prove force(zero,0,other(compare(turn(a8,a238),basis),compare(a230,basis)),0)
+refute force(nil,0,compare(a3,c238),0)
+prove force(zero,0,other(compare(turn(a2,a239),basis),compare(a237,basis)),0)
+refute force(nil,0,compare(a3,c239),0)
+prove force(zero,0,other(compare(turn(a1,a240),basis),compare(a241,basis)),0)
+refute force(nil,0,compare(a3,c240),0)
+prove force(zero,0,other(compare(turn(a1,a241),basis),compare(a240,basis)),0)
+refute force(nil,0,compare(a3,c241),0)
+prove force(zero,0,other(compare(turn(a2,a242),basis),compare(a240,basis)),0)
+refute force(nil,0,compare(a3,c242),0)
+prove force(zero,0,other(compare(turn(a16,a243),basis),compare(a227,basis)),0)
+refute force(nil,0,compare(a3,c243),0)
+prove force(zero,0,other(compare(turn(a2,a244),basis),compare(a246,basis)),0)
+refute force(nil,0,compare(a3,c244),0)
+prove force(zero,0,other(compare(turn(a16,a245),basis),compare(a229,basis)),0)
+refute force(nil,0,compare(a3,c245),0)
+prove force(zero,0,other(compare(turn(a1,a246),basis),compare(a247,basis)),0)
+refute force(nil,0,compare(a3,c246),0)
+prove force(zero,0,other(compare(turn(a1,a247),basis),compare(a246,basis)),0)
+refute force(nil,0,compare(a3,c247),0)
+prove force(zero,0,other(compare(turn(a1,a248),basis),compare(a249,basis)),0)
+refute force(nil,0,compare(a3,c248),0)
+prove force(zero,0,other(compare(turn(a1,a249),basis),compare(a248,basis)),0)
+refute force(nil,0,compare(a3,c249),0)
+prove force(zero,0,other(compare(turn(a32,a250),basis),compare(a218,basis)),0)
+refute force(nil,0,compare(a3,c250),0)
+prove force(zero,0,other(compare(turn(a2,a251),basis),compare(a249,basis)),0)
+refute force(nil,0,compare(a3,c251),0)
+prove force(zero,0,other(compare(turn(a4,turn(a64,a252)),basis),compare(a184,basis)),0)
+refute force(nil,0,compare(a3,c252),0)
+prove force(zero,0,other(compare(turn(a2,a253),basis),compare(a255,basis)),0)
+refute force(nil,0,compare(a3,c253),0)
+prove force(zero,0,other(compare(turn(a1,a254),basis),compare(a255,basis)),0)
+refute force(nil,0,compare(a3,c254),0)
+prove force(zero,0,other(compare(turn(a1,a255),basis),compare(a254,basis)),0)
+refute force(nil,0,compare(a3,c255),0)
