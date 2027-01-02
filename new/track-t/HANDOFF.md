@@ -4,6 +4,8 @@
 
 * **All odd primes closed.** [PRIMES](passive/PRIMES.md) proves the full staircase, including the single line at n+1 and its detection at n+2. A divided exterior checkerboard basis absorbs every integral repair by higher rows. This works for all n≥3 with 4∤n once the high window generates the fast lattice. In particular n+3 suffices at proper odd prime powers. For composites test the index of the early fast rows and their coupling to the low rows. At multiples of four the slow test can also lose rank. Do not assume a short lattice index is a rational defect. No calibration changes.
 
+* **First loss at odd sizes.** [PREFIX](passive/PREFIX.md) proves maximal rank through n+1−ceil(2√n) and a terminal nullity bound of 1+D/2. For the remaining obstruction study the reflected polynomial sums u_i, starting with (3). A test on symmetric relations alone misses them. The finite chart uses the sharper reciprocal tests.
+
 * **All-size leading constant closed.** [MIRROR](passive/MIRROR.md) gives n+2 ≤ H ≤ n+O(√n). At multiples of four keep the exact full-depth term (1). The two formal continuations alone give an impossible rank in view of conservation. The q conditions in §2 restrict test columns only. The [11-ring fixture](passive/README.md#native-eleven-ring-replay) separates ten directions at 12 and one at 13. High derivatives and exact subtraction are supplied mathematical operations.
 
 * **Shorter windows.** [REPAIR](passive/REPAIR.md), [EVEN](passive/EVEN.md) and [CUTS](passive/CUTS.md) replace the linear proof’s fast window by n−1+O(√n). The fast lattice is complete by n at proper odd prime powers and by n+1 at powers of two ≥4. The last binary rung is sharp in the latter case. This concerns the fast lattice. Keep the low-order slow comparison separate.

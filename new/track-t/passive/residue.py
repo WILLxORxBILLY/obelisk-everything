@@ -5,6 +5,7 @@ here=Path(__file__).resolve().parent
 sys.path.insert(0,str(here.parent))
 from arena import exact,H,s
 from repair import params
+from prefix import prefix as proven
 def data(n):
     K=n-1
     b=n//(n&-n)
@@ -15,7 +16,8 @@ def data(n):
     prefix=binary+int(n%2 and binary<n)
     w=params(n)
     prime=n%2==1 and not d
-    terminal=1+d if n%2 else n+deficit-1
+    terminal=1+d//2 if n%2 else n+deficit-1
+    if n%2:prefix=max(prefix,proven(n))
     if prime or n==9:prefix=n+1;terminal=1
     a=(n&-n).bit_length()-1
     linear=2*n+2+((n+1)//8 if n!=7 else 0) if n%2 else 2*K+(b//2)*((a+5)//3)+(a+4)//2+3*n//2-1

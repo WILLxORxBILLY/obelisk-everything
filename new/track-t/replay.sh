@@ -23,6 +23,7 @@ python3 exchange/test_atlas.py
 lean exchange/Exchange.lean
 python3 passive/test_unit.py "$@"
 python3 passive/test_wall.py "$@"
+python3 passive/prefix.py "$@"
 python3 passive/residue.py "$@"
 python3 passive/recovery.py "$@"
 python3 passive/period.py "$@"

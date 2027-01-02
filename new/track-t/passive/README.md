@@ -4,7 +4,7 @@
 
 **For the actual Cone3D(n), every n≥2, g fixed at zero, the fine pooled time record determines the entire initial state.** The result concerns the exact mathematical model. It allows coincident sheet eigenvalues. It uses the odd-ring and average-face arithmetic in the original host. No extra readings, exchange changes or resets enter the proof.
 
-**[Full staircase at every prime](PRIMES.md).** Rank equals min(n+k(n−1), n(n+1)) for all k. The order-(n+1) kernel is a line. For proper odd prime powers full recovery takes at most n+3. See [the fast comparison](REPAIR.md), [even grids](EVEN.md) and [slow cut factors](CUTS.md). For general composites the maximal staircase remains open. We prove it through n−(n/p−1)/2+1 for every odd composite n with smallest prime factor p. For every even n≥4 with odd part b the proof reaches n−max(2,(b−1)/2). See [the exact binary threshold](BINARY.md) and [the extra rational rung](RECOVERY.md). The [depth continuation theorem](MIRROR.md) gives full recovery by n+O(√n) for all n, improving the [older linear horizon](LINEAR.md). We also reduce the unsolved timing condition to an explicit small residual rank. No actual-grid counterexample was found. Numerical precision still matters, as shown in [the earlier conditioning report](../STABILITY.md).
+**[Full staircase at every prime](PRIMES.md).** Rank equals min(n+k(n−1), n(n+1)) for all k. The order-(n+1) kernel is a line. For proper odd prime powers full recovery takes at most n+3. See [the fast comparison](REPAIR.md), [even grids](EVEN.md) and [slow cut factors](CUTS.md). For general composites the maximal staircase remains open. The [reflected polynomial test](PREFIX.md) proves maximal growth through at least n+1−ceil(2√n) for every odd size, and often further. The earlier bound n−(n/p−1)/2+1 still applies for odd composite n with smallest prime factor p. For every even n≥4 with odd part b the proof reaches n−max(2,(b−1)/2). See [the exact binary threshold](BINARY.md) and [the extra rational rung](RECOVERY.md). The [depth continuation theorem](MIRROR.md) gives full recovery by n+O(√n) for all n, improving the [older linear horizon](LINEAR.md). We also reduce the unsolved timing condition to an explicit small residual rank. No actual-grid counterexample was found. Numerical precision still matters, as shown in [the earlier conditioning report](../STABILITY.md).
 
 ![Prime rank and excess orders](primes.png)
 
@@ -32,7 +32,7 @@ The [irregular ascending counterexamples](../COUNTEREXAMPLE.md) survive. The arg
 
 ## The last two orders
 
-[The period proof](PERIOD.md) bounds the rational order-(n+1) kernel by 1+D+e(n) at every odd n. D is the noncentral binary overlap count and e(n) is floor((n+1)/8) except e(7)=0. The proof uses a repeating subgroup state, with a 32-ring induction step. The [higher precision quotient](quotient.py) gives full staircase certificates at 41, 43, 97 and 257. The atlas shows the general bounds and highlights the separate n=9 certificate.
+The [new bound](PREFIX.md) is 1+D/2 at order n+1 for every odd n. [The earlier period proof](PERIOD.md) bounds the rational order-(n+1) kernel by 1+D+e(n) at every odd n. D is the noncentral binary overlap count and e(n) is floor((n+1)/8) except e(7)=0. The proof uses a repeating subgroup state, with a 32-ring induction step. The [higher precision quotient](quotient.py) gives full staircase certificates at 41, 43, 97 and 257. The atlas shows the general bounds and highlights the separate n=9 certificate.
 
 ## What the staircase still needs
 
@@ -46,6 +46,7 @@ Since an incomplete stall is now impossible, the proposed staircase holds exactl
 | [mirror.py](mirror.py) | All local identities of MIRROR. The 64-site reduction bounds the finite obligations by 264. |
 | [Prime.lean](Prime.lean) | [Arithmetic components](prime-lean.txt) of PRIMES and MIRROR, including the separated gap and valuation threshold. |
 | [repair.py](repair.py) | Actual shifted host rows, early index failure at n=25, the final binary obstruction at powers of two and exterior cut divisors. |
+| [prefix.py](prefix.py) | Reciprocal polynomial test, root count by polynomial gcd and shifted actual host checks. |
 | [period.py](period.py) | All odd residue classes of the repeating state, counter increments and both boundary regions. |
 | [Loop.lean](Loop.lean) | Counter splice, arithmetic induction from the checked premises, and nullity accounting. [Axioms](loop.txt). |
 | [quotient.py](quotient.py) | Quotient dimensions with arbitrary higher terms. [Exact results](quotient.json). |
@@ -100,6 +101,7 @@ export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 SOURCE_DATE_EPOCH=179884
 sha256sum --quiet -c SHA256SUMS
 python3 passive/test_unit.py
 python3 passive/test_wall.py
+python3 passive/prefix.py
 python3 passive/residue.py
 python3 passive/recovery.py
 python3 passive/period.py

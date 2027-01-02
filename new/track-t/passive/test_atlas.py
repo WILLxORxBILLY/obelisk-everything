@@ -10,7 +10,7 @@ with sync_playwright() as pw:
     assert 'Rank 89 of 90' in p.inner_text('#rank')
     assert 'exactly 2' in p.inner_text('#binary')
     p.click('[data-n="15"]')
-    assert 'order 14' in p.inner_text('#scope') and 'order 13' in p.inner_text('#scope')
+    assert 'order 15' in p.inner_text('#scope') and 'order 13' in p.inner_text('#scope')
     assert '10 required' in p.inner_text('#contradiction')
     p.select_option('#divisor','5')
     assert '12 required' in p.inner_text('#contradiction')
