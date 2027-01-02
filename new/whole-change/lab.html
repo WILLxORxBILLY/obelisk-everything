@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What counts as part of a change? · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ebf0eb;color:#163447;font:16px/1.42 system-ui,sans-serif}main{max-width:1290px;margin:auto;padding:22px 25px}header,nav,.tools,footer{display:flex;gap:9px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between}
+small,.tag{color:#116960;font:bold 12px/1.5 monospace;letter-spacing:.08em}h1{font:normal clamp(32px,4.6vw,58px)/1.1 Georgia,serif;margin:8px 0 18px}button,select{cursor:pointer;appearance:auto;color:#18394c;border:1px solid #bccfc8;border-radius:6px;background:white;padding:8px 12px;font-size:14px}button[aria-pressed=true],button:hover{background:#163447;color:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ce642d}input{vertical-align:middle;accent-color:#007669;max-width:135px}nav{margin:8px 0 14px}label{font-size:14px;display:inline-flex;align-items:center;gap:7px}
+article{border-radius:12px;background:#fffefa;border:1px solid #cddbd6;overflow:hidden}.tools{padding:12px 22px;min-height:55px;border-bottom:1px solid #d9e5de;background:#f5f7f2;gap:20px}svg{display:block;width:100%;min-width:760px}#stage{overflow:auto}footer{border-top:1px solid #cddbd6;padding:12px 20px;gap:19px}#caption{max-width:900px;font-size:15px;margin:0}.note{font-size:13px;color:#465b69}a{color:#036963}#save{flex-shrink:0}
+@media(max-width:650px){main{padding:15px 10px}.tools{gap:8px;padding:11px}button{padding:7px}nav{gap:4px}footer{padding:14px}svg{min-width:850px}}
+@media print{@page{size:1250px 885px;margin:0}body{background:white;-webkit-print-color-adjust:exact}main{width:1250px;padding:16px 24px}nav,button,.note,.tools{display:none}article{border:0}h1{font-size:40px;margin-bottom:5px}#stage{overflow:visible}footer{padding:8px 20px}#caption{max-width:1140px;font-size:17px}}
+</style>
+<main><header><small>OBELISK &nbsp; / &nbsp; COMPARISON DYNAMICS</small><small id="ref">A40B91FE &nbsp; + &nbsp; WHOLE AND PART</small></header>
+<h1>What counts as part of a change?</h1><nav id="nav" aria-label="Figures"></nav>
+<article><div class="tools" id="panel"></div><div id="stage" tabindex="0" aria-label="Scrollable mathematical diagram"></div><footer><p id="caption" aria-live="polite"></p><button id="save">Save SVG</button></footer></article>
+<p class="note">Offline lab · Use the controls to vary assumptions. On narrow screens scroll across each diagram. Each plate is a mathematical model. No physical run is inferred.</p></main>
+<script>
+const data=DATA_HERE, $=id=>document.getElementById(id)
+const names=['Two ports','3D closure','Raw signatures','Cycles','Quadratic test','Selectors']
+const ink='#173848',teal='#00786d',rust='#b5461d',slate='#526774',sand='#fffefa',pale='#e2f1eb',rose='#fbe7d8',rule='#c6d7d2',blue='#405e99'
+let art='',page=0
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;')
+function txt(x,y,s,size=19,c=ink,w=400,a='start',font='Arial,sans-serif'){art+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-family="'+font+'" fill="'+c+'" font-weight="'+w+'" text-anchor="'+a+'">'+esc(s)+'</text>'}
+const mono=(x,y,s,c=slate,sz=15,a='start')=>txt(x,y,s,sz,c,600,a,'monospace')
+function box(x,y,w,h,c=rule,r=0){art+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+function line(x,y,a,b,c=rule,w=2){art+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function dot(x,y,r,c){art+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function title(a,b){mono(27,31,'0'+(page+1)+'   /   '+names[page].toUpperCase(),teal);txt(26,77,a,36,ink,400,'start','Georgia,serif');txt(28,110,b,19,slate);line(27,135,1172,135)}
+function banner(a,b){box(26,546,1148,73,ink,8);mono(45,575,a,'#89e6cf',16);txt(45,603,b,19,'white')}
+function range(id,l,min,max,val){return '<label>'+l+' <input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+val+'"><output id="'+id+'out">'+val+'</output></label>'}
+function menu(id,l,list){return '<label>'+l+' <select id="'+id+'">'+list.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')+'</select></label>'}
+const get=id=>Number($(id).value)
+function go(p){
+ page=p
+ $('nav').innerHTML=names.map((n,i)=>'<button aria-pressed="'+(p===i)+'" onclick="go('+i+')">'+(i+1)+' &nbsp;'+n+'</button>').join('')
+ $('panel').innerHTML=[
+ menu('who','Candidate',['c = a + b','Zero','a','b'])+menu('full','Probe menu',['Include other','Raw only']),
+ range('yaw','Rotation',-70,70,30)+range('pitch','Elevation',12,70,29)+menu('via','Route',['Via c','Via zero','Direct only']),
+ range('a','Actor',1,255,3)+range('n','XOR tests',0,5,2),
+ range('mask','Selected cycles',0,15,5)+'<button onclick="invert()">Complement</button>',
+ range('t','Reader',0,127,0)+menu('flip','Orientation',['Select charge 1','Select charge 0','Identity','Whole turn']),
+ menu('type','Charged actor',Object.keys(data.chart.prices).map(a=>'Grade '+a))+range('slot','Comparison count',0,8,6)
+ ][p]
+ if(p===5)$('type').value=Object.keys(data.chart.prices).indexOf('32')
+ $('panel').oninput=()=>draw()
+ draw();$('stage').scrollLeft=0
+}
+const bits=x=>x.toString(2).padStart(8,'0'),pop=x=>x.toString(2).split('1').length-1
+const list=n=>Array.from({length:n},(_,i)=>i),V=list(256),B=(a,b)=>pop(data.chart.dual[a]&b)%2
+function draw(){
+ art='';box(0,0,1200,638,sand)
+ let note=[plane,space,raw,cycles,quad,selectors][page]()
+ document.querySelectorAll('input').forEach(i=>$(i.id+'out').value=i.value)
+ $('stage').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+names[page]+'" viewBox="0 0 1200 638"><title>'+names[page]+'</title><desc>'+esc(note)+'</desc>'+art+'</svg>'
+ $('caption').innerText=note
+}
+function plane(){
+ let w=[3,0,1,2][get('who')],idx=[1,w,2],L=get('full')?2:3
+ title('A third comparison exposes the detour','The proposed whole maps a to b. Each row is a probe. Read across to compare the two routes.')
+ let sym=['0','a','b','c'],P=data.cad[1].points
+ mono(40,185,'PROBE')
+ idx.forEach((v,i)=>{mono(301+i*192,185,['START','CANDIDATE','END'][i],slate,16,'middle');txt(301+i*192,234,sym[v],34,ink,600,'middle')})
+ for(let j=0;j<L;j++){
+  let y=253+j*81
+  box(29,y,760,71,j===2?rose:'#eef3ef',6)
+  mono(52,y+43,['a','b','other(a,b)'][j],j===2?rust:teal,20)
+  idx.forEach((v,i)=>{
+   let k=P[v][j],x=301+192*i
+   if(i<2)line(x,y+35,x+192,y+35,k===P[idx[i+1]][j]?rule:rust,3)
+   dot(x,y+35,24,k?ink:'white');txt(x,y+44,k,25,k?'white':ink,600,'middle')
+  })
+ }
+ let first=P[1].map((v,i)=>v^P[w][i]).slice(0,L),net=P[1].map((v,i)=>v^P[2][i]).slice(0,L)
+ let flags=w===0||w===3, extra=flags&&L===3
+ box(817,162,350,351,ink,9)
+ mono(844,202,'CHANGED PROBES','#8fe2c8',17)
+ txt(845,256,'First move',20,'white');mono(845,303,first.join('  '),'white',34)
+ txt(845,378,'Whole change',20,'white');mono(845,425,net.join('  '),'white',34)
+ mono(845,487,extra?'NEW CHANGE':flags?'APPEARS PARTIAL':'ENDPOINT ONLY','#8fe2c8',18)
+ banner(extra?'WITNESS   /   c = other(a,b)':flags?'RAW MASK ONLY':'TRIVIAL RESTRICTION',extra?'Probe c is restored at the end. The detour changes it twice.':flags?'Both raw probes change overall. Their XOR is missing from this test.':'One of the two moves does nothing. The other accounts for the entire change.')
+ return 'The third answer is calculated from the first two. The zero candidate tests the general theorem. Only c gives a positive two-turn detour on the plane.'
+}
+function space(){
+ title('The same four grades, measured two ways','The added height is the XOR of the two raw readings. Orange marks the proposed route. Green marks the whole.')
+ let th=get('yaw')*Math.PI/180,t=get('pitch')*Math.PI/180
+ let m=[3,0,-1][get('via')]
+ for(let k=0;k<2;k++){
+  let M=data.cad[k],cx=310+580*k
+  mono(cx,170,k?'THREE LINEAR READINGS':'TWO RAW READINGS',teal,17,'middle')
+  let pr=M.points.map(([a,b,c])=>{
+   let x=a-.5,y=b-.5,z=k?c-.5:0,s=x*Math.sin(th)+y*Math.cos(th)
+   return [cx+175*(x*Math.cos(th)-y*Math.sin(th)),340+175*(s*Math.sin(t)-z*Math.cos(t)),s*Math.cos(t)+z*Math.sin(t)]
+  })
+  let edge=(i,j,c,w)=>line(...pr[i].slice(0,2),...pr[j].slice(0,2),c,w)
+  for(let [i,j]of M.edges)edge(i,j,'#b7c6cd',3)
+  edge(1,2,teal,6)
+  if(m>=0){edge(m,1,rust,5);edge(m,2,rust,5)}
+  list(4).sort((a,b)=>pr[a][2]-pr[b][2]).forEach(i=>{
+   let [x,y]=pr[i]
+   dot(x,y,18,sand);dot(x,y,15,i===m?rust:ink);mono(x,y+6,['0','a','b','c'][i],'white',17,'middle')
+  })
+  mono(cx,521,'DIRECT   2'+(m>=0?'      VIA '+['0','a','b','c'][m]+'   '+(k?4:2):''),ink,17,'middle')
+ }
+ banner('HAMMING DISTANCE   /   18 STEP SOLIDS','a and b differ in two readings. With XOR included, every distinct pair differs in exactly two readings.')
+ return 'Rotate the coordinates of the STEP chart. A drawing line shows a comparison between endpoints. The rotation alters the projection only. No physical space is implied.'
+}
+function residual(a,k){
+ let d=data.chart.dual[a],act=data.chart.E.filter(i=>i&d)
+ return V.map(s=>s===0||s===d?0:s&~d?1:act.slice(1,k+1).some(t=>!!(t&s)!==!!(s&act[0]))?2:3)
+}
+function raw(){
+ let a=get('a'),d=data.chart.dual[a],t=pop(d)
+ $('n').max=t-1
+ let k=get('n'),r=residual(a,k),C=[ink,'#dfe8e5',teal,rust]
+ title('The missing XOR tests','Row-major order shows all first-displacement signatures from 0 to 255. The endpoint signature is '+bits(d)+'.')
+ r.forEach((v,i)=>box(47+23*(i%16),156+23*(i>>4),21,21,C[v],2))
+ mono(465,180,'ACTOR '+a+'     /     '+t+' ACTIVE COORDINATES',teal,18)
+ let labels=['Endpoints','Exposed by one raw probe','Exposed by a selected XOR','Remaining apparent parts']
+ labels.forEach((s,i)=>{let y=221+i*49;box(468,y,25,25,C[i],3);txt(511,y+21,s,21,ink);mono(1124,y+21,r.filter(v=>v===i).length,i===3?rust:ink,22,'end')})
+ mono(468,457,'PAIRS   '+k+' / '+(t-1)+'     •     UNLINKED GROUPS   '+(t-k),ink,16)
+ txt(467,506,'Survivors = 2^'+(t-k)+' − 2 = '+(2**(t-k)-2),26,rust,600)
+ banner('RANK EIGHT   /   ONE TREE ON THE ACTIVE RAW COORDINATES','Each XOR links the first active coordinate to another. Connected coordinates must change together.')
+ return 'Change the actor to alter its raw support. A tree on the active coordinates removes every spurious intermediate signature. The raw measurements were already available.'
+}
+function invert(){$('mask').value=15-get('mask');draw()}
+function cycles(){
+ let m=get('mask'),k=pop(m)
+ title('Selecting entire exchanges','At rank four a turn exchanges four pairs and fixes eight grades. The mask selects which pairs to exchange.')
+ mono(42,182,'FOUR HOT PAIRS   /   ACTOR 1')
+ mono(695,182,'FIXED COMPARISON DEFECT')
+ for(let i=0;i<4;i++){
+  let y=228+i*77,on=(m>>i)&1,c=on?teal:slate
+  box(31,y-30,503,62,on?pale:'#edf1f0',6)
+  mono(55,y+6,'P'+i,c,18);mono(153,y+6,2+4*i,ink,20,'middle');txt(232,y+8,on?'↔':'·',28,c,600,'middle')
+  mono(310,y+6,3+4*i,ink,20,'middle');mono(509,y+6,on?'SWAP':'FIX',c,18,'end')
+  mono(676,256+i*68,'P'+i,ink,16,'middle');mono(730+i*68,211,'P'+i,ink,16,'middle')
+  for(let j=0;j<4;j++){
+   let q=((m>>i)^(m>>j))&1
+   box(699+j*68,218+i*68,62,62,q?rust:pale,4);mono(730+j*68,257+i*68,q,q?'white':teal,20,'middle')
+  }
+ }
+ mono(1005,268,'SELECTED',teal);txt(1005,315,k+' / 4',32,ink,600)
+ mono(1005,380,'RANK',teal);txt(1005,427,k&&k<4?2:0,32,ink,600)
+ banner('16 REVERSIBLE MASKS   /   2 ISOMETRIES',k&&k<4?'This restriction alters '+(4*k*(4-k))+' unordered comparisons. Its complement gives exactly the same defect.':'This is '+(m?'the whole action':'identity')+'. Every simultaneous comparison is preserved.')
+ return 'Use Complement to swap the selected and omitted pairs. Each orange cell represents a cross-pair defect. The table determines the selection up to one orientation bit.'
+}
+function qstate(i,f){
+ let t=V.filter(x=>!B(32,x))[i],Q=data.chart.Q
+ function mask(x){return f<2?Q[x]^B(t,x)^f:f-2}
+ let tests=data.chart.prom.probes,x=tests[0][0],y=tests[0][1],u=tests[6][0],v=tests[6][1]
+ return {t,rows:[[x,y],[u,v]],answers:[mask(x)^mask(y),mask(u)^mask(v)],f:mask,weight:data.chart.pairs.filter(p=>mask(p[0])).length}
+}
+function quad(){
+ let ob=qstate(get('t'),get('flip'))
+ title('Two tests without identifying the reader','A translated pair of comparisons detects a quadratic restriction of actor 32. Both tests use the same stable action.')
+ mono(40,181,'QUADRATIC OFFSET   '+ob.t,teal,17);mono(825,181,'TEST OUTPUTS',teal,17)
+ for(let i=0;i<2;i++){
+  let y=268+158*i
+  let [a,b]=ob.rows[i]
+  line(205,y,553,y,rule,4)
+  mono(379,y-16,'difference '+(a^b),slate,16,'middle')
+  for(let j=0;j<2;j++){
+   let x=205+j*348,k=ob.rows[i][j],on=ob.f(k)
+   box(x-84,y-45,168,90,on?teal:'#e3eae6',9)
+   mono(x,y-7,'grade '+k,on?'white':ink,20,'middle')
+   mono(x,y+22,on?'SWAP':'FIX',on?'white':slate,15,'middle')
+  }
+  box(797,y-48,322,96,ob.answers[i]?rose:pale,6)
+  mono(822,y+7,'DEFECT '+(i+1),ink,18)
+  txt(1050,y+14,ob.answers[i],43,ob.answers[i]?rust:teal,600,'middle')
+ }
+ for(let x of [205,553])line(x,314,x,380,blue,2)
+ mono(379,353,'translate by 33',blue,17,'middle')
+ banner('SELECTED   '+ob.weight+' OF 64 PAIRS    /    XOR OF TESTS   '+(ob.answers[0]^ob.answers[1]),ob.answers[0]^ob.answers[1]?'The two displacements are equal. Polarization forces exactly one comparison to change.':'An unrestricted turn or identity preserves both comparisons. This control gives two zeroes.')
+ return 'The fixed quadratic reader may vary across experiments. Under the quadratic promise, one of the two tests must detect a proper restriction. A generic reversible mask would require 63 tests in the worst case.'
+}
+function query(a,n){
+ let L=data.chart.prices[a].slice()
+ L.push(...data.chart.E.filter(j=>!L.includes(j)))
+ let h=V.filter(x=>B(a,x)),u=h[0]
+ let rem=h.filter(x=>L.slice(0,n).every(b=>!B(b,x^u)))
+ return {L,rem,u,h}
+}
+function selectors(){
+ let a=+Object.keys(data.chart.prices)[get('type')],k=data.chart.prices[a].length,n=get('slot')
+ let {L,rem,u,h}=query(a,n),ok=rem.every(x=>x===u||x===(u^a))
+ title('Isolating one hot pair','The recipient is promised hot. The target pair for actor '+a+' contains grades '+u+' and '+(u^a)+'. Follow a target input.')
+ mono(35,175,'ELEMENTARY PROBES   /   SELECTED ORDER',teal,16)
+ L.forEach((x,i)=>{box(32+i*98,199,84,50,i<n?ink:pale,6);mono(74+i*98,231,x,i<n?'white':ink,20,'middle')})
+ mono(36,307,'128 HOT INPUTS   /   SORTED GRADE MASKS')
+ h.forEach((x,i)=>box(35+i%16*36,329+Math.floor(i/16)*23,33,20,x===u||x===(u^a)?teal:rem.includes(x)?rust:'#dce6e2',3))
+ mono(654,369,'TARGET',teal);mono(654,406,'RIVAL',rust);mono(654,443,'REMOVED',slate)
+ for(let i=0;i<3;i++)box(625,353+37*i,18,18,[teal,rust,'#dce6e2'][i],2)
+ box(837,159,330,362,pale,9)
+ mono(862,205,'MINIMUM PROBES',teal,17);txt(855,287,k,76,ink,600)
+ mono(862,349,'SURVIVING RIVALS',teal,17);txt(855,418,rem.filter(x=>x!==u&&x!==(u^a)).length,57,rust,600)
+ mono(862,483,ok?'ISOLATED':'AMBIGUOUS',ok?teal:rust,18)
+ banner('ELEMENTARY MENU   /   20 ACTORS NEED SIX   /   100 NEED SEVEN','Six unrestricted grade probes suffice throughout. Elementary probe availability raises the cost for this bank.')
+ return 'Each cube grade is a mathematical profile. The first surviving target is followed through a shortest elementary menu. No claim about physical sites or free acquisition is made.'
+}
+$('save').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([document.querySelector('svg').outerHTML],{type:'image/svg+xml'}));a.href=url;a.download='Obelisk-'+(page+1)+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+go(0)
+</script></html>

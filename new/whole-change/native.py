@@ -114,6 +114,7 @@ cert={}
 with tempfile.TemporaryDirectory()as f:
  tmp=Path(f)/'run.obl'
  verify(Path('native/Whole.obl'))
+ verify(Path('native/Third.obl'))
  branch()
  split(four,1,4,'Silent')
  split(cube,32,64,'Historical')

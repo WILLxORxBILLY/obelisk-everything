@@ -1,0 +1,26 @@
+model Third { port [a,b] compare = [[0,1],[1,0]] }
+c = other(a,b)
+v = turn(c,a)
+w = turn(b,a)
+finish = turn(a,w)
+read direct = [compare(a,v),compare(b,v)]
+read path = [compare(a,finish),compare(b,finish)]
+prove force([0,0],0,other(direct,path),0)
+read hits = [compare(c,a),compare(b,a),compare(a,w)]
+prove force([0,0,0],0,hits,1)
+read A = [compare(a,a),compare(a,w),compare(a,v)]
+read B = [compare(b,a),compare(b,w),compare(b,v)]
+read C = [compare(c,a),compare(c,w),compare(c,v)]
+prove force([0,0,0],0,other(C,other(A,B)),0)
+read rawStart = [compare(a,a),compare(b,a)]
+read rawMid = [compare(a,w),compare(b,w)]
+read first = other(rawStart,rawMid)
+read total = other(rawStart,direct)
+prove force([0,0],0,total,1)
+prove force(total,1,first,"free")
+read ctest = [compare(c,a),compare(c,w),compare(c,v)]
+prove force([0,1,0],0,ctest,1)
+prove force([0,1,0],1,ctest,0)
+refute covers([A],[0,1,0])
+refute covers([B],[0,1,0])
+prove covers([ctest],[0,1,0])
