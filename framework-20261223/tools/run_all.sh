@@ -110,6 +110,19 @@ report "checks/turok/joint-twist/TwistSign.lean (on 4.15)" $rc "error or sorry"
 cp "$FW/checks/turok/joint-converse/Converse.lean" "$ML/Converse.lean" && out=$(cd "$ML" && timeout 2400 lake env lean Converse.lean 2>&1); rc=$?
 echo "$out" | grep -q "error\|sorryAx" && rc=1
 report "checks/turok/joint-converse/Converse.lean (builds on 4.15 and 4.36)" $rc "error or sorry"
+# Turok, joint-pauli: Pauli.lean imports Converse; build Converse to an olean beside it, then Pauli (Lean 4.15, Mathlib)
+JP=$(mktemp -d); cp "$FW/checks/turok/joint-converse/Converse.lean" "$FW/checks/turok/joint-pauli/Pauli.lean" "$JP/"
+MLP=${MLP:-$(cd "$ML" && lake env sh -c 'echo $LEAN_PATH' | tr ':' '\n' | sed "s|^\./\./|$ML/|; s|^\./|$ML/|" | paste -sd:)}
+out=$(cd "$JP" && LEAN_PATH="$MLP:$JP" "$WORK/lean-4.15.0-linux/bin/lean" -o Converse.olean -i Converse.ilean Converse.lean >/dev/null 2>&1 && LEAN_PATH="$MLP:$JP" "$WORK/lean-4.15.0-linux/bin/lean" Pauli.lean 2>&1); rc=$?
+echo "$out" | grep -q "error\|sorryAx" && rc=1; rm -rf "$JP"
+report "checks/turok/joint-pauli/Pauli.lean (on 4.15)" $rc "error or sorry"
+# Turok, Common_15_Kept: the symmetry law's part 4, rebuilt natively with no shared code; each judgment turned round alone
+F="$FW/checks/turok/obl/Common_15_Kept.obl"; T15=$(mktemp -d); "$OBL" run "$F" > "$T15/o.json" 2>&1; rc=0; grep -q '"all_satisfied": *true' "$T15/o.json" || rc=1
+n=$(grep -c '^\(prove\|refute\) ' "$F"); b=0
+for k in $(seq 1 "$n"); do awk -v k="$k" '/^(prove|refute) /{c++; if(c==k){ if($1=="prove") sub(/^prove/,"refute"); else sub(/^refute/,"prove")}} {print}' "$F" > "$T15/flip.obl"
+  "$OBL" run "$T15/flip.obl" > "$T15/f.json" 2>&1; [ "$(grep -o '"satisfied": *false' "$T15/f.json" | wc -l)" = 1 ] || b=$((b+1)); done
+[ "$b" = 0 ] || rc=1; rm -rf "$T15"
+report "checks/turok/obl/Common_15_Kept.obl (symmetry law part 4, native, $n judgments, flips)" $rc "not satisfied or a flip not refused"
 
 # 3. the bridge to .obl's own Lean dictionary, rebuilt from the untouched collection file
 out=$("$FW/checks/build_obl_bridge.sh" "$ML" 2>&1); rc=$?

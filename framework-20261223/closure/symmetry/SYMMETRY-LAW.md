@@ -220,6 +220,13 @@ Let s be a state, H the symmetries in S that keep s, and "kept" mean kept by eve
 - **Necessity and sufficiency are kept apart.** Part 4's "only if" is a theorem. Its "if" holds for the full symmetry over
   three bits and fails in 168 pairs for a smaller set of maps; both are reported.
 - **The general law is checked against brute force** on every orbit of the tie model (part 1).
+- **An independent native rebuild** (the Turok session, `checks/turok/obl/Common_15_Kept.obl`, at `78f924697`; rechecked
+  here: 18 judgments satisfied, each refused when turned round alone, and its generator `common-gen/gen17.py` rebuilds the
+  file byte for byte). It starts from this report's premises with no shared code and finds the symmetries differently, as
+  the permutations of the 8 cases that keep the 14 half-spaces. Every count of part 4 matches: full symmetry 2,464 kept /
+  3,040 not / 3,040 not completing; linear maps 4,172 / 1,332 / 1,500 with the 168; label 3,040 of 3,040; one end orbit
+  2,256; least orbits 840 / 1,624 / 448 / 112 / 16. Its judgments prove "completes iff some end is kept" under the full
+  group and refute it under the linear maps.
 - **The native files** hold 40 judgments; each is satisfied, and each, turned round alone, gives exactly one failure.
 - **The Lean file** prints the axioms of all 25 theorems; none uses `sorryAx`.
 - **Numbers on the plates** are read from the logs by `plates.py`, not typed.

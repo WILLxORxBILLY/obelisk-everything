@@ -667,7 +667,8 @@ is enacted next when several are possible (the midnight question, first half; li
   the permutations of the 8 cases that keep the 14 half-spaces. Every count of `sym_general.log` matches: full 2,464 kept /
   3,040 not / 3,040 not completing; linear 4,172 / 1,332 / 1,500 with the 168; label 3,040 of 3,040; one end orbit 2,256;
   least orbits 840 / 1,624 / 448 / 112 / 16. 18 judgments, including "completes iff kept" under the full group and its
-  refutation under the linear maps. To be rechecked here when it lands.
+  refutation under the linear maps. *Landed at `78f924697` and rechecked here:* 18 judgments satisfied, each refused when
+  turned round alone; `gen17.py` rebuilds it byte for byte; in run_all; added to the symmetry report's controls.
 - **Restored, not new in kind.** Steps 46 to 48 are the bare-frame instances (no kept actor; "the only invariant weighting
   is uniform"; invariant choices come in pairs), and step 24's turns that do not commute are the bare-frame form of the
   refused step. New: the general law, the step as a way out, the exact cost and weights, and the link counts.
@@ -836,7 +837,7 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   strength (Pusey); what makes the first pair silent (Ellis, next).
 
 **Since the map (Jan 2):**
-- *Turok, joint-pauli* (`claude/turok-files` at `8ad5dc682`, not merged here; hashes as sent: Pauli.lean `178228e3`, run.sh
+- *Turok, joint-pauli* (`claude/turok-files` at `8ad5dc682`, merged here with `78f924697`; in run_all; hashes as sent: Pauli.lean `178228e3`, run.sh
   `71bff284`, Converse.lean `4ac686d5`). Built here on Lean 4.15 with Mathlib v4.15.0: exit 0; `pauli_hyps`,
   `pauli_converse`, `pairfold6`, `pairfold8` use standard axioms only; one linter warning in Converse.lean (an unused section
   variable). The lifts are signed shifts; equal action of UV and VU on every lift with x + y + z + w ≠ 0 gives
