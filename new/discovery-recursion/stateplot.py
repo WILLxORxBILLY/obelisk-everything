@@ -28,5 +28,5 @@ a.bar(x,h,width=.79,color=[teal]*15+[rust]);a.set_xticks(x);a.set_ylabel('States
 a.axvline(11.5,color=ink,lw=1.5,ls='--')
 a.annotate('16 require all 19',xy=(19,16),xytext=(15.4,350),arrowprops=dict(arrowstyle='->',color=rust),color=rust)
 a.set_xlabel('Adaptive readings',color=ink)
-text(.055,.064,'A fixed list needs at least 36 readings. The policy uses 70 distinct locations across all paths.',11,gray)
+text(.055,.064,'A fixed list needs 37–38 readings. The adaptive policy uses 70 distinct locations across all paths.',11,gray)
 for n in ['svg','png']:f.savefig('states.'+n,dpi=152,metadata={'Date':None} if n=='svg' else None)

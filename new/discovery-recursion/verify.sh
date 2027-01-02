@@ -14,6 +14,9 @@ lean Charge.lean |diff -u Charge.log -
 lean ReadCost.lean | diff -u ReadCost.log -
 OUT="$d/ports" python3 -B replay_port.py
 cmp state/port.json "$d/ports/port.json"
+python3 -B obstruction.py "$d/ports/LocalGeometry0.obl" | diff -u state/obstruction.log -
+OUT="$d/fixed" python3 -B panel.py "$d/ports/LocalGeometry0.obl" | diff -u state/panel.log -
+for p in Fixed.obl Fixed.receipt.json; do cmp "state/$p" "$d/fixed/$p"; done
 OUT="$d/states" python3 -B identify.py "$d/ports/LocalGeometry0.obl"
 for p in policy.json Adaptive.obl Adaptive.receipt.json; do cmp "state/$p" "$d/states/$p";done
 OUT="$d/turns" python3 -B turn.py

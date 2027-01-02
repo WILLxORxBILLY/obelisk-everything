@@ -4,7 +4,7 @@ Session **reducibility** · research/force-discovery-d92abba · [Prior result](.
 
 ## How many readings does Obelisk need?
 
-**19 in the worst case, 11.5 on average under uniform weights.** On the [4,320 signed states](STATE.md), one policy simultaneously reaches both lower bounds with exact coefficient access. A fixed panel needs at least 36 readings. The proof charges each missing distinction to a unique neighbor and each unknown sign to an independent hit. The [executable search](identify.py) recovers four balanced scans directly from the native columns. It uses a supplied disjoint-cover strategy and breaks ties by depth and then axis number. The three-turn limit applies to each location. The bank must stay stable through the reads.
+**19 in the worst case, 11.5 on average under uniform weights.** On the [4,320 signed states](STATE.md), one policy simultaneously reaches both lower bounds with exact coefficient access. A fixed panel needs [37 or 38 readings](FIXED.md). The proof charges each missing distinction to a unique neighbor and each unknown sign to an independent hit. The [executable search](identify.py) recovers four balanced scans directly from the native columns. It uses a supplied disjoint-cover strategy and breaks ties by depth and then axis number. The three-turn limit applies to each location. The bank must stay stable through the reads.
 
 ![Exact adaptive acquisition](states.png)
 
