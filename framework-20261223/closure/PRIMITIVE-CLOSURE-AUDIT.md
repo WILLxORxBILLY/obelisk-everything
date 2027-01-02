@@ -1231,7 +1231,10 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   390 and 406 stands (Lincoln's way (a), with only an endless start). In step 350's start of links in three directions the
   start things of a past go as the square of the distance (power 2.00 from depth 5), above the 1 a speed-up needs and below
   nature's 3. Not claimed as the growth of space: in beats such a past grows by root 2 each time, while the law with m as
-  a² gives a as t², and the two do not fit.
+  a² gives a as t², and the two do not fit. *Lincoln:* a lead, to try the same count in a start of places, where run 89
+  found a past is a compact bush, so it may grow as the volume, power 3, nature's number (not run); and a caution, that a
+  shared growth a(t) needs many readers' pasts to fit together, which is 406's agreement, not forced. Lincoln's wording: "for
+  one who reads; a shared growth needs their pasts to agree, which is supplied (406)".
 - *Billy's word to Ellis, Jan 2: "Force the minus".* Ellis takes who sees plus or minus: four made things that cancel, asked
   together, with a product that no act may change, is the same for all rounds if acts carry each round into each other;
   plus has a table of answers, minus has none if an odd closed set of rounds holds each thing twice (Mermin's pentagram).
@@ -1249,8 +1252,9 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   fewer kinds (1,536), and every pair in opposite order on two clocks is unrelated, so no shared moment is forced.
 - *Lincoln, on the double's sign:* Pusey's condition can be dropped, since one neighbour is enough: [[[[x, y], y], y], y]
   can be made step by step and means x, and by step 100's `twice` the two pairs of turns give the same sign factor twice,
-  so x's own sign whatever y's charge. So every start thing with a neighbour has a made double, in meaning and sign. (Asked
-  of Pusey to check on signed words.)
+  so x's own sign whatever y's charge. So every start thing with a neighbour has a made double, in meaning and sign. Pusey
+  checked it on all signed words of two linked pairs (as products it is x y⁴, and y⁴ = 1), dropped the condition, and
+  corrected step 422 in place (staged with 426).
 **Who is on what (as last reported, Jan 2, 03:25 UTC), to keep the sessions from doing the same work twice:** Ellis, "Force the
 minus" (Billy's word): who sees plus or minus, after runs 91 and 92; open from run 92: where the branch comes from. Pusey,
 after steps 398 to 422: checking Lincoln's one-neighbour double on signed words; open from 422: who holds the 216 answers
