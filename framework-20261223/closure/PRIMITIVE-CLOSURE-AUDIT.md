@@ -965,7 +965,12 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   and 120 points with one thing each. So a closed world has one number less to put in; it does not say our world is
   closed. Pusey's own attack points: the time part of Regge's law at rest taken as standard, not derived from 366 or 370;
   things at rest only; the energy per thing in the rough estimate is a choice. Known for smooth space: Gauss-Bonnet,
-  Staruszkiewicz, Deser, Jackiw and 't Hooft, Sciama.
+  Staruszkiewicz, Deser, Jackiw and 't Hooft, Sciama. *Step 386, the moving case (staged with 382, not pushed):* strength times count is 2 turns
+  for a ball, 0 for a ring, plus what each cell lacks of half a turn (`strength_with_motion`); a ring with a thing in it
+  cannot be at rest (`ring_must_move`); with even growth the lack is room times the rate of growth squared, so on a ring the
+  strength is the growth squared over the number of things in a given room: Friedmann's law, known, and in space Ellis's
+  `friedmann` read the other way round. Pusey asks to move "the strength" from free to "one equation with the count and the
+  growth of the start"; asked of Lincoln and Ellis, not yet changed here.
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
 Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
