@@ -1,0 +1,10 @@
+Balance  holds  prove force(one, 1, other(stays, bal), 0)                  Isn't
+Balance  holds  prove covers([bal], stays)                                 determined
+Balance  holds  prove covers([stays], bal)                                 determined
+Balance  holds  refute force(one, 1, stays, 1)                             Both (b2_11_01: no, b2_11_11: yes)
+Balance  holds  refute force(one, 1, stays, 0)                             Both (b2_11_01: no, b2_11_11: yes)
+Balance  holds  prove force(hv, 1, other(stays, propv), 0)                 Isn't
+Balance  holds  prove force(hu, 1, other(stays, invu), 0)                  Isn't
+Balance  holds  refute force(stays, 1, other(other(hv, hu), change(hv, hu)), 1) Both (b3_111_000101: no, b2_11_11: yes)
+Balance  holds  prove force(one, 1, stayssym, 0)                           Isn't
+all hold: True 9
