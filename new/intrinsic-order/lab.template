@@ -1,0 +1,76 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Where can an order come from? | Obelisk</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f1ea;color:#183242;font:15px/1.45 system-ui,sans-serif;margin:0}main{width:min(1120px,94%);margin:22px auto}header,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;border-bottom:2px solid #193246;padding-bottom:10px}
+header,small,button,label,select,output{font:600 13px/1.48 ui-monospace,monospace}header,small{letter-spacing:.09em;text-transform:uppercase}small{color:#0a725b}h1,h2,p{margin:0}h1{font:clamp(36px,5vw,60px)/1.1 Georgia;letter-spacing:-.036em;margin:20px 0 9px}h2{margin:3px 0 9px;font-size:22px;letter-spacing:-.02em}p{color:#465f69;max-width:86ch}article,section{min-width:0;border-radius:10px;padding:20px;background:#fffefa;border:1px solid #c7cbc6}.columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 16px}
+button,select{color:inherit;border:1px solid #98aba8;border-radius:5px;padding:6px 10px;background:#f5f9f5;max-width:100%;cursor:pointer}button:hover,button[aria-pressed=true]{background:#21554f;color:white}.row{margin:14px 0 5px}input{min-width:40px;flex:1;accent-color:#108467}
+svg{display:block;width:100%;margin:10px 0}svg text{font:600 14px monospace;fill:#193747;text-anchor:middle}aside{font-size:14px;border-radius:5px;background:#e0f0e9;padding:10px}section{background:#142f40;border:none;color:#fffaf0}section small{color:#ffcc77}section p{color:#d3e0e3}section input{accent-color:#64d5b9}section aside{background:#24495c}
+#alive{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}#alive span{padding:5px 7px;font:14px monospace;min-width:41px;text-align:center;border:1px solid #6b8d9f;border-radius:5px}#alive span.open{background:#68d9bb;color:#102f40;border-color:#68d9bb}
+footer{margin:15px 0 35px;font-size:13px}.bars{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:end;margin:15px 0}.bars div{border-radius:5px 5px 0 0;text-align:center;padding-top:8px;background:#c9ded6;color:#17374a;font-weight:650;cursor:pointer}.bars .active{background:#166557;color:white}
+@media(max-width:790px){.columns{grid-template-columns:1fr}header,small{font-size:11px}article,section{padding:14px}button,label,output,select{font-size:12px}.row{gap:7px}}
+</style><main><header><span>Obelisk &nbsp; / &nbsp; Intrinsic order</span><span>Native evidence &nbsp; · &nbsp; 01—04</span></header>
+<h1>Where can an order come from?</h1><p>Try to orient a pair, count positive explanations, or trace an act back through its parents. All four experiments use the exact finite evidence packaged in this file.</p>
+<div class=columns><article><small>01 &nbsp; / &nbsp; Reversal</small><h2>Exchange two acts</h2><p>Act 1 is fixed as the first input. Choose the other act. The two paths show how the same word exchanges both.</p>
+<div class=row><select id=bank aria-label="Act family"><option value=Full>255 acts</option><option value=Ports>120 acts</option></select><label for=target>Pair</label><input type=range id=target min=0 value=4><output id=pair></output></div>
+<svg id=swap viewBox="0 0 450 213" aria-label="Profile trajectories"></svg><aside id=swaptxt></aside></article>
+<article><small>02 &nbsp; / &nbsp; Locality</small><h2>Two neighbours per original port</h2><p>The gold edge is the chosen act. Each third vertex supplies a different positive pair producing that same edge.</p>
+<div class=row><label for=ring>Ring size</label><input type=range id=ring min=0 max=4 value=4><output id=rc></output><button id=third>Next pair</button></div>
+<svg id=circle viewBox="0 0 450 213" aria-label="Cycle and two highlighted parents"></svg><aside id=rtxt></aside></article></div>
+<section><small>03 &nbsp; / &nbsp; Parent explanations</small><h2>Recover act 211 from an earlier frontier</h2>
+<p>Expand every available parent pair. Green labels can expand again. Outlined labels are open leaves at this finite stage. Read each mask as a binary profile and take their XOR.</p>
+<div class=row><label for=level>Expansion</label><input id=level type=range min=1 max=41 value=17><output id=lc></output></div>
+<div id=alive></div><aside id=ltxt></aside></section>
+<article style="margin-top:16px"><small>04 &nbsp; / &nbsp; Recovery order</small><h2>Which distinction is recovered first?</h2><p>Two maximal chains use the same eight probes in opposite orders. Each bar counts new readings. Bar heights use a logarithmic scale. Choose a step to inspect the masks.</p>
+<div class=row><button id=forward>Forward</button><button id=backward>Backward</button><label for=step>Step</label><input id=step type=range min=1 max=8 value=1><output id=sc></output></div>
+<div class=bars id=bars></div><aside id=stxt></aside></article>
+<footer>The comparison tables alone select no timeline. The infinite path and tree arguments are mathematical constructions in the accompanying study. The sliders inspect finite witnesses.</footer></main>
+<script>
+const D=NATIVE_RESULTS,$=s=>document.getElementById(s);
+function B(a,b){let x=D.swaps.rows[a]&b,c=0;while(x){x&=x-1;c^=1}return c}
+const T=(a,b)=>B(a,b)?a^b:b;
+function line(p,q,c,w=2){return '<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function txt(x,y,t,n=14){return '<text x="'+x+'" y="'+y+'" style="font-size:'+n+'px">'+t+'</text>'}
+function dot(p,c,r=16){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+c+'" stroke="#34576a"/>'}
+function swap(){
+ const A=D.swaps[$('bank').value].samples;
+ $('target').max=A.length-1;let [a,b,seq]=A[+$('target').value];
+ $('pair').textContent=a+' ↔ '+b;
+ let s='',points='';
+ for(let i=0;i<seq.length;i++)s+=txt(225+((i+.5)/seq.length-.5)*360,18,'turn '+seq[i]);
+ for(let j of [0,1]){
+  let v=j?b:a,prev=null;
+  seq.concat([null]).forEach((u,i)=>{
+   let pt=[45+360*i/seq.length,65+100*(j^(i===seq.length?1:0))];
+   if(prev)s+=line(prev,pt,j?'#c48035':'#177962',4);
+   points+=dot(pt,j?'#ffcf8e':'#80debf',23)+txt(pt[0],pt[1]+5,v,16);
+   prev=pt;if(u!==null)v=T(u,v)
+  });
+  if(v!==(j?a:b))throw Error('swap');
+ }
+ $('swap').innerHTML=s+points;
+ $('swaptxt').textContent=seq.length===1?'Positive comparison. One turn exchanges both inputs.':'Silent comparison. Two commuting turns exchange the pair. One cannot do so.'}
+let k=2;
+function ring(){
+ let d=D.rings[+$('ring').value],n=d.n;if(k>=n)k=2;
+ let pts=Array.from({length:n},(_,i)=>[126+92*Math.sin(2*Math.PI*i/n),107-92*Math.cos(2*Math.PI*i/n)]);
+ let s=pts.map((p,i)=>line(p,pts[(i+1)%n],'#89a3aa')).join('');
+ s+=line(pts[0],pts[1],'#d88d30',6)+line(pts[0],pts[k],'#18826b',4)+line(pts[1],pts[k],'#18826b',4);
+ pts.forEach((p,i)=>s+=dot(p,i===k?'#80debf':i<2?'#ffcf8e':'white',12)+txt(p[0],p[1]+4,i,12));
+ s+=txt(335,66,d.acts,33)+txt(335,87,'edge acts')+txt(335,140,d.star.length,33)+txt(335,162,'possible pairs');
+ $('circle').innerHTML=s;$('rc').textContent=n;
+ $('rtxt').textContent='Edges {0,'+k+'} and {1,'+k+'} produce {0,1}. The full ring still has just two raw neighbours per port.'}
+function level(){
+ let i=+$('level').value,arr=D.frontFull.levels[i-1],parents=new Set(D.tree.Full.events.map(a=>a[2]));
+ $('lc').textContent=i+' / 41';$('alive').innerHTML=arr.map(x=>'<span class="'+(parents.has(x)?'open':'')+'">'+x+'</span>').join('');
+ let ans=arr.reduce((a,b)=>a^b);if(ans!==211)throw Error('frontier');
+ $('ltxt').textContent=arr.length+' distinct ancestors · XOR = '+ans+' · '+arr.filter(v=>parents.has(v)).length+' further expandable'}
+let mode='forward';
+function step(){
+ let i=+$('step').value,l=D.layers[mode],a=l[i-1];
+ for(let m of ['forward','backward'])$(m).setAttribute('aria-pressed',m===mode)
+ $('sc').textContent=i+' / 8';
+ $('bars').innerHTML=l.map((v,j)=>'<div data-j="'+j+'" class="'+(j+1===i?'active':'')+'" style="height:'+(40+13*j)+'px">'+v.length+'</div>').join('');
+ $('stxt').textContent='First mask '+l[0][0]+' · Step '+i+' adds '+a.length+' · Masks '+a.slice(0,12).join(', ')+(a.length>12?' …':'')}
+$('bank').onchange=$('target').oninput=swap;$('ring').oninput=ring;$('third').onclick=()=>{k++;ring()};$('level').oninput=level;
+$('step').oninput=step;for(let m of ['forward','backward'])$(m).onclick=()=>{mode=m;step()};$('bars').onclick=e=>{if(e.target.dataset.j!==undefined){$('step').value=+e.target.dataset.j+1;step()}}
+swap();ring();level();step()
+</script></html>

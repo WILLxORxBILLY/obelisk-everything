@@ -2,6 +2,14 @@
 
 Take the [previous identification](../act-identity/README.md) seriously. An act is a nonzero comparison profile a, equivalently its full native transformation Tₐ. There is no independent occurrence bit. Let H be a connected family of at least two such acts closed under positive produce. We drop the bound on decompositions and all supplied chronological relations. The conclusions below distinguish an unmarked act algebra from an algebra with named extra structure.
 
+**Result.** Neither finite decomposition nor chronological precedence follows in this class. The obstruction is stronger than the absence of a unique first label. An intrinsic strict relation cannot order even one pair of acts. At infinite size there is also a connected, nonrepeating causal explanation with no source, built without assigning dates.
+
+[Order-free source dichotomy](TREE.md) · [Finite contact counterexample](DEGREE.md) · [Recovery and causation](BRIDGE.md) · [Recovery order](RECOVERY.md) · [Marked ports and exact costs](MARKS.md) · [Verification and sources](HANDOFF.md)
+
+Download [Lab.html](Lab.html) and open it locally. The four views show the native reversals, decompositions of one edge, recovery through increasingly distant ancestors and two different first gains.
+
+![Finite replay of the four experiments](Preview.png)
+
 ## Every pair can be reversed from inside
 
 Write B for the binary alternating comparison and P for produce. On positive pairs, P(x,y)=x+y and Tₓ(y)=x+y. On silent pairs, P returns zero and Tₓ fixes y. Call a rule intrinsic if transporting the input structure by an isomorphism transports its answer. In particular a binary relation on an unmarked structure must be preserved by its automorphisms.
