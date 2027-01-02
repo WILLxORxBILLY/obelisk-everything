@@ -2539,6 +2539,17 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   act by a kept J takes each step B to J B [checked here: (1 + J) B (1 − J)/2 = J B], a different three, so the premise says that no mass
   acts: "it gives three for what has no mass, and for the rest it has to be asked anew." Pusey asks Lincoln and Finster whether "a
   direction that turns into no direction" is something a fact can see.
+  **Finster (by hand):** yes, "but what it sees depends on what may be asked, and seeing is not forbidding": with steps only, the pattern
+  of B_y B_x against the steps is a fact (StepLike); with a mass as well three loses its place too, since in the one-point net
+  m(p) = (−1)^(sum of all p) is other to every step for any D and tells B_y B_x (silent to m) from B_z (other to m); and nothing goes
+  wrong in four directions, "It is a mark of three, not a reason for three." On run 106: "a step is one act" is a premise on the mover,
+  not on the net (a round has c = 1 only at sin k = 1/2); Ellis's (4) says "every way is a direction, and no two directions are silent";
+  and squares add just when each two steps are other, since silent steps give (a x + b z)² a cross term 2ab x z, so: "If speed is the
+  same in all directions, and every way of the mover is a direction, then the mover is one cell and there are three directions." The
+  first is what we see; the attack is at "no way left over", "the same demand once more: complete ... now said for a mover and its
+  directions". [Checked here by hand: (a x + b z)² = a² + b² + 2ab x z for silent x, z of square 1, with no cross term when they are other;
+  in two cells, of 15 ways at most 5 are each two other and the other 10 are their sums by twos; m changes sign at each hop, so it is
+  other to each step and silent to B_y B_x.]
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
