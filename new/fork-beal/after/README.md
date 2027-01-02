@@ -2,6 +2,8 @@
 
 [Previous study](../README.md) · [Verification](../INDEX.md) · [December 21 sources](../PROVENANCE.md)
 
+[Report 32 · Ten shared products beat eleven diagonals](all32/REPORT.md) · [Unbounded ranks](all32/layers/README.md) · [Multiplicity law](all32/Minors.md) · [Threshold](all32/Match.md) · [Atlas](all32/atlas/index.html) · [Replay](all32/README.md) · [Handoff](all32/HANDOFF.md)
+
 [Report 31 · Two fives cost exactly 4,454 products](close31/REPORT.md) · [All-size reduction](close31/Family.md) · [Last crossing](close31/Crossing.md) · [Atlas](close31/atlas/index.html) · [Replay](close31/README.md) · [Handoff](close31/HANDOFF.md)
 
 [Report 30 · Twelve readings, ten sufficient](rigid30/REPORT.md) · [All sizes](rigid30/Pressure.md) · [Rank eleven](rigid30/Eleven.md) · [Atlas](rigid30/atlas/index.html) · [Replay](rigid30/README.md) · [Handoff](rigid30/HANDOFF.md)
