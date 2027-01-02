@@ -80,8 +80,9 @@ def chart(A):
                         print('chart',G,L,u,v,w,free,fixed,lines,trials)
                         return L,u,v,w,list(free),fixed,lines
  raise ValueError('search failed')
-def build(A):
- nodes,masks=threshold(A);L,u,v,w,free,fixed,lines=chart(A)
+def build(A,panel=None):
+ nodes,masks=threshold(A)
+ if panel is None:L,u,v,w,free,fixed,lines=chart(A)
  g=[];memo={}
  def op(k,i,j):
     if i>j:i,j=j,i
@@ -100,9 +101,15 @@ def build(A):
     return x
  U=list(range(2,12));Z=[1]+U[:4]
  for l,r in nodes:Z.append(mul(linear(l,Z),linear(r,Z)))
- b=0
+ b=0;borrows=[]
  for j,m in enumerate(masks):
     t=linear(m,Z);b=xor(t,mul(xor(b,t),xor(xor(1,U[4+j]),t)))
+    borrows.append(b)
+ if panel is not None:
+    V=U+[1]+Z[5:]+borrows[:-1]
+    assert len(V)==21
+    out=[linear(m,U) for m in panel[:4]]+[mul(b,linear(m,V)) for m in panel[4:]]
+    return g,out,b,list(range(4)),list(range(4,8))
  R=[linear(m,U) for m in L]+[xor(linear(w,U),mul(linear(u,U),linear(v,U)))]
  out=R[:]
  for j,(m,h) in zip(fixed,lines):
@@ -110,11 +117,11 @@ def build(A):
     # equivalent to f + b*(R[j]+f), absorb f at the decoder
     out[j]=mul(b,xor(R[j],f))
  return g,out,b,free,fixed
-def check():
+def check(panel=None):
  Y=struct.unpack('<8192Q',Path('../discovery-uniform/deploy/raw.bin').read_bytes())
  X=[tuple(y^(x<<48) for y in Y[8*x:8*x+8]) for x in range(1024)]
  A=[x for x in range(1024) if any(X[x])]
- g,out,b,free,fixed=build(A)
+ g,out,b,free,fixed=build(A,panel)
  V=[[0]*1024,[1]*1024]+[[(x>>i)&1 for x in range(1024)] for i in range(10)]
  text=H+''.join(f'read x{i} = {v}\n' for i,v in enumerate(V))
  dep=[0]*12
