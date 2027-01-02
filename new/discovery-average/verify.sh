@@ -22,6 +22,8 @@ python3 -B native.py "$src" >"$OUT/native.log"
 diff -qr native "$OUT/native"
 bash formal.sh "$src"
 bash deploy.sh "$src"
+bash compare.sh
+python3 -B countdown.py "$src" >"$OUT/countdown.log"
 (cd "$OUT" && sha256sum -c images.sha256)
 wait "$shared"
 wait "$direct"
