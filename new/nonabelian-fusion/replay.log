@@ -74,6 +74,10 @@ Primary tau BPZ through 8, Gram ranks [1, 1, 1, 1, 2, 2, 3, 3, 4]
 Primary 1 BPZ through 8, Gram ranks [1, 0, 1, 1, 1, 1, 2, 2, 3]
 Nine primary channels 21 exact leading minors 22 lower coefficients zero 122
 Examples Q13, Q14, Q15 with vacuum 3: -1/10 -1/20 -1/55
+Scalar recursion vs Gram, total order <=4: 4410 coefficients and 61740 PDE tests
+Peak tests: 42 more coefficients, 588 equations
+Nine peeled all-active order 4 at t=1/10000: 4274743482045245038051/4275000000000000000000 tail <= 25336076739497503692787621368113/4784958060665642693231445000000000000000
+All 21 OPE-normalized ratios at s=1/10 positive. Maximum interval width < 1e-13.
 4 labels. Rooted shapes 2 named trees by codimension [(0, 1), (1, 3)]
 5 labels. Rooted shapes 5 named trees by codimension [(0, 1), (1, 10), (2, 15)]
 6 labels. Rooted shapes 12 named trees by codimension [(0, 1), (1, 25), (2, 105), (3, 105)]
@@ -590,6 +594,12 @@ Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 'Ward.index' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ward.span' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ward.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.indicial' depends on axioms: [propext, Quot.sound]
+'Pivot.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Recover.equations' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Recover.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Recover.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]

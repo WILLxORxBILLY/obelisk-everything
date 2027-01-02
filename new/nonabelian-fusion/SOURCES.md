@@ -93,3 +93,5 @@ SHA-256 of the consulted primary texts, in the order of the Huang references in 
 - math/0206206v3 · ef7550299159adba5979d329618aa665043d482e73ba34fcba04ba214d2d89ab
 - math/0502533v2 · 353fd0c0a3fd41234b60455f866818da6f424924f2db5f4cac9fafad21f60632
 - hep-th/9308079v1 · e2ab9a7ead0e4fc2a4819a1afdf890a4d08d084c320266f4b0955ceec3fb72ed
+
+The [scalar evaluator](PIVOT.md) uses the same two Virasoro null relations as S. It takes the three-point normalization from T. The choice of equation and coarse polydisk bound are derived here. [Pivot](Pivot.lean) verifies the integer inequalities and rational majorant, with the differential equations and geometric summation remaining analytic arguments. The interval test is performed in exact rational arithmetic in [pivot.py](pivot.py). No benchmark or claim of optimal convergence radius is involved.

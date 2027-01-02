@@ -29,6 +29,7 @@ python3 audit.py
 python3 residue.py
 python3 orbit.py
 python3 primary.py
+python3 pivot.py
 python3 strata.py
 python3 native.py
 sh proofs.sh
@@ -36,7 +37,7 @@ python3 test_atlas.py
 python3 test_paths.py
 python3 test_nine.py
 python3 test_roots.py
-cp typeset.py GLOBAL.md SCREENS.md BLOWUP.md COVER-TREES.md YANG-AUDIT.md SEWING.md POLAR.md PERIOD.md METRIC.md VARIATION.md REFEREE.md AUDIT.md NINE.md NINE-CHECKS.md THICKENING.md "$work"
+cp typeset.py GLOBAL.md SCREENS.md BLOWUP.md COVER-TREES.md YANG-AUDIT.md SEWING.md PIVOT.md POLAR.md PERIOD.md METRIC.md VARIATION.md REFEREE.md AUDIT.md NINE.md NINE-CHECKS.md THICKENING.md "$work"
 (cd "$work" && python3 typeset.py)
 cmp "$work/nine.pdf" nine.pdf
 echo "Nine-strand typeset proof matches."

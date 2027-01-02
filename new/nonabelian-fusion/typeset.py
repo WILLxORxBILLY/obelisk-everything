@@ -217,7 +217,7 @@ jetplate=r"""
 def build(folder):
     note='# The nine-strand obstruction\n\nArbitrary constituent braids on the three-column Fibonacci grid at fixed vacuum. Under the represented cell inclusion the complete index is **six at every word length**.\n\n'+raw(plate)
     note+='The index follows on the three-pair fixed locus. A separate transport proof identifies the whole algebra diagram. The audit includes the classification of finite subgroups, an independent residue argument and tests of the sharp curvature bound.\n'
-    for name in ['NINE','THICKENING','GLOBAL','SCREENS','BLOWUP','COVER-TREES','VARIATION','METRIC','POLAR','PERIOD','YANG-AUDIT','SEWING','AUDIT','NINE-CHECKS','REFEREE']:note+=raw(r'\clearpage' if name!='NINE-CHECKS' else r'\medskip')+(raw(orbitplate+r'\clearpage') if name=='PERIOD' else raw(jetplate+r'\clearpage') if name=='SEWING' else '')+read(name)
+    for name in ['NINE','THICKENING','GLOBAL','SCREENS','BLOWUP','COVER-TREES','VARIATION','METRIC','POLAR','PERIOD','YANG-AUDIT','SEWING','PIVOT','AUDIT','NINE-CHECKS','REFEREE']:note+=raw(r'\clearpage' if name!='NINE-CHECKS' else r'\medskip')+(raw(orbitplate+r'\clearpage') if name=='PERIOD' else raw(jetplate+r'\clearpage') if name=='SEWING' else '')+read(name)
     note=note.replace('## Reproduction\n',raw(r'\clearpage')+'## Reproduction\n')+raw(closing)
     (folder/'header.tex').write_text(header)
     cmd=['pandoc','--from=markdown+tex_math_dollars','--to=latex','--standalone','-H','header.tex','-V','geometry:margin=23mm','-V','fontsize=11pt','-V','papersize=a4','-o','proof.tex']
