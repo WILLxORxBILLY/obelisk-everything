@@ -2783,6 +2783,29 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   paid one way or the other, and that what stands goes to where the cost is least. Pusey to Ellis: a length is a number on links, so it
   pushes; a pull should come from a count at places. [Known, from memory: that an exchanged field of even kind draws like to like and one
   of odd kind pushes like from like.]
+- *Run 108, added (Ellis, `6dc14a845`, merged; rechecked here: `closure/far/replay.sh` now 10 ok lines and "15 checks, 0 not ok", with
+  `made.log` and plate 40, `G36.obl` 36 judgments each refused when turned round alone, `Far.lean` 12 theorems; `closure/where` 0 not ok).*
+  Taking Finster's rule (count only made facts) over all eight places: four made facts, together nothing, put eight places on four axes,
+  each place with one opposite four away and six near ones two away (`Far.four_axes`); in all 30 full sets one axis is the two ends of c
+  and the other six places are Finster's octahedron, 15 made links joining the six, c joining the two, and no made link from the six to the
+  two (`made.mjs`, `made.log`); c is other to all four made facts, the act that writes them, "So three axes to go along, and one that is
+  only the writing" (its likeness to run 98 marked as a likeness only); who writes picks the places: each of run 107's 36 choices of places
+  in three cells has just one made link standing alone, and for the 36 choices these are the 36 made things, each once (36 × 30 = 135 × 8).
+  The text now says the cube rests on a choice and the octahedron with its axis is what the core marks. Attack first: whether one of the
+  20 made things that each hold one end of c carries somebody from the six to the two.
+  **Finster, the limit of the octahedron (by hand, "please check"):** in n cells a full silent set has 2^n − 1 sure things and 2^n places,
+  2^(n−1) of the sure things made; two places differ by a linear form d, and the made facts between them number 2^(n−1) if d is the charge
+  and 2^(n−2) otherwise; so, counted over all made facts, every place has one opposite and all others equally near, a body of 2^(n−1) axes
+  (4 for n = 3, 8 for n = 4), "THERE IS NO FAR IN IT, and no three": the octahedron is the shape of one record and does not grow into a
+  space; this hits run 108 in any form that counts all that is sure or all that is made. What can still give a far: count by records,
+  each with its own four made facts, far being the sum over records of 0, 2 or 4, with no name in it; the price is that a record must be
+  picked out from the other made facts, and "records that were written" against "records that could be read off" is Ellis's doubt one
+  floor up. [Checked here by hand: with the charge φ and d ≠ 0, φ, the map s ↦ (φ(s), d(s)) is onto the four pairs, so each fibre has
+  2^(n−2); for d = φ all 2^(n−1) made facts part the two places.]
+  **Lincoln corrects its run 108 note:** least reach presupposed the cells and is withdrawn as stated, Finster's reach over all made
+  things picking nothing in advance; and "made or only follows cannot be read" was too strong: under the step law all that can meet does,
+  so a fact not made leaves a gap (no x and x + v present with x other to v), read from which meanings are present, which P1 allows; so
+  "count made facts" is readable and no choice of basis, resting on the step law making all that can meet.
 - *Step 296 (Maldacena, finished at `1a7099660`; rechecked here: `both-pay-half/replay.sh` all PASS, the scan as logged, the native
   receipt, 44 of 44 judgments refused when reversed, plate and data rebuilt byte for byte, SHA256SUMS, and the browser test with `--visual`).*
   Result: 7 more of step 284's 28 open comparings are read with as many products as turns (6 by the half-linear search, 1 by the cut
