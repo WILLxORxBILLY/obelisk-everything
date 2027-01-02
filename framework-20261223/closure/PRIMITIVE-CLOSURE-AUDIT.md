@@ -1216,6 +1216,14 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   are not nature's, if each thing counts by one. This bears on Lincoln's "already supplied for the geometry". Pusey's own
   attack points: that nothing in the register brings in a new start thing (run 92's newcomers are start things not in K),
   and whether the growth law may be read for a start of places at all.
+  *Lincoln, sharper:* by 418's own criterion the speed-up needs the weight of empty room to grow faster than the lengths
+  (m ∝ a³, as the cosmological constant does, speeds up; a fixed list slows). That is Ellis's "what an empty cell holds", the
+  second open number of the strength equation, and none of the three ways to it is in the register: new places come in; each
+  place's weight grows with the lengths; or made things weigh, which adds weight at each act against the balance of 374, 390
+  and 406. So the speed-up sets 374's balance against nature unless one of the first two is put in. Lincoln narrows his
+  entry to "something reads: comes with a start of places, as the local geometry has it"; the global growth is a separate
+  open item. *My check by hand:* from a(1 + a'²) = m, 2 a a' a'' = m' - a' m / a, so the criterion holds, and m ∝ a coasts
+  (a'' = 0): the speed-up needs m to grow strictly faster than a.
 - *Billy's word to Ellis, Jan 2: "Force the minus".* Ellis takes who sees plus or minus: four made things that cancel, asked
   together, with a product that no act may change, is the same for all rounds if acts carry each round into each other;
   plus has a table of answers, minus has none if an odd closed set of rounds holds each thing twice (Mermin's pentagram).
