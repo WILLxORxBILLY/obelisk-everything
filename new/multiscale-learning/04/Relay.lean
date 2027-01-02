@@ -64,6 +64,20 @@ def update (bit active : Bool) : Bool × Bool :=
 theorem split (bit active : Bool) :
     update bit active = (active && !bit, active && bit) := by decide +revert
 
+theorem delayed (a b x y : Bool) :
+    (∀ t, turn a b t = turn x y t) ↔ (a && b) = (x && y) := by
+  constructor
+  · intro h
+    have hh := h false
+    rw [(native a b false).1, (native x y false).1] at hh
+    cases a <;> cases b <;> cases x <;> cases y <;> exact hh
+  · intro e t
+    rw [(native a b t).1, (native x y t).1, e]
+theorem parityFails :
+    (false ^^ false) = (true ^^ true) ∧
+    turn false false false ≠ turn true true false := by decide
+#print axioms delayed
+#print axioms parityFails
 #print axioms native
 #print axioms affine
 #print axioms obstruction

@@ -71,6 +71,8 @@ assert R('.45371')/R('.7')+R('.001')+24*R('-40.32').exp()<R('.6495')
 assert R('.9')*R('.6495')**2<R('.38')
 kick=R('.00008')*R('26.92')+R('.9')*(48+288)/504000
 assert kick<R('.031')
+assert kick+546*R('.00001')<R('.009')
+assert rhs(R(1),2*R(1).tanh()**2-R('.4'))>0
 assert rhs(R('.95'),2*R('.95').tanh()**2-R('.4'))>0
 # Direct reflection and incoherent intensity tap. Guard compensator, marked race, OU.
 p=R('.9')*R('.36')**2

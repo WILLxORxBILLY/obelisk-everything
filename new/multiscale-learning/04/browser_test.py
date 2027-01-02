@@ -1,0 +1,53 @@
+"""Optional headless offline UI regression. Pass --capture for a review image."""
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import sys
+with sync_playwright() as pw:
+    b=pw.chromium.launch(executable_path='/usr/bin/chromium')
+    for width in (360,768,1200):
+        page=b.new_page(viewport={'width':width,'height':920})
+        errors=[]
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.set_content(Path('atlas.html').read_text())
+        page.set_default_timeout(2400)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        def txt(id):return page.locator('#'+id).inner_text()
+        if width==1200 and '--capture' in sys.argv:
+            page.screenshot(path='review.png',full_page=True)
+        assert 'return 0' in txt('levels')
+        assert 'All command pairs off' in txt('levels')
+        page.locator('#time').evaluate("(e)=>{e.value=100;e.dispatchEvent(new Event('input'))}")
+        assert 'cell dark' in txt('levels')
+        page.select_option('#mode','0')
+        page.click('#early')
+        assert 'pending' in txt('levels')
+        page.select_option('#pattern','1')
+        page.click('#late')
+        assert 'return 1' in txt('levels')
+        page.click('#negative')
+        assert 'Bit 1' in txt('channel')
+        page.click('#drop')
+        assert 'Collision' in txt('channel')
+        page.click('#drop')
+        page.click('#positive')
+        assert 'Bit 0' in txt('channel')
+        page.locator('#gain').press('Home')
+        assert '0.01' in txt('channel')
+        page.click('#next')
+        assert '1 marks' in txt('log')
+        page.click('#all')
+        assert 'decision 0' in txt('log')
+        page.select_option('#transaction','23')
+        page.click('#all')
+        assert 'decision 1' in txt('log')
+        page.click('#first')
+        assert 'guard' in txt('log')
+        assert 'Discard 14' in txt('cost')
+        page.locator('#layers').press('End')
+        page.locator('#h').press('Home')
+        assert 'Depth 64' in txt('cost') and '±1' in txt('cost')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert not errors,errors
+        page.close()
+    b.close()
+    print('PASS offline atlas, 360 / 768 / 1200')
