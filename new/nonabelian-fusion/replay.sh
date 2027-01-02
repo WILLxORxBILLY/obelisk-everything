@@ -31,6 +31,7 @@ python3 orbit.py
 python3 primary.py
 python3 pivot.py
 python3 brackets.py
+python3 test_radial.py
 python3 law.py
 python3 strata.py
 python3 native.py

@@ -161,6 +161,51 @@ $$
 $$
 A contradiction. [Radial.residual](Radial.lean) proves this vanishing for any positive integer shift in the rational recurrence, including $\ell=2,3$. Thus both missing equations hold. This is why the level-three relation that removes the simple poles in [Ward](Ward.lean) need not be an independent null-vector postulate.
 
+## Theorem V. Recovering the fusion paths
+
+There are two different converse questions here. First, once the differential law and the second null relation are fixed, which leading powers are possible **without a prescribed alphabet**? Second, could we make an illegal bit string pass by simply subtracting the entire constant defect from each equation?
+
+**Unrestricted exponents.** Take a translation-invariant solution of both families $D_i f=H_i f=0$ in the comb, with the same total degree $N/5$ at the active output. Assume one monomial times a convergent power series in the ratios with nonzero constant term. This allows arbitrary complex powers initially. No logarithmic terms are being classified. Write the leading monomial as $\prod_{i=1}^N x_i^{b_i}$. Put
+$$
+ a_i=5\sum_{j\le i} b_j-i,\qquad e_i=5 b_i=1+a_i-a_{i-1}.
+$$
+Then $a_0=a_N=0$. Exactly the separated strings of zeros and ones can occur as the intermediate $a_i$. Each gives a unique solution up to scaling.
+
+Here is the local calculation. Set $a=a_{i-1}$, $e=e_i$. Drop strictly positive ratio shifts after multiplying the equations by $x_i^2,x_i^3$ respectively. As in Pivot the leading symbol of $x_i^2 B_i(z_i)$ on the monomial is
+$$
+             ih+\sum_{j<i} b_j-b_i=(a-1-e)/5.
+$$
+On the derivative at i replace $b_i$ by $b_i-1$ and multiply the result by $b_i$. For the prime the symbol of $x_i^3 B'_i(z_i)$ is $-2ih-2\sum_{j<i}b_j+b_i$. Indeed after eliminating the origin, the coefficient of $E_j$ for $j\ne i$ is $-r_{ij}-r_{ij}^2$, with $r_{ij}=x_i/(x_i-x_j)$. Its constant is minus two on the inside and zero outside. Thus the constant equations, scaled by 10 and 50, are
+$$
+ S=e^2-3e+2-2a=0,\qquad T=2[e(a-e+4)+2(a-1)-e]=0 .
+$$
+But $T+(e+2)S=e(e-1)(e-2)$. Substitution gives precisely
+$$
+ \begin{array}{c|ccc}
+ e&0&1&2\\ \hline
+ (a_{i-1},a_i)&(1,0)&(0,0)&(0,1)
+ \end{array}
+$$
+over any characteristic-zero field. See [Indices](Indices.lean). Conversely U constructs the simultaneous series for each such path and [Exchange §4](EXCHANGE.md) transports the missing relation to every site. This proves the classification. The level-two **constant** test by itself admits $0,1,3,1,0$ since it reads $(a_i-a_{i-1})^2=a_i+a_{i-1}$. The extra path is only an indicial candidate. This counterexample makes no assertion about solving the full level-two system. U used a Fibonacci composition record to select the law. V recovers the complete set of admissible leading powers within that realization. The two directions do not derive a physical fusion rule from an empty input.
+
+**Adversarial cancellation.** Now allow every binary string $\epsilon_1,\ldots,\epsilon_d$ with active endpoints $\epsilon_0=\epsilon_{d+1}=0$. Define the normalized operators L by the coefficient formula in Pivot even on illegal strings. This deliberately discards any failed constant comparison. In fact $G_i=L_i-\epsilon_{i-1}\epsilon_i/5$ by the preceding expression for S. Can a string with adjacent ones be rescued by the discarded constants?
+
+Take any provisional series with constant coefficient one. At the monomial $t_i$ put $v=[t_i]f$, $(a,b,c)=(\epsilon_{i-1},\epsilon_i,\epsilon_{i+1})$. Only two residuals can occur. They are
+$$
+       R_i=(2+b-a)v+(1+c-b)/5,\qquad
+       R_{i+1}=(2+b-c)v+(1+a-b)/5 .
+$$
+Eliminate v. The resulting comparison at position i is
+$$
+       J_i=(2+b-a)R_{i+1}-(2+b-c)R_i
+           =\tfrac25 b(a-c).
+$$
+It measures the difference of the consecutive adjacent products $ab$ and $bc$. If all comparisons vanish then every adjacent product equals the first, which is zero. Thus even after the cancellation the normalized equations have a simultaneous solution exactly for legal strings. When $J_i$ is nonzero the two residuals in some order are $2v,3v+1/5$. Their smallest possible maximum absolute value is exactly $2/25$. Indeed $2(3v+1/5)-3(2v)=2/5$ and $v=-1/25$ attains equality, also over the complex numbers. Since the first-order coefficients are independent, and a zero comparison allows both readings to vanish, this is also the sharp uniform first-order price for every illegal string. This is an equation residual, independent of device or gate norms.
+
+**Minimal repair.** In the menu of individual zero tests on the $J_i$, any $d-1$ of the d comparisons suffice for $d\ge1$, because the sum telescopes to zero. Omit any two $i<j$ and put ones exactly in positions i through j. Only the omitted comparisons fail. The all-clear path of an adaptive decision tree therefore needs at least $d-1$ questions. At nine this is five out of six. The readings here are different from the five local law tests of U.
+
+[Obstruction](Obstruction.lean) extracts the identity from the actual sums defining L, proves necessity at every length, the exact subset criterion and the scalar real price. It uses zero-based comparison indices. [test_radial.py](test_radial.py) independently composes integer-scaled matrices on arbitrary truncated input arrays at nine. All 21 legal words satisfy the bracket through degree five and every other word fails by degree four. A perturbed forward coefficient fails on the empty vacuum set. These are checks on the operator identity. The all-length necessity proof uses just the first layer.
+
 ## 5. What the comparison buys
 
 The logic of this route is ordered as follows.

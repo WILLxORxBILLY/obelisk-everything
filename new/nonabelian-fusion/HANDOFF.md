@@ -2,6 +2,10 @@
 
 [All-length braid argument](BRAIDS.md) · [Shared charges and joint preparation](DESCENT.md) · [Signed reference](REFERENCE.md) · [Claim ledger](SOURCES.md) · [Exact checks](replay.log) · [Offline explorer](atlas.html) · [Vector plate](plate.pdf) · [Reproducible ZIP](fusion.zip)
 
+## Recovering the fusion paths for Master
+
+**[Theorem V](FORCE.md)** recovers the entire allowed alphabet from the two null equations, given a nonzero leading monomial with regular ratio series and the active output degree. Complex exponents are allowed. [Indices](Indices.lean) checks the local elimination. Even discarding the constant failures on arbitrary binary strings cannot save adjacent vacua. [Obstruction](Obstruction.lean) extracts the exact first-order test from the coefficient operators. Any five of six neighboring comparisons suffice at nine. Any four miss a counterexample. Every illegal string pays a sharp maximum first-order residual of $2/25$. This concerns the specified equations, without a physical leakage interpretation.
+
 ## Five comparisons and one comb for Master
 
 **[Theorem U](FORCE.md)** derives the pair powers $1/5,2/5$ and the level-two differential law from five local leading-term comparisons. It assumes a homogeneous pairwise monic second-order scalar law, the Fibonacci alternatives and deletion of vacuum. Every proper subset of the comparisons misses a rational counterexample. At fixed real ratio $r>1$ the least possible maximum normalized error is
@@ -116,7 +120,7 @@ sh replay.sh > /path/to/fresh.log
 cmp /path/to/fresh.log replay.log
 ```
 
-Use a real writable path. Tested with Linux x86-64, Python 3.12.14, SymPy 1.14.0, NumPy 2.3.5, Matplotlib 3.10.8, Playwright 1.62.0 with Chromium at /usr/bin/chromium, Rust/Cargo 1.101.0 (locked crates), Lean 4.36.0. Byte comparison of graphics depends on the rendering stack. The script prints its scratch directory on stderr. No private v6 checkout is needed for the new checks. Run `python3 replay.py` for standard-library arithmetic alone. Use Python without -O. The 59 Lean files include 561 printed axiom checks, with no sorry or custom axioms. See [the proof map](REFEREE.md) for the assumptions of each component. First run fetches pinned Mathlib v4.36.0 and its required compiled imports. Set `MATHLIB_DIR` to an existing checkout and `MATHLIB_OFFLINE=1` for a populated local cache.
+Use a real writable path. Tested with Linux x86-64, Python 3.12.14, SymPy 1.14.0, NumPy 2.3.5, Matplotlib 3.10.8, Playwright 1.62.0 with Chromium at /usr/bin/chromium, Rust/Cargo 1.101.0 (locked crates), Lean 4.36.0. Byte comparison of graphics depends on the rendering stack. The script prints its scratch directory on stderr. No private v6 checkout is needed for the new checks. Run `python3 replay.py` for standard-library arithmetic alone. Use Python without -O. The 61 Lean files include 571 printed axiom checks, with no sorry or custom axioms. See [the proof map](REFEREE.md) for the assumptions of each component. First run fetches pinned Mathlib v4.36.0 and its required compiled imports. Set `MATHLIB_DIR` to an existing checkout and `MATHLIB_OFFLINE=1` for a populated local cache.
 
 To verify the typeset proof, the full replay uses Pandoc 3.1.11.1, pdfTeX 1.40.26 (TeX Live 2025/dev/Debian) and TikZ. To run only the nine-strand matrices use `python3 -B nine.py` with the Python standard library. The interactive verifier accepts up to 96 signed elementary generators, with the cell and row frames standard. Its limit is independent of the proof.
 

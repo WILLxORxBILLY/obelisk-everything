@@ -113,3 +113,5 @@ SHA-256 of the consulted sources for the commutation and harmonic arguments foll
 - Simpson, IHÉS 75 (1992) · 74651fcdbcd66b5fdf19724b74e0ecbfcad09033dbff2f14c3b7ed2994f76029
 - Morton math/0102098v1 · f4bc5ca0ba1e47aae91c518726360de2d461cb594e6355e6dad5429d6659505b
 - Martirosyan and Wenzl 2001.11440v1 · 61c04410ce71c7806c86fbe7b1cde757ce226a1a9fc11b8ba0fb26560d0610f7
+
+[Theorem V](FORCE.md) uses the same two null equations. The leading powers are classified within the specified monomial series ansatz. The all-length test for illegal paths is on the normalized coefficient system with the constant failures deliberately erased. [Integer matrices](test_radial.py) check arbitrary truncated arrays independently of the construction of any particular solution.
