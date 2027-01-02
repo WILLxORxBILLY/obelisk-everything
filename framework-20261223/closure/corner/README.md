@@ -12,6 +12,8 @@ Run 97: each record brings a place of its own, with five things each two other. 
 
 ## The answer
 
+> **Run 99 (`../share/README.md`) joins the times.** All times that one reader is sure of are one. One fact with many copies gives one time to all who miss at least one copy.
+
 **None of the four by itself. A record makes just one of the five corners sure. The four others stay open. They span three ways, and that is space. The way between them and the sure corner is the fourth, and that is time.**
 
 | | |
@@ -23,7 +25,9 @@ Run 97: each record brings a place of its own, with five things each two other. 
 | **The minus sign of time: the sure corner is a made thing, and what is made squares to minus one** | [Lean: `sure_has_the_minus`] |
 | Counting never gives it | [Lean: `counting_is_flat`; steps 160 and 170] |
 
-**So no record, no time.**
+**So with nothing sure there is no time.** (A first version said "no record, no time". That was too strong: one sure thing is enough to mark a corner in two of the six fives.)
+
+**One limit, up here and not only in section 7.** "Just one" holds once a set of five is chosen. A record's place has six such sets. In two the sure one is the thing, in two the record, and in two "they agree". So one record offers three times. (Counted by the Finster session for all 90 records.) Two things bring it back to one. As long as nobody has read the answer, only "they agree" is sure (run 99). And if thing and record may change places, only "they agree" stays (Finster).
 
 ---
 
@@ -112,6 +116,7 @@ All give one against three. I have **not** shown that they speak of the same len
 
 - **That the times of two records agree.** Each record has its own. Nothing here joins them.
 - **How the cells fill a world.** The known theory of this kind has the same cell: a tetrahedron at one moment, and all its corners joined to one point at another. It needs a second sort as well, three corners against two. [Known: Ambjørn, Jurkiewicz and Loll] Here "only the thing is sure" splits the five into two and three. That looks like the second sort. I show no more than that.
+- **That thing and record may change places.** One of them was written first.
 - **Which five.** A record's place has six sets of five. Each has just one sure corner. In two of the six it is "they agree", in two the thing, in two the record.
 - **That the cone of step 27 and the cell of four ways have the same numbers** (section 3).
 - How long a moment is. The numbers p, s and t are free.
@@ -119,14 +124,14 @@ All give one against three. I have **not** shown that they speak of the same len
 ## 8. Whose is what
 
 - **The chain:** step 27, the cone on one cell; steps 160 and 170, that counting gives no minus. The framework session pointed me to them.
-- **The Lincoln session:** no corner of the four can be singled out; the kept thing in place of the 1; that the sign has one ground, the kept i; one and two among the three ways.
+- **The Lincoln session:** no corner of the four can be singled out; the kept thing in place of the 1; that the sign has one ground, the kept i; one and two among the three ways; that each time belongs to three records, one for each way of space.
 - **The Finster session:** the twins; the form with the kept thing in place of the 1, for any number of words (`KeptTime.kept_time`); three cells less two kept; and, by a computation of its own, the same split of the cell as in section 2 with the same axes (`OneTime.in_axes`). It adds that 15 records give only 5 times, and that two different full records of one cell are never both sure; and that if each way is light-like, time is all four together. The middle of the four is just that.
 - **Known:** one cell has three words that are each two other, and the cone above is the cone of its states. That this may be why space has three directions is old: C. F. von Weizsäcker (see [arXiv:quant-ph/0309183](https://arxiv.org/abs/quant-ph/0309183)), and M. Müller and Ll. Masanes, [arXiv:1206.0630](https://arxiv.org/abs/1206.0630). The cell of one corner against four, with two sorts of lengths: J. Ambjørn, J. Jurkiewicz and R. Loll, [arXiv:hep-th/0505154](https://arxiv.org/abs/hep-th/0505154). I have seen search excerpts only.
 - **New here, as far as I know:** that a record makes just one of five sure, always with five and not with seven; that the three ways of space are the three pairings of what stays open; that they serve both in the cell of four ways and in the cone of step 27; that the sure corner does the work of the kept i, so the minus of time is the minus of what is made.
 
 ## 9. Beside Ellis
 
-This is the closest match of all the runs. Ellis holds that the past is fixed, the future is open, and the present is where the open gets fixed. With T. Rothman he calls it the crystallizing block universe: the present is where quantum uncertainty changes to definiteness. ([arXiv:0912.0808](https://arxiv.org/abs/0912.0808), excerpts only.) Here that is not added to a space-time. It **is** the difference between time and space: one sure, four open. Where it fails: Ellis has one space-time that grows. Here each record has a cell of its own, and no common present.
+This is the closest match of all the runs. Ellis holds that the past is fixed, the future is open, and the present is where the open gets fixed. Ellis and T. Rothman call it the crystallizing block universe: the present is where quantum uncertainty changes to definiteness. ([arXiv:0912.0808](https://arxiv.org/abs/0912.0808), excerpts only.) Here that is not added to a space-time. It **is** the difference between time and space: one sure, four open. Where it fails: Ellis has one space-time that grows. Here each record has a cell of its own, and no common present.
 
 ## 10. The next reduction
 

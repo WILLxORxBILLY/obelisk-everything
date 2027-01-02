@@ -454,8 +454,21 @@ Full text: `closure/keep/README.md`; page `closure/keep/atlas.html`; plate 28; r
 
 Full text: `closure/corner/README.md`; page `closure/corner/atlas.html`; plate 29; replay `closure/corner/replay.sh`. Builds on runs 87 to 97, steps 27, 160 and 170, the Finster session's twins and light-like ways, and the Lincoln session's proof that no corner of the four is singled out (told to me).
 - **A record makes just one of five sure, in every world** (`Corner.marks_one`; 3,240 of 3,240 in E6, 4,800 of 4,800 in four bigger worlds). The four others stay open. With seven it can miss: 30 of 135 full records (`seven_can_miss`).
-- **Nothing marked, no time** (`no_mark_no_time`). With a record the cell of ten links splits into one way to the sure corner, one from the thing to its record, and two across (`with_a_record`).
+- **Nothing marked, no time** (not "no record, no time": one sure thing can mark a corner) (`no_mark_no_time`). With a record the cell of ten links splits into one way to the sure corner, one from the thing to its record, and two across (`with_a_record`).
 - **Space is the three ways to pair the four open corners.** They are silent to the sure one and each two other (`three_axes`; G26, 21 judgments). So they are x, y, z of step 27, and the sure corner does the work of its kept i (`pairings`; a first version said "of its 1", which was wrong).
 - **The minus** does not come from counting (`counting_is_flat`, as steps 160 and 170). **It is there because the sure corner is made, and what is made squares to minus one** (`sure_has_the_minus`: (t w + X)(t w − X) = −(t² − x² − y² − z²); after the Lincoln session's "one ground, the kept i"). Put in: that this product counts. Other grounds: no share below nothing (`shares_make_a_cone`), or news that stays small (`marked_is_time`, run 88), or light-like links to the sure corner (`light_ways`, Finster). Not shown: that these speak of one length.
 - **Read into it:** ways are directions (attack this first); the record is full; the product that counts.
+- **Limit:** one record offers three times, one for each of thing, record and "they agree", by the choice of the five (Finster). As long as the answer is not read, only "they agree" is sure (run 99).
+- **Settled by run 99:** facts do not clash, and one fact for all gives one time.
 - **Next:** why is there one time for all?
+
+## One time for all who miss a copy (Jan 2, Ellis session, run 99; hard problems 1 and 3)
+
+Full text: `closure/share/README.md`; page `closure/share/atlas.html`; plate 30; replay `closure/share/replay.sh`. Builds on runs 94, 96, 97 and 98, with an attack by the Finster session built in, and points from the Lincoln and Pusey sessions (told to me).
+- **One time because facts do not clash.** Two times need two sure things that are other to each other (`Shared.two_times_need`). Two sure corners are silent, so they are one time, t₁ + ε t₂ (`two_are_one`, `any_number_is_one`, `one_reader`).
+- **Only while the ways of space are open.** Who has read the answer is sure of one way as well, and it falls in with time: a ray of light is left (Finster, `one_ray`).
+- **Two readers** can share a time just when what they keep is silent (`share_iff`). Blindly this does not carry over: in 30 to 43 % of all threes two pairs can and the third can not (`shared.log`).
+- **One fact with many copies gives one time to all who miss at least one copy** (`all_who_miss_one`; 247 of 252 readers, the 5 others reach all copies). Who reaches all and is sure of what holds them together stands outside (`who_stands_outside`).
+- **Space is not shared by this,** but all three relations between the ways of two cells can be sure together while each way is open (`ways_can_be_joined`; G27, 25 judgments).
+- **Read into it:** that there is a fact for all (attack this first). Shared is the axis, not its direction, and not the hour.
+- **Next:** why is there one space for all?
