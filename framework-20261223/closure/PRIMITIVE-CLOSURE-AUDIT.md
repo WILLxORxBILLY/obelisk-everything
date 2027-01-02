@@ -2028,5 +2028,14 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   one fact with many copies held together by c (run 94): whoever misses a copy has it as an i, any two copies are in step, so all who
   miss at least one copy share one time, and only one who reaches all copies and is sure of c stands outside (Wigner and the friend);
   not shared: the three ways of space. Next, if it stands: why one space.
+- *Finster's list for one time (rings.py, all 64 sign tables and sizes 1 to 3; reported):* Lincoln's "rings forced by symmetry under
+  the full record" holds only if thing and record may be exchanged; if the record keeps each as it is, 32 tables single out nothing,
+  16 with rings alike and 16 with 2 + 2; so "thing and record may be exchanged" replaces "no ring of three singled out", and it picks
+  "they agree" as the sure corner, makes the rings alike and makes the two pairs alike; and the sizes stay: one against three exactly
+  when 2|across| > |inside|. Five items, not three: "other" has a size and amounts are real; thing and record may be exchanged;
+  2|across| > |inside|; the 1 or the kept J as time, for words; the determinant as what counts; the first three speak of the table of
+  ways and the last two of words, and that they speak of the same numbers is not shown. Finster's point to attack: if "r is a record
+  of h" is a fact with a direction, 2 + 2 is allowed and three times stand side by side. Finster's time files are pushed on its own
+  branch (`b698f8da0`, draft PR #2), being rechecked here.
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
