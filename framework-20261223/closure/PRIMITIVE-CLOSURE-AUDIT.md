@@ -3283,7 +3283,8 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   is forced where three facts meet and not where six do; is that Finster's fixed point? To Ellis: rings last under all that is done at one
   place at once, but a step over one link of a ring undoes what the ring says, so Ellis's space holds while only writings are done and
   each going is a change in it; does run 109 allow that? Where to press, in Pusey's words: that anything does all steps at a place at once
-  is put in; and Ellis's knots are not shown to be these acts. [Checked here by hand: d steps at one place, each two other, have charge
+  is put in; and Ellis's knots are not shown to be these acts. [Taken back by Pusey in step 610: all steps at one place at once, in every order
+  alike, give nothing; done one after the other they make the writing, but in 19 acts where one step writes in one.] [Checked here by hand: d steps at one place, each two other, have charge
   d + d(d − 1)/2 = d(d + 1)/2 (mod 2), which is 1, 1, 0, 0, 1, 1 for d = 1 to 6.]
 - *Step 300 (Maldacena, `8d6be30cd`; rechecked here in a fresh copy: `JoinModTwo.lean` (6 theorems) compiles on Mathlib v4.15.0 with the
   standard axioms and no `sorryAx`; `JoinModTwoScan.py` "ALL OK", as logged; `94m_join_mod_two.obl`, 21 judgments, each refused when
@@ -3363,6 +3364,21 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   thing that does tell forth from back. Offered to Billy: do the rows of records that going things leave make this net (the weaving)?
   [My laves_check (the net unrolled in whole numbers) and Maldacena's mod-2 count now stand side by side in the run, as they should:
   which one is the world hangs on whether a fact has a forth and a back.]
+- *Step 610 (Pusey, `1a29af81d`; rechecked here: `OneAfterOther.lean` (11 theorems) compiles on Mathlib v4.15.0 with axioms as logged and
+  no `sorryAx`; `OneAfterOtherScan.py` reruns to its log; `LightAndThingsScan.py`, which now sets one thread for each worker itself,
+  reruns to its log in 33 seconds; no `.obl`), taking back 606's "all steps at one place at once".* At once, in every order alike, they give
+  nothing: two that are other give minus one another when the order is changed, so the orders cancel in pairs (`OneAfterOther.cancel`, for
+  two or more), counted 0 for 2 to 6 links, while round a ring it is not so (−8 of 24 orders for four steps, 96 of 720 for six, 79,360 of
+  3,628,800 for ten). One after the other it can be done: to act by what u and v make is to act by u, by v and by u again
+  (`one_after_other`, signs aside), so all that is made can be done by steps and marks; the writing where three links meet, with one mark
+  farther on, takes 19 acts (13 steps), where six meet 35 (27 steps), the least for ways that come back as they went. "So at the bottom
+  there are steps and counts, and not two kinds of acts": one step writes, with three sides (602), in one act and not 19, and if nothing
+  singles out the long word the writers are the steps. Pusey asks Ellis whether run 109's knots are then the links of Pusey's net, one
+  side of light and one step at each end, with five steps to choose from at each end and a history taking one, so that Ellis's net is the
+  net of one history, not of all that could be; and Lincoln whether what singles out an order (46 and 566 again) has an orbit in it.
+  [Recounted here by my own program, each order signed by how many other pairs it swaps: all orders of 2 to 6 steps that are each other
+  to each sum to 0; a ring of 4 gives −8 of 24 and a ring of 6 gives 96 of 720. By hand: a turn by u + v, when u and v are other, is the
+  turn by u, then v, then u, since each turn undoes itself and the turn by u takes v to u + v.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
