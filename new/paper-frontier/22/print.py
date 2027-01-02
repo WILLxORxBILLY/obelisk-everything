@@ -4,7 +4,7 @@ from urllib.parse import urljoin
 from pathlib import Path
 out=Path(sys.argv[1]).resolve()
 here=Path(__file__).resolve().parent
-base='https://github.com/WILLxORxBILLY/obelisk-everything/blob/b9e5d1ed56f79ef6bf2685a0bf7303f0cf9e597d/new/paper-frontier/22/'
+base='https://github.com/WILLxORxBILLY/obelisk-everything/blob/d17df55d4617c2b081f93a82d8fc6af2edd03f94/new/paper-frontier/22/'
 header=r'''\documentclass[10pt,a4paper]{article}
 \usepackage[margin=23mm,top=24mm,bottom=24mm]{geometry}
 \usepackage{amsmath,amsfonts,amssymb,fontspec,graphicx,array,xcolor,longtable,array,booktabs,calc,fancyhdr,titlesec,hyperref,needspace}
@@ -39,6 +39,9 @@ header=r'''\documentclass[10pt,a4paper]{article}
 {\centering\fontsize{19}{23}\selectfont\bfseries\color{teal}
 $7\ \mathrm{turns}\qquad 5\ \mathrm{layers}\qquad 37\ \mathrm{products}$\par}
 \vspace{3mm}
+\textbf{Fixed roster.} The hard twelve-dimensional example now costs between 149 and 169 calls. Exact completion through 129 calls outside the silent subgroup costs 169. The unrestricted optimum remains open.\\[2pt]
+\textbf{Observation.} The live coherent polar signal vanishes. Two stable invocations with an off-sheet probe recover the missing bit. Fresh hidden calibration can erase it.\\[2pt]
+\textbf{Prepared roster.} Seven is the exact dispatch minimum. The 37 positive products below attain the optimal depth five on Sparse A.\\[3pt]
 \includegraphics[width=\linewidth]{stock.png}\par
 {\small\color{ink}Sparse A. Each node is an actual binary grade. Horizontal position gives production depth. Gold indicates a dispatched grade. The product count is a witness. Both turn count and depth at seven are optimal.}\par
 \vspace{4mm}
