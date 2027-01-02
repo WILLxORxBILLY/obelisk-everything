@@ -12,6 +12,8 @@ These are statements about acquired constraints. A physical erasure is a differe
 
 ## Theorem
 
+This uses the unsigned chordless-circuit generator theorem of [Bérczi, Boros and Makino, §4.1, Theorem 16](https://doi.org/10.1016/j.jcta.2023.105838). Here the costs count both the orientation and each concrete assignment. The argument below includes the signed extension, then optimizes auxiliary contacts for the arm family.
+
 A rule tests a conjunction of already asserted signed contacts and asserts one signed conclusion. Require soundness on every consistent input, completeness at saturation from every partial assignment, and no extra fact types outside K. Count each distinct signed implication once. No negative test for absence or free aggregate comparison is allowed. Call a circuit a minimal linearly dependent set C. In the simple binary system call C chordless if
 
     K ∩ span C = C.
