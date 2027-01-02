@@ -1,0 +1,14 @@
+# The last obstruction fits in 43 pairs
+
+[Two internal sets](seeds.json) · [Extract](blocks.py) · [43 rows](blocks.json) · [Proof terms](Fibre.lean) · [Kernel output](Fibre.log) · [Second encoding](Terminal.lean)
+
+Fix one of the two internal choices from the [second reduction](AUDIT.md). The remaining readings form an arbitrary subset of 64 exterior points. On a tight support G with h internal hits, look at two signs agreeing on all h. The places where the signs differ outside the perpendicular form a block. The original force judgment requires at least one reading from this block.
+
+* If h=3 there is one remaining place in the panel on G. The block contains the eight exterior points of G. Exactly one must be taken.
+* If h=2 there are two remaining places. Choose a pair differing in four exterior places. The four complementary places are also a difference block. Indeed multiply the relative character by the character of the hyperplane cut by the perpendicular of x. This keeps agreement on the internal points and reverses agreement on all eight exterior points. Each half needs a reading, so exactly one must be taken in the specified block.
+
+No supports with just one internal hit are needed. Keeping only two-hit supports was insufficient on the first seed. An [initial reduction](reduce.py) deleted whole supports. The final [reduction](blocks.py) extracts exact-one constraints from actual signed pairs, eliminating each dispensable constraint. Every retained block is necessary **within its displayed subfamily**. Removing one makes those remaining constraints jointly satisfiable. This does not assert the smallest possible certificate.
+
+The two contradictions require 21 and 22 blocks. In [blocks.json](blocks.json), each row gives the exterior bit mask, support index in first-appearance order and two zero-based state indices. Bit j refers to the j-th exterior axis in ascending order. [emit.py](emit.py) independently checks the recorded pair and the exact-one implication on all sufficient completions of its support. [kernel.py](kernel.py) emits an explicit proof by repeatedly selecting an uncovered block and taking each possible reading in turn. Selecting any already excluded reading contradicts the at-most-one condition on an earlier block. In just 50 and 30 nodes respectively, every branch closes.
+
+[Lean 4.15.0](Fibre.log) verifies both terminal contradictions as statements about **every** predicate on the original grade numbers, with no axioms. The [bit-vector repeat](Terminal.log) uses bv_decide and reports propext, Classical.choice, Lean.ofReduceBool and Quot.sound. Neither proof assumes a fixed limit of 12 exterior readings. The earlier reductions, the interpretation of the bank and the translation of each pair to a constraint remain mathematical and computational checks outside Lean.
