@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One i for all places</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#191919;--soft:#666;--grid:#dadada;--s1:#257de0;--s2:#d9541a;--know:#dcebfb}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--soft:#9c9c9c;--grid:#4a4a4a;--s1:#4a9bf2;--s2:#f08040;--know:#1d3550}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:860px;margin:0 auto;padding:32px 20px 64px;overflow-x:clip}h1{font-size:26px;line-height:1.25;margin:0 0 8px}h2{font-size:19px;margin:44px 0 4px}p{margin:8px 0;max-width:68ch}.soft{color:var(--soft);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:12px 0}fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:end}legend{font-size:14px;color:var(--soft);padding:0 0 4px}label{font-size:14px;color:var(--soft);display:grid;gap:4px}button,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--grid);border-radius:6px;padding:6px 12px;min-height:40px}button{cursor:pointer}button:hover{border-color:var(--soft)}
+.verdict{font-weight:600;min-height:4.5em}figure{margin:0}svg{width:100%;height:auto;display:block}svg text{font-size:15px;fill:var(--ink)}svg .s{fill:var(--soft);font-size:13px}
+table{border-collapse:collapse;margin:12px 0;font-size:15px}th,td{text-align:left;padding:6px 18px 6px 0;border-bottom:1px solid var(--grid);vertical-align:top}
+</style></head><body><main>
+<h1>One i for all places</h1>
+<p>Each place has five things, each two other to each other. Together the five are silent to the place. That sum is its i. Links join the places. Does every place keep its i, and do all of them stay in step?</p>
+<h2>1. Link three places</h2>
+<div class="row"><fieldset><legend>The first link touches</legend><label>at the left place<select id="a"></select></label><label>at the middle place<select id="b"></select></label><button id="act1">Let it act</button></fieldset><fieldset><legend>The second link touches</legend><label>at the middle place<select id="c"></select></label><label>at the right place<select id="d"></select></label><button id="act2">Let it act</button></fieldset></div>
+<figure id="g"></figure><p class="verdict" id="say" aria-live="polite"></p>
+<p class="soft">A link that touches an even number of the five leaves the i of that place alone. It looks there just like a thing of the place. A link that touches an odd number turns the i round when it acts. An orange line end means: odd.</p>
+<h2>2. All 325 ways to link them</h2><table id="t"></table>
+<p class="soft">Records: something can be written down, read, and still be there. Complete: every question is carried by something made.</p>
+</main><script>
+const W=/*LOG*/0,$=i=>document.getElementById(i),css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();let s;
+for(const k of 'abcd'){$(k).innerHTML=[1,2,3,4,5].map(i=>`<option value="${i}">${i} of 5</option>`).join('');$(k).value='2';$(k).onchange=()=>{s=[0,0,0];show()}}
+const M=()=>[...'abcd'].map(k=>+$(k).value),find=m=>W[m.join('')]||W[[...m].reverse().join('')];
+$('act1').onclick=()=>{const m=M();s[0]^=m[0]%2;s[1]^=m[1]%2;show()};$('act2').onclick=()=>{const m=M();s[1]^=m[2]%2;s[2]^=m[3]%2;show()};
+function show(){const m=M(),[kept,agree,complete,rec]=find(m),cx=[130,410,690],cy=130;let g='';const pt=(p,i,r)=>{const a=(-90+72*i)*Math.PI/180;return[cx[p]+r*Math.cos(a),cy+r*Math.sin(a)]};
+ const link=(x,y,mx,my)=>{const X=(cx[x]+cx[y])/2;const end=(p,n,dir)=>`<line class="end${n%2?' odd':''}" x1="${X}" y1="${cy}" x2="${cx[p]+dir*98}" y2="${cy}" stroke="${n%2?css('--s2'):css('--s1')}" stroke-width="5"/><text class="s" x="${cx[p]+dir*104}" y="${cy-12}" text-anchor="middle">${n}</text>`;g+=end(x,mx,1)+end(y,my,-1)+`<rect x="${X-9}" y="${cy-9}" width="18" height="18" rx="4" fill="${css('--ink')}"/>`};link(0,1,m[0],m[1]);link(1,2,m[2],m[3]);
+ for(let p=0;p<3;p++){g+=`<circle cx="${cx[p]}" cy="${cy}" r="92" fill="${css('--know')}" stroke="${css('--s1')}" stroke-width="1.5"/>`;for(let i=0;i<5;i++)for(let j=0;j<i;j++){const[a,b]=pt(p,i,70),[c,d]=pt(p,j,70);g+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${css('--grid')}"/>`}for(let i=0;i<5;i++){const[a,b]=pt(p,i,70);g+=`<circle cx="${a}" cy="${b}" r="7" fill="${css('--ink')}"/>`}g+=`<circle cx="${cx[p]}" cy="${cy}" r="21" fill="${css('--bg')}" stroke="${css('--ink')}" stroke-width="2"/><text class="i" x="${cx[p]}" y="${cy+6}" text-anchor="middle" style="font-style:italic;font-size:18px">${s[p]?'−i':'i'}</text>`}
+ $('g').innerHTML=`<svg viewBox="0 0 820 260" role="img" aria-label="three places and two links">${g}</svg>`;const step=s[0]===s[1]&&s[1]===s[2];
+ $('say').textContent=(kept?'Both links leave every i alone. So each place keeps its i, and no comparing tells one from another: there is one i for all three. ':`Some link turns an i. ${step?'Now the three are in step. Let a link act.':'Now the three are out of step.'} Then they do not agree for good. `)+(rec?'Records can be kept in this world. ':'No record can be kept in this world. ')+(complete?'It is complete.':'It is not complete.')}
+const T={};for(const r of Object.values(W)){const k=r.join();T[k]=(T[k]||0)+1}$('t').innerHTML='<tr><th>Ways</th><th>Each keeps its i</th><th>All agree for good</th><th>Complete</th><th>Records</th></tr>'+Object.entries(T).sort((a,b)=>b[0].localeCompare(a[0])).map(([k,v])=>`<tr><td>${v}</td>${k.split(',').map(x=>`<td>${+x?'yes':'no'}</td>`).join('')}</tr>`).join('');
+s=[0,0,0];show();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',show);
+</script></body></html>
