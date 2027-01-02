@@ -1,0 +1,604 @@
+{
+ "samples": [
+  {
+   "tag": "Single",
+   "words": [
+    [],
+    [
+     255
+    ],
+    [
+     255,
+     255
+    ],
+    [
+     255,
+     255,
+     255
+    ]
+   ],
+   "paths": [
+    [
+     1
+    ],
+    [
+     1,
+     254
+    ],
+    [
+     1,
+     254,
+     1
+    ],
+    [
+     1,
+     254,
+     1,
+     254
+    ]
+   ],
+   "stream": [
+    895
+   ],
+   "first": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "core": [
+    {
+     "op": "finite",
+     "input": {
+      "records": [
+       1,
+       254,
+       1,
+       254
+      ],
+      "targets": [
+       0,
+       1,
+       1,
+       1
+      ],
+      "probes": [
+       [
+        0,
+        1,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        1,
+        1,
+        1
+       ],
+       [
+        0,
+        1,
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "current": {
+      "collision": [
+       0,
+       2
+      ]
+     },
+     "record_ids": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "repair": {
+      "decoder": {
+       "domain": 4,
+       "nodes": [
+        [
+         1,
+         1,
+         0
+        ],
+        [
+         0,
+         1,
+         2
+        ]
+       ],
+       "roots": [
+        3
+       ]
+      },
+      "minimum": 1,
+      "optimal_count": 3,
+      "probes": [
+       1
+      ],
+      "record_ids": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "sufficient": true
+     },
+     "target_ids": [
+      0,
+      1,
+      1,
+      1
+     ]
+    },
+    68,
+    {
+     "op": "finite",
+     "input": {
+      "records": [
+       1,
+       254,
+       1,
+       254
+      ],
+      "targets": [
+       0,
+       1,
+       1,
+       1
+      ],
+      "probes": [
+       [
+        0,
+        1,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        1,
+        1,
+        1
+       ],
+       [
+        0,
+        1,
+        1,
+        1
+       ],
+       [
+        1,
+        1,
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "current": {
+      "collision": [
+       0,
+       2
+      ]
+     },
+     "record_ids": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "repair": {
+      "decoder": {
+       "domain": 4,
+       "nodes": [
+        [
+         1,
+         1,
+         0
+        ],
+        [
+         0,
+         1,
+         2
+        ]
+       ],
+       "roots": [
+        3
+       ]
+      },
+      "minimum": 1,
+      "optimal_count": 3,
+      "probes": [
+       1
+      ],
+      "record_ids": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "sufficient": true
+     },
+     "target_ids": [
+      0,
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "Slide",
+   "words": [
+    [
+     255,
+     3
+    ],
+    [
+     3,
+     255
+    ]
+   ],
+   "paths": [
+    [
+     1,
+     254,
+     253
+    ],
+    [
+     1,
+     2,
+     253
+    ]
+   ],
+   "stream": [
+    895,
+    1471
+   ],
+   "first": [
+    1,
+    0
+   ],
+   "core": [
+    {
+     "op": "finite",
+     "input": {
+      "records": [
+       253,
+       253
+      ],
+      "targets": [
+       1,
+       0
+      ],
+      "probes": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "current": {
+      "collision": [
+       0,
+       1
+      ]
+     },
+     "record_ids": [
+      0,
+      0
+     ],
+     "repair": {
+      "collision": [
+       0,
+       1
+      ],
+      "sufficient": false
+     },
+     "target_ids": [
+      0,
+      1
+     ]
+    },
+    68,
+    {
+     "op": "finite",
+     "input": {
+      "records": [
+       253,
+       253
+      ],
+      "targets": [
+       1,
+       0
+      ],
+      "probes": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "current": {
+      "collision": [
+       0,
+       1
+      ]
+     },
+     "record_ids": [
+      0,
+      0
+     ],
+     "repair": {
+      "decoder": {
+       "domain": 2,
+       "nodes": [
+        [
+         0,
+         1,
+         0
+        ]
+       ],
+       "roots": [
+        2
+       ]
+      },
+      "minimum": 1,
+      "optimal_count": 1,
+      "probes": [
+       4
+      ],
+      "record_ids": [
+       0,
+       1
+      ],
+      "sufficient": true
+     },
+     "target_ids": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "Erase",
+   "words": [
+    [
+     255,
+     1
+    ],
+    [
+     254
+    ]
+   ],
+   "paths": [
+    [
+     1,
+     254,
+     255
+    ],
+    [
+     1,
+     255
+    ]
+   ],
+   "stream": [
+    895,
+    0
+   ],
+   "first": [
+    1,
+    0
+   ],
+   "core": [
+    {
+     "op": "finite",
+     "input": {
+      "records": [
+       255,
+       255
+      ],
+      "targets": [
+       1,
+       0
+      ],
+      "probes": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "current": {
+      "collision": [
+       0,
+       1
+      ]
+     },
+     "record_ids": [
+      0,
+      0
+     ],
+     "repair": {
+      "decoder": {
+       "domain": 2,
+       "nodes": [
+        [
+         0,
+         1,
+         0
+        ]
+       ],
+       "roots": [
+        2
+       ]
+      },
+      "minimum": 1,
+      "optimal_count": 3,
+      "probes": [
+       0
+      ],
+      "record_ids": [
+       0,
+       1
+      ],
+      "sufficient": true
+     },
+     "target_ids": [
+      0,
+      1
+     ]
+    },
+    68,
+    {
+     "op": "finite",
+     "input": {
+      "records": [
+       255,
+       255
+      ],
+      "targets": [
+       1,
+       0
+      ],
+      "probes": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "current": {
+      "collision": [
+       0,
+       1
+      ]
+     },
+     "record_ids": [
+      0,
+      0
+     ],
+     "repair": {
+      "decoder": {
+       "domain": 2,
+       "nodes": [
+        [
+         0,
+         1,
+         0
+        ]
+       ],
+       "roots": [
+        2
+       ]
+      },
+      "minimum": 1,
+      "optimal_count": 4,
+      "probes": [
+       0
+      ],
+      "record_ids": [
+       0,
+       1
+      ],
+      "sufficient": true
+     },
+     "target_ids": [
+      0,
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "stats": {
+  "never": 45520,
+  "empty": 257112,
+  "forced": 120,
+  "mixed": 55776
+ }
+}
