@@ -5,6 +5,7 @@ Light on a closed net of 8 places in each of four directions, one angle on each 
   C: B for each of the two ways round, one after the other : (2 + 2 cos F)^2
 For each, what one link more costs at 2 and at 3 links between two charges, as in step 590: nearly the same at both if charges are held, a third if they are free. Beside it exp(k cos F) at k = 0.9 and 1.1. And the mean of cos F. Each run is done twice, from all angles near 0 and from angles by lot. 600 rounds are not enough for some starts by lot; with the word long there are 6000.
 And the same for the light of names of two alike (steps 582 and 586): U is what is left over round a square, and a its first number, so U and U back together are 2 a. Ways A, B and C with a in the place of cos F. The mean of a, and which k of step 586 has the same mean, by runs with exp(4 k a) at k = 0.3, 0.4, 0.5 and 0.6.
+And is it the zero of B at half a turn that sets charges free (the framework session's question)? 1 + 2 b cos F with b below 1/2 has no zero; b is how much going round once counts beside being left alone. For exp(k cos F) at the edge, k = 1.01, it is 0.45.
 The lots are fixed, but a processor of another kind may round otherwise and then draw others. The numbers then differ by about what is given as stray."""
 import math, os, sys
 for x in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS'): os.environ[x]='1'
@@ -12,6 +13,7 @@ from multiprocessing import Pool
 import numpy as np
 L=8; rl=lambda p,d,s=1: np.roll(p,-s,d)
 W={'A':lambda F:(1+2*np.cos(F))**2,'B':lambda F:2+2*np.cos(F),'C':lambda F:(2+2*np.cos(F))**2}
+for b in (.42,.45,.48): W['1 + %s cos F'%(2*b)]=lambda F,b=b: 1+2*b*np.cos(F)
 def run(x):
     nm,seed,N,hot=x; w=W[nm] if nm in W else (lambda F,k=float(nm): np.exp(k*np.cos(F))); rng=np.random.default_rng(seed); A=(math.pi if hot else .1)*(2*rng.random((4,)+(L,)*4)-1); par=np.indices((L,)*4).sum(0)%2==0; rows=[]; size=1.2; took=[]
     def sides(d): return [(rl(A[e],d)-rl(A[d],e)-A[e]) for e in range(4) if e!=d]+[(-rl(rl(A[e],e,-1),d)-rl(A[d],e,-1)+rl(A[e],e,-1)) for e in range(4) if e!=d]
@@ -57,9 +59,10 @@ if __name__=='__main__':
         with Pool(4) as p: R=p.map(run,J,chunksize=1)
         for j,(c,e) in zip(J,R): print('one angle,',j[0],', start','by lot' if j[3] else 'near 0',', 6000 rounds : mean of cos F',round(c[0],4),'; one link more costs at 2 and 3 links',[round(x,4) for x in c[1:]],'give or take',[round(float(x),4) for x in e[1:]],'; the second over the first',round(c[2]/c[1],2))
         sys.exit()
-    N=int(sys.argv[1]) if len(sys.argv)>1 else 600; J=[('angle',a,101+2*i+h,N,h) for i,a in enumerate(('A','B','C','0.9','1.1')) for h in (0,1)]+[('names',a,121+2*i+h,N//3,h) for i,a in enumerate(('A','B','C','0.3','0.4','0.5','0.6')) for h in (0,1)]
+    N=int(sys.argv[1]) if len(sys.argv)>1 else 600; J=[('angle',a,101+2*i+h,N,h) for i,a in enumerate(('A','B','C','0.9','1.1')) for h in (0,1)]+[('angle','1 + %s cos F'%(2*b),141+i,N,0) for i,b in enumerate((.42,.45,.48))]+[('names',a,121+2*i+h,N//3,h) for i,a in enumerate(('A','B','C','0.3','0.4','0.5','0.6')) for h in (0,1)]
     with Pool(4) as p: R=dict(zip([(j[0],j[1],j[4]) for j in J],p.map(job,J,chunksize=1)))
     for nm in ('A','B','C','0.9','1.1'):
         for h in (0,1): c,e=R['angle',nm,h]; print('one angle,',nm if nm in W else 'exp(%s cos F)'%nm,', start','by lot' if h else 'near 0',': mean of cos F',round(c[0],3),'; one link more costs at 2 and 3 links',[round(x,3) for x in c[1:]],'give or take',[round(float(x),3) for x in e[1:]],'; the second over the first',round(c[2]/c[1],2))
+    for b in (.42,.45,.48): c,e=R['angle','1 + %s cos F'%(2*b),0]; print('one angle, 1 + %s cos F, b = %s : one link more costs at 2 and 3 links'%(2*b,b),[round(x,3) for x in c[1:]],'give or take',[round(float(x),3) for x in e[1:]],'; the second over the first',round(c[2]/c[1],2))
     ks=(.3,.4,.5,.6); v=[(R['names',str(k),0][0]+R['names',str(k),1][0])/2 for k in ks]; print('names, exp(4 k a) : mean of a for k = 0.3, 0.4, 0.5, 0.6',[round(x,3) for x in v])
     for nm in ('A','B','C'): a,b=R['names',nm,0],R['names',nm,1]; m=(a[0]+b[0])/2; print('names,',nm,': mean of a from near 0 and by lot',round(a[0],3),round(b[0],3),'give or take',round(max(a[1],b[1]),3),'; the same mean as k =',round(float(np.interp(m,v,ks)),2) if v[0]<=m<=v[-1] else ('below 0.3' if m<v[0] else 'above 0.6'))
