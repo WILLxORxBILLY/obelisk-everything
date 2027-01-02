@@ -40,9 +40,9 @@ Nobody can be sure of two things that are other. So one reader has at most one t
 
 **Is this too strong?** The Finster session asks so, rightly: let the reader also read the answer. Then the thing h is sure as well, so it is in step with w too. But h is one of the three ways of space. So that way falls in with time, and only t + ε x is left: a ray of light. (Finster: `one_ray`, told to me.) That is so, and it shows where the line is. **A way of space is open. What is read is no longer a way for the one who read it.** So "in step" means "one time" only as long as the ways are open.
 
-This also settles which of three is the time. Finster found that one record offers three: the thing, the record, and "they agree". As long as nobody has read the answer, only "they agree" is sure. [Mine]
+**Which of three?** Finster found that one record offers three times: the thing, the record, and "they agree". For one who has not read the answer only "they agree" is sure, so for them there is one. [Mine]
 
-**And nothing tells the thing from its record.** Take any made thing v that is other to both, a way across. Let v act, and then h + r + v. Now the thing is where its record was, and the record where the thing was. What is kept stays, "they agree" stays, and so does all that is silent to v and to h + r. This holds in any world. [Lean: `change_places`; Program: 3,240 of 3,240 in the least world] Such a v lies in the record's own three cells, so nothing outside them is touched. [Mine, by run 97] Of the three only "they agree" stays where it is. So of the three times it is the one that needs no name. (Found by the Finster session, asked as a test by the Lincoln session.) Which of the two was written first is a fact of how they were made, and nobody reads that. (Run 92)
+**For one who has read it, the three are alike.** Take any made thing v that is other to both, a way across. Let v act, and then h + r + v. Now the thing is where its record was, and the record where the thing was. What is kept stays, "they agree" stays, and so does all that is silent to v and to h + r. This holds in any world. [Lean: `change_places`; Program: 3,240 of 3,240 in the least world] In the same way the thing and "they agree" change places, and then the record stays. [The same theorem; Program: 3,240 of 3,240] Such a v lies in the record's own three cells, so nothing outside them is touched. [Mine, by run 97] So no law that reads only what things mean can tell the three apart. **Which of them is called time is then a name,** and so is which way of space was read. Only the order in which they were made tells them apart, and nobody reads that. (Run 92) The Finster session found this, and Lincoln asked for the test. (For a few minutes this report said that "they agree" needs no name. That was wrong.)
 
 ## 2. Two readers
 
@@ -104,11 +104,12 @@ But look at how the ways of two cells stand to each other. Who has read an answe
 - That the world has a fact that reaches all. In a world where things are far apart, no fact does, for a while.
 - That clocks go alike, or how they differ when bodies move.
 - Anything on how long a time is.
+- What tells time from the way of space that was read, for one who has read it. Nothing that is sure does.
 
 ## 9. Whose is what
 
 - **Known:** if each body has a time of its own, the laws fit only if their rules of change are silent to each other: P. A. M. Dirac 1932; S. Petrat and R. Tumulka, [arXiv:1308.1065](https://arxiv.org/abs/1308.1065). That is our "silent". That with two times nothing could be foretold: M. Tegmark, [arXiv:gr-qc/9702052](https://arxiv.org/abs/gr-qc/9702052). The friend in the box is E. P. Wigner's. I have seen search excerpts only.
-- **The Finster session:** the attack in section 1, `one_ray` and `leads_out`; three times for one record, and that exchange picks one.
+- **The Finster session:** the attack in section 1, `one_ray` and `leads_out`; three times for one record, and that they are alike (`agree_is_alike`).
 - **The Lincoln session:** axis and direction; that "sure for the world" means a public fact.
 - **The Pusey session:** readers must hang together; no ring of readers turns the signs.
 - **Run 97** (two who keep are in step) and **run 94** (copies, and who can tell).

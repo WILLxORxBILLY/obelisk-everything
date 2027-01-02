@@ -27,7 +27,7 @@ Run 97: each record brings a place of its own, with five things each two other. 
 
 **So with nothing sure there is no time.** (A first version said "no record, no time". That was too strong: one sure thing is enough to mark a corner in two of the six fives.)
 
-**One limit, up here and not only in section 7.** "Just one" holds once a set of five is chosen. A record's place has six such sets. In two the sure one is the thing, in two the record, and in two "they agree". So one record offers three times. (Counted by the Finster session for all 90 records.) Two things bring it back to one. As long as nobody has read the answer, only "they agree" is sure (run 99). And two acts make thing and record change places, in any world. Only "they agree" stays (Finster; Lean: `Shared.change_places`, run 99).
+**One limit, up here and not only in section 7.** "Just one" holds once a set of five is chosen. A record's place has six such sets. In two the sure one is the thing, in two the record, and in two "they agree". So one record offers three times. (Counted by the Finster session for all 90 records.) For one who has not read the answer, only "they agree" is sure, so there is one. For one who has read it, the three are alike: acts exchange any two of them, in any world. Then which one is called time is a name. (Finster; Lean: `Shared.change_places`, run 99)
 
 ---
 
