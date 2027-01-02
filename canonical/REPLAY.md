@@ -346,3 +346,16 @@ for file in Endure Unordered Echo; do lean "$work/$file.lean"; done
 ```
 
 The three files print 14, four and twelve axiom reports. Their lists use at most propext, Classical.choice and Quot.sound. [R35](registry/THEOREMS.md#r35), [R36](registry/THEOREMS.md#r36) and [N33](registry/THEOREMS.md#n33) retain separate paper arguments. The 23 native paths in those two updates contain 22 new distinct inputs. Across 4,396 requests the single unsatisfied assertion is the [deliberate collision control](registry/THEOREMS.md#u28).
+
+### Charged orbit restriction
+
+Run `python3 -I canonical/concordance/core90-charged-orbits.py` for [U30](registry/THEOREMS.md#u30). The replay produced the same JSON as the source report, with 1,792 cases, 152 high-rank cases and 48,255 two-turn pair checks. The test enumerates radical labels for comparison. The compact classification in [U29](registry/THEOREMS.md#u29) uses linear elimination on each queried fibre.
+
+For [N35](registry/THEOREMS.md#n35), run the unchanged Lean 4.36.0 source. Its six local statements use at most propext.
+
+```sh
+set -e
+work=$(mktemp -d)
+git show 14fba842f7d5a2922c1644311ed7e6a6043e4104:new/forced-test/Enact.lean > "$work/Enact.lean"
+lean "$work/Enact.lean"
+```

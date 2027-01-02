@@ -10937,6 +10937,165 @@
         "commit": "19ab8cc41297a5f9447aee1e7796eae5e630b2e0",
         "path": "new/vacuum-continuum/descent/data/Lost.obl"
       }
+    },
+    {
+      "id": "C90",
+      "aliases": [
+        "Core-XC"
+      ],
+      "uses": [
+        "C89",
+        "W03",
+        "N21"
+      ],
+      "status": "conditional",
+      "source": "C90",
+      "locator": "Theorem A and rank-four counterexample",
+      "hypotheses": "Nondegenerate binary alternating comparison B and fixed quadratic refinement q. All turns with actor a orthogonal to K and q(a)=1 are available. Put W=K perpendicular, R its radical and s=dim W−dim R.",
+      "statement": "For s≥6 the outside orbits are exactly joint fibres of the K reading and q. Two charged turns suffice. K stays pointwise fixed. In the rank-four hyperbolic example with K zero, six hot grades split into two triples despite identical signatures.",
+      "evidence": {
+        "blob": "d14b48e4af3159ef4bbd7344ede58985e871fe57",
+        "commit": "27f2f0632863415730626d1fa93edf2f31bb558a",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/CORE-XC-CHARGED-RECORD-ORBITS.md"
+      }
+    },
+    {
+      "id": "U29",
+      "aliases": [
+        "exceptional-orbits"
+      ],
+      "uses": [
+        "C90"
+      ],
+      "status": "conditional",
+      "source": "U29",
+      "locator": "Theorem B",
+      "hypotheses": "Residual rank at most four. Split W into R plus a complement U, with a representative of the reading fibre fixed.",
+      "statement": "A graph on at most sixteen complement coordinates has affine radical labels given by two linear equations. In each component the adjusted radical coordinate modulo the span of edge directions and cycle displacements determines the orbit. The bound applies per queried reading fibre.",
+      "evidence": {
+        "blob": "d14b48e4af3159ef4bbd7344ede58985e871fe57",
+        "commit": "27f2f0632863415730626d1fa93edf2f31bb558a",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/CORE-XC-CHARGED-RECORD-ORBITS.md"
+      }
+    },
+    {
+      "id": "U30",
+      "aliases": [
+        "charged-graph-controls"
+      ],
+      "uses": [
+        "C90",
+        "U29"
+      ],
+      "status": "finite-acquisition",
+      "source": "U30",
+      "locator": "Independent replay and core90-charged-orbits.py",
+      "hypotheses": "All sixteen refinements of every rank-four retained subspace in the supplied space and 720 seeded rank-six and rank-eight cases.",
+      "statement": "The full graph comparison passes 1792 cases including 152 high-residual-rank cases and 48255 pair checks. The small-case verifier enumerates radical labels. Its cost is separate from the compact algorithm.",
+      "evidence": {
+        "blob": "d14b48e4af3159ef4bbd7344ede58985e871fe57",
+        "commit": "27f2f0632863415730626d1fa93edf2f31bb558a",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/CORE-XC-CHARGED-RECORD-ORBITS.md"
+      }
+    },
+    {
+      "id": "A57",
+      "aliases": [
+        "forced-blind-prefix"
+      ],
+      "uses": [
+        "A50",
+        "A51"
+      ],
+      "status": "reported",
+      "source": "A57",
+      "locator": "Absence adversary and price iteration",
+      "hypotheses": "Same warm cap of 24 operations with 270 possible supports and the two-frame continuation requirement. Uniform long-run mean.",
+      "statement": "The first three moves must cover every support. The reported relaxation raises the lower endpoint of A51 to 2.891205751223328… turns, leaving the 2.902100955 construction as an upper bound. No finite search horizon on the actual controller is assumed.",
+      "evidence": {
+        "blob": "846dfce195a54a4bfe6de1239c9bd3c85ffd5965",
+        "commit": "1adfc82c4a024471de7bb49106770e0d40523fff",
+        "path": "new/discovery-exact/PREFIX.md"
+      }
+    },
+    {
+      "id": "N35",
+      "aliases": [
+        "perpetual-positive"
+      ],
+      "uses": [
+        "N22",
+        "N28",
+        "U22"
+      ],
+      "status": "lean-replay",
+      "source": "N35",
+      "locator": "Enact.one, again, period, perpetual and change",
+      "hypotheses": "Three named occupants with positive middle links. Repeat the six ordered contacts 01,10,20,02,12,21 on current occupants. Compare the original input and one modified by the middle turning the first.",
+      "statement": "Every round returns six positive answers. The drift has period dividing four. A different endpoint comparison can persist between the two records. Availability of a distinguishing test does not compel the schedule to exercise it.",
+      "evidence": {
+        "blob": "ce04201d3bd870088f1b60431b118bf3901996a4",
+        "commit": "14fba842f7d5a2922c1644311ed7e6a6043e4104",
+        "path": "new/forced-test/Enact.lean"
+      }
+    },
+    {
+      "id": "N36",
+      "aliases": [
+        "periodic-contact-record"
+      ],
+      "uses": [
+        "N35"
+      ],
+      "status": "finite-rust",
+      "source": "N36",
+      "locator": "Six.obl",
+      "hypotheses": "Two concrete encodings of the positive-middle trial with the supplied contact word.",
+      "statement": "The native checks validate the archived comparisons on these cases. The infinite repetition argument uses N35.",
+      "evidence": {
+        "blob": "bbc437e29645e2438735deaf8ad4307161faad78",
+        "commit": "14fba842f7d5a2922c1644311ed7e6a6043e4104",
+        "path": "new/forced-test/native/Six.obl"
+      }
+    },
+    {
+      "id": "M51",
+      "aliases": [
+        "exchange-sector"
+      ],
+      "uses": [
+        "M36"
+      ],
+      "status": "reported",
+      "source": "M51",
+      "locator": "Theorem 1",
+      "hypotheses": "Closed two-write recovery model. Suppose a five-qubit message exists. In a real product chart take C=VVᵗ/16 and η the squared Frobenius norm of its part antisymmetric under partial transpose of E.",
+      "statement": "The reported necessary condition is η>0.05915 for all remaining support sizes 8 through 28, strengthened to η>0.1984 at eight. This excludes real square senders under those hypotheses. The complex case is open.",
+      "evidence": {
+        "blob": "8078a5961ac61cf513dad969ba81ea27f54c2381",
+        "commit": "73c9e521d3e53919b4eab4a3554645f551e96c08",
+        "path": "new/integration/report-37/01-exchange.md"
+      }
+    },
+    {
+      "id": "M52",
+      "aliases": [
+        "slot-asymmetry"
+      ],
+      "uses": [
+        "M36",
+        "M51"
+      ],
+      "status": "reported",
+      "source": "M52",
+      "locator": "Theorem 2",
+      "hypotheses": "Same closed two-write problem, 26 message levels and normalized vectorized sender. Compare purities of BE and AE.",
+      "statement": "The reported absolute purity difference exceeds 27/5000. This obstructs slot symmetry at that size. It does not establish existence or a global lower bound of 27.",
+      "evidence": {
+        "blob": "8078a5961ac61cf513dad969ba81ea27f54c2381",
+        "commit": "73c9e521d3e53919b4eab4a3554645f551e96c08",
+        "path": "new/integration/report-37/01-exchange.md"
+      }
     }
   ],
   "discovery": {
@@ -10966,7 +11125,7 @@
     "mathlib_replay": "batch.json",
     "advances": "advances.json",
     "supplementary_native": "advance-native.json",
-    "supplement_cutoff": "2027-01-02T17:52:16Z",
+    "supplement_cutoff": "2027-01-02T17:55:30Z",
     "further": "further.json"
   }
 }

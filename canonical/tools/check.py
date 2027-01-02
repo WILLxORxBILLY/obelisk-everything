@@ -111,7 +111,11 @@ report = pins['anchors']['C88']
 recipe = (ROOT/'canonical/concordance/core88-ternary.py').read_bytes()
 if git('cat-file','blob',report['blob']).split(b'```python\n')[1].split(b'```')[0] != recipe:
     raise SystemExit('C88 embedded program differs')
-print('PASS all 40 handoff files, 74 subsequent Core research files through LXXXIX and V7 receipts')
+report = pins['anchors']['C90']
+orbit = (ROOT/'canonical/concordance/core90-charged-orbits.py').read_bytes()
+if git('cat-file','blob',report['blob']).split(b'```python\n')[1].split(b'```')[0] != orbit + b'\n':
+    raise SystemExit('C90 embedded program differs')
+print('PASS all 40 handoff files, 75 subsequent Core research files through XC and V7 receipts')
 
 if (PINS/'advances.json').is_file():
     delta=json.loads((PINS/'advance-native.json').read_bytes())

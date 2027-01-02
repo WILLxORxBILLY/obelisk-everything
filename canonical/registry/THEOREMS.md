@@ -5521,3 +5521,83 @@ Use the displayed pooled record and fine target. Submit a refutation and then an
 Rows 0 and 1 collide. The refutation is satisfied and the assertion fails on the same record. This explains the deliberate disagreement in the recent native ledger.
 
 Depends on [N27](#n27), [U27](#u27).
+
+## C90
+
+**Core-XC** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/27f2f0632863415730626d1fa93edf2f31bb558a/new/joint-acquisition-frontier/core-concordance-v1/CORE-XC-CHARGED-RECORD-ORBITS.md) · Theorem A and rank-four counterexample
+
+Nondegenerate binary alternating comparison B and fixed quadratic refinement q. All turns with actor a orthogonal to K and q(a)=1 are available. Put W=K perpendicular, R its radical and s=dim W−dim R.
+
+For s≥6 the outside orbits are exactly joint fibres of the K reading and q. Two charged turns suffice. K stays pointwise fixed. In the rank-four hyperbolic example with K zero, six hot grades split into two triples despite identical signatures.
+
+Depends on [C89](#c89), [W03](#w03), [N21](#n21).
+
+## U29
+
+**exceptional-orbits** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/27f2f0632863415730626d1fa93edf2f31bb558a/new/joint-acquisition-frontier/core-concordance-v1/CORE-XC-CHARGED-RECORD-ORBITS.md) · Theorem B
+
+Residual rank at most four. Split W into R plus a complement U, with a representative of the reading fibre fixed.
+
+A graph on at most sixteen complement coordinates has affine radical labels given by two linear equations. In each component the adjusted radical coordinate modulo the span of edge directions and cycle displacements determines the orbit. The bound applies per queried reading fibre.
+
+Depends on [C90](#c90).
+
+## U30
+
+**charged-graph-controls** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/27f2f0632863415730626d1fa93edf2f31bb558a/new/joint-acquisition-frontier/core-concordance-v1/CORE-XC-CHARGED-RECORD-ORBITS.md) · Independent replay and core90-charged-orbits.py
+
+All sixteen refinements of every rank-four retained subspace in the supplied space and 720 seeded rank-six and rank-eight cases.
+
+The full graph comparison passes 1792 cases including 152 high-residual-rank cases and 48255 pair checks. The small-case verifier enumerates radical labels. Its cost is separate from the compact algorithm.
+
+Depends on [C90](#c90), [U29](#u29).
+
+## A57
+
+**forced-blind-prefix** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/1adfc82c4a024471de7bb49106770e0d40523fff/new/discovery-exact/PREFIX.md) · Absence adversary and price iteration
+
+Same warm cap of 24 operations with 270 possible supports and the two-frame continuation requirement. Uniform long-run mean.
+
+The first three moves must cover every support. The reported relaxation raises the lower endpoint of A51 to 2.891205751223328… turns, leaving the 2.902100955 construction as an upper bound. No finite search horizon on the actual controller is assumed.
+
+Depends on [A50](#a50), [A51](#a51).
+
+## N35
+
+**perpetual-positive** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/14fba842f7d5a2922c1644311ed7e6a6043e4104/new/forced-test/Enact.lean) · Enact.one, again, period, perpetual and change
+
+Three named occupants with positive middle links. Repeat the six ordered contacts 01,10,20,02,12,21 on current occupants. Compare the original input and one modified by the middle turning the first.
+
+Every round returns six positive answers. The drift has period dividing four. A different endpoint comparison can persist between the two records. Availability of a distinguishing test does not compel the schedule to exercise it.
+
+Depends on [N22](#n22), [N28](#n28), [U22](#u22).
+
+## N36
+
+**periodic-contact-record** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/14fba842f7d5a2922c1644311ed7e6a6043e4104/new/forced-test/native/Six.obl) · Six.obl
+
+Two concrete encodings of the positive-middle trial with the supplied contact word.
+
+The native checks validate the archived comparisons on these cases. The infinite repetition argument uses N35.
+
+Depends on [N35](#n35).
+
+## M51
+
+**exchange-sector** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/73c9e521d3e53919b4eab4a3554645f551e96c08/new/integration/report-37/01-exchange.md) · Theorem 1
+
+Closed two-write recovery model. Suppose a five-qubit message exists. In a real product chart take C=VVᵗ/16 and η the squared Frobenius norm of its part antisymmetric under partial transpose of E.
+
+The reported necessary condition is η>0.05915 for all remaining support sizes 8 through 28, strengthened to η>0.1984 at eight. This excludes real square senders under those hypotheses. The complex case is open.
+
+Depends on [M36](#m36).
+
+## M52
+
+**slot-asymmetry** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/73c9e521d3e53919b4eab4a3554645f551e96c08/new/integration/report-37/01-exchange.md) · Theorem 2
+
+Same closed two-write problem, 26 message levels and normalized vectorized sender. Compare purities of BE and AE.
+
+The reported absolute purity difference exceeds 27/5000. This obstructs slot symmetry at that size. It does not establish existence or a global lower bound of 27.
+
+Depends on [M36](#m36), [M51](#m51).
