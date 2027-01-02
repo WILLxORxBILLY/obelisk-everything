@@ -584,5 +584,8 @@ Full text: `closure/far/README.md`; page `closure/far/atlas.html`; plate 39; rep
 - **Read into it:** that the agreements of facts and records last while somebody goes (attack this first).
 - **Not shown:** which facts there are. Without facts at very many places the world stays small (`no_farther_than`).
 - **Added the same day, on the Finster session's rule to count only made facts:** eight places lie on four axes (`four_axes`), three to go along, with made links among their six places, and one, c, which is other to all four made facts. The 36 choices of places of run 107 belong to the 36 made things, each to one (`made.log`). So whoever writes picks the places, and no choice is left. The cube rests on a choice.
+- **Before and after** (Finster session, and `before_and_after`): the act of the writer c takes each of the six places as seen from one end of c to the same place as seen from the other. So only the one who looks goes over. Acts keep the charge (`acts_keep_the_charge`), so nobody comes from the three axes to the fourth. The facts not made tell the four axes apart, each made one the two ends.
+- **Put right in run 107:** "who writes is nowhere" holds for the places of another writer, not for its own.
+- **No walls from lasting things:** every link is silent to them, so they never lie between.
 - **Put right:** for a thing at rest the pull is only half, unless clocks are slow there too (Pusey session).
 - **Next:** how do the axes of many records join; why should there be walls; why do new things come in?

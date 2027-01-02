@@ -117,9 +117,17 @@ I have looked at all eight places with this rule.
 
 **And c picks the places.** Run 107 left 36 choices of places open in a world of three cells, and said that something must pick. There are 36 made things. Each choice has just one made link that stands alone, and for the 36 choices these are the 36 made things, each once. [Program] **So whoever writes has thereby said what the places are.** Nothing else needs to be given. (The four facts alone do not say it. Eight made things can have written them, and each picks its own places. By the count: 36 times 30 is 135 times 8.)
 
+**The fourth axis is before and after.** The Finster session has found that each writer has *two* sets of six places, and that its act takes the one set to the other. In the picture of eight places this is easy to see. Call the two ends of c 0 and 1. Seen from 0 the six are the links 0–2 to 0–7, and seen from 1 they are 1–2 to 1–7. **The act of c takes each place as seen from 0 to the same place as seen from 1, and it leaves every way among the six alone.** [Lean: `before_and_after`; Program] So the six have not gone anywhere. Only the one who looks has gone over, from before the writing to after it.
+
+**And nobody comes from the one kind to the other.** An act of a made thing leaves the charge of everything as it is. [Lean: `acts_keep_the_charge`; found by the Finster session] The six places as seen from an end are not made, and c is. So no row of made acts, of any length, takes one of them to c. In the words of the Finster session: *what is made acts, and what is not made is where one can be.*
+
+So the fourth axis has now two marks of time: it is the way from before a fact to after it, and nobody can go there from the other three. It has not a third one: an act of c done twice comes back. What makes it one-way must come from elsewhere. [Mine]
+
+**The eight split into four and two.** The Pusey session asks whether the facts that tell the eight apart split into those that tell the four points of a thing, and one that tells two alike. They do, by the charge: the three facts that are *not* made (two of them, and what they are together) tell just the four axes apart, and each *made* fact tells the two ends of every axis. [Program: 30 of 30] That these are Pusey's four points and two alike is not shown.
+
 What becomes of the cube? It is right if its three facts are what was written. But its edges are then partly links that nobody makes: only 16 of the 28 are made. (Finster session) **So the octahedron and its axis are what the core itself marks, and the cube rests on a choice.** Both have three directions.
 
-What is not shown: how the axes of many records join into one large space. The Finster session calls it the whole question of far, and it is right.
+What is not shown: how the axes of many records join into one large space. One record does not grow: with four cells there are eight axes and with five sixteen, and all but one place are equally near. (Finster session) So a large space must come from many records, each counted by itself.
 
 ## 7. What is read into it
 
@@ -130,7 +138,7 @@ What is not shown: how the axes of many records join into one large space. The F
 ## 8. What is not shown
 
 - **Which facts there are.** Near is now a question of what is written, and where. That is a smaller question, and still open.
-- **That there are walls.** No two places lie farther apart than the facts that the two take part in. [Lean: `no_farther_than`] So if all facts are at a few places each, and each place is in a few facts, the whole world stays small. A large one needs facts that hold very many places.
+- **That there are walls.** No two places lie farther apart than the facts that the two take part in. [Lean: `no_farther_than`] So if all facts are at a few places each, and each place is in a few facts, the whole world stays small. A large one needs facts that hold very many places. Things that no act changes are no help: every link is silent to them, so they never lie between two places. What lies between must be kept up by writing.
 - That walls lie evenly in all directions.
 - That space has three directions at large. The cube is the *least* world. Larger ones may have more: 16 places can be told by four facts.
 - How a mass makes links far away count less. That is the Pusey session's work (522, not published).
@@ -138,7 +146,7 @@ What is not shown: how the axes of many records join into one large space. The F
 ## 9. Whose is what
 
 - **The Lincoln session:** the three conditions; least reach.
-- **The Finster session:** two places for going, four for writing; the rule to count only made facts, the octahedron of six places, and that only 16 links are made (section 6a).
+- **The Finster session:** two places for going, four for writing; the rule to count only made facts, the octahedron of six places, and that only 16 links are made; that acts keep the charge; the two sets of six, before and after (section 6a). And that the octahedron is the shape of *one* record: counting more facts of the same kind gives more axes and no far.
 - **The Pusey session:** lengths and falling (518).
 - **The framework session:** all counts by hand, and why it must be a choice of three among seven.
 - **Known:** the number of places in which two rows differ (Hamming). The code of eight places with three or four facts (Hamming; Reed and Muller). Length as the number of lines crossed (Crofton). That far may be a count of what is shared across a cut has a known cousin: see [Integral geometry and holography](https://arxiv.org/abs/1505.05515), which I know from a search only.
@@ -156,7 +164,7 @@ For Ellis the geometry of space is real and is shaped by what is in it. Here it 
 
 ## 12. How it was checked
 
-- `Far.lean`: 12 theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms, one of them without any. It stands alone.
+- `Far.lean`: 14 theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms, one of them without any. It stands alone.
 - `G36.obl`: 36 judgments, all satisfied, and each one turned round alone is refused.
 - `far.mjs`: no chance. All full sets of facts in worlds of one to three cells, one room, and walls counted one by one.
 - `atlas.html` works without a net. `check_page.mjs`: 15 checks, among them all 56 ways in the cube.
