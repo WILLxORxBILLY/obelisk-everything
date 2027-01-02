@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>At the socket · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f2ed;color:#182f31;font:16px/1.5 system-ui,sans-serif}header{background:#102e32;color:#ebf3e8}main,.wrap{margin:auto;max-width:1100px;padding:24px clamp(14px,4vw,48px)}.row,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}.eyebrow,small,dt{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1.5px;text-transform:uppercase}header small,.accent{color:#b1ebc5}h1,h2{font:normal clamp(32px,5vw,57px)/1.12 Georgia,serif;letter-spacing:-1px;margin:18px 0}h2{font-size:32px;margin:0 0 12px}p{max-width:75ch;margin:10px 0 18px}button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:#0a755c}button,select{background:white;border:1px solid #acb8b5;border-radius:6px;padding:8px 13px}nav{margin-top:24px;gap:6px}nav button{color:#d7e7df;background:transparent;border-color:#537278}nav button[aria-pressed=true],button:hover{color:#103332;background:#bef0cf}label{display:grid;gap:6px;font-size:14px;font-weight:600}section{display:grid;gap:18px}article{background:#fffefb;padding:clamp(14px,3vw,28px);border:1px solid #d8ded6;border-radius:12px}section[hidden]{display:none}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.big{font:500 clamp(26px,4vw,44px)/1.3 Georgia;color:#08654b;font-variant-numeric:tabular-nums}.rail{margin:16px 0;display:grid;grid-template-columns:52px repeat(3,minmax(0,1fr)) 52px;gap:8px;align-items:center;font:600 14px/1.5 monospace;text-align:center}.cell{color:#165645;background:#e3f2e9;display:grid;gap:3px;border-top:3px solid #379675;padding:12px 2px;border-radius:5px}.cell strong{font-size:22px}.cell.hit{background:#ffebd9;color:#8c3913;border-color:#dc732b}.rail b{font-size:19px}.muted{color:#516565;font-size:14px}.bar{background:#dfe7e2;border-radius:3px;overflow:hidden;height:13px;margin:6px 0 16px}.bar i{display:block;background:#10886b;height:100%}.bar i.warm{background:#da6f36}canvas{display:block;width:100%;margin:14px auto 8px;border-radius:4px;max-width:570px}input[type=range]{width:100%;min-width:0}a{color:#12634e}output{font:600 17px monospace}footer{padding:22px 0;color:#496363}strong{font-weight:650}.inset{background:#f2f6ef;padding:12px;border-radius:6px}
+@media(max-width:660px){.grid{grid-template-columns:1fr}.rail{grid-template-columns:30px repeat(3,minmax(0,1fr)) 32px;gap:4px;font-size:12px}.rail b{font-size:15px}.cell strong{font-size:17px}nav button{font-size:14px;padding:8px}select{max-width:100%}h2{font-size:26px}.row{gap:8px}label{max-width:100%}}
+</style>
+<header><div class="wrap">
+<div class="row spread"><small>Obelisk &nbsp; / &nbsp; Physical occurrence</small><small>Mathematical model</small></div>
+<h1>Where did the minus come from?</h1>
+<p>Two six-pulse histories return opposite signs. A shortcut can print the same answer. Try a private intervention at each of the three double-pulse sockets.</p>
+<nav aria-label="Experiments"><button aria-pressed="true">01 &nbsp; Active paths</button><button aria-pressed="false">02 &nbsp; Trial limits</button><button aria-pressed="false">03 &nbsp; Control algebra</button><button aria-pressed="false">04 &nbsp; Contact count</button></nav>
+</div></header>
+<main>
+<section>
+<article><div class="row spread"><h2>One ordered hit</h2><button id="fresh">Draw new masks ↻</button></div>
+<div class="row"><label>First actor a<select id="a"></select></label><label>Hot neighbor b<select id="b"></select></label><label>Produced c<output id="c"></output></label><label>Implementation<select id="device"><option>Intended doubles</option><option>Direct route minus</option><option>Idle</option></select></label></div>
+<div id="tracks"></div>
+<p class="muted">Top numbers are the scheduled actor masks used twice. Each v is a private grade. An orange tile means comparison B = 1. The end sign is the scheduled product before screening.</p>
+<div id="result" aria-live="polite" class="inset"></div></article>
+<div class="grid">
+<article><small>Mask average</small><div class="big" id="score"></div><p id="why"></p></article>
+<article><small>Where the command enters</small><p>Send the hit only to the addressed source. The tester applies independent grade masks and their inverses on the two arms. The comparison parity enters only when scoring.</p><p class="muted">Here each example stays on its own arm. In the general proof a private rebit screens route switches. The button samples illustrative masks only.</p></article>
+</div></section>
+<section hidden><div class="grid"><article>
+<h2>How many perfect shots?</h2><p>Preselect a grouped trial count, accept every shot and count missing results as failures.</p>
+<label>One-message alternative<select id="budget"><option value="1">Command has no effect</option><option value="2048">11 classical bits</option><option value="4096" selected>12 classical bits</option><option value="6720">Full command supplied</option></select></label>
+<p><label>Consecutive passes <output id="runs"></output><input id="n" type="range" min="1" max="80" value="14"></label></p>
+<label>Added pass probability from calibration<output id="tol"></output><input type="range" id="delta" min="0" max="100" value="0"></label>
+</article>
+<article aria-live="polite"><small>Worst-case chance of all passes</small><div class="big" id="tail"></div>
+<div id="null"></div>
+<p id="limit" class="inset"></p>
+<p class="muted">One preselected test at 5%. Fresh independent challenges are needed on every shot, including conditional on prior history. The imposed message cap and calibration bound must hold throughout.</p></article></div>
+<article><h2>Reading the dimension</h2><p>A message with M classical values or M unassisted quantum dimensions can give mean signed score at most M / 6,720. A single quantum message with prior entanglement can replace M by M². These limits refer to the only path by which the command enters the process.</p></article>
+</section>
+<section hidden><div class="grid"><article>
+<h2>Same polar table</h2>
+<label>Private intervention group<select id="field"><option>Real · O(32)</option><option>Quaternionic · Sp(16)</option><option>Complex · U(32)</option></select></label>
+<canvas width="512" height="512" id="map" role="img" aria-label="32 by 32 grid showing nonzero grades and their two possible squares"></canvas>
+<div id="legend" class="muted"></div></article>
+<article><small>Optimal pass when joint fidelity is zero</small>
+<div class="big" id="cap"></div><p id="explain"></p>
+<label>Joint process fidelity F<output id="fo"></output><input id="fid" type="range" min="0" max="1000" value="0"></label>
+<div id="prob"></div>
+<p class="muted">This experiment tests a 32-level port and needs an isolated Bell reference. All three laboratories use the same eight original directions and a path pair. The signed squares decide which rotations are physically allowed. The colors label grades in this model.</p></article></div>
+</section>
+<section hidden>
+<div class="grid">
+<article><h2>How many trials reached every socket?</h2>
+<p>Each of the 100 hypothetical trials sends an independent command at every trigger. The route stays private. A missed socket must be completely insensitive to its current command, including the chance of a miss.</p>
+<label>Per-socket request<select id="kind"><option>Two pulses of a fresh actor</option><option>One pulse of a fresh actor</option></select></label>
+<p><label>Failed or lost shots out of 100<output id="failtxt"></output><input type="range" min="0" max="100" value="0" id="failure"></label></p>
+<label>Extra conditional pass allowance on a miss<output id="missval"></output><input type="range" min="0" max="100" value="0" id="miss"></label>
+</article>
+<article aria-live="polite"><small>95% lower confidence bound</small><div class="big" id="completed"></div>
+<canvas id="dots" width="560" height="224" role="img" aria-label="Count guaranteed by the selected model"></canvas>
+<p id="contactp"></p>
+<p class="muted">Green squares show the lower count. They cannot identify specific shots. The illustration uses the preselected mixture in the scorer. Complete access through a hidden second wire or a command-dependent chance of absence invalidates this inference.</p>
+</article></div>
+<article><h2>What one bit can say</h2><p>A private mask on each path makes the average signed bit equal the chance that every command would be identified by a separate Bell test at its socket. Tracing out the private route gives identical probabilities for the physical contact records in both experiments. This step requires classical alternatives that could be registered without disturbing the process.</p><a href="CONTACT.md">Read the instrument proof and the exact scoring rule</a></article>
+</section>
+<footer>Simulation only · <a href="BALANCED.md">Closed paths</a> · <a href="BRACKET.md">Optimal interventions</a> · <a href="OCCURRENCE.md">Trust boundary</a></footer></main>
+<script>
+const E=id=>document.getElementById(id),put=(id,t)=>E(id).textContent=t
+const rows=[22,41,73,134,97,146,148,104],V=Array.from({length:256},(_,i)=>i)
+function par(x){let s=0;while(x){s^=1;x&=x-1}return s}
+function mul(a,b){let t=0;rows.forEach((r,i)=>{let u=1<<i;if(a&u)t^=par(b&(u|(r&(u-1))))});return t}
+let Q=V.filter(a=>mul(a,a)),B=(x,y)=>mul(x,y)^mul(y,x)
+const options=xs=>xs.map(x=>'<option>'+x+'</option>').join('')
+E('a').innerHTML=options(Q)
+function hits(){E('b').innerHTML=options(Q.filter(b=>B(+E('a').value,b)))}
+hits()
+let masks=[6,39,3,12,245,235]
+function redraw(){
+ let a=+E('a').value,b=+E('b').value,c=a^b,device=E('device').selectedIndex,h=0
+ put('c',a+' ⊕ '+b+' = '+c)
+ E('tracks').innerHTML=[[a,b,c],[a,c,b]].map((xs,r)=>{
+ let x=0,s=0,tiles=''
+ xs.forEach((t,i)=>{let v=masks[2*i+r],j=B(t,v);h+=j;s^=mul(t,x);x^=t
+ tiles+='<span class="cell '+(j?'hit':'')+'"><strong>'+t+' ×2</strong>v '+v+'<br>B '+j+'</span>'})
+ return '<div class="rail">r '+r+tiles+'<b>'+(s?'−':'+')+'I</b></div>'}).join('')
+ let need=1^(h&1),raw=[need,1,0][device]
+ put('result',h+' hits · expected X '+(need?'−1':'+1')+' · model X '+(raw?'−1':'+1')+' · '+(need===raw?'PASS':'FAIL'))
+ put('score',device?'χ = 0 · 50% pass':'χ = 1 · 100% pass')
+ put('why',['The transported signs add up to the predicted parity for every mask draw.','A direct minus always returns X = −1. Half the masks require the other answer.','An idle route always returns X = +1. Half the masks require the other answer.'][device])
+}
+E('a').onchange=()=>{hits();redraw()}
+E('b').onchange=E('device').onchange=redraw
+E('fresh').onclick=()=>{masks=Array.from(crypto.getRandomValues(new Uint8Array(6)));redraw()}
+const pct=p=>(100*p).toFixed(3)+'%'
+function bar(name,p,w=false){return '<div class="row spread"><span>'+name+'</span><strong>'+pct(p)+'</strong></div><div class="bar"><i class="'+(w?'warm':'')+'" style="width:'+p*100+'%"></i></div>'}
+function stats(){
+ let n=+E('n').value,d=+E('delta').value/1000,m=+E('budget').value,p=Math.min(1,(1+m/6720)/2+d)
+ put('tol',pct(d));put('runs',n)
+ let tail=p**n
+ put('tail',tail<1e-4?tail.toExponential(3):pct(tail))
+ E('null').innerHTML=bar('One pass',p)+bar('Every pass',tail,true)
+ put('limit',p===1?'This alternative permits perfect results.':(tail<=.05?'At or below 5%. ':'Above 5%. ')+'Minimum perfect run for this criterion is '+Math.ceil(Math.log(.05)/Math.log(p))+'.')
+}
+function fields(){
+ let t=E('field').selectedIndex,g=E('map').getContext('2d'),neg=0
+ g.fillStyle='#f1f0e9';g.fillRect(0,0,512,512)
+ for(let j=1;j<1024;j++){let a=j&255,b=(j>>8)&1,c=j>>9,q=mul(a,a)^(b&c)^(t===1?b^c:0)
+ neg+=q;g.fillStyle=t===2?'#31688d':q?'#137861':'#d17537'
+ g.fillRect((j%32)*16+1,(j>>5)*16+1,14,14)}
+ let k=t===2?1023:Math.min(neg,1023-neg),f=+E('fid').value/1000
+ put('legend',t===2?'Blue · one orbit of 1,023 grades':'Green · '+neg+' square to −I. Orange · '+(1023-neg)+' square to +I. Identity omitted.')
+ put('cap','1 / '+k)
+ put('explain',['Both added generators square to +I. The smaller orbit is skew real.','Both added generators square to −I. The smaller orbit is traceless quaternionic self-adjoint.','Complex phases allow rotations across both types. Every nonzero grade is reachable.'][t])
+ put('fo',pct(f))
+ E('prob').innerHTML=bar('Minimum pass',f)+bar('Maximum pass',f+(1-f)/k,true)
+}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{document.querySelectorAll('section').forEach((s,k)=>s.hidden=i!==k);document.querySelectorAll('nav button').forEach((x,k)=>x.setAttribute('aria-pressed',i===k))})
+for(let i of ['n','delta','budget'])E(i).oninput=stats
+for(let i of ['fid','field'])E(i).oninput=fields
+function contacts(){
+ const f=+E('failure').value,eps=+E('miss').value/1000,one=E('kind').selectedIndex
+ put('failtxt',f);put('missval',pct(eps))
+ const c=Math.min(1,(one?361/480:121/240)+eps)
+ const terms=[0,1/8,1/4,1/2,3/4,7/8]
+ let done=0
+ for(let j=1;j<=100;j++){
+  let e=terms.reduce((sum,t,i)=>sum+(i ? .02 : .9)*(t**f)/(c+(1-c)*t)**j,0)
+  if(e>=20){done=101-j;break}
+ }
+ put('completed',done+' of 100')
+ put('contactp','A trial missing at least one command passes with probability at most '+pct(c)+'.')
+ const g=E('dots').getContext('2d')
+ for(let j=0;j<100;j++){
+  g.fillStyle=j<done?'#137861':'#dfdfd6'
+  g.fillRect((j%20)*28+2,Math.floor(j/20)*44+2,24,40)
+ }
+}
+for (let k of ['failure','miss','kind'])E(k).oninput=contacts
+redraw();stats();fields();contacts()
+</script></html>

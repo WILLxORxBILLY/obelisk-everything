@@ -56,7 +56,7 @@ g++ -O3 -std=c++17 panel.cpp -o "$work/panel"
 python3 matching.py "$exe" "$work/panel" > "$work/matching.log"
 cmp matching.log "$work/matching.log"
 cat "$work/matching.log"
-for program in occurrence junction balanced bracket fields contacts; do
+for program in occurrence junction balanced bracket fields contacts midpoint; do
     python3 "$program.py" "$exe"
 done
 for program in continuity circuit balanced_circuit; do
