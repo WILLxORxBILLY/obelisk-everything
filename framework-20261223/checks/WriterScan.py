@@ -1,7 +1,7 @@
 """Light between two charges is a writer (CHAIN step 558). Agent-written, Jan 2, 2027. Proof: Writer.lean.
 1. Nets of 5 to 9 points, all links, and one act more that reads two charges together: four points, two at one place and two at another. What is made, and can a record be kept (one made thing other to three that are silent to each other and told apart)? Beside it: links alone.
 2. How fast is a record written? Two charges cost e^2 q r K, with K from step 530, and what two things have together is half of how far one round turns them (step 550). Let one thing be at two places at once, 4 and 8 links from a charge that can be at two places as well, one link apart. After how many rounds does the charge tell the two places apart: what is left of the one thing's being at both (1 at first, 0 when it is told)?
-3. Does it stay told? With one such charge, and with 3, 10 and 30 of them at different distances."""
+3. Does it stay told? With one such charge, and with 3, 10, 30 and 100 of them at different distances. Each round is looked at."""
 import itertools, math, os, sys
 sys.dont_write_bytecode=True; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
@@ -36,6 +36,9 @@ if __name__=='__main__':
     def charge_near(d): # at d links from the one place and d + 4 from the other, or one link farther from both
         return [((d,0,0),(d+1,0,0)),((d+4,0,0),(d+5,0,0))]
     for d in (2,4,8): print('2. a charge',d,'and',d+4,'links away : what is left after 0, 10, 20, 50, 100, 200 rounds',[round(float(still([charge_near(d)],t)),3) for t in (0,10,20,50,100,200)],'; told apart for the first time after',next((t for t in range(1,20000) if still([charge_near(d)],t)<.05),None),'rounds')
-    rng=np.random.default_rng(12); out=[]
-    for m in (1,3,10,30): W=[charge_near(int(x)) for x in rng.integers(2,12,size=m)]; L=[still(W,t) for t in range(2000,20000,37)]; out.append((m,round(float(np.mean(L)),3),round(float(np.max(L)),3)))
-    print('3. (charges, what is left on the mean, and at most, from round 2000 to 20000)',out)
+    rng=np.random.default_rng(12); out=[]; t=np.arange(2000,20001)
+    for m in (1,3,10,30,100):
+        L=np.ones(len(t),complex)
+        for d in rng.integers(2,12,size=m): L*=sum(np.exp(-2j*e2*t*(K(*x)-K(*y))) for x,y in zip(*charge_near(int(d))))/2
+        out.append((m,round(float(abs(L).mean()),3),round(float(abs(L).max()),3),round(float((abs(L)>.1).mean()),4)))
+    print('3. each round from 2000 to 20000 : (charges, what is left on the mean, at most, share of the rounds with more than 0.1)',out)

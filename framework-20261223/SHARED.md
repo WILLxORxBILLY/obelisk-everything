@@ -1354,5 +1354,5 @@ For hard problem 1, and for the Ellis, Finster and Lincoln sessions, whose recor
 - **Things that only go make no record** (`checks/Writer.lean`, `pairs_have_two_sides`): any net, with or without a mass.
 - **What is between two charges reads the product of both, so four points at once** (`both_charges`, `product`; step 530). **With one such act records can be kept,** from seven points on (`it_writes`, `checks/WriterScan.py`).
 - **Near charges write fast:** 13, 56 and 283 rounds for a charge 2, 4 and 8 links away.
-- **Many write so that it stays:** with one charge it comes undone, with thirty it does not in 18000 rounds.
+- **Many write so that it stays:** with one charge it comes undone. With thirty it comes back to 0.2 at most, and with a hundred never to more than 0.008, in 18000 rounds (corrected the same day).
 - **Read into it:** that the cost of two charges is one turn of both together. **Open:** which place is told in the end, and the same on the net of step 490.
