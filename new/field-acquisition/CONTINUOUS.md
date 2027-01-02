@@ -1,0 +1,150 @@
+# Continuous repair across dependent returns
+
+[Cut explorer](continuous.html) · [Vector plate](continuous.svg) · [Evidence and sources](CONTINUOUS-SOURCES.md) · [Handoff](HANDOFF.md)
+
+**A return can pay for work on both sides of a cut.** Its exact value in a fully disclosed walk with an external sensor is the dimension of the intersection of the two edge spans, up to the defect that needs filling at that cut. Repeated visits to the home label impose no separate erasure. Section 3 constructs one optimal uninterrupted word, including the case where no fixed ordering of independent edges describes the walk.
+
+**There is also a limit.** If every possible word has an external sensor, no release calendar can force the full width penalty. Even a single common direction chosen with advance knowledge *separately on each word* suffices for this exclusion. For arbitrary menus at compulsory narrow cost, a new necessary condition is
+
+    M + 2E ≥ 4k+1
+
+on a particular play, where E counts independent label conflicts defined in §1. Thus approaching 3k would require at least (1/2−o(1))k of them. Section 2 gives a different, cut-by-cut obstruction for arbitrary internal work and terminal budgets.
+
+![Continuous repair prices and the conflict requirement](continuous.svg)
+
+**Scope.** For the full public problem the proven bracket remains
+
+    3k+1 ≤ N(k) ≤ (17/2)k + (13+5√2)√k + O(log²(k+1)).
+
+At compulsory price the lower bound is 3k+2. See [REACH §2](REACH.md) and [LATE §7](LATE.md). These results neither break 8.5 for the full penalty nor prove it necessary. [OVERLAP](OVERLAP.md) needs prescribed tests and reloads. The exact 3k-scale construction in §4 solves a different task, a narrow return, and exhibits why this distinction matters.
+
+## 1. A controller that tests for parity conflicts
+
+Use the finite binary game of [DIMENSION](DIMENSION.md). There are M scheduled observations on all inputs, initial and final sensor b, nonzero changing labels, deterministic public actions, a common release calendar by deadlines, and all injective placements preserving b. Rank including b is r=2k+1. The widths are r and 4k+1. On clean frames (0,Fs), distinct rows bF separate an input. The comparison for actor (u,v) is uᵀy+vᵀx. On one, add the actor. To change by edge d, the XOR of consecutive labels, use (u,0),(u,v) where
+
+    uᵀ=dF⁻¹,     bv=1,     dF⁻¹v=0.
+
+The two activations agree. The result is F+v d. The last condition is exactly invertibility. [ORDER §1](ORDER.md) prices a general clean change by twice its rank. [DIMENSION §1](DIMENSION.md) moves excess work to closure without increasing any path price, even for dirty intermediate steps. Write the narrow optimum as 2(M+h), h≥1. The full penalty means wide optimum 2(M+h+k). The home edge costs one of the h units.
+
+**External** means b lies outside the span of the word's edges, equivalently a single column hits all labels including b. Equivalence follows by telescoping. The column may depend on the entire word.
+
+Run [REACH §2](REACH.md)'s nested simulation up to a failure at public rank k+1. If this particular failure never occurs, the simulation costs at most h+k−1 terminal units. Briefly, at public basis X with p rows the narrow frame is I+CX. Wide lift columns into a section of X, preserving the public evaluations XC. A fresh row has matching narrow lifts unless im C contains ker X. This follows by subtracting the dimension p−rank XC of old lifts from the full fibre dimension r−rank C. A failure costs at most one discrepancy column and needs p≥k+1. Extend sections in release order even within a batch. At the first possible failure there were no earlier discrepancies.
+
+Let t be the number of observations already made. Use old rows X of rank k+1 immediately before this release, fixing any earlier announcements in the batch. The narrow displacement D=CX has rank k+δ, where δ=rank XC≤1. The wide displacement has rank δ. In fact
+
+    t ≥ k+1+δ.
+
+The t movement columns span the k-dimensional kernel and include a vector hit by b. At equality t=k+1 their projections under X are all the same nonzero column because the quotient of their span by the kernel has dimension one. Each prefix quotient is identity plus this column times the cumulative edge. Invertibility forces all cumulative edges to kill the column. Hence all prefix edges have rank together at most k, implying δ=0.
+
+**Switch policy.** At that failure abandon the simulation. Begin a basis of actual announced labels with b, then the current label if different, then complete from the old labels. Extend it greedily by released labels, keeping a fixed deterministic order. Assign value one to each basis label. This linear functional on the known span is consistent over time. Call a row odd or even by its assigned bit. An even label gives an odd-cardinality zero sum with the basis labels in its expansion. This is a relation on public rows, unrelated to any prime test.
+
+Maintain a column space T, initially generated by a vector representing this functional on all labels known after the triggering batch. At each due label c:
+
+* If c is nonzero on T, keep T.
+* If c kills T and is odd, insert a representative of the current functional on the entire disclosed span.
+* If c kills T and is even, insert any column hit by c.
+
+The previous label a and c now both hit T. A common hit w exists in T by adding two separate hits if necessary. Right multiply by I+w(a+c). This is the literal movement above with v=Fw. Starting with wide frame B at the switch, subsequent differences from B have image in BT since all right factors preserve T. Write P for the number of representatives including the first, E for the number of even insertions and z for eventual new rank beyond X. Each later representative requires a row outside the span disclosed at the previous representative. The first batch itself added rank. Consequently
+
+    P ≤ z ≤ k,     terminal rank ≤ δ+P+E.
+
+The E even labels are independent. Their evaluations on the columns inserted for them are triangular with diagonal ones. A full gap requires some play through this switch with k+h≤δ+P+E. This path need not have full public rank. The bound works for any prescribed online completion of the basis and choices of lifts, with the witnessing play allowed to change.
+
+**No external menu attains the gap.** If every complete word is external then all labels are odd on every play. Also the prefix edges span at most k dimensions inside X, so δ=0. Thus the switch costs at most k terminal units, strictly less than k+h. In fact the same contradiction applies if all continuations at all triggering switches are external as whole words. No common column across distinct placements is required.
+
+**Quantitative version at h=1.** Let L=M−t+1 count the remaining edges including home, of rank s. Narrow exact closure implies that their span contains the k+δ old rows of D, so s≥k+δ+z. In reverse elimination mark an edge if it lies in the span of its strict successors. There are L−s marks. Between successive representative insertions, excluding the previous slot and including the new one, at least one mark is required.
+
+Indeed the latter target is outside the earlier disclosed span. Take the first such target in the interval. In the same abstract template shear it by its predecessor while fixing the earlier disclosed span and preceding observed labels. The change is invertible. Subtract the two narrow closure equations in abstract row coordinates. Their right sides agree since the frame at the switch uses only old rows. The first different movement column must occur at a mark, by taking a coordinate where they differ. Without a mark the frames and directions through that target's approach agree, and adding the previous sensor to its edge toggles legality by bv=1. This is [SHARED §1](SHARED.md)'s argument applied to the switched play. It uses the narrow guarantee across placements, even though the wide continuation has left the simulation.
+
+Thus P−1≤L−s and 2P≤M−t+2−k−δ. Combining with k+1≤δ+P+E gives
+
+    M+2E ≥ 3k+t−δ ≥ 4k+1.
+
+In particular any uniform bound E≤e for one choice of the switch gives M≥4k+1−2e. E is a count on a single online run. Counting all odd relations in the entire menu would lose the independence and timing conditions. The h=1 hypothesis is necessary for this proof's subtraction of closure equations.
+
+## 2. A cut test even with interleaved disclosures
+
+Return to the original simulation, **without** the switch. A full penalty forces all k failures on some path and hence full rank, by [REACH §2](REACH.md). Fix the first failure as above and one such abstract continuation, home included. Use old coordinates X and k fresh ones Y. For each cut in this continuation let L,R be the row spans on its two sides, O the old span, and
+
+    T = (L ∩ O) + (R ∩ O).
+
+Then every cut satisfies **dim T ≥ k−(h−1)**. This is stronger than counting the total old span. A row that can be formed only by adding across the cut need not be available on either side.
+
+**Proof.** On old values v annihilating T restrict to Cv in K=ker X and complement the kernel of C. This leaves dimension g≥k−dim T, as the two losses are at most δ and 1−δ. On this subspace both Cv and v have injective parametrizations. There are linear lifts (v,pv) killed by L and (v,qv) killed by R. Indeed the compatibility equations after eliminating fresh variables are exactly the pure old rows. On the subspace V₀ admitting a common lift choose equal lifts and extend linearly. Then p+q is injective on a complement V₁ of V₀.
+
+Pick a fresh placement with YCv=pv+qv on V₁. Both sides are independent on a basis, so extend this assignment to an isomorphism K→binary k-space and then to the ambient space. This preserves all earlier releases, including those already processed in a batch. It works because the guarantee includes *all* placement extensions. Let x and x′ have these two sets of coordinates. On V₁ the initial continuation frame F=I+CX sends x to x′. On V₀ the lifts coincide in J=ker(L+R).
+
+Normalize and peel the home movement. Let G be the narrow frame just before remaining cleanup. At the cut the invertible frame agrees with F on ker L and with G on ker R. Consequently G=F on J. The map v↦(G−I)x′ has rank g. On V₀ it equals Cv. If a nonzero parameter in V₁ had image (F−I)j for j from the common lifts in V₀, then Gx′=F(x+j), equating the cut images of x′ and x+j. Equality of these inputs would give a common lift for that V₁ parameter, impossible. Hence g≤rank(G−I)≤h−1. This proves the test. The replacement placement may differ from the saturating one, and may depend on the cut.
+
+**Sharp case.** Suppose F=I+CU with k old rows U independent of b, C an isomorphism onto K=ker[b,U]. The continuation edges span a 2k-space containing U and excluding b, with sum zero. For each fixed abstract continuation the maximum over fresh placements of the optimal fully announced extra rank after home is exactly
+
+    max over cuts (k−dim T).
+
+Indeed J is fixed. In §3's formula the cut excess is dim(F ker L ∩ ker R)−dim J. Map an intersection element Fx to Ux. Its kernel is J since Ux=0 implies Fx=x. All pure old rows of L,R belong to span U and agree on x and Fx, so the image annihilates T. This supplies the reverse inequality. The construction below attains the price for every placement. This minimization allows disclosure of the whole continuation at the switch.
+
+## 3. Exact continuous repair with a fully disclosed word
+
+Supply invertible F on n axes, sensor b and a list of m nonzero edge rows d with bF=b+Σd. Every successive label must be nonzero. The last edge goes home. Count starting setup separately. At cut i put
+
+    Aᵢ = kernel of the first i rows,    Bᵢ = kernel of the remaining rows,
+    J = Aₘ = B₀,                       E = (F−I)J,   e=dim E,
+    Cᵢ = FAᵢ + Bᵢ + E,                 mᵢ = codim Cᵢ,
+    lᵢ = codim(Aᵢ+Bᵢ),                 h* = maxᵢ(mᵢ−lᵢ).
+
+Here E is a subspace local to this section. The ends give zero excess. The number lᵢ equals the dimension of the intersection of the two edge spans. When b is external the optimal turn cost is exactly
+
+    2(m+e+h*).
+
+Intermediate home labels need only be presented. No sweep is prescribed, no independence of edges is required, and even arbitrary extra internal work is covered. When b is internal the displayed price remains a lower bound.
+
+**Necessity.** Normalize as in §1, including the home edge. For the endpoint G before the final residual repair put W=im(G−I). Necessarily G=F on J, so E⊆W. At every cut the frame must act as F on Aᵢ and as G on Bᵢ. Its image there has dimension n−lᵢ, inside Cᵢ+W of dimension at most n−mᵢ+dim W−e. This proves the price floor.
+
+**One space for every cut.** Choose j₀ in J hit by b. Both b and bF hit j₀, and b kills E. Modulo J+E=FJ+E take the increasing flag Bᵢ+J+E and decreasing flag FAᵢ+J+E. There is a basis adapted to both. For each increase of the first flag, scan its intersections with the second from smallest to largest and extend the previously obtained basis. At each intersection this spans the whole intersection with the new first space because the older part is already adapted. At the end this gives a common coordinate basis. This works also for multi-dimensional jumps.
+
+Each coordinate absent from the sum at some cut is absent on one interval, starting when it leaves the shrinking flag and ending just before entering the growing flag. There are mᵢ live intervals. We need only h* columns, even if many more intervals coincide. Give each interval an h*-bit row code in order of start. Keep the latest-ending h* live codes independent, using stable ties. Expiration deletes a suffix of that order. Choose each new code outside the span of the latest-ending h*−1 survivors, or all survivors if fewer. Whether or not the new one enters the leading group, independence persists. At h*=0 simply use no columns. The live code matrix has rank min(mᵢ,h*) at every cut.
+
+Sum the basis vectors according to each code column. Correct their b bits with j₀, which lies in every Cᵢ. Adjoin E to get W⊆ker b of dimension e+h* (at a peak the new columns have full rank). Thus dim(Cᵢ+W)≥n−lᵢ everywhere.
+
+**Choose the endpoint.** Start G=F on J. Extend G along the growing Bᵢ. At a jump add one x, taking Gx=x+w, w∈W, outside FAᵢ+GBᵢ₋₁. The previous cut injectivity persists on the smaller Aᵢ, so this forbidden space has dimension dim(Aᵢ+Bᵢ)−1. If it contained x+W it would contain W, hence Bᵢ₋₁ and x and all of Cᵢ+W. This contradicts the dimension guarantee. Trying zero and the basis of W suffices. We obtain bG=b and an invertible G with the exact compatibility conditions
+
+    G|J=F|J,      dim(FAᵢ+GBᵢ)=dim(Aᵢ+Bᵢ)   for all i.
+
+**Route between compatible endpoints.** The preceding conditions suffice when b is external. Induct on the edge list. Let d be first and H the tail. Seek F′=F+v d with bv=1 and all shortened conditions.
+
+* If d is independent of H, take x killed by H with dx=1, and v=(F+G)x. Then bv=1 from the sensor equation. For every shortened cut the old left kernel gains x, already in the right kernel. F′x=Gx, and the sums of images and of domains are unchanged. The new common kernel gains x.
+* Otherwise let r be the first length of an initial segment of H spanning d. Choose dx=1 with x killed by the first r−1 rows of H. At shortened cuts after i<r tail rows the left kernel gains x. The common kernel stays J. Each previous image sum is proper since d belongs to both original edge spans at that cut. The summands form a decreasing flag and an increasing flag. Use a common basis, adjoining the trivial extremes if necessary. Its sum avoids every proper coordinate sum simultaneously. Use this sum as F′x and set v=F′x+Fx. Toggle F′x by Fj₀ if needed to ensure bv=1. That vector belongs to every forbidden sum and is hit by b. Thus every affected image sum gains one dimension. For i≥r the left kernel is unchanged.
+
+In either case the new first cut forces F′ invertible. Its rank-one change is therefore legal. Continue to G, then use the clean metric to close. This is [continuous.optimal](continuous.py). With dense binary elimination, even recomputing all flags at every step costs O((m+n)⁹) bit operations as a loose bound. The word has O((m+n)n) actor bits. Each literal turn costs O(n) Boolean work and O(log(n+1)) bounded fan-in depth. These are ideal binary costs. Neither a hidden precision parameter nor a device model is used.
+
+**Internal counterexample.** Take n=2, F=I, b=1 and edges 3,1,2 in little-endian notation. Labels are 1,2,3,1. All net defects vanish. On the three nonzero rows each right factor transposes its two endpoints. Three transpositions cannot give identity. The nonidentity product fixes b and has rank-one difference from identity. Thus eight turns are necessary and sufficient, versus six predicted by the lower bound. Externality matters exactly at the common-hit steps of this proof. No exact general internal-sensor formula follows.
+
+## 4. Sharp schedules and an unsuccessful shortcut
+
+**Uniform rank allowance.** Fix external edges of rank t≥1. Range over *all* invertible F fixing J pointwise and with the required starting sensor. For prefix and suffix ranks pᵢ,sᵢ the worst extra rank is exactly
+
+    maxᵢ [ t−max(pᵢ,sᵢ) ].
+
+Here e=0 and the cut excess equals dim(FAᵢ∩Bᵢ)−dim J. Modulo J the two spaces have dimensions t−pᵢ and t−sᵢ. The smaller can be aligned inside the larger at any chosen cut by an invertible quotient map. Lift fixing J and adjust the sensor on a complement by multiples of j₀. This preserves the quotient and realizes the worst cut. Optimizing the walk with allowance a between 0 and floor(t/2), the shortest length is
+
+    max(t,2(t−a)−1)        with free total,
+    max(t+1,2(t−a)−1)      with total zero.
+
+A middle cut proves the second term. Spanning and the nonempty zero-sum relation supply the other terms. For free total use a basis then repeat its first m−t edges in order. For total zero use a basis then its first m−t−1 edges and the sum of the remaining basis rows. The first and last t−a edges are each independent, so every cut meets the condition. For the last sum, some unreplicated original row outside the final t−a positions occurs only in that sum within those positions. This recovers the universal zero-extra 2t−1 scale of [GRID §5](GRID.md) and gives the whole allowance curve.
+
+**Placement example at the 3k scale.** Load a basis U then its sum in k+1 observations with columns w+zᵢ then w, where bw=1, Uw=0 and zᵢ are a basis of K. Every partial update is invertible since its rows kill its columns. Use §2's pure case. For a fully announced closed continuation of rank 2k containing U, at least 2k+1 edges are necessary by dependence. Take
+
+    U₁,Y₁, U₂,Y₂, …, Uₖ,Yₖ, Σ(Uᵢ+Yᵢ)
+
+where b,U,Y are independent. Every Uᵢ belongs to one side of every cut. The exact theorem gives zero extra cost for every fresh placement. Counting the last home as implicit gives 3k+1 observations and 2(3k+2) turns. Wide width can choose common directions separately on the two closed parts and pay the same. This is a matched example of optimal narrow continuous repair at the target scale without a width penalty.
+
+Conversely replace each pair by Yᵢ,Uᵢ+Yᵢ and order all Y first, then all U+Y, then the sum ΣUᵢ. At the middle cut the pure old span available on either side has total dimension one. The extra price in the worst placement is at least k−1. It is exactly k−1 since the last edge supplies the sum until the final cut. Both examples have identical length, rank and total edge span.
+
+**Literal merge test.** Two adjacent normalized moves with distinct nonzero rows d,e and columns v,w can preserve their outer endpoints in one move precisely when v=w. Evaluate v d+w e=z(d+e) on the two separating inputs. Conversely the common-column update connects two invertible frames and is legal. In particular, if the closing direction is already committed and the next edge is to a completely fresh row y, there is an extension making this merge singular, provided the old public kernel has dimension at least two. With middle frame F and column v fixed, the next edge from b needs yF⁻¹v=1. Independent y killing F⁻¹v exists by dimension. This excludes merely deleting that boundary. Policies that alter earlier endpoints remain possible.
+
+**All pair orders.** In fact permute the 2k rows Yᵢ,Uᵢ+Yᵢ arbitrarily, keeping ΣUᵢ last. At a cut with o pairs open, the left pure old rows are exactly the completed Uᵢ. The right pure old rows are exactly the untouched Uᵢ together with the final sum, since each Y coordinate must cancel separately. Thus
+
+    worst extra rank = max over cuts max(0,o−1).
+
+The final sum provides a single shared correction across all open pairs. For any 1≤w≤k, open w pairs, close them, then take the remaining pairs consecutively. This realizes w−1. The maximizing placement need only attack one peak cut. The entire curve costs the same 3k+1 scheduled observations including loading, with narrow worst price 2(3k+2+w−1) for the specified load and fully disclosed continuation. The interactive lab shows this exact minimax over placements after fixing the load. A controller free to choose a different load is solving a different problem.
+
+A single placement witnesses this curve simultaneously at all cuts. Choose Yᵢzⱼ equal to the Kronecker delta. For an even subset of the currently open pairs, take U values v equal to its indicator and set b to zero. On the left choose Yᵢ zero when Yᵢ occurred first and vᵢ when Uᵢ+Yᵢ occurred first, zero outside the subset. Adding v to the Y coordinates gives a right lift, including the sum condition by evenness. F makes exactly that change. Thus the intersection modulo J contains all o−1 independent crossing directions when o≥1.

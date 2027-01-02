@@ -164,6 +164,14 @@ python3 overlap_native.py
 diff -qr overlap-native "$here/overlap-native"
 lean Overlap.lean > overlap-lean.txt
 cmp overlap-lean.txt "$here/overlap-lean.txt"
+python3 parity_finish.py > finish-check.json
+cmp finish-check.json "$here/finish-check.json"
+python3 check_continuous.py > continuous-check.json
+cmp continuous-check.json "$here/continuous-check.json"
+python3 continuous_native.py
+diff -qr continuous-native "$here/continuous-native"
+lean Continuous.lean > continuous-lean.txt
+cmp continuous-lean.txt "$here/continuous-lean.txt"
 if [ "${VISUALS:-0}" = 1 ]; then
     python3 visuals.py
     cmp explorer.html "$here/explorer.html"
@@ -232,5 +240,9 @@ if [ "${VISUALS:-0}" = 1 ]; then
     cmp overlap.html "$here/overlap.html"
     cmp overlap.svg "$here/overlap.svg"
     python3 overlap_ui.py
+    python3 continuous_view.py
+    cmp continuous.html "$here/continuous.html"
+    cmp continuous.svg "$here/continuous.svg"
+    python3 continuous_ui.py
 fi
 echo PASS

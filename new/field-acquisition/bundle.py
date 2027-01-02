@@ -7,7 +7,7 @@ f=Path('1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c05
 parts=[f/'rust',f/'certs/dictionary.receipt.json',Path('obl-20261223/obl/obelisk-core-stand-in')]
 files={str(p):p for p in folder.iterdir() if p.is_file() and p.suffix in
        {'.md','.py','.sh','.json','.txt','.lean','.in','.bin','.html','.svg','.png'} and p.name!='MANIFEST.txt'}
-files.update({str(p):p for sub in ['native','synthesis-native','carry-native','zero-native','order-native','pattern-native','scale-native','dimension-native','penalty-native','temporal-native','flags-native','interleave-native','grid-native','reach-native','shared-native','late-native','overlap-native'] for p in Path(sub).iterdir() if p.suffix in {'.json','.obl'}})
+files.update({str(p):p for sub in ['native','synthesis-native','carry-native','zero-native','order-native','pattern-native','scale-native','dimension-native','penalty-native','temporal-native','flags-native','interleave-native','grid-native','reach-native','shared-native','late-native','overlap-native','continuous-native'] for p in Path(sub).iterdir() if p.suffix in {'.json','.obl'}})
 for name in parts:
     root=archive/name
     assert root.exists()

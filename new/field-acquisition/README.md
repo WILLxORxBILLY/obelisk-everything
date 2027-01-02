@@ -8,6 +8,12 @@ The public Blueprint instance adds a separate test. The live delta task needs **
 
 ![Four views of the six-prime panel](plate.png)
 
+## Can continuous repair replace sweeps?
+
+[Theorem](CONTINUOUS.md) · [Reorder the edges](continuous.html) · [Plate](continuous.svg) · [Verification](CONTINUOUS-SOURCES.md)
+
+A fully disclosed return with an external sensor has an exact polynomial repair algorithm even with repeated edges. In the paired example one unfinished pair is free and each additional pair at the peak costs two turns in the worst placement. But a menu whose words all have external sensors cannot force the full width gap. At compulsory narrow cost, a near-3k menu needs about k/2 independent parity conflicts on a switched play. The unrestricted optimum remains open.
+
 ## Which overlap histories are reachable?
 
 [Proof](OVERLAP.md) · [Interactive grid and history](overlap.html) · [Plate](overlap.svg) · [Audit](OVERLAP-SOURCES.md)
@@ -141,4 +147,4 @@ The JSON format uses bit 0 for the first prime, integer row masks, and explicit 
 
 ## Checks and scope
 
-All main commands in the fresh replay exited zero on the recorded versions. Eighty-nine .obl files carry 11,608 judgments including deliberate refutations. One flipped claim per file is required to fail. The provisional failed discoveries supply the required repair collisions. Lean checks 143 components independently, see lean.txt, synthesis-lean.txt, carry-lean.txt, zero-lean.txt, order-lean.txt, pattern-lean.txt, scale-lean.txt, dimension-lean.txt, penalty-lean.txt, temporal-lean.txt, flags-lean.txt, interleave-lean.txt, grid-lean.txt, reach-lean.txt, shared-lean.txt, late-lean.txt and overlap-lean.txt. The verifier uses independent prime sieving and local tests, not an independent proof of the local-global theorem. The run includes no physical measurements, Diophantine search, or universal speed comparison.
+All main commands in the fresh replay exited zero on the recorded versions. Ninety-one .obl files carry 11,673 judgments including deliberate refutations. One flipped claim per file is required to fail. The provisional failed discoveries supply the required repair collisions. Lean checks 154 components independently, see lean.txt, synthesis-lean.txt, carry-lean.txt, zero-lean.txt, order-lean.txt, pattern-lean.txt, scale-lean.txt, dimension-lean.txt, penalty-lean.txt, temporal-lean.txt, flags-lean.txt, interleave-lean.txt, grid-lean.txt, reach-lean.txt, shared-lean.txt, late-lean.txt, overlap-lean.txt and continuous-lean.txt. The verifier uses independent prime sieving and local tests, not an independent proof of the local-global theorem. The run includes no physical measurements, Diophantine search, or universal speed comparison.

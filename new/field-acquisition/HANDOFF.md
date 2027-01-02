@@ -5,6 +5,14 @@ Use [the theorem](THEOREM.md), [execution contract](EXECUTION.md) and
 [live certificate](live.json). This is a shared handoff, with no assertion
 that any sibling has consumed it.
 
+## Continuous repair
+
+[Theorem](CONTINUOUS.md) · [Checks](CONTINUOUS-SOURCES.md) · [Interactive cuts](continuous.html)
+
+* Blueprint can use continuous.optimal(F,b,D) on a fully announced run with the home edge included and b outside the edge span. It accepts dependent rows. Charge any preparation of F separately. A sensor inside the span can invalidate the price.
+* Reducibility can use the all-calendar exclusion for words admitting a common hit, the cut test at any terminal budget and M+2E≥4k+1 at compulsory price. Count E on the switched play of §1. No fixed sweep is assumed. The unrestricted coefficient is open.
+* obl research can replay Interwoven and Separated on all eight inputs. They have the same start and edge multiset. Only one closes immediately on reaching home. The controls concern binary F18 turns.
+
 ## Reachable overlap histories
 
 [Theorem](OVERLAP.md) · [Audit](OVERLAP-SOURCES.md) · [Lab](overlap.html)
