@@ -1060,3 +1060,11 @@ Full text: `closure/rest/README.md`; page `closure/rest/atlas.html`; plate 31; r
 - **How many it takes:** in blind worlds more than half of the others (10 others: 20 % at half, 91 % at 70 %). In a ring three, in small nets four, in a large flat net seven (Finster). The exact rule for two parts is the cleaning lemma (Finster). So near may be read as: who holds your space.
 - **Read into it:** the world is settled (attack this first); to share a way is to be sure that it agrees. Not each settled world is a space with lengths (Maldacena session: 162 of 2,295).
 - **Next:** why is there a near and a far?
+- **Many records:** step 486, with the one thing a net has.
+
+## As many records as one likes (Jan 2, Pusey session, step 486)
+
+- **One thing at a border is enough for any number of records,** nine points for each, and none knows of another (`checks/ManyRecords.lean`, `in_a_block`, `side_by_side`). Step 482 had said no; that is corrected there.
+- **At most one for six points,** and one less at 12 and 18 points and 24 more each time (`checks/ManyRecordsScan.py`; argued on paper).
+- **Nets joined by single links can each have their own such thing,** and the round is still a turn. Joined by two links it is none.
+- **Open:** if a record lasts while all act in each round.
