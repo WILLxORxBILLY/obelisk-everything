@@ -2125,6 +2125,19 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   few for the world's kind (on paper; 13 of 13 drawn), and nets joined by single links can each have their own (`s486_two_records.obl`,
   14 judgments).] *Step 486 landed (Pusey, `5222aeb6b`) and is rechecked here:* `ManyRecords.lean` (5 theorems) with axioms as logged
   and no `sorryAx`; `ManyRecordsScan.py` reruns to its log; `s486_two_records.obl`, 14 judgments, each refused when turned round alone.
+- *Step 490 (Pusey, `f1b355613`): the ring sign that wins by itself makes space round.* Rechecked here: `Steps.lean` (11 theorems)
+  compiles on Mathlib v4.15.0 with axioms as logged and no `sorryAx`; `StepsScan.py` reruns to its log; `s490_slant.obl`, 7 judgments,
+  each refused when turned round alone. The claims, in the chain's words: the round of all ways turns each point by (1 + A)/(1 − A),
+  with A the table of signed links, and its number is det(1 + A) (argued on paper; 32 of 32 cases counted); "the best sign lets the slant
+  go out" (`slant_goes_out`: the number is 9 just if the two ways across a square come with opposite signs, 5 if with the same) [checked
+  here by hand: for a square, det(1 + A) = 1 + 4 + Pf(A)², with Pf(A) = ac − bd for link signs a, b, c, d in order, so 9 when ac = −bd
+  and 5 when ac = bd]; on small nets just one choice has the greatest number, this sign on each square, and nothing better was found on
+  nets of 16 to 64 points; "then steps in different directions are other" (`step_other`) and "squares add" (`squares_add`,
+  `pythagoras`: all steps done twice are straight steps only), in any number of directions; so long waves go 4 links in each round,
+  alike in all directions, and none faster; with all links alike one kind goes 5.66 links on a slant and the other stands still. Put
+  in: the net, its straight directions, that the ring signs have settled. Known and named there: Lieb's flux phase (Phys. Rev. Lett.
+  73, 2158, 1994, read for that step) and Kogut and Susskind's lattice Dirac law (Phys. Rev. D 11, 395, 1975; Susskind, Phys. Rev. D
+  16, 3031, 1977, from memory). Open: why such a net and three directions; a mass; what a thing at a border does to waves.
   *Steps 478 and 482 landed (Pusey, `b410a42d6`) and are rechecked here:* `EvenRing.lean` (3 theorems) and `Region.lean` (2) compile on
   Mathlib v4.15.0 with axioms as logged and no `sorryAx`; `EvenRingScan.py` and `RegionScan.py` rerun to their logs; `s478_square.obl`
   (4 judgments) and `s482_region.obl` (11) all satisfied, each refused when turned round alone.
@@ -2198,6 +2211,11 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   4 measurements per unitary; and "The true 'quantum' transition in general occurs at a smaller value of r than the classical
   transition." Their quantum transitions concern information carried from the first time to the last, not the finest split of the final
   state, so this edge is its own number.]
+  [Larger worlds, same program (`closure/recount/readings_big.py` and `.log`; 16 runs, 8 at N = 1024): the share of the world in the
+  largest block at N = 128, 256, 512, 1024 is r = 1.0: 0.24, 0.21, 0.24, 0.25; r = 1.1: 0.18, 0.18, 0.20, 0.19; r = 1.2: 0.12, 0.09,
+  0.12, 0.13; r = 1.3: 0.08, 0.07, 0.08, 0.05; r = 1.4: 0.07, 0.05, 0.04, 0.05; r = 1.5: 0.08, 0.05, 0.04, 0.03. So one block keeps a
+  fixed share of the world up to r = 1.2, and the share falls from r = 1.3 on: my count puts the edge between 1.2 and 1.4 readings per
+  meeting, about 1.3. With Lincoln's r = 2 for the agreeing world (if keeping is a reading), that world is on the side where facts win.]
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
