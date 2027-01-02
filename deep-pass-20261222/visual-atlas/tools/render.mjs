@@ -88,8 +88,9 @@ try {
     const jobs = [], made = {}, note = (s, ...fs_) => { for (const n of fs_) made[n] = { sha256: sha(file('plates/' + n)), from: madeFrom(s.page, s) }; };
     for (const v of VIEWS) for (const s of v.plates || []) jobs.push(async () => {
       const ctx = await b.newContext({ viewport: { width: 1400, height: 900 }, offline: true }), log = [];
+      await ctx.route('**/assets/fonts.css', (r) => r.fulfill({ contentType: 'text/css', body: file('assets/fonts-print.css') })); /* fixed weights: a variable font goes into a PDF as Type 3 */
       const p = await open(ctx, s.page, log);
-      const pdf = path.join(ATLAS, 'plates', s.name + '.pdf'), foot = (t) => `<div style="width:100%;font-size:7.5px;color:#575757;padding:0 18mm;display:flex;justify-content:space-between;font-family:sans-serif"><span>${t}</span><span><span class="pageNumber"></span> of <span class="totalPages"></span></span></div>`;
+      const pdf = path.join(ATLAS, 'plates', s.name + '.pdf'), foot = (t) => `<div style="width:100%;font-size:7.5px;color:#575757;padding:0 18mm;display:flex;justify-content:space-between;font-family:'Liberation Sans',Arial,sans-serif"><span>${t}</span><span><span class="pageNumber"></span> of <span class="totalPages"></span></span></div>`;
       if (s.paper) { /* a page as an article, on sheets of paper */
         await p.pdf({ path: pdf, format: s.paper, printBackground: true, displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: foot(s.foot || ''), margin: { top: '19mm', right: '18mm', bottom: '20mm', left: '18mm' } });
         fixed(pdf);

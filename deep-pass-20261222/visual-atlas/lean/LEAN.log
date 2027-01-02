@@ -35,7 +35,7 @@ file Obelisk/Ring.lean sha256 f1bd1ab05f5721d4f8a7cba56e19ab4b05ce22d1daa19ea10e
   ok Obelisk.at_most_two: propext, Classical.choice, Quot.sound
   ok Obelisk.reverse_lawful: propext, Classical.choice, Quot.sound
   ok Obelisk.ring_sign: propext, Classical.choice, Quot.sound
-file Obelisk/Gaussian.lean sha256 29d7a4c9fc6b334e024a9a4137bddd0a4f08dc5dba3c86b31d6a793c54ed848f
+file Obelisk/Gaussian.lean sha256 f6c17ff4e7933e5ba7e2a8e919ef55ed3975b7707f96b360d96a12da23d3fdb2
   ok Obelisk.gap_identity: propext, Classical.choice, Quot.sound
   ok Obelisk.gap_bounds: propext, Classical.choice, Quot.sound
   ok Obelisk.tetrahedron_low: propext, Classical.choice, Quot.sound
@@ -47,5 +47,16 @@ file Obelisk/Gaussian.lean sha256 29d7a4c9fc6b334e024a9a4137bddd0a4f08dc5dba3c86
   ok Obelisk.one_party_mixed: propext, Classical.choice, Quot.sound
   ok Obelisk.one_party_mixed_zero: propext, Classical.choice, Quot.sound
   ok Obelisk.ratio_formula: propext, Classical.choice, Quot.sound
+file Obelisk/GaussianLow.lean sha256 ab2d2f8ed7a330e3b102088da11df83e87e578675fede66ae79fffc46368c6fc
+  ok Obelisk.gaussian_sign: propext, Classical.choice, Quot.sound
+  ok Obelisk.gaussian_sign_zero: propext, Classical.choice, Quot.sound
+  ok Obelisk.gaussian_sign_pure: propext, Classical.choice, Quot.sound
+file Obelisk/GaussianSharp.lean sha256 c06ad8708fe2e6373ae91aae7c658947dc4b866e83fa3766e6dab0116fbd36c3
+  ok Obelisk.gaussian_sharp: propext, Classical.choice, Quot.sound
+  ok Obelisk.gaussian_sharp_pure: propext, Classical.choice, Quot.sound
+  ok Obelisk.gaussian_sharp_best: propext, Classical.choice, Quot.sound
+file Obelisk/GaussianTop.lean sha256 8ea742fad59a75985fe9359b4ff40b4f3087b66bc68ef579a8d360f9b95fcaf9
+  ok Obelisk.sector_top: propext, Classical.choice, Quot.sound
+  ok Obelisk.gaussian_top: propext, Classical.choice, Quot.sound
 root ok Obelisk.lean imports all of them
-PASS 11 files, 37 theorems named
+PASS 14 files, 45 theorems named

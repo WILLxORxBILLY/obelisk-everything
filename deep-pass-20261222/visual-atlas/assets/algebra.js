@@ -275,18 +275,24 @@
       lab.touch();
       stage.invalidate();
     }
+    /* the same sixteen on a flat map, where none can hide another. Rows: to whom x is other. Columns: to whom y is other. Neighbours differ in one comparison */
+    const WHO = A.CROSS_WHO;
+    function map() {
+      const cell = (i, j) => {
+        const m = A.crossCase(i, j), r = E.rows[m], t = S.any ? (r.first ? r.first[0] : '') : m === 0 ? '+1' : m === 15 ? MINUS + '1' : '';
+        return h('button', { class: 'mt', 'data-m': m, 'aria-pressed': String(S.sel === m), 'aria-label': `x other to ${WHO[i]}, y other to ${WHO[j]}. ${S.any ? (r.first ? `A hidden sign from ${r.first[0]} contacts on` : 'No hidden sign at any length') : says(r)}`, onclick: () => { S.sel = S.sel === m ? null : m; draw(); }, html: `<svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">${A.crossMini(m, 'var(--ink)', 'var(--ink-3)')}</svg><span>${t}</span>` });
+      };
+      return h('div', { class: 'map16', role: 'group', 'aria-label': 'The sixteen cases on a map of four by four' }, h('span', { class: 'hd' }, 'x other to'), WHO.map((w) => h('span', { class: 'hd' }, 'y: ' + w)), [0, 1, 2, 3].map((i) => [h('span', { class: 'hd' }, WHO[i]), [0, 1, 2, 3].map((j) => cell(i, j))]));
+    }
     function draw() {
-      const r = S.sel == null ? null : E.rows[S.sel], bit = (k) => (r ? r.m >> k & 1 : 0), flip = (k) => { S.sel = (S.sel || 0) ^ (1 << k); draw(); };
+      const r = S.sel == null ? null : E.rows[S.sel];
       con.replaceChildren(
-        h('div', { class: 'ctl' },
-          row('Question', pair([[false, 'Swap U and V once'], [true, 'Any number of contacts']], S.any, (v) => { S.any = v; draw(); })),
-          ...BIT.map(([a, b, k]) => row(`${a} and ${b}`, pair([[0, 'silent'], [1, 'other']], r ? bit(k) : null, (v) => { if (!r || bit(k) !== v) flip(k); }))),
-          row('', btn('All sixteen', () => { S.sel = null; draw(); }, { 'aria-pressed': String(!r) }))),
-        h('div', { class: 'out' }, ...(r ? [
+        h('div', { class: 'out flat' }, h('div', { class: 'out' },
+          h('div', { class: 'ctl' }, row('Question', pair([[false, 'Swap U and V once'], [true, 'Any number of contacts']], S.any, (v) => { S.any = v; draw(); }), btn('All sixteen', () => { S.sel = null; draw(); }, { 'aria-pressed': String(!r) }))), ...(r ? [
           h('div', { class: 'say' }, S.any ? (r.first ? [h('b', {}, `A hidden sign, from ${r.first[0]} contacts on. `), `${r.first[1].split('').join(DOT)} and ${r.first[2].split('').join(DOT)} use the same contacts and give the same signed act, with opposite signs.`] : [h('b', {}, 'No hidden sign, at any length. '), r.m ? 'Up to eight contacts this was computed here. For longer words the source gives a written proof.' : 'This is the negative control: two contacts whose sides are silent.']) : r.two === 1 ? [h('b', {}, 'Swapping costs nothing: UV = VU. '), 'All four crossings are silent.'] : r.two === -1 ? [h('b', {}, `Swapping costs exactly ${MINUS}1: UV = ${MINUS}VU. `), 'All four crossings are other.'] : [h('b', {}, 'Swapping gives a different act. '), 'UV is not VU times a number, so the question of a sign does not arise for one swap.']),
           h('table', {}, h('tbody', {}, h('tr', {}, h('th', {}, ''), h('th', { scope: 'col' }, 'z'), h('th', { scope: 'col' }, 'w'), h('th', {}, '')), ...['x', 'y'].map((n, i) => h('tr', {}, h('th', { scope: 'row' }, n), h('td', {}, r.M[i][0] ? [dot(-1), 'other'] : [dot(1), 'silent']), h('td', {}, r.M[i][1] ? [dot(-1), 'other'] : [dot(1), 'silent']), h('td', {}, i ? `Crossings that are other: ${r.ones}` : `Rank ${r.rank} over the two-element field`))))),
           r.central4 && !r.scalar4 ? h('div', { class: 'note' }, 'Inside the four parents alone, the leftover of a double swap commutes with everything here and is still not a number. So the premise of a space with no hidden central direction is really needed.') : null
-        ] : [h('div', { class: 'say' }, S.any ? [h('b', {}, 'Nine of the sixteen can hide a sign. '), 'They are the ones of rank one. Six have rank two and never do. One has no crossing at all.'] : [h('b', {}, 'Only two of the sixteen answer one swap with a sign. '), 'All silent gives +1. All other gives \u22121. In the other fourteen, UV and VU are different acts.']), h('div', { class: 'note' }, 'Click a case, or set its four crossings on the left.')])));
+        ] : [h('div', { class: 'say' }, S.any ? [h('b', {}, 'Nine of the sixteen can hide a sign. '), 'They are the ones of rank one. Six have rank two and never do. One has no crossing at all.'] : [h('b', {}, 'Only two of the sixteen answer one swap with a sign. '), 'All silent gives +1. All other gives \u22121. In the other fourteen, UV and VU are different acts.']), h('div', { class: 'note' }, S.any ? 'On the map these are the first row, the first column and the diagonal: x or y is silent to both, or the two stand alike to z and w. The number is the fewest contacts at which two words with the same contacts and the same signed act carry opposite signs: 6 with one crossing, 4 with two, 2 with four.' : 'On the map these are two corners of the diagonal.'), h('div', { class: 'note' }, 'Click a case, on the map or in the picture.')])), map()));
       paint();
     }
     return {

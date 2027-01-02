@@ -8,7 +8,7 @@ Pictures, statements and proofs for the Obelisk deep pass and its joint primitiv
 
 **For specialists: [RESULTS.md](RESULTS.md)**, also as `results.html` and `plates/results.pdf`. It holds the statements in standard mathematics, complete proofs, what was known before, and what would refute each one. [lean/](lean/README.md) holds formal proofs of most of them. [REVIEW.md](REVIEW.md) lists what five AI referees found and what was done.
 
-**A second paper: [GAUSSIAN.md](GAUSSIAN.md)**, also as `gaussian.html` and `plates/gaussian.pdf`. It proves the determinant formula that the new theorem of the deep pass needs, proves that theorem without this premise, and turns the open general case into one inequality for three positive matrices.
+**A second paper: [GAUSSIAN.md](GAUSSIAN.md)**, also as `gaussian.html` and `plates/gaussian.pdf`. It proves sharp bounds, from both sides and with the best constants, for the Rényi-2 genuine multi-entropy of fermionic Gaussian states with any number of modes, and says when each is reached. The deep pass had proved the lower bound for the case that one party is maximally mixed, from a formula that the note proves too.
 
 ## The rule for every picture
 Billy, 1 January 2027: "ALL COLORS AND REPRESENTATIONS MUST HAVE MATHEMATICAL OR LOGICAL MEANING AND CLEANLY MAP"
@@ -23,7 +23,7 @@ Billy, 1 January 2027: "ALL COLORS AND REPRESENTATIONS MUST HAVE MATHEMATICAL OR
 |---|---|
 | `index.html` | The two primitives, the four questions, what each one adds first, the views, the key, and what it was all built from |
 | `results.html` | The results in standard mathematics: definitions, statements, proofs, references, and what Lean, the tests and the referees cover |
-| `gaussian.html` | Three-party correlations of fermionic Gaussian states: two definitions and four theorems with complete proofs |
+| `gaussian.html` | Sharp bounds for the Rényi-2 genuine multi-entropy of fermionic Gaussian states: two definitions and seven statements with complete proofs, and two figures. Both main bounds are proved in Lean too |
 | `papers.html` | The three papers of 19 December, each claim with two verdicts and its source. All states of three single modes as one solid, the 24 states as the middles of 24 edges in four dimensions, and the Bell tables |
 | `claims.html` | The claim graph, in 3D and as a plate. What rests on what. Withdraw a premise and see which claims lose it |
 | `twins.html` | Twin worlds. For each of the four obligations, two models that keep the same rules, with the same face and a different inside, and what it takes to tell them apart |
@@ -84,12 +84,13 @@ It was built and checked with Python 3.13, Node 22 with Playwright and its Chrom
 - `tools/shares.py` computes the five orders with exact integers, the table of how far a rule must look back, and (with `--lots`) the 1,000 simulated runs in `data/lots.tsv`. `tools/shares_notes.json` holds their texts and terms.
 - `tools/results.py` reads RESULTS.md, runs an exact test for each statement, and writes the data of the results page and `references.bib`. `tools/lean_check.py` compiles the Lean files and writes `lean/LEAN.log`.
 - `tools/gaussian.py` does the same for GAUSSIAN.md, with exact rational and Gaussian rational numbers, by two routes. `tools/papers.py` computes the exhibits of `papers.html` and finds the words behind each verdict in `candidates-20270101/`; `tools/papers_notes.json` holds the claims in plain words.
+- `tools/manifest.py` writes [DATA.md](DATA.md), the dictionary of every data file and field, and `MANIFEST.tsv`, the size and sha256 of every file of the atlas. It runs last.
 - `tools/scan_lanes.py GIT_DIR` reads the lanes' own git history and writes two tables, `data/lanes-commits.tsv` and `data/lanes-reading.tsv`. It needs a clone that holds the lanes' branches, and it runs only when the pin list changes. `tools/build_lanes.py` computes the rest from the two tables.
 - `tools/lanes_notes.json` says which session writes for which lane, and holds an agent's reading of each place where a lane names a file but no commit.
 - `tools/algebra.py` computes the five objects exactly, with integers, and writes one geometry file. `tools/algebra_notes.json` holds their texts, conditions and sources.
 - `tools/palette.py --write` computes the colours from the contract and writes them into the style sheet.
 - `tools/kit/` is the source of the 3D kit. `tools/kit/build.sh NODE_DIR` bundles it with three.js into `assets/kit.js`.
-- `tools/fonts.py` and `tools/vendor_katex.py` make the font and formula files. Their licences are in `assets/licences/`.
+- `tools/fonts.py`, `tools/fonts_print.py` and `tools/vendor_katex.py` make the font and formula files. The PDFs use fixed weights of the page font, so that they hold no Type 3 font. Their licences are in `assets/licences/`.
 
 Two steps need extra Python packages (`tools/requirements.txt`) and run only when the geometry changes:
 ```

@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 
 DIR = os.path.join(ATLAS, 'lean')
-AFTER = dict(Ratio=[], Rounds=['Ratio'], Limit=['Rounds'], Equal=['Limit'], Main=['Equal'], Swing=["Main"], Apart=["Main"], Acts=['Ratio'], Signs=['Ratio'], Ring=[], Gaussian=[])
+AFTER = dict(Ratio=[], Rounds=['Ratio'], Limit=['Rounds'], Equal=['Limit'], Main=['Equal'], Swing=["Main"], Apart=["Main"], Acts=['Ratio'], Signs=['Ratio'], Ring=[], Gaussian=[], GaussianLow=['Gaussian'], GaussianSharp=['GaussianLow'], GaussianTop=[])
 STANDARD = {'propext', 'Classical.choice', 'Quot.sound'}
 
 

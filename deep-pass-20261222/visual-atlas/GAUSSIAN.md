@@ -1,16 +1,19 @@
-# Three-party correlations of fermionic Gaussian states
+# Sharp bounds for the Rényi-2 genuine multi-entropy of fermionic Gaussian states
 
-**What this is.** A proof of a determinant formula for a four-copy contraction of fermionic Gaussian states, and what follows from it: the Rényi-2 genuine multi-entropy $GM_2$ is never negative when one of the three parties is maximally mixed, and it is zero exactly for states that are built from pairs. The general case is open. Here it becomes a short question about three positive matrices.
+**What this is.** Let $\hat\Gamma$ be the covariance of a pure fermionic Gaussian state with three parties $A,B,C$, the smallest of which has $k$ modes. This note proves, for any number of modes,
+$$\tfrac1{16}\Big(\|\hat\Gamma_{AB}\hat\Gamma_{BC}\|_2^2+\|\hat\Gamma_{BC}\hat\Gamma_{CA}\|_2^2+\|\hat\Gamma_{CA}\hat\Gamma_{AB}\|_2^2\Big)\ \le\ GM_2\ \le\ \tfrac k2\log\tfrac{125}{81}$$
+for the Rényi-2 genuine multi-entropy $GM_2$ (Theorems 2 and 3). Both constants, $\tfrac1{16}$ and $\tfrac{125}{81}$, are the best ones. So $GM_2$ is never negative. It is zero exactly for states that are built from pairs. It is largest exactly for $k$ copies of one state of three modes, up to changes inside the parties, and with any pure Gaussian state on the other modes of $B$ and $C$. The proofs start from a determinant formula for a contraction of four copies, which is proved here too (Theorem 1). For three parties with one mode each, all values are known (Theorem 5). In terms of matrices, the result is a chain of inequalities for three positive matrices with sum 1 (Theorem 6).
 
-**Who wrote it.** AI agents. No human expert has reviewed it. Each of the four theorems has a complete proof on this page, and its formulas have an exact test. Lean has checked the matrix part of Theorem 2, the bounds of Theorem 3, and identity (5) of Theorem 4. One AI referee has read the note; its corrections are in `REVIEW.md`, part G.
+**Who wrote it.** AI agents. No human expert has reviewed it. Each numbered statement has a complete proof on this page, and its formulas have an exact test. Both bounds are also proved in Lean for matrices of every size, from the determinants of Theorem 1 on. AI agents were asked to find faults: the last report, on the version before this one, found no hole in the proofs of Theorems 1, 2 and 3. Another agent is reading this version. `REVIEW.md` lists what was found and what was done.
 
-**Where it comes from.** Camargo and Nishida asked whether $GM_2$ vanishes for all fermionic Gaussian states [CN26]. It does not [LZO24]. Is it at least never negative? A manuscript of 19 December 2026 in this collection (paper 03) states the determinant formula with a sketch of a proof. An audit of 20 December asked about the sign. The deep pass of 1 January 2027 built two theorems on the formula, and listed its proof as an open task (`candidates-20270101/CROSS-FAMILY.md`, Theorems G and H). This note closes that task. It shortens the proofs of both theorems, gives a short proof for three parties with one mode each, and adds Theorem 4. Section 5 says for each statement what was known.
+**Where it comes from.** For bosonic Gaussian states $GM_2$ is always zero [CN26, CIN26]. Camargo and Nishida asked whether the same is true for fermionic Gaussian states [CN26]. It is not: values that are not zero were known [LZO24]. That paper also says: “Finding structure theorems – or lack thereof – for $\kappa_n$ and related quantities remains an intriguing direction to explore.” Here $\kappa_2=GM_2$. Is $GM_2$ at least never negative, when is it zero, and how large can it be? The value can be computed from the covariance: an equivalent determinant, for all Gaussian states, comes from the canonical purification [LZO24, AMS26]. A manuscript of 19 December 2026 in this collection (paper 03) states the determinant formula below, with a sketch of a proof. It proves both bounds for three single modes, and claims them if one party has one mode. An audit of 20 December asked about the sign in general. The deep pass of 1 January 2027 answered the first two questions when one party is maximally mixed, and stated the general answers as Conjectures E and E* (`candidates-20270101/CROSS-FAMILY.md`). A second audit there found by computer search which constant to expect in a lower bound. This note proves the formula, both conjectures, the lower bound with the best constant, and the upper bound. Section 7 says for each statement what was known.
 
 ## Words
 
 - A *mode* is one fermionic degree of freedom: empty or filled. A *party* owns some of the modes.
 - $\rho_A$ is the state that party $A$ sees. $\operatorname{Tr}\rho_A^2$ is its *purity*: 1 if it is pure, and as small as possible if it is *maximally mixed*.
 - $M\succeq0$ says that a matrix is positive semidefinite. $\operatorname{sym}N=\tfrac12(N+N^*)$.
+- $V_A$ and $V_B$ are the inclusions of the coordinates of $A$ and of $B$. So $M_A=V_A^*MV_A$ and $M_{AB}=V_A^*MV_B$ are blocks of a matrix $M$. $\|M\|_2^2$ is the sum of the squares of the absolute values of its entries.
 
 ## 1. Setting
 
@@ -21,7 +24,7 @@ $$\langle c_{j_1}\cdots c_{j_{2k}}\rangle=i^k\operatorname{Pf}\big(\hat\Gamma_{j
 The *covariance* $\hat\Gamma$ is real and antisymmetric, and orthogonal, for the state is pure. Let $\Gamma$ be its block on $A$ and $B$. It is real and antisymmetric, and $\Gamma\Gamma^T\preceq1$. Every such matrix occurs if $n_C\ge n$. Its blocks are
 $$\Gamma=\begin{pmatrix}X&Y\\-Y^T&W\end{pmatrix},\qquad X\text{ on }A,\ W\text{ on }B.$$
 
-**Note.** A Gaussian pure state has a fixed parity. All this is standard [BRA05].
+**Note.** A Gaussian pure state has a fixed parity. All this is standard [BRA05]. The modes of a party stand side by side. For a region of a spin chain that consists of separate intervals, the state of the spins is another object.
 
 ### Definition 2 (the contraction, and the multi-entropy)
 
@@ -29,7 +32,7 @@ Let $\rho=\rho_{AB}$. Its *realignment* is the matrix $R_{(a,a'),(b,b')}=\langle
 $$Z=\operatorname{Tr}\big[(R^*R)^2\big],\quad E_A=\operatorname{Tr}\rho_A^2,\quad E_B=\operatorname{Tr}\rho_B^2,\quad E_C=\operatorname{Tr}\rho_C^2=\operatorname{Tr}\rho^2,$$
 $$GM_2=-\tfrac12\log\frac{Z}{E_AE_BE_C}.$$
 
-**Note.** $Z$ is the contraction of four copies of the state in which $A$ is joined by $g_A=(12)(34)$, $B$ by $g_B=(13)(24)$ and $C$ by $g_C=e$ [PWW22]. $GM_2$ is the Rényi-2 genuine multi-entropy of [GKS22, IN25], and equal to $\kappa$ of [LZO24]. It is zero for every state in which one party is not correlated with the others.
+**Note.** $Z$ is the contraction of four copies of the state in which $A$ is joined by $g_A=(12)(34)$, $B$ by $g_B=(13)(24)$ and $C$ by $g_C=e$ [PWW22]. $GM_2$ is the Rényi-2 genuine multi-entropy of [GKS22, IN25], and equal to $\kappa$ of [LZO24]. It is zero for every state in which one party is not correlated with the others. Twice $GM_2$ is the Rényi-2 reflected entropy $-\log(Z/E_C^2)$ of the canonical purification of $\rho^2/\operatorname{Tr}\rho^2$ [DF21], minus the Rényi-2 mutual information $-\log(E_AE_B/E_C)$ of $\rho$ [LZO24]. So Theorem 2 also says that for Gaussian states the first is never smaller than the second.
 
 **The three parties are alike.** Multiply all three permutations by $g_A$ and rename the copies: $(e,(14)(23),(12)(34))$ is the same pattern with the parties exchanged. So the contraction treats the three tensor factors alike. To write the parties in another order, neighbouring blocks are exchanged, if need be several times. An exchange multiplies a basis vector by $(-1)^{xy}$, where $x,y$ are the parities of the two blocks. Let $z$ be the parity of the third block and $p$ the total parity, which is fixed. Then $(-1)^{xy}=i^{x}\,i^{y}\,i^{-(x\oplus y)}$ with $x\oplus y=p\oplus z$. So the sign is a product of local phases, and no quantity above changes.
 
@@ -55,41 +58,116 @@ $$Z=4^{-n}\operatorname{Tr}\big[(CC^T)^2\big],\qquad E_C=\operatorname{Tr}R^*R=2
 $$\frac{Z}{E_AE_BE_C}=\frac{\det(1+UU^T)}{\det(1+W)\,\det(1-U)},$$
 which is its second form, in the notation of the deep pass.
 
-**In the collection.** Paper 03, `main.tex:40-50`, with a sketch. Checked by numbers in the deep pass, and called not fully proved there.
+**More general.** The proof uses only that $\rho$ is even and Gaussian. So the formulas for $\operatorname{Tr}[(R^*R)^2]$, $E_A$, $E_B$ and $\operatorname{Tr}\rho^2$ hold for every Gaussian $\rho$ on $A$ and $B$.
+
+**In the collection.** Paper 03, `main.tex:40-50`, with a sketch. The deep pass proved it on 2 January 2027 too, in another way: it glues two copies with Grassmann variables (`candidates-20270101/THEOREM-1-PROOF.md`). Its proof and the one here were written apart from each other. Its audit X3 shows that the determinant of [LZO24, AMS26] is the same function, and notes that the formula needs no pure state.
 
 **Would be refuted by.** A covariance for which two of the forms differ, or differ from the contraction.
 
-## 3. One party maximally mixed
+## 3. The lower bound
 
-### Theorem 2 (never negative, and when it is zero)
+### Theorem 2 (a sharp lower bound, and when the value is zero)
 
-Let one of the parties be maximally mixed. Then $GM_2\ge0$. And $GM_2=0$ exactly if the state is *built from pairs*: after a change of the orthonormal basis of Majorana operators inside each party, the covariance of the whole state is a direct sum of blocks, and each block involves at most two parties.
+For every pure fermionic Gaussian state of three parties:
+(a) $16\,GM_2\ \ge\ \|\hat\Gamma_{AB}\hat\Gamma_{BC}\|_2^2+\|\hat\Gamma_{BC}\hat\Gamma_{CA}\|_2^2+\|\hat\Gamma_{CA}\hat\Gamma_{AB}\|_2^2$. So $GM_2\ge0$.
+(b) $GM_2=0$ exactly if the state is *built from pairs*: after a change of the orthonormal basis of Majorana operators inside each party, the covariance of the whole state is a direct sum of blocks, and each block involves at most two parties.
+(c) The number 16 in (a) is the best one. For the states $\sqrt{1-3\varepsilon}\,|000\rangle+\sqrt\varepsilon\,(|011\rangle+|101\rangle+|110\rangle)$ the quotient of the two sides of (a) tends to 1 as $\varepsilon\to0$.
 
-**Proof.** The parties are alike, so let $A$ be maximally mixed: $X=0$. Put $b=(1-W)^{-1}$ and $N=YbY^T$.
-*The ratio.* By Schur complements $\det(1+\Gamma)=\det(1-\Gamma)=\det(1-W)\det(1+N)$, and the $A$ block of $(1-\Gamma)^{-1}$ is $(1+N)^{-1}$. So $\mathcal O_A=2(1+N)^{-1}-1=(1+N)^{-1}(1-N)$, and $\tfrac12(1+\mathcal O_A\mathcal O_A^T)=(1+N)^{-1}(1+NN^T)(1+N)^{-T}$. Theorem 1 and $\det(1+W)=\det(1-W)$ give
-$$\frac{Z}{E_AE_BE_C}=\frac{\det(1+NN^T)}{\det(1+N)}.\tag{1}$$
-*The bound.* $b+b^T=b\,(b^{-T}+b^{-1})\,b^T=2bb^T$. So $\operatorname{sym}N=Ybb^TY^T$, while $NN^T=Yb\,(Y^TY)\,b^TY^T$. Since $Y^TY\preceq1$,
-$$NN^T\preceq\operatorname{sym}N.\tag{2}$$
-So $\|N\|^2\le\|N\|$, and the eigenvalues $x$ of $NN^T$ lie in $[0,1]$. There $1+3x\ge(1+x)^2$. Hence
-$$\det(1+N)^2=\det(1+2\operatorname{sym}N+NN^T)\ge\det(1+3NN^T)\ge\det(1+NN^T)^2,\tag{3}$$
-and $\det(1+N)>0$, because $\operatorname{sym}(1+N)\succ0$. So the ratio is at most 1.
-*Equality.* Let the ratio be 1. Then both steps of (3) are equalities. The first gives $\operatorname{sym}N=NN^T$. The second gives $x\in\{0,1\}$, so $\Pi=NN^T$ is a projection. Write $N=\Pi+K$ with $K$ antisymmetric. Then $\Pi=NN^T=\Pi+(K\Pi-\Pi K)-K^2$. The trace of this is $\operatorname{Tr}K^2=0$, so $K=0$ and $N=\Pi$. Equality in (2) says $(1-Y^TY)^{1/2}b^TY^T=0$. So the range of $b^TY^T$, whose dimension is the rank of $Y$, lies in the eigenspace of $Y^TY$ for the eigenvalue 1, whose dimension is at most the rank of $Y$. So the two dimensions are equal, $Y^TY$ is the projection $P$ onto $r=\operatorname{ran}Y^T$, and $b^T=(1+W)^{-1}$ maps $r$ onto $r$. Hence $W$ maps $r$ into $r$, and so does $b$. Since $b$ is invertible on $r$, the rank of $N=YbY^T$ is that of $Y$. So $\Pi$ is the projection onto the range of $Y$, and $PbP=Y^TNY=Y^TY=P$. So $b$ is the identity on $r$, that is, $W$ vanishes on $r$.
-*The blocks.* For a unit vector $v\in r$ we have $\|Yv\|=1$ and $Wv=0$. Since $\hat\Gamma$ is orthogonal, $\hat\Gamma v$ has no part in $C$. So $r\oplus Yr$ carries a block on $A$ and $B$. What is left of $A$ has covariance 0 with $A$ and with $B$, so $\hat\Gamma$ maps it isometrically into $C$: a block on $A$ and $C$. What is left is a block on $B$ and $C$.
+**Proof.** *Notation.* Put $y=1-\Gamma$, $N=y^{-1}$ and $J=y^Ty=1+\Gamma^T\Gamma$. Then $\mathcal O=2N-1$. Let $K$ be the block of $\hat\Gamma$ between $A\oplus B$ and $C$, with the parts $K_A=\hat\Gamma_{AC}$ and $K_B=\hat\Gamma_{BC}$. Since $\hat\Gamma$ is orthogonal, $KK^T=1-\Gamma^T\Gamma=2-J$. So $1\preceq J\preceq2$ and $J_{AB}=-K_AK_B^T$.
+*What is to prove.* Put $q=\det\tfrac12(1+\mathcal O_A^T\mathcal O_A)$. By Theorem 1, and since $\det(1+X)=\det(1-X)$, we have $E_A=2^{-n_A}\det y_A$, and so on. So
+$$\frac{E_AE_BE_C}{Z}=\frac{\det y_A\,\det y_B}{q\,\det y},\tag{1}$$
+$$4\,GM_2=\log\frac{(\det y_A)^2}{q\,\det J_A}+\log\frac{(\det y_B)^2}{q\,\det J_B}+\log\frac{\det J_A\,\det J_B}{\det J}.\tag{2}$$
+All determinants here are positive: a real matrix with a positive definite symmetric part has a positive determinant. We bound each of the three terms from below.
+*The first term is about a distance.* Let $u$ be a vector in $A$. Put $w=Nu$, with the parts $w_A$ and $w_B$. Then $u-yw_A=yw_B$. So the distance from $u$ to the space $yA$ is at most $\|yw_B\|$, and
+$$\|yw_B\|^2=\langle w_B,Jw_B\rangle=2\|w_B\|^2-\|K_B^Tw_B\|^2.$$
+Here $2w_B$ is the part of $\mathcal Ou$ in $B$, which is $\mathcal O_{BA}u$. Since $\mathcal O$ is orthogonal, $2\|w_B\|^2=\tfrac12\big(\|u\|^2-\|\mathcal O_Au\|^2\big)=\|u\|^2-\langle u,Qu\rangle$ with $Q=\tfrac12(1+\mathcal O_A^T\mathcal O_A)$. On the other hand, the projection onto $yA$ is $yV_AJ_A^{-1}V_A^*y^T$. So the square of the distance is $\|u\|^2-\langle u,Su\rangle$ with $S=y_AJ_A^{-1}y_A^T$. Together,
+$$1\ \succeq\ S\ \succeq\ Q+\tfrac14\,\mathcal O_{BA}^TK_BK_B^T\,\mathcal O_{BA}.\tag{3}$$
+For $0\prec Q\preceq S\preceq1$ we have $\log\det S-\log\det Q\ge\operatorname{Tr}(S-Q)$: the derivative of $\log\det(Q+t(S-Q))$ is $\operatorname{Tr}\,(Q+t(S-Q))^{-1}(S-Q)$, and the inverse is at least 1. The first term of (2) is $\log\det S-\log\det Q$. So it is at least $\tfrac14\|K_B^T\mathcal O_{BA}\|_2^2$. In the same way the second term is at least $\tfrac14\|K_A^T\mathcal O_{AB}\|_2^2$, for $q$ is also $\det\tfrac12(1+\mathcal O_B^T\mathcal O_B)$ by Theorem 1.
+*The third term.* Here we need Fischer's inequality with a remainder. We have $\det J=\det J_A\,\det J_B\,\det(1-P)$ with $P=J_B^{-1/2}J_{BA}J_A^{-1}J_{AB}J_B^{-1/2}$, and $-\log\det(1-P)\ge\operatorname{Tr}P$. Since $J_A^{-1}\succeq\tfrac12$ and $J_B^{-1}\succeq\tfrac12$,
+$$\log\frac{\det J_A\,\det J_B}{\det J}\ \ge\ \tfrac14\|J_{AB}\|_2^2=\tfrac14\|K_AK_B^T\|_2^2.\tag{4}$$
+*The sum.* So (2) gives
+$$16\,GM_2\ \ge\ \|K_AK_B^T\|_2^2+\|K_B^T\mathcal O_{BA}\|_2^2+\|K_A^T\mathcal O_{AB}\|_2^2.\tag{5}$$
+*From $\mathcal O$ to $\Gamma$.* Put $\sigma=P_A-P_B$. For every matrix $X$, the matrix $\tfrac12[X,\sigma]$ has the blocks $-X_{AB}$ and $X_{BA}$, and zero blocks on the diagonal. So $\|K_B^TX_{BA}\|_2^2+\|K_A^TX_{AB}\|_2^2=\tfrac14\|K^T[X,\sigma]\|_2^2$. Now $[\mathcal O,\sigma]=2[N,\sigma]=2N[\Gamma,\sigma]N$. The matrices $NN^T$ and $N^TN$ are both $J^{-1}\succeq\tfrac12$, and $N$ commutes with $KK^T=2-J$. So
+$$\|K^T[\mathcal O,\sigma]\|_2^2=4\,\|K^TN[\Gamma,\sigma]N\|_2^2\ \ge\ 2\,\|K^TN[\Gamma,\sigma]\|_2^2\ \ge\ \|K^T[\Gamma,\sigma]\|_2^2.\tag{6}$$
+So in (5) we may write $\Gamma$ for $\mathcal O$. Then the three terms are those in (a), because $K_AK_B^T=-\hat\Gamma_{AC}\hat\Gamma_{CB}$, $K_B^T\Gamma_{BA}=-\hat\Gamma_{CB}\hat\Gamma_{BA}$ and $K_A^T\Gamma_{AB}=-\hat\Gamma_{CA}\hat\Gamma_{AB}$. This proves (a).
+*Part (b).* Let $GM_2=0$. By (a) the three products vanish. Let $A_B$ and $A_C$ be the ranges of $\hat\Gamma_{AB}$ and of $\hat\Gamma_{AC}$, two subspaces of $A$. They are orthogonal, because $\hat\Gamma_{BA}\hat\Gamma_{AC}=0$. The $AB$ block of $\hat\Gamma^2=-1$ says $\hat\Gamma_{AA}\hat\Gamma_{AB}+\hat\Gamma_{AB}\hat\Gamma_{BB}=-\hat\Gamma_{AC}\hat\Gamma_{CB}=0$. So $\hat\Gamma_{AA}$ maps $A_B$ into itself. In the same way it maps $A_C$ into itself and, being antisymmetric, also the rest $A_0$ of $A$. Do the same in $B$ and in $C$. The kernel of $\hat\Gamma_{BA}=-\hat\Gamma_{AB}^T$ is the orthogonal complement of $A_B$. So $\hat\Gamma_{BA}$ maps $A_B$ into $B_A$, and $A_C$ and $A_0$ to 0. Therefore $\hat\Gamma$ maps each of the spaces $A_B\oplus B_A$, $B_C\oplus C_B$, $C_A\oplus A_C$, $A_0$, $B_0$ and $C_0$ into itself. These are the blocks.
 *The converse, for every state.* Let the state be built from pairs. The determinants in Theorem 1 do not change under the change of basis, and the ratio is a product over the blocks. A block without $B$ has ratio $\det(1+X)/\det(1+X)=1$, and in the same way a block without $A$. A block $\Omega$ on $A$ and $B$ alone has $\Omega^2=-1$, so $\mathcal O=\Omega$. Let its parts have sizes $p$ and $q$, and put $d=\det\tfrac12(1+\Omega_A\Omega_A^T)=\det\tfrac12(1+\Omega_B\Omega_B^T)$. Then $\det(1+\Omega)=2^{(p+q)/2}$, $\det(1+\Omega_A)=(2^pd)^{1/2}$ and $\det(1+\Omega_B)=(2^qd)^{1/2}$. So its ratio is $2^{(p+q)/2}\,d\,/\,(2^{(p+q)/2}\,d)=1$.
+*Part (c).* Here $p_0=1-3\varepsilon$ and $p_1=p_2=p_3=\varepsilon$ in Theorem 5, and the three local parities are $\alpha=1-4\varepsilon$. Put $e=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$. The diagonal blocks of $\hat\Gamma$ are $\alpha e$, up to one common sign. So the $AC$ block of $\hat\Gamma^2=-1$ says $\hat\Gamma_{AB}\hat\Gamma_{BC}=\mp\alpha\,(e\hat\Gamma_{AC}+\hat\Gamma_{AC}e)$. This is $\mp2\alpha e$ times the part of $\hat\Gamma_{AC}$ that commutes with $e$. That part belongs to the hopping of one particle between $A$ and $C$, and it is $2\sqrt{p_1p_3}=\tfrac12(1-\alpha)$ times an orthogonal matrix. So each product in (a) is $\alpha(1-\alpha)$ times an orthogonal matrix, and the right side of (a) is $6\alpha^2(1-\alpha)^2$. By Theorem 5
+$$\frac{E_AE_BE_C}{Z}-1=\frac{(1+\alpha^2)^3}{1+4\alpha^3+3\alpha^4}-1=\frac{\alpha^2(1-\alpha)^2(3+2\alpha+\alpha^2)}{1+4\alpha^3+3\alpha^4}.$$
+The left side of (a) is $8\log(E_AE_BE_C/Z)$. So it is at most $\frac{4\,(3+2\alpha+\alpha^2)}{3\,(1+4\alpha^3+3\alpha^4)}$ times the right side, and this factor tends to 1 as $\alpha\to1$.
 
-**Two warnings.** *Built from pairs* does not mean that the state is a product of two-party states: a block may take one single Majorana operator from each of two parties. The state in the centre of Theorem 3 is such a case. And it matters that the state is Gaussian: paper 03 has a state of four modes with fixed parity and $GM_2=-0.0253$.
+**Figure 1.** The proof of $GM_2\ge0$ for a party with one mode, in a state with a fixed number of particles. Then each block on $A$ is one complex number: the mean (black) of points (grey), one for each eigenvalue of $-i\Gamma$. The area of a grey point is its weight in $A$. Here the eigenvalues are $0$, $\tfrac5{12}$ and $\tfrac{20}{21}$, with the weights $\tfrac49$, $\tfrac19$ and $\tfrac49$. Left: $\mathcal O$ on half a circle, and the number $q=\tfrac12(1+|\text{mean}|^2)$. Middle: $y$ on a line, and right: $y^{-1}$ on a circle, each with the number $|\text{mean}|^2/(\text{mean of the squares})$. By (3), $q$ is at most each of these two numbers, and the two means of squares have a product of at least 1. So $GM_2$ is half of the sum of three logarithms that are not negative. They are the three parts of the bar. Here $GM_2\approx0.138$. Drawn from exact fractions, on the page and in the PDF.
 
-**In the collection.** Theorems G and H of `CROSS-FAMILY.md`, there given the formula of Theorem 1. Lemma F there is a more general matrix inequality; (2) and (3) are its steps 4 and 5, in the case that is needed.
+**Two warnings.** *Built from pairs* does not mean that the state is a product of two-party states: a block may take one single Majorana operator from each of two parties. The state in the centre of Theorem 5 is such a case. And it matters that the state is Gaussian: paper 03 has a state of four modes with fixed parity and $GM_2=-0.0253$.
 
-**Would be refuted by.** A Gaussian state with one maximally mixed party and $Z>E_AE_BE_C$.
+**A consequence.** $GM_2$ does not change under unitaries inside the parties. So a pure state of three parties with $GM_2<0$ is not a fermionic Gaussian state, in any local basis.
 
-### Theorem 3 (three parties with one mode each)
+**In the collection.** Conjectures E and E* of the deep pass; the question is from the audit of 20 December. Theorems G and H there are the case in which one party is maximally mixed; *two-party decomposable* is the word there for *built from pairs*. The second audit there showed that a state is built from pairs exactly if the three products in (a) are 0 (finding X2-04), and its searches suggested $48\,GM_2\ge T^2$, where $T$ is the sum of the three norms (X2-14). This follows from (a), since $T^2$ is at most three times the sum of the squares. The proof is by AI agents of this atlas, 2 January 2027. The agent that put a first and longer proof of $GM_2\ge0$ into Lean found the short one; (a) is what one gets if one keeps the terms that the short one leaves out. The first proof now proves Theorem 7.
+
+**Would be refuted by.** A pure Gaussian state for which (a) fails.
+
+## 4. The upper bound
+
+### Theorem 3 (the largest value)
+
+Let $A$ be the smallest party, with $k$ modes. Then:
+(a) $GM_2\le\tfrac k2\log\tfrac{125}{81}$.
+(b) The two sides are equal exactly if, after a change of the orthonormal basis of Majorana operators inside each party, the covariance of the whole state is a direct sum of $k$ copies of that of $\tfrac1{\sqrt3}(|011\rangle+|101\rangle+|110\rangle)$, one mode for each party, and of a block without $A$.
+
+**Proof.** *One vector at a time.* Put $h=-i\Gamma$. This is self-adjoint with eigenvalues in $[-1,1]$. As in the proof of Theorem 2, $y=1-\Gamma=1-ih$ and $\mathcal O=2y^{-1}-1$. Put $T=\mathcal O_A$ and $D=1+TT^*$. Then $(y^{-1})_A=\tfrac12(1+T)$ and $y_A=1-ih_A$. Jacobi's formula for minors of the inverse says $\det y_B=\det y\,\det(y^{-1})_A$. So the quotient (1) is $\det y_A\,\det(y^{-1})_A/\det\tfrac12D$, and
+$$\Big(\frac{E_AE_BE_C}{Z}\Big)^2=\det(1+h_A^2)\,\det L,\qquad L=D^{-1}(1+T)(1+T)^*D^{-1}.\tag{7}$$
+Let $x_1,\dots,x_{2k}$ be an orthonormal basis of eigenvectors of $h_A$, with eigenvalues $\eta_l$. By Hadamard's inequality $\det L\le\prod_l\langle x_l,Lx_l\rangle$. So (a) follows if for every unit vector $x$ in $A$, with $\eta=\langle x,hx\rangle$,
+$$(1+\eta^2)\,\|p\|^2\le\tfrac{125}{81},\qquad p=(1+T)^*D^{-1}x.\tag{8}$$
+*Two conditions on $p$.* Inner products are linear in the second argument. Put $g=D^{-1}x$ and $m=2g-p$. So $p=g+T^*g$ and $m=g-T^*g$. Since $\langle x,g\rangle=\langle Dg,g\rangle=\|g\|^2+\|T^*g\|^2$,
+$$\langle x,p+m\rangle=\|p\|^2+\|m\|^2.\tag{9}$$
+Put $u=2(1+ih)^{-1}g$. Its part in $A$ is $(1+T^*)g=p$. Since $hu=i(u-2g)$, the part of $hu$ in $A$ is $-im$. The number $\langle u,hu\rangle=i\|u\|^2-2i\langle p,g\rangle$ is real. So $\|u\|^2=2\operatorname{Re}\langle p,g\rangle$ and $\langle u,hu\rangle=2\operatorname{Im}\langle p,g\rangle$. With $2g=p+m$ this gives
+$$\langle u,(1-h)u\rangle=b,\qquad b=\|p\|^2+\operatorname{Re}\big((1+i)\langle p,m\rangle\big),\qquad\langle x,(1-h)u\rangle=\langle x,p+im\rangle.$$
+The inequality of Cauchy and Schwarz for the form $1-h\succeq0$ says
+$$|\langle x,p+im\rangle|^2\le(1-\eta)\,b.\tag{10}$$
+The form $1+h\succeq0$ gives the same with $-\eta$ and $-i$ in place of $\eta$ and $i$. What follows does not depend on the sign of $i$. So let $\eta\ge0$.
+*The estimate.* Let $\eta<1$. (If $\eta=1$, then (10) holds with every smaller $\eta$ too, for $b\ge0$; let it tend to 1.) Put $s=\tfrac{2\eta}{1+3\eta}\le\tfrac12$ and $\lambda=\tfrac s{1-\eta}$. By (10) and (9), $\|p\|^2$ is at most
+$$\|p\|^2+\lambda\big((1-\eta)b-|\langle x,p+im\rangle|^2\big)+\tfrac53\big(\operatorname{Re}\langle x,p+m\rangle-\|p\|^2-\|m\|^2\big)$$
+$$=\tfrac53\operatorname{Re}\langle x,p+m\rangle-q(p,m),$$
+$$q(p,m)=(\tfrac23-s)\|p\|^2+\tfrac53\|m\|^2-s\operatorname{Re}\big((1+i)\langle p,m\rangle\big)+\lambda\,|\langle x,p+im\rangle|^2.$$
+Split $p$ and $m$ into parts along $x$ and orthogonal to $x$. For the orthogonal parts $q$ is the form with the matrix on the left, and for the parts along $x$ it is the one on the right:
+$$\begin{pmatrix}\tfrac23-s&-\tfrac{1+i}2s\\[5pt]-\tfrac{1-i}2s&\tfrac53\end{pmatrix},\qquad\begin{pmatrix}\tfrac23-s&-\tfrac{1+i}2s\\[5pt]-\tfrac{1-i}2s&\tfrac53\end{pmatrix}+\lambda\begin{pmatrix}1&i\\-i&1\end{pmatrix}.$$
+The first has the determinant $\tfrac{10}9-\tfrac53s-\tfrac12s^2\ge\tfrac{11}{72}$, so both are positive definite. The second has the determinant $\Delta=\tfrac{10}9+\tfrac73\lambda-\tfrac53s-\tfrac12s^2$, and the entries of its inverse add up to $(\tfrac73+2\lambda)/\Delta$. So the largest value of $\tfrac53\operatorname{Re}\langle x,p+m\rangle-q(p,m)$ is $\tfrac{25}{36}(\tfrac73+2\lambda)/\Delta$. With $s$ and $\lambda$ put in,
+$$\|p\|^2\le\frac{25\,(1+3\eta)(7+26\eta-21\eta^2)}{24\,(5+31\eta+39\eta^2+9\eta^3)},\tag{11}$$
+$$\frac{125}{81}-(1+\eta^2)\|p\|^2\ge\frac{25\,(3\eta-1)^2\,(189\eta^3-45\eta^2+37\eta+11)}{648\,(5+31\eta+39\eta^2+9\eta^3)}\ge0,$$
+because $189\eta^2-45\eta+37>0$. This is (8), and (a) is proved.
+*When it is reached.* Let the two sides of (a) be equal. Then (8) is an equality for each $x_l$, so $|\eta_l|=\tfrac13$. Let $\eta_l=\tfrac13$, and write $x$ for $x_l$; the other case differs only in signs. The estimate is an equality too. So the parts orthogonal to $x$ vanish, and the parts along $x$ are where the largest value is taken: $p=\tfrac{7-i}6x$ and $m=\tfrac{3+i}6x$. So $g=\tfrac56x$ and $T^*g=\tfrac{2-i}6x$. With $Dg=x$ this gives $Tx=\tfrac{2+i}5x$. Let $\mu$ be the spectral measure of $h$ in the vector $x$. Then $\int u\,d\mu=\tfrac13$ and $\int(1-iu)^{-1}d\mu=\langle x,(y^{-1})_Ax\rangle=\tfrac{7+i}{10}$. So the integrals of $1,u,u^2,u^3$ against $d\mu/(1+u^2)$ are $\tfrac7{10},\tfrac1{10},\tfrac3{10},\tfrac7{30}$, and
+$$\int\big(u+\tfrac13\big)^2(1-u)\,\frac{d\mu}{1+u^2}=\tfrac19\cdot\tfrac7{10}+\tfrac59\cdot\tfrac1{10}+\tfrac13\cdot\tfrac3{10}-\tfrac7{30}=0.$$
+So $\mu$ lives on the points $-\tfrac13$ and $1$, and $3h^2x=2hx+x$. Put $z=\tfrac32(hx-\tfrac13x)$. This is a unit vector in $B$, with $hx=\tfrac13(x+2z)$ and $hz=\tfrac13(2x+z)$. For different $l$ these pairs are orthogonal, for $\langle z_l,z_j\rangle=\tfrac94\langle x_l,h^2x_j\rangle=0$. So $h$ is a direct sum of $2k$ blocks $\pm\tfrac13\begin{pmatrix}1&2\\2&1\end{pmatrix}$, each on one line of $A$ and one line of $B$, and of a block on $B$ alone. This holds for every orthonormal basis of eigenvectors of $h_A$. Since $\Gamma$ is real, $\bar h=-h$. So take for $-\tfrac13$ the complex conjugates of the vectors for $\tfrac13$. Then each block with $+$ has its complex conjugate among those with $-$. Two such blocks together are $h$ for one mode of $A$ and one of $B$ in the state of (b), whose one-particle matrix there is $\tfrac13\begin{pmatrix}2&1\\1&2\end{pmatrix}$ up to a local phase. And $\Gamma$ fixes the state up to an orthogonal change in $C$.
+*The converse.* The ratio (1) is a product over the direct sum. The block without $A$ gives 1, and each copy gives $\tfrac{81}{125}$ by Theorem 5.
+
+**In the collection.** Paper 03, Theorem 4, claims (a) and the lower bound if one party has one mode; its proof has a gap. Theorem M of the deep pass, of the same day as this note, reduces that case to parties with 1, 1 and 2 modes. An atlas of 21 December claims the bounds with $k=1$ if the covariance between two parties has rank at most 2; its proof is not recovered, and we have not looked at that claim. The value $\tfrac12\log\tfrac{125}{81}$ for the W state, which is the extremal state here with empty and filled exchanged, is in [IN25]. The proof here was found by an AI agent of this atlas on 2 January 2027.
+
+**Would be refuted by.** A Gaussian state with $GM_2>\tfrac k2\log\tfrac{125}{81}$.
+
+## 5. Special cases, three matrices, and a more general inequality
+
+### Proposition 4 (one party maximally mixed)
+
+Let $A$ be maximally mixed: $X=0$. Put $N=Y(1-W)^{-1}Y^T$. Then
+$$\frac{Z}{E_AE_BE_C}=\frac{\det(1+NN^T)}{\det(1+N)},\qquad NN^T\preceq\operatorname{sym}N.\tag{12}$$
+
+**Proof.** *The ratio.* By Schur complements $\det(1+\Gamma)=\det(1-\Gamma)=\det(1-W)\det(1+N)$, and the $A$ block of $(1-\Gamma)^{-1}$ is $(1+N)^{-1}$. So $\mathcal O_A=2(1+N)^{-1}-1=(1+N)^{-1}(1-N)$, and $\tfrac12(1+\mathcal O_A\mathcal O_A^T)=(1+N)^{-1}(1+NN^T)(1+N)^{-T}$. Theorem 1 and $\det(1+W)=\det(1-W)$ give the ratio.
+*The bound.* Put $b=(1-W)^{-1}$. Then $b+b^T=b\,(b^{-T}+b^{-1})\,b^T=2bb^T$. So $\operatorname{sym}N=Ybb^TY^T$, while $NN^T=Yb\,(Y^TY)\,b^TY^T$, and $Y^TY\preceq1$.
+
+**The sign in this case.** Here $GM_2\ge0$ follows in one line. By (12) $\|N\|^2\le\|N\|$, so the eigenvalues $x$ of $NN^T$ lie in $[0,1]$, where $1+3x\ge(1+x)^2$. So
+$$\det(1+N)^2=\det(1+2\operatorname{sym}N+NN^T)\ge\det(1+3NN^T)\ge\det(1+NN^T)^2.\tag{13}$$
+
+**In the collection.** Theorems G and H of `CROSS-FAMILY.md`. They widen a theorem of paper 03, with a proof in Lean, for two maximally mixed parties. Lemma F there is a more general matrix inequality; (12) and (13) are its steps 4 and 5, in the case that is needed. Proposition H′ there says more if $B$ is maximally mixed too: with $P=Y^TY$, $GM_2\ge\tfrac14\|P-P^2\|_2$, and $\tfrac14$ is the best constant.
+
+**Would be refuted by.** A covariance with $X=0$ for which (12) fails.
+
+### Theorem 5 (three parties with one mode each)
 
 Every state of fixed parity on three modes is Gaussian. Up to local phases, and up to an exchange of empty and filled in one mode, it is $\sqrt{p_0}|000\rangle+\sqrt{p_1}|011\rangle+\sqrt{p_2}|101\rangle+\sqrt{p_3}|110\rangle$ with $p_j\ge0$ and $\sum p_j=1$: one point of a tetrahedron. There
 $$Z=\Big(\sum p_j^2\Big)^2+16\,p_0p_1p_2p_3,\qquad E_A=(p_0+p_1)^2+(p_2+p_3)^2,$$
 and $E_B,E_C$ with the pairs $02|13$ and $03|12$. Then
 (a) $0\le GM_2\le\tfrac12\log\tfrac{125}{81}$. It is 0 exactly on the six edges and in the centre. The maximum is reached exactly in the centres of the four faces.
-(b) Each way from the centre to an edge passes a state with $GM_2\ge\tfrac12\log(4-2\sqrt2)\approx0.0792$. This is the best such bound.
+(b) Each continuous path from the centre to an edge passes a state with $GM_2\ge\tfrac12\log(4-2\sqrt2)\approx0.0792$. This is the best such bound.
 
 **Proof.** *The states.* The states of even parity are the unit vectors of $\mathbb C^4$. The Gaussian unitaries of three modes act on them as $SU(4)$, which moves each unit vector to every other, and the empty state is Gaussian. Three local phases and a global one act on the four phases of the amplitudes by an invertible linear map, so all phases can be removed. The exchange of empty and filled in one mode is a local unitary, and it turns even parity into odd.
 *The quantities.* Party $A$ is empty with probability $p_0+p_1$, and so on. Put $r_j=\sqrt{p_j}$. The matrix $R$ of Definition 2 splits into the two blocks
@@ -100,66 +178,102 @@ $$3\big(E_AE_BE_C-s^2Z\big)=4\sum_{\{i,l\}}p_jp_k\,(p_i-p_l)^2\,K_{il},$$
 $$K_{il}=3p_i^2+4p_ip_l+3p_l^2+3(p_i+p_l)(p_j+p_k)+2p_jp_k.$$
 The sum runs over the six pairs, and $j,k$ are the other two indices. No term is negative. When are all six 0? If two of the $p_j$ are 0, then all six are: this is an edge. If not, let all six be 0. For each pair $i,l$ with $p_j,p_k>0$ we have $K_{il}>0$, so $p_i=p_l$. If one $p_l$ were 0, this would give $p_i=0$ for a second index. So all $p_j$ are positive, and then all are equal: this is the centre.
 *The upper bound.* $Z$ and $E_AE_BE_C$ are symmetric under all permutations of the $p_j$. So let $p_0\ge p_1\ge p_2\ge p_3$ and write $p_3=x$, $p_2=x+y$, $p_1=x+y+z$, $p_0=x+y+z+w$ with $x,y,z,w\ge0$. The homogeneous polynomial $125\,s^2Z-81\,E_AE_BE_C$ then has 81 monomials, and **all their coefficients are positive integers.** So it is at least 0. It is 0 exactly if each monomial contains a variable that is 0. This holds when $x=z=w=0$, which is the centre of a face, and in no other case.
-(b) Use the local parities $\alpha=p_0+p_1-p_2-p_3$, $\beta=p_0+p_2-p_1-p_3$, $\gamma=p_0+p_3-p_1-p_2$. Then $8Z=1+\alpha^4+\beta^4+\gamma^4+4\alpha\beta\gamma$ and $8E_AE_BE_C=(1+\alpha^2)(1+\beta^2)(1+\gamma^2)$. Put $\varrho=\alpha^2+\beta^2+\gamma^2$, $q=\alpha^2\beta^2+\beta^2\gamma^2+\gamma^2\alpha^2$ and $\mu=|\alpha\beta\gamma|$. Put $t=\sqrt2-1$ and $k=\tfrac14(2+\sqrt2)$, and take the sphere $\varrho=3t^2$. The centre lies inside it. Each edge lies outside, for there one parity is $\pm1$, so $\varrho\ge1$. On the sphere $q\ge3t\mu$: if $\mu\ne0$, put $u=\alpha\beta/\gamma$, $v=\beta\gamma/\alpha$, $w=\gamma\alpha/\beta$ with absolute values; then $\varrho=uv+vw+wu\le\tfrac13(u+v+w)^2$, and $u+v+w=q/\mu$. So
-$$8(kE_AE_BE_C-Z)\ge k(1+\varrho+q+\mu^2)-(1+\varrho^2-2q+4\mu)\ge g(\mu),$$
-$$g(\mu)=k\mu^2+\big(3t(k+2)-4\big)\mu+k(1+3t^2)-1-9t^4.$$
-One finds $g(t^3)=0$ and $g'(t^3)<0$. And $\mu\le(\varrho/3)^{3/2}=t^3$. So $g\ge0$ on the sphere, and there $GM_2\ge\tfrac12\log(1/k)=\tfrac12\log(4-2\sqrt2)$. On the straight way from the centre to a corner, $\alpha=\beta=\gamma$, this value is the largest one: the slope is 0 only where $\alpha(\alpha^2-1)(\alpha^2+2\alpha-1)=0$, and inside the way that is $\alpha=t$.
+(b) Use the local parities $\alpha=p_0+p_1-p_2-p_3$, $\beta=p_0+p_2-p_1-p_3$, $\gamma=p_0+p_3-p_1-p_2$. Then $8Z=1+\alpha^4+\beta^4+\gamma^4+4\alpha\beta\gamma$ and $8E_AE_BE_C=(1+\alpha^2)(1+\beta^2)(1+\gamma^2)$. Put $\varrho=\alpha^2+\beta^2+\gamma^2$, $q=\alpha^2\beta^2+\beta^2\gamma^2+\gamma^2\alpha^2$ and $\mu=|\alpha\beta\gamma|$. Put $t=\sqrt2-1$ and $\nu=\tfrac14(2+\sqrt2)$, and take the sphere $\varrho=3t^2$. The centre lies inside it. Each edge lies outside, for there one parity is $\pm1$, so $\varrho\ge1$. On the sphere $q\ge3t\mu$: if $\mu\ne0$, put $u=\alpha\beta/\gamma$, $v=\beta\gamma/\alpha$, $w=\gamma\alpha/\beta$ with absolute values; then $\varrho=uv+vw+wu\le\tfrac13(u+v+w)^2$, and $u+v+w=q/\mu$. So
+$$8(\nu E_AE_BE_C-Z)\ge\nu(1+\varrho+q+\mu^2)-(1+\varrho^2-2q+4\mu)\ge g(\mu),$$
+$$g(\mu)=\nu\mu^2+\big(3t(\nu+2)-4\big)\mu+\nu(1+3t^2)-1-9t^4.$$
+One finds $g(t^3)=0$ and $g'(t^3)<0$. And $\mu\le(\varrho/3)^{3/2}=t^3$. So $g\ge0$ on the sphere, and there $GM_2\ge\tfrac12\log(1/\nu)=\tfrac12\log(4-2\sqrt2)$. On the straight line from the centre to a corner, $\alpha=\beta=\gamma$, this value is the largest one: the slope is 0 only where $\alpha(\alpha^2-1)(\alpha^2+2\alpha-1)=0$, and inside the line that is $\alpha=t$.
+
+**Figure 2.** $GM_2$ for three single modes. Left: one particle; the corners say in which party it is. Middle: $A$ is maximally mixed. Each line joins states with equal amounts, in steps of 0.02. Dots: the amount is 0. Ring: it is largest. Crosses: saddles. Right: the amount along three straight lines from the centre. Drawn on the page and in the PDF.
 
 **Other critical points.** There are six more inside, between the centre and the middles of the edges, at the height $\tfrac12\log\tfrac{1+\sqrt2}2\approx0.0941$. From each of them two directions lead down and one leads up. That there are no others is from the deep pass (`fermion/DOSSIER.md`, by computer algebra). We checked the values and the signs of the second derivatives, and not that the list is complete.
 
-**In the collection.** Paper 03, Theorem 3, with certificates in Lean. For the upper bound it uses positive coefficients in an ordered chart too. The dossier has a proof of (a) by critical points. The identity for the lower bound was found by the AI agent that wrote the Lean proof, and part (b) by the AI referee of this note.
+**In the collection.** Part (a) is Theorem 3 of paper 03, with certificates in Lean. Both identities are there too (`main.tex:127-133`): the one for the lower bound in another grouping, and positive coefficients in an ordered chart for the upper bound. The dossier has a second proof of (a), by critical points. Part (b) was found by the first AI referee of this note. [IN25] asks which state of three qubits has the largest $GM_2$. For states of fixed parity (a) gives the answer: the W state, up to local unitaries.
 
 **Would be refuted by.** A state of three modes with fixed parity and $GM_2$ outside these bounds.
 
-## 4. The general case
+### Theorem 6 (three positive matrices)
 
-### Theorem 4 (three positive matrices)
-
-(a) Let $\psi$ be a state of $N$ particles in $N$ orthonormal orbitals, a Slater determinant. Let $\alpha,\beta,\gamma$ be the parts of the matrix of orbitals in $A,B,C$, and put $a=\alpha^*\alpha$, $b=\beta^*\beta$, $c=\gamma^*\gamma$. These are positive semidefinite $N\times N$ matrices with $a+b+c=1$, and every such triple occurs. Then
-$$Z=\det\big(a\otimes\sigma_x+b\otimes\sigma_y+c\otimes\sigma_z\big)^2,\qquad E_A=\det\big(a^2+(1-a)^2\big),$$
-and $E_B,E_C$ with $b$ and $c$. Here $\sigma_x,\sigma_y,\sigma_z$ are the Pauli matrices.
-(b) $GM_2\ge0$ holds for all fermionic Gaussian states if and only if, for all $N$ and all positive semidefinite $a+b+c=1$,
-$$\det\big(a\otimes\sigma_x+b\otimes\sigma_y+c\otimes\sigma_z\big)^2\ \le\prod_{x\in\{a,b,c\}}\det\big(x^2+(1-x)^2\big).\tag{4}$$
-(c) If $a,b,c$ commute, then (4) holds. With $\sigma=a^2+b^2+c^2$ and $t=abc$ on each common eigenvector,
-$$GM_2=\tfrac12\sum\log\frac{(\sigma+2t)^2+4t^2}{\sigma^2}\ ,\qquad0\le GM_2\le\tfrac N2\log\tfrac{125}{81}.$$
-It is zero exactly if $abc=0$. This covers every state of one particle, in any number of modes.
+(a) Let $\psi$ be a state of $N$ particles in $N$ orthonormal orbitals, a Slater determinant. Let $\alpha,\beta,\gamma$ be the parts of the matrix of orbitals in $A,B,C$, and put $a=\alpha^*\alpha$, $b=\beta^*\beta$, $c=\gamma^*\gamma$. These are positive semidefinite $N\times N$ matrices with $a+b+c=1$, and every such triple occurs. With the Pauli matrices $\sigma_x,\sigma_y,\sigma_z$ put $M=a\otimes\sigma_x+b\otimes\sigma_y+c\otimes\sigma_z$. Then
+$$Z=\det(M)^2,\qquad E_A=\det\big(a^2+(1-a)^2\big),$$
+and $E_B,E_C$ with $b$ and $c$.
+(b) Every pure Gaussian state gives such a triple. Take for the columns of $\binom{\alpha}{\beta}$ and $\gamma$ an orthonormal basis of the eigenvectors of $-i\hat\Gamma$ with eigenvalue 1. Then $Z=|\det M|$ and $E_A=\det\big(a^2+(1-a)^2\big)^{1/2}$, and so on.
+(c) Put $\tau=\operatorname{Tr}(abcb+bcac+caba)$, and let $k$ be the smallest of the ranks of $a,b,c$. Then $\tau\ge0$, and for all $N$ and all positive semidefinite $a+b+c=1$
+$$e^{4\tau}\det(M)^2\ \le\prod_{x\in\{a,b,c\}}\det\big(x^2+(1-x)^2\big)\ \le\ \big(\tfrac{125}{81}\big)^k\det(M)^2.\tag{14}$$
+The product in the middle is equal to $\det(M)^2$ exactly if $a,b,c$ commute and $abc=0$.
+(d) Let $a,b,c$ commute. With $\sigma=a^2+b^2+c^2$ and $t=abc$ on each common eigenvector, the state in (a) has
+$$GM_2=\tfrac12\sum\log\frac{(\sigma+2t)^2+4t^2}{\sigma^2}.$$
+This covers every state of one particle, in any number of modes. There (c) says $GM_2\ge2abc$, where $a,b,c$ are the probabilities to find the particle in $A$, $B$ and $C$.
 
 **Proof.** (a) The one-particle matrix of $A$ is $\alpha\alpha^*$ up to complex conjugation. Its eigenvalues $\lambda$ give $E_A=\prod(\lambda^2+(1-\lambda)^2)$. It has the same nonzero eigenvalues as $a$, and $\lambda=0$ gives the factor 1.
 For $Z$ put $v=\binom\alpha\beta$ and $H=2vv^*-1$. On the complexified space of Majorana operators $\Gamma$ is $iH$ plus its complex conjugate, up to a common sign. So by Theorem 1, $Z=4^{-n}|\det(J-iH)|^2$ with $J=\sigma_z\otimes P_A+\sigma_x\otimes P_B$ on $\mathbb C^2\otimes\mathbb C^n$. Now $J-iH=(J+i)-2i\,vv^*$, $(J+i)^{-1}=\tfrac12(J-i)$ and $|\det(J+i)|=2^n$. By Sylvester's identity
 $$2^{-n}|\det(J-iH)|=|\det(1-i\,v^*(J-i)v)|=|\det(c\otimes1-i\,a\otimes\sigma_z-i\,b\otimes\sigma_x)|,$$
-because $v^*Jv=a\otimes\sigma_z+b\otimes\sigma_x$ and $1-v^*v=c$. Multiply by $1\otimes\sigma_y$: $\sigma_y(c-ia\sigma_z-ib\sigma_x)=a\sigma_x-b\sigma_z+c\sigma_y$. A rotation of the three axes gives the form in the theorem.
-(b) Every triple occurs: take $\alpha=a^{1/2}$, $\beta=b^{1/2}$, $\gamma=c^{1/2}$. So (4) says $GM_2\ge0$ for all Slater determinants. Now let $\Gamma$ be any covariance, and $H=-i\Gamma$. This is a self-adjoint contraction on $\mathbb C^{2n}$, so $\tfrac12(1+H)$ is the one-particle matrix on $A$ and $B$ of a Slater determinant with $2n_A$ and $2n_B$ modes there. For it $(1+iH)(1-iH)^{-1}=\mathcal O$. So by Theorem 1 its $Z$ and its purities are the squares of those of $\Gamma$, and its $GM_2$ is twice that of $\Gamma$.
-(c) Take a common eigenvector, and numbers $a,b,c\ge0$ with $a+b+c=1$. Then $\det(a\sigma_x+b\sigma_y+c\sigma_z)^2=\sigma^2$. Put $z_x=(1-x)-ix=1-(1+i)x$. Then $|z_x|^2=x^2+(1-x)^2$, and by expansion $i\,z_az_bz_c=1-2(ab+bc+ca)+(2+2i)abc=\sigma+2t+2it$. So
-$$\prod_x\big(x^2+(1-x)^2\big)=(\sigma+2t)^2+4t^2\ \ge\sigma^2.\tag{5}$$
-And $t/\sigma\le\tfrac1{27}/\tfrac13=\tfrac19$, which gives $(11^2+2^2)/9^2=125/81$.
+because $v^*Jv=a\otimes\sigma_z+b\otimes\sigma_x$ and $1-v^*v=c$. Multiply by $1\otimes\sigma_y$: $\sigma_y(c-ia\sigma_z-ib\sigma_x)=a\sigma_x-b\sigma_z+c\sigma_y$. A rotation of the three axes gives the form in the theorem. Every triple occurs: take $\alpha=a^{1/2}$, $\beta=b^{1/2}$, $\gamma=c^{1/2}$.
+(b) Take two copies of the state, with the Majorana operators $c_j$ and $c_j'$. Then $d_j=\tfrac12(c_j+ic_j')$ are fermionic modes, with $\langle d_jd_k\rangle=0$ and $\langle d_j^*d_k\rangle=\tfrac12(1+i\hat\Gamma)_{jk}$. So the pair is a state as in (a), and its orbitals are the eigenvectors of $-i\hat\Gamma$ with eigenvalue 1. The covariance of the pair is $\hat\Gamma\oplus\hat\Gamma$. So by Theorem 1 its $Z$ and its purities are the squares of those of one copy.
+(c) A party needs only as many modes as the rank of its matrix. So the right side of (14) is Theorem 3 for these states. For the left side let $P$ be the projection onto the orbitals. On the complexified space of Majorana operators $\hat\Gamma$ is $i(2P-1)$ plus its complex conjugate, up to a common sign. So $\hat\Gamma_{AB}\hat\Gamma_{BC}$ is $-4\,\alpha\beta^*\beta\gamma^*$ plus its complex conjugate, and $\|\hat\Gamma_{AB}\hat\Gamma_{BC}\|_2^2=32\operatorname{Tr}(abcb)$. In the same way for the other two. So Theorem 2 (a) is $GM_2\ge2\tau$, and this is the left side of (14).
+Let the product in the middle be $\det(M)^2$. Then $\tau\le0$. But $\operatorname{Tr}(abcb)=\|a^{1/2}bc^{1/2}\|_2^2$, and so on. So all three are 0, and the product of $a,b,c$ is 0 in every order. Put $c=1-a-b$ into $abc=0$ and into $acb=0$: $ab=aba+ab^2$ and $ab=a^2b+ab^2$. So $a^2b=aba$ is self-adjoint. So $b$ commutes with $a^2$, and with its root $a$. Then $c=1-a-b$ commutes with both. The converse is (d).
+(d) Take a common eigenvector, and numbers $a,b,c\ge0$ with $a+b+c=1$. Then $\det(a\sigma_x+b\sigma_y+c\sigma_z)^2=\sigma^2$. Put $z_x=(1-x)-ix=1-(1+i)x$. Then $|z_x|^2=x^2+(1-x)^2$, and by expansion $i\,z_az_bz_c=1-2(ab+bc+ca)+(2+2i)abc=\sigma+2t+2it$. So
+$$\prod_x\big(x^2+(1-x)^2\big)=(\sigma+2t)^2+4t^2\ \ge\sigma^2.\tag{15}$$
+For one particle $\tau=abc\,(a+b+c)=abc$. Here the upper bound is direct: $t\le\tfrac1{27}$ and $\sigma\ge\tfrac13$, so each quotient in (d) is at most $(11^2+2^2)/9^2=125/81$.
 
-**What is known about (4) beyond this.** It holds if all eigenvalues of $a$, or of $b$, or of $c$ are in $\{0,\tfrac12,1\}$. This is Theorem 2, after the eigenvectors for 1 are split off. It holds near every state in which $A$ and $B$ are not correlated, unless both have a pure mode, and it holds if $U$ is symmetric (deep pass, Propositions D′ and B). Paper 03, Theorem 4, claims $0\le GM_2\le\tfrac12\log\tfrac{125}{81}$ whenever one party has one mode; its proof has a gap. An atlas of 21 December in the collection claims this if the covariance between two parties has rank at most 2; its proof is not recovered.
+**In the collection.** Not there. Part (a) follows quickly from the first display of paper 03. Part (b) is from the second AI referee of this note.
 
-**A known inequality that (4) sharpens.** For a unitary $\mathcal O$ with $\mathcal O+\mathcal O^*\succeq0$, (4) says $|\det(1+\mathcal O)|\,\det\tfrac12(1+\mathcal O_A\mathcal O_A^*)\le|\det(1+\mathcal O_A)\det(1+\mathcal O_B)|$. With $2^{-k}$ in place of the middle factor, $k$ the size of the smaller block, this is the Fischer-type inequality for matrices with numerical range in a sector [LS14, DRU13].
+**Would be refuted by.** Three rational matrices for which (14) fails.
 
-**Two ways that fail.** (i) $|\det(a\sigma_x+b\sigma_y+c\sigma_z)|\le\det(a^2+b^2+c^2)$ is true: average the square of the left matrix over conjugation with $1,\sigma_x,\sigma_y,\sigma_z$, and use that $\log\det$ is concave. But the square of the right side can be larger than the right side of (4). For $a=\tfrac16\begin{pmatrix}4&2\\2&1\end{pmatrix}$, $b=\tfrac13\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$ and $c=\begin{pmatrix}0&0\\0&1/2\end{pmatrix}$ it is $\tfrac{289}{1296}$ against $\tfrac{260}{1296}$. (ii) Let $T$ be the $A$ block of $(1+iH)(1-iH)^{-1}$, and $H_A$ that of $H$. The matrix $\operatorname{sym}[(1+T)(1-iH_A)]-(1+TT^*)$ would do if it were positive, and for one mode it is. For two it need not be: take $H=\tfrac14\begin{pmatrix}0&1&1\\1&0&0\\1&0&0\end{pmatrix}$ and $A$ the first two modes. Its determinant is $-\tfrac1{5184}$.
+### Theorem 7 (normal matrices in a sector)
 
-**Would be refuted by.** For (4): three rational matrices. We searched and found none. Samples with a badly conditioned normalisation can show false violations of the size of the rounding error.
+Let $y$ be an invertible normal matrix whose eigenvalues lie in the sector $|\arg z|\le\tfrac\pi4$, and put $\mathcal O=y^*y^{-1}$. For every split of the space into two blocks $A$ and $B$
+$$|\det y|\,\det\tfrac12(1+\mathcal O_A\mathcal O_A^*)\ \le\ |\det y_A\,\det y_B|.\tag{16}$$
+The angle $\tfrac\pi4$ is the largest one for which this holds.
 
-## 5. What was known, and what is new here
+**Proof.** *Polar form.* Write $y=rG^*$ with $r=(y^*y)^{1/2}$ and $G=e^{i\Theta}$. Since $y$ is normal, $r$, $\Theta$ and $y$ commute. The angles lie in $[-\tfrac\pi4,\tfrac\pi4]$, so $\cos\Theta\succeq\tfrac1{\sqrt2}$ and $\pm\sin\Theta\preceq\cos\Theta$. And $\mathcal O=G^2$. Jacobi's formula says $\det(y^{-1})_A=\det y_B/\det y$. So (16) follows from
+$$\det\tfrac12(1+\mathcal O_A\mathcal O_A^*)\ \le\ |\det G_A|^2\ \le\ |\det y_A\,\det(y^{-1})_A|.\tag{17}$$
+*The right side of (17).* For real $s$ put $y_s=r^sG^*$ and $f(s)=\log|\det(y_s)_A|$. Now $y_1=y$, $y_0=G^*$ and $y_{-1}=(y^{-1})^*$. So the claim is $f(1)+f(-1)\ge2f(0)$, and it is enough that $f$ is convex. Fix $s$ and write $y$ for $y_s$. Put $\ell=\log r$. It commutes with $y$, and the derivative of $y$ is $\ell y$. Put
+$$R=(y_A)^{-1},\qquad S=\big((y^{-1})_B\big)^{-1},\qquad m=\ell_{AB},\qquad K=y\,V_ARV_A^*.$$
+Then $f'=\operatorname{Re}\operatorname{Tr}\ell K$ and $f''=\operatorname{Re}\operatorname{Tr}(\ell^2K-\ell K\ell K)=\operatorname{Re}\operatorname{Tr}\ell K\ell(1-K)$. Next, $1-K=V_BSV_B^*\,y^{-1}$: both sides send the columns of $yV_A$ to 0 and fix those of $V_B$, and together these columns are a basis, for $yV_Ap=V_Bq$ gives $y_Ap=0$ and $p=0$. Insert this, and use $y^{-1}\ell y=\ell$: $f''=\operatorname{Re}\operatorname{Tr}R\,m\,S\,m^*$. Write $y_A=C-iF$ with the self-adjoint matrices $C=(r^s\cos\Theta)_A$ and $F=(r^s\sin\Theta)_A$. Then $\pm F\preceq C$. So $R=R\,y_A^*R^*=R_1+iR_2$ with $R_1=RCR^*$, $R_2=RFR^*$ and $\pm R_2\preceq R_1$. In the same way $S=S_1+iS_2$ with $\pm S_2\preceq S_1$. So
+$$f''=\operatorname{Tr}R_1mS_1m^*-\operatorname{Tr}R_2mS_2m^*$$
+$$=\tfrac12\operatorname{Tr}(R_1+R_2)m(S_1-S_2)m^*+\tfrac12\operatorname{Tr}(R_1-R_2)m(S_1+S_2)m^*\ \ge0,$$
+because the trace of a product of two positive semidefinite matrices is not negative.
+*The left side of (17).* Put $\mathcal X=G_{AB}$ and $\mathcal Y=\tfrac1{\sqrt2}\mathcal O_{AB}$. Since $G$ and $\mathcal O$ are unitary, the two sides are $\det(1-\mathcal Y\mathcal Y^*)$ and $\det(1-\mathcal X\mathcal X^*)$. These are the determinants of $M_Y=\begin{pmatrix}1&\mathcal Y\\\mathcal Y^*&1\end{pmatrix}$ and of $M_X$, with $\mathcal X$ in place of $\mathcal Y$. Since $\log\det$ is concave, $\log\det M_Y\le\log\det M_X+\operatorname{Tr}M_X^{-1}(M_Y-M_X)$. Put $P=(1-\mathcal X\mathcal X^*)^{-1}=(G_AG_A^*)^{-1}$. The last trace is $-2\operatorname{Re}\operatorname{Tr}\mathcal X^*P(\mathcal Y-\mathcal X)$. So it is enough that $\operatorname{Re}\operatorname{Tr}\mathcal X^*P\mathcal Y\ge\operatorname{Tr}\mathcal X^*P\mathcal X$. The $AB$ block of $\mathcal O=G^2$ is $\sqrt2\,\mathcal Y=G_A\mathcal X+\mathcal XG_B$, and $PG_A=(G_A^*)^{-1}$. So
+$$\sqrt2\operatorname{Re}\operatorname{Tr}\mathcal X^*P\mathcal Y=\operatorname{Re}\operatorname{Tr}\mathcal X^*(G_A^*)^{-1}\mathcal X+\operatorname{Re}\operatorname{Tr}(\mathcal X^*P\mathcal X)G_B.$$
+We have $\operatorname{sym}G_A\succeq\tfrac1{\sqrt2}$, so $\operatorname{sym}(G_A^*)^{-1}=(G_A^*)^{-1}(\operatorname{sym}G_A)\,G_A^{-1}\succeq\tfrac1{\sqrt2}P$. And $\operatorname{sym}G_B\succeq\tfrac1{\sqrt2}$, with $\mathcal X^*P\mathcal X\succeq0$. So each of the two terms is at least $\tfrac1{\sqrt2}\operatorname{Tr}\mathcal X^*P\mathcal X$.
+*The angle.* Let $y$ be the rotation of the plane by an angle $\varphi\le\tfrac\pi2$, and let $A$ be the first coordinate. Then (16) says $\tfrac12(1+\cos^22\varphi)\le\cos^2\varphi=\tfrac12(1+\cos2\varphi)$. This holds only if $\cos2\varphi\ge0$.
+
+**Note.** For $y=1-\Gamma$ this is $GM_2\ge0$. With $2^{-k}$ in place of the middle factor, $k$ the size of the smaller block, (16) is the inequality of Fischer's type for matrices with numerical range in that sector [LS14, DRU13].
+
+**In the collection.** Not there. This was the first proof of $GM_2\ge0$ in this atlas. The short form of the left side of (17) is from the agent that wrote the Lean proof.
+
+**Would be refuted by.** A normal matrix with eigenvalues in the sector for which (16) fails.
+
+## 6. What is open
+
+**More exact upper bounds.** What is the largest $GM_2$ for a given covariance of one party? Theorem 3 uses only its size. (11) gives a bound for given eigenvalues of $h_A$. It is not the best one: at $\eta=0$ it says $\|p\|^2\le\tfrac{35}{24}\approx1.4583$, and the largest value in a search was 1.4571.
+
+**Nearly built from pairs.** If $GM_2$ is small, then the three products of Theorem 2 are small. Is the state then close to one that is built from pairs, in the operator norm, with a bound that does not depend on the number of modes?
+
+**Other contractions.** Nothing here says what holds for other Rényi indices, or for a graded contraction [TAS26].
+
+## 7. What was known, and what is new here
 
 | Statement | Known before | Here |
 |---|---|---|
-| Nonzero $GM_2$ for fermionic Gaussian states | [LZO24], with a covariance method for all Majorana covariances | |
-| $Z$ as a purity of a doubled Gaussian state | the idea of canonical purification and reflected entropy [DF21, BC20] | written out for this contraction, with all signs |
-| Theorem 1 | paper 03 (sketch); number-conserving states [BP23] | a complete proof, and the forms with $\mathcal O$ |
-| Theorem 2 | deep pass, Theorems G and H, given the formula | a shorter proof, without that premise |
-| Theorem 3 (a) | paper 03, and the dossier of the deep pass | the lower bound from one identity that can be checked by hand |
-| Theorem 3 (b) | the heights: the dossier | that no way is lower |
-| Theorem 4 | not found in the works that we looked at; (a) follows quickly from the formula of paper 03 | the three matrices, and the commuting case |
-| $GM_2\ge0$ in general | open; asked in the collection on 20 December 2026 | open; equivalent to (4) |
+| Nonzero $GM_2$ for fermionic Gaussian states | [LZO24], with a covariance method for all Majorana covariances. The value $\tfrac12\log\tfrac{125}{81}$ for the W state, a state of one particle: [IN25], and in other units [GKS22] | |
+| $GM_2=0$ for all bosonic Gaussian states | [CN26, CIN26] | |
+| $Z$ as a purity of a doubled Gaussian state | the idea of canonical purification and reflected entropy [DF21, BC20], for Majorana covariances [LZO24, AMS26] | written out for this contraction, with all signs |
+| Theorem 1 | an equivalent determinant for all Gaussian states [LZO24, AMS26], and for number-conserving states [BP23]; paper 03 (sketch); the deep pass, with another complete proof on the same day | a complete proof, and the forms with $\mathcal O$ |
+| Theorem 2 | [CN26] asked whether $GM_2$ is zero. [LZO24] asked for a structure theorem. The collection asked about the sign on 20 December 2026. On 1 January 2027 it proved the sign and the zero set when one party is maximally mixed, and expected $48\,GM_2\ge T^2$ from a search | for all Gaussian states, and with the best constant |
+| Theorem 3 | paper 03 for three single modes, and a claim with a gap if one party has one mode; the deep pass reduced that case to 1, 1 and 2 modes. [IN25] asked for the largest value among three qubits | all Gaussian states, and when it is reached |
+| Proposition 4 | deep pass, Theorems G and H | a shorter proof |
+| Theorem 5 (a) | paper 03, with both identities, and the dossier of the deep pass | |
+| Theorem 5 (b) | the heights: the dossier | that no path is lower |
+| Theorem 6 | not found in the works that we looked at; (a) follows quickly from the formula of paper 03 | the three matrices, for every Gaussian state |
+| Theorem 7 | with $2^{-k}$ in place of the middle factor [LS14, DRU13] | sharper, for normal matrices, and the best angle |
 
-We looked in the works cited here and in the lists of the deep pass (`candidates-20270101/REGISTER-UPDATE.md`). That is not proof that nobody has it.
+**How we looked.** On 2 January 2027 we searched OpenAlex and alphaXiv for the sign of $GM_2$, of the Rényi Markov gap and of the multi-entropy for free fermions, for a largest value of $GM_2$ or of the Markov gap, and for determinant inequalities for sector matrices and normal matrices. We read the titles and abstracts of all works that OpenAlex lists as citing [CN26] or [CIN26]. We used the lists of the deep pass too (`candidates-20270101/REGISTER-UPDATE.md`, and section 7 of `THEOREM-1-PROOF.md`). We found no earlier proof of Theorem 2, of Theorem 3, of Theorem 6 or of (16). That is not proof that nobody has one.
 
-## 6. Tests, limits and disclosure
+## 8. Tests, limits and disclosure
 
-- **Tests.** `tools/gaussian.py` tests the formulas of the four theorems with exact rational or Gaussian rational numbers. Theorem 1 is compared with sums over Pfaffians, and for number-conserving states with the contraction of the state vector. The tests are not part of the proofs. Not tested: that the list of critical points is complete, and what is quoted from the deep pass.
-- **Lean.** `lean/Obelisk/Gaussian.lean` has eleven theorems about real numbers and real matrices. Beside each theorem above it says which of them belong to it. Not in Lean: fermionic states, Theorem 1, part (b) of Theorem 3, and parts (a) and (b) of Theorem 4.
+- **Tests.** `tools/gaussian.py` tests the formulas of all statements with exact rational or Gaussian rational numbers. Each step of the proof of Theorem 2 is tested on rational covariances of whole states, and both steps of (17) on rational unitary matrices $G$. Theorem 1 is compared with sums over Pfaffians, and for number-conserving states with the contraction of the state vector. The tests are not part of the proofs. Not tested: that the list of critical points is complete, and what is quoted from the deep pass.
+- **Lean.** Theorem 2 (a), (b) and (c) and Theorem 3 (a) are proved in Lean 4 with Mathlib, for real matrices of every size, as statements about the determinants in (1): `lean/Obelisk/GaussianLow.lean`, `GaussianSharp.lean` and `GaussianTop.lean`. `Gaussian.lean` has eleven theorems more, for Proposition 4, Theorem 5 (a) and Theorem 6 (d). Beside each theorem above it says what belongs to it. Not in Lean: fermionic states, Theorem 1, Theorem 3 (b), Theorem 5 (b), Theorem 6 (a) to (c), and Theorem 7.
 - **No claim about experiments.** $GM_2$ is one of several measures. That it is zero does not say that a state has no entanglement of three parties: the state in the centre of the tetrahedron is, as a state of three qubits, a GHZ state in another basis.
 - **Conventions.** We use the ordinary contraction of four copies. A graded fermionic contraction has been announced [TAS26]; its values may differ.
 - **Written by AI agents,** and checked by AI agents of the same family. Tests and AI referees do not replace a referee.

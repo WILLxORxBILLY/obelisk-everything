@@ -1,6 +1,6 @@
 # Review log
 
-Agent-written. Five referees read this atlas on 1 January 2027. **All five are AI agents of the same family as the author, each with a context of its own. They are not human experts.** Their reports found real faults. This page lists what they found and what was done. No human expert has reviewed anything here yet.
+Agent-written. Five referees read this atlas on 1 January 2027, and four more read its papers after that. **All of them are AI agents of the same family as the author, each with a context of its own. They are not human experts.** Their reports found real faults. This page lists what they found and what was done. No human expert has reviewed anything here yet.
 
 State: *fixed*, *fixed in part*, or *open*. A fixed point names the place.
 
@@ -43,6 +43,8 @@ After edition 10 a sixth AI referee attacked the statements that were new in it,
 
 ## G. The note on fermionic Gaussian states
 
+The numbers in this table are those of that day. Since then Theorem 2 is Proposition 4, and Theorems 3 and 4 are Theorems 5 and 6.
+
 A seventh AI referee read `GAUSSIAN.md` line by line, and tested it with its own program: 74 Gaussian states with up to six modes against the definition by four copies, 59 Slater determinants, and both expansions. **It found all four theorems correct as written.** It had no access to the web, and did not check the literature.
 
 | # | Found | Done |
@@ -59,6 +61,28 @@ A seventh AI referee read `GAUSSIAN.md` line by line, and tested it with its own
 | G10 | That the second vector is Gaussian was asserted | fixed: one line of proof |
 | G11 | The two ways that fail had no examples | fixed, and tested |
 | G12 | The lower bound of Theorem 3 needed a list of 71 coefficients. The AI agent that wrote the Lean proofs found one identity with six terms instead | the note now uses it |
+
+### The second reading: Theorems 1 to 7 with any number of modes
+
+An eighth AI referee read the new version, derived every step again, and tested it with its own program: 144 states against the definition, 88,538 covariances for the lower bound, 126,564 matrices for the upper bound, and exact fractions in more than 30,000 cases. **It found no hole in the proofs of Theorems 1, 2 and 3.** It had no access to the web. Two sentences outside the theorems were wrong.
+
+| # | Found | Done |
+|---|---|---|
+| G13 | **A wrong credit.** The identity for the lower bound of Theorem 5 is in paper 03 already, in another grouping. The note called it new | fixed in the note, in the table of what was known, and in the changelog |
+| G14 | **A wrong sentence.** "Only three facts about y were used": for complex matrices the proof needs absolute values and real parts | fixed: it is now Theorem 7, with a proof for complex matrices |
+| G15 | The note said that a wider sector fails "in numerical examples". One rotation of the plane shows it, and that the angle is the best one | fixed: part of Theorem 7, with the example |
+| G16 | Theorem 3 (b): the pairs of conjugate blocks exist only for a suitable basis | fixed: the basis is chosen first |
+| G17 | Theorem 2 (b): the change of basis must be real | the new proof works with real spaces throughout |
+| G18 | "Gaussian state" must be "pure Gaussian state", and "largest exactly for k copies" left out two conditions | fixed |
+| G19 | The two terms of the Rényi reflected entropy and of the mutual information belong to different states | fixed: both are named |
+| G20 | The classical bound that was cited is for normal coefficients | no longer needed: the new proof does not use it |
+| G21 | One letter for two things, twice | fixed |
+| G22 | Figure 1: the numbers below the panels were roots of the sides of (2) | the figure is new, and its numbers are those of the text |
+| G23 | The literature search did not ask for a largest value | fixed: searched, and nothing found. [IN25] asks for it among three qubits |
+| G24 | Credits for the value of the W state and for the doubled state were missing | fixed, after a look at the source |
+| G25 | Theorem 6 covers all pure Gaussian states, not only those with a fixed number of particles | added as part (b), with a proof and an exact test |
+
+After that reading Theorem 2 got its short proof and its sharp form, and Theorems 6 and 7 got new parts. A ninth AI referee is reading this version. Its report comes with the next version of the atlas. Until then the new parts rest on the exact tests and, for all of Theorem 2, on Lean.
 
 ## B. The mathematics of the pictures
 
@@ -86,7 +110,7 @@ A seventh AI referee read `GAUSSIAN.md` line by line, and tested it with its own
 | C4 | The rule "less deep partners first" was said to leave a world that breaks it | fixed: it rules out both drawn worlds, and the number of breaks is computed |
 | C5 | If the order is not part of a world, the two worlds of O4 are one | fixed: said on the page and in Theorem 4 |
 | C6 | The audit says "Among testable progress rules none is weakest", and O1 shows that no testable rule gives progress | open: this is the audit's text, which this atlas quotes and does not change |
-| C7 | Words without a definition: C76, grade-only, lane, round | fixed in part |
+| C7 | Words without a definition: C76, grade-only, lane, round | fixed: the panel of each claim explains the special words that it uses, 33 in all, each with its source (`tools/words.json`) |
 
 ## D. The pictures as pictures
 
@@ -99,8 +123,8 @@ A seventh AI referee read `GAUSSIAN.md` line by line, and tested it with its own
 | D5 | Claims page: too small to read as it opens | fixed: it opens on the plate alone, no word under 11 pixels, with the key in sight and a small map. A check measures it |
 | D6 | Reading page: the ring stands for nothing; a wrong word in dark mode; an overlap on the plate | fixed: it opens unrolled, in the order of the table, and the key says that the ring is nothing |
 | D7 | The key covers two views of six, and some of its lines are not exact | fixed |
-| D8 | Algebra: two of the sixteen cases overlap, and the numbers 2, 4, 6 are not explained on the plate | open, next |
-| D9 | No figure fits a journal page | open |
+| D8 | Algebra: two of the sixteen cases overlap, and the numbers 2, 4, 6 are not explained on the plate | fixed: a flat map of four by four beside the picture, on the page and on the plate. The rule can be read from it |
+| D9 | No figure fits a journal page | fixed: `plates/figure-1` and `figure-2` are 183 mm wide, as SVG and PDF, with letters of about 8 points. No PDF holds a Type 3 font any more: the PDFs use fixed weights of the page font. The A4 papers are set in the same way |
 | D10 | Phone and keyboard | open |
 
 ## E. Doing it again from scratch
@@ -114,4 +138,4 @@ A seventh AI referee read `GAUSSIAN.md` line by line, and tested it with its own
 | E5 | Checks that did not run were not counted | fixed: the last line of the log counts them |
 | E6 | Lean sources and versions were missing | fixed for RESULTS.md: `lean/`. The Lean files of the other lanes are in their branches |
 | E7 | The lanes' history is not in this branch | open: it is about 870 MB |
-| E8 | A data dictionary, a manifest, a licence, a citation file | open. The licence is for the owner to decide |
+| E8 | A data dictionary, a manifest, a licence, a citation file | fixed for two: [DATA.md](DATA.md) has words for every file and field, and `MANIFEST.tsv` the checksum of every file. The licence and the names on a citation are for the owner to decide |

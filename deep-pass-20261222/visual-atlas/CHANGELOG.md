@@ -2,6 +2,24 @@
 
 Agent-written. Newest first.
 
+## 13. Sharp bounds for free fermions, from both sides
+- **New mathematics.** [GAUSSIAN.md](GAUSSIAN.md) now holds for every pure state of free fermions that three parties share, with any number of modes:
+  - **Lower bound.** $16\,GM_2$ is at least the sum of the squares of three products of correlations. So $GM_2$ is never negative, and it is zero exactly if the state is built from pairs. 16 is the best number. These are Conjectures E and E* of the deep pass, with the constant that its searches suggested.
+  - **Upper bound.** $GM_2\le\tfrac k2\log\tfrac{125}{81}$, where $k$ is the number of modes of the smallest party. It is reached exactly by $k$ copies of one state of three modes. Paper 03 had claimed the case $k=1$ with a proof that has a gap.
+  - In matrices: a chain of inequalities for three positive matrices with sum 1 (Theorem 6). And a more general inequality for normal matrices in a sector (Theorem 7).
+- **The two bounds are proved in Lean, for matrices of every size**, from the determinants on: `lean/Obelisk/GaussianLow.lean`, `GaussianSharp.lean` and `GaussianTop.lean`. That 16 cannot be improved is proved there too. Not in Lean: fermionic states, and the step from them to the determinants.
+- How it was found: AI agents proved the lower bound first in a longer way. The agent that put it into Lean found a proof of half a page. The sharp form is what one gets if one keeps the terms that the short proof leaves out. Two more AI agents read the note to find faults; [REVIEW.md](REVIEW.md) lists what they found. No human expert has read it.
+- **A correction.** Version 12 said that one identity for three single modes was new. It is that of paper 03, grouped in another way. The note now says so.
+- Two figures in the paper. Figure 1 shows the proof of the lower bound for a party with one mode: the amount is a bar of three parts, and none is negative. Both figures are also files of 183 mm, the width of a journal page.
+- On the papers page this picture can be moved by hand: three eigenvalues and their weights. Three buttons lead to the largest value and to the two kinds of zero. Both bounds stand on the same scale.
+- The panel of each claim now explains the special words that the claim uses, 33 in all, each with its source.
+- The sixteen meetings of the algebra have a flat map of four by four. In the picture in space two cases hide each other; on the map none does, and the rule can be read from it: a sign can hide exactly in the first row, in the first column and on the diagonal.
+- [DATA.md](DATA.md) explains every data file and every field. `MANIFEST.tsv` has the size and the checksum of every file.
+- The PDFs hold no Type 3 font any more, and are a third as large. New checks: the fonts of each PDF, and that no word leaves its sheet. The second one caught a real fault at once.
+- **New data:** the deep pass audited its own theorems once more (audit X2), and added Proposition H′. It proved the determinant formula too, in another way, two minutes after version 12 of this atlas; the two proofs were written apart. It reduced the case of a party with one mode (Theorem M). And it found that an equivalent determinant is older [arXiv 2410.08284, 2612.38483]. The verdicts on the papers page and the credits follow it: the formula now counts as proved.
+- The numbers of the statements changed: the former Theorem 2 is now Proposition 4, the former Theorems 3 and 4 are now Theorems 5 and 6.
+- Ten more planted faults, for the two newest pages.
+
 ## 12. Three papers, one new theorem, and a second note for specialists
 - **New data:** the deep pass checked three manuscripts of 19 December against their sources, and found one new theorem. `papers.html` shows all 20 claims, each with two verdicts: does it hold, and was it known? Every verdict opens the words that it rests on.
 - All pure Gaussian states of three single modes are one solid. Slide the level, and the states with less than that amount stay. Cut it open along the states in which one party is maximally mixed: there the theorem holds for any number of modes.

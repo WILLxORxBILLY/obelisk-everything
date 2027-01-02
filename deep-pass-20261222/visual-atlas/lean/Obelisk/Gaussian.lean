@@ -1,8 +1,7 @@
 /-
-  Theorems 2, 3 and 4 (c) of GAUSSIAN.md, as statements about real numbers and real matrices. Agent-written. Lean 4.15.0 with Mathlib v4.15.0.
+  Proposition 4, Theorem 5 (a) and Theorem 6 (c) of GAUSSIAN.md, as statements about real numbers and real matrices. Agent-written. Lean 4.15.0 with Mathlib v4.15.0.
   Part A has three numbers with sum 1. Part B has the four numbers of the tetrahedron. Part C has real matrices: Y and W are the blocks of a covariance whose A block is 0.
   M.PosSemidef says that M is symmetric and that v·Mv is at least 0 for every vector v.
-  One proof differs from the note: equality in Theorem 2 does not compare ranks here.
   Not in this file: fermionic states, Theorem 1, and the blocks of a state that is built from pairs.
 -/
 import Mathlib
@@ -13,9 +12,9 @@ open Matrix
 
 namespace Obelisk
 
--- Part A. Three numbers with sum 1 (Theorem 4 (c), on one common eigenvector).
+-- Part A. Three numbers with sum 1 (Theorem 6 (c), on one common eigenvector).
 
-/-- **Theorem 4 (c), equation (5).** The product of the three factors is (s + 2t)² + 4t², where s is the sum of the squares and t the product. -/
+/-- **Theorem 6 (c), equation (15).** The product of the three factors is (s + 2t)² + 4t², where s is the sum of the squares and t the product. -/
 theorem gap_identity (a b c : ℝ) (h : a + b + c = 1) :
     (a ^ 2 + (1 - a) ^ 2) * (b ^ 2 + (1 - b) ^ 2) * (c ^ 2 + (1 - c) ^ 2)
       = ((a ^ 2 + b ^ 2 + c ^ 2) + 2 * (a * b * c)) ^ 2 + 4 * (a * b * c) ^ 2 := by
@@ -30,7 +29,7 @@ theorem nine_mul_le (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (
   rw [← e, h, one_mul] at p
   linarith
 
-/-- **Theorem 4 (c), the bounds.** The product of the three factors lies between s² and 125/81 s², and it is s² exactly if abc = 0. -/
+/-- **Theorem 6 (c), the bounds.** The product of the three factors lies between s² and 125/81 s², and it is s² exactly if abc = 0. -/
 theorem gap_bounds (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (h : a + b + c = 1) :
     (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 ≤ (a ^ 2 + (1 - a) ^ 2) * (b ^ 2 + (1 - b) ^ 2) * (c ^ 2 + (1 - c) ^ 2) ∧
     81 * ((a ^ 2 + (1 - a) ^ 2) * (b ^ 2 + (1 - b) ^ 2) * (c ^ 2 + (1 - c) ^ 2)) ≤ 125 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 ∧
@@ -46,7 +45,7 @@ theorem gap_bounds (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (h
   have : t ^ 2 = 0 := le_antisymm (by nlinarith) (sq_nonneg t)
   exact pow_eq_zero_iff two_ne_zero |>.1 this
 
--- Part B. The tetrahedron (Theorem 3).
+-- Part B. The tetrahedron (Theorem 5).
 
 /-- the contraction Z at the point (p0, p1, p2, p3) of the tetrahedron -/
 def Tetra.Z (p0 p1 p2 p3 : ℝ) : ℝ := (p0 ^ 2 + p1 ^ 2 + p2 ^ 2 + p3 ^ 2) ^ 2 + 16 * p0 * p1 * p2 * p3
@@ -109,7 +108,7 @@ theorem of_falling {P : ℝ → ℝ → ℝ → ℝ → Prop} (s1 : ∀ a b c d,
   · exact h2 a b c d ba
   · exact s1 _ _ _ _ (h2 b a c d ab)
 
-/-- the second expansion of Theorem 3: in the gaps x, y, z, w of a falling list all 81 coefficients are positive; three of the monomials are kept here -/
+/-- the second expansion of Theorem 5: in the gaps x, y, z, w of a falling list all 81 coefficients are positive; three of the monomials are kept here -/
 theorem Tetra.high_falling {x y z w : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z) (hw : 0 ≤ w) :
     22528 * x ^ 6 + 704 * z ^ 6 + 44 * w ^ 6 ≤
       125 * (((x + y + z + w) + (x + y + z) + (x + y) + x) ^ 2 * Tetra.Z (x + y + z + w) (x + y + z) (x + y) x)
@@ -168,14 +167,14 @@ theorem Tetra.high_all (a b c d : ℝ) : Tetra.High a b c d := by
     subst ex ez ew
     exact Or.inr (Or.inr (Or.inr ⟨by linarith, by linarith, by linarith, rfl⟩))
 
-/-- **Theorem 3, lower bound.** Z is at most the product of the three purities. -/
+/-- **Theorem 5, lower bound.** Z is at most the product of the three purities. -/
 theorem tetrahedron_low (p0 p1 p2 p3 : ℝ) (h0 : 0 ≤ p0) (h1 : 0 ≤ p1) (h2 : 0 ≤ p2) (h3 : 0 ≤ p3) (hs : p0 + p1 + p2 + p3 = 1) :
     Tetra.Z p0 p1 p2 p3 ≤ Tetra.EA p0 p1 p2 p3 * Tetra.EB p0 p1 p2 p3 * Tetra.EC p0 p1 p2 p3 := by
   have := Tetra.low_identity p0 p1 p2 p3 hs
   linarith [Tetra.part_nonneg h0 h1 h2 h3, Tetra.part_nonneg h0 h2 h1 h3, Tetra.part_nonneg h0 h3 h1 h2,
     Tetra.part_nonneg h1 h2 h0 h3, Tetra.part_nonneg h1 h3 h0 h2, Tetra.part_nonneg h2 h3 h0 h1]
 
-/-- **Theorem 3, zero.** Z is equal to the product exactly if two of the four numbers are 0 (an edge) or all four are 1/4 (the centre). -/
+/-- **Theorem 5, zero.** Z is equal to the product exactly if two of the four numbers are 0 (an edge) or all four are 1/4 (the centre). -/
 theorem tetrahedron_zero (p0 p1 p2 p3 : ℝ) (h0 : 0 ≤ p0) (h1 : 0 ≤ p1) (h2 : 0 ≤ p2) (h3 : 0 ≤ p3) (hs : p0 + p1 + p2 + p3 = 1) :
     Tetra.Z p0 p1 p2 p3 = Tetra.EA p0 p1 p2 p3 * Tetra.EB p0 p1 p2 p3 * Tetra.EC p0 p1 p2 p3 ↔
       ((p0 = 0 ∧ p1 = 0) ∨ (p0 = 0 ∧ p2 = 0) ∨ (p0 = 0 ∧ p3 = 0) ∨ (p1 = 0 ∧ p2 = 0) ∨ (p1 = 0 ∧ p3 = 0) ∨ (p2 = 0 ∧ p3 = 0))
@@ -222,12 +221,12 @@ theorem tetrahedron_zero (p0 p1 p2 p3 : ℝ) (h0 : 0 ≤ p0) (h1 : 0 ≤ p1) (h2
       ring
     · norm_num
 
-/-- **Theorem 3, upper bound.** The product of the three purities is at most 125/81 times Z. -/
+/-- **Theorem 5, upper bound.** The product of the three purities is at most 125/81 times Z. -/
 theorem tetrahedron_high (p0 p1 p2 p3 : ℝ) (h0 : 0 ≤ p0) (h1 : 0 ≤ p1) (h2 : 0 ≤ p2) (h3 : 0 ≤ p3) (hs : p0 + p1 + p2 + p3 = 1) :
     81 * (Tetra.EA p0 p1 p2 p3 * Tetra.EB p0 p1 p2 p3 * Tetra.EC p0 p1 p2 p3) ≤ 125 * Tetra.Z p0 p1 p2 p3 :=
   (Tetra.high_all p0 p1 p2 p3 h0 h1 h2 h3 hs).1
 
-/-- **Theorem 3, top.** The upper bound is reached exactly if one number is 0 and the other three are 1/3 (the centre of a face). -/
+/-- **Theorem 5, top.** The upper bound is reached exactly if one number is 0 and the other three are 1/3 (the centre of a face). -/
 theorem tetrahedron_top (p0 p1 p2 p3 : ℝ) (h0 : 0 ≤ p0) (h1 : 0 ≤ p1) (h2 : 0 ≤ p2) (h3 : 0 ≤ p3) (hs : p0 + p1 + p2 + p3 = 1) :
     81 * (Tetra.EA p0 p1 p2 p3 * Tetra.EB p0 p1 p2 p3 * Tetra.EC p0 p1 p2 p3) = 125 * Tetra.Z p0 p1 p2 p3 ↔
       (p0 = 0 ∧ p1 = 1 / 3 ∧ p2 = 1 / 3 ∧ p3 = 1 / 3) ∨ (p0 = 1 / 3 ∧ p1 = 0 ∧ p2 = 1 / 3 ∧ p3 = 1 / 3) ∨
@@ -236,7 +235,7 @@ theorem tetrahedron_top (p0 p1 p2 p3 : ℝ) (h0 : 0 ≤ p0) (h1 : 0 ≤ p1) (h2 
   unfold Tetra.Z Tetra.EA Tetra.EB Tetra.EC
   rintro (⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩) <;> norm_num
 
--- Part C. Matrices (Theorem 2).
+-- Part C. Matrices (Proposition 4).
 
 variable {m n : Type*} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
 
@@ -400,7 +399,7 @@ theorem square_split (N : Matrix m m ℝ) :
   simp only [add_mul, mul_add, one_mul, mul_one, ← hX, two_smul]
   abel
 
-/-- **Theorem 2, inequality (3).** If N Nᵀ is below the symmetric part of N, then det (1 + N) is positive and at least det (1 + N Nᵀ). -/
+/-- **Proposition 4, inequality (13).** If N Nᵀ is below the symmetric part of N, then det (1 + N) is positive and at least det (1 + N Nᵀ). -/
 theorem det_of_dominated (N : Matrix m m ℝ) (h : ((1 / 2 : ℝ) • (N + Nᵀ) - N * Nᵀ).PosSemidef) :
     0 < det (1 + N) ∧ det (1 + N * Nᵀ) ≤ det (1 + N) := by
   have p : 0 < det (1 + N) := by
@@ -489,7 +488,7 @@ theorem sym_sub_eq {Y : Matrix m n ℝ} {W : Matrix n n ℝ} (hW : Wᵀ = -W) {N
   rw [s, t, hN, transpose_mul]
   simp only [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_assoc, Matrix.mul_one]
 
-/-- **Theorem 2, inequality (2).** 1 - W is invertible, and N Nᵀ is below the symmetric part of N = Y (1 - W)⁻¹ Yᵀ. -/
+/-- **Proposition 4, the inequality in (12).** 1 - W is invertible, and N Nᵀ is below the symmetric part of N = Y (1 - W)⁻¹ Yᵀ. -/
 theorem sym_dominates (Y : Matrix m n ℝ) (W : Matrix n n ℝ) (hW : Wᵀ = -W) (hY : (1 - Yᵀ * Y).PosSemidef)
     (N : Matrix m m ℝ) (hN : N = Y * (1 - W)⁻¹ * Yᵀ) :
     IsUnit (1 - W) ∧ ((1 / 2 : ℝ) • (N + Nᵀ) - N * Nᵀ).PosSemidef := by
@@ -497,13 +496,13 @@ theorem sym_dominates (Y : Matrix m n ℝ) (W : Matrix n n ℝ) (hW : Wᵀ = -W)
   rw [sym_sub_eq hW hN]
   exact sandwich hY _
 
-/-- **Theorem 2, the bound.** The ratio det (1 + N Nᵀ) / det (1 + N) is at most 1. -/
+/-- **Proposition 4, the bound.** The ratio det (1 + N Nᵀ) / det (1 + N) is at most 1. -/
 theorem one_party_mixed (Y : Matrix m n ℝ) (W : Matrix n n ℝ) (hW : Wᵀ = -W) (hY : (1 - Yᵀ * Y).PosSemidef)
     (N : Matrix m m ℝ) (hN : N = Y * (1 - W)⁻¹ * Yᵀ) :
     det (1 + N * Nᵀ) ≤ det (1 + N) :=
   (det_of_dominated N (sym_dominates Y W hW hY N hN).2).2
 
-/-- **Theorem 2, equality.** The ratio is 1 exactly if Yᵀ Y is a projection and W is 0 on its range. -/
+/-- **Proposition 4, equality.** The ratio is 1 exactly if Yᵀ Y is a projection and W is 0 on its range. -/
 theorem one_party_mixed_zero (Y : Matrix m n ℝ) (W : Matrix n n ℝ) (hW : Wᵀ = -W) (hY : (1 - Yᵀ * Y).PosSemidef)
     (N : Matrix m m ℝ) (hN : N = Y * (1 - W)⁻¹ * Yᵀ) :
     det (1 + N * Nᵀ) = det (1 + N) ↔ (Yᵀ * Y) * (Yᵀ * Y) = Yᵀ * Y ∧ W * (Yᵀ * Y) = 0 := by
@@ -562,7 +561,7 @@ theorem one_party_mixed_zero (Y : Matrix m n ℝ) (W : Matrix n n ℝ) (hW : W�
         _ = Y * Yᵀ := by rw [y']
     rw [n']
 
-/-- **Theorem 2, equation (1).** The ratio as Theorem 1 gives it, det (1 + Γ) det ½(1 + O_A O_Aᵀ) / det (1 + W), is det (1 + N Nᵀ) / det (1 + N). -/
+/-- **Proposition 4, the ratio in (12).** The ratio as Theorem 1 gives it, det (1 + Γ) det ½(1 + O_A O_Aᵀ) / det (1 + W), is det (1 + N Nᵀ) / det (1 + N). -/
 theorem ratio_formula (Y : Matrix m n ℝ) (W : Matrix n n ℝ) (hW : Wᵀ = -W) (N : Matrix m m ℝ) (hN : N = Y * (1 - W)⁻¹ * Yᵀ)
     (Γ : Matrix (m ⊕ n) (m ⊕ n) ℝ) (hΓ : Γ = fromBlocks 0 Y (-Yᵀ) W) (O : Matrix (m ⊕ n) (m ⊕ n) ℝ) (hO : O = (1 + Γ) * (1 - Γ)⁻¹) :
     det (1 + Γ) * det ((1 / 2 : ℝ) • (1 + O.toBlocks₁₁ * O.toBlocks₁₁ᵀ)) * det (1 + N) = det (1 + W) * det (1 + N * Nᵀ) := by

@@ -104,6 +104,16 @@ FAULTS = [
     ('a Lean proof has a gap', text('lean/Obelisk/Ratio.lean', '  nlinarith\n\nend Obelisk', '  sorry\n\nend Obelisk'), 'no gap, no axiom of its own'),
     ('a simulated run is changed', text('data/lots.tsv', '\n7\t2 2 1 0 ', '\n7\t2 1 2 0 '), 'by lot'),
     ('a home path slips in', text('index.html', '</body>', '<!-- /' + 'Users/someone/x --></body>'), 'no e-mail address'),
+    ('a proof is taken out of GAUSSIAN.md', text('GAUSSIAN.md', '**Proof.** *Notation.*', '**Remark.** *Notation.*'), 'every theorem has a proof on the page'),
+    ('the second paper hides that no human expert has read it', text('GAUSSIAN.md', 'No human expert has reviewed it.', 'It was reviewed.'), 'the note says who wrote it'),
+    ('the second paper hides what is open', text('GAUSSIAN.md', '**More exact upper bounds.**', 'More exact upper bounds.'), 'the note says who wrote it'),
+    ('a grey point of Figure 1 gets another weight', edit('gaussian.js', lambda o: o['picture']['points'][1].__setitem__(1, [1, 3])), 'Figure 1: the state comes out the same again'),
+    ('a coefficient of the upper bound turns negative', edit('gaussian.js', lambda o: o['chart'][0].__setitem__(4, -1)), 'as many terms as the text says, all positive'),
+    ('Lean is said to cover a theorem that it does not', edit('gaussian.js', lambda o: o['lean'].update({'theorem-1': dict(names=['gap_identity'], not_='', files=['Gaussian'])})), 'the note names what is not in Lean'),
+    ('an open claim of the deep pass is shown as proved by it', edit('papers.js', lambda o: next(c for c in o['claims'] if c['holds'] == 'open').update(holds='proved')), 'the page holds the verdicts of the notes'),
+    ('a known result is shown as new', edit('papers.js', lambda o: next(c for c in o['claims'] if c['known'] == 'superseded').update(known='new')), 'the page holds the verdicts of the notes'),
+    ('the words behind a verdict are altered', edit('papers.js', lambda o: o['claims'][0]['quotes'][0].__setitem__(2, 'This is new in every respect.')), 'every verdict quotes its source word for word'),
+    ('a probability in a Bell table is changed', edit('papers.js', lambda o: o['bell']['laws']['same']['values'].__setitem__(3, [1, 9])), 'come out the same again, in exact fractions'),
     ('a claim vanishes from the print plate', text('plates/claims.svg', 'data-n="R5-any"', 'data-x="R5-any"'), 'claims.svg: claims drawn'),
 ]
 

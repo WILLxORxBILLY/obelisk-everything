@@ -35,6 +35,7 @@ html, body { height: auto; overflow: auto; }
 .stat .pr .end { float: right; font-size: 13px; }
 .stat .lesser { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
 .stat .lesser .lb { color: var(--ink); }
+.stat figure { margin: 16px 0 18px; } .stat figure svg { display: block; width: 100%; height: auto; } .stat figcaption { font-size: 14px; line-height: 1.5; color: var(--ink-2); margin-top: 6px; } .stat figcaption .lb { color: var(--ink); }
 .side { font-size: 13px; line-height: 1.45; color: var(--ink-2); display: grid; gap: 11px; align-content: start; }
 .side b { display: block; color: var(--ink); font-weight: 620; }
 .side code { font-size: 11.6px; overflow-wrap: anywhere; }
@@ -52,6 +53,7 @@ dialog.card0::backdrop { background: rgba(0, 0, 0, .32); }
 @media (max-width: 1240px) { .paper { grid-template-columns: 200px minmax(0, 1fr); } .stat { grid-template-columns: minmax(0, 1fr); width: 100%; } .side { margin: 12px 0 0 23px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } }
 @media (max-width: 860px) { .paper { grid-template-columns: minmax(0, 1fr); padding: 22px 18px 70px; font-size: 15.5px; } .toc { position: static; max-height: none; margin-bottom: 24px; columns: 2; } .body { grid-column: 1; } .body h1 { font-size: 27px; } }
 @media print {
+  :root { --page: #fff; --surface: #fff; }
   @page { size: A4; margin: 19mm 18mm 20mm; }
   html, body { background: #fff; }
   #bar, header, .toc, .get, .skip { display: none !important; }
@@ -59,7 +61,7 @@ dialog.card0::backdrop { background: rgba(0, 0, 0, .32); }
   .body h1 { font-size: 20pt; } .body h2 { font-size: 14pt; margin-top: 22pt; break-after: avoid; } .stat h3 { font-size: 11pt; break-after: avoid; }
   .stat { display: block; width: auto; margin: 14pt 0; } .stat .mn { padding-left: 10pt; border-left-width: 1.5pt; }
   .side { display: block; margin: 4pt 0 0 11.5pt; font-size: 8.6pt; } .side > div { display: inline; margin-right: 10pt; } .side b { display: inline; margin-right: 4pt; } .side .cl { display: inline; } .side svg { display: none; }
-  .stat .lesser, .body table, .ref { font-size: 8.8pt; line-height: 1.4; }
+  .stat .lesser, .body table, .ref, .stat figcaption { font-size: 8.8pt; line-height: 1.4; } .stat figure, .stat .st { break-inside: avoid; } .stat figure { margin: 8pt 0; }
   a { color: inherit; }
 }
 </style>

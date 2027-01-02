@@ -126,7 +126,7 @@ def write():
             assert n == 1, (theme, k, n)
         css = css[:i] + block + css[j:]
     open(p, 'w', encoding='utf8').write(css)
-    write_js('encodings.js', 'encodings', {**C, 'hex': {t: colours(t) for t in ('light', 'dark')}}, 'The encoding contract: what every colour and every mark stands for, with the computed colours.')
+    write_js('encodings.js', 'encodings', {**C, 'words': jload(os.path.join(HERE, 'words.json')), 'hex': {t: colours(t) for t in ('light', 'dark')}}, 'The encoding contract: what every colour and every mark stands for, with the computed colours.')
 
 
 if __name__ == '__main__':

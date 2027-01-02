@@ -6,7 +6,7 @@
   if (!X) return;
   const font = "'Inter Atlas', Inter, system-ui, sans-serif";
   A.PAPER_PARTS = ['all', 'gauss', 'cell', 'bell'];
-  const T = (x, y, s, size, col, o) => { o = o || {}; return `<text x="${f(x)}" y="${f(y)}" font-size="${size}"${o.w ? ` font-weight="${o.w}"` : ''}${o.a ? ` text-anchor="${o.a}"` : ''}${o.r ? ` transform="rotate(${o.r} ${f(x)} ${f(y)})"` : ''}${o.halo ? ` stroke="${col('surface')}" stroke-width="3.4" stroke-linejoin="round" paint-order="stroke"` : ''} fill="${col(o.c || 'ink-2')}">${A.esc(s)}</text>`; };
+  const T = (x, y, s, size, col, o) => { o = o || {}; return `<text x="${f(x)}" y="${f(y)}" font-size="${size}"${o.w ? ` font-weight="${o.w}"` : ''}${o.a ? ` text-anchor="${o.a}"` : ''}${o.r ? ` transform="rotate(${o.r} ${f(x)} ${f(y)})"` : ''}${o.halo ? ` stroke="${col(o.halo === 1 ? 'surface' : o.halo)}" stroke-width="3.4" stroke-linejoin="round" paint-order="stroke"` : ''} fill="${col(o.c || 'ink-2')}">${A.esc(s)}</text>`; };
 
   /* ---------------------------------------------------------------- three single modes: a state is four probabilities p0..p3 */
   A.gm = function (p) {
@@ -58,12 +58,53 @@
     for (const q of A.GM_WAYS) {
       const d = Math.hypot(...q.end), n = 90, pt = Array.from({ length: n + 1 }, (_, i) => { const k = i / n; return [x(d * k), y(A.gm(A.gmState(...q.end.map((v) => v * k))).v)]; });
       S.push(`<path data-way="${q.id}" d="${line({ pts: pt })}" fill="none" stroke="${col('ink')}" stroke-width="2"/>`);
-      const e = pt[n]; S.push(q.id === 'face' ? ring(...e, 3.4, col) + T(e[0] + 9, e[1] + 4, `${q.name}: ${A.GM_TOP.toFixed(4)}`, s, col, { c: 'ink', halo: 1 }) : dot(...e, 3.2, col));
+      const e = pt[n]; S.push(q.id === 'face' ? ring(...e, 3.4, col) + T(e[0] + 9, e[1] + 4, `${o.small ? 'to a face' : q.name}: ${A.GM_TOP.toFixed(4)}`, s, col, { c: 'ink', halo: o.small ? 'page' : 1 }) : dot(...e, 3.2, col));
     }
     const pass = [[Math.sqrt(3) * (Math.SQRT2 - 1), A.GM_PASS[0]], [Math.sqrt(Math.SQRT2 - 1), A.GM_PASS[1]]];
-    pass.forEach(([d, v], i) => { const px = x(d), py = y(v); S.push(`<path d="M${f(px - 3.6)} ${f(py - 3.6)}l7.2 7.2m0 -7.2l-7.2 7.2" stroke="${col('ink')}" stroke-width="1.6"/>`, T(i ? px + 4 : x(1.02), i ? py - 9 : y(0.0705), `${A.GM_WAYS[i ? 1 : 2].name}, ${i ? 'saddle' : 'pass'} at ${v.toFixed(4)}`, s, col, { c: 'ink', halo: 1 })); });
+    pass.forEach(([d, v], i) => { const px = x(d), py = y(v); S.push(`<path d="M${f(px - 3.6)} ${f(py - 3.6)}l7.2 7.2m0 -7.2l-7.2 7.2" stroke="${col('ink')}" stroke-width="1.6"/>`, T(i ? px + 4 : o.small ? w - 1 : x(1.02), i ? py - 9 : y(0.0705), o.small ? `to ${i ? 'an edge' : 'a corner'}: ${v.toFixed(4)}` : `${A.GM_WAYS[i ? 1 : 2].name}, ${i ? 'saddle' : 'pass'} at ${v.toFixed(4)}`, s, col, { c: 'ink', halo: o.small ? 'page' : 1, a: !i && o.small ? 'end' : 'start' })); });
     S.push(dot(x(0), y(0), 3.6, col), T(l, h - 6, 'centre', s, col), T(w - r, h - 6, 'distance from the centre', s, col, { a: 'end' }));
     return S.join('');
+  };
+
+  /* Figure 1 of GAUSSIAN.md. For a party with one mode each block is the mean of points, one for each eigenvalue of h. Three panels on one scale, for the three sides of (2).
+     Data: ATLAS.gaussian.picture, exact fractions from tools/gaussian.py */
+  /* the blocks on A for eigenvalues u with weights p: the means of y, of 1/y, of G and of its square, and the three sides of (2) */
+  A.gmChain = (P) => {
+    const sum = (fn) => P.reduce((t, q) => t + q.p * fn(q.u), 0), n = (z) => z[0] * z[0] + z[1] * z[1], d = (u) => 1 + u * u, one = sum((u) => u), two = sum((u) => u * u);
+    const m = { O: [sum((u) => (1 - u * u) / d(u)), sum((u) => (2 * u) / d(u))], y: [1, -one], inverse: [sum((u) => 1 / d(u)), sum((u) => u / d(u))] }, squares = [1 + two, sum((u) => 1 / d(u))];
+    const q = (1 + n(m.O)) / 2, second = n(m.y) / squares[0], third = n(m.inverse) / squares[1], parts = [second / q, third / q, squares[0] * squares[1]].map((v) => Math.log(v) / 2);
+    /* the bound of Theorem 2 (a), one sixteenth of the three squares, for these numbers */
+    const floor = (sum((u) => u ** 4) - two * two + sum((u) => (u - one) ** 2 * (1 - u * u)) + (1 - two) * (two - one * one)) / 8;
+    return { P, m, squares, q, second, third, parts, amount: Math.log(Math.sqrt(n(m.y) * n(m.inverse)) / q), floor };
+  };
+  A.gmMeans = function (w, col, size, points) {
+    const v = (q) => q[0] / q[1], s = size || 11, pw = w / 3, k = Math.min((pw - 58) / 1.06, 150), top = 34, y0 = top + 1.04 * k, S = [], H = y0 + 1.04 * k + 30, len = (z) => Math.hypot(...z), C = A.gmChain(points || window.ATLAS.gaussian.picture.points.map(([u, p]) => ({ u: v(u), p: v(p) }))), n3 = (x) => x.toFixed(3);
+    const panel = (i, title, pts, name, fn, sum) => {
+      const x0 = i * pw + 24, at = (z) => [x0 + z[0] * k, y0 - z[1] * k], m = at(C.m[name]);
+      S.push(T(i * pw + 8, 13, title, s + 0.6, col, { c: 'ink', w: 640 }), `<path d="M${f(x0)} ${f(y0)}H${f(x0 + 1.06 * k)}" stroke="${col('line-2')}" stroke-width="1"/>`, T(x0 - 9, y0 + 4, '0', s - 0.6, col, { a: 'middle' }), `<path data-place="${i}" d="${line({ pts: pts.map(at) })}" fill="none" stroke="${col('ink-3')}" stroke-width="1.3"/>`);
+      for (const q of C.P) { const z = at(fn(q.u)); S.push(`<circle data-point="${name}" cx="${f(z[0])}" cy="${f(z[1])}" r="${f(11 * Math.sqrt(q.p))}" fill="${col('ink-3')}" stroke="${col('surface')}" stroke-width="1"/>`); }
+      S.push(`<path data-length="${name}" d="M${f(x0)} ${f(y0)}L${f(m[0])} ${f(m[1])}" stroke="${col('ink')}" stroke-width="2"/>`, dot(...m, 4.2, col), T(i * pw + 8, H - 6, sum, s, col, { c: 'ink' }));
+    };
+    const arc = (r, c) => Array.from({ length: 61 }, (_, i) => { const t = (Math.PI / 2) * (i / 30 - 1); return [c + r * Math.cos(t), r * Math.sin(t)]; }), d = (u) => 1 + u * u;
+    panel(0, 'O, on half a circle', arc(1, 0), 'O', (u) => [(1 - u * u) / d(u), (2 * u) / d(u)], `q = \u00bd(1 + ${n3(len(C.m.O))}\u00b2) = ${n3(C.q)}`);
+    panel(1, 'y, on a line', [[1, -1], [1, 1]], 'y', (u) => [1, -u], `q \u2264 ${n3(len(C.m.y))}\u00b2/${n3(C.squares[0])} = ${n3(C.second)}`);
+    panel(2, '1/y, on a circle', arc(0.5, 0.5), 'inverse', (u) => [1 / d(u), u / d(u)], `q \u2264 ${n3(len(C.m.inverse))}\u00b2/${n3(C.squares[1])} = ${n3(C.third)}`);
+    return { svg: S.join(''), w, h: H, amount: C.amount, chain: C };
+  };
+  /* the amount as a bar of three parts, on a line from its least to its largest value, with the bound of Theorem 2 below it */
+  A.gmScale = function (w, C, col, wide) {
+    const l = 14, r = w - 14, at = (v) => l + (Math.max(0, Math.min(A.GM_TOP, v)) / A.GM_TOP) * (r - l), n3 = (x) => Math.abs(x).toFixed(3), S = [`<path d="M${l} 13H${r}M${l} 4V22M${r} 4V22" stroke="${col('ink-3')}" stroke-width="1.3" fill="none"/>`], x = at(C.floor), fill = ['ink', 'ink-3', 'surface'], say = [`\u00bd log(${n3(C.second)}/${n3(C.q)})`, `\u00bd log(${n3(C.third)}/${n3(C.q)})`, `\u00bd log(${n3(C.squares[0])} \u00d7 ${n3(C.squares[1])})`];
+    let sum = 0;
+    C.parts.forEach((v, i) => { const a = at(sum), b = at((sum += Math.max(0, v))); S.push(`<rect data-part="${i}" data-v="${v.toFixed(9)}" x="${f(a)}" y="6" width="${f(b - a)}" height="14" fill="${col(fill[i])}" stroke="${col('ink')}" stroke-width="${b - a > 0.5 ? 1 : 0}"/>`); });
+    if (C.floor > 5e-4) S.push(`<path data-floor="${C.floor.toFixed(9)}" d="M${f(x)} 24V33" stroke="${col('ink')}" stroke-width="1.6"/>`, T(x + (x > w - 190 ? 4 : -4), 46, `at least ${C.floor.toFixed(3)}: Theorem 2`, 11, col, { a: x > w - 190 ? 'end' : 'start' }));
+    S.push(T(l, 64, '0: built from pairs', 11, col), T(r, 64, `at most ${A.GM_TOP.toFixed(4)}: half of log(125/81)`, 11, col, { a: 'end' }));
+    say.forEach((t, i) => { const X0 = wide ? l + i * ((r - l) / 3) : l, Y0 = wide ? 88 : 86 + i * 17; S.push(`<rect x="${f(X0)}" y="${Y0 - 9.5}" width="11" height="11" fill="${col(fill[i])}" stroke="${col('ink')}" stroke-width="1"/>`, T(X0 + 18, Y0, `${n3(C.parts[i])} = ${t}`, 11, col, { c: 'ink' })); });
+    return { svg: S.join(''), w, h: wide ? 96 : 128, label: `GM2 is ${C.amount.toFixed(4)}. The bar has three parts: ${C.parts.map(n3).join(', ')}. Theorem 2 says at least ${C.floor.toFixed(4)}, and the largest value is ${A.GM_TOP.toFixed(4)}.` };
+  };
+  /* the figures of GAUSSIAN.md, by number: what is drawn, and what it says in words */
+  A.gmFigures = {
+    1: (col) => { const d = A.gmMeans(735, col, 11.5), b = A.gmScale(735, d.chain, col, 1); return { w: 735, h: d.h + 14 + b.h, svg: `${d.svg}<g transform="translate(0 ${f(d.h + 14)})">${b.svg}</g>`, label: 'Three panels in the complex plane. In each, three grey points lie on a curve, and a black line runs from 0 to their mean. The first number is 0.785. It is at most 0.858 and at most 0.861. Below: ' + b.label }; },
+    2: (col) => { const a = A.gmFace(228, col, 11.4), b = A.gmSquare(252, col, 11), c = { w: 252, h: 236, svg: A.gmWays({ w: 252, h: 236, col, size: 11, small: 1 }) }, H = 262; return { w: 735, h: H, svg: `<g transform="translate(0 ${f((H - a.h) / 2)})">${a.svg}</g><g transform="translate(226 ${f((H - b.h) / 2)})">${b.svg}</g><g transform="translate(483 ${f((H - c.h) / 2)})">${c.svg}</g>`, label: 'Left: contour lines on a triangle, zero on the sides and largest in the middle. Middle: contour lines on a square, zero in the centre and in the corners. Right: the amount along three straight ways from the centre, two of them over a saddle.' }; },
   };
 
   /* ---------------------------------------------------------------- the 24-cell. Four directions in which the eight hidden states lie: plus and minus each one.

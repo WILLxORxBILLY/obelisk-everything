@@ -21,18 +21,23 @@ Lean checks that a proof is right. It does not check that a formal statement say
 
 Not in Lean: Theorems 4, 6 and 7, Proposition 9, Lemma 3 (b), and of Theorem 5 the rate and the converse for families other than three meanings.
 
-The second paper, [GAUSSIAN.md](../GAUSSIAN.md), all in `Gaussian.lean`:
+The second paper, [GAUSSIAN.md](../GAUSSIAN.md). The two main bounds are proved for real matrices of every size. They are statements about the determinants in Theorem 1:
 
-| Statement | Theorem |
-|---|---|
-| Theorem 2, formula (1), from the first formula of Theorem 1 | `ratio_formula` |
-| Theorem 2, inequalities (2) and (3) | `sym_dominates`, `det_of_dominated` |
-| Theorem 2, the bound | `one_party_mixed` |
-| Theorem 2, equality: YᵀY is a projection and W is 0 on its range | `one_party_mixed_zero` |
-| Theorem 3 (a), for the polynomials | `tetrahedron_low`, `tetrahedron_zero`, `tetrahedron_high`, `tetrahedron_top` |
-| Theorem 4 (c), for one common eigenvector | `gap_identity`, `gap_bounds` |
+| Statement | Theorem | File |
+|---|---|---|
+| Theorem 2 (a), for the blocks on A and B, and for the covariance of the whole state | `gaussian_sharp`, `gaussian_sharp_pure` | `GaussianSharp.lean` |
+| Theorem 2 (b) | `gaussian_sign_zero`, `gaussian_sign_pure` | `GaussianLow.lean` |
+| Theorem 2 (c): 16 is the best number, by another family of states | `gaussian_sharp_best` | `GaussianSharp.lean` |
+| $GM_2\ge0$ alone, by the short proof | `gaussian_sign` | `GaussianLow.lean` |
+| Theorem 3 (a), and its complex form | `gaussian_top`, `sector_top` | `GaussianTop.lean` |
+| Proposition 4, the ratio in (12), from the first formula of Theorem 1 | `ratio_formula` | `Gaussian.lean` |
+| Proposition 4, the inequality in (12), and (13) | `sym_dominates`, `det_of_dominated` | `Gaussian.lean` |
+| Proposition 4, the bound | `one_party_mixed` | `Gaussian.lean` |
+| Proposition 4, equality: YᵀY is a projection and W is 0 on its range | `one_party_mixed_zero` | `Gaussian.lean` |
+| Theorem 5 (a), for the polynomials | `tetrahedron_low`, `tetrahedron_zero`, `tetrahedron_high`, `tetrahedron_top` | `Gaussian.lean` |
+| Theorem 6 (d), for one common eigenvector | `gap_identity`, `gap_bounds` | `Gaussian.lean` |
 
-Not in Lean: fermionic states, Theorem 1, the blocks of a state that is built from pairs, Theorem 3 (b), and Theorem 4 (a) and (b).
+Not in Lean: fermionic states, Theorem 1, Theorem 3 (b), Theorem 5 (b), Theorem 6 (a) to (c), and Theorem 7. So the step from a state to the determinants is a proof on paper.
 
 ## How the words are written in Lean
 - A comparison is the structure `Comparison V`: a map `V → V → ZMod 2` that is additive in the first argument, symmetric and zero on the diagonal, on an abelian group in which every element is its own opposite.
@@ -46,5 +51,5 @@ cd lean && lake exe cache get && lake build
 ```
 or, with a checkout of Mathlib v4.15.0 that has its compiled files:
 ```
-ATLAS_MATHLIB=/path/to/mathlib4 python3 tools/lean_check.py     # about a minute; writes LEAN.log
+ATLAS_MATHLIB=/path/to/mathlib4 python3 tools/lean_check.py     # two to three minutes; writes LEAN.log
 ```

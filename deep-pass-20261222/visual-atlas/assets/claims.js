@@ -12,7 +12,7 @@
   const q = new URLSearchParams(location.search);
   if (q.get('panes')) S.mode = q.get('panes');
 
-  A.bar('claims', { search: true, key: () => A.openKey(['colour', 'roles', 'evidence', 'changes', 'edges', 'rounds', 'words', 'contract:claims'], h('p', { class: 'note' }, 'Everything here stands for one fact. Two beams run across all four obligations. The lower one is the verdict, and countermodels carry it. The upper one is the open question, so its outline does not close.')) });
+  A.bar('claims', { search: true, key: () => A.openKey(['colour', 'roles', 'evidence', 'changes', 'edges', 'rounds', 'words', 'terms', 'contract:claims'], h('p', { class: 'note' }, 'Everything here stands for one fact. Two beams run across all four obligations. The lower one is the verdict, and countermodels carry it. The upper one is the open question, so its outline does not close.')) });
   A.$('#sub').textContent = `${nodes.length} claims and ${edges.length} relations from the joint audit. Countermodels carry the verdict. No claim is derived from the primitives alone. ${A.builtFrom()}.`;
 
   /* ---------------------------------------------------------------- questions to the graph */
@@ -384,7 +384,7 @@
     }
     const fall = [...fallen(n.id)].filter((i) => !BEAM(i));
     drawer.open(head, [
-      h('p', { class: 'full' }, n.label), A.formula(n.tex),
+      h('p', { class: 'full' }, n.label), A.wordsIn(n.label).length ? A.wordList(A.wordsIn(n.label)) : null, A.formula(n.tex),
       n.id === 'Q-join' ? h('p', { class: 'full' }, C.open.replace(/\*\*/g, '')) : null,
       n.status === 'supplied' ? h('p', { class: 'warn', style: 'margin-top:12px' }, 'Supplied. Nothing in the existing primitives forces it, and nobody adopted it.') : null,
       fall.length && n.status === 'supplied' ? h('div', { style: 'margin-top:12px' }, h('button', { class: 'btn', onclick: () => withdraw(n.id) }, 'Withdraw this premise and see what loses it')) : null,

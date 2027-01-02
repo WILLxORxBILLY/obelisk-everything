@@ -9,3 +9,6 @@ import Obelisk.Acts
 import Obelisk.Signs
 import Obelisk.Ring
 import Obelisk.Gaussian
+import Obelisk.GaussianLow
+import Obelisk.GaussianSharp
+import Obelisk.GaussianTop

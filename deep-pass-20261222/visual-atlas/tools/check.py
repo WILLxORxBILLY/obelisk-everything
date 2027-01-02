@@ -244,7 +244,7 @@ def encoding_checks():
     css = re.findall(r'^\s*--([\w-]+):\s*#', read(os.path.join(ATLAS, 'assets', 'atlas.css')), re.M)
     same('colour tokens in the style sheet and in the contract', sorted(set(css)), sorted(palette.colours('light')))
     E = read_js('encodings.js')
-    ok('the key on the pages is the contract, word for word', {k: v for k, v in E.items() if k != 'hex'} == C)
+    ok('the key on the pages is the contract, word for word', {k: v for k, v in E.items() if k != 'hex'} == {**C, 'words': jload(os.path.join(HERE, 'words.json'))})
     q = [k['quarters'] for k in C['ties']['kinds'].values()]
     ok('relation kinds: five different shares of a line, from whole to none', sorted(q) == [0, 1, 2, 3, 4] and set(C['ties']['kinds']) == {e['kind'] for e in jload(os.path.join(AUDIT, 'dag.json'))['edges']}, dict(zip(C['ties']['kinds'], q)))
     ok('every view that is built has its marks in the contract', set(C['views']) == {v['id'] for v in jload(os.path.join(HERE, 'views.json'))} - {'home', 'gaussian'}, ', '.join('%s %d' % (k, len(v)) for k, v in C['views'].items()))
@@ -968,19 +968,71 @@ def gaussian_checks():
         ok('all tests pass again, and they cover what the page says', not bad, bad or '%d tests' % len(gs.TESTS))
     left, right = gs.six()
     high, m = gs.charts()[1], int(re.search(r'then has (\d+) monomials', md)[1])
-    ok('Theorem 3: both sides of the identity are the same polynomial, and the expansion for the upper bound has as many terms as the text says, all positive', left == right and m == len(high) and min(high.values()) > 0 and X['chart'] == sorted([*k, v] for k, v in high.items()), '%d and %d terms' % (len(left), m))
-    ok('the note names what is not in Lean', X['lean'] and set(X['lean']) == set(gs.LEAN) and all(v['names'] == gs.LEAN[k][0] and v['not_'] == gs.LEAN[k][1] for k, v in X['lean'].items()) and all(re.search(r'\b%s\b' % w, re.search(r'Not in Lean: ([^.]+)\.', md)[1]) for w in ['Theorem 1', 'Theorem 3', 'Theorem 4']))
+    ok('Theorem 5: both sides of the identity are the same polynomial, and the expansion for the upper bound has as many terms as the text says, all positive', left == right and m == len(high) and min(high.values()) > 0 and X['chart'] == sorted([*k, v] for k, v in high.items()), '%d and %d terms' % (len(left), m))
+    ok('the note names what is not in Lean', X['lean'] and set(X['lean']) == set(gs.LEAN) and all(v['names'] == gs.LEAN[k][0] and v['not_'] == gs.LEAN[k][1] for k, v in X['lean'].items()) and all(re.search(r'\b%s\b' % w, re.search(r'Not in Lean: ([^.]+)\.', md)[1]) for w in ('Theorem 1', 'Theorem 3', 'Theorem 5', 'Theorem 6', 'Theorem 7')) and not re.search(r'Theorem 2\b', re.search(r'Not in Lean: ([^.]+)\.', md)[1]))
+    P = gs.picture()
+    low, second, third, a, b = (v[0] / v[1] for v in (P['low'], P['second'], P['third'], *P['squares']))
+    amount = math.log(second * third * a * b / low ** 2) / 2
+    ok('Figure 1: the state comes out the same again in exact fractions, its amount agrees with Theorem 1, no part of it is negative, and the caption has its value', P == X['picture'] and 'Here $GM_2\\approx%.3f$' % amount in md and low < min(second, third) and a * b > 1, '%.3f, %.3f, %.3f, product %.3f, amount %.4f' % (low, second, third, a * b, amount))
     cited = {k for g in re.findall(r'\[((?:[A-Z]{2,4}\d{2})(?:, [A-Z]{2,4}\d{2})*)\]', md) for k in g.split(', ')}
     same('works cited in the note and works in its list', sorted(cited), sorted(R))
     ok('each of its works was looked up', all(r.get('openalex') and r.get('doi') and r.get('author') and r.get('title') and r.get('year') for r in R.values()), '%d works' % len(R))
     ok('references-gaussian.bib is written from the same list', read(os.path.join(ATLAS, 'references-gaussian.bib')).split('\n', 1)[1] == rs.bibtex(R).split('\n', 1)[1])
-    ok('the note says who wrote it, that no human expert has reviewed it, and that the general case is open', 'AI agents. No human expert has reviewed it.' in md and 'The general case is open.' in md)
+    ok('the note says who wrote it, that no human expert has reviewed it, and what stays open', 'AI agents. No human expert has reviewed it.' in md and len(re.findall(r'^\*\*[^*]+\.\*\*', re.search(r'^## 6\. What is open\n(.*?)^## ', md, re.S | re.M)[1], re.M)) >= 3)
     pdf = subprocess.run(['pdftotext', '-layout', os.path.join(ATLAS, 'plates', 'gaussian.pdf'), '-'], capture_output=True, text=True) if shutil.which('pdftotext') else None
     if pdf:
         t = re.sub(r'\s+', ' ', pdf.stdout)
         ok('the PDF of the note holds every statement and says that no human expert has reviewed it', all('%s %d (' % (b['kind'], b['n']) in t for b in rs.items(doc)) and 'No human expert has reviewed it' in t)
     else:
         skip('the text of the PDF of the note', 'pdftotext is not installed')
+
+
+def words_check():
+    """the special words: each one is in use, has a meaning and a source that exists"""
+    W, C, R = jload(os.path.join(HERE, 'words.json')), read_js('claims.js')['nodes'], {r['id'] for r in read_js('records.js')}
+    res = read(os.path.join(ATLAS, 'RESULTS.md'))
+    idle = [w['word'] for w in W if not any(re.search(w['find'], n['label'], 0 if re.search(r'\d|\\d', w['find']) else re.I) for n in C)]
+    lost = [w['word'] for w in W if (re.match(r'[RM]\d*-\d+$', w['from']) and w['from'] not in R)
+            or (w['from'].startswith('RESULTS.md') and not all(re.search(r'^#+ (?:%s %s )' % (k, n), res, re.M) or (k == 'Section' and re.search(r'^## %s\. ' % n, res, re.M))
+                                                               for k, l in re.findall(r'(Definition|Proposition|Theorem|Section)s? ([\d, and]+)', w['from']) for n in re.findall(r'\d+', l)))]
+    ok('words: each special word of the list stands in a claim', not idle, idle or '%d words' % len(W))
+    ok('words: each meaning names a source that exists', not lost, lost or '%d sources' % len({w['from'] for w in W}))
+    left = [n['id'] for n in C if re.search(r'C76|grade-only|charge-one|PairFold|512-phase|\bbank\b|\bambient\b|cross matrix|\bv6\b', n['label']) and not any(re.search(w['find'], n['label'], 0 if re.search(r'\d|\\d', w['find']) else re.I) for w in W)]
+    ok('words: no claim uses one of the hard words without an explanation', not left, left or 'all explained')
+
+
+def print_check():
+    """every PDF: fonts that journals take, and no word outside the sheet"""
+    if not (shutil.which('pdffonts') and shutil.which('pdftotext')):
+        return skip('the fonts and the edges of the PDFs', 'pdffonts and pdftotext are not installed')
+    d, three, out, words = os.path.join(ATLAS, 'plates'), [], [], 0
+    for f in sorted(x for x in os.listdir(d) if x.endswith('.pdf')):
+        p = os.path.join(d, f)
+        r = subprocess.run(['pdffonts', p], capture_output=True, text=True).stdout.splitlines()[2:]
+        three += [f for l in r if 'Type 3' in l or ' no ' in l[:80].split('  ')[-1]][:1]
+        t = subprocess.run(['pdftotext', '-bbox', p, '-'], capture_output=True, text=True).stdout
+        for page in t.split('<page ')[1:]:
+            w, h = (float(v) for v in re.match(r'width="([\d.]+)" height="([\d.]+)"', page).groups())
+            for m in re.finditer(r'<word xMin="(-?[\d.]+)" yMin="(-?[\d.]+)" xMax="(-?[\d.]+)" yMax="(-?[\d.]+)">([^<]*)<', page):
+                x0, y0, x1, y1 = map(float, m.groups()[:4])
+                words += 1
+                side = 3 if f.startswith('figure-') else 8                 # a journal sets its own margins round a figure
+                if x0 < side or y0 < 3 or x1 > w - side or y1 > h - 3:
+                    out.append('%s: %s' % (f, m[5]))
+    ok('print: no PDF holds a Type 3 font', not three, three or '%d files' % len([x for x in os.listdir(d) if x.endswith('.pdf')]))
+    ok('print: no word leaves its sheet', not out, out[:6] or '%d words' % words)
+
+
+def manifest_check():
+    """DATA.md describes every field, and MANIFEST.tsv has the checksum of every file as it stands"""
+    say()
+    say('4l. The data dictionary and the manifest')
+    import manifest as mf
+    rows = [l.split('\t') for l in read(os.path.join(ATLAS, 'MANIFEST.tsv')).splitlines()[1:]]
+    ok('DATA.md has words for every data file and every field, and its numbers are those of the files', read(os.path.join(ATLAS, 'DATA.md')) == mf.dictionary(), '%d files' % len(os.listdir(os.path.join(ATLAS, 'data'))))
+    now = [l.split('\t') for l in mf.manifest().splitlines()[1:]]
+    bad = sorted({r[0] for r in rows} ^ {r[0] for r in now}) + [a[0] for a, b in zip(rows, now) if a[0] == b[0] and a != b]
+    ok('MANIFEST.tsv: every file of the atlas with its size and its sha256, as it stands now', rows == now, bad[:6] or '%d files, %.1f MB' % (len(now), sum(int(r[1]) for r in now) / 1e6))
 
 
 def papers_checks():
@@ -1001,7 +1053,7 @@ def papers_checks():
     soft += [c['claim'][:50] for c in X['claims'] if (c['holds'] == 'numbers') != bool(re.search(r'not a proof|numerical support only', text(c)))]
     soft += [c['claim'][:50] for c in X['claims'] if (c['holds'] == 'false') != bool(re.search(r'is false for|witness fails', text(c)))]
     ok('no claim looks newer or more certain than its source says', not soft, soft or '%d claims' % len(X['claims']))
-    ok('the only open claim is the general conjecture, and the collection had three of the new ones', [c['claim'] for c in X['claims'] if c['holds'] == 'open'] == ['The amount is never negative for any state of free fermions'] and sum(bool(c.get('inside')) for c in X['claims']) == 3)
+    ok('the only open claim is the general conjecture, and the collection had three of the new ones', [c['claim'] for c in X['claims'] if c['holds'] == 'open'] == ['For every state of free fermions it is never negative, and zero only if the state is built from pairs'] and sum(bool(c.get('inside')) for c in X['claims']) == 3)
     ok('each log that a verdict names is in the deep pass', all(os.path.exists(os.path.join(pp.CAND, c['log'])) for c in X['claims']))
     t = read(os.path.join(ATLAS, 'plates', 'papers.svg'))
     same('papers.svg: figures', re.findall(r'data-figure="(\w)"', t), list('abcdefg'))
@@ -1015,6 +1067,10 @@ def papers_page(p):
     X, c, q = read_js('papers.js'), p['counts'], p['probe']
     same('papers: claims, quotes and cards on the page', [c['claims'], c['quotes'], c['cards']], [len(X['claims']), sum(len(v['quotes']) for v in X['claims']), 3])
     ok('papers: the formula in the local parities and the formula in the four probabilities agree', q['same'] < 1e-12, q['same'])
+    w = q['chain']
+    ok('papers, the proof for a party with one mode: no part of the bar is negative at any random place, the parts add up to the amount, and all is zero in the two cases that the page names', w['n'] == 3000 and w['worst'] > -1e-12 and w['off'] < 1e-12 and w['zero'] < 1e-12, '%d places, smallest part %.1e, largest amount in the two cases %.1e' % (w['n'], w['worst'], w['zero']))
+    ok('papers, the proof for a party with one mode: no random place goes below the bound of Theorem 2', w['low'] > -1e-12, 'least distance %.1e' % w['low'])
+    ok('papers, the proof for a party with one mode: no random place goes over the upper bound, and the place that the button names reaches it', w['most'] <= w['bound'] + 1e-12 and abs(w['top'] - w['bound']) < 1e-12, 'largest of %d: %.4f, bound %.4f' % (w['n'], w['most'], w['bound']))
     ok('papers: every point of the drawn surface has the chosen amount', q['off'] < 2e-3, q['off'])
     ok('papers: the slope used for the light is the slope of the amount', q['slope'] < 1e-6, q['slope'])
     same('papers: pieces of the solid below, between and above the passes', q['pieces'], [2, 2, 1, 1, 1])
@@ -1039,6 +1095,14 @@ def results_page(p, name='results'):
     same(name + ': statements that say "Review by a human expert: None yet"', q['none'], n)
     same(name + ': Lean theorems named in the margins', c['lean'], sum(len(v['names']) for v in X['lean'].values()))
     same(name + ': works in the list', c['refs'], len(X['refs']))
+    same(name + ': figures drawn', c['figures'], len([1 for s in X['doc'] for b in s['blocks'] for l, _ in b.get('parts', []) if re.match(r'Figure \d$', l)]))
+    if name == 'gaussian':
+        P, G = X['picture'], q['picture']
+        size = {k: math.hypot(*(a / b for a, b in z)) for k, z in P['means'].items()}
+        ok('gaussian, Figure 1: each black line is as long as the mean that it stands for, and it ends in the centre of mass of its grey points', set(G) == set(size) and all(abs(G[k][0] - v) < 2e-3 and G[k][1] < 3e-3 and G[k][2] == len(P['points']) for k, v in size.items()), {k: round(v[0], 3) for k, v in G.items()})
+        v = [x[0] / x[1] for x in (P['low'], P['second'], P['third'], *P['squares'])]
+        want, B = [math.log(v[1] / v[0]) / 2, math.log(v[2] / v[0]) / 2, math.log(v[3] * v[4]) / 2], q['bar']
+        ok('gaussian, Figure 1: the three parts of the bar are as long as the three terms of the proof, end to end, and the bound below it stands in its place', all(abs(x[0] - y) < 1e-8 and abs(x[1] - y) < 3e-5 and abs(x[2] - sum(want[:i])) < 3e-5 for i, (x, y) in enumerate(zip(B['parts'], want))) and abs(B['floor'][0] - B['floor'][1]) < 3e-5 and B['floor'][0] < sum(want), {k: B[k] for k in ('floor',)})
     for k in p.get('keys', []):
         ok(name + ', keyboard: ' + k['name'], {'Enter on a record id opens the record': len(str(k['got'])) > 20, 'Escape closes it': k['got'] == 'false'}[k['name']], str(k['got'])[:60])
 
@@ -1162,6 +1226,12 @@ def algebra_page(p):
     ok('algebra: pointing at a bead finds that act', p['hover'] and not bad, bad or '%d of %d' % (len(p['hover']), len(p['hover'])))
     for k in p['keys']:
         ok('algebra, keyboard: ' + k['name'], {'Enter on a tab opens the exhibit': 'Same hits', 'A number key opens an exhibit': 'quarter turn'}[k['name']] in str(k['got']), k['got'])
+    # the flat map of the sixteen meetings. test.set left case 15 chosen, so a first click on 15 lets it go
+    R, side = read_js('algebra.js')['exhibits']['cross']['rows'], [(0, 0), (1, 0), (1, 1), (0, 1)]
+    want = [(x[0] | x[1] << 1 | y[0] << 2 | y[1] << 3, i, k) for i, x in enumerate(side) for k, y in enumerate(side)]
+    same('algebra, the flat map: every case once, in the order of its two comparisons, each with its number', [m[:2] for m in p['probe']['map']], [[m, str(R[m]['first'][0]) if R[m]['first'] else ''] for m, _, _ in want])
+    ok('algebra, the flat map: a hidden sign stands exactly in the first row, in the first column and on the diagonal, from 6, 4 and 2 contacts on with 1, 2 and 4 crossings', all(bool(R[m]['first']) == (m > 0 and (i == 0 or k == 0 or i == k)) and (not R[m]['first'] or R[m]['first'][0] == {1: 6, 2: 4, 4: 2}[R[m]['ones']]) for m, i, k in want))
+    ok('algebra, the flat map: a click chooses the case', all(m[2] == str(m[0]) or m[0] == 15 for m in p['probe']['map']))
 
 
 def privacy():
@@ -1209,6 +1279,10 @@ def main():
     gaussian_checks()
     papers_checks()
     pictures_check()
+    print_check()
+    words_check()
+    if '--quick' not in sys.argv:
+        manifest_check()
     if full:
         page_checks(dag)
     privacy()

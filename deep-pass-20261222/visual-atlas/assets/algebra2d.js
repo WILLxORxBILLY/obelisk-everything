@@ -40,6 +40,20 @@
     return `<g fill="none" data-object="${typeof id === 'string' ? id : id.id}" data-parts="${E.groups.reduce((n, g) => n + g.data.length, 0)}">${L.map((l) => l[1]).join('')}</g>${txt}`;
   };
 
+  /* the sixteen meetings on a flat map of four by four, where none hides another. Row: to whom x is other. Column: to whom y is other. Neighbours differ in one comparison */
+  A.CROSS_SIDE = [[0, 0], [1, 0], [1, 1], [0, 1]]; A.CROSS_WHO = ['none', 'z', 'z and w', 'w'];
+  A.crossCase = (i, j) => A.CROSS_SIDE[i][0] | A.CROSS_SIDE[i][1] << 1 | A.CROSS_SIDE[j][0] << 2 | A.CROSS_SIDE[j][1] << 3;
+  A.crossMini = function (m, ink, bead) {
+    const pt = { x: [9, 10], y: [9, 34], z: [35, 10], w: [35, 34] }, ln = (a, b) => `<path d="M${pt[a]}L${pt[b]}" stroke="${ink}" stroke-width="2.6"/>`;
+    return ln('x', 'y') + ln('z', 'w') + [['x', 'z'], ['x', 'w'], ['y', 'z'], ['y', 'w']].filter((_, k) => m >> k & 1).map(([a, b]) => ln(a, b)).join('') + Object.values(pt).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="${bead}"/>`).join('');
+  };
+  /* for the print plate */
+  A.crossMap = function (x, y, k, col) {
+    const cw = 62, ch = 46, t = (px, py, s, o) => `<text x="${px}" y="${py}" font-size="${o.s || 12}" fill="${col(o.c || 'ink-2')}"${o.w ? ` font-weight="${o.w}"` : ''}${o.a ? ` text-anchor="${o.a}"` : ''}>${s}</text>`, S = [t(-8, -4, 'x other to', { a: 'end' })];
+    for (let i = 0; i < 4; i++) { S.push(t(i * cw + cw / 2, -4, 'y: ' + A.CROSS_WHO[i], { a: 'middle' }), t(-8, i * ch + ch / 2 + 4, A.CROSS_WHO[i], { a: 'end' })); for (let j = 0; j < 4; j++) { const m = A.crossCase(i, j), r = X.exhibits.cross.rows[m]; S.push(`<g data-case="${m}" transform="translate(${j * cw} ${i * ch})"><rect x="1" y="1" width="${cw - 2}" height="${ch - 2}" rx="4" fill="none" stroke="${col('line-2')}"/>${A.crossMini(m, col('ink'), col('ink-3'))}${r.first ? t(50, 27, r.first[0], { a: 'middle', c: 'ink', w: 660, s: 13 }) : ''}</g>`); } }
+    return `<g transform="translate(${x} ${y}) scale(${k})">${S.join('')}</g>`;
+  };
+
   /* what to write beside the parts of each drawing */
   A.objectLabels = function (id) {
     const E = X.exhibits[id];

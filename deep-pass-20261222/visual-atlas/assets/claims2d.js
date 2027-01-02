@@ -5,8 +5,7 @@
   const A = window.Atlas;
   const f = (n) => +n.toFixed(2);
   let ctx;
-  const width = (s, font) => { ctx = ctx || document.createElement('canvas').getContext('2d'); ctx.font = font; return ctx.measureText(s).width; };
-  A.textWidth = width;
+  const width = A.textWidth;
   A.wrap = function (s, font, max, lines) {
     const out = [];
     let line = '';

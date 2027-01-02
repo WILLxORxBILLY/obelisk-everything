@@ -26,6 +26,14 @@
 .word .none { color: var(--ink-3); font-size: 12.5px; }
 .out { align-content: start; display: grid; gap: 8px; }
 .out .say { font-size: 14.5px; line-height: 1.45; }
+.out.flat { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 28px; }
+.map16 { display: grid; grid-template-columns: auto repeat(4, 70px); gap: 3px; align-content: start; }
+.map16 .hd { font-size: 11.5px; color: var(--ink-2); align-self: center; text-align: center; padding: 0 5px; white-space: nowrap; }
+.mt { height: 48px; display: grid; grid-template-columns: 44px 18px; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.mt:hover { border-color: var(--ink-3); } .mt[aria-pressed='true'] { border-color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); }
+.mt span { font-size: 13px; font-weight: 660; text-align: left; }
+.console:has(.out.flat) { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 860px) { .out.flat, .console:has(.out.flat) { grid-template-columns: minmax(0, 1fr); } }
 .out .say b { font-weight: 640; }
 .out table { border-collapse: collapse; font-size: 12.8px; width: 100%; }
 .out th { text-align: left; font-weight: 500; color: var(--ink-2); padding: 3px 14px 3px 0; white-space: nowrap; vertical-align: top; }
@@ -76,6 +84,7 @@ ul.free { margin: 0; padding-left: 17px; font-size: 13px; color: var(--ink-2); d
 <script src="assets/font-msdf.js"></script>
 <script src="assets/kit.js"></script>
 <script src="assets/atlas.js"></script>
+<script src="assets/algebra2d.js"></script>
 <script src="assets/algebra.js"></script>
 </body>
 </html>

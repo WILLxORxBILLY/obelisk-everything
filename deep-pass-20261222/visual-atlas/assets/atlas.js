@@ -80,6 +80,16 @@
   A.css = (name, el) => getComputedStyle(el || document.documentElement).getPropertyValue(name).trim();
   A.fmt = (n) => Number(n).toLocaleString('en-US');
   A.esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  /* every weight of the page fonts is there. For print each weight is a file of its own, and a line that is measured too early gets a wrong width */
+  A.fontsReady = () => Promise.all([...[400, 500, 600, 640, 680].map((w) => document.fonts.load(`${w} 12px 'Inter Atlas'`)), ...[400, 600].map((w) => document.fonts.load(`${w} 12px 'Mono Atlas'`))]);
+  /* how wide a line of text is, in the page font */
+  let pen = null;
+  A.textWidth = (t, font) => { pen = pen || document.createElement('canvas').getContext('2d'); pen.font = font; return pen.measureText(t).width; };
+  /* for print: a label with an outline becomes a label on a small rectangle. Outlined letters go into a PDF as Type 3, which journals do not take */
+  A.onPaper = (svg) => svg.replace(/<text ([^>]*paint-order="stroke"[^>]*)>([^<]*)<\/text>/g, (_, at, t) => {
+    const g = (n, d) => { const m = new RegExp(`(?:^|\\s)${n}="([^"]*)"`).exec(at); return m ? m[1] : d; }, size = +g('font-size', 11), w = A.textWidth(t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), `${g('font-weight', 400)} ${size}px 'Inter Atlas'`), x = +g('x', 0) - { start: 0, middle: w / 2, end: w }[g('text-anchor', 'start')], turn = g('transform', '');
+    return `<rect x="${(x - 1.5).toFixed(2)}" y="${(+g('y', 0) - size * 0.79).toFixed(2)}" width="${(w + 3).toFixed(2)}" height="${(size * 1.04).toFixed(2)}" rx="2" fill="${g('stroke', '#fff')}"${turn ? ` transform="${turn}"` : ''}/><text ${at.replace(/\s*(?:stroke|stroke-width|stroke-linejoin|paint-order)="[^"]*"/g, '')}>${t}</text>`;
+  });
 
   /* ------------------------------------------------------------------ glyphs: shape carries the role, the ring carries the recheck */
   const V = (c) => 'var(--' + c + ')';
@@ -239,7 +249,11 @@
     s += `<text x="${cx + S * 1.5 + 30}" y="${cy - 5}" ${L}>comes out</text><text x="${cx + S * 1.5 + 30}" y="${cy + 9}" ${L}>of a proof</text><text x="${cx - S * 1.5 - 30}" y="${cy + 4}" text-anchor="end" ${L}>put in</text><text x="${cx + 8}" y="${cy - S - 26}" ${L}></text><text x="${cx}" y="${cy - S - 36}" text-anchor="middle" ${L}>shown not to be forced</text><text x="${cx}" y="${cy + S + 42}" text-anchor="middle" ${L}>not settled</text>`;
     return `<svg width="${w || 360}" viewBox="0 0 360 226" role="img" aria-label="The colour map. Derived and supplied are opposite, countermodel and open are opposite, price is the sum of derived and countermodel, control is the zero in the middle.">${s}</svg>`;
   };
+  /* the special words of a text, each with its meaning and the place that the meaning comes from */
+  A.wordsIn = (t) => X.words.filter((w) => new RegExp(w.find, /\d|\\d/.test(w.find) ? '' : 'i').test(t));
+  A.wordList = (l) => h('dl', { class: 'words' }, l.map((w) => [h('dt', {}, w.word), h('dd', {}, w.say, ' ', h('span', { class: 'from' }, w.from))]));
   A.keyBlocks = {
+    terms: () => h('div', {}, h('h3', {}, 'Special words in the claims'), h('p', { class: 'note' }, 'The claims are quoted as they stand. The panel of each claim explains the words that it uses. This is the whole list.'), A.wordList(X.words)),
     colour: () => h('div', {}, h('h3', {}, 'Colour is a map, not a decoration'), h('div', { html: A.planeSVG(), style: 'margin:2px 0 6px' }), h('p', { class: 'note' }, X.colour.say + ' Opposite roles get opposite colours. A price is a proved cost of something that is not forced, so its colour is the sum of the two. A control shows nothing, so it has no colour.'), h('p', { class: 'note', style: 'margin-top:6px' }, X.colour.lightness + ' ' + X.colour.neutral)),
     roles: () => h('div', {}, h('h3', {}, 'Shape and colour: what kind of claim'), h('ul', {}, Object.entries(A.ROLE).map(([k, v]) => h('li', {}, h('span', { html: A.glyphSVG(k, 'none', 24) }), h('span', {}, h('b', {}, v.name), h('small', {}, v.say)))))),
     evidence: () => h('div', {}, h('h3', {}, 'Ring: how much was rechecked here'), h('ul', {}, Object.entries(A.EVID).map(([k, v]) => h('li', {}, h('span', { html: A.glyphSVG('derived', k, 26) }), h('span', {}, h('b', {}, v.name), h('small', {}, v.say)))))),

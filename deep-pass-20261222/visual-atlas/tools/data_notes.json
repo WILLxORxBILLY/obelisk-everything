@@ -1,0 +1,310 @@
+{
+ "intro": "Every page reads its data from these files and from nothing else. Each file is written by a script from files of this repository. No file is edited by hand. Times never enter them as part of the theory. A module ends in `.js`, so that a page can load it with a plain script tag when it is opened from a folder: it is one line of JSON behind `window.ATLAS.<name>=`.",
+ "order": [
+  "meta.js",
+  "claims.js",
+  "claims-layout.js",
+  "editions.json",
+  "records.js",
+  "lanes.js",
+  "lanes-commits.tsv",
+  "lanes-reading.tsv",
+  "lanes-files.tsv",
+  "algebra.js",
+  "models.js",
+  "twins.js",
+  "shares.js",
+  "lots.tsv",
+  "papers.js",
+  "gaussian.js",
+  "results.js",
+  "encodings.js",
+  "checks.js"
+ ],
+ "files": {
+  "meta.js": {
+   "key": "meta",
+   "what": "What the atlas was built from.",
+   "by": "`tools/build_data.py`",
+   "from": "the deep pass: the two primitives, the list of rounds, the reader files, and git",
+   "fields": {
+    "primitives": "The words of F1 and F2, each with its place",
+    "deep_pass_commit": "The newest commit that touches the files the atlas reads",
+    "deep_pass_version": "The newest numbered version of the deep pass at that commit",
+    "deep_pass_subject": "The first line of that commit message",
+    "rounds": "The reading rounds: name, what was read, the readers, the number of pinned commits, and the place. When something was collected stands there as a fact about the collection, not about the theory",
+    "readers": "Each reader file with its number of records",
+    "record_count": "All reader records",
+    "sources": "Each source file with its sha256"
+   }
+  },
+  "claims.js": {
+   "key": "claims",
+   "what": "The claim graph of the joint audit, with its records, its history and the audits.",
+   "by": "`tools/build_data.py`",
+   "from": "`joint-audit-20270101/` (dag.json, AUDIT.md, releases.tsv), the reader records, `audit-20261228/` and the history of dag.json in git",
+   "fields": {
+    "title": "The title of dag.json",
+    "obligations": "O1 to O4, as named in dag.json",
+    "status": "For each obligation: what was known before, what was added, what stays open, in the words of AUDIT.md",
+    "checks": "The checks that AUDIT.md lists: tool, what it does, result, place",
+    "verdict": "The verdict line of AUDIT.md, word for word",
+    "verdict_at": "Its place",
+    "verdict_short": "The same in one clause, without an upgrade",
+    "evidence": "For each obligation, whether the countermodels were rechecked by the deep pass in full, in part or not, in the words of the verdict",
+    "open": "What AUDIT.md says is open",
+    "novelty": "The novelty section of AUDIT.md",
+    "nodes": "The claims: id, obligation, role, label, sources, evidence, round, recheck, conditions, changes by later rounds, corrections",
+    "edges": "The relations: source, target, kind (rests, restricts, refines, agrees, analogy), and the line in dag.json",
+    "releases": "The releases of other lanes that the audit took in",
+    "replies": "The replies of other lanes, each with its quote",
+    "history": "Every committed edition of dag.json, and what changed from one to the next",
+    "records": "The reader records that claims cite, in full",
+    "findings": "The audit findings that touch a claim",
+    "unresolved": "Sources of dag.json that no record answers to. It must be empty"
+   }
+  },
+  "claims-layout.js": {
+   "key": "claimsLayout",
+   "what": "Where each claim stands on the plate.",
+   "by": "`tools/layout_claims.py`",
+   "from": "`data/claims.js`",
+   "fields": {
+    "key": "A fingerprint of the claims that the layout was made for",
+    "band": "For each claim, its horizontal band: open, verdict, carrier, supported, supplied",
+    "level": "For each claim, the longest chain of support below it",
+    "screen": "Boxes, lines and sizes for the page",
+    "print": "The same for the print plate"
+   }
+  },
+  "editions.json": {
+   "what": "A copy of the history of dag.json, for a clone without full git history.",
+   "by": "`tools/build_data.py`",
+   "from": "git: every commit that changed dag.json",
+   "fields": {}
+  },
+  "records.js": {
+   "key": "records",
+   "what": "All reader records.",
+   "by": "`tools/build_data.py`",
+   "from": "`backfill-20261231/readers/*.jsonl`",
+   "fields": {
+    "id": "The id that the reader gave",
+    "reader": "The reader",
+    "round": "The round in which it read",
+    "study": "The study that it read",
+    "kind": "What the reader calls the record",
+    "obligations": "The obligations that it bears on, if the reader named any",
+    "role": "The evidence role, as the reader gave it",
+    "claim": "The exact quote",
+    "source": "The place, as the reader wrote it",
+    "src": "The same place, taken apart: commit or Drive file, branch, path, line",
+    "lane": "The lane that wrote the source",
+    "status": "What the reader says about checks",
+    "rests_on": "What the record says it rests on",
+    "link": "What it connects to",
+    "assessment": "The judgement of the reader",
+    "at": "The line of the reader file"
+   }
+  },
+  "lanes.js": {
+   "key": "lanes",
+   "what": "Who read whom, before writing.",
+   "by": "`tools/build_lanes.py`",
+   "from": "the three tables below, `PINNED-COMMITS.tsv` and `tools/lanes_notes.json`",
+   "fields": {
+    "lanes": "Each lane: branch, writer, number of commits, its pinned commits, its place in the order of reading",
+    "of": "For each commit, its lane",
+    "ranks": "For each commit, the most hand-overs from lane to lane before it",
+    "pairs": "For each two pinned lanes, what the later had of the earlier, and by which place",
+    "via": "For each pair, the chain of hand-overs that shows it",
+    "agree": "For each relation of the kind \"agrees\": which side had the other before it wrote",
+    "commits": "Number of commits",
+    "readings": "Number of places where one lane starts from, merges or names work of another",
+    "top": "The highest rank"
+   }
+  },
+  "lanes-commits.tsv": {
+   "what": "Every commit of every pinned lane, parents first.",
+   "by": "`tools/scan_lanes.py`",
+   "from": "a bare clone of the repository",
+   "fields": {},
+   "columns": {
+    "commit": "First twelve characters of the hash",
+    "lane": "The branch",
+    "parents": "The parents, in the same form"
+   }
+  },
+  "lanes-reading.tsv": {
+   "what": "One row for each place where a commit of one lane starts from, merges or names a commit of another lane.",
+   "by": "`tools/scan_lanes.py`",
+   "from": "a bare clone of the repository",
+   "fields": {},
+   "columns": {
+    "reader": "The commit that reads",
+    "read": "The commit that it names",
+    "how": "starts, merges, names, lists or file",
+    "file of the reader": "The file that holds the name",
+    "line": "Its line",
+    "the line": "The words, for the first and the latest name of each pair of lanes"
+   }
+  },
+  "lanes-files.tsv": {
+   "what": "The commit that first added a file which a claim stands on.",
+   "by": "`tools/scan_lanes.py`",
+   "from": "a bare clone of the repository",
+   "fields": {},
+   "columns": {
+    "commit": "The commit",
+    "lane": "The branch",
+    "file": "The path"
+   }
+  },
+  "algebra.js": {
+   "key": "algebra",
+   "what": "The five objects of the algebra, as geometry.",
+   "by": "`tools/algebra.py`",
+   "from": "exact integer arithmetic; texts from `tools/algebra_notes.json`",
+   "fields": {
+    "exhibits": "Each object: its parts with their places and sizes, and the algebra behind them",
+    "materials": "Colour, roughness and edge of each material",
+    "notes": "The words for each object: what it shows, what it stands on, which claims it belongs to"
+   }
+  },
+  "models.js": {
+   "key": "models",
+   "what": "The CAD files of the five objects.",
+   "by": "`tools/models.py`",
+   "from": "`data/algebra.js`",
+   "fields": {
+    "cover": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
+    "cross": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
+    "turns": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
+    "band": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
+    "ring": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes"
+   }
+  },
+  "twins.js": {
+   "key": "twins",
+   "what": "For each obligation two worlds with the same observations and different facts.",
+   "by": "`tools/twins.py`",
+   "from": "small exact models; texts from `tools/twins_notes.json`",
+   "fields": {
+    "pairs": "The two worlds, what is observed in both, the fact in which they differ, and the least known addition that tells them apart",
+    "notes": "The words, the premises and the claims behind each pair",
+    "box": "The size of the stage",
+    "materials": "As in `algebra.js`"
+   }
+  },
+  "shares.js": {
+   "key": "shares",
+   "what": "What the order of acts does to the shares of the four answers.",
+   "by": "`tools/shares.py`",
+   "from": "exact integer recursions; `data/lots.tsv`; texts from `tools/shares_notes.json`",
+   "fields": {
+    "place": "The four corners of the tetrahedron, one for each answer",
+    "size": "How many meanings belong to each answer",
+    "meanings": "Number of meanings",
+    "start": "The five things at the start, as meanings",
+    "sizes": "The number of things after each round, exact",
+    "rounds": "Shares round by round, for 64 starts",
+    "swing": "Three meanings: the shares do not settle",
+    "single": "Single acts with supplied weights",
+    "ask": "The numbers behind \"ask for shares of your own\"",
+    "levels": "Orders that finish a level before the next",
+    "rule": "An order read off the shape of each past",
+    "otherwise": "The same shapes, ranked in another way",
+    "lot": "Three simulated runs",
+    "lots": "Summary of the 1,000 simulated runs",
+    "look": "How large a group of acts a rule cannot tell apart, if it looks back a given number of rounds",
+    "notes": "The words, the premises and the claims behind each order"
+   }
+  },
+  "lots.tsv": {
+   "what": "1,000 simulated runs in which a lot chooses the next act.",
+   "by": "`tools/shares.py --lots`",
+   "from": "a pseudo-random generator with the seeds 1 to 1000",
+   "fields": {},
+   "columns": {
+    "seed": "The seed",
+    "counts": "For each of 16 numbers of acts: how many things give each of the four answers"
+   }
+  },
+  "papers.js": {
+   "key": "papers",
+   "what": "Three manuscripts of December, each claim with two verdicts, and the exact numbers behind the exhibits.",
+   "by": "`tools/papers.py`",
+   "from": "`candidates-20270101/`; plain words from `tools/papers_notes.json`; exact fractions",
+   "fields": {
+    "holds": "The words and the evidence role for each answer to \"does it hold?\"",
+    "known": "The same for \"was it known?\"",
+    "papers": "The three papers",
+    "claims": "The claims, each with its verdicts and the quotes that carry them, with file and line",
+    "ladder": "Four largest visibilities, each with its quote",
+    "lower": "The quote that eight hidden states are needed",
+    "critical": "The quote that the list of critical points is complete",
+    "cell": "The 24 states, the eight hidden states and the 24 edges, as integers",
+    "gauss": "The top value and the special points of the tetrahedron",
+    "bell": "The two Bell tables, as fractions, and the rules that hold",
+    "folder": "Where the sources are"
+   }
+  },
+  "gaussian.js": {
+   "key": "gaussian",
+   "what": "GAUSSIAN.md as data.",
+   "by": "`tools/gaussian.py`",
+   "from": "GAUSSIAN.md, `tools/references-gaussian.json`, `lean/LEAN.log` and exact tests",
+   "fields": {
+    "doc": "The text, by section and statement",
+    "tested": "For each statement, what its exact test covered",
+    "claim": "Empty: no statement is tied to the claim graph",
+    "lean": "For each statement, the Lean theorems behind it and what they do not cover",
+    "refs": "The works cited",
+    "chart": "The expansion behind the upper bound of Theorem 4: exponents and coefficient",
+    "picture": "The state of Figure 1 in exact fractions: the eigenvalues and their weights, the three means, the number q, the two quotients that q does not exceed, and the two means of squares"
+   }
+  },
+  "results.js": {
+   "key": "results",
+   "what": "RESULTS.md as data.",
+   "by": "`tools/results.py`",
+   "from": "RESULTS.md, `tools/references.json`, `lean/LEAN.log` and exact tests",
+   "fields": {
+    "doc": "The text, by section and statement",
+    "tested": "For each statement, what its exact test covered",
+    "claim": "For each statement, the claim of the graph that it states",
+    "lean": "For each statement, the Lean theorems behind it and what they do not cover",
+    "refs": "The works cited"
+   }
+  },
+  "encodings.js": {
+   "key": "encodings",
+   "what": "The encoding contract: what every colour and every mark stands for.",
+   "by": "`tools/palette.py --write`",
+   "from": "`tools/encodings.json`",
+   "fields": {
+    "rule": "The rule, in the words of the owner",
+    "rule_source": "Where it comes from",
+    "method": "The method behind the contract",
+    "tests": "The three tests",
+    "colour": "For each evidence role: hue, name, meaning",
+    "neutral": "What the greys stand for",
+    "ties": "What ink, dash and weight stand for",
+    "views": "For each view: each mark, its fact and its map",
+    "hex": "The colours, light and dark",
+    "words": "The special words in the claims: the word, the pattern that finds it, its meaning, and the record or statement that the meaning comes from"
+   }
+  },
+  "checks.js": {
+   "key": "checks",
+   "what": "The result of the last full check.",
+   "by": "`tools/check.py`",
+   "from": "the check itself",
+   "fields": {
+    "passed": "Checks that passed",
+    "failed": "Checks that failed",
+    "summary": "The last line of CHECKS.log"
+   }
+  }
+ }
+}

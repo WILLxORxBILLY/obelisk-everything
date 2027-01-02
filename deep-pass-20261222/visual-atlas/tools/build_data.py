@@ -169,7 +169,7 @@ AUDIT_OF = re.compile(r'audits? (N\d+)')
 
 
 STORE = os.path.join(ATLAS, 'data', 'editions.json')
-SEEN = ('deep-pass-20261222/joint-audit-20270101', 'deep-pass-20261222/backfill-20261231', 'deep-pass-20261222/BACKFILL-20261231.md', 'deep-pass-20261222/STATE.md')
+SEEN = ('deep-pass-20261222/joint-audit-20270101', 'deep-pass-20261222/backfill-20261231', 'deep-pass-20261222/BACKFILL-20261231.md', 'deep-pass-20261222/STATE.md', 'deep-pass-20261222/candidates-20270101')
 
 
 def editions():
@@ -181,7 +181,8 @@ def editions():
         print('no full git history here: %d editions of dag.json read from data/editions.json' % len(have['editions']))
         return have['editions']
     c, _, subj = git('log', '-1', '--format=%H%x09%s', '--', *SEEN).partition('\t')
-    now = dict(head=dict(commit=c, subject=subj), editions=got)
+    numbers = re.findall(r'deep pass v(\d+)', git('log', '-60', '--format=%s', '--', *SEEN))      # the newest numbered version; a commit after it may carry no number
+    now = dict(head=dict(commit=c, subject=subj, version=int(numbers[0]) if numbers else have.get('head', {}).get('version') if have.get('head') else None), editions=got)
     if now != have:
         with open(STORE, 'w', encoding='utf8') as f:
             f.write('{"head":%s,\n"editions":[\n%s\n]}\n' % (json.dumps(now['head'], ensure_ascii=False), ',\n'.join(json.dumps(e, ensure_ascii=False, separators=(',', ':')) for e in got)))
@@ -364,8 +365,8 @@ def main():
     recs, files = build_records(rnds)
     claims = build_claims(recs, rnds)
     sha, subj = (jload(STORE)['head'][k] for k in ('commit', 'subject'))          # written by editions() from git when the history is there
-    ver = re.search(r'v(\d+)', subj)
-    meta = dict(primitives=primitives(), deep_pass_commit=sha, deep_pass_version=int(ver.group(1)) if ver else None, deep_pass_subject=re.sub(r'^\[skip ci\] ', '', subj), rounds=rnds, readers=files, record_count=len(recs),
+    ver = jload(STORE)['head'].get('version')
+    meta = dict(primitives=primitives(), deep_pass_commit=sha, deep_pass_version=ver, deep_pass_subject=re.sub(r'^\[skip ci\] ', '', subj), rounds=rnds, readers=files, record_count=len(recs),
                 sources=[dict(file=rel(p), sha256=sha256(p)) for p in (os.path.join(AUDIT, 'dag.json'), os.path.join(AUDIT, 'AUDIT.md'), os.path.join(AUDIT, 'releases.tsv'), os.path.join(BACK, 'PINNED-COMMITS.tsv'), *(os.path.join(DEEP, 'candidates-20270101', f) for f in ('REGISTER-UPDATE.md', 'CROSS-FAMILY.md', 'c24cell/DOSSIER.md', 'fermion/DOSSIER.md', 'bellrig/DOSSIER.md')), os.path.join(DEEP, 'BACKFILL-20261231.md'), os.path.join(DEEP, 'STATE.md'))])
     write_js('meta.js', 'meta', meta, 'What this atlas was built from.')
     write_js('claims.js', 'claims', claims, 'The claim graph of joint-audit-20270101/dag.json.')

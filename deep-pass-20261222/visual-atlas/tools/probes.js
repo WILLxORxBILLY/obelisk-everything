@@ -87,6 +87,8 @@ window.PROBES = {
     out.turns = E.turns.rules.map((r) => ['x', 'y', 'xy'].map((m) => V.made.turns.test.walk([r.squares[0] < 0 ? 1 : 0, r.squares[1] < 0 ? 1 : 0, r.beta[1]], m)));
     V.select('cross', true);
     out.cross = E.cross.rows.map((r) => [V.made.cross.test.set(r.m, false), V.made.cross.test.set(r.m, true)]);
+    /* the flat map: each case once, its number, and a click on it chooses it */
+    out.map = [...document.querySelectorAll('.mt')].map((b) => { const m = +b.dataset.m; document.querySelector(`.mt[data-m="${m}"]`).click(); const on = [...document.querySelectorAll('.mt[aria-pressed="true"]')].map((e) => +e.dataset.m); document.querySelector(`.mt[data-m="${m}"]`).click(); return [m, b.querySelector('span').textContent, on.join()]; });
     V.select('band', true);
     out.band = [0, 1].map((b) => [0, 6, 12].map((k) => V.made.band.test.at(b, k)[0]));
     V.select('cover', true);
@@ -143,7 +145,7 @@ window.PROBES = {
   papers() {
     const V = atlasView, A = Atlas, G = V.Grid, R = 62, rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(), out = {};
     const pts = Array.from({ length: 400 }, () => { const e = [0, 1, 2, 3].map(() => -Math.log(1 - rnd())), t = e.reduce((a, b) => a + b, 0); return e.map((v) => v / t); });
-    out.same = Math.max(...pts.map((p) => Math.abs(A.gm(p).v - V.GM(...A.gmPlace(p)))));
+    out.same = Math.max(...pts.map((p) => Math.abs(A.gm(p).v - V.GM(...A.gmPlace(p))))); out.chain = this.chain(3000);
     out.slope = Math.max(...pts.map((p) => { const v = A.gmPlace(p).map((x) => x * 0.9), g = V.SLOPE(...v), e = 1e-5; return Math.max(...[0, 1, 2].map((k) => { const a = v.slice(), b = v.slice(); a[k] += e; b[k] -= e; return Math.abs((V.GM(...a) - V.GM(...b)) / (2 * e) - g[k]); })); }));
     const levels = [0.03, 0.06, 0.086, 0.12, 0.2];
     out.off = 0; out.pieces = []; out.euler = [];
@@ -168,7 +170,29 @@ window.PROBES = {
   },
   results() {
     const A = Atlas, all = [...document.querySelectorAll('#body a[href]')], inside = all.map((a) => a.getAttribute('href')).filter((x) => x.startsWith('#'));
-    return { ...atlasCounts(), dead: inside.filter((x) => !document.getElementById(x.slice(1))), records: [...document.querySelectorAll('.rid')].map((b) => b.textContent).filter((i) => !ATLAS.claims.records[i]), links: [...new Set(all.map((a) => a.getAttribute('href')).filter((x) => !x.startsWith('#') && !x.startsWith('http')))], review: document.querySelectorAll('.side').length, none: [...document.querySelectorAll('.stat:not(.Definition) .side')].filter((e) => /Review by a human expertNone yet/.test(e.textContent)).length, tested: [...document.querySelectorAll('.stat:not(.Definition) .side')].filter((e) => !/No test/.test(e.textContent)).length };
+    return { ...atlasCounts(), dead: inside.filter((x) => !document.getElementById(x.slice(1))), records: [...document.querySelectorAll('.rid')].map((b) => b.textContent).filter((i) => !ATLAS.claims.records[i]), links: [...new Set(all.map((a) => a.getAttribute('href')).filter((x) => !x.startsWith('#') && !x.startsWith('http')))], review: document.querySelectorAll('.side').length, none: [...document.querySelectorAll('.stat:not(.Definition) .side')].filter((e) => /Review by a human expertNone yet/.test(e.textContent)).length, tested: [...document.querySelectorAll('.stat:not(.Definition) .side')].filter((e) => !/No test/.test(e.textContent)).length, picture: this.centres(), bar: this.bar() };
+  },
+  /* the picture of the proof: at many random places no part of the bar is negative, the amount is not below the bound of Theorem 2 and not above that of Theorem 3, and it is zero in the two cases that the page names */
+  chain(n) {
+    let s = 7, worst = 9, zero = 0, most = 0, low = 9, off = 0; const r = () => ((s = (s * 48271) % 2147483647) / 2147483647), run = Atlas.gmChain;
+    for (let i = 0; i < n; i++) { const a = r(), b = r(), P = [[2 * r() - 1, a], [2 * r() - 1, (1 - a) * b], [2 * r() - 1, (1 - a) * (1 - b)]].map(([u, p]) => ({ u, p })), c = run(P), u = 2 * r() - 1; worst = Math.min(worst, ...c.parts); off = Math.max(off, Math.abs(c.parts[0] + c.parts[1] + c.parts[2] - c.amount)); low = Math.min(low, c.amount - c.floor); most = Math.max(most, c.amount); for (const z of [run(P.map((q) => ({ u, p: q.p }))), run(P.map((q, k) => ({ u: k ? 1 : -1, p: q.p })))]) zero = Math.max(zero, Math.abs(z.amount), Math.abs(z.floor)); }
+    return { n, worst, zero, most, low, off, top: run([{ u: 1 / 3, p: 0.5 }, { u: -1, p: 0.5 }]).amount, bound: Atlas.GM_TOP };
+  },
+  /* the bar of Figure 1: for each part its value, and its drawn length on the scale; and the same for the bound below it */
+  bar() {
+    const s = document.querySelector('figure[data-figure="1"] svg'); if (!s) return null;
+    const g = s.querySelector('[data-part]').parentNode, ax = g.querySelector('path').getAttribute('d').match(/-?[\d.]+/g).map(Number), k = (ax[2] - ax[0]) / Atlas.GM_TOP, x = +g.querySelector('[data-floor]').getAttribute('d').match(/[\d.]+/)[0];
+    return { parts: [...g.querySelectorAll('[data-part]')].map((e) => [+e.dataset.v, +e.getAttribute('width') / k, (+e.getAttribute('x') - ax[0]) / k]), floor: [+g.querySelector('[data-floor]').dataset.floor, (x - ax[0]) / k] };
+  },
+  /* Figure 1 of the second paper, measured: the length of each black line on the scale of the panel, and how far its end is from the centre of mass of the grey points */
+  centres() {
+    const s = document.querySelector('figure[data-figure="1"] svg'); if (!s) return null;
+    const num = (e) => e.getAttribute('d').match(/-?[\d.]+/g).map(Number), ax = num(s.querySelector('path')), k = (ax[2] - ax[0]) / 1.06, out = {};
+    for (const e of s.querySelectorAll('[data-length]')) {
+      const [x0, y0, x, y] = num(e), p = [...s.querySelectorAll(`[data-point="${e.dataset.length}"]`)].map((c) => ['cx', 'cy', 'r'].map((a) => +c.getAttribute(a))), w = p.reduce((t, q) => t + q[2] ** 2, 0), m = [0, 1].map((i) => p.reduce((t, q) => t + q[i] * q[2] ** 2, 0) / w);
+      out[e.dataset.length] = [Math.hypot(x - x0, y - y0) / k, Math.hypot(m[0] - x, m[1] - y) / k, p.length];
+    }
+    return out;
   },
   shares() {
     const V = atlasView, X = ATLAS.shares, A = Atlas, st = V.stage, out = { cases: {}, ask: 0, linear: 0, beads: [], solid: [], look: [], charts: {} }, near = (a, b) => Math.max(...a.map((v, i) => Math.abs(v - b[i])));
