@@ -1,0 +1,48 @@
+# Step 300. Billy, Jan 2: "NO MORE FUCKING QUESTIONS". An attack on the Ellis session's run 109 (closure/join), counted as the register counts.
+# The least pattern: four kinds of records, six facts a 0-1, b 0-2, c 0-3, d 1-2, e 2-3, f 3-1 (run 109's names). Mod 2 a way from a record is told
+#   only by which facts it crosses an odd number of times: cases are the 64 such patterns. bi: kind i is met an odd number of times.
+#   samekind: the way ends at a record of the kind it began at (every bi is 0). samerecord: it ends at the very record it began at, in the
+#   world unrolled mod 2 (every fact crossed an even number of times). oddlen: it crosses an odd number of facts. other() adds (xor).
+# With one read, the number in a judgment is its value; with a list, the group of cases that read alike, numbered as they first come up.
+model ModTwo {
+  case [p000000, p000001, p000010, p000011, p000100, p000101, p000110, p000111, p001000, p001001, p001010, p001011, p001100, p001101, p001110, p001111, p010000, p010001, p010010, p010011, p010100, p010101, p010110, p010111, p011000, p011001, p011010, p011011, p011100, p011101, p011110, p011111, p100000, p100001, p100010, p100011, p100100, p100101, p100110, p100111, p101000, p101001, p101010, p101011, p101100, p101101, p101110, p101111, p110000, p110001, p110010, p110011, p110100, p110101, p110110, p110111, p111000, p111001, p111010, p111011, p111100, p111101, p111110, p111111]
+}
+read a = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read b = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read c = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read d = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read e = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read f = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read b0 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read b1 = [0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1]
+read b2 = [0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1]
+read b3 = [0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1]
+read samekind = [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read samerecord = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read oddlen = [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0]
+# a way ends at its own kind exactly when every kind is met an even number of times
+prove force([b0, b1, b2, b3], 0, samekind, 1)
+prove force([b0, b1, b2, b3], 1, samekind, 0)
+prove force([b0, b1, b2, b3], 2, samekind, 0)
+prove force([b0, b1, b2, b3], 3, samekind, 0)
+prove force([b0, b1, b2, b3], 4, samekind, 0)
+prove force([b0, b1, b2, b3], 5, samekind, 0)
+prove force([b0, b1, b2, b3], 6, samekind, 0)
+prove force([b0, b1, b2, b3], 7, samekind, 0)
+# then d, e and f are free and say the rest (run 109's three_free_numbers, with back the same as forth)
+prove force(samekind, 1, other(a, other(d, f)), 0)
+prove force(samekind, 1, other(b, other(e, d)), 0)
+prove force(samekind, 1, other(c, other(f, e)), 0)
+# and it ends at its own record just when d, e and f are all even: eight records of each kind, 32 in all
+prove force([samekind, d, e, f], 0, samerecord, 1)
+prove force([samekind, d, e, f], 7, samerecord, 0)
+prove force([samekind, d, e, f], 10, samerecord, 0)
+prove force([samekind, d, e, f], 11, samerecord, 0)
+prove force([samekind, d, e, f], 12, samerecord, 0)
+prove force([samekind, d, e, f], 13, samerecord, 0)
+prove force([samekind, d, e, f], 14, samerecord, 0)
+prove force([samekind, d, e, f], 15, samerecord, 0)
+# a way back to its own kind may cross an odd number of facts (a ring of three) ...
+prove force(samekind, 1, oddlen, "free")
+# ... but no way back to its own record does: no odd ring closes
+prove force(samerecord, 1, oddlen, 0)

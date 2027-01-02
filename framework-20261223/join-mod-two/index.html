@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Step 300: joined records, counted as the register counts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#d6dbe4;--bg:#fbfbfd;--card:#fff}
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:24px;max-width:980px}
+h1{font-size:21px;margin:0 0 4px}h2{font-size:16px;margin:0 0 8px}p.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+button,select{font:inherit;font-size:14px;padding:4px 10px;margin:2px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+.bar{display:inline-block;background:#b4461f;height:14px;vertical-align:middle}
+table{border-collapse:collapse;font-size:13px}td,th{border:1px solid var(--line);padding:3px 8px;text-align:left}
+</style></head><body>
+<h1>Step 300: joined records, counted as the register counts</h1>
+<p class="sub">Run 109 unrolls joined records so that a ring closes only if each kind of fact is crossed as often forth as back: whole numbers, and a space of three directions. In the register a crossing is a sum mod 2: back is forth, and twice is nothing. Then every pattern closes into a finite world.</p>
+<div class="card"><h2>Pattern and count</h2><select id="pat"></select> <button id="whole">whole numbers</button><button id="mod2">mod 2</button>
+<p id="sum"></p><table id="tab"></table></div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);let key='whole';
+Object.keys(SHELLS).forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;$('pat').appendChild(o)});$('pat').value='four kinds';
+function render(){const sh=SHELLS[$('pat').value][key];const tot=sh.reduce((a,b)=>a+b,0);const mx=Math.max(...sh);
+ $('tab').innerHTML='<tr><th>facts away</th><th>records</th><th></th></tr>'+sh.map((n,r)=>`<tr><td>${r}</td><td>${n}</td><td><span class="bar" style="width:${Math.round(300*n/mx)}px"></span></td></tr>`).join('');
+ const last=sh[sh.length-1];$('sum').innerHTML=`<b id="total">${tot}</b> records within 12 facts, counted ${key==='whole'?'in whole numbers':'mod 2'}; <span id="ends">${last===0?'the world has ended before 12: it is finite':'still growing at 12'}</span>.`}
+$('whole').onclick=()=>{key='whole';render()};$('mod2').onclick=()=>{key='mod2';render()};$('pat').onchange=render;render();
+</script></body></html>

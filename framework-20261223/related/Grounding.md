@@ -1115,6 +1115,22 @@ Billy: "DO EVERYTHING DO BOTH". Step 296.
 
 ---
 
+### Run BA. Joined records, counted as the register counts
+
+Billy: "NO MORE FUCKING QUESTIONS". Step 300.
+
+**Collision.** Ellis's run 109 unrolls joined records into the Laves net, three directions.
+
+**Report.**
+1. *Whole numbers reproduce run 109.* [exact]
+2. *Mod 2, back is forth and every pattern closes into a finite world.* [Lean; exact]
+3. *The least pattern mod 2 is the Dyck graph, 32 records.* [exact; name Known]
+4. *Twins are in the pattern, not the world; "each kind meets each" gives four kinds.* [exact; Lean]
+
+**Outcome.** Run 109 puts in that a fact has a forth and a back.
+
+---
+
 ## Where each earlier result stands
 
 | Result | Register | In `.obl` | Supplied or outside |
