@@ -1,0 +1,50 @@
+model Once {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+g1 = p0
+g2 = p1
+g4 = p2
+g8 = p3
+g16 = p4
+g32 = p5
+g64 = p6
+g128 = p7
+g3 = produce(g1,g2)
+g10 = produce(g2,g8)
+g14 = produce(g4,g10)
+g46 = produce(g32,g14)
+x0 = turn(p0,g46)
+x1 = turn(p1,x0)
+x2 = turn(p2,x1)
+x3 = turn(p5,x2)
+x4 = turn(p7,x3)
+fresh = turn(p7,turn(p5,turn(p2,turn(p1,turn(p0,g46)))))
+next = turn(p7,turn(p5,turn(p2,turn(p1,turn(p0,x4)))))
+old = turn(p0,turn(p1,turn(p2,turn(p5,turn(p7,x4)))))
+before = compare
+after = turn(p0,p1,compare)
+againstBefore = turn(p0,p1,compare)
+againstAfter = turn(p0,p1,after)
+again = compare
+case delivery = [g46, x4, fresh, next, old]
+read v = compare(p3,delivery)
+read delta = [0,0,0,1,0]
+read p = [0,0,0,0,0]
+case init = [g3,g2,g1]
+case first = [turn(p0,g3),turn(p0,g2),turn(p0,g1)]
+case out = [turn(p1,turn(p0,g3)),turn(p1,turn(p0,g2)),turn(p1,turn(p0,g1))]
+read ah = compare(p0,init)
+read bh = compare(p1,first)
+read later = compare(p0,out)
+read bothHit = change(ah,later)
+read some = other(other(ah,bh),change(ah,bh))
+read expect = [1,0,0]
+prove force(p,0,other(v,delta),0)
+refute covers(p,v)
+prove force(some,1,ah,"free")
+prove force(some,1,bothHit,"free")
+prove force(some,0,ah,"infeasible")
+refute covers(some,bothHit)
+prove force(some,1,other(bothHit,expect),0)
+prove derive([ah,later],bothHit)
