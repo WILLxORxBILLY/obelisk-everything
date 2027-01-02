@@ -12,15 +12,17 @@ def made(S):
     got=set(S); new=set(S)
     while new: new={x^y for x in new for y in S if other(x,y)}-got-{0}; got|=new
     return got
-def record(W,S): # is there one thing other to three that are silent to each other and told apart? All links look alike, so sets of each size are enough for the one
-    for size in sorted({one(x) for x in W}):
-        c=next(x for x in W if one(x)==size); N=[a for a in W if other(a,c)][:160]
+def record(W,S): # is there one thing other to three that are silent to each other and told apart? Every one is tried (the framework session's recount asked for that: with the act that reads two charges the links do not all look alike)
+    tells={x:tuple(other(x,s) for s in S) for x in W}; kind={}
+    for x in W: kind.setdefault(tells[x],x) # things that answer alike are one here
+    V=sorted(kind.values(),key=one)
+    for c in V:
+        N=[a for a in V if other(a,c)]
         for a,b in itertools.combinations(N,2):
             if other(a,b): continue
             for d in N:
                 if d in (a,b) or other(a,d) or other(b,d): continue
-                r={tuple(other(x,s) for s in S) for x in (a,b,d,a^b^d)}
-                if len(r)==4 and any(other(a^b^d,s) for s in S): return size
+                if any(other(a^b^d,s) for s in S): return one(c)
     return None
 if __name__=='__main__':
     for n in range(5,10):
