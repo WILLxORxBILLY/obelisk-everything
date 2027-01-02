@@ -4118,6 +4118,13 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   `7e024546f`, rechecked and merged here. Still to go into run 109 at the next change, words only: Tegmark (1997) and Ehrenfest (1917)
   beside 622; Pusey's 650 (steps that can be repeated) for the net of places; 654 for why all directions are open. Open for a next run: who
   picks the hand. Notes that come in meanwhile it will read when Billy goes on.
+  *Lincoln on 666 and 670 (by hand, not audited): "nothing breaks. Both sharpen the list."* 666 makes the light of names the cleanest case
+  of its pattern: the rule that gives plain light its weight with no number gives that light 0.58 or less where nature needs about 5, so it
+  is one orbit where "each way counts once" gives the wrong value, by a factor near 9, and it stays on the list as one number with its
+  failure measured; plain light's count is derived, with nothing separate needed under item 1; 670 taken. It agrees with the merged list
+  (Pusey's 1, 2, 3, 6, 7, 8, 9, 10, with which kinds of acts there are, A1 and the rate of disclosure): twelve on its count, 6 being two
+  bits, or eleven if growth is one new thing per round; of these only 7 (about 5), the strength in 8, the masses in 10 and the rate are
+  numbers, the rest bits or the start's kind. [Checked here: 5 / 0.58 = 8.6.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
