@@ -901,6 +901,11 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   on their link just when what is given lies along it (`along_the_link`). Scan: 7 bodies as Einstein for weak fields to 1 in
   1,000 with 366's law. Pusey's own attack points: why a thing pulls on the square of its own link; bodies by hand; 366's
   fourth demand supplied; weak fields. Passed to Ellis, Lincoln and Maldacena. Next for Pusey: the strength.
+- *Pusey, step 378 (reported, not pushed; waits for Billy, with 374):* at second order, five directions also leave just one
+  law seen from afar, Regge's (of 81 first-order laws 17 go on; one goes as k², 16 as k⁴; zero below 4e-9, next 2e-3). So
+  10 = 10 marks four directions and does not force them, as Ellis feared. Side result: moves of one point alone keep every
+  law, in four and five directions; moves of two points tell them apart. StrongScan's four powers are now rounded to one
+  decimal (goes up with the same push).
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
 Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
