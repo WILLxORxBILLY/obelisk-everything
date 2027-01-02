@@ -22,7 +22,7 @@ Let $J=\sum([x\in I]-[u\in I])$ and read [the historical grades](../contact51/Mo
 
 ## Five charged residents, with a sharp all-size theorem
 
-Use the supplied historical chart on eight binary coordinates with alternating rows $22,41,73,134,97,146,148,104$. Each unit has quadratic charge one. A stored resident must be one of the 120 charged grades. Each successful job applies exactly one positive F18 turn to exactly one persistent resident. There is no other persistent control state. The command may test permission from the residents. First require a fixed actor and fixed target for each job.
+Use the supplied historical chart on eight binary coordinates with alternating rows 22, 41, 73, 134, 97, 146, 148, 104. Each unit has quadratic charge one. A stored resident must be one of the 120 charged grades. Each successful job applies exactly one positive F18 turn to exactly one persistent resident. There is no other persistent control state. The command may test permission from the residents. First require a fixed actor and fixed target for each job.
 
 **The minimum for k complete blocks is $\lceil5k/3\rceil$.** Five jobs per block are initially concurrent. In any one resident let n of these jobs have actors $a_i$ and let its initial grade be s. Every subset is executable, so its result is $s+\sum a_i$ over the chosen indices. These subset sums must all differ by the continuation lower bound. They are all charged. Thus a charged affine flat of dimension n must exist.
 
