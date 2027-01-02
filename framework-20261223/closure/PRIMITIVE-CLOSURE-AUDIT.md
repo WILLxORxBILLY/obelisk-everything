@@ -3458,6 +3458,34 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   for ever, so where room is finite facts must be written over, and where room has no end the first can go on: "two and one, or three and
   one" would hang on whether there is always new room, which is A1, open. What would have to be shown for three and one: that the net of
   the facts that stand at one moment has run 109's pattern, not only the net of all that was ever written; no such count yet.
+- *Run 109 corrected a second time (Ellis, `018bd6680`, with `a7b62ae42` before it, which took Finster's "one moment" as the way out and
+  is replaced; merged; rechecked here: tree `closure/join` c2281233; `replay.sh` 8 ok lines and "22 checks, 0 not ok"; `Join.lean` 15
+  theorems with axioms as logged and no `sorryAx`).* After Pusey's 614, by name: the net of four kinds is a flat net of squares with its
+  moments, two directions of places and one of before and after (Ellis's own count, `join.log` part 7: the same shells; places in three
+  directions with their moments give 1, 3, 6, 12, 24, 48, 84, 120, 174, ...), so "RUN 109 DOES NOT SHOW WHY SPACE HAS THREE DIRECTIONS",
+  and that claim is taken back; what stays is the count (three sides, every pair or none, four kinds, three independent rings); places in
+  three directions with their moments are six kinds, three against three, four directions, Ellis's attack (a), "our world's pattern".
+  Maldacena's scratch count is in as a first try; Finster's "one moment" stays as the other reading of the same net, resting on all facts
+  being silent to each other (put in), with Finster's two steps proved (`Join.one_moment`: before and after are other, and what was silent
+  is silent again); Lincoln's "every pair or none" is right as a theorem and picks the flat world with its before and after, so it speaks
+  against our world. Next question: what would pick six kinds, three against three? [Ellis first guessed, by hand and not in the text,
+  that the split is forth against back, then withdrew it: in the weave with three directions a kind is a moment t from 0 to 5, ties go to
+  t + 1, t − 1 and t + 3, all odd steps, so the two threes are the even and the odd moments; with two directions the ties go to t + 1,
+  t − 1 and t + 2, with no such split, so the four are each with each. Checked here by hand: steps of 1 and 3 on a ring of six are odd, so
+  the pattern is two threes; steps of 1 and 2 on a ring of four reach every other kind.]
+  *Finster on Pusey's question (by hand): "NO. AND THAT CUTS BOTH WAYS."* In the weave a knot has two sorts of ties, two along its place
+  and one over the link, so on the four kinds the six pairs are of two sorts, four and two, and saying which is a mark (one of three
+  pairings, log₂ 3 bits, and the sense of the ring, 1 bit); a law that knows before from after may treat the sorts differently, so nothing
+  forces four kinds any more, neither Lincoln's ground nor Finster's. So one can not have both: (a) all ties alike, four kinds forced, the
+  three directions alike and none of them time; (b) one direction before and after, ties of two sorts, four kinds not forced; "the same
+  ground that gives three directions gives two of space and one of time" uses (a) to get the net and (b) to read it. Under (b) the weave
+  for d directions of places has 2d kinds and 3d − 2d + 1 = d + 1 independent rings, d of places and one of time, for every d: three and
+  one allowed, not forced. So, in Finster's words: without a mark for time, three directions, forced, all alike, all of places, with time
+  from elsewhere (the writings); with a mark for time, d + 1 with d open, and three needs another ground (Pusey's 498 from below, for
+  things without mass; StepLike or one cell from above); "Two and one is forced by neither." The count d(d − 1)/2 = d is withdrawn as a sign
+  for three of space in that reading. Where to press: whether a law may know before from after at all; by decision 4 and NoArrow it may not
+  know which is later, and if nothing compares differently with the two sorts, (a) holds by P1. [Checked here by hand: a knot with three
+  ties on 2d kinds gives 3d facts, and 3d − 2d + 1 = d + 1.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
