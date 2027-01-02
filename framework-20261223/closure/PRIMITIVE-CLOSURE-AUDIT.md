@@ -1907,5 +1907,14 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   checked here by hand: e₁ + e₂, e₁ + e₃, e₁ + e₄ are silent to e₅ and each two other.] Ellis's weak spots: five things as a cell of
   space and time is read in; the two grounds for the sign must speak of one length; each record has its own time, with nothing yet
   joining them.
+- *Step 292 (Maldacena, `552aed9af`, pushed to this branch; rechecked here: `NetBlind.lean`, 6 theorems, axioms as logged and no
+  `sorryAx`; `net-blind/replay.sh --visual` all PASS, the scan as logged, `92m_net_blind.obl` 13 judgments each refused when turned
+  round alone, plate and data rebuilt byte for byte, the page checked in the browser).* An outside attack on step 462: its demand fixes
+  the rule only on lists kept as made; netted first (a way and its opposite taken out together), every one of the 81 rules passes;
+  the one rule that does not care whether a way and its opposite are taken out first is (−1, 0) (`NetBlind.blind_iff`, using no share
+  and no "never"); as made, "never" needs a count below 0 (`nonneg_never`). "One cancellation must be put in, of ways (446) or of
+  pairs (m = −1), and 'sure is sure' cannot tell which": what is put in is that the reading does not care whether a way and its
+  opposite have been taken out, one demand in place of two. 462's answer stands for lists as made; its reason moves from "never is
+  share 0" to "a way with its opposite reads as nothing".
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
