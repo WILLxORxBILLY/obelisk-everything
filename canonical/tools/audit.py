@@ -31,6 +31,7 @@ def summarize(root):
         require(data['cutoff']==source['cutoff_utc'] and data['sha256']==hashes(root/(k+'.tsv.gz')),k)
         digests[k+'.json']=hashes(root/(k+'.json'))
     digests['supplement.json']=hashes(root/'supplement.json')
+    digests['compact.json']=hashes(root/'compact.json')
     old=root/'earlier'
     old_census=read('earlier/census')
     require(old_census['snapshot']==source['cutoff_utc'],'earlier scan mismatch')

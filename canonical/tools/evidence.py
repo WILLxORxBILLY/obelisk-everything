@@ -69,7 +69,7 @@ def logs(root,snap):
     proc=git('--no-lazy-fetch','cat-file','--batch-check',data=('\n'.join(sorted(ids))+'\n').encode())
     need=[x.split()[0] for x in proc.splitlines() if x.endswith(b'missing')]
     for i in range(0,len(need),300):
-        git('fetch','--quiet','--no-tags','--no-write-fetch-head','--refmap=','--stdin','origin',
+        git('-c','fetch.negotiationAlgorithm=noop','fetch','--quiet','--no-tags','--no-write-fetch-head','--refmap=','--stdin','origin',
             data=b'\n'.join(need[i:i+300])+b'\n')
     return ids
 

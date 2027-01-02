@@ -27,7 +27,7 @@ with gzip.open(private/'custody.tsv.gz','rt') as f:
 check=git('--no-lazy-fetch','cat-file','--batch-check',data=('\n'.join(sorted(oids))+'\n').encode())
 need=[row.split()[0] for row in check.splitlines() if row.endswith(b'missing')]
 for i in range(0,len(need),500):
-    git('fetch','--quiet','--no-tags','--no-write-fetch-head','--refmap=','--stdin','origin',
+    git('-c','fetch.negotiationAlgorithm=noop','fetch','--quiet','--no-tags','--no-write-fetch-head','--refmap=','--stdin','origin',
         data=b'\n'.join(need[i:i+500])+b'\n')
 run('census.py')
 run('catalog.py')

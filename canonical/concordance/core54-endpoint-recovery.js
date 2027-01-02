@@ -1,0 +1,5 @@
+const cases=[[2,7],[3,11],[4,19],[5,37],[6,67],[7,131],[8,283],[9,529],[10,1033]];
+const out=[];for(const [n,poly] of cases){const N=1<<n,mul=(a,b)=>{let t=0;while(b){if(b&1)t^=a;b>>=1;a<<=1;if(a&N)a^=poly;}return t},cube=Array.from({length:N},(_,x)=>mul(mul(x,x),x));let checked=0;
+for(let d=1;d<N;d++){const seen=new Set;const pivot=d&-d;for(let u=0;u<N;u++){if(u&pivot)continue;const v=u^d,c=cube[u]^cube[v];if(seen.has(c))throw Error("collision");seen.add(c);if(c!==(cube[d]^mul(d,mul(u,v))))throw Error("identity");let recovered=pivot;for(let i=1;i<N;i*=2)if(i!==pivot){const val=(+(!!(u&pivot)&&!!(u&i)))^(+(!!(v&pivot)&&!!(v&i)));if(val)recovered|=i;}if(recovered!==v)throw Error("adaptive");checked++;}if(seen.size!==N/2)throw Error("fibre");}
+out.push({n,checked,adaptiveBits:2*n-1,fixedLinearFirst:n===2?3:2*n})}
+console.log(JSON.stringify(out,null,2));

@@ -24,7 +24,7 @@ def generate(root):
     need=[x.split()[0] for x in check.splitlines() if x.endswith(b'missing')]
     print(len(files),'earlier sources, fetching',len(need),flush=True)
     for i in range(0,len(need),350):
-        git('fetch','--quiet','--no-tags','--no-write-fetch-head','--refmap=','--stdin','origin',
+        git('-c','fetch.negotiationAlgorithm=noop','fetch','--quiet','--no-tags','--no-write-fetch-head','--refmap=','--stdin','origin',
             data=b'\n'.join(need[i:i+350])+b'\n')
     tools=Path(__file__).resolve().parent
     for script in ['census','variants','banks','retry','earlier_controls','kernel']:

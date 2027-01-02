@@ -30,4 +30,12 @@ with tempfile.TemporaryDirectory(dir=repo) as tmp:
             sys.exit('Lean rejected '+module)
         done.add(module)
     check('Chain' if chain else 'ForceDictionary')
+    if sys.argv[1:]==['compass']:
+        path=Path(tmp)/'Compass.lean'
+        path.write_bytes(sp.check_output(['git','show','77fc4ca0709e3e8bf8f82899df230d31691d8476:new/paper-frontier/23/Compass.cert.lean']))
+        r=sp.run(['lean','-j1','-DmaxRecDepth=16384','-s65536','Compass.lean'],env=dict(os.environ,LEAN_PATH=tmp),
+                 cwd=tmp,capture_output=True,text=True)
+        print(r.stdout,r.stderr)
+        if r.returncode or 'sorryAx' in r.stdout or "declaration uses 'sorry'" in r.stdout:
+            sys.exit('Lean rejected Compass')
     print('PASS',len(done),'modules')
