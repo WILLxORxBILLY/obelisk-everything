@@ -1,5 +1,5 @@
 {
-  "cutoff": "2027-01-02T13:33:04.938858+00:00",
+  "cutoff": "2027-01-02T14:50:02.528945+00:00",
   "claims": [
     {
       "id": "P01",
@@ -379,7 +379,8 @@
     {
       "id": "K04",
       "aliases": [
-        "positive-receipt"
+        "positive-receipt",
+        "positive-law"
       ],
       "uses": [
         "F15"
@@ -1261,7 +1262,7 @@
         "K05",
         "A02"
       ],
-      "status": "open",
+      "status": "partial",
       "source": "C29",
       "locator": "6",
       "hypotheses": "Actual observation menu and resource costs, persistent source, specified inverse interface.",
@@ -1271,13 +1272,2336 @@
         "commit": "fcf59cb36c79e69486425dff05246885fcd4ebca",
         "path": "new/joint-acquisition-frontier/core-concordance-v1/ATTAINABLE-JOINT-FUSION-MEMORY-238.md"
       }
+    },
+    {
+      "id": "B16",
+      "aliases": [
+        "moment-decoder"
+      ],
+      "uses": [
+        "F15"
+      ],
+      "status": "reported",
+      "source": "B16",
+      "locator": "§1 and final open list",
+      "hypotheses": "Prime p≥5. Rational entries. Either p nonconstant entries or m entries with 0<m<p(p−1)/2 and p not dividing m. Read ordinary means through degree p−1.",
+      "statement": "The predicate is length equal to p, not recovery of the other length. Handle zero variance first. For nonzero central moments use the least floored p-valuation divided by order, followed by the two stated valuation and residue tests. This bounded promise does not close the six larger p=7 lengths in the final list.",
+      "evidence": {
+        "blob": "5933a81b582deac9b99f43aaeb47eb35fc66b377",
+        "commit": "50291500b2fd5c5b851a3fc95c6e3e67b2b62267",
+        "path": "beal-pickup-20261223/NEW-RESULTS.md"
+      }
+    },
+    {
+      "id": "E01",
+      "aliases": [
+        "Ellis-106"
+      ],
+      "uses": [
+        "P02",
+        "F10"
+      ],
+      "status": "reported",
+      "source": "ellis106",
+      "locator": "The answer and one_act_is_each_way_once",
+      "hypotheses": "The source's stay/go rule on two other directions with signs identified at readout.",
+      "statement": "Equal single contributions give the grade x+y. Certain motion gives −x, indistinguishable from x to that readout. Replacing a signed read by a grade read is essential here.",
+      "evidence": {
+        "blob": "2ecd4ceb8613f78e0eb97944327348ba4a3906dd",
+        "commit": "b6ab43a8917d5680f745cb47daf99d17d1ead578",
+        "path": "framework-20261223/closure/once/README.md"
+      }
+    },
+    {
+      "id": "D01",
+      "aliases": [
+        "Finster-fifteen"
+      ],
+      "uses": [
+        "P01",
+        "A05"
+      ],
+      "status": "reported",
+      "source": "D01",
+      "locator": "The answer, record_iff, core_allows_seven",
+      "hypotheses": "Assume completeness of the place, self-contained readable records and the supplied cell structure.",
+      "statement": "The three-sided witness becomes possible at three cells. The maximal complete place below that threshold admits five mutually other things, hence four ways per thing. Seven mutually other things obey the bare comparison rule and violate the attempted unconditional bound.",
+      "evidence": {
+        "blob": "db75ad87626d19e7dcf3fbde9c518a23ae446398",
+        "commit": "b698f8da0821ce64755af8cbe62a53223b62d20f",
+        "path": "finster-20261230/FIFTEEN.md"
+      }
+    },
+    {
+      "id": "V01",
+      "aliases": [
+        "edition-map"
+      ],
+      "uses": [
+        "N32"
+      ],
+      "status": "separate-model",
+      "source": "V01",
+      "locator": "Stage table, Blueprint through unified edition",
+      "hypotheses": "Translation of a source uses its own edition, primitive inventory and execution rules.",
+      "statement": "A Blueprint operation, grammar production and implementation receipt are three different evidence objects. The edition map tracks their succession. Resolve a shared word against the pinned dictionary before composing proofs.",
+      "evidence": {
+        "blob": "ac308dd264d183d9fad7cb528d8f320a04e1d768",
+        "commit": "0b49eb63260b413613f7b46c55c70ae35fd457d9",
+        "path": "1-obl-language/20261222-repo-obelisk-obl-foundations/EDITIONS.md"
+      }
+    },
+    {
+      "id": "L01",
+      "aliases": [
+        "Lincoln-midnight-labels"
+      ],
+      "uses": [
+        "F24",
+        "G02"
+      ],
+      "status": "lean-replay",
+      "source": "L01",
+      "locator": "two_labels_do and one_does_not",
+      "hypotheses": "Cases 0,1,2. Sender knows 0. Recipient has a subset containing 0. In order ask whether the case is 0 and whether it is 1. Send the first unforced answer or stop.",
+      "statement": "Forcing the first implies the subset is exactly {0} and hence forces the second. So send-first and stop suffice. The subsets {0} and {0,1} need different decisions. Rank two plus one overcounts the required labels here.",
+      "evidence": {
+        "blob": "b1a7602ad1f417cb25248b8fe41f6aa2f31907bd",
+        "commit": "a384540448dfd77389afc26ca66091394d67d386",
+        "path": "new/lincoln-notes/MidnightLabels.lean"
+      }
+    },
+    {
+      "id": "L02",
+      "aliases": [
+        "Lincoln-weight"
+      ],
+      "uses": [
+        "F15"
+      ],
+      "status": "retired-rule",
+      "source": "lincoln",
+      "locator": "Weight.lean row",
+      "hypotheses": "Conservation of count and sum of ways alone versus balance along each link as well.",
+      "statement": "Summing 1+w preserves the first two totals by linearity. The proposed counterexample to the stronger Pusey premise was withdrawn. A sum identity does not verify the extra link equations.",
+      "evidence": {
+        "blob": "32aa7e996c221d0252a943f7367ca8e6ab9a4354",
+        "commit": "a384540448dfd77389afc26ca66091394d67d386",
+        "path": "new/lincoln-notes/README.md"
+      }
+    },
+    {
+      "id": "S01",
+      "aliases": [
+        "literal-comparator"
+      ],
+      "uses": [
+        "F22",
+        "C29"
+      ],
+      "status": "conditional",
+      "source": "S01",
+      "locator": "H, J3–J6",
+      "hypotheses": "All future commands and observations factor through endpoint grade permutation. Two reachable histories agree there and differ in anchored sign.",
+      "statement": "Induction on the next command preserves agreement along every word. No such word recovers the sign. A grade-only service may discard it, whereas adding a literal sign test splits that fibre.",
+      "evidence": {
+        "blob": "8ee7b25ddfbdc953c513036cbaddc29f23900b1b",
+        "commit": "79bfe904769aec16b5db19f439e9892041f678ad",
+        "path": "algorithm-20261223/joint-closure/LEDGER.md"
+      }
+    },
+    {
+      "id": "R01",
+      "aliases": [
+        "ring-angle"
+      ],
+      "uses": [
+        "P02"
+      ],
+      "status": "reported",
+      "source": "step510",
+      "locator": "only_an_angle, is_a_turn, with_a_mass",
+      "hypotheses": "The specified real four by four step matrices B1 through B3, a commuting frame M and I=JK.",
+      "statement": "The stated commutant is a+bI. Orthogonality forces a²+b²=1. Further commutation with mass J forces b=0, leaving ±1. The matrices and the mass condition are separate inputs.",
+      "evidence": {
+        "blob": "d942536fe2007a6886cebfa0b39e0da3d0b2b972",
+        "commit": "a6753514e259667a7bea97df8052f3367abaa8cb",
+        "path": "framework-20261223/checks/RingAngle.lean"
+      }
+    },
+    {
+      "id": "R02",
+      "aliases": [
+        "square-holonomy"
+      ],
+      "uses": [
+        "R01"
+      ],
+      "status": "conditional",
+      "source": "step510",
+      "locator": "round_a_square",
+      "hypotheses": "Scalar complex links u,v on the integer square lattice. Compare two orders on every test field.",
+      "statement": "The difference is zero exactly when u(x,y)v(x+1,y)=v(x,y)u(x,y+1). Necessity follows by testing the constant one field, sufficiency by common multiplication. A ratio interpretation also requires nonzero links.",
+      "evidence": {
+        "blob": "d942536fe2007a6886cebfa0b39e0da3d0b2b972",
+        "commit": "a6753514e259667a7bea97df8052f3367abaa8cb",
+        "path": "framework-20261223/checks/RingAngle.lean"
+      }
+    },
+    {
+      "id": "V02",
+      "aliases": [
+        "visual-data-contract"
+      ],
+      "uses": [
+        "V01"
+      ],
+      "status": "separate-model",
+      "source": "V02",
+      "locator": "Data dictionary, meta.js",
+      "hypotheses": "A generated atlas page reads the pinned data modules.",
+      "statement": "The source scripts determine the plotted entries. A build time orders versions only. Importing that time as a dynamical parameter adds an assumption absent from the construction.",
+      "evidence": {
+        "blob": "133b74bf2ecc9963b316137dfba0d2ffe5a0bb3c",
+        "commit": "211fd31ef3c88f340b6bf17109c31e2c51b58968",
+        "path": "deep-pass-20261222/visual-atlas/DATA.md"
+      }
+    },
+    {
+      "id": "D02",
+      "aliases": [
+        "trace-selector"
+      ],
+      "uses": [
+        "F22",
+        "A07"
+      ],
+      "status": "conditional",
+      "source": "D02",
+      "locator": "§0 table, step 12 and Next.lean",
+      "hypotheses": "The next act is a deterministic function of trace and is included among required present or future outputs.",
+      "statement": "Equal futures force the same next act by the empty continuation. Thus the quotient implements that selector. Removing the function premise allows idle and active histories from the same input.",
+      "evidence": {
+        "blob": "31ce9a45e204e03714b270c2449d86a238185c51",
+        "commit": "bc00ef2adb48d228e5a8ef9c153ffd9eeef6ac7d",
+        "path": "obl-20261223/DERIVATION.md"
+      }
+    },
+    {
+      "id": "T01",
+      "aliases": [
+        "Turok-BZ"
+      ],
+      "uses": [
+        "F17"
+      ],
+      "status": "reported",
+      "source": "T01",
+      "locator": "Bill table and cut_check",
+      "hypotheses": "Two specific truth tables (2762,14) and (2761,25), seven answers, nine turns, XOR free and products charged.",
+      "statement": "Cut on a linear bit l. On each paired input f=f0 XOR l·D. The supplied subcircuits cost 1+1+6 and 1+4+4 products respectively. These are upper bounds for those tables, with no minimality claim.",
+      "evidence": {
+        "blob": "6d20e3f4475fa99643029128f019da5423603fa8",
+        "commit": "512a5ba60cad6768e015ac127bd125a064c4fcc4",
+        "path": "framework-20261223/checks/turok/joint-bill/README.md"
+      }
+    },
+    {
+      "id": "V03",
+      "aliases": [
+        "program-status"
+      ],
+      "uses": [
+        "N32"
+      ],
+      "status": "conditional",
+      "source": "V03",
+      "locator": "How to read this file",
+      "hypotheses": "A run reports satisfaction for a list of explicit prove or refute requests.",
+      "statement": "An empty list passes vacuously and certifies no requested fact. Count returned judgments independently of programs and distinguish the requested polarity from the verdict.",
+      "evidence": {
+        "blob": "1a89a20c81a5ea8a95ca4f58223de8f9dcdeb509",
+        "commit": "dfed0f6d37baf3ad25d46d5af52cd9fd939e981f",
+        "path": "deep-pass-20261222/second-session/PROGRAMS.md"
+      }
+    },
+    {
+      "id": "V04",
+      "aliases": [
+        "December-handoff"
+      ],
+      "uses": [
+        "A07",
+        "D02"
+      ],
+      "status": "separate-model",
+      "source": "V04",
+      "locator": "Is the process forced",
+      "hypotheses": "Keep the December 28 handoff's execution, selection and scheduling premises distinct.",
+      "statement": "A possible action and its least sufficient record leave open whether it occurs. A deterministic choice rule is another premise. The handoff's P2 has the standing of a working assumption.",
+      "evidence": {
+        "blob": "7cd638fa627b966af337ff3da4a24ae15b90d6fe",
+        "commit": "d92abba426b55635cc47e15e88d22c280556e9bf",
+        "path": "FRONTIER.md"
+      }
+    },
+    {
+      "id": "B17",
+      "aliases": [
+        "one-spare-product"
+      ],
+      "uses": [
+        "F24"
+      ],
+      "status": "reported",
+      "source": "B17",
+      "locator": "Theorem and Forms",
+      "hypotheses": "k independent copies of the historical six cells. Free affine operations, previous-product reuse, sum of odd signs, k+1 products.",
+      "statement": "The source compresses the raw operand parts to 2k linear readings with arbitrary decoder and changed affine correction. Contraposition gives k+2 products for the stated irreducible layouts with only disclosed readings. A cost-preserving decoder is a separate demand.",
+      "evidence": {
+        "blob": "00180bff016d5f8b30cf57e84705ec5e437b412b",
+        "commit": "c3ed7036b6bb3d22e1719d94298d2c375dfec43c",
+        "path": "new/fork-beal/after/rigid30/Pressure.md"
+      }
+    },
+    {
+      "id": "D03",
+      "aliases": [
+        "Finster-crossing"
+      ],
+      "uses": [
+        "D01"
+      ],
+      "status": "open",
+      "source": "D03",
+      "locator": "Opening and normalized shape law",
+      "hypotheses": "Independent draws from one Hermitian four-dimensional population, inertia at most two of each sign, mean trace one, κ=7/172.",
+      "statement": "The normalized crossing L=0.94 corresponds at fixed unit trace to 47/2752. The two split-cost arguments leave the unrestricted iid optimum open. The count law for a finite complete place cannot supply this measure.",
+      "evidence": {
+        "blob": "58a9bbcf1bca8d29454bd0dca96a34b2348563ee",
+        "commit": "2cba0d314083d138e7ad05c415373fe7d77c306d",
+        "path": "new/open-exploration-20261228/finster/recovery29/README.md"
+      }
+    },
+    {
+      "id": "O02",
+      "aliases": [
+        "joint-parity"
+      ],
+      "uses": [
+        "O01",
+        "F15"
+      ],
+      "status": "conditional",
+      "source": "O02",
+      "locator": "Opening AND example",
+      "hypotheses": "One probability law supported on the opposite-answer gaps 01, 10, 11 for AND. Ask the two coordinates and their XOR.",
+      "statement": "Each gap makes exactly two questions odd. Expectations sum to two, which excludes three simultaneous halves. Uniform weights give three values of 2/3. Separate balancing laws change the quantifier.",
+      "evidence": {
+        "blob": "b469696b14e5394c0ee4c2545ca0bffb97dc6843",
+        "commit": "bedf8ac9baff6e9af5736346cb8a198bada58865",
+        "path": "new/report-parity/README.md"
+      }
+    },
+    {
+      "id": "Q01",
+      "aliases": [
+        "quaternionic-loop"
+      ],
+      "uses": [
+        "R02"
+      ],
+      "status": "reported",
+      "source": "physical-loops",
+      "locator": "§1 and loop bound",
+      "hypotheses": "One fixed handle per vertex in a common lab space on the same specimen, L≥3 edges, source grade distribution π.",
+      "statement": "If each maximum grade weight exceeds cos²(π/(2L)), the selected grades close. Equality can fail even for real rotations. At L=3 the strict threshold is 3/4. This statement alone leaves the central lift unresolved.",
+      "evidence": {
+        "blob": "e586c5375ed5f734badf1a67516daaa7fd98229d",
+        "commit": "3687bb54eaa0ff327680ab4bec2ffc8454e1ddfb",
+        "path": "new/quaternionic-descent/LOOP.md"
+      }
+    },
+    {
+      "id": "G04",
+      "aliases": [
+        "apex-matching"
+      ],
+      "uses": [
+        "G01"
+      ],
+      "status": "reported",
+      "source": "G04",
+      "locator": "Verdict and §1",
+      "hypotheses": "Two endpoint matchings on the cycle of three intersecting projective pairs. Prescribe transport on each regular segment.",
+      "statement": "A mismatch obstructs global preservation of the star versus triangle distinction. The source exhibits polynomial dynamics with separation smaller than every power of depth. A finite-order separation bound and a through-apex act both require extra premises.",
+      "evidence": {
+        "blob": "67e6d65ef6a18107c6bd5e46f9826feba7566e7a",
+        "commit": "78cc9c69eaba7d1d61f6d39f283bf2037586ce49",
+        "path": "new/apex-intrinsic/README.md"
+      }
+    },
+    {
+      "id": "K06",
+      "aliases": [
+        "silent-pair"
+      ],
+      "uses": [
+        "F22",
+        "K05"
+      ],
+      "status": "reported",
+      "source": "K06",
+      "locator": "§1.1 and two acquisition contracts",
+      "hypotheses": "Finite roles with symmetric zero-diagonal binary comparison table. Current-role turns and one fixed scalar tap. Separately permit ordered pair braids.",
+      "statement": "The first service targets observable futures, with offline size compilation. The stronger service learns the full table with one answer per unordered pair. Replacement between commands can preserve both records, so neither establishes individual continuity.",
+      "evidence": {
+        "blob": "10baac0d9effea80c4c93e66d7ce051cb93aa47b",
+        "commit": "7d0803f78d890c0866d0a17b9c0162e46bd82922",
+        "path": "new/cold-start/Proof.md"
+      }
+    },
+    {
+      "id": "K07",
+      "aliases": [
+        "continuation-CT"
+      ],
+      "uses": [
+        "K06",
+        "S01"
+      ],
+      "status": "reported",
+      "source": "K07",
+      "locator": "CT2–CT4 and Proof §1.2",
+      "hypotheses": "A fixed grade return. Compare command and tap addresses tied to slots with those tied to incoming roles.",
+      "statement": "The automorphisms used to identify matchings must preserve the service's addressed tests. Token erasure applies to the scalar projected evaluator. Signed, trace and literal-identity tests add observations.",
+      "evidence": {
+        "blob": "770f4f34cec1e219d19ff8b1d03abc1f411ce6f5",
+        "commit": "7d38eda279c3640ef6e23567fee118f00a62fa43",
+        "path": "new/continuation/LEDGER.md"
+      }
+    },
+    {
+      "id": "H01",
+      "aliases": [
+        "first-error"
+      ],
+      "uses": [
+        "F15",
+        "F22"
+      ],
+      "status": "conditional",
+      "source": "H01",
+      "locator": "Model and proof obligation",
+      "hypotheses": "Known start, specified deterministic path and prefix, a cut after each opportunity, exact first-error reporting and any required accepted successor class.",
+      "statement": "Conflicting next answers must have disjoint observation sets at that prefix. Otherwise the shared prefix and observation collide. Conversely decode the answer and required successor on each image and induct. A late distinction cannot repair the missed deadline.",
+      "evidence": {
+        "blob": "6111b399caffd627f7d5cb2a044a41fed7862bb4",
+        "commit": "3d2b077294c46a07552092cd005253d56f445cdb",
+        "path": "new/correspondences/16/Proof.md"
+      }
+    },
+    {
+      "id": "H02",
+      "aliases": [
+        "deterministic-frame"
+      ],
+      "uses": [
+        "F15"
+      ],
+      "status": "reported",
+      "source": "H02",
+      "locator": "Contract, Theorem 1",
+      "hypotheses": "One hidden unordered orthonormal basis in a public binary dot chart of rank r. Completed trilinear scalar queries for one fixed product, at most T corruptions including repeats.",
+      "statement": "The source gives a deterministic uniform polynomial algorithm using O((r²+T)(1+log(2+r)/(1+abs(log((T+1)/r²))))) worst-case calls. The overlap return protects against corrupted prefixes. The bound excludes silence and changing products.",
+      "evidence": {
+        "blob": "45663758d32993c773bc7cc102885a483d528803",
+        "commit": "906b027e0ab2a9d23849a20e2f9049f567698cbd",
+        "path": "new/deterministic-acquisition/Algorithm.md"
+      }
+    },
+    {
+      "id": "H03",
+      "aliases": [
+        "six-bin-calibration"
+      ],
+      "uses": [
+        "F15"
+      ],
+      "status": "reported",
+      "source": "H03",
+      "locator": "A calibration that succeeds in the wrong coordinates",
+      "hypotheses": "Six-bin path law, ten independent launches, tap counts 3,2,3,2. Placement and preparation map unknown. Only differences released.",
+      "statement": "The reported 100 scalars permit 32 ordered placements. The extra third tap at tick four for launch 02 gives 15/256 and leaves 012 and reflected 432. Candidate 013 gives 1/64. A known preparation promise changes the ambiguity.",
+      "evidence": {
+        "blob": "6ecf3d66247576a0f02c2aaf5684697cc4af24ca",
+        "commit": "1de3bbdb966de3ddeae707baa2409192584df6bf",
+        "path": "new/dynamical-grounding/README.md"
+      }
+    },
+    {
+      "id": "H04",
+      "aliases": [
+        "aggregate-turn"
+      ],
+      "uses": [
+        "P02",
+        "F15"
+      ],
+      "status": "conditional",
+      "source": "H04",
+      "locator": "§1",
+      "hypotheses": "Separated binary space, invertible alternating B, elementary basis F. Aggregate by XOR of all site differences on identical copies of x.",
+      "statement": "Summing v_i times B(v_i,x) gives L=FFᵀB. Right multiplication of F by an orthogonal matrix preserves L. A competing basis must separately meet the positive generation promise. Spanning alone does not establish it.",
+      "evidence": {
+        "blob": "632b397259d55fdb3271f8313e0812221e4e8b97",
+        "commit": "2e806f80c737fadbe5e996ffe7695914e4a476c0",
+        "path": "new/elementary-action/Action.md"
+      }
+    },
+    {
+      "id": "X01",
+      "aliases": [
+        "endpoint-amplitude"
+      ],
+      "uses": [
+        "F15"
+      ],
+      "status": "reported",
+      "source": "X01",
+      "locator": "Opening and dictionary",
+      "hypotheses": "Centered rectangle endpoint model, side N, matching size j, endpoint-only correlation and the stated low-degree approximation.",
+      "statement": "The source places the amplitude transition at 1.604301090316496√N. Its conditional circuit argument covers a restricted class. The matching norm estimate alone gives no unrestricted hardness statement.",
+      "evidence": {
+        "blob": "f36da18ba7cc1fca69d2aaf3a31365298e951a29",
+        "commit": "a7402301342978c36ee6fc815b5619374eb77fa6",
+        "path": "new/paper-frontier/04/README.md"
+      }
+    },
+    {
+      "id": "X02",
+      "aliases": [
+        "endpoint-transfer"
+      ],
+      "uses": [
+        "X01"
+      ],
+      "status": "open",
+      "source": "X02",
+      "locator": "Result and claim ledger X7–X8",
+      "hypotheses": "Same threshold scale, joint zero-outside-minor transfer on centered tensors. Distinguish one circuit from uniform high-degree control.",
+      "statement": "The reported constant circuit cosine tends to 0.704997… at threshold. The worst-case RMS loss grows as exp((0.55225434…+o(1))N) at the interior peak. Unrestricted hardness above threshold remains open.",
+      "evidence": {
+        "blob": "6f079371ef7e01c08abf3e433fd3fd41440b5746",
+        "commit": "8c95d95bc14fc9c6fee22a826e8e57540a87ff93",
+        "path": "new/paper-frontier/06/README.md"
+      }
+    },
+    {
+      "id": "H05",
+      "aliases": [
+        "rational-folds"
+      ],
+      "uses": [
+        "F24"
+      ],
+      "status": "reported",
+      "source": "H05",
+      "locator": "Opening and THEOREM",
+      "hypotheses": "Original six primes, integer ratio height minimized at the peak of the specified strict ten-read construction.",
+      "statement": "The reported minimum 114841 falls to 449 with arbitrary outside odd primes and inverse leaves. Those extra operations change the feasible set. A least label count does not minimize this height.",
+      "evidence": {
+        "blob": "c2ac2b2169af8564e6189900290f3b346b06b79a",
+        "commit": "4a31d20d19b1b2e3157da74bcbd092e6478b5cb5",
+        "path": "new/field-acquisition/README.md"
+      }
+    },
+    {
+      "id": "H06",
+      "aliases": [
+        "signed-deadline"
+      ],
+      "uses": [
+        "F22"
+      ],
+      "status": "reported",
+      "source": "deadline",
+      "locator": "Horizon seven",
+      "hypotheses": "Ten ternary readings on the stated 4320 signed states, supplied actors and uniform mean turn count. Equality at mean 398/135.",
+      "statement": "The first four turn populations are 4320,4320,2080,1152. Turns five and six sum to 864 with 576 to 640 paying for five and none for seven. The sum 12736 gives the stated mean. The sixth population is positive even at the largest fifth population.",
+      "evidence": {
+        "blob": "476181ffcf5157b36789061b8f38156c05653a5a",
+        "commit": "4345eb0d72ae2cc003f3b0ee25310af34ecaeeeb",
+        "path": "new/discovery-expend/RAW.md"
+      }
+    },
+    {
+      "id": "H07",
+      "aliases": [
+        "forced-join"
+      ],
+      "uses": [
+        "K06"
+      ],
+      "status": "reported",
+      "source": "H07",
+      "locator": "FJ2, Proof §1.3",
+      "hypotheses": "Connected component under the ledger's positive recipes and substitution rule, equality of recipes retained.",
+      "statement": "Preservation or total collapse holds componentwise. A final positive pair rules out a past collapse only with this rule. A positive observation alone cannot forbid replacing a bearer.",
+      "evidence": {
+        "blob": "3187d5f8fb4ee9c0162850dd9cc54a739d80c97e",
+        "commit": "b1f7e2ec392e21466b259a851f48f22c0c52b80d",
+        "path": "new/forced-joins/LEDGER.md"
+      }
+    },
+    {
+      "id": "X03",
+      "aliases": [
+        "Papers-24"
+      ],
+      "uses": [
+        "C29",
+        "F15"
+      ],
+      "status": "reported",
+      "source": "X03",
+      "locator": "Delayed acquisition row, Delayed.md",
+      "hypotheses": "Twelve calls with certain grade, stable bank, singleton test chosen after storage, worst-case error.",
+      "statement": "The reported coherent optimum is 1/65026 with 255 dimensions required. Immediate classical reporting gives 1/510. Delayed tests and error tolerance make this a different task from exact reconstruction of the residual pair.",
+      "evidence": {
+        "blob": "fda1e11b869137b15c436b3216dc1ac69e0a0afc",
+        "commit": "910f216c6508c1d8d893a1273adf7b690dbf852c",
+        "path": "new/paper-frontier/24/README.md"
+      }
+    },
+    {
+      "id": "H08",
+      "aliases": [
+        "encounter-refinement"
+      ],
+      "uses": [
+        "P02",
+        "S01"
+      ],
+      "status": "lean-replay",
+      "source": "H08",
+      "locator": "historical, route, transfer and signed",
+      "hypotheses": "Parent ordered signed chart, net action and normalized signed product visible. Compare actor 32 with actors 46,218,41,14,250,212,221 on 96.",
+      "statement": "The seven-hit path ends at 242 and agrees with the one-turn map on the basis. The signed numerator has coefficients 8 at 0 and 520. Dividing by the six extra square-root-of-two factors recovers the one-turn normalized product. Thus neither action nor this product determines hit count.",
+      "evidence": {
+        "blob": "7c5721c412a628d742e50c4725d1062e190f37c3",
+        "commit": "59f2bd8cb34dd9e3ff6ac54f28ef6b08d68d2fb8",
+        "path": "new/encounter-boundary/Boundary.lean"
+      }
+    },
+    {
+      "id": "H09",
+      "aliases": [
+        "cube-geometry"
+      ],
+      "uses": [
+        "H04"
+      ],
+      "status": "reported",
+      "source": "H09",
+      "locator": "Opening verdict",
+      "hypotheses": "Five common sites, selected contact network, moving quadratic reader, pure braid and mandatory restored release on eight places.",
+      "statement": "Three reported geometries agree on the service. Disclosing all one-hop turns including exclusions forces cube shape in the cube instance and leaves eight site sets. Unique isomorphism type need not select labelled residents.",
+      "evidence": {
+        "blob": "b6c1e4aae9521ec95b7f083df2c4477215b23ce6",
+        "commit": "205315ff8f069cc7f62ba44630e46e5d85cb8e47",
+        "path": "new/geometry-identifiability/README.md"
+      }
+    },
+    {
+      "id": "M01",
+      "aliases": [
+        "electrical-contract"
+      ],
+      "uses": [
+        "P02"
+      ],
+      "status": "physical-model",
+      "source": "driver",
+      "locator": "What follows from the copper",
+      "hypotheses": "Specified Gerber and drill interpretation, healthy shunts and relays, arbitrary two-bit destination throws. Check static connectivity and both read banks.",
+      "statement": "The stated 25728 cases count control configurations with repeats. Connectivity and a Rust turn table do not certify timing, source faults, a fabricated board or an actual occurrence.",
+      "evidence": {
+        "blob": "f64c430f1d0503cd4b3d37294e134b7119c3189b",
+        "commit": "73fd9f6972ea44f7c7232a5bbee6f8a3658020a4",
+        "path": "new/multiscale-learning/06/ELECTRICAL.md"
+      }
+    },
+    {
+      "id": "H10",
+      "aliases": [
+        "network-squares"
+      ],
+      "uses": [
+        "R02",
+        "Q01"
+      ],
+      "status": "conditional",
+      "source": "H10",
+      "locator": "Which end meets and Do the local squares close",
+      "hypotheses": "Connected graph, fixed root identification, invertible edge identifications and a common endpoint convention.",
+      "statement": "Transport along a spanning tree fixes every vertex. Each chord must agree with the induced transport. Necessity follows by composition and sufficiency by checking all remaining edges. Three binary flips on a triangle each pass locally and jointly reverse the root.",
+      "evidence": {
+        "blob": "f8b9e7a6c61f07e1349aa13675357ba25f2d335b",
+        "commit": "2f48b453b4edbb04413d2e150b329df182f49ff0",
+        "path": "new/network-holonomy/Bridges.md"
+      }
+    },
+    {
+      "id": "H11",
+      "aliases": [
+        "noisy-frame"
+      ],
+      "uses": [
+        "H02"
+      ],
+      "status": "reported",
+      "source": "H11",
+      "locator": "Moment of commitment and Results",
+      "hypotheses": "One committed reusable frame, free scalar choices, T globally damaged responses, randomized acquisition.",
+      "statement": "The source gives expected O(r²+T) calls. A source allowed to select after seeing operands need not realize a single installed frame. The expectation cannot replace the deterministic worst-case guarantee in H02.",
+      "evidence": {
+        "blob": "cffd7df9372b8cd777fa60c0b7deb9935922c9d6",
+        "commit": "4b1e1e26273c38be3e051f0f6b493ca8972523ed",
+        "path": "new/noisy-acquisition/README.md"
+      }
+    },
+    {
+      "id": "H12",
+      "aliases": [
+        "switched-handles"
+      ],
+      "uses": [
+        "P02",
+        "K05"
+      ],
+      "status": "conditional",
+      "source": "H12",
+      "locator": "Contract and exact test",
+      "hypotheses": "Same launch, either shared or independent handles, ordinary turns, visible addressed old and new values, no mirror writes.",
+      "statement": "Transcripts agree iff every maximal run preceding a switch returns to launch. At a switch the untouched replica is still at launch, so any deviation is observed. A closing run restores the induction invariant. The final unswitched run has no return obligation.",
+      "evidence": {
+        "blob": "f3e0f529ca4281bfaa116dd27e2ef2c679ac6287",
+        "commit": "150b92eb19b4992ca7ecbb65a1ac513e51357989",
+        "path": "new/blueprint-obligation36/cover/COVER.md"
+      }
+    },
+    {
+      "id": "H13",
+      "aliases": [
+        "five-port-law"
+      ],
+      "uses": [
+        "H09"
+      ],
+      "status": "reported",
+      "source": "H13",
+      "locator": "Opening obstruction",
+      "hypotheses": "Common comparison and production law, live response, exchanged pair and updates that sense and write through the five supplied ports.",
+      "statement": "The two reported nonisomorphic geometries agree even for nonlinear processing of these readings. A shape selector based on that record would violate F15. The complete locality menu in H09 discloses additional exclusions.",
+      "evidence": {
+        "blob": "dc5b91f6aec61ec92c57475395aab4c68408da06",
+        "commit": "6e20066f17a1100b3145adb66fe0b80022305eda",
+        "path": "new/operational-geometry/README.md"
+      }
+    },
+    {
+      "id": "H14",
+      "aliases": [
+        "PairFold-taps"
+      ],
+      "uses": [
+        "H03"
+      ],
+      "status": "reported",
+      "source": "H14",
+      "locator": "Decision and proof table",
+      "hypotheses": "Six bins, four mandatory ticks, three fixed cuts, freely negotiated locations. Maximize the minimum singular value.",
+      "statement": "The reported optimizer is 023 / 02 / 023 / 23. For installed 012 changing the final 01 to 12 improves conditioning. This objective assumes selectable addresses and cannot infer the hidden calibration in H03.",
+      "evidence": {
+        "blob": "d306241ea6426059bb9007e7cd63ca1f5fb7be4f",
+        "commit": "5e321d414edfab3c9485c40e4e714b1594592055",
+        "path": "new/paper-frontier/07-walk/README.md"
+      }
+    },
+    {
+      "id": "H15",
+      "aliases": [
+        "real-controller"
+      ],
+      "uses": [
+        "R02"
+      ],
+      "status": "reported",
+      "source": "H15",
+      "locator": "Opening and Eight.md",
+      "hypotheses": "Real orthogonal controller for all six charts with one action per transition, inverse reversal and negative square return on every input.",
+      "statement": "The reported sharp real dimension is eight already requiring more than four on charge zero. The signed construction supplies both charges. A square condition on one state alone would weaken the lower-bound hypothesis.",
+      "evidence": {
+        "blob": "8d6ffd9ccd31620c20d8dc2bdd3595049ee77da8",
+        "commit": "32f1c7e786895c5ba296b742963f89bc3bff7778",
+        "path": "new/paper-frontier/21/README.md"
+      }
+    },
+    {
+      "id": "H16",
+      "aliases": [
+        "PairFold-cancellation"
+      ],
+      "uses": [
+        "H14"
+      ],
+      "status": "reported",
+      "source": "H16",
+      "locator": "Opening and exponent rule",
+      "hypotheses": "Fixed atom count, original installed left cuts, exact continuous read count, independent binary trials, waits of order n² permitted.",
+      "statement": "The reported powers of n in trial cost are twelve for three atoms and sixteen for four. The source stops the explicit cancellation calculation at four. This is a sampling price with a changed deadline.",
+      "evidence": {
+        "blob": "c23a2a6afa0c3503998f69ff8236ee0891662ffe",
+        "commit": "eab1758a1b502b39b4dc5149404ce096115be01c",
+        "path": "new/paper-frontier/08/README.md"
+      }
+    },
+    {
+      "id": "M02",
+      "aliases": [
+        "closed-performer"
+      ],
+      "uses": [
+        "A04"
+      ],
+      "status": "conditional",
+      "source": "M02",
+      "locator": "§1",
+      "hypotheses": "One repeated linear isometry, preserved sharp inputs a,b, sharp XOR answer, finite private space M of unchanged dimension. No other output.",
+      "statement": "Each input sector factors as the fixed data and answer times a map U_ab of M. Inner products are preserved within that sector. Equal finite dimensions make each U_ab unitary. No equality across sectors follows. A discarded system breaks this inference.",
+      "evidence": {
+        "blob": "0709e288546202d34dbcbb86ebc29f7734523302",
+        "commit": "8efad42c590300bace8d34329f004fb8d9d4a124",
+        "path": "new/correspondences/24/Closed.md"
+      }
+    },
+    {
+      "id": "M03",
+      "aliases": [
+        "loaded-turns"
+      ],
+      "uses": [
+        "C25",
+        "A07"
+      ],
+      "status": "physical-model",
+      "source": "protected-quantum",
+      "locator": "Raw mode and continuation.py",
+      "hypotheses": "Specified circuit register allocation, clean auxiliaries, data positions 24 through 27, permitted loaded turns.",
+      "statement": "The two-branch proposal uses 28 ions. Its continuation reserves a clean additional site at position 28. A reusable circuit must restore its promised inputs. The design supplies no experimental execution record.",
+      "evidence": {
+        "blob": "41c5fc052dd87f030b316fb88375bc822c2cc323",
+        "commit": "03e2c2557798a53a9752c952459ec48ace935b97",
+        "path": "new/protected-realization/device/CONTINUATION.md"
+      }
+    },
+    {
+      "id": "H18",
+      "aliases": [
+        "return-wiring"
+      ],
+      "uses": [
+        "H04",
+        "H12"
+      ],
+      "status": "reported",
+      "source": "H18",
+      "locator": "Complementary launches",
+      "hypotheses": "Two qualified reciprocal phases with the same transfer, fixed XOR wiring and accessible live contributions.",
+      "statement": "Complementary launch responses can force equal forward and return profiles under the source panel. Individual identity additionally needs persistent unique representatives or an actual identity test. Equal profiles cannot exclude indistinguishable substitutes.",
+      "evidence": {
+        "blob": "6f58720d4baeee2f4767bbc09f86b2eb05a20947",
+        "commit": "6f95c3d986176a3e70dc7fa84e260a01eb521373",
+        "path": "new/reuse-rigidity/README.md"
+      }
+    },
+    {
+      "id": "H19",
+      "aliases": [
+        "simultaneous-residence"
+      ],
+      "uses": [
+        "H04"
+      ],
+      "status": "conditional",
+      "source": "shared-evidence",
+      "locator": "D1",
+      "hypotheses": "Even rank above four, nonzero w, binary dot product g with characteristic vector u. Require four pairwise B-positive columns in one orthonormal frame summing to w.",
+      "statement": "Require even w distinct from u and odd p with g(p,w)=B(p,w)=1. On the common kernel of g against u,p,w and B against p,w both restrictions must be nonzero. Pick a outside both radicals, then b pairing to one under both. The other columns are p+w+a, p+w+b and p+w+a+b. Completion uses the nonalternating complement criterion in D1.",
+      "evidence": {
+        "blob": "c8f8c3f202323f008a8f615fe00df2f3a468f1ed",
+        "commit": "cf2eac38bae8aa5ce4afc9d37e02a7310ed98fb9",
+        "path": "new/shared-evidence/Contact.md"
+      }
+    },
+    {
+      "id": "H20",
+      "aliases": [
+        "site-binding"
+      ],
+      "uses": [
+        "H13",
+        "H18"
+      ],
+      "status": "conditional",
+      "source": "H20",
+      "locator": "§1",
+      "hypotheses": "World includes actual connections, permitted substitutions, selected frame, cuts and release policy. Only released R is available.",
+      "statement": "Apply F15 independently to value, changed occurrence, elementary membership and pinned graph shape. Duplicating a bearer and allowing substitution at equal released values breaks occurrence recovery without changing value recovery. This countermodel requires substitution to be admissible.",
+      "evidence": {
+        "blob": "35b10a595a1d9c68ff0e5a65e88eb2a0980012b0",
+        "commit": "91eb665ace07d58bde5d238b1f445ea17c336891",
+        "path": "new/site-binding/Binding.md"
+      }
+    },
+    {
+      "id": "H21",
+      "aliases": [
+        "source-continuity"
+      ],
+      "uses": [
+        "H20"
+      ],
+      "status": "reported",
+      "source": "H21",
+      "locator": "SC1 and SC2",
+      "hypotheses": "One positive plane with possible bearer assignments. Separately extend by the stated silent pair and synchronized braid.",
+      "statement": "Two effective implementations can agree on every ordered grade. The extended example has six reachable classes and the three-phase record loses one parity bit. Supplying silent storage changes the admitted cases.",
+      "evidence": {
+        "blob": "ffa0bc3fc2d32055855b21ac1260486b8d341263",
+        "commit": "3301c195d42ec1182eed06be04000df275b70c92",
+        "path": "new/source-continuity/LEDGER.md"
+      }
+    },
+    {
+      "id": "H22",
+      "aliases": [
+        "turn-closure"
+      ],
+      "uses": [
+        "H07"
+      ],
+      "status": "reported",
+      "source": "H22",
+      "locator": "TC1–TC3",
+      "hypotheses": "Joint substitution and the ledger's fixed-leaf terms. Prescribe one table and a nonzero coefficient response.",
+      "statement": "The compiler charges one turn per possible pair for this selector. The general product reconstruction retains the stated ternary affine and duplicate exceptions. Dropping functionality does not remove the joint substitution hypothesis.",
+      "evidence": {
+        "blob": "52c0386d5f5e79c4ac22afbe9fec98f776595133",
+        "commit": "01cb11a561de9da01ace41bfe89e7c2062d081c5",
+        "path": "new/turn-closure/LEDGER.md"
+      }
+    },
+    {
+      "id": "M04",
+      "aliases": [
+        "integer-passivity"
+      ],
+      "uses": [
+        "P02"
+      ],
+      "status": "conditional",
+      "source": "M04",
+      "locator": "§1, first equivalence",
+      "hypotheses": "Even charged path, finite fermion occupation representation, score A=dΓ(H) with no zero modes. No positive gain from any integer insertion or removal.",
+      "statement": "Homogeneous quadratic gains extend the sign to rational and then real packets. Mode gains E(1−p) and −Ep force positive score modes full and negative modes empty. Commuting tests leave one joint line. Without removal the full state passes, without insertion the empty one passes. Edit resistance is supplied.",
+      "evidence": {
+        "blob": "eb140c11ade68d8025a127582ca994e24a801716",
+        "commit": "7b299b75973a481971bf53de8850fd20e050277d",
+        "path": "new/vacuum-continuum/selection/PASSIVITY.md"
+      }
+    },
+    {
+      "id": "C30",
+      "aliases": [
+        "Core-XXX"
+      ],
+      "uses": [
+        "C29",
+        "U01"
+      ],
+      "status": "finite-acquisition",
+      "source": "C30",
+      "locator": "Panel and deletion witnesses",
+      "hypotheses": "One stable full pair of 119-bit alternating residues. Each common grade returns two full vectors. Use the agreed-sign charged menu with maximum of standalone chart prices.",
+      "statement": "Fourteen settings suffice. Thirteen leave at least two bits per chart. Of 18304 candidates the tariff-six span has rank twelve, so 92 is optimal with the exhibited panel. This prices selection only.",
+      "evidence": {
+        "blob": "b3be71fb75b6a3bf059c00ae61cbd77d40e1c76b",
+        "commit": "ea5460784431c84698c8910cd62d141d6bac1727",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/OPTIMAL-CHARGED-CENTER-ACQUISITION.md"
+      }
+    },
+    {
+      "id": "C31",
+      "aliases": [
+        "Core-XXXI"
+      ],
+      "uses": [
+        "C29",
+        "C30"
+      ],
+      "status": "finite-acquisition",
+      "source": "C31",
+      "locator": "Common isotropic argument and pair oracle",
+      "hypotheses": "Exact identification with a coherent shared arbitrary low input, clean XOR into both response registers, known processing free.",
+      "statement": "Eight queries are necessary and sufficient by simultaneous isotropy and the full-rank character obstruction. The host replay checks small enumerations and the fixed witnesses. Coherent input availability is a premise.",
+      "evidence": {
+        "blob": "c141f142511e8ebec672ed9c45f1e8d15c92f7ba",
+        "commit": "ea5460784431c84698c8910cd62d141d6bac1727",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/COHERENT-SHARED-INPUT-ACQUISITION-8.md"
+      }
+    },
+    {
+      "id": "C32",
+      "aliases": [
+        "Core-XXXII"
+      ],
+      "uses": [
+        "C31",
+        "F09"
+      ],
+      "status": "finite-acquisition",
+      "source": "C32",
+      "locator": "Phase averaging and echo",
+      "hypotheses": "Fixed unknown independent input phases, one source, forward requests. Separately allow the true adjoint, clean copying of basis responses and fresh work.",
+      "statement": "Exact identification requires fourteen forward calls. Compute, copy and apply the actual adjoint to clear phases at two invocations per clean call. Repetition can double a nuisance phase.",
+      "evidence": {
+        "blob": "177b52fdbe1bba64249f890cba3e37d081481a3f",
+        "commit": "ea5460784431c84698c8910cd62d141d6bac1727",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/PHASE-REFERENCE-AND-COHERENT-CENTER-ORACLE.md"
+      }
+    },
+    {
+      "id": "C33",
+      "aliases": [
+        "Core-XXXIII"
+      ],
+      "uses": [
+        "C31",
+        "C32"
+      ],
+      "status": "finite-acquisition",
+      "source": "C33",
+      "locator": "Graph obstruction and catalogue bound",
+      "hypotheses": "Clean coherent vector calls restricted to the sixteen installed basis types. For the separate counting bound allow a larger selectable set.",
+      "statement": "The obstruction across all four character shifts gives fourteen calls. Forty-three omitted pairs still work. At least 409 input types are necessary for eight calls under the separate menu bound. Sufficiency does not follow from size.",
+      "evidence": {
+        "blob": "42251ea1d0f98b712278f10027880dc05bbffa41",
+        "commit": "ea5460784431c84698c8910cd62d141d6bac1727",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/RESTRICTED-NATIVE-MENU-QUERY-COMPLEXITY.md"
+      }
+    },
+    {
+      "id": "C34",
+      "aliases": [
+        "Core-XXXIV"
+      ],
+      "uses": [
+        "C29",
+        "P02"
+      ],
+      "status": "finite-carry",
+      "source": "C34",
+      "locator": "Carry law and cost proof",
+      "hypotheses": "Charged axis s in the hyperbolic chart, comparison covector L with support size h equal to that of s. Set e to one for identical supports, zero otherwise. Free binary linear work and one shared product layer.",
+      "statement": "Minimum h−1−e+floor((h−1)/2) products. Differences span h−1−e dimensions killed on projection by L. The remaining form has twice the stated floor as rank. Elimination attains both parts. Sixteen maps cost 142 products per chart.",
+      "evidence": {
+        "blob": "2c784ed0c7be6d8e1f3ee7e03ac7a047cfb13d3b",
+        "commit": "ea5460784431c84698c8910cd62d141d6bac1727",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/MOD-FOUR-CARRY-NONLINEAR-COMPILER.md"
+      }
+    },
+    {
+      "id": "C35",
+      "aliases": [
+        "Core-XXXV"
+      ],
+      "uses": [
+        "C34"
+      ],
+      "status": "finite-carry",
+      "source": "C35",
+      "locator": "§§1–3 and core36 fixtures",
+      "hypotheses": "Shared original low input, two independent chart highs, one product layer for both output families. Separately prepare grades (1,2), (192,8) and fresh 48.",
+      "statement": "Across the sixteen axes the sum of minima is between 241 and 255. Axes 2,3,8,11 meet their lower bounds. Three grade turns write 58 for true and 48 otherwise, restoring both operands. An arbitrary output preload changes that contract.",
+      "evidence": {
+        "blob": "0b0bf6f0a41b65f7c99534bc0b04ba63d087c07d",
+        "commit": "ea5460784431c84698c8910cd62d141d6bac1727",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/JOINT-CARRY-AND-NATIVE-PRODUCT.md"
+      }
+    },
+    {
+      "id": "C36",
+      "aliases": [
+        "Core-XXXVI"
+      ],
+      "uses": [
+        "C35",
+        "A08"
+      ],
+      "status": "finite-signed",
+      "source": "C36",
+      "locator": "§§1–4 and core37 fixtures",
+      "hypotheses": "Ordered skew-word sign convention, signed inverse quarters, calibrated positive grade 1 and addressed operands. Initialize at 48.",
+      "statement": "Six quarters increment the trit 48,49,58 exactly on a true product. The first write cancels unknown operand signs. After three increments the relative sign change is the XOR of the second and third operand parities. A grade-only record can therefore lose one bit.",
+      "evidence": {
+        "blob": "48bd1f2f7ef7babc865a51dc0400e5f0c10ff912",
+        "commit": "603536988ea037805b24171f42bbd5e41a85f7bd",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/SIGNED-NATIVE-PRODUCT-AND-TRIT-MEMORY.md"
+      }
+    },
+    {
+      "id": "C37",
+      "aliases": [
+        "Core-XXXVII"
+      ],
+      "uses": [
+        "C36",
+        "K03"
+      ],
+      "status": "finite-signed",
+      "source": "C37",
+      "locator": "§§1–3 and core38 fixtures",
+      "hypotheses": "Initialized distinct addressable slots, (48,49) encoding, known signed catalogue from eight productions, true inverses, fixed schedule, scratch and separate one constant.",
+      "statement": "Three length-three transports are shortest within the 88-grade common supply. NAND costs at most 21 attempts. Clean computation of N gates with m copied outputs costs at most 42N+18m after preparation. Fixed local truth tables give the reverse Boolean simulation.",
+      "evidence": {
+        "blob": "b1f9f191e6e4a266c1348a97be058edb568b41d3",
+        "commit": "8cb5bec875bb20b30e8f8a2ec1abb307a3e0d5d0",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/NATIVE-SIGN-CLEAN-BOOLEAN-COMPILER.md"
+      }
+    },
+    {
+      "id": "C38",
+      "aliases": [
+        "Core-XXXVIII"
+      ],
+      "uses": [
+        "C30",
+        "C31",
+        "C33",
+        "C37"
+      ],
+      "status": "finite-acquisition",
+      "source": "C38",
+      "locator": "Installation and hyperplane theorems",
+      "hypotheses": "Allow the span of all identical placements plus r independent differing placements modulo it. For coherent sufficiency allow every superposition in that span with clean phase.",
+      "statement": "The 1920 common placements span rank twelve. For r from zero to three the displayed installations leave 12,6,2,0 joint bits invisible. The third gives the hyperplane orthogonal to 63. A simultaneous isotropic plane containing that covector gives eight clean queries.",
+      "evidence": {
+        "blob": "44886187e1f6407dfb7fdf65fbcdb145ba293bae",
+        "commit": "8cb5bec875bb20b30e8f8a2ec1abb307a3e0d5d0",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/MINIMAL-CHART-PLACEMENT-AND-COHERENT-HYPERPLANE.md"
+      }
+    },
+    {
+      "id": "U02",
+      "aliases": [
+        "signed-occupation"
+      ],
+      "uses": [
+        "C32",
+        "C38"
+      ],
+      "status": "conditional",
+      "source": "U02",
+      "locator": "Proof steps 1–5 and hyperplane construction",
+      "hypotheses": "Independent stable arbitrary phases by low input, coherent choice of forward, actual adjoint or idle, same pair. Full input or any synthesizable hyperplane.",
+      "statement": "Fourteen calls are necessary and sufficient for exact identification. Averaging groups terms by signed occupation. Projecting away unmatched inputs bounds the surviving ranks, missing a character below fourteen. On a hyperplane one more covector pairing to one in both inverse forms gives the matching panel.",
+      "evidence": {
+        "blob": "9170f036f8059230b05b696efda8b12b6949d790",
+        "commit": "d458379c3c9c620e3b6c0eec6956df2810012f6e",
+        "path": "canonical/MIXED.md"
+      }
+    },
+    {
+      "id": "U03",
+      "aliases": [
+        "signed-carry-oracle"
+      ],
+      "uses": [
+        "C34",
+        "C35",
+        "C36",
+        "C37"
+      ],
+      "status": "finite-signed",
+      "source": "U03",
+      "locator": "Transfer table and four-step proof",
+      "hypotheses": "123 addressed roles, fixed calibrated basis actors, true inverse, encoded low and high inputs, preloaded answers, three prepared temporaries and a prescribed axis.",
+      "statement": "Both carriers implement clean XOR of both chart outputs with signs restored. Signed R transfer tolerates unknown product sign. Across all sixteen axes the R schedules cost 141426 in E and 148286 in U. No physical inverse or scheduling law is inferred.",
+      "evidence": {
+        "blob": "3b0170969ec31f49baeffbeeb6bd00d3698eabeb",
+        "commit": "d458379c3c9c620e3b6c0eec6956df2810012f6e",
+        "path": "canonical/SLOTS.md"
+      }
+    },
+    {
+      "id": "U04",
+      "aliases": [
+        "persistent-oracle"
+      ],
+      "uses": [
+        "U02",
+        "U03",
+        "A07"
+      ],
+      "status": "open",
+      "source": "U03",
+      "locator": "Costs and scope",
+      "hypotheses": "A live source implementing an unknown chronological lift word. Demand the XXXI oracle on the repaired XXXVIII hyperplane, including relative phases and reusable private state.",
+      "statement": "Construct or obstruct the calibrated coherent interface from actual source access. A phase on just one input leaves every basis report unchanged. Reusing a symbolic permutation alone cannot rule out this countermodel.",
+      "evidence": {
+        "blob": "3b0170969ec31f49baeffbeeb6bd00d3698eabeb",
+        "commit": "d458379c3c9c620e3b6c0eec6956df2810012f6e",
+        "path": "canonical/SLOTS.md"
+      }
+    },
+    {
+      "id": "K08",
+      "aliases": [
+        "all-panels"
+      ],
+      "uses": [
+        "K01",
+        "F15"
+      ],
+      "status": "lean-panel",
+      "source": "K08",
+      "locator": "not_in_P_iff_all_panels and separation_iff_opposite_pair",
+      "hypotheses": "Binary questions over BitString, reconstructed collision score and the archived ClassP definitions. Add NP-completeness only for the separation equivalence.",
+      "statement": "Outside P iff every finite panel of P questions admits an opposite-labelled collision. A separating panel supplies finite support and closure. Inside P the singleton panel of the target suffices.",
+      "evidence": {
+        "blob": "f88758e8ca2896b1b56a11a425eee7964432ac33",
+        "commit": "c3ed7036b6bb3d22e1719d94298d2c375dfec43c",
+        "path": "new/fork-beal/standard/AllPanels.lean"
+      }
+    },
+    {
+      "id": "N05",
+      "aliases": [
+        "certificate-replay"
+      ],
+      "uses": [
+        "K08",
+        "N04"
+      ],
+      "status": "lean-panel",
+      "source": "N05",
+      "locator": "certify and the pinned panel replay",
+      "hypotheses": "Locked Rust build with stand-in Space and receipt, reconstructed PanelReplay and re-exported StandardReplay in Lean 4.36.0.",
+      "statement": "Seven conformance tests pass and the five generated certificates match the archived bytes. Closure also certifies. These claims concern the reconstructed imports and the generated instances.",
+      "evidence": {
+        "blob": "b489b86b19ee6429012ad56f4b819f59bec1ccc7",
+        "commit": "6dce6abc1ec704c05616afd2e24ae27e0dc4fa9a",
+        "path": "canonical/tools/certify.py"
+      }
+    },
+    {
+      "id": "N06",
+      "aliases": [
+        "batched-controller"
+      ],
+      "uses": [
+        "F15",
+        "N04"
+      ],
+      "status": "finite-rust",
+      "source": "N06",
+      "locator": "r2542 and final covers query",
+      "hypotheses": "The explicit 8192-case source, 15 input columns and 2823 total reads built by pointwise XOR and AND. Batch evaluation followed by full-case comparison.",
+      "statement": "r0 fails to cover r2542. Rows 0 and 28 witness a collision and two answer labels suffice to repair it. Row batches preserve all reads by induction. Global covers must run after reassembly.",
+      "evidence": {
+        "blob": "b0b85fd11d0ed060ae7efc2b709f9c188efb4e78",
+        "commit": "7678482988278b5fe3caa4ec567aa2c4b29379af",
+        "path": "new/blueprint-reciprocal32/native/Controller.obl"
+      }
+    },
+    {
+      "id": "L03",
+      "aliases": [
+        "lasting-meaning"
+      ],
+      "uses": [
+        "P02"
+      ],
+      "status": "conditional",
+      "source": "L03",
+      "locator": "lasting_iff and no_act_makes_lasting",
+      "hypotheses": "n formal binary generators and an alternating comparison matrix A. Allow every generator as actor and positive products.",
+      "statement": "Exactly ker A is fixed by all acts, of dimension n−rank A. A hit product u+v cannot lie there since B(u,u+v)=1. Kernel sums need not be reachable as a single product.",
+      "evidence": {
+        "blob": "6a0b25f95124beac95022966e88ce73fe8281d28",
+        "commit": "f2e93d08d3e3d1eb831cec294b1d3391ffa53377",
+        "path": "new/what-lasts/README.md"
+      }
+    },
+    {
+      "id": "I01",
+      "aliases": [
+        "profile-kernel"
+      ],
+      "uses": [
+        "L03",
+        "F22"
+      ],
+      "status": "lean-replay",
+      "source": "I01",
+      "locator": "Hidden and kernel_iff",
+      "hypotheses": "Connected spanning seed family admitting a finite exhaustive list. R is the radical and H its translations preserving the positive closure.",
+      "statement": "A difference d from identity is realized with invisible image iff d is linear, vanishes on R and has image in H. A radical-valued difference need not be a single produced grade.",
+      "evidence": {
+        "blob": "64e9d804b77cd27398ed47dfa91ca165d34401b2",
+        "commit": "4f8f4ffb5fa5bacd963b6026e313eb6ec48e1205",
+        "path": "new/integration/Kernel.lean"
+      }
+    },
+    {
+      "id": "I02",
+      "aliases": [
+        "hit-reader"
+      ],
+      "uses": [
+        "I01"
+      ],
+      "status": "lean-replay",
+      "source": "I02",
+      "locator": "accounting and readout_iff",
+      "hypotheses": "Connected spanning family with a positive edge. L additive to binary values. Count L of each actor on its hits by XOR.",
+      "statement": "The count telescopes to L of start XOR L of finish. The action on profiles determines it exactly iff L vanishes on H. The readout equivalence does not require the exhaustive list in I01.",
+      "evidence": {
+        "blob": "0e60fe9f4ef62d7e75e89825bcc697eac08b36b2",
+        "commit": "4f8f4ffb5fa5bacd963b6026e313eb6ec48e1205",
+        "path": "new/integration/Readout.lean"
+      }
+    },
+    {
+      "id": "I03",
+      "aliases": [
+        "oriented-sum"
+      ],
+      "uses": [
+        "I02"
+      ],
+      "status": "lean-replay",
+      "source": "I03",
+      "locator": "transfer and pair",
+      "hypotheses": "Two finite event lists with equal reports in the oriented model.",
+      "statement": "Their center differences and leaf differences sum to zero. This equation alone does not fix the two components separately.",
+      "evidence": {
+        "blob": "443e27a3b4d124eb23f2cc8b099b7ddd000f6f69",
+        "commit": "4f8f4ffb5fa5bacd963b6026e313eb6ec48e1205",
+        "path": "new/integration/Oriented.lean"
+      }
+    },
+    {
+      "id": "I04",
+      "aliases": [
+        "star270"
+      ],
+      "uses": [
+        "I03"
+      ],
+      "status": "lean-replay",
+      "source": "I04",
+      "locator": "fails270 and outputs270 with Six.twin",
+      "hypotheses": "Use the exact star270 list and the two specified words starting the second component test at 1.",
+      "statement": "All listed first components agree but the second outputs are 35 and 19. Any readout through that list fails on this pair.",
+      "evidence": {
+        "blob": "b64ff26e6e73df310638d685b7acf6cf70d41390",
+        "commit": "4f8f4ffb5fa5bacd963b6026e313eb6ec48e1205",
+        "path": "new/integration/Star.lean"
+      }
+    },
+    {
+      "id": "I05",
+      "aliases": [
+        "active-vacuity"
+      ],
+      "uses": [
+        "F16"
+      ],
+      "status": "lean-replay",
+      "source": "I05",
+      "locator": "ObeliskRepair, original_active_impossible and computed_three_effect_trace",
+      "hypotheses": "In the original model an active action removes residual even on the universal region. The repaired signed rational model distinguishes inward, outward and pause.",
+      "statement": "The original active premise is impossible, making the decrease implication vacuous. The repaired witness has measured values 4,2,3,3. The proof on one model cannot license the other's premise.",
+      "evidence": {
+        "blob": "c00163b993b361a37ff36a67adf89c4bedd0b136",
+        "commit": "6dce6abc1ec704c05616afd2e24ae27e0dc4fa9a",
+        "path": "canonical/proofs/recheck.json"
+      }
+    },
+    {
+      "id": "I06",
+      "aliases": [
+        "continuous-gap"
+      ],
+      "uses": [
+        "I05"
+      ],
+      "status": "lean-replay",
+      "source": "I05",
+      "locator": "Certificate, gap_hasDerivAt through gap_integrableOn_Ioi",
+      "hypotheses": "Real gap q₀ exp(−kt). Assume positive k for the tail and positive q₀ for positivity.",
+      "statement": "The derivative is −k times gap. The tail tends to zero and is integrable on each right ray. This is an analytic model with a supplied real parameter.",
+      "evidence": {
+        "blob": "c00163b993b361a37ff36a67adf89c4bedd0b136",
+        "commit": "6dce6abc1ec704c05616afd2e24ae27e0dc4fa9a",
+        "path": "canonical/proofs/recheck.json"
+      }
+    },
+    {
+      "id": "I07",
+      "aliases": [
+        "path-deletion"
+      ],
+      "uses": [
+        "K05"
+      ],
+      "status": "lean-replay",
+      "source": "I05",
+      "locator": "Deletion, witness",
+      "hypotheses": "Symmetric irreflexive comparison, a successful path from p to r with no run from r back to p in the declared service.",
+      "statement": "An actual step of the given path fails Local. The witness includes the prefix and suffix runs. This is stronger than merely exhibiting some conflict elsewhere.",
+      "evidence": {
+        "blob": "c00163b993b361a37ff36a67adf89c4bedd0b136",
+        "commit": "6dce6abc1ec704c05616afd2e24ae27e0dc4fa9a",
+        "path": "canonical/proofs/recheck.json"
+      }
+    },
+    {
+      "id": "I08",
+      "aliases": [
+        "cyclic-lift"
+      ],
+      "uses": [
+        "C26",
+        "C27"
+      ],
+      "status": "finite-signed",
+      "source": "I08",
+      "locator": "run, compare HelixTail blob 938e5e2c72c5bff648f23d4ee17b5c46efa63bd8 lines 4361–4374",
+      "hypotheses": "Binary two-site symplectic grades, four signed Pauli generator images, complex unit phases mod four, one generator at a time.",
+      "statement": "Each of 720 grade maps has a signed lift of the same order from one through six. Of the 11520 sign choices 3735 fail at first grade return. This enumeration makes no simultaneous section claim.",
+      "evidence": {
+        "blob": "a5a56c450039ed299571cfcbc630960a52396bfe",
+        "commit": "6dce6abc1ec704c05616afd2e24ae27e0dc4fa9a",
+        "path": "canonical/tools/cyclic.py"
+      }
+    },
+    {
+      "id": "E02",
+      "aliases": [
+        "Ellis-107"
+      ],
+      "uses": [
+        "E01",
+        "L03"
+      ],
+      "status": "reported",
+      "source": "E02",
+      "locator": "The answer and full places",
+      "hypotheses": "A complete mutually other family in the source's cell model, with the given full-set and representation premises.",
+      "statement": "Membership records have even support and comparison is the parity of the intersection. Expanding one place to three in a new cell does not supply a unique physical adjacency.",
+      "evidence": {
+        "blob": "6a363c46a223b6741d25f87fa581f21b9ffe1292",
+        "commit": "277a99cd23dd94c9e199f125dbd52776b8701200",
+        "path": "framework-20261223/closure/where/README.md"
+      }
+    },
+    {
+      "id": "E03",
+      "aliases": [
+        "Ellis-108"
+      ],
+      "uses": [
+        "E02",
+        "O01"
+      ],
+      "status": "conditional",
+      "source": "E03",
+      "locator": "The answer",
+      "hypotheses": "Fix a family of binary facts evaluated at places. A separation costs one per changed fact.",
+      "statement": "Hamming distance on the records gives a pseudometric on places. The detour excess is twice the number of coordinates changed on both legs. It is a metric exactly when records separate places. Neither isotropy nor a Euclidean continuum follows.",
+      "evidence": {
+        "blob": "483877d2f6268a02f606ab4e4217a9bc3c3cc34e",
+        "commit": "b9d6e73654e339704e12a6fb5e7161160a8a344e",
+        "path": "framework-20261223/closure/far/README.md"
+      }
+    },
+    {
+      "id": "D04",
+      "aliases": [
+        "recount"
+      ],
+      "uses": [
+        "D01",
+        "E02"
+      ],
+      "status": "reported",
+      "source": "D04",
+      "locator": "one_link and two_places",
+      "hypotheses": "Finite two-place tables in the cited link search, with the recorded completion limits.",
+      "statement": "Fourteen of fifteen listed link recounts agree. The 3,3 share search did not finish in that run. Agreement on the other links leaves this one unresolved by this check.",
+      "evidence": {
+        "blob": "069b5ef670f7ae93b734c55b8ca984fcbd515b0e",
+        "commit": "f3aec957aec1886b4e92fe97a166265b383734a0",
+        "path": "framework-20261223/closure/recount/README.md"
+      }
+    },
+    {
+      "id": "V05",
+      "aliases": [
+        "shared-i"
+      ],
+      "uses": [
+        "N32",
+        "S01"
+      ],
+      "status": "reported",
+      "source": "V05",
+      "locator": "Review and counts",
+      "hypotheses": "Eleven signed programs, a spare real operator J squaring to minus identity and commuting with the addressed questions.",
+      "statement": "The source reports 2714 satisfied requests with either global orientation and 55 failures on dropping J. The odd-power sign read absent here can distinguish orientations.",
+      "evidence": {
+        "blob": "b4a805ce1e2dae9f3ec6385bb627296e8584c8f9",
+        "commit": "b9af7141fe8e0da57514a1e52d1509e8e598dded",
+        "path": "obl-20261223/contact/SPAREPAIR.md"
+      }
+    },
+    {
+      "id": "Q02",
+      "aliases": [
+        "token-budget"
+      ],
+      "uses": [
+        "A07",
+        "H20"
+      ],
+      "status": "physical-model",
+      "source": "Q02",
+      "locator": "Exact minimax theorem",
+      "hypotheses": "Arbitrary preparation and effect on a 16-level body and private reference with c classical blocks of dimension k in 1,2,4,8,16. Honest pass at least p. Replacement preserves the reference marginal with mutual information at most b bits.",
+      "statement": "With N=k min(16,ck) the reported minimax false pass is p times the largest u in [1/N,1] with binary relative entropy D₂(u‖1/N) at most b. For N=1 take u=1. The budget itself needs independent evidence.",
+      "evidence": {
+        "blob": "79690f907a814ac9d70cbc702b92f664ab0f0062",
+        "commit": "236c9cc40029cc090cbb85f050a9f84540c22e7e",
+        "path": "new/quaternionic-descent/TOKEN.md"
+      }
+    },
+    {
+      "id": "Q03",
+      "aliases": [
+        "hidden-anchor"
+      ],
+      "uses": [
+        "Q02"
+      ],
+      "status": "physical-model",
+      "source": "Q03",
+      "locator": "A derived anchor with one port",
+      "hypotheses": "Installed 16-level carrier, fixed unitary, total participating hidden dimension at most sixteen. Private native grade randomization yields a specified pure visible output with true probability h above 15/16.",
+      "statement": "The source forces a complement of dimension sixteen and bounds transfer into it within half diamond distance 16(1−h) of a unitary for the same hidden marginal. This test destroys the original visible payload.",
+      "evidence": {
+        "blob": "f49981542e7794d4eaff346e1b8fc3eb5eb13533",
+        "commit": "b84c4eef7eb3814eacf2364d138c9019d543bf6c",
+        "path": "new/quaternionic-descent/ANCHOR.md"
+      }
+    },
+    {
+      "id": "H23",
+      "aliases": [
+        "width-penalty"
+      ],
+      "uses": [
+        "H01",
+        "P02"
+      ],
+      "status": "reported",
+      "source": "H23",
+      "locator": "§1",
+      "hypotheses": "Public linear menu and deadlines, same sensor, worst-case placements, pointwise restoration. Compare width r to saturation at 2r−1.",
+      "statement": "The largest turn increase is r−1 at odd r≥3 and either r−2 or r at even r≥4. Admitting new placements changes the worst case. Padding a known embedding does not realize that penalty.",
+      "evidence": {
+        "blob": "e2188cb24091f553c3810871d8ac3549905fe181",
+        "commit": "64d66c44416c2962a80f2f14241051ec7bfaadcf",
+        "path": "new/field-acquisition/PENALTY.md"
+      }
+    },
+    {
+      "id": "H24",
+      "aliases": [
+        "actor-menu"
+      ],
+      "uses": [
+        "H06"
+      ],
+      "status": "reported",
+      "source": "H24",
+      "locator": "Theorem and qualifying triples",
+      "hypotheses": "Keep the signed discovery service, reader, identity demand and fixed state. Charge a unit per reading or turn, with one new actor also at unit cost.",
+      "statement": "Exactly nineteen of 112 extra actors reportedly drop the optimum from 25 to 24. All 120 together cannot beat 24. Charging construction of the extra actor changes the comparison.",
+      "evidence": {
+        "blob": "0fcb02d91e8e49409a589e8053251e5f473055b9",
+        "commit": "cdcc8ff7a7a85ff5bc1f87ab6f54ca42ae860526",
+        "path": "new/discovery-joint/MENU.md"
+      }
+    },
+    {
+      "id": "I09",
+      "aliases": [
+        "two-write-message"
+      ],
+      "uses": [
+        "A10"
+      ],
+      "status": "open",
+      "source": "I09",
+      "locator": "Opening and theorem ledger",
+      "hypotheses": "Two-write service with minimum persistent memory and unrestricted message dimension Q.",
+      "statement": "Reported bounds are 19≤Q≤64. At Q≤32 each individual slot loses all readable sharp questions. A construction or impossibility at five qubits is still needed.",
+      "evidence": {
+        "blob": "de2ae8c578b951872898dabc3e7fc96abe1da424",
+        "commit": "4f8f4ffb5fa5bacd963b6026e313eb6ec48e1205",
+        "path": "new/integration/report-34/README.md"
+      }
+    },
+    {
+      "id": "M05",
+      "aliases": [
+        "board-product"
+      ],
+      "uses": [
+        "P02",
+        "M01",
+        "C35"
+      ],
+      "status": "conditional",
+      "source": "M05",
+      "locator": "Comparison and paid support",
+      "hypotheses": "Three grades u,v,w with x=B(u,v), y=B(u,w), t=B(v,w). Turn u on v and use raw B.",
+      "statement": "Replacing v by v+xu preserves x,y and sends t to t+xy. This writes into a comparison. For later recovery of p=xy and d=t+p all four words are needed. The code (p,d,p+d) repairs a known deletion. Received 100 is consistent with one flip from three codewords.",
+      "evidence": {
+        "blob": "79801c51a9048925feaaf30cf8b6efb2d264bb8f",
+        "commit": "e43d3a56dbab9b3667d4c10c8146d8b6fe0dfe6a",
+        "path": "new/multiscale-learning/06/THEOREM.md"
+      }
+    },
+    {
+      "id": "M06",
+      "aliases": [
+        "six-contacts"
+      ],
+      "uses": [
+        "M02",
+        "C36"
+      ],
+      "status": "physical-model",
+      "source": "M06",
+      "locator": "Six, Five and Source",
+      "hypotheses": "Stationary closed hidden qubit, signed pair gates and measurements, fresh paired ancillas, feedback and heralding before touching payload on failure.",
+      "statement": "The source gives six necessary and sufficient contacts per universally sound trial, success 1/17 independent of memory and at most 70 contacts in expectation by early rejection. This compares a different resource from six signed quarters.",
+      "evidence": {
+        "blob": "c62b13f5f9f5b97f7d827fe353e52400bdc12c6a",
+        "commit": "9eca16ac13b479956596329833822e3af921158d",
+        "path": "new/correspondences/25/README.md"
+      }
+    },
+    {
+      "id": "H25",
+      "aliases": [
+        "triangle-sheets"
+      ],
+      "uses": [
+        "H15"
+      ],
+      "status": "reported",
+      "source": "H25",
+      "locator": "Theorem 22.1",
+      "hypotheses": "Active charge-zero arena of 1195 commissioned pairs, negative square return as maps, positive finite dimension, reversible linear maps in characteristic other than two.",
+      "statement": "The reported dimension is divisible by four, with even Jordan block counts for each size and matching negative eigenvalues on linked triangles. Endpoint equality without the map sign allows scalar identities.",
+      "evidence": {
+        "blob": "feb9bcd3f3f45d6ecb5bc64953198685616cadb0",
+        "commit": "45d3e0b11c94eedf3f4a1bf50b74d235b630e026",
+        "path": "new/paper-frontier/22/Sheets.md"
+      }
+    },
+    {
+      "id": "H26",
+      "aliases": [
+        "four-or-eight"
+      ],
+      "uses": [
+        "H25",
+        "H15"
+      ],
+      "status": "open",
+      "source": "H26",
+      "locator": "Opening, Complex and Alternating",
+      "hypotheses": "Drop orthogonality but retain the active signed map requirements over the reals.",
+      "statement": "Eight is achievable and four remains open. Complex orthogonal dimension four is excluded in the source. An unrestricted linear controller need not preserve a positive inner product.",
+      "evidence": {
+        "blob": "4aaf81d6625828a6ed9a3ee0b0555013d85b502a",
+        "commit": "2d3a0f555d45c6325e09cc6af9446ece7567040a",
+        "path": "new/paper-frontier/22/README.md"
+      }
+    },
+    {
+      "id": "H27",
+      "aliases": [
+        "odd-grid"
+      ],
+      "uses": [
+        "A14"
+      ],
+      "status": "reported",
+      "source": "H27",
+      "locator": "Theorem and §1",
+      "hypotheses": "Passive grid n=2m+1≥3, order k=n+1−t with 0≤t≤m and sᵢ=(gcd(2i+1,n)−1)/2.",
+      "statement": "The shortfall from n+k(n−1) is bounded by the sum over 0≤i<m of max(0,sᵢ−t). At primes every sᵢ vanishes, giving the maximal staircase on this range.",
+      "evidence": {
+        "blob": "65e2401955a4a0746bedec748ef75fba77893d5e",
+        "commit": "35c52cc6a1a3683c49d8b24bd98bdab3fa15fbc7",
+        "path": "new/track-t/passive/PREFIX.md"
+      }
+    },
+    {
+      "id": "H28",
+      "aliases": [
+        "tower"
+      ],
+      "uses": [
+        "H27"
+      ],
+      "status": "reported",
+      "source": "H28",
+      "locator": "Theorem and tower.py",
+      "hypotheses": "Same passive grid at n=p^a for fixed odd prime p.",
+      "statement": "Maximal growth is reported through n+1−t(p) with t independent of a. For 3,5,7,11,13,17,19 the finite certificates use t=2. These constants do not settle every intermediate rank.",
+      "evidence": {
+        "blob": "d5dbb2f6a120bf1073b9ae4033e7a2d0c2af6378",
+        "commit": "0c413b745298848ec08b7a92a9e7cbf4223b3b13",
+        "path": "new/track-t/passive/TOWER.md"
+      }
+    },
+    {
+      "id": "A15",
+      "aliases": [
+        "first-mover"
+      ],
+      "uses": [
+        "A12"
+      ],
+      "status": "conditional",
+      "source": "A15",
+      "locator": "Opening diagnostic",
+      "hypotheses": "Binary diagnostic f additive on actual positive products. A total order has an earliest act with f=1.",
+      "statement": "This act cannot have two earlier positive parents, since exactly one parent would already read one. Nonempty finite support suffices. Total order alone allows infinite descent.",
+      "evidence": {
+        "blob": "7e984ab2ab951efda7395ad1588a04b0116d5529",
+        "commit": "479904b6f2ffff877f056d3c17cc427059ed5bdd",
+        "path": "new/act-identity/READERS.md"
+      }
+    },
+    {
+      "id": "A16",
+      "aliases": [
+        "installed-successor"
+      ],
+      "uses": [
+        "A07",
+        "D02"
+      ],
+      "status": "reported",
+      "source": "A16",
+      "locator": "§1 and construction",
+      "hypotheses": "Specified dynamic local stations with effective contacts on common or separate residents. Allow arbitrary silent offers.",
+      "statement": "A unique effective successor on a common resident does not force progress. Indefinite silent offers can follow one hit. Distinguishing separate residents by continuing effective moves therefore requires an engagement premise.",
+      "evidence": {
+        "blob": "733c74ba81938f6d05263c059ffa75fc61ffa8e8",
+        "commit": "7678482988278b5fe3caa4ec567aa2c4b29379af",
+        "path": "new/blueprint-installed37/REPORT-37.md"
+      }
+    },
+    {
+      "id": "A17",
+      "aliases": [
+        "whole-change"
+      ],
+      "uses": [
+        "A12",
+        "E03",
+        "C36"
+      ],
+      "status": "conditional",
+      "source": "A17",
+      "locator": "The result in three readings",
+      "hypotheses": "A separated binary profile space and complete linear comparison panel. Ask if a third distinct grade can preserve every comparison on which two endpoints agree.",
+      "statement": "In the quotient by the endpoint difference the proposed intermediate differs from both. A separating linear functional descends there and pulls back to a probe equal at the endpoints and different in between. The result allows implementations with intermediate states.",
+      "evidence": {
+        "blob": "c72c34f0f125d00d4b2a46a16e1db208e460acc8",
+        "commit": "f2ed104814e688e6263467f8389e148dd897cde7",
+        "path": "new/whole-change/README.md"
+      }
+    },
+    {
+      "id": "N07",
+      "aliases": [
+        "pruned-decoder"
+      ],
+      "uses": [
+        "F17",
+        "N32"
+      ],
+      "status": "lean-replay",
+      "source": "N07",
+      "locator": "full_empty, prune and correct",
+      "hypotheses": "Arbitrary finite read list, Boolean answers, a present input row, and every row agreeing on the chosen reads has the same answer.",
+      "statement": "An empty subtree computes false. Omitting it preserves the original multiplexer function for all inputs. At a covered present row the decoder returns its answer.",
+      "evidence": {
+        "blob": "868a47f1f1ac82b09deba9ba9a567e521f411d23",
+        "commit": "df013a21a352b3b93d6098cbbb0c1d093335dc01",
+        "path": "canonical/proofs/SparseDecoder.lean"
+      }
+    },
+    {
+      "id": "N08",
+      "aliases": [
+        "center-synthesis"
+      ],
+      "uses": [
+        "N07",
+        "N04"
+      ],
+      "status": "finite-rust",
+      "source": "N08",
+      "locator": "compile_rows, center and controls",
+      "hypotheses": "The two 120-row center banks, four requested output bits each, 224 read columns. Charge distinct shared XOR and AND gates.",
+      "statement": "Both compilations use 867 gates each. All twelve native checks passed. A contradictory duplicate row is rejected. The compiler runs externally.",
+      "evidence": {
+        "blob": "64a0a74363dcd936a68e217fb9a3b35926c6a3ab",
+        "commit": "df013a21a352b3b93d6098cbbb0c1d093335dc01",
+        "path": "canonical/tools/sparse.py"
+      }
+    },
+    {
+      "id": "U05",
+      "aliases": [
+        "common-words"
+      ],
+      "uses": [
+        "C29",
+        "C30",
+        "U02"
+      ],
+      "status": "finite-rust",
+      "source": "U05",
+      "locator": "Joint basis and native reconstruction",
+      "hypotheses": "The actual repaired mod-four lifts, both grade returns, and the shared basis. Read both complete response vectors at the specified fourteen settings.",
+      "statement": "Common chronological words of length at most 94 span all 238 allowed coordinates. The response equations reconstruct both upper triangles. Every coordinate varies at the identity grade. The native program checks the zero case and this basis.",
+      "evidence": {
+        "blob": "2ea13729995486c5d279f3a44808f81e166068fb",
+        "commit": "198b2e35564876d7e778f97eb365906a791347af",
+        "path": "canonical/SYNCHRONIZED.md"
+      }
+    },
+    {
+      "id": "U06",
+      "aliases": [
+        "compiled-return"
+      ],
+      "uses": [
+        "U03",
+        "U05"
+      ],
+      "status": "finite-signed",
+      "source": "U05",
+      "locator": "Computing those observations",
+      "hypotheses": "Given the returning word, signed cells, two zeroed work banks, calibrated references, preloaded answers, query and true inverse.",
+      "statement": "Alternating work banks and undoing all work after transfer computes both response vectors by XOR while restoring signs. The two seed paths pass full signed simulation in E and U. Knowing the word is extra access.",
+      "evidence": {
+        "blob": "2ea13729995486c5d279f3a44808f81e166068fb",
+        "commit": "198b2e35564876d7e778f97eb365906a791347af",
+        "path": "canonical/SYNCHRONIZED.md"
+      }
+    },
+    {
+      "id": "I10",
+      "aliases": [
+        "word-recovery"
+      ],
+      "uses": [
+        "P02"
+      ],
+      "status": "lean-replay",
+      "source": "I10",
+      "locator": "Identity 2955ede3472ecd22e72f2222115e3aa35a2460be, comparison and recovery",
+      "hypotheses": "An additive module over the specified binary field and alternating bilinear B. A finite list of turns acts in written order.",
+      "statement": "The word preserves B on pairs and its reverse recovers the input. This is an unsigned claim.",
+      "evidence": {
+        "blob": "2b8402467f204d5420ccd375341d6c1cbb0e5ad5",
+        "commit": "198b2e35564876d7e778f97eb365906a791347af",
+        "path": "canonical/proofs/extended.json"
+      }
+    },
+    {
+      "id": "I11",
+      "aliases": [
+        "orbit-mass"
+      ],
+      "uses": [
+        "I10"
+      ],
+      "status": "lean-replay",
+      "source": "I10",
+      "locator": "Identity, orbit",
+      "hypotheses": "Nonnegative summable real weights with sum one, invariant under each permitted turn. The starting weight is positive.",
+      "statement": "The reachable orbit of that start is finite. Dropping positivity on the orbit removes this mass bound.",
+      "evidence": {
+        "blob": "2b8402467f204d5420ccd375341d6c1cbb0e5ad5",
+        "commit": "198b2e35564876d7e778f97eb365906a791347af",
+        "path": "canonical/proofs/extended.json"
+      }
+    },
+    {
+      "id": "I12",
+      "aliases": [
+        "score-recovery"
+      ],
+      "uses": [
+        "P02"
+      ],
+      "status": "lean-replay",
+      "source": "I10",
+      "locator": "Closure cb8a829ecc923476aaaea31a3e5a10bb2ecb3510, from_scores",
+      "hypotheses": "F and G are endomorphisms of the same row r. The scores of FZ, FFZ and GZ are respectively ±2, −1 and 0 in the specified signed table.",
+      "statement": "The row is (true,true), its refinement has NoPreferred, F is AroundX and the compiled word is AroundZ. The paired observation is injective.",
+      "evidence": {
+        "blob": "2b8402467f204d5420ccd375341d6c1cbb0e5ad5",
+        "commit": "198b2e35564876d7e778f97eb365906a791347af",
+        "path": "canonical/proofs/extended.json"
+      }
+    },
+    {
+      "id": "I13",
+      "aliases": [
+        "conjugate-phase"
+      ],
+      "uses": [
+        "I12",
+        "U04"
+      ],
+      "status": "lean-replay",
+      "source": "I10",
+      "locator": "Transport 0673c6f017c71431bb8673a683dce299a0d2fdef, physical_ambiguity and fixed_phase_family",
+      "hypotheses": "An indexed family of Link values, the declared signed tests and real phase comparison, with a nonempty index for the negative witness.",
+      "statement": "Simultaneously taking opposites preserves both records. Comparison determines the phase family up to that reversal. A constant family at the example link changes the signed imaginary determinant.",
+      "evidence": {
+        "blob": "2b8402467f204d5420ccd375341d6c1cbb0e5ad5",
+        "commit": "198b2e35564876d7e778f97eb365906a791347af",
+        "path": "canonical/proofs/extended.json"
+      }
+    },
+    {
+      "id": "I14",
+      "aliases": [
+        "integral-corners"
+      ],
+      "uses": [
+        "F17"
+      ],
+      "status": "lean-replay",
+      "source": "I14",
+      "locator": "corners_top and finite_generation, original blob 747752d0fe3ac897a9d99edbda5e85105e7f3692",
+      "hypotheses": "The specified integer repetition quotient Read z on four-component bags, with the recurrence of Cover. Use the reduction version of Names.",
+      "statement": "Images of the sixteen binary masks including the empty one span the quotient over the integers. This is an upper bound on generators. One proof step uses explicit congruence.",
+      "evidence": {
+        "blob": "d4ecabd8d2ef7d22a7145a0be1c97b2c009dacd7",
+        "commit": "198b2e35564876d7e778f97eb365906a791347af",
+        "path": "canonical/proofs/Sixteen.lean"
+      }
+    },
+    {
+      "id": "C39",
+      "aliases": [
+        "Core-XXXIX"
+      ],
+      "uses": [
+        "C38",
+        "C31",
+        "C32"
+      ],
+      "status": "finite-acquisition",
+      "source": "C39",
+      "locator": "Universal constructive proof and core39-direct-menu.js",
+      "hypotheses": "Direct coherent selection among the 12160 eligible labels perpendicular to 15, with a clean shared read oracle.",
+      "statement": "A common isotropic four-space containing 15 has an annihilator spanned by twelve eligible labels for each character pair. Twelve calls suffice. The finite replay samples 1024 pairs. C40 improves the upper bound.",
+      "evidence": {
+        "blob": "4516b5c2613405c47cc9b9cc64cdf3d44dbcd79e",
+        "commit": "db41bf2f934db3c3b08a1a94af84eaf10092d2cb",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/DIRECT-CHARGED-MENU-ACQUISITION-12.md"
+      }
+    },
+    {
+      "id": "C40",
+      "aliases": [
+        "Core-XL"
+      ],
+      "uses": [
+        "C39"
+      ],
+      "status": "finite-acquisition",
+      "source": "C40",
+      "locator": "Constructive all-character proof and core40-eleven.js",
+      "hypotheses": "The same clean direct menu and eligibility radical H as C39.",
+      "statement": "Extending common isotropy to dimension five gives an eleven-space. A missing functional there would force a seven-space into a six-dimensional orthogonal complement or miss a charged coset. The optimum is between eight and eleven. Replay samples 2048 pairs.",
+      "evidence": {
+        "blob": "e4f6c9322a41a410056127218bbf005e11619ae6",
+        "commit": "db41bf2f934db3c3b08a1a94af84eaf10092d2cb",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/ELEVEN-DIRECT-CHARGED-CALLS.md"
+      }
+    },
+    {
+      "id": "C41",
+      "aliases": [
+        "Core-XLI"
+      ],
+      "uses": [
+        "C40",
+        "E03",
+        "A17"
+      ],
+      "status": "finite-acquisition",
+      "source": "C41",
+      "locator": "Interval classification and core41-charged-metric.js",
+      "hypotheses": "Count changed facts equally on the full catalogue and its 15 and 63 hyperplane menus, quotienting invisible profiles.",
+      "statement": "Nontrivial geodesic displacement pairs number 4, 2 and 4 respectively. The least positive detours are 4096, 3840 and 2048. For all generated comparisons A17 instead forbids an intermediate.",
+      "evidence": {
+        "blob": "cfea4cc3243b1e6717ddcf8429a068df0414e189",
+        "commit": "db41bf2f934db3c3b08a1a94af84eaf10092d2cb",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/CHARGED-COMPARISON-METRIC-AND-INDIVISIBILITY.md"
+      }
+    },
+    {
+      "id": "C42",
+      "aliases": [
+        "Core-XLII"
+      ],
+      "uses": [
+        "C41",
+        "C29",
+        "C13"
+      ],
+      "status": "finite-acquisition",
+      "source": "C42",
+      "locator": "Sections 1–3 and core42-markov-isometry.js",
+      "hypotheses": "Charged transvections on dual profiles with invisible subspace K, and the three menus of C41 in that order.",
+      "statement": "Descent holds precisely when s annihilates K or its contact functional belongs to K. Isometric spans have ranks 12,13,11 and leave 12,6,20 joint residue bits invisible. Respectively 3,2,4 additional non-isometric directions are necessary and attainable.",
+      "evidence": {
+        "blob": "524cbd70abe4f0d58a85208eaa84931bf9513dab",
+        "commit": "db41bf2f934db3c3b08a1a94af84eaf10092d2cb",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/MARKOV-ISOMETRY-AND-FORCED-GEOMETRIC-CHANGE.md"
+      }
+    },
+    {
+      "id": "C43",
+      "aliases": [
+        "Core-XLIII"
+      ],
+      "uses": [
+        "C42",
+        "C16",
+        "F09"
+      ],
+      "status": "finite-acquisition",
+      "source": "C43",
+      "locator": "Two-act formula and core43-return-holonomy.js",
+      "hypotheses": "For z equal to 15 or 63 take v inverse to z under the pairing, and the displayed isometric s and s+v. Restrict to profiles annihilating v.",
+      "statement": "The composite adds (u·s)z. It returns the expression and flips the hidden bit on half the returned profiles, independent of section. Under the added coherent lift and normalized hidden trace the compression defect projects onto cross-subclass coherence.",
+      "evidence": {
+        "blob": "a209afba2227a01cc5655ee6e8c8bbb7c6572f89",
+        "commit": "db41bf2f934db3c3b08a1a94af84eaf10092d2cb",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/MARKOV-RETURN-AND-QUATERNIONIC-REFERENCE-HOLONOMY.md"
+      }
+    },
+    {
+      "id": "C44",
+      "aliases": [
+        "Core-XLIV"
+      ],
+      "uses": [
+        "C43"
+      ],
+      "status": "finite-acquisition",
+      "source": "C44",
+      "locator": "Quadratic law and core44-phase-control.js",
+      "hypotheses": "Only pairs of individually isometric charged axes in the 15 and 63 repairs. Count pairs of attempts.",
+      "statement": "The control action is additive on W modulo v, giving 4096 and 1024 elements. A nonzero charged control needs one pair, a nonzero neutral one needs two. Half of the first group differs internally between charts away from return.",
+      "evidence": {
+        "blob": "c9ce94de9258644d20a9373bd1393bec4e3aa57c",
+        "commit": "db41bf2f934db3c3b08a1a94af84eaf10092d2cb",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/QUADRATIC-RETURN-CHARACTER-COMPILER.md"
+      }
+    },
+    {
+      "id": "C45",
+      "aliases": [
+        "Core-XLV"
+      ],
+      "uses": [
+        "C44"
+      ],
+      "status": "finite-acquisition",
+      "source": "C45",
+      "locator": "Convolution and core45-complete-characters.js",
+      "hypotheses": "Drop individual isometry and retain actual signed eligibility and Markov descent. To interpret phases supply a coherent label permutation and an X-odd reference.",
+      "statement": "At most two pairs generate all 16384 returned characters per repair. Off the returned sector 12288 or 15360 controls can disagree visibly between charts. The family does not supply mixing.",
+      "evidence": {
+        "blob": "92a779c83cac8c1b87062659f63edc16c70d58a6",
+        "commit": "db41bf2f934db3c3b08a1a94af84eaf10092d2cb",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/COMPLETE-RETURNED-EXPRESSION-CHARACTERS.md"
+      }
+    },
+    {
+      "id": "C46",
+      "aliases": [
+        "Core-XLVI"
+      ],
+      "uses": [
+        "C45",
+        "Q03"
+      ],
+      "status": "physical-model",
+      "source": "C46",
+      "locator": "Spectrum and rank bound, core46-anchor-calibration.js",
+      "hypotheses": "Known flat d=2^k state, 1≤k≤14, uniform private character choice, independent isolated reference with X-even mass α, independent hidden storage m≤d, unitary and rank-one reset test.",
+      "statement": "The mixture is α times the flat projector plus (1−α)I/d. The sharp success cap is α+(1−α)m/d. At m≤d−1 it is 1−(1−α)/d. Phase randomization alone fixes computational basis states.",
+      "evidence": {
+        "blob": "1534c10a89b30f456898d64e8c7ff04e8fb3921f",
+        "commit": "db41bf2f934db3c3b08a1a94af84eaf10092d2cb",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/PRIVATE-ENTROPY-AND-INDEPENDENT-STORAGE-ANCHOR.md"
+      }
+    },
+    {
+      "id": "C47",
+      "aliases": [
+        "Core-XLVII"
+      ],
+      "uses": [
+        "C45",
+        "C46"
+      ],
+      "status": "finite-acquisition",
+      "source": "C47",
+      "locator": "Sections 1–4 and core47-affine-duality.js",
+      "hypotheses": "Supply a neutral partner w with B(v,w)=1. Encode x perpendicular to v and w as w+x+Q(x)v.",
+      "statement": "The same paired words translate every neutral payload by its quotient label. A common complementary functional has zero candidates at 15 and 1024 common neutral partners at 63. A coherent intertwiner for the fixed characters needs flat Walsh magnitudes.",
+      "evidence": {
+        "blob": "fa1ab1c889052d7424ecb684e57d71f965a7da5d",
+        "commit": "db41bf2f934db3c3b08a1a94af84eaf10092d2cb",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/NATIVE-AFFINE-TRANSLATION-AND-PHASE-DUALITY.md"
+      }
+    },
+    {
+      "id": "C48",
+      "aliases": [
+        "Core-XLVIII"
+      ],
+      "uses": [
+        "C47",
+        "C42"
+      ],
+      "status": "finite-acquisition",
+      "source": "C48",
+      "locator": "Square-zero obstruction and core48-common-canonical-bank.js",
+      "hypotheses": "Common linear translation and normalized phase comparison labels with the same nonsingular cross matrix in both charts. Coherent readout is an extra premise.",
+      "statement": "The difference endomorphism squares to zero and has rank two or four. The largest common pair count is twelve or ten respectively. Eligible labels attain both.",
+      "evidence": {
+        "blob": "ab7b645911cc4f03b5adecb0f911e263c129b7b0",
+        "commit": "db41bf2f934db3c3b08a1a94af84eaf10092d2cb",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/SHARP-COMMON-PHASE-TRANSLATION-BANK.md"
+      }
+    },
+    {
+      "id": "U07",
+      "aliases": [
+        "chart-repair"
+      ],
+      "uses": [
+        "C48"
+      ],
+      "status": "finite-rust",
+      "source": "U07",
+      "locator": "Necessity, direct realization and remap.py",
+      "hypotheses": "Known chart, full common translation basis, directly eligible ordered comparison bank, common invertible cross matrix. Count addresses allowed to change with chart.",
+      "statement": "Exactly two changes at 15 and four at 63 achieve all fourteen coordinates with a fixed linear decoder. Requiring an identity raw cross matrix and directly eligible translations needs at least one more.",
+      "evidence": {
+        "blob": "418d0fb65ff4e9a419985f013147eec28a8fe4b4",
+        "commit": "198b2e35564876d7e778f97eb365906a791347af",
+        "path": "canonical/REMAP.md"
+      }
+    },
+    {
+      "id": "E04",
+      "aliases": [
+        "Ellis-558"
+      ],
+      "uses": [
+        "E03"
+      ],
+      "status": "lean-replay",
+      "source": "E04",
+      "locator": "pairs_have_two_sides, both_charges and it_writes",
+      "hypotheses": "Intersection parity on finite sets. The writing fixture uses the given subsets of seven points.",
+      "statement": "Two disjoint two-point sets do not hit each other. Their union has size four. In the fixture it hits three disjoint pairs and each tell set hits exactly its indexed pair.",
+      "evidence": {
+        "blob": "9f87481329b83461f31009ba3ca2c6596da873f8",
+        "commit": "f2b192be668cde2f5475de1b3341c2349a4cbaef",
+        "path": "framework-20261223/checks/Writer.lean"
+      }
+    },
+    {
+      "id": "E05",
+      "aliases": [
+        "Ellis-562"
+      ],
+      "uses": [
+        "E04"
+      ],
+      "status": "lean-replay",
+      "source": "E05",
+      "locator": "light_splits, not_apart and tied",
+      "hypotheses": "Finite real matrix G with transpose Gᵀ. Assume GᵀGw = q and Gᵀl = q.",
+      "statement": "The residual l−Gw lies in the kernel of Gᵀ and its squared norm adds to that of Gw. A factored complex two-input response has vanishing two-by-two minors. No law for moving charges follows.",
+      "evidence": {
+        "blob": "904c512161ad4d62ffd9713879ec8fe9f10e538b",
+        "commit": "f2b192be668cde2f5475de1b3341c2349a4cbaef",
+        "path": "framework-20261223/checks/BothAtOnce.lean"
+      }
+    },
+    {
+      "id": "E06",
+      "aliases": [
+        "Ellis-566"
+      ],
+      "uses": [
+        "E05"
+      ],
+      "status": "lean-replay",
+      "source": "E06",
+      "locator": "misses_one, misses_some, how_many and nothing_picks",
+      "hypotheses": "An observed complex amplitude is a factor of norm at most one times the product of overlaps on omitted charges. Each such overlap has norm at most r.",
+      "statement": "An omitted zero kills the amplitude. With n omissions the bound is r^n. Acts touching at most two charges need at least half the number of charges to cover them. A fixed input cannot choose equivariantly in a fixed-point-free output swap.",
+      "evidence": {
+        "blob": "39f7a2be652a0486af91bbe75fb2f19c30007949",
+        "commit": "198b2e35564876d7e778f97eb365906a791347af",
+        "path": "canonical/proofs/framework/SeesBoth.lean"
+      }
+    },
+    {
+      "id": "E07",
+      "aliases": [
+        "Ellis-570"
+      ],
+      "uses": [
+        "E06"
+      ],
+      "status": "lean-replay",
+      "source": "E07",
+      "locator": "told_stays",
+      "hypotheses": "Two initial vectors with the same prescribed subsequent driving sequence and common linear isometry in the complex inner product space.",
+      "statement": "The norm of their difference is unchanged after any finite number of rounds. A detector limited to a region need not retain access to that norm.",
+      "evidence": {
+        "blob": "b4bbb21fe690aeaa7cd5929785e9d62e0361d1be",
+        "commit": "f2b192be668cde2f5475de1b3341c2349a4cbaef",
+        "path": "framework-20261223/checks/ForGood.lean"
+      }
+    },
+    {
+      "id": "E08",
+      "aliases": [
+        "Ellis-574"
+      ],
+      "uses": [
+        "E07"
+      ],
+      "status": "lean-replay",
+      "source": "E08",
+      "locator": "only_less, stays and no_direction",
+      "hypotheses": "A common unit vector acted on by two complex linear isometries. For the inverse case use equivalences.",
+      "statement": "Absolute overlap cannot exceed its initial value one. A common isometry preserves the inner product under iteration. The bound also holds for inverses, so it does not select a time direction.",
+      "evidence": {
+        "blob": "dee978185009277004414fd2bd5f902e3963d2ae",
+        "commit": "198b2e35564876d7e778f97eb365906a791347af",
+        "path": "canonical/proofs/framework/Unwritten.lean"
+      }
+    },
+    {
+      "id": "E09",
+      "aliases": [
+        "Ellis-578"
+      ],
+      "uses": [
+        "E05"
+      ],
+      "status": "lean-replay",
+      "source": "E09",
+      "locator": "Least, bends_down and never_stronger",
+      "hypotheses": "The real function g attains the minimum of a(v)+s b(v) over states for every real s. Separately take k positive and p nonnegative.",
+      "statement": "The minimum is concave. The reciprocal 1/(k+p) is at most 1/k. A specific measured coupling is outside this implication.",
+      "evidence": {
+        "blob": "b5df3833ead0783d68c2f5d52bbc76dc8be981a5",
+        "commit": "f2b192be668cde2f5475de1b3341c2349a4cbaef",
+        "path": "framework-20261223/checks/SeenFar.lean"
+      }
+    },
+    {
+      "id": "E10",
+      "aliases": [
+        "Ellis-582"
+      ],
+      "uses": [
+        "E09"
+      ],
+      "status": "lean-replay",
+      "source": "E10",
+      "locator": "none_from_none, full_at, twice and long",
+      "hypotheses": "Assume k−b log L with b positive and L positive. For the scale estimate assume b≤1/16.",
+      "statement": "Its zero is exactly exp(k/b). Doubling k squares this length. The unit-coefficient scale exceeds 60000 under the additional bound. The logarithmic law and production of mass are separate questions.",
+      "evidence": {
+        "blob": "c794de357e676f4745d3d17dff79f36c834fbdbf",
+        "commit": "198b2e35564876d7e778f97eb365906a791347af",
+        "path": "canonical/proofs/framework/GrowsFar.lean"
+      }
     }
   ],
   "discovery": {
-    "blobs": 82786,
+    "blobs": 83967,
     "anchors": "anchors.tsv.gz",
     "imports": "imports.tsv.gz",
     "historical": "historical.tsv.gz",
-    "status": "unreviewed"
+    "status": "no automatic claim promotion",
+    "native": "bank-results.tsv.gz",
+    "disagreements": "contrasts.tsv.gz",
+    "witnesses": "witnesses.tsv.gz",
+    "exceptions": "boundaries.json",
+    "lean": "kernel.tsv.gz",
+    "archive": "reports.tsv.gz",
+    "versions": "variants.tsv.gz",
+    "proofs": "prooflogs.json",
+    "changes": "lineage.tsv.gz",
+    "references": "links.tsv.gz",
+    "past": "earlier/census.json",
+    "audit": "audit.json"
   }
 }

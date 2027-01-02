@@ -41,3 +41,35 @@ python3 -B canonical/tools/archive.py "$audit"
 ```
 
 The first command checks the exact DAG and tip inventory. The other two process large verified packages without executing them. Compare the resulting historical.json and recovery.json to the checked-in copies. Only private indexes under the Git directory retain path aliases and nested member names. Use dedicated, access-controlled storage and the repository's approved custody process for restricted records. A local index is not a publicly accessible transcript.
+
+## Rebuild the evidence ledgers
+
+Use Linux with bubblewrap, util-linux prlimit, the pinned release interpreter from [Replay](REPLAY.md), and both Lean toolchains. Review new sources and scripts before executing anything. The 4.15 probe admits only bounded sources with restricted imports and filters metaprogramming. It uses a temporary filesystem and private namespaces. This does not replace manual code review for other project builds. Retain the private log directory and toolchain paths from the formal replay.
+
+```sh
+set -e
+reg="$stage/registry"
+lean415="$(elan toolchain list | grep -q 'v4.15.0' && ELAN_TOOLCHAIN=leanprover/lean4:v4.15.0 lean --print-prefix)"
+python3 -B canonical/tools/lineage.py "$reg"
+python3 -B canonical/tools/links.py "$reg"
+python3 -B canonical/tools/variants.py "$reg"
+python3 -B canonical/tools/banks.py "$reg" --jobs 2
+python3 -B canonical/tools/retry.py "$reg"
+python3 -B canonical/tools/evidence.py "$reg"
+python3 -B canonical/tools/witnesses.py "$reg"
+python3 -B canonical/tools/boundaries.py "$reg"
+python3 -B canonical/tools/kernel.py "$lean415" "$reg" --jobs 2
+python3 -B canonical/tools/earlier.py "$lean415" "$reg"
+python3 -B canonical/tools/supplement.py "$reg"
+python3 -B canonical/tools/prooflogs.py "$reg" "$tmp/basic.log" "$tmp/extended.log" \
+  "$tmp/corners.log" "$tmp/framework.log" "$tmp/helix.log"
+python3 -B canonical/tools/audit.py "$reg"
+python3 -B canonical/tools/catalog.py "$reg"
+python3 -B canonical/tools/catalog.py "$reg" --check
+```
+
+For the published cutoff, use the replay inventory command in the preceding section instead of fetching a new candidate. Copy the published source pins, lanes, claims, historical and recovery files into that private replay directory, run census.py there, then set reg to the replay directory. Keep the local Git custody index produced with the same timestamp. A fresh partial clone may need a Git fetch of the listed blobs before a no-lazy-fetch scan. The intake staging command fetches missing current source blobs and the earlier command fetches older versions.
+
+Versioned local caches under the Git build directory store per-blob results. A fresh isolated clone forces a cold build. Resource failures may vary. Compare each differing disposition with the previous receipt and review unexpected successes as well as failures. The exception tables are deliberately scoped to this corpus. A new unclassified rejection requires investigation and a new control. Never edit a source program to make the original outcome disappear.
+
+[Evidence formats and example lookup](AUDIT.md#evidence-formats) describe the public numerical tables. Keep private logs, member lists and source windows displayed on demand out of the public registry. The [supplement](registry/supplement.json) records only aggregate checks and package digests.

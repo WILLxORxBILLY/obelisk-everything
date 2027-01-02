@@ -49,7 +49,7 @@ Use the exact Lean binary on PATH when working without elan. The chain takes sev
 |---|---|
 | finite-rust | Locked build, dictionary bijection and static-invariant tests passed. Five example results matched archived payloads after excluding the Lean field. Nine fixture verdicts ran and nine individual reversals were rejected for verdict mismatch. |
 | finite-recovered | Nine extracted snippets gave 33 accepted judgments and 33 rejected inversions. Programs 1, 5, 6 and 8 needed model headers. The extractor itself completed definitions in 5 and 6. Separately, 58 numbered programs at bc00ef2a gave 3,758 accepted and 3,758 rejected reversals. |
-| Concordance | Eight of 17 whole files passed. MovingAtlas contributed 960, PortConcordance 2,404 and the six XX, XXIII and XXV files 372. All 372 individual reversals failed. Ten isolated model blocks contributed 314 more judgments. Blocks are checked separately, without claiming cross-block execution. |
+| Concordance | Fourteen of 23 whole files passed. MovingAtlas contributed 960, PortConcordance 2,404 and the six XX, XXIII and XXV files 372. The six later product, trit and NAND fixtures added 98. All 470 individual inversions were rejected. Ten isolated model blocks contributed 314 more judgments. Blocks are checked separately, without claiming cross-block execution. |
 | Known incompatibilities | Concordance, ConeCorrespondence, MatchingContinuum, PhaseControl and SimultaneousControl contain multiple models. Six isolated blocks still fail due to scalar versus case-vector typing, four-argument enact or a 70-case mask. SplitBridge also uses four arguments. StaticCharged, StaticEntire and StaticSingular require 120, 256 and 136 cases against a 64-case truth mask. Original sources are preserved unchanged. |
 | finite-signed | Independent Python replay of XXV checked E and U, 65,536 reports each, deletion controls and signed paths. The 203-pulse result concerns this supplied compilation. |
 | finite-phase | Node replay matched XXVI fixture fields and counts, XXVII computed fields, XXVIII GL and triangle/center fields, and XXIX matrices, spans, norms and coinvariants. Expanded sign lists are not stored in the XXVI receipt. Cyclic checks include deterministic samples. Finite verification does not kernel-check the general categorical proofs. |
@@ -57,6 +57,71 @@ Use the exact Lean binary on PATH when working without elan. The chain takes sev
 | lean-chain | The independent Chain.lean passed Lean 4.15.0 with warnings as errors. All 465 printed axiom reports matched the pinned log. Across both builds the printed dependencies were limited to propext, Classical.choice and Quot.sound, with no sorryAx. A 4.36 warning-strict trial rejects the old Chain syntax including deprecated if_true. Keep the pins separate. |
 | Other statuses | Primitive and definition identify admitted semantics. Conditional means a written consequence under stated hypotheses. Reported, external-comparison and separate-model entries retain source status. Corrected or retired-rule preserves the former reading. Open entries and open equivalences are unresolved. Physical-model entries require the declared apparatus and are not hardware demonstrations. |
 
-The five full Rust conformance tests that invoke generated Lean certificates were not certified here. That path additionally imports StandardComplexity, PanelCost and Mathlib. The two Lean checks above concern the stated declarations, not a proof that the Rust binary implements them. No CI or device run was used.
+The full certificate route below passed all seven conformance tests. The five generated example certificates matched the archived bytes. The route imports a reconstructed panel module and Mathlib. The Lean checks concern particular declarations and instances. They give no general proof of compiler correctness. All builds ran locally. No device was used.
 
 The XXIX bridge added 24 native judgments with 24 individual inversions and 238 binary basis deletion controls. Its supplied matrices come from the archived signed compiler. The .obl fragments verify observability and reconstruction under explicitly supplied read tables. The original grade logic does not automatically provide a phase read.
+
+## Acquisition and signed programs
+
+Run the initial build first. The release binary is needed for the large programs. Supply new output directories to retain generated schedules.
+
+```sh
+build="$(git rev-parse --absolute-git-dir)/obelisk-build"
+(cd "$build/w/fundamental/rust" && cargo build --release --locked)
+python3 -I canonical/tools/compat.py
+python3 -I canonical/tools/acquisition.py
+python3 -B canonical/tools/installation.py
+python3 -B canonical/tools/carry.py
+python3 -B canonical/tools/joint.py
+python3 -B canonical/tools/slots.py
+work="$(mktemp -d)"
+python3 -B canonical/tools/signed.py "$work/signed"
+python3 -B canonical/tools/pathcheck.py "$work/signed"
+python3 -I canonical/tools/cyclic.py
+python3 -B canonical/tools/dialects.py
+python3 -B canonical/tools/sparse.py
+python3 -B canonical/tools/controller.py
+python3 -B canonical/tools/synchronized.py "$work/common"
+python3 -B canonical/tools/wordslots.py
+python3 -B canonical/tools/remap.py
+for script in canonical/concordance/core39-*.js canonical/concordance/core4?-*.js
+do
+  node --permission --disable-proto=throw "$script" || exit 1
+done
+```
+
+* **finite-acquisition** combines source arguments with finite host checks. The catalogue, panel ranks, deletion witnesses and 140 native judgments with 140 inversions passed. The archived XXXI and XXXII log digests equal the Git sources with **one extra trailing LF**. Their computed output fields match. No source bytes were edited to make those digests agree. XXXIII checks the restricted graph and menu bound. XXXVIII checks installation ranks and the fourteen synthesized settings in [the hyperplane proof](MIXED.md). No simulation proves the general quantum lower bound.
+* **finite-carry** uses the published matrices. The 32 separate programs checked 2,048 outputs including inverse return, on 153 separating inputs each. The sixteen joint programs checked 1,024 outputs on 169 inputs each. Reversing requests together rejected every output while preserving its evidence. Fourteen unchanged and nine adapted concordance banks together cover 5,371 source requests. The 314 separate-block requests above overlap the 1,537 adaptations.
+* **finite-signed** includes the stated signed host enumeration and separately the grade tests. The trit source checks 192 sign and input cases per chart. NAND replay rejects 124,256 short transport candidates. The signed generator writes 64 JSON arrays of chronological actor, recipient and inverse-bit triples. Indexing is zero-based. Inputs occupy 0 through 47, answers 48 through 111, temporaries 112 through 114 and references 115 through 122. The [path check](tools/pathcheck.py) expands the schedule for one input and preload per file and runs all 115 forward and 115 reverse slot comparisons in Rust. In total 14,720 comparisons and their joint inversions passed. This expansion projects away sign. The signed host calculation and [composition proof](SLOTS.md) handle sign.
+
+The [common return construction](SYNCHRONIZED.md) emits the words and Shared.obl. The signed replay counts every attempted quarter on the two seed paths per carrier. The [chart selector](REMAP.md) checks all quotient labels and runs 56 native checks with joint inversions. For the ten new Core scripts, XXXIX and XL use 1,024 and 2,048 sample pairs. XLI uses full transforms and bounds outside the exceptional subspace. XLII–XLV check finite menus, returns and control classes. XLVI tests 918 integer expressions. XLVII checks 983,040 generator actions. XLVIII checks square-zero ranks and cross pairings. The all-input proofs and conditional physical conclusions require the additional arguments in the linked sources.
+
+## Formal variants and certificates
+
+For the extended proofs use the Lean 4.36.0 binary and Mathlib at the following commit. With elan installed use the following commands in the same shell. Leave the repository checkout on the integration commit. The external Mathlib checkout is disposable.
+
+```sh
+export ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0
+tmp="$(mktemp -d)"
+mathlib="$tmp/mathlib4"
+git clone --depth 1 --branch v4.36.0 https://github.com/leanprover-community/mathlib4.git "$mathlib"
+(cd "$mathlib" && test "$(git rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842 && lake exe cache get Mathlib)
+python3 -I -B canonical/tools/certify.py "$mathlib"
+lean -DwarningAsError=true canonical/proofs/Boundary.lean
+python3 -B canonical/tools/recheck.py "$mathlib" > "$tmp/basic.log"
+python3 -B canonical/tools/recheck.py "$mathlib" --extended > "$tmp/extended.log"
+python3 -B canonical/tools/recheck.py "$mathlib" --corners > "$tmp/corners.log"
+python3 -B canonical/tools/recheck.py "$mathlib" --framework > "$tmp/framework.log"
+python3 -B canonical/tools/helix.py > "$tmp/helix.log"
+export ELAN_TOOLCHAIN=leanprover/lean4:v4.15.0
+lean -DwarningAsError=true canonical/proofs/MidnightLabels.lean
+lean -DwarningAsError=true canonical/proofs/SparseDecoder.lean
+```
+
+**lean-panel** uses the pinned [Fork Beal replay](proofs/standard/replay.py). The original PanelCost import chain was unavailable. PanelReplay independently proves the required collision statements with a binary score. The StandardComplexity source after its import line is preserved. A wrapper re-exports the reconstructed module to the certificate runner. The panel replay compiled 38 modules and printed 81 axiom reports. The example certificates and the new closure certificate passed with this dependency. Neither this substitution nor the Rust stand-in establishes equivalence to the unavailable original dependencies.
+
+**lean-replay** refers to the exact named versions in the proof tables and the separate files above. Each project builds in a fresh module namespace. The driver checks the Lean version, Mathlib commit, compiler exit and the printed axiom reports. Absence of an explicit report for a particular declaration is weaker evidence. See [the audit](AUDIT.md) for historical conflicts and the separate instrumented probe. A partial status means specific contracts have answers while the general service remains open.
+
+The four proof tables cover 178 distinct source blobs across separately versioned namespaces. The integration run reused successful modules with matching transitive inputs while repairing the dependency selection. The commands above start fresh. The [framework table](proofs/framework.json) checks four original files unchanged. Compare the other three against the original [framework checkpoint](https://github.com/WILLxORxBILLY/obelisk-everything/tree/f2b192be668cde2f5475de1b3341c2349a4cbaef/framework-20261223/checks). GrowsFar imports the relocated Kronecker module and closes a remaining arithmetic goal with ring. SeesBoth uses complex norm, the ordered product lemma and a renamed bound variable. Unwritten imports the linear isometry theorem explicitly. These ports target 4.36. They establish the statements of the ported lemmas. The larger physical readings of the framework remain distinct.
+
+[Helix](tools/helix.py) is a separate, computationally expensive experiment. The original umbrella import is reconstructed from three pinned modules. This does not reproduce the original complete project. [The independent Python enumeration](tools/cyclic.py) needs no such umbrella.
