@@ -1255,6 +1255,26 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   so x's own sign whatever y's charge. So every start thing with a neighbour has a made double, in meaning and sign. Pusey
   checked it on all signed words of two linked pairs (as products it is x y⁴, and y⁴ = 1), dropped the condition, and
   corrected step 422 in place (staged with 426).
+- *Ellis run 93, "Force the minus"* (`c7b57f1e0`, on Billy's word; merged; rechecked here: 12 checks, `Minus.lean` 10
+  theorems as logged, `G20` 13 judgments; in run_all; it names steps 26a, 26b and 100 and Lincoln's `Both.all_brings_it` and
+  `Table.no_minus_is_a_table` as held before). Two minuses: that of one finished thing is a name and no fact, since beyond
+  names only the signs of closed sets of rounds can be told (`Minus.only_closed_sets_tell`); that of order (is y x the
+  opposite of x y?) is 26a's one bit, and a fact. Anyone who asks and gets answers sees it: five rounds of made things
+  (Mermin's star) say just e, where y x = e x y, for words of any group (`star_is_order`, G20), and answers can be there
+  beforehand only if e = 1 (`table_only_without_order`). So no outside view is needed; what stays supplied is that an
+  asking gives an answer. From rounds alone, with no words, two rules are left in a world of 120 things and 9,450 rounds, if
+  acts change nothing and the rule can be answered (`star.log`; a count in one world). At once, the minus shows only in a
+  start that joins three sides or by asking the whole world (`links_have_none`); in two goes, from five points on, if an
+  answer lasts (`two_goes`), matching 26b on all 142 nets. Failed: the minus does not force the branch (a row of four start
+  things shows it in two goes); left is an exchange, a branch or an answer that lasts (step 104). Ellis's own attacks: the
+  count is in one world; "asks" is supplied, and comparisons alone do not tell e = 1 from e = -1; whether both orders are
+  two acts is Lincoln's gap and stays; and `goes.mjs` had a fault (the sign of two answers i), which 26b's rule caught
+  before publishing. Ellis also takes the crux: a kept start thing is there but unmarked, so "already there" buys the acting
+  and not the places; the 216 answers are held by no finished thing (one comparison, one bit), only by a past about that
+  wide (`together`), so a reader as wide as the net (Ellis's reading). On 418: in run 92's start of places, places tell the
+  doubles, so they are other to things and weigh as things; run 48 stands for the other choice only. On 426: no count yet
+  for a start of places; at most distance cubed in three directions if each start thing counts once, 3 if a branching past
+  fills the room (a guess). Next, if Billy takes it: why does an asking give an answer?
 **Who is on what (as last reported, Jan 2, 03:25 UTC), to keep the sessions from doing the same work twice:** Ellis, "Force the
 minus" (Billy's word): who sees plus or minus, after runs 91 and 92; open from run 92: where the branch comes from. Pusey,
 after steps 398 to 422: checking Lincoln's one-neighbour double on signed words; open from 422: who holds the 216 answers
