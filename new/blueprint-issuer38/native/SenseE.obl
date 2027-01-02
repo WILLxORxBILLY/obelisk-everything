@@ -1,0 +1,20 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [22,41,73,134,97,146,148,104]
+}
+g5 = produce(p0,p2)
+g34 = produce(p1,p5)
+g12 = produce(p2,p3)
+g68 = produce(p2,p6)
+g136 = produce(p3,p7)
+g80 = produce(p4,p6)
+g160 = produce(p5,p7)
+g69 = produce(p0,g68)
+g176 = produce(p4,g160)
+g92 = produce(g12,g80)
+g216 = produce(g136,g80)
+g94 = produce(p1,g92)
+read own = [compare(p1,p0),compare(p1,other(p0,p1)),compare(p1,other(p0,g5)),compare(p1,other(p0,g34)),compare(p1,other(p0,g69)),compare(p1,other(p0,g176)),compare(p1,other(p0,g216)),compare(p1,other(p0,g94)),compare(g5,p0),compare(g5,other(p0,p1)),compare(g5,other(p0,g5)),compare(g5,other(p0,g34)),compare(g5,other(p0,g69)),compare(g5,other(p0,g176)),compare(g5,other(p0,g216)),compare(g5,other(p0,g94)),compare(g34,p0),compare(g34,other(p0,p1)),compare(g34,other(p0,g5)),compare(g34,other(p0,g34)),compare(g34,other(p0,g69)),compare(g34,other(p0,g176)),compare(g34,other(p0,g216)),compare(g34,other(p0,g94)),compare(g69,p0),compare(g69,other(p0,p1)),compare(g69,other(p0,g5)),compare(g69,other(p0,g34)),compare(g69,other(p0,g69)),compare(g69,other(p0,g176)),compare(g69,other(p0,g216)),compare(g69,other(p0,g94)),compare(g176,p0),compare(g176,other(p0,p1)),compare(g176,other(p0,g5)),compare(g176,other(p0,g34)),compare(g176,other(p0,g69)),compare(g176,other(p0,g176)),compare(g176,other(p0,g216)),compare(g176,other(p0,g94)),compare(g216,p0),compare(g216,other(p0,p1)),compare(g216,other(p0,g5)),compare(g216,other(p0,g34)),compare(g216,other(p0,g69)),compare(g216,other(p0,g176)),compare(g216,other(p0,g216)),compare(g216,other(p0,g94)),compare(g94,p0),compare(g94,other(p0,p1)),compare(g94,other(p0,g5)),compare(g94,other(p0,g34)),compare(g94,other(p0,g69)),compare(g94,other(p0,g176)),compare(g94,other(p0,g216)),compare(g94,other(p0,g94))]
+read prev = [compare(g94,p0),compare(g94,other(p0,p1)),compare(g94,other(p0,g5)),compare(g94,other(p0,g34)),compare(g94,other(p0,g69)),compare(g94,other(p0,g176)),compare(g94,other(p0,g216)),compare(g94,other(p0,g94)),compare(p1,p0),compare(p1,other(p0,p1)),compare(p1,other(p0,g5)),compare(p1,other(p0,g34)),compare(p1,other(p0,g69)),compare(p1,other(p0,g176)),compare(p1,other(p0,g216)),compare(p1,other(p0,g94)),compare(g5,p0),compare(g5,other(p0,p1)),compare(g5,other(p0,g5)),compare(g5,other(p0,g34)),compare(g5,other(p0,g69)),compare(g5,other(p0,g176)),compare(g5,other(p0,g216)),compare(g5,other(p0,g94)),compare(g34,p0),compare(g34,other(p0,p1)),compare(g34,other(p0,g5)),compare(g34,other(p0,g34)),compare(g34,other(p0,g69)),compare(g34,other(p0,g176)),compare(g34,other(p0,g216)),compare(g34,other(p0,g94)),compare(g69,p0),compare(g69,other(p0,p1)),compare(g69,other(p0,g5)),compare(g69,other(p0,g34)),compare(g69,other(p0,g69)),compare(g69,other(p0,g176)),compare(g69,other(p0,g216)),compare(g69,other(p0,g94)),compare(g176,p0),compare(g176,other(p0,p1)),compare(g176,other(p0,g5)),compare(g176,other(p0,g34)),compare(g176,other(p0,g69)),compare(g176,other(p0,g176)),compare(g176,other(p0,g216)),compare(g176,other(p0,g94)),compare(g216,p0),compare(g216,other(p0,p1)),compare(g216,other(p0,g5)),compare(g216,other(p0,g34)),compare(g216,other(p0,g69)),compare(g216,other(p0,g176)),compare(g216,other(p0,g216)),compare(g216,other(p0,g94))]
+refute covers(own,prev)
+prove force(own,1,prev,"free")

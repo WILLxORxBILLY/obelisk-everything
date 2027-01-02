@@ -1,0 +1,32 @@
+witness form [22, 41, 73, 134, 97, 146, 148, 104] charged 120 ordered positive pairs 6720
+Actor levels [3, 10, 46, 273] unconstrained (4, (3, 3, 6, 1), 'turn(d,other(d,produce(v,turn(z,d))))') charged plane 4 (1, 3, 2, 1) other(d,produce(z,other(v,turn(d,z))))
+E launch/tag grades [1, 3, 4, 35, 68, 177, 217, 95] charged heads [2, 5, 34, 69, 176, 216, 94] setup products 12
+E probes ['p1', 'g5', 'g34', 'g69', 'g176', 'g216', 'g94'] admission quotient 8 fresh-only 2 receipt other(bit(0), change(read(0), other(other(bit(1), read(1)), bit(0))))
+E grant views 448 one-hot masks [4] hot/alarm constraints 222 forwarders [16, 18] minimum support 16
+mark levels [3, 10, 46, 273] 4 turn(v,produce(z,produce(v,other(d,z)))) (0, 0, 1, 0)
+send levels [4, 17, 107, 914, 7025] 5 produce(v,produce(z,other(v,turn(d,other(z,r))))) (0, 0, 0, 0, 1, 0, 0, 0)
+actor levels [4, 17, 107, 914] 4 turn(turn(r,other(r,produce(d,z))),d) (1, 3, 1, 3, 4, 4, 4, 1)
+carry levels [4, 17, 107, 914] 4 produce(v,turn(z,turn(d,produce(z,r)))) (0, 0, 0, 1, 0, 0, 0, 0)
+launch levels [3, 10, 46, 273] 4 other(d,produce(v,other(d,other(v,z)))) (4, 1, 4, 1)
+E cell rows 112 alarm other(bit(0), change(read(0), other(read(1), bit(0))))
+E derived neighbours (0-based) [1, 2, 3, 4, 5, 6, 0]
+E grades [1, 3, 7, 4, 39, 35, 103, 68, 245, 177, 104, 217, 134, 95, 92] hit quotient 8 five spans [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+E carry 7 term classes [(1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 1)] SSA 190 sites 13 bytes 12592
+E hits repair [5] alone [5, 6]
+E chain 877 term classes [(1, 674), (2, 151), (3, 37), (4, 10), (5, 3), (6, 1), (7, 1)] SSA 8636 sites 1155 bytes 792380
+Actor levels [3, 10, 46, 273] unconstrained (4, (3, 3, 6, 1), 'turn(d,other(d,produce(v,turn(z,d))))') charged plane 4 (1, 3, 2, 1) other(d,produce(z,other(v,turn(d,z))))
+U launch/tag grades [14, 5, 46, 142, 4, 19, 114, 230] charged heads [11, 32, 128, 10, 29, 124, 232] setup products 11
+U probes ['p2', 'p5', 'p7', 'g10', 'g29', 'g124', 'g232'] admission quotient 8 fresh-only 2 receipt other(bit(0), change(read(0), other(other(bit(1), read(1)), bit(0))))
+U grant views 448 one-hot masks [4] hot/alarm constraints 222 forwarders [16, 18] minimum support 16
+mark levels [3, 10, 46, 273] 4 turn(v,produce(z,produce(v,other(d,z)))) (0, 0, 1, 0)
+send levels [4, 17, 107, 914, 7025] 5 produce(v,produce(z,other(v,turn(d,other(z,r))))) (0, 0, 0, 0, 1, 0, 0, 0)
+actor levels [4, 17, 107, 914] 4 turn(turn(r,other(r,produce(d,z))),d) (1, 3, 1, 3, 4, 4, 4, 1)
+carry levels [4, 17, 107, 914] 4 produce(v,turn(z,turn(d,produce(z,r)))) (0, 0, 0, 1, 0, 0, 0, 0)
+launch levels [3, 10, 46, 273] 4 other(d,produce(v,other(d,other(v,z)))) (4, 1, 4, 1)
+U cell rows 112 alarm other(bit(0), change(read(0), other(read(1), bit(0))))
+U derived neighbours (0-based) [1, 2, 3, 4, 5, 6, 0]
+U grades [14, 5, 43, 46, 160, 142, 138, 4, 23, 19, 97, 114, 148, 230, 227] hit quotient 8 five spans [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+U carry 7 term classes [(1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 1)] SSA 189 sites 13 bytes 12535
+U hits repair [5] alone [5, 6]
+U chain 877 term classes [(1, 674), (2, 151), (3, 37), (4, 10), (5, 3), (6, 1), (7, 1)] SSA 8635 sites 1155 bytes 792322
+Core 90 programs 21 mutants 113

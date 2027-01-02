@@ -1,0 +1,33 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [230,217,185,118,110,157,155,103]
+}
+g5 = produce(p0,p2)
+g10 = produce(p1,p3)
+g29 = produce(p1,p4)
+g39 = produce(p3,p5)
+g80 = produce(p4,p6)
+g192 = produce(p6,p7)
+g8 = produce(p1,g5)
+g224 = produce(p5,g192)
+g119 = produce(g39,g80)
+g124 = produce(p2,g119)
+g232 = produce(g8,g224)
+case pool = [turn(other(p0,p2),other(p0,p2)),turn(other(p0,p5),other(p0,p2)),turn(other(p0,p7),other(p0,p2)),turn(other(p0,g10),other(p0,p2)),turn(other(p0,g29),other(p0,p2)),turn(other(p0,g124),other(p0,p2)),turn(other(p0,g232),other(p0,p2)),turn(other(p0,p2),other(p0,p5)),turn(other(p0,p5),other(p0,p5)),turn(other(p0,p7),other(p0,p5)),turn(other(p0,g10),other(p0,p5)),turn(other(p0,g29),other(p0,p5)),turn(other(p0,g124),other(p0,p5)),turn(other(p0,g232),other(p0,p5)),turn(other(p0,p2),other(p0,p7)),turn(other(p0,p5),other(p0,p7)),turn(other(p0,p7),other(p0,p7)),turn(other(p0,g10),other(p0,p7)),turn(other(p0,g29),other(p0,p7)),turn(other(p0,g124),other(p0,p7)),turn(other(p0,g232),other(p0,p7)),turn(other(p0,p2),other(p0,g10)),turn(other(p0,p5),other(p0,g10)),turn(other(p0,p7),other(p0,g10)),turn(other(p0,g10),other(p0,g10)),turn(other(p0,g29),other(p0,g10)),turn(other(p0,g124),other(p0,g10)),turn(other(p0,g232),other(p0,g10)),turn(other(p0,p2),other(p0,g29)),turn(other(p0,p5),other(p0,g29)),turn(other(p0,p7),other(p0,g29)),turn(other(p0,g10),other(p0,g29)),turn(other(p0,g29),other(p0,g29)),turn(other(p0,g124),other(p0,g29)),turn(other(p0,g232),other(p0,g29)),turn(other(p0,p2),other(p0,g124)),turn(other(p0,p5),other(p0,g124)),turn(other(p0,p7),other(p0,g124)),turn(other(p0,g10),other(p0,g124)),turn(other(p0,g29),other(p0,g124)),turn(other(p0,g124),other(p0,g124)),turn(other(p0,g232),other(p0,g124)),turn(other(p0,p2),other(p0,g232)),turn(other(p0,p5),other(p0,g232)),turn(other(p0,p7),other(p0,g232)),turn(other(p0,g10),other(p0,g232)),turn(other(p0,g29),other(p0,g232)),turn(other(p0,g124),other(p0,g232)),turn(other(p0,g232),other(p0,g232))]
+read positive = [compare(other(p0,p2),other(p0,p2)),compare(other(p0,p5),other(p0,p2)),compare(other(p0,p7),other(p0,p2)),compare(other(p0,g10),other(p0,p2)),compare(other(p0,g29),other(p0,p2)),compare(other(p0,g124),other(p0,p2)),compare(other(p0,g232),other(p0,p2)),compare(other(p0,p2),other(p0,p5)),compare(other(p0,p5),other(p0,p5)),compare(other(p0,p7),other(p0,p5)),compare(other(p0,g10),other(p0,p5)),compare(other(p0,g29),other(p0,p5)),compare(other(p0,g124),other(p0,p5)),compare(other(p0,g232),other(p0,p5)),compare(other(p0,p2),other(p0,p7)),compare(other(p0,p5),other(p0,p7)),compare(other(p0,p7),other(p0,p7)),compare(other(p0,g10),other(p0,p7)),compare(other(p0,g29),other(p0,p7)),compare(other(p0,g124),other(p0,p7)),compare(other(p0,g232),other(p0,p7)),compare(other(p0,p2),other(p0,g10)),compare(other(p0,p5),other(p0,g10)),compare(other(p0,p7),other(p0,g10)),compare(other(p0,g10),other(p0,g10)),compare(other(p0,g29),other(p0,g10)),compare(other(p0,g124),other(p0,g10)),compare(other(p0,g232),other(p0,g10)),compare(other(p0,p2),other(p0,g29)),compare(other(p0,p5),other(p0,g29)),compare(other(p0,p7),other(p0,g29)),compare(other(p0,g10),other(p0,g29)),compare(other(p0,g29),other(p0,g29)),compare(other(p0,g124),other(p0,g29)),compare(other(p0,g232),other(p0,g29)),compare(other(p0,p2),other(p0,g124)),compare(other(p0,p5),other(p0,g124)),compare(other(p0,p7),other(p0,g124)),compare(other(p0,g10),other(p0,g124)),compare(other(p0,g29),other(p0,g124)),compare(other(p0,g124),other(p0,g124)),compare(other(p0,g232),other(p0,g124)),compare(other(p0,p2),other(p0,g232)),compare(other(p0,p5),other(p0,g232)),compare(other(p0,p7),other(p0,g232)),compare(other(p0,g10),other(p0,g232)),compare(other(p0,g29),other(p0,g232)),compare(other(p0,g124),other(p0,g232)),compare(other(p0,g232),other(p0,g232))]
+read b0 = compare(p2,pool)
+read b1 = compare(p5,pool)
+read b2 = compare(p7,pool)
+read b3 = compare(g10,pool)
+read b4 = compare(g29,pool)
+read b5 = compare(g124,pool)
+read b6 = compare(g232,pool)
+read o0 = other(b0,change(b0,b6))
+read o1 = other(b1,change(b1,b0))
+read o2 = other(b2,change(b2,b1))
+read o3 = other(b3,change(b3,b2))
+read o4 = other(b4,change(b4,b3))
+read o5 = other(b5,change(b5,b4))
+read o6 = other(b6,change(b6,b5))
+refute covers(positive,o0)
+prove force(positive,1,o0,"free")

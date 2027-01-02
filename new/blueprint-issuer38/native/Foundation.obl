@@ -1,0 +1,40 @@
+model Foundation { case 10 }
+read r0 = [0,1,0,0,0,0,0,0,0,1]
+read r1 = [0,0,1,0,0,0,0,0,0,1]
+read r2 = [0,1,0,1,0,0,0,0,0,0]
+read r3 = [1,1,0,0,0,0,1,1,1,1]
+read r4 = [1,0,1,0,0,1,0,1,1,1]
+read r5 = [0,0,1,0,1,0,0,0,0,0]
+read r6 = [0,1,1,0,1,0,1,1,0,1]
+read r7 = [0,1,1,1,0,1,0,0,1,1]
+prove cancel([r0,r1,r2,r3,r4,r5,r6,r7],[0,1,2,3,4,5,6,7,8,9])
+read h01 = change(r0,r1)
+read h02 = change(r0,r2)
+read h03 = change(r0,r3)
+read h04 = change(r0,r4)
+read h05 = change(r0,r5)
+read h06 = change(r0,r6)
+read h07 = change(r0,r7)
+read h12 = change(r1,r2)
+read h13 = change(r1,r3)
+read h14 = change(r1,r4)
+read h15 = change(r1,r5)
+read h16 = change(r1,r6)
+read h17 = change(r1,r7)
+read h23 = change(r2,r3)
+read h24 = change(r2,r4)
+read h25 = change(r2,r5)
+read h26 = change(r2,r6)
+read h27 = change(r2,r7)
+read h34 = change(r3,r4)
+read h35 = change(r3,r5)
+read h36 = change(r3,r6)
+read h37 = change(r3,r7)
+read h45 = change(r4,r5)
+read h46 = change(r4,r6)
+read h47 = change(r4,r7)
+read h56 = change(r5,r6)
+read h57 = change(r5,r7)
+read h67 = change(r6,r7)
+refute cancel([h01],[0,1,2,3,4,5,6,7,8,9])
+prove force(r0,1,r1,"free")

@@ -1,0 +1,25 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [230,217,185,118,110,157,155,103]
+}
+g5 = produce(p0,p2)
+g10 = produce(p1,p3)
+g29 = produce(p1,p4)
+g39 = produce(p3,p5)
+g80 = produce(p4,p6)
+g192 = produce(p6,p7)
+g8 = produce(p1,g5)
+g224 = produce(p5,g192)
+g119 = produce(g39,g80)
+g124 = produce(p2,g119)
+g232 = produce(g8,g224)
+case z = [p0,other(p0,p2),other(p0,p5),other(p0,p7),other(p0,g10),other(p0,g29),other(p0,g124),other(p0,g232)]
+read e0 = compare(p2,z)
+read e1 = compare(p5,z)
+read e2 = compare(p7,z)
+read e3 = compare(g10,z)
+read e4 = compare(g29,z)
+read e5 = compare(g124,z)
+read e6 = compare(g232,z)
+refute covers(e0,e1)
+prove force(e0,1,e1,"free")
