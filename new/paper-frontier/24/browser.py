@@ -12,6 +12,9 @@ with sync_playwright() as pw:
  p.locator('#stage').screenshot(path=out/'loops.png')
  for k in ('loop','matrix','delay','mass','sensor','guard'):
   (out/(k+'.svg')).write_text(p.locator('#'+k).inner_html()+'\n')
+ p.locator("#history").screenshot(path=out/"history.png")
+ p.select_option("#column","2");assert "0 visible" in p.locator("#actual").inner_text()
+ p.select_option("#column","-1");p.click("#plan");p.click("#iso")
  p.click('#prev');p.click('#end');p.click('#flat');p.click('#home')
  p.select_option('#direction','inv')
  assert p.evaluate("""()=>{let by=id=>document.getElementById(id)

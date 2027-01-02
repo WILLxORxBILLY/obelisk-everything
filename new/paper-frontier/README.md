@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [23, the missing twenty-eight](23/README.md)** · [Signed acquisition](23/Price.md) · [Dimension twelve ≥ 151](23/Transport.md) · [3D atlas](23/atlas.html) · [Handoff](23/Handoff.md)
+**Latest · [24, what survives a common record?](24/README.md)** · [Dimension twelve ≥ 159](24/Transport.md) · [Memory threshold](24/Delayed.md) · [Four copies](24/Charge.md) · [Interval reconstruction](24/Tower.md) · [Report](24/Notes.pdf) · [3D atlas](24/atlas.html)
+
+**[23, the missing twenty-eight](23/README.md)** · [Signed acquisition](23/Price.md) · [Dimension twelve ≥ 151](23/Transport.md) · [3D atlas](23/atlas.html) · [Handoff](23/Handoff.md)
 
 **[22, the price of a missing turn](22/README.md)** · [Dimension twelve ≥ 149](22/Splice.md) · [Acquisition](22/Echo.md) · [3D atlas](22/atlas.html) · [Seven-turn rigidity](22/Stock.md) · [Access and paid rotations](22/Access.md)
 

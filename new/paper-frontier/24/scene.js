@@ -115,6 +115,7 @@ let s=txt(22,27,'Symmetric fourth tensors',ink,19)+txt(320,27,'Flat',g,16)+txt(6
  ;[[1,27,0,28,40],[1,27,5,63,0]].forEach((t,j)=>s+=rect(320+285*j,y,3.65*t[i],21,j?u:g)+txt(320+285*j+3.65*t[i]+7,y+16,t[i],ink,15))
 })
 put('mass',286,s+txt(22,268,'Mass in units of 1/96. Assign both traces and charge to flat. Each class succeeds on 68/96.',ink,17))
+let drawHistory=()=>{}
 function guard(){
  let d=val('step'),m=val('layer'),err=0,z=txt(27,31,'Residual after '+d+' calls',ink,20)+txt(507,31,'Retained full lifts   /   log₁₀',ink,20)
  for(let j of R(11)){
@@ -132,7 +133,7 @@ function guard(){
  H.forEach((arr,j)=>{let c=[o,g,u,'#71225e'][j]
  arr.slice(1).forEach(([i,n,v])=>z+=line(X(i-1),Y(arr[i-1][2]),X(i),Y(v),c,2.7))
  z+=dot(X(m),Y(arr[m][2]),4,c)+txt(495,453+24*j,['131   all','131   pruned','133   pruned','135   pruned'][j]+'   /   layer '+m+'   /   '+fmt(arr[m][2]),c,16)})
- if(d===155)ck(err===834)
+ drawHistory(d);if(d===155)ck(err===834)
  put('guard',547,z+txt(35,482,'Target  ·  r rᵀ     /     r = 1181',ink))
 }
 for(let [fn,ids] of [[loops,['pair','term','edge']],[matrix,['direction','row']],[delay,['size','rank']],[sensor,['label']],[guard,['step','layer']]]){
@@ -140,3 +141,51 @@ for(let [fn,ids] of [[loops,['pair','term','edge']],[matrix,['direction','row']]
 }
 for(let [id,delta] of [['prev',-1],['next',1],['end',155]])$(id).onclick=()=>{$('step').value=val('step')+delta;guard()}
 window.proof={gl:!!gl,loops,delay,guard,sensor}
+options('column',[['All eleven',-1],...R(11).map(j=>['Guard '+j,j])],-1)
+const history=$('history')
+if(gl){
+ const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
+ history.append(renderer.domElement)
+ renderer.setPixelRatio(Math.min(2,devicePixelRatio))
+ const sc=new T.Scene(),ca=new T.OrthographicCamera(-40,40,40,-40,.1,1000)
+ sc.background=new T.Color(0x0c2231)
+ const oc=new OrbitControls(ca,renderer.domElement)
+ oc.minZoom=.6;oc.maxZoom=8
+ const show=()=>renderer.render(sc,ca)
+ oc.addEventListener('change',show)
+ function view(plan=false){ca.position.set(plan?0:119,plan?0:71,plan?100:76);oc.target.set(0,0,0);ca.zoom=1;oc.update();show()}
+ function fit(){let w=history.clientWidth,h=history.clientHeight,r=w/h,v=Math.max(35,36/r)
+ Object.assign(ca,{top:v,bottom:-v,left:-r*v,right:r*v});ca.updateProjectionMatrix();renderer.setSize(w,h);show()}
+ new ResizeObserver(fit).observe(history);fit()
+ $('iso').onclick=()=>view();$('plan').onclick=()=>view(true)
+ $('save').onclick=()=>{show();let a=document.createElement('a');a.href=renderer.domElement.toDataURL();a.download='errors-'+val('step')+'.png';a.click()}
+ const pos=(i,j,d)=>new T.Vector3((j-5)*2.95,(5-i)*2.95,(d-77.5)*.28)
+ let planes=[0,155].map((k,j)=>{
+ let path=[[0,0],[0,10],[10,10],[10,0],[0,0]].map(([x,y])=>pos(x,y,0))
+ let r=new T.Line(new T.BufferGeometry().setFromPoints(path),new T.LineBasicMaterial({color:j?0xffdc91:0x667887}));sc.add(r);return r})
+ const states=R(11).map(j=>{let x=0;return [0,...W.map(i=>x^=((+(i===j))^par(A[i]&x))<<i)].map(v=>v^(bit(1181,j)*1181))})
+ const traces=states.map((arr,j)=>{
+  let c=[2,7,10,5,0].includes(j)?0x37ddc6:0xff975f
+  let path=[],counts=[]
+  arr.forEach((v,k)=>{for(let i of R(11))if(bit(v,i))path.push(pos(i,j,k-.46),pos(i,j,k+.46));counts.push(path.length)})
+  let line=new T.LineSegments(new T.BufferGeometry().setFromPoints(path),new T.LineBasicMaterial({color:c,transparent:true,opacity:.52}))
+  sc.add(line)
+  let dots=R(11).map(i=>{let m=new T.Mesh(new T.SphereGeometry(.76,16,12),new T.MeshBasicMaterial({color:c}));sc.add(m);return m})
+  return {arr,line,counts,dots}
+ })
+ drawHistory=d=>{
+  let n=0
+  traces.forEach(({arr,line,counts,dots},j)=>{
+    let use=val('column')<0||val('column')===j
+    line.visible=use;line.geometry.setDrawRange(0,counts[d])
+    dots.forEach((m,i)=>{m.visible=!!(use&&bit(arr[d],i));if(m.visible){m.position.copy(pos(i,j,d));n++}})
+  })
+  planes[1].position.z=d*.28
+  $('actual').textContent='Call '+d+'   /   '+n+' visible error bits'
+  show()
+ }
+ view()
+ $('column').oninput=()=>drawHistory(val('step'))
+ drawHistory(val('step'))
+}else{history.textContent='WebGL unavailable. Read the exact error matrix above.';for(let id of ['column','iso','plan','save'])$(id).disabled=true}
+$('back').onclick=$('prev').onclick;$('ahead').onclick=$('next').onclick

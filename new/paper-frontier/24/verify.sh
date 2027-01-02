@@ -10,13 +10,13 @@ echo "Scratch $t"
 if test -f SHA256SUMS; then sha256sum --quiet -c SHA256SUMS; fi
 (cd ..;python3 -I audit.py)
 if [[ "${NATIVE:-1}" = 1 ]];then
-  (python3 -I native.py && python3 -I charge/native.py) >"$t/native.log" 2>&1 &
+  (python3 -I native.py && python3 -I charge/native.py && python3 -I guard/native.py) >"$t/native.log" 2>&1 &
   pid=$!
 fi
 for x in Sew Minor Guard Cut;do
   "$LEAN36" -DwarningAsError=true "$x.lean" | diff -u "${x,,}.log" -
 done
-if grep -E 'sorryAx|error:' *.log charge/*.log;then exit 1;fi
+if grep -E 'sorryAx|error:' *.log charge/*.log guard/*.log;then exit 1;fi
 cp *.py *.json *.obl *.txt index.in scene.js "$t"
 for x in sew moment menus four panel delay; do
   (cd "$t";python3 "$x.py") | diff -u "$x.txt" -
@@ -24,6 +24,7 @@ done
 for x in tower hadamard menus panels optimal6 optimal7; do cmp "$x.json" "$t/$x.json";done
 python3 nativegen.py | diff -u Repair.obl -
 python3 emit.py | diff -u charge/Charge.obl -
+python3 word.py | diff -u guard/Trace.obl -
 python3 minor.py | diff -u Minor.lean -
 python3 map.py | diff -u map.svg -
 (cd "$t";python3 bundle.py;python3 browser.py .) | diff -u browser.log -
