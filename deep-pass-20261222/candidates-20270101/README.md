@@ -14,10 +14,11 @@ The Dec 31 register does not carry these verdicts.
 
 **Files.**
 - `CROSS-FAMILY.md`: the cross-family result.
-  - *Proved:* GM₂ ≥ 0 whenever any party's marginal is maximally mixed (Theorem G, via the matrix inequality of Lemma F); the exact zero set there (Theorem H: GM₂ = 0 exactly for states built from blocks of at most two parties); a non-negative stratum of every size; positivity under weak correlation (Propositions D and D′). All of these are given paper 03's Theorem 1, checked but not proved. Also proved, unconditionally: the Clifford ∩ Gaussian zero set.
+  - *Proved:* GM₂ ≥ 0 whenever any party's marginal is maximally mixed (Theorem G, via the matrix inequality of Lemma F); the exact zero set there (Theorem H: GM₂ = 0 exactly for states built from blocks of at most two parties); a non-negative stratum of every size; positivity under weak correlation (Propositions D and D′). All of these rested on paper 03's Theorem 1, which is now proved (`THEOREM-1-PROOF.md`). Also proved, unconditionally: the Clifford ∩ Gaussian zero set.
   - *Restated:* paper 03's Schur formula, in one variable, with new identities.
   - *Open:* the general conjecture (GM₂ ≥ 0 for every fermionic Gaussian state, with equality exactly for two-party-decomposable states), with evidence.
   - *Exact obstructions:* these show that Gaussianity is needed.
+- `THEOREM-1-PROOF.md`: a complete proof of paper 03's Theorem 1 (the determinant formula), with its conventions, checks and priority.
 - `c24cell/`, `fermion/` and `bellrig/`: the independent dossiers on the three papers, with their scripts, logs and figures. Each has a `DOSSIER.md` and a `results.json`.
 - `checks/`: my scripts, their logs and result files. `figures/`: the figure.
 - `audit-X1/` and `audit-X2/`: the referee's two audits (`X1.jsonl`, `X2.jsonl`) and its scripts (`mine/`, `x2/`).
