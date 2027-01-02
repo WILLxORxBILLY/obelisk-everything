@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track T · Two fiber tests</title>
+<style>
+*{box-sizing:border-box}body{max-width:1100px;margin:3vw auto;padding:0 4vw;font:17px/1.45 system-ui;color:#122f46}
+header{color:#007466;font-size:.84rem;font-weight:750;letter-spacing:.07em}h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.16;margin:.35em 0}
+h2{font-size:1.16rem;margin:.8rem 0}main{display:grid;grid-template-columns:1fr 1fr;gap:4vw}section{--tone:#ad451e;color:var(--tone)}
+section+section{--tone:#007466}.mat{display:grid;grid-template-columns:repeat(9,minmax(0,1fr)) minmax(0,.35fr) minmax(0,1fr);gap:3px}
+.mat>*{color:#122f46;background:#edf2f4;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(.8rem,2vw,1rem)}
+.mat .on{background:var(--tone);color:white}.mat .gap{background:none;aspect-ratio:auto;min-width:0}.mat .off{background:#122f46;color:white}
+button{padding:7px 10px;margin:.16rem;font:inherit;background:white;border-radius:6px;color:#122f46;border:1px solid #9eb5bf;cursor:pointer}
+button:focus-visible{outline:3px solid #e89600}button[aria-pressed=true]{background:#122f46;color:white}
+#bits{display:inline-flex;flex-wrap:wrap}#bits button{width:2rem;padding:6px 0}
+output{display:block;padding-top:.5rem;font-weight:650}footer{margin:1.5rem 0;padding-top:1rem;border-top:1px solid #c2d2d8;font-size:.92rem}a{color:#007466}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}section{min-width:0}#bits button{width:1.8rem}body{font-size:16px}.mat{max-width:440px}}
+</style>
+<header>TRACK T &nbsp; / &nbsp; PASSIVE g = 0 &nbsp; / &nbsp; 81 RINGS</header>
+<h1>One collision, two fiber tests</h1>
+<p>A surviving order-81 relation must give zero in both tests. Toggle any of the nine candidate bits, low bit first. The colored entries contribute to row parity. Read the result at right.</p>
+<div id="bits"></div> <button id="clear">Clear</button> <button id="load">Load collision</button>
+<div id="value" aria-live="polite"></div>
+<main><section><h2>Ordinary sum</h2><div class="mat" id="a"></div><output id="oa"></output></section>
+<section><h2>Reciprocal weighting</h2><div class="mat" id="b"></div><output id="ob"></output></section></main>
+<footer>These are binary matrices on the highest layer of the proof. Weighted output 101 excludes input 46 even though the ordinary test returns zero. This calculation leaves the all-size order-(n+1) question open. <a href="TRACE.md">Derivation</a> · <a href="trace.pdf">Print plate</a></footer>
+<script>
+const d={"n": 81, "unweighted": [337, 241, 379, 322, 29, 206, 371, 90, 92], "weighted": [258, 166, 332, 403, 477, 232, 73, 306, 150], "weight": 46, "second": 101}, el=id=>document.getElementById(id);
+let w=d.weight;
+for(let i=0;i<9;i++){const b=document.createElement('button');b.onclick=()=>{w^=1<<i;update()};b.setAttribute('aria-label','Bit '+i);el('bits').append(b)}
+function matrix(id,rows){
+ const m=el(id);m.replaceChildren();let y=0;
+ function cell(bit,cl){const s=document.createElement('span');s.className=cl;s.textContent=bit;m.append(s)}
+ rows.forEach((r,i)=>{r^=1<<i;let t=0;for(let j=0;j<9;j++){
+ const bit=(r>>j)&1,hit=bit&((w>>j)&1);t^=hit;cell(bit,hit?'on':'')}
+ cell('','gap');cell(t,t?'on':'off');y|=t<<i});
+ el('o'+id).textContent='Output '+y+(y?' · excluded':w?' · collision':' · zero input');return y
+}
+function update(){
+ [...el('bits').children].forEach((b,i)=>{b.textContent=(w>>i)&1;b.setAttribute('aria-pressed',!!((w>>i)&1))});
+ const a=matrix('a',d.unweighted),b=matrix('b',d.weighted);
+ el('value').textContent='Input '+w+' · '+(a||b?'Fails at least one necessary test.':w?'Survives both tests.':'Zero satisfies both tests.')
+}
+el('clear').onclick=()=>{w=0;update()};el('load').onclick=()=>{w=d.weight;update()};update()
+</script></html>

@@ -1,5 +1,7 @@
 # The passive odd-ring theorem
 
+[MIXED](MIXED.md) closes the endpoint on mixed prime-power towers under an explicit congruence. [TRACE](TRACE.md) compresses the surviving odd prime-power relations and [PREDICT](PREDICT.md) bounds the remaining dyadic joint test after the value and slope prediction. [Interactive example](trace.html) · [plate](trace.pdf). The order-(n+1) line is still open in general.
+
 [WINDOW](WINDOW.md) completes the high block over the rationals at every power of two. See the [interactive matrix](fold.html) and [plate](fold.pdf). This uses the exterior curvature together with the fast theorem below.
 
 [FOLD](FOLD.md) proves the exact first nonunit fast pivots at every power of two. The first broken reflection gives a triangular minor of order n/2−1. One fast direction remains at this precision, and the combined residual is open.
