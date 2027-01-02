@@ -1,0 +1,8 @@
+model Progress0 { case [c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15] }
+read resident = [0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3]
+read stage = [0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3]
+read firstbit = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read secondbit = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+refute covers([resident],stage)
+refute covers([resident,firstbit],stage)
+prove covers([resident,firstbit,secondbit],stage)

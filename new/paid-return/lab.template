@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Return under load · Obelisk laboratory</title>
+<style>
+*{box-sizing:border-box} body{background:#081920;color:#e7f2ee;margin:auto;padding:28px 4vw 60px;max-width:1380px;font:16px/1.5 system-ui}
+h1,h2,p{margin:0 0 12px}h1{font:500 clamp(36px,5vw,68px)/1.04 Georgia;letter-spacing:-.04em}h2{font:400 28px Georgia}header{padding:18px 0 26px}
+p{color:#b0c5c7;max-width:78ch}small,label,.k,output,select,button,input{font:13px/1.5 ui-monospace,monospace}small,.k{color:#75e7cf;letter-spacing:.11em}label{display:grid;gap:5px;color:#acc4c8}
+section{border-top:1px solid #365058;padding:24px 0}.pair{display:grid;grid-template-columns:1fr 1.25fr;gap:32px}
+#grid{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;width:100%;max-width:440px}
+button,input,select{min-width:0;max-width:100%;accent-color:#70e4ce;color:white;background:#18333e;border:1px solid #46636d;padding:6px;border-radius:5px}
+button,select{cursor:pointer}button:hover{border-color:white}#grid button{aspect-ratio:1;padding:0;border-radius:2px;border:1px solid transparent;color:#041821;line-height:1;font-size:10px}
+#grid button:hover,#grid .on{outline:2px solid white;outline-offset:1px;z-index:1}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:14px 0}.row>*{flex:1}
+b{color:white}output{display:block;color:#91ebd7;overflow-wrap:anywhere}svg{width:100%;height:auto;display:block}#witness{white-space:pre-line}#route{margin-top:12px}
+table{border-collapse:collapse;width:100%;font:13px/1.6 monospace}td,th{text-align:left;padding:6px;border-bottom:1px solid #2a454c}th{color:#9caeb9;font-weight:400}
+#key{font-size:13px;margin:10px auto 0;display:flex;gap:12px;flex-wrap:wrap}#stress{background:#0c222c;border-radius:8px}
+#limit{font:30px Georgia}#event{min-height:68px}.mono{font-family:monospace}footer{font:13px monospace;color:#92adb3}input[type=range]{width:100%}
+@media(max-width:760px){.pair{grid-template-columns:1fr;gap:18px}body{padding:20px}#grid{gap:2px}table,td,th{font-size:11px;padding:4px}#grid button{font-size:8px}.row{gap:8px}}
+</style>
+<header><small>OBELISK &nbsp; / &nbsp; OBSERVABLE ACT &nbsp; · &nbsp; 02</small>
+<h1>Return under load</h1><p>Can a damaged receiver correct itself, record a result and keep a live signal? Inspect the exact finite controller, then stress the assumed physical interface.</p></header>
+<section class="pair"><div><small>01 &nbsp; / &nbsp; SELECT A GRADE</small><h2>One resident, 256 states</h2>
+<div id="grid"></div><div id="key"></div><p>Hex digits give high nibble by row, low nibble by column. Color encodes shortest distance to grade 06.</p></div>
+<div><div class="row"><label>Guard bank<select id="bank"><option value="0">6 extra tests · 77 arms</option><option value="1">7 extra tests · 74 arms</option></select></label><label>Grade (decimal)<input id="grade" type="number" min="0" max="255" value="1"></label></div>
+<svg id="route" viewBox="0 0 492 113" role="img" aria-label="Path to home"></svg>
+<table><thead><tr><th>Grade</th><th>q</th><th>Arm</th><th>Actor</th><th>Guard bits</th><th>Taps</th></tr></thead><tbody id="detail"></tbody></table>
+<p id="info"></p><output id="witness"></output></div></section>
+<section><small>02 &nbsp; / &nbsp; WORST REPEATING WORKLOAD</small><h2>Decay versus regeneration</h2>
+<div class="pair"><div>
+<label>Work loss in parts per million <input id="loss" type="range" min="0" max="34000" step="1" value="5552"></label>
+<div class="row"><label>High failure spacing<select id="spacing"></select></label><label>Path depth<select id="depth"><option value="3">3 · worst</option><option>2</option><option>1</option><option>0</option></select></label></div>
+<div class="row"><button id="safe">Within limit</button><button id="bad">Beyond limit</button></div>
+<output id="limit"></output><p id="desc"></p></div>
+<div><svg id="stress" viewBox="0 0 600 278" role="img" aria-label="Signal over two hundred forty services"></svg>
+<p>Solid line shows log radius after each service, starting at ½. Minimum gains, maximum loss, no background. A fault first hits the odd phase. Dashed line shows 1/8 for reference. A positive floor may be lower.</p></div></div></section>
+<section class="pair"><div><small>03 &nbsp; / &nbsp; TRANSACTION REPLAY</small><h2>Inside the service</h2>
+<p>Stored rational run, displayed in decimal. Loss 1,000 ppm, high blocked every fourth request. Scrub all debits and jumps.</p>
+<label>Paid operation<input type="range" id="cut" min="1" value="1"></label><div class="row"><button id="prev">← Previous</button><button id="next">Next →</button><button id="jump">Next product</button></div><output id="event"></output>
+<svg id="tape" viewBox="0 0 480 130" role="img" aria-label="Paid work and cap jumps"></svg></div>
+<div><small>04 &nbsp; / &nbsp; HIDDEN HISTORY</small><h2>What the meter forgets</h2>
+<p>Fix the high-success string and retain only the final parity. Count compatible nonzero grade sequences in the larger class when elapsed work and intermediate receipts are hidden.</p>
+<div class="row"><label>Requests<input id="n" type="number" min="1" max="80" value="6"></label><label>High successes<input id="r" type="number" min="0" max="6" value="4"></label></div><output id="history"></output></div></section>
+<footer>Offline laboratory · Exact finite paths and integer fibres · Floating-point display of the analytic criterion · No physical clock or reference stability inferred</footer>
+<script>
+const [a,b,s]=DATA_HERE;
+const el=id=>document.getElementById(id), num=id=>Number(el(id).value), hex=n=>n.toString(16).toUpperCase().padStart(2,'0'), colors=['#ebf4df','#76dfc3','#73add9','#eab87b','#526471'],bound=(n,l,h)=>Math.max(l,Math.min(h,Math.floor(n)||0))
+const txt=(x,y,t,c='#aac3cb',size=14)=>'<text text-anchor="middle" font-family="monospace" x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'">'+t+'</text>'
+const line=(pts,col,w=2)=>'<polyline fill="none" stroke="'+col+'" stroke-width="'+w+'" points="'+pts.join(' ')+'"/>'
+el('key').innerHTML=['Home','1 turn','2 turns','3 turns','Trapped'].map((t,i)=>'<span style="color:'+colors[i]+'">■ '+t+'</span>').join('')
+a.paths.forEach((p,x)=>{let v=document.createElement('button');v.textContent=hex(x);v.title='Grade '+x;v.style.background=colors[x?p.length-1:4];v.onclick=()=>{el('grade').value=x;draw()};el('grid').append(v)})
+function draw(){
+ let x=bound(num('grade'),0,255),d=num('bank')?b:a,p=d.paths[x],z='',rows='',first
+ Array.from(el('grid').children).forEach((v,y)=>v.className=x===y?'on':'')
+ p.forEach((v,k)=>{let j=d.arms.findIndex(h=>h.states.includes(v)),h=d.arms[j],cx=50+130*k
+ if(!k)first=h
+ if(h)z+=line([[cx+25,48],[cx+100,48]],'#66838f')+txt(cx+65,36,'⊕'+hex(h.actor))
+ z+='<circle cx="'+cx+'" cy="48" r="25" fill="'+colors[x?p.length-1-k:4]+'"/>'+txt(cx,54,hex(v),'#081920',18)+txt(cx,97,'q = '+d.q[v])
+ rows+='<tr>'+[hex(v),d.q[v],h?j+1:'—',h?hex(h.actor):'—',h?h.guards.map(g=>g[1]).join(''):'—',8*(k+1)].map(t=>'<td>'+t+'</td>').join('')+'</tr>'})
+ el('route').innerHTML=z;el('detail').innerHTML=rows
+ el('info').textContent=x?'Repair uses '+(9+10*(p.length-1))+' units, including the terminal scan. Hex actor XOR changes the grade only on a hit.':'Zero never hits. The receiver raises an alarm and cannot return.'
+ el('witness').textContent=first?'First arm · actor hit plus '+first.guards.map(g=>hex(g[0])+'='+g[1]).join(' · ')+'\nLocal triangle '+[first.actor,first.z,first.z^first.actor].map(hex).join(' / '):''
+}
+const val=x=>{let [u,v]=x.split('/');return .5*Math.log(Number(u)/Number(v||1))},g=s.gains.map(z=>z.map(val))
+s.costs.forEach(c=>el('spacing').add(new Option(c.period||'Never',c.period)));el('spacing').value='4'
+function critical(){let k=num('spacing'),n=k||2,d=num('depth');return 1-Math.exp(-((g[0][0]+g[1][0])*n/2+(k?g[1][2]-g[1][0]:0))/(n*(18.5+10*d)+(k?2:0)))}
+function plot(){
+ let k=num('spacing'),d=num('depth'),loss=num('loss'),t=Math.log1p(-loss/1e6),crit=critical()*1e6,Y=[Math.log(.5)]
+ for(let j=0;j<240;j++){let p=1-j%2,x=Y[j]+(10+10*d+p)*t,h=x+g[p][0]
+ Y.push((h>0||(k&&j%k===0)?x+(1+p)*t+g[p][2]:h)+8*t)}
+ let floor=Math.min(-1,Math.floor(Math.min(...Y)/Math.LN10)),ys=v=>26+210*v/floor,svg=''
+ for(let i=0;i<=4;i++){let v=floor*i/4;svg+=line([[61,ys(v)],[578,ys(v)]],'#24404c',1)+txt(31,ys(v)+4,v.toFixed(1))+txt(61+i*129,257,60*i)}
+ el('stress').innerHTML=svg+txt(135,16,'log₁₀ radius')+'<path d="M61 '+ys(-Math.log10(8))+'h517" stroke="#eab87b" stroke-dasharray="4 5"/>'+line(Y.map((v,j)=>[61+516*j/240,ys(v/Math.LN10)]),loss<=crit?'#76dfc3':'#ffa18d')+txt(520,274,'requests')
+ el('limit').textContent=loss+' ppm · '+(loss<=crit?'sustainable':'decay to zero')
+ el('desc').textContent=crit<0?'This fault pattern defeats even lossless storage.':'Critical loss '+crit.toFixed(3)+' ppm for the selected depth. When enabled, faults use the costlier odd reference.'
+}
+const events=s.example.flatMap((w,j)=>w.events.map(e=>[j+1,w.x,...e]))
+el('cut').max=events.length
+function tape(){let i=num('cut')-1,[j,x,m,r,z]=events[i]
+ el('event').textContent='Request '+j+' · grade '+hex(x)+' · work '+(i+1)+' / '+events.length+' · '+m+' · radius '+r.toFixed(6)+(z?' → '+z.toFixed(6):'')
+ let X=i=>10+460*i/events.length
+ el('tape').innerHTML=line(events.flatMap((e,i)=>e.slice(3).map(r=>[X(i),120-108*r])),'#76dfc3')+line([[X(i),6],[X(i),120]],'#eab87b')+txt(28,15,'1.0')+txt(28,128,'0.0')}
+function history(){let n=bound(num('n'),1,80);el('r').max=n;let r=bound(num('r'),0,n);el('r').value=r
+ let N=BigInt(n),R=BigInt(r),v=(255n**N+255n**(N-R)*15n**R)/2n
+ el('history').textContent=v.toLocaleString('en-US')+' sequences · '+(v-1n).toString(2).length+' extra bits for fixed-width recovery'}
+for(let [ids,f]of [[['grade','bank'],draw],[['depth','spacing','loss'],plot],[['cut'],tape],[['n','r'],history]]){ids.forEach(id=>el(id).oninput=f);f()}
+for(let [id,delta]of [['safe',-1],['bad',1]])el(id).onclick=()=>{el('loss').value=Math.round(critical()*1e6)+delta;plot()}
+function seek(i){el('cut').value=i;tape()}
+el('prev').onclick=()=>seek(num('cut')-1);el('next').onclick=()=>seek(num('cut')+1)
+el('jump').onclick=()=>{let i=events.findIndex((e,k)=>k>=num('cut')&&e.length>4);seek(i<0?1:i+1)}
+</script></html>

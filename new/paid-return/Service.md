@@ -71,3 +71,12 @@ Fix N completed requests, initial bit, retained high string with r ones, and fin
     (255^N + 255^(N−r) 15^r) / 2.
 
 Indeed adding the parity counts gives 255^N and subtracting them gives the product of the imbalances. Enumerative indexing within a parity class attains the bound, with no promise of constant-time encoding. For a fixed observed opposite parity take the minus sign. The physical journal buys direct replay of discrete damage, branch and parity, not hidden continuous gain errors, unavailable versus overflow causes, physical identity or proof that a reported actuator actually executed. Authentication and crash recovery are outside this receiver. The two control paths with a skipped and a completed miss show why actual causal acknowledgment, including silent outcomes, is the remaining obligation. Removing storage stability, substituting elapsed-time loss during unrestricted waiting, or allowing corrupted references also invalidates the theorem.
+
+### Sharp price of a silent cut
+
+Require the exact next instruction (first, middle, last, release) from the current three grades and a supplementary record, over **all** gate prefixes and both possible initial meter bits. A bit giving only the truth of the measured conjunction does not suffice.
+
+* With j=0, even one fixed input has the identical triple at all four cuts. Four distinct additional labels are necessary and a two-bit stage field suffices.
+* With j=1, exactly two labels suffice. Entry and exit have the original R=41, internal cuts have R=46 or 218. Each half (cuts 0 and 1 versus 2 and 3) is separated internally by this R comparison. Keep the half bit. One label fails since the internal cuts agree when the first input is zero.
+
+The lower bounds are conditional on the exact attempted word, even on misses. They are not lower bounds for obtaining only its final truth value. [controls.py](controls.py) builds all cuts and calls Swift Core and native covers with reversed controls. Counting labels assumes atomic updates of the label with acknowledgments. A fabricated advance and a faithfully acknowledged miss can have identical final grades and identical self-reported labels. No such label proves physical provenance on its own.
