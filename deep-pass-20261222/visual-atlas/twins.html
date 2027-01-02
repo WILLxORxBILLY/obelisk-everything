@@ -31,6 +31,8 @@
 ul.free { margin: 0; padding-left: 17px; font-size: 13px; color: var(--ink-2); display: grid; gap: 5px; }
 @media (max-width: 1180px) { .console { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) { .console { grid-template-columns: 1fr; } }
+img.dk { display: none; } :root[data-theme='dark'] img.dk { display: block; } :root[data-theme='dark'] img.lt { display: none; } #drawer img + .dl, #drawer img + img + .dl { margin-top: 9px; }
+.dl { display: grid; gap: 6px; } .dl a { display: flex; justify-content: space-between; gap: 10px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; font-size: 13px; } .dl a:hover { background: var(--surface-2); } .dl a span { color: var(--ink-2); }
 </style>
 </head>
 <body>
@@ -60,6 +62,7 @@ ul.free { margin: 0; padding-left: 17px; font-size: 13px; color: var(--ink-2); d
 <script src="data/meta.js"></script>
 <script src="data/claims.js"></script>
 <script src="data/twins.js"></script>
+<script src="data/models.js"></script>
 <script src="assets/font-msdf.js"></script>
 <script src="assets/kit.js"></script>
 <script src="assets/atlas.js"></script>

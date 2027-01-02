@@ -163,6 +163,7 @@ FAULTS = [
     ('the least value of the search is made smaller', edit('insulator.js', lambda o: o['least'].update(value=.0743)), 'the least value at one meeting point comes out the same'),
     ('the insulator obeys the bound that was expected', edit('insulator.js', lambda o: o['curve']['T'][1].__setitem__(o['curve']['m'].index(1.65), .0867)), 'falls below one eighth of log 2 at four numbers'),
     ('a state in the chart of prices pays less than it must', edit('papers.js', lambda o: next(r for r in o['price']['states'] if r[4] < .1).__setitem__(5, .03)), 'the chart of prices: every state of three single modes'),
+    ('both backs of a pair of twin boxes say the same', edit('twins.js', lambda o: o['notes']['O2']['worlds'][1].__setitem__(0, o['notes']['O2']['worlds'][0][0])), 'the backs name the fact that differs'),
     ('a probability in a Bell table is changed', edit('papers.js', lambda o: o['bell']['laws']['same']['values'].__setitem__(3, [1, 9])), 'come out the same again, in exact fractions'),
     ('a claim vanishes from the print plate', text('plates/claims.svg', 'data-n="R5-any"', 'data-x="R5-any"'), 'claims.svg: claims drawn'),
 ]

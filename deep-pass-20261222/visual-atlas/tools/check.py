@@ -1102,28 +1102,46 @@ def algebra_checks():
     say()
     say('4d. CAD files and pictures of the exhibits')
     import hashlib
-    both = {**X, 'families': read_js('worlds.js')['solid'], 'verdict': read_js('verdict.js')['solid'], 'insulator': read_js('papers.js')['solid']}
+    import twins
+    TW = read_js('twins.js')
+    both = {**X, 'families': read_js('worlds.js')['solid'], 'verdict': read_js('verdict.js')['solid'], 'insulator': read_js('papers.js')['solid'], **{s['id']: s for s in (twins.solid(TW, o) for o in TW['pairs'])}}
     spec = {i: hashlib.sha256(json.dumps(x['groups'], sort_keys=True).encode()).hexdigest() for i, x in both.items()}
     M = {r['id']: r for r in jload(os.path.join(ATLAS, 'models', 'index.json'))}
     ok('the CAD files were made from the present geometry', {i: r['spec'] for i, r in M.items()} == spec)
-    pieces = dict(cover=1 + 14, cross=17 + 2 * 9, turns=8, band=3 + 3, ring=1, charts=153 + 4, lap=1 + 1 + 4 + 1, apart=1 + 24, families=5, verdict=3 + 1 + 2 * 8 + 1, insulator=1)     # the lap: the free chart, the tetrahedron with the ring, four beads in the faces, the middle with its coin. apart: the cube in the cube, and 24 coins. verdict: the parts O1, O4, and O2 with O3, for a rod goes up between them; the open frame; eight corners of each of two premises; and one dash
+    pieces = dict(cover=1 + 14, cross=17 + 2 * 9, turns=8, band=3 + 3, ring=1, charts=153 + 4, lap=1 + 1 + 4 + 1, apart=1 + 24, families=5, verdict=3 + 1 + 2 * 8 + 1, insulator=1, **{'twin-o1': 7, 'twin-o2': 10, 'twin-o3': 6, 'twin-o4': 22})     # the lap: the free chart, the tetrahedron with the ring, four beads in the faces, the middle with its coin. apart: the cube in the cube, and 24 coins. verdict: the parts O1, O4, and O2 with O3, for a rod goes up between them; the open frame; eight corners of each of two premises; and one dash
     for i, x in both.items():
         n, r = sum(len(q['data']) for q in x['groups']), M[i]
+        letters = sum(len(q['data']) for q in x['groups'] if q['kind'] == 'text')      # STEP holds the plates without the letters
         b = open(os.path.join(ATLAS, 'models', i + '.glb'), 'rb').read()
         J = json.loads(b[20:20 + struct.unpack('<I', b[12:16])[0]])
         parts = [q for q in J['nodes'] if 'mesh' in q]
         st = os.path.join(ATLAS, 'models', i + '.stl')
         tri = struct.unpack('<I', open(st, 'rb').read(84)[80:])[0]
         sp = open(os.path.join(ATLAS, 'models', i + '.step'), encoding='latin-1').read()
-        ok('%s: parts in the geometry, in the GLB and in the STEP assembly' % i, b[:4] == b'glTF' and len(parts) == n == r['parts'] == r['step']['parts'] == len(re.findall(r'NEXT_ASSEMBLY_USAGE_OCCURRENCE', sp)) and all(q['extras']['meaning'] for q in parts), n)
+        ok('%s: parts in the geometry, in the GLB and in the STEP assembly' % i, b[:4] == b'glTF' and len(parts) == n == r['parts'] and n - letters == r['step']['parts'] == len(re.findall(r'NEXT_ASSEMBLY_USAGE_OCCURRENCE', sp)) and all(q['extras']['meaning'] for q in parts), n)
         u = open(os.path.join(ATLAS, 'models', i + '.usdz'), 'rb').read()          # a zip file without compression that holds one file, which begins at a multiple of 64
         z = zipfile.ZipFile(io.BytesIO(u)).infolist()
         at, faces = z[0].header_offset + 30 + sum(struct.unpack('<HH', u[z[0].header_offset + 26:z[0].header_offset + 30])), [J['accessors'][J['meshes'][q['mesh']]['primitives'][0]['indices']]['count'] // 3 for q in parts]
         ok('%s: the USDZ file was made from this GLB, and has its parts and triangles' % i, len(z) == 1 and z[0].filename == i + '.usdc' and not z[0].compress_type and at % 64 == 0 and u[at:at + 8] == b'PXR-USDC' and zipfile.ZipFile(io.BytesIO(u)).testzip() is None and (r['usdz']['meshes'], r['usdz']['triangles'], r['usdz']['bytes'], r['usdz']['glb']) == (n, sum(faces), len(u), hashlib.sha256(b).hexdigest()), '%d parts, %d triangles, %d kB' % (n, sum(faces), len(u) // 1024))
         ok('%s: exact solids valid, mesh closed, in the expected number of pieces' % i, r['step']['valid'] and r['stl']['closed'] and r['stl']['pieces'] == pieces[i] and tri == r['stl']['triangles'] and os.path.getsize(st) == 84 + 50 * tri and r['mesh_vs_exact'] < .07, '%d pieces, %d triangles, volume within %.1f%% of exact' % (r['stl']['pieces'], tri, 100 * r['mesh_vs_exact']))
+    # the twin boxes: the same from the front, word for word, and the words of the page; on the back the one fact in which the two differ
+    bad, rows = [], 0
+    for o, pair in TW['pairs'].items():
+        G = both['twin-' + o.lower()]['groups']
+        front = [sorted((g['name'].split(': ', 1)[1], g['mat'], [round(d[0] + s * (TW['box'][0] / 2 + 13), 3), *d[1:]], t) for g in G if g['name'].startswith(side) and g['name'].endswith(('words on the face', 'the face: what can be read there')) for d, t in zip(g['data'], g['tags'])) for side, s in (('left', 1), ('right', -1))]
+        lines = [t for g in G if g['name'] == 'left box: words on the face' for t in g['tags']]
+        want = [pair['face']['title'], *(t for t in twins.HEADS.get(o, ()) if t), *(t for r in pair['face']['rows'] for t in r if t), pair['face']['foot']]
+        back = [t for side in ('left', 'right') for g in G if g['name'] == side + ' box: words on the back' for t in g['tags']]
+        rows += len(lines)
+        if front[0] != front[1] or lines != want or back != [w[0] for w in TW['notes'][o]['worlds']] or back[0] == back[1]:
+            bad.append(o)
+    ok('twin boxes as solid objects: both fronts are the same, word for word, with the words of the page, and the backs name the fact that differs', not bad, bad or '%d lines on four fronts' % rows)
+    js = read(os.path.join(ATLAS, 'assets', 'twins2d.js'))
+    there = lambda name: re.search(r'%s = \{(.*?)\}\);' % name, js)[1]
+    ok('twin boxes as solid objects: the words stand in the columns of the page', {k: [(int(a), b) for a, b in re.findall(r"\[(-?\d+), '(\w+)'\]", v)] for k, v in re.findall(r'(O\d): \[(\[.*?\])\]', there('TWIN_COLS'))} == twins.COLS and {k: re.findall(r"'([^']*)'", v) for k, v in re.findall(r'(O\d): \[(.*?)\]', there('TWIN_HEADS'))} == twins.HEADS, len(twins.COLS))
     ren = jload(os.path.join(ATLAS, 'stills', 'renders.json'))
     eye = ren.pop('verdict-at', {})
-    ok('the path-traced pictures show the present geometry', ren == {n + '-' + t: {i: h for i, h in spec.items() if (i in X if n == 'algebra' else i == n)} for n in ('algebra', 'families', 'insulator', 'verdict') for t in ('light', 'dark')})
+    ok('the path-traced pictures show the present geometry', ren == {n + '-' + t: {i: h for i, h in spec.items() if (i in X if n == 'algebra' else i == n)} for n in ('algebra', 'families', 'insulator', 'verdict', *('twin-' + o.lower() for o in TW['pairs'])) for t in ('light', 'dark')})
     same('the page knows where the camera of the picture of the verdict saw each claim', read_js('meta.js')['eye'], eye)
     t = read(os.path.join(ATLAS, 'plates', 'algebra.svg')) + read(os.path.join(ATLAS, 'plates', 'algebra-2.svg'))
     m = re.search(r'data-squares="(\d+)" data-white="(\d+)"', t)

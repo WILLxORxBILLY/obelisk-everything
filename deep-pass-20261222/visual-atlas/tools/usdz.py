@@ -48,20 +48,21 @@ def write(name, title, folder):
         P = (shape[v['mesh']][0] * s) @ R.T + t * CM
         box += [P.min(0), P.max(0)]
     lo, hi = np.min(box, 0), np.max(box, 0)
+    top = '/' + name.replace('-', '_')                                        # a name in USD holds no hyphen
     src = os.path.join(folder, name + '.usdc')
     stage = Usd.Stage.CreateNew(src)
     UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.y)
     UsdGeom.SetStageMetersPerUnit(stage, 1 / CM)
-    root = UsdGeom.Xform.Define(stage, '/' + name)
+    root = UsdGeom.Xform.Define(stage, top)
     stage.SetDefaultPrim(root.GetPrim())
     Usd.ModelAPI(root).SetKind(Kind.Tokens.component)
     root.GetPrim().SetDisplayName(title)
     root.GetPrim().SetDocumentation('Obelisk visual atlas: %s. Agent-written. Made by tools/usdz.py from models/%s.glb' % (title, name))
     root.AddTranslateOp().Set(Gf.Vec3d(*(float(round(-v, 6)) for v in ((lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2))))
-    UsdGeom.Scope.Define(stage, '/%s/Materials' % name)
+    UsdGeom.Scope.Define(stage, top + '/Materials')
     made = []
     for m in J['materials']:
-        p, path = m['pbrMetallicRoughness'], '/%s/Materials/%s' % (name, re.sub(r'\W', '_', m['name']))
+        p, path = m['pbrMetallicRoughness'], '%s/Materials/%s' % (top, re.sub(r'\W', '_', m['name']))
         M, S = UsdShade.Material.Define(stage, path), UsdShade.Shader.Define(stage, path + '/surface')
         S.CreateIdAttr('UsdPreviewSurface')
         S.CreateInput('diffuseColor', Sdf.ValueTypeNames.Color3f).Set(Gf.Vec3f(*p['baseColorFactor'][:3]))
@@ -73,7 +74,7 @@ def write(name, title, folder):
         P, N, F, mat = shape[v['mesh']]
         t, _, s = place(v)
         q = v.get('rotation', (0, 0, 0, 1))
-        g = UsdGeom.Mesh.Define(stage, '/%s/part_%04d' % (name, i + 1))
+        g = UsdGeom.Mesh.Define(stage, '%s/part_%04d' % (top, i + 1))
         g.GetPrim().SetDisplayName(v['name'])
         g.GetPrim().SetDocumentation(v['extras']['meaning'])
         g.AddTranslateOp().Set(Gf.Vec3d(*(float(x * CM) for x in t)))

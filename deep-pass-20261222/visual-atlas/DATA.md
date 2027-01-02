@@ -278,10 +278,10 @@ The verdict as one solid object: a slab in four parts, and the claims that carry
 
 ## `data/models.js`
 
-The CAD files of the eight objects, of the five families of meanings, of the insulator cut in three, and of the verdict.
+The CAD files of the eight objects, of the five families of meanings, of the insulator cut in three, of the four pairs of twin boxes, and of the verdict.
 
 - **Made by:** `tools/models.py`, and `tools/usdz.py` for the USDZ files
-- **From:** `data/algebra.js`, `data/worlds.js`, `data/papers.js` and `data/verdict.js`
+- **From:** `data/algebra.js`, `data/worlds.js`, `data/papers.js`, `data/twins.js` and `data/verdict.js`
 - **On a page:** `window.ATLAS.models`
 
 | Field | Shape | Meaning |
@@ -297,6 +297,10 @@ The CAD files of the eight objects, of the five families of meanings, of the ins
 | `families` | map, 6 entries | The five families of meanings. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes |
 | `insulator` | map, 6 entries | The insulator cut in three. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes |
 | `verdict` | map, 6 entries | The verdict as one object. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes |
+| `twin-o1` | map, 6 entries | The two boxes of progress. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts without the letters, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes |
+| `twin-o2` | map, 6 entries | The two boxes of source identity. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts without the letters, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes |
+| `twin-o3` | map, 6 entries | The two boxes of signed reference. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts without the letters, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes |
+| `twin-o4` | map, 6 entries | The two boxes of measure. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts without the letters, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes |
 
 ## `data/twins.js`
 

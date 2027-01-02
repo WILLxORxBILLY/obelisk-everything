@@ -211,9 +211,9 @@
   },
   "models.js": {
    "key": "models",
-   "what": "The CAD files of the eight objects, of the five families of meanings, of the insulator cut in three, and of the verdict.",
+   "what": "The CAD files of the eight objects, of the five families of meanings, of the insulator cut in three, of the four pairs of twin boxes, and of the verdict.",
    "by": "`tools/models.py`, and `tools/usdz.py` for the USDZ files",
-   "from": "`data/algebra.js`, `data/worlds.js`, `data/papers.js` and `data/verdict.js`",
+   "from": "`data/algebra.js`, `data/worlds.js`, `data/papers.js`, `data/twins.js` and `data/verdict.js`",
    "fields": {
     "cover": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes",
     "cross": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes",
@@ -225,7 +225,11 @@
     "apart": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes",
     "families": "The five families of meanings. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes",
     "insulator": "The insulator cut in three. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes",
-    "verdict": "The verdict as one object. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes"
+    "verdict": "The verdict as one object. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes",
+    "twin-o1": "The two boxes of progress. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts without the letters, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes",
+    "twin-o2": "The two boxes of source identity. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts without the letters, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes",
+    "twin-o3": "The two boxes of signed reference. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts without the letters, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes",
+    "twin-o4": "The two boxes of measure. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts without the letters, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes"
    }
   },
   "twins.js": {

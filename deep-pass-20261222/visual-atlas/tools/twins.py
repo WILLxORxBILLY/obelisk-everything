@@ -13,7 +13,7 @@ function, and it must come out different. So each pair shows that the fact is no
       The face of O4 is counted by breaks(), which replays the acts and does not use the scheduler.
 
 Geometry: a box is 124 wide, 96 high and 120 deep, with its face at z = 0. Everything behind the face stands for something the face does not show."""
-import math, os, re, sys
+import itertools, math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 from algebra import Spec, chart, contact, action, neg, ONE, MAT
@@ -345,6 +345,44 @@ def sharp():
                 if o:
                     out[o] = dict(text=l[2:], at='%s:%d' % (rel(p), i))
     return out
+
+
+# the columns of the faces and their heads, as in assets/twins2d.js. tools/check.py compares them
+COLS = {'O1': [(-54, 'left'), (-44, 'left'), (54, 'right')], 'O2': [(-54, 'left'), (-8, 'center'), (18, 'center'), (54, 'right')], 'O3': [(-54, 'left'), (-34, 'left'), (54, 'right')], 'O4': [(-54, 'left'), (54, 'right')]}
+HEADS = {'O2': ['', 'left', 'right', 'compared'], 'O3': ['mark', 'goes to', 'and comes']}
+
+
+def solid(T, o):
+    """both boxes of one question as a list of exact solids for the CAD files, in millimetres. From the front the two boxes are the same, word for word. Inside is the world, and on the back stands
+    in which fact the two differ. T is the content of data/twins.js"""
+    P, (w, h, d), G, ALIGN = T['pairs'][o], T['box'], [], {'left': 0, 'center': .5, 'right': 1}
+    for k, world in enumerate(P['worlds']):
+        dx, side = (2 * k - 1) * (w / 2 + 13), ('left', 'right')[k]
+        add = lambda kind, mat, name, r, data, tags: G.append(dict(kind=kind, mat=mat, name='%s box: %s' % (side, name), r=r, data=[[round(float(v), 4) + 0. for v in x] for x in data], tags=tags))
+        for g in world['groups']:
+            add(g['kind'], g['mat'], g['name'], g['r'], [[x[0] + dx, x[1], x[2] + d / 2] + ([x[3] + dx, x[4], x[5] + d / 2] if g['kind'] == 'rod' else list(x[3:])) for x in g['data']], g['tags'])
+        c = [(a, b, e) for a in (-1, 1) for b in (-1, 1) for e in (-1, 1)]
+        edges = [(p, q) for p, q in itertools.combinations(c, 2) if sum(a != b for a, b in zip(p, q)) == 1]
+        at = lambda p: [dx + p[0] * w / 2, p[1] * h / 2, p[2] * d / 2]
+        add('rod', 'countermodel', 'the frame of a world that is a countermodel', 1.1, [at(p) + at(q) for p, q in edges], [None] * 12)
+        add('ball', 'countermodel', 'a corner of the frame', 1.1, [at(p) for p in c], [None] * 8)
+        add('slab', 'plate', 'the face: what can be read there', .5, [[dx, 0, d / 2, w, h, 2]], [None])
+        words, put = [], lambda t, x, y, size, align: words.append(([dx + x, y, d / 2 + 1, size, .6, ALIGN[align], 0], t))
+        top = 14.5 if o in HEADS else 23.5
+        step = min(11, (top + 32) / (len(P['face']['rows']) - 1 or 1))
+        put(P['face']['title'], -54, 38, 7.4, 'left')
+        for (x, a), t in zip(COLS[o], HEADS.get(o, ())):
+            if t:
+                put(t, x, 25, 5, a)
+        for i, r in enumerate(P['face']['rows']):
+            for (x, a), t in zip(COLS[o], r):
+                if t:
+                    put(t, x, top - i * step, 5.9, a)
+        put(P['face']['foot'], -54, -41.5, 5, 'left')
+        add('text', 'black', 'words on the face', 0, [x for x, _ in words], [t for _, t in words])
+        add('slab', 'plate', 'the back: what is so in this world', .5, [[dx, -h / 2 + 9, -d / 2, w, 18, 2]], [None])
+        add('text', 'black', 'words on the back', 0, [[dx, -h / 2 + 9, -d / 2 - 1, 8, .6, .5, 1]], [T['notes'][o]['worlds'][k][0]])
+    return dict(id='twin-' + o.lower(), title='%s: two boxes with the same face and different worlds behind it' % T['notes'][o]['title'], source='deep-pass-20261222/visual-atlas/tools/twins.py', groups=G)
 
 
 def main():

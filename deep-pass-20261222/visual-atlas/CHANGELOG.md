@@ -2,6 +2,11 @@
 
 Agent-written. Newest first.
 
+## 37. Two boxes with the same words in front, and a different fact behind
+- **The four pairs of [twin worlds](twins.html) as solid objects.** This is the verdict of the audit as a thing that one can walk around. From the front the two boxes are the same, word for word. Behind the front stand two different worlds, and the back of each box names the fact that differs: "Each bearer is back" on one, "They changed places" on the other. So what can be read in front does not force the fact.
+- Each pair is 28 cm wide, with raised letters in the font of the pages (`tools/letters.py`). As USDZ for a Mac or an iPhone, as GLB and STL, and as STEP with the plates and without the letters. Each pair also has a path-traced picture from behind.
+- The check script compares the two fronts letter by letter, compares them with the words of the page, and asks that the two backs differ.
+
 ## 36. The objects on your table, and what a small singular value costs
 - **Every solid object as USDZ.** Eleven files of 26 to 152 kB. On a Mac, press the space bar. On an iPhone, open the file and choose AR: the object then stands on your table in its real size, for example the cover with 9 cm. Each part keeps its name and its meaning. The files were checked with Pixar's own validators (`tools/usdz.py`).
 - **The price of a small singular value**, as a chart at [the insulator](papers.html#chern) and as Figure 6 of [GAUSSIAN.md](GAUSSIAN.md). All 1,033 states of three single modes in steps of 1/48 are grey dots. They fill a region with two exact borders. The lower one is Theorem 13: no state of free fermions lies below it, whatever its size. For each of the eight squares the page says what its singular value costs, and what it has.

@@ -136,6 +136,7 @@
       A.section('What the face leaves out', h('p', { class: 'full' }, n.omits)),
       A.section('On these terms', h('ul', { class: 'free', style: 'color:var(--ink)' }, n.conditions.map((t) => h('li', {}, t)))),
       A.section('How sharp, in the words of the audit', h('p', { class: 'full' }, A.inline(p.sharp.text)), h('p', { class: 'src mono', style: 'font-size:11px;color:var(--ink-2)' }, p.sharp.at)),
+      D.models && D.models['twin-' + id.toLowerCase()] ? A.section('Both boxes as a solid object', ['light', 'dark'].map((t) => h('img', { class: t === 'light' ? 'lt' : 'dk', src: `stills/twin-${id.toLowerCase()}-${t}.webp`, width: 1400, height: 788, loading: 'lazy', style: 'width:100%;height:auto;border-radius:8px', alt: t === 'light' ? `The two boxes from behind. On the back of one stands: ${n.worlds[1][0]}. On the other: ${n.worlds[0][0]}.` : '' })), A.cad('twin-' + id.toLowerCase()), h('p', { class: 'note', style: 'margin-top:8px' }, 'Seen from behind, path traced from the CAD file. From the front both boxes are the same, word for word. Walk round them: inside stand the two worlds, and the back names the fact that differs. ' + A.CAD_NOTE + ' The STEP file has the plates without their letters.')) : null,
       A.section('Claims it shows', A.claimLinks(n.claims)),
       id === 'O4' ? A.section('More orders', h('a', { href: 'shares.html' }, 'See what other orders do to the shares')) : null,
       A.section('Additions in the graph', A.claimLinks([...new Set(n.adds.map((a) => a.node).filter(Boolean))])),

@@ -14,7 +14,7 @@ import numpy as np
 OUT = os.path.join(ATLAS, 'models')
 from algebra import MAT                                       # the one material table
 import palette
-MAT = {**MAT, **{r: (tuple(round(c, 4) for c in palette.lin(palette.colours('light')[r])), 0, .5) for r in ('countermodel', 'derived', 'open')}}      # only the verdict has these
+MAT = {**MAT, **{r: (tuple(round(c, 4) for c in palette.lin(palette.colours('light')[r])), 0, .5) for r in ('countermodel', 'derived', 'open')}, 'plate': ((.6, .6, .6), 0, .75)}      # only the verdict and the twin boxes have these
 GAP = .22                                                     # half the slit between a white and a black half
 LABEL = ('supplied', 'hair')                                  # parts that are labels, not part of the object
 spec_sum = lambda spec: hashlib.sha256(json.dumps(spec['groups'], sort_keys=True).encode()).hexdigest()
@@ -223,6 +223,13 @@ def parts(spec):
                 yield ('band', R, w, t, half), lambda R=R, w=w, t=t, half=half: band_mesh(R, w, t, int(half)), np.eye(3), np.array(d[:3]), g, tag
 
 
+            elif k == 'text':
+                import letters
+                size, depth, align, back = d[3:]
+                R = np.diag([-1., 1., -1.]) if back else np.eye(3)
+                yield ('text', tag, size, depth), lambda t=tag, s=size, h=depth: letters.mesh(t, s, h), R, np.array(d[:3]) - R @ np.array([align * letters.outline(tag, size)[1], 0, 0]), g, tag
+
+
 # ------------------------------------------------------------------------------------------------ writers
 def write_glb(spec, path):
     bin_, views, acc, meshes, nodes, mats, mi, ki = bytearray(), [], [], [], [], [], {}, {}
@@ -291,6 +298,9 @@ def write_stl(spec, path):
     for key, make, R, p, g, tag in parts(spec):
         if g['mat'] in spec.get('labels', LABEL):
             continue
+        if key[0] == 'text' and key not in cache:
+            import letters
+            cache[key] = letters.body(*key[1:])
         if key not in cache:
             V, F, _ = make()
             W, ix = np.unique(np.round(V, 5), axis=0, return_inverse=True)
@@ -357,6 +367,8 @@ def write_step(spec, path):
     asm = cq.Assembly(name=spec['id'])
     count = 0
     for key, _, R, p, g, tag in parts(spec):
+        if key[0] == 'text':                                  # letters have thousands of faces. Here the plates stay blank
+            continue
         if key not in cache:
             cache[key] = solid(key)
         t = gp_Trsf()
@@ -383,7 +395,7 @@ def one(spec):
     # the triangle mesh of each part against the exact solid: volumes agree closely, so STL and STEP are the same object
     worst = 0
     import manifold3d as m3
-    for key, make, *_ in {k[0]: k for k in parts(spec)}.values():
+    for key, make, *_ in {k[0]: k for k in parts(spec) if k[0][0] != 'text'}.values():
         V, F, _ = make()
         a, b, c = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]
         v = abs(float(np.einsum('ij,ij->i', a, np.cross(b, c)).sum() / 6))
@@ -394,9 +406,15 @@ def one(spec):
     return r
 
 
+def twin_solids():
+    import twins
+    T = read_js('twins.js')
+    return [twins.solid(T, o) for o in T['pairs']]
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    A = {**read_js('algebra.js')['exhibits'], 'families': read_js('worlds.js')['solid'], 'verdict': read_js('verdict.js')['solid'], 'insulator': read_js('papers.js')['solid']}
+    A = {**read_js('algebra.js')['exhibits'], 'families': read_js('worlds.js')['solid'], 'verdict': read_js('verdict.js')['solid'], 'insulator': read_js('papers.js')['solid'], **{s['id']: s for s in twin_solids()}}
     want = sys.argv[1:] or list(A)
     with ProcessPoolExecutor(4) as ex:
         res = list(ex.map(one, [A[k] for k in want]))
