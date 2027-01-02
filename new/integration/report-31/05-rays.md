@@ -54,3 +54,40 @@ Extend **complex linearly from the real coordinate basis**. This does not conjug
 ## Next irreducible reduction
 
 This is an obstruction to saturation for a whole class of devices. It does not settle the rectangular equations on many compatible slices. For two writes one must fit them on the different planes determined by the second write, with one common isometry. Even deciding the optimum for the product tape alone would leave the possible twists of the earlier state inside the later write. Additional persistent dimension also matters. A literal orthogonal tape of line labels has a flat Fourier readout for purely classical feedback. Thus the eight-dimensional floor is an operational consequence of **minimal service memory**, with a sharp change when that hypothesis is removed.
+
+## Theorem 6 · One seven-qubit factor suffices at every length
+
+There is a sharper construction than repeating the one-write solution. At exact minimum service dimension, the **entire asymptotic rate region for perfect restoration** is
+$$
+                m\ge0,\quad q\ge0,\quad m+2q\ge4 .
+$$
+Here $m,q$ are classical bits and qubits per write. At the pure classical **rate** endpoint one fixed seven-qubit message suffices for every length, while zero qubits fail regardless of classical alphabet. The construction has perfect fidelity at each finite horizon. It uses neither concentration nor a scalar limit of approximate services.
+
+For every $1\le k\le T$ there is a single terminal protocol on the product tape with
+$$
+ M=16^{T-k},\qquad Q=128\cdot16^{\lfloor(k-1)/2\rfloor}.
+$$
+The ratio $MQ^2/16^T$ is 64 for even $k$, 1024 for odd $k$. Thus for even $T$ a pure quantum message with just **three extra qubits** over the dimensional lower bound suffices. Use the better of this and separate compression for short tapes. Taking $k/T$ to the required fraction proves achievability. The lower bound is Theorem 5.
+
+**Derive the common factor.** On 14 bits let $\tilde q(x)=w(w+1)/2\bmod2$ for Hamming weight $w$. The basis and their sum give 15 charged grades, pairwise interacting. [Elimination](clifford.py) splits this form into seven hyperbolic pairs. Use the resulting seven-bit signed permutations $X^a Z^b$ as in the four-pair construction. [Recovery.obl](Recovery.obl) checks 15 negative squares and all 105 negative commutators by the actual word and enact rules. Include the identity as index zero. Write the resulting list $G_i$ for $0\le i<16$. It has
+$$
+                  G_i^*G_j+G_j^*G_i=2\delta_{ij}I .
+$$
+This is an auxiliary terminal register constructed with existing words. The source has not acquired six additional comparison ports. A second such list $H_j$ is obtained by charged transvections of the first. Search until their two sets of pair differences are disjoint. The [explicit 30-step certificate](data/clifford.json) verifies all 256 sums distinct. Thus $G_i H_j$ are orthogonal in normalized matrix trace, since different signed permutation labels are orthogonal. This existence test needs no random choices at execution.
+
+**Pack $k$ slots.** For odd $k$ use one slot with the $G_i$ list alone, for even $k$ two with $G_i,H_i$ respectively. For each remaining pair add a fresh 16-space. On the first slot of that pair the list is $G_i\otimes X^i$ and on the other $G_i\otimes Z^i$, with four-bit shifts and characters on that fresh space. Extend by identity on other factors. On every remaining classical-index slot use just $G_i$. All lists reuse the **same** 128-space. Within any one list the extra factors pairwise commute and are symmetric involutions. Thus every slot list $U_{t,i}$ satisfies the same displayed identity. No commutation across different slots is needed.
+
+For a basis tuple $I=(i_1,\ldots,i_T)$ put $W_I=\prod_t U_{t,i_t}$ in fixed order. Write $j(I)$ for its last $T-k$ indices. For fixed $j$ the $16^k$ products are trace-orthogonal. Distinct fresh-space labels separate all pairs using extra factors. If those indices agree, cancel the common right product and use the trace-orthogonal initial list or two-list products. Consequently
+$$
+       |I\rangle\longmapsto |j(I)\rangle\otimes
+           (W_I\otimes I_Q)|\Phi_Q\rangle
+$$
+is an isometry with a **local** normalized Bell vector. The sender prepares this isometry, Hadamard measures the $4(T-k)$ index bits and sends the result and the first $Q$ half. On any real product input the conditional matrix is, up to the normalization $1/\sqrt M$,
+$$
+          \prod_t\left(\sum_i v_{t,i}\,\chi_t(i)\,U_{t,i}\right).
+$$
+Each $\chi_t$ is a measured Walsh character, or constant one on the first $k$ slots. Each parenthesis is orthogonal by the displayed identity and unit norm of the real input. Every outcome therefore has probability $1/M$ for every path. The receiver applies the inverse product controlled by that path and the message. This aligns the retained Bell state including the branch phase. Blank slots, native turns and coherent superpositions of different lengths all obey the same proof. The **only** terminal release is the declared message.
+
+**Compilation cost.** One can install the isometry by first encoding the initial one or two slots into their fixed orthogonal Bell vectors. Each further pair of slots can be mapped to a fresh four-qubit Bell basis and control the extra $G_i$ operations on the shared factor. Right multiplication on the vectorized matrix acts by transpose on the second half. Subsequent classical slots control right multiplications before the Hadamard measurement. Thus this uses $O(T)$ constant-size operations in a model allowing the fixed basis changes, plus coherent path lookup and transport accumulation at the receiver. The control index for an additional pair is still available until it is encoded. No tensor-power table of size $16^T$ is needed. Preparing the extra Bell pairs is local and paid. Without access to these controlled operations the resource law alone is no implementation certificate.
+
+The Clifford obstruction in Theorem 5 and this construction now meet at the level of rates. The exact finite excess over $16^T$ in $MQ^2$ remains open in general. The construction depends on the attainable real product tape. It is not a universal eraser for every optimal writer.

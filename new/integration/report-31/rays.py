@@ -90,7 +90,7 @@ bad[1::2,:]*=-1
 rr,ii=gram(enc(A),enc(bad))
 neg=int(np.sum(np.any((re!=rr)|(im!=ii),axis=(1,2))))
 assert neg>0 and (A.T@bad-bad.T@A).any()
-out=dict(basis=basis,blocks=blocks,matching=pairs0,root=root,depth=Counter(r.values()),future=hist,
+out=dict(turns=[[int((j+1)*G[k,i,j]) for i in range(16) for j in np.flatnonzero(G[k,i])] for k in E],basis=basis,blocks=blocks,matching=pairs0,root=root,depth=Counter(r.values()),future=hist,
          sizes={str(k):v for k,v in Counter(d).items()},moments=[4320,480],J=J.tolist(),bad=neg,
          examples=[vs[np.flatnonzero(d==n)[0]].tolist()for n in [1,2,4,8,16]])
 print('rays',len(r),'closure',hist,'wrong conjugation fails',neg)

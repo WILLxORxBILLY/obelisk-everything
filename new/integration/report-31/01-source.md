@@ -22,7 +22,7 @@ The peer minimality argument is useful here. Alternating rank eight requires at 
 
 We count **positive integer** occurrences $w_i$ on these same ten rows. Their relative frequencies define a declared equal-occurrence experiment. Use their actual parities for cancellation and half-weight for charge. The sign is $Y=(-1)^{c(g)}$ for one charged $g$. The retained record is any function of the ten rows, with every occupied fibre pure or balanced in sign. It cannot split copies. The target $T$ is the joint counted experiment and its continuation, with the December coordinates
 $$
- d=E Y=6/7,\quad U=E(1-m^2)=4/147,\quad m=E[Y\mid S_{\rm kept}].
+ d=E Y=6/7,\quad U=E(1-m^2)=4/147,\quad m=E[Y\mid S_{\mathrm{kept}}].
 $$
 Then $V=E m^2-d^2=5/21$, $r^2=d^2+U=16/21$, $64U=3(r^2)^2$. These are conditions on the normalized geometry. They do not prescribe the original microscopic history names. For F09 let $P$ condition on the record and $T_Y$ multiply by $Y$. On recorded functions $L=(I-P)T_YP$ multiplies by $Y-m$, so $L^*L$ multiplies by $1-m^2$. The nonzero rank counts mixed fibres. On a fair fibre the normalized constant and sign span a plane where $((2P-I)T_Y)^2=-I$. No uniform distribution follows from incidence. Even with these counts the separate continuous requirement $|m|=1/\sqrt2$ cannot hold on nonempty fibres with rational masses.
 

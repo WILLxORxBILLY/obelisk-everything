@@ -4,11 +4,11 @@
 
 **Theorem 2.** Suppose $N$ diagnostic letters are legal after every diagnostic prefix. The same physical unitary $U_x$ for a given letter acts on **all** admissible predecessors, with no release. At every nonempty prefix there are effects $F_x$ of a terminal test, certain after $x$. On the mean $\rho_t$ of the length-$t$ histories with independent uniform letters suppose
 $$
- \frac1N\sum_x {\rm Tr}\,\rho_t F_x \le \beta_t.
+ \frac1N\sum_x \operatorname{Tr}\,\rho_t F_x \le \beta_t.
 $$
 Effects may refer to different late questions. The uniform distribution is only a converse strategy. For a pure start, at each $t$,
 $$
- \boxed{\displaystyle {\rm Tr}\,\rho_t^{1+1/t}
+ \boxed{\displaystyle \operatorname{Tr}\,\rho_t^{1+1/t}
  \ \le\ \left(\prod_{j=1}^t\beta_j\right)^{1/t}.}
 $$
 More precisely for **any** pure decomposition of a mixed start the same inequality holds on averaging the left side over the component means $\rho_t^l$. This statement does not grant a readable component. No dimension cutoff, covariance, sharpness off the diagonal or commutation is needed. Even a different unitary menu at each fixed depth obeys the bound.
@@ -19,10 +19,10 @@ $$
 $$
 The marginals are the eigenvalues $\lambda_{t,k}$ by linearity. These bases, eigenvalues and matrices may all depend on $l$. On paths of positive mass form $Z_t=\lambda_{t,k}/\lambda_{t-1,i}$. Writing $P$ for the preceding component support, cancellation gives
 $$
- E[Z_t\mid l]=N^{-1}\sum_x {\rm Tr}\,\rho_t^l U_x P U_x^*
- \le N^{-1}\sum_x{\rm Tr}\,\rho_t^l F_x.
+ E[Z_t\mid l]=N^{-1}\sum_x \operatorname{Tr}\,\rho_t^l U_x P U_x^*
+ \le N^{-1}\sum_x\operatorname{Tr}\,\rho_t^l F_x.
 $$
-Indeed certainty on the mixture forces certainty on each support since $I-F_x$ is positive. Average over $l$ **before** taking the nonlinear bound. The product of the ratios is the final occupied eigenvalue. Hölder gives $E(\prod_{j\le t}Z_j)^{1/t}\le\prod_{j\le t}(E Z_j)^{1/t}$, with the exponent inside the expectation on the left. This proves the claim. The corresponding moment for the unsplit mean follows by convexity of the Schatten power. This is a written proof.
+Indeed certainty on the mixture forces certainty on each support since $I-F_x$ is positive. Average over $l$ **before** taking the nonlinear bound. The product of the ratios is the final occupied eigenvalue. Hölder gives $E[(\prod_{j\le t}Z_j)^{1/t}]\le\prod_{j\le t}(E Z_j)^{1/t}$, with the exponent inside the expectation on the left. This proves the claim. The corresponding moment for the unsplit mean follows by convexity of the Schatten power. This is a written proof.
 
 For constant $\beta=1/b$, dimension $D\ge b^T$ follows from the power mean. At equality every component mean at $T$ is $I/D$. In fact for the full mean at **every** prefix the nonzero spectrum is flat of rank $b^t$. The start must be pure, because the initial density has entropy zero by the telescoping relative entropy bound of [Report 29](../report-29/02-prices.md). Alternatively, two orthogonal starting components with a flat final mean would each exhaust the bound, and the entropy proof excludes their mixture. For the pure seed, equality of the geometric and arithmetic means forces $Z_1=\cdots=Z_T$ almost surely. The product is $b^{-T}$, so each ratio is $1/b$. Moreover $F_x$ agrees with the transported support projection on the current span by positivity and saturation. In particular these projections sum to $(N/b)I$ there. Equality imposes a tight family at **each** write, without an ansatz on the encoder.
 

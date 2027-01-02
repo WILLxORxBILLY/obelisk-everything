@@ -24,7 +24,7 @@ $$
 $$
 The sender density is the diagnostic mean. Across the sender cut split off the top $k$ Schmidt terms. The norm of their contribution after a purified protocol and projection onto the desired entangled output is at most $\sqrt{p_k}$. The remaining subnormalized reduced state on path and reference is bounded by $\lambda_{k+1} P$, with $P=\sum_w |w,w\rangle\langle w,w|$. For each classical message the residual state $\sigma$ including the quantum message satisfies
 $$
- \sigma\le Q\,({\rm Tr}_Q\sigma)\otimes I_Q
+ \sigma\le Q\,(\operatorname{Tr}_Q\sigma)\otimes I_Q
        \le Q\lambda_{k+1} P\otimes I_Q.
 $$
 For the first inequality pinch in a basis of the message by averaging its $Q$ diagonal phase powers. The average dominates $\sigma/Q$ and each diagonal block is bounded by the sum of the blocks. For the second inequality sum all the sender outcomes before bounding one of them. Only trace preservation and locality are used. For any receiver channel on path and message, the overlap of the image of $P\otimes I_Q$ with the target is at most $Q$. Each diagonal path term contributes at most $Q/h$ by trace and its fixed reference label. Thus the squared tail contribution is bounded by $M Q^2\lambda_{k+1}$. The triangle inequality in a common dilation proves the first claim, including the mixed case by the triangle inequality over components in Euclidean norm. For the guarded bound, the mean is block diagonal across $L$ destinations. Each block is $1/L$ times an average of unitary images of the prior mean, so its norm is at most $1/L$ times the previous norm. Iterate and take $k=0$.
