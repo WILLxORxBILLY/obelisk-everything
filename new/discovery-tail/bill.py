@@ -2,4 +2,5 @@ from pathlib import Path
 import json,statistics
 jobs={f.stem:json.loads(f.read_text()) for f in sorted(Path('ledger').glob('*.json'))}
 def total(names):
+    return dict(count=len(names),failed=[k for k in names if jobs[k]['exit']],job_seconds=round(sum(jobs[k]['wall'] for k in names),6),cpu_seconds=round(sum(jobs[k]['cpu'] for k in names),6),peak_child_KiB=max(jobs[k]['peakKiB'] for k in names))
 print(json.dumps(dict(recorded=total(jobs),before_replay=total([j for j in jobs if not j.startswith('remote')]),single_pass=total("prepare graph fold core device renewal".split())),indent=2))
