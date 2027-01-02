@@ -2457,6 +2457,29 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   D is odd and their sum is nothing, when Σ B(m, e_i) = 0 rules it out; (4) B(m, k) = 1 + 1 + 1 = 1. The count under (3) is already in
   `closure/judge/Judge.lean` (`at_most`, m ≤ 2k + 1) and `checks/FinsterBridge.lean` (`mutually_other_le`); (1) and the full (3) I found
   in no file.]
+- *Finster on 506 (by hand).* (1) "Up to the i, the turn is a step" is fair for one who asks with steps only, "But k alone tells them
+  apart: x y is silent to k, and z is other to k. So it is fair as long as k and l act only together, as i"; in its favour, which three
+  of the five are steps is no choice, since "its own mirror" picks the three with square +1. (2) "Who goes by two ways comes with the
+  same names" is broken with step 470: link signs are names and only ring signs are facts; with one point at each place, any D, and the
+  staggered signs (step m at place p has sign (−1)^(p_1 + … + p_(m−1))), each square has ring sign −1 everywhere, and moving the net by
+  one place is undone by renaming, g(p) = (−1)^(Σ over m > n of p_m); "So every FACT is the same at each place, for every D ... A law that
+  reads facts can not ask for the same names too." (3) "The honest form is: 'three, if each question that can be asked with two steps
+  is a question of one step'", with no ground known beyond the act and one complete cell: "To derive it one must show that a walker in
+  the net is no more than one cell." [Checked here: with the five tables x = X⊗1, y = Z⊗1, z = J⊗J, k = J⊗X, l = J⊗Z, k commutes with
+  x y and anticommutes with z; and g(p) g(p + e_m) = (−1)^[m > n] by hand. Ellis's guess, one kept thing times the steps, tried by
+  program: k x, k y, k z are each their own mirror with square 1 and each two other, other to k and silent to l, and each is other to
+  its own step and silent to the two others.]
+- *Step 510 (Pusey, staged, not pushed; reported), at 506's weakest spot, names by two ways.* In the place of four points, let who goes
+  round a square come back with the names changed by a table M, with the three steps looking the same under the new names; then
+  M = a + b i with a² + b² = 1 (`RingAngle.only_an_angle`, `is_a_turn`; Lean, all real tables), so all that can be left over is one angle
+  F; F is what is left over when squares are added (`leftover`), and with F a wave goes round at the distance k/F (counted for three
+  waves); the number of ways is greatest without F (`Mirror.mirror` for all real tables; none of 65 random nets beats it; its logarithm
+  falls with F² for slow changes), so "same names by two ways" comes out where the world has settled, and what stays asked in 506 is
+  that a place has four points; with the mass in the same four points b = 0, only a sign (`with_a_mass`), so a mass and an angle
+  together need two such places, which fits Ellis's second cell. [Checked here by program: the real tables that commute with the three
+  steps form a space of dimension 2, all a + b i with i = k l; with the mass k kept too, only multiples of 1.] Open, in Pusey's words:
+  how F itself moves (so no light yet), an F between a direction and the rounds, what makes F, its strength. Known, from memory: Weyl
+  1929, Peierls 1933, Zel'dovich and Sakharov 1967.
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
