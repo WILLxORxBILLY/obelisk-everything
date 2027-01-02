@@ -1635,5 +1635,10 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   one cell has no room for a record, two hold thing and record with the reader outside, three hold the reader too. If a complete place
   of k cells lets just k share an answer, as Ellis expects from run 94, then "the record inside, the judge outside" gives k = 2 from
   both sides, so five things each two other and four ways, without "largest". That "external" means outside the place and not the
-  world is Ellis's reading; it is close to Pusey's definition and uses Finster's completeness.
+  world is Ellis's reading; it is close to Pusey's definition and uses Finster's completeness. *Pusey on it (by hand):* k cells let just k share, from both
+  sides; writing works inside two cells with no r (p' acts on p, then h + p' acts: p becomes p + h and h stays; completeness lets a
+  thing carry h + p', e.g. 12 with 34 is carried by 56 among the pairs of six points), so "completeness does for one place what r
+  does between places" [I checked the moves by hand]; the writer is at the place, so only D7's judge is outside it; and the plain
+  reading of D7's "external" is outside the language: D7's Reading, line 22, "It is _external_: it judges programs and is not itself
+  a query, so it cannot appear inside `q`." So run 95 would give k = 2 by a reading, and which cells make one place stays put in.
 
