@@ -2889,6 +2889,15 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   one-way: c done twice comes back. To Pusey: the table of facts splits by the charge, in 30 of 30: the three facts not made tell just the
   four axes apart, and each made fact tells the two ends of every axis, so two facts for "which of four" and one for "which of two alike"
   (that these are Pusey's four points and two alike not shown). To Lincoln: "no walls from lasting things" is in the text.
+- *Step 546 (Pusey, `1f22e4424`; rechecked here: `OneCube.lean` (9 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `OneCubeScan.py` reruns to its log; no `.obl`), one cube has step, mass, charge and hand.* Of all ways in which each of the
+  eight points of a cell of 490's net goes to one other, with a sign, made of links, just ten treat all three steps alike beside the
+  steps: along an edge three, other to all steps, the masses of 542; across a face six, three of them other to all steps (masses too) and
+  three passing all steps, each two other, the turns of which is which (534, 538); across the cube one, passing all steps and other to the
+  mass along an edge, the i of the place (506), what tells left from right. The charge passes the round for all waves (`charge_passes`):
+  with points pairing off in the third direction, the way across the faces square to it passes all three steps and the mass, so what it
+  counts is kept by each round (Lean, long waves or short; counted on a closed net of 512 points, lumps of charge 0.72 and −0.72 the same
+  to the sixth place after 1, 3 and 12 rounds).
 - *Step 296 (Maldacena, finished at `1a7099660`; rechecked here: `both-pay-half/replay.sh` all PASS, the scan as logged, the native
   receipt, 44 of 44 judgments refused when reversed, plate and data rebuilt byte for byte, SHA256SUMS, and the browser test with `--visual`).*
   Result: 7 more of step 284's 28 open comparings are read with as many products as turns (6 by the half-linear search, 1 by the cut
