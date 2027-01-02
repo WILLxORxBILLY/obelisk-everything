@@ -1065,6 +1065,11 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   nature three ways remain: the register picks; disagreeing branches never meet (not built in); or something not yet in
   the register keeps them apart, the role decoherence plays. Lincoln names that third as the open item. On 398, a check:
   [[p, r], [r, q]] also means p + q, and on a net with triangles it is made.
+- *Turok, Common_17_Ring* (`5553573e4`, merged; rechecked here: 17 judgments satisfied, each refused when turned round alone,
+  `gen19.py` rebuilds it byte for byte; in run_all): the sign form of Ellis run 87's "one thing to tell round a ring"
+  (`one_sign_to_tell`), natively, over every ring of 3 to 8 places and every assignment of link signs in Z2 and Z3, with the
+  orbits under name changes found by search. The orbit and the ring product cover each other; Z2 has exactly 2 orbits and Z3
+  exactly 3; the open chain is one orbit, nothing to tell. The real-valued bend half of run 87 is not in it.
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
 Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
