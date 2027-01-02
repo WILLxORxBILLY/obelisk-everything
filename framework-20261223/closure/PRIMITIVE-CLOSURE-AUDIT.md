@@ -1622,4 +1622,11 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   writer is left out, so the record of a whole place lies outside it, but that does not give "no record of a part of a place lies
   inside it". A reading that makes (2) a definition: "a place is the largest complete thing inside which no fact can be kept", honest
   only if called a definition; then the question is why space is made of such places, and whether nature's place is complete.
+  *Finster's third form tested on the attacks' examples (own program, reported):* counted as kinds told apart on all that is made,
+  K3,3, the octahedron and the star each have 1 cell and 2 ways and the ring of 6 has 2 cells and 4 ways, since a complete place of
+  k cells has 4^k − 1 kinds and 2k ways, so 3 ways do not occur (counting start things with their copies gives Lincoln's numbers);
+  E7 and the 3 x 3 net are complete with 3 cells and have a thing with three sides, so they are worlds that hold places, not places;
+  "each two other" is now named as supplied in `Ways.four_from_carried`; new: `Place.grow`, a place of one cell grows to two if
+  anything more can be told. Finster's line for the map, taken here: **four is the largest complete place without a thing with three
+  sides (proved, as reported); why a place should have none is open.**
 
