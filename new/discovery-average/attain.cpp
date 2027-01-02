@@ -22,7 +22,7 @@ string paid(const S&s,const H&h,int f,int t){
     }
     if(t)for(int j=0;j<8;j++){
         int g=chart[f].to[j];
-        if(g==f||scale*s.count()+freeInfo(s,h,g,t-1).cost!=z)continue;
+        if(g==f||toll*s.count()+freeInfo(s,h,g,t-1).cost!=z)continue;
         string b=paid(s,h,g,t-1);if(!b.empty())return "["+to_string(-1-j)+","+b+"]";
     }
     failed.insert(k);return "";
@@ -30,6 +30,13 @@ string paid(const S&s,const H&h,int f,int t){
 int main(int argc,char**argv){
     load(argv[1]);ifstream inp(argv[2]);Q gain;inp>>gain>>scale;
     for(int i=0;i<N;i++){int f;inp>>f>>price[i];assert(inp&&f==roots[i]&&abs(price[i])<10*scale);}
+    if(argc>3){
+        // First measure the free one-trial minima.
+        Z copy[N];for(int j=0;j<N;j++){copy[j]=price[j];price[j]=0;}
+        init();for(int j=0;j<N;j++){Z m=freeInfo(full,zero,roots[j],5).cost/scale;immediate[j]=m.get_si();}
+        for(int j=0;j<N;j++)price[j]=copy[j];
+        multiplier=10000;
+    }
     init();
     for(int f=0;f<12096;f++)if(f==0||label[f]>=0){
         int r=f==0?0:roots[label[f]];
@@ -37,7 +44,7 @@ int main(int argc,char**argv){
         for(int x:chart[f].v)cout<<x<<" ";
         if(r==f){
             int t=f?5:6;Z z=freeInfo(full,zero,f,t).cost;
-            if(f)assert(Q(z)==270*(gain*scale+price[label[f]]));
+            if(f)assert(Q(z-(multiplier-1)*immediate[label[f]]*scale)==270*(gain*scale+price[label[f]]));
             else cerr<<"cold "<<z<<endl;
             string p=paid(full,zero,f,t);
             cerr<<f<<" "<<p.size()<<" "<<visitsPaid<<" "<<failed.size()<<" "<<cacheV.size()<<endl;
