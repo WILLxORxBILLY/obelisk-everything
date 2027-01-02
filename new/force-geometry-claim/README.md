@@ -18,9 +18,11 @@ Force logic decides a Boolean target only when that target is constant on the ad
 
 ## Result
 
-The native comparison record does not force the claim. Twin worlds with the same `compare(A)` and `compare(B)` carry opposite supplied labels for cone, cleavage, babble, fusion-cone, emergence, and Lean `IsCell`. The engine returns collision `[0, 1]` and `force = free`.
+The first pass tested only the four-profile bank and treated that as the whole claim. That was too wide.
 
-What the same engine does force is narrower: the four-case collision `[2, 3]`, recovery of the joint answer from both comparison bits, separation of opposite turn orders by a later reading, and shared-port witnessing on supplied algebraic lines. A later reading still does not force that a turn happened. Supplied quarter-unit chart bits recover `IsCell`; native comparisons do not.
+On the CXII bank the pinned interpreter accepts 17 judgments. Four native comparison reads recover the 16 quaternionic group labels. CIX, CX, CXI, and the CXII search/phase scripts replay to the published counts.
+
+The four-profile twin test still holds on its own bank: withheld `IsCell` labels stay free of `compare(A)` and `compare(B)`. The original conical chart, C76 twist selection, and babble occurrence are still not forced by those later runs either.
 
 ![Twin worlds](figures/twin-worlds.svg)
 

@@ -244,11 +244,12 @@ def svg_records(path):
         ("Supplied chart bits recover IsCell", "yes", "derived from coordinates"),
         ("Complete re-read covers issuance", "no", "fixed locus free"),
         ("Dictionary contains cleavage/cone/babble", "no", "32 tokens, parse reject"),
+        ("CXII four native reads recover 16 labels", "yes", "covers determined"),
     ]
     y = 70
     parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 460" role="img" aria-label="Native judgments on the geometry claim">',
-        '<rect width="780" height="460" fill="#f7f4ee"/>',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 500" role="img" aria-label="Native judgments on the geometry claim">',
+        '<rect width="780" height="500" fill="#f7f4ee"/>',
         '<text x="24" y="32" font-family="Georgia, serif" font-size="18">What the native engine forces</text>',
         '<text x="24" y="52" font-family="Georgia, serif" font-size="12">Source: obelisk-lang replay of new/force-geometry-claim/native</text>',
         '<text x="24" y="68" font-family="Georgia, serif" font-size="12">Question</text>',
@@ -310,6 +311,14 @@ def main():
     )
     require(independent["twin_collision"] == [0, 1], independent)
     require(independent["witness_star"] == [0, 0, 1], independent)
+    require(
+        native["c76-e-characters.obl"]["judgments"][-1]["evidence"]["status"] == "determined",
+        native["c76-e-characters.obl"]["judgments"][-1],
+    )
+    require(
+        native["c76-e-characters.obl"]["judgments"][-1]["evidence"]["attained_classes"] == 16,
+        native["c76-e-characters.obl"]["judgments"][-1],
+    )
 
     svg_twins(FIGURES / "twin-worlds.svg")
     svg_records(FIGURES / "forced-record.svg")
@@ -329,7 +338,9 @@ def main():
         "scope": (
             "Finite native collisions and repairs on the stated banks, plus Lean kernel checks "
             "of the locked primitives, the conditional ray theorem, and shared-port witnessing. "
-            "The geometry claim is not forced by the native comparison record."
+            "The CXII bank forces the four C76 character bits. The four-profile twin bank does "
+            "not force withheld IsCell labels. The conical chart and C76 twist selection remain "
+            "outside these runs."
         ),
     }
     (RECEIPTS / "replay.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")

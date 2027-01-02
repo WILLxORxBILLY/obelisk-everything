@@ -1,4 +1,8 @@
-# Native proof: the geometry claim is not forced
+# Native proof: what the engine forces, and what the first pass missed
+
+The first pass of this study tested only the four-profile comparison bank and concluded that the whole geometry claim was unforced. That conclusion was too wide. Core CIX–CXII, published after that pass, construct a finite pointed SymTFT boundary from native signed comparisons, a rational-port tower, and a native C76 character compiler. The CXII `.obl` had not been run on the pinned interpreter. It has now been run: 17 judgments accepted, 17 reversals refused. Four native comparison reads recover all 16 quaternionic group labels.
+
+The four-profile twin test remains valid for its own bank: withheld `IsCell` labels stay free of `compare(A)` and `compare(B)`. It does not decide the later native bridge.
 
 ## Standard
 
@@ -64,6 +68,22 @@ The same eight Lean sample points, with quarter-unit coordinate bits supplied as
 
 `dict_exact_32_unique_tokens` depends on no axioms. The geometry and shared-port reports use `propext`, `Classical.choice`, and `Quot.sound`. No `sorryAx`.
 
+## Later native bridge, run here
+
+Core CIX replay on both original charts: 270 Lagrangians, 32,400 turns, 2,025 undirected edges, 72,900 ordered pair distances.
+
+Core CX replay: codes of size 16, intersection 8, sum 32; three Arf-zero corrections and one Arf-one correction; two-torsion sizes 8 and 4.
+
+Core CXI replay: projective lines through modulus 32, 14,028 rational distinct-pair thresholds, signed bracket readback at modulus 512, original four-distinction cross-ratio `-1`.
+
+Core CXII search: 120 common-probe solutions, first probe `w=4` with readers `(1, 3, 128)`, 4,096 group-word checks, 65,536 native-read cocycles, 1,048,576 four-cocycle identities.
+
+Core CXII phase replay: phase actor 3, 512 signed input tuples, clean scratch, exact cocycle sign.
+
+Core CXII native `.obl`, run on the pinned interpreter: each character read covers its label. `raw_x` is the complement of `label_x`; `derive` returns `other(bit(1), read(0))`. The four raw reads jointly cover all 16 labels.
+
 ## Conclusion
 
-The native engine forces fibre constancy, the four-case repair, turn-order distinction, and shared-port witnessing on supplied lines. It does not force that expressions emerge from a cleavage, that a babble history occurred, that ports sit on a conical fusion boundary, or that the conical geometry is an output of the comparison record. Where those labels are withheld from the native record, the judgment is a collision.
+The native engine forces fibre constancy, the four-case repair, turn-order distinction, shared-port witnessing on supplied lines, and, on the CXII bank, the four C76 character bits from actual `produce` and `turn` words. CIX identifies native Force collision classes with the finite pointed boundary labels. CXI recovers rational-port incidence and the signed cross-ratio under the stated tower.
+
+The original conical chart, the selection of the nontrivial C76 twist from pairwise records, babble occurrence, and a continuous identification of every real port with the finite Lagrangian labels remain outside what these runs force. CXI and CXII state those limits in their own texts.
