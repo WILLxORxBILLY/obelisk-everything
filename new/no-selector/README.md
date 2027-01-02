@@ -1,5 +1,6 @@
 # Which act survives removal of the selector?
 [Unique invisible update and its charge barrier](TURN.md)
+[All-route collapse and the remaining bit](COLLAPSE.md)
 
 A beginningless assignment is possible [once parents have been chosen](../separate-ancestry/ACT.md). Its uniqueness statement fixes the assigned graph. Here the graph itself is unknown. We require an intrinsic answer to respect every relabelling of the available structure. We separately test the original ports as an unordered set, the unmarked algebra, and additional named profiles. An invariant rule is a test of what the data determine. Asymmetric solutions can still exist.
 
