@@ -2330,7 +2330,9 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   group; one cell holds one fact, so a body needs many cells to be in many groups, and bodies with enough cells may hold together; it
   needs one start that is joined. Finster's share of kept things that become facts for the world would be the share of readings that
   pass a fact on; Ellis asks for a count of it.
-- *Step 502 (Pusey, staged, not pushed; reported).* Two sheets of a net, each point linked to its partner with weight m; the partner
+- *Step 502 (Pusey, `cdcc06bc3`; landed and rechecked here: `Partner.lean` (6 theorems) compiles on Mathlib v4.15.0 with axioms as
+  logged and no `sorryAx`; `PartnerScan.py` reruns to its log; `s502_partner.obl`, 12 judgments, each refused when turned round
+  alone).* Two sheets of a net, each point linked to its partner with weight m; the partner
   links are cut links, so by 494 the best signs of the second sheet are those of the first turned over (counted for all signs on
   sheets of 1, 2 and 4 squares: one choice). Going over is then one more direction, with two places in it, other to all steps along the
   sheet, and squares add: E² = p² + m² (`Partner.sheets_twice`, Lean, any net, any m); with the same signs on both sheets it is p + m
