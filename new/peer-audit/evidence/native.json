@@ -1,0 +1,268 @@
+{
+ "E": {
+  "judgments": [
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=0, domain=192)",
+    "head": "force",
+    "index": 0,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "reversed": 1,
+  "source": "919fcd8d2b0dab3b3feb9659bdf7fd1ecb53eda47d0056b68e6b590ba8442a4d",
+  "values": "9b37c83ee442b238d47df2cfbf26e50ced28b061dffb9d3699b39094160152b6"
+ },
+ "Path": {
+  "judgments": [
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=4)",
+    "head": "force",
+    "index": 0,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=4)",
+    "head": "force",
+    "index": 1,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=4)",
+    "head": "force",
+    "index": 2,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=0, domain=2)",
+    "head": "force",
+    "index": 3,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      0,
+      1
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=2)",
+    "head": "covers",
+    "index": 4,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "attained_classes": 2,
+     "decoder": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=2)",
+    "head": "covers",
+    "index": 5,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "attained_classes": 2,
+     "decoder": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=2)",
+    "head": "covers",
+    "index": 6,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=0, domain=2)",
+    "head": "force",
+    "index": 7,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=2)",
+    "head": "force",
+    "index": 8,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=0, domain=2)",
+    "head": "force",
+    "index": 9,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "reversed": 10,
+  "source": "a59e8cb4d223ece56f8830c990f95036f85918f9dbd53c8265a75722e87c0554",
+  "values": "f157b5ca7591cbaef2a0c398e0fd86228c660374f0bd118a8ee7c0c6cf3ec69f"
+ },
+ "Split": {
+  "judgments": [
+   {
+    "evidence": {
+     "answers": [
+      1,
+      0
+     ],
+     "collision": [
+      0,
+      1
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=2)",
+    "head": "covers",
+    "index": 0,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "attained_classes": 2,
+     "decoder": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=2)",
+    "head": "covers",
+    "index": 1,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=2)",
+    "head": "force",
+    "index": 2,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "reversed": 3,
+  "source": "d8add5dd3ecba39dcababbb37fb2d3f2b0ba2cbe82614c2df8bdce93a76ee428",
+  "values": "4c8c4890fa9d21ed38c206cff46de88ded8c9b465475b18270fe528923f837ac"
+ },
+ "U": {
+  "judgments": [
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=0, domain=320)",
+    "head": "force",
+    "index": 0,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "reversed": 1,
+  "source": "1ffd04a4bfeb68e2fd339e3d3630589f16d5926e530787cd3acfd4189b91a23e",
+  "values": "241474e05bb8fcf3a6b7ad2847417ac89453d1181cecdd3b8d2d45e35f6e6673"
+ }
+}

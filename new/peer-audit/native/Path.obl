@@ -1,0 +1,23 @@
+model Path { port [x,y,z,t] compare = [[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]] }
+peer = other(turn(y,x),x)
+v = turn(peer,x)
+newPeer = other(turn(y,v),v)
+read peerDelta = [compare(x,other(peer,newPeer)),compare(y,other(peer,newPeer)),compare(z,other(peer,newPeer)),compare(t,other(peer,newPeer))]
+read before = [compare(peer,x),compare(peer,y),compare(peer,z),compare(peer,t)]
+read after = [compare(newPeer,v),compare(newPeer,y),compare(newPeer,z),compare(newPeer,t)]
+read changeInside = [compare(x,z),compare(v,z)]
+read sent = [compare(peer,turn(x,z)),compare(newPeer,turn(v,z))]
+read awake = [compare(peer,x),compare(newPeer,v)]
+read restored = [compare(peer,turn(x,turn(x,z))),compare(newPeer,turn(v,turn(v,z)))]
+read raw = [compare(t,x),compare(t,v)]
+read remote = [compare(t,turn(z,x)),compare(t,turn(z,v))]
+prove force([0,0,0,0],0,peerDelta,0)
+prove force([0,0,0,0],0,other(before,after),0)
+prove force([0,0,0,0],0,other(before,[1,0,1,0]),0)
+prove force([0,0],0,awake,1)
+refute covers([awake,raw],changeInside)
+prove covers([sent],changeInside)
+prove covers([remote],changeInside)
+prove force([0,0],0,other(sent,changeInside),1)
+prove force([0,0],0,other(remote,changeInside),0)
+prove force([0,0],0,restored,1)

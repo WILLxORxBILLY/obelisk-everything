@@ -1,0 +1,9 @@
+model Split { port [p0,p1,p2,p3] compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]] }
+q = other(p1,p2)
+read own = [compare(p0,p1),compare(p0,p1)]
+read internal = [compare(p2,p3),compare(p2,p2)]
+read plain = [compare(p0,turn(p2,p3)),compare(p0,turn(p2,p2))]
+read joint = [compare(p0,turn(q,p3)),compare(p0,turn(q,p2))]
+refute covers([own,plain],internal)
+prove covers([joint],internal)
+prove force([0,0],0,other(internal,joint),0)
