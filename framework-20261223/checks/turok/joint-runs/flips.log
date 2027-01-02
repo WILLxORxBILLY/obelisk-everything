@@ -1,0 +1,8 @@
+judgments: 7 ; broken by one flip: 6
+  broken by flipping startc at case 22 (signature (0, 0, 0)): prove force(one, 1, other(always, other(other(startc, part), change(startc, part))), 0)
+  broken by flipping always at case 24 (signature (0, 0, 0, 0)): prove force(change(change(other(startc, one), other(startd, one)), other(rel, one)), 1, always, 0)
+  broken by flipping never at case 24 (signature (0, 0, 0, 0)): prove force(change(change(other(startc, one), other(startd, one)), other(rel, one)), 1, never, 0)
+  no single flip changes it (all 8 signature-read trials): refute force(dl, 1, always, 1)
+  broken by flipping rsm at case 0 (signature (0, 0)): prove force(rsm, 1, dl, 1)
+  broken by flipping always at case 26 (signature (0, 1)): prove force(rsm, 1, always, 0)
+  broken by flipping rel at case 26 (signature (0, 1)): prove force(rsm, 1, rel, 0)
