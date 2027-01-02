@@ -804,7 +804,8 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   rule, so the symmetry law alone gives no one implementation there (step 272).
 - *The bill:* one use of x below the acts (240); two uses within 2 or 4 times (260); u uses within (13u + u²/4)(turns + 1);
   any program within turns × things (264); the factor 1 holds up to six answers (268).
-- *Open:* the factor 1 beyond six answers; a bound linear in the acts for any number of uses (Maldacena).
+- *Open:* the factor 1 beyond six answers (shown for all programs with paid turns on one side, step 276; 118 random
+  comparings beyond six answers fit); a bound linear in the acts for any number of uses (Maldacena).
 
 **3. Measure and physical geometry.**
 - *Measure, forced:* a weight that singles out nothing is equal within each orbit (`one_orbit_uniform`); shares of meanings
@@ -839,7 +840,9 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   line but one, the fitted powers of k of the four extra solutions, [3.0, 2.99, 2.99, 2.99] here against [3.0, 2.99, 2.98,
   3.0] in the log; those solutions are a basis of a four-dimensional space that the program does not fix, so the digits
   depend on the numerics (numpy 2.5.3 here); the claims, one law kept when the net is turned over, power 2.0 for it, about 3
-  for the rest, all changing sign, are reproduced). Its content: with every flat placement at rest to second order, of the ten
+  for the rest, all changing sign, are reproduced). *Found by the Maldacena session and confirmed here:* with one BLAS thread
+  (OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1) `StrongScan.py` matches its log exactly, so the difference came from
+  multithreaded sums; Pusey has also rounded those powers in the staged version. Its content: with every flat placement at rest to second order, of the ten
   first-order laws in four directions just one goes on, its metric that of the lengths times a number, and it is Regge's;
   four more solutions of third order change sign when the net is turned over. If it holds, the lead above (S forced to the
   metric of the lengths) is done, and the strength is what stays free.
@@ -914,6 +917,15 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   10 = 10 marks four directions and does not force them, as Ellis feared. Side result: moves of one point alone keep every
   law, in four and five directions; moves of two points tell them apart. StrongScan's four powers are now rounded to one
   decimal (goes up with the same push).
+- *Maldacena, step 276* (`f9885cb4e`, merged as `aeeda67cb`, `.obl` row `d82ca3abd`; rechecked here: `checks/BillFrontierScan.py`
+  as logged, `88m_one_side_paid.obl` 6 judgments each refused when flipped alone, `bill-frontier/replay.sh` PASS). When every
+  paid turn is on one side, products ≤ paid + ⌊fixed/2⌋ ≤ turns: the factor 1 for that whole class at any number of answers
+  (on paper; 400 programs checked, 147 exact). Beyond six answers, 118 random comparings each have a circuit within the
+  turns (the circuits come from a SAT search not in the replay; the scan reruns each stored circuit on every input); two are
+  unsettled. Barriers, cited: a factor-1 countermodel with two or more uses needs more products than answers, and none is
+  certified above n (Çalık, Sönmez Turan and Peralta 2019); a rule-given family beating "products ≤ c·acts" with c > 3.1
+  would beat Li and Yang's 3.1n − o(n) explicit circuit lower bound (STOC 2022). Still open: the factor 1 beyond six answers
+  in general, and a linear bound for any number of uses.
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
 Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
