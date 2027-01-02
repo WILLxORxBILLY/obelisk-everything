@@ -3222,6 +3222,34 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   premise is needed there, "the first case where the premise is pushed for by what the world must do"; the list now reads: partner links
   (light masses of single things, 554); the light of names (about 5); the start's kind; the strength of plain light and the masses of
   bodies held together come off it.
+  *Finster on run 109's attacks (by hand):* (b) the flat net is out on a ground of its own: taking the pattern as a world with the
+  records as the ones who ask, two facts on the same two kinds are other to the same records and silent to the rest, so by F7 they are
+  one meaning, and in the flat net's pattern the record has one side, not three, so no record; "no two facts on the same two kinds" is
+  "three sides told apart", said for the pattern (limit: it holds for the pattern as a world; unrolled, far records tell them apart). (a)
+  six kinds are out by the least count, or by "no strangers": if each two kinds share a fact, three facts each give four kinds each with
+  each and nothing else, and both six-kind patterns have kinds that share nothing (preferred, since it is no count, but put in). "LEAST
+  RECORD AND NO STRANGERS GIVE THREE DIRECTIONS": with d facts and each two kinds sharing one, there are d + 1 kinds, d(d + 1)/2 facts
+  and d(d − 1)/2 rings, equal to d just for d = 3. The four made facts of one record (h, r, J, g) add up to nothing, so any other writer
+  touches an even number of them, and the three neighbours sit at {h, g}, {r, g}, {J, g}, one on each axis, so the three axes of one
+  record are the ways to its three neighbours; g, shared by no single neighbour, is then picked, by which were shared first or by a name.
+  Attack on the net: "a ring closes only if it must" is what turns rings into directions, and it asks that going round two rings in
+  either order leads to the same place, Pusey's "who goes by two ways comes to the same", taken out of 506; to be named in the run.
+  [Checked here: the count d(d − 1)/2 = d only at d = 3 (`closure/recount/isotropy_check.py`); and by hand, if h + r + J + g = 0 then
+  for any w the four comparisons add to the comparison with 0, so w is other to an even number of them.]
+  *Lincoln on run 109's attacks (by hand, not audited):* (a) the symmetry law read at a knot is strong isotropy, every shuffle of a
+  knot's three ties extending to a symmetry of the net; the unrolled net is the largest abelian cover in its balanced placing, and among
+  such nets the strongly isotropic ones in two and three directions are the honeycomb, the diamond and the K4 crystal (T. Sunada,
+  "Crystals that nature might miss creating", Notices of the AMS 55, 208–215, 2008; see also arXiv 1904.07230; a recent chapter states
+  the list as proved, not rechecked by Lincoln), so with three ties only the honeycomb and K4 are left, and "six kinds (four directions)
+  are out, since some shuffle of a knot's ties does not extend". (b) under P2 a tie reads only its two ends, so three facts on the same
+  two kinds compare alike with everything, and by F7 they are one fact: the honeycomb's pattern collapses; so with (a) only K4 is left.
+  Weak spots named: strong isotropy of the placed net, the outside list, and "a fact is fixed by the two kinds it joins". [Checked here
+  by program, `closure/recount/isotropy_check.py`: the six-kind pattern K3,3 has every knot alike and all 6 shuffles of a knot's ties
+  extend (so, since every symmetry of a pattern lifts to its unrolled net, its net in 4 directions is strongly isotropic too); only the
+  prism fails (2 of 6); the cube (8 kinds, 5 directions) and the Petersen pattern (10 kinds, 6 directions) pass as well. So the claim that
+  six kinds are out because a shuffle does not extend does not hold for K3,3: Sunada's list is for two and three directions, which is
+  what is to be shown. Finster's "no strangers" does pick K4 among these, since K3,3, the cube and the Petersen pattern all have kinds
+  that share nothing. On (b) the two sessions agree: P2 with F7.]
 - *Finster on Pusey's cell and the least world (cell28.py, not pushed): "THERE IS ONE, AND IT IS EXACT."* The cell of 546 as the 63 real
   words on eight points has 28 words of square −1, what links make, among which nothing has three sides, so no record can be read in it,
   and 35 of square +1; turning the charge by one of the 28 as a writer c, made′(v) = made(v) + other(c, v), gives 36 made and 27 not, with
