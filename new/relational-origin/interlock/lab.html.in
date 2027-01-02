@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Obelisk · The two moving residents</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;color:#10283c;background:#f9f8f3;font:16px/1.45 system-ui,sans-serif;padding:24px 4%;max-width:1380px;--x:#00685f;--y:#ad4125;--light:#d8ede6;--rule:#b7c9ca}button,select{font:inherit;color:inherit;background:white;border:1px solid var(--rule);padding:8px 13px;border-radius:7px;cursor:pointer}button:hover,select:hover{border-color:#10283c}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d89416}button[aria-pressed=true],#play{background:#10283c;color:white}header,.flex,nav,.heading{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,.heading{justify-content:space-between}header{border-bottom:1px solid var(--rule);padding-bottom:13px}small,.cap{font-size:12px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--x)}h1,h2,p,h3{margin:0}h1{font-size:clamp(27px,3.5vw,46px);line-height:1.1;letter-spacing:-.045em}h2{font-size:20px}h3{font-size:16px}.heading{margin:22px 0}p{color:#475d6f}#sentence{max-width:590px;margin-top:8px}.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}article{border-top:2px solid #10283c;padding:13px 8px 10px}article p{font-size:14px;margin:3px 0}article svg{display:block;margin:auto;width:100%;max-width:355px;overflow:visible}#grid g{cursor:pointer}#grid text{pointer-events:none}#grid g:hover rect,#grid g.sel rect{stroke:#11283b;stroke-width:2.6}.x{color:var(--x)}.y{color:var(--y)}strong{font-weight:700}.bar{border:1px solid var(--rule);border-radius:10px;padding:12px 15px;margin:10px 0 22px;background:#fff}.bar nav{gap:7px}input{accent-color:var(--x);cursor:pointer;flex:auto;min-width:100px}#ticker{font:bold 15px monospace;font-variant-numeric:tabular-nums}#strip{display:grid;grid-template-columns:repeat(49,1fr);margin:12px 0 7px;gap:2px}#strip button{background:var(--x);color:white;padding:5px 0;border:0;border-radius:3px;font:13px monospace}#strip button.orange{background:var(--y)}#strip button:nth-child(7n+1){margin-left:3px}#strip button.sel{outline:2px solid #172735;outline-offset:2px}#flag{border-radius:8px;padding:12px 21px;font-size:20px;font-weight:700;background:#d8ede6}#flag.y{background:#f8e3d7}#note{border-block:1px solid var(--rule);padding:16px 0;margin:8px 0 22px}aside{border-radius:12px;padding:20px;background:#10283c;color:white}aside p{color:#d4e5e7}aside button{color:#10283c}aside h2{margin-bottom:8px}#trace{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}#trace section{padding:13px;background:#1c3e50;border:1px solid #49707c;border-radius:5px}#trace section.lit{border-color:#ffd69b;color:#ffdb9c}#trace code{color:#b9e4da;display:block}#result{font-weight:bold;color:#ffdb9c;margin:10px 0}.facts{margin-top:30px}details{margin:14px auto;padding:12px;background:white;border:1px solid var(--rule);border-radius:6px}summary{cursor:pointer;font-weight:bold}details p{margin:10px 0}.bottom{font-size:13px;margin:20px 0}code{font:15px/1.6 monospace;overflow-wrap:anywhere}#stats{font-size:14px}#live{font-weight:700;font-size:17px}#bank{font-weight:bold}.side{padding-top:8px;min-height:54px}
+@media(max-width:810px){body{padding:14px}.tri{grid-template-columns:1fr}#strip{grid-template-columns:repeat(7,1fr);gap:4px}#strip button{padding:8px}#trace{grid-template-columns:1fr 1fr}article{padding-inline:0}nav button{flex:auto}header{gap:6px}.side{min-height:0}}
+</style>
+<header><span class="cap">Obelisk &nbsp; / &nbsp; Origin &nbsp; 89 — 91</span><div class="flex"><label for="bank">Original roots</label><select id="bank"><option>E</option><option>U</option></select><button id="csv">Export 49 cuts ↓</button></div></header>
+<main>
+<div class="heading"><div><h1>One bit, two moving residents</h1><p id="sentence">Step through the coupled return. Every enabled write changes the relative position. No step number enters the decision.</p></div><div id="flag" aria-live="polite"></div></div>
+<div class="bar"><nav><button id="home" title="First cut">Reset</button><button id="prev" aria-label="Previous cut">←</button><button id="play">Play</button><button id="next" aria-label="Next cut">→</button><button id="block">+7 hits</button><input id="pos" type="range" min="0" max="48" value="0" aria-label="Joint cut"><span id="ticker"></span></nav>
+<div id="strip"></div>
+<div class="heading" style="margin:0"><span id="stats"></span><small>Tiles give actor indices</small></div></div>
+<div class="tri">
+<article><h2>01 &nbsp; The seven links</h2><p><strong class="x">● X</strong> and <strong class="y">◯ Y</strong> each occupy two links.</p>
+<svg role="img" aria-label="Projection supports, return maps and active actor" id="ring" viewBox="0 0 352 314"></svg>
+<div class="side"><code id="rows"></code><p>Heavy rim edge = next actor. Inner arrows show the five-cycle from Y’s return.</p></div>
+</article>
+<article><h2>02 &nbsp; The 49 paired positions</h2><p><strong class="x">X moves right</strong> · <strong class="y">Y moves up</strong> · both wrap</p>
+<svg role="img" aria-label="Click any numbered cut, columns r and rows s" id="grid" viewBox="0 0 322 314"></svg>
+<div class="side"><code id="diff"></code><p>Choose any square. Its number records the visit order from this bank’s entrance.</p></div></article>
+<article><h2>03 &nbsp; The ten cases</h2><p>Filled disks respond to the projection of X.</p>
+<svg role="img" aria-label="Ten case grades in the chart fixed by the Y return" id="fields" viewBox="0 0 322 314"></svg>
+<div class="side"><span id="live"></span><p>Grade IDs label the two five-case blocks. The minimum concerns both return maps.</p></div></article></div>
+<div id="note"><strong id="which"></strong><p id="reason"></p></div>
+<aside>
+<h2>Interrupt the decision &nbsp; / &nbsp; E control</h2><p>Hold Y at row 51. Read actor 0 at d = 2, then let X move before the second read. Y is unauthorized throughout this interval.</p>
+<div id="trace"></div>
+<div class="flex"><label for="pause">Intervening X writes</label><input type="range" id="pause" min="0" max="3" value="3"><button id="unsafe" aria-pressed="true">Snapshot test</button><button id="safe" aria-pressed="false">Safe test</button></div>
+<div id="result" aria-live="polite"></div><p id="explain"></p>
+</aside>
+<div class="tri facts"><article><small>Present</small><h2>One comparison</h2><p>The positive side takes five turns per seven, the silent side two. The role split is supplied. A pending grant can stall forever.</p></article>
+<article><small>Return</small><h2>Two sign reversals</h2><p>One local lap of Y returns its grade with opposite sign. Two restore it. Reversing only the grant polarity leaves the wrong sign after 49 hits.</p></article>
+<article><small>Reuse</small><h2>1, 6 or 21 charts</h2><p>One chart survives both returns at a positive cut. A silent cut needs six for closure. Arbitrary starting cuts together require 21.</p></article></div>
+<details><summary>Reproduce the current signal</summary><p id="raw"></p><p>The actor row uses bit 0 first. X advances its phase r and Y decreases s. The difference always increases by one modulo seven. The comparison is zero only at 1 and 6. Each ring actor exchanges the two endpoints of its edge. The dark green chord is the transposition left by the 35 X turns.</p><p>Both current case fields were reconstructed from the Y return. The four’s bit of the number of filled positions is exactly the Y grant. A case is shown by its grade under the bilinear identification, in the E chart for both banks.</p></details>
+<p class="bottom">Offline proof explorer • Verified finite traces from the E and U fixtures. Navigation is a view of the data. A previous cut is recovered by the inverse word. No physical issuance, probability model or autonomous activation is inferred.</p>
+</main><script>
+const data=__BANKS__, pictures=__SHAPES__;
+const $=id=>document.getElementById(id);let t="E",n=0,timer=null,secure=false;
+const put=(i,v)=>$(i).textContent=v;
+const pad=i=>String(i).padStart(2,'0');
+function stop(){clearInterval(timer);timer=null;put('play','Play')}
+function choose(i){stop();show(i)}
+function show(i){
+ n=(i+49)%49;const d=data[t],c=d.cuts[n],e=c.owner,m=c.support;
+ $('pos').value=n;put('ticker','Cut '+pad(n)+' / 48');
+ $('flag').className=e?'y':'x';put('flag','B = '+(1-e)+'   ·   '+(e?'Y':'X')+' takes actor '+c.k);
+ $('ring').innerHTML=pictures[t][n][0];$('fields').innerHTML=pictures[t][n][1];
+ document.querySelectorAll('[data-i]').forEach(a=>a.classList.toggle('sel',Number(a.dataset.i)===n));
+ put('rows','X row '+c.h+'   /   Y row '+c.g);
+ put('diff','r = '+c.r+'   s = '+c.s+'   d = '+c.d);
+ put('stats','Before this cut   ·   '+d.cuts.slice(0,n).filter(a=>!a.owner).length+' / 35 X writes   ·   '+d.cuts.slice(0,n).filter(a=>a.owner).length+' / 14 Y writes');
+ put('live',e?'No common chart':'One common chart');$('live').className=e?'y':'x';
+ put('which',['Disjoint projections   /   S₅','One common link   /   S₆','Equal projections   /   C₂ × C₅'][m]);
+ put('reason',['The X transposition acts inside the five positions cycled by Y. Together they permute all five.','The X transposition joins the five-cycle to one more link. Six positions can now permute freely, defeating any single chart.','The X transposition acts entirely outside the five-cycle. The two returns commute. Exchanging the residents preserves the comparison data.'][m]);
+ put('raw','Root turns '+d.seq.join(' → ')+'. Cap product in slot order '+d.order.join(' · ')+'. Initial X and Y slots '+d.x+' and '+d.y+'. Signed grades '+c.x+' and '+c.y+' for the displayed root section. Local actor orders '+d.W.join('')+' and '+d.V.join('')+'.');
+}
+function reset(){
+ t=$('bank').value;$('grid').innerHTML=data[t].grid;
+ $('strip').innerHTML=data[t].cuts.map((c,j)=>'<button data-i="'+j+'" aria-label="Cut '+j+', actor '+c.k+'" class="'+(c.owner?'orange':'')+'">'+c.k+'</button>').join('');choose(0)
+}
+for(const k of ['strip','grid'])$(k).onclick=e=>{const a=e.target.closest('[data-i]');if(a)choose(+a.dataset.i)};
+$('prev').onclick=()=>choose(n-1);$('next').onclick=()=>choose(n+1);$('home').onclick=()=>choose(0);$('block').onclick=()=>choose(n+7);
+$('bank').onchange=reset;$('pos').oninput=e=>choose(+e.target.value);
+$('play').onclick=()=>{if(timer){stop();return}put('play','Pause');timer=setInterval(()=>show(n+1),850)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+$('csv').onclick=()=>{let h=['r','s','d','owner','k','x','y','h','g','z'];let csv=['cut,'+h.join(',')+',case_weight,min_charts',...data[t].cuts.map((c,i)=>[i,...h.map(k=>k=='owner'?(c[k]?'Y':'X'):c[k]),c.weight.reduce((a,b)=>a+b),c.owner?6:1].join(','))].join('\n');
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Origin-'+t+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+function check(){
+ let r=+dep(),old=!secure,j=old?4:6,rows=data.E.rows.slice(2,6),b=(rows[r]>>j)&1,pass=old?b:1-b;
+ $('trace').innerHTML=rows.map((h,i)=>'<section class="'+(r==i?'lit':'')+'"><b>d = '+(i+2)+'</b> · row '+h+'<code>q₀ = '+(h&1)+'</code><code>q'+j+' = '+((h>>j)&1)+'</code></section>').join('');
+ for(const k of ['safe','unsafe'])$(k).setAttribute('aria-pressed',String((k=='safe')===secure));
+ put('result','After '+r+' writes   /   replies 0, '+b+'   /   '+(pass?'False grant to Y':'Y waits'));
+ put('explain',secure?'The second reader stays positive across this ungranted run. Its zero test cannot pass prematurely.':'At three intervening writes the two samples imitate a stationary d = 1. The owner never had permission during the read.');
+}
+const dep=()=>$('pause').value;$('pause').oninput=check;
+$('safe').onclick=()=>{secure=true;check()};$('unsafe').onclick=()=>{secure=false;check()};reset();check()
+</script></html>

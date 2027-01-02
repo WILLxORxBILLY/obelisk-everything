@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[**Two moving residents**](INTERLOCK.md) · [Interactive lab](interlock.html) · [89 · Forced motion](REPORT-89.md) · [90 · Safe reads](REPORT-90.md) · [91 · Return geometry](REPORT-91.md) · [Handoff](HANDOFF-91.md)
+
 [**What survives when rings overlap?**](OVERLAP.md) · [Laboratory](overlap.html) · [87 · Selection theorem](REPORT-87.md) · [88 · Acquisition price](REPORT-88.md) · [Handoff](HANDOFF-88.md)
 
 [**Can establishing a relationship oblige the next act?**](ONSET.md) · [Interactive experiments](onset.html) · [Reply dynamics](REPORT-85.md) · [Selection theorem](REPORT-86.md) · [Replay](ONSET.md#replay)
