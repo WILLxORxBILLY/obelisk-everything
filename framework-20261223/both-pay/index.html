@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Step 284: the factor 1 where both sides pay</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#d6dbe4;--bg:#fbfbfd;--card:#fff}
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:24px;max-width:980px}
+h1{font-size:21px;margin:0 0 4px}h2{font-size:16px;margin:0 0 8px}p.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+table{border-collapse:collapse;font-size:13px;width:100%}td,th{border:1px solid var(--line);padding:4px 8px;text-align:left}select,button{font:inherit;font-size:13px}
+#verdict{font-weight:600}code{font-size:12px;word-break:break-all}
+</style></head><body>
+<h1>Step 284: the bill's factor 1 where x is used once on each side and both sides pay</h1>
+<p class="sub">The reading of two walks is a bilinear form in their prefix products (proved here on paper, checked). With one side paying once or not at all the factor 1 is easy; where both sides pay it is hard, and no pure chain of one product per paid step proves it.</p>
+<div class="card"><h2>Pure chains (exact, 20 comparings each, world of six pairs)</h2><table id="chains"></table></div>
+<div class="card"><h2>7 answers, both sides paying: every comparing and its outcome</h2>
+<label>comparing <select id="pick"></select></label> <button id="run">check its circuit in the browser</button>
+<p id="info"></p><p id="verdict"></p><code id="walks"></code><p id="tally" class="sub"></p></div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let h='<tr><th>p</th><th>q</th><th>no pure chain</th></tr>';for(const [p,q,no,t] of CHAINS)h+=`<tr class="row"><td>${p}</td><td>${q}</td><td>${no} of ${t}</td></tr>`;$('chains').innerHTML=h;
+CERT.forEach((c,i)=>$('pick').add(new Option(`${i+1}: p = ${c.p}, q = ${c.q}, degree ${c.degree}: ${c.circuit?c.how:'not settled'}`,i)));
+function show(){const c=CERT[+$('pick').value];$('info').textContent=`${c.N} answers, ${c.turns} turns (paid ${c.p} + ${c.q}, fixed ${c.fP + c.fQ}), degree ${c.degree}. ${c.circuit?'Stored circuit: '+c.circuit.length+' products ('+c.how+').':'Not settled: no circuit with at most turns products was found within the budget.'}`;
+ $('walks').textContent=JSON.stringify(c.P)+'  compared with  '+JSON.stringify(c.Q);$('verdict').textContent=''}
+function check(){const c=CERT[+$('pick').value];if(!c.circuit){$('verdict').textContent='Nothing to check: this comparing is not settled.';return}const N=c.N,T=BigInt(c.tt);let ok=0;
+ for(let r=0;r<1<<N;r++){const g=[];const val=L=>(L[0]+L[1].reduce((s,j)=>s+((r>>j)&1),0)+L[2].reduce((s,k)=>s+g[k],0))&1;for(const [A,B] of c.circuit)g.push(val(A)&val(B));if(val(c.out)===Number((T>>BigInt(r))&1n))ok++}
+ $('verdict').textContent=`The circuit agrees with the reading on ${ok} of ${1<<N} patterns of answers.`}
+$('pick').onchange=show;$('run').onclick=check;show();
+const settled=CERT.filter(c=>c.circuit).length;$('tally').textContent=`${settled} of ${CERT.length} settled with at most turns products; ${CERT.length-settled} not settled.`;
+</script></body></html>

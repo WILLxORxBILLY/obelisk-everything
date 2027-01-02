@@ -1052,6 +1052,22 @@ Billy: "Attack step 374". Step 280.
 
 ---
 
+### Run AW. The bill's factor 1 where both sides pay
+
+Billy: "DO A FUCKING MASSIVE BREAKTHROUGH". Step 284.
+
+**Collision.** The factor 1 beyond six answers was proved when one side does not pay (step 276). Where both sides pay was untested.
+
+**Report.**
+1. *The reading of two walks is a bilinear form in their prefix products.* [on paper; checked]
+2. *Of 62 comparings with 7 answers where both sides pay, 34 fit, and 28 are not settled.* [circuits checked]
+3. *A shaped search certifies in seconds what the unconstrained one cannot.* [checked]
+4. *No pure chain of one product per paid step exists for many comparings.* [exact]
+
+**Outcome.** Open. The hard core is located, with a normal form and a fast certificate. Not the breakthrough asked for.
+
+---
+
 ## Where each earlier result stands
 
 | Result | Register | In `.obl` | Supplied or outside |

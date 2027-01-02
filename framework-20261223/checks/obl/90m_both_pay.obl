@@ -1,0 +1,20 @@
+# Step 284. Billy, Jan 2: "READ ALL ... DO A MASSIVE BREAKTHROUGH" (hard problem 2, the bill where both sides pay).
+# World of three pairs. Two walks from x, both paying: x turns 14 and that thing turns 46; x turns 6. Compared. Cases: the
+#   eight patterns of x's answers to the three fixed things. tkl = pi_k rho_l B(Delta_k, E_l): pi, rho the two walks' prefix products of
+#   their paid questions, Delta, E the changes of what each walk is left with (step 284's normal form). other() adds (xor).
+# With one read, the number in a judgment is its value; with a list, the group of cases that read alike, numbered as they first come up.
+model BothPay {
+  case [y000, y001, y010, y011, y100, y101, y110, y111]
+}
+read unit = [1, 1, 1, 1, 1, 1, 1, 1]
+read reading = [1, 1, 1, 0, 1, 1, 0, 1]
+read t00 = [1, 1, 1, 1, 1, 1, 1, 1]
+read t01 = [0, 0, 0, 1, 0, 0, 0, 1]
+read t10 = [0, 0, 0, 0, 0, 0, 0, 0]
+read t11 = [0, 0, 0, 0, 0, 0, 0, 0]
+read t20 = [0, 0, 0, 0, 0, 0, 1, 0]
+read t21 = [0, 0, 0, 0, 0, 0, 0, 1]
+# the reading is the sum of the six terms
+prove force(unit, 1, other(reading, other(other(other(other(other(t00, t01), t10), t11), t20), t21)), 0)
+# the first walk's terms alone (l = 0) are not the reading: the products of both walks are needed
+prove force(unit, 1, other(reading, other(other(t00, t10), t20)), "free")
