@@ -2399,7 +2399,9 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   source that admits one (A1), so it is supplied", with the Dec 23 syntheses: "A derived profile is not self-admitting".]
 - *Step 506 (Pusey, `d8d610bde`; landed and rechecked here: `WhyThree.lean` (13 theorems) compiles on Mathlib v4.15.0 with axioms as
   logged and no `sorryAx`; `WhyThreeScan.py` reruns to its log; `s506_five.obl`, 10 judgments, each refused when turned round alone),
-  why three directions.* Each place has the same n points and the same law, names and
+  why three directions.* [Pusey withdraws, after Finster's break: "three directions at most" is withdrawn as a statement on space,
+  and stands for a place of four points; "That a walker is no more than such a place is put in." The correction is in 506's own text,
+  staged with step 510.] Each place has the same n points and the same law, names and
   all; a step is a real table B that is its own mirror, steps in different directions are other, and B B = 1. Then three directions
   need at least four points and four need at least six (`WhyThree.four_points`, `six_points`; Lean, all real tables, any n); a place
   with a thing and its record has two cells, four points (run 95), so three is the most; with the three come just two kept things, each
@@ -2511,6 +2513,19 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   and four of them give −1; (1 + B_y)/√2 keeps no sizes; and going the step, B_y x B_y, only turns the sign of every other step. My
   reading: the two sides agree, since the register's made things square to −1, so Finster's (1 + y)/√2 with a made y is Pusey's
   (1 + i B_y)/√2.]
+- *"Force the one act" (Billy, in the Ellis session; run 106 under way, not a result).* Ellis's lead: (1) two acts are none, T_y T_y = 1 on
+  meanings, so a step of an even number of acts can be told by nobody, and an odd number is one act; (2) which step is the one act: with
+  (1 + c y) as the step, (1 + c y) x (1 − c y) = (1 − c²) x + 2c y x, so for c = 0 x stays, for c without bound x becomes −x, only a sign,
+  and only for c² = 1, each way counted once, does x become y x, the core's x + y: "a step is one act" and "each way counts once"
+  (Pusey's 1 + w, Lincoln's c = 1) are one premise; (3) for any three each two other, s = x + y + z is silent to all three, so x + y = z + s
+  and no step can tell it from z, while for four or more x1 + x2 + x3 is other to x4: "the same steps, as far as steps can tell" holds
+  for D = 3 and no other D > 1, with any number of cells; (4) why one cell: if nothing picks out the steps (the set is the same after
+  every act of any way of the mover) and steps are each two other, the mover has just one cell, since for u, u′ both other to a step v,
+  u + v and u′ + v are steps, so u and u′ are other, and two cells hold two that are silent; (5) so a net has four directions only if the
+  net picks them. [Checked here by hand: (2) holds for y of square −1, and divided by (1 + c y)(1 − c y) = 1 + c² it is a turn by 2
+  arctan c in the plane of x and y x, a quarter of a full turn at c = 1 and a half at c without bound; (3) B(s, x) = 0 + 1 + 1 = 0 and
+  B(x1 + x2 + x3, x4) = 1; (4) B(u + v, u′ + v) = B(u, u′) + 1 + 1 + 0 = B(u, u′), and in two cells, for u other to v, any nonzero w
+  silent to both u and v gives u′ = u + w other to v and silent to u.]
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
