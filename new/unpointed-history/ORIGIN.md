@@ -1,0 +1,33 @@
+# What can certify a beginning with no time window?
+
+There are three different claims. A comparison is positive, an effective turn occurs, and there is a least such occurrence. Even if one calls the positive relation itself an act, F2 alone supplies no order on those relations and no designation of 255 as the first turn.
+
+## Bare test
+
+Keep exactly the same historical generating masks, other, charge, turn operations and all static answers. The F20 finite-word interpretation admits the empty trace. Evaluating a static question gives the same answer whether the trace is empty or a first letter is subsequently chosen. [AskFirst.obl](data/AskFirst.obl) asks the original evaluator which of the 256 possible actors leave port 1 fixed. It finds 128 other choices, among them 3 and 255. On this probe their outputs are 2 and 254. Positive comparison, force on an inhabited fibre and the existence of an executable distinguished expression do not select a trace. This countermodel uses the unrestricted menu. Even eliminating every alternate actor by the extra constraints in [the response theorem](README.md) leaves the identity map.
+
+For a response with an effective step the moving probe must be odd. On odd probes the full moving response alternates x and x+c. Set the profile at every even integer to x and at every odd integer to x+c. Each next step is the very same lawful turn. Every step is effective, and each has a predecessor. The [native check](data/Origin.obl) tests both effectiveness and exact two-step return on all 128 possible odd inputs. A line or ray here solves local equations. Each finite part is executable. Neither infinite object is a finite word in the F20 grammar. Restricting *actual* histories to nonempty finite words would supply both existence and a left boundary.
+
+## A sharper obstruction for finite controllers
+
+Assume only for this theorem a finite context set, deterministic time-independent successor and a single nonempty history extending forever to the right. Allow either a ray or a line. Contexts include all retained state. A first context need not be a first effective turn if idle steps are allowed.
+
+* **One context can suffice.** Knowing the successor and that a context outside its cycles actually occurs forces a beginning. Otherwise an arbitrarily long predecessor chain in the finite set would repeat before reaching that context. A repeat traps the future in a cycle. In fact a transient context of an m-state machine occurs at most m−2 steps from the beginning, since the path through it has no repeats and must leave at least one cycle state unused. A chain of m−1 transient contexts followed by one fixed context attains the bound. Where all transitions are effective a first act follows. Without occurrence evidence this test cannot be applied.
+* **Exact converse for local observations.** If all visited contexts lie on cycles, the history follows one cycle. Even the language of *all* unpointed finite blocks with full context, actor and successor labels is compatible with the line and with every rotation as a ray. Each allowed block occurs countably infinitely often in each, and its limiting frequency is the number of matching phases divided by the period. Indeed the start of any block can be shifted by sufficiently many periods to lie beyond any proposed cut. This includes any reading computed within such a block. It excludes a test for absence of a predecessor in the history, which is a boundary observation. The same conclusion holds for an observed rightward trajectory of unlimited length with unknown past.
+* **If the rule is unknown**, even just the set of all visited ordered context pairs suffices to distinguish the two regimes. In a transient ray the initial context is the unique source absent from the set of successors. Every other visited context has an incoming edge, and an incoming edge to the initial context would close a cycle. In the recurrent case every context has an incoming edge and any can be initial. This converse describes what extra information would buy. No such set is an input to the response derivation. Repeated or incomplete context names, nondeterminism, a finite stop, or an unbounded counter can invalidate the test. For instance integer successor has a fully transient line.
+
+The extra one-step conditions have a surprising cost. The [classification](CLASSIFICATION.md) makes every stationary admissible response a permutation. Thus **the very conditions that isolate 255 exclude every transient witness** on this state space. The [hidden controllers](MEMORY.md) also permute their used contexts. The result about periodic orbits requires a stationary rule. If arbitrarily choosing different maps at each instant is allowed, both silence and the all-active alternating line are still admissible.
+
+## A first label can change while all local statistics stay fixed
+
+Use the one-symbol controller. One cycle is
+
+    1  —22→  23  —233→  254  —255→  1
+
+The middle context 23 carries the sole implicit symbol. Every turn is hot. From either odd context the next odd context is exactly the partner prescribed by T_c. On the line there is no first label. The three rays start with different labels. Even allowing only odd starting contexts leaves both 22 and 255 as possible first actors. This example concerns hidden implementations. For a direct one-step response every moving phase already uses 255.
+
+[Cut.obl](data/Cut.obl) checks the finite force and covers consequences on the four mathematically specified alternatives. Its equal support codes come from the periodicity proof. [noorigin.py](noorigin.py) compares all phases at lengths 1,2,3,4,9 and 32 on all 384 controller cycles and independently enumerates every deterministic function on one through six named states, grouping every ray by pair support. At six states there are 415 cycle supports and 7,830 transient supports. The exhaustive test costs O(m^(m+2) log m) time using sorted supports, whereas classifying a given successor graph only takes linear time with standard cycle detection. [Ledger](data/origins.json).
+
+## Formal scope
+
+[Lean](Origin.lean) proves stationarity from a silent fixed space, reconstruction from binary inequalities, pointwise and global rigidity given the stated bank identities and frozen masks, absence of a least update on a fully moving line, and the periodic shift lemma. [Axiom output](Origin.log) has no admitted proofs. The inputs to these lemmas are proved mathematically in the study and checked separately on the finite fixture. There is no formal translation of the interpreter into Lean. The graph classification, extremal count and controller matching arguments are paper proofs with executable controls.

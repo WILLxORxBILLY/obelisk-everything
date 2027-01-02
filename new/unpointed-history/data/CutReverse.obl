@@ -1,0 +1,10 @@
+model Cut { case 4 }
+read support = [0,0,0,0]
+read starts = [1,1,1,0]
+read leadsC = [0,0,1,0]
+read origin = [1,23,254,0]
+prove covers([support],starts)
+prove covers([support,starts],leadsC)
+prove force(starts,1,leadsC,1)
+prove force(starts,1,leadsC,0)
+refute covers([origin],leadsC)
