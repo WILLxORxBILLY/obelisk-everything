@@ -1,0 +1,44 @@
+Python 3.12.14
+rustc 1.85.1 (4eb161250 2025-03-15)
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+directed echo ranks 3 [3, 9, 17]
+directed echo ranks 4 [4, 16, 42, 49]
+directed echo ranks 5 [5, 25, 85, 120, 129]
+directed echo ranks 6 [6, 36, 151, 256, 310, 321]
+directed echo ranks 7 [7, 49, 245, 490, 679, 756, 769]
+directed echo ranks 8 [8, 64, 372, 862, 1366, 1674, 1778, 1793]
+Hits 7 judgments, rejected []
+Echo 1793 judgments, rejected []
+four-step returns 109
+Returns 15 judgments, rejected []
+separating comparison rows used 8
+Lost 2 judgments, rejected [1]
+Lost probe (86, 85, 77) full [0, 1] pooled [0, 0]
+'Echo.centralLoop' does not depend on any axioms
+'Echo.packing' depends on axioms: [propext, Quot.sound]
+'Echo.sharpJ8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.lostPair' does not depend on any axioms
+'Echo.cannotReset' does not depend on any axioms
+'Echo.suffixSeparation' does not depend on any axioms
+'Echo.transport' does not depend on any axioms
+'Echo.squarePolar' depends on axioms: [propext]
+'Echo.orderFlip' does not depend on any axioms
+'Echo.fork' does not depend on any axioms
+'Echo.jointKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.cancellation' does not depend on any axioms
+3 3 sat sat
+4 4 sat unsat
+singular spaces by dimension [1, 135, 1575, 2025, 270]
+sparse promise, removals tested 36 packing on every maximal singular space passed
+r, states, distinct actions, left grades 0 512 512 256
+r, states, distinct actions, left grades 1 256 512 128
+r, states, distinct actions, left grades 2 128 512 64
+r, states, distinct actions, left grades 3 64 512 32
+r, states, distinct actions, left grades 4 32 512 16
+basis half-length letters 8220 replayed letters 16440
+all 3x3 wirings by Gram rank [22, 154, 168, 168]
+fixed 7 rejected, viable prefixes with enough remaining indices [1, 24, 128, 22, 0, 0, 0, 0]
+fixed optimum 8 probes [10, 43, 27, 55, 35, 42, 96, 49] adaptive optimum 7 depth counts {6: 19, 7: 90}
+even return prices [7, 109, 2083, 42649, 901567, 19423237, 423919195, 9340224049, 207251920759]
+PASS
+PASS including expected native exit 2, Lean components, independent controls and regenerated atlas

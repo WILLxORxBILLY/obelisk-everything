@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · The doubled word</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#15394d;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1230px;margin:auto;padding:2rem}header{border-top:5px solid #15394d;padding-top:1.2em}
+h1{font:clamp(2.65rem,6vw,4.6rem)/1.05 Georgia,serif;margin:.2em 0;letter-spacing:-.035em}
+p{color:#425d6c;max-width:76ch;margin:.55em 0}small{letter-spacing:.12em;color:#007468;text-transform:uppercase;font-weight:bold;font-size:.74rem}
+article{display:grid;grid-template-columns:1fr 1fr;gap:1.05rem;margin:1.4em 0}section{padding:1.4em;background:white;border-radius:10px;border:1px solid #d1dedf;min-width:0}
+h2{font-size:1.28em;margin:0 0 .5em}nav,label{display:flex;flex-wrap:wrap;gap:.55em;align-items:center}nav{min-height:45px}
+button,select{font:inherit;color:inherit;background:white;cursor:pointer;padding:.48em .8em;border-radius:6px;border:1px solid #9eb4bd}button:hover,button[aria-pressed=true]{background:#00796f;color:white}
+input{accent-color:#00796f;max-width:100%}input[type=range]{width:116px}
+output{display:block;background:#edf6f2;border-left:3px solid #00796f;padding:.7em;min-height:4.35em;font:600 .92rem/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+svg{width:100%;display:block;margin:.6em 0}svg text{font:14px system-ui;fill:#23445a}
+a{color:#007065}footer{font-size:.93em;color:#405c6b}
+@media(max-width:870px){main,section{padding:1rem}article{grid-template-columns:1fr}svg text{font-size:16px}}
+</style><main><header><small>Obelisk &nbsp; / &nbsp; Vacuum, Thermodynamics and Continuum &nbsp; · &nbsp; Atlas 06</small>
+<h1>The doubled word</h1>
+<p>One charge answer can force an order distinction. Watch the bit change between copies, explore smaller recorders, then recover a four-hit history using only integrated charge probes.</p>
+<nav><button id="play" aria-pressed="false">Run echo</button><button id="walk" aria-pressed="false">Run probes</button><button id="reset">Reset</button></nav></header>
+<article>
+<section><small>01 / Only right appends</small><h2>What survives the second copy?</h2>
+<nav><label>Half <select id="word"><option>12345</option><option>1234</option><option>12</option><option>345345</option><option>12345678</option></select></label><label>Step <input type="range" id="step" min="0" max="10"></label></nav>
+<svg id="echo" viewBox="0 0 460 210" role="img" aria-label="Two orders as they pass through a doubled word"></svg>
+<output id="one"></output><p>The second row exchanges the first two names in both copies. Dots below each row give its bit after each letter. The divider marks the half for the reader. The device gets no boundary signal.</p></section>
+<section><small>02 / Hidden grades</small><h2>Can a smaller record prepend?</h2>
+<nav><label>Hidden bits <input type="range" min="0" max="4" id="r"></label><label>Grade <input id="grade" type="range" min="0" max="255"></label></nav>
+<svg id="group" viewBox="0 0 460 210" role="img" aria-label="Grade masks permitting a computed left action and controller sizes"></svg>
+<output id="two"></output><p>Each square is a possible grade of the block to prepend. Teal means the current record suffices. All five examples distinguish the same 512 transformations on the right. Extra comparisons are needed to force the largest record.</p></section>
+<section><small>03 / Read one of 109 returns</small><h2>How many probes identify the signal?</h2>
+<nav><label>Signal <input type="range" id="sig" min="0" max="108"></label><label><input id="fixed" type="checkbox">Fixed eight</label><label>Answers <input type="range" id="k" min="0" max="7"></label></nav>
+<svg id="tree" viewBox="0 0 460 210" role="img" aria-label="Adaptive or fixed narrowing of the candidate history bank"></svg>
+<output id="three"></output><p>Bars count remaining candidates on a log₂ scale. Each selected probe is itself a legal four-hit return. The last answer uses the three aligned differences between the signal and the probe.</p></section>
+<section><small>04 / Timing faults</small><h2>Which histories become identical?</h2>
+<nav><button id="unit">Identity</button><button id="pool">Pool 1 + 3</button><button id="dup">Duplicate</button></nav>
+<svg viewBox="0 0 460 210" id="mix" role="group" aria-label="Editable three by three binary mixer and row multiplicities"></svg>
+<output id="four"></output><p>Click any switch or focus it and press Enter. Each row XORs the selected cuts before charge is read. The bars count different answer rows among all 109 returns, grouped by how many histories share each row.</p></section>
+</article><footer>J8 · All calculations run offline. <a href="ECHO.md">Echo</a> · <a href="COMPRESSION.md">Compression</a> · <a href="DEPTH.md">Finite depth</a> · <a href="HISTORY.md">Time mixing</a> · <a href="PROBES.md">Probe optima</a></footer></main>
+<script>
+const D=REPORT_DATA,$=s=>document.getElementById(s),num=s=>Number($(s).value),yes=s=>$(s).checked,
+teal='#00796f',red='#b74526',ink='#173b52',grey='#e0e9eb',muted='#75909b',
+dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',
+txt=(x,y,t,c=ink)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" style="fill:'+c+'">'+t+'</text>',
+line=(x,y,a,b,c=grey,w=1)=>'<path d="M'+x+' '+y+'L'+a+' '+b+'" stroke="'+c+'" stroke-width="'+w+'"/>',
+rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+c+'"/>',
+pop=x=>x.toString(2).split('1').length-1,Q=x=>+([1,2].includes(pop(x)%4)),P=D.paths;
+function echo(){
+ let w=[...$('word').value].map(Number),n=w.length,s='',bits=[];
+ $('step').max=n*2;let k=num('step'),a=400/(2*n);
+ s+=txt(130,17,'First copy')+txt(330,17,'Second copy')+line(230,25,230,200,muted);
+ for(let j=0;j<2;j++){
+ let v=w.slice();if(j)[v[0],v[1]]=[v[1],v[0]];
+ let b=0,x=0,y=59+j*88;
+ [...v,...v].forEach((t,i)=>{
+ let u=30+(i+.5)*a;
+ if(i<k){b^=pop(x>>(t-1))%2;x^=1<<(t-1)}
+ s+=rect(u-a*.41,y-21,a*.82,38,i>=k?grey:(i%n<2?teal:ink))+txt(u,y+4,t,i>=k?ink:'white');
+ if(i<k)s+=dot(u,y+40,10,b?red:grey)+txt(u,y+45,b,b?'white':ink)
+ });bits.push(b)
+ }
+ $('echo').innerHTML=s;$('one').textContent='Step '+k+' / '+2*n+' · bits '+bits.join(' and ')+(k===n?' · opposite at half':k===2*n?' · same charge '+bits[0]:'')
+}
+function group(){
+ let r=num('r'),j=num('grade'),m=D.models[r],s='',ok=i=>m.lifts.every(h=>!(pop(i&h)%2));
+ for(let i=0;i<256;i++){
+ let x=24+11*(i%16),y=9+11*Math.floor(i/16);
+ s+=rect(x,y,10,10,i===j?red:ok(i)?teal:grey)}
+ s+=txt(109,205,'0 → 255 · row order')+txt(339,22,'Stored states');
+ for(let i=0;i<5;i++){
+ let y=36+32*i;
+ s+=txt(240,y+14,i)+rect(258,y,122/2**i,18,i===r?teal:grey)+txt(414,y+14,D.models[i].states)}
+ $('group').innerHTML=s;$('two').textContent=m.states+' states · '+m.left+' / 256 left grades · mask '+j+(ok(j)?' allowed':' blocked')
+}
+const JJ=(a,b)=>Q(a[0]^b[0])^Q(a[1]^b[1])^Q(a[2]^b[2]);
+function probes(){
+ let j=num('sig'),sig=P[j],v=D.tree,k=num('k'),h=yes('fixed'),cols=[],ans=[],alive=P.map((_,i)=>i),ns=[109],z='';
+ while(h?cols.length<8:Array.isArray(v)){
+ let c=h?D.indices[cols.length]:v[0],b=JJ(sig,P[c]);cols.push(c);ans.push(b);
+ if(!h)v=v[b+1]
+ }
+ $('k').max=cols.length;k=num('k');
+ for(let i=0;i<k;i++){alive=alive.filter(t=>JJ(P[t],P[cols[i]])===ans[i]);ns.push(alive.length)}
+ let s=txt(230,18,'Signal '+j+' · 85 → '+sig.join(' → ')+' → 85');
+ for(let i=0;i<=cols.length;i++){
+ let x=30+400*i/cols.length,y=i>k?147:147-14*Math.log2(ns[i]);
+ s+=rect(x-13,y,26,156-y,i>k?grey:i===k?teal:ink)+txt(x,177,i);
+ if(i<=k)s+=txt(x,y-7,ns[i])}
+ if(k)z='Probe '+cols[k-1]+' · 85 → '+P[cols[k-1]].join(' → ')+' → 85';
+ $('tree').innerHTML=s+txt(230,205,z);
+ $('three').textContent=k+' / '+cols.length+' · replies '+(ans.slice(0,k).join('')||'∅')+' · '+(alive.length===1?'identified '+j:alive.length+' possible signals')
+}
+let W=[1,2,4];
+function mix(){
+ let s=txt(103,20,'Input cuts');
+ for(let i=0;i<3;i++)s+=txt(55+48*i,44,i+1);
+ W.forEach((w,i)=>{
+ for(let j=0;j<3;j++){
+ let v=(w>>j)&1,x=55+48*j,y=70+48*i,id='sw'+i+j;
+ s+='<g id="'+id+'" tabindex="0" role="button" aria-label="Row '+(i+1)+' cut '+(j+1)+'" aria-pressed="'+!!v+'" style="cursor:pointer">'+rect(x-21,y-20,42,41,v?teal:grey)+txt(x,y+6,v,v?'white':ink)+'</g>'}});
+ let mixed=P.map(p=>W.map(w=>p.reduce((a,b,i)=>a^((w>>i)&1?b:0),0))),counts=new Map();
+ for(let u of mixed){
+ let key=mixed.map(v=>JJ(u,v)).join('');counts.set(key,(counts.get(key)||0)+1)}
+ let c={};for(let v of counts.values())c[v]=(c[v]||0)+1;
+ let t=Object.keys(c),h=141/t.length,max=Math.max(...Object.values(c));
+ s+=txt(329,22,'Copies × classes');
+ t.forEach((v,i)=>{let y=43+i*h;
+ s+=txt(228,y+h/2+5,v+'×')+rect(258,y+h*.22,145*c[v]/max,h*.56,Number(v)>1?red:teal)+txt(429,y+h/2+5,c[v])});
+ $('mix').innerHTML=s;
+ let kernel=0;
+ for(let d=0;d<8;d++)if(W.reduce((a,w)=>a^((pop(w&d)%2)?w:0),0)===0)kernel++;
+ $('four').textContent='Gram rank '+(3-Math.log2(kernel))+' · '+counts.size+' / 109 rows · '+(counts.size===109?'lossless':'collision');
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+ let id='sw'+i+j,go=()=>{stop();W[i]^=1<<j;mix();$(id).focus({preventScroll:true})};
+ $(id).onclick=go;$(id).onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}
+}
+let timer,who;
+function stop(){clearInterval(timer);if(who)$(who).setAttribute('aria-pressed','false');who=null}
+function play(id,key,fn){
+ let old=who;stop();if(old===id)return;who=id;$(id).setAttribute('aria-pressed','true');
+ timer=setInterval(()=>{$(key).value=(num(key)+1)%(Number($(key).max)+1);fn()},720)}
+$('play').onclick=()=>play('play','step',echo);$('walk').onclick=()=>play('walk','k',probes);
+document.querySelectorAll('input,select').forEach(e=>e.oninput=()=>{stop();if(e.id==='word')$('step').value=e.value.length;echo();group();probes()});
+for(let [id,w] of Object.entries({unit:[1,2,4],pool:[5,2,0],dup:[1,1,0]}))$(id).onclick=()=>{stop();W=w.slice();mix()};
+$('reset').onclick=()=>{stop();$('word').value='12345';$('step').max=10;$('step').value=5;$('r').value=4;$('grade').value=1;$('fixed').checked=false;
+$('sig').value=37;$('k').value=4;W=[1,2,4];echo();group();probes();mix()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});$('reset').click()
+</script></html>

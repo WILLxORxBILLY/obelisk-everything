@@ -1,0 +1,26 @@
+model Bank { port [p1,p2,p4,p8,p16,p32,p64,p128] compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]] }
+read z = [0]
+word w0 = word("iXIII")
+word w1 = word("iZIII")
+word w2 = word("iZXII")
+word w3 = word("iXIXI")
+word w4 = word("iZIZI")
+word w5 = word("iXZII")
+word w6 = word("iIZXX")
+word w7 = word("iIXZZ")
+word g0 = w0
+word g1 = w1
+word g2 = enact(w0,w2)
+word g3 = enact(w1,w5)
+word g4 = enact(enact(enact(enact(enact(w0,w1),w2),w3),w4),w5)
+word g5 = enact(enact(w0,w2),w6)
+word g6 = enact(enact(enact(enact(w0,w3),w4),w5),w7)
+word g7 = enact(enact(enact(w0,w4),w6),w7)
+word u0 = enact(g0,enact(g0,"inv"))
+word u15 = enact(enact(enact(g0,g1),g2),g3)
+word u20 = enact(g2,g4)
+word u27 = enact(enact(enact(g0,g1),g3),g4)
+read pooled = [other(enact(enact(u27,u27),"sign"),enact(enact(u0,u0),"sign")),other(enact(enact(u27,u27),"sign"),enact(enact(u0,u0),"sign"))]
+read fine = [other(enact(enact(u0,u0),"sign"),other(enact(enact(u0,u0),"sign"),enact(enact(u27,u27),"sign"))),other(enact(enact(u15,u15),"sign"),other(enact(enact(u0,u0),"sign"),enact(enact(u20,u20),"sign")))]
+refute covers(pooled,fine)
+prove covers(pooled,fine)
