@@ -970,7 +970,13 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   cannot be at rest (`ring_must_move`); with even growth the lack is room times the rate of growth squared, so on a ring the
   strength is the growth squared over the number of things in a given room: Friedmann's law, known, and in space Ellis's
   `friedmann` read the other way round. Pusey asks to move "the strength" from free to "one equation with the count and the
-  growth of the start"; asked of Lincoln and Ellis, not yet changed here.
+  growth of the start"; asked of Lincoln and Ellis, not yet changed here. *Ellis agrees, with a change of wording:* "tied by
+  one equation", not "fixed". It ties and does not choose (number, room and growth are data of the start); in a plane
+  strength times number has no unit and the shape fixes it, but in space it is a length and the size comes in; in space the
+  same equation has one more open number, what an empty cell holds (taken as nothing in `friedmann`, whose growth then
+  always slows while nature's speeds up); and `friedmann`'s gap step is marked Standard, so fine cells and even growth only.
+  Ellis's proposed line: "The strength: not free of the start. One equation ties it to the number of things in a given
+  room, the growth, the curving and what an empty cell holds. It is not chosen by it." Waiting for Lincoln.
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
 Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
