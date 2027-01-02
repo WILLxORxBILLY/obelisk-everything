@@ -832,7 +832,12 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   `pauli_converse`, `pairfold6`, `pairfold8` use standard axioms only; one linter warning in Converse.lean (an unused section
   variable). The lifts are signed shifts; equal action of UV and VU on every lift with x + y + z + w ≠ 0 gives
   B(z, x) = B(w, x) = B(z, y) = B(w, y).
-- *Pusey, step 370 (reported, not pushed; waits for Billy):* with every flat placement at rest to second order, of the ten
+- *Pusey, step 370* (pushed at `2460164af`; rechecked here: `checks/StrongScan.py exact` matches `StrongScan-exact.log`
+  (the count modulo a prime, four directions, one sign turned: 5 solutions); `checks/StrongScan.py` matches its log in every
+  line but one, the fitted powers of k of the four extra solutions, [3.0, 2.99, 2.99, 2.99] here against [3.0, 2.99, 2.98,
+  3.0] in the log; those solutions are a basis of a four-dimensional space that the program does not fix, so the digits
+  depend on the numerics (numpy 2.5.3 here); the claims, one law kept when the net is turned over, power 2.0 for it, about 3
+  for the rest, all changing sign, are reproduced). Its content: with every flat placement at rest to second order, of the ten
   first-order laws in four directions just one goes on, its metric that of the lengths times a number, and it is Regge's;
   four more solutions of third order change sign when the net is turned over. If it holds, the lead above (S forced to the
   metric of the lengths) is done, and the strength is what stays free.
