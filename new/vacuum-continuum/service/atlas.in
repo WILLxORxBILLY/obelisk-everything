@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · The price of an undo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#15394d;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1230px;margin:auto;padding:2rem}header{border-top:5px solid #15394d;padding-top:1.2em}
+h1{font:clamp(2.65rem,6vw,4.6rem)/1.05 Georgia,serif;margin:.2em 0;letter-spacing:-.035em}
+p{color:#425d6c;max-width:76ch;margin:.55em 0}small{letter-spacing:.12em;color:#007468;text-transform:uppercase;font-weight:bold;font-size:.74rem}
+article{display:grid;grid-template-columns:1fr 1fr;gap:1.05rem;margin:1.4em 0}section{padding:1.4em;background:white;border-radius:10px;border:1px solid #d1dedf;min-width:0}
+h2{font-size:1.28em;margin:0 0 .5em}nav,label{display:flex;flex-wrap:wrap;gap:.55em;align-items:center}nav{min-height:45px}
+button,select{font:inherit;color:inherit;background:white;cursor:pointer;padding:.48em .8em;border-radius:6px;border:1px solid #9eb4bd}button:hover,button[aria-pressed=true]{background:#00796f;color:white}
+input{accent-color:#00796f;max-width:100%}input[type=range]{width:116px}
+output{display:block;background:#edf6f2;border-left:3px solid #00796f;padding:.7em;min-height:4.35em;font:600 .92rem/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+svg{width:100%;display:block;margin:.6em 0}svg text{font:14px system-ui;fill:#23445a}
+a{color:#007065}footer{font-size:.93em;color:#405c6b}
+@media(max-width:870px){main,section{padding:1rem}article{grid-template-columns:1fr}svg text{font-size:16px}}
+</style><main><header><small>Obelisk &nbsp; / &nbsp; Vacuum, Thermodynamics and Continuum &nbsp; · &nbsp; Atlas 05</small>
+<h1>The price of an undo</h1>
+<p>Build one order from either end, erase the name of a move, then measure how many output symbols a lossless device needs. The last two panels share one refinement control.</p>
+<nav><button id="step" aria-pressed="false">Walk and rewind</button><button id="play" aria-pressed="false">Refine copies</button><button id="reset">Reset</button></nav></header>
+<article>
+<section><small>01 / Ordered products</small><h2>Does the way we build a list matter?</h2>
+<nav><label>Triple <select id="word"><option>123</option><option>132</option><option>213</option><option>231</option><option>312</option><option>321</option></select></label><label>Forget bit <select id="fault"><option value="0">Never</option><option value="1">Right at 1</option><option value="2">Left at 3</option><option value="3">Both faults</option></select></label></nav>
+<svg id="cases" role="img" aria-label="Left and right insertion orders" viewBox="0 0 460 202"></svg>
+<output id="one"></output><p>An address added at the right counts larger names. An address added at the left counts smaller ones. A three-name test can miss a pair of faults. Four names settle every slope.</p></section>
+<section><small>02 / Consumed commands</small><h2>Can the current subset undo a hit?</h2>
+<nav><label>Cut <input type="range" min="0" max="2" id="cut"></label><label><input id="keep" type="checkbox">Retain actor</label></nav>
+<svg id="undo" role="img" aria-label="Two hit histories, both returning to mask 85" viewBox="0 0 460 202"></svg>
+<output id="two"></output><p>The routes start together and return together. At the middle cut a single comparison of site 1 separates them. Keeping the last actor enables one inverse. Repeated undo requires retaining the preceding record too.</p></section>
+<section><small>03 / Integer price response</small><h2>What does one extra choice cost?</h2>
+<nav><label>Copies <input type="range" min="0" max="12" id="depth"></label><label>Mark <select id="mark"><option value="7">85 ↔ 86</option><option value="0">Edge 1</option><option value="1">Edge 2</option><option value="2">Edge 3</option><option value="3">Edge 4</option><option value="4">Edge 5</option><option value="5">Edge 6</option><option value="6">Edge 7</option></select></label></nav>
+<svg id="rate" role="img" aria-label="Single step difference and two step normalized response by number of copies" viewBox="0 0 460 202"></svg>
+<output id="three"></output><p>Orange is the integer one-step difference. Teal is the normalized two-step difference. The dashed line is the independent sea value. Each edge option marks every hit on that addressed edge.</p></section>
+<section><small>04 / Internal memory</small><h2>Where must the device keep labels?</h2>
+<nav><label>Subset <select id="site"></select></label><label><input type="checkbox" id="target" checked>Sea amplitudes</label></nav>
+<svg id="slots" role="img" aria-label="Internal allocation in numerical subset order versus positive sea amplitude" viewBox="0 0 460 202"></svg>
+<output id="four"></output><p>All 70 four-particle subsets in numeric mask order. Bars show the least unmarked one-step allocation at the optimal alphabet. Circles show the sea amplitudes. Each series is divided by its own maximum.</p></section></article>
+<footer>Offline J8 replay · <a href="CONTEXT.md">Two ends</a> · <a href="RETURN.md">Recovery</a> · <a href="RESPONSE.md">Response proof</a> · <a href="PRICE.md">Prices</a> · <a href="README.md">Methods</a></footer></main>
+<script>
+const data=REPORT_DATA,$=s=>document.getElementById(s),num=s=>Number($(s).value),yes=s=>$(s).checked,
+teal='#00796f',red='#b74526',ink='#173b52',grey='#e0e9eb',muted='#75909b',
+dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',
+txt=(x,y,t,c=ink)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" style="fill:'+c+'">'+t+'</text>',
+line=(x,y,a,b,c=grey,w=1)=>'<path d="M'+x+' '+y+'L'+a+' '+b+'" stroke="'+c+'" stroke-width="'+w+'"/>',
+rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+c+'"/>',
+path=(a,c)=>'<polyline stroke="'+c+'" fill="none" stroke-width="2.5" points="'+a.join(' ')+'"/>',
+fmt=x=>x.toLocaleString('en-US'),fx=x=>x.toFixed(6);
+function pair(w,f){
+ let [a,b,c]=w, x=+(a>b),y=+(b>c),z=+(a>c);
+ return [x,y,((f&1)&&c===1?0:x)^y^z,((f&2)&&a===3?0:y)^x^z]
+}
+function orders(){
+ let w=[...$('word').value].map(Number),f=num('fault'),v=pair(w,f),s='';
+ for(let j=0;j<=1;j++){
+ let y=51+j*97;
+ s+=txt(36,y+5,j?'Left':'Right');
+ for(let i=0;i<3;i++){
+ let x=122+i*124,t=j?w.slice(2-i):w.slice(0,i+1),p=i===2?v[j+2]:i===1?v[j]:0;
+ if(i)s+=txt(x-62,y+4,'→',muted);
+ t.forEach((a,l)=>{let u=x+32*(l-(t.length-1)/2);s+=rect(u-14,y-24,28,40,a===(j?t[0]:t.at(-1))?teal:ink)+txt(u,y+2,a,'white')});
+ s+=txt(x,y+38,'bit '+p,i===2&&v[2]!=v[3]?red:ink)
+ }}
+ let m=0;for(let a=1;a<=4;a++)for(let b=1;b<=4;b++)for(let c=1;c<=4;c++)if(new Set([a,b,c]).size===3){
+ let t=pair([a,b,c],f);m+=+(t[2]!==t[3])}
+ $('cases').innerHTML=s;$('one').textContent=(v[2]==v[3]?'Agree':'Conflict')+' · '+m+' conflicts across 24 triples on names 1–4'
+}
+function undo(){
+ let j=num('cut'),s='',m=[[85,86,85],[85,83,85]];
+ for(let i=0;i<2;i++){
+ let x=m[i][j],y=51+i*94;s+=txt(32,y+5,i?'B':'A');
+ for(let k=0;k<8;k++){
+ let a=68+k*42,bit=(x>>k)&1;
+ s+=dot(a,y,18,bit?(k===0?red:teal):grey)+txt(a,y+5,bit,bit?'white':ink)+txt(a,y+39,k+1,muted)}
+ s+=txt(420,y+5,x)
+ }
+ $('undo').innerHTML=s;$('two').textContent='Cut '+j+' · '+(j===0?'same start':j===1?'distinct subsets · site 1 reads 0 / 1':yes('keep')?'inverse identified · edge 1 / 2':'collision · previous subset 86 or 83')
+}
+function price(){
+ let k=num('depth'),j=num('mark'),r=data.rows[k],t=data.target[j],s='',x=i=>48+32*i,y=v=>166-v*127;
+ for(let a of [0,.5,1])s+=line(48,y(a),432,y(a))+txt(23,y(a)+5,a);
+ for(let i=0;i<=12;i+=3)s+=txt(x(i),192,fmt(2**i));
+ s+='<g stroke-dasharray="5 4">'+line(48,y(t),432,y(t),ink,2)+'</g>'+line(x(k),12,x(k),169,muted);
+ for(let b=0;b<2;b++){
+ let c=b?teal:red,ps=data.rows.map((z,i)=>[x(i),y(b?z.est[j]:z.marks[j][0]-z.base[0])]);
+ s+=path(ps,c)+ps.map((p,i)=>dot(...p,i===k?6:3,c)).join('')}
+ $('rate').innerHTML=s;
+ $('three').textContent='N = '+fmt(r.N)+' · Q₂ '+fmt(r.base[1])+' → '+fmt(r.marks[j][1])+' · estimate '+fx(r.est[j])+' · sea '+fx(t);
+ let b='',u=num('site'),M=Math.max(...data.v);
+ data.W.forEach((w,i)=>{let a=23+i*6;
+ b+=rect(a-2.6,163-135*r.least[i]/r.maximum,5.2,135*r.least[i]/r.maximum,i===u?red:teal);
+ if(yes('target'))b+=dot(a,163-135*data.v[i]/M,2.1,ink);
+ if([0,15,35,54,69].includes(i))b+=txt(a,190,w)});
+ $('slots').innerHTML=b;
+ $('four').textContent='N = '+fmt(r.N)+' · mask '+data.W[u]+' needs '+fmt(r.least[u])+' labels · peak '+fmt(r.maximum)+' · total '+fmt(r.slots)
+}
+$('site').innerHTML=data.W.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('');
+function render(){orders();undo();price()}
+let timer,who;
+function stop(){clearInterval(timer);if(who)$(who).setAttribute('aria-pressed','false');who=null}
+function play(id){
+ let old=who;stop();if(old===id)return;who=id;$(id).setAttribute('aria-pressed','true');
+ let k=0;timer=setInterval(()=>{if(id==='step')$('cut').value=[1,0,1,2][k++%4];else $('depth').value=(num('depth')+1)%13;render()},780)}
+$('step').onclick=()=>play('step');$('play').onclick=()=>play('play');
+document.querySelectorAll('input,select').forEach(e=>e.oninput=()=>{stop();render()});
+$('reset').onclick=()=>{stop();for(let [a,b] of Object.entries({cut:2,word:321,fault:1,depth:12,mark:7,site:data.W.indexOf(85)}))$(a).value=b;$('keep').checked=false;$('target').checked=true;render()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});$('reset').click()
+</script></html>

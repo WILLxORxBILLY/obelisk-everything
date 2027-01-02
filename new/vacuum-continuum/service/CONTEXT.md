@@ -58,3 +58,9 @@ F14 distinguishes contextual equality from trace equality. Supporting insertion 
 ## 4. Next irreducible reduction
 
 [Price](PRICE.md) isolates exactly which prices select this corner, including the effect of charging storage differently. [Return](RETURN.md) treats temporal composition separately. The same word “reversible” can mean inversion given a command or inversion after its address has been consumed.
+
+### Exact certificate size for a restricted check
+
+Once the empty, singleton and two-entry tags have been calibrated and the insertion outputs are known affine, one can test (1) without trying all $n(n-1)(n-2)$ triples. Write $D_c=1+d_c$ and $E_a=1+l_a$. Each checked triple pins one variable to zero, equates two variables, or is vacuous. Join equated variables by edges. **A test set is sufficient exactly when every connected component contains a pinned variable**, counting isolated variables too. An unpinned component can be set uniformly to one with every other variable zero. The resulting affine updates have the correct empty and singleton action and pass all checked equalities, yet erase on at least one update.
+
+The minimum number of these binary equality tests is exactly $2n$, even with adaptive choice on the passing transcript. Each adds at most one linear constraint on $2n$ erasure bits. On fewer tests a nonzero assignment survives on the all-pass branch. Conversely pin every $D_c$ except the minimum by a triple with smallest middle entry, and every $E_a$ except the maximum by a triple with largest middle entry. Use two descending triples to attach the two remaining vertices as in (1). This is a conformance test **within the calibrated insertion family**. It does not certify full physical histories or furnish a lower bound against unrestricted queries. The optimum is 16 at J8.

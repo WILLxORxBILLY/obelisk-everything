@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · The price of an undo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#15394d;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1230px;margin:auto;padding:2rem}header{border-top:5px solid #15394d;padding-top:1.2em}
+h1{font:clamp(2.65rem,6vw,4.6rem)/1.05 Georgia,serif;margin:.2em 0;letter-spacing:-.035em}
+p{color:#425d6c;max-width:76ch;margin:.55em 0}small{letter-spacing:.12em;color:#007468;text-transform:uppercase;font-weight:bold;font-size:.74rem}
+article{display:grid;grid-template-columns:1fr 1fr;gap:1.05rem;margin:1.4em 0}section{padding:1.4em;background:white;border-radius:10px;border:1px solid #d1dedf;min-width:0}
+h2{font-size:1.28em;margin:0 0 .5em}nav,label{display:flex;flex-wrap:wrap;gap:.55em;align-items:center}nav{min-height:45px}
+button,select{font:inherit;color:inherit;background:white;cursor:pointer;padding:.48em .8em;border-radius:6px;border:1px solid #9eb4bd}button:hover,button[aria-pressed=true]{background:#00796f;color:white}
+input{accent-color:#00796f;max-width:100%}input[type=range]{width:116px}
+output{display:block;background:#edf6f2;border-left:3px solid #00796f;padding:.7em;min-height:4.35em;font:600 .92rem/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+svg{width:100%;display:block;margin:.6em 0}svg text{font:14px system-ui;fill:#23445a}
+a{color:#007065}footer{font-size:.93em;color:#405c6b}
+@media(max-width:870px){main,section{padding:1rem}article{grid-template-columns:1fr}svg text{font-size:16px}}
+</style><main><header><small>Obelisk &nbsp; / &nbsp; Vacuum, Thermodynamics and Continuum &nbsp; · &nbsp; Atlas 05</small>
+<h1>The price of an undo</h1>
+<p>Build one order from either end, erase the name of a move, then measure how many output symbols a lossless device needs. The last two panels share one refinement control.</p>
+<nav><button id="step" aria-pressed="false">Walk and rewind</button><button id="play" aria-pressed="false">Refine copies</button><button id="reset">Reset</button></nav></header>
+<article>
+<section><small>01 / Ordered products</small><h2>Does the way we build a list matter?</h2>
+<nav><label>Triple <select id="word"><option>123</option><option>132</option><option>213</option><option>231</option><option>312</option><option>321</option></select></label><label>Forget bit <select id="fault"><option value="0">Never</option><option value="1">Right at 1</option><option value="2">Left at 3</option><option value="3">Both faults</option></select></label></nav>
+<svg id="cases" role="img" aria-label="Left and right insertion orders" viewBox="0 0 460 202"></svg>
+<output id="one"></output><p>An address added at the right counts larger names. An address added at the left counts smaller ones. A three-name test can miss a pair of faults. Four names settle every slope.</p></section>
+<section><small>02 / Consumed commands</small><h2>Can the current subset undo a hit?</h2>
+<nav><label>Cut <input type="range" min="0" max="2" id="cut"></label><label><input id="keep" type="checkbox">Retain actor</label></nav>
+<svg id="undo" role="img" aria-label="Two hit histories, both returning to mask 85" viewBox="0 0 460 202"></svg>
+<output id="two"></output><p>The routes start together and return together. At the middle cut a single comparison of site 1 separates them. Keeping the last actor enables one inverse. Repeated undo requires retaining the preceding record too.</p></section>
+<section><small>03 / Integer price response</small><h2>What does one extra choice cost?</h2>
+<nav><label>Copies <input type="range" min="0" max="12" id="depth"></label><label>Mark <select id="mark"><option value="7">85 ↔ 86</option><option value="0">Edge 1</option><option value="1">Edge 2</option><option value="2">Edge 3</option><option value="3">Edge 4</option><option value="4">Edge 5</option><option value="5">Edge 6</option><option value="6">Edge 7</option></select></label></nav>
+<svg id="rate" role="img" aria-label="Single step difference and two step normalized response by number of copies" viewBox="0 0 460 202"></svg>
+<output id="three"></output><p>Orange is the integer one-step difference. Teal is the normalized two-step difference. The dashed line is the independent sea value. Each edge option marks every hit on that addressed edge.</p></section>
+<section><small>04 / Internal memory</small><h2>Where must the device keep labels?</h2>
+<nav><label>Subset <select id="site"></select></label><label><input type="checkbox" id="target" checked>Sea amplitudes</label></nav>
+<svg id="slots" role="img" aria-label="Internal allocation in numerical subset order versus positive sea amplitude" viewBox="0 0 460 202"></svg>
+<output id="four"></output><p>All 70 four-particle subsets in numeric mask order. Bars show the least unmarked one-step allocation at the optimal alphabet. Circles show the sea amplitudes. Each series is divided by its own maximum.</p></section></article>
+<footer>Offline J8 replay · <a href="CONTEXT.md">Two ends</a> · <a href="RETURN.md">Recovery</a> · <a href="RESPONSE.md">Response proof</a> · <a href="PRICE.md">Prices</a> · <a href="README.md">Methods</a></footer></main>
+<script>
+const data={"L":4.75877048314,"W":[15,23,27,29,30,39,43,45,46,51,53,54,57,58,60,71,75,77,78,83,85,86,89,90,92,99,101,102,105,106,108,113,114,116,120,135,139,141,142,147,149,150,153,154,156,163,165,166,169,170,172,177,178,180,184,195,197,198,201,202,204,209,210,212,216,225,226,228,232,240],"gap":0.34729635533,"rows":[{"N":1,"angle":0.11238149691,"base":[5,23],"bound":null,"error":0.24066596191,"est":[1.05069156365,0.73548409456,0.94562240729,0.73548409456,0.94562240729,0.73548409456,1.05069156365,0.21013831273],"least":[1,1,1,1,1,1,2,3,3,2,4,4,3,4,2,1,3,5,4,4,8,7,6,7,4,3,6,6,6,7,4,3,4,3,1,1,3,4,3,4,7,6,6,6,3,4,7,6,7,8,4,4,5,3,1,2,4,3,4,4,2,3,3,2,1,1,1,1,1,1],"marks":[[6,33],[6,30],[6,32],[6,30],[6,32],[6,30],[6,33],[5,25]],"maximum":8,"slots":250,"sweeps":18,"worst":29.0885029114},{"N":2,"angle":0.11238149691,"base":[10,91],"bound":null,"error":0.10166266229,"est":[0.94562240729,0.57788036001,0.84055325092,0.63041493819,0.84055325092,0.57788036001,0.94562240729,0.15760373455],"least":[1,1,1,1,1,1,2,3,3,2,4,4,3,4,2,1,3,5,4,4,8,7,6,7,4,3,6,6,6,7,4,3,4,3,1,1,3,4,3,4,7,6,6,6,3,4,7,6,7,8,4,4,5,3,1,2,4,3,4,4,2,3,3,2,1,1,1,1,1,1],"marks":[[11,109],[11,102],[11,107],[11,103],[11,107],[11,102],[11,109],[10,94]],"maximum":8,"slots":250,"sweeps":18,"worst":29.0885029114},{"N":4,"angle":0.11238149691,"base":[20,363],"bound":null,"error":0.05679493827,"est":[0.89308782911,0.55161307092,0.78801867274,0.57788036001,0.78801867274,0.55161307092,0.89308782911,0.10506915637],"least":[1,1,1,1,1,1,2,3,3,2,4,4,3,4,2,1,3,5,4,4,8,7,6,7,4,3,6,6,6,7,4,3,4,3,1,1,3,4,3,4,7,6,6,6,3,4,7,6,7,8,4,4,5,3,1,2,4,3,4,4,2,3,3,2,1,1,1,1,1,1],"marks":[[20,397],[20,384],[20,393],[20,385],[20,393],[20,384],[20,397],[20,367]],"maximum":8,"slots":250,"sweeps":18,"worst":29.0885029114},{"N":8,"angle":0.06000948151,"base":[39,1450],"bound":1.3110019492,"error":0.03052764918,"est":[0.87995418456,0.52534578183,0.77488502819,0.55161307092,0.77488502819,0.52534578183,0.87995418456,0.10506915637],"least":[1,2,3,3,2,3,6,8,6,6,11,9,8,8,4,3,8,12,9,11,21,18,16,18,8,8,16,14,16,18,9,7,9,6,2,2,6,9,7,9,18,16,14,16,8,8,18,16,18,21,11,9,12,8,3,4,8,8,9,11,6,6,8,6,3,2,3,3,2,1],"marks":[[39,1517],[39,1490],[39,1509],[39,1492],[39,1509],[39,1490],[39,1517],[39,1458]],"maximum":21,"slots":618,"sweeps":38,"worst":14.44508684581},{"N":16,"angle":0.0195031844,"base":[77,5798],"bound":0.29428985112,"error":0.01130175305,"est":[0.87338736229,0.50564531501,0.76831820592,0.53847942637,0.76831820592,0.50564531501,0.87338736229,0.11163597864],"least":[1,2,4,5,4,4,11,16,13,12,23,20,16,18,8,5,16,25,20,23,46,40,35,39,18,16,35,32,35,40,20,16,20,13,4,4,13,20,16,20,40,35,32,35,16,18,39,35,40,46,23,20,25,16,5,8,18,16,20,23,12,13,16,11,4,4,5,4,2,1],"marks":[[78,5931],[77,5875],[77,5915],[77,5880],[77,5915],[77,5875],[78,5931],[77,5815]],"maximum":46,"slots":1310,"sweeps":87,"worst":6.78239763633},{"N":32,"angle":0.0147301965,"base":[153,23190],"bound":0.11629435008,"error":0.00754377123,"est":[0.86682054001,0.50236190387,0.76175138365,0.53519601524,0.76175138365,0.50236190387,0.86682054001,0.1083525675],"least":[2,5,10,13,10,10,28,40,31,30,57,48,39,42,18,13,40,61,48,57,114,98,86,95,42,39,86,77,85,98,48,38,48,31,10,10,31,48,38,48,98,85,77,86,39,42,95,86,98,114,57,48,61,40,13,18,42,39,48,57,30,31,40,28,10,10,13,10,5,2],"marks":[[154,23454],[153,23343],[154,23422],[153,23353],[154,23422],[153,23343],[154,23454],[153,23223]],"maximum":114,"slots":3194,"sweeps":208,"worst":2.86021070917},{"N":64,"angle":0.0043036646,"base":[305,92758],"bound":0.05272236127,"error":0.00426036009,"est":[0.86517883445,0.49907849274,0.76010967808,0.5319126041,0.76010967808,0.49907849274,0.86517883445,0.1083525675],"least":[3,12,27,36,27,27,78,115,89,87,166,140,114,123,52,36,115,178,141,166,335,289,254,280,123,114,254,228,252,289,140,113,141,89,27,27,89,141,113,140,289,252,228,254,114,123,280,254,289,335,166,141,178,115,36,52,123,114,140,166,87,89,115,78,27,27,36,27,12,3],"marks":[[306,93285],[306,93062],[306,93221],[306,93082],[306,93221],[306,93062],[306,93285],[305,92824]],"maximum":335,"slots":9320,"sweeps":595,"worst":0.87563555118},{"N":128,"angle":0.0043036646,"base":[610,371031],"bound":0.02519664896,"error":0.00179780174,"est":[0.86353712888,0.49661593438,0.7592888253,0.53027089853,0.7592888253,0.49661593438,0.86353712888,0.10753171472],"least":[3,12,27,36,27,27,78,115,89,87,166,140,114,123,52,36,115,178,141,166,335,289,254,280,123,114,254,228,252,289,140,113,141,89,27,27,89,141,113,140,289,252,228,254,114,123,280,254,289,335,166,141,178,115,36,52,123,114,140,166,87,89,115,78,27,27,36,27,12,3],"marks":[[610,372083],[610,371636],[610,371956],[610,371677],[610,371956],[610,371636],[610,372083],[610,371162]],"maximum":335,"slots":9320,"sweeps":595,"worst":0.87563555118},{"N":256,"angle":0.00222164368,"base":[1219,1484122],"bound":0.01232729098,"error":0.00097694895,"est":[0.86271627609,0.4957950816,0.7588783989,0.52945004575,0.7588783989,0.4957950816,0.86271627609,0.10794214111],"least":[5,21,46,61,45,46,134,198,153,149,287,242,198,213,90,61,198,307,242,287,579,499,439,484,213,198,439,394,435,499,242,193,242,153,45,45,153,242,193,242,499,435,394,439,198,213,484,439,499,579,287,242,307,198,61,90,213,198,242,287,149,153,198,134,46,45,61,46,21,5],"marks":[[1220,1486224],[1219,1485330],[1220,1485971],[1219,1485412],[1220,1485971],[1219,1485330],[1220,1486224],[1219,1484385]],"maximum":579,"slots":16074,"sweeps":873,"worst":0.37700647742},{"N":512,"angle":0.00064544487,"base":[2437,5936486],"bound":0.00609819948,"error":0.00056652256,"est":[0.8625110629,0.49538465521,0.75846797251,0.52924483255,0.75846797251,0.49538465521,0.8625110629,0.10794214111],"least":[15,69,155,208,154,155,458,679,525,511,986,832,679,732,308,208,679,1054,832,986,1992,1717,1510,1664,732,679,1510,1356,1496,1717,832,664,832,525,154,154,525,832,664,832,1717,1496,1356,1510,679,732,1664,1510,1717,1992,986,832,1054,679,208,308,732,679,832,986,511,525,679,458,155,154,208,155,69,15],"marks":[[2438,5940689],[2437,5938900],[2438,5940182],[2438,5939065],[2438,5940182],[2437,5938900],[2438,5940689],[2437,5937012]],"maximum":1992,"slots":55210,"sweeps":3173,"worst":0.12731659121},{"N":1024,"angle":9.46337e-06,"base":[4873,23745944],"bound":0.00303301584,"error":0.00025870277,"est":[0.8622032431,0.49507683541,0.75826275932,0.52893701276,0.75826275932,0.49507683541,0.8622032431,0.10783953451],"least":[439,2089,4751,6401,4751,4751,14119,20959,16208,15769,30461,25710,20959,22609,9502,6401,20959,32550,25710,30461,61559,53069,46668,51419,22609,20959,46668,41917,46229,53069,25710,20520,25710,16208,4751,4751,16208,25710,20520,25710,53069,46229,41917,46668,20959,22609,51419,46668,53069,61559,30461,25710,32550,20959,6401,9502,22609,20959,25710,30461,15769,16208,20959,14119,4751,4751,6401,4751,2089,439],"marks":[[4874,23754347],[4874,23750769],[4874,23753334],[4874,23751099],[4874,23753334],[4874,23750769],[4874,23754347],[4874,23746995]],"maximum":61559,"slots":1705248,"sweeps":85902,"worst":0.00237760513},{"N":2048,"angle":9.46337e-06,"base":[9746,94983775],"bound":0.00151252096,"error":0.00010479287,"est":[0.8621519398,0.49492292552,0.75816015272,0.52883440616,0.75816015272,0.49492292552,0.8621519398,0.10778823121],"least":[439,2089,4751,6401,4751,4751,14119,20959,16208,15769,30461,25710,20959,22609,9502,6401,20959,32550,25710,30461,61559,53069,46668,51419,22609,20959,46668,41917,46229,53069,25710,20520,25710,16208,4751,4751,16208,25710,20520,25710,53069,46229,41917,46668,20959,22609,51419,46668,53069,61559,30461,25710,32550,20959,6401,9502,22609,20959,25710,30461,15769,16208,20959,14119,4751,4751,6401,4751,2089,439],"marks":[[9747,95000580],[9747,94993422],[9747,94998553],[9747,94994083],[9747,94998553],[9747,94993422],[9747,95000580],[9747,94985876]],"maximum":61559,"slots":1705248,"sweeps":85902,"worst":0.00237760513},{"N":4096,"angle":9.46337e-06,"base":[19492,379935098],"bound":0.00075526795,"error":5.64786e-05,"est":[0.86212628815,0.49487162222,0.75813450107,0.52880875451,0.75813450107,0.49487162222,0.86212628815,0.10776257956],"least":[439,2089,4751,6401,4751,4751,14119,20959,16208,15769,30461,25710,20959,22609,9502,6401,20959,32550,25710,30461,61559,53069,46668,51419,22609,20959,46668,41917,46229,53069,25710,20520,25710,16208,4751,4751,16208,25710,20520,25710,53069,46229,41917,46668,20959,22609,51419,46668,53069,61559,30461,25710,32550,20959,6401,9502,22609,20959,25710,30461,15769,16208,20959,14119,4751,4751,6401,4751,2089,439],"marks":[[19493,379968707],[19493,379954390],[19493,379964653],[19493,379955713],[19493,379964653],[19493,379954390],[19493,379968707],[19493,379939299]],"maximum":61559,"slots":1705248,"sweeps":85902,"worst":0.00237760513}],"target":[0.86208560924,0.49481813265,0.75810536174,0.5287522759,0.75810536174,0.49481813265,0.86208560924,0.10776070115],"v":[0.0017827159,0.00848353581,0.01929424196,0.02599506188,0.01929424196,0.01929424196,0.05733827146,0.08511604924,0.06582180727,0.06403909137,0.12370453316,0.1044102912,0.08511604924,0.09181686915,0.03858848393,0.02599506188,0.08511604924,0.13218806898,0.1044102912,0.12370453316,0.25,0.21552140231,0.18952634043,0.2088205824,0.09181686915,0.08511604924,0.18952634043,0.17023209847,0.18774362453,0.21552140231,0.1044102912,0.08333333333,0.1044102912,0.06582180727,0.01929424196,0.01929424196,0.06582180727,0.1044102912,0.08333333333,0.1044102912,0.21552140231,0.18774362453,0.17023209847,0.18952634043,0.08511604924,0.09181686915,0.2088205824,0.18952634043,0.21552140231,0.25,0.12370453316,0.1044102912,0.13218806898,0.08511604924,0.02599506188,0.03858848393,0.09181686915,0.08511604924,0.1044102912,0.12370453316,0.06403909137,0.06582180727,0.08511604924,0.05733827146,0.01929424196,0.01929424196,0.02599506188,0.01929424196,0.00848353581,0.0017827159]},$=s=>document.getElementById(s),num=s=>Number($(s).value),yes=s=>$(s).checked,
+teal='#00796f',red='#b74526',ink='#173b52',grey='#e0e9eb',muted='#75909b',
+dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',
+txt=(x,y,t,c=ink)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" style="fill:'+c+'">'+t+'</text>',
+line=(x,y,a,b,c=grey,w=1)=>'<path d="M'+x+' '+y+'L'+a+' '+b+'" stroke="'+c+'" stroke-width="'+w+'"/>',
+rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+c+'"/>',
+path=(a,c)=>'<polyline stroke="'+c+'" fill="none" stroke-width="2.5" points="'+a.join(' ')+'"/>',
+fmt=x=>x.toLocaleString('en-US'),fx=x=>x.toFixed(6);
+function pair(w,f){
+ let [a,b,c]=w, x=+(a>b),y=+(b>c),z=+(a>c);
+ return [x,y,((f&1)&&c===1?0:x)^y^z,((f&2)&&a===3?0:y)^x^z]
+}
+function orders(){
+ let w=[...$('word').value].map(Number),f=num('fault'),v=pair(w,f),s='';
+ for(let j=0;j<=1;j++){
+ let y=51+j*97;
+ s+=txt(36,y+5,j?'Left':'Right');
+ for(let i=0;i<3;i++){
+ let x=122+i*124,t=j?w.slice(2-i):w.slice(0,i+1),p=i===2?v[j+2]:i===1?v[j]:0;
+ if(i)s+=txt(x-62,y+4,'→',muted);
+ t.forEach((a,l)=>{let u=x+32*(l-(t.length-1)/2);s+=rect(u-14,y-24,28,40,a===(j?t[0]:t.at(-1))?teal:ink)+txt(u,y+2,a,'white')});
+ s+=txt(x,y+38,'bit '+p,i===2&&v[2]!=v[3]?red:ink)
+ }}
+ let m=0;for(let a=1;a<=4;a++)for(let b=1;b<=4;b++)for(let c=1;c<=4;c++)if(new Set([a,b,c]).size===3){
+ let t=pair([a,b,c],f);m+=+(t[2]!==t[3])}
+ $('cases').innerHTML=s;$('one').textContent=(v[2]==v[3]?'Agree':'Conflict')+' · '+m+' conflicts across 24 triples on names 1–4'
+}
+function undo(){
+ let j=num('cut'),s='',m=[[85,86,85],[85,83,85]];
+ for(let i=0;i<2;i++){
+ let x=m[i][j],y=51+i*94;s+=txt(32,y+5,i?'B':'A');
+ for(let k=0;k<8;k++){
+ let a=68+k*42,bit=(x>>k)&1;
+ s+=dot(a,y,18,bit?(k===0?red:teal):grey)+txt(a,y+5,bit,bit?'white':ink)+txt(a,y+39,k+1,muted)}
+ s+=txt(420,y+5,x)
+ }
+ $('undo').innerHTML=s;$('two').textContent='Cut '+j+' · '+(j===0?'same start':j===1?'distinct subsets · site 1 reads 0 / 1':yes('keep')?'inverse identified · edge 1 / 2':'collision · previous subset 86 or 83')
+}
+function price(){
+ let k=num('depth'),j=num('mark'),r=data.rows[k],t=data.target[j],s='',x=i=>48+32*i,y=v=>166-v*127;
+ for(let a of [0,.5,1])s+=line(48,y(a),432,y(a))+txt(23,y(a)+5,a);
+ for(let i=0;i<=12;i+=3)s+=txt(x(i),192,fmt(2**i));
+ s+='<g stroke-dasharray="5 4">'+line(48,y(t),432,y(t),ink,2)+'</g>'+line(x(k),12,x(k),169,muted);
+ for(let b=0;b<2;b++){
+ let c=b?teal:red,ps=data.rows.map((z,i)=>[x(i),y(b?z.est[j]:z.marks[j][0]-z.base[0])]);
+ s+=path(ps,c)+ps.map((p,i)=>dot(...p,i===k?6:3,c)).join('')}
+ $('rate').innerHTML=s;
+ $('three').textContent='N = '+fmt(r.N)+' · Q₂ '+fmt(r.base[1])+' → '+fmt(r.marks[j][1])+' · estimate '+fx(r.est[j])+' · sea '+fx(t);
+ let b='',u=num('site'),M=Math.max(...data.v);
+ data.W.forEach((w,i)=>{let a=23+i*6;
+ b+=rect(a-2.6,163-135*r.least[i]/r.maximum,5.2,135*r.least[i]/r.maximum,i===u?red:teal);
+ if(yes('target'))b+=dot(a,163-135*data.v[i]/M,2.1,ink);
+ if([0,15,35,54,69].includes(i))b+=txt(a,190,w)});
+ $('slots').innerHTML=b;
+ $('four').textContent='N = '+fmt(r.N)+' · mask '+data.W[u]+' needs '+fmt(r.least[u])+' labels · peak '+fmt(r.maximum)+' · total '+fmt(r.slots)
+}
+$('site').innerHTML=data.W.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('');
+function render(){orders();undo();price()}
+let timer,who;
+function stop(){clearInterval(timer);if(who)$(who).setAttribute('aria-pressed','false');who=null}
+function play(id){
+ let old=who;stop();if(old===id)return;who=id;$(id).setAttribute('aria-pressed','true');
+ let k=0;timer=setInterval(()=>{if(id==='step')$('cut').value=[1,0,1,2][k++%4];else $('depth').value=(num('depth')+1)%13;render()},780)}
+$('step').onclick=()=>play('step');$('play').onclick=()=>play('play');
+document.querySelectorAll('input,select').forEach(e=>e.oninput=()=>{stop();render()});
+$('reset').onclick=()=>{stop();for(let [a,b] of Object.entries({cut:2,word:321,fault:1,depth:12,mark:7,site:data.W.indexOf(85)}))$(a).value=b;$('keep').checked=false;$('target').checked=true;render()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});$('reset').click()
+</script></html>
