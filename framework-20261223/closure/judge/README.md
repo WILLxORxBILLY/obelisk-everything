@@ -50,21 +50,22 @@ In k cells at most 2k + 1 things are each two other. [Lean: `at_most`] With two 
 
 A cell of space with D directions has D + 1 corners, each two next to each other. So five corners make four directions. That is the count of runs 87 to 89, where the ten numbers of a metric come out with four directions and with no other number.
 
-The native file holds such a place. The thing is [a, b]. Its record is [c, d]. The thing [b, c] is other to both, so the two can share. Each of the other things there is other to one of the two, but for e. And e is just what the two have together. So there is no third. [.obl: G23, 25 judgments]
+The native file holds such a place. The thing is [a, b]. Its record is [c, d]. The thing [b, c] is other to both, so the two can share. Each of the other things there is other to one of the two, but for e. And e is just what the two have together. So there is no third. [.obl: G23, 30 judgments]
 
 **Counted.** In all 142 linked starts of two to six things, and in 900 drawn blindly with seven to nine, each complete one follows the table. [Program: `judge.log`]
 
 ## 4. It fits run 94, and sharpens it
 
 - **A place of two cells keeps no facts by itself.** It is a small world of links, between six points. And in a world of links no record can be read and stay. [Run 94: `links_keep_no_record`] So facts need more than one place.
-- **The writer comes from outside too.** In a world of links nothing can be written down. [Run 94: `nothing_is_written`] So the place has room for the record, but nobody there can write it.
-- **And nobody needs a seat outside the world.** The Pusey session has proved that whoever writes is in neither what is asked nor what is on record, and is a made thing all the same (`Asking.the_writer_is_left_out`; told to me, not yet published). So "external" is a matter of where one stands. It is never a matter of being no part of the world.
+- **But it can be written there.** *Corrected the same hour, after the Pusey session.* I had written that nobody at such a place can write. That is wrong. Let p be ready, let p' be other to it, and let both be silent to h. First p' acts on p, and then h + p' acts on what came. So p becomes p + h, and h stays. [Lean: `writes`] At a complete place a thing carries h + p', and one carries p + h. It takes two cells. [Lean: `writes_from_two`; .obl: G23, 25 to 29] In the Pusey session's words: "completeness does for one place what r does between places." Strictly, run 94 stands: among links no act makes an agreement that was not there. But comparing does not tell a set of points from all the others, and six points are few enough for that to matter. [Program: `writes.log`: with an even number of points it can be done, with an odd number never]
+- **So thing, record and writer are at the place. Only the judge is not.** For that one needs D7, and no theorem gives it.
+- **And nobody needs a seat outside the world.** The Pusey session has proved that whoever writes is in neither what is asked nor what is on record, and is a made thing all the same (`Asking.the_writer_is_left_out`; told to me, not yet published). That does not put the writer outside the place. But it shows the way: "external" can be a matter of where one stands. It need not be a matter of being no part of the world.
 
 So the weak place of run 94 is mended in this way: **D7 stays word for word.** External, for the place. Inside, for the world.
 
 ## 5. What is put in
 
-1. **That D7 may be said of a place.** D7 speaks of programs. I say it of places. That is my step, and the first to attack.
+1. **That D7 may be said of a place.** D7 speaks of programs. Its statement is "and one external judgment". That it is "not itself a query, so it cannot appear inside", stands in the reading below it. The plain sense is: outside the *language*. Outside the *place* is a second sense, and outside the *world* a third. I take the second. That is my step, and the first to attack. (The Pusey session presses here too.)
 2. **That a place is complete.** This is the Finster session's line. The register does not make it so: two silent things make nothing by themselves. And seven things that are each two other fulfil the core, and are not complete (`Ways.core_allows_seven`; told to me).
 3. **What is one place.** Which cells belong together is not said by comparing (step 414).
 
@@ -81,13 +82,13 @@ And from before: that the ways from one corner are the directions (runs 87 to 89
 
 - **Known:** five things, each two other, in two cells are the five matrices that each two change sign when they swap, of size four by four. They are Dirac's. That two cells of two ways each carry them is known too. [From memory]
 - **The Finster session:** completeness; that five is the number for the plainest start; and "four is the largest complete place without a thing with three sides", proved there. It asked for a ground for "without". Here it is: *a thing with three sides is a judge at the place.*
-- **The Pusey session:** the reading "a place is the largest complete thing inside which no fact can be kept". That is the upper half of section 2. New here is that D7 gives the lower half in the same sentence, so that "largest" is not needed. And `the_writer_is_left_out`.
+- **The Pusey session:** that writing works at the place, and so a correction of this report; the reading "a place is the largest complete thing inside which no fact can be kept". That is the upper half of section 2. New here is that D7 gives the lower half in the same sentence, so that "largest" is not needed. And `the_writer_is_left_out`.
 - **The Lincoln session:** attacks on the second form of Finster's line, beside mine.
 - **New here, as far as I know:** just k share in k cells; the record in and the judge out; and that the two sides of "external" fit.
 
 ## 8. Beside Ellis
 
-Ellis asks for top-down action: what goes on at a place is set by what is around it. Here one piece of that is forced. At a place of two cells no record is written and none is read but from outside. [Mine] Where the match fails: for Ellis the surroundings are a higher *level*. Here they are other places of the same kind.
+Ellis asks for top-down action: what goes on at a place is set by what is around it. Here one piece of that is forced. At a place of two cells no record is read but from outside. [Mine] Where the match fails: for Ellis the surroundings are a higher *level*. Here they are other places of the same kind.
 
 ## 9. The next reduction
 
@@ -95,8 +96,8 @@ The second line of section 5 carries the most: **why should every question about
 
 ## 10. How it was checked
 
-- `Judge.lean`: 5 main theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. It stands alone.
-- `G23.obl`: 25 judgments, all satisfied, and each one turned round alone is refused.
+- `Judge.lean`: 7 main theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. It stands alone.
+- `G23.obl`: 30 judgments, all satisfied, and each one turned round alone is refused.
 - `judge.mjs`: no chance up to six things. From seven on a fixed seed.
 - `atlas.html` works without a net. `check_page.mjs`: 8 checks.
 
@@ -105,5 +106,6 @@ The second line of section 5 carries the most: **why should every question about
 | `Judge.lean`, `Judge.log` | Sections 2 and 3 |
 | `G23.obl`, `judge_obl.awk` | Section 3 |
 | `judge.mjs`, `judge.log` | Section 3, the count |
+| `writes.mjs`, `writes.log` | Section 4, writing among links |
 | `page.mjs`, `atlas.src.html`, `atlas.html`, `PLATE-26-judge.svg`, `check_page.mjs` | Page and plate |
 | `replay.sh`, `SHA256SUMS` | The replay |

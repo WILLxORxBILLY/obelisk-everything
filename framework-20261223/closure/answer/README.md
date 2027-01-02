@@ -24,7 +24,7 @@ So as many can share an answer as one thing has sides. From this it follows:
 |---|---|
 | **A record that can be read and is still there needs a thing with three sides.** The thing, the record, the reader: three that share | [Lean: `a_record_needs_three_sides`] |
 | **A world of links has no such record,** whatever is made in it. A link has two ends | [Lean: `links_keep_no_record`, `links_two`] |
-| **In a world of links nothing can even be written down.** What agrees with a thing afterwards, agreed with it before | [Lean: `nothing_is_written`, added the same day] |
+| **In a world of links nothing can even be written down,** strictly. What agrees with a thing afterwards, agreed with it before. (As far as comparing tells there are small exceptions, see section 4) | [Lean: `nothing_is_written`, added the same day] |
 | **The least start that has one holds six things:** two for each who shares | [Lean: `needs_room`, `six`] |
 | **Places in two directions have room for any number of readers** | [Lean: `any_number`; .obl: G21] |
 | **Nearly every start has records.** Of starts with ten things, drawn blindly, 99.8 %. The share without any goes to nothing as the start grows | [Program: `generic.log`; Mine: the proof by blocks] |
@@ -85,9 +85,9 @@ In the same hour the Pusey session came to the same ground by another road: how 
 Two things follow when the two are put side by side.
 
 - **One thing with three sides is enough for it, in every world.** [Lean: `three_sides_ask`; .obl: G22, 19 judgments in a net of places] That the other way round holds too is counted by the Pusey session, in 142 nets and 34 trees.
-- **In a world of links nothing can be written down at all.** There each act only swaps two points. [Lean: `turn_is_swap`] So let any acts go by that leave x as it is. If some other part agrees with x afterwards, then a part that was there before agreed with it already. It has only been carried along. [Lean: `nothing_is_written`] *And as far as comparing tells?* The Pusey session found one row, of seven links, where it looks as if something were written. There the one who asks holds all the other points that there are, and no comparing tells a set of points from all the others. But those agreed with x before, too. So it holds there as well. [Lean: `nothing_is_written_to_comparing`]
+- **In a world of links nothing can be written down at all.** There each act only swaps two points. [Lean: `turn_is_swap`] So let any acts go by that leave x as it is. If some other part agrees with x afterwards, then a part that was there before agreed with it already. It has only been carried along. [Lean: `nothing_is_written`] *And as far as comparing tells?* **Corrected the same day, after the Pusey session.** Comparing does not tell a set of points from all the other points. So in a closed world with an even number of points one link can stand for all the rest, and then something can be written down after all: with six points, and with eight (the row of seven). With an odd number never. [Program: `../judge/writes.log`; run 95, section 4] The theorem `nothing_is_written_to_comparing` is true, but it says less than I first took from it. What agreed before may be a thing that reaches across to x, and no record apart from it.
 
-So section 4 says too little. Among links two can *share* an answer, but none can *write one down*. **The branch is needed for the writing already, and not only for the reader.**
+So section 4 says too little. Among links two can *share* an answer, but none can *write one down*, but for those small closed worlds. **The branch is needed for the writing already, and not only for the reader.**
 
 ## 5. Records need no arranging
 

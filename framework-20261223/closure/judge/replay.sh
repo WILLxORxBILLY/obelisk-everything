@@ -5,7 +5,7 @@ set -uo pipefail
 D="$(cd "$(dirname "$0")" && pwd)"; cd "$D"; T="$(mktemp -d)"; fail=0; export LC_ALL=C
 ok() { echo "ok   $1"; }; bad() { echo "FAIL $1"; fail=1; }; same() { cmp -s "$1" "$2" && ok "$3" || bad "$3"; }
 (sha256sum -c SHA256SUMS --quiet) && ok "SHA256SUMS" || bad "SHA256SUMS"
-for f in judge; do node --max-old-space-size=6000 $f.mjs > "$T/$f.log" & done; wait; for f in judge; do same "$T/$f.log" $f.log "$f.log"; done
+for f in judge writes; do node --max-old-space-size=6000 $f.mjs > "$T/$f.log" & done; wait; for f in judge writes; do same "$T/$f.log" $f.log "$f.log"; done
 awk -f judge_obl.awk > "$T/G23.obl"; same "$T/G23.obl" G23.obl "G23.obl rebuilt byte for byte"
 mkdir "$T/p"; cp page.mjs atlas.src.html judge.log "$T/p/"; (cd "$T/p" && node page.mjs) || bad "page.mjs"; for f in atlas.html PLATE-26-judge.svg; do same "$T/p/$f" $f "$f rebuilt byte for byte"; done
 if [ -n "${LEAN_BIN:-}" ] && [ -n "${MATHPROJ:-}" ]; then cp Judge.lean "$T/"

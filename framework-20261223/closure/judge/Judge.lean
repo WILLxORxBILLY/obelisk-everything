@@ -91,9 +91,33 @@ theorem five_there : (∀ i j, i ≠ j → B 2 (five i) (five j) = 1) ∧ ∀ v 
 theorem four_ways (k : ℕ) (d7 : CanShare k 2 ∧ ¬ CanShare k 3) : (∃ v : Fin 5 → V k, ∀ i j, i ≠ j → B k (v i) (v j) = 1) ∧ ∀ m, (∃ v : Fin m → V k, ∀ i j, i ≠ j → B k (v i) (v j) = 1) → m - 1 ≤ 4 := by
   obtain rfl := (record_in_judge_out k).1 d7
   exact ⟨⟨five, five_there.1⟩, fun m ⟨v, h⟩ => by have := at_most v h; omega⟩
+/-- **6. Writing works at the place** (the Pusey session). h is asked. p is ready, and is to be the record. p' is other to p, and both are silent to h. First p' acts on p, then h + p' acts on what came. p has become p + h, and h stays. At a complete place a thing carries h + p' and one carries p + h. Between places something third has to do that (r in step 438). -/
+theorem writes (k : ℕ) (h p p' : V k) (o : B k p p' = 1) (hp : B k h p = 0) (hp' : B k h p' = 0) (self : ∀ u, B k u u = 0) (sym : ∀ u v, B k u v = B k v u) : B k (h + p') (p + p') = 1 ∧ p + p' + (h + p') = p + h ∧ B k (h + p') h = 0 := by
+  refine ⟨by simp [hp, hp', self, sym p' p, o], ?_, by simp [self, sym p' h, hp']⟩
+  have t : p' + p' = 0 := by ext i <;> simp [CharTwo.add_self_eq_zero]
+  rw [show p + p' + (h + p') = p + h + (p' + p') by abel, t, add_zero]
+/-- **7. And it takes two cells.** With one cell nothing but h itself is silent to h, so there is nobody to write. -/
+theorem writes_from_two (k : ℕ) : (∃ h p p' : V k, h ≠ 0 ∧ B k p p' = 1 ∧ B k h p = 0 ∧ B k h p' = 0) ↔ 2 ≤ k := by
+  constructor
+  · intro e
+    by_contra s
+    interval_cases k
+    · obtain ⟨h, _, _, h0, _⟩ := e; exact h0 (Subsingleton.elim _ _)
+    · revert e; simp only [B_apply]; decide
+  · intro two
+    let i : Fin k := ⟨0, by omega⟩
+    let j : Fin k := ⟨1, by omega⟩
+    have ij : i ≠ j := by simp [i, j]
+    refine ⟨(Pi.single i 1, 0), (Pi.single j 1, 0), (0, Pi.single j 1), fun e => ?_, ?_, ?_, ?_⟩
+    · have := congrFun (congrArg Prod.fst e) i; simp at this
+    · simp [B_apply, Pi.single_apply]
+    · simp [B_apply]
+    · simp [B_apply, Pi.single_apply, ij, ij.symm]
 end Judge
 #print axioms Judge.just_k
 #print axioms Judge.record_in_judge_out
 #print axioms Judge.at_most
 #print axioms Judge.five_there
 #print axioms Judge.four_ways
+#print axioms Judge.writes
+#print axioms Judge.writes_from_two

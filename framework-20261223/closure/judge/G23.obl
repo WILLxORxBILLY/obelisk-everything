@@ -4,7 +4,8 @@
 # 9: what tells h from r is carried by e: h and r together answer everything as e does.
 # Is there a third at the place, silent to h and r? 10, 11: e is silent to both. But 12: g is silent to e, so e does not share with them. It is what the two have together.
 # 13 to 24: each of the twelve others is other to h or to r: a, b, c, d, and what a c, a d, b c, b d, a e, b e, c e, d e make. So there is no third. Whoever reads comes from outside.
-# 25: it is not so that g, which is other to h, answers h with nothing.
+# 25 to 29: and h can be written down at the place (the Pusey session). p = [d, e] is ready, and q = [c, d] is other to it. Both are silent to h. q acts on p, and e, which carries h and q together, acts on what came. What comes is c. And c answers as p and h together: h is on record. e is silent to h, so h stays.
+# 30: it is not so that g, which is other to h, answers h with nothing.
 model Place {
   port [a, b, c, d, e]
   compare = [[0,1,1,1,1], [1,0,1,1,1], [1,1,0,1,1], [1,1,1,0,1], [1,1,1,1,0]]
@@ -71,5 +72,15 @@ read d23 = other(other(compare(other(c, e), cc), compare(other(c, e), cd)), [1])
 prove force(one, 0, d23, 0)
 read d24 = other(other(compare(other(d, e), cc), compare(other(d, e), cd)), [1])
 prove force(one, 0, d24, 0)
-read d25 = other(compare(other(b, c), ca), compare(other(b, c), cb))
-refute force(one, 0, d25, 0)
+read d25 = other(other(compare(other(d, e), cc), compare(other(d, e), cd)), [1])
+prove force(one, 0, d25, 0)
+read d26 = other(compare(other(d, e), ca), compare(other(d, e), cb))
+prove force(one, 0, d26, 0)
+read d27 = other(compare(other(c, e), ce), [1])
+prove force(one, 0, d27, 0)
+read d28 = other(compare(e, ca), compare(e, cb))
+prove force(one, 0, d28, 0)
+read d29 = compare(other(c, other(other(d, e), other(a, b))), all)
+prove force(five, 0, d29, 0)
+read d30 = other(compare(other(b, c), ca), compare(other(b, c), cb))
+refute force(one, 0, d30, 0)
