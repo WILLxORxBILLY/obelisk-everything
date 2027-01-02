@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twenty simultaneous rows · Finster 33</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeede6;color:#0a2943;font:16px/1.48 system-ui}main{max-width:1250px;margin:auto;padding:2.3%}header,footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:bold 12px/1.5 monospace;letter-spacing:1px;text-transform:uppercase}header{border-bottom:1px solid #adc1c4;padding-bottom:12px}h1{font:normal clamp(28px,4vw,45px)/1.12 Georgia;margin:22px 0}section{display:grid;grid-template-columns:1.8fr 1fr;gap:16px}article,aside{border-radius:8px;padding:24px;background:#fffdf7}article{color:#eef6ff;background:#121e36}aside{display:flex;flex-direction:column}h2{font:normal 27px/1.15 Georgia;margin:10px 0}small{font:13px monospace;letter-spacing:1px}article small{color:#afcaeb}p{margin:12px 0}.dot{display:inline-block;width:11px;height:11px;margin-right:5px;background:var(--c)}svg{width:100%;display:block}input{width:100%;accent-color:#57d6c4}label,dl div{display:flex;justify-content:space-between;gap:9px}dd{margin:0;font-weight:bold}dl div{border-top:1px solid #ccd2cb;padding:9px 0}#result{padding:16px;background:#dff1eb;margin-top:auto}footer{margin-top:16px}button{cursor:pointer;padding:9px;background:#27395a;color:white;border:1px solid #8299b9;border-radius:5px}button:hover{border-color:white}.buttons{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}@media(max-width:800px){section{grid-template-columns:1fr}article,aside{padding:14px}}</style>
+<main><header><span>Obelisk &nbsp; / &nbsp; variational geometry &nbsp; 33</span><span>Plate 264</span></header>
+<h1>Nineteen rows can agree and the twentieth can fail</h1>
+<section><article><small>Mass by site &nbsp; / &nbsp; equal allocation on omitted sites</small>
+<p><i class="dot" style="--c:#53d9cc"></i>Matched row &nbsp; <i class="dot" style="--c:#ffc585"></i>Omitted row</p>
+<svg id="bars" viewBox="0 0 690 328" aria-label="Twenty site masses as the number of constrained rows changes" role="img"></svg>
+<label for="slider">Stationarity equations <output id="n"></output></label><input id="slider" type="range" min="1" max="20" step="1" value="19">
+<div class="buttons"><button data-k="1">One row</button><button data-k="19">Leave one out</button><button data-k="20">Test all twenty</button></div>
+</article><aside><small>Report 227 &nbsp; / &nbsp; exact carrier</small>
+<h2>One shared population</h2><p>For the twenty six-sign sites at squared radius 3, the price against site i is 0.56 + 12pᵢ. Reaching 0.94 fixes its mass at 19/600.</p>
+<dl><div><dt>Required mass</dt><dd id="used"></dd></div><div><dt>Still to place</dt><dd id="left"></dd></div><div><dt>Each omitted site</dt><dd id="rest"></dd></div><div><dt>Actual iid price</dt><dd id="cost"></dd></div></dl>
+<div id="result" aria-live="polite"></div></aside></section>
+<footer><span>Source &nbsp; / &nbsp; 127 exact cones · 8,001 scalar tests</span><span>κ = 7/172 &nbsp; · &nbsp; independent pairs</span></footer></main>
+<script>
+const el=id=>document.getElementById(id),s=el("slider");
+const gcd=(a,b)=>b?gcd(b,a%b):a,frac=(a,b)=>a/gcd(a,b)+"/"+b/gcd(a,b);
+function draw(){
+let k=+s.value,p=19/600,h=20-k,q=h?(600-19*k)/(600*h):0;
+el("n").textContent=k+" / 20";el("used").textContent=frac(19*k,600);
+el("left").textContent=frac(600-19*k,600);el("rest").textContent=h?frac(600-19*k,600*h):"No site";
+el("cost").textContent=h?(.56+12*(k*p*p+h*q*q)).toFixed(6):"Infeasible";
+el("result").textContent=h?"The selected rows have price 0.94. Every omitted row has price "+(.56+12*q).toFixed(6)+". The common law satisfies only the selected equations.":"The twenty required masses sum to 19/30. Even new sites cannot fix this. The exact average price against every trace-four probe exceeds 0.95.";
+let txt=(x,y,c)=>'<text x="'+x+'" y="'+y+'" font-family="monospace" font-size="15" text-anchor="middle" fill="#c6d9f1">'+c+'</text>',a="";
+for(let i=0;i<=4;i++){let y=282-62*i;a+='<path stroke="#415172" d="M52 '+y+'H680"/>'+txt(23,y+5,10*i+"%")}
+for(let i=0;i<20;i++){let t=(i<k?p:q)*620,x=57+i*31;a+='<rect x="'+x+'" y="'+(282-t)+'" width="22" height="'+t+'" fill="'+(i<k?"#53d9cc":"#ffc585")+'"/>'+txt(x+11,306,i+1)}
+if(!h)a+=txt(368,157,"Required masses only · no probability fits");
+el("bars").innerHTML=a;
+}
+s.oninput=draw;document.querySelectorAll("button").forEach(b=>b.onclick=()=>{s.value=b.dataset.k;draw()});draw();
+</script></html>
