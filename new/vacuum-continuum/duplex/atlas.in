@@ -1,0 +1,196 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · The eight turns</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#15394d;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1230px;margin:auto;padding:2rem}header{border-top:5px solid #15394d;padding-top:1.2em}
+h1{font:clamp(2.65rem,6vw,4.6rem)/1.05 Georgia,serif;margin:.2em 0;letter-spacing:-.035em}
+p{color:#425d6c;max-width:76ch;margin:.55em 0}small{letter-spacing:.12em;color:#007468;text-transform:uppercase;font-weight:bold;font-size:.74rem}
+article{display:grid;grid-template-columns:1fr 1fr;gap:1.05rem;margin:1.4em 0}section{padding:1.4em;background:white;border-radius:10px;border:1px solid #d1dedf;min-width:0}
+h2{font-size:1.28em;margin:0 0 .5em}nav,label{display:flex;flex-wrap:wrap;gap:.55em;align-items:center}nav{min-height:45px}
+button,select{font:inherit;color:inherit;background:white;cursor:pointer;padding:.48em .8em;border-radius:6px;border:1px solid #9eb4bd}button:hover,button[aria-pressed=true]{background:#00796f;color:white}
+input{accent-color:#00796f;max-width:100%}input[type=range]{width:116px}
+output{display:block;background:#edf6f2;border-left:3px solid #00796f;padding:.7em;min-height:4.35em;font:600 .92rem/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+svg{width:100%;display:block;margin:.6em 0}svg text{font:14px system-ui;fill:#23445a}
+a{color:#007065}footer{font-size:.93em;color:#405c6b}
+@media(max-width:870px){main,section{padding:1rem}article{grid-template-columns:1fr}svg text{font-size:16px}}
+</style><main><header><small>Obelisk &nbsp; / &nbsp; Vacuum, Thermodynamics and Continuum &nbsp; · &nbsp; Atlas 09</small>
+<h1>The eight turns</h1>
+<p>A comparison before and after a sweep can recover the charge of a grade. Try another port order, repair the response and separate two histories with one more repeated edge.</p>
+<nav><button id="play" aria-pressed="false">Run turns</button><button id="scan" aria-pressed="false">Scan returns</button><button id="reset">Reset</button></nav></header>
+<article>
+<section><small>01 &nbsp; / &nbsp; Original bank coordinates</small><h2>One final comparison</h2>
+<nav><label>Order <select id="order"></select></label><button id="bad">Find error</button></nav>
+<nav><label>Grade <input type="range" id="grade" min="0" max="255"></label><label>Turn <input id="tick" type="range" min="0" max="8"></label></nav>
+<svg id="trace" viewBox="0 0 474 242" role="img" aria-label="Occupancy before and after each turn and direct charge error counts"></svg><output id="one"></output>
+<p>Dark squares are active bits. The orange frame follows the acting port. For any of the 40,320 orders, solving for the starting grade that produces the requested change repairs every error.</p></section>
+<section><small>02 &nbsp; / &nbsp; Positive frame coordinates</small><h2>Find the missing grade</h2>
+<nav><label>Correction index <input type="range" min="0" max="135" id="err"></label><button id="clean">No error</button></nav>
+<nav><label><input id="fix" type="checkbox">Apply the inferred turn</label></nav>
+<svg id="plane" viewBox="0 0 474 242" role="img" aria-label="All 256 grades with the two missing cosets and their common point"></svg><output id="two"></output>
+<p>The two missing classes meet at one uncharged grade. A single turn about that point corrects the diagonal. Every normalized split has the same exchange comparison.</p></section>
+<section><small>03 &nbsp; / &nbsp; One tick late</small><h2>Certify zero bypass</h2>
+<p>Enable delayed tests against the neutral operand. Labels are positive-frame masks.</p>
+<nav id="tests"></nav>
+<svg id="syndrome" viewBox="0 0 474 214" role="img" aria-label="Surviving compiler errors and their population by number of tests"></svg><output id="three"></output>
+<p>Every square is a possible bypass, including zero. A test removes every candidate that would emit a spurious bit. Any five tests leave at least one nonzero possibility.</p></section>
+<section><small>04 &nbsp; / &nbsp; 109 four-hit returns</small><h2>Separate the hidden histories</h2>
+<nav id="edges"></nav>
+<nav><label>Extra hits <input type="range" id="r" min="0" max="3"></label><button id="lost">Four edges</button><button id="full">Five edges</button></nav>
+<svg id="paths" viewBox="0 0 474 214" role="img" aria-label="Comparing terminal answers of returns 3322 and 4422 across repeated-edge continuations"></svg><output id="four"></output>
+<p>Choose the allowed repeated edges. Orange cells show where the two returns disagree. The class count checks the menu on all 109 paths. At three extra hits the five-edge repair separates every path.</p></section>
+<section><small>05 &nbsp; / &nbsp; 85 scalar lines</small><h2>Where the charge planes live</h2>
+<nav><label>Map <input id="map" type="range" min="0" max="37"></label><label><input type="checkbox" id="inverse">Inverse</label></nav>
+<nav><label>Line <input type="range" id="line" min="0" max="84"></label><span id="lineid"></span></nav>
+<svg id="orbits" viewBox="0 0 474 238" role="img" aria-label="85 orbits of nonzero grades in the original bank"></svg><output id="five"></output>
+<p>Each mark is a triple of grades. Teal lines carry positive charge. Inverting a map reverses the order of its triples while preserving the same 40 charged and 45 silent lines.</p></section>
+<section><small>06 &nbsp; / &nbsp; Identify that map</small><h2>Which of the 38 actions?</h2>
+<nav><label><input type="checkbox" id="fixed">Use fixed menu</label><button id="next">Ask next</button><button id="clear">Start over</button></nav>
+<p>The map and direction are linked to the scalar lines. A question compares a transformed port with one other port.</p>
+<svg id="identify" viewBox="0 0 474 238" role="img" aria-label="Remaining candidate maps after each binary reading"></svg><output id="six"></output>
+<p>Each row marks the maps still compatible with the answers. All maps are identified after at most six adaptive answers or seven fixed answers. The last highlighted mark identifies the map.</p></section>
+</article><footer>Computed offline &nbsp; / &nbsp; <a href="README.md">Study notes</a> · <a href="SWEEP.md">Sweep proof</a> · <a href="duplex.svg">Vector plate</a></footer></main>
+<script>
+const data=REPORT_DATA,orders=ORDER_DATA
+const $=id=>document.getElementById(id),val=id=>Number($(id).value)
+const ink='#183c53',teal='#00796f',rust='#bc4623',pale='#e4edec',purple='#7453a2'
+function rect(x,y,w,h,c,r=2){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+function tx(x,y,t){return '<text x="'+x+'" y="'+y+'">'+t+'</text>'}
+function pop(x){let n=0;while(x){n++;x&=x-1}return n}
+function project(x,p){let y=0;for(let i=0;i<8;i++)if(x>>i&1)y^=p[i];return y}
+function bank(x,y){return pop(project(x,orders.J)&y)&1}
+function q(x){let b=pop(x);for(let i=0;i<8;i++)if(x>>i&1)b+=pop(x&orders.J[i]&((1<<i)-1));return b&1}
+function apply(x,ord){let seq=[x];for(let a of ord){x^=(pop(x&orders.J[a-1])&1)<<(a-1);seq.push(x)}return seq}
+$('order').innerHTML=orders.samples.map(([s,p])=>'<option value="'+s+'">'+s+' · order '+p+'</option>').join('')
+function trace(){
+ let x=val('grade'),ord=$('order').value,t=val('tick'),w=apply(x,ord),s=tx(3,16,'Step')+tx(62,16,'Ports 1 → 8')+tx(239,16,'Mask')
+ for(let i=0;i<=8;i++){
+  let y=27+i*23
+  if(i===t)s+=rect(0,y-2,282,22,'#d4ebe3')
+  s+=tx(8,y+14,i)+tx(239,y+14,w[i])
+  for(let j=0;j<8;j++){
+   if(i&&Number(ord[i-1])===j+1)s+=rect(53+22*j,y-2,21,21,rust)
+   s+=rect(55+22*j,y,17,17,w[i]>>j&1?ink:pale)
+  }
+ }
+ let bad=0,repair
+ s+=tx(302,16,'Direct errors')
+ for(let i=0;i<256;i++){
+  let y=apply(i,ord)[8],diff=bank(i,y)^q(i)
+  if((i^y)===x)repair=i
+  bad+=diff;s+=rect(303+i%16*10,28+(i>>4)*10,8,8,diff?rust:pale,1)
+ }
+ s+=tx(302,211,bad+' / 256')
+ $('trace').innerHTML=s
+ $('one').textContent='Target '+x+' · charge '+q(x)+' · direct '+bank(x,w[8])+' · recovered at start '+repair+' → '+bank(repair,x)+' · '+bad+' errors'
+}
+function B(x,y){return (pop(x)*pop(y)+pop(x&y))&1}
+function Q(x){return ((pop(x)+1)>>1)&1}
+function turn(v,x){return x^(B(v,x)?v:0)}
+function plane(){
+ let v=data.errors[val('err')],s='',bad=0,wrong=0
+ for(let x=0;x<256;x++){
+   let y=turn(v,x),p=project(y^v,data.proj),z=$('fix').checked?turn(v,x):x
+   let diff=Q(turn(v,z))^Q(x)
+   bad+=diff;wrong+=Q(x)*diff
+   let color=x===v?ink:p===0?teal:p===(y^v)?purple:diff?rust:Q(x)?'#a7c5cf':pale
+   s+=rect(8+x%16*14,5+(x>>4)*14,12,12,color)
+ }
+ ;[[ink,'Intersection '+v],[teal,'Missing row class'],[purple,'Missing column class'],[rust,'Incorrect diagonal'],['#a7c5cf','Produced grade'],[pale,'Other grade']].forEach(([c,t],i)=>{s+=rect(255,15+34*i,14,14,c)+tx(279,28+34*i,t)})
+ $('plane').innerHTML=s;$('two').textContent='Actor '+v+' · '+wrong+' / 120 panel errors · '+bad+' / 256 total'
+}
+function choose(name,list,fn){
+ $(name).innerHTML=list.map((x,i)=>'<label><input type="checkbox" id="'+name+i+'">'+x+'</label>').join('')
+ list.forEach((x,i)=>$(name+i).onchange=fn)
+}
+function toggles(name,n,m){for(let i=0;i<n;i++)$(name+i).checked=!!(m>>i&1)}
+function selected(name,n){let u=0;for(let i=0;i<n;i++)if($(name+i).checked)u|=1<<i;return u}
+function syndrome(){
+ let u=selected('tests',6),left=data.errors.filter((x,i)=>!(data.synd[i]&u)),s=tx(0,17,'136 possible errors')+tx(288,17,'Remaining')
+ data.synd.forEach((m,i)=>{s+=rect(2+i%17*15,38+19*Math.floor(i/17),13,16,i===0?ink:m&u?pale:rust)})
+ let mask=0,ys=[136]
+ for(let i=0;i<6;i++){if(u>>i&1)mask|=1<<i;ys.push(data.synd.filter(m=>!(m&mask)).length)}
+ ys.forEach((n,i)=>{s+=tx(274,43+25*i,i)+rect(292,31+25*i,Math.max(2,136*n/136),14,i===6?teal:ink)+tx(435,43+25*i,n)})
+ $('syndrome').innerHTML=s
+ $('three').textContent=pop(u)+' tests · '+left.length+' compatible'+(left.length===1?' · no bypass':' · counterexample '+left[1])
+}
+function paths(){
+ let u=selected('edges',7),r=val('r'),rows=new Set(data.answers.map(row=>row.map((z,k)=>u>>k&1?z&((2<<r)-1):0).join('.')))
+ let ids=['3322','4422'].map(w=>data.W.findIndex(v=>v.join('')===w))
+ let s=tx(0,16,'Hits')+tx(90,16,'Repeated edge · answers through the selected stop'),sep=false
+ for(let k=0;k<7;k++){
+  let x=93+55*k
+  s+=tx(x+10,43,k+1)
+  for(let j=0;j<=3;j++){
+   let a=data.answers[ids[0]][k]>>j&1,b=data.answers[ids[1]][k]>>j&1,on=(u>>k&1)&&j<=r
+   if(on&&a!==b)sep=true
+   for(let z=0;z<2;z++)s+=rect(x+11*j,55+z*49,9,32,!on?pale:a!==b?rust:(z?b:a)?ink:'#a7c5cf')
+  }
+ }
+ s+=tx(0,77,'3322')+tx(0,126,'4422')+tx(0,166,'Separated classes')+tx(384,166,rows.size+' / 109')+rect(1,178,465,19,pale)+rect(1,178,465*rows.size/109,19,teal)
+ $('paths').innerHTML=s
+ $('four').textContent=r+' extra hits · '+rows.size+' / 109 classes · '+(sep?'pair distinguished':'pair collides')
+}
+choose('tests',data.probes,syndrome);choose('edges',[1,2,3,4,5,6,7],paths)
+for(let id of ['grade','tick','order'])$(id).oninput=trace
+$('err').oninput=$('fix').onchange=plane;$('r').oninput=paths
+$('clean').onclick=()=>{$('err').value=0;plane()}
+$('bad').onclick=()=>{if($('order').value==='12345678')$('order').value='12345687'
+ for(let x=0;x<256;x++)if(q(x)!==bank(x,apply(x,$('order').value)[8])){$('grade').value=x;break}trace()}
+function menu(u){toggles('edges',7,u);$('r').value=3;paths()}
+$('full').onclick=()=>menu(31);$('lost').onclick=()=>menu(30)
+let timers={}
+function stop(id){clearInterval(timers[id]);timers[id]=null;$(id).setAttribute('aria-pressed',false)}
+function animate(id,key,fn,ms){$(id).onclick=()=>{if(timers[id])return stop(id)
+ $(id).setAttribute('aria-pressed',true);timers[id]=setInterval(()=>{$(key).value=(val(key)+1)%(1+Number($(key).max));fn()},ms)}}
+animate('play','tick',trace,420);animate('scan','r',paths,830)
+const census=CENSUS_DATA
+let secret=0,heard=0
+function identify(){
+ let node=census.tree,candidates=census.words.map((_,i)=>i),s=tx(3,18,'Test')+tx(85,18,'Bit')+tx(131,18,'Compatible maps'),used=0
+ for(let i=0;i<=heard;i++){
+   let y=27+26*i
+   if(i>0){
+     if($('fixed').checked?i>7:typeof node==='number')break
+     let col=$('fixed').checked?census.fixed[i-1]:node[0]
+     let ans=census.words[secret]>>col&1
+     candidates=candidates.filter(j=>(census.words[j]>>col&1)===ans)
+     if(!$('fixed').checked)node=node[1+ans]
+     s+=tx(4,y+13,census.edges[col].map(t=>t+1).join(' → '))+tx(90,y+13,ans);used++
+   }else s+=tx(4,y+13,'Prior')
+   for(let j=0;j<38;j++)s+=rect(119+8.2*j,y,7,16,candidates.includes(j)?teal:pale,1)
+   s+=tx(439,y+14,candidates.length)
+ }
+ $('identify').innerHTML=s
+ $('six').textContent=used+' readings · '+(candidates.length===1?'identified map '+(secret+1):candidates.length+' compatible')
+ $('next').disabled=used>=($('fixed').checked?7:6)||(!$('fixed').checked&&typeof node==='number')
+}
+function geometry(){
+ let n=val('map');secret=$('inverse').checked?census.words.indexOf(census.words[n]^4095):n
+ let ord=census.orders[secret],seen=new Set(),lines=[]
+ for(let x=1;x<256;x++)if(!seen.has(x)){
+   let y=apply(x,ord)[8],z=x^y
+   lines.push([x,y,z]);seen.add(x);seen.add(y);seen.add(z)
+ }
+ let l=val('line'),w=lines[l],s=tx(6,17,'40 charged')+tx(183,17,'45 silent')+tx(342,17,'Line '+(l+1))
+ lines.forEach(([x],i)=>{
+   let u=6+27.4*(i%17),v=28+25*Math.floor(i/17)
+   if(i===l)s+=rect(u-2,v-2,25,23,rust)
+   s+=rect(u,v,21,19,q(x)?teal:'#bdccd2')
+ })
+ for(let i=0;i<3;i++){
+   let x=w[i];s+=tx(6,173+24*i,x)
+   for(let j=0;j<8;j++)s+=rect(59+28*j,159+24*i,24,17,x>>j&1?ink:pale)
+   s+=tx(302,173+i*24,i===0?'Input':i===1?'One sweep':'Two sweeps')
+ }
+ $('orbits').innerHTML=s;$('lineid').textContent=l+1+' / 85'
+ $('five').textContent='Map '+(secret+1)+' · '+ord+' · '+w.join(' → ')+' · '+(q(w[0])?'charged':'silent')
+ identify()
+}
+for(let id of ['map','inverse','fixed'])$(id).oninput=()=>{heard=0;geometry()}
+$('line').oninput=geometry
+$('next').onclick=()=>{heard++;identify()};$('clear').onclick=()=>{heard=0;identify()}
+
+function reset(){heard=0;$('map').value=0;$('inverse').checked=false;$('line').value=0;$('fixed').checked=false;geometry();stop('play');stop('scan');$('grade').value=85;$('tick').value=8;$('order').value='12345678';trace()
+ $('err').value=data.errors.indexOf(154);$('fix').checked=false;plane();toggles('tests',6,31);syndrome();menu(30)}
+$('reset').onclick=reset;reset()
+</script></html>

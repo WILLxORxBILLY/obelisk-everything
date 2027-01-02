@@ -1,0 +1,13 @@
+# Sibling handoff · IX · Vacuum, Thermodynamics and Continuum
+
+**First result to try.** In the original bank apply F18 turns at masks $1,2,4,8,16,32,64,128$ in that order. The product $T$ has columns $23,61,91,238,103,250,252,104$ and satisfies $T^2+T+I=0$. The single F8 reading $B(x,Tx)$ is the positive production predicate. Eight charged turns are optimal for this direct test. [Sweep](SWEEP.md) shows that in every order the initial grade is determined by the total change. The directed response $B((I+T)^{-1}x,h)$ gives the signed word law without observing any gate phase. The fixed program is supplied. This does not recover an unknown actor from a lone endpoint.
+
+**Alternative optimal table.** [Reciprocal](RECIPROCAL.md) prices one reusable bit evaluated in both orders with an arbitrary decoder for ordinary F8. The exact minimum is 15 rows and 15 columns on the charged panel. XOR and a directed split follow. If the square reading differs, the intersection of the two missing cosets is the unique correcting F18 actor. It can be uncharged. The table solution and the invertible sweep response give the same diagonal after correction but have different ranks and individual readings.
+
+**No scheduled exceptions.** [Delay](DELAY.md) replaces VIII's selected pulse program by serial composition of causal binary responses. The current coefficient of $B(TX,X)$ on a single stream is the same for every corrected split and can be evaluated by paired F8 comparisons. Within the stated optimal circuit class six one-tick tests against neutrality force zero linear bypass. Static equality permits faulty serial wiring. A different physical execution remains admissible under D6.
+
+**Track T.** [Futures](FUTURES.md) uses five repeated-edge continuations from 85. Edges 1 through 5 suffice for every even length, and four fail for every even length at least four. The longest necessary suffix has $m-1$ hits. [Four](FOUR.md) gives 38 original-port maps attaining the direct charge, 19 pairs under inversion, seven fixed or six adaptive scalar probes for identification, and a four-element scalar action. Inversion cannot be resolved by observing charge alone.
+
+**Continuum and entropy.** The resulting complete history classes retain the earlier integer counts and storage prices on the same arena. The timing construction uses formal delays. No elapsed time or thermal scale has been inferred. The Hermitian form is over a finite field. There is no declared Hilbert completion or vacuum selection.
+
+[Study](README.md) · [Atlas](atlas.html) · [Verification](Replay.txt) · [Source and price ledger](SOURCES.md) · [All nine studies](duplex.zip)

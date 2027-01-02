@@ -142,8 +142,8 @@ def menu(J):return arr(['base']+[f'a{j}r{r}' for j in J for r in range(1,4)])
 tests=['prove covers('+menu(range(1,6))+','+arr(i>>b&1 for i in range(len(W)))+')' for b in range(7)]
 resp,js=run('Serial',code+tests)
 cols={k:v for k,v in resp.items() if 'k' not in k}
-for J in combinations(range(1,8),4):
-    obs=[cols['base']]+[cols[f'a{j}r{r}'] for j in J for r in range(1,4)]
+for choice in combinations(range(1,8),4):
+    obs=[cols['base']]+[cols[f'a{j}r{r}'] for j in choice for r in range(1,4)]
     assert len(set(zip(*obs)))<len(W)
 (out/'stops.json').write_text(json.dumps(dict(W=W,cols=cols),separators=(',',':'))+'\n')
 i,j=map(W.index,[(3,3,2,2),(4,4,2,2)])
@@ -153,3 +153,53 @@ lost=[book[0]]+['read '+k+' = '+arr([cols[k][i],cols[k][j]]) for k in names]
 _,js=run('Lost',lost+['refute '+claim,'prove '+claim],[1])
 assert js[0]['evidence']['collision']==[0,1]
 print('native 109 returns, 35 failed four-edge menus, collision',W[i],W[j])
+# The shortest once-through comparison on the original bank, with no ordered gate trace.
+code=prior[:370]
+for s in range(256):
+    prev=f's{s}'
+    for j in range(8):
+        key=f't{j}x{s}'
+        code.append(f'{key} = turn(p{1<<j},{prev})')
+        prev=key
+code+=['read charge = '+arr(f'compare(s{i},t7x{i})' for i in range(256)),
+       'read actual = '+arr(int(i in S) for i in range(256)),
+       'read delta = other(actual,charge)','prove covers(['+arr([0]*256)+'],delta)']
+v4,js=run('Sweep',code)
+T=[idx[v4[f't7x{i}']['coord']] for i in range(256)]
+assert all(T[T[i]]==i^T[i] and v4['delta'][i]==0 for i in range(256))
+tb=[project(T[idx[i]],frame) for i in range(256)]
+assert all(B(x,tb[x])==q(x) for x in range(256))
+print('native port images',[tb[1<<j] for j in range(8)],'order three, charge matches 256')
+# Direct homogeneous response of one sweep and one F8 comparison per arrival pair.
+code=prior[:370]
+for i in range(1,8):
+    code+=[f'one{i} = turn(p1,s{event(i)})']
+    for j in range(1,8):code.append(f'u{j}x{i} = turn(p{1<<j},'+(f'u{j-1}x{i}' if j>1 else f'one{i}')+')')
+# Replay the 3322 vs 4422 witness on each length and each repeated edge.
+samples=[(w,k,r) for k in range(1,8) for r in range(1,4) for w in [(3,3,2,2),(4,4,2,2)]]
+def terminal(w):
+    return xor(f'compare(u7x{a},s{event(b)})' for a,b in zip(w,reversed(w)))
+code+=['read stops = '+arr(terminal(w+(k,)*r) for w,k,r in samples),'read reference = '+
+       arr(cols[f'a{k}r{r}'][W.index(w)] for w,k,r in samples),'read dif = other(stops,reference)',
+       'prove covers(['+arr([0]*len(samples))+'],dif)']
+v5,js=run('Echo',code)
+assert v5['dif']==[0]*len(samples)
+print('sweep vs gate calculation, identical terminal answers',len(samples))
+# Native acquisition matrix for the 38 sweep maps.
+census=json.loads(Path('census.json').read_text())
+code=[book[0]]
+for n,s in enumerate(census['orders']):
+    for i in range(8):
+        a=f'p{1<<i}'
+        for j,c in enumerate(s):
+            k=f'r{n}p{i}t{j}'
+            code.append(f'{k} = turn(p{1<<(int(c)-1)},{a})')
+            a=k
+for k,(i,j) in enumerate(census['edges']):
+    code+=['read col'+str(k)+' = '+arr(f'compare(r{n}p{i}t7,p{1<<j})' for n in range(38))]
+fixed=[f'col{i}' for i in census['fixed']]
+for bit in range(6):code+=['prove covers('+arr(fixed)+','+arr(i>>bit&1 for i in range(38))+')']
+for name in fixed:code+=['refute covers('+arr(k for k in fixed if k!=name)+','+name+')']
+vv,_=run('Identify',code)
+assert [sum(vv[f'col{k}'][i]<<k for k in range(12)) for i in range(38)]==census['words']
+print('matched 456 native port tests and seven-test decoder')

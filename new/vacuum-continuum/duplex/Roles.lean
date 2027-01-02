@@ -88,4 +88,35 @@ theorem extract {X : Type} (accum : Nat → X) (readout : X → Bool)
 #print axioms noThird
 #print axioms removeCenter
 #print axioms extract
+
+theorem sweepCharge {V : Type} (Q : V → Bool) (B : V → V → Bool)
+    (add : V → V → V) (T : V → V)
+    (polar : ∀ x y, Q (add x y) = ((Q x ^^ Q y) ^^ B x y))
+    (fixed : ∀ x, Q (T x) = Q x)
+    (x : V) : B x (T x) = Q (add x (T x)) := by
+  rw [polar, fixed]
+  simp
+
+theorem thirdOrder {V : Type} (Q : V → Bool) (B : V → V → Bool)
+    (add : V → V → V) (T : V → V)
+    (polar : ∀ x y, Q (add x y) = ((Q x ^^ Q y) ^^ B x y))
+    (fixed : ∀ x, Q (T x) = Q x)
+    (three : ∀ x, T (T x) = add x (T x))
+    (x : V) : B x (T x) = Q x := by
+  rw [sweepCharge Q B add T polar fixed, ← three, fixed, fixed]
+
+theorem uniqueRecovery {V : Type} (T : V → V) (add : V → V → V)
+    (linear : ∀ x y, T (add x y) = add (T x) (T y))
+    (cancel : ∀ x y a b, add x a = add y b → add x y = add a b)
+    (zero : V) (silent : ∀ x, T x = x → x = zero)
+    (separate : ∀ x y, add x y = zero → x = y) (x y : V)
+    (h : add x (T x) = add y (T y)) : x = y := by
+  apply separate
+  apply silent
+  rw [linear]
+  exact (cancel x y _ _ h).symm
+
+#print axioms sweepCharge
+#print axioms thirdOrder
+#print axioms uniqueRecovery
 end Roles
