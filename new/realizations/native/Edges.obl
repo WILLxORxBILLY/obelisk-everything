@@ -1,0 +1,8 @@
+model Edges { port [p,q,r,s] compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]] }
+one = other(r,p)
+two = other(s,p)
+read same = [compare(one,s),compare(one,two)]
+read extra = [compare(q,s),compare(q,two)]
+prove force([0,0],0,same,1)
+refute covers([same],extra)
+prove covers([same,extra],extra)
