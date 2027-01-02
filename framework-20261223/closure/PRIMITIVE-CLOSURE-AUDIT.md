@@ -3307,6 +3307,20 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   with a triangle and a square, the square twisted and the triangle free. So 478/490 fix 236's free bit on even rings, to twisted. [Checked
   here by hand: the odd rings' numbers 4, 11, 29, 76 are the Lucas numbers for 3, 5, 7, 9, and the even rings' pairs are the Lucas numbers
   for 4, 6, 8, 10 (7, 18, 47, 123) plus and minus 2.]
+- *Step 308 (Maldacena, `20f272e9c`; rechecked here in a fresh copy: `FactDirection.lean` (3 theorems) compiles with no `sorryAx`, two with
+  the standard axioms and one with propext and Quot.sound; `FactDirectionScan.py` "ALL OK", as logged; `96m_fact_direction.obl`, 5
+  judgments, each refused when turned round alone; `fact-direction/replay.sh` 5 PASS, 0 FAIL), what gives a fact a forth and a back,
+  taking up 300's question on Billy's word in that session, "NO MORE FUCKING QUESTIONS".* A tie gives whole-number crossings exactly when
+  it acts as a turn that never comes back. An act with counts u + v w (446) turns by twice the angle of u + v i, and its fourth power is
+  real exactly when u v (u² − v²) = 0 (`fourth_power_im`, `back_in_four_iff`); a turn of this kind that comes back at all comes back within
+  four, since the only roots of 1 in Q(i) are ±1 and ±i (known; of 1,680 acts with |u|, |v| ≤ 20, the 160 that come back within 48 turns
+  are exactly those, each within 4). The register's own acts all come back: left alone (1, 0), done twice (0, 1), and the act as it always
+  was (1, 1), order 4, the acts step 288 found the register makes; a round of m ≥ 2 things, (1, m), never comes back (`round_never_back`).
+  Run 109's least pattern with each fact a turn of order k gives 4k³ records (4, 32, 256, 2,048 for k = 1, 2, 4, 8, all closed), and with a
+  turn that never comes back, run 109's shells. Maldacena's reading: the large space of run 109 rests on the same premise as quantum odds
+  beyond 2 (step 450's Bell sentence), that ways add when two or more things act on one, so why a space has directions and why ways add
+  become one question, not shown. [Checked here by hand: (u + v i)⁴ has imaginary part 4uv(u² − v²); and (1 + m i) turns by a root of 1
+  only if (1 + m i)/(1 − m i) is one of ±1, ±i, that is m = 0 or m = ±1, so a round of two or more never comes back.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
