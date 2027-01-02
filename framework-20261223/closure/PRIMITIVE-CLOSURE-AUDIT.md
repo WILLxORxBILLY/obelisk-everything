@@ -3791,6 +3791,26 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   every point, and all give 0.9448 on a closed net of 8 places each way and 0.9447 on 24; and by formula the net closed up along its
   diagonal gives (1/2) the mean of ln(1 + 4 sin²x + 4 sin²y + 4 cos²(x + y)) = 0.9447 when it closes with the minus sign, against 0.9253
   with the plus sign, so "the same count" holds for the closing with a minus.]
+- *Step 642 (Pusey, `32663f86a`; rechecked here: `AloneCosts.lean` (4 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `AloneCostsScan.py` reruns to its log in 17 seconds; no `.obl`), three directions with no demand of their own.* A charge q at
+  one place, the light on the links ending where the charge is and costing the sum of its squares (526, 562): each box round the charge
+  lets all of it through, so the n links leading out cost at least q²/n (`outflow`, `one_shell`), and boxes one in the other add up
+  (`shells`); out of the box with r places to each side lead 2 links in one direction, 4(2r + 1) in two, 6(2r + 1)² in three; so in one and
+  two directions a charge alone costs without end (`no_end`; counted 0.53, 1.11, 1.69 in two directions for boxes up to 10, 1,000, 100,000),
+  while in three it is 0.201, 0.206, 0.206, done (a least cost; 622 has the full one, which has an end too). Light in lumps does not help:
+  on a flat net at counts 3 and 4 one link more costs 0.044, 0.027, 0.020, 0.016 and 0.032, 0.019, 0.014, 0.011 at 2 to 5 links, one over
+  the distance, whose sum has no end, and at 1.5 and 2 it falls off more slowly still; in three directions light is free from a count of
+  1.02 (590). So charges come free in three directions and more, and in no fewer. That demand is on the list already (590 needs it for
+  light's own count, and Lincoln's item 2 cites it), so one demand does two things: with it three directions at least, and by 634 each
+  more costs ways, so three (Pusey's reading, for the weight by ways); 618 is then no demand but what one gets, the two meeting at one
+  number with no reason shown. Put in: that a charge can be alone (not that it must be, a flat world having charges in pairs, which can
+  write by 570 and 602); that a world weighs as its ways (634); plain links. Not said: why a charge should be able to be alone; heavy light,
+  where a charge is alone after a few links in any number of directions; that the full run holds for each count (four tried). Known, from
+  memory: Nash-Williams (1959) for the sum over boxes, Polyakov (1977) for light in lumps never letting charges go in a flat world. [Checked
+  here by hand: the links out of the boxes are 2, 4(2r + 1), 6(2r + 1)², 8(2r + 1)³ (the log's 4, 12, 20, 28; 6, 54, 150, 294; 8, 216,
+  1,000, 2,744); in two directions the sum rises by ln 10 / 8 = 0.288 for each tenfold, as logged (0.533 to 0.821); in three it ends at
+  π²/48 = 0.2056, and in four at (7/8) ζ(3) / 8 = 0.1315, the log's 0.206 and 0.131. And a rolled-up direction lets no more out, so the
+  bound asks for three OPEN directions, which is what Finster's item 9 had left: why nothing is rolled up.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
