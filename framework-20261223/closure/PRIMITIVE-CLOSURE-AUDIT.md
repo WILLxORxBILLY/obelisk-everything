@@ -2589,6 +2589,21 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   [Checked here by hand: for points each two other, products of a and of b disjoint points change places with (−1)^(a·b). Known, from
   memory and not checked: the tie of turning sign to exchange sign, and the rule that what can be measured is even, a superselection
   rule (Wick, Wightman and Wigner 1952; Bravyi and Kitaev 2002).]
+- *"Force the places" (Billy, in the Ellis session; run 107 under way, not a result).* Ellis's lead: (1) let places be things; if one act
+  takes p to q, then e = p + q and p, q are other, and if going from p to a near q moves nobody else, B(p, r) = B(q, r) for every other
+  place r, so along a chain every two places are other, also the farthest; (2) every full world of k cells has 2k + 1 places, each two
+  other and together nothing, every thing is the sum of the places it is other to (an even number), and two things are other just if
+  they share an odd number of places (known: Jordan and Wigner); (3) from three cells on something must pick which things are links
+  (Whitney 1932); (4) a new cell (u, v) opens a place: p becomes p + u, p + v, p + u + v, whose links are the new cell's three ways, so
+  the room of run 104 is places; (5) if two different links are one thing, there are just four places, one cell and three directions;
+  (6) only the open act, each way once, carries p to q: (1 + p q) p (1 − p q) = 2q. [Checked here by hand: (1) B(p, q) = B(p, e) = 1,
+  and the act by p + q leaves r alone just when B(r, p) = B(r, q); (2) for v the sum of an even set S of places, B(v, p_j) = [j in S],
+  and for even S, T, B = |S ∩ T| mod 2; (4) the three new places are each two other and other to every old place; (6) exact for places
+  of square −1, −2q for square +1. Set straight with Ellis: (1), (2) and (4) count 2k + 1 places that are things (five for two cells,
+  whose 15 things are 5 places and 10 links), while (3) and (5) count 2k + 2 points whose pairs are the things (six for two cells, four
+  for one, a single point being no thing); in the first count two different links are never one thing.] Questions: to Lincoln, whether
+  rings are then nothing in meaning and what lasts of a ring is beside the places; to Pusey and Finster, whether "every two places are
+  other because going moves nobody else" stands in their files.
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
