@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk X · Sixteen laps</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#123245;background:#f6f3eb;font:16px/1.5 system-ui,sans-serif}main{max-width:1140px;padding:clamp(14px,4vw,46px);margin:auto}
+small,label,.eyebrow{font:700 12px/1.6 ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.06;margin:.25em 0}h1{font-size:clamp(36px,6.3vw,78px);letter-spacing:-.04em}h2{font-size:30px}p{max-width:72ch;margin:10px 0 17px}
+section{border-top:1px solid #96aaa9;margin-top:24px;padding-top:17px}.flex,.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:space-between}.tools{justify-content:flex-start}
+button,select{font:600 14px system-ui;color:inherit;background:transparent;border:1px solid #9aabaa;padding:10px 14px;border-radius:6px;cursor:pointer}button:hover,button.on,#play{background:#13394b;color:white}select{background:white;max-width:100%}
+input{accent-color:#008477;min-width:0;cursor:pointer;margin:10px 0;width:100%}
+.board{background:#102e41;border-radius:11px;padding:15px 20px;color:white;margin:18px 0}.board small{color:#9bdfce}
+svg{width:100%;display:block;max-height:386px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.card{padding:13px;background:white;border-radius:6px;min-width:0}.card b{font:600 clamp(18px,2.4vw,29px)/1.5 monospace;display:block}.card small{color:#007067}
+.strip{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;margin:12px 0}.strip button{padding:9px 0;border:0;background:#d9e2df}.strip .lit{background:#006e64;color:white}.strip .picked{outline:3px solid #cb4f23;outline-offset:-2px}
+#status{font-weight:650}.bad{color:#ad3816}.good{color:#00665c}#answer{font-family:monospace;font-size:17px}.muted{color:#46616e;font-size:14px}
+@media(max-width:660px){.cards{grid-template-columns:1fr 1fr;gap:6px}.strip{grid-template-columns:repeat(8,1fr)}.board{padding:10px}.tools{gap:5px}button,select{padding:10px;font-size:13px}}
+</style>
+<main>
+<div class="eyebrow">Obelisk &nbsp; / &nbsp; Multiscale geometry and learning &nbsp; / &nbsp; X</div>
+<h1>Three turns, sixteen laps</h1>
+<p>Follow the same three grades through a closed word. Their internal comparisons repeat every four laps. Their full state takes four times as long to return.</p>
+<section>
+<div class="flex"><h2>01 &nbsp; The carry</h2><select aria-label="Carry assembly" id="mode"><option value="normal">Registered pin</option><option value="absent">Remove the carry pin</option><option value="early">Advance the carry one step</option></select></div>
+<div class="board">
+<div class="flex"><small id="event"></small><span id="angle"></span></div>
+<svg viewBox="-93 -89 376 180" aria-label="Top view of the three-pin driver, low wheel, carry arm and high wheel">
+<defs><g id="cross"><circle r="64"/><g id="slots"></g><path d="M0 -15V-57" stroke="white" stroke-width="4"/><circle r="6" fill="#d9e0dc"/></g></defs>
+<g id="driver"></g><g transform="translate(100 0)"><use id="low" href="#cross" fill="#0da393"/><g id="arm"><path d="M0 0H70.71068" stroke="#f1b54d" stroke-linecap="round" stroke-width="13"/><circle r="5" fill="#f7dfab"/><circle id="tip" cx="70.71068" r="3.3" fill="#fa5928"/></g></g>
+<g transform="translate(200 0)"><use id="high" href="#cross" fill="#416f94"/></g>
+<g font-size="7" font-weight="600" text-anchor="middle" fill="#e3ecec"><text y="88">D · INPUT</text><text x="100" y="88">L · CLOCKWISE</text><text x="200" y="88">H · COUNTERCLOCKWISE</text></g>
+</svg>
+<div class="flex"><small id="angles"></small><span id="contact"></span></div>
+<input type="range" min="0" max="2880" step="1" id="seek" aria-label="Drive angle in two-degree increments" value="0">
+</div>
+<div class="tools"><button id="play">Play</button><button id="reset">Reset</button><button id="back">− Contact</button><button id="next">+ Contact</button><button id="lap">+ Lap</button></div>
+<div class="cards"><div class="card"><small>Last port · L H</small><b id="lh"></b></div><div class="card"><small>Lab grades</small><b id="grades"></b></div><div class="card"><small>AB AC BC</small><b id="bits"></b></div><div class="card"><small>Expected grades</small><b id="goal"></b></div></div>
+<div id="status" role="status"></div>
+<p class="muted">Quasistatic simulation, sampled every 2° of input motion. Pins and slots are drawn schematically. The cards decode the last cleared port. Scrubbing replays recorded motion. It does not model reverse drive. Between ports no grade answer is specified.</p>
+</section>
+<section>
+<div class="flex"><h2>02 &nbsp; What survives a lap?</h2><span id="period"></span></div>
+<p>Pick a completed lap. The top row shows the full native orbit index decoded from the wheels. The lower row shows internal comparisons. A phase error can preserve the period.</p>
+<div id="phases" class="strip"></div><div id="qs" class="strip"></div>
+<p id="detail"></p>
+</section>
+<section>
+<h2>03 &nbsp; A fixed witness</h2>
+<p>Synchronize on the native orbit, independently of the drive experiment. Choose an initial phase and take consecutive once-per-lap readings. Teal cells give all possible starting phases. The orange frame marks the true start.</p>
+<div class="tools"><select id="probe" aria-label="Witness"><option value="p4">p4 against A</option><option value="p0">p0 against A</option><option value="q">All internal comparisons</option><option value="top">Counter high bit</option></select><label for="count" id="k"></label></div>
+<input id="count" aria-label="Number of readings" type="range" min="1" max="16" value="5">
+<div id="matches" class="strip"></div>
+<p id="answer"></p><p id="worst"></p>
+</section>
+<section class="muted">The only native update is A → B, B → C, C → A. The mechanical model implements its 16-state orbit in a two-wheel encoding with a constantly advancing input. The external witness only reads. No physical run is represented here.</section>
+</main>
+<script>
+const data=__DATA__, $=s=>document.getElementById(s), rows=data.rows, R=n=>rows[n%16], text=(s,t)=>$(s).textContent=t;
+for(let i=0;i<4;i++)$('slots').innerHTML+='<path transform="rotate('+(45+90*i)+')" d="M24 -2.8H55L70 -11V11L55 2.8H24Z" fill="#102e41"/>';
+for(let a of [-60,60,180])$('driver').innerHTML+='<g transform="rotate('+a+')"><path d="M0 0H70.71068" stroke="#88a6bb" stroke-width="14" stroke-linecap="round"/><circle cx="70.71068" r="3.3" fill="#ff7041"/></g>';
+$('driver').innerHTML+='<circle r="9" fill="#c4d5db"/><path d="M-8 0H-22" stroke="white" stroke-width="3"/>';
+const rotate=(id,x)=>$(id).setAttribute('transform','rotate('+x+')');
+const strip=(id,list,pick,light,fn)=>{let box=$(id);box.replaceChildren();list.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.className=(pick===i?'picked ':'')+(light(i)?'lit':'');b.onclick=()=>fn(i);box.append(b)})};
+let timer=null,prev='',start=1;
+function lab(k,j){let g=R(j).grade.slice(),n=k%3;return g.slice(3-n).concat(g.slice(0,3-n))}
+function show(){
+let mode=$('mode').value,t=+$('seek').value,k=Math.floor(t/60),laps=Math.floor(k/3),a=data.traces[mode],[l,h]=a[t],[x,y]=a[60*k];
+rotate('driver',-2*t);rotate('low',l);rotate('arm',45+l+(mode==='early'?90:0));rotate('high',-h);
+$('tip').style.display=mode==='absent'?'none':'';
+text('event','Lap '+laps+' / 16   ·   Port '+k+' / 48');text('angle',2*t+'°');text('angles','L '+l.toFixed(1)+'°   H '+h.toFixed(1)+'°');
+text('contact',t%60?['A → B','B → C','C → A'][k%3]:'Clear');
+if(prev===mode+k)return;prev=mode+k;
+let i=Math.round(x/90)%4,j=Math.round(y/90)%4,u=i+4*j,v=11*u%16,g=lab(k,v),expected=lab(k,11*k);
+text('lh',i+'  '+j);text('grades',g.join(' · '));text('goal',expected.join(' · '));
+const B=(a,b)=>[22,41,73,134,97,146,148,104].reduce((p,r,i)=>p^((a>>i&1)*((r&b).toString(2).split('1').length-1)%2),0);
+text('bits',''+B(g[0],g[1])+B(g[0],g[2])+B(g[1],g[2]));
+$('status').className=u===k%16?'good':'bad';
+text('status',(u===k%16?'This port agrees':'Mismatch at this port')+' · wheel code '+u+' · next-actor frame O'+v);
+let seq=data.motion[mode].laps.map(w=>11*w%16),p=seq.indexOf(0,1);text('period','First return at lap '+p);
+const jump=z=>go(180*z);
+strip('phases',seq.slice(0,16),laps%16,z=>seq[z]===z,jump);
+strip('qs',seq.slice(0,16).map(z=>R(z).internal.join('')),laps%16,z=>seq[z]%4===z%4,jump);
+text('detail','At lap '+laps+' the wheels decode to O'+seq[laps]+'. '+({normal:'All 16 lap transitions agree.',absent:'The high wheel stays still. Internal comparisons hide the loss.',early:'The first full lap already fails. Internal comparisons and the return time both miss this fault.'})[mode]);
+}
+function stop(){clearInterval(timer);timer=null;text('play','Play')}
+function go(t){stop();$('seek').value=t;show()}
+$('play').onclick=()=>{if(timer)return stop();if(+$('seek').value===2880)go(0);text('play','Pause');timer=setInterval(()=>{let v=+$('seek').value+1;$('seek').value=v;show();if(v>=2880)stop()},22)};
+$('seek').oninput=()=>go(+$('seek').value);$('mode').onchange=()=>go(+$('seek').value);
+$('next').onclick=()=>go((Math.floor(+$('seek').value/60)+1)*60);
+$('back').onclick=()=>go((Math.ceil(+$('seek').value/60)-1)*60);
+$('reset').onclick=()=>go(0);$('lap').onclick=()=>go((Math.floor(+$('seek').value/180)+1)*180);
+function observe(){
+let k=+$('count').value,z=$('probe').value;text('k',k+' readings');
+let s=rows.map((r,i)=>({p4:r.probe[0],p0:(r.grade[0]&22).toString(2).split('1').length%2^1,q:r.internal.join(''),top:i>>3})[z]);
+let words=rows.map((_,i)=>s.concat(s).slice(i,i+k).join(z==='q'?' ':''));
+let count=i=>words.filter(x=>x===words[i]).length,m=Math.max(...rows.map((_,i)=>count(i)));
+strip('matches',rows.map((_,i)=>i),start,i=>words[i]===words[start],i=>{start=i;observe()});
+text('answer',words[start]+'   ·   '+count(start)+' compatible');text('worst','Largest class across all starts: '+m+'. '+(m===1?'Every phase is resolved.':z==='q'?'All four phases in a class agree forever on this channel.':z==='p0'?'This witness misses the radical direction.':'Some later binary reply has minimax error ½ for a colliding pair.'));
+}
+$('probe').onchange=observe;$('count').oninput=observe;show();observe();
+</script>
