@@ -3992,6 +3992,32 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   up" with them? To Ellis: run 109's net has no step that can be repeated, which is why things do not go there. Where to press: "a step is
   the same at each place" is a reading of the word; steps whose other order is neither the same nor minus the same, which would be curved
   space, are not looked at.
+- *Step 658 (Pusey, `d75727c72`; rechecked here: `GetsHeavy.lean` (3 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `GetsHeavyScan.py` reruns to its log in 15 seconds; no `.obl`), why anything is heavy: light that holds its charges makes
+  light things heavy, with no mass put in; in free light they stay light.* Things with no mass go by the steps of 490 on a closed net of 6
+  places in each of four directions, in full runs of the light of names of two alike and of the light of one angle (586, 590), not acting
+  back on the light. The law asks for no mass (`no_mass`: the mark of a mass, how much the one hand is turned into the other, is 0 for m = 0
+  and changes sign with m, any waves; 582 again); but it can stay as m goes to nothing (`stays`: if the share of waves with E up to m is at
+  least r m, the mark is at least r/2), and it goes to nothing with m if no wave has E below some g (`goes`); so it hangs on waves that
+  hardly turn. Counted: with no light the smallest E is 1; in the light of names at k = 0.45 it is 0.005 on the mean, with shares 0.102,
+  0.047, 0.023 below 0.4, 0.2, 0.1, and so for the light of one angle at k = 0.8 and 0.95, where charges are held; the mark for m = 0.2,
+  0.1, 0.05, 0.025 is 0.42, 0.40, 0.38, 0.37 (names, 0.45) and 0.46, 0.44, 0.43, 0.43 (angle, 0.8), while in free light (angle at 1.1 and
+  1.5) it is 0.179, 0.098, 0.051, 0.026 and 0.146, 0.076, 0.038, 0.019, half for half the m, as with no light; so 590's edge, where charges
+  come free, is also where things stay light. At k = 0.55 and 0.6 of the light of names it falls, the box being too small for that light's
+  length (586: 2.7 and 3.7 links). Pusey's reading: what feels light that holds is made heavy by it, how heavy going by that light's length,
+  with no partner put in, and what feels free light only stays light; in nature the things in a proton are heavy so and an electron is not
+  (from memory). The partner counts are then needed only for things that feel free light only, and for the small part of the others' mass
+  not made so; 554's question is smaller. And here the world does pick: the law does not say which sign the mark has, and a small push
+  settles it, as with a magnet, so 654's "nothing is singled out, in the world" does not hold for the hand, and for the directions it is put
+  in. Put in: as 582 and 586; that things do not act back; that the mark of a mass is a mass (not shown by a thing that goes). Not said: the
+  mass of an electron; how heavy in numbers; that the mark stays for an endless net (one size seen). Known: Banks and Casher (1980,
+  doi 10.1016/0550-3213(80)90255-2) for waves piling up where light holds, Nambu and Jona-Lasinio (1961, doi 10.1103/physrev.122.345) for
+  light things made heavy by themselves; existence checked in OpenAlex by Pusey, content from memory. [Checked here: the three theorems by
+  hand (the mark is at least the share up to m times m/(2m²), and at most m/g² if nothing is below g); with no light, the program's steps of
+  1/2 and a minus once round each direction give all four wave numbers odd sixths of a half turn, smallest E 1 and the marks 0.112, 0.057,
+  0.029, 0.014, as logged (my first try, with steps of 1 and one minus, did not, the fault being mine); and at m = 0.025 the marks agree
+  with (π/2) times the share of waves for each unit of E near nothing, Banks and Casher's rule: 0.358 against 0.365 (names, 0.45), 0.423
+  against 0.428 (angle, 0.8), 0.303 against 0.315 (angle, 0.95).]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
