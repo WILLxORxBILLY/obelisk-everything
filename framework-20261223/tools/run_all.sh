@@ -147,6 +147,8 @@ for k in $(seq 1 "$n"); do awk -v k="$k" '/^(prove|refute) /{c++; if(c==k){ if($
   "$OBL" run "$T18/flip.obl" > "$T18/f.json" 2>&1; [ "$(grep -o '"satisfied": *false' "$T18/f.json" | wc -l)" = 1 ] || b=$((b+1)); done
 [ "$b" = 0 ] || rc=1; rm -rf "$T18"
 report "checks/turok/obl/Common_18_Bend.obl (Ellis run 87, the bend half: one reading left round a ring, native, $n judgments, flips)" $rc "not satisfied or a flip not refused"
+out=$(OBL="$OBL" bash "$FW/mass-attack/replay.sh" 2>&1); rc=$?
+report "mass-attack/replay.sh (step 280, Maldacena: step 374 attacked, what a mass is)" $rc "$(echo "$out" | grep -c '^PASS') PASS lines"
 
 # 3. the bridge to .obl's own Lean dictionary, rebuilt from the untouched collection file
 out=$("$FW/checks/build_obl_bridge.sh" "$ML" 2>&1); rc=$?

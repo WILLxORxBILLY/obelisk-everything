@@ -1115,6 +1115,13 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   symmetry pays exactly log2 |G| (`ChainRound.total`), one bit at the first act for x and y alone; with the present only
   (decision 4), each return to a symmetric state pays again (`each_round_again`). So the three ways are: the past acts; the
   world may die; or a name of known size orders the acts.
+- *Maldacena, step 280: step 374 attacked from outside* (`30d424b2c`, on Billy's "Attack step 374"; rechecked here:
+  `BoundBody.lean` 3 theorems as logged, scan as logged, `89m` 5 judgments, bundle replay all PASS; in run_all). The law sees a
+  bound body's two sums as one vector (P, N), and for a body that repeats itself that is exact (`round_news`, `bound_news`,
+  `pull_of_sums`: von Laue's theorem on the net). But M² alone is not what the law sees: things at full speed with M = 0 pull
+  0, 2 or 8 by how they go. "One count" and "all fall alike" are shown for bodies at rest only (a body pulls a thing at rest
+  with N + P²/N). "Each can be got from the other" needs a premise: the law has a fifth direction with no answer, which
+  balanced news of things and space links never meets but some balanced pulls on other links do.
 - *Billy's word to Ellis, Jan 2: "Force the reader".* Ellis takes who reads how things were made; Pusey takes what keeps a
   thing at a place (in 410's nets a meaning soon holds about half of all places).
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
