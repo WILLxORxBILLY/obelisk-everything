@@ -3341,3 +3341,53 @@ Use the pinned sample grids to evaluate log ways per site. Compare the open thre
 The open value rounds to 0.93544. Triangles and the minus closure both round to 0.9447 with positive sampled minimum energy. The plus closure rounds to 0.9253 with a zero mode. These finite numerical comparisons leave the physical selection law open.
 
 Depends on [E33](#e33), [E34](#e34).
+
+## N13
+
+**M19-count-rotation** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/79bfe904769aec16b5db19f439e9892041f678ad/algorithm-20261223/ALGORITHM.md) · §1.27, part 1
+
+Assume coherent addition with relative phase fixed on a real plane, an orthogonal quarter-turn J with J²=−I, integer counts a,b not both zero. Normalize aI+bJ by the square root of a²+b².
+
+The result is a rotation. Its square represents (a+ib)/(a−ib), whose only possible finite-order values in the Gaussian rationals are ±1 and ±i. Thus finite order requires ab=0 or equal absolute counts, and these suffice. An infinite order on this plane alone gives no general computer.
+
+Depends on [F10](#f10), [U04](#u04).
+
+## C76
+
+**Core-LXXVI** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/2c85a779b9b5563e4e10d0267f31cf0d2fb16457/new/joint-acquisition-frontier/core-concordance-v1/CORE-LXXVI-ONE-MIXER-GENUINE-ENTROPY.md) · §§1–3, core76-gaussian-mixer.py and tools/mixer.py
+
+Restrict the observed exchange to two pairs. Supply a real rotation mixing coordinates one and three, group coordinates as 1,2,1, double into a pure Majorana covariance and write x for squared sine.
+
+The three-path invariant Σ=4x(1−x) peaks at 1/2. The realignment trace is (1+x²)²/16 and the product of purities is (1+x)²/16. Genuine Rényi-2 entropy log((1+x)/(1+x²)) peaks uniquely at √2−1. The ratio to Σ ranges between the sharp limiting constants 1/8 and 1/4 in the interior.
+
+Depends on [C74](#c74), [G11](#g11), [U17](#u17).
+
+## C77
+
+**Core-LXXVII** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/2c85a779b9b5563e4e10d0267f31cf0d2fb16457/new/joint-acquisition-frontier/core-concordance-v1/CORE-LXXVII-COHERENT-COUNT-ENTROPY-OPTIMUM.md) · Exact finite-count obstruction, integer search and tools/mixer.py
+
+Use the coherent quarter-turn on the specified mixing plane with positive integer counts a,b and x=b²/(a²+b²). Bound the sum of counts, excluding other implementation costs.
+
+Exact attainment would require a⁴=2b⁴, impossible by parity of the exponent of two. With t=√2−1 and K=(1+√2)/2 the deficit is log(1+K(x−t)²/(1+x)). Checking both integers bracketing the crossing at each total gives (44,37) at cap 128 and (19723,16585) at cap 100000 by exact comparison.
+
+Depends on [C76](#c76), [N13](#n13).
+
+## E36
+
+**axis-symmetry** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d75727c729d123247db43ec0c1e79a1828111097/framework-20261223/checks/AllOrNone.lean) · AllOrNone.lean, one_step, all_or_none and goes_on
+
+The relation subgroup of integer step vectors is closed under each independent sign flip and every axis permutation.
+
+Subtracting a flipped relation isolates a doubled coordinate. Permutations put that period on every axis. Thus an endless axis forces the entire relation subgroup to vanish. The diagonal subgroup in E32 fails the independent flip premise.
+
+Depends on [E32](#e32), [E33](#e33).
+
+## E37
+
+**finite-mass-response** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d75727c729d123247db43ec0c1e79a1828111097/framework-20261223/checks/GetsHeavy.lean) · GetsHeavy.lean, no_mass, stays and goes
+
+A nonempty finite wave family and mean response m/(E²+m²), using totalized division at zero. A fraction at least r m have absolute energy at most m for positive m, or all have absolute energy at least g>0.
+
+The response is odd and zero at zero. Under the first premise it is at least r/2. Under the gap premise it is at most m/g² for nonnegative m. A persistent finite positive limit needs further control of the family and the order of limits.
+
+Depends on [E35](#e35).

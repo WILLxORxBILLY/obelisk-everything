@@ -61,7 +61,8 @@ central='b1a637041e7c76a05f7e90ede22d75d15d9d5319'
 menu='ae67195a26f6d132ceea904b4bb65df4e3d2a3cb'
 cross='9ecb622d39c07fa87676744b59cd835257408298'
 optimum='29e0909a2efec69b53640dd07e90db7480325a05'
-for start,end,expected in [(base,requested,40),(requested,through,5),(through,latest,8),(latest,seal,10),(seal,charge,10),(charge,acquisition,4),(acquisition,lift,4),(lift,central,2),(central,menu,3),(menu,cross,2),(cross,optimum,4)]:
+counts='2c85a779b9b5563e4e10d0267f31cf0d2fb16457'
+for start,end,expected in [(base,requested,40),(requested,through,5),(through,latest,8),(latest,seal,10),(seal,charge,10),(charge,acquisition,4),(acquisition,lift,4),(lift,central,2),(central,menu,3),(menu,cross,2),(cross,optimum,4),(optimum,counts,4)]:
     paths=git('diff','--no-renames','--name-status',start,end).decode().splitlines()
     if len(paths)!=expected:
         raise SystemExit('Unexpected concordance delta')
@@ -69,7 +70,7 @@ for start,end,expected in [(base,requested,40),(requested,through,5),(through,la
         kind,path=change.split('\t')
         if kind!='A' or (path,git('rev-parse',end+':'+path).decode().strip()) not in entries:
             raise SystemExit('Missing or changed concordance source '+path)
-print('PASS all 40 handoff files and 52 subsequent files through Core LXXV')
+print('PASS all 40 handoff files and 56 subsequent files through Core LXXVII')
 
 if (PINS/'advances.json').is_file():
     delta=json.loads((PINS/'advance-native.json').read_bytes())
