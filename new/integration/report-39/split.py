@@ -29,3 +29,29 @@ def trial(k):
 a=[trial(k) for k in range(9)]
 print('single block Gram defect',[x['defect'] for x in a],'center',a[4])
 write('split',a)
+# Saturate the orientation argument at eight real variables.
+from itertools import product,combinations
+X=L[::2]+1j*L[1::2]
+D=X@X.conj().transpose(0,2,1)
+K=4*I-X.conj().transpose(0,2,1)@X
+assert all(np.array_equal(P@P,4*P) and np.trace(P)==16 for P in [*D,*K])
+assert np.array_equal(D+D.conj(),np.tile(4*I,(4,1,1)))
+for i,j in combinations(range(4),2):
+    assert np.array_equal(D[i]@D[j],D[j]@D[i]) and np.trace(D[i]@D[j])==32
+    assert np.array_equal(K[i]@K[j],K[j]@K[i]) and np.trace(K[i]@K[j])==32
+    for a in range(8):
+        if a//2 not in (i,j):
+            H=L[a]@K[i]@K[j]
+            assert np.array_equal(D[i]@H,4*H) and np.array_equal(D[j]@H,4*H)
+counts=[[],[]]
+for s in product(range(2),repeat=4):
+    H=I
+    for i,b in enumerate(s):H=H@(D[i] if b else D[i].conj())
+    counts[sum(s)%2].append(int(np.trace(H).real)//256)
+assert sorted(counts)==[[0]*8,[1]*8]
+# At a rank drop, the first complex direction vanishes but its derivative does not.
+p=np.eye(8)
+A=np.stack([u*v for u in p for v in (1,1j)])
+assert np.array_equal((A.conj()@A.T).real,np.eye(16))
+assert not (A[0]+1j*A[1]).any() and A[2].any()
+print('Eight-variable parity saturation',counts,'exceptional tangent rejected')

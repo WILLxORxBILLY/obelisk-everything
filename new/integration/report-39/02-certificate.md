@@ -28,7 +28,7 @@ Indeed real rank-one projectors span the real symmetric matrices. Polarization o
 
 **Addresses.** For $n$ copies, pair the $2n$ occurrences of each of the two real input legs by any matching. Pair the occurrences of each output leg from unbarred to barred by a permutation. Identify indices at paired ends and sum. The real part is one entry $z_i$. Its absolute value is at most one. Merge two tensors at a time, contracting every edge between them. The Frobenius norm is submultiplicative even for the bilinear contraction. The all-straight entry is one. Relabel the unbarred copies to straighten the message matching. Quotient by simultaneous reindexing and complex conjugation. This gives 187 entries for three copies and 7,191 for four.
 
-**Equations.** Mark any straight message edge. Close the corresponding ends on each input leg, rejoining their former partners. Let $c$ be the product of dimensions of legs changed. For a straight retained edge the isometry identity gives $c z=z_{\rm closed}$. Otherwise sum over independently swapping the two marked ends on each input leg, with multiplicities. Then $c\sum_{\rm four}z=4 z_{\rm closed}$. This is precisely the second identity with the trace factors restored. Each inserted self-link contributes its dimension upon summation. Use every mark and remove duplicates, dividing by common factors in the four-copy case. These rows $R$ leave 34 and 930 free coordinates respectively. The proof only needs necessity.
+**Equations.** Mark any straight message edge. Close the corresponding ends on each input leg, rejoining their former partners. Let $c$ be the product of dimensions of legs changed. For a straight retained edge the isometry identity gives $c z=z_{\mathrm{closed}}$. Otherwise sum over independently swapping the two marked ends on each input leg, with multiplicities. Then $c\sum_{\mathrm{four}}z=4 z_{\mathrm{closed}}$. This is precisely the second identity with the trace factors restored. Each inserted self-link contributes its dimension upon summation. Use every mark and remove duplicates, dividing by common factors in the four-copy case. These rows $R$ leave 34 and 930 free coordinates respectively. The proof only needs necessity.
 
 **Positive tests.** Reverse $w$ whole copies, $0\le w\le\lfloor n/2\rfloor$. Locally the corresponding diagrams are matrices on $n$ legs, with the first $w$ upper and lower ends exchanged. Their expectation on $\bar\rho^{\otimes w}\otimes\rho^{\otimes(n-w)}$ returns the original contraction up to complex conjugation. Stacking two diagrams multiplies by the local dimension per closed loop. The integer tables from [three.py](three.py) and [local.py](local.py) give linear combinations $F^s_{ij}$ for which
 $$
@@ -39,13 +39,13 @@ $$
 
 **Contradictions.** For the three-copy cases, [thin.py](thin.py) expands the integer vectors from [certificates](certificates) and solves for rational weights. It checks the full identity
 $$
- \textstyle\sum_j w_j u_j^t M_j(z)u_j+\lambda Rz=-z_{\rm unit},\qquad w_j>0 .
+ \textstyle\sum_j w_j u_j^t M_j(z)u_j+\lambda Rz=-z_{\mathrm{unit}},\qquad w_j>0 .
 $$
 The weights and the selected independent rows are in [thin.json](data/thin.json).
 
 For the four-copy cases, [exclude.py](exclude.py) reconstructs the integer row $c_*$ of the sum of the supplied terms. [transport.py](transport.py) checks **every entry** in
 $$
- c_*=b e_{\rm unit}+v+\lambda R,\qquad \Delta=-b-\|v\|_1>0 .
+ c_*=b e_{\mathrm{unit}}+v+\lambda R,\qquad \Delta=-b-\|v\|_1>0 .
 $$
 Thus $0\le c_* z\le-\Delta$. The two residual ratios $\|v\|_1/|b|$ are below $10^{-8}$ and $10^{-6}$ respectively. See the full rows at [16](data/proof-16-12.json), [17](data/proof-17-12.json) and the [row identities](data/transport.json). A separate forward contraction checks the transpose computation on a seeded table modulo 1,000,003.
 

@@ -13,7 +13,7 @@ The [two-write reduction](../report-34/01-reduction.md) and [its group input](..
 We use the standard complex K-theory calculation in [32.2](../report-32/02-lower.md). A pencil with $k$ real variables, $a$ rows and $b$ columns embeds $b$ complexified tautological lines in the trivial $a$-bundle on $\mathbb{RP}^{k-1}$. Write
 $$
  C_k(a)=\min\{j:0\le j\le a,\quad
-  2^{1+\lfloor(k-1)/2\rfloor}\nmid \tbinom aj 2^{a-j}\}.
+  2^{1+\lfloor(k-1)/2\rfloor}\nmid \binom{a}{j} 2^{a-j}\}.
 $$
 Then $b\le C_k(a)$. The reduced line class $L-1$ has order $2^{\lfloor(k-1)/2\rfloor}$, $L^2=1$. The complementary exterior series $(1+t)^a/(1+Lt)^b$ ends at degree $a-b$. Substituting $L=-1$ modulo twice the order gives the divisibility test by expansion at $t=1$. Discarding unused rows before testing can matter.
 
@@ -35,6 +35,8 @@ $$
 $$
 Indeed the two signed intersections inside $V_z$ are orthogonal. By (1), $A(w)K_z$ lies in $V_z\cap V_w$, giving the third inequality by rank-nullity. For the fourth, let $v$ range over the **twelve** real directions outside both pairs. By (1) at both points, $A(v)$ acts on the common kernel into the common image, still isometrically on the real unit sphere. This is the smaller pencil. Applying topology to this space instead of the ambient message is essential.
 
+The tabulation also uses two consequences. We have $2b\le r-p$ because $K_w$ and $K_{\bar w}$ are orthogonal. Indeed for normalized paired directions with $w^*w=1$, the two positive column Grams add to $2I$, so their kernels belong to opposite eigenspaces. And (1) outside just the first pair gives $r-p\le C_{14}(p)$.
+
 **The exceptional corner.** If $p=16,d=8$, then $q=32$. For every pair the two image projections of opposite signs are complementary. Every image splits as its two eight-dimensional intersections with either other pair. Hence the eight positive projections commute. Their simultaneous sign spaces sum to dimension 32. Generically all dimensions for patterns of the same parity are equal. Indeed any even set of conjugations is implemented by flipping the corresponding second real vectors, preserving orientation. This preserves the generic rank of the defining linear systems. Take the finite intersection of all generic sets before fixing the frame. A nonempty parity orbit therefore costs at least $2^7=128$ dimensions. Contradiction.
 
 It follows that $d\le7$. The exterior caps $C_{12}(d)$ for $d=0,\ldots,7$ are $0,0,0,0,0,0,2,2$. Hence
@@ -44,6 +46,8 @@ $$
 At equality $A(w)K_z$ fills the entire common image. Moreover $V_z$ meets each of $V_w,V_{\bar w}$ in seven dimensions. Its remaining two dimensions have strictly intermediate principal angles with $V_w$. Thus the commutator of the two image projections has rank four by the two-projections decomposition. Replacing that commutator by zero would lose the outstanding case.
 
 **General form.** For $2h\ge6$ real variables, the same proof gives (2) with $12$ replaced by $2h-4$. When $2p=q$ and $2d=p$, the same sign argument forces $2^{h-1}\mid q$. The first inequality alone is the ordinary splitting at a conjugate pair. The gain comes from transporting the kernel through all remaining real directions. [Exact finite optimization](data/descent.json) records the surviving integer triples and a second exterior computation.
+
+**Sharpness controls.** With eight variables the real octonion left pencil has $p=4,d=2$ at the standard pairs. The [matrix check](split.py) verifies all tangent restrictions at these pairs. Exactly the eight odd sign patterns occur, once each. Requiring both parities would incorrectly reject this pencil. Conversely the one-column pencil $A(x)=(x_1+i x_2,\ldots,x_{15}+i x_{16})^t$ has a rank drop at $z=e_1+i e_2$. Its kernel is the whole column space and $A(e_3)$ is nonzero. Using (1) at an arbitrary nongeneric frame would give a false statement.
 
 ## Next irreducible reduction
 

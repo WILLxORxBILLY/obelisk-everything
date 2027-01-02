@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can five qubits recover two writes? • Obelisk 39</title>
+<style>
+*{box-sizing:border-box}body{background:#e2e8e8;margin:0;font:16px/1.48 system-ui,sans-serif;color:#152c3a;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto}article{background:#fcfcfa; padding:clamp(16px,4vw,48px);margin:18px 0;box-shadow:0 3px 16px #20384012}
+h1{font-size:clamp(28px,3.7vw,45px);line-height:1.07;letter-spacing:-.04em;max-width:960px;margin:13px 0}p{max-width:900px;margin:10px 0 18px}b{color:#075a58}.k,nav,label{font:bold 13px/1.5 ui-monospace,monospace;color:#126662;letter-spacing:.03em}
+nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:16px 0 0}a{color:inherit}
+.box{background:#eaf2f1;padding:18px 22px;border-top:3px solid #08776c}h2{font-size:20px;letter-spacing:-.025em;margin:0 0 9px}
+.row{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:center}.ctrl{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:14px 0}
+button,select,input{accent-color:#00776b;font:600 15px system-ui;background:white;color:#183545;border:1px solid #97adad;padding:9px;border-radius:4px;max-width:100%;cursor:pointer}
+button{background:#133547;color:white}svg{width:100%;display:block}svg text{font:14px system-ui;fill:#19384a}svg .tiny{font:12px monospace}svg .val{font:bold 17px system-ui}
+.fact{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d2e0df;margin:15px 0}
+.fact div{padding:15px;background:#eef3f3;font-size:14px}.fact b{font-size:clamp(24px,3vw,35px);line-height:1.1;display:block;margin-bottom:5px}
+footer{margin-top:20px;padding-top:13px;border-top:1px solid #bdcece;font-size:14px;color:#425967}
+.warn{color:#993d23}.notice{padding:14px;background:#153446;color:#f4f8f7}
+@media(max-width:790px){.row{grid-template-columns:1fr;gap:12px}.fact{grid-template-columns:1fr}.fact div{padding:9px}.fact b{display:inline-block;margin-right:15px}.box{padding:13px}.ctrl{gap:8px}article{margin:10px 0}nav{font-size:12px}svg text{font-size:15px}}
+svg .sm{font:13px monospace}button.on{background:#097a70}button:focus-visible{outline:4px solid #d88d44}.wide{overflow-wrap:anywhere;font:14px/1.4 monospace}details{margin:14px 0}summary{cursor:pointer;font-weight:600}input[type=range]{width:140px}
+input[type=range]{width:190px}h1{line-height:1.1}
+.hero{background:#113347;color:#f6faf9;padding:32px clamp(16px,4vw,48px);margin:18px 0 0}
+.hero p{color:#bedbdc}.hero .k{color:#72dec5}
+@media print{article{break-inside:avoid}nav{display:none}}
+svg text.light{fill:white;font-weight:bold}svg text.val{font-size:16px}
+[aria-live]{min-height:42px}.ctrl output{font-weight:bold}svg text.sm{font-size:14px}
+</style><body><main>
+<header class=hero><div class=k>OBELISK &nbsp; / &nbsp; INTEGRATION 39 &nbsp; / &nbsp; TWO WRITES</div>
+<h1>What can fit inside five qubits?</h1><p>One common coherent sender. No gate cap, separate flag or intermediate output. The decision stays open at retained ranks 8 through 25. Explore the proofs and the obstruction to composing two good one-slot encoders.</p></header>
+<nav><a href="#rank">01 Ranks</a><a href="#angle">02 Intersections</a><a href="#width">03 Support</a><a href="#loss">04 Decision</a><a href="#join">05 Joint Gram</a><a href="#native">06 Native reads</a></nav>
+<article id=rank><div class=k>01 &nbsp; / &nbsp; UNRESTRICTED BUDGET &nbsp; · &nbsp; §39.1</div>
+<h1>Three more retained ranks fail</h1>
+<p>Fix one input and whiten the retained Gram on its actual support. A single real-linear isometry pencil must exist at these dimensions. Kernel descent tests it on twelve remaining real directions.</p>
+<div class=row><div id=grid></div><div>
+<div class=ctrl><label>Message q <select id=msg></select></label><label>Rank r <select id=rankpick></select></label></div>
+<div class=box id=rankresult aria-live=polite></div><p>Each row fixes the whole message dimension. A surviving cell only passes necessary integer tests. The full unrestricted interval remains 26 to 64 sent levels.</p></div></div>
+<footer>Values combine volume, exterior divisibility, tangent kernels and the joint sign count. The axes measure dimensions. A five-qubit channel has 32 levels.</footer></article>
+<article id=angle><div class=k>02 &nbsp; / &nbsp; TWO GENERIC NULL DIRECTIONS &nbsp; · &nbsp; §39.1</div>
+<h1>Where the corner breaks</h1><p>At the maximum proposed rank, a complex null direction and its conjugate each have a 16-dimensional image. Split one image by its intersections with a second conjugate pair.</p>
+<div class=row><div id=plane></div><div><div class=ctrl><button id=seven>Seven common</button><button id=eight>Eight common</button></div>
+<div class=box id=angles aria-live=polite></div><p>Each square in the lower diagram represents one address. Even sign flips preserve orientation and act transitively on one parity class.</p></div></div>
+<footer>The diagram counts dimensions. It specifies no intermediate angle. Null directions and proof addresses are never supplied to the physical sender.</footer></article>
+<article id=width><div class=k>03 &nbsp; / &nbsp; THE MESSAGE MARGINAL &nbsp; · &nbsp; §§39.2–3</div>
+<h1>Opposite halves must overlap</h1><p>Restrict one real input to any eight-plane. Let the full other input vary. The message must span at least 18 dimensions even on this restriction. Compare two complementary choices in a common 32-dimensional space.</p>
+<div class=row><div id=widths></div><div>
+<div class=ctrl><label for=ret>Retained rank</label><input type=range id=ret min=8 max=25 value=8><output id=rv></output></div>
+<div class=box id=span aria-live=polite></div><p>The 326-term certificate excludes a 17-level half with 12 retained dimensions. The exterior test prevents a thirteenth retained level in that box.</p></div></div>
+<footer>Bars depict the dimension inequality at its lower envelope. The intersection dimensions need not be attainable. They do not model a free binary flag.</footer></article>
+<article id=loss><div class=k>04 &nbsp; / &nbsp; EXTRA DIAGNOSTIC GAME &nbsp; · &nbsp; §39.4</div>
+<h1>Every binary split costs error</h1><p>Choose independent uniform real basis labels and guess one nontrivial local question from the message alone. Each cell shows which argument certifies a positive error at the specified input multiplicity and measurement allocation.</p>
+<div class=row><div id=heat></div><div><div class=ctrl><label>Input m <select id=inm></select></label><label>Answer s <select id=outs></select></label></div>
+<div class=box id=cost aria-live=polite></div><details><summary>Exact lower bound as a fraction</summary><div class=wide id=frac></div></details>
+<p>The other outcome has dimension 32 − s. These are certified lower bounds. The game has no path register.</p></div></div>
+<footer>All 255 allocations are tested. A randomized binary effect cannot beat the optimal spectral projection. The recovery task itself does not demand this guess.</footer></article>
+<article id=join><div class=k>05 &nbsp; / &nbsp; ADVERSARIAL CONTROL &nbsp; · &nbsp; §39.3B</div>
+<h1>Perfect separately, inconsistent jointly</h1><p>Compose two octonion multiplications through a unitary in each of four blocks. The product marginal and both one-slot Grams pass. Even the best unitary leaves a positive global squared Gram defect.</p>
+<div class=row><div id=curve></div><div>
+<div class=ctrl><label for=mix>Phases equal to i</label><input type=range id=mix min=0 max=8 value=4><output id=mv></output></div><div id=gap class=box aria-live=polite></div>
+<p>Dots use diagonal phases 1 and i. The minimum is global over all middle unitaries by the skew-space projection identity.</p></div></div>
+<footer>The plotted quantity is ‖V*V − I‖²<sub>F</sub>. Zero would be required for isometry. The minimum in this family is 192, or 3/4 per input column.</footer></article>
+<article id=native><div class=k>06 &nbsp; / &nbsp; ACTUAL F8 COMPARISONS &nbsp; · &nbsp; §39.5</div>
+<h1>Can the record force the answer?</h1><p>Test the six-versus-ten question x₀x₁ ⊕ x₂x₃ on the latest coordinate basis. The 16 columns show actual labels. Toggle the selected positive polar probes to discover the first indistinguishable pair.</p>
+<div class=row><div id=bits></div><div>
+<div class=ctrl id=choose></div><div class=box id=choice aria-live=polite></div>
+<div class=ctrl><button id=reset>Erase all</button><button id=fix>Restore all</button></div>
+<p>Four polar comparisons and two changes suffice for the abstract question. Perfect readout from the five-qubit message would contradict the support theorem.</p></div></div>
+<footer>Blank records leave both answers possible. Probe labels are positive grades in the ten-case source. The engine checks the finite cover and its reversals.</footer></article>
+</main><script>const data=@@DATA@@;
+@@JS@@</script></body></html>

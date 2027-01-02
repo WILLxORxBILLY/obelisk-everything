@@ -2,6 +2,8 @@
 
 **December 21, Opportunity B.** What must a closed device retain to answer the actual questions after any permitted continuation? The controller supplies legal letters. Each letter has one fixed unitary. The device has one initial preparation, no intermediate readout or disposal, and one terminal request. All persistent registers count. Machines may depend on the horizon.
 
+**[Report 39 · What fits in five qubits](report-39/README.md)** · [Atlas](report-39/index.html) · [Rank proof](report-39/01-descent.md). Tangent kernels cut the unrestricted retained rank ceiling from 28 to 25. Every real half needs 18 message dimensions. A common pair of one-slot isometries with exact product marginal still fails the joint Gram by at least 192 in the exhibited family. Five qubits remain unresolved at ranks 8–25.
+
 **[Report 38 · What two spectral readings miss](report-38/README.md)** · [Atlas](report-38/index.html) · [Circuit proof](report-38/04-circuit.md). The two-input repair admits negative trials through 6,149 copies. A five-qubit sender requires at least nine non-Clifford Pauli rotations in the aligned model, ten at ranks 9–16 and twelve at ranks 17–28. Squared overlap with aligned Clifford references is at most 5/12. The unrestricted decision stays open.
 
 **[Report 37 · The alternating sector and the fifth copy](report-37/README.md)** · [Atlas](report-37/index.html) · [Spectral test](report-37/03-spectrum.md). Every five-qubit sender needs an alternating output component. Real ranks eight and nine fail. Two old tables fail at degree ten, while a new square control passes the disconnected tests. The unrestricted physical decision is open.
