@@ -1,0 +1,35 @@
+model Ring {
+port [g1,g2,g4,g8,g16,g32,g64,g128]
+compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]]
+}
+word ya = word("JIII")
+word xb = word("IXII")
+word actor = enact(ya,xb)
+word za = word("ZIII")
+word zb = word("IZII")
+word xa = word("XIII")
+word yaza = enact(ya,za)
+word zaya = enact(za,ya)
+word yaxa = enact(ya,xa)
+word xaya = enact(xa,ya)
+word xbzb = enact(xb,zb)
+word zbxb = enact(zb,xb)
+word xbxb = enact(xb,xb)
+read u = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read v = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read w = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read t = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read vw = [0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1]
+read left = other(t,vw)
+read right = other(u,vw)
+read parity = other(left,right)
+prove covers([v,w,t],left)
+prove covers([u,v,w],right)
+refute covers([w,t],left)
+refute covers([v,t],left)
+refute covers([v,w],left)
+refute covers([u,v],right)
+refute covers([u,w],right)
+refute covers([v,w],right)
+prove covers([u,t],parity)
+refute covers([u,t],left)

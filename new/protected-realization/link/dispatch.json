@@ -1,0 +1,87 @@
+{
+  "status": "unexecuted logical compilation, requires a physical device binding and an independent evidence channel",
+  "source_plan_sha256": "b466a23291df3e305b7b2f13ca780b9cabbabc9d0bef186f3ae01e691a3c96ae",
+  "device": null,
+  "link_state": "two independent heralded Phi+ pairs on (a,b) and (aa,bb), prepared before each shot",
+  "rotation": "R(P,angle) = exp(-i angle P/2), angle in radians",
+  "data": "A owns q0,q2. B owns q1,q3. q2,q3 are idle measured spectators.",
+  "A": [
+    "reset q0 q2",
+    "R(Y[q0]X[a],pi/4)",
+    "measure Z[a] -> u",
+    "controlled-Y(aa,q0)",
+    "measure X[aa] -> w"
+  ],
+  "B": [
+    "reset q1 q3",
+    "controlled-X(b,q1)",
+    "measure X[b] -> v",
+    "if v == 1 then R(X[q1]X[bb],pi/2) else wait matched duration",
+    "measure Z[bb] -> t"
+  ],
+  "analysis": {
+    "X": [
+      "barrier local",
+      "Ry(-pi/2) on local active data",
+      "barrier local",
+      "measure both local data and spectator in Z"
+    ],
+    "Z": [
+      "barrier local",
+      "measure both local data and spectator in Z"
+    ]
+  },
+  "record": "unique shot and pair IDs, local clocks, branch uvwt, raw c3c2c1c0. Preserve every record.",
+  "decode": "c0 XOR= t XOR (v AND w). In Z only, c1 XOR= u XOR (v AND w).",
+  "execution": "physical only, no fallback. One fixed calibrated layout. Abort on missing record or lost trial. No postselection.",
+  "batches": [
+    {
+      "index": 0,
+      "basis": "Z",
+      "source_sha256": "54c4e93b1d6c7a887574c6d8ca6d1f5b739d09a070c9066fab912e4bd7de5621",
+      "shots": 256
+    },
+    {
+      "index": 1,
+      "basis": "X",
+      "source_sha256": "ad3a095322f93c50829ee09eaebdf50c4e65653e078f973bbe1b62a032ba7a2e",
+      "shots": 256
+    },
+    {
+      "index": 2,
+      "basis": "X",
+      "source_sha256": "ad3a095322f93c50829ee09eaebdf50c4e65653e078f973bbe1b62a032ba7a2e",
+      "shots": 256
+    },
+    {
+      "index": 3,
+      "basis": "Z",
+      "source_sha256": "54c4e93b1d6c7a887574c6d8ca6d1f5b739d09a070c9066fab912e4bd7de5621",
+      "shots": 256
+    },
+    {
+      "index": 4,
+      "basis": "X",
+      "source_sha256": "ad3a095322f93c50829ee09eaebdf50c4e65653e078f973bbe1b62a032ba7a2e",
+      "shots": 256
+    },
+    {
+      "index": 5,
+      "basis": "Z",
+      "source_sha256": "54c4e93b1d6c7a887574c6d8ca6d1f5b739d09a070c9066fab912e4bd7de5621",
+      "shots": 256
+    },
+    {
+      "index": 6,
+      "basis": "Z",
+      "source_sha256": "54c4e93b1d6c7a887574c6d8ca6d1f5b739d09a070c9066fab912e4bd7de5621",
+      "shots": 256
+    },
+    {
+      "index": 7,
+      "basis": "X",
+      "source_sha256": "ad3a095322f93c50829ee09eaebdf50c4e65653e078f973bbe1b62a032ba7a2e",
+      "shots": 256
+    }
+  ]
+}
