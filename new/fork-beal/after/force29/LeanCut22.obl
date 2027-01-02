@@ -1,0 +1,95 @@
+model LeanCut22 {
+ port [p0,q0,p1,q1,p2,q2,p3,q3]
+ compare = [[0, 1, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 1, 0]]
+ case 16
+}
+blank = other(p0,p0)
+case domain = [blank,p3,p2,other(p2,p3),p1,other(p1,p3),other(p1,p2),other(p1,other(p2,p3)),p0,other(p0,p3),other(p0,p2),other(p0,other(p2,p3)),other(p0,p1),other(p0,other(p1,p3)),other(p0,other(p1,p2)),other(other(p0,p1),other(p2,p3))]
+read x0 = compare(q0,domain)
+read x1 = compare(q1,domain)
+read x2 = compare(q2,domain)
+read x3 = compare(q3,domain)
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read g0 = other(x0,x0)
+read g1 = other(x2,unit)
+read g2 = other(x3,unit)
+read g3 = change(g1,g2)
+read g4 = other(x0,unit)
+read g5 = other(x1,unit)
+read g6 = change(g4,g5)
+read g7 = other(g3,g6)
+read g8 = other(x0,x2)
+read g9 = change(g7,g8)
+read g10 = other(x1,x3)
+read g11 = change(g7,g10)
+read g12 = change(g3,g9)
+read g13 = change(g3,g11)
+read g14 = change(g9,g11)
+read g15 = change(g12,g11)
+read g16 = other(g3,g12)
+read g17 = other(g13,g15)
+read g18 = other(g16,g17)
+read g19 = other(g11,g13)
+read g20 = other(g14,g15)
+read g21 = other(g19,g20)
+read g22 = other(g9,g12)
+read g23 = other(g14,g15)
+read g24 = other(g22,g23)
+read g25 = other(g14,g15)
+read g26 = other(g13,g15)
+read g27 = other(g12,g15)
+read alive = [1,1,1,1,1,0,0,0,1,0,0,0,1,0,0,0]
+read goal0 = [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(unit,1,other(goal0,g18),0)
+prove derive([g3,g9,g11],goal0)
+read goal1 = [0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(unit,1,other(goal1,g21),0)
+prove derive([g3,g9,g11],goal1)
+read goal2 = [0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(unit,1,other(goal2,g24),0)
+prove derive([g3,g9,g11],goal2)
+read goal3 = [0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(unit,1,other(goal3,g25),0)
+prove derive([g3,g9,g11],goal3)
+read goal4 = [0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0]
+prove force(unit,1,other(goal4,g26),0)
+prove derive([g3,g9,g11],goal4)
+read goal5 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(unit,1,other(goal5,g0),0)
+prove derive([g3,g9,g11],goal5)
+read goal6 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(unit,1,other(goal6,g0),0)
+prove derive([g3,g9,g11],goal6)
+read goal7 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(unit,1,other(goal7,g0),0)
+prove derive([g3,g9,g11],goal7)
+read goal8 = [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]
+prove force(unit,1,other(goal8,g27),0)
+prove derive([g3,g9,g11],goal8)
+read goal9 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(unit,1,other(goal9,g0),0)
+prove derive([g3,g9,g11],goal9)
+read goal10 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(unit,1,other(goal10,g0),0)
+prove derive([g3,g9,g11],goal10)
+read goal11 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(unit,1,other(goal11,g0),0)
+prove derive([g3,g9,g11],goal11)
+read goal12 = [0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0]
+prove force(unit,1,other(goal12,g15),0)
+prove derive([g3,g9,g11],goal12)
+read goal13 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(unit,1,other(goal13,g0),0)
+prove derive([g3,g9,g11],goal13)
+read goal14 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(unit,1,other(goal14,g0),0)
+prove derive([g3,g9,g11],goal14)
+read goal15 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(unit,1,other(goal15,g0),0)
+prove derive([g3,g9,g11],goal15)
+refute covers(alive,goal0)
+prove force(alive,1,goal0,"free")
+prove force(alive,0,goal0,0)
+prove force([g3,g9,g11],0,goal0,1)
+prove force([g3,g9,g11],8,goal0,"infeasible")
+refute covers([g9,g11],goal0)
