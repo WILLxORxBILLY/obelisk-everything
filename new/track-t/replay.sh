@@ -12,4 +12,10 @@ python3 plots.py
 python3 test_atlas.py
 lean Components.lean
 if [ -d snapshot/everything ]; then repo=.; else repo=../..; fi
+python3 exchange/two.py "$@"
+python3 exchange/persistence.py "$@"
+python3 exchange/decode.py "$@"
+python3 exchange/window.py "$@"
+python3 exchange/native.py "$@"
+lean exchange/Exchange.lean
 sh native.sh "$repo" "$(mktemp -d "$PWD/.runtime.XXXXXXXX")"

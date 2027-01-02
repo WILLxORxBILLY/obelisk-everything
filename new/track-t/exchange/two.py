@@ -43,3 +43,9 @@ ix=[h.sites.index(k) for k in [('E',0,0),('E',1,0),('E',1,1),('I',0,0),('I',0,1)
 assert s.cancel(Y[:,ix].det(method='domain-ge')+(x-1)**8*(x+1)**2*P.subs(t,(x-1)**2/x)/(512*x**5))==0
 print('symbolic determinant, discriminant, thresholds and 12 independent arena substitutions passed')
 print('ascending coefficients after interval transform:',coeff)
+A=L.subs(g,0)
+B=L.diff(g)
+repair=Y[:5,:].col_join((R*A*B)[:1,:])
+assert s.cancel(repair.det(method='domain-ge')+
+    (x-1)**8*(x+1)**2*((3*g*g-5*g+2)*(x-1)**2+16*x)/(512*x**6))==0
+print('single scalar repair determinant passed')

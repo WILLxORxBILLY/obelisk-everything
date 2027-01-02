@@ -1,0 +1,22 @@
+model SwitchRepair { case [s0,s1,s2,s3,s4,s5,s6,s7] }
+read value = [0,0,1,1,1,1,0,0]
+read slope = [0,1,1,0,0,1,1,0]
+read release = [0,1,0,1,0,1,0,1]
+read leftbit = [0,0,0,0,1,1,1,1]
+read middlebit = [0,0,1,1,0,0,1,1]
+read rightbit = [0,1,0,1,0,1,0,1]
+refute covers([value,slope],leftbit)
+refute covers([value,slope],middlebit)
+refute derive([value,slope],rightbit)
+prove force([value,slope],0,leftbit,"free")
+prove covers([value,slope],other(leftbit,rightbit))
+prove covers([value,slope,release],leftbit)
+prove covers([value,slope,release],middlebit)
+prove covers([value,slope,release],rightbit)
+prove derive([value,slope,release],change(leftbit,middlebit))
+prove force(value,0,other(leftbit,other(value,other(slope,release))),0)
+prove force(value,1,other(leftbit,other(value,other(slope,release))),0)
+prove force(value,0,other(middlebit,other(slope,release)),0)
+prove force(value,1,other(middlebit,other(slope,release)),0)
+prove force(value,0,other(rightbit,release),0)
+prove force(value,1,other(rightbit,release),0)
