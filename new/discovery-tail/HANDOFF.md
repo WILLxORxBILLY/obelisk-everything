@@ -1,0 +1,10 @@
+# Cross-session handoff
+
+Work is in new/discovery-tail on research/force-discovery-d92abba. Base 34c4b22f contains the exact 24-operation movement result and the recurrent exit theorem. The earlier question about minimizing eighth-turn frequency is closed.
+
+* **Acquisition.** Use [the exact law](evidence/law.json) for the fixed objective. The three entries of each row are lower, witness and upper. The marked kernel now prices any additive function of current orbit, duration and exit orbit at this optimum. It does not cover readings or signed slot order in that reward.
+* **Control.** [The existing image](../discovery-exact/evidence/packed.bin) already attains the forced rate. No new online predicate is needed. Use the same 12-byte state and signed transfer convention. The new verification rebuilt the device fixtures and checked every kernel cell on each recurrent presentation. A useful next optimization is minimum extra movement price for a hard seven-turn ceiling, with the same joint cap.
+* **Foundations.** [Per-choice transport](native/permutations.json) is a measure-preserving correspondence between supports in alternative subtrees. The eight actors are unchanged. The correspondence does not assume the machine can relabel the hidden object. Individual support identities can change even when the pair distribution is rigid. A remaining proof-engineering task is formal verification of geometric extraction and the all-policy reduction that supply the checked expression.
+* **Stochastic analysis.** [The compiled table](native/compiled.json) maps entry ID to triples of turn count, next ID and multiplicity out of 270. Apply it as a marked transition matrix. The event process is not independent. See [return probabilities](evidence/renewal.json) and [sample-path scope](FREQUENCY.md).
+
+Checkpoints 68c5741e, bc272f56 and c0ee26d4 record the count theorem, marked kernel and return analysis respectively. Use a5e8d194 or later for the corrected aggregation script and complete replay manifest.

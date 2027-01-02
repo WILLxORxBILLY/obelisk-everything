@@ -1,0 +1,63 @@
+StateGeometry 0 2344
+StateGeometry 1 9
+LocalGeometry 0 18
+LocalGeometry 1 55
+frames 4104
+0:7992 2:2496 3:528 4:312 5:624 6:72 8:48 10:24 
+1:2 2:8 3:25 4:72 5:170 6:457 7:945 8:1426 9:903 10:94 11:2 
+0 4104 2112 2034949
+1 2112 1752 1355012
+2 1752 1680 1234862
+3 1680 1632 1194952
+4 1632 1632 1183932
+4104 -> 4104
+387 options 1 fixed 246 identified 242 peak 5
+759 options 2 fixed 270 identified 206 peak 8
+2936 options 1 fixed 270 identified 262 peak 8
+52690 states 37296 splits 15394 moves 1000 tied
+53713 residuals 60087 instructions
+type 759 turns 8 lower 2 paid 2 upper 2 identities 0 4
+type 2936 turns 8 lower 1 paid 1 upper 1 identities 1 1
+turns 2 0.5079792523423118 0.5079792523423118 0.5079792523423118
+turns 3 0.21430750598672357 0.21430750598672357 0.21430750598672357
+turns 4 0.16812598263858128 0.16812598263858128 0.16812598263858128
+turns 5 0.09793017267799475 0.09793017267799475 0.09793017267799475
+turns 6 0.011320666711304196 0.011320666711304196 0.011320666711304196
+turns 7 0.0003287715779391527 0.0003287715779391527 0.0003287715779391527
+turns 8 7.648065145264912e-06 7.648065145264912e-06 7.648065145264912e-06
+eighth per million 7.648065145264912 mean recurrence 130752.02433639341
+PASS pointwise turn law at every recurrent entry
+instructions 60087 {'E': 20602, 'S': 21316, 'M': 16947, 'C': 1134, 'R': 88}
+differences {'identities': 80}
+examples []
+759 [(133, 599), (199, 599)]
+2936 [(41, 195)]
+minimum probe counts before and after [((0, 0), 1054), ((1, 0), 80)] paired atoms 6202
+native judgments 65 negative controls passed
+after an eighth [(195, 0.6232088220378231), (599, 0.37679117796217687)]
+mean gap 130752.02433639341
+gap 1 per million 0.0
+gap 2 per million 0.0
+gap 3 per million 5.1835928896710275
+gap 4 per million 6.091687388665097
+gap 5 per million 6.832373710448756
+gap 6 per million 7.200528638510526
+gap 7 per million 7.3318184018690955
+gap 8 per million 7.433580295386512
+1 percentile 1317
+10 percentile 13779
+25 percentile 37617
+50 percentile 90631
+75 percentile 181260
+90 percentile 301063
+95 percentile 391691
+99 percentile 602123
+'Tail.equalChoicesAndFrequency' depends on axioms: [propext, Lean.ofReduceBool]
+'Tail.wrongFrequency' depends on axioms: [propext, Lean.ofReduceBool]
+'Tail.damagedLeaf' depends on axioms: [propext, Lean.ofReduceBool]
+'Tail.tightSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+packed.bin: OK
+fixture.bin: OK
+bank.bin: OK
+18662400 signed trials, 4224 recurrent presentations, 2304 eighth turns in unweighted warm sweep, 17417744 sign ablation failures
+PASS exact frequency, marked kernel, return bounds, native decoders, Lean, signed replay
