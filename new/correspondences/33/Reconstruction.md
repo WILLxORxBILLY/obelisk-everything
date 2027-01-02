@@ -1,0 +1,53 @@
+# Reconstructing the sources behind anonymous bursts
+
+[Incidence](Incidence.md) gives an exact one-unit count margin. Drop the count cap entirely. A recovered displacement could now be the sum of many actors. Here is what we can still prove about the original profiles. We permit arbitrary routing, omissions, mixtures and repetitions. The source bound and cut semantics remain explicit.
+
+## 1. Determine the generating set, without trusting a single route
+
+Assume saturation at common probe q. Thus U is known, the actual actors P are an unknown basis of U, and the functional $q(p)=B(q,p)$ is one on all of them. Use the same convention for other probes. The ambient calibrated bank must realize all functionals on U. No coordinates or labels of P are given.
+
+For an arbitrary r send two batches of probes, r and $q+r$. In each batch take the span of returned **differences**. Denote these spaces A and C. Accept the split only when they form a direct sum equal to U. The response returned in a window may be an arbitrary mixture, including zero.
+
+**Theorem 4.** An accepted split reveals exactly the spans of actors on the two sides of r. Repeated splits identify the unordered inventory in at most $\max(0,n-2)$ accepted complementary pairs. This worst-case bound is optimal for adaptive access to such pairs.
+
+**Proof.** Since q hits every actor, an actor is hot on exactly one side. F18 turns commute on the stationary silent inventory. Thus A is contained in the span of the r-hot actors and C in the span of the others. The two true spans have dimensions summing to n. Acceptance forces equality on both sides. No fairness, uniform sampling or independent draws are used.
+
+Maintain the partition into blocks indexed by earlier response bits, represented by subspaces. Start with U. Intersect each current subspace with A and C and drop zeros. These are precisely the new block spans because intersections of coordinate subspaces of the same basis are spans of common basis vectors. The receiver does not need that basis to compute the intersections.
+
+On each block of dimension at least three choose a functional neither zero nor q there. The blocks are in direct sum, so these prescriptions extend to one r. For example convert any local basis to one with q equal to one on all vectors by adding a fixed q-hot member to each cold member. Give the first basis vector value one and the others zero. This choice splits the actual unknown actors into two nonempty sets. If they were constant, the functional on their entire span would be zero or q. The largest dimension drops by at least one down to two. In dimension two precisely two vectors have q-value one. These must be the two actors. A one-dimensional block is immediate.
+
+For the lower bound even give the exact hot and cold subspaces on every call. Keep a block of dimension d with all q-hot bases still possible. If the restriction is zero or q, do nothing. Otherwise return a single q-hot vector with r-value one as one side and the kernel of r within that block as the other. The kernel admits a q-hot basis since q is nonzero there. The response is compatible with every such completion and all previous answers. After fewer than $n-2$ queries at least three unresolved dimensions remain. There are different q-hot bases there, for instance replace a basis member by its sum with two others. Every finite path can be realized by one fixed inventory by completing at the end. Even the actual returned lists can be kept identical: any basis of a reported side is realizable by hidden subset words in the true actors. This includes the initial saturation transcript. ∎
+
+This is a conditional discovery algorithm. A source can suppress rank forever. Failed splits do not prove an actor absent. A sufficient supply condition is that the returned lists eventually span the two hot sets for each held pair. No individual route, singleton response or acknowledged count is needed. Once P is recovered, the parity coordinates and exact compatible histories follow from [Meter](Meter.md).
+
+## 2. Faster discovery under the paired-frame promise
+
+In this section only, the actual source is a paired frame $p_i=(Xe_i,X^{-T}e_i)$ as in [30](../30/Rigidity.md). This is stronger than Theorem 4. Within U define the **separate** symmetric pairing
+$$D((x,f),(y,g))=f(y).$$
+Symmetry is forced on U by silence for B. In the hidden basis D is the dot product and $D(u,u)=q(u)$. The split form B itself is zero on U. Equating the two forms would invalidate the argument. Conversely any D-orthonormal basis of U gives a paired realization, since the two coordinate matrices multiply dually to the identity.
+
+**Theorem 5.** The sharp adaptive complementary-pair count after saturation is zero through dimension three and $\lfloor(n-1)/2\rfloor$ thereafter, in the paired model.
+
+**Upper bound.** A current block of size d is a nondegenerate dot space. Its characteristic vector c, the sum of the hidden basis, is known by solving $D(c,v)=q(v)$ on this block. At even $d\ge4$, choose $r$ neither zero nor q and satisfying $r(c)=0$. Such a choice exists because the annihilator of c has dimension $d-1$. It cuts into nonempty even sizes, each at most $d-2$. At odd $d\ge5$ a nonconstant split suffices. Impose the separate restrictions simultaneously on all large blocks. For $d\le3$ the only orthonormal bases are permutations of one another. In three dimensions the only alternative odd column is 111 and it has no odd orthogonal partner. Recover by enumerating the at most eight block vectors. Induction gives the stated depth, including the step from an odd block to a child of size at most $d-1$.
+
+**Lower bound.** Keep a block with all D-orthonormal completions possible. In some reference orthonormal basis let r have coordinate string v. Ignore constant tests. We can choose a compatible change of basis which leaves a block of size at least $d-1$ at odd d and $d-2$ at even d. For odd-weight v, choose target string w a singleton outside its support. For even-weight v at odd d, take w all ones except for one position inside the support. For even-weight v at even d take w of weight two meeting the support just once. In each case v and w have the same parity and $v\cdot(v+w)=1$. The binary orthogonal transvection $I+(v+w)(v+w)^T$ therefore takes v to w. Return the two coordinate spans in this new basis. Both retain arbitrary orthonormal completions. The larger block needs the induction depth at its size. In dimension four and higher there are at least two completions by a weight-four transvection. This proves sharpness. ∎
+
+## 3. A different question: can a proposed frame be certified one column at a time?
+
+Here the input is a **candidate** paired basis of the known U. A test chooses candidate j, a probe r hot on that candidate, and requires the single returned difference to equal that candidate. Acceptance must rule out every different paired inventory. Omission can force rejection even of a correct candidate. A positive test does not by itself prove an individual actor supplied the difference.
+
+**Theorem 6.** Exactly $\max(0,n-3)$ such positive tests suffice and are sometimes necessary, even with adaptive choices. They need no trusted individual slot access. Use candidate coordinates numbered from 1. For each $3\le j\le n-1$ require column j with r equal to the prefix $1,\ldots,j$.
+
+**Proof.** Write the actual basis as candidate times an orthogonal O. A column y of O is actually required for target j exactly when $y_j=1$, because $O^{-1}=O^T$. Every required column must be hot. Conversely if all are hot, their turns in any order realize the demanded answer. Unit probe j would therefore pass for **every** O. The prefix checks instead require every tested support position in y to have odd ordinal within its support.
+
+Every column has odd weight. A nonsingleton column has a second occupied position. It cannot be n and cannot be tested, so its first two positions must be 1 and 2. Its fourth position, if present, would also be tested because its weight is odd. Thus every mixed column is a triple containing 1 and 2. If there is any such column, neither singleton 1 nor singleton 2 can be present by orthogonality. Then the first two rows coincide, impossible. Hence O is a permutation.
+
+If fewer than $n-3$ calls are used on an honest accepting path, at least four indices were never required. A weight-four transvection supported there fixes every required column. Initial common-q saturation is also reproducible, since q is hot on the rival basis. All the adaptive answers agree. The omitted inventory could be different. ∎
+
+Moreover if n common-q returns already form a paired candidate basis, a different paired inventory requires **at least eight extra physical deliveries** in this block. A nonpermutation orthogonal matrix has at least four nonsingleton columns: remove singleton columns and their private rows, then use the dimension-three fact. Each nonsingleton costs at least three deliveries. A four-coordinate transvection realizes equality. This is a profile-identification margin. Just two extra deliveries already defeat exact multiplicity. Without the paired promise replacing one vector by a triple can change the inventory with only two extras.
+
+## 4. Resources
+
+A spanning list of n accepted independent changes is sufficient per complementary pair, counted across both sides. For an implementation trying n windows on each side, budget $2n$ windows per trial and reject an unsaturated pair. Every difference takes $2n$ calibrated bit reads in the standard split bank. For an accepted pair and no failed trials this costs at most $4n^2$ comparison bits, with $O(n^2)$ retained bits if bases are updated online. The global two-side bases and the partition bases together have only O(n) rows. Gaussian elimination constructs r and intersects each block with the two returned spaces. Even running full elimination separately for every block uses at most $O(n^4)$ binary operations per pair. Initial saturation and each candidate-basis Gram check cost $O(n^3)$ bit work and $O(n^2)$ storage. Theorem 6 takes just $2n\max(0,n-3)$ returned bits with direct full comparisons, after U and the candidate are known. None of these counts bounds hidden word lengths, attempted polls, preparation time, suppressed trials or energy.
+
+[split.py](split.py) implements Theorem 4 with mixed hidden words. Its independent minimax check computes pair counts for arbitrary inventories through five and paired inventories through seven. [audit.py](audit.py) checks Theorem 6 and the eight-extra margin through dimension eight. The general arguments are the proofs above.
