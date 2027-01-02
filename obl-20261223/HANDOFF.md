@@ -25,7 +25,17 @@ Reviewer A's findings on f7b964e3, as reported (scratch: /tmp/claude-0/s/3021789
 6. CONCORDANCE's dictionary sentence: say the checker takes at most three arguments.
 7. realify_checks.py line 169's vertical-tab refusal is a one-line fragment judged by exit code (redundant with the message-checked list).
 8. contact/square_replay.json lacks 58's receipt and certificate.
-Reviewer A found all counts correct (2,714; 2,455; 55; 192/148; 62/48; 129; 447 others; 3,748). Reviewer B (realify fuzzing) had not reported at this update.
+Reviewer A found all counts correct (2,714; 2,455; 55; 192/148; 62/48; 129; 447 others; 3,748). Reviewer B's report arrived next (see below).
+
+## Round-10 review B (arrived after the checkpoint; not yet verified or fixed)
+
+Reviewer B on f7b964e3 (scratch: /tmp/claude-0/s/302178909889/scratchpad/review46b/, with mut_results.txt, fuzz_lex.py, fuzz_judge.py, fuzz_real.py, demo/):
+- No input found that realify.py carries wrongly with exit 0. About 900,000 random byte strings were compared with a copy of the compiler's lexer: 0 token mismatches. 23,200 programs were fuzzed with the compiler as judge: 0 differences.
+1. realify_checks line 5 misses three tokenizer mutants that carry wrongly: a `/*/` closing early (find('*/', i + 1)), a line comment ending at a form feed, and one ending at a splitlines() break. Suggested: crafted programs for these, tab and form-feed separators, and a small seeded fuzz with the compiler as judge.
+2. Line 4's "no phase i, no Y" scan pairs quotes across comments and misses `+` and repeated `i`. Suggested: check the compiler's values (every word of 58 has an even phase), and parse strings with ^[+-]?(i*)([IXZJY]+)$ from realify.tokens().
+3. The escaped-dual test `read q = "du\al"` is refused by the compiler itself. Use `word a = enact(word("X"), "du\al")`, and match each expected message.
+4. Wording: realify refuses control characters only outside comments and strings, as the compiler does.
+5. realify.py does not check its orientation argument (accept only 1 or -1); invalid UTF-8 gives a traceback; the check has no subprocess timeouts.
 
 ## Next steps
 
