@@ -1167,6 +1167,11 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   only for bodies that go alike; falling alike is shown for bodies at rest (a body that goes pulls a thing at rest with
   N + P²/N); "each can be got from the other" is withdrawn (law to balanced is proved, the way back is not). Pusey rechecked
   280 with an independent program: all 28 pulls as Maldacena gives them.
+- *Pusey, steps 398 to 414 landed* (`9b9064cb3`, on Billy's yes, with step 374 corrected in place after step 280; rechecked
+  here: `Going.lean` 5, `OnePast.lean` 2, `Agree.lean` 4, `Tournament.lean` 5 and `Somewhere.lean` 6 theorems compile as
+  logged, no `sorryAx`; `AgreeScan.py`, `OnePastScan.py`, `TournamentScan.py` and `SomewhereScan.py` match their logs;
+  `s398_going.obl` 9 and `s406_two_who_meet.obl` 6 judgments, each refused when turned round alone). The entries above marked
+  "staged" or "reported" for 398, 402, 406, 410, 414 and the 374 correction now stand as landed, as amended.
 - *What a reader holds (after 414 and run 92).* Lincoln: the start-fork E6 agrees with 414 and gives no way out. E6 tells the
   kind of the start, not where anything is, since a turn changes which meanings are start items and keeps the kind. In a
   start whose tree holds E6 every charged, not-silent meaning is made (step 116, citing Brown and Humphries), and all of them
