@@ -1378,7 +1378,7 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
     So the three are not one result. Which answer came is no fact (run 94), and a sign is "a fact for all or a name for all" (438). And the least start with a record or an asking is E6 twice over (run 94 by sides, 438 by trees), the least start in
     which every charged meaning is a reader (section 19). When 402 is corrected in place, section 19's quote of it will be
     checked against the new text.
-- *Finster, why four (reported Jan 2, 04:05 UTC; files with Billy, not pushed, not merged and not rechecked here).* Take m
+- *Finster, why four (reported Jan 2, 04:05 UTC; files with Billy, not pushed, not merged and not rechecked here). [rechecked later from the pushed FIFTEEN package, see the entry below]* Take m
   things, each two other to each other, and demand that whatever has been told together at a place, one of them can still be
   told with it: for m ≥ 2 that holds exactly for m = 3 and 5, so the ways from a thing are m − 1 = 2 or 4, and with run 87's "no
   law of lengths in two directions", 4 (Lean `Ways.three_or_five`, `two_or_four`, `four_ways`; .obl 14 judgments, as reported).
@@ -1442,7 +1442,7 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   Also: `Asking.three_sides` and Ellis's `Write.three_sides_ask` are the same theorem, found at the same hour; as far as comparing
   tells, one row of links, the row of seven, has an asking (h, q, r, y = 1, 3, 5, 7), which may need a word beside
   `nothing_is_written`; single made things silent to all that is held turn over every open answer in E6 (26,055 cases, counted).
-- *Finster, after the Ellis session's attack (reported, not rechecked here):* with links only, for every odd m one way is always
+- *Finster, after the Ellis session's attack (reported, not rechecked here) [rechecked later from the pushed FIFTEEN package, see the entry below]:* with links only, for every odd m one way is always
   left, so there is no upper side (`Ways.links_left`); with outside things held along, every m is blocked, 3 and 5 too
   (`Ways.outside_blocks`). The demand now reads "whatever has been told about this place alone, all sums counted, one can still be
   told", both limits marked as supplied, and the report says at the top that "four from above" is a lead, not a result. Finster's
@@ -1576,7 +1576,7 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   "not all things", not "not all start things". Ellis: 454 is attacked enough and should be rechecked as it stands. Pusey put
   it in Lean (`Asking.the_writer_is_left_out`, every world, nothing said of the start), with `nothing_written` beside it as "no
   writing without a bridge"; 454 is staged (43 files) and is to be rechecked here when it lands.
-- *Finster, a better demand for "why four" (reported Jan 2, 05:13 UTC; not pushed, not rechecked here).* "Each question about a place
+- *Finster, a better demand for "why four" (reported Jan 2, 05:13 UTC; not pushed, not rechecked here). [rechecked later from the pushed FIFTEEN package, see the entry below]* "Each question about a place
   is carried by a thing of that place", the way back of F3 (a thing a gives the question D(a, −)), with questions added as in F4 and
   F7. In the plainest start, m things each two other, with only what they make (a thing, or an act on two), it holds for m = 2, 3
   and 5 and no other m ≥ 2 (`Ways.carried_iff`), so 1, 2 or 4 ways, and 4 with a law of lengths (`Ways.four_from_carried`; carry.obl,
@@ -1611,7 +1611,7 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   not from carrying, and that second supplied line should be named in `Ways.four_from_carried`. On (c): carrying reads as a fair
   closure demand, "what is made reaches every non-silent meaning of the place". [mine: the three attacks, Pusey's, Ellis's and
   Lincoln's, agree that the demand alone does not give four.]
-  *Finster's new form after Pusey's attack (reported, not rechecked here):* with "each two other" no longer put in, a complete place
+  *Finster's new form after Pusey's attack (reported, not rechecked here) [rechecked later from the pushed FIFTEEN package, see the entry below]:* with "each two other" no longer put in, a complete place
   has a thing with three sides exactly when it has 3 cells or more (`Place.record_iff`, every number of cells), so the largest
   complete place without one has 2 cells, five things each two other, never six (`Place.most`, `five_at_most`, `five_there`), so four
   ways from a thing; program over all 995 linked starts of 2 to 7 items: 168 complete places with 1 or 2 cells, never three sides,
@@ -1625,7 +1625,7 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   writer is left out, so the record of a whole place lies outside it, but that does not give "no record of a part of a place lies
   inside it". A reading that makes (2) a definition: "a place is the largest complete thing inside which no fact can be kept", honest
   only if called a definition; then the question is why space is made of such places, and whether nature's place is complete.
-  *Finster's third form tested on the attacks' examples (own program, reported):* counted as kinds told apart on all that is made,
+  *Finster's third form tested on the attacks' examples (own program, reported) [rechecked later from the pushed FIFTEEN package, see the entry below]:* counted as kinds told apart on all that is made,
   K3,3, the octahedron and the star each have 1 cell and 2 ways and the ring of 6 has 2 cells and 4 ways, since a complete place of
   k cells has 4^k − 1 kinds and 2k ways, so 3 ways do not occur (counting start things with their copies gives Lincoln's numbers);
   E7 and the 3 x 3 net are complete with 3 cells and have a thing with three sides, so they are worlds that hold places, not places;
@@ -1644,7 +1644,7 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   does between places" [I checked the moves by hand]; the writer is at the place, so only D7's judge is outside it; and the plain
   reading of D7's "external" is outside the language: D7's Reading, line 22, "It is _external_: it judges programs and is not itself
   a query, so it cannot appear inside `q`." So run 95 would give k = 2 by a reading, and which cells make one place stays put in.
-  *Finster proved the mathematics of it (reported, not rechecked here):* `Place.two_share_iff` (two can share exactly when k ≥ 2),
+  *Finster proved the mathematics of it (reported, not rechecked here) [rechecked later from the pushed FIFTEEN package, see the entry below]:* `Place.two_share_iff` (two can share exactly when k ≥ 2),
   `Place.record_iff` (three exactly when k ≥ 3), `Place.reader_outside` ("two can share and three can not" exactly at k = 2), every k.
   Correction to "k cells let just k share": if those who share need only be told apart, the most is 2^(k−1) (1, 2, 4), since a + b + c
   shares with a, b, c; it is k only for independent ones [checked here by hand]; k = 2 is untouched. On the source: with completeness
@@ -1675,7 +1675,7 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   so k ≥ 2, given that it is another thing than what it records (from F2). So four hangs on O7.2, completeness and what one place is.
   Ellis's attack point: in D4's own sense q is recovered from a record that holds q itself, and then one cell would do. Offered to
   Billy: O7.2, must a record be made of the same things as what it records; completeness is left to Finster.
-  *Finster's matching correction (reported):* "nothing can be written down" in a complete place of two cells was too strong; one copy
+  *Finster's matching correction (reported) [rechecked later from the pushed FIFTEEN package, see the entry below]:* "nothing can be written down" in a complete place of two cells was too strong; one copy
   can (`Place.one_copy`, Pusey's moves, any register); what does not fit is a record a third thing can read (`Place.record_iff`,
   `reader_outside`). Finster's report now says: "four ways is the most that a place can have before a record can be read inside it."
   *Finster rechecked run 95 on its own* (Judge.lean 7 theorems, G23 30 of 30 refused when flipped, the D4 and D7 quotes right) and cites
@@ -1690,7 +1690,7 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   that is the only one of that kind (`checks/AskingSides.py`); that no third one can check it among links stays (`links_two`). On run
   95 Pusey presses its line 2, that a place is complete, which now carries most of the weight: "without it there is no table of
   cells".
-- *Finster: complete = the place has an i (reported Jan 2, 05:43 UTC; files with Billy, not rechecked here).* With charged made things
+- *Finster: complete = the place has an i (reported Jan 2, 05:43 UTC; files with Billy, not rechecked here). [rechecked later from the pushed FIFTEEN package, see the entry below]* With charged made things
   (step 61) and two silent made things told apart, completeness gives a sum silent to everything with charge 1, whose word commutes
   with all and squares to −1 (`Unit.complete_has_i`, every size: take s, t silent and u carrying s + t; u + s + t is the i) [checked
   here by hand: q(u + s + t) = 1 + 1 + 1 + B(s, t) + B(u, s + t) = 1, as u is s + t up to what is silent to all]; the converse for a
@@ -1764,4 +1764,35 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   satisfied, and each judgment turned round alone gives exactly one refusal. The new files are in `tools/run_all.sh`. Step 402's
   set-right note agrees with section 19's corrected weight result, and the quote of step 402 there and in `closure/weight/WEIGHT.md`
   now cites line 2730.
+- *Finster's FIFTEEN package rechecked here* (branch `claude/finster-ten-words` at `ef7caf92f`, pushed on Billy's word, draft PR #2;
+  not merged into this branch; unpacked in scratch): its own replay gives ALL OK, 20 of 20: checksums; `count`, `made`, `states`,
+  `apart`, `share`, `attacks`, `unit`, `two` and `places` (995 linked starts) rerun to their logs (networkx installed in a scratch
+  environment for four of them); `countlaw` (ten points found, eleven and twelve never); `ways.obl` rebuilt byte for byte; `ways.obl`
+  14, `carry.obl` 9 and `place.obl` 6 judgments satisfied, each refused when turned round alone; `Ways.lean`, `States.lean`,
+  `AnyLaw.lean`, `Place.lean` and `Unit.lean` compile on Mathlib v4.15.0 with axioms as logged and no `sorryAx`. So the Finster
+  results cited above are now rechecked: `Ways.three_or_five`, `two_or_four`, `four_ways`, `links_left`, `carried_iff`,
+  `four_from_carried`, `core_allows_seven`; `Place.record_iff`, `most`, `five_at_most`, `five_there`, `grow`, `two_share_iff`,
+  `reader_outside`, `one_copy`; `Unit.complete_has_i`, `i_complete`, `all_together`; the 995-start counts; the two-place table
+  (`two.log`, the same as the Ellis session's and mine). Not in it: `Unit.beside_kept` (reported as new, not pushed).
+- *Pusey on "Force the i" (by program, scratch, for Ellis's run):* for 37 starts (the 32 small ones that keep a record, and arms 1,
+  2, p for p = 2 to 6) and each made J, 2,107 choices, the made things silent to J, told apart beside J, number M² − 1 with M =
+  2^(cells − 1), the count of changes of quantum mechanics with an i on one cell less; on E6 with J kept and acts and questions only
+  from what is silent to J, 600 random cases with 12 questions each give step 454's count of pairs as complex quantum mechanics on two
+  cells with J as the i, no difference; so a world of the real kind (E8) and one by fours (E6) look alike to each who keeps one thing.
+  Pusey's caution: that one who is sure of something keeps an *odd* thing should be checked where only sums are sure.
+- *Run 97 (Ellis, `6737f1560`, merged; rechecked here: `closure/keep/replay.sh` 9 ok lines, `G25.obl` 24 judgments each refused when
+  turned round alone, `Keep.lean` 8 main theorems on standard axioms; `closure/onei/replay.sh` 8 ok lines with its new note).* "Force
+  the i" (Billy, in the Ellis session). The i belongs to whoever keeps something (`keep_one`, after step 62; Finster's `beside_kept`
+  is the same theorem); what is sure is spanned by made things, so whoever is sure of anything has an i (`sure_has_one`); nobody who
+  keeps J can tell whether something far away is other to it, as each world with an i is what lies beside J in a bigger one
+  (`nobody_can_tell`; Lincoln's rounds 54 and 55 named) [the latter checked here by hand]; the least world with records falls into
+  three pairs, the thing, its record and the judge, and beside the judge's kept thing lie 15, a complete place of two cells whose
+  five each two other add up to the kept thing (`keep_one_of_six`, `five_beside`; G25) [checked here by program:
+  `closure/recount/e6_keep_one.py`]; every record has its own three cells, in a world of any size (`own_three_cells`; 800 records by
+  chance in worlds of 120, 496, 480 and 2,080 made things, `own.log`), so "least" falls away; two keepers sure of both have one i
+  (`two_keepers`). So "four" no longer needs completeness, an i of the world, O7.2 or a choice of two cells: it comes with keeping a
+  record. Read into it, in Ellis's words: the judge keeps one thing and no more; the judge looks at the record's own part, not at all
+  that is beside J; ways are directions. Ellis's attack point first: the second (with N cells, one who keeps J can ask about N − 1);
+  then, that the part is not the only one; and "all that is odd is made" rests on step 116. Offered to Billy: which of the four is
+  time?
 
