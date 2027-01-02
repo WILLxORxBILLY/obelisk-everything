@@ -1831,3 +1831,133 @@ Assume k−b log L with b positive and L positive. For the scale estimate assume
 Its zero is exactly exp(k/b). Doubling k squares this length. The unit-coefficient scale exceeds 60000 under the additional bound. The logarithmic law and production of mass are separate questions.
 
 Depends on [E09](#e09).
+
+## C49
+
+**Core-XLIX** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/fd67121c48210eade8cf57982dc80eb46d98eca2/new/joint-acquisition-frontier/core-concordance-v1/OPTIMAL-FOUR-SIX-NATIVE-ADDRESS-CALIBRATION.md) · Sections 1–3 and core49-address-calibration.js
+
+Implement the unique comparison correction on the entire quotient in the selected chart. Charge each attempted transvection.
+
+The map I+A preserves the eligible catalogue. Its difference from identity has neutral image of rank r. An axis span of dimension m needs m≥r+1 and k≥2m−r attempts. Commuting constructions attain four and six.
+
+Depends on [C48](#c48), [U07](#u07).
+
+## C50
+
+**Core-L** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/fd67121c48210eade8cf57982dc80eb46d98eca2/new/joint-acquisition-frontier/core-concordance-v1/INTRINSIC-CHART-SELECTOR-FULL-PAIRED-BANK.md) · Differential paths and core50-intrinsic-selector.js
+
+Issue one common sequence to implement identity in E and I+A in U on the quotient. Use only actual eligible charged axes.
+
+Edges silent in E and hot in U compose by cancellation along a path. Length 36 at 15 and 30 at 63 suffice. The reported lower bounds are eight and twelve respectively. Raw signs are excluded here.
+
+Depends on [C49](#c49).
+
+## C51
+
+**Core-LI** · finite-signed · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/fd67121c48210eade8cf57982dc80eb46d98eca2/new/joint-acquisition-frontier/core-concordance-v1/RAW-SIGN-CLEAN-INTRINSIC-CHART-CALIBRATION.md) · Reference shear and sign correction, core51-signed-selector.js
+
+The declared doubled multiplication law and positive quarters. Require raw signed adjoint equality on D.
+
+Correcting the hidden shift and then the input sign character gives lengths 120 and 86. All 131072 chart and raw-input combinations give identity in E and the raw correction in U with positive sign. This does not determine a device scalar.
+
+Depends on [C50](#c50), [C43](#c43).
+
+## U08
+
+**positive-scalar** · finite-signed · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/0cd9cfd14ccda67e1d73bed8c575d68b81c58244/canonical/REMAP.md) · Exact scalar and realization.py
+
+The specific 256-label real representation, positive normalized quarters and both complete LI words. E and U denote the eight-dimensional pairing matrices.
+
+In E the operator is identity. In U it sends each basis vector t to the basis vector indexed by E⁻¹Ut. All 1024 columns have scalar +1. A scalar change on one factor preserves its adjoint and invalidates this prediction.
+
+Depends on [C51](#c51).
+
+## E11
+
+**Ellis-586** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/0cd9cfd14ccda67e1d73bed8c575d68b81c58244/canonical/proofs/framework/NoFree.lean) · string and each_link
+
+Finite directed edges with integer flow, net unit source x and sink y, a natural height changing by at most one on each edge, heights 0,d at x,y and real g≥0.
+
+The sum of g times squared flow divided by two is at least gd/2. Each separating level needs a nonzero crossing. This does not identify the measured length of a physical interaction.
+
+Depends on [E10](#e10).
+
+## E12
+
+**Ellis-scale-correction** · corrected · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/a17ca7e4fc425e1d0d3d0fd185d714a7aec26009/framework-20261223/STATUS.tsv) · steps 582 and 586
+
+Compare the first logarithmic correction with the reported small-grid run and extrapolation for unit link count.
+
+The 100000 to 10000000 estimate belongs only to the first correction. The later estimate is around 300 links. The numerical extrapolation is separate from the verified flow bound and neither supplies a measured mass.
+
+Depends on [E10](#e10), [E11](#e11).
+
+## A18
+
+**scalar-endpoints** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/897ebc1c1a8471ba6c35e7bb5651df59c210b7f3/new/endpoint-test/Endpoint.lean) · extract, necessity and orientedUnique
+
+Additive Boolean functional l vanishing on one, with l(p)=1. The null questions are closed under pointwise conjunction.
+
+There are two characters whose XOR equals l, oriented by values true and false at p. Conversely the XOR of two characters has that closure. Labeling a side does not establish an event order.
+
+Depends on [A17](#a17), [P02](#p02).
+
+## H29
+
+**triple-grid** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d2233ba9fb86e2699b81d4d4b3b22f68aa03ff9e/new/track-t/passive/TRIPLE.md) · Theorem and local certificates in triple.py
+
+Original passive grid at g=0, prime p≥5 and n=3p.
+
+Cumulative rational rank is maximal through order n with kernel dimension n there. For n=3p^a with a≥1 the kernel through n+2 has dimension at most one and saturation occurs by n+3. Local polynomial tests do not settle every order n+1.
+
+Depends on [H27](#h27), [H28](#h28).
+
+## M07
+
+**sensor-basis** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/7e4214d326cf2d2efa56b7c6b98e77021ea6e4b6/new/master-unification/reset/Sensor.lean) · full, missing and binaryCost
+
+Both explicitly supplied eight-row comparison tables on 256 offsets.
+
+Only zero survives every test. For every row a twin hits that row alone. Distinguishing 256 classes with binary outcomes requires at least eight.
+
+Depends on [F22](#f22), [P02](#p02).
+
+## M08
+
+**tracial-reset** · physical-model · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/7e4214d326cf2d2efa56b7c6b98e77021ea6e4b6/new/master-unification/reset/SENSOR.md) · What is forced and the detector proof
+
+A genuine grade-six binary Lüders measurement on the specified 16-level carrier with positive turns 64,128,16,32,8,4,1 between reads. One Kraus operator per branch in the lower bound.
+
+Four signs select a ray. Eight nonselective reads implement tracial replacement against a reference. The Choi rank 256 requires at least eight binary reads in that menu. An installed instrument supplies randomness.
+
+Depends on [M07](#m07), [C46](#c46).
+
+## M09
+
+**reset-contraction** · physical-model · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/7e4214d326cf2d2efa56b7c6b98e77021ea6e4b6/new/master-unification/reset/MIXING.md) · §1, cost and recurrence components in Gap.lean
+
+Repeated full visible replacement, stationary joint unitary, complete hidden dimension m≤d and achieved rank-one score h>1−1/d. Put Δ=dh−d+1.
+
+The source obtains m=d and traceless Hilbert–Schmidt contraction κ with κ²=1−(Δ/d)(1−2(1−Δ)/d)². After k actual contacts the stated trace-distance bound is min(1,dκ^k/2). Only the rational components have Lean replay.
+
+Depends on [M08](#m08), [Q03](#q03).
+
+## M10
+
+**two-sided-reset** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/7e4214d326cf2d2efa56b7c6b98e77021ea6e4b6/new/master-unification/reset/horizon/README.md) · §1, Horizon.lean
+
+A normalized causal command law with real Hankel rank bounded by r and a designated admitted contact c.
+
+All conditional futures after c coincide precisely when the table of p(ucv) for prefix and suffix lengths through r−1 has rank one. A plateau closes each span under letter extension, so these two finite spans suffice. The zero table indicates an absent contact.
+
+Depends on [M09](#m09), [F24](#f24).
+
+## M12
+
+**outer-sign** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/7e4214d326cf2d2efa56b7c6b98e77021ea6e4b6/new/master-unification/reset/sign/README.md) · Exact prediction, Probe.obl and Signs.lean
+
+Stationary finite Markov process, sign determined by the state and equal forward and backward conditional sign means given the middle state.
+
+Conditional independence makes the outer sign correlation equal the mean squared one-step prediction. Adjacent correlation alone fails in the 1923-row bank. Syntactic inverse turns do not entail stationarity or balance.
+
+Depends on [M10](#m10), [F22](#f22).

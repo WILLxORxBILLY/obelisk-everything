@@ -43,6 +43,7 @@ flowchart LR
   D4 --> D5["C43–45 · returned characters"]
   D5 --> D6["C46–48 · storage, translation and pairing"]
   D6 --> D7["U07 · chart selection and repair"]
+  D7 --> D8["C49–51, U08 · common selector and scalar"]
   S6 -. "requires a persistent coherent source" .-> Z["U04 · unknown word oracle"]
   C31 --> Z
   C32 --> Z
