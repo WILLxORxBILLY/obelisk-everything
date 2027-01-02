@@ -2686,6 +2686,12 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   point source is the walk's count of coming home, bounded only from three directions on.] In the same batch Pusey credits Lincoln's
   round 58 (`Fork.ways_stay_ways`) with "links alone make even things only", which 514 had as its own, and takes Ellis's answer on odd
   things into 514.
+- *Step 296 in progress (Maldacena, `d2c6be6c4`, "circuits so far, native file, search programs"; partly rechecked here).*
+  `BothPayHalfScan.py` runs to "ALL OK" (no log committed yet): of the 28 comparings with 7 answers where both sides pay that step 284
+  left open, 6 are now read with at most as many products as turns, all by the half-linear search, each rebuilt from its two walks and
+  run on all 128 patterns; with step 284's 34, 40 of the 62 random comparings are read within the turns, and 22 stay open.
+  `93m_half_linear.obl` gives its committed receipt, and each of its 44 judgments is refused when turned round alone. The replay's plate,
+  page data and SHA256SUMS steps wait for files not yet pushed.
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
