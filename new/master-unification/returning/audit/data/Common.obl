@@ -1,0 +1,52 @@
+model Common { case 17 }
+read seen0 = [1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen1 = [1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen2 = [1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen3 = [1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen4 = [1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1]
+read seen5 = [1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1]
+read seen6 = [1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1]
+read seen7 = [1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1]
+read seen8 = [1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1]
+read seen9 = [1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1]
+read seen10 = [1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1]
+read seen11 = [1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1]
+read seen12 = [1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1]
+read seen13 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1]
+read seen14 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1]
+read seen15 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0]
+read goal = [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read joint2 = change(seen0,seen1)
+read joint3 = change(joint2,seen2)
+read joint4 = change(joint3,seen3)
+read joint5 = change(joint4,seen4)
+read joint6 = change(joint5,seen5)
+read joint7 = change(joint6,seen6)
+read joint8 = change(joint7,seen7)
+read joint9 = change(joint8,seen8)
+read joint10 = change(joint9,seen9)
+read joint11 = change(joint10,seen10)
+read joint12 = change(joint11,seen11)
+read joint13 = change(joint12,seen12)
+read joint14 = change(joint13,seen13)
+read joint15 = change(joint14,seen14)
+read joint16 = change(joint15,seen15)
+prove covers(joint16,goal)
+prove force(seen0,1,goal,"free")
+prove covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15],goal)
+refute covers([seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15],goal)
+refute covers([seen0,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15],goal)
+refute covers([seen0,seen1,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15],goal)
+refute covers([seen0,seen1,seen2,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15],goal)
+refute covers([seen0,seen1,seen2,seen3,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen9,seen10,seen11,seen12,seen13,seen14,seen15],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen10,seen11,seen12,seen13,seen14,seen15],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen11,seen12,seen13,seen14,seen15],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen12,seen13,seen14,seen15],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen13,seen14,seen15],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen14,seen15],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen15],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14],goal)

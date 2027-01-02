@@ -1,0 +1,15 @@
+{
+ "nodes": [
+  {"id":"ix-audit-cut","title":"Two support margins","statement":"The count minimum across label cuts and the sum of column minima give exact substitution distances to disconnection and to absence of an all-label column with private slack. Fixed-budget upper tails under a margin null admit a single binomial bound.","source":"README.md","status":"Written proof, native deletion banks and Lean components"},
+  {"id":"ix-audit-gap","title":"Sharp posterior gap","statement":"For posterior resampling from a uniform prior the gap is at least d M (1−cos(π/d)), with equality on a path detector for 0<d M≤1/2. That path has no all-label column for d≥3.","source":"README.md","status":"Written proof, rational kernel and cut checks"},
+  {"id":"ix-audit-passive","title":"Passive acquisition","statement":"Given a persistent spanning-tree witness or a common output with row floor p≤1/2, worst passive acquisition of r copies in cut or column margin equals collecting r of each of 2d−2 or d coupons of probability p/d.","source":"README.md","status":"Written proof and rational thresholds"},
+  {"id":"ix-audit-active","title":"Installed rows","statement":"With known candidate tree, pre-channel control preserving W and row floor p≤1/2, support-only verification has worst optimal mean (3d/2−1)/p calls, attained on the path.","source":"README.md","status":"Written proof, exact waiting recursion and native E/U transfers"},
+  {"id":"ix-audit-branch","title":"Adaptive pass evidence","statement":"Under fresh uniform suffixes and fixed W, branchwise failure deficits give an anytime level-δ test of no complete column with conditional pass sum above d−1, allowing hidden-history-dependent scores.","source":"README.md","status":"Written proof, finite rational witnesses and Lean components"}
+ ],
+ "edges": [
+  {"from":"ix-audit-cut","to":"ix-audit-gap","type":"implication","claim":"The smaller column side times one half bounds posterior flow from below."},
+  {"from":"ix-audit-cut","to":"ix-audit-passive","type":"construction","claim":"A spanning witness can use at most twice the number of edges in required incidences."},
+  {"from":"ix-audit-passive","to":"ix-audit-active","type":"construction","claim":"Installing a chosen suffix makes the collection waits depend on row degrees."},
+  {"from":"ix-audit-cut","to":"ix-audit-branch","type":"shared-lemma","claim":"The same excluded row per symbol prices missing support and conditional failure."}
+ ]
+}

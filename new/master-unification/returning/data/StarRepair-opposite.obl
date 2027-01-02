@@ -1,0 +1,41 @@
+model Star { case 17 }
+read target = [0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read z0 = [0,1,1,1,0,1,0,0,0,1,0,0,0,0,0,0,0]
+read z1 = [0,1,1,0,1,0,1,0,0,0,1,0,0,0,0,0,0]
+read z2 = [0,1,0,1,1,0,0,1,0,0,0,1,0,0,0,0,0]
+read z3 = [0,0,1,1,1,0,0,0,1,0,0,0,1,0,0,0,0]
+read z4 = [0,1,0,0,0,1,1,1,0,0,0,0,0,1,0,0,0]
+read z5 = [0,0,1,0,0,1,1,0,1,0,0,0,0,0,1,0,0]
+read z6 = [0,0,0,1,0,1,0,1,1,0,0,0,0,0,0,1,0]
+read z7 = [0,0,0,0,1,0,1,1,1,0,0,0,0,0,0,0,1]
+read z8 = [0,1,0,0,0,0,0,0,0,1,1,1,0,1,0,0,0]
+read z9 = [0,0,1,0,0,0,0,0,0,1,1,0,1,0,1,0,0]
+read z10 = [0,0,0,1,0,0,0,0,0,1,0,1,1,0,0,1,0]
+read z11 = [0,0,0,0,1,0,0,0,0,0,1,1,1,0,0,0,1]
+read z12 = [0,0,0,0,0,1,0,0,0,1,0,0,0,1,1,1,0]
+read z13 = [0,0,0,0,0,0,1,0,0,0,1,0,0,1,1,0,1]
+read z14 = [0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,1]
+read z15 = [0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,1,1]
+prove covers([z0],target)
+prove covers([z0,z1],target)
+prove covers([z0,z1,z2],target)
+prove covers([z0,z1,z2,z3],target)
+prove covers([z0,z1,z2,z3,z4],target)
+prove covers([z0,z1,z2,z3,z4,z5],target)
+prove covers([z0,z1,z2,z3,z4,z5,z6],target)
+refute covers([z0,z1,z2,z3,z4,z5,z6,z7],target)
+refute covers([z0,z1,z2,z3,z4,z5,z6,z7,z8],target)
+refute covers([z0,z1,z2,z3,z4,z5,z6,z7,z8,z9],target)
+refute covers([z0,z1,z2,z3,z4,z5,z6,z7,z8,z9,z10],target)
+refute covers([z0,z1,z2,z3,z4,z5,z6,z7,z8,z9,z10,z11],target)
+refute covers([z0,z1,z2,z3,z4,z5,z6,z7,z8,z9,z10,z11,z12],target)
+refute covers([z0,z1,z2,z3,z4,z5,z6,z7,z8,z9,z10,z11,z12,z13],target)
+refute covers([z0,z1,z2,z3,z4,z5,z6,z7,z8,z9,z10,z11,z12,z13,z14],target)
+refute covers([z0,z1,z2,z3,z4,z5,z6,z7,z8,z9,z10,z11,z12,z13,z14,z15],target)
+refute covers([z0,z1,z14,z15],target)
+refute derive([z0,z1,z14,z15],target)
+refute force(z0,0,target,"free")
+prove covers([z1,z14,z15],target)
+prove covers([z0,z14,z15],target)
+prove covers([z0,z1,z15],target)
+prove covers([z0,z1,z14],target)

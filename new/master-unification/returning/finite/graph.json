@@ -1,0 +1,38 @@
+{
+  "nodes": [
+    {
+      "id": "ix-finite-cover",
+      "title": "Returning positions",
+      "statement": "With fresh private masks, conditional half diamond error is 1−2^(R−8) at hidden grade rank R. Against at most r positional returns per four, exact mixing occurs iff each nonzero character has a packet with more than r hits.",
+      "source": "README.md",
+      "status": "Written proof and native E/U replay"
+    },
+    {
+      "id": "ix-finite-period",
+      "title": "Seven packets",
+      "statement": "For a fixed repeated F18 period from question 6, one positional return per four requires at least seven packets and at that horizon eight turns per period. Two returns always admit a persistent character.",
+      "source": "README.md",
+      "status": "Written reduction, exhaustive recurrence and charge filter, native witnesses, Lean window checks"
+    },
+    {
+      "id": "ix-finite-shared",
+      "title": "One shared period",
+      "statement": "Requiring the same four-read commuting-prefix period on source and payload raises the one-return optimum to nine packets. Seven produced actors suffice and fewer cannot span.",
+      "source": "README.md",
+      "status": "Written proof, finite search, native E/U replay, Lean window checks"
+    },
+    {
+      "id": "ix-finite-parity",
+      "title": "One parity wins",
+      "statement": "One arbitrary returning parity per packet suffices to preserve a chosen character indefinitely in this mask model, regardless of the fixed question sequence.",
+      "source": "README.md",
+      "status": "Written proof"
+    }
+  ],
+  "edges": [
+    {"from":"viii-yield","to":"ix-finite-cover","type":"construction","claim":"A separate private sensor supplies the exact independent mask block and decoupled source return."},
+    {"from":"ix-finite-cover","to":"ix-finite-period","type":"instantiation","claim":"For a cyclic orbit the hit sequences obey a reciprocal recurrence and the one-return test is a two-hit packet cover."},
+    {"from":"ix-finite-period","to":"ix-finite-shared","type":"resource tradeoff","claim":"The additional commuting-prefix constraint excludes the seven-packet optimum."},
+    {"from":"ix-finite-cover","to":"ix-finite-parity","type":"obstruction","claim":"Rank on the conditional affine fiber drops as soon as the leaked row space contains a mode's hit vector."}
+  ]
+}

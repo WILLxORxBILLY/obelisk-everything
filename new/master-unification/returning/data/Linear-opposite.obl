@@ -1,0 +1,10 @@
+model Linear { case 16 }
+read target = [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read axis0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read axis1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read axis2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read axis3 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+prove covers([axis0,axis1,axis2],target)
+read low = [0,1,2,3,4,5,6,7,0,1,2,3,4,5,6,7]
+refute force(low,0,target,"free")
+refute covers([axis0,axis1,axis2,axis3],target)

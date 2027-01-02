@@ -1,0 +1,94 @@
+model Path { case 31 }
+read seen0 = [1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen1 = [1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen2 = [1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen3 = [1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen4 = [1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen5 = [1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen6 = [1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen7 = [1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen8 = [1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen9 = [1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen10 = [1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen11 = [1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen12 = [1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen13 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen14 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen15 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen16 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen17 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1]
+read seen18 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1]
+read seen19 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1]
+read seen20 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1]
+read seen21 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1]
+read seen22 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1]
+read seen23 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1]
+read seen24 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1]
+read seen25 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1]
+read seen26 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1]
+read seen27 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1]
+read seen28 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1]
+read seen29 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0]
+read goal = [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read joint2 = change(seen0,seen1)
+read joint3 = change(joint2,seen2)
+read joint4 = change(joint3,seen3)
+read joint5 = change(joint4,seen4)
+read joint6 = change(joint5,seen5)
+read joint7 = change(joint6,seen6)
+read joint8 = change(joint7,seen7)
+read joint9 = change(joint8,seen8)
+read joint10 = change(joint9,seen9)
+read joint11 = change(joint10,seen10)
+read joint12 = change(joint11,seen11)
+read joint13 = change(joint12,seen12)
+read joint14 = change(joint13,seen13)
+read joint15 = change(joint14,seen14)
+read joint16 = change(joint15,seen15)
+read joint17 = change(joint16,seen16)
+read joint18 = change(joint17,seen17)
+read joint19 = change(joint18,seen18)
+read joint20 = change(joint19,seen19)
+read joint21 = change(joint20,seen20)
+read joint22 = change(joint21,seen21)
+read joint23 = change(joint22,seen22)
+read joint24 = change(joint23,seen23)
+read joint25 = change(joint24,seen24)
+read joint26 = change(joint25,seen25)
+read joint27 = change(joint26,seen26)
+read joint28 = change(joint27,seen27)
+read joint29 = change(joint28,seen28)
+read joint30 = change(joint29,seen29)
+prove covers(joint30,goal)
+prove force(seen0,1,goal,"free")
+prove covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen22,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen23,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen24,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen25,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen26,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen27,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen28,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen29],goal)
+refute covers([seen0,seen1,seen2,seen3,seen4,seen5,seen6,seen7,seen8,seen9,seen10,seen11,seen12,seen13,seen14,seen15,seen16,seen17,seen18,seen19,seen20,seen21,seen22,seen23,seen24,seen25,seen26,seen27,seen28],goal)
