@@ -2410,6 +2410,33 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   tables with square 1 exist on eight points; that none exist on fewer is the known classification of real Clifford algebras (from
   memory), so six is a true bound but not the least.] Weakest spot, in Pusey's words: that names are the same at each place is asked;
   with one point a place 490 has any number of directions, but names carried round a square come back with the sign turned.
+  Pusey's statement of `Lasting.at_a_hole`, sent for Ellis: A a real table with A turned over = −A and an inverse B, o a point, v the
+  column of B at o; then v is 0 at o and A v is 0 at every other point, so v lasts in the net without o (`lasts_iff`), and the sum of
+  v_i² is the entry at o, o of the inverse of A Aᵀ. [Checked here by hand: A v = A B e_o = e_o; B is antisymmetric, so v_o = B_oo = 0;
+  and |v|² = e_oᵀ Bᵀ B e_o with Bᵀ B = (A Aᵀ)⁻¹.] "Rest" asks that the sum of squares stay bounded as the net grows: from three
+  directions on without a mass (Pólya), in any number with a mass (`Partner.held`). On levels, Pusey: its five are tables on four
+  points and Ellis's five are made things of a place of two cells, "the same pattern; that they are the same things is not shown", and
+  the step says so; in four points a mass turns the i and needs no second cell, with the i kept it needs one: "That is Majorana and
+  Dirac". Ellis on 506 (by hand, "I am not sure"): the count fits (two cells, five each two other); the roles fit if one of Pusey's two
+  kept things is Ellis's sure corner w, so that the product of all five is Ellis's J; open is how Ellis's three ways of space, the three
+  pairings of the four open corners, go over into Pusey's three steps; perhaps "pairings = one kept thing times your steps", as in
+  Dirac's two forms of one law.
+- *Run 104 (Ellis, `7fa4375bd`, merged; rechecked here: `closure/room/replay.sh` 8 ok lines and "11 checks, 0 not ok", `G32.obl` 17
+  judgments each refused when turned round alone, `Room.lean` 8 theorems on standard axioms; `closure/hold` 0 not ok).* "Force the
+  room." Acts make no room (`acts_make_no_room`); a body in a void can send its facts away, up to R = D s / w with D directions, s the
+  speed and w facts for each cell in a round (`what_a_body_can_keep`, `the_largest_size`; counted 28 against 30 at D = 3, w = 0.1), and
+  what leaves at top speed is left alone, since nobody catches up (`nobody_catches_up`): Ellis's answer to Finster's count, "send them
+  away as light"; a world filled everywhere needs at least one new cell for each new fact at every place, and an edge or a world without
+  end does not help (`room_must_come_in_everywhere`, "the argument of the dark night sky"); a new cell has two halves, what tells twins
+  apart, which acts bring, and one who reads it, who is no sum of old things (`who_tells_twins_apart_is_new`,
+  `twins_and_a_reader_are_a_cell`, `one_reader_one_cell`), with steps 59, 62 and 66 named, and why new things come in stays supplied
+  (A1). Attack first: that nothing is undone (a world that may forget needs no room); then nets with as much surface as inside, like
+  trees. Offered to Billy next: the three.
+  **Lincoln on run 104 (by hand, not audited):** of the three sources of room, only disclosures at a fixed rate fit both run 103 and the
+  counted round: a start without end freezes the round (each round moves time by about c/N, and N is endless), not needing room fails
+  run 103, and one cell per disclosure at L a round gives N_j = N₀ + L·j, with time without end and bounded loss; so what is supplied is
+  one number, the rate L, with A1 for each new thing. Line: "room comes from disclosures; to keep the past and keep time going, at a fixed
+  rate: one supplied number".
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
