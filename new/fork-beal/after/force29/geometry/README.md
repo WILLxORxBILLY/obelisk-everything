@@ -1,5 +1,7 @@
 # From missed futures to the exact price of fault tolerance
 
+[Direct receiver without a state list](Direct.md) · [Native threshold](Vote.obl)
+
 [Core Concordance III](https://github.com/WILLxORxBILLY/obelisk-everything/blob/1f86809486d83a35fc0c2828353fcb285ba6edd9/new/joint-acquisition-frontier/core-concordance-v1/STATE-GEOMETRY-THEOREM.md) · [IV](https://github.com/WILLxORxBILLY/obelisk-everything/blob/1f86809486d83a35fc0c2828353fcb285ba6edd9/new/joint-acquisition-frontier/core-concordance-v1/QUATERNIONIC-CONTINUUM.md) · [Source](source.py) · [Panel certificates](plans.json) · [Proof checks](verify.py)
 
 ## 1. Generate the joint question

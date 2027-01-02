@@ -1,0 +1,10 @@
+d 1 all counts [(0, 4050), (1, 32), (2, 448), (3, 2192), (4, 6280), (5, 10400), (6, 9328), (7, 3312), (8, 408)] rounds 4320 faults 0 0
+d 2 all counts [(0, 4050), (2, 208), (3, 1424), (4, 5048), (5, 10240), (6, 10336), (7, 4528), (8, 616)] rounds 4320 faults 0 1
+d 3 all counts [(0, 4050), (3, 728), (4, 4016), (5, 9584), (6, 11296), (7, 5752), (8, 1024)] rounds 4320 faults 1 0
+d 4 all counts [(0, 4050), (4, 2744), (5, 7872), (6, 12336), (7, 7936), (8, 1512)] rounds 4320 faults 1 1
+d 5 all counts [(0, 4050), (5, 4320), (6, 12192), (7, 12576), (8, 3312)] rounds 4320 faults 2 0
+d 6 all counts [(0, 4050), (6, 8640), (7, 17280), (8, 6480)] rounds 4320 faults 2 1
+d 7 all counts [(0, 4050), (7, 17280), (8, 15120)] rounds 4320 faults 3 0
+d 8 all counts [(0, 4050), (8, 32400)] rounds 4320 faults 3 1
+probe 26 d=3 indices 192 578 799 tight half [9, 37, 109] fault rows 382
+Vote.obl 6 holds and failed reversals {'other': 166, 'compare': 0, 'change': 82, 'turn': 0, 'produce': 0, 'checker': 82, 'bytes': 39269} 976fe7aa395f5d0851bafd418003c6c0566e45e43f14683bb1718c2783004a5e
