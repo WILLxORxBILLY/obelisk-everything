@@ -1057,6 +1057,14 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   past the pick is who reads, with no name, coin or rule; but two who meet hold different next things of what they share
   (the same in 1 of 2,317 at depth 3, 0 of 437 at depth 4), so each thing once gives no shared world, and nature has one.
   Open: is "two who share a thing agree on what came of it" forced by anything in the register? (Pusey, next.)
+  *Lincoln:* "the pick is who reads" moves the coin and does not remove it: which reader one is needs a weight on readers,
+  which no record settles (round 52) and which the symmetry law makes equal within orbits of readers and free across them, so
+  way two trades the name or coin for hard problem 3's measure, supplied. On agreement, no: the making does not read pasts,
+  a rule that acts only on agreeing pasts reads how things were made (decision 4), and by 394 meaning cannot carry it; so
+  agreement is supplied or a reading, and as a reading a register that makes all will find "one shared world" wrong. Against
+  nature three ways remain: the register picks; disagreeing branches never meet (not built in); or something not yet in
+  the register keeps them apart, the role decoherence plays. Lincoln names that third as the open item. On 398, a check:
+  [[p, r], [r, q]] also means p + q, and on a net with triangles it is made.
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
 Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
