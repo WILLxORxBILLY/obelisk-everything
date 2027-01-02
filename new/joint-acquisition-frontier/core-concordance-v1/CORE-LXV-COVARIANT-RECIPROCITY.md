@@ -1,0 +1,23 @@
+# Core LXV — reciprocity forced by native comparison covariance
+
+This strengthens the preceding Endpoint reciprocity result: global bilinearity need not be stipulated separately. It is conditional on a finite binary expression space, linear questions in their measured argument, self-silence, nondegenerate separation by questions, and covariance under the actual selected native turns. These are explicit laws to derive or test against the language, not hidden assumptions about Euclidean or Hilbert geometry.
+
+## Proposition (orbit-spanning reciprocity)
+Let V be a finite binary vector space and each x have a functional f_x∈V*, not initially assumed linear in x. Suppose f_0=0, f_x≠0 for x≠0, f_x(x)=0. For the original basis C define T_a(y)=y+f_a(y)a, a∈C, and assume
+f_{T_a x}(T_a y)=f_x(y) for all x,y (a∈C).
+Define B by B(a,y)=f_a(y) on the basis and extend bilinearly in a. Then B is alternating and nondegenerate. Each T_a is a B-transvection. Let S be the orbit of the basis under the generated group. If S∩x⊥ spans x⊥ for every nonzero x, then f_x(y)=B(x,y) for all x,y.
+
+Proof: if f_a(x)=0, T_a fixes x. Covariance gives f_x(T_a y)=f_x(y); choose y with f_a(y)=1 to deduce f_x(a)=0. For two basis elements apply this implication in both directions; over F₂ it makes their comparison values symmetric. Self-silence on the basis makes B alternating. If x lies in the radical of B, each f_a(x)=0, hence f_x(a)=0 for every basis element; f_x=0 forces x=0. The generated transvections preserve B because it is alternating. Covariance extends to their products, so f_b=B(b,·) for every b∈S. The preceding fixed-point argument applies to these conjugate turns as well. Thus f_x annihilates S∩x⊥, hence all x⊥. Since f_x is nonzero and the field is binary, it equals the unique nonzero functional with that kernel, B(x,·). QED.
+
+## Native E and U and higher rank
+The actual eight original axes give the respective polar matrix row masks E=(22,41,73,134,97,146,148,104), U=(230,217,185,118,110,157,155,103). The conjugation orbit of the eight axes contains 120 charged roots in both charts. Exact enumeration: all 255 nonzero x have rank 7 of S∩x⊥, in both charts. Thus the orbit-spanning hypothesis is discharged from the actual native turn data, not supplied as a new external axiom.
+
+For any nondegenerate quadratic refinement q with even n≥6 and the full charged root orbit S={a:q(a)=1}, the span condition holds analytically. If q(x)=1, charged coset representatives of x⊥/<x> span the quotient; x is the sum of charged representatives of two independent orthogonal quotient vectors and their sum (as in LXIV). If q(x)=0, q descends to a nondegenerate quadratic space on that quotient with dimension n−2≥4. Its charged vectors span: for any nonzero neutral y, choose charged z in y⊥ (the nondegenerate quotient y⊥/<y> has positive dimension), then y=z+(z+y), both charged. Charged representatives therefore span the quotient, and x itself is the sum of the two charged representatives a,a+x of any charged quotient vector. So S∩x⊥ spans x⊥ in either case.
+
+## Sharp assumption control
+Without covariance, even bijectivity of x↦f_x and self-silence are insufficient. In each original E/U chart, independent nonbasis masks u=3,v=5 are mutually orthogonal. Exchange their two original linear functionals and leave every other functional untouched. All f_x remain linear, distinct, self-silent, nonzero for nonzero x. Original eight basis questions remain unchanged. Covariance fails at a=1,x=2,y=32 in each chart. This isolates a genuine transport condition rather than merely restating bilinearity.
+
+## Composition
+Core LXII reconstructed the polar form from the supplied native permutation action. LXV instead reconstructs reciprocity from one-sided local questions plus exact covariance, so it identifies what needs to be shown in Force Logic and the actual .obl operational semantics. Then LXIII prices nonlinear questions, and LXIV proves that their native equivariant transport cannot preserve a fixed additive degree-two gauge. A single unified chain from otherness through comparison transport and nonlinear geometry is now precise. Nontrivial grade space, separation, original basis, measured-argument linearity, covariance and the given native turn rules remain assumptions. No physical occurrence, computational speedup, or Lean compilation is claimed. The underlying bilinear and module arguments are elementary standard mathematics; novelty of this conditional native reconstruction and combined chain requires prior-art review.
+
+Replay: core65-reciprocity.js. Dependency: LXII dbcf98e15ad63fd32770afa0f918deab3d095def; LXIII f0266c1abe7500c9db391a63c836310614b71842; LXIV 8b7f12537569ccf112d09761d4b6f05c7288f46b.
