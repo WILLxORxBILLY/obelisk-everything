@@ -662,6 +662,12 @@ is enacted next when several are possible (the midnight question, first half; li
   "all of it" is the step. The trace rule's one half (step 26) and the fair coin are one principle.
 - **Supplied, in Lincoln's sorts (16a), my reading:** the symmetries (premise S) are of the last sort; a supplied name is of
   the first ("who goes first, once a choice is given").
+- **Independent native rebuild (Turok, reported, not pushed; waits for Billy):** `74-kept/Common_15_Kept.obl`, one model of
+  the 5,504 order-dependent three-bit pairs, rebuilt from the report's premises with no shared code, the symmetries found as
+  the permutations of the 8 cases that keep the 14 half-spaces. Every count of `sym_general.log` matches: full 2,464 kept /
+  3,040 not / 3,040 not completing; linear 4,172 / 1,332 / 1,500 with the 168; label 3,040 of 3,040; one end orbit 2,256;
+  least orbits 840 / 1,624 / 448 / 112 / 16. 18 judgments, including "completes iff kept" under the full group and its
+  refutation under the linear maps. To be rechecked here when it lands.
 - **Restored, not new in kind.** Steps 46 to 48 are the bare-frame instances (no kept actor; "the only invariant weighting
   is uniform"; invariant choices come in pairs), and step 24's turns that do not commute are the bare-frame form of the
   refused step. New: the general law, the step as a way out, the exact cost and weights, and the link counts.
