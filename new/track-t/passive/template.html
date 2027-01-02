@@ -147,6 +147,27 @@ details,footer{font-size:.87em;color:#486173;margin:20px 0}summary{font-weight:b
 <div class="summary" id="pulseRead" aria-live="polite"></div>
 <p>Teal means 2048 and gray means zero. Blank rows are unavailable. Later differences vanish through order 29 at both moduli. The computation uses the unchanged passive links.</p>
 </article>
+<article>
+<small>13 &nbsp; / &nbsp; RATIONAL RESIDUAL AT n = 33</small>
+<h2>When do sixteen inputs separate?</h2>
+<p>Choose a row u and column v from the 16 preparations. The coordinates are readings at order 35. Up to order 34, bin 5 at order two reads 376u + 32v after removing the common factor 2¹⁵. Its negative is in bin 32. The rest vanish at these moduli.</p>
+<label for="lateBits">Precision after division <output id="lateMod"></output></label>
+<input id="lateBits" type="range" min="3" max="7" value="5">
+<div id="lateGrid" style="display:grid;grid-template-columns:repeat(4,1fr)"></div>
+<div class="summary" id="tied" aria-live="polite"></div>
+<p>Teal marks every input with the selected residue. Cell labels give (u,v) and the residue. This finite comparison uses exact modular reduction.</p>
+</article>
+<article>
+<small>14 &nbsp; / &nbsp; COMPLETE-HISTORY PRECISION</small>
+<h2>What can stay hidden forever?</h2>
+<p>The counts concern independent binary directions with a lift whose entire passive record vanishes at the chosen precision. They can be positive even when the exact rational line is proved.</p>
+<label>Odd size <select id="tailN"></select></label>
+<label for="tailBits">Binary digits <output id="tailQ"></output></label>
+<input id="tailBits" type="range" min="7" max="14" value="8">
+<svg id="tailCurve" viewBox="0 0 420 180" role="img" aria-label="Surviving directions at each precision, split into the compulsory cut count and possible extra direction"></svg>
+<div class="summary" id="survive" aria-live="polite"></div>
+<p>Teal counts the cuts forced by the theorem. Rust adds at most one. These values use the ordinary input lattice. Panel 11 divides out the losses of the complete history.</p>
+</article>
 </section>
 <footer>All calculations local · exact counts, no floating-point rank threshold · arena generator units · no change to the sensor or transport</footer>
 </main>
@@ -186,6 +207,29 @@ function pulseTest(){
  $('pulseRead').textContent='Bin 1   /   '+val.join('   ·   ')+'   /   '+left+' possible preparation'+(left===1?'':'s');
 }
 $('pulseK').max=pulse.through;$('pulseK').oninput=pulseTest;$('pulseWord').oninput=pulseTest;$('pulseMod').onchange=pulseTest;pulseTest();
+const readings=/*LATE*/,tailData=/*TAIL*/;
+let chosen=7;
+function late(){
+ const q=+$('lateBits').value,v=readings[q-3],same=v.filter(x=>x===v[chosen]).length;
+ $('lateMod').value='mod '+2**q;
+ $('lateGrid').innerHTML=v.map((x,i)=>'<button style="padding:5px 2px;font-size:.9em" aria-pressed="'+(x===v[chosen])+'">('+(i>>2)+','+(i%4)+')<br><b>'+x+'</b></button>').join('');
+ Array.from($('lateGrid').children).forEach((e,i)=>e.onclick=()=>{chosen=i;late();$('lateGrid').children[i].focus()});
+ $('tied').textContent=new Set(v).size+' distinct residues · '+same+' possible input'+(same===1?'':'s')+' for residue '+v[chosen];
+}
+$('lateBits').oninput=late;late();
+function tails(){
+ const n=+$('tailN').value,q=+$('tailBits').value, a=tailData[n];
+ const H=114/a.filter(x=>x>=7).length;
+ let h='';
+ for(let j=7;j<=14;j++){
+  const u=Math.floor(n/2**(j-4)),v=a.filter(x=>x>=j).length,x=34+50*(j-7);
+  h+='<rect x="'+(x-19)+'" y="4" width="38" height="163" fill="'+(j===q?'#e2ecee':'white')+'"/><rect x="'+(x-13)+'" width="26" height="'+(u*H)+'" y="'+(140-u*H)+'" fill="'+green+'"/><rect x="'+(x-13)+'" width="26" height="'+((v-u)*H)+'" y="'+(140-v*H)+'" fill="'+rust+'"/>'+label(x,132-v*H,v)+label(x,159,j);
+  if(j===q)$('survive').textContent=v+' surviving · '+u+' from cuts + '+(v-u)+' additional';
+ }
+ $('tailCurve').innerHTML=h;$('tailQ').value=q;
+}
+$('tailN').innerHTML=Object.keys(tailData).map(n=>'<option>'+n+'</option>').join('');
+$('tailN').value='129';$('tailN').onchange=tails;$('tailBits').oninput=tails;tails();
 const carries=/*CARRIES*/, prep25=/*PREP25*/;
 function lift(){
  const r=carries.find(r=>r.n===+$('carryN').value),N=r.n*(r.n+1);

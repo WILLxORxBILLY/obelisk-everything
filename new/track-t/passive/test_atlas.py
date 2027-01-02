@@ -66,7 +66,7 @@ with sync_playwright() as pw:
             p.press('#until25','ArrowRight')
     assert 'NaN' not in p.inner_html('main')
     p.click('[data-n="57"]')
-    assert 'Rank between' in p.inner_text('#rank')
+    assert 'Rank 3305 of 3306' in p.inner_text('#rank')
     p.press('#order','End')
     assert 'Rank 3306 of 3306' in p.inner_text('#rank')
     assert '59291' in p.inner_text('#pivots')
@@ -89,6 +89,19 @@ with sync_playwright() as pw:
                 p.press('#pulseK','ArrowRight')
             p.press('#pulseWord','ArrowRight')
     assert not p.evaluate("document.body.innerText.includes('NaN')")
+    p.press('#lateBits','Home')
+    for j in range(5):
+        p.locator('#lateGrid button').nth(j).click()
+        assert str(1<<j)+' distinct residues' in p.inner_text('#tied')
+        assert p.locator('#lateGrid [aria-pressed="true"]').count()==16>>j
+        p.press('#lateBits','ArrowRight')
+    for n in p.locator('#tailN option').all_text_contents():
+        p.select_option('#tailN',n)
+        p.press('#tailBits','Home')
+        for j in range(7,15):
+            count=int(p.inner_text('#survive').split()[0])
+            assert count-int(n)//(1<<(j-4)) in (0,1)
+            p.press('#tailBits','ArrowRight')
     for w in [360,768,1280]:
         p.set_viewport_size({'width':w,'height':900})
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')

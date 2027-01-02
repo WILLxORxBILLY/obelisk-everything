@@ -8,6 +8,8 @@
 
 ## Composite theorem guide
 
+* [TAIL](TAIL.md) proves the number of independent directions hidden at any precision r≥7 on the entire history of an odd grid, up to a single term determined by the given formula. [Precision plate](boundary.pdf) and panels 13–14 of the [atlas](atlas.html) show the native comparison at 33 and the exact tail at 129.
+
 * [BOUNDARY](BOUNDARY.md) recovers all digits of the η by η+1 calculation from a single rational matrix and proves a cubic precision cutoff for deciding either outcome. The finite certificates include all odd sizes through 129 together with previous checks. At 33 rings the early record splits sixteen prepared alternatives into 1, 2, 4, 8 and 16 classes as precision rises. [Native comparison](boundary.obl) and [exact checks](check_boundary.py).
 
 * [SEMIPRIME](SEMIPRIME.md) proves optimal final order n+2 on every odd semiprime by comparing the matched pair after interpolation. [Residual plate](residual.pdf) and [interactive atlas](atlas.html) show what the next digit tests.
@@ -130,6 +132,11 @@ python3 passive/pulse.py
 python3 passive/dyadic.py
 python3 passive/carry.py
 python3 passive/lastbits.py
+python3 passive/boundary.py
+python3 passive/check_boundary.py
+python3 passive/boundary_fixture.py
+python3 passive/tail.py
+lean passive/Boundary.lean
 python3 passive/residue.py
 python3 passive/recovery.py
 python3 passive/period.py

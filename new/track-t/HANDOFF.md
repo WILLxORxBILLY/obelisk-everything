@@ -2,6 +2,8 @@
 
 ## Passive g=0 update
 
+* [TAIL](passive/TAIL.md) proves the full-history high valuation count on odd n≥9. At r≥7, floor(n/2^(r−4)) or one more independent binary directions can lift to complete silence modulo 2^r. Four local cut patterns realize the obligatory part. Normalize away these losses before interpreting the remaining rational matrix. [Plate](passive/boundary.pdf).
+
 * **All higher digits in rational coordinates.** [BOUNDARY](passive/BOUNDARY.md) gives a single rational matrix on the η+1 missing inputs, with all Smith valuations, plus a cubic stopping bound for an actual counterexample. Later derivatives give basis coordinates only. The new certificates complete the odd sizes through 129 in combination with earlier results. The uniform line is open. The 33-ring fixture needs three bits of the reduced residual. No inference about physical noise or entropy follows.
 
 * **All odd semiprimes reach the sharp final order n+2.** [SEMIPRIME](passive/SEMIPRIME.md) derives η₁=0 by square-root interpolation and the single mixed pair. The center term from a cancelled double pole is essential. This settles the endpoint and leaves the multiplicity at n+1 open. No controls.

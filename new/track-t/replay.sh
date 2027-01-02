@@ -35,6 +35,7 @@ python3 passive/check_residual.py
 python3 passive/boundary.py
 python3 passive/check_boundary.py
 python3 passive/boundary_fixture.py
+python3 passive/tail.py
 python3 passive/pulse.py
 python3 passive/dyadic.py
 python3 passive/carry.py "$@"

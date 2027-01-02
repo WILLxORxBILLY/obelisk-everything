@@ -9,6 +9,7 @@ from prefix import prefix as proven
 known={r['n'] for r in json.loads((here/'carry.json').read_text())}
 for r in json.loads((here/'residual.json').read_text()):
     if len(r.get('smith',[]))==r['eta']:known.add(r['n'])
+known.update(r['n'] for r in json.loads((here/'boundary_records.json').read_text()) if len(r['smith'])==r['eta'])
 transfer=json.loads((here/'transfer.json').read_text())
 eta={r['n']:r['defect'] for r in transfer['odd']}
 eta.update({int(p)**2:v for p,v in transfer['prime_squares'].items()})
@@ -98,4 +99,5 @@ def test(n):
 if __name__=='__main__':
     for n in range(3,20):test(n)
     (here/'stairs.json').write_text(json.dumps([data(n) for n in range(3,130)],separators=(',',':'))+'\n')
+    assert all(data(n)['fixed'] for n in range(3,130,2))
     print('residue identity and ranks cross-checked on original hosts through 19')
