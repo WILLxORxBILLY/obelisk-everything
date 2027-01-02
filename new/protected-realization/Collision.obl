@@ -1,0 +1,10 @@
+model Test {
+port [p1,p2]
+compare = [[0,1],[1,0]]
+}
+r = produce(p1,p2)
+word w1 = word("IJ")
+word w2 = enact(w1,w1)
+case bank = [p1,p2,r]
+read h = compare(p1,bank)
+refute covers(h,[1,1,0])
