@@ -2606,6 +2606,16 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   for one, a single point being no thing); in the first count two different links are never one thing.] Questions: to Lincoln, whether
   rings are then nothing in meaning and what lasts of a ring is beside the places; to Pusey and Finster, whether "every two places are
   other because going moves nobody else" stands in their files.
+  **Finster (by hand; `Going.lean`, standard axioms, not pushed):** the line is in no file of Finster's ("It is yours"); 1, 2 and 4 are
+  right; near by are `Ways.even_blocked` and `Unit.all_together`. The strong attack: places and records pull against each other. An act
+  that carries one place to another is a pair {p, q}, and a pair meets at most two things with no place in common (`no_three_sides`), so
+  in a world where every act only goes nothing has three sides and no record can be read; a world that keeps records has an act of four
+  places or more, c = p + a + b + d, which takes p to a + b + d, no place (`goes_to_no_place`) [checked here by hand: B(p, c) = 1, and
+  a + b + d is a place only if four places summed to nothing]; so "either that is a fault of the picture, or the finding: a record is made
+  where someone is nowhere. The text must say which." Also: no near, since all places are alike and one act leads from each to every
+  other ("'where' without 'near'"); and places are odd in the sense of 514, so a place cannot be asked alone, only pairs: "places are names
+  for what the pairs share, like the points in Jordan and Wigner ... 'let places be things' should read 'let places be what the links
+  share'".
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
