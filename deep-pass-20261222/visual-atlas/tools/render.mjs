@@ -156,6 +156,14 @@ try {
         await ctx.close();
       }));
     }
+    if (!only.length || only.includes('places')) { /* where a record card leads: of each view the first, a middle and the last place, and three quotes. The record must stand on the page that opens */
+      const ctx = await b.newContext({ offline: true }), p = await open(ctx, 'claims.html', []), all = await p.evaluate(() => Object.values(ATLAS.claims.records).flatMap((r) => [...r.seen.map(([u]) => [r.id, u]), [r.id, 'islands.html#' + r.id]])), by = {};
+      await ctx.close();
+      for (const t of all) (by[t[1].split('.')[0]] = by[t[1].split('.')[0]] || []).push(t);
+      const some = Object.values(by).flatMap((l) => [0, 0.5, 1].map((f) => l[Math.round(f * (l.length - 1))])).filter((t, i, l) => l.indexOf(t) === i), got = (res.places = []);
+      await pool(some.map(([id, u]) => async () => { const c = await b.newContext({ viewport: { width: 1500, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce', offline: true }), log = [], q = await open(c, u, log); await q.waitForTimeout(350); got.push([id, u, await q.evaluate((i) => document.body.innerText.includes(i), id), log]); await c.close(); }));
+      got.sort((x, y) => (x[1] < y[1] ? -1 : 1));
+    }
     fs.writeFileSync(out, JSON.stringify(res, null, 1));
     console.log('probed', Object.entries(res).map(([k, o]) => k + (o && o.took ? ` ${(o.took / 1000).toFixed(0)} s` : '')).join(', '));
   }

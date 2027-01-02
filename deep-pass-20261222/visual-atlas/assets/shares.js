@@ -233,6 +233,7 @@
   if (SETS.includes(hset || q.get('set'))) S.set = hset || q.get('set');
   select(first, true);
   theme();
+  if (CASES.includes(hid) && innerWidth > 1180 && !still) panel();                                   // who follows a link to an order wants its words and its records
   window.atlasCounts = () => ({ cases: CASES.length, runs: Object.fromEntries(Object.entries(made).map(([k, m]) => [k, m.runs.filter((r) => !r.own).length])), points: Object.fromEntries(Object.entries(made).map(([k, m]) => [k, m.pts.filter((p) => !m.runs[p.k].own).length])), stats: stage.stats() });
   window.atlasReady = Promise.all([document.fonts.ready, lab.ready]).then(() => true);
   window.atlasView = { S, select, look, turn: (a) => { spin.goal = a; turn(a); }, scrub, useSet, follow, made, get, stage, lab, spin, cur, own, T3: () => ({ stage }) };

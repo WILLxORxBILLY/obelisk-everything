@@ -47,7 +47,7 @@ window.PROBES = {
       /* every line of the kind "agrees" says whether its two sides are independent */
       out.agree = C.edges.map((e, i) => [e, i]).filter(([e]) => e.kind === 'agrees').map(([e, i]) => { v.openEdge(i); const s = [...document.querySelectorAll('#drawer section')].find((x) => /independent/.test(x.querySelector('h3').textContent)); return [e.source, e.target, s ? s.querySelector('b').textContent : '']; });
       v.select(null);
-      out.solid = C.nodes.filter((n) => n.solid.length).map((n) => { v.select(n.id); return [n.id, [...document.querySelectorAll('#drawer a[href^="algebra.html#e="]')].map((a) => a.getAttribute('href').slice(15))]; });
+      out.solid = C.nodes.filter((n) => n.solid.length).map((n) => { v.select(n.id); return [n.id, [...document.querySelectorAll('#drawer .links a[href^="algebra.html#e="]')].map((a) => a.getAttribute('href').slice(15))]; });
       v.select(null);
       return out;
     })();

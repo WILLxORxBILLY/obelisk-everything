@@ -21,6 +21,7 @@ Agent-written. Most valuable first. New data from the deep pass always comes bef
 | 11 | Every record on one map: how alike the quotes are, and who had read whom | done |
 | 11a | The join: which supplies were tried together, how each trial came out, and what nobody has tried | done |
 | 11b | A reading path for a newcomer: ten steps, one view each | done |
+| 11c | One record, all its places: each record card leads to every view that shows the record | done |
 | 12 | Corrections: what each later round and audit changed, old text beside new | done |
 | 13 | Print plates for every view | done for all built views |
 
@@ -32,5 +33,4 @@ Agent-written. Most valuable first. New data from the deep pass always comes bef
 - The candidates of 1 January (`candidates-20270101/`): the 24-cell of the contextuality candidate as a 4D solid, and the genuine multi-entropy of Gaussian states as a surface over the covariances, with its zero set and its exact obstructions.
 - Draw your own set of limits: pick points in the tetrahedron, and the page finds an order of acts that keeps coming back to them.
 - The twin boxes as path-traced pictures and as CAD files.
-- One linked selection across all views, so a record lit on the map is lit in the graph.
 - A check that every formula shown is also checked by the exact tool.

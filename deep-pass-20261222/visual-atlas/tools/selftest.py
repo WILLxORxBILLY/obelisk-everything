@@ -93,6 +93,7 @@ FAULTS = [
     ('a bead of the real lap stands at another place', edit('algebra.js', lambda o: o['exhibits']['lap']['points'][9]['at'].__setitem__(1, 6.0)), 'in the middle of its parents'),
     ('a CAD file is older than the geometry', edit('algebra.js', lambda o: o['exhibits']['ring']['groups'][0]['data'][0].__setitem__(0, 1.5)), 'made from the present geometry'),
     ('a condition is dropped from an exhibit', edit('algebra.js', lambda o: o['notes']['ring'].update(conditions=[])), 'names its conditions'),
+    ('a record card forgets a place', edit('claims.js', lambda o: o['records']['R44-21']['seen'].pop()), 'cards whose places differ'),
     ('a trial that does not fit is shown as one that does', edit('join.js', lambda o: next(c for c in o['cases'] if c['id'] == 'refusal').update(out='fits')), 'are those of tools/join_notes.json'),
     ('a trial stands at other obligations without a reason', edit('join.js', lambda o: next(c for c in o['cases'] if c['id'] == 'twobits').update(sets=['O1', 'O4'])), 'stands at the obligations that its record names'),
     ('a sentence of the deep pass is changed in the join', edit('join.js', lambda o: o['cases'][5].update(words=o['cases'][5]['words'] + ' always')), 'does not stand word for word'),

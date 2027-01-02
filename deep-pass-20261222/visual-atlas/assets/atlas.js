@@ -168,6 +168,14 @@
   A.inline = (s) => s.split(/(\*\*[^*]+\*\*|\*[^*]+\*|doi 10\.\S+?(?=[);,]*(?:\s|$)))/).filter(Boolean).map((t) => (t.startsWith('**') ? h('b', {}, t.slice(2, -2)) : t.startsWith('*') && t.length > 2 ? h('i', {}, t.slice(1, -1)) : t.startsWith('doi 10.') ? h('a', { href: 'https://doi.org/' + t.slice(4), target: '_blank', rel: 'noopener' }, t) : t.replace(/\$/g, '')));
   /* what is published elsewhere, from section 8 of the joint audit. Shown with every claim that cites a record of that row */
   A.novelty = (ids) => { const rows = ((D.claims && D.claims.novelty) || []).filter((r) => r.cites.some((i) => ids.includes(i))); return rows.length ? A.section('Nearest published work', rows.map((r) => h('div', { class: 'edit' }, h('p', { class: 'note' }, A.inline(r.same)), h('details', { class: 'rec' }, h('summary', {}, 'What was compared, and with which works'), h('dl', {}, h('dt', {}, 'Lane result'), h('dd', {}, A.inline(r.result)), h('dt', {}, 'Published'), h('dd', {}, A.inline(r.nearest)))), h('p', { class: 'src mono', style: 'font-size:11px;color:var(--ink-2)' }, r.at))), h('p', { class: 'note' }, 'This comparison is a reading by the joint audit. Nobody has reviewed it.')) : null; };
+  /* where else the atlas shows this record. The place where the reader is now is left out */
+  A.seen = function (r) {
+    const me = location.pathname.split('/').pop() || 'index.html', now = decodeURIComponent(location.hash), l = (r.seen || []).filter(([u]) => { const [p, h1] = u.split('#'); return !(p === me && (!h1 || now.endsWith(h1))); }), quote = /^[RM]/.test(r.id) && me !== 'islands.html' ? [[`islands.html#${r.id}`, 'Quotes', 'which quotes are like it']] : [], all = [...l, ...quote], MAX = 5;
+    if (!all.length) return null;
+    const link = ([u, v, t]) => h('li', {}, h('a', { href: u }, h('b', {}, v), ' ', t)), ul = h('ul', { class: 'seen', 'aria-label': `Where else ${r.id} is shown` }, all.slice(0, MAX).map(link));
+    if (all.length > MAX) { const b = h('li', {}, h('button', { class: 'disclose', onclick: () => b.replaceWith(...all.slice(MAX).map(link)) }, `${all.length - MAX} more places`)); ul.append(b); }
+    return ul;
+  };
   A.recordCard = function (r, opt) {
     opt = opt || {};
     const s = r.src, where = [];
@@ -178,7 +186,7 @@
       h('div', { class: 'top' }, h('b', {}, r.id), h('span', {}, A.roundName(r.round)), h('span', {}, r.lane), r.role ? h('span', {}, 'role: ' + r.role) : ''),
       h('blockquote', {}, r.claim),
       A.texIn(r.claim).length ? A.formula(A.texIn(r.claim), 'the formulas in this quote, typeset') : null,
-      h('div', { class: 'src' }, where),
+      h('div', { class: 'src' }, where), A.seen(r),
       h('details', opt.open ? { open: true } : {}, h('summary', {}, 'Proof status, premises and the reader\u2019s view'),
         h('dl', {}, row('Status, as the source gives it', r.status), row('Rests on', r.rests_on), row('The reader\u2019s view (a reading, not the source)', r.assessment), row('Bears on', r.link), row('Kind of record', r.kind + (r.obligations && r.obligations.length ? ', ' + r.obligations.join(', ') : '')), row('Record kept at', r.at))));
   };

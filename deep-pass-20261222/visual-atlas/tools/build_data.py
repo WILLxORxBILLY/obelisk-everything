@@ -342,7 +342,8 @@ def build_claims(recs, rnds):
     if os.path.exists(os.path.join(ATLAS, 'RESULTS.md')):
         want |= set(re.findall(r'\b(?:R\d+|M)-\d+\b', read(os.path.join(ATLAS, 'RESULTS.md'))))
     rmap = {r['id']: r for r in recs}
-    cited = {i: rmap[i] for i in sorted(want) if i in rmap}
+    at = places(nodes)
+    cited = {i: dict(rmap[i], seen=at.get(i, [])) for i in sorted(want) if i in rmap}
     finds = {}
     adir = os.path.join(DEEP, 'audit-20261228')
     for f in sorted(os.listdir(adir)):
@@ -354,6 +355,41 @@ def build_claims(recs, rnds):
                         finds[r['id']] = dict(id=r['id'], severity=r['severity'], section=r.get('section') or r.get('location') or '', claim=r['claim'], problem=r['problem'], fix=r['fix'], at='%s:%d' % (rel(os.path.join(adir, f)), i))
     missing = sorted(w for w in want if w not in cited and w not in finds)
     return dict(title=dag['title'], obligations=dag['obligations'], status=status, checks=checks, verdict=verdict, verdict_at='%s:%d' % (rel(os.path.join(AUDIT, 'AUDIT.md')), vline), verdict_short='Under the existing primitives none of the four obligations is forced', evidence=evidence, open=open_line, novelty=novelty, nodes=nodes, edges=edges, releases=releases, replies=[dict(r, group=k) for k in replies for r in dag[k]], history=hist, records=cited, findings=finds, unresolved=missing)
+
+
+def places(nodes):
+    """where the atlas shows a record: {record id: [[link, view, what stands there], ...]}, in the order of the views"""
+    P = defaultdict(list)
+
+    def put(ids, *where):
+        for i in OrderedDict.fromkeys(ids):
+            if list(where) not in P[i]:
+                P[i].append(list(where))
+    note = lambda f: jload(os.path.join(HERE, f + '_notes.json'))
+    for n in nodes:
+        put(n['cites'], 'claims.html#n=' + n['id'], 'Claims', n['short'] or n['label'])
+    for o, n in note('twins').items():
+        if re.fullmatch(r'O\d', o):
+            put(n['cites'] + [i for a in n['adds'] for i in a['cites']], 'twins.html#' + o, 'Twins', 'the two worlds of ' + o)
+    for k, n in note('shares').items():
+        if isinstance(n, dict) and 'cites' in n:
+            put(n['cites'] + (n.get('control') or {}).get('cites', []), 'shares.html#' + k, 'Shares', n['nav'].lower())
+    J = note('join')
+    for c in J['cases']:
+        put(c['records'], 'join.html#t=' + c['id'], 'Join', c['name'])
+    for c in J['likes'] + J['facts']:
+        put(c['records'], 'join.html', 'Join', 'beside the trials')
+    for k, n in note('algebra')['exhibits'].items():
+        put(n['cites'], 'algebra.html#e=' + k, 'Algebra', n['name'])
+    here = None
+    for l in read(os.path.join(ATLAS, 'RESULTS.md')).splitlines():
+        m = re.match(r'#+ \**(Definition|Theorem|Proposition|Lemma|Corollary|Example) (\d+)', l)
+        here = m and (m[1].lower() + '-' + m[2], m[1] + ' ' + m[2]) or (None if l.startswith('#') else here)
+        put(re.findall(r'\b(?:R\d+|M)-\d+\b', l), *(('results.html#' + here[0], 'Results', here[1]) if here else ('results.html', 'Results', 'the text')))
+    for l in P.values():
+        if any(w[0].startswith('results.html#') for w in l):                # the statement itself is the better place
+            l[:] = [w for w in l if w[0] != 'results.html']
+    return P
 
 
 def primitives():

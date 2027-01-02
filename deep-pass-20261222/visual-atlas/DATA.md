@@ -47,7 +47,7 @@ The claim graph of the joint audit, with its records, its history and the audits
 | `releases` | list, 15 entries | The releases of other lanes that the audit took in |
 | `replies` | list, 115 entries | The replies of other lanes, each with its quote |
 | `history` | map, 4 entries | Every committed edition of dag.json, and what changed from one to the next |
-| `records` | map, 375 entries | The reader records that claims cite, in full |
+| `records` | map, 375 entries | The reader records that claims and other views cite, in full, each with the places where the atlas shows it |
 | `findings` | map, 13 entries | The audit findings that touch a claim |
 | `unresolved` | list, 0 entries | Sources of dag.json that no record answers to. It must be empty |
 

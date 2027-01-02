@@ -2,6 +2,10 @@
 
 Agent-written. Newest first.
 
+## 23. One record, all its places
+- **Every record card now says where else the atlas shows that record:** in which claims, which twin worlds, which trial of the join, which solid object, which statement of the results, and among which quotes. One click leads there, in the right state. So the views are one net now, and a record can be followed through all of them.
+- The places are worked out from the same reviewed texts that the views are built from. A check works them out again, looks for dead ends, and follows a part of the links in every view to see that the record really stands there.
+
 ## 22. A reading path for a newcomer
 - **[Ten steps through the atlas](index.html?tour=1).** One view and a few sentences for each step: the two primitives, the four questions, the verdict, what the marks cannot show, a real lap, the shares, the trials to join the supplies, the side question with an exact answer, who had read whom, and what was corrected. A strip under the bar holds the words and the way to the next step. It covers nothing, and one click ends it.
 - Each step opens its view in the right state. The numbers in the words are counted from the data of the page. A check follows every link, as on a phone, and reads what the page then shows.

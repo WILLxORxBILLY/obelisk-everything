@@ -588,6 +588,40 @@ def shares_checks():
     same('shares.svg: bars, exact and at least', [len(re.findall(r'data-part=', t)), len(re.findall(r'data-least=', t))], [36, 10])
 
 
+def places_checks():
+    """where else a record is shown: worked out again from the reviewed texts, and every link has an end"""
+    say()
+    say('4d3. Where the atlas shows a record')
+    X, want = read_js('claims.js'), {}
+    add = lambda i, u: want.setdefault(i, set()).add(u)
+    note = lambda f: jload(os.path.join(HERE, f + '_notes.json'))
+    for n in X['nodes']:
+        for i in n['cites']:
+            add(i, 'claims.html#n=' + n['id'])
+    for f, page in (('twins', 'twins.html#'), ('shares', 'shares.html#')):
+        for k, n in note(f).items():
+            if isinstance(n, dict) and k in (('O1', 'O2', 'O3', 'O4') if f == 'twins' else read_js('shares.js')['notes']):
+                for i in re.findall(r'"((?:R\d+|M)-\d+)"', json.dumps(n)):
+                    add(i, page + k)
+    for k, n in note('algebra')['exhibits'].items():
+        for i in n['cites']:
+            add(i, 'algebra.html#e=' + k)
+    J = read_js('join.js')
+    for c in J['cases'] + J['likes'] + J['facts']:
+        for i in c['records']:
+            add(i, 'join.html' + ('#t=' + c['id'] if 'id' in c else ''))
+    text = read(os.path.join(ATLAS, 'RESULTS.md'))
+    for i in set(re.findall(r'\b(?:R\d+|M)-\d+\b', text)):
+        want.setdefault(i, set())
+    got = {i: {s[0] for s in r['seen'] if not s[0].startswith('results')} for i, r in X['records'].items()}
+    same('records: cards whose places differ from what the reviewed texts cite', sorted(i for i in X['records'] if got[i] != want.get(i, set())), [])
+    ids = {'claims': {n['id'] for n in X['nodes']}, 'twins': {'O1', 'O2', 'O3', 'O4'}, 'shares': set(read_js('shares.js')['notes']), 'algebra': set(read_js('algebra.js')['exhibits']), 'join': {c['id'] for c in J['cases']}, 'results': {b['id'] for s in read_js('results.js')['doc'] for b in s['blocks'] if b.get('id')}}
+    dead = sorted({s[0] for r in X['records'].values() for s in r['seen'] if '#' in s[0] and re.sub('^.*?=', '', s[0].split('#')[1]) not in ids[s[0].split('.')[0]]})
+    ok('records: every place on a card exists', not dead, dead or '%d places on %d cards' % (sum(len(r['seen']) for r in X['records'].values()), len(X['records'])))
+    inres = {i for i, r in X['records'].items() if any(s[0].startswith('results') for s in r['seen'])}
+    same('records: cards that lead to the results page, and records that RESULTS.md cites', sorted(inres), sorted(i for i in set(re.findall(r'\b(?:R\d+|M)-\d+\b', text)) if i in X['records']))
+
+
 def join_checks():
     """the trials of the join: every sentence of the deep pass where it stands, every record, the list complete, and what the headline says"""
     say()
@@ -1008,6 +1042,8 @@ def page_checks(dag):
     os.unlink(out)
     meta = read_js('meta.js')
     tour_check(P.pop('tour'))
+    G = P.pop('places')
+    ok('records: a place that a record card names really shows that record', len(G) >= 18 and all(g[2] and not g[3] for g in G), [g for g in G if not g[2] or g[3]] or '%d links followed, in %d views' % (len(G), len({g[1].split('.')[0] for g in G})))
     for v, p in P.items():
         ok('%s: no error, no warning, no network request' % p['page'], not p['log'], '; '.join(p['log'])[:400] or 'ready in %.1f s with software rendering' % (p['ms'] / 1000))
         q = p['phone']
@@ -1808,7 +1844,7 @@ def main():
     if os.environ.get('ATLAS_READS'):
         sys.addaudithook(watch)
     dag = part(data_checks)
-    for f in (headline_checks, encoding_checks, algebra_checks, twins_checks, shares_checks, join_checks, lanes_checks, results_checks, gaussian_checks, figure3_check, figure4_check, papers_checks, islands_checks,
+    for f in (headline_checks, encoding_checks, algebra_checks, twins_checks, shares_checks, join_checks, places_checks, lanes_checks, results_checks, gaussian_checks, figure3_check, figure4_check, papers_checks, islands_checks,
               corrections_checks, pictures_check, print_check, words_check):
         part(f)
     if '--quick' not in sys.argv:
