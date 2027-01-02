@@ -1,0 +1,155 @@
+{
+ "steps": [
+  [
+   0,
+   1,
+   3,
+   2
+  ],
+  [
+   0,
+   3,
+   2,
+   1
+  ]
+ ],
+ "classes": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "continuations": [
+  {
+   "word": "",
+   "map": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "word": "P",
+   "map": [
+    0,
+    1,
+    3,
+    2
+   ]
+  },
+  {
+   "word": "Q",
+   "map": [
+    0,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "word": "PQ",
+   "map": [
+    0,
+    3,
+    1,
+    2
+   ]
+  },
+  {
+   "word": "QP",
+   "map": [
+    0,
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "word": "PQP",
+   "map": [
+    0,
+    2,
+    1,
+    3
+   ]
+  }
+ ],
+ "prior_hits": [
+  0,
+  2,
+  null
+ ],
+ "core_request": {
+  "op": "finite",
+  "input": {
+   "records": [
+    0,
+    0,
+    0
+   ],
+   "targets": [
+    0,
+    1,
+    0
+   ],
+   "probes": [
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0
+    ]
+   ]
+  }
+ },
+ "core_result": {
+  "current": {
+   "collision": [
+    0,
+    1
+   ]
+  },
+  "record_ids": [
+   0,
+   0,
+   0
+  ],
+  "repair": {
+   "decoder": {
+    "domain": 3,
+    "nodes": [
+     [
+      0,
+      1,
+      0
+     ]
+    ],
+    "roots": [
+     2
+    ]
+   },
+   "minimum": 2,
+   "optimal_count": 1,
+   "probes": [
+    0,
+    1
+   ],
+   "record_ids": [
+    0,
+    1,
+    2
+   ],
+   "sufficient": true
+  },
+  "target_ids": [
+   0,
+   1,
+   0
+  ]
+ }
+}

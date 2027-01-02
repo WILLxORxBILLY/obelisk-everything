@@ -1,0 +1,26 @@
+model Pasts { port [P,Q] compare = [2,1] }
+line pair = line(P,Q)
+case ends = [Q,turn(P,turn(P,Q)),Q]
+case cutf0 = [Q,turn(P,turn(P,Q)),Q]
+read f0 = change(compare(P,cutf0),compare(Q,cutf0))
+case cutf1 = [turn(P,Q),turn(P,turn(P,turn(P,Q))),turn(P,Q)]
+read f1 = change(compare(P,cutf1),compare(Q,cutf1))
+case cutf2 = [turn(Q,Q),turn(Q,turn(P,turn(P,Q))),turn(Q,Q)]
+read f2 = change(compare(P,cutf2),compare(Q,cutf2))
+case cutf3 = [turn(Q,turn(P,Q)),turn(Q,turn(P,turn(P,turn(P,Q)))),turn(Q,turn(P,Q))]
+read f3 = change(compare(P,cutf3),compare(Q,cutf3))
+case cutf4 = [turn(P,turn(Q,Q)),turn(P,turn(Q,turn(P,turn(P,Q)))),turn(P,turn(Q,Q))]
+read f4 = change(compare(P,cutf4),compare(Q,cutf4))
+case cutf5 = [turn(P,turn(Q,turn(P,Q))),turn(P,turn(Q,turn(P,turn(P,turn(P,Q))))),turn(P,turn(Q,turn(P,Q)))]
+read f5 = change(compare(P,cutf5),compare(Q,cutf5))
+read acted = [0,1,1]
+read bounded = [1,1,0]
+read began = [0,1,0]
+refute covers([f0,f1,f2,f3,f4,f5],acted)
+refute covers([f0,f1,f2,f3,f4,f5],bounded)
+refute covers([f0,f1,f2,f3,f4,f5],began)
+refute covers([acted],began)
+refute covers([bounded],began)
+prove derive([acted,bounded],began)
+refute force(acted,1,began,1)
+refute force(bounded,1,began,1)
