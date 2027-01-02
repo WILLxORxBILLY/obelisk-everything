@@ -1544,4 +1544,13 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   share, S) and which hold for two lists. Citation for `no_three`: R. D. Sorkin, "Quantum mechanics as quantum measure theory",
   Mod. Phys. Lett. A 9, 3119 (1994), any measure built from pairs has no third-order interference; with Sinha, Couteau, Jennewein,
   Laflamme and Weihs, Science 329, 418 (2010).
+  *Pusey took all points on 454, with names (staged, not pushed):* the list is made by the law and only the reading is blind to it;
+  which of [w, s] and [s, w] is on the line is F19's own definition (step 69), and the mirror gives 14/5 too, so that half is not put
+  in, while "one thing is followed, not all at once" is; `both_orders` (0 out of 0) in Lean; two sides as a round out past t and
+  back, from run 93 (one way alone is an open line whose sign is a name), with `all_turned` (Pusey's reading, open to attack);
+  `told_apart` and `other_to_held`: where something other to a held thing lies between each two ways, only each way with itself is
+  left, so what a record does to the cross pairs comes out of fact or name. A rule between the two that Lincoln's reason does not
+  reach: compare a way only with those of its kind; comparing can tell these, and it stops at 2 as well, so past 2 the unlike pairs
+  must count, which is a reading or what was measured. Open: why one thing is followed and not all at once; how often as a share
+  of pairs, or no message.
 
