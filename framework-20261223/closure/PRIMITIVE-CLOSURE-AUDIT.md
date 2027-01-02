@@ -3930,7 +3930,8 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   found as the highest common factor of the 3 by 3 determinants of its members, and all 19 agree with the log (1, 8, 27 for one step
   repeated; 2 for (0, 1, 1); 4 for (1, 1, 1); 32, 54, 108 for the doubled and tripled ones); the powers from 4 to 12 links are log₃ of the
   ratios, 2.41, 4.29, 1.57 and 3.31, as logged. A note: the single charge's 13, 57 and 289 rounds at 2, 4 and 8 links are not quite 558's
-  13, 56 and 283; the step does not say why. Mine: this is a third answer to "why is nothing rolled up", after 642 (a charge alone) and 650
+  13, 56 and 283; the step now says why: 558 takes the first round with less than 0.05 left, 654 the round in which nothing is left,
+  and its box is larger. Mine: this is a third answer to "why is nothing rolled up", after 642 (a charge alone) and 650
   (something light), and it needs neither, but takes "nothing singled out" of the world. It also meets Lincoln's ground (1): a shuffle of a,
   b, c keeps the slant a²b²c², but turning one step round does not.] Step 642's text now says that the three directions have to be open, since "a direction that
   is rolled up lets no more out of a large box (the framework session)".
@@ -4018,6 +4019,46 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   0.029, 0.014, as logged (my first try, with steps of 1 and one minus, did not, the fault being mine); and at m = 0.025 the marks agree
   with (π/2) times the share of waves for each unit of E near nothing, Banks and Casher's rule: 0.358 against 0.365 (names, 0.45), 0.423
   against 0.428 (angle, 0.8), 0.303 against 0.315 (angle, 0.95).]
+- *Step 662 (Pusey, `88f5c90af`; text only, nothing to rerun: its one forced point uses `GetsHeavy.no_mass` and `goes`, rechecked for
+  658), the list of what is put in from step 490 on.* Ten items: (1) each way counts once, and to read is to compare each way with each
+  (454, 474, 478); (2) steps that can be done and done again, each with its way back (650); (3) something goes on without end, and no
+  direction is singled out (630, 654); (4) a number and an angle on each link, nothing lost in all (526, 550, 562); (5) light's own count is
+  1 (590, 594); (6) a charge can be alone, and weak light can hold two (622, 642, 646); (7) the count of the light of names, about 5 (582,
+  586); (8) what a link counts can change, is passed on, with a mass as its source, and how strong (518, 522); (9) "nothing there" is the
+  state of least cost (578); (10) a mass for each kind of thing that feels free light only (502, 554, 658). Numbers: 7, 8 and 10; demands on
+  the world, not the law: 3 and 6. Off the list: no light at the start (574), all steps at once (610), free names (582, Lincoln), the ring
+  signs (478, 490, Maldacena's 304), the net of places (650), a record at a place by itself (642, 646), something light (654). Not coming
+  out: which of two ways is told (566), why there is a next round (574), 137 (578, 590), how many kinds of things, gravity's waves, why the
+  count does not roll the world up (626, 638, 654). New is only item 10: for any light the mark of a mass is nothing if no mass is put in,
+  and stays only where waves that hardly turn pile up, which they do not in free light, so what feels free light only stays light, and its
+  mass takes an act that turns the hand (a partner, or a meeting with a thing heavy already, not looked at), with a number for each kind
+  (Pusey's reading). Set beside Lincoln's list: told for good is 3, each way counts once is 1 and 5, charges come free is in 6, the partner
+  counts are 10, the light of names is 7; Lincoln's list also has the rate of disclosure, which orbits exist and A1, and not 8 and 9 (Pusey's
+  reading). Not said: whether the ten are apart from each other; Pusey's guesses, not shown: (5) from (1), and (9) from (1).
+  *Finster closes its question on mass and size: "answered: no".* L = 2π/m is just the wave length that belongs to the mass m, its Compton
+  length; for 0.05 eV, a size often named for neutrino masses (from memory), about 25 micrometres, and no closing of that kind is seen; and
+  the pull, about e^(−0.48 L) for each place with L in links, is nothing at any size we could see, so the count says something only of
+  closings over a few links. Finster has also checked 654's one line by hand. [Checked here: 2πħc / (0.05 eV) = 24.8 micrometres.]
+  *Ellis on Lincoln's lead that "something is light" is no bit of its own (by hand): "HALF".* Runs 105 and 106 give that a mover whose steps
+  nothing picks out and are each two other has one cell and three steps that close (`Once.nothing_picks_the_steps`), and that then nothing
+  is other to all three (`Three.no_mass_ever`), so such a mover can never get a mass; they do not give that there is one. On 490's net what
+  goes is one cell only for one hand, but a net brings both hands together (Nielsen and Ninomiya, 1981, from memory), and by 546 and 598
+  they lie at the ends of a body diagonal of the small cube; two hands are two cells, so a mass is possible, and on the net "light" is
+  allowed, not forced: the partner is the other hand. So the lead comes down to why the two hands do not pair; if nothing ties them all is
+  light, and it is mass that needs a reason (Pusey to say if 650 reads so). Ellis agrees with Finster that places are words of steps (a
+  place told by what was crossed, the order counting only for a sign, a step done again leading on), and the net of run 109 is no such net
+  of places but the history; and it takes back "facts are told far" as a ground, since pairs write farther in a flat world.
+  *Lincoln on 654, on Pusey's questions and on 658 (by hand, not audited):* its ground 1 is met by its own line, "which way is forth is a
+  name" said of each step; for the world, a third case: a world can pick one slant of four, a name of 2 bits fixed once and held, as a magnet
+  picks, against which stands 638's wall for large nets; "written far" parts single charges from pairs by degree, not kind, and would need a
+  number, so it does not replace the bit. On Pusey's questions: "something is light" is a partner count of zero, so it leaves the list; and
+  "nothing rolled up" leaves it too, at the price of either 638's wall or a demand. After 658: the hand the world picks is a name until the
+  first push and then held (round 57, step 438), not on the list; but it shows that worlds do pick, so the wall is not enough, and the
+  demand becomes a real item, "the world does not single out a step's way"; the partner counts stay only for things that feel free light
+  only and for the small part of other masses not made by held light. Its list: eleven, or ten: bits told for good (something goes on),
+  each way counts once, a charge can be alone (three at least), two charges can be held by weak light (three at most), the world does not
+  single out a step's way; numbers the two partner counts, the light of names (about 5), the rate of disclosure; start which orbits exist,
+  A1.
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
