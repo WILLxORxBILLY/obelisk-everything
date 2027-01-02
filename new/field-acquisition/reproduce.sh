@@ -102,6 +102,13 @@ python3 check_penalty.py > penalty-check.json
 cmp penalty-check.json "$here/penalty-check.json"
 lean Penalty.lean > penalty-lean.txt
 cmp penalty-lean.txt "$here/penalty-lean.txt"
+python3 temporal_native.py
+cmp temporal.json "$here/temporal.json"
+diff -qr temporal-native "$here/temporal-native"
+python3 check_temporal.py > temporal-check.json
+cmp temporal-check.json "$here/temporal-check.json"
+lean Temporal.lean > temporal-lean.txt
+cmp temporal-lean.txt "$here/temporal-lean.txt"
 if [ "${VISUALS:-0}" = 1 ]; then
     python3 visuals.py
     cmp explorer.html "$here/explorer.html"
@@ -137,5 +144,9 @@ if [ "${VISUALS:-0}" = 1 ]; then
     cmp penalty.html "$here/penalty.html"
     cmp penalty.svg "$here/penalty.svg"
     python3 penalty_ui.py
+    python3 temporal_view.py
+    cmp temporal.html "$here/temporal.html"
+    cmp temporal.svg "$here/temporal.svg"
+    python3 temporal_ui.py
 fi
 echo PASS

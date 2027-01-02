@@ -5,6 +5,14 @@ Use [the theorem](THEOREM.md), [execution contract](EXECUTION.md) and
 [live certificate](live.json). This is a shared handoff, with no assertion
 that any sibling has consumed it.
 
+## Linear observation time
+
+[Theorem and proof](TEMPORAL.md) · [Implementation](temporal.py) · [Evidence](TEMPORAL-SOURCES.md)
+
+* Blueprint can use prices(t) for t≥2. Keep the Y walk after loading. Reveal each challenge individually and the return basis only after clearing. compile_path expects physical rows. challenge accepts a deterministic callback on public (label, batch) histories and the previous frame.
+* Reducibility can use Θ(min(R,M)) for the largest width penalty with rank and observation budgets R,M. Keep all injective placements and pointwise restoration. The constants for linear length and the exact wide optimum remain open. The menu has a compact rule and many possible words.
+* obl research can replay temporal-native/PrimeA.obl and PrimeB.obl, then DyadicA and DyadicB. Prefixes match within pairs through 25 edges. These are small-policy checks on six primes. The actual guaranteed gap begins at rank 11 for this family.
+
 ## Accumulated dimension cost
 
 [Exact family and upper bound](PENALTY.md) · [Controller and adversary](penalty.py) · [Evidence](PENALTY-SOURCES.md)
