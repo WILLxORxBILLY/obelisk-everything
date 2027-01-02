@@ -1,0 +1,10 @@
+1. 1 direction(s) : gain by m is 0.618 m^2 at first, with m = 0.1, 0.03, 0.01 : [0.6101, 0.6173, 0.618] ; best m when the cost is this part of it [(0.5, 0.662), (0.8, 0.315), (0.9, 0.208), (0.95, 0.143), (0.99, 0.062), (1.01, 0.0)] ; for m = 0.01 the cost must be 0.999871 of it
+1. 2 direction(s) : gain by m is 0.3216 m^2 at first, with m = 0.1, 0.03, 0.01 : [0.3192, 0.3214, 0.3216] ; best m when the cost is this part of it [(0.5, 0.92), (0.8, 0.425), (0.9, 0.275), (0.95, 0.188), (0.99, 0.083), (1.01, 0.0)] ; for m = 0.01 the cost must be 0.999925 of it
+1. 3 direction(s) : gain by m is 0.2028 m^2 at first, with m = 0.1, 0.03, 0.01 : [0.2019, 0.2027, 0.2028] ; best m when the cost is this part of it [(0.5, 1.0), (0.8, 0.552), (0.9, 0.357), (0.95, 0.242), (0.99, 0.105), (1.01, 0.0)] ; for m = 0.01 the cost must be 0.999954 of it
+1. 1 direction(s), for the mean of E in place of the number of ways : gain over m^2 for m = 0.1, 0.03, 0.01 : [2.036, 2.797, 3.496]
+1. 3 direction(s), for the mean of E in place of the number of ways : gain over m^2 for m = 0.1, 0.03, 0.01 : [0.51, 0.512, 0.513]
+2. 1 direction(s), m = 0.01 at first, by (count of each link at first, (round, m)) [(1, [(10, 0.4438), (100, 0.9445), (1000, 0.9945), (10000, 0.9995)]), (10, [(10, 0.2672), (100, 0.819), (1000, 0.9788), (10000, 0.9979)])]
+2. 3 direction(s), m = 0.01 at first, by (count of each link at first, (round, m)) [(1, [(10, 0.0371), (100, 0.6142), (1000, 0.9805), (10000, 0.9983)]), (10, [(10, 0.0134), (100, 0.065), (1000, 0.7484), (10000, 0.9865)])]
+3. 1 direction(s) : (count of each link, by which power of the count it acts more often) [(1, 3.236), (3, 7.083), (10, 21.024), (100, 199.693)]
+3. 2 direction(s) : (count of each link, by which power of the count it acts more often) [(1, 2.725), (3, 3.75), (10, 5.165), (100, 8.002)]
+3. 3 direction(s) : (count of each link, by which power of the count it acts more often) [(1, 2.467), (3, 2.772), (10, 2.943), (100, 3.004)]

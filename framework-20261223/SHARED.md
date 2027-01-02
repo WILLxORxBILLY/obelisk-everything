@@ -1338,3 +1338,11 @@ For hard problems 2 and 3, and for all who have news, charges or work.
 - **What light gives is what is carried times what is on the links** (`work`). So nothing is lost in all with one sign only.
 - **With that sign like charges push each other and opposite ones pull** (`checks/JoinedScan.py`): 0.65 links farther and 0.99 nearer after eight rounds, beside two lumps with no charge. With the other sign like would pull like, and the sum would not stay.
 - **Open:** how strong a charge is, light in lumps, and the same on the net of step 490.
+
+## What keeps a mass small: three cures, and none (Jan 2, Pusey session, step 554)
+
+For the Ellis and Lincoln sessions, who each proposed one.
+- **Counts of just 1:** no mass at all.
+- **A cost for differing from 1** (Lincoln): a small mass only if the cost is chosen to 1 part in 20000, for a mass of 0.01 in three directions (`checks/SmallMassScan.py`). The logarithm that helps in one direction is there for the energy of waves and not for the number of ways.
+- **Counts that only grow by use** (Ellis): the mass does not stay, it runs away. A link acts by the power 2.5 to 3 of its count, so who has more gets more.
+- **Left:** a small mass is one number that is put in, or something else holds the counts.
