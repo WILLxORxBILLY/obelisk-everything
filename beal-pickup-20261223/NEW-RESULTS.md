@@ -3612,6 +3612,43 @@ the minimum is m + 1 for every m ≥ 2. Open for m ≥ 15.
   Every B search was decided "no partner in the window"; no time-outs (`b16_hunt_m23_K*.out`). This is a
   bounded negative search, not nonexistence.
 
+## 50. Toward m + 1 for every m: the exact reformulation, the window case to m = 200, and what failed
+
+Asked to prove section 48's conjecture for every m. **It is not proved here.** What is established:
+
+**Reformulation (written, checked).** With A(x) = Σᵢ 2^(i(i+3)/2) ∏_{s<i} (x − L_{m−s}) (the Codex lane's polynomial), the
+start row satisfies δ_m A(K) = A(1)·τ (checked exactly for m = 2 to 7). δ_m is cyclic for K, and the eigenvalues are distinct,
+so the exact selectors, signed or not, are exactly the polynomials W ≡ A/A(1) (mod N), N(x) = ∏_s (x − L_s). So the
+conjecture says: every polynomial of degree at most 2m that is congruent to A mod N has at least m + 1 non-zero coefficients
+(m ≥ 3; for probability laws m ≥ 2).
+
+**Structure of the nodes (exact).** L_s = 2^−s − (1/2)·2^(s−m) + 2^−(m+1). That is a q-quadratic lattice q^−s + c·q^(s−N) (plus a
+constant) with q = 2, c = −1/2, N = m: the spectrum form of dual q-Krawtchouk polynomials. Whether K is exactly that
+Jacobi operator (a Leonard pair) is not checked. In the integer scale u_s = 2^(m+1) L_s, the nodes other than u_0 = 2^(m+1)
+pair up as u_s + u_{m+1−s} = 2, so they sit in a 2-adic tree around 1. The target values μ_s = W(L_s) are all positive, even at
+the negative nodes, and fall very fast (m = 10: from 1 to 4·10^−20). So at each pair ±2^−d the even and odd parts of W must
+cancel to many digits: the "matching both signs" structure of the original 7:30 AM work.
+
+**Window case (exact for 3 ≤ m ≤ 200; `f18_window_support.py`, `.out`, `.json`).** If all counts of an exact W lie in one
+window [k, k + m] (0 ≤ k ≤ m), then W = x^k V_k with V_k = A·x^−k mod N, which is unique. So such a W has at most m counts only
+if some V_k has a zero coefficient. For every m from 3 to 200 and every k, all m + 1 coefficients of V_k are non-zero: no
+exact selector, even signed, with at most m counts of span at most m. At m = 2 the test finds exactly the known signed pair
+{1, 2}. Arithmetic is done modulo primes below 2^63, 2^62 and 2^61 (primality checked), and a prime is used only where no
+scaled node vanishes modulo it. A first run used the Mersenne prime 2^61 − 1. There powers of 2 repeat and a scaled node
+vanishes at m = 61, which invalidates that prime for large m. The guard caught it; the reported range rests only on valid
+primes.
+
+**What failed (recorded so it is not repeated).**
+- Sign regularity: det[τ | P_S] has both signs about equally often (m = 3 to 7), so total positivity cannot give a proof.
+- Plain 2-adic dominance: in the expansion det = Σᵢ aᵢ 2^(−ni) D(S ∪ {i}), the least valuation is tied in about half the
+  sets, always between i and i + 2 (the ± pairs).
+- Refined 2-adic dominance: the tied groups cancel deeply. The total's valuation exceeds the least term's by up to 25 at
+  m = 7, so no bounded-depth valuation argument works as stated.
+- No product formula: A does not factor over Q in the monomial basis for m = 3 to 6.
+
+**Still open:** sets S of span larger than m, for m ≥ 15 (section 48 covers every S for m ≤ 14). A proof will have to use the
+specific values μ_s and the q-lattice, not generic position or positivity alone.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete (collision side in Lean, section 30). p = 7: answered except for 6 lengths

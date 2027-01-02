@@ -22,6 +22,7 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 - `b16_lattice_general.py`, `b16_scan_general.py`, `b16_p7_general.json`, `b16_p7_state.json`, `b16_local7.py`, `lean/Collision37.lean`, `lean/B16SevenAll.lean`: pairs that are not symmetric; p = 7 down to 17 open lengths (section 19).
 - `joint-excursion-20270101/` and `lean/ExcursionSigns.lean`: second joint wave, the reversible excursion keeps no record of itself (section 44).
 - `joint-closure-20270101/` (theorem, `replay.py`, `replay.json`, `view.html`, `PLATE.svg`, `LEDGER-ENTRY.json`) and `lean/ReplacementRetrieval.lean`: joint primitive closure, replacement is not retrieval (section 43).
+- `f18_window_support.py`: the window case of the m + 1 conjecture, exact for 3 <= m <= 200, and the reformulation W = A/A(1) mod N (section 50).
 - `f18_min_support.py`, `lean/F18MinSupport.lean`: the least support of an exact F18 selector is m + 1, exact for 2 <= m <= 14 (section 48).
 - `t03-recovery-20270101/T03-PASSAGES.md`: the T03 (Beal) passages 6:44 to 7:43 and 9:55 to 10:47 AM, verbatim; `f18_level0_obstruction.py`, `f18_budget_replay.py`, `f18_level0_plate.py`: F18 under the 7:43 contract (section 47).
 - `lean/OneClassLaw.lean`, `b16_cancellation_depth.py`: the one-class law at 3 and the cancellation-depth table (section 46).
