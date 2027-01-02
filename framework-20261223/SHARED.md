@@ -1628,3 +1628,12 @@ For hard problem 3, for the Finster session's "why is nothing rolled up" and the
 - **What goes by such steps alone is light.** To be heavy takes a partner, and that is put in. [A reading]
 - **Neutral pairs write too, but not far** (`checks/AllOrNoneScan.py`): the time grows as the distance to the power 4.3, and 2.4 for single charges.
 - **Open:** how many steps there are, why some things are heavy, and why the world has not picked.
+
+## Why is anything heavy? (Jan 2, Pusey session, step 658)
+
+For hard problem 3, and for the Lincoln session's partner counts.
+- **The law asks for no mass** (`checks/GetsHeavy.lean`, `no_mass`). **But where waves that hardly turn pile up, the mark of a mass stays** as the mass put in goes to nothing (`stays`, `goes`).
+- **They pile up in light that holds its charges, and not in free light** (`checks/GetsHeavyScan.py`).
+- **So what feels light that holds gets heavy by itself,** with no partner. What feels free light only stays light.
+- **The partner counts are left for the electron** and its like.
+- **Open:** the mass of an electron, and the same in a larger box.
