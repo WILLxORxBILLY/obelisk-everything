@@ -1,0 +1,78 @@
+model U { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]] }
+g0 = other(other(p1,p2),p3)
+g1 = other(other(p0,p2),p3)
+g2 = other(other(p0,p1),p3)
+g3 = other(other(p0,p1),p2)
+g4 = p4
+g5 = p5
+g6 = p6
+g7 = p7
+f = turn(g0,g1)
+w = turn(g0,g2)
+l = turn(f,g2)
+r = turn(g1,w)
+read pre = [compare(g0,g1),compare(g0,g2)]
+read live = [compare(f,g2),compare(g1,w)]
+read sign = [compare(f,l),compare(g1,r)]
+read v0p0 = [compare(g0,l),compare(g0,r)]
+read v0p1 = [compare(g1,l),compare(g1,r)]
+read v0p2 = [compare(g2,l),compare(g2,r)]
+read v0p3 = [compare(g3,l),compare(g3,r)]
+read v0p4 = [compare(g4,l),compare(g4,r)]
+read v0p5 = [compare(g5,l),compare(g5,r)]
+read v0p6 = [compare(g6,l),compare(g6,r)]
+read v0p7 = [compare(g7,l),compare(g7,r)]
+read v1p0 = [compare(g0,f),compare(g0,g1)]
+read v1p1 = [compare(g1,f),compare(g1,g1)]
+read v1p2 = [compare(g2,f),compare(g2,g1)]
+read v1p3 = [compare(g3,f),compare(g3,g1)]
+read v1p4 = [compare(g4,f),compare(g4,g1)]
+read v1p5 = [compare(g5,f),compare(g5,g1)]
+read v1p6 = [compare(g6,f),compare(g6,g1)]
+read v1p7 = [compare(g7,f),compare(g7,g1)]
+read v2p0 = [compare(g0,g2),compare(g0,w)]
+read v2p1 = [compare(g1,g2),compare(g1,w)]
+read v2p2 = [compare(g2,g2),compare(g2,w)]
+read v2p3 = [compare(g3,g2),compare(g3,w)]
+read v2p4 = [compare(g4,g2),compare(g4,w)]
+read v2p5 = [compare(g5,g2),compare(g5,w)]
+read v2p6 = [compare(g6,g2),compare(g6,w)]
+read v2p7 = [compare(g7,g2),compare(g7,w)]
+read v3p0 = [compare(g0,turn(l,f)),compare(g0,turn(r,g1))]
+read v3p1 = [compare(g1,turn(l,f)),compare(g1,turn(r,g1))]
+read v3p2 = [compare(g2,turn(l,f)),compare(g2,turn(r,g1))]
+read v3p3 = [compare(g3,turn(l,f)),compare(g3,turn(r,g1))]
+read v3p4 = [compare(g4,turn(l,f)),compare(g4,turn(r,g1))]
+read v3p5 = [compare(g5,turn(l,f)),compare(g5,turn(r,g1))]
+read v3p6 = [compare(g6,turn(l,f)),compare(g6,turn(r,g1))]
+read v3p7 = [compare(g7,turn(l,f)),compare(g7,turn(r,g1))]
+read v4p0 = [compare(g0,turn(l,g2)),compare(g0,turn(r,w))]
+read v4p1 = [compare(g1,turn(l,g2)),compare(g1,turn(r,w))]
+read v4p2 = [compare(g2,turn(l,g2)),compare(g2,turn(r,w))]
+read v4p3 = [compare(g3,turn(l,g2)),compare(g3,turn(r,w))]
+read v4p4 = [compare(g4,turn(l,g2)),compare(g4,turn(r,w))]
+read v4p5 = [compare(g5,turn(l,g2)),compare(g5,turn(r,w))]
+read v4p6 = [compare(g6,turn(l,g2)),compare(g6,turn(r,w))]
+read v4p7 = [compare(g7,turn(l,g2)),compare(g7,turn(r,w))]
+prove force([0,0],0,pre,1)
+prove force([0,0],0,live,1)
+prove force([0,0],0,sign,1)
+refute covers([v0p0,v0p1,v0p2,v0p3,v0p4,v0p5,v0p6,v0p7,live,pre,sign],v1p1)
+refute covers([v0p0,v0p1,v0p2,v0p3,v0p4,v0p5,v0p6,v0p7,live,pre,sign],v2p1)
+prove covers([v0p0,v0p1,v0p2,v0p3,v0p4,v0p5,v0p6,v0p7,live,pre,sign,v2p1],v1p1)
+prove force([0,0],0,other(v2p0,v3p0),0)
+prove force([0,0],0,other(v2p1,v3p1),0)
+prove force([0,0],0,other(v2p2,v3p2),0)
+prove force([0,0],0,other(v2p3,v3p3),0)
+prove force([0,0],0,other(v2p4,v3p4),0)
+prove force([0,0],0,other(v2p5,v3p5),0)
+prove force([0,0],0,other(v2p6,v3p6),0)
+prove force([0,0],0,other(v2p7,v3p7),0)
+prove force([0,0],0,other(v1p0,v4p0),0)
+prove force([0,0],0,other(v1p1,v4p1),0)
+prove force([0,0],0,other(v1p2,v4p2),0)
+prove force([0,0],0,other(v1p3,v4p3),0)
+prove force([0,0],0,other(v1p4,v4p4),0)
+prove force([0,0],0,other(v1p5,v4p5),0)
+prove force([0,0],0,other(v1p6,v4p6),0)
+prove force([0,0],0,other(v1p7,v4p7),0)

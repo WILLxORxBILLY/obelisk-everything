@@ -1,0 +1,23 @@
+model Plane { port [a,b] compare = [[0,1],[1,0]] }
+left = turn(a,b)
+right = turn(b,a)
+silent = turn(left,left)
+read live = [compare(a,b),compare(b,a)]
+read nowA = [compare(a,left),compare(a,right)]
+read nowB = [compare(b,left),compare(b,right)]
+read actorA = [compare(a,a),compare(a,b)]
+read oldA = [compare(a,b),compare(a,a)]
+read relation = [compare(a,left),compare(b,right)]
+read preserved = [compare(a,turn(left,a)),compare(a,turn(right,b))]
+read extra = [compare(a,other(left,b)),compare(a,other(right,a))]
+read status = [compare(a,b),compare(left,left)]
+read testA = [compare(a,left),compare(a,silent)]
+read testB = [compare(b,left),compare(b,silent)]
+prove force([0,0],0,live,1)
+prove force([0,0],0,relation,1)
+refute covers([nowA,nowB,live],actorA)
+refute covers([nowA,nowB,live],oldA)
+prove force([0,0],0,other(preserved,oldA),0)
+prove force([0,0],0,other(extra,actorA),0)
+prove covers([nowA,nowB,oldA],actorA)
+refute covers([testA,testB],status)
