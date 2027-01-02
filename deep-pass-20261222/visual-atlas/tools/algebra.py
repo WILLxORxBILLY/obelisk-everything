@@ -251,6 +251,57 @@ def cover():
         assert v == vert[x]
     bad = [(a, b) for (a, b), k in con.items() if nxt[outer[a]][k] != outer[b]]
     assert set(bad) == crossed and len(crossed) == 7 and all(len(r & crossed) % 2 for r in R)
+    # the sign of each lift is a choice. For each of the eight choices of three signs: which faces multiply to -1, the fewest crossings that fit them, and
+    # which bars to turn round to get there. The fewest crossings are a shortest set of edges that meets exactly the faces with -1 an odd number of times
+    step, far = [[None] * 14 for _ in range(14)], [[0 if i == j else 99 for j in range(14)] for i in range(14)]
+    for i in range(14):
+        todo2 = [i]
+        for g in todo2:
+            for h in range(14):
+                e = shared.get((min(g, h), max(g, h)))
+                if e and far[i][h] == 99:
+                    far[i][h], step[i][h] = far[i][g] + 1, (g, e[0])
+                    todo2.append(h)
+
+    @functools.lru_cache(None)
+    def pairs_up(left):
+        """the shortest way to pair up these faces"""
+        if not left:
+            return 0, ()
+        i, rest = left[0], left[1:]
+        return min((far[i][j] + pairs_up(tuple(t for t in rest if t != j))[0], ((i, j),) + pairs_up(tuple(t for t in rest if t != j))[1]) for j in rest)
+    signs = []
+    for lifts in itertools.product((1, -1), repeat=3):
+        turned = {k for k, s in zip(CH, lifts) if s < 0}
+        go = lambda x, k: twin[nxt[x][k]] if k in turned else nxt[x][k]
+
+        def once(f):
+            x = first = over[f['ring'][0]][0]
+            for i in range(len(f['ring'])):
+                x = go(x, CH[f['pair'][i % 2]])
+            return 1 if x == first else -1
+        minus = tuple(i for i, f in enumerate(faces) if once(f) < 0)
+        cost, two = pairs_up(minus)
+        cut = set()
+        for i, j in two:
+            while j != i:
+                j, e = step[i][j][0], step[i][j][1]
+                cut ^= {e}
+        assert len(cut) == cost and all(len(r & cut) % 2 == (i in minus) for i, r in enumerate(R))
+        out2, todo2 = {vert[0]: 0}, [vert[0]]
+        for v in todo2:
+            for (a, b), k in con.items():
+                if v in (a, b):
+                    w, x = b if v == a else a, go(out2[v], k)
+                    x = twin[x] if (a, b) in cut else x
+                    if w not in out2:
+                        out2[w] = x
+                        todo2.append(w)
+                    assert out2[w] == x
+        signs.append(dict(lifts=list(lifts), minus=list(minus), least=cost, turn=[int(out2[v] != outer[v]) for v in range(24)]))
+    four = [i for i, f in enumerate(faces) if len(f['ring']) == 4]
+    assert len(four) == 6 and all(set(four) <= set(c['minus']) for c in signs)   # no choice takes a four-sided face away
+    assert signs[0]['least'] == 7 and min(len(c['minus']) for c in signs) == 6 and all(sorted(c['minus']) == sorted(four + [i for i, f in enumerate(faces) if len(f['ring']) == 6 and c['lifts'][f['pair'][0]] * c['lifts'][f['pair'][1]] > 0]) for c in signs)
     # all six contacts: eight copies of the shell, one for each set of marks that turned negative
     plain = {}
     for x, s in enumerate(acts):
@@ -296,7 +347,7 @@ def cover():
             if dist[y] is None:
                 dist[y] = dist[x] + 1
                 todo.append(y)
-    return dict(S.d, size=[len(el), len(set(acts)), len(perms)], chain=[48, 24, 24], contacts=[[i + 1, j + 1] for i, j in E], chainOf=CH, next=nxt, twin=twin, vert=vert, side=side, shell=shell, perm=[[a + 1 for a, _ in s] for s in acts], sign=[[b for _, b in s] for s in acts],
+    return dict(S.d, signs=signs, size=[len(el), len(set(acts)), len(perms)], chain=[48, 24, 24], contacts=[[i + 1, j + 1] for i, j in E], chainOf=CH, next=nxt, twin=twin, vert=vert, side=side, shell=shell, perm=[[a + 1 for a, _ in s] for s in acts], sign=[[b for _, b in s] for s in acts],
                 dir=[[round(t, 5) for t in p] for p in P], R=[OUT, IN], edges=[list(e) for e in edges], faces=faces, unit=unit, at8=at8, patterns=[list(n) for n in pats], fewest=[dist.count(k) for k in range(max(dist) + 1)])
 
 
@@ -420,10 +471,18 @@ def turns():
 def band():
     A = chart(4)
     out = []
-    S = Spec('band', 'The strip of twin acts, with and without the half twist')
-    R, wd, th, gap = 27.0, 15.0, 1.8, 46.0
-    for b, shared in enumerate((1, -1)):
-        gens = contact(0, 1, 1, 1), contact(1, 2, shared, 1)                   # both contacts touch mark 2; 'shared' is the second one's coefficient there
+    S = Spec('band', 'Three strips of twin acts: what the sign of a lift can change, and what it cannot')
+    R, wd, th, gap = 27.0, 15.0, 1.8, 84.0
+
+    def turns(gens):
+        """two contacts in turn until every mark is home: how many contacts, and the sign of the word"""
+        g, x, k = gens, ONE, 0
+        while True:
+            x, k = A.mul(x, g[k % 2]), k + 1
+            if x in (ONE, neg(ONE)):
+                return k, 1 if x == ONE else -1
+    for b, (pair, shared) in enumerate((((1, 2), 1), ((1, 2), -1), ((2, 3), 0))):
+        gens = contact(0, 1, 1, 1), contact(*pair, shared or 1, 1)             # the first two strips: both contacts touch mark 2, and 'shared' is the second one's coefficient there. The third: no shared mark
         el, inv, nxt = orbit(A, gens)
         acts = [action(A, x, y) for x, y in zip(el, inv)]
         words, x = [0], 0                                                      # u, then v, then u, ... each word one contact longer
@@ -433,31 +492,33 @@ def band():
                 break
             words.append(x)
         signed = sorted(set(acts))
-        six = el[words[6]] if len(words) > 6 else ONE                            # after one lap of six contacts, every mark is home
-        lap = -1 if six == neg(ONE) else 1 if six == ONE else 0
-        assert len(signed) == 6 and [signed.index(acts[w]) for w in words[:6]] == [signed.index(acts[w]) for w in words[6:12]] or len(words) == 6
+        n, lap = turns(gens)                                                     # after one lap of n contacts, every mark is home
+        assert n == len(signed) == (6 if shared else 4) and len(words) == (2 * n if lap < 0 else n)
+        assert all(acts[w] == acts[words[i % n]] for i, w in enumerate(words))
+        flip = [[turns((contact(0, 1, p, p), contact(*pair, q * (shared or 1), q)))[1] for q in (1, -1)] for p in (1, -1)]      # the same lap for each choice of the signs of the two lifts
         tot = dict(A.mul(*gens)[1])
         for a, c in A.mul(gens[1], gens[0])[1]:
             tot[a] = tot.get(a, 0) + c
         anti = norm(2, tot)
-        out.append(dict(shared=shared, lap=lap, literal=len(el), signed=len(signed), order=len(words) // 2, anti=1 if anti == ONE else -1 if anti == neg(ONE) else 0, marks=[[[a + 1, s] for a, s in acts[w][:3]] for w in words]))
+        out.append(dict(pair=[[1, 2], [pair[0] + 1, pair[1] + 1]], n=n, flip=flip, shared=shared, lap=lap, literal=len(el), signed=len(signed), order=len(words) // 2, anti=1 if anti == ONE else -1 if anti == neg(ONE) else 0, marks=[[[a + 1, s] for a, s in acts[w][:3 if shared else 4]] for w in words]))
         half = 1 if lap == -1 else 0
-        c = [(-gap, gap)[b], 0, 0]
+        c = [(b - 1) * gap, 0, 0]
         S.add('band', 'grey', 'strip: every line across it joins two acts that differ only by a sign', [*c, R, wd, th, half], None, b)
 
         def edge(k, s=1):
-            a, t = math.pi * k / 3, math.pi * k / 6 * half
+            a, t = 2 * math.pi * k / n, math.pi * k / n * half
             r = R + s * math.sin(t) * wd / 2
             return [c[0] + r * math.sin(a), s * math.cos(t) * wd / 2, r * math.cos(a)]
-        for k in range(6):
+        for k in range(n):
             S.rod('grey', 'bar: one signed act', edge(k), edge(k, -1), 1.5, [b, k])
         beads = [[round(x, 3) for x in edge(k)] for k in range(len(words))]
         for k, p in enumerate(beads):
-            S.ball('white' if k == 0 else 'black' if k == 6 else 'grey', 'the unit, +1: the reference' if k == 0 else 'one lap later: the same signed act, sign -1' if k == 6 else 'literal act', p, 2.5, [b, k])
+            S.ball('white' if k == 0 else 'black' if k == n else 'grey', 'the unit, +1: the reference' if k == 0 else 'one lap later: the same signed act, sign -1' if k == n else 'literal act', p, 2.5, [b, k])
         S.coin('black' if half else 'white', 'coin: once round costs -1' if half else 'coin: once round costs nothing, +1', c, [0, 1, 0], 5.0, 1.3, b)
         out[-1]['at'] = beads
-    S.frame(-84, 84, -40, 40, -17)
-    return dict(S.d, bands=out, R=R, width=wd, thick=th, centres=[[-gap, 0, 0], [gap, 0, 0]])
+    S.frame(-122, 122, -40, 40, -17)
+    assert [o['flip'] for o in out] == [[[-1, 1], [1, -1]], [[1, -1], [-1, 1]], [[-1, -1], [-1, -1]]]      # a sign of a lift changes the first two strips into each other, and never the third
+    return dict(S.d, bands=out, R=R, width=wd, thick=th, centres=[[(b - 1) * gap, 0, 0] for b in range(3)])
 
 
 # ------------------------------------------------------------------------------------------------ 5. the ring

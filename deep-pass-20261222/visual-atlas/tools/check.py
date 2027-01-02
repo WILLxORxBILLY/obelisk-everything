@@ -1038,6 +1038,32 @@ def algebra_checks():
             y = c['next'][y][c['chainOf'][f['pair'][i % 2]]]
         sgn.append(-1 if y == c['twin'][x] else 1 if y == x else 0)
     ok('cover: once round each of the 14 faces is -1, and the faces close up (24 - 36 + 14 = 2)', sgn == [-1] * 14 and [f['sign'] for f in c['faces']] == sgn and 24 - len(c['edges']) + len(c['faces']) == 2)
+    # the signs of the three lifts are a choice. All eight once more: the faces by the matrices, and the fewest crossings by a search through all 2^14 sets of odd faces
+    V3 = [U[k] for k in c['chainOf']]
+    def round_(f, l):
+        P = one
+        for i in range(len(f['ring'])):
+            a = f['pair'][i % 2]
+            P = mul(P, [[l[a] * v for v in r] for r in V3[a]])
+        return 1 if P == [[abs(P[0][0]) * v for v in r] for r in one] else -1 if P == [[-abs(P[0][0]) * v for v in r] for r in one] else 0
+    same('cover: for each choice of the signs of the lifts, the faces that cost -1', [q['minus'] for q in c['signs']], [[i for i, f in enumerate(c['faces']) if round_(f, q['lifts']) == -1] for q in c['signs']])
+    same('cover: the eight choices, each once', sorted(map(tuple, (q['lifts'] for q in c['signs']))), sorted(itertools.product((-1, 1), repeat=3)))
+    square = [i for i, f in enumerate(c['faces']) if len(f['ring']) == 4]
+    ok('cover: no choice of signs takes the minus from a face with four sides, and some choice takes it from all eight with six sides', len(square) == 6 and all(set(square) <= set(q['minus']) for q in c['signs']) and any(q['minus'] == square for q in c['signs']), [len(q['minus']) for q in c['signs']])
+    rim = [{frozenset((a, b)) for a, b in zip(f['ring'], f['ring'][1:] + f['ring'][:1])} for f in c['faces']]
+    hit = [sum(1 << i for i, r in enumerate(rim) if frozenset(e[:2]) in r) for e in c['edges']]
+    dist, todo = {0: 0}, [0]
+    for x in todo:
+        for h in hit:
+            if x ^ h not in dist:
+                dist[x ^ h] = dist[x] + 1
+                todo.append(x ^ h)
+    same('cover: the fewest crossings for each choice, by a search', [q['least'] for q in c['signs']], [dist[sum(1 << i for i in q['minus'])] for q in c['signs']])
+    out_ = {c['vert'][x]: x for x in range(len(c['vert'])) if c['shell'][x] == 0 and c['side'][x] == 1}
+    def crossed(q):
+        o = {v: c['twin'][x] if q['turn'][v] else x for v, x in out_.items()}
+        return sum((c['twin'][c['next'][o[a]][c['chainOf'][k]]] if q['lifts'][k] < 0 else c['next'][o[a]][c['chainOf'][k]]) != o[b] for a, b, k in c['edges'])
+    same('cover: the way to hold the bars that has so few crossings', [crossed(q) for q in c['signs']], [q['least'] for q in c['signs']])
     same('cover: eight shells of 48', sorted(__import__('collections').Counter(c['shell']).values()), [48] * 8)
     R = {r['m']: r for r in X['cross']['rows']}
     same('meetings: one swap costs a pure sign only for', [m for m in R if R[m]['two']], [0, 15])
@@ -1049,14 +1075,19 @@ def algebra_checks():
     grp = read(os.path.join(DEEP, 'tools', 'record_group_check.log'))
     m = re.search(r'n = 1: (\d+) one-bit record rules.*?\{2: (\d+), 6: (\d+)\}', grp)
     same('turns: rules, with one quarter turn, with three, and the log of record_group_check.py', [len(X['turns']['rules']), sum(r['quarter'] == 1 for r in X['turns']['rules']), sum(r['quarter'] == 3 for r in X['turns']['rules'])], [int(v) for v in m.groups()])
-    lap = []
-    for s in (1, -1):
-        u, v = plus((1, g[0]), (1, g[1])), plus((s, g[1]), (1, g[2]))
-        P = one
-        for _ in range(3):
-            P = mul(mul(P, u), v)
-        lap.append(-1 if P == [[-8 * v for v in r] for r in one] else 1 if P == [[8 * v for v in r] for r in one] else 0)
-    same('half twist: one lap of six contacts, by the matrices', [b['lap'] for b in X['band']['bands']], lap)
+    def lap_(q, p, r):
+        """two contacts in turn, with the signs p and r in front of their lifts, until every mark is home"""
+        (a, b), (d, e) = q['pair']
+        u, v = plus((p, g[a - 1]), (p, g[b - 1])), plus((r * (q['shared'] or 1), g[d - 1]), (r, g[e - 1]))
+        P, n = one, 0
+        while True:
+            P, n = mul(P, (u, v)[n % 2]), n + 1
+            if all(P[y][x] == (P[0][0] if x == y else 0) for y in range(8) for x in range(8)):
+                return n, 1 if P[0][0] > 0 else -1
+    T = X['band']['bands']
+    same('half twist: contacts of one lap, and its sign, by the matrices', [[q['n'], q['lap']] for q in T], [list(lap_(q, 1, 1)) for q in T])
+    same('half twist: the sign of a lap for all four choices of the signs of the two lifts', [q['flip'] for q in T], [[[lap_(q, p, r)[1] for r in (1, -1)] for p in (1, -1)] for q in T])
+    ok('half twist: a sign of a lift makes each of the first two strips the other one, and never changes the third', [q['flip'] for q in T] == [[[-1, 1], [1, -1]], [[1, -1], [-1, 1]], [[-1, -1], [-1, -1]]] and [len({m for p in q['pair'] for m in p}) for q in T] == [3, 3, 4], 'two contacts on three marks, and two on four')
     chart_checks(X['charts'], log, g, mul, one, minus, red, plus)
     lap_checks(X['lap'])
     apart_checks(X['apart'], log, g, mul, one, minus)
@@ -1075,7 +1106,7 @@ def algebra_checks():
     spec = {i: hashlib.sha256(json.dumps(x['groups'], sort_keys=True).encode()).hexdigest() for i, x in both.items()}
     M = {r['id']: r for r in jload(os.path.join(ATLAS, 'models', 'index.json'))}
     ok('the CAD files were made from the present geometry', {i: r['spec'] for i, r in M.items()} == spec)
-    pieces = dict(cover=1 + 14, cross=17 + 2 * 9, turns=8, band=2 + 2, ring=1, charts=153 + 4, lap=1 + 1 + 4 + 1, apart=1 + 24, families=5, verdict=3 + 1 + 2 * 8 + 1)     # the lap: the free chart, the tetrahedron with the ring, four beads in the faces, the middle with its coin. apart: the cube in the cube, and 24 coins. verdict: the parts O1, O4, and O2 with O3, for a rod goes up between them; the open frame; eight corners of each of two premises; and one dash
+    pieces = dict(cover=1 + 14, cross=17 + 2 * 9, turns=8, band=3 + 3, ring=1, charts=153 + 4, lap=1 + 1 + 4 + 1, apart=1 + 24, families=5, verdict=3 + 1 + 2 * 8 + 1)     # the lap: the free chart, the tetrahedron with the ring, four beads in the faces, the middle with its coin. apart: the cube in the cube, and 24 coins. verdict: the parts O1, O4, and O2 with O3, for a rod goes up between them; the open frame; eight corners of each of two premises; and one dash
     for i, x in both.items():
         n, r = sum(len(q['data']) for q in x['groups']), M[i]
         b = open(os.path.join(ATLAS, 'models', i + '.glb'), 'rb').read()
@@ -2230,7 +2261,7 @@ def algebra_page(p):
     same('algebra: all six contacts in 3D, acts, bars, tracks, coins', [d['cover'][k + '6'] for k in ('beads', 'bars', 'tracks', 'coins')], [c['size'][0], c['size'][1], 8 * 2 * len(c['edges']), 8 * len(c['faces'])])
     same('algebra: sixteen meetings in 3D, parents, rods, axes, half balls', d['cross'], dict(beads=16 * 4, rods=sum(2 + r['ones'] for r in X['cross']['rows']), axes=32, halves=2 * sum(r['rank'] == 1 for r in X['cross']['rows'])))
     same('algebra: eight globes in 3D, beads, black rings, white arcs', d['turns'], dict(beads=64, rings=sum(r['quarter'] for r in X['turns']['rules']), arcs=2 * sum(3 - r['quarter'] for r in X['turns']['rules'])))
-    same('algebra: the strips in 3D', d['band'], dict(strips=2, beads=sum(b['literal'] for b in X['band']['bands']), bars=sum(b['signed'] for b in X['band']['bands']), coins=2))
+    same('algebra: the strips in 3D', d['band'], dict(strips=3, beads=sum(b['literal'] for b in X['band']['bands']), bars=sum(b['signed'] for b in X['band']['bands']), coins=3))
     same('algebra: the ring in 3D', d['ring'], dict(residents=5, rods=5))
     c, v = X['charts'], q['charts']
     size = {chr(97 + i): s for i, s in enumerate(c['sizes'])}
@@ -2265,6 +2296,10 @@ def algebra_page(p):
     same('algebra: on all six contacts, 12 and 34 swapped, and 12 13 12 against 13 12 13', v['six'], [-1, -1])
     same('algebra: the ring on the page, starts, starts that fit, faults, even rings', [q['ring'][k] for k in ('starts', 'suits', 'bad', 'even', 'shown')], [680, 336, 0, 0, -1])
     same('algebra: steps to come home on the page', q['turns'], [[4 if s < 0 else 2 for s in r['squares']] for r in X['turns']['rules']])
+    for z in v['signs']:
+        d_ = next(s for s in X['cover']['signs'] if s['lifts'] == z['lifts'])
+        six = sum(len(X['cover']['faces'][f]['ring']) == 6 for f in d_['minus'])
+        ok('algebra: lifts %s: the coins, the words and the fewest crossings on the page' % ''.join('+' if s > 0 else '\u2212' for s in z['lifts']), z['tones'] == [-1 if f in d_['minus'] else 1 for f in range(14)] and z['crossed'] == d_['least'] and z['odd'] == len(d_['minus']) and z['bad'] == 0 and z['tried'] == 121 and z['said'].startswith('%s cost \u22121: %s with six sides, and all six with four sides.' % ('All 14 faces' if six == 8 else '%d of the 14 faces' % len(d_['minus']), 'all eight' if six == 8 else '%s of the eight' % (six or 'none'))) and '%s is the least possible' % {6: 'six', 7: 'seven'}[d_['least']] in z['gauge'], '%d black, %d crossings, %d words' % (len(d_['minus']), z['crossed'], z['tried']))
     same('algebra: signs of the strips at start, one lap, two laps', q['band'], [[1, b['lap'], 1] for b in X['band']['bands']])
     ok('algebra: the sentence for each meeting says what was computed', all((('costs nothing' in a) == (r['two'] == 1)) and (('exactly' in a) == (r['two'] == -1)) and (('from %d contacts' % r['first'][0] in b) if r['first'] else 'No hidden sign' in b) for (a, b), r in zip(q['cross'], X['cross']['rows'])))
     w = max(q['stats'].values(), key=lambda s: s['triangles'])

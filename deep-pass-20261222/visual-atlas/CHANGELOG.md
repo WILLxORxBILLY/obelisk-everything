@@ -2,6 +2,15 @@
 
 Agent-written. Newest first.
 
+## 34. Which signs are a choice, and which are not
+Each contact is lifted with a sign that somebody chose. A referee had asked what happens if one chooses the other one (B11 in [REVIEW.md](REVIEW.md)). Now one can try it.
+
+- **Three switches on [the cover](algebra.html#e=cover).** Turn the sign of a lift round, and the coins in the faces change. With the sign of 23 turned round all eight six-sided faces are white: going once round them costs nothing. The six four-sided faces stay black for each of the eight choices. So the two shells cannot be taken apart by any choice. The page also gives the fewest crossings for each choice, seven or six and never none, and puts the bars so.
+- **A third strip at [the half twist](algebra.html#e=band).** Left and middle: two contacts that share a mark. Turn the sign of one lift round, and each strip becomes the other, so that sign is a choice. Right: the contacts 12 and 34, which share none. Here the half twist stays for all four choices.
+- **The reason in one sentence** (Proposition 11): on three marks the signs can be chosen so that the lifts obey the relations of the swaps themselves, and on four marks they cannot, because lifts of 12 and 34 never commute. Schur’s double cover begins with the fourth mark.
+- All of it is computed twice: in the exact algebra, and with integer matrices of size eight. The fewest crossings are found as a shortest pairing of the black faces, and once more by a search through all 16,384 sets of faces.
+- The CAD file of the strips and the path-traced picture of all eight objects are new.
+
 ## 33. The verdict as one object, and one word for one thing
 The medium and small points of the critic are repaired (H15 to H44 in [REVIEW.md](REVIEW.md)).
 

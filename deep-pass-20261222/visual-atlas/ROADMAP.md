@@ -18,7 +18,7 @@ Agent-written. Most valuable first. New data from the deep pass always comes bef
 | 9d | The same for any number of parties, with an exhibit for four. And the short proof in Lean | done |
 | 9b | The open points of REVIEW.md: section H | done, H34 in part |
 | 9f | The verdict as one solid object, first on the home page, with each claim under its own link | done |
-| 9g | A switch for the sign of each lift, and the strip from two other contacts (B11 in REVIEW.md) | **next** |
+| 9g | Which signs are a choice: a switch for the sign of each lift, and a third strip (B11 in REVIEW.md) | done |
 | 9e | One claim from close by, the gaps in the record, and eight open problems | done |
 | 10 | A data dictionary, a manifest, and a way to do all of it again from one command: `python3 tools/build.py`, then `python3 tools/check.py` | done |
 | 11 | Every record on one map: how alike the quotes are, and who had read whom | done |

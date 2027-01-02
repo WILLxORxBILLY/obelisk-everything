@@ -17,7 +17,7 @@ LEAN = {
     'lemma-1': (['lemma_one'], ''), 'lemma-2': (['lemma_two'], ''), 'lemma-3': (['told_apart_mixing', 'nonzero_mixing'], 'Part (a), and all nonzero vectors. Not part (b).'),
     'theorem-5': (['rounds_become_equal', 'told_apart_become_equal', 'nonzero_become_equal', 'three_meanings_swing'], 'The convergence of the recursion, and the swing for three meanings. Not that the recursion counts the things, not the converse for other families, and not the rate.'),
     'proposition-8': (['scalar_exchange', 'alike_iff_scalar'], 'That only real numbers commute with everything is a hypothesis. So are the independence of the four products, and that both contacts have square 1.'),
-    'proposition-10': (['third_square', 'one_or_three'], 'The squares. Not the names of the groups.'), 'proposition-11': (['half_twist'], ''),
+    'proposition-10': (['third_square', 'one_or_three'], 'The squares. Not the names of the groups.'), 'proposition-11': (['half_twist'], 'Not the remark about the groups on three and on four marks.'),
     'theorem-12': (['start_must_fit', 'order_exists', 'at_most_two', 'reverse_lawful', 'same_product', 'ring_sign'], 'Two orders count as the same when all neighbours stand alike. Not that this means exchanges of commuting residents.'),
     'proposition-13': (['same_meaning', 'opposite_values'], 'Two facts about things only. No runs, no observation, and not (b) or (c).')}
 n_ = lambda v: format(v, ',')
@@ -414,7 +414,12 @@ def proposition_11():
         t = s[1] * s[2]
         assert A.mul(A.mul(r, r), r) == (neg(ONE) if t == 1 else ONE)
         n += 1
-    return 'all %d sign choices' % n
+    three = group(A, [contact(0, 1), neg(contact(1, 2))])                 # on three marks the signs can be chosen away
+    assert len(three) == 6 == len(signed(A, three)) and neg(ONE) not in three
+    for s in itertools.product((1, -1), repeat=3):                         # on four marks they cannot: every choice reaches -1
+        L = [g if e == 1 else neg(g) for g, e in zip((contact(0, 1), contact(1, 2), contact(2, 3)), s)]
+        assert neg(ONE) in group(A, L) and A.mul(L[0], L[2]) == neg(A.mul(L[2], L[0]))
+    return 'all %d sign choices; on three marks one choice gives a group of six acts without −1, and on four marks each of the eight choices gives −1' % n
 
 
 def theorem_12():

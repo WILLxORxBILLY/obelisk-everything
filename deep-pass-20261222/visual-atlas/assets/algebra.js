@@ -118,9 +118,11 @@
   /* ================================================================ 1. the cover */
   function cover() {
     const E = EX.cover, own = [], six = [], nx = E.next, CH = E.chainOf, [RO, RI] = E.R, MID = (RO + RI) / 2, HF = (RO - RI) / 2, DIR = E.dir.map(V), TAN = DIR.map((d) => { const t = new T.Vector3(0, 1, 0).cross(d); return (t.length() < 0.2 ? new T.Vector3(1, 0, 0).cross(d) : t).normalize(); });
-    const name = (k) => E.contacts[k].join(''), S = { all: false, A: [0, 5], B: [5, 0], act: 'A' }, turn = DIR.map(() => ({ now: 0, goal: 0 }));
+    const name = (k) => E.contacts[k].join(''), S = { all: false, A: [0, 5], B: [5, 0], act: 'A', neg: [0, 0, 0] }, turn = DIR.map(() => ({ now: 0, goal: 0 }));
     const base = E.shell.map((s, x) => [s, x]).filter((p) => p[0] === 0).map((p) => p[1]), steps = [];
     for (const x of base) for (const k of CH) if (x < nx[x][k]) steps.push([x, nx[x][k], k]);
+    /* the sign of each lift is a choice. Turned round, a contact leads to the other act over the same signed act. Each of the eight choices is in the data */
+    const turned = (k) => !S.all && !!S.neg[CH.indexOf(k)], step = (x, k) => (turned(k) ? E.twin[nx[x][k]] : nx[x][k]), choice = () => E.signs[S.neg[0] * 4 + S.neg[1] * 2 + S.neg[2]], costs = (f) => (S.all || choice().minus.includes(f) ? -1 : 1), ties = () => steps.map(([x, y, k]) => [x, turned(k) ? E.twin[y] : y]);
     const AT8 = E.at8.map(V), mid8 = (x) => (S.all ? AT8[E.shell[x]] : new T.Vector3());
     /* where a literal act is: on its bar, outside or inside, however far the bar has been turned */
     const at = (x) => { const v = E.vert[x], s = E.side[x], f = S.all ? 0 : turn[v].now, p = DIR[v].clone().multiplyScalar(MID + s * HF * Math.cos(f)).addScaledVector(TAN[v], s * HF * Math.sin(f)); return S.all ? p.add(AT8[E.shell[x]]) : p; };
@@ -154,7 +156,7 @@
     };
     /* the two words as thick tubes along the tracks: A whole, B dashed */
     const LEN = 24, DASH = 4, pa = new Tubes(own, LEN, 10, 12, 1.35), pb = new Tubes(own, LEN * DASH, 3, 12, 1.7), heads = crowd(own, 'cone', 3.1, LEN * 2);
-    const walk = (w) => { const s = [0]; for (const k of w) s.push(nx[s[s.length - 1]][k]); return s; };
+    const walk = (w) => { const s = [0]; for (const k of w) s.push(step(s[s.length - 1], k)); return s; };
     let txt = [], moving = false;
     const ends = () => { const a = walk(S.A), b = walk(S.B); return [a, b, a[a.length - 1], b[b.length - 1]]; };
     /* the faces between two paths that end at the same bar: cross the loop and you change side */
@@ -169,13 +171,13 @@
       return on.size ? (one.length <= two.length ? one : two) : [];
     }
     /* contacts whose two tracks cross, as edges of the figure, and how many of them lie round each face */
-    const crossing = () => new Set(steps.filter(([x, y]) => outside(x) !== outside(y)).map(([x, y]) => key2(E.vert[x], E.vert[y])));
+    const crossing = () => new Set(ties().filter(([x, y]) => outside(x) !== outside(y)).map(([x, y]) => key2(E.vert[x], E.vert[y])));
     const oddFaces = () => { const c = crossing(); return rim.filter((r) => [...r].filter((e) => c.has(e)).length % 2).length; };
     function place() {
       if (!S.all) {
         for (const x of base) { const p = at(x); beads.put(ix.get(x), p.x, p.y, p.z, 1); }
         verts.forEach(([x, y], v) => along(bars, v, at(x), at(y)));
-        steps.forEach(([x, y], i) => { const p = at(x), r = at(y); tracks.set(i, p, bow(x, y, p, r), r); });
+        ties().forEach(([x, y], i) => { const p = at(x), r = at(y); tracks.set(i, p, bow(x, y, p, r), r); });
         tracks.done();
       }
       const [a, b] = ends();
@@ -198,7 +200,7 @@
       if (S.all) { for (const v of all) if (v < E.twin[v]) bar.fade(i++, !talk || on.has(v) || on.has(E.twin[v]) ? 1 : 0.26); } else verts.forEach(([v, w], k) => bar.fade(k, !talk || on.has(v) || on.has(w) ? 1 : 0.26));
       (S.all ? big.tracks : tracks).fade(talk ? 0.3 : 1);
       const F = talk && !S.all && E.vert[x] === E.vert[y] ? between(a, b) : [], C2 = S.all ? big.coins : coins;
-      for (let f = 0; f < C2.mesh.count; f++) { C2.paint(f, BLACK); C2.fade(f, !talk || F.includes(f) ? 1 : 0.2); }
+      for (let f = 0; f < C2.mesh.count; f++) { C2.paint(f, costs(f) < 0 ? BLACK : WHITE); C2.fade(f, !talk || F.includes(f) ? 1 : 0.2); }
       lab.clear();
       txt = [];
       const say = (text, f, o) => txt.push({ o: pill(text, f().toArray(), o), f }), out = (v, k) => at(v).sub(mid8(v)).multiplyScalar(k).add(mid8(v)), bead = (v) => () => at(v), left = { size: 14, align: 'right', off: [-18, -6] }, right = { size: 14, align: 'left', off: [18, 6] };
@@ -214,7 +216,7 @@
     const word = (w) => h('button', { class: 'word', 'aria-pressed': String(S.act === w), title: 'Contacts you press go to this word', onclick: () => { S.act = w; draw(); } }, h('b', {}, w), h('span', { class: 'ln', html: `<svg width="34" height="8" viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H33" stroke="var(--ink-2)" stroke-width="4"${w === 'B' ? ' stroke-dasharray="5 3.3"' : ''}/></svg>` }), S[w].length ? S[w].map((k) => h('span', { class: 'tk' }, name(k))) : h('span', { class: 'none' }, 'nothing: stay at the start'));
     const PRE = [['12\u00b734 and 34\u00b712', [0, 5], [5, 0]], ['12\u00b723\u00b712 and 23\u00b712\u00b723', [0, 3, 0], [3, 0, 3]], ['Three times 12\u00b723, and nothing', [0, 3, 0, 3, 0, 3], []], ['Control: 12\u00b712, and nothing', [0, 0], []]];
     const same = (p, r) => p.length === r.length && p.every((v, i) => v === r[i]);
-    const gaugeText = () => { const n = crossing().size; return `Crossed contacts: ${n} of 36. Faces with an odd number of them: ${oddFaces()} of 14.${n === 7 ? ' For these lift signs, seven is the least possible.' : ''}`; };
+    const gaugeText = () => { const n = crossing().size; return `Crossed contacts: ${n} of 36. Faces with an odd number of them: ${oddFaces()} of 14, and these are the faces that cost ${MINUS}1. ${n === choice().least ? `For these signs ${words[n]} is the least possible.` : `The least for these signs is ${words[choice().least]}.`}`; }, words = { 6: 'six', 7: 'seven' };
     function draw() {
       const push = (k) => { if (S[S.act].length < LEN) { S[S.act] = [...S[S.act], k]; draw(); } };
       const [a, b, x, y] = ends(), one = E.vert[x] === E.vert[y] && E.shell[x] === E.shell[y], rel = x === y ? 1 : E.twin[x] === y ? -1 : 0, talk = S.A.length + S.B.length > 0, F = !S.all && one ? between(a, b) : [];
@@ -225,23 +227,25 @@
           row('Compare', PRE.map(([t, p, r]) => btn(t, () => { S.A = p; S.B = r; draw(); }, { 'aria-pressed': String(same(S.A, p) && same(S.B, r)) })), btn('No words', () => { S.A = []; S.B = []; draw(); }, { 'aria-pressed': String(!talk) })),
           word('A'), word('B'),
           row('Add', (S.all ? E.contacts.map((_, k) => k) : CH).map((k) => btn(name(k), () => push(k), { 'aria-label': `Add contact ${name(k)} to word ${S.act}` })), btn('Undo', () => { S[S.act] = S[S.act].slice(0, -1); draw(); }, { disabled: !S[S.act].length }), btn('Clear', () => { S[S.act] = []; draw(); }, { disabled: !S[S.act].length })),
-          row('Contacts', pair([[false, 'The chain 12, 23, 34'], [true, 'All six: eight shells']], S.all, (v) => { if (!v) for (const w of ['A', 'B']) if (S[w].some((k) => !CH.includes(k))) S[w] = []; mode(v); }), S.all ? null : btn('Fewest crossings', () => { turn.forEach((t) => (t.goal = Math.round(t.goal / (2 * Math.PI)) * 2 * Math.PI)); go(); }))),
+          row('Contacts', pair([[false, 'The chain 12, 23, 34'], [true, 'All six: eight shells']], S.all, (v) => { if (!v) for (const w of ['A', 'B']) if (S[w].some((k) => !CH.includes(k))) S[w] = []; mode(v); })),
+          S.all ? null : row('Sign of each lift', CH.map((k, i) => btn((S.neg[i] ? MINUS : '+') + name(k), () => { S.neg[i] ^= 1; draw(); }, { 'aria-pressed': String(!!S.neg[i]), 'aria-label': `The lift of contact ${name(k)} has the sign ${S.neg[i] ? 'minus' : 'plus'}. Turn it round`, 'data-lift': name(k) })), btn('Fewest crossings', () => { const c = choice().turn; turn.forEach((t, v) => (t.goal = (2 * Math.round(t.goal / (2 * Math.PI) - c[v] / 2) + c[v]) * Math.PI)); go(); }))),
         info);
       if (!talk) info.append(h('div', { class: 'say' }, S.all ? [h('b', {}, `${E.size[0]} literal acts, ${E.size[1]} signed acts, ${E.size[2]} arrangements of the marks. `), 'The chain alone stays on one shell. The other three contacts lead to the other seven.'] : [h('b', {}, '48 literal acts on 24 bars. '), 'Press contacts to build two words, or click a bar to swap its two beads.']));
       else {
-        info.append(h('div', { class: 'say' }, rel === 1 ? [h('b', {}, 'The same literal act. '), 'Nothing differs.'] : rel === -1 ? [h('b', {}, 'The same signed act, and opposite signs. '), 'Conjugation compares only the first two lines below, so it sees no difference.'] : [h('b', {}, 'Two different signed acts. '), 'Conjugation can tell them apart.'], F.length ? ` ${F.length === 1 ? 'One face lies' : F.length + ' faces lie'} between the two paths: (${MINUS}1)${F.length > 1 ? ' to the power ' + F.length : ''} = ${sgn(F.length % 2 ? -1 : 1)}.` : ''),
+        info.append(h('div', { class: 'say' }, rel === 1 ? [h('b', {}, 'The same literal act. '), 'Nothing differs.'] : rel === -1 ? [h('b', {}, 'The same signed act, and opposite signs. '), 'Conjugation compares only the first two lines below, so it sees no difference.'] : [h('b', {}, 'Two different signed acts. '), 'Conjugation can tell them apart.'], F.length ? ((m) => ` ${F.length === 1 ? 'One face lies' : F.length + ' faces lie'} between the two paths${m === F.length ? '' : m === 0 ? (F.length === 1 ? ', and it costs nothing' : `, and none of them costs ${MINUS}1`) : `, and ${m === 1 ? 'one of them costs' : m + ' of them cost'} ${MINUS}1`}: ${m === F.length ? `(${MINUS}1)${m > 1 ? ' to the power ' + m : ''} = ` : 'the sign is '}${sgn(m % 2 ? -1 : 1)}.`)(F.filter((f) => costs(f) < 0).length) : ''),
           h('table', {}, h('tbody', {}, h('tr', {}, h('th', {}, ''), h('th', { scope: 'col' }, 'A'), h('th', { scope: 'col' }, 'B')), h('tr', {}, h('th', { scope: 'row' }, 'Marks go'), h('td', { class: 'm' }, marks(x)), h('td', { class: 'm' }, marks(y))), h('tr', {}, h('th', { scope: 'row' }, 'Turned negative'), h('td', {}, neg(x)), h('td', {}, neg(y))), h('tr', {}, h('th', { scope: 'row' }, 'Sign, if A is the reference'), h('td', {}, dot(1), '+1'), h('td', {}, rel ? [dot(rel), sgn(rel)] : [dot(0), 'none: not the same signed act'])))));
       }
       info.append(h('div', { class: 'note', id: 'gauge' }, S.all ? `${A.fmt(nx.length)} literal acts on ${E.size[1]} bars: eight shells, one for each set of marks that can turn negative. 13, 14 and 24 take you from shell to shell.` : gaugeText()));
+      if (!S.all) { const m = choice().minus, six = m.filter((f) => E.faces[f].ring.length === 6).length; info.append(h('div', { class: 'note', id: 'lifts' }, h('b', {}, `${m.length === 14 ? 'All 14 faces' : m.length + ' of the 14 faces'} cost ${MINUS}1: `), `${six === 8 ? 'all eight' : (six || 'none') + ' of the eight'} with six sides, and all six with four sides. `, six === 8 ? 'Turn the sign of 23 round.' : `The signs of the six-sided faces are a choice. Those of the four-sided ones are not: 12 and 34 share no mark.`)); }
       paint();
     }
     const go = () => { moving = true; stage.invalidate(); };
     const show = (on) => { for (const c of own) c.show(on && (!S.all || c === pa || c === pb || c === heads)); for (const c of six) c.show(on && S.all); };
-    const mode = (v) => { S.all = v; if (v && !big) big = grow(); show(true); draw(); aimAt(); };
+    const mode = (v) => { S.all = v; if (v) S.neg = [0, 0, 0]; if (v && !big) big = grow(); show(true); draw(); aimAt(); };
     const home = () => { const r = S.all ? 78 : 31; return [new T.Box3(new T.Vector3(-r, S.all ? -92 : -47, -r), new T.Vector3(r, S.all ? 96 : 45, r)), S.all ? { yaw: 0.44, pitch: 0.2, persp: 1 } : { yaw: 0.3, pitch: 0.16, persp: 1 }]; };
     const first = (x) => { /* the shortest word to an act, first in the order of the contacts */
       const P = new Map([[0, null]]), Q = [0];
-      for (const v of Q) { if (v === x) break; for (const k of S.all ? [0, 1, 2, 3, 4, 5] : CH) { const w = nx[v][k]; if (!P.has(w)) { P.set(w, [v, k]); Q.push(w); } } }
+      for (const v of Q) { if (v === x) break; for (const k of S.all ? [0, 1, 2, 3, 4, 5] : CH) { const w = step(v, k); if (!P.has(w)) { P.set(w, [v, k]); Q.push(w); } } }
       const w = [];
       for (let v = x; P.get(v); v = P.get(v)[0]) w.unshift(P.get(v)[1]);
       return w;
@@ -250,12 +254,12 @@
     return {
       id: 'cover', own, show, draw, home, floor: () => (S.all ? -104 : -48.6),
       pick: (px, py) => (S.all ? big.pick : pick).at(px, py),
-      tip: (t) => { if (t.f != null) { const f = E.faces[t.f]; return { h: `Face: ${f.pair.map((p) => name(CH[p])).join(' and ')}`, m: f.ring.length === 4 ? 'They share no mark. Four contacts round it.' : 'They share a mark. Six contacts round it.', c: `Once round: every mark is home, and the sign is ${MINUS}1` }; } const w = first(t.x); return { h: w.length ? 'Shortest word: ' + w.map(name).join(DOT) : 'The unit, +1', m: `Marks go ${E.perm[t.x].map((m, j) => `${j + 1}\u2192${m}`).join(', ')}. Negative: ${negs(t.x)}.`, c: S.all ? 'Click to make this the active word' : 'Click to swap the two beads of this bar' }; },
+      tip: (t) => { if (t.f != null) { const f = E.faces[t.f]; return { h: `Face: ${f.pair.map((p) => name(CH[p])).join(' and ')}`, m: f.ring.length === 4 ? 'They share no mark. Four contacts round it.' : 'They share a mark. Six contacts round it.', c: `Once round: every mark is home, and the sign is ${sgn(costs(t.f))}${f.ring.length === 4 ? ', for every choice of the signs of the lifts' : '. It is a choice: turn the sign of one of the two lifts round, and it changes'}` }; } const w = first(t.x); return { h: w.length ? 'Shortest word: ' + w.map(name).join(DOT) : 'The unit, +1', m: `Marks go ${E.perm[t.x].map((m, j) => `${j + 1}\u2192${m}`).join(', ')}. Negative: ${negs(t.x)}.`, c: S.all ? 'Click to make this the active word' : 'Click to swap the two beads of this bar' }; },
       click: (t) => { if (!t || t.f != null) return; if (S.all) { S[S.act] = first(t.x); draw(); } else { turn[E.vert[t.x]].goal += Math.PI; go(); } },
       tick: (dt) => { if (!moving || S.all) return false; let m = false; for (const t of turn) if (t.now !== t.goal && tick(t, 'now', t.goal, dt, 7)) m = true; place(); moving = m; if (!m) { paint(); const g = A.$('#gauge'); if (g) g.textContent = gaugeText(); } return m; },
       table: () => ({ cap: `The ${E.chain[0]} literal acts that the chain 12, 23, 34 can reach, in pairs over ${E.chain[1]} signed acts.`, head: ['Signed act: marks go', 'Turned negative', 'Shortest word to one act', 'Shortest word to the other', 'Contacts'], rows: verts.map((l) => { const w = l.map(first).sort((p, r) => p.length - r.length); return [E.perm[l[0]].map((m, j) => `${j + 1}\u2192${m}`).join(' '), negs(l[0]), w[0].length ? w[0].map(name).join(DOT) : 'none: the unit', w[1].map(name).join(DOT), `${w[0].length} and ${w[1].length}`]; }) }),
       count: () => ({ beads: beads.mesh.count, bars: bars.mesh.count, tracks: tracks.n, coins: coins.mesh.count, crossed: crossing().size, odd: oddFaces(), ...(big ? { beads6: big.beads.mesh.count, bars6: big.bars.mesh.count, tracks6: big.tracks.n, coins6: big.coins.mesh.count } : {}) }),
-      test: { set: (a, b, all) => { if (all != null && all !== S.all) mode(all); S.A = a; S.B = b; draw(); const [p, r, x, y] = ends(); return { x, y, rel: x === y ? 1 : E.twin[x] === y ? -1 : 0, faces: E.vert[x] === E.vert[y] && !S.all ? between(p, r).length : null }; }, flip: (v) => { turn[v].goal += Math.PI; go(); }, at, state: S, verts }
+      test: { set: (a, b, all) => { if (all != null && all !== S.all) mode(all); S.A = a; S.B = b; draw(); const [p, r, x, y] = ends(); return { x, y, rel: x === y ? 1 : E.twin[x] === y ? -1 : 0, faces: E.vert[x] === E.vert[y] && !S.all ? between(p, r).length : null, cost: E.vert[x] === E.vert[y] && !S.all ? between(p, r).filter((f) => costs(f) < 0).length : null }; }, flip: (v) => { turn[v].goal += Math.PI; go(); }, tones: () => Array.from(coins.tone.array).map((v) => (v === BLACK ? -1 : v === WHITE ? 1 : 0)), at, state: S, verts }
     };
   }
 
@@ -351,17 +355,18 @@
 
   /* ================================================================ 4. the half twist */
   function band() {
-    const E = EX.band, own = [], P = fromSpec(own, E), S = { k: 0 }, marker = crowd(own, 'ring', 4, 2), pick = new K.Picker(stage), now = { k: 0 }, B = E.bands;
+    const E = EX.band, own = [], P = fromSpec(own, E), S = { k: 0 }, marker = crowd(own, 'ring', 4, 3), pick = new K.Picker(stage), now = { k: 0 }, B = E.bands;
     for (const p of P) if (p.c && p.g.kind !== 'slab') pick.add(p.c.mesh, p.tag.map((t) => (Array.isArray(t) ? { b: t[0], k: t[1] } : { b: t })), p.g.kind === 'ball' ? 1.5 : 1);
     /* a point on the edge that the word runs along, k contacts from the start */
-    const edge = (b, k) => { const a = (Math.PI * k) / 3, half = B[b].lap < 0 ? 1 : 0, t = ((Math.PI * k) / 6) * half, r = E.R + (Math.sin(t) * E.width) / 2; return [E.centres[b][0] + r * Math.sin(a), (Math.cos(t) * E.width) / 2, r * Math.cos(a)]; };
-    const sign = (b, k) => { const n = B[b].marks.length; return k % 6 ? 0 : B[b].lap < 0 ? (k % n === 0 ? 1 : -1) : 1; }, marks = (b, k) => B[b].marks[k % B[b].marks.length].map(([m, s], j) => `${j + 1}\u2192${s < 0 ? MINUS : ''}${m}`).join('  ');
-    const follow = () => { for (const b of [0, 1]) marker.put(b, ...edge(b, now.k), 1, stage.camera.quaternion); };
+    const edge = (b, k) => { const a = (2 * Math.PI * k) / B[b].n, half = B[b].lap < 0 ? 1 : 0, t = ((Math.PI * k) / B[b].n) * half, r = E.R + (Math.sin(t) * E.width) / 2; return [E.centres[b][0] + r * Math.sin(a), (Math.cos(t) * E.width) / 2, r * Math.cos(a)]; };
+    const ALL = B.map((_, b) => b), WHERE = ['Left', 'Middle', 'Right'], PAIR = B.map((q) => q.pair.map((p) => p.join('')).join(' and ')), SHARE = B.map((q) => (q.shared > 0 ? 'shared mark, equal signs' : q.shared < 0 ? 'shared mark, opposite signs' : 'no shared mark'));
+    const sign = (b, k) => { const n = B[b].marks.length; return k % B[b].n ? 0 : B[b].lap < 0 ? (k % n === 0 ? 1 : -1) : 1; }, marks = (b, k) => B[b].marks[k % B[b].marks.length].map(([m, s], j) => `${j + 1}\u2192${s < 0 ? MINUS : ''}${m}`).join('  ');
+    const follow = () => { for (const b of ALL) marker.put(b, ...edge(b, now.k), 1, stage.camera.quaternion); };
     function paint() {
       follow();
       lab.clear();
-      pill('shared mark with equal signs', [E.centres[0][0], -15, 41], { size: 12.5 }); pill('shared mark with opposite signs', [E.centres[1][0], -15, 41], { size: 12.5 });
-      for (const b of [0, 1]) { const p = edge(b, 0); pill('start: +1', [p[0], p[1] + 6.5, p[2]], { size: 12 }); if (B[b].lap < 0) pill('after one lap: ' + MINUS + '1', [p[0], -p[1] - 4.6, p[2] + 2], { size: 12 }); }
+      for (const b of ALL) {
+        pill(`${PAIR[b]}: ${SHARE[b]}`, [E.centres[b][0], -15, 41], { size: 12 }); const p = edge(b, 0); pill('start: +1', [p[0], p[1] + 6.5, p[2]], { size: 12 }); if (B[b].lap < 0) pill('after one lap: ' + MINUS + '1', [p[0], -p[1] - 4.6, p[2] + 2], { size: 12 }); }
       lab.touch();
       stage.invalidate();
     }
@@ -371,19 +376,19 @@
       con.replaceChildren(
         h('div', { class: 'ctl' },
           row('Contacts', btn('One less', () => set(S.k - 1), { disabled: S.k === 0 }), btn('One more', () => set(S.k + 1), { disabled: S.k === 12 }), h('input', { type: 'range', min: 0, max: 12, value: S.k, 'aria-label': 'Number of contacts', oninput: (e) => set(+e.target.value) })),
-          row('Go to', btn('Start', () => set(0)), btn('One lap: 6', () => set(6)), btn('Two laps: 12', () => set(12))),
+          row('Go to', btn('Start', () => set(0)), ...[4, 6, 8, 12].map((k) => btn(String(k), () => set(k), { 'aria-label': `${k} contacts`, 'aria-pressed': String(S.k === k) }))),
           row('Word', h('span', { class: 'mono', style: 'font-size:12.5px' }, w))),
         h('div', { class: 'out' },
-          h('div', { class: 'say' }, S.k === 6 ? [h('b', {}, 'One lap: every mark is home on both strips. '), `On the left the word is ${MINUS}1. On the right it is +1.`] : S.k === 12 ? [h('b', {}, 'Two laps: both words are +1. ')] : S.k === 0 ? [h('b', {}, 'At the start. '), 'Add contacts and watch the ring run along the edge.'] : S.k < 6 ? 'On the way round. The marks are not home yet.' : 'Second lap. On the left the word runs along the same edge, now on the other side of the strip.'),
-          h('table', {}, h('tbody', {}, h('tr', {}, h('th', {}, ''), h('th', { scope: 'col' }, 'Left: equal shared signs'), h('th', { scope: 'col' }, 'Right: opposite shared signs')), h('tr', {}, h('th', { scope: 'row' }, 'Marks go'), h('td', { class: 'm' }, marks(0, S.k)), h('td', { class: 'm' }, marks(1, S.k))), h('tr', {}, h('th', { scope: 'row' }, 'The word'), h('td', {}, cell(0)), h('td', {}, cell(1))), h('tr', {}, h('th', { scope: 'row' }, 'Literal acts over signed acts'), h('td', {}, `${B[0].literal} over ${B[0].signed}`), h('td', {}, `${B[1].literal} over ${B[1].signed}`))))));
+          h('div', { class: 'say' }, S.k === 0 ? [h('b', {}, 'At the start. '), 'Add contacts and watch the rings run along the edges.'] : ALL.some((b) => sign(b, S.k)) ? [h('b', {}, 'Home: '), ALL.filter((b) => sign(b, S.k)).map((b) => `${WHERE[b].toLowerCase()} ${sgn(sign(b, S.k))}`).join(', '), '. ', S.k === 12 ? 'Both contacts that share a mark have gone round twice.' : ''] : 'On the way round. The marks are not home yet.'),
+          h('table', {}, h('tbody', {}, h('tr', {}, h('th', {}, ''), ALL.map((b) => h('th', { scope: 'col' }, `${WHERE[b]}: ${PAIR[b]}`))), h('tr', {}, h('th', { scope: 'row' }, 'Marks go'), ALL.map((b) => h('td', { class: 'm' }, marks(b, S.k)))), h('tr', {}, h('th', { scope: 'row' }, 'The word'), ALL.map((b) => h('td', {}, cell(b)))), h('tr', {}, h('th', { scope: 'row' }, 'Turn the sign of one lift round'), ALL.map((b) => h('td', {}, ['becomes the middle strip', 'becomes the left strip', 'stays as it is'][b])))))));
       paint();
     }
     return {
-      id: 'band', own, draw, follow, show: (on) => own.forEach((c) => c.show(on)), home: () => [new T.Box3(new T.Vector3(-80, -17, -34), new T.Vector3(80, 15, 40)), { yaw: 0.12, pitch: 0.5, persp: 1 }], floor: () => -17.6, pick: (x, y) => pick.at(x, y),
-      tip: (t) => (t.k == null ? { h: `Once round: ${sgn(B[t.b].lap)}`, m: 'Six contacts: u and v in turn, three times each' } : { h: t.k ? `After ${t.k} contact${t.k > 1 ? 's' : ''}` : 'The start: +1, the reference', m: `Marks go ${marks(t.b, t.k).replace(/ {2}/g, ', ')}`, c: 'Conditions: fixed lifts, real coefficients, even rank, every pair of marks anticommutes' }),
+      id: 'band', own, draw, follow, show: (on) => own.forEach((c) => c.show(on)), home: () => [new T.Box3(new T.Vector3(-118, -17, -34), new T.Vector3(118, 15, 42)), { yaw: 0.1, pitch: 0.56, persp: 1 }], floor: () => -17.6, pick: (x, y) => pick.at(x, y),
+      tip: (t) => (t.k == null ? { h: `Once round: ${sgn(B[t.b].lap)}`, m: `${PAIR[t.b]}: ${SHARE[t.b]}. ${B[t.b].n === 6 ? 'Six contacts' : 'Four contacts'}: u and v in turn`, c: t.b < 2 ? 'It is a choice: turn the sign of one lift round, and it changes' : 'For every choice of the signs of the two lifts' } : { h: t.k ? `After ${t.k} contact${t.k > 1 ? 's' : ''}` : 'The start: +1, the reference', m: `Marks go ${marks(t.b, t.k).replace(/ {2}/g, ', ')}`, c: 'Conditions: fixed lifts, real coefficients, even rank, every pair of marks anticommutes' }),
       click: (t) => { if (t && t.k != null) { S.k = t.k; draw(); } },
       tick: (dt) => { if (now.k === S.k) return false; const m = tick(now, 'k', S.k, dt, 5); follow(); return m; },
-      table: () => ({ cap: 'The word u, v, u, v, \u2026 one contact at a time, on both strips.', head: ['Contacts', 'Left: marks go', 'Left: sign when home', 'Right: marks go', 'Right: sign when home'], rows: Array.from({ length: 13 }, (_, k) => [k, marks(0, k), sign(0, k) ? sgn(sign(0, k)) : '', marks(1, k), sign(1, k) ? sgn(sign(1, k)) : '']) }),
+      table: () => ({ cap: 'The word u, v, u, v, \u2026 one contact at a time, on the three strips.', head: ['Contacts', ...ALL.flatMap((b) => [`${WHERE[b]}, ${PAIR[b]}: marks go`, 'Sign when home'])], rows: Array.from({ length: 13 }, (_, k) => [k, ...ALL.flatMap((b) => [marks(b, k), sign(b, k) ? sgn(sign(b, k)) : ''])]) }),
       count: () => { const n = (f) => P.filter((p) => f(p.g)).reduce((s, p) => s + p.n, 0); return { strips: n((g) => g.kind === 'band'), beads: n((g) => g.kind === 'ball'), bars: n((g) => g.kind === 'rod'), coins: n((g) => g.kind === 'coin') }; },
       test: { at: (b, k) => [sign(b, k), marks(b, k)] }
     };

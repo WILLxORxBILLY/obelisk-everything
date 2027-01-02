@@ -268,7 +268,7 @@ The referee did not check the cited works, the Lean files, the drawings, Theorem
 | B8 | "Larger and larger groups" is false for some rounds | fixed: "in the end", with lower bounds for rounds 7 and 8 |
 | B9 | By lot most pairs never act, so the acts are not the same in all five orders | fixed |
 | B10 | "Published" countermodels are not refereed; the square of xy is not free | fixed |
-| B11 | A switch for the sign of each lift, and a strip from the contacts 12 and 34 | open |
+| B11 | A switch for the sign of each lift, and a strip from the contacts 12 and 34 | fixed in version 34: three switches on the cover, and a third strip beside the two others |
 
 ## C. The framing
 

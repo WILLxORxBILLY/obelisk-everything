@@ -322,7 +322,9 @@ Let $u=(\alpha e_1+\beta e_2)/\sqrt2$ and $v=(\gamma e_2+\delta e_3)/\sqrt2$ wit
 
 **Proof.** In $uv+vu$ only the shared mark survives: $\tfrac12\beta\gamma(e_2e_2+e_2e_2)=s$. Since $u^2=v^2=1$, the element $r=uv$ satisfies $r^{-1}=vu$ and $r+r^{-1}=s$, so $r^2=sr-1$ and $r^3=sr^2-r=(s^2-1)r-s=-s$.
 
-**What a sign of a lift can do.** With $-v$ in the place of $v$ the sign $s$ changes. So for two contacts that share a mark one of the two lifts has no half twist. For two contacts that share no mark $(uv)^2=-1$ for every choice, by Theorem 3.
+**What a sign of a lift can do.** With $-v$ in the place of $v$ the sign $s$ changes. So for two contacts that share a mark one of the two lifts has no half twist. For two contacts that share no mark $(uv)^2=-1$ for every choice, by Theorem 3. So on three marks the lifts $L_{12}$ and $-L_{23}$ obey the relations of the swaps themselves: they generate a copy of $S_3$, and the signs can be chosen away. On four marks no choice does this, because lifts of the swaps $12$ and $34$ never commute.
+
+**Known before.** The Schur multiplier of $S_n$ is trivial for $n\le3$ and has order two for $n\ge4$ [SCH11, HH92].
 
 **In the collection.** The mixed-contact study (M-77, M-78).
 

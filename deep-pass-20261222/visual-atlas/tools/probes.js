@@ -96,6 +96,15 @@ window.PROBES = {
     [...document.querySelectorAll('#console button')].find((b) => b.textContent === 'Fewest crossings').click();
     V.stage.settle();
     cover.after = V.made.cover.count().crossed;
+    /* the signs of the three lifts: press the buttons for each of the eight choices. What do the coins show, how few crossings can there be, and does every word of up to four contacts get the sign that the faces between say? */
+    cover.signs = E.cover.signs.map((q) => {
+      const press = () => { for (const b of document.querySelectorAll('[data-lift]')) { const i = [...document.querySelectorAll('[data-lift]')].indexOf(b); if ((q.lifts[i] < 0) !== (b.getAttribute('aria-pressed') === 'true')) { b.click(); return true; } } return false; };
+      while (press()); c.set([], []); [...document.querySelectorAll('#console button')].find((b) => b.textContent === 'Fewest crossings').click(); V.stage.settle();
+      const n = V.made.cover.count(), tones = c.tones(), said = document.querySelector('#lifts').textContent, gauge = document.querySelector('#gauge').textContent, seen = new Map(); let bad = 0, tried = 0;
+      for (const w of words) { if (w.length > 4) continue; let x = 0; for (const k of w) x = X.next[x][k]; const v = X.vert[x]; if (!seen.has(v)) seen.set(v, w); const r = c.set(w, seen.get(v)); tried++; if (r.rel === 0 || (r.cost % 2 ? -1 : 1) !== r.rel) bad++; }
+      return { lifts: q.lifts, crossed: n.crossed, odd: n.odd, tones, said, gauge, tried, bad };
+    });
+    c.set([], []); for (const b of ['12', '23', '34']) { const e = document.querySelector(`[data-lift="${b}"]`); if (e.getAttribute('aria-pressed') === 'true') e.click(); }
     /* all six contacts: eight shells */
     cover.six = [c.set([0, 5], [5, 0], true).rel, c.set([0, 1, 0], [1, 0, 1], true).rel];
     V.stage.settle();
@@ -117,7 +126,7 @@ window.PROBES = {
     /* the flat map: each case once, its number, and a click on it chooses it */
     out.map = [...document.querySelectorAll('.mt')].map((b) => { const m = +b.dataset.m; document.querySelector(`.mt[data-m="${m}"]`).click(); const on = [...document.querySelectorAll('.mt[aria-pressed="true"]')].map((e) => +e.dataset.m); document.querySelector(`.mt[data-m="${m}"]`).click(); return [m, b.querySelector('span').textContent, on.join()]; });
     V.select('band', true);
-    out.band = [0, 1].map((b) => [0, 6, 12].map((k) => V.made.band.test.at(b, k)[0]));
+    out.band = E.band.bands.map((q, b) => [0, q.n, 2 * q.n].map((k) => V.made.band.test.at(b, k)[0]));
     out.charts = this.charts();
     out.lap = this.lap();
     out.apart = this.apart();
