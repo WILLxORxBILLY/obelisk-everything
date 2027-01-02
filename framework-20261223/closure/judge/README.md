@@ -12,6 +12,8 @@ Run 94 has one weak place. It asks `recover(record, query)` inside the world, an
 
 ## The answer
 
+> **Run 96 (`../onei/README.md`) makes the second line of section 5 one bit.** A place is complete just when it has an i (the Finster session). If each place keeps its i, there is one i for the world, and then any two cells make a complete place.
+
 **Both. The judge is outside the *place*, and inside the *world*.** The thing and its record are at a place. Whoever reads comes from another one.
 
 And then the size of a place is no free number:
@@ -66,7 +68,7 @@ So the weak place of run 94 is mended in this way: **D7 stays word for word.** E
 ## 5. What is put in
 
 1. **That a record is self-contained** (O7.2, O4.1: open), and is another thing than what it records. This gives the lower side. If a record is supplied from outside, one cell is enough, and there are two ways.
-   *Changed the same day.* I had put here "that D7 may be said of a place". With completeness that is no longer needed for the upper side. And how can the judge be outside the language and still be in the world? A query is built from the inputs that are given, and from nothing else [D3]. So "outside the language" means: not built from what is given *here*. The judge may be a thing of another place. But if the whole world were one complete place, there would be no room for a judge anywhere. So the world is not one complete place. [Mine]
+   *Changed the same day.* I had put here "that D7 may be said of a place". With completeness that is no longer needed for the upper side. And how can the judge be outside the language and still be in the world? A query is built from the inputs that are given, and from nothing else [D3]. So "outside the language" means: not built from what is given *here*. The judge may be a thing of another place. So the world is not one *place*. (Corrected by run 96: it may well be complete, with many cells. I had written that it can not.) [Mine]
 2. **That a place is complete.** This is the Finster session's line. The register does not make it so: two silent things make nothing by themselves. And seven things that are each two other fulfil the core, and are not complete (`Ways.core_allows_seven`; told to me).
 3. **What is one place.** Which cells belong together is not said by comparing (step 414).
 

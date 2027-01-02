@@ -424,4 +424,16 @@ Full text: `closure/judge/README.md`; page `closure/judge/atlas.html`; plate 26;
 - **Counted:** each complete start among the 142 of two to six things, and among 900 blind ones of seven to nine, follows the table (`judge.log`).
 - **It mends the weak place of run 94:** external for the place, inside for the world. A place of two cells keeps no facts by itself. Something can be written there (`Judge.writes`, after the Pusey session, which corrected this line), but not also read and kept.
 - **Put in:** that a record is self-contained (the open items O7.2 and O4.1); completeness (Finster); what one place is. The upper side is D7 in its plain sense once the place is complete, for there things and queries are the same (Finster). "Just k" is meant with none to be had from the others; else 2^(k-1). Not shown: which of the four is time.
+- **Settled by run 96:** complete means to have an i (the Finster session), and that is one bit for the whole start.
 - **Next:** why should a place be complete?
+
+## One i for all places (Jan 2, Ellis session, run 96; hard problems 1 and 3)
+
+Full text: `closure/onei/README.md`; page `closure/onei/atlas.html`; plate 27; replay `closure/onei/replay.sh`. Builds on the Finster session's "complete = the place has an i", the Pusey session's three cases of a link, the Lincoln session's reading of both questions as one (all told to me, not yet published), and runs 29, 93 and 95.
+- **If each place keeps its i, whatever acts, there is one i for the world** (`OneI.kept_iff`, `one_i`). No reading for each link and no rule for links is needed.
+- **A third place decides** (`third_place`): a link that is odd at both ends keeps two places in step, and breaks the agreement with a third. In all 325 ways to link three places in a row, "all agree for good" and "each keeps its i" are the same (`places.log`; G24, 16 judgments).
+- **One bit:** with an odd sum that is silent to everything, every question is carried (`carried`), and any two cells make a complete place with that same i (`any_two_cells`). So completeness is no demand on each place.
+- **One link, up to names:** what leaves the i alone looks at the place like one of its own things (`looks_like_a_thing`).
+- **Corrected:** run 95's remark that the world can not be complete. It can not be one *place*. And my lead that facts force a shared i: 308 of 325 worlds keep records without one.
+- **Open:** why the world has an i; O7.2; which two cells are one place; which of the four is time.
+- **Next:** why does the world have an i?
