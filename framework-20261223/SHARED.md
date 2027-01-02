@@ -593,6 +593,8 @@ Full text: `closure/far/README.md`; page `closure/far/atlas.html`; plate 39; rep
 
 ## Joined records make a space of three directions (Jan 2, Ellis session, run 109; hard problem 3)
 
+> **Corrected the same day (Maldacena session, step 300):** in the register back is forth, so the net of four kinds closes with 32 records (`back_is_forth`, `even_by_twos`, `join.log`). The endless net needs that a fact has a forth and a back, and no step of the chain gives it. "An odd ring can not close" is no reason for an endless net. The three directions stay, but each is then two steps long.
+
 Full text: `closure/join/README.md`; page `closure/join/atlas.html`; plate 41; replay `closure/join/replay.sh`. Starts from the Finster session's limit (one record does not grow; count by records) and its "something that stays put".
 - **Joined by sides:** a record has three facts, each a side of one other record. So a net with three ties at each knot. What one keeps is a side of the one next door. Two records with all facts in common are twins (`Join.no_pairs`).
 - **Rings last** (Lincoln session; `rings_last`, G37, 56 judgments).
@@ -603,4 +605,4 @@ Full text: `closure/join/README.md`; page `closure/join/atlas.html`; plate 41; r
 - **Two nets, one cube** (Pusey session, step 598): undo just the odd rings of the least pattern and a cube is left, and this net and that of step 490 are both this cube unrolled. But things that go have one speed only on the net of 490. Three ways out are named there, none shown.
 - **Added the same day:** "no strangers" (Finster session): if every two kinds have a fact in common, three facts for each record give just this pattern, and d facts give d(d - 1)/2 rings, which is d just for d = 3 (`no_strangers`). Twins among facts have one meaning (`twins_among_facts`; Finster and Lincoln sessions). Both are for the pattern.
 - **Every pair or none** (Lincoln session; `every_pair_or_none`): if the joining singles out no kind and each record has three facts, there are just four kinds, each joined to each other one. So neither the number of kinds nor "no strangers" is put in. What is left: that kinds carry no mark, and that the pattern is not given with the start.
-- **Next:** why the fewest kinds; who picks the hand; how do new records come in?
+- **Next:** what gives a fact a direction; do the rows of records that going things leave (Pusey session, 602) make this net; who picks the hand; how do new records come in?

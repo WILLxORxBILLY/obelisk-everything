@@ -22,7 +22,7 @@ theorem how_many_rings (n f r : ℕ) (ends : 2 * f = 3 * n) (euler : r + n = f +
 /-- **4. The least pattern has three free numbers.** Records 0 to 3. Facts: a from 0 to 1, b from 0 to 2, c from 0 to 3, d from 1 to 2, e from 2 to 3, f from 3 to 1. A way is told by how often it crosses each fact, back counted as minus. It comes back to where it began just if at each record as much goes in as out. Then d, e and f are free, and they say the rest. -/
 theorem three_free_numbers (a b c d e f : ℤ) : (a + b + c = 0 ∧ a + f = d ∧ b + d = e ∧ c + e = f) ↔ (a = d - f ∧ b = e - d ∧ c = f - e) := by
   omega
-/-- **5. Rings last** (the Lincoln session). w: a way along records that ends where it began. A writer c is other to the fact between w i and w (i + 1) if it is one of the two. Then all facts round the ring, together, are silent to every writer. No act changes them. -/
+/-- **5. Rings last** (the Lincoln session). w: a way along records that ends where it began. A writer c is other to the fact between w i and w (i + 1) if it is one of the two. Then all facts round the ring, together, are silent to every writer. No writer changes them. (A thing that goes over one of the ties does: Pusey session, step 606.) -/
 theorem rings_last {ι : Type*} [DecidableEq ι] (w : ℕ → ι) (n : ℕ) (ring : w n = w 0) (c : ι) : ∑ i ∈ range n, ((if c = w i then (1 : ZMod 2) else 0) + if c = w (i + 1) then 1 else 0) = 0 := by
   have h : ∀ m, ∑ i ∈ range m, ((if c = w i then (1 : ZMod 2) else 0) + if c = w (i + 1) then 1 else 0) = (if c = w 0 then 1 else 0) + if c = w m then 1 else 0 := by
     have two : ∀ z : ZMod 2, z + z = 0 := by decide
@@ -87,6 +87,19 @@ theorem every_pair_or_none {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V] 
   rw [e, card_erase_of_mem (mem_univ a), card_univ, three] at c
   have : 0 < Fintype.card V := Fintype.card_pos_iff.2 ⟨a⟩
   omega
+/-- **13. Back is forth** (the Maldacena session, step 300). In the register a fact crossed twice is nothing. So a place that is told by kinds of facts is told by which of them were crossed an odd number of times. With four kinds of records and three independent rings these are 32 places, and no more. -/
+theorem back_is_forth {V : Type*} [AddCommGroup V] [Module (ZMod 2) V] (place f : V) : place + f + f = place ∧ Fintype.card (Fin 4 × (Fin 3 → ZMod 2)) = 32 := by
+  refine ⟨?_, by decide⟩
+  have h : (2 : ZMod 2) • f = 0 := by rw [show (2 : ZMod 2) = 0 from rfl, zero_smul]
+  rw [two_smul] at h
+  rw [add_assoc, h, add_zero]
+/-- **14. And no odd ring there either.** If a ring has crossed each kind of fact an even number of times, its length is even. So that an odd ring may not close is no reason for an endless net. -/
+theorem even_by_twos {K : Type*} [Fintype K] [DecidableEq K] (l : List K) (twos : ∀ k, Even (l.count k)) : Even l.length := by
+  have len : ∀ l : List K, l.length = ∑ a, l.count a := fun l => by
+    induction l with
+    | nil => simp
+    | cons a l ih => simp only [List.length_cons, List.count_cons, sum_add_distrib, ← ih, beq_iff_eq, sum_ite_eq, mem_univ, if_true]
+  rw [len]; exact even_sum _ fun k _ => twos k
 end Join
 #print axioms Join.four_at_least
 #print axioms Join.the_least_pattern
@@ -100,3 +113,5 @@ end Join
 #print axioms Join.no_strangers
 #print axioms Join.twins_among_facts
 #print axioms Join.every_pair_or_none
+#print axioms Join.back_is_forth
+#print axioms Join.even_by_twos
