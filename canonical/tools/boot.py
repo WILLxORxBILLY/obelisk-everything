@@ -1,4 +1,4 @@
-"""Check a fresh checkout and replay the four-case native fixture."""
+"""Check a fresh checkout and replay the composed native program."""
 
 import argparse
 import os
@@ -81,7 +81,25 @@ def doctor():
     return True
 
 
-def smoke():
+def proof_check():
+    import shutil
+    with tempfile.TemporaryDirectory(prefix="obelisk-proof-") as tmp:
+        for unit in ("Guarded", "Composition"):
+            source = unit + ".lean"
+            shutil.copyfile(ROOT / "canonical/fixture" / source, Path(tmp) / source)
+            report = subprocess.check_output(
+                ["lean", "--trust=0", "-DwarningAsError=true", "-o", unit + ".olean", source],
+                cwd=tmp, env=dict(os.environ, LEAN_PATH=tmp), text=True)
+            if unit == "Composition":
+                lines = [s for s in report.splitlines() if s.startswith("'Composition.")]
+                if (len(lines) != 15 or sum(s.endswith("does not depend on any axioms") for s in lines) != 11
+                        or sum(s.endswith("depends on axioms: [propext]") for s in lines) != 2
+                        or sum(s.endswith("depends on axioms: [propext, Quot.sound]") for s in lines) != 2):
+                    raise ValueError("Unexpected Composition axiom report")
+                print(report, end="")
+
+
+def smoke(output=None):
     # Import the repository's replay functions under -I without writing a .pyc.
     os.chdir(ROOT)
     sys.dont_write_bytecode = True
@@ -89,6 +107,7 @@ def smoke():
     import replay
     import guarded
     import port_fusion
+    import compose
 
     with tempfile.TemporaryDirectory(prefix="obelisk-bootstrap-") as directory:
         replay.WORK = Path(directory)
@@ -100,6 +119,8 @@ def smoke():
         replay.fixture()
         guarded.check()
         port_fusion.check()
+        records = {p.name: replay.result(p) for p in sorted(compose.FIXTURES.glob("*.obl"))}
+        compose.run(records, output)
     print("PASS native bootstrap. Five archived results, nine closure reversals and eight delivery reversals, 449 port and fusion reversals.")
 
 
@@ -108,6 +129,8 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--doctor", action="store_true", help="check inputs and tool versions")
     modes.add_argument("--sparse-paths", action="store_true", help="print the two initial checkout paths")
+    parser.add_argument("--receipt", type=Path, help="write regenerated program and trace in a new directory")
+    parser.add_argument("--lean", action="store_true", help="check Guarded and Composition with Lean 4.15")
     args = parser.parse_args()
     if args.sparse_paths:
         print(*SPARSE_PATHS, sep="\n")
@@ -118,8 +141,10 @@ def main():
         return 0
     sys.stdout.flush()
     try:
-        smoke()
-    except (OSError, subprocess.SubprocessError) as exc:
+        if args.lean:
+            proof_check()
+        smoke(args.receipt.resolve() if args.receipt else None)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
         print(f"Native bootstrap failed. {exc}", file=sys.stderr)
         return 1
     return 0

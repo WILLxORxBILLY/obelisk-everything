@@ -2,7 +2,7 @@
 
 ## First run
 
-1. Open [START-HERE.md](START-HERE.md) and follow the [boot guide](canonical/BOOT.md). Use the four-case example as a baseline when changing the native engine or its interpreters.
+1. Open [START-HERE.md](START-HERE.md) and follow the [boot guide](canonical/BOOT.md). Use [the composition](canonical/COMPOSITION.md) as a baseline. A change to the native engine must explain any movement of the four-case collision, compiled classes, calibrated characters or delivered bits. Regenerate from the native evaluator and compare the full receipt. Never edit an expected answer simply to make a test pass.
 2. Find the claim or branch in the [registry](canonical/EXPLORE.md). Read its hypotheses, exact source and counterexamples. Use the [audit](canonical/AUDIT.md) to determine which material is reviewed and which evidence is still outstanding.
 3. Inspect the exact source before running it. Use a pinned toolchain and the corresponding command in [replay](canonical/REPLAY.md). Use dated studies, archive scripts and prior handoffs as source evidence. Follow this file for current repository instructions.
 

@@ -362,6 +362,35 @@ def gaps(registry):
     print("Counts refer to published dispositions. Additional source claims may await review.")
 
 
+def trace(registry, index):
+    base = REGISTRY.parent
+    receipt = json.loads((base / "composition/receipt.json").read_bytes())
+    routes = json.loads((base / "composition/routes.json").read_bytes())
+    if index not in range(32):
+        raise ValueError("case must be in 0 through 31")
+    rows = receipt["cases"]
+    if [r["case"] for r in rows] != list(range(32)):
+        raise ValueError("unexpected case bank")
+    row = rows[index]
+    print(f"Case {index} from the saved receipt. Run boot.py to regenerate.")
+    seen = set()
+    for item in routes:
+        step, path = item["step"], item["check"]
+        if step in seen or not set(item["after"]) <= seen or not (base / path).is_file():
+            raise ValueError("invalid composition step " + step)
+        seen.add(step)
+        values = ", ".join(f"{key}={row[key]}" for key in item["fields"])
+        print(f"\n{step} ({item['kind']})  {values}".rstrip())
+        print("  " + item["premise"])
+        print("  canonical/" + path)
+        print("  " + "  ".join(key + " " + registry.claims[key]["status"] for key in item["sources"]))
+    twins = [r["case"] for r in rows if r["sector"] == row["sector"] and r["decoded"] != row["decoded"]]
+    if not twins:
+        raise ValueError("missing hidden-sign control")
+    print(f"\nSame sector, different answer in case {twins[0]}.")
+    print("Open any source with python3 -I canonical/tools/explore.py claim ID")
+
+
 def positive_int(text):
     value = int(text)
     if value < 1:
@@ -395,11 +424,15 @@ def main():
                                             "definitions-only-replayed", "context-replay", "replay",
                                             "proof-repair", "import-replay", "native-replay", "expected-rejection"])
     proofs.add_argument("--limit", type=positive_int, default=10)
+    case = commands.add_parser("trace", help="follow a saved case through the composed program")
+    case.add_argument("index", type=int)
     args = parser.parse_args()
 
     try:
         registry = Registry()
-        if args.command == "find":
+        if args.command == "trace":
+            trace(registry, args.index)
+        elif args.command == "find":
             find(registry, args.terms, args.status, args.limit)
         elif args.command == "claim":
             show_claim(registry, args.name, args.transitive)

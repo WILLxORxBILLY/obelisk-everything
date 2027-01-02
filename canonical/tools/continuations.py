@@ -56,10 +56,22 @@ def sample_tables():
                  'core-cxiii-resolution-wall/replay', 'core-cxiv-same-annulus/replay',
                  'core-cxv-unlabelled-annulus/replay',
                  'core-cxvi-historical-nappe-annulus/replay',
-                 'core-cxvii-historical-port-generation/replay'):
+                 'core-cxvii-historical-port-generation/replay',
+                 'core-cxviii-entropy-fusion-causal/replay',
+                 'core-cxix-holonomy-temperature-fusion/replay',
+                 'core-cxx-l2l3-thermal-fusion/replay',
+                 'core-cxxi-dynamism-critical-binary/replay',
+                 'core-cxxii-five-velocity-conformal/replay',
+                 'core-cxxiii-complex-port-generated-lorentz/replay',
+                 'core-cxxiv-lossless-scattering-dynamism/replay',
+                 'core-cxxv-three-port-holonomy-closure/replay',
+                 'core-cxxvi-actual-scattering-readout-cost/replay',
+                 'core-cxxvii-quaternion-port-loop-annulus/replay',
+                 'core-cxxviii-uniform-physical-tail-certificate/replay',
+                 'core-cxxix-relative-reset-certificate/replay'):
         with tempfile.TemporaryDirectory() as tmp:
             program = git('cat-file', 'blob', pins[name+'.py']['blob'])
-            extension = '.out' if name.startswith('core-cxvii-') else '.txt'
+            extension = '.out' if name+'.out' in pins else '.txt'
             expected = git('cat-file', 'blob', pins[name.removesuffix('_replay')+extension]['blob'])
             result = subprocess.check_output([sys.executable, '-I', '-'], input=program, cwd=tmp)
             if name.endswith('/search'):

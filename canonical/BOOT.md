@@ -9,6 +9,16 @@ git sparse-checkout set canonical 20261222-repo-obelisk-obl-foundations/fundamen
 python3 -I canonical/tools/boot.py
 ```
 
+The default command derives the [composed example](COMPOSITION.md) and compares both the generated program and the complete case receipt against the repository. It uses a temporary build. To retain the generated artifacts in a new directory and check the [transfer proof](fixture/Composition.lean), put Lean 4.15.0 on PATH and run
+
+```sh
+python3 -I canonical/tools/boot.py --lean --receipt ../obelisk-replay
+cmp canonical/composition/composition.obl ../obelisk-replay/composition.obl
+cmp canonical/composition/receipt.json ../obelisk-replay/receipt.json
+```
+
+The proof imports Guarded from this checkout. The check expects eleven axiom-free reports, two using only propositional extensionality and two using propositional extensionality and quotient soundness. The Lean flag is optional. The receipt flag can be used independently.
+
 The boot check also runs [continuous ports and higher fusion](PORTS-AND-FUSION.md) controls on thirteen native banks. These cover the cone, composition, phase, sector, wall and projective-spin readings. It reverses all 449 judgments individually. The separate historical Lean builds are optional.
 
 If you manage Rust with rustup, select the pinned version for your shell before running the last line.

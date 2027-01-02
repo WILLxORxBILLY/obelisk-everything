@@ -68,6 +68,18 @@ for lane,checkpoint in {
 }.items():
     git('merge-base','--is-ancestor',checkpoint,snapshot['heads/'+lane]['oid'])
 print('PASS seven named checkpoints')
+
+# The portfolio map lives on a separate research branch from the old programs.
+import csv
+portfolio = git('cat-file', 'blob', pins['anchors']['B53']['blob']).decode()
+programs = list(csv.reader(portfolio.splitlines(), delimiter='\t'))[1:]
+if len(programs) != 64 or len({r[1] for r in programs}) != 64:
+    raise SystemExit('Historical program identifiers changed')
+for r in programs:
+    spec = '8de022d471f67a481a2bd96e3844c7040e960a61:' + r[6]
+    if git('rev-parse', spec).decode().strip() != r[7]:
+        raise SystemExit('Historical program version mismatch for ' + r[1])
+print('PASS 64 historical portfolio pins')
 seal='f0266c1abe7500c9db391a63c836310614b71842'
 charge='74a795ef5631948b7e77000faf22eba462e7ea7c'
 acquisition='e816c382c2d9bf4c5a95a946be466623815ce54b'
@@ -132,13 +144,13 @@ start = pins['anchors']['U31']['commit']
 end = json.loads((PINS/'advances.json').read_bytes())['changes']['heads/research/joint-acquisition-frontier-20261231']['tip']
 folder = 'new/joint-acquisition-frontier/core-concordance-v1'
 delta = git('diff','--no-renames','--name-status',start,end,'--',folder).decode().splitlines()
-if len(delta) != 83:
+if len(delta) != 119:
     raise SystemExit('Unexpected continuation delta')
 for change in delta:
     code, path = change.split('\t')
     if code != 'A' or (path, git('rev-parse', end+':'+path).decode().strip()) not in entries:
         raise SystemExit('Missing continuation '+path)
-print('PASS 83 Core XCI through CXVII reports and companions')
+print('PASS 119 Core XCI through CXXIX reports and companions')
 
 if (PINS/'advances.json').is_file():
     delta=json.loads((PINS/'advance-native.json').read_bytes())

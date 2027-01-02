@@ -15,7 +15,7 @@ python3 -I canonical/tools/repair_status.py --show 1b4221d8
 | Evidence | How to read it |
 |---|---|
 | [125 Mathlib sources](registry/repairs/mathlib-ports.json) | See [examples and assumptions](MATHLIB-PORTS.md). Compare the original body digest, the unified diff, patched bytes, declaration types and axiom sets. Definitions-only success is separate. Counts include generated declarations. |
-| [84 direct imports](registry/repairs/direct.json) | Four unchanged sources and 18 ports ran in ordinary Lean with 190 named axiom reports. The other 62 still require a fresh build. |
+| [84 direct imports](registry/repairs/direct.json) | 5 unchanged sources and 49 compatibility ports ran in ordinary Lean with 375 named axiom reports. The other 30 need a successful standalone build. |
 | [61 retries](registry/repairs/contexts.json) | Separate original, context, added imports and proof edits. An excerpt uses the enclosing assumptions. The intentionally invalid bad.lean is a rejection control. A source with no axiom requests can elaborate without printing a report. |
 | [Archived evidence](registry/repairs/history.json) | Across 196 logs on 171 distinct source blobs, 180 logs match every requested name. Six include errors, five have incomplete output and five have no receipt. Several logs can concern one source. The [sealed index](registry/repairs/sealed-index.json) is checked separately against the source and its manifest. |
 

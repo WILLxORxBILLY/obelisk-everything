@@ -1,0 +1,65 @@
+[
+  {
+    "step": "calibrate",
+    "after": [],
+    "kind": "native",
+    "sources": ["P01", "N32", "U31", "C112"],
+    "fields": ["characters", "preparation"],
+    "premise": "Use the marked E orbit and the origin offsets of the declared readers.",
+    "check": "composition/composition.obl"
+  },
+  {
+    "step": "compile",
+    "after": ["calibrate"],
+    "kind": "native with host lift",
+    "sources": ["N04", "F22"],
+    "fields": ["profile", "grade", "quotient", "phase"],
+    "premise": "The host transposes profiles 2 and 3. The only allowed continuation is the named turn.",
+    "check": "tools/execution_join.py"
+  },
+  {
+    "step": "transport",
+    "after": ["compile"],
+    "kind": "conditional equality",
+    "sources": ["B20", "C117", "C123", "C125", "G91"],
+    "fields": ["grade", "next_grade"],
+    "premise": "Pair loops share a signed frame. Only the final integer shear is reduced modulo two.",
+    "check": "fixture/Composition.lean"
+  },
+  {
+    "step": "deliver",
+    "after": ["compile", "transport"],
+    "kind": "software event",
+    "sources": ["U52", "G88"],
+    "fields": ["reads", "wrote", "phase"],
+    "premise": "One outstanding offer and a trusted receiver. A cold zero makes no write.",
+    "check": "tools/guarded.py"
+  },
+  {
+    "step": "decode",
+    "after": ["calibrate", "deliver"],
+    "kind": "signed model",
+    "sources": ["C109", "C114", "C115", "C116", "C127", "G78", "G85", "G87"],
+    "fields": ["phase", "preparation", "sector", "decoded"],
+    "premise": "Use the offered bit to select the test return. The coherent quarter and sign are supplied.",
+    "check": "tools/annulus_join.py"
+  },
+  {
+    "step": "pinch",
+    "after": ["calibrate", "compile"],
+    "kind": "conditional measurement",
+    "sources": ["F09", "G02", "C13", "C118", "C119", "C120", "C121"],
+    "fields": ["profile", "quotient"],
+    "premise": "Uniform coherent cases and a generator resolving the selected partition are additional inputs.",
+    "check": "tools/compose.py"
+  },
+  {
+    "step": "vary access",
+    "after": ["decode", "pinch"],
+    "kind": "scope comparison",
+    "sources": ["U77", "U81", "U85", "C128", "C124", "C126", "K01"],
+    "fields": [],
+    "premise": "Check separately what the observer receives. The receiver count proves no asymptotic or hardware bound.",
+    "check": "COMPOSITION.md"
+  }
+]

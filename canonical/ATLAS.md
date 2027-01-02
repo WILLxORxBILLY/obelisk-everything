@@ -1,5 +1,7 @@
 # What a record must keep
 
+Start with [one connected computation](COMPOSITION.md). Follow the [compiled turn](EXECUTION-JOIN.md), the [geometry of its ports](GEOMETRY-JOIN.md) and [the signed detector](ANNULUS-JOIN.md) against the same [case table](composition/receipt.json).
+
 For the geometric route, see [continuous ports and higher fusion](PORTS-AND-FUSION.md).
 
 The [claim graph](registry/graph.json) gives the hypotheses, source commit, blob, locator, aliases and upstream IDs behind the [readable register](registry/THEOREMS.md). A dependency can identify a comparison or an added model assumption. Only the stated implication travels along an edge.

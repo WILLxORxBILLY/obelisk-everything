@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2027-01-02T20:46:40Z",
+  "as_of_utc": "2027-01-02T21:31:31Z",
   "changes": {
     "heads/claude/charming-lamport-jwhw0a": {
       "base": "01c313193d876272908564757dc614555c3e8a38",
@@ -338,13 +338,14 @@
         "239fd972aac5ffdb9f614e6c25ffd7abbe575376",
         "69c076e22cb7565853bf988bf83cd5ec7cf38abd",
         "397232d3d408761df78ed212e7155991b5f621e1",
-        "586c6e20e154ade99e3d26946b8e47cf88aa66c4"
+        "586c6e20e154ade99e3d26946b8e47cf88aa66c4",
+        "121e659586e44e5ea236d72f523bd4b3a7f102ae"
       ],
-      "commits": 7,
+      "commits": 8,
       "disposition": "Keep the native collision and Lean sources at their publication pin. Review the geometry assumptions separately.",
       "fork_ref": "heads/archive/main-20270102-8de022d4",
       "paths": {
-        "A": 31
+        "A": 32
       },
       "reviewed_entries": [
         "G48",
@@ -360,10 +361,11 @@
         "G73",
         "G74",
         "G75",
-        "G76"
+        "G76",
+        "G88"
       ],
-      "tip": "121e659586e44e5ea236d72f523bd4b3a7f102ae",
-      "tree": "343881dfcca998be50ce2c799b0ccb593ff2e135"
+      "tip": "ffce2b5f1c3ad2cc7eb14b239766094be64d94c0",
+      "tree": "60054d2235b950a035554bb3366272e0c685484f"
     },
     "heads/cursor/native-arf-acquisition-4927": {
       "base": "840619dfeb9d387c1fb0755d84dff08f9d314fe6",
@@ -383,18 +385,25 @@
     },
     "heads/cursor/native-clifford-interferometer-4927": {
       "base": "fd0a9e3b272fa7429f1f02ad6ad11f101a16f4a4",
-      "commits": 1,
+      "checkpoints": [
+        "a1de3bdabc13c829fc6b7630f24051fd424d75cf",
+        "a6828c953c4c28e84b6996156c9d0f5c82fe49d0"
+      ],
+      "commits": 3,
       "disposition": "Retain the Clifford interferometer, its prepared sign and the unprepared counterexample at the source pin.",
       "fork_ref": "heads/archive/main-20270102-fd0a9e3b",
       "paths": {
-        "A": 7
+        "A": 24
       },
       "reviewed_entries": [
         "G78",
-        "G79"
+        "G79",
+        "G85",
+        "G86",
+        "G87"
       ],
-      "tip": "a1de3bdabc13c829fc6b7630f24051fd424d75cf",
-      "tree": "7932c099dda270f118d4e37720e7149d617967d9"
+      "tip": "f6dabf4911e821febd8ad4a40be7d32cd35c096f",
+      "tree": "cc55b4345b2c23da23fee580f8a28d6586b1ca42"
     },
     "heads/cursor/native-occurrence-reuse-563d": {
       "base": "8de022d471f67a481a2bd96e3844c7040e960a61",
@@ -528,12 +537,13 @@
         "ef60b66d514eba04c08c6b8902911afcb4fb4911",
         "6da73c392707131442d4e1ea25e86a2e62db346c",
         "8de022d471f67a481a2bd96e3844c7040e960a61",
-        "fd0a9e3b272fa7429f1f02ad6ad11f101a16f4a4"
+        "fd0a9e3b272fa7429f1f02ad6ad11f101a16f4a4",
+        "390877aee18db88f865e5cf9708b22274bcc2b41"
       ],
-      "commits": 31,
+      "commits": 32,
       "disposition": "Earlier integration preserved.",
       "paths": {
-        "A": 324,
+        "A": 327,
         "M": 26
       },
       "reviewed_entries": [
@@ -541,8 +551,8 @@
         "B34",
         "B35"
       ],
-      "tip": "390877aee18db88f865e5cf9708b22274bcc2b41",
-      "tree": "e3f5380f0bfd3a8d15cf94b85f9e72757d055907"
+      "tip": "df55a77351bfc52d4e6ea542cc07856b97678822",
+      "tree": "c1386296a8a2e0b22eadb0b004e8f9d13204b4f7"
     },
     "heads/research/field-acquisition-a25691d8": {
       "base": "69543f18b5fd86f7dfe9600a7ef8c2d923a570a9",
@@ -552,12 +562,13 @@
         "981637e0a0a330bda137e02b85fdfc7c9809d6b9",
         "b4df24bfcb4eca475de58e0bd8b12ad209a37b35",
         "6a9c19dc816e83b4ec3d6e00ea2a4ac635564243",
-        "d10a1b0e36dd8038b514828ed0a7975e2938c886"
+        "d10a1b0e36dd8038b514828ed0a7975e2938c886",
+        "71646f35af2f4ab58b4026ca16f1eca6cb14b3db"
       ],
-      "commits": 7,
+      "commits": 8,
       "disposition": "Selected results reviewed. Remaining claims retained by reference.",
       "paths": {
-        "A": 133,
+        "A": 150,
         "M": 7
       },
       "reviewed_entries": [
@@ -573,10 +584,13 @@
         "A62",
         "A63",
         "A64",
-        "A65"
+        "A65",
+        "A66",
+        "A67",
+        "A68"
       ],
-      "tip": "71646f35af2f4ab58b4026ca16f1eca6cb14b3db",
-      "tree": "ed2e6aaedd255ba88b062e4ddaacb0d71271ea3d"
+      "tip": "d9c6a959df460a395a017a678d17baaa9cad2f94",
+      "tree": "d5f83cb1debe641f101a2e44fc88e6bb32ea18d1"
     },
     "heads/research/force-discovery-d92abba": {
       "base": "0735aaabcf90e549eeddc977c720a7e0c41d1d96",
@@ -768,12 +782,16 @@
         "2adf4494a39aeaca481f83d2729b99f9077fbb93",
         "199d73f95ef873f71fd3f08a9e0911576a9d3e70",
         "072209aec74f69e63852d645148f5c2470421cb2",
-        "dd7edb048cee1cf39b665482e958e738de3db4e2"
+        "dd7edb048cee1cf39b665482e958e738de3db4e2",
+        "01edc34cdaceb54755ba85dcd29a7c46658da1c1",
+        "99dad8bdd8eafd484cb853cb39956865f9acb3f4",
+        "4198eb4901b0ad083f91fd57664a564531c3c93a",
+        "afffbc2c8080c909adf8124c259b9ccbb3377410"
       ],
-      "commits": 6,
+      "commits": 10,
       "disposition": "Selected results reviewed. Remaining claims retained by reference.",
       "paths": {
-        "A": 123,
+        "A": 184,
         "M": 3
       },
       "reviewed_entries": [
@@ -785,10 +803,18 @@
         "H44",
         "H45",
         "H46",
-        "H47"
+        "H47",
+        "H48",
+        "H49",
+        "H50",
+        "H51",
+        "H52",
+        "H53",
+        "H54",
+        "H55"
       ],
-      "tip": "01edc34cdaceb54755ba85dcd29a7c46658da1c1",
-      "tree": "7725dedc7541b7a37a5abdc255dc37e9e2422587"
+      "tip": "1f6298d22f0593c3d537e2dfa9fef514ff26ae16",
+      "tree": "c21bd1ad830faa80d2f46bbe015a54b5ed9ed26f"
     },
     "heads/research/integrative-20261229-d92abba": {
       "base": "4f8f4ffb5fa5bacd963b6026e313eb6ec48e1205",
@@ -813,12 +839,17 @@
         "bd4b50678c18ff9fd10d408a4c503ab09a98912e",
         "b9eff5490abcc6eb7a50aac6e666df3dd76bc97d",
         "a66034cc01aae9e7255282e74f0704f50eaeb8e8",
-        "1def6e7a50dbf9b5e7cce76a1e4e9580eb08e56c"
+        "1def6e7a50dbf9b5e7cce76a1e4e9580eb08e56c",
+        "f494e6a7f75d83c275ecf0a9c6c38b0ca5d71de1",
+        "46c89ab223054c3b1bfe8d8f60ce20133a971582",
+        "da131998352faa79bf9ef155387e9e0d68639779",
+        "e14b6ec07b502c5c1b48329ece2539c8427f0d9b",
+        "0855bd445ac609c06e7f7f2f4282139b5c5ea9a1"
       ],
-      "commits": 24,
+      "commits": 29,
       "disposition": "Selected results reviewed. Remaining claims retained by reference.",
       "paths": {
-        "A": 592,
+        "A": 686,
         "M": 1
       },
       "reviewed_entries": [
@@ -854,10 +885,22 @@
         "M105",
         "M106",
         "M107",
-        "M108"
+        "M108",
+        "M109",
+        "M110",
+        "M111",
+        "M112",
+        "M113",
+        "M114",
+        "M115",
+        "M116",
+        "M117",
+        "M118",
+        "M119",
+        "M120"
       ],
-      "tip": "f494e6a7f75d83c275ecf0a9c6c38b0ca5d71de1",
-      "tree": "7b96f94772cba572f28a0b9754b500cede7e6223"
+      "tip": "9b0616dabf6e27647da291651e3c57088e1ef5dc",
+      "tree": "9bf97bbe61f03403e1f31bd6f92a46a31941b563"
     },
     "heads/research/joint-acquisition-frontier-20261231": {
       "base": "60f8ba02ddfdbcbd99c5afaf657bb5e4957b94ae",
@@ -983,12 +1026,65 @@
         "ba4cb02c5725de26bcac448e7422f1cc8402fc2d",
         "a2a12f2ae96183a5faf79c3b74e5339ef55caec8",
         "959076ee9cf48d9f630c327c414cae9a9e31a21e",
-        "ae69650996cf8c9dc956cf40b227e7eb0c0346eb"
+        "ae69650996cf8c9dc956cf40b227e7eb0c0346eb",
+        "6d45a2fccd486b062d6d9d30131a0bbc19996fd1",
+        "00559fbfd0ac69314d1ef03b6bfdc29e709724a6",
+        "de0ccce9e262680f84d2b34bf1918982cae2605a",
+        "e6ab983db5d6a55dff7fcdeadca033603ff961e6",
+        "0aa1a3453f41b96a1b70bf44f059dc6fd57fa1dd",
+        "fc22c77d87017f41c02a8adad262e1162d8d08c5",
+        "8848cf41c1a9617d6e5d74efb88b78a6c7d92a59",
+        "8ec5abd038c2957aae17641e900b6a459a77f765",
+        "5a04979ec4ccfa26a036e6e98d26e70cdab6417b",
+        "8ea822808ceacaca0aaf6a3974ec8a727dcb1720",
+        "a879414f1c07b164c4b745d49e832cbfcee1edf9",
+        "2e5b65fc618740b22b783e7c480066dcd4140149",
+        "4f3cd121c9676e30f1d2562485845111f39be606",
+        "7db673c86c6168e6cc4321a8976c85fb66a59bc9",
+        "d3bb94eef9ed78abb27dd099284e203c4b08a3e2",
+        "59b2af09732418274676b536720fb200d87b189f",
+        "d9e9599934b924152fb77a1e955f4dc918e2831e",
+        "5e4857ad1243882dacb19567c69c0417cbb37d18",
+        "f657efdd49e2db7158dca59ff87dd2b22265b37a",
+        "4669d87a052b15b65dd38d3cd9c63c316b7efc21",
+        "35725322fc421f7cddb16f52d58527415fac7840",
+        "2e15abe70287dbdb890deefda40aa79b4d4cf77d",
+        "2cb2548d53fd88ae6be6b421d71fa6d661c3bd80",
+        "4ae4e9d736146f1c07f765be60d22498533d8a30",
+        "e782bea57bd75e8a260b1e939ac5e70adca308b1",
+        "c83d99f00b6639637d7909c0cdaa035b899ab5ac",
+        "8a4c97ab8be2e858c282e51b4d398d4dd431a107",
+        "9fe14beb5a5b69f8e935f88ae99b8be20c3d76ca",
+        "1a5fb406c8279d407ddecbb32588664c50c9b9ce",
+        "d7faeb5c07ef9a8d434dddc0bf27705ee4142e55",
+        "6717ebf8e2e37dc09720e1294fdf331f2a99c369",
+        "5189f0f0db60be417e7d8964d668a7234ab09570",
+        "a649e2c66febccab5b92f0844c82e2239e94f30f",
+        "0724f44486030725c8d5360f199346bb0256b45a",
+        "f8e704def56a0a3c8be6c4aaa92ebc293e260bc7",
+        "8db339ddbc4fca03ee24b6eef4a8ec5a9adc7fe9",
+        "ccf4d4af087dd7cc5de16ecd2b01ca21df2e07aa",
+        "ba2936f1d4c9bf2e2ae4054df8d0e125c34e5b45",
+        "a2dac00a8905040d1e8df6ec3ca465f7fb3c0ccc",
+        "83ddfa85461c81902354ab89ce4d41ce76a57de4",
+        "600356c97270533deb31449e27f5415d38af726c",
+        "a6d0a361ab2e8800fc6149dee62d0e387c00268f",
+        "e4220b53cbe095a00c88776ec55d86a69555cdf1",
+        "85a5acee7acc9b770c2d5344f714cb4024715a4a",
+        "694846951dcaf717dff1961052b38367961e8030",
+        "6b670e6eec571822d90752b10045eb4a03d7730e",
+        "d0b1807b30419ffe9e4d7a384995fa727a9a7797",
+        "66caf7ffd58bc021d62eebac0746751511f30cd1",
+        "b80f0ac429832bbda77f71ce1aa2119e99939abc",
+        "29e389c877dbe33291652237726676281c7963d8",
+        "12eafc5ae6b7f421abe57859cc84d0b4d160db33",
+        "83bca74281f687de2b519b0719895b946c25b7f8",
+        "af0c0ecf4789f266c401858b8ec87939b2f33cfa"
       ],
-      "commits": 180,
+      "commits": 233,
       "disposition": "Selected results reviewed. Remaining claims retained by reference.",
       "paths": {
-        "A": 182
+        "A": 235
       },
       "reviewed_entries": [
         "C55",
@@ -1154,10 +1250,38 @@
         "B48",
         "B49",
         "C117",
-        "G77"
+        "G77",
+        "C118",
+        "G80",
+        "C119",
+        "G81",
+        "C120",
+        "G82",
+        "C121",
+        "G83",
+        "C122",
+        "G84",
+        "B50",
+        "B51",
+        "B52",
+        "C123",
+        "G89",
+        "C124",
+        "G90",
+        "C125",
+        "G91",
+        "C126",
+        "G92",
+        "C127",
+        "G93",
+        "C128",
+        "G94",
+        "C129",
+        "G95",
+        "B53"
       ],
-      "tip": "6d45a2fccd486b062d6d9d30131a0bbc19996fd1",
-      "tree": "8941e05ab6e1ffe4ee9e306ca725176fff870baf"
+      "tip": "f00311ad1cf1d9868bdbfa2e0d8a5e1f6560787f",
+      "tree": "7c240a5a225d61cccc638344d1f6c82c4cfdfd74"
     },
     "heads/research/master-unification-d92abba-7f31": {
       "base": "3f829359d497667de3b06548daf57ab3d700f28b",
@@ -1169,12 +1293,15 @@
         "ecc70f042764e1076724df1aa1432b1f0eb8acdd",
         "86771b8c2b36faaea780d6869000e4306d4154dd",
         "bf3dc89d210d820dbd8dd7b2de986f4370f7107f",
-        "fab797510c8a55e6e87223b7eeda209603272cbc"
+        "fab797510c8a55e6e87223b7eeda209603272cbc",
+        "1f9792d21a935c55bc3efc99bca4dbb9e22a321a",
+        "2ffdcf6f50b10c1933841e998bb6b5edf0edccc8",
+        "64a8832b8a99bd5a955f03c15679b860f24acfff"
       ],
-      "commits": 9,
+      "commits": 12,
       "disposition": "Selected results reviewed. Remaining claims retained by reference.",
       "paths": {
-        "A": 768,
+        "A": 900,
         "M": 1
       },
       "reviewed_entries": [
@@ -1204,10 +1331,22 @@
         "U73",
         "U74",
         "U75",
-        "U76"
+        "U76",
+        "U77",
+        "U78",
+        "U79",
+        "U80",
+        "U81",
+        "U82",
+        "U83",
+        "U84",
+        "U85",
+        "U86",
+        "U87",
+        "U88"
       ],
-      "tip": "1f9792d21a935c55bc3efc99bca4dbb9e22a321a",
-      "tree": "7677b2c33819899c4151c06b684fdc1ee9f8e3cf"
+      "tip": "2910e32ef302414be8dc239359132c22159efa4b",
+      "tree": "056e04c991c2e8bf6c8be823317550faad3c6379"
     },
     "heads/research/multiscale-geometry-learning-d92abba-6668": {
       "base": "e53d834d18aab27d4612330d56729dda0e576fc5",
@@ -1259,13 +1398,15 @@
         "b50926e7b084020f161222806d7e049b05773a06",
         "0a406b4811dd23b6c9ea17eca263a0fb66602542",
         "83c35e0cd9d1517a09a43e0d86e665a2daa7b46f",
-        "24243b1e314dab7028df3782045814ed1341354a"
+        "24243b1e314dab7028df3782045814ed1341354a",
+        "8744020d3e6bf8c7823b5a5563538263a96fa864",
+        "8e8e7a7bf58f7979bdb676b8265f065e837579f1"
       ],
-      "commits": 13,
+      "commits": 15,
       "disposition": "New research branch from archived main. Compare the signed code with the chronological contact tensor under their separate access assumptions.",
       "fork_ref": "heads/archive/main-20270102-0de3535d",
       "paths": {
-        "A": 206
+        "A": 246
       },
       "reviewed_entries": [
         "J08",
@@ -1299,10 +1440,17 @@
         "J68",
         "J69",
         "J70",
-        "J71"
+        "J71",
+        "J76",
+        "J77",
+        "J78",
+        "J79",
+        "J80",
+        "J81",
+        "J82"
       ],
-      "tip": "8744020d3e6bf8c7823b5a5563538263a96fa864",
-      "tree": "c3c38dff422ddb85aa821e8f6ce4e36057ebabe4"
+      "tip": "60fe22544ed586f8175e4aa4702c96e76921863f",
+      "tree": "31cc4a280dc4139df599b1bc0579f7a40bbc0c4f"
     },
     "heads/research/nonabelian-fusion-d92abba-6b38": {
       "base": "b442aa0d38225541ca946f11b6dc159d07b06157",
@@ -1329,12 +1477,15 @@
         "d7e0bd0fa223c4775493333280eaa5cda91f76aa",
         "4ce736d0232a285a3177fba6f63242653a988469",
         "ca28f752021e9d3286ac9746288d35173a8b7a2b",
-        "8835a0ee18b8020cdfc5fe5a416d1f229c6127fc"
+        "8835a0ee18b8020cdfc5fe5a416d1f229c6127fc",
+        "4b59ad12e442b3d9e57291b79d5cb68c2296d77f",
+        "ff2c08b78dc0d8203e448df510bad8550fa3046b",
+        "d62e430b88abf17ba8afd75c3c78a4b03de74127"
       ],
-      "commits": 24,
+      "commits": 27,
       "disposition": "Selected results reviewed. Remaining claims retained by reference.",
       "paths": {
-        "A": 98,
+        "A": 108,
         "M": 13
       },
       "reviewed_entries": [
@@ -1391,10 +1542,14 @@
         "J64",
         "J65",
         "J66",
-        "J67"
+        "J67",
+        "J72",
+        "J73",
+        "J74",
+        "J75"
       ],
-      "tip": "4b59ad12e442b3d9e57291b79d5cb68c2296d77f",
-      "tree": "12d6cb95757b276d2801b04272d5496e39256e3e"
+      "tip": "c1ec93fb7e2afd612a3e719e43a7c8b973f5d69b",
+      "tree": "710a2b10a888de0fd79ecd92560e2a967125e30e"
     },
     "heads/research/observable-act-20270101": {
       "base": "479904b6f2ffff877f056d3c17cc427059ed5bdd",
@@ -1744,6 +1899,7 @@
     "heads/archive/main-20270102-aa7843ae": "aa7843aebba0bbd1bcaf3aa20fc63dae72bfd444",
     "heads/archive/main-20270102-acde6971": "acde69717cbfd9a07463863d7b0ab8e35e03551e",
     "heads/archive/main-20270102-bea9ee5d": "bea9ee5d958a6b695c5cc8259e1c00606b174c01",
+    "heads/archive/main-20270102-df55a773": "df55a77351bfc52d4e6ea542cc07856b97678822",
     "heads/archive/main-20270102-e30a7c0b": "e30a7c0bdc30de9fc8ff8fe98858aa758599cea3",
     "heads/archive/main-20270102-e8c4e123": "e8c4e1237def48c5085a533e55584c91941f162a",
     "heads/archive/main-20270102-ef60b66d": "ef60b66d514eba04c08c6b8902911afcb4fb4911",
@@ -1762,6 +1918,7 @@
     "heads/integration/reuse-20270102": "0de3535d34019ebe814e36b064c8ee6f3dd7d755",
     "heads/integration/semantic-centenary-20270102": "6da73c392707131442d4e1ea25e86a2e62db346c",
     "heads/integration/semantic-hurwitz-20270102": "fd0a9e3b272fa7429f1f02ad6ad11f101a16f4a4",
+    "heads/integration/semantic-nappe-20270102": "df55a77351bfc52d4e6ea542cc07856b97678822",
     "heads/integration/semantic-port-tower-20270102": "390877aee18db88f865e5cf9708b22274bcc2b41",
     "heads/integration/semantic-replay-20270102": "ef60b66d514eba04c08c6b8902911afcb4fb4911",
     "heads/integration/semantic-scalar-20270102": "8de022d471f67a481a2bd96e3844c7040e960a61"
@@ -1828,7 +1985,16 @@
     "2027-01-02T20:28:43Z",
     "2027-01-02T20:34:46Z",
     "2027-01-02T20:37:56Z",
-    "2027-01-02T20:42:58Z"
+    "2027-01-02T20:42:58Z",
+    "2027-01-02T20:46:40Z",
+    "2027-01-02T21:00:55Z",
+    "2027-01-02T21:06:20Z",
+    "2027-01-02T21:09:35Z",
+    "2027-01-02T21:12:23Z",
+    "2027-01-02T21:15:19Z",
+    "2027-01-02T21:19:28Z",
+    "2027-01-02T21:22:43Z",
+    "2027-01-02T21:28:50Z"
   ],
-  "scope": "106 heads and zero tags. The original 64 branches are supplemented by 9 research branches and 33 preservation refs. See current/manifest.json."
+  "scope": "108 heads and zero tags. The original 64 branches are supplemented by 9 research branches and 35 preservation refs. See current/manifest.json."
 }

@@ -133,3 +133,23 @@ Two restrictions matter for resource bounds. The [seven-call exclusion](registry
 ## Core CXI through CXVII
 
 Follow the [historical proofs and their continuation](PORTS-AND-FUSION.md) from shared real ports through the marked C76 triangle, dyadic condensation and the common spin annulus.
+
+## Core CXVIII through CXXIX
+
+The [composed program](COMPOSITION.md) supplies the port directions for [CXVIII](registry/THEOREMS.md#c118). The signed bias determines the compression defect. It also determines a binary entropy once a preparation and a probability rule have been specified. Its zero locus forces maximal dyadic fusion. [CXIX](registry/THEOREMS.md#c119) uses a square of generated directions to exhibit equal discrete data with different thermal weights. [CXX](registry/THEOREMS.md#c120) fixes those weights and changes the running generator. Only the latter change is needed to move from zero to maximum dynamism at a nonzero contrast.
+
+[CXXI](registry/THEOREMS.md#c121) gives the corresponding all-size statement for the historical critical binary exponential. For an orthogonal record carrier the actual spectral resolution fixes the ceiling. The [receipt](composition/receipt.json) uses the 32 native cases to calculate the change under successive identifications of records. Efficient access to those records requires a separate algorithm and cost model.
+
+[CXXII](registry/THEOREMS.md#c122) identifies the ten-coordinate conformal part of the compass. Nine null directions leave the scalar invisible. [CXXIII](registry/THEOREMS.md#c123) allows the complex fixed directions of J and derives Gaussian-rational frame changes. A closed path at one fixed two-port base can still only preserve or swap its two lines. [CXXIV](registry/THEOREMS.md#c124) uses two generated frame words with identical scattering powers. Their relative phase selects X or Y. With X running, only Y moves for nontrivial transfer. The physical calibration of a source, the scale of a null ray and general curvature remain separate inputs.
+
+[CXXV](registry/THEOREMS.md#c125) supplies the missing pair-switch contract. The [worked loop composition](COMPOSITION.md#the-same-turn-from-closed-port-loops) takes the product back into the native receiver. This separates the theorem about one fixed base from what changes when pair contexts can switch. [Master XIV](registry/THEOREMS.md#u85) gives another use for the same critical width. For a decoder protected under future turns the common predictive class count must divide the minority count. Its [two-slot consequence](registry/THEOREMS.md#u86) combines the alignment hypotheses of [Integration 40](registry/THEOREMS.md#m111) with full late access to the sender remainder.
+
+Run `python3 -B canonical/tools/continuations.py --tables` in a checkout with the pinned Git objects for the exact archived output comparisons, including the numerical entropy controls. Python needs the scientific dependencies described above. The [twelve new report controls](registry/THEOREMS.md#g80) start at G80 and end at G95, interleaved with other branches.
+
+[CXXVI](registry/THEOREMS.md#c126) prices the physical reading of the two CXXIV transfers. At barrier 64 and error one tenth, the exact [threshold test](registry/THEOREMS.md#g92) rejects 523 fresh coherent scattering outputs and accepts 524. Power alone cannot distinguish the models. If the observer receives copies of the center image instead, three X readings suffice. An experiment must specify which of those records actually arrives.
+
+[CXXVII](registry/THEOREMS.md#c127) identifies the common signed loop basis with the [annulus representation](ANNULUS-JOIN.md#closed-loops-on-the-same-signed-carrier). [CXXVIII](registry/THEOREMS.md#c128) returns to [Master XIV’s retry problem](registry/THEOREMS.md#u82). If each allowed operation has a certified reset component and the remaining weight plus refresh error stays below one, the unobserved residual contracts up to a calculable floor. A reset may still reveal information in the output. The estimate retains that information in the full observed prefix. Finite approximate agreement alone supplies no reset margin.
+
+[CXXIX](registry/THEOREMS.md#c129) turns the reset assumption into a test of a supplied Choi matrix. The [flagged example](registry/THEOREMS.md#g95) refreshes memory even when the entire output preserves the original bit. The distinction matters when a future operation can only touch the remaining memory.
+
+The [64-program map](registry/THEOREMS.md#b53) is stored on the parent research branch. Its historical paths resolve against 8de022d4. The source checker validates every version there. The historical status column and the proposed modern correspondences are separate from this registry’s proof assessments.
