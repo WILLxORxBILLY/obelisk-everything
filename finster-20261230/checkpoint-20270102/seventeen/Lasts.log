@@ -1,0 +1,7 @@
+Lasts.lean:7:0: warning: automatically included section variable(s) unused in theorem 'Lasts.stay_in_step':
+  [SMulCommClass ℝ R M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [SMulCommClass ℝ R M] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Lasts.stay_in_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lasts.same_time' depends on axioms: [propext, Classical.choice, Quot.sound]

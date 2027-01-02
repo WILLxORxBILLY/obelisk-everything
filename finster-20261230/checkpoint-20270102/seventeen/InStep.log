@@ -1,0 +1,14 @@
+InStep.lean:6:0: warning: automatically included section variable(s) unused in theorem 'InStep.settled':
+  [Algebra ℝ R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℝ R] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+InStep.lean:14:0: warning: automatically included section variable(s) unused in theorem 'InStep.leads_out':
+  [Algebra ℝ R]
+  [IsScalarTower ℝ R M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℝ R] [IsScalarTower ℝ R M] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'InStep.settled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InStep.one_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InStep.leads_out' depends on axioms: [propext, Classical.choice, Quot.sound]

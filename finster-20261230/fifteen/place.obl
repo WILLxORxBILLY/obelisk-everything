@@ -1,0 +1,27 @@
+# A place where no record can be read. Three cells: x1 with y1, x2 with y2, x3 with y3. In a cell the two are other, and the cells are silent to each other.
+# 1 to 3 (three cells): z = y1 with y2 with y3 is other to x1, x2 and x3: a thing with three sides. x1, x2, x3 are silent to each other, and y1, y2, y3 tell them apart.
+# 4 to 6 (two cells, the first two): x1 and x2 are silent. What is silent to both there is x1, x2 or the two together. What is other to x1 and to x2 is silent to the two together. So there is no third side.
+model Place {
+  port [x1, y1, x2, y2, x3, y3]
+  compare = [[0,1,0,0,0,0], [1,0,0,0,0,0], [0,0,0,1,0,0], [0,0,1,0,0,0], [0,0,0,0,0,1], [0,0,0,0,1,0]]
+}
+case xs = [x1, x2, x3]
+case ys = [y1, y2, y3]
+case two = [x1, x2]
+case q1 = [x1]
+case q2 = [x2]
+read z1 = [0]
+read z2 = [0, 0]
+read z3 = [0, 0, 0]
+read d1 = other(compare(other(y1, other(y2, y3)), xs), [1, 1, 1])
+prove force(z3, 0, d1, 0)
+read d2 = compare(other(x1, other(x2, x3)), xs)
+prove force(z3, 0, d2, 0)
+read d3 = other(compare(x1, ys), compare(x2, ys))
+refute force(z3, 0, d3, 0)
+read d4 = compare(other(x1, x2), two)
+prove force(z2, 0, d4, 0)
+read d5 = other(compare(other(y1, y2), two), [1, 1])
+prove force(z2, 0, d5, 0)
+read d6 = other(compare(other(y1, y2), q1), compare(other(y1, y2), q2))
+prove force(z1, 0, d6, 0)
