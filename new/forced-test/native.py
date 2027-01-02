@@ -81,6 +81,20 @@ def bench(name,g,x,y,W,local):
         L+=['prove covers([oneTurn],secretPair)']
         expr=[f'compare({p},other({T[0][j]},{T[-1][j]}))'for T in A for j in range(k)for p in Z]
         read('returnDelta',expr,[0]*len(expr));L.append('prove force('+array([0]*len(expr))+',0,returnDelta,0)')
+    if k==8:
+        added=json.loads(Path('evidence/repair.json').read_text())
+        extras=added['repair'];bv=added['answers'];more=[]
+        for h,(i,j) in enumerate(extras):
+            tests=[]
+            for d,s in enumerate('ab'):
+                u,v=D[d][i],D[d][j]
+                tests.append(f'compare({u},{v})')
+                D[d][j]=s+'r'+str(h)
+                L.append(D[d][j]+f' = turn({u},{v})')
+            read('more'+str(h),tests,[bit(b,h)for b in bv])
+            more.append('more'+str(h))
+        L.append('prove covers('+array(rec+more)+',secretPair)')
+        L.append('prove covers(['+more[0]+'],secretPair)')
     a=verify(save(name,L))['values']
     for key,t in val.items():assert vals(a,key)==t,(name,key)
     print('Native',name,len(W),'hits per run',sum(map(len,val.values())),'read bits verified')

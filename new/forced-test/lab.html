@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Obelisk · Which comparison actually ran?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1ef;color:#153346;font:16px/1.5 system-ui,sans-serif}main{max-width:1230px;margin:auto;padding:23px 16px}h1{font:clamp(30px,4vw,49px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:12px 0}p{margin:7px 0 15px}nav,section,.strip{display:flex;gap:8px;align-items:center;flex-wrap:wrap}section{background:white;padding:11px 12px;border:1px solid #b5c8c6;border-top:0}button{background:white;border:1px solid #adc0bd;border-radius:6px;font:600 14px system-ui;padding:10px 13px;color:#153346;cursor:pointer}button:hover{border-color:#007c70}button[aria-pressed=true],#play{background:#123446;color:white}button:focus-visible,input:focus-visible{outline:3px solid #bb461a;outline-offset:2px}#screen{background:#fffefa;overflow:auto;margin-top:12px;border:1px solid #b5c8c6}svg{min-width:850px;width:100%;display:block}input{min-width:145px;flex:1;accent-color:#007569}output{font:600 15px monospace}article{background:white;flex:1;padding:17px;min-width:min(100%,325px);align-self:stretch;border-radius:7px}b,.k{color:#007064}article p{margin:5px 0}small,.k{font:700 12px/1.5 monospace;letter-spacing:.09em}.strip{margin-top:12px;gap:12px}#extract{color:#973512}#counter{padding-top:8px;display:block}#scope{margin-top:14px;font-size:14px}footer{margin-top:16px;font:13px monospace;color:#506872}@media(max-width:650px){main{padding:14px 9px}button{font-size:13px;padding:9px}section{gap:5px}}
+</style><main><div class=k>OBELISK &nbsp; / &nbsp; EXECUTION &nbsp; + &nbsp; COMPARISON &nbsp; / &nbsp; 02 JAN 2027</div>
+<h1>Which comparison actually ran?</h1>
+<p>Follow two configurations through the same word of turns. A colored outline marks a comparison whose answer differs. The selected contact is teal.</p>
+<nav id="choices" aria-label="Cases"></nav><div id="screen"></div>
+<section><button id="prev" aria-label="Previous contact">←</button><button id="play">Play</button><button id="next" aria-label="Next contact">→</button><input type="range" min="0" id="seek" aria-label="Contact number"><output id="position"></output><button id="extract">Try a separating test</button><button id="save">Export SVG</button></section>
+<div class=strip><article><div class=k>WHAT TO WATCH</div><p id="story"></p><b id="counter" aria-live="polite"></b></article><article><div class=k>THE EQUATION IN THE ORIGINAL NAMES</div><p id="equation"></p><p id="mask"></p></article></div>
+<div id=scope>Each frame shows the values immediately before the selected hit. The rank includes that hit. The inspector can see both complete tables. The contact record contains only the chosen names and the two runs’ respective one-bit answers. Grade numbers are masks on the same ambient basis, with exclusive-or for addition. On narrow screens scroll sideways across the plate.</div>
+<footer>F7 / F18 / F20–22 &nbsp; · &nbsp; Mathematical continuation &nbsp; · &nbsp; No automatic delivery or physical occurrence assumed</footer></main>
+<script>
+const data=DATA_HERE;
+const $=s=>document.getElementById(s),ink='#153648',jade='#00786b',red='#b34219',paper='#fffefa',soft='#e4ece9',gray='#496373';
+const cases=[
+ ['Six','Six contacts','Every ordered pair can fire and miss the change','Watch contacts 3 and 4. The outer slots meet after the middle grade moves. They now test the old 1,2 comparison. Four rounds restore all original grades.',2],
+ ['Every','Every enabled action','Every table action occurs in each run','Both runs visit all four connected tables. Each of the 18 enabled table and action combinations occurs once per run. Their ordered answers agree.',7],
+ ['Local','Peer 1','One peer sees exactly the same operands','Follow slot 1. In every encounter it joins, the two actual input grades match across runs, as do both resulting grades. All six directions occur and the grades return.',5],
+ ['Short','Peer 2','A shortest restoring tour for peer 2','Ten positive hits suffice for this case. Even a complete record of the operands that slot 2 encounters leaves the hidden edge undecided.',7],
+ ['Banks','Eight inputs','Fifty-nine hits give only nine independent equations','The first three hits prepare a common hub. Each directed pair then acts once. The 59 answers agree. A complete unrestricted table has 28 independent entries.',58]];
+let mode=0,t=0,timer=null,extra=false;
+const bit=(u,i)=>u>>i&1;
+function labels(n){let L=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)L.push([i,j]);return L}
+function draw(){
+ const [key,tag,title,story]=cases[mode],d=data[key],items=d.events,e=items[t],n=e.A.length,[i,j]=e.action,edges=labels(n),m=edges.length;
+ const diffs=edges.filter(([a,b])=>bit(e.A[a]^e.B[a],b)),[u,v]=diffs[0];
+ const local=d.local[0],focus=e.action.includes(local),q=e.action.map(x=>e.X[x]).join(' + '),r=e.action.map(x=>e.Y[x]).join(' + '),end=items[t+1];
+ let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 638" role="img" aria-label="'+title+'"><title>'+title+'</title>';
+ function box(x,y,w,h,c,b='none',stroke=0,rx=5){s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+c+'" stroke="'+b+'" stroke-width="'+stroke+'"/>'}
+ function txt(x,y,a,z=16,c=ink,anchor='start',weight=500,font='Arial, sans-serif'){s+='<text x="'+x+'" y="'+y+'" font-family="'+font+'" font-size="'+z+'" font-weight="'+weight+'" text-anchor="'+anchor+'" fill="'+c+'">'+a+'</text>'}
+ function small(x,y,a,c=jade){txt(x,y,a,14,c,'start',700,'monospace')}
+ box(0,0,1200,638,paper);
+ small(28,31,'OBELISK   /   '+String(mode+1).padStart(2,'0')+'   /   '+tag.toUpperCase());small(950,31,'HIT   '+(t+1)+'  OF  '+(items.length-1));
+ txt(28,76,title,36,ink,'start',400,'Georgia, serif');
+ txt(29,109,'Rows and columns are slot names. Each cell is a current comparison. Grade masks appear to the right.',18,gray);
+ function grid(x,A,X,label){
+  const side=n===3?70:30,w=n*side,l=x+45,top=n===3?222:206,first=top-12;
+  box(x,132,358,349,'#f0f4f1');small(x+15,159,label,ink);
+  txt(l+w+35,first,'grade',14,gray,'middle',600);
+  for(let a=0;a<n;a++){
+   let y=top+side*a,base=y+side/2+(n===3?7:5);
+   txt(x+23,base,a,17,local===a?jade:gray,'middle',700);
+   txt(l+(a+.5)*side,first,a,17,gray,'middle',700);
+   txt(l+w+35,base,X[a],n===3?22:16,e.X[a]===e.Y[a]?ink:red,'middle',700);
+   for(let b=0;b<n;b++){
+    const cell=bit(A[a],b),diff=bit(e.A[a]^e.B[a],b),act=(a===i&&b===j)||(a===j&&b===i);
+    const h=act?jade:cell?ink:soft,xc=l+b*side;
+    box(xc+2,y+2,side-4,side-4,h,diff?red:'none',diff?2.8:0,3);
+    txt(xc+side/2,base,cell,n===3?23:15,cell?'white':gray,'middle',600);
+   }
+  }
+  txt(x+17,467,'Slot '+j+' after the turn',15,gray);txt(x+336,467,X===e.X?end.X[j]:end.Y[j],19,jade,'end',700);
+ }
+ grid(26,e.A,e.X,n===3?'A   /   STARTED AS A PATH':'A   /   E');grid(398,e.B,e.Y,n===3?'B   /   STARTED AS A TRIANGLE':'B   /   U');
+ box(771,132,402,349,ink);small(796,164,'CONTACT RECORDED','#a9e4d3');
+ txt(797,210,i+'  →  '+j,35,'white','start',700);txt(1146,210,'1  =  1',34,'#a9e4d3','end',700);
+ txt(796,243,'A     '+q+'   →   '+end.X[j],18,'white');txt(796,271,'B     '+r+'   →   '+end.Y[j],18,'white');
+ box(796,289,349,1,'#54747d');small(796,317,'INDEPENDENT EQUATIONS','#a9e4d3');
+ txt(1145,317,e.rank+' / '+m,19,'white','end',700);
+ for(let k=0;k<m;k++)box(796+k*350/m,334,350/m-3,14,k<e.rank?'#a9e4d3':'#55727e','none',0,2);
+ small(796,382,local===undefined?'UNTESTED DIFFERENCE':'LOCAL VIEW   /   PEER '+local,'#f9c4a0');
+ txt(796,416,local===undefined?'Slots '+u+' and '+v+' would answer '+bit(e.A[u],v)+' vs '+bit(e.B[u],v):focus?'Both operand grades agree':'No participation in this hit',19,'white');
+ txt(796,449,diffs.length+' differing edge'+(diffs.length===1?'':'s')+' in the current tables',16,'#c6d9e0');
+ small(27,515,'ORDERED CONTACTS',ink);txt(1170,515,'Teal adds an equation     /     Gray repeats information     /     Orange marks the selection',15,gray,'end');
+ const dx=1144/(items.length-1);
+ for(let k=0;k<items.length-1;k++){
+    let a=items[k],x=27+dx*k,novel=!k||a.rank>items[k-1].rank;
+    box(x+1,531,dx-3,30,novel?jade:'#dce6e2',k===t?red:'none',k===t?3:0,2);
+    if(dx>32)txt(x+dx/2-1,552,a.action.join(''),16,novel?'white':ink,'middle',700)
+ }
+ box(27,583,15,15,jade);txt(52,597,'Selected comparison',16);
+ box(315,583,15,15,paper,red,2);txt(340,597,'Different answers',16);
+ txt(611,597,'7',18,red,'start',700);txt(635,597,'Different grade',16);txt(1171,597,'01 means slot 0 acts on slot 1',16,gray,'end');
+ $('screen').innerHTML=s+'</svg>';
+ $('seek').max=items.length-2;$('seek').value=t;$('position').textContent=(t+1)+' / '+(items.length-1);
+ $('story').textContent=story;
+ const names=e.F.map(y=>Array.from({length:n},(_,a)=>a).filter(a=>bit(y,a)).join(' + '));
+ $('equation').textContent='Compare ('+names[i]+') with ('+names[j]+') in the initial slot basis. Their answer is the XOR of the initial pair bits listed below.';
+ $('mask').textContent=edges.filter((_,a)=>bit(e.wedge,a)).map(p=>'B('+p.join(', ')+')').join(' ⊕ ')+' = 1 in both runs.';
+ $('counter').textContent=extra?'Extra test on current slots '+u+' and '+v+' gives '+bit(e.A[u],v)+' in A and '+bit(e.B[u],v)+' in B. This read is outside the word.':'';
+ $('extract').textContent=extra?'Hide extra test':'Try a separating test';
+ document.querySelectorAll('nav button').forEach((b,k)=>b.setAttribute('aria-pressed',k===mode));
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function set(k,j){stop();mode=k;t=j;extra=false;draw()}
+function shift(d){const n=data[cases[mode][0]].events.length-1;set(mode,(t+d+n)%n)}
+cases.forEach((a,k)=>{const b=document.createElement('button');b.textContent=a[1];b.onclick=()=>set(k,a[4]);$('choices').append(b)});
+$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);$('seek').oninput=e=>set(mode,+e.target.value);
+$('play').onclick=()=>{if(timer){stop();return}extra=false;if(t===data[cases[mode][0]].events.length-2)t=0;draw();$('play').textContent='Pause';timer=setInterval(()=>{if(++t===data[cases[mode][0]].events.length-2)stop();draw()},1100)};
+$('extract').onclick=()=>{stop();extra=!extra;draw()};
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('screen').innerHTML],{type:'image/svg+xml'}));a.download='Obelisk-'+cases[mode][0]+'-'+(t+1)+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+set(0,cases[0][4])
+</script></html>
