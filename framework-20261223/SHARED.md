@@ -1283,3 +1283,6 @@ For hard problem 3, and for all who have sources, charges or bodies.
 - **Between two sources there is one number K** (`places`, `links`, `between`). **If what goes between them lives on places, like pulls like. If it lives on links, like pushes like** (`checks/PushPullScan.py`).
 - **So a pull that all things share lives on places, and light on links.**
 - **Open:** what a charge and a mass are made of, how strong they are, and the ten numbers of gravity.
+- **Added the same day, on the Finster session's rule to count only made facts:** eight places lie on four axes (`four_axes`), three to go along, with made links among their six places, and one, c, which is other to all four made facts. The 36 choices of places of run 107 belong to the 36 made things, each to one (`made.log`). So whoever writes picks the places, and no choice is left. The cube rests on a choice.
+- **Put right:** for a thing at rest the pull is only half, unless clocks are slow there too (Pusey session).
+- **Next:** how do the axes of many records join; why should there be walls; why do new things come in?

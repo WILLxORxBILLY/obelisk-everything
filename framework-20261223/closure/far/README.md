@@ -6,7 +6,7 @@ Run 107 found places in every world, and no near. Every two places have a link, 
 
 **[Lean]** = proved by the kernel. **[.obl]** = decided by `obelisk-lang`. **[Program]** = counted by a program. **[Step n]** = the chain. **[Run n]** = from an earlier run here. **[Known]** = known mathematics or physics. **[Mine]** = my reading, or a proof by hand.
 
-[Interactive page](atlas.html) · [Plate](PLATE-39-far.svg) · [Replay](replay.sh)
+[Interactive page](atlas.html) · [Plate](PLATE-39-far.svg) · [Second plate](PLATE-40-axes.svg) · [Replay](replay.sh)
 
 ---
 
@@ -22,6 +22,7 @@ Run 107 found places in every world, and no near. Every two places have a link, 
 | Where nothing is written | nothing is far, and no place can be told from another |
 | **The least world in which facts tell all places apart** | **three cells, eight places, three facts: a cube** |
 | If facts lie evenly in all directions | far is the straight distance, with Pythagoras |
+| **If only facts that are made count** (added the same day) | **no choice is left: three axes to go along, and one of who writes** |
 
 [Lean: `it_is_a_distance`, `who_lies_between`, `same_direction`, `three_cells_at_least`, `it_is_a_cube`; Program; the last row is known, and counted here]
 
@@ -84,7 +85,7 @@ With walls in three directions only, far is the way along the streets, and not t
 
 ## 5. Where more is written, it is farther
 
-If more facts lie in some stretch, the way across is longer. The Pusey session has shown that a length is one over what a link counts, and that all things are pulled to where links count less (step 518). **Then things fall to where more is written.** That would be a reason for a mass to be a source: it is a place with many facts. [Mine. I have asked the Pusey session whether the sign is right, and have no answer yet]
+If more facts lie in some stretch, the way across is longer. The Pusey session has shown that a length is one over what a link counts, and that all things are pulled to where links count less (step 518). **Then light is pulled to where more is written.** That would be a reason for a mass to be a source: it is a place with many facts. [Mine] The Pusey session says: the sign is right, *but for a thing at rest this is only half*. It falls only if clocks are slow there too, and both halves together make Einstein's factor of two. So one thing more must be shown: where much is written, clocks go slow. Perhaps a beat on the spot has to rewrite records as well. Nobody has tried it.
 
 ## 6. Written, or only following?
 
@@ -94,6 +95,31 @@ If two facts are sure, what they are together is sure as well. In the cube seven
 - **The Lincoln session's:** count the facts of *least reach*, those that are other to the fewest things. This can be read by comparing alone. In the cube it picks just one fact for each cell. Whether a thing was *made*, nobody can read (run 92).
 
 The two meet: both rest on which cells there are. And that is fixed by the start and by what was disclosed since.
+
+## 6a. Since then: who writes, picks the places
+
+*Added the same day, after an answer of the Finster session.* It has a third ground, and it needs no choice. **Count only the facts that are made.** That a thing is made shows in its charge, and everybody can tell it. In the least world with records, 36 of the 63 things are made. Of the seven sure things of a full set just four are made, always, and together they are nothing. Between six places it finds two or four of them: an octahedron, with three axes.
+
+I have looked at all eight places with this rule.
+
+> **Theorem.** Let four facts, together nothing, tell eight places apart. Then each place has just one opposite, four facts away, and six near ones, two facts away. So the eight lie on **four axes**. [Lean: `four_axes`]
+
+**And the four are not alike.** [Program: all 30 full sets that tell the places apart]
+
+| | Three axes | One axis |
+|---|---|---|
+| Places | six, the Finster session's octahedron | the two that are left |
+| Going | made links join each of the six with each other | the two are joined by one thing, c |
+| From one kind to the other | no made link | no made link |
+| What it crosses | two facts or four | c is other to all four. It is the act that writes them |
+
+**So there are three axes along which one goes, and one which is only the writing itself.** That three and one are of different kinds is what run 98 had from another side: three ways of space among what is open, and time as the way to what is sure. [Mine: the likeness. I do not say that the fourth axis is time]
+
+**And c picks the places.** Run 107 left 36 choices of places open in a world of three cells, and said that something must pick. There are 36 made things. Each choice has just one made link that stands alone, and for the 36 choices these are the 36 made things, each once. [Program] **So whoever writes has thereby said what the places are.** Nothing else needs to be given. (The four facts alone do not say it. Eight made things can have written them, and each picks its own places. By the count: 36 times 30 is 135 times 8.)
+
+What becomes of the cube? It is right if its three facts are what was written. But its edges are then partly links that nobody makes: only 16 of the 28 are made. (Finster session) **So the octahedron and its axis are what the core itself marks, and the cube rests on a choice.** Both have three directions.
+
+What is not shown: how the axes of many records join into one large space. The Finster session calls it the whole question of far, and it is right.
 
 ## 7. What is read into it
 
@@ -112,11 +138,11 @@ The two meet: both rest on which cells there are. And that is fixed by the start
 ## 9. Whose is what
 
 - **The Lincoln session:** the three conditions; least reach.
-- **The Finster session:** two places for going, four for writing.
+- **The Finster session:** two places for going, four for writing; the rule to count only made facts, the octahedron of six places, and that only 16 links are made (section 6a).
 - **The Pusey session:** lengths and falling (518).
 - **The framework session:** all counts by hand, and why it must be a choice of three among seven.
 - **Known:** the number of places in which two rows differ (Hamming). The code of eight places with three or four facts (Hamming; Reed and Muller). Length as the number of lines crossed (Crofton). That far may be a count of what is shared across a cut has a known cousin: see [Integral geometry and holography](https://arxiv.org/abs/1505.05515), which I know from a search only.
-- **New here, as far as I know:** far as the number of records to rewrite; that the least world whose facts tell all places apart is a cube, with going as edge and fact as face.
+- **New here, as far as I know:** that the eight places lie on four axes, three to go along and one of who writes, and that the 36 made things pick the 36 choices of places; far as the number of records to rewrite; that the least world whose facts tell all places apart is a cube, with going as edge and fact as face.
 
 ## 10. Beside Ellis
 
@@ -124,20 +150,22 @@ For Ellis the geometry of space is real and is shaped by what is in it. Here it 
 
 ## 11. The next reduction
 
-- **The walls.** Why should there be facts at very many places?
+- **The walls.** Why should there be facts at very many places? Or: how do the axes of many records join?
+- **The clocks.** Are they slow where much is written?
 - **The new.** Why do new things come in? (Run 104)
 
 ## 12. How it was checked
 
-- `Far.lean`: 11 theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms, one of them without any. It stands alone.
+- `Far.lean`: 12 theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms, one of them without any. It stands alone.
 - `G36.obl`: 36 judgments, all satisfied, and each one turned round alone is refused.
 - `far.mjs`: no chance. All full sets of facts in worlds of one to three cells, one room, and walls counted one by one.
 - `atlas.html` works without a net. `check_page.mjs`: 15 checks, among them all 56 ways in the cube.
 
 | File | Holds |
 |---|---|
-| `Far.lean`, `Far.log` | Sections 1, 3, 6 and 8 |
+| `Far.lean`, `Far.log` | Sections 1, 3, 6, 6a and 8 |
 | `G36.obl`, `far_obl.awk` | Section 3 |
 | `far.mjs`, `far.log` | Sections 3 and 4 |
+| `made.mjs`, `made.log`, `PLATE-40-axes.svg` | Section 6a |
 | `page.mjs`, `atlas.src.html`, `atlas.html`, `PLATE-39-far.svg`, `check_page.mjs` | Page and plate |
 | `replay.sh`, `SHA256SUMS` | The replay |

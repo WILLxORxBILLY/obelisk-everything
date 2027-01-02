@@ -12,7 +12,7 @@ Run 106 hung on one point. That a step was taken must show in what things *mean*
 
 ## The answer
 
-> **Run 108 (`../far/README.md`) takes up what is missing here.** How far two places are is how many facts lie between them. So near is a question of what is written.
+> **Run 108 (`../far/README.md`) takes up what is missing here.** How far two places are is how many facts lie between them. So near is a question of what is written. And who picks the places: in the least world with records the 36 choices belong to the 36 made things, each to one. Whoever writes, picks (there, section 6a).
 
 **Nobody has to give them. Every world has places, and the whole table of other and silent is a count of shared places.**
 
