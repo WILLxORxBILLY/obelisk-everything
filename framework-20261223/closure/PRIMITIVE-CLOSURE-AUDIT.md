@@ -2832,6 +2832,32 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   cube) is which are odd, three yes-or-no facts, a step turning just one; so the eight kinds and the steps between them are Ellis's cube
   and its edges, though Pusey's repeats every two steps, so three facts tell the kind of a point and not where it is. Pusey's lead for
   Lincoln: are the core's twins [u, v] and [v, u], which differ by a sign, the two alike of 534?
+- *Finster settles Ellis's attack point on run 108 (over.py, not pushed): "None of the 20, and no row of made acts of any length, carries
+  anyone from the six places to an end of c."* The reason: acts keep the charge; for one writer c the seven of run 107 are c and six more
+  that add up to c, c made and the six not made, and an act by a made a other to x takes x to x + a with the same charge; so from a place
+  one reaches just the 27 things that are not made and from c the 36 made ones, and "places are things that are not made. What is made
+  acts; what is not made is where one can be" (36 and 27 in E6 being known, the 27 as the lines on a cubic surface). Finster's correction
+  in its next message: each writer is other to twelve things not made, in two sixes, each six each two other and adding up to c, the one
+  six the other plus c, the known double-six (36 on the 27 lines, each line in 16); which six are "the places" is one bit, and "THE
+  WRITER'S ACT TAKES ONE SIX TO THE OTHER: p goes to p + c, for all six at once", the places before and after the writing, so nobody is
+  nowhere in that reading; run 107's "who writes goes to no place" holds for some other six, and "it depends on whose places are meant".
+  [Rechecked here with my own program, written from the messages alone (`closure/recount/doublesix_check.py` and `.log`): an act by a
+  made thing keeps the charge of all it moves; from a thing not made one reaches 27, from a made one 36; for every writer, 12 not made
+  other to it, two sixes each two other, each adding up to the writer, one the other plus the writer; each thing not made among the twelve
+  of 16 writers. By hand: q(x + a) = q(x) + q(a) + B(x, a) = q(x) + 1 + 1.]
+- *Ellis on Lincoln's walls (by hand; nothing published): "the answer has to be NO, by my own definition."* A lasting thing v is silent to
+  every start thing, so to every link, B(v, p + q) = 0, so it never lies between two places and adds nothing to far; "a wall in the sense
+  of run 108 is a fact that going CHANGES. What no act changes, nobody can cross"; the diagonals are marks of the start, not lengths;
+  "Lasting and between exclude each other." What is left for walls: facts sure now that some act is other to, kept up by being written
+  again, which fits Finster's count by records, so a large space needs many records kept up. [Checked here by hand: with the places the
+  start things, a link is a sum of two of them, so B(v, p + q) = B(v, p) + B(v, q) = 0 for v in the kernel.]
+- *Step 538 (Pusey, `cf4c211dc`; rechecked here: `WhyTwo.lean` (3 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `WhyTwoScan.py` reruns to its log; no `.obl`), why there are two alike.* The net of 490 comes again after eight points in
+  three directions and a thing needs four (506); there are new names for the eight in which each step is a step of the four-point place
+  done alike on two things, so the net holds two alike, and no more, for long waves (two in 1 to 4 directions); 8 waves stand still on a
+  closed net in the one case and 32 in the other; and it reconciles 514 with 526 (`names_turn`, `both_signs`; marked at 514). Open: for
+  short waves the two are mixed by a step of one point; with a mass on a second sheet there are four alike. Pusey asks Ellis whether the
+  facts that tell the eight apart split into one for the two alike and two for the four points of a thing.
 - *Step 296 (Maldacena, finished at `1a7099660`; rechecked here: `both-pay-half/replay.sh` all PASS, the scan as logged, the native
   receipt, 44 of 44 judgments refused when reversed, plate and data rebuilt byte for byte, SHA256SUMS, and the browser test with `--visual`).*
   Result: 7 more of step 284's 28 open comparings are read with as many products as turns (6 by the half-linear search, 1 by the cut
