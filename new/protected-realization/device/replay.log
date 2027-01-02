@@ -1,0 +1,49 @@
+3.12.14 numpy=2.3.5 scipy=1.17.0 matplotlib=3.10.8 playwright=1.62.0 pytket=2.18.6 pytket-quantinuum=0.59.3 pytket-qir=2.0.2 pyqir=0.12.9
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'RingTest.compare' depends on axioms: [propext]
+'RingTest.skew' depends on axioms: [propext]
+'RingTest.aChain' does not depend on any axioms
+'RingTest.dChain' does not depend on any axioms
+'RingTest.fixed' does not depend on any axioms
+'RingTest.label' depends on axioms: [propext]
+'RingTest.echo' depends on axioms: [propext, Quot.sound]
+'RingTest.overlap' depends on axioms: [propext, Quot.sound]
+normalized frame count by weight of grade 7 [(2, 32), (4, 64)]
+orthogonal frame change scale squared 2 all 256 signed grades
+245760 joint cases; affine dimension including constant 25; cat inputs 0 91; outputs 0 237
+RingProducts 0 0 35da8e1387a9717d8be2e8a8b7d102e758ee553224cedcd569642716410dc448
+PairSign 0 5 06dab9361a838f421b00910689782961ca9fa63b7b22c6d67170f6b5d7278186
+Wrong 2 5 2dda72f2df1c4e47419262c811996c5279a063af2762ea2b4998e0cc7944bf84
+local pytket syntax and gate predicate checks 292 cases 75776 shots; 11 bodies
+main D, W 1.0 1.0
+phase D, W 1.0 -0.0
+wrong D, W 0.5 -0.0
+303 parsed bodies and experiments; all joint label and data unitaries, all endpoints, scan and controls passed
+292 QIR bitcodes locally verified, 592 interleaved batches
+245760 loads, inverses; 1966080 ordinary updates; CCX and native ZZ counts {'load': [9, 115], 'unload': [9, 115], 'raw_1': [3, 56], 1: [21, 286], 'raw_2': [1, 23], 2: [19, 253], 'raw_4': [1, 23], 4: [19, 253], 'raw_8': [1, 21], 8: [19, 251], 'raw_16': [1, 23], 16: [19, 253], 'raw_32': [1, 21], 32: [19, 251], 'raw_64': [1, 21], 64: [19, 251], 'raw_128': [1, 19], 128: [19, 249]}
+b threshold at design margin 0.01475
+1 0.001049 0.981221 0.868322 0.849795
+4 0.003597 0.936545 0.823646 0.763065
+6 0.005995 0.895652 0.782753 0.686161
+8 0.008952 0.846718 0.733819 0.597232
+9 0.01064 0.819506 0.706607 0.549228
+10 0.012468 0.790621 0.677722 0.499402
+12 0.016545 0.728342 0.615443 0.395903
+15 0.023708 0.62568 0.512781 0.236883
+stress 0.664194
+synthetic mild True 0.85427
+synthetic nominal True 0.74294
+synthetic stressed False 0.57277
+distributed scenario 1 0.96169 0.94259
+distributed scenario 4 0.91781 0.85846
+distributed scenario 6 0.87759 0.7838
+distributed scenario 8 0.82942 0.69742
+distributed scenario 9 0.8026 0.65076
+distributed scenario 10 0.77412 0.60232
+distributed scenario 12 0.71263 0.5016
+distributed scenario 15 0.61104 0.34662
+systematic half-angle offset 0.02 0.80203 0.6503
+systematic half-angle offset 0.05 0.79925 0.64789
+systematic half-angle offset 0.1 0.78954 0.63938
+browser 375 and 1250 px, eight axes, midpoint, both scopes, phase controls, modeled scores passed
+PASS

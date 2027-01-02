@@ -43,7 +43,9 @@ class Seq:
             if op=='ZZ':c.ZZPhase(t,*w)
             elif op=='Rz':c.Rz(t,*w)
             else:c.PhasedX(t,.5 if op=='Ry' else 0,*w)
-        if read:c.measure_all()
+        if read:
+            if self.ops[-1][0]!='barrier':c.add_barrier(list(range(self.n)))
+            c.measure_all()
         return c
 def joint_data(c,j,t0,flip=False):
     for t in (.25,-.25):

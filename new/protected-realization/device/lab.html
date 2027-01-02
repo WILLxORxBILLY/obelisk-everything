@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Four-ion ring · experiment planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193543;background:#f7f6f0;font:16px/1.5 system-ui}header{background:#103344;color:white;border-bottom:4px solid #d7983c}
+header div,main{width:min(1060px,92%);margin:auto;padding:26px 0}h1,h2{font:normal clamp(34px,5vw,54px)/1.12 Georgia,serif;margin:10px 0}h2{font-size:27px}p{max-width:76ch;margin:10px 0 17px}
+small{font:bold 12px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#04665f}header small{color:#94dfd4}
+section{padding:22px 0;border-bottom:1px solid #c4d1d0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:25px}aside{background:white;border-top:3px solid #006d65;min-width:0;padding:20px}label{display:block;margin:9px 0}input,select,button{font:inherit;cursor:pointer;accent-color:#00706a;max-width:100%}
+select,button{padding:6px;border:1px solid #91aaac;border-radius:4px;color:inherit;background:white}button:hover{background:#edf7f5}input[type=range]{width:100%}
+svg{width:100%;display:block}b,output{font-variant-numeric:tabular-nums}#pair{display:block;font:bold 18px monospace;color:#087365;margin-bottom:12px}
+#score{color:#075c55;font:32px Georgia,serif}.note{background:#e5efed;padding:15px;margin-top:14px}
+#ring{max-height:260px}footer{padding:22px 0}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:6px;border-bottom:1px solid #d6e0dd}td{font-variant-numeric:tabular-nums}
+@media(max-width:750px){.split{grid-template-columns:1fr}aside{padding:14px}}
+</style><header><div><small>Experimental design &nbsp;/&nbsp; simulation only</small><h1>Four ions, eight turns</h1>
+<p>Explore the trapped-ion proposal, test a phase reversal and find the noise limit of the conditional experiment. All numbers below are calculated.</p></div></header>
+<main><section class="split"><div><small>01 &nbsp; / &nbsp; The ring</small><h2>One interaction per data turn</h2>
+<label>Grade <select id="grade"></select></label><svg viewBox="0 0 380 260" id="ring" role="img" aria-label="Four sites with the active pair highlighted"></svg></div>
+<aside><small>Programmed angle</small><label>RZZ angle <output id="deg"></output></label><input aria-label="angle" type="range" min="0" max="90" step="1" value="45" id="angle">
+<button id="half">Half turn</button> <button id="end">Endpoint</button><p>Apply local basis rotations, the selected RZZ and inverse local rotations.</p><output id="pair"></output>
+<p>On the first turn, measure Z on site 0 and XX on the pair. The sum exceeds one for the ideal intermediate state.</p><div id="midscore" class="note"></div></aside></section>
+<section class="split"><div><small>02 &nbsp; / &nbsp; The sign test</small><h2>Same labels, opposite phase</h2>
+<p>Two legal input labels are superposed. Five CNOTs update the labels, and six further interactions apply the paired data turns.</p>
+<label>Control <select id="mode"><option value="1">Coherent K</option><option value="0">Complete dephasing</option><option value="-1">Reverse relative phase</option></select></label>
+<label>Terminal flip rate <output id="pct"></output></label>
+<input id="b" type="range" min="0" max="3" step=".01" value="1.06" aria-label="flip percent">
+<label>Include <select id="sites"><option value="10">10 active sites</option><option value="28">All 28 sites</option></select></label>
+</div><aside><small>Terminal model</small><p id="score" aria-live="polite"></p>
+<table><tr><th>Contribution</th><th>Value</th></tr><tr><td>Population D</td><td id="pop"></td></tr><tr><td>Interference</td><td id="coh"></td></tr><tr><td>After design debits</td><td id="debit"></td></tr></table>
+<div class="note" id="status"></div>
+<p>Subtract 0.5 from the sum to get W. The debits are a 0.06885 gate allowance and a 0.04405 sampling radius. This is a planning estimate.</p></aside></section>
+<section><small>03 &nbsp; / &nbsp; Transport sensitivity</small><h2>A separate distributed-noise calculation</h2>
+<p>Each of nine entangling layers receives a share of the assumed transport error. Effective transport depth is a model parameter. The device paper measures through depth eight.</p>
+<label>Effective depth <select id="depth"></select></label>
+<p id="estimate" class="note"></p>
+<p>Each figure is a projected mean before the statistical debit. Active and full scores use the same trials. Outcomes are never discarded. See PROTOCOL.md for the other required tests and NOISE.md for model limitations.</p></section>
+<footer>Local calculator · Quantinuum Helios proposal · No device access or data upload</footer></main>
+<script>
+const $=x=>document.getElementById(x),r=['YXII','IYXI','IZYI','IIZY','XIIY','IIYX','ZYII','YIIZ'],xy=[[100,50],[280,50],[280,210],[100,210]];
+r.forEach((s,i)=>$('grade').add(new Option(2**i+' · '+s,i)));
+function ring(){let v=r[+$('grade').value],h='';
+xy.forEach(([x,y],i)=>{let j=(i+1)%4,[u,z]=xy[j],on=v[i]!=='I'&&v[j]!=='I';h+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+z+'" stroke="'+(on?'#bd5420':'#b5caca')+'" stroke-width="'+(on?10:5)+'"/>'});
+xy.forEach(([x,y],i)=>{h+='<circle cx="'+x+'" cy="'+y+'" r="30" fill="'+(v[i]==='I'?'#4a6770':'#007268')+'"/><text fill="white" font-size="17" x="'+x+'" y="'+(y+6)+'" text-anchor="middle">'+i+' · '+v[i]+'</text>'});
+$('ring').innerHTML=h;let t=+$('angle').value;$('deg').value=t+'°';$('pair').value=v+'   /   '+(t/90).toFixed(3)+' turn';
+$('midscore').textContent='First-turn prediction  '+(Math.sin(t*Math.PI/180)+Math.cos(t*Math.PI/180)).toFixed(4)+'   ·   stabilizer ceiling 1'}
+function score(){let n=+$('sites').value,b=+$('b').value/100,d=(1-b)**n+(1-b)**(n-8)*b**6/4,c=+$('mode').value*(1-2*b)**8/2,w=d+c-.5,l=w-.06885-.04405;
+$('pct').value=(100*b).toFixed(2)+'%';$('score').textContent='W = '+w.toFixed(4);$('pop').textContent=d.toFixed(4);$('coh').textContent=c.toFixed(4);$('debit').textContent=l.toFixed(4);$('status').textContent=(l>.6425?'Clears':'Misses')+' the 0.6425 planning threshold. The stabilizer ceiling is 0.5625.'}
+const rows=[{"depth":1,"active":0.9616890194482881,"full":0.9425945481694411},{"depth":4,"active":0.9178053904581489,"full":0.8584561318787332},{"depth":6,"active":0.8775940067462629,"full":0.7838040898523848},{"depth":8,"active":0.8294206630686105,"full":0.697421586096008},{"depth":9,"active":0.8026043402282206,"full":0.650764761004968},{"depth":10,"active":0.774118967657536,"full":0.6023151744528321},{"depth":12,"active":0.712628734706962,"full":0.5015981230793236},{"depth":15,"active":0.6110419735513659,"full":0.34662493824018314}];
+rows.forEach((d,i)=>$('depth').add(new Option(d.depth+(d.depth>8?' · extrapolated':''),i)));
+$('depth').value=4;function depth(){let d=rows[+$('depth').value];$('estimate').textContent='Active W   '+d.active.toFixed(4)+'     /     Full W   '+d.full.toFixed(4)}
+$('depth').onchange=depth;$('angle').oninput=$('grade').onchange=ring;$('half').onclick=()=>{$('angle').value=45;ring()};$('end').onclick=()=>{$('angle').value=90;ring()};
+$('b').oninput=$('sites').onchange=$('mode').onchange=score;ring();score();depth();
+</script></html>
