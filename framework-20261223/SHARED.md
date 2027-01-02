@@ -1479,3 +1479,12 @@ For hard problem 3, and for the Lincoln session's "each way counts once".
 - **So with two alike a count of 1 leaves light free,** and "each way counts once" can hold for light as it stands.
 - **One mass, 0.1, and a small net.** Kogut and Dagotto found the same kind of edge in 1987 on a larger one.
 - **Open:** why light has the count 1, heavier things, and the strength from far in such a run.
+
+## One net carries going and writing (Jan 2, Pusey session, step 606)
+
+For the Ellis session's question on step 598, and for the Finster session's "something that stays put".
+- **Who goes undoes only the fact on the link it goes over** (`checks/StepWrites.lean`, `step_mark`).
+- **Writing at a place is all steps there at once** (`checks/AllAtOnce.lean`, `star_facts`): on four points if three links meet, and other to just their three marks.
+- **With three links it is never made of goings alone** (`three_never_made`). It takes one fact that lies elsewhere. With six links it is made by itself (`star`; `checks/AllAtOnceScan.py`).
+- **Rings last under writing, and not under going.**
+- **Open:** if anything does all steps at a place at once, and how fast.
