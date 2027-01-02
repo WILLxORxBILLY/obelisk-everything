@@ -132,13 +132,13 @@ start = pins['anchors']['U31']['commit']
 end = json.loads((PINS/'advances.json').read_bytes())['changes']['heads/research/joint-acquisition-frontier-20261231']['tip']
 folder = 'new/joint-acquisition-frontier/core-concordance-v1'
 delta = git('diff','--no-renames','--name-status',start,end,'--',folder).decode().splitlines()
-if len(delta) != 80:
+if len(delta) != 83:
     raise SystemExit('Unexpected continuation delta')
 for change in delta:
     code, path = change.split('\t')
     if code != 'A' or (path, git('rev-parse', end+':'+path).decode().strip()) not in entries:
         raise SystemExit('Missing continuation '+path)
-print('PASS 80 Core XCI through CXVI reports and companions')
+print('PASS 83 Core XCI through CXVII reports and companions')
 
 if (PINS/'advances.json').is_file():
     delta=json.loads((PINS/'advance-native.json').read_bytes())

@@ -19604,6 +19604,453 @@
         "commit": "397232d3d408761df78ed212e7155991b5f621e1",
         "path": "new/force-geometry-claim/lean-axioms.lean"
       }
+    },
+    {
+      "id": "B44",
+      "aliases": [
+        "port-notions"
+      ],
+      "uses": [
+        "B20",
+        "B24"
+      ],
+      "status": "lean-replay",
+      "source": "B44",
+      "locator": "class_is_bracket, shared_is_bracket, class_iff_shared, complex_is_bracket and complex_iff_shared",
+      "hypotheses": "Use a nonzero vector and its image under the traceless matrix. Take rational coordinates when passing to Gaussian rationals.",
+      "statement": "The port tests agree with vanishing of the determinant bracket with the image. The scalar extension comparison preserves this test on the embedded vectors.",
+      "evidence": {
+        "blob": "b439a3945ebddd67ee6b6f37cd99eb4e0f499035",
+        "commit": "540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0",
+        "path": "20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/PortNotions.lean"
+      }
+    },
+    {
+      "id": "B45",
+      "aliases": [
+        "cone-scale-integrability"
+      ],
+      "uses": [
+        "B22",
+        "B44"
+      ],
+      "status": "lean-replay",
+      "source": "B45",
+      "locator": "weyl_integrable, flat_gauge and joins_integrable",
+      "hypotheses": "Join neighboring grid cells by invertible matrices. Use the induced nonzero link scales and the stated plaquette law.",
+      "statement": "Flatness on every elementary square is equivalent to existence of a potential giving all scales by ratios. Rescaling at individual cells preserves the flatness test.",
+      "evidence": {
+        "blob": "a16f28418d96e9ed9f5df9ae988464ca3199ab0f",
+        "commit": "540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0",
+        "path": "20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/ConeField.lean"
+      }
+    },
+    {
+      "id": "B46",
+      "aliases": [
+        "graded-scale"
+      ],
+      "uses": [
+        "B45"
+      ],
+      "status": "lean-replay",
+      "source": "B46",
+      "locator": "graded_joins_integrable and transpose_swaps_halves",
+      "hypotheses": "Use the graded joins including the allowed transpose operation and the invertibility assumptions on each link.",
+      "statement": "The scale integrability criterion extends to the graded joins. The transpose exchanges the two indicated halves. This concerns the scale field, independently of the C76 cocycle.",
+      "evidence": {
+        "blob": "b453084e9e8c761a4adce7cb75a966f0d25353c0",
+        "commit": "540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0",
+        "path": "20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/ConeFieldTranspose.lean"
+      }
+    },
+    {
+      "id": "B47",
+      "aliases": [
+        "foundation-crosswalk"
+      ],
+      "uses": [
+        "B37",
+        "B40",
+        "B41",
+        "B42",
+        "B44",
+        "B45",
+        "C116"
+      ],
+      "status": "reported",
+      "source": "B47",
+      "locator": "SymTFT table",
+      "hypotheses": "Compare the historical source versions at 8de022d4 with the later geometric and spin constructions.",
+      "statement": "The chart, boundary, braid, twist selection and cone lift have historical proofs. CXI–CXVI give further explicit maps between those results. The source table describes their domains.",
+      "evidence": {
+        "blob": "3a70182f01ca490df096c30cd1765760d01b7801",
+        "commit": "a2a12f2ae96183a5faf79c3b74e5339ef55caec8",
+        "path": "new/joint-acquisition-frontier/historical-foundation-intake/HISTORICAL-FOUNDATIONAL-CROSSWALK-20270102.md"
+      }
+    },
+    {
+      "id": "B48",
+      "aliases": [
+        "primary-v6-index"
+      ],
+      "uses": [
+        "B47"
+      ],
+      "status": "reported",
+      "source": "B48",
+      "locator": "478 V6 source locations",
+      "hypotheses": "Use the listed commit, path and Git object columns.",
+      "statement": "All 478 distinct paths resolve to their recorded blobs. Individual declarations have separate evidence including B20–B30 and B36–B46.",
+      "evidence": {
+        "blob": "de644f2b62b4aa2cc47a1281c57d337df7151729",
+        "commit": "a2a12f2ae96183a5faf79c3b74e5339ef55caec8",
+        "path": "new/joint-acquisition-frontier/historical-foundation-intake/V6-PRIMARY-LEAN-ALL-478.tsv"
+      }
+    },
+    {
+      "id": "B49",
+      "aliases": [
+        "C76-detector-chain"
+      ],
+      "uses": [
+        "B31",
+        "B32",
+        "C115",
+        "B47"
+      ],
+      "status": "reported",
+      "source": "B49",
+      "locator": "Stages 1–41",
+      "hypotheses": "Each step changes the allowed preparation, return, observation or continuation. All 41 listed sources match their pinned Git objects, byte sizes and SHA256 digests.",
+      "statement": "Stage 16 preserves blindness under arbitrary composition of invariant acts. Stage 32 distinguishes an exact rate from finite samples. The width and history results at stages 38–41 concern their own operation menus. A source match alone cannot verify the entire chain.",
+      "evidence": {
+        "blob": "2b3ba8035ada0c0d6bc96c41dd8536c3a5e83275",
+        "commit": "a2a12f2ae96183a5faf79c3b74e5339ef55caec8",
+        "path": "new/joint-acquisition-frontier/historical-foundation-intake/C76-41-STAGE-INDEX.tsv"
+      }
+    },
+    {
+      "id": "G73",
+      "aliases": [
+        "disjoint-witness"
+      ],
+      "uses": [
+        "G66",
+        "G68",
+        "G72"
+      ],
+      "status": "finite-rust",
+      "source": "G73",
+      "locator": "Ordered disjoint pairs and a third line",
+      "hypotheses": "Use all twelve ordered lines on the four declared directions. Compare the square of the pair commutator N with the native witness square of the commutator of a third line with N.",
+      "statement": "Eight pairs have square −16 and all their witnesses are positive. Sixteen have square 32 and each admits a negative witness. Native replay gives 160 positive and 128 negative witnesses, no zero. All 288 reversed judgments fail.",
+      "evidence": {
+        "blob": "92a3c89b72ab65e30b373a7a22e44a34a42264fa",
+        "commit": "121e659586e44e5ea236d72f523bd4b3a7f102ae",
+        "path": "new/force-geometry-claim/native/organic/interior.obl"
+      }
+    },
+    {
+      "id": "G74",
+      "aliases": [
+        "nappe-turn"
+      ],
+      "uses": [
+        "G53",
+        "C116",
+        "G69"
+      ],
+      "status": "finite-rust",
+      "source": "G74",
+      "locator": "CXII cases with compares before and after turns",
+      "hypotheses": "On the sixteen generated orbit cases read compare(p7). Turn by p6 or p7 and read p7 again.",
+      "statement": "The p6 turn complements the nappe bit on every case. The p7 turn fixes it. Four native judgments and their reversal controls pass. This realizes the Boolean crossing. Equality of the coherent annulus operators requires more than equality of that output.",
+      "evidence": {
+        "blob": "a2b8c43703de1273ac2200c664408ba42f955e84",
+        "commit": "121e659586e44e5ea236d72f523bd4b3a7f102ae",
+        "path": "new/force-geometry-claim/native/organic/nappe.obl"
+      }
+    },
+    {
+      "id": "G75",
+      "aliases": [
+        "native-interior-scope"
+      ],
+      "uses": [
+        "G73",
+        "G74",
+        "B40"
+      ],
+      "status": "conditional",
+      "source": "G75",
+      "locator": "Cone and nappe sections",
+      "hypotheses": "Keep the signs of line square, pair-commutator square and witness square separate. Use the four-direction model and the E-chart record.",
+      "statement": "The disjoint-pair experiment extends the star experiment. One negative witness identifies an exterior commutator in this bank. An interior commutator gives only positive witnesses. The nappe-bit turn supplies a separate native sector change.",
+      "evidence": {
+        "blob": "0e459b09c4f9cfaae262fbc0a20bef238def41c2",
+        "commit": "121e659586e44e5ea236d72f523bd4b3a7f102ae",
+        "path": "new/force-geometry-claim/PROOF.md"
+      }
+    },
+    {
+      "id": "G76",
+      "aliases": [
+        "nappe-and-chart-imports"
+      ],
+      "uses": [
+        "G72",
+        "B39",
+        "B40"
+      ],
+      "status": "lean-replay",
+      "source": "G76",
+      "locator": "Expanded 35 axiom requests",
+      "hypotheses": "Use the declared V6 import tree and the rational real-pair and conjugate-pair hypotheses.",
+      "statement": "The replay adds the two discriminant signs, ordering, quaternion lift and the volume-element tests to the 27 chart reports. It preserves the positive-scale hypothesis of the chart and the distinction from a scalar sign.",
+      "evidence": {
+        "blob": "580c9c306b5b18c47d868ae17184518635f9920a",
+        "commit": "121e659586e44e5ea236d72f523bd4b3a7f102ae",
+        "path": "new/force-geometry-claim/lean-axioms.lean"
+      }
+    },
+    {
+      "id": "J64",
+      "aliases": [
+        "formal-coefficient-cap"
+      ],
+      "uses": [
+        "J63"
+      ],
+      "status": "lean-replay",
+      "source": "J64",
+      "locator": "Radial.coefficient",
+      "hypotheses": "The finite-site formal radial equations hold and the seed coefficient is one.",
+      "statement": "Absolute value at each multi-index is bounded by the stated rate raised to its weight. This bound supplies the convergence estimate.",
+      "evidence": {
+        "blob": "66db77c631bc733eae21858eb1fc497de9952391",
+        "commit": "4b59ad12e442b3d9e57291b79d5cb68c2296d77f",
+        "path": "new/nonabelian-fusion/Estimate.lean"
+      }
+    },
+    {
+      "id": "J65",
+      "aliases": [
+        "radial-convergence"
+      ],
+      "uses": [
+        "J64"
+      ],
+      "status": "lean-replay",
+      "source": "J65",
+      "locator": "Radial.evaluate and atZero",
+      "hypotheses": "Use a capped series and a complex base point with rate times norm strictly below one.",
+      "statement": "The analytic sum equals the series grouped by total weight. At zero it recovers the constant coefficient.",
+      "evidence": {
+        "blob": "fedefa4336f2f9ebaf238d100df06a94fd76f93f",
+        "commit": "4b59ad12e442b3d9e57291b79d5cb68c2296d77f",
+        "path": "new/nonabelian-fusion/Converge.lean"
+      }
+    },
+    {
+      "id": "J66",
+      "aliases": [
+        "analytic-comb"
+      ],
+      "uses": [
+        "J65"
+      ],
+      "status": "lean-replay",
+      "source": "J66",
+      "locator": "CombLine.equivChart, first and line",
+      "hypotheses": "Fix the finite number of sites and the complex parameter g in the specified Fibonacci chart.",
+      "statement": "Near the origin the normalized chart is analytic, the top coordinate is one and the real part of the indicated Hermitian pairing is positive. The chart has the declared inertia equivariance.",
+      "evidence": {
+        "blob": "9a3ad287ea0c7dd241517ebaf944ff0a29b40521",
+        "commit": "4b59ad12e442b3d9e57291b79d5cb68c2296d77f",
+        "path": "new/nonabelian-fusion/CombLine.lean"
+      }
+    },
+    {
+      "id": "J67",
+      "aliases": [
+        "comb-immersion"
+      ],
+      "uses": [
+        "J66"
+      ],
+      "status": "lean-replay",
+      "source": "J67",
+      "locator": "CombLine.tangent and immersion",
+      "hypotheses": "At the origin assume the complex parameter g is nonzero.",
+      "statement": "The derivative in the singleton channel i is g times projection i. Thus the chart derivative is injective there. The theorem does not assert global injectivity.",
+      "evidence": {
+        "blob": "1367b591c2135253a9267fc55615aeec5b0198c6",
+        "commit": "4b59ad12e442b3d9e57291b79d5cb68c2296d77f",
+        "path": "new/nonabelian-fusion/Tangent.lean"
+      }
+    },
+    {
+      "id": "J68",
+      "aliases": [
+        "eight-call-exclusion"
+      ],
+      "uses": [
+        "J57",
+        "J60"
+      ],
+      "status": "reported",
+      "source": "J68",
+      "locator": "Computer-assisted theorem",
+      "hypotheses": "Stationary hidden qubit and the prescribed two-label trace input. The source uses an exhaustive certificate in addition to the arithmetic lemmas.",
+      "statement": "The report excludes exact deterministic recovery in eight further contacts. Its three prefix-specific total lower bounds are 15, 14 and 13. The large search has separate verification requirements.",
+      "evidence": {
+        "blob": "2beda7f6322b0511c208e3d90859c32f0789aaf2",
+        "commit": "8744020d3e6bf8c7823b5a5563538263a96fa864",
+        "path": "new/recovery-eight/README.md"
+      }
+    },
+    {
+      "id": "J69",
+      "aliases": [
+        "twelve-call-cuts"
+      ],
+      "uses": [
+        "J36"
+      ],
+      "status": "conditional",
+      "source": "J69",
+      "locator": "Simultaneous condition on complete paths",
+      "hypotheses": "Use the stated eleven-call error lower bound and a hypothetical exact twelve-contact controller. Weight each raw node by the unconditional deletion defect under the specified replacement.",
+      "statement": "Every cut meeting each full path once has weight at least 1/7421703487488. Routing gives a submeasure of at least this mass on full paths with the node capacity constraints.",
+      "evidence": {
+        "blob": "f079b195f64c4fb0f740bbbbf27d8d34bff8ec04",
+        "commit": "8744020d3e6bf8c7823b5a5563538263a96fa864",
+        "path": "new/recovery-eight/CUTS.md"
+      }
+    },
+    {
+      "id": "J70",
+      "aliases": [
+        "recovery-capacity"
+      ],
+      "uses": [
+        "J68"
+      ],
+      "status": "lean-replay",
+      "source": "J70",
+      "locator": "Recovery.unit, quarter, half and deficit",
+      "hypotheses": "Use the stated integer capacity and Gaussian-unit arithmetic.",
+      "statement": "All four printed declarations replay. They check the local numerical reduction without independently certifying the complete search.",
+      "evidence": {
+        "blob": "b0890bd4574be6097706b1d29e9d605893d88e48",
+        "commit": "8744020d3e6bf8c7823b5a5563538263a96fa864",
+        "path": "new/recovery-eight/Capacity.lean"
+      }
+    },
+    {
+      "id": "J71",
+      "aliases": [
+        "recovery-flow"
+      ],
+      "uses": [
+        "J69"
+      ],
+      "status": "lean-replay",
+      "source": "J71",
+      "locator": "Flow.routing",
+      "hypotheses": "Use the finite binary refinement of the rooted tree with integer units after common scaling.",
+      "statement": "The routing lemma replays for the stated capacity model. Passage from the physical experiment to its tree uses the deletion argument.",
+      "evidence": {
+        "blob": "d6e28fb2c37e2d2fa683397f8e417bb4614cba6a",
+        "commit": "8744020d3e6bf8c7823b5a5563538263a96fa864",
+        "path": "new/recovery-eight/Flow.lean"
+      }
+    },
+    {
+      "id": "C117",
+      "aliases": [
+        "Core-CXVII",
+        "generated-port-geometry"
+      ],
+      "uses": [
+        "B20",
+        "B44",
+        "C111",
+        "G51",
+        "C113",
+        "G72"
+      ],
+      "status": "conditional",
+      "source": "C117",
+      "locator": "§§1–4",
+      "hypotheses": "Admit the shared-vector transport T(u,v)=(u+v,v), its inverse and the harmonic quarter J(u,v)=(−v,u) on signed integer representatives. For the cone use the specified chart and permit positive rational weights.",
+      "statement": "The Euclidean algorithm gives exactly the rational projective directions. The same words reach every primitive projective line at n=2ᵏ, 3n/2 choices. For two weighted rank-one forms the determinant divided by their weights is the squared bracket, recovering the dyadic intersection parameter. Two positive rational terms suffice for each rational positive definite form. Real completion needs additional structure.",
+      "evidence": {
+        "blob": "0f5ab4c73daf28972db0045f4acacf4e11a593bc",
+        "commit": "6d45a2fccd486b062d6d9d30131a0bbc19996fd1",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/core-cxvii-historical-port-generation/README.md"
+      }
+    },
+    {
+      "id": "G77",
+      "aliases": [
+        "generated-port-replay"
+      ],
+      "uses": [
+        "C117"
+      ],
+      "status": "finite-acquisition",
+      "source": "G77",
+      "locator": "Exact rational and finite checks",
+      "hypotheses": "Use the integer seed, allowed transports and the bounded samples in the companion program.",
+      "statement": "The replay checks 1584 rational directions, all 1533 primitive projective lines across moduli 2 through 512, and 43512 determinant and subgroup-intersection cases. Integer words alone cannot add an irrational direction.",
+      "evidence": {
+        "blob": "66c607e3774be9a1d2b6b67d23d63ba3afda8acd",
+        "commit": "6d45a2fccd486b062d6d9d30131a0bbc19996fd1",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/core-cxvii-historical-port-generation/replay.py"
+      }
+    },
+    {
+      "id": "G78",
+      "aliases": [
+        "prepared-sector-control"
+      ],
+      "uses": [
+        "C116",
+        "G69",
+        "G74"
+      ],
+      "status": "finite-rust",
+      "source": "G78",
+      "locator": "Four cases with two possible X signs",
+      "hypotheses": "Supply the sector columns calculated from the odd-quarter interferometer and two X eigenstate preparations on the plus sector. Allow the reference sign to vary.",
+      "statement": "Odd sector alone collides at 0 and 3. Its XOR with the prepared X-minus bit determines the twist. Raw return, even controls and the single-quarter eigenstate flag do not. All 14 judgments and their reversals pass.",
+      "evidence": {
+        "blob": "d2806ab1c6781d24a9cca2e16cb15ddb9067f69e",
+        "commit": "a1de3bdabc13c829fc6b7630f24051fd424d75cf",
+        "path": "new/native-clifford-interferometer/native/interferometer.obl"
+      }
+    },
+    {
+      "id": "G79",
+      "aliases": [
+        "odd-interferometer-replay"
+      ],
+      "uses": [
+        "G78",
+        "G65"
+      ],
+      "status": "finite-acquisition",
+      "source": "G79",
+      "locator": "Matrix construction and bank generation",
+      "hypotheses": "Use the actual historical return as input, the four odd generators, four plus-sector preparations and both twist values.",
+      "statement": "On all 32 runs the sector bit is twist XOR the prepared X-minus bit. The 256 compatible even sandwiches keep the plus sector. Both the generated native bank and the result file match the source bytes. The coherent quarters remain an input.",
+      "evidence": {
+        "blob": "b36a982917c75abcbc71844edcac9a6bf8b92842",
+        "commit": "a1de3bdabc13c829fc6b7630f24051fd424d75cf",
+        "path": "new/native-clifford-interferometer/replay.py"
+      }
     }
   ],
   "discovery": {
@@ -19633,7 +20080,7 @@
     "mathlib_replay": "batch.json",
     "advances": "advances.json",
     "supplementary_native": "advance-native.json",
-    "supplement_cutoff": "2027-01-02T20:37:56Z",
+    "supplement_cutoff": "2027-01-02T20:46:40Z",
     "further": "further.json"
   }
 }

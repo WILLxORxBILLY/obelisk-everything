@@ -22,6 +22,9 @@ HIGHER = {
     'BoundaryTwoCategory': ('simples_invertible fusion_assoc nonabelian associator '
                             'boundary_two_category beta_from_field swap_extends theories_differ'),
     'ComparisonTheorem': 'comparisonH4 spanned_by_three only_blind forced_twist forced_zero boundary_two_category',
+    'PortNotions': 'class_is_bracket shared_is_bracket class_iff_shared complex_is_bracket complex_iff_shared',
+    'ConeField': 'weyl_integrable flat_gauge joins_integrable',
+    'ConeFieldTranspose': 'graded_joins_integrable transpose_swaps_halves',
     'ConeSign': 'quaternion_lift w2_tangent w2_irreducible central_fermion doubled_boson',
     'OneFormSandwich': 'chi_lagrangians quadratic_lagrangians cycle_preserves_chi_not_q s3_relations',
     'QuaternionDomainWall': 'slant_unique sp_cob sp_om',
@@ -88,19 +91,19 @@ def check(out, higher, mathlib):
         print(log, end='', flush=True)
     if higher:
         anchors = json.loads((BASE/'registry/sources.json').read_bytes())['anchors']
-        program = git('cat-file', 'blob', anchors['G72']['blob'])
+        program = git('cat-file', 'blob', anchors['G76']['blob'])
         for module in re.findall(r'^import ([\w.]+)', program.decode(), re.M):
             visit(module)
         (out/'Geometry.lean').write_bytes(program)
         log = lean('-DwarningAsError=true', 'Geometry.lean')
-        if len(re.findall(r"^'.*?' (?:depends on axioms|does not depend on any axioms)", log, re.M)) != 27:
+        if len(re.findall(r"^'.*?' (?:depends on axioms|does not depend on any axioms)", log, re.M)) != 35:
             raise ValueError(log)
         print(log, end='')
     for name in ['MarkedTriangle'] + (['RealPort'] if mathlib else []):
         path = name + '.lean'
         (out/path).write_bytes((BASE/'fixture'/path).read_bytes())
         print(lean('-DwarningAsError=true', path), end='')
-    print('PASS', len(built), 'V6 modules and', sum(len(x.split()) for x in targets.values()) + (27 if higher else 0), 'reports')
+    print('PASS', len(built), 'V6 modules and', sum(len(x.split()) for x in targets.values()) + (35 if higher else 0), 'reports')
 
 
 if __name__ == '__main__':

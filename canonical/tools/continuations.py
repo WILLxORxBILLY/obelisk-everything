@@ -55,10 +55,12 @@ def sample_tables():
                  'core-cxii-native-c76-compiler/phase_replay', 'core-cxii-native-c76-compiler/search',
                  'core-cxiii-resolution-wall/replay', 'core-cxiv-same-annulus/replay',
                  'core-cxv-unlabelled-annulus/replay',
-                 'core-cxvi-historical-nappe-annulus/replay'):
+                 'core-cxvi-historical-nappe-annulus/replay',
+                 'core-cxvii-historical-port-generation/replay'):
         with tempfile.TemporaryDirectory() as tmp:
             program = git('cat-file', 'blob', pins[name+'.py']['blob'])
-            expected = git('cat-file', 'blob', pins[name.removesuffix('_replay')+'.txt']['blob'])
+            extension = '.out' if name.startswith('core-cxvii-') else '.txt'
+            expected = git('cat-file', 'blob', pins[name.removesuffix('_replay')+extension]['blob'])
             result = subprocess.check_output([sys.executable, '-I', '-'], input=program, cwd=tmp)
             if name.endswith('/search'):
                 bank = 'C76-E-characters.obl'

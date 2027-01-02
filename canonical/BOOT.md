@@ -9,7 +9,7 @@ git sparse-checkout set canonical 20261222-repo-obelisk-obl-foundations/fundamen
 python3 -I canonical/tools/boot.py
 ```
 
-The boot check also runs [continuous ports and higher fusion](PORTS-AND-FUSION.md) controls on ten native banks. These cover the cone, composition, phase, sector, wall and projective-spin readings. It reverses all 143 judgments individually. The separate historical Lean builds are optional.
+The boot check also runs [continuous ports and higher fusion](PORTS-AND-FUSION.md) controls on thirteen native banks. These cover the cone, composition, phase, sector, wall and projective-spin readings. It reverses all 449 judgments individually. The separate historical Lean builds are optional.
 
 If you manage Rust with rustup, select the pinned version for your shell before running the last line.
 

@@ -2551,5 +2551,98 @@
       "'Radial.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]"
     ],
     "context": "fusion40"
+  },
+  "fusion40_Estimate": {
+    "commit": "4b59ad12e442b3d9e57291b79d5cb68c2296d77f",
+    "path": "new/nonabelian-fusion/Estimate.lean",
+    "blob": "66db77c631bc733eae21858eb1fc497de9952391",
+    "imports": [
+      "Origin"
+    ],
+    "axiom_lines": [
+      "'Radial.peak' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.loss' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.priceBound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.bankBound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "context": "fusion40"
+  },
+  "fusion40_Converge": {
+    "commit": "4b59ad12e442b3d9e57291b79d5cb68c2296d77f",
+    "path": "new/nonabelian-fusion/Converge.lean",
+    "blob": "fedefa4336f2f9ebaf238d100df06a94fd76f93f",
+    "imports": [
+      "Estimate",
+      "Primary"
+    ],
+    "axiom_lines": [
+      "'Radial.monoEval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.evalSeries' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.inside' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.atZero' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "context": "fusion40"
+  },
+  "fusion40_CombLine": {
+    "commit": "4b59ad12e442b3d9e57291b79d5cb68c2296d77f",
+    "path": "new/nonabelian-fusion/CombLine.lean",
+    "blob": "9a3ad287ea0c7dd241517ebaf944ff0a29b40521",
+    "imports": [
+      "Converge"
+    ],
+    "axiom_lines": [
+      "'CombLine.legal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CombLine.labelAt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CombLine.allSites' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CombLine.hol' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CombLine.first' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CombLine.equivChart' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CombLine.line' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "context": "fusion40"
+  },
+  "fusion40_Tangent": {
+    "commit": "4b59ad12e442b3d9e57291b79d5cb68c2296d77f",
+    "path": "new/nonabelian-fusion/Tangent.lean",
+    "blob": "1367b591c2135253a9267fc55615aeec5b0198c6",
+    "imports": [
+      "CombLine"
+    ],
+    "axiom_lines": [
+      "'CombLine.factorize' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CombLine.tailOrigin' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CombLine.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CombLine.immersion' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "context": "fusion40"
+  },
+  "recovery8_Capacity": {
+    "commit": "8744020d3e6bf8c7823b5a5563538263a96fa864",
+    "path": "new/recovery-eight/Capacity.lean",
+    "blob": "b0890bd4574be6097706b1d29e9d605893d88e48",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'Recovery.unit' depends on axioms: [propext, Quot.sound]",
+      "'Recovery.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Recovery.half' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Recovery.deficit' depends on axioms: [propext, Quot.sound]"
+    ],
+    "context": "recovery8"
+  },
+  "recovery8_Flow": {
+    "commit": "8744020d3e6bf8c7823b5a5563538263a96fa864",
+    "path": "new/recovery-eight/Flow.lean",
+    "blob": "d6e28fb2c37e2d2fa683397f8e417bb4614cba6a",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'Flow.routing' depends on axioms: [propext, Quot.sound]"
+    ],
+    "context": "recovery8"
   }
 }

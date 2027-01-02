@@ -100,7 +100,7 @@ def smoke():
         replay.fixture()
         guarded.check()
         port_fusion.check()
-    print("PASS native bootstrap. Five archived results, nine closure reversals and eight delivery reversals, 143 port and fusion reversals.")
+    print("PASS native bootstrap. Five archived results, nine closure reversals and eight delivery reversals, 449 port and fusion reversals.")
 
 
 def main():

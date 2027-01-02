@@ -130,6 +130,6 @@ The resulting turn exchanges the two axes on the quotient. A full exchange would
 
 Two restrictions matter for resource bounds. The [seven-call exclusion](registry/THEOREMS.md#j57) depends on the six physical operations used to reach the stationary hidden-qubit input. It raises that prefix to fourteen calls while the general interval remains 12–34. [Integration 39](registry/THEOREMS.md#m101) excludes four asymmetric slices. Unequal legs cannot be interchanged. Applying a slice to a larger sender requires restricting its message at the same time.
 
-## Core CXI through CXVI
+## Core CXI through CXVII
 
 Follow the [historical proofs and their continuation](PORTS-AND-FUSION.md) from shared real ports through the marked C76 triangle, dyadic condensation and the common spin annulus.

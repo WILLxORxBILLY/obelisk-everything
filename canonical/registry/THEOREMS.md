@@ -9881,3 +9881,223 @@ Use the shared-port and traceless definitions. For chart_forced require linearit
 The shared port is the kernel. Nonzero null traceless elements are precisely the commutators of exterior elements sharing one port. The chart under these four hypotheses is Chart k for some positive k. The imported declarations use only standard Lean axioms.
 
 Depends on [G68](#g68), [B23](#b23), [G50](#g50).
+
+## B44
+
+**port-notions** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/PortNotions.lean) · class_is_bracket, shared_is_bracket, class_iff_shared, complex_is_bracket and complex_iff_shared
+
+Use a nonzero vector and its image under the traceless matrix. Take rational coordinates when passing to Gaussian rationals.
+
+The port tests agree with vanishing of the determinant bracket with the image. The scalar extension comparison preserves this test on the embedded vectors.
+
+Depends on [B20](#b20), [B24](#b24).
+
+## B45
+
+**cone-scale-integrability** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/ConeField.lean) · weyl_integrable, flat_gauge and joins_integrable
+
+Join neighboring grid cells by invertible matrices. Use the induced nonzero link scales and the stated plaquette law.
+
+Flatness on every elementary square is equivalent to existence of a potential giving all scales by ratios. Rescaling at individual cells preserves the flatness test.
+
+Depends on [B22](#b22), [B44](#b44).
+
+## B46
+
+**graded-scale** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/ConeFieldTranspose.lean) · graded_joins_integrable and transpose_swaps_halves
+
+Use the graded joins including the allowed transpose operation and the invertibility assumptions on each link.
+
+The scale integrability criterion extends to the graded joins. The transpose exchanges the two indicated halves. This concerns the scale field, independently of the C76 cocycle.
+
+Depends on [B45](#b45).
+
+## B47
+
+**foundation-crosswalk** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/a2a12f2ae96183a5faf79c3b74e5339ef55caec8/new/joint-acquisition-frontier/historical-foundation-intake/HISTORICAL-FOUNDATIONAL-CROSSWALK-20270102.md) · SymTFT table
+
+Compare the historical source versions at 8de022d4 with the later geometric and spin constructions.
+
+The chart, boundary, braid, twist selection and cone lift have historical proofs. CXI–CXVI give further explicit maps between those results. The source table describes their domains.
+
+Depends on [B37](#b37), [B40](#b40), [B41](#b41), [B42](#b42), [B44](#b44), [B45](#b45), [C116](#c116).
+
+## B48
+
+**primary-v6-index** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/a2a12f2ae96183a5faf79c3b74e5339ef55caec8/new/joint-acquisition-frontier/historical-foundation-intake/V6-PRIMARY-LEAN-ALL-478.tsv) · 478 V6 source locations
+
+Use the listed commit, path and Git object columns.
+
+All 478 distinct paths resolve to their recorded blobs. Individual declarations have separate evidence including B20–B30 and B36–B46.
+
+Depends on [B47](#b47).
+
+## B49
+
+**C76-detector-chain** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/a2a12f2ae96183a5faf79c3b74e5339ef55caec8/new/joint-acquisition-frontier/historical-foundation-intake/C76-41-STAGE-INDEX.tsv) · Stages 1–41
+
+Each step changes the allowed preparation, return, observation or continuation. All 41 listed sources match their pinned Git objects, byte sizes and SHA256 digests.
+
+Stage 16 preserves blindness under arbitrary composition of invariant acts. Stage 32 distinguishes an exact rate from finite samples. The width and history results at stages 38–41 concern their own operation menus. A source match alone cannot verify the entire chain.
+
+Depends on [B31](#b31), [B32](#b32), [C115](#c115), [B47](#b47).
+
+## G73
+
+**disjoint-witness** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/121e659586e44e5ea236d72f523bd4b3a7f102ae/new/force-geometry-claim/native/organic/interior.obl) · Ordered disjoint pairs and a third line
+
+Use all twelve ordered lines on the four declared directions. Compare the square of the pair commutator N with the native witness square of the commutator of a third line with N.
+
+Eight pairs have square −16 and all their witnesses are positive. Sixteen have square 32 and each admits a negative witness. Native replay gives 160 positive and 128 negative witnesses, no zero. All 288 reversed judgments fail.
+
+Depends on [G66](#g66), [G68](#g68), [G72](#g72).
+
+## G74
+
+**nappe-turn** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/121e659586e44e5ea236d72f523bd4b3a7f102ae/new/force-geometry-claim/native/organic/nappe.obl) · CXII cases with compares before and after turns
+
+On the sixteen generated orbit cases read compare(p7). Turn by p6 or p7 and read p7 again.
+
+The p6 turn complements the nappe bit on every case. The p7 turn fixes it. Four native judgments and their reversal controls pass. This realizes the Boolean crossing. Equality of the coherent annulus operators requires more than equality of that output.
+
+Depends on [G53](#g53), [C116](#c116), [G69](#g69).
+
+## G75
+
+**native-interior-scope** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/121e659586e44e5ea236d72f523bd4b3a7f102ae/new/force-geometry-claim/PROOF.md) · Cone and nappe sections
+
+Keep the signs of line square, pair-commutator square and witness square separate. Use the four-direction model and the E-chart record.
+
+The disjoint-pair experiment extends the star experiment. One negative witness identifies an exterior commutator in this bank. An interior commutator gives only positive witnesses. The nappe-bit turn supplies a separate native sector change.
+
+Depends on [G73](#g73), [G74](#g74), [B40](#b40).
+
+## G76
+
+**nappe-and-chart-imports** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/121e659586e44e5ea236d72f523bd4b3a7f102ae/new/force-geometry-claim/lean-axioms.lean) · Expanded 35 axiom requests
+
+Use the declared V6 import tree and the rational real-pair and conjugate-pair hypotheses.
+
+The replay adds the two discriminant signs, ordering, quaternion lift and the volume-element tests to the 27 chart reports. It preserves the positive-scale hypothesis of the chart and the distinction from a scalar sign.
+
+Depends on [G72](#g72), [B39](#b39), [B40](#b40).
+
+## J64
+
+**formal-coefficient-cap** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/4b59ad12e442b3d9e57291b79d5cb68c2296d77f/new/nonabelian-fusion/Estimate.lean) · Radial.coefficient
+
+The finite-site formal radial equations hold and the seed coefficient is one.
+
+Absolute value at each multi-index is bounded by the stated rate raised to its weight. This bound supplies the convergence estimate.
+
+Depends on [J63](#j63).
+
+## J65
+
+**radial-convergence** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/4b59ad12e442b3d9e57291b79d5cb68c2296d77f/new/nonabelian-fusion/Converge.lean) · Radial.evaluate and atZero
+
+Use a capped series and a complex base point with rate times norm strictly below one.
+
+The analytic sum equals the series grouped by total weight. At zero it recovers the constant coefficient.
+
+Depends on [J64](#j64).
+
+## J66
+
+**analytic-comb** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/4b59ad12e442b3d9e57291b79d5cb68c2296d77f/new/nonabelian-fusion/CombLine.lean) · CombLine.equivChart, first and line
+
+Fix the finite number of sites and the complex parameter g in the specified Fibonacci chart.
+
+Near the origin the normalized chart is analytic, the top coordinate is one and the real part of the indicated Hermitian pairing is positive. The chart has the declared inertia equivariance.
+
+Depends on [J65](#j65).
+
+## J67
+
+**comb-immersion** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/4b59ad12e442b3d9e57291b79d5cb68c2296d77f/new/nonabelian-fusion/Tangent.lean) · CombLine.tangent and immersion
+
+At the origin assume the complex parameter g is nonzero.
+
+The derivative in the singleton channel i is g times projection i. Thus the chart derivative is injective there. The theorem does not assert global injectivity.
+
+Depends on [J66](#j66).
+
+## J68
+
+**eight-call-exclusion** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8744020d3e6bf8c7823b5a5563538263a96fa864/new/recovery-eight/README.md) · Computer-assisted theorem
+
+Stationary hidden qubit and the prescribed two-label trace input. The source uses an exhaustive certificate in addition to the arithmetic lemmas.
+
+The report excludes exact deterministic recovery in eight further contacts. Its three prefix-specific total lower bounds are 15, 14 and 13. The large search has separate verification requirements.
+
+Depends on [J57](#j57), [J60](#j60).
+
+## J69
+
+**twelve-call-cuts** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8744020d3e6bf8c7823b5a5563538263a96fa864/new/recovery-eight/CUTS.md) · Simultaneous condition on complete paths
+
+Use the stated eleven-call error lower bound and a hypothetical exact twelve-contact controller. Weight each raw node by the unconditional deletion defect under the specified replacement.
+
+Every cut meeting each full path once has weight at least 1/7421703487488. Routing gives a submeasure of at least this mass on full paths with the node capacity constraints.
+
+Depends on [J36](#j36).
+
+## J70
+
+**recovery-capacity** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8744020d3e6bf8c7823b5a5563538263a96fa864/new/recovery-eight/Capacity.lean) · Recovery.unit, quarter, half and deficit
+
+Use the stated integer capacity and Gaussian-unit arithmetic.
+
+All four printed declarations replay. They check the local numerical reduction without independently certifying the complete search.
+
+Depends on [J68](#j68).
+
+## J71
+
+**recovery-flow** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8744020d3e6bf8c7823b5a5563538263a96fa864/new/recovery-eight/Flow.lean) · Flow.routing
+
+Use the finite binary refinement of the rooted tree with integer units after common scaling.
+
+The routing lemma replays for the stated capacity model. Passage from the physical experiment to its tree uses the deletion argument.
+
+Depends on [J69](#j69).
+
+## C117
+
+**Core-CXVII, generated-port-geometry** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6d45a2fccd486b062d6d9d30131a0bbc19996fd1/new/joint-acquisition-frontier/core-concordance-v1/core-cxvii-historical-port-generation/README.md) · §§1–4
+
+Admit the shared-vector transport T(u,v)=(u+v,v), its inverse and the harmonic quarter J(u,v)=(−v,u) on signed integer representatives. For the cone use the specified chart and permit positive rational weights.
+
+The Euclidean algorithm gives exactly the rational projective directions. The same words reach every primitive projective line at n=2ᵏ, 3n/2 choices. For two weighted rank-one forms the determinant divided by their weights is the squared bracket, recovering the dyadic intersection parameter. Two positive rational terms suffice for each rational positive definite form. Real completion needs additional structure.
+
+Depends on [B20](#b20), [B44](#b44), [C111](#c111), [G51](#g51), [C113](#c113), [G72](#g72).
+
+## G77
+
+**generated-port-replay** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6d45a2fccd486b062d6d9d30131a0bbc19996fd1/new/joint-acquisition-frontier/core-concordance-v1/core-cxvii-historical-port-generation/replay.py) · Exact rational and finite checks
+
+Use the integer seed, allowed transports and the bounded samples in the companion program.
+
+The replay checks 1584 rational directions, all 1533 primitive projective lines across moduli 2 through 512, and 43512 determinant and subgroup-intersection cases. Integer words alone cannot add an irrational direction.
+
+Depends on [C117](#c117).
+
+## G78
+
+**prepared-sector-control** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/a1de3bdabc13c829fc6b7630f24051fd424d75cf/new/native-clifford-interferometer/native/interferometer.obl) · Four cases with two possible X signs
+
+Supply the sector columns calculated from the odd-quarter interferometer and two X eigenstate preparations on the plus sector. Allow the reference sign to vary.
+
+Odd sector alone collides at 0 and 3. Its XOR with the prepared X-minus bit determines the twist. Raw return, even controls and the single-quarter eigenstate flag do not. All 14 judgments and their reversals pass.
+
+Depends on [C116](#c116), [G69](#g69), [G74](#g74).
+
+## G79
+
+**odd-interferometer-replay** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/a1de3bdabc13c829fc6b7630f24051fd424d75cf/new/native-clifford-interferometer/replay.py) · Matrix construction and bank generation
+
+Use the actual historical return as input, the four odd generators, four plus-sector preparations and both twist values.
+
+On all 32 runs the sector bit is twist XOR the prepared X-minus bit. The 256 compatible even sandwiches keep the plus sector. Both the generated native bank and the result file match the source bytes. The coherent quarters remain an input.
+
+Depends on [G78](#g78), [G65](#g65).

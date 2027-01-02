@@ -1,6 +1,6 @@
 # Continuous ports and higher fusion
 
-The extension is proved in several places. The December V6 proofs give transport over a field, including the reals. The C76 work gives twisted higher fusion and a three-boundary detector. Cores CXI–CXVI connect these results to geometric boundaries, the native phase and the original spin annulus.
+The extension is proved in several places. The December V6 proofs give transport over a field, including the reals. The C76 work gives twisted higher fusion and a three-boundary detector. Cores CXI–CXVII connect these results to geometric boundaries, the native phase and the original spin annulus.
 
 **Correction to [G46](registry/THEOREMS.md#g46).** A single bank of 270 labels cannot distinguish a continuum of directions. That cardinality argument only applies to a fixed finite bank. It left out the continuous map, the entire resolution tower and the older higher fusion construction. The [four-profile counterexample](registry/THEOREMS.md#g48) still applies when the chart is withheld.
 
@@ -16,6 +16,10 @@ The extension is proved in several places. The December V6 proofs give transport
 
 The [native cone bank](fixture/cone.obl) declares four algebraic directions. For each ordered pair of distinct ends the line square is positive. On each of 24 stars the shared witness has square zero and the outer chord has square 64 or 256. [The V6 chart checks](registry/THEOREMS.md#g72) identify the kernel with the shared port. Writing the off-diagonal coordinates as z − t and z + t gives the traceless square x² + z² − t². Its negative stratum has no real port. The line bank emits exterior lines and null witnesses. The theorem selecting the chart up to positive scale uses linearity, predicate respect, swap and an axis reading. [The cell-label collision](registry/THEOREMS.md#g68) concerns an arbitrary extra label.
 
+[PortNotions](registry/THEOREMS.md#b44) identifies four port definitions via the bracket of a nonzero vector with its image. [ConeField](registry/THEOREMS.md#b45) proves that vanishing scale curvature on every elementary square of the grid is equivalent to a scale potential for invertible joins. [The transpose extension](registry/THEOREMS.md#b46) covers the graded joins.
+
+The [disjoint-line experiment](fixture/interior.obl) also reaches the interior. Distinguish the sign of N² for the commutator N of two disjoint lines from the sign of [L,N]² for a third line L. On eight ordered pairs N² is −16 and **all twelve** witnesses are positive. On sixteen pairs N² is 32 and at least one witness is negative. The [independent calculation](tools/port_fusion.py) checks each of the 288 native outputs. A single negative witness identifies an exterior commutator on this bank.
+
 ## Resolution and the information lost at a wall
 
 For primitive rational representatives p and q at n = 2ᵏ, put g = gcd(n, det(p,q)). In the untwisted pointed model, [CXI §§2–4](registry/THEOREMS.md#g51) gives g² common labels, g² simple cross defects of dimension n/g and (n/g)² return channels. The first separating level is one above the 2-adic valuation of the nonzero determinant. Marked phases recover signed brackets for coordinate bound H when n > 4H². The replay checks 3,069 finite and 14,028 rational pairs.
@@ -23,6 +27,12 @@ For primitive rational representatives p and q at n = 2ᵏ, put g = gcd(n, det(p
 [CXIII](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6d1422c69da5b3612ef67f263d1f76f871b72b1c/new/joint-acquisition-frontier/core-concordance-v1/core-cxiii-resolution-wall/CORE-CXIII-RESOLUTION-WALL-AND-HIGHER-GLUING.md) supplies the condensation wall. On deconfined labels it reduces flux modulo n and divides the character by the resolution ratio before reduction. The common-label images of a star are nested in each cyclic component. Taking all pair images therefore suffices for any finite family of underlying labels. This argument does not decide compatibility of marked decorations.
 
 The [four-lift example](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8f2defb93382525d2646d9eeb42ba6a26119ef5d/new/native-wall-lift/native/wall-lift.obl) makes the loss visible. Modulo four, (1,0) and (1,2) reduce to the same port modulo two. All four lifts of the coarse flux (1,0) belong to just one of the fine groups. Reading the second coordinate identifies the owner. No fine flux in this fibre belongs to both groups. A real direction alone also fails to choose its dyadic lift, as shown by the density argument in CXIII §3.
+
+### Generating the rational directions
+
+[CXVII](registry/THEOREMS.md#c117) starts with the historical transport fixing (1,0) and taking (0,1) to (1,1). This gives the shear T(u,v) = (u+v,v). Composing inverse shears with J(u,v) = (−v,u) performs Euclidean reduction. Inverting the steps generates any primitive integer pair up to sign. The same words reduce to all 3n/2 projective lines at each dyadic modulus n ≥ 2. The [replay](registry/THEOREMS.md#g77) checks all levels through 512.
+
+For two rank-one forms with known positive weights, the determinant of their sum divided by the product of the weights is the squared bracket of the port vectors. Its 2-adic valuation is twice the valuation governing the boundary intersection. This calculation uses the marked representatives. The finite words generate the rational directions. The real embedding above applies to irrational lines as well.
 
 ## The higher fusion proof
 
@@ -60,11 +70,17 @@ For a unit input fixed by C and X, apply the odd quarter U = (I + e₁)/√2, on
 
 The [sector bank](fixture/odd-crossing.obl) checks that W flips every basis sector and each of eight even generators preserves it. In the [unsigned bank](fixture/twist-unsigned.obl) cases 0 and 8 still collide even when a sign is added, since the plus sector returns the same sign in both theories. With a [signed minus-sector reference](fixture/twist-minus.obl) the sign determines the twist. A signed amplitude needs a reference. A measurement on an isolated ray cannot distinguish its global sign.
 
+[The native nappe turn](fixture/nappe.obl) crosses the two Boolean sectors without supplying a table of turn outputs. On all sixteen generated cases the p7 comparison flips after turning by p6 and stays fixed after turning by p7. The test checks every value in both columns. This gives the native bit operation. A coherent realization must also preserve the phases and the marked action on the eight-dimensional annulus.
+
+The [historical crosswalk](registry/THEOREMS.md#b47) locates the older arguments. All [478 primary V6 locations](registry/THEOREMS.md#b48) resolve to their listed blobs and the [41 C76 stages](registry/THEOREMS.md#b49) match their recorded sizes and digests. The detector stages vary what can be prepared and observed, from invariant actions at stage 16 to jointly weighted histories at stage 41.
+
+The [prepared-sign counterexample](fixture/interferometer.obl) shows why the hypothesis Xr = r matters in CXVI. On four preparations and four odd generators, the final sector bit equals the twist XOR the initial X-minus bit. With the preparation sign hidden, cases 0 and 3 collide. Retaining it restores the twist. The [matrix replay](registry/THEOREMS.md#g79) also checks all 256 even control runs.
+
 **Remaining composition question in these sources.** Can the actual resolution-changing operation transport the full spin marking and implement the returned C76 action on the same marked ports? A test must preserve the distinction between the two missing bits, allow the specified cross-sector preparation and readout, and reproduce the three-boundary counts. The existing transport, higher fusion and annulus theorems stand independently of that physical test.
 
 ## Replay
 
-Run from the repository root. The [bootstrap](BOOT.md) builds the historical Rust engine with its documented Space substitute and checks ten pinned banks, including every individual judgment reversal.
+Run from the repository root. The [bootstrap](BOOT.md) builds the historical Rust engine with its documented Space substitute and checks thirteen pinned banks, including every individual judgment reversal.
 
 ```sh
 python3 -I canonical/tools/boot.py

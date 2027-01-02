@@ -1,5 +1,6 @@
 """Connect the native character bank to the C76 cocycle and marked overlap test."""
-from itertools import product
+from itertools import product, permutations
+import re
 import json
 import subprocess
 from pathlib import Path
@@ -9,6 +10,41 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import replay
 
 require = replay.require
+
+
+def disjoint(record):
+    # A traceless matrix [[a,b],[c,-a]] has square (a*a + b*c) I.
+    points = dict(A=(1,0), B=(0,1), C=(1,1), S=(1,-1))
+    lines = {}
+    for a, b in permutations(points, 2):
+        (x, y), (z, w) = points[a], points[b]
+        lines[a+b] = (-(x*w + y*z), 2*x*z, -2*y*w)
+
+    def comm(left, right):
+        (a, b, c), (d, e, f) = left, right
+        return (b*f-c*e, 2*(a*e-b*d), 2*(c*d-a*f))
+
+    def square(t):
+        a, b, c = t
+        return a*a + b*c
+
+    program = (replay.BASE/'fixture/interior.obl').read_text()
+    triples = re.findall(r'^refute witness\(e_(..), e_(..), e_(..)\)', program, re.M)
+    require(len(set(triples)) == len(triples) == 288, 'disjoint witness coverage')
+    pairs = {}
+    for (c, a, b), result in zip(triples, record['judgments'], strict=True):
+        require(set(a).isdisjoint(b), 'shared endpoint')
+        n = comm(lines[a], lines[b])
+        w = int(result['evidence']['sq'])
+        require(w == square(comm(lines[c], n)), 'witness square')
+        pairs.setdefault((a, b), []).append(w)
+    require(len(pairs) == 24 and all(len(ws) == 12 for ws in pairs.values()), 'pair count')
+    signs = []
+    for (a, b), ws in pairs.items():
+        q = square(comm(lines[a], lines[b]))
+        signs.append(q)
+        require((q < 0 and min(ws) > 0) or (q > 0 and min(ws) < 0), 'commutator sign')
+    require(sorted(signs) == [-16]*8 + [32]*16, 'commutator squares')
 
 
 def check():
@@ -26,7 +62,7 @@ def check():
 
     anchors = json.loads((replay.BASE / 'registry/sources.json').read_bytes())['anchors']
     counts = {'G53': 16, 'G61': 5, 'G62': 8, 'G63': 3, 'G64': 4,
-              'G66': 74, 'G67': 8, 'G69': 19, 'G70': 3, 'G71': 3}
+              'G66': 74, 'G67': 8, 'G69': 19, 'G70': 3, 'G71': 3, 'G73': 288, 'G74': 4, 'G78': 14}
     records = {}
     for key, count in counts.items():
         src = anchors[key]
@@ -43,6 +79,14 @@ def check():
     for attached in (False, True):
         witness_squares = [int(x['sq']) for x in stars if x['on_shared_port'] == attached]
         require(len(witness_squares) == 24 and set(witness_squares) == ({0} if attached else {64, 256}), 'witness squares')
+    disjoint(records['G73'])
+    turns = records['G74']['values']
+    bits = turns['nappe_before']
+    require(bits == [0]*8 + [1]*8 and turns['nappe_kept'] == bits, 'fixed nappe')
+    require(turns['nappe_crossed'] == [1-x for x in bits], 'nappe crossing')
+    detector = records['G78']['values']
+    require(detector['odd_sector'] == [b ^ x for b, x in zip(
+        detector['twist'], detector['xminus'], strict=True)], 'prepared X sign')
     sector = records['G69']['values']
     for name in 'HCXZGVABW':
         require(sector['s'+name] == [x ^ int(name == 'W') for x in sector['sector']], name)
