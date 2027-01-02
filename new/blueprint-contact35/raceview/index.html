@@ -1,0 +1,128 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>The moving relay · Obelisk 35</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f6f0;color:#102e41;margin:auto;max-width:1070px;padding:clamp(12px,4vw,42px);font:16px/1.52 system-ui,sans-serif}
+section,header{border-bottom:1px solid #b6cac2;margin-bottom:22px;padding-bottom:15px}
+h1,h2{font:normal clamp(37px,6vw,65px)/1.15 Georgia,serif;margin:.3em 0;text-wrap:balance}h2{font-size:clamp(26px,4vw,37px)}p{max-width:76ch;margin:.75em 0}
+small{font:bold 12px/1.6 monospace;letter-spacing:.07em;text-transform:uppercase;color:#066957}
+header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}
+button,select{background:white;color:inherit;border:1px solid #abbdb5;border-radius:6px;padding:8px;cursor:pointer;font:inherit;max-width:100%}button:hover,button[aria-pressed=true]{background:#102e41;color:white}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #bf7800;outline-offset:2px}
+label{font-size:14px;font-weight:620}select{display:block;margin-top:4px;font-size:16px;font-weight:400}
+#heat .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(33px,1fr));gap:5px;margin:6px 0 16px}
+#heat button{background:#066957;color:white;font:600 14px/1.3 monospace;padding:8px 1px;border:none;border-radius:4px}
+#heat button.miss{background:#a8371b}
+#heat button[aria-pressed=true]{outline:2px solid #102e41;outline-offset:1px}
+#heat button:hover{background:#102e41}
+.card{background:#102e41;color:#fff;padding:clamp(13px,3vw,23px);border-radius:11px;margin:16px 0}
+.card small,.card b{color:#8ae4c8}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.stats div{border-left:2px solid #729991;padding:4px 10px;flex:1 1 135px}.stats strong{display:block;font:550 29px monospace}.stats .bad{background:#8a311b;border-color:#ff8}.stats .bad small{color:white}
+.note{color:#486271;font-size:14px}
+#trail{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;margin:16px 0}
+#trail button{font:14px/1.4 monospace;padding:6px 1px}#trail b{font-size:20px;display:block}
+#trail button.pulse{border-top:5px solid #c16225}
+#readout{padding:13px;background:#fff;border-left:4px solid #066957;margin:15px 0}
+input{accent-color:#066957;max-width:100%;width:290px}#scrub{margin:12px 0}
+@media(max-width:470px){.stats div{flex-basis:42%}#heat .grid{grid-template-columns:repeat(8,1fr)}label{max-width:100%}}
+</style>
+<header><small>Blueprint 35 &nbsp; / &nbsp; Four roles</small><button id=reset>Reset example</button></header>
+<main>
+<h1>The moving relay</h1>
+<p>A pulse travels through four roles. While the relay acts on role 2, another pulse can reach that role at any gap in the word. Can the final contact reveal the split immediately?</p>
+<section>
+<div class=row><label>Word<select id=w><option value=stable>8 turns</option><option value=race>45 turns</option></select></label>
+<label>Bank<select id=bank><option>E</option><option>U</option></select></label>
+<label>Role 1 pulse<select id=l><option value=2>Before first cross</option><option value=3>After first cross</option></select></label>
+<label>Colour by<select id=when><option value=0>Immediate read</option><option value=1>Delayed read</option></select></label></div>
+<p class=note>Choose a gap in either row. Green gives a positive comparison. Rust gives zero. Gap 0 is before the first turn. The last gap is after the word.</p>
+<div id=heat></div>
+<div class=row id=scrub><label for=gap>Pulse gap <output id=num></output></label><input id=gap type=range min=0 step=1></div>
+<div id=out class=card aria-live=polite></div>
+<p id=summary></p>
+<p class=note>The immediate read compares roles 2 and 3 after the final cross. The delayed read repeats this comparison after the last pulse on role 3. Both tests require role 3 to wait until that cross.</p>
+</section>
+<section><small>Inside the word</small><h2>Follow each change of grade</h2>
+<p id=launch></p>
+<p class=note>Each tile gives the actor above the resulting local grade of role 2. L means current role 1. The orange bar marks the arriving pulse. Select a tile to inspect its physical chart and charge.</p>
+<div id=trail></div><div id=readout></div>
+<p id=exit></p></section>
+<section><small>Control</small><h2>What still looks shared?</h2>
+<div class=row><button id=alias>One shared role</button><button id=mirror>Early final pulse</button></div>
+<p id=ctrl></p>
+<p>A perfectly aligned substitute can give zero at both reads. Interleaving protection needs an actual last role whose update is delayed. The code cannot enforce this opportunity.</p>
+<p class=note>This viewer evaluates F18 grade turns on the compiled words. The supplied installation chooses addresses and order. Grade reversal runs the executed list backwards. No signed phase is inferred. The 8 and 45 count only the interior word. A split run adds four pulses, two cross turns, actor preparation, readout and any reverse path.</p>
+</section>
+</main><script>
+const D={"charges":[1,2,3,5,6,7,9,10,11,12],"race":[3,7,0,3,9,11,0,1,3,0,11,0,3,5,7,0,3,7,0,3,11,0,3,0,11,3,0,7,3,2,0,7,3,0,11,3,1,0,11,9,3,0,7,3,2],"raceExits":[[2,2,2,3,3,3,3,3,3,3,3,3,2,2,3,3,2,2,2,3,3,3,3,3,3,3,3,2,2,2,3,2,2,2,3,3,3,3,3,3,3,3,2,2,2,3],[2,2,2,2,2,3,3,3,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,2,2,2,2,2,2,2,3,3,3,2,2,2,2,2,3]],"raceLayers":[1,1,7,5,17,11,19,15,26,16,58,30,86,62,136,86,237,126,366,204,564,290,773,398,1005,483,1217,578,1370,641,1532,693,1518,758,1408,730,1188,626,892,535,759,538,770,612,890],"rows":[[0,2,1,3,5,4,6,8,7,9],[2,1,0,5,4,3,8,7,6,9],[1,0,2,4,3,5,7,6,8,9],[0,5,4,3,2,1,9,7,8,6],[5,1,3,2,4,0,6,9,8,7],[4,3,2,1,0,5,6,7,9,8],[0,8,7,9,4,5,6,2,1,3],[8,1,6,3,9,5,2,7,0,4],[7,6,2,3,4,9,1,0,8,5],[0,1,2,6,7,8,3,4,5,9]],"stable":[6,0,11,0,10,0,7,1],"stableExits":[[2,3,10,10,3,3,1,1,3],[2,3,3,3,3,1,1,1,3]],"stableLayers":[1,1,10,10,44,44,166,166]}
+const $=id=>document.getElementById(id)
+const require=v=>{if(!v)throw Error('relay mismatch')}
+const rows=[22,41,73,134,97,146,148,104]
+function par(x){let z=0;while(x){z^=1;x&=x-1}return z}
+function B(x,y){return rows.reduce((b,m,i)=>b^((x>>i&1)*par(m&y)),0)}
+function Q(x){return rows.reduce((b,m,i)=>b^((x>>i&1)*par(((1<<i)|(m&((1<<i)-1)))&x)),0)}
+function physical(tag,j){
+ let x=tag==='E'?1:14,y=tag==='E'?2:13
+ return [x,y,x^(tag==='E'?8:7),x^32^128].reduce((v,k,i)=>v^(j>>i&1?k:0),0)
+}
+function simulate(tag,W,l,g,mode='split'){
+ const p=j=>physical(tag,j),alias=mode==='alias',mirror=mode==='mirror'
+ let r=[1,1,1,1],log=[],trail=[]
+ function step(k,t,back=false,mark=''){
+   let actor=k>0?k:r[alias?0:-k],i=alias?0:t,old=r[i]
+   let b=B(p(actor),p(old)),z=old^(b?actor:0)
+   require(Q(p(actor))&&Q(p(old))&&Q(p(z)))
+   r[i]=z
+   if(alias)r.fill(z)
+   if(!back){log.push([k,t]);if(mark)trail.push({actor,b,z,old,mark})}
+ }
+ step(3,0)
+ if(!alias&&l===2)step(3,1)
+ if(mirror)step(3,3)
+ step(0,1)
+ if(!alias&&l===3)step(3,1)
+ let start=[...r]
+ for(let j=0;j<=W.length;j++){
+   if(!alias&&j===g)step(3,2,false,'P')
+   if(j<W.length)step(W[j]||-1,2,false,W[j]?String(W[j]):'L')
+ }
+ step(-2,3)
+ let gate=[...r],im=B(p(r[2]),p(r[3]))
+ if(!alias&&!mirror)step(3,3)
+ let end=[...r],de=B(p(r[2]),p(r[3]))
+ for(let [k,t] of log.reverse())step(k,t,true)
+ require(r.every(x=>x===1))
+ return {start,trail,gate,end,im,de}
+}
+let tile=0,ctl='alias'
+const stat=(label,n,m)=>'<div class="'+(m?'bad':'')+'"><small>'+label+'</small><strong>'+n+'</strong></div>'
+function draw(reset=true){
+ const tag=$('bank').value,W=D[$('w').value],l=+$('l').value,t=+$('when').value
+ $('gap').max=W.length
+ const g=+$('gap').value
+ $('num').textContent=g
+ let misses=[0,0]
+ $('heat').innerHTML=[2,3].map(h=>'<small>Left grade '+h+' · '+(h===2?'before':'after')+'</small><div class=grid>'+Array.from({length:W.length+1},(_,i)=>{
+   const r=simulate(tag,W,h,i)
+   misses[0]+=1-r.im;misses[1]+=1-r.de
+   return '<button aria-label="Left '+h+' gap '+i+'" data-l="'+h+'" data-i="'+i+'" class="'+([r.im,r.de][t]?'':'miss')+'" aria-pressed="'+(h===l&&g===i)+'">'+i+'</button>'
+ }).join('')+'</div>').join('')
+ let R=simulate(tag,W,l,g)
+ $('out').innerHTML='<small>'+tag+' bank · local grades · '+W.length+' turns · gap '+g+'</small><div class=stats>'+stat('Role 1',l)+stat('Role 2',R.gate[2])+stat('Immediate',R.im,!R.im)+stat('Delayed',R.de,!R.de)+'</div><p>Gate pair <b>'+R.gate.slice(2).join(' / ')+'</b> → final pair <b>'+R.end.slice(2).join(' / ')+'</b>. Reverse path restored all four inputs.</p>'
+ $('summary').textContent='Across '+2*(W.length+1)+' split schedules, the immediate read misses '+misses[0]+' and the delayed read misses '+misses[1]+'.'
+ $('launch').textContent='The initial pulse gives [2, 1, 1, 1]. The first cross and role 1 pulse give ['+R.start.join(', ')+']. Actor 3 is the positive product of launch grades 1 and 2.'
+ if(reset)tile=g
+ $('trail').innerHTML=R.trail.map((v,i)=>'<button data-i="'+i+'" aria-label="Offer '+(i+1)+' actor '+v.mark+'" aria-pressed="'+(tile===i)+'" class="'+(v.mark==='P'?'pulse':'')+'">'+v.mark+'<b>'+v.z+'</b></button>').join('')
+ let v=R.trail[tile],p=j=>physical(tag,j)
+ $('readout').textContent='Offer '+(tile+1)+' of '+R.trail.length+' · '+(v.mark==='P'?'incoming pulse':v.mark==='L'?'live left':'fixed actor')+'. Local '+v.actor+' acts on '+v.old+' → '+v.z+'. Bank '+tag+' grades '+p(v.actor)+' on '+p(v.old)+' → '+p(v.z)+'. Comparison '+v.b+'. Charges '+[v.actor,v.old,v.z].map(j=>Q(p(j))).join(', ')+'.'
+ $('exit').textContent='At the final gate role 2 acts on grade 1. The receiving grade becomes '+R.gate[3]+'. The last pulse then gives '+R.end[3]+'.'
+ const c=simulate(tag,W,2,0,ctl)
+ for(let q of ['alias','mirror'])$(q).setAttribute('aria-pressed',ctl===q)
+ $('ctrl').textContent=(ctl==='alias'?'All four names access one current grade.':'Role 3 advances early. Role 1 advances before the first cross and role 2 advances at gap zero.')+' Gate pair '+c.gate.slice(2).join(' / ')+'. Final pair '+c.end.slice(2).join(' / ')+'. Readings '+c.im+' and '+c.de+'.'
+}
+for(let q of ['w','bank','l','when'])$(q).onchange=()=>draw()
+$('gap').oninput=()=>draw()
+$('heat').onclick=e=>{let o=e.target.closest('button');if(o){$('l').value=o.dataset.l;$('gap').value=o.dataset.i;draw()}}
+$('trail').onclick=e=>{let o=e.target.closest('button');if(o){tile=+o.dataset.i;draw(false)}}
+for(let q of ['alias','mirror'])$(q).onclick=()=>{ctl=q;draw(false)}
+$('reset').onclick=()=>{$('w').value='stable';$('bank').value='E';$('l').value='2';$('when').value='0';$('gap').value=6;ctl='alias';draw()}
+$('reset').click()
+</script></html>
