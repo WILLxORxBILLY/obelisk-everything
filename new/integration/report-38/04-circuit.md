@@ -2,7 +2,7 @@
 
 ## What is forced
 
-**Theorem.** In the real chart of §38.1, a five-qubit solution implemented by Cliffords, any pure stabilizer blanks and individual Pauli rotations needs **at least nine non-Clifford rotations**. All real angles are allowed. This covers every retained rank, including senders with an enlarged environment and unused levels. The previous lower bound was seven. The step through seven below is analytic. The exclusion of eight uses an exhaustive finite proof.
+**Theorem.** In the real chart of §38.1, a five-qubit solution implemented by Cliffords, any pure stabilizer blanks and individual Pauli rotations needs **at least nine non-Clifford rotations**. All real angles are allowed. This covers every retained rank, including senders with an enlarged environment and unused levels. For nonsquare support the lower bound is **ten**. The previous uniform lower bound was seven. The step through seven below is analytic. The exclusion of eight uses an exhaustive finite proof.
 
 This is a cost theorem for actual implementations. It does not follow from the negative spectral trials. It gives no upper bound on the number of rotations that an unrestricted sender might need.
 
@@ -29,6 +29,14 @@ Consequently $t\ge2m-5$, which forces $m=6$ and $z=s$. This argument works for *
 If an axis anticommutes with a blank stabilizer, compare two roundings changing only that axis, leaving all earlier gates in forward order at identity. The two final blank labels differ by the axis propagated by the later rounded gates and the final Clifford. Hence that propagated axis is retained-only for every later rounding. Its propagation through the actual later rotations is a linear combination of just such Pauli labels. At an anticommuting step one can stay or switch, and both choices occur as roundings. We can push this gate to the output as a retained-only unitary and delete it, preserving the test. This contradicts minimality.
 
 All rotations therefore preserve the blank code. Restrict them to the logical space, deleting scalar gates. The final Clifford identifies this code with a full five-qubit message and a three-qubit remainder after a local retained Clifford standardizes its $s$ stabilizers. On the code the identification is Clifford by its action on the logical Pauli basis. In particular a nonsquare support has already been excluded at these lengths. Work henceforth on the eight logical qubits. The Clifford-only retained space $K$ is a nondegenerate six-space.
+
+### Nonsquare supports need ten
+
+The blank argument gives a stronger conclusion on its own. At any length take a shortest implementation of a given nonsquare solution up to local output isometries. Here nonsquare means actual retained rank greater than eight. If every rounding preserved every blank on the retained side, the same deletion and restriction would yield a square support, impossible since the deletion was a local retained unitary. Thus some rounding has $z<s$ and $m\ge7$. Use the decomposition relative to this rounding. Now [§34.3](../report-34/03-price.md) forbids even **one** readable logical Pauli since that would force a square sender at this price. Hence $R\ge m$ and $d\ge m-4$. It follows that
+$$
+ t\ge 2m-4\ge10.
+$$
+More generally a rounding with $s-z=b>0$ in such a reduced implementation forces $t\ge8+2b$. The argument does not charge a new basis flag for choosing a rounding. It is a proof about different factorizations of one fixed circuit.
 
 ### One more dimension from signs
 

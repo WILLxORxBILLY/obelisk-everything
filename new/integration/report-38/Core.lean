@@ -18,6 +18,10 @@ theorem blank (s z m r d t : Nat) (h : 6 + s ≤ m + z) (h' : z ≤ s)
 theorem pivots (m r d t : Nat) (hm : m = 6)
     (p : m ≤ r + 1) (q : m ≤ d + 3) (f : t = r+d) (w : t ≤ 8) :
     r = 5 ∧ d = 3 ∧ t = 8 := by omega
+theorem budget (m b r d t : Nat) (p : 6+b ≤ m) (w : m ≤ r)
+    (q : m ≤ d+4) (f : t = r+d) : 8 + 2*b ≤ t := by omega
+theorem cut (kx kj km : Nat) (a : kx = km) (b : km ≤ kj)
+    (p : kj + 1 ≤ kx + 1) : kj = km := by omega
 def den (n : Nat) := n*(n-1)
 def sw (n r : Nat) :=
   let m := n / r
