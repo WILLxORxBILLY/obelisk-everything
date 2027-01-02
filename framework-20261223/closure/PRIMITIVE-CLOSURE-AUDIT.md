@@ -3486,6 +3486,26 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   for three of space in that reading. Where to press: whether a law may know before from after at all; by decision 4 and NoArrow it may not
   know which is later, and if nothing compares differently with the two sorts, (a) holds by P1. [Checked here by hand: a knot with three
   ties on 2d kinds gives 3d facts, and 3d − 2d + 1 = d + 1.]
+- *Step 618 (Pusey, `052db64c7`; rechecked here: `PlaceKeeps.lean` (7 theorems) compiles on Mathlib v4.15.0 with axioms as logged and
+  no `sorryAx`; `PlaceKeepsScan.py` reruns to its log; no `.obl`), why three directions: a side of a record for each.* At one place of
+  490's net in d directions, with its 2d links and light left out, any two steps are other and a step is silent to itself, so two sets of
+  steps A and B are other by |A||B| less |A ∩ B| (`other_sets`). With one and with two directions there is no record at a place (`line`,
+  `flat`), with three there is (`space`): the three things go straight through the place, one in each direction, silent to each other, and
+  the act other to all three is one step in each direction, 8 such acts (forth or back in each), the corners of a small cube, each at four
+  points, the act on four points of 558 and 606. Counted for 1 to 4 directions, at most 1, 2, 3, 4 sets of steps are silent to each other
+  with none made up of the rest (known: at most d in a space of 2d over two values with such an "other"), so a record's three sides need
+  d = 3 at least, a direction for each side. With six links there are 63 sets, 28 of charge 1 and 35 not (`twenty_eight`); with the whole
+  turn (all six steps) as writer and the charge turned by it, 36 and 27 (`thirty_six`), the numbers of 546 and 558, the 36 being the 15
+  ways to go through the place, the 20 ways to do three steps, and the whole turn; among the 28 no record, among the 36 one. The whole turn
+  can be that writer only if d is odd (`turn_charge`: charge 1 for d = 1, 3, 5, 0 for d = 2, 4), so by 614, where a place does all its
+  steps in one turn of its moments, in three directions one turn is made and can write, and in a flat net it is not. So two signs for
+  three: the least d in which a place has room for a record, and the least above one in which its own turn can be the writer. Put in: that
+  a place keeps a record by itself, a demand and no law (with light on the links a row of four points keeps one in any net, 602). Not
+  said: why not more than three (four have room, five have both; that the least counts is put in); which marks are Finster's facts (here
+  the three facts are goings, not marks); how places come out of records. [Checked here by hand: the charge of a set of n steps at a place
+  is n(n + 1)/2 (mod 2), 1, 1, 0, 0, 1, 1 for n = 1 to 6, giving 6 + 15 + 6 + 1 = 28; the whole turn of six is other to a set just when the
+  set is odd, so the turned charge is 1 for n = 2, 3, 6, giving 15 + 20 + 1 = 36; the whole turn of 2d steps has charge d(2d + 1), which is
+  d (mod 2); and one step forth or back in each of three directions is 2³ = 8.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
