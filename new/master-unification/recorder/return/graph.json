@@ -1,0 +1,65 @@
+{
+  "nodes": [
+    {
+      "id": "ret3-detector",
+      "title": "Exact return monitor",
+      "statement": "On the 304-case signed bank with issued A,C,K words there are five launch classes and exactly 24 continuation rows of the private equality bit.",
+      "source": "RETURN.md",
+      "status": "Written proof and finite controls"
+    },
+    {
+      "id": "ret3-safe",
+      "title": "Permanent return verdicts",
+      "statement": "An exact return verdict is safe for the sharp service iff the count of A and C excluding K is even. Answering refusal otherwise takes exactly 16 observer states.",
+      "source": "RETURN.md",
+      "status": "Written proof and finite controls"
+    },
+    {
+      "id": "ret3-progress",
+      "title": "Root reset interval",
+      "statement": "A coupled alternating command at each productive root change resets every signed row after eight pulses, first at productive event 64 through 106. A stop remains admissible.",
+      "source": "RETURN.md",
+      "status": "Written proof and finite controls"
+    },
+    {
+      "id": "ret3-custody",
+      "title": "Central source ambiguity",
+      "statement": "Grade-only continuation tests cannot see a sheet switch. With arbitrary central switches, their parity suffices at one endpoint but every individual link is essential if only link bits are available.",
+      "source": "RETURN.md",
+      "status": "Written proof and finite controls"
+    },
+    {
+      "id": "ret3-code",
+      "title": "Five charged detector bits",
+      "statement": "A common five-resident code realizes the private detector with four odd F18 turns per A or C and a three-product readout, sharp for those coordinates.",
+      "source": "RETURN.md",
+      "status": "Written proof and finite controls"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ret3-detector",
+      "to": "ret3-code",
+      "type": "construction",
+      "claim": "Two simultaneous shears embed the coset walks into the 24 occupied five-bit rows."
+    },
+    {
+      "from": "ret3-detector",
+      "to": "ret3-safe",
+      "type": "resource",
+      "claim": "Erasing unauthorized answers collapses the four reflection starts into one type."
+    },
+    {
+      "from": "ret3-detector",
+      "to": "ret3-progress",
+      "type": "instantiation",
+      "claim": "The eight-pulse product is the identity on every detector orbit."
+    },
+    {
+      "from": "ret3-custody",
+      "to": "ret3-safe",
+      "type": "obstruction",
+      "claim": "The public yes bit presupposes the actual command stream and an intact reference."
+    }
+  ]
+}

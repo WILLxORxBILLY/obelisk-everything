@@ -1,0 +1,116 @@
+{
+  "nodes": [
+    {
+      "id": "sc3orbit",
+      "title": "Safe audit",
+      "statement": "The 32 safe odd comparison rows yield 54 labels. One product splits the missing 16 pairs to identify all 70 A,C orbits.",
+      "status": "Written proof and finite controls",
+      "source": "SCALE.md"
+    },
+    {
+      "id": "sc3cost",
+      "title": "Reading the record",
+      "statement": "In the fixed minimum signed source, requiring the 32 invariant probes as sharp reads raises D from 12 to 120. Adding the full orbit audit raises it to 152.",
+      "status": "Written proof and finite controls",
+      "source": "SCALE.md"
+    },
+    {
+      "id": "sc3walsh",
+      "title": "One-product robust audit",
+      "statement": "All 127 differences occur. A binary invariant detector with relative distance at least one half and only one shared product needs exactly 64 slots.",
+      "status": "Written proof and finite controls",
+      "source": "SCALE.md"
+    },
+    {
+      "id": "sc3paley",
+      "title": "Short robust audit",
+      "statement": "With unrestricted processing, 36 slots attain relative distance one half for 70 orbit names, optimal by sign Gram rank.",
+      "status": "Written proof and finite controls",
+      "source": "SCALE.md"
+    },
+    {
+      "id": "sc3lower",
+      "title": "Cost of shortening",
+      "statement": "Every 36-slot detector at that distance needs 30 or more shared products. Interpolation gives 63.",
+      "status": "Written proof and finite controls",
+      "source": "SCALE.md"
+    },
+    {
+      "id": "sc3frame",
+      "title": "Transported names",
+      "statement": "The minimum independent frame for synchronized eight-turn transport is 87,091,200 states for fixed orbit names and 348,364,800 for names plus the co-moving f.",
+      "status": "Written proof and finite controls",
+      "source": "SCALE.md"
+    },
+    {
+      "id": "sc3signal",
+      "title": "Detector margin",
+      "statement": "With sign amplitude g and honest aggregate Euclidean noise ε, exact detection needs d>e+2t+(ε/g)², sufficient and necessary.",
+      "status": "Written proof and finite controls",
+      "source": "SCALE.md"
+    },
+    {
+      "id": "sc3radius",
+      "title": "Physical repetition cost",
+      "statement": "If g=κr on the age-four collapse and ε>0 is fixed, preserving answers by repetition costs log k=Θ(ρⁿ) at fixed erasure and error budgets.",
+      "status": "Conditional proof using published scale law",
+      "source": "SCALE.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "sc3orbit",
+      "to": "sc3cost",
+      "type": "resource",
+      "claim": "New permanent terminal tests split multiplicities."
+    },
+    {
+      "from": "sc3orbit",
+      "to": "sc3walsh",
+      "type": "implication",
+      "claim": "More than half the seven-cube is attained."
+    },
+    {
+      "from": "sc3orbit",
+      "to": "sc3paley",
+      "type": "construction",
+      "claim": "Assign 70 signed Paley rows."
+    },
+    {
+      "from": "sc3paley",
+      "to": "sc3lower",
+      "type": "resource",
+      "claim": "Length 36 forces at least 33 antipodal pairs."
+    },
+    {
+      "from": "sc3orbit",
+      "to": "sc3lower",
+      "type": "implication",
+      "claim": "No affine audit can label the residual four words compatibly with their zero XOR."
+    },
+    {
+      "from": "sc3orbit",
+      "to": "sc3frame",
+      "type": "implication",
+      "claim": "Preserving the names determines the stabilizer of the moving frame."
+    },
+    {
+      "from": "sc3walsh",
+      "to": "sc3signal",
+      "type": "instantiation",
+      "claim": "Insert distance 32."
+    },
+    {
+      "from": "sc3paley",
+      "to": "sc3signal",
+      "type": "instantiation",
+      "claim": "Insert distance 18."
+    },
+    {
+      "from": "sc3signal",
+      "to": "sc3radius",
+      "type": "implication",
+      "claim": "Substitute the common gain law into the sharp inequality."
+    }
+  ]
+}

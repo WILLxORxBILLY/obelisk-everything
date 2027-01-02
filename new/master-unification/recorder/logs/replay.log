@@ -1,0 +1,26 @@
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] 2.3.5 1.14.0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+git version 2.56.1
++ cd ../routed
++ python3 discover.py /workspace/scratch/n-build /tmp/tmp.sxG6vCyiEg/production
++ diff logs/discovery.log -
++ cmp generated/Panel.obl /tmp/tmp.sxG6vCyiEg/production/Panel.obl
++ cmp generated/lift.json /tmp/tmp.sxG6vCyiEg/production/lift.json
++ lean -DwarningAsError=true Proof.lean
++ diff logs/lean.log -
++ python3 build.py /workspace/scratch/n-build/obelisk-lang /tmp/tmp.sxG6vCyiEg/rebuilt
++ diff logs/build.log -
++ diff -r data /tmp/tmp.sxG6vCyiEg/rebuilt
++ cd history
++ lean -DwarningAsError=true Audit.lean
++ diff lean.log -
++ python3 replay.py /workspace/scratch/n-build/obelisk-lang
++ diff replay.log -
++ cd return
++ python3 check.py /workspace/scratch/n-build/obelisk-lang
++ diff check.log -
++ cd scale
++ python3 check.py
++ diff check.log -
++ set +x
+PASS Master III • production, search, feedback, recorder, return, detector, history, Lean
