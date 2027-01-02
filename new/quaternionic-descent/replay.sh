@@ -66,6 +66,7 @@ for program in continuity circuit balanced_circuit locator; do
 done
 python3 twice_circuit.py
 python3 locator_circuit.py
+python3 mixer_circuit.py
 python3 circuit_score.py
 python3 route.py > "$work/route.log"
 cmp route.log "$work/route.log"

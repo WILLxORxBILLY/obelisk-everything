@@ -1,5 +1,7 @@
 # Certifying the same physical algebra on a single specimen
 
+[Twelve-wire protocol, controls and prospective scorer](MIXER-CIRCUIT.md) · [Exact workspace proof](#exact-workspace-for-attaining-the-all-grade-constant)
+
 A third intervention breaks the hidden-control collision of [Handles](HANDLES.md). **Mix the degrees of freedom the first handle leaves alone.** The second handle can have a completely unknown orientation. One invocation per trial suffices. The same specimen can be reused. The price is independent control on the physical complement and a private randomization of the state. There is no need for two independently initialized copies of the specimen.
 
 ## 1. What must be supplied
