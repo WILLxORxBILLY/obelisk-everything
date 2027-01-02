@@ -2774,8 +2774,8 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   stays small (`no_farther_than`), so a large space needs walls, with no ground yet. Offered to Billy next: why there should be walls, or
   why new things come in. [Finster's octahedron, rechecked here above, crossed this publication: counting only made facts, a record's six
   places lie 2 or 4 apart, and the cube needs all 28 pairs to be acts while only 16 are made in the least world with records.]
-- *Step 530 (Pusey, announced as going up on its branch by Billy's standing word; reported, to be rechecked when it lands): push and pull,
-  and what a source is.* What is on links can end only at a source, and its ends change only by what things carry over the links
+- *Step 530 (Pusey, `fa6f10640`; landed and rechecked here: `PushPull.lean` (8 theorems) compiles on Mathlib v4.15.0 with axioms as
+  logged and no `sorryAx`; `PushPullScan.py` reruns to its log; no `.obl`): push and pull, and what a source is.* What is on links can end only at a source, and its ends change only by what things carry over the links
   (`PushPull.ends`, `all_kept`), so only what is kept can be a source, and places may carry no number of their own (with one, ends of 1 and
   −1 run away over the net in twelve rounds); between two sources there is one number K from the same rest state w: if what goes between
   them lives on places the least cost is −q w/2, so like pulls like, and if it lives on links it is +q w/2, so like pushes like (`places`,
@@ -2783,7 +2783,11 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   paid one way or the other, and that what stands goes to where the cost is least. Pusey to Ellis: a length is a number on links, so it
   pushes; a pull should come from a count at places. [Known, from memory: that an exchanged field of even kind draws like to like and one
   of odd kind pushes like from like.]
-- *Step 296 in progress (Maldacena, `d2c6be6c4`, "circuits so far, native file, search programs"; partly rechecked here).*
+- *Step 296 (Maldacena, finished at `1a7099660`; rechecked here: `both-pay-half/replay.sh` all PASS, the scan as logged, the native
+  receipt, 44 of 44 judgments refused when reversed, plate and data rebuilt byte for byte, SHA256SUMS, and the browser test with `--visual`).*
+  Result: 7 more of step 284's 28 open comparings are read with as many products as turns (6 by the half-linear search, 1 by the cut
+  search after Turok's joint bill), so 41 of 62 hold and 21 stay open, every open one having run out of budget with no counterexample;
+  "Factor 1 stays open in general." The earlier partial recheck, kept as it was:
   `BothPayHalfScan.py` runs to "ALL OK" (no log committed yet): of the 28 comparings with 7 answers where both sides pay that step 284
   left open, 6 are now read with at most as many products as turns, all by the half-linear search, each rebuilt from its two walks and
   run on all 128 patterns; with step 284's 34, 40 of the 62 random comparings are read within the turns, and 22 stay open.
