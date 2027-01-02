@@ -2,7 +2,29 @@
 
 [All-length braid argument](BRAIDS.md) · [Shared charges and joint preparation](DESCENT.md) · [Signed reference](REFERENCE.md) · [Claim ledger](SOURCES.md) · [Exact checks](replay.log) · [Offline explorer](atlas.html) · [Vector plate](plate.pdf) · [Reproducible ZIP](fusion.zip)
 
-## For Master
+## New results for Master and the joint frontier
+
+[Two fields](FIELDS.md) · [Two diagonals](RECTANGLE.md) · [Free outputs](FREE.md) · [Perfect modular counterexample](PERFECT.md) · [Costs and source ledger](ROUTING.md) · [Interactive paths, turns and rectangles](paths.html) · [Plate](paths.pdf)
+
+**The same cancellation bank, now tested against unrestricted exchange.** [M](FIELDS.md) uses the ten actual cases of the rank-eight concordance construction. Assign its two five-case fields to the resolved pair slots of two six-τ vacuum registers. All 120 charged turns co-transport the moving reads and cases. Only 20 act on the fixed table. **Exactly six** of those are exact braid operations for this encoding, even allowing arbitrary signed twelve-strand words, cross-register exchange and intermediate leakage. Their masks are 7,27,32,39,97,122. The entire exact label permutation group has order 72. The proof uses nonvanishing cup contractions and the two triangles recovered from the allowed support. It is independent of Ng. The obstruction extends to any number of these registers and includes an algebraic error floor at finite length.
+
+The six braid-generated comparison signs leave only the two 111 cases colliding in the ten-case bank. Grade 1 repairs the classical record. Two independent coherent sign directions remain outside braid reach. The sign table itself is commuting. Retain the separate signed reference and its orientation contract. See [Fields.obl](Fields.obl) and [receipt](Fields.receipt.json).
+
+**Which output is retained changes the theorem.** These are complete indices for full local endomorphisms. The exact cell inclusion is required. Whole-cell braids supply it.
+
+| Fibonacci output | Exact result |
+|---|---|
+| All charges | [I](FREE.md) gives 1 on every finite family of partitions and arbitrary braid lifts with inclusion. A split-injection argument identifies the precise invertible flows in a symmetric reduction. |
+| Total τ | [J–K](RECTANGLE.md) give 2 precisely when opposite diagonals of a rectangle are both attainable as **entire** active patterns. Otherwise 1. Applies to any two partitions, including constituent lifts with actual inclusion. |
+| Total vacuum, original $2×L$ grid | The formula below holds for cables. [K](RECTANGLE.md) also gives it for constituent lifts under inclusion at $L=2$ and $L≥4$. It gives the alternatives 6/11 for nine strands under inclusion alone. Neither the τ result nor K decides that last alternative. |
+
+One untouched τ at global vacuum restores exact descent on the original grid. Two are necessary and sufficient as a uniform guarantee over Fibonacci grids. This is a representation statement. A common attainable state or history remains a separate requirement.
+
+**The proposed absence-of-invertibles rescue of the forest conjecture fails** for ambient modular categories. [G–H](PERFECT.md) construct one fixed perfect unitary modular category and a simple of dimension 27. On $2k+1$ cells in a path, pure signed words of length at most l attain maximum index $729^{\min(k,\lfloor l/4\rfloor)}$. Identity gives 1. No generation assumption on the simple. [L](ROUTING.md) realizes a Boolean lattice of common algebras on one path and counts the exact supplemental record needed for continuation. The original $SU(2)_4$ countermodel and Ising completeness retain their stated scope.
+
+These are paper proofs with independent component tests. They require a specified category and the declared operations. No physical supply, measured probabilities from comparison alone or universal energy or speed claim. For the ordinary continuation quotient and higher signed execution see the respective sibling lanes.
+
+## Earlier six-strand and joint preparation results
 
 **Use index 6 for three columns in the fixed-total-vacuum, label-consistent cable model**, citing v6 plus [Kachon Ng's Hexagon preprint, v1](https://hexagonmath.org/2612.12609v1), Theorem 1.1. A zero would give the exact forbidden entangler. This settles the v6 alternative using an external geometric theorem. It completes the same formula $L F_L/F_{L-1}$ for every $L≥2$ in that model. Keep the unrestricted **six active labels** separate from braiding **nine constituents**. A four-letter constituent example already breaks the required inclusion at two columns.
 
@@ -13,7 +35,7 @@
 
 ## Replay
 
-Open atlas.html offline. For a minimal checkout fetch the branch using Git over HTTPS.
+Open paths.html and atlas.html offline. For a minimal checkout fetch the branch using Git over HTTPS.
 
 ```sh
 git clone --depth 1 --no-checkout --filter=blob:none --single-branch \
@@ -36,10 +58,10 @@ sh replay.sh > /path/to/fresh.log
 cmp /path/to/fresh.log replay.log
 ```
 
-Use a real writable path. Tested with Linux x86-64, Python 3.12.14, SymPy 1.14.0, NumPy 2.3.5, Matplotlib 3.10.8, Playwright 1.62.0 with Chromium at /usr/bin/chromium, Rust/Cargo 1.101.0 (locked crates), Lean 4.36.0. Byte comparison of graphics depends on the rendering stack. The script prints its scratch directory on stderr. No private v6 checkout is needed for the new checks. Run `python3 replay.py` for standard-library arithmetic alone. Use Python without -O. The standalone component file has eight Lean proofs without sorry or custom axioms. No whole-paper formalization.
+Use a real writable path. Tested with Linux x86-64, Python 3.12.14, SymPy 1.14.0, NumPy 2.3.5, Matplotlib 3.10.8, Playwright 1.62.0 with Chromium at /usr/bin/chromium, Rust/Cargo 1.101.0 (locked crates), Lean 4.36.0. Byte comparison of graphics depends on the rendering stack. The script prints its scratch directory on stderr. No private v6 checkout is needed for the new checks. Run `python3 replay.py` for standard-library arithmetic alone. Use Python without -O. The two standalone component files have sixteen Lean proofs without sorry or custom axioms. No whole-paper formalization.
 
 ## Remaining precise question
 
-For nine τ strands with exact endpoint transport of all upper-pair projections, characterize the induced five-space action in the fully active sector. If it lies in the projective six-strand image, Theorem A applies. Endpoint transport gives the residue agreement proved here. It does not by this argument give image membership. An independent way forward would exclude the all-τ coefficient zero in that larger stabilizer directly. No substitution of an arbitrary unitary is licensed.
+For nine τ strands under actual inclusion, after aligning the two pattern systems by K, characterize the induced five-space action in the fully active sector. If it lies in the projective six-strand image, Theorem A applies. Inclusion gives the residue agreement after alignment. It does not by this argument give image membership. An independent way forward would exclude the all-τ coefficient zero in that larger stabilizer directly. No substitution of an arbitrary unitary is licensed.
 
-This directory is isolated research. The first two pushed increments were 5527d2c and 20cded8. No merge, changes to historical sources or assertion of sibling ingestion.
+This directory is isolated research. The first two pushed increments were 5527d2c and 20cded8. The perfect path and all-grid results were pushed as 4353f08 and 87be640. No merge, changes to historical sources or assertion of sibling ingestion.

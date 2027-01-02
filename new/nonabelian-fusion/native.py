@@ -33,3 +33,48 @@ with tempfile.TemporaryDirectory() as td:
 assert n==14
 assert Path('Reference.receipt.json').read_bytes()==r.stdout
 print('Native: 14 judgments, 14 individual sign reversals refused. Receipt and fusion support agree.')
+
+for name,count in [('Diagonals',4),('Path',11),('Fields',8)]:
+    source=Path(name+'.obl')
+    r=run(source)
+    assert r.returncode==0 and source.with_suffix('.receipt.json').read_bytes()==r.stdout
+    d=json.loads(r.stdout)['payload']['result']
+    v=d['values']
+    js=d['judgments']
+    assert d['all_satisfied'] and len(js)==count
+    if name=='Diagonals':
+        assert js[1]['evidence']['status']=='free'
+        assert js[0]['evidence']['collision']==[4,5]
+        assert js[0]['evidence']['supplement_labels']==2
+        cases=list(zip(*v['charges']))
+        assert set(cases)=={s for s in product(range(2),repeat=4) if sum(s)==2}
+        for (a,b,c,e),tot in zip(cases,zip(*v['totals'])):
+            # With precisely two active leaves, the double must itself fuse to tau.
+            assert tot==(a or b,c or e,a or c,b or e)
+    elif name=='Fields':
+        from fields import C
+        for i,grade in enumerate([3,4,35,238,245,148,1,104]):
+            assert tuple(v[f'r{i}'])==C[grade]
+        assert js[0]['evidence']['collision']==[4,9]
+        for i in [0,7,6,8]:
+            assert all(tuple(v[f't{i}_{j}'])==C[1<<j] for j in range(8))
+    else:
+        assert js[9]['evidence']['status']=='free'
+        assert list(zip(*v['mask']))==list(product(range(2),repeat=3))
+        assert [2*h+l for h,l in zip(*v['exponent'])]==[j.bit_count() for j in range(8)]
+        assert js[0]['evidence']['supplement_labels']==3
+        assert len(set(zip(*v['fixed'])))==8
+        assert len({tuple((j^t).bit_count() for t in [0,1,2,4]) for j in range(8)})==8
+    text=source.read_text().splitlines()
+    n=0
+    with tempfile.TemporaryDirectory() as td:
+        p=Path(td)/source.name
+        for i,line in enumerate(text):
+            if not line.startswith(('prove ','refute ')): continue
+            flip=('refute ' if line.startswith('prove ') else 'prove ')+line.split(' ',1)[1]
+            p.write_text('\n'.join(text[:i]+[flip]+text[i+1:])+'\n')
+            failed=run(p)
+            assert failed.returncode!=0 and b'judgment' in (failed.stdout+failed.stderr).lower()
+            n+=1
+    assert n==count
+    print(name,'native judgments and individual flips checked:',count)

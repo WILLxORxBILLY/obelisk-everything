@@ -1,0 +1,34 @@
+# Membership of the three odd pair factors in the installed seven-strand schedule.
+model PathReference {
+ port [A,B,C,D,E,F]
+ compare = [[0,1,0,0,0,0],[1,0,0,0,0,0],[0,0,0,1,0,0],[0,0,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+s0 = other(other(B,D),F)
+s1 = other(s0,E)
+s2 = other(s0,C)
+s3 = other(s1,C)
+s4 = other(s0,A)
+s5 = other(s1,A)
+s6 = other(s2,A)
+s7 = other(s3,A)
+case schedules = [s0,s1,s2,s3,s4,s5,s6,s7]
+read x = compare(B,schedules)
+read y = compare(D,schedules)
+read z = compare(F,schedules)
+read mask = [x,y,z]
+read lo = other(other(x,y),z)
+read hi = other(change(x,y),change(other(x,y),z))
+read exponent = [hi,lo]
+read tag = [x,y]
+read fixed = [hi,lo,x,y]
+refute covers(exponent,mask)
+refute derive([hi,lo,x],y)
+refute derive([hi,lo,y],x)
+prove covers(fixed,mask)
+prove derive([hi,lo,x,y],z)
+refute reuse(schedules,exponent,[turn(A),turn(C),turn(E)])
+prove reuse(schedules,fixed,[turn(A),turn(C),turn(E)])
+prove compile(schedules,exponent,[turn(A),turn(C),turn(E)],8)
+refute compile(schedules,exponent,[turn(A),turn(C),turn(E)],7)
+refute force(exponent,1,x)
+prove force(exponent,3,z,1)

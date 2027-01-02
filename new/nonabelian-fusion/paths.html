@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paths and rectangles · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ee;color:#15343e;margin:0;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:3vw 4vw 5em}header{border-top:5px solid;padding-top:1em}
+h1,h2{font:normal clamp(30px,5vw,52px)/1.08 Georgia,serif;letter-spacing:-.03em;margin:.45em 0}h2{font-size:clamp(25px,4vw,36px)}
+a,.teal{color:#066961}a{font-weight:600}small,.k{font:700 12px/1.5 system-ui;letter-spacing:.1em;color:#066961;text-transform:uppercase}
+p{max-width:75ch}section{background:#fff;border:1px solid #ccd4d1;border-radius:12px;padding:clamp(12px,3vw,32px);margin-top:1.7em}
+button,select{cursor:pointer;border:1px solid #809497;color:#15343e;background:#fff;padding:.58em .78em;font:inherit;border-radius:7px}
+button:focus-visible,select:focus-visible{outline:3px solid #af401c;outline-offset:2px}
+button:hover{border-color:#066961;background:#edf5f0}button[aria-pressed=true]{background:#066961;color:white}
+.controls,.stats{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.stats{margin:1em 0;border-block:1px solid #ccd4d1;padding:14px 0;gap:18px}
+.stats div{flex:auto}.stats b{display:block;font:normal 28px Georgia,serif;overflow-wrap:anywhere}
+#plot{width:100%;display:block;margin:1em auto}#grid{display:grid;width:min(100%,340px);gap:6px;grid-template-columns:repeat(4,1fr)}
+#grid button{font:22px Georgia,serif;min-height:48px;padding:.35em .1em}#grid .pair{background:#066961;color:white}
+#grid .forced{background:#a43a1d;color:white}#grid .lit{box-shadow:inset 0 0 0 4px #e9bf5a}
+.dual{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.dual>div{flex:1;min-width:min(260px,100%)}#word,code{overflow-wrap:anywhere;font:15px/1.7 monospace}
+#result{font:normal 27px Georgia,serif}.note{color:#45616c;font-size:.92em}footer{margin-top:2em}svg text{font:15px system-ui;fill:#15343e}
+@media(max-width:500px){.controls{gap:6px}button{padding:.5em .6em}.stats div{max-width:100%}main{padding:20px 12px}section{padding:12px}}
+</style>
+<main><header><span class=k>Obelisk &nbsp; / &nbsp; Non-Abelian fusion &nbsp; 02</span>
+<h1>Which distinctions survive?</h1>
+<p>Keep the endpoint permutation fixed and change the braid. Then keep the braid model fixed and change the total charge. Each experiment computes an exact intersection in its own category.</p></header>
+<section><small>01 &nbsp; Free outputs · perfect modular example</small><h2>The same path, different common operations</h2>
+<p>Choose which odd pairs in P should survive. Each run of selected pairs moves one step to the right in the action on operators. The actual strands return to their original positions.</p>
+<div class=controls id=mask></div>
+<svg id=plot role=img viewBox="0 0 550 174" aria-label="Odd and even matching with surviving pairs connected"></svg>
+<div class=controls><button id=swap>Same weight, new route</button><button id=all>All pairs</button><button id=clear>None</button></div>
+<div aria-live=polite><div class=stats><div><small>Pure letters · minimum</small><b id=cost></b></div><div><small>Complete index</small><b id=index></b></div><div><small>Masks at this index</small><b id=number></b></div></div>
+<div id=word></div><p id=detail></p></div>
+<p class=note>X has dimension 27 and scalar cubic self-exchange. Each positive square acts as the opposite crossing up to phase. The word is written in matrix order. Gray pairs are absent from the meet. The minimum counts signed braid letters for this installed algebra. No physical preparation cost is inferred.</p>
+<a href="PERFECT.md">Path proof</a> · <a href="ROUTING.md">Controller record</a></section>
+<section><small>02 &nbsp; Fibonacci · total τ or free outputs</small><h2>Find the two diagonals</h2>
+<p>Each cell is a fusion object. Tap to cycle between 1 ⊕ τ, τ alone and 1 alone. A gold border marks the first rectangle whose opposite diagonals can each be the entire active pattern.</p>
+<div class=controls><button id=square>One rectangle</button><button id=full>All flexible</button><button id=blocked>Force one τ</button>
+<select id=charge aria-label="Total charge"><option value="tau">Total τ</option><option value="free">Free outputs</option></select></div>
+<div class=dual style="margin:20px 0"><div id=grid></div><div aria-live=polite><div id=result></div><p id=why></p></div></div>
+<div class=stats><div><small>Cell algebra dim.</small><b id=base></b></div><div><small>Meet dim.</small><b id=meet></b></div><div><small>Joined pairs</small><b id=joins></b></div></div>
+<p class=note>One copy per supported label. Rows and columns use full local morphisms and braided whole cells. At τ the all-vacuum pattern is absent. At free output the same morphism must work across all charges. This calculation does not apply to vacuum alone.</p>
+<a href="RECTANGLE.md">Two-diagonal proof</a> · <a href="FREE.md">Free-output proof</a></section>
+<section><small>03 &nbsp; The ten-case bank · twelve Fibonacci strands</small>
+<h2>Which turns can the two registers execute?</h2>
+<p>Choose a charged actor. The marked slots show its comparison answers in the two native fields. Each five-slot field uses the same three pair labels. A register has total vacuum.</p>
+<div class=controls><select id=actor aria-label="Charged actor"></select><button data-actor="7">Allowed swap</button><button data-actor="1">Forbidden swap</button><button data-actor="8">Moving chart</button></div>
+<div id=bank style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:1.4em 0;text-align:center"></div>
+<div aria-live=polite><div id=outcome style="font:normal 25px Georgia,serif"></div><p id=reason></p></div>
+<p class=note>The 10 slots are addressed individually. Simultaneous labels are 25 pairs, one from each field. The turn and the diagonal sign of its actor are different requests. The two 111 slots have identical answers to every braid-realizable comparison sign on individual cases.</p>
+<a href="FIELDS.md">Twelve-strand proof</a> · <a href="Fields.obl">Original language fixture</a></section>
+<footer><a href="atlas.html">Six-strand braid and joint effects →</a></footer></main>
+<script>
+const $=id=>document.getElementById(id), put=(id,s)=>$(id).textContent=s;
+let m=5;
+function draw(){
+ const bits=Array.from({length:5},(_,j)=>Boolean(m>>j&1)),r=bits.filter(Boolean).length;
+ [...$('mask').children].forEach((b,j)=>b.setAttribute('aria-pressed',bits[j]));
+ $('swap').disabled=!r||r===5;
+ let svg='',word=[],x=i=>50+47*i;
+ for(let j=0;j<5;j++){
+ const a=x(2*j), c=bits[j]?'#066961':'#cbd3d2';
+ if(bits[j]){word.push('σ'+(2*j+1)+'² σ'+(2*j+2)+'²');
+ svg+='<path d="M'+(a+23)+' 49 l47 76" stroke="#e7b647" stroke-width="5"/>'}
+ for(let t of [0,1]){
+ let b=a+t*47,y=39+t*96;
+ svg+='<rect x="'+(b-16)+'" y="'+(y-19)+'" width="79" height="38" rx="18" fill="none" stroke="'+c+'" stroke-width="3"/>'}}
+ for(let t of [0,1]){let y=44+t*96;svg+='<text x="4" y="'+y+'">'+(t?'Q':'P')+'</text>';
+ for(let i=0;i<11;i++)svg+='<text text-anchor="middle" x="'+x(i)+'" y="'+y+'">'+(i+1)+'</text>'}
+ $('plot').innerHTML=svg;put('cost',4*r);put('index',(729n**BigInt(r)).toLocaleString('en-US'));put('number',[1,5,10,10,5,1][r]);
+ put('word',word.join('  ')||'Identity');put('detail','Mask '+bits.map(Number).join('')+' · After toggling pair 1 the exponent of 729 becomes '+(r+(bits[0]?-1:1))+'.')
+}
+for(let j=0;j<5;j++){let b=document.createElement('button');b.textContent='Pair '+(j+1);b.onclick=()=>{m^=1<<j;draw()};$('mask').append(b)}
+$('all').onclick=()=>{m=31;draw()};$('clear').onclick=()=>{m=0;draw()};$('swap').onclick=()=>{m=(m<<1&31)|(m>>4);draw()};draw();
+let a;
+function grid(){
+ let flex=a.filter(x=>x===0).length,forced=a.includes(1),tau=$('charge').value==='tau',rect=[];
+ if(tau&&!forced)for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)for(let c=0;c<4;c++)for(let d=c+1;d<4;d++){
+ let corners=[4*i+c,4*i+d,4*j+c,4*j+d];if(corners.every(h=>!a[h]))rect.push(corners)}
+ let n=2**flex-Number(tau&&!forced);
+ [...$('grid').children].forEach((b,i)=>{b.textContent=['1⊕τ','τ','1'][a[i]];b.className=['pair','forced',''][a[i]]+(rect[0]?.includes(i)?' lit':'');b.setAttribute('aria-label','Row '+(1+Math.floor(i/4))+', column '+(i%4+1)+': '+b.textContent)});
+ put('base',n);put('meet',n+2*rect.length);put('joins',rect.length);put('result',n?'Complete index '+(rect.length?2:1):'No τ output');
+ let pos=i=>'('+(1+Math.floor(i/4))+','+(1+i%4)+')';
+ put('why',!n?'Allow τ in a cell to restore the represented space.':!tau?'No invertible flows survive. Every pattern stays separate.':forced?'A compulsory τ prevents two disjoint active diagonals.':rect.length?('First joining · '+[0,3,1,2].map(k=>pos(rect[0][k])).join(' ').replace(/^(\S+ \S+) /,'$1 ↔ ')):'No flexible four-cycle remains.')
+}
+for(let i=0;i<12;i++){let b=document.createElement('button');b.onclick=()=>{a[i]=(a[i]+1)%3;grid()};$('grid').append(b)}
+$('square').onclick=()=>{a=[0,0,2,2,0,0,2,2,2,2,2,2];grid()};$('full').onclick=()=>{a=Array(12).fill(0);grid()};$('blocked').onclick=()=>{a=Array(12).fill(0);a[11]=1;grid()};$('charge').onchange=grid;$('square').click()
+
+const bank=[205,242,132,96,219,24,144,72,88,152], slots=['000','011','110','101','111'];
+function parity(x){let v=0;while(x){v^=x&1;x>>=1}return v}
+const code=a=>bank.map(x=>parity(x&a));
+for(let i=1;i<256;i++)if(code(i).reduce((x,y)=>x+y)%4===2)$('actor').add(new Option('Actor '+i,i));
+function actor(){
+ const c=code(+$('actor').value),w=c.reduce((x,y)=>x+y);
+ let live=w===2&&c.every((x,i)=>!x||i%5>0&&i%5<4);
+ $('bank').innerHTML=c.map((x,i)=>'<div style="border-radius:5px;padding:9px 0;background:'+(x?'#006961;color:white':'#edf3f2;color:#15343e')+'"><b>'+slots[i%5]+'</b><br><span style="font-size:13px">'+(i<5?'A':'B')+bank[i]+'</span><br>'+x+'</div>').join('');
+ put('outcome',live?'Executable · 6 of 120':w===2?'Fixed table only · 14 of 120':'Chart change · 100 of 120');
+ put('reason',(live?'Exchanging entire pairs implements this swap.':w===2?'This turn moves 000 or 111. Every exact braid permutation preserves those slots up to field exchange.':'A two-slot test acquires six marked positions. Its simultaneous sign changes from 10 to 14 negatives, which forbids fixed-table conjugation.')+' The actor’s diagonal sign '+(c[4]||c[9]?'requires an extra operation.':'is available by fifth powers.'));
+}
+$('actor').onchange=actor;document.querySelectorAll('[data-actor]').forEach(b=>b.onclick=()=>{$('actor').value=b.dataset.actor;actor()});$('actor').value=7;actor()
+</script></html>

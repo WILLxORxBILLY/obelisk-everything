@@ -21,11 +21,17 @@ rustc -V
 lean --version
 python3 replay.py
 python3 controls.py
+python3 perfect.py
+python3 residue.py
 python3 native.py
 lean -DwarningAsError=true Components.lean
+lean -DwarningAsError=true Path.lean
 python3 test_atlas.py
-cp plate.py replay.py "$work"
-(cd "$work" && python3 plate.py)
+python3 test_paths.py
+cp plate.py paths.py replay.py "$work"
+(cd "$work" && python3 plate.py && python3 paths.py)
 cmp "$work/plate.pdf" plate.pdf
 cmp "$work/plate.svg" plate.svg
+cmp "$work/paths.pdf" paths.pdf
+cmp "$work/paths.svg" paths.svg
 echo "Plate files match."

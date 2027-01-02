@@ -1,0 +1,21 @@
+# Two tau cells among four.  The last two patterns have the same row and column data.
+model Rectangle {
+ port [A,B,C,D]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+case support = [other(A,B),other(C,D),other(A,C),other(B,D),other(A,D),other(B,C)]
+read a = compare(B,support)
+read b = compare(A,support)
+read c = compare(D,support)
+read d = compare(C,support)
+read r = other(other(a,b),change(a,b))
+read s = other(other(c,d),change(c,d))
+read t = other(other(a,c),change(a,c))
+read u = other(other(b,d),change(b,d))
+read totals = [r,s,t,u]
+read charges = [a,b,c,d]
+read resolved = [r,s,t,u,a]
+refute covers(totals,charges)
+refute force(totals,4,a)
+prove covers(resolved,charges)
+prove derive([r,s,t,u,a],d)
