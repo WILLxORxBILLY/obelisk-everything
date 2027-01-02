@@ -1,0 +1,13 @@
+model Frozen { port [a,b] compare = [[0,1],[1,0]] }
+c = other(a,b)
+d = turn(a,b)
+read enabled = [compare(a,b),compare(a,b)]
+read answer = [compare(b,d),compare(b,d)]
+read issued = [0,1]
+read active = change(issued,enabled)
+prove force(enabled,1,answer,1)
+refute covers([enabled,answer],active)
+prove force(enabled,1,active,"free")
+prove force(issued,0,active,0)
+prove force(issued,1,active,1)
+prove covers([issued],active)

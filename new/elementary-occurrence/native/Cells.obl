@@ -1,0 +1,21 @@
+model Cells { port [a,b] compare = [[0,1],[1,0]] }
+read e0 = [0,1,0,1,0,1,0,1]
+read e1 = [0,0,1,1,0,0,1,1]
+read e2 = [0,0,0,0,1,1,1,1]
+read net = other(e0,other(e1,e2))
+read split = change(e1,e2)
+read allthree = change(e0,split)
+prove force(net,1,allthree,"free")
+prove force(net,0,allthree,0)
+refute covers([net],allthree)
+prove covers([net,e0,e1],allthree)
+read r0 = other(e0,other(e0,e0))
+read r1 = other(e1,other(e1,e1))
+read r2 = other(e2,other(e2,e2))
+prove force([0,0,0,0,0,0,0,0],0,other(e0,r0),0)
+prove force([0,0,0,0,0,0,0,0],0,other(e1,r1),0)
+prove force([0,0,0,0,0,0,0,0],0,other(other(e0,e1),other(r0,r1)),0)
+prove force([0,0,0,0,0,0,0,0],0,other(e2,r2),0)
+prove force([0,0,0,0,0,0,0,0],0,other(other(e0,e2),other(r0,r2)),0)
+prove force([0,0,0,0,0,0,0,0],0,other(other(e1,e2),other(r1,r2)),0)
+prove force([0,0,0,0,0,0,0,0],0,other(other(other(e0,e1),e2),other(other(r0,r1),r2)),0)
