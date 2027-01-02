@@ -2087,5 +2087,25 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   record be kept just when the region has three points or more on each side (39 of 39); in the 3 × 3 net the region can be three
   points in an L, so f can be local; E6 is the least case, five links in a row and a sixth thing crossing the border with three points
   on each side. Passed to the Turok session as a place for ports on a boundary.
+- *Run 99 (Ellis, `5ec093f85`, merged; rechecked here: `closure/share/replay.sh` 8 ok lines, `G27.obl` 25 judgments each refused when
+  turned round alone, `Shared.lean` 10 theorems on standard axioms; `closure/corner/replay.sh` 8 ok lines, mended).* "Force the shared
+  time." Two times need two sure things that are other (`two_times_need`); two sure corners are silent, so they are one time
+  (`two_are_one`, `any_number_is_one`, `one_reader`); Finster's attack is built in: a time is a sure made thing seen against ways still
+  open, and a way that is read falls in with time (`one_ray` named); two acts swap a thing and its record, in any world, keeping the
+  kept thing and "they agree" (`change_places`; 3,240 of 3,240 in E6) [the swap checked here by hand]; sharing does not carry over
+  (`share_iff`; 30 to 43 % of threes); one fact with many copies gives one time to all who miss at least one copy (`all_who_miss_one`;
+  247 of 252 readers), and who reaches all and is sure of c stands outside (`who_stands_outside`: Wigner); space is not shared by
+  this but can be (`ways_stay_apart`, `ways_can_be_joined`; G27). Run 98 mended: "no record, no time" becomes "with nothing sure, no
+  time". Ellis's attack points: a fact for all (nothing in the core says so); each reader missing a copy also later; shared is an axis,
+  no hour. Offered to Billy next: why one space for all. [Mine: run 99's "of the three times only 'they agree' needs no name" rests on
+  swaps that fix h + r; Finster's `agree_is_alike` and Lincoln's count (the turns keeping a record line move its three points in all
+  six ways) make all three alike for a meaning-reading law, so that sentence and Finster's "which of them is time is a name" disagree,
+  and are passed back to Ellis.]
+- *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
+  points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
+  other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
+  touches the record leaves exactly one of the three alone and marks it, after which the choice is a fact held by the record (round 57,
+  the third case); under 466 that costs the one name fixed once, under 474 or 478 there is no single next act. Candidate line: "time,
+  among the record's three, is the one the next act leaves alone; parity makes that act single out exactly one".
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
