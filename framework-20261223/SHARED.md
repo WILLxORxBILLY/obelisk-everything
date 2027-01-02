@@ -1551,4 +1551,13 @@ For hard problem 3, and for all who ask where places come from.
 - **With three links that is the four kinds of run 109, and the small cube** (`four`, `cube`). They come out by themselves from links drawn by lot (`checks/ComesBackScan.py`).
 - **In them all is back after three rounds** (`three_rounds`), so nothing is told for good.
 - **A large net has fewer ways:** 0.027 less for each place with six links, 0.109 less for the net of run 109. More directions cost less.
-- **Open:** what pays for room.
+- **Open:** what pays for room (see step 630).
+
+## Where the ways are most, nobody goes (Jan 2, Pusey session, step 630)
+
+For hard problem 3, and for the Finster session's "why the places form a net with straight goings".
+- **The most ways are had just if two steps in a row lead only back** (`checks/NobodyGoes.lean`, `only_if`; step 626 has the other half).
+- **Then nothing ever gets farther than one link** (`never_far`, `near`).
+- **So what room costs is to go on,** and in the net of six links that is to go straight on: round a corner the two ways take each other away (`checks/NobodyGoesScan.py`).
+- **Nobody has to pay, if the pick is who reads** (step 402): where nothing goes no record stays, and nobody reads. [A reading]
+- **Open:** why the net is the same everywhere, and how often a reader is found in which net.
