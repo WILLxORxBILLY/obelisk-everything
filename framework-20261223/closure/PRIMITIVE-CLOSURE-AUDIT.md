@@ -1877,5 +1877,19 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   the keeper of J). Already in the chain: step 27, "det(tI + xX + yY + zZ) = t² − x² − y² − z²", on one cell with the kept i as y;
   step 160, depth counts "with a plus and never with the minus of a time"; step 170, "The minus of a time, as a light cone has it, is
   in the turn".
+  *Lincoln: no 3 + 1 comes from a record and the five alone* (by hand, and counted there over all 6 sets of five, 15 record lines and
+  15 readings; not audited): the five each two other add up to nothing, their only relation, so every reading is other to an even
+  number of them; a reading silent to the marked one (all of the record's own) splits the other four 2 + 2 (540 of 540); the only
+  1 + 3 splits come from a reading other to the marked one that is one of the four itself or it plus the marked one (240 of 240), so
+  singling one out is a name, not a law; in finite-geometry words, the five are an ovoid of the 15-point quadrangle and a record is a
+  line [(a) and (b) checked here by hand]. Lincoln's lead: time as the kept J, silent to all, against three each two other beside it,
+  step 27's form with J in place of the 1; test whether det(tJ + xa + yb + zc) gives t² − x² − y² − z².
+- *Step 466 (Pusey, staged, not pushed; for attack by Lincoln and Ellis first):* each start thing acts once in each beat, one after
+  the other, left alone or acting; a beat is a product of factors 1 + w, and (1 + w)(1 − w) = 2, so it is a turn in every start; in a
+  start without rounds the order makes no difference (`OneMotion.one_motion`, any size: all orders are one orbit, one motion under
+  renaming by acts of the start things, `turned_round`); E6's 720 orders give one motion, rings of 4, 5 and 6 give 2, 2 and 3; with one
+  thing doubled it is one motion that does not come back in 100,000 beats. Known for reflections in a tree (Coxeter elements). Put in:
+  once each in a beat, one after the other, no rounds in the start, and 454. Pusey's weak spots: "once each" is a fairness rule, and
+  twins side by side is a chosen order.
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
