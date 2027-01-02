@@ -316,3 +316,191 @@ zero searches for new primes on the promised inert input. For the given
 prime list the promise can be verified by AKS and residues mod 8. For a
 strict S witness of rank r the same construction via §3 uses r−1 slots;
 e.g. 17 costs three on the six bank, while 313 costs zero.
+
+## 7. Two turns, one quadratic field, no fresh prime search
+
+There is a stronger deterministic solution under a precise scalar-extension
+contract. The same original data labels work for every request. One
+calibration per inert bank suffices, without n−1 additional private bits.
+
+**Field rule.** For rational Q,d and a quadratic field K, form the *same*
+matrix problem as THEOREM §2 over K. A place v carrying a failing
+quaternion symbol persists at each split place above v, while an inert
+or ramified quadratic local extension kills that obstruction. Indeed the
+local invariant is 0 or 1/2 modulo 1 and restriction multiplies it by
+local degree. Apply local-global injectivity over K. In particular a
+rational obstruction removed this way may still be present over ℚ.
+Equivalently for K=ℚ(√F) the new test asks for four rationals x,y,z,w
+satisfying **both**
+
+    x² + F y² − Q(z² + F w²) = d,       xy − Q zw = 0.
+
+This is a new admissible norm test, with no primitive geometry and no
+promise of quickly producing the four witnesses.
+
+Let P=∏ pᵢ for the original √2-inert labels, n≥1. Define
+
+    F = 2 + kP,    k the least positive residue of −P mod 8.
+
+Since P²≡1 mod 8, F≡1 mod 8. Each pᵢ sees F≡2, a nonsquare.
+Consequently K is genuinely quadratic, all data places are inert and
+2 splits. For the original partner Q=2 and unaltered d(s) the only
+possible rational failures are the selected pᵢ and the dyadic parity,
+because (2,pᵢ)₂=−1. Thus
+
+    Joint_K(2,d(s)) fails iff ⊕ᵢ sᵢ=1.
+
+The calibration uses a product and a three-bit residue, F≤7P+2.
+For n≥2 degree two is least for this direct all-ones read with Q=2
+and these data. Degree one reads OR and fails on a double selection.
+For n=1 no extension is needed.
+
+**Exact F18 routing lemma.** Let b be the nonzero mask actually observed
+and a any desired nonzero mask. If a=b do nothing. Otherwise choose v
+with a·v=b·v=1. A common support position suffices, or take one from
+each disjoint support. Write u=a+b. On the prepared B-half enact
+
+    T_{A(u)}   then   T_{A(u)+B(v)}.
+
+The second comparison equals the first because u·v=0. The two copies
+of A(u) cancel. The result is in the same prepared half at
+s′=s+v(u·s). This is invertible, b·s′=a·s, and the comparisons can
+be undone in reverse order. One fixed turn cannot make a nonidentity
+map of the whole B-half back into itself. A nonsilent actor has an
+A-component and on some case leaves that half. Thus at a clean read
+boundary with fixed actors, f=0 and this fixed nonzero sensor, the
+forward price is exactly zero or two turns, and restoration costs
+another zero or two. Forming the actors takes at most O(n) named XORs
+and logarithmic fan-in-two depth, excluding the admitted access to
+arbitrary generated actors. Each turn includes its own comparison and
+conditional change. The ambient dual axes and transient A component are
+part of the supplied 2n-dimensional charge algebra. “No private bits”
+means no extra invisible bits **at the read boundary**. It does not
+mean memoryless hardware. The result assumes returned observations
+only at that boundary, with no disclosure along the way.
+
+Taking b=all ones now gives a deterministic single-call realization
+of every required parity over one quadratic base, with the same n
+rational data labels, no mask-dependent prime search, and a fixed
+partner. On the six bank F=1181897. There is also a **pure rational**
+implementation on the historical six: b=2 (mask selecting 5), Q=313
+because its sole data nonresidue is 5. The ten original masks take
+18 forward turns and 18 undo turns, ten uses of a single rational
+setting h=1/157, and no private slot. With the dyadic sensor the price
+is 20+20 turns and ten uses of h=2/3. In both cases routing is paid.
+Rereading the original d unchanged ten times could never do this.
+
+## 8. A single static carrier for a whole panel, with no hidden-state routing
+
+There is an alternative if selecting the partner must be the **only**
+online change. Allow one demand-dependent but state-independent carrier
+preparation and one common quadratic base. This time the data are
+recoded once. No rerouting occurs between questions. Arbitrary distinct
+odd pᵢ are allowed.
+
+**Theorem.** For m explicitly required distinct nonzero masks (including
+any redundancy rows), a deterministic polynomial-time algorithm produces
+a quadratic field K, fixed positive integers Dᵢ and m distinct primes
+qⱼ≡1 mod 8 outside the bank, each O((m+n) log(2+m+n)) in numeric value,
+such that simultaneously for every s and every j,
+
+    v_{pᵢ}(∏ Dₗ^sₗ) = sᵢ,
+    Joint_K(qⱼ,∏ Dᵢ^sᵢ) fails iff aⱼ·s = 1.
+
+There is no exponential table. Each partner is one prime. The indexed
+data-to-charge map is injective modulo rational squares via the original
+labels. For a full rank demand it is also injective modulo K squares,
+since the tests separate all s. Do not assume the latter for a partial
+demand.
+
+**Construction and proof.**
+
+1. Sieve or trial-divide for the first m primes 1 mod 8 not in the data.
+   The fixed progression prime number theorem gives the bound even
+   after skipping n labels. Find a nonresidue zⱼ modulo each by searching
+   at most qⱼ−1 values. Set U=∏ qⱼ, P=∏ pᵢ. By CRT choose 0<uᵢ<PU
+   with uᵢ≡1 mod P and pᵢuᵢ≡zⱼ if aⱼᵢ=1 and ≡1 otherwise modulo qⱼ.
+   Put Dᵢ=pᵢuᵢ. This enforces both the original valuations and every
+   desired sign at the small partner primes. The Dᵢ can be composite.
+2. Produce a pairwise coprime generating list E for all Dᵢ by repeated
+   gcd splitting of two distinct entries x,y with g=gcd(x,y)>1 into
+   g,x/g,y/g. Drop ones and deduplicate. Each old generator is still
+   a product of powers of current generators. Each step decreases the
+   product of the distinct entries by at least a factor two. At most
+   log₂(∏Dᵢ) steps suffice. No decomposition into primes is required.
+3. Put R₀=∏_{e∈E}e. Take F=R₀(1+tR₀), with 0≤t<U chosen to make
+   F≡1 mod U. This is one modular inverse since gcd(R₀,U)=1.
+   A prime that has odd valuation in any Dᵢ occurs in just one e, with
+   odd exponent there, hence has odd valuation in F. In particular
+   v_{pᵢ}(F)=1 and F is nonsquare. Every relevant odd data-support
+   place ramifies in K=ℚ(√F). Every qⱼ splits.
+4. At the rational places of (qⱼ,∏Dᵢ^sᵢ) only qⱼ and odd data-support
+   places can fail, since qⱼ is a dyadic square and positive. All the
+   latter failures disappear over K by step 3. At both places above
+   qⱼ the obstruction is exactly aⱼ·s by step 1. This proves the
+   simultaneous claim. Existence of a partner alone does not grant
+   the external norm sensor. A conventional exact evaluator from the
+   supplied integer products can use Euler's criterion at qⱼ directly.
+
+Why both changes matter: for an unmodified rational pair a base extension
+can delete local rows, never make a missing nonzero row. With the original
+primes and qⱼ split, c(qⱼ) still has to equal the desired mask if it is
+the surviving row. Conversely, CRT alone leaves unwanted independent
+obstructions over ℚ. The implementation checks an explicit failure of
+that shortcut. The simultaneous result is a compilation of a polynomial
+demand list, not of all exponentially many future masks at once.
+
+## 9. Complete cost model
+
+Let L=bit length of the listed input including both matrices and labels,
+A=bitlen(P), V=bitlen(U) and C=bitlen(∏Dᵢ) for §8. The empty demand
+requires no bank. Gaussian elimination of the supplied rows and syndrome
+generation cost polynomial bit time in L. Repeated repairs and no-charge
+postprocessing are not black-box free operations. See EXECUTION for the
+baseline costs of closure, native checking and Boolean comparison.
+
+* §6 and §7 need O(n) binary product nodes and O(n A²) preprocessing
+  with schoolbook multiplication. The labels are promised prime, distinct
+  and inert; if untrusted add deterministic AKS tests and residue checks.
+  The §6 reference implementation uses linear many routing gates per
+  row. The §7 actors cost O(n) each to form, each gate's pairing and
+  conditional update cost O(n) Boolean operations with controlled placement.
+  The actual hidden rational product, if required, uses n selected
+  factors including 1 for inactive slots, ≤A bits, n−1 multiplications
+  and depth ⌈log₂ n⌉ by a balanced tree. Charge re-preparation on each
+  routed call. §7 can evaluate the surviving dyadic predicate directly
+  from d modulo 8. §6 with a single exposed channel can compare to 1.
+  These are exact decisions on the specified family, not searches for
+  rational points. Search and setup for 313 are a fixed scan through
+  313 or verification of its six symbols, not a uniform shortcut.
+* §8 has V=O(m log(2+m+n)), C≤(n+1)A+nV+O(1),
+  bitlen(F)≤2C+V+2. If Qmax bounds the prime scan, trial division uses
+  O(Qmax^(3/2) log² Qmax) bit operations plus membership tests against
+  the data, and nonresidue searches O(m Qmax log³ Qmax). Iterative CRT
+  uses O(nm(A+V+1)³) bit operations conservatively. Even scanning every
+  pair of ≤C generators after each refinement costs O(C⁶) by a crude
+  cubic Euclidean bound. The final modular inverse, products and all
+  certificate checks are polynomial too. The data and field are prepared
+  once, then d costs n−1 folds and O(n C²) bit operations per incoming
+  state. Charge its persistent storage or regenerate it for subsequent
+  tests. One scalar decision by reduction and Euler powering costs at
+  most O((C+V+1)³) bit operations. Factorized preparation from s need
+  not disclose s to a receiver with only norm access.
+* Exact rational control uses h=2v/(u+v) for u/v and integer pairs.
+  For integer ratios ≤H, any two distinct readings differ by at least
+  2/(H(H+1)). Hence 2^(−b)<1/(H(H+1)) suffices for scalar identification
+  with absolute error ≤2^(−b). For the actual finite codebook the exact
+  condition is 2^(1−b)<min gap; a single fixed setting needs no address
+  discrimination. If the endpoint 0 is an allowed confusion, include
+  it explicitly. Data settings are bounded by H=P in §§6–7 and by
+  H=∏Dᵢ in §8. Thus O(A) or O(C) absolute bits suffice, which can still
+  mean exponentially small physical tolerance. The field polynomial
+  coefficient F is an exact binary integer. A real approximation of √F
+  is not a substitute for the declared field operations. No tolerance
+  bound here protects an arbitrary continuous input or faulty control.
+* Compare matched formal tasks only. If s is exposed a Boolean competitor
+  can compute parity with wt(a)−1 XORs, or compute the same residue tests
+  and circuit, with no cost advantage established for the field method.
+  Under restricted black-box access both competitors obey §3. Polynomial
+  setup and evaluation are Turing claims about the explicit constructions,
+  not hardware speed, amplitude dynamics or autonomous occurrence.
