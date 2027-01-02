@@ -2,6 +2,8 @@
 
 ## Passive g=0 update
 
+* **Shorter windows.** [REPAIR](passive/REPAIR.md), [EVEN](passive/EVEN.md) and [CUTS](passive/CUTS.md) replace the linear proof’s fast window by n−1+O(√n). The fast lattice is complete by n at proper odd prime powers and by n+1 at powers of two ≥4. The last binary rung is sharp in the latter case. This concerns the fast lattice. Keep the low-order slow comparison separate.
+
 * **Linear horizon.** [LINEAR](passive/LINEAR.md) gives saturation by 4n on every actual grid. [SHARP](passive/SHARP.md) fixes all the fast Smith valuations at odd sizes and gives a small exact kernel test at any size. The upper and lower bounds coincide at the largest valuation a+2 for n=2^a b with a≥1 and odd b≥3. The [24-ring native test](passive/README.md#native-24-ring-last-digit-test) has 64 preparations, all tied modulo 32 forever and all distinct modulo 64 at order 22. These are ideal arithmetic comparisons. No claim on real noise or entropy follows.
 
 * **Order n+1.** [PERIOD](passive/PERIOD.md) proves dim ker ≤ 1+D+e(n) for all odd n. The 32-ring loop is for a fixed-precision obstruction. The stronger quotient test absorbs all higher rows in both modules and passes at 41, 43, 97 and 257. A uniform proof of quotient dimension n−1 would finish odd primes. Composite grids also require controlling the fast defect D. [The 35-ring read](passive/README.md#native-35-ring-precision-test) illustrates the two distinct residue precisions.
