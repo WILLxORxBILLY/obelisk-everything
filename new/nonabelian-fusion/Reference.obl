@@ -1,0 +1,38 @@
+# Five legal column charges. 0 = vacuum. 1 = tau.
+model FusionReference {
+ port [A,B,C,D]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+zero = other(A,A)
+both = other(A,B)
+case support = [zero,A,B,both,C]
+read u = compare(A,support)
+read v = compare(B,support)
+read tag = compare(D,support)
+read x = other(u,tag)
+read y = other(v,tag)
+read z = other(other(u,v),tag)
+read pair_xy = [x,y]
+read triple = [x,y,z]
+read fixed = [x,y,tag]
+read all_tau = [0,0,0,0,1]
+refute covers(pair_xy,z)
+refute derive([x,y],all_tau)
+prove covers(fixed,z)
+prove derive([x,y,tag],z)
+prove covers(triple,all_tau)
+refute reuse(support,pair_xy,[turn(A),turn(B)])
+prove reuse(support,fixed,[turn(A),turn(B)])
+prove compile(support,pair_xy,[turn(A),turn(B)],5)
+refute compile(support,pair_xy,[turn(A),turn(B)],4)
+refute force(pair_xy,3,z)
+prove force(pair_xy,0,z,0)
+prove force(pair_xy,4,z,"infeasible")
+word J = word("X","Z")
+word central = enact(J,J)
+minus = enact(central,"sign")
+read sign = [0,minus]
+read blind = [0,0]
+read relative = [0,1]
+refute covers(blind,relative)
+prove covers(sign,relative)
