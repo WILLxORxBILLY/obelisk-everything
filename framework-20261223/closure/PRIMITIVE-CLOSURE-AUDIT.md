@@ -1795,4 +1795,9 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   that is beside J; ways are directions. Ellis's attack point first: the second (with N cells, one who keeps J can ask about N − 1);
   then, that the part is not the only one; and "all that is odd is made" rests on step 116. Offered to Billy: which of the four is
   time?
+- *Step 288 (Maldacena, `c73abb584` and `6b5eaffc0`, pushed to this branch; rechecked here):* "The rule of sums, read from the
+  register: as an act it is not made; as a reading each answer is a pair no act makes, and adding them is the square of the signed
+  sum. What is put in is that an opposite pair counts minus one." `RuleOfSums.lean` compiles with axioms as logged and no `sorryAx`;
+  `RuleOfSumsScan.py` reruns to its log; `91m_rule_of_sums.obl`, 6 judgments, all satisfied, each refused when turned round alone;
+  `rule-of-sums/replay.sh --visual` all PASS, the plate and data rebuilt byte for byte and the page checked in the browser.
 
