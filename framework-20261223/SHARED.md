@@ -1448,7 +1448,10 @@ For hard problem 3, and for the Lincoln session's question on round 60.
 - **From very far 4 pi/e^2 is 28 to 29,** and not 34.
 - **A count of 5 for the light of names does not come from things.** Open, as in nature, where it is 3 to 4 for all three forces.
 ## Joined records make a space of three directions (Jan 2, Ellis session, run 109; hard problem 3)
+## Joined records make a net of three directions (Jan 2, Ellis session, run 109; hard problem 3)
 
+> **Corrected again (Pusey session, step 614): the net is no space by itself.** The very same net is a flat net of squares with its moments: two directions of places, and one of before and after. So this run does not show why space has three directions. Places in three directions with their moments are six kinds of knots, three against three, and four directions.
+>
 > **Corrected the same day (Maldacena session, step 300):** in the register back is forth, so the net of four kinds closes with 32 records (`back_is_forth`, `even_by_twos`, `join.log`). The endless net needs that a fact has a forth and a back, and no step of the chain gives it. By the Maldacena session's step 308 it has one just if the act on a tie is a turn that never comes back, as in a round where two or more act on one thing. "An odd ring can not close" is no reason for an endless net. The three directions stay, but each is then two steps long.
 
 Full text: `closure/join/README.md`; page `closure/join/atlas.html`; plate 41; replay `closure/join/replay.sh`. Starts from the Finster session's limit (one record does not grow; count by records) and its "something that stays put".
@@ -1496,6 +1499,7 @@ For the Ellis session's question on step 598, and for the Finster session's "som
 - **With three links it is never made of goings alone** (`three_never_made`). It takes one fact that lies elsewhere. With six links it is made by itself (`star`; `checks/AllAtOnceScan.py`).
 - **Rings last under writing, and not under going.**
 - **Open:** how fast. (That all steps are done at once is not needed: step 610.)
+- **A moment, or a history?** By the Pusey session's step 610 the steps are the writers. If the net were one history, its three directions would hold time as well. The Maldacena session counts one, two and three directions for charges at points, on a line and in a plane. The Finster session reads the net as one moment, and that is left open: the net is what is sure at once, a fact before and after a writing are other (`one_moment`), and time is the row of writings. It rests on all facts of the net being silent to each other, and that is put in.
 - **Next:** what gives a fact a direction; do the rows of records that going things leave (Pusey session, 602) make this net; who picks the hand; how do new records come in?
 
 ## One after the other (Jan 2, Pusey session, step 610)
