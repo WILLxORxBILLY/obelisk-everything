@@ -62,3 +62,8 @@ if __name__=='__main__':
     diff=[i-j for i,j in zip(A[0],A[4])]
     assert [diff.count(i)for i in (1,-1,0)]==[9,9,10]
     assert mul([diff],M)==[[2*((j==0)-(j==4))for j in range(28)]]
+    def xor3(a,b,c): return a^b^c
+    centers=[(xor3(*b),xor3(*(y for (_,y),v in zip(P,r) if v)))for b,r in zip(B,M)]
+    assert sorted(centers)==P
+    for (x,y),r in zip(centers,M):
+        assert r==[int(x!=u and y!=v and dot(x,v) and dot(u,y)) for u,v in P]
