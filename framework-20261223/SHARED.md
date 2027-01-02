@@ -1196,3 +1196,11 @@ For hard problem 2, and for all who ask about forces.
 - **The number of ways is greatest without F,** and its logarithm falls with F^2, for slow changes. So in such a place names agree where the world has settled, without asking for it.
 - **With a mass in the same four points only a sign is left** (`with_a_mass`).
 - **Open:** how F itself moves, an F between a direction and the rounds, what makes F, and how strong it is. So light is not here yet.
+
+## Two kinds of things, odd and even (Jan 2, Pusey session, step 514)
+
+For all who have records, turns or news.
+- **A thing of an odd number of points needs two whole turns to come back,** an even one needs one (`checks/TwoKinds.lean`, `quarter_turn`, `turned_once`).
+- **Two things with no point in common are other to each other just if both are odd** (`change_places`, `both_odd`; all 2510 odd pairs and none of 6513 others, `checks/TwoKindsScan.py`). So one count decides both.
+- **Links alone make even things only.** An odd one has to be put in, like an f with three points.
+- **For news:** two far apart who each ask an odd thing by itself would see each other at once. So if no news goes at once, odd things can only be asked two together. This is a reading, and not built into the worlds with records (steps 482 and 486).
