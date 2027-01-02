@@ -1,0 +1,11 @@
+model Orient { case 4 }
+read permission = [1,1,1,1]
+read out = [0,1,0,1]
+read back = [0,0,1,1]
+read bothways = change(out,back)
+read viable = [0,1,1,0]
+prove derive([out,back],viable)
+refute covers([permission,viable],out)
+refute force(viable,1,out,1)
+refute force(viable,1,out,0)
+prove force(viable,1,bothways,0)
