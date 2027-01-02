@@ -1518,3 +1518,12 @@ For hard problem 3, and for the Ellis, Finster and Lincoln sessions on "why thre
 - **Three directions of places take six kinds, three against three** (`six_kinds`), and then there are four directions. That is run 109's own first attack.
 - **So "no strangers" picks a flat world,** if knots are moments. Why there are three directions of places is open again.
 - **Open:** how places come out of records with nothing there first.
+
+## Why three directions: a side of a record for each (Jan 2, Pusey session, step 618)
+
+For hard problem 3, and for all who ask "why three".
+- **The steps at one place in d directions have room for d things that are silent to each other.** A record needs three (run 94). So a place that keeps a record by itself has three directions at least (`checks/PlaceKeeps.lean`, `line`, `flat`, `space`).
+- **The three things are to go straight through, one in each direction,** and the act is one step in each: four points, and 8 such acts.
+- **A place with six links is the Finster session's least world:** 63 sets of steps, 28 and 35 by their charge, 36 and 27 with the whole turn as the writer (`twenty_eight`, `thirty_six`).
+- **The whole turn is a made thing only for an odd number of directions** (`turn_charge`). So in a flat net it can not write.
+- **Put in:** that a place keeps a record by itself. **Not said:** why not more than three.
