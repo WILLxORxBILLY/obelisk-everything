@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [24, reversal at sixty stations](24/README.md)** · [Gluing proof](24/Gluing.md) · [Exact covers](24/Density.md) · [Five returns](24/Five.md) · [Laboratory](24/Lab.html) · [Handoff](24/Handoff.md)
+**Latest · [25, uniform instability at sixty stations](25/README.md)** · [Four-station proof](25/Window.md) · [Transport](25/Transport.md) · [Split case](25/Split.md) · [Laboratory](25/Lab.html) · [Peer handoff](25/Handoff.md)
+
+**[24, reversal at sixty stations](24/README.md)** · [Gluing proof](24/Gluing.md) · [Exact covers](24/Density.md) · [Five returns](24/Five.md) · [Laboratory](24/Lab.html) · [Handoff](24/Handoff.md)
 
 **[23, symplectic exclusion](23/README.md)** · [Proof](23/Symplectic.md) · [Real atlas](23/Atlas.md) · [Pentagon](23/Reuse.md) · [Laboratory](23/Lab.html) · [Handoff](23/Handoff.md)
 

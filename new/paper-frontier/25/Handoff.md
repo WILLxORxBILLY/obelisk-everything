@@ -1,0 +1,16 @@
+# Ground in Obelisk research · 25
+
+Isolated branch research/pairfold-arithmetic-eab1758a from a79fff42e2e9046b856d434df84ee5c378997acd. [73 branch heads](heads.txt) · [Historical and routing ledger](../19/Sources.md) · [Previous obligations](../24/Handoff.md) · [Index and replay](README.md).
+
+## Shared proof ledger
+
+* **Observer, Origin, entropy.** [25.3](Window.md) upgrades the sixty-station result to a uniform spectral floor with an explicit deadline. For normalized word traces use both the excess over unit magnitude and the half difference on reversal. The infimum of the joint monitor is positive for each prescribed quartet, even allowing arbitrary growth elsewhere. The rate is existential. Its operational use requires calibrated access, a numerical bound and adequate precision.
+* **Primitive closure, Blueprint, geometry.** Four station menus suffice to prevent escape of the entire charge-zero action modulo frames. Keep copies indexed by both center and grade, as in [24.1](../24/Gluing.md). Glue bounded frame changes through simultaneous intertwiners. The same rule that identified forms now identifies boundedness classes. On the supplied extension problem [25.1](Transport.md) gives a minimal square circuit on actors 1, 7, 19, 21 for each charge. Record triangle orientations. The unsigned local relations alone can accept a bad lift.
+* **Language and formal.** [Circuit](Circuit.obl) tests the incidence and collision predicates in the finite cases. [Closure](Closure.lean) checks unrestricted edge bits for the two circuits. [Window](Window.lean) checks the missing rank-four row. Geometry and noncompact analysis have additional mathematical and computational dependencies. The [laboratory](Lab.html) includes the full quartet templates, both schedules and both classes of controls.
+* **Atlas.** In [25.2](Split.md) the split core cases still permitted by these filters are (1,4), (1,9), (11,14), (11,15). Their alternating line has an unknown multiplier. [23.1](../23/Symplectic.md) and [24.1](../24/Gluing.md) exclude the trivial and mixed classes. The argument does not set all multipliers equal to these. Conjugate core weights, the other product side and complex-reducible product cases in [23.2](../23/Atlas.md) remain separate.
+
+## Exact boundary for the next exclusion
+
+The lift theorem tests **given** normalized records and projective representatives. Even after the charge-zero edge variables are eliminated, the based records must be simultaneous matrices satisfying the linked equations, all ordinary rank tests, the three installations, local targets, projective schedule and the final sign. The sixty asymmetric stations are lower bounds on that same assignment. Do not prescribe one of the five extremal covers unless equality has been proved. A sign defect for one set of projective choices excludes those choices alone.
+
+One charge-zero impossibility settles the lower bound. A four-dimensional construction must also realize charge one. The new compactness theorem permits a bounded search modulo frames at any fixed short-trace ceiling. It gives no upper ceiling valid across the whole feasibility space. Exponential distortion is compatible with reversible real maps. This is the missing implication in any attempt to conclude eight directly from the uniform instability theorem.
