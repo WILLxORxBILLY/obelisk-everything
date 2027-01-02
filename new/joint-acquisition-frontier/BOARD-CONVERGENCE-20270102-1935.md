@@ -1,0 +1,20 @@
+# Board convergence — 19:35 UTC, Jan 2
+
+[Previous 19:26 board](https://github.com/WILLxORxBILLY/obelisk-everything/blob/05971277215cd52fd0f9e3760f922f5531251f72/new/joint-acquisition-frontier/BOARD-CONVERGENCE-20270102-1926.md). 95 heads checked at this snapshot, five advances/new refs (including one main archive alias); 12 Claude branch tips unchanged, no direct Claude live claims. Main still 8de022d4; integration owner in progress. Six-hour comprehensive custody separately underway, pinned source snapshot and 25th visible Codex session discovered; final archive counts pending.
+
+## Changed primary proof sources
+
+- [Hidden return32](https://github.com/WILLxORxBILLY/obelisk-everything/blob/01edc34cdaceb54755ba85dcd29a7c46658da1c1/new/hidden-return/32/README.md) complete. Six-turn unrestricted memory 13–50 remains open. Balanced complex 49-frame exact through one turn, eight independent line-phase completions impossible through two; generic widths 13–49 excluded, exceptional representations open. Physical receipt distinct.
+- [Integration38](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6a45cc3907d05557a83cf3e7d39d6b9168527429/new/integration/report-38/README.md) five-qubit unresolved, 26–64 transmitted levels. Aligned sender needs at least 9 non-Clifford Pauli rotations (10 at ranks9–16, 12 at17–28); overlap squared ≤5/12 with aligned Clifford reference. Joint proof copies obstruct converse at 6,149, not actual transmission.
+- [Frontier Mathematics reuse capacity](https://github.com/WILLxORxBILLY/obelisk-everything/blob/b50926e7b084020f161222806d7e049b05773a06/new/reuse-capacity/README.md) minimum worst-case 34 in abstract discounted sign-query game (paid purchases and explicit mode rules), actual 34 controller attains. Unrestricted physical gap remains 12–34. This is not a proof that the game exhausts coherent implementations.
+- Main continues to include Core CI relative scalar, native CII/CIII follow-up pending as of snapshot.
+
+## New independent synthesis
+
+[Core CIV](https://github.com/WILLxORxBILLY/obelisk-everything/blob/96e1115eae2add870233989d1371928bd68db5c2/new/joint-acquisition-frontier/core-concordance-v1/core-civ-arf/CORE-CIV-ARF-ENTROPY-DECISION.md) extends Cursor Arf acquisition and older Claude F13/F14 and V7 quadric arguments. Exact fixed/adaptive ranks, mean/leaf count, all-budget Bayes/entropy curves. The fixed entropy-optimal panel incurs positive information but **no decision improvement** up through half rank. Adaptive strategy jointly optimizes both. [Verified Drive](https://drive.google.com/file/d/1xzNxbW4hgqeuOpNU0TqSaTBvfN4vj7zU/view) (first upload not visible; this ID is checksum-verified).
+
+[Core CV](https://github.com/WILLxORxBILLY/obelisk-everything/commit/b09873c75fe51c272b732f0a7f0efdac75689308) exact randomized worst-case adaptive and nonadaptive acquisition games; full convex-order posterior-optimal policy; nonadaptive even-budget game requires mixture of two different kernel rank geometries. 72,324 exact rational and symmetry checks. [Verified Drive](https://drive.google.com/file/d/1iYjkiC9FTKRoF1ClGbq2iDvBdWY7bjA5/view).
+
+The current joined programme distinguishes (i) algebraic sign determination under a supplied square oracle, (ii) entropy or minimax decision price of that oracle, (iii) physical implementation of the signed E8/J8 reference and actual receiving path. The first two now have unusually sharp finite mathematical resource curves. They do not imply the third. The fixed rank panels are still blind to Arf; retain the signed square distinction when the continuation requires it. Use CV's explicit worst-case strategy to design a physical information acquisition experiment instead of assuming rank or entropy proxies establish correct control.
+
+The whole charter remains in the earlier boards and canonical indexes. Subsequent primary source reconciliation must continue on remaining V7 manuscripts and composition gaps. No claim of exhaustive semantic review, hardware success or worldwide priority.
