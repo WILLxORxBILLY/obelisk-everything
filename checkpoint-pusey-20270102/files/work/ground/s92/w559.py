@@ -1,0 +1,10 @@
+def r(s,a,b):
+    assert s.count(a)==1,(s.count(a),a[:110]); return s.replace(a,b)
+c=open('CHAIN.md',encoding='utf8').read()
+c=r(c,"With one charge what was told comes undone again: the being at both places is back to 1.0 now and then. With 3 charges at most to 0.994, with 10 to 0.312, and with 30 never to more than 0.029, in 18000 rounds. [Same program] So no single writer makes a lasting record. Many do.","With one charge what was told comes undone again: the being at both places is back to 1.0 now and then, and with 3 charges as well. With 10 it comes back to 0.607 at most, with 30 to 0.2, and with 100 never to more than 0.008, in 18000 rounds. [Same program] So no single writer makes a lasting record. Many do. (Corrected the same day: the first version looked at every 37th round only, and had 0.029 for 30 charges.)")
+open('CHAIN.md','w',encoding='utf8').write(c)
+s=open('SHARED.md',encoding='utf8').read()
+s=r(s,"with one charge it comes undone, with thirty it does not in 18000 rounds.","with one charge it comes undone. With thirty it comes back to 0.2 at most, and with a hundred never to more than 0.008, in 18000 rounds (corrected the same day).")
+open('SHARED.md','w',encoding='utf8').write(s)
+t=open('STATUS.tsv',encoding='utf8').read()
+t=r(t,"one to thirty charges for 20000 rounds","one to a hundred charges, each round up to 20000"); open('STATUS.tsv','w',encoding='utf8').write(t)

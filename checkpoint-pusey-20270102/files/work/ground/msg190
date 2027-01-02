@@ -1,0 +1,15 @@
+Step 190: how much of everything is other to a region; step 186 corrected
+
+OtherToARegion.lean (Mathlib, nets with finitely many places): a thing is other
+to a region just when one end is in it and one outside (other_to); so the weight
+C of all that is other to it is a cut (same_outside, what_joins, shares,
+by_steps), and what a region shares with two others just adds up (just_adds). On
+a square net, with no size favoured, the part of C that grows goes as the
+ordinary length of the border times the logarithm of the size: on paper, and
+computed for three shapes (OtherToARegionScan.py).
+
+Step 186 corrected: its second count was of other things (nearly all of them
+turn back), so the claim about de Sitter's space-time is withdrawn.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7geJjmzCKFq6dAdJNPABd

@@ -1,0 +1,42 @@
+# Step 208. Billy, Dec 31: keep going, forcibly answer the next open question. Is the list of step 204 as short as it can be?
+# A case is a small world with four ways allowed: the one of a pair and what it makes, and for each clause of the list one that meets all the others.
+# Which clause each world meets was worked out by checks/NoneToSpareScan.py. Lean: checks/NoneToSpare.lean, also that the list allows no world of another kind, of any size.
+model List {
+  case [the_pair, lone_nothing, the_first, the_second, lone_itself, one_way, no_left, no_right, with_names]
+}
+# left
+read left_rule = [1, 1, 1, 1, 1, 1, 0, 1, 1]
+# right
+read right_rule = [1, 1, 1, 1, 1, 1, 1, 0, 1]
+# not nothing
+read is_not_nothing = [1, 0, 1, 1, 1, 1, 1, 1, 1]
+# not the first
+read is_not_first = [1, 1, 0, 1, 1, 1, 1, 1, 1]
+# not the second
+read is_not_second = [1, 1, 1, 0, 1, 1, 1, 1, 1]
+# a thing with itself too
+read itself_too = [1, 1, 1, 1, 0, 1, 1, 1, 1]
+# one way is enough
+read one_way_enough = [1, 1, 1, 1, 1, 0, 1, 1, 1]
+# no names
+read names_no_way = [1, 1, 1, 1, 1, 1, 1, 1, 0]
+# of the kind that step 204 ends with
+read of_the_kind = [1, 0, 0, 0, 0, 0, 0, 0, 0]
+# all clauses together leave the one kind
+prove force([left_rule, right_rule, is_not_nothing, is_not_first, is_not_second, itself_too, one_way_enough, names_no_way], 0, of_the_kind, 1)
+# without: left
+prove force([right_rule, is_not_nothing, is_not_first, is_not_second, itself_too, one_way_enough, names_no_way], 0, of_the_kind, "free")
+# without: right
+prove force([left_rule, is_not_nothing, is_not_first, is_not_second, itself_too, one_way_enough, names_no_way], 0, of_the_kind, "free")
+# without: not nothing
+prove force([left_rule, right_rule, is_not_first, is_not_second, itself_too, one_way_enough, names_no_way], 0, of_the_kind, "free")
+# without: not the first
+prove force([left_rule, right_rule, is_not_nothing, is_not_second, itself_too, one_way_enough, names_no_way], 0, of_the_kind, "free")
+# without: not the second
+prove force([left_rule, right_rule, is_not_nothing, is_not_first, itself_too, one_way_enough, names_no_way], 0, of_the_kind, "free")
+# without: a thing with itself too
+prove force([left_rule, right_rule, is_not_nothing, is_not_first, is_not_second, one_way_enough, names_no_way], 0, of_the_kind, "free")
+# without: one way is enough
+prove force([left_rule, right_rule, is_not_nothing, is_not_first, is_not_second, itself_too, names_no_way], 0, of_the_kind, "free")
+# without: no names
+prove force([left_rule, right_rule, is_not_nothing, is_not_first, is_not_second, itself_too, one_way_enough], 0, of_the_kind, 1)

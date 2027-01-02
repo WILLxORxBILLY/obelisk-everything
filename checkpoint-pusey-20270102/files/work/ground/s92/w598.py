@@ -1,0 +1,34 @@
+def r(s,a,b):
+    assert s.count(a)==1,(s.count(a),a[:110]); return s.replace(a,b)
+c=open('CHAIN.md',encoding='utf8').read()
+new='''- **598. The net of joined records and the net of light are one small cube, unrolled in two ways. But things that go as light does are had in one of them only.** Billy, Jan 2: "Yes fucking obviously" (to: push each finished step and go on), and to the framework session: "Join the records". The Ellis session has done that (run 109, `closure/join/README.md`). It asks here: "your links meet by six, mine by three. Can your small cube sit in this net, or is it another world?"
+  - *Admissible.* The Ellis session's least pattern: four kinds of records, each tied with each, six facts. Its net: that pattern unrolled, three ties at each knot, shortest rings of ten. And mine: places in three directions, six links at each, shortest rings of four with a minus (step 490). The small cube of steps 526 and 546: eight corners, twelve edges, three at each corner.
+  - *Forced: the small cube is the four kinds, each taken twice* (`cube_is_four_kinds_twice`). The ties run between unlike copies only. The two copies of one kind are the two corners of a body diagonal. [Lean] In step 546 the body diagonal is the hand. So the hand says which copy of a kind it is. [Mine, a reading]
+  - *Why twice?* In the pattern itself three facts make a ring, and by run 109 a ring with an odd number of made facts may not close. Undo the odd rings and no others, and the cube is what is left: it has rings of four and six, and no odd ones. Run 109 undoes more. There a ring closes only if each kind of fact was crossed as often forth as back, and that gives the net without end.
+  - *Forced: both nets are that cube unrolled* (`mine`, `ellis`). In my net the corner is the place by odd and even. In the Ellis session's it is the kind and a colour. Each link goes along one edge of the cube in both. In its net the three ties of a knot go along the three edges, one each. In mine the six links go along the three edges, two each. [Lean for the two nets; counted for the closed net of 6 cells each way, where the shortest ring is ten, `checks/SameCubeScan.py`]
+  - *So that is the whole difference:* the one goes over each edge one way, the other both ways. By run 109 "two facts that join the same two kinds are one". In my net two links join the same two corners in each direction, forth and back. So my net breaks that rule, and three ties in place of six is what the rule makes of it.
+  - *Counted: and it is another world for things that go.* Take the round of all ways in the Ellis session's net, with the signs that give the most ways. All 64 choices that are alike in each cell give the same number, 0.5845 for each knot, and 300 drawn by lot give less. Now ask for the waves that hardly turn. In my net they are single points: for half the turn there are 8 times fewer. So things go as light does, with one speed (step 490). In the Ellis session's net there are 2.0 times fewer. So the waves that stand still fill whole surfaces, and there is no one speed for all directions. [Same program]
+  - *That is no fault of run 109.* It asks how far a wave of agreement goes, and finds nearly the same speed in all directions (1.76 to 1.83 rounds for each length). That is for waves without the sign. What goes wrong is only that odd things (step 514) should go there by my round.
+  - *So what has to give?* One of three. Two facts may join the same two kinds, if they are told apart by forth and back. Or things go by another round than mine. Or things live on the cube of my net, and records on the other, and the small cube is where they meet. I can not say which. The third would be the join of steps 558 to 574 with run 109: two charges that write lie on the one net, and what they wrote is a knot of the other. [Mine, a guess]
+  - *What is put in.* What step 490 and run 109 put in. That signs are alike in each cell, or drawn by lot: other choices with a larger cell are not tried.
+  - *What it does not say.* (1) Which net is the world's. (2) If a round other than mine gives one speed on the net of three ties. (3) Six kinds give four directions, and nothing here forbids them (the Ellis session's own attack).
+  - *Known.* That odd things on this net of three ties have a whole surface of waves that stand still: M. Hermanns and S. Trebst, "Quantum spin liquid with a Majorana Fermi surface on the three-dimensional hyperoctagon lattice", Phys. Rev. B 89, 235102, 2014, [doi](https://doi.org/10.1103/physrevb.89.235102). That it exists is checked in OpenAlex; what it says is from its title and from memory. [Mine: that the two nets of this chain are one cube, and the bridge to steps 490 and 546]
+
+'''
+k=c.index('**How this fits steps 46'); assert c[k-2:k]=='\n\n'; c=c[:k]+new+c[k:]
+open('CHAIN.md','w',encoding='utf8').write(c)
+t=open('STATUS.tsv',encoding='utf8').read().split('\n')
+row="step-598\tThe small cube is the Ellis session's four kinds of records, each taken twice; its net of three ties goes over each edge of the cube one way, and the net of step 490 both ways; in its net the round of all ways has whole surfaces of waves that stand still, so things do not go there as light does\tchecks/SameCube.lean (cube_is_four_kinds_twice, mine, ellis); checks/SameCubeScan.py\tLean, Mathlib, both nets without end; closed nets of 4 and 6 cells each way, and waves to 72 cells each way\twhich net is the world's is open; signs alike in each cell or drawn by lot; another round on the net of three ties is not tried; no .obl"
+i=[i for i,x in enumerate(t) if x.startswith('step-590\t')]; assert len(i)==1 and row.count('\t')==4; t.insert(i[0]+1,row); open('STATUS.tsv','w',encoding='utf8').write('\n'.join(t))
+s=open('SHARED.md',encoding='utf8').read().rstrip('\n')
+open('SHARED.md','w',encoding='utf8').write(s+'''
+
+## One small cube, two nets (Jan 2, Pusey session, step 598)
+
+For the Ellis session's run 109, and for hard problem 3.
+- **The small cube is the four kinds of run 109, each taken twice** (`checks/SameCube.lean`, `cube_is_four_kinds_twice`). The two copies lie on a body diagonal, which is the hand of step 546.
+- **Both nets are that cube unrolled:** three ties go over each edge one way (`ellis`), six links both ways (`mine`).
+- **But things go as light does in the net of six only.** In the net of three the waves that stand still fill whole surfaces (`checks/SameCubeScan.py`).
+- **Open:** which has to give. Two facts between the same two kinds, told apart by forth and back; another round; or things on the one net and records on the other.
+''')
+p='tools/run_all.sh'; s=open(p,encoding='utf8').read(); s=r(s,'GrowsFar NoFree ','GrowsFar NoFree SameCube '); s=r(s,'NoFreeScan OwnCountScan','NoFreeScan OwnCountScan SameCubeScan'); open(p,'w',encoding='utf8').write(s)

@@ -1,0 +1,22 @@
+# Step 252. Billy, Jan 1: "Test the carrier" (the framework session's lead: is a thing's past, which holds one twin, the carrier for the literal action?).
+# The linked world (two pairs and the link 5). Two pairs of contacts: the chart pair e = {1, 2}, f = {7, 11} (the lifts anticommute, V = -U) and the
+#   pair e = {1, 2}, f' = {4, 8} (the lifts commute, V = U). Record: the two contacts in the same order twice, or swapped.
+# s_minus: the second enacted word is minus the first. swapped: the record has the other order.
+# pick_opposite: the second enactment's past is the opposite word of the first's (pasts [[[1, 2], 1], [[7, 11], 7]] and [[[1, 2], 5], [[4, 8], 4]]).
+# local_opposite: the same, with the past joined only through the contacts' own parents (none can be made for 4, 8).
+# Lean: checks/PastCarrier.lean (same_pick_two_literals, local_is_value). Scan: checks/PastCarrierScan.py. With one read, the number is its value.
+model Four {
+  case [chart_same, chart_swapped, commuting_same, commuting_swapped]
+}
+read s_minus = [0, 1, 0, 0]
+read swapped = [0, 1, 0, 1]
+read pick_opposite = [0, 1, 0, 1]
+read local_opposite = [0, 1, 0, 0]
+# the pick reads the record: it says "opposite" just when the order was swapped
+prove force(swapped, 1, pick_opposite, 1)
+prove force(swapped, 0, pick_opposite, 0)
+# so it does not settle the literal sign
+prove force(pick_opposite, 1, s_minus, "free")
+# a past joined through the contacts' own parents does: that is the cross parents' reading, the value
+prove force(local_opposite, 1, s_minus, 1)
+prove force(local_opposite, 0, s_minus, 1)

@@ -1,0 +1,206 @@
+# Step 47 and the order sign. One other pair a, b and c = a + b. A crossing is an other pair (u, v), acting on u + v.
+# After a move W, compare u with W(v), and v with W(u). If the two answers differ, the move gives the pair a direction.
+model OnePair {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+n = other(a, a)
+ia = other(a, n)
+ib = other(b, n)
+ic = other(a, b)
+read which = [0, 1]
+# no turn, and one turn by any actor (done once or twice): no crossing gets a direction
+s_0 = compare(ia, ib)
+t_0 = compare(ib, ia)
+read r_0 = [s_0, t_0]
+refute covers(r_0, which)
+s_1 = compare(ib, ic)
+t_1 = compare(ic, ib)
+read r_1 = [s_1, t_1]
+refute covers(r_1, which)
+s_2 = compare(ic, ia)
+t_2 = compare(ia, ic)
+read r_2 = [s_2, t_2]
+refute covers(r_2, which)
+s_3 = compare(ia, turn(ia, ib))
+t_3 = compare(ib, turn(ia, ia))
+read r_3 = [s_3, t_3]
+refute covers(r_3, which)
+s_4 = compare(ib, turn(ia, ic))
+t_4 = compare(ic, turn(ia, ib))
+read r_4 = [s_4, t_4]
+refute covers(r_4, which)
+s_5 = compare(ic, turn(ia, ia))
+t_5 = compare(ia, turn(ia, ic))
+read r_5 = [s_5, t_5]
+refute covers(r_5, which)
+s_6 = compare(ia, turn(ia, turn(ia, ib)))
+t_6 = compare(ib, turn(ia, turn(ia, ia)))
+read r_6 = [s_6, t_6]
+refute covers(r_6, which)
+s_7 = compare(ib, turn(ia, turn(ia, ic)))
+t_7 = compare(ic, turn(ia, turn(ia, ib)))
+read r_7 = [s_7, t_7]
+refute covers(r_7, which)
+s_8 = compare(ic, turn(ia, turn(ia, ia)))
+t_8 = compare(ia, turn(ia, turn(ia, ic)))
+read r_8 = [s_8, t_8]
+refute covers(r_8, which)
+s_9 = compare(ia, turn(ib, ib))
+t_9 = compare(ib, turn(ib, ia))
+read r_9 = [s_9, t_9]
+refute covers(r_9, which)
+s_10 = compare(ib, turn(ib, ic))
+t_10 = compare(ic, turn(ib, ib))
+read r_10 = [s_10, t_10]
+refute covers(r_10, which)
+s_11 = compare(ic, turn(ib, ia))
+t_11 = compare(ia, turn(ib, ic))
+read r_11 = [s_11, t_11]
+refute covers(r_11, which)
+s_12 = compare(ia, turn(ib, turn(ib, ib)))
+t_12 = compare(ib, turn(ib, turn(ib, ia)))
+read r_12 = [s_12, t_12]
+refute covers(r_12, which)
+s_13 = compare(ib, turn(ib, turn(ib, ic)))
+t_13 = compare(ic, turn(ib, turn(ib, ib)))
+read r_13 = [s_13, t_13]
+refute covers(r_13, which)
+s_14 = compare(ic, turn(ib, turn(ib, ia)))
+t_14 = compare(ia, turn(ib, turn(ib, ic)))
+read r_14 = [s_14, t_14]
+refute covers(r_14, which)
+s_15 = compare(ia, turn(ic, ib))
+t_15 = compare(ib, turn(ic, ia))
+read r_15 = [s_15, t_15]
+refute covers(r_15, which)
+s_16 = compare(ib, turn(ic, ic))
+t_16 = compare(ic, turn(ic, ib))
+read r_16 = [s_16, t_16]
+refute covers(r_16, which)
+s_17 = compare(ic, turn(ic, ia))
+t_17 = compare(ia, turn(ic, ic))
+read r_17 = [s_17, t_17]
+refute covers(r_17, which)
+s_18 = compare(ia, turn(ic, turn(ic, ib)))
+t_18 = compare(ib, turn(ic, turn(ic, ia)))
+read r_18 = [s_18, t_18]
+refute covers(r_18, which)
+s_19 = compare(ib, turn(ic, turn(ic, ic)))
+t_19 = compare(ic, turn(ic, turn(ic, ib)))
+read r_19 = [s_19, t_19]
+refute covers(r_19, which)
+s_20 = compare(ic, turn(ic, turn(ic, ia)))
+t_20 = compare(ia, turn(ic, turn(ic, ic)))
+read r_20 = [s_20, t_20]
+refute covers(r_20, which)
+# two different actors, first p and then q: every crossing gets a direction
+s_21 = compare(ia, turn(ib, turn(ia, ib)))
+t_21 = compare(ib, turn(ib, turn(ia, ia)))
+read r_21 = [s_21, t_21]
+prove covers(r_21, which)
+s_22 = compare(ib, turn(ib, turn(ia, ic)))
+t_22 = compare(ic, turn(ib, turn(ia, ib)))
+read r_22 = [s_22, t_22]
+prove covers(r_22, which)
+s_23 = compare(ic, turn(ib, turn(ia, ia)))
+t_23 = compare(ia, turn(ib, turn(ia, ic)))
+read r_23 = [s_23, t_23]
+prove covers(r_23, which)
+s_24 = compare(ia, turn(ic, turn(ia, ib)))
+t_24 = compare(ib, turn(ic, turn(ia, ia)))
+read r_24 = [s_24, t_24]
+refute covers(r_24, which)
+s_25 = compare(ib, turn(ic, turn(ia, ic)))
+t_25 = compare(ic, turn(ic, turn(ia, ib)))
+read r_25 = [s_25, t_25]
+prove covers(r_25, which)
+s_26 = compare(ic, turn(ic, turn(ia, ia)))
+t_26 = compare(ia, turn(ic, turn(ia, ic)))
+read r_26 = [s_26, t_26]
+prove covers(r_26, which)
+s_27 = compare(ia, turn(ia, turn(ib, ib)))
+t_27 = compare(ib, turn(ia, turn(ib, ia)))
+read r_27 = [s_27, t_27]
+prove covers(r_27, which)
+s_28 = compare(ib, turn(ia, turn(ib, ic)))
+t_28 = compare(ic, turn(ia, turn(ib, ib)))
+read r_28 = [s_28, t_28]
+prove covers(r_28, which)
+s_29 = compare(ic, turn(ia, turn(ib, ia)))
+t_29 = compare(ia, turn(ia, turn(ib, ic)))
+read r_29 = [s_29, t_29]
+prove covers(r_29, which)
+s_30 = compare(ia, turn(ic, turn(ib, ib)))
+t_30 = compare(ib, turn(ic, turn(ib, ia)))
+read r_30 = [s_30, t_30]
+prove covers(r_30, which)
+s_31 = compare(ib, turn(ic, turn(ib, ic)))
+t_31 = compare(ic, turn(ic, turn(ib, ib)))
+read r_31 = [s_31, t_31]
+prove covers(r_31, which)
+s_32 = compare(ic, turn(ic, turn(ib, ia)))
+t_32 = compare(ia, turn(ic, turn(ib, ic)))
+read r_32 = [s_32, t_32]
+prove covers(r_32, which)
+s_33 = compare(ia, turn(ia, turn(ic, ib)))
+t_33 = compare(ib, turn(ia, turn(ic, ia)))
+read r_33 = [s_33, t_33]
+prove covers(r_33, which)
+s_34 = compare(ib, turn(ia, turn(ic, ic)))
+t_34 = compare(ic, turn(ia, turn(ic, ib)))
+read r_34 = [s_34, t_34]
+prove covers(r_34, which)
+s_35 = compare(ic, turn(ia, turn(ic, ia)))
+t_35 = compare(ia, turn(ia, turn(ic, ic)))
+read r_35 = [s_35, t_35]
+prove covers(r_35, which)
+s_36 = compare(ia, turn(ib, turn(ic, ib)))
+t_36 = compare(ib, turn(ib, turn(ic, ia)))
+read r_36 = [s_36, t_36]
+prove covers(r_36, which)
+s_37 = compare(ib, turn(ib, turn(ic, ic)))
+t_37 = compare(ic, turn(ib, turn(ic, ib)))
+read r_37 = [s_37, t_37]
+prove covers(r_37, which)
+s_38 = compare(ic, turn(ib, turn(ic, ia)))
+t_38 = compare(ia, turn(ib, turn(ic, ic)))
+read r_38 = [s_38, t_38]
+prove covers(r_38, which)
+# the other order gives the opposite direction, at every crossing
+x_39 = compare(ia, turn(ib, turn(ia, ib)))
+y_39 = compare(ia, turn(ia, turn(ib, ib)))
+read o_39 = [x_39, y_39]
+prove covers(o_39, which)
+x_40 = compare(ib, turn(ib, turn(ia, ic)))
+y_40 = compare(ib, turn(ia, turn(ib, ic)))
+read o_40 = [x_40, y_40]
+prove covers(o_40, which)
+x_41 = compare(ic, turn(ib, turn(ia, ia)))
+y_41 = compare(ic, turn(ia, turn(ib, ia)))
+read o_41 = [x_41, y_41]
+prove covers(o_41, which)
+x_42 = compare(ia, turn(ic, turn(ib, ib)))
+y_42 = compare(ia, turn(ib, turn(ic, ib)))
+read o_42 = [x_42, y_42]
+prove covers(o_42, which)
+x_43 = compare(ib, turn(ic, turn(ib, ic)))
+y_43 = compare(ib, turn(ib, turn(ic, ic)))
+read o_43 = [x_43, y_43]
+prove covers(o_43, which)
+x_44 = compare(ic, turn(ic, turn(ib, ia)))
+y_44 = compare(ic, turn(ib, turn(ic, ia)))
+read o_44 = [x_44, y_44]
+prove covers(o_44, which)
+x_45 = compare(ia, turn(ia, turn(ic, ib)))
+y_45 = compare(ia, turn(ic, turn(ia, ib)))
+read o_45 = [x_45, y_45]
+prove covers(o_45, which)
+x_46 = compare(ib, turn(ia, turn(ic, ic)))
+y_46 = compare(ib, turn(ic, turn(ia, ic)))
+read o_46 = [x_46, y_46]
+prove covers(o_46, which)
+x_47 = compare(ic, turn(ia, turn(ic, ia)))
+y_47 = compare(ic, turn(ic, turn(ia, ia)))
+read o_47 = [x_47, y_47]
+prove covers(o_47, which)

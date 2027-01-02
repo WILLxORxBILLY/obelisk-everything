@@ -1,0 +1,76 @@
+# Step 59's world: the pair u, v, its trace t, its reader W. Cases: all 16 meanings m. Charge = the word acts (squares to -1).
+model Meanings {
+  case [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15]
+}
+read i0 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read i1 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read i2 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read i3 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read charge = [0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0]
+# the difference between the trace and its meaning, r = u + v + t: only a meaning that contains the reader W is other to it
+read other_r = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+prove covers([i3], other_r)
+prove covers([other_r], i3)
+read is_r = [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(is_r, 1, charge, 0)
+# keep one made item J. For m silent to J, exactly one of m, m + J acts. For m other to J, both act or neither does
+# J = u
+read other_u = [0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0]
+read one_u = [1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1]
+prove force(other_u, 0, one_u, 1)
+prove force(other_u, 1, one_u, 0)
+prove force(other_u, 0, charge, "free")
+# J = v
+read other_v = [0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0]
+read one_v = [1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1]
+prove force(other_v, 0, one_v, 1)
+prove force(other_v, 1, one_v, 0)
+prove force(other_v, 0, charge, "free")
+# J = u+v
+read other_uv = [0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0]
+read one_uv = [1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1]
+prove force(other_uv, 0, one_uv, 1)
+prove force(other_uv, 1, one_uv, 0)
+prove force(other_uv, 0, charge, "free")
+# J = t
+read other_t = [0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1]
+read one_t = [1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0]
+prove force(other_t, 0, one_t, 1)
+prove force(other_t, 1, one_t, 0)
+prove force(other_t, 0, charge, "free")
+# J = u+t
+read other_ut = [0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1]
+read one_ut = [1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0]
+prove force(other_ut, 0, one_ut, 1)
+prove force(other_ut, 1, one_ut, 0)
+prove force(other_ut, 0, charge, "free")
+# J = v+t
+read other_vt = [0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1]
+read one_vt = [1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0]
+prove force(other_vt, 0, one_vt, 1)
+prove force(other_vt, 1, one_vt, 0)
+prove force(other_vt, 0, charge, "free")
+# J = W
+read other_W = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read one_W = [1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]
+prove force(other_W, 0, one_W, 1)
+prove force(other_W, 1, one_W, 0)
+prove force(other_W, 0, charge, "free")
+# J = t+W
+read other_tW = [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0]
+read one_tW = [1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1]
+prove force(other_tW, 0, one_tW, 1)
+prove force(other_tW, 1, one_tW, 0)
+prove force(other_tW, 0, charge, "free")
+# J = u+t+W
+read other_utW = [0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0]
+read one_utW = [1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1]
+prove force(other_utW, 0, one_utW, 1)
+prove force(other_utW, 1, one_utW, 0)
+prove force(other_utW, 0, charge, "free")
+# J = v+t+W
+read other_vtW = [0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0]
+read one_vtW = [1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1]
+prove force(other_vtW, 0, one_vtW, 1)
+prove force(other_vtW, 1, one_vtW, 0)
+prove force(other_vtW, 0, charge, "free")

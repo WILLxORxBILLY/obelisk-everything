@@ -1,0 +1,34 @@
+# Step 188. Billy, Dec 31: forcibly answer the next open question. How many ways are there of being other? Here three ways without names. All 32 tables that stay the same when the ways change places.
+# A case is a table: does a way come through from the second maker, from the first, does the same way twice stay, and what do two different ways give: none, the first, the second, the third.
+# force(kept, 0, q, v) reads the group of the first case. Lean, any number of ways: checks/Ways.lean. Other numbers of ways: checks/WaysScan.py.
+model Ways {
+  case [t1103, t0000, t0001, t0002, t0003, t0010, t0011, t0012, t0013, t0100, t0101, t0102, t0103, t0110, t0111, t0112, t0113, t1000, t1001, t1002, t1003, t1010, t1011, t1012, t1013, t1100, t1101, t1102, t1110, t1111, t1112, t1113]
+}
+read from_second = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read from_first = [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1]
+read twice = [0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1]
+read mix_none = [0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0]
+read mix_as_first = [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0]
+read mix_as_second = [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0]
+read mix_third = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1]
+# [x, y] is not other to x and not to y
+read is_nothing = [0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+# [x, y] is other to itself
+read to_itself = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1]
+# the table prefers a maker
+read prefers = [0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0]
+# two ways of opening [u, v] against [p, q] disagree, for u to p, u to q, v to p, v to q = way 1, way 2, none, way 2
+read disagree = [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1]
+# all demands: a way comes through from either maker, twice the same is none, two different ways give the third
+prove force([is_nothing, to_itself, prefers, disagree], 0, from_second, 1)
+prove force([is_nothing, to_itself, prefers, disagree], 0, from_first, 1)
+prove force([is_nothing, to_itself, prefers, disagree], 0, twice, 0)
+prove force([is_nothing, to_itself, prefers, disagree], 0, mix_third, 1)
+# without 'both openings agree': two different ways could also give none
+prove force([is_nothing, to_itself, prefers], 0, mix_third, "free")
+# without 'nothing is other to itself'
+prove force([is_nothing, prefers, disagree], 0, twice, 0)
+# without 'not nothing'
+prove force([to_itself, prefers, disagree], 0, from_first, "free")
+# without 'no maker is preferred'
+prove force([is_nothing, to_itself, disagree], 0, from_first, 1)

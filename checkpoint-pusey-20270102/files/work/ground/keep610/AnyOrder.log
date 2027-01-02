@@ -1,0 +1,18 @@
+/tmp/claude-0/s/503938981348/scratchpad/work/ground/keep610/AnyOrder.lean:15:136: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ?a * ?b * ?c
+R : Type u_1
+inst✝ : Ring R
+n : ℕ
+s : Fin (n + 2) → R
+other : ∀ (i j : Fin (n + 2)), i ≠ j → s i * s j = -(s j * s i)
+σ : Perm (Fin (n + 2))
+x✝ : σ ∈ univ
+⊢ (fun σ x => σ * swap 0 1) ((fun σ x => σ * swap 0 1) σ x✝) ⋯ = σ
+/tmp/claude-0/s/503938981348/scratchpad/work/ground/keep610/AnyOrder.lean:37:8: error: invalid field notation, type is not of the form (C ...) where C is a constant
+  self_eq_neg
+has type
+  ∀ (R : Type ?u.38610) (M : Type ?u.38609) [inst : Semiring R] [inst_1 : CharZero R] [inst_2 : AddCommGroup M]
+    [inst_3 : Module R M] [inst : NoZeroSMulDivisors R M] {v : M}, v = -v ↔ v = 0
+'AnyOrder.cancel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'AnyOrder.three_back' depends on axioms: [propext]
+'AnyOrder.never' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

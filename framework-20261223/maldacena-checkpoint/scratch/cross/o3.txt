@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "<scratch>/cross/c3.py", line 4, in <module>
+    r=areaop(V,ns,A,rng,harlow=1)
+  File "<scratch>/cross/spin.py", line 15, in areaop
+    r=analyse(cutT(V,ns,A),rng,harlow=harlow)
+              ~~~~^^^^^^^^
+  File "<scratch>/cross/spin.py", line 12, in cutT
+    k=V.shape[1]; B=[i for i in range(len(ns)) if i not in A]; T=V.reshape(*ns,k).transpose(*A,*B,len(ns)); return T.reshape(int(np.prod([ns[i] for i in A])),-1,k)
+                                                                                                                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot reshape array of size 0 into shape (2,newaxis,0)
+levels [3, 3, 3, 3] code dimension 3 | cuts 7 not exact 0 | Harlow error 4e-16 | 2^area values [1.0, 3.0, 5.0] | pairs of cuts {('nested or apart', 'silent'): 18, ('crossing', 'not silent'): 3}
+Traceback (most recent call last):
+  File "<scratch>/cross/c3.py", line 4, in <module>
+    r=areaop(V,ns,A,rng,harlow=1)
+  File "<scratch>/cross/spin.py", line 15, in areaop
+    r=analyse(cutT(V,ns,A),rng,harlow=harlow)
+              ~~~~^^^^^^^^
+  File "<scratch>/cross/spin.py", line 12, in cutT
+    k=V.shape[1]; B=[i for i in range(len(ns)) if i not in A]; T=V.reshape(*ns,k).transpose(*A,*B,len(ns)); return T.reshape(int(np.prod([ns[i] for i in A])),-1,k)
+                                                                                                                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot reshape array of size 0 into shape (2,newaxis,0)
+levels [3, 3, 3, 3, 3] code dimension 6 | cuts 15 not exact 0 | Harlow error 9e-15 | 2^area values [1.0, 3.0, 5.0] | pairs of cuts {('nested or apart', 'silent'): 75, ('crossing', 'not silent'): 30}
+levels [2, 2, 2, 2, 2, 2] code dimension 5 | cuts 31 not exact 0 | Harlow error 2e-15 | 2^area values [1.0, 2.0, 3.0, 4.0] | pairs of cuts {('nested or apart', 'silent'): 270, ('crossing', 'not silent'): 195}

@@ -1,0 +1,14 @@
+Steps 75, 77, 79 and 81 grounded in .obl and run through the algorithm
+
+- chain-obl/75a-c and 77a-e, checks/obl/20a-c, 21a-b, 22, 23 and 24a-c: 267 judgments, with
+  receipts and gen_75_77.py. All hold; none is accepted when turned round.
+- Invariants.lean: comparisons_alone, made_has_same_table, start_is_its_comparisons.
+- ActorScan.py (only charged items act: the table needs the charge as well) and
+  RewriteScan.py (rewriting one after the other), with logs; both added to run_all.sh.
+- related/Grounding.md: four runs of the algorithm, and where each earlier area result stands.
+- Points added under steps 75 and 77 in CHAIN.md; STATUS.tsv and the READMEs to match.
+
+From the Maldacena session. Push approved by Billy.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7geJgUiHg2Wv57dLvTQ3X

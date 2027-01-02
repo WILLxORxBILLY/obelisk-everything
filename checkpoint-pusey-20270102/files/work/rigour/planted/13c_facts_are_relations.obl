@@ -1,0 +1,17 @@
+# Two witnesses. Cases: all 16 words. A readable word (not acting, not neither) is about both witnesses.
+model Pairs {
+  case [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15]
+}
+read w0b0 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read w0b1 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read w1b0 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read w1b1 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read acts = [0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
+read readable = [0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1]
+read about_first = [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read about_second = [0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1]
+prove force(readable, 1, about_first, 1)
+prove force(readable, 1, about_second, 1)
+# acting costs one paid change for each witness
+refute build([w0b0, w0b1, w1b0, w1b1], [acts], 2)
+refute build([w0b0, w0b1, w1b0, w1b1], [acts], 1)

@@ -1,0 +1,56 @@
+/-
+OwnRule.lean -- must there be one rule for all pairs? Lean 4.15.0 core only. No `sorry`. No imports.
+Agent-written, Dec 31, 2026 (Maldacena session). Step 200. Steps 184, 188 and 196 ask for one table: what [u, v] is to w is fixed by what u is to w and v is to w, the same way for every pair u, v. Here every pair may have a rule of its own, and one for each side.
+A comparison D has two answers, for a and b in each order, also for a thing with itself. Whenever D u v is yes, a thing c is there that u and v make (`Made`):
+  left    two that u answers alike, and v answers alike, c answers alike.      right   two that answer u alike, and v alike, answer c alike.
+          (c brings in nothing that u and v do not see. Nothing is said of other pairs.)
+  new     by what c is to u and to v, it can be told from nothing, from u and from v. Also when u and v are one thing.
+Some two things u and v are other to each other, both ways.
+Results, for any number of things:
+1. `self`       nothing is other to itself.      2. `both_ways`   what a is to b, b is to a, for all a and b.
+3. `own_rule`   for EVERY pair u, v and every c that they make: c is other to w just when exactly one of u and v is. So all rules are one rule, the sum.
+Each premise removed: `one_side` (only `left`: six things, one way somewhere), `without_alike` (four things, each other to the others). For the rest: `SameAndOther.without_new`, `without_one`, `Ways.round`.
+How it is proved. Each lemma a1 to b5 is a statement about finitely many yes-or-no values. A small program (gen.py, in the scratch folder of the session) looked for the splits and wrote them down; Lean checks each. The lemmas say nothing by themselves; read from `Made` and from `self` on.
+-/
+namespace OwnRule
+variable {U : Type}
+/-- a rule with two inputs, by its four places -/
+def tab (a b c d p q : Bool) : Bool := match p, q with | false, false => a | false, true => b | true, false => c | true, true => d
+/-- c is what u and v make -/
+structure Made (D : U → U → Bool) (u v c : U) : Prop where
+  left : ∀ w w', D u w = D u w' → D v w = D v w' → D c w = D c w'
+  right : ∀ w w', D w u = D w' u → D w v = D w' v → D w c = D w' c
+  nothing : ¬ (D c u = false ∧ D c v = false)
+  first : ¬ (D c u = D u u ∧ D c v = D u v)
+  second : ¬ (D c u = D v u ∧ D c v = D v v)
+def World (D : U → U → Bool) : Prop := ∀ u v, D u v = true → ∃ c, Made D u v c
+variable {D : U → U → Bool}
+/-- **Nothing is other to itself** (step 196). -/
+theorem self (W : World D) (z : U) : D z z = false := by
+  cases k : D z z with
+  | false => rfl
+  | true => obtain ⟨c, m⟩ := W z z k; exfalso; cases e : D c z with
+    | false => exact m.nothing ⟨e, e⟩
+    | true => exact m.first ⟨e.trans k.symm, e.trans k.symm⟩
+/-- the rule of one pair, read off from who is answered alike -/
+theorem rule {f g h : U → Bool} (a : ∀ w w', f w = f w' → g w = g w' → h w = h w') : ∃ a b c d : Bool, ∀ w, h w = tab a b c d (f w) (g w) := by
+  have pick : ∀ p q : Bool, ∃ r : Bool, ∀ w, f w = p → g w = q → h w = r := fun p q => by
+    rcases Classical.em (∃ w, f w = p ∧ g w = q) with ⟨w, i, j⟩ | n
+    · exact ⟨h w, fun w' i' j' => a w' w (i'.trans i.symm) (j'.trans j.symm)⟩
+    · exact ⟨false, fun w i j => (n ⟨w, i, j⟩).elim⟩
+  obtain ⟨a, ha⟩ := pick false false; obtain ⟨b, hb⟩ := pick false true; obtain ⟨c, hc⟩ := pick true false; obtain ⟨d, hd⟩ := pick true true
+  refine ⟨a, b, c, d, fun w => ?_⟩
+  cases i : f w <;> cases j : g w
+  · exact ha w i j
+  · exact hb w i j
+  · exact hc w i j
+  · exact hd w i j
+theorem differ {a b c d : Bool} (h : ¬ (a = b ∧ c = d)) : (xor a b || xor c d) = true := by
+  cases a <;> cases b <;> cases c <;> cases d <;> first | rfl | exact (h ⟨rfl, rfl⟩).elim
+theorem opened (_ : ∀ a, D a a = false) {u v c : U} (m : Made D u v c) (_ : D u v = true) : ∃ a b c' d a' b' c'' d' : Bool, (∀ w, D c w = tab a b c' d (D u w) (D v w)) ∧ (∀ w, D w c = tab a' b' c'' d' (D w u) (D w v)) ∧
+    (D c u || D c v) = true ∧ (xor (D c u) (D u u) || xor (D c v) (D u v)) = true ∧ (xor (D c u) (D v u) || xor (D c v) (D v v)) = true := by
+  obtain ⟨a, b, c', d, l⟩ := rule (f := D u) (g := D v) (h := D c) m.left
+  obtain ⟨a', b', c'', d', r⟩ := rule (f := fun w => D w u) (g := fun w => D w v) (h := fun w => D w c) m.right
+  refine ⟨a, b, c', d, a', b', c'', d', l, r, ?_, differ m.first, differ m.second⟩
+  cases i : D c u <;> cases j : D c v <;> first | rfl | exact (m.nothing ⟨i, j⟩).elim
+/-! ## Finite pieces, written by a program -/

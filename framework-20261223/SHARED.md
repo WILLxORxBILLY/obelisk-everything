@@ -1654,7 +1654,7 @@ For all. What is put in from step 490 on, as it stands now. The table is in `CHA
 5. Light's own count is 1. (Off the list by step 666: it follows from 1.)
 6. A charge can be alone, and weak light can hold two.
 7. The count of the light of names, about 5.
-8. What a link counts can change and is passed on, with a mass as the source, and how strong.
+8. What a link counts can change and is passed on, with a mass as the source, and how strong. (By step 674 only how strong is left.)
 9. "Nothing there" is the state of least cost.
 10. A mass for each kind of thing that feels free light only. No light gives it.
 - **Attack:** which of these follow from others?
@@ -1675,3 +1675,12 @@ For hard problems 2 and 3, and for the Lincoln session, whose two grounds are in
 - **A cost that does not change with names is the same for each link** (`no_cost`). So light has no mass.
 - **So item 4 is off the list of step 662.** Left there: 1, 2, 3, 6, 7, 8, 9 and 10.
 - **Put in:** one table for things and light. **Open:** the pull is not in it.
+
+## Why anything falls: the beat of a place is a name (Jan 2, Pusey session, step 674)
+
+For hard problem 3, and for steps 362 to 366, 518 and 522.
+- **If how fast a place beats is a name, the sum of what is there is nothing at each place** (`checks/BeatIsAName.lean`, `no_pay`).
+- **Then mass is the source of lengths** (`sources`), and **clocks are slow by as much as lengths are longer** (`rests`, `follow`). So all masses fall, and light twice as far.
+- **Things do not pay for the pull** (`bends_down`, `checks/BeatIsANameScan.py`), as they do for light (step 578). If they did, like would push like.
+- **Free names make light, free beats make things fall.** [A reading]
+- **Open:** how strong, waves, and how free beats go with one round for all places.

@@ -1,0 +1,93 @@
+#!/bin/bash
+# Reruns every check of framework-20261223 and reports pass/fail per file.
+# Usage: tools/run_all.sh [WORK]   (run tools/setup.sh first with the same WORK)
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+FW="$(cd "$HERE/.." && pwd)"
+REPO="$(cd "$FW/.." && pwd)"
+WORK="${1:-$HOME/obelisk-check-tools}"
+export PATH="$WORK/lean-4.15.0-linux/bin:$PATH"
+OBL="$WORK/oblbuild/rust/target/release/obelisk-lang"
+ML="$WORK/mathlib"
+fail=0
+report() { if [ "$2" = 0 ]; then echo "PASS  $1"; else echo "FAIL  $1 ($3)"; fail=1; fi; }
+
+# 1. Lean 4.15.0 core files (finite checks and core proofs)
+for f in Chain Cone Gamma Wiring Cycle Geometry Reduce Dynamics Physics LangId CommGauge GenProbTime \
+         Firing Candidates Fpolicy Core Extension DynamicsKernel GenProbTimeKernel ReduceKernel WiringCert CostCert SensorCert SignSquare Lincoln Five StartFixesPairs ConstantAfterStep StartFixesWeights Pairs Ledger Threes Sums Particle WitnessIsRecord Copies Net BareCore SmallCodes Cuts CellsCount MenuWords PoolCode Joint Keeper69 Drift73 Moves FourCells Levels Growth Together LawReads LawFork EllisForced TraceReading BothLaws LookIsFire Break81 NoQueryTells WhatIsLeftOut RepeatIsAnEvent WhatMakesItNew WhatIsAStep EllisJoin EllisCube EllisOwnI EllisCubeLaw EllisCubeSwitch EllisCubeStarts EllisUnrolled FiringAdds KeepOrReplace OnceOrAgain Once CopyUnseen WhatIsCounted lincoln/Forced ThreeFinite WhichPlaces StopsForGood CostUnseen TwoCover EllisTwos EllisFours EllisStep EllisSheet EllisKept EllisFour EllisWorld EllisStates EllisThree EllisCells EllisMoments EllisNear EllisPoints SignBit TwiceTurn OrderIsTheSign WhatFiringMakes Disclosures UnchangedReading SeveralPlanes TwoPlaneProfiles LeftOverPlane OneTurnOneMember BringingOneIn NoRulePicksIt EveryChargedIsMade FullSilentSets SameFrame AnyPattern Ports; do
+  out=$(cd "$FW/checks" && timeout 1200 lean "$f.lean" 2>&1); rc=$?
+  echo "$out" | grep -q "error" && rc=1
+  report "checks/$f.lean" $rc "see output"
+done
+for f in ActorScan RewriteScan StoppingLawScan SignBitScan TwiceTurnScan NoDirectionScan OrderScan MadeScan GrowScan ReadingScan SeveralPlanesScan TwoPlaneScan LeftOverScan OneTurnScan BringingInScan TwoSetsScan PortScan; do
+  out=$(python3 -I "$FW/checks/$f.py" 2>&1); rc=$?; msg=$(echo "$out" | tail -1)
+  # some scans print numbers that the chain uses, so the output must also match the saved log
+  if [ $rc = 0 ] && [ "$out" != "$(cat "$FW/checks/$f.log")" ]; then rc=1; msg="output differs from the saved log"; fi
+  report "checks/$f.py" $rc "$msg"
+done
+# PolicyCert imports WiringCert as a module (its viable set and classes are proved there)
+mkdir -p "$WORK/olean"
+out=$(cd "$FW/checks" && lean -R . -o "$WORK/olean/WiringCert.olean" WiringCert.lean 2>&1 && \
+      LEAN_PATH="$WORK/olean" timeout 2400 lean PolicyCert.lean 2>&1); rc=$?
+echo "$out" | grep -q "error\|sorry" && rc=1
+report "checks/PolicyCert.lean (imports WiringCert)" $rc "see output"
+# NoDirection imports the firing rule's PairLaw as a module (the no-priority laws are defined there)
+out=$(cd "$FW/checks/firing" && lean -R . -o "$WORK/olean/PairLaw.olean" PairLaw.lean 2>&1 && cd "$FW/checks" && \
+      LEAN_PATH="$WORK/olean" timeout 1200 lean NoDirection.lean 2>&1); rc=$?
+echo "$out" | grep -q "error\|sorry" && rc=1
+report "checks/NoDirection.lean (imports firing/PairLaw)" $rc "see output"
+
+# 1c. the Turok session files (Lean 4.36 + Mathlib, via the v6 core build)
+if [ -d "$WORK/../v6root" ] || [ -n "${V6ROOT:-}" ]; then bash "$FW/checks/turok/build.sh" "${V6ROOT:-$WORK/../v6root}" "$WORK/lean-4.36.0-linux/bin/lean"; rc=$?; report "checks/turok (13 files)" $rc "see build.sh"; fi
+
+# 1d. the Lincoln session's Bit, Start, State (Lean 4.15.0 core, built in order)
+bash "$FW/checks/lincoln/state/build.sh" "$(command -v lean)"; rc=$?; report "checks/lincoln/state (3 files)" $rc "see build.sh"
+
+# 1b. the firing rule from Billy's decisions (Lean written on charming-lamport)
+if [ -x "$WORK/lean-4.36.0-linux/bin/lean" ]; then bash "$FW/checks/firing/build.sh" "$WORK"; rc=$?; report "checks/firing (8 files)" $rc "see build.sh"; fi
+
+# 2. Mathlib files (all-size proofs); each must show only standard axioms
+for f in AllSizes AllSizes2 Classify Symplectic GaugeCount Selection FinsterBridge Wedge CellsForced Pool Glue RealForced MovesGen Crossing Invariants EllisFlow EllisHalves EllisGravity LawCounts NeverStops EllisFramePlace EllisFrameSign EllisFrameMembers EllisNet EllisPlaceWays EllisPlaceTime TablesNotPools EllisFire EllisLaw EllisSwitch EllisCrossing EllisLoopHalves EllisSlide RouteByTwos EllisRoute EllisCarry EllisEnds EllisPlanes EllisLoops ThreeForced EllisMeet EllisTimeStep EllisSpeed EllisApart EllisScale; do
+  cp "$FW/checks/$f.lean" "$ML/" && out=$(cd "$ML" && timeout 1800 lake env lean "$f.lean" 2>&1); rc=$?
+  echo "$out" | grep -q "error\|sorryAx" && rc=1
+  report "checks/$f.lean" $rc "error or sorry"
+done
+
+# 3. the bridge to .obl's own Lean dictionary, rebuilt from the untouched collection file
+out=$("$FW/checks/build_obl_bridge.sh" "$ML" 2>&1); rc=$?
+echo "$out" | grep -q "error\|sorryAx" && rc=1
+report "checks/OblBridge.lean (via build_obl_bridge.sh)" $rc "error or sorry"
+
+# 3b. the existing Obelisk core (v6, Lean 4.36.0) and the bridge to it; slow (about 25 minutes)
+if [ "${SKIP_V6CORE:-0}" != 1 ]; then
+  out=$("$FW/checks/build_v6core.sh" "$WORK" 2>&1); rc=$?
+  echo "$out" | grep -qE "error:|error\(" && rc=1
+  report "existing v6 core build + checks/ExistingBridge.lean" $rc "see build_v6core.sh"
+fi
+
+# 3c. optional, slow (about 2 hours): the v6 Analysis layer, its bridge, and the study-proof sweep
+if [ "${FULL:-0}" = 1 ]; then
+  out=$("$FW/checks/build_v6root.sh" "$WORK" 2>&1); rc=0
+  echo "$out" | grep -E "error" | grep -v "Guardrails.Smoke.Wick\|Guardrails.lean\|build failed" | grep -q . && rc=1
+  report "existing v6 Analysis layer + checks/AnalysisBridge.lean" $rc "see build_v6root.sh"
+  python3 "$FW/checks/study_sweep/sweep.py" "$WORK" "$REPO" | tail -2
+fi
+
+# 4. .obl files, decided by obelisk-lang (all judgments must be satisfied)
+# the Turok originals Donut, Push and Search do not parse as one file each; their split copies in turok/obl/split are run instead
+for f in "$FW"/checks/obl/*.obl "$FW"/chain-obl/*.obl "$FW"/checks/ellis/obl/*.obl "$FW"/checks/ellis/obl/third/*.obl "$FW"/checks/ellis/obl/fourth/*.obl "$FW"/checks/ellis/obl/fifth/*.obl "$FW"/checks/ellis/obl/sixth/*.obl "$FW"/checks/ellis/obl/seventh/*.obl "$FW"/checks/ellis/obl/eighth/*.obl "$FW"/checks/ellis/obl/ninth/*.obl "$FW"/checks/ellis/obl/tenth/*.obl "$FW"/checks/ellis/obl/eleventh/*.obl "$FW"/checks/ellis/obl/twelfth/*.obl "$FW"/checks/ellis/obl/thirteenth/*.obl "$FW"/checks/ellis/obl/fourteenth/*.obl "$FW"/checks/ellis/obl/fifteenth/*.obl "$FW"/checks/ellis/obl/sixteenth/*.obl "$FW"/checks/ellis/obl/seventeenth/*.obl "$FW"/checks/lincoln/*.obl "$FW"/checks/turok/obl/split/*.obl \
+         $(ls "$FW"/checks/turok/obl/*.obl | grep -v -e '/Donut.obl$' -e '/Push.obl$' -e '/Search.obl$'); do
+  "$OBL" run "$f" > /tmp/obl_out.json 2> /tmp/obl_err.txt; rc=$?
+  report "${f#$FW/}" $rc "$(head -c 120 /tmp/obl_err.txt)"
+done
+
+# 4b. copies added to the cases of every .obl file must change no verdict (step 90), except that perp must report them; a case that is not a copy must change some
+out=$(python3 -I "$FW/checks/CopyTest.py" "$OBL" 2>&1); rc=$?
+report "checks/CopyTest.py" $rc "$(echo "$out" | tail -2 | head -1)"
+
+# 5. every quote from a local source must match word for word (Drive quotes have no local copy)
+(cd "$REPO" && python3 -I "$HERE/quote_check.py" "$WORK/extras" | head -1)
+echo "      (expected: 93 misses as of Dec 28: 91 Drive quotes, one message of Billy's and one withdrawn phrase, both in step 83)"
+
+[ $fail = 0 ] && echo "ALL CHECKS PASS" || echo "SOME CHECKS FAILED"
+exit $fail

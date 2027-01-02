@@ -1,0 +1,503 @@
+diff --git a/framework-20261223/CHAIN.md b/framework-20261223/CHAIN.md
+index 9b458805..8ad764f4 100644
+--- a/framework-20261223/CHAIN.md
++++ b/framework-20261223/CHAIN.md
+@@ -322,6 +322,17 @@ The Lean files for this rule were written on `charming-lamport` and rechecked he
+   - *A limit.* A law that counts items, or chooses an act by symmetry, can tell A from B: a copy can be swapped with its twin, so no act that uses either is fixed by every symmetry (Lincoln session: from the five-item start of `checks/lincoln/five.obl`, the forced act after (2, 4) done again is (2, 4) with the copy kept and (4, 5) without it; `checks/lincoln/sees.py`, all permutations, rerun here). Such a law is supplied (step 79), and it runs equally on A's items; but which items are there must be fixed before it runs, and that is what this step fixes.
+   - *Result.* Under any kept reading that does not read when, a repeat is no new item: in the state, how often a pair was performed is the trace's, and a formulation may read it (F21). This agrees with step 85's reading of decision 2 and does not need it. [Mine, with the Lincoln and Maldacena sessions]
+ 
++- **90. The start fixes things, not events: so whatever it fixes is a count of things.** Billy, Dec 28, asked both sessions to settle step 85's question from the primitives and `.obl`. Step 89 shows that a repeat is no new item under any kept reading that does not read *when*. That is its one premise. This step gives the reason for it: when an act happened, and how often, is not fixed by the start. It also covers counts, which step 89 leaves to a supplied law.
++  - *Admissible.* A run is a trace of acts, one after another (F20). An act (u, v) makes [u, v], and items stay (step 83). It may be performed when u and v are present and the law allows the pair, and the law reads the pair only (steps 51, 52). A record is any function of the run.
++  - *What the law leaves open.* Which of two ready acts goes first, and whether an act is done again. F20 says so: "Still open: **which** actions may extend h (execution law A1, presumably `𝒜` as a function of h) and **which** one is enacted (selection A2)." (`1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F20/text.md`, line 8). Both moves turn an allowed run into an allowed run. [`open_is_allowed`]
++  - *The floor.* F13 does not allow a derivation to be rewritten into its meaning (line 20), and decision 2 is reading I. So the record must say which constructions are present.
++  - *The ceiling.* What the start fixes cannot depend on a choice that nobody supplied. D7 asks this of the law too: "a function of (record/trace, interaction) with no unspecified choice" (`1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D7/text.md`, line 38).
++  - *Forced.* That order and repeats change no thing is the Maldacena session's (`RepeatIsAnEvent.order_and_repeats_do_not_matter`; here `open_same_acts`). New here is the other direction: two allowed runs with the same constructions differ only by what the law leaves open, some reordering and some repeats, and nothing else (`same_things_only_open`). So a record that meets the floor and the ceiling says exactly which constructions are present (`forced`), and there is such a record (`there_is_one`). Not less, so not only meanings. Not more, so not how often. Any answer that the start and the law fix is an answer about things (`fixed_is_about_things`). A count of events is not one: once anything has happened, the law allows a run with the same things and one event more (`events_read_a_choice`). [Lean, core, every start and every such law: `checks/WhatIsCounted.lean`; `.obl`: `checks/obl/28a_how_often_is_not_fixed.obl`, all 15 runs of up to three acts, 13 judgments]
++  - *Again after composition.* Join two parts at a port. What is present in the whole follows from the two parts (`things_compose`). How many events there were does not: an act that both parts saw may be one event at the shared port, or one in each (`events_do_not_compose`). The least repair is one bit for each such act, whether it was the same event. [`.obl`: `checks/obl/28b_two_parts_and_a_port.obl`, 7 judgments]
++  - *Copies, on the files here.* Step 89 proves for `covers` and `force` that a copied case changes nothing. This tests seven words on real files: `force`, `covers`, `derive`, `build`, `reuse`, `reversible` and `compile`. Copies were added to the cases of each `.obl` file in `chain-obl/`, `checks/obl/`, `checks/ellis/` and `checks/turok/`: the first case once more, and the whole list twice. 7,914 verdicts in 129 files, and none changed. As a control, an added case that is not a copy changed 982. The language refuses to list a named case twice ("duplicate case identifier"), so there the copy got a new name. Fifteen files were left out: eleven list no cases, three are Turok originals that do not parse as one file, and one my rewriting broke. [`checks/CopyTest.py`]
++  - *Each premise removed.* If the law may remember, and never repeats a pair, counting events is counting things, so the answer is the same (`if_never_again`). Without the floor, a record of meanings alone is enough (`without_keeping`). Without the ceiling, the trace itself is a record, and it counts events. If a formulation supplies rounds, in which every positive pair of what is present acts at once, events are fixed too, and the counts are (5, 5, 4) after two rounds (`OnceOrAgain.two_rounds`). A round is not in the register: F20's trace has one act after another.
++  - *Result.* Whatever the start fixes is a count of things, each ordered pair once. So step 58's (5, 5, 2), the things made at most two deep from one x and one y, stands, and "each ordered pair is performed once" is no extra premise there. How often a pair was in fact performed is a question about the trace, and the trace answers it. The two are not rivals. They are answers to two questions. [Mine: the argument; the Lean and `.obl` are checked here]
++
+ **How this fits steps 46–48.** Those steps show that no rule respecting the comparison can choose one enabled actor. The rule above chooses none: it fires every positive pair. So it is consistent with them. It is in fact the uniform law that step 46 says is the only invariant one. My reading: one question stays open. Turns by actors that are other to each other do not commute (step 24), so firing "every positive pair" still needs an order, or a reading in which they act together. I did not find where the other sessions settle this. The Pusey session's reading, Dec 26 (`related/Pusey-third.md`): if a round adds one new item per pair present at its start (decision 2, a trace is a new item), the order inside a round does not matter; if a turn rewrites its target, it does. Its step 26d adds that "a acts on x" and "x acts on a" give opposite signs, which cancel when every positive pair fires. Step 26f then shows that this open question and the order sign are one item: the net move left by a set of independent actors, each fired once, is the same information as who fired first in each other pair. [finite, every set of four on two cells: `OrderScan.py`] **Added Dec 26 (Maldacena session, proved part only):** acting all at once keeps the comparisons exactly when a second pass would add nothing (`together_keeps_iff`, `checks/Invariants.lean`). On one pair it merges nothing exactly when at most one meaning has an odd count (`safe_iff`, `checks/Together.lean`). Step 58's run from (1,1,0) never changes which counts are odd, so if every positive pair rewrote its target at once, x and y would merge at every round (`odd_stays`, `always_merges`). So a reading in which they act together, by rewriting, breaks step 53's "merges no two"; adding new items (decision 2) does not.
+ 
+ ---
+diff --git a/framework-20261223/STATUS.tsv b/framework-20261223/STATUS.tsv
+index 0473bd2c..6e2396ce 100644
+--- a/framework-20261223/STATUS.tsv
++++ b/framework-20261223/STATUS.tsv
+@@ -151,3 +151,4 @@ maldacena-repeat	A repeated comparison is one more event and no new thing: decis
+ turok-four	All 480^4 quadruples of roots split by the number of carry roots: parts with 2 or more tie, parts with 0 or 1 differ (393 kinds each)	checks/turok/obl/Four_1_Parts.obl (Turok session)	obl run passes (columns marked INPUT from exact counts)	every part recomputed from bit overlap classes; total equals the standard-coordinate table of section 7k
+ ellis-four	No comparison reads a route; the four places and six edges are exactly three charge planes and firing makes all 63 meanings (252 items); with this start a loop is neither, so the place and the place with its loops have one meaning; a net of P places needs P - 1 planes	checks/EllisPlanes.lean (Mathlib), EllisFour.lean, EllisWorld.lean (core); checks/ellis/obl/eleventh/ (Ellis session)	Lean rechecked; gen_world.sh rerun; obelisk-lang run 16 judgments	P - 1 planes read by hand; 'directions' is a reading; disputed: whether step 87's 32 places are other starts
+ step-89	A repeat adds nothing covers or force can see under any kept reading that does not read when: F15/F16 are over sets of cases; an entry adds nothing iff it has a twin (adds_nothing_iff_twin); a repeat never changes the state (F21/F22); keeping construction (F13) still tells [[a,b],b] apart; a correction is new in the state	checks/CopyUnseen.lean; chain-obl/89_a_copy_is_unseen.obl; checks/lincoln/repeat.obl, toomuch.obl; WhatMakesItNew.lean (Maldacena, lands with its push)	Lean and obl, checked here	premise: what is asked is a function of the item, not of its place; a law that counts items or chooses by symmetry can tell A from B (supplied)
++step-90	What the start fixes is which constructions are present: a record that keeps constructions (F13, decision 2) and reads nothing the law leaves open (order, repeats) is exactly that; things compose at a port, events do not; copies change none of 7,914 .obl verdicts	checks/WhatIsCounted.lean; checks/obl/28a_how_often_is_not_fixed.obl, 28b_two_parts_and_a_port.obl; checks/CopyTest.py	Lean core; obelisk-lang run 20 judgments; copy test on 129 files, control changes 982	law reads the pair only; no rounds supplied; .obl on the stand-in core
+diff --git a/framework-20261223/checks/CopyTest.log b/framework-20261223/checks/CopyTest.log
+new file mode 100644
+index 00000000..d3f00ed0
+--- /dev/null
++++ b/framework-20261223/checks/CopyTest.log
+@@ -0,0 +1,30 @@
++first files 21 verdicts unchanged 479 {'build': 28, 'compile': 7, 'covers': 272, 'force': 160, 'reuse': 12}
++twice files 21 verdicts unchanged 479 {'build': 28, 'compile': 7, 'covers': 272, 'force': 160, 'reuse': 12}
++changed by a copy 0 []
++control, not a copy: files 21 verdicts changed 20
++left out {'no written list of cases': 3}
++first files 20 verdicts unchanged 1117 {'build': 503, 'compile': 55, 'covers': 117, 'derive': 1, 'force': 163, 'reuse': 278}
++twice files 20 verdicts unchanged 1117 {'build': 503, 'compile': 55, 'covers': 117, 'derive': 1, 'force': 163, 'reuse': 278}
++changed by a copy 0 []
++control, not a copy: files 20 verdicts changed 182
++left out {'no written list of cases': 2, 'the file itself is not for obelisk-lang run': 2}
++first files 20 verdicts unchanged 454 {'compile': 7, 'covers': 112, 'derive': 4, 'force': 177, 'reuse': 19, 'reversible': 135}
++twice files 20 verdicts unchanged 454 {'compile': 7, 'covers': 112, 'derive': 4, 'force': 177, 'reuse': 19, 'reversible': 135}
++changed by a copy 0 []
++control, not a copy: files 20 verdicts changed 41
++left out {'no written list of cases': 3, 'the file itself is not for obelisk-lang run': 1}
++first files 23 verdicts unchanged 481 {'build': 4, 'covers': 148, 'force': 329}
++twice files 23 verdicts unchanged 481 {'build': 4, 'covers': 148, 'force': 329}
++changed by a copy 0 []
++control, not a copy: files 23 verdicts changed 45
++left out {'first: error': 1, 'twice: error': 1, 'control: error': 1}
++first files 23 verdicts unchanged 626 {'build': 7, 'compile': 2, 'covers': 287, 'force': 325, 'reuse': 5}
++twice files 23 verdicts unchanged 626 {'build': 7, 'compile': 2, 'covers': 287, 'force': 325, 'reuse': 5}
++changed by a copy 0 []
++control, not a copy: files 23 verdicts changed 16
++left out {'no written list of cases': 1}
++first files 22 verdicts unchanged 4757 {'build': 24, 'covers': 2429, 'derive': 2176, 'force': 128}
++twice files 22 verdicts unchanged 4757 {'build': 24, 'covers': 2429, 'derive': 2176, 'force': 128}
++changed by a copy 0 []
++control, not a copy: files 22 verdicts changed 678
++left out {'no written list of cases': 2}
+diff --git a/framework-20261223/checks/CopyTest.py b/framework-20261223/checks/CopyTest.py
+new file mode 100644
+index 00000000..0b9d44fc
+--- /dev/null
++++ b/framework-20261223/checks/CopyTest.py
+@@ -0,0 +1,67 @@
++"""Can a judgment of .obl see a copy? Agent-written, Dec 28, 2026. Usage: python3 -I CopyTest.py OBELISK-LANG [part of parts]
++Takes every .obl file of the chain and the checks that lists its cases. Repeats entries of every list of cases, and of every written-out read on
++those cases, at the same places. Runs both and compares every verdict. Two ways: the first entry once more, and the whole list twice.
++Then a control: the first entry once more, but with every written-out read of it flipped, so it is not a copy. That must change some verdicts.
++Exits 1 if a copy changes any verdict, or if the control changes none. Files whose lists would pass the language's limit are counted and left out."""
++import sys,re,json,subprocess,tempfile,os,glob
++from concurrent.futures import ThreadPoolExecutor
++from collections import Counter
++B=sys.argv[1]; here=os.path.dirname(os.path.abspath(__file__)); root=os.path.dirname(here)
++files=sorted(glob.glob(root+'/chain-obl/*.obl')+glob.glob(here+'/obl/*.obl')+glob.glob(here+'/ellis/obl/**/*.obl',recursive=True)+glob.glob(here+'/turok/obl/*.obl'))
++part,parts=(int(sys.argv[2]),int(sys.argv[3])) if len(sys.argv)>3 else (0,1)
++def items(s):
++    out=[];d=0;cur=''
++    for ch in s:
++        if ch in '([': d+=1
++        if ch in ')]': d-=1
++        if ch==',' and d==0: out.append(cur.strip());cur=''
++        else: cur+=ch
++    return out+[cur.strip()] if cur.strip() else out
++LIST=re.compile(r'^(\s*(?:case|read)\b(?:\s+\w+\s*=)?\s*)\[(.*)\](\s*(?:#.*)?)$')
++def change(text,how):
++    n=0;out=[]
++    # a case that is only a name (nothing defines it) may be listed once; the language refuses it twice, so its copy gets a new name
++    known=set(re.findall(r'^\s*(\w+)\s*=',text,re.M))|set(re.findall(r'\w+',' '.join(re.findall(r'^\s*port\s*\[(.*?)\]',text,re.M|re.S))))
++    def copy(line,x): return x+'_copy' if line.lstrip().startswith('case') and re.fullmatch(r'[A-Za-z_]\w*',x) and x not in known else x
++    for l in text.split('\n'):
++        m=LIST.match(l)
++        if m and not l.lstrip().startswith('#'):
++            L=items(m.group(2)); C=[copy(l,x) for x in L]; L=L+([{'0':'1','1':'0'}.get(x,x) for x in C[:1]] if how=='control' else C[:1] if how=='first' else C); l=m.group(1)+'['+', '.join(L)+']'+m.group(3); n+=1
++        out.append(l)
++    return '\n'.join(out),n
++def run(text):
++    with tempfile.NamedTemporaryFile('w',suffix='.obl',delete=False) as f: f.write(text)
++    try:
++        r=subprocess.run([B,'run',f.name],capture_output=True,text=True,timeout=50)
++    except subprocess.TimeoutExpired: return ('timeout',)
++    finally: os.unlink(f.name)
++    try: J=json.loads(r.stdout)['result']['judgments']
++    except Exception: return ('error',(r.stdout+r.stderr)[:160])
++    return [(j['head'],j['mode'],j['satisfied'],j['verdict'],(j.get('evidence') or {}).get('status') if isinstance(j.get('evidence'),dict) else None) for j in J]
++def one(f):
++    t=open(f,encoding='utf8').read(); base=None; res=[]
++    for how in('first','twice','control'):
++        u,n=change(t,how)
++        if not n: return f,None
++        base=base or run(t)
++        if isinstance(base,tuple): return f,'unrun'
++        res.append((how,base,run(u)))
++    return f,res
++seen=Counter();same=Counter();bad=[];moved=0;left=Counter();why=Counter()
++with ThreadPoolExecutor(4) as ex:
++    for f,res in ex.map(one,files[part::parts]):
++        if res is None: left['no written list of cases']+=1; continue
++        if res=='unrun': left['the file itself is not for obelisk-lang run']+=1; continue
++        for how,a,b in res:
++            if isinstance(a,tuple) or isinstance(b,tuple):
++                w=b if isinstance(b,tuple) else a; left[how+': '+w[0]]+=1; why[(how,re.sub(r'\d+','N',w[1] if len(w)>1 else '')[:110])]+=1; continue
++            seen[how]+=1
++            if how=='control': moved+=sum(x!=y for x,y in zip(a,b)); continue
++            if len(a)!=len(b): bad.append((os.path.basename(f),how,'length')); continue
++            for x,y in zip(a,b):
++                if x==y: same[(how,x[0])]+=1
++                else: bad.append((os.path.basename(f),how,x,y))
++for how in('first','twice'): print(how,'files',seen[how],'verdicts unchanged',sum(v for (h,_),v in same.items() if h==how),dict(sorted((k,v) for (h,k),v in same.items() if h==how)))
++print('changed by a copy',len(bad),bad[:4]); print('control, not a copy: files',seen['control'],'verdicts changed',moved); print('left out',dict(left))
++if '-v' in sys.argv: [print(v,k) for k,v in why.most_common(8)]
++sys.exit(1 if bad or not moved else 0)
+diff --git a/framework-20261223/checks/WhatIsCounted.lean b/framework-20261223/checks/WhatIsCounted.lean
+new file mode 100644
+index 00000000..898bced1
+--- /dev/null
++++ b/framework-20261223/checks/WhatIsCounted.lean
+@@ -0,0 +1,222 @@
++/-! # What does the start fix: events, things or meanings? Lean 4.15.0, core only. Agent-written, Dec 28, 2026.
++The question of CHAIN step 85, run as the algorithm. A trace is a list of acts (F20). An act (u, v) makes the item [u, v] (F13), and items are
++kept (step 83). An act may be performed when u and v are present and the law allows the pair; the law reads the pair only (steps 51, 52).
++The law does not say which act is next, or whether an act is done again: that is D7's A2, and nothing in the bare register supplies it. -/
++namespace WhatIsCounted
++inductive Item where
++  | start (i : Nat) : Item
++  | made (u v : Item) : Item
++deriving DecidableEq
++abbrev Act := Item × Item
++/-- present after the trace h, from the start S -/
++def present (S : Nat → Prop) (h : List Act) : Item → Prop
++  | .start i => S i
++  | .made u v => (u, v) ∈ h
++def ready (S : Nat → Prop) (ok : Act → Prop) (h : List Act) (p : Act) : Prop := present S h p.1 ∧ present S h p.2 ∧ ok p
++/-- every act of l may be performed when its turn comes, after k -/
++def Runs (S : Nat → Prop) (ok : Act → Prop) (k l : List Act) : Prop := ∀ a p b, l = a ++ p :: b → ready S ok (k ++ a) p
++/-- a run the law allows, from the start -/
++def Allowed (S : Nat → Prop) (ok : Act → Prop) (h : List Act) : Prop := Runs S ok [] h
++/-- **What the law leaves open.** Two acts that may both be performed now can go in either order. An act already done can be done again. -/
++inductive Open (S : Nat → Prop) (ok : Act → Prop) : List Act → List Act → Prop
++  | order (a : List Act) (p q : Act) (t : List Act) : ready S ok a p → ready S ok a q → Open S ok (a ++ p :: q :: t) (a ++ q :: p :: t)
++  | again (a : List Act) (p : Act) (t : List Act) : p ∈ a → Open S ok (a ++ t) (a ++ p :: t)
++  | refl (h : List Act) : Open S ok h h
++  | symm {h k : List Act} : Open S ok h k → Open S ok k h
++  | trans {h k l : List Act} : Open S ok h k → Open S ok k l → Open S ok h l
++variable {S : Nat → Prop} {ok : Act → Prop}
++
++/-! ## The law's freedom changes no thing -/
++theorem open_same_acts {h k : List Act} (o : Open S ok h k) : ∀ p, p ∈ h ↔ p ∈ k := by
++  induction o with
++  | order a p q t _ _ => intro x; simp [or_left_comm]
++  | again a p t m =>
++    intro x; simp only [List.mem_append, List.mem_cons]
++    exact ⟨fun o => o.elim Or.inl fun u => Or.inr (Or.inr u), fun o => o.elim Or.inl fun u => u.elim (fun e => Or.inl (e ▸ m)) Or.inr⟩
++  | refl h => intro x; exact Iff.rfl
++  | symm _ ih => intro x; exact (ih x).symm
++  | trans _ _ i j => intro x; exact (i x).trans (j x)
++
++/-! ## And it can reach everything with the same things -/
++theorem present_mono {h k : List Act} (s : ∀ p, p ∈ h → p ∈ k) (i : Item) (x : present S h i) : present S k i := by
++  cases i with
++  | start i => exact x
++  | made u v => exact s _ x
++theorem ready_mono {h k : List Act} (s : ∀ p, p ∈ h → p ∈ k) {p : Act} (r : ready S ok h p) : ready S ok k p :=
++  ⟨present_mono s _ r.1, present_mono s _ r.2.1, r.2.2⟩
++theorem runs_mono {k k' l : List Act} (s : ∀ p, p ∈ k → p ∈ k') (r : Runs S ok k l) : Runs S ok k' l := by
++  intro a p b e
++  refine ready_mono (fun x m => ?_) (r a p b e)
++  rcases List.mem_append.mp m with m | m
++  · exact List.mem_append.mpr (Or.inl (s x m))
++  · exact List.mem_append.mpr (Or.inr m)
++theorem runs_tail {k l : List Act} {p : Act} (r : Runs S ok k (p :: l)) : Runs S ok (k ++ [p]) l := by
++  intro a q b e
++  have h := r (p :: a) q b (by rw [e]; rfl)
++  simpa using h
++/-- an act that is ready now can be moved in front of a whole run -/
++theorem slide (l : List Act) : ∀ (k t : List Act) (q : Act), Runs S ok k l → ready S ok k q → Open S ok (k ++ l ++ q :: t) (k ++ q :: (l ++ t)) := by
++  induction l with
++  | nil => intro k t q _ _; simpa using Open.refl _
++  | cons p l ih =>
++    intro k t q r h
++    have rp : ready S ok k p := by simpa using r [] p l rfl
++    have one := ih (k ++ [p]) t q (runs_tail r) (ready_mono (fun x m => List.mem_append.mpr (Or.inl m)) h)
++    have two := Open.order (S := S) (ok := ok) k p q (l ++ t) rp h
++    refine Open.trans ?_ two
++    simpa using one
++/-- two runs from the same place can be done in either order -/
++theorem either_first (m : List Act) : ∀ (k l : List Act), Runs S ok k l → Runs S ok k m → Open S ok (k ++ l ++ m) (k ++ m ++ l) := by
++  induction m with
++  | nil => intro k l _ _; simpa using Open.refl _
++  | cons q m ih =>
++    intro k l rl rm
++    have rq : ready S ok k q := by simpa using rm [] q m rfl
++    have one := slide l k m q rl rq
++    have two := ih (k ++ [q]) l (runs_mono (fun x h => List.mem_append.mpr (Or.inl h)) rl) (runs_tail rm)
++    refine Open.trans one ?_
++    simpa using two
++/-- acts already done can be done again, all of them -/
++theorem all_again (m : List Act) : ∀ h : List Act, (∀ p, p ∈ m → p ∈ h) → Open S ok h (h ++ m) := by
++  induction m with
++  | nil => intro h _; simpa using Open.refl _
++  | cons p m ih =>
++    intro h s
++    have one := Open.again (S := S) (ok := ok) h p [] (s p (List.mem_cons_self _ _))
++    have two := ih (h ++ [p]) (fun x mx => List.mem_append.mpr (Or.inl (s x (List.mem_cons_of_mem _ mx))))
++    refine Open.trans ?_ (Open.trans one ?_)
++    · simpa using Open.refl _
++    · simpa using two
++/-- **1. Two allowed runs with the same acts differ only by what the law leaves open:** the order, and how often. -/
++theorem same_things_only_open {h k : List Act} (rh : Allowed S ok h) (rk : Allowed S ok k) (s : ∀ p, p ∈ h ↔ p ∈ k) : Open S ok h k := by
++  have a := all_again (S := S) (ok := ok) k h fun p m => (s p).mpr m
++  have b := either_first (S := S) (ok := ok) k [] h rh rk
++  have c := all_again (S := S) (ok := ok) h k fun p m => (s p).mp m
++  exact Open.trans a (Open.trans (by simpa using b) (Open.symm c))
++/-- the same acts, said by what is present -/
++theorem acts_iff_present (h k : List Act) : (∀ p, p ∈ h ↔ p ∈ k) ↔ ∀ i, present S h i ↔ present S k i := by
++  constructor
++  · intro s i; cases i with
++    | start i => exact Iff.rfl
++    | made u v => exact s (u, v)
++  · intro s p; exact s (.made p.1 p.2)
++
++/-! ## What is called open is really allowed -/
++theorem ready_congr {h k : List Act} (s : ∀ p, p ∈ h ↔ p ∈ k) (p : Act) : ready S ok h p ↔ ready S ok k p :=
++  ⟨ready_mono fun x => (s x).mp, ready_mono fun x => (s x).mpr⟩
++theorem runs_congr {k k' : List Act} (s : ∀ p, p ∈ k ↔ p ∈ k') (l : List Act) : Runs S ok k l ↔ Runs S ok k' l :=
++  ⟨runs_mono fun x => (s x).mp, runs_mono fun x => (s x).mpr⟩
++theorem runs_cons (k l : List Act) (p : Act) : Runs S ok k (p :: l) ↔ ready S ok k p ∧ Runs S ok (k ++ [p]) l := by
++  constructor
++  · intro r; exact ⟨by simpa using r [] p l rfl, runs_tail r⟩
++  · rintro ⟨h, r⟩ a q b e
++    cases a with
++    | nil => simp only [List.nil_append, List.cons.injEq] at e; rw [← e.1]; simpa using h
++    | cons x a =>
++      simp only [List.cons_append, List.cons.injEq] at e
++      have g := r a q b e.2; rw [← e.1]; simpa using g
++theorem runs_append (l : List Act) : ∀ k m : List Act, Runs S ok k (l ++ m) ↔ Runs S ok k l ∧ Runs S ok (k ++ l) m := by
++  induction l with
++  | nil => intro k m; simp only [List.nil_append, List.append_nil]; exact ⟨fun r => ⟨fun a p b e => by simp at e, r⟩, fun r => r.2⟩
++  | cons p l ih => intro k m; rw [List.cons_append, runs_cons, runs_cons, ih]; simp [and_assoc]
++/-- every move that `Open` makes turns an allowed run into an allowed run -/
++theorem open_is_allowed {h k : List Act} (o : Open S ok h k) : Allowed S ok h ↔ Allowed S ok k := by
++  unfold Allowed
++  induction o with
++  | order a p q t rp rq =>
++    rw [runs_append, runs_append, runs_cons, runs_cons, runs_cons, runs_cons]
++    simp only [List.nil_append]
++    have g : ∀ (x : Act) {y : Act}, ready S ok a y → ready S ok (a ++ [x]) y :=
++      fun x y r => ready_mono (fun z m => List.mem_append.mpr (Or.inl m)) r
++    have c := runs_congr (S := S) (ok := ok) (k := a ++ [p] ++ [q]) (k' := a ++ [q] ++ [p]) (fun x => by simp [or_comm, or_left_comm]) t
++    exact ⟨fun r => ⟨r.1, rq, g q rp, c.mp r.2.2.2⟩, fun r => ⟨r.1, rp, g p rq, c.mpr r.2.2.2⟩⟩
++  | again a p t m =>
++    rw [runs_append, runs_append, runs_cons]; simp only [List.nil_append]
++    have c := runs_congr (S := S) (ok := ok) (k := a) (k' := a ++ [p]) (fun x => by simp; intro e; exact e ▸ m) t
++    refine ⟨fun r => ⟨r.1, ?_, c.mp r.2⟩, fun r => ⟨r.1, c.mpr r.2.2⟩⟩
++    obtain ⟨b, d, e⟩ := List.append_of_mem m
++    exact ready_mono (fun x mx => by rw [e]; exact List.mem_append.mpr (Or.inl (by simpa using mx))) (r.1 b p d e)
++  | refl h => exact Iff.rfl
++  | symm _ ih => exact ih.symm
++  | trans _ _ i j => exact i.trans j
++
++/-! ## The answer. A record R is any function of the run. -/
++/-- R reads nothing that the law leaves open -/
++def ReadsNoChoice (S : Nat → Prop) (ok : Act → Prop) (R : List Act → α) : Prop := ∀ h k, Open S ok h k → R h = R k
++/-- R tells apart runs that hold different constructions (F13, decision 2) -/
++def KeepsThings (S : Nat → Prop) (ok : Act → Prop) (R : List Act → α) : Prop :=
++  ∀ h k, Allowed S ok h → Allowed S ok k → R h = R k → ∀ i, present S h i ↔ present S k i
++/-- **2. Forced.** A record that keeps every construction and reads nothing that the law leaves open says exactly which constructions are present.
++No more, so not how often; and no less, so not only which meanings. -/
++theorem forced (R : List Act → α) (keep : KeepsThings S ok R) (free : ReadsNoChoice S ok R) (h k : List Act)
++    (rh : Allowed S ok h) (rk : Allowed S ok k) : R h = R k ↔ ∀ i, present S h i ↔ present S k i :=
++  ⟨keep h k rh rk, fun s => free h k (same_things_only_open rh rk ((acts_iff_present h k).mpr s))⟩
++/-- there is such a record: the list of what is present, as a yes or no for each construction -/
++theorem there_is_one : KeepsThings S ok (fun h => present S h) ∧ ReadsNoChoice S ok (fun h => present S h) :=
++  ⟨fun _ _ _ _ e i => by have := congrFun e i; exact Iff.of_eq this,
++   fun h k o => funext fun i => propext ((acts_iff_present h k).mp (open_same_acts o) i)⟩
++/-- **3. So any answer the start and the law fix is an answer about things:** it is the same on two allowed runs with the same constructions. -/
++theorem fixed_is_about_things (A : List Act → α) (free : ReadsNoChoice S ok A) (h k : List Act) (rh : Allowed S ok h) (rk : Allowed S ok k)
++    (s : ∀ i, present S h i ↔ present S k i) : A h = A k := free h k (same_things_only_open rh rk ((acts_iff_present h k).mpr s))
++/-- **4. A count of events is not one:** once anything has happened, the law allows a run with the same things and one event more. -/
++theorem events_read_a_choice (p : Act) (h : List Act) (m : p ∈ h) : Open S ok h (h ++ [p]) ∧ (h ++ [p]).length ≠ h.length := by
++  refine ⟨by simpa using Open.again (S := S) (ok := ok) h p [] m, by simp⟩
++
++/-! ## Each premise removed -/
++theorem no_longer {h : List Act} : ∀ {k : List Act}, h.Nodup → (∀ p, p ∈ h → p ∈ k) → h.length ≤ k.length := by
++  induction h with
++  | nil => intro k _ _; exact Nat.zero_le _
++  | cons p h ih =>
++    intro k n s
++    have pk := s p (List.mem_cons_self _ _)
++    have np := List.nodup_cons.mp n
++    have g := ih (k := k.erase p) np.2 fun x m => (List.mem_erase_of_ne (by intro e; subst e; exact np.1 m)).mpr (s x (List.mem_cons_of_mem _ m))
++    have e := List.length_erase_of_mem pk
++    have pos : 0 < k.length := List.length_pos_of_mem pk
++    simp only [List.length_cons]; omega
++/-- **If the law may remember and never repeats a pair, counting events is counting things.** So the answer is the same. -/
++theorem if_never_again {h k : List Act} (nh : h.Nodup) (nk : k.Nodup) (s : ∀ p, p ∈ h ↔ p ∈ k) : h.length = k.length :=
++  Nat.le_antisymm (no_longer nh fun p => (s p).mp) (no_longer nk fun p => (s p).mpr)
++/-- **If constructions need not be kept** (F13 and decision 2 removed), a coarser record also reads no choice: which meanings are present. So the
++floor comes from that premise. `mean` is any meaning of items. -/
++theorem without_keeping (mean : Item → μ) : ReadsNoChoice S ok fun h => fun m => ∃ i, present S h i ∧ mean i = m := by
++  intro h k o
++  funext m
++  have s := (acts_iff_present (S := S) h k).mp (open_same_acts o)
++  exact propext ⟨fun ⟨i, a, b⟩ => ⟨i, (s i).mp a, b⟩, fun ⟨i, a, b⟩ => ⟨i, (s i).mpr a, b⟩⟩
++
++/-! ## Again after composition: two parts joined. An event of the whole is seen by the first part, by the second, or, at a shared port, by both. -/
++structure Event where
++  act : Act
++  first : Bool
++  second : Bool
++def seenBy (f : Event → Bool) (w : List Event) : List Act := (w.filter f).map (·.act)
++/-- **5. Things compose:** what is present in the whole is what is present in one part or the other. -/
++theorem things_compose (w : List Event) (all : ∀ e, e ∈ w → e.first = true ∨ e.second = true) (i : Item) :
++    present S (w.map (·.act)) i ↔ present S (seenBy (·.first) w) i ∨ present S (seenBy (·.second) w) i := by
++  cases i with
++  | start i => exact ⟨Or.inl, fun o => o.elim id id⟩
++  | made u v =>
++    simp only [present, seenBy, List.mem_map, List.mem_filter]
++    constructor
++    · rintro ⟨e, m, h⟩
++      rcases all e m with f | f
++      · exact Or.inl ⟨e, ⟨m, f⟩, h⟩
++      · exact Or.inr ⟨e, ⟨m, f⟩, h⟩
++    · rintro (⟨e, ⟨m, _⟩, h⟩ | ⟨e, ⟨m, _⟩, h⟩) <;> exact ⟨e, m, h⟩
++/-- **6. Events do not:** one act at the shared port, or one act in each part. Each part sees the same; the wholes have one event and two. -/
++theorem events_do_not_compose (p : Act) : let one := [Event.mk p true true]; let two := [Event.mk p true false, Event.mk p false true]
++    seenBy (·.first) one = seenBy (·.first) two ∧ seenBy (·.second) one = seenBy (·.second) two ∧ one.length ≠ two.length :=
++  ⟨rfl, rfl, by simp⟩
++end WhatIsCounted
++#print axioms WhatIsCounted.open_same_acts
++#print axioms WhatIsCounted.same_things_only_open
++#print axioms WhatIsCounted.open_is_allowed
++#print axioms WhatIsCounted.forced
++#print axioms WhatIsCounted.there_is_one
++#print axioms WhatIsCounted.if_never_again
++#print axioms WhatIsCounted.without_keeping
++#print axioms WhatIsCounted.fixed_is_about_things
++#print axioms WhatIsCounted.events_read_a_choice
++#print axioms WhatIsCounted.things_compose
++#print axioms WhatIsCounted.events_do_not_compose
+diff --git a/framework-20261223/checks/WhatIsCounted.log b/framework-20261223/checks/WhatIsCounted.log
+new file mode 100644
+index 00000000..f41c3a84
+--- /dev/null
++++ b/framework-20261223/checks/WhatIsCounted.log
+@@ -0,0 +1,11 @@
++'WhatIsCounted.open_same_acts' depends on axioms: [propext]
++'WhatIsCounted.same_things_only_open' depends on axioms: [propext]
++'WhatIsCounted.open_is_allowed' depends on axioms: [propext]
++'WhatIsCounted.forced' depends on axioms: [propext]
++'WhatIsCounted.there_is_one' depends on axioms: [propext, Quot.sound]
++'WhatIsCounted.if_never_again' depends on axioms: [propext, Classical.choice, Quot.sound]
++'WhatIsCounted.without_keeping' depends on axioms: [propext, Quot.sound]
++'WhatIsCounted.fixed_is_about_things' depends on axioms: [propext]
++'WhatIsCounted.events_read_a_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
++'WhatIsCounted.things_compose' depends on axioms: [propext, Quot.sound]
++'WhatIsCounted.events_do_not_compose' depends on axioms: [propext]
+diff --git a/framework-20261223/checks/obl/28a_how_often_is_not_fixed.obl b/framework-20261223/checks/obl/28a_how_often_is_not_fixed.obl
+new file mode 100644
+index 00000000..710d43f8
+--- /dev/null
++++ b/framework-20261223/checks/obl/28a_how_often_is_not_fixed.obl
+@@ -0,0 +1,36 @@
++# Step 90. One x and one y, both kept. Two acts: p = (x, y) and q = (y, x). Cases: the runs with up to three acts, written in order.
++# Things: is [x, y] there, is [y, x] there. Events: how many acts, by twos (n1, n2). Order: which act came first.
++model Runs {
++  case [none, p, q, pp, pq, qp, qq, ppp, ppq, pqp, pqq, qpp, qpq, qqp, qqq]
++}
++read has_p   = [0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0]
++read has_q   = [0, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1]
++read n1      = [0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
++read n2      = [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
++read p_first = [0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]
++# the things present do not say how many events there were, nor which came first
++refute covers([has_p, has_q], n1)
++refute covers([has_p, has_q], n2)
++refute covers([has_p, has_q], p_first)
++# already with one thing there, one act and two acts look the same
++prove force([has_p, has_q], 1, n1, "free")
++# only when nothing has happened are events fixed: no thing, no event
++prove force([has_p, has_q], 0, n1, 0)
++prove force([has_p, has_q], 0, n2, 0)
++# how many things there are is fixed: both there, by one paid change; one of them, for free
++two_things = change(has_p, has_q)
++one_thing = other(has_p, has_q)
++prove covers([has_p, has_q], two_things)
++prove build([has_p, has_q], [two_things], 1)
++refute build([has_p, has_q], [two_things], 0)
++prove build([has_p, has_q], [one_thing], 0)
++# if a pair may never act twice, the count of events is the count of things. once = the five runs with no repeat.
++read once = [1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
++read zero = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
++off1 = change(once, other(n1, one_thing))
++off2 = change(once, other(n2, two_things))
++prove force(zero, 0, off1, 0)
++prove force(zero, 0, off2, 0)
++# and with repeats it is not
++all1 = other(n1, one_thing)
++refute force(zero, 0, all1, 0)
+diff --git a/framework-20261223/checks/obl/28b_two_parts_and_a_port.obl b/framework-20261223/checks/obl/28b_two_parts_and_a_port.obl
+new file mode 100644
+index 00000000..69e467db
+--- /dev/null
++++ b/framework-20261223/checks/obl/28b_two_parts_and_a_port.obl
+@@ -0,0 +1,20 @@
++# Step 90, again after composition. Two parts joined at a port. The act (x, y) happened in neither part, in one, or in both.
++# When both parts saw it, it was one event at the shared port, or one event in each part.
++model Whole {
++  case [neither, first_only, second_only, one_at_port, one_in_each]
++}
++read first    = [0, 1, 0, 1, 1]
++read second   = [0, 0, 1, 1, 1]
++read at_port  = [0, 0, 0, 1, 0]
++read there    = [0, 1, 1, 1, 1]
++read twice    = [0, 0, 0, 0, 1]
++# things compose: whether [x, y] is there in the whole follows from the two parts
++prove covers([first, second], there)
++prove build([first, second], [there], 1)
++# events do not: the same two parts, one event or two
++refute covers([first, second], twice)
++prove force([first, second], 3, twice, "free")
++# least repair: one bit, whether it was the same event at the port
++prove covers([first, second, at_port], twice)
++prove build([first, second, at_port], [twice], 1)
++refute build([first, second, at_port], [twice], 0)
+diff --git a/framework-20261223/checks/obl/README.md b/framework-20261223/checks/obl/README.md
+index 806ec158..9e6852be 100644
+--- a/framework-20261223/checks/obl/README.md
++++ b/framework-20261223/checks/obl/README.md
+@@ -32,6 +32,7 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
+ | `25a_row_a_sum_left_out.obl`, `25b_row_copies_refused.obl`, `25c_row_all_made.obl` | Step 81 with two pairs (added Dec 27): the same 231 judgments under three laws. The verdicts are the same when copies are refused (34 things) and when every comparison is made (58 things); 6 change when a sum is left out | 693 |
+ | `26_same_firing_twice.obl` | Step 85 (added Dec 28): the language takes the same firing under two names, and a list with both has four entries, not three. No comparison tells the two apart. 3 judgments; a planted false one is rejected. |
+ | `27_a_repeat_is_an_event.obl` | Step 85 (added Dec 28): one x and one y, each of the two comparisons made 0 to 3 times. Which comparisons were made settles the number of things that mean x + y, and no part of the number of events | 15 |
++| `28a_how_often_is_not_fixed.obl`, `28b_two_parts_and_a_port.obl` | Step 90 (added Dec 28): the things present do not say how many acts there were or which came first; two parts joined at a port say what is present in the whole but not how many events there were, and one bit repairs it. 20 judgments; each one flipped is rejected. |
+ 
+ ## What I could not write in .obl, and why
+ 
+diff --git a/framework-20261223/checks/obl/receipts/28a_how_often_is_not_fixed.json b/framework-20261223/checks/obl/receipts/28a_how_often_is_not_fixed.json
+new file mode 100644
+index 00000000..0802c139
+--- /dev/null
++++ b/framework-20261223/checks/obl/receipts/28a_how_often_is_not_fixed.json
+@@ -0,0 +1 @@
++{"kind":"obelisk-lang","request":{"model":"Runs","source_sha256":"d50ac5361a3eacf09b8c09d7bd3384e2c876cd2cee819c48e267a473d9f0b223"},"result":{"all_satisfied":true,"derived_hyperedges":{},"judgments":[{"evidence":{"answers":[1,0],"collision":[1,3],"shared_record":1,"status":"collision","supplement_labels":2},"goal":"covers(domain=15)","head":"covers","index":0,"mode":"refute","satisfied":true,"verdict":"refuted"},{"evidence":{"answers":[0,1],"collision":[1,3],"shared_record":1,"status":"collision","supplement_labels":2},"goal":"covers(domain=15)","head":"covers","index":1,"mode":"refute","satisfied":true,"verdict":"refuted"},{"evidence":{"answers":[1,0],"collision":[4,5],"shared_record":3,"status":"collision","supplement_labels":2},"goal":"covers(domain=15)","head":"covers","index":2,"mode":"refute","satisfied":true,"verdict":"refuted"},{"evidence":{"least_false":3,"least_true":1,"status":"free"},"goal":"force(fibre=1, domain=15)","head":"force","index":3,"mode":"prove","satisfied":true,"verdict":"proved"},{"evidence":{"least_witness":0,"status":"forced","value":false},"goal":"force(fibre=0, domain=15)","head":"force","index":4,"mode":"prove","satisfied":true,"verdict":"proved"},{"evidence":{"least_witness":0,"status":"forced","value":false},"goal":"force(fibre=0, domain=15)","head":"force","index":5,"mode":"prove","satisfied":true,"verdict":"proved"},{"evidence":{"attained_classes":4,"decoder":[[0,0],[1,0],[2,0],[3,1]],"status":"determined"},"goal":"covers(domain=15)","head":"covers","index":6,"mode":"prove","satisfied":true,"verdict":"proved"},{"evidence":{"budget":1,"gates_used":1,"status":"synthesized"},"goal":"build(|V|=2, |T|=1, budget=1)","head":"build","index":7,"mode":"prove","satisfied":true,"verdict":"proved"},{"evidence":{"cancellation_subset":[0,1,2,4],"reason":"cancellation_obstruction"},"goal":"build(|V|=2, |T|=1, budget=0)","head":"build","index":8,"mode":"refute","satisfied":true,"verdict":"refuted"},{"evidence":{"budget":0,"gates_used":0,"status":"synthesized"},"goal":"build(|V|=2, |T|=1, budget=0)","head":"build","index":9,"mode":"prove","satisfied":true,"verdict":"proved"},{"evidence":{"least_witness":0,"status":"forced","value":false},"goal":"force(fibre=0, domain=15)","head":"force","index":10,"mode":"prove","satisfied":true,"verdict":"proved"},{"evidence":{"least_witness":0,"status":"forced","value":false},"goal":"force(fibre=0, domain=15)","head":"force","index":11,"mode":"prove","satisfied":true,"verdict":"proved"},{"evidence":{"least_false":0,"least_true":3,"status":"free"},"goal":"force(fibre=0, domain=15)","head":"force","index":12,"mode":"refute","satisfied":true,"verdict":"refuted"}],"model":"Runs","occurrences":{"by_symbol":{"all1":1,"has_p":12,"has_q":12,"n1":5,"n2":3,"off1":1,"off2":1,"once":2,"one_thing":3,"p_first":1,"two_things":4,"zero":3},"total_leaf_occurrences":48},"space":{"cases":15,"ports":0},"values":{"all1":[0,0,0,1,0,0,1,0,1,1,1,1,1,1,0],"has_p":[0,1,0,1,1,1,0,1,1,1,1,1,1,1,0],"has_q":[0,0,1,0,1,1,1,0,1,1,1,1,1,1,1],"n1":[0,1,1,0,0,0,0,1,1,1,1,1,1,1,1],"n2":[0,0,0,1,1,1,1,1,1,1,1,1,1,1,1],"off1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"off2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"once":[1,1,1,0,1,1,0,0,0,0,0,0,0,0,0],"one_thing":[0,1,1,1,0,0,1,1,0,0,0,0,0,0,1],"p_first":[0,1,0,1,1,0,0,1,1,1,1,0,0,0,0],"two_things":[0,0,0,0,1,1,0,0,1,1,1,1,1,1,0],"zero":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}}}
+diff --git a/framework-20261223/checks/obl/receipts/28b_two_parts_and_a_port.json b/framework-20261223/checks/obl/receipts/28b_two_parts_and_a_port.json
+new file mode 100644
+index 00000000..74de33cd
+--- /dev/null
++++ b/framework-20261223/checks/obl/receipts/28b_two_parts_and_a_port.json
+@@ -0,0 +1 @@
++{"kind":"obelisk-lang","request":{"model":"Whole","source_sha256":"70d2c89513a1af44065eb8e4f7a317b87cf1113bfef3dcc9288047846ceabec9"},"result":{"all_satisfied":true,"derived_hyperedges":{},"judgments":[{"evidence":{"attained_classes":4,"decoder":[[0,0],[1,1],[2,1],[3,1]],"status":"determined"},"goal":"covers(domain=5)","head":"covers","index":0,"mode":"prove","satisfied":true,"verdict":"proved"},{"evidence":{"budget":1,"gates_used":1,"status":"synthesized"},"goal":"build(|V|=2, |T|=1, budget=1)","head":"build","index":1,"mode":"prove","satisfied":true,"verdict":"proved"},{"evidence":{"answers":[0,1],"collision":[3,4],"shared_record":3,"status":"collision","supplement_labels":2},"goal":"covers(domain=5)","head":"covers","index":2,"mode":"refute","satisfied":true,"verdict":"refuted"},{"evidence":{"least_false":3,"least_true":4,"status":"free"},"goal":"force(fibre=3, domain=5)","head":"force","index":3,"mode":"prove","satisfied":true,"verdict":"proved"},{"evidence":{"attained_classes":5,"decoder":[[0,0],[1,0],[2,0],[3,0],[4,1]],"status":"determined"},"goal":"covers(domain=5)","head":"covers","index":4,"mode":"prove","satisfied":true,"verdict":"proved"},{"evidence":{"budget":1,"gates_used":1,"status":"synthesized"},"goal":"build(|V|=3, |T|=1, budget=1)","head":"build","index":5,"mode":"prove","satisfied":true,"verdict":"proved"},{"evidence":{"cancellation_subset":[0,1,2,4],"reason":"cancellation_obstruction"},"goal":"build(|V|=3, |T|=1, budget=0)","head":"build","index":6,"mode":"refute","satisfied":true,"verdict":"refuted"}],"model":"Whole","occurrences":{"by_symbol":{"at_port":3,"first":7,"second":7,"there":2,"twice":5},"total_leaf_occurrences":24},"space":{"cases":5,"ports":0},"values":{"at_port":[0,0,0,1,0],"first":[0,1,0,1,1],"second":[0,0,1,1,1],"there":[0,1,1,1,1],"twice":[0,0,0,0,1]}}}
+diff --git a/framework-20261223/tools/run_all.sh b/framework-20261223/tools/run_all.sh
+index 72cc0146..db00c17b 100755
+--- a/framework-20261223/tools/run_all.sh
++++ b/framework-20261223/tools/run_all.sh
+@@ -14,7 +14,7 @@ report() { if [ "$2" = 0 ]; then echo "PASS  $1"; else echo "FAIL  $1 ($3)"; fai
+ 
+ # 1. Lean 4.15.0 core files (finite checks and core proofs)
+ for f in Chain Cone Gamma Wiring Cycle Geometry Reduce Dynamics Physics LangId CommGauge GenProbTime \
+-         Firing Candidates Fpolicy Core Extension DynamicsKernel GenProbTimeKernel ReduceKernel WiringCert CostCert SensorCert SignSquare Lincoln Five StartFixesPairs ConstantAfterStep StartFixesWeights Pairs Ledger Threes Sums Particle WitnessIsRecord Copies Net BareCore SmallCodes Cuts CellsCount MenuWords PoolCode Joint Keeper69 Drift73 Moves FourCells Levels Growth Together LawReads LawFork EllisForced TraceReading BothLaws LookIsFire Break81 NoQueryTells WhatIsLeftOut RepeatIsAnEvent EllisJoin EllisCube EllisOwnI EllisCubeLaw EllisCubeSwitch EllisCubeStarts EllisUnrolled FiringAdds KeepOrReplace Once CopyUnseen lincoln/ForcedOrAgain Once TwoCover EllisTwos EllisFours EllisStep EllisSheet EllisKept EllisFour EllisWorld SignBit TwiceTurn OrderIsTheSign WhatFiringMakes Disclosures UnchangedReading SeveralPlanes TwoPlaneProfiles LeftOverPlane OneTurnOneMember BringingOneIn NoRulePicksIt EveryChargedIsMade FullSilentSets SameFrame AnyPattern Ports; do
++         Firing Candidates Fpolicy Core Extension DynamicsKernel GenProbTimeKernel ReduceKernel WiringCert CostCert SensorCert SignSquare Lincoln Five StartFixesPairs ConstantAfterStep StartFixesWeights Pairs Ledger Threes Sums Particle WitnessIsRecord Copies Net BareCore SmallCodes Cuts CellsCount MenuWords PoolCode Joint Keeper69 Drift73 Moves FourCells Levels Growth Together LawReads LawFork EllisForced TraceReading BothLaws LookIsFire Break81 NoQueryTells WhatIsLeftOut RepeatIsAnEvent EllisJoin EllisCube EllisOwnI EllisCubeLaw EllisCubeSwitch EllisCubeStarts EllisUnrolled FiringAdds KeepOrReplace Once CopyUnseen OnceOrAgain WhatIsCounted lincoln/ForcedOrAgain Once TwoCover EllisTwos EllisFours EllisStep EllisSheet EllisKept EllisFour EllisWorld SignBit TwiceTurn OrderIsTheSign WhatFiringMakes Disclosures UnchangedReading SeveralPlanes TwoPlaneProfiles LeftOverPlane OneTurnOneMember BringingOneIn NoRulePicksIt EveryChargedIsMade FullSilentSets SameFrame AnyPattern Ports; do
+   out=$(cd "$FW/checks" && timeout 1200 lean "$f.lean" 2>&1); rc=$?
+   echo "$out" | grep -q "error" && rc=1
+   report "checks/$f.lean" $rc "see output"
+@@ -78,6 +78,10 @@ for f in "$FW"/checks/obl/*.obl "$FW"/chain-obl/*.obl "$FW"/checks/ellis/obl/*.o
+   report "${f#$FW/}" $rc "$(head -c 120 /tmp/obl_err.txt)"
+ done
+ 
++# 4b. copies added to the cases of every .obl file must change no verdict (step 90); a case that is not a copy must change some
++out=$(python3 -I "$FW/checks/CopyTest.py" "$OBL" 2>&1); rc=$?
++report "checks/CopyTest.py" $rc "$(echo "$out" | tail -2 | head -1)"
++
+ # 5. every quote from a local source must match word for word (Drive quotes have no local copy)
+ (cd "$REPO" && python3 -I "$HERE/quote_check.py" "$WORK/extras" | head -1)
+ echo "      (expected: 93 misses as of Dec 28: 91 Drive quotes, one message of Billy's and one withdrawn phrase, both in step 83)"

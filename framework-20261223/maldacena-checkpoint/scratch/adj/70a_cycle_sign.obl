@@ -1,0 +1,19 @@
+# Step 236. The open item of the framework session's primitive-closure audit (83ac3960c): adjacent contacts and cycles.
+# Parents x, y, z all other to each other. Contacts e0 = a0 x + b0 y, e1 = a1 y + b1 z, e2 = a2 x + b2 z. A case is one of the 64 choices of the six signs (p = +1, m = -1).
+# W1 = e0 e1 e0 e2 and W2 = e2 e0 e1 e0: the same calls, in two orders. same_action: they have the same signed action on x, y, z (true in every case).
+# comparisons: the parents' comparisons (all other; the same in every case). hol_minus: the product of -a b over the three contacts is -1. lam_minus: W1 = -W2.
+# Lean: checks/CycleSign.lean. Scan: checks/CycleSignScan.py. The number in a judgment is the group of cases that read alike, numbered as they first come up.
+model Signs {
+  case [spppppp, spppppm, sppppmp, sppppmm, spppmpp, spppmpm, spppmmp, spppmmm, sppmppp, sppmppm, sppmpmp, sppmpmm, sppmmpp, sppmmpm, sppmmmp, sppmmmm, spmpppp, spmpppm, spmppmp, spmppmm, spmpmpp, spmpmpm, spmpmmp, spmpmmm, spmmppp, spmmppm, spmmpmp, spmmpmm, spmmmpp, spmmmpm, spmmmmp, spmmmmm, smppppp, smppppm, smpppmp, smpppmm, smppmpp, smppmpm, smppmmp, smppmmm, smpmppp, smpmppm, smpmpmp, smpmpmm, smpmmpp, smpmmpm, smpmmmp, smpmmmm, smmpppp, smmpppm, smmppmp, smmppmm, smmpmpp, smmpmpm, smmpmmp, smmpmmm, smmmppp, smmmppm, smmmpmp, smmmpmm, smmmmpp, smmmmpm, smmmmmp, smmmmmm]
+}
+read comparisons = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read hol_minus = [1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1]
+read lam_minus = [1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1]
+read same_action = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+# the order and the comparisons are the same in every case, and the sign is open both ways
+prove force([comparisons], 0, lam_minus, "free")
+# the holonomy settles it
+prove force([hol_minus], 0, lam_minus, 1)
+prove force([hol_minus], 1, lam_minus, 0)
+# and the two words always have the same signed action
+prove force([comparisons], 0, same_action, 1)

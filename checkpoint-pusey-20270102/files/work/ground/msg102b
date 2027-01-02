@@ -1,0 +1,11 @@
+Step 102 on stronger ground: the start does not say which item is called x
+
+names_may_change (TheRecordHoldsTheSign.lean): swapping the names x and y keeps
+everything the record shows and sends [x, y] to [y, x]. no_name_reads_both
+(WhyTwice.lean): a view closed under that swap that tells the two apart reads
+both. .obl 39c: none of the 16 readers that tells them apart survives the swap.
+"No priority" for a view is no longer assumed. What stays a reading: the
+Blueprint's rule for choosing an act is used for choosing a reader.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7geJjmzCKFq6dAdJNPABd

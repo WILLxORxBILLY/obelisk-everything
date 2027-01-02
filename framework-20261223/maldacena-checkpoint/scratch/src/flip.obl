@@ -1,0 +1,20 @@
+# Step 224. Billy, Dec 31: keep going, all sessions on the three hard problems; in this session: Start it. Point 2: one source, one set of continuations, one bill.
+# The world that two pairs (a1, b1 and a2, b2, silent to each other) and one link a1 + a2 make: all fifteen things. A case is a thing.
+# p1, q1, p2, q2: its answers to a1, b1, a2, b2. in_planes: it is one of the six things the two pairs make alone. plain: p1 + q1 + p2 + q2.
+# two_products: p1 q1 + p2 q2. Lean: checks/CostOfSource.lean. Many starts: checks/CostOfSourceScan.py.
+# The number in a judgment is the group of cases that read alike, numbered as they first come up.
+model Linked {
+  case [t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15]
+}
+read p1 = [0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read q1 = [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read p2 = [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read q2 = [0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read in_planes = [1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
+read plain = [1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0]
+read two_products = [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0]
+# on the six things the pairs make alone, the plain question settles the two products
+prove force([in_planes, plain], 0, two_products, 0)
+prove force([in_planes, plain], 1, two_products, 1)
+# on all fifteen it does not
+prove force([plain], 0, two_products, 1)

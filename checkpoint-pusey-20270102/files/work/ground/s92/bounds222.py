@@ -1,0 +1,11 @@
+c=open('CHAIN.md',encoding='utf8').read()
+def rep(a,b):
+    global c
+    assert c.count(a)==1,(c.count(a),a[:100]); c=c.replace(a,b)
+i=c.index("  - *Result.* The ways to a round cone that steps 214 and 218 left open come to this."); j=c.index(" [Mine: the question for the register",i)
+c=c[:i]+"""  - *Result.* Take whole things or amounts on a net alike in every place, and rules that read meanings only, look at two at a time and reach finitely far. Then three ways to a round cone come to this. An order needs endlessly many kinds of links. A wave of amounts needs a fraction. A wave in a crowd needs a kept direction among things that act on each other. In more directions than one the register has none of the three by itself.
+    - *Ways this list does not cover* (the framework session's review). A reach without end. Places strewn by chance, which are round only if they are strewn over a round world (step 214). Amounts read only in the mean over runs or over regions (step 218, `mean_of_rows`): there each single run runs away. Each of these is supplied too, or steps outside those bounds. That there is no other way I do not claim."""+c[j:]
+rep("And balance at each turner: the law can not ask for that, since it does not see the sides.","And balance at each turner. The law can not ask for that, since it does not see the sides. So balance is a property of the net and not of the rule. On a row each inner place has one neighbour on each side at the start; that is the row's doing, and the row is supplied. (The framework session's review.)")
+rep("    - *An amount for each single thing.*","    - *Two become two.* A rule that makes three of two, with x + y as the third, is the bare register: the point on it above. (With another third it would make what no sum gives, against step 56.)\n    - *Kept in every act.* If only the mean over chance has to be kept, more is possible: that is the mean over runs of step 218.\n    - *An amount for each single thing.*")
+rep("Then things do go on, in four directions along the slants, and the direction is kept.","Then things do go on, in four directions along the slants, and the direction is kept. The four directions come from the four sets and the kinds of places, and both are supplied.")
+open('CHAIN.md','w',encoding='utf8').write(c)

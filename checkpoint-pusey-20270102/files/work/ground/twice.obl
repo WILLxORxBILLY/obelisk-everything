@@ -1,0 +1,12 @@
+model Pair {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+p = produce(a, b)
+q = produce(a, b)
+case one = [a, b, p]
+case two = [a, b, p, q]
+read r1 = compare(a, one)
+read r2 = compare(a, two)
+prove force(r1, 0, r1, 0)
+prove force(r2, 0, r2, 0)

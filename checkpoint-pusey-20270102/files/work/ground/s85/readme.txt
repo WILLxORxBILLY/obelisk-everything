@@ -1,0 +1,1 @@
+| `25_same_firing_twice.obl` | Step 85 (added Dec 28): the language takes the same firing under two names, and a list with both has four entries, not three. No comparison tells the two apart. 3 judgments; a planted false one is rejected. |

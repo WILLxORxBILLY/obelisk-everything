@@ -1,0 +1,36 @@
+def r(s,a,b):
+    assert s.count(a)==1,(s.count(a),a[:110]); return s.replace(a,b)
+c=open('CHAIN.md',encoding='utf8').read()
+new='''- **386. The same in a world that moves. Growth adds its own share: strength times count is 2 turns and the room times the square of the rate of growth. So the strength can be read off how fast the things go apart, if an empty cell holds nothing. A world closed like a ring must move as soon as there is a thing in it.** Step 382 has things at rest only, and ends with: "worlds that are never at rest".
+  - *Admissible.* A plane and time, the law of step 370. Each cell is a piece of flat space and time, and its three things go straight. The bend at a thing is one turn less the angles round its line, measured at right angles to the line.
+  - *Forced: each cell adds what it lacks* (`bends_with_motion`, `strength_with_motion`). If things move, the three angles of a cell need not be half a turn together. All bends together are 2 turns for a ball, 0 for a ring, and on top what each cell lacks of half a turn. So that sum is the strength times the number of all things. [Lean: `checks/Growing.lean`]
+  - *Forced: a ring must move* (`ring_must_move`). If a ring holds a thing, some cell has less than half a turn. At rest no cell has. [Lean]
+  - *Even growth.* Let all lengths grow as the age, each cell away from one event. Then the three angles are those of a triangle in the space of speeds, and they are too small (`alike_cell`, for three things that fly apart alike). [Lean] For slow growth what is lacking is the room times the square of the rate of growth, over a full circle. On 40 closed surfaces by lot, with lengths by lot, this holds to 1 in 1,000 for a growth of 1 in 100 beats, and to 1 in 200 for 1 in 10. [`checks/GrowingScan.py`]
+  - *It stays* (`same_later`). The angles hang on distance over age only. So each bend is the same at all later times, and so is the strength. [Lean; seen at three times the age]
+  - *So the world need not close.* On a ring the 2 turns are gone. What is left is: the strength is the square of the rate of growth over the number of things in a given room, up to the full circle. Nothing in that asks how large the ring is. So it holds for a flat world without end as well, if it is the same everywhere.
+  - *In our number of directions.* Ellis has the same for space: a (1 + a'²) is one number, fixed by the matter (`checks/EllisExpand.lean`, `friedmann`). Read the other way round: the strength is 6 pi² times a (1 + a'²) over the number of all things, at all times, and at rest it is step 382.
+  - *So what is left of the one number?* One equation ties it to the start: to how many things there are in a given room, how fast they go apart, and how the world curves. It ties and does not choose, in the words of the Ellis session, for these are facts of the start and nothing here gives them. In a plane and time the strength times the count has no unit. In space it is a length.
+  - *And an empty cell.* All this takes an empty cell to hold nothing. If it holds something, there is one more number in the same equation, and the two are open together. With nothing in it growth always slows (`slows` in `checks/EllisExpand.lean`), and nature's growth speeds up [standard]. So for nature this can not be left out. [Pointed out by the Ellis session]
+  - *Could the making of new things drive the growth?* The Lincoln session asks: if resting things are made without end, a closed plane with a fixed strength can not stay at rest. But step 374 stands in the way. The law has answers only if as many things go out of a place as came in (`balanced_iff`, `law_asks_it` in `checks/Mass.lean`). So a new thing that pulls can not just be added. It pulls nothing, or others pull less. This road is closed as long as the law is kept. (Step 390 takes up what a made thing weighs.)
+  - *What it does not say.* Why the start was so. If growth is uneven, one way out and the other way in, it takes away and does not add [standard, not tried here]. No light and no acts between the things.
+  - *Known.* It is Friedmann's law, and people get the mean weight of the world from it in this way. [standard] Many things in a closed plane and time: 't Hooft, "Classical N-particle cosmology in 2+1 dimensions", 1993. [title checked, not read here; named by the Lincoln session] New here is the form with any lengths, where it is a sum over cells, and the reading: the start ties the strength.
+  - *Result.* The strength is how fast things go apart, squared, over how many there are in a given room, if the world is flat and an empty cell holds nothing. [Mine: the sum over cells, the ring, the reading. Growth counts as curving does: Ellis. The Lean and the counts are checked here. No new `.obl`]
+
+'''
+k=c.index('**How this fits steps 46'); assert c[k-2:k]=='\n\n'; c=c[:k]+new+c[k:]; open('CHAIN.md','w',encoding='utf8').write(c)
+t=open('STATUS.tsv',encoding='utf8').read().split('\n')
+row="step-386\tIn a plane and time the strength of gravity times the number of all things is 2 turns for a ball, 0 for a ring, and on top what each cell lacks of half a turn; with even growth that is the room times the square of the rate of growth over a full circle, and it stays the same at all times; a ring with a thing in it can not be at rest\tchecks/Growing.lean (bends_with_motion, strength_with_motion, ring_must_move, alike_cell, same_later); checks/GrowingScan.py\tLean, Mathlib; 40 closed surfaces by lot with lengths by lot, at three rates of growth, angles straight from the lines of the things and again at three times the age\teven growth from one event in each cell is put in, and that an empty cell holds nothing; that each cell with lengths by lot lacks something is seen and not proved; uneven growth is not tried; in space it is Ellis's friedmann, read the other way round; known for smooth space"
+i=[i for i,x in enumerate(t) if x.startswith('step-382\t')]; assert len(i)==1 and row.count('\t')==4; t.insert(i[0]+1,row); open('STATUS.tsv','w',encoding='utf8').write('\n'.join(t))
+s=open('SHARED.md',encoding='utf8').read().rstrip('\n')
+open('SHARED.md','w',encoding='utf8').write(s+'''
+
+## How strong gravity is, in a world that moves (Jan 2, Pusey session, step 386)
+
+- **Growth adds its own share** (`checks/Growing.lean`, `checks/GrowingScan.py`). In a plane and time: strength times count is 2 turns for a ball, 0 for a ring, and the room times the square of the rate of growth over a full circle. It stays so at all times.
+- **A ring with a thing in it must move.**
+- **So one equation ties the strength to the start:** in a flat world it is how fast things go apart, squared, over how many there are in a given room. It ties and does not choose (Ellis). The world need not be closed.
+- **An empty cell is taken to hold nothing.** If it does not, there are two open numbers in one equation (Ellis).
+- **In space:** Ellis's `friedmann`, read the other way round.
+- **Open:** uneven growth; why the start was so.
+''')
+p='tools/run_all.sh'; s=open(p,encoding='utf8').read(); s=r(s,'BendNews Mass Strength ','BendNews Mass Strength Growing '); s=r(s,'StrengthScan CountScan','StrengthScan CountScan GrowingScan'); open(p,'w',encoding='utf8').write(s)

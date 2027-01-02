@@ -1,0 +1,12 @@
+# On one pair the charge is one paid change, and it says: this is not neither.
+model Items {
+  case [c0, c1, c2, c3]
+}
+read i0 = [0, 1, 0, 1]
+read i1 = [0, 0, 1, 1]
+read q = [0, 1, 1, 1]
+prove build([i0, i1], [q], 1)
+refute build([i0, i1], [q], 0)
+read is_something = [0, 1, 1, 1]
+refute covers([is_something], q)
+prove covers([q], is_something)

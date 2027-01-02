@@ -1,0 +1,20 @@
+# Step 212. Billy, Dec 31: keep going, forcibly answer the next open question. Does the list of step 208 give the register's own rules, and what can not come out?
+# Two others x and y, and c = [x, y]. A case is a row of answers to x, to y and to c: all eight. x answers (0,1,1), y answers (1,0,1), c answers (1,1,0).
+# A thing that is there answers c by the sum of its answers to x and to y (F4 with the same both ways). "both": yes just where x and y both say yes. That is the paid step.
+# Lean, any world: checks/WhatComesOut.lean. Many starts: checks/WhatComesOutScan.py.
+model Rows {
+  case [x, silence, both, only_y, only_x, y, what_they_make, always_yes]
+}
+read to_x = [0, 0, 0, 0, 1, 1, 1, 1]
+read to_y = [1, 0, 0, 1, 0, 0, 1, 1]
+read to_c = [1, 0, 1, 0, 0, 1, 0, 1]
+read adds_up = [1, 1, 0, 0, 0, 1, 1, 0]
+read is_both = [0, 0, 1, 0, 0, 0, 0, 0]
+read is_always_yes = [0, 0, 0, 0, 0, 0, 0, 1]
+# the answers to x and to y do not fix the answer to c
+prove force([to_x, to_y], 0, to_c, "free")
+# for a thing that is there they do
+prove force([to_x, to_y, adds_up], 0, to_c, 1)
+# no thing that is there is the paid step, and none always says yes
+prove force([adds_up], 0, is_both, 0)
+prove force([adds_up], 0, is_always_yes, 1)

@@ -1,0 +1,20 @@
+# Step 86, again after composition. Two parts joined at a port. The act (x, y) happened in neither part, in one, or in both.
+# When both parts saw it, it was one event at the shared port, or one event in each part.
+model Whole {
+  case [neither, first_only, second_only, one_at_port, one_in_each]
+}
+read first    = [0, 1, 0, 1, 1]
+read second   = [0, 0, 1, 1, 1]
+read at_port  = [0, 0, 0, 1, 0]
+read there    = [0, 1, 1, 1, 1]
+read twice    = [0, 0, 0, 0, 1]
+# things compose: whether [x, y] is there in the whole follows from the two parts
+prove covers([first, second], there)
+prove build([first, second], [there], 1)
+# events do not: the same two parts, one event or two
+refute covers([first, second], twice)
+prove force([first, second], 3, twice, "free")
+# least repair: one bit, whether it was the same event at the port
+prove covers([first, second, at_port], twice)
+prove build([first, second, at_port], [twice], 1)
+prove build([first, second, at_port], [twice], 0)

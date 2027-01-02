@@ -1,0 +1,51 @@
+1. 16 cross patterns, each with 16 choices of signs: one number for both orders in [(0, 0, 0, 0), (1, 1, 1, 1)] with [1, -1] ; none in the other 14
+2. rank 6 E pairs of contacts by how many of the four cross comparisons say other, 0 to 4: [1, 4, 0, 0, 0] ; all other e.g. None ; all silent e.g. (1, 32, 2, 16)
+2. rank 6 U pairs of contacts by how many of the four cross comparisons say other, 0 to 4: [1, 2, 6, 6, 0] ; all other e.g. None ; all silent e.g. (14, 16, 13, 32)
+2. rank 8 E pairs of contacts by how many of the four cross comparisons say other, 0 to 4: [6, 24, 12, 0, 0] ; all other e.g. None ; all silent e.g. (1, 2, 64, 128)
+2. rank 8 U pairs of contacts by how many of the four cross comparisons say other, 0 to 4: [2, 0, 64, 32, 12] ; all other e.g. (14, 13, 64, 128) ; all silent e.g. (14, 128, 7, 16)
+3. all handoffs a then v on both ranks and rosters, (a can act again, a and v leave a sign): {(1, 0): 3584, (0, 1): 4544}
+4. the cycle: act, from, to, sign [(32, 7, 39, 1), (64, 39, 103, 0), (32, 103, 71, 1), (64, 71, 7, 0)] ; 32 and 64 other: 0 ; references 3 and 35 beside 32, 64: [(1, 0), (1, 0)]
+   rank six: acts [32, 16, 32, 16] other: 0
+   what 35 reads at the four places: [0, 1, 1, 0] ; the sign of 35 with the last two acts: [1, 1, 1, 1] ; by moving 35 past them: [1, 1, 1, 1]
+   all orders of the four acts give 1 signed result; of 14, 64 in U: 2
+4b. the lap 32, 64, 32, 64 beside 32, 32, 64, 64. Kept as words: 1 ; kept as sums of the parents, all 16 choices of signs: ['-1'] ; the turns and all readings are the same
+5. genuine, 32 then 64 {'comparisons': [[1, 0], [0, 1], [0, 1]], 'meaning': 103, 'sign': 0, 'source': '35 made by 32 on 3'}
+5. the other order, 64 then 32 {'comparisons': [[1, 0], [1, 0], [0, 1]], 'meaning': 103, 'sign': 0, 'source': '35 made by 32 on 3'}
+5. stopped after 32 {'comparisons': [[1, 0], [0, 1]], 'meaning': 39, 'sign': 1, 'source': '35 made by 32 on 3'}
+5. no act {'comparisons': [[1, 0]], 'meaning': 7, 'sign': 0, 'source': '35 made by 32 on 3'}
+5. undone, 32 then 32 {'comparisons': [[1, 0], [0, 1], [1, 0]], 'meaning': 7, 'sign': 0, 'source': '35 made by 32 on 3'}
+5. twin reference {'comparisons': [[1, 0], [0, 1], [0, 1]], 'meaning': 103, 'sign': 0, 'source': '35 made by 128 on 163'}
+5. U, made things: [14,64] (0, 78) [64,14] (1, 78) same meaning, opposite: True
+6. no undo, reference unordered : 12 lasting pairs of runs (Origin: 12 ); with a sign between two acts in a row of the loop, in a world: 6 , in both: 2 ; coming back to the first cut: 1 , of these with a sign: 0
+   hidden sign of the loop (E, U), runs that come back to the first cut: {(0, 0): 1} ; all lasting runs: {(0, 0): 12}
+   loop E [64, 32, 64, 32] U [64, 32, 64, 32] hidden 0 0
+6. undo allowed, reference unordered : 347 lasting pairs of runs (Origin: 347 ); with a sign between two acts in a row of the loop, in a world: 135 , in both: 30 ; coming back to the first cut: 1 , of these with a sign: 0
+   hidden sign of the loop (E, U), runs that come back to the first cut: {(0, 0): 1} ; all lasting runs: {(0, 0): 347}
+   loop E [64, 32, 64, 32] U [64, 32, 64, 32] hidden 0 0
+6. no undo, reference ordered : 629 lasting pairs of runs (Origin: 629 ); with a sign between two acts in a row of the loop, in a world: 482 , in both: 196 ; coming back to the first cut: 5 , of these with a sign: 4
+   hidden sign of the loop (E, U), runs that come back to the first cut: {(0, 0): 5} ; all lasting runs: {(0, 0): 393, (0, 1): 236}
+   loop E [64, 32, 64, 2, 64, 2, 32, 64, 32, 64, 2, 64, 2, 32] U [64, 32, 64, 11, 64, 11, 32, 64, 32, 64, 11, 64, 11, 32] hidden 0 0
+   loop E [64, 32, 64, 32] U [64, 32, 64, 32] hidden 0 0
+   loop E [128, 4, 1, 128, 1, 4, 64, 32, 64, 32] U [128, 7, 16, 128, 64, 32, 64, 32, 128, 16, 7, 128, 64, 32, 64, 32] hidden 0 0
+   loop E [128, 4, 64, 1, 2, 4, 2, 4, 64, 128, 1, 4, 64, 32, 64, 32] U [128, 7, 16, 128, 64, 32, 64, 32, 128, 16, 7, 128, 64, 32, 64, 32] hidden 0 0
+   loop E [128, 4, 64, 1, 64, 128, 1, 4, 64, 32, 64, 32] U [128, 7, 16, 128, 64, 32, 64, 32, 128, 16, 7, 128, 64, 32, 64, 32] hidden 0 0
+6b. rank 6 E shortest loop that keeps the sign (length, value before, value, acts): (4, 5, 1, [32, 4, 32, 4]) ; that changes it: None
+6b. rank 6 U shortest loop that keeps the sign (length, value before, value, acts): (4, 15, 1, [13, 14, 13, 14]) ; that changes it: (6, 12, 1, [32, 11, 13, 32, 11, 13])
+6b. rank 8 E shortest loop that keeps the sign (length, value before, value, acts): (4, 3, 1, [4, 2, 4, 2]) ; that changes it: None
+6b. rank 8 U shortest loop that keeps the sign (length, value before, value, acts): (4, 12, 1, [11, 13, 11, 13]) ; that changes it: (6, 12, 1, [16, 7, 13, 16, 7, 13])
+   from 7, 39 in E : None
+   from 7, 39 in U : (6, 7, 39, [14, 11, 32, 14, 11, 32])
+   with the local rule and the oriented reference, shortest loop that changes the sign: (6, [64, 32, 128, 7, 128, 14, 11, 64, 11, 13, 11, 128, 14, 13, 128, 14, 13, 128], 12, 'U') ; lengths {8: 54, 6: 102, 12: 9, 10: 64, 14: 7}
+6c. all 1099 rosters of 1 to 5 residents: a sign can change just when there is an odd ring, and the shortest loop is twice the ring; by shortest odd ring: {'None': 427, '3': 660, '5': 12} ; rings of 3 to 8: [(3, 6), (4, None), (5, 10), (6, None), (7, 14), (8, None)]
+   rank 6 E shortest odd ring: None
+   rank 6 U shortest odd ring: 3
+   rank 8 E shortest odd ring: None
+   rank 8 U shortest odd ring: 3
+7. U, all first makings in both orders: 40 , sum of signs 0 ; one order of each: 6 ; visits on the cycle after 4k acts: [Fraction(1, 4), Fraction(1, 4), Fraction(1, 4), Fraction(1, 4)] , after 4k+1, k=10: ['11/41', '10/41', '10/41', '10/41']
+7b. E waiting: widest distance 3 ; most acts apart at distance 0,1,2,..: [0, 1, 2, 3] ; 8 x (acts of a part) less all acts, at most 12 in 16 orders of 4,000 acts (the bound is 24 )
+7b. U waiting: widest distance 2 ; most acts apart at distance 0,1,2,..: [0, 1, 1] ; 8 x (acts of a part) less all acts, at most 7 in 16 orders of 4,000 acts (the bound is 16 )
+    without the waiting one part may do all: [4000, 0, 0, 0, 0, 0, 0, 0]
+    one pair, things that stay and are made: shares of x + y to x after whole rounds [2.3821, 0.4198, 2.3821, 0.4198] ; if the three kinds wait for each other, most apart after the first act: (1, [10001, 10001, 10000])
+8. 512 phases, 8 names: 4096 rows; the four-slide sign is the comparison with the thing 51 in 4096 ; the original sign is fixed by the six-bit meaning at 64 of 64 meanings
+9. PairFold on 6 bins: a table and the same with first and second exchanged, 12 ticks: equal after folding 12 , different and opposite before folding 12
+9. PairFold on 8 bins: a table and the same with first and second exchanged, 12 ticks: equal after folding 12 , different and opposite before folding 12

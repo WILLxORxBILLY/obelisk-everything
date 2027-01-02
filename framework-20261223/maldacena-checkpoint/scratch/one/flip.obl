@@ -1,0 +1,26 @@
+# Step 228. Billy, Dec 31: keep going, forcibly answer the next open question. Point 2: one bill. What does one comparing read, if the turns before it are counted?
+# A case: the answers p1, q1, p2, q2 of x to a1, b1, a2, b2 (a1 other to b1, a2 to b2, the pairs silent to each other). All sixteen.
+# after_two, after_three, after_four: x turned by a1, b1 (then a2, then b2), compared with x. plain: p1 + q1 + p2 + q2. two_products: p1 q1 + p2 q2, the register's count 2.
+# Lean, every world: checks/OneComparing.lean (k turns give at most k products). Paper and scan: at most k/2. Many cases: checks/OneComparingScan.py.
+# The number in a judgment is the group of cases that read alike, numbered as they first come up.
+model Four {
+  case [x0000, x0001, x0010, x0011, x0100, x0101, x0110, x0111, x1000, x1001, x1010, x1011, x1100, x1101, x1110, x1111]
+}
+read p1 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read q1 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read p2 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read q2 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read after_two = [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read after_three = [0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0]
+read after_four = [0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
+read plain = [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0]
+read two_products = [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0]
+# after four turns, one comparing and one plain question settle the two products
+prove force([after_four, plain], 0, two_products, 0)
+prove force([after_four, plain], 1, two_products, 0)
+prove force([after_four, plain], 2, two_products, 1)
+prove force([after_four, plain], 3, two_products, 1)
+# after three turns they do not
+prove force([after_three, plain], 1, two_products, "free")
+# nor after two
+prove force([after_two, plain], 0, two_products, 1)

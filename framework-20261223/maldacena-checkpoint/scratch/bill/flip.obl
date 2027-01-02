@@ -1,0 +1,24 @@
+# Step 244. Billy, Jan 1: "Sign as outcome" (the framework session's question: can the sign of two enacted words be read natively, with one more act and a comparison of held things, with no two-sector control?)
+# Two disjoint contacts e = {x1, x2}, f = {x3, x4} on four parents. World: the cross block all other (the chart 1, 2, 7, 11 of the linked world) or all silent. Record: e f then e f, or e f then f e.
+# s_minus: the second enacted word is minus the first (the lifts' relative sign). turns_same: the two enactments turn all 32 held things alike. made_same: the made things' words of the two records are the same.
+# parents_opposite: [x1, x3] against [x3, x1] read "opposite" (282's reading, on the cross parents). swapped: the record has the other order.
+# Lean: checks/SignOutcome.lean (blind, collision, no_native_reading, exclusive, parents_carry, silent_block). Scan: checks/SignOutcomeScan.py (it recomputes these reads).
+# The number in a judgment is the group of cases that read alike, numbered as they first come up.
+model Four {
+  case [other_same_order, other_swapped, silent_same_order, silent_swapped]
+}
+read s_minus = [0, 1, 0, 0]
+read turns_same = [1, 1, 1, 1]
+read made_same = [1, 1, 1, 1]
+read parents_opposite = [1, 1, 0, 0]
+read swapped = [0, 1, 0, 1]
+# all that the enactments and their made things show leaves the sign open
+prove force([turns_same, made_same], 0, s_minus, "free")
+# the record and one reading of the cross parents settle it
+prove force([swapped, parents_opposite], 0, s_minus, 0)
+prove force([swapped, parents_opposite], 1, s_minus, 1)
+prove force([swapped, parents_opposite], 2, s_minus, 0)
+prove force([swapped, parents_opposite], 3, s_minus, 0)
+# neither alone does
+prove force([parents_opposite], 0, s_minus, "free")
+prove force([swapped], 1, s_minus, 1)

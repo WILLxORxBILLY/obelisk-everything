@@ -1,0 +1,19 @@
+# What the start fixes: things, not events (step 86). One x and one y. Two acts: p = (x, y) and q = (y, x).
+# Each case is a state of the run: is [x, y] there, is [y, x] there, and has an even or odd number of acts happened? Seven can be reached.
+model Runs {
+  case [none, p1, q1, p2, q2, pq2, pq3]
+}
+read has_p = [0, 1, 0, 1, 0, 1, 1]
+read has_q = [0, 0, 1, 0, 1, 1, 1]
+read odd   = [0, 1, 1, 0, 0, 0, 1]
+# what doing p, and doing q, takes each state to
+do_p = [1, 3, 5, 1, 6, 6, 5]
+do_q = [2, 5, 4, 6, 2, 6, 5]
+# the things present say nothing of how often: p once and p twice hold the same things
+refute covers([has_p, has_q], odd)
+prove force([has_p, has_q], 1, odd, "free")
+# the things present are a level of their own: what is there next depends only on what is there now
+prove reuse(Runs, [has_p, has_q], [do_p, do_q])
+prove compile(Runs, [has_p, has_q], [do_p, do_q], 4)
+# a record that also counts by twos has to hold every state apart
+prove compile(Runs, [has_p, has_q, odd], [do_p, do_q], 7)

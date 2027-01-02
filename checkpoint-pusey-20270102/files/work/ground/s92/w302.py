@@ -1,0 +1,32 @@
+def r(s,a,b):
+    assert s.count(a)==1,(s.count(a),a[:110]); return s.replace(a,b)
+c=open('CHAIN.md',encoding='utf8').read()
+c=r(c,"That it gets near enough is not shown.","That it gets near enough is shown in step 302, for the same five starts.")
+new='''- **302. The order rule needs no names. The shape of a past is enough, and less than the shape is not.** Billy, Jan 1: "Yes then keep going". Step 294 gives an order rule under which every share goes to even at every moment. But it asks for an order of the start things, and that is a kind of naming. Here it goes without.
+  - *The rule.* Two acts are compared by the shapes of their pasts only: first the younger makers, then the older ones, and each of these in the same way, down to "a start thing", with nothing said about which. Things of one shape make a level, and inside a level any order will do. Change the names of the start things, and the rule is the same. [`.obl`: `checks/obl/73a_shape_without_names.obl`, 18 judgments, each one flipped is refused]
+  - *So: even at every later moment, in whatever order inside the levels.* The Lean was there (`EvenOnTheWay.levels_rule`, `even_on_the_way`), if in one round all shares are near enough to even and all levels small enough. That is now shown for the five starts of step 294: two pairs linked by a fifth thing, and Origin's four rosters. It is so in round 9, and for roster E of rank 8 in round 10. [`checks/PastShapeScan.py`]
+  - *How that is shown.* Round 9 has more things than can be listed. But what stands before a level is made exactly by what stood before its younger maker. So true boundaries between levels can be worked out one after the other, and they can be taken so close that the whole hardly grows between two of them. Nothing is carried on but rounding. Tried on round 6 made in full, 2,595,782 levels: the same numbers.
+  - *Less than the shape is not enough.* Compare by depth only ("in step"), or by the depths of both makers. Then the last level of a round comes to be nearly all there is: 0.9989 by round 5 for the two linked pairs, for depths of both makers. The order inside it is free, and by the framework session's bound (audit, section 11) so are the shares. With the shape the largest level goes to nothing, for it is at most twice the square of the one before (`levels_shrink`).
+  - *Was the order of the start a name?* The framework session asks. Yes, and it shows, but only on the way. On two linked pairs all 120 orders of the five start things were run by the rule of step 294. At the end of each round the shares are the same. Inside a round they differ: over every moment from 14 to 84 things by at most 0.229 (the framework session's own code gives the same), from 86 to 3,652 by at most 0.210. And all 120 go to even. [`checks/StartOrderScan.py`]
+  - *What is still supplied.* The rule. It makes an act wait for acts that share no maker with it, as "in step" does too. And on one pair the shares still swing (step 294).
+  - *Result.* For an even share at every moment no start thing has to be named and no chance put in. A thing's past must be told apart by its shape, and that is as much as is needed. [Mine: the argument, the count. The `.obl` and the count are checked here]
+
+'''
+k=c.index('**How this fits steps 46'); assert c[k-2:k]=='\\n\\n'.replace('\\\\n','\\n') or c[k-2:k]=='\n\n'; c=c[:k]+new+c[k:]; open('CHAIN.md','w',encoding='utf8').write(c)
+t=open('STATUS.tsv',encoding='utf8').read(); t=r(t,"for a start without order the closeness is not shown; no next act is forced","for a start without order the closeness is shown in step 302; no next act is forced").split('\n')
+row="step-302\tThe order rule of step 294 needs no order of the start: if acts of one round are compared only by the shapes of their makers' pasts, younger first, then in any order inside a shape every share goes to even at every later moment, for two linked pairs and Origin's four rosters; comparing by depth, or by the depths of both makers, is not enough\tchecks/PastShapeScan.py; checks/StartOrderScan.py; checks/EvenOnTheWay.lean (levels_rule, levels_shrink, even_on_the_way); checks/obl/73a_shape_without_names.obl\tLean for any frame, if one round is near enough; that round found by exact boundaries between levels, the way of finding them tried on a round of 2,595,782 levels made in full; 18 .obl judgments, each flip refused\tthe order rule is supplied; the count is in floating point with margins; one pair still swings; no next act is forced"
+i=[i for i,x in enumerate(t) if x.startswith('step-298\t')]; assert len(i)==1 and row.count('\t')==4; t.insert(i[0]+1,row); open('STATUS.tsv','w',encoding='utf8').write('\n'.join(t))
+s=open('SHARED.md',encoding='utf8').read(); s=r(s,"Without an order of the start the theorem holds under the same condition, but that the condition is met is not shown.","The order of the start is not needed after all (step 302).").rstrip('\n')
+open('SHARED.md','w',encoding='utf8').write(s+'''
+
+## The order rule without names (Jan 1, Pusey session, step 302)
+
+Continues step 294, for problem 3.
+- **No order of the start is needed.** Compare two acts by the shapes of their makers' pasts only, the younger first. Inside one shape any order will do. Then every share goes to even at every later moment, for two linked pairs and Origin's four rosters (`checks/PastShapeScan.py`, with `levels_rule` and `even_on_the_way` in `checks/EvenOnTheWay.lean`).
+- **The order of the start was a name.** On two linked pairs it moves the shares inside a round, but not at its end, and all 120 orders go to even (`checks/StartOrderScan.py`).
+- **Less is not enough:** by depth, or by the depths of both makers, one level comes to be nearly all there is, and the order inside it is free.
+- **Supplied:** the rule itself. No names, no chance, no weight.
+''')
+p='checks/obl/README.md'; s=open(p,encoding='utf8').read(); i=s.index('| `72a_order_from_the_past.obl`'); j=s.index('\n',i)+1
+open(p,'w',encoding='utf8').write(s[:j]+"| `73a_shape_without_names.obl` | Step 302 (added Jan 1): two pairs linked by a fifth thing. With the names of the pairs changed all comparisons are the same, and the things of round one change places. So a rule by shape puts neither first. Round two has two shapes. 18 judgments; each one flipped is refused. |\n"+s[j:])
+p='tools/run_all.sh'; s=open(p,encoding='utf8').read(); s=r(s,'BondWaysScan ActScan LineScan','BondWaysScan ActScan LineScan PastShapeScan StartOrderScan'); open(p,'w',encoding='utf8').write(s)

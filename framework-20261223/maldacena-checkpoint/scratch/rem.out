@@ -1,0 +1,30 @@
+Remember.lean:34:0: warning: automatically included section variable(s) unused in theorem 'Remember.addL':
+  [Inhabited V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Inhabited V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Remember.lean:108:0: warning: automatically included section variable(s) unused in theorem 'Remember.world_nodup':
+  [Inhabited V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Inhabited V] [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Remember.lean:186:0: warning: automatically included section variable(s) unused in theorem 'Remember.mem_pairs':
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Remember.lean:233:0: warning: automatically included section variable(s) unused in theorem 'Remember.done_iff_present':
+  [Inhabited V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Inhabited V] [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Remember.done_iff_present' depends on axioms: [propext, Quot.sound]
+'Remember.waiting_from_present' depends on axioms: [propext, Quot.sound]
+'Remember.signed_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remember.no_end' depends on axioms: [propext, Quot.sound]
+'Remember.silent_stays' does not depend on any axioms
+'Remember.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remember.they_meet' depends on axioms: [propext]
+'Remember.both_allowed' depends on axioms: [propext]

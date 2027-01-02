@@ -1,0 +1,26 @@
+# Step 220. Billy, Dec 31: keep going, forcibly answer the next open question. What does computing cost: turns, or the register's products?
+# A case: the answers p1, q1, p2, q2 of x to a1, b1, a2, b2. All sixteen. a1 is other to b1, a2 to b2, and the two pairs are silent to each other.
+# x_against_turned: x turned by a1, b1, a2, b2 (all free), compared with x: one comparing. plain: p1 + q1 + p2 + q2, a plain question.
+# two_products: p1 q1 + p2 q2, the register's cost 2. one_product: p1 q1.
+# Lean, every world and every number of pairs: checks/ManyProducts.lean. Many starts: checks/ManyProductsScan.py.
+# The number in a judgment is the group of cases that read alike, numbered as they first come up.
+model Four {
+  case [x0000, x0001, x0010, x0011, x0100, x0101, x0110, x0111, x1000, x1001, x1010, x1011, x1100, x1101, x1110, x1111]
+}
+read p1 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read q1 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read p2 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read q2 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read x_against_turned = [0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
+read plain = [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0]
+read one_product = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1]
+read two_products = [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0]
+# one comparing and one plain question settle the two products, in every group
+prove force([x_against_turned, plain], 0, two_products, 0)
+prove force([x_against_turned, plain], 1, two_products, 0)
+prove force([x_against_turned, plain], 2, two_products, 1)
+prove force([x_against_turned, plain], 3, two_products, 1)
+# one product and the same plain question do not
+prove force([one_product, plain], 0, two_products, "free")
+# nor the comparing alone
+prove force([x_against_turned], 0, two_products, 1)

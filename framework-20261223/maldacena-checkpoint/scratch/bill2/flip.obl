@@ -1,0 +1,21 @@
+# Step 276. Billy, Jan 2: "Start bill questions" (hard problem 2: the factor 1 and a linear bound).
+# One side paid: the thing that carries x walks through four steps (it turns s1, turns s2, is turned by s3, turns s4); the other
+#   side is x itself; the two are compared. Two uses of x, four turns (three paid, one fixed). World of four pairs.
+# Cases: x's answers y1..y4 to s1..s4 (the reading depends on nothing else). The reading has degree 4, so it needs at least three
+#   products; the Horner chain uses three, one per paid step (half of the one fixed turn rounds down to none). Here: the last of
+#   them, g1, with the plain question l1 (the reading if the first paid step fails) settles the reading; neither does alone.
+# With one read, the number in a judgment is its value; with a list, the group of cases that read alike, numbered as they first come up.
+model OneSide {
+  case [y0000, y1000, y0100, y1100, y0010, y1010, y0110, y1110, y0001, y1001, y0101, y1101, y0011, y1011, y0111, y1111]
+}
+read reading = [0, 1, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1]
+read g1 = [0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0]
+read l1 = [0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1]
+# the last product and one plain question settle it
+prove force([g1, l1], 0, reading, 0)
+prove force([g1, l1], 1, reading, 1)
+prove force([g1, l1], 2, reading, 0)
+prove force([g1, l1], 3, reading, 1)
+# neither alone does
+prove force(g1, 0, reading, "free")
+prove force(l1, 0, reading, 1)

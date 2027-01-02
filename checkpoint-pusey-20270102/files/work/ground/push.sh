@@ -1,0 +1,3 @@
+# push.sh MESSAGE-FILE : commit what is staged and push; only after the user's yes
+cd /home/user/obelisk-everything; [ "$(git write-tree)" = "$(cat /tmp/claude-0/s/503938981348/scratchpad/work/ground/gate.pass 2>/dev/null)" ] || { echo "REFUSED: the gate has not passed on what is staged"; exit 1; }; B=claude/obelisk-framework-walkthrough; git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -q -F "$1" || exit 1
+git push origin HEAD:refs/heads/$B 2>&1 | tail -1; timeout 60 git fetch -q origin $B; [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/$B)" ] && echo "remote equals local" || { echo "NOT PUSHED: the branch moved; undo the local commit (soft) and ship again"; exit 1; }; git log --oneline -1 | cat; git status --short | wc -l

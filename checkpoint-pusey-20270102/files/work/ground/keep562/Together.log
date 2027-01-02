@@ -1,0 +1,19 @@
+/tmp/claude-0/s/503938981348/scratchpad/work/ground/keep562/Together.lean:32:6: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  K y x
+P : Type u_1
+inst✝¹ : Fintype P
+inst✝ : DecidableEq P
+K : P → P → ℝ
+sym : ∀ (x y : P), K x y = K y x
+a b : ℝ
+x y : P
+inner : ∀ (u : P), ∑ v : P, K u v * (Pi.single x a + Pi.single y b) v = K u x * a + K u y * b
+⊢ (a * ∑ x_1 : P, K x x_1 * ((if x_1 = x then a else 0) + if x_1 = y then b else 0) +
+        b * ∑ x_1 : P, K y x_1 * ((if x_1 = x then a else 0) + if x_1 = y then b else 0)) /
+      2 =
+    a ^ 2 * K x x / 2 + b ^ 2 * K y y / 2 + a * b * K x y
+'Together.light_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Together.free_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Together.cost_of_two' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Together.not_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Together.tied' depends on axioms: [propext, Classical.choice, Quot.sound]

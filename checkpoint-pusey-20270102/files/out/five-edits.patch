@@ -1,0 +1,550 @@
+diff --git a/framework-20261223/CHAIN.md b/framework-20261223/CHAIN.md
+index e884c164..135a1627 100644
+--- a/framework-20261223/CHAIN.md
++++ b/framework-20261223/CHAIN.md
+@@ -27,6 +27,7 @@ Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`
+ 
+ 9. **The cone is the shape of pooled counts.** t² − x² − z² = 4(AD − B²), and AD − B² ≥ 0. [all sizes: `cone_identity`, `cone_nonneg`, `AllSizes.lean`] *Supplied:* the real completion.
+ 10. **Memory is the test.** [Lean, earlier session: `recover_iff`, `Core.lean`]
++    - **With hidden memory, the test becomes a cover.** Memory fixed by the present world is a partition. Memory that may be hidden is a cover: sets of worlds that share an allowed answer, and that every move carries into each other. This is the cover law. [source: `3-studies/whole-picture-and-reviews/concord-29159/Cover.lean`; not rebuilt here]
+ 11. **What happens next needs a supplied criterion.** On the seven-port receiver, one continuing actuator needs 29 classes. There are 32 policies. A mod-4 phase advances on every legal move. [finite, one object: `Wiring.lean`, `Cycle.lean`]
+ 12. **Otherness is orthogonality, and gives the half law.** If A² = 1 and AB = −BA, then PQP = P/2. [all sizes: `half_law`, `AllSizes.lean`; finite: `Geometry.lean`]
+ 13. **Orthogonality is maximal entropy.** δ = 4p(1−p) = 1 − m². δ = 0 is forced; δ = 1 is a fair coin. [all sizes: `delta_eq`, `AllSizes.lean`]
+@@ -40,6 +41,7 @@ Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`
+ 
+ 19. **Symmetry is recovery.** Q is constant on R's fibres exactly when every permutation that preserves R also preserves Q. This holds on every type. [all sizes: `recover_iff_perm_invariant`, `AllSizes.lean`]
+ 20. **Composition is recovery of the future.** The crossing quotient has 6 states on the mixed triples, 5 with one crossing, and 10 on all triples. The sensor split is 56/6/2. These match the source. [finite, one object: `Reduce.lean`]
++    - **The count of futures does not see the sign bit; the hidden cover does.** Two cells have 60 pure word-states with the bit on or off. With it off, one hidden state can sit under 15 of them, and 16 hidden states are enough. With it on, it can sit under at most 5, so at least 12 are needed. [finite, possible or impossible answers only: `SignBitScan.py`] For more cells, the hidden memory grows as 2n bits with the bit off, and at least about n²/2 with it on. [cited: Karanjai, Wallman, Bartlett, arXiv:1802.07744]
+ 21. **Cost is the number of crossings that fire.** Two inputs: 8 functions cost 0 ANDs and 8 cost 1. Three inputs: 16 cost 0, 112 cost 1, 128 cost 2. [finite: `Reduce.lean`]
+ 
+ ## 4. Dynamics and physics
+@@ -49,8 +51,12 @@ Agent-written, 2026-12-24. This is the short form of the chain in `FRAMEWORK.md`
+ 24. **The group does not choose the word.** Turns by other actors do not commute. [finite: `Dynamics.lean`]
+ 25. **The turn is a quantum gate.** U = I + iH(a) acts on Pauli words as T_a. [finite, all two-qubit words: `Physics.lean`]
+ 26. **Otherness is anticommutation.** Under the trace rule, other tests give ½. [finite: `Physics.lean`]
++    - **26a. The sign is one global bit.** Take any trace that order could leave. Let it add up over products, vanish on a word with itself and on words silent to everything, and look the same after every turn. Then it is nothing, or it is exactly B. One trace anywhere forces the sign law everywhere. [all sizes: `sign_is_one_bit`, `SignBit.lean`]
++    - **26b. With the bit on, B alone says which menus of words are classical.** Set aside the words silent to the whole menu. A fixed table of answers exists exactly when silence is transitive on the rest. This is Kirby and Love's criterion (arXiv:1904.02260). [no table without transitivity, all sizes: `menu_has_no_table`, `SignBit.lean`; both directions finite, all 32,767 two-cell menus, of which 1,571 are classical: `SignBitScan.py`]
+ 27. **The light cone.** det(tI + xX + yY + zZ) = t² − x² − y² − z². [finite: `Physics.lean`]
+-28. **The central sign.** The real lifts give the dihedral group, which has a preferred axis; the lifts by i give the quaternion group. With no preferred axis the quaternion case is forced (existing core: `noPreferred_forces_q8`); otherwise a shared sign reference decides. [finite: `Physics.lean`; existing core]
++28. **The central sign, for one cell.** The real lifts give the dihedral group, which has a preferred axis; the lifts by i give the quaternion group. With no preferred axis the quaternion case is forced (existing core: `noPreferred_forces_q8`); otherwise a shared sign reference decides. [finite: `Physics.lean`; existing core]
++    - **From two cells on, i is forced.** If the sign bit is on and every turn acts on the signed words, the centre holds an i with i² = −1. With only ±1 in the centre this is impossible. [all sizes: `i_is_forced`, `no_real_only`, `SignBit.lean`]
++    - On two cells "no preferred axis" selects nothing: all 16 central-sign choices pass it, and none of the 16 is kept by every turn. [finite: `SignBitScan.py`]
+ 
+ ## 5. Language and identity
+ 
+@@ -140,7 +146,7 @@ The core already proves these chain steps:
+ It also settles three points, from two linear swaps (`DistinctionFrame`):
+ - the signed lift is forced to anticommute (`arbitrary_lifts_anticommute`);
+ - C4, the cone is derived (`constitutive_four_det`, `constitutive_primitives_emerge`);
+-- with no preferred axis, the central sign of step 28 is forced to the quaternion case (`noPreferred_forces_q8`). **This corrects step 28.**
++- with no preferred axis, the central sign of one cell is forced to the quaternion case (`noPreferred_forces_q8`). **This corrects step 28.** It is a one-cell result; step 28 gives the condition for two cells and more.
+ 
+ Its `no_equivariant_merge`, no symmetric merge commutes with both dualities, has the shape of the firing-gap obstruction (steps 46–48). [`checks/build_v6core.sh`, `checks/ExistingBridge.lean`]
+ 
+@@ -158,13 +164,13 @@ The existing Analysis layer (v6 root, Mathlib v4.36.0, 259 files) also builds in
+ - the first other pair;
+ - the constant, where the comparison graph's parity fails (step 2);
+ - whether anything fires: one global bit (step 45). Billy's decision 1 sets it: a step has happened;
++- whether order leaves a trace: one global bit (step 26a). B alone does not set it. Spekkens' toy theory, in Pusey's 2011 notation, has the same labels, the same B and the same turns, and no sign (`related/PUSEY.md` §2.2). Obelisk's derivations set the bit from more than B: step 8 by comparing a reply with its own input, and `arbitrary_lifts_anticommute` by taking the distinctions as linear two-dimensional directions. With the bit on, no fixed answer table exists for two cells (the Mermin–Peres square, `checks/SignSquare.lean`);
+ - a record that breaks the symmetry, without which there is only a uniform mixture (step 46);
+ - one orientation bit per crossing, which no record of profiles supplies (step 47);
+ - the criterion that selects among allowed actions (step 11). With Billy's decisions 3 and 4 (no priority; present state only), the other sessions derive that every positive comparison fires (see step 50);
+ - the weights between the forced points (step 41);
+ - the real completion (step 9);
+-- the premise that turns labels into signed words (steps 8, 25–28). B alone does not force the sign. Spekkens' toy theory, in Pusey's 2011 notation, has the same labels, the same B and the same turns, and no sign (`related/PUSEY.md` §2.2). Obelisk's derivations get the sign from more than B: step 8 from comparing a reply with its own input, and `arbitrary_lifts_anticommute` from linear two-dimensional directions. With the sign, no fixed answer table exists for two cells (the Mermin–Peres square, `checks/SignSquare.lean`);
+-- for physics: a complex scalar, the trace rule, a generator with a time, and a shared sign reference (step 28).
++- for physics: the trace rule, a generator with a time, and, for one cell, a shared sign reference (step 28). A complex scalar is supplied only for the light cone (step 27) and for continuous phases. For words of two cells or more, i follows from the sign bit once every turn acts on the signed words (step 28).
+ 
+ Everything else is forced.
+ 
+diff --git a/framework-20261223/FRAMEWORK.md b/framework-20261223/FRAMEWORK.md
+index 149c6e51..f301d819 100644
+--- a/framework-20261223/FRAMEWORK.md
++++ b/framework-20261223/FRAMEWORK.md
+@@ -748,7 +748,7 @@ Billy asked me to follow the math and logic. This section does not survey the ar
+ 7. **The four Force answers are the four subsets of {0,1}, in two readings.** Force over a set of worlds returns the rail (can answer 1?, can answer 0?). Read as status sets, the FourStates rails give is = forced true, isnot = forced false, both = free, neither = no world; pooling worlds is OR of rails, and fusion is XOR of the same rails. F16 reads a label instead as a row, the question's values on two points; its status is then the image of the row, so is and isn't both go to free, both to forced true and neither to forced false. I proved both tables. They are different maps from the same GF(2)², and the passage from row to status is the image map, two-to-one. F16 is right that rows and statuses must not be identified. [Chain.lean, steps 5 and 5b]
+ 8. **The sign comes from two replies.** Swap S, compare D and reverse N satisfy SD = NDS and SDSD = N. On net counts X² = Z² = I and XZ = −ZX. [Gamma.lean; Cone.lean]
+ 9. **The cone is the shape of pooled counts.** With A = Σa², B = Σab, D = Σb², t = A + D, x = 2B, z = A − D: t² − x² − z² = 4(AD − B²), and AD − B² equals the Lagrange sum Σ_{i<j}(a_i b_j − a_j b_i)², so it is never negative. The boundary is reached exactly when all replies lie on one line. The zero record is the apex. Checked on 18,076 pooled lists. *Supplied:* the real completion. [Cone.lean]
+-10. **Memory is the test.** A question can be recovered from a record exactly when it is constant on the record's fibres. [Core.lean, `recover_iff`]
++10. **Memory is the test.** A question can be recovered from a record exactly when it is constant on the record's fibres. [Core.lean, `recover_iff`] *With hidden memory, the test becomes a cover* (added Dec 26). The cover law of dimension 6 has two cases. Memory that the present world fixes is a partition of the worlds, and the least one is this test. Memory that may be hidden is a cover: sets of worlds that share an allowed answer, and that every move carries into each other. The sets may overlap. My reading: this is the question whether a quantum state is real or is knowledge. If each hidden state sits under one word-state, the state is real, and it can be recovered from the hidden state. If the sets overlap, the state is knowledge. The PBR theorem says that independent cells break every overlap (`related/PUSEY.md` §2.4). For one cell I checked every set of word-states: only the 6 single-state sets survive two independent copies. [`checks/SignBitScan.py`; the cover law itself is `3-studies/whole-picture-and-reviews/concord-29159/Cover.lean`, not rebuilt here]
+ 11. **What happens next needs a supplied criterion.** On the seven-port receiver, one continuing actuator needs exactly 29 classes, in both wirings, and a mod-4 phase advances by one on every legal move. A larger reversible record cannot choose between actions. Three declared criteria pick three different policies (C17). *Supplied:* the wiring, the criterion, and whether anything fires. [Wiring.lean; Cycle.lean]
+ 
+ **Continuing into orthogonality, entropy and geometry** [Lean, mine: `checks/Geometry.lean`, exit 0].
+@@ -766,7 +766,7 @@ Billy asked me to follow the math and logic. This section does not survey the ar
+ **Reducing symmetry, composition and cost to the one test** [Lean, mine: `checks/Reduce.lean`, exit 0]. Billy asked me to force these three through the Obelisk algorithm itself: state the question, apply the recovery test, and compute the quotient that the test forces. Each one reduces to the test of step 10.
+ 
+ 19. **Symmetry is recovery.** On a finite set, Q is recoverable from R exactly when Q is unchanged by every permutation that leaves R unchanged. The reason: R's fibres are exactly the orbits of the group of R-preserving permutations. Checked for every Q (2 values) and R (3 values) on 4 and on 5 points, against all 24 and all 120 permutations. A smaller group gives only one direction: recoverable implies invariant, but the trivial group leaves every Q invariant while many Q are not recoverable. So the frame-turn criterion of dimension 15 (Q164: "A reusable record Q fails to determine the orientation χ precisely when some nonzero simultaneous frame turn fixes Q everywhere.") is the special case where the frame turns move points around each fibre of the record. *Generalization:* *a symmetry the record cannot see* and *a distinction the record cannot recover* are one statement.
+-20. **Composition is recovery of the future.** The crossing B(a,b) = (2a − b, a) mod 4 acts on the left pair and the right pair of a triple, and the sensor is x = y. The least memory for every composed continuation is the coarsest partition that refines the sensor and is respected by every crossing: two triples share a state exactly when every continuation gives the same reply. That is the recovery test with the whole future row as the question. My computation from the bare rule gives the source's numbers exactly: 6 states on the 48 mixed triples, 5 with one crossing alone, 10 on all 64 triples; and of the 64 binary sensors on the six states, 56 keep all six, 6 give three and 2 are constant (`3-studies/otherness/gamma-logic-01a2913b/Report.md` §4). *Generalization:* the merge law, the Myhill–Nerode states of F21 and F22, and the boundary law ("max over attained r of the number of distinct T rows at r") are this one computation.
++20. **Composition is recovery of the future.** The crossing B(a,b) = (2a − b, a) mod 4 acts on the left pair and the right pair of a triple, and the sensor is x = y. The least memory for every composed continuation is the coarsest partition that refines the sensor and is respected by every crossing: two triples share a state exactly when every continuation gives the same reply. That is the recovery test with the whole future row as the question. My computation from the bare rule gives the source's numbers exactly: 6 states on the 48 mixed triples, 5 with one crossing alone, 10 on all 64 triples; and of the 64 binary sensors on the six states, 56 keep all six, 6 give three and 2 are constant (`3-studies/otherness/gamma-logic-01a2913b/Report.md` §4). *Generalization:* the merge law, the Myhill–Nerode states of F21 and F22, and the boundary law ("max over attained r of the number of distinct T rows at r") are this one computation. *The hidden version* (added Dec 26). For two cells of signed words the futures split into 60 pure word-states, and the count is the same without the sign. The least cover is not the same. Without the sign, one hidden point sits under 15 of the 60, and 16 points are enough. With the sign, one hidden state sits under at most 5, so at least 12 are needed. The bound uses only which answers are possible, so exact weights may need more. The true least number is open, between 12 and 60. For n cells the hidden memory needs at most 2n bits without the sign, and at least about n²/2 with it (cited: Karanjai, Wallman and Bartlett, arXiv:1802.07744). So the least memory is the number of futures when the record fixes the memory. If the memory may be hidden, the sign bit decides how close to that count it must stay. [`checks/SignBitScan.py`]
+ 21. **Cost is the number of fired crossings.** With otherness (XOR) and constants free, the only charged operation is AND, which is the crossing (step 3). For two inputs, 8 functions cost nothing and 8 cost one AND: D5. For three inputs, 16 cost nothing, 112 cost one and 128 cost two, and no function needs three. Cost k means: k products must be added to the record before the question becomes derivable by XOR alone. That is F17 (determination equals derivation) with a price on each added record. *Generalization:* every cost result in dimension 9 (one AND, disjoint cubics, HC4 and HC5, the reciprocal-passage circuit) counts fired crossings under a stated access model.
+ 
+ **What steps 19 to 21 add.** Symmetry, composition and cost are not three more dimensions beside recovery. Symmetry is recovery seen from the group, composition is recovery of the future row, and cost is the number of crossings needed before recovery by XOR succeeds. With steps 12 to 18, every dimension of the framework that I have put through the test (algebra, logic, memory, geometry, entropy, orthogonality, symmetry, composition, cost) is the one comparison B and its one test, read at a different level. Two things stay outside the test and are always supplied: whether a turn fires, and the weights. Steps 22 to 28 show that physics adds exactly four more supplied items and no new structure.
+@@ -781,10 +781,14 @@ Billy asked me to follow the math and logic. This section does not survey the ar
+ 
+ 25. **The turn is a quantum gate.** With U_a = I + i·H(a), conjugation U P U† sends the word of profile p to a multiple of the word of profile T_a(p), for every one of the 15 × 16 two-qubit pairs. So F18's profile turn is exactly the Clifford action.
+ 26. **Otherness is anticommutation, and the trace rule gives one half.** H(a)H(b) = −H(b)H(a) exactly when B(a,b) = 1, for all pairs. For every other pair, tr(PQ) = tr(P)/2: a test read against another test is a fair coin (steps 12 and 13). The trace rule itself is supplied.
++    - **26a. The sign is one global bit** (added Dec 26). Let w(x, y) say whether swapping the words x and y leaves a trace. Assume four things. It adds up over products, as any central sign does. A word leaves no trace against itself. A word silent to everything leaves no trace. Every turn keeps w the same. Then w is nothing everywhere, or w is B everywhere. [Lean, every size, `sign_is_one_bit`, `checks/SignBit.lean`; also by scan, where of 32,768 candidates on three cells exactly these two survive, `checks/SignBitScan.py`] Both cases exist. Spekkens' toy theory has the first and qubit words have the second, so B and the turns cannot decide it. One trace of order between any two words forces the sign law for all of them. *Reduction:* this is step 45 again. A choice that respects relabelling is one global bit, there for firing and here for order. Step 8 sets the bit when it compares a reply with its own input. `arbitrary_lifts_anticommute` sets it when it takes the four distinctions as linear directions.
++    - **26b. The menu rule** (added Dec 26). With the bit on, B alone says which menus of words are classical. Set aside the words that are silent to the whole menu. A fixed table of answers exists exactly when silence is transitive on the rest. This is Kirby and Love's criterion (arXiv:1904.02260 and 2002.05693). The smallest pattern with no table is four words: a is silent to b and to c, b and c are other, and a is other to some d. [Lean, every size, for no table: `menu_has_no_table`, `checks/SignBit.lean`, from the sign law alone; both directions on all 32,767 two-cell menus and 6,000 sampled three-cell menus: `checks/SignBitScan.py`] Of the 32,767 two-cell menus, 1,571 are classical, and the largest has 7 of the 15 words. The proof builds the Mermin–Peres square out of those four words.
+ 27. **The light cone.** det(tI + xX + yY + zZ) = t² − x² − y² − z², checked on all 2,401 integer points in [−3, 3]⁴. The pooled counts of step 9 give the real slice y = 0; the complex scalar adds y. A Hermitian 2 × 2 table is positive exactly on the future cone. Every unitary conjugation keeps the cone, so by step 19 the cone cannot tell one history from another: "The geometry will never "establish" any "dynamics"" (Q134) is step 19 applied to the cone.
+-28. **The one physical bit the math leaves free, unless no axis is preferred.** Corrected Dec 25 (see *The chain inside the existing Obelisk core*): with no preferred axis, the existing core's `noPreferred_forces_q8` forces the quaternion case. Take two other tests, Z and X. The real lifts generate 8 elements, of which 2 square to −I (the dihedral case). The lifts by i generate 8 elements, of which 6 square to −I (the quaternion case). The two have the same projective action and differ only in the central sign. The math does not choose between them, and comparing XY with YX against a shared sign reference decides it (`3-studies/otherness/gamma-logic-01a2913b/Report.md` §5).
++28. **The one physical bit the math leaves free in one cell, unless no axis is preferred.** Corrected Dec 25 (see *The chain inside the existing Obelisk core*): with no preferred axis, the existing core's `noPreferred_forces_q8` forces the quaternion case. Take two other tests, Z and X. The real lifts generate 8 elements, of which 2 square to −I (the dihedral case). The lifts by i generate 8 elements, of which 6 square to −I (the quaternion case). The two have the same projective action and differ only in the central sign. The math does not choose between them, and comparing XY with YX against a shared sign reference decides it (`3-studies/otherness/gamma-logic-01a2913b/Report.md` §5).
++    - **From two cells on, i is forced** (added Dec 26). Let the sign bit of step 26a be on, and let every turn act on the signed words and leave the centre alone. Then the centre holds an i with i² = −1. The reason is short. The turns carry any charged word to any other, so all charged squares agree up to a central square. Two different silent words x and y have (xy)² = x²y², so every charged square is itself a central square. Two other words p and q have (pq)² = −p²q², so −1 is a central square. With only ±1 in the centre this is impossible. [Lean, every size, no axioms: `i_is_forced`, `no_real_only`, `checks/SignBit.lean`] One cell escapes because it has no two different silent charged words.
++    - **The one-cell condition does not carry over.** On two cells all 16 choices of which words square to −1 have no preferred axis, so that condition selects nothing. None of the 16 is kept by every turn. [`checks/SignBitScan.py`] The condition that works at every size is that every turn acts on the signed words. This gives an i. It does not give the full complex numbers or a continuous phase.
+ 
+-**What steps 22 to 28 add.** The dynamics is forced as a group and free as a word. Physics enters through four supplied items, and nowhere else: a complex scalar (which turns the cone's real slice into the light cone and makes the central sign a quaternion choice), the trace rule (which turns the half law into probability one half), a generator with a time (which turns a word into an evolution), and a shared sign reference (which makes the central sign observable). Everything else in this physics is the one comparison B: anticommutation, the Clifford action, conservation of charge, the cone.
++**What steps 22 to 28 add.** The dynamics is forced as a group and free as a word. Physics enters through four supplied items, and nowhere else: a complex scalar (which turns the cone's real slice into the light cone and allows continuous phases; the i that words of two cells or more need is not supplied, it follows from the sign bit once every turn acts, step 28), the trace rule (which turns the half law into probability one half), a generator with a time (which turns a word into an evolution), and a shared sign reference (which makes the central sign of one cell observable). The sign law itself needs one more supplied bit, whether order leaves a trace, which enters earlier, at step 8 (step 26a). Everything else in this physics is the one comparison B: anticommutation once that bit is on, the Clifford action, conservation of charge, the cone.
+ 
+ **Forcing the language** [Lean, mine: `checks/LangId.lean`, exit 0].
+ 
+@@ -958,7 +962,7 @@ The first seven use only `propext` and `Quot.sound`, with no `Classical.choice`,
+ - **The core already settles three open points, under its stated assumptions.** It starts from two invertible linear swaps on a 2D span (`DistinctionFrame`):
+   - **The signed lift is forced to anticommute** (`arbitrary_lifts_anticommute`). This closes dimension 2's open item, *that bare comparison forces the signed lift*, given the frame.
+   - **C4: the cone is derived.** `constitutive_four_det` gives 4·det = (1 − h)² − (x² + z²). `constitutive_primitives_emerge` recovers the primitives' apex, interior, lateral interface, exterior site, cone and cells, by the doc comment's description "without assuming `r = 1 - h`". This agrees with chain step 9.
+-  - **Step 28's central sign is forced by "no preferred axis".** `noPreferred_forces_q8`: a quadratic refinement of the comparison with no preferred element is exactly the cone refinement, the quaternion one. So the sign is free only if a preferred axis is allowed (the dihedral case has one). I correct step 28 and the list of supplied items accordingly: what physics supplies there is the condition "no preferred axis", or equivalently the complex scalar.
++  - **Step 28's central sign is forced by "no preferred axis".** `noPreferred_forces_q8`: a quadratic refinement of the comparison with no preferred element is exactly the cone refinement, the quaternion one. So the sign is free only if a preferred axis is allowed (the dihedral case has one). I correct step 28 and the list of supplied items accordingly: what physics supplies there is the condition "no preferred axis", or equivalently the complex scalar. **Corrected Dec 26:** this is a one-cell result, and the two conditions are not equivalent beyond one cell. On two cells every central-sign choice has no preferred axis. What forces i there is that every turn acts on the signed words (step 28).
+ - **The firing gap, already in the core.** `FourStates.no_equivariant_merge`: no symmetric merge commutes with both dualities. It has the same shape as steps 46 to 48, a law that respects the symmetries and cannot choose.
+ 
+ **The existing Analysis layer** (Dec 25; `checks/AnalysisBridge.lean`, `checks/build_v6root.sh`). The v6 root package adds `ObeliskV6.Analysis`: 259 files on Mathlib v4.36.0, with its guard files. I built it from a copy outside the repo, with Mathlib required at the revision Physlib pins (no Analysis module imports Physlib). **Every module builds with 0 errors,** including `KrylovPBHCertTen`, a 21 MB kernel certificate for the size-10 two-sheet condition (1,316 s). `ObeliskV6.lean`, which imports every layer, builds. The only error is the guard aggregator's import of the Physlib smoke test, which I left out; by its own comment the smoke test "is not a result". So the whole existing v6 corpus builds under its own pins.
+@@ -990,12 +994,13 @@ So steps 12, 13, 15, 16 and 17, which I had checked myself, were already proved
+ - the first other pair;
+ - the constant, where the parity of the comparison graph fails (step 2);
+ - whether anything fires: one global bit (steps 4, 45);
++- whether order leaves a trace: one global bit (step 26a). With it off, the words are Spekkens' toy theory; with it on, the sign law holds everywhere;
+ - a symmetry-breaking record, or else a uniform mixture over enabled actors (step 46);
+ - one orientation bit per crossing pair, which no record of profiles supplies (step 47);
+ - the criterion that selects among allowed actions (step 11);
+ - the weights between the forced points (step 41);
+ - the real completion (step 9);
+-- for physics: the trace rule, a generator with a time, and either a shared sign reference or the condition that no axis is preferred, which forces the quaternion sign (step 28, corrected by the existing core's `noPreferred_forces_q8`).
++- for physics: the trace rule, a generator with a time, and, for one cell, either a shared sign reference or the condition that no axis is preferred, which forces the quaternion sign (step 28, corrected by the existing core's `noPreferred_forces_q8`). A complex scalar is supplied only for the light cone (step 27) and for continuous phases. For words of two cells or more, i follows from the sign bit once every turn acts on the signed words (step 28).
+ 
+ Everything else is forced.
+ 
+diff --git a/framework-20261223/STATUS.tsv b/framework-20261223/STATUS.tsv
+index eec8e08f..1cd07119 100644
+--- a/framework-20261223/STATUS.tsv
++++ b/framework-20261223/STATUS.tsv
+@@ -59,3 +59,7 @@ palomar	Four Palomar outside-problem packages build	checks/build_palomar.py	18 o
+ 49k	Candidates table and F-policy selection (48 good policies; only F reaches both minima)	checks/PolicyCert.lean	kernel theorems by certificate, importing WiringCert; propext only	n/a
+ 20k	Sensor count: 56 sensors need 6 states, 6 need 3, 2 need 1	checks/SensorCert.lean	kernel theorem by certificate (stable partitions + separating words; lemma coarsest)	n/a
+ turok	Obelisk's two exchanges = Boyle–Turok mirror and duality (radiation + vacuum + curvature)	checks/TurokBridge.lean	Lean 4.36 + Mathlib against the v6 core; standard axioms	n/a
++26a	The sign is one global bit: a turn-invariant order-trace is nothing or B	checks/SignBit.lean (sign_is_one_bit); checks/SignBitScan.py	all sizes + finite (1 to 3 cells)	n/a
++26b	Menu rule: a fixed answer table exists iff silence is transitive off the all-silent words	checks/SignBit.lean (menu_has_no_table); checks/SignBitScan.py	no-table direction all sizes; both directions finite (all two-cell menus)	n/a
++28b	From two cells on, if every turn acts on signed words, the centre holds i with i^2 = -1	checks/SignBit.lean (i_is_forced, no_real_only); checks/SignBitScan.py	all sizes, no axioms + finite	n/a
++20c	Hidden cover: one hidden state under at most 5 of 60 signed two-cell states, against 15 without the sign	checks/SignBitScan.py	finite (possible/impossible answers only)	n/a
+diff --git a/framework-20261223/checks/SignBit.lean b/framework-20261223/checks/SignBit.lean
+new file mode 100644
+index 00000000..2150df76
+--- /dev/null
++++ b/framework-20261223/checks/SignBit.lean
+@@ -0,0 +1,237 @@
++/-! # One bit, then i, then which menus are classical (steps 26a, 26b, 28). Lean 4.15.0 core, no Mathlib.
++From the second pass of the Pusey session, Dec 26, 2026; see `related/PUSEY.md`. -/
++
++/-! ## 1. The sign is one global bit -/
++section OneBit
++variable {V : Type} (add : V → V → V) (B w : V → V → Bool)
++
++/-- The turn by a. -/
++def T (a x : V) : V := if B x a then add x a else x
++
++/-- Any order-trace `w` that is additive, silent on itself, and looks the same after every turn,
++is either nothing or exactly the comparison B. Every size, finite or not. -/
++theorem sign_is_one_bit
++    (Bsymm : ∀ x y, B x y = B y x) (Badd : ∀ x y z, B (add x y) z = xor (B x z) (B y z))
++    (wsymm : ∀ x y, w x y = w y x) (wadd : ∀ x y z, w (add x y) z = xor (w x z) (w y z))
++    (wself : ∀ x, w x x = false)
++    (inv : ∀ a x y, w (T add B a x) (T add B a y) = w x y)
++    (nondeg : ∀ a, (∀ y, B y a = false) → ∀ x, w x a = false) :
++    (∀ x y, w x y = false) ∨ (∀ x y, w x y = B x y) := by
++  have wadd' : ∀ x y z, w x (add y z) = xor (w x y) (w x z) := by
++    intro x y z; rw [wsymm, wadd, wsymm y, wsymm z]
++  have s1 : ∀ a x y, B y a = true → w x a = (w y a && B x a) := by
++    intro a x y hy
++    have h := inv a x y
++    unfold T at h
++    rw [if_pos hy] at h
++    cases hx : B x a
++    · rw [hx, if_neg (by decide), wadd'] at h
++      revert h; cases w x y <;> cases w x a <;> simp
++    · rw [hx, if_pos rfl, wadd, wadd', wadd', wself, wsymm a y] at h
++      revert h; cases w x y <;> cases w x a <;> cases w y a <;> simp
++  have common : ∀ a b p r, B p a = true → B r b = true → ∃ z, B z a = true ∧ B z b = true := by
++    intro a b p r hp hr
++    cases h1 : B p b
++    · cases h2 : B r a
++      · exact ⟨add p r, by rw [Badd, hp, h2]; rfl, by rw [Badd, h1, hr]; rfl⟩
++      · exact ⟨r, h2, hr⟩
++    · exact ⟨p, hp, h1⟩
++  have const : ∀ a b x y, B x a = true → B y b = true → w x a = w y b := by
++    intro a b x y hx hy
++    obtain ⟨z, za, zb⟩ := common a b x y hx hy
++    have e1 := s1 a x z za
++    have e2 := s1 z a b (by rw [Bsymm]; exact zb)
++    have e3 := s1 b y z zb
++    rw [hx, Bool.and_true] at e1
++    rw [Bsymm a z, za, Bool.and_true] at e2
++    rw [hy, Bool.and_true] at e3
++    rw [e1, wsymm, e2, wsymm, e3]
++  by_cases hex : ∃ x a, B x a = true ∧ w x a = true
++  · right
++    obtain ⟨p, q, hB, hw⟩ := hex
++    intro x a
++    cases hx : B x a
++    · by_cases hy : ∃ y, B y a = true
++      · obtain ⟨y, hy⟩ := hy
++        rw [s1 a x y hy, hx, Bool.and_false]
++      · exact nondeg a (fun y => by cases h : B y a; rfl; exact absurd ⟨y, h⟩ hy) x
++    · rw [const a q x p hx hB, hw]
++  · left
++    intro x a
++    by_cases hy : ∃ y, B y a = true
++    · obtain ⟨y, hy⟩ := hy
++      rw [s1 a x y hy]
++      cases h : w y a
++      · rfl
++      · exact absurd ⟨y, a, hy, h⟩ hex
++    · exact nondeg a (fun y => by cases h : B y a; rfl; exact absurd ⟨y, h⟩ hy) x
++end OneBit
++
++/-! ## 2. From two cells on, all turns can act on signed words only if the centre holds i, i² = −1 -/
++section ForcedI
++variable {E : Type} (mul : E → E → E) (one : E) (inv : E → E) (C : E → Prop) (m : E)
++
++/-- `C` is the centre (label zero). `reach`: some symmetry fixing the centre carries any charged word
++onto any other, up to a central factor. `x,y`: two different silent charged words. `p,q`: two other words. -/
++theorem i_is_forced
++    (assoc : ∀ a b c, mul (mul a b) c = mul a (mul b c))
++    (one_mul : ∀ a, mul one a = a) (mul_one : ∀ a, mul a one = a)
++    (inv_mul : ∀ a, mul (inv a) a = one)
++    (Cmul : ∀ a b, C a → C b → C (mul a b)) (Cinv : ∀ a, C a → C (inv a))
++    (Ccomm : ∀ z g, C z → mul z g = mul g z)
++    (sq : ∀ g, C (mul g g)) (mC : C m)
++    (reach : ∀ g h, ¬ C g → ¬ C h → ∃ φ : E → E, (∀ a b, φ (mul a b) = mul (φ a) (φ b)) ∧
++        (∀ z, C z → φ z = z) ∧ ∃ k, C k ∧ φ g = mul k h)
++    (x y : E) (hx : ¬ C x) (hy : ¬ C y) (hxy : ¬ C (mul x y)) (silent : mul x y = mul y x)
++    (p q : E) (hp : ¬ C p) (hq : ¬ C q) (hpq : ¬ C (mul p q)) (other : mul q p = mul m (mul p q)) :
++    ∃ i, C i ∧ mul i i = m := by
++  have mul_inv : ∀ a, mul a (inv a) = one := by
++    intro a
++    have h : mul (inv (inv a)) (mul (inv a) (mul a (inv a))) = mul a (inv a) := by
++      rw [← assoc, inv_mul, one_mul]
++    have h2 : mul (inv a) (mul a (inv a)) = inv a := by rw [← assoc, inv_mul, one_mul]
++    rw [h2, inv_mul] at h; exact h.symm
++  have cancel : ∀ a b c, mul a b = mul a c → b = c := by
++    intro a b c h
++    have := congrArg (mul (inv a)) h
++    rwa [← assoc, ← assoc, inv_mul, one_mul, one_mul] at this
++  -- (k h)² = k² h² for central k
++  have sqk : ∀ k h, C k → mul (mul k h) (mul k h) = mul (mul k k) (mul h h) := by
++    intro k h hk
++    rw [assoc, ← assoc h, ← Ccomm k h hk, assoc k h h, ← assoc]
++  -- all charged squares agree up to a central square
++  have same : ∀ g h, ¬ C g → ¬ C h → ∃ k, C k ∧ mul g g = mul (mul k k) (mul h h) := by
++    intro g h hg hh
++    obtain ⟨φ, hom, fix, k, hk, e⟩ := reach g h hg hh
++    exact ⟨k, hk, by rw [← fix _ (sq g), hom, e, sqk k h hk]⟩
++  -- y² is a central square
++  have ysq : ∃ k, C k ∧ mul y y = mul k k := by
++    obtain ⟨k, hk, e⟩ := same (mul x y) x hxy hx
++    refine ⟨k, hk, cancel (mul x x) _ _ ?_⟩
++    rw [← Ccomm (mul k k) (mul x x) (Cmul k k hk hk), ← e, assoc, assoc, ← assoc y x y, ← silent, assoc x y y]
++  -- hence every charged square is a central square
++  have all : ∀ g, ¬ C g → ∃ k, C k ∧ mul g g = mul k k := by
++    intro g hg
++    obtain ⟨k, hk, e⟩ := ysq
++    obtain ⟨l, hl, e'⟩ := same g y hg hy
++    exact ⟨mul l k, Cmul l k hl hk, by rw [e', e, sqk l k hl]⟩
++  obtain ⟨a, ha, ea⟩ := all p hp
++  obtain ⟨b, hb, eb⟩ := all q hq
++  obtain ⟨c, hc, ec⟩ := all (mul p q) hpq
++  have hab := Cmul a b ha hb
++  -- (pq)² = m p² q² = m (ab)²
++  have key : mul c c = mul m (mul (mul a b) (mul a b)) := by
++    rw [← ec, sqk a b ha, ← ea, ← eb, assoc p q, ← assoc q p q, other, assoc m, ← assoc p m,
++      ← Ccomm m p mC, assoc m p, assoc p q q, ← assoc p p]
++  refine ⟨mul c (inv (mul a b)), Cmul _ _ hc (Cinv _ hab), ?_⟩
++  have hi := Cinv _ hab
++  rw [sqk c _ hc, key, assoc, ← sqk (mul a b) _ hab, mul_inv, one_mul, mul_one]
++
++/-- With only ±1 in the centre it cannot be done. -/
++theorem no_real_only (one_mul : ∀ a, mul one a = a) (mm : mul m m = one) (ne : one ≠ m)
++    (only : ∀ z, C z → z = one ∨ z = m) : ¬ ∃ i, C i ∧ mul i i = m := by
++  rintro ⟨i, hi, e⟩
++  rcases only i hi with h | h
++  · rw [h, one_mul] at e; exact ne e
++  · rw [h, mm] at e; exact ne e
++end ForcedI
++
++/-! ## 3. A menu of words is quantum as soon as silence fails to be transitive on it -/
++section Menus
++variable {E : Type} (mul : E → E → E) (neg : E → E)
++
++theorem square_on_menu
++    (assoc : ∀ a b c, mul (mul a b) c = mul a (mul b c))
++    (neg_mul : ∀ a b, mul (neg a) b = neg (mul a b)) (mul_neg : ∀ a b, mul a (neg b) = neg (mul a b))
++    (nn : ∀ a, neg (neg a) = a)
++    (S : E → Prop) (cl : ∀ g h, S g → S h → mul g h = mul h g → S (mul g h))
++    (v : E → Int) (vneg : ∀ g, S g → v (neg g) = - v g) (v0 : ∀ g, S g → v g ≠ 0)
++    (vmul : ∀ g h, S g → S h → mul g h = mul h g → v (mul g h) = v g * v h)
++    (A₁ A₂ B₁ B₂ : E) (sA₁ : S A₁) (sA₂ : S A₂) (sB₁ : S B₁) (sB₂ : S B₂)
++    (h1 : mul A₁ B₁ = neg (mul B₁ A₁)) (h2 : mul A₂ B₂ = neg (mul B₂ A₂))
++    (cAA : mul A₁ A₂ = mul A₂ A₁) (cBB : mul B₁ B₂ = mul B₂ B₁)
++    (c12 : mul A₁ B₂ = mul B₂ A₁) (c21 : mul A₂ B₁ = mul B₁ A₂) : False := by
++  have one : ∀ A A' B B' : E, mul A' B' = neg (mul B' A') → mul A' B = mul B A' → mul B B' = mul B' B →
++      mul (mul A A') (mul B B') = neg (mul (mul A B') (mul B A')) := by
++    intro A A' B B' h c cb
++    have e1 : mul A' (mul B B') = neg (mul B' (mul B A')) := by
++      rw [← assoc, c, assoc, h, mul_neg, ← assoc, cb, assoc]
++    rw [assoc, e1, mul_neg, assoc]
++  have key := one A₁ A₂ B₁ B₂ h2 c21 cBB
++  have key' : mul (mul B₁ B₂) (mul A₁ A₂) = neg (mul (mul B₁ A₂) (mul A₁ B₂)) :=
++    one B₁ B₂ A₁ A₂ (by rw [h2, nn]) c12.symm cAA
++  have x1 : mul (mul A₁ B₂) (mul B₁ A₂) = mul (mul B₁ A₂) (mul A₁ B₂) := by
++    have l : mul (mul A₁ B₂) (mul B₁ A₂) = mul (mul A₁ B₁) (mul B₂ A₂) := by
++      rw [assoc, ← assoc B₂, ← cBB, assoc B₁, ← assoc]
++    have r : mul (mul B₁ A₂) (mul A₁ B₂) = mul (mul B₁ A₁) (mul A₂ B₂) := by
++      rw [assoc, ← assoc A₂, ← cAA, assoc A₁, ← assoc]
++    rw [l, r, h1, h2, neg_mul, mul_neg]
++  have x2 : mul (mul A₁ A₂) (mul B₁ B₂) = mul (mul B₁ B₂) (mul A₁ A₂) := by rw [key, key', x1]
++  have sAA := cl _ _ sA₁ sA₂ cAA
++  have sBB := cl _ _ sB₁ sB₂ cBB
++  have s12 := cl _ _ sA₁ sB₂ c12
++  have s21 := cl _ _ sB₁ sA₂ c21.symm
++  have a := vmul _ _ sAA sBB x2
++  have b := vmul _ _ s12 s21 x1
++  rw [key, vneg _ (cl _ _ s12 s21 x1), b, vmul _ _ sA₁ sB₂ c12, vmul _ _ sB₁ sA₂ c21.symm,
++    vmul _ _ sA₁ sA₂ cAA, vmul _ _ sB₁ sB₂ cBB] at a
++  have e : v A₁ * v A₂ * (v B₁ * v B₂) = v A₁ * v B₂ * (v B₁ * v A₂) := by
++    simp only [Int.mul_comm, Int.mul_left_comm, Int.mul_assoc]
++  rw [e] at a
++  have nz : v A₁ * v B₂ * (v B₁ * v A₂) ≠ 0 :=
++    Int.mul_ne_zero (Int.mul_ne_zero (v0 _ sA₁) (v0 _ sB₂)) (Int.mul_ne_zero (v0 _ sB₁) (v0 _ sA₂))
++  omega
++
++/-- a is silent to b and to c, b and c are other, and a is not silent to everything (d). Then no table. -/
++theorem menu_has_no_table
++    (assoc : ∀ a b c, mul (mul a b) c = mul a (mul b c))
++    (neg_mul : ∀ a b, mul (neg a) b = neg (mul a b)) (mul_neg : ∀ a b, mul a (neg b) = neg (mul a b))
++    (nn : ∀ a, neg (neg a) = a)
++    (S : E → Prop) (cl : ∀ g h, S g → S h → mul g h = mul h g → S (mul g h))
++    (v : E → Int) (vneg : ∀ g, S g → v (neg g) = - v g) (v0 : ∀ g, S g → v g ≠ 0)
++    (vmul : ∀ g h, S g → S h → mul g h = mul h g → v (mul g h) = v g * v h)
++    (a b c d : E) (sa : S a) (sb : S b) (sc : S c) (sd : S d)
++    (ab : mul a b = mul b a) (ac : mul a c = mul c a) (bc : mul b c = neg (mul c b))
++    (ad : mul a d = neg (mul d a))
++    (db : mul d b = mul b d ∨ mul d b = neg (mul b d)) (dc : mul d c = mul c d ∨ mul d c = neg (mul c d)) :
++    False := by
++  have go : ∀ e, S e → mul a e = neg (mul e a) → mul e b = mul b e → mul e c = mul c e → False := by
++    intro e se ae eb ec
++    exact square_on_menu mul neg assoc neg_mul mul_neg nn S cl v vneg v0 vmul a b e c sa sb se sc
++      ae bc ab ec ac eb.symm
++  -- e other to b, silent to c: use e·c
++  have go2 : ∀ e, S e → mul a e = neg (mul e a) → mul e b = neg (mul b e) → mul e c = mul c e → False := by
++    intro e se ae eb ec
++    refine go (mul e c) (cl _ _ se sc ec) ?_ ?_ ?_
++    · rw [← assoc, ae, neg_mul, assoc, ac, assoc]
++    · rw [assoc, show mul c b = neg (mul b c) by rw [bc, nn], mul_neg, ← assoc, eb, neg_mul, nn, assoc]
++    · rw [ec, assoc, ec]
++  have go3 : ∀ e, S e → mul a e = neg (mul e a) → mul e b = mul b e → mul e c = neg (mul c e) → False := by
++    intro e se ae eb ec
++    refine go (mul e b) (cl _ _ se sb eb) ?_ ?_ ?_
++    · rw [← assoc, ae, neg_mul, assoc, ab, assoc]
++    · rw [eb, assoc, eb]
++    · rw [assoc, bc, mul_neg, ← assoc, ec, neg_mul, nn, assoc]
++  rcases db with hb | hb <;> rcases dc with hc | hc
++  · exact go d sd ad hb hc
++  · exact go3 d sd ad hb hc
++  · exact go2 d sd ad hb hc
++  · -- d other to a, b, c: use d·(a·b), other to a and b, silent to c
++    have sab := cl _ _ sa sb ab
++    have dab : mul d (mul a b) = mul (mul a b) d := by
++      rw [← assoc, show mul d a = neg (mul a d) by rw [ad, nn], neg_mul, assoc, hb, mul_neg, nn, assoc]
++    have wa : mul (mul a b) a = mul a (mul a b) := by rw [assoc, ab]
++    have wb : mul (mul a b) b = mul b (mul a b) := by rw [← assoc b a b, ← ab]
++    have wc : mul (mul a b) c = neg (mul c (mul a b)) := by
++      rw [assoc, bc, mul_neg, ← assoc a c b, ac, assoc c a b]
++    refine go2 (mul d (mul a b)) (cl _ _ sd sab dab) ?_ ?_ ?_
++    · rw [← assoc a d, ad, neg_mul, assoc d a, assoc d (mul a b) a, wa]
++    · rw [assoc d (mul a b) b, wb, ← assoc d b, hb, neg_mul, assoc b d]
++    · rw [assoc d (mul a b) c, wc, mul_neg, ← assoc d c, hc, neg_mul, nn, assoc c d]
++end Menus
++
++#print axioms sign_is_one_bit
++#print axioms i_is_forced
++#print axioms no_real_only
++#print axioms square_on_menu
++#print axioms menu_has_no_table
+diff --git a/framework-20261223/checks/SignBit.log b/framework-20261223/checks/SignBit.log
+new file mode 100644
+index 00000000..17313820
+--- /dev/null
++++ b/framework-20261223/checks/SignBit.log
+@@ -0,0 +1,5 @@
++'sign_is_one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
++'i_is_forced' does not depend on any axioms
++'no_real_only' does not depend on any axioms
++'square_on_menu' depends on axioms: [propext, Quot.sound]
++'menu_has_no_table' depends on axioms: [propext, Quot.sound]
+diff --git a/framework-20261223/checks/SignBitScan.log b/framework-20261223/checks/SignBitScan.log
+new file mode 100644
+index 00000000..b1aa2bf5
+--- /dev/null
++++ b/framework-20261223/checks/SignBitScan.log
+@@ -0,0 +1,11 @@
++26a cells=1: of 2 candidate traces, every turn keeps ['none', 'B']
++26a cells=2: of 64 candidate traces, every turn keeps ['none', 'B']
++26a cells=3: of 32768 candidate traces, every turn keeps ['none', 'B']
++28  cells=1: of 4 central-sign choices, 1 pass "no preferred axis" and 1 are kept by every turn
++28  cells=2: of 16 central-sign choices, 16 pass "no preferred axis" and 0 are kept by every turn
++26b two cells: the rule holds on all 32767 menus; 1571 are classical; the largest has 7 words
++26b three cells: the rule holds on 6000 sampled menus
++20  two cells, signed: 60 pure states; one hidden state sits under at most 5; so at least 12 hidden states
++20  two cells, no sign: 60 pure states over 16 hidden points; each point sits under 15
++20  one cell, two independent copies: only the 6 single-state sets survive, so the cover is a partition
++ALL PASS
+diff --git a/framework-20261223/checks/SignBitScan.py b/framework-20261223/checks/SignBitScan.py
+new file mode 100644
+index 00000000..aaf53797
+--- /dev/null
++++ b/framework-20261223/checks/SignBitScan.py
+@@ -0,0 +1,120 @@
++#!/usr/bin/env python3
++"""Finite checks for steps 10, 20, 26a, 26b and 28 (Pusey session, second pass, Dec 26, 2026).
++Plain Python, no packages, about 15 seconds. Every printed fact is also asserted."""
++import itertools, random
++pc = lambda x: bin(x).count('1')
++
++def cell(n):
++    """Labels are ints x | z<<n. s(v,w) is the sign of P(v)P(w) = (-1)^s P(v^w) for silent Hermitian words."""
++    X = lambda v: v & (2**n - 1); Z = lambda v: v >> n
++    B = lambda v, w: (pc(X(v) & Z(w)) + pc(Z(v) & X(w))) % 2
++    def s(v, w):
++        p = (pc(X(v) & Z(v)) + pc(X(w) & Z(w)) + 2*pc(Z(v) & X(w)) - pc(X(v ^ w) & Z(v ^ w))) % 4
++        assert p in (0, 2); return p // 2
++    return list(range(1, 4**n)), B, s
++
++# 26a. order-traces kept by every turn
++for n in (1, 2, 3):
++    V, B, _ = cell(n); E = [1 << i for i in range(2*n)]; pairs = list(itertools.combinations(range(2*n), 2))
++    good = []
++    for bits in itertools.product((0, 1), repeat=len(pairs)):
++        M = [p for p, b in zip(pairs, bits) if b]
++        w = lambda x, y: sum((x >> i & 1)*(y >> j & 1) + (x >> j & 1)*(y >> i & 1) for i, j in M) % 2
++        T = lambda a, x: x ^ a if B(x, a) else x
++        if all(w(T(a, x), T(a, y)) == w(x, y) for a in V for x, y in itertools.combinations(E, 2)):
++            good.append('none' if not M else 'B' if all(w(x, y) == B(x, y) for x in E for y in E) else 'other')
++    assert good == ['none', 'B']
++    print(f'26a cells={n}: of {2**len(pairs)} candidate traces, every turn keeps {good}')
++
++# 28. which words square to -1: the 4^n refinements q of B
++for n in (1, 2):
++    V, B, _ = cell(n); basis = [1 << i for i in range(2*n)]; kept = free = 0
++    for l in range(4**n):
++        q = [(pc((v & (2**n - 1)) & (v >> n)) + pc(l & v)) % 2 for v in range(4**n)]
++        kept += all(q[v ^ a if B(v, a) else v] == q[v] for a in V for v in V)
++        fixed = set(V)
++        def rec(im):
++            if len(im) == 2*n:
++                ap = [0]*4**n
++                for v in V:
++                    for j in range(2*n):
++                        if v >> j & 1: ap[v] ^= im[j]
++                if all(q[ap[v]] == q[v] for v in V): fixed.difference_update([v for v in fixed if ap[v] != v])
++                return
++            k = len(im)
++            for c in V:
++                if q[c] == q[basis[k]] and all(B(c, im[j]) == B(basis[k], basis[j]) for j in range(k)): rec(im + [c])
++        rec([]); free += not fixed
++    assert (kept, free) == ((1, 1) if n == 1 else (0, 16))
++    print(f'28  cells={n}: of {4**n} central-sign choices, {free} pass "no preferred axis" and {kept} are kept by every turn')
++
++# 26b. menus: a value table exists iff silence is transitive off the words silent to the whole menu
++def closure(S, B):
++    S = set(S); todo = list(S)
++    while todo:
++        a = todo.pop()
++        for b in list(S):
++            if a != b and not B(a, b) and a ^ b not in S: S.add(a ^ b); todo.append(a ^ b)
++    return S
++def table(S, B, s):
++    ix = {v: i for i, v in enumerate(sorted(S))}; piv = {}
++    for a, b in itertools.combinations(sorted(S), 2):
++        if not B(a, b) and a ^ b > b:
++            r = 1 << ix[a] | 1 << ix[b] | 1 << ix[a ^ b]; c = s(a, b)
++            while r:
++                h = r.bit_length() - 1
++                if h not in piv: piv[h] = (r, c); break
++                r ^= piv[h][0]; c ^= piv[h][1]
++            else:
++                if c: return False
++    return True
++def transitive(S, B):
++    R = [a for a in S if any(B(a, b) for b in S)]
++    return not any(not B(a, b) and not B(a, c) and B(b, c) for a in R for b, c in itertools.combinations(R, 2) if a != b and a != c)
++V, B, s = cell(2); classical = big = 0
++for m in range(1, 2**15):
++    S = [V[i] for i in range(15) if m >> i & 1]; t = table(closure(S, B), B, s)
++    assert t == transitive(S, B); classical += t; big = max(big, len(S)*t)
++assert (classical, big) == (1571, 7)
++print(f'26b two cells: the rule holds on all {2**15 - 1} menus; {classical} are classical; the largest has {big} words')
++V, B, s = cell(3); random.seed(1); N = 6000
++for _ in range(N):
++    S = random.sample(V, random.choice([3, 4, 5, 6, 7, 8]))
++    if random.random() < .5: z = random.choice(V); S = [z] + [v for v in S if not B(v, z)]
++    assert table(closure(S, B), B, s) == transitive(S, B)
++print(f'26b three cells: the rule holds on {N} sampled menus')
++
++# 10, 20. how many pure word-states can one hidden state sit under? (two cells; possible/impossible only)
++V, B, s = cell(2); states = []
++for a, b in itertools.combinations(V, 2):
++    if not B(a, b) and a ^ b > b:
++        for x, y in itertools.product((0, 1), repeat=2): states.append({a: x, b: y, a ^ b: (x + y + s(a, b)) % 2})
++key = lambda d: tuple(sorted(d.items())); ix = {key(d): i for i, d in enumerate(states)}; N = len(states)
++def post(i, o, k):
++    d = states[i]
++    if o in d: return i if d[o] == k else None
++    c = next(v for v in d if not B(v, o))
++    return ix[key({o: k, c: d[c], o ^ c: (k + d[c] + s(o, c)) % 2})]
++P = {(o, k): [post(i, o, k) for i in range(N)] for o in V for k in (0, 1)}
++orth = [[any(states[j].get(v, x) != x for v, x in states[i].items()) for j in range(N)] for i in range(N)]
++def image(F, o, k):
++    im = {P[o, k][i] for i in F}; return None if None in im else frozenset(im)
++clean = lambda F: not any(orth[i][j] for i, j in itertools.combinations(F, 2))
++def shared(F): return all(any((im := image(F, o, k)) is not None and clean(im) for k in (0, 1)) for o in V)
++level = [frozenset([i]) for i in range(N)]; fam = set(level); size = 1
++while level:
++    nxt = {F | {j} for F in level for j in range(max(F) + 1, N) if not any(orth[i][j] for i in F)}
++    level = [G for G in nxt if all(G - {i} in fam for i in G) and shared(G)]; fam |= set(level); size += bool(level)
++assert all(any(image(F, o, k) in fam for k in (0, 1)) for F in fam for o in V)   # 5 still stands after every further reading
++assert (N, size) == (60, 5)
++print(f'20  two cells, signed: {N} pure states; one hidden state sits under at most {size}; so at least {-(-N//size)} hidden states')
++pts = range(16); toy = {frozenset(p for p in pts if pc(a & p) % 2 == x and pc(b & p) % 2 == y)
++                        for a, b in itertools.combinations(V, 2) if not B(a, b) for x in (0, 1) for y in (0, 1)}
++assert len(toy) == 60 and {sum(p in t for t in toy) for p in pts} == {15}
++print('20  two cells, no sign: 60 pure states over 16 hidden points; each point sits under 15')
++one = [(v, x) for v in (1, 2, 3) for x in (0, 1)]; spread = lambda v: (v & 1) | (v >> 1) << 2
++def prod(a, b): return next(i for i, d in enumerate(states) if d.get(spread(a[0])) == a[1] and d.get(spread(b[0]) << 1) == b[1])
++ok = [F for r in range(1, 7) for F in itertools.combinations(one, r) if frozenset(prod(a, b) for a in F for b in F) in fam]
++assert len(ok) == 6 and all(len(F) == 1 for F in ok)
++print('20  one cell, two independent copies: only the 6 single-state sets survive, so the cover is a partition')
++print('ALL PASS')
+diff --git a/framework-20261223/tools/run_all.sh b/framework-20261223/tools/run_all.sh
+index 9be3200c..bd51ce58 100755
+--- a/framework-20261223/tools/run_all.sh
++++ b/framework-20261223/tools/run_all.sh
+@@ -14,11 +14,13 @@ report() { if [ "$2" = 0 ]; then echo "PASS  $1"; else echo "FAIL  $1 ($3)"; fai
+ 
+ # 1. Lean 4.15.0 core files (finite checks and core proofs)
+ for f in Chain Cone Gamma Wiring Cycle Geometry Reduce Dynamics Physics LangId CommGauge GenProbTime \
+-         Firing Candidates Fpolicy Core Extension DynamicsKernel GenProbTimeKernel ReduceKernel WiringCert CostCert SensorCert SignSquare; do
++         Firing Candidates Fpolicy Core Extension DynamicsKernel GenProbTimeKernel ReduceKernel WiringCert CostCert SensorCert SignSquare SignBit; do
+   out=$(cd "$FW/checks" && timeout 1200 lean "$f.lean" 2>&1); rc=$?
+   echo "$out" | grep -q "error" && rc=1
+   report "checks/$f.lean" $rc "see output"
+ done
++out=$(python3 -I "$FW/checks/SignBitScan.py" 2>&1); rc=$?
++report "checks/SignBitScan.py" $rc "$(echo "$out" | tail -1)"
+ # PolicyCert imports WiringCert as a module (its viable set and classes are proved there)
+ mkdir -p "$WORK/olean"
+ out=$(cd "$FW/checks" && lean -R . -o "$WORK/olean/WiringCert.olean" WiringCert.lean 2>&1 && \

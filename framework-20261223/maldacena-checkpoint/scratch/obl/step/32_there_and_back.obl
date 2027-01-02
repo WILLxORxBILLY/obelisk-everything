@@ -1,0 +1,40 @@
+# Steps 26e and 89. x is changed by y, and then changed back by y. Is the result the same as x?
+# By comparisons: yes, now and after every later turn (26e). By how it was built: no (89). F13, O13.1: "In the pure fragment no
+# observable distinguishes a from [[a,b],b] except cost and trace." The entries: x, y, [x,y], [y,x], [[x,y],y].
+model ThereAndBack { case 5 }
+# comparisons with x and with y, now
+read vs_x = [0, 1, 1, 1, 0]
+read vs_y = [1, 0, 1, 1, 1]
+# the same two comparisons after a turn by x, by y, by x then y, and by y then x
+read vs_x_after_x = [0, 1, 1, 1, 0]
+read vs_y_after_x = [1, 1, 0, 0, 1]
+read vs_x_after_y = [1, 1, 0, 0, 1]
+read vs_y_after_y = [1, 0, 1, 1, 1]
+read vs_x_after_xy = [1, 0, 1, 1, 1]
+read vs_y_after_xy = [1, 1, 0, 0, 1]
+read vs_x_after_yx = [1, 1, 0, 0, 1]
+read vs_y_after_yx = [0, 1, 1, 1, 0]
+# how it was built: a start or made, left part (two bits), right part
+read made = [0, 0, 1, 1, 1]
+read left0 = [0, 1, 0, 1, 0]
+read left1 = [0, 0, 0, 0, 1]
+read right = [0, 0, 1, 0, 1]
+read is_back = [0, 0, 0, 0, 1]
+# what the comparisons say now settles what they say after every turn
+prove covers([vs_x, vs_y], vs_x_after_x)
+prove covers([vs_x, vs_y], vs_y_after_x)
+prove covers([vs_x, vs_y], vs_x_after_y)
+prove covers([vs_x, vs_y], vs_y_after_y)
+prove covers([vs_x, vs_y], vs_x_after_xy)
+prove covers([vs_x, vs_y], vs_y_after_xy)
+prove covers([vs_x, vs_y], vs_x_after_yx)
+prove covers([vs_x, vs_y], vs_y_after_yx)
+# so no comparison, now or later, tells the thing that came back from x
+refute covers([vs_x, vs_y, vs_x_after_x, vs_y_after_x, vs_x_after_y, vs_y_after_y, vs_x_after_xy, vs_y_after_xy, vs_x_after_yx, vs_y_after_yx], is_back)
+read one = [1, 1, 1, 1, 1]
+read like_x = change(other(one, vs_x), vs_y)
+prove force(like_x, 1, is_back, "free")
+refute perp([vs_x, vs_y])
+# how it was built does
+prove covers([made, left0, left1, right], is_back)
+prove perp([made, left0, left1, right])
