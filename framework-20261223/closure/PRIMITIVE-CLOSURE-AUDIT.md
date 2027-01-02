@@ -2021,5 +2021,12 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   in; on nets of squares 474 fails, but 466's order with the symmetry law picks the checkerboard order (3 × 3 grid: 2,398 orders in
   79 classes, one kept by all 8 symmetries), so 474 and balanced 466 cover each other's gaps, read off the start; open, one law for a
   start with both kinds of ring. Lincoln withdraws "only w needs no name" in favour of Finster's exchange.
+- *"Force the shared time" (Billy, in the Ellis session; run 99 under way, not a result).* Ellis's lead, by hand: at most one time,
+  since two would need two sure things other to each other, (t₁w₁ + t₂w₂ + X)(t₁w₁ + t₂w₂ − X) = −(t₁² + t₂² − r²), while what is sure
+  together is silent; all sure corners of one reader are one time, since sure w₁, w₂ are silent, w₁w₂ squares to +1 and is settled,
+  so w₂ = ±w₁ (this also makes Finster's three times of one record one time, in step) [both checked here by hand]; for all readers,
+  one fact with many copies held together by c (run 94): whoever misses a copy has it as an i, any two copies are in step, so all who
+  miss at least one copy share one time, and only one who reaches all copies and is sure of c stands outside (Wigner and the friend);
+  not shared: the three ways of space. Next, if it stands: why one space.
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
