@@ -1457,4 +1457,12 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   in. Open, Pusey's next: where unequal counts come from, since acts of the register alone are (1,1); a lead, not shown: step 58
   has unequal numbers by itself, (1,1,2), (5,5,2), (21,21,50). Pusey's weakest spot: a sum of ways is taken as one act, with the
   size divided out at the end, the rule of sums of quantum mechanics, not derived.
+  *Lincoln's attack on 446 (relayed to Pusey):* the formula is right and known, conjugation by a Clifford rotor turning s by the
+  angle θ with tan(θ/2) = v/u, so whole counts give the rational angles of Pythagorean triples, which fits step 78. But what 446 puts
+  in is the three quantum rules: the rule of sums (an act with counts is a weighted sum of two makings, not a register act; it needs
+  a space of formal sums, the linear structure the handoff asks not to stipulate), the adding reading, and the rule of odds
+  p = (1 + r)/2, the spin-half Born rule (the symmetry law forces equal weights within an orbit, not how weight goes with a
+  continuous angle). So 446 is "a representation of quantum odds by acts, not a derivation of them". Lincoln's suggested limits
+  line: "the rule of sums (an act with counts), the reading and the rule of odds are the three quantum rules, put in; what is shown
+  is that the register's acts carry them, with step 78's counts." 
 
