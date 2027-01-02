@@ -1,0 +1,52 @@
+# Idle and enacted worlds on the four-profile plane.
+# Cases alternate idle, enacted. Original profiles repeat; current profiles apply turn(A) only on enacted cases.
+# Do not run reuse or compile on the duplicated original domain: successor lookup returns the first matching profile.
+model SovereignQuotients {
+  port [A = [1, 0], B = [0, 1], C = [1, 1], S = [1, -1]]
+  compare([[A, B]])
+}
+q0 = other(A, A)
+q_ab = other(A, B)
+case originals = [q0, q0, A, A, B, B, q_ab, q_ab]
+case current = [q0, turn(A, q0), A, turn(A, A), B, turn(A, B), q_ab, turn(A, q_ab)]
+read issued = [0, 1, 0, 1, 0, 1, 0, 1]
+read o_a = compare(A, originals)
+read o_b = compare(B, originals)
+read c_a = compare(A, current)
+read c_b = compare(B, current)
+read orig_code = [0, 0, 1, 1, 2, 2, 3, 3]
+read joint = [0, 0, 5, 5, 10, 11, 15, 14]
+read v_orig = change(o_a, o_b)
+read v_now = change(c_a, c_b)
+read moved = other(o_b, c_b)
+
+# Complete original comparisons do not recover issuance.
+refute covers([o_a, o_b], issued)
+prove force(orig_code, 0, issued, "free")
+prove force(orig_code, 2, issued, "free")
+
+# Re-reading after a possible turn still collides on the fixed locus of turn(A).
+refute covers([o_a, o_b, c_a, c_b], issued)
+refute covers(joint, issued)
+prove force(joint, 0, issued, "free")
+prove force(joint, 5, issued, "free")
+
+# Off the fixed locus, original together with current forces issuance.
+prove force(joint, 10, issued, 0)
+prove force(joint, 11, issued, 1)
+prove force(joint, 15, issued, 0)
+prove force(joint, 14, issued, 1)
+
+# A detected displacement forces issuance; silence of displacement does not force idle.
+prove force(moved, 1, issued, 1)
+prove force(moved, 0, issued, "free")
+refute covers(moved, issued)
+
+# Unknown occurrence: the complete original record does not determine the later answer.
+refute covers(orig_code, v_now)
+prove force(orig_code, 2, v_now, "free")
+refute covers(v_orig, v_now)
+prove covers([c_a, c_b], v_now)
+
+# The original answer collision remains after the possible turn is ignored.
+refute covers(o_a, v_orig)

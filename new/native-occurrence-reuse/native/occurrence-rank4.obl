@@ -1,0 +1,43 @@
+# Rank-4 idle/enacted bank. Sixteen profiles, each idle then enacted by turn(A).
+# Do not run reuse or compile on the duplicated original domain.
+model TwoPlanes {
+  port [A = [1, 0], B = [0, 1], C = [1, 0], D = [0, 1]]
+  compare([[A, B], [C, D]])
+}
+z = other(A, A)
+p0 = z
+p1 = A
+p2 = B
+p3 = other(A, B)
+p4 = C
+p5 = other(A, C)
+p6 = other(B, C)
+p7 = other(other(A, B), C)
+p8 = D
+p9 = other(A, D)
+p10 = other(B, D)
+p11 = other(other(A, B), D)
+p12 = other(C, D)
+p13 = other(A, other(C, D))
+p14 = other(B, other(C, D))
+p15 = other(other(A, B), other(C, D))
+case originals = [p0, p0, p1, p1, p2, p2, p3, p3, p4, p4, p5, p5, p6, p6, p7, p7, p8, p8, p9, p9, p10, p10, p11, p11, p12, p12, p13, p13, p14, p14, p15, p15]
+case current = [p0, turn(A, p0), p1, turn(A, p1), p2, turn(A, p2), p3, turn(A, p3), p4, turn(A, p4), p5, turn(A, p5), p6, turn(A, p6), p7, turn(A, p7), p8, turn(A, p8), p9, turn(A, p9), p10, turn(A, p10), p11, turn(A, p11), p12, turn(A, p12), p13, turn(A, p13), p14, turn(A, p14), p15, turn(A, p15)]
+read issued = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read o_a = compare(A, originals)
+read o_b = compare(B, originals)
+read o_c = compare(C, originals)
+read o_d = compare(D, originals)
+read c_a = compare(A, current)
+read c_b = compare(B, current)
+read c_c = compare(C, current)
+read c_d = compare(D, current)
+read full = [o_a, o_b, o_c, o_d, c_a, c_b, c_c, c_d]
+read moved = other(o_b, c_b)
+
+refute covers([o_a, o_b, o_c, o_d], issued)
+refute covers(full, issued)
+prove force(full, 0, issued, "free")
+prove force(moved, 1, issued, 1)
+prove force(moved, 0, issued, "free")
+refute covers(moved, issued)

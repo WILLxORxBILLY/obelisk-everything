@@ -1,0 +1,16 @@
+# A constant occurrence bit does not repair the N04 answer collision.
+model SovereignQuotients {
+  port [A = [1, 0], B = [0, 1], C = [1, 1], S = [1, -1]]
+  compare([[A, B]])
+}
+q0 = other(A, A)
+q_ab = other(A, B)
+case profiles = [q0, A, B, q_ab]
+read r_a = compare(A, profiles)
+read r_b = compare(B, profiles)
+read v_both = change(r_a, r_b)
+read idle = [0, 0, 0, 0]
+
+refute covers([r_a, idle], v_both)
+prove derive([r_a, r_b], v_both)
+prove covers(idle, idle)

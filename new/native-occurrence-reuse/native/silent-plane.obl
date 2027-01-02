@@ -1,0 +1,21 @@
+# A silent second plane does not repair occurrence of turn(A).
+model TwoPlanes {
+  port [A = [1, 0], B = [0, 1], C = [1, 0], D = [0, 1]]
+  compare([[A, B], [C, D]])
+}
+z = other(A, A)
+p0 = z
+p1 = A
+p2 = B
+p3 = other(A, B)
+case current = [p0, turn(A, p0), p1, turn(A, p1), p2, turn(A, p2), p3, turn(A, p3)]
+read issued = [0, 1, 0, 1, 0, 1, 0, 1]
+read r_a = compare(A, current)
+read r_b = compare(B, current)
+read r_c = compare(C, current)
+read r_d = compare(D, current)
+read full = [r_a, r_b, r_c, r_d]
+
+refute covers(full, issued)
+prove force(full, 0, issued, "free")
+refute derive(full, issued)

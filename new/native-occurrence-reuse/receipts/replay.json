@@ -1,0 +1,1361 @@
+{
+  "independent": {
+    "actor_images_from_B": [
+      2,
+      3,
+      1
+    ],
+    "n04_answer_collision": [
+      2,
+      3
+    ],
+    "n04_future_classes": 3,
+    "rank2_fixed_profiles": [
+      0,
+      1
+    ],
+    "rank2_issued_collision_joint": [
+      0,
+      1
+    ],
+    "rank2_issued_collision_original": [
+      0,
+      1
+    ],
+    "rank2_later_answer_collision_original": [
+      4,
+      5
+    ],
+    "rank2_moved_forces_issued": true,
+    "rank2_moved_profiles": [
+      2,
+      3
+    ],
+    "rank4_displacement_ones": 8,
+    "rank4_fixed_profiles": 8,
+    "rank4_issued_collision_joint": [
+      0,
+      1
+    ],
+    "rank4_worlds": 32,
+    "silent_plane_collision": [
+      0,
+      1
+    ]
+  },
+  "inversions": 51,
+  "native": {
+    "actor-recovery.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "attained_classes": 3,
+            "decoder": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "attained_classes": 3,
+            "decoder": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "attained_classes": 3,
+            "decoder": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "formula": "other(bit(0), change(read(0), other(read(1), bit(0))))",
+            "status": "derived",
+            "tree_change_cost": 1
+          },
+          "head": "derive",
+          "index": 3,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "formula": "other(read(1), change(read(0), other(bit(0), read(1))))",
+            "status": "derived",
+            "tree_change_cost": 1
+          },
+          "head": "derive",
+          "index": 4,
+          "mode": "prove",
+          "verdict": "proved"
+        }
+      ],
+      "values": {
+        "moved": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    "answer-not-occurrence.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              2,
+              3
+            ],
+            "shared_record": 1,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "formula": "other(bit(0), change(read(0), other(read(1), bit(0))))",
+            "status": "derived",
+            "tree_change_cost": 1
+          },
+          "head": "derive",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "attained_classes": 1,
+            "decoder": [
+              [
+                0,
+                0
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        }
+      ],
+      "values": {}
+    },
+    "four-cases.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              2,
+              3
+            ],
+            "shared_record": 1,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "least_false": 2,
+            "least_true": 3,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 0,
+            "status": "forced",
+            "value": false
+          },
+          "head": "force",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_twin": [
+              2,
+              3
+            ],
+            "status": "collision"
+          },
+          "head": "derive",
+          "index": 3,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "formula": "other(bit(0), change(read(0), other(read(1), bit(0))))",
+            "status": "derived",
+            "tree_change_cost": 1
+          },
+          "head": "derive",
+          "index": 4,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "actions": [
+              0,
+              0
+            ],
+            "colliding_states": [
+              0,
+              2
+            ],
+            "reason": "successor_divergence"
+          },
+          "head": "reuse",
+          "index": 5,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "class_of": [
+              0,
+              0,
+              1,
+              2
+            ],
+            "expected_classes": 3,
+            "is_reversible": true,
+            "num_classes": 3
+          },
+          "head": "compile",
+          "index": 6,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "status": "reusable"
+          },
+          "head": "reuse",
+          "index": 7,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "status": "bijective_two_sided_congruence"
+          },
+          "head": "reversible",
+          "index": 8,
+          "mode": "prove",
+          "verdict": "proved"
+        }
+      ],
+      "values": {
+        "q_turn_a": {
+          "backward_collision": null,
+          "class_of": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "is_reversible": true,
+          "kind": "quotient",
+          "num_classes": 3,
+          "transitions": [
+            [
+              0,
+              2,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    "future-memory.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "class_of": [
+              0,
+              0,
+              1,
+              2
+            ],
+            "expected_classes": 3,
+            "is_reversible": true,
+            "num_classes": 3
+          },
+          "head": "compile",
+          "index": 0,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "status": "reusable"
+          },
+          "head": "reuse",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "status": "bijective_two_sided_congruence"
+          },
+          "head": "reversible",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "attained_classes": 3,
+            "decoder": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 3,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "attained_classes": 4,
+            "decoder": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 4,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              2,
+              3
+            ],
+            "shared_record": 1,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 5,
+          "mode": "refute",
+          "verdict": "refuted"
+        }
+      ],
+      "values": {
+        "q_turn_a": {
+          "backward_collision": null,
+          "class_of": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "is_reversible": true,
+          "kind": "quotient",
+          "num_classes": 3,
+          "transitions": [
+            [
+              0,
+              2,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    "occurrence-rank2.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "least_false": 0,
+            "least_true": 1,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_false": 4,
+            "least_true": 5,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 3,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 4,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "least_false": 0,
+            "least_true": 1,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 5,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_false": 2,
+            "least_true": 3,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 6,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 4,
+            "status": "forced",
+            "value": false
+          },
+          "head": "force",
+          "index": 7,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 5,
+            "status": "forced",
+            "value": true
+          },
+          "head": "force",
+          "index": 8,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 6,
+            "status": "forced",
+            "value": false
+          },
+          "head": "force",
+          "index": 9,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 7,
+            "status": "forced",
+            "value": true
+          },
+          "head": "force",
+          "index": 10,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 5,
+            "status": "forced",
+            "value": true
+          },
+          "head": "force",
+          "index": 11,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_false": 0,
+            "least_true": 1,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 12,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 13,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              4,
+              5
+            ],
+            "shared_record": 2,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 14,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "least_false": 4,
+            "least_true": 5,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 15,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              0,
+              5
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 16,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "attained_classes": 4,
+            "decoder": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 17,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              4,
+              6
+            ],
+            "shared_record": 1,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 18,
+          "mode": "refute",
+          "verdict": "refuted"
+        }
+      ],
+      "values": {
+        "issued": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "joint": [
+          0,
+          0,
+          5,
+          5,
+          10,
+          11,
+          15,
+          14
+        ],
+        "moved": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "v_now": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "v_orig": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    "occurrence-rank4.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 1,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "least_false": 0,
+            "least_true": 1,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 5,
+            "status": "forced",
+            "value": true
+          },
+          "head": "force",
+          "index": 3,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_false": 0,
+            "least_true": 1,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 4,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 5,
+          "mode": "refute",
+          "verdict": "refuted"
+        }
+      ],
+      "values": {
+        "full": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "issued": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "moved": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    "silent-plane.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "least_false": 0,
+            "least_true": 1,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_twin": [
+              0,
+              1
+            ],
+            "status": "collision"
+          },
+          "head": "derive",
+          "index": 2,
+          "mode": "refute",
+          "verdict": "refuted"
+        }
+      ],
+      "values": {
+        "full": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "issued": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "scope": "Finite native collisions and repairs on the stated banks. A07, U04 and U22 remain open.",
+  "toolchain": {
+    "interpreter": "obelisk-lang",
+    "python": "3.12.3",
+    "rust": "rustc 1.88.0 (6b00bc388 2025-06-23)"
+  }
+}

@@ -1,0 +1,19 @@
+# From original B, idle, turn(A) and turn(A+B) land on three distinct currents.
+model SovereignQuotients {
+  port [A = [1, 0], B = [0, 1], C = [1, 1], S = [1, -1]]
+  compare([[A, B]])
+}
+q_ab = other(A, B)
+case current = [B, turn(A, B), turn(q_ab, B)]
+read used_A = [0, 1, 0]
+read used_C = [0, 0, 1]
+read moved = [0, 1, 1]
+read c_a = compare(A, current)
+read c_b = compare(B, current)
+read now = [c_a, c_b]
+
+prove covers(now, used_A)
+prove covers(now, used_C)
+prove covers(now, moved)
+prove derive(now, used_A)
+prove derive(now, used_C)
