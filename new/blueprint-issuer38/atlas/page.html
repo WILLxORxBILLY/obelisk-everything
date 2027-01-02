@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Who issues a turn? • Blueprint 38</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#123644;margin:0;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1030px;margin:auto;padding:clamp(10px,2.5vw,26px)}
+h1{font:normal clamp(27px,5vw,47px)/1 Georgia;margin:12px 0}h3{font-size:16px;margin:6px 0}small,.sub{color:#456171}
+.tag,label,th{font:bold 11px system-ui;text-transform:uppercase;letter-spacing:1px}
+.flex{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}label{display:grid;gap:3px}
+button,select{border:1px solid #b6c8c8;background:white;color:inherit;padding:9px;font:600 14px system-ui;border-radius:6px;cursor:pointer;max-width:100%}button:disabled{opacity:.45;cursor:default}button:hover:enabled{border-color:#155e53;background:#d2ede1;color:#0b473c}button.on,button.green{background:#096659;color:white}
+#display{background:#103545;color:#eef7f2;padding:16px 20px;border-radius:10px;margin:14px 0}#display p{margin:6px 0 0;font-size:14px}#display strong{font:normal 23px Georgia;color:#8ceacc}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}tbody{background:white}th{color:#456171;padding:5px}td{padding:7px 4px;border-bottom:1px solid #e0e7e2;min-width:32px;font:15px monospace}td:first-child,th:first-child{font:600 13px system-ui;text-align:left;white-space:nowrap;padding-left:9px}
+.latched{background:#fff0da;color:#98390e}.hot{background:#c9eee1;color:#075346;font-weight:bold}td button{width:100%;padding:6px 5px}
+#tape{min-height:37px;max-height:78px;overflow:auto;display:flex;flex-wrap:wrap;gap:5px}#tape span{display:inline-block;padding:6px 9px;background:#e2ebe9;border-radius:5px;font:13px monospace}
+footer{border-top:1px solid #ccd7d1;margin-top:15px;padding:11px 0;font-size:13px}
+@media(max-width:540px){td:first-child{font-size:11px;padding:2px}td{font-size:13px;min-width:25px;padding:6px 1px}label,th{font-size:10px}button,select{font-size:13px}#display{padding:12px}.flex{gap:6px}#layout{width:210px}}
+</style>
+<main><div class="tag">Obelisk &nbsp; / &nbsp; Blueprint 38 &nbsp; • &nbsp; Live experiment</div>
+<h1>Who issues the turn?</h1>
+<div class="sub">Each button supplies a visit. A green cell shows a turn that would change a resident.</div>
+<div class="flex">
+<label>Station law<select id="mode"><option value="orbit">Positive cycle · new</option><option value="old">Repeated offer · original</option><option value="chain">Wired detector · new</option></select></label>
+<label>Bank<select id="bank"><option>E</option><option>U</option></select></label>
+<label>Wiring · same digit means shared<select id="layout"></select></label>
+<label id="rootlabel">Opening head<select id="root"></select></label>
+</div>
+<div class="flex"><button id="all">All shared</button><button id="split">All private</button><button id="late">Split at 7</button><button id="cold">Reset</button></div>
+<div id="display" aria-live="polite"></div>
+<div class="scroll"><table><thead><tr id="names"></tr></thead><tbody id="matrix"></tbody></table></div>
+<div class="flex"><button class="green" id="advance">Offer sole effective</button><button id="repeat">Offer 1</button><button id="scan">Visit 1 through 7</button><button id="undo">Undo</button></div>
+<h3 id="caption">Performed offers</h3><div id="tape"></div>
+<footer id="foot"></footer>
+</main>
+<script>
+const data=DATA_JSON,$=i=>document.getElementById(i),I=[0,1,2,3,4,5,6],form=[22,41,73,134,97,146,148,104];
+let P,bank,X,D,Z,T,root,mode;
+function b(a,z){let q=0;for(let i=0;i<8;i++)if(a>>i&1)q^=form[i]&z;q^=q>>4;q^=q>>2;return (q^(q>>1))&1}
+const turn=(a,z)=>b(a,z)?a^z:z, prod=(a,z)=>b(a,z)?a^z:0;
+function init(p,m,k,t){
+ P=p;mode=m;bank=k;root=t;X=data[k].clique[0];D=data[k].clique.slice(1).map(x=>x^X);Z=P.map(()=>X);T=[]
+}
+function panel(){
+ let r=0;
+ return I.map(i=>{
+ let d=D[i],v=D[(i+6)%7],z=Z[P[i]],M=turn(v,prod(z,prod(v,d^z))),l=d^prod(v,d^v^z),a,wire=r;
+ if(mode=='old') a=d^prod(z,v^turn(d,z));
+ if(mode=='orbit') a=(i==root?l:z)^turn(X^D[(i+1)%7],turn(z,M)^M);
+ if(mode=='chain'){a=i?turn(turn(r,r^prod(d,z)),d):l;r=i?prod(v,prod(z,v^turn(d,z^r))):M}
+ return {i,z,d,v,a,out:turn(a,z),p:b(d,z),q:b(v,z),o:+!!M,h:b(a,z),wire}
+ })
+}
+function offer(i){let y=panel()[i];Z[P[i]]=y.out;T.push(y)}
+function undo(){let t=T.pop();if(t)Z[P[t.i]]=turn(t.a,Z[P[t.i]])}
+function draw(){
+ let W=panel(),hot=W.filter(w=>w.h),unique=hot.length===1,F=T.filter(t=>t.h);
+ $('rootlabel').hidden=mode!='orbit';$('rootlabel').style.display=mode=='orbit'?'grid':'none';
+ $('names').innerHTML='<th>Station</th>'+I.map(i=>'<th>'+(i+1)+'</th>').join('');
+ function row(name,get,c){return '<tr><td>'+name+'</td>'+W.map(w=>'<td class="'+(c?c(w):'')+'">'+get(w)+'</td>').join('')+'</tr>'}
+ $('matrix').innerHTML=row('Block',w=>P[w.i]+1)+row('Held head',w=>w.d)+row('Resident',w=>w.z)+row('Local p q',w=>''+w.p+w.q)+row('Owner',w=>w.o||'·',w=>w.o?'latched':'')+(mode=='chain'?row('Wire in',w=>w.wire||'·'):'')+row('Actor',w=>w.a)+row('If offered',w=>w.out,w=>w.h?'hot':'')+row('Offer',w=>'<button data-i="'+w.i+'" class="'+(w.h?'on':'')+'">'+(w.i+1)+'</button>');
+ let title=hot.length?'Effective now · '+hot.map(w=>w.i+1).join(', '):mode=='chain'?'Settled · '+(W[0].q?'shared':'split'):'No effective turn';
+ let narr=mode=='old'?'Select 1 twice. The second offer does internal work and leaves its final grade unchanged.':mode=='orbit'?'Keep serving the green station. Switch wiring and compare the served trace. The held neighbour tag makes recurrence possible.':'The previous owner sends one profile. Adjacent owners block forwarding. Read the first station’s q only after settling.';
+ $('display').innerHTML='<strong>'+title+'</strong><p>'+narr+'</p>';
+ $('advance').disabled=!unique;$('undo').disabled=!T.length;
+ $('caption').textContent=T.length+' offered  ·  '+F.length+' effective  ·  latest 21 shown';
+ $('tape').innerHTML=T.slice(-21).reverse().map(t=>'<span style="color:'+(t.h?'#006046':'#516267')+'">#'+(t.i+1)+' &nbsp;'+t.z+' → '+t.out+'</span>').join('')||'No offer has been made.';
+ $('foot').textContent='This view exposes private inputs for inspection. The served record includes only the selected operation. Undo reuses the saved actor and slot. The grade view omits the signed phase. There is no automatic service.';
+}
+function reset(){init(data.parts[+$('layout').value],$('mode').value,$('bank').value,+$('root').value);draw()}
+data.parts.forEach((p,i)=>$('layout').add(new Option((i+1)+' · '+p.map(n=>n+1).join(' '),i)));
+I.forEach(i=>$('root').add(new Option(i+1,i)));
+function wire(p){$('layout').value=data.parts.findIndex(q=>q.join('')==p);reset()}
+for(let n of ['bank','mode','root','layout'])$(n).onchange=reset;
+$('advance').onclick=()=>{offer(panel().find(w=>w.h).i);draw()};$('repeat').onclick=()=>{offer(0);draw()};$('scan').onclick=()=>{I.forEach(offer);draw()};$('undo').onclick=()=>{undo();draw()};$('cold').onclick=reset;
+$('matrix').onclick=e=>{if(e.target.dataset.i!=null){offer(+e.target.dataset.i);draw()}};
+$('all').onclick=()=>wire('0000000');$('split').onclick=()=>wire('0123456');$('late').onclick=()=>wire('0000001');wire('0123456')
+</script></html>
