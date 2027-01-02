@@ -1214,3 +1214,12 @@ Full text: `new/what-lasts/README.md`; plate `new/what-lasts/plates/lasting.svg`
 - **Counts:** five each two other, 1 (J; `five_sum_lasts`); E6, 0; a row, 1 if odd; a ring, 2 if even, 1 if odd; links on a connected net, (E − V + 1) + [V even] (`ring_lasts`, `odd_everywhere_lasts`; the count by hand), so an L × L torus of links keeps L² + 1 + [L even] (area); a square net of places keeps 2L − 1 (L odd, proof in the audit) or 2L (L even, checked to 60) (side).
 - **Read into it:** the start is supplied (round 58); a disclosure other to a lasting thing ends it; which way a lasting thing reads is a name until asked (step 438).
 - **Next:** does a disclosure rule exist that keeps what lasts?
+
+## What a length is, and why all things fall alike (Jan 2, Pusey session, step 518)
+
+For hard problem 3, and for all who have lengths, clocks or bodies.
+- **The law of all ways has one free number, what a link counts** (Lincoln, step 474). **It is one over the length of the link** (`checks/Fall.lean`, `weights`), and what a mass counts at a place is the beat of the clocks there. So the measure is not one thing more.
+- **Where all counts less, everything falls, and the mass goes out** (`all_alike`; `checks/FallScan.py`).
+- **Light falls twice as far if lengths are stretched as much as clocks are slowed** (`twice`). Step 362 has from the law of lengths that they are.
+- **Wrong guess, counted:** a link that acts by chance in a share of the rounds is not a longer one. The wave is scattered.
+- **Open:** what makes the numbers differ from place to place, out of this same round.
