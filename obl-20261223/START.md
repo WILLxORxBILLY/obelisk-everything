@@ -12,9 +12,9 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 
 | | What | How strong |
 |---|---|---|
-| `obl/` | 57 programs in .obl itself, 2,853 claims. `obl/README.md` explains them | Strongest. The language decides |
+| `obl/` | 58 programs in .obl itself, 3,118 claims. `obl/README.md` explains them | Strongest. The language decides |
 | `running/` | Things that run: one process each, the state is an .obl program, no operator and no clock. They follow the rules below, and show where those need care | Seen by running, not proved |
-| `DERIVATION.md` | A long chain of mathematics, 38 steps. Its step 0 says which steps have a root in .obl | Proved in Lean, but in my own definitions. Steps 19 to 28 are mostly outside .obl |
+| `DERIVATION.md` | A long chain of mathematics, 39 steps. Its step 0 says which steps have a root in .obl | Proved in Lean, but in my own definitions. Steps 19 to 28 are mostly outside .obl |
 | `OBL.md`, `WORDS.md` | What the record says, with 317 exact quotes, and where it disagrees with itself | The record. Its own claims are not all checked |
 | `find_theorem.py` | Finds any of about 50,000 theorems by name, words or comment. **Use it before you prove anything** | |
 | `checks/` | Lean file and plain-code checks for `DERIVATION.md` | |
@@ -77,6 +77,7 @@ It builds the .obl compiler from this repo, runs every program, turns every clai
 54. The actual fixtures, read with step 35 (step 36; `checks/Square.lean`, `obl/56-Square`, `contact/SQUARE.md`): the held pair R, an actual hit, shares one port with two receipts of the square and reaches table 1111 with each after one own turn (a different turn for each), so actual contacts give the cover's witness after one supplied own turn; Report 20's constructed pair does the same after one own turn, with silence and one port by construction; PairFold has two ports. This adds to the ledger's K4, K5 and K9, which hold in their own terms.
 55. Real turns decide the signs (step 37; `checks/RealTurns.lean`, `contact/REALTURNS.md`): any real turn that keeps products needs an odd actor; a live real own turn with an invertible lift needs all three of the pair's charges odd; on the actual chart, of the 64 signed structures that make the square's turns real, R's route works in the 32 where R's own turn is live, while Report 20's silent pair never qualifies, at either rank: its route needs the phase i. This is about the silent pair's plane; Report 20's all-one choice works in 32 of the 64.
 56. A root reads the sign on the actual square (step 38; `obl/57-Reading`, `contact/READING.md`): a root meeting R only reads 35 against 103 as −1, and 3 against 103 as +1; with table 1111 and 35, 103 questions, the first is the −1 between the two orders of the lifts of R after its own turn and the receipt (103, 39). It uses .obl's phase i.
+57. The phase i is a spare pair (step 39; `checks/SparePair.lean`, `checks/realify_checks.py`, `obl/58-RealReading`, `contact/SPAREPAIR.md`): one more pair of the same charges gives J = X Z, which squares to −1 and commutes with every other word; sending i to J, all 11 signed programs of the derivation (2,411 claims) hold in real words, checked by the original compiler, and sending i to −J does too, so no claim reads which way i points. With the spare pair even actors get live real turns and the silent pair's route is real. The nonreal phase of full gate closure is that one reserved pair.
 
 Many of these were proved in the collection before. `obl/README.md` says which, and where.
 

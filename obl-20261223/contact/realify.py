@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""Agent-written, 2027-01-02. The phase i as a spare pair (DERIVATION step 39; contact/SPAREPAIR.md). Own code.
+
+Every signed word of .obl is i^p X^x Z^z, written with the letters I, X, Z, J (= X Z) and Y (= i X Z) and a leading phase.
+This maps it to a real word on one more wire: the power of i (the leading phase, plus one for each Y) goes to the spare
+wire as J (i -> J, orientation +1) or as -J (i -> -J, orientation -1); Y becomes J. The spare wire's J squares to -1 and
+commutes with every word on the other wires, so the map keeps products, inverses and every comparison; the sign bit of i^t
+goes to the sign bit of its image exactly. The image uses only the phases +1 and -1, and its spare wire only I and J.
+
+Run: python3 -I realify.py <program.obl> [1|-1] > <real program>"""
+import re, sys
+
+def real_word(lit, orient=1):
+    m = re.match(r'^(-i|-|i)?([IXZJY]+)$', lit)
+    if not m: raise SystemExit(f'realify: not a word literal: {lit}')
+    t = ({'': 0, 'i': 1, '-': 2, '-i': 3}[m.group(1) or ''] + m.group(2).count('Y')) % 4
+    if orient < 0 and t % 2: t = (t + 2) % 4
+    return ('-' if t >= 2 else '') + m.group(2).replace('Y', 'J') + ('J' if t % 2 else 'I')
+
+def realify(text, orient=1):
+    return re.sub(r'word\("([^"]*)"\)', lambda m: f'word("{real_word(m.group(1), orient)}")', text)
+
+if __name__ == '__main__':
+    sys.stdout.write(realify(open(sys.argv[1]).read(), int(sys.argv[2]) if len(sys.argv) > 2 else 1))

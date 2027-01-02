@@ -25,6 +25,7 @@ Not all of this text has the same root. This table says which part has what.
 | 36 | `word` and `enact`, `force`: each actual chart claimed axis by axis, then the receipts as products of axis words (`obl/56-Square`, `checks/Square.lean`) | The charts and pairs as Origin Reports 57 and 58, Report 20 and Blueprint 16 state them; the own turns; for the kind of lift, a signed structure or the phase i; a root, to read the sign |
 | 37 | None: ring statements, and counts over the signed structures of J8 and J6 (`checks/RealTurns.lean`) | That a turn keeps products and fixes ±1, that the turns are real (no i), and that R's own turn is live |
 | 38 | `word` and `enact`, `force`: the actual chart and a root on a fifth wire (`obl/57-Reading`) | The root, its start, its meetings and the reading; R's own turn; the phase i on 39 and the turned 32 |
+| 39 | `word` and `enact`, `force`: every signed program in real words on one more wire (`obl/58-RealReading`, `checks/realify_checks.py`, `checks/SparePair.lean`) | That the spare pair is reserved (nothing acts on it by X or Z); the orientation of i is a free choice no claim fixes |
 
 **A side is not an expression.** In Obelisk an expression is a running session: one launch, sovereign, with its own private context. It acts from inside. In steps 19 to 33 a "side" is only a set of charges. What is proved there about sides is not proved about expressions. In the record two expressions that meet remain two. In step 28 two sides that join act as one. So step 28 is not a description of expressions that meet.
 
@@ -908,6 +909,7 @@ In short:
 20. On the actual square the held pair R, an actual hit, gives the sign after one own turn; Report 20's silent pair does too, with i.
 21. Real turns need odd actors; then R's route works wherever R's own turn is live, and the silent pair's route needs i.
 22. A root that meets one contact reads the sign on the actual square.
+23. The phase i is one reserved pair: all signed claims hold in real words, and none reads which way i points.
 
 ## 35. Two contacts: when the order of their lifts shows
 
@@ -963,6 +965,10 @@ For a pair (a, b) with B(a, b) = 1, a live real own turn that leaves an invertib
 
 On the actual rank-eight chart, R after its own turn 3 by 35, (35, 32), and the receipt (103, 39) have table 1111. All four parents are made questions, 39 and the turned 32 with the phase i, so both lifts are involutions. A root on a fifth wire meets R only: 35 is branch-conditioned, 103 acts in both branches, then 35 again, then 103. Each branch-conditioned word is three signed quarter turns [`three_turns`]; every branch is claimed, every block's output, every acting quarter turn's square and every conjugation is pinned, and each root parent is pinned to its grade. After the first meeting the root's charge is other to 103: the port passes on. The root's X ends as −X, so 35 and 103 are other. With table 1111, `rooted_factor` makes this the −1 between the two orders of the lifts. The same protocol with 3 in place of 35 reads +1. Which word does the conjugating is fixed by the program text, not by the claims. The axis words here are the residents-even structure, so this reading uses .obl's phase i. The root, its start and its reading are supplied. (`obl/57-Reading.obl`, 265 claims; `checks/reading_mutation_checks.py`; `contact/READING.md`.)
 
+## 39. The phase i is a spare pair
+
+.obl's `word` carries the phase i. One more pair of the same charges makes it: the spare pair's J = X Z is real, squares to −1, and commutes with every word on the other wires. So sending i to J, with Y = i X Z going to J and one more J, keeps products, squares, comparisons and the sign bit [`spare_product`, `spare_square`, `spare_compare`]. **Every program of the derivation that has signed words, 11 programs with 2,411 claims, holds in real words, checked by the original compiler.** The 55 claims that use i² = −1 are exactly those that fail when i goes to ±1. Sending i to −J also satisfies all 2,411, so **no claim reads which way i points**: a comparison carries no power of i and a square an even one [`orientation`]. 58-RealReading is the root reading of step 38 with no phase i anywhere. With the spare pair, every even actor g has a live real turn by J g [`even_actor_live`, `spare_turn_acts`], and the silent pair's lift becomes real [`silent_lift_real`]. So step 37's "real turns, or i" becomes "real turns, with or without one reserved pair", and the nonreal phase that full gate closure needs is that same pair. The spare pair must be reserved: nothing may act on it by X or Z. (`checks/SparePair.lean`, 7 theorems; `checks/realify_checks.py`; `contact/realify.py`; `obl/58-RealReading.obl`, 265 claims; `contact/SPAREPAIR.md`.)
+
 ## What is put in, and not derived
 
 - That comparison respects `other` (step 4).
@@ -975,6 +981,7 @@ On the actual rank-eight chart, R after its own turn 3 by 35, (35, 32), and the 
 - How many pairs there are. Step 33 shows that this cannot be derived from inside.
 - In steps 19 to 28, that the questions of one side are silent to the questions of the other. Step 29 says when: off the shared port.
 - For steps 36 to 38: that the own turns happen, act on a side's own parents only, keep products and fix ±1; the charts and pairs as their sources state them (R an actual hit, Report 20's pair a constructed profile pair); for the kind of lift, a signed structure or the phase i; for step 37, that the turns are real and R's own turn is live; for step 38, the root, its start, its meetings, its reading, and which word it is conjugated by.
+- For step 39: one reserved pair, untouched by X or Z; which of J and −J plays i is a free choice.
 - For step 35: that parents are questions; the go-between and that it acts on one side only; own turns on a side's own parents only; the root pair, its forced start, its meetings and the final reading.
 
 ## Not done here

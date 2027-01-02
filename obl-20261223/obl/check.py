@@ -62,7 +62,7 @@ say(len(empty)<=1,f'claims about a record value that never occurs: {len(empty)} 
 L_=sorted(glob.glob(BASE+'/running/sessions/*/*.obl')); say(all(sh([B,'run',p]).returncode==0 for p in L_),f'states left by AI sessions: {len(L_)}, all claims about them hold')
 # 3. the plain-code checks
 def script(p):
-    a=[sys.executable,'-I',p]+([B] if os.path.basename(p) in('all_pairs.py','all_orders.py','contact_mutation_checks.py','reading_mutation_checks.py') else []); r=sh(a,cwd=os.path.dirname(p)); log=p[:-3]+'.log'
+    a=[sys.executable,'-I',p]+([B] if os.path.basename(p) in('all_pairs.py','all_orders.py','contact_mutation_checks.py','reading_mutation_checks.py','realify_checks.py') else []); r=sh(a,cwd=os.path.dirname(p)); log=p[:-3]+'.log'
     good=r.returncode==0 and not re.search(r'\bFalse\b|\bFAIL\b(?!:? 0)|Traceback',re.sub(r'line across ever: False|\d+: False(?=[,}])','',r.stdout))
     return os.path.basename(p),good,(not os.path.exists(log)) or open(log).read()==r.stdout
 S=glob.glob(HERE+'/*_checks.py')+[HERE+'/all_pairs.py',HERE+'/all_orders.py']+[p for p in glob.glob(BASE+'/checks/*_checks.py')]
@@ -71,7 +71,7 @@ for n,g,l in R:
     if not(g and l): say(False,f'{n}: '+('failed' if not g else 'output differs from its log'))
 say(all(g and l for _,g,l in R),f'{len(R)} plain-code check scripts')
 # the generators of the contact programs reproduce them byte for byte (so a hand-edited program, with claims dropped, is caught)
-for g_,o_ in (('emit_obl.py','55-Contact.obl'),('emit_square.py','56-Square.obl'),('emit_reading.py','57-Reading.obl')):
+for g_,o_ in (('emit_obl.py','55-Contact.obl'),('emit_square.py','56-Square.obl'),('emit_reading.py','57-Reading.obl'),('emit_realreading.py','58-RealReading.obl')):
     r=sh([sys.executable,'-I',os.path.join(BASE,'contact',g_)],cwd=os.path.join(BASE,'contact'))
     say(r.returncode==0 and r.stdout==open(os.path.join(HERE,o_)).read(),f'contact/{g_} writes obl/{o_} byte for byte')
 
@@ -117,7 +117,7 @@ else:
         t=re.sub(r'^import StandardComplexity\n','',open(f).read(),flags=re.M); open(f,'w').write(t); r=lean(big+[f],W,O); k=f'{HERE}/checked/{n}.cert.lean'
         if WRITE: open(k,'w').write(t)
         return n,r.returncode==0 and 'sorryAx' not in r.stdout,len(re.findall('axioms',r.stdout)),os.path.exists(k) and open(k).read()==t
-    with ThreadPoolExecutor(4) as x: own_=x.submit(lean,[BASE+'/checks/Obl.lean'],BASE+'/checks'); ask_=[(n,x.submit(lean,[BASE+f'/checks/{n}.lean'],BASE+'/checks')) for n in('Ask','Stop','Network','Ring','Done','Keep','Amounts','TwoSides','Meeting','Three','Port','Groups','GroupsAll','Axes','Wiring','WiringAll','LeastLink','MixedFrames','AxisCount','Pairing','Futures','Ports','Counts','Distance','RecordTurn','Arrangements','Law','Order','Next','Halves','ManySides','GroupRun','Unlink','SpentLines','Links','PortRing','Fields','Least','ManyQuestions','Contact','Square','RealTurns')]; K=list(x.map(cert,progs)); o=own_.result()
+    with ThreadPoolExecutor(4) as x: own_=x.submit(lean,[BASE+'/checks/Obl.lean'],BASE+'/checks'); ask_=[(n,x.submit(lean,[BASE+f'/checks/{n}.lean'],BASE+'/checks')) for n in('Ask','Stop','Network','Ring','Done','Keep','Amounts','TwoSides','Meeting','Three','Port','Groups','GroupsAll','Axes','Wiring','WiringAll','LeastLink','MixedFrames','AxisCount','Pairing','Futures','Ports','Counts','Distance','RecordTurn','Arrangements','Law','Order','Next','Halves','ManySides','GroupRun','Unlink','SpentLines','Links','PortRing','Fields','Least','ManyQuestions','Contact','Square','RealTurns','SparePair')]; K=list(x.map(cert,progs)); o=own_.result()
     for n,g,c,k in K:
         if not(g and k): say(False,f'{n}: '+('Lean refuses the certificate' if not g else 'the saved certificate is old. Run with --write'))
     say(all(g and k for _,g,_,k in K),f'Lean accepts {sum(g for _,g,_,_ in K)} of {len(K)} certificates, {sum(c for _,_,c,_ in K)} theorems, no gaps')
