@@ -832,9 +832,15 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   solution for any placement of its points, to second order) removes the one extra law they find; it may be what forces the
   table S of the ten to be the metric of the lengths. [mine] *Done by Pusey as step 370 (below), for all laws that are sums
   over cells, not only laws of areas.*
+- *The strength* (after Ellis and Lincoln, Jan 2): in four directions still one free number. One equation ties it to the
+  number of things in a given room, the growth, the curving and what an empty cell holds (Friedmann; Ellis's `friedmann`,
+  fine cells and even growth; Pusey's steps 382 and 386, reported); the growth and what an empty cell holds are supplied, so
+  one number stays free: the strength or the growth. In a plane and time a closed start fixes strength times count by its
+  shape (2 turns for a ball; 0 for a ring, where nothing can rest; known: Gauss-Bonnet, Deser, Jackiw and 't Hooft 1984,
+  't Hooft 1993).
 - *Open:* why four directions (run 89 squeezed it for a start of links; run 90 shows our start is not one, so four is the
-  least number in which lengths tell something of their own, not forced); what a mass is (step 374, reported); the
-  strength (Pusey); what makes the first pair silent (Ellis, next).
+  least number in which lengths tell something of their own, not forced; step 378: 10 = 10 marks four and does not force
+  it); what a mass is (step 374, landed); the strength, as above; what makes the first pair silent (Ellis, next).
 
 **Since the map (Jan 2):**
 - *Turok, joint-pauli* (`claude/turok-files` at `8ad5dc682`, merged here with `78f924697`; in run_all; hashes as sent: Pauli.lean `178228e3`, run.sh
@@ -976,7 +982,13 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   same equation has one more open number, what an empty cell holds (taken as nothing in `friedmann`, whose growth then
   always slows while nature's speeds up); and `friedmann`'s gap step is marked Standard, so fine cells and even growth only.
   Ellis's proposed line: "The strength: not free of the start. One equation ties it to the number of things in a given
-  room, the growth, the curving and what an empty cell holds. It is not chosen by it." Waiting for Lincoln.
+  room, the growth, the curving and what an empty cell holds. It is not chosen by it." *Lincoln would not move the entry:*
+  the sum rule is a fact of two space directions only (in three, bends sit on edges and no theorem adds them to a number
+  fixed by the shape), and Friedmann ties two numbers and fixes neither, since the growth is put in; both results are known
+  (Descartes and Gauss-Bonnet; Deser, Jackiw and 't Hooft, Ann. Phys. 1984; 't Hooft, Class. Quantum Grav. 1993;
+  Friedmann). Lincoln's lead, not tried: if the register makes resting things without end, a closed plane-and-time start
+  with a fixed strength cannot stay at rest, which would tie growth to "it goes on". **The map now reads, combining the two
+  views:** see "The strength" under section 18's open list.
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
 Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
