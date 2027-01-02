@@ -1,0 +1,50 @@
+model Repair {
+ port [p1,p2,p4,p8,p16,p32,p64,p128]
+ compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+p3 = produce(p1,p2)
+case defects = [other(p1,p1),other(other(other(other(p1,p8),p32),p64),p128),other(other(other(other(p2,p4),p16),p64),p128),other(other(p1,p8),p64),other(other(p2,p4),p128),other(other(p1,p32),p64),other(other(p2,p16),p128),other(other(p4,p16),p128),other(other(p8,p32),p64)]
+case labels = [p1,p2,p4,p8,p16,p32,p64,p128]
+read empty = [0,0,0,0,0,0,0,0,0]
+read r1 = other(compare(p1,defects),compare(p3,defects))
+prove force(empty,0,other(r1,[0,1,0,0,0,0,0,0,0]),0)
+read r2 = other(compare(p2,defects),compare(p3,defects))
+prove force(empty,0,other(r2,[0,0,1,0,0,0,0,0,0]),0)
+read r4 = other(compare(p4,defects),compare(p3,defects))
+prove force(empty,0,other(r4,[0,0,0,1,0,0,0,0,0]),0)
+read r8 = other(compare(p8,defects),compare(p3,defects))
+prove force(empty,0,other(r8,[0,0,0,0,1,0,0,0,0]),0)
+read r16 = other(compare(p16,defects),compare(p3,defects))
+prove force(empty,0,other(r16,[0,0,0,0,0,1,0,0,0]),0)
+read r32 = other(compare(p32,defects),compare(p3,defects))
+prove force(empty,0,other(r32,[0,0,0,0,0,0,1,0,0]),0)
+read r64 = other(compare(p64,defects),compare(p3,defects))
+prove force(empty,0,other(r64,[0,0,0,0,0,0,0,1,0]),0)
+read r128 = other(compare(p128,defects),compare(p3,defects))
+prove force(empty,0,other(r128,[0,0,0,0,0,0,0,0,1]),0)
+refute derive([r2,r4,r8,r16,r32,r64,r128],r1)
+prove derive([r1,r2,r4,r8,r16,r32,r64,r128],compare(p1,defects))
+refute derive([r1,r4,r8,r16,r32,r64,r128],r2)
+prove derive([r1,r2,r4,r8,r16,r32,r64,r128],compare(p2,defects))
+refute derive([r1,r2,r8,r16,r32,r64,r128],r4)
+prove derive([r1,r2,r4,r8,r16,r32,r64,r128],compare(p4,defects))
+refute derive([r1,r2,r4,r16,r32,r64,r128],r8)
+prove derive([r1,r2,r4,r8,r16,r32,r64,r128],compare(p8,defects))
+refute derive([r1,r2,r4,r8,r32,r64,r128],r16)
+prove derive([r1,r2,r4,r8,r16,r32,r64,r128],compare(p16,defects))
+refute derive([r1,r2,r4,r8,r16,r64,r128],r32)
+prove derive([r1,r2,r4,r8,r16,r32,r64,r128],compare(p32,defects))
+refute derive([r1,r2,r4,r8,r16,r32,r128],r64)
+prove derive([r1,r2,r4,r8,r16,r32,r64,r128],compare(p64,defects))
+refute derive([r1,r2,r4,r8,r16,r32,r64],r128)
+prove derive([r1,r2,r4,r8,r16,r32,r64,r128],compare(p128,defects))
+case ghost = [p1,other(p1,other(other(other(other(other(other(other(p1,p2),p4),p8),p16),p32),p64),p128))]
+read same = [0,0]
+prove force(same,0,other(compare(p1,ghost),compare(p2,ghost)),1)
+prove force(same,0,other(compare(p1,ghost),compare(p4,ghost)),1)
+prove force(same,0,other(compare(p1,ghost),compare(p8,ghost)),0)
+prove force(same,0,other(compare(p1,ghost),compare(p16,ghost)),1)
+prove force(same,0,other(compare(p1,ghost),compare(p32,ghost)),0)
+prove force(same,0,other(compare(p1,ghost),compare(p64,ghost)),0)
+prove force(same,0,other(compare(p1,ghost),compare(p128,ghost)),0)
+prove force(same,0,other(compare(p1,ghost),compare(p3,ghost)),"free")
