@@ -110,17 +110,18 @@ The deep pass's own register already lists three of these entries (`deep-pass-20
 **Proved (written proofs, mine; each confirmed by the referee).**
 - *Lemma F*, a matrix inequality: det(I + MMᵀ) ≤ det(I + A) det(I + M) whenever the symmetric part P of M satisfies 0 ⪯ P ⪯ I and A is the antisymmetric part. The proof uses a block Hadamard conjugation, Sylvester's identity, and the fact that the Cayley transform of A is orthogonal. Every step was checked numerically; the referee re-derived every step and found no counterexample in 3,000 cases.
 - *Theorem G*: GM₂ ≥ 0 whenever any one party's marginal is maximally mixed, in every tripartition, with any mode numbers. It is given paper 03's Theorem 1, and it widens that paper's own special case, where two parties are maximally mixed.
-- *Proposition B* (a non-negative stratum of every size) and *Proposition D* (GM₂ = (t²/2)‖Y‖²_F + O(t⁴) under covariance scaling).
+- *Proposition B* (a non-negative stratum of every size) and *Proposition D* (GM₂ = (t²/2)‖Y‖²_F + O(t⁴) under covariance scaling), both given paper 03's Theorem 1.
 - *Theorem C* (unconditional): GM₂ = 0 on Majorana-pairing (Clifford ∩ Gaussian) states in every tripartition, because fermionic reordering is Clifford and the tripartite stabilizer collapse applies.
 
-**Proved after the audit (written proofs, mine; not yet independently audited).**
-- *Theorem H, a sharp converse:* on the strata of Theorem G and Proposition B, GM₂ = 0 exactly when the state is two-party decomposable. That is, after local orthogonal changes of Majorana basis, its covariance is a direct sum of blocks that each involve at most two parties. Otherwise GM₂ > 0. It is given paper 03's Theorem 1.
+**Proved after the first audit (written proofs, mine; audited in X2, `audit-X2/X2.jsonl`: every step re-derived, 2 medium and 7 low findings on reading and credit, all applied).**
+- *Theorem H, a sharp converse:* on the strata of Theorem G and Proposition B, GM₂ = 0 exactly when the state is two-party decomposable. That is, after local orthogonal changes of Majorana basis, its covariance is a direct sum of blocks that each involve at most two parties. Equivalently (the referee's proof): Γ_ABᵀΓ_AC = Γ_ABΓ_BC = Γ_ACΓ_BCᵀ = 0. Otherwise GM₂ > 0. With A maximally mixed this is simply: Y is a partial isometry. It is given paper 03's Theorem 1. It answers, within Gaussian states and on these strata, the structure-theorem question posed in arXiv 2410.08284, §V.
 - *The "if" direction holds for every state:* every two-party-decomposable state has GM₂ = 0, given Theorem 1. A pure A–B block has orthogonal U = −(I − W)(I + W)⁻¹ and contributes exactly 1.
-- *Proposition D′:* the weak-correlation form Q(Y) = ½ tr(Yᵀ(I − X)⁻¹Y(I + W)⁻¹) has eigenvalues (1 − ωξ)/((1 + ω²)(1 + ξ²)) ≥ 0. So GM₂ > 0 whenever A and B are weakly but not zero correlated.
-- *Checks* (`checks/zeroset.log`): state vectors, which do not use Theorem 1, on 52 zero-set cases, 36 positive cases and 20 decomposable states with odd and even shares; a constrained adversarial search finds GM₂ ≈ 0.4·δ² at distance δ from the zero set.
+- *Proposition D′* (given Theorem 1): for the weak-correlation form Q(Y) = ½ tr(Yᵀ(I − X)⁻¹Y(I + W)⁻¹), the symmetrized matrix of 2Q has eigenvalues (1 − ωξ)/((1 + ω²)(1 + ξ²)) ≥ 0. So GM₂ > 0 whenever A and B are weakly but not zero correlated. The expansion and the positivity argument are the referee's (X1-11); the written proof and the lower bound are added here.
+- *Proposition H′* (added after X2; not yet audited): with A maximally mixed, GM₂ grows linearly off the zero set. If B is maximally mixed too (paper 03's special case), GM₂ ≥ ‖P − P²‖_F / 4 with a sharp constant, proved given Theorem 1. For general W, a constrained search converged to the same constant 0.2500 in six partitions.
+- *Checks* (`checks/zeroset.log`): state vectors, which do not use Theorem 1, on 52 zero-set cases, 36 positive cases and 20 decomposable states with odd and even shares; the referee's own state vectors on 132 decomposable states. A constrained search inside stratum (a) is only a control of the proved case.
 
 **Withdrawn or restated after the audit.**
-- The earlier "Theorem A" is paper 03's own Schur formula (`main.tex:46-49`), restated in one variable U. New in it are only the identities U + Uᵀ = −2S and 0 ⪯ S ⪯ I, and det(I − U) ≥ 1.
+- The earlier "Theorem A" is paper 03's own Schur formula (`main.tex:46-49`), restated in one variable U. New in it are only the identity U + Uᵀ = −2S, the bound S ⪯ YᵀY and det(I − U) ≥ 1. That ‖U‖ ≤ 1, and so S ⪯ I, is already in paper 03's Lean package (`GeneralBounds.lean`, `schur_block_contraction`; finding X2-02).
 - The "second proof" of the stabilizer collapse is the Akella-Gadde-Pandey count (arXiv 2601.16258, §V.A) in Pauli coordinates, not a different method.
 - The link to the Bell-rigidity family was nominal; no result of paper 07 or of Haug is used.
 - Parity superselection is not a separate premise: Gaussianity implies it.
@@ -138,9 +139,8 @@ The deep pass's own register already lists three of these entries (`deep-pass-20
 **Open obligations.**
 - *Conjecture E:* GM₂ ≥ 0 for every pure fermionic Gaussian state. Evidence: 360 adversarial restarts, and the referee's scale-free search to (6,6), minimum 5.4·10⁻⁸. The Dec 21 Atlas claims the case of cross-covariance rank ≤ 2 (A75, proof not recovered), and records the arbitrary-rank case as open. A proof must use the contraction link between Γ_BB and the A-side blocks: with Γ_BB decoupled, the ratio exceeds 1.
 - *Paper 03's Theorem 1:* a proof. Theorem G and Propositions B and D rest on it; Theorem C does not.
-- *Conjecture E\* (the equality case):* GM₂ = 0 exactly on the two-party-decomposable states. It is proved on the strata of Theorem H and, by the fermion dossier, at (1,1,1). If true, GM₂ is a faithful witness of three-party blocks among Gaussian states, while it is identically 0 on qubit stabilizer states.
-- *An independent audit of Theorem H and Proposition D′.*
+- *Conjecture E\* (the equality case):* GM₂ = 0 exactly on the two-party-decomposable states. It is proved on the strata of Theorem H and, by the fermion dossier, at (1,1,1). The referee's global search in seven partitions up to (3,2,2) found no zero off the decomposable states. It also suggests a quantitative form: GM₂ ≥ T²/48, where T = ‖Γ_ABᵀΓ_AC‖ + ‖Γ_ABΓ_BC‖ + ‖Γ_ACΓ_BCᵀ‖. If true, GM₂ is a faithful witness of three-party blocks among Gaussian states, while it is identically 0 on qubit stabilizer states.
 - *The Atlas's four-party entries* ("Complete 105-matching classification", B60; "Strict positivity of binary replica contraction", B60; `new-in-3.26GB-version.zip!14-sprint30j/Atlas-native-rate-crosswitnesses.md:28-30`): statements not recovered.
-- *The relation of Theorem G to the Atlas's B60 entry.*
+- *The Atlas's B60 entry:* very likely paper 03's own Lean theorem `maximally_mixed_factor_bounds` (both A and B maximally mixed), which Theorem G widens; its proof text is not recovered.
 
 **Evidence roles.** Written proofs: mine, re-derived by the referee. Script checks: this folder's `checks/` and `audit-X1/mine/`. Lean: none. Native `.obl`: none.

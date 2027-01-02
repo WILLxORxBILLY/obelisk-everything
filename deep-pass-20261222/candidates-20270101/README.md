@@ -10,16 +10,16 @@ The collection had already judged all three:
 
 The Dec 31 register does not carry these verdicts.
 
-**Corrected after the independent audit X1** (`audit-X1/`). Where a dossier's originality line differs from `REGISTER-UPDATE.md`, the register update is the corrected one.
+**Corrected after the independent audits X1 and X2** (`audit-X1/`, `audit-X2/`). Where a dossier's originality line differs from `REGISTER-UPDATE.md`, the register update is the corrected one.
 
 **Files.**
 - `CROSS-FAMILY.md`: the cross-family result.
-  - *Proved:* GM₂ ≥ 0 whenever any party's marginal is maximally mixed (Theorem G, via the matrix inequality of Lemma F); the exact zero set there (Theorem H: GM₂ = 0 exactly for states built from blocks of at most two parties); a non-negative stratum of every size; positivity under weak correlation (Propositions D and D′); the Clifford ∩ Gaussian zero set.
+  - *Proved:* GM₂ ≥ 0 whenever any party's marginal is maximally mixed (Theorem G, via the matrix inequality of Lemma F); the exact zero set there (Theorem H: GM₂ = 0 exactly for states built from blocks of at most two parties); a non-negative stratum of every size; positivity under weak correlation (Propositions D and D′). All of these are given paper 03's Theorem 1, checked but not proved. Also proved, unconditionally: the Clifford ∩ Gaussian zero set.
   - *Restated:* paper 03's Schur formula, in one variable, with new identities.
   - *Open:* the general conjecture (GM₂ ≥ 0 for every fermionic Gaussian state, with equality exactly for two-party-decomposable states), with evidence.
   - *Exact obstructions:* these show that Gaussianity is needed.
 - `c24cell/`, `fermion/` and `bellrig/`: the independent dossiers on the three papers, with their scripts, logs and figures. Each has a `DOSSIER.md` and a `results.json`.
 - `checks/`: my scripts, their logs and result files. `figures/`: the figure.
-- `audit-X1/`: the referee's findings (`X1.jsonl`) and its scripts (`mine/`).
+- `audit-X1/` and `audit-X2/`: the referee's two audits (`X1.jsonl`, `X2.jsonl`) and its scripts (`mine/`, `x2/`).
 - `REGISTER-UPDATE.md`: the register update, with the verdict, countermodels, originality, the Dec 21 Atlas mapping and the open obligations of each entry.
 - `HANDOFF-TO-LANES.md`: a short, source-pinned note for the Codex and Claude lanes.
