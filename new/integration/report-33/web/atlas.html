@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can five qubits recover two writes? • Obelisk 33</title>
+<style>
+*{box-sizing:border-box}body{background:#e2e8e8;margin:0;font:16px/1.48 system-ui,sans-serif;color:#152c3a;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto}article{background:#fcfcfa; padding:clamp(16px,4vw,48px);margin:18px 0;box-shadow:0 3px 16px #20384012}
+h1{font-size:clamp(28px,3.7vw,45px);line-height:1.07;letter-spacing:-.04em;max-width:960px;margin:13px 0}p{max-width:900px;margin:10px 0 18px}b{color:#075a58}.k,nav,label{font:bold 13px/1.5 ui-monospace,monospace;color:#126662;letter-spacing:.03em}
+nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:16px 0 0}a{color:inherit}
+.box{background:#eaf2f1;padding:18px 22px;border-top:3px solid #08776c}h2{font-size:20px;letter-spacing:-.025em;margin:0 0 9px}
+.row{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:center}.ctrl{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:14px 0}
+button,select,input{accent-color:#00776b;font:600 15px system-ui;background:white;color:#183545;border:1px solid #97adad;padding:9px;border-radius:4px;max-width:100%;cursor:pointer}
+button{background:#133547;color:white}svg{width:100%;display:block}svg text{font:14px system-ui;fill:#19384a}svg .tiny{font:12px monospace}svg .val{font:bold 17px system-ui}
+.fact{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d2e0df;margin:15px 0}
+.fact div{padding:15px;background:#eef3f3;font-size:14px}.fact b{font-size:clamp(24px,3vw,35px);line-height:1.1;display:block;margin-bottom:5px}
+footer{margin-top:20px;padding-top:13px;border-top:1px solid #bdcece;font-size:14px;color:#425967}
+.warn{color:#993d23}.notice{padding:14px;background:#153446;color:#f4f8f7}
+@media(max-width:790px){.row{grid-template-columns:1fr;gap:12px}.fact{grid-template-columns:1fr}.fact div{padding:9px}.fact b{display:inline-block;margin-right:15px}.box{padding:13px}.ctrl{gap:8px}article{margin:10px 0}nav{font-size:12px}svg text{font-size:15px}}
+</style>
+<main>
+<nav><a href="#force">01 / comparison</a><a href="#sectors">02 / price</a><a href="#global">03 / redesign</a><a href="#old">04 / rotation</a></nav>
+<article id="force">
+<div class=k>OBELISK / 33.1 &nbsp; · &nbsp; EXACT FINITE INCIDENCE</div>
+<h1>How two parities isolate the readable labels</h1>
+<p>A fourth coefficient can survive only if all 35 planes pass the commutation test. Choose one of the nine types of three-label space. Use parity masks to separate zero from every surviving external signature.</p>
+<div class=ctrl><label>Base form <select id=kind></select></label><label>Mask A <select id=a></select></label><label>Mask B <select id=b></select></label><button id=one>First mask only</button><button id=repair>Minimum repair</button></div>
+<div class=row><div><svg id=grid viewBox="0 0 544 408" role=img aria-label="Grid of all 64 comparison signatures"></svg></div><div>
+<div class=box id=verdict></div>
+<p id=how></p><small>Each row is the old commutation mask s. Each column is the front polar mask b. Cell numbers are 8s + b. A mask reads the parity of its intersection with the six bits. The unmeasured square bit is eliminated by existence.</small>
+</div></div><footer>Computed from 512 base forms and all 65,536 extensions. The masks are mathematical tests. The sender receives no extra bits. A passing signature is only a candidate coefficient.</footer>
+</article>
+<article id=sectors>
+<div class=k>OBELISK / 33.2 &nbsp; · &nbsp; DIMENSION VERSUS SECTOR MULTIPLICITY</div>
+<h1>Why dimension 63 still fails</h1>
+<p>For three readable Pauli labels, at most four conjugates of the channel remove the remaining coefficients. The averaged Choi rank bounds the size of the retained system. Separately, each retained sector must fit its own logical input.</p>
+<div class=ctrl><label>Message Q &nbsp;<input id=q type=range min=19 max=64 value=63></label><button id=five>5 qubits</button><button id=last>Q = 63</button><button id=six>6 qubits</button></div>
+<div class=fact id=rank></div><div class=row><svg id=bars viewBox="0 0 575 310" role=img aria-label="Required and permitted retained dimensions"></svg>
+<div class=box id=proof></div></div>
+<footer>The graph is conditional on exact access to three labels and their products. The unrestricted two-write bracket remains 19–64. The green endpoint is attained by two quaternionic maps.</footer>
+</article>
+<article id=global>
+<div class=k>OBELISK / 33.3 &nbsp; · &nbsp; TWO DIFFERENT GLOBAL TESTS</div>
+<h1>What a redesign has to change</h1>
+<p>At the dimension floor, the sender is a unitary onto two equally large systems. Fixing a suffix severely limits which algebras can preserve all the states behind it. The cancellation count below adds a product-writer circuit hypothesis.</p>
+<div class=ctrl><label>Writes &nbsp;<input id=t type=range min=4 max=18 value=4></label><button id=floor>Target 2T qubits</button><button id=extra>Use 2T + 1</button></div>
+<div class=fact id=totals></div><div class=row><svg id=growth viewBox="0 0 566 327" role=img aria-label="Qubit width and rotation lower bounds over horizon"></svg>
+<div class=box id=cut></div></div>
+<footer>Rotation counts allow arbitrary angles and weight, pure stabilizer blanks and Clifford gates. Cancellations can share gates. The 2T + 1 construction is available at every displayed horizon. Attainment at 2T remains open.</footer>
+</article>
+<article id=old>
+<div class=k>OBELISK / 33.4 &nbsp; · &nbsp; A COUNTEREXAMPLE TO ASSUMED READABILITY</div>
+<h1>Same recovery, different readable words</h1>
+<p>Both senders use six qubits. A rational reflection rotates the front factor before a quaternionic split. Exact recovery survives. In the original coordinates every nonidentity Pauli on that factor loses exact readability.</p>
+<div class=ctrl><button id=base>Quaternionic</button><button id=rotate>Reflect the input</button></div>
+<div class=row><svg id=heat viewBox="0 0 530 405" role=img aria-label="Squared projections of 256 front Pauli words"></svg>
+<div><div class=box id=legend></div><p>Each square represents a signed word without its scalar phase. The score is the squared projection on the readable traceless subspace. Only score one counts as exact.</p><div class=notice>Separately, one readable sharp old-only question forces Q ≥ 36, even in a rotated basis. This example retains such questions at Q = 64.</div></div></div>
+<footer>Fixed real reflection with integer direction (1, 2, …, 16). The score uses exact integer traces before division. Colors interpolate linearly. This is an abstract mathematical experiment.</footer>
+</article>
+</main>
+<script>const data=@@DATA@@;@@JS@@</script></html>

@@ -25,7 +25,7 @@ Compress $E$ to the support of $\tau$, since the input spans. Perfect recovery f
 
 Write $P_v$ for Hermitian Paulis modulo the choice of sign, $p$ for projection to the front and
 $$
- f(v)=q(pv),\qquad g(v,w)=B_{\rm old}(v_{\rm old},w_{\rm old}).
+ f(v)=q(pv),\qquad g(v,w)=B_{\mathrm{old}}(v_{\mathrm{old}},w_{\mathrm{old}}).
 $$
 Here $q(a,b)=a\cdot b$, and its polar is the front commutation pairing. A plane is forbidden if all its front values are singular and the old pairing vanishes. Its two generators then commute on both factors. Zero or repeated projections are included. The signed grade, square and commutator are the F8–F9 input. The generator action is the original F18 turn.
 
