@@ -3,16 +3,16 @@
 # here is written to a temporary folder (removed at the end) and run by the compiler; a claim counts as holding when the
 # compiler's receipt marks it satisfied. Every line below is listed here:
 #  0 the map on single words: i^p and Y (= i X Z) go to the spare wire as J (or -J); the image has phase +1 or -1 only, and
-#    its spare wire only I or J; examples, and on all words of width 2: the map keeps products exactly (checked against the
-#    word multiplication written out here);
+#    its spare wire only I or J; examples; the word model used here agrees with the compiler on all 10,000 ordered products of
+#    the 100 literals of width 2 (64 distinct words); and by that model the map keeps every one of those products;
 #  1 every program of obl/ that has signed words (11 programs) is accepted in its real image (i -> J of a spare wire), with
 #    every claim satisfied; the total count of claims;
-#  2 the same with the other orientation (i -> -J): every claim satisfied in all 11, so no claim of the derivation reads
-#    which way i points;
-#  3 controls that do not keep products (i -> 1, i -> -1, on the same wires): the programs whose claims use i i = -1 fail
-#    (44-TwoSides, 55-Contact, 56-Square, 57-Reading), and the number of claims that fail is given; the other seven
-#    programs never depend on i;
-#  4 58-RealReading.obl is 57-Reading's real image, line for line after its header, with no phase i in any word.
+#  2 the same with the other orientation (i -> -J): every claim satisfied; the orientation changes words in 4 of the 11
+#    programs (44, 55, 56, 57), and their claims are counted; in the other 7 the two images are the same;
+#  3 the control: drop the spare J (keep i i = -1 on the same wires, so odd powers lose their J): claims fail in exactly
+#    44-TwoSides, 55-Contact, 56-Square and 57-Reading, and the number that fail is given; at least these need i i = -1;
+#  4 58-RealReading.obl is 57-Reading's real image, line for line after its header, followed by claims that every named word
+#    commutes with the spare wire's J (the spare wire is reserved), with no phase i and no Y in any word.
 import itertools, json, os, re, shutil, subprocess, sys, tempfile
 B = sys.argv[1]; HERE = os.path.dirname(os.path.abspath(__file__)); OBL = os.path.join(HERE, '..', 'obl')
 LIT = re.compile(r'word\("([^"]*)"\)')
@@ -55,12 +55,23 @@ try:
         lhs = lit_of(mul(as_word(real_word(u)), as_word(real_word(v))))
         rhs = real_word(lit_of(mul(as_word(u), as_word(v))))
         ok0 &= as_word(lhs) == as_word(rhs) and 'i' not in lhs and lhs.lstrip('-')[-1] in 'IJ'
-    print('0 the map: i and Y go to J of a spare wire; images have phase +1 or -1 and a spare wire of I or J; it keeps products on all',
-          f'{len(W2) ** 2} pairs of words of width 2:', ok0)
+    # the word model against the compiler: all products of the width-2 literals, read from the compiler's receipt
+    prog = ['model W { case 1 }', 'read zero = [0]'] + [f'word a{k} = word("{u}")' for k, u in enumerate(W2)]
+    prog += [f'word p{k}_{l} = enact(a{k}, a{l})' for k in range(len(W2)) for l in range(len(W2))]
+    prog += ['prove force(zero, 0, [enact(enact(a0, a0), "sign")], 0)']
+    pth = os.path.join(tmp, 'w.obl'); open(pth, 'w').write('\n'.join(prog) + '\n')
+    r = subprocess.run([B, 'run', pth], capture_output=True, text=True); o = r.stdout
+    vals = json.loads(o[o.find('{'):o.rindex('}') + 1])['payload']['result']['values']
+    cv = lambda v: (v['phase'] % 4, tuple(int(c) for c in v['x']), tuple(int(c) for c in v['z']))
+    agree = all(cv(vals[f'a{k}']) == as_word(u) for k, u in enumerate(W2))
+    agree &= all(cv(vals[f'p{k}_{l}']) == mul(as_word(u), as_word(v)) for k, u in enumerate(W2) for l, v in enumerate(W2))
+    ok0 &= agree and r.returncode == 0
+    print('0 the map: i and Y go to J of a spare wire; images have phase +1 or -1 and a spare wire of I or J; the word model agrees',
+          f'with the compiler on all {len(W2) ** 2} products of the width-2 literals, and the map keeps them all:', ok0)
 
     progs = sorted(f for f in os.listdir(OBL) if f.endswith('.obl') and LIT.search(open(os.path.join(OBL, f)).read()))
     progs = [f for f in progs if f != '58-RealReading.obl']
-    total = 0; ok1 = ok2 = len(progs) == 11
+    total = 0; ok1 = ok2 = len(progs) == 11; changed = []; total2 = 0
     for f in progs:
         text = open(os.path.join(OBL, f)).read()
         rc0, s0 = run(text); rc1, s1 = run(mapped(text, real_word)); rc2, s2 = run(mapped(text, lambda l: real_word(l, -1)))
@@ -68,9 +79,12 @@ try:
         ok2 &= rc2 == 0 and s2 is not None and all(s2) and len(s2) == len(s0)
         ok1 &= all('i' not in real_word(m) for m in LIT.findall(text))
         total += len(s0)
+        if mapped(text, real_word) != mapped(text, lambda l: real_word(l, -1)): changed.append(f[:-4]); total2 += len(s0)
     print('1 every program with signed words,', len(progs), 'of them, holds in real words (i -> J of a spare wire): every claim satisfied,',
           total, 'claims:', ok1)
-    print('2 the other orientation (i -> -J): every claim satisfied in all', len(progs), '(no claim reads which way i points):', ok2)
+    ok2 &= changed == ['44-TwoSides', '55-Contact', '56-Square', '57-Reading']
+    print('2 the other orientation (i -> -J): every claim satisfied in all', len(progs), '; it changes words in', len(changed), 'of them',
+          changed, 'with', total2, 'claims; so no claim of these programs reads the global orientation:', ok2)
 
     fails = {}
     for f in progs:
@@ -80,13 +94,16 @@ try:
             n = (len(s) - sum(s)) if s is not None else -1
             if n: fails.setdefault(f, []).append(n)
     ok3 = sorted(fails) == ['44-TwoSides.obl', '55-Contact.obl', '56-Square.obl', '57-Reading.obl']
-    print('3 controls (i -> 1, i -> -1) fail exactly in the programs that use i i = -1; failing claims per program:',
+    print('3 the control (the spare J dropped) fails exactly in these programs; failing claims per program (two variants):',
           {k[:-4]: v for k, v in fails.items()}, ':', ok3)
 
     src = open(os.path.join(OBL, '57-Reading.obl')).read().split('\n'); k = next(i for i, l in enumerate(src) if not l.startswith('#'))
     r58 = open(os.path.join(OBL, '58-RealReading.obl')).read().split('\n'); k58 = next(i for i, l in enumerate(r58) if not l.startswith('#'))
-    ok4 = [l.replace('model RealReading {', 'model Reading {') for l in r58[k58:]] == [mapped(l, real_word) for l in src[k:]]
+    mark = next(i for i, l in enumerate(r58) if l.startswith('# the spare wire is reserved'))
+    ok4 = [l.replace('model RealReading {', 'model Reading {') for l in r58[k58:mark]] == [mapped(l, real_word) for l in src[k:]][:mark - k58]
+    ok4 &= len(src[k:]) - (mark - k58) <= 1 and all(l.startswith('prove force(zero, 0, [enact(enact(enact(') and ', i1)' in l for l in r58[mark + 1:] if l)
     ok4 &= not any(re.match(r'(-?i)', m) for m in LIT.findall('\n'.join(r58))) and 'Y' not in ''.join(LIT.findall('\n'.join(r58)))
-    print('4 58-RealReading.obl is 57-Reading\'s real image line for line, with no phase i and no Y in any word:', ok4)
+    print('4 58-RealReading.obl is 57-Reading\'s real image line for line, then claims that every named word commutes with the spare J;',
+          'no phase i and no Y in any word:', ok4)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)

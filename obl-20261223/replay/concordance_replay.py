@@ -29,7 +29,8 @@ def fix_enact(line):
     """enact with more than 3 arguments -> the nested ordered product (the dictionary allows 1..3)"""
     i = 0; res = ''
     while True:
-        j = line.find('enact(', i)
+        mm = re.compile(r'(?<![A-Za-z0-9_])enact\(').search(line, i)
+        j = mm.start() if mm else -1
         if j < 0: return res + line[i:]
         k = j + 6; depth = 1
         while depth: depth += {'(': 1, ')': -1}.get(line[k], 0); k += 1
@@ -63,7 +64,7 @@ try:
         reads = set(re.findall(r'^read\s+(\w+)\s*=\s*\[[01,\s]*\]\s*$', '\n'.join(seg), re.M))
         out = []
         for l in seg:
-            a = fix_enact(l) if 'enact(' in l else l; changes['enact'] += a != l
+            a = fix_enact(l) if 'enact(' in l else l; changes['enact'] += a.replace(' ', '') != l.replace(' ', '')
             b = fix_reads(a, reads); changes['reads'] += b != a; out.append(b)
         text = '\n'.join(out) + '\n'
         defs = set(re.findall(r'^(?:read|word|rule|line)\s+(\w+)\s*=', text, re.M))
@@ -73,13 +74,17 @@ try:
         good = rc == 0 and js is not None and all(j['satisfied'] for j in js) and not crossing
         ok1 &= good; total += len(js or [])
         print('1', seg[0].split()[1], ': accepted, all satisfied:', good, f'({len(js or [])} judgments)', err)
-    print('  lines rewritten: enact', changes['enact'], '; bare readings', changes['reads'], '; scopes', len(starts))
+    print('  lines changed (spaces ignored): enact with more than three arguments', changes['enact'], '; bare readings', changes['reads'],
+          '; scopes', len(starts), '; each scope runs alone with no unbound name (the compiler would refuse one)')
     rc, js, err = judgments(open(os.path.join(SRC, 'PortConcordance.obl')).read(), tmp)
     ok2 = rc == 0 and js is not None and all(j['satisfied'] for j in js)
     print('2 PortConcordance as given: accepted, all satisfied:', ok2, f'({len(js or [])} judgments)')
     print('3 total judgments replayed with the Rust compiler:', total + len(js or []), '; all satisfied:', ok0 and ok1 and ok2)
     # 4 own recomputation of the fixture's stated mathematics (PROOF.md sections 1 to 3), with this lane's chart and step 37
-    J8 = [22, 41, 73, 134, 97, 146, 148, 104]; S = [24, 205, 242, 132, 96, 144, 72, 88, 152, 219]
+    J8 = [22, 41, 73, 134, 97, 146, 148, 104]
+    rows = {m.group(1): [int(b) for b in m.group(2).split(',')] for m in re.finditer(r'^read (r[0-7]) = \[([01,]+)\]$', '\n'.join(L), re.M)}
+    S = [sum(rows[f'r{i}'][k] << i for i in range(8)) for k in range(10)]   # the ten cases, read from the pinned file
+    expect_S = S == [24, 205, 242, 132, 96, 144, 72, 88, 152, 219]
     def B8(x, y):
         acc = 0
         for i in range(8):
@@ -89,7 +94,7 @@ try:
     cw = lambda a: sum(dot(a, x) << k for k, x in enumerate(S))           # the evaluated word c_S(a), 10 bits
     BS = lambda a, b: bin(cw(a) & cw(b)).count('1') % 2
     qS = lambda a: (bin(cw(a)).count('1') // 2) % 2
-    ok4 = len(set(S)) == 10 and all(bin(cw(a)).count('1') % 2 == 0 for a in range(256))
+    ok4 = expect_S and len(set(S)) == 10 and all(bin(cw(a)).count('1') % 2 == 0 for a in range(256))
     ok4 &= all(BS(a, b) == B8(a, b) for a in range(256) for b in range(256))
     ok4 &= all(qS(a ^ b) == (qS(a) + qS(b) + BS(a, b)) % 2 for a in range(256) for b in range(256))
     ok4 &= all(qS(1 << i) == 1 for i in range(8))                          # every axis charge one: the declared charge
@@ -98,7 +103,7 @@ try:
     ok4 &= len(C) == 256 and dual == [0, 481, 542, 1023]
     ok4 &= [k for k in range(10) if 481 >> k & 1] == [0, 5, 6, 7, 8] and [k for k in range(10) if 542 >> k & 1] == [1, 2, 3, 4, 9]
     real = qS(32) == 1 and qS(64) == 1 and qS(35) == 1 and qS(3) == 1      # step 37: R's route is real in this structure
-    print('4 own recomputation: the ten cases give J8 on all 65,536 pairs, a refinement q_S with every axis charge one (the',
+    print('4 own recomputation (the ten cases read from the pinned file are PROOF.md\'s list): they give J8 on all 65,536 pairs, a refinement q_S with every axis charge one (the',
           'declared charge), the dual {0, 481, 542, 1023} and blocks (0,5,6,7,8), (1,2,3,4,9):', ok4,
           '; under q_S the square\'s actors and R\'s charges are odd, so R\'s route is real (step 37):', real)
 finally:

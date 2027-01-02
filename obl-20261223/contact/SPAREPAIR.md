@@ -1,74 +1,55 @@
-# The phase i is a spare pair
+# Every signed program in real words, on the shared i-wire
 
-Agent-written, 2027-01-02. DERIVATION step 39. Language lane, branch `claude/obl-language-walkthrough`. Follows steps 36 to 38 (`SQUARE.md`, `REALTURNS.md`, `READING.md`).
+Agent-written, 2027-01-02, revised the same day after two independent reviews (section "Review"). DERIVATION step 39. Language lane, branch `claude/obl-language-walkthrough`. Follows steps 36 to 38 (`SQUARE.md`, `REALTURNS.md`, `READING.md`).
 
-## The question
+## What this lane already had
 
-.obl's `word` gives signed words i^p X^x Z^z: the phase i is built into the language. Three open items across the board rest on it:
+This lane's "shared i" work already says what `word`'s i is (START items 27 to 29; `obl/README.md`, "The shared i"; `obl/49-SharedI.obl`; `checks/GroupsAll.lean`; `checks/shared_i_checks.py`):
 
-- Step 37 of this lane: with real turns, the silent pair's route needs "the phase i"; "the turns are real" was supplied as the alternative.
-- The joint board (2027-01-02 03:30) on the algorithm lane's compiler: "real gate closure SO/USp, not full SU without nonreal phase … construct the control operation or force its exact non-native premise".
-- The board on this lane: "some steps remain … real phase assumptions".
+- one wire has no local i, so a site's i needs a wire that none of its questions touches: its i-wire;
+- inside one group of i-wires there is one i; with all sites' i-wires in one group, all sites share one i. The one-wire form is the theorem of McKague, Mosca and Gisin (2009);
+- that group is one supplied group, one wire's worth; a launch keeps it but does not make one;
+- unmet, the relative hand of two i-wires is an even bit, and no rule predicts it;
+- real amounts from sources that never met predict differently from complex ones (Renou et al., Nature 600, 2021).
 
-Is the phase i a primitive that the derivation needs, or can the admitted language make it?
+The same superselection is in Stueckelberg (Helv. Phys. Acta 33, 727, 1960: a universal J that commutes with every observable) and in Aleksandrova, Borish and Wootters (Phys. Rev. A 87, 052106, 2013: the "ubit"). The algorithm lane's encoding (ALGORITHM.md §1.24 item 1, e5cac119) replaces i by i Y_c of a control register. That is −J of a spare pair, so it is the same substitution at the gate level.
 
-## The answer: one more pair of the same charges
+## What this step adds
 
-Take one spare wire: a pair of the same charges, X and Z, as the root of step 35 is. Its product J = X Z is a real word. It squares to −1, and it commutes with every word on the other wires. So send i to J:
+Step 39 applies that result to every signed program of this derivation, and runs each one through the compiler.
 
-- i^p X^x Z^z goes to X^x Z^z with J^p on the spare wire; the letter Y (= i X Z) becomes J, with one more J on the spare wire (`contact/realify.py`).
-- The image has only the phases +1 and −1, and its spare wire holds only I or J.
-- **The map keeps products, squares and every comparison** (`spare_product`, `spare_square`, `spare_compare`, in any ring; `realify_checks.py` line 0 checks it exactly on all 10,000 pairs of words of width 2).
-- **It keeps the sign bit that claims read.** The sign bit of i^t is the sign bit of its image: i and −i go to J and −J.
+- **The map** (`contact/realify.py`). Each literal i^p X^x Z^z goes to a real word on one more wire: its power of i (the leading phase, plus one for each Y = i X Z) becomes J on the spare wire (i → J), and Y becomes J. The image has phases ±1 only, and its spare wire holds only I or J. J squares to −1 and commutes with every word on the other wires. So the map keeps products and inverses (`spare_product`, `spare_square`, `spare_compare`, in any ring; `realify_checks.py` line 0 checks it on the 64 distinct words of width 2, all 10,000 ordered pairs of their literals, with the word model checked against the compiler). For i → J, the compiler's sign bit (1 for −1 and −i) goes over exactly, by the map's construction. The map covers programs built from products, inverses and signs. It does not cover `dual`, which swaps X and Z on the spare wire too and so turns J into −J; `realify.py` refuses `dual` and any word form other than one quoted literal. None of the 58 programs uses either.
+- **All 11 signed programs hold in real words** (line 1). There are 2,638 claims, all satisfied in the real image, including 55-Contact's 1,561, 56-Square's 382 and 57-Reading's 429.
+- **The control** (line 3). Drop the spare J, keeping everything else. Then 55 claims fail, in exactly four programs: 44-TwoSides (1), 55-Contact (22), 56-Square (21) and 57-Reading (11). At least these 55 need i² = −1.
+- **Both orientations** (line 2). Flipping i to −J everywhere at once also satisfies all 2,638 claims. It changes words in 4 of the 11 programs (44, 55, 56, 57, with 2,379 claims); in the other 7 the two images are the same. Comparisons and squares can never see this flip. The other 149 sign reads of these programs (143 quotients u v⁻¹ and 6 products) happen to carry an even power of i, because both sides carry the same power. A claim on the sign of an odd power, of its inverse, or of an odd quotient would see the flip. So the global orientation is unobservable in this derivation, not in every possible program. It is the even bit of the shared-i work, seen from the whole derivation.
+- **58-RealReading.obl** (503 claims) is 57-Reading in real words, line for line, followed by 74 claims that every named word commutes with the spare wire's J, so the spare wire is reserved in the program itself (line 4). A root reads the double-cover sign on the actual square with no phase i.
 
-## What the compiler shows
+## What it does to step 37
 
-`realify_checks.py` (with the original compiler, `fundamental-9d56c052`):
+Step 37 proved that a real turn needs an odd actor, and it used the fact that only real scalars are central. With the shared i-wire, J is central on every word used, and J² = −1. So J is exactly the central c with c² = −1 that step 37 excluded.
 
-- **Every program of the derivation that has signed words, 11 of them, holds in real words** (line 1). There are 2,610 claims, and every one is satisfied in the real image. This includes 55-Contact's 1,561 claims, 56-Square's 370 and 57-Reading's 413.
-- **The test has teeth** (line 3). Sending i to 1 or to −1 does not keep products, because those square to +1. It fails in exactly the four programs whose claims use i² = −1: 44-TwoSides (1 claim), 55-Contact (22), 56-Square (21) and 57-Reading (11). So 55 claims of the derivation depend on i, and all 55 hold with the spare pair's J in its place.
-- **No claim reads which way i points** (line 2). Sending i to −J, the other orientation, also satisfies all 2,610 claims in all 11 programs. Complex conjugation is a symmetry of the whole derivation. The reason is general: a comparison a b a⁻¹ b⁻¹ carries no power of i, and a square carries an even power. Only a claim on the sign of an odd power of i would see the orientation, and the derivation has none.
-- **58-RealReading.obl** (413 claims) is 57-Reading carried to real words, line for line (line 4). A root reads the double-cover sign on the actual square, with no phase i anywhere: every quarter turn is a real product with the spare pair's J.
+- **For every even g, the odd actor J g has a live real turn.** It sends x (other to g) to J g x (`even_actor_live`, `spare_turn_acts`, where 2 is invertible). This is not a real multiple of g x, and g's own turn is still dead. J plays the role of i.
+- **The silent pair's lift becomes real where 36 is even.** For a, b even and other to each other, the lift of (a, J a b) squares to 2 (`silent_lift_real`). On the actual square, with a = 36 and b = 96, this covers the 32 of step 37's 64 structures where 36 is even, the declared charge among them. In the other 32, 36 is odd, J·36 is even, and its turn is dead. There another placement may work (J on 96, then 36's own live turn), but that is not proved here.
+- **So the routes differ in what they use.** R's route needs no i-wire wherever R's own turn is live. The silent pair's route needs the shared i-wire.
 
-## What this does to step 37
+## What it does not do
 
-Step 37 proved that a real turn needs an odd actor, and that the silent pair's route is never real on the bare chart. With a spare pair:
-
-- **Every even actor gets a live real turn.** If g² = +1, then J g squares to −1, so conjugation by 1 + J g is invertible (`even_actor_live`). It turns every word x that is other to g into J g x (`spare_turn_acts`).
-- **The silent pair's route becomes real.** For a, b even and other to each other, the lift of (a, J a b) squares to 2 (`silent_lift_real`). On the actual square, a = 36 and b = 96. The turned word J·36·96 is exactly 56-Square's "i 36 96" carried to real words, and 56-Square's real image holds (line 1).
-- **The routes now differ in cost, not in kind.** R's route is real on the bare chart wherever R's own turn is live. The silent pair's route needs one reserved pair.
-
-So step 37's "real turns, or the phase i" becomes "real turns, on the bare chart or with one reserved pair".
-
-## What this does to the gate premise
-
-The algorithm lane's "full SU needs a nonreal phase" reduces to the same resource. Real operations on the doubled carrier that commute with the spare pair's J realize the complex unitaries of the original carrier. This is standard mathematics, the realification of a complex representation. It is also known in quantum computing: real amplitudes with one extra rebit simulate complex quantum mechanics ([McKague, Mosca and Gisin 2009](https://doi.org/10.1103/physrevlett.102.020505); [Rudolph and Grover 2002](https://arxiv.org/abs/quant-ph/0210187)).
-
-**The algorithm lane already uses this substitution at the gate level.** Its encoding (ALGORITHM.md §1.24 item 1, e5cac119) replaces i by i Y_c of a control register. i Y_c = −X Z of that register is real: it is −J of a spare pair. Its symmetry Θ (§1.23) is the same complex conjugation as the orientation here. So the gate-level statement is theirs. What this step adds is the language side:
-
-- the nonreal phase is one pair of the same charges, not a new kind of thing;
-- the whole derivation's signed claims carry over, checked by the original compiler;
-- its orientation is provably unobservable by all of them.
-
-## Cost and limits
-
-- **The spare pair is reserved.** No word of the image has X or Z on the spare wire. If anything acts on the spare pair by X or Z, J stops commuting with it, and the map stops keeping products. So the cost is one pair that nothing else touches: a superselection, not a free resource. This is a supplied condition, stated exactly.
-- **The orientation is a Z2 that no claim fixes.** Which of J and −J plays i is not selected by any claim of the derivation (line 2). That is a nonuniqueness law: an observation that selects it would have to read the sign of an odd power of i, and the language's comparisons and squares never do.
-- **Not derived here:** why a pair is reserved, or how it is prepared; whether a physical carrier has such a pair; and everything step 37 left open (whether the encounter happens, keeps its source, or gives a measure).
+- **It does not give SU on the physical carrier.** With one reserved pair, real gates give the complex unitaries in encoded form. The algorithm lane's §1.23 and §1.24 already have that. Full SU on the carrier still needs the phase S of §1.23 item 4.
+- **It does not construct the coherent two-sector control.** That is the joint board's actual request to the algorithm lane.
+- **The i-wire is one shared group, not a fresh local pair per site.** Every site whose words multiply must use the same i-wire, as the shared-i work says. Nothing may act on it by X or Z.
+- **Θ is not this orientation flip.** The algorithm lane's Θ = (I ⊗ J_k) K is also antilinear and sends i to −i. But it fixes the Majoranas, not X and Z, and it squares to −1 on 4 marks. The flip here is plain complex conjugation, which fixes X and Z and squares to +1.
 
 ## Status
 
 | Claim | Status |
 |---|---|
-| Sending i to J of a spare pair keeps products, squares, comparisons and the sign bit | derived (`SparePair.lean`; `realify_checks.py` line 0, exhaustively at width 2) |
-| All 11 signed programs of the derivation, 2,610 claims, hold in real words; 58-RealReading is the real reading | derived (compiler; lines 1 and 4; `obl/58-RealReading.obl`) |
-| The 55 claims that use i² = −1 are exactly those that fail under i ↦ ±1 | derived (line 3) |
-| No claim reads the orientation of i | derived for this derivation (line 2); the general reason is stated above |
-| With a spare pair, every even actor has a live real turn, and the silent pair's lift is real | derived (`even_actor_live`, `spare_turn_acts`, `silent_lift_real`) |
-| That one pair is reserved and untouched | supplied |
-| Realification and rebit simulation as mathematics; the same substitution at the gate level | prior art, cited; the algorithm lane's §1.24 item 1 |
-
-No physical reference, scheduler, probability, Euclidean or Hilbert structure is used.
+| `word`'s i is J on one shared i-wire | already in this lane (START 27 to 29, `GroupsAll.lean`); prior art cited |
+| The map keeps products and inverses; the sign bit goes over exactly for i → J | products and inverses: derived (`SparePair.lean`; line 0, with the word model checked against the compiler); the sign bit: by the map's construction |
+| All 11 signed programs, 2,638 claims, hold in real words; 58-RealReading, with its spare wire reserved | derived (compiler; lines 1 and 4) |
+| 55 claims fail when the spare J is dropped | derived (line 3) |
+| The global orientation is not read by any claim of this derivation | derived for these 11 programs (line 2); stated scope above |
+| For even g, the odd actor J g has a live real turn; the silent pair's lift is real where 36 is even | derived (`even_actor_live`, `spare_turn_acts`, `silent_lift_real`); the odd-36 case is open |
+| One reserved, shared i-wire | supplied (as in the shared-i work) |
 
 ## Replay
 
@@ -78,11 +59,16 @@ From `obl-20261223`:
 python3 -I checks/realify_checks.py <compiler>        # 5 lines, all True (log: checks/realify_checks.log), about 4 s
 lean checks/SparePair.lean                            # 7 theorems (log: checks/SparePair.log)
 python3 -I contact/emit_realreading.py > obl/58-RealReading.obl   # check.py compares it byte for byte
-python3 -I contact/realify.py obl/55-Contact.obl      # any program's real image (add -1 for the other orientation)
+python3 -I contact/realify.py obl/55-Contact.obl      # the real image of any program without `dual` (add -1 for i -> -J)
 ```
 
-## Entry for the shared ledger (source, continuations, bill)
+## Review
 
-| Line of work | Source | Continuations | Bill | Hypotheses used |
-|---|---|---|---|---|
-| Language lane, step 39 (`obl-20261223/contact/SPAREPAIR.md`) | The 11 signed programs of the derivation; one spare pair | The same programs in real words; real turns by J g for even g | One reserved pair; no phase | That the spare pair is untouched; the orientation of i is a free Z2 |
+**Jan 2** (two reviews of 1b2cbcbe). The first version presented the i-wire as new. This lane's shared-i work already had it, and that work is now credited, with Stueckelberg and the ubit. The following were also corrected:
+- "The nonreal phase of full gate closure is that pair" overclaimed: it gives encoded unitaries, as the algorithm lane has, not SU on the carrier.
+- "Every even actor gets a live real turn" did not fit step 37's premise: the live actor is J g, and J is step 37's excluded central c.
+- The "general reason" for the orientation holds for comparisons and squares only; the quotients of these programs happen to be even.
+- `silent_lift_real` covers only the structures where 36 is even.
+- Θ is not the same conjugation.
+- The map does not cover `dual`.
+- The control drops the spare J; it does not send i to 1.

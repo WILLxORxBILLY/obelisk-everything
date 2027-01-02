@@ -15,8 +15,8 @@
 #    by its comparisons with all eight axis words, and the probes' table is claimed;
 #  4 what the claims do not fix, stated: in the program text, the first conjugation by u or y in place of z gives the same
 #    word (both are other to the root's charge) and passes; the words alone do not say which contact the root met. In the
-#    generator, the receipt's word is one constant used by both runs: set to u (R's own other parent) the generator stops,
-#    because the control run then fails its pins; set to y (the receipt's other parent) it is not caught and needs no
+#    generator, the receipt's word is one constant used by both runs, and the generator accepts only the receipt's parents z
+#    and y: set to any other of the named words, it stops (swept over all of them); set to y it runs, which needs no
 #    catching: the root still meets the receipt, and 35 against 39 is also -1 on the 1111 table.
 import os, re, shutil, subprocess, sys, tempfile
 B = sys.argv[1]; HERE = os.path.dirname(os.path.abspath(__file__))
@@ -75,17 +75,20 @@ try:
         r = subprocess.run([sys.executable, '-I', gp], capture_output=True, text=True)
         return r.returncode != 0 and 'emit_reading: expected' in r.stdout + r.stderr
     def gen_runs(a, b):
+        if GEN.count(a) != 1: return False
         gp = os.path.join(tmp, 'gen.py'); open(gp, 'w').write(GEN.replace(a, b))
         r = subprocess.run([sys.executable, '-I', gp], capture_output=True, text=True)
         if r.returncode != 0: return False
         return accepted(r.stdout.split('\n'))
     grades = all(gen_stops(a, b) for a, b in (("product('g103', [g39, 'e6'])", "product('g103', [g39, 'e0', 'e5'])"),
                                               ("gw(3), gw(35), gw(39)", "gw(3), gw(35), gw(48)"),
-                                              ("tuple(int(c == 'X' and t == k)", "tuple(int(c != 'X' and t == k)")))
+                                              ("nm = f'p{c}{k}'; lit(nm, (0, tuple(int(c == 'X' and t == k)", "nm = f'p{c}{k}'; lit(nm, (0, tuple(int(c != 'X' and t == k)")))
     print('3b in the generator, a wrong grade (103 as 6, 39 as 48) or a wrong probe stops it:', grades)
     swap_gen = gen_stops("RECEIPT = 'z'", "RECEIPT = 'u'") and GEN.count("RECEIPT = 'z'") == 1
     y_runs = gen_runs("RECEIPT = 'z'", "RECEIPT = 'y'")
+    runs = [n for n in sorted(defs) if gen_runs("RECEIPT = 'z'", f"RECEIPT = '{n}'")]
+    swap_gen &= runs == ['y', 'z']
     print('4 the conjugating word swapped for u or y in the program text: accepted, the same words (stated):', swap_text,
-          '; the receipt\'s word set to u in the generator: stopped:', swap_gen, '; set to y: runs and is accepted (harmless, stated):', y_runs)
+          '; the receipt\'s word set to each of the', len(defs), 'named words in the generator: runs only for z and y:', swap_gen, '; set to y: runs and is accepted (harmless, stated):', y_runs)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)

@@ -121,6 +121,6 @@ b += box(654, 60, 300, 150, COL['none'], [('Real turns tell the routes apart', 1
 b += box(24, 230, 460, 130, COL['scalar'], [('In every 1111 case', 14, '600'), ('the turns by the two lines commute', 13, 'normal'), ('the lifts anticommute, for any signs and phases', 13, 'normal'), ('a root reads the sign for R, with i (57-Reading)', 13, 'normal')], '#ffffff')
 b += box(494, 230, 460, 130, COL['bare port'], [('PairFold: (1, 2) and (4, 8)', 14, '600'), ('table 1001: two ports, never a sign', 13, 'normal'), ('the orders differ on the bare port 15', 13, 'normal'), ('(the cube chart is J8)', 13, 'normal')], '#ffffff')
 b += text(24, 390, 'Step 35: for independent grades, a \u22121 between the two orders needs exactly one port, and own choices of parents never change', 13)
-b += text(24, 410, 'the number of ports. Square.lean; square_checks.py; RealTurns.lean; obl/56-Square.obl (370 claims); obl/57-Reading.obl (413). Report 20: its pair.', 13)
+b += text(24, 410, 'the number of ports. Square.lean; square_checks.py; RealTurns.lean; obl/56-Square.obl (382 claims); obl/57-Reading.obl (429). Report 20: its pair.', 13)
 open(os.path.join(HERE, 'plate-5-square.svg'), 'w').write(svg(980, 430, b, 'The actual fixtures'))
 print('wrote 5 plates and table.json:', len(ROWS), 'rows')

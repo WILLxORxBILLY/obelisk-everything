@@ -21,4 +21,8 @@ body = src[k:]
 for l in body:
     l = re.sub(r'word\("([^"]*)"\)', lambda m: f'word("{real_word(m.group(1))}")', l)
     out.append(l.replace('model Reading {', 'model RealReading {'))
-sys.stdout.write('\n'.join(out))
+# the spare wire is reserved: every word commutes with its J (no X or Z on it); these claims are not 57's
+names = [m.group(1) for m in (re.match(r'word (\w+) = ', l) for l in body) if m]
+out += ['# the spare wire is reserved: every named word commutes with its J, so none has X or Z on the spare wire']
+out += [f'prove force(zero, 0, [enact(enact(enact({n}, i1), enact(enact(i1, {n}), "inv")), "sign")], 0)' for n in names if n != 'i1']
+sys.stdout.write('\n'.join(out) + '\n')

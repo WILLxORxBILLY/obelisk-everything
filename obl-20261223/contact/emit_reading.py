@@ -63,6 +63,7 @@ def equal_sign(d, s):
     claim(f'enact({d}, "sign")', s); claim(f'enact(enact({d}, {d}), "sign")', 0)
     for p in PROBES: claim(comm(d, p), 0)
 def scalar_up_to_phase(d):
+    expect((any(V[d][1]), any(V[d][2])), (False, False))
     for p in PROBES: claim(comm(d, p), 0)
 
 expect(J8, JC)
@@ -81,7 +82,8 @@ for k in range(N):
         nm = f'p{c}{k}'; lit(nm, (0, tuple(int(c == 'X' and t == k) for t in range(N)), tuple(int(c == 'Z' and t == k) for t in range(N)))); PROBES.append(nm)
 say('# the probes: X and Z of each wire; their comparison table is claimed (X_k other to Z_k only)')
 for a_, b_ in itertools.combinations(PROBES, 2): claim(comm(a_, b_), PB(V[a_], V[b_]))
-expect([PB(V[f'pX{k}'], V[f'pZ{j}']) for k in range(N) for j in range(N)], [int(k == j) for k in range(N) for j in range(N)])
+expect([PB(V[a_], V[b_]) for a_ in PROBES for b_ in PROBES], [int(a_[1] != b_[1] and a_[2:] == b_[2:]) for a_ in PROBES for b_ in PROBES])
+expect([V[f'p{c}{k}'] for c in 'XZ' for k in range(N)], [(0, tuple(int(c == 'X' and t == k) for t in range(N)), tuple(int(c == 'Z' and t == k) for t in range(N))) for c in 'XZ' for k in range(N)])
 say('# the axis words of J8; every comparison is claimed')
 for i in range(8):
     x, z = phi(1 << i); lit(f'e{i}', ext((0, x, z))); claim(f'enact(enact(e{i}, e{i}), "sign")', 0); expect(mul(V[f'e{i}'], V[f'e{i}'])[0], 0)
@@ -153,6 +155,7 @@ def conj(tag, g, zn):
 def root(p, xn, zn):
     """the root meets the contact of xn: xn branch-conditioned, conjugation by zn, xn again, conjugation by zn; it reads xn
     against zn. Names: p0 (first block), p1 (first conjugation), p2 (second block), p3 (second conjugation), pd (reading)"""
+    expect(zn in ('z', 'y'), True)                # the conjugating word is a parent of the receipt (103, 39)
     e = other(xn, zn)
     g = branch(xn, 'xr', p + '0'); pin(g, ['xr', xn], p + '0')
     expect(other(g, zn), e)
@@ -165,7 +168,7 @@ def root(p, xn, zn):
 say('# the root meets R: x branch-conditioned, then z acts in both branches (conjugation by z), then x again, then z. After the')
 say('# first meeting the root\'s charge is other to z exactly when x is: the port passes on. Each conjugation by z is pinned to')
 say('# its sign (the charge goes to minus itself exactly when it is other to z). The root reads x against z')
-RECEIPT = 'z'   # the receipt's parent compared by the root, in both runs: a swap here is caught by the control run
+RECEIPT = 'z'   # the receipt's parent compared by the root, in both runs; root() accepts only z or y, the receipt's parents
 e = root('s', 'x', RECEIPT)
 expect(e, 1)
 say('# the root reads -1: x and z are other; with the 1111 table and all four parents questions, rooted_factor makes this the')
@@ -181,4 +184,6 @@ for a in (g35, 't32', 'g103', g39): expect(other('xr', a), 0)
 say('# control: with R as given, (3, 35), the table with (103, 39) is 0011 (step 36 wrote it 0101, as columns): not constant, so')
 say('# rooted_factor does not apply there')
 expect(tuple(other(a, b) for a in (g3, g35) for b in ('g103', g39)), (0, 0, 1, 1))
+say('# the root wire is untouched by every contact: xr and zr are silent to all parents and their question forms')
+for a_ in (g3, g35, 't32', 'g103', g39, 'x', 'u', 'z', 'y', 'w'): expect((other('xr', a_), other('zr', a_)), (0, 0))
 print('\n'.join(out))

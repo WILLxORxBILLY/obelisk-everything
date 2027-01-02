@@ -2543,9 +2543,9 @@ theorem j_341_force_checked : ObeliskDictionary.evalForce fw_341 0 fq_341 = (Obe
 
 def fw_342_list : List Nat := [0]
 def fw_342 (i : Fin 1) : Nat := fw_342_list.getD i.1 0
-def fq_342_list : List Bool := [true]
+def fq_342_list : List Bool := [false]
 def fq_342 (i : Fin 1) : Bool := fq_342_list.getD i.1 false
-theorem j_342_force_checked : ObeliskDictionary.evalForce fw_342 0 fq_342 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
+theorem j_342_force_checked : ObeliskDictionary.evalForce fw_342 0 fq_342 = (ObeliskDictionary.ForceVal.forcedFalse 0) := by decide
 
 def fw_343_list : List Nat := [0]
 def fw_343 (i : Fin 1) : Nat := fw_343_list.getD i.1 0
@@ -2561,9 +2561,9 @@ theorem j_344_force_checked : ObeliskDictionary.evalForce fw_344 0 fq_344 = (Obe
 
 def fw_345_list : List Nat := [0]
 def fw_345 (i : Fin 1) : Nat := fw_345_list.getD i.1 0
-def fq_345_list : List Bool := [true]
+def fq_345_list : List Bool := [false]
 def fq_345 (i : Fin 1) : Bool := fq_345_list.getD i.1 false
-theorem j_345_force_checked : ObeliskDictionary.evalForce fw_345 0 fq_345 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
+theorem j_345_force_checked : ObeliskDictionary.evalForce fw_345 0 fq_345 = (ObeliskDictionary.ForceVal.forcedFalse 0) := by decide
 
 def fw_346_list : List Nat := [0]
 def fw_346 (i : Fin 1) : Nat := fw_346_list.getD i.1 0
@@ -2573,33 +2573,33 @@ theorem j_346_force_checked : ObeliskDictionary.evalForce fw_346 0 fq_346 = (Obe
 
 def fw_347_list : List Nat := [0]
 def fw_347 (i : Fin 1) : Nat := fw_347_list.getD i.1 0
-def fq_347_list : List Bool := [false]
+def fq_347_list : List Bool := [true]
 def fq_347 (i : Fin 1) : Bool := fq_347_list.getD i.1 false
-theorem j_347_force_checked : ObeliskDictionary.evalForce fw_347 0 fq_347 = (ObeliskDictionary.ForceVal.forcedFalse 0) := by decide
+theorem j_347_force_checked : ObeliskDictionary.evalForce fw_347 0 fq_347 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
 
 def fw_348_list : List Nat := [0]
 def fw_348 (i : Fin 1) : Nat := fw_348_list.getD i.1 0
-def fq_348_list : List Bool := [false]
+def fq_348_list : List Bool := [true]
 def fq_348 (i : Fin 1) : Bool := fq_348_list.getD i.1 false
-theorem j_348_force_checked : ObeliskDictionary.evalForce fw_348 0 fq_348 = (ObeliskDictionary.ForceVal.forcedFalse 0) := by decide
+theorem j_348_force_checked : ObeliskDictionary.evalForce fw_348 0 fq_348 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
 
 def fw_349_list : List Nat := [0]
 def fw_349 (i : Fin 1) : Nat := fw_349_list.getD i.1 0
-def fq_349_list : List Bool := [true]
+def fq_349_list : List Bool := [false]
 def fq_349 (i : Fin 1) : Bool := fq_349_list.getD i.1 false
-theorem j_349_force_checked : ObeliskDictionary.evalForce fw_349 0 fq_349 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
+theorem j_349_force_checked : ObeliskDictionary.evalForce fw_349 0 fq_349 = (ObeliskDictionary.ForceVal.forcedFalse 0) := by decide
 
 def fw_350_list : List Nat := [0]
 def fw_350 (i : Fin 1) : Nat := fw_350_list.getD i.1 0
-def fq_350_list : List Bool := [true]
+def fq_350_list : List Bool := [false]
 def fq_350 (i : Fin 1) : Bool := fq_350_list.getD i.1 false
-theorem j_350_force_checked : ObeliskDictionary.evalForce fw_350 0 fq_350 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
+theorem j_350_force_checked : ObeliskDictionary.evalForce fw_350 0 fq_350 = (ObeliskDictionary.ForceVal.forcedFalse 0) := by decide
 
 def fw_351_list : List Nat := [0]
 def fw_351 (i : Fin 1) : Nat := fw_351_list.getD i.1 0
-def fq_351_list : List Bool := [true]
+def fq_351_list : List Bool := [false]
 def fq_351 (i : Fin 1) : Bool := fq_351_list.getD i.1 false
-theorem j_351_force_checked : ObeliskDictionary.evalForce fw_351 0 fq_351 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
+theorem j_351_force_checked : ObeliskDictionary.evalForce fw_351 0 fq_351 = (ObeliskDictionary.ForceVal.forcedFalse 0) := by decide
 
 def fw_352_list : List Nat := [0]
 def fw_352 (i : Fin 1) : Nat := fw_352_list.getD i.1 0
@@ -2621,15 +2621,15 @@ theorem j_354_force_checked : ObeliskDictionary.evalForce fw_354 0 fq_354 = (Obe
 
 def fw_355_list : List Nat := [0]
 def fw_355 (i : Fin 1) : Nat := fw_355_list.getD i.1 0
-def fq_355_list : List Bool := [true]
+def fq_355_list : List Bool := [false]
 def fq_355 (i : Fin 1) : Bool := fq_355_list.getD i.1 false
-theorem j_355_force_checked : ObeliskDictionary.evalForce fw_355 0 fq_355 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
+theorem j_355_force_checked : ObeliskDictionary.evalForce fw_355 0 fq_355 = (ObeliskDictionary.ForceVal.forcedFalse 0) := by decide
 
 def fw_356_list : List Nat := [0]
 def fw_356 (i : Fin 1) : Nat := fw_356_list.getD i.1 0
-def fq_356_list : List Bool := [true]
+def fq_356_list : List Bool := [false]
 def fq_356 (i : Fin 1) : Bool := fq_356_list.getD i.1 false
-theorem j_356_force_checked : ObeliskDictionary.evalForce fw_356 0 fq_356 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
+theorem j_356_force_checked : ObeliskDictionary.evalForce fw_356 0 fq_356 = (ObeliskDictionary.ForceVal.forcedFalse 0) := by decide
 
 def fw_357_list : List Nat := [0]
 def fw_357 (i : Fin 1) : Nat := fw_357_list.getD i.1 0
@@ -2645,15 +2645,15 @@ theorem j_358_force_checked : ObeliskDictionary.evalForce fw_358 0 fq_358 = (Obe
 
 def fw_359_list : List Nat := [0]
 def fw_359 (i : Fin 1) : Nat := fw_359_list.getD i.1 0
-def fq_359_list : List Bool := [true]
+def fq_359_list : List Bool := [false]
 def fq_359 (i : Fin 1) : Bool := fq_359_list.getD i.1 false
-theorem j_359_force_checked : ObeliskDictionary.evalForce fw_359 0 fq_359 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
+theorem j_359_force_checked : ObeliskDictionary.evalForce fw_359 0 fq_359 = (ObeliskDictionary.ForceVal.forcedFalse 0) := by decide
 
 def fw_360_list : List Nat := [0]
 def fw_360 (i : Fin 1) : Nat := fw_360_list.getD i.1 0
-def fq_360_list : List Bool := [true]
+def fq_360_list : List Bool := [false]
 def fq_360 (i : Fin 1) : Bool := fq_360_list.getD i.1 false
-theorem j_360_force_checked : ObeliskDictionary.evalForce fw_360 0 fq_360 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
+theorem j_360_force_checked : ObeliskDictionary.evalForce fw_360 0 fq_360 = (ObeliskDictionary.ForceVal.forcedFalse 0) := by decide
 
 def fw_361_list : List Nat := [0]
 def fw_361 (i : Fin 1) : Nat := fw_361_list.getD i.1 0
@@ -2681,33 +2681,105 @@ theorem j_364_force_checked : ObeliskDictionary.evalForce fw_364 0 fq_364 = (Obe
 
 def fw_365_list : List Nat := [0]
 def fw_365 (i : Fin 1) : Nat := fw_365_list.getD i.1 0
-def fq_365_list : List Bool := [false]
+def fq_365_list : List Bool := [true]
 def fq_365 (i : Fin 1) : Bool := fq_365_list.getD i.1 false
-theorem j_365_force_checked : ObeliskDictionary.evalForce fw_365 0 fq_365 = (ObeliskDictionary.ForceVal.forcedFalse 0) := by decide
+theorem j_365_force_checked : ObeliskDictionary.evalForce fw_365 0 fq_365 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
 
 def fw_366_list : List Nat := [0]
 def fw_366 (i : Fin 1) : Nat := fw_366_list.getD i.1 0
-def fq_366_list : List Bool := [false]
+def fq_366_list : List Bool := [true]
 def fq_366 (i : Fin 1) : Bool := fq_366_list.getD i.1 false
-theorem j_366_force_checked : ObeliskDictionary.evalForce fw_366 0 fq_366 = (ObeliskDictionary.ForceVal.forcedFalse 0) := by decide
+theorem j_366_force_checked : ObeliskDictionary.evalForce fw_366 0 fq_366 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
 
 def fw_367_list : List Nat := [0]
 def fw_367 (i : Fin 1) : Nat := fw_367_list.getD i.1 0
-def fq_367_list : List Bool := [false]
+def fq_367_list : List Bool := [true]
 def fq_367 (i : Fin 1) : Bool := fq_367_list.getD i.1 false
-theorem j_367_force_checked : ObeliskDictionary.evalForce fw_367 0 fq_367 = (ObeliskDictionary.ForceVal.forcedFalse 0) := by decide
+theorem j_367_force_checked : ObeliskDictionary.evalForce fw_367 0 fq_367 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
 
 def fw_368_list : List Nat := [0]
 def fw_368 (i : Fin 1) : Nat := fw_368_list.getD i.1 0
-def fq_368_list : List Bool := [false]
+def fq_368_list : List Bool := [true]
 def fq_368 (i : Fin 1) : Bool := fq_368_list.getD i.1 false
-theorem j_368_force_checked : ObeliskDictionary.evalForce fw_368 0 fq_368 = (ObeliskDictionary.ForceVal.forcedFalse 0) := by decide
+theorem j_368_force_checked : ObeliskDictionary.evalForce fw_368 0 fq_368 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
 
 def fw_369_list : List Nat := [0]
 def fw_369 (i : Fin 1) : Nat := fw_369_list.getD i.1 0
 def fq_369_list : List Bool := [true]
 def fq_369 (i : Fin 1) : Bool := fq_369_list.getD i.1 false
 theorem j_369_force_checked : ObeliskDictionary.evalForce fw_369 0 fq_369 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
+
+def fw_370_list : List Nat := [0]
+def fw_370 (i : Fin 1) : Nat := fw_370_list.getD i.1 0
+def fq_370_list : List Bool := [true]
+def fq_370 (i : Fin 1) : Bool := fq_370_list.getD i.1 false
+theorem j_370_force_checked : ObeliskDictionary.evalForce fw_370 0 fq_370 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
+
+def fw_371_list : List Nat := [0]
+def fw_371 (i : Fin 1) : Nat := fw_371_list.getD i.1 0
+def fq_371_list : List Bool := [true]
+def fq_371 (i : Fin 1) : Bool := fq_371_list.getD i.1 false
+theorem j_371_force_checked : ObeliskDictionary.evalForce fw_371 0 fq_371 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
+
+def fw_372_list : List Nat := [0]
+def fw_372 (i : Fin 1) : Nat := fw_372_list.getD i.1 0
+def fq_372_list : List Bool := [true]
+def fq_372 (i : Fin 1) : Bool := fq_372_list.getD i.1 false
+theorem j_372_force_checked : ObeliskDictionary.evalForce fw_372 0 fq_372 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
+
+def fw_373_list : List Nat := [0]
+def fw_373 (i : Fin 1) : Nat := fw_373_list.getD i.1 0
+def fq_373_list : List Bool := [true]
+def fq_373 (i : Fin 1) : Bool := fq_373_list.getD i.1 false
+theorem j_373_force_checked : ObeliskDictionary.evalForce fw_373 0 fq_373 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
+
+def fw_374_list : List Nat := [0]
+def fw_374 (i : Fin 1) : Nat := fw_374_list.getD i.1 0
+def fq_374_list : List Bool := [true]
+def fq_374 (i : Fin 1) : Bool := fq_374_list.getD i.1 false
+theorem j_374_force_checked : ObeliskDictionary.evalForce fw_374 0 fq_374 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
+
+def fw_375_list : List Nat := [0]
+def fw_375 (i : Fin 1) : Nat := fw_375_list.getD i.1 0
+def fq_375_list : List Bool := [true]
+def fq_375 (i : Fin 1) : Bool := fq_375_list.getD i.1 false
+theorem j_375_force_checked : ObeliskDictionary.evalForce fw_375 0 fq_375 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
+
+def fw_376_list : List Nat := [0]
+def fw_376 (i : Fin 1) : Nat := fw_376_list.getD i.1 0
+def fq_376_list : List Bool := [true]
+def fq_376 (i : Fin 1) : Bool := fq_376_list.getD i.1 false
+theorem j_376_force_checked : ObeliskDictionary.evalForce fw_376 0 fq_376 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
+
+def fw_377_list : List Nat := [0]
+def fw_377 (i : Fin 1) : Nat := fw_377_list.getD i.1 0
+def fq_377_list : List Bool := [false]
+def fq_377 (i : Fin 1) : Bool := fq_377_list.getD i.1 false
+theorem j_377_force_checked : ObeliskDictionary.evalForce fw_377 0 fq_377 = (ObeliskDictionary.ForceVal.forcedFalse 0) := by decide
+
+def fw_378_list : List Nat := [0]
+def fw_378 (i : Fin 1) : Nat := fw_378_list.getD i.1 0
+def fq_378_list : List Bool := [false]
+def fq_378 (i : Fin 1) : Bool := fq_378_list.getD i.1 false
+theorem j_378_force_checked : ObeliskDictionary.evalForce fw_378 0 fq_378 = (ObeliskDictionary.ForceVal.forcedFalse 0) := by decide
+
+def fw_379_list : List Nat := [0]
+def fw_379 (i : Fin 1) : Nat := fw_379_list.getD i.1 0
+def fq_379_list : List Bool := [false]
+def fq_379 (i : Fin 1) : Bool := fq_379_list.getD i.1 false
+theorem j_379_force_checked : ObeliskDictionary.evalForce fw_379 0 fq_379 = (ObeliskDictionary.ForceVal.forcedFalse 0) := by decide
+
+def fw_380_list : List Nat := [0]
+def fw_380 (i : Fin 1) : Nat := fw_380_list.getD i.1 0
+def fq_380_list : List Bool := [false]
+def fq_380 (i : Fin 1) : Bool := fq_380_list.getD i.1 false
+theorem j_380_force_checked : ObeliskDictionary.evalForce fw_380 0 fq_380 = (ObeliskDictionary.ForceVal.forcedFalse 0) := by decide
+
+def fw_381_list : List Nat := [0]
+def fw_381 (i : Fin 1) : Nat := fw_381_list.getD i.1 0
+def fq_381_list : List Bool := [true]
+def fq_381 (i : Fin 1) : Bool := fq_381_list.getD i.1 false
+theorem j_381_force_checked : ObeliskDictionary.evalForce fw_381 0 fq_381 = (ObeliskDictionary.ForceVal.forcedTrue 0) := by decide
 
 #print axioms alg_apX0_verified
 #print axioms alg_apZ0_verified
@@ -3241,4 +3313,16 @@ theorem j_369_force_checked : ObeliskDictionary.evalForce fw_369 0 fq_369 = (Obe
 #print axioms j_367_force_checked
 #print axioms j_368_force_checked
 #print axioms j_369_force_checked
+#print axioms j_370_force_checked
+#print axioms j_371_force_checked
+#print axioms j_372_force_checked
+#print axioms j_373_force_checked
+#print axioms j_374_force_checked
+#print axioms j_375_force_checked
+#print axioms j_376_force_checked
+#print axioms j_377_force_checked
+#print axioms j_378_force_checked
+#print axioms j_379_force_checked
+#print axioms j_380_force_checked
+#print axioms j_381_force_checked
 end Cert_Square

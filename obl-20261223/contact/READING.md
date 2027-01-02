@@ -6,7 +6,7 @@ Agent-written, 2027-01-01, revised twice on 2027-01-02 after independent reviews
 
 On the actual rank-eight chart J8 of Origin Report 57, the held pair R after its one own turn, (35, 32), and the receipt (103, 39) have table 1111 (step 36). So the two orders of their lifts differ by −1. Step 35 §7 showed that a root reads such a sign in admitted words: only the parents need a branch, and a root that meets one contact is enough.
 
-`obl/57-Reading.obl` (413 claims) does this on the actual chart:
+`obl/57-Reading.obl` (429 claims) does this on the actual chart:
 
 - **The chart.** J8 is carried to words on four wires, with the root on a fifth. The axis words carry no phase, so each squares to +1 (claimed). Every comparison between the eight axis words is claimed, so the words have the chart's comparisons. That the chart is Report 57's J8 rests on the generator's literal, which the generator checks against Blueprint 16's cube chart.
 - **The two contacts.** The start 7 turned by the resident 32 is 39, and 39 turned by the resident 64 is 103; R = (3, 35) is the hit of 3 by 32; R's own turn, 3 by 35, gives the resident 32 up to a phase (all claimed). Every named word is pinned to its grade by its comparisons with all eight axis words, which fix the grade exactly on this nondegenerate chart. The probes' comparison table and the root wire's separation are claimed too.

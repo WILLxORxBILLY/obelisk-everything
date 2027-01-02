@@ -1,5 +1,5 @@
-0 the map: i and Y go to J of a spare wire; images have phase +1 or -1 and a spare wire of I or J; it keeps products on all 10000 pairs of words of width 2: True
-1 every program with signed words, 11 of them, holds in real words (i -> J of a spare wire): every claim satisfied, 2610 claims: True
-2 the other orientation (i -> -J): every claim satisfied in all 11 (no claim reads which way i points): True
-3 controls (i -> 1, i -> -1) fail exactly in the programs that use i i = -1; failing claims per program: {'44-TwoSides': [1, 1], '55-Contact': [22, 22], '56-Square': [21, 21], '57-Reading': [11, 11]} : True
-4 58-RealReading.obl is 57-Reading's real image line for line, with no phase i and no Y in any word: True
+0 the map: i and Y go to J of a spare wire; images have phase +1 or -1 and a spare wire of I or J; the word model agrees with the compiler on all 10000 products of the width-2 literals, and the map keeps them all: True
+1 every program with signed words, 11 of them, holds in real words (i -> J of a spare wire): every claim satisfied, 2638 claims: True
+2 the other orientation (i -> -J): every claim satisfied in all 11 ; it changes words in 4 of them ['44-TwoSides', '55-Contact', '56-Square', '57-Reading'] with 2379 claims; so no claim of these programs reads the global orientation: True
+3 the control (the spare J dropped) fails exactly in these programs; failing claims per program (two variants): {'44-TwoSides': [1, 1], '55-Contact': [22, 22], '56-Square': [21, 21], '57-Reading': [11, 11]} : True
+4 58-RealReading.obl is 57-Reading's real image line for line, then claims that every named word commutes with the spare J; no phase i and no Y in any word: True

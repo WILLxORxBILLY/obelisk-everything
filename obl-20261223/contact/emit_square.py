@@ -65,7 +65,8 @@ def chart(tag, J, n):
             nm = f'{tag}p{c}{k}'; lit(nm, (0, tuple(int(c == 'X' and t == k) for t in range(m)), tuple(int(c == 'Z' and t == k) for t in range(m)))); probes.append(nm)
     say('# the probes\' comparison table (X_k other to Z_k only)')
     for a_, b_ in itertools.combinations(probes, 2): claim(comm(a_, b_), PB(V[a_], V[b_]))
-    expect([PB(V[f'{tag}pX{k}'], V[f'{tag}pZ{j}']) for k in range(m) for j in range(m)], [int(k == j) for k in range(m) for j in range(m)])
+    expect([PB(V[a_], V[b_]) for a_ in probes for b_ in probes], [int(a_[-2] != b_[-2] and a_[-1] == b_[-1]) for a_ in probes for b_ in probes])
+    expect([V[f'{tag}p{c}{k}'] for k in range(m) for c in 'XZ'], [(0, tuple(int(c == 'X' and t == k) for t in range(m)), tuple(int(c == 'Z' and t == k) for t in range(m))) for k in range(m) for c in 'XZ'])
     say('# the axis words of the chart; every comparison between them is claimed, so the words have the chart\'s comparisons. Each axis')
     say('# word is written with the phase that makes it square to -1 (odd), so a product squares as the declared charge says')
     for i in range(n):
@@ -76,6 +77,7 @@ def chart(tag, J, n):
     return B, m, probes
 def g(tag, v, n): return product(f'{tag}g{v}', [f'{tag}e{i}' for i in range(n) if v >> i & 1])
 def scalar(d, probes):
+    expect((any(V[d][1]), any(V[d][2])), (False, False))
     for p in probes: claim(comm(d, p), 0)
 def independent(names, probes):
     """no nonempty product of the four is a scalar: for each, a probe other to it"""
@@ -198,6 +200,7 @@ expect(tuple(mul(V[nm], V[nm])[0] for nm in (s10, s48, 'bg58')), (0, 0, 2))
 say('# R carried to rank six (as the ledger\'s K9 does; no source gives R there): with (39, 55) and with (23, 7) its table is')
 say('# 1001, two ports, so no own turn gives a sign; these tables also pin the rank-six chart')
 h3, h35 = g('b', 3, 6), g('b', 35, 6)
+for nm, v in ((h3, 3), (h35, 35)): expect(tuple(other(nm, f'be{i}') for i in range(6)), tuple(B6(v, 1 << i) for i in range(6)))
 for (p_, q_) in (('bg39', 'b55'), ('b23', 'b7b')): expect(table(p_, q_, h3, h35), (1, 0, 0, 1))
 say('# ==== PairFold on the cube chart, which is J8: the receipts (1, 2) and (4, 8) ====')
 c1, c2, c4, c8 = 'ae0', 'ae1', 'ae2', 'ae3'
