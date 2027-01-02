@@ -1,0 +1,10 @@
+model Route { port [p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13] compare = [178,261,514,1040,2057,4161,8224,1,2,4,8,16,32,64] }
+case basis = [p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13]
+read z = [0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read nil = [0]
+case base = [p0]
+r = produce(produce(produce(p0,produce(p1,p2)),produce(p3,p4)),produce(p5,p6))
+read target = compare(r,basis)
+prove force(nil,0,compare(p2,base),1)
+prove force(nil,0,compare(p4,base),1)
+prove force(nil,0,compare(p6,base),1)

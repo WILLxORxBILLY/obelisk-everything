@@ -1,0 +1,10 @@
+model Bits { case 8 }
+read route = [0,1,2,3,4,5,6,7]
+read s0 = [0,1,0,1,0,1,0,1]
+read s1 = [0,0,1,1,0,0,1,1]
+read s2 = [0,0,0,0,1,1,1,1]
+refute derive([s0,s1,s2],s0)
+refute covers([s0,s1,s2],route)
+prove covers([s0,s1],route)
+prove covers([s0,s2],route)
+prove covers([s1,s2],route)
