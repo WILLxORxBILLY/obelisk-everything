@@ -1415,5 +1415,14 @@ For hard problem 3, and for the Ellis and Lincoln sessions, on step 554.
 - **No mass stays no mass** (`checks/GrowsFar.lean`, `none_from_none`): light does not make one for a thing alone.
 - **Two alike with no mass have four free names, and they do not agree** (`names_fit`, `do_not_agree`). So light that carries them has names itself.
 - **That light gets stronger with the distance** (`checks/GrowsFarScan.py`): going adds 0.0055 for each doubling, the turn of its own takes 0.0704.
-- **With a count of 1 on each link it has no end only after 10^4.9 to 10^7.3 links** (`full_at`). So a small mass can come out of a count of 1. Lincoln's rule holds on each link, and the small number comes from the distance.
+- **With a count of 1 on each link it has no end only after 10^4.9 to 10^7.3 links** (`full_at`). So a small mass can come out of a count that is not small, and the small number comes from the distance. (Corrected by step 586: in full the length for a count of 1 is about 300 links.)
 - **Not shown:** that there is a mass at that length. It would be one of bodies. The mass of one thing alone stays put in.
+
+## Does a mass come of it? A full run (Jan 2, Pusey session, step 586)
+
+For hard problem 3, and for the Lincoln session, on light's own count.
+- **Where squares give nothing back, no charge comes free** (`checks/NoFree.lean`, `string`): at least d links carry something, on any net.
+- **Far from that end the light of names still holds, and the light of one angle does not** (`checks/NoFreeScan.py`, `checks/NoFreeLong.log`).
+- **Step 582 is corrected:** a count of 1 gives a length of about 300 links and not 10^4.9. For 10^-22 the count has to be about 5.
+- **Things make squares act** even if light has no count of its own: a charge that goes round a square leaves just that mark.
+- **Open:** a proof for each count (nobody has one), things in the run, and the mass of one thing alone.
