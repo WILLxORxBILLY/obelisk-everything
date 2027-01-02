@@ -45,6 +45,27 @@ def test(n,c):
     col0=sum(Q[1:],s.zeros(n)).inv()*(M-sum(V[1:],s.zeros(n,1)))
     table=s.Matrix.hstack(*[q*col0+b for q,b in zip(Q[1:],V[1:])])
     E=table+jump*s.ones(1,n)
+    # Verify every checkerboard forcing, including both choices of wall baseline.
+    for wall in (s.S(0),Z):
+        a=z+[wall]
+        D=d-r(K)*wall
+        Y=table.copy()
+        for i in range(n):
+            for j in range(i+1):
+                Y[i,j]+=jump[i]-(-1)**(i+j)*r(j)*a[i]
+        Y[K,K]-=D
+        assert Y*s.ones(n,1)==s.Matrix([-c*x for x in z]+[-t+K*wall])
+        for j in range(K):
+            F=Y[:,j+1]-(2*I+P)*Y[:,j]+Y[:,max(0,j-1)]
+            for i in range(n):
+                if i<j:v=0
+                elif i==j:v=4*(w+1)*r(i)*a[i]+2*(i+1)*(a[i+1]-a[i])
+                else:
+                    f=2*i*(a[i-1]-a[i])
+                    f+=2*(i+1)*(a[i+1]-a[i]) if i<K else -4*n*a[i]
+                    v=(-1)**(i+j)*r(j)*(8*(w+1)*a[i]+f/r(i))
+                    if i==K and j==K-1:v-=D
+                assert F[i]==v,(n,c,wall,i,j)
     # Independent link equations in the actual arena, including the last row.
     host=H.Cone3D(n);L,R=exact(host)
     amounts=s.Matrix([2*n*host.vol[a,i,j]*(E[i,j] if a=='E' else table[i,j]) for a,i,j in host.sites])

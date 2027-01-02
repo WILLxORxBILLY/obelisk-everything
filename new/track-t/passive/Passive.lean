@@ -31,6 +31,11 @@ theorem diagonal (i : Rat) :
 -- Equality of the two leading cuts forces the surviving residue to vanish.
 theorem pairCancel (x y z : Rat) (a : x = y - z) (b : y = z) : x=0 := by grind
 
+-- M_K = -t + K z_K with the interior contribution subtracted once.
+theorem finalSum (k m t d z a : Rat)
+    (hm : 2*m = 2*a-z-d) (hd : d = 2*t+2*a-(2*k+1)*z) :
+    m = -t+k*z := by grind
+
 -- If a prefix kernel stays equal to its successor, it is invariant under further steps.
 theorem stall {V Y : Type} (L : V → V) (R : V → Y) (zero : Y)
     (m : Nat)
@@ -61,5 +66,6 @@ theorem stall {V Y : Type} (L : V → V) (R : V → Y) (zero : Y)
 #print axioms wall
 #print axioms diagonal
 #print axioms pairCancel
+#print axioms finalSum
 #print axioms stall
 end TrackT.Passive

@@ -36,7 +36,7 @@ Do not divide by k±c. Choose an auxiliary z_K, specified below. Subtract from E
 
 and subtract zero on I. The two residual diagonal values agree except possibly at K. Write Y for the resulting square density, using the I value at K,K. The omitted E correction there is D=δ_K−r_K z_K. Since the half-weighted row sum of B is z_i/2 (sum the alternating odd numbers), the ordinary row sums M of Y are
 
-    M_i=−c z_i   (i<K),          M_K=−t−K z_K.                 (6)
+    M_i=−c z_i   (i<K),          M_K=−t+K z_K.                 (6)
 
 Indeed M_K=A_K/r_K−z_K/2−D/2. Set a=nY₀ where Y_j is a depth column. The full E depth-zero column obeys n e_i=a_i+n(−1)^i z_i.
 
