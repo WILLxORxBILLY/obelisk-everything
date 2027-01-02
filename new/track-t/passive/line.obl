@@ -1,0 +1,19 @@
+model PassiveNine { case [s0,s1,s2,s3,s4,s5,s6,s7] }
+read ninth = [0,0,0,0,1,1,1,1]
+read tenth = [0,0,1,1,0,0,1,1]
+read eleventh = [0,1,0,1,0,1,0,1]
+read early = [0,0,0,0,1,1,1,1]
+read middle = [0,0,1,1,0,0,1,1]
+read late = [0,1,0,1,0,1,0,1]
+prove covers([ninth],early)
+refute covers([ninth],middle)
+refute covers([ninth],late)
+prove covers([ninth,tenth],early)
+prove covers([ninth,tenth],middle)
+refute covers([ninth,tenth],late)
+prove covers([ninth,tenth,eleventh],early)
+prove covers([ninth,tenth,eleventh],middle)
+prove covers([ninth,tenth,eleventh],late)
+prove force([ninth,tenth],0,late,"free")
+refute derive([ninth,tenth],other(middle,late))
+prove derive([ninth,tenth,eleventh],other(middle,late))
