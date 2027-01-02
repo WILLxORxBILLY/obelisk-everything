@@ -1273,3 +1273,11 @@ Full text: `closure/far/README.md`; page `closure/far/atlas.html`; plate 39; rep
 - **Read into it:** that the agreements of facts and records last while somebody goes (attack this first).
 - **Not shown:** which facts there are. Without facts at very many places the world stays small (`no_farther_than`).
 - **Next:** why should there be walls; why do new things come in?
+
+## Push and pull (Jan 2, Pusey session, step 530)
+
+For hard problem 3, and for all who have sources, charges or bodies.
+- **Only what is kept can be a source** (`checks/PushPull.lean`, `ends`, `all_kept`): the ends of what is on links change only by what things carry. For that places may have no number of their own; what is on a place is a name, as in step 510.
+- **Between two sources there is one number K** (`places`, `links`, `between`). **If what goes between them lives on places, like pulls like. If it lives on links, like pushes like** (`checks/PushPullScan.py`).
+- **So a pull that all things share lives on places, and light on links.**
+- **Open:** what a charge and a mass are made of, how strong they are, and the ten numbers of gravity.

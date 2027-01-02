@@ -1100,6 +1100,21 @@ Billy: "DO EVERYTHING DO BOTH". Step 292.
 
 ---
 
+### Run AZ. The bill's factor 1 where both sides pay, continued
+
+Billy: "DO EVERYTHING DO BOTH". Step 296.
+
+**Collision.** Step 284 left 28 of 62 both-pay comparings unsettled.
+
+**Report.**
+1. *Half-linear search: 6 more read with 7 products.* [each circuit checked on all 128 patterns]
+2. *Cut search, after the Turok session: 1 more.* [checked]
+3. *41 of 62 hold; 21 open, most where both sides pay 3 with a fixed turn.* [exact counts]
+
+**Outcome.** No counterexample found and none excluded. Factor 1 is still open in general.
+
+---
+
 ## Where each earlier result stands
 
 | Result | Register | In `.obl` | Supplied or outside |
