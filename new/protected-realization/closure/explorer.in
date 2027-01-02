@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Selective phase laboratory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#172d38;font:16px/1.55 system-ui,sans-serif}
+main,header>div{width:min(1100px,94%);margin:auto}header{padding:34px 0;background:#12333e;color:white;border-bottom:5px solid #e5ac4d}
+h1,h2{font:normal clamp(32px,5vw,56px)/1.1 Georgia,serif;margin:10px 0 16px}h2{font-size:27px}
+small{font:700 12px system-ui;letter-spacing:.12em;text-transform:uppercase}header small{color:#8fe6da}p{margin:8px 0 16px;max-width:75ch}
+section{padding:24px 0;border-bottom:1px solid #c8d1cf}.split{display:grid;grid-template-columns:1.35fr 1fr;gap:28px}
+button,select{font:inherit;background:white;color:inherit;border:1px solid #92aaaa;border-radius:5px;padding:6px 10px;cursor:pointer;max-width:100%}button:hover{border-color:#132a35;background:#e9f7f6}
+button:focus-visible,select:focus-visible{outline:3px solid #df803b;outline-offset:2px}label{display:inline-block;margin:4px 6px 4px 0}
+#grid{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:12px 0}
+#grid button{font:14px/1.4 monospace;padding:8px 0;color:#21444a}
+#grid [aria-pressed=true],#save{background:#006960;color:white;border-color:#006960}
+aside{background:#fff;padding:22px;min-width:0;border-top:3px solid #006960}
+#tape{font:14px/1.6 monospace;overflow:auto;max-height:140px;background:#edf1f0;padding:12px;overflow-wrap:anywhere}
+#cost{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+#cost strong{font:normal 26px/1.2 Georgia,serif;display:block}
+#trace{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+#trace div{background:white;border-bottom:3px solid #97aeaf;padding:9px;flex:1;min-width:96px;font:14px/1.7 monospace}
+#trace b{color:#006960}#trace div.live{border-color:#bb691a}
+#result,#repair{padding:12px;background:#e1eeeb}footer{padding:24px 0 50px}
+@media(max-width:850px){.split{grid-template-columns:1fr}#grid{grid-template-columns:repeat(10,1fr)}}
+@media(max-width:500px){#grid{grid-template-columns:repeat(6,1fr)}aside{padding:14px}}
+</style>
+<header><div><small>Protected quantum codes &nbsp; / &nbsp; 02</small><h1>Write a sign. Return every label.</h1>
+<p>The eight original turns plus one conditional command can select any of 120 charged addresses. Explore the finite construction and export a positive program.</p></div></header>
+<main><section class="split"><div><h2>1 &nbsp; Choose the negative amplitudes</h2>
+<p>Each tile is a decimal grade mask. Selected tiles receive a minus sign for every marker, reference and four-wire input. Unselected tiles keep their sign.</p>
+<button id="clear">Clear</button> <button id="flip">Complement</button> <button id="single">Seed only</button>
+<div id="grid"></div></div>
+<aside><small>Positive program</small><p><label>Issued alphabet <select id="lib"><option value="nine">8 original turns + K</option><option value="catalog">120 turns + K</option></select></label>
+<label>Code level <select id="level"><option>1</option><option>2</option><option>3</option><option>4</option></select></label></p>
+<div id="summary" aria-live="polite"></div><div id="cost"></div><div id="tape"></div><p><button id="save">Save JSON program</button></p>
+<p>Uses the shorter list by issued length. The complement pays four turns of grade 1. K is token 0 in JSON.</p></aside></section>
+<section><h2>2 &nbsp; Trace the two hit tests</h2>
+<p>Each target is carried to the library seed and returned. Inspect the helper inside the seed on any input. The probe starts at grade 6.</p>
+<label>Seed input <select id="x"></select></label><button id="mark">Passing witness</button> <button id="near">Near miss</button>
+<div id="trace"></div><div id="result" aria-live="polite"></div></section>
+<section><h2>3 &nbsp; Catch a spreading meter fault</h2><p>Insert X on a syndrome meter immediately after its second data contact. A bare meter hides the resulting pair. A shared flag distinguishes the pair from a single fault.</p>
+<label>Check <select id="row"></select></label><label><input type="checkbox" id="flag" checked> Use the flag</label><div id="repair" aria-live="polite"></div></section>
+<footer><small>Scope of the figures</small><p>Counts use 74 label blocks, four data blocks and measured-work K. Transversal slots exclude initialization, recovery, reads and factories. Add 78 initial encoders, one work encoder per K and three encoders per triple. Each block recovery needs 6(7<sup>ℓ</sup> − 3<sup>ℓ</sup>) ideal meter couplings. Level one also permits the noisy extraction schedule with 36–60 couplings per block. See COST.md and RECOVERY.md for the error and preparation contracts.</p></footer>
+</main>
+<script>
+const data=PAYLOAD, $=id=>document.getElementById(id), A=Object.keys(data.nine).map(Number), neg=new Set([4]);
+const nine=()=>$('lib').value==='nine', seed=()=>nine()?4:112, lib=()=>data[$('lib').value];
+let file;
+function toggle(a){if(neg.has(a))neg.delete(a);else neg.add(a)}
+for(let a of A){
+ let b=document.createElement('button');b.onclick=()=>{toggle(a);render()};b.dataset.a=a;$('grid').append(b);$('x').add(new Option(a,a));
+}
+function render(){
+ for(let b of $('grid').children){let a=+b.dataset.a; b.setAttribute('aria-pressed',neg.has(a));b.textContent=(neg.has(a)?'−':'')+a}
+ let p=[],q=[1,1,1,1];for(let a of A)(neg.has(a)?p:q).push(...lib()[a]);
+ let w=q.length<p.length?q:p,k=w.filter(a=>!a).length,N=7**(+$('level').value);
+ let gates=N*w.reduce((s,a)=>s+(a?data.slots[a]:354),0),cuts=1797*k+78*(w.length-k);
+ file={alphabet:$('lib').value,negative:A.filter(a=>neg.has(a)),word:w,K:0,level:+$('level').value,slots:gates,recoveries:cuts};
+ $('summary').textContent=neg.size+' selected · '+(w===p?'direct':'complemented')+' · '+w.length+' commands';
+ $('cost').innerHTML=[[k,'K calls'],[k*20,'CCZ triples'],[gates,'gate slots'],[cuts,'block recoveries'],[61*k*N,'site reads'],[N*(k?82:78),'peak block sites']].map(([v,t])=>'<div><strong>'+v.toLocaleString('en-US')+'</strong>'+t+'</div>').join('');
+ $('tape').textContent=w.map(a=>a||'K').join(' ')||'Identity';
+}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(file)],{type:'application/json'}));a.download='charged-program.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)};
+$('clear').onclick=()=>{neg.clear();render()};$('flip').onclick=()=>{A.forEach(toggle);render()};
+$('single').onclick=()=>{neg.clear();neg.add(seed());render()};$('level').onchange=render;
+function hit(a,x){let r=0;data.rows.forEach((v,i)=>{if(a>>i&1)r^=v});let h=0;for(let v=r&x;v;v&=v-1)h^=1;return h}
+function joint(x){return hit(1,x)&hit(7,x)}
+function trace(){
+ let x=+$('x').value,y=6,h=joint(x),w=nine()?data.short:data.g;
+ function cell(label){return '<div class="'+(joint(x)?'live':'')+'"><b>'+label+'</b><br>x '+x+'<br>probe '+y+'<br>hit '+joint(x)+'</div>'}
+ let s=cell('Start');for(let a of w){for(let v of (a?[a]:joint(x)?[1,7]:[])){x^=v*hit(v,x);y^=v*hit(v,y)}s+=cell(a||'K')}
+ $('trace').innerHTML=s;let test=h*joint(x)*hit(6,y);
+ $('result').textContent='Initial hit × final hit × probe comparison = '+h+' × '+joint(x)+' × '+hit(6,y)+'  →  '+(test?'−1':' +1')+' on the full seed program.';
+}
+$('x').onchange=trace;$('mark').onclick=()=>{$('x').value=seed();trace()};$('near').onclick=()=>{$('x').value=nine()?3:113;trace()};
+$('lib').onchange=()=>{$('mark').click();render()};
+for(let [i,r] of data.order.entries())$('row').add(new Option('X on '+r.join(', '),i));
+function repair(){
+ let [a,b,c,d]=data.order[+$('row').value],p=c^d;
+ $('repair').textContent='Errors on '+c+' and '+d+' give syndrome '+p+'. '+($('flag').checked?'The decoder adds X on '+p+' and the full logical X. The residual is a stabilizer.':'Correcting only site '+p+' completes a logical X line. The error survives.');
+}
+$('row').onchange=$('flag').onchange=repair;repair();$('mark').click();render();
+</script></html>

@@ -50,7 +50,7 @@ def power(w):
 def checks():
     assert orbit(1,[lambda x,a=a:T(a,x) for a in E])==set(A)
     assert len(orbit(1,[lambda x,a=a:T(a,x) for a in A if a not in (1,7)]))==120
-    # Generate all even without the two special marker letters by conjugation on grades.
+    # Recover the two special grade projections by conjugation on grades.
     for omit in (1,7):
         a=next(z for z in A if z not in (1,7) and B(omit,z) and z^omit not in (1,7))
         assert all(T(a,T(a^omit,T(a,x)))==T(omit,x) for x in V)
