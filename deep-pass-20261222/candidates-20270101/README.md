@@ -10,7 +10,7 @@ The collection had already judged all three:
 
 The Dec 31 register does not carry these verdicts.
 
-**Corrected after the independent audits X1, X2 and X3** (`audit-X1/`, `audit-X2/`, `audit-X3/`; X3 audited `THEOREM-1-PROOF.md`: no mathematical error, fixes to credit, priority and paper 03's Theorem 4). Where a dossier's originality line differs from `REGISTER-UPDATE.md`, the register update is the corrected one.
+**Corrected after the independent audits X1 to X4** (`audit-X1/` to `audit-X4/`; X3 audited `THEOREM-1-PROOF.md` and X4 Theorems M and M′: no mathematical error in either, fixes to credit and to the write-up of the singular boundary). Where a dossier's originality line differs from `REGISTER-UPDATE.md`, the register update is the corrected one.
 
 **Files.**
 - `CROSS-FAMILY.md`: the cross-family result.
@@ -19,9 +19,9 @@ The Dec 31 register does not carry these verdicts.
   - *Open:* the general conjecture (GM₂ ≥ 0 for every fermionic Gaussian state, with equality exactly for two-party-decomposable states), with evidence.
   - *Exact obstructions:* these show that Gaussianity is needed.
 - `THEOREM-1-PROOF.md`: a complete proof of paper 03's Theorem 1 (the determinant formula), with its conventions, checks and priority.
-- `CROSS-FAMILY.md`, Theorems M and M′ (added Jan 2): the reductions to (m, m, 2m) and to (1,1,2), and with paper 03's rebuilt Lean inequality the one-mode case of GM₂ ≥ 0.
+- `CROSS-FAMILY.md`, Theorems M and M′ (added Jan 2; audited as X4): paper 03's reductions to (m, m, 2m) and to (1,1,2), completed with a second proof, the composition and the singular boundary; with paper 03's rebuilt Lean inequality, a complete proof of its one-mode bounds 0 ≤ GM₂ ≤ ½ log(125/81).
 - `c24cell/`, `fermion/` and `bellrig/`: the independent dossiers on the three papers, with their scripts, logs and figures. Each has a `DOSSIER.md` and a `results.json`.
 - `checks/`: my scripts, their logs and result files. `figures/`: the figure.
-- `audit-X1/`, `audit-X2/` and `audit-X3/`: the referee's three audits (`X1.jsonl`, `X2.jsonl`, `X3.jsonl`) and its scripts (`mine/`, `x2/`, `x3/`).
+- `audit-X1/` to `audit-X4/`: the referee's four audits (`X1.jsonl` to `X4.jsonl`) and its scripts (`mine/`, `x2/`, `x3/`, `x4/`).
 - `REGISTER-UPDATE.md`: the register update, with the verdict, countermodels, originality, the Dec 21 Atlas mapping and the open obligations of each entry.
 - `HANDOFF-TO-LANES.md`: a short, source-pinned note for the Codex and Claude lanes.

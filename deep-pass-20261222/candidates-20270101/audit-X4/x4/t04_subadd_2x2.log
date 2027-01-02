@@ -1,0 +1,18 @@
+200000 random families (k = 2..8). Double-precision least normalized eigenvalue by regime (-inf: a rounded N was singular or indefinite):
+   tau -> +-1 (lambda up to 1e14)     min -inf  (n = 50000; double-precision negatives below -1e-12: 559)
+   generic, scales 1e-6..1e6          min  1.57e-16  (n = 50000; double-precision negatives below -1e-12: 0)
+   nearly equal blocks                min -6.45e-09  (n = 50000; double-precision negatives below -1e-12: 13)
+   mixed                              min -inf  (n = 50000; double-precision negatives below -1e-12: 1)
+worst 10 recomputed at 60 digits from their parameters (every N exactly positive definite there):
+   regime 0: double -inf  ->  60 digits 0.0050074
+   regime 0: double -inf  ->  60 digits 1.6822e-9
+   regime 0: double -inf  ->  60 digits 5.9777e-5
+   regime 0: double -inf  ->  60 digits 0.012407
+   regime 0: double -inf  ->  60 digits 1.1448e-9
+   regime 0: double -inf  ->  60 digits 1.6131e-7
+   regime 0: double -inf  ->  60 digits 0.00091631
+   regime 0: double -inf  ->  60 digits 0.074348
+   regime 0: double -inf  ->  60 digits 0.0098316
+   regime 0: double -inf  ->  60 digits 0.00010835
+   60-digit minimum over the 200 worst double-precision families: 1.0355e-17
+Nelder-Mead (150 starts, |log-scales| < 12): least normalized eigenvalue -3.47e-16; 60-digit recheck of the best 5: 9.629e-19, 2.563e-17, 5.272e-17, 2.405e-17, 1.569e-17

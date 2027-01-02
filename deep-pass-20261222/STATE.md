@@ -1,6 +1,6 @@
 # Deep pass: where things stand (start here)
 
-Agent-written, 2026-12-25 (UTC). Keep this page current: update it whenever a result is added or withdrawn, or an open item closes (corrected Dec 28, audit M3-02). `WRITE-UP.md` is the full record (115 versions, quotes Q1 to Q369; corrected Dec 28, audits L4-38, M3-01). This page is the short map.
+Agent-written, 2026-12-25 (UTC). Keep this page current: update it whenever a result is added or withdrawn, or an open item closes (corrected Dec 28, audit M3-02). `WRITE-UP.md` is the full record (116 versions, quotes Q1 to Q369; corrected Dec 28, audits L4-38, M3-01). This page is the short map.
 
 ## Readings and premises (Billy's earlier typed answers are history)
 
@@ -171,7 +171,7 @@ Quotes from Billy's Drive files need copies of them. `DRIVE-SOURCES-FOR-QUOTES.t
 
 ## Manuscript candidates (Jan 1)
 
-`candidates-20270101/` holds three Dec 19 papers checked against primary sources, and one new result: fermionic Gaussian GM₂ ≥ 0, with its exact zero set, whenever some party's marginal is maximally mixed (Lemma F; Theorems G and H). Start with its `README.md`; `HANDOFF-TO-LANES.md` is the note for the other lanes. Added Jan 2, for the coordinating lane's assignment 7: a complete proof of paper 03's determinant theorem (`THEOREM-1-PROOF.md`, audited as X3: no mathematical error); and two reductions by a convex map on Hermitian matrices (Theorems M and M′ in `CROSS-FAMILY.md`, audit X4 pending). With paper 03's Lean inequalities, rebuilt here, they prove 0 ≤ GM₂ ≤ ½ log(125/81) whenever some party has one mode. The general case (Conjecture E) is open; it now reduces to the square partitions (m, m, 2m).
+`candidates-20270101/` holds three Dec 19 papers checked against primary sources, and one new result: fermionic Gaussian GM₂ ≥ 0, with its exact zero set, whenever some party's marginal is maximally mixed (Lemma F; Theorems G and H). Start with its `README.md`; `HANDOFF-TO-LANES.md` is the note for the other lanes. Added Jan 2, for the coordinating lane's assignment 7: a complete proof of paper 03's determinant theorem (`THEOREM-1-PROOF.md`, audited as X3: no mathematical error); and a completion of paper 03's own reductions to (m, m, 2m) and to (1,1,2), with a second proof of their Loewner step by a convex map (Theorems M and M′ in `CROSS-FAMILY.md`; audit X4: no mathematical error, credit narrowed to the new route, the composition and the singular boundary). With paper 03's Lean inequalities, rebuilt here, they give a complete proof of its one-mode bounds 0 ≤ GM₂ ≤ ½ log(125/81). The general case (Conjecture E) is open; it now reduces to the square partitions (m, m, 2m).
 
 ## Branches
 

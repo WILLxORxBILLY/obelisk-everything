@@ -1,0 +1,149 @@
+"""Assemble X4.jsonl. Every quoted claim is asserted to occur verbatim in the pinned file version."""
+import json, os
+
+D = os.path.dirname(os.path.abspath(__file__)) + '/'
+A = open(D + 'CROSS-FAMILY.542f2e9f0.md').read()      # commit 542f2e9f0 (Theorem M)
+B = open(D + 'CROSS-FAMILY.d9a948c25.md').read()      # commit d9a948c25 (Theorem M', one-mode completion)
+P = 'deep-pass-20261222/candidates-20270101/CROSS-FAMILY.md'
+PL = '4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/paper-03-fermionic-multi-entropy'
+
+F = []
+
+
+def add(sev, section, claim, src, problem, fix):
+    assert claim in src, claim[:80]
+    F.append(dict(id=f'X4-{len(F) + 1:02d}', severity=sev, section=section, claim=claim, problem=problem, fix=fix))
+
+
+add('medium',
+    f'542f2e9f0:{P}:191; 542f2e9f0:{P}:252; d92abba42:{PL}/lean/MinOneReduction.lean:13-19; d92abba42:{PL}/lean/MinOneReduction.lean:108-121; d92abba42:{PL}/lean/GeneralDimensionReduction.lean:74-92; d92abba42:{PL}/lean/GeneralDimensionReduction.lean:236-271; d92abba42:{PL}/main.tex:135',
+    'New here, as far as checked: this short written proof by Loewner convexity, with the singular boundary covered by continuity and density. The map c and its subadditivity were not found in the sources read.',
+    A,
+    "The construction and the inequality are paper 03's; only the route is new. (1) The one-mode choice is paper 03's equivalent block. Paper 03's K is the transpose of this K, so S = P and j = -b; then MinOneReduction's a_eq = -j/sqrt(l1 l2) and s_i = sqrt((1 + a_eq^2) l_i), and GeneralDimensionReduction's GAA_eq = -S^(-1/2) J S^(-1/2), GAB_eq = (1 - GAA_eq^2)^(1/2) S^(1/2), are exactly tau = b/sqrt(det P), X1 = tau J, Y1 = sqrt(1 + tau^2) P^(1/2) (sympy, exact: x4/t01_symbolic.py). (2) The inequality proved, calG1 = c(conj calK) <= calG, is the paper's stated Loewner bound: 'M_act := 2 Q - (S + iJ) >= ((1 + a_eq^2)/(1 - a_eq^2)) (S + iJ)' (MinOneReduction.lean:17-19), and 'Q >= (1 - a_eq^2)^(-1)(S + iJ)' (main.tex:135). Here S + iJ = conj calK and (1 + a_eq^2)/(1 - a_eq^2) = lam(conj calK); paper 03's M_eq = 2 S (S - iJ)^(-1) S - (S + iJ) equals calG1 exactly (t01). (3) As maps, c(N) = 2 Re(N) conj(N)^(-1) Re(N) - N, which is the paper's M_eq written for N = S + iJ (t07 (d): 2,000 positive definite N up to 8 x 8, 2.2e-14). So the map c, evaluated where it is used, is in paper 03. Its convexity and subadditivity, and the block decomposition, are not. (4) Paper 03's own proof of the same bound is the matrix Cauchy inequality V^H (I + iX)^(-1) V >= (V^H V)(V^H (I + iX) V)^(-1)(V^H V) (Marshall and Olkin 1990), formalized as variational_Q_lower_bound and general_variational_loewner_bound. It is one line and works in every dimension. It needs only calK = P + ibJ > 0 and ||X|| < 1, a larger generic set than Theorem M's 'every Y_k invertible'. So the convexity argument is a second proof of the paper's inequality, not a repair of a broken one. What repairs the Dec 20 gap is the density and continuity paragraph, which finding X3-03 called true but unwritten. (5) The joint convexity of (L, M) -> L* M^(-1) L used in step 3 is classical and uncited: Kiefer 1959, Lemma 3.2; Lieb and Ruskai 1974 (see Ruskai, arXiv 2112.13763). Literature search (alphaXiv: genuine multi-entropy, fermionic Gaussian, Renyi reflected entropy, Markov gap, Schur complement, Loewner) found no convexity or subadditivity statement for c and no one-mode positivity result outside paper 03.",
+    "Say that the one-mode choice and the inequality calG1 <= calG are paper 03's. Cite MinOneReduction.lean:13-19 and 108-121, GeneralDimensionReduction.lean:74-92 and 236-271, and main.tex:135, and say that c(conj calK) is paper 03's M_eq. Narrow 'new' to two things: a second proof of that inequality by the convexity and homogeneity of c (cite Kiefer 1959 / Lieb-Ruskai 1974 for the joint convexity), and the written density and continuity step at the singular boundary. Replace the last sentence by: 'c(conj calK) is paper 03's M_eq; the convexity and subadditivity of c were not found in the sources read.' Make the priority table row (line 252) match.")
+
+add('low',
+    f'542f2e9f0:{P}:189; 542f2e9f0:{P}:178; d9a948c25:{P}:198',
+    'This holds on the dense set where every Y_k is invertible and ‖X‖ < 1, and R is continuous. ∎',
+    A,
+    "The extension step has three gaps. (a) The headline claim is that Gamma1 is a contraction for every Gamma with det P > b^2. The proof shows it only where every Y_k is invertible and ||X|| < 1. Continuity of R does not extend it. What extends it is continuity of Gamma -> Gamma1 on the relatively open set {det P > b^2}, together with closedness of the ball. That continuity holds: K = Y^T (I - X)^(-1) Y is continuous on the whole ball because I - X is invertible for every real antisymmetric X, and tau and P^(1/2) are continuous where det P > b^2. Continuity of R is what the corollary needs, not the theorem. (b) Density of the good set inside {det P > b^2} is not argued. It holds: fix a real block basis of X, perturb Y so that every 2 x 2 block is invertible, and shrink by (1 - delta). This works also for repeated tau_k, where the block basis is not unique (any fixed choice will do), and for |tau_k| = 1, where Y_k = 0 in a contraction, so the perturbation has to go together with the shrinking. (c) Per-block invertibility is more than is needed. With the pseudo-inverse form of c (as in Theorem M'), a rank-one block gives c(N_k) = N_k <= lam_k N_k. Paper 03's matrix-Cauchy route needs only calK > 0. The same remarks apply to Theorem M' ('continuity covers the rest', for states with P > 0 and P + iB > 0 but ||X|| = 1). None of this affects the truth of the statements; no check found a violation (X4-09).",
+    "Replace the sentence with: 'On the dense set where ||X|| < 1 and every Y_k is invertible, this gives calG1 <= I + iW. The map Gamma -> Gamma1 is continuous where det P > b^2, and the ball is closed, so Gamma1 is a contraction whenever det P > b^2. R is continuous on the closed ball, which gives the corollary.' Add the one-line density argument, and the same sentence in Theorem M'.")
+
+add('low',
+    f'542f2e9f0:{P}:180; d9a948c25:{P}:198',
+    'The states with det P > b² are dense: that holds whenever Y has rank 2.',
+    A,
+    "True, but only because Gamma is a contraction, and the reason is not given. calK = P + ibJ = Y^T (I + iX)(I - X^2)^(-1) Y, and det calK = det P - b^2. On each block the middle factor has eigenvalues (1 +- tau_k)/(1 + tau_k^2). It is positive definite only when ||X|| < 1, and for |tau_k| = 1 it has a kernel. For a general antisymmetric Gamma, rank-2 Y would not be enough. For contractions it is enough, because the rows of Y on a pure block (|tau_k| = 1) vanish. The argument also needs n_A >= 1. The preamble says 'A any number of modes'; for n_A = 0 there is no Y, det P = b^2 = 0, and GM2 = 0 trivially. The same holds for Theorem M' ('P > 0 and P + iB > 0 hold whenever Y has full column rank'). Checked on contractions with tau_k = +-1 exactly and with repeated tau_k (x4/t02_random_families.py families F2 and F3; x4/t06_general_Mprime.py 'repeated / unit taus'): full-rank Y always gave calK > 0.",
+    "Add: 'calK = Y^T (I + iX)(I - X^2)^(-1) Y >= 0, and in a contraction the rows of Y on pure A-modes vanish. So calK > 0 (that is, det P > b^2) exactly when Y has rank 2, or full column rank in Theorem M'. This needs n_A >= 1; n_A = 0 is trivial.'")
+
+add('low',
+    f'542f2e9f0:{P}:180; 542f2e9f0:deep-pass-20261222/candidates-20270101/THEOREM-1-PROOF.md:91; 542f2e9f0:{P}:53-55',
+    'The ratio R is continuous on the closed contraction ball (every factor is at least 1; `THEOREM-1-PROOF.md`, section 4).',
+    A,
+    "The pin points to an assertion, not a proof. THEOREM-1-PROOF.md section 4 (line 91) only says 'Every factor here is at least 1'. The proof that det(I - U) >= 1 is in CROSS-FAMILY.md section 2 (line 55: U + U^T = -2S, then the Ostrowski-Taussky inequality). Continuity also uses that K is continuous on the closed ball, since I - X is invertible for every real antisymmetric X; this is not said. Checked: on 20,000 contractions, many with ||Gamma|| = 1 exactly, the minima of det(I + UU^T), det(I + W) and det(I - U) were 1.000005, 1.000000 and 1.000181 (x4/t10_continuity_quasiconvex.py).",
+    "Pin CROSS-FAMILY.md:53-55 for det(I - U) >= 1, and add that K = Y^T (I - X)^(-1) Y is continuous on the closed ball.")
+
+add('low',
+    f'542f2e9f0:{P}:195; 542f2e9f0:deep-pass-20261222/candidates-20270101/checks/minone_check.py:26-40; 542f2e9f0:deep-pass-20261222/candidates-20270101/checks/subadd_test.py:9-12; d9a948c25:{P}:200; d9a948c25:deep-pass-20261222/candidates-20270101/checks/general_reduction_check.py:21-27',
+    'On 29,977 random one-mode-B contractions with up to five A-modes, the one-mode Γ₁ reproduces K to 1.1·10⁻¹⁴ and R to 6·10⁻¹⁵, and it is always a contraction (least margin 2.4·10⁻⁵).',
+    A,
+    "The checks only sample the interior. minone_check.py takes ||X|| <= 0.999 times a scale, draws the W parameter uniformly in (-1, 1), and skips every case with det P - b^2 <= 1e-10. So it never probes the boundary ||Gamma|| = 1, pure A-modes or the singular set, and 'least margin 2.4e-5' says nothing there. general_reduction_check.py (Theorem M') has the same limits: X scale <= 0.99, ||C|| >= 0.05, and it skips eigenvalues below 1e-8. subadd_test.py (random A A^*) never comes near det N -> 0. These regions need extended precision. Near the singular set the map Gamma -> Gamma1 is ill-conditioned, because tau = b/sqrt(det P) with both numerator and denominator small. In double precision, contractions with nearly rank-one Y gave ||Gamma1|| as large as 1.10. Recomputed at 60 digits from the same input, every one satisfies ||Gamma1|| <= max(||Gamma||, 1) + 8e-19 (x4/t02_random_families.py, x4/t02b_f4_diag.py). Likewise, rounding a nearly singular N to double can make it indefinite, which produces spurious subadditivity 'violations' of order 1 that disappear when N is built exactly (x4/t04_subadd_2x2.py). No true violation was found anywhere.",
+    "Add a boundary and singular family (spectral samples with some singular value exactly 1, tau_k = +-1, nearly rank-one Y), recheck its outliers in extended precision, and say in the text that checks near the singular set need this.")
+
+add('confirmed',
+    f'542f2e9f0:{P}:183; 542f2e9f0:{P}:184; 542f2e9f0:{P}:188',
+    'If ‖X‖ < 1, the Schur complement of I + iX gives: Γ is a contraction if and only if 𝒢 := Yᵀ(I + iX)⁻¹Y ⪯ I + iW.',
+    A,
+    "None found; the signs are right. I + iGamma = [[I + iX, iY], [-iY^T, I + iW]], and its Schur complement is I + iW - (-iY^T)(I + iX)^(-1)(iY) = I + iW - calG (sympy, exact: x4/t01_symbolic.py). ||Gamma|| <= 1 iff I + iGamma >= 0, because iGamma is Hermitian with spectrum +-mu. calG is Hermitian because (iX)^* = iX. Numerically, the criterion agreed with ||Gamma|| <= 1 in every case with ||X|| < 1 (about 30,000 cases; x4/t02_random_families.py, column 'Schur!=' 0 throughout). These are exact in sympy: step 1 (M^T J M = det(M) J, so K1 = K for symmetric P^(1/2) with det > 0); step 4 (lam(N_k) = (1 + tau_k^2)/(1 - tau_k^2) for invertible Y_k, the block contribution N_k to conj(calK) and lam_k N_k to calG, N1 = P - ibJ = conj(calK), calG1 = lam(conj calK) conj(calK)); and |tau| < 1 from det P > b^2, so step 2 applies to Gamma1.",
+    'None.')
+
+add('confirmed',
+    f'542f2e9f0:{P}:185-187',
+    'The map (L, M) ↦ L* M⁻¹ L is jointly Loewner-convex for M ≻ 0, and L = βJ and M = N̄ depend real-linearly on N. So c is Loewner-convex; it is also positively homogeneous, hence subadditive: c(Σ N_k) ⪯ Σ c(N_k).',
+    A,
+    "None found. For Hermitian 2 x 2 N, det N = det Q - beta^2 and conj(N)^(-1) = J N J^T / det N, and c(N) = lam(N) N = N + 2 (beta J)^T conj(N)^(-1) (beta J); all exact (x4/t01_symbolic.py). beta = Im N_12 and conj(N) = N^T are real-linear on the real vector space of Hermitian matrices, and conj(N) > 0 iff N > 0. So c is a linear map plus a jointly convex map composed with a linear map, hence Loewner-convex on the positive definite cone. lam(tN) = lam(N) gives homogeneity, and c(N1 + N2) = 2 c((N1 + N2)/2) <= c(N1) + c(N2). Stress test (x4/t04_subadd_2x2.py): 200,000 families of 2 to 8 terms, including tau -> +-1 (lam up to 1e14), nearly equal blocks and scales 1e-6 to 1e6, plus 150 Nelder-Mead minimizations. Recomputed at 60 digits from exact generating parameters, the least normalized eigenvalue of sum c(N_k) - c(sum N_k) over the 200 worst families was 1.0e-17, and over the minimizers 9.6e-19. So the inequality can be nearly tight but never fails. The lemma is classical (Kiefer 1959; Lieb-Ruskai 1974) and should be cited (X4-01).",
+    'None (cite the classical lemma; X4-01).')
+
+add('confirmed',
+    f'542f2e9f0:{P}:178; d9a948c25:{P}:191',
+    'is an antisymmetric contraction with the same K, so R(Γ₁) = R(Γ)',
+    A,
+    "None found. This check does not use Theorem 1's formula. For 240 random pure Gaussian states in eight partitions (n_A, 1, n_C) of up to 8 modes, GM2 was computed from the state vector with paper 03's literal four-replica contraction (main.tex:32). It equals GM2 of the (1,1,2) state obtained by purifying Gamma1, also computed from its state vector, to 3.3e-15 (x4/t05_statevector.py; state covariances match their targets to 4.2e-15; W-state control 81/125 exactly). The corollary needs the one-mode party to be movable to B. Moving it to the first, second or third position by fermionic mode relabelling changes GM2 by at most 3.2e-15. For Theorem M' (square choice), 70 states in seven partitions (n_A = 2 to 4, m = 2, n_C = 1 to 3) were reduced to (2,2,4), and GM2 agrees to 3.9e-15 (x4/t08_statevector_Mprime.py).",
+    'None.')
+
+add('confirmed',
+    f'542f2e9f0:{P}:178',
+    'If det P > b², the one-mode choice τ = b / √det P, X₁ = τJ, Y₁ = √(1 + τ²) P^½, W₁ = W is an antisymmetric contraction with the same K, so R(Γ₁) = R(Γ).',
+    A,
+    "No counterexample found. Random families, 31,480 one-mode cases (x4/t02_random_families.py): Haar marginals of pure states with n_A up to 12; spectral samples with singular values exactly 1; X with repeated tau_k and with tau_k = +-1; nearly rank-one Y (epsilon down to 1e-9); tiny Y; n_A = 1 with |tau_0| -> 1. K1 = K to 2e-13 (4.6e-9 in the ill-conditioned family). R1 = R to 1.2e-14. ||Gamma1|| <= 1 holds for all, after a 60-digit recheck of the 18 double-precision outliers. Adversarial search (x4/t03_adversarial.py, x4/t03b_adversarial_mp.py): Powell maximization of ||Gamma1||, and of -lambda_min(calG - calG1)/||calG||, for (n_A, m) = (2,1), (3,1), (4,1), (2,2), (3,2), (4,2), rechecked at 50 digits. At the maximizers ||Gamma1|| - ||Gamma|| lay between -2.2e-15 and -4.7e-17 (never positive), and lambda_min(calG - calG1)/||calG|| >= -1e-17. The bound is tight (||Gamma1|| = ||Gamma|| = 1 is reached) but never broken. An observation that is not claimed: ||Gamma1|| <= ||Gamma|| held in all 3,000 random cases; a boundary Gamma (one singular value equal to 1) mapped to ||Gamma1|| between 0.27 and 0.998, so the reduction does not send the boundary to the boundary.",
+    'None.')
+
+add('confirmed',
+    f'542f2e9f0:{P}:179',
+    'The bounds 0 ≤ GM₂ ≤ ½ log(125/81) hold for every state in which some party has one mode if and only if they hold for all 4 × 4 antisymmetric contractions, the (1,1,2) case.',
+    A,
+    "None found. 'If': relabel so that the one-mode party is B; Theorem 1 holds for every ordered pair, and X4-08 checks this at the state level. Where det P > b^2, R(Gamma) = R(Gamma1) with Gamma1 a 4 x 4 contraction. Elsewhere, use density (X4-03) and continuity of R on the closed ball (X4-04). Both bounds are closed conditions, so the upper bound R >= 81/125 transfers exactly like the lower one. 'Only if': every 4 x 4 antisymmetric contraction is the AB marginal of a (1,1,2) state, because a purification needs at most two modes on C. n_A = 0 is trivial (K = 0, R = 1). My own (1,1,2) search over the four normal-form parameters, boundary included, gives R in [0.648000000000, 1.000000000000000], that is, 0 <= GM2 <= 0.216932291 = (1/2) ln(125/81) (x4/t09_lean_normal_form.py). The failed quasiconvexity route (line 197) is confirmed too: R exceeds both endpoint values on 3,855 of 5,000 random segments, by up to 0.237. The size depends on the sampler; the session reports 0.030 (x4/t10_continuity_quasiconvex.py).",
+    'None.')
+
+add('low',
+    f'542f2e9f0:{P}:193; d92abba42:{PL}/lean/GeneralBounds.lean:375-382; d92abba42:{PL}/lean/GeneralBounds.lean:946-958; d92abba42:{PL}/main.tex:143; d9a948c25:{P}:204',
+    'Paper 03 states it for all 4 × 4 contractions (`GeneralBounds.lean`, theorems `general_11MC_nonnegative` and `general_11MC_sharp_bounds`); it is not re-proved here.',
+    A,
+    "What the Lean theorems assume. Both take real numbers a, b, s1, s2 with -1 <= a <= 1, -1 <= b <= 1, Pc := 1 - a^2 - b^2 - (s1^2 + s2^2) + (ab - s1 s2)^2 >= 0 and Tc := a^2 + b^2 + s1^2 + s2^2 <= 2. general_11MC_nonnegative concludes W^2 + (s1^2 - s2^2)^2 <= (1 + a^2)(1 + b^2)(W + p), with W = 1 + a^2 + b^2 + (ab - s1 s2)^2 and p = s1^2 + s2^2. general_11MC_sharp_bounds adds 81 (1 + a^2)(1 + b^2)(W + p) <= 125 (W^2 + (s1^2 - s2^2)^2). No matrix appears. 'All 4 x 4 contractions' is only a docstring (GeneralBounds.lean:947-949), through the normal form H = [[a Omega, diag(s1, s2)], [-diag(s1, s2), b Omega]]. Three links are in no Lean statement, are only asserted in paper 03 (main.tex:143), and are not written in CROSS-FAMILY.md at this commit. (i) A local O(2) x O(2) rotation carries every 4 x 4 antisymmetric contraction to that form: take the SVD of the cross block; a or b may change sign, and R is invariant. (ii) The hypotheses are exactly ||H|| <= 1: Pc = (1 - mu1^2)(1 - mu2^2) and Tc = mu1^2 + mu2^2, where Pf H = ab - s1 s2. (iii) Num/Den = R(H). All three are true and elementary. My checks (x4/t09_lean_normal_form.py): (i) 20,000 random contractions, R = Num/Den to 8.9e-16; (ii) no mismatch in 200,000 samples; (iii) agreement to 9.6e-16. At d9a948c25 the line is replaced by the chained one-mode theorem (X4-12), which goes around the normal form: the chain runs from states to MinOneReduction's (b, j, l1, l2), and Lean produces (a_eq, b, s1, s2) itself. One sentence of the replacement is imprecise: 'Their theorems are inequalities in four real numbers (b, j, l1, l2)'. GeneralBounds' theorems are in (a, b, s1, s2); only MinOneReduction's theorem and Chain.lean are in (b, j, l1, l2).",
+    "Wherever the 542f2e9f0 wording survives, write: 'paper 03's Lean states a polynomial inequality in four reals (a, b, s1, s2) under hypotheses equivalent to ||H|| <= 1 for the normal form H; the normal form and the identification with R are not in Lean.' At d9a948c25:204 write '(a, b, s1, s2) for GeneralBounds, (b, j, l1, l2) for MinOneReduction and the chain'.")
+
+add('confirmed',
+    f'd9a948c25:{P}:204; d9a948c25:deep-pass-20261222/candidates-20270101/lean-rebuild/Chain.lean:17-57',
+    'Then these hypotheses are exactly step 5’s one-mode condition c(𝒦̄) ⪯ I + iW written in the eigenbasis of P, and the two sides are det(I + UUᵀ) and det(I + W) det(I − U).'.replace('step 5’s', "step 5's"),
+    B,
+    "No error found in the bridge. I did not rebuild Lean; another session reports the build. The SHA-256 of the three paper Lean files at d92abba42 match lean-rebuild/README.md. Take the SO(2) eigenbasis of P. There I + iW - c(conj calK) = [[1 - lam l1, i(w + lam b_K)], [-i(w + lam b_K), 1 - lam l2]], with lam = (l1 l2 + b_K^2)/(l1 l2 - b_K^2). With b = w and j = -b_K, its positive semidefiniteness is exactly the last three hypotheses of schur_psd_implies_4x4_contraction; the first three are P > 0 and det P > b_K^2. U = -diag(l1, l2) + (b + j)J then gives the two sides. My checks (x4/t11_lean_bridge.py): on 400,000 random real inputs, the hypothesis set and the 2 x 2 PSD condition never disagree. On 20,085 states (Haar marginals up to n_A = 8, singular values exactly 1, nearly rank-one Y) the hypotheses hold (least scaled value -3.4e-12, rounding on tight cases), and the sides equal the determinants to 7.1e-16. So the one-mode bounds follow for every state with a one-mode party, given Theorem 1, Theorem M (this audit), the Lean inequalities and continuity. Minor points: the identification is asserted in one sentence; an improper eigenbasis flips (b, j) to (-b, -j), which leaves the hypotheses and both sides unchanged; states with det P <= b_K^2 enter by continuity.",
+    "Optional: write the two 2 x 2 matrices above, and note the orientation and the continuity step.")
+
+add('low',
+    f'542f2e9f0:{P}:269; 542f2e9f0:{P}:272; 542f2e9f0:{P}:223',
+    '*Unknown:* with one party of one mode, or at cross-covariance rank 2 (claimed elsewhere, numerically supported); and in general, with the work bound of section 4.',
+    A,
+    "At 542f2e9f0, section 7 was not updated for Theorem M. Line 269 still lists the one-mode case as unknown, and line 272 says '*Reduce:* none; the Schur form is the paper's.' Both contradict line 223 ('Reduced here: one party with one mode reduces to the (1,1,2) case') and the preamble (line 25). d9a948c25 updates both (lines 281-283 and step 9).",
+    "Already fixed at d9a948c25. Keep section 7 in step with section 4 in later edits.")
+
+add('medium',
+    f'd9a948c25:{P}:202; d92abba42:{PL}/lean/GeneralDimensionReduction.lean:74-92; d92abba42:{PL}/lean/GeneralDimensionReduction.lean:154-171; d92abba42:{PL}/lean/GeneralDimensionReduction.lean:236-271; d92abba42:{PL}/lean/GeneralDimensionReduction.lean:453-469; d92abba42:{PL}/main.tex:72',
+    'Its Lean module `GeneralDimensionReduction.lean` proves the same-K identity for the square choice with the square roots and inverses assumed, and separate Loewner lemmas, but no theorem chains them into the claim (a rebuild here, below). New here, as far as checked: this short written proof of both reductions by Loewner convexity, with the singular boundary covered by continuity and density. The map c and its subadditivity were not found in the sources read.',
+    B,
+    "(a) The square choice is paper 03's equivalent block. Paper 03's K is the transpose of this one, so S = P and J = -B. Then GAA_eq = -S^(-1/2) J S^(-1/2) = P^(-1/2) B P^(-1/2) = Bt, and GAB_eq = C_eq S^(1/2), with C_eq^2 = 1 - GAA_eq^2 and C_eq commuting with GAA_eq, is Y1 for the positive square root. (b) The 'separate Loewner lemmas' are the whole Loewner step. general_variational_loewner_bound proves M_act >= M_eq in every dimension; its hypotheses are 1 + X >= 0 with inverse W and a right inverse T of S - iJ. actual_schur_complement_eq identifies M_act with Y^T (I + iX)^(-1) Y = calG. The last conjunct of equivalent_block_exact_invariance identifies the square block's Schur term with M_eq = calG1. block_hermitian_psd_of_schur turns calG1 <= I + iW into ||Gamma1|| <= 1. So paper 03 has the same construction, the same inequality and the same last step. It lacks their composition, the existence hypotheses, the singular boundary and the scope M_A >= M_B. Its route (the Marshall-Olkin matrix Cauchy inequality) is as short as the convexity route, works in every dimension without a block decomposition, and needs exactly Theorem M''s generic condition (calK > 0, ||X|| < 1). (c) c(P - iB) = calG1 is paper 03's M_eq: as maps, c(N) = 2 Re(N) conj(N)^(-1) Re(N) - N (x4/t07_Mprime_details.py (d); x4/t06_general_Mprime.py, column c=Meq). So 'the map c ... not found' is inaccurate; only the convexity and subadditivity of c are absent from paper 03. (d) '(a rebuild here, below)': the paragraph below names only GeneralBounds and MinOneReduction. The GeneralDimensionReduction rebuild is recorded only in lean-rebuild/README.md and lean-rebuild/build-GeneralDimensionReduction.log (all four theorems compile with the three standard axioms; no theorem composes them). (e) Paper 03's Theorem 4 claims the reduction 'For every tripartite pure fermionic Gaussian state' (main.tex:72). When M_A < M_B, P has rank at most 2M_A < 2M_B (X3-03), so Theorem M''s restriction M_A >= M_B is a needed correction and should be credited as one.",
+    "Rewrite: 'The square choice and the inequality calG1 <= calG are paper 03's (GeneralDimensionReduction.lean: equivalent_block_exact_invariance, general_variational_loewner_bound, actual_schur_complement_eq, block_hermitian_psd_of_schur; rebuilt, lean-rebuild/README.md), and c(P - iB) is its M_eq. No theorem there composes them, and the square roots and inverses are assumed to exist. New here: a second proof of the inequality by the convexity of c; the composed, written argument; density and continuity at the singular boundary; and the restriction M_A >= M_B, which paper 03''s \"every state\" lacks.'")
+
+add('low',
+    f'd9a948c25:{P}:198',
+    'If M_A < M_B, add uncorrelated pure modes to A: K is unchanged. ∎',
+    B,
+    "Padding keeps K, W and R: |Delta K| <= 1.1e-16 and |Delta R| <= 3.3e-16 on 300 cases (x4/t07_Mprime_details.py (c)), and the padded Gamma is a contraction with ||X|| = 1. But P is also unchanged, so rank P <= 2 M_A < 2 M_B (300 of 300 cases). The hypothesis P > 0 of Theorem M' therefore fails for every padded state, and padding brings no state under the theorem. The padded state also sits on the boundary (||X|| = 1), where step 2's Schur criterion does not apply. Padding helps only through density in the larger (M_A + r, M_B) ball together with continuity of R. That gives the inequality, as a reduction to the larger square case (M_B, M_B, 2M_B), not an exact reduction. It is also redundant: the statement already relabels so that M_A >= M_B, which gives the smaller square case (M_A, M_A, 2M_A). As written, the sentence suggests that padding puts the state under the theorem.",
+    "Delete the sentence, since relabelling is enough. Or write: 'If M_A < M_B, relabel A and B. (Padding A with uncorrelated pure modes keeps K and R but leaves P singular; it yields the inequality only through density and continuity in the larger ball.)'")
+
+add('low',
+    f'd9a948c25:{P}:196',
+    'On the real plane spanned by the rows of Y_k the computation is the 2 × 2 one, so c(N_k) = λ_k N_k, with λ_k = (1 + τ_k²)/(1 − τ_k²), and 𝒢 = Σ c(N_k).',
+    B,
+    "True when every Y_k has rank 2: with pseudo-inverses, c(N_k) = lam_k N_k to 1e-10 (x4/t06_general_Mprime.py, column 'blk rk2'). If rank Y_k = 1, N_k is real of rank one and B_k = 0, so c(N_k) = N_k, which differs from lam_k N_k when tau_k != 0. Then calG = sum c(N_k) fails, with a relative gap of up to 0.57 in my test, while calG - sum c(N_k) >= 0 (least relative eigenvalue -4.7e-9, rounding) (x4/t07_Mprime_details.py (b)). Step 5 needs only the inequality, so the proof stands. But the domain P > 0, P + iB > 0 allows rank-one blocks, so neither 'a rank-two N_k' (same line) nor 'calG = sum c(N_k)' holds for every state in it.",
+    "Write 'calG >= sum c(N_k), with equality when every Y_k has rank 2 (a rank-one block has B_k = 0 and c(N_k) = N_k <= lam_k N_k).'")
+
+add('confirmed',
+    f'd9a948c25:{P}:191; d9a948c25:{P}:194; d9a948c25:{P}:195; d9a948c25:{P}:197',
+    'With pseudo-inverses it extends to positive semidefinite N whose range contains the range of B.',
+    B,
+    "None found. (a) The pseudo-inverse extension is valid. For Hermitian M >= 0, [[M, L], [L*, T]] >= 0 iff range L is inside range M and T >= L* M^+ L (the generalized Schur complement; Albert 1969). The set of such (L, M, T) is a convex cone, so (L, M) -> L* M^+ L is jointly Loewner-convex on {M >= 0, range L inside range M}. That domain is convex, because the range of a sum of PSD matrices is the sum of their ranges. B is real, so 'range B inside range conj(N)' is the same as 'range B inside range N'; the text's condition is the right one. Block terms satisfy it when |tau_k| < 1, since range B_k lies in the row space of Y_k, which is range conj(N_k). The condition is also necessary: at N0 = I - iJ (rank one, beta != 0) the pseudo-inverse value violates convexity, by -2e6 at t = 1e-6 (x4/t07_Mprime_details.py (a)). The text states the condition but not the generalized Schur complement lemma behind it; cite it. (b) Step 1, calG1 = P^(1/2)(I - Bt^2)(I + iBt)^(-1) P^(1/2) = c(P - iB), and c(P - iB) = paper 03's M_eq: the algebra is exact, and numerically they agree to 3e-10 (x4/t06_general_Mprime.py). (c) P + iB > 0 iff ||Bt|| < 1, so X1 = Bt is a strict contraction and step 2 applies to Gamma1. (d) Subadditivity on rank-two block families of sizes 4 to 8, with pseudo-inverses: the worst cases are about 0 at 50 digits (x4/t07_Mprime_details.py (e), x4/t07b_subadd_mp.py). (e) 1,990 general cases (m = 1 to 4, n_A up to m + 6; boundary, unit and repeated tau, half the blocks rank one, nearly rank-deficient Y): K1 = K to 5.3e-13 and R1 = R to 1.3e-13, calG - calG1 >= 0 to rounding, ||Gamma1|| <= 1 (x4/t06_general_Mprime.py). Powell searches at m = 2 rechecked at 50 digits (x4/t03b_adversarial_mp.py) and state vectors (X4-08) agree. The corollary 'Conjecture E holds for all mode counts iff it holds for (m, m, 2m)' follows by relabelling, density and continuity.",
+    "None (optionally cite the generalized Schur complement for the pseudo-inverse step).")
+
+
+def fixprime(t):
+    t = t.replace("Theorem M''s", "Theorem M\u2032's").replace("paper 03''s", "paper 03's")
+    for a, b in [("Theorem M' ", "Theorem M\u2032 "), ("Theorem M')", "Theorem M\u2032)"), ("Theorem M'.", "Theorem M\u2032.")]:
+        t = t.replace(a, b)
+    return t
+for x in F:
+    x['problem'] = fixprime(x['problem']); x['fix'] = fixprime(x['fix'])
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'X4.jsonl'), 'w') as f:
+    for x in F:
+        f.write(json.dumps(x, ensure_ascii=False) + '\n')
+from collections import Counter
+print(len(F), Counter(x['severity'] for x in F))
