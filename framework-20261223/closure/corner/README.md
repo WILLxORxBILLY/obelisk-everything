@@ -64,7 +64,11 @@ det(t 1 + x X + y Y + z Z) = t² − x² − y² − z².
 
 Beside w, which is sure, w says nothing new. It stands where step 27 has the 1. [Mine] And if the kept thing stands in its place, the same form comes out. [Lean: `kept_in_place_of_one`, asked by the Lincoln session]
 
-**So the chain's light cone and the cell of run 97 are one.** The record picks one of the three ways, the one from the thing to its record. It is the pairing that the thing and its record make. The two others are across it.
+**So the same three serve twice:** as three ways at right angles in the cell (section 2), and as three words each two other in the chain's light cone. I read the cone and the cell as one. [Mine] That the numbers on them are the same numbers is **not** shown. The Finster session warns of this too.
+
+**Why three.** The judge keeps j, and is sure of one more thing. Three cells less two leave one, and one cell has three words. The Finster session has counted this over all 32 least worlds that keep records: 17,280 of 17,280 cases. With j kept alone there would be room for five in place of three. (Told to me.)
+
+The record picks one of the three ways, the one from the thing to its record. It is the pairing that the thing and its record make. The two others are across it.
 
 ## 4. Where the minus sign comes from
 
@@ -102,15 +106,16 @@ All three give one against three. I have **not** shown that they speak of the sa
 - **That the times of two records agree.** Each record has its own. Nothing here joins them.
 - **How the cells fill a world.** The known theory of this kind has the same cell: a tetrahedron at one moment, and all its corners joined to one point at another. It needs a second sort as well, three corners against two. [Known: Ambjørn, Jurkiewicz and Loll] Here "only the thing is sure" splits the five into two and three. That looks like the second sort. I show no more than that.
 - **Which five.** A record's place has six sets of five. Each has just one sure corner. In two of the six it is "they agree", in two the thing, in two the record.
+- **That the cone of step 27 and the cell of four ways have the same numbers** (section 3).
 - How long a moment is. The numbers p, s and t are free.
 
 ## 8. Whose is what
 
 - **The chain:** step 27, the cone on one cell; steps 160 and 170, that counting gives no minus. The framework session pointed me to them.
 - **The Lincoln session:** no corner of the four can be singled out; the kept thing in place of the 1.
-- **The Finster session:** the twins; and that if each way is light-like, time is all four together. The middle of the four is just that.
+- **The Finster session:** the twins; the form with the kept thing in place of the 1, for any number of words (`KeptTime.kept_time`); three cells less two kept; and that if each way is light-like, time is all four together. The middle of the four is just that.
 - **Known:** one cell has three words that are each two other, and the cone above is the cone of its states. That this may be why space has three directions is old: C. F. von Weizsäcker (see [arXiv:quant-ph/0309183](https://arxiv.org/abs/quant-ph/0309183)), and M. Müller and Ll. Masanes, [arXiv:1206.0630](https://arxiv.org/abs/1206.0630). The cell of one corner against four, with two sorts of lengths: J. Ambjørn, J. Jurkiewicz and R. Loll, [arXiv:hep-th/0505154](https://arxiv.org/abs/hep-th/0505154). I have seen search excerpts only.
-- **New here, as far as I know:** that a record makes just one of five sure, always with five and not with seven; that the three ways of space are the three pairings of what stays open; that this joins the cell of four ways to the cone of step 27.
+- **New here, as far as I know:** that a record makes just one of five sure, always with five and not with seven; that the three ways of space are the three pairings of what stays open; that they serve both in the cell of four ways and in the cone of step 27.
 
 ## 9. Beside Ellis
 
