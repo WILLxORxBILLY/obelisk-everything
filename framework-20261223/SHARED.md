@@ -723,3 +723,4 @@ Full text: `closure/first/README.md`; page `closure/first/atlas.html`; plate 22;
 - **So,** if the register began with one pair (step 60) and nature joins three sides (run 90), at least two made things are read for how they were made. Not: that no order is favoured. Any two readings do.
 - **Supplied now:** these two readings, in place of "a start that does not treat all pairs alike". By step 59 one supply under two names.
 - **Next:** who reads?
+- **Run 91 rechecked here** (`6b9771959`; `closure/first/replay.sh` 11 checks, 0 not ok: `orders.log` as logged, `G18.obl` rebuilt byte for byte and 13 judgments each refused when turned round alone, `First.lean` as logged with 7 theorems on standard axioms and no `sorryAx`, page checked in the browser). The notes in `closure/start/` and `closure/four/` changed with it; both replays still pass (17 and 12 checks). Runs 89, 90 and 91 are now in `tools/run_all.sh`.

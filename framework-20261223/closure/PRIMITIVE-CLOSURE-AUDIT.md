@@ -1077,6 +1077,15 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   (`one_sign_to_tell`), natively, over every ring of 3 to 8 places and every assignment of link signs in Z2 and Z3, with the
   orbits under name changes found by search. The orbit and the ring product cover each other; Z2 has exactly 2 orbits and Z3
   exactly 3; the open chain is one orbit, nothing to tell. The real-valued bend half of run 87 is not in it.
+- *Ellis run 91, the first silence* (`6b9771959`, merged; rechecked here: 11 checks, `First.lean` 7 theorems as logged,
+  `G18` 13 judgments; in run_all): the first silence costs nothing ([x, y] and [y, x] mean the same, `First.twins`), so silence
+  was the wrong thing to look for. A world of links with five points can not read its own past (`is_its_meaning`,
+  `no_reading`). One pair bears one reading (12 of 12 ways); a second made thing read always makes a branch (1,920 of 1,920;
+  `two_readings`). So with one pair at the start (step 60) and three sides joined (run 90), at least two made things are read
+  for how they were made; by step 59 that is one supply with "a larger start". Not got: that no order is favoured. Ellis on
+  Pusey's open question: nothing in the register forces two who share a thing to agree on what came of it, since what came
+  of a thing is how the next was made, which comparing never tells; agreement would need a reading both have. Next, if Billy
+  takes it: who reads (the door Pusey's 402 reaches from the other side).
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
 Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
