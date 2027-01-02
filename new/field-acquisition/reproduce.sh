@@ -156,6 +156,14 @@ python3 late_pair.py > late-pair.json
 cmp late-pair.json "$here/late-pair.json"
 lean Late.lean > late-lean.txt
 cmp late-lean.txt "$here/late-lean.txt"
+python3 overlap.py > overlap-pair.json
+cmp overlap-pair.json "$here/overlap-pair.json"
+python3 check_overlap.py > overlap-check.json
+cmp overlap-check.json "$here/overlap-check.json"
+python3 overlap_native.py
+diff -qr overlap-native "$here/overlap-native"
+lean Overlap.lean > overlap-lean.txt
+cmp overlap-lean.txt "$here/overlap-lean.txt"
 if [ "${VISUALS:-0}" = 1 ]; then
     python3 visuals.py
     cmp explorer.html "$here/explorer.html"
@@ -220,5 +228,9 @@ if [ "${VISUALS:-0}" = 1 ]; then
     cmp late.html "$here/late.html"
     cmp late.svg "$here/late.svg"
     python3 late_ui.py
+    python3 overlap_view.py
+    cmp overlap.html "$here/overlap.html"
+    cmp overlap.svg "$here/overlap.svg"
+    python3 overlap_ui.py
 fi
 echo PASS

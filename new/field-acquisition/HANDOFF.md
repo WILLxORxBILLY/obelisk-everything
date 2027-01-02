@@ -5,6 +5,14 @@ Use [the theorem](THEOREM.md), [execution contract](EXECUTION.md) and
 [live certificate](live.json). This is a shared handoff, with no assertion
 that any sibling has consumed it.
 
+## Reachable overlap histories
+
+[Theorem](OVERLAP.md) · [Audit](OVERLAP-SOURCES.md) · [Lab](overlap.html)
+
+* Blueprint can replay overlap.paired(80,29,6). Retain the full possible displacement span across placements when planning a common sweep. The public support can grow even when individual displacement ranks do not. The fixture uses reduced reserves and illustrates a prefix.
+* Reducibility can cite the exact max(L,J) affine capacity and the matching 17/2 coefficient for the prescribed shared sweeps. The new obstruction survives variable stage sizes and actual rank-one wide updates. No restriction on unrestricted menus to these sweeps follows. A better construction must change the test or the support and reload rules, or another premise in §1.
+* obl research can replay MixedChain23. The actual two commitments force a unique cell. With the selector and a supplied chart, overlap.defect uses at most d+2 probes to exhibit a non-affine correction on a d-dimensional section. This does not remove the chart setup bill.
+
 ## Late selection after a shared sweep
 
 [Theorem](LATE.md) · [Controls](LATE-SOURCES.md) · [Lab](late.html)
