@@ -1,0 +1,58 @@
+# Two or four ways. Five things a to e, each two other to each other. Seven things p1 to p7, each two other to each other. r stands outside: it is other to p1 and p3 only.
+# 1 to 3 (five): a, b and c together compare as d and e together: nothing is beyond a way and a turn. All five together are silent to each. Four together block four ways and leave the fifth.
+# 4 to 9 (seven): three meanings of four, silent to each other (4 to 6), block p1 to p4 (7), p5 and p6 (8), and p7 (9). No way is left.
+# 10 (seven): p1, p2 and p3 together do not compare as p4 and p5 together: there is something beyond.
+# 11 to 13: such a meaning is never made, but it is how r has been turned. p1 with p2 is other to r (11), p3 with p4 is other to what comes of it (12), and the thing made then differs from r just for p1 to p4 (13).
+model Ways {
+  port [a, b, c, d, e, p1, p2, p3, p4, p5, p6, p7, r]
+  compare = [[0,1,1,1,1,0,0,0,0,0,0,0,0], [1,0,1,1,1,0,0,0,0,0,0,0,0], [1,1,0,1,1,0,0,0,0,0,0,0,0], [1,1,1,0,1,0,0,0,0,0,0,0,0], [1,1,1,1,0,0,0,0,0,0,0,0,0], [0,0,0,0,0,0,1,1,1,1,1,1,1], [0,0,0,0,0,1,0,1,1,1,1,1,0], [0,0,0,0,0,1,1,0,1,1,1,1,1], [0,0,0,0,0,1,1,1,0,1,1,1,0], [0,0,0,0,0,1,1,1,1,0,1,1,0], [0,0,0,0,0,1,1,1,1,1,0,1,0], [0,0,0,0,0,1,1,1,1,1,1,0,0], [0,0,0,0,0,1,0,1,0,0,0,0,0]]
+}
+case five = [a, b, c, d, e]
+case seven = [p1, p2, p3, p4, p5, p6, p7]
+case four = [a, b, c, d]
+case last = [e]
+case f1 = [p1, p2, p3, p4]
+case f2 = [p5, p6]
+case f3 = [p7]
+case s2 = [p1, p2, p5, p6]
+case rr = [r]
+read z1 = [0]
+read z2 = [0, 0]
+read z4 = [0, 0, 0, 0]
+read z5 = [0, 0, 0, 0, 0]
+read z7 = [0, 0, 0, 0, 0, 0, 0]
+read d1 = other(compare(other(other(a, b), c), five), compare(other(d, e), five))
+prove force(z5, 0, d1, 0)
+read d2 = compare(other(other(other(a, b), other(c, d)), e), five)
+prove force(z5, 0, d2, 0)
+read d3 = other(compare(other(other(a, b), other(c, d)), four), [1, 1, 1, 1])
+prove force(z4, 0, d3, 0)
+read d4 = compare(other(other(a, b), other(c, d)), last)
+prove force(z1, 0, d4, 0)
+case q1 = [p1]
+case q2 = [p2]
+case q3 = [p3]
+case q4 = [p4]
+case q5 = [p5]
+case q6 = [p6]
+case q7 = [p7]
+read d5 = other(other(compare(other(other(p1, p2), other(p3, p4)), q1), compare(other(other(p1, p2), other(p3, p4)), q2)), other(compare(other(other(p1, p2), other(p3, p4)), q5), compare(other(other(p1, p2), other(p3, p4)), q6)))
+prove force(z1, 0, d5, 0)
+read d6 = other(other(compare(other(other(p1, p2), other(p3, p4)), q1), compare(other(other(p1, p2), other(p3, p4)), q3)), other(compare(other(other(p1, p2), other(p3, p4)), q5), compare(other(other(p1, p2), other(p3, p4)), q7)))
+prove force(z1, 0, d6, 0)
+read d7 = other(other(compare(other(other(p1, p2), other(p5, p6)), q1), compare(other(other(p1, p2), other(p5, p6)), q3)), other(compare(other(other(p1, p2), other(p5, p6)), q5), compare(other(other(p1, p2), other(p5, p6)), q7)))
+prove force(z1, 0, d7, 0)
+read d8 = other(compare(other(other(p1, p2), other(p3, p4)), f1), [1, 1, 1, 1])
+prove force(z4, 0, d8, 0)
+read d9 = other(compare(other(other(p1, p2), other(p5, p6)), f2), [1, 1])
+prove force(z2, 0, d9, 0)
+read d10 = other(compare(other(other(p1, p3), other(p5, p7)), f3), [1])
+prove force(z1, 0, d10, 0)
+read d11 = other(compare(other(other(p1, p2), p3), seven), compare(other(p4, p5), seven))
+refute force(z7, 0, d11, 0)
+read d12 = other(compare(other(p1, p2), rr), [1])
+prove force(z1, 0, d12, 0)
+read d13 = other(other(compare(other(p3, p4), rr), other(compare(other(p3, p4), q1), compare(other(p3, p4), q2))), [1])
+prove force(z1, 0, d13, 0)
+read d14 = other(other(compare(r, seven), compare(other(other(p3, p4), other(other(p1, p2), r)), seven)), [1, 1, 1, 1, 0, 0, 0])
+refute force(z7, 0, d14, 0)

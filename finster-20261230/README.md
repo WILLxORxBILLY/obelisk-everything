@@ -26,6 +26,8 @@ Agent-written, 2026-12-30. Updated 2027-01-02. Start with `ELEVEN.md`, then `TWE
 | `FOURTEEN.md` | the same for every price from 23/200 to 3/20 | `fourteen/` |
 | `FIFTEEN.md` | the law reduced to a count; why four ways, and what that rests on; one time | `fifteen/` |
 
+**`HANDOFF.md` says where the work stands and how to go on** (2027-01-02, evening); its files are in `checkpoint-20270102/`.
+
 `unfinished-20270102/` holds work in progress, saved so that it is not lost. **Nothing in it is a result.** Its `NOTES.md` says what is there and how to go on.
 
 `ELEVEN.md` still uses three things from the earlier reports: the pair inequality of `FOUR.md`, the same-sign lemma of `NINE.md` and the uniqueness result of `FORCED.md`.
