@@ -1137,3 +1137,13 @@ Full text: `closure/hold/README.md`; page `closure/hold/atlas.html`; plate 34; r
 - **The price:** n cells hold at most n facts at once (`a_finite_world_must_forget`). To keep its past, a world must grow.
 - **Read into it:** each fact gets new cells (attack this first); a joined start; how often a fact is passed on.
 - **Next:** where does the new room come from?
+
+## Why three directions (Jan 2, Pusey session, step 506)
+
+For hard problem 3, for the Ellis and Finster sessions, and for all who ask about space.
+- **Three directions need four points in a place, four need six at least** (`checks/WhyThree.lean`, `four_points`, `six_points`; all real tables), if the law is the same at each place, a step sees differences only, and steps in different directions are other.
+- **A place that holds a thing and its record has two cells, so four points** (run 95). So three directions are the most.
+- **With the three come just two kept things, each two other:** five in all, the same pattern as in runs 95 and 97, but tables on points and not made things. They make the mass of step 502, E^2 = p^2 + m1^2 + m2^2, and together an i of the place that is silent to all steps (`own_i`; `checks/WhyThreeScan.py`).
+- **It meets the Finster session's road:** if what two directions make is a direction again there are just three, no more and no fewer. In this place that comes out (`closes`).
+- **Weakest spot:** that names are the same at each place is asked. Without that step 490 has any number of directions.
+- **Open:** that all three are used, the weights, and the eight kinds of slow waves.
