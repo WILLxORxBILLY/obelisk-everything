@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [24, what survives a common record?](24/README.md)** · [Dimension twelve ≥ 159](24/Transport.md) · [Memory threshold](24/Delayed.md) · [Four copies](24/Charge.md) · [Interval reconstruction](24/Tower.md) · [Report](24/Notes.pdf) · [3D atlas](24/atlas.html)
+**Latest · [25, the last sign](25/README.md)** · [B(12) = 169](25/Join.md) · [Sharp storage law](25/Memory.md) · [Operating curves](25/ROC.md) · [Report](25/Notes.pdf) · [3D atlas](25/atlas.html)
+
+**[24, what survives a common record?](24/README.md)** · [Dimension twelve ≥ 159](24/Transport.md) · [Memory threshold](24/Delayed.md) · [Four copies](24/Charge.md) · [Interval reconstruction](24/Tower.md) · [Report](24/Notes.pdf) · [3D atlas](24/atlas.html)
 
 **[23, the missing twenty-eight](23/README.md)** · [Signed acquisition](23/Price.md) · [Dimension twelve ≥ 151](23/Transport.md) · [3D atlas](23/atlas.html) · [Handoff](23/Handoff.md)
 
