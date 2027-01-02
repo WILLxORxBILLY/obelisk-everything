@@ -1,0 +1,54 @@
+model Resident { port [p0,p1,p2,p3,p4,p5,p6,p7]
+compare = [14,49,81,97,134,138,140,112] }
+read zero = [0,0,0,0,0,0,0,0]
+case bank0 = [p0,p1,p2,p3,p4,p5,p6,p7]
+read e0_0 = [0,1,1,1,0,0,0,0]
+read e0_1 = [1,0,0,0,1,1,0,0]
+read e0_2 = [1,0,0,0,1,0,1,0]
+read e0_3 = [1,0,0,0,0,1,1,0]
+read e0_4 = [0,1,1,0,0,0,0,1]
+read e0_5 = [0,1,0,1,0,0,0,1]
+read e0_6 = [0,0,1,1,0,0,0,1]
+read e0_7 = [0,0,0,0,1,1,1,0]
+case bank1 = [p0,turn(p0,p1),p2,p3,p4,p5,p6,p7]
+read e1_0 = [0,1,1,1,0,0,0,0]
+read e1_1 = [1,0,1,1,1,1,0,0]
+read e1_2 = [1,1,0,0,1,0,1,0]
+read e1_3 = [1,1,0,0,0,1,1,0]
+read e1_4 = [0,1,1,0,0,0,0,1]
+read e1_5 = [0,1,0,1,0,0,0,1]
+read e1_6 = [0,0,1,1,0,0,0,1]
+read e1_7 = [0,0,0,0,1,1,1,0]
+case bank2 = [p0,turn(p0,turn(p0,p1)),p2,p3,p4,p5,p6,p7]
+read e2_0 = [0,1,1,1,0,0,0,0]
+read e2_1 = [1,0,0,0,1,1,0,0]
+read e2_2 = [1,0,0,0,1,0,1,0]
+read e2_3 = [1,0,0,0,0,1,1,0]
+read e2_4 = [0,1,1,0,0,0,0,1]
+read e2_5 = [0,1,0,1,0,0,0,1]
+read e2_6 = [0,0,1,1,0,0,0,1]
+read e2_7 = [0,0,0,0,1,1,1,0]
+refute force(zero,0,other(e0_0,compare(p0,bank0)),0)
+refute force(zero,0,other(e0_1,compare(p1,bank0)),0)
+refute force(zero,0,other(e0_2,compare(p2,bank0)),0)
+refute force(zero,0,other(e0_3,compare(p3,bank0)),0)
+refute force(zero,0,other(e0_4,compare(p4,bank0)),0)
+refute force(zero,0,other(e0_5,compare(p5,bank0)),0)
+refute force(zero,0,other(e0_6,compare(p6,bank0)),0)
+refute force(zero,0,other(e0_7,compare(p7,bank0)),0)
+refute force(zero,0,other(e1_0,compare(p0,bank1)),0)
+refute force(zero,0,other(e1_1,compare(turn(p0,p1),bank1)),0)
+refute force(zero,0,other(e1_2,compare(p2,bank1)),0)
+refute force(zero,0,other(e1_3,compare(p3,bank1)),0)
+refute force(zero,0,other(e1_4,compare(p4,bank1)),0)
+refute force(zero,0,other(e1_5,compare(p5,bank1)),0)
+refute force(zero,0,other(e1_6,compare(p6,bank1)),0)
+refute force(zero,0,other(e1_7,compare(p7,bank1)),0)
+refute force(zero,0,other(e2_0,compare(p0,bank2)),0)
+refute force(zero,0,other(e2_1,compare(turn(p0,turn(p0,p1)),bank2)),0)
+refute force(zero,0,other(e2_2,compare(p2,bank2)),0)
+refute force(zero,0,other(e2_3,compare(p3,bank2)),0)
+refute force(zero,0,other(e2_4,compare(p4,bank2)),0)
+refute force(zero,0,other(e2_5,compare(p5,bank2)),0)
+refute force(zero,0,other(e2_6,compare(p6,bank2)),0)
+refute force(zero,0,other(e2_7,compare(p7,bank2)),0)

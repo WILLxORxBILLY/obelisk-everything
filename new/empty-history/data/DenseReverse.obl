@@ -1,0 +1,156 @@
+model Resident { port [p0,p1,p2,p3,p4,p5,p6,p7]
+compare = [248,252,250,247,239,223,191,127] }
+read zero = [0,0,0,0,0,0,0,0]
+case bank0 = [p0,p1,p2,p3,p4,p5,p6,p7]
+read e0_0 = [0,0,0,1,1,1,1,1]
+read e0_1 = [0,0,1,1,1,1,1,1]
+read e0_2 = [0,1,0,1,1,1,1,1]
+read e0_3 = [1,1,1,0,1,1,1,1]
+read e0_4 = [1,1,1,1,0,1,1,1]
+read e0_5 = [1,1,1,1,1,0,1,1]
+read e0_6 = [1,1,1,1,1,1,0,1]
+read e0_7 = [1,1,1,1,1,1,1,0]
+case bank1 = [p0,p1,p2,turn(p0,p3),p4,p5,p6,p7]
+read e1_0 = [0,0,0,1,1,1,1,1]
+read e1_1 = [0,0,1,1,1,1,1,1]
+read e1_2 = [0,1,0,1,1,1,1,1]
+read e1_3 = [1,1,1,0,0,0,0,0]
+read e1_4 = [1,1,1,0,0,1,1,1]
+read e1_5 = [1,1,1,0,1,0,1,1]
+read e1_6 = [1,1,1,0,1,1,0,1]
+read e1_7 = [1,1,1,0,1,1,1,0]
+case bank2 = [p0,p1,p2,turn(p0,p3),turn(p0,p4),p5,p6,p7]
+read e2_0 = [0,0,0,1,1,1,1,1]
+read e2_1 = [0,0,1,1,1,1,1,1]
+read e2_2 = [0,1,0,1,1,1,1,1]
+read e2_3 = [1,1,1,0,1,0,0,0]
+read e2_4 = [1,1,1,1,0,0,0,0]
+read e2_5 = [1,1,1,0,0,0,1,1]
+read e2_6 = [1,1,1,0,0,1,0,1]
+read e2_7 = [1,1,1,0,0,1,1,0]
+case bank3 = [p0,turn(p5,p1),p2,turn(p0,p3),turn(p0,p4),p5,p6,p7]
+read e3_0 = [0,1,0,1,1,1,1,1]
+read e3_1 = [1,0,0,1,1,1,0,0]
+read e3_2 = [0,0,0,1,1,1,1,1]
+read e3_3 = [1,1,1,0,1,0,0,0]
+read e3_4 = [1,1,1,1,0,0,0,0]
+read e3_5 = [1,1,1,0,0,0,1,1]
+read e3_6 = [1,0,1,0,0,1,0,1]
+read e3_7 = [1,0,1,0,0,1,1,0]
+case bank4 = [p0,turn(p5,p1),p2,turn(turn(p5,p1),turn(p0,p3)),turn(p0,p4),p5,p6,p7]
+read e4_0 = [0,1,0,0,1,1,1,1]
+read e4_1 = [1,0,0,1,1,1,0,0]
+read e4_2 = [0,0,0,1,1,1,1,1]
+read e4_3 = [0,1,1,0,0,1,0,0]
+read e4_4 = [1,1,1,0,0,0,0,0]
+read e4_5 = [1,1,1,1,0,0,1,1]
+read e4_6 = [1,0,1,0,0,1,0,1]
+read e4_7 = [1,0,1,0,0,1,1,0]
+case bank5 = [p0,turn(p5,p1),p2,turn(turn(p5,p1),turn(p0,p3)),turn(p0,p4),turn(p6,p5),p6,p7]
+read e5_0 = [0,1,0,0,1,0,1,1]
+read e5_1 = [1,0,0,1,1,1,0,0]
+read e5_2 = [0,0,0,1,1,0,1,1]
+read e5_3 = [0,1,1,0,0,1,0,0]
+read e5_4 = [1,1,1,0,0,0,0,0]
+read e5_5 = [0,1,0,1,0,0,1,0]
+read e5_6 = [1,0,1,0,0,1,0,1]
+read e5_7 = [1,0,1,0,0,0,1,0]
+case bank6 = [p0,turn(p5,p1),p2,turn(turn(p5,p1),turn(p0,p3)),turn(p0,p4),turn(p6,p5),p6,turn(p2,p7)]
+read e6_0 = [0,1,0,0,1,0,1,1]
+read e6_1 = [1,0,0,1,1,1,0,0]
+read e6_2 = [0,0,0,1,1,0,1,1]
+read e6_3 = [0,1,1,0,0,1,0,1]
+read e6_4 = [1,1,1,0,0,0,0,1]
+read e6_5 = [0,1,0,1,0,0,1,0]
+read e6_6 = [1,0,1,0,0,1,0,0]
+read e6_7 = [1,0,1,1,1,0,0,0]
+case bank7 = [p0,turn(p5,p1),p2,turn(turn(p5,p1),turn(p0,p3)),turn(turn(p2,p7),turn(p0,p4)),turn(p6,p5),p6,turn(p2,p7)]
+read e7_0 = [0,1,0,0,0,0,1,1]
+read e7_1 = [1,0,0,1,1,1,0,0]
+read e7_2 = [0,0,0,1,0,0,1,1]
+read e7_3 = [0,1,1,0,1,1,0,1]
+read e7_4 = [0,1,0,1,0,0,0,1]
+read e7_5 = [0,1,0,1,0,0,1,0]
+read e7_6 = [1,0,1,0,0,1,0,0]
+read e7_7 = [1,0,1,1,1,0,0,0]
+case bank8 = [p0,turn(p5,p1),p2,turn(turn(turn(p2,p7),turn(p0,p4)),turn(turn(p5,p1),turn(p0,p3))),turn(turn(p2,p7),turn(p0,p4)),turn(p6,p5),p6,turn(p2,p7)]
+read e8_0 = [0,1,0,0,0,0,1,1]
+read e8_1 = [1,0,0,0,1,1,0,0]
+read e8_2 = [0,0,0,1,0,0,1,1]
+read e8_3 = [0,0,1,0,1,1,0,0]
+read e8_4 = [0,1,0,1,0,0,0,1]
+read e8_5 = [0,1,0,1,0,0,1,0]
+read e8_6 = [1,0,1,0,0,1,0,0]
+read e8_7 = [1,0,1,0,1,0,0,0]
+refute force(zero,0,other(e0_0,compare(p0,bank0)),0)
+refute force(zero,0,other(e0_1,compare(p1,bank0)),0)
+refute force(zero,0,other(e0_2,compare(p2,bank0)),0)
+refute force(zero,0,other(e0_3,compare(p3,bank0)),0)
+refute force(zero,0,other(e0_4,compare(p4,bank0)),0)
+refute force(zero,0,other(e0_5,compare(p5,bank0)),0)
+refute force(zero,0,other(e0_6,compare(p6,bank0)),0)
+refute force(zero,0,other(e0_7,compare(p7,bank0)),0)
+refute force(zero,0,other(e1_0,compare(p0,bank1)),0)
+refute force(zero,0,other(e1_1,compare(p1,bank1)),0)
+refute force(zero,0,other(e1_2,compare(p2,bank1)),0)
+refute force(zero,0,other(e1_3,compare(turn(p0,p3),bank1)),0)
+refute force(zero,0,other(e1_4,compare(p4,bank1)),0)
+refute force(zero,0,other(e1_5,compare(p5,bank1)),0)
+refute force(zero,0,other(e1_6,compare(p6,bank1)),0)
+refute force(zero,0,other(e1_7,compare(p7,bank1)),0)
+refute force(zero,0,other(e2_0,compare(p0,bank2)),0)
+refute force(zero,0,other(e2_1,compare(p1,bank2)),0)
+refute force(zero,0,other(e2_2,compare(p2,bank2)),0)
+refute force(zero,0,other(e2_3,compare(turn(p0,p3),bank2)),0)
+refute force(zero,0,other(e2_4,compare(turn(p0,p4),bank2)),0)
+refute force(zero,0,other(e2_5,compare(p5,bank2)),0)
+refute force(zero,0,other(e2_6,compare(p6,bank2)),0)
+refute force(zero,0,other(e2_7,compare(p7,bank2)),0)
+refute force(zero,0,other(e3_0,compare(p0,bank3)),0)
+refute force(zero,0,other(e3_1,compare(turn(p5,p1),bank3)),0)
+refute force(zero,0,other(e3_2,compare(p2,bank3)),0)
+refute force(zero,0,other(e3_3,compare(turn(p0,p3),bank3)),0)
+refute force(zero,0,other(e3_4,compare(turn(p0,p4),bank3)),0)
+refute force(zero,0,other(e3_5,compare(p5,bank3)),0)
+refute force(zero,0,other(e3_6,compare(p6,bank3)),0)
+refute force(zero,0,other(e3_7,compare(p7,bank3)),0)
+refute force(zero,0,other(e4_0,compare(p0,bank4)),0)
+refute force(zero,0,other(e4_1,compare(turn(p5,p1),bank4)),0)
+refute force(zero,0,other(e4_2,compare(p2,bank4)),0)
+refute force(zero,0,other(e4_3,compare(turn(turn(p5,p1),turn(p0,p3)),bank4)),0)
+refute force(zero,0,other(e4_4,compare(turn(p0,p4),bank4)),0)
+refute force(zero,0,other(e4_5,compare(p5,bank4)),0)
+refute force(zero,0,other(e4_6,compare(p6,bank4)),0)
+refute force(zero,0,other(e4_7,compare(p7,bank4)),0)
+refute force(zero,0,other(e5_0,compare(p0,bank5)),0)
+refute force(zero,0,other(e5_1,compare(turn(p5,p1),bank5)),0)
+refute force(zero,0,other(e5_2,compare(p2,bank5)),0)
+refute force(zero,0,other(e5_3,compare(turn(turn(p5,p1),turn(p0,p3)),bank5)),0)
+refute force(zero,0,other(e5_4,compare(turn(p0,p4),bank5)),0)
+refute force(zero,0,other(e5_5,compare(turn(p6,p5),bank5)),0)
+refute force(zero,0,other(e5_6,compare(p6,bank5)),0)
+refute force(zero,0,other(e5_7,compare(p7,bank5)),0)
+refute force(zero,0,other(e6_0,compare(p0,bank6)),0)
+refute force(zero,0,other(e6_1,compare(turn(p5,p1),bank6)),0)
+refute force(zero,0,other(e6_2,compare(p2,bank6)),0)
+refute force(zero,0,other(e6_3,compare(turn(turn(p5,p1),turn(p0,p3)),bank6)),0)
+refute force(zero,0,other(e6_4,compare(turn(p0,p4),bank6)),0)
+refute force(zero,0,other(e6_5,compare(turn(p6,p5),bank6)),0)
+refute force(zero,0,other(e6_6,compare(p6,bank6)),0)
+refute force(zero,0,other(e6_7,compare(turn(p2,p7),bank6)),0)
+refute force(zero,0,other(e7_0,compare(p0,bank7)),0)
+refute force(zero,0,other(e7_1,compare(turn(p5,p1),bank7)),0)
+refute force(zero,0,other(e7_2,compare(p2,bank7)),0)
+refute force(zero,0,other(e7_3,compare(turn(turn(p5,p1),turn(p0,p3)),bank7)),0)
+refute force(zero,0,other(e7_4,compare(turn(turn(p2,p7),turn(p0,p4)),bank7)),0)
+refute force(zero,0,other(e7_5,compare(turn(p6,p5),bank7)),0)
+refute force(zero,0,other(e7_6,compare(p6,bank7)),0)
+refute force(zero,0,other(e7_7,compare(turn(p2,p7),bank7)),0)
+refute force(zero,0,other(e8_0,compare(p0,bank8)),0)
+refute force(zero,0,other(e8_1,compare(turn(p5,p1),bank8)),0)
+refute force(zero,0,other(e8_2,compare(p2,bank8)),0)
+refute force(zero,0,other(e8_3,compare(turn(turn(turn(p2,p7),turn(p0,p4)),turn(turn(p5,p1),turn(p0,p3))),bank8)),0)
+refute force(zero,0,other(e8_4,compare(turn(turn(p2,p7),turn(p0,p4)),bank8)),0)
+refute force(zero,0,other(e8_5,compare(turn(p6,p5),bank8)),0)
+refute force(zero,0,other(e8_6,compare(p6,bank8)),0)
+refute force(zero,0,other(e8_7,compare(turn(p2,p7),bank8)),0)

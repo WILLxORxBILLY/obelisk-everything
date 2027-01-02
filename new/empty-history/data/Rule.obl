@@ -1,0 +1,13 @@
+model Source { port [p0,p1,p2,p3,p4,p5,p6,p7]
+compare = [22,41,73,134,97,146,148,104] }
+case actor = [other(other(p0,p1),p2),other(other(p0,p1),p2),p1,p1,other(other(p0,p1),p2),other(other(p0,p1),p2),p1,p1]
+case before = [p3,other(p1,p5),other(other(other(p0,p1),p3),p4),p2,p5,p1,other(other(p0,p1),p2),other(p0,p1)]
+case after = [turn(other(other(p0,p1),p2),p3),turn(other(other(p0,p1),p2),other(p1,p5)),turn(p1,other(other(other(p0,p1),p3),p4)),turn(p1,p2),turn(other(other(p0,p1),p2),p5),turn(other(other(p0,p1),p2),p1),turn(p1,other(other(p0,p1),p2)),turn(p1,other(p0,p1))]
+read old = compare(p0,before)
+read cross = compare(p0,actor)
+read contact = [0,0,0,0,1,1,1,1]
+read fresh = compare(p0,after)
+prove derive([old,cross,contact],fresh)
+refute covers([old,cross],fresh)
+refute covers([old,contact],fresh)
+refute covers([cross,contact],fresh)
