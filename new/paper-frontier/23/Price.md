@@ -22,7 +22,7 @@ $$
 $$
 Larger $p$ is dominated. This follows by taking the scalar product of two unit vectors along the first quadrant. For a grade error tolerance $\tau$, take $p=\min(\tau/\delta,(1-\delta)/(256-\delta))$. The exact-grade endpoint gets only $255/256$ signed. At the other endpoint the signed error is $784/89181388800$, about 8.79 parts per billion. Even after optimal parallel preparation and detection the latter is strictly positive. At thirteen both scores reach one.
 
-## Every proper linear request is cheaper
+## Every proper linear sign request with grade costs twelve
 
 Fix a representative $U_F$ and write the unknown as $U_F J_b$ up to scalar. After $F$ is known, any requested signs of specified **input** grades reduce to $B(b,x)$ with known offsets. At twelve calls, require $F$ and any **predeclared** proper linear image of $b$. Choose a coset of the span of the desired character labels that avoids zero. Superpose all total grades in that coset uniformly. For each $z$ the stabilizer construction coherently recovers $F$ in orthogonal states. Use a known controlled isometry on each $z$ to leave $|z,F\rangle$ with its $U_F$ phase removed. Orthogonality follows from distinct output totals for a common $F$ and from orthogonal learned frames within a branch. Known input $z$ may be retained in a spectator register. The remaining phases are $(-1)^{B(b,z)}$. Fourier readout recovers the requested bits exactly. A uniform superposition over **all nonzero** labels and Fourier readout attains $255/256$.
 

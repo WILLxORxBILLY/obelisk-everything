@@ -91,6 +91,12 @@ def compute():
   assert all(b%N==0 for b in u)
   print('twist',t,'coefficients',p,'multiplicities',[b//N for b in u])
   polys.append(p)
+ coeff=[28]
+ for root in (-2,-1,1,2,4,8,16,32):
+  coeff=[a-root*b for a,b in zip([0]+coeff,coeff+[0])]
+ assert polys[1]==coeff
+ assert sum(x*4**i for i,x in enumerate(polys[0]))==N
+ assert all(sizes[z]==h for z,h in [(0,N),(1,2903040),(9,2580480)])
  table=[]
  for k in range(16):
   j=(k-1)//2

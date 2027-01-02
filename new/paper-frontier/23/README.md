@@ -1,0 +1,25 @@
+# 23 · The missing twenty-eight
+
+**Review Symmetry and Entropy Papers** · research/frontier-symmetry-permanent-a7402301 · from [22](../22/README.md) at f5eb6f686 · [source heads](upstream.txt) · [cross-session handoff](Handoff.md)
+
+[17-page report](Notes.pdf) · [Offline interactive 3D atlas](atlas.html) · [CAD projection](Collision.step) · [Replay](verify.sh) · [Dependency map](map.svg)
+
+![Projected E8 collision plane](roots.png)
+
+## Claims
+
+1. [One probe, two obligations](Frontier.md). Exact simultaneous tradeoff between full and coset identification for finite unitary groups. Adaptive upper bounds and parallel attainment for the same report. [Direct symbolic tests](probe.py) include a nonnormal subgroup.
+2. [Why 28 directions disappear](Collision.md). Seven calibrated readers fix the ordered grade frame but confuse 28 pairs of charged cases. Their root bivectors give an orthogonal basis of the determinant-twisted exterior square. It is missing at five grade factors. A four-group construction supplies the inverse at six. [Native trial](Frame.obl) · [Root controls](geometry.py) · [Gram plate](gram.svg).
+3. [Exact acquisition prices](Price.md). Under stable coherent real-channel access the original bank costs **12 forward calls for grades, 13 for signed**. Exact grades at twelve force signed error at least 1/256. The unconstrained optimal signed error at twelve is 784/89,181,388,800. Any seven preselected independent sign bits fit with grades at twelve. A single test for the identity sign label alongside grade requires thirteen. The alternating shear family has an exact parity-dependent price in all dimensions. [Joint frontier](curve.svg) · [Separate optima](steps.svg) · [Shear atlas](growth.svg) · [Counts](counts.txt).
+4. [Fixed roster transport](Transport.md). **151 ≤ Sparse A ≤ 169**, giving **B(12) ≥ 151**. No transport-tree assumption. [Defect trials](windows.txt) · [Sliding plate](gaps.svg) · [Schedule log](perfect.txt) · [State counts](layers.svg). The exact optimum and sharp second-order asymptotics remain open.
+
+No new physical primitive has been enacted. Known gate operations, ancillas and measurement are permissions of the query theorem. The native test concerns binary production, turns, comparisons and force. There is no publication-priority claim.
+
+## Replay and limits
+
+Use a full Git checkout containing the pinned objects in [the archive audit](../audit.py). The [native build recipe](../replay.py) uses the inherited build stand-in and removes the one unused StandardComplexity import under the same restriction as [21](../21/README.md#formal-and-executable-boundary). Set LEAN36 to an absolute Lean 4.36.0 executable. Have Cargo, GNU C++17 with 128-bit integers, GAP 4.14.0 with SmallGrp 1.5.4, Python 3.11 with NumPy 2.3.5, SymPy 1.14, CadQuery 2.7 and Playwright, Chromium on PATH, Node and npm. Run npm ci in this folder and export NODE_PATH pointing at its absolute node_modules directory. Run ./verify.sh. GAP_RUN may instead name an executable wrapper invoking GAP with -q -A -T -b. The script prints its temporary directory and keeps the logs.
+
+* [Joint.lean](Joint.lean) checks arbitrary length sign rephasing, exterior sign arithmetic, the four-group character choice, threshold arithmetic and tight window implications. [Axioms](joint.log). [Native replay](native.py) rebuilds and reverses all 28 judgments individually, then checks [141 generated statements](Frame.cert.lean) and [axioms](cert.log) against 20 pinned imports. [Judgments](native.json). The group and quantum arguments are written proofs. Lean does not certify the enumerators or the query theorem.
+* [Character code](query.g) reconstructs the grade permutation group from the eight masks. [Checks](check.py) repeat the exterior trace polynomial on class representatives, negative twist control, charged comparisons, shear counts and 135 root bases. [Results](results.txt). No 52-qubit state-vector simulation. The four-group proof establishes the call thresholds independently of character multiplicities.
+* LARGE=0 skips the 14-minute new schedule enumeration. NATIVE=0 skips recompiling the native certificates. INHERITED=1 also rebuilds the six-letter table and 129 join from [22](../22/Splice.md), requiring roughly 14 GiB of available memory. The full new schedule, native replay and shorter checks were run. The older correction join is imported from its previous verified checkpoint.
+* The self-contained HTML can be opened locally. [Browser checks](browser.py) include disabled WebGL, all 135 singular residuals, both endpoints, all 14 budgets and all displayed ranks. [CAD](cad.py) reimports and tests 296 solids. The coordinates use the Coxeter product of simple reflections in basis order, the eigenplane of exponent one and one real component of exponent seven, scaled by 0.53 at startup. Millimetres are arbitrary. For the reading edition run python3 print.py Notes.pdf with Pandoc, XeLaTeX, Inkscape, Liberation and DejaVu. PDF, raster and STEP bytes can vary by renderer and creation date. The manifest covers the shipped versions.

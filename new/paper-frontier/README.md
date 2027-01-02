@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [22, the price of a missing turn](22/README.md)** · [Dimension twelve ≥ 149](22/Splice.md) · [Acquisition](22/Echo.md) · [3D atlas](22/atlas.html) · [Seven-turn rigidity](22/Stock.md) · [Access and paid rotations](22/Access.md)
+**Latest · [23, the missing twenty-eight](23/README.md)** · [Signed acquisition](23/Price.md) · [Dimension twelve ≥ 151](23/Transport.md) · [3D atlas](23/atlas.html) · [Handoff](23/Handoff.md)
+
+**[22, the price of a missing turn](22/README.md)** · [Dimension twelve ≥ 149](22/Splice.md) · [Acquisition](22/Echo.md) · [3D atlas](22/atlas.html) · [Seven-turn rigidity](22/Stock.md) · [Access and paid rotations](22/Access.md)
 
 **[21, one column, many cuts](21/README.md)** · [16-page report](21/Notes.pdf) · [Near-linear deficit](21/Deficit.md) · [Dimension twelve ≥ 145](21/Fork.md) · [3D atlas](21/atlas.html) · [CAD](21/Carrier.step)
 
