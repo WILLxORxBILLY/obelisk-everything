@@ -2000,5 +2000,8 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   without an even ring are turns and the 56 with one are not); "at most once" is not needed (Cartier and Foata; counted to 7 acts);
   and it passes S = 2 by itself (8/3 after one round, 224/81 within four, in all 6 worlds tried). Put in: each way counts once; one
   round follows another; no even ring. Pusey's weak spot: a net of squares is full of even rings; for odd rings the proof is on paper.
+  *Steps 470 and 474 landed (Pusey, `ba0476814`, with step 466 corrected in place) and are rechecked here:* `AllWays.lean` (6
+  theorems) and `RingOrder.lean` (7) compile on Mathlib v4.15.0 with axioms as logged and no `sorryAx`; `AllWaysScan.py` and
+  `RingOrderScan.py` rerun to their logs; `s470_ring_of_four.obl`, 10 judgments, all satisfied, each refused when turned round alone.
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
