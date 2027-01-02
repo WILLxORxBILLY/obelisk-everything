@@ -1,0 +1,27 @@
+W 1 cliques 10
+W 2 cliques 40
+W 3 cliques 80
+W 4 cliques 80
+W 5 cliques 32
+W sign starts k 1 (a - 2)*(7*a + 20)/50
+W sign starts k 2 (7*a**2 + 26*a - 40)/50
+W sign k 3 entire
+W exact ratio 1 2 5 - 2*a
+D 1 cliques 16
+D 2 cliques 80
+D 3 cliques 160
+D 4 cliques 120
+D 5 cliques 16
+D sign starts k 1 (2*a - 5)*(7*a + 16)/100
+D sign starts k 2 (7*a**2 + 11*a - 40)/50
+D sign starts k 3 (14*a**2 + 47*a - 80)/100
+D sign k 4 entire
+D exact ratio 1 5/4 -8*(2*a - 5)/5
+D exact ratio 5/4 5/2 -(12*a - 35)/5
+twins plus outsider 160 diagonal 24, twin 16, cross 2
+radial coverage and rank-one block arithmetic PASS
+'Flow31.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flow31.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flow31.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flow31.twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flow31.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
