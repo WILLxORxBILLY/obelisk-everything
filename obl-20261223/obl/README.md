@@ -2,7 +2,7 @@
 
 Agent-written, 2026-12-24 to 26; counts updated 2027-01-02. Fifty-eight programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
 
-**Result.** 3,118 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all fifty-eight: 3,932 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 3,118 of 3,118.
+**Result.** 3,465 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all fifty-eight: 4,289 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 3,465 of 3,465.
 
 **One command checks all of it, from this repo alone:** `python3 -I obl-20261223/obl/check.py`. It builds the compiler too. About five minutes.
 
@@ -665,7 +665,7 @@ The Dec 31 peer proofs (coherent contact cover, mixed-sign concurrency, pinned a
 
 ## The actual fixtures (steps 36 to 38)
 
-Step 35's port count applied to the actual receipts (`../checks/Square.lean`, 11 theorems; `../checks/RealTurns.lean`, 17; `56-Square`, 319 claims; `57-Reading`, 265 claims; `../contact/SQUARE.md`, `REALTURNS.md`, `READING.md`).
+Step 35's port count applied to the actual receipts (`../checks/Square.lean`, 11 theorems; `../checks/RealTurns.lean`, 17; `56-Square`, 370 claims; `57-Reading`, 413 claims; `../contact/SQUARE.md`, `REALTURNS.md`, `READING.md`).
 
 - **R, an actual hit** (`R_one_port`, `R_turns`): one port with (39, 103) and (71, 7); a different own turn for each gives 1111.
 - **Report 20's silent pair** (`start_silent`, `one_port`, `middle_1111`): silent to the start and one port with the later receipts, both by construction; one own turn gives 1111 with the middle receipt.
@@ -675,7 +675,7 @@ Step 35's port count applied to the actual receipts (`../checks/Square.lean`, 11
 
 ## The phase i is a spare pair (step 39)
 
-`../contact/realify.py` carries any program to real words on one more wire: i goes to J = X Z of a spare pair, which squares to −1 and commutes with every other word. All 11 programs with signed words, 2,411 claims, hold in their real images, in both orientations (i to J, or to −J): no claim reads which way i points. Sending i to ±1 instead fails in exactly the four programs that use i² = −1 (55 claims). `58-RealReading` is the real root reading. With the spare pair, even actors get live real turns and the silent pair's route is real (`../checks/SparePair.lean`, 7 theorems; `../checks/realify_checks.py`; `../contact/SPAREPAIR.md`).
+`../contact/realify.py` carries any program to real words on one more wire: i goes to J = X Z of a spare pair, which squares to −1 and commutes with every other word. All 11 programs with signed words, 2,610 claims, hold in their real images, in both orientations (i to J, or to −J): no claim reads which way i points. Sending i to ±1 instead fails in exactly the four programs that use i² = −1 (55 claims). `58-RealReading` is the real root reading. With the spare pair, even actors get live real turns and the silent pair's route is real (`../checks/SparePair.lean`, 7 theorems; `../checks/realify_checks.py`; `../contact/SPAREPAIR.md`).
 
 ## What could not be written in .obl
 

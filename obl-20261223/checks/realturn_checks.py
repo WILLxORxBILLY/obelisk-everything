@@ -14,8 +14,10 @@
 #    declared charge is among them; R as given, (3, 35), has equal parities in all 64; in all 64, Report 20's h = 96 is even
 #    and (36, 68) has opposite parities; every pair of charges of the silent pair's plane {36, 96, 68} that has table 1111
 #    with a pair of charges of any receipt's plane has parents {36, 68}; Report 20's all-one choice (4, 64) has table 1111
-#    with the start and equal parities in 32 of the 64; at rank six, in all 16 structures with 32 and 16 odd, h = 48 is even
-#    and (10, 58) has opposite parities;
+#    with the start and equal parities in 32 of the 64; Report 20's derived pair (4, 68) has table 1111 with R and equal
+#    parities in all 64; at rank six, in all 16 structures (of 64) with 32 and 16 odd, h = 48 is even and (10, 58) has opposite
+#    parities, and {10, 58} is the only pair of the silent plane {10, 48, 58} with table 1111 with a pair of any receipt's
+#    plane; Report 20's rank-six all-one choice (42, 16) is a pair with table 1111 with the start and independent grades;
 #  4 the axis words separate every nonzero grade (so the centre of each real algebra is the real scalars); in the real
 #    algebra of each of the 32 where R's own turn is live: the turns by 35, 3, 32 fix every silent grade's word, move every
 #    other grade's word by one real unit, and keep products (checked on every grade, and on products of pairs of axis words);
@@ -76,8 +78,24 @@ for (p_, r_) in SQ8:
             if (B(a, c_), B(a, d_), B(b, c_), B(b, d_)) == (1, 1, 1, 1): found.add(frozenset((a, b)))
 ok3 &= found == {frozenset((36, 68))}
 ok3 &= (B(4, 7), B(4, 39), B(64, 7), B(64, 39)) == (1, 1, 1, 1) and sum(q(c, 4) == q(c, 64) for c in real) == 32
+ok3 &= (B(3, 4), B(3, 68), B(35, 4), B(35, 68)) == (1, 1, 1, 1) and all(q(c, 4) == q(c, 68) for c in real)
 real6 = [c for c in range(64) if q(c, 32, Q6) and q(c, 16, Q6)]
 ok3 &= len(real6) == 16 and all(q(c, 48, Q6) == 0 and q(c, 10, Q6) != q(c, 58, Q6) for c in real6)
+SQ6 = [(7, 39), (39, 55), (55, 23), (23, 7)]
+found6 = set()
+for (p_, r_) in SQ6:
+    for a, b in itertools.permutations(plane(10, 48), 2):
+        for c_, d_ in itertools.permutations(plane(p_, r_), 2):
+            if (B6(a, c_), B6(a, d_), B6(b, c_), B6(b, d_)) == (1, 1, 1, 1): found6.add(frozenset((a, b)))
+ok3 &= found6 == {frozenset((10, 58))}
+def rank6(vs):
+    rows = list(vs); rk = 0
+    for bit in range(6):
+        piv = next((v for v in rows if v >> bit & 1), None)
+        if piv is None: continue
+        rows = [v ^ piv if v >> bit & 1 else v for v in rows if v != piv]; rk += 1
+    return rk
+ok3 &= B6(42, 16) == 1 and (B6(42, 7), B6(42, 39), B6(16, 7), B6(16, 39)) == (1, 1, 1, 1) and rank6([42, 16, 7, 39]) == 4
 print('3 of 64 structures with the square\'s actors odd, R\'s turn is live in 32 (there 3 odd, the receipts\' lifts equal); R as given equal in 64; the silent pair: h even, (36, 68) mixed in all 64, the only 1111 pair of its plane; the all-one choice (4, 64) equal in 32; rank six alike:', ok3)
 
 # 4: the real twisted group algebra of structure c

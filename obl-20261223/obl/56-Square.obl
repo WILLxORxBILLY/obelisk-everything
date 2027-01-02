@@ -4,8 +4,9 @@
 # (checked by the emitter). Report 20's constructed silent second pair (r, h) (b2f02922): (36, 96) at rank eight, (10, 48) at
 # rank six; silent to the start (7, 39) and one port with each later receipt, both by construction. The held pair R = (3, 35)
 # of Report 58, an actual hit, reaches 1111 with (39, 103) by the own turn 3 by 35 and with (71, 7) by 35 by 3. With real
-# turns (step 37) R's three charges are odd and its lifts invertible; (r, h) has 36 and 96 even: its route needs the phase
-# i. PairFold's (1, 2), (4, 8): two ports, a bare port.
+# turns (step 37) R's three charges are odd wherever R's own turn is live (32 of the 64 structures with the square's turns
+# real); 96 = 32 + 64 is always even, so the silent pair's route needs the phase i. PairFold's (1, 2), (4, 8): two ports,
+# a bare port. J6 rests on the literal: R's rank-six tables exclude every single symmetric change of it, not every chart.
 model Square { case 1 }
 read zero = [0]
 # ==== rank eight (J8, four wires) ====
@@ -17,6 +18,35 @@ word apX2 = word("IIXI")
 word apZ2 = word("IIZI")
 word apX3 = word("IIIX")
 word apZ3 = word("IIIZ")
+# the probes' comparison table (X_k other to Z_k only)
+prove force(zero, 0, [enact(enact(enact(apX0, apZ0), enact(enact(apZ0, apX0), "inv")), "sign")], 1)
+prove force(zero, 0, [enact(enact(enact(apX0, apX1), enact(enact(apX1, apX0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apX0, apZ1), enact(enact(apZ1, apX0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apX0, apX2), enact(enact(apX2, apX0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apX0, apZ2), enact(enact(apZ2, apX0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apX0, apX3), enact(enact(apX3, apX0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apX0, apZ3), enact(enact(apZ3, apX0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apZ0, apX1), enact(enact(apX1, apZ0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apZ0, apZ1), enact(enact(apZ1, apZ0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apZ0, apX2), enact(enact(apX2, apZ0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apZ0, apZ2), enact(enact(apZ2, apZ0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apZ0, apX3), enact(enact(apX3, apZ0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apZ0, apZ3), enact(enact(apZ3, apZ0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apX1, apZ1), enact(enact(apZ1, apX1), "inv")), "sign")], 1)
+prove force(zero, 0, [enact(enact(enact(apX1, apX2), enact(enact(apX2, apX1), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apX1, apZ2), enact(enact(apZ2, apX1), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apX1, apX3), enact(enact(apX3, apX1), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apX1, apZ3), enact(enact(apZ3, apX1), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apZ1, apX2), enact(enact(apX2, apZ1), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apZ1, apZ2), enact(enact(apZ2, apZ1), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apZ1, apX3), enact(enact(apX3, apZ1), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apZ1, apZ3), enact(enact(apZ3, apZ1), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apX2, apZ2), enact(enact(apZ2, apX2), "inv")), "sign")], 1)
+prove force(zero, 0, [enact(enact(enact(apX2, apX3), enact(enact(apX3, apX2), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apX2, apZ3), enact(enact(apZ3, apX2), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apZ2, apX3), enact(enact(apX3, apZ2), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apZ2, apZ3), enact(enact(apZ3, apZ2), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(apX3, apZ3), enact(enact(apZ3, apX3), "inv")), "sign")], 1)
 # the axis words of the chart; every comparison between them is claimed, so the words have the chart's comparisons. Each axis
 # word is written with the phase that makes it square to -1 (odd), so a product squares as the declared charge says
 word ae0 = word("iXIII")
@@ -198,7 +228,7 @@ prove force(zero, 0, [enact(enact(enact(a103, at68), enact(enact(at68, a103), "i
 prove force(zero, 0, [enact(enact(enact(a71, at68), enact(enact(at68, a71), "inv")), "sign")], 1)
 prove force(zero, 0, [enact(enact(ag36, ag36), "sign")], 0)
 prove force(zero, 0, [enact(enact(at68, at68), "sign")], 0)
-# with real turns (the declared charge: odd axis words) the three charges 36, 96, 68 are not all odd: 36 and 96 square to
+# under the declared charge (odd axis words; one of the structures with real turns) the charges 36, 96, 68 are not all odd: 36 and 96 square to
 # +1, 68 to -1; so no real own turn of (36, 96) is live with an invertible lift (RealTurns.lean own_turn_real)
 prove force(zero, 0, [enact(enact(ag96, ag96), "sign")], 0)
 prove force(zero, 0, [enact(enact(ag68, ag68), "sign")], 1)
@@ -308,6 +338,14 @@ prove force(zero, 0, [enact(enact(a71, a71), "sign")], 1)
 prove force(zero, 0, [enact(enact(a7b, a7b), "sign")], 1)
 word ag9 = enact(ae0, ae3)
 prove force(zero, 0, [enact(enact(ag9, ag9), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(ag9, ae0), enact(enact(ae0, ag9), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(ag9, ae1), enact(enact(ae1, ag9), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(ag9, ae2), enact(enact(ae2, ag9), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(ag9, ae3), enact(enact(ae3, ag9), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(ag9, ae4), enact(enact(ae4, ag9), "inv")), "sign")], 1)
+prove force(zero, 0, [enact(enact(enact(ag9, ae5), enact(enact(ae5, ag9), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(ag9, ae6), enact(enact(ae6, ag9), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(ag9, ae7), enact(enact(ae7, ag9), "inv")), "sign")], 1)
 # ==== rank six (J6, three wires) ====
 word bpX0 = word("XII")
 word bpZ0 = word("ZII")
@@ -315,6 +353,22 @@ word bpX1 = word("IXI")
 word bpZ1 = word("IZI")
 word bpX2 = word("IIX")
 word bpZ2 = word("IIZ")
+# the probes' comparison table (X_k other to Z_k only)
+prove force(zero, 0, [enact(enact(enact(bpX0, bpZ0), enact(enact(bpZ0, bpX0), "inv")), "sign")], 1)
+prove force(zero, 0, [enact(enact(enact(bpX0, bpX1), enact(enact(bpX1, bpX0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(bpX0, bpZ1), enact(enact(bpZ1, bpX0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(bpX0, bpX2), enact(enact(bpX2, bpX0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(bpX0, bpZ2), enact(enact(bpZ2, bpX0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(bpZ0, bpX1), enact(enact(bpX1, bpZ0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(bpZ0, bpZ1), enact(enact(bpZ1, bpZ0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(bpZ0, bpX2), enact(enact(bpX2, bpZ0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(bpZ0, bpZ2), enact(enact(bpZ2, bpZ0), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(bpX1, bpZ1), enact(enact(bpZ1, bpX1), "inv")), "sign")], 1)
+prove force(zero, 0, [enact(enact(enact(bpX1, bpX2), enact(enact(bpX2, bpX1), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(bpX1, bpZ2), enact(enact(bpZ2, bpX1), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(bpZ1, bpX2), enact(enact(bpX2, bpZ1), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(bpZ1, bpZ2), enact(enact(bpZ2, bpZ1), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(bpX2, bpZ2), enact(enact(bpZ2, bpX2), "inv")), "sign")], 1)
 # the axis words of the chart; every comparison between them is claimed, so the words have the chart's comparisons. Each axis
 # word is written with the phase that makes it square to -1 (odd), so a product squares as the declared charge says
 word be0 = word("iXII")

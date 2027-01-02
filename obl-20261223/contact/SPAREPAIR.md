@@ -25,10 +25,10 @@ Take one spare wire: a pair of the same charges, X and Z, as the root of step 35
 
 `realify_checks.py` (with the original compiler, `fundamental-9d56c052`):
 
-- **Every program of the derivation that has signed words, 11 of them, holds in real words** (line 1). There are 2,411 claims, and every one is satisfied in the real image. This includes 55-Contact's 1,561 claims, 56-Square's 319 and 57-Reading's 265.
+- **Every program of the derivation that has signed words, 11 of them, holds in real words** (line 1). There are 2,610 claims, and every one is satisfied in the real image. This includes 55-Contact's 1,561 claims, 56-Square's 370 and 57-Reading's 413.
 - **The test has teeth** (line 3). Sending i to 1 or to −1 does not keep products, because those square to +1. It fails in exactly the four programs whose claims use i² = −1: 44-TwoSides (1 claim), 55-Contact (22), 56-Square (21) and 57-Reading (11). So 55 claims of the derivation depend on i, and all 55 hold with the spare pair's J in its place.
-- **No claim reads which way i points** (line 2). Sending i to −J, the other orientation, also satisfies all 2,411 claims in all 11 programs. Complex conjugation is a symmetry of the whole derivation. The reason is general: a comparison a b a⁻¹ b⁻¹ carries no power of i, and a square carries an even power. Only a claim on the sign of an odd power of i would see the orientation, and the derivation has none.
-- **58-RealReading.obl** (265 claims) is 57-Reading carried to real words, line for line (line 4). A root reads the double-cover sign on the actual square, with no phase i anywhere: every quarter turn is a real product with the spare pair's J.
+- **No claim reads which way i points** (line 2). Sending i to −J, the other orientation, also satisfies all 2,610 claims in all 11 programs. Complex conjugation is a symmetry of the whole derivation. The reason is general: a comparison a b a⁻¹ b⁻¹ carries no power of i, and a square carries an even power. Only a claim on the sign of an odd power of i would see the orientation, and the derivation has none.
+- **58-RealReading.obl** (413 claims) is 57-Reading carried to real words, line for line (line 4). A root reads the double-cover sign on the actual square, with no phase i anywhere: every quarter turn is a real product with the spare pair's J.
 
 ## What this does to step 37
 
@@ -42,7 +42,9 @@ So step 37's "real turns, or the phase i" becomes "real turns, on the bare chart
 
 ## What this does to the gate premise
 
-The algorithm lane's "full SU needs a nonreal phase" reduces to the same resource. Real operations on the doubled carrier that commute with the spare pair's J realize the complex unitaries of the original carrier. This is standard mathematics, the realification of a complex representation. It is also known in quantum computing: real amplitudes with one extra rebit simulate complex quantum mechanics ([McKague, Mosca and Gisin 2009](https://doi.org/10.1103/physrevlett.102.020505); [Rudolph and Grover 2002](https://arxiv.org/abs/quant-ph/0210187)). What is new here is the Obelisk side:
+The algorithm lane's "full SU needs a nonreal phase" reduces to the same resource. Real operations on the doubled carrier that commute with the spare pair's J realize the complex unitaries of the original carrier. This is standard mathematics, the realification of a complex representation. It is also known in quantum computing: real amplitudes with one extra rebit simulate complex quantum mechanics ([McKague, Mosca and Gisin 2009](https://doi.org/10.1103/physrevlett.102.020505); [Rudolph and Grover 2002](https://arxiv.org/abs/quant-ph/0210187)).
+
+**The algorithm lane already uses this substitution at the gate level.** Its encoding (ALGORITHM.md §1.24 item 1, e5cac119) replaces i by i Y_c of a control register. i Y_c = −X Z of that register is real: it is −J of a spare pair. Its symmetry Θ (§1.23) is the same complex conjugation as the orientation here. So the gate-level statement is theirs. What this step adds is the language side:
 
 - the nonreal phase is one pair of the same charges, not a new kind of thing;
 - the whole derivation's signed claims carry over, checked by the original compiler;
@@ -59,12 +61,12 @@ The algorithm lane's "full SU needs a nonreal phase" reduces to the same resourc
 | Claim | Status |
 |---|---|
 | Sending i to J of a spare pair keeps products, squares, comparisons and the sign bit | derived (`SparePair.lean`; `realify_checks.py` line 0, exhaustively at width 2) |
-| All 11 signed programs of the derivation, 2,411 claims, hold in real words; 58-RealReading is the real reading | derived (compiler; lines 1 and 4; `obl/58-RealReading.obl`) |
+| All 11 signed programs of the derivation, 2,610 claims, hold in real words; 58-RealReading is the real reading | derived (compiler; lines 1 and 4; `obl/58-RealReading.obl`) |
 | The 55 claims that use i² = −1 are exactly those that fail under i ↦ ±1 | derived (line 3) |
 | No claim reads the orientation of i | derived for this derivation (line 2); the general reason is stated above |
 | With a spare pair, every even actor has a live real turn, and the silent pair's lift is real | derived (`even_actor_live`, `spare_turn_acts`, `silent_lift_real`) |
 | That one pair is reserved and untouched | supplied |
-| Realification and rebit simulation as mathematics | prior art, cited |
+| Realification and rebit simulation as mathematics; the same substitution at the gate level | prior art, cited; the algorithm lane's §1.24 item 1 |
 
 No physical reference, scheduler, probability, Euclidean or Hilbert structure is used.
 

@@ -10,11 +10,14 @@
 #    i, -i: the inverse quarter turns) give the same block output and pass, as meant;
 #  2 the first conjugation by z dropped, alone or with the second: refused; the second dropped alone gives the same word
 #    (the root's charge is then silent to z; its pin claims the factor +1) and passes, as meant;
-#  3 a wrong parent put in: x as 16 or 3, z as 39, R's turned parent u as 3 (R as given), y as 7: all refused;
+#  3 a wrong parent put in: x as 16 or 3, z as 39, R's turned parent u as 3 (R as given), y as 7: all refused; in the
+#    generator, a wrong grade (103 built as 6, 39 as 48, a probe changed) stops it: every named word is pinned to its grade
+#    by its comparisons with all eight axis words, and the probes' table is claimed;
 #  4 what the claims do not fix, stated: in the program text, the first conjugation by u or y in place of z gives the same
 #    word (both are other to the root's charge) and passes; the words alone do not say which contact the root met. In the
-#    generator, the same swap is caught: the control run (3 in place of 35, table 0011) must read +1, and with u it reads -1,
-#    so the generator stops.
+#    generator, the receipt's word is one constant used by both runs: set to u (R's own other parent) the generator stops,
+#    because the control run then fails its pins; set to y (the receipt's other parent) it is not caught and needs no
+#    catching: the root still meets the receipt, and 35 against 39 is also -1 on the 1111 table.
 import os, re, shutil, subprocess, sys, tempfile
 B = sys.argv[1]; HERE = os.path.dirname(os.path.abspath(__file__))
 L = open(os.path.join(HERE, '..', 'obl', '57-Reading.obl')).read().split('\n')
@@ -66,13 +69,23 @@ try:
     print('3 a wrong parent (x as 16 or 3, z as 39, u as 3, y as 7): all refused:', all(refused(M) for M in wrong))
 
     swap_text = all(accepted(put(L, 's1', f'enact({w}, s0c, enact({w}, "inv"))')) for w in ('u', 'y'))
-    a = "    defw(tag, f'enact({zn}, {g}, enact({zn}, \"inv\"))', mul(mul(V[zn], V[g]), inv(V[zn])))"
-    b = "    defw(tag, f'enact(u, {g}, enact(u, \"inv\"))', mul(mul(V['u'], V[g]), inv(V['u'])))"
-    gen_ok = GEN.count(a) == 1
-    gp = os.path.join(tmp, 'gen.py'); open(gp, 'w').write(GEN.replace(a, b))
-    r = subprocess.run([sys.executable, '-I', gp], capture_output=True, text=True)
-    swap_gen = gen_ok and r.returncode != 0 and 'emit_reading: expected' in r.stdout + r.stderr
+    def gen_stops(a, b):
+        if GEN.count(a) != 1: return False
+        gp = os.path.join(tmp, 'gen.py'); open(gp, 'w').write(GEN.replace(a, b))
+        r = subprocess.run([sys.executable, '-I', gp], capture_output=True, text=True)
+        return r.returncode != 0 and 'emit_reading: expected' in r.stdout + r.stderr
+    def gen_runs(a, b):
+        gp = os.path.join(tmp, 'gen.py'); open(gp, 'w').write(GEN.replace(a, b))
+        r = subprocess.run([sys.executable, '-I', gp], capture_output=True, text=True)
+        if r.returncode != 0: return False
+        return accepted(r.stdout.split('\n'))
+    grades = all(gen_stops(a, b) for a, b in (("product('g103', [g39, 'e6'])", "product('g103', [g39, 'e0', 'e5'])"),
+                                              ("gw(3), gw(35), gw(39)", "gw(3), gw(35), gw(48)"),
+                                              ("tuple(int(c == 'X' and t == k)", "tuple(int(c != 'X' and t == k)")))
+    print('3b in the generator, a wrong grade (103 as 6, 39 as 48) or a wrong probe stops it:', grades)
+    swap_gen = gen_stops("RECEIPT = 'z'", "RECEIPT = 'u'") and GEN.count("RECEIPT = 'z'") == 1
+    y_runs = gen_runs("RECEIPT = 'z'", "RECEIPT = 'y'")
     print('4 the conjugating word swapped for u or y in the program text: accepted, the same words (stated):', swap_text,
-          '; the same swap in the generator: stopped by the control run:', swap_gen)
+          '; the receipt\'s word set to u in the generator: stopped:', swap_gen, '; set to y: runs and is accepted (harmless, stated):', y_runs)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)

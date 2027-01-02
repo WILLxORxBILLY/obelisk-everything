@@ -79,17 +79,33 @@ ext = lambda w: (w[0], w[1] + (0,), w[2] + (0,))
 for k in range(N):
     for c in 'XZ':
         nm = f'p{c}{k}'; lit(nm, (0, tuple(int(c == 'X' and t == k) for t in range(N)), tuple(int(c == 'Z' and t == k) for t in range(N)))); PROBES.append(nm)
+say('# the probes: X and Z of each wire; their comparison table is claimed (X_k other to Z_k only)')
+for a_, b_ in itertools.combinations(PROBES, 2): claim(comm(a_, b_), PB(V[a_], V[b_]))
+expect([PB(V[f'pX{k}'], V[f'pZ{j}']) for k in range(N) for j in range(N)], [int(k == j) for k in range(N) for j in range(N)])
 say('# the axis words of J8; every comparison is claimed')
 for i in range(8):
     x, z = phi(1 << i); lit(f'e{i}', ext((0, x, z))); claim(f'enact(enact(e{i}, e{i}), "sign")', 0); expect(mul(V[f'e{i}'], V[f'e{i}'])[0], 0)
 for i, j in itertools.combinations(range(8), 2): expect(other(f'e{i}', f'e{j}'), B8(1 << i, 1 << j))
 def gw(v):
     nm = f'g{v}'; product(nm, [f'e{i}' for i in range(8) if v >> i & 1]); return nm
-g3, g35, g39 = gw(3), gw(35), gw(39)
-say('# the receipt 103 is 39 turned by the resident 64; R\'s own turn: 3 by 35 gives the resident 32 (up to a phase)')
+def pin_grade(nm, v):
+    """the word's comparisons with all eight axis words are claimed and must be grade v's row of the chart; the chart is
+    nondegenerate, so this fixes the word's grade exactly"""
+    expect(tuple(other(nm, f'e{i}') for i in range(8)), tuple(B8(v, 1 << i) for i in range(8)))
+say('# the start 7 and the square\'s first two steps: 7 turned by the resident 32 is 39, 39 turned by the resident 64 is 103;')
+say('# every named word below is pinned to its grade by its comparisons with all eight axis words')
+g7 = gw(7); pin_grade(g7, 7)
+expect((7 ^ 32, 39 ^ 64), (39, 103))
+expect(other('e5', g7), 1); product('s39', [g7, 'e5']); g3, g35, g39 = gw(3), gw(35), gw(39)
+defw('q39', f'enact(s39, enact({g39}, "inv"))', mul(V['s39'], inv(V[g39]))); scalar_up_to_phase('q39')
 expect(other('e6', g39), 1); product('g103', [g39, 'e6'])
+for nm, v in ((g39, 39), ('g103', 103), (g3, 3), (g35, 35)): pin_grade(nm, v)
+say('# R = (3, 35) is the hit of 3 by the resident 32 (Report 58): 3 is other to 32, and 35 is 3 turned by 32 (up to a phase)')
+expect(other('e5', g3), 1); product('s35', [g3, 'e5'])
+defw('q35', f'enact(s35, enact({g35}, "inv"))', mul(V['s35'], inv(V[g35]))); scalar_up_to_phase('q35')
+say('# R\'s own turn: 3 by 35 gives the resident 32 (up to a phase)')
 defw('t32', f'enact(word("iIIIII"), {g35}, {g3})', mul(mul((1, (0,) * N, (0,) * N), V[g35]), V[g3]))
-defw('d32', f'enact(t32, enact(e5, "inv"))', mul(V['t32'], inv(V['e5']))); scalar_up_to_phase('d32')
+defw('d32', f'enact(t32, enact(e5, "inv"))', mul(V['t32'], inv(V['e5']))); scalar_up_to_phase('d32'); pin_grade('t32', 32)
 say('# the two contacts are pairs, and their table is 1111')
 expect(other(g35, 't32'), 1); expect(other('g103', g39), 1)
 for a in (g35, 't32'):
@@ -98,16 +114,21 @@ say('# all four parents as questions (each with the phase that makes its square 
 say('# and the turned word 32 take the phase i. Each root parent is pinned to its grade. The two contacts (x, u) and (z, y) are')
 say('# pairs with table 1111, so both lifts are involutions (Contact.lean lift_factor) and rooted_factor makes the root\'s')
 say('# reading of x against z the sign between the two orders of the lifts')
-def question(name, base):
-    w = V[base]; sq = mul(w, w)[0]
+def question(name, base, phase):
+    """phase: whether the base needs the phase i to square to +1 (checked, not chosen afterwards)"""
+    w = V[base]; sq = mul(w, w)[0]; expect(sq != 0, phase)
     if sq == 0: defw(name, base, w)
     else: defw(name, f'enact(word("iIIIII"), {base})', mul((1, (0,) * N, (0,) * N), w))
     claim(f'enact(enact({name}, {name}), "sign")', 0); expect(mul(V[name], V[name])[0], 0)
     defw(name + 'g', f'enact({name}, enact({base}, "inv"))', mul(V[name], inv(V[base]))); scalar_up_to_phase(name + 'g')
-question('x', g35); question('u', 't32'); question('z', 'g103'); question('y', g39)
+question('x', g35, False); question('u', 't32', True); question('z', 'g103', False); question('y', g39, True)
 expect(other('x', 'u'), 1); expect(other('z', 'y'), 1)
 expect(tuple(other(a, b) for a in ('x', 'u') for b in ('z', 'y')), (1, 1, 1, 1))
 lit('xr', (0, (0,) * 4 + (1,), (0,) * 5)); lit('zr', (0, (0,) * 5, (0,) * 4 + (1,)))
+say('# the root wire is separate: xr and zr are other to each other, silent to every axis word and to the probes of wires 1 to 4')
+expect(other('xr', 'zr'), 1)
+for a_ in [f'e{i}' for i in range(8)] + [f'p{c}{k}' for c in 'XZ' for k in range(4)]:
+    expect((other('xr', a_), other('zr', a_)), (0, 0))
 lit('i1', (1, (0,) * N, (0,) * N)); lit('mi1', (3, (0,) * N, (0,) * N))
 def sturn(m_, sgn, g, tag):
     """a signed quarter turn of g by m_; when it acts, its output is claimed to be a question (square +1), which pins the
@@ -144,14 +165,17 @@ def root(p, xn, zn):
 say('# the root meets R: x branch-conditioned, then z acts in both branches (conjugation by z), then x again, then z. After the')
 say('# first meeting the root\'s charge is other to z exactly when x is: the port passes on. Each conjugation by z is pinned to')
 say('# its sign (the charge goes to minus itself exactly when it is other to z). The root reads x against z')
-e = root('s', 'x', 'z')
+RECEIPT = 'z'   # the receipt's parent compared by the root, in both runs: a swap here is caught by the control run
+e = root('s', 'x', RECEIPT)
 expect(e, 1)
 say('# the root reads -1: x and z are other; with the 1111 table and all four parents questions, rooted_factor makes this the')
 say('# sign between the two orders of the lifts of R after its own turn and the receipt')
 say('# control: the same protocol with 3 in place of 35 (R as given, whose table with (103, 39) is 0011) reads +1: the reading')
 say('# depends on the parent compared with 103')
-question('w', g3)
-expect(root('c', 'w', 'z'), 0)
+question('w', g3, True)
+expect(root('c', 'w', RECEIPT), 0)
+say('# the reading does not use R\'s own turn: the root compares 35 with 103, which are other with R as given too; the turn')
+say('# enters only through the 1111 table (claimed above) that makes this comparison the sign between the orders')
 say('# control: a root that never meets is silent to both contacts (by the wire layout)')
 for a in (g35, 't32', 'g103', g39): expect(other('xr', a), 0)
 say('# control: with R as given, (3, 35), the table with (103, 39) is 0011 (step 36 wrote it 0101, as columns): not constant, so')

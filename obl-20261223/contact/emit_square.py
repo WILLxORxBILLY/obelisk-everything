@@ -63,6 +63,9 @@ def chart(tag, J, n):
     for k in range(m):
         for c in 'XZ':
             nm = f'{tag}p{c}{k}'; lit(nm, (0, tuple(int(c == 'X' and t == k) for t in range(m)), tuple(int(c == 'Z' and t == k) for t in range(m)))); probes.append(nm)
+    say('# the probes\' comparison table (X_k other to Z_k only)')
+    for a_, b_ in itertools.combinations(probes, 2): claim(comm(a_, b_), PB(V[a_], V[b_]))
+    expect([PB(V[f'{tag}pX{k}'], V[f'{tag}pZ{j}']) for k in range(m) for j in range(m)], [int(k == j) for k in range(m) for j in range(m)])
     say('# the axis words of the chart; every comparison between them is claimed, so the words have the chart\'s comparisons. Each axis')
     say('# word is written with the phase that makes it square to -1 (odd), so a product squares as the declared charge says')
     for i in range(n):
@@ -89,6 +92,16 @@ def square(tag, n, probes, acts, names):
     defw(f'{tag}back', f'enact({y}, enact({g(tag, 7, n)}, "inv"))', mul(V[y], inv(V[g(tag, 7, n)]))); scalar(f'{tag}back', probes)
 
 expect(J8, JC)
+def shape(J, n):   # symmetric, zero on the diagonal, nondegenerate over F2
+    rows = [[J[i] >> j & 1 for j in range(n)] for i in range(n)]
+    sym = all(rows[i][j] == rows[j][i] for i in range(n) for j in range(n)) and not any(rows[i][i] for i in range(n))
+    vs = list(J); rk = 0
+    for bit in range(n):
+        piv = next((v for v in vs if v >> bit & 1), None)
+        if piv is None: continue
+        vs = [v ^ piv if v >> bit & 1 else v for v in vs if v != piv]; rk += 1
+    return sym and rk == n
+expect((shape(J8, 8), shape(J6, 6)), (True, True))
 def project(B, t, x, y): return t ^ (x if B(t, y) else 0) ^ (y if B(t, x) else 0)
 RP8 = (project(Bf(J8), 35, 7, 39), 7 ^ 103)   # Report 20's (r, h): r = the witness 35 projected off (7, 39); h = x + z
 RP6 = (project(Bf(J6), 10, 7, 39), 7 ^ 55)
@@ -99,8 +112,9 @@ say(f'# DERIVATION step 36. Charts: J8 = {J8} and J6 = {J6} of Origin Report 57 
 say(f'# (checked by the emitter). Report 20\'s constructed silent second pair (r, h) (b2f02922): {RP8} at rank eight, {RP6} at')
 say('# rank six; silent to the start (7, 39) and one port with each later receipt, both by construction. The held pair R = (3, 35)')
 say('# of Report 58, an actual hit, reaches 1111 with (39, 103) by the own turn 3 by 35 and with (71, 7) by 35 by 3. With real')
-say('# turns (step 37) R\'s three charges are odd and its lifts invertible; (r, h) has 36 and 96 even: its route needs the phase')
-say('# i. PairFold\'s (1, 2), (4, 8): two ports, a bare port.')
+say('# turns (step 37) R\'s three charges are odd wherever R\'s own turn is live (32 of the 64 structures with the square\'s turns')
+say('# real); 96 = 32 + 64 is always even, so the silent pair\'s route needs the phase i. PairFold\'s (1, 2), (4, 8): two ports,')
+say('# a bare port. J6 rests on the literal: R\'s rank-six tables exclude every single symmetric change of it, not every chart.')
 say('model Square { case 1 }')
 say('read zero = [0]')
 say('# ==== rank eight (J8, four wires) ====')
@@ -124,7 +138,7 @@ defw('ad68', f'enact(at68, enact({g("a", 68, 8)}, "inv"))', mul(V['at68'], inv(V
 expect(other(r36, 'at68'), 1); expect(table('a103', 'a71', r36, 'at68'), (1, 1, 1, 1))
 for nm in (r36, 'at68'): claim(f'enact(enact({nm}, {nm}), "sign")', 1 if mul(V[nm], V[nm])[0] == 2 else 0)
 expect((mul(V[r36], V[r36])[0], mul(V['at68'], V['at68'])[0]), (0, 0))
-say('# with real turns (the declared charge: odd axis words) the three charges 36, 96, 68 are not all odd: 36 and 96 square to')
+say('# under the declared charge (odd axis words; one of the structures with real turns) the charges 36, 96, 68 are not all odd: 36 and 96 square to')
 say('# +1, 68 to -1; so no real own turn of (36, 96) is live with an invertible lift (RealTurns.lean own_turn_real)')
 for nm in (r36, r96, 'ag68'): claim(f'enact(enact({nm}, {nm}), "sign")', 1 if mul(V[nm], V[nm])[0] == 2 else 0)
 expect(tuple(mul(V[nm], V[nm])[0] for nm in (r36, r96, 'ag68')), (0, 0, 2))
@@ -158,6 +172,7 @@ RC = (g35, g3, 'at32', 'au32', 'ae5', 'a103', 'ag39', 'a71', 'a7b')
 for nm in RC: claim(f'enact(enact({nm}, {nm}), "sign")', 1 if mul(V[nm], V[nm])[0] == 2 else 0)
 expect(tuple(mul(V[nm], V[nm])[0] for nm in RC), (2,) * len(RC))
 g9 = g('a', 9, 8); claim(f'enact(enact({g9}, {g9}), "sign")', 0); expect(mul(V[g9], V[g9])[0], 0)
+expect(tuple(other(g9, f'ae{i}') for i in range(8)), tuple(B8(9, 1 << i) for i in range(8)))   # the control pinned to grade 9
 say('# ==== rank six (J6, three wires) ====')
 B6, m6, pr6 = chart('b', J6, 6)
 say('# the square 7, 39, 55, 23 by the residents 32, 16, 32, 16: each step a hit, back at 7; the residents are silent')
