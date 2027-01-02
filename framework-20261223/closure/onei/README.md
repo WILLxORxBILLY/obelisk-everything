@@ -12,6 +12,8 @@ Run 95 rests "four" on places that are *complete*. The Finster session has found
 
 ## The answer
 
+> **Run 97 (`../keep/README.md`) takes the one bit away.** The world need not have an i. Whoever keeps a made thing has one, and can not tell whether something far away is other to it.
+
 > **If each place keeps its i, whatever acts, then there is one i for the whole world.** [Lean: `one_i`]
 
 Nothing else has to be asked: no reading from place to place, no rule for links, and no agreement that somebody makes.

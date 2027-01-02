@@ -1,0 +1,71 @@
+# G25. The least world with records: a row a, b, m, c, d, and j beside the middle m. Three pairs: a b, the cell of the thing. c d, the cell of its record. m j, the cell of the judge. The judge keeps j.
+# 1 to 3: in each pair the two are other. 4, 5: the first two pairs are silent to each other. 6: j is silent to both of them.
+# 7, 8: m is other to the thing, [a, b], and to its record, [c, d]. With 3 that makes three sides: thing, record, and what the judge keeps share one open answer. 9: thing and record are silent to each other.
+# 10 to 19: beside j there are five things, each two other: a, b, u = a b c j, v = a b d j, w = a b c d j.
+# 20 to 22: u, v and w are silent to j, as a and b are (6). 23: the five and j together are nothing. So for this place j is the i.
+# 24: it is not so that j is silent to m. So for the whole world j is no i.
+model Six {
+  port [a, b, m, c, d, j]
+  compare = [[0,1,0,0,0,0], [1,0,1,0,0,0], [0,1,0,1,0,1], [0,0,1,0,1,0], [0,0,0,1,0,0], [0,0,1,0,0,0]]
+}
+case ca = [a]
+case cb = [b]
+case cm = [m]
+case cc = [c]
+case cd = [d]
+case cj = [j]
+case all = [a, b, m, c, d, j]
+case right = [c, d]
+case both = [a, b, c, d]
+read one = [0]
+read two = [0, 0]
+read four = [0, 0, 0, 0]
+read six = [0, 0, 0, 0, 0, 0]
+read d1 = other(compare(a, cb), [1])
+prove force(one, 0, d1, 0)
+read d2 = other(compare(c, cd), [1])
+prove force(one, 0, d2, 0)
+read d3 = other(compare(m, cj), [1])
+prove force(one, 0, d3, 0)
+read d4 = compare(a, right)
+prove force(two, 0, d4, 0)
+read d5 = compare(b, right)
+prove force(two, 0, d5, 0)
+read d6 = compare(j, both)
+prove force(four, 0, d6, 0)
+read d7 = other(other(compare(m, ca), compare(m, cb)), [1])
+prove force(one, 0, d7, 0)
+read d8 = other(other(compare(m, cc), compare(m, cd)), [1])
+prove force(one, 0, d8, 0)
+read d9 = other(compare(other(a, b), cc), compare(other(a, b), cd))
+prove force(one, 0, d9, 0)
+read d10 = other(compare(a, cb), [1])
+prove force(one, 0, d10, 0)
+read d11 = other(other(other(other(compare(a, ca), compare(a, cb)), compare(a, cc)), compare(a, cj)), [1])
+prove force(one, 0, d11, 0)
+read d12 = other(other(other(other(compare(a, ca), compare(a, cb)), compare(a, cd)), compare(a, cj)), [1])
+prove force(one, 0, d12, 0)
+read d13 = other(other(other(other(other(compare(a, ca), compare(a, cb)), compare(a, cc)), compare(a, cd)), compare(a, cj)), [1])
+prove force(one, 0, d13, 0)
+read d14 = other(other(other(other(compare(b, ca), compare(b, cb)), compare(b, cc)), compare(b, cj)), [1])
+prove force(one, 0, d14, 0)
+read d15 = other(other(other(other(compare(b, ca), compare(b, cb)), compare(b, cd)), compare(b, cj)), [1])
+prove force(one, 0, d15, 0)
+read d16 = other(other(other(other(other(compare(b, ca), compare(b, cb)), compare(b, cc)), compare(b, cd)), compare(b, cj)), [1])
+prove force(one, 0, d16, 0)
+read d17 = other(other(other(other(compare(other(other(other(a, b), c), j), ca), compare(other(other(other(a, b), c), j), cb)), compare(other(other(other(a, b), c), j), cd)), compare(other(other(other(a, b), c), j), cj)), [1])
+prove force(one, 0, d17, 0)
+read d18 = other(other(other(other(other(compare(other(other(other(a, b), c), j), ca), compare(other(other(other(a, b), c), j), cb)), compare(other(other(other(a, b), c), j), cc)), compare(other(other(other(a, b), c), j), cd)), compare(other(other(other(a, b), c), j), cj)), [1])
+prove force(one, 0, d18, 0)
+read d19 = other(other(other(other(other(compare(other(other(other(a, b), d), j), ca), compare(other(other(other(a, b), d), j), cb)), compare(other(other(other(a, b), d), j), cc)), compare(other(other(other(a, b), d), j), cd)), compare(other(other(other(a, b), d), j), cj)), [1])
+prove force(one, 0, d19, 0)
+read d20 = compare(other(other(other(a, b), c), j), cj)
+prove force(one, 0, d20, 0)
+read d21 = compare(other(other(other(a, b), d), j), cj)
+prove force(one, 0, d21, 0)
+read d22 = compare(other(other(other(other(a, b), c), d), j), cj)
+prove force(one, 0, d22, 0)
+read d23 = compare(other(other(other(other(other(j, a), b), other(other(other(a, b), c), j)), other(other(other(a, b), d), j)), other(other(other(other(a, b), c), d), j)), all)
+prove force(six, 0, d23, 0)
+read d24 = compare(j, cm)
+refute force(one, 0, d24, 0)
