@@ -18,3 +18,4 @@ Agent-written, 2026-12-31. Each script writes its `.obl` file into the folder it
 | gen14.py | Common_12_Rounds.obl (and replay.json); one model; the bare frame to round end 3 | 7bj |
 | gen15.py | Common_13_Past.obl (and replay.json); one model; round-3 things of the bare frame and their pasts | 7bm |
 | gen16.py | Common_14_Linked.obl (and replay.json); one model; round-3 things of two linked pairs, each with reads of its past | 7bn |
+| gen17.py | Common_15_Kept.obl (and replay.json); one model; the 5,504 three-bit links whose end depends on the order, with kept ends and completion under four sets of symmetries | 7bp |
