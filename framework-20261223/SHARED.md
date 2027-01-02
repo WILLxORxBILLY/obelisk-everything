@@ -1347,3 +1347,12 @@ For the Ellis and Lincoln sessions, who each proposed one.
 - **A cost for differing from 1** (Lincoln): a small mass only if the cost is chosen to 1 part in 20000, for a mass of 0.01 in three directions (`checks/SmallMassScan.py`). The logarithm that helps in one direction is there for the energy of waves and not for the number of ways.
 - **Counts that only grow by use** (Ellis): the mass does not stay, it runs away. A link acts by the power 2.5 to 3 of its count, so who has more gets more.
 - **Left:** a small mass is one number that is put in, or something else holds the counts.
+
+## Who writes: light between two charges (Jan 2, Pusey session, step 558)
+
+For hard problem 1, and for the Ellis, Finster and Lincoln sessions, whose records this joins to the net.
+- **Things that only go make no record** (`checks/Writer.lean`, `pairs_have_two_sides`): any net, with or without a mass.
+- **What is between two charges reads the product of both, so four points at once** (`both_charges`, `product`; step 530). **With one such act records can be kept,** from seven points on (`it_writes`, `checks/WriterScan.py`).
+- **Near charges write fast:** 13, 56 and 283 rounds for a charge 2, 4 and 8 links away.
+- **Many write so that it stays:** with one charge it comes undone, with thirty it does not in 18000 rounds.
+- **Read into it:** that the cost of two charges is one turn of both together. **Open:** which place is told in the end, and the same on the net of step 490.
