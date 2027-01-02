@@ -1,0 +1,6 @@
+# Discovery ledger
+
+1. **Failure of the shared-equation test.** A twelve-step calculation returned a false forced opening. A printed path alone did not establish the result because helper witnesses can use other moves. Extraction retained the ordinary reference at each helper and the independently chosen move. Rebuilding only 26 words directly suffices to check all obligations.
+2. **Counterexample to strengthening the interpretation.** The ordinary and helper moves at report prefix 32 need not coincide in the proof graph. The verifier's failure says nothing about implementing that policy with paired gates. This is an information constraint on the proof.
+3. **A specific repair.** Identical signed linear evaluation classes force parallel visible rays above the half threshold, before the adaptive free suffix. Node 290 shows a translation from an uncertified point to class zero. This gives a concrete obstruction to the same escape under the stronger rule. A global strengthened search was not used to establish either theorem.
+4. **Validation.** The direct table rebuild, independent Python checker, Lean components, original interpreter and altered claims were run. The negative result depends on the specified modular kernel and support screens. No external priority, full formalization or physical validation is asserted.

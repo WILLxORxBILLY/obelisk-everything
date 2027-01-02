@@ -1,0 +1,9 @@
+model Translate { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [22, 41, 73, 134, 97, 146, 148, 104] }
+read first = [0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]
+read second = [0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0]
+read live = [0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+read killed = [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0]
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read translated = other(other(first,second),live)
+read wrong = other(translated,killed)
+prove force(one,1,wrong,0)
