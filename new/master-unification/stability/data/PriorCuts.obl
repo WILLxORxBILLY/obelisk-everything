@@ -1,0 +1,36 @@
+model PriorCuts { case 16 }
+read zero = [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read c0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read c1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read c2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read c3 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read v0 = other(c0,c0)
+read v1 = c0
+read v2 = c1
+read v3 = other(c0,c1)
+read v4 = c2
+read v5 = other(c0,c2)
+read v6 = other(c1,c2)
+read v7 = other(other(c0,c1),c2)
+read v8 = c3
+read v9 = other(c0,c3)
+read v10 = other(c1,c3)
+read v11 = other(other(c0,c1),c3)
+read v12 = other(c2,c3)
+read v13 = other(other(c0,c2),c3)
+read v14 = other(other(c1,c2),c3)
+read v15 = other(other(other(c0,c1),c2),c3)
+refute covers([v0,v5,v2,v7],zero)
+refute covers([v0,v9,v2,v11],zero)
+refute covers([v0,v4,v2,v6],zero)
+refute covers([v0,v8,v2,v10],zero)
+refute covers([v0,v13,v2,v15],zero)
+refute covers([v0,v1,v2,v3],zero)
+refute covers([v0,v4,v5,v13],zero)
+refute covers([v0,v4,v5,v13],zero)
+refute covers([v0,v5,v6,v15],zero)
+refute covers([v0,v9,v6,v3],zero)
+refute covers([v0,v4,v7,v15],zero)
+refute covers([v0,v8,v7,v3],zero)
+refute covers([v0,v13,v6,v7],zero)
+refute covers([v0,v1,v6,v11],zero)

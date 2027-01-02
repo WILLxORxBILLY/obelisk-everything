@@ -1,0 +1,62 @@
+model Choice1 { case 8 }
+read f1 = [0,1,0,1,0,1,0,1]
+read f2 = [0,0,1,1,0,0,1,1]
+read f4 = [0,0,0,0,1,1,1,1]
+read f3 = change(f1,f2)
+read u0 = f2
+read t0 = [0,0,1,1,0,0,1,1]
+prove covers(u0,t0)
+read u1 = f4
+read t1 = [0,0,0,0,1,1,1,1]
+prove covers(u1,t1)
+read u2 = other(other(f1,f2),f3)
+read t2 = [0,1,1,1,0,1,1,1]
+prove covers(u2,t2)
+read u3 = f3
+read t3 = [0,0,0,1,0,0,0,1]
+prove covers(u3,t3)
+read p1 = u0
+prove force(p1,0,p1,0)
+prove force(p1,1,p1,1)
+read p2 = u1
+prove force(p2,0,p2,0)
+prove force(p2,1,p2,1)
+read p3 = other(u0,u1)
+prove force(p3,0,p3,0)
+prove force(p3,1,p3,1)
+read p4 = u2
+prove force(p4,0,p4,0)
+prove force(p4,1,p4,1)
+read p5 = other(u0,u2)
+prove force(p5,0,p5,0)
+prove force(p5,1,p5,1)
+read p6 = other(u1,u2)
+prove force(p6,0,p6,0)
+prove force(p6,1,p6,1)
+read p7 = other(other(u0,u1),u2)
+prove force(p7,0,p7,0)
+prove force(p7,1,p7,1)
+read p8 = u3
+prove force(p8,0,p8,0)
+prove force(p8,1,p8,1)
+read p9 = other(u0,u3)
+prove force(p9,0,p9,0)
+prove force(p9,1,p9,1)
+read p10 = other(u1,u3)
+prove force(p10,0,p10,0)
+prove force(p10,1,p10,1)
+read p11 = other(other(u0,u1),u3)
+prove force(p11,0,p11,0)
+prove force(p11,1,p11,1)
+read p12 = other(u2,u3)
+prove force(p12,0,p12,0)
+prove force(p12,1,p12,1)
+read p13 = other(other(u0,u2),u3)
+prove force(p13,0,p13,0)
+prove force(p13,1,p13,1)
+read p14 = other(other(u1,u2),u3)
+prove force(p14,0,p14,0)
+prove force(p14,1,p14,1)
+read p15 = other(other(other(u0,u1),u2),u3)
+prove force(p15,0,p15,0)
+prove force(p15,1,p15,1)

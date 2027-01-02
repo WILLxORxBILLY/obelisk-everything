@@ -1,0 +1,28 @@
+model Guard { case 16 }
+read x0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read x1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read x2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read x3 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read z0 = change(x0,x2)
+prove force(z0,1,x0,1)
+read z1 = change(x0,x3)
+prove force(z1,1,x0,1)
+read z2 = change(x1,x2)
+prove force(z2,1,x1,1)
+read z3 = change(x1,x3)
+prove force(z3,1,x1,1)
+read p1 = x0
+read p2 = x1
+read p3 = other(x0,x1)
+read p4 = x2
+read p5 = other(x0,x2)
+read p6 = other(x1,x2)
+read p7 = other(other(x0,x1),x2)
+read p8 = x3
+read p9 = other(x0,x3)
+read p10 = other(x1,x3)
+read p11 = other(other(x0,x1),x3)
+read p12 = other(x2,x3)
+read p13 = other(other(x0,x2),x3)
+read p14 = other(other(x1,x2),x3)
+read p15 = other(other(other(x0,x1),x2),x3)

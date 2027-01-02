@@ -1,0 +1,18 @@
+{
+ "nodes":[
+ {"id":"x-cal-mean","title":"Private group average","statement":"Three private bits suffice and are necessary to decorrelate arbitrary row tags from the live ray within each balanced group while preserving a uniform carrier.","source":"README.md","status":"Written and native checks"},
+ {"id":"x-cal-pair","title":"Two-emission pairing","statement":"Every balanced label cut admits a crossing matching using at most three single-grade addresses. Some cuts require three.","source":"README.md","status":"Finite proof and native witnesses"},
+ {"id":"x-cal-spare","title":"A single anomalous row","statement":"An unmasked exception can preserve a sector while passing all 26 mean-tag comparisons with probability above 0.18.","source":"README.md","status":"Written and exact checks"},
+ {"id":"x-cal-margin","title":"Sharp 73-test margin","statement":"The 47 plus 26 all-pass 5 percent confidence region guarantees a score margin above 0.00053375158964 but below 0.00053375158965 at its infimum.","source":"README.md","status":"Written and Lean components"},
+ {"id":"x-cal-noisy","title":"Noisy paired calibration","statement":"At additive inflation 0.001 on both arms, 71 clean passes and 35 pairs are individually minimal for a 0.02 margin at five percent under the all-pass rule.","source":"README.md","status":"Written and Lean components"},
+ {"id":"x-cal-tolerant","title":"One miss on each arm","statement":"For the same margin, inflation and risk, a split of 113 clean trials and 56 pairs uniquely minimizes total attempts allowing one failure per arm.","source":"README.md","status":"Written and Lean components"}
+ ],
+ "edges":[
+ {"from":"ix-certify","to":"x-cal-margin","type":"construction","claim":"Invert the sharp joint all-pass envelope."},
+ {"from":"x-cal-spare","to":"x-cal-mean","type":"construction","claim":"Reassign the ray privately after the tag is formed."},
+ {"from":"x-cal-mean","to":"x-cal-pair","type":"construction","claim":"Sample both class means uniformly."},
+ {"from":"x-cal-pair","to":"x-cal-margin","type":"construction","claim":"A tested cross-class product controls root fidelity."},
+ {"from":"x-cal-margin","to":"x-cal-noisy","type":"resource","claim":"Charge pass inflation on both arms."},
+ {"from":"x-cal-noisy","to":"x-cal-tolerant","type":"resource","claim":"Trade extra trials for missed successes."}
+ ]
+}

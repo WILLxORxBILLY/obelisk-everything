@@ -1,0 +1,44 @@
+# Protecting the score when one private parity returns
+
+[Native search](native.py) · [All productions](data/guard.json) · [Positive program](data/Guard.obl) · [Adverse controls](logs/native.log) · [Numerical bounds](rate.py)
+
+## 1. A different service menu
+
+If tag calibration is unavailable, add a private intervention. After the raw terminal label Y has emitted its tag, translate its ray by T(X) on the four-bit address space using an independent four-bit seed X. The processor can consume the entire fresh raw tag, even an orthogonal copy, **and one arbitrary linear parity of X**. The parity direction may be chosen by an adversary before the current raw label and seed. Hold that direction fixed for the call independently of their values, the input memory and spectator. No other seed information, pulse choice, control record, side system or later copy may return. The output label I=Y xor T(X) reaches the same fixed U. The processor acts only on E and the program before U. Require conditional identity defect ≤ε on E for each raw label and released parity value. The measured quantity is still the tracial-input **clean score of U**, h>15/16. Each branch below averages all other private data. The claim even permits analysis conditional on a prescribed parity value, since it is independent of incoming data.
+
+For this menu the tag alphabet, tag overlap, and number of distinct tag states can be completely unknown. Define the VIII constant
+
+    Δ=16h−15,    g=(Δ/16)(1−2(1−Δ)/16)²,
+    κ²=(1+ε)(1−3g/4).
+
+**Theorem.** With the four-product program derived below, κ<1 guarantees complete mixing. After t actual calls the half diamond error is at most min(1,16κ^t) to stationary replacement for fixed operations, or to the output on a prescribed initial comparison state for an externally fixed sequence. A stationary output need not be tracial. This sufficient rate is for a physically modified service. It does not certify a device run without the extra pulses. No claim that the sufficient balance range is optimal is made.
+
+## 2. Native derivation and minimality
+
+Use [§4.1 and the original production register](../native/README.md). Begin with the actual positive E/U charges. Reissue VIII's moving comparison cycle and IX's pushed terminal profiles. The Rust returns yield ten common single squared-grade shifts. The group law for compositions on these measured branches is otherness, since the only residual ray phase cancels. Reissue [the peer cut](data/MemoryCut.obl) and the occurrence obstruction. The physical permission to run the next command is separate.
+
+**Cases and target.** For any retained parity and value, the admitted seed rows are that fiber. For a possible linear comparison a of the output address, ask whether a vanishes on every within-fiber difference of shifts. A nonzero such a means the shift comparison is fixed given the returned bit on that fiber. Test the zero question on all 16 character addresses by comparing to each relative shift. On the [three-sign predecessor](data/Prior.obl) the historical interpreter returns a least twin on **all 14** fibers. For example the first fiber misses character 5. No map of three fair bits can cover in every fiber, since four surviving rows span affinely at most three directions. Coverage here asks for protection on every conditional slice. Failure of one slice alone need not prevent mixing after averaging many different slices.
+
+**Minimum repair.** With four signs x₀,…,x₃ (low bit first), issue all four [cross products](data/Products.obl) of the first and last pair by change. Search affine additions to these products using the actual comparison rows returned by the reader, with zero offset. For each nonzero target character a let W_a(u) be the sum over all sixteen seeds of (−1) to the power a·T(x) xor u·x. The largest absolute conditional sum on the two slices of nonzero u is (|W_a(0)|+|W_a(u)|)/2. Of the 65,536 linear additions, 3,648 attain at most four everywhere. The first has code 1567 and gives, in seed order,
+
+    0  15  1  14  6  8  3  13  0  13  9  4  6  10  11  7.
+
+Issue that map in [native syntax](data/Guard.obl). The 450 joint force tests find both values for **every** nontrivial character on every slice. [Relative covers](data/GuardCuts.obl) confirm all thirty and [deleting](data/Drop0.obl) any product loses coverage. To prove the general product lower bound, express each address coordinate as an affine form in the input bits and the outputs of the distinct change nodes. This remains valid for nested products with free otherness and constants. With fewer than four paid nodes some nonzero output question cancels them all. Its remaining affine part is fixed by a permitted parity, or is already constant. For this particular failure both slices reveal the same character and a full raw copy permits the [disconnected attack](../returning/KICKS.md#2-sharp-universal-criterion-with-a-clean-score). Nonlinear dispatch outside this circuit is charged separately.
+
+Every conditional sum is even. In one slice with counts n_i the sum of squares of its sixteen Walsh sums equals 16 Σ n_i²≥128 by character orthogonality. If all nonconstant sums were below four in magnitude, the sum would be at most 64+15·4=124. Thus 4/8 is the optimal worst conditional coefficient with the minimum four fair signs. This is a minimax statement for the conditional Fourier statistic.
+
+**Actuation.** Require exactly two squared-grade actions in every branch. The returned stocks contain six grades 10, 3, 19, 138, 62, 61 whose individual shifts are 2,3,4,6,12,15. Their fifteen unordered pair differences are all different and nonzero. Repetition gives zero. The [E](data/AddressE.obl) and [U](data/AddressU.obl) programs reconstruct every command from this stock. Five actors permit at most eleven differences including zero, short of the selected map's thirteen shifts. This six-actor minimum is for the selected map and fixed two-action menu. The count 15=2⁴−1 is attained here as a difference cover. It is not an entropy convention.
+
+## 3. Why this survives coherent tag processing
+
+Condition on any permitted parity slice. The semantically fresh four signs are obtained as the middle four of [twelve actual reads](../reset/YIELD.md), independent of the final four and incoming memory. I is uniform. For a unit traceless Hilbert–Schmidt input X₀ let Z_y=F_y(X₀) with F_y the effective channel obtained by consuming the fresh tag and the fixed public parity. No measurement of the tag is required. The conditional block input to U at i is Y_i=Σ_t ν(t)Z_{i xor t}, where ν is the shift law on this slice. Thus convolution, not discrimination of quantum programs, controls the distinction.
+
+For each channel, ‖F_y‖₂→₂²≤‖F_y(I)‖∞≤1+ε. Indeed a Kraus row V gives F(X)=V diag(X,…,X)V†. Bound V†V by ‖VV†‖∞ and take the trace of F(X)†F(X), using trace preservation. Consequently the mean Z has norm b and mean squared residual at most 1+ε−b². Walsh diagonalization gives the same mean for Y and residual at most (1+ε−b²)/4. Use [IX's adjoint split](../returning/KICKS.md#2-sharp-universal-criterion-with-a-clean-score). On a unit traceless output observable the constant-label component has length a≤√(1−g) by [VIII](../reset/MIXING.md), and the orthogonal component has length √(1−a²). Pairing and Cauchy–Schwarz bound the response by
+
+    a b + √(1−a²) √(1+ε−b²)/2 ≤ √[(1+ε)(1−3g/4)].
+
+Trace preservation suffices for iteration. On a pure input with a spectator of Schmidt rank ≤16, subtract the comparison product with the same spectator marginal. This difference has zero hidden partial trace and Hilbert–Schmidt norm ≤2. Its norm falls by κ^t, and trace norm costs a factor at most 16. Convexity gives the complete estimate. This proof does not assume balance of the stationary state.
+
+## 4. Prices and a hard limit
+
+Twelve detector calls and 77 positive period turns supply the independent private register and tracial carrier in the VIII menu. Four positive pulses implement the two squared actions. Add one D, one U, private dispatch, timing isolation, parity extraction and cleanup per use. No phase claim on superposed branches is inferred. The addresses permit reversal up to phase on a measured branch, but returning the whole address defeats the contract. A classical bit that can reveal an **arbitrary nonlinear function** of the seed can disclose a·T(X) for a chosen nonzero a. Combined with a complete raw label it gives the corresponding output bit exactly, defeating any translation-only scheme in this model. The four-product result concerns a parity of the seed before nonlinear computation. The finite host search is exponential in the number of available Boolean coefficients. The checks consume native values and test every opposite polarity. No unrestricted computational complexity separation follows.

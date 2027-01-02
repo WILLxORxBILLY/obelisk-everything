@@ -1,0 +1,71 @@
+{
+  "nodes": [
+    {
+      "id": "x-sharp-threshold",
+      "title": "Defect phase diagram",
+      "statement": "At d=16 under fresh equal-size two-tag groups, h>15/16 and per-tag identity defect ε, the sharp root fidelity threshold is b=[7+ε+2(1−ε)√(h(1−h))]/8 for ε<1/5, then max(b,√(2/3+ε)) for 1/5≤ε<1/4. At ε≥1/4 no threshold suffices.",
+      "source": "README.md",
+      "status": "Written proof with selected native, exact and Lean checks."
+    },
+    {
+      "id": "x-sharp-slow",
+      "title": "An exact slow population mode",
+      "statement": "A two-plane program with overlap b+δ has sector eigenvalue 1−4δ²/[(1−ε)cos²(γ+α)] for cos²α=h, α≤γ≤π/4 and overlap [7+ε+(1−ε)sin(2γ)]/8.",
+      "source": "README.md",
+      "status": "Written proof with selected native, exact and Lean checks."
+    },
+    {
+      "id": "x-sharp-transient",
+      "title": "Four transient levels",
+      "statement": "For 1/5≤ε<1/4 two protected rank-six sectors with swapped ranks 5,6 preserve a bit forever at h=1 and root fidelity √(2/3+ε).",
+      "source": "README.md",
+      "status": "Written proof with selected native, exact and Lean checks."
+    },
+    {
+      "id": "x-sharp-perfect",
+      "title": "Perfect-score failure at one quarter",
+      "statement": "Two rank-five protected sectors permit nonmixing at h=f=1 with identity defect 1/4. Smaller tolerances force mixing with both scores perfect.",
+      "source": "README.md",
+      "status": "Written proof with selected native, exact and Lean checks."
+    },
+    {
+      "id": "x-sharp-robust",
+      "title": "Quantitative coverage through both balance transitions",
+      "statement": "In the entire forced region, the retained spectral subspace test bounds eleven-call trace contraction on Hermitian differences by 1−t⁹⁶/2²⁴¹ for the stated positive margin t.",
+      "source": "ROBUST.md",
+      "status": "Written proof and selected exact and Lean arithmetic checks."
+    }
+  ],
+  "edges": [
+    {
+      "from": "ix-angle",
+      "to": "x-sharp-threshold",
+      "type": "shared-lemma",
+      "claim": "Retain the clean rank bound even when intermediate supports have unequal ranks."
+    },
+    {
+      "from": "x-sharp-slow",
+      "to": "x-sharp-threshold",
+      "type": "obstruction",
+      "claim": "At zero angular mismatch two complementary eights retain the hidden bit."
+    },
+    {
+      "from": "x-sharp-transient",
+      "to": "x-sharp-threshold",
+      "type": "obstruction",
+      "claim": "Four transient axes pay the spare capacity at defect one fifth."
+    },
+    {
+      "from": "x-sharp-perfect",
+      "to": "x-sharp-threshold",
+      "type": "obstruction",
+      "claim": "Two rank-five sectors defeat even identical tags at the final boundary."
+    },
+    {
+      "from": "x-sharp-threshold",
+      "to": "x-sharp-robust",
+      "type": "construction",
+      "claim": "Replace each exact occupied subspace by a retained spectral subspace and bound leakage for eleven completed contacts."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+model AddressU { case 16 }
+read a0p0 = [0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1]
+read a1p0 = [0,0,1,0,0,0,1,1,0,1,1,0,0,0,1,0]
+read emit0 = other(a0p0,a1p0)
+read req0 = [0,1,1,0,0,0,1,1,0,1,1,0,0,0,1,1]
+refute covers(emit0,req0)
+read a0p1 = [1,1,1,1,1,0,0,1,1,1,1,1,1,1,0,1]
+read a1p1 = [1,0,1,0,0,0,1,1,1,1,1,1,0,0,1,0]
+read emit1 = other(a0p1,a1p1)
+read req1 = [0,1,0,1,1,0,1,0,0,0,0,0,1,1,1,1]
+refute covers(emit1,req1)
+read a0p2 = [0,0,0,0,0,1,1,0,0,0,1,0,0,1,1,0]
+read a1p2 = [0,1,0,1,1,1,1,1,0,1,1,1,1,1,1,1]
+read emit2 = other(a0p2,a1p2)
+read req2 = [0,1,0,1,1,0,0,1,0,1,0,1,1,0,0,1]
+refute covers(emit2,req2)
+read a0p3 = [0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0]
+read a1p3 = [0,1,0,1,0,1,1,1,0,1,1,0,0,1,1,0]
+read emit3 = other(a0p3,a1p3)
+read req3 = [0,1,0,1,0,1,0,1,0,1,1,0,0,1,1,0]
+refute covers(emit3,req3)
