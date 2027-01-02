@@ -1,0 +1,11 @@
+# IX · Sibling handoff
+
+Read [the theorem](THEOREM.md) and [build limits](BUILD.md). VIII stays intact. This is a change of physical carrier, with the delayed XY,T answer interface preserved at marked positions. 372f6e92 carries the first exact result. 2dd18a6f adds STEP/DXF, contact checks and drift stops. The final increment adds the writer-absent comparison, idempotence obstruction, reception test, atlas and replay.
+
+* E=(0,0,0), Pₙ=(n,1,0), Fₙᵈ=(n,n⊕d,1) in N,R,B order. The pending quantities do not encode a later target. A normal running reset is internal. ON, OR, OB, NR, NB, RB, OB, NR give decimal E 0, P₀ 170, P₁ 51, F₀⁰ 116, F₀¹ 222, F₁⁰ 71, F₁¹ 237. Never reuse the VII/VIII bit layout directly. Reader substitution protection is distinct from stored-cell repair.
+* More than half of all relative binary records force every graph cut to occur. Pair observations then cost v(τ+1) for correction of τ and rejection of τ+1. In IX there are six labeled optimum graphs. No classical metric, drive or phase is derived at the primitive layer.
+* In the HOLD experiment the writer can be removed. Opposite initial N gives complementary future D on the same target stream. Loading once per lap needs stricter N drift than loading once per sector. Without refresh, only finite retention with a total error bound is claimed. The identical-component lap map is idempotent for each fixed material slider under the stated min/max model. Alternation of arms at a stationary station is a different observable.
+* The apparatus is unbuilt. Use [receipt.py](receipt.py) for port intake only. First falsifiers are missed approach, bearing/beam runout, pin rebound, force overrun, creep and window ambiguity. Do not import simulated contact records as measured data. Energy source, direction, stationary guide settings, marks, preload, support, retention and qualification are supplied.
+* The next precise boundary is a directed mechanical relation that reverses the order on a stored coordinate, or couples carriers, under continued one-direction power. A relabeling of the measurement frame cannot demonstrate a physical change of the marker.
+
+Branch research/multiscale-geometry-learning-d92abba-6668. No changes to main, consolidated, earlier installments, imports or archived executables.

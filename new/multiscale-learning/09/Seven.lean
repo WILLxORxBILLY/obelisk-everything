@@ -200,3 +200,36 @@ theorem margin (x y : Int) (hx : -150 ≤ x ∧ x ≤ 150) (hy : -150 ≤ y ∧ 
 #print axioms idle
 #print axioms margin
 end Limits
+
+namespace Reuse
+def constrain (a b z : Int) := min b (max a z)
+
+theorem addFloor (a b c z : Int) :
+    max c (constrain a b z) = constrain (max c a) (max c b) z := by
+  unfold constrain
+  omega
+
+theorem addCeiling (a b c z : Int) :
+    min c (constrain a b z) = constrain (min c a) (min c b) z := by
+  unfold constrain
+  omega
+
+theorem fixedLap (a b z : Int) :
+    constrain a b (constrain a b z) = constrain a b z := by
+  unfold constrain
+  omega
+
+theorem intervention (x y t : Bool) :
+    (((x && y) ^^ t) ^^ t) = (x && y) ∧
+    ((false ^^ t) ≠ (true ^^ t)) := by decide +revert
+
+theorem carryBudget (count drift : Nat) (h : count ≤ 12) (g : drift ≤ 65) :
+    420 + count * drift ≤ 1200 := by
+  have w := Nat.mul_le_mul h g
+  omega
+#print axioms addFloor
+#print axioms addCeiling
+#print axioms fixedLap
+#print axioms intervention
+#print axioms carryBudget
+end Reuse

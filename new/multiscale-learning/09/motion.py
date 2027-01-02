@@ -71,9 +71,10 @@ def execute():
             gaps.append(max(s.distance(zeros)-c-8,c-max(math.hypot(*v) for v in s.exterior.coords))-1.4-2.49)
     assert min(gaps)>8 and all(routes[k]==v[0] for k,v in specs.items())
     # Nominal panel snapshots and two independently varied guide errors per physical piece.
-    def run(x,y,t,start,bias):
+    def run(x,y,t,start,bias,erase=True):
         n,r=start
-        selected={'zeroN','zeroR','pending'}
+        selected={'zeroR','pending'}
+        if erase:selected.add('zeroN')
         if y:selected.add('pair')
         if not t:selected.add('target')
         pins={108:0,202:1}
@@ -89,7 +90,10 @@ def execute():
             out=sign*np.maximum.accumulate(np.r_[sign*v,sign*(profile+err)])[1:]
             values[ix,col]=out
             values[ix[-1]+1:,col]=out[-1]
-        for pos,b,m in [(21,0,0),(51,0,2+x*y),(82,1,4+x*y+2*t)]:
+        expected=x*y if erase else max(int(n>=4),x*y)
+        check=[(51,0,2+expected),(82,1,4+expected+2*t)]
+        if erase:check.append((21,0,0))
+        for pos,b,m in check:
             u,v=values[pos*40];marks=[0,u,v,8*b]
             assert max(abs(u-8*(m&1)),abs(v-8*((m>>1)&1)))<=1.001,(k,pos,u,v,x,y,t,bias)
             w=sum(int(abs(marks[i]-marks[j])>4)<<l for l,(i,j) in enumerate([(0,1),(0,2),(0,3),(1,2),(1,3),(2,3),(0,3),(1,2)]))
@@ -119,6 +123,32 @@ def execute():
             history.add((x,y,t))
         assert np.max(np.abs(start-[8*i,0]))<.03
     assert len(history)==8
+    # Keep only one N-reset and one pair guide. Later sectors use the same product.
+    repeated={}
+    for x,y in itertools.product(range(2),repeat=2):
+        start=[8,0]
+        rows=[]
+        for j in range(8):
+            writer=j%4==0
+            v=run(x,y if writer else 0,j%2,start,[0]*5,writer)
+            n,r=(v[82*40]>4).astype(int).tolist()
+            rows.append([n,n^r,r])
+            assert n==x*y and r==j%2
+            start=v[-1]
+        repeated[str(x)+str(y)]=rows
+    assert repeated['10'][1]!=repeated['11'][1]
+    # Same guide layout and same pins after loading, no N contacts during observation.
+    carried={}
+    for seed in [0,1]:
+        start=[8*seed,0]
+        carried[seed]=[]
+        for j in range(8):
+            v=run(0,0,j%2,start,[0]*5,False)
+            n,r=(v[82*40]>4).astype(int).tolist()
+            assert n==seed
+            carried[seed].append(n^r)
+            start=v[-1]
+    Path('reuse.json').write_text(json.dumps(dict(repeated=repeated,carried=carried),indent=1)+'\n')
     # Explicit load budget, not a material rating. Newton, meter, kg, second.
     s=.8;mu=.2;side=.18
     ratio=(s+mu)/(1-s*mu)
