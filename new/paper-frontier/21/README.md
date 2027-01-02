@@ -1,6 +1,6 @@
 # 21 · One column, many cuts
 
-[Offline 3D atlas](atlas.html) · [Nine-wire CAD](Carrier.step) · [Previous checkpoint](../20/README.md) · [Branch pins](upstream.txt) · [Full replay](verify.sh)
+[16-page report](Notes.pdf) · [Offline 3D atlas](atlas.html) · [Nine-wire CAD](Carrier.step) · [Previous checkpoint](../20/README.md) · [Branch pins](upstream.txt) · [Full replay](verify.sh)
 
 **The error is smaller than every fixed superlinear power.** For even dimension in the independent normalized total-call model,
 $$
@@ -48,7 +48,7 @@ export NODE_PATH="$PWD/node_modules"
 ./verify.sh
 ~~~
 
-LARGE=0 skips the large enumerations. The full script regenerates all layer logs. The five-column stress test is explicitly capped at depth 55. The fold search reached 561,612,521 states and was stopped after that recorded layer. The exact four-column searches and the constrained five-column proof terminate exhaustively. The print script uses Inkscape, Pandoc, XeLaTeX, Liberation and DejaVu fonts.
+LARGE=0 skips the large enumerations. The full script regenerates all layer logs. The five-column stress test is explicitly capped at depth 55. The fold search reached 561,612,521 states and was stopped after that recorded layer. The exact four-column searches and the constrained five-column proof terminate exhaustively. The [print script](print.py) uses Inkscape, Pandoc, XeLaTeX, Liberation and DejaVu fonts.
 
 ## Open problems in order
 
