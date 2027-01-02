@@ -861,7 +861,12 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   Σ p(u) s(v) d(u, v), zero for every antisymmetric d just when s is p over its sum. It also settles run 88's open case: a
   layer of time is made by itself, so `Room.while_there_is_room` is the theorem that counts, and the supplied line "makers
   from outside bring only small news" can go once 390 is out. Ellis keeps the price, gravity with the mean of what is made,
-  beside the result: the same fork as hard problem 1, all of it with shares or one of it with a pick.
+  beside the result: the same fork as hard problem 1, all of it with shares or one of it with a pick. *Lincoln corrects my
+  inference* (Page and Geilker, Phys. Rev. Lett. 47, 979, 1981, citation confirmed): they rule out only one geometry following
+  the mean over all branches. So the fork has three ways: make all with one geometry (ruled out); make all with each branch
+  pulling only where it is (not ruled out; needs the news of a pull to keep to its branch, which step 374's "on its own
+  link" or the own-past reader might give); or pick one, a name or a coin, with the coin's weights equal within orbits and,
+  by 390, the weights that pull. Which of the last two holds is open.
 - *Open:* why four directions (run 89 squeezed it for a start of links; run 90 shows our start is not one, so four is the
   least number in which lengths tell something of their own, not forced; step 378: 10 = 10 marks four and does not force
   it); what a mass is (step 374, landed); the strength, as above; what makes the first pair silent (Ellis, next).
