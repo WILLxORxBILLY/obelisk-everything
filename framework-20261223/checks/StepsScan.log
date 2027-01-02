@@ -1,0 +1,16 @@
+1. the round turns the points by (1 + A) / (1 - A), and its number is det(1 + A) : 32 of 32
+2. (2, 2) : choices 2 , greatest number 9 next 5 , choices with the greatest 1 , signs of its squares {-1}
+2. (2, 3) : choices 4 , greatest number 32 next 20 , choices with the greatest 1 , signs of its squares {-1}
+2. (3, 3) : choices 16 , greatest number 225 next 161 , choices with the greatest 1 , signs of its squares {-1}
+2. (3, 4) : choices 64 , greatest number 1805 next 1417 , choices with the greatest 1 , signs of its squares {-1}
+2. (2, 2, 2) : choices 32 , greatest number 256 next 144 , choices with the greatest 1 , signs of its squares {-1}
+2. (2, 2, 3) : choices 512 , greatest number 5625 next 3481 , choices with the greatest 1 , signs of its squares {-1}
+3. (4, 4) : climbs 12 , better than -1 on each square 0 , the same 10 ; one link turned keeps between 0.566 and 0.754 in each round
+3. (5, 5) : climbs 4 , better than -1 on each square 0 , the same 1 ; one link turned keeps between 0.567 and 0.741 in each round
+3. (3, 3, 3) : climbs 6 , better than -1 on each square 0 , the same 1 ; one link turned keeps between 0.582 and 0.616 in each round
+3. (4, 4, 4) : climbs 2 , better than -1 on each square 0 , the same 0 ; one link turned keeps between 0.566 and 0.674 in each round
+4. (6, 6) : A twice, all that is on the slant, best signs 0 , all alike 200 , random 120
+4. (4, 4, 4) : A twice, all that is on the slant, best signs 0 , all alike 864 , random 424
+5. links in one round, by direction : best signs {(1, 0): [4.0], (1, 1): [4.0], (1, -1): [4.0], (3, 4): [4.0]} ; all alike {(1, 0): [4.0], (1, 1): [0.0, 5.657], (1, -1): [0.0, 5.657], (3, 4): [0.8, 5.6]}
+5. links in one round, by direction : best signs {(1, 0, 0): [4.0], (1, 1, 0): [4.0], (1, -1, 0): [4.0], (1, 1, 1): [4.0], (1, 2, 2): [4.0]} ; all alike {(1, 0, 0): [4.0], (1, 1, 0): [0.0, 5.657], (1, -1, 0): [0.0, 5.657], (1, 1, 1): [2.309, 6.928], (1, 2, 2): [1.333, 4.0, 6.667]}
+5. three directions, 4000 waves of any length : all turn by 2 arctan(2 sqrt(sum of sin^2)), and the greatest speed is below 4 : True 3.83

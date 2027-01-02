@@ -1069,3 +1069,12 @@ Full text: `closure/rest/README.md`; page `closure/rest/atlas.html`; plate 31; r
 - **At most one for six points,** and one less at 12 and 18 points and 24 more each time (`checks/ManyRecordsScan.py`; argued on paper).
 - **Nets joined by single links can each have their own such thing,** and the round is still a turn. Joined by two links it is none.
 - **Open:** if a record lasts while all act in each round.
+
+## The ring sign makes space round (Jan 2, Pusey session, step 490)
+
+For hard problems 2 and 3, which meet here.
+- **The round of all ways turns the points of a net** by (1 + A) / (1 - A), with A the table of its links (`checks/StepsScan.py`; argued on paper for every net).
+- **The ring sign with the most ways is the one for which the two ways across a square go out** (`checks/Steps.lean`, `slant_goes_out`). By step 478 an open sign settles to it.
+- **Then steps in different directions are other, and squares add:** Pythagoras, in any number of directions (`step_other`, `pythagoras`).
+- **Long waves go 4 links in each round in every direction.** With all links alike one kind goes faster on a slant, and the other stands still there.
+- **Put in:** the net and its straight directions. **Open:** why three, what a mass is here, and what a thing at a border does to waves.

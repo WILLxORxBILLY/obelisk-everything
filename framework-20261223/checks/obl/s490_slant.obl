@@ -1,0 +1,21 @@
+# Step 490. A square of four links, a, b, c, d, between the points 1, 2, 3, 4: a is 1-2, b is 2-3, c is 3-4, d is 4-1. One more link goes out at each point: e at 1, f at 2, g at 3, h at 4.
+# There are two ways from 1 to the point across, 3: by a and b, and by d and c. What the two make has one meaning. It is a link on the slant, from 1 to 3. Which of its two signs each way makes is no matter of meaning: that is the ring sign, and Steps.lean has it.
+model Square {
+  port [a, b, c, d, e, f, g, h]
+  compare = [[0, 1, 0, 1, 1, 1, 0, 0], [1, 0, 1, 0, 0, 1, 1, 0], [0, 1, 0, 1, 0, 0, 1, 1], [1, 0, 1, 0, 1, 0, 0, 1], [1, 0, 0, 1, 0, 0, 0, 0], [1, 1, 0, 0, 0, 0, 0, 0], [0, 1, 1, 0, 0, 0, 0, 0], [0, 0, 1, 1, 0, 0, 0, 0]]
+}
+case links = [a, b, c, d, e, f, g, h]
+read one = compare(turn(b, a), links)
+read two = compare(turn(c, d), links)
+prove force(one, 1, two, 1)
+prove force(two, 1, one, 1)
+prove force(one, 0, two, 0)
+prove force(two, 0, one, 0)
+# it is a thing of its own: the links out at 1 and 3 meet it, those at 2 and 4 do not, and neither way is silent
+read met = [compare(turn(b, a), e), compare(turn(b, a), g), compare(turn(c, d), e), compare(turn(c, d), g)]
+read yes = [1, 1, 1, 1]
+prove force(met, 1, yes, 1)
+prove force(yes, 1, met, 1)
+read not_met = [compare(turn(b, a), f), compare(turn(b, a), h), compare(turn(c, d), f), compare(turn(c, d), h)]
+read no = [0, 0, 0, 0]
+prove force(no, 0, not_met, 0)
