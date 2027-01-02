@@ -1,0 +1,93 @@
+model Test { port [p0,p1,p2,p3,p4,p5,p6,p7]
+compare = [8,16,128,33,130,72,160,84] }
+read zero = [0]
+case a0_0 = [p1]
+read pulse0_0 = compare(p0,a0_0)
+case a0_1 = [other(other(p0,p1),p3)]
+read pulse0_1 = compare(other(other(p0,p1),p2),a0_1)
+case a0_2 = [other(other(other(other(p0,p1),p2),p3),p5)]
+read pulse0_2 = compare(other(other(other(other(p0,p1),p2),p3),p4),a0_2)
+case a0_3 = [other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p7)]
+read pulse0_3 = compare(other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p6),a0_3)
+case a1_0 = [p1]
+read pulse1_0 = compare(p0,a1_0)
+case a1_1 = [other(other(p0,p1),turn(p5,p3))]
+read pulse1_1 = compare(other(other(p0,p1),p2),a1_1)
+case a1_2 = [other(other(other(other(p0,p1),p2),turn(p5,p3)),p5)]
+read pulse1_2 = compare(other(other(other(other(p0,p1),p2),turn(p5,p3)),p4),a1_2)
+case a1_3 = [other(other(other(other(other(other(p0,p1),p2),turn(p5,p3)),p4),p5),p7)]
+read pulse1_3 = compare(other(other(other(other(other(other(p0,p1),p2),turn(p5,p3)),p4),p5),p6),a1_3)
+case a2_0 = [p1]
+read pulse2_0 = compare(p0,a2_0)
+case a2_1 = [other(other(p0,p1),turn(p5,p3))]
+read pulse2_1 = compare(other(other(p0,p1),p2),a2_1)
+case a2_2 = [other(other(other(other(p0,p1),p2),turn(p5,p3)),p5)]
+read pulse2_2 = compare(other(other(other(other(p0,p1),p2),turn(p5,p3)),p4),a2_2)
+case a2_3 = [other(other(other(other(other(other(p0,p1),p2),turn(p5,p3)),p4),p5),p7)]
+read pulse2_3 = compare(other(other(other(other(other(other(p0,p1),p2),turn(p5,p3)),p4),p5),turn(p7,p6)),a2_3)
+case a3_0 = [p1]
+read pulse3_0 = compare(p0,a3_0)
+case a3_1 = [other(other(p0,p1),turn(p5,p3))]
+read pulse3_1 = compare(other(other(p0,p1),p2),a3_1)
+case a3_2 = [other(other(other(other(p0,p1),p2),turn(p5,p3)),p5)]
+read pulse3_2 = compare(other(other(other(other(p0,p1),p2),turn(p5,p3)),turn(turn(p7,p6),p4)),a3_2)
+case a3_3 = [other(other(other(other(other(other(p0,p1),p2),turn(p5,p3)),turn(turn(p7,p6),p4)),p5),p7)]
+read pulse3_3 = compare(other(other(other(other(other(other(p0,p1),p2),turn(p5,p3)),turn(turn(p7,p6),p4)),p5),turn(p7,p6)),a3_3)
+case a4_0 = [p1]
+read pulse4_0 = compare(p0,a4_0)
+case a4_1 = [other(other(p0,p1),turn(p5,p3))]
+read pulse4_1 = compare(other(other(p0,p1),turn(turn(turn(p7,p6),p4),p2)),a4_1)
+case a4_2 = [other(other(other(other(p0,p1),turn(turn(turn(p7,p6),p4),p2)),turn(p5,p3)),p5)]
+read pulse4_2 = compare(other(other(other(other(p0,p1),turn(turn(turn(p7,p6),p4),p2)),turn(p5,p3)),turn(turn(p7,p6),p4)),a4_2)
+case a4_3 = [other(other(other(other(other(other(p0,p1),turn(turn(turn(p7,p6),p4),p2)),turn(p5,p3)),turn(turn(p7,p6),p4)),p5),p7)]
+read pulse4_3 = compare(other(other(other(other(other(other(p0,p1),turn(turn(turn(p7,p6),p4),p2)),turn(p5,p3)),turn(turn(p7,p6),p4)),p5),turn(p7,p6)),a4_3)
+case a5_0 = [p1]
+read pulse5_0 = compare(p0,a5_0)
+case a5_1 = [other(other(p0,p1),turn(p5,p3))]
+read pulse5_1 = compare(other(other(p0,p1),turn(turn(turn(p7,p6),p4),p2)),a5_1)
+case a5_2 = [other(other(other(other(p0,p1),turn(turn(turn(p7,p6),p4),p2)),turn(p5,p3)),p5)]
+read pulse5_2 = compare(other(other(other(other(p0,p1),turn(turn(turn(p7,p6),p4),p2)),turn(p5,p3)),turn(p5,turn(turn(p7,p6),p4))),a5_2)
+case a5_3 = [other(other(other(other(other(other(p0,p1),turn(turn(turn(p7,p6),p4),p2)),turn(p5,p3)),turn(p5,turn(turn(p7,p6),p4))),p5),p7)]
+read pulse5_3 = compare(other(other(other(other(other(other(p0,p1),turn(turn(turn(p7,p6),p4),p2)),turn(p5,p3)),turn(p5,turn(turn(p7,p6),p4))),p5),turn(p7,p6)),a5_3)
+case a6_0 = [p1]
+read pulse6_0 = compare(p0,a6_0)
+case a6_1 = [other(other(p0,p1),turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)))]
+read pulse6_1 = compare(other(other(p0,p1),turn(turn(turn(p7,p6),p4),p2)),a6_1)
+case a6_2 = [other(other(other(other(p0,p1),turn(turn(turn(p7,p6),p4),p2)),turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3))),p5)]
+read pulse6_2 = compare(other(other(other(other(p0,p1),turn(turn(turn(p7,p6),p4),p2)),turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3))),turn(p5,turn(turn(p7,p6),p4))),a6_2)
+case a6_3 = [other(other(other(other(other(other(p0,p1),turn(turn(turn(p7,p6),p4),p2)),turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3))),turn(p5,turn(turn(p7,p6),p4))),p5),p7)]
+read pulse6_3 = compare(other(other(other(other(other(other(p0,p1),turn(turn(turn(p7,p6),p4),p2)),turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3))),turn(p5,turn(turn(p7,p6),p4))),p5),turn(p7,p6)),a6_3)
+case a7_0 = [turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1)]
+read pulse7_0 = compare(p0,a7_0)
+case a7_1 = [other(other(p0,turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1)),turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)))]
+read pulse7_1 = compare(other(other(p0,turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1)),turn(turn(turn(p7,p6),p4),p2)),a7_1)
+case a7_2 = [other(other(other(other(p0,turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1)),turn(turn(turn(p7,p6),p4),p2)),turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3))),p5)]
+read pulse7_2 = compare(other(other(other(other(p0,turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1)),turn(turn(turn(p7,p6),p4),p2)),turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3))),turn(p5,turn(turn(p7,p6),p4))),a7_2)
+case a7_3 = [other(other(other(other(other(other(p0,turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1)),turn(turn(turn(p7,p6),p4),p2)),turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3))),turn(p5,turn(turn(p7,p6),p4))),p5),p7)]
+read pulse7_3 = compare(other(other(other(other(other(other(p0,turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1)),turn(turn(turn(p7,p6),p4),p2)),turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3))),turn(p5,turn(turn(p7,p6),p4))),p5),turn(p7,p6)),a7_3)
+case a8_0 = [turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1)]
+read pulse8_0 = compare(p0,a8_0)
+case a8_1 = [other(other(p0,turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1)),turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)))]
+read pulse8_1 = compare(other(other(p0,turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1)),turn(turn(turn(p7,p6),p4),p2)),a8_1)
+case a8_2 = [other(other(other(other(p0,turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1)),turn(turn(turn(p7,p6),p4),p2)),turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3))),p5)]
+read pulse8_2 = compare(other(other(other(other(p0,turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1)),turn(turn(turn(p7,p6),p4),p2)),turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3))),turn(p5,turn(turn(p7,p6),p4))),a8_2)
+case a8_3 = [other(other(other(other(other(other(p0,turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1)),turn(turn(turn(p7,p6),p4),p2)),turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3))),turn(p5,turn(turn(p7,p6),p4))),p5),turn(turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1),p7))]
+read pulse8_3 = compare(other(other(other(other(other(other(p0,turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1)),turn(turn(turn(p7,p6),p4),p2)),turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3))),turn(p5,turn(turn(p7,p6),p4))),p5),turn(p7,p6)),a8_3)
+case a9_0 = [turn(p0,turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1))]
+read pulse9_0 = compare(p0,a9_0)
+case a9_1 = [other(other(p0,turn(p0,turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1))),turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)))]
+read pulse9_1 = compare(other(other(p0,turn(p0,turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1))),turn(turn(turn(p7,p6),p4),p2)),a9_1)
+case a9_2 = [other(other(other(other(p0,turn(p0,turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1))),turn(turn(turn(p7,p6),p4),p2)),turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3))),p5)]
+read pulse9_2 = compare(other(other(other(other(p0,turn(p0,turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1))),turn(turn(turn(p7,p6),p4),p2)),turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3))),turn(p5,turn(turn(p7,p6),p4))),a9_2)
+case a9_3 = [other(other(other(other(other(other(p0,turn(p0,turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1))),turn(turn(turn(p7,p6),p4),p2)),turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3))),turn(p5,turn(turn(p7,p6),p4))),p5),turn(turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1),p7))]
+read pulse9_3 = compare(other(other(other(other(other(other(p0,turn(p0,turn(turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3)),p1))),turn(turn(turn(p7,p6),p4),p2)),turn(turn(turn(turn(p7,p6),p4),p2),turn(p5,p3))),turn(p5,turn(turn(p7,p6),p4))),p5),turn(p7,p6)),a9_3)
+refute force(zero,0,other(other(other(pulse0_0,pulse0_1),pulse0_2),pulse0_3),1)
+refute force(zero,0,other(other(other(pulse1_0,pulse1_1),pulse1_2),pulse1_3),0)
+refute force(zero,0,other(other(other(pulse2_0,pulse2_1),pulse2_2),pulse2_3),0)
+refute force(zero,0,other(other(other(pulse3_0,pulse3_1),pulse3_2),pulse3_3),0)
+refute force(zero,0,other(other(other(pulse4_0,pulse4_1),pulse4_2),pulse4_3),0)
+refute force(zero,0,other(other(other(pulse5_0,pulse5_1),pulse5_2),pulse5_3),1)
+refute force(zero,0,other(other(other(pulse6_0,pulse6_1),pulse6_2),pulse6_3),0)
+refute force(zero,0,other(other(other(pulse7_0,pulse7_1),pulse7_2),pulse7_3),0)
+refute force(zero,0,other(other(other(pulse8_0,pulse8_1),pulse8_2),pulse8_3),0)
+refute force(zero,0,other(other(other(pulse9_0,pulse9_1),pulse9_2),pulse9_3),0)

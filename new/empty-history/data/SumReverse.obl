@@ -1,0 +1,11 @@
+model Sum { case 16 }
+read b0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read b1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read b2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read b3 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read odd = [0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0]
+refute derive([b0,b1,b2,b3],odd)
+prove covers([b1,b2,b3],odd)
+prove covers([b0,b2,b3],odd)
+prove covers([b0,b1,b3],odd)
+prove covers([b0,b1,b2],odd)

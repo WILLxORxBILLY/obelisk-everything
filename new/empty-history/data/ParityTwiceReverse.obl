@@ -1,0 +1,30 @@
+model Test { port [p0,p1,p2,p3,p4,p5,p6,p7]
+compare = [14,49,81,97,134,138,140,112] }
+read zero = [0]
+case a0_0 = [p1]
+read pulse0_0 = compare(p0,a0_0)
+case a0_1 = [other(other(p0,p1),p3)]
+read pulse0_1 = compare(other(other(p0,p1),p2),a0_1)
+case a0_2 = [other(other(other(other(p0,p1),p2),p3),p5)]
+read pulse0_2 = compare(other(other(other(other(p0,p1),p2),p3),p4),a0_2)
+case a0_3 = [other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p7)]
+read pulse0_3 = compare(other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p6),a0_3)
+case a1_0 = [turn(p0,p1)]
+read pulse1_0 = compare(p0,a1_0)
+case a1_1 = [other(other(p0,turn(p0,p1)),p3)]
+read pulse1_1 = compare(other(other(p0,turn(p0,p1)),p2),a1_1)
+case a1_2 = [other(other(other(other(p0,turn(p0,p1)),p2),p3),p5)]
+read pulse1_2 = compare(other(other(other(other(p0,turn(p0,p1)),p2),p3),p4),a1_2)
+case a1_3 = [other(other(other(other(other(other(p0,turn(p0,p1)),p2),p3),p4),p5),p7)]
+read pulse1_3 = compare(other(other(other(other(other(other(p0,turn(p0,p1)),p2),p3),p4),p5),p6),a1_3)
+case a2_0 = [turn(p0,turn(p0,p1))]
+read pulse2_0 = compare(p0,a2_0)
+case a2_1 = [other(other(p0,turn(p0,turn(p0,p1))),p3)]
+read pulse2_1 = compare(other(other(p0,turn(p0,turn(p0,p1))),p2),a2_1)
+case a2_2 = [other(other(other(other(p0,turn(p0,turn(p0,p1))),p2),p3),p5)]
+read pulse2_2 = compare(other(other(other(other(p0,turn(p0,turn(p0,p1))),p2),p3),p4),a2_2)
+case a2_3 = [other(other(other(other(other(other(p0,turn(p0,turn(p0,p1))),p2),p3),p4),p5),p7)]
+read pulse2_3 = compare(other(other(other(other(other(other(p0,turn(p0,turn(p0,p1))),p2),p3),p4),p5),p6),a2_3)
+refute force(zero,0,other(other(other(pulse0_0,pulse0_1),pulse0_2),pulse0_3),0)
+refute force(zero,0,other(other(other(pulse1_0,pulse1_1),pulse1_2),pulse1_3),0)
+refute force(zero,0,other(other(other(pulse2_0,pulse2_1),pulse2_2),pulse2_3),0)

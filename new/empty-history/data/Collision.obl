@@ -1,0 +1,15 @@
+model Collision { case 3 }
+read count = [0,1,1]
+read r0 = [14,14,14]
+read r1 = [49,61,49]
+read r2 = [81,83,81]
+read r3 = [97,99,97]
+read r4 = [134,134,134]
+read r5 = [138,138,138]
+read r6 = [140,140,140]
+read r7 = [112,112,112]
+read id = [0,1,0]
+refute covers([r0,r1,r2,r3,r4,r5,r6,r7],count)
+refute force(id,0,count,0)
+refute force(id,0,count,1)
+prove force(id,1,count,1)
