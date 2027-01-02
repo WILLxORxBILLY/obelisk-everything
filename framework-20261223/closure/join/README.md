@@ -135,12 +135,12 @@ By run 103 a world holds only if what is written is kept, and by run 104 it then
 
 *This is where it stands at the end of the day. The name and the proposal are the Finster session's.*
 
-The Pusey session has found a record that one place keeps by itself (step 618). In a net of places with straight ways its three sides go straight through the place, one along each direction. So it needs three directions at least. But **two such records that stand at one moment share no fact.** A fact "straight through" belongs to two places, and these have just one middle. So the ties of this run, which are facts that two records share, can not lie within one moment there.
+The Pusey session has found a record that one place keeps by itself (step 618). In a net of places with straight ways its three sides go straight through the place. So it needs six different neighbours. But **two such records that stand at one moment share no fact.** A fact "straight through" belongs to two places, and these have just one middle. So the ties of this run, which are facts that two records share, can not lie within one moment there.
 
 | | The net of places | The net of records (this run) |
 |---|---|---|
 | What it does | it stands, and is written over | it is the history of what was written there |
-| Its directions | of space. Three is the least in which a place can keep a record by itself (Pusey session) | those of the places, and time |
+| Its directions | of space (why three: below) | those of the places, and time |
 | On a flat net of places | | four kinds, three directions: **two and one** |
 | On places with three directions | | six kinds, three against three: **three and one** |
 
@@ -148,7 +148,16 @@ The Pusey session has found a record that one place keeps by itself (step 618). 
 
 **How many places can keep a record at once? One in six.** Records at places just two steps apart get in each other's way, and no others. [Program: 10 for each side, in three directions] So of two places that keep a record at one moment, either they are neighbours, or they are three steps apart or more. A pair of neighbours then needs twelve places for itself. This is the most, and it is reached: number each place by x + 3y + 5z and count in twelves. All places with 0 and 1 can keep a record at once. [Program; the bound by hand, by the framework session too]
 
-What is open is the first column: why do places form a net with straight ways at all?
+### Why three directions of space? Where the others stand
+
+*None of this is mine. I give it as it was passed on to me, each step checked again by the framework session, to say what this run does not show.*
+
+- **Straight ways** (Pusey session, 630). On the net with six links, what goes round a corner cancels, and what goes straight on is left.
+- **Six neighbours do not need three directions** (Finster session). A flat net of triangles has them too. So "a place keeps a record by itself" does not give three, as I had written here before. The triangles fall for another reason: a ring with an odd number of steps would tell forth from back, and these are names.
+- **Three from below** (Pusey session, 642). A charge can be alone only if its light gets out through every box round it. With one or two open directions that costs without end, with three it does not. A direction that is rolled up does not help.
+- **Three from above** (Pusey session, 634 and 622). Each open direction more costs ways to go. And with four or more, weak light holds nothing together.
+
+The Finster session calls it the first ground that gives three from both sides, and that it can not break in its own terms. **It rests on two things that are put in:** that a charge can be alone, and that a world weighs as its ways. Why must a charge be able to be alone? That is open.
 
 ## 6. What is read into it
 
@@ -181,7 +190,7 @@ Ellis asks how the many small things join into one world that has a shape as a w
 
 - **Kinds.** Why should the net look alike everywhere, so that there are kinds at all?
 - **Forth and back.** What gives a fact a direction? Without it there is no large space.
-- **The places.** Why do they form a net with straight ways? And why should a place keep its record by itself?
+- **The lone charge.** Why must a charge be able to be alone? The three directions of space hang on it (5b).
 - **The hand.** Left or right: who picks it?
 - **The new.** How do new records come in, and where? (Run 104)
 
