@@ -1,0 +1,79 @@
+<section><h1>Two ports, one private choice</h1>
+<p class=lead>Hide a wrong frame at the first port and reverse it in the middle. A public endpoint check passes. A private pair of turns forces that fault to reveal itself on at least one row.</p>
+<div class=cols><div class=box><small>01 / Left and right axes • actual native labels</small><div id=wires></div>
+<div class=row><button onclick="pair(true)">Matched ports</button><button onclick="pair(false)">Repeat the same axis</button></div></div>
+<div class=box><div class=row><label>Table <select id=chart><option value=0>E</option><option value=1>U</option></select></label><label>Fault <select id=fault><option value=0>One exterior offset</option><option value=1>Equal exterior offsets</option></select></label></div>
+<hr><label>Offset label <output id=offset></output><input type=range id=labelx min=0 max=255 value=22 aria-label="Grade offset"></label><button onclick="dual()">Find a one-hit offset</button><hr><div id=scores></div></div></div>
+<aside>The two masks cost 16n additional private bits. The three axis bits are shared across all wires. Gold marks a rejected row. The terminal test accepts any binary phase around the specified axis, including a record left in memory.</aside></section>
+<section hidden><h1>Where did the energy sign go?</h1>
+<p class=lead>Compare fresh and advanced preparations with and without a grade-3 quarter-turn. Two channels can agree on all five Gram numbers and every Bell label while leaving different records in the environment.</p>
+<div class=cols><div class=box><small>02 / One circle • two independent preparations</small><div id=bars></div><div class=row><button onclick="state(1)">Unitary</button><button onclick="state(0)">Dephasing</button><button onclick="state(2)">Shared sign</button></div></div>
+<div class=box><label>Initial squared energy x &nbsp;<output id=xv></output><input id=energy type=range min=0 max=1 step=.01 value=.75 aria-label="Energy square"></label>
+<label>Real gain c &nbsp;<output id=cv></output><input type=range id=gain min=-1 max=1 step=.01 value=0 aria-label="Real gain"></label>
+<div id=defect></div></div></div>
+<aside>The relative sign flags K₀ and K₁ already exist in the paired read. Under independent resets, H = 2T − S₀ − S₁ − K₀ − K₁ gives the squared memory distance at T=1. A common hidden choice across repetitions defeats that inference.</aside></section>
+<section hidden><h1>A leak need only exclude one row</h1>
+<p class=lead>A device can target an axis it knows will not be tested. The curve shows the exact worst defect permitted by an upper bound on rejection and a separate calibration of the setting leak.</p>
+<div class=cols><div class=box><small>03 / Defect frontier • private grade masks</small><div id=frontier></div>
+<div class=row><button onclick="setLeak(0)">Isolated</button><button onclick="setLeak(.03)">Small leak</button><button onclick="setLeak(.125)">Exclude one</button></div></div>
+<div class=box><label>Common-state infidelity α &nbsp;<output id=lv></output><input type=range id=leak min=0 max=.125 value=.03 step=.001 aria-label="Side information"></label>
+<label>Rejection ceiling ε &nbsp;<output id=ev></output><input type=range id=eps min=0 max=.125 value=.01 step=.001 aria-label="Rejection"></label><div id=price></div><p class=mini>α is one minus the squared maximal average root fidelity to a common state. It prices the whole accessible side channel. The rejection rate alone does not bound α.</p></div></div>
+<aside>Perfect pass permits defect min(1, 8α). At α=1/8 a device can corrupt every run while passing every test. Revealing one uniformly absent axis then costs only log₂(8/7) bits of mutual information.</aside></section>
+<section hidden><h1>How much can happen between cuts?</h1>
+<p class=lead>Ideal endpoints alone leave room for an invisible detour. Bound the integrated spectral half-width of the whole apparatus, including hidden memory. Change that budget to see which events remain possible.</p>
+<div class=cols><div class=box><small>04 / Sharp minimum action in radians</small><div id=costplot></div><div class=row><button onclick="level(2)">Two levels</button><button onclick="level(16)">Native 16</button><button onclick="level(4096)">Three shares</button></div></div>
+<div class=box><label>Action budget ℒ &nbsp;<output id=av></output><input type=range id=budget min=0 max=3.2 value=2.9 step=.001 aria-label="Action"></label><div id=holes></div><hr><div class=math>ℒ = ∫ (λmax − λmin) dt / (2ℏ)</div><p class=mini>One endpoint can implement any unitary. The final memory may differ from its initial state. The formulas allow arbitrary joint Hamiltonians.</p></div></div>
+<aside>A constant system channel erases all input dependence at the named system. At the fastest such midpoint the system is maximally mixed and a hidden register holds the entire input. Admitting an event does not establish its occurrence.</aside></section>
+<section hidden><h1>One private sign changes the exponent</h1>
+<p class=lead>At a single unmasked port the eight positive pulses permit a coherent error with square-root scaling. Independently hiding the sign on each axis restores a linear guarantee.</p>
+<div class=cols><div class=box><small>05 / Input localization loss • logarithmic scales</small><div id=signplot></div><div class=mini><b class=coral>Orange</b> Achieved with one missing sign &nbsp; <b style="color:#006f69">Green</b> Certified upper bound with all signs</div></div>
+<div class=box><label>Bell rejection ε &nbsp;<output id=rv></output><input type=range id=power min=-8 max=-1 step=.05 value=-4 aria-label="Log rejection"></label><div id=signvalue></div><hr><p class=mini>The signed menu costs four random bits and a blinded choice of one or three original positive pulses. This is a different experiment from the masked double port on plate 01.</p></div></div>
+<aside>Inverse and forward pulses have the same grade action. The extra bit changes the signed amplitudes of the hit components. Losing even one of the sixteen signed settings makes a uniform linear certificate impossible in this menu.</aside></section>
+<section hidden><h1>How much is still recoverable?</h1>
+<p class=lead>Four sign sectors, three registers. The full and partial flags separate hidden phase dispersion from information in the apparatus. Even with those answers, two devices can have different optimal recoveries.</p>
+<div class=cols><div class=box><small>06 / Entanglement fidelity • holding μ fixed</small><div id=rplot></div><div class=row><button onclick="preset(0)">Escaped</button><button onclick="preset(.5)">Half and half</button><button onclick="preset(1)">Retained</button></div></div>
+<div class=box><label>Mean coherence μ &nbsp;<output id=muval></output><input aria-label="Mean coherence" type=range min=0 max=1 step=.01 value=0 id=mu></label>
+<label>Internal fraction of loss &nbsp;<output id=shareval></output><input aria-label="Internal fraction" type=range min=0 max=1 step=.01 value=.5 id=share></label><div id=rangeout></div></div></div>
+<aside>The green endpoints are both attainable with the same summaries. Orange shows the optimum after discarding the sign sector. This assumes a perfect wide audit, repeated independent advances and a decoder calibrated to the actual device.</aside></section>
+<section hidden><h1>A flip that targets the work path</h1>
+<p class=lead>During work, the stored sign label always matches the data. During the masked audit, a match is rare. The active Gram read never tests the spectator that flips on a match.</p>
+<div class=cols><div class=box><small>07 / Rejection versus odd register count • log scale</small><div id=tagplot></div>
+<p class=mini><b class=coral>Orange</b> Wide rejection &nbsp; <b style="color:#006f69">Green</b> Blank rejection</p></div>
+<div class=box><label>Registers &nbsp;<output id=nout></output><input aria-label="Odd registers" type=range min=3 max=19 step=2 value=9 id=nshares></label><div id=tagout></div></div></div>
+<aside>At five or more odd registers, identity work can match the eight wide row averages. The extra blank trial leaves both ports untouched and checks the delivered Bell word. It cannot locate the source by itself.</aside></section>
+<!--script-->
+;['Port pairing','Gram panels','Leak frontier','Hidden detour','Private sign','Recovery','Substitution','Proof map'].forEach((n,i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>tab(i);document.querySelector('nav').appendChild(b)})
+let matched=true,kind=1,dim=16;
+function pair(t){matched=t;$('fault').value=t?'0':'1';dual()}
+function dual(){$('labelx').value=schedule.dual[v('chart')][0];wire()}
+function wire(){let a=schedule.axes,p=matched?schedule.permutation:a,t=v('chart'),x=v('labelx'),y=v('fault')?x:0,g='',wins=0,Y=j=>34+35*j;
+for(let k=0;k<8;k++){let ri=a.indexOf(p[k]),d=schedule.motion[t][k][x]^schedule.motion[t][ri][y]^x^y,ok=d===0||d===96;wins+=ok;g+=line(96,Y(k),352,Y(ri),ok?green:'#be6a12',ok?2:5)+dot(96,Y(k),ink,4)+dot(352,Y(k),ink,4)+label(78,Y(k)+5,a[k],'end','strong')+label(368,Y(k)+5,a[k],'start','strong')+label(456,Y(k)+5,ok?'•':'×','middle','strong')}
+put('offset',x);put('wires',svg(g+label(60,12,'V →')+label(372,12,'→ W')+label(455,12,'test'),305));put('scores',fact('Passing rows',wins+' / 8',wins===8&&x?'coral':'')+'<p>'+(x===0?'Ideal exterior offsets.':wins===8?'Collision. Both exterior offsets cancel in every tested row.':'At least one setting exposes this wrong frame.')+'</p><span class=mini>Left offset '+x+' · Right offset '+y+' · Middle '+(x^y)+'</span>')}
+function state(j){kind=j;gram()}
+function gram(){let x=v('energy'),y=1-x,c=v('gain'),s=kind===0?0:1-c*c,z=[y,x],raw=[1,...z.map(t=>1-(1-c)*t),...z.map(t=>1-(1-c*c)*t),...z.map(t=>s*t)],g='';
+raw.forEach((q,i)=>{let y=33+40*i,scale=143;g+=label(18,y+5,['T','R₀','R₁','S₀','S₁','K₀','K₁'][i],'start','strong')+line(68,y,354,y,cream,13)+line(211,y,211+scale*q,y,i>4?rust:green,12)+label(453,y+5,fmt(q,3),'end','strong')});g+=line(211,16,211,291)+label(68,309,'−1')+label(211,309,'0')+label(354,309,'1');
+put('bars',svg(g));put('xv',fmt(x,2));put('cv',fmt(c,2));put('defect','<b>'+['Independent dephasing','Fixed unitary','Correlated conjugate choice'][kind]+'</b><hr>'+fact('Measured H',fmt(1-c*c-s))+fact('Single-use memory distance',fmt(Math.sqrt(Math.max(0,1-c*c-(kind===1?s:0)))),kind===2?'coral':'')+'<p class=mini>'+(kind===2?'Two copies share one sign. All real records agree with the fixed unitary.':'Fresh independent preparations. The H identity applies.')+'</p>')}
+function axesPlot(X,Y,xs,ys,xlabel,xf=String,yf=String){let g='';for(let a of xs)g+=line(X(a),24,X(a),264,cream)+label(X(a),286,xf(a));for(let a of ys)g+=line(65,Y(a),451,Y(a))+label(55,Y(a)+5,yf(a),'end');return g+label(260,315,xlabel)}
+function setLeak(x){$('leak').value=x;front()}
+function front(){let l=v('leak'),e=v('eps'),D=(p,t)=>Math.min(1,t+(Math.sqrt(8*p)+Math.sqrt(7*t))**2),X=t=>65+t*3088,Y=t=>264-240*t;
+let g=axesPlot(X,Y,[0,.025,.05,.075,.1,.125],[0,.25,.5,.75,1],'Rejection ceiling ε')+plot(X,q=>Y(D(q,0)),0,.125,gray,2)+plot(X,q=>Y(D(q,l)),0,.125,green)+line(X(e),Y(D(e,l)),X(e),264,rust,2)+dot(X(e),Y(D(e,l)),rust,6);
+put('frontier',svg(g,329));put('lv',fmt(l,3));put('ev',fmt(e,3));put('price',fact('Largest joint defect',fmt(D(e,l)),'coral')+fact('Certified joint fidelity ≥',fmt(1-D(e,l))))}
+function level(x){dim=x;holes()}
+function holes(){let a=v('budget'),m=[2*Math.acos(1/Math.sqrt(dim)),2*Math.acos(1/dim),Math.PI],g=label(18,24,'Dimension '+dim,'start','strong'),desc='',X=t=>28+420*t/3.2;['Entanglement breaking','Constant channel','Pure reset'].forEach((n,i)=>{let y=85+i*80;g+=label(20,y-21,n,'start')+label(459,y-21,fmt(m[i]),'end','strong')+line(28,y,448,y,cream,17)+line(28,y,X(m[i]),y,a>=m[i]?rust:green,15);desc+='<div class="line">'+n+'<br><b class="'+(a>=m[i]?'coral':'')+'">'+(a>=m[i]?'Permitted':'Excluded')+'</b></div>'});g+=line(X(a),42,X(a),273,ink,2,'stroke-dasharray="3 3"')+label(30,299,'0')+label(444,299,'3.2');put('costplot',svg(g));put('av',fmt(a,3));put('holes',desc)}
+function signcurve(){let t=v('power'),X=q=>65+386*(q+8)/7,Y=q=>264-30*(Math.log10(q)+8),P=q=>Math.sqrt(q*q+4*q)-q,S=q=>Math.min(1,12*q/(6-Math.sqrt(22))),e=10**t;
+let g=axesPlot(X,Y,[-8,-6,-4,-2,-1],[1,1e-2,1e-4,1e-6,1e-8],'log₁₀ rejection',String,x=>'1e'+Math.log10(x))+plot(X,j=>Y(P(10**j)),-8,-1,rust)+plot(X,j=>Y(S(10**j)),-8,-1,green)+line(X(t),24,X(t),264,ink,1,'stroke-dasharray="4 3"')+dot(X(t),Y(P(e)),rust)+dot(X(t),Y(S(e)),green);
+put('signplot',svg(g,330));put('rv',e.toExponential(2));put('signvalue',fact('Missing sign • attainable',P(e).toPrecision(5),'coral')+fact('All signs • at most',S(e).toPrecision(5)))}
+function preset(w){$('mu').value=0;$('share').value=w;rangePlot()}
+function rangePlot(){
+let m=v('mu'),s=v('share'),q=m*m+(1-m*m)*s,R=4*m,X=x=>65+386*x,Y=y=>264-480*(y-.5);
+function low(x){let Q=4*(m*m+(1-m*m)*x),k=Math.floor(Q);return .5+Math.max(R,k+Math.sqrt(Q-k),Math.sqrt(Math.max(0,2*Q-R*R)))/8}
+let high=x=>.5+.5*Math.sqrt(m*m+(1-m*m)*x),d=(1+m)/2,g=axesPlot(X,Y,[0,.25,.5,.75,1],[.5,.625,.75,.875,1],'Internal fraction of total defect');
+g+=line(65,Y(d),451,Y(d),rust,5)+plot(X,x=>Y(high(x)),0,1,green)+plot(X,x=>Y(low(x)),0,1,green)+line(X(s),Y(low(s)),X(s),Y(high(s)),ink,3)+dot(X(s),Y(low(s)))+dot(X(s),Y(high(s)));
+put('rplot',svg(g,330));put('muval',fmt(m,2));put('shareval',m===1?'No loss':fmt(s,2));put('rangeout',fact('Optimum with sector',fmt(low(s))+' – '+fmt(high(s)))+fact('After discard',fmt(d),'coral')+'<hr>Internal '+fmt(q-m*m)+' &nbsp; Escaped '+fmt(1-q))}
+function tagplot(){let n=v('nshares'),N=2**(n-1),risk=j=>{let k=2**(j-1);return (5*k-1)/(4*k*k)},X=x=>65+386*(x-3)/16,Y=x=>264-40*(Math.log10(x)+6),g=axesPlot(X,Y,[3,7,11,15,19],[1,.01,1e-4,1e-6],'Register count',String,x=>'1e'+Math.log10(x));
+g+=line(65,24,451,24,green,3);
+for(let j=3;j<=19;j+=2){if(j>3)g+=line(X(j-2),Y(risk(j-2)),X(j),Y(risk(j)),rust,2);g+=dot(X(j),Y(risk(j)),rust,j===n?7:3)}
+g+=line(X(n),24,X(n),Y(risk(n)),ink,1,'stroke-dasharray="4 3"')+dot(X(n),24);
+put('tagplot',svg(g,330));put('nout',n);put('tagout',fact('Wide rejection',fmt(risk(n),7),'coral')+fact('Blank rejection','1')+fact('Work flip probability','1')+'<hr>'+N.toLocaleString('en-US')+' sectors • '+(n>=5?'All eight row means can match.':'The row matching construction needs more sectors.'))}
+for(const [id,fn] of Object.entries({chart:dual,fault:wire,labelx:wire,energy:gram,gain:gram,leak:front,eps:front,budget:holes,power:signcurve,mu:rangePlot,share:rangePlot,nshares:tagplot})){$(id).oninput=fn;fn()}
+$('query').oninput=filter;filter();focusNode('vii-record');tab(0);

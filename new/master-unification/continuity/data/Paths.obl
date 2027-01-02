@@ -1,0 +1,13 @@
+model Parity { case 4 }
+word idw = word("I")
+word minus = enact(enact(word("X"),word("Z")),enact(word("X"),word("Z")))
+read c0 = [enact(enact(idw,idw),"sign"),enact(enact(idw,idw),"sign"),enact(enact(idw,idw),"sign"),enact(enact(idw,idw),"sign")]
+read c1 = [enact(enact(idw,idw),"sign"),enact(enact(idw,minus),"sign"),enact(enact(idw,idw),"sign"),enact(enact(idw,minus),"sign")]
+read c2 = [enact(enact(idw,idw),"sign"),enact(enact(idw,idw),"sign"),enact(enact(minus,idw),"sign"),enact(enact(minus,idw),"sign")]
+read c3 = [enact(enact(idw,idw),"sign"),enact(enact(idw,minus),"sign"),enact(enact(minus,idw),"sign"),enact(enact(minus,minus),"sign")]
+read histories = [0,1,2,3]
+prove covers([c1,c2],histories)
+refute covers(c0,histories)
+refute covers(c1,histories)
+refute covers(c2,histories)
+refute covers(c3,histories)

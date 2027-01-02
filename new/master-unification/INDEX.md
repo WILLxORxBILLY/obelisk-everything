@@ -1,5 +1,10 @@
 # Obelisk master unification
 
+**[VII · Which source reached the receiver?](continuity/README.md)** · [Offline atlas](continuity/atlas.html) · [Seven plates](continuity/plates.pdf) · [565 statements and 642 links](continuity/graph.json) · [61 branch pins](continuity/intake/publication.tsv) · [Replay](continuity/replay.sh)
+
+* [Paired eight-turn test](continuity/BRIDGE.md) and [two uncertain occupations](continuity/BYPASS.md) isolate the carrier under [bounded setting leakage](continuity/EXCLUSION.md).
+* [Both Gram panels](continuity/TRANSFER.md) distinguish escaped energy records under independent initialization. [Sector recovery](continuity/SPLIT.md) separates retained and escaped coherence and catches a targeted substitution. [Interior speed limits](continuity/TIME.md) price a hidden replacement. [Master VII handoff](continuity/README.md#cross-session-handoff).
+
 **[VI · Reading a hidden phase before decoding](reference/README.md)** · [Offline atlas](reference/atlas.html) · [Five plates](reference/plates.pdf) · [477 statements and 554 links](reference/graph.json) · [60 branch pins](reference/intake/closing.tsv) · [Replay](reference/replay.sh)
 
 * [Crossed comparisons](reference/CROSSED.md) recover the return and certify nonseparability in four aligned preparations. [The paired reader](reference/READER.md) returns its protected marker. [Pool matching](reference/POOLING.md) realizes the leading copy threshold.
