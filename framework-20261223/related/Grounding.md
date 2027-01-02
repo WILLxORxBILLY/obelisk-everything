@@ -1146,6 +1146,21 @@ Billy: "NO MORE FUCKING QUESTIONS". Step 304.
 
 ---
 
+### Run BC. What gives a fact a forth and a back
+
+Billy: "NO MORE FUCKING QUESTIONS". Step 308.
+
+**Collision.** Run 109's directions need whole-number crossings; step 300 found the register counts mod 2.
+
+**Report.**
+1. *The register's own acts come back within four turns.* [Lean]
+2. *Acts with unequal counts never come back; a round of two or more has them.* [Lean; exact]
+3. *Turns that come back close the world (4 k^3 records); only turns that never come back give run 109's net.* [exact]
+
+**Outcome.** Directions need rounds of two or more, if ways add.
+
+---
+
 ## Where each earlier result stands
 
 | Result | Register | In `.obl` | Supplied or outside |
