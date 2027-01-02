@@ -23,6 +23,15 @@ theorem sure_has_one (C : Set V) (made : ∀ c ∈ C, q c = 1) (sil : ∀ u ∈ 
   obtain ⟨J, hJ⟩ := this
   refine ⟨J, Submodule.subset_span hJ, made J hJ, fun s hs => ?_, fun v h => h J (Submodule.subset_span hJ)⟩
   exact Submodule.span_induction (p := fun s _ => B s J = 0) (fun c hc => sil c hc J hJ) (by simp) (fun u v _ _ hu hv => by simp [hu, hv]) (fun r v _ hv => by simp [hv]) hs
+/-- **2b. Who is sure only of agreements.** S: all that is sure, of any sort, perhaps with nothing odd in it. Then either something odd is silent to all of it, and can be taken on as an i without giving up anything. Or nothing more can be asked: all that is silent to S is silent to each other. -/
+theorem can_take_one (pol : ∀ u v, q (u + v) = q u + q v + B u v) (S : Set V) : (∃ J, q J = 1 ∧ ∀ s ∈ S, B s J = 0) ∨ ∀ u v, (∀ s ∈ S, B s u = 0) → (∀ s ∈ S, B s v = 0) → B u v = 0 := by
+  by_cases h : ∃ J, q J = 1 ∧ ∀ s ∈ S, B s J = 0
+  · exact .inl h
+  · have no : ∀ J, (∀ s ∈ S, B s J = 0) → q J = 0 := fun J hJ => (bit (q J)).resolve_right fun o => h ⟨J, o, hJ⟩
+    refine .inr fun u v hu hv => ?_
+    have p := pol u v
+    rw [no u hu, no v hv, no (u + v) fun s hs => by rw [map_add, hu s hs, hv s hs, add_zero], add_zero, zero_add] at p
+    exact p.symm
 /-- **3. Two who keep.** What is sure together is silent to each other. So if J₁ and J₂ are both sure, J₁ + J₂ is sure as well, and is even: the two stay in step, as one i. If they are other, nobody is sure of both. -/
 theorem two_keepers (pol : ∀ u v, q (u + v) = q u + q v + B u v) (S : Submodule (ZMod 2) V) (iso : ∀ u ∈ S, ∀ v ∈ S, B u v = 0) (J₁ J₂ : V) (h₁ : J₁ ∈ S) (h₂ : J₂ ∈ S) (o₁ : q J₁ = 1) (o₂ : q J₂ = 1) : B J₁ J₂ = 0 ∧ J₁ + J₂ ∈ S ∧ q (J₁ + J₂) = 0 :=
   ⟨iso _ h₁ _ h₂, S.add_mem h₁ h₂, by rw [pol, o₁, o₂, iso _ h₁ _ h₂, add_zero]; rfl⟩
@@ -139,6 +148,7 @@ end own
 end Keep
 #print axioms Keep.keep_one
 #print axioms Keep.sure_has_one
+#print axioms Keep.can_take_one
 #print axioms Keep.two_keepers
 #print axioms Keep.nobody_can_tell
 #print axioms Keep.six_again
