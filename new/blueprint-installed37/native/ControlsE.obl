@@ -1,0 +1,41 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [22,41,73,134,97,146,148,104]
+}
+g5 = produce(p0,p2)
+g34 = produce(p1,p5)
+g12 = produce(p2,p3)
+g68 = produce(p2,p6)
+g136 = produce(p3,p7)
+g80 = produce(p4,p6)
+g160 = produce(p5,p7)
+g69 = produce(p0,g68)
+g176 = produce(p4,g160)
+g92 = produce(g12,g80)
+g216 = produce(g136,g80)
+g94 = produce(p1,g92)
+firstAct = other(p1,produce(p0,other(g94,turn(p1,p0))))
+y = turn(firstAct,p0)
+againAct = other(p1,produce(y,other(g94,turn(p1,y))))
+stall = turn(againAct,y)
+repeatFixed = turn(p1,y)
+secondAct = other(g5,produce(y,other(p1,turn(g5,y))))
+freshAct = other(g5,produce(p0,other(p1,turn(g5,p0))))
+repeatAct = other(g5,produce(y,other(p1,turn(g5,y))))
+case arrivals = [y,p0,y,stall]
+read a0 = compare(p1,arrivals)
+read a1 = compare(g5,arrivals)
+read observed = [compare(g5,secondAct),compare(g5,freshAct),compare(g5,repeatAct),compare(g5,secondAct)]
+read origin = [0,1,1,0]
+refute covers([a0,a1,observed],origin)
+refute force(observed,1,origin,0)
+prove force(observed,1,origin,"free")
+case listrevisit = [stall,repeatFixed,y]
+read revisit0 = compare(p0,listrevisit)
+read revisit1 = compare(p1,listrevisit)
+read revisit2 = compare(p2,listrevisit)
+read revisit3 = compare(p3,listrevisit)
+read revisit4 = compare(p4,listrevisit)
+read revisit5 = compare(p5,listrevisit)
+read revisit6 = compare(p6,listrevisit)
+read revisit7 = compare(p7,listrevisit)
