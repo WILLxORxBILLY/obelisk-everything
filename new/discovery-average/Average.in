@@ -1,0 +1,74 @@
+-- Extend the concrete Stream checker with an independent traversal of
+-- the two certificates, charging moves including parking after rank four.
+namespace Average
+open Joint
+open Stream
+def otherProgram := numbers "@OTHER@"
+def otherEntries := numbers "@SECOND@"
+def bias : Array Int := #@BIAS@
+def gain : Int := @GAIN@
+def unit : Int := @SCALE@
+def greedyBias : Array Int := #@GBIAS@
+def greedyGain : Int := @GGAIN@
+def greedyUnit : Int := @GSCALE@
+def minima := numbers "@MIN@"
+
+-- (number of leaves, total reads, total turns, sum of scaled exit biases)
+abbrev Bill := Nat × Nat × Nat × Int
+def tally (p : Array Nat) (b : Array Int) : Nat → Nat → Bill
+| 0,_ => (0,0,0,0)
+| d+1,i =>
+  let tag := p[3*i]!
+  let x := p[3*i+1]!
+  let j := p[3*i+2]!
+  if tag == 0 then (1,0,0,b[x]!)
+  else
+    let (n,r,t,z) := tally p b d (i+1)
+    if tag == 1 then (n,r,t+n,z)
+    else
+      if j == i+1 then (n,r+n,t,z)
+      else
+        let (m,u,v,w) := tally p b d j
+        (n+m,r+u+n+m,t+v,z+w)
+
+def certificate (p starts : Array Nat) (b : Array Int) (g a : Int) (greedy : Bool) : Bool :=
+  (List.range frames.size).all fun i =>
+    let (n,r,t,z) := tally p b 26 starts[i]!
+    n == 270 && r == 3105 &&
+    (i == 0 || ((decide ((t : Int)*a + z = 270*(g+b[i]!))) &&
+      (!greedy || t == minima[i-1]!)))
+
+theorem paidBalances : certificate program entries bias gain unit false = true := by native_decide
+theorem greedyClosed : ((List.range frames.size).all fun i =>
+    walk otherProgram 26 otherEntries[i]! frames[i]! allS [0] 19 (if i == 0 then 6 else 5)) = true := by native_decide
+theorem greedyBalances :
+    certificate otherProgram otherEntries greedyBias greedyGain greedyUnit true = true := by native_decide
+theorem strict : gain * greedyUnit < greedyGain * unit := by native_decide
+
+-- Conditional telescoping, in common scaled integer units.
+def traceBound (c h : Nat → Int) (g : Int) (n : Nat) :=
+  c n + h n ≥ c 0 + h 0 + (n : Int)*g
+theorem telescopes (c h : Nat → Int) (g : Int)
+    (step : ∀ n, c (n+1) + h (n+1) ≥ c n + h n + g) :
+    ∀ n, traceBound c h g n := by
+  intro n
+  unfold traceBound
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have s := step n
+    have cast : ((n+1 : Nat) : Int) = n + 1 := by omega
+    rw [cast, Int.add_mul, Int.one_mul]
+    omega
+
+-- A bound on the oscillation of the exit perturbation protects strict choices.
+theorem protect (a b e f low high : Int)
+    (gap : high-low < b-a) (first : e ≤ high) (second : low ≤ f) :
+    a+e < b+f := by omega
+end Average
+#print axioms Average.paidBalances
+#print axioms Average.greedyClosed
+#print axioms Average.greedyBalances
+#print axioms Average.strict
+#print axioms Average.telescopes
+#print axioms Average.protect
