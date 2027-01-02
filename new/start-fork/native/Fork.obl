@@ -1,0 +1,21 @@
+# Is the start made of links or of places? Four start things: x is other to y, z and w. Eight worlds: for each of y-z, y-w, z-w, other or silent.
+# A judgment force(reads, k, target, answer) looks at the k-th class of worlds that the reads cannot tell apart, classes taken in the order of their first world.
+model Fork {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+# acts that can be made, by comparing that adds up: [[x, y], z] can be made just when y and z are silent, and so on
+read act_xy_z = [1, 1, 1, 1, 0, 0, 0, 0]
+read act_xy_w = [1, 1, 0, 0, 1, 1, 0, 0]
+read act_xz_w = [1, 0, 1, 0, 1, 0, 1, 0]
+read act_xy_xz = [0, 0, 0, 0, 1, 1, 1, 1]
+# a claw: y, z, w silent to each other. A start of links with no repeated ends never has one; the square net of places has one at every place. (It does not decide the fork: see README.)
+read claw = [1, 0, 0, 0, 0, 0, 0, 0]
+# the three acts all there: a claw, shown by acts that are there
+prove force([act_xy_z, act_xy_w, act_xz_w], 0, claw, 1)
+# one of them missing: no claw here
+prove force([act_xy_z, act_xy_w, act_xz_w], 1, claw, 0)
+# one act alone does not settle it
+prove force([act_xy_z], 0, claw, "free")
+# and [[x, y], [x, z]] there: no claw at x
+prove force([act_xy_xz], 1, claw, 0)

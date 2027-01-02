@@ -361,6 +361,14 @@ Full text: `new/who-acts/README.md`; replay `new/who-acts/replay.sh`. Checked by
 - **The price of one act at a time, any finite G:** |G| = product of the alternatives at each act × the symmetry left (`ChainRound.total`, Mathlib). What is put in needs at least |G| values and must be a name (`AuditChain`).
 - **x and y alone:** the first act needs a name (old here: round 48, FOUNDATIONS section 3, steps 46 to 48 and 314; it is the supplied "ordered positive pair"). New: none after it, if the order of making is kept. Up to names one run for each law; which law stays wholly open.
 
+## Links or places: what the core can see of the start (Jan 2, Lincoln session, round 58; Ellis run 89's fork)
+
+Full text: `new/start-fork/README.md`; replay `new/start-fork/replay.sh`. Checked by a separate agent, which broke the first answer (the claw) and found E6.
+- **Nothing in the core picks the start.** But what is made tells: from links only ways between two points are made (`Fork.ways_stay_ways`).
+- **The square net of places has the pattern E6 at every place** (`e6_at_every_place`). No start of links has it, even with repeated ends (`fork.py`, complete search). By step 116, E6 means every charged meaning that is not silent is made: 36 meanings from six start things, against 21 from a row of six links.
+- **The claw does not decide:** links between the same two points are silent to each other, and by step 110 a claw start can be turned into a start of links with the same meanings.
+- So the fork is supplied and testable: "links" is found wrong by E6 among six start things, read off acts (`silence_shows`). On the cut nets E6 is at the even places only.
+
 ## What a thing has behind it (Jan 1, Pusey session, step 318)
 
 For problem 3, and for the audit's open point which class of things an experience reads.
