@@ -1647,10 +1647,18 @@ For all. What is put in from step 490 on, as it stands now. The table is in `CHA
 2. Steps that can be repeated.
 3. Something goes on, and no direction is singled out.
 4. A number and an angle on each link, and nothing lost in all.
-5. Light's own count is 1.
+5. Light's own count is 1. (Off the list by step 666: it follows from 1.)
 6. A charge can be alone, and weak light can hold two.
 7. The count of the light of names, about 5.
 8. What a link counts can change and is passed on, with a mass as the source, and how strong.
 9. "Nothing there" is the state of least cost.
 10. A mass for each kind of thing that feels free light only. No light gives it.
 - **Attack:** which of these follow from others?
+
+## Light's own count follows (Jan 2, Pusey session, step 666)
+
+For hard problem 3, and for the Lincoln session, whose guess it was.
+- **Each square is left alone or gone round, each way counts once, and each is compared with each** (step 454). Then light of one angle lets its charges go, with no count put in (`checks/EachOnceScan.py`, `checks/EachOnceLong.log`). Three readings are tried, and it is so in all.
+- **So item 5 is off the list of step 662.**
+- **For the light of names the same rule gives a count of 0.6 or less,** and not 5. So item 7 is harder now.
+- **Open:** which reading holds, and what is different with the light of names.
