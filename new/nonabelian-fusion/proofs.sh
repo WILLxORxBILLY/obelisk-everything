@@ -1,0 +1,28 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+pin=fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+case "$(lean --version)" in *'version 4.36.0,'*) ;; *) echo "Lean 4.36.0 required" >&2; exit 1;; esac
+if [ -z "${MATHLIB_DIR:-}" ]; then
+  MATHLIB_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/obelisk-mathlib-$pin"
+  if [ ! -d "$MATHLIB_DIR" ]; then
+    git clone --depth=1 --branch v4.36.0 https://github.com/leanprover-community/mathlib4.git "$MATHLIB_DIR" >&2
+  fi
+fi
+test "$(git -C "$MATHLIB_DIR" rev-parse HEAD)" = "$pin"
+test -z "$(git -C "$MATHLIB_DIR" status --porcelain --untracked-files=no)"
+echo "Mathlib $pin"
+if [ "${MATHLIB_OFFLINE:-0}" != 1 ]; then
+  (cd "$MATHLIB_DIR" && lake exe cache get Mathlib/Analysis/InnerProductSpace/Basic.lean \
+   Mathlib/Topology/Connected/Clopen.lean Mathlib/Topology/Order/IntermediateValue.lean \
+   Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Ring.lean Mathlib/LinearAlgebra/Eigenspace/Basic.lean \
+   Mathlib/RingTheory/RootsOfUnity/PrimitiveRoots.lean \
+   Mathlib/Topology/Homotopy/Contractible.lean Mathlib/Topology/MetricSpace/ProperSpace.lean) >&2
+fi
+for file in Components Path Nine Audit Grading Analytic Support; do
+  lean -DwarningAsError=true "$file.lean"
+done
+lp=$(cd "$MATHLIB_DIR" && lake env printenv LEAN_PATH)
+for file in Root Degree Geometry Index; do
+  LEAN_PATH="$lp" lean -DwarningAsError=true "$file.lean"
+done
