@@ -1,5 +1,11 @@
 # Obelisk master unification
 
+**[V · The ten cases and the missing phase](descent/README.md)** · [Offline atlas](descent/atlas.html) · [Five plates](descent/plates.pdf) · [406 statements and 475 links](descent/graph.json) · [Branch checkpoint](descent/intake/closing.tsv) · [Replay](descent/replay.sh)
+
+* [Minimal cancellation](descent/CORE.md) and [minimum phase disclosure](descent/relative/ROOTS.md) recover the same two cells. [Spin descent](descent/SPIN.md) composes their phases with all signed changes of frame.
+* [One adaptive turn](descent/CORNER.md) determines every real pure target against mixed alternatives. [The radius moment and entropy bounds](descent/ENTROPY.md) yield a [uniform noisy inverse](descent/STABILITY.md) with sharp squared radius 17/25.
+* [Charged computation](descent/source/README.md), [robust observation](descent/intake/README.md) and [one joint schedule](descent/JOINT.md) give a 12, 5, 4 bit memory frontier for zero, one or two trusted rereads. [Cross-session handoff](descent/README.md#cross-session-handoff).
+
 **[IV · The moving quaternionic reference](quaternion/README.md)** · [Offline atlas](quaternion/atlas.html) · [Five plates](quaternion/plates.pdf) · [318 statements and 390 links](quaternion/graph.json) · [54 branch pins](quaternion/closing/refs.tsv) · [Replay](quaternion/logs/replay.log)
 
 * [Thirty forward pulses](quaternion/FORWARD.md) attain five independently returning settings for all 100 hidden directions. The [panel frontier](quaternion/tomography/TOMOGRAPHY.md) separates the forward, depth and setup costs.

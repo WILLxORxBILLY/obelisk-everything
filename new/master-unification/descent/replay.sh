@@ -41,3 +41,16 @@ echo 'Checking native cyclic correction, four-probe decoder and shortest live wo
 python3 logic.py "$x" "$k"|diff logs/logic.log -
 for p in Spin.obl Probe.obl Lines.obl logic.json; do cmp "$k/$p" "data/$p"; done
 echo 'PASS Master V native, arithmetic, search, adverse controls and Lean components'
+echo 'Checking the closing interval, tomography, moments and Lean bounds'
+(cd intake; python3 closing.py |diff closing.log -)
+python3 tomography.py "$x" "$k"|diff logs/tomography.log -
+for p in Corner.obl tomography.json; do cmp "$k/$p" "data/$p"; done
+lean -DwarningAsError=true Corner.lean |diff logs/corner.log -
+python3 entropy.py |diff logs/entropy.log -
+python3 stability.py |diff logs/stability.log -
+cp graph.json "$d/graph.json"
+cp atlas.html "$d/atlas.html"
+python3 assemble.py |diff logs/graph.log -
+cmp graph.json "$d/graph.json"
+cmp atlas.html "$d/atlas.html"
+echo 'PASS closing additions, generated graph and offline HTML'

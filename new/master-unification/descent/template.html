@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk V · What one more turn reveals</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1210px;padding:22px 30px;color:#11293c;background:#f6f5ef;font:16px/1.44 system-ui,sans-serif}
+header,nav,.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #abbabd;padding-bottom:12px;letter-spacing:2px}
+small,header,label,.tag{font:600 12px/1.55 ui-monospace,monospace;letter-spacing:1px;color:#435a6a}nav{margin:16px 0}
+button,select,input{font:inherit;max-width:100%;color:#12354b}button,select,input:not([type=range]){border:1px solid #b6c8c5;background:#fff;padding:8px 12px;border-radius:5px;cursor:pointer}
+button[aria-pressed=true],.hot{background:#12354b;color:white}button:hover{box-shadow:inset 0 0 0 2px #e08b47}input{accent-color:#007e71}
+h1,h2,p{margin:0 0 10px}h1{font:normal clamp(29px,4vw,47px)/1.14 Georgia,serif;letter-spacing:-.7px}h2{font:normal 24px/1.2 Georgia,serif}
+.grid{display:grid;grid-template-columns:1.17fr 1fr;gap:16px;margin:18px 0}.grid>*{min-width:0}
+article{padding:19px;background:#fff;border:1px solid #d0d9d5;border-radius:7px}
+.num{font:500 34px/1.45 Georgia;color:#007363}svg{display:block;width:100%}svg text{font:15px ui-monospace,monospace}
+b{color:#0d5361}footer{font-size:14px;border-top:1px solid #adbdb8;padding-top:12px}a{color:#006758}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:7px 4px;text-align:left;border-bottom:1px solid #dae3df}th{font-weight:500;color:#516474}#list{max-height:410px;overflow:auto}#list button,#detail button{width:100%;text-align:left;margin:3px 0}
+.knobs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.knobs input{width:100%}.note{padding:12px;background:#edf5f1;margin:8px 0}section[hidden]{display:none}.dots{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.dots button{padding:7px 0;font-size:15px}.bad{color:#ad481a}#path{overflow-wrap:anywhere}#choice{max-width:100%}
+@media(max-width:760px){body{padding:14px}.grid{grid-template-columns:1fr}nav button{font-size:14px;padding:8px}article{padding:13px}td,th{font-size:13px}#list{max-height:230px}}
+@media print{body{padding:0;background:white;max-width:none}nav,.screen{display:none}header{margin-bottom:22px}article{break-inside:avoid}h1{font-size:41px}*{print-color-adjust:exact}}
+</style>
+<header><b>OBELISK &nbsp; / &nbsp; MASTER V</b><span id="plate">COMPARISON · SIGN · RETURN</span></header>
+<nav></nav>
+<section><h1>One turn resolves the quaternionic ambiguity</h1>
+<p>When both marginals are pure, the unknown joint state occupies a four-dimensional real space. Select a left edge and a right axis to expose all nine remaining coordinates.</p>
+<div class="grid"><article><h2>Choose the marginal directions</h2><p>Adjust the squared components on each side. Each column is normalized separately.</p>
+<div id="knobs" class="knobs"></div>
+<div class="line"><button onclick="preset(0)">Equal weights</button><button onclick="preset(1)">Axis pair</button><button onclick="preset(2)">Unequal</button></div>
+<svg id="weights" viewBox="0 0 520 160"></svg>
+<small>TEAL · SELECTED &nbsp; / &nbsp; GREY · OTHER AXES</small></article>
+<article><h2>What the next panel can see</h2><select id="choice" onchange="reveal()"><option value="-1">Choose the strongest turn</option></select>
+<div id="gain"></div><svg id="rectangle" viewBox="0 0 460 178"></svg>
+<table><tr><th>Target</th><th>Adaptive</th><th>Fixed</th></tr><tr><td>Pure ray</td><td>1</td><td>3</td></tr><tr><td>Any density on the corner</td><td>1</td><td>4</td></tr><tr><td>Unrestricted density</td><td>10</td><td>10</td></tr></table></article></div>
+<footer>Extra elementary settings with all produced actors. The optimal guaranteed squared gain is <b>8/25</b> for exact marginal directions. The 4 × 4 grid shows newly exposed grades. The 3 × 3 grid shows squared gains along singular directions. Measurements require repeatable preparation.</footer></section>
+<section hidden><h1>The two cells remember a sign</h1><p>The ten points determine the chart and the 36 local products. A loop can restore them all and reverse a calibrated quaternion phase.</p>
+<div class="grid"><article><div class="line"><label>CHART <input type="number" id="pos" min="0" max="12095" value="0" onchange="jump(this.value)"></label><button onclick="jump(0)">Base</button><button onclick="exchange()">Swap at base</button></div>
+<svg id="cells" viewBox="0 0 530 285"></svg><div class="line" id="turns"></div>
+<p id="path" class="note"></p><small>ORIGINAL EIGHT · APPLY A TURN ABOVE</small></article>
+<article><h2>Signed support and the hidden panel</h2><div id="sign"></div>
+<svg id="spectrum" viewBox="0 0 450 168"></svg>
+<p>In the uncorrected spin class, 110 singular directions register a response. Subtracting the first block Pontryagin class cancels exactly the 100 hidden directions.</p>
+<p><b>10</b> exposed · <b>25</b> cross products · <b>1</b> identity · <b>100</b> hidden</p>
+<small>THE 136 ENTRIES ARE GROUPED BY TYPE</small></article></div>
+<footer>12,096 supports require 14 bits. A calibrated quarter distinguishes 24,192 oriented classes and needs 15 bits with ordinary coefficients. The 14-letter exchange shows the obstruction. These counts describe labels, not a Hilbert-space cost.</footer></section>
+<section hidden><h1>Which comparison record forces the chart?</h1><p>Start with the target chart. Remove a comparison to see how many alternatives still agree. These are exact counts on the full orbit.</p>
+<div class="grid"><article><h2>Matching supports</h2><div id="probe" class="line"></div><div id="remain"></div><svg id="down" viewBox="0 0 500 225"></svg><small>LOGARITHMIC HEIGHT · BEST FIXED TESTS OF EACH SIZE</small></article>
+<article><h2>Five possible counted radii</h2><table id="counts"></table>
+<p class="note">With one visit per case, the ordered hot pairs (1,2) and (4,35) both return 91/100 only on the target chart.</p><div id="now"></div></article></div>
+<footer>Changing row multiplicities can preserve the signed algebra and move the radius. Distinguishing 91/100 tolerates absolute squared-radius error strictly below 3/200. The count panel is blind to exchange of the two cells.</footer></section>
+<section hidden><h1>What survives a failed comparison?</h1><p>Select a grade and corrupt one of the twelve answers. Each key controls a permutation on an unknown four-state marker. A fault changes both the update and the linear log.</p>
+<div class="grid"><article><label>INPUT GRADE <input id="grade" type="number" value="1" min="0" max="255" onchange="fault()"></label> <button onclick="err=0;fault()">No fault</button><div class="num" id="syndrome"></div>
+<div id="key" class="dots"></div><small>KEY / RECEIVED BIT · SELECT A KEY TO FLIP ITS ANSWER</small>
+<p id="fix" class="note"></p><div id="marks"></div></article>
+<article><h2>Minimum linear record</h2><svg id="cost" viewBox="0 0 450 185"></svg>
+<p>Four parity checks locate the error. Fault nine needs the singular response 143. One additional log bit stores parity mask 42, so a single trusted comparison suffices for every other fault.</p>
+<p>Without a reread, all response differences together distinguish every grade. With arbitrary incoming markers the entire twelve-bit word must survive.</p></article></div>
+<footer>For this program, the clean two-resident compilation uses 36 conditional switches and 2,084 F18 attempts. Error correction is priced at comparison level. Arbitrary failed internal pulses require a separate fault model.</footer></section>
+<section hidden><h1>How the chart changes spectral entropy</h1><p>Each point is an exact mean over length-k words from all 120 charged actors. Both initial radii approach the same mean. No individual path is forced to follow this curve.</p>
+<div class="grid"><article><h2>Squared radius after k turns</h2>
+<svg id="trend" viewBox="0 0 520 305"></svg>
+<label>WORD LENGTH <input type="range" min="0" max="12" id="steps" value="3" oninput="trend()"></label><div id="means" class="note"></div></article>
+<article><h2>Extrema on 12,096 charts</h2><p>For a stabilizer ray there are only two possibilities. For a flat ray the squared radius is always 5/9.</p>
+<svg viewBox="0 0 450 148"><text x="0" y="20">Stabilizer</text><rect y="30" width="200" height="34" fill="#12354b"/><rect x="200" y="30" width="250" height="34" fill="#ba552f"/><text x="20" y="52" fill="white">5,376 at 0</text><text x="223" y="52" fill="white">6,720 at 1</text><text x="0" y="97">Flat</text><rect y="106" width="450" height="34" fill="#007e71"/><text x="20" y="129" fill="white">12,096 at 5/9</text></svg>
+<p class="num">4/9 ≤ mean H ≤ H(5/9)</p><p>H is the binary spectral entropy of a marginal. The upper endpoint is about 0.550048 bits with eigenvalues (3 ± √5)/6. The lower endpoint is attained by 4,320 signed projectors.</p></article></div>
+<footer>The chart variance is (S − 5/3)/54, where S is the sum of fourth powers of the 135 nonconstant symmetric expectations. The word mean has contraction factor 2/5. Both identities require a real pure ray.</footer></section>
+<section hidden><h1>Trace a claim through the program</h1><p id="total"></p><div class="grid"><article><input id="search" placeholder="Search claims or identifiers" oninput="search()" value="adaptive5"><div id="list"></div></article><article id="detail"></article></div><footer>Links to earlier releases use the accompanying repository layout. Peer claims are labelled separately. An unresolved edge names a missing implication.</footer></section>
+<script>
+const [G,O,B,F,gates]=/*DATA*/, $=s=>document.getElementById(s),seq=n=>Array.from({length:n},(_,i)=>i),green='#007e71',red='#c15d32',navy='#16394d',grey='#dbe5e4';
+function box(x,y,w,h,c){return '<rect rx="3" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'}
+function txt(x,y,s,c=navy){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'">'+s+'</text>'}
+function line(x,y,u,v,c){return '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="1.6"/>'}
+function tab(k){document.querySelectorAll('section').forEach((s,i)=>s.hidden=i!==k);document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));if(k===2)probe()}
+const button=(s,f,el)=>{let b=document.createElement('button');b.innerText=s;b.onclick=f;el.append(b);return b};
+['01  Tomography','02  Spin','03  Geometry','04  Recovery','05  Entropy','06  Proof graph'].forEach((s,i)=>button(s,()=>tab(i),document.querySelector('nav')))
+function wt(x){let n=0;while(x){n++;x&=x-1}return n}
+const hit=(a,x)=>wt(B.Y[a]&B.Y[x])%2, tr=(a,x)=>x^(a*hit(a,x)),base=O.base
+const combos=[];for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)for(let k=0;k<5;k++)combos.push([i,j,k])
+function mask([i,j,k]){return base[0][i]^base[0][j]^base[1][k]}
+combos.forEach((p,i)=>$('choice').add(new Option('Manual · '+p[0]+p[1]+' × '+p[2]+' · actor '+mask(p),i)))
+for(let t=0;t<2;t++)$('knobs').innerHTML+='<div><small>'+['LEFT · n','RIGHT · m'][t]+'</small>'+seq(5).map(i=>'<label class="line">'+i+'<input style="flex:1" type="range" min="0" max="100" value="20" oninput="reveal()"></label>').join('')+'</div>'
+function preset(i){document.querySelectorAll('#knobs input[type=range]').forEach((e,j)=>e.value=[20,j%5===0?100:0,[4,8,8,30,50,11,4,35,32,18][j]][i]);$('choice').value=-1;reveal()}
+function reveal(){
+ let data=[...document.querySelectorAll('#knobs input[type=range]')].map(i=>+i.value)
+ const [n,m]=[0,5].map(t=>{let x=data.slice(t,t+5),z=x.reduce((a,b)=>a+b);return x.map(v=>z?v/z:.2)})
+ const strength=([i,j,k])=>(n[i]+n[j])*(1-m[k])
+ let p=+$('choice').value<0?combos.reduce((x,y)=>strength(x)>=strength(y)?x:y):combos[+$('choice').value]
+ let [i,j,k]=p, a=n[i]+n[j],b=1-m[k],gain=a*b
+ $('gain').innerHTML='<div class="num">'+gain.toFixed(4)+' <small>MINIMUM SQUARED GAIN</small></div>Actor <b>'+mask(p)+'</b> · edge '+i+j+' × axis '+k+' · '+(gain>0?'full recovery':'<span class="bad">collision remains</span>')
+ $('weights').innerHTML=[n,m].map((d,t)=>d.map((v,r)=>{let x=15+265*t+48*r;return box(x,115-95*v,36,95*v+.1,(t?k===r:[i,j].includes(r))?green:grey)+txt(x+18,105-95*v,Math.round(v*100)+'%')+txt(x+18,140,r)}).join('')).join('')
+ let l=seq(5).filter(z=>z!==i&&z!==j),right=seq(5).filter(z=>z!==k)
+ let ls=[base[0][i]^base[0][j],...l.map(q=>l.filter(r=>r!==q).reduce((x,y)=>x^base[0][y],0))]
+ $('rectangle').innerHTML=ls.map((x,t)=>right.map((y,r)=>box(12+53*r,12+34*t,49,30,navy)+txt(37+53*r,32+34*t,x^base[1][y]^base[1][k],'white')).join('')).join('')+[a,a,2-a].map((v,t)=>seq(3).map(r=>box(244+67*r,12+46*t,64,42,v*b>0?green:red)+txt(276+67*r,38+46*t,(v*b).toFixed(2),'white')).join('')).join('')+txt(115,169,'16 new grades')+txt(340,169,'9 squared gains')
+}
+const index=new Map(O.states.map((z,i)=>[z.join(),i])), order=(x,y)=>x-y
+let z=base,idx=0,word=[]
+function render(){
+ let sign=z[0][0]<z[1][0]
+ idx=index.get((sign?z:[z[1],z[0]]).join());$('pos').value=idx
+ $('path').innerText='Chart '+idx+' · '+word.length+' turns · '+(word.join(' ')||'initial order')
+ $('cells').innerHTML=O.states[idx].map((c,t)=>{
+ let pts=c.map((x,k)=>[135+t*257+99*Math.sin(2*Math.PI*k/5),141-99*Math.cos(2*Math.PI*k/5)])
+ let ink=sign!==(t===0)?red:green
+ return pts.map((p,i)=>pts.slice(0,i).map(q=>line(...p,...q,ink)).join('')).join('')+pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="21" fill="'+ink+'"/>'+txt(x,y+5,c[i],'white')).join('')+txt(135+t*257,274,ink===green?'+ quarter':'− quarter',ink)
+ }).join('')
+ $('sign').innerHTML='<p class="num">'+(sign?'+1':'−1')+' <small>FIRST SORTED CELL · QUARTERS</small></p>'
+}
+function jump(k){k=Math.max(0,Math.min(12095,Math.trunc(k)||0));let path=[];while(k){let [p,a]=O.parents[k];path.unshift(a);k=p}z=base;word=[];path.forEach(move);render()}
+function move(a){z=z.map(c=>c.map(x=>tr(a,x)).sort(order));word.push(a)}
+function exchange(){jump(0);[8,2,1,64,4,128,8,32,2,16,128,32,64,16].forEach(move);render()}
+seq(8).forEach(i=>button(2**i,()=>{move(2**i);render()},$('turns')))
+$('spectrum').innerHTML=seq(136).map(i=>box(12+i%17*25,4+Math.floor(i/17)*20,22,17,i<10?green:i<35?'#81a3b2':i===35?navy:red)).join('')
+function bars(id,labels,vals,log){
+ $(id).innerHTML=vals.map((n,i)=>{let w=log?305*Math.log2(n)/14:238*n/12;return txt(log?60:80,33+42*i,labels[i])+box(log?119:166,14+42*i,w+2,26,i===vals.length-1?green:navy)+txt((log?150:189)+w,33+42*i,n)}).join('')
+}
+bars('down',['0 tests','1 test','2 tests','3 tests','4 tests'],[12096,...O.mins,1],true)
+bars('cost',['No reread','One reread','Two rereads'],[12,5,4],false)
+$('cost').innerHTML+=txt(225,163,'Bits of protected linear log')
+let on=[true,true,true,true]
+function probe(){
+ $('probe').replaceChildren()
+ O.proof.forEach((a,i)=>button('Key '+a,()=>{on[i]=!on[i];probe()},$('probe')).setAttribute('aria-pressed',on[i]))
+ let keep=O.states.filter(c=>O.proof.every((a,i)=>!on[i]||c.flat().reduce((n,x)=>n+hit(a,x),0)===2))
+ $('remain').innerHTML='<div class="num">'+keep.length+' <small>INCLUDING THE TARGET</small></div>'+(keep.length>1?'Another fit · '+keep[1].join(' / '):'The signed orientation is still free.')
+ let rows=[[1,2],[4,35]].map(([a,b])=>{let r=[0,0,0,0];z.flat().forEach(x=>r[2*hit(a,x)+hit(b,x)]++);return r.join()})
+ $('counts').innerHTML='<tr><th>00,01,10,11</th><th>Pairs</th><th>U</th><th>r²</th></tr>'+O.distribution.map(([r,n,v])=>'<tr style="background:'+(rows.includes(r.join())?'#d4f1e7':'white')+'"><td>'+r+'</td><td>'+n+'</td><td>'+v[1]+'</td><td>'+v[3]+'</td></tr>').join('')
+ $('now').innerText='Chart '+idx+' from the Spin tab · '+rows.join(' and ')
+}
+let err=9
+function fault(){
+ let x=Math.max(0,Math.min(255,Math.trunc(+$('grade').value)||0));$('grade').value=x
+ let d=err?1<<(err-1):0,y=F.keys.reduce((n,k,i)=>n^(hit(x,k)<<i),d),syn=F.parity.reduce((n,k,i)=>n+((wt(k&y)%2)<<i),0)
+ $('syndrome').innerHTML=syn.toString(2).padStart(4,'0')+' <small>SYNDROME · '+(err?'FAULT '+err:'CLEAN')+'</small>'
+ $('key').replaceChildren()
+ F.keys.forEach((k,i)=>{let b=button(k+' / '+(y>>i&1),()=>{err=i+1;fault()},$('key'));b.setAttribute('aria-pressed',i+1===err)})
+ let r=F.repair[err],Q=wt(B.Y[x])>>1&1
+ $('fix').innerText='q = '+Q+' · '+(!r?'No response needed':r===143?'Singular response 143 · use mask 42 or reread 1 and 142':'Reread charged key '+r)+' · response '+hit(x,r)
+ $('marks').innerHTML='<table><tr><th>Start</th><th>Received</th><th>Restored answer</th></tr>'+seq(4).map(p=>{
+ let t=p>>1,e=p&1
+ for(let i=0;i<12;i++)if(y>>i&1){e^=(t&(F.v>>i))^(F.w>>i&1);t^=F.u>>i&1}
+ let v=''+t+e;t^=wt(d&F.u)%2;e^=(t&(wt(d&F.v)%2))^(wt(d&F.w)%2)^hit(x,r)
+ if((2*t+e)!==(p^Q))throw Error('correction')
+ return '<tr><td>'+p.toString(2).padStart(2,'0')+'</td><td>'+v+'</td><td>'+t+e+'</td></tr>'}).join('')+'</table>'
+}
+$('total').innerText=G.nodes.length+' statements · '+G.edges.length+' typed dependencies · choose any node to follow its proof or open question.'
+function detail(v){
+ let el=$('detail');el.replaceChildren()
+ for(let [k,s] of [['small',v.id],['h2',v.title],['p',v.statement],['p',v.status]]){let x=document.createElement(k);x.innerText=s;el.append(x)}
+ let a=document.createElement('a');a.href=v.source;a.textContent='Open source';el.append(a)
+ for(let e of G.edges.filter(e=>e.to===v.id||e.from===v.id)){
+ let k=e.to===v.id?e.from:e.to;button((k===e.from?'← ':'→ ')+k+' · '+e.type+' · '+e.claim,()=>detail(G.nodes.find(n=>n.id===k)),el)}
+}
+function search(){
+ $('list').replaceChildren()
+ G.nodes.filter(v=>[v.id,v.title,v.statement].join(' ').toLowerCase().includes($('search').value.toLowerCase())).forEach(v=>button(v.id+' · '+v.title,()=>detail(v),$('list')))
+}
+function trend(){
+ let k=+$('steps').value,mean=(t,h)=>5/9+(t-5/9)*.4**h,X=i=>46+37*i,Y=x=>253-220*x
+ $('trend').innerHTML=line(46,Y(5/9),490,Y(5/9),grey)+line(X(k),18,X(k),253,grey)+[0,1].map(t=>seq(13).map(i=>{
+ let x=X(i),y=Y(mean(t,i)),ink=t?red:navy
+ return (i?line(X(i-1),Y(mean(t,i-1)),x,y,ink):'')+'<circle cx="'+x+'" cy="'+y+'" r="'+(i===k?7:3)+'" fill="'+ink+'"/>'}).join('')).join('')+seq(7).map(i=>txt(X(2*i),279,2*i)).join('')+txt(20,38,'1')+txt(20,258,'0')+txt(20,135,'5/9',green)
+ $('means').innerText='k = '+k+'   ·   from 0 → '+mean(0,k).toFixed(6)+'   ·   from 1 → '+mean(1,k).toFixed(6)
+}
+trend();preset(0);jump(0);probe();fault();search();detail(G.nodes.find(n=>n.id==='adaptive5'));tab(0)
+</script></html>
