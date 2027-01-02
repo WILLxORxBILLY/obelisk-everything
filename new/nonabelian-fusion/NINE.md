@@ -18,7 +18,7 @@ $$ A=\{m_R\}',\qquad B=\{m_{D_1},m_{D_2},m_{D_3}\}'. $$
 
 Indeed the two final row charges must agree and fuse uniquely to vacuum. In the columns, every allowed tuple of three terminal charges has vacuum multiplicity one. Within a fixed tuple the tensor product of full local actions gives the full matrix algebra. The central projections onto different tuples are available. The equalities follow including all local multiplicities. This last multiplicity-one fact matters specifically at three columns.
 
-Thus inclusion gives two separate **commuting finite groups** in the pure projective image
+Thus inclusion gives two separate **finite abelian groups** in the pure projective image
 $$G_R=\langle m_{U_1},m_{U_2},m_{U_3},m_R\rangle,\qquad
 G_D=\langle m_{U_1},m_{U_2},m_{U_3},m_{D_1},m_{D_2},m_{D_3}\rangle.$$
 Each generator has order five. There is no assertion that $G_R$ commutes with $G_D$. Relations and equality of projective matrices transfer both ways under the field embedding into the conjugate theory. All meridians remain attached to their original labeled splits since we pulled the labels back with each sorting permutation.
@@ -76,5 +76,7 @@ for a matched six-strand braid b. The changes just made preserve N and are unita
 By [Theorem A](BRAIDS.md), $p>0$. Explicitly, zero would turn the fifth powers of the three column exchanges into a conjugated reflection about a vector in the computational space. The vector cannot be maximally entangled since its algebraic-integer marginal cannot equal $1/2$. The reflection would be an exact leakage-free entangler, contradicting [Ng, Theorem 1.1](https://hexagonmath.org/pdf/2612.12609v1). The direct period-section proof in A is another option.
 
 For completeness, the active-set dimensions at weights $0,1,2,3$ are $1,2,3,5$. In the w=2 sectors the row-vacuum line sees all three allowed labels by the four-strand residue calculation in [v6](https://github.com/WILLxORxBILLY/obelisk-v6/blob/5ef91bb9c3c6b99046c3fd0d788605ac82b76e89/research/categorical-overlap/fibonacci.md). In w=3 the four even labels are forced by the same calculation and the fifth by $p>0$. Thus each of these sectors is irreducible for the joint commutants. Their column supports distinguish the sectors. The sole shared irreducible is the all-τ output at w=1 in each of three copies, distinguished from w=0 by the row charge. In the weighted complete-index formula this row gives $(2+2+2)/1=6$. The private w=1 rows give 2 and every remaining row gives 1. A zero would instead have added the five-dimensional sector to the shared numerator. This proves N.
+
+**All original grid sizes.** Combining this result with the earlier transfer [K](RECTANGLE.md) gives $I_c=L F_L/F_{L-1}$ for every $L≥2$ in the two-upper, one-lower constituent grid at total vacuum, subject to the same inclusion. The proof here uses three columns for multiplicity one and nine leaves for the disk extension. The other sizes use K and the v6 support estimates.
 
 **Scope.** The lower bound in [C](BRAIDS.md) remains true in terms of the length of the induced six-point word. The geometric argument supplies no bound on that length in terms of the original nine-strand word. A separate original-length estimate is given in [the checks](NINE-CHECKS.md). Neither a fixed prime precision nor a finite exhaustion is used to infer universal nonvanishing.

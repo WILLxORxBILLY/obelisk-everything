@@ -1,0 +1,106 @@
+"""Deterministic print edition of the nine-strand notes and standalone vector plate."""
+from pathlib import Path
+import os,re,subprocess
+os.environ.update(SOURCE_DATE_EPOCH='1704067200',TZ='UTC')
+root='https://github.com/WILLxORxBILLY/obelisk-everything/blob/research/nonabelian-fusion-d92abba-6b38/new/nonabelian-fusion/'
+header=r"""
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage{tikz,fancyhdr,titlesec}
+\definecolor{sea}{HTML}{006961}
+\definecolor{ink}{HTML}{15343E}
+\definecolor{rust}{HTML}{A3391B}
+\AtBeginDocument{\hypersetup{urlcolor=sea,linkcolor=sea}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}OBELISK\quad /\quad NON-ABELIAN FUSION}
+\fancyhead[R]{\small\sffamily\color{ink}NINE CONSTITUENTS\quad /\quad \thepage}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}RESEARCH NOTE\quad /\quad PAPER PROOF\quad /\quad INDEPENDENT REVIEW PENDING}
+\titleformat{\section}{\color{ink}\huge\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\Large\bfseries}{}{0pt}{}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{3em}\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+"""
+plate=r"""
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,draw=ink,text=ink,line width=.85pt,
+dot/.style={circle,fill=sea,inner sep=2pt}, label/.style={font=\small\sffamily}]
+\draw[sea,line width=1.4pt] (0,0)--(14.4,0);
+\node[anchor=west,font=\sffamily\bfseries,text=sea] at (0,-.42) {01\quad THE SAME THREE UPPER PAIRS};
+\foreach \j in {1,2,3}{
+\pgfmathsetmacro{\x}{3.6*\j}
+\draw (\x-.46,-1.18) -- (\x,-1.7) -- (\x+.46,-1.18);
+\node[dot] at (\x,-1.7) {};
+\node at (\x-.46,-.95) {$\tau$};
+\node at (\x+.46,-.95) {$\tau$};
+\draw[sea] (\x,-1.7)--(\x,-2.27);
+\node at (\x,-2.54) {$U_{\j}$};
+\node[text=rust] at (\x+1.10,-2.54) {$b_{\j}$};
+}
+\node[label] at (7.2,-3.16) {Resolve the upper charges to $\tau$. The three lower leaves remain single.};
+\draw[ink!35] (0,-3.63)--(14.4,-3.63);
+\node[anchor=west,font=\sffamily\bfseries,text=sea] at (0,-4.08) {02\quad TWO SEPARATE SPECIALIZATIONS};
+\foreach \j in {1,2,3}{
+\pgfmathsetmacro{\x}{.4+.84*\j}
+\draw[sea] (\x,-5.08)--(2.08,-5.97);
+\draw[rust] (\x+3,-5.08)--(5.08,-5.97);
+\node at (\x,-4.86) {$U_{\j}$};
+\node at (\x+3,-4.86) {$b_{\j}$};
+\pgfmathsetmacro{\y}{6.7+2*\j}
+\draw[sea] (\y-.37,-5.08)--(\y,-5.59);
+\draw[rust] (\y+.37,-5.08)--(\y,-5.59);
+\draw (\y,-5.59)--(10.7,-6.67);
+\node at (\y-.37,-4.86) {$U_{\j}$};
+\node at (\y+.37,-4.86) {$b_{\j}$};
+\node[dot] at (\y,-5.59) {};
+}
+\node[dot] at (10.7,-6.67) {};
+\draw (2.08,-5.97)--(5.08,-5.97);
+\node[dot] at (2.08,-5.97) {};\node[dot] at (5.08,-5.97) {};
+\node[fill=white] at (3.58,-5.97) {$1$};
+\node[label] at (3.58,-7.05) {Rows $\cdot$ both triples in vacuum};
+\node[label] at (10.7,-7.05) {Columns $\cdot$ three pair charges $\tau$};
+\node at (7.2,-7.85) {The two lines have $|v^*\rho_6(b)e|^2>0$ for every allowed transport.};
+\draw[ink!35] (0,-8.42)--(14.4,-8.42);
+\node[anchor=west,font=\sffamily\bfseries,text=sea] at (0,-8.9) {03\quad THE FOUR MISSING DIRECTIONS};
+\foreach \x/\r/\c/\j in {0/1/sea/0,2.6/6/rust/1,6/10/sea/2,10.4/4/rust/3}{
+\node[anchor=west] at (\x,-9.64) {$E_{\j}$};
+\foreach \k in {1,...,\r}{\fill[\c] (\x+.26*\k,-10.25) circle (.094);}
+\node[anchor=west,label] at (\x,-10.82) {Rank \r};
+}
+\node[anchor=west,label] at (0,-11.55) {Negative index $10=6+4$. The open disk in $\mathrm{Hom}(E_0,E_3)$ supplies the last four.};
+\draw[sea,line width=1.4pt] (0,-12.12)--(14.4,-12.12);
+\end{tikzpicture}
+\end{center}
+"""
+replace=dict(zip('∈≡→φδ⊗λ−τ⊕ζ≤ξ↦θπα≥σ',r'\in \equiv \to \varphi \delta \otimes \lambda - \tau \oplus \zeta \le \xi \mapsto \theta \pi \alpha \ge \sigma'.split()))
+def texmath(m):
+    t=m[0]
+    t=t.replace('√λ',r'\sqrt{\lambda}').replace('√φ',r'\sqrt{\varphi}').replace('√5',r'\sqrt{5}')
+    return ''.join(replace[c]+' ' if c in replace else c for c in t).replace(' $','$')
+def read(name):
+    s=Path(name+'.md').read_text()
+    s=re.sub(r'`([a-f0-9]{32})([a-f0-9]{32})`',r'`\1`\\allowbreak`\2`',s)
+    s=re.sub(r'\]\((?!https:)([^)]+)\)',r']('+root+r'\1)',s)
+    s=re.sub(r'```text.*?```','\n[See the opening plate for the two boundary trees.]\n',s,flags=re.S)
+    s=re.sub(r'\$\$.*?\$\$|\$[^$]+?\$',texmath,s,flags=re.S)
+    for ch,k in replace.items():s=s.replace(ch,'$'+k+'$')
+    return s
+def raw(s):return '\n\n```{=latex}\n'+s+'\n```\n\n'
+def build(folder):
+    note='# The nine-strand obstruction\n\nArbitrary constituent braids on the three-column Fibonacci grid at fixed vacuum. Under the represented cell inclusion the complete index is **six at every word length**.\n\n'+raw(plate)
+    note+='The argument proceeds from commuting cut twists to a motion of six marked points. The geometric proof follows the application. The final section gives a direct six-point check, a quantitative bound, and the native replay.\n'
+    for name in ['NINE','THICKENING','NINE-CHECKS']:note+=raw(r'\clearpage' if name!='NINE-CHECKS' else r'\medskip')+read(name)
+    (folder/'header.tex').write_text(header)
+    cmd=['pandoc','--from=markdown+tex_math_dollars','--to=latex','--standalone','-H','header.tex','-V','geometry:margin=23mm','-V','fontsize=11pt','-V','papersize=a4','-o','proof.tex']
+    subprocess.run(cmd,cwd=folder,input=note.encode(),check=True)
+    for _ in range(2):
+        data=subprocess.run(['pdflatex','-halt-on-error','-interaction=nonstopmode','proof.tex'],cwd=folder,stdout=subprocess.PIPE)
+        if data.returncode:raise ValueError(data.stdout.decode(errors='replace')[-1200:])
+    for l in (folder/'proof.log').read_text().splitlines():
+        if 'Overfull' in l or 'Missing character' in l:print(l)
+    Path('nine.pdf').write_bytes((folder/'proof.pdf').read_bytes())
+if __name__=='__main__':
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory() as td:build(Path(td))

@@ -20,6 +20,20 @@ Constituent control: same permutation, pair-vacuum weights 0 and 7-4phi.
 A6 order, 3-cycles, local tuples, B simples, B invertibles, B dimension: 360 40 7813 3908 32 746496
 SU(2)_4 exact pure projector transports, length 0..4: [0, 0, 0, 0, 10]
 All bond sets through 15 strands, square routing and Boolean masks agree.
+B9 relations, 7 triple twists, active ranks: [1, 2, 2, 3, 2, 3, 3, 5]
+Row to column word: (6, 7, 3, 4, 5, 6) permutation: [1, 2, 7, 3, 4, 8, 5, 6, 9]
+Physical letters, p in (1,phi), valuation of p: 6 (-11, 7) 2
+Physical letters, p in (1,phi), valuation of p: 10 (-116, 72) 2
+Physical letters, p in (1,phi), valuation of p: 22 (-1451, 897) 2
+Physical letters, p in (1,phi), valuation of p: 30 (-50866, 31437) 2
+Same permutation controls: internal pair transport fails with inclusion, cross-cut winding loses inclusion.
+Column weights (1,phi): [(-3, 2), (5, -3), (5, -3), (5, -3), (-11, 7)]
+n, rooted shapes, ranks, F partitions, determinant: 6 3 [1, 3, 1] 2 5
+n, rooted shapes, ranks, F partitions, determinant: 7 6 [1, 4, 3] 3 3
+n, rooted shapes, ranks, F partitions, determinant: 8 11 [1, 5, 6, 1] 5 7
+n, rooted shapes, ranks, F partitions, determinant: 9 23 [1, 6, 10, 4] 6 4
+n, rooted shapes, ranks, F partitions, determinant: 10 46 [1, 7, 15, 10, 1] 9 9
+Curvature and horizontal-metric negative controls passed.
 F5 residue free strands, ambient, partitions, pairs checked: 2 2 2 3
 F5 residue free strands, ambient, partitions, pairs checked: 3 5 5 15
 F5 residue free strands, ambient, partitions, pairs checked: 4 13 15 120
@@ -47,6 +61,8 @@ Six-strand reduction, image and monomial subgroup: 720 48
 Cup contractions by loop count: [(1, 3840), (2, 4384), (3, 1800), (4, 340), (5, 30), (6, 1)]
 12 strands: 72 label permutations, 64 sign patterns, executable turn masks: [7, 27, 32, 39, 97, 122]
 Fields native judgments and individual flips checked: 8
+Nine-strand all-tau test, weights in (1,phi): [(1, 0), (0, 0), (0, 0), (-3, 2), (0, 0), (-3, 2), (-3, 2), (-11, 7)]
+Nine native judgments and individual flips checked: 17
 'Fusion.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Fusion.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Fusion.positiveSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -63,6 +79,15 @@ Fields native judgments and individual flips checked: 8
 'Descent.retract' does not depend on any axioms
 'Descent.onlyTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Descent.rectangleSupport' depends on axioms: [propext]
+'Nine.curvature' does not depend on any axioms
+'Nine.fixedContraction' does not depend on any axioms
+'Nine.transport' does not depend on any axioms
+'Nine.degree' depends on axioms: [propext, Quot.sound]
+'Nine.sharedRatio' does not depend on any axioms
+'Nine.nonlinearRepair' does not depend on any axioms
+'Nine.linearObstruction' does not depend on any axioms
 Atlas passes at 375 and 1280 px, including exact comparisons up to 128 letters.
 Paths explorer: desktop and phone, all 32 masks, flexible, forced, empty, free outputs and all 120 turns passed.
+Nine-strand browser verification at 375 and 1280 px: inclusion, endpoint, exact weights and input guards passed.
+Nine-strand typeset proof matches.
 Plate files match.

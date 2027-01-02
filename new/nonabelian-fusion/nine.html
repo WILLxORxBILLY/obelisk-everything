@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nine Fibonacci constituents · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ee;color:#15343e;margin:0;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:3vw 4vw 5em}header{border-top:5px solid;padding-top:1em}
+h1,h2{font:normal clamp(30px,5vw,50px)/1.08 Georgia,serif;letter-spacing:-.03em;margin:.5em 0}h2{font-size:clamp(25px,4vw,34px)}
+a{color:#006961;font-weight:600}small,.cap{font:700 12px/1.5 system-ui;letter-spacing:.1em;color:#066961;text-transform:uppercase}
+p{max-width:75ch}section{background:#fff;border:1px solid #ccd4d1;border-radius:12px;padding:clamp(12px,3vw,32px);margin:1.7em 0}
+button,textarea{cursor:pointer;border:1px solid #809497;color:#15343e;background:#fff;padding:.58em .78em;font:inherit;border-radius:7px}
+button:focus-visible,textarea:focus-visible{outline:3px solid #af401c;outline-offset:2px}
+button:hover{border-color:#066961;background:#edf5f0}button.primary{color:white;background:#066961}
+textarea{cursor:text;width:100%;margin:.4em 0;font:16px/1.5 monospace;resize:vertical}
+.flex{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#plot{overflow-x:auto;margin:1em 0}svg{display:block}svg text{font:14px monospace;fill:#15343e}
+#out{margin-top:1em;padding:1em;background:#edf5f0;border-left:5px solid #066961}#out.bad{background:#fbeee6;border-color:#a33b1c}
+#headline{font:normal 26px Georgia,serif}#explain{margin:.5em 0 0}
+#test{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:.8em}#test span{background:#f2f6f4;text-align:center;padding:7px;font-size:14px}#test span.fail{background:#fbe3d7}
+.value{font:14px monospace;overflow-wrap:anywhere}#weights div.line{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:1em}
+.bar{height:7px;background:#e8eeec;margin:.5em 0}.bar i{display:block;height:100%;background:#066961}
+.muted{color:#46616b;font-size:.92em}.tag{font:700 15px monospace;color:#a33b1c}#weights b{font:17px monospace}
+@media(max-width:550px){main{padding:20px 12px}section{padding:12px}button{font-size:14px}#test span{padding:4px;font-size:12px}}
+</style>
+<main><header><span class=cap>Obelisk &nbsp; / &nbsp; Exact fusion &nbsp; 03</span>
+<h1>Nine constituents at vacuum</h1>
+<p>Test a braid on all 21 fusion paths. Three upper pairs start at 12, 34, 56. The lower leaves 7, 8, 9 must finish in the third seat of their respective columns. Each upper pair can reverse internally.</p></header>
+<section><small>01 &nbsp; / &nbsp; Move the actual strands</small>
+<h2>Does the cell algebra survive?</h2>
+<label for=word>Signed generators ±1 through ±8, rightmost first</label>
+<textarea id=word rows=2 spellcheck=false maxlength=650>6 7 3 4 5 6</textarea>
+<div class=flex><button id=run class=primary>Evaluate</button><button data-w="6 7 3 4 5 6">Cable</button><button data-w="2 2 6 7 3 4 5 6">Rotate inside column</button><button data-w="6 7 3 4 5 6 6 6">Break inclusion</button></div>
+<div class=muted>Up to 96 letters in this browser. The theorem has no length cutoff. Rows and cells are in their standard input frames.</div>
+<div id=plot tabindex=0 aria-label="Braid in execution order from left to right"></div>
+<div id=out role=status><div id=headline></div><p id=explain></p></div>
+<div id=test></div>
+<p id=note class=muted></p>
+</section>
+<section id=panel><small>02 &nbsp; / &nbsp; All three upper charges τ</small><h2>The missing fifth edge</h2>
+<p>Start in the row vacuum line. Each bar is its squared projection onto a column label. Exact coefficients use the basis 1, φ. Bars are rounded. The last residue is zero at the prime over 5 even when the last weight is strictly positive.</p>
+<div id=weights></div>
+</section>
+<footer><a href="nine.pdf">Proof and plate</a> · <a href="atlas.html">Six active labels</a> · <a href="paths.html">Other charge sectors</a></footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),zero=[0n,0n,0n,0n],one=[1n,0n,0n,0n],a=[-1n,0n,-1n,-1n],q=[1n,1n,1n,1n];
+function plus(x,y){return x.map((v,i)=>v+y[i])}
+function sub(x,y){return x.map((v,i)=>v-y[i])}
+function mul(x,y){
+ const r=[0n,0n,0n,0n,0n];
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++)r[(i+j)%5]+=x[i]*y[j];
+ return r.slice(0,4).map(v=>v-r[4])
+}
+const bar=([w,x,y,z])=>[w-x,-x,z-x,y-x],sq=x=>mul(x,bar(x)),nil=x=>x.every(t=>!t);
+const real=x=>[x[0],-x[2]], str=x=>real(x).join(', ');
+function sqrtInt(n){let a=n,b=(n+1n)/2n;while(b<a){a=b;b=(a+n/a)/2n}return a}
+const scale=10n**350n,phi=(sqrtInt(5n*scale*scale)+scale)/2n;
+function dec(x){let [A,B]=real(x);return Number((A*scale+B*phi)/(scale/1000000000000n))/1e12}
+const paths=[];
+function extend(p){if(p.length===10){if(!p[9])paths.push(p);return}if(p.at(-1))extend([...p,0]);extend([...p,1])}
+extend([0]);
+const matrix=f=>paths.map((p,i)=>paths.map((r,j)=>f(i,j)));
+const E=matrix((i,j)=>i===j?one:zero),minus=(A,B)=>matrix((i,j)=>sub(A[i][j],B[i][j])),add=(A,B)=>matrix((i,j)=>plus(A[i][j],B[i][j])),cm=A=>minus(E,A),times=(s,A)=>matrix((i,j)=>mul(s,A[i][j]));
+function mm(A,B){
+ let R=matrix(()=>zero);
+ for(let i=0;i<21;i++)for(let k=0;k<21;k++)if(!nil(A[i][k]))
+ for(let j=0;j<21;j++)if(!nil(B[k][j]))R[i][j]=plus(R[i][j],mul(A[i][k],B[k][j]));
+ return R
+}
+const prod=(...X)=>X.reduce(mm),eq=(A,B)=>A.every((v,i)=>v.every((x,j)=>nil(sub(x,B[i][j]))));
+function P(k){return matrix((i,j)=>{
+ const r=paths[j];
+ if(r[k-1]!==r[k+1]||r.some((x,t)=>t!==k&&x!==paths[i][t]))return zero;
+ return !r[k-1]?one:r[k]?a:mul(a,a)
+})}
+const G={};
+for(let i=1;i<=8;i++)for(let s of [1,-1])G[s*i]=add(E,times(sub(s===1?q:bar(q),one),P(i)));
+function Q(i){let A=P(i),B=P(i+1);return cm(times(plus(a,one),minus(add(A,B),add(mm(A,B),mm(B,A)))))}
+const D=[Q(1),Q(4),Q(7)],names=['000','011','110','101','111'];
+const tests=names.map(s=>prod(...D.map((M,i)=>s[i]==='0'?M:cm(M))));
+const initial=prod(...[1,3,5].map(i=>cm(P(i))),Q(7));
+function draw(w){
+ let p=Array.from({length:9},(_,i)=>i+1),width=125+42*w.length;
+ const color=i=>i<=6?'#006961':'#ad4221';
+ let out='<svg role="img" aria-label="Nine strands, green upper pairs and orange lower leaves" width="'+width+'" height="245">';
+ const y=i=>25+24*i;
+ for(let i=0;i<9;i++)out+='<text x="6" y="'+(y(i)+5)+'">'+(i+1)+'</text>';
+ function seg(x,i,j,k,over){let d='M'+x+' '+y(i)+' l42 '+(y(j)-y(i));if(over)out+='<path d="'+d+'" stroke="white" stroke-width="10"/>';out+='<path d="'+d+'" stroke="'+color(k)+'" stroke-width="3"/>'}
+ for(let t=0;t<w.length;t++){
+   const g=w[w.length-t-1],j=Math.abs(g)-1,x=24+42*t,h=j+Number(g<0);
+   for(let i=0;i<9;i++)if(i!==h)seg(x,i,(i===j||i===j+1)?2*j+1-i:i,p[i],false);
+   seg(x,h,2*j+1-h,p[h],true);[p[j],p[j+1]]=[p[j+1],p[j]];
+ }
+ for(let i=0;i<9;i++){
+  seg(width-101,i,i,p[i],false);
+  out+='<text x="'+(width-51)+'" y="'+(y(i)+5)+'">'+p[i]+'</text>';
+  if(i%3===1)out+='<rect fill="none" stroke="#88999b" rx="6" x="'+(width-56)+'" y="'+(y(i)-34)+'" width="19" height="68"/><text x="'+(width-28)+'" y="'+(y(i)+5)+'">C'+(1+(i-1)/3)+'</text>'
+ }
+ $('plot').innerHTML=out+'</svg>';return p
+}
+function message(h,p,bad){$('headline').textContent=h;$('explain').textContent=p;$('out').className=bad?'bad':''}
+function run(){
+ $('panel').hidden=true;for(let id of ['weights','plot','note','test'])$(id).innerHTML='';
+ let w=$('word').value.trim().split(/\s+/).filter(Boolean);
+ if(w.length>96||w.some(t=>!/^[-+]?[1-8]$/.test(t)))return message('Check the word','Use at most 96 signed integers from 1 to 8.',true);
+ w=w.map(Number);let p=draw(w);
+ if(![0,1,2].every(j=>p[3*j+2]===7+j&&[p[3*j],p[3*j+1]].sort().join('')===''+(2*j+1)+(2*j+2)))return message('Different endpoints','This word does not implement the specified column ordering.',true);
+ let F=E,H=E;
+ for(let g of w){F=mm(F,G[g]);H=mm(G[-g],H)}
+ const tx=X=>prod(F,X,H);
+ const U=[1,3,5].map(i=>tx(P(i)));let ok=true;
+ U.forEach((A,i)=>D.forEach((B,j)=>{
+ let good=eq(mm(A,B),mm(B,A));ok=ok&&good;
+ $('test').innerHTML+='<span class="'+(good?'':'fail')+'">U'+(i+1)+' · C'+(j+1)+(good?' ✓':' ×')+'</span>'
+ }));
+ $('note').textContent='Each cell tests exact commutation of the transported upper-pair vacuum projector with the column triple-vacuum projector.';
+ if(!ok)return message('Inclusion fails','The proposed cell index is undefined. Matching endpoints alone do not suffice.',true);
+ let endpoint=U.every((A,i)=>eq(A,P(1+3*i)));
+ let L=tx(initial);
+ const weights=tests.map(M=>mm(M,L).reduce((s,row,i)=>plus(s,row[i]),zero));
+ if(!nil(sub(weights.reduce(plus),one))||weights.some(nil))throw Error('Unexpected zero or normalization failure');
+ message('Index 6 · inclusion holds',w.length+' crossings. '+(endpoint?'Pair projectors reach their prescribed endpoints.':'Individual pair transport fails. The column algebra still contains the transported cells.'),false);
+ $('panel').hidden=false;
+ weights.forEach((v,i)=>{
+  let t=dec(v),display=t<1e-6?'below 0.000001':t.toFixed(6),r=(v.reduce((a,b)=>a+b)+0n)%5n;
+  $('weights').innerHTML+='<div class="line"><b>'+names[i]+'</b><span>'+display+'</span><span class="tag">residue '+(r+5n)%5n+'</span></div><div class="bar"><i style="width:'+100*t+'%"></i></div><div class="value">'+str(v)+'</div>'
+ })
+}
+$('run').onclick=run;document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{$('word').value=b.dataset.w;run()});run()
+</script></html>

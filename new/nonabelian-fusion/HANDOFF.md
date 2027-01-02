@@ -2,7 +2,19 @@
 
 [All-length braid argument](BRAIDS.md) · [Shared charges and joint preparation](DESCENT.md) · [Signed reference](REFERENCE.md) · [Claim ledger](SOURCES.md) · [Exact checks](replay.log) · [Offline explorer](atlas.html) · [Vector plate](plate.pdf) · [Reproducible ZIP](fusion.zip)
 
-## New results for Master and the joint frontier
+## Nine constituents · all-length update
+
+**[Theorem N](NINE.md) gives 6 and excludes 11** at fixed vacuum for arbitrary signed nine-strand lifts of the prescribed cell incidences **under actual common inclusion**. No requirement of endpoint pair transport. Without inclusion there is no such refinement index. Together with [K](RECTANGLE.md) this gives $L F_L/F_{L-1}$ for all $L≥2$ for the original two-τ upper, single-τ lower grid with that inclusion. The nine-point geometric argument is specific to the missing three-column case.
+
+[Typeset proof and plate](nine.pdf) · [Geometric argument O](THICKENING.md) · [Original-length bound and checks](NINE-CHECKS.md) · [Interactive nine-strand verifier](nine.html) · [Native fixture](Nine.obl) · [Reproducible package](fusion.zip)
+
+The proof uses a negative disk bundle for the conjugate Hodge variation. At nine the ranks are 1,6,10,4. A curvature maximum principle bounds the last Higgs map. Adding four disk directions to the six base directions permits an equivariant contraction. The common-cell twists with the row twist and separately with the three column twists have simultaneous fixed points. The associated lifts leave a six-point action on the all-active sector. This is the missing geometric step beyond aligning matrix units. The six-point conclusion can use Ng Theorem 1.1 or the hyperplane proof in the checks.
+
+**Review priority.** These are new paper arguments, pending independent mathematical review. In particular check the curvature signs and adjoint comparison in O §3, completeness and finite-group equivariance in §§4–5, and the passage from stabilizers to simultaneous factorization in N §2. The argument uses Godfard and Ng as specified in O. Neither the finite computations nor Lean component proofs establish those geometric inputs. No energy, device, gate supply or hardware claim follows. The executable checks use the historical Rust interpreter with the pinned stand-in.
+
+For the native mask test the prime-5 nonzero bit loses 111 among singleton masks. A single nonlinear product reading repairs the exact answer, and every one-bit linear supplement fails. The stable controller under the specified toggles has eight classes. See [the new receipt](Nine.receipt.json). These are questions about the controller record.
+
+## Earlier results for Master and the joint frontier
 
 [Two fields](FIELDS.md) · [Two diagonals](RECTANGLE.md) · [Free outputs](FREE.md) · [Perfect modular counterexample](PERFECT.md) · [Costs and source ledger](ROUTING.md) · [Interactive paths, turns and rectangles](paths.html) · [Plate](paths.pdf)
 
@@ -16,7 +28,7 @@ The six braid-generated comparison signs leave only the two 111 cases colliding 
 |---|---|
 | All charges | [I](FREE.md) gives 1 on every finite family of partitions and arbitrary braid lifts with inclusion. A split-injection argument identifies the precise invertible flows in a symmetric reduction. |
 | Total τ | [J–K](RECTANGLE.md) give 2 precisely when opposite diagonals of a rectangle are both attainable as **entire** active patterns. Otherwise 1. Applies to any two partitions, including constituent lifts with actual inclusion. |
-| Total vacuum, original $2×L$ grid | The formula below holds for cables. [K](RECTANGLE.md) also gives it for constituent lifts under inclusion at $L=2$ and $L≥4$. It gives the alternatives 6/11 for nine strands under inclusion alone. Neither the τ result nor K decides that last alternative. |
+| Total vacuum, original $2×L$ grid | The formula below holds for cables. [K](RECTANGLE.md) also gives it for constituent lifts under inclusion at $L=2$ and $L≥4$. [N](NINE.md) settles the remaining case at nine under inclusion alone. |
 
 One untouched τ at global vacuum restores exact descent on the original grid. Two are necessary and sufficient as a uniform guarantee over Fibonacci grids. This is a representation statement. A common attainable state or history remains a separate requirement.
 
@@ -35,7 +47,7 @@ These are paper proofs with independent component tests. They require a specifie
 
 ## Replay
 
-Open paths.html and atlas.html offline. For a minimal checkout fetch the branch using Git over HTTPS.
+Open nine.html, paths.html and atlas.html offline. For a minimal checkout fetch the branch using Git over HTTPS.
 
 ```sh
 git clone --depth 1 --no-checkout --filter=blob:none --single-branch \
@@ -58,10 +70,12 @@ sh replay.sh > /path/to/fresh.log
 cmp /path/to/fresh.log replay.log
 ```
 
-Use a real writable path. Tested with Linux x86-64, Python 3.12.14, SymPy 1.14.0, NumPy 2.3.5, Matplotlib 3.10.8, Playwright 1.62.0 with Chromium at /usr/bin/chromium, Rust/Cargo 1.101.0 (locked crates), Lean 4.36.0. Byte comparison of graphics depends on the rendering stack. The script prints its scratch directory on stderr. No private v6 checkout is needed for the new checks. Run `python3 replay.py` for standard-library arithmetic alone. Use Python without -O. The two standalone component files have sixteen Lean proofs without sorry or custom axioms. No whole-paper formalization.
+Use a real writable path. Tested with Linux x86-64, Python 3.12.14, SymPy 1.14.0, NumPy 2.3.5, Matplotlib 3.10.8, Playwright 1.62.0 with Chromium at /usr/bin/chromium, Rust/Cargo 1.101.0 (locked crates), Lean 4.36.0. Byte comparison of graphics depends on the rendering stack. The script prints its scratch directory on stderr. No private v6 checkout is needed for the new checks. Run `python3 replay.py` for standard-library arithmetic alone. Use Python without -O. The three standalone component files have 23 Lean proofs without sorry or custom axioms. No whole-paper formalization.
 
-## Remaining precise question
+To verify the typeset proof, the full replay uses Pandoc 3.1.11.1, pdfTeX 1.40.26 (TeX Live 2025/dev/Debian) and TikZ. To run only the nine-strand matrices use `python3 -B nine.py` with the Python standard library. The interactive verifier accepts up to 96 signed elementary generators, with the cell and row frames standard. Its limit is independent of the proof.
 
-For nine τ strands under actual inclusion, after aligning the two pattern systems by K, characterize the induced five-space action in the fully active sector. If it lies in the projective six-strand image, Theorem A applies. Inclusion gives the residue agreement after alignment. It does not by this argument give image membership. An independent way forward would exclude the all-τ coefficient zero in that larger stabilizer directly. No substitution of an arbitrary unitary is licensed.
+## Branch scope
 
 This directory is isolated research. The first two pushed increments were 5527d2c and 20cded8. The perfect path and all-grid results were pushed as 4353f08 and 87be640. No merge, changes to historical sources or assertion of sibling ingestion.
+
+The first nine-strand paper increment is [a179260](https://github.com/WILLxORxBILLY/obelisk-everything/commit/a1792604f02d6ee5423b712b854c6e63b25369c9).

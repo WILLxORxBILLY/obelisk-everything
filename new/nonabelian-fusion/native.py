@@ -34,7 +34,7 @@ assert n==14
 assert Path('Reference.receipt.json').read_bytes()==r.stdout
 print('Native: 14 judgments, 14 individual sign reversals refused. Receipt and fusion support agree.')
 
-for name,count in [('Diagonals',4),('Path',11),('Fields',8)]:
+for name,count in [('Diagonals',4),('Path',11),('Fields',8),('Nine',17)]:
     source=Path(name+'.obl')
     r=run(source)
     assert r.returncode==0 and source.with_suffix('.receipt.json').read_bytes()==r.stdout
@@ -51,6 +51,18 @@ for name,count in [('Diagonals',4),('Path',11),('Fields',8)]:
         for (a,b,c,e),tot in zip(cases,zip(*v['totals'])):
             # With precisely two active leaves, the double must itself fuse to tau.
             assert tot==(a or b,c or e,a or c,b or e)
+    elif name=='Nine':
+        import nine as w
+        V=w.pull(w.cable((4,2,3)),w.sector([w.Q[j] for j in (1,4,7)],(1,1,1)))
+        weights=[]
+        for t in product([0,1],repeat=3):
+            U=w.sector([w.P[j] for j in (1,3,5)],t)
+            weights.append(w.trace(w.multiply(U,w.Q[7],V)))
+        assert v['shadow']==[int(sum(x)%5!=0) for x in weights]
+        assert v['hit']==[int(x!=w.Z) for x in weights]
+        assert js[0]['evidence']['collision']==[1,7] and js[1]['evidence']['status']=='free'
+        assert len({tuple(v['hit'][i^j] for j in range(8)) for i in range(8)})==8
+        print('Nine-strand all-tau test, weights in (1,phi):',list(map(w.real,weights)))
     elif name=='Fields':
         from fields import C
         for i,grade in enumerate([3,4,35,238,245,148,1,104]):

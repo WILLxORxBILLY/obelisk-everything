@@ -1,5 +1,7 @@
 # A single product probe and the missing Fibonacci edge
 
+> **Subsequent result.** [Theorem N](NINE.md) with [O](THICKENING.md) settles the nine-constituent vacuum case under actual common inclusion. The earlier arguments below stop at their stated boundaries.
+
 ## Conclusions and dependencies
 
 Fix six identical Fibonacci τ labels, total vacuum, two triples 123 and 456. Use only finite signed braids with no extra strands, measurements or limits. Interior leakage is allowed. Put $a=1/φ$, $b=√a$, $q=\exp(3πi/5)=-ζ^{-1}$ for $ζ=\exp(2πi/5)$. With the unitary Fibonacci data

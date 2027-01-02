@@ -1,0 +1,48 @@
+# Upper active masks 000..111 in the all-tau column test. Supplied exact truth table is independently checked.
+model NineReference {
+ port [A,B,C,D,E,F]
+ compare = [[0,1,0,0,0,0],[1,0,0,0,0,0],[0,0,0,1,0,0],[0,0,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+s0 = other(other(B,D),F)
+s1 = other(s0,E)
+s2 = other(s0,C)
+s3 = other(s1,C)
+s4 = other(s0,A)
+s5 = other(s1,A)
+s6 = other(s2,A)
+s7 = other(s3,A)
+case masks = [s0,s1,s2,s3,s4,s5,s6,s7]
+read x = compare(B,masks)
+read y = compare(D,masks)
+read z = compare(F,masks)
+read mask = [x,y,z]
+read lo = other(other(x,y),z)
+read hi = other(change(x,y),change(other(x,y),z))
+read one = [1,1,1,1,1,1,1,1]
+read shadow = other(one,lo)
+read hit = [1,0,0,1,0,1,1,1]
+read xy = change(x,y)
+read xz = change(x,z)
+read yz = change(y,z)
+read linxy = other(x,y)
+read linxz = other(x,z)
+read linyz = other(y,z)
+read repaired = [shadow,xy]
+read complete = [shadow,x,y]
+refute covers(shadow,hit)
+refute force(shadow,0,hit)
+refute derive([shadow,x],hit)
+refute derive([shadow,y],hit)
+refute derive([shadow,z],hit)
+refute derive([shadow,linxy],hit)
+refute derive([shadow,linxz],hit)
+refute derive([shadow,linyz],hit)
+refute derive([shadow,lo],hit)
+prove derive([shadow,xy],hit)
+prove derive([shadow,xz],hit)
+prove derive([shadow,yz],hit)
+prove covers(repaired,hit)
+refute reuse(masks,repaired,[turn(A),turn(C),turn(E)])
+prove reuse(masks,complete,[turn(A),turn(C),turn(E)])
+prove compile(masks,hit,[turn(A),turn(C),turn(E)],8)
+refute compile(masks,hit,[turn(A),turn(C),turn(E)],7)

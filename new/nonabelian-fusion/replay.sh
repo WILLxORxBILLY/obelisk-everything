@@ -22,12 +22,20 @@ lean --version
 python3 replay.py
 python3 controls.py
 python3 perfect.py
+python3 nine.py
+python3 geometry.py
 python3 residue.py
 python3 native.py
 lean -DwarningAsError=true Components.lean
 lean -DwarningAsError=true Path.lean
+lean -DwarningAsError=true Nine.lean
 python3 test_atlas.py
 python3 test_paths.py
+python3 test_nine.py
+cp typeset.py NINE.md NINE-CHECKS.md THICKENING.md "$work"
+(cd "$work" && python3 typeset.py)
+cmp "$work/nine.pdf" nine.pdf
+echo "Nine-strand typeset proof matches."
 cp plate.py paths.py replay.py "$work"
 (cd "$work" && python3 plate.py && python3 paths.py)
 cmp "$work/plate.pdf" plate.pdf

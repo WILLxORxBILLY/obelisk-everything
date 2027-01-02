@@ -1,5 +1,7 @@
 # The two-diagonal theorem at total τ
 
+> **Subsequent result.** [Theorem N](NINE.md) with [O](THICKENING.md) settles the nine-constituent vacuum case under actual common inclusion. The earlier arguments below stop at their stated boundaries.
+
 **Theorem J.** Two arbitrary partitions, arbitrary finite Fibonacci cell objects, fixed output τ, all local morphisms and any relative braid lifts sorting whole cells. Assume nonzero represented space. For each cell e record which of $1,τ$ it contains. An absent cell has support $\{1\}$. Call a pattern active at precisely the cells assigned τ. Retain the patterns supported by the cells with at least one active cell.
 
 Then **the complete index is 2 if both diagonals of some rectangle occur as entire active patterns, and 1 otherwise**. More precisely the common algebra is the cell algebra with exactly the following simple blocks joined, independently, by full matrix corners.
