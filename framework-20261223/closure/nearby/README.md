@@ -64,6 +64,8 @@ Now let both go on. Let r be the number of readings for each meeting, as one cel
 
 **For more than 2 readings for each meeting it is sure, for a world of any size.** [By hand] Between two readings a thing has 2/r meetings on the mean besides the one by which we came to it. So each link of a chain leads to 2/r more. If that is less than one, all chains end, and all together have at most 1 + 1/(r − 2) members on the mean. The size of the world is not in it. [Lean: `chains_end` for the sum] Below 2 the chains can go on, and yet the group stays small down to about a half. A chain is needed to share, and not every chain shares.
 
+**How often are things read?** The Lincoln session has a lead. In the worlds of its round 59, in which pasts agree, each thing meets just one other in each round. Each meeting makes two things, [u, v] and [v, u], and one is kept on each side. If keeping a made thing counts as a reading, then each side has one reading for each meeting: r = 1. **That lies above the change, where facts win.** So the rate would come from the register itself. The weak spot is "keeping is reading". (Told to me. Lincoln counts two readings for each meeting of two, which is r = 1 here.)
+
 **A world with many facts has a near.** Things of everyday size are read by all that is around them, far more often than that. [From memory: this is known as decoherence]
 
 ## 4. For whom?
@@ -74,7 +76,7 @@ So the near belongs to those who do not hold everything. It was the same with th
 
 ## 5. What is read into it
 
-1. **That things are read at a certain rate,** blindly, in one of three ways. The core does not say how often. Attack this first.
+1. **That things are read at a certain rate,** blindly, in one of three ways. The Lincoln session's lead in section 3 would give the rate, if keeping is reading. Attack this first.
 2. **That meetings are blind.** It is the hardest case for a near, so I took it. In a net there is a near from the start.
 3. That near is who holds your space. From run 100, with the settled world.
 4. In a meeting two cells are turned in any way that acts allow.
@@ -89,6 +91,7 @@ So the near belongs to those who do not hold everything. It was the same with th
 ## 7. Whose is what
 
 - **Known:** that readings against acts give two kinds of world, and that there is a sharp change between them: B. Skinner, J. Ruhman and A. Nahum, [arXiv:1808.05953](https://arxiv.org/abs/1808.05953). For worlds in which each can meet each: A. Nahum, S. Roy, B. Skinner and J. Ruhman, [arXiv:2009.11311](https://arxiv.org/abs/2009.11311), who also cut chains as in section 3. I have seen search excerpts only. My count is a small one of the same kind.
+- **The Lincoln session:** the rate from worlds whose pasts agree; and that a past holds at most 2ⁿ things after n rounds (`PastBounds.count_le_pow`), the same bound as `spreads`.
 - **The Finster session:** who reads a cell takes its space from the rest.
 - **New here, as far as I know:** to read it as the answer to why there is a near and a far; that what stays small is the group that holds the three ways of a cell; and for whom.
 
