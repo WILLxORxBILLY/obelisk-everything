@@ -76,7 +76,7 @@ def verify(q,r,emit=False):
     rest=sum(abs(b[j]/int(B[i,j]))for j,i in enumerate(L)if j!=p)
     print('cut',q,r,len(terms),len(set(k for k,_,_ in terms)),len(c.nonzero()[0]),'cost',cost,'rest',rest,'ratio',float(rest/abs(cost)),price,float((-cost-rest)/price))
     assert price>0 and cost+rest<0
-    margin={(32,8):F(3968,10000),(32,28):F(11830,100000),(26,20):F(27,5000)**2}[(q,r)]
+    margin={(32,9):F(2844,10000),(32,8):F(3968,10000),(32,28):F(11830,100000),(26,20):F(27,5000)**2}[(q,r)]
     assert -cost-rest>price*margin
     target=Path('data/proof-%d-%d.json'%(q,r))
     expected=json.dumps(dict(q=q,r=r,terms=len(terms),blocks=len(set(k for k,_,_ in terms)),cost=str(cost),price=str(price),tail=str(rest),row=list(c)))+'\n'

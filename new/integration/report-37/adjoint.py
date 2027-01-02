@@ -19,4 +19,4 @@ def check(q,r):
     assert (z-sum(c*int(y) for c,y in zip(row,h)))%p==0
     print('forward control',q,r,z%p)
 if __name__=='__main__':
-    for box in [(32,8),(32,28),(26,20)]:check(*box)
+    for box in [(32,8),(32,9),(32,28),(26,20)]:check(*box)

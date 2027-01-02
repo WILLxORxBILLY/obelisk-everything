@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can five qubits recover two writes? • Obelisk 37</title>
+<style>
+*{box-sizing:border-box}body{background:#e2e8e8;margin:0;font:16px/1.48 system-ui,sans-serif;color:#152c3a;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto}article{background:#fcfcfa; padding:clamp(16px,4vw,48px);margin:18px 0;box-shadow:0 3px 16px #20384012}
+h1{font-size:clamp(28px,3.7vw,45px);line-height:1.07;letter-spacing:-.04em;max-width:960px;margin:13px 0}p{max-width:900px;margin:10px 0 18px}b{color:#075a58}.k,nav,label{font:bold 13px/1.5 ui-monospace,monospace;color:#126662;letter-spacing:.03em}
+nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:16px 0 0}a{color:inherit}
+.box{background:#eaf2f1;padding:18px 22px;border-top:3px solid #08776c}h2{font-size:20px;letter-spacing:-.025em;margin:0 0 9px}
+.row{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:center}.ctrl{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:14px 0}
+button,select,input{accent-color:#00776b;font:600 15px system-ui;background:white;color:#183545;border:1px solid #97adad;padding:9px;border-radius:4px;max-width:100%;cursor:pointer}
+button{background:#133547;color:white}svg{width:100%;display:block}svg text{font:14px system-ui;fill:#19384a}svg .tiny{font:12px monospace}svg .val{font:bold 17px system-ui}
+.fact{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d2e0df;margin:15px 0}
+.fact div{padding:15px;background:#eef3f3;font-size:14px}.fact b{font-size:clamp(24px,3vw,35px);line-height:1.1;display:block;margin-bottom:5px}
+footer{margin-top:20px;padding-top:13px;border-top:1px solid #bdcece;font-size:14px;color:#425967}
+.warn{color:#993d23}.notice{padding:14px;background:#153446;color:#f4f8f7}
+@media(max-width:790px){.row{grid-template-columns:1fr;gap:12px}.fact{grid-template-columns:1fr}.fact div{padding:9px}.fact b{display:inline-block;margin-right:15px}.box{padding:13px}.ctrl{gap:8px}article{margin:10px 0}nav{font-size:12px}svg text{font-size:15px}}
+svg .sm{font:13px monospace}button.on{background:#097a70}button:focus-visible{outline:4px solid #d88d44}.wide{overflow-wrap:anywhere;font:14px/1.4 monospace}details{margin:14px 0}summary{cursor:pointer;font-weight:600}input[type=range]{width:140px}
+</style>
+<nav><a href="#sector">01 / Exchange</a><a href="#split">02 / Factorization</a><a href="#fifth">03 / Fifth copy</a><a href="#force">04 / Joint repair</a><a href="#spectrum">05 / Spectral test</a></nav><main>
+<article id="sector"><small>OBELISK &nbsp; / &nbsp; INTEGRATION 37 &nbsp; / &nbsp; TWO WRITES</small>
+<h1>The price of exchanging one output</h1>
+<p>A five-qubit solution must place weight in the sector where each output pair changes sign under exchange. The two signs cancel on the whole pair. The physical dimension question remains open.</p>
+<div class="fact"><div><b>26 – 64</b>physical message dimensions</div><div><b>8 – 28</b>surviving supports at 32</div><div><b id="limit"></b>necessary alternating weight</div></div>
+<div class="ctrl"><button id="eight">Square</button><button id="nine">Rank nine</button><button id="all">All supports</button><label>Retained rank <input type="range" min="8" max="32" value="8" id="rank"></label></div>
+<div class="row"><div id="bounds"></div><div class="box" aria-live="polite" id="box"></div></div>
+<details><summary>Inspect the exact integer comparison</summary><div class="wide" id="exact"></div></details>
+<footer>01 &nbsp; Mathematical two-copy test on VVᵀ/16. Bars show excluded weights. The real ceiling line clips at 25%. Blank space carries no claim of feasibility.</footer></article>
+<article id="split"><small>02 &nbsp; / &nbsp; TESTING A SINGLE TENSOR</small><h1>When averaging loses the orientation</h1>
+<p>Two disjoint factors share one exchange of the inputs. Subtract the product of the two separate means. A physical tensor leaves a matrix of rank at most one.</p>
+<div class="ctrl"><button id="older">32 × 8 · previous</button><button id="fresh">32 × 8 · joined</button><button id="s26">26 × 20</button><button id="s28">28 × 24</button></div>
+<div class="row"><div id="heat"></div><div><div class="box" aria-live="polite" id="cov"></div><p>Read each slot pair in order. C joins the two like ends, I joins straight across and X crosses. The retained wires cross and the message wires go straight.</p><label>Inspect row and column <input id="cell" type="range" min="0" max="80" value="50"></label><div id="value" class="wide"></div></div></div>
+<footer>02 &nbsp; Ranks and zeros use exact integers. Colors show signed log-scaled magnitudes within the selected matrix. The joined square table has 3,096 passing blocks.</footer></article>
+<article id="fifth"><small>03 &nbsp; / &nbsp; DEGREE TEN</small><h1>Five networks give a negative square</h1>
+<p>Every diagonal is positive. Add the off-diagonal terms with weights 5, 3, 4, 3, 4. Both archived tables below fail the same comparison, whatever values are assigned to the remaining fifth-copy coordinates.</p>
+<div class="fact"><div><b>235,273</b>canonical readings</div><div><b>17,212</b>unrestricted coordinates</div><div><b>9,656</b>square coordinates</div></div>
+<div class="ctrl"><button id="first">26 × 20</button><button id="other">28 × 24</button><button id="single">First term</button><button id="joint">All five</button><label>Prefix length <input id="terms" type="range" min="1" max="5" value="5"></label></div>
+<div class="row"><div id="gram"></div><div><div class="box" aria-live="polite"><h2 id="bank"></h2><div id="sign"></div></div><p>Each bar adds one diagonal and both cross terms against all earlier networks. The line tracks the cumulative squared norm in the archived integer scale.</p><div class="wide" id="path"></div></div></div>
+<footer>03 &nbsp; The square control passes a 459-row test containing all five networks. Its full degree-ten positivity remains unknown.</footer></article>
+<article id="force"><small>04 &nbsp; / &nbsp; NATIVE DECISION GAME</small><h1>The missing relative sign</h1>
+<p>Keep each factor up to input exchange and then ask for the joint contraction address. Flip the second factor alone. Its individual address stays fixed, while the joint coefficient can change.</p>
+<div class="ctrl"><button id="reset">Least twins</button><button id="flip">Exchange second</button><label>First <select id="left"></select></label><label>Second <select id="right"></select></label></div>
+<div class="row"><div id="paths"></div><div class="box" id="answer" aria-live="polite"></div></div>
+<div class="fact"><div><b>81</b>ordered cases</div><div><b>9 / 36</b>ambiguous records</div><div><b>1 change</b>exact repair from live and flip bits</div></div>
+<footer>04 &nbsp; Inputs supply orientation here. Without it, no function of the two individual addresses can restore a missing joint sign. No orientation bit is sent in the quantum experiment.</footer>
+</article><article id="spectrum"><small>05 &nbsp; / &nbsp; ONE TEST ACROSS ALL RETAINED RANKS</small>
+<h1>Which way does the ground energy go?</h1>
+<p>Each bond couples two mathematical copies. Its spectrum follows from the swap signs and the two unnormalized Bell contractions. At k copies, average the bond over every pair. One certified lower bound at or above the red line would rule out five qubits.</p>
+<div class="row"><div id="bond"></div><div class="box"><h2>Choose a proof order</h2>
+<label>Copies <input id="order" type="range" min="2" max="100" value="5"></label><div id="test"></div></div></div>
+<div class="fact"><div><b>38</b>weight of isometry error</div><div><b>8,603 / 256</b>least absolute bond eigenvalue</div><div><b>−5 / k</b>strict feasibility ceiling</div></div>
+<footer>05 &nbsp; Exact spectrum for a single bond. The curve is a necessary inequality. No computed ground energies for k &gt; 2 are plotted.</footer>
+</article></main><script>const D=@@DATA@@;
+@@JS@@
+</script></html>

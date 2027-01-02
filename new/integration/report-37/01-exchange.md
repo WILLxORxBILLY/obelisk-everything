@@ -12,6 +12,7 @@ Here $V$ is the actual sender from the two input slots to remainder $E$ and mess
 | Support | Necessary squared weight $\eta$ |
 |---|---:|
 | $r=8$ | $>0.1984$ |
+| $r=9$ | $>0.1422$ |
 | All surviving $8\le r\le28$ | $>0.05915$ |
 
 In particular **no square sender is real in any pair of local output bases**. Every square sender would have normalized Frobenius distance greater than $0.222$ from every such real isometry. Even a rectangular sender cannot have a range with a real orthonormal product basis in which the encoded real structure is ordinary conjugation. This restriction permits arbitrary real input mixing.
@@ -36,13 +37,13 @@ The projection keeps the symmetric words in each real chart. It is forced by the
 
 Write $C$ as a tensor with two output pairs. It is the mathematical image of the real Bell vector under $V\otimes V$. Isometry gives $\|C\|_F=1$. Interchanging the two $E$ ends acts by $\Gamma_E$, a self-adjoint involution. Total exchange fixes $C$, so the negative $E$ space is also negative on the two message ends. The two sectors are symmetric by symmetric and alternating by alternating. No Bell source, second service call or sector flag is given to the decoder.
 
-Let $t=\langle C,C^{\Gamma_E}\rangle=1-2\eta$. Expand by indices. Two copies of $x$ are joined on both inputs, as are two conjugates. Join their $E$ edges crossed and $Q$ edges straight. The result is $t/256$. This is address 0 in the nine-entry two-copy list in [split.py](split.py). Multiplying by two unit contractions places it in the order-four register. By [§37.2](02-cuts.md), $1-t>0.3968$ in the square box and $1-t>0.11830$ in the unrestricted padded box. This proves the sector bounds. Local output unitaries act identically on the two copies of each output and preserve both norms.
+Let $t=\langle C,C^{\Gamma_E}\rangle=1-2\eta$. Expand by indices. Two copies of $x$ are joined on both inputs, as are two conjugates. Join their $E$ edges crossed and $Q$ edges straight. The result is $t/256$. This is address 0 in the nine-entry two-copy list in [split.py](split.py). Multiplying by two unit contractions places it in the order-four register. By [§37.2](02-cuts.md), $1-t>0.3968$ in the square box, $1-t>0.2844$ at nine and $1-t>0.11830$ in the unrestricted padded box. This proves the sector bounds. Local output unitaries act identically on the two copies of each output and preserve both norms.
 
 For a square locally real $W$, $WW^t/16$ in those bases is the identity divided by 16. More generally, if conjugation transported from the inputs fixes an orthonormal product basis of the range, the corresponding matrix is a sum of terms $(u u^t)\otimes(v v^t)/16$. Its alternating projection vanishes even without real output coordinates. For either comparison,
 $$
  \sqrt{\eta}\le \|VV^t-WW^t\|_F/16\le 2\|V-W\|_F/16 .
 $$
-This proves the distance claim. For a real rectangular isometry the range projector need not have a product basis. Its normalized overlap with $I/\sqrt{qr}$ is $16/\sqrt{qr}$, so $\eta\le1-256/(qr)$ by orthogonality. The square argument alone cannot exclude all real rectangles.
+This proves the distance claim. For a real rectangular isometry the range projector need not have a product basis. Its normalized overlap with $I/\sqrt{qr}$ is $16/\sqrt{qr}$, so $\eta\le1-256/(qr)$ by orthogonality. At $r=9$ this ceiling is $1/9$, so the second certificate excludes even that real rectangle. More generally, the distance from a locally real rank-nine isometry exceeds $0.021$, by subtracting $1/3$ from the alternating norm before applying the factor of two. These arguments leave the real cases from 10 through 28 open.
 
 ### Exact joint charge
 
@@ -54,7 +55,7 @@ This also gives a checkable interpretation in the charged word basis. At the squ
 
 ### Unequal slots
 
-Index each real leg by cup, straight, crossed in this order. Keep $E$ crossed and $Q$ straight. Entries 5 and 7 are precisely the purities $\alpha,\beta$ by the swap identity. On disjoint pairs the averaged joint comparison $D_{55}$ is $(\alpha^2+\beta^2)/2$ and $D_{75}=\alpha\beta$. The third cut gives $2(D_{55}-D_{75})>(27/5000)^2$. Only after forming the joint test may we average over slot exchange. Multiplying two separately averaged values would erase the witness.
+Index each real leg by cup, straight, crossed in this order. Keep $E$ crossed and $Q$ straight. Entries 5 and 7 are precisely the purities $\alpha,\beta$ by the swap identity. On disjoint pairs the averaged joint comparison $D_{55}$ is $(\alpha^2+\beta^2)/2$ and $D_{75}=\alpha\beta$. The fourth cut gives $2(D_{55}-D_{75})>(27/5000)^2$. Only after forming the joint test may we average over slot exchange. Multiplying two separately averaged values would erase the witness.
 
 ## Next irreducible reduction
 
