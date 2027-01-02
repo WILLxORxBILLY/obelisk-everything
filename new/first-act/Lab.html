@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk | What survives zero?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3eb;color:#112e36;font:16px/1.5 system-ui,sans-serif}main{max-width:1210px;margin:auto;padding:30px 4vw}h1,h2{font:normal 54px/1.1 Georgia,serif;letter-spacing:-.035em;margin:16px 0}h2{font-size:30px}p{max-width:68ch;margin:9px 0 19px}header,.spread{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px}header{padding-bottom:14px;border-bottom:1px solid #aebab6}.tag,small{font:600 12px/1.4 monospace;letter-spacing:.09em;text-transform:uppercase;color:#336e71}section{background:white;border-radius:14px;padding:24px;margin-top:22px;border:1px solid #d6dcd6}.dark{background:#112e36;color:#f2f5ef;border:none}.dark small{color:#8fddd3}button{color:inherit;background:transparent;border:1px solid #94afa9;padding:8px 12px;border-radius:26px;cursor:pointer;font:500 14px system-ui}button:hover,button:focus-visible,button.on{background:#b4eedc;color:#102e35}input{accent-color:#219d94;width:min(210px,45vw);vertical-align:middle}label{font-size:14px}.pair{display:grid;grid-template-columns:1.2fr 1fr;gap:25px;align-items:start}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;padding:14px 0;border-block:1px solid #446065;margin-top:20px}.big,output{display:block;font:500 23px/1.5 ui-monospace,monospace}.big{color:#fecc89}.soft{font-size:14px;color:#516568}.dark .soft{color:#c2d9d5}svg{width:100%;display:block;margin:auto;max-width:580px}#why{min-height:55px}.labels{display:flex;flex-wrap:wrap;gap:7px}.call{padding:14px;background:#eef5ef;border-radius:8px;margin-top:14px}.controls{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer{padding:22px 0;font-size:14px}.eq{font-family:monospace;font-size:14px;color:#336e71}#def{font-size:28px}#grade{font-variant-numeric:tabular-nums} @media(max-width:780px){.pair{grid-template-columns:1fr;gap:12px}h1{font-size:40px}section{padding:16px}.big,output{font-size:18px}small{font-size:10px}.numbers{gap:7px}}
+</style>
+<main><header><span class=tag>Obelisk / Observable Act V</span><span class=tag>Native signs · 16 real dimensions</span></header>
+<h1>What survives zero?</h1>
+<p>Remove the pulse, the wired coupling and the return loop. First inspect what the word “empty” can hide. Then separate a possible direction of change from a rule that would make it happen.</p>
+<section class=dark>
+<div class=spread><small>01 / Missing joint information</small><div class=labels><button id=zero>Uniform joint state</button><button id=full>Hidden pure output</button></div></div>
+<h2>Three quiet registers</h2>
+<div class=pair><div>
+<svg viewBox="0 0 500 265" id=cube role=img aria-label="Eight sign probabilities for a common grade, grouped by two register signs"></svg>
+<div class=spread><small>First two signs / third sign</small><span style="color:#8fddd3">● even parity &nbsp; <span style="color:#fecc89">● odd parity</span></span></div>
+</div><div>
+<p>Each row shows an equally likely pair. Read the third sign as well and the parity can reveal a signal. The information deficit below uses the full 16-dimensional state.</p>
+<div class=spread><label>Joint contrast <input id=t type=range min=0 max=100 value=100></label><output id=tv></output></div>
+<div class=numbers><div><small>One sign</small><span class=big>0</span></div><div><small>Any pair</small><span class=big>0</span></div><div><small>Triple</small><span class=big id=joint></span></div></div>
+<p class=soft>Values are signed expectations. All proper register marginals are uniform. No energy has been inferred from these ratios.</p>
+</div></div>
+<div class=spread><span>Minimum global information deficit</span><span class=big id=def></span></div>
+<p class=soft id=why></p></section>
+<section>
+<div class=spread><small>02 / Signed response</small><div class=labels><button id=minimum>Sharp bound</button><button id=flat>Flat support</button><button id=example>3–4–5 example</button></div></div>
+<h2>Does the state select a direction?</h2>
+<div class=pair><div><svg id=chart viewBox="0 0 500 244" role=img aria-label="First and second axis shares and the signed direction on the sphere"></svg>
+<div class=eq>D = Σ pᵢ³ − (Σ pᵢ²)²</div>
+</div><div>
+<p>Erase the record. Set the yes fraction of a binary question, then split its residual variance over two axes. Heights show squared coordinates. The two unused axes remain zero.</p>
+<div class=spread><label>Yes fraction <input id=y type=range min=0 max=50 value=20></label><output id=yv></output></div>
+<div class=spread><label>First share <input id=r type=range min=0 max=100 value=50></label><output id=rv></output></div>
+<div class=call><small>Squared skew norm</small><output id=D></output><span id=result></span></div>
+</div></div>
+<p id=grade class=soft></p>
+<div class=controls><strong>Supply a time law</strong><button id=back>Reverse</button><button id=rest class=on>Rest</button><button id=forward>Forward</button></div>
+<div class=spread><p>Instantaneous change of Σ pᵢ²</p><output id=speed></output></div>
+<p class=soft>The choices above multiply the same intrinsic skew by −1, 0 or +1. The table readings and algebra are unchanged. Nothing in this calculation selects one of these time laws.</p>
+</section>
+<footer>Offline mathematical replay · No physical measurements. Panel 1 uses a mixture of a grade-positive pure ray and I/16 that was encoded into three registers. Panel 2 uses the five-axis F09 lift, with two axes omitted by record erasure.</footer>
+</main>
+<script>
+const $=x=>document.getElementById(x)
+function cube(){
+ const t=+$('t').value/100
+ $('tv').textContent=t.toFixed(2);$('joint').textContent=t.toFixed(2)
+ let h='<g font-family="monospace" font-size="15" fill="#f6faf4">'
+ for(let i=0;i<4;i++){
+  const y=18+i*62,s=i.toString(2).padStart(2,'0'),p=(1+(i==0||i==3?t:-t))/2
+  h+='<text x="3" y="'+(y+26)+'">'+s+'</text>'
+  let u=42
+  for(let k=0;k<2;k++){
+   const w=440*(k?1-p:p)
+   h+='<rect x="'+u+'" y="'+y+'" height="40" width="'+w+'" rx="3" fill="'+(((i==0||i==3)==(k==0))?'#8fddd3':'#fecc89')+'"/>'
+   if(w>83)h+='<text text-anchor="middle" x="'+(u+w/2)+'" y="'+(y+26)+'" fill="#112e36">'+k+' · '+(w/440*25).toFixed(2)+'%</text>'
+   u+=w
+  }
+ }
+ $('cube').innerHTML=h+'</g>'
+ const f=x=>x?x*Math.log2(x):0,def=4+f((1+15*t)/16)+15*f((1-t)/16)
+ $('def').textContent=def.toFixed(4)+' bits'
+ $('why').textContent=t===0?'The complete input is uniform. The output is uniform too.':t===1?'The output is pure. The initial triple correlation supplies all four bits of deficit.':'All three lower marginals stay uniform while the global correlation supplies the output contrast.'
+}
+let rate=0
+function chart(){
+ const y=+$('y').value/100,r=+$('r').value/100,p=(1-2*y)**2,v=[p,(1-p)*r,(1-p)*(1-r)]
+ $('yv').textContent=y.toFixed(2);$('rv').textContent=r.toFixed(2)
+ let L='<g font-family="monospace" font-size="16" fill="#112e36"><path d="M18 200H482" stroke="#b8c9c6"/>'
+ v.forEach((a,i)=>{let x=45+155*i;L+='<rect x="'+x+'" y="'+(200-158*a)+'" width="98" height="'+(158*a)+'" fill="'+['#257980','#c57642','#8699ab'][i]+'"/><text text-anchor="middle" x="'+(x+49)+'" y="'+(188-158*a)+'">'+a.toFixed(4)+'</text><text text-anchor="middle" x="'+(x+49)+'" y="226">'+['Bias²','Share A','Share B'][i]+'</text>'})
+ $('chart').innerHTML=L+'</g>'
+ let D=0;for(let i=0;i<3;i++)for(let j=0;j<i;j++)D+=v[i]*v[j]*(v[i]-v[j])**2
+ $('D').textContent=D.toFixed(9);$('speed').textContent=(8*rate*D).toFixed(8)
+ $('result').textContent=D<1e-14?'Flat support. No equivariant skew is possible.':'A nonzero direction exists. Its use is still open.'
+ $('grade').textContent=[.2,.4].includes(y)?'This bias occurs in the equal-count ten-case source.':'This is a reweighting control outside the equal-count nonzero grades.'
+}
+function set(y,r){$('y').value=y;$('r').value=r;chart()}
+$('t').oninput=cube;$('zero').onclick=()=>{$('t').value=0;cube()};$('full').onclick=()=>{$('t').value=100;cube()}
+$('r').oninput=$('y').oninput=chart;$('minimum').onclick=()=>set(20,50);$('example').onclick=()=>set(20,100);$('flat').onclick=()=>set(50,50)
+for(let [i,id] of ['back','rest','forward'].entries())$(id).onclick=()=>{rate=i-1;for(let b of ['back','rest','forward'])$(b).classList.toggle('on',id===b);chart()}
+chart();cube()
+</script></html>

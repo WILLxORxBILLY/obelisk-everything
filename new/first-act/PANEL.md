@@ -59,3 +59,7 @@ For four questions complement columns so one pattern is 0000. Enumerate all 32,7
 * The 1,306 remaining supports have 54 types. A direct integer search gives a common binary record and rational weights just as for three questions. All powers are checked with exact fractions.
 
 This is a fixed low-dimensional enumeration, exponential in the number of possible answer patterns in general. No efficient large-panel search claim follows. The real lower bound uses the independent angle freedom stated above. Tying all angle conventions together changes the optimization problem.
+
+## What survives a weight floor?
+
+If each of the five group masses is at least m>0, at least one question obeys D ≥ (3m/5)(2/1250)⁴. This bound is deliberately conservative. [margin.py](margin.py) encloses the nine interior possible flat masses by integer square-root bounds. Every one of the 1,287 unordered sums of five of these values differs from 1 by more than 1/250. Therefore some actual group mass w is at distance greater than δ=1/1250 from **every** interior root. For this group p=(1−2w)²≥(2δ)² and 1−p=4w(1−w)≥3m since m≤1/5 and both w and 1−w are at least m. For k=2,…,5, |p−1/k|≥2δ/√5 by factoring the difference of squares. Apply the fixed-p minimum above. The result concerns algebraic signal size, not hardware calibration or statistical confidence.
