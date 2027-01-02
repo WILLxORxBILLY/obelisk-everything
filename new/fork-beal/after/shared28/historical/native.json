@@ -1,0 +1,539 @@
+{
+ "cost": {
+  "bytes": 3045,
+  "change": 7,
+  "checker": 7,
+  "compare": 0,
+  "other": 27,
+  "produce": 0,
+  "turn": 0
+ },
+ "judgments": [
+  {
+   "evidence": {
+    "answers": [
+     1,
+     0
+    ],
+    "collision": [
+     0,
+     1
+    ],
+    "shared_record": 1,
+    "status": "collision",
+    "supplement_labels": 2
+   },
+   "goal": "covers(domain=16)",
+   "head": "covers",
+   "index": 0,
+   "mode": "refute",
+   "satisfied": true,
+   "verdict": "refuted"
+  },
+  {
+   "evidence": {
+    "least_twin": [
+     0,
+     1
+    ],
+    "status": "collision"
+   },
+   "goal": "derive(domain=16, reads=1)",
+   "head": "derive",
+   "index": 1,
+   "mode": "refute",
+   "satisfied": true,
+   "verdict": "refuted"
+  },
+  {
+   "evidence": {
+    "least_false": 1,
+    "least_true": 0,
+    "status": "free"
+   },
+   "goal": "force(fibre=1, domain=16)",
+   "head": "force",
+   "index": 2,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 5,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=0, domain=16)",
+   "head": "force",
+   "index": 3,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": true
+   },
+   "goal": "force(fibre=0, domain=16)",
+   "head": "force",
+   "index": 4,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "formula": "other(other(other(other(other(other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), other(read(6), change(read(5), other(other(bit(1), read(6)), read(6))))))), change(read(3), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), other(other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))))))))), change(read(2), other(other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))))))))), other(other(other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), other(read(6), change(read(5), other(other(bit(1), read(6)), read(6))))))), change(read(3), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), other(other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), other(read(6), change(read(5), other(other(bit(1), read(6)), read(6))))))))))))), change(read(1), other(other(other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))))))))), change(read(2), other(bit(0), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))))))))), other(other(other(other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), other(read(6), change(read(5), other(other(bit(1), read(6)), read(6))))))), change(read(3), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), other(other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))))))))), change(read(2), other(other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))))))))), other(other(other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), other(read(6), change(read(5), other(other(bit(1), read(6)), read(6))))))), change(read(3), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), other(other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))))))))))))))), change(read(0), other(other(other(other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))))))))), change(read(2), other(bit(0), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))))))))), change(read(1), other(bit(0), other(other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))))))))), change(read(2), other(bit(0), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))))))))))))))), other(other(other(other(other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), other(read(6), change(read(5), other(other(bit(1), read(6)), read(6))))))), change(read(3), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), other(other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))))))))), change(read(2), other(other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))))))))), other(other(other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), other(read(6), change(read(5), other(other(bit(1), read(6)), read(6))))))), change(read(3), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), other(other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), other(read(6), change(read(5), other(other(bit(1), read(6)), read(6))))))))))))), change(read(1), other(other(other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))))))))), change(read(2), other(bit(0), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))))))))), other(other(other(other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), other(read(6), change(read(5), other(other(bit(1), read(6)), read(6))))))), change(read(3), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), other(other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))))))))), change(read(2), other(other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))))))))), other(other(other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), other(read(6), change(read(5), other(other(bit(1), read(6)), read(6))))))), change(read(3), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), other(other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), other(read(6), change(read(5), other(other(bit(1), read(6)), read(6)))))))))))))))))))",
+    "status": "derived",
+    "tree_change_cost": 192
+   },
+   "goal": "derive(domain=16, reads=7)",
+   "head": "derive",
+   "index": 5,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=16)",
+   "head": "force",
+   "index": 6,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "formula": "other(bit(0), change(read(0), other(other(other(other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))))))))), change(read(2), other(bit(0), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))))))))), change(read(1), other(bit(0), other(other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))))))))), change(read(2), other(bit(0), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))))))))))))))), bit(0))))",
+    "status": "derived",
+    "tree_change_cost": 32
+   },
+   "goal": "derive(domain=16, reads=7)",
+   "head": "derive",
+   "index": 7,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=16)",
+   "head": "force",
+   "index": 8,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "formula": "other(other(other(other(other(bit(0), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), bit(0))))))), change(read(2), other(bit(0), other(other(bit(0), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), bit(0)))))))))), change(read(1), other(bit(0), other(other(other(bit(0), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), bit(0))))))), change(read(2), other(bit(0), other(other(bit(0), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), bit(0))))))))))))), change(read(0), other(bit(0), other(other(other(other(bit(0), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), bit(0))))))), change(read(2), other(bit(0), other(other(bit(0), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), bit(0)))))))))), change(read(1), other(bit(0), other(other(other(bit(0), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), bit(0))))))), change(read(2), other(bit(0), other(other(bit(0), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), bit(0))))))))))))))))",
+    "status": "derived",
+    "tree_change_cost": 47
+   },
+   "goal": "derive(domain=16, reads=7)",
+   "head": "derive",
+   "index": 9,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=16)",
+   "head": "force",
+   "index": 10,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "formula": "other(other(other(other(other(other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))), change(read(4), other(bit(0), other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0))))))), change(read(3), other(bit(0), other(other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))), change(read(4), other(bit(0), other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))))))))), change(read(2), other(bit(0), other(other(other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))), change(read(4), other(bit(0), other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0))))))), change(read(3), other(bit(0), other(other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))), change(read(4), other(bit(0), other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0))))))))))))), change(read(1), other(bit(0), other(other(other(other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))), change(read(4), other(bit(0), other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0))))))), change(read(3), other(bit(0), other(other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))), change(read(4), other(bit(0), other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))))))))), change(read(2), other(bit(0), other(other(other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))), change(read(4), other(bit(0), other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0))))))), change(read(3), other(bit(0), other(other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))), change(read(4), other(bit(0), other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))))))))))))))), change(read(0), other(bit(0), other(other(other(other(other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))), change(read(4), other(bit(0), other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0))))))), change(read(3), other(bit(0), other(other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))), change(read(4), other(bit(0), other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))))))))), change(read(2), other(bit(0), other(other(other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))), change(read(4), other(bit(0), other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0))))))), change(read(3), other(bit(0), other(other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))), change(read(4), other(bit(0), other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0))))))))))))), change(read(1), other(bit(0), other(other(other(other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))), change(read(4), other(bit(0), other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0))))))), change(read(3), other(bit(0), other(other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))), change(read(4), other(bit(0), other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))))))))), change(read(2), other(bit(0), other(other(other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))), change(read(4), other(bit(0), other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0))))))), change(read(3), other(bit(0), other(other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))), change(read(4), other(bit(0), other(bit(0), change(read(5), other(other(bit(1), read(6)), bit(0)))))))))))))))))))",
+    "status": "derived",
+    "tree_change_cost": 63
+   },
+   "goal": "derive(domain=16, reads=7)",
+   "head": "derive",
+   "index": 11,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=16)",
+   "head": "force",
+   "index": 12,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "formula": "other(other(other(other(other(other(read(6), change(read(5), other(bit(0), read(6)))), change(read(4), other(bit(0), other(read(6), change(read(5), other(bit(0), read(6))))))), change(read(3), other(bit(0), other(other(read(6), change(read(5), other(bit(0), read(6)))), change(read(4), other(bit(0), other(read(6), change(read(5), other(bit(0), read(6)))))))))), change(read(2), other(bit(0), other(other(other(read(6), change(read(5), other(bit(0), read(6)))), change(read(4), other(bit(0), other(read(6), change(read(5), other(bit(0), read(6))))))), change(read(3), other(bit(0), other(other(read(6), change(read(5), other(bit(0), read(6)))), change(read(4), other(bit(0), other(read(6), change(read(5), other(bit(0), read(6))))))))))))), change(read(1), other(bit(0), other(other(other(other(read(6), change(read(5), other(bit(0), read(6)))), change(read(4), other(bit(0), other(read(6), change(read(5), other(bit(0), read(6))))))), change(read(3), other(bit(0), other(other(read(6), change(read(5), other(bit(0), read(6)))), change(read(4), other(bit(0), other(read(6), change(read(5), other(bit(0), read(6)))))))))), change(read(2), other(bit(0), other(other(other(read(6), change(read(5), other(bit(0), read(6)))), change(read(4), other(bit(0), other(read(6), change(read(5), other(bit(0), read(6))))))), change(read(3), other(bit(0), other(other(read(6), change(read(5), other(bit(0), read(6)))), change(read(4), other(bit(0), other(read(6), change(read(5), other(bit(0), read(6)))))))))))))))), change(read(0), other(bit(0), other(other(other(other(other(read(6), change(read(5), other(bit(0), read(6)))), change(read(4), other(bit(0), other(read(6), change(read(5), other(bit(0), read(6))))))), change(read(3), other(bit(0), other(other(read(6), change(read(5), other(bit(0), read(6)))), change(read(4), other(bit(0), other(read(6), change(read(5), other(bit(0), read(6)))))))))), change(read(2), other(bit(0), other(other(other(read(6), change(read(5), other(bit(0), read(6)))), change(read(4), other(bit(0), other(read(6), change(read(5), other(bit(0), read(6))))))), change(read(3), other(bit(0), other(other(read(6), change(read(5), other(bit(0), read(6)))), change(read(4), other(bit(0), other(read(6), change(read(5), other(bit(0), read(6))))))))))))), change(read(1), other(bit(0), other(other(other(other(read(6), change(read(5), other(bit(0), read(6)))), change(read(4), other(bit(0), other(read(6), change(read(5), other(bit(0), read(6))))))), change(read(3), other(bit(0), other(other(read(6), change(read(5), other(bit(0), read(6)))), change(read(4), other(bit(0), other(read(6), change(read(5), other(bit(0), read(6)))))))))), change(read(2), other(bit(0), other(other(other(read(6), change(read(5), other(bit(0), read(6)))), change(read(4), other(bit(0), other(read(6), change(read(5), other(bit(0), read(6))))))), change(read(3), other(bit(0), other(other(read(6), change(read(5), other(bit(0), read(6)))), change(read(4), other(bit(0), other(read(6), change(read(5), other(bit(0), read(6)))))))))))))))))))",
+    "status": "derived",
+    "tree_change_cost": 63
+   },
+   "goal": "derive(domain=16, reads=7)",
+   "head": "derive",
+   "index": 13,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=16)",
+   "head": "force",
+   "index": 14,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "formula": "other(other(bit(0), change(read(1), other(other(other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))))))))), change(read(2), other(bit(0), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))))))))), bit(0)))), change(read(0), other(bit(0), other(bit(0), change(read(1), other(other(other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))))))))), change(read(2), other(bit(0), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))))))))), bit(0)))))))",
+    "status": "derived",
+    "tree_change_cost": 33
+   },
+   "goal": "derive(domain=16, reads=7)",
+   "head": "derive",
+   "index": 15,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=16)",
+   "head": "force",
+   "index": 16,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "formula": "bit(0)",
+    "status": "derived",
+    "tree_change_cost": 0
+   },
+   "goal": "derive(domain=16, reads=7)",
+   "head": "derive",
+   "index": 17,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=16)",
+   "head": "force",
+   "index": 18,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "formula": "bit(0)",
+    "status": "derived",
+    "tree_change_cost": 0
+   },
+   "goal": "derive(domain=16, reads=7)",
+   "head": "derive",
+   "index": 19,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=16)",
+   "head": "force",
+   "index": 20,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "formula": "bit(0)",
+    "status": "derived",
+    "tree_change_cost": 0
+   },
+   "goal": "derive(domain=16, reads=7)",
+   "head": "derive",
+   "index": 21,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=16)",
+   "head": "force",
+   "index": 22,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "formula": "other(other(other(bit(0), change(read(2), other(other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))))))))), bit(0)))), change(read(1), other(bit(0), other(bit(0), change(read(2), other(other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))))))))), bit(0))))))), change(read(0), other(bit(0), other(other(bit(0), change(read(2), other(other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))))))))), bit(0)))), change(read(1), other(bit(0), other(bit(0), change(read(2), other(other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), change(read(3), other(bit(0), other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))))))))), bit(0))))))))))",
+    "status": "derived",
+    "tree_change_cost": 35
+   },
+   "goal": "derive(domain=16, reads=7)",
+   "head": "derive",
+   "index": 23,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=16)",
+   "head": "force",
+   "index": 24,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "formula": "bit(0)",
+    "status": "derived",
+    "tree_change_cost": 0
+   },
+   "goal": "derive(domain=16, reads=7)",
+   "head": "derive",
+   "index": 25,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=16)",
+   "head": "force",
+   "index": 26,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "formula": "bit(0)",
+    "status": "derived",
+    "tree_change_cost": 0
+   },
+   "goal": "derive(domain=16, reads=7)",
+   "head": "derive",
+   "index": 27,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=16)",
+   "head": "force",
+   "index": 28,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "formula": "bit(0)",
+    "status": "derived",
+    "tree_change_cost": 0
+   },
+   "goal": "derive(domain=16, reads=7)",
+   "head": "derive",
+   "index": 29,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=16)",
+   "head": "force",
+   "index": 30,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "formula": "other(other(other(other(bit(0), change(read(3), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), bit(0)))), change(read(2), other(bit(0), other(bit(0), change(read(3), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), bit(0))))))), change(read(1), other(bit(0), other(other(bit(0), change(read(3), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), bit(0)))), change(read(2), other(bit(0), other(bit(0), change(read(3), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), bit(0)))))))))), change(read(0), other(bit(0), other(other(other(bit(0), change(read(3), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), bit(0)))), change(read(2), other(bit(0), other(bit(0), change(read(3), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), bit(0))))))), change(read(1), other(bit(0), other(other(bit(0), change(read(3), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), bit(0)))), change(read(2), other(bit(0), other(bit(0), change(read(3), other(other(other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6))))), change(read(4), other(bit(0), other(other(bit(1), read(6)), change(read(5), other(bit(0), other(bit(1), read(6)))))))), bit(0)))))))))))))",
+    "status": "derived",
+    "tree_change_cost": 39
+   },
+   "goal": "derive(domain=16, reads=7)",
+   "head": "derive",
+   "index": 31,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=16)",
+   "head": "force",
+   "index": 32,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "formula": "bit(0)",
+    "status": "derived",
+    "tree_change_cost": 0
+   },
+   "goal": "derive(domain=16, reads=7)",
+   "head": "derive",
+   "index": 33,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=16)",
+   "head": "force",
+   "index": 34,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "formula": "bit(0)",
+    "status": "derived",
+    "tree_change_cost": 0
+   },
+   "goal": "derive(domain=16, reads=7)",
+   "head": "derive",
+   "index": 35,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   },
+   "goal": "force(fibre=1, domain=16)",
+   "head": "force",
+   "index": 36,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "formula": "bit(0)",
+    "status": "derived",
+    "tree_change_cost": 0
+   },
+   "goal": "derive(domain=16, reads=7)",
+   "head": "derive",
+   "index": 37,
+   "mode": "prove",
+   "satisfied": true,
+   "verdict": "proved"
+  },
+  {
+   "evidence": {
+    "answers": [
+     1,
+     0
+    ],
+    "collision": [
+     0,
+     5
+    ],
+    "shared_record": 0,
+    "status": "collision",
+    "supplement_labels": 2
+   },
+   "goal": "covers(domain=16)",
+   "head": "covers",
+   "index": 38,
+   "mode": "refute",
+   "satisfied": true,
+   "verdict": "refuted"
+  }
+ ],
+ "sha256": "a159d3e694b753226d9792d6aa8271305dbddaefff1134e08da3f41b22ba92cb"
+}
