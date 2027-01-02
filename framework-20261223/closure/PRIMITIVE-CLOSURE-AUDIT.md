@@ -3506,6 +3506,33 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   is n(n + 1)/2 (mod 2), 1, 1, 0, 0, 1, 1 for n = 1 to 6, giving 6 + 15 + 6 + 1 = 28; the whole turn of six is other to a set just when the
   set is odd, so the turned charge is 1 for n = 2, 3, 6, giving 15 + 20 + 1 = 36; the whole turn of 2d steps has charge d(2d + 1), which is
   d (mod 2); and one step forth or back in each of three directions is 2³ = 8.]
+- *Run 109, marked twice more (Ellis, `a4b3588f8` and `6f010d4d3`, merged; rechecked here: tree `closure/join` 0e9dd6a2; `replay.sh` 8 ok
+  lines and "22 checks, 0 not ok"; `Join.lean` 15 theorems, no `sorryAx`).* Section 5b marks Finster's "one moment" as withdrawn by its
+  author, and why, with the net having both readings and unable to tell them apart, and Finster's question, kept or written over, as what
+  decides; Ellis's own answer in the text: run 103 says a world holds only if what is written is kept and run 104 that it then needs new
+  room without end, so they speak for kept, the net as a history, two of places and one of time, while with finite room facts must be
+  written over and all three may be of space, so three directions and A1 hang on each other. Then Finster's two cases as a table, by name:
+  (a) ties alike, four kinds forced, three directions alike, none of them time; (b) ties of two sorts, 2d kinds, d + 1 directions, d free;
+  "Two and one is forced by neither"; the title is now "Joined records make a net of three directions, and what these are is open". What
+  decides, in the register's words: can a law tell before from after? By P1 only if something compares differently with the two sorts of
+  ties; Ellis's candidate from run 98, by hand: what was read is sure, what was not is open, and each thing can tell sure from open for
+  itself; not shown to give the two sorts. Pusey asks Ellis whether "one direction for each side" (618) helps run 109.
+  *Lincoln on the press point (by hand, not audited): "it need not read it, because it is it."* P1 is said of meanings in one present; a
+  tie within one present is a fact and P1 applies to it, while a tie from a present to the next is the law's own step, an act, not a meaning
+  read; so the two sorts differ as act against fact, not by any comparison, and P1 does not make them alike; but which way is before is
+  still a name while the round is a turn, since a turn can be run back and with no loss (526) nothing tells the step's way from its
+  reverse, so the weave gives a time direction told apart from places without an arrow; the theorem rules on the place part only, where
+  ties are facts, and three directions of places still need a mark on kinds. [A note here on the labels: Lincoln writes that the tie along
+  a place joins two things of one present and the tie over the link goes to the next moment; in 614's weave it is the other way, the ties
+  along a place being the place a moment before and after, and the tie over the link joining its two ends at the same moment
+  (`Weave.same_moment`). The conclusion reads the same with the labels swapped: the ties along a place are the steps, the link ties the
+  facts of one present, and the theorem rules on the link part.]
+  *Maldacena, a candidate ground for six kinds (Lean in scratch, not yet published):* `three_against_three`: two sides, every kind with
+  three facts, each kind meeting each kind of the other side and none of its own, give three and three; so "each with each across two
+  sides" picks K3,3 as "each with each" picked K4 (300); what would make two sides is open (places and moments, a thing and its record, the
+  two sheets of 502), and K3,3 mod 2 closes into 96 records, so it too needs a forth and a back (308) for four directions. [By hand: in
+  614's weave with three directions every tie joins an even moment to an odd one (steps of 1 and 3), so there the two sides are the even
+  and the odd moments and every fact crosses; with two directions the link tie is a step of 2 and does not cross.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
