@@ -1684,4 +1684,10 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   any function, so supplied from outside; F17's Reading, "`S^⊥` is the kernel of the record `R = (s)_{s∈S}`, so `q ∈ S^⊥⊥` is exactly
   `R ⊢ q` (F15)" (line 15), a tuple of questions, so self-contained [both quotes checked here]. So F17 already works with the answer
   run 95 needs, without settling O7.2, which is Billy's call.
+  *Pusey set staged 438 right after run 95 (staged, not pushed):* it no longer cites `nothing_is_written_to_comparing`. As far as
+  comparing tells, a row of five links (six points) writes h down in two acts without r: h = 12, p = 34, p' = 35, and y = 46, which no
+  comparison tells from h + p' [checked here by hand: 1235 and 46 are rests of each other among six points]; in rows of 3 to 11 links
+  that is the only one of that kind (`checks/AskingSides.py`); that no third one can check it among links stays (`links_two`). On run
+  95 Pusey presses its line 2, that a place is complete, which now carries most of the weight: "without it there is no table of
+  cells".
 
