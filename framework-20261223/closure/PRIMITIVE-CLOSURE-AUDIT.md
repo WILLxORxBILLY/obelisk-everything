@@ -2140,6 +2140,13 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   **Lincoln:** only J can last through every act in a complete place ("the time of one act is what it leaves sure; the time that lasts
   is what every act leaves alone: J"); and round 59's pairing graph, "who holds your ways", fills thinly under P2 (D near 2.25, not 3),
   so run 100 must say which reading of decision 3 it uses or add what fills.
+  *Finster: the time that lasts is J (`Lasts.lean`, not pushed; 20,000 chains of four acts):* each act's w and the kept J are both sure,
+  so w = sJ with s = ±1, and they stay in step under all that is silent to both (`stay_in_step`); the act's three space words are silent
+  to both, so in the act's cell tw + X = (st)J + X (`same_time`); the same w lasts through four acts in only 4% of chains, and nothing
+  beside J but J is silent to every act, so without J there is no lasting time. Line: "A keeper's time is what it keeps. Each act on a
+  record shows it, and gives it three ways of space: before, act, after." Cautions: the keeper's time only; s may change, so no arrow;
+  and "now space is what does not last", since beside J there is room for five each two other, so why one act's three ways are the
+  next act's is open, the same question as run 100.
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
