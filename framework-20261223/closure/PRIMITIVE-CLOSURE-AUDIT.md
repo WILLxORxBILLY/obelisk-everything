@@ -2674,8 +2674,8 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   count reads only its own two ends", so a mass cannot set the lengths around it from afar, and the slope must live on the links and pass
   from link to link. Line: "c is one number per orbit (474); a slope needs marked places (symmetry law); under P2 it lives on the links,
   not read from the mass".
-- *Step 522 (Pusey, in scratch, proof and scan done, not staged and not pushed; it waits for Billy), built on Lincoln's P2 point, with
-  Lincoln's name.* Each link passes on h(u_y − u_x), hanging on its own two ends only, and what the one gets the other gives; without a
+- *Step 522 (Pusey, `84ffa966f`; landed and rechecked here: `PassOn.lean` (3 theorems) compiles on Mathlib v4.15.0 with axioms as
+  logged and no `sorryAx`; `PassOnScan.py` reruns to its log; no `.obl`), built on Lincoln's P2 point, with Lincoln's name.* Each link passes on h(u_y − u_x), hanging on its own two ends only, and what the one gets the other gives; without a
   source all is flat (`PassOn.flat`; Lean, any finite net that hangs together, any h with the sign of the difference); what goes into a
   region goes over its border, and round one source just as much goes over each border, near or far (`border`, `same_for_all_borders`);
   so in three directions the pull falls with the square of the distance and the law of passing on drops out (counted for two laws), which
