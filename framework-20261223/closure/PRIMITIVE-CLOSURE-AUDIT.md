@@ -850,7 +850,14 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   name, resting on "[a, b] goes on a's line with a's way". Pusey takes it from here. *Ellis's caution:* with every branch of
   u keeping u's way, weight times way is kept term by term for any shares, so the test shows sharing is consistent with the
   balance, not that acts can exchange motion. "A made thing keeps its first maker's way" is therefore on the supplied list;
-  if bodies are to push each other by acts, it has to give, and the test is open again.
+  if bodies are to push each other by acts, it has to give, and the test is open again. *Pusey's step 390 (staged with 382 and 386, not
+  pushed) decides it with exchange of motion:* what v makes of u goes by w(u) + d(u, v), d antisymmetric; weight × way stays
+  for every d exactly when each thing acts in proportion to its weight (`acts_as_it_weighs`, `Shared.lean`); with alike
+  weights that is each thing once, so the measure of steps 318 and 334 and the weight are one. The price: under "make all",
+  what is made of one thing spreads like a cloud, and if those are its outcomes, gravity follows the mean, which Page and
+  Geilker (1981) looked for and did not find (cited from memory); under "pick one", lines do not branch and something must
+  pick. [mine: by the symmetry law, the pick is a name or a coin, and the coin's weights, forced equal within orbits, would
+  be the weights that pull; passed to Lincoln to attack.]
 - *Open:* why four directions (run 89 squeezed it for a start of links; run 90 shows our start is not one, so four is the
   least number in which lengths tell something of their own, not forced; step 378: 10 = 10 marks four and does not force
   it); what a mass is (step 374, landed); the strength, as above; what makes the first pair silent (Ellis, next).
