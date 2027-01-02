@@ -1,8 +1,8 @@
 """Path-traced stills of the algebra models, from models/*.glb. Needs the bpy module (Blender 5.3) in an environment of its own.
 usage: python tools/render_cycles.py OUT_DIR NAME light|dark [samples] [width]      writes OUT_DIR/NAME-light.webp or NAME-dark.webp
-       python tools/render_cycles.py OUT_DIR NAME light turn SAMPLES WIDTH FRAMES FROM EL [STEP OF]   the frames of a film: the object stands on a
+       python tools/render_cycles.py OUT_DIR NAME light turn SAMPLES WIDTH FRAMES FROM EL [A:B:STEP [THREADS]]   the frames of a film: the object stands on a
 turntable and turns from FROM degrees to the view of the still picture, the camera rises from EL degrees. Writes OUT_DIR/NAME-0000.png and so on, and leaves
-out the frames that are there. STEP OF: only each OF-th frame, from STEP on, so that several runs can share the work. tools/film.py joins them.
+out the frames that are there. A:B:STEP picks frames, so that several runs can share the work. tools/film.py joins them.
 For the home page: OUT_DIR is stills, NAME is 'algebra' (all eight on one table), 56 samples, 1680 wide; about two minutes each on four cores.
 NAME can also be one exhibit, 'families', the five families of meanings, 'insulator', the insulator cut in three, 'twin-o1' to 'twin-o4', the twin boxes from behind, or 'verdict', the slab on its countermodels. Every lamp, the sky and the backdrop are pure
 greys, so the only colours in a picture are those of the roles: in the algebra and the families the amber of supplied premises. The dark picture of the verdict has the
@@ -136,35 +136,66 @@ S.render.use_stamp = False                                    # no host name or 
 for k in ('date', 'time', 'render_time', 'filename', 'hostname', 'scene', 'camera', 'frame', 'memory'):
     if hasattr(S.render, 'use_stamp_' + k):
         setattr(S.render, 'use_stamp_' + k, False)
-if TURN_TABLE:                                                # a film: only the table turns, and the eye rises. Nothing in the object moves, and light, floor and wall stay
+if TURN_TABLE:                                                # a film: the object stands on a turntable, and the eye rises. Nothing in the object moves, and light, floor and wall stay before the eye
     FRAMES, FROM, LOW = int(sys.argv[6]), float(sys.argv[7]), float(sys.argv[8])
-    step, of = (int(sys.argv[9]), int(sys.argv[10])) if len(sys.argv) > 10 else (0, 1)
-    plate = bpy.data.objects.new('turntable', None)
-    plate.location = (c.x, c.y, 0)
-    S.collection.objects.link(plate)
+    some, threads = [int(x) for x in (sys.argv[9] if len(sys.argv) > 9 else '0:%d:1' % FRAMES).split(':')], int(sys.argv[10]) if len(sys.argv) > 10 else 0
+    # one mesh for the whole object, which stays where it is. What turns round it is the studio: the eye, the lamps and the wall. The picture is the same, and the work is less
+    whole = [o for o in S.objects if o.type == 'MESH' and o.name != 'backdrop']
+    for o in whole:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = whole[0]
+    bpy.ops.object.join()
+    studio = bpy.data.objects.new('studio', None)
+    studio.location = (c.x, c.y, 0)
+    S.collection.objects.link(studio)
     S.view_layers[0].update()
-    for o in [o for o in S.objects if o.parent is None and o.type in ('MESH', 'EMPTY') and o.name not in ('backdrop', 'turntable')]:
-        o.parent, o.matrix_parent_inverse = plate, plate.matrix_world.inverted()
-    reach = max(math.hypot(p.x - c.x, p.y - c.y) for p in pts)       # the circle that the object sweeps: one distance for the whole film
-    cam.lens, cam.shift_y = lens, -.045                              # room for the words below
+    for o in [o for o in S.objects if o.type == 'LIGHT' or o.name == 'backdrop']:
+        o.parent, o.matrix_parent_inverse = studio, studio.matrix_world.inverted()
+    wide, high = 18 / lens, 18 / lens * 9 / 16                       # half the picture over the distance
+    x0, x1, y0, y1 = -.92, .92, -.64, .60                            # where the object may stand: names above it, words below it
+    soft = lambda s: s * s * s * (s * (6 * s - 15) + 10)             # starts and stops softly
+
+    def eye(k):
+        s = soft(k / (FRAMES - 1))
+        turn = math.radians(-FROM * (1 - s))
+        e, b = math.radians(LOW + (el - LOW) * s + 9 * math.sin(math.pi * s) ** 2), a + turn
+        q = Vector((math.sin(b) * math.cos(e), -math.cos(b) * math.cos(e), math.sin(e))).to_track_quat('Z', 'Y')
+        return turn, q, q @ Vector((1, 0, 0)), q @ Vector((0, 1, 0)), q @ Vector((0, 0, 1))
+
+    def fit(k):
+        """the nearest place from which every corner stays in the window"""
+        _, q, r, u, w = eye(k)
+        d, m = size * 2, c.copy()
+        for _ in range(30):
+            X = [(p - m).dot(r) / (d - (p - m).dot(w)) / wide for p in pts]
+            Y = [(p - m).dot(u) / (d - (p - m).dot(w)) / high for p in pts]
+            m += r * ((min(X) + max(X)) / 2 - (x0 + x1) / 2) * d * wide + u * ((min(Y) + max(Y)) / 2 - (y0 + y1) / 2) * d * high
+            d *= max((max(X) - min(X)) / (x1 - x0), (max(Y) - min(Y)) / (y1 - y0))
+        return [*m, d]
+    path = [fit(k) for k in range(FRAMES)]
+    near = lambda k, i: path[max(0, min(FRAMES - 1, k))][i]
+    R = FRAMES // 8
+    top = [max(near(k + j, 3) for j in range(-R, R + 1)) for k in range(FRAMES)]                  # never nearer than the fit, and without a jerk
+    hann = [1 + math.cos(math.pi * j / (R + 1)) for j in range(-R, R + 1)]
+    even = lambda f, k: sum(h * f(k + j) for h, j in zip(hann, range(-R, R + 1))) / sum(hann)
     S.render.resolution_x, S.render.resolution_y = WIDTH, round(WIDTH * 9 / 16)
     S.render.use_persistent_data = True
     S.render.image_settings.file_format, S.render.image_settings.compression = 'PNG', 40
-    S.cycles.adaptive_threshold, S.cycles.max_bounces, S.cycles.diffuse_bounces = .05, 5, 3
-    far = reach / (18 / lens) * 1.13
-    for k in range(step, FRAMES, of):
-        path = os.path.join(OUT, '%s-%04d.png' % (NAME, k))
-        if os.path.exists(path):
+    S.cycles.adaptive_threshold, S.cycles.adaptive_min_samples, S.cycles.max_bounces, S.cycles.diffuse_bounces, S.cycles.glossy_bounces = .08, 8, 4, 3, 2
+    S.cycles.sampling_pattern = 'BLUE_NOISE'
+    if threads:
+        S.render.threads_mode, S.render.threads = 'FIXED', threads
+    for k in range(*some):
+        file = os.path.join(OUT, '%s-%04d.png' % (NAME, k))
+        if os.path.exists(file):
             continue
-        s = k / (FRAMES - 1)
-        s = s * s * s * (s * (6 * s - 15) + 10)                      # starts and stops softly
-        plate.rotation_euler = (0, 0, math.radians(FROM * (1 - s)))
-        e = math.radians(LOW + (el - LOW) * s + 9 * math.sin(math.pi * s) ** 2)
-        look = Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)))
-        C.rotation_euler, C.location = look.to_track_quat('Z', 'Y').to_euler(), Vector((c.x, c.y, lo.z + (hi.z - lo.z) * .46)) + look * far
-        S.render.filepath = path + '.part.png'
+        turn, q, r, u, w = eye(k)
+        studio.rotation_euler = (0, 0, turn)
+        C.rotation_euler = q.to_euler()
+        C.location = Vector([even(lambda j: near(j, i), k) for i in range(3)]) + w * even(lambda j: top[max(0, min(FRAMES - 1, j))], k)
+        S.render.filepath = file + '.part.png'
         bpy.ops.render.render(write_still=True)
-        os.replace(path + '.part.png', path)
+        os.replace(file + '.part.png', file)
     print('turned', NAME, FRAMES)
     sys.exit()
 S.render.filepath = os.path.join(OUT, '%s-%s.webp' % (NAME, THEME))

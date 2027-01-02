@@ -54,6 +54,8 @@ h2.sec { font-size: 21px; margin: 58px 0 6px; letter-spacing: -0.018em; }
 .prob h3 { font-size: 14.5px; color: var(--ink); display: flex; gap: 8px; align-items: flex-start; line-height: 1.3; } .prob h3 span { flex: none; margin-top: 0; display: flex; }
 .prob p { margin: 0; } .prob .q { color: var(--ink); } .prob b { color: var(--ink); font-weight: 600; } .prob .go { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px 14px; padding-top: 3px; }
 .prob svg text { font-size: 11px; fill: var(--ink-2); } .prob svg .n { fill: var(--ink); font-weight: 600; }
+.film .reel { border-radius: 14px; overflow: hidden; background: #b9b9b9; } .film video { display: block; width: 100%; height: auto; } .film .shots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; } .film .shots small { margin-left: 8px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.film details { margin-top: 14px; font-size: 13.8px; } .film summary { cursor: pointer; font-weight: 560; } .film ol { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 9px; color: var(--ink-2); line-height: 1.5; max-width: 96ch; } .film ol b { color: var(--ink); } .film .at { font-size: 11.5px; color: var(--ink-3); overflow-wrap: anywhere; } .film .note { margin-top: 12px; }
 @media (max-width: 1180px) { .probs { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 640px) { .probs { grid-template-columns: 1fr; } }
 .cards { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
 .card { grid-column: span 6; background: var(--surface); border: 1px solid var(--line); border-radius: 15px; overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: border-color .15s, transform .15s; }
@@ -88,6 +90,7 @@ a.card:hover { border-color: var(--line-2); transform: translateY(-2px); }
 <script src="data/gaussian.js"></script>
 <script src="data/problems.js"></script>
 <script src="data/twins.js"></script>
+<script src="data/film.js"></script>
 <script src="assets/atlas.js"></script>
 <script src="assets/home.js"></script>
 </body>
