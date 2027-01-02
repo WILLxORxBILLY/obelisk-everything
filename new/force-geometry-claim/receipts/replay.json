@@ -5,8 +5,17 @@
       "world 1 historical 8-arrow intertwiner rank 2",
       "exact perfect coherent witness; 200 numerical trace-distance controls"
     ],
-    "pin": "ffcc05454c1f3a5fd368aaf563806483e494ba19",
+    "pin": "ef9eb03fe7b2245b26c28d3a9a218d34718380d1",
     "source": "new/joint-acquisition-frontier/core-concordance-v1/core-cxv-unlabelled-annulus/replay.py"
+  },
+  "cxvi": {
+    "output": [
+      "same annulus gives all 16 faithful Cl(0,4) blades; 256 product and orthogonality checks, nappe volume exact",
+      "twist 0 exact two-odd-quarter witness final nappe 1",
+      "twist 1 exact two-odd-quarter witness final nappe -1"
+    ],
+    "pin": "ef9eb03fe7b2245b26c28d3a9a218d34718380d1",
+    "source": "new/joint-acquisition-frontier/core-concordance-v1/core-cxvi-historical-nappe-annulus/replay.py"
   },
   "dictionary": {
     "absent_claim_words": [
@@ -92,10 +101,17 @@
       "SC": 4
     },
     "cone_stars": 24,
+    "disjoint_witness_signs": {
+      "neg": 128,
+      "pos": 160,
+      "zero": 0
+    },
+    "exterior_disjoint_pairs": 16,
     "four_case_collision": [
       2,
       3
     ],
+    "interior_pairs": 8,
     "occurrence_collision": [
       0,
       1
@@ -124,7 +140,7 @@
       0
     ]
   },
-  "inversions": 208,
+  "inversions": 500,
   "lean": {
     "axioms": [
       "'Obelisk.isCell_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -153,7 +169,15 @@
       "'ObeliskV6.Bridges.FormBoundary.interior_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'ObeliskV6.Bridges.FormBoundary.interface_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'ObeliskV6.Bridges.FormBoundary.exterior_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
-      "'ObeliskV6.Bridges.FormBoundary.inCone_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      "'ObeliskV6.Bridges.FormBoundary.inCone_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ObeliskV6.Bridges.ConeSign.real_pair_disc' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ObeliskV6.Bridges.ConeSign.conj_pair_disc' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ObeliskV6.Bridges.ConeSign.ordering_line' does not depend on any axioms",
+      "'ObeliskV6.Bridges.ConeSign.quaternion_lift' depends on axioms: [propext]",
+      "'ObeliskV6.Bridges.NappeSpinLift.omega_sq' depends on axioms: [propext]",
+      "'ObeliskV6.Bridges.NappeSpinLift.omega_conjugates_tangent' depends on axioms: [propext]",
+      "'ObeliskV6.Bridges.NappeSpinLift.liftMap_injective' depends on axioms: [propext]",
+      "'ObeliskV6.Bridges.NappeSpinLift.conjugation_matches_nappe' depends on axioms: [propext]"
     ],
     "core_build": "PASS",
     "dict_exact_32_unique_tokens": "no axioms",
@@ -3345,6 +3369,3492 @@
         ]
       }
     },
+    "interior.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 0,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 1,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 2,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 3,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 4,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 5,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 6,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 7,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 8,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 9,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 10,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 11,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 12,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 13,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 14,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 15,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 16,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 17,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 18,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 19,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 20,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 21,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 22,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 23,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 24,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 25,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 26,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 27,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 28,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 29,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 30,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 31,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 32,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 33,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 34,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 35,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 36,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 37,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 38,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 39,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 40,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 41,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 42,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 43,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 44,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 45,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 46,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 47,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 48,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 49,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 50,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 51,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 52,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 53,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 54,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 55,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 56,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 57,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 58,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 59,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 60,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 61,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 62,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 63,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 64,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 65,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 66,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 67,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 68,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 69,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 70,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 71,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 72,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 73,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 74,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 75,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 76,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 77,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 78,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 79,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 80,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 81,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 82,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 83,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 84,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 85,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 86,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 87,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 88,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 89,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 90,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 91,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 92,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 93,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 94,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 95,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 96,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 97,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 98,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 99,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 100,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 101,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 102,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 103,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 104,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 105,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 106,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 107,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 108,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 109,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 110,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 111,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 112,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 113,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 114,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 115,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 116,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 117,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 118,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 119,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 120,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 121,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 122,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 123,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 124,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 125,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 126,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 127,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 128,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 129,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 130,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 131,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 132,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 133,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 134,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 135,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 136,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 137,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 138,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 139,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 140,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 141,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 142,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 143,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 144,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 145,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 146,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 147,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 148,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 149,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 150,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 151,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 152,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 153,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 154,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 155,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 156,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 157,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 158,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 159,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 160,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 161,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 162,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 163,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 164,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 165,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 166,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 167,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 168,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 169,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 170,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 171,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 172,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 173,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 174,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 175,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 176,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 177,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 178,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 179,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 180,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 181,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 182,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 183,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 184,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 185,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 186,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 187,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 188,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 189,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 190,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 191,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 192,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 193,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 194,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 195,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 196,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 197,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 198,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 199,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 200,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 201,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 202,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 203,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 204,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 205,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 206,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 207,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 208,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 209,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 210,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 211,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 212,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 213,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 214,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 215,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 216,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 217,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 218,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 219,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 220,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 221,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 222,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 223,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 224,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 225,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 226,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 227,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 228,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 229,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 230,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 231,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 232,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 233,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 234,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 235,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 236,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 237,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 238,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 239,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 240,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 241,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 242,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 243,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 244,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 245,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 246,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 247,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 248,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 249,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 250,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 251,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 252,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 253,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 254,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "-64"
+          },
+          "head": "witness",
+          "index": 255,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 256,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 257,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 258,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 259,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 260,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 261,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "-128"
+          },
+          "head": "witness",
+          "index": 262,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "-256"
+          },
+          "head": "witness",
+          "index": 263,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 264,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 265,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 266,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 267,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 268,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 269,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 270,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 271,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 272,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 273,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 274,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 275,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 276,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 277,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 278,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 279,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 280,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 281,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 282,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 283,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 284,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 285,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "128"
+          },
+          "head": "witness",
+          "index": 286,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 287,
+          "mode": "refute",
+          "verdict": "refuted"
+        }
+      ],
+      "values": {
+        "e_AB": {
+          "ends": [
+            "A",
+            "B"
+          ],
+          "kind": "line",
+          "port_ids": [
+            0,
+            1
+          ],
+          "sq": "1"
+        },
+        "e_AC": {
+          "ends": [
+            "A",
+            "C"
+          ],
+          "kind": "line",
+          "port_ids": [
+            0,
+            2
+          ],
+          "sq": "1"
+        },
+        "e_AS": {
+          "ends": [
+            "A",
+            "S"
+          ],
+          "kind": "line",
+          "port_ids": [
+            0,
+            3
+          ],
+          "sq": "1"
+        },
+        "e_BA": {
+          "ends": [
+            "B",
+            "A"
+          ],
+          "kind": "line",
+          "port_ids": [
+            1,
+            0
+          ],
+          "sq": "1"
+        },
+        "e_BC": {
+          "ends": [
+            "B",
+            "C"
+          ],
+          "kind": "line",
+          "port_ids": [
+            1,
+            2
+          ],
+          "sq": "1"
+        },
+        "e_BS": {
+          "ends": [
+            "B",
+            "S"
+          ],
+          "kind": "line",
+          "port_ids": [
+            1,
+            3
+          ],
+          "sq": "1"
+        },
+        "e_CA": {
+          "ends": [
+            "C",
+            "A"
+          ],
+          "kind": "line",
+          "port_ids": [
+            2,
+            0
+          ],
+          "sq": "1"
+        },
+        "e_CB": {
+          "ends": [
+            "C",
+            "B"
+          ],
+          "kind": "line",
+          "port_ids": [
+            2,
+            1
+          ],
+          "sq": "1"
+        },
+        "e_CS": {
+          "ends": [
+            "C",
+            "S"
+          ],
+          "kind": "line",
+          "port_ids": [
+            2,
+            3
+          ],
+          "sq": "4"
+        },
+        "e_SA": {
+          "ends": [
+            "S",
+            "A"
+          ],
+          "kind": "line",
+          "port_ids": [
+            3,
+            0
+          ],
+          "sq": "1"
+        },
+        "e_SB": {
+          "ends": [
+            "S",
+            "B"
+          ],
+          "kind": "line",
+          "port_ids": [
+            3,
+            1
+          ],
+          "sq": "1"
+        },
+        "e_SC": {
+          "ends": [
+            "S",
+            "C"
+          ],
+          "kind": "line",
+          "port_ids": [
+            3,
+            2
+          ],
+          "sq": "4"
+        }
+      }
+    },
+    "nappe.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "attained_classes": 2,
+            "decoder": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "attained_classes": 2,
+            "decoder": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "attained_classes": 1,
+            "decoder": [
+              [
+                1,
+                1
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "attained_classes": 1,
+            "decoder": [
+              [
+                0,
+                0
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 3,
+          "mode": "prove",
+          "verdict": "proved"
+        }
+      ],
+      "values": {
+        "crossed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "kept": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nappe_before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "nappe_crossed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nappe_kept": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
     "occurrence.obl": {
       "judgments": [
         {
@@ -3858,7 +7368,7 @@
     "geometry": "parse error at 5:10: expected '=' after binding identifier, found Ident(\"x\")",
     "idle_line": "type/semantic error at 5:12: NoIdleState: 1-end collapse line(a, a) cannot form a state; active state requires two distinct ends"
   },
-  "scope": "Organic native banks write no read arrays. Cleavage and expression emerge from compare and change. The conical strata emerge from native line squares and shared-port witnesses: every declared line has positive square, every shared-port star has witness square zero, and every outer chord has positive witness square. Lean checks the traceless square, the shared-port boundary, and the chart join. CXV distinguishes the unlabelled C76 twist by projector rank 6 versus 2. Chart bits and IsCell labels remain controls, not organic outputs of compare.",
+  "scope": "Organic native banks write no read arrays. Cleavage and expression emerge from compare and change. Shared-port witnesses have square zero. Disjoint pairs emit negative witness squares. turn(p6) flips the native nappe bit. Lean checks the traceless square, ConeSign, and NappeSpinLift. CXV and CXVI replay the unlabelled twist and the Clifford nappe. Chart bits and IsCell labels remain controls.",
   "toolchain": {
     "interpreter": "obelisk-lang",
     "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",

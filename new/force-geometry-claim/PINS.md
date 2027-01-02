@@ -50,6 +50,6 @@ Late sources replayed here, not merged from the research tip:
 
 Replay command: `python3 -B new/force-geometry-claim/replay.py` with Rust 1.88.0, Python 3.12, and Lean 4.36.0.
 
-Late CXV pin: `ffcc05454c1f3a5fd368aaf563806483e494ba19`.
+Late CXV/CXVI pin: `ef9eb03fe7b2245b26c28d3a9a218d34718380d1`.
 
-Claim status of this branch: organic native banks force cleavage, expression, shared-port fusion boundary, and the traceless cone strata from engine outputs, with no written read arrays. CXV distinguishes the unlabelled C76 twist by projector rank. Chart-bit and `IsCell` banks remain controls. A physical port-binding law remains outside these runs.
+Claim status of this branch: organic native banks force cleavage, expression, shared-port fusion boundary, negative witness squares on disjoint lines, and a native nappe crossing by `turn(p6)`, with no written read arrays. CXV and CXVI replay the unlabelled twist and the Clifford nappe. Chart-bit and `IsCell` banks remain controls. A physical port-binding law remains outside these runs.

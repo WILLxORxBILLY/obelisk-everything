@@ -150,7 +150,7 @@ def cxv_receipt():
         cwd=REPO,
         text=True,
     ).strip()
-    require(tip.startswith("ffcc05454"), tip)
+    require(tip.startswith("ef9eb03fe"), tip)
     src = "new/joint-acquisition-frontier/core-concordance-v1/core-cxv-unlabelled-annulus/replay.py"
     blob = sp.check_output(["git", "show", f"{tip}:{src}"], cwd=REPO)
     with tempfile.TemporaryDirectory() as tmp:
@@ -162,6 +162,27 @@ def cxv_receipt():
     require(lines[0] == "world 0 historical 8-arrow intertwiner rank 6", lines)
     require(lines[1] == "world 1 historical 8-arrow intertwiner rank 2", lines)
     require("exact perfect coherent witness" in lines[2], lines)
+    return {"pin": tip, "source": src, "output": lines}
+
+
+def cxvi_receipt():
+    tip = sp.check_output(
+        ["git", "rev-parse", "origin/research/joint-acquisition-frontier-20261231"],
+        cwd=REPO,
+        text=True,
+    ).strip()
+    require(tip.startswith("ef9eb03fe"), tip)
+    src = "new/joint-acquisition-frontier/core-concordance-v1/core-cxvi-historical-nappe-annulus/replay.py"
+    blob = sp.check_output(["git", "show", f"{tip}:{src}"], cwd=REPO)
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "cxvi-replay.py"
+        path.write_bytes(blob)
+        run_cxvi = sp.run([sys.executable, "-B", str(path)], capture_output=True, text=True)
+    require(run_cxvi.returncode == 0, run_cxvi.stdout + run_cxvi.stderr)
+    lines = [line for line in run_cxvi.stdout.splitlines() if line]
+    require("16 faithful Cl(0,4) blades" in lines[0], lines)
+    require(lines[1] == "twist 0 exact two-odd-quarter witness final nappe 1", lines)
+    require(lines[2] == "twist 1 exact two-odd-quarter witness final nappe -1", lines)
     return {"pin": tip, "source": src, "output": lines}
 
 
@@ -184,6 +205,8 @@ def lean_receipt():
             "ObeliskV6.Forms.LagrangianPorts",
             "ObeliskV6.Bridges.ChartForced",
             "ObeliskV6.Bridges.FormBoundary",
+            "ObeliskV6.Bridges.ConeSign",
+            "ObeliskV6.Bridges.NappeSpinLift",
         ],
         cwd=core,
         env=env,
@@ -266,11 +289,13 @@ def svg_records(path):
         ("Opposite turns emerge as profiles 3 and 2", "yes", "babble"),
         ("Twelve native lines have positive square", "yes", "exterior"),
         ("Shared-port stars have witness square 0", "yes", "boundary"),
-        ("Outer chords have positive witness square", "yes", "64 or 256"),
+        ("Disjoint pairs emit negative witness squares", "yes", "128 of 288"),
+        ("turn(p6) flips the native nappe bit", "yes", "16 of 16"),
         ("Idle line(A, A) is rejected", "yes", "NoIdleState"),
         ("Traceless square is x^2 + z^2 - t^2", "yes", "cone"),
         ("CXII four native reads take 16 joints", "yes", "characters"),
         ("CXV unlabelled projector rank 6 vs 2", "yes", "twist"),
+        ("CXVI Clifford nappe on the same annulus", "yes", "16 blades"),
         ("compare alone decides a supplied IsCell bit", "no", "control"),
     ]
     y = 70
@@ -323,7 +348,22 @@ def main():
             "values": {
                 key: data["values"][key]
                 for key in data["values"]
-                if key in {"raw_x", "raw_y", "raw_a", "raw_z", "F", "ab", "ba", "v_now", "moved"}
+                if key in {
+                    "raw_x",
+                    "raw_y",
+                    "raw_a",
+                    "raw_z",
+                    "F",
+                    "ab",
+                    "ba",
+                    "v_now",
+                    "moved",
+                    "nappe_before",
+                    "nappe_crossed",
+                    "nappe_kept",
+                    "crossed",
+                    "kept",
+                }
                 or (
                     isinstance(data["values"].get(key), dict)
                     and data["values"][key].get("kind") == "line"
@@ -369,6 +409,18 @@ def main():
         organic["profiles.obl"]["judgments"][1]["evidence"]["status"] == "free",
         organic["profiles.obl"]["judgments"][1],
     )
+    interior_sq = [int(j["evidence"]["sq"]) for j in organic["interior.obl"]["judgments"]]
+    require(len(interior_sq) == 288, len(interior_sq))
+    require(sum(1 for sq in interior_sq if sq < 0) == 128, interior_sq)
+    require(sum(1 for sq in interior_sq if sq > 0) == 160, interior_sq)
+    require(all(sq != 0 for sq in interior_sq), interior_sq)
+    require(organic["nappe.obl"]["values"]["crossed"] == [1] * 16, organic["nappe.obl"]["values"])
+    require(organic["nappe.obl"]["values"]["kept"] == [0] * 16, organic["nappe.obl"]["values"])
+    require(
+        organic["nappe.obl"]["values"]["nappe_crossed"]
+        == [1 - bit for bit in organic["nappe.obl"]["values"]["nappe_before"]],
+        organic["nappe.obl"]["values"],
+    )
 
     for path in sorted(NATIVE.glob("*.obl")):
         data = load(path)
@@ -392,6 +444,7 @@ def main():
     rejected = reject_controls()
     lean = lean_receipt()
     cxv = cxv_receipt()
+    cxvi = cxvi_receipt()
 
     require(
         native["four-cases.obl"]["judgments"][0]["evidence"]["collision"] == [2, 3],
@@ -453,14 +506,13 @@ def main():
         "independent": independent,
         "lean": lean,
         "cxv": cxv,
+        "cxvi": cxvi,
         "scope": (
             "Organic native banks write no read arrays. Cleavage and expression emerge from "
-            "compare and change. The conical strata emerge from native line squares and "
-            "shared-port witnesses: every declared line has positive square, every shared-port "
-            "star has witness square zero, and every outer chord has positive witness square. "
-            "Lean checks the traceless square, the shared-port boundary, and the chart join. "
-            "CXV distinguishes the unlabelled C76 twist by projector rank 6 versus 2. "
-            "Chart bits and IsCell labels remain controls, not organic outputs of compare."
+            "compare and change. Shared-port witnesses have square zero. Disjoint pairs emit "
+            "negative witness squares. turn(p6) flips the native nappe bit. Lean checks the "
+            "traceless square, ConeSign, and NappeSpinLift. CXV and CXVI replay the unlabelled "
+            "twist and the Clifford nappe. Chart bits and IsCell labels remain controls."
         ),
     }
     (RECEIPTS / "replay.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")

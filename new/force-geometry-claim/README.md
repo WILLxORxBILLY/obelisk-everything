@@ -20,9 +20,9 @@ The organic banks write no read arrays.
 
 One native comparison cleaves the four-profile plane and leaves the joint answer free on one fibre. Both comparisons derive the expression. Opposite turns emerge as distinct profiles.
 
-Every native line on the four declared ports has positive square. Every shared-port star has witness square zero. Every outer chord has positive witness square. That vanishing square is the fusion boundary. The cone is the traceless square whose three signs are exterior, boundary, and interior.
+Every native line on the four declared ports has positive square. Every shared-port star has witness square zero. Disjoint pairs emit 128 negative witness squares. That vanishing square is the fusion boundary. The negative squares appear only on disjoint pairs whose commutator is exterior. The interior pairs keep every witness square positive.
 
-CXV distinguishes the unlabelled C76 twist by projector rank 6 versus 2.
+The nappe bit is `compare(p7)` on the CXII orbit. `turn(p6)` flips it on every case. CXV distinguishes the unlabelled C76 twist by projector rank 6 versus 2. CXVI puts that nappe on the same Clifford annulus.
 
 The earlier banks that supplied chart bits, twist counts, wall labels, and issuance labels are stipulations. They remain only as controls. `compare` alone does not decide `IsCell`.
 

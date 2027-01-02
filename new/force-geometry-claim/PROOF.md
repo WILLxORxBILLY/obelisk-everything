@@ -30,7 +30,13 @@ The three strata are the three signs of that square:
 - `sq = 0` and nonzero: boundary, one port (`boundary_square`)
 - `sq < 0`: interior, no port (`interior_no_port`)
 
-The native engine emits the first two strata. Every legal line has positive square. Every shared-port witness has square zero. The engine never emits a negative line square, because an active line requires two distinct ends. The interior is the no-port stratum of the same square.
+Every legal line has positive square. Every shared-port witness has square zero. The interior appears when two native lines share no port.
+
+There are 24 ordered disjoint pairs on the four ports. Eight of those pairs have commutator square `-16`. Sixteen have commutator square `32`. The engine does not print the commutator square. It prints the witness square of every third line against the pair.
+
+On the eight interior pairs, every witness square is positive. On the sixteen exterior disjoint pairs, some witness square is negative. Across all 288 disjoint witnesses the engine emits 160 positive squares and 128 negative squares, and no zero. A negative witness square occurs only on a disjoint pair whose commutator is exterior. An interior pair is the disjoint pair whose witness squares stay positive.
+
+`ConeSign.real_pair_disc` says a distinct real pair has positive discriminant. `conj_pair_disc` says a conjugate pair has negative discriminant. The source identifies the exterior with the real-pair side and the interior with the conjugate-pair side.
 
 `FormBoundary.interface_iff` identifies the locked lateral interface with a rank-one remainder, under the chart `Reads`: `r ≥ 0` and `r² = x² + z²`. `interior_iff`, `exterior_iff`, and `inCone_iff` are the other chart joins. `ChartForced.chart_forced` selects that chart under linearity, predicate respect, swap, and the axis reading.
 
@@ -40,7 +46,11 @@ The native engine emits the first two strata. Every legal line has positive squa
 
 On the CXII model, `produce` and `turn` generate the sixteen group cases. Four native comparison reads take 16 distinct joint values. Three native reads leave the C76 phase free, collision `[0, 8]`. All four reads derive the phase in three paid changes.
 
-Core CXV intertwines the archived unlabelled eight-arrow projector with the CXIV annulus. The projector rank is 6 for twist 0 and 2 for twist 1. That distinction uses no written twist label. A sector-preserving observation cannot see it. The coherent cross-sector read can.
+Core CXV intertwines the archived unlabelled eight-arrow projector with the CXIV annulus. The projector rank is 6 for twist 0 and 2 for twist 1. That distinction uses no written twist label.
+
+The nappe bit is the native read `compare(p7)` on the sixteen CXII cases: eight zeros, then eight ones. `turn(p6)` flips that bit on every case. `turn(p7)` leaves it fixed. The nappe crossing is a native port turn.
+
+Core CXVI realizes the same nappe as the Clifford volume on the eight-dimensional annulus. Replay checks all 16 blades and the two-quarter detector: twist 0 ends on nappe `+1`, twist 1 ends on nappe `-1`.
 
 ## Occurrence
 
@@ -62,6 +72,6 @@ The geometry, traceless, shared-port, signed-cycle, Lagrangian-port, chart, and 
 
 ## Conclusion
 
-The cleavage is the first native comparison. The expression is the joint answer derived after the second. Opposite turns babble as distinct profiles. Ports wire by `compose` on a shared junction. The fusion boundary is witness square zero. The cone is the traceless square `x² + z² - t²`, with exterior, boundary, and interior as its three signs. The native engine emits the exterior lines and the boundary witnesses.
+The cleavage is the first native comparison. The expression is the joint answer derived after the second. Opposite turns babble as distinct profiles. Ports wire by `compose` on a shared junction. The fusion boundary is witness square zero. Disjoint lines emit negative witness squares. The cone is the traceless square `x² + z² - t²`. The nappe bit is a native comparison, and `turn(p6)` crosses it.
 
 A physical port-binding law, a realized three-boundary composition, and a sector-crossing physical read remain outside these runs.

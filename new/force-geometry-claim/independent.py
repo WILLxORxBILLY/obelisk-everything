@@ -219,6 +219,45 @@ def check():
                 off_port += 1
     assert stars == 24
 
+    disjoint_signs = {"pos": 0, "neg": 0, "zero": 0}
+    interior_pairs = 0
+    exterior_pairs = 0
+    names = list(ports)
+    line_map = {}
+    end_map = {}
+    for p, pv in ports.items():
+        for q, qv in ports.items():
+            if p == q:
+                continue
+            line_map[p + q] = from_ports(pv, qv)
+            end_map[p + q] = {p, q}
+    for a, ta in line_map.items():
+        for b, tb in line_map.items():
+            if end_map[a] & end_map[b]:
+                continue
+            sq_n = tl_sq(tl_comm(ta, tb))
+            if sq_n < 0:
+                interior_pairs += 1
+            elif sq_n > 0:
+                exterior_pairs += 1
+            pair_signs = set()
+            for c, tc in line_map.items():
+                sq_w = witness(tc, ta, tb)[1]
+                pair_signs.add(sq_w)
+                if sq_w < 0:
+                    disjoint_signs["neg"] += 1
+                elif sq_w == 0:
+                    disjoint_signs["zero"] += 1
+                else:
+                    disjoint_signs["pos"] += 1
+            if sq_n < 0:
+                assert all(s > 0 for s in pair_signs)
+            if sq_n > 0:
+                assert any(s < 0 for s in pair_signs)
+    assert interior_pairs == 8
+    assert exterior_pairs == 16
+    assert disjoint_signs == {"pos": 160, "neg": 128, "zero": 0}
+
     scales = [F(1, 4), F(1, 2), F(3, 4), F(1)]
     depths = [F(1, 4), F(1, 2), F(3, 4), F(1)]
     assert contraction_invariant(lambda d: d, scales, depths)
@@ -237,6 +276,9 @@ def check():
         "cone_stars": stars,
         "cone_boundary_witnesses": on_port,
         "cone_exterior_witnesses": off_port,
+        "interior_pairs": interior_pairs,
+        "exterior_disjoint_pairs": exterior_pairs,
+        "disjoint_witness_signs": disjoint_signs,
         "ray_contraction_invariant": True,
         "bent_contraction_invariant": False,
     }

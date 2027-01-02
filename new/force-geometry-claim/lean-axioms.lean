@@ -8,6 +8,8 @@ import ObeliskV6.Forms.SignedCycle
 import ObeliskV6.Forms.LagrangianPorts
 import ObeliskV6.Bridges.ChartForced
 import ObeliskV6.Bridges.FormBoundary
+import ObeliskV6.Bridges.ConeSign
+import ObeliskV6.Bridges.NappeSpinLift
 
 #print axioms Obelisk.isCell_nonempty
 #print axioms Obelisk.lateralInterface_nonempty
@@ -36,3 +38,11 @@ import ObeliskV6.Bridges.FormBoundary
 #print axioms ObeliskV6.Bridges.FormBoundary.interface_iff
 #print axioms ObeliskV6.Bridges.FormBoundary.exterior_iff
 #print axioms ObeliskV6.Bridges.FormBoundary.inCone_iff
+#print axioms ObeliskV6.Bridges.ConeSign.real_pair_disc
+#print axioms ObeliskV6.Bridges.ConeSign.conj_pair_disc
+#print axioms ObeliskV6.Bridges.ConeSign.ordering_line
+#print axioms ObeliskV6.Bridges.ConeSign.quaternion_lift
+#print axioms ObeliskV6.Bridges.NappeSpinLift.omega_sq
+#print axioms ObeliskV6.Bridges.NappeSpinLift.omega_conjugates_tangent
+#print axioms ObeliskV6.Bridges.NappeSpinLift.liftMap_injective
+#print axioms ObeliskV6.Bridges.NappeSpinLift.conjugation_matches_nappe
