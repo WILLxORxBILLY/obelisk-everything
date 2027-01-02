@@ -98,7 +98,7 @@
       0
     ]
   },
-  "inversions": 77,
+  "inversions": 111,
   "lean": {
     "axioms": [
       "'Obelisk.isCell_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -111,7 +111,11 @@
       "'Obelisk.ScaleGauge.contraction_invariant_at_A' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'Obelisk.ScaleGauge.cone_is_contraction_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'ObeliskV6.Forms.SharedPort.shares_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
-      "'ObeliskV6.Forms.SharedPort.shared_port_is_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      "'ObeliskV6.Forms.SharedPort.shared_port_is_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ObeliskV6.Bridges.ChartForced.chart_forced' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ObeliskV6.Bridges.ChartForced.chart_works' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ObeliskV6.Bridges.ChartForced.boost_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ObeliskV6.Bridges.ChartForced.curved_witness' depends on axioms: [propext, Classical.choice, Quot.sound]"
     ],
     "core_build": "PASS",
     "dict_exact_32_unique_tokens": "no axioms",
@@ -638,6 +642,631 @@
           },
           "head": "force",
           "index": 10,
+          "mode": "prove",
+          "verdict": "proved"
+        }
+      ]
+    },
+    "force-c76-phase.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              7,
+              15
+            ],
+            "shared_record": 7,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "least_witness": 0,
+            "status": "forced",
+            "value": false
+          },
+          "head": "force",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              7,
+              15
+            ],
+            "shared_record": 7,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 2,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "attained_classes": 16,
+            "decoder": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                0
+              ],
+              [
+                9,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                11,
+                0
+              ],
+              [
+                12,
+                0
+              ],
+              [
+                13,
+                0
+              ],
+              [
+                14,
+                0
+              ],
+              [
+                15,
+                1
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 3,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "formula": "other(bit(0), change(read(0), other(other(bit(0), change(read(1), other(other(bit(0), change(read(2), other(read(3), bit(0)))), bit(0)))), bit(0))))",
+            "status": "derived",
+            "tree_change_cost": 3
+          },
+          "head": "derive",
+          "index": 4,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "attained_classes": 2,
+            "decoder": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 5,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 15,
+            "status": "forced",
+            "value": true
+          },
+          "head": "force",
+          "index": 6,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 0,
+            "status": "forced",
+            "value": false
+          },
+          "head": "force",
+          "index": 7,
+          "mode": "prove",
+          "verdict": "proved"
+        }
+      ]
+    },
+    "force-c76-twist.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 1,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "least_false": 0,
+            "least_true": 1,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "attained_classes": 2,
+            "decoder": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "formula": "other(bit(1), read(0))",
+            "status": "derived",
+            "tree_change_cost": 0
+          },
+          "head": "derive",
+          "index": 3,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 0,
+            "status": "forced",
+            "value": false
+          },
+          "head": "force",
+          "index": 4,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 1,
+            "status": "forced",
+            "value": true
+          },
+          "head": "force",
+          "index": 5,
+          "mode": "prove",
+          "verdict": "proved"
+        }
+      ]
+    },
+    "force-cleavage-expression.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "attained_classes": 8,
+            "decoder": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "formula": "other(other(other(bit(0), change(read(2), other(other(other(other(bit(1), read(5)), change(read(4), other(bit(0), other(bit(1), read(5))))), change(read(3), other(bit(0), other(other(bit(1), read(5)), change(read(4), other(bit(0), other(bit(1), read(5)))))))), bit(0)))), change(read(1), other(other(other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0))))))), change(read(2), other(bit(0), other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))))))))), other(bit(0), change(read(2), other(other(other(other(bit(1), read(5)), change(read(4), other(bit(0), other(bit(1), read(5))))), change(read(3), other(bit(0), other(other(bit(1), read(5)), change(read(4), other(bit(0), other(bit(1), read(5)))))))), bit(0))))))), change(read(0), other(bit(0), other(other(bit(0), change(read(2), other(other(other(other(bit(1), read(5)), change(read(4), other(bit(0), other(bit(1), read(5))))), change(read(3), other(bit(0), other(other(bit(1), read(5)), change(read(4), other(bit(0), other(bit(1), read(5)))))))), bit(0)))), change(read(1), other(other(other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0))))))), change(read(2), other(bit(0), other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))))))))), other(bit(0), change(read(2), other(other(other(other(bit(1), read(5)), change(read(4), other(bit(0), other(bit(1), read(5))))), change(read(3), other(bit(0), other(other(bit(1), read(5)), change(read(4), other(bit(0), other(bit(1), read(5)))))))), bit(0))))))))))",
+            "status": "derived",
+            "tree_change_cost": 33
+          },
+          "head": "derive",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "attained_classes": 8,
+            "decoder": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "formula": "other(other(other(bit(0), change(read(2), other(other(other(bit(1), read(5)), change(read(3), other(bit(0), other(bit(1), read(5))))), bit(0)))), change(read(1), other(other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(2), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0))))))), other(bit(0), change(read(2), other(other(other(bit(1), read(5)), change(read(3), other(bit(0), other(bit(1), read(5))))), bit(0))))))), change(read(0), other(other(bit(0), change(read(1), other(other(other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0))))))), change(read(2), other(bit(0), other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))))))))), bit(0)))), other(other(bit(0), change(read(2), other(other(other(bit(1), read(5)), change(read(3), other(bit(0), other(bit(1), read(5))))), bit(0)))), change(read(1), other(other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(2), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0))))))), other(bit(0), change(read(2), other(other(other(bit(1), read(5)), change(read(3), other(bit(0), other(bit(1), read(5))))), bit(0))))))))))",
+            "status": "derived",
+            "tree_change_cost": 25
+          },
+          "head": "derive",
+          "index": 3,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 1,
+            "status": "forced",
+            "value": true
+          },
+          "head": "force",
+          "index": 4,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "answers": [
+              1,
+              0
+            ],
+            "collision": [
+              2,
+              3
+            ],
+            "shared_record": 1,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 5,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "answers": [
+              1,
+              0
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 6,
+          "mode": "refute",
+          "verdict": "refuted"
+        }
+      ]
+    },
+    "force-occurrence-repair.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "least_witness": 4,
+            "status": "forced",
+            "value": false
+          },
+          "head": "force",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 5,
+            "status": "forced",
+            "value": true
+          },
+          "head": "force",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 6,
+            "status": "forced",
+            "value": false
+          },
+          "head": "force",
+          "index": 3,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 7,
+            "status": "forced",
+            "value": true
+          },
+          "head": "force",
+          "index": 4,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 5,
+            "status": "forced",
+            "value": true
+          },
+          "head": "force",
+          "index": 5,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "attained_classes": 4,
+            "decoder": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 6,
+          "mode": "prove",
+          "verdict": "proved"
+        }
+      ]
+    },
+    "force-wall-lift.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "answers": [
+              1,
+              0
+            ],
+            "collision": [
+              0,
+              2
+            ],
+            "shared_record": 1,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "least_false": 2,
+            "least_true": 0,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "attained_classes": 2,
+            "decoder": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "formula": "other(bit(1), read(0))",
+            "status": "derived",
+            "tree_change_cost": 0
+          },
+          "head": "derive",
+          "index": 3,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 0,
+            "status": "forced",
+            "value": false
+          },
+          "head": "force",
+          "index": 4,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 2,
+            "status": "forced",
+            "value": true
+          },
+          "head": "force",
+          "index": 5,
           "mode": "prove",
           "verdict": "proved"
         }
@@ -1348,7 +1977,7 @@
     "geometry": "parse error at 5:10: expected '=' after binding identifier, found Ident(\"x\")",
     "idle_line": "type/semantic error at 5:12: NoIdleState: 1-end collapse line(a, a) cannot form a state; active state requires two distinct ends"
   },
-  "scope": "Finite native collisions and repairs on the stated banks, plus Lean kernel checks of the locked primitives, the conditional ray theorem, and shared-port witnessing. The CXII bank forces the four C76 character bits. The four-profile twin bank does not force withheld IsCell labels. The conical chart and C76 twist selection remain outside these runs.",
+  "scope": "Finite native collisions and repairs on the stated banks, plus Lean kernel checks of the locked primitives, the conditional ray theorem, and shared-port witnessing. Repair banks force the C76 phase from four character bits, the C76 twist from the triple count, the wall lift from the fine read, cleavage and cell from chart bits, and issuance off the fixed locus. Withholding those records leaves the same targets free.",
   "toolchain": {
     "interpreter": "obelisk-lang",
     "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",

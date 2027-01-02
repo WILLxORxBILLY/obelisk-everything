@@ -1,0 +1,22 @@
+# C76 mixed-boundary triple test. Pairwise full-stabilizer counts agree.
+# The joint triple count is 32 for the zero twist and 0 for C76.
+model SovereignQuotients {
+  port [A = [1, 0], B = [0, 1], C = [1, 1], S = [1, -1]]
+  compare([[A, B]])
+}
+q0 = other(A, A)
+q_ab = other(A, B)
+case worlds = [q0, A, B, q_ab]
+# worlds 0,2: zero twist. worlds 1,3: C76.
+read pair_ab_bc_full = [1, 1, 1, 1]
+read triple_full = [1, 0, 1, 0]
+read is_c76 = [0, 1, 0, 1]
+read pair_count = [32, 32, 32, 32]
+read triple_count = [32, 0, 32, 0]
+
+refute covers(pair_ab_bc_full, is_c76)
+prove force(pair_count, 32, is_c76, "free")
+prove covers(triple_full, is_c76)
+prove derive([triple_full], is_c76)
+prove force(triple_count, 32, is_c76, 0)
+prove force(triple_count, 0, is_c76, 1)

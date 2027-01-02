@@ -82,8 +82,28 @@ Core CXII phase replay: phase actor 3, 512 signed input tuples, clean scratch, e
 
 Core CXII native `.obl`, run on the pinned interpreter: each character read covers its label. `raw_x` is the complement of `label_x`; `derive` returns `other(bit(1), read(0))`. The four raw reads jointly cover all 16 labels.
 
+Core CXIII replay: 3,060 adjacent pairs, 930 index-two deficits, 126,360 triple configurations. Pair images determine joint common labels in the pointed tower. The C76 higher obstruction is a separate datum.
+
+Core CXIV replay: 32 distinct signed spin matrices, 1,024 multiplication identities, and all 256 native `Q8 × C2` table matches on the same eight-dimensional annulus.
+
+## Repair: admit the missing reading and force the target
+
+The breakthrough is the repair, not a larger twin bank.
+
+On the chart sample, quarter-unit coordinate bits force cleavage and expression. `derive` returns a formula for each. Cleavage `1` forces expression `1`. Withholding the chart and pairing each native profile with opposite cleavage or cell labels returns collisions `[2, 3]` and `[0, 1]`.
+
+On all 16 character tuples, three of the four CXII bits leave the C76 phase free, collision `[7, 15]`. All four bits force `F`. `derive` returns a three-change formula. The computed `change` tree covers the same target.
+
+Pairwise full-stabilizer counts are 32 for both twists, so `is_c76` stays free. The triple count is 32 for the zero twist and 0 for C76. That record forces the twist: `force(triple_count, 32)` is false, `force(triple_count, 0)` is true.
+
+On the CXIII wall, coarse equality leaves the fine lift free. The fine descends bit forces whether a lift is needed.
+
+Original comparisons leave issuance free. Off the fixed locus, the joint original-plus-current record forces issuance. Detected displacement forces issuance.
+
+`ChartForced.chart_forced` says a linear reading that respects the predicates, commutes with the swap, and reads the axis as a multiple of `ω` is the chart up to positive scale. The boost and curved witnesses show each missing hypothesis.
+
 ## Conclusion
 
-The native engine forces fibre constancy, the four-case repair, turn-order distinction, shared-port witnessing on supplied lines, and, on the CXII bank, the four C76 character bits from actual `produce` and `turn` words. CIX identifies native Force collision classes with the finite pointed boundary labels. CXI recovers rational-port incidence and the signed cross-ratio under the stated tower.
+Once the repairing record is admitted, the native engine forces cleavage and expression from the chart, the C76 phase from the four character bits, the C76 twist from the triple count, the wall lift from the fine read, shared-port witnessing, and issuance off the fixed locus. CXIV puts the original spin sandwich and the C76 group on one eight-dimensional carrier.
 
-The original conical chart, the selection of the nontrivial C76 twist from pairwise records, babble occurrence, and a continuous identification of every real port with the finite Lagrangian labels remain outside what these runs force. CXI and CXII state those limits in their own texts.
+A physical port-binding law and a realized three-boundary composition remain outside these runs. CXIV states that remainder in its own text.

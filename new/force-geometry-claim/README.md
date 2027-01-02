@@ -18,11 +18,11 @@ Force logic decides a Boolean target only when that target is constant on the ad
 
 ## Result
 
-The first pass tested only the four-profile bank and treated that as the whole claim. That was too wide.
+The repair is to admit the missing reading.
 
-On the CXII bank the pinned interpreter accepts 17 judgments. Four native comparison reads recover the 16 quaternionic group labels. CIX, CX, CXI, and the CXII search/phase scripts replay to the published counts.
+Chart bits force cleavage and expression. Four CXII character bits force the C76 phase. The triple count 32 versus 0 forces the C76 twist. The fine wall read forces the lift bit. Off the fixed locus, original plus current forces issuance. CXIII and CXIV replay to the published counts. `ChartForced.chart_forced` selects the chart under linearity, predicate respect, swap, and the axis reading.
 
-The four-profile twin test still holds on its own bank: withheld `IsCell` labels stay free of `compare(A)` and `compare(B)`. The original conical chart, C76 twist selection, and babble occurrence are still not forced by those later runs either.
+Withholding those records leaves the same targets free. A physical port-binding law is still outside these runs.
 
 ![Twin worlds](figures/twin-worlds.svg)
 

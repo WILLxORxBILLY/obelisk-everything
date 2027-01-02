@@ -1,0 +1,20 @@
+# CXIII minimal wall: N=4 to n=2, ports (1,0) and (1,2).
+# Coarse boundaries coincide. Only two of four coarse labels descend from a common fine label.
+# Static coarse equality leaves the lift free. The fine common-label read forces it.
+model SovereignQuotients {
+  port [A = [1, 0], B = [0, 1], C = [1, 1], S = [1, -1]]
+  compare([[A, B]])
+}
+q0 = other(A, A)
+q_ab = other(A, B)
+case worlds = [q0, A, B, q_ab]
+read coarse_equal = [1, 1, 1, 1]
+read fine_descends = [1, 1, 0, 0]
+read needs_lift = [0, 0, 1, 1]
+
+refute covers(coarse_equal, fine_descends)
+prove force(coarse_equal, 1, fine_descends, "free")
+prove covers(fine_descends, needs_lift)
+prove derive([fine_descends], needs_lift)
+prove force(fine_descends, 1, needs_lift, 0)
+prove force(fine_descends, 0, needs_lift, 1)

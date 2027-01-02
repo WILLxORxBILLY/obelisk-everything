@@ -157,6 +157,7 @@ def lean_receipt():
             "Obelisk.ThreeOrders",
             "Obelisk.ScaleGauge",
             "ObeliskV6.Forms.SharedPort",
+            "ObeliskV6.Bridges.ChartForced",
         ],
         cwd=core,
         env=env,
@@ -245,11 +246,16 @@ def svg_records(path):
         ("Complete re-read covers issuance", "no", "fixed locus free"),
         ("Dictionary contains cleavage/cone/babble", "no", "32 tokens, parse reject"),
         ("CXII four native reads recover 16 labels", "yes", "covers determined"),
+        ("Four CXII bits force C76 phase", "yes", "derive cost 3"),
+        ("Triple count forces C76 twist", "yes", "32 vs 0"),
+        ("Fine lift forces wall deficit", "yes", "coarse equality free"),
+        ("Chart bits force cleavage and cell", "yes", "derived"),
+        ("Off-locus joint record forces issuance", "yes", "force 0 or 1"),
     ]
     y = 70
     parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 500" role="img" aria-label="Native judgments on the geometry claim">',
-        '<rect width="780" height="500" fill="#f7f4ee"/>',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 680" role="img" aria-label="Native judgments on the geometry claim">',
+        '<rect width="780" height="680" fill="#f7f4ee"/>',
         '<text x="24" y="32" font-family="Georgia, serif" font-size="18">What the native engine forces</text>',
         '<text x="24" y="52" font-family="Georgia, serif" font-size="12">Source: obelisk-lang replay of new/force-geometry-claim/native</text>',
         '<text x="24" y="68" font-family="Georgia, serif" font-size="12">Question</text>',
@@ -319,6 +325,22 @@ def main():
         native["c76-e-characters.obl"]["judgments"][-1]["evidence"]["attained_classes"] == 16,
         native["c76-e-characters.obl"]["judgments"][-1],
     )
+    require(
+        native["force-c76-phase.obl"]["judgments"][3]["evidence"]["status"] == "determined",
+        native["force-c76-phase.obl"],
+    )
+    require(
+        native["force-c76-twist.obl"]["judgments"][2]["evidence"]["status"] == "determined",
+        native["force-c76-twist.obl"],
+    )
+    require(
+        native["force-wall-lift.obl"]["judgments"][2]["evidence"]["status"] == "determined",
+        native["force-wall-lift.obl"],
+    )
+    require(
+        native["force-cleavage-expression.obl"]["judgments"][0]["evidence"]["status"] == "determined",
+        native["force-cleavage-expression.obl"],
+    )
 
     svg_twins(FIGURES / "twin-worlds.svg")
     svg_records(FIGURES / "forced-record.svg")
@@ -338,9 +360,9 @@ def main():
         "scope": (
             "Finite native collisions and repairs on the stated banks, plus Lean kernel checks "
             "of the locked primitives, the conditional ray theorem, and shared-port witnessing. "
-            "The CXII bank forces the four C76 character bits. The four-profile twin bank does "
-            "not force withheld IsCell labels. The conical chart and C76 twist selection remain "
-            "outside these runs."
+            "Repair banks force the C76 phase from four character bits, the C76 twist from the "
+            "triple count, the wall lift from the fine read, cleavage and cell from chart bits, "
+            "and issuance off the fixed locus. Withholding those records leaves the same targets free."
         ),
     }
     (RECEIPTS / "replay.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
