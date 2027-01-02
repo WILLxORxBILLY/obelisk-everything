@@ -147,6 +147,8 @@ For the second row the product triple sends $(a,b)$ to $(b,a)$ since $aba=b$ and
 
 [The separate common-frame problem](compulsion/Frames.md) asks for one register covariant under *whole-frame* broadcasts and distinguishing both lift kernels throughout all changes of chart. Its optimum is **491,520 states, 19 bits**. A broadcast reflection reverses its own normal. A collection of recipient-only reflections leaves that normal untouched. They agree on grades. The 24-broadcast theorem there and the 24-individual-hit theorem here price different operations.
 
+**An executable consequence.** The [ternary construction](compulsion/Frames.md#4--remove-the-runtime-lookup-using-only-ordinary-turns) realizes all 491,520 joint states on 120 writable grade roles. Its entire data operation is ordinary F18, with one fixed actor and 113 offers per command. It requires an installed schedule and expanded storage. Loop and control now have visibly different terminal grades on the added register. The physical encounter being recorded can still be detached from that schedule.
+
 ## 7 · What this forces about an actual encounter
 
 There is a sharp negative result even when histories have to work on unknown launches. [The uniform compiler](compulsion/bypass/Uniform.md) realizes all six Report 47 commands on each of its 54 cuts through any three-edge star of the four active slots. The words are fixed before launch. Three edges are necessary. The sharp worst single-letter length is nine attempts on any star with unsigned or oriented inverse service, and thirteen for signed forward-only offers on a moving-centre star. A chosen direct pair can be absent throughout. Misses must be legal and the anchors temporarily writable.

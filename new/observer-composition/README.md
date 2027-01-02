@@ -1,3 +1,7 @@
+# The sign of an encounter
+
+[50 · Universal return](REPORT-50.md) · [Joint frame and trit compiler](compulsion/Frames.md) · [Interactive lab](compulsion/index.html) · [Seven plates](compulsion/evidence/plates.pdf) · [Evidence atlas](compulsion/ATLAS.md) · [Releases](releases/README.md)
+
 # Can the comparison itself be its receipt?
 
 [49 · The comparison is the write](REPORT-49.md) · [Interactive lab](elementary/index.html) · [Five plates](elementary/evidence/plates.pdf) · [Lean, native and resource ledger](elementary/ATLAS.md) · [Releases](releases/README.md)
