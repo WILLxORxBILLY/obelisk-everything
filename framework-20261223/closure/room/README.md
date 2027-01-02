@@ -47,7 +47,7 @@ The inside grows with the third power of the size, and the surface with the seco
 
 **And what leaves is safe.** Run 103 asked that a fact be left alone. The Finster session has counted how much hangs on it: if old copies are read again in a blind way, every fact dies, even with new readers without end. (Told to me) But what leaves at top speed is left alone. Whoever starts after it, and goes no faster, never catches up. [Lean: `nobody_catches_up`] So to send a fact away as light is to keep it, if the way ahead is empty.
 
-**Things in nature do this.** A star, or the Earth, sends out far more by light than it takes in by count, and what it sends into the dark is not undone. [Known, from memory]
+**Things in nature do this.** The Earth sends out about twenty grains of light for each one that it takes in, and what goes out into the dark does not come back. [Known, from memory]
 
 ## 3. A world that is filled everywhere
 
