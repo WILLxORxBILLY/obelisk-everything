@@ -857,7 +857,11 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   what is made of one thing spreads like a cloud, and if those are its outcomes, gravity follows the mean, which Page and
   Geilker (1981) looked for and did not find (cited from memory); under "pick one", lines do not branch and something must
   pick. [mine: by the symmetry law, the pick is a name or a coin, and the coin's weights, forced equal within orbits, would
-  be the weights that pull; passed to Lincoln to attack.]
+  be the weights that pull; passed to Lincoln to attack.] Ellis checked point (2) by hand: the change of weight × way is
+  Σ p(u) s(v) d(u, v), zero for every antisymmetric d just when s is p over its sum. It also settles run 88's open case: a
+  layer of time is made by itself, so `Room.while_there_is_room` is the theorem that counts, and the supplied line "makers
+  from outside bring only small news" can go once 390 is out. Ellis keeps the price, gravity with the mean of what is made,
+  beside the result: the same fork as hard problem 1, all of it with shares or one of it with a pick.
 - *Open:* why four directions (run 89 squeezed it for a start of links; run 90 shows our start is not one, so four is the
   least number in which lengths tell something of their own, not forced; step 378: 10 = 10 marks four and does not force
   it); what a mass is (step 374, landed); the strength, as above; what makes the first pair silent (Ellis, next).
