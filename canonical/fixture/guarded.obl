@@ -1,0 +1,23 @@
+# Closed eight-case subspace of the J8 chart. Offer p0 once per round.
+model GuardedReturn {
+  port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [22,41,73,134,97,146,148,104]
+}
+zero = other(p0,p0)
+ab = other(p0,p1)
+ac = other(p0,p2)
+bc = other(p1,p2)
+abc = other(ab,p2)
+case states = [zero,p0,p1,ab,p2,ac,bc,abc]
+read hit = compare(p0,states)
+read paid = compare(p1,states)
+read post = other(hit,paid)
+read write = change(hit,post)
+refute covers(hit,write)
+refute covers(paid,write)
+prove force(hit,0,write,0)
+prove force(hit,1,write,"free")
+prove derive([hit,paid],write)
+refute reuse(states,write,[turn(p0)])
+receipt = compile(states,write,[turn(p0)])
+prove reuse(states,receipt,[turn(p0)])
+prove reversible(states,receipt,write,[turn(p0)])

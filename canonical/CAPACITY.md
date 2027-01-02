@@ -83,3 +83,5 @@ git show "$pin:$dossier/artifacts/reproduce_all_21_suites.py" > "$work/verify.py
 ```
 
 The public Lean module supplies theorem declarations for the channel, partial-trace, dephasing, finite qutrit and identification arguments. Its final axiom requests concern 25 declarations. In particular the statement of `classicalIDCapacity_partialTrace_and_bistochasticDepol_eq_id` has only an upper bound on identification capacity for the noiseless channel. The five sibling modules cited by the compendium are absent from this dossier's pinned tree. A compiler success on the one attached module does not cover them. [Pinned Lean module](https://github.com/WILLxORxBILLY/obelisk-everything/blob/0de3535d34019ebe814e36b064c8ee6f3dd7d755/20261222-drive-obelisk/equality-resolvability-rate-and-quantum-capacity-dossier/artifacts/ResolvabilityVsCapacity.lean)
+
+The unchanged module at blob `1b4221d8` replayed under Lean 4.36.0. All 25 named axiom reports agree with the [sealed source index](registry/repairs/sealed-index.json). See the [replay procedure](RECOVERY.md#verify-inputs-or-rerun-the-builds).

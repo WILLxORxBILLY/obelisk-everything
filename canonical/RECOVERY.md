@@ -2,6 +2,43 @@
 
 The [standalone ledger](registry/batch.json) uses a common Mathlib environment. That environment can create ambiguity in previously valid code through additional notation, typeclasses or names. Some historical files also assume an earlier part of their project has already loaded definitions.
 
+## Follow one of the 270 cases
+
+The [source map](registry/repairs/sources.json) links each original failed blob to a public commit and path. The [audit](AUDIT.md) counts each once. These were the cases left after declared imports, compatibility aliases and the 52 selected sections. A successful compatibility port establishes the statement in the reconstructed input. An archived print list gives evidence about an earlier build. Neither closes a missing physical or mathematical premise.
+
+```sh
+python3 -I canonical/tools/explore.py proofs --show remaining --limit 10
+python3 -I canonical/tools/repair_status.py --show unresolved
+python3 -I canonical/tools/repair_status.py --show 1b4221d8
+```
+
+| Evidence | How to read it |
+|---|---|
+| [125 Mathlib sources](registry/repairs/mathlib-ports.json) | See [examples and assumptions](MATHLIB-PORTS.md). Compare the original body digest, the unified diff, patched bytes, declaration types and axiom sets. Definitions-only success is separate. Counts include generated declarations. |
+| [84 direct imports](registry/repairs/direct.json) | Four unchanged sources and 18 ports ran in ordinary Lean with 190 named axiom reports. The other 62 still require a fresh build. |
+| [61 retries](registry/repairs/contexts.json) | Separate original, context, added imports and proof edits. An excerpt uses the enclosing assumptions. The intentionally invalid bad.lean is a rejection control. A source with no axiom requests can elaborate without printing a report. |
+| [Archived evidence](registry/repairs/history.json) | Across 196 logs on 171 distinct source blobs, 180 logs match every requested name. Six include errors, five have incomplete output and five have no receipt. Several logs can concern one source. The [sealed index](registry/repairs/sealed-index.json) is checked separately against the source and its manifest. |
+
+The [capacity example](CAPACITY.md) compiled unchanged. Its 25 requested names agree with the sealed index. In the partial-trace construction, appending the maximally mixed factor and discarding it are postprocessings in opposite directions. Trace distance contracts in each direction. The rank and capacity separation uses the supplied dimensions and operational definitions. It makes no assertion about absent sibling modules.
+
+In the retry set, the dictionary argument uses symmetry and a silent diagonal for involutivity. The two Boolean sector repairs use the supplied projection, splitting and XOR rules. In the [tetrahedron check](#finite-check-for-the-tetrahedron-sheet), the separate native-computation receipt for EllisSheet depends on Lean.ofReduceBool. The central and third excerpts share one enclosing run. The integer sum and index checks use the generated native_decide dependencies for sums and address. These three receipts add compiler trust. Run `python3 -I canonical/tools/third_finite.py` to recompute the 85 integer products and 2,048 routing cells separately from the Lean compiler. The other accepted axiom lists are restricted to propext, Classical.choice and Quot.sound. Missing project dependencies include MixedWrites, AgainQ, Encounter, Comp14 and Comp18. Matching excerpt text alone cannot supply them.
+
+### Verify inputs or rerun the builds
+
+The following checks require the referenced public Git history. The first validates pins, patch reconstruction and context membership. The second reads the actual archived log and index bytes. Neither invokes Lean.
+
+```sh
+python3 -B canonical/tools/repair_status.py --verify
+python3 -I canonical/tools/direct_import_history.py canonical/registry/repairs/history.json canonical/registry/repairs/sealed-index.json
+```
+
+For compiler replay use Linux, bubblewrap, prlimit, Lean 4.36.0 and built Mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Set LEAN436 and MATHLIB to absolute installation and checkout directories. The tools run with read-only dependencies and no network. For the original 4.15.0 Mathlib revision `9837ca9d65d9de6fad1ef4381750ca688774e608` the cache request returned HTTP 403, and a sampled alternate returned 404. Core-only 4.15.0 replays are separate.
+
+```sh
+python3 -B canonical/tools/direct_import_replay.py canonical/registry/repairs/direct.json "$LEAN436" "$MATHLIB"
+python3 -B canonical/tools/recheck_mathlib_ports.py canonical/registry/repairs/mathlib-ports.json --toolchain "$LEAN436" --mathlib "$MATHLIB"
+```
+
 ## Original imports
 
 The [recovery tool](tools/lean_recovery.py) uses Lean 4.36.0. It selects failed bodies from the standalone run, reopens the original Git objects and checks that they match the original body index. Its driver parses the retained headers with Lean and uses a fresh command state for each file. It inspects axioms and local references for each emitted theorem. A changed proof would have a different Git blob identifier.
@@ -78,3 +115,9 @@ The pairings of the half-valued cocycles with the cycles are −3/2 and 1/2, res
 ```sh
 python3 -B canonical/tools/lean_recovery.py quaternion "$recovery"
 ```
+
+### Remaining failure groups
+
+The 125 Mathlib cases include 63 source bodies with 2,246 kernel declaration reports, one file of definitions, 57 elaboration errors and four timeouts. Among the errors, 24 leave proof goals, ten concern obsolete names, six concern types or interfaces, eight concern constructors, fields or implicit arguments, and nine concern tactics or typeclasses. The timeouts are FreeRadius, expand, EllisObservers and Statement. All four need a completed replay.
+
+The direct-import group has 62 outstanding builds. Of the other 61 retries, 44 passed ordinary elaboration, three used compiled evaluation, one is the expected rejection and 13 still lack full project dependencies. Ten of those 13 are encounter fragments, two are endpoint-depth sources and one concerns composition. Any successful section checks remain scoped to those sections.

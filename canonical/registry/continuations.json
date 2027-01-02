@@ -165,6 +165,29 @@
       "'Six.late' depends on axioms: [propext, Classical.choice, Quot.sound]"
     ]
   },
+  "Capacity43": {
+    "commit": "0a406b4811dd23b6c9ea17eca263a0fb66602542",
+    "path": "new/reuse-capacity/Capacity.lean",
+    "blob": "308c2dfbf0e1b2e423877910ce6aa276a2230f72",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'Capacity.check0' depends on axioms: [propext]",
+      "'Capacity.check1' depends on axioms: [propext]",
+      "'Capacity.check2' depends on axioms: [propext]",
+      "'Capacity.check3' depends on axioms: [propext]",
+      "'Capacity.check4' depends on axioms: [propext]",
+      "'Capacity.check5' depends on axioms: [propext]",
+      "'Capacity.check6' depends on axioms: [propext]",
+      "'Capacity.check7' depends on axioms: [propext]",
+      "'Capacity.check8' depends on axioms: [propext]",
+      "'Capacity.check9' depends on axioms: [propext]",
+      "'Capacity.check10' depends on axioms: [propext]",
+      "'Capacity.closed' depends on axioms: [propext, Quot.sound]",
+      "'Capacity.boundary' depends on axioms: [propext]"
+    ]
+  },
   "CausalFront": {
     "commit": "f3310ec90ac1e721875782e3674243e1604b6ca4",
     "path": "new/quaternionic-descent/CausalFront.lean",
@@ -222,6 +245,21 @@
       "'RootModel.dropOne' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'RootModel.period' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'RootModel.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "Check43": {
+    "commit": "0a406b4811dd23b6c9ea17eca263a0fb66602542",
+    "path": "new/single-phase/Check.lean",
+    "blob": "b59ee5f13343c1c0e8971cb0c891aa1e39bac647",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'Single.one' depends on axioms: [propext, Quot.sound]",
+      "'Single.two' depends on axioms: [propext, Quot.sound]",
+      "'Single.pureCase' depends on axioms: [propext, Quot.sound]",
+      "'Single.aggregate' depends on axioms: [propext, Quot.sound]",
+      "'Single.line' depends on axioms: [propext, Quot.sound]"
     ]
   },
   "Clockless": {
@@ -368,6 +406,20 @@
       "'PairOnly.atPivot' does not depend on any axioms"
     ]
   },
+  "Control42": {
+    "commit": "583e874314fbdf06b6f6fc793aa5178ffb7026a7",
+    "path": "new/causal-reuse/Control.lean",
+    "blob": "31d165f5aecbcc21b09522bbd351db853d681b3d",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'Reuse.correct' depends on axioms: [propext, Quot.sound]",
+      "'Reuse.matchSector' does not depend on any axioms",
+      "'Reuse.cap' depends on axioms: [propext, Quot.sound]",
+      "'Reuse.recycled' depends on axioms: [propext]"
+    ]
+  },
   "Core": {
     "commit": "66cdee7422ce6d9fbbed0d211fa31bb290eb0f5b",
     "path": "new/integration/report-37/Core.lean",
@@ -413,6 +465,36 @@
       "'Sharp34.change' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'Sharp34.swap' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'Sharp34.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "Core42": {
+    "commit": "433149488545f953d29afde50b371936863646b5",
+    "path": "new/integration/report-38/Core.lean",
+    "blob": "8f56cf01cb01a1e3750a74822c3e10deb98bc44f",
+    "imports": [
+      "ForceDictionary",
+      "Std"
+    ],
+    "axiom_lines": [
+      "'Integration38.repair' does not depend on any axioms",
+      "'Integration38.upper' does not depend on any axioms",
+      "'Integration38.pivots' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Integration38.blank' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "Core43": {
+    "commit": "83bea7397cf3adbbddfc98f812272792913210ca",
+    "path": "new/integration/report-38/Core.lean",
+    "blob": "bbcec0a719cd6b589628d60c01a59db5b443218c",
+    "imports": [
+      "ForceDictionary",
+      "Std"
+    ],
+    "axiom_lines": [
+      "'Integration38.repair' does not depend on any axioms",
+      "'Integration38.upper' does not depend on any axioms",
+      "'Integration38.pivots' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Integration38.blank' depends on axioms: [propext, Classical.choice, Quot.sound]"
     ]
   },
   "Corner37": {
@@ -554,6 +636,35 @@
       "'FifthRoot.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]"
     ]
   },
+  "Deletion42": {
+    "commit": "dd7edb048cee1cf39b665482e958e738de3db4e2",
+    "path": "new/hidden-return/32/proof/Deletion.lean",
+    "blob": "c4ce182100184bcb3e54c4bb8d0d1438f6d0a759",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'Deletion.agreement' does not depend on any axioms",
+      "'Deletion.fixedMixture' does not depend on any axioms",
+      "'Deletion.pullback' does not depend on any axioms",
+      "'Deletion.escape' does not depend on any axioms",
+      "'Deletion.extension' does not depend on any axioms",
+      "'Deletion.augment' depends on axioms: [propext, Quot.sound]",
+      "'Deletion.floorBound' does not depend on any axioms",
+      "'Deletion.oddEleven' depends on axioms: [propext, Quot.sound]",
+      "'Deletion.oddAll' depends on axioms: [propext, Quot.sound]",
+      "'Deletion.twoCeiling' depends on axioms: [propext, Quot.sound]",
+      "'Deletion.blocks' depends on axioms: [propext, Quot.sound]",
+      "'Deletion.intermediate' does not depend on any axioms",
+      "'Deletion.plane' does not depend on any axioms",
+      "'Deletion.phaseNorm' does not depend on any axioms",
+      "'Deletion.splitPrimes' does not depend on any axioms",
+      "'Deletion.residualCoin' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Deletion.publicTable' does not depend on any axioms",
+      "'Deletion.menu' does not depend on any axioms",
+      "'Deletion.sameCut' does not depend on any axioms"
+    ]
+  },
   "Echo": {
     "commit": "9041a81f20d89cc7b28aecb93b4121dd91870925",
     "path": "new/correspondences/30/Echo.lean",
@@ -652,6 +763,40 @@
       "'Fibers.type_value' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'Fibers.grades_forced' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'Fibers.chartIso' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "Fibre45": {
+    "commit": "58ac2171ab032ba12168322c27c502c847a52f53",
+    "path": "new/correspondences/33/Fibre.lean",
+    "blob": "2fdfada9dab2bca0b8a6a4d13d1bffaae915f562",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'Delivery.refine' does not depend on any axioms",
+      "'Delivery.invisible' does not depend on any axioms",
+      "'Delivery.once' depends on axioms: [propext, Quot.sound]",
+      "'Delivery.split' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Delivery.oddBound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Delivery.controls' depends on axioms: [propext]"
+    ]
+  },
+  "Fibre46": {
+    "commit": "370ae8cae58ca2fc9229e7a2be7107be8b431746",
+    "path": "new/correspondences/33/Fibre.lean",
+    "blob": "87c1bf9d327d61c4d3b2d58b9fa031955c440563",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'Delivery.refine' does not depend on any axioms",
+      "'Delivery.invisible' does not depend on any axioms",
+      "'Delivery.once' depends on axioms: [propext, Quot.sound]",
+      "'Delivery.split' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Delivery.oddBound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Delivery.controls' depends on axioms: [propext]",
+      "'Delivery.noTwo' depends on axioms: [propext]",
+      "'Delivery.hotPair' depends on axioms: [propext]"
     ]
   },
   "Filter": {
@@ -1164,6 +1309,18 @@
       "'Radial.testMenu' depends on axioms: [propext, Classical.choice, Quot.sound]"
     ]
   },
+  "Once46": {
+    "commit": "370ae8cae58ca2fc9229e7a2be7107be8b431746",
+    "path": "new/correspondences/33/Once-source.lean",
+    "blob": "39ca092033556f17ca0c6c634f18d3bc0bd16338",
+    "imports": [],
+    "axiom_lines": [
+      "'Once.again_same_record' depends on axioms: [propext]",
+      "'Once.trace_grows' depends on axioms: [propext]",
+      "'Once.no_copies' depends on axioms: [propext, Quot.sound]",
+      "'Once.two_rounds' depends on axioms: [propext]"
+    ]
+  },
   "Orbit41": {
     "commit": "43b082f52fae33cacccc3e087dab3e273e6c017d",
     "path": "new/phase-orbits/Orbit.lean",
@@ -1563,6 +1720,20 @@
       "'Relay54.matched' does not depend on any axioms"
     ]
   },
+  "Rescue48": {
+    "commit": "83c35e0cd9d1517a09a43e0d86e665a2daa7b46f",
+    "path": "new/trace-rescue/Rescue.lean",
+    "blob": "294a08d0bc18df7aa485193bc36a29979fb4680a",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'Rescue.density' depends on axioms: [propext, Quot.sound]",
+      "'Rescue.retain' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Rescue.branch' depends on axioms: [propext]",
+      "'Rescue.split' depends on axioms: [propext]"
+    ]
+  },
   "Reserve35": {
     "commit": "501cae9760f3c754dfdd7623d733ef2b3744c198",
     "path": "new/open-exploration-20261228/finster/escape34/reserve/Reserve.lean",
@@ -1754,6 +1925,44 @@
       "'Sharp.growth' depends on axioms: [propext, Quot.sound]",
       "'Sharp.unique' depends on axioms: [propext]",
       "'Sharp.menu' does not depend on any axioms"
+    ]
+  },
+  "ShiftChecked42": {
+    "commit": "dd7edb048cee1cf39b665482e958e738de3db4e2",
+    "path": "new/hidden-return/32/native/ShiftChecked.lean",
+    "blob": "63d2c9c25cc63869a4dacf723f3db864a130272c",
+    "imports": [
+      "ForceDictionary"
+    ],
+    "axiom_lines": [
+      "'Cert_Shift.modelD_valid' depends on axioms: [propext]",
+      "'Cert_Shift.alg_p3_verified' depends on axioms: [propext]",
+      "'Cert_Shift.alg_p5_verified' depends on axioms: [propext]",
+      "'Cert_Shift.alg_p17_verified' depends on axioms: [propext]",
+      "'Cert_Shift.alg_p10_verified' depends on axioms: [propext]",
+      "'Cert_Shift.alg_p34_verified' depends on axioms: [propext]",
+      "'Cert_Shift.alg_p12_verified' depends on axioms: [propext]",
+      "'Cert_Shift.alg_p136_verified' depends on axioms: [propext]",
+      "'Cert_Shift.alg_p192_verified' depends on axioms: [propext]",
+      "'Cert_Shift.alg_p7_verified' depends on axioms: [propext]",
+      "'Cert_Shift.alg_p39_verified' depends on axioms: [propext]",
+      "'Cert_Shift.alg_p42_verified' depends on axioms: [propext]",
+      "'Cert_Shift.alg_p27_verified' depends on axioms: [propext]",
+      "'Cert_Shift.alg_p46_verified' depends on axioms: [propext]",
+      "'Cert_Shift.alg_p224_verified' depends on axioms: [propext]",
+      "'Cert_Shift.alg_p41_verified' depends on axioms: [propext]",
+      "'Cert_Shift.alg_p104_verified' depends on axioms: [propext]",
+      "'Cert_Shift.j_0_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Cert_Shift.j_1_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Cert_Shift.j_2_covers_refuted' depends on axioms: [propext, Classical.choice]",
+      "'Cert_Shift.j_3_covers_refuted' depends on axioms: [propext, Classical.choice]",
+      "'Cert_Shift.j_4_covers_refuted' depends on axioms: [propext, Classical.choice]",
+      "'Cert_Shift.j_5_covers_refuted' depends on axioms: [propext, Classical.choice]",
+      "'Cert_Shift.j_6_covers_proved' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Cert_Shift.j_7_covers_refuted' depends on axioms: [propext, Classical.choice]",
+      "'Cert_Shift.j_8_force_checked' depends on axioms: [propext]",
+      "'Cert_Shift.j_9_force_checked' depends on axioms: [propext]",
+      "'Cert_Shift.j_10_derive_proved' depends on axioms: [propext]"
     ]
   },
   "Support": {

@@ -42,7 +42,9 @@ python3 -I canonical/tools/explore.py proofs
 python3 -I canonical/tools/explore.py proofs --show retry-error --limit 5
 python3 -I canonical/tools/explore.py proofs --show section-replay --limit 2
 python3 -I canonical/tools/explore.py proofs --show fragment --limit 2
-python3 -I canonical/tools/explore.py proofs --show no-retry --limit 2
+python3 -I canonical/tools/explore.py proofs --show remaining --limit 2
 ```
 
 This joins the original failures and pending entries to the [recovery ledgers](RECOVERY.md) by Git blob. Successful declared-import runs take precedence over compatibility runs. Unresolved entries are separated into pending bodies, fragments with candidate enclosing modules, unsuccessful retries and sources without a completed retry. Use the printed blob with `explore.py blob` to see its branch placements. A containing module requires a separate [project build](MODULES.md).
+
+Use `proofs --show remaining` to find unresolved sources across all original failure groups. The older reason labels describe the first retry. The [repair ledger](RECOVERY.md) distinguishes full sources, ports, contextual runs, native computation and rejection controls. Run `python3 -I canonical/tools/repair_status.py --show unresolved` for every remaining source URL.

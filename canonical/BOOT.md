@@ -16,7 +16,7 @@ rustup toolchain install 1.88.0 --profile minimal
 export RUSTUP_TOOLCHAIN=1.88.0
 ```
 
-The bootstrap records the checkout commit, checks the local inputs and tool versions, and builds Fundamental with its archived lockfile in a temporary directory. It uses the shared replay driver to verify the two conformance tests, five archived example results and the four-case fixture. The expected fixture has collision `[2, 3]`, repair cost one and three successor classes. The interpreter rejects nine inverted judgments. The build uses the documented replacement for the archived v8 Space and receipt interfaces. The printed PASS applies to this build and these fixtures. [Read the example](fixture/closure.obl) · [Follow the derivation](ATLAS.md#four-cases) · [Review the build contract](REPLAY.md)
+The bootstrap records the checkout commit, checks the local inputs and tool versions, and builds Fundamental with its archived lockfile in a temporary directory. It uses the shared replay driver to verify the two conformance tests, five archived example results and the four-case fixture. It also runs the [guarded return](DELIVERY.md) through three slots and eight further reversals. The expected fixture has collision `[2, 3]`, repair cost one and three successor classes. The interpreter rejects nine inverted judgments. The build uses the documented replacement for the archived v8 Space and receipt interfaces. The printed PASS applies to this build and these fixtures. [Read the example](fixture/closure.obl) · [Follow the derivation](ATLAS.md#four-cases) · [Review the build contract](REPLAY.md)
 
 ## Diagnose an existing checkout
 

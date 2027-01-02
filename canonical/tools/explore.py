@@ -3,6 +3,7 @@
 import argparse
 import gzip
 import re
+import sys
 from collections import Counter, defaultdict, deque
 import json
 from pathlib import Path
@@ -262,6 +263,11 @@ def lane(registry, term):
 
 def proof_queue(show, limit):
     """Join receipts by the original blob, without overwriting earlier failures."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from repair_status import receipts, read
+    repairs, _ = receipts()
+    sources = read('sources')
+    seen = set()
     retention = json.loads((REGISTRY.parent / "proofs/retention/receipt.json").read_bytes())
     sections = defaultdict(list)
     for name, receipt in retention["replays"].items():
@@ -308,9 +314,20 @@ def proof_queue(show, limit):
                 group = "retry-error"
             else:
                 group = "no-retry"
+            if oid in repairs:
+                if group in ('declared-imports', 'compatibility', 'section-replay') or oid in seen:
+                    raise ValueError('Duplicate recovery for '+oid)
+                seen.add(oid)
+                receipt = repairs[oid]
+                if receipt['status'] != 'unresolved':
+                    group = receipt['status']
+
             summary[group] += 1
-            if group == show and printed < limit:
+            if printed < limit and (group == show or
+                    (show == 'remaining' and oid in repairs and receipt['status'] == 'unresolved')):
                 print(oid, " ".join(k+"="+v for k, v in results))
+                if oid in repairs:
+                    print('  ', repairs[oid], sources[oid])
                 if oid in outside:
                     print("  reason", outside[oid])
                 for section in sorted(sections[oid]):
@@ -318,6 +335,9 @@ def proof_queue(show, limit):
                 for parent in sorted(parents[oid]):
                     print("  included in", parent)
                 printed += 1
+    if seen != repairs.keys():
+        raise ValueError('Missing recovery input')
+    print('Remaining unresolved', sum(r['status']=='unresolved' for r in repairs.values()))
     print("Originally failed or pending Lean sources, one disposition per Git blob")
     for group, n in sorted(summary.items()):
         print(f"{n:5}  {group}")
@@ -370,7 +390,10 @@ def main():
     commands.add_parser("gaps", help="list open entries and published review limits")
     proofs = commands.add_parser("proofs", help="compare standalone Lean failures and retries")
     proofs.add_argument("--show", choices=["declared-imports", "compatibility", "pending",
-                                            "fragment", "section-replay", "retry-error", "resource-limit", "no-retry"])
+                                            "fragment", "section-replay", "retry-error", "resource-limit", "no-retry",
+                                            "remaining", "original", "direct-port", "kernel-replayed",
+                                            "definitions-only-replayed", "context-replay", "replay",
+                                            "proof-repair", "import-replay", "native-replay", "expected-rejection"])
     proofs.add_argument("--limit", type=positive_int, default=10)
     args = parser.parse_args()
 

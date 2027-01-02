@@ -19,6 +19,6 @@ The archived Rust engine finds two cases with the same record and different answ
 
 For the [109-return experiment](canonical/registry/THEOREMS.md#u26), run `python3 -I canonical/tools/temporal_probes.py`.
 
-Follow [Core XCI through CI](canonical/CONTINUATIONS.md), the [J8 orbit check](canonical/registry/THEOREMS.md#u31) and earlier concordance results in the [claim registry](canonical/registry/THEOREMS.md). For a guided lookup by claim or research branch, see [Explore the registry](canonical/EXPLORE.md). The [audit](canonical/AUDIT.md) records the latest reviewed sources and remaining gaps.
+Follow [Core XCI through CX](canonical/CONTINUATIONS.md), the [J8 orbit check](canonical/registry/THEOREMS.md#u31) and earlier concordance results in the [claim registry](canonical/registry/THEOREMS.md). For a guided lookup by claim or research branch, see [Explore the registry](canonical/EXPLORE.md). The [audit](canonical/AUDIT.md) records the latest reviewed sources and remaining gaps.
 
 For new work, start with [historical definitions and evaluator differences](canonical/FOUNDATION-REVIEW.md), [controllers and receiver access](canonical/RECEIVERS.md) or [recovering a Lean project](canonical/MODULES.md).

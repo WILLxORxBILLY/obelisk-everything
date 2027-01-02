@@ -129,16 +129,16 @@ for item in companions.values():
         raise SystemExit('Unpinned companion '+item['path'])
     entries.add((item['path'],item['blob']))
 start = pins['anchors']['U31']['commit']
-end = companions['core-ci-relative/relative.txt']['commit']
+end = json.loads((PINS/'advances.json').read_bytes())['changes']['heads/research/joint-acquisition-frontier-20261231']['tip']
 folder = 'new/joint-acquisition-frontier/core-concordance-v1'
 delta = git('diff','--no-renames','--name-status',start,end,'--',folder).decode().splitlines()
-if len(delta) != 28:
+if len(delta) != 58:
     raise SystemExit('Unexpected continuation delta')
 for change in delta:
     code, path = change.split('\t')
     if code != 'A' or (path, git('rev-parse', end+':'+path).decode().strip()) not in entries:
         raise SystemExit('Missing continuation '+path)
-print('PASS 28 Core XCI through CI reports and companions')
+print('PASS 58 Core XCI through CX reports and companions')
 
 if (PINS/'advances.json').is_file():
     delta=json.loads((PINS/'advance-native.json').read_bytes())
@@ -157,3 +157,8 @@ if (PINS/'advances.json').is_file():
 from continuations import check_controls, modules
 check_controls(False)
 modules()
+
+from repair_status import receipts, verify
+repairs, repair_pins = receipts()
+verify(repair_pins)
+print('PASS', len(repairs), 'Lean dispositions and', len(repair_pins), 'source and companion pins')

@@ -1,0 +1,5470 @@
+{
+  "archived_source_count": 81,
+  "axiom_scope": "Only independently replayed named declarations in the standalone reports count here. Unresolved rows retain the source pin.",
+  "distinct_sources_with_fresh_or_archived_evidence": 84,
+  "fresh_named_declarations": 190,
+  "fresh_source_count": 22,
+  "instrumented_or_standalone_declaration_receipts": 206,
+  "outcomes": {
+    "original": 4,
+    "proof-port": 18,
+    "unresolved": 62
+  },
+  "outside_both": [],
+  "passing_declaration_receipts": 190,
+  "population": 84,
+  "proofs": [
+    {
+      "best": "unresolved",
+      "blob": "02234c7684060759a6c7b12685c7e94b9ebd33ad",
+      "body_sha256": "6f7675a309499c0801169fbec26590ae8f471770ff149897c825c6106d6cf94f",
+      "commit": "0204bc5c0e908381e960ad22d2ee144a35258f64",
+      "imports": [
+        "Mathlib.Data.Matrix.Block",
+        "Mathlib.Data.Matrix.Notation",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Data.Matrix.Notation"
+      ],
+      "path": "framework-20261223/checks/WhichIsWhich.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "047fd423587bc9445101cc8cc81b901a60affcaa",
+      "body_sha256": "f5d1ea5a234dbab3ef4a7a48ba54ebf2c53176d558a9c1ee6defd8ab1b80e8ec",
+      "commit": "5df5310dfe4fd500039166cf752da2157968d1a3",
+      "imports": [
+        "Mathlib.LinearAlgebra.FiniteDimensional",
+        "Mathlib.LinearAlgebra.Matrix.DotProduct",
+        "Mathlib.LinearAlgebra.Matrix.Symmetric",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.LinearAlgebra.FiniteDimensional"
+      ],
+      "path": "framework-20261223/checks/WhyThree.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "10bdb76a97e49534e34e74f864e01d66eed738f3",
+      "body_sha256": "932d3f836216f0f90e954a18bc4950570c6d2eca1a1c5bfe11163f8fa8036e3d",
+      "commit": "dc84c339046fe5ed9388bcd2accaae171f957839",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.Symmetric",
+        "Mathlib.Analysis.InnerProductSpace.Projection",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Projection"
+      ],
+      "path": "framework-20261223/checks/BendNews.lean"
+    },
+    {
+      "best": "proof-port",
+      "blob": "1b3e958fa3db3b1ae2a1c4ff56469802f6ab9532",
+      "body_sha256": "56f3ab463b006f0fc6c2b15447d330e3d7e87c49b46679a2a8e4d12061c64e09",
+      "commit": "e38383773b2e947f51f39a021eb8670d77d659ea",
+      "imports": [
+        "Mathlib.Algebra.MonoidAlgebra.Basic",
+        "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "checkpoint-pusey-20270102/files/work/ground/s92/Round3.lean",
+      "receipt_count": 10,
+      "replay": {
+        "compiler_options": [
+          "-DmaxRecDepth=65536",
+          "-DmaxHeartbeats=20000000"
+        ],
+        "imports": [
+          "Mathlib.Algebra.MonoidAlgebra.Basic",
+          "Mathlib.Data.Real.Basic",
+          "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+          "Mathlib.Tactic"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [
+          {
+            "end": 19,
+            "lines": [
+              "local instance : CoeFun (AddMonoidAlgebra ℝ D) (fun _ => D → ℝ) :=\n",
+              "  ⟨fun a d => a.coeff d⟩\n"
+            ],
+            "start": 19
+          },
+          {
+            "end": 22,
+            "lines": [
+              "noncomputable def pt (d : D) (a : ℝ) : AddMonoidAlgebra ℝ D := AddMonoidAlgebra.single d a\n",
+              "theorem pt_mul (d e : D) (a b : ℝ) : pt d a * pt e b = pt (d + e) (a * b) := AddMonoidAlgebra.single_mul_single d e a b\n"
+            ],
+            "start": 20
+          },
+          {
+            "end": 24,
+            "lines": [
+              "  AddMonoidAlgebra.induction_linear (motive := p) A h0 hadd hpt\n"
+            ],
+            "start": 23
+          },
+          {
+            "end": 26,
+            "lines": [
+              "noncomputable def mom (w : D → ℝ) : AddMonoidAlgebra ℝ D →ₗ[ℝ] ℝ := (Finsupp.linearCombination ℝ w).comp (AddMonoidAlgebra.coeffLinearEquiv ℝ).toLinearMap\n"
+            ],
+            "start": 25
+          },
+          {
+            "end": 52,
+            "lines": [
+              "theorem turn_pt (d : D) (a : ℝ) : turn (pt d a) = pt (-d) a := AddMonoidAlgebra.mapDomain_single\n"
+            ],
+            "start": 51
+          },
+          {
+            "end": 64,
+            "lines": [
+              "theorem at_add (A B : AddMonoidAlgebra ℝ D) (d : D) : (A + B) d = A d + B d := Finsupp.add_apply A.coeff B.coeff d\n",
+              "theorem at_sub (A B : AddMonoidAlgebra ℝ D) (d : D) : (A - B) d = A d - B d := Finsupp.sub_apply (g₁ := A.coeff) (g₂ := B.coeff) (a := d)\n",
+              "theorem at_smul (c : ℝ) (A : AddMonoidAlgebra ℝ D) (d : D) : (c • A) d = c * A d := Finsupp.smul_apply c A.coeff d\n"
+            ],
+            "start": 61
+          },
+          {
+            "end": 67,
+            "lines": [
+              "  unfold next; rw [at_add, at_smul, at_sub, show pt (0 : D) ((A * A) 0) d = 0 from Finsupp.single_eq_of_ne h, sub_zero]\n"
+            ],
+            "start": 66
+          }
+        ],
+        "proofs": [
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.reach"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.same_shape"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.round"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.doubles"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.gap"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.same_wave"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.square_law"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.dies"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.local_law"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.one_more_direction"
+          }
+        ],
+        "run_blob": "d6fe58a1e595c68ff16ac332b1c98809dfbfc4e5",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "RoundByCounting.dies": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.doubles": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.gap": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.local_law": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.one_more_direction": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.reach": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.round": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.same_shape": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.same_wave": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.square_law": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "blob": "1b3e958fa3db3b1ae2a1c4ff56469802f6ab9532",
+        "verified": [
+          "RoundByCounting.dies",
+          "RoundByCounting.doubles",
+          "RoundByCounting.gap",
+          "RoundByCounting.local_law",
+          "RoundByCounting.one_more_direction",
+          "RoundByCounting.reach",
+          "RoundByCounting.round",
+          "RoundByCounting.same_shape",
+          "RoundByCounting.same_wave",
+          "RoundByCounting.square_law"
+        ]
+      }
+    },
+    {
+      "best": "original",
+      "blob": "1b4221d8db9731f6796b7c71a0594ef0f20f0be3",
+      "body_sha256": "21179cbecba949f878774d06c74c3c610e5f02578757561795e72f1b446189b8",
+      "commit": "3ef4b16f6ce01004902e949099aeef7d6a3a3c00",
+      "imports": [
+        "Mathlib.Analysis.Matrix.PosDef",
+        "Mathlib.Analysis.SpecialFunctions.Log.Base",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Topology.Order.LiminfLimsup",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "4-outside-problems/equality-resolvability-rate-and-quantum-capacity-dossier/artifacts/ResolvabilityVsCapacity.lean",
+      "receipt_count": 25,
+      "replay": {
+        "compiler_options": [
+          "-DmaxRecDepth=65536",
+          "-DmaxHeartbeats=20000000"
+        ],
+        "imports": [
+          "Mathlib.Analysis.Matrix.PosDef",
+          "Mathlib.Analysis.SpecialFunctions.Log.Base",
+          "Mathlib.Analysis.SpecificLimits.Basic",
+          "Mathlib.Tactic",
+          "Mathlib.Topology.Order.LiminfLimsup"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [],
+        "proofs": [
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.traceDist_cptp_le"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.traceDist_maximallyMixed_ge"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.code_bound_of_isometric_sector"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.capacities_eq_logb_of_retract_and_sector"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.rank_partialTraceMat_le"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.exists_low_rank_preimage_partialTrace"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.resolvabilityRate_partialTraceChannel"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.refutation_conjecture33_partialTrace"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.refutation_equality_bistochasticDepol"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.strict_positive_gap_bistochasticDepol"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.equality_bistochasticDeph"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.equality_completeDephasing"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.equality_isometricChannel"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.injective_preimage_unique"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.degradable_coherentInfo_constant_on_fibres"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.m32_single_copy_pure_preimage"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.m32_two_copy_even_parity_unique"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.traceDist_comm"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.traceDist_triangle"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.card_low_rank_separated_le"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.idCode_card_le_of_worstCaseR0_lt"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.idCode_strongConverse_limsup_le"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.classicalIDCapacity_le_logb_card_add_resolvabilityRate"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.classicalIDCapacity_partialTrace_and_bistochasticDepol_eq_id"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "QuantumResolvabilityVsCapacity.strict_sharpening_over_theorem40"
+          }
+        ],
+        "recommended_cpu_seconds": 710,
+        "run_blob": "1b4221d8db9731f6796b7c71a0594ef0f20f0be3",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "QuantumResolvabilityVsCapacity.capacities_eq_logb_of_retract_and_sector": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.card_low_rank_separated_le": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.classicalIDCapacity_le_logb_card_add_resolvabilityRate": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.classicalIDCapacity_partialTrace_and_bistochasticDepol_eq_id": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.code_bound_of_isometric_sector": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.degradable_coherentInfo_constant_on_fibres": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.equality_bistochasticDeph": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.equality_completeDephasing": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.equality_isometricChannel": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.exists_low_rank_preimage_partialTrace": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.idCode_card_le_of_worstCaseR0_lt": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.idCode_strongConverse_limsup_le": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.injective_preimage_unique": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.m32_single_copy_pure_preimage": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.m32_two_copy_even_parity_unique": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.rank_partialTraceMat_le": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.refutation_conjecture33_partialTrace": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.refutation_equality_bistochasticDepol": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.resolvabilityRate_partialTraceChannel": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.strict_positive_gap_bistochasticDepol": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.strict_sharpening_over_theorem40": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.traceDist_comm": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.traceDist_cptp_le": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.traceDist_maximallyMixed_ge": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "QuantumResolvabilityVsCapacity.traceDist_triangle": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "blob": "1b4221d8db9731f6796b7c71a0594ef0f20f0be3",
+        "verified": [
+          "QuantumResolvabilityVsCapacity.capacities_eq_logb_of_retract_and_sector",
+          "QuantumResolvabilityVsCapacity.card_low_rank_separated_le",
+          "QuantumResolvabilityVsCapacity.classicalIDCapacity_le_logb_card_add_resolvabilityRate",
+          "QuantumResolvabilityVsCapacity.classicalIDCapacity_partialTrace_and_bistochasticDepol_eq_id",
+          "QuantumResolvabilityVsCapacity.code_bound_of_isometric_sector",
+          "QuantumResolvabilityVsCapacity.degradable_coherentInfo_constant_on_fibres",
+          "QuantumResolvabilityVsCapacity.equality_bistochasticDeph",
+          "QuantumResolvabilityVsCapacity.equality_completeDephasing",
+          "QuantumResolvabilityVsCapacity.equality_isometricChannel",
+          "QuantumResolvabilityVsCapacity.exists_low_rank_preimage_partialTrace",
+          "QuantumResolvabilityVsCapacity.idCode_card_le_of_worstCaseR0_lt",
+          "QuantumResolvabilityVsCapacity.idCode_strongConverse_limsup_le",
+          "QuantumResolvabilityVsCapacity.injective_preimage_unique",
+          "QuantumResolvabilityVsCapacity.m32_single_copy_pure_preimage",
+          "QuantumResolvabilityVsCapacity.m32_two_copy_even_parity_unique",
+          "QuantumResolvabilityVsCapacity.rank_partialTraceMat_le",
+          "QuantumResolvabilityVsCapacity.refutation_conjecture33_partialTrace",
+          "QuantumResolvabilityVsCapacity.refutation_equality_bistochasticDepol",
+          "QuantumResolvabilityVsCapacity.resolvabilityRate_partialTraceChannel",
+          "QuantumResolvabilityVsCapacity.strict_positive_gap_bistochasticDepol",
+          "QuantumResolvabilityVsCapacity.strict_sharpening_over_theorem40",
+          "QuantumResolvabilityVsCapacity.traceDist_comm",
+          "QuantumResolvabilityVsCapacity.traceDist_cptp_le",
+          "QuantumResolvabilityVsCapacity.traceDist_maximallyMixed_ge",
+          "QuantumResolvabilityVsCapacity.traceDist_triangle"
+        ]
+      }
+    },
+    {
+      "best": "original",
+      "blob": "216df72b2652402842a2015d129adbb2a1da7aad",
+      "body_sha256": "f268672bcd22d261e37e600e813013418c0eec860541bfe549777b61c7ed9307",
+      "commit": "3ef4b16f6ce01004902e949099aeef7d6a3a3c00",
+      "imports": [
+        "Mathlib.Algebra.Field.ZMod",
+        "Mathlib.LinearAlgebra.Dual.Lemmas",
+        "Mathlib.LinearAlgebra.FreeModule.Finite.Matrix",
+        "Mathlib.LinearAlgebra.Matrix.ToLin",
+        "Mathlib.Logic.Equiv.Fin.Rotate",
+        "Mathlib.FieldTheory.Finiteness",
+        "Mathlib.Algebra.Module.ZMod",
+        "Mathlib.Algebra.CharP.Two",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "4-outside-problems/20261222-repo-obelisk-research-20261220/b03a-frontier-20261220/Flags/Flags.lean",
+      "receipt_count": 38,
+      "replay": {
+        "compiler_options": [
+          "-DmaxRecDepth=65536",
+          "-DmaxHeartbeats=20000000"
+        ],
+        "imports": [
+          "Mathlib.Algebra.CharP.Two",
+          "Mathlib.Algebra.Field.ZMod",
+          "Mathlib.Algebra.Module.ZMod",
+          "Mathlib.FieldTheory.Finiteness",
+          "Mathlib.LinearAlgebra.Dual.Lemmas",
+          "Mathlib.LinearAlgebra.FreeModule.Finite.Matrix",
+          "Mathlib.LinearAlgebra.Matrix.ToLin",
+          "Mathlib.Logic.Equiv.Fin.Rotate",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Positivity"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [],
+        "proofs": [
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.rot_const"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.dot_unit"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.ker_iff"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.encode_apply"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.encode_injective"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.kernel"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.dimension"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.unit_shift"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.check_shift"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.shift_one"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.shift_mul"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.shift_free"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.shift_action"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.full_dual"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.mark_test"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.symmetry_marks"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.symmetry"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.incidences"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.row_degree"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.col_incidence"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.col_degree"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.mark_degree"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.marks_degree"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.distance"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.card_V"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.card_pad"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.card_G"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.slots"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.count_sites"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.count_rows"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.rows_le"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.lower_size"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.upper_size"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.coords_apply"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.bits_apply"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.all_actions"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.cnot_apply"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "FrameCode.cnot_action"
+          }
+        ],
+        "run_blob": "216df72b2652402842a2015d129adbb2a1da7aad",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "FrameCode.all_actions": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.bits_apply": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.card_G": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.card_V": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.card_pad": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.check_shift": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.cnot_action": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.cnot_apply": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.col_degree": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.col_incidence": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.coords_apply": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.count_rows": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.count_sites": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.dimension": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.distance": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.dot_unit": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.encode_apply": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.encode_injective": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.full_dual": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.incidences": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.ker_iff": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.kernel": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.lower_size": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.mark_degree": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.mark_test": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.marks_degree": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.rot_const": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.row_degree": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.rows_le": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.shift_action": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.shift_free": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.shift_mul": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.shift_one": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.slots": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.symmetry": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.symmetry_marks": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.unit_shift": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FrameCode.upper_size": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "blob": "216df72b2652402842a2015d129adbb2a1da7aad",
+        "verified": [
+          "FrameCode.all_actions",
+          "FrameCode.bits_apply",
+          "FrameCode.card_G",
+          "FrameCode.card_V",
+          "FrameCode.card_pad",
+          "FrameCode.check_shift",
+          "FrameCode.cnot_action",
+          "FrameCode.cnot_apply",
+          "FrameCode.col_degree",
+          "FrameCode.col_incidence",
+          "FrameCode.coords_apply",
+          "FrameCode.count_rows",
+          "FrameCode.count_sites",
+          "FrameCode.dimension",
+          "FrameCode.distance",
+          "FrameCode.dot_unit",
+          "FrameCode.encode_apply",
+          "FrameCode.encode_injective",
+          "FrameCode.full_dual",
+          "FrameCode.incidences",
+          "FrameCode.ker_iff",
+          "FrameCode.kernel",
+          "FrameCode.lower_size",
+          "FrameCode.mark_degree",
+          "FrameCode.mark_test",
+          "FrameCode.marks_degree",
+          "FrameCode.rot_const",
+          "FrameCode.row_degree",
+          "FrameCode.rows_le",
+          "FrameCode.shift_action",
+          "FrameCode.shift_free",
+          "FrameCode.shift_mul",
+          "FrameCode.shift_one",
+          "FrameCode.slots",
+          "FrameCode.symmetry",
+          "FrameCode.symmetry_marks",
+          "FrameCode.unit_shift",
+          "FrameCode.upper_size"
+        ]
+      }
+    },
+    {
+      "best": "unresolved",
+      "blob": "24554b5807702e99cf8e549c339da037bd902c21",
+      "body_sha256": "c177efe6da15181a2fcc66d59c1a55b63b953134c3edc8f23013e885d6a93260",
+      "commit": "5df5310dfe4fd500039166cf752da2157968d1a3",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset",
+        "Mathlib.Algebra.BigOperators.Ring",
+        "Mathlib.Algebra.Module.LinearMap.End",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset",
+        "Mathlib.Algebra.BigOperators.Ring"
+      ],
+      "path": "framework-20261223/checks/Steps.lean"
+    },
+    {
+      "best": "proof-port",
+      "blob": "25b93e5038168518b851bda32bc8bde9f4493378",
+      "body_sha256": "70ff2962014dea4b6e5965c6054392ff3e43c0725cfe110228b004e9907be2fe",
+      "commit": "5df5310dfe4fd500039166cf752da2157968d1a3",
+      "imports": [
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Finset.Prod",
+        "Mathlib.Data.Fintype.Prod",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/ManyRecords.lean",
+      "receipt_count": 7,
+      "replay": {
+        "imports": [
+          "Mathlib"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [
+          {
+            "end": 4,
+            "lines": [
+              "import Mathlib\n",
+              "\n",
+              "\n",
+              "\n",
+              "\n"
+            ],
+            "start": 0
+          },
+          {
+            "end": 23,
+            "lines": [
+              "  unfold put; rw [Finset.product_inter_product, Finset.singleton_inter_of_notMem (by simpa using ij)]; simp\n"
+            ],
+            "start": 22
+          }
+        ],
+        "proofs": [
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "ManyRecords.put"
+            ],
+            "name": "ManyRecords.apart",
+            "type_sha256": "e865a6793a6e9d982efb641dc8f4944cb55bd2181361c9dd636ac9587a9d9bc3"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "ManyRecords.put"
+            ],
+            "name": "ManyRecords.size",
+            "type_sha256": "33a18573bf345e1851efbfcf434bfec1bb4e74e83e5c911fc47e8518d367582a"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "ManyRecords.put"
+            ],
+            "name": "ManyRecords.put.eq_1",
+            "type_sha256": "ec5a083958aef7814a6d1a9684ff43d2a7ca98af03315e8b0ec6b9d8f8670d9a"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "ManyRecords.put"
+            ],
+            "name": "ManyRecords.share",
+            "type_sha256": "359d33cecf4cdd3335ece87aed892232d5b9c33343825360cd94996910de0504"
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "ManyRecords.link._proof_1",
+            "type_sha256": "6074f607e7645928914e1a72565a8941a59de8c24e945a5df453130ba621f428"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "ManyRecords.c",
+              "ManyRecords.charged",
+              "ManyRecords.link",
+              "ManyRecords.other",
+              "ManyRecords.put",
+              "ManyRecords.share",
+              "ManyRecords.size",
+              "ManyRecords.tell"
+            ],
+            "name": "ManyRecords.in_a_block",
+            "type_sha256": "c581208ab4abbbe02c5d9a530abffff35229f09a5926787916c23ff0724268d2"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "ManyRecords.apart",
+              "ManyRecords.c",
+              "ManyRecords.link",
+              "ManyRecords.other",
+              "ManyRecords.put",
+              "ManyRecords.size"
+            ],
+            "name": "ManyRecords.side_by_side",
+            "type_sha256": "a9db4e4fc852355e6c8677710a5a128f0bbce9ebfb6f2804a8e405fb950ad7a8"
+          }
+        ],
+        "run_blob": "17236e7041140a71d88de25724862b8b68ea2308",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "ManyRecords.apart": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ManyRecords.in_a_block": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ManyRecords.put.eq_1": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ManyRecords.share": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ManyRecords.side_by_side": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ManyRecords.size": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "blob": "25b93e5038168518b851bda32bc8bde9f4493378",
+        "verified": [
+          "ManyRecords.apart",
+          "ManyRecords.in_a_block",
+          "ManyRecords.put.eq_1",
+          "ManyRecords.share",
+          "ManyRecords.side_by_side",
+          "ManyRecords.size"
+        ]
+      }
+    },
+    {
+      "best": "proof-port",
+      "blob": "26254fdb5109855d73b72706ab851ffd59009868",
+      "body_sha256": "0906469445321a59f471225ea9cb8bd139b87dcec34bc36da66e8f049d54519a",
+      "commit": "45f6deb90f51f78c8024846b9901a04b34be1a5e",
+      "imports": [
+        "Mathlib.Data.List.Chain",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/Passing.lean",
+      "receipt_count": 10,
+      "replay": {
+        "imports": [
+          "Mathlib"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [
+          {
+            "end": 3,
+            "lines": [
+              "import Mathlib\n",
+              "\n",
+              "\n",
+              "\n"
+            ],
+            "start": 0
+          },
+          {
+            "end": 15,
+            "lines": [
+              "theorem one_turn (n : ℕ) : ∀ l : List (ℕ × ℕ), (∀ a ∈ l, a.1 = n) → l.IsChain Share\n",
+              "  | [], _ => List.IsChain.nil\n",
+              "  | [a], _ => List.IsChain.singleton a\n",
+              "  | a :: b :: l, h => List.isChain_cons_cons.2 ⟨Or.inl ((h a (by simp)).trans (h b (by simp)).symm), one_turn n (b :: l) fun x hx => h x (List.mem_cons_of_mem _ hx)⟩\n"
+            ],
+            "start": 11
+          },
+          {
+            "end": 18,
+            "lines": [
+              "theorem a_path (turns : List (List (ℕ × ℕ))) (some : [] ∉ turns) (own : ∀ l ∈ turns, ∃ n, ∀ a ∈ l, a.1 = n) (link : turns.IsChain fun l m => ∀ a ∈ l.getLast?, ∀ b ∈ m.head?, Share a b) : turns.flatten.IsChain Share :=\n",
+              "  (List.isChain_flatten some).2 ⟨fun l hl => by obtain ⟨n, hn⟩ := own l hl; exact one_turn n l hn, link⟩\n"
+            ],
+            "start": 16
+          }
+        ],
+        "proofs": [
+          {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "Passing.a_link._proof_1",
+            "type_sha256": "ceb9a426e2b94bf208ac147a48ac8d701f8aed88b952aa5403d19e3f17af64c5"
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "local_dependencies": [
+              "Passing.Share",
+              "Passing.one_turn._f"
+            ],
+            "name": "Passing.one_turn",
+            "type_sha256": "fbee943bc2d53bfad52506d0b8ee2c843390dbe475401af0b81ce39cfe11ee22"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "Passing.a_link._proof_1"
+            ],
+            "name": "Passing.a_link",
+            "type_sha256": "19d9b67dfa64ff21960a5152f6d40789c4307f265d1185f6106fa67bc18b4bb9"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "Passing.Share",
+              "Passing.one_turn"
+            ],
+            "name": "Passing.a_path",
+            "type_sha256": "fff2ee947309f329f0031b9b6bbaf4a830be8133dc0898a346ba15983475dcca"
+          },
+          {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "Passing.first_is_free._proof_4",
+            "type_sha256": "7853dd3524cadc79af14ad29909f1314098f78a004cebfe30516e8e93fd1e15d"
+          },
+          {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "Passing.first_is_free._proof_1",
+            "type_sha256": "b6640281fc6549ac600e7be39c43bd996526aafb15f13cc85f2fc1d6b381c0ca"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "Passing.a_star",
+            "type_sha256": "157bfd9aa9555c4eb0d2091a39093738df8f2cc9d5e41c0749cd1ee0a21bae49"
+          },
+          {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "Passing.Waits",
+              "Passing.first_is_free._proof_1",
+              "Passing.first_is_free._proof_2",
+              "Passing.first_is_free._proof_3",
+              "Passing.first_is_free._proof_4"
+            ],
+            "name": "Passing.first_is_free",
+            "type_sha256": "5b8ae9f6e29708c6da58ad235cd1b09ca487ce3c6771cfc10f7967a4e496c0c5"
+          },
+          {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "Passing.first_is_free._proof_3",
+            "type_sha256": "fae8741474ec71b001d321280b22d78343839956a5dac4c642b6c0231c3bac7e"
+          },
+          {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "Passing.first_is_free._proof_2",
+            "type_sha256": "632c118272a6e5e06fea80009a9a136bfc744ef820b4c42985cc16ea0594ff97"
+          }
+        ],
+        "run_blob": "376c8cec3b79beb0608f8bdfb9acd5b2a77c67ac",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "Passing.a_link": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "Passing.a_path": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "Passing.a_star": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "Passing.first_is_free": [
+            "Quot.sound",
+            "propext"
+          ],
+          "Passing.one_turn": [
+            "propext"
+          ]
+        },
+        "blob": "26254fdb5109855d73b72706ab851ffd59009868",
+        "verified": [
+          "Passing.a_link",
+          "Passing.a_path",
+          "Passing.a_star",
+          "Passing.first_is_free",
+          "Passing.one_turn"
+        ]
+      }
+    },
+    {
+      "best": "unresolved",
+      "blob": "268e2cb7d146d5d052e4ddb88ef22d759ff20a3d",
+      "body_sha256": "a044248e3ea9ae37b3a0dd7a44e3c71b218edbbfd1ba88c218c9dc03b4478daf",
+      "commit": "e15046e394356d5c7c7cce2c0f4f9d04a2f5f94b",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.List",
+        "Mathlib.Data.List.Sort",
+        "Mathlib.LinearAlgebra.LinearIndependent",
+        "Mathlib.Algebra.BigOperators.Group.Finset",
+        "Mathlib.Algebra.BigOperators.Ring",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.GroupTheory.SpecificGroups.Quaternion",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset",
+        "Mathlib.Algebra.BigOperators.Group.List",
+        "Mathlib.Algebra.BigOperators.Ring",
+        "Mathlib.LinearAlgebra.LinearIndependent"
+      ],
+      "path": "framework-20261223/primitive-closure/Closure.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "27f9f558de11ad21fdaec11f469ad9feb85c6efc",
+      "body_sha256": "4f6e100ce0228fbe96e1d3f40e1306b3ca7c21c2f6fbeed4b73f365bca61eddb",
+      "commit": "e38383773b2e947f51f39a021eb8670d77d659ea",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "checkpoint-pusey-20270102/files/work/ground/p310/EvenOnTheWay.lean"
+    },
+    {
+      "best": "proof-port",
+      "blob": "28a32f48cb8b3b1c60c49b4e32734c90e71b7b06",
+      "body_sha256": "db60d7075c2ebae14f383ab9823905f223a650c66d4948660a4c8f0d10bf974a",
+      "commit": "5df5310dfe4fd500039166cf752da2157968d1a3",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset"
+      ],
+      "path": "framework-20261223/checks/Region.lean",
+      "receipt_count": 2,
+      "replay": {
+        "imports": [
+          "Mathlib"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [
+          {
+            "end": 3,
+            "lines": [
+              "import Mathlib\n",
+              "\n",
+              "\n",
+              "\n",
+              "\n"
+            ],
+            "start": 0
+          },
+          {
+            "end": 24,
+            "lines": [
+              "  have ev : Even k := (ZMod.natCast_eq_zero_iff_even).1 z\n"
+            ],
+            "start": 23
+          }
+        ],
+        "proofs": [
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "Region.same_colour",
+            "type_sha256": "57c1336e29a4b34d662135f7e6c82d0644d51333ea860d679822354619e37dfe"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "Region.crossings",
+            "type_sha256": "8c014e95dbec2659d9633d9a6b94487e7e995cdfd93f8b85a4a20b61c7d4613a"
+          }
+        ],
+        "run_blob": "2c91e1b6a740d6e26e1b96757ede122fefb9e3e4",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "Region.crossings": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "Region.same_colour": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "blob": "28a32f48cb8b3b1c60c49b4e32734c90e71b7b06",
+        "verified": [
+          "Region.crossings",
+          "Region.same_colour"
+        ]
+      }
+    },
+    {
+      "best": "unresolved",
+      "blob": "29f1743ae133d15c973df43c0f4e649ec7eb0f47",
+      "body_sha256": "12e63f8cdd0ffa67513d880f120b4314d6ddaa345ec465ebdba5c81f3b48694d",
+      "commit": "a086b2f0f429f26e6caee37b93a15cd580aaddb8",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset",
+        "Mathlib.Algebra.Module.BigOperators",
+        "Mathlib.Algebra.Module.Rat",
+        "Mathlib.Data.Fintype.Perm",
+        "Mathlib.Algebra.Group.Subgroup.Basic",
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Tactic.Module"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset"
+      ],
+      "path": "framework-20261223/checks/OneWeight.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "2a27f19b7b41f6434869e39ff334a6c46e441207",
+      "body_sha256": "83c83e8844ef2ca73a6c849f41f917c491ad243abc5122702dbb64314c84cc72",
+      "commit": "5df5310dfe4fd500039166cf752da2157968d1a3",
+      "imports": [
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.LinearAlgebra.FiniteDimensional",
+        "Mathlib.LinearAlgebra.Matrix.DotProduct",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.LinearAlgebra.FiniteDimensional"
+      ],
+      "path": "framework-20261223/checks/Lasting.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "2c3d5586b3be9ff70858d984d3eadc6edfcee788",
+      "body_sha256": "1516fb39b0207b9f7f8f5b9e53e1b0dd823789f29e1d9870ce353e77c08c1edf",
+      "commit": "d0d61f33765e9753c12e76a685e978c259a3950b",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/FliesApart.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "2c40503a79ff5cf46f0dd2bd840910d89d75586f",
+      "body_sha256": "e3f5917378ab202e16947a0818ac57b3b4b97b7c7ba90892666a4b7467eedd29",
+      "commit": "e38383773b2e947f51f39a021eb8670d77d659ea",
+      "imports": [
+        "Mathlib.Algebra.Group.Basic",
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Tactic.Module"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "checkpoint-pusey-20270102/files/work/ground/s92/CountsAndSign.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "32b92745e1e1cd72857a36ddbfa2bd4ec86ef113",
+      "body_sha256": "7bbdd7f627d5f1682f84e7b9e79f90e4665908439f2d3b891eea9372f6cb569e",
+      "commit": "5df5310dfe4fd500039166cf752da2157968d1a3",
+      "imports": [
+        "Mathlib.LinearAlgebra.BilinearForm.Orthogonal",
+        "Mathlib.LinearAlgebra.Basis.VectorSpace",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/Asking.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "366587138eade72606af3f9031ee705f13d8602c",
+      "body_sha256": "dcd6115e14fe41a20422c48a998d670013907296d743dc1a12860a648842d2b0",
+      "commit": "69b4a440b719ee85bcdb24284685a51b7df068d4",
+      "imports": [
+        "Mathlib.LinearAlgebra.Dual",
+        "Mathlib.LinearAlgebra.LinearIndependent",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.LinearAlgebra.Dual",
+        "Mathlib.LinearAlgebra.LinearIndependent"
+      ],
+      "path": "new/blueprint-transfer/pins/fork/Fork.lean"
+    },
+    {
+      "best": "proof-port",
+      "blob": "372fd101fe3192adc21487e1a4c199a782e6d21f",
+      "body_sha256": "f88a01e7560a7d98c770f373d085df33f871ec998eb183f595433af3c3f85fec",
+      "commit": "8d4e49bd6738330995f271dc769bcf77278aa3f2",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset"
+      ],
+      "path": "framework-20261223/checks/EachWay.lean",
+      "receipt_count": 6,
+      "replay": {
+        "imports": [
+          "Mathlib"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [
+          {
+            "end": 2,
+            "lines": [
+              "import Mathlib\n",
+              "\n",
+              "\n",
+              "\n"
+            ],
+            "start": 0
+          },
+          {
+            "end": 33,
+            "lines": [
+              "  | @insert i A hi ih =>\n"
+            ],
+            "start": 31
+          }
+        ],
+        "proofs": [
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "EachWay.told_too._simp_1",
+            "type_sha256": "dc73b00c99494a708e3a38e7f12172390e952888d4c215ccb43cfe29227efbd3"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "EachWay.told_too._simp_2",
+            "type_sha256": "df253796df4ff13bc34a119cde96ad20ba2506f055971f74a771d839456200e9"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "EachWay.flip"
+            ],
+            "name": "EachWay.one_turn",
+            "type_sha256": "c2215dbae981db93813a75f29ce5b017b8348e07113ac1738c1913124efde367"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "EachWay.told_too._simp_1",
+              "EachWay.told_too._simp_2"
+            ],
+            "name": "EachWay.told_too",
+            "type_sha256": "7aa13c388cdec742db77df708b71019ee91641db27495070bf04f179bd318826"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "EachWay.flip"
+            ],
+            "name": "EachWay.flip.eq_1",
+            "type_sha256": "f89e2dfee9410779578c9f5ec2cda57c9718720128dc838fed50374153df6a3d"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "EachWay.flip",
+              "EachWay.one_turn"
+            ],
+            "name": "EachWay.each_way_once",
+            "type_sha256": "e37b266d5428416d2e46cd770823710bbc59883262a8f3419d5c06baa02d1ace"
+          }
+        ],
+        "run_blob": "d49241a39caafac57e1b5b9fd923b563a2964778",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "EachWay.each_way_once": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "EachWay.flip.eq_1": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "EachWay.one_turn": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "EachWay.told_too": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "blob": "372fd101fe3192adc21487e1a4c199a782e6d21f",
+        "verified": [
+          "EachWay.each_way_once",
+          "EachWay.flip.eq_1",
+          "EachWay.one_turn",
+          "EachWay.told_too"
+        ]
+      }
+    },
+    {
+      "best": "proof-port",
+      "blob": "39f9f948e0e5722b39014206ff83d65bce1ad7f5",
+      "body_sha256": "43c7e70d6d40041456d45e0c063d8bd6a00f423d46529cb317c99081f68a1440",
+      "commit": "5df5310dfe4fd500039166cf752da2157968d1a3",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Ring",
+        "Mathlib.Algebra.BigOperators.Group.Finset",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset",
+        "Mathlib.Algebra.BigOperators.Ring"
+      ],
+      "path": "framework-20261223/checks/EvenRing.lean",
+      "receipt_count": 3,
+      "replay": {
+        "imports": [
+          "Mathlib"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [
+          {
+            "end": 5,
+            "lines": [
+              "import Mathlib\n",
+              "\n",
+              "\n",
+              "\n",
+              "\n",
+              "\n",
+              "\n",
+              "\n"
+            ],
+            "start": 0
+          },
+          {
+            "end": 28,
+            "lines": [
+              "  · rw [inter_insert_of_mem ha, inter_singleton_of_notMem hb, Finset.insert_empty, card_singleton, if_pos ha, if_neg hb]; rfl\n",
+              "  · rw [inter_insert_of_notMem ha, inter_singleton_of_mem hb, card_singleton, if_neg ha, if_pos hb]; rfl\n",
+              "  · rw [inter_insert_of_notMem ha, inter_singleton_of_notMem hb, card_empty, if_neg ha, if_neg hb]; rfl\n"
+            ],
+            "start": 25
+          }
+        ],
+        "proofs": [
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "EvenRing.at_end"
+            ],
+            "name": "EvenRing.in_common",
+            "type_sha256": "c9e345c3962a5bfde7646bd0ed9a3a1c02fc4e9d79f13b823d7973455dbfd4c2"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "EvenRing.orders_out",
+            "type_sha256": "0054c9456206c23897a66117e8d675096c2e38cdae14315339064eb77e380564"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "EvenRing.at_end"
+            ],
+            "name": "EvenRing.ring_is_silent",
+            "type_sha256": "1ead092f93ec1145c4e002b6058367ca4a50dc748f9e31b0dadc62cc576eb1b2"
+          }
+        ],
+        "run_blob": "01dc493c0e9153f27f6290baa5ecf0adc831eab1",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "EvenRing.in_common": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "EvenRing.orders_out": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "EvenRing.ring_is_silent": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "blob": "39f9f948e0e5722b39014206ff83d65bce1ad7f5",
+        "verified": [
+          "EvenRing.in_common",
+          "EvenRing.orders_out",
+          "EvenRing.ring_is_silent"
+        ]
+      }
+    },
+    {
+      "best": "unresolved",
+      "blob": "3d1ed24dc4fa19481956a7d4833d9b97158d5c2a",
+      "body_sha256": "951b3b9fd63424801777aa3165f028650d0afb068105ec133371af6b3d9b87f2",
+      "commit": "89ef60a83e2bbdbf90dd1a9add58b7dbc389d7b7",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Ring",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Ring"
+      ],
+      "path": "framework-20261223/checks/NeitherSign.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "3e9b13e54956591f7f17152d9ce1dddc2078f7ed",
+      "body_sha256": "fd37837d537ed6ae23d919bbe0eb376bfa5019a31365777ef5ac384a7c85254f",
+      "commit": "65b895c34d959c2561bd3059ab14529e30295676",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Ring",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Ring"
+      ],
+      "path": "framework-20261223/checks/NeitherSign.lean"
+    },
+    {
+      "best": "proof-port",
+      "blob": "3f9e69c2070c9cb032968dfd1f8aa4be8f04301b",
+      "body_sha256": "4414e1d03e560a652437dcdc4b718a422c971f52f17b28cb6abdd12e82bc98b6",
+      "commit": "e38383773b2e947f51f39a021eb8670d77d659ea",
+      "imports": [
+        "Mathlib.Algebra.MonoidAlgebra.Basic",
+        "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "checkpoint-pusey-20270102/files/work/ground/s92/RoundByCounting.lean",
+      "receipt_count": 4,
+      "replay": {
+        "compiler_options": [
+          "-DmaxRecDepth=65536",
+          "-DmaxHeartbeats=20000000"
+        ],
+        "imports": [
+          "Mathlib.Algebra.MonoidAlgebra.Basic",
+          "Mathlib.Data.Real.Basic",
+          "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+          "Mathlib.Tactic"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [
+          {
+            "end": 17,
+            "lines": [
+              "local instance : CoeFun (AddMonoidAlgebra ℝ D) (fun _ => D → ℝ) :=\n",
+              "  ⟨fun a d => a.coeff d⟩\n"
+            ],
+            "start": 17
+          },
+          {
+            "end": 20,
+            "lines": [
+              "noncomputable def pt (d : D) (a : ℝ) : AddMonoidAlgebra ℝ D := AddMonoidAlgebra.single d a\n",
+              "theorem pt_mul (d e : D) (a b : ℝ) : pt d a * pt e b = pt (d + e) (a * b) := AddMonoidAlgebra.single_mul_single d e a b\n"
+            ],
+            "start": 18
+          },
+          {
+            "end": 22,
+            "lines": [
+              "  AddMonoidAlgebra.induction_linear (motive := p) A h0 hadd hpt\n"
+            ],
+            "start": 21
+          },
+          {
+            "end": 24,
+            "lines": [
+              "noncomputable def mom (w : D → ℝ) : AddMonoidAlgebra ℝ D →ₗ[ℝ] ℝ := (Finsupp.linearCombination ℝ w).comp (AddMonoidAlgebra.coeffLinearEquiv ℝ).toLinearMap\n"
+            ],
+            "start": 23
+          },
+          {
+            "end": 50,
+            "lines": [
+              "theorem turn_pt (d : D) (a : ℝ) : turn (pt d a) = pt (-d) a := AddMonoidAlgebra.mapDomain_single\n"
+            ],
+            "start": 49
+          },
+          {
+            "end": 62,
+            "lines": [
+              "theorem at_add (A B : AddMonoidAlgebra ℝ D) (d : D) : (A + B) d = A d + B d := Finsupp.add_apply A.coeff B.coeff d\n",
+              "theorem at_sub (A B : AddMonoidAlgebra ℝ D) (d : D) : (A - B) d = A d - B d := Finsupp.sub_apply (g₁ := A.coeff) (g₂ := B.coeff) (a := d)\n",
+              "theorem at_smul (c : ℝ) (A : AddMonoidAlgebra ℝ D) (d : D) : (c • A) d = c * A d := Finsupp.smul_apply c A.coeff d\n"
+            ],
+            "start": 59
+          },
+          {
+            "end": 65,
+            "lines": [
+              "  unfold next; rw [at_add, at_smul, at_sub, show pt (0 : D) ((A * A) 0) d = 0 from Finsupp.single_eq_of_ne h, sub_zero]\n"
+            ],
+            "start": 64
+          }
+        ],
+        "proofs": [
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.reach"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.same_shape"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.round"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.doubles"
+          }
+        ],
+        "run_blob": "b58483effe74aeb18ab21b4e680cb3ce80a9de48",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "RoundByCounting.doubles": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.reach": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.round": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.same_shape": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "blob": "3f9e69c2070c9cb032968dfd1f8aa4be8f04301b",
+        "verified": [
+          "RoundByCounting.doubles",
+          "RoundByCounting.reach",
+          "RoundByCounting.round",
+          "RoundByCounting.same_shape"
+        ]
+      }
+    },
+    {
+      "best": "unresolved",
+      "blob": "43f3926ed8548e5412087534ff53e8c74c3c2057",
+      "body_sha256": "4d9fc1965b583732f356a4ed428a19d0946e88a8b2ceff310540f8e09e5ad782",
+      "commit": "5df5310dfe4fd500039166cf752da2157968d1a3",
+      "imports": [
+        "Mathlib.Algebra.Module.Basic",
+        "Mathlib.Data.Int.GCD",
+        "Mathlib.Data.Int.ModEq",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/TwoAlike.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "45930a1fe51dbf59d6a5f69bfc551c70c1734692",
+      "body_sha256": "5d54489b4aa3e8a73db35bf5bb615da6807b8256c2a2846f18f76a5752730d79",
+      "commit": "8145a8fb679bd3d51215b14dc1a455001f5734f9",
+      "imports": [
+        "Mathlib.Data.Finset.SymmDiff",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.Order.Ring.Int",
+        "Mathlib.Logic.Equiv.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/TurnsTravel.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "45c2fa579ba66b3c305aad79396208b7b3373744",
+      "body_sha256": "91754b2585f5ad115665b32926b88eb7bd3aaef908789008fec14b5d21e9fc80",
+      "commit": "e38383773b2e947f51f39a021eb8670d77d659ea",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Ring",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Ring"
+      ],
+      "path": "checkpoint-pusey-20270102/files/work/ground/s92/NeitherSign.lean"
+    },
+    {
+      "best": "proof-port",
+      "blob": "46ca43db35d696805b846a1702b071d24a9fa339",
+      "body_sha256": "1a721ae3decf5cf13f4d2fb4d5c52efbd236359e1701c581282273f6297765db",
+      "commit": "e38383773b2e947f51f39a021eb8670d77d659ea",
+      "imports": [
+        "Mathlib.Algebra.MonoidAlgebra.Basic",
+        "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "checkpoint-pusey-20270102/files/work/ground/s92/Round2.lean",
+      "receipt_count": 7,
+      "replay": {
+        "compiler_options": [
+          "-DmaxRecDepth=65536",
+          "-DmaxHeartbeats=20000000"
+        ],
+        "imports": [
+          "Mathlib.Algebra.MonoidAlgebra.Basic",
+          "Mathlib.Data.Real.Basic",
+          "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+          "Mathlib.Tactic"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [
+          {
+            "end": 18,
+            "lines": [
+              "local instance : CoeFun (AddMonoidAlgebra ℝ D) (fun _ => D → ℝ) :=\n",
+              "  ⟨fun a d => a.coeff d⟩\n"
+            ],
+            "start": 18
+          },
+          {
+            "end": 21,
+            "lines": [
+              "noncomputable def pt (d : D) (a : ℝ) : AddMonoidAlgebra ℝ D := AddMonoidAlgebra.single d a\n",
+              "theorem pt_mul (d e : D) (a b : ℝ) : pt d a * pt e b = pt (d + e) (a * b) := AddMonoidAlgebra.single_mul_single d e a b\n"
+            ],
+            "start": 19
+          },
+          {
+            "end": 23,
+            "lines": [
+              "  AddMonoidAlgebra.induction_linear (motive := p) A h0 hadd hpt\n"
+            ],
+            "start": 22
+          },
+          {
+            "end": 25,
+            "lines": [
+              "noncomputable def mom (w : D → ℝ) : AddMonoidAlgebra ℝ D →ₗ[ℝ] ℝ := (Finsupp.linearCombination ℝ w).comp (AddMonoidAlgebra.coeffLinearEquiv ℝ).toLinearMap\n"
+            ],
+            "start": 24
+          },
+          {
+            "end": 51,
+            "lines": [
+              "theorem turn_pt (d : D) (a : ℝ) : turn (pt d a) = pt (-d) a := AddMonoidAlgebra.mapDomain_single\n"
+            ],
+            "start": 50
+          },
+          {
+            "end": 63,
+            "lines": [
+              "theorem at_add (A B : AddMonoidAlgebra ℝ D) (d : D) : (A + B) d = A d + B d := Finsupp.add_apply A.coeff B.coeff d\n",
+              "theorem at_sub (A B : AddMonoidAlgebra ℝ D) (d : D) : (A - B) d = A d - B d := Finsupp.sub_apply (g₁ := A.coeff) (g₂ := B.coeff) (a := d)\n",
+              "theorem at_smul (c : ℝ) (A : AddMonoidAlgebra ℝ D) (d : D) : (c • A) d = c * A d := Finsupp.smul_apply c A.coeff d\n"
+            ],
+            "start": 60
+          },
+          {
+            "end": 66,
+            "lines": [
+              "  unfold next; rw [at_add, at_smul, at_sub, show pt (0 : D) ((A * A) 0) d = 0 from Finsupp.single_eq_of_ne h, sub_zero]\n"
+            ],
+            "start": 65
+          }
+        ],
+        "proofs": [
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.reach"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.same_shape"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.round"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.doubles"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.gap"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.same_wave"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.square_law"
+          }
+        ],
+        "run_blob": "921bebddc906f3257aa04101705a9eacfe4ea7a6",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "RoundByCounting.doubles": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.gap": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.reach": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.round": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.same_shape": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.same_wave": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.square_law": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "blob": "46ca43db35d696805b846a1702b071d24a9fa339",
+        "verified": [
+          "RoundByCounting.doubles",
+          "RoundByCounting.gap",
+          "RoundByCounting.reach",
+          "RoundByCounting.round",
+          "RoundByCounting.same_shape",
+          "RoundByCounting.same_wave",
+          "RoundByCounting.square_law"
+        ]
+      }
+    },
+    {
+      "best": "unresolved",
+      "blob": "47a3c28bf8d228ed970e619db7d6d2897ede0c8f",
+      "body_sha256": "7c024de3b77823975a68da83adc9842a07aa3079692b4ee1ff4f827dee5e82e3",
+      "commit": "744254bea8b5aebf23763ea20c8c036ac9a88806",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/EvenOnTheWay.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "48160c0f787289b811ed4d3afa23d95c46e1176c",
+      "body_sha256": "d0db09ea5965a3b1402102c40a204090bc683732c8e9144c06b5ee91ad97565e",
+      "commit": "57dfd433ab820559d0537c8941bb256e860cc5fd",
+      "imports": [
+        "Mathlib.Analysis.Normed.Group.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "Mathlib.Algebra.BigOperators.Intervals",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/Strings.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "487f7c9eb71c3c401949ec9aa20012cafa92a508",
+      "body_sha256": "548a868a1169478097b6ae235bb20035d04cca25468a284dbf374bb9bd2a0c60",
+      "commit": "71a18b6c037a345229e21bab1589a2abff704879",
+      "imports": [
+        "Mathlib.Analysis.Calculus.Deriv.Inv",
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "Mathlib.Algebra.BigOperators.Ring",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Ring"
+      ],
+      "path": "framework-20261223/checks/Fall.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "4b1ea6241492bc245002667c707643acf2b3b75e",
+      "body_sha256": "c7a0d4d8cef34c7985bca7a2a002b13c7ad45e3e60715b2693790649da04ccad",
+      "commit": "bf008c6c7eeac6103ac864ef5ee46041366cb8ef",
+      "imports": [
+        "Mathlib.Combinatorics.Enumerative.Catalan",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Combinatorics.Enumerative.Catalan"
+      ],
+      "path": "framework-20261223/checks/MeanSteps.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "4b69bc2d7b94c09a8f653270e558d20531227931",
+      "body_sha256": "5c1107f9d0359bec76ac75472baa1c49b4f10495afdb281dab68c421c206fafd",
+      "commit": "84c4ab87547cac02a1a7a24091554ebeff765129",
+      "imports": [
+        "Mathlib.Algebra.CharP.Two",
+        "Mathlib.Algebra.CharP.Lemmas",
+        "Mathlib.Algebra.MonoidAlgebra.Basic",
+        "Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors",
+        "Mathlib.Algebra.Group.UniqueProds.Basic",
+        "Mathlib.Algebra.BigOperators.Pi",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/TwoColours.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "4e76581d6023ec79dc44a5d8ebc6851eca8585fd",
+      "body_sha256": "f2614240aafeb443fa510d230886c7c218cd9e65a2bfd3bbc87df2d4df7ac6f6",
+      "commit": "30d02feca04abcc883fbef14f3936662703dd844",
+      "imports": [
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Topology.Algebra.Order.LiminfLimsup",
+        "Mathlib.Topology.MetricSpace.Bounded",
+        "Mathlib.Topology.Sequences",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        "Mathlib.Topology.Algebra.InfiniteSum.NatInt",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/EveryRound.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "4eba99bb9ef80047d29a8a54ba5094eeaf3c75b0",
+      "body_sha256": "0632f3e15b5fcc5eb67c56b3f130ea9044e6d6355a613ff74a56cfb79a81a889",
+      "commit": "e38383773b2e947f51f39a021eb8670d77d659ea",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/NoneFavoured.lean"
+    },
+    {
+      "best": "original",
+      "blob": "505bf46d4bd976bce39a25215c2757e5bdf50da7",
+      "body_sha256": "17546fb0b83da7030f3c4fc073e74a238caa78709b76a202c536dde697578dbe",
+      "commit": "46e74ed76aa302c178210f99c3b7f10740015900",
+      "imports": [
+        "Mathlib.Algebra.Group.Basic",
+        "Mathlib.Data.Set.Basic",
+        "Mathlib.Tactic.Abel"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "new/fork-beal/after/dual27/formal/Pack.lean",
+      "receipt_count": 16,
+      "replay": {
+        "imports": [
+          "Mathlib.Algebra.Group.Basic",
+          "Mathlib.Data.Set.Basic",
+          "Mathlib.Tactic.Abel"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [],
+        "proofs": [
+          {
+            "axioms": [
+              "propext"
+            ],
+            "local_dependencies": [
+              "Obelisk.Pack.origin._simp_1",
+              "Obelisk.Pack.six",
+              "Obelisk.Pack.sums"
+            ],
+            "name": "Obelisk.Pack.origin",
+            "type_sha256": "27d6b5e812e6595fe4564bbf33e73b8f1cc6ddbee3d7a20dd58d90a99095b024"
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "local_dependencies": [
+              "Obelisk.Pack.cut",
+              "Obelisk.Pack.packedFour._abel_1"
+            ],
+            "name": "Obelisk.Pack.packedFour",
+            "type_sha256": "3d5beed899d3e988fc01dc35cb10729d5d24b23a45b292e437fb20c2434170a2"
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "local_dependencies": [
+              "Obelisk.Pack.search"
+            ],
+            "name": "Obelisk.Pack.search.eq_1",
+            "type_sha256": "36dc3bd3f7a04e56e7dff704dcc3acf0a9632d8a5de042ef230bc79b8e00a76e"
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "Obelisk.Pack.packedFour._abel_1",
+            "type_sha256": "d04d7fadb23afab30931586e58c70d94bf7fa99ad9ad10f5db104202ad626daa"
+          },
+          {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "Obelisk.Pack.cut"
+            ],
+            "name": "Obelisk.Pack.commute",
+            "type_sha256": "c49ef5f3c0aa42519e364576ef2c41209aac837a4ab4da24b1f66234e284c3ae"
+          },
+          {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "Obelisk.Pack.independentBits._proof_1"
+            ],
+            "name": "Obelisk.Pack.independentBits",
+            "type_sha256": "eae5cb1fe803ed9192193492004c9a3e1e3838f3a185037d3586f6c25931b645"
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "local_dependencies": [
+              "Obelisk.Pack.cut",
+              "Obelisk.Pack.sums"
+            ],
+            "name": "Obelisk.Pack.step",
+            "type_sha256": "7aaf5a97f77e1f0486ad6396c196aebb00c04854581b8f72dfa8b0eeddc19876"
+          },
+          {
+            "axioms": [],
+            "local_dependencies": [],
+            "name": "Obelisk.Pack.third",
+            "type_sha256": "d55b525509ab0cddaf591d5148ebe86a8d61dd486f394aa061de1b2a76113d16"
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "local_dependencies": [
+              "Obelisk.Pack.sums"
+            ],
+            "name": "Obelisk.Pack.sums.eq_1",
+            "type_sha256": "ceeceadbf2577bb6d9b923e7ed778e1855c73ef76e884b8a9f36cc45c60de20d"
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "local_dependencies": [
+              "Obelisk.Pack.sums"
+            ],
+            "name": "Obelisk.Pack.sums.eq_2",
+            "type_sha256": "263c7c03315df60b270e2a450d2465c675ce39b7d1f0d0f06a5b2df16722209d"
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "Obelisk.Pack.origin._simp_1",
+            "type_sha256": "b2c0a8e6e7382091838220878e666bca175aee21562c6c7dcf719a59ecdccdd1"
+          },
+          {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "Obelisk.Pack.independentBits._proof_1",
+            "type_sha256": "70abcb9251897469348bbd58e1c153026b7710f058360745795a9ebd27cfea67"
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "local_dependencies": [
+              "Obelisk.Pack.cut",
+              "Obelisk.Pack.search",
+              "Obelisk.Pack.six"
+            ],
+            "name": "Obelisk.Pack.search.eq_2",
+            "type_sha256": "1488835deb60dcd4d641b44f7af3c37cc56120a982debfb2bf7d42c5377fcc65"
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "Obelisk.Pack.disjointPair",
+            "type_sha256": "dfb1c5236fc734183afe5ebbd41afe423a4065b5a8268318cca4c98128d9ec36"
+          },
+          {
+            "axioms": [],
+            "local_dependencies": [],
+            "name": "Obelisk.Pack.independentSecond",
+            "type_sha256": "704f78070cb9acc2f8b6b817026210823717976681c54e82f3ae8a8a51ee0db2"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "Obelisk.Pack.cut",
+              "Obelisk.Pack.origin",
+              "Obelisk.Pack.origin._simp_1",
+              "Obelisk.Pack.search",
+              "Obelisk.Pack.six",
+              "Obelisk.Pack.step",
+              "Obelisk.Pack.sums"
+            ],
+            "name": "Obelisk.Pack.exactSearch",
+            "type_sha256": "9f2a8bfe1f2a13e6b5b245aee0d20e8675d1c704d11ee7a157a81dbcf317f2b9"
+          }
+        ],
+        "run_blob": "505bf46d4bd976bce39a25215c2757e5bdf50da7",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "Obelisk.Pack.commute": [
+            "Quot.sound",
+            "propext"
+          ],
+          "Obelisk.Pack.disjointPair": [
+            "propext"
+          ],
+          "Obelisk.Pack.exactSearch": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "Obelisk.Pack.independentBits": [
+            "Quot.sound",
+            "propext"
+          ],
+          "Obelisk.Pack.independentSecond": [],
+          "Obelisk.Pack.origin": [
+            "propext"
+          ],
+          "Obelisk.Pack.packedFour": [
+            "propext"
+          ],
+          "Obelisk.Pack.search.eq_1": [
+            "propext"
+          ],
+          "Obelisk.Pack.search.eq_2": [
+            "propext"
+          ],
+          "Obelisk.Pack.step": [
+            "propext"
+          ],
+          "Obelisk.Pack.sums.eq_1": [
+            "propext"
+          ],
+          "Obelisk.Pack.sums.eq_2": [
+            "propext"
+          ],
+          "Obelisk.Pack.third": []
+        },
+        "blob": "505bf46d4bd976bce39a25215c2757e5bdf50da7",
+        "verified": [
+          "Obelisk.Pack.commute",
+          "Obelisk.Pack.disjointPair",
+          "Obelisk.Pack.exactSearch",
+          "Obelisk.Pack.independentBits",
+          "Obelisk.Pack.independentSecond",
+          "Obelisk.Pack.origin",
+          "Obelisk.Pack.packedFour",
+          "Obelisk.Pack.search.eq_1",
+          "Obelisk.Pack.search.eq_2",
+          "Obelisk.Pack.step",
+          "Obelisk.Pack.sums.eq_1",
+          "Obelisk.Pack.sums.eq_2",
+          "Obelisk.Pack.third"
+        ]
+      }
+    },
+    {
+      "best": "unresolved",
+      "blob": "51997670758cf57b8c9ae5ee63a76f5c8b9c803c",
+      "body_sha256": "2704a2eaa4279f5325a49b8263005a18532f384624a3757ceec7f4efe0b7a060",
+      "commit": "420fba3454435ef092e66f15c2bfbe27b1ee4e31",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Ring",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Ring"
+      ],
+      "path": "framework-20261223/checks/WhatKeepsALead.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "52be497843725a6917e714f430efd88164b1eb3e",
+      "body_sha256": "effd5e26f0bd2839051b9630bc2bf5b0b1a30fb6d780a738c02b39be26cf72a2",
+      "commit": "b6d95f133d11faa314dce7020c69bb0cec1c8614",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Ring",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.SymmDiff",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Ring"
+      ],
+      "path": "framework-20261223/checks/OtherToARegion.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "530cb54390003600ea5473467309e0e38674d766",
+      "body_sha256": "ebbf153ede53ed7ec81a5a0ef8d7817d04ecea7a4ab65778128417f401cd7cab",
+      "commit": "b563f653b1ed6a2b7649aa971c05344964fae8b6",
+      "imports": [
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Data.Set.Card",
+        "Mathlib.Algebra.BigOperators.Group.Finset",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset"
+      ],
+      "path": "framework-20261223/checks/Happened.lean"
+    },
+    {
+      "best": "proof-port",
+      "blob": "56045de3a32701ce5a115ebb48a1d3443ca42068",
+      "body_sha256": "0fa50185959b6c06ebfd2251692ba650f08b95cf8127129b828af0329da54b52",
+      "commit": "9fd7b8bd1dbed3446e826fa304a87391384a3b48",
+      "imports": [
+        "Mathlib.Algebra.MonoidAlgebra.Basic",
+        "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/RoundByCounting.lean",
+      "receipt_count": 13,
+      "replay": {
+        "compiler_options": [
+          "-DmaxRecDepth=65536",
+          "-DmaxHeartbeats=20000000"
+        ],
+        "imports": [
+          "Mathlib.Algebra.MonoidAlgebra.Basic",
+          "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+          "Mathlib.Data.Real.Basic",
+          "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+          "Mathlib.Tactic"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [
+          {
+            "end": 21,
+            "lines": [
+              "local instance : CoeFun (AddMonoidAlgebra ℝ D) (fun _ => D → ℝ) :=\n",
+              "  ⟨fun a d => a.coeff d⟩\n"
+            ],
+            "start": 21
+          },
+          {
+            "end": 24,
+            "lines": [
+              "noncomputable def pt (d : D) (a : ℝ) : AddMonoidAlgebra ℝ D := AddMonoidAlgebra.single d a\n",
+              "theorem pt_mul (d e : D) (a b : ℝ) : pt d a * pt e b = pt (d + e) (a * b) := AddMonoidAlgebra.single_mul_single d e a b\n"
+            ],
+            "start": 22
+          },
+          {
+            "end": 26,
+            "lines": [
+              "  AddMonoidAlgebra.induction_linear (motive := p) A h0 hadd hpt\n"
+            ],
+            "start": 25
+          },
+          {
+            "end": 28,
+            "lines": [
+              "noncomputable def mom (w : D → ℝ) : AddMonoidAlgebra ℝ D →ₗ[ℝ] ℝ := (Finsupp.linearCombination ℝ w).comp (AddMonoidAlgebra.coeffLinearEquiv ℝ).toLinearMap\n"
+            ],
+            "start": 27
+          },
+          {
+            "end": 54,
+            "lines": [
+              "theorem turn_pt (d : D) (a : ℝ) : turn (pt d a) = pt (-d) a := AddMonoidAlgebra.mapDomain_single\n"
+            ],
+            "start": 53
+          },
+          {
+            "end": 66,
+            "lines": [
+              "theorem at_add (A B : AddMonoidAlgebra ℝ D) (d : D) : (A + B) d = A d + B d := Finsupp.add_apply A.coeff B.coeff d\n",
+              "theorem at_sub (A B : AddMonoidAlgebra ℝ D) (d : D) : (A - B) d = A d - B d := Finsupp.sub_apply (g₁ := A.coeff) (g₂ := B.coeff) (a := d)\n",
+              "theorem at_smul (c : ℝ) (A : AddMonoidAlgebra ℝ D) (d : D) : (c • A) d = c * A d := Finsupp.smul_apply c A.coeff d\n"
+            ],
+            "start": 63
+          },
+          {
+            "end": 69,
+            "lines": [
+              "  unfold next; rw [at_add, at_smul, at_sub, show pt (0 : D) ((A * A) 0) d = 0 from Finsupp.single_eq_of_ne h, sub_zero]\n"
+            ],
+            "start": 68
+          }
+        ],
+        "proofs": [
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.reach"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.same_shape"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.round"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.doubles"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.gap"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.same_wave"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.square_law"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.dies"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.local_law"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.one_more_direction"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.deeper"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.in_the_middle"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "RoundByCounting.keeps_less"
+          }
+        ],
+        "run_blob": "4822a53c6050c022a91577af7cbab7587438f06b",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "RoundByCounting.deeper": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.dies": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.doubles": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.gap": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.in_the_middle": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.keeps_less": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.local_law": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.one_more_direction": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.reach": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.round": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.same_shape": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.same_wave": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RoundByCounting.square_law": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "blob": "56045de3a32701ce5a115ebb48a1d3443ca42068",
+        "verified": [
+          "RoundByCounting.deeper",
+          "RoundByCounting.dies",
+          "RoundByCounting.doubles",
+          "RoundByCounting.gap",
+          "RoundByCounting.in_the_middle",
+          "RoundByCounting.keeps_less",
+          "RoundByCounting.local_law",
+          "RoundByCounting.one_more_direction",
+          "RoundByCounting.reach",
+          "RoundByCounting.round",
+          "RoundByCounting.same_shape",
+          "RoundByCounting.same_wave",
+          "RoundByCounting.square_law"
+        ]
+      }
+    },
+    {
+      "best": "unresolved",
+      "blob": "561e707c9d7476b45d1230db14afd10f053da7ef",
+      "body_sha256": "2ca659ddaa4846240109f792ace86005e057d6085f4f3c77df339bacd9749f9f",
+      "commit": "57ca8424ecf79a80e390064db1f1fa5b621bc3cf",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.LinearAlgebra.Matrix.PosDef",
+        "Mathlib.Topology.Algebra.Order.LiminfLimsup",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checkpoint-20270102/scratch-dirs/shape/S2.lean"
+    },
+    {
+      "best": "proof-port",
+      "blob": "56cbaceaa4617a22074ecca4fdd9ca32c4da11c7",
+      "body_sha256": "01cb527b0ab001d0f4b0d1bfb1659ffc3d9b0f274e4fc195db40ac82a62c245a",
+      "commit": "2f6cf9f4dc8d8eac06504afd14a958e1fbcae21c",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Ring",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Ring"
+      ],
+      "path": "framework-20261223/checks/LongWaves.lean",
+      "receipt_count": 2,
+      "replay": {
+        "compiler_options": [
+          "-DmaxRecDepth=65536",
+          "-DmaxHeartbeats=20000000"
+        ],
+        "imports": [
+          "Mathlib.Algebra.BigOperators.Ring.Finset",
+          "Mathlib.Algebra.BigOperators.Ring.List",
+          "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+          "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+          "Mathlib.Tactic"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [
+          {
+            "end": 1,
+            "lines": [
+              "import Mathlib.Algebra.BigOperators.Ring.Finset\n",
+              "import Mathlib.Algebra.BigOperators.Ring.List\n"
+            ],
+            "start": 0
+          },
+          {
+            "end": 20,
+            "lines": [
+              "      have hyy : y ^ 2 ≤ 1 := by simpa [pow_two] using (mul_self_le_mul_self nn h)\n",
+              "      have s : y / 2 - (y / 2) ^ 3 / 4 ≤ Real.sin (y / 2) := by\n",
+              "        have hcube : 0 ≤ (y / 2) ^ 3 := pow_nonneg p.le _\n",
+              "        linarith only [(Real.sin_gt_sub_cube p).le, hcube]\n"
+            ],
+            "start": 19
+          },
+          {
+            "end": 25,
+            "lines": [
+              "        calc\n",
+              "          Real.cos y = Real.cos (2 * (y / 2)) := by rw [show 2 * (y / 2) = y by ring]\n",
+              "          _ = _ := by rw [Real.cos_two_mul, Real.cos_sq']; ring\n",
+              "      have q : (0:ℝ) ≤ y / 2 - (y / 2) ^ 3 / 4 := by\n",
+              "        nlinarith only [mul_nonneg nn (sub_nonneg.mpr hyy), nn]\n",
+              "      have m := mul_self_le_mul_self q s\n",
+              "      have pp : 0 ≤ y ^ 6 := pow_nonneg nn _\n",
+              "      rw [c]\n",
+              "      nlinarith only [m, pp]\n"
+            ],
+            "start": 21
+          },
+          {
+            "end": 32,
+            "lines": [
+              "    rw [h, rule]; field_simp <;> ring\n"
+            ],
+            "start": 31
+          }
+        ],
+        "proofs": [
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "LongWaves.cos_near"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "LongWaves.long_waves"
+          }
+        ],
+        "run_blob": "3b6c76cb2067f92816880ff75ec44463f593ad8c",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "LongWaves.cos_near": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "LongWaves.long_waves": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "blob": "56cbaceaa4617a22074ecca4fdd9ca32c4da11c7",
+        "verified": [
+          "LongWaves.cos_near",
+          "LongWaves.long_waves"
+        ]
+      }
+    },
+    {
+      "best": "unresolved",
+      "blob": "5ce8edafd9ce399c581b18a288b708f6ec3d3fcf",
+      "body_sha256": "ac1ec2a53d15d3a39c7b566de7da7ddbee5f4d2a9ec0ffba2f38fcd680b9c1b3",
+      "commit": "076e33b124177ae7cd8eab2ecc111b034eead957",
+      "imports": [
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Topology.Algebra.Order.LiminfLimsup",
+        "Mathlib.Topology.MetricSpace.Bounded",
+        "Mathlib.Topology.Sequences",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/EveryRound.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "5f4f2fb0f78a439f821893d2e5f9c3b39c948448",
+      "body_sha256": "6511957a84e01ddd7afb2119f694169bbdff84b634f22f78b0ea246aa8ad5952",
+      "commit": "2856d4be27b5015b3b635be8bdfd1a379f67f84a",
+      "imports": [
+        "Mathlib.Algebra.Module.Basic",
+        "Mathlib.Algebra.Module.Submodule.Basic",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/Counts.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "62c4bab8ef47ae684150d36031cddbde32ae5eb4",
+      "body_sha256": "e34b05fae2d63a6a64023afca9e2e166e273de85c93c111f79f059df0ae79375",
+      "commit": "5df5310dfe4fd500039166cf752da2157968d1a3",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset",
+        "Mathlib.Algebra.BigOperators.Ring",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Data.List.Nodup",
+        "Mathlib.Algebra.Ring.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset",
+        "Mathlib.Algebra.BigOperators.Ring"
+      ],
+      "path": "framework-20261223/checks/RingOrder.lean"
+    },
+    {
+      "best": "proof-port",
+      "blob": "647f86d213f9f5d28b238a88ea0c9faecc00bcdf",
+      "body_sha256": "2f4f9849a3decee5b3c5356a4b33ed800f1562068a5dea53dc0765f9984cebcf",
+      "commit": "9b9064cb34279914638cf5c089c1dd704797ab4b",
+      "imports": [
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Finset.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/Agree.lean",
+      "receipt_count": 4,
+      "replay": {
+        "compiler_options": [
+          "-DmaxRecDepth=65536",
+          "-DmaxHeartbeats=20000000"
+        ],
+        "imports": [
+          "Mathlib.Data.Finset.Basic",
+          "Mathlib.Data.Finset.Card",
+          "Mathlib.Tactic"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [
+          {
+            "end": 17,
+            "lines": [
+              "theorem split_starts : (starts S first).card + (made S first).card = S.card := Finset.card_filter_add_card_filter_not (s := S) _\n"
+            ],
+            "start": 16
+          },
+          {
+            "end": 23,
+            "lines": [
+              "theorem split_tips : (tips S first).card + (S.filter fun x => ¬ ∀ z ∈ S, first z ≠ some x).card = S.card := Finset.card_filter_add_card_filter_not (s := S) _\n"
+            ],
+            "start": 22
+          }
+        ],
+        "proofs": [
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "Agree.never_fewer"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "Agree.agree_iff"
+          },
+          {
+            "axioms": [],
+            "name": "Agree.goes_on"
+          },
+          {
+            "axioms": [],
+            "name": "Agree.not_forced"
+          }
+        ],
+        "run_blob": "0a94dd37c60030e07176f1b7b402ccb6bf6e6fce",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "Agree.agree_iff": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "Agree.goes_on": [],
+          "Agree.never_fewer": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "Agree.not_forced": []
+        },
+        "blob": "647f86d213f9f5d28b238a88ea0c9faecc00bcdf",
+        "verified": [
+          "Agree.agree_iff",
+          "Agree.goes_on",
+          "Agree.never_fewer",
+          "Agree.not_forced"
+        ]
+      }
+    },
+    {
+      "best": "proof-port",
+      "blob": "6b4c27a1d50a08e850003adbbfdcf4fbb6e97417",
+      "body_sha256": "9aac2723baac83a4a6ec1b3e1bed9b06dc29ad09a2394af2c4673a907f0b911b",
+      "commit": "042c966ff286e5156d85cb37253a452941ed1ae0",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.GroupWithZero.Finset",
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Data.Complex.Abs",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Data.Complex.Abs"
+      ],
+      "path": "framework-20261223/checks/SeesBoth.lean",
+      "receipt_count": 4,
+      "replay": {
+        "compiler_options": [
+          "-DmaxRecDepth=65536",
+          "-DmaxHeartbeats=20000000"
+        ],
+        "imports": [
+          "Mathlib.Algebra.BigOperators.GroupWithZero.Finset",
+          "Mathlib.Analysis.Complex.Norm",
+          "Mathlib.Data.Complex.Basic",
+          "Mathlib.Tactic"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [
+          {
+            "end": 3,
+            "lines": [
+              "import Mathlib.Analysis.Complex.Norm\n"
+            ],
+            "start": 2
+          },
+          {
+            "end": 19,
+            "lines": [
+              "theorem misses_some (o : C → ℂ) (T : Finset C) (seen : ℂ) (s : ‖seen‖ ≤ 1) {r : ℝ} (h : ∀ j ∉ T, ‖o j‖ ≤ r) : ‖left o T seen‖ ≤ r ^ (Tᶜ).card := by\n"
+            ],
+            "start": 18
+          },
+          {
+            "end": 22,
+            "lines": [
+              "  rw [Complex.norm_mul, Complex.norm_prod]\n",
+              "  have a : ∏ j ∈ Tᶜ, ‖o j‖ ≤ ∏ _j ∈ Tᶜ, r := prod_le_prod₀ (fun j _ => norm_nonneg _) fun j hj => h j (mem_compl.1 hj)\n"
+            ],
+            "start": 20
+          },
+          {
+            "end": 25,
+            "lines": [
+              "  have b : 0 ≤ ∏ j ∈ Tᶜ, ‖o j‖ := prod_nonneg fun j _ => norm_nonneg _\n",
+              "  calc _ ≤ 1 * ∏ j ∈ Tᶜ, ‖o j‖ := mul_le_mul_of_nonneg_right s b\n"
+            ],
+            "start": 23
+          },
+          {
+            "end": 33,
+            "lines": [
+              "theorem nothing_picks {World Place : Type*} (swap : World → World) («over» : Place → Place) (other : ∀ p, «over» p ≠ p) (rule : World → Place) (law : ∀ w, rule (swap w) = «over» (rule w)) (start : World) : swap start ≠ start := fun alike => by\n"
+            ],
+            "start": 32
+          }
+        ],
+        "proofs": [
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "SeesBoth.misses_one"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "SeesBoth.misses_some"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "SeesBoth.how_many"
+          },
+          {
+            "axioms": [],
+            "name": "SeesBoth.nothing_picks"
+          }
+        ],
+        "run_blob": "0f88fa8fb9492b60af16e1abed842c2ef1b0ebba",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "SeesBoth.how_many": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "SeesBoth.misses_one": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "SeesBoth.misses_some": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "SeesBoth.nothing_picks": []
+        },
+        "blob": "6b4c27a1d50a08e850003adbbfdcf4fbb6e97417",
+        "verified": [
+          "SeesBoth.how_many",
+          "SeesBoth.misses_one",
+          "SeesBoth.misses_some",
+          "SeesBoth.nothing_picks"
+        ]
+      }
+    },
+    {
+      "best": "unresolved",
+      "blob": "6d86e2d723ed4d8ba3b9575f94cbc2388583d506",
+      "body_sha256": "731bc06a3c89f8e43d90969c555270d8a7032e63ec8cb4120a545d393531be85",
+      "commit": "57dfd433ab820559d0537c8941bb256e860cc5fd",
+      "imports": [
+        "Mathlib.Data.List.Count",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/SeenMoving.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "72cc9e8dddaa0e016e6684836ed0ca5820dce1ca",
+      "body_sha256": "539e24adfdf75396e1dc9386462d9be176dd205979559c4c886c1ee4fc8cd7d0",
+      "commit": "420fba3454435ef092e66f15c2bfbe27b1ee4e31",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset",
+        "Mathlib.Algebra.Module.BigOperators",
+        "Mathlib.Algebra.Module.Rat",
+        "Mathlib.Data.Fintype.Perm",
+        "Mathlib.Algebra.Group.Subgroup.Basic",
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Tactic.Module"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset"
+      ],
+      "path": "framework-20261223/checks/OneWeight.lean"
+    },
+    {
+      "best": "proof-port",
+      "blob": "74cb77a8b32bb6b2e08313127d5c677aec3277ae",
+      "body_sha256": "6924ebb5bac976061c4fd22600660bda09d5d43eaa7fbd2ab245dd647e2f56a6",
+      "commit": "f2b192be668cde2f5475de1b3341c2349a4cbaef",
+      "imports": [
+        "Mathlib.Data.Matrix.Kronecker",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Data.Matrix.Kronecker"
+      ],
+      "path": "framework-20261223/checks/GrowsFar.lean",
+      "receipt_count": 6,
+      "replay": {
+        "imports": [
+          "Mathlib"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [
+          {
+            "end": 3,
+            "lines": [
+              "import Mathlib\n",
+              "\n",
+              "\n",
+              "\n"
+            ],
+            "start": 0
+          },
+          {
+            "end": 21,
+            "lines": [
+              "  · rintro rfl; rw [Real.log_exp]; field_simp <;> ring\n"
+            ],
+            "start": 20
+          }
+        ],
+        "proofs": [
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "GrowsFar.do_not_agree",
+            "type_sha256": "bcdd68b12d23f4f17a2731cc241d4216e613b03d011a11563af6c8b6c2d54ea6"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "GrowsFar.none_from_none",
+            "type_sha256": "f45d711ea3fc31bf833c63c5bc70c4cc95c55bf2ec6fa060b81c732cd81fd01c"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "GrowsFar.long",
+            "type_sha256": "9175ff235434c66a6879318264c78687689766d03f041874591a0b9c7d357fd5"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "GrowsFar.full_at",
+            "type_sha256": "0d0e3a3a605d2952e09b51e6a6963fbc6ffe39c70f258fc1b28e99d16b5350fc"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "GrowsFar.twice",
+            "type_sha256": "accb79308a434969c4626ce5b1de1f3d164d49d05179c64c809fcd73ac6f901b"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "GrowsFar.names_fit",
+            "type_sha256": "ec911556dd9506ae3b51bd4b3e6b40ad9fc385646a48524c34e458f9a47b5a38"
+          }
+        ],
+        "run_blob": "32d879c8e64b9943368e5bdba54065f677c24a76",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "GrowsFar.do_not_agree": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "GrowsFar.full_at": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "GrowsFar.long": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "GrowsFar.names_fit": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "GrowsFar.none_from_none": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "GrowsFar.twice": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "blob": "74cb77a8b32bb6b2e08313127d5c677aec3277ae",
+        "verified": [
+          "GrowsFar.do_not_agree",
+          "GrowsFar.full_at",
+          "GrowsFar.long",
+          "GrowsFar.names_fit",
+          "GrowsFar.none_from_none",
+          "GrowsFar.twice"
+        ]
+      }
+    },
+    {
+      "best": "unresolved",
+      "blob": "7802270e9e719df85d989c0e77038f4bac2e2aaf",
+      "body_sha256": "5425aa075b08f0897d51e268077e232d5c165a89d58ff610ed190fcdfe7295ae",
+      "commit": "2d8d139203477209c498e48c56639341495ac364",
+      "imports": [
+        "Mathlib.Tactic",
+        "Mathlib.Data.Real.Sqrt"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/EveryStepIsLight.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "7cd5cac6828d9177ab613c451935be6754a2d481",
+      "body_sha256": "a0b987785379fd5ac755baf246977760ad6f4f510140c6c5fdeb2031b3353251",
+      "commit": "e38383773b2e947f51f39a021eb8670d77d659ea",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "checkpoint-pusey-20270102/files/work/ground/keep294/EvenOnTheWay.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "813f29fac251b4a503f5a22098c442fed5b27e6f",
+      "body_sha256": "270a8a0ac74166e4af55b16506352c8206199b3bec0f3e2c20a50eced5c548ba",
+      "commit": "3ef4b16f6ce01004902e949099aeef7d6a3a3c00",
+      "imports": [
+        "Mathlib.Basic.Complex.Basic",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.LinearAlgebra.Matrix.ConjTranspose",
+        "Mathlib.LinearAlgebra.Matrix.Trace",
+        "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+        "Mathlib.LinearAlgebra.Matrix.FiniteDimensional",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+        "Mathlib.LinearAlgebra.Dimension.Finrank",
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.IntervalCases",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Analysis.Complex.Exponential"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "4-outside-problems/20261222-repo-obelisk-research-20261220/frontier-second-pass-20261220/work/lean/Retry83/SporadicSICs.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "83685aeeb63bf759d71edf8cb582334ca2dc2b77",
+      "body_sha256": "eedce7619c66e83ebd407f0d807a7285bfd9447e24b527f119fd724da0f21b83",
+      "commit": "dc84c339046fe5ed9388bcd2accaae171f957839",
+      "imports": [
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/AtPlace.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "860eb8d9ce395df5aadbc831e53d494e3c9179a2",
+      "body_sha256": "ab73305980c8b04462d8ce9e9e367f95bee15b876b52f9f8dec3670528398a87",
+      "commit": "6e77d73718f0191ceeea2e60284c10a854772f32",
+      "imports": [
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/EmptyPlace.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "8ad5b2308dbbac85197beba4aa65dfa235ef6e8a",
+      "body_sha256": "a5064707fdc58856b198e60a509b75748bcd194d8b9ef686d5d5b9e57527d11a",
+      "commit": "5df5310dfe4fd500039166cf752da2157968d1a3",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.List",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Group.List"
+      ],
+      "path": "framework-20261223/checks/RuleOfSums.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "8e71f989fcdb727e6d30423b61ec00333cdc8ffd",
+      "body_sha256": "341caf27eb3fd4f107ed54281e71eba05852359d77673ebccaadd83002a7d931",
+      "commit": "45542f56496c938565c8a593499eedb939b268ad",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/DifferencesDie.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "909e09ca890cb6c2d40a6316e803eef7280301c1",
+      "body_sha256": "7028836bd136cda5bcfa590c460365abcb63084d2a4bbe9b120f71ccb050b818",
+      "commit": "5df5310dfe4fd500039166cf752da2157968d1a3",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.List",
+        "Mathlib.Algebra.Group.Units.Basic",
+        "Mathlib.Data.List.Perm.Basic",
+        "Mathlib.Data.List.Nodup",
+        "Mathlib.Algebra.Ring.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Group.List"
+      ],
+      "path": "framework-20261223/checks/OneMotion.lean"
+    },
+    {
+      "best": "proof-port",
+      "blob": "9110fd35d2b55aef9ed81d9ca6808e4ad5ce148e",
+      "body_sha256": "fa6ed99899c7a7f4aa8759de05c04f8ca341eadeb2cb3cbc7081fcabc03891cc",
+      "commit": "2745bbf411f568e49f64982fb55187c1989ba9f1",
+      "imports": [
+        "Mathlib.Algebra.MonoidAlgebra.Basic",
+        "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/EvenlyAllRound.lean",
+      "receipt_count": 3,
+      "replay": {
+        "compiler_options": [
+          "-DmaxRecDepth=65536",
+          "-DmaxHeartbeats=20000000"
+        ],
+        "imports": [
+          "Mathlib.Algebra.MonoidAlgebra.Basic",
+          "Mathlib.Data.Real.Basic",
+          "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+          "Mathlib.Tactic"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [
+          {
+            "end": 14,
+            "lines": [
+              "local instance : CoeFun (AddMonoidAlgebra ℝ D) (fun _ => D → ℝ) :=\n",
+              "  ⟨fun a d => a.coeff d⟩\n"
+            ],
+            "start": 14
+          },
+          {
+            "end": 17,
+            "lines": [
+              "noncomputable def pt (d : D) (a : ℝ) : AddMonoidAlgebra ℝ D := AddMonoidAlgebra.single d a\n",
+              "theorem pt_mul (d e : D) (a b : ℝ) : pt d a * pt e b = pt (d + e) (a * b) := AddMonoidAlgebra.single_mul_single d e a b\n"
+            ],
+            "start": 15
+          },
+          {
+            "end": 19,
+            "lines": [
+              "  AddMonoidAlgebra.induction_linear (motive := p) A h0 hadd hpt\n"
+            ],
+            "start": 18
+          },
+          {
+            "end": 21,
+            "lines": [
+              "noncomputable def mom (w : D → ℝ) : AddMonoidAlgebra ℝ D →ₗ[ℝ] ℝ := (Finsupp.linearCombination ℝ w).comp (AddMonoidAlgebra.coeffLinearEquiv ℝ).toLinearMap\n"
+            ],
+            "start": 20
+          },
+          {
+            "end": 47,
+            "lines": [
+              "theorem turn_pt (d : D) (a : ℝ) : turn (pt d a) = pt (-d) a := AddMonoidAlgebra.mapDomain_single\n"
+            ],
+            "start": 46
+          },
+          {
+            "end": 56,
+            "lines": [
+              "theorem at_add (A B : AddMonoidAlgebra ℝ D) (d : D) : (A + B) d = A d + B d := Finsupp.add_apply A.coeff B.coeff d\n",
+              "theorem at_sub (A B : AddMonoidAlgebra ℝ D) (d : D) : (A - B) d = A d - B d := Finsupp.sub_apply (g₁ := A.coeff) (g₂ := B.coeff) (a := d)\n"
+            ],
+            "start": 54
+          },
+          {
+            "end": 107,
+            "lines": [
+              "theorem by_steps (A B : AddMonoidAlgebra ℝ D) (d : D) : (A * B) d = A.coeff.sum fun e a => a * B (d - e) := by\n"
+            ],
+            "start": 106
+          },
+          {
+            "end": 109,
+            "lines": [
+              "  | h0 => simp only [zero_mul, AddMonoidAlgebra.coeff_zero, Finsupp.sum_zero_index, Finsupp.zero_apply] <;> rfl\n"
+            ],
+            "start": 108
+          },
+          {
+            "end": 114,
+            "lines": [
+              "    unfold pt; rw [AddMonoidAlgebra.coeff_single, Finsupp.sum_single_index (zero_mul _)]\n",
+              "    have := AddMonoidAlgebra.coeff_single_mul_apply B a e d; rwa [neg_add_eq_sub] at this\n"
+            ],
+            "start": 112
+          },
+          {
+            "end": 116,
+            "lines": [
+              "theorem heat (S : AddMonoidAlgebra ℝ D) (s : ℕ) (d : D) : (S ^ (s + 1)) d = S.coeff.sum fun e a => a * (S ^ s) (d - e) := by rw [pow_succ', by_steps]\n"
+            ],
+            "start": 115
+          }
+        ],
+        "proofs": [
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "EvenlyAllRound.same_shape"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "EvenlyAllRound.walk"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "EvenlyAllRound.heat"
+          }
+        ],
+        "run_blob": "7f4f463ed34e1d78e686506ceb200d5e5767e189",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "EvenlyAllRound.heat": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "EvenlyAllRound.same_shape": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "EvenlyAllRound.walk": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "blob": "9110fd35d2b55aef9ed81d9ca6808e4ad5ce148e",
+        "verified": [
+          "EvenlyAllRound.heat",
+          "EvenlyAllRound.same_shape",
+          "EvenlyAllRound.walk"
+        ]
+      }
+    },
+    {
+      "best": "unresolved",
+      "blob": "911b5086f663ed660f392e3e47db2b920c3cfc01",
+      "body_sha256": "0e2eaee5b58730f754052079e22d539262f145344bea577a68f2d6d1b5878157",
+      "commit": "6df3e86307f03b710c9fe7eea604c47871200afb",
+      "imports": [
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/LookBack.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "91de68b39e74571ffac464fe51b8dc14bd12f589",
+      "body_sha256": "3c4e4f5b6e51debb9d2f67f0e889e677d4a5d3fb9895444a63c4cc1e171d6c6d",
+      "commit": "cb0c14cfac8e39115700abf3772af6ca4b67aa28",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset"
+      ],
+      "path": "framework-20261223/checks/Alike.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "9a22d844704d816b742455f2e68d00db65a7f3f4",
+      "body_sha256": "a18c1b82e9872bd524eeeb9a0b27939fcea80fc38bfa4e7e59d176a2cb003660",
+      "commit": "71a18b6c037a345229e21bab1589a2abff704879",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.List",
+        "Mathlib.Algebra.Ring.Parity",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Group.List"
+      ],
+      "path": "framework-20261223/checks/TwoKinds.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "9e5ae6169f0bd5f9cfb7ed816b9267d236bc5f77",
+      "body_sha256": "22044a7a6a5e6e33b8d79baad3f6ea95126bb16a41f73ac513b3105760c13d9b",
+      "commit": "65b895c34d959c2561bd3059ab14529e30295676",
+      "imports": [
+        "Mathlib.Analysis.PSeries",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/OutsideClock.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "a6d6b250d84770a3b1e0255ad88efb5e5617a0a4",
+      "body_sha256": "64a7afeaa11ff325640daeb9b8ecb764191a4a3db0705234298b23c7e1c8d0bd",
+      "commit": "3ef4b16f6ce01004902e949099aeef7d6a3a3c00",
+      "imports": [
+        "Mathlib.LinearAlgebra.Dimension.Finrank",
+        "Mathlib.LinearAlgebra.FiniteDimensional",
+        "Mathlib.LinearAlgebra.BilinearForm.Properties",
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Data.Matrix.Notation",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Data.Matrix.Notation",
+        "Mathlib.LinearAlgebra.FiniteDimensional"
+      ],
+      "path": "framework-20261223/checks/MovesGen.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "a87992cd89684bee8125c0b8c29c7ea95ec97a3d",
+      "body_sha256": "8ccfb2f78083bec17744c8ae20b5ef3626129b3c78bfd8811b5962dcc757c006",
+      "commit": "a086b2f0f429f26e6caee37b93a15cd580aaddb8",
+      "imports": [
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/NoneLeftOut.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "a9812d22204a966e253655b8dbca0160bc17e866",
+      "body_sha256": "3e3a21f942eb2face0b0788c8ee3fd634f5f68c493d1afbcad6eb138f70094c5",
+      "commit": "57939b80d5345c7cede01b16dd4954b4fd80cc60",
+      "imports": [
+        "Mathlib.Algebra.Group.Hom.Defs",
+        "Mathlib.Algebra.Module.Basic",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/SixWays.lean"
+    },
+    {
+      "best": "proof-port",
+      "blob": "b0dfebcbe2eb0cabd515307c131357846590ff91",
+      "body_sha256": "f5e54faf4d725fcd62d6b950d09fbf8dd2f61fd01630efbdfb6c33d7dd850749",
+      "commit": "487a8caf419d7b5af6d5bf62251e70d8c2f38b5c",
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.DotProduct",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/PushPull.lean",
+      "receipt_count": 5,
+      "replay": {
+        "compiler_options": [
+          "-DmaxRecDepth=65536",
+          "-DmaxHeartbeats=20000000"
+        ],
+        "imports": [
+          "Mathlib.Data.Matrix.Mul",
+          "Mathlib.Data.Real.Basic",
+          "Mathlib.LinearAlgebra.Matrix.DotProduct",
+          "Mathlib.Tactic"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [
+          {
+            "end": 22,
+            "lines": [
+              "theorem «over» (G : Matrix L P ℝ) (x : L → ℝ) (u : P → ℝ) : x ⬝ᵥ (G *ᵥ u) = (Gᵀ *ᵥ x) ⬝ᵥ u := by rw [dotProduct_mulVec, mulVec_transpose]\n"
+            ],
+            "start": 21
+          },
+          {
+            "end": 25,
+            "lines": [
+              "  have a : ∀ u, (G *ᵥ w) ⬝ᵥ (G *ᵥ u) = q ⬝ᵥ u := fun u => by rw [«over», rest]\n"
+            ],
+            "start": 24
+          },
+          {
+            "end": 30,
+            "lines": [
+              "  have a : (G *ᵥ w) ⬝ᵥ (G *ᵥ w) = q ⬝ᵥ w := by rw [«over», rest]\n"
+            ],
+            "start": 29
+          },
+          {
+            "end": 33,
+            "lines": [
+              "  rw [apart, «over», hl, a] at this; linarith\n"
+            ],
+            "start": 32
+          },
+          {
+            "end": 36,
+            "lines": [
+              "  have s : q₂ ⬝ᵥ w₁ = q₁ ⬝ᵥ w₂ := by rw [← r₁, ← r₂, ← «over», ← «over», dotProduct_comm]\n"
+            ],
+            "start": 35
+          }
+        ],
+        "proofs": [
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "PushPull.ends"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "PushPull.all_kept"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "PushPull.places"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "PushPull.links"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "PushPull.between"
+          }
+        ],
+        "run_blob": "abf9a9a14899f3081ebc72736364ce46f879484b",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "PushPull.all_kept": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "PushPull.between": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "PushPull.ends": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "PushPull.links": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "PushPull.places": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "blob": "b0dfebcbe2eb0cabd515307c131357846590ff91",
+        "verified": [
+          "PushPull.all_kept",
+          "PushPull.between",
+          "PushPull.ends",
+          "PushPull.links",
+          "PushPull.places"
+        ]
+      }
+    },
+    {
+      "best": "unresolved",
+      "blob": "b736eebb71cd4924af64a1fca0df85d5e8f82f67",
+      "body_sha256": "02b84a7c79062953142b943065891baec2c8048d750b72822a26273ceadee4fd",
+      "commit": "3ef4b16f6ce01004902e949099aeef7d6a3a3c00",
+      "imports": [
+        "Mathlib.Analysis.Complex.Polynomial.Basic",
+        "Mathlib.RingTheory.SimpleModule.IsAlgClosed",
+        "Mathlib.RepresentationTheory.Maschke",
+        "Mathlib.RepresentationTheory.FinGroupCharZero",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.LinearAlgebra.Matrix.Trace",
+        "Mathlib.LinearAlgebra.Matrix.ConjTranspose",
+        "Mathlib.LinearAlgebra.Trace",
+        "Mathlib.GroupTheory.ClassEquation",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Analysis.Real.Sqrt"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "3-studies/outside-problems/local-paper-packages-2026-12-19/paper-04-twisted-gauging-identity/lean/TwistedGaugingIdentity.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "b86964f56290aaf1ffa62ca3f55f5eb2426c02f4",
+      "body_sha256": "446b8c2667eed54741a63d641a23a38a80fb2ffbd82b2eda800c2a76115be861",
+      "commit": "70eeb53c5add65511420ff82ad74fe4be9c6f330",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset",
+        "Mathlib.Algebra.BigOperators.Ring",
+        "Mathlib.Algebra.Module.LinearMap.End",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset",
+        "Mathlib.Algebra.BigOperators.Ring"
+      ],
+      "path": "framework-20261223/checks/PairOff.lean"
+    },
+    {
+      "best": "proof-port",
+      "blob": "bad35c19d9d5515f9e5d194c8dfa6738a754fd69",
+      "body_sha256": "60981648290593cbbfe9959d5e533f8e15e3ce9db5fd9967e7009e75500b18b3",
+      "commit": "5df5310dfe4fd500039166cf752da2157968d1a3",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Ring",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Ring"
+      ],
+      "path": "framework-20261223/checks/TakeIn.lean",
+      "receipt_count": 20,
+      "replay": {
+        "imports": [
+          "Mathlib"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [
+          {
+            "end": 3,
+            "lines": [
+              "import Mathlib\n",
+              "\n",
+              "\n",
+              "\n",
+              "\n"
+            ],
+            "start": 0
+          },
+          {
+            "end": 16,
+            "lines": [
+              "theorem taken_in (x y : Th I) : (starts (.act x y)).length = (starts x).length + (starts y).length := List.length_append\n"
+            ],
+            "start": 15
+          }
+        ],
+        "proofs": [
+          {
+            "axioms": [],
+            "local_dependencies": [
+              "TakeIn.Th",
+              "TakeIn.Th.leaf",
+              "TakeIn.Th.leaf.noConfusion"
+            ],
+            "name": "TakeIn.Th.leaf.inj",
+            "type_sha256": "d760cb34359fe5910f208bf0d39ec9fd68f8a0ba1eda6e0920758aeefd395640"
+          },
+          {
+            "axioms": [],
+            "local_dependencies": [
+              "TakeIn.Th",
+              "TakeIn.Th._sizeOf_inst",
+              "TakeIn.Th.act"
+            ],
+            "name": "TakeIn.Th.act.sizeOf_spec",
+            "type_sha256": "bd09752019db0d1088ecafe3be9437c2717c8c9f0d1d618a36d8e16da62cb4e0"
+          },
+          {
+            "axioms": [],
+            "local_dependencies": [
+              "TakeIn.Th.leaf",
+              "TakeIn.starts"
+            ],
+            "name": "TakeIn.starts.eq_1",
+            "type_sha256": "4d0ec4204e9d7f993ea1faa9181310f24bc4b719f53ecbc3a95af4844fb8b7a5"
+          },
+          {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "TakeIn.Th",
+              "TakeIn.Th.brecOn",
+              "TakeIn.one_at_least._f",
+              "TakeIn.starts"
+            ],
+            "name": "TakeIn.one_at_least",
+            "type_sha256": "f52740e704e3ec227a2647ab35e65c95260f4edd05080273d94caed6a1f0e7b2"
+          },
+          {
+            "axioms": [],
+            "local_dependencies": [
+              "TakeIn.Th",
+              "TakeIn.Th.act",
+              "TakeIn.Th.act.noConfusion"
+            ],
+            "name": "TakeIn.Th.act.inj",
+            "type_sha256": "05bcf7f08f093914fbe8311d98e6d1c24edbbe335afb29446a3f6adbb842a497"
+          },
+          {
+            "axioms": [],
+            "local_dependencies": [
+              "TakeIn.Th",
+              "TakeIn.Th._sizeOf_inst",
+              "TakeIn.Th.leaf"
+            ],
+            "name": "TakeIn.Th.leaf.sizeOf_spec",
+            "type_sha256": "c2c57baa61fa8ee21c5ea0272f4968ba5b7f5993e9c1af5ead642c9f8ecc1053"
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "local_dependencies": [
+              "TakeIn.Th",
+              "TakeIn.Th.leaf",
+              "TakeIn.Th.leaf.inj"
+            ],
+            "name": "TakeIn.Th.leaf.injEq",
+            "type_sha256": "aeb6a429ab6d935c2c7bbf1f8573b4468593cd3c87076c5ba543dcd9f03e88f9"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "TakeIn.Th",
+              "TakeIn.Th.act",
+              "TakeIn.starts",
+              "TakeIn.starts.eq_2"
+            ],
+            "name": "TakeIn.no_weight_made",
+            "type_sha256": "7ef7d945318953aa9e9643e78b0821ab57509825a6dabd6347524a55323841d5"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "TakeIn.squares_add._simp_1",
+              "TakeIn.squares_add._simp_2"
+            ],
+            "name": "TakeIn.squares_add",
+            "type_sha256": "8ad8353778a47d873e01afdbaa7a7ce13c1d039a590815683e84b34cd1618fa0"
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "local_dependencies": [
+              "TakeIn.Th",
+              "TakeIn.Th.act",
+              "TakeIn.Th.act.inj"
+            ],
+            "name": "TakeIn.Th.act.injEq",
+            "type_sha256": "a5730f4f826ae3c464aff06740145dc7b36d9aa83dc4d4070b3404fc27eaf4a1"
+          },
+          {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "TakeIn.squares_add._simp_1",
+            "type_sha256": "20ce5fbc1ade283dc7a52ba9396dd2edd62153b4ef5a20c2ab88ca416926a990"
+          },
+          {
+            "axioms": [],
+            "local_dependencies": [
+              "TakeIn.Th",
+              "TakeIn.Th.act",
+              "TakeIn.depth"
+            ],
+            "name": "TakeIn.depth.eq_2",
+            "type_sha256": "1fea35af6e91314597af664a899a8fd8a7b1672a41312612cc6828fa09d78a8e"
+          },
+          {
+            "axioms": [],
+            "local_dependencies": [
+              "TakeIn.Th.leaf",
+              "TakeIn.depth"
+            ],
+            "name": "TakeIn.depth.eq_1",
+            "type_sha256": "05d51cbec6344b2406031caad0b6e320a3a7386bc3201931fcfd5cec2c6ab881"
+          },
+          {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "TakeIn.squares_add._simp_2",
+            "type_sha256": "a44f335fe3bf3ddacb0685ffaae12d17ed74f25e62c825fbafdca843036d019c"
+          },
+          {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "TakeIn.Th",
+              "TakeIn.starts"
+            ],
+            "name": "TakeIn.one_at_least._proof_1",
+            "type_sha256": "447d19e2a9565876cd6ec7eaf59cf2a89add38ef82e2db4f4cc2523a0014d92a"
+          },
+          {
+            "axioms": [],
+            "local_dependencies": [
+              "TakeIn.Th",
+              "TakeIn.Th.act",
+              "TakeIn.Th.below",
+              "TakeIn.Th.brecOn",
+              "TakeIn.Th.brecOn.go",
+              "TakeIn.Th.casesOn",
+              "TakeIn.Th.leaf"
+            ],
+            "name": "TakeIn.Th.brecOn.eq",
+            "type_sha256": "dc75d72bbc02a1ad3552187f5b0a92747ca15cfe859ee715fb03babca6996b11"
+          },
+          {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "TakeIn.Th",
+              "TakeIn.depth",
+              "TakeIn.starts"
+            ],
+            "name": "TakeIn.at_least._proof_3",
+            "type_sha256": "17b171be0443462f0641c9cdde59b3dfcc28fd45dbd42660e586fe10582c7ac6"
+          },
+          {
+            "axioms": [],
+            "local_dependencies": [
+              "TakeIn.Th",
+              "TakeIn.Th.act",
+              "TakeIn.starts"
+            ],
+            "name": "TakeIn.starts.eq_2",
+            "type_sha256": "978851572efda3b26461eb2ffdbb3ad091e0baaf558a75662b940abbe774d706"
+          },
+          {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "TakeIn.Th",
+              "TakeIn.Th.brecOn",
+              "TakeIn.at_least._f",
+              "TakeIn.depth",
+              "TakeIn.starts"
+            ],
+            "name": "TakeIn.at_least",
+            "type_sha256": "3d0757e3c1d42bc1029bef0560cba7d46232b06d871a36688f4fff1bdeb6e438"
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "local_dependencies": [
+              "TakeIn.Th",
+              "TakeIn.Th.act",
+              "TakeIn.starts"
+            ],
+            "name": "TakeIn.taken_in",
+            "type_sha256": "3a09e0b42e7fab70f8df028c7c76926bef8bf442d26cd900acf1ea36f4a52653"
+          }
+        ],
+        "run_blob": "010a8c53149e88ee84f7901ae0edf3025f0599ac",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "TakeIn.Th.act.inj": [],
+          "TakeIn.Th.act.injEq": [
+            "propext"
+          ],
+          "TakeIn.Th.act.sizeOf_spec": [],
+          "TakeIn.Th.brecOn.eq": [],
+          "TakeIn.Th.leaf.inj": [],
+          "TakeIn.Th.leaf.injEq": [
+            "propext"
+          ],
+          "TakeIn.Th.leaf.sizeOf_spec": [],
+          "TakeIn.at_least": [
+            "Quot.sound",
+            "propext"
+          ],
+          "TakeIn.depth.eq_1": [],
+          "TakeIn.depth.eq_2": [],
+          "TakeIn.no_weight_made": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "TakeIn.one_at_least": [
+            "Quot.sound",
+            "propext"
+          ],
+          "TakeIn.squares_add": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "TakeIn.starts.eq_1": [],
+          "TakeIn.starts.eq_2": [],
+          "TakeIn.taken_in": [
+            "propext"
+          ]
+        },
+        "blob": "bad35c19d9d5515f9e5d194c8dfa6738a754fd69",
+        "verified": [
+          "TakeIn.Th.act.inj",
+          "TakeIn.Th.act.injEq",
+          "TakeIn.Th.act.sizeOf_spec",
+          "TakeIn.Th.brecOn.eq",
+          "TakeIn.Th.leaf.inj",
+          "TakeIn.Th.leaf.injEq",
+          "TakeIn.Th.leaf.sizeOf_spec",
+          "TakeIn.at_least",
+          "TakeIn.depth.eq_1",
+          "TakeIn.depth.eq_2",
+          "TakeIn.no_weight_made",
+          "TakeIn.one_at_least",
+          "TakeIn.squares_add",
+          "TakeIn.starts.eq_1",
+          "TakeIn.starts.eq_2",
+          "TakeIn.taken_in"
+        ]
+      }
+    },
+    {
+      "best": "unresolved",
+      "blob": "c137631b37fb97d347b44bfa1fc38d003b8fea3b",
+      "body_sha256": "b5fdb0bb04a617593713bb453e50e0e57559de8250b73a6bed9ef977de4da87e",
+      "commit": "e38383773b2e947f51f39a021eb8670d77d659ea",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.MeasureTheory.Integral.FundThmCalculus",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.MeasureTheory.Integral.FundThmCalculus"
+      ],
+      "path": "framework-20261223/checks/DifferencesDie.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "c148433da8e8020f502bb6516ad489842c58d238",
+      "body_sha256": "f53288b01a9f94c73b4fced55427516612a4de1bab2fb0562605f9da932971a5",
+      "commit": "e38383773b2e947f51f39a021eb8670d77d659ea",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Ring",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Ring"
+      ],
+      "path": "framework-20261223/checks/Memory.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "ced7b94d9d88f0ed043a86911f555bee966a39d0",
+      "body_sha256": "7ccdcf872387660346abbbf83cd882d0039f53ad2f5bbd4752684d63c49c11c1",
+      "commit": "304b7f2d57c859ddfa2a00ec91f7885fe930c85b",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset",
+        "Mathlib.Algebra.Module.Basic",
+        "Mathlib.Algebra.Module.BigOperators",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset"
+      ],
+      "path": "framework-20261223/checks/AllOfIt.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "d1ab43c329420c197cf3b3da3f1ad6596637cb22",
+      "body_sha256": "a963c137e1f5863b4828b1ad2395d843098e425fe96181bbbc5b1a89df5b11ea",
+      "commit": "e38383773b2e947f51f39a021eb8670d77d659ea",
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.Trace",
+        "Mathlib.LinearAlgebra.Matrix.Symmetric",
+        "Mathlib.LinearAlgebra.Matrix.DotProduct",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/LinkTable.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "d44fa7d4b004624c73d7a28c68ef165d7ccea79b",
+      "body_sha256": "b043c46ed1847af545da0eb5e5adf17aecca49a90d183ff6081a93cddf2fc565",
+      "commit": "57ca8424ecf79a80e390064db1f1fa5b621bc3cf",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.LinearAlgebra.Matrix.PosDef",
+        "Mathlib.Topology.Algebra.Order.LiminfLimsup",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checkpoint-20270102/scratch-dirs/shape/S.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "d942536fe2007a6886cebfa0b39e0da3d0b2b972",
+      "body_sha256": "9e29a0c4d846e806a3b8ea273541fecefe3bc13469dc1038804a7ef5aecadcf4",
+      "commit": "71a18b6c037a345229e21bab1589a2abff704879",
+      "imports": [
+        "Mathlib.Data.Matrix.Notation",
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Data.Matrix.Notation"
+      ],
+      "path": "framework-20261223/checks/RingAngle.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "d970e2e69565d7b7366b2fc67c070175de76989f",
+      "body_sha256": "6be251ef0aea48d589193409eaf262f852adf10902f8b0069e422aac37290b4a",
+      "commit": "a086b2f0f429f26e6caee37b93a15cd580aaddb8",
+      "imports": [
+        "Mathlib.Algebra.Group.Basic",
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Tactic.Module",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Algebra.BigOperators.Group.List",
+        "Mathlib.Algebra.BigOperators.Ring.List",
+        "Mathlib.Algebra.Group.TypeTags.Basic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Group.List"
+      ],
+      "path": "framework-20261223/checks/CountsAndSign.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "d9b9e892ae339c9794aeaa773e15c37b8016a90a",
+      "body_sha256": "c0a4b35acc5de8ddf846696dd9689c5cc211479a39c0911292278e4d1e849baf",
+      "commit": "5df5310dfe4fd500039166cf752da2157968d1a3",
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.SchurComplement",
+        "Mathlib.LinearAlgebra.SymplecticGroup",
+        "Mathlib.Data.Matrix.ColumnRowPartitioned",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Topology.Instances.Matrix",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/Mirror.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "e06159a95fa216d241815ac1e5a3fec598e9e87c",
+      "body_sha256": "729989150674eb41957e0e6f3401a90bb8c8daf79227090a67b82e0422b219e2",
+      "commit": "744254bea8b5aebf23763ea20c8c036ac9a88806",
+      "imports": [
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Finset.Prod",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/Meeting.lean"
+    },
+    {
+      "best": "proof-port",
+      "blob": "e6eb700d102bf9478d299919ecff896133c131af",
+      "body_sha256": "6d4c3335468931bd70c439cb7ffaa56bd515693261757e23d40c656111fe785a",
+      "commit": "323daa75c8eaf8f426b4501c96db9ede7f90468b",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "framework-20261223/checks/SlowActs.lean",
+      "receipt_count": 3,
+      "replay": {
+        "compiler_options": [
+          "-DmaxRecDepth=65536",
+          "-DmaxHeartbeats=20000000"
+        ],
+        "imports": [
+          "Mathlib.Analysis.InnerProductSpace.Basic",
+          "Mathlib.Tactic"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [
+          {
+            "end": 34,
+            "lines": [
+              "  have e : 2 * (1 - P2 / (2 * N ^ 2)) * (T * N) = 2 * N * T - T * (P2 / N) := by field_simp <;> ring\n"
+            ],
+            "start": 33
+          }
+        ],
+        "proofs": [
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "SlowActs.link_takes"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "SlowActs.at_most_half"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "SlowActs.slower_more_acts"
+          }
+        ],
+        "run_blob": "d73b977c8ab2185811968d0b9c2d37cbf8cd78e9",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "SlowActs.at_most_half": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "SlowActs.link_takes": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "SlowActs.slower_more_acts": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "blob": "e6eb700d102bf9478d299919ecff896133c131af",
+        "verified": [
+          "SlowActs.at_most_half",
+          "SlowActs.link_takes",
+          "SlowActs.slower_more_acts"
+        ]
+      }
+    },
+    {
+      "best": "proof-port",
+      "blob": "ee9bfcb2a80759e599cf034b4c24ff3f53854cc7",
+      "body_sha256": "10b3a643038d026039a020a3d309a679a059cc56a24f233bac5c0e0448be198a",
+      "commit": "3ef4b16f6ce01004902e949099aeef7d6a3a3c00",
+      "imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "4-outside-problems/20261222-repo-obelisk-research-20261220/frontier-second-pass-20261220/work/lean/Original111/MomentumZeroMatrix.lean",
+      "receipt_count": 5,
+      "replay": {
+        "imports": [
+          "Mathlib"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [
+          {
+            "end": 3,
+            "lines": [
+              "import Mathlib\n",
+              "\n",
+              "\n",
+              "\n"
+            ],
+            "start": 0
+          },
+          {
+            "end": 43,
+            "lines": [
+              "  have hs : Real.sqrt 2 ≠ 0 := by positivity\n",
+              "  have hc : (Real.sqrt 2)⁻¹ * Real.sqrt 2 = 1 := inv_mul_cancel₀ hs\n",
+              "  have hp : Pplus = !![(1 : ℝ), 0; 0, 0] := by\n",
+              "    ext i j\n",
+              "    fin_cases i <;> fin_cases j <;>\n",
+              "      norm_num [Pplus, D, Matrix.one_apply, Matrix.smul_apply, smul_eq_mul, hc]\n",
+              "  have hm : Pminus = !![(0 : ℝ), 0; 0, 1] := by\n",
+              "    ext i j\n",
+              "    fin_cases i <;> fin_cases j <;>\n",
+              "      norm_num [Pminus, D, Matrix.one_apply, Matrix.smul_apply, smul_eq_mul, hc]\n",
+              "  rw [hp, hm]\n",
+              "  refine ⟨?_, ?_, ?_, ?_⟩ <;>\n",
+              "    ext i j <;> fin_cases i <;> fin_cases j <;>\n",
+              "      norm_num [Matrix.mul_apply, Matrix.add_apply, Matrix.one_apply, Fin.sum_univ_two]\n"
+            ],
+            "start": 24
+          }
+        ],
+        "proofs": [
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "MomentumZero.D",
+              "MomentumZero.D._proof_1",
+              "MomentumZero.Pminus",
+              "MomentumZero.Pplus"
+            ],
+            "name": "MomentumZero.idempotents",
+            "type_sha256": "616e3dbe3e3ccc10d4dcf72b183a7fc12f0329b4bc3b30bfa2c64fd082b2918a"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "MomentumZero.D",
+              "MomentumZero.D._proof_1"
+            ],
+            "name": "MomentumZero.D.eq_1",
+            "type_sha256": "07910bb1541bd7df828e7fdfa8777741db53da56603f6f8ed263006b5afd402c"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "MomentumZero.D",
+              "MomentumZero.D._proof_1",
+              "MomentumZero.Pplus"
+            ],
+            "name": "MomentumZero.Pplus.eq_1",
+            "type_sha256": "3c21e43656fd7839fe7d4d0a904d0f10b325eab4ee3e5e51538aa0f49cf2f12b"
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "local_dependencies": [],
+            "name": "MomentumZero.D._proof_1",
+            "type_sha256": "845778214b1033fca0d40ebcb35356580168e116310fe0374622002b0c7d5292"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "local_dependencies": [
+              "MomentumZero.D",
+              "MomentumZero.D._proof_1",
+              "MomentumZero.Pminus"
+            ],
+            "name": "MomentumZero.Pminus.eq_1",
+            "type_sha256": "7eddfb0b54b8b06de4a54b0e9974356532bfdd9e3a117bdb7f0d87068cc71197"
+          }
+        ],
+        "run_blob": "58a2820f272cc70fbd035e4e4f5efc1f224fd1c1",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "MomentumZero.D.eq_1": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "MomentumZero.Pminus.eq_1": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "MomentumZero.Pplus.eq_1": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "MomentumZero.idempotents": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "blob": "ee9bfcb2a80759e599cf034b4c24ff3f53854cc7",
+        "verified": [
+          "MomentumZero.D.eq_1",
+          "MomentumZero.Pminus.eq_1",
+          "MomentumZero.Pplus.eq_1",
+          "MomentumZero.idempotents"
+        ]
+      }
+    },
+    {
+      "best": "unresolved",
+      "blob": "f07d5047964fd4767305f2f06c3112f0de6b92b1",
+      "body_sha256": "0ce7103183a543be2cba6cb6c3beaa619319c99c44da3809687b54edf7a453f2",
+      "commit": "e38383773b2e947f51f39a021eb8670d77d659ea",
+      "imports": [
+        "Mathlib.Analysis.PSeries",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "checkpoint-pusey-20270102/files/work/ground/s92/OutsideClock.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "f511aa9b987a83216a9445e9c44b4b8909ce627c",
+      "body_sha256": "96c50b2802d3fe494c5ca17d1c5115236e13ba6cd0c1f701fe3d63f95eb94598",
+      "commit": "84c4ab87547cac02a1a7a24091554ebeff765129",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Ring",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Ring"
+      ],
+      "path": "framework-20261223/checks/NeitherSign.lean"
+    },
+    {
+      "best": "unresolved",
+      "blob": "f75c318d30dd696bdd817594da2a207dc5f2e9eb",
+      "body_sha256": "e7bef9ba8b20001dc9bf44426c0d89d7f5cf3f9d82f6a4cb235d4b03d574e280",
+      "commit": "7bfff27d355f8274f1f56d2112156707adb3456b",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Algebra.Group.Subgroup.Basic",
+        "Mathlib.GroupTheory.Perm.Basic",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.GroupTheory.OrderOfElement",
+        "Mathlib.Topology.Instances.Real",
+        "Mathlib.Tactic"
+      ],
+      "original_audit": "direct-import-absent",
+      "original_missing_imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset",
+        "Mathlib.Topology.Instances.Real"
+      ],
+      "path": "framework-20261223/checks/Evenly.lean"
+    },
+    {
+      "best": "original",
+      "blob": "fe6ca63b21043f0053cfa43bd79628119439bce4",
+      "body_sha256": "2e9f1ce12aa81fa4887f5209caf5cdd53adeff55bd8c9887a59e2318b53f95ee",
+      "commit": "2ad8266ea77a57584abee78dadb137999a85e8c9",
+      "imports": [
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Algebra.Group.Basic"
+      ],
+      "original_audit": "direct-import-present",
+      "original_missing_imports": [],
+      "path": "new/entropy-geometric-frontier-20261228/sweep/rank/Lift.lean",
+      "receipt_count": 13,
+      "replay": {
+        "compiler_options": [
+          "-DmaxRecDepth=65536",
+          "-DmaxHeartbeats=20000000"
+        ],
+        "imports": [
+          "Mathlib.Algebra.Group.Basic",
+          "Mathlib.Data.Fintype.BigOperators",
+          "Mathlib.Data.Fintype.Card"
+        ],
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "patch": [],
+        "proofs": [
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "PacketLift.Menu.commutes"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "PacketLift.Menu.braids"
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "PacketLift.Menu.active"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "PacketLift.Menu.at_idle"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "PacketLift.Menu.signal"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "PacketLift.Menu.idle_fixed"
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "PacketLift.Menu.over_end"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "PacketLift.Menu.preserve"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "PacketLift.Menu.closed"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "PacketLift.Menu.endpoints"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "PacketLift.Menu.radical"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "PacketLift.Menu.rigid"
+          },
+          {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "name": "PacketLift.Menu.outside"
+          }
+        ],
+        "run_blob": "fe6ca63b21043f0053cfa43bd79628119439bce4",
+        "version": "4.36.0"
+      },
+      "standalone": {
+        "axiom_reports": {
+          "PacketLift.Menu.active": [
+            "propext"
+          ],
+          "PacketLift.Menu.at_idle": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "PacketLift.Menu.braids": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "PacketLift.Menu.closed": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "PacketLift.Menu.commutes": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "PacketLift.Menu.endpoints": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "PacketLift.Menu.idle_fixed": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "PacketLift.Menu.outside": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "PacketLift.Menu.over_end": [
+            "propext"
+          ],
+          "PacketLift.Menu.preserve": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "PacketLift.Menu.radical": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "PacketLift.Menu.rigid": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "PacketLift.Menu.signal": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "blob": "fe6ca63b21043f0053cfa43bd79628119439bce4",
+        "verified": [
+          "PacketLift.Menu.active",
+          "PacketLift.Menu.at_idle",
+          "PacketLift.Menu.braids",
+          "PacketLift.Menu.closed",
+          "PacketLift.Menu.commutes",
+          "PacketLift.Menu.endpoints",
+          "PacketLift.Menu.idle_fixed",
+          "PacketLift.Menu.outside",
+          "PacketLift.Menu.over_end",
+          "PacketLift.Menu.preserve",
+          "PacketLift.Menu.radical",
+          "PacketLift.Menu.rigid",
+          "PacketLift.Menu.signal"
+        ]
+      }
+    }
+  ],
+  "source_provenance": "Public Git paths pinned by commit with blob IDs and original body digests."
+}

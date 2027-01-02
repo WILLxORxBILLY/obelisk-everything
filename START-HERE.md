@@ -1,6 +1,6 @@
 # Start here
 
-1. **Run the native example.** Follow the [boot guide](canonical/BOOT.md), then open the [four-case input](canonical/fixture/closure.obl) and its [worked derivation](canonical/ATLAS.md#four-cases). Identify the two cases that collide and the extra reading that separates them.
+1. **Run the native example.** Follow the [boot guide](canonical/BOOT.md), then open the [guarded return](canonical/DELIVERY.md), the [four-case input](canonical/fixture/closure.obl) and its [worked derivation](canonical/ATLAS.md#four-cases). Identify the two cases that collide and the extra reading that separates them.
 2. **Follow the result you need.** Pick a route below. The registry gives each result's hypotheses, dependencies, evidence status and pinned source. Check scope before transferring the result to a different model.
 3. **Resume work from evidence.** Read [AGENTS.md](AGENTS.md), open the exact source version from the registry, and run the relevant [replay](canonical/REPLAY.md). Use the [audit](canonical/AUDIT.md) to locate the latest reviewed cut and gaps.
 

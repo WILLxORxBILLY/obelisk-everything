@@ -87,6 +87,7 @@ def smoke():
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(ROOT / "canonical/tools"))
     import replay
+    import guarded
 
     with tempfile.TemporaryDirectory(prefix="obelisk-bootstrap-") as directory:
         replay.WORK = Path(directory)
@@ -96,7 +97,8 @@ def smoke():
         os.environ["CARGO_TARGET_DIR"] = str(target)
         replay.build()
         replay.fixture()
-    print("PASS native bootstrap. Five archived results and nine reversal controls.")
+        guarded.check()
+    print("PASS native bootstrap. Five archived results, nine closure reversals and eight delivery reversals.")
 
 
 def main():

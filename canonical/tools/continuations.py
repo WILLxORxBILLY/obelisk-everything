@@ -48,7 +48,10 @@ def sample_tables():
             if (Path(tmp)/'replay.csv').read_bytes() != expected:
                 raise ValueError('Different numeric table '+name)
             print('PASS', name, 'exact CSV bytes')
-    for name in ('core-xcix-replay', 'core-c-replay'):
+    for name in ('core-xcix-replay', 'core-c-replay', 'core-cii-replay', 'core-ciii-replay',
+                 'core-civ-arf/replay', 'core-cv-replay', 'core-cvi-replay', 'core-cvii-robust/replay',
+                 'core-cviii-inventory/replay', 'core-cix-symtft/replay',
+                 'core-cx-original-sandwich/replay'):
         with tempfile.TemporaryDirectory() as tmp:
             program = git('cat-file', 'blob', pins[name+'.py']['blob'])
             expected = git('cat-file', 'blob', pins[name+'.txt']['blob'])

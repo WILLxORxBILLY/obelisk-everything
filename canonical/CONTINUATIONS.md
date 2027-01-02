@@ -105,3 +105,27 @@ The two versions of Indicial.lean illustrate a related proof issue. The historic
 ## Which scalar geometry did a sweep choose?
 
 [Core CI and its relative supplement](SCALAR.md) connect the [sweep equation](registry/THEOREMS.md#n61) to [the conjugacy classification](registry/THEOREMS.md#c101). An order-three sweep selects one orientation. Forgetting its direction pairs it with its inverse. With one orientation fixed, the relative position of another can still vary. The quaternionic actions are on binary grades. An implementation on a physical memory would need additional evidence about the state and the receiving path.
+
+## Can two words have the same binary action and different integral signs?
+
+[Core CII and CIII](HURWITZ.md) trace the choice of a signed integer representation and the index that distinguishes the two lifts. The same review gives a five-query adaptive strategy for the Arf invariant, the two-turn obstruction for one complex deletion, the eight-rotation exclusion and the [34-contact controller](HURWITZ.md#causal-reuse). Each price depends on its own interface.
+
+## What do the latest results certify?
+
+Follow [Arf acquisition and the carrier test](HURWITZ.md#from-exact-rows-to-a-dimension-test) through [CVII](registry/THEOREMS.md#c107). [CVIII](registry/THEOREMS.md#c108) counts alternative inventories after rank saturation. The [receiver comparison](DELIVERY.md#does-the-meter-watch-the-same-path) separates this price from actual event counts, integral signs and the path observed by a meter.
+
+## When does a reversible turn give noninvertible fusion?
+
+[Core CIX](registry/THEOREMS.md#c109) uses a split quadratic sign on the native binary grades. A boundary is a maximal totally singular subspace L. Its comparison record identifies x and y exactly when x+y lies in L, because L equals its orthogonal complement. In the pointed complex category with the given sign braiding and trivial associator, those same cosets label simple boundary modules.
+
+Hold the resident fixed while moving the panel from L to M. The records must agree on the intersection. For intersection codimension d in either panel, each shared record gives an all-ones block of side 2^d. Divide the relation matrix by √(2^d). Its transpose times itself sums the translations that leave the shared record unchanged. One charged move loses one comparison bit and gives identity plus the bit shift. Moving the resident with the panel preserves all comparisons and gives a bijection. This choice of operation is essential to the [fusion rule](registry/THEOREMS.md#g44).
+
+The [binary replay](registry/THEOREMS.md#g45) checked 270 boundaries, 32,400 actions and 72,900 ordered distances per chart, and the label composition at each depth. It verifies the discrete calculation. The categorical interpretation requires the pointed boundary construction. The [continuous port problem](registry/THEOREMS.md#g46) is open. Neither the higher C76 twist nor actual source incidence follows from the return multiplicities.
+
+## Which part of the original junction lifts?
+
+[CX](registry/THEOREMS.md#c110) uses the two V6 spin codes of order 16. Their sum S has 32 elements and their intersection K has eight. On S the two pairings with 0202 and 0011 are even. Halving them gives binary coordinates f₁ and f₂ with kernel K. The common element 1313 has spin 2, so raw spin cannot be a function of those coordinates. The character q/2 + f₁f₂ removes this dependence and makes the two boundary axes neutral. The corrected charge is f₁f₂.
+
+The resulting turn exchanges the two axes on the quotient. A full exchange would preserve the number of elements killed by doubling, but the codes have eight and four. The [explicit realization](registry/THEOREMS.md#g47) uses a two-state junction with four spectator labels. The [geometry twins](registry/THEOREMS.md#g48) show why this calculation alone cannot force a continuous cone. Supplying coordinate bits makes membership testable on the sample.
+
+Two restrictions matter for resource bounds. The [seven-call exclusion](registry/THEOREMS.md#j57) depends on the six physical operations used to reach the stationary hidden-qubit input. It raises that prefix to fourteen calls while the general interval remains 12–34. [Integration 39](registry/THEOREMS.md#m101) excludes four asymmetric slices. Unequal legs cannot be interchanged. Applying a slice to a larger sender requires restricting its message at the same time.
