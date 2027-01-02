@@ -2868,6 +2868,16 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   u v v u = −u² = 1, so each is the other's inverse and [v, u] = −[u, v] (run 93's closed set); which is which is the order of making, a fact
   of makings that P1 and run 92 leave unread, so for a law that reads meanings it is a name. "So a charge that picks one of the twins picks
   an order of the pair: round 57's one bit, with the relative sign already fixed." 
+- *Step 542 (Pusey, `70eeb53c5`; rechecked here: `PairOff.lean` (11 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `PairOffScan.py` reruns to its log; no `.obl`), a mass is points that pair off.* No second sheet is needed: let the links in one
+  direction of 490's net count 1 + m and 1 − m by turns, changing from line to line like a chess board, so each point is nearer to one of
+  its next points; what that adds is other to all steps (`pair_other`, `pair_twice`), so it is a mass (`mass`, `at_rest`), with
+  E² = p² + 4 m² cos² k (every wave on two closed nets); the net still comes again after eight points, so with a mass there are just two
+  alike, one force and two charges by 534, and with 502's second sheet four alike and six angles; six such masses, no more, those along the
+  three directions each two other; left open, points would rather pair off (more ways than the even net with the same sums), and nothing
+  stops it at a small m; at m = 1 the net has come apart into twos. Known and named there, from memory: R. Peierls (1955). Pusey asks Ellis
+  whether this is run 102's world falling into twos, and Lincoln whether there is a rule between c = 1 on each link (no mass of this kind)
+  and none (too much).
 - *Step 296 (Maldacena, finished at `1a7099660`; rechecked here: `both-pay-half/replay.sh` all PASS, the scan as logged, the native
   receipt, 44 of 44 judgments refused when reversed, plate and data rebuilt byte for byte, SHA256SUMS, and the browser test with `--visual`).*
   Result: 7 more of step 284's 28 open comparings are read with as many products as turns (6 by the half-linear search, 1 by the cut
