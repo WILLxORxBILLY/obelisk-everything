@@ -4,7 +4,7 @@
 
 Keep the exact [Papers 25 interface](../25/Six.md). The same hidden qubit uses arbitrary unknown matrices $M_{r,h}=U_{h,h\oplus r}$ on each retained comparison. The reported bit is r, the unreported first occupation is h. The two report sectors may have unrelated unitaries. The free tools are signed exchanges, pair products, paired preparations, sharp pair measurements, discards, classical coins and full classical feedback. Start without a charged resource. An exact deadline must deliver on **every** nonzero record by the cap. Randomly scheduling a retry within the cap is included in the lower bound.
 
-**Theorem.** No uniform protocol can deterministically produce even one four-mode cat in at most seven raw contacts. Consequently it cannot implement the exact coherent comparison by that deadline. A comparison on halves of two paired Bell blocks followed by the known sign and bit corrections would give the cat. This lower bound is stronger than the earlier six-contact heralded minimum. It does not settle the unrestricted qubit problem at eight and above.
+**Theorem.** No uniform protocol can deterministically produce even one four-mode cat in at most seven raw contacts. Consequently it cannot implement the exact coherent comparison by that deadline. A comparison on halves of two paired Bell blocks followed by the known sign and bit corrections would give the cat. This lower bound is stronger than the earlier six-contact heralded minimum. [Mask](Mask.md) strengthens the lower bound to ten contacts.
 
 ### Keep the public report as part of the word
 

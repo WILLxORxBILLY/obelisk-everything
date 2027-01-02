@@ -22,7 +22,7 @@ This includes every device in which updates depend only on the first bit, in par
 
 ### The actual Obelisk reduction
 
-Prepare three packets on the same memory, giving sign variables $(a,b),(c,d),(e,f)$, with minus encoded as one. The constraint support consists of exactly the 27 Boolean strings allowed by $ab=cd=ef=0$, possibly with some amplitudes zero. A forbidden pair contributes the zero **operator**, so the argument holds in any temporal product even with correlated memory. Use only two kinds of queries:
+Prepare three packets on the same memory, giving sign variables $(a,b),(c,d),(e,f)$, with minus encoded as one. There are 27 Boolean strings allowed by $ab=cd=ef=0$, possibly with some amplitudes zero. A forbidden pair contributes the zero **operator**, so the argument holds in any temporal product even with correlated memory. Use only two kinds of queries:
 
 * Read a sign, consuming it. Measure the two pair signs on the four left endpoints and take the signed product as in 25.
 * Compare two signs, learning their otherness. Retain the first sign on a fresh set of four paired modes, consuming the other. Both outcomes work, as proved below.
@@ -76,4 +76,4 @@ A two-mode probe encodes y as the coherent pair $(|0,r\rangle+|1,1\oplus r\rangl
 
 ## 4. Next obligation
 
-Can the sector condition be eliminated by another joint schedule with an arbitrary finite contact cap? The seven-slot obstruction in [Deadline](Deadline.md) and the unlimited-length sign-game obstruction above leave that question open for the general qubit instrument. [Boundary](Boundary.md) gives an independent obstruction to mistaking an observed finite transcript for proof of physical closure.
+Can the sector condition be eliminated by another joint schedule with an arbitrary finite contact cap? The nine-slot obstruction in [Mask](Mask.md) and the [arbitrary suffix obstruction](Split.md) leave that question open for the general qubit instrument. [Boundary](Boundary.md) gives an independent obstruction to mistaking an observed finite transcript for proof of physical closure.
