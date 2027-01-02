@@ -1,0 +1,57 @@
+model Duo { port [x1,x2,x4,x8] compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]] }
+g0 = other(x1,x1)
+t0 = turn(x1,g0)
+g1 = x1
+t1 = turn(x1,g1)
+g2 = x2
+t2 = turn(x1,g2)
+g3 = other(x1,x2)
+t3 = turn(x1,g3)
+g4 = x4
+t4 = turn(x1,g4)
+g5 = other(x1,x4)
+t5 = turn(x1,g5)
+g6 = other(x2,x4)
+t6 = turn(x1,g6)
+g7 = other(other(x1,x2),x4)
+t7 = turn(x1,g7)
+g8 = x8
+t8 = turn(x1,g8)
+g9 = other(x1,x8)
+t9 = turn(x1,g9)
+g10 = other(x2,x8)
+t10 = turn(x1,g10)
+g11 = other(other(x1,x2),x8)
+t11 = turn(x1,g11)
+g12 = other(x4,x8)
+t12 = turn(x1,g12)
+g13 = other(other(x1,x4),x8)
+t13 = turn(x1,g13)
+g14 = other(other(x2,x4),x8)
+t14 = turn(x1,g14)
+g15 = other(other(other(x1,x2),x4),x8)
+t15 = turn(x1,g15)
+read p = [compare(g2,g0),compare(g2,g1),compare(g2,g2),compare(g2,g3),compare(g2,g4),compare(g2,g5),compare(g2,g6),compare(g2,g7),compare(g2,g8),compare(g2,g9),compare(g2,g10),compare(g2,g11),compare(g2,g12),compare(g2,g13),compare(g2,g14),compare(g2,g15)]
+read post = [compare(g2,t0),compare(g2,t1),compare(g2,t2),compare(g2,t3),compare(g2,t4),compare(g2,t5),compare(g2,t6),compare(g2,t7),compare(g2,t8),compare(g2,t9),compare(g2,t10),compare(g2,t11),compare(g2,t12),compare(g2,t13),compare(g2,t14),compare(g2,t15)]
+read hot = [compare(g1,g0),compare(g1,g1),compare(g1,g2),compare(g1,g3),compare(g1,g4),compare(g1,g5),compare(g1,g6),compare(g1,g7),compare(g1,g8),compare(g1,g9),compare(g1,g10),compare(g1,g11),compare(g1,g12),compare(g1,g13),compare(g1,g14),compare(g1,g15)]
+read w = other(p,post)
+read q0 = [compare(g4,g0),compare(g4,g1),compare(g4,g2),compare(g4,g3),compare(g4,g4),compare(g4,g5),compare(g4,g6),compare(g4,g7),compare(g4,g8),compare(g4,g9),compare(g4,g10),compare(g4,g11),compare(g4,g12),compare(g4,g13),compare(g4,g14),compare(g4,g15)]
+read wi = change(w,q0)
+read wo = other(w,wi)
+read q1 = [compare(g8,g0),compare(g8,g1),compare(g8,g2),compare(g8,g3),compare(g8,g4),compare(g8,g5),compare(g8,g6),compare(g8,g7),compare(g8,g8),compare(g8,g9),compare(g8,g10),compare(g8,g11),compare(g8,g12),compare(g8,g13),compare(g8,g14),compare(g8,g15)]
+read woi = change(wo,q1)
+read woo = other(wo,woi)
+read wii = change(wi,q1)
+read wio = other(wi,wii)
+read wooi = change(woo,p)
+read wooo = other(woo,wooi)
+read woii = change(woi,p)
+read woio = other(woi,woii)
+read wioi = change(wio,p)
+read wioo = other(wio,wioi)
+read wiii = change(wii,p)
+read wiio = other(wii,wiii)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(w,hot),0)
+refute covers([w],wooo)
+refute covers([woo],wooo)
+prove covers([woo,p],wooo)

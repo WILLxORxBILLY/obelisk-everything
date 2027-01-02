@@ -1,0 +1,19 @@
+model Plane { port [x1,x2] compare = [[0, 1], [1, 0]] }
+g0 = other(x1,x1)
+t0 = turn(x1,g0)
+g1 = x1
+t1 = turn(x1,g1)
+g2 = x2
+t2 = turn(x1,g2)
+g3 = other(x1,x2)
+t3 = turn(x1,g3)
+read p = [compare(g2,g0),compare(g2,g1),compare(g2,g2),compare(g2,g3)]
+read post = [compare(g2,t0),compare(g2,t1),compare(g2,t2),compare(g2,t3)]
+read hot = [compare(g1,g0),compare(g1,g1),compare(g1,g2),compare(g1,g3)]
+read w = other(p,post)
+read wi = change(w,p)
+read wo = other(w,wi)
+prove force([0,0,0,0],0,other(w,hot),0)
+refute covers([w],wo)
+refute covers([w],wo)
+prove covers([w,p],wo)

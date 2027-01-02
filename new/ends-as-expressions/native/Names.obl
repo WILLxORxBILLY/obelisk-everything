@@ -1,0 +1,11 @@
+model Names { port [a,b,c] compare = [[0,1,0],[1,0,1],[0,1,0]] }
+h = other(a,b)
+read A = [compare(a,a),compare(a,b),compare(a,c)]
+read B = [compare(b,a),compare(b,b),compare(b,c)]
+read C = [compare(c,a),compare(c,b),compare(c,c)]
+read H = [compare(h,a),compare(h,b),compare(h,c)]
+read ask = [compare(a,h),compare(b,h),compare(c,h)]
+prove force([0,0,0],0,other(A,C),0)
+prove force([0,0,0],0,other(H,ask),0)
+refute covers([A,B,C,H],[1,0,0])
+prove covers([A,B,C,H],[1,0,1])
