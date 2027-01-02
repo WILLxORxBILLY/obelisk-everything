@@ -323,4 +323,14 @@ pairs_ok = all(common6(w, v) is not None for w in range(1, 256) for v in range(1
 report("C3: every two distinct nonzero grades of J8 lie in a common nondegenerate rank-6 subspace (all 64,770 ordered pairs, by the construction: if B(w, v) = 0, partners y, y' with B(w, y) = B(v, y') = 1, B(v, y) = B(w, y') = 0, B(y, y') = 0 after y' + w, then a hyperbolic pair in the orthogonal complement); the same construction works in any nondegenerate chart of rank >= 6. With C1 at rank 6, the real turns of that subspace carry w to v, so at every rank >= 6 one odd word reaches every odd word", pairs_ok)
 report("C4: THEOREM (the count boundary). On a nondegenerate chart, let (a + b w)/sqrt(a^2 + b^2) act on the register, for integer counts a, b and an odd word w. If ab = 0 or |a| = |b| it has finite order; |a| = |b| is the native real turn (Clifford), and the real turns together stay finite and classical (A, B). If ab != 0 and |a| != |b|, it is exp(theta w) with theta/pi irrational, so its closure is the whole circle exp(t w) (A). At rank >= 6, one such sum on a single odd word, with the native real turns, generates a dense subgroup of exactly SO(2^m) (Arf 0) or USp(2^m) (Arf 1): the Lie algebra holds every odd word (C1, C3), and their span is Lie(Aut(Theta)) (C2, native_charts.py M14). At rank 4 the same holds for Arf 1, and for Arf 0 it needs one such sum in each of the two orbits. With an odd silent charge the group is U(2^m) on its sector",
        lemA and B_ok and orb_ok and C2 and pairs_ok)
+# ================= D. cross-check with the quaternionic-descent lane =================
+# QUATERNIONIC-FOUNDATIONS-20270102.md (branch frontier/quaternionic-descent, commit 93fe36cb) splits J8 under the declared
+# charge as A + C with "A basis masks (1,2,6,33); C basis masks (9,18,97,134)" and lists A's nonzero even grades as 6, 33, 38, 37, 36.
+S8d = structures(J8r, 8)[255]
+A_ = span_([1, 2, 6, 33]); C_ = span_([9, 18, 97, 134])
+orthAC = all(T8[a][c] == 0 for a in A_ for c in C_) and len({a ^ c for a in A_ for c in C_}) == 256 and nondeg([1, 2, 6, 33]) and nondeg([9, 18, 97, 134])
+def arf_set(S_): return 0 if sum((-1) ** S8d[v] for v in S_) > 0 else 1
+evenA = sorted(v for v in A_ if v and S8d[v] == 0)
+report("D: cross-check with the quaternionic-descent lane: its blocks A = span(1, 2, 6, 33) and C = span(9, 18, 97, 134) are orthogonal, nondegenerate and fill J8; under the declared charge each has Arf 1 (a quaternionic cell, USp type) while J8 has Arf 0 (real, SO type), because Arf invariants add (1 + 1 = 0), as H (x) H is the real algebra M_4(R); A's nonzero even grades are 6, 33, 36, 37, 38, as that lane lists",
+       orthAC and arf_set(A_) == 1 and arf_set(C_) == 1 and arf_set(range(256)) == 0 and evenA == [6, 33, 36, 37, 38])
 print("PASS" if ok_all else "FAIL")
