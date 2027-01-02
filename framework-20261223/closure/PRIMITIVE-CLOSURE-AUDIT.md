@@ -876,7 +876,11 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   `both_stay`); "s(v) = p(v) over the sum" is the case where the part hangs on the actor alone. Without exchange any parts
   will do (`Shared.no_exchange`, Lincoln's rule B, credited). So shares are consistent with acts that push, and "a made thing
   keeps its maker's way" need not be supplied; supplied in its place: one gets what the other gives (steps 230 to 262), and
-  a thing also meets itself. Open between shares and weight on lines: the cloud.
+  a thing also meets itself. Open between shares and weight on lines: the cloud. Pusey's reading on way two (not proved):
+  under "all of it" siblings [y, x1] and [y, x2] meet and act on each other, so branches do not keep apart by themselves;
+  a rule that siblings do not act reads how a thing was made, which decision 4 shuts out. So way two would cost decision 4
+  where siblings meet, and way three a name or a coin; where siblings never meet, way two is free. Next for Pusey, after
+  Lincoln's view: can the law itself keep siblings from meeting?
 - *Open:* why four directions (run 89 squeezed it for a start of links; run 90 shows our start is not one, so four is the
   least number in which lengths tell something of their own, not forced; step 378: 10 = 10 marks four and does not force
   it); what a mass is (step 374, landed); the strength, as above; what makes the first pair silent (Ellis, next).
