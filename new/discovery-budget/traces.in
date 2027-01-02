@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk • Sixth-turn evidence</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f7f5;color:#112e42;font:16px/1.5 system-ui;margin:auto;max-width:1020px;padding:3%}h1{font-size:clamp(26px,5vw,48px);letter-spacing:-.04em;line-height:1.1;margin:14px 0}small,.light{color:#455f71}header{color:#00645e;font-weight:700;font-size:13px;letter-spacing:.16em}
+section{background:white;border:1px solid #d6e2e4;padding:22px;margin:20px 0}nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+label{display:block;font-weight:600}select,button{font:inherit;background:white;color:#123749;border:1px solid #7d989d;padding:7px 12px;border-radius:6px}button{cursor:pointer}button:hover{background:#dfeff0}select{max-width:100%}h2{font-size:22px;margin:10px 0}
+#rail{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:15px 0}.step{border-radius:3px;border:none;background:#edf2f4;display:flex;flex-direction:column;padding:8px 0;align-items:center}b{font-weight:650}.hit{background:#c0e7e0;color:#094d46}.turn{color:white;background:#2a587c}.step.last{background:#ad411c;color:white}.turn:hover{background:#28628c}.step[aria-pressed=true]{outline:3px solid #111f2a;outline-offset:-2px}.step span{font-size:12px}.note{border-left:4px solid #008271;padding-left:14px}#detail{padding:14px;background:#f2f5f5}#caption{font-size:16px;color:#455f71}footer{font-size:14px;color:#455f71}@media(max-width:600px){#rail{grid-template-columns:repeat(6,1fr)}section{padding:12px}}
+</style>
+<header>OBELISK   /   JOINT EXPENDITURE</header>
+<h1>When is a sixth turn worth taking?</h1>
+<p>Explore one signed example per support branch. All 389 examples fit the 24-operation limit. The sixth turn occurs on 1.1263% of warm trials after weighting each starting frame by its long-run frequency.</p>
+<section>
+<nav><select aria-label="Reason" id="reason"><option value="">All branches</option><option>Sign dispute</option><option>Required transfer</option><option>Chosen exit</option></select>
+<button id="prev" aria-label="Previous branch">←</button><select aria-label="Branch" id="list"></select><button id="next" aria-label="Next branch">→</button></nav>
+<p id="caption"></p><h2 id="head"></h2><p id="why" class="note"></p>
+<div id="rail"></div>
+<div id="detail" aria-live="polite"></div>
+<p class="light">Select a tick to inspect it. R denotes a reading and T denotes a turn. Gray readings are absent. Green readings carry a sign. The orange tile is turn six.</p>
+</section>
+<footer>Warm template representatives in sorted positive orientation. Physical orientation can change raw signs, with correction by the signed controller. Each support represents 16 signed states. Counts in this viewer are unweighted. “Required transfer” means that the fifth chart cannot expose all supports in three turns on a new trial. “Chosen exit” has no corresponding necessity proof.</footer>
+<script>
+const records=@DATA@;
+const el=id=>document.getElementById(id);
+function show(){
+ const [f,a,b,reason,end,ticks]=records[+el('list').value];
+ el('caption').textContent='Starting frame '+f+'   ·   State '+a+'   ·   Exit frame '+end;
+ el('head').textContent=(ticks.length-6)+' reads + 6 turns = '+ticks.length+' operations';
+ el('why').textContent=b!=null?'State '+b+' agrees with state '+a+' on every earlier reading and every reader available before the sixth turn. A sign is still missing.':reason==='Required transfer'?'The object can be identified. The current frame cannot meet the next trial’s deadline.':'The object can be identified. The controller moves to its chosen family of frames.';
+ const rail=el('rail');rail.replaceChildren();let turns=0,last=0;
+ ticks.forEach(([op,k,x,s,y],i)=>{
+   const m=op==='Turn',button=document.createElement('button');
+   if(m)turns++;const sixth=m&&turns===6;if(sixth)last=i;
+   button.className='step '+(m?(sixth?'turn last':'turn'):y!==1?'hit':'');
+   button.innerHTML='<span>'+(i+1)+'</span><b>'+(m?'T'+turns:y===1?'R·':y===0?'R−':'R+')+'</b>';
+   button.onclick=()=>{for(const child of rail.children)child.setAttribute('aria-pressed',String(child===button));
+     el('detail').textContent='Tick '+(i+1)+'   ·   '+(m?'Actor '+k+' turns all slots by grade '+x:'Slot '+k+' reads grade '+x+'   ·   Reference '+(s?'negative':'positive')+'   ·   Raw response '+['negative','absent','positive'][y])+'   ·   '+(23-i)+' operations left';};
+   rail.appendChild(button);
+ });
+ rail.children[last].click();
+}
+function filter(){
+ const list=el('list');list.replaceChildren();
+ records.forEach(([f,a,b,t,e,r],i)=>{if(!el('reason').value||t===el('reason').value)list.add(new Option('Frame '+f+'  /  State '+a+'  /  '+r.length+' ticks',i));});
+ show();
+}
+for(const [id,delta] of [['next',1],['prev',-1]])el(id).onclick=()=>{const l=el('list');l.selectedIndex=(l.selectedIndex+delta+l.length)%l.length;show();};
+el('list').onchange=show;el('reason').onchange=filter;filter();
+</script></html>

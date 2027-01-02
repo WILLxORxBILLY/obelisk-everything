@@ -14,6 +14,7 @@ bash lower.sh 5 & lower=$!
 bash scan.sh
 cmp "$OUT/keep5" "$OUT/live.ids"
 bash exchange.sh 6
+bash ablation.sh "$src" & control=$!
 bash audit.sh "$src" 6
 python3 -B study.py >"$OUT/study.log"
 bash deploy.sh "$src" & deploy=$!
@@ -22,6 +23,11 @@ diff -qr native "$OUT/native"
 wait "$lower"
 bash formal.sh "$src"
 wait "$deploy"
+wait "$control"
+for f in fixed/*;do cmp "$f" "$OUT/$f";done
+python3 -B traces.py "$src"
+cmp traces.html "$OUT/traces.html"
+node test_traces.js "$OUT/traces.html"
 (cd "$OUT" && sha256sum -c images.sha256)
 for f in evidence/*;do cmp "$f" "$OUT/${f#evidence/}";done
 sha256sum --quiet -c SHA256SUMS
