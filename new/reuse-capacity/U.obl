@@ -1,0 +1,13 @@
+model CapacityU8 { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [230, 217, 185, 118, 110, 157, 155, 103] }
+read va = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read vb = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read vc = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read vd = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read different = other(va,vc)
+read first = other(one,change(va,vb))
+read second = other(one,change(vc,vd))
+read good = change(first,second)
+read selected = change(good,different)
+read chosen = other(vd,change(va,other(vb,vd)))
+prove force(selected,1,chosen,0)
