@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Step 308: what gives a fact a forth and a back</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#d6dbe4;--bg:#fbfbfd;--card:#fff}
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:24px;max-width:980px}
+h1{font-size:21px;margin:0 0 4px}h2{font-size:16px;margin:0 0 8px}p.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+button,input{font:inherit;font-size:14px;padding:4px 10px;margin:2px;border:1px solid var(--line);border-radius:6px;background:#fff}
+</style></head><body>
+<h1>Step 308: what gives a fact a forth and a back</h1>
+<p class="sub">Run 109's three directions need crossings counted in whole numbers. If each tie acts as a turn, a turn of order k counts crossings mod k, and the world closes. Only a turn that never comes back counts in whole numbers.</p>
+<div class="card"><h2>An act with counts u + v w</h2>u <input id="u" type="number" value="1" min="-6" max="6"> v <input id="v" type="number" value="2" min="-6" max="6">
+<p id="res"></p><p id="world"></p></div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function render(){const u=+$('u').value,v=+$('v').value,N=DATA.N;if(Math.abs(u)>N||Math.abs(v)>N){$('res').textContent='keep u and v from -6 to 6';return}
+ if(u===0&&v===0){$('res').textContent='no act';$('world').textContent='';return}
+ const o=DATA.grid[u+N][v+N];
+ $('res').innerHTML=o?`comes back after <b id="ord">${o}</b> turn${o>1?'s':''}`:`<b id="ord">never</b> comes back`;
+ $('world').innerHTML=o?`With every fact turning so, run 109's least pattern closes into <b id="size">${DATA.worlds[String(o)]}</b> records: no directions.`:`With every fact turning so, crossings count in whole numbers: run 109's net, <b id="size">without end</b>.`}
+$('u').oninput=render;$('v').oninput=render;render();
+</script></body></html>

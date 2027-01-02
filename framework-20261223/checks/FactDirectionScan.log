@@ -1,0 +1,4 @@
+OK A: of the 1680 acts with whole counts |u|, |v| <= 20, 160 come back within 48 turns, exactly those with u v = 0 or u = +-v, and each of them within 4 (FactDirection.back_in_four_iff). All others never came back
+OK B: orders of the register's own acts: left alone (1, 0): 1; done twice (0, 1): 2; as it always was (1, 1): 4. A round of m things, counts (1, m) (step 450), for m = 2, 3, 5: never back within 48 (round_never_back: never in four, so never)
+OK C: the least pattern, each fact its own turn: places {1: 4, 2: 32, 4: 256, 8: 2048} for turns of order 1, 2, 4, 8 (= 4 x k^3: finite, no directions); never back: [1, 3, 6, 12, 24, 35, 48, 69, 86] records at 0 to 8 facts, run 109's net. So run 109's whole numbers come exactly from ties that never come back: acts with unequal counts, which the register's own acts are not (step 288) and a round of two or more is (step 450)
+ALL OK
