@@ -1234,7 +1234,12 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   a² gives a as t², and the two do not fit. *Lincoln:* a lead, to try the same count in a start of places, where run 89
   found a past is a compact bush, so it may grow as the volume, power 3, nature's number (not run); and a caution, that a
   shared growth a(t) needs many readers' pasts to fit together, which is 406's agreement, not forced. Lincoln's wording: "for
-  one who reads; a shared growth needs their pasts to agree, which is supplied (406)".
+  one who reads; a shared growth needs their pasts to agree, which is supplied (406)". Pusey took both into 426.
+  *Pusey, step 430 (staged with 426, not pushed), Lincoln's lead run:* in a start of places in three directions without an
+  end, each place other to its 6 next ones, the start things of a past go as the distance to the power 2.2 (2.1 or 2.2 from
+  step to step from depth 6 on; about 1,970 at radius 18.7 at depth 11), against 1.9 to 2.0 for links with the same program.
+  So a past there is a loose bush, as run 89 has it: more than a way, far less than the volume, not 3. Neither start gives
+  nature's number. Open: the count for pasts that agree.
 - *Billy's word to Ellis, Jan 2: "Force the minus".* Ellis takes who sees plus or minus: four made things that cancel, asked
   together, with a product that no act may change, is the same for all rounds if acts carry each round into each other;
   plus has a table of answers, minus has none if an odd closed set of rounds holds each thing twice (Mermin's pentagram).
