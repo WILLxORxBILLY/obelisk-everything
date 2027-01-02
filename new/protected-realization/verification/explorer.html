@@ -1,0 +1,25 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>S4 · What can a receipt establish?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:810px;padding:4vw;color:#122e46;background:#f9faf7;font:17px/1.55 system-ui}h1{line-height:1.12;letter-spacing:-.035em;font-size:clamp(2rem,5vw,3rem)}strong,small,a{color:#006d67}section{padding:1em 1.3em;background:white;border:1px solid #c3d9da;border-radius:12px}button{padding:.65em .9em;color:inherit;border:1px solid #006d67;background:white;border-radius:6px;font:inherit;cursor:pointer;margin:.15em 0}button[aria-pressed=true]{background:#006d67;color:white}output{display:block;margin-top:1em;font-weight:bold}summary{cursor:pointer}details{margin:1em 0}
+</style>
+<small>LOGICAL EXAMPLE   /   NO EXPERIMENTAL RESULTS</small>
+<h1>Can a partial receipt settle the pilot?</h1>
+<p>In this arithmetic example, the first seven batches contribute 351 to F and 342 to G. Of the final 256 X outcomes, 49 known parities are odd and 206 are even. The last parity is undisclosed.</p>
+<section><strong>Last parity</strong><br>
+<button id=missing aria-pressed=true>Unknown</button>
+<button id=even aria-pressed=false>Even</button>
+<button id=odd aria-pressed=false>Odd</button>
+<output id=out aria-live=polite></output>
+<p>Limits are F ≤ 400 and G ≤ 391. Neither choice proves who ran the circuit or on which device.</p></section>
+<details><summary>Why entropy cannot decide</summary>
+<p>Assign the 255 known outcomes to 16 labels. Seven odd labels have counts 7, 7, 7, 7, 7, 7, 6 and seven even labels have 29, 29, 29, 29, 29, 29, 31. The other odd and even labels both have count one. Adding the final outcome to either of these last two labels gives the same multiset of counts.</p></details>
+<p><a href="HANDOFF.md">Proof and public source ledger</a> · <a href="observed.json">Public metadata only</a></p>
+<script>
+const sel=id=>document.getElementById(id)
+function show(k){
+document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.id===k?'true':'false'))
+sel('out').textContent=k==='missing'?'F = 400 or 401   ·   G = 391 or 392   ·   Both undetermined':k==='even'?'F = 400   ·   G = 391   ·   Both within limits':'F = 401   ·   G = 392   ·   Both outside limits'
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.id));show('missing')
+</script></html>
