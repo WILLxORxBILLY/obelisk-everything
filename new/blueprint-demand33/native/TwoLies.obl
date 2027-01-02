@@ -1,0 +1,8 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [22,41,73,134,97,146,148,104]
+}
+read same = [6160,6160]
+read wanted = [1,48]
+refute covers(same,wanted)
+prove force(same,6160,[1,0],"free")
