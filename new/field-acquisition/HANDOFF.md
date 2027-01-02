@@ -79,3 +79,27 @@ rejected mutation. The template scan for all ten-bit masks evaluates
   Giving a true norm answer access and constructing it by Boolean
   operations have separate costs. The 50-product result has its own
   pins and command-affine contract. No change to that bound or to Beal.
+
+## Update for the deterministic synthesis continuation
+
+Use [SYNTHESIS](SYNTHESIS.md) and [the new ledger](SYNTHESIS-SOURCES.md).
+The original height minima apply to **fixed** data. Do not replace the
+operator with a routed control in a raw-data comparison without accounting
+for it.
+
+* Blueprint can expose a fixed rank-r arithmetic sensor at a clean
+  boundary. On a full cube with f reliable pins and b private slots use
+  h=max(1,r−f−b). One independent parity then costs exactly 2^(h−1)
+  adaptive calls with the permitted translations and linear routing.
+  Complete reply synthesis uses the joint price in §3. The 231 live
+  keys are not a full cube. Their deficit law still uses actual pairs.
+* Reducibility can run the four-mode compiler in routed_compiler.py.
+  The returned decision procedure assumes stable readout, undo and
+  input access for pre-routing, or the separately priced common carrier.
+  A 528-bit recoded peak product and 1110-bit field coefficient buy
+  the historical static panel its small prime settings. Compare with
+  the 21-bit original input before claiming a saving.
+* obl research can import the controlled two-turn identity from §7.
+  Form the actors by named XORs, expose only the clean half and pay for
+  inverse turns. Native files and evidence are in synthesis-native.
+  There is no actor-choice, liveness or free multiplication claim.

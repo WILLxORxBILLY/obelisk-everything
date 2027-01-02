@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does one norm see?</title><style>
+*{box-sizing:border-box}body{margin:auto;width:min(1040px,94%);background:#f3f3ee;color:#183349;font:16px/1.55 system-ui,sans-serif;padding:30px 0}h1{font:clamp(2.2rem,5vw,3.6rem)/1 Georgia,serif;margin:10px 0}h2{font-size:1.27rem}h3{font-size:.93rem;margin-bottom:5px}.label{font-size:.82rem;letter-spacing:.12em;color:#146760;font-weight:700}section{border-radius:13px;background:white;padding:clamp(14px,2vw,28px);margin-top:20px}button,select{font:inherit;border:1px solid #b7c8cd;border-radius:7px;padding:9px 12px;min-width:42px;background:#edf2f3;color:#183349;max-width:100%;cursor:pointer}button[aria-pressed=true]{background:#145e59;color:white}button:focus-visible,select:focus-visible{outline:3px solid #c34621}.row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}.cols>div{min-width:0}.cap{color:#47616e;font-size:.94rem}strong{color:#16675c}code{font-size:1rem}.number{font:2.2rem Georgia,serif}#heat{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:10px}#heat button{min-width:0;padding:10px 2px}#heat button.selected{outline:3px solid #ae421e}.box{background:#eff5f4;border-left:3px solid #247972;margin:12px 0;padding:12px 14px}#path{min-height:110px}input{max-width:100%}@media(max-width:690px){.cols{grid-template-columns:1fr;gap:0}.row{gap:5px}body{padding-top:14px}button{padding:8px 9px}}
+</style>
+<header class=label>OBELISK &nbsp; / &nbsp; SYNTHESIS LAB</header><h1>What does one norm see?</h1>
+<p>Choose a probe menu, then trade private storage for returned answers. Try the actual turn sequence below.</p>
+<section><div class=label>01 &nbsp; / &nbsp; ADAPTIVE TREE</div><h2>How many calls force the answer?</h2>
+<div class=cols><div>
+<label for=cap>Largest permitted S prime leaf</label><br>
+<select id=cap><option value=2>Historical 2 only</option><option value=17>17–72</option><option value=73>73–88</option><option value=89 selected>89–312</option><option value=313>313 or more</option></select>
+<p id=rank></p>
+<label for=width>Number of independent questions</label><br><input type=range id=width min=1 max=6 value=6> <output id=k></output>
+<p id=price class=box aria-live=polite></p></div><div>
+<div class=label>CALLS BY PRIVATE SLOTS</div><div id=heat></div>
+<p class=cap>Select a cell to set the number of private slots from 0 to 5. The highlighted price is exact for affine routing with reliable replies, no initial record and unrestricted products of allowed leaves.</p><p id=bound></p></div></div></section>
+<section><div class=label>02 &nbsp; / &nbsp; TWO F18 TURNS</div><h2>Move the question to a fixed sensor</h2>
+<div class=cols><div><label for=sensor>Measured carrier</label><br><select id=sensor><option value=2>Rational 313 · one coordinate</option><option value=63>Quadratic base · ratio 2</option></select>
+<h3>Hidden data</h3><div id=state class=row></div>
+<h3>Required parity</h3><div id=mask class=row></div>
+<p><button id=counter>Expose the field difference</button> <button id=reset>Reset</button></p></div>
+<div><div id=path class=box aria-live=polite></div><p id=miss></p>
+<p class=cap>The original positions are restored by reversing the turns. Intermediate comparisons are visible here for auditing only. Displayed bit strings put the 3 channel first.</p></div></div>
+</section><p class=cap>Upper and lower experiments are independent. The quadratic sensor uses F = 1181897 and tests compatibility over ℚ(√F). Controls are symbolic, with no hardware or speed assumption. See SYNTHESIS.md for the proof.</p>
+<script>
+const front=__FRONT__,P=[3,5,11,13,19,29],$=id=>document.getElementById(id)
+let slots=0,s=19,a=27
+const weight=x=>x.toString(2).split('1').length-1,dot=(x,y)=>weight(x&y)%2,vec=x=>x.toString(2).padStart(6,'0').split('').reverse().join(''),data=x=>P.reduce((r,p,i)=>x>>i&1?r*p:r,1)
+function calls(r,b,k){let h=Math.max(1,r-b);return 2**h-2**Math.max(0,h-k)+Math.max(0,k-h)}
+function tree(){
+ const c=+$('cap').value,k=+$('width').value,e=front.find(x=>x.leaf===c)||{rank:6,selected:[2]},r=e.rank
+ $('rank').innerHTML='Witness <strong>'+e.selected.join(' × ')+'</strong> · rank '+r+'<br>Accepted states before routing &nbsp; '+2**(6-r)+' / 64'
+ $('k').textContent=k
+ $('heat').replaceChildren()
+ for(let j=0;j<6;j++){
+ let btn=document.createElement('button'),m=calls(r,j,k)
+ btn.innerHTML='<small>'+j+' slots</small><br><b>'+m+'</b>';btn.style.background='hsl(171,36%,'+(95-6*Math.log2(m))+'%)'
+ if(j===slots)btn.className='selected'
+ btn.onclick=()=>{slots=j;tree()};$('heat').appendChild(btn)}
+ $('price').innerHTML='<span class=number>'+calls(r,slots,k)+'</span> calls with '+slots+' private slots'
+ let h=Math.max(1,r-slots)
+ $('bound').textContent='A useful yes branch can keep at most '+(2**(6-h))+' of 64 states. A single parity takes '+2**(h-1)+' calls.'
+}
+function gates(){
+ let b=+$('sensor').value
+ for(let [id,v] of [['mask',a],['state',s]])Array.from($(id).children).forEach((el,i)=>el.setAttribute('aria-pressed',!!(v>>i&1)))
+ if(!a){$('path').textContent='Zero mask. The answer is always zero and needs no probe.';$('miss').textContent='';return}
+ let u=a^b,v=a&b?(a&b)&-(a&b):(a&-a)|(b&-b),f=dot(s,u),out=s^(f?v:0)
+ let got=dot(b,out)
+ $('path').innerHTML='Start &nbsp; <code>'+vec(s)+'</code><br>Dual after first &nbsp; <code>'+vec(f?u:0)+'</code><br>Routed &nbsp; <code>'+vec(out)+'</code> · d = '+data(out)+'<br>Turns forward &nbsp; '+(u?2:0)+'<br><strong>Required '+dot(a,s)+' · returned '+got+'</strong>'
+ $('miss').textContent=b===63?'Over ℚ alone, ratio 2 would return '+Number(!!out)+'. '+(got!==Number(!!out)?'The field change matters here.':'These particular answers agree.'):'313 reads the 5 channel. The two-turn operation sends the required mask to it.'
+}
+for(let id of ['state','mask'])P.forEach((p,i)=>{let btn=document.createElement('button');btn.textContent=p;btn.onclick=()=>{if(id==='state')s^=1<<i;else a^=1<<i;gates()};$(id).appendChild(btn)})
+$('counter').onclick=()=>{s=3;a=63;$('sensor').value=63;gates()}
+$('reset').onclick=()=>{s=19;a=27;$('sensor').value=2;gates()}
+$('cap').onchange=$('width').oninput=tree;$('sensor').onchange=gates;tree();gates()
+</script></html>

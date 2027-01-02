@@ -8,6 +8,23 @@ The public Blueprint instance adds a separate test. The live delta task needs **
 
 ![Four views of the six-prime panel](plate.png)
 
+## Deterministic synthesis continuation
+
+[Search obstruction and two-turn proof](SYNTHESIS.md) · [Interactive routing lab](routes.html) · [Evidence ledger](SYNTHESIS-SOURCES.md) · [Plate](routing.svg)
+
+For sealed, unchanged rational data, literal prime-leaf synthesis is polynomial-time equivalent to finding a prime with prescribed quadratic signs. The unrestricted bit-time question remains open here. A stronger obstruction applies to small prime leaves, even with unrestricted products and adaptive choices. The exact routed price is given by the local rank, known record rank and available private slots.
+
+For an explicit inert bank, run the demand compiler on the same example schema.
+
+```sh
+python3 routed_compiler.py example.json rational
+python3 routed_compiler.py example.json quadratic
+python3 routed_compiler.py example.json static
+python3 routed_compiler.py
+```
+
+The first uses the original partner 2 with n−1 clean private bits. The second uses two F18 turns before a single quadratic-base read and inverse turns afterwards. The third fixes a CRT-decorated carrier and a shared quadratic field, then changes only the selected prime. The historical313 mode on the original six uses a single ordinary rational setting and reversible routing. All four are checked on the actual 704 noisy/clean cases per mode, plus reliable side records and already closed demands. Each mode specifies its additional assumptions.
+
 ## Replay
 
 Use the release ZIP for a self-contained copy of the public interpreter sources, or this folder in the full base repository. The ZIP omits the toolchains and third-party Cargo packages. The public archive lacks obelisk-v8's crate. build.sh copies the documented obelisk-core-stand-in into a temporary tree without modifying the historical interpreter, and requires byte equality with the archived dictionary receipt. This verifies the selected dictionary, not full v8 equivalence. No private v6 sources are required.
@@ -27,11 +44,11 @@ With an already built absolute interpreter path B, the runner skips compilation.
 ```sh
 python3 verify.py
 python3 verify_live.py
-B=/absolute/path/to/obelisk-lang python3 uniform.py example.json Example.obl
+B=/absolute/path/to/obelisk-lang python3 uniform.py example.json /tmp/Example.obl
 ```
 
 The JSON format uses bit 0 for the first prime, integer row masks, and explicit pairs of state and flipped index (−1 for no fault). Use `sec: false` with clean samples only. Each emitted input lane is explicit, so the generator does not require a full exponential truth table. To inspect prices run `python3 bridge.py`. To reproduce the canonical receipts use replay.py then consumer.py with B set. Open explorer.html locally, with no network dependencies.
 
 ## Checks and scope
 
-All main commands in the fresh replay exited zero on the recorded versions. Six .obl files carry 239 judgments including deliberate refutations. One flipped claim per file is required to fail. The provisional failed discoveries supply the required repair collisions. Lean checks six components independently, see lean.txt. The verifier uses independent prime sieving and local tests, not an independent proof of the local-global theorem. The run includes no physical measurements, Diophantine search, or universal speed comparison.
+All main commands in the fresh replay exited zero on the recorded versions. Nine .obl files carry 660 judgments including deliberate refutations. One flipped claim per file is required to fail. The provisional failed discoveries supply the required repair collisions. Lean checks thirteen components independently, see lean.txt and synthesis-lean.txt. The verifier uses independent prime sieving and local tests, not an independent proof of the local-global theorem. The run includes no physical measurements, Diophantine search, or universal speed comparison.

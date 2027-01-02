@@ -11,7 +11,7 @@ if [ -z "${B:-}" ]; then
     sh build.sh
     B=$W/target/release/obelisk-lang; export B
 fi
-cp ./*.py ./*.json ./*.bin ./*.lean ./explorer.in "$dest/"
+cp ./*.py ./*.json ./*.bin ./*.lean ./*.in "$dest/"
 cd "$dest"
 python3 bridge.py > results.json
 cmp results.json "$here/results.json"
@@ -26,9 +26,22 @@ python3 circuit_check.py > circuit.json
 cmp circuit.json "$here/circuit.json"
 lean Components.lean > lean.txt
 cmp lean.txt "$here/lean.txt"
+mkdir synthesis-native
+python3 synthesis.py > synthesis.json
+cmp synthesis.json "$here/synthesis.json"
+python3 routed_compiler.py
+python3 field_replay.py
+diff -qr synthesis-native "$here/synthesis-native"
+python3 verify_synthesis.py > synth-check.json
+cmp synth-check.json "$here/synth-check.json"
+lean Synthesis.lean > synthesis-lean.txt
+cmp synthesis-lean.txt "$here/synthesis-lean.txt"
 if [ "${VISUALS:-0}" = 1 ]; then
     python3 visuals.py
     cmp explorer.html "$here/explorer.html"
     python3 ui_test.py
+    python3 route_view.py
+    cmp routes.html "$here/routes.html"
+    python3 route_test.py
 fi
 echo PASS
