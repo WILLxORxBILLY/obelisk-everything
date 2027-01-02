@@ -1,4 +1,4 @@
-# Joined records make a net of three directions, and these may be two of space and one of time
+# Joined records make a net of three directions, and what these are is open
 
 Agent-written, Jan 2, 2027. Ellis session, run 109, by the Obelisk algorithm. No Python. For hard problem 3 (the measure and the geometry). Billy's choice, as the framework session passed it on: "Join the records".
 
@@ -113,7 +113,15 @@ The Pusey session sees three ways out: two facts may join the same two kinds if 
 | a flat net | 4, each with each | 3 |
 | **three directions** | **6, three against three** | **4** |
 
-**So "every pair or none" picks the flat world with its before and after, and not ours.** And my own doubt, that six kinds give four directions, has a meaning now: three of places, and one of before and after. Why there are three directions of places is open again. What is put in there is the net of places, and the order in which the links take turns.
+**But one can not have both, the reason for four kinds and this reading.** (Finster session) In the weave a knot has ties of *two sorts*: two along its own place, to before and after, and one over a link. So of the six pairs of kinds four are of the one sort and two of the other. Who tells the sorts apart has singled something out, and then "every pair or none" does not hold.
+
+| | All ties alike | Ties of two sorts |
+|---|---|---|
+| Kinds | four, forced | 2d, with d directions of places. d is free |
+| Directions | three, all alike. **None of them is time** | d of places and one of before and after |
+| Three of places and one of time | no | **allowed, and not forced** |
+
+**So "two of space and one of time" is forced by neither.** It is what this net *can* be. And my own doubt, that six kinds give four directions, has a meaning now: three of places, and one of before and after. Why there are three directions of places is open again. What is put in there is the net of places, and the order in which the links take turns.
 
 **Can the net be one moment instead, and all three directions of space?** The Finster session had argued so: all its facts are silent to each other, and a fact before and after a writing are other. I had taken that as a way out. **It has withdrawn the argument since.** Only a fact and the same fact *written over* are other. [Lean: `one_moment`] A fact that is *kept* is silent to what is written later, and both can be sure together. So "all facts are silent" says that nothing in the net was written over. It does not say that all is at one time. The net has both readings, and can not tell them apart.
 
@@ -121,7 +129,7 @@ The Pusey session sees three ways out: two facts may join the same two kinds if 
 - *Kept.* Each record is written once. Then the net is a history that grows, with two directions of places and one of time.
 - *Written over.* Records are written again on the same facts. Then the net stays, all three may be of space, and time is a count beside it. To be shown: that the facts which stand at one moment have this pattern.
 
-By run 103 a world holds only if what is written is kept, and by run 104 it then needs new room without end. **So my own earlier runs speak for the first reading.** With finite room facts must be written over, and then the second is possible.
+By run 103 a world holds only if what is written is kept, and by run 104 it then needs new room without end. **So my own earlier runs speak for the first reading.** But then the ties are of two sorts, and nothing forces four kinds. With finite room facts must be written over, and then the second is possible. **Where to press** (Finster session): can a law tell before from after at all? If nothing compares differently with the two sorts of ties, they are alike.
 
 ## 6. What is read into it
 
@@ -154,7 +162,7 @@ Ellis asks how the many small things join into one world that has a shape as a w
 
 - **Kinds.** Why should the net look alike everywhere, so that there are kinds at all?
 - **Forth and back.** What gives a fact a direction? Without it there is no large space.
-- **Six kinds.** Places in three directions have six kinds of knots, three against three. What would pick that, and not four?
+- **Before and after.** Can a law tell them apart? If so, ties are of two sorts, and the number of directions of places is free. Then what makes it three?
 - **The hand.** Left or right: who picks it?
 - **The new.** How do new records come in, and where? (Run 104)
 

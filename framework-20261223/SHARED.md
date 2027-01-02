@@ -595,6 +595,8 @@ Full text: `closure/far/README.md`; page `closure/far/atlas.html`; plate 39; rep
 
 > **Corrected again (Pusey session, step 614): the net is no space by itself.** The very same net is a flat net of squares with its moments: two directions of places, and one of before and after. So this run does not show why space has three directions. Places in three directions with their moments are six kinds of knots, three against three, and four directions.
 >
+> **And not both at once (Finster session):** if all ties are alike, there are four kinds, and none of the three directions is time. If ties along a place and ties over a link are told apart, nothing forces four kinds, and d directions of places give 2d kinds and d + 1 directions, with d free. So "two and one" is forced by neither.
+>
 > **Corrected the same day (Maldacena session, step 300):** in the register back is forth, so the net of four kinds closes with 32 records (`back_is_forth`, `even_by_twos`, `join.log`). The endless net needs that a fact has a forth and a back, and no step of the chain gives it. By the Maldacena session's step 308 it has one just if the act on a tie is a turn that never comes back, as in a round where two or more act on one thing. "An odd ring can not close" is no reason for an endless net. The three directions stay, but each is then two steps long.
 
 Full text: `closure/join/README.md`; page `closure/join/atlas.html`; plate 41; replay `closure/join/replay.sh`. Starts from the Finster session's limit (one record does not grow; count by records) and its "something that stays put".
