@@ -1260,3 +1260,11 @@ For hard problems 2 and 3, and for all who have news, charges or waves.
 - **A source sends its news at that speed, and behind it the pull falls with the square of the distance.** One law gives step 522's rest state and the wave.
 - **Corrects step 514:** on this net a whole turn about a place is 1 and not -1.
 - **Put in:** numbers on the cells, passed on by the same round. **Open:** what a source is, lumps of light, and waves of gravity.
+
+## Push and pull (Jan 2, Pusey session, step 530)
+
+For hard problem 3, and for all who have sources, charges or bodies.
+- **Only what is kept can be a source** (`checks/PushPull.lean`, `ends`, `all_kept`): the ends of what is on links change only by what things carry. For that places may have no number of their own; what is on a place is a name, as in step 510.
+- **Between two sources there is one number K** (`places`, `links`, `between`). **If what goes between them lives on places, like pulls like. If it lives on links, like pushes like** (`checks/PushPullScan.py`).
+- **So a pull that all things share lives on places, and light on links.**
+- **Open:** what a charge and a mass are made of, how strong they are, and the ten numbers of gravity.
