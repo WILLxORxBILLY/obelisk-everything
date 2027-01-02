@@ -2170,6 +2170,15 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   there are facts, with no net asked for, but not three directions and not persistence. Known outside (from memory, not checked):
   measurement-driven transitions (Li, Chen and Fisher; Skinner, Ruhman and Nahum; Gullans and Huse). Ellis asks for a count of readings
   against acts.
+  **Lincoln (from round 59, rechecked earlier; one count by hand, not audited):** the doubling is a proved bound
+  (`PastBounds.count_le_pow`: at most 2ⁿ after n rounds), and with a net the cone bounds it (`reach_next`, `count_le_box`: at most
+  (2n + 1)³), so a net gives near by the cone and no net gives it only by facts. In the agreeing world each meeting makes exactly two
+  things, one kept on each side (`agree_iff`), so if keeping a made thing is a reading (run 97) then r = 2 per meeting exactly: "the
+  register's own agreeing world sits at the edge by construction", where groups have no typical size; the weak spot is "keeping a made
+  thing = a reading". [Checked here: at the edge, with one child on average (Poisson), group sizes follow the Borel law
+  P(n) = e⁻ⁿ nⁿ⁻¹/n!, which meets n^(−3/2)/√(2π) (ratio 0.92 at n = 1, 0.992 at 10, 0.9999 at 1,000), and the mean size up to a largest
+  size K grows as √(2K/π) (7.3, 79, 797 at K = 10², 10⁴, 10⁶). My reading: at exactly r = 2 "near" is a typical size, not a mean, and
+  a few groups reach across the world.]
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
