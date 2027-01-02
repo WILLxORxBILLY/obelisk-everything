@@ -1,0 +1,24 @@
+# Finite chart of the locked Lean sample points, with quarter-unit coordinate bits supplied.
+# Cell, interface and interior are the predicates of Primitives.lean / ThreeOrders.lean.
+# Points: sampleCell, sampleInterface, sampleInterior, axis, wall, base, outside, highcell.
+model SovereignQuotients {
+  port [A = [1, 0], B = [0, 1], C = [1, 1], S = [1, -1]]
+  compare([[A, B]])
+}
+q0 = other(A, A)
+q_ab = other(A, B)
+case pts = [q0, A, B, q_ab, q0, A, B, q_ab]
+read r0 = [1, 0, 0, 0, 0, 0, 1, 0]
+read r1 = [1, 1, 1, 0, 0, 0, 0, 1]
+read r2 = [0, 0, 0, 0, 1, 1, 1, 0]
+read h0 = [0, 0, 1, 0, 0, 0, 0, 1]
+read h1 = [1, 1, 0, 1, 1, 0, 1, 1]
+read h2 = [0, 0, 0, 0, 0, 0, 0, 0]
+read is_cell = [1, 1, 0, 0, 1, 1, 0, 1]
+read on_iface = [0, 1, 0, 0, 0, 1, 0, 0]
+read in_interior = [0, 0, 1, 1, 0, 0, 0, 0]
+
+prove covers([r0, r1, r2, h0, h1, h2], is_cell)
+prove derive([r0, r1, r2, h0, h1, h2], is_cell)
+prove derive([r0, r1, r2, h0, h1, h2], on_iface)
+prove derive([r0, r1, r2, h0, h1, h2], in_interior)

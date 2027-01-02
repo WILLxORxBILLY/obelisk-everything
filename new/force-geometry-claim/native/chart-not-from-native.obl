@@ -1,0 +1,31 @@
+# Same four native profiles, each paired with one Lean cell and one Lean non-cell.
+# Cell labels are computed from Primitives.lean IsCell, not invented as free decoration.
+# q0: sampleCell (3/4,1/2) cell, sampleInterior (1/2,1/4) not
+# A:  sampleInterface (1/2,1/2) cell, axis (0,1/2) not
+# B:  wall (1,1/2) cell, outside (5/4,1/2) not
+# q_ab: base (1,0) cell, interior (1/4,1/2) not
+model SovereignQuotients {
+  port [A = [1, 0], B = [0, 1], C = [1, 1], S = [1, -1]]
+  compare([[A, B]])
+}
+q0 = other(A, A)
+q_ab = other(A, B)
+case worlds = [q0, q0, A, A, B, B, q_ab, q_ab]
+read r_a = compare(A, worlds)
+read r_b = compare(B, worlds)
+read native_code = [0, 0, 1, 1, 2, 2, 3, 3]
+read is_cell = [1, 0, 1, 0, 1, 0, 1, 0]
+read on_iface = [0, 0, 1, 0, 0, 0, 1, 0]
+read in_interior = [0, 1, 0, 1, 0, 0, 0, 1]
+
+refute covers([r_a, r_b], is_cell)
+refute derive([r_a, r_b], is_cell)
+prove force(native_code, 0, is_cell, "free")
+prove force(native_code, 1, is_cell, "free")
+prove force(native_code, 2, is_cell, "free")
+prove force(native_code, 3, is_cell, "free")
+refute covers([r_a, r_b], on_iface)
+refute covers([r_a, r_b], in_interior)
+prove force(native_code, 0, on_iface, 0)
+prove force(native_code, 1, on_iface, "free")
+prove force(native_code, 0, in_interior, "free")

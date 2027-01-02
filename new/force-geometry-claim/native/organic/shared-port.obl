@@ -1,0 +1,17 @@
+# Shared-port witnessing and composition from the declared algebraic ports.
+model StarAndSharedPorts {
+  port [A = [1, 0], B = [0, 1], C = [1, 1]]
+  compare([[A, C], [B, C]])
+}
+port S = port(1, -1)
+line e_ac = line(A, C)
+line e_cb = line(C, B)
+line e_ca = line(C, A)
+line e_cs = line(C, S)
+line e_ba = line(B, A)
+line e_ab = compose(e_ac, e_cb)
+
+prove witness(e_cs, e_ac, e_cb)
+refute witness(e_ba, e_ac, e_cb)
+prove compose(e_ac, e_cb)
+refute compose(e_ac, e_ca)

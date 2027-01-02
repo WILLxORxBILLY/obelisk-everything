@@ -1,0 +1,29 @@
+# C76 phase F = x(g) x(h) y(k) a(l) on all 16 character tuples.
+# The four bits are the CXII native character reads. Three paid changes compute F.
+model SovereignQuotients {
+  port [A = [1, 0], B = [0, 1], C = [1, 1], S = [1, -1]]
+  compare([[A, B]])
+}
+q0 = other(A, A)
+q_ab = other(A, B)
+case worlds = [q0, A, B, q_ab, q0, A, B, q_ab, q0, A, B, q_ab, q0, A, B, q_ab]
+read xg = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read xh = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read yk = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read al = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read pair_gh = change(xg, xh)
+read pair_kl = change(yk, al)
+read F = change(pair_gh, pair_kl)
+read target_F = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+
+# Pairwise character records leave the four-cycle free until the last bit is present.
+refute covers([xg, xh, yk], target_F)
+prove force(al, 0, target_F, 0)
+refute covers([xg, xh, yk], target_F)
+
+# All four native character bits force the C76 phase.
+prove covers([xg, xh, yk, al], target_F)
+prove derive([xg, xh, yk, al], target_F)
+prove covers(F, target_F)
+prove force(F, 1, target_F, 1)
+prove force(F, 0, target_F, 0)

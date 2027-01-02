@@ -1,0 +1,32 @@
+# Cleavage and expression on the locked chart sample.
+# Interface membership is the cleavage bit. Cell membership is the expression-site bit.
+model SovereignQuotients {
+  port [A = [1, 0], B = [0, 1], C = [1, 1], S = [1, -1]]
+  compare([[A, B]])
+}
+q0 = other(A, A)
+q_ab = other(A, B)
+case pts = [q0, A, B, q_ab, q0, A, B, q_ab]
+read r0 = [1, 0, 0, 0, 0, 0, 1, 0]
+read r1 = [1, 1, 1, 0, 0, 0, 0, 1]
+read r2 = [0, 0, 0, 0, 1, 1, 1, 0]
+read h0 = [0, 0, 1, 0, 0, 0, 0, 1]
+read h1 = [1, 1, 0, 1, 1, 0, 1, 1]
+read h2 = [0, 0, 0, 0, 0, 0, 0, 0]
+read cleavage = [0, 1, 0, 0, 0, 1, 0, 0]
+read expression = [1, 1, 0, 0, 1, 1, 0, 1]
+
+prove covers([r0, r1, r2, h0, h1, h2], cleavage)
+prove derive([r0, r1, r2, h0, h1, h2], cleavage)
+prove covers([r0, r1, r2, h0, h1, h2], expression)
+prove derive([r0, r1, r2, h0, h1, h2], expression)
+prove force(cleavage, 1, expression, 1)
+
+# Same four profiles, each paired with one cleavage point and one non-cleavage point.
+case withheld = [q0, q0, A, A, B, B, q_ab, q_ab]
+read n_a = compare(A, withheld)
+read n_b = compare(B, withheld)
+read withheld_cleavage = [0, 0, 1, 0, 0, 0, 1, 0]
+read withheld_expression = [1, 0, 1, 0, 1, 0, 1, 0]
+refute covers([n_a, n_b], withheld_cleavage)
+refute covers([n_a, n_b], withheld_expression)

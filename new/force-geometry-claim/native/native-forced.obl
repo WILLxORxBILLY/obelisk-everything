@@ -1,0 +1,37 @@
+# What the native operators actually force, with no geometric labels.
+model SovereignQuotients {
+  port [A = [1, 0], B = [0, 1], C = [1, 1], S = [1, -1]]
+  compare([[A, B]])
+}
+q0 = other(A, A)
+q_ab = other(A, B)
+q_prod = produce(A, B)
+case profiles = [q0, A, B, q_ab]
+read r_a = compare(A, profiles)
+read r_b = compare(B, profiles)
+read silent_a = compare(A, A)
+read silent_0 = compare(q0, q0)
+read v_both = change(r_a, r_b)
+
+# Two supplied comparison bits recover the joint answer.
+prove covers([r_a, r_b], v_both)
+prove derive([r_a, r_b], v_both)
+
+# Opposite turn orders are distinct later profiles, and a later B-reading separates them.
+ab = turn(B, turn(A, A))
+ba = turn(A, turn(B, A))
+case orders = [ab, ba]
+read r_b_orders = compare(B, orders)
+read which_ba = [0, 1]
+prove covers(r_b_orders, which_ba)
+prove force(r_b_orders, 1, which_ba, 0)
+prove force(r_b_orders, 0, which_ba, 1)
+
+# The original silent record does not force that any turn happened.
+case start_and_orders = [A, ab, ba]
+read orig = [0, 0, 0]
+read happened = [0, 1, 1]
+refute covers(orig, happened)
+prove force(orig, 0, happened, "free")
+read later_b = compare(B, start_and_orders)
+refute covers(later_b, happened)
