@@ -1103,6 +1103,16 @@ REALTURNS found that the silent pair's route to the square's receipts needs the 
 
 So the primitives do not need a supplied non-real phase for complex quantum computation. What they need is an odd silent charge and a choice of its sector. The declared charge provides one, and REALTURNS' real turns for the square rule out the square's own.
 
+## 1.27 The count boundary (Jan 2, 2027, mine)
+
+The check is `joint-closure/counts_boundary.py`, and the ledger's row is M19. It joins two peer results. The first is REALTURNS' real turn, conjugation by $1+g$ with $g$ odd. The second is the Pusey session's $(1+2w)/\sqrt5$, from step 458, relayed on Jan 2 and not yet pushed.
+
+1. **When a coherent sum has finite order.** A coherent sum of leaving a word alone $a$ times and acting on it by an odd word $w$ $b$ times is $(a+bw)/\sqrt{a^2+b^2}$. For integer counts it has finite order exactly when $ab=0$ or $|a|=|b|$. The reason: its square $z/\bar z$ lies in $\mathbb Q(i)$, whose only roots of unity are $\pm1$ and $\pm i$.
+2. **Equal counts are the native real turn, and they stay classical.** $(1+g)/\sqrt2$ acts on the lifts as the native F18 turn $T_g$. Together the real turns generate a finite Clifford group.
+3. **Unequal counts are universal.** Unequal nonzero counts give $\exp(\theta w)$ with $\theta/\pi$ irrational. From rank 6 on, the real turns carry one odd word to every odd word. This is checked for every structure of J6 and J8, and it extends to every higher rank because every two grades lie in a common nondegenerate rank-6 subspace. So one unequal sum on a single odd word, with the real turns and no control qubit, gives exactly SO($2^m$) or USp($2^m$) by the Arf invariant of $q$. On a sector of an odd silent charge it gives U($2^m$). At rank 4 with Arf 0, the odd words form two orbits, and it takes one unequal sum in each.
+
+So the line between classical and universal coherent sums of native acts is whether the counts are equal. Leaving a word alone once and acting on it once is the native real turn, and it stays classical. Any unequal pair of counts crosses into universal computation.
+
 # Part 2. How it is invoked
 
 Every form found, newest first. "Who" is who wrote the form. The form's weight comes from what it does, not from who wrote it.
