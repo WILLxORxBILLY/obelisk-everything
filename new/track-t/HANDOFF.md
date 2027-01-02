@@ -1,5 +1,7 @@
 # Track T → joint frontier, entropy, Finster and observer lanes
 
+**Power-of-two breakthrough on the fast part.** [FOLD](passive/FOLD.md) proves that exactly n/2−1 fast pivots arrive together at valuation 1+v₂(n), after a forced delay. The final fast pivot needs at least another digit. Equation (2) includes a wall cancellation essential to the count. The joint slow correction in §5 can lose the full 1+v₂(n) bits. The all-size pooled line and odd η residual remain open. No changes to the arena, controls, entropy or clock.
+
 ## Passive g=0 update
 
 * [TAIL](passive/TAIL.md) proves the full-history high valuation count on odd n≥9. At r≥7, floor(n/2^(r−4)) or one more independent binary directions can lift to complete silence modulo 2^r. Four local cut patterns realize the obligatory part. Normalize away these losses before interpreting the remaining rational matrix. [Plate](passive/boundary.pdf).

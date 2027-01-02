@@ -1,5 +1,7 @@
 # Sources, assumptions and claim ledger
 
+**Fast reflection.** [FOLD](passive/FOLD.md) uses JOINT normalization, the integral graph of PRECISION, binary paths in STAIRS, nilpotent coordinates in EVEN and reciprocal and kernel formulas in DYADIC. The reflection lift, first variation, wall term and triangular pivot family are hand derivations. [Host check](passive/fold.py), [finite native comparisons](passive/fold.obl) and [Lean components](passive/Fold.lean) have the distinct scopes in §6. The v6 source remains 5ef91bb9. At fetch joint was 6085908e, entropy a14ff3aa and Finster 4a5fb3f2. No physical equivalence or benchmark is asserted.
+
 ## Passive odd-ring update
 
 **High precision on odd grids.** [TAIL](passive/TAIL.md) uses BOUNDARY §1, RESIDUAL §2, the PRIMES locality argument and four new cut witnesses. The [check](passive/tail.py) verifies the finite obligation and compares the formula with ordinary slow Smith valuations. The [atlas](passive/atlas.html) combines exact fixed-size certificates and theorems. Every odd n in 3…129 is certified by either the prime proof, the zero-defect test or a completed rank calculation in carry.json, residual.json or boundary_records.json. The visual count of hidden directions is in the raw density lattice. It is separate from the rational rank and any real-noise metric.

@@ -1,0 +1,12 @@
+model Reflection { case [u0,u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13,u14,u15] }
+read identity = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+read before = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read fold1 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read fold2 = [0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0]
+read fold3 = [0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0]
+read fold4 = [0,1,0,1,1,0,1,0,0,1,0,1,1,0,1,0]
+refute covers([before],fold1)
+refute covers([before,fold1],fold2)
+refute covers([before,fold1,fold2],fold3)
+refute covers([before,fold1,fold2,fold3],fold4)
+prove covers([before,fold1,fold2,fold3,fold4],identity)

@@ -1,5 +1,7 @@
 # The passive odd-ring theorem
 
+[FOLD](FOLD.md) proves the exact first nonunit fast pivots at every power of two. The first broken reflection gives a triangular minor of order n/2−1. One fast direction remains at this precision, and the combined residual is open.
+
 [Joint proof](JOINT.md) · [Staircase](STAIRS.md) · [Path inverse](LIFT.md) · [Interactive atlas](atlas.html) · [Print plate](passive.pdf) · [Composite plate](composites.pdf) · [Source ledger](../LEDGER.md) · [Sibling handoff](../HANDOFF.md)
 
 **For the actual Cone3D(n), every n≥2, g fixed at zero, the fine pooled time record determines the entire initial state.** The result concerns the exact mathematical model. It allows coincident sheet eigenvalues. It uses the odd-ring and average-face arithmetic in the original host. No extra readings, exchange changes or resets enter the proof.
