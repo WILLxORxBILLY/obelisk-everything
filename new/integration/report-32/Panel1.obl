@@ -1,0 +1,362 @@
+model Panel1 { case 1 }
+word r0 = enact(word("IIIIIII"),word("IIIIIII"))
+word r1 = enact(word("IIXXIII"),word("ZIZIIII"))
+read s1 = [enact(enact(r1,r1),"sign")]
+prove force([0],0,s1,1)
+word r2 = enact(word("IIIXIII"),word("ZZIZIII"))
+read s2 = [enact(enact(r2,r2),"sign")]
+prove force([0],0,s2,1)
+word r3 = enact(word("XXIXIXI"),word("ZZIIIZI"))
+read s3 = [enact(enact(r3,r3),"sign")]
+prove force([0],0,s3,1)
+word r4 = enact(word("XIIIIXX"),word("IZIIIIZ"))
+read s4 = [enact(enact(r4,r4),"sign")]
+prove force([0],0,s4,1)
+word r5 = enact(word("IXIXIIX"),word("ZZIZIZZ"))
+read s5 = [enact(enact(r5,r5),"sign")]
+prove force([0],0,s5,1)
+word r6 = enact(word("XIXXXII"),word("ZIIZZII"))
+read s6 = [enact(enact(r6,r6),"sign")]
+prove force([0],0,s6,1)
+word r7 = enact(word("IXIIXXX"),word("ZZZIIZZ"))
+read s7 = [enact(enact(r7,r7),"sign")]
+prove force([0],0,s7,1)
+word r8 = enact(word("XXIIIIX"),word("IZZZIZI"))
+read s8 = [enact(enact(r8,r8),"sign")]
+prove force([0],0,s8,1)
+word r9 = enact(word("IXIIIXI"),word("IZZIIII"))
+read s9 = [enact(enact(r9,r9),"sign")]
+prove force([0],0,s9,1)
+word r10 = enact(word("XXIIIXX"),word("ZIZZZII"))
+read s10 = [enact(enact(r10,r10),"sign")]
+prove force([0],0,s10,1)
+word r11 = enact(word("XIIXIII"),word("IIZZZZI"))
+read s11 = [enact(enact(r11,r11),"sign")]
+prove force([0],0,s11,1)
+word r12 = enact(word("IXXIXXX"),word("IIIIIZI"))
+read s12 = [enact(enact(r12,r12),"sign")]
+prove force([0],0,s12,1)
+word r13 = enact(word("IIIXIXX"),word("ZIZIIZI"))
+read s13 = [enact(enact(r13,r13),"sign")]
+prove force([0],0,s13,1)
+word r14 = enact(word("XXXIIXX"),word("IIIZZZI"))
+read s14 = [enact(enact(r14,r14),"sign")]
+prove force([0],0,s14,1)
+word r15 = enact(word("XIIXXII"),word("IZZZIIZ"))
+read s15 = [enact(enact(r15,r15),"sign")]
+prove force([0],0,s15,1)
+word c1_2 = enact(enact(r1,r2),enact(r1,"inv"),enact(r2,"inv"))
+read tc1_2 = [enact(c1_2,"sign")]
+prove force([0],0,tc1_2,1)
+word c1_3 = enact(enact(r1,r3),enact(r1,"inv"),enact(r3,"inv"))
+read tc1_3 = [enact(c1_3,"sign")]
+prove force([0],0,tc1_3,1)
+word c1_4 = enact(enact(r1,r4),enact(r1,"inv"),enact(r4,"inv"))
+read tc1_4 = [enact(c1_4,"sign")]
+prove force([0],0,tc1_4,1)
+word c1_5 = enact(enact(r1,r5),enact(r1,"inv"),enact(r5,"inv"))
+read tc1_5 = [enact(c1_5,"sign")]
+prove force([0],0,tc1_5,1)
+word c1_6 = enact(enact(r1,r6),enact(r1,"inv"),enact(r6,"inv"))
+read tc1_6 = [enact(c1_6,"sign")]
+prove force([0],0,tc1_6,1)
+word c1_7 = enact(enact(r1,r7),enact(r1,"inv"),enact(r7,"inv"))
+read tc1_7 = [enact(c1_7,"sign")]
+prove force([0],0,tc1_7,1)
+word c1_8 = enact(enact(r1,r8),enact(r1,"inv"),enact(r8,"inv"))
+read tc1_8 = [enact(c1_8,"sign")]
+prove force([0],0,tc1_8,1)
+word c1_9 = enact(enact(r1,r9),enact(r1,"inv"),enact(r9,"inv"))
+read tc1_9 = [enact(c1_9,"sign")]
+prove force([0],0,tc1_9,1)
+word c1_10 = enact(enact(r1,r10),enact(r1,"inv"),enact(r10,"inv"))
+read tc1_10 = [enact(c1_10,"sign")]
+prove force([0],0,tc1_10,1)
+word c1_11 = enact(enact(r1,r11),enact(r1,"inv"),enact(r11,"inv"))
+read tc1_11 = [enact(c1_11,"sign")]
+prove force([0],0,tc1_11,1)
+word c1_12 = enact(enact(r1,r12),enact(r1,"inv"),enact(r12,"inv"))
+read tc1_12 = [enact(c1_12,"sign")]
+prove force([0],0,tc1_12,1)
+word c1_13 = enact(enact(r1,r13),enact(r1,"inv"),enact(r13,"inv"))
+read tc1_13 = [enact(c1_13,"sign")]
+prove force([0],0,tc1_13,1)
+word c1_14 = enact(enact(r1,r14),enact(r1,"inv"),enact(r14,"inv"))
+read tc1_14 = [enact(c1_14,"sign")]
+prove force([0],0,tc1_14,1)
+word c1_15 = enact(enact(r1,r15),enact(r1,"inv"),enact(r15,"inv"))
+read tc1_15 = [enact(c1_15,"sign")]
+prove force([0],0,tc1_15,1)
+word c2_3 = enact(enact(r2,r3),enact(r2,"inv"),enact(r3,"inv"))
+read tc2_3 = [enact(c2_3,"sign")]
+prove force([0],0,tc2_3,1)
+word c2_4 = enact(enact(r2,r4),enact(r2,"inv"),enact(r4,"inv"))
+read tc2_4 = [enact(c2_4,"sign")]
+prove force([0],0,tc2_4,1)
+word c2_5 = enact(enact(r2,r5),enact(r2,"inv"),enact(r5,"inv"))
+read tc2_5 = [enact(c2_5,"sign")]
+prove force([0],0,tc2_5,1)
+word c2_6 = enact(enact(r2,r6),enact(r2,"inv"),enact(r6,"inv"))
+read tc2_6 = [enact(c2_6,"sign")]
+prove force([0],0,tc2_6,1)
+word c2_7 = enact(enact(r2,r7),enact(r2,"inv"),enact(r7,"inv"))
+read tc2_7 = [enact(c2_7,"sign")]
+prove force([0],0,tc2_7,1)
+word c2_8 = enact(enact(r2,r8),enact(r2,"inv"),enact(r8,"inv"))
+read tc2_8 = [enact(c2_8,"sign")]
+prove force([0],0,tc2_8,1)
+word c2_9 = enact(enact(r2,r9),enact(r2,"inv"),enact(r9,"inv"))
+read tc2_9 = [enact(c2_9,"sign")]
+prove force([0],0,tc2_9,1)
+word c2_10 = enact(enact(r2,r10),enact(r2,"inv"),enact(r10,"inv"))
+read tc2_10 = [enact(c2_10,"sign")]
+prove force([0],0,tc2_10,1)
+word c2_11 = enact(enact(r2,r11),enact(r2,"inv"),enact(r11,"inv"))
+read tc2_11 = [enact(c2_11,"sign")]
+prove force([0],0,tc2_11,1)
+word c2_12 = enact(enact(r2,r12),enact(r2,"inv"),enact(r12,"inv"))
+read tc2_12 = [enact(c2_12,"sign")]
+prove force([0],0,tc2_12,1)
+word c2_13 = enact(enact(r2,r13),enact(r2,"inv"),enact(r13,"inv"))
+read tc2_13 = [enact(c2_13,"sign")]
+prove force([0],0,tc2_13,1)
+word c2_14 = enact(enact(r2,r14),enact(r2,"inv"),enact(r14,"inv"))
+read tc2_14 = [enact(c2_14,"sign")]
+prove force([0],0,tc2_14,1)
+word c2_15 = enact(enact(r2,r15),enact(r2,"inv"),enact(r15,"inv"))
+read tc2_15 = [enact(c2_15,"sign")]
+prove force([0],0,tc2_15,1)
+word c3_4 = enact(enact(r3,r4),enact(r3,"inv"),enact(r4,"inv"))
+read tc3_4 = [enact(c3_4,"sign")]
+prove force([0],0,tc3_4,1)
+word c3_5 = enact(enact(r3,r5),enact(r3,"inv"),enact(r5,"inv"))
+read tc3_5 = [enact(c3_5,"sign")]
+prove force([0],0,tc3_5,1)
+word c3_6 = enact(enact(r3,r6),enact(r3,"inv"),enact(r6,"inv"))
+read tc3_6 = [enact(c3_6,"sign")]
+prove force([0],0,tc3_6,1)
+word c3_7 = enact(enact(r3,r7),enact(r3,"inv"),enact(r7,"inv"))
+read tc3_7 = [enact(c3_7,"sign")]
+prove force([0],0,tc3_7,1)
+word c3_8 = enact(enact(r3,r8),enact(r3,"inv"),enact(r8,"inv"))
+read tc3_8 = [enact(c3_8,"sign")]
+prove force([0],0,tc3_8,1)
+word c3_9 = enact(enact(r3,r9),enact(r3,"inv"),enact(r9,"inv"))
+read tc3_9 = [enact(c3_9,"sign")]
+prove force([0],0,tc3_9,1)
+word c3_10 = enact(enact(r3,r10),enact(r3,"inv"),enact(r10,"inv"))
+read tc3_10 = [enact(c3_10,"sign")]
+prove force([0],0,tc3_10,1)
+word c3_11 = enact(enact(r3,r11),enact(r3,"inv"),enact(r11,"inv"))
+read tc3_11 = [enact(c3_11,"sign")]
+prove force([0],0,tc3_11,1)
+word c3_12 = enact(enact(r3,r12),enact(r3,"inv"),enact(r12,"inv"))
+read tc3_12 = [enact(c3_12,"sign")]
+prove force([0],0,tc3_12,1)
+word c3_13 = enact(enact(r3,r13),enact(r3,"inv"),enact(r13,"inv"))
+read tc3_13 = [enact(c3_13,"sign")]
+prove force([0],0,tc3_13,1)
+word c3_14 = enact(enact(r3,r14),enact(r3,"inv"),enact(r14,"inv"))
+read tc3_14 = [enact(c3_14,"sign")]
+prove force([0],0,tc3_14,1)
+word c3_15 = enact(enact(r3,r15),enact(r3,"inv"),enact(r15,"inv"))
+read tc3_15 = [enact(c3_15,"sign")]
+prove force([0],0,tc3_15,1)
+word c4_5 = enact(enact(r4,r5),enact(r4,"inv"),enact(r5,"inv"))
+read tc4_5 = [enact(c4_5,"sign")]
+prove force([0],0,tc4_5,1)
+word c4_6 = enact(enact(r4,r6),enact(r4,"inv"),enact(r6,"inv"))
+read tc4_6 = [enact(c4_6,"sign")]
+prove force([0],0,tc4_6,1)
+word c4_7 = enact(enact(r4,r7),enact(r4,"inv"),enact(r7,"inv"))
+read tc4_7 = [enact(c4_7,"sign")]
+prove force([0],0,tc4_7,1)
+word c4_8 = enact(enact(r4,r8),enact(r4,"inv"),enact(r8,"inv"))
+read tc4_8 = [enact(c4_8,"sign")]
+prove force([0],0,tc4_8,1)
+word c4_9 = enact(enact(r4,r9),enact(r4,"inv"),enact(r9,"inv"))
+read tc4_9 = [enact(c4_9,"sign")]
+prove force([0],0,tc4_9,1)
+word c4_10 = enact(enact(r4,r10),enact(r4,"inv"),enact(r10,"inv"))
+read tc4_10 = [enact(c4_10,"sign")]
+prove force([0],0,tc4_10,1)
+word c4_11 = enact(enact(r4,r11),enact(r4,"inv"),enact(r11,"inv"))
+read tc4_11 = [enact(c4_11,"sign")]
+prove force([0],0,tc4_11,1)
+word c4_12 = enact(enact(r4,r12),enact(r4,"inv"),enact(r12,"inv"))
+read tc4_12 = [enact(c4_12,"sign")]
+prove force([0],0,tc4_12,1)
+word c4_13 = enact(enact(r4,r13),enact(r4,"inv"),enact(r13,"inv"))
+read tc4_13 = [enact(c4_13,"sign")]
+prove force([0],0,tc4_13,1)
+word c4_14 = enact(enact(r4,r14),enact(r4,"inv"),enact(r14,"inv"))
+read tc4_14 = [enact(c4_14,"sign")]
+prove force([0],0,tc4_14,1)
+word c4_15 = enact(enact(r4,r15),enact(r4,"inv"),enact(r15,"inv"))
+read tc4_15 = [enact(c4_15,"sign")]
+prove force([0],0,tc4_15,1)
+word c5_6 = enact(enact(r5,r6),enact(r5,"inv"),enact(r6,"inv"))
+read tc5_6 = [enact(c5_6,"sign")]
+prove force([0],0,tc5_6,1)
+word c5_7 = enact(enact(r5,r7),enact(r5,"inv"),enact(r7,"inv"))
+read tc5_7 = [enact(c5_7,"sign")]
+prove force([0],0,tc5_7,1)
+word c5_8 = enact(enact(r5,r8),enact(r5,"inv"),enact(r8,"inv"))
+read tc5_8 = [enact(c5_8,"sign")]
+prove force([0],0,tc5_8,1)
+word c5_9 = enact(enact(r5,r9),enact(r5,"inv"),enact(r9,"inv"))
+read tc5_9 = [enact(c5_9,"sign")]
+prove force([0],0,tc5_9,1)
+word c5_10 = enact(enact(r5,r10),enact(r5,"inv"),enact(r10,"inv"))
+read tc5_10 = [enact(c5_10,"sign")]
+prove force([0],0,tc5_10,1)
+word c5_11 = enact(enact(r5,r11),enact(r5,"inv"),enact(r11,"inv"))
+read tc5_11 = [enact(c5_11,"sign")]
+prove force([0],0,tc5_11,1)
+word c5_12 = enact(enact(r5,r12),enact(r5,"inv"),enact(r12,"inv"))
+read tc5_12 = [enact(c5_12,"sign")]
+prove force([0],0,tc5_12,1)
+word c5_13 = enact(enact(r5,r13),enact(r5,"inv"),enact(r13,"inv"))
+read tc5_13 = [enact(c5_13,"sign")]
+prove force([0],0,tc5_13,1)
+word c5_14 = enact(enact(r5,r14),enact(r5,"inv"),enact(r14,"inv"))
+read tc5_14 = [enact(c5_14,"sign")]
+prove force([0],0,tc5_14,1)
+word c5_15 = enact(enact(r5,r15),enact(r5,"inv"),enact(r15,"inv"))
+read tc5_15 = [enact(c5_15,"sign")]
+prove force([0],0,tc5_15,1)
+word c6_7 = enact(enact(r6,r7),enact(r6,"inv"),enact(r7,"inv"))
+read tc6_7 = [enact(c6_7,"sign")]
+prove force([0],0,tc6_7,1)
+word c6_8 = enact(enact(r6,r8),enact(r6,"inv"),enact(r8,"inv"))
+read tc6_8 = [enact(c6_8,"sign")]
+prove force([0],0,tc6_8,1)
+word c6_9 = enact(enact(r6,r9),enact(r6,"inv"),enact(r9,"inv"))
+read tc6_9 = [enact(c6_9,"sign")]
+prove force([0],0,tc6_9,1)
+word c6_10 = enact(enact(r6,r10),enact(r6,"inv"),enact(r10,"inv"))
+read tc6_10 = [enact(c6_10,"sign")]
+prove force([0],0,tc6_10,1)
+word c6_11 = enact(enact(r6,r11),enact(r6,"inv"),enact(r11,"inv"))
+read tc6_11 = [enact(c6_11,"sign")]
+prove force([0],0,tc6_11,1)
+word c6_12 = enact(enact(r6,r12),enact(r6,"inv"),enact(r12,"inv"))
+read tc6_12 = [enact(c6_12,"sign")]
+prove force([0],0,tc6_12,1)
+word c6_13 = enact(enact(r6,r13),enact(r6,"inv"),enact(r13,"inv"))
+read tc6_13 = [enact(c6_13,"sign")]
+prove force([0],0,tc6_13,1)
+word c6_14 = enact(enact(r6,r14),enact(r6,"inv"),enact(r14,"inv"))
+read tc6_14 = [enact(c6_14,"sign")]
+prove force([0],0,tc6_14,1)
+word c6_15 = enact(enact(r6,r15),enact(r6,"inv"),enact(r15,"inv"))
+read tc6_15 = [enact(c6_15,"sign")]
+prove force([0],0,tc6_15,1)
+word c7_8 = enact(enact(r7,r8),enact(r7,"inv"),enact(r8,"inv"))
+read tc7_8 = [enact(c7_8,"sign")]
+prove force([0],0,tc7_8,1)
+word c7_9 = enact(enact(r7,r9),enact(r7,"inv"),enact(r9,"inv"))
+read tc7_9 = [enact(c7_9,"sign")]
+prove force([0],0,tc7_9,1)
+word c7_10 = enact(enact(r7,r10),enact(r7,"inv"),enact(r10,"inv"))
+read tc7_10 = [enact(c7_10,"sign")]
+prove force([0],0,tc7_10,1)
+word c7_11 = enact(enact(r7,r11),enact(r7,"inv"),enact(r11,"inv"))
+read tc7_11 = [enact(c7_11,"sign")]
+prove force([0],0,tc7_11,1)
+word c7_12 = enact(enact(r7,r12),enact(r7,"inv"),enact(r12,"inv"))
+read tc7_12 = [enact(c7_12,"sign")]
+prove force([0],0,tc7_12,1)
+word c7_13 = enact(enact(r7,r13),enact(r7,"inv"),enact(r13,"inv"))
+read tc7_13 = [enact(c7_13,"sign")]
+prove force([0],0,tc7_13,1)
+word c7_14 = enact(enact(r7,r14),enact(r7,"inv"),enact(r14,"inv"))
+read tc7_14 = [enact(c7_14,"sign")]
+prove force([0],0,tc7_14,1)
+word c7_15 = enact(enact(r7,r15),enact(r7,"inv"),enact(r15,"inv"))
+read tc7_15 = [enact(c7_15,"sign")]
+prove force([0],0,tc7_15,1)
+word c8_9 = enact(enact(r8,r9),enact(r8,"inv"),enact(r9,"inv"))
+read tc8_9 = [enact(c8_9,"sign")]
+prove force([0],0,tc8_9,1)
+word c8_10 = enact(enact(r8,r10),enact(r8,"inv"),enact(r10,"inv"))
+read tc8_10 = [enact(c8_10,"sign")]
+prove force([0],0,tc8_10,1)
+word c8_11 = enact(enact(r8,r11),enact(r8,"inv"),enact(r11,"inv"))
+read tc8_11 = [enact(c8_11,"sign")]
+prove force([0],0,tc8_11,1)
+word c8_12 = enact(enact(r8,r12),enact(r8,"inv"),enact(r12,"inv"))
+read tc8_12 = [enact(c8_12,"sign")]
+prove force([0],0,tc8_12,1)
+word c8_13 = enact(enact(r8,r13),enact(r8,"inv"),enact(r13,"inv"))
+read tc8_13 = [enact(c8_13,"sign")]
+prove force([0],0,tc8_13,1)
+word c8_14 = enact(enact(r8,r14),enact(r8,"inv"),enact(r14,"inv"))
+read tc8_14 = [enact(c8_14,"sign")]
+prove force([0],0,tc8_14,1)
+word c8_15 = enact(enact(r8,r15),enact(r8,"inv"),enact(r15,"inv"))
+read tc8_15 = [enact(c8_15,"sign")]
+prove force([0],0,tc8_15,1)
+word c9_10 = enact(enact(r9,r10),enact(r9,"inv"),enact(r10,"inv"))
+read tc9_10 = [enact(c9_10,"sign")]
+prove force([0],0,tc9_10,1)
+word c9_11 = enact(enact(r9,r11),enact(r9,"inv"),enact(r11,"inv"))
+read tc9_11 = [enact(c9_11,"sign")]
+prove force([0],0,tc9_11,1)
+word c9_12 = enact(enact(r9,r12),enact(r9,"inv"),enact(r12,"inv"))
+read tc9_12 = [enact(c9_12,"sign")]
+prove force([0],0,tc9_12,1)
+word c9_13 = enact(enact(r9,r13),enact(r9,"inv"),enact(r13,"inv"))
+read tc9_13 = [enact(c9_13,"sign")]
+prove force([0],0,tc9_13,1)
+word c9_14 = enact(enact(r9,r14),enact(r9,"inv"),enact(r14,"inv"))
+read tc9_14 = [enact(c9_14,"sign")]
+prove force([0],0,tc9_14,1)
+word c9_15 = enact(enact(r9,r15),enact(r9,"inv"),enact(r15,"inv"))
+read tc9_15 = [enact(c9_15,"sign")]
+prove force([0],0,tc9_15,1)
+word c10_11 = enact(enact(r10,r11),enact(r10,"inv"),enact(r11,"inv"))
+read tc10_11 = [enact(c10_11,"sign")]
+prove force([0],0,tc10_11,1)
+word c10_12 = enact(enact(r10,r12),enact(r10,"inv"),enact(r12,"inv"))
+read tc10_12 = [enact(c10_12,"sign")]
+prove force([0],0,tc10_12,1)
+word c10_13 = enact(enact(r10,r13),enact(r10,"inv"),enact(r13,"inv"))
+read tc10_13 = [enact(c10_13,"sign")]
+prove force([0],0,tc10_13,1)
+word c10_14 = enact(enact(r10,r14),enact(r10,"inv"),enact(r14,"inv"))
+read tc10_14 = [enact(c10_14,"sign")]
+prove force([0],0,tc10_14,1)
+word c10_15 = enact(enact(r10,r15),enact(r10,"inv"),enact(r15,"inv"))
+read tc10_15 = [enact(c10_15,"sign")]
+prove force([0],0,tc10_15,1)
+word c11_12 = enact(enact(r11,r12),enact(r11,"inv"),enact(r12,"inv"))
+read tc11_12 = [enact(c11_12,"sign")]
+prove force([0],0,tc11_12,1)
+word c11_13 = enact(enact(r11,r13),enact(r11,"inv"),enact(r13,"inv"))
+read tc11_13 = [enact(c11_13,"sign")]
+prove force([0],0,tc11_13,1)
+word c11_14 = enact(enact(r11,r14),enact(r11,"inv"),enact(r14,"inv"))
+read tc11_14 = [enact(c11_14,"sign")]
+prove force([0],0,tc11_14,1)
+word c11_15 = enact(enact(r11,r15),enact(r11,"inv"),enact(r15,"inv"))
+read tc11_15 = [enact(c11_15,"sign")]
+prove force([0],0,tc11_15,1)
+word c12_13 = enact(enact(r12,r13),enact(r12,"inv"),enact(r13,"inv"))
+read tc12_13 = [enact(c12_13,"sign")]
+prove force([0],0,tc12_13,1)
+word c12_14 = enact(enact(r12,r14),enact(r12,"inv"),enact(r14,"inv"))
+read tc12_14 = [enact(c12_14,"sign")]
+prove force([0],0,tc12_14,1)
+word c12_15 = enact(enact(r12,r15),enact(r12,"inv"),enact(r15,"inv"))
+read tc12_15 = [enact(c12_15,"sign")]
+prove force([0],0,tc12_15,1)
+word c13_14 = enact(enact(r13,r14),enact(r13,"inv"),enact(r14,"inv"))
+read tc13_14 = [enact(c13_14,"sign")]
+prove force([0],0,tc13_14,1)
+word c13_15 = enact(enact(r13,r15),enact(r13,"inv"),enact(r15,"inv"))
+read tc13_15 = [enact(c13_15,"sign")]
+prove force([0],0,tc13_15,1)
+word c14_15 = enact(enact(r14,r15),enact(r14,"inv"),enact(r15,"inv"))
+read tc14_15 = [enact(c14_15,"sign")]
+prove force([0],0,tc14_15,1)
