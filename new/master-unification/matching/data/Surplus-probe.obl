@@ -1,0 +1,12 @@
+model Surplus { case 15 }
+read u = [0,0,0,0,0,1,1,1,1,1,1,1,1,1,1]
+read v = [0,1,1,1,1,0,1,1,1,0,1,1,0,1,0]
+read room = [0,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read flat = other(u,v)
+read fix = other(flat,change(u,v))
+prove covers(u,room)
+prove covers(v,room)
+prove covers(flat,room)
+prove force(flat,0,room,"free")
+prove covers(fix,room)
+prove derive([u,v],room)

@@ -1,0 +1,11 @@
+model Stall { case 9 }
+read keepA = [0,0,0,0,1,1,1,1,1]
+read keepB = [0,1,1,1,0,1,0,1,0]
+read large = [0,0,0,0,0,0,1,1,1]
+read opp = [0,0,1,1,0,1,0,0,0]
+read both = change(keepA,keepB)
+read flip = other(large,opp)
+prove force(keepA,1,flip,1)
+prove force(keepB,1,flip,1)
+refute force(both,1,flip,1)
+refute force(both,1,large,"free")
