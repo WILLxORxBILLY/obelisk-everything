@@ -6671,6 +6671,107 @@
         "commit": "d75727c729d123247db43ec0c1e79a1828111097",
         "path": "framework-20261223/checks/GetsHeavy.lean"
       }
+    },
+    {
+      "id": "C78",
+      "aliases": [
+        "Core-LXXVIII"
+      ],
+      "uses": [
+        "G11",
+        "N13",
+        "C77"
+      ],
+      "status": "conditional",
+      "source": "C78",
+      "locator": "§§1–3, one-particle realignment, squareclass lemma and two-stage split",
+      "hypotheses": "Real three-mode one-particle state with populations a+b+c=1. For synthesis start localized, allow only finite real binary normalized integer rotations, signs and permutations. No postselection.",
+      "statement": "For τ=abc/(a²+b²+c²), GM₂=log(1+4τ+8τ²)/2 has its unique population maximum at uniform thirds. Binary normalizers have even valuation at three, excluding the required square root. In the specified two-stage family the best entropy loss at total first-stage cap L is of order L⁻⁴ by the Pell recurrence.",
+      "evidence": {
+        "blob": "372ec615c281664118cfc33f406bd4b725cffbcf",
+        "commit": "5e137a673a1daf4447978ea94df64959ffa096ee",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/CORE-LXXVIII-MAXIMAL-ENTROPY-BINARY-COUNT-OBSTRUCTION.md"
+      }
+    },
+    {
+      "id": "N14",
+      "aliases": [
+        "signal-reuse"
+      ],
+      "uses": [
+        "A30",
+        "A33"
+      ],
+      "status": "lean-replay",
+      "source": "N14",
+      "locator": "Reuse.lean, encode through reversible",
+      "hypotheses": "An alternating reciprocal binary bank with the cancellation laws of Reuse.Bank. Let P(u,v)=turn(u,v)+v, f(x)=B(a,x)B(b,x).",
+      "statement": "P(b,P(x,a)) gives f(x)b and comparing this to x returns f(x). If B(a,b)=1 no fixed grade can do so on all x. The three-turn control acts on x by turn(t,x) when f is true, fixing x otherwise. Orthogonality of t to a and b suffices for involutivity.",
+      "evidence": {
+        "blob": "65b12239896ecc92c313c588898017f725effe2f",
+        "commit": "4d7db6717dbbf4c128e7c51bf8ec4565772cd425",
+        "path": "new/promotion-question/Reuse.lean"
+      }
+    },
+    {
+      "id": "N15",
+      "aliases": [
+        "native-promotion-test"
+      ],
+      "uses": [
+        "N14",
+        "N04"
+      ],
+      "status": "finite-rust",
+      "source": "N15",
+      "locator": "native/Plane.obl, Gate.obl, RankFour.obl and RankEight.obl",
+      "hypotheses": "Use exactly the four supplied banks and the Fundamental evaluator. Invert all verdict requests in a bank as a control.",
+      "statement": "All 19 requests match and all controls reverse satisfaction with unchanged evidence. These are checks of supplied programs. Independent reversible reuse has a weaker contract than a single grade representing a question at every probe.",
+      "evidence": {
+        "blob": "608ea72a2e179271f699d35998eca625617e2900",
+        "commit": "4d7db6717dbbf4c128e7c51bf8ec4565772cd425",
+        "path": "new/promotion-question/README.md"
+      }
+    },
+    {
+      "id": "G12",
+      "aliases": [
+        "twin-fronts"
+      ],
+      "uses": [
+        "U04"
+      ],
+      "status": "reported",
+      "source": "G12",
+      "locator": "Visual atlas changelog §37",
+      "hypotheses": "Four designed pairs with matching front inscriptions and different facts assigned at the back.",
+      "statement": "Any reader restricted to the common front gives the same result on both members. In particular it cannot decide whether the bearers exchanged. This is an illustration of access restrictions. The physical fabrication and the geometry of each exported model have not been verified here.",
+      "evidence": {
+        "blob": "5696b1ea428336b346d9c13eac3164bd1e228167",
+        "commit": "9c90d9becb118f2e2f0c8fc11c4e159eabf084ee",
+        "path": "deep-pass-20261222/visual-atlas/CHANGELOG.md"
+      }
+    },
+    {
+      "id": "E38",
+      "aliases": [
+        "framework-inputs"
+      ],
+      "uses": [
+        "E34",
+        "E36",
+        "E37"
+      ],
+      "status": "reported",
+      "source": "E38",
+      "locator": "CHAIN step 662, ten inputs and exclusions",
+      "hypotheses": "Separate counting and repeatable steps from symmetry, an endless direction, link dynamics and charge, vacuum and mass assumptions.",
+      "statement": "The revised framework treats isolation and weak binding as demands and explicitly supplies masses for the relevant species. It lists ten inputs without proving independence. The finite response result cannot set an electron mass.",
+      "evidence": {
+        "blob": "338df85f3bb4be5fe877a593c7fc9fc64e1a299e",
+        "commit": "b7b3abfdcbfb8574cb9384e5c8ed7735d3ca14af",
+        "path": "framework-20261223/CHAIN.md"
+      }
     }
   ],
   "discovery": {
@@ -6693,7 +6794,7 @@
     "audit": "audit.json",
     "advances": "advances.json",
     "supplementary_native": "advance-native.json",
-    "supplement_cutoff": "2027-01-02T16:26:26.706648+00:00",
+    "supplement_cutoff": "2027-01-02T16:30:44.157287+00:00",
     "further": "further.json"
   }
 }

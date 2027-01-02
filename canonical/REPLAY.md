@@ -215,3 +215,9 @@ Run `python3 -B canonical/tools/mixer.py` after the Rust build with SymPy 1.14.0
 The [integer search](concordance/core77-count-optimum.js) uses BigInt for ordering and floating point only for the displayed gaps. Independently the driver advances the bracketing integer monotonically with each total and checks all 14 reported cap results, including residuals. Expect counts 19723 and 16585 with quartic residual −71201809 at cap 100000.
 
 The Lean 4.36 charge build checks [AllOrNone](proofs/framework/AllOrNone.lean) and [GetsHeavy](proofs/framework/GetsHeavy.lean). Both ports replace five imports with Mathlib. In the latter, field_simp closes the equality in stays so the port removes the trailing ring tactic. All six axiom reports use subsets of the standard three. The original files remain pinned at [E36](registry/THEOREMS.md#e36) and [E37](registry/THEOREMS.md#e37).
+
+### Three-mode preparation and signal reuse
+
+With SymPy 1.14.0 run `python3 -I canonical/concordance/core78-one-particle-count.py`. The [symbolic source](concordance/core78-one-particle-count.py) verifies the realignment and loss identities and twelve signed Pell errors. Expect 125/81 at equal populations. The field argument in [C78](registry/THEOREMS.md#c78) is a written proof.
+
+The standard Lean 4.15 invocation of charge_proofs.py now checks [Reuse.lean](registry/THEOREMS.md#n14) unchanged. Its seven printed axiom lists are empty or contain only propext. The supplemental native run in [intake](INTAKE.md) checks the four banks at [N15](registry/THEOREMS.md#n15). Expect 11 requests for Plane, two for Gate and three each for RankFour and RankEight, with as many inverted controls.

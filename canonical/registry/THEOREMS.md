@@ -3391,3 +3391,53 @@ A nonempty finite wave family and mean response m/(E²+m²), using totalized div
 The response is odd and zero at zero. Under the first premise it is at least r/2. Under the gap premise it is at most m/g² for nonnegative m. A persistent finite positive limit needs further control of the family and the order of limits.
 
 Depends on [E35](#e35).
+
+## C78
+
+**Core-LXXVIII** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/5e137a673a1daf4447978ea94df64959ffa096ee/new/joint-acquisition-frontier/core-concordance-v1/CORE-LXXVIII-MAXIMAL-ENTROPY-BINARY-COUNT-OBSTRUCTION.md) · §§1–3, one-particle realignment, squareclass lemma and two-stage split
+
+Real three-mode one-particle state with populations a+b+c=1. For synthesis start localized, allow only finite real binary normalized integer rotations, signs and permutations. No postselection.
+
+For τ=abc/(a²+b²+c²), GM₂=log(1+4τ+8τ²)/2 has its unique population maximum at uniform thirds. Binary normalizers have even valuation at three, excluding the required square root. In the specified two-stage family the best entropy loss at total first-stage cap L is of order L⁻⁴ by the Pell recurrence.
+
+Depends on [G11](#g11), [N13](#n13), [C77](#c77).
+
+## N14
+
+**signal-reuse** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/4d7db6717dbbf4c128e7c51bf8ec4565772cd425/new/promotion-question/Reuse.lean) · Reuse.lean, encode through reversible
+
+An alternating reciprocal binary bank with the cancellation laws of Reuse.Bank. Let P(u,v)=turn(u,v)+v, f(x)=B(a,x)B(b,x).
+
+P(b,P(x,a)) gives f(x)b and comparing this to x returns f(x). If B(a,b)=1 no fixed grade can do so on all x. The three-turn control acts on x by turn(t,x) when f is true, fixing x otherwise. Orthogonality of t to a and b suffices for involutivity.
+
+Depends on [A30](#a30), [A33](#a33).
+
+## N15
+
+**native-promotion-test** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/4d7db6717dbbf4c128e7c51bf8ec4565772cd425/new/promotion-question/README.md) · native/Plane.obl, Gate.obl, RankFour.obl and RankEight.obl
+
+Use exactly the four supplied banks and the Fundamental evaluator. Invert all verdict requests in a bank as a control.
+
+All 19 requests match and all controls reverse satisfaction with unchanged evidence. These are checks of supplied programs. Independent reversible reuse has a weaker contract than a single grade representing a question at every probe.
+
+Depends on [N14](#n14), [N04](#n04).
+
+## G12
+
+**twin-fronts** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/9c90d9becb118f2e2f0c8fc11c4e159eabf084ee/deep-pass-20261222/visual-atlas/CHANGELOG.md) · Visual atlas changelog §37
+
+Four designed pairs with matching front inscriptions and different facts assigned at the back.
+
+Any reader restricted to the common front gives the same result on both members. In particular it cannot decide whether the bearers exchanged. This is an illustration of access restrictions. The physical fabrication and the geometry of each exported model have not been verified here.
+
+Depends on [U04](#u04).
+
+## E38
+
+**framework-inputs** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/b7b3abfdcbfb8574cb9384e5c8ed7735d3ca14af/framework-20261223/CHAIN.md) · CHAIN step 662, ten inputs and exclusions
+
+Separate counting and repeatable steps from symmetry, an endless direction, link dynamics and charge, vacuum and mass assumptions.
+
+The revised framework treats isolation and weak binding as demands and explicitly supplies masses for the relevant species. It lists ten inputs without proving independence. The finite response result cannot set an electron mass.
+
+Depends on [E34](#e34), [E36](#e36), [E37](#e37).
