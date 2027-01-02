@@ -36,6 +36,14 @@ python3 verify_synthesis.py > synth-check.json
 cmp synth-check.json "$here/synth-check.json"
 lean Synthesis.lean > synthesis-lean.txt
 cmp synthesis-lean.txt "$here/synthesis-lean.txt"
+python3 lift.py
+python3 carry.py > carry.json
+cmp carry.json "$here/carry.json"
+python3 carry_native.py
+diff -qr carry-native "$here/carry-native"
+python3 check_carry.py
+lean Carry.lean > carry-lean.txt
+cmp carry-lean.txt "$here/carry-lean.txt"
 if [ "${VISUALS:-0}" = 1 ]; then
     python3 visuals.py
     cmp explorer.html "$here/explorer.html"
@@ -43,5 +51,8 @@ if [ "${VISUALS:-0}" = 1 ]; then
     python3 route_view.py
     cmp routes.html "$here/routes.html"
     python3 route_test.py
+    python3 carry_view.py
+    cmp carry.html "$here/carry.html"
+    python3 carry_test.py
 fi
 echo PASS

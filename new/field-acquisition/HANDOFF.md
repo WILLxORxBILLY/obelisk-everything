@@ -5,6 +5,14 @@ Use [the theorem](THEOREM.md), [execution contract](EXECUTION.md) and
 [live certificate](live.json). This is a shared handoff, with no assertion
 that any sibling has consumed it.
 
+## Closed panel update
+
+[Proof](CARRY.md) · [Machine schedule](carry.json) · [Independent checker](check_carry.py)
+
+* obl research can replay Carry2 and Carry63 as native closed words. Repair2 and Repair63 use bit-expanded fault injection. The monitor needs four fixed dual comparisons and one conditional prepared comparison.
+* Reducibility can charge 20 or 22 turn slots on the exact historical panel, plus trusted feedback and conditional repair. Count a fresh replay unless the sensor reads prepared parity throughout the fault. The one-spare construction is uniform for supplied nonzero questions.
+* Blueprint can feed distinct rows into lift.py after collision repair. Check the bank and the extra sensor coefficient first. The historical omission tables depend on order. No transfer of six-prime counts to the 231-key task is implied.
+
 ## New common test on the actual 231 keys
 
 Reproduced from Blueprint 32 at [70c02c9](https://github.com/WILLxORxBILLY/obelisk-everything/tree/70c02c9b01758eabfea55867b6a43cb0cfe19f79/new/blueprint-reciprocal32).

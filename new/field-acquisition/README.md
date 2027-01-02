@@ -25,6 +25,12 @@ python3 routed_compiler.py
 
 The first uses the original partner 2 with n−1 clean private bits. The second uses two F18 turns before a single quadratic-base read and inverse turns afterwards. The third fixes a CRT-decorated carrier and a shared quadratic field, then changes only the selected prime. The historical313 mode on the original six uses a single ordinary rational setting and reversible routing. All four are checked on the actual 704 noisy/clean cases per mode, plus reliable side records and already closed demands. Each mode specifies its additional assumptions.
 
+## Closed routing and one omitted turn
+
+[Proof, assumptions and costs](CARRY.md) · [Offline fault experiment](carry.html) · [Schedules](carry.json)
+
+A single extra prepared coordinate attains two turns per mask change uniformly. The historical panel attains 20 or 22 turns without adding a label. Four trusted dual checks and one conditional prepared check identify an active omission. The clean-boundary-only sensor contract requires a fresh run after repair.
+
 ## Replay
 
 Use the release ZIP for a self-contained copy of the public interpreter sources, or this folder in the full base repository. The ZIP omits the toolchains and third-party Cargo packages. The public archive lacks obelisk-v8's crate. build.sh copies the documented obelisk-core-stand-in into a temporary tree without modifying the historical interpreter, and requires byte equality with the archived dictionary receipt. This verifies the selected dictionary, not full v8 equivalence. No private v6 sources are required.
@@ -51,4 +57,4 @@ The JSON format uses bit 0 for the first prime, integer row masks, and explicit 
 
 ## Checks and scope
 
-All main commands in the fresh replay exited zero on the recorded versions. Nine .obl files carry 660 judgments including deliberate refutations. One flipped claim per file is required to fail. The provisional failed discoveries supply the required repair collisions. Lean checks thirteen components independently, see lean.txt and synthesis-lean.txt. The verifier uses independent prime sieving and local tests, not an independent proof of the local-global theorem. The run includes no physical measurements, Diophantine search, or universal speed comparison.
+All main commands in the fresh replay exited zero on the recorded versions. Thirteen .obl files carry 881 judgments including deliberate refutations. One flipped claim per file is required to fail. The provisional failed discoveries supply the required repair collisions. Lean checks seventeen components independently, see lean.txt, synthesis-lean.txt and carry-lean.txt. The verifier uses independent prime sieving and local tests, not an independent proof of the local-global theorem. The run includes no physical measurements, Diophantine search, or universal speed comparison.
