@@ -1042,6 +1042,9 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   Friedmann). Lincoln's lead, not tried: if the register makes resting things without end, a closed plane-and-time start
   with a fixed strength cannot stay at rest, which would tie growth to "it goes on". **The map now reads, combining the two
   views:** see "The strength" under section 18's open list.
+- *Turok, Common_16_Forced* (`1275fa7e5`, merged; rechecked here: 15 judgments satisfied, each refused when turned round
+  alone, `gen18.py` rebuilds it byte for byte; in run_all): the midnight link theorem's part 6 in one native model, 19,970
+  runs, with `Disagree` as the control. Named in `closure/midnight/MIDNIGHT-FOUNDATION.md`, section 8.
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
 Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
