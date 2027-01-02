@@ -1,0 +1,10 @@
+model Ring {
+port [g1,g2,g4,g8,g16,g32,g64,g128]
+compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]]
+}
+word x = word("XXII")
+word z = word("ZIII")
+word axis = enact(x,z)
+word reverse = enact(z,x)
+word first = word("JXII")
+word square = enact(axis,axis)

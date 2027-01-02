@@ -1,0 +1,23 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>S4 · Guest circuit packet</title>
+<style>
+*{box-sizing:border-box}body{max-width:970px;margin:auto;background:#faf9f5;color:#123049;font:16px/1.55 system-ui;padding:3vw}small,strong{color:#006e69}h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em;line-height:1.1;margin:.4em 0}header{display:flex;align-items:end;gap:12px;flex-wrap:wrap}select,a{display:block;background:white;padding:9px 14px;border:1px solid #a6babd;border-radius:6px;color:inherit;font:inherit}a{background:#006e69;color:white;text-decoration:none}pre{background:#122f46;color:#edf7f5;padding:1rem;border-radius:9px;font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}img{width:100%}label{font-size:14px}p{max-width:78ch}
+</style>
+<small>PROTECTED QUANTUM CODES   /   OFFLINE EXPORT</small>
+<h1>The coherent S4 pilot</h1>
+<p><strong>0 of 2,048 shots collected.</strong> This page only exports circuits. It does not connect to a service or generate observations.</p>
+<img src="tile.svg" alt="One T tile with two CNOTs, with H then Z on both active sites for the X circuit">
+<header><label>Gate set<select id=format><option value=tile>Clifford + T</option><option value=portable>QASM 2 · CX and rotations</option><option value=S4>Original · hqslib1</option></select></label>
+<label>Readout<select id=axis><option>Z</option><option>X</option></select></label><a id=save>Save circuit</a></header>
+<pre></pre>
+<p>Use one matched pair only. Keep the first barrier, all four readouts and all shots. Repeat Z then X eight times, 128 shots per batch. Retain the job receipts, timing, compiled gates and calibration evidence. A port to another processor is a replication.</p>
+<script>
+const src={"tile_Z": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[4];\ncreg c[4];\nsdg q[0];\ncx q[0],q[1];\nh q[0];\nt q[0];\nh q[0];\ncx q[0],q[1];\ns q[0];\nbarrier q[0],q[1],q[2],q[3];\nmeasure q[0] -> c[0];\nmeasure q[1] -> c[1];\nmeasure q[2] -> c[2];\nmeasure q[3] -> c[3];\n", "portable_Z": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\n\nqreg q[4];\ncreg c[4];\nrx(pi/2) q[0];\nry(-pi/2) q[1];\ncx q[0],q[1];\nrz(pi/4) q[1];\ncx q[0],q[1];\nrx(-pi/2) q[0];\nry(pi/2) q[1];\nbarrier q[0],q[1],q[2],q[3];\nmeasure q[0] -> c[0];\nmeasure q[1] -> c[1];\nmeasure q[2] -> c[2];\nmeasure q[3] -> c[3];\n", "S4_Z": "OPENQASM 2.0;\ninclude \"hqslib1.inc\";\n\nqreg q[4];\ncreg c[4];\nU1q(0.5*pi,0.0*pi) q[0];\nU1q(3.5*pi,0.5*pi) q[1];\nRZZ(0.25*pi) q[0],q[1];\nU1q(3.5*pi,0.0*pi) q[0];\nU1q(0.5*pi,0.5*pi) q[1];\nbarrier q[0],q[1],q[2],q[3];\nmeasure q[0] -> c[0];\nmeasure q[1] -> c[1];\nmeasure q[2] -> c[2];\nmeasure q[3] -> c[3];\n", "tile_X": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[4];\ncreg c[4];\nsdg q[0];\ncx q[0],q[1];\nh q[0];\nt q[0];\nh q[0];\ncx q[0],q[1];\ns q[0];\nbarrier q[0],q[1],q[2],q[3];\nh q[0];\nz q[0];\nh q[1];\nz q[1];\nbarrier q[0],q[1],q[2],q[3];\nmeasure q[0] -> c[0];\nmeasure q[1] -> c[1];\nmeasure q[2] -> c[2];\nmeasure q[3] -> c[3];\n", "portable_X": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\n\nqreg q[4];\ncreg c[4];\nrx(pi/2) q[0];\nry(-pi/2) q[1];\ncx q[0],q[1];\nrz(pi/4) q[1];\ncx q[0],q[1];\nrx(-pi/2) q[0];\nry(pi/2) q[1];\nbarrier q[0],q[1],q[2],q[3];\nry(-pi/2) q[0];\nry(-pi/2) q[1];\nbarrier q[0],q[1],q[2],q[3];\nmeasure q[0] -> c[0];\nmeasure q[1] -> c[1];\nmeasure q[2] -> c[2];\nmeasure q[3] -> c[3];\n", "S4_X": "OPENQASM 2.0;\ninclude \"hqslib1.inc\";\n\nqreg q[4];\ncreg c[4];\nU1q(0.5*pi,0.0*pi) q[0];\nU1q(3.5*pi,0.5*pi) q[1];\nRZZ(0.25*pi) q[0],q[1];\nU1q(3.5*pi,0.0*pi) q[0];\nU1q(0.5*pi,0.5*pi) q[1];\nbarrier q[0],q[1],q[2],q[3];\nU1q(3.5*pi,0.5*pi) q[0];\nU1q(3.5*pi,0.5*pi) q[1];\nbarrier q[0],q[1],q[2],q[3];\nmeasure q[0] -> c[0];\nmeasure q[1] -> c[1];\nmeasure q[2] -> c[2];\nmeasure q[3] -> c[3];\n"},el=x=>document.getElementById(x)
+function update(){
+let k=el('format').value+'_'+el('axis').value, s=src[k]
+document.querySelector('pre').textContent=s
+el('save').download=k+'.qasm'
+el('save').href='data:text/plain;charset=utf-8,'+encodeURIComponent(s)
+}
+el('format').onchange=el('axis').onchange=update;update()
+</script></html>
