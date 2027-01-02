@@ -31,8 +31,8 @@ Billy, 1 January 2027: "ALL COLORS AND REPRESENTATIONS MUST HAVE MATHEMATICAL OR
 | `lanes.html` | Who read whom before writing. Every lane is a thread, and a table holds the same facts. Choose a commit and see its past. Choose two and see what they share |
 | `islands.html` | Which quotes are alike. All quotes of all readers as a landscape of columns. Raise the level, and groups stay that say nearly the same. Open one and see who had read whom |
 | `corrections.html` | What was corrected. Every document of the deep pass through all its editions, as a block. Open a passage to see its old and its new words, and the finding of the audit that asked for the change |
-| `algebra.html` | Five objects you can work by hand: the cover, the sixteen ways two contacts can meet, the quarter turns, the half twist, the odd ring |
-| `models/` | The same five objects as GLB, STEP and STL |
+| `algebra.html` | Six objects you can work by hand: the cover, the sixteen ways two contacts can meet, the quarter turns, the half twist, the odd ring, and all 15,625 sign charts on four marks |
+| `models/` | The same six objects as GLB, STEP and STL |
 | `plates/` | Print sheets as SVG and PDF, with a key and a title block |
 
 More views are planned in `ROADMAP.md`. Changes are in `CHANGELOG.md`.
@@ -91,7 +91,7 @@ It was built and checked with Python 3.13, Node 22 with Playwright and its Chrom
 - `tools/corrections.py` follows every passage of every document through the git history, and collects the findings of all audits. Without that history it leaves its data file as it is.
 - `tools/scan_lanes.py GIT_DIR` reads the lanes' own git history and writes two tables, `data/lanes-commits.tsv` and `data/lanes-reading.tsv`. It needs a clone that holds the lanes' branches, and it runs only when the pin list changes. `tools/build_lanes.py` computes the rest from the two tables.
 - `tools/lanes_notes.json` says which session writes for which lane, and holds an agent's reading of each place where a lane names a file but no commit.
-- `tools/algebra.py` computes the five objects exactly, with integers, and writes one geometry file. `tools/algebra_notes.json` holds their texts, conditions and sources.
+- `tools/algebra.py` computes the six objects exactly, with integers, and writes one geometry file. `tools/algebra_notes.json` holds their texts, conditions and sources.
 - `tools/palette.py --write` computes the colours from the contract and writes them into the style sheet.
 - `tools/kit/` is the source of the 3D kit. `tools/kit/build.sh NODE_DIR` bundles it with three.js into `assets/kit.js`.
 - `tools/fonts.py`, `tools/fonts_print.py` and `tools/vendor_katex.py` make the font and formula files. The PDFs use fixed weights of the page font, so that they hold no Type 3 font. Their licences are in `assets/licences/`.

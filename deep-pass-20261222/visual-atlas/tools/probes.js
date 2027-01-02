@@ -54,7 +54,7 @@ window.PROBES = {
   /* every exhibit: what is drawn, and whether what it says is what the algebra says */
   algebra() {
     const V = atlasView, E = ATLAS.algebra.exhibits, out = { stats: {}, parts: {} };
-    for (const id of ['ring', 'band', 'turns', 'cross', 'cover']) { V.select(id, true); V.stage.settle(); out.stats[id] = V.stage.stats(); out.parts[id] = V.made[id].count(); }
+    for (const id of ['charts', 'ring', 'band', 'turns', 'cross', 'cover']) { V.select(id, true); V.stage.settle(); out.stats[id] = V.stage.stats(); out.parts[id] = V.made[id].count(); }
     /* cover: every word of up to five contacts on the chain, against the shortest word to the same signed act */
     const c = V.made.cover.test, X = E.cover, ch = X.chainOf, words = [[]];
     for (let i = 0; i < words.length; i++) if (words[i].length < 5) for (const k of ch) words.push([...words[i], k]);
@@ -91,7 +91,33 @@ window.PROBES = {
     out.map = [...document.querySelectorAll('.mt')].map((b) => { const m = +b.dataset.m; document.querySelector(`.mt[data-m="${m}"]`).click(); const on = [...document.querySelectorAll('.mt[aria-pressed="true"]')].map((e) => +e.dataset.m); document.querySelector(`.mt[data-m="${m}"]`).click(); return [m, b.querySelector('span').textContent, on.join()]; });
     V.select('band', true);
     out.band = [0, 1].map((b) => [0, 6, 12].map((k) => V.made.band.test.at(b, k)[0]));
+    out.charts = this.charts();
     V.select('cover', true);
+    V.stage.settle();
+    return out;
+  },
+
+  /* every sign chart: what each block stands for, where it is drawn, what it shows and says */
+  charts() {
+    const V = atlasView, E = ATLAS.algebra.exhibits.charts, out = { steps: [], off: 0, tone: 0, say: 0, drawn: 0, only: [] };
+    V.select('charts', true);
+    const X = V.made.charts, t = X.test, n = E.cells.length, m = new Kit.THREE.Matrix4(), code = (s) => (!s ? 0 : s[0] > 0 ? (s[1] > 0 ? 1 : 2) : s[1] > 0 ? 3 : 4);
+    for (const s of [0, 1, 2, 3, 4]) { t.step(s); V.stage.settle(); const c = X.count(); out.steps.push([c.shown, c.blackShown]); }
+    t.step(0); V.stage.settle();
+    const hides = (i) => { const s = E.sizes[E.cells.charCodeAt(i) - 97]; return s[0] > s[1]; }, seen = new Set();
+    let read = '';
+    for (let i = 0; i < n; i++) {
+      const ch = t.chart(i), w = t.words(i);
+      read += [[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]].map(([a, b]) => code((ch.find((c) => c.e[0] === a && c.e[1] === b) || {}).s)).join('');
+      if (!!w.w !== hides(i) || w.say.includes('the word is \u22121') !== hides(i) || w.L !== E.sizes[E.cells.charCodeAt(i) - 97][0]) out.say++;
+    }
+    out.read = read;
+    t.blocks((i, top, low, mt, ml) => { const p = t.place(i); m.fromArray(mt); const a = m.elements.slice(12, 15); m.fromArray(ml); const b = m.elements.slice(12, 15); out.off = Math.max(out.off, Math.abs(a[0] - p[0] * E.pitch), Math.abs((a[1] + b[1]) / 2 - p[1] * E.pitch), Math.abs(a[2] - p[2] * E.pitch), a[1] > b[1] ? 0 : 99); seen.add(p.join()); if (top !== 1 || low !== (hides(i) ? 2 : 1)) out.tone++; });
+    out.places = seen.size;
+    let s = 7;
+    for (let k = 0; k < 40; k++) { s = (s * 16807) % 2147483647; const i = s % n; t.choose(i); V.stage.settle(); const ch = t.chart(i), d = t.drawn(); if (d.length !== ch.length || ch.some((c, j) => d[j][0] !== (c.s[0] > 0 ? 1 : 2) || d[j][1] !== (c.s[1] > 0 ? 1 : 2) || d[j][2] > 1e-3)) out.drawn++; }
+    t.choose(null); t.step(4); V.stage.settle();
+    for (const b of document.querySelectorAll('.why .lk')) { const name = b.textContent, at = () => [...document.querySelectorAll('.why .lk')].find((x) => x.textContent === name); at().click(); V.stage.settle(); out.only.push(X.count().lit); at().click(); }
     V.stage.settle();
     return out;
   },

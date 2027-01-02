@@ -1,14 +1,14 @@
 /* The algebra exhibits. Agent-written. Data: data/algebra.js, computed exactly by tools/algebra.py, which also gives the CAD files.
-   One grammar for all five (tools/encodings.json, view 'algebra'): grey has no sign; white is +1 and black is -1 against a named reference;
+   One grammar for all six (tools/encodings.json, view 'algebra'): grey has no sign; white is +1 and black is -1 against a named reference;
    a black rod joins two things that are other; a thin track is one contact; a coin is the sign of going round once. */
 (function () {
   'use strict';
   const A = window.Atlas, D = window.ATLAS, X = D.algebra, EX = X.exhibits, NOTE = X.notes, MOD = D.models || {}, h = A.h, K = window.Kit, T = K.THREE;
-  const q = new URLSearchParams(location.search), still = q.get('still') === '1', IDS = ['cover', 'cross', 'turns', 'band', 'ring'];
+  const q = new URLSearchParams(location.search), still = q.get('still') === '1', IDS = ['cover', 'cross', 'turns', 'band', 'ring', 'charts'];
   const TONES = ['grey', 'white', 'black', 'hair', 'supplied'], tone = (m) => TONES.indexOf(m), GREY = 0, WHITE = 1, BLACK = 2;
   const MINUS = '\u2212', DOT = '\u00b7', V = (p) => new T.Vector3(p[0], p[1], p[2]), sgn = (s) => (s > 0 ? '+1' : MINUS + '1');
   A.bar('algebra', { key: () => A.openKey(['contract:algebra', 'roles', 'evidence', 'words'], h('p', { class: 'note' }, 'Every mark here stands for one fact of the algebra. What is free in a drawing, because it carries no fact, is listed in the panel of each object.')) });
-  A.$('#sub').textContent = `Five objects, computed exactly and built from one geometry file, in the browser and as CAD. Nothing here is derived from the primitives alone: each object stands on supplied premises. ${A.builtFrom()}.`;
+  A.$('#sub').textContent = `Six objects, computed exactly and built from one geometry file, in the browser and as CAD. Nothing here is derived from the primitives alone: each object stands on supplied premises. ${A.builtFrom()}.`;
 
   /* ---------------------------------------------------------------- stage and parts */
   const host = A.$('#stage'), stage = new K.Stage(host, { label: 'The object in 3D. Every control below it works without the picture, and the table holds the same facts. Arrow keys turn, shift and arrow keys move, plus and minus zoom, zero shows all.', shadowSize: 2048 });
@@ -26,6 +26,7 @@
     coin: (r, d) => new T.CylinderGeometry(r, r, d[6], 48),
     half: (r) => K.solids.join([new T.SphereGeometry(r, 32, 14, 0, Math.PI * 2, 0, Math.acos(GAP / r)), new T.CircleGeometry(Math.sqrt(r * r - GAP * GAP), 32).rotateX(Math.PI / 2).translate(0, GAP, 0)].map((g) => K.solids.part(g, 0))),
     slab: () => new T.BoxGeometry(1, 1, 1),
+    cell: (r) => new T.BoxGeometry(r, r / 2, r),
     cone: (r) => new T.ConeGeometry(r, r * 2.3, 20),
     ring: (r) => new T.TorusGeometry(r, r * 0.17, 12, 44),
     arc: (r, d) => new T.TorusGeometry(d[9], r, 12, Math.max(10, Math.round((d[11] - d[10]) * 14)), d[11] - d[10])
@@ -467,6 +468,102 @@
     };
   }
 
+  /* ================================================================ 6. every sign chart on four marks */
+  function charts() {
+    const E = EX.charts, own = [], R = E.reach, W = 2 * R + 1, N = W * W * W, D = E.pitch, B = E.block, S = { step: 4, sel: null, only: null, h: E.half, goal: E.half, had: N, part: 1 }, BIG = (R + 1.5) * D;
+    const spot = (i) => [Math.floor(i / (W * W)) - R, (Math.floor(i / W) % W) - R, (i % W) - R], index = (p) => ((p[0] + R) * W + p[1] + R) * W + p[2] + R;
+    const size = (i) => E.sizes[E.cells.charCodeAt(i) - 97], hides = (i) => size(i)[0] > size(i)[1];
+    /* the two contacts of an axis at a place on it: the signs at their ends, or null. The same rule as in tools/algebra.py */
+    const option = (c) => { const k = Math.abs(c) - 1, s = E.signs; if (c === 0) return [null, null]; if (k < 4) return c < 0 ? [s[k], null] : [null, s[k]]; const [i, j] = k < 8 ? [0, k - 4] : [1, 11 - k]; return c < 0 ? [s[3 - i], s[j]] : [s[i], s[3 - j]]; };
+    const chart = (i) => spot(i).flatMap((c, a) => option(c).map((s, k) => s && { e: E.axes[a][k], s })).filter(Boolean).sort((a, b) => a.e[0] * 10 + a.e[1] - b.e[0] * 10 - b.e[1]);
+    const nameOf = (c) => c.e.join(''), signed = (c) => `${nameOf(c)} (${c.s.map((s) => (s > 0 ? '+' : MINUS)).join(', ')})`, at = (c, m) => c.s[c.e.indexOf(m)];
+    /* why a chart hides a sign: the two contacts that do it, or null */
+    function why(ch) {
+      for (let i = 0; i < ch.length; i++) for (let j = i + 1; j < ch.length; j++) if (!ch[i].e.some((m) => ch[j].e.includes(m))) return { two: [ch[i], ch[j]], mark: 0 };
+      for (let i = 0; i < ch.length; i++) for (let j = i + 1; j < ch.length; j++) { const m = ch[i].e.find((v) => ch[j].e.includes(v)); if (at(ch[i], m) === at(ch[j], m)) return { two: [ch[i], ch[j]], mark: m }; }
+      return null;
+    }
+    /* the last step that a chart survives: 4 if it hides no sign. The blocks stand in the list in this order, so that the first ones are the ones that are left */
+    const PLACE = Array.from({ length: N }, (_, i) => spot(i)), HIDES = PLACE.map((_, i) => hides(i)), COUNT = PLACE.map((p) => p.filter(Boolean).length);
+    const LAST = PLACE.map((p, i) => { const a = p.findIndex((c) => Math.abs(c) > E.near); return a >= 0 ? a : HIDES[i] ? 3 : 4; }), ORDER = PLACE.map((_, i) => i).sort((a, b) => LAST[b] - LAST[a] || a - b), inStep = (i, s) => LAST[i] >= s;
+    const big = new Float32Array(N).fill(1);
+    /* what each block shows: white above; below white too, or black if the chart hides a sign */
+    const top = crowd(own, 'cell', B, N), low = crowd(own, 'cell', B, N), pick = new K.Picker(stage);
+    const set = (n) => { const [x, y, z] = PLACE[ORDER[n]].map((v) => v * D), k = big[n]; top.put(n, x, y + (k * B) / 4, z, k); low.put(n, x, y - (k * B) / 4, z, k); };
+    ORDER.forEach((i, n) => { set(n); top.paint(n, WHITE); low.paint(n, HIDES[i] ? BLACK : WHITE); });
+    const both = [[top, pick.add(top.mesh, ORDER.map((i) => ({ i })))], [low, pick.add(low.mesh, ORDER.map((i) => ({ i })))]], draws = (n) => both.forEach(([c, t]) => { c.mesh.count = t.count = n; if (c.ghost) c.ghost.count = n; });
+    /* blocks that go shrink to nothing, blocks that come back grow. Then only the ones that are left are drawn */
+    const move = (dt) => { const keep = E.steps[S.step], from = Math.min(keep, S.had), to = Math.max(keep, S.had), goal = keep < S.had ? 0 : 1; if (from === to) return false; S.part = stage.reduced || still ? 1 : Math.min(1, S.part + dt / 0.45); const k = goal ? S.part : 1 - S.part, e = k * k * (3 - 2 * k); for (let n = from; n < to; n++) { big[n] = e; set(n); } if (S.part === 1) { S.had = keep; draws(keep); } return S.part < 1; };
+    /* the four marks, the six places for a contact and the three axes: the corners and edges of a tetrahedron round the blocks */
+    const fixed = E.groups.filter((g) => g.kind !== 'slab' || g.mat === 'supplied').map((g) => { const c = crowd(own, g.kind, g.r, g.data.length, g.data[0]); g.data.forEach((_, i) => c.paint(i, tone(g.mat))); return { g, c }; });
+    const MARK = E.marks.map(V), tracks = crowd(own, 'rod', 1.15, 6), ends = crowd(own, 'ball', 2.7, 12), halo = crowd(own, 'rod', 0.42, 12);
+    for (let i = 0; i < 6; i++) tracks.paint(i, GREY);
+    for (let i = 0; i < 12; i++) halo.paint(i, BLACK);
+    function frame() {
+      const k = S.h / E.half;
+      for (const { g, c } of fixed) g.data.forEach((d, i) => { const e = d.map((v) => v * k); if (g.kind === 'ball') c.put(i, e[0], e[1], e[2], Math.sqrt(k)); else PUT[g.kind](c, i, e); });
+      const ch = S.sel == null ? [] : chart(S.sel), r = Math.sqrt(k);
+      for (let i = 0; i < 6; i++) {
+        const c = ch[i];
+        tracks.fade(i, c ? 1 : 0); ends.fade(2 * i, c ? 1 : 0); ends.fade(2 * i + 1, c ? 1 : 0);
+        if (!c) continue;
+        const [a, b] = c.e.map((m) => MARK[m - 1].clone().multiplyScalar(k));
+        along(tracks, i, a, b);
+        [[a, b, 0], [b, a, 1]].forEach(([p, q, j]) => { const v = p.clone().lerp(q, 0.17); ends.put(2 * i + j, v.x, v.y, v.z, r); ends.paint(2 * i + j, c.s[j] > 0 ? WHITE : BLACK); });
+      }
+      const box = S.sel == null ? null : PLACE[S.sel].map((v) => v * D), u = B / 2 + 0.55;
+      let n = 0;
+      for (let a = 0; a < 3; a++) for (const s of [-1, 1]) for (const t of [-1, 1]) { halo.fade(n, box ? 1 : 0); if (box) { const p = [0, 0, 0], q = [0, 0, 0]; p[a] = -u; q[a] = u; p[(a + 1) % 3] = q[(a + 1) % 3] = s * u; p[(a + 2) % 3] = q[(a + 2) % 3] = t * u; along(halo, n, V(p.map((v, i) => v + box[i])), V(q.map((v, i) => v + box[i]))); } n++; }
+      lab.clear();
+      names = [...MARK.map((m, i) => pill(String(i + 1), m.clone().multiplyScalar(k * 1.02).toArray(), { size: 14, off: [0, m.y > 0 ? 21 : -21] })), ...E.axes.flatMap((pr, a) => pr.map((e, j) => { const p = [0, 0, 0]; p[a] = (j ? 1 : -1) * S.h; return pill(e.join(''), p, { size: 12.5, token: ch.some((c) => c.e === e) || !ch.length ? 'ink' : 'ink-3' }); }))];
+      follow(); lab.touch(); stage.invalidate();
+    }
+    let names = [], seen = '';
+    /* a name behind the blocks is drawn faint: does the line from it to the eye go through the solid part? */
+    function follow() {
+      const eye = stage.camera.position, half = [0, 1, 2].map((a) => (a < S.step ? E.near : R) * D + B / 2), is = names.map((t) => { if (S.step === 4) return 1; let lo = 0, hi = 1; for (let a = 0; a < 3; a++) { const o = t.at.getComponent(a), d = eye.getComponent(a) - o; if (Math.abs(d) < 1e-6) { if (Math.abs(o) > half[a]) return 1; continue; } const u = (-half[a] - o) / d, v = (half[a] - o) / d; lo = Math.max(lo, Math.min(u, v)); hi = Math.min(hi, Math.max(u, v)); } return hi > lo ? 0.28 : 1; });
+      if (is.join() === seen && names.every((t, i) => t.alpha === is[i])) return;
+      seen = is.join(); names.forEach((t, i) => { t.alpha = is[i]; }); lab.touch();
+    }
+    function paint() {
+      for (let n = 0; n < E.steps[4]; n++) { const v = S.only == null || S.only === COUNT[ORDER[n]] ? 1 : 0.16; top.fade(n, v); low.fade(n, v); }
+      frame();
+    }
+    const STEP = ['All charts. Almost every one hides a sign.', 'Without charts that have both 12 and 34', 'and without both 13 and 24', 'and without both 14 and 23. Now every two contacts share a mark.', 'and without equal signs at a shared mark'];
+    const SUM = [['No contact', 'the empty chart'], ['One contact', '6 contacts \u00d7 4 pairs of signs'], ['Two that share a mark', '12 pairs \u00d7 8: the signs at the shared mark must differ'], ['Three in a triangle', '4 triangles \u00d7 8: a free sign at each of the three marks'], ['Three at one mark', 'there are only two signs for three contacts']], PART = [1, 24, 96, 32, 0];
+    const four = (ch) => { const P = [[14, 12], [62, 12], [14, 60], [62, 60]], has = (i, j) => ch.find((c) => c.e[0] === i && c.e[1] === j); let s = ''; for (let i = 1; i < 5; i++) for (let j = i + 1; j < 5; j++) { const c = has(i, j), [a, b] = [P[i - 1], P[j - 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), at2 = (t) => [a[0] + ((b[0] - a[0]) * t) / L, a[1] + ((b[1] - a[1]) * t) / L]; s += `<path d="M${a}L${b}" stroke="var(--${c ? 'ink-3' : 'line'})" stroke-width="${c ? 3.4 : 1}"/>`; if (c) [[13, 0], [L - 13, 1]].forEach(([t, k]) => { const p = at2(t); s += `<circle cx="${p[0]}" cy="${p[1]}" r="4.2" fill="${c.s[k] > 0 ? '#fff' : '#000'}" stroke="#808080" stroke-width="1.4"/>`; }); } return h('span', { class: 'four', html: `<svg viewBox="0 0 76 72" width="114" height="108" aria-hidden="true">${s}${P.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="6.4" fill="var(--surface)" stroke="var(--ink-2)"/><text x="${x}" y="${y + 3.2}" font-size="9" font-weight="650" text-anchor="middle" fill="var(--ink)">${i + 1}</text>`).join('')}</svg>` }); };
+    const words = (i) => { const ch = chart(i), w = why(ch), [L, G] = size(i); return { ch, w, L, G, say: !w ? (ch.length ? 'Every word of these contacts that brings all marks home is +1.' : 'No contact, so nothing can happen.') : w.mark ? `${nameOf(w.two[0])} and ${nameOf(w.two[1])} have the same sign at mark ${w.mark}. Do them in turn, three times: every mark is home, and the word is ${MINUS}1.` : `${nameOf(w.two[0])} and ${nameOf(w.two[1])} share no mark, so swapping them costs ${MINUS}1. Do them in turn, twice: every mark is home, and the word is ${MINUS}1.` }; };
+    function draw() {
+      const c = S.sel == null ? null : words(S.sel), most = E.steps[0], acts = (n, w) => `${A.fmt(n)} ${w} act${n > 1 ? 's' : ''}`;
+      const bars = STEP.map((w, i) => h('button', { class: 'sv', role: 'radio', 'aria-checked': String(i === S.step), onclick: () => step(i) }, h('span', { class: 'n' }, A.fmt(E.steps[i])), h('span', { class: 'b' }, h('i', { style: `width:${(100 * E.steps[i]) / most}%` })), h('span', { class: 't' }, w)));
+      const choose = (i) => { S.only = S.only === i ? null : i; if (S.only != null && S.step !== 4) { const o = S.only; step(4); S.only = o; } draw(); };
+      const line = ([t, w], i) => h('tr', {}, h('th', { scope: 'row' }, PART[i] ? h('button', { class: 'lk', 'aria-pressed': String(S.only === i), onclick: () => choose(i) }, t) : t), h('td', { class: 'm' }, String(PART[i])), h('td', {}, w));
+      const left = h('div', { class: 'ctl' }, h('div', { class: 'sieve', role: 'radiogroup', 'aria-label': 'Which charts to show' }, bars), h('div', { class: 'note' }, c ? 'Click the block again to let it go.' : 'Click a block to read its chart.'));
+      const one = c && h('div', { class: 'picked' }, four(c.ch), h('div', { class: 'out' }, h('div', { class: 'say' }, h('b', {}, c.w ? 'This chart hides a sign. ' : 'This chart hides no sign. '), c.say), h('div', { class: 'note' }, c.ch.length ? c.ch.map(signed).join(', ') + '. ' : '', `${acts(c.L, 'literal')} over ${acts(c.G, 'signed')}.`), h('div', { class: 'row' }, btn('All blocks', () => { S.sel = null; draw(); }))));
+      const all = !c && h('div', { class: 'out' }, h('div', { class: 'say' }, h('b', {}, 'Why exactly 153? '), 'Two contacts that share no mark hide a sign. So do two with the same sign at a shared mark. Little is left:'), h('table', { class: 'why' }, h('tbody', {}, SUM.map(line))), h('div', { class: 'note' }, 'For n marks the same count gives 1 + 4\u00b7n(n\u22121)/2 + 32\u00b7n(n\u22121)(n\u22122)/6. ', E.any.slice(1, 4).map(([n, k, m]) => `${n} marks: ${A.fmt(m)} of ${A.fmt(k)}`).join('. ') + '.'));
+      con.replaceChildren(left, h('div', { class: 'out' }, c ? one : all));
+      paint();
+    }
+    const go = () => { S.goal = S.step < 3 ? BIG : E.half; if (stage.reduced || still) S.h = S.goal; aimAt(stage.reduced || still); };
+    function step(v) { if (S.had !== E.steps[S.step]) { S.part = 1; move(0); } S.step = v; S.part = 0; draws(Math.max(S.had, E.steps[v])); S.only = null; if (S.sel != null && !inStep(S.sel, v)) S.sel = null; go(); draw(); if (stage.reduced || still) move(0); else stage.invalidate(); }
+    S.part = 1; move(0);
+    return {
+      id: 'charts', own, draw, follow, show: (on) => own.forEach((c) => c.show(on)), floor: () => -1.235 * S.goal, pick: (x, y) => pick.at(x, y),
+      home: () => { const g = S.goal; return [new T.Box3(new T.Vector3(-g * 1.06, -g * 1.16, -g * 1.06), new T.Vector3(g * 1.06, g * 1.22, g * 1.06)), { yaw: 0.3, pitch: 0.19, persp: 1 }]; },
+      tick: (dt) => { const a = S.had !== E.steps[S.step] && move(dt), b = S.h !== S.goal && tick(S, 'h', S.goal, dt, 8); if (a || b) { frame(); ground(); } return a || b; },
+      tip: (t) => { const c = words(t.i); return { h: c.ch.length ? c.ch.map(signed).join(', ') : 'No contact', m: c.say, c: `${A.fmt(c.L)} literal over ${A.fmt(c.G)} signed` }; },
+      click: (t) => { S.sel = t && t.i !== S.sel ? t.i : null; draw(); },
+      table: () => ({ cap: 'All 15,625 charts by their contacts. The rule: a chart hides a sign if two of its contacts share no mark, or have the same sign at a mark that they share.', head: ['Contacts', 'Ways to choose them', 'Charts', 'Hide no sign', 'Literal over signed acts'], rows: E.kinds.map((k) => [k.name.charAt(0).toUpperCase() + k.name.slice(1), k.graphs, A.fmt(k.charts), k.clear || 'none', k.sizes.map(([a, b]) => `${a} over ${b}`).join(', ')]) }),
+      count: () => ({ blocks: top.goal.length, shown: top.mesh.count, lit: ORDER.slice(0, top.mesh.count).filter((_, n) => top.goal[n] === 1).length, black: ORDER.reduce((n, _, i) => n + (low.tone.array[i] === BLACK), 0), blackShown: ORDER.slice(0, low.mesh.count).reduce((n, _, i) => n + (low.tone.array[i] === BLACK), 0), marks: fixed.find((f) => f.g.kind === 'ball').c.mesh.count, places: E.groups.filter((g) => g.mat === 'hair').reduce((n, g) => n + g.data.length, 0) }),
+      test: {
+        state: S, step, chart, why, words, index, size, place: (i) => PLACE[i], choose: (i) => { S.sel = i; draw(); },
+        blocks: (f) => ORDER.forEach((i, n) => f(i, top.tone.array[n], low.tone.array[n], top.mesh.instanceMatrix.array.subarray(16 * n, 16 * n + 16), low.mesh.instanceMatrix.array.subarray(16 * n, 16 * n + 16))),
+        /* the contacts drawn on the marks: the tone at each end, and how far the track is from the two marks it should join */
+        drawn: () => { const ch = S.sel == null ? [] : chart(S.sel), m = new T.Matrix4(), k = S.h / E.half; return [0, 1, 2, 3, 4, 5].filter((i) => tracks.goal[i] === 1).map((i) => { tracks.mesh.getMatrixAt(i, m); const [a, b] = ch[i].e.map((v) => MARK[v - 1].clone().multiplyScalar(k)), c = new T.Vector3().setFromMatrixPosition(m), l = new T.Vector3().setFromMatrixColumn(m, 1).length(); return [ends.tone.array[2 * i], ends.tone.array[2 * i + 1], c.distanceTo(a.clone().add(b).multiplyScalar(0.5)) + Math.abs(l - a.distanceTo(b))]; }); }
+      }
+    };
+  }
+
   /* ---------------------------------------------------------------- the panel: what it shows, on what terms, from which records */
   const drawer = A.drawer(A.$('#drawer'), () => A.$('#info').setAttribute('aria-pressed', 'false'));
   const MB = (b) => (b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.round(b / 1e3) + ' kB');
@@ -489,7 +586,7 @@
   }
 
   /* ---------------------------------------------------------------- choosing an exhibit */
-  const MAKE = { cover, cross, turns, band, ring }, made = {}, twin = A.$('#twin');
+  const MAKE = { cover, cross, turns, band, ring, charts }, made = {}, twin = A.$('#twin');
   let cur = null;
   const ground = () => { const [b] = cur.home(), c = b.getCenter(new T.Vector3()), r = b.getSize(new T.Vector3()).length() / 2; floor.position.set(c.x, cur.floor(), c.z); floor.scale.set(r * 12, 1, r * 12); stage.radius = r * 7; stage.aim(new T.Vector3(-0.55, 1.35, 0.75), r * 1.25, c); };
   const aimAt = (now) => { const [b, v] = cur.home(); stage.rig.go(stage.rig.frame(b, v, 1.02), now); ground(); };
@@ -524,7 +621,7 @@
   });
   stage.canvas.addEventListener('pointerleave', () => A.tip.hide());
   stage.onclick = (x, y) => cur.click(cur.pick(x, y));
-  addEventListener('keydown', (e) => { if (e.target.closest && e.target.closest('input,dialog')) return; const i = +e.key; if (i >= 1 && i <= 5) select(IDS[i - 1]); });
+  addEventListener('keydown', (e) => { if (e.target.closest && e.target.closest('input,dialog')) return; const i = +e.key; if (i >= 1 && i <= IDS.length) select(IDS[i - 1]); });
   function theme() { const dark = A.theme() === 'dark'; /* the same lamps in both themes: white, grey and black carry signs, so they must look the same everywhere */ stage.theme(false, dark ? '#565656' : '#d2d2d2'); floor.material.opacity = dark ? 0.42 : 0.28; for (const t of lab.items) t.color.set(A.css('--' + t.token)); lab.touch(); }
   addEventListener('atlas-theme', () => { theme(); if (cur) cur.draw(); });
   const add = lab.add.bind(lab);

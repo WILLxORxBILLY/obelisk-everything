@@ -187,6 +187,31 @@ A thirteenth AI referee read version 17 as it stood after the two readings above
 
 The referee did not check the outside literature, the history, the Lean files, Theorems 1 (a), 3, 5 (a) and (b), 6, 7 and 8 (a), or the proof of Theorem 10.
 
+### The eighth reading: any number of parties
+
+A fourteenth AI referee read Definition 3, Theorem 10, the first page and sections 9 to 11. It derived every step of Theorem 10 again. Then it compared Definition 3 with the formulas, with all signs, on 42 states with up to six modes and up to five parties, tested the bounds on about 93,000 states and the case of equality on 160. **Its verdict: Theorem 10 is right for the quantity of Definition 3.**
+
+| No. | What was wrong | What was done |
+|---|---|---|
+| G70 | The false sentence of G61, on the first page and in "Would be refuted by". This referee found it too, before it saw the repaired text | fixed in version 18 |
+| G71 | "What it says" read as if Theorem 10 made a known result sharper. The known result is about spins, another quantity, and only for the Rényi index 2 | fixed. What holds with the signs is Proposition 11 now |
+| G72 | Section 9 did not say that the ordinary contraction fails for four and more parties, and called the contraction with signs something that the note does not treat | fixed |
+| G73 | "Proved in Lean from Theorem 1 (a) on" is not so for Theorem 10. There Lean starts at the determinant in (27) | fixed |
+| G74 | **Credit.** A determinant for signed permutations of copies is in [GL26], for three regions | fixed in the table and in the text |
+| G75 | Definition 3 gave no reason for the signs, and said without a proof that all parties are alike | fixed, with the proofs of the referee: the signs are the only ones that give the ordinary entropy for two parties |
+| G76 | Small points: each pair counted once, an unclear vacuum, a matrix that "turns" another one, the caption of Figure 4, blocks that depend on the basis | fixed |
+| G77 | **A shorter proof** of (27), without Slater determinants | the note has it now |
+| G78 | **New.** If two parties are merged, the multi-entropy with signs never grows, for every pure state of fixed parity | Proposition 11, with the proof of the referee. We derived it again, and tested it on 78 mergers of states that are not Gaussian |
+| G79 | **New.** An upper bound by the sum of the entropies, the best number in the lower bound, and for four parties a determinant without copies | Theorem 10 (e), Theorem 10 (b), and *Four parties* in section 8 |
+
+The referee did not check the literature, the Lean build, the figures, or Theorems 3 to 9.
+
+### Found by our own search, in version 19
+
+| No. | What was wrong | What was done |
+|---|---|---|
+| G80 | **Credit.** What the note calls "built from pairs" was classified on 16 December 2026: these are the pure Gaussian states that a network of two-party sources can make (Witczak-Krempa). And on 23 November 2026 Gaudin and Berthière proved for a fixed number of particles that the Markov gap is zero exactly if the same three products vanish | fixed: on the first page, in Theorem 2, in section 8 and in the table. So $GM_2>0$ has a meaning that can be checked: a source that all three parties share is needed |
+
 ## B. The mathematics of the pictures
 
 | # | Found | Done |

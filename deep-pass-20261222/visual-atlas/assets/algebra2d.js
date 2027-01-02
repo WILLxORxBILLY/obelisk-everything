@@ -26,8 +26,8 @@
         const n = d.slice(3, 6), p = P(c), m = [dot(n, R), -dot(n, U)], l = Math.hypot(...m) || 1, a = Math.atan2(m[1], m[0]), r = g.r * s, near = dot(n, B) > 0, half = `M${f(p[0] + r * Math.cos(a - Math.PI / 2))} ${f(p[1] + r * Math.sin(a - Math.PI / 2))}A${f(r)} ${f(r)} 0 0 1 ${f(p[0] + r * Math.cos(a + Math.PI / 2))} ${f(p[1] + r * Math.sin(a + Math.PI / 2))}z`;
         put(D(c) + (near ? 0.02 : 0.01), `<path d="${half}" fill="${t}" stroke="${ink}" stroke-width="0.8"/>${near ? `<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="${f(r * Math.sqrt(Math.max(0, 1 - l * l)))}" ry="${f(r)}" transform="rotate(${f((a * 180) / Math.PI)} ${f(p[0])} ${f(p[1])})" fill="${t}"/>` : ''}`);
       } else if (g.kind === 'slab' && g.mat !== 'supplied') { /* an upright box: the three sides that face the eye */
-        const [w, h, q] = d.slice(3).map((v) => v / 2), F = [[[1, 0, 0], [[w, -h, -q], [w, h, -q], [w, h, q], [w, -h, q]], '#8f8f8f'], [[0, 1, 0], [[-w, h, -q], [w, h, -q], [w, h, q], [-w, h, q]], '#c4c4c4'], [[0, 0, 1], [[-w, -h, q], [w, -h, q], [w, h, q], [-w, h, q]], '#a6a6a6']];
-        for (const [n, p, t2] of F) { const k = dot(n, B) > 0 ? 1 : -1, m = add(c, n, k * [w, h, q][n.indexOf(1)]); put(D(m), `<path d="${poly(p.map((v) => P(add(c, v.map((z, i) => (n[i] ? z * k : z)), 1))))}" fill="${t2}" stroke="${ink}" stroke-width="0.6"/>`); }
+        const [w, h, q] = d.slice(3).map((v) => v / 2), F = [[[1, 0, 0], [[w, -h, -q], [w, h, -q], [w, h, q], [w, -h, q]], '#8f8f8f', '#dadada'], [[0, 1, 0], [[-w, h, -q], [w, h, -q], [w, h, q], [-w, h, q]], '#c4c4c4', '#ffffff'], [[0, 0, 1], [[-w, -h, q], [w, -h, q], [w, h, q], [-w, h, q]], '#a6a6a6', '#eeeeee']];
+        for (const [n, p, dark, pale] of F) { const t2 = g.mat === 'white' ? pale : dark, k = dot(n, B) > 0 ? 1 : -1, m = add(c, n, k * [w, h, q][n.indexOf(1)]); put(D(m), `<path d="${poly(p.map((v) => P(add(c, v.map((z, i) => (n[i] ? z * k : z)), 1))))}" fill="${t2}" stroke="${ink}" stroke-width="0.6"/>`); }
       } else if (g.kind === 'slab') { const [w, , q] = d.slice(3), a = w > q ? [w / 2, 0, 0] : [0, 0, q / 2]; line([sub(c, a), add(c, a, 1)], 1.9, '', true); }
       else if (g.kind === 'band') {
         const [q, w, t2, hf] = d.slice(3), n = 120, at = (i, k) => { const a = (2 * Math.PI * i) / n, e = (a / 2) * hf, r = q + k * Math.sin(e) * (w / 2); return add([r * Math.sin(a), (k * Math.cos(e) * w) / 2, r * Math.cos(a)], c, 1); };
@@ -54,6 +54,26 @@
     return `<g transform="translate(${x} ${y}) scale(${k})">${S.join('')}</g>`;
   };
 
+  /* the 729 sign charts in which every two contacts share a mark, flat: one square for each. White: the chart hides no sign. Half black: it hides one.
+     A group is one choice of contacts. Inside it the four pairs of signs of each contact run as on the axes of the solid */
+  A.chartsMap = function (x, y, k, col) {
+    const E = X.exhibits.charts, R = E.reach, W = 2 * R + 1, hides = (p) => { const s = E.sizes[E.cells.charCodeAt(((p[0] + R) * W + p[1] + R) * W + p[2] + R) - 97]; return s[0] > s[1]; };
+    const t = (px, py, s, o) => `<text x="${f(px)}" y="${f(py)}" font-size="${o.s || 8.2}" fill="${col(o.c || 'ink-2')}"${o.w ? ` font-weight="${o.w}"` : ''}>${s}</text>`, S = [], n = [0, 0], q = 5.2, d = 6.6;
+    const square = (px, py, p) => { const h = hides(p); n[0]++; if (!h) n[1]++; S.push(`<path d="M${f(px)} ${f(py)}h${q}v${q}h-${q}z" fill="#ffffff" stroke="${col('ink')}" stroke-width="0.55"/>` + (h ? `<path d="M${f(px)} ${f(py + q / 2)}h${q}v${q / 2}h-${q}z" fill="#000000"/>` : '')); };
+    const head = (py, a, b) => S.push(t(0, py, a, { s: 10.4, c: 'ink', w: 600 }), t(132, py, b, { s: 9.4 })), name = (a, s) => E.axes[a][s < 0 ? 0 : 1].join(''), at = (l) => { const p = [0, 0, 0]; l.forEach(([a, s, v]) => { p[a] = s * v; }); return p; }, G = [1, 2, 3, 4], side = [-1, 1];
+    head(0, 'No contact', '1 of 1'); square(0, 8, [0, 0, 0]);
+    head(34, 'One contact', '24 of 24, for 4 pairs of signs');
+    let i = 0;
+    for (const a of [0, 1, 2]) for (const s of side) { const gx = 46 * i++; S.push(t(gx, 46, name(a, s), {})); G.forEach((v, j) => square(gx + d * j, 50, at([[a, s, v]]))); }
+    head(80, 'Two contacts', '96 of 192: the signs at the shared mark differ');
+    i = 0;
+    for (const [a, b] of [[0, 1], [0, 2], [1, 2]]) for (const s of side) for (const r of side) { const gx = 46 * (i % 6), gy = 92 + 46 * Math.floor(i++ / 6); S.push(t(gx, gy, `${name(a, s)}, ${name(b, r)}`, {})); for (const v of G) for (const w of G) square(gx + d * (w - 1), gy + 4 + d * (v - 1), at([[a, s, v], [b, r, w]])); }
+    head(192, 'Three contacts', '32 of 512: only triangles. Three contacts at one mark need three signs');
+    i = 0;
+    for (const s of side) for (const r of side) for (const u of side) { const gx = 69 * (i % 4), gy = 206 + 76 * Math.floor(i++ / 4), tri = s * r * u > 0; S.push(t(gx, gy, [name(0, s), name(1, r), name(2, u)].join(', '), { c: tri ? 'ink' : 'ink-2', w: tri ? 600 : 0 })); for (const c of G) for (const v of G) for (const w of G) square(gx + d * (w - 1) + (c % 2 ? 0 : 4 * d + 2.4), gy + 4 + d * (v - 1) + (c > 2 ? 4 * d + 2.4 : 0), at([[0, s, v], [1, r, w], [2, u, c]])); }
+    return `<g transform="translate(${x} ${y}) scale(${k})" data-squares="${n[0]}" data-white="${n[1]}">${S.join('')}</g>`;
+  };
+
   /* what to write beside the parts of each drawing */
   A.objectLabels = function (id) {
     const E = X.exhibits[id];
@@ -61,6 +81,7 @@
     if (id === 'cross') return E.rows.filter((r) => r.first).map((r) => [E.at[r.m], String(r.first[0]), 13, 5, { a: 'start', size: 11.5 }]);
     if (id === 'turns') { const L = E.D; return [[[-L, -L - 21, L + 12], `x\u00b2 = ${MINUS}1`, 0, 26], [[L, -L - 21, L + 12], 'x\u00b2 = +1', 0, 30], [[-L - 24, -L, L], `y\u00b2 = ${MINUS}1`, -4, 0], [[-L - 24, L, L], 'y\u00b2 = +1', -4, 0]]; }
     if (id === 'band') return [0, 1].flatMap((b) => [[E.bands[b].at[0], 'start: +1', 12, 5, { a: 'start' }], ...(E.bands[b].lap < 0 ? [[[E.bands[b].at[6][0], E.bands[b].at[6][1], E.bands[b].at[6][2]], `after one lap: ${MINUS}1`, 0, 20]] : []), [[E.centres[b][0], -15, 44], b ? 'opposite shared signs' : 'equal shared signs', 0, 26]]);
+    if (id === 'charts') return [...E.marks.map((p, i) => [p, String(i + 1), 0, p[1] > 0 ? -16 : 24, { size: 13 }]), ...E.axes.flatMap((pr, a) => pr.map((e, j) => { const p = [0, 0, 0]; p[a] = (j ? 1 : -1) * E.half * 1.02; return [p, e.join(''), a === 0 ? (j ? 13 : -13) : a === 2 ? (j ? -6 : 8) : 0, a === 1 ? (j ? -5 : 15) : 4, { size: 11.5 }]; }))];
     return [...E.sizes['5'].map((p, i) => [p.map((v) => v * 1.17), String(i + 1), 0, 4]), [[0, 0, 0], 'the thing', 14, -10, { a: 'start' }]];
   };
 })();

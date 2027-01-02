@@ -7,7 +7,7 @@ Agent-written. Most valuable first. New data from the deep pass always comes bef
 | 1 | Data layer, design system, checks, self-test | done |
 | 2 | Claim graph, 3D and plate linked, with premise withdrawal | done |
 | 3 | The encoding contract: every colour and mark stands for one fact, tested by script | done for all built views |
-| 4 | The algebra as solid objects, with GLB, STL and STEP, a path-traced picture and a print plate | done, first version |
+| 4 | The algebra as solid objects, with GLB, STL and STEP, a path-traced picture and a print plate | done, first version; since version 19 with all 15,625 sign charts, and why exactly 153 hide no sign |
 | 5 | Who read whom: an order of reading without a clock, and a test of independence for each agreement | done, first version |
 | 6 | Twin worlds for O1 to O4, each with the least known addition that tells them apart | done |
 | 7 | Shares in the simplex: orders that even out, orders that end anywhere, limit sets | done |
@@ -23,7 +23,6 @@ Agent-written. Most valuable first. New data from the deep pass always comes bef
 | 13 | Print plates for every view | done for all built views |
 
 ## More algebra, later
-- The 15,625 four-mark sign charts, and why exactly 153 have a trivial kernel.
 - The rank-eight lap 7, 39, 103, 71, and why it is not the free chart.
 - The graded law for k disjoint pairs, and its dimension.
 - The ring as a tower: one floor for each hit, so that two orders can be compared floor by floor.

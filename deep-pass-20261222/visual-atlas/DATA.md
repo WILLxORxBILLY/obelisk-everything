@@ -210,7 +210,7 @@ Every document of the deep pass through all its editions, passage by passage, an
 
 ## `data/algebra.js`
 
-The five objects of the algebra, as geometry.
+The six objects of the algebra, as geometry.
 
 - **Made by:** `tools/algebra.py`
 - **From:** exact integer arithmetic; texts from `tools/algebra_notes.json`
@@ -218,13 +218,13 @@ The five objects of the algebra, as geometry.
 
 | Field | Shape | Meaning |
 |---|---|---|
-| `exhibits` | map, 5 entries | Each object: its parts with their places and sizes, and the algebra behind them |
+| `exhibits` | map, 6 entries | Each object: its parts with their places and sizes, and the algebra behind them |
 | `materials` | map, 5 entries | Colour, roughness and edge of each material |
-| `notes` | map, 5 entries | The words for each object: what it shows, what it stands on, which claims it belongs to |
+| `notes` | map, 6 entries | The words for each object: what it shows, what it stands on, which claims it belongs to |
 
 ## `data/models.js`
 
-The CAD files of the five objects.
+The CAD files of the six objects.
 
 - **Made by:** `tools/models.py`
 - **From:** `data/algebra.js`
@@ -237,6 +237,7 @@ The CAD files of the five objects.
 | `turns` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
 | `band` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
 | `ring` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
+| `charts` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
 
 ## `data/twins.js`
 
@@ -326,10 +327,10 @@ GAUSSIAN.md as data.
 | Field | Shape | Meaning |
 |---|---|---|
 | `doc` | list, 13 entries | The text, by section and statement |
-| `tested` | map, 10 entries | For each statement, what its exact test covered |
+| `tested` | map, 11 entries | For each statement, what its exact test covered |
 | `claim` | map, 0 entries | Empty: no statement is tied to the claim graph |
 | `lean` | map, 7 entries | For each statement, the Lean theorems behind it and what they do not cover |
-| `refs` | map, 26 entries | The works cited |
+| `refs` | map, 29 entries | The works cited |
 | `chart` | list, 81 entries | The expansion behind the upper bound of Theorem 4: exponents and coefficient |
 | `picture` | list, 3 entries | The three states of Figure 1 in exact fractions: the four probabilities, the square of the quotient of the two volumes, and the three purities |
 

@@ -9,6 +9,26 @@ from common import *
 import palette
 
 LINES, FAILS, N, LEFT = [], [], [0], []
+READS, NOW = {}, []
+
+
+def watch(event, args):
+    """notes each file of the atlas that is opened, or named to another program"""
+    if event in ('open', 'subprocess.Popen'):
+        for p in args[:1] if event == 'open' else args[1] if isinstance(args[1], (list, tuple)) else ():
+            if isinstance(p, str) and p.startswith(ATLAS + os.sep):
+                NOW.append(os.path.relpath(p, ATLAS))
+
+
+def part(f, *a):
+    """one part of the checks, and the files that it reads. For a planted fault only those parts run that read a changed file: the others cannot give another result than before"""
+    only = os.environ.get('ATLAS_ONLY')
+    if only is not None and f.__name__ not in only.split(','):
+        return None
+    NOW.clear()
+    r = f(*a)
+    READS[f.__name__] = sorted(set(NOW))
+    return r
 
 
 def say(t=''):
@@ -763,6 +783,7 @@ def algebra_checks():
             P = mul(mul(P, u), v)
         lap.append(-1 if P == [[-8 * v for v in r] for r in one] else 1 if P == [[8 * v for v in r] for r in one] else 0)
     same('half twist: one lap of six contacts, by the matrices', [b['lap'] for b in X['band']['bands']], lap)
+    chart_checks(X['charts'], log, g, mul, one, minus, red, plus)
     k = X['ring']['check']
     ok('ring: the start condition holds on all 680 starts and no even ring has opposite orders (R35-31)', k == dict(starts=680, fit=336, failures=0, even_rings_with_opposite_orders=0) and k['starts'] == sum(2 ** n for n in (3, 5, 7, 9)), k)
     nodes = {n['id'] for n in read_js('claims.js')['nodes']}
@@ -776,7 +797,7 @@ def algebra_checks():
     spec = {i: hashlib.sha256(json.dumps(x['groups'], sort_keys=True).encode()).hexdigest() for i, x in X.items()}
     M = {r['id']: r for r in jload(os.path.join(ATLAS, 'models', 'index.json'))}
     ok('the CAD files were made from the present geometry', {i: r['spec'] for i, r in M.items()} == spec)
-    pieces = dict(cover=1 + 14, cross=17 + 2 * 9, turns=8, band=2 + 2, ring=1)
+    pieces = dict(cover=1 + 14, cross=17 + 2 * 9, turns=8, band=2 + 2, ring=1, charts=153 + 4)
     for i, x in X.items():
         n, r = sum(len(q['data']) for q in x['groups']), M[i]
         b = open(os.path.join(ATLAS, 'models', i + '.glb'), 'rb').read()
@@ -790,7 +811,68 @@ def algebra_checks():
     ren = jload(os.path.join(ATLAS, 'stills', 'renders.json'))
     ok('the path-traced pictures show the present geometry', set(ren) == {'algebra-light', 'algebra-dark'} and all(v == spec for v in ren.values()))
     t = read(os.path.join(ATLAS, 'plates', 'algebra.svg'))
+    m = re.search(r'data-squares="(\d+)" data-white="(\d+)"', t)
+    same('algebra.svg: the flat map of the charts in which every two contacts share a mark, all and white', [int(v) for v in m.groups()], [X['charts']['steps'][3], X['charts']['steps'][4]])
     same('algebra.svg: parts drawn of each object', {m.group(1): int(m.group(2)) for m in re.finditer(r'data-object="(\w+)" data-parts="(\d+)"', t)}, {i: sum(len(q['data']) for q in x['groups']) for i, x in X.items()})
+
+
+def sign_chart(i):
+    """the sign chart of block i, from the text of the contract alone: {contact: (sign, sign)}. Own code, apart from tools/algebra.py and the page"""
+    ch = {}
+    for c, (a, b) in zip((i // 625 - 12, i // 25 % 25 - 12, i % 25 - 12), ((12, 34), (13, 24), (14, 23))):
+        s = [(1, 1), (1, -1), (-1, -1), (-1, 1)]                               # the order of the four pairs of signs on an axis
+        n = abs(c)
+        if 1 <= n <= 4:
+            ch[a if c < 0 else b] = s[n - 1]
+        elif n:
+            near, far = s[n - 5] if n < 9 else s[12 - n], 0 if n < 9 else 1     # further out both contacts are there
+            ch.update({a: s[3 - far], b: near} if c < 0 else {a: s[far], b: s[3 - s.index(near)]})
+    return ch
+
+
+def hides_sign(ch):
+    """the rule of the source (M-78): two contacts without a common mark, or equal signs at a common mark"""
+    for e, f in itertools.combinations(ch, 2):
+        common = set(str(e)) & set(str(f))
+        if not common or any(ch[e][str(e).index(v)] == ch[f][str(f).index(v)] for v in common):
+            return True
+    return False
+
+
+def chart_checks(c, log, g, mul, one, minus, red, plus):
+    """all 15,625 sign charts again: the counts against the log of the deep pass, the rule on every chart, and some whole groups with integer matrices"""
+    m = re.search(r'charts checked: all (\d+).*?kernel \{\+-1\} in (\d+), trivial in (\d+)', log)
+    t = re.search(r'summed over charts: (\d+) .*?summed: (\d+)', log)
+    size = {chr(97 + i): (L, G) for i, (L, G, _) in enumerate(c['sizes'])}
+    L, G = [size[x][0] for x in c['cells']], [size[x][1] for x in c['cells']]
+    hidden = [a > b for a, b in zip(L, G)]
+    same('sign charts: all, those that hide a sign, those that do not, and the log of coherent_contact_check.py', [len(c['cells']), sum(hidden), hidden.count(False)], [int(v) for v in m.groups()])
+    same('sign charts: both totals of the source, and the log', [sum(L), sum(G)], [int(v) for v in t.groups()])
+    every = [sign_chart(i) for i in range(5 ** 6)]
+    ok('sign charts: 15,625 places, 15,625 different charts, and one step along an axis is one change', len({tuple(sorted(q.items())) for q in every}) == 5 ** 6 and all(sum(a.get(e) is None or b.get(e) is None or sum(x != y for x, y in zip(a[e], b[e])) for e in set(a) | set(b) if a.get(e) != b.get(e)) == 1
+       for i, a in enumerate(every) for j in (i + 625, i + 25, i + 1) if (j < 5 ** 6 if j == i + 625 else j // 625 == i // 625 if j == i + 25 else j // 25 == i // 25) for b in [every[j]]))
+    same('sign charts: places where the rule of the source gives another answer than the groups', sum(hides_sign(q) != h for q, h in zip(every, hidden)), 0)
+    step = [sum(all(abs(v) < 5 for v in (i // 625 - 12, i // 25 % 25 - 12, i % 25 - 12)[:k]) for i in range(5 ** 6)) for k in range(4)]
+    same('sign charts: what is left after each step', c['steps'], step + [hidden.count(False)])
+    clear = [q for q, h in zip(every, hidden) if not h]
+    shape = lambda q: (len(q), len({v for e in q for v in str(e)}))
+    same('sign charts: 153 is 1 + 24 + 96 + 32', [sum(shape(q) == s for q in clear) for s in ((0, 0), (1, 2), (2, 3), (3, 3))], [1, 24, 96, 32])
+    ok('sign charts: 1 + 4 n(n-1)/2 + 32 n(n-1)(n-2)/6 for 2 to 7 marks, as found by search', [r[2] for r in c['any']] == [1 + 2 * n * (n - 1) + 16 * n * (n - 1) * (n - 2) // 3 for n in range(2, 8)] and [r[1] for r in c['any']] == [5 ** (n * (n - 1) // 2) for n in range(2, 8)])
+    same('sign charts: the table by kinds adds up', [sum(k[x] for k in c['kinds']) for x in ('graphs', 'charts', 'clear')], [64, 5 ** 6, hidden.count(False)])
+    good, tried = 0, []
+    for x in sorted(size):                                                     # one chart of each size, with 8 x 8 integer matrices
+        i = c['cells'].rindex(x)
+        U = [plus((s[0], g[int(str(e)[0]) - 1]), (s[1], g[int(str(e)[1]) - 1])) for e, s in every[i].items()]
+        el, todo = {json.dumps((0, one))}, [(0, one)]
+        for k, M in todo:
+            for u in U:
+                y = red(k + 1, mul(M, u))
+                if json.dumps(y) not in el:
+                    el.add(json.dumps(y))
+                    todo.append(y)
+        good += len(el) == size[x][0] and (json.dumps((0, minus(one))) in el) == hidden[i]
+        tried.append(len(el))
+    same('sign charts: one whole group of each size again with matrices, and whether it holds -1', good, len(size))
 
 
 def page_checks(dag):
@@ -975,7 +1057,7 @@ def gaussian_checks():
     ok('every theorem has a proof on the page, and a line that says what would refute it', all({'Proof', 'Would be refuted by'} <= {l for l, _ in b['parts']} for b in S.values()), '%d theorems' % len(S))
     ok('every theorem has a test', set(S) == set(X['tested']) == {k.replace('_', '-') for k in gs.TESTS})
     if '--quick' not in sys.argv:
-        bad = [k for k, f in gs.TESTS.items() if f() != X['tested'].get(k.replace('_', '-'))]
+        bad = [k for k, t in gs.run_all().items() if t != X['tested'].get(k.replace('_', '-'))]
         ok('all tests pass again, and they cover what the page says', not bad, bad or '%d tests' % len(gs.TESTS))
     left, right = gs.six()
     high, m = gs.charts()[1], int(re.search(r'then has (\d+) monomials', md)[1])
@@ -1491,6 +1573,18 @@ def algebra_page(p):
     same('algebra: eight globes in 3D, beads, black rings, white arcs', d['turns'], dict(beads=64, rings=sum(r['quarter'] for r in X['turns']['rules']), arcs=2 * sum(3 - r['quarter'] for r in X['turns']['rules'])))
     same('algebra: the strips in 3D', d['band'], dict(strips=2, beads=sum(b['literal'] for b in X['band']['bands']), bars=sum(b['signed'] for b in X['band']['bands']), coins=2))
     same('algebra: the ring in 3D', d['ring'], dict(residents=5, rods=5))
+    c, v = X['charts'], q['charts']
+    size = {chr(97 + i): s for i, s in enumerate(c['sizes'])}
+    hides = [size[x][0] > size[x][1] for x in c['cells']]
+    same('algebra: the sign charts in 3D, blocks, marks, places for a contact and axes', [d['charts'][k] for k in ('blocks', 'marks', 'places')], [5 ** 6, 4, 6 + 3])
+    same('algebra: blocks shown after each step, and those with a black half', v['steps'], [[n, n - sum(not h for h in hides)] for n in c['steps']])
+    order = [(12, 0), (13, 1), (14, 2), (23, 2), (24, 1), (34, 0)]
+    mark = lambda s: {None: '0', (1, 1): '1', (1, -1): '2', (-1, 1): '3', (-1, -1): '4'}[s]
+    same('algebra: every block stands for the chart that its place says', v['read'], ''.join(mark(sign_chart(i).get(e)) for i in range(5 ** 6) for e, _ in order))
+    ok('algebra: every block is drawn at its place and no two at the same one', v['off'] < 1e-4 and v['places'] == 5 ** 6, '%.1e' % v['off'])
+    same('algebra: blocks whose tone or whose sentence disagrees with the exact groups', [v['tone'], v['say']], [0, 0])
+    same('algebra: a chosen chart is drawn on the marks with its contacts and signs', v['drawn'], 0)
+    same('algebra: the parts of 153 that one can pick out', v['only'], [1, 24, 96, 32])
     v = q['cover']
     ok('algebra: every word of up to five contacts against the shortest word to the same act: sign, number of faces between, and the sentence all agree', v['pairs'] == 364 and v['opposite'] > 50 and not (v['faces'] or v['paint'] or v['bad']), '%d pairs, %d with opposite signs' % (v['pairs'], v['opposite']))
     ok('algebra: bars turned at random never leave a face with an even number of crossings, and never fewer than seven crossings', v['gauge']['odd'] == [14] and v['gauge']['least'] >= 7 and v['after'] == 7, v['gauge'])
@@ -1547,28 +1641,20 @@ def main():
     say()
     full = '--no-pages' not in sys.argv
     st = subprocess.Popen([sys.executable, '-I', os.path.join(HERE, 'selftest.py')], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) if full else None
-    dag = data_checks()
-    headline_checks()
-    encoding_checks()
-    algebra_checks()
-    twins_checks()
-    shares_checks()
-    lanes_checks()
-    results_checks()
-    gaussian_checks()
-    figure3_check()
-    figure4_check()
-    papers_checks()
-    islands_checks()
-    corrections_checks()
-    pictures_check()
-    print_check()
-    words_check()
+    if os.environ.get('ATLAS_READS'):
+        sys.addaudithook(watch)
+    dag = part(data_checks)
+    for f in (headline_checks, encoding_checks, algebra_checks, twins_checks, shares_checks, lanes_checks, results_checks, gaussian_checks, figure3_check, figure4_check, papers_checks, islands_checks,
+              corrections_checks, pictures_check, print_check, words_check):
+        part(f)
     if '--quick' not in sys.argv:
         manifest_check()
     if full:
         page_checks(dag)
-    privacy()
+    part(privacy)
+    if os.environ.get('ATLAS_READS'):
+        with open(os.environ['ATLAS_READS'], 'w', encoding='utf8') as f:
+            json.dump(READS, f)
     if st:
         out = st.communicate()[0].rstrip().splitlines()
         say()

@@ -3,8 +3,9 @@ fraction, except in the construction of Theorem 8: it takes roots and eigenvecto
 
 The tests are not part of the proofs. Each theorem is compared with the definition of Z by another route: sums over Pfaffians, and the contraction of
 the state vector itself."""
-import itertools, math, os, random, sys
+import functools, itertools, math, os, random, sys
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction as F
 from functools import lru_cache
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -1454,7 +1455,7 @@ def by_copies(psi, q, party=None, signs=True):
 def many(W, sizes, least):
     """each step in the proof of Theorem 10 for the covariance W of a whole pure state. least: a fraction a little less than the number in the upper bound. Returns |Z_q|^8, the purities, and B"""
     q, n = len(sizes), len(W)
-    _, gamma = signed_copies(q)
+    copies, gamma = signed_copies(q)
     N, own = len(gamma[0]), [x for x, k in enumerate(sizes) for _ in range(2 * k)]
     J = [[gamma[own[i]][u][v] if i == j else F(0) for v in range(N) for j in range(n)] for u in range(N) for i in range(n)]
     half = lambda e: [[(gamma[own[i]][u][v] + e * gamma[own[j]][u][v]) / 2 * W[i][j] for v in range(N) for j in range(n)] for u in range(N) for i in range(n)]
@@ -1472,10 +1473,27 @@ def many(W, sizes, least):
         assert fro(block(M, big[x], big[y])) == F(N, 8) * b
         B += b
     Z8 = det(K) ** 2
+    # the overlap in the proof: the covariance of the state after U, and that the mean of the two covariances is g J K g
+    U = [[F(0)] * (N * n) for _ in range(N * n)]
+    for x, p in enumerate(P):
+        for S, (t, s) in enumerate(copies[x]):
+            for i in p:
+                U[t * n + i][S * n + i] = F(s)
+    one, g = kron(I(N), W), kron(gamma[-1], I(n))
+    assert mul(U, T(U)) == I(N * n) and U == mul(g, J) and sc(F(1, 2), add(one, mul(U, one, T(U)))) == mul(U, K, g)
+    assert math.log(1 / Z8) / (4 * N) <= q * math.log(q) / (q - 1) * math.log(1 / math.prod(E)) / 2 + 1e-12                              # part (e)
     ratio = math.prod(E) ** (2 * N) / Z8                                    # its logarithm is 4 N times the difference in (b)
     assert ratio >= e_up(F(N, 8) * B) and ratio <= e_low(4 * N * least * B)
     assert positive(add(M, sc(F(-1, q), I(N * n))), False)
     return Z8, E, B
+
+
+def four_parties(W, sizes):
+    """Z_4 squared without copies, for the covariance W of a pure state of four parties: a determinant with one unit of the quaternions for each party"""
+    n, own = len(W), [x for x, k in enumerate(sizes) for _ in range(2 * k)]
+    unit = [sc(G(0, 1), m) for m in (SX, SY, SZ)] + [I(2)]
+    X = [[G.of(unit[own[i]][u][v] - unit[own[j]][u][v]) / 2 * W[i][j] for v in range(2) for j in range(n)] for u in range(2) for i in range(n)]
+    return whole(det(add(I(2 * n), sc(-1, mul(X, H(X))))))
 
 
 def theorem_10():
@@ -1484,7 +1502,7 @@ def theorem_10():
     for sizes, size in [((1, 1, 1), 3), ((1, 2, 1), 3), ((1, 1, 1, 1), 3), ((1, 1, 1, 1), 1)]:
         W = pure(sum(sizes), size)
         Z8, E, B = many(W, sizes, upper(len(sizes)))
-        assert B > 0
+        assert B > 0 and (len(sizes) == 3 or four_parties(W, sizes) ** 4 == Z8)
         if len(sizes) == 3:                                                # three parties: the Z of Definition 2, and B is twice the sum
             _, (Z, *E3) = symmetric(W, sizes[0], sizes[1])
             assert Z8 == Z ** 8 and E3 == E and B == 2 * sum(crossed(W, sizes[0], sizes[1]))
@@ -1525,6 +1543,22 @@ def theorem_10():
         Z8, E, B = many(majorana(psi, 4), (1, 1, 1, 1), upper(4))
         assert Z == sum(x * x for x in a) ** 4 and Z8 == Z ** 8 and E == [x * x + (1 - x) ** 2 for x in a]
         c += 1
+    # the signs: for three parties try all of them. Exactly those with the squares -1 are left, and they are the ones of Definition 3 up to signs of whole copies
+    moves = [[S ^ 1 for S in range(4)], [S ^ 2 for S in range(4)]]
+    square = lambda m: [(m[m[S][0]][0], m[S][1] * m[m[S][0]][1]) for S in range(4)]
+    after = lambda a, b: [(a[b[S][0]][0], b[S][1] * a[b[S][0]][1]) for S in range(4)]
+    minus, found = [(S, -1) for S in range(4)], []
+    for s in itertools.product((1, -1), repeat=8):
+        a, b = (list(zip(m, v)) for m, v in zip(moves, (s[:4], s[4:])))
+        if square(a) == square(b) == minus and square(after(a, b)) == minus:               # a and b are their own inverses up to the sign
+            found.append((a, b))
+    ours, _ = signed_copies(3)
+    signs = [[[(t, v * f[S] * f[t]) for S, (t, v) in enumerate(m)] for m in ours[:2]] for f in itertools.product((1, -1), repeat=4)]
+    assert len(found) == 8 and all([a, b] in signs for a, b in found)
+    # all parties are alike: the same number in every order of the parties
+    some = {'0000': G(3), '1100': G(1, 2), '0011': G(2), '1111': G(-1), '1010': G(1)}
+    small = {k: some[k] for k in ('0000', '1100', '0011', '1010')}
+    assert len({by_copies(small, 4, w) for w in ((0, 1, 2, 3), (3, 0, 2, 1), (1, 3, 0, 2))}) == 1
     # why signs. Not divided by the norms. All purities are 1/2, so 2 log 2 is Z = 2^-8, and a larger Z is a smaller multi-entropy
     even = {b for b in map(''.join, itertools.product('01', repeat=4)) if b.count('1') % 2 == 0}
     flat = {b: sum((-1) ** sum(x == y == '1' for x, y in zip(b, e)) for e in even) for b in map(''.join, itertools.product('01', repeat=4))}
@@ -1534,19 +1568,70 @@ def theorem_10():
     both = {'0000': G(1), '1010': G(1), '0101': G(1), '1111': G(-1)}       # a pair of A and C and a pair of B and D, in the order A, B, C, D. |1111> comes with a sign
     side = {'0000': G(1), '1100': G(1), '0011': G(1), '1111': G(1)}        # the same state in the order A, C, B, D
     assert [by_copies(*s, signs=t) / 4 ** 8 for s in ((both, 4), (side, 4, (0, 2, 1, 3))) for t in (False, True)] == [F(1, 2 ** 9), F(1, 2 ** 8), F(1, 2 ** 8), F(1, 2 ** 8)]
-    return 'each step of the proof on %d random rational pure states of three and four parties: (26), the blocks, the sum of their squares, that the matrix is at least 1/q, and both bounds, with fractions above and below the values of the exponential function; for three parties that it gives the Z of Definition 2, and the rotation that turns four copies of the matrix of Theorem 1 into the one here. %d states of four parties that are built from pairs: the two sides are equal. From the definition, as a sum over all basis states of all copies with their signs: %d states, three of them with four copies and pairing, and one particle and one hole in four parties with eight copies, 65,536 terms each. The same sum without signs, for the two states that show why the signs are needed' % (k, z, c)
+    return 'each step of the proof on %d random rational pure states of three and four parties: (26), the blocks, the sum of their squares, that the matrix is at least 1/q, and both bounds, with fractions above and below the values of the exponential function; for three parties that it gives the Z of Definition 2, and the rotation that turns four copies of the matrix of Theorem 1 into the one here. %d states of four parties that are built from pairs: the two sides are equal. From the definition, as a sum over all basis states of all copies with their signs: %d states, three of them with four copies and pairing, and one particle and one hole in four parties with eight copies, 65,536 terms each. The same sum without signs, for the two states that show why the signs are needed. For four parties the determinant without copies. For three parties all 256 choices of signs: the eight with the right squares are those of Definition 3 up to signs of whole copies. The order of four parties. Part (e) in double precision' % (k, z, c)
 
 
-TESTS = dict(theorem_1=theorem_1, theorem_2=theorem_2, theorem_3=theorem_3, proposition_4=proposition_4, theorem_5=theorem_5, theorem_6=theorem_6, theorem_7=theorem_7, theorem_8=theorem_8, theorem_9=theorem_9, theorem_10=theorem_10)
+def proposition_11():
+    """merging two parties, for pure states of fixed parity that are not Gaussian"""
+    # (29) with matrices, for one mode and for two: all Majorana products
+    X, Y, Z_ = [[G(0), G(1)], [G(1), G(0)]], [[G(0), G(0, -1)], [G(0, 1), G(0)]], [[G(1), G(0)], [G(0), G(-1)]]
+    for modes in (1, 2):
+        m = 2 * modes                                                      # the modes of both copies
+        c = [kron(kron(functools.reduce(kron, [Z_] * k, [[G(1)]]), s), I(2 ** (m - 1 - k))) for k in range(m) for s in (X, Y)]
+        a, b, r = c[:2 * modes], c[2 * modes:], 2 * modes
+        one = I(2 ** m)
+        V = functools.reduce(mul, [add(one, sc(-1, mul(u, v))) for u, v in zip(a, b)], one)                                              # times 2^(r/2)
+        assert all(mul(V, u) == mul(v, V) and mul(V, v) == mul(sc(-1, u), V) for u, v in zip(a, b)) and V[0][0] == 2 ** modes and not any(r_[0] for r_ in V[1:])
+        word = lambda l, K: functools.reduce(mul, [l[k] for k in K], one)
+        sets = subsets(range(r))
+        for K in sets:
+            VK = mul(V, word(a, K))
+            for L in sets:
+                q = H(word(b, L))
+                assert sum((VK[i][j] * q[j][i] for i in range(len(one)) for j in range(len(one)) if VK[i][j] and q[j][i]), G(0)) == (2 ** r if K == L else 0)
+    k = pairs = free = 0
+    for psi, party in [({'0000': G(2), '1100': G(1), '0011': G(1, 1), '1111': G(3)}, (0, 1, 2, 3)), ({'1000': G(1), '0100': G(2), '1110': G(0, 1), '1101': G(-1)}, (0, 1, 2, 3)), ({'0110': G(1), '1001': G(1), '1111': G(2, -1)}, (0, 1, 2, 3)),
+                       ({'00000': G(1), '11000': G(2), '00110': G(0, 1), '10101': G(1), '01111': G(-3), '01010': G(1, 1)}, (0, 0, 1, 1, 2)), ({'10000': G(1), '01000': G(1), '00111': G(2), '11100': G(1, -1), '11111': G(1)}, (0, 1, 1, 2, 2))]:
+        norm, q = sum((v * v.conj()).x for v in psi.values()), max(party) + 1
+        free += psi.get('0000', G(0)) * psi.get('1111', G(0)) != psi.get('1100', G(0)) * psi.get('0011', G(0)) if q == 4 else 0
+        todo = [(party, q, by_copies(psi, q, party))]
+        while todo:
+            w, q, Z = todo.pop()
+            assert Z >= 0
+            k += 1
+            if q == 2:
+                continue
+            for x, y in itertools.combinations(range(q), 2):               # y joins x, and the last party takes the free number
+                v = tuple(x if s == y else s for s in w)
+                v = tuple(y if s == q - 1 and y != q - 1 else s for s in v)
+                Z1 = by_copies(psi, q - 1, v)
+                assert Z <= Z1 ** 2
+                pairs += 1
+                todo.append((v, q - 1, Z1))
+    assert free >= 1
+    return '(29) with matrices, for all products of two and of four Majorana operators. Five pure states of fixed parity that are not Gaussian, with four and five modes, from the definition and in exact numbers: that Z is not negative for %d ways to share them, and that in %d mergers of two parties, down to two parties, it is never larger than the square of the next one' % (k, pairs)
+
+
+TESTS = dict(theorem_1=theorem_1, theorem_2=theorem_2, theorem_3=theorem_3, proposition_4=proposition_4, theorem_5=theorem_5, theorem_6=theorem_6, theorem_7=theorem_7, theorem_8=theorem_8, theorem_9=theorem_9, theorem_10=theorem_10, proposition_11=proposition_11)
+
+
+def run(k):
+    """one test, always with the same random numbers"""
+    rnd.seed('GAUSSIAN.md, ' + k)
+    return TESTS[k]()
+
+
+def run_all():
+    with ProcessPoolExecutor(4) as ex:
+        return dict(zip(TESTS, ex.map(run, TESTS)))
 
 
 def main():
     doc = rs.parse(read(os.path.join(ATLAS, 'GAUSSIAN.md')))
     R = {k: v for k, v in jload(os.path.join(HERE, 'references-gaussian.json')).items() if not k.startswith('_')}
-    tested = {}
-    for k, f in TESTS.items():
-        tested[k.replace('_', '-')] = f()
-        print('  tested %-10s %s' % (k.replace('_', ' '), tested[k.replace('_', '-')]))
+    tested = {k.replace('_', '-'): t for k, t in run_all().items()}
+    for k, t in tested.items():
+        print('  tested %-10s %s' % (k.replace('-', ' '), t))
     where = rs.named()
     write_js('gaussian.js', 'gaussian', dict(doc=doc, tested=tested, claim={}, lean={k: dict(names=v[0], not_=v[1], files=sorted({where[n] for n in v[0]})) for k, v in LEAN.items()}, refs=R, chart=sorted([*m, v] for m, v in charts()[1].items()), picture=picture()), 'The statements of GAUSSIAN.md, what each test covered, the expansion behind the upper bound of Theorem 5, and the works cited.')
     with open(os.path.join(ATLAS, 'references-gaussian.bib'), 'w', encoding='utf8') as f:

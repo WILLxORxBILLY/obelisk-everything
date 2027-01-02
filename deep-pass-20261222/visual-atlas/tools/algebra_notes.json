@@ -66,6 +66,20 @@
    "formulas": ["h\\neq 0,\\qquad \\sum_i h_i\\equiv 0 \\pmod 2", "\\text{sign}=(-1)^{\\text{neighbour pairs whose order changed}}"],
    "recomputed": "All 680 starts on rings of 3, 5, 7 and 9: an exhaustive search agrees with the start condition every time. On rings of 4, 6 and 8 no start gives opposite signs.",
    "cites": ["R26-99", "R24-33", "R26-14", "R35-31"]
+  },
+  "charts": {
+   "name": "All sign charts",
+   "title": "153 of 15,625 hide no sign",
+   "lead": "Four marks have six contacts. Each contact is there or not. If it is there, each of its two ends has a sign, + or \u2212. That makes five to the power of six, 15,625 charts: one block for each. Is there a word of contacts that brings every mark home with its sign, and is still \u22121? In 15,472 charts there is. In 153 there is none. The picture takes away what hides a sign, step by step, and shows why exactly 153 are left.",
+   "read": [["Block", "One chart: which contacts are there, and the sign at each end."], ["White block", "Every word that brings all marks home is +1. This chart hides no sign."], ["Half white, half black block", "Some word that brings all marks home is \u22121. This chart hides a sign."], ["Place of a block", "Its contacts. One step from the middle towards the edge between marks 1 and 2 is contact 12, and so on. Each axis joins two contacts that share no mark."], ["How far out", "Four places on each side for the four pairs of signs. Further out both contacts of that axis are there. One step changes one sign, or adds one contact."], ["Four numbered beads", "The four marks."], ["Track with a bead at each end", "A contact of the chart that you chose. White end: +. Black end: \u2212."]],
+   "free": ["Which pair of signs comes first on each side is free. Next places differ in one sign.", "Which axis is which pair of contacts is free.", "Every two of the four marks are other to each other, in every chart. So the rods for that are left out."],
+   "conditions": [["S-acc", "The chart is supplied: even rank, and every pair of marks anticommutes."], ["S-lift", "That contact lifts are legal acts is supplied."], [null, "One fixed lift for each contact, real coefficients, and no two contacts on the same pair of marks."]],
+   "claims": ["P2-kernel"],
+   "limits": [],
+   "formulas": ["u_{ij}=\\tfrac{1}{\\sqrt2}\\,(a\\,g_i+b\\,g_j),\\qquad a,b\\in\\{+1,-1\\}", "\\text{no mark shared: }uv=-\\,vu,\\quad\\text{so }(uv)^2=-1", "\\text{equal signs at a shared mark: }(uv)^3=-1", "\\text{opposite signs: }(uv)^3=+1", "153=1+6\\cdot4+12\\cdot8+4\\cdot8", "n\\text{ marks: }\\quad1+4\\tbinom n2+32\\tbinom n3\\ \\text{ of }\\ 5^{\\binom n2}"],
+   "check": ["Rechecked here", "deep-pass-20261222/tools/coherent_contact_check.log, part (4): the rule holds on all 15,625 charts, 15,472 and 153, and both totals. That 153 is 1 + 24 + 96 + 32, and the count for any number of marks, was added by this atlas. It follows in two lines from the proof in the source."],
+   "recomputed": "The groups of all 15,625 charts by exact multiplication, in 73 classes of charts with equal groups: 153 with one literal act over each signed act, 15,472 with two, and the totals 4,132,273 and 2,066,545 of the source. The count for two to seven marks, by search.",
+   "cites": ["M-78", "M-79", "M-77"]
   }
  }
 }

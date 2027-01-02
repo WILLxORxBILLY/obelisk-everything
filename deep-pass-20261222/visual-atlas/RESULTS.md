@@ -369,7 +369,7 @@ Theorems 1 to 4 use three different settings. The next statement puts the four q
 ## 6. Reported, and not proved here
 
 - **Chance.** If each act is drawn with equal chance from all ready pairs, all meanings end equally frequent, and it can take very long (framework step 140, R14-21: an argument on paper, its algebra in Lean). The process is of the kind treated by stochastic approximation [BEN99, PEM07]. The picture shows 1,000 simulated runs. They prove nothing.
-- **The mixed-sign charts.** Of the 15,625 sign charts on four marks, exactly 15,472 have a two-element scalar kernel and 153 a trivial one (M-78). The deep pass reproduced both counts with its own code.
+- **The mixed-sign charts.** Of the 15,625 sign charts on four marks, exactly 15,472 have a two-element scalar kernel and 153 a trivial one (M-78). The deep pass reproduced both counts with its own code. The proof in the source says which charts have a trivial kernel: every two contacts share a mark, and have opposite signs there. Since there are only two signs, no three contacts meet at a mark. So the 153 are the empty chart, 24 charts with one contact, 96 with two contacts and 32 triangles. For $n$ marks the same count gives $1+4\binom n2+32\binom n3$ charts out of $5^{\binom n2}$; this formula is from the atlas. The page *Algebra* shows all 15,625.
 
 ## 7. Open
 

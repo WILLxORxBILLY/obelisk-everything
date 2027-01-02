@@ -1,5 +1,6 @@
 """Does tools/check.py notice damage? Copies the atlas data, plants one fault at a time, runs the check on the copy and expects a failure
-that names the fault. Own code, standard library. Exits 1 if any fault goes unnoticed."""
+that names the fault. The undamaged copy runs all parts of the check, and writes down which files each part reads. For a planted fault only the parts run that
+read a changed file, because the others cannot give another result. Own code, standard library. Exits 1 if any fault goes unnoticed."""
 import json, os, random, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -87,6 +88,7 @@ FAULTS = [
     ('a face of the cover changes its sign', edit('algebra.js', lambda o: o['exhibits']['cover']['faces'][3].update(sign=1)), 'once round each'),
     ('one contact of the cover leads to the wrong act', edit('algebra.js', misstep), 'contact steps that agree'),
     ('a hidden sign is claimed at rank two', edit('algebra.js', lambda o: o['exhibits']['cross']['rows'][9].update(first=[8, 'UV', 'VU'])), 'hidden sign exactly at rank one'),
+    ('one sign chart gets the wrong group', edit('algebra.js', lambda o: o['exhibits']['charts'].update(cells=o['exhibits']['charts']['cells'][:7812] + 'd' + o['exhibits']['charts']['cells'][7813:])), 'rule of the source gives another answer'),
     ('a CAD file is older than the geometry', edit('algebra.js', lambda o: o['exhibits']['ring']['groups'][0]['data'][0].__setitem__(0, 1.5)), 'made from the present geometry'),
     ('a condition is dropped from an exhibit', edit('algebra.js', lambda o: o['notes']['ring'].update(conditions=[])), 'names its conditions'),
     ('the face of a twin world tells something else', edit('twins.js', lambda o: o['pairs']['O2']['face']['rows'][2].__setitem__(1, 'a')), 'they are the face on the page'),
@@ -135,6 +137,21 @@ FAULTS = [
 ]
 
 
+def files(d):
+    return {os.path.relpath(os.path.join(a, f), d) for a, _, fs in os.walk(d) if '__pycache__' not in a for f in fs}
+
+
+def changed(d):
+    """the files of the damaged copy that differ from the atlas. None: a file is new or gone"""
+    if files(d) != files(ATLAS):
+        return None
+    same = lambda a, b: os.path.realpath(a) == os.path.realpath(b) or (os.path.getsize(a) == os.path.getsize(b) and open(a, 'rb').read() == open(b, 'rb').read())
+    return {f for f in files(d) if not same(os.path.join(d, f), os.path.join(ATLAS, f))}
+
+
+READS = {}
+
+
 def run(f):
     name, damage, expect = f
     with tempfile.TemporaryDirectory() as t:
@@ -146,16 +163,25 @@ def run(f):
         for f in os.listdir(os.path.join(ATLAS, 'stills')):
             if f.endswith('.webp'):
                 os.symlink(os.path.join(ATLAS, 'stills', f), os.path.join(d, 'stills', f))
+        env = {k: v for k, v in {**os.environ, 'ATLAS_DIR': d}.items() if k != 'ATLAS_LANES_GIT'}
         if damage:
             damage(d)
-        r = subprocess.run([sys.executable, '-I', os.path.join(H, 'check.py'), '--no-pages', '--quick'], capture_output=True, text=True, env={k: v for k, v in {**os.environ, 'ATLAS_DIR': d}.items() if k != 'ATLAS_LANES_GIT'})
+            diff = changed(d)
+            if diff is not None:
+                env['ATLAS_ONLY'] = ','.join(p for p, r in READS.items() if diff & set(r))
+        else:
+            env['ATLAS_READS'] = os.path.join(t, 'reads.json')
+        r = subprocess.run([sys.executable, '-I', os.path.join(H, 'check.py'), '--no-pages', '--quick'], capture_output=True, text=True, env=env)
+        if not damage and r.returncode == 0:
+            READS.update(jload(os.path.join(t, 'reads.json')))
         fails = [l for l in r.stdout.splitlines() if l.startswith('  FAIL')]
         good = (r.returncode == 1 and any(expect in l for l in fails)) if damage else (r.returncode == 0)
         return good, name, (fails or ['no failure reported'])[0].strip()[:110] if damage else 'passes'
 
 
+res = [run(('an undamaged copy', None, ''))]
 with ThreadPoolExecutor(4) as ex:
-    res = list(ex.map(run, [('an undamaged copy', None, '')] + FAULTS))
+    res += ex.map(run, FAULTS)
 bad = [r for r in res if not r[0]]
 for g, n, why in res:
     print('  %s %s: %s' % ('caught' if g and n != 'an undamaged copy' else 'pass' if g else 'MISSED', n, why))

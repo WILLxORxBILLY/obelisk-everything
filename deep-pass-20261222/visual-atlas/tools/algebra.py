@@ -17,7 +17,8 @@ One grammar for every exhibit (tools/encodings.json, view 'algebra'):
   cross   the sixteen ways two contacts on independent parents can meet, each drawn as its own comparison graph, on a cube of four questions
   turns   the eight one-bit rules for a pair that is other, on a cube of three questions
   band    two contacts that share a mark: the strip of twin acts closes with half a twist, or without one
-  ring    residents round a ring and the thing they hit"""
+  ring    residents round a ring and the thing they hit
+  charts  all 15,625 ways to put signed contacts on four marks, each at its own place, and the 153 that hide no sign"""
 import itertools, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
@@ -542,8 +543,146 @@ def ring():
     return dict(S.d, sizes=sizes, radius=R, start=h, check=ring_check())
 
 
+# ------------------------------------------------------------------------------------------------ 6. every sign chart on four marks
+DISJOINT = [((0, 1), (2, 3)), ((0, 2), (1, 3)), ((0, 3), (1, 2))]         # the three pairs of contacts that share no mark: one axis each
+SIGNS = [(1, 1), (1, -1), (-1, -1), (-1, 1)]                              # the signs at the two ends of a contact. Each next pair differs in one sign
+
+
+def option(c):
+    """place c on an axis, -12 to 12, as the signs of its two contacts; None: this contact is not there. In the middle neither is there, on the next four places of each side
+    one of them, further out both. A step to the next place changes one sign, or adds or removes one contact"""
+    k = abs(c) - 1
+    if c == 0:
+        return None, None
+    if k < 4:
+        return (SIGNS[k], None) if c < 0 else (None, SIGNS[k])
+    i, j = (0, k - 4) if k < 8 else (1, 11 - k)
+    return (SIGNS[3 - i], SIGNS[j]) if c < 0 else (SIGNS[i], SIGNS[3 - j])
+
+
+def chart_at(p):
+    """{contact: (sign at its lower mark, sign at its higher mark)} for a place p = (x, y, z)"""
+    return {e: s for c, pair in zip(p, DISJOINT) for e, s in zip(pair, option(c)) if s}
+
+
+def reason(ch):
+    """the rule of the source for a hidden sign. 2: two contacts share no mark. 1: no such two, but two contacts have the same sign at a mark that they share. 0: neither"""
+    if any(a in ch and b in ch for a, b in DISJOINT):
+        return 2
+    return int(any(ch[e][e.index(v)] == ch[f][f.index(v)] for e, f in itertools.combinations(ch, 2) for v in set(e) & set(f)))
+
+
+def by_formula(ch):
+    """the two numbers of acts after the formulas of the source: signed acts, a product over the connected parts; literal acts, twice as many if there is a hidden sign"""
+    col, seen, G = {}, set(), 1
+    near = lambda v: [(f[1 - f.index(v)], -ch[f][0] * ch[f][1]) for f in ch if v in f]
+    for s in range(4):
+        if s in col:
+            continue
+        col[s], todo, part, twisted = 1, [s], [s], False
+        while todo:
+            v = todo.pop()
+            for w, t in near(v):
+                if w not in col:
+                    col[w] = col[v] * t
+                    todo.append(w)
+                    part.append(w)
+                twisted |= col[w] != col[v] * t
+        G *= math.factorial(len(part)) * 2 ** (twisted * (len(part) - 1))
+    return G * (2 if reason(ch) else 1), G
+
+
+def without_hidden_sign(n):
+    """how many sign charts on n marks fit the rule for no hidden sign, by search: every two contacts share a mark and have opposite signs there"""
+    V = [(e, s) for e in itertools.combinations(range(n), 2) for s in SIGNS]
+    fits = lambda a, b: len(set(a[0]) & set(b[0])) == 1 and all(a[1][a[0].index(v)] != b[1][b[0].index(v)] for v in set(a[0]) & set(b[0]))
+    grow = lambda left: 1 + sum(grow([w for w in left[i + 1:] if fits(left[i], w)]) for i in range(len(left)))
+    return grow(V)
+
+
+KINDS = {(): 'no contact', (1, 1): 'one contact', (1, 1, 2): 'two that share a mark', (1, 1, 1, 1): 'two that share none', (2, 2, 2): 'three in a triangle', (1, 1, 1, 3): 'three at one mark',
+         (1, 1, 2, 2): 'three in a chain', (2, 2, 2, 2): 'four in a ring', (1, 2, 2, 3): 'a triangle and one more', (2, 2, 3, 3): 'five', (3, 3, 3, 3): 'all six'}
+
+
+def charts():
+    R, A = range(-12, 13), chart(4)
+    place = list(itertools.product(R, repeat=3))
+    at = {p: chart_at(p) for p in place}
+    key = lambda ch: tuple(sorted(ch.items()))
+    of = {key(ch): p for p, ch in at.items()}
+    assert len(of) == len(place) == 5 ** 6                                     # each chart has one place
+    for c in range(-12, 12):                                                  # one step along an axis is one change
+        a, b = option(c), option(c + 1)
+        assert sum((x is None) != (y is None) or (x is not None and y is not None and sum(u != v for u, v in zip(x, y))) for x, y in zip(a, b)) == 1
+    # charts that differ only by the names of the marks and by the signs of whole marks have the same groups: 384 changes of names and signs
+    size, classes = {}, 0
+    moves = [(p, s) for p in itertools.permutations(range(4)) for s in itertools.product((1, -1), repeat=4)]
+    for p in place:
+        if p in size:
+            continue
+        ch = at[p]
+        gens = [contact(*e, *s) for e, s in ch.items()]
+        el, inv, _ = orbit(A, gens) if gens else ([ONE], [ONE], None)
+        L, G = len(el), len({action(A, x, xi) for x, xi in zip(el, inv)})
+        classes += 1
+        for q, s in moves:
+            new = {}
+            for (i, j), (u, v) in ch.items():
+                a, b = (q[i], u * s[i]), (q[j], v * s[j])
+                a, b = sorted((a, b))
+                new[a[0], b[0]] = (a[1], b[1])
+            size[of[key(new)]] = (L, G)
+    why = {p: reason(at[p]) for p in place}
+    assert all(size[p] == by_formula(at[p]) and (size[p][0] == 2 * size[p][1]) == (why[p] > 0) and size[p][0] in (size[p][1], 2 * size[p][1]) for p in place)
+    sizes = sorted(set(size.values()))
+    hidden = [p for p in place if why[p]]
+    # the sieve: three times the pairs that share no mark, then equal signs at a shared mark
+    left, steps = place, [len(place)]
+    for k in range(3):
+        left = [p for p in left if abs(p[k]) < 5]
+        steps.append(len(left))
+    clear = [p for p in left if not why[p]]
+    steps.append(len(clear))
+    assert len(clear) + len(hidden) == len(place) and all(why[p] == 2 for p in place if max(map(abs, p)) > 4)
+    kinds = {}
+    for p in place:
+        ch = at[p]
+        deg = tuple(sorted(d for d in (sum(v in e for e in ch) for v in range(4)) if d))
+        k = kinds.setdefault(deg, dict(name=KINDS[deg], contacts=len(ch), graphs=set(), charts=0, clear=0, sizes=set()))
+        k['graphs'].add(tuple(sorted(ch)))
+        k['charts'] += 1
+        k['clear'] += not why[p]
+        k['sizes'].add(size[p])
+    kinds = [dict(k, graphs=len(k['graphs']), sizes=sorted(k['sizes'])) for _, k in sorted(kinds.items(), key=lambda q: (q[1]['contacts'], q[0]))]
+    C = math.comb
+    marks = [[n, 5 ** C(n, 2), without_hidden_sign(n)] for n in range(2, 8)]
+    assert all(m == 1 + 4 * C(n, 2) + 32 * C(n, 3) for n, _, m in marks) and marks[2][1:] == [steps[0], steps[-1]]
+    # the drawing: the charts that hide no sign, between the four marks. A chart stands in the direction of its contacts, for the middle of the edge from mark 1 to mark 2 is where the axis
+    # of contact 12 leaves the cube, and so on
+    S = Spec('charts', 'The 153 sign charts on four marks that hide no sign')
+    D, W, H = 8.0, 6.2, 44.0
+    mark = [[-H, -H, -H], [-H, H, H], [H, -H, H], [H, H, -H]]
+    for k, pair in enumerate(DISJOINT):
+        for sgn, (i, j) in zip((-1, 1), pair):
+            assert mul3(.5, add3(mark[i], mark[j])) == [sgn * H if m == k else 0 for m in range(3)]
+    for p in clear:
+        S.add('slab', 'white', 'a sign chart that hides no sign', [*mul3(D, p), W, W, W], .6, list(p))
+    for i in range(4):
+        S.ball('grey', 'a mark', mark[i], 3.2, i + 1)
+    for i, j in itertools.combinations(range(4), 2):
+        S.rod('hair', 'the place of a contact between two marks', mark[i], mark[j], .45, '%d%d' % (i + 1, j + 1))
+    for k, pair in enumerate(DISJOINT):
+        e = [0, 0, 0]
+        e[k] = H
+        S.rod('hair', 'axis: the two contacts that share no mark', mul3(-1, e), e, .45, ['%d%d' % (a + 1, b + 1) for a, b in pair])
+    S.frame(-56, 56, -56, 56, -54)
+    letter = {s: 'abcdefg'[i] for i, s in enumerate(sizes)}
+    return dict(S.d, reach=12, near=4, pitch=D, block=W, half=H, signs=SIGNS, axes=[[[i + 1 for i in e] for e in pair] for pair in DISJOINT], marks=mark, cells=''.join(letter[size[p]] for p in place), sizes=[[*s, sum(v == s for v in size.values())] for s in sizes],
+                hidden=len(hidden), classes=classes, totals=[sum(v[0] for v in size.values()), sum(v[1] for v in size.values())], steps=steps, kinds=kinds, any=marks)
+
+
 def main():
-    o = dict(cover=cover(), cross=cross(), turns=turns(), band=band(), ring=ring())
+    o = dict(cover=cover(), cross=cross(), turns=turns(), band=band(), ring=ring(), charts=charts())
     notes = jload(os.path.join(HERE, 'algebra_notes.json'))['exhibits']
     recs = {r['id'] for _, f in readers() for r in jsonl(f)}
     lost = sorted({c for n in notes.values() for c in n['cites'] if c not in recs})
@@ -556,6 +695,8 @@ def main():
     print('turns: %d rules; %d dihedral, %d quaternion' % (len(o['turns']['rules']), sum(r['name'] == 'dihedral' for r in o['turns']['rules']), sum(r['name'] == 'quaternion' for r in o['turns']['rules'])))
     print('band: %s' % [(b['shared'], 'one lap %+d' % b['lap'], '%d literal over %d signed' % (b['literal'], b['signed']), 'uv+vu = %+d' % b['anti']) for b in o['band']['bands']])
     print('ring: %s' % o['ring']['check'])
+    c = o['charts']
+    print('charts: %d in all, %d hide a sign, %d do not; steps %s; totals %s; %d classes; any number of marks %s' % (len(c['cells']), c['hidden'], c['steps'][-1], c['steps'], c['totals'], c['classes'], c['any']))
     for k, x in o.items():
         print('  %-5s %4d parts, %s' % (k, sum(len(g['data']) for g in x['groups']), sorted({g['mat'] for g in x['groups']})))
 
