@@ -1,0 +1,208 @@
+model Native { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [22,41,73,134,97,146,148,104] }
+read nil = [0]
+read zero = [0,0,0,0,0,0,0,0]
+case basis = [p0,p1,p2,p3,p4,p5,p6,p7]
+case one0 = [p0]
+case one1 = [p1]
+case one2 = [p2]
+case one3 = [p3]
+case one4 = [p4]
+case one5 = [p5]
+case one6 = [p6]
+case one7 = [p7]
+case sum0_1 = [other(p0,p1)]
+case sum0_2 = [other(p0,p2)]
+case sum0_3 = [other(p0,p3)]
+case sum0_4 = [other(p0,p4)]
+case sum0_5 = [other(p0,p5)]
+case sum0_6 = [other(p0,p6)]
+case sum0_7 = [other(p0,p7)]
+case sum1_2 = [other(p1,p2)]
+case sum1_3 = [other(p1,p3)]
+case sum1_4 = [other(p1,p4)]
+case sum1_5 = [other(p1,p5)]
+case sum1_6 = [other(p1,p6)]
+case sum1_7 = [other(p1,p7)]
+case sum2_3 = [other(p2,p3)]
+case sum2_4 = [other(p2,p4)]
+case sum2_5 = [other(p2,p5)]
+case sum2_6 = [other(p2,p6)]
+case sum2_7 = [other(p2,p7)]
+case sum3_4 = [other(p3,p4)]
+case sum3_5 = [other(p3,p5)]
+case sum3_6 = [other(p3,p6)]
+case sum3_7 = [other(p3,p7)]
+case sum4_5 = [other(p4,p5)]
+case sum4_6 = [other(p4,p6)]
+case sum4_7 = [other(p4,p7)]
+case sum5_6 = [other(p5,p6)]
+case sum5_7 = [other(p5,p7)]
+case sum6_7 = [other(p6,p7)]
+refute force(nil,0,compare(other(p0,p1),sum0_1),0)
+refute force(zero,0,other(compare(turn(other(p0,p1),other(p0,p1)),basis),compare(other(p0,p1),basis)),0)
+refute force(zero,0,other(compare(turn(other(p0,p1),p0),basis),compare(p1,basis)),0)
+prove force(zero,0,other(compare(turn(other(p0,p1),p0),basis),compare(p0,basis)),0)
+refute force(zero,0,other(compare(turn(other(p0,p1),p1),basis),compare(p0,basis)),0)
+prove force(zero,0,other(compare(turn(other(p0,p1),p1),basis),compare(p1,basis)),0)
+refute force(nil,0,compare(other(p0,p2),sum0_2),0)
+refute force(zero,0,other(compare(turn(other(p0,p2),other(p0,p2)),basis),compare(other(p0,p2),basis)),0)
+refute force(zero,0,other(compare(turn(other(p0,p2),p0),basis),compare(p2,basis)),0)
+prove force(zero,0,other(compare(turn(other(p0,p2),p0),basis),compare(p0,basis)),0)
+refute force(zero,0,other(compare(turn(other(p0,p2),p2),basis),compare(p0,basis)),0)
+prove force(zero,0,other(compare(turn(other(p0,p2),p2),basis),compare(p2,basis)),0)
+refute force(nil,0,compare(other(p0,p3),sum0_3),0)
+refute force(zero,0,other(compare(turn(other(p0,p3),other(p0,p3)),basis),compare(other(p0,p3),basis)),0)
+prove force(zero,0,other(compare(turn(other(p0,p3),p0),basis),compare(p3,basis)),0)
+refute force(zero,0,other(compare(turn(other(p0,p3),p0),basis),compare(p0,basis)),0)
+prove force(zero,0,other(compare(turn(other(p0,p3),p3),basis),compare(p0,basis)),0)
+refute force(zero,0,other(compare(turn(other(p0,p3),p3),basis),compare(p3,basis)),0)
+refute force(nil,0,compare(other(p0,p4),sum0_4),0)
+refute force(zero,0,other(compare(turn(other(p0,p4),other(p0,p4)),basis),compare(other(p0,p4),basis)),0)
+refute force(zero,0,other(compare(turn(other(p0,p4),p0),basis),compare(p4,basis)),0)
+prove force(zero,0,other(compare(turn(other(p0,p4),p0),basis),compare(p0,basis)),0)
+refute force(zero,0,other(compare(turn(other(p0,p4),p4),basis),compare(p0,basis)),0)
+prove force(zero,0,other(compare(turn(other(p0,p4),p4),basis),compare(p4,basis)),0)
+refute force(nil,0,compare(other(p0,p5),sum0_5),0)
+refute force(zero,0,other(compare(turn(other(p0,p5),other(p0,p5)),basis),compare(other(p0,p5),basis)),0)
+prove force(zero,0,other(compare(turn(other(p0,p5),p0),basis),compare(p5,basis)),0)
+refute force(zero,0,other(compare(turn(other(p0,p5),p0),basis),compare(p0,basis)),0)
+prove force(zero,0,other(compare(turn(other(p0,p5),p5),basis),compare(p0,basis)),0)
+refute force(zero,0,other(compare(turn(other(p0,p5),p5),basis),compare(p5,basis)),0)
+refute force(nil,0,compare(other(p0,p6),sum0_6),0)
+refute force(zero,0,other(compare(turn(other(p0,p6),other(p0,p6)),basis),compare(other(p0,p6),basis)),0)
+prove force(zero,0,other(compare(turn(other(p0,p6),p0),basis),compare(p6,basis)),0)
+refute force(zero,0,other(compare(turn(other(p0,p6),p0),basis),compare(p0,basis)),0)
+prove force(zero,0,other(compare(turn(other(p0,p6),p6),basis),compare(p0,basis)),0)
+refute force(zero,0,other(compare(turn(other(p0,p6),p6),basis),compare(p6,basis)),0)
+refute force(nil,0,compare(other(p0,p7),sum0_7),0)
+refute force(zero,0,other(compare(turn(other(p0,p7),other(p0,p7)),basis),compare(other(p0,p7),basis)),0)
+prove force(zero,0,other(compare(turn(other(p0,p7),p0),basis),compare(p7,basis)),0)
+refute force(zero,0,other(compare(turn(other(p0,p7),p0),basis),compare(p0,basis)),0)
+prove force(zero,0,other(compare(turn(other(p0,p7),p7),basis),compare(p0,basis)),0)
+refute force(zero,0,other(compare(turn(other(p0,p7),p7),basis),compare(p7,basis)),0)
+refute force(nil,0,compare(other(p1,p2),sum1_2),0)
+refute force(zero,0,other(compare(turn(other(p1,p2),other(p1,p2)),basis),compare(other(p1,p2),basis)),0)
+prove force(zero,0,other(compare(turn(other(p1,p2),p1),basis),compare(p2,basis)),0)
+refute force(zero,0,other(compare(turn(other(p1,p2),p1),basis),compare(p1,basis)),0)
+prove force(zero,0,other(compare(turn(other(p1,p2),p2),basis),compare(p1,basis)),0)
+refute force(zero,0,other(compare(turn(other(p1,p2),p2),basis),compare(p2,basis)),0)
+refute force(nil,0,compare(other(p1,p3),sum1_3),0)
+refute force(zero,0,other(compare(turn(other(p1,p3),other(p1,p3)),basis),compare(other(p1,p3),basis)),0)
+refute force(zero,0,other(compare(turn(other(p1,p3),p1),basis),compare(p3,basis)),0)
+prove force(zero,0,other(compare(turn(other(p1,p3),p1),basis),compare(p1,basis)),0)
+refute force(zero,0,other(compare(turn(other(p1,p3),p3),basis),compare(p1,basis)),0)
+prove force(zero,0,other(compare(turn(other(p1,p3),p3),basis),compare(p3,basis)),0)
+refute force(nil,0,compare(other(p1,p4),sum1_4),0)
+refute force(zero,0,other(compare(turn(other(p1,p4),other(p1,p4)),basis),compare(other(p1,p4),basis)),0)
+prove force(zero,0,other(compare(turn(other(p1,p4),p1),basis),compare(p4,basis)),0)
+refute force(zero,0,other(compare(turn(other(p1,p4),p1),basis),compare(p1,basis)),0)
+prove force(zero,0,other(compare(turn(other(p1,p4),p4),basis),compare(p1,basis)),0)
+refute force(zero,0,other(compare(turn(other(p1,p4),p4),basis),compare(p4,basis)),0)
+refute force(nil,0,compare(other(p1,p5),sum1_5),0)
+refute force(zero,0,other(compare(turn(other(p1,p5),other(p1,p5)),basis),compare(other(p1,p5),basis)),0)
+refute force(zero,0,other(compare(turn(other(p1,p5),p1),basis),compare(p5,basis)),0)
+prove force(zero,0,other(compare(turn(other(p1,p5),p1),basis),compare(p1,basis)),0)
+refute force(zero,0,other(compare(turn(other(p1,p5),p5),basis),compare(p1,basis)),0)
+prove force(zero,0,other(compare(turn(other(p1,p5),p5),basis),compare(p5,basis)),0)
+refute force(nil,0,compare(other(p1,p6),sum1_6),0)
+refute force(zero,0,other(compare(turn(other(p1,p6),other(p1,p6)),basis),compare(other(p1,p6),basis)),0)
+prove force(zero,0,other(compare(turn(other(p1,p6),p1),basis),compare(p6,basis)),0)
+refute force(zero,0,other(compare(turn(other(p1,p6),p1),basis),compare(p1,basis)),0)
+prove force(zero,0,other(compare(turn(other(p1,p6),p6),basis),compare(p1,basis)),0)
+refute force(zero,0,other(compare(turn(other(p1,p6),p6),basis),compare(p6,basis)),0)
+refute force(nil,0,compare(other(p1,p7),sum1_7),0)
+refute force(zero,0,other(compare(turn(other(p1,p7),other(p1,p7)),basis),compare(other(p1,p7),basis)),0)
+prove force(zero,0,other(compare(turn(other(p1,p7),p1),basis),compare(p7,basis)),0)
+refute force(zero,0,other(compare(turn(other(p1,p7),p1),basis),compare(p1,basis)),0)
+prove force(zero,0,other(compare(turn(other(p1,p7),p7),basis),compare(p1,basis)),0)
+refute force(zero,0,other(compare(turn(other(p1,p7),p7),basis),compare(p7,basis)),0)
+refute force(nil,0,compare(other(p2,p3),sum2_3),0)
+refute force(zero,0,other(compare(turn(other(p2,p3),other(p2,p3)),basis),compare(other(p2,p3),basis)),0)
+refute force(zero,0,other(compare(turn(other(p2,p3),p2),basis),compare(p3,basis)),0)
+prove force(zero,0,other(compare(turn(other(p2,p3),p2),basis),compare(p2,basis)),0)
+refute force(zero,0,other(compare(turn(other(p2,p3),p3),basis),compare(p2,basis)),0)
+prove force(zero,0,other(compare(turn(other(p2,p3),p3),basis),compare(p3,basis)),0)
+refute force(nil,0,compare(other(p2,p4),sum2_4),0)
+refute force(zero,0,other(compare(turn(other(p2,p4),other(p2,p4)),basis),compare(other(p2,p4),basis)),0)
+prove force(zero,0,other(compare(turn(other(p2,p4),p2),basis),compare(p4,basis)),0)
+refute force(zero,0,other(compare(turn(other(p2,p4),p2),basis),compare(p2,basis)),0)
+prove force(zero,0,other(compare(turn(other(p2,p4),p4),basis),compare(p2,basis)),0)
+refute force(zero,0,other(compare(turn(other(p2,p4),p4),basis),compare(p4,basis)),0)
+refute force(nil,0,compare(other(p2,p5),sum2_5),0)
+refute force(zero,0,other(compare(turn(other(p2,p5),other(p2,p5)),basis),compare(other(p2,p5),basis)),0)
+prove force(zero,0,other(compare(turn(other(p2,p5),p2),basis),compare(p5,basis)),0)
+refute force(zero,0,other(compare(turn(other(p2,p5),p2),basis),compare(p2,basis)),0)
+prove force(zero,0,other(compare(turn(other(p2,p5),p5),basis),compare(p2,basis)),0)
+refute force(zero,0,other(compare(turn(other(p2,p5),p5),basis),compare(p5,basis)),0)
+refute force(nil,0,compare(other(p2,p6),sum2_6),0)
+refute force(zero,0,other(compare(turn(other(p2,p6),other(p2,p6)),basis),compare(other(p2,p6),basis)),0)
+refute force(zero,0,other(compare(turn(other(p2,p6),p2),basis),compare(p6,basis)),0)
+prove force(zero,0,other(compare(turn(other(p2,p6),p2),basis),compare(p2,basis)),0)
+refute force(zero,0,other(compare(turn(other(p2,p6),p6),basis),compare(p2,basis)),0)
+prove force(zero,0,other(compare(turn(other(p2,p6),p6),basis),compare(p6,basis)),0)
+refute force(nil,0,compare(other(p2,p7),sum2_7),0)
+refute force(zero,0,other(compare(turn(other(p2,p7),other(p2,p7)),basis),compare(other(p2,p7),basis)),0)
+prove force(zero,0,other(compare(turn(other(p2,p7),p2),basis),compare(p7,basis)),0)
+refute force(zero,0,other(compare(turn(other(p2,p7),p2),basis),compare(p2,basis)),0)
+prove force(zero,0,other(compare(turn(other(p2,p7),p7),basis),compare(p2,basis)),0)
+refute force(zero,0,other(compare(turn(other(p2,p7),p7),basis),compare(p7,basis)),0)
+refute force(nil,0,compare(other(p3,p4),sum3_4),0)
+refute force(zero,0,other(compare(turn(other(p3,p4),other(p3,p4)),basis),compare(other(p3,p4),basis)),0)
+prove force(zero,0,other(compare(turn(other(p3,p4),p3),basis),compare(p4,basis)),0)
+refute force(zero,0,other(compare(turn(other(p3,p4),p3),basis),compare(p3,basis)),0)
+prove force(zero,0,other(compare(turn(other(p3,p4),p4),basis),compare(p3,basis)),0)
+refute force(zero,0,other(compare(turn(other(p3,p4),p4),basis),compare(p4,basis)),0)
+refute force(nil,0,compare(other(p3,p5),sum3_5),0)
+refute force(zero,0,other(compare(turn(other(p3,p5),other(p3,p5)),basis),compare(other(p3,p5),basis)),0)
+prove force(zero,0,other(compare(turn(other(p3,p5),p3),basis),compare(p5,basis)),0)
+refute force(zero,0,other(compare(turn(other(p3,p5),p3),basis),compare(p3,basis)),0)
+prove force(zero,0,other(compare(turn(other(p3,p5),p5),basis),compare(p3,basis)),0)
+refute force(zero,0,other(compare(turn(other(p3,p5),p5),basis),compare(p5,basis)),0)
+refute force(nil,0,compare(other(p3,p6),sum3_6),0)
+refute force(zero,0,other(compare(turn(other(p3,p6),other(p3,p6)),basis),compare(other(p3,p6),basis)),0)
+prove force(zero,0,other(compare(turn(other(p3,p6),p3),basis),compare(p6,basis)),0)
+refute force(zero,0,other(compare(turn(other(p3,p6),p3),basis),compare(p3,basis)),0)
+prove force(zero,0,other(compare(turn(other(p3,p6),p6),basis),compare(p3,basis)),0)
+refute force(zero,0,other(compare(turn(other(p3,p6),p6),basis),compare(p6,basis)),0)
+refute force(nil,0,compare(other(p3,p7),sum3_7),0)
+refute force(zero,0,other(compare(turn(other(p3,p7),other(p3,p7)),basis),compare(other(p3,p7),basis)),0)
+refute force(zero,0,other(compare(turn(other(p3,p7),p3),basis),compare(p7,basis)),0)
+prove force(zero,0,other(compare(turn(other(p3,p7),p3),basis),compare(p3,basis)),0)
+refute force(zero,0,other(compare(turn(other(p3,p7),p7),basis),compare(p3,basis)),0)
+prove force(zero,0,other(compare(turn(other(p3,p7),p7),basis),compare(p7,basis)),0)
+refute force(nil,0,compare(other(p4,p5),sum4_5),0)
+refute force(zero,0,other(compare(turn(other(p4,p5),other(p4,p5)),basis),compare(other(p4,p5),basis)),0)
+refute force(zero,0,other(compare(turn(other(p4,p5),p4),basis),compare(p5,basis)),0)
+prove force(zero,0,other(compare(turn(other(p4,p5),p4),basis),compare(p4,basis)),0)
+refute force(zero,0,other(compare(turn(other(p4,p5),p5),basis),compare(p4,basis)),0)
+prove force(zero,0,other(compare(turn(other(p4,p5),p5),basis),compare(p5,basis)),0)
+refute force(nil,0,compare(other(p4,p6),sum4_6),0)
+refute force(zero,0,other(compare(turn(other(p4,p6),other(p4,p6)),basis),compare(other(p4,p6),basis)),0)
+refute force(zero,0,other(compare(turn(other(p4,p6),p4),basis),compare(p6,basis)),0)
+prove force(zero,0,other(compare(turn(other(p4,p6),p4),basis),compare(p4,basis)),0)
+refute force(zero,0,other(compare(turn(other(p4,p6),p6),basis),compare(p4,basis)),0)
+prove force(zero,0,other(compare(turn(other(p4,p6),p6),basis),compare(p6,basis)),0)
+refute force(nil,0,compare(other(p4,p7),sum4_7),0)
+refute force(zero,0,other(compare(turn(other(p4,p7),other(p4,p7)),basis),compare(other(p4,p7),basis)),0)
+prove force(zero,0,other(compare(turn(other(p4,p7),p4),basis),compare(p7,basis)),0)
+refute force(zero,0,other(compare(turn(other(p4,p7),p4),basis),compare(p4,basis)),0)
+prove force(zero,0,other(compare(turn(other(p4,p7),p7),basis),compare(p4,basis)),0)
+refute force(zero,0,other(compare(turn(other(p4,p7),p7),basis),compare(p7,basis)),0)
+refute force(nil,0,compare(other(p5,p6),sum5_6),0)
+refute force(zero,0,other(compare(turn(other(p5,p6),other(p5,p6)),basis),compare(other(p5,p6),basis)),0)
+prove force(zero,0,other(compare(turn(other(p5,p6),p5),basis),compare(p6,basis)),0)
+refute force(zero,0,other(compare(turn(other(p5,p6),p5),basis),compare(p5,basis)),0)
+prove force(zero,0,other(compare(turn(other(p5,p6),p6),basis),compare(p5,basis)),0)
+refute force(zero,0,other(compare(turn(other(p5,p6),p6),basis),compare(p6,basis)),0)
+refute force(nil,0,compare(other(p5,p7),sum5_7),0)
+refute force(zero,0,other(compare(turn(other(p5,p7),other(p5,p7)),basis),compare(other(p5,p7),basis)),0)
+refute force(zero,0,other(compare(turn(other(p5,p7),p5),basis),compare(p7,basis)),0)
+prove force(zero,0,other(compare(turn(other(p5,p7),p5),basis),compare(p5,basis)),0)
+refute force(zero,0,other(compare(turn(other(p5,p7),p7),basis),compare(p5,basis)),0)
+prove force(zero,0,other(compare(turn(other(p5,p7),p7),basis),compare(p7,basis)),0)
+refute force(nil,0,compare(other(p6,p7),sum6_7),0)
+refute force(zero,0,other(compare(turn(other(p6,p7),other(p6,p7)),basis),compare(other(p6,p7),basis)),0)
+refute force(zero,0,other(compare(turn(other(p6,p7),p6),basis),compare(p7,basis)),0)
+prove force(zero,0,other(compare(turn(other(p6,p7),p6),basis),compare(p6,basis)),0)
+refute force(zero,0,other(compare(turn(other(p6,p7),p7),basis),compare(p6,basis)),0)
+prove force(zero,0,other(compare(turn(other(p6,p7),p7),basis),compare(p7,basis)),0)
