@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Common chart • An experimental atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9eeea;color:#122f37;font:16px/1.42 system-ui,sans-serif}
+main{max-width:1330px;margin:0 auto;background:#fffef8;padding:24px 34px 27px;min-height:100vh}
+header,footer,.flex,nav,#ctl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}header,footer{justify-content:space-between;color:#26625f;font:600 12px/1.5 monospace;letter-spacing:.085em}
+header{border-bottom:2px solid;padding-bottom:12px}footer{padding-top:13px;font-size:11px}nav{padding:14px 0 8px;gap:6px}
+button,select{cursor:pointer;background:#f5f6f0;font:inherit;color:#143d44;padding:7px 10px;border:1px solid #c4d1ca;border-radius:4px}
+button:hover,button:focus-visible,select:focus-visible{outline:2px solid #d7983b}nav button{font:600 13px system-ui;padding:8px 11px}button.on{color:white;background:#103740;border-color:#103740}
+h1{font:normal 42px/1.13 Georgia,serif;letter-spacing:-.026em;margin:12px 0 7px}p{margin:0}#note{color:#445e5e;max-width:990px}
+#ctl{margin:16px 0 10px;min-height:46px;background:#edf2ed;padding:9px 14px;font-size:14px;border:1px solid #d8e1da}
+label{display:flex;align-items:center;gap:8px}input{accent-color:#087773;max-width:165px}svg{display:block;width:100%;height:auto}
+svg text{font-family:system-ui,sans-serif;fill:#163942}svg text.m{font-family:monospace}svg text.heavy{font-weight:650}
+#stage{border:1px solid #c9d5cf;background:#fdfdf8;overflow:auto}#foot{margin-top:13px;border-left:4px solid #c07137;padding:5px 14px;max-width:1100px;font-size:15px}a{color:#136360}svg [data-i]{cursor:pointer}
+@media(max-width:850px){main{padding:14px}h1{font-size:31px}svg{min-width:850px}#stage:before{content:'Scroll horizontally to inspect the entire figure';display:block;color:#58716e;padding:6px 9px;font-size:12px}}
+@page{size:1320px 975px;margin:0}
+@media print{body,main{background:#fffef8}main{min-height:0}nav,footer,#ctl,#stage:before{display:none}#stage{margin-top:20px;overflow:hidden}#foot{font-size:17px}h1{margin-top:24px}#note{font-size:18px;max-width:1200px}}
+</style>
+<main><header><span>OBELISK &nbsp; / &nbsp; COMMON CHART &nbsp; + &nbsp; 02 JAN 2027</span><span id="plate"></span></header><nav></nav>
+<h1></h1><p id="note"></p><div id="ctl"></div><div id="stage"></div><div id="foot"></div>
+<footer><span>Exact finite model · isolated branch from 75a4b2d3</span><div class="flex"><button onclick="saveSVG()">Save SVG</button><button onclick="window.print()">Print view</button><button onclick="go(idx)">Reset plate</button></div></footer></main>
+<script>
+const D={"cut":{"64":{"dist":{"0":1,"10":1080,"2":15,"4":105,"5":40,"6":1105,"7":1380,"8":4510,"9":3860},"lower":{"functions":[11992936,235338232,573758940,746772348,1721145708,1789310296,2795920216,2861979112,3263331708,3758530552],"minimal":[8,64,256,4096,131072,262148,1048592,2097184,8388736,33554944,67109888,134219776,536879104,1073758208,2147516416,279568,296992,8406048,8423440,8650800,33572880,33588256,33819648,41992192,536889376,536904720,537182208,545262592,570425392,579076096,3206788,201384628,1219798528,1311023248,1714456708,1821409828,2226416128,2383700128,2855289988,2896183828,3221237428,3331336228,3399492628,3827567248,3893626528]}},"8":{"dist":{"0":1,"10":3240,"4":15,"5":20,"6":270,"7":460,"8":2690,"9":5400},"lower":{"dist4":[4290178812],"functions":[858967260,858967276,858967756,858975436,859229388,867355852,926076108,993184972,1932709068,3006450892],"minimal":[4,8,64,128,1024,2048,16384,32768,131072,1048576,2097152,16777216,33554432,268435456,536870912]}},"P":[4,1,2,32],"R":[22,41,73,134,97,146,148,104],"S":[24,72,88,96,132,144,152,205,219,242],"T":[20,40,56,75,93,96,98,120,144,248],"adjacent":[30,75,93,96,132,144,158,206,222,242],"cheap":{"0":1,"10":540,"3":120,"4":525,"5":2000,"6":2730,"7":3400,"8":2420,"9":360},"cheapTable":[0,0,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,0,0,1,1,0,0,1,1,1,1,1,1,0,0],"lap":[[24,72,88,96,132,144,152,205,219,242],[20,40,56,75,93,96,98,120,144,248],[20,75,93,106,144,170,186,234,240,242]],"omit":[8,25,14,8,26],"rivals":[[24,72,88,96,132,144,152,205,219,242],[20,40,56,75,93,96,98,120,144,248],[20,28,40,72,132,133,147,156,186,220],[20,75,93,106,144,170,186,234,240,242],[40,72,85,93,147,149,186,204,205,213],[20,28,56,88,131,132,149,156,170,204],[28,40,56,67,85,96,106,120,152,240],[28,75,93,98,132,144,156,204,220,240],[20,67,93,98,131,144,147,195,219,240],[56,72,96,120,133,147,186,204,240,248],[40,67,72,75,131,133,186,195,204,219],[24,40,56,96,156,195,213,234,240,248],[56,85,88,93,131,133,170,205,213,220],[28,67,85,98,152,170,186,234,242,248],[20,24,28,120,132,195,204,213,220,234],[20,75,85,98,133,144,149,205,213,240],[40,72,98,106,133,147,170,204,234,242],[24,98,106,120,156,170,186,195,213,242],[56,67,75,88,147,149,170,195,219,220],[28,75,85,106,131,147,152,195,219,248],[24,85,93,120,133,149,156,195,205,234],[40,88,96,120,131,149,170,220,240,248],[20,67,85,106,132,152,156,204,220,248],[28,67,93,106,133,149,152,205,213,248],[56,88,98,106,131,149,186,220,234,242],[24,67,75,120,131,147,156,213,219,234]],"strongTable":[0,0,1,1,1,1,1,1,0,1,1,1,0,1,1,1,0,1,1,0,1,1,0,1,1,1,1,1,1,1,1,1],"three":[1,3,8,15,16,22,28,31,31,31],"zero":{"0":8120,"1":3525,"2":400,"3":50,"5":1}},"moving":{"E":{"ask":[4,4,4,0,0,0,2,2,2,0],"letters":[128,8,128,8],"rows":[[158,206,222,96,132,144,30,75,93,242],[246,166,182,96,236,248,30,75,93,154],[246,166,182,96,106,126,152,205,219,28],[158,206,222,96,106,126,240,165,179,28],[24,72,88,96,236,248,240,165,179,154]],"weights":[[6,2,6,2],[6,2,6,6],[6,2,6,6],[6,2,6,6],[2,2,2,6]]},"all":{"ask":[0,0,0,0,2,2,1,1,2,2],"letters":[42,128],"rows":[[24,72,88,96,236,248,165,240,179,154],[37,117,101,93,236,248,152,205,179,154],[37,117,101,93,132,144,240,165,219,242]],"weights":[[2,2,2,6],[6,6,2,6],[6,6,2,6]]},"one":{"0":5220,"1":5200,"2":1475,"4":200},"three":{"0":1626,"1":10270,"2":27298,"3":29730,"4":17100,"5":7016,"6":2594,"7":930,"8":172,"9":20}},"panels":[{"W":[0,1,2,3,4,5,6,7],"aliases":1,"other":null,"panel":[6,9,18,97,128],"size":5},{"W":[0,1,2,3,24,25,26,27],"aliases":4,"other":[60,72,105,117,144,145,169,219,233,242],"panel":[6,27,33,73,137],"size":100},{"W":[0,1,2,3,36,37,38,39],"aliases":1,"other":null,"panel":[9,18,39,70,134],"size":10},{"W":[0,1,6,7,24,25,30,31],"aliases":10,"other":[31,40,60,99,159,205,223,231,240,242],"panel":[6,8,19,96,129],"size":150},{"W":[0,1,24,25,96,97,120,121],"aliases":12,"other":[30,44,60,102,130,144,158,169,191,242],"panel":[6,8,33,65,129],"size":900},{"W":[0,1,26,27,44,45,54,55],"aliases":2,"other":[60,72,74,86,144,150,174,205,214,219],"panel":[7,26,32,72,137],"size":100},{"W":[0,1,26,27,96,97,122,123],"aliases":4,"other":[44,70,88,90,144,150,190,198,205,219],"panel":[1,6,32,72,136],"size":100},{"W":[0,6,9,15,96,102,105,111],"aliases":24,"other":[30,75,93,96,132,144,158,206,222,242],"panel":[1,6,8,96,144],"size":225},{"W":[0,6,24,30,96,102,120,126],"aliases":56,"other":[30,74,90,102,132,144,158,201,223,244],"panel":[6,8,16,96,129],"size":300},{"W":[0,9,18,27,97,104,115,122],"aliases":1,"other":null,"panel":[1,2,4,32,72],"size":10},{"W":[0,9,65,72,147,154,210,219],"aliases":56,"other":[20,96,98,126,144,174,190,205,219,254],"panel":[1,8,36,64,146],"size":300},{"W":[0,9,65,72,148,157,213,220],"aliases":10,"other":[26,74,90,98,132,144,154,205,219,240],"panel":[1,4,8,32,146],"size":150},{"W":[0,9,97,104,148,157,245,252],"aliases":1,"other":null,"panel":[1,2,4,8,32],"size":5},{"W":[0,15,51,60,85,90,102,105],"aliases":8,"other":[6,18,24,100,152,205,206,219,222,246],"panel":[1,14,50,84,150],"size":600},{"W":[0,15,96,111,144,159,240,255],"aliases":32,"other":[30,72,87,105,130,145,153,194,219,251],"panel":[6,9,48,80,144],"size":600}]}, $=id=>document.getElementById(id), C=['#007770','#b6552d','#4c61a7'],ink='#163942',teal=C[0],rust=C[1],blue=C[2],pale='#e5eeea',paper='#fffef8',gray='#586e71',gold='#dd9d30',K=['A','B','C'];
+function txt(x,y,t,n=16,c=ink,b=450,g='start'){S+='<text x="'+x+'" y="'+y+'" font-size="'+n+'" text-anchor="'+g+'" font-weight="'+b+'" style="fill:'+c+'">'+t+'</text>'}
+function rect(x,y,w,h,c,r=0){S+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+function line(x,y,u,v,c=gray,w=1,d=''){S+='<path fill="none" d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
+function ball(x,y,r,c){S+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function cap(x,y,t){txt(x,y,t,13,teal,730)}
+function mid(x,y,t,n=15,c=ink,b=550){txt(x,y,t,n,c,b,'middle')}
+function group(s,l){S+='<g role="button" aria-label="'+l+'" tabindex="0" onclick="'+s+'" onkeydown="if(event.key===\'Enter\'){'+s+'}" style="cursor:pointer"><title>'+l+'</title>'}
+function end(){S+='</g>'}
+function range(l,id,v,n,min=0){return '<label>'+l+' <input type="range" id="'+id+'" min="'+min+'" max="'+n+'" value="'+v+'" oninput="draw()"></label>'}
+function sel(l,id,a,v=0){return '<label>'+l+' <select id="'+id+'" onchange="draw()">'+a.map((t,i)=>'<option value="'+i+'" '+(i==v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'}
+function bt(t,s){return '<button onclick="'+s+'">'+t+'</button>'}
+function setv(o){for(const i in o)$(i).value=o[i];draw()}
+let idx=0,S=''
+const names=['01   Moving source','02   The 26 charts','03   The fifth read','04   Exhaustion']
+const heads=['Every row matches. No single cut does.','Twenty-six charts give the same answer types','A fifth grade separates the common chart','Which panels could possibly work?']
+const notes=['Read each column exactly once. The highlighted cells show what the observer actually receives across the changing chart.','The X grades are 4, 1, 2, 32, packed little endian. Bar lengths show multiplicity. Support records only whether each value occurs.','Evaluate the same pointwise circuit on the actual ten rows. The three-product test accepts just one of 12,096 charts.','A panel means the span of the available linear questions. A class groups kernels related by permutations preserving the reference chart.']
+const val=id=>+$(id).value, A=D.cut, bits=n=>n?n%2+bits(n>>1):0, read=(x,p)=>bits(x&p)%2, code=x=>A.P.concat(8).reduce((s,p,j)=>s+(read(x,p)<<j),0)
+const rival=()=>range('Rival chart','r',A.rivals.findIndex(z=>z.join()==A.T.join()),25,1)
+function motion(){
+ const data=val('word')?D.moving.E:D.moving.all,rows=data.rows,common=val('view'),t=val('cut'),step=Math.min(t,rows.length-1)
+ $('cut').max=rows.length-1
+ cap(30,37,'ROW ADDRESS');cap(948,37,'ACTOR WEIGHTS')
+ A.S.forEach((v,j)=>mid(171+78*j,70,j,15,gray))
+ A.P.forEach((x,j)=>mid(979+j*51,70,x,15,gray))
+ let ans=[]
+ rows.forEach((r,i)=>{let y=82+i*63
+ txt(32,y+32,i?'Turn '+data.letters[i-1]:'Opening',16,i==step?teal:ink,650)
+ r.forEach((v,j)=>{let take=(common?step:data.ask[j])==i,xx=137+78*j
+ if(take)ans[j]=v
+ rect(xx,y,69,48,take?v==A.S[j]?teal:rust:v==A.S[j]?pale:'#f1f1ed',4);mid(xx+34,y+31,v,19,take?paper:gray,take?700:420)})
+ data.weights[i].forEach((v,j)=>{rect(956+j*51,y,46,48,v==6?'#f7d9c8':pale,4);mid(979+j*51,y+31,v,20,v==6?rust:ink)})})
+ line(28,408,1174,408,gray)
+ txt(32,454,'Received',17,ink,700)
+ ans.forEach((v,j)=>{rect(137+j*78,423,69,49,v==A.S[j]?ink:rust,4);mid(171+j*78,454,v,20,paper)})
+ let ok=ans.every((x,j)=>x==A.S[j]);txt(950,455,ok?'Matches S':'Different',26,ok?teal:rust,690)
+ txt(35,521,'Actual accepting cuts     0 / '+rows.length,22,rust,660);txt(540,521,'Receipt     '+(ok?'all ten target rows':'a single consistent cut'),22,ink,660)
+ txt(34,561,'Teal marks a selected target row. A weight of six means the actor displaces six cases.',16)
+ return 'The scattered receipt is identical to the static target, even if every selected row returns all eight bits. Switch to one common cut to expose the discrepancy. Both sequences can be retraced in reverse.'
+}
+function aliases(){
+ let r=val('r'),t=A.rivals[r]
+ cap(36,40,'ATTAINED FOUR-BIT PATTERNS   /   SIX OF SIXTEEN')
+ let pp=[0,1,3,6,8,12]
+ pp.forEach((k,j)=>{let x=76+j*127
+ for(let i=0;i<2;i++){let n=(i?t:A.S).filter(v=>(code(v)&15)==k).length;let col=i?rust:teal
+ rect(x+43*i,390-52*n,37,52*n,col,3);mid(x+43*i+18,376-52*n,n,17,col,700)}
+ mid(x+41,424,k.toString(2).padStart(4,'0'),20,ink)})
+ line(47,391,819,391,gray)
+ rect(51,471,22,22,teal);txt(84,489,'Target S',17);rect(215,471,22,22,rust);txt(248,489,'Rival '+r+' of 25',17)
+ txt(50,547,'All six values occur with odd multiplicity in both charts.',19)
+ rect(850,24,326,534,pale,6);cap(873,65,'SAME SUPPORT');txt(873,123,'6 of 6',46,ink,680)
+ cap(873,180,'GRADE');cap(998,180,'S');cap(1080,180,'RIVAL')
+ A.P.forEach((a,i)=>{let y=229+52*i,n=t.filter(v=>read(v,a)).length;mid(899,y,a,22);mid(1004,y,2,22,teal);mid(1103,y,n,22,n==2?teal:rust)})
+ txt(875,463,'One chart is invariant.',19,ink,660);txt(875,501,'The other fails.',19,rust,660)
+ return 'The same support implies identical logical answers to arbitrary tests of these four patterns with multiplicity removed. Repeated turns inside the span only transform the four bits.'
+}
+function circuit(){
+ let q=val('r'),t=val('source')?A.rivals[q]:A.S
+ cap(31,41,'SOURCE CASE');cap(259,41,'ACTOR READINGS');cap(575,41,'EXTRA');cap(714,41,'PRODUCT TESTS')
+ ;[4,1,2,32,8,'f','g'].forEach((v,i)=>mid([242,321,400,479,602,746,825][i],76,v,18,gray))
+ let count=[0,0]
+ t.forEach((x,i)=>{let y=93+45*i;mid(88,y+25,x,18)
+ let k=code(x)
+ A.P.concat(8).forEach((v,j)=>{let xx=[242,321,400,479,602][j],b=read(x,v);rect(xx-32,y,64,35,b?(j==4?blue:ink):pale,3);mid(xx,y+24,b,17,b?paper:gray)})
+ ;[A.cheapTable[k],A.strongTable[k]].forEach((v,j)=>{count[j]+=v;rect(714+79*j,y,64,35,v?rust:pale,3);mid(746+79*j,y+24,v,17,v?paper:gray)})})
+ rect(892,36,281,510,pale,6)
+ cap(913,77,'VERDICT');txt(912,137,count[0]?'Reject':'Accept',40,count[0]?rust:teal,680)
+ ;['3 products  ·  f','4 products  ·  g'].forEach((s,i)=>{let y=214+i*145;txt(914,y,s,20);txt(911,y+52,count[i]+' / 10',34,ink,650);txt(914,y+85,'rejecting rows',16)})
+ return 'The cheaper predicate f rejects every rival on at least three rows. Predicate g raises this guarantee to four. Neither requires a supplied locality flag. Both require genuine case access.'
+}
+function orbit(){
+ let p=D.panels
+ cap(31,40,'RESIDUAL CLASSES    /    PANEL KERNELS')
+ cap(448,40,'SIZE');cap(574,40,'SURVIVORS')
+ p.forEach((z,j)=>{let y=81+32*j;txt(38,y,String(j+1).padStart(2,'0'),14,gray);rect(80,y-14,z.size*.38+2,14,z.aliases==1?teal:blue,2)
+ mid(463,y,z.size,16);mid(615,y,z.aliases,16,z.aliases==1?teal:ink,z.aliases==1?800:450)})
+ rect(734,25,436,531,pale,6)
+ ;[['All five-dimensional panels','97,155'],['Refuted by one hidden turn','93,600'],['Remaining panels','3,555'],['Successful panels','30']].forEach(([s,v],j)=>{let y=72+118*j;cap(766,y,s.toUpperCase());txt(763,y+56,v,43,j==3?teal:ink,680)})
+ txt(764,534,'15 extensions per field',18)
+ return 'Green classes have just one chart surviving the target support. They are precisely the panels containing a full four-dimensional field and one independent reading from outside it.'
+}
+function go(i){
+ idx=i
+ $('ctl').innerHTML=[sel('Allowed turns','word',['All charged','Original eight'])+sel('Reading rule','view',['Across cuts','One common cut'])+range('Cut','cut',0,2),rival(),sel('Source','source',['Target','Rival'],1)+rival(),bt('Back to the counterexample','go(0)')][i]
+ document.querySelector('h1').textContent=heads[i];$('note').textContent=notes[i];$('plate').textContent='PLATE  0'+(i+1)+'  /  04'
+ document.querySelector('nav').innerHTML=names.map((s,j)=>'<button class="'+(j==idx?'on':'')+'" onclick="go('+j+')">'+s+'</button>').join('');draw()
+}
+function draw(){
+ S='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" role="img" aria-label="'+heads[idx]+'"><style>text{font-family:system-ui,sans-serif}</style><rect width="1200" height="590" fill="'+paper+'"/>'
+ $('foot').textContent=[motion,aliases,circuit,orbit][idx]();$('stage').innerHTML=S+'</svg>'
+}
+function saveSVG(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.querySelector('svg').outerHTML],{type:'image/svg+xml'}));a.download='Obelisk-'+(idx+1)+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+go(0)
+</script></body></html>
