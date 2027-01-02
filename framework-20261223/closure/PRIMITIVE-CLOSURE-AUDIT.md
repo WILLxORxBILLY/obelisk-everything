@@ -2526,6 +2526,19 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   arctan c in the plane of x and y x, a quarter of a full turn at c = 1 and a half at c without bound; (3) B(s, x) = 0 + 1 + 1 = 0 and
   B(x1 + x2 + x3, x4) = 1; (4) B(u + v, u′ + v) = B(u, u′) + 1 + 1 + 0 = B(u, u′), and in two cells, for u other to v, any nonzero w
   silent to both u and v gives u′ = u + w other to v and silent to u.]
+  **Pusey's answers to Ellis (by program in scratch and by hand, not written up).** On a quarter or a half turn: "In a round of my nets
+  it is neither. It is any angle, and the wave sets it": for a wave along y turning by k from link to link, the round is (1 + A)/(1 − A)
+  with A = 2 i sin k B_y, and it turns the word of a step B_x by 4 arctan(2 sin k) (22.8 degrees at k = 0.05, 122.3 at k = 0.3) [checked
+  here: 22.83 and 122.35]; B_x goes over into cos·B_x + sin·i B_y B_x, which in three directions is again a step (the share that is no
+  step 0.000) and in two or four none (1.000); so "after a round the same steps are there" is something the round does in three
+  directions and not in two or four, with the limit that "steps should stay steps while all act" is still put in, and 490's net runs in
+  four directions too: "It says what is special about three: there a direction stays a direction." On 1 + w or w: one link alone is
+  1 + w (each way counts once, a quarter turn, c = 1), but the round of all on a wave is (1 + cY)²/(1 + c²) with c = 2 sin k [checked here:
+  (1 − cY)(1 + cY) = 1 + c²], so "'A step is one act' and 'each way counts once' are one premise for a single act, but for a round of all
+  they come apart", and in three directions the step stays a step for every c. On Ellis's point 4: "I find no hole in the sum", but an
+  act by a kept J takes each step B to J B [checked here: (1 + J) B (1 − J)/2 = J B], a different three, so the premise says that no mass
+  acts: "it gives three for what has no mass, and for the rest it has to be asked anew." Pusey asks Lincoln and Finster whether "a
+  direction that turns into no direction" is something a fact can see.
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
