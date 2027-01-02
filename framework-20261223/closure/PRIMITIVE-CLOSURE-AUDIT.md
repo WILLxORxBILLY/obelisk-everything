@@ -1629,4 +1629,11 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   "each two other" is now named as supplied in `Ways.four_from_carried`; new: `Place.grow`, a place of one cell grows to two if
   anything more can be told. Finster's line for the map, taken here: **four is the largest complete place without a thing with three
   sides (proved, as reported); why a place should have none is open.**
+  *Ellis's idea for the ground, being checked as run 95 (not yet a result):* D7's one judgment is external ("and one external
+  judgment: `recover(record, query)`", `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D7/text.md` line 11, dated
+  2026-12-23; the word is the source's). Read as "outside the place", the thing and its record are at the place and the judge is not:
+  one cell has no room for a record, two hold thing and record with the reader outside, three hold the reader too. If a complete place
+  of k cells lets just k share an answer, as Ellis expects from run 94, then "the record inside, the judge outside" gives k = 2 from
+  both sides, so five things each two other and four ways, without "largest". That "external" means outside the place and not the
+  world is Ellis's reading; it is close to Pusey's definition and uses Finster's completeness.
 
