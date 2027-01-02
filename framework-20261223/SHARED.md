@@ -956,3 +956,19 @@ Full text: `closure/keep/README.md`; page `closure/keep/atlas.html`; plate 28; r
 - **So "four" no longer needs** completeness, an i of the world, O7.2, or a choice of two cells. **Read into it:** the judge keeps one thing; the judge looks at the record's own part (attack this first); ways are directions.
 - **Two keepers** who are sure of both things have one i (`two_keepers`).
 - **Next:** which of the four is time?
+
+## Every change, and its odds (Jan 2, Pusey session, step 458)
+
+- **For finitely many cells rounds of acts reach every change of quantum mechanics,** as near as one likes, if one start thing is there twice (`checks/EveryChange.lean`). Two alike stand in the place of the "coherent control" that the algorithm session had to supply (its M10, M14 to M17).
+- **The number of made things says the kind:** N (N - 1)/2 real, N² - 1 with an i, N (N + 1)/2 by fours.
+- **An i need not be the world's:** who keeps one made thing has every change of the kind with an i beside it, with one cell less, in all 2,107 cases counted (Ellis's run 97, `closure/keep/`; step 62).
+- **Least world for two cells:** five each two other, one of them doubled (`checks/obl/s458_one_doubled.obl`).
+- **The odds are counts of pairs for all of it:** 14,400 questions next to complex quantum mechanics, no difference (`checks/EveryChangeScan.py`).
+- **Open:** who says which things act in which round. Here they are chosen.
+
+## Sure is sure (Jan 2, Pusey session, step 462)
+
+An answer to step 288 (the Maldacena session): why does an opposite pair count minus one?
+- **Else what is sure would come out the other way** (`checks/SureIsSure.lean`, every list of ways). And a name counts nothing for the same reason.
+- **Of 81 rules just one keeps what is sure,** the one of quantum mechanics (`checks/SureIsSureScan.py`).
+- **Still put in:** to read is to compare each way with each way, and how often is a share of the counts.
