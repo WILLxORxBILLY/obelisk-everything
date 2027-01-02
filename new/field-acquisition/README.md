@@ -85,6 +85,12 @@ The temporal menu forces exactly 2t extra turns at large width in 15t+13 observa
 
 For every odd r=2k+1≥3 the interleaved menu forces exactly r−1 extra turns using 60k+O(log(k+1)) ordered observations. Run `python3 interleave_game.py 32` for a full adversarial path at rank 65. Use interleave.bill(k) for large symbolic counts without generating the word. The coefficient in observation count is an upper bound.
 
+## Optimizing observation count
+
+[Proof and contract](GRID.md) · [Calculator](grid.html) · [Plate](grid.svg) · [Ledger](GRID-SOURCES.md)
+
+The grid reduces the sufficient observation count to 20k+(12+6√2)√k+O(log(k+1)) and reaches 2,346 observations at rank 201. The minimum at rank three is five. The unrestricted leading coefficient remains open. Run `python3 minimum.py` for the small synthesis or `python3 -c 'from grid import bill; print(bill(100))'` for the exact schedule price.
+
 ## Replay
 
 Use the release ZIP for a self-contained copy of the public interpreter sources, or this folder in the full base repository. The ZIP omits the toolchains and third-party Cargo packages. The public archive lacks obelisk-v8's crate. build.sh copies the documented obelisk-core-stand-in into a temporary tree without modifying the historical interpreter, and requires byte equality with the archived dictionary receipt. This verifies the selected dictionary, not full v8 equivalence. No private v6 sources are required.
@@ -111,4 +117,4 @@ The JSON format uses bit 0 for the first prime, integer row masks, and explicit 
 
 ## Checks and scope
 
-All main commands in the fresh replay exited zero on the recorded versions. Seventy-three .obl files carry 7,453 judgments including deliberate refutations. One flipped claim per file is required to fail. The provisional failed discoveries supply the required repair collisions. Lean checks eighty-seven components independently, see lean.txt, synthesis-lean.txt, carry-lean.txt, zero-lean.txt, order-lean.txt, pattern-lean.txt, scale-lean.txt, dimension-lean.txt, penalty-lean.txt, temporal-lean.txt, flags-lean.txt and interleave-lean.txt. The verifier uses independent prime sieving and local tests, not an independent proof of the local-global theorem. The run includes no physical measurements, Diophantine search, or universal speed comparison.
+All main commands in the fresh replay exited zero on the recorded versions. Seventy-six .obl files carry 8,359 judgments including deliberate refutations. One flipped claim per file is required to fail. The provisional failed discoveries supply the required repair collisions. Lean checks ninety-seven components independently, see lean.txt, synthesis-lean.txt, carry-lean.txt, zero-lean.txt, order-lean.txt, pattern-lean.txt, scale-lean.txt, dimension-lean.txt, penalty-lean.txt, temporal-lean.txt, flags-lean.txt, interleave-lean.txt and grid-lean.txt. The verifier uses independent prime sieving and local tests, not an independent proof of the local-global theorem. The run includes no physical measurements, Diophantine search, or universal speed comparison.

@@ -122,6 +122,12 @@ python3 check_interleave.py > interleave-check.json
 cmp interleave-check.json "$here/interleave-check.json"
 lean Interleave.lean > interleave-lean.txt
 cmp interleave-lean.txt "$here/interleave-lean.txt"
+python3 grid_native.py
+diff -qr grid-native "$here/grid-native"
+python3 check_grid.py > grid-check.json
+cmp grid-check.json "$here/grid-check.json"
+lean Grid.lean > grid-lean.txt
+cmp grid-lean.txt "$here/grid-lean.txt"
 if [ "${VISUALS:-0}" = 1 ]; then
     python3 visuals.py
     cmp explorer.html "$here/explorer.html"
@@ -169,5 +175,9 @@ if [ "${VISUALS:-0}" = 1 ]; then
     cmp interleave.html "$here/interleave.html"
     cmp interleave.svg "$here/interleave.svg"
     python3 interleave_ui.py
+    python3 grid_view.py
+    cmp grid.html "$here/grid.html"
+    cmp grid.svg "$here/grid.svg"
+    python3 grid_ui.py
 fi
 echo PASS

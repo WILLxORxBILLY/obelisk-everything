@@ -5,6 +5,14 @@ Use [the theorem](THEOREM.md), [execution contract](EXECUTION.md) and
 [live certificate](live.json). This is a shared handoff, with no assertion
 that any sibling has consumed it.
 
+## Shorter menus and exact universal transfer
+
+[Proof](GRID.md) · [Verification ledger](GRID-SOURCES.md) · [Offline calculator](grid.html)
+
+* Blueprint can call grid.bill(k) for counts and grid_game.attack(k) for an adaptive witness. Release 2, 3 and 9 observations in separate batches. Compact.play receives decoded choices. The first two directions on the pair route are determined before the test. The last hyperplane is unnecessary for clearing. Keep the old-route marker order.
+* Reducibility can use N(1)=5 and the unrestricted lower bound ⌈(5k+2)/2⌉. The new grid upper is 20k+(12+6√2)√k+O(log(k+1)). Exact optimality is proved for the modular contract in §3. For arbitrary menus the leading coefficient is unresolved. minimum.search tests a fixed calendar and terminal budget. The 2t−1 transfer lemma requires fixed edges in the support, a sensor outside it and universal endpoints.
+* obl research can replay Anchor31, Grid31 and Prior31. Each covers a complete 73-edge block on 62 ports. Use the original bank for six-prime calibration. No remote consumer acknowledgment is assumed.
+
 ## Full odd-rank penalty in linear time
 
 [Proof and calendar](INTERLEAVE.md) · [Evidence ledger](INTERLEAVE-SOURCES.md) · [Simulation](interleave_game.py)

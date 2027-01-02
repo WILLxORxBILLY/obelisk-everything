@@ -161,7 +161,7 @@ def attack(k,policy=greedy,*,narrow_basis=None):
     return dict(**price,records=w.records,retained=len(w.errors),restore_rank=rest,
                 sample=2*(len(w.history)+rest))
 
-def lift_word(w,B):
+def lift_word(w,B,block_controller=Small):
     """An independent placement of the entire same public transcript."""
     n=len(B)
     assert n==len(w.X) and rank(B)==n
@@ -181,7 +181,7 @@ def lift_word(w,B):
         m=record['m']
         if 'rounds' in record:
             U=[x^y for x,y in zip([b]+labels[off:off+m-1],labels[off:off+m])]
-            s=Small(b,known,U,n)
+            s=block_controller(b,known,U,n)
             for decision in record['rounds']:
                 y=B[len(known)]
                 s.play(y,**decision)
