@@ -1065,6 +1065,13 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   nature three ways remain: the register picks; disagreeing branches never meet (not built in); or something not yet in
   the register keeps them apart, the role decoherence plays. Lincoln names that third as the open item. On 398, a check:
   [[p, r], [r, q]] also means p + q, and on a net with triangles it is made.
+  *Pusey, step 406 (staged with 398 and 402, not pushed):* agreement is not forced (`Agree.not_forced`; native
+  `s406_two_who_meet.obl`, 6 judgments); to agree is that no thing in a past has two next things (Ellis's unbranching line);
+  for any finite set holding each thing's first part, as many tips as start things exactly when it agrees (`Agree.agree_iff`),
+  so "two who meet agree", "a line does not branch" and step 374's count half are one demand; such a world always has a next
+  act (`Agree.goes_on`); shared-world readers are rare (none of 3,500 at depths 6 to 8). One line left to supply: "what counts
+  is a past that agrees", with no name or coin. Open, Pusey's next: do step 390's shares come out if each shared world counts
+  once?
 - *Turok, Common_17_Ring* (`5553573e4`, merged; rechecked here: 17 judgments satisfied, each refused when turned round alone,
   `gen19.py` rebuilds it byte for byte; in run_all): the sign form of Ellis run 87's "one thing to tell round a ring"
   (`one_sign_to_tell`), natively, over every ring of 3 to 8 places and every assignment of link signs in Z2 and Z3, with the
