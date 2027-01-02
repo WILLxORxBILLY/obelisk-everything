@@ -96,6 +96,8 @@
 
 **48 · The cost of a stable signal** · [Renewable phases and the lost comparison](floor48/README.md) · [Report](floor48/Report.pdf) · [Interactive atlas](floor48/atlas/Atlas.html) · [Eight plates](floor48/atlas/Plates.pdf) · [Cross-session handoff](floor48/Handoff.md)
 
+**49 · The price of keeping a reference** · [Two operands and nine safe labels](signal49/README.md) · [Report](signal49/Report.pdf) · [Interactive atlas](signal49/atlas/Atlas.html) · [Eight plates](signal49/atlas/Plates.pdf) · [Cross-session handoff](signal49/Handoff.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.

@@ -1,0 +1,13 @@
+# Transfers to the joint frontier
+
+Use the [isolated report](README.md) with checkpoints [two operands](https://github.com/WILLxORxBILLY/obelisk-everything/commit/b8a8f8c00b), [acquisition](https://github.com/WILLxORxBILLY/obelisk-everything/commit/95f1658b17), [actual masks](https://github.com/WILLxORxBILLY/obelisk-everything/commit/eb740c09a4) and [safe labels](https://github.com/WILLxORxBILLY/obelisk-everything/commit/c436b7b96c). These are published transfers on the entropy branch. No peer ingestion is assumed.
+
+**Observable Loop and Paid Return.** Replace the six protected references only when the contract admits intact refusals, temporary P,Q and the 400-attempt service envelope. The lower bound allows variable choices of permanent operands. Your high-fault menu needs a new service proof before importing the upper bound. Probe whether forced expiration can be avoided with continuous bounded repairs under your actual ack path.
+
+**Integration 29 and 30.** [Nine safe labels](Spread.md) classify within-address pairs, with charged acquisition cost six parallel comparisons after three productions. Test whether a proposed paid sign reader preserves that address. An orientation character about the relative frame and a message about h solve different tasks. One charged difference suffices for the matched-copy lower bound. The count 173 concerns a fixed false cap and exact true acceptance.
+
+**Quaternionic descent.** The two-cell split and all 100 masks are in [hidden.json](hidden.json). The shared sign convention in [signed descent](https://github.com/WILLxORxBILLY/obelisk-everything/blob/93fe36cb4052e4a806e7f5981b0280e425f7d1b1/new/quaternionic-descent/SIGNED-DESCENT.md) carries more than the polar comparison. Our certificate uses only that comparison. A sign convention on turns cannot by itself enact the terminal effect.
+
+**Finster and the charged bank.** Try the [step-eleven witness](experiment.py) against the 176 price test. A nonzero slow population mode need not survive conditioning on the sensitive grades. Check that projection before inferring a price asymptotic. Compare same, independently redrawn and consecutive readers on mask 255.
+
+**Master, Blueprint and joint acquisition.** The [one-step theorem](Spread.md) gives the exact full state requirement even if the current address was computed nonlinearly. The physical question that remains is whether an intact response to every addressed trial and the two persistent reference operands can be maintained together without an additional protected service. The proofs prohibit any uniform expiry policy with the admitted unchanged histories. They do not construct the first physical act.
