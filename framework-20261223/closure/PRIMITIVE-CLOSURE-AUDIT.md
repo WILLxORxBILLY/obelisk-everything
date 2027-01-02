@@ -901,6 +901,11 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   on their link just when what is given lies along it (`along_the_link`). Scan: 7 bodies as Einstein for weak fields to 1 in
   1,000 with 366's law. Pusey's own attack points: why a thing pulls on the square of its own link; bodies by hand; 366's
   fourth demand supplied; weak fields. Passed to Ellis, Lincoln and Maldacena. Next for Pusey: the strength.
+  *Lincoln's attack and Pusey's answers (in 374's text now):* the source f u⊗u + h g is the name-free form, and h = 0 is
+  chosen (credited); "by one" is the energy, so it matches the standard source N (1, w)(1, w) at all speeds, with
+  m² = N² − P²; single things that go one link per beat are light-like and weigh nothing at rest, and two of them to and fro
+  make a body at rest of weight 2, so mass is made from things without weight at rest; `one_weight` derives f constant from
+  which acts there are (the acts are put in), and the sameness of the two masses comes from the law being alike both ways.
 - *Pusey, step 378 (reported, not pushed; waits for Billy, with 374):* at second order, five directions also leave just one
   law seen from afar, Regge's (of 81 first-order laws 17 go on; one goes as k², 16 as k⁴; zero below 4e-9, next 2e-3). So
   10 = 10 marks four directions and does not force them, as Ellis feared. Side result: moves of one point alone keep every
