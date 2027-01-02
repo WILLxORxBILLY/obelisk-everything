@@ -812,7 +812,9 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
 - *The bill:* one use of x below the acts (240); two uses within 2 or 4 times (260); u uses within (13u + u²/4)(turns + 1);
   any program within turns × things (264); the factor 1 holds up to six answers (268).
 - *Open:* the factor 1 beyond six answers (shown for all programs with paid turns on one side, step 276; 118 random
-  comparings beyond six answers fit); a bound linear in the acts for any number of uses (Maldacena).
+  comparings beyond six answers fit), its located core being where both sides pay (step 284: 34 of 62 random comparings with 7
+  answers read within the bound, 28 not settled; no pure chain of one product per paid step, so a proof is not a pure chain); a
+  bound linear in the acts for any number of uses (Maldacena).
 
 **3. Measure and physical geometry.**
 - *Measure, forced:* a weight that singles out nothing is equal within each orbit (`one_orbit_uniform`); shares of meanings
@@ -1497,6 +1499,14 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   side tells nothing on a silent side, the weight of a count n is n² times that of 1) may take "how often is half of 1 plus the
   reading" off 450's list, in exchange for "no message"; run 31 has words stopping at two from the side of readings. Why ways add:
   open for all.
+  *Lincoln's two leads on why ways add (openings, not results):* (1) Goyal, Knuth and Skilling, Phys. Rev. A 81, 022109 (2010),
+  derive the sum rule from consistency alone: if ways in parallel combine without regard to grouping or order, and ways in series
+  combine associatively and spread over parallel ones, then up to a regrading parallel is adding and series is multiplying, of
+  pairs of reals; in the register that is one demand on a reading (the weight of a meaning, read from its ways, does not depend on
+  how they are grouped), with the twins' cancelling (step 286) giving the minus, and the paper's pairs of reals to be checked
+  against the register's signs and quarter turn. (2) Why squares: the sign of one way is a name (run 93, `only_closed_sets_tell`),
+  so a signed sum of ways is a fact only up to its overall sign, a name-free reading of it is even, and the least even one is
+  the square; whether the square is the only even reading that also adds over independent asks is a Gleason-type test.
 - *Maldacena, step 284: the bill's factor 1 where both sides pay* (`ab1833d03`, on Billy's "DO A FUCKING MASSIVE BREAKTHROUGH"; rechecked
   here: scan as logged, `90m` 2 judgments each refused when reversed alone, bundle replay all PASS; in run_all). x used once on each
   side with both sides paying is the hard core of hard problem 2's open factor 1: a walk is the sum of its prefix products, so the
