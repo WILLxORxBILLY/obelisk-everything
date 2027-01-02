@@ -1,0 +1,34 @@
+# Replay and proof boundary
+
+[Exact versions and run ledger](evidence/replay.txt) · [64 source pins](evidence/sources.tsv) · [Proof](Proof.md)
+
+## Running the package
+
+Use a case-sensitive filesystem, Python and the listed packages, Rust and Cargo 1.90, Lean 4.36 with Std, CadQuery, Chromium, Python Playwright, PyMuPDF, Pandoc and XeLaTeX with titlesec and fancyhdr. The archive includes the pinned Rust interpreter and the repository core stand-in. External build dependencies are required. PDF pixel comparison requires compatible fonts and tool versions. CHROMIUM can override the executable path.
+
+~~~bash
+cd Obelisk-encounter-boundary
+sha256sum --quiet -c BUNDLE.sha256
+(cd compiler/w/fundamental/rust && cargo build --release --locked)
+export B="$PWD/compiler/w/fundamental/rust/target/release/obelisk-lang"
+cd new/encounter-boundary
+sha256sum --quiet -c SHA256SUMS
+bash replay.sh
+~~~
+
+In the original full repository, bash native-build.sh with a new absolute output directory provides B. To make a ZIP from an already committed tree use python3 bundle.py with a new archive path. It needs the two source objects named in the script. The replay uses a temporary directory and regenerates all mathematical data, native programs, interactive HTML and SVGs. It compares the PDFs by text and raster output, and imports the saved STEP model for geometry checks. Run python3 cad.py without arguments to regenerate the STEP file. Its header can contain an export time.
+
+## Method and costs
+
+* The bank is the orbit installation of [2b7b18ea](../one-encounter/Proof.md). The [dictionary register](../future-descent/LEDGER.md) and [protocol](https://github.com/WILLxORxBILLY/obelisk-everything/blob/e5cac119df8b72cd8a64168e90d304a7f189ae82/algorithm-20261223/ALGORITHM.md#41-the-protocol) fix the vocabulary. This release uses other, compare, turn, model, port, case, read, covers, force, reuse, compile, prove and refute in the actual source fixtures. The Clifford expansion and segmentation algorithm are additional mathematical calculations. The signed convention in each table is declared in the paper.
+* classify.py enumerates all graphs on a charged basis of four up to permutation. The six bits label pairs 01, 02, 03, 12, 13, 23 in low-bit-first order. Each row of types.json gives graph mask, charged count, radical size, zero-sum subsets, identity orders and simple orders. Templates are the 384 oriented seven-letter routes for the stated local actor and functional. The order test uses displacement on all dual inputs.
+* atlas.py expands 384 templates on each of 64 local sign tables. For each actor it searches singular planes, charged fourth probes and two possible singular three-spaces. The finite tables parent.json and integration.json index the result by actor. Branch r gives three probe grades with the same first entry across the branches. Each plane entry holds its three nonzero grades, a fourth probe, the zero-answer word and the one-answer word. In the zero functional branch select the first eligible plane. The first three replies suffice to determine the restriction by binary sums. The fourth reply selects the word. Each section stores 1,680 words of seven bytes each as integer masks plus the tree, probe masks and serialization. This is offline preprocessing. Online prices exclude the supplied hit, table lookup, actor preparation and seven issued turns. They give no free full-profile readout.
+* audit.py uses no project module. It recomputes the matrix, coefficients and trajectories, multiplies from the opposite side, checks every input for each full operator, changes the signed section, removes individual letters and checks the probe bounds. Its 14,280 failures count actor and positive recipient pairs with unchanged word choice. This is a counterexample to automatic sign transfer.
+* parse.py tests every interval within the first two periods for the strict grouping theorem and tests powers through 14 blocks. The theorem for every length uses periodicity and the 12-letter alphabet. The earlier 28-hit example in parses.json is a separate control using repeated forward and reverse alternatives for actor 32. It has 16 strict parses and 18 without simplicity and distinctness. An extra thirteen-hit block bridges a former boundary.
+* native.py emits four fixtures with 38 declared judgments. Each judgment is reversed once, requiring exit 2, identical values and only that failure. Positive runs require exit 0. It then drives four scalar query rounds and one playback batch for every actor in both row conventions. The host prepares the explicit input cases and dispatches comparison expressions, with later probe choices computed from prior scalar outputs. It also verifies terminal answers and intermediate states in a separate audit. The solver receives no uncharged state inspection. The native language does not run a physical multiplexer. The batch driver reads already prepared profiles in software. The ordinary interpreter computes the comparisons, hits and turns. The receipt stores source digests for the playback batches. In Plane and Partition the opposed truth labels are quoted from the demonstrated histories. Neither force nor covers claims to discover an external label.
+* Boundary.lean verifies support masks and charges, the positive path, the basis equality (extended by linearity in the paper), the elementary triple and the exact signed expansion. It checks both eight-step paths and all four signed seven-letter windows. It also proves the nonfactorization and fixed-probe collision implications. The general rank, selector, counting and minimality arguments are mathematical and finite computational proofs outside Lean. No sorry or native decision axiom is used. The printed dependencies identify propext and Quot.sound where applicable.
+* The interactive report tests every selector input, both sign sections, fixed-probe controls, grouping toggles, SVG export and narrow layout. The CAD assembly is an inspection diagram with millimetres as display units. Height encodes integer masks. Its scale has no physical interpretation.
+
+## Literature and scope
+
+Rank bounds for products of reflections and transvections, quadratic spaces over the binary field, Clifford multiplication, decision-tree lower bounds and counting paths in a directed acyclic graph are established techniques. The displacement lemma here follows by triangular substitution. The local type calculation is specific to the charged distinct-actor contract. The parsing ambiguity is related to unique decipherability of variable-length codes. The construction uses actual turn products to define the eligible blocks. No external novelty or universal physical claim is made. Peer ledgers record retrieved sources and their Git identities, separate from independent verification of those peers' full results.

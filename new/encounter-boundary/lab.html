@@ -1,0 +1,242 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encounter boundaries • An experimental atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9eeea;color:#122f37;font:16px/1.42 system-ui,sans-serif}
+main{max-width:1330px;margin:0 auto;background:#fffef8;padding:24px 34px 27px;min-height:100vh}
+header,footer,.flex,nav,#ctl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}header,footer{justify-content:space-between;color:#26625f;font:600 12px/1.5 monospace;letter-spacing:.085em}
+header{border-bottom:2px solid;padding-bottom:12px}footer{padding-top:13px;font-size:11px}nav{padding:14px 0 8px;gap:6px}
+button,select{cursor:pointer;background:#f5f6f0;font:inherit;color:#143d44;padding:7px 10px;border:1px solid #c4d1ca;border-radius:4px}
+button:hover,button:focus-visible,select:focus-visible{outline:2px solid #d7983b}nav button{font:600 13px system-ui;padding:8px 11px}button.on{color:white;background:#103740;border-color:#103740}
+h1{font:normal 42px/1.13 Georgia,serif;letter-spacing:-.026em;margin:12px 0 7px}p{margin:0}#note{color:#445e5e;max-width:990px}
+#ctl{margin:16px 0 10px;min-height:46px;background:#edf2ed;padding:9px 14px;font-size:14px;border:1px solid #d8e1da}
+label{display:flex;align-items:center;gap:8px}input{accent-color:#087773;max-width:165px}svg{display:block;width:100%;height:auto}
+svg text{font-family:system-ui,sans-serif;fill:#163942}svg text.m{font-family:monospace}svg text.heavy{font-weight:650}
+#stage{border:1px solid #c9d5cf;background:#fdfdf8;overflow:auto}#foot{margin-top:13px;border-left:4px solid #c07137;padding:5px 14px;max-width:1100px;font-size:15px}a{color:#136360}svg [data-i]{cursor:pointer}
+@media(max-width:850px){main{padding:14px}h1{font-size:31px}svg{min-width:850px}#stage:before{content:'Scroll horizontally to inspect the entire figure';display:block;color:#58716e;padding:6px 9px;font-size:12px}}
+@page{size:1320px 985px;margin:0}
+@media print{body,main{background:#fffef8}main{min-height:0}nav,footer,#ctl,#stage:before{display:none}#stage{margin-top:20px;overflow:hidden}#foot{font-size:17px}h1{margin-top:24px}#note{font-size:18px;max-width:1200px}}
+</style>
+<main><header><span>OBELISK &nbsp; / &nbsp; ENCOUNTER BOUNDARY &nbsp; + &nbsp; 02 JAN 2027</span><span id="plate"></span></header><nav></nav>
+<h1></h1><p id="note"></p><div id="ctl"></div><div id="stage"></div><div id="foot"></div>
+<footer><span>Exact finite model · isolated branch from 2b7b18ea</span><div class="flex"><button onclick="saveSVG()">Save SVG</button><button onclick="window.print()">Print view</button><button onclick="go(idx)">Reset plate</button></div></footer></main>
+<script>
+const D=DATA_HERE, $=id=>document.getElementById(id), C=['#007770','#b6552d','#4c61a7'],ink='#163942',teal=C[0],rust=C[1],blue=C[2],pale='#e5eeea',paper='#fffef8',gray='#586e71',gold='#dd9d30',K=['A','B','C'];
+function txt(x,y,t,n=16,c=ink,b=450,g='start'){S+='<text x="'+x+'" y="'+y+'" font-size="'+n+'" text-anchor="'+g+'" font-weight="'+b+'" style="fill:'+c+'">'+t+'</text>'}
+function rect(x,y,w,h,c,r=0){S+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+function line(x,y,u,v,c=gray,w=1,d=''){S+='<path fill="none" d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
+function ball(x,y,r,c){S+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function cap(x,y,t){txt(x,y,t,13,teal,730)}
+function mid(x,y,t,n=15,c=ink,b=550){txt(x,y,t,n,c,b,'middle')}
+function group(s,l){S+='<g role="button" aria-label="'+l+'" tabindex="0" onclick="'+s+'" onkeydown="if(event.key===\'Enter\'){'+s+'}" style="cursor:pointer"><title>'+l+'</title>'}
+function end(){S+='</g>'}
+function range(l,id,v,n,min=0){return '<label>'+l+' <input type="range" id="'+id+'" min="'+min+'" max="'+n+'" value="'+v+'" oninput="draw()"></label>'}
+function sel(l,id,a,v=0){return '<label>'+l+' <select id="'+id+'" onchange="draw()">'+a.map((t,i)=>'<option value="'+i+'" '+(i==v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'}
+function bt(t,s){return '<button onclick="'+s+'">'+t+'</button>'}
+function setv(o){for(const i in o)$(i).value=o[i];draw()}
+let idx=0,S=''
+const names=['01   Two boundaries','02   Seven hits','03   Signed product','04   Four or seven','05   Reuse','06   CAD']
+const heads=['One fine trace has two shortest readings','Seven different turns realize one action','The entire signed sum reduces to two terms','Four adaptive questions beat six fixed ones','Every eight hits leave one more bit open','One trace, two ways to place the joint']
+const notes=[
+'Follow the same nine actual states from left to right. Each proposed block acts exactly like its named charged turn, including the signed product.',
+'Choose a positive input. The selector uses only four comparison answers. Each of its seven issued turns changes the tracked case.',
+'The table uses integer numerators before division by the square root of two per factor. Change the section to test the same word under a different sign convention.',
+'Choose a blind direction y. The two recipients agree on every probe perpendicular to y. Both hit the actor. They need different replacement words.',
+'Select a boundary in each block. All minimal groupings have identical fine traces and the same inventory of represented actors.',
+'Rotate the inspection model. The eight actor columns and nine case columns encode exact masks by height. Each rail spans the same eight turns.']
+const val=id=>+$(id).value, seq=n=>Array.from({length:n},(_,i)=>i), pop=x=>x?x%2+pop(x>>1):0,par=(x,y)=>pop(x&y)%2
+const P=D.parses, Ref=[24,72,88,96,132,144,152,205,219,242],I=[24,205,242,132,96,144,72,88,152,219],V=seq(256)
+const B=V.map(a=>Ref.reduce((r,x)=>par(a,x)?r^x:r,0)),A=Object.keys(D.parent).map(Number).sort((a,b)=>a-b)
+const pair=(a,b)=>par(a,B[b]),tx=(x,a)=>par(x,a)?x^B[a]:x
+const read=(a,L)=>L.reduce((s,x,j)=>s+(par(a,x)<<j),0)
+const path=(x,w)=>{let p=[x];for(let a of w)p.push(tx(p.at(-1),a));return p}
+const panel=(x,y,w,h)=>rect(x,y,w,h,'#eef3ef',9)
+function tag(x,y,t,c=teal){txt(x,y,t,13,c,720)}
+function big(x,y,t,c=ink,n=31){txt(x,y,t,n,c,670)}
+function cell(x,y,w,h,t,c=ink,bg=pale,n=24){rect(x,y,w,h,bg,5);mid(x+w/2,y+h/2+n*.34,t,n,c,620)}
+function arrow(x,y,u,c){line(x,y,u-10,y,c,3);S+=('<path fill="'+c+'" d="M'+(u-11)+' '+(y-6)+'l11 6l-11 6Z"/>')}
+function choices(){
+ let r=val('cycle'),w=P.blocks[r],states=P.trace.slice(8*r,8*r+9),x=i=>94+126*i
+ tag(36,36,'FINE TRACE    /    ALL EIGHT POSITIVE HITS');tag(953,36,'CASE MASKS IN CIRCLES')
+ states.forEach((v,i)=>{
+   if(i<8){arrow(x(i)+36,132,x(i+1)-36,gray);mid(x(i)+63,113,w[i],16)}
+   mid(x(i),77,'cut '+i,14,gray);ball(x(i),132,32,i===1?teal:i===7?blue:ink);mid(x(i),140,v,21,paper,650)
+ })
+ ;[1,7].forEach((k,j)=>{
+  let y=225+j*146,c=j===0?teal:blue
+  tag(36,y,'GROUPING '+(j+1)+'    /    BOUNDARY AFTER HIT '+k,c)
+  txt(733,y,'Intermediate case  '+states[k],19,c,660)
+  for(let [l,u]of [[0,k],[k,8]]){
+   let a=u-l===1?w[0]:[19,113][r],f=x(l)+3,g=x(u)-3
+   cell(f,y+18,g-f,56,'T '+a,paper,c,21)
+   mid((f+g)/2,y+100,(u-l===1?'1 hit':'7 positive hits')+'',15,gray)
+  }
+  line(x(k),y+9,x(k),y+82,gold,3)
+ })
+ line(36,501,1161,501,gray)
+ big(40,550,'2 blocks',ink,25);txt(237,548,'Minimum in both readings',18)
+ big(638,550,states[1]+' ≠ '+states[7],rust,25);txt(828,548,'Different boundary states',18)
+ return 'The fine states, letters, total cost, two represented actors and terminal action all agree. The grammar permits one active letter or a simple path of different active letters with the same exact signed operator.'
+}
+function options(i){
+ let h=A[val('actor')],q=i===4?V.filter(y=>y&&!pair(y,h)):V.filter(x=>par(x,h))
+ return q
+}
+function updateInputs(){
+ let q=options(idx===3?4:2)
+ $('which').innerHTML=q.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');draw()
+}
+function chosen(){
+ let h=A[val('actor')],x=options(2)[val('which')],db=val('convention')?D.integration:D.parent,t=db[h]
+ let r=par(x,t[0].probes[0]),u=t[r],g=u.planes.find(b=>b[0].every(a=>!par(a,x))),w=g[2+par(x,g[1])],q=[...u.probes,g[1]]
+ return {h,x,w,q,s:path(x,w),t,r}
+}
+function replacement(){
+ let {h,x,w,q,s,t,r}=chosen(),n=val('cut')
+ tag(32,36,'ACQUISITION    /    KNOWN POSITIVE ACTOR '+h)
+ q.forEach((a,i)=>{
+   let X=30+198*i
+   panel(X,61,180,105);tag(X+16,89,'Q'+(i+1)+'   ·   GRADE '+a);big(X+16,139,par(a,x)+'',teal,32)
+   txt(X+61,135,par(a,x)?'positive':'silent',16)
+ })
+ panel(840,61,329,105);tag(859,89,'SELECTED FROM 14 WORDS');big(859,136,'T '+h+'    ·    '+x+' → '+s[7],ink,23)
+ tag(32,211,'REPLACEMENT    /    ACTORS ABOVE THE ARROWS')
+ let left=i=>74+i*150
+ s.forEach((z,i)=>{
+   if(i<7){arrow(left(i)+40,284,left(i+1)-39,i<n?teal:gray);mid(left(i)+75,260,w[i],17)}
+   if(i===n)ball(left(i),284,40,gold)
+   ball(left(i),284,33,i<=n?teal:ink);mid(left(i),291,z,21,paper)
+   mid(left(i),350,i===0?'input':'cut '+i,15,gray)
+ })
+ panel(29,385,1140,174)
+ tag(49,416,'ORIGINAL PANEL    /    4, 1, 2, 32, 8')
+ s.forEach((z,i)=>cell(49+i*81,439,72,50,read(z,[4,1,2,32,8]),paper,i===n?teal:ink,20))
+ txt(49,528,'The panel is shown for inspection. Only the four questions above select the path.',15,gray)
+ tag(824,416,'FULL TRANSFER TEST');big(824,464,'256 / 256',teal);txt(824,497,'Input grades agree at the end.',16)
+ return 'At cut '+n+' the covector is '+s[n]+'. All seven hits are positive. All eight states differ. A different word may be needed for another recipient even though the complete net action is the same.'
+}
+function multiply(w,L){
+ let c=a=>read(a,L),z=new Map([[0,1]]),out=[z]
+ for(let a of w){
+  let m=new Map(z)
+  z.forEach((v,b)=>{
+   let inv=0
+   for(let i=0;i<10;i++)if(c(a)>>i&1)inv^=par(c(b),(1<<i)-1)
+   m.set(a^b,(m.get(a^b)||0)+(inv?-v:v))
+  })
+  z=new Map([...m].filter(([a,b])=>b));out.push(z)
+ }
+ return out
+}
+function signs(){
+ let {h,w}=chosen(),order=val('cross')^val('convention'),Z=multiply(w,order?I:Ref),Y=Z.at(-1)
+ let G=[0];for(let a of w)if(!G.includes(a))G.push(...G.map(b=>a^b))
+ let good=Y.size===2&&Y.get(0)===8&&Y.get(h)===8
+ tag(30,32,'GRADE    /    CUT');Z.forEach((z,j)=>mid(180+69*j,66,j,15))
+ G.forEach((a,i)=>{
+  let y=80+i*29;mid(71,y+19,a,16,a===0||a===h?teal:ink,700)
+  Z.forEach((z,j)=>{let v=z.get(a)||0;cell(149+69*j,y,62,26,v||'·',v?paper:gray,v>0?teal:v<0?rust:pale,15)})
+ })
+ tag(37,573,'NONZERO');Z.forEach((z,j)=>mid(180+j*69,573,z.size,16))
+ panel(724,25,448,542)
+ tag(750,64,'TEST SECTION    /    '+(order?'INTEGRATION 31':'PARENT'))
+ txt(750,111,'Direct actor '+h,21)
+ txt(750,150,'Seven factors in order',17,gray)
+ txt(750,184,w.join('  '),18,ink,650)
+ tag(750,239,'FINAL NUMERATOR');txt(750,285,[...Y].map(([k,v])=>(v>0?'+':'')+v+' M('+k+')').join('   '),21)
+ tag(750,335,'REQUIRED AT THE SAME DENOMINATOR');txt(750,380,'+8 M(0)    +8 M('+h+')',21)
+ big(750,452,good?'Exact equality':'Mismatch',good?teal:rust,29)
+ txt(750,498,'Teal  +     Rust  −     Dot  zero',17)
+ txt(750,534,'One column per partial product',15,gray)
+ return 'Signs are recomputed from the ten ordered supports using anticommutation. Changing only the test section leaves the word fixed. Switching the selector recompiles the word for that section.'
+}
+function fixed(){
+ let h=A[val('actor')],y=options(4)[val('which')],v=A.find(x=>pair(x,h)&&pair(x,y)),u=v^y
+ let G=[0],W=[];for(let a of [h,...V])if(!pair(y,a)&&!G.includes(a)){G.push(...G.map(b=>a^b));W.push(a)}
+ tag(32,41,'ACTOR '+h+'    /    BLIND DIFFERENCE '+y)
+ tag(32,94,'PROBES');W.forEach((v,j)=>mid(262+j*126,94,v,19,gray))
+ ;[v,u].forEach((x,i)=>{
+  let top=120+i*85
+  big(32,top+40,'Grade '+x,ink,23)
+  W.forEach((a,j)=>cell(208+j*126,top,108,62,pair(x,a),paper,!j?teal:blue,24))
+ })
+ txt(32,316,'The hit in teal is known. Six other independent answers coincide.',18)
+ panel(30,352,551,204);panel(605,352,565,204)
+ tag(53,389,'WHY THE RECIPIENTS MUST SEPARATE')
+ big(53,438,'B('+v+', '+y+') = 1',rust,26)
+ txt(53,479,'A common replacement would force zero.',18)
+ txt(53,514,'The charged first grade lies in its actor span.',16,gray)
+ tag(629,389,'BEST WORST-CASE QUERY COST')
+ ;[[4,'Adaptive',teal],[7,'Fixed',blue]].forEach(([n,t,c],i)=>{
+  txt(632,444+65*i,t,17)
+  seq(n).forEach(j=>rect(751+j*43,420+65*i,36,30,c,4));big(1076,445+65*i,n,c,24)
+ })
+ return 'Choose any nonzero blind difference silent to the actor. One charged recipient must see that difference. The second input may have either charge. A fixed selector needs seven additional readings when the supplied hit is known.'
+}
+let mask=0
+function many(){
+ let k=val('count'),counts=[1,7],ways=2**k
+ tag(32,40,'OPTIMAL GROUPINGS    /    CLICK ANY NUMBERED BLOCK TO CHANGE ITS SPLIT')
+ let dx=1118/k
+ for(let i=0;i<k;i++){
+  let x=41+i*dx,j=(mask>>i)&1,f=i%2?19:113,last=i%2?113:19
+  group('mask^='+(1<<i)+';draw()','Toggle block '+(i+1))
+  rect(x+1,64,dx-3,217,i%2?'#eef3ef':'#f5f0e4',5)
+  mid(x+dx/2,89,'Block '+(i+1),15)
+  for(let p=0;p<8;p++){let w=(dx-22)/8;rect(x+11+p*w,111,Math.max(3,w-2),48,p<counts[j]?teal:blue,1)}
+  mid(x+dx/2,196,j?'7 + 1':'1 + 7',18)
+  mid(x+dx/2,242,(j?last:f)+' → '+(j?f:last),16)
+  end()
+ }
+ tag(32,333,'POSSIBLE GROUPINGS    /    LOG SCALE')
+ let a=315,b=347
+ ;[[3**k,'All strict',blue],[ways,'Minimum count',teal]].forEach(([v,t,c],i)=>{
+  let w=49*Math.log2(v)
+  txt(36,394+i*69,t,20)
+  rect(a,368+i*69,w,32,c,3)
+  big(a+w+16,393+i*69,v.toLocaleString('en-US'),c,23)
+ })
+ txt(36,535,8*k+' fine hits    /    '+(2*k)+' represented encounters at minimum    /    '+k+' bits to retain the optimal boundaries',20,ink,650)
+ return 'The two eight-hit blocks alternate. Each admits a third, longer grouping made of eight singletons. A complete fine trace and equal costs still leave two shortest groupings per block.'
+}
+function cad(){
+ const ang=val('angle')*Math.PI/180,c=Math.cos(ang),s=Math.sin(ang),lift=val('tilt')*Math.PI/180
+ function coord(x,y,z){
+  let a=x-80,b=y-40,t=a*s+b*c
+  return [402+3.72*(a*c-b*s),304+3.72*(t*Math.sin(lift)-z*Math.cos(lift)),t*Math.cos(lift)+z*Math.sin(lift)]
+ }
+ function patch(p,c,opacity){S+='<polygon points="'+p.map(v=>v[0]+','+v[1]).join(' ')+'" fill="'+c+'" stroke="#fffef8" stroke-width="1.1"/>';if(opacity)S+='<polygon points="'+p.map(v=>v[0]+','+v[1]).join(' ')+'" fill="#102831" opacity="'+opacity+'"/>'}
+ let solids=D.cad.map(([x,y,z,u,v,h,j,k])=>{
+  let pts=seq(8).map(n=>coord(x+(n&1?u:0),y+(n&2?v:0),z+(n&4?h:0)))
+  return {pts,j,k,t:coord(x+u/2,y+v/2,h/2)[2]}
+ }).sort((a,b)=>a.t-b.t)
+ for(let {pts,j,k}of solids){
+  let col=[rust,ink,teal,blue][j]
+  let faces=[[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5],[4,5,7,6]]
+  faces.map(f=>f.map(i=>pts[i])).sort((a,b)=>a.reduce((r,q,i)=>r+q[2]-b[i][2],0)).forEach(F=>patch(F,col,F.includes(pts[4])&&F.includes(pts[7])?0:.28))
+ }
+ panel(826,24,348,541)
+ tag(852,66,'STEP    /    21 VALID SOLIDS')
+ ;[['Fine actors',rust],['Case masks',ink],['Split 1 + 7',teal],['Split 7 + 1',blue]].forEach(([n,c],i)=>{rect(851,100+50*i,29,26,c,2);txt(897,120+50*i,n,19)})
+ tag(852,337,'DISPLAY DIMENSIONS    /    mm')
+ txt(852,377,'Column height = 6 + mask / 8',18)
+ txt(852,417,'Pitch = 20 per fine hit',18)
+ txt(852,457,'Slab length = 20 × hits − 2',18)
+ txt(852,520,'Dimensions encode the data.',16,gray)
+ return 'Projection of the STEP inspection assembly. All 21 solids are reimported to recover the two sets of integer masks and both pairs of block lengths. Layout dimensions have no physical interpretation.'
+}
+function go(i){
+ idx=i;mask=0
+ let controls=sel('Actor','actor',A,A.indexOf(32))+sel(i===3?'Blind grade':'Case','which',V.filter(x=>i===3?x&&!pair(x,32):par(x,32)),i===3?3:V.filter(x=>par(x,32)).indexOf(96))
+ let lift=sel('Word section','convention',['Parent','Integration 31'])
+ $('ctl').innerHTML=[sel('Trace','cycle',['219 to 244','244 to 219']),controls+lift+range('Cut','cut',7,7),controls+lift+sel('Test','cross',['Same section','Other section']),controls,range('Blocks','count',5,8,1)+bt('Invert all','mask^=255;draw()'),range('Rotation','angle',-15,45,-45)+range('Elevation','tilt',58,85,20)][i]
+ if($('actor'))$('actor').onchange=updateInputs
+ document.querySelector('h1').textContent=heads[i];$('note').textContent=notes[i];$('plate').textContent='PLATE  0'+(i+1)+'  /  06'
+ document.querySelector('nav').innerHTML=names.map((s,j)=>'<button class="'+(j==idx?'on':'')+'" onclick="go('+j+')">'+s+'</button>').join('');draw()
+}
+function draw(){
+ S='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" role="img" aria-label="'+heads[idx]+'"><style>text{font-family:system-ui,sans-serif}</style><rect width="1200" height="590" fill="'+paper+'"/>'
+ $('foot').textContent=[choices,replacement,signs,fixed,many,cad][idx]();$('stage').innerHTML=S+'</svg>'
+}
+function saveSVG(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.querySelector('svg').outerHTML],{type:'image/svg+xml'}));a.download='Obelisk-'+(idx+1)+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+go(0)
+</script></body></html>

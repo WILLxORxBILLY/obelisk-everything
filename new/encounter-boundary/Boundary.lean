@@ -69,4 +69,19 @@ theorem fixedLower {X R W : Type} (obs : X → R) (good : X → W → Prop)
 #print axioms signed
 #print axioms collision
 #print axioms fixedLower
+def left : List V := [113,49,177,211,162,83,192,113]
+def right : List V := [19,76,83,46,61,95,49,19]
+theorem eight : hot 219 left ∧ (states 219 left).Nodup ∧
+    states 219 left = [219,170,79,194,96,179,121,133,244] ∧
+    (states 244 right).Nodup ∧ hot 244 right ∧ run 244 right = 219 ∧
+    states 219 [113,19] = [219,170,244] ∧ states 219 [19,113] = [219,133,244] := by decide +kernel
+def joined (w : List V) (h : V) :=
+  (w.take 7 ++ [h]).Nodup ∧ (w.drop 1 ++ [h]).Nodup ∧
+  numerator ((w.take 7).map col) = [(0,8),(col h,8)] ∧
+  numerator ((w.drop 1).map col) = [(0,8),(col h,8)]
+theorem windows : joined left 19 ∧ joined right 113 := by
+  unfold joined
+  decide +kernel
+#print axioms eight
+#print axioms windows
 end Boundary

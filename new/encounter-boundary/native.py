@@ -101,10 +101,27 @@ def sweep(tabs,h):
  for j,x in enumerate(X):
   assert [v[f'u{j}v{k}']['answers']for k in range(7)]==[[y>>i&1 for i in range(8)]for y in run(words[j],x)[1:]]
  return sha(raw)
+def partition():
+ blocks=json.loads(Path('evidence/parses.json').read_text())['blocks']
+ L=header('Partition')+[f'g{a} = '+profile(a) for a in sorted(set(sum(blocks,[])+[B[219]]))]
+ L+=['s0 = g'+str(B[219])]
+ acts=[]
+ for j,a in enumerate(sum(blocks,[])):
+  L+=[f's{j+1} = turn(g{a},s{j})'];acts.append(f'compare(g{a},s{j})')
+ L+=['read live = '+vec(acts),f'prove force({[0]*16},0,live,1)']
+ for n in [0,8]:
+  for r,(a,b) in enumerate([(19,113),(113,19)]):
+   L+=[f'm{n}p{r} = turn(g{a},s{n})',f't{n}p{r} = turn(g{b},m{n}p{r})',
+       prove(bitrow([f't{n}p{r}']*8),bitrow([f's{n+8}']*8),8)]
+  L+=['refute force('+str([0]*8)+f',0,other('+bitrow([f'm{n}p0']*8)+','+bitrow([f'm{n}p1']*8)+'),0)']
+ L+=['read beforeSecond = [0,1]','read traceClass = [0,0]','read blocks = [2,2]',
+     'refute covers([traceClass,blocks],beforeSecond)','prove force(traceClass,0,beforeSecond,"free")']
+ v=verify(save('Partition',L))['values']
+ assert [v[f's{j}']['answers']for j in range(17)]==[[x>>i&1 for i in range(8)]for x in run(sum(blocks,[]),219)]
 cert={}
 with tempfile.TemporaryDirectory() as td:
  tmp=Path(td)/'proof.obl'
- fixtures()
+ fixtures();partition()
  print('Native examples and reversed judgments',len(cert),sum(z['reversed']for z in cert.values()),flush=True)
  if '--quick'not in sys.argv:
   for name in ['parent','integration']:
