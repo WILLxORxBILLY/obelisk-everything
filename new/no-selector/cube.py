@@ -15,7 +15,7 @@ def study(A,G,B,ordered=False):
    if not B(x,z):continue
    y=x^z
    assert y in ix and B(x,y)
-   if (x,y)in seen:continue
+   if (x,y)in seen or (not ordered and (y,x) in seen):continue
    P={(f[x],f[y]) if ordered else tuple(sorted((f[x],f[y])))for f in H}
    seen.update(P)
    support=(1<<ix[x])|(1<<ix[y])

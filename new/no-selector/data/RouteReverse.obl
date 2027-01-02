@@ -1,0 +1,9 @@
+model Menu { case 8 }
+read label = [1,2,4,8,16,32,64,128]
+read r0 = [0,1,0,1,0,1,0,1]
+read r1 = [0,0,1,1,0,0,1,1]
+read r2 = [0,0,0,0,1,1,1,1]
+refute covers([r0,r1,r2],label)
+prove covers([r0,r1],label)
+prove covers([r0,r2],label)
+prove covers([r1,r2],label)
