@@ -1,0 +1,200 @@
+# Case-derived cone/fold correspondence: exact word and finite force judgments.
+model CountedFoldWords { case 10 }
+word g0 = word("XIIII")
+word g1 = word("YIIII")
+word g2 = word("ZXIII")
+word g3 = word("ZYIII")
+word g4 = word("ZZXII")
+word g5 = word("ZZYII")
+word g6 = word("ZZZXI")
+word g7 = word("ZZZYI")
+word g8 = word("ZZZZX")
+word g9 = word("ZZZZY")
+word w9 = enact(g0,g6,g7,g8)
+read s9 = [enact(enact(w9,w9),"sign")]
+prove force([0],0,s9,0)
+word w18 = enact(g0,g5,g7,g8)
+read s18 = [enact(enact(w18,w18),"sign")]
+prove force([0],0,s18,0)
+word w115 = enact(g0,g5,g6,g8)
+read s115 = [enact(enact(w115,w115),"sign")]
+prove force([0],0,s115,0)
+word w143 = enact(g0,g5,g6,g7)
+read s143 = [enact(enact(w143,w143),"sign")]
+prove force([0],0,s143,0)
+word w157 = enact(g6,g8)
+read s157 = [enact(enact(w157,w157),"sign")]
+prove force([0],0,s157,1)
+word w231 = enact(g5,g6,g7,g8)
+read s231 = [enact(enact(w231,w231),"sign")]
+prove force([0],0,s231,0)
+word w252 = enact(g7,g8)
+read s252 = [enact(enact(w252,w252),"sign")]
+prove force([0],0,s252,1)
+word com9_18 = enact(w9,w18,enact(w9,"inv"),enact(w18,"inv"))
+read sig9_18 = [enact(com9_18,"sign")]
+prove force([0],0,sig9_18,1)
+word com9_115 = enact(w9,w115,enact(w9,"inv"),enact(w115,"inv"))
+read sig9_115 = [enact(com9_115,"sign")]
+prove force([0],0,sig9_115,1)
+word com9_143 = enact(w9,w143,enact(w9,"inv"),enact(w143,"inv"))
+read sig9_143 = [enact(com9_143,"sign")]
+prove force([0],0,sig9_143,1)
+word com9_231 = enact(w9,w231,enact(w9,"inv"),enact(w231,"inv"))
+read sig9_231 = [enact(com9_231,"sign")]
+prove force([0],0,sig9_231,1)
+word com18_115 = enact(w18,w115,enact(w18,"inv"),enact(w115,"inv"))
+read sig18_115 = [enact(com18_115,"sign")]
+prove force([0],0,sig18_115,1)
+word com18_143 = enact(w18,w143,enact(w18,"inv"),enact(w143,"inv"))
+read sig18_143 = [enact(com18_143,"sign")]
+prove force([0],0,sig18_143,1)
+word com18_231 = enact(w18,w231,enact(w18,"inv"),enact(w231,"inv"))
+read sig18_231 = [enact(com18_231,"sign")]
+prove force([0],0,sig18_231,1)
+word com115_143 = enact(w115,w143,enact(w115,"inv"),enact(w143,"inv"))
+read sig115_143 = [enact(com115_143,"sign")]
+prove force([0],0,sig115_143,1)
+word com115_231 = enact(w115,w231,enact(w115,"inv"),enact(w231,"inv"))
+read sig115_231 = [enact(com115_231,"sign")]
+prove force([0],0,sig115_231,1)
+word com143_231 = enact(w143,w231,enact(w143,"inv"),enact(w231,"inv"))
+read sig143_231 = [enact(com143_231,"sign")]
+prove force([0],0,sig143_231,1)
+word com252_9 = enact(w252,w9,enact(w252,"inv"),enact(w9,"inv"))
+read sig252_9 = [enact(com252_9,"sign")]
+prove force([0],0,sig252_9,0)
+word com252_18 = enact(w252,w18,enact(w252,"inv"),enact(w18,"inv"))
+read sig252_18 = [enact(com252_18,"sign")]
+prove force([0],0,sig252_18,0)
+word com252_115 = enact(w252,w115,enact(w252,"inv"),enact(w115,"inv"))
+read sig252_115 = [enact(com252_115,"sign")]
+prove force([0],0,sig252_115,1)
+word com252_143 = enact(w252,w143,enact(w252,"inv"),enact(w143,"inv"))
+read sig252_143 = [enact(com252_143,"sign")]
+prove force([0],0,sig252_143,1)
+word com252_231 = enact(w252,w231,enact(w252,"inv"),enact(w231,"inv"))
+read sig252_231 = [enact(com252_231,"sign")]
+prove force([0],0,sig252_231,0)
+word com157_9 = enact(w157,w9,enact(w157,"inv"),enact(w9,"inv"))
+read sig157_9 = [enact(com157_9,"sign")]
+prove force([0],0,sig157_9,0)
+word com157_18 = enact(w157,w18,enact(w157,"inv"),enact(w18,"inv"))
+read sig157_18 = [enact(com157_18,"sign")]
+prove force([0],0,sig157_18,1)
+word com157_115 = enact(w157,w115,enact(w157,"inv"),enact(w115,"inv"))
+read sig157_115 = [enact(com157_115,"sign")]
+prove force([0],0,sig157_115,0)
+word com157_143 = enact(w157,w143,enact(w157,"inv"),enact(w143,"inv"))
+read sig157_143 = [enact(com157_143,"sign")]
+prove force([0],0,sig157_143,1)
+word com157_231 = enact(w157,w231,enact(w157,"inv"),enact(w231,"inv"))
+read sig157_231 = [enact(com157_231,"sign")]
+prove force([0],0,sig157_231,0)
+model Eq2 { case 10 }
+read target = [0,1,0,0,0,0,0,0,0,1]
+read r0 = [1,1,1,1,1,0,1,1,1,0]
+read r1 = [1,1,1,1,1,1,0,0,0,0]
+refute covers([r0,r1],target)
+prove covers([r0,r1,target],target)
+refute derive([r0,r1],target)
+prove derive([r0,r1,target],target)
+model Eq4 { case 10 }
+read target = [0,1,1,1,0,0,0,0,0,1]
+read r0 = [1,1,1,1,1,0,1,1,1,0]
+read r1 = [1,1,1,1,1,1,0,0,0,0]
+refute covers([r0,r1],target)
+prove covers([r0,r1,target],target)
+refute derive([r0,r1],target)
+prove derive([r0,r1,target],target)
+model Eq6 { case 10 }
+read target = [1,1,0,0,0,0,1,1,1,1]
+read r0 = [0,0,0,0,0,1,1,0,0,0]
+read r1 = [1,1,1,1,1,1,0,0,0,0]
+refute covers([r0,r1],target)
+prove covers([r0,r1,target],target)
+refute derive([r0,r1],target)
+prove derive([r0,r1,target],target)
+model Eq8 { case 10 }
+read target = [1,1,1,1,0,0,1,1,1,1]
+read r0 = [0,0,0,0,0,1,1,0,0,0]
+read r1 = [1,1,1,1,1,1,0,0,0,0]
+refute covers([r0,r1],target)
+prove covers([r0,r1,target],target)
+refute derive([r0,r1],target)
+prove derive([r0,r1,target],target)
+model Weighted { case 70 }
+read r0 = [0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,1,0,1]
+read r1 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,1,0,0,1,1]
+read r2 = [0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read r3 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read r4 = [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,0,0,0,0,0,0,0,0]
+read r5 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read r6 = [0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,0,1,0,0,0,0,0,0,0,0]
+read r7 = [0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,1,0,0,0,0,0,0,0,0]
+read target = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read allindices = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69]
+prove cancel([r0,r1,r2,r3,r4,r5,r6,r7],allindices)
+read p0_1 = change(r0,r1)
+refute cancel([p0_1],allindices)
+read p0_2 = change(r0,r2)
+refute cancel([p0_2],allindices)
+read p0_3 = change(r0,r3)
+prove cancel([p0_3],allindices)
+read p0_4 = change(r0,r4)
+refute cancel([p0_4],allindices)
+read p0_5 = change(r0,r5)
+prove cancel([p0_5],allindices)
+read p0_6 = change(r0,r6)
+prove cancel([p0_6],allindices)
+read p0_7 = change(r0,r7)
+prove cancel([p0_7],allindices)
+read p1_2 = change(r1,r2)
+prove cancel([p1_2],allindices)
+read p1_3 = change(r1,r3)
+refute cancel([p1_3],allindices)
+read p1_4 = change(r1,r4)
+prove cancel([p1_4],allindices)
+read p1_5 = change(r1,r5)
+refute cancel([p1_5],allindices)
+read p1_6 = change(r1,r6)
+prove cancel([p1_6],allindices)
+read p1_7 = change(r1,r7)
+prove cancel([p1_7],allindices)
+read p2_3 = change(r2,r3)
+refute cancel([p2_3],allindices)
+read p2_4 = change(r2,r4)
+prove cancel([p2_4],allindices)
+read p2_5 = change(r2,r5)
+prove cancel([p2_5],allindices)
+read p2_6 = change(r2,r6)
+refute cancel([p2_6],allindices)
+read p2_7 = change(r2,r7)
+prove cancel([p2_7],allindices)
+read p3_4 = change(r3,r4)
+prove cancel([p3_4],allindices)
+read p3_5 = change(r3,r5)
+prove cancel([p3_5],allindices)
+read p3_6 = change(r3,r6)
+prove cancel([p3_6],allindices)
+read p3_7 = change(r3,r7)
+refute cancel([p3_7],allindices)
+read p4_5 = change(r4,r5)
+refute cancel([p4_5],allindices)
+read p4_6 = change(r4,r6)
+refute cancel([p4_6],allindices)
+read p4_7 = change(r4,r7)
+prove cancel([p4_7],allindices)
+read p5_6 = change(r5,r6)
+prove cancel([p5_6],allindices)
+read p5_7 = change(r5,r7)
+refute cancel([p5_7],allindices)
+read p6_7 = change(r6,r7)
+refute cancel([p6_7],allindices)
+read record = other(r1,r2)
+refute covers(record,target)
+prove covers([record,target],target)
+refute derive(record,target)
+prove derive([record,target],target)
+prove force(record,0,target,"free")
+prove force(record,1,target,"free")
