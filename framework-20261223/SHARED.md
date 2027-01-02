@@ -739,6 +739,7 @@ Full text: `closure/who/README.md`; page `closure/who/atlas.html`; plate 23; rep
 - **A world of links has no doubles** (`shows_itself`, four known points; with `First.is_its_meaning`, five). Drawn, 1,800 pasts: 0 % there from five points on, 23 to 38 % in a start of places (`alike.log`).
 - **Off the list:** "something reads". It comes with a start that has room and branches. Run 91's trade (two readings in place of a branch) is off: the readers are start things.
 - **Open:** where the branch comes from; which past one is, with what weight (Lincoln); who sees plus or minus.
+- **Settled by run 93:** the minus of order can be seen from inside, and that of one thing is no fact.
 - **Next:** who sees plus or minus?
 
 ## Going is an act of the link (Jan 2, Pusey session, step 398)
@@ -795,3 +796,14 @@ For hard problem 3, the strength, and all who use a start of places.
 - **But to go on is to move:** each act on the thing changes what it means. One in a hundred such acts is enough to spread it over 8 places in 1,000 acts.
 - **So one demand does not pay for both,** for a world that goes on (406) and for places (414).
 - **A kept start thing is there, but nothing marks it.** Which ones are the start is a name (Lincoln).
+## Who sees plus or minus? Anyone who asks five times (Jan 2, Ellis session, run 93; hard problems 1 and 3)
+
+Full text: `closure/minus/README.md`; page `closure/minus/atlas.html`; plate 24; replay `closure/minus/replay.sh`. Builds on steps 26a, 26b and 100, run 26 (`related/ELLIS-reader.md`), and the Lincoln session's `Both.all_brings_it` and `Table.no_minus_is_a_table`.
+- **Two minuses.** That of one finished thing is a name and no fact. That of order (is y x the opposite of x y?) is one bit for the world (step 26a), and a fact.
+- **A round:** four made things, silent to each other, that cancel. Beyond names, all there is to tell are the signs of closed sets of rounds (`Minus.only_closed_sets_tell`).
+- **The star** (five rounds, ten things, Mermin's) says just e, where y x = e x y (`star_is_order`, any group). Answers can be there beforehand only if e is 1 (`table_only_without_order`). G20: 13 judgments.
+- **Two rules are left** for 9,450 rounds in a world of 120 things, if acts make no difference and the rule can be answered (`star.log`): one with a table, one where each star says minus.
+- **Where it can be seen:** at once only in a start that joins three sides, or by asking the whole world (`links_have_none`). In two goes from five points on, if an answer lasts (`two_goes`, `goes.log`: 142 nets, all as step 26b says).
+- **Failed:** to force the branch from this. Left is an exchange: the start joins three sides, or an answer lasts.
+- **Supplied now:** not an outside view of the minus, only that an asking gives an answer.
+- **Next:** why does an asking give an answer?
