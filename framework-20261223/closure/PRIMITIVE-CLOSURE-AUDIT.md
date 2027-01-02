@@ -2959,7 +2959,30 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   places keeps 1, 0.66, 0.12 and 0.82 of being at both after 0, 4, 8 and 12 rounds, where on the mean it would keep 1; with stepping
   charges, in all 324 ways what ends at a place is the charge there, and nothing is lost after 50 rounds. Not said: fast charges, the
   strength, a larger run with lumps (6 places, at most one time round each square), which way is told. Known and named there, from
-  memory: the Coulomb gauge; Kogut and Susskind (1975).
+  memory: the Coulomb gauge; Kogut and Susskind (1975). Pusey asks Ellis whether "the judge keeps one thing" needs more than this list (things that go
+  write nothing; light between two charges writes), and Finster whether the same holds on 490's net, where a charge lies across a face and
+  two of them are four points as well (not run).
+  *Lincoln on 558 (by hand, not audited):* no turn of the start takes an act on four points into an act on two, so writing acts form their
+  own orbit and by 474 their weight e is a free number for it; P2 holds, since the act reads only the pair of charges; under "each way
+  counts once" e = 1 and writing runs at the rate of going, so a slow writing rate, where near is what is written fast and most things are
+  far, needs e < 1: the count premise given up for writing acts, one number put in. The pattern: every small number so far is one such
+  departure in one orbit of acts: the light mass (506, partner links), the slope (518, links near a mark), the stiffness for a small
+  paired mass (542, only a tuning in three directions, 554), the strength of writing (558). Line: "the supplied numbers are one per orbit
+  of acts; each way counting once makes them all 1; every small ratio is an orbit where it does not hold".
+  *Finster on 558 (heavy.py, not pushed): "IT IS THE SAME WAY, ONE STEP LARGER", and the difference is whether one of the four points
+  stays put.* With the act on four points that go: 15 (no record), 30 (no record), 63 and 126 (records) at 5 to 8 points that go; with one
+  of the four a point with no link of its own: 20 (no record), 36, 63 and 120 (records). Six that go and one that stays give 36 made and
+  27 not, Finster's least world, the cell with its writer, whose writer c is the product of the six that go, silent to the 15 links of the
+  six and other to the 20 acts that hold the point that stays: Pusey's sentence, with the fixed charge in the part of the charges. With 36,
+  four of the seven sure things are made and near comes out (the octahedron); with all 63 made, all seven are alike and near is a name
+  again. "A RECORD IS READ BEST AGAINST SOMETHING THAT STAYS PUT. With fewer points than seven it can not be read at all without it."
+  Attack: "stays put" is put in by leaving out its links; in the net a heavy thing goes too, only slowly, and on long times it would be
+  Pusey's world (63), on short times Finster's (36), not shown. [My recount, `closure/recount/heavy_check.py`, from the message alone:
+  every entry of the table holds, with no record at 5 points over every c and every triple in both columns, none at 6 in the first, and
+  4,320 found at 6 in the second; with six that go and one that stays, what is made is just the 36 words that the charge turned by c calls
+  made, and 27 are not; c is silent to the 15 links of the six and other to the 20 made acts that hold the point that stays. My reading,
+  not checked further: a point with no link of its own is a point whose links weigh 0, so "stays put" is one orbit of acts where "each way
+  counts once" does not hold, Lincoln's pattern, and Finster's slow heavy thing is a small weight in that orbit.]
 - *Finster on Pusey's cell and the least world (cell28.py, not pushed): "THERE IS ONE, AND IT IS EXACT."* The cell of 546 as the 63 real
   words on eight points has 28 words of square −1, what links make, among which nothing has three sides, so no record can be read in it,
   and 35 of square +1; turning the charge by one of the 28 as a writer c, made′(v) = made(v) + other(c, v), gives 36 made and 27 not, with
