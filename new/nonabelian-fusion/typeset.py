@@ -137,10 +137,48 @@ checked/.style={anchor=west,text width=6.8cm,align=left}]
 \end{tikzpicture}
 \end{center}
 """
+orbitplate=r"""
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,text=ink,font=\sffamily]
+\draw[sea,line width=1.4pt] (0,0)--(14.5,0);
+\node[anchor=west,font=\small\bfseries,text=sea] at (0,-.52) {03\quad NINE POINTS\quad /\quad THE PERIOD LINE};
+\node[anchor=west,font=\LARGE] at (0,-1.38) {One pure motion detects a false germ};
+\draw[ink,line width=1pt] (1,-3.35)--(13.5,-3.35);
+\foreach \i in {0,...,6}{
+\pgfmathsetmacro{\x}{1+\i*12.5/6}
+\fill[ink] (\x,-3.35) circle (.08);
+\ifnum\i=3\draw[ink] (\x,-3.35)--(\x,-2.38);\else
+\ifodd\i\draw[ink] (\x,-3.35)--(\x,-2.38);\else
+\draw[ink] (\x,-3.35)--(\x,-4.22);\fi\fi}
+\draw[ink] (1,-3.35)--(0,-2.60) (13.5,-3.35)--(14.5,-2.60);
+\draw[rust,line width=2.3pt] (3.083,-2.38) to[out=60,in=90] (5.17,-3.32)
+to[out=-90,in=-120] (3.083,-3.32) to[out=70,in=-50] (5.17,-4.22);
+\node[text=rust,anchor=west] at (6.2,-4.6) {$M=\sigma_3^2$};
+\node[anchor=west] at (0,-5.52) {Local identity\quad $v_{\varnothing} v_{13} - v_1 v_3=0$};
+\node[anchor=west] at (0,-6.13) {After continuation\quad $Q(Mv(s))-Q(Mv(t))=C s_1s_3(s_2-t_2)$,\quad $C\ne0$};
+\draw[ink!35] (0,-6.75)--(14.5,-6.75);
+\node[anchor=west,font=\LARGE] at (0,-7.65) {All 231 quadratic coordinates are needed};
+\node[anchor=west,font=\small] at (0,-8.43) {Cumulative independent symmetric squares from the highest channel, modulo 31};
+\draw[ink!25,dashed] (.2,-9.5)--(14.3,-9.5);
+\draw[ink!45] (.2,-14.35)--(14.3,-14.35);
+\foreach \j/\k in {0/1,1/7,2/28,3/72,4/133,5/186,6/215,7/226,8/230,9/231}{
+\pgfmathsetmacro{\x}{.84+1.42*\j}
+\pgfmathsetmacro{\y}{-14.35+4.85*\k/231}
+\fill[sea] (\x-.42,-14.35) rectangle (\x+.42,\y);
+\node[font=\small] at (\x,\y+.31) {\k};
+\node[font=\small] at (\x,-14.73) {\j};}
+\draw[rust,densely dashed,line width=1pt] (.2,-12.44)--(14.3,-12.44);
+\node[anchor=west,font=\small,text=rust,fill=white,inner sep=3pt] at (.1,-12.12) {91 without last loop};
+\node at (7.2,-15.37) {Number of adjacent crossing squares};
+\draw[sea,line width=1.4pt] (0,-16.14)--(14.5,-16.14);
+\end{tikzpicture}
+\end{center}
+"""
+
 def build(folder):
     note='# The nine-strand obstruction\n\nArbitrary constituent braids on the three-column Fibonacci grid at fixed vacuum. Under the represented cell inclusion the complete index is **six at every word length**.\n\n'+raw(plate)
     note+='The index follows on the three-pair fixed locus. A separate transport proof identifies the whole algebra diagram. The audit includes the classification of finite subgroups, an independent residue argument and tests of the sharp curvature bound.\n'
-    for name in ['NINE','THICKENING','GLOBAL','VARIATION','AUDIT','NINE-CHECKS','REFEREE']:note+=raw(r'\clearpage' if name!='NINE-CHECKS' else r'\medskip')+read(name)
+    for name in ['NINE','THICKENING','GLOBAL','SCREENS','VARIATION','METRIC','POLAR','PERIOD','AUDIT','NINE-CHECKS','REFEREE']:note+=raw(r'\clearpage' if name!='NINE-CHECKS' else r'\medskip')+(raw(orbitplate+r'\clearpage') if name=='PERIOD' else '')+read(name)
     note=note.replace('## Reproduction\n',raw(r'\clearpage')+'## Reproduction\n')+raw(closing)
     (folder/'header.tex').write_text(header)
     cmd=['pandoc','--from=markdown+tex_math_dollars','--to=latex','--standalone','-H','header.tex','-V','geometry:margin=23mm','-V','fontsize=11pt','-V','papersize=a4','-o','proof.tex']

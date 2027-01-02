@@ -34,7 +34,7 @@ assert n==14
 assert Path('Reference.receipt.json').read_bytes()==r.stdout
 print('Native: 14 judgments, 14 individual sign reversals refused. Receipt and fusion support agree.')
 
-for name,count in [('Diagonals',4),('Path',11),('Fields',8),('Nine',17),('Boundary',11),('Cluster',10)]:
+for name,count in [('Diagonals',4),('Path',11),('Fields',8),('Nine',17),('Boundary',11),('Cluster',10),('Jet',10)]:
     source=Path(name+'.obl')
     r=run(source)
     assert r.returncode==0 and source.with_suffix('.receipt.json').read_bytes()==r.stdout
@@ -51,6 +51,12 @@ for name,count in [('Diagonals',4),('Path',11),('Fields',8),('Nine',17),('Bounda
         for (a,b,c,e),tot in zip(cases,zip(*v['totals'])):
             # With precisely two active leaves, the double must itself fuse to tau.
             assert tot==(a or b,c or e,a or c,b or e)
+    elif name=='Jet':
+        from orbit import contrast
+        assert contrast(31,2)==24
+        assert list(zip(*v['mask']))==list(product(range(2),repeat=3))
+        assert v['target']==v['response']==[0]*7+[1]
+        assert v['baseline']==[x*z for x,y,z in product(range(2),repeat=3)]
     elif name=='Cluster':
         assert js[0]['evidence']['least_twin']==[3,4]
         assert list(zip(*v['mask']))==list(product(range(2),repeat=3))

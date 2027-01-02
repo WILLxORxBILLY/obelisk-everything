@@ -1,0 +1,32 @@
+model JetReference {
+ port [A,B,C,D,E,F]
+ compare = [[0,1,0,0,0,0],[1,0,0,0,0,0],[0,0,0,1,0,0],[0,0,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+s0 = other(other(B,D),F)
+s1 = other(s0,E)
+s2 = other(s0,C)
+s3 = other(s1,C)
+s4 = other(s0,A)
+s5 = other(s1,A)
+s6 = other(s2,A)
+s7 = other(s3,A)
+case masks = [s0,s1,s2,s3,s4,s5,s6,s7]
+read x = compare(B,masks)
+read y = compare(D,masks)
+read z = compare(F,masks)
+read mask = [x,y,z]
+# Difference of quadrics after the pure loop at (x,y,z) and (x,0,z).
+# Normalize by the nonzero coefficient and restrict the three inputs to bits.
+read response = change(change(x,z),y)
+read baseline = change(x,z)
+read target = [0,0,0,0,0,0,0,1]
+refute derive([baseline],target)
+refute derive([x,y],target)
+refute derive([x,z],target)
+refute derive([y,z],target)
+prove derive([baseline,y],target)
+prove covers(response,target)
+prove covers(target,response)
+refute reuse(masks,target,[turn(A),turn(C),turn(E)])
+prove compile(masks,target,[turn(A),turn(C),turn(E)],8)
+refute compile(masks,target,[turn(A),turn(C),turn(E)],7)

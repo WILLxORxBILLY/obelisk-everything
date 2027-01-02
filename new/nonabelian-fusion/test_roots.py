@@ -23,7 +23,14 @@ with sync_playwright() as pw:
                 assert k==2+(j>0)+(j<d-1) and k+g==m==d
                 assert ranks==[comb(d+1-i,i) for i in range((d+1)//2+1)]
                 assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        for prime in (31,71,101):
+            p.select_option("#prime",str(prime))
+            for omit,r in [(0,231),(1,91)]:
+                p.select_option("#omit",str(omit))
+                assert p.evaluate("showOrbit()")==r
+                if omit==0: assert p.evaluate("levels")==[1,6,21,44,61,53,29,11,4,1]
+                assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors,errors
         p.close()
     browser.close()
-print('Root explorer passed at 375 and 1280 px, all 125 rotation triples and all 28 moving edges.')
+print('Root explorer passed at 375 and 1280 px, all 125 rotation triples, all 28 moving edges and six modular orbit tests.')

@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#15343e;font:16px/1.5 system-ui}main{margin:auto;max-width:1060px;padding:30px 16px}header{border-top:4px solid #006961;padding:18px 0 12px}small{letter-spacing:2px;font-weight:700;color:#006961}h1,h2{line-height:1.1;font-family:Georgia,serif;margin:.5em 0;font-weight:500}h1{font-size:clamp(36px,6vw,60px)}h2{font-size:30px}article{padding:22px;background:white;border:1px solid #d5d9d5;border-radius:8px}section{display:grid;grid-template-columns:1fr 1fr;gap:18px}p{max-width:70ch}label{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:9px 0}select,button{font:inherit;background:#ecf7f4;color:#005950;border:1px solid #8bbab4;padding:6px 12px;border-radius:5px;cursor:pointer}button[aria-pressed=true]{background:#006961;color:white}button{margin:3px 2px}select:focus-visible,button:focus-visible{outline:3px solid #a3391b}svg{display:block;width:100%}svg text{font:600 16px system-ui;fill:#15343e;text-anchor:middle}.read{background:#f4f6f6;font:16px/1.7 ui-monospace,monospace;padding:12px;border-left:3px solid #006961}b{color:#923719}table{border-collapse:collapse;width:100%;text-align:center}th,td{border-bottom:1px solid #ddd;padding:5px}th{font-size:14px}a{color:#006961}@media(max-width:780px){section{grid-template-columns:1fr}article{padding:15px}}
 </style><main><header><small>OBELISK &nbsp; / &nbsp; GEOMETRY</small>
-<h1>Fifth roots, one edge at a time</h1><p>Two exact calculations in the proof of Theorem Q. Change a rotation or choose the edge that moves. All arithmetic runs locally.</p></header>
+<h1>Fifth roots, one edge at a time</h1><p>Explore the boundary calculation in Q and the nine-point obstruction in R. All arithmetic runs locally.</p></header>
 <section><article><small>01 &nbsp; NAMED ROTATIONS</small><h2>Which pair sees the parent?</h2>
 <p>The outer cluster has no uncovered leaf. Each pair in a single child sees the sum of two rotations. A pair across the children sees the parent alone.</p>
 <svg viewBox="0 0 400 200" role="img" aria-label="Parent cluster 1234 has two children 12 and 34. The bridge between 2 and 3 reads only the parent. Leaf 5 is outside.">
@@ -24,6 +24,16 @@
 <p id="ranks"></p>
 <table><thead><tr><th>Term</th><th>Cotangent</th><th>Grade 1</th><th>Top dual</th></tr></thead><tbody id="degrees"></tbody></table>
 <p class="read" id="sum" aria-live="polite"></p><p>All entries use fifth powers. Each fixed edge contributes one across the two middle columns. Ten labels still satisfy this identity, while grade four then prevents the disk argument used in O.</p></article></section>
+<article style="margin-top:18px" id="obstruction"><small>03 &nbsp; NINE POINTS &nbsp; / &nbsp; THEOREM R</small>
+<h2>Can a quadratic identity survive the loops?</h2>
+<p>Start at the all-τ line. Each step applies one adjacent crossing twice. The 21 amplitudes give 231 distinct quadratic products. A full span rules out every fixed quadratic identity.</p>
+<section><div><label>Prime field<select id="prime"><option>31</option><option>71</option><option>101</option></select></label>
+<label>Loops<select id="omit"><option value="0">All seven</option><option value="1">Omit last</option></select></label>
+<label for="depth">Maximum loop count <output id="depthN"></output></label><input type="range" id="depth" min="0" max="9" value="9" style="width:100%;accent-color:#006961">
+<p class="read" id="progress" aria-live="polite"></p>
+<p id="verdict"></p></div>
+<div><svg id="rankplot" role="img" aria-label="Cumulative ranks of independent orbit products at each loop length" viewBox="0 0 400 240"></svg>
+<p>Exact ranks in the selected field. Each gives a lower bound in characteristic zero. This uses positive square letters. The first length reaching full rank here is a sufficient bound.</p></div></section></article>
 <footer><p><a href="nine.pdf">Read the proof</a> &nbsp;·&nbsp; <a href="nine.html">Explore the nine-strand test</a></p></footer></main>
 <script>
 const $=id=>document.getElementById(id),val=id=>Number($(id).value),mod=x=>(x+5)%5;
@@ -51,4 +61,46 @@ let ranks=[];for(let m=0;m<(1<<d);m++)if(!(m&(m>>1))){let t=m.toString(2).split(
 $('ranks').textContent='Graded ranks   ·   '+ranks.join(' / ');
 $('sum').textContent='Degree   '+k+' + ('+g+') − '+d+' = '+(k+g-d);return [k,g,d,ranks]}
 $('n').onchange=()=>draw(0);draw(2)
+// Independent modular elimination. Stored states are orbit points, not reduced rows.
+function orbitProfile(p,omit){
+ const z={31:2,71:25,101:36}[p], inv=x=>{for(let j=1;j<p;j++)if(x*j%p===1)return j;throw Error('zero pivot')},A=(1+z+inv(z))%p, mod=x=>(x%p+p)%p;
+ const masks=Array.from({length:64},(_,i)=>i).filter(i=>!(i&(i<<1)));
+ const step=(v,i)=>v.map((x,j)=>{
+   const m=masks[j];if(!i)return m&1?z*x%p:x;
+   const b=1<<(i-1),k=masks.indexOf(m^b);
+   if(k===-1)return (m&(b>>1))&&(m&(b<<1))?z*x%p:x;
+   let y=v[k],u=(m&b)?y:x,w=(m&b)?x:y;
+   const h=mod(A*u+w),l=mod(-A*z*(u+w));
+   return mod((m&b)?-A*(h+l):A*h+l)
+ });
+ const todo=[[0,masks.map(m=>+!m)]],basis=new Map(),levels=Array(10).fill(0);
+ for(let q=0;q<todo.length&&basis.size<231;q++){
+   const [n,v]=todo[q],r=[];
+   for(let i=0;i<21;i++)for(let j=i;j<21;j++)r.push(v[i]*v[j]%p);
+   for(let k=0;k<231;k++)if(r[k]){
+     const h=basis.get(k),c=r[k];
+     if(h){for(let i=k;i<231;i++)r[i]=mod(r[i]-c*h[i]);continue}
+     const d=inv(c);basis.set(k,r.map(x=>x*d%p));levels[n]++;
+     if(n<9)for(let g=0;g<7-omit;g++)todo.push([n+1,step(v,g)]);
+     break
+   }
+ }
+ return levels
+}
+let levels=[];
+function showOrbit(){
+ const n=+$('depth').value;
+ let s=0,total=0,g='<path stroke="#829997" stroke-dasharray="4 4" d="M8 28H394"/>';
+ levels.forEach((v,i)=>{
+   s+=v;if(i===n)total=s;
+   let x=24+39*i,y=206-178*s/231,fill=i>n?'#cfdbdb':i===n?'#a3391b':'#006961';
+   g+='<rect fill="'+fill+'" x="'+(x-13)+'" y="'+y+'" width="26" height="'+(206-y)+'"/><text x="'+x+'" y="'+(y-7)+'">'+s+'</text><text x="'+x+'" y="226">'+i+'</text>';
+ });
+ $('rankplot').innerHTML=g;$('depthN').textContent=n;
+ $('progress').textContent=total+' / 231 independent · +'+levels[n]+' at length '+n;
+ $('verdict').textContent=total===231?'Full rank. No quadric contains this orbit.':+$('omit').value?'The final bit stays fixed. Only 13 amplitudes are available, giving at most 91 products.':'More loop lengths may add independent products.';
+ return total
+}
+function refreshOrbit(){levels=orbitProfile(+$('prime').value,+$('omit').value);showOrbit()}
+$('prime').onchange=$('omit').onchange=refreshOrbit;$('depth').oninput=showOrbit;refreshOrbit()
 </script></html>
