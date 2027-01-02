@@ -1,0 +1,454 @@
+Obelisk V - initial charges only, zero independent or controlled sources
+.options method=gear maxord=2 reltol=1e-5 abstol=1e-12 vntol=1e-7
+Ctank tank 0 4700u ic=3.35
+Rseries tank supply 4.7
+Crail supply 0 470n ic=3.35
+Cinitx0 x0 0 1u ic=0.0
+Rx0 x0 0 1k
+Cinitx1 x1 0 1u ic=3.35
+Rx1 x1 0 1k
+Cinity0 y0 0 1u ic=0.0
+Ry0 y0 0 1k
+Cinity1 y1 0 1u ic=3.35
+Ry1 y1 0 1k
+Cinitq0 q0 0 1u ic=3.35
+Rq0 q0 0 15k
+Cinitq1 q1 0 1u ic=0.0
+Rq1 q1 0 15k
+Cinitwait wait 0 1u ic=3.35
+Rwait wait 0 4k
+Cinitcn cn 0 1u ic=3.35
+Rcn cn 0 0.18k
+Cinitcd cd 0 1u ic=3.35
+Rcd cd 0 0.18k
+Cinitcr cr 0 1u ic=3.35
+Rcr cr 0 55k
+Rload0 supply bx0 47.0000000k
+Cload0 bx0 0 110.0000000p
+.model q0 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M0 bx0 x0 0 0 q0 W=10u L=10u
+Cx0 x0 bx0 0.13p
+Rload1 supply bx1 47.0000000k
+Cload1 bx1 0 110.0000000p
+.model q1 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M1 bx1 x1 0 0 q1 W=10u L=10u
+Cx1 x1 bx1 0.13p
+Rload2 supply by0 47.0000000k
+Cload2 by0 0 110.0000000p
+.model q2 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M2 by0 y0 0 0 q2 W=10u L=10u
+Cx2 y0 by0 0.13p
+Rload3 supply by1 47.0000000k
+Cload3 by1 0 110.0000000p
+.model q3 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M3 by1 y1 0 0 q3 W=10u L=10u
+Cx3 y1 by1 0.13p
+Rload4 supply bt0 47.0000000k
+Cload4 bt0 0 110.0000000p
+.model q4 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M4 bt0 t0 0 0 q4 W=10u L=10u
+Cx4 t0 bt0 0.13p
+Rload5 supply bt1 47.0000000k
+Cload5 bt1 0 110.0000000p
+.model q5 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M5 bt1 t1 0 0 q5 W=10u L=10u
+Cx5 t1 bt1 0.13p
+Rload6 supply nxy00 47.0000000k
+Cload6 nxy00 0 110.0000000p
+.model q6 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M6 nxy00 bx0 0 0 q6 W=10u L=10u
+Cx6 bx0 nxy00 0.13p
+.model q7 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M7 nxy00 by0 0 0 q7 W=10u L=10u
+Cx7 by0 nxy00 0.13p
+.model q8 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M8 nxy00 cn 0 0 q8 W=10u L=10u
+Cx8 cn nxy00 0.13p
+Rload7 supply nxy01 47.0000000k
+Cload7 nxy01 0 110.0000000p
+.model q9 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M9 nxy01 bx0 0 0 q9 W=10u L=10u
+Cx9 bx0 nxy01 0.13p
+.model q10 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M10 nxy01 by1 0 0 q10 W=10u L=10u
+Cx10 by1 nxy01 0.13p
+.model q11 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M11 nxy01 cn 0 0 q11 W=10u L=10u
+Cx11 cn nxy01 0.13p
+Rload8 supply nxy10 47.0000000k
+Cload8 nxy10 0 110.0000000p
+.model q12 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M12 nxy10 bx1 0 0 q12 W=10u L=10u
+Cx12 bx1 nxy10 0.13p
+.model q13 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M13 nxy10 by0 0 0 q13 W=10u L=10u
+Cx13 by0 nxy10 0.13p
+.model q14 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M14 nxy10 cn 0 0 q14 W=10u L=10u
+Cx14 cn nxy10 0.13p
+Rload9 supply nxy11 47.0000000k
+Cload9 nxy11 0 110.0000000p
+.model q15 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M15 nxy11 bx1 0 0 q15 W=10u L=10u
+Cx15 bx1 nxy11 0.13p
+.model q16 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M16 nxy11 by1 0 0 q16 W=10u L=10u
+Cx16 by1 nxy11 0.13p
+.model q17 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M17 nxy11 cn 0 0 q17 W=10u L=10u
+Cx17 cn nxy11 0.13p
+Rload10 supply dnt00 47.0000000k
+Cload10 dnt00 0 110.0000000p
+.model q18 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M18 dnt00 bn0 0 0 q18 W=10u L=10u
+Cx18 bn0 dnt00 0.13p
+.model q19 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M19 dnt00 bt0 0 0 q19 W=10u L=10u
+Cx19 bt0 dnt00 0.13p
+.model q20 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M20 dnt00 cd 0 0 q20 W=10u L=10u
+Cx20 cd dnt00 0.13p
+Rload11 supply dnt01 47.0000000k
+Cload11 dnt01 0 110.0000000p
+.model q21 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M21 dnt01 bn0 0 0 q21 W=10u L=10u
+Cx21 bn0 dnt01 0.13p
+.model q22 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M22 dnt01 bt1 0 0 q22 W=10u L=10u
+Cx22 bt1 dnt01 0.13p
+.model q23 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M23 dnt01 cd 0 0 q23 W=10u L=10u
+Cx23 cd dnt01 0.13p
+Rload12 supply dnt10 47.0000000k
+Cload12 dnt10 0 110.0000000p
+.model q24 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M24 dnt10 bn1 0 0 q24 W=10u L=10u
+Cx24 bn1 dnt10 0.13p
+.model q25 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M25 dnt10 bt0 0 0 q25 W=10u L=10u
+Cx25 bt0 dnt10 0.13p
+.model q26 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M26 dnt10 cd 0 0 q26 W=10u L=10u
+Cx26 cd dnt10 0.13p
+Rload13 supply dnt11 47.0000000k
+Cload13 dnt11 0 110.0000000p
+.model q27 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M27 dnt11 bn1 0 0 q27 W=10u L=10u
+Cx27 bn1 dnt11 0.13p
+.model q28 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M28 dnt11 bt1 0 0 q28 W=10u L=10u
+Cx28 bt1 dnt11 0.13p
+.model q29 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M29 dnt11 cd 0 0 q29 W=10u L=10u
+Cx29 cd dnt11 0.13p
+Rload14 supply rnd00 47.0000000k
+Cload14 rnd00 0 110.0000000p
+.model q30 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M30 rnd00 bn0 0 0 q30 W=10u L=10u
+Cx30 bn0 rnd00 0.13p
+.model q31 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M31 rnd00 bd0 0 0 q31 W=10u L=10u
+Cx31 bd0 rnd00 0.13p
+.model q32 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M32 rnd00 cr 0 0 q32 W=10u L=10u
+Cx32 cr rnd00 0.13p
+Rload15 supply rnd01 47.0000000k
+Cload15 rnd01 0 110.0000000p
+.model q33 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M33 rnd01 bn0 0 0 q33 W=10u L=10u
+Cx33 bn0 rnd01 0.13p
+.model q34 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M34 rnd01 bd1 0 0 q34 W=10u L=10u
+Cx34 bd1 rnd01 0.13p
+.model q35 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M35 rnd01 cr 0 0 q35 W=10u L=10u
+Cx35 cr rnd01 0.13p
+Rload16 supply rnd10 47.0000000k
+Cload16 rnd10 0 110.0000000p
+.model q36 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M36 rnd10 bn1 0 0 q36 W=10u L=10u
+Cx36 bn1 rnd10 0.13p
+.model q37 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M37 rnd10 bd0 0 0 q37 W=10u L=10u
+Cx37 bd0 rnd10 0.13p
+.model q38 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M38 rnd10 cr 0 0 q38 W=10u L=10u
+Cx38 cr rnd10 0.13p
+Rload17 supply rnd11 47.0000000k
+Cload17 rnd11 0 110.0000000p
+.model q39 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M39 rnd11 bn1 0 0 q39 W=10u L=10u
+Cx39 bn1 rnd11 0.13p
+.model q40 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M40 rnd11 bd1 0 0 q40 W=10u L=10u
+Cx40 bd1 rnd11 0.13p
+.model q41 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M41 rnd11 cr 0 0 q41 W=10u L=10u
+Cx41 cr rnd11 0.13p
+Rload18 supply ndr00 47.0000000k
+Cload18 ndr00 0 110.0000000p
+.model q42 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M42 ndr00 bd0 0 0 q42 W=10u L=10u
+Cx42 bd0 ndr00 0.13p
+.model q43 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M43 ndr00 br0 0 0 q43 W=10u L=10u
+Cx43 br0 ndr00 0.13p
+.model q44 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M44 ndr00 cn 0 0 q44 W=10u L=10u
+Cx44 cn ndr00 0.13p
+Rload19 supply ndr01 47.0000000k
+Cload19 ndr01 0 110.0000000p
+.model q45 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M45 ndr01 bd0 0 0 q45 W=10u L=10u
+Cx45 bd0 ndr01 0.13p
+.model q46 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M46 ndr01 br1 0 0 q46 W=10u L=10u
+Cx46 br1 ndr01 0.13p
+.model q47 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M47 ndr01 cn 0 0 q47 W=10u L=10u
+Cx47 cn ndr01 0.13p
+Rload20 supply ndr10 47.0000000k
+Cload20 ndr10 0 110.0000000p
+.model q48 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M48 ndr10 bd1 0 0 q48 W=10u L=10u
+Cx48 bd1 ndr10 0.13p
+.model q49 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M49 ndr10 br0 0 0 q49 W=10u L=10u
+Cx49 br0 ndr10 0.13p
+.model q50 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M50 ndr10 cn 0 0 q50 W=10u L=10u
+Cx50 cn ndr10 0.13p
+Rload21 supply ndr11 47.0000000k
+Cload21 ndr11 0 110.0000000p
+.model q51 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M51 ndr11 bd1 0 0 q51 W=10u L=10u
+Cx51 bd1 ndr11 0.13p
+.model q52 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M52 ndr11 br1 0 0 q52 W=10u L=10u
+Cx52 br1 ndr11 0.13p
+.model q53 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M53 ndr11 cn 0 0 q53 W=10u L=10u
+Cx53 cn ndr11 0.13p
+Rload22 supply drn00 47.0000000k
+Cload22 drn00 0 110.0000000p
+.model q54 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M54 drn00 br0 0 0 q54 W=10u L=10u
+Cx54 br0 drn00 0.13p
+.model q55 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M55 drn00 bn0 0 0 q55 W=10u L=10u
+Cx55 bn0 drn00 0.13p
+.model q56 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M56 drn00 cd 0 0 q56 W=10u L=10u
+Cx56 cd drn00 0.13p
+Rload23 supply drn01 47.0000000k
+Cload23 drn01 0 110.0000000p
+.model q57 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M57 drn01 br0 0 0 q57 W=10u L=10u
+Cx57 br0 drn01 0.13p
+.model q58 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M58 drn01 bn1 0 0 q58 W=10u L=10u
+Cx58 bn1 drn01 0.13p
+.model q59 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M59 drn01 cd 0 0 q59 W=10u L=10u
+Cx59 cd drn01 0.13p
+Rload24 supply drn10 47.0000000k
+Cload24 drn10 0 110.0000000p
+.model q60 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M60 drn10 br1 0 0 q60 W=10u L=10u
+Cx60 br1 drn10 0.13p
+.model q61 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M61 drn10 bn0 0 0 q61 W=10u L=10u
+Cx61 bn0 drn10 0.13p
+.model q62 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M62 drn10 cd 0 0 q62 W=10u L=10u
+Cx62 cd drn10 0.13p
+Rload25 supply drn11 47.0000000k
+Cload25 drn11 0 110.0000000p
+.model q63 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M63 drn11 br1 0 0 q63 W=10u L=10u
+Cx63 br1 drn11 0.13p
+.model q64 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M64 drn11 bn1 0 0 q64 W=10u L=10u
+Cx64 bn1 drn11 0.13p
+.model q65 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M65 drn11 cd 0 0 q65 W=10u L=10u
+Cx65 cd drn11 0.13p
+Rload26 supply bn0 47.0000000k
+Cload26 bn0 0 110.0000000p
+.model q66 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M66 bn0 n0 0 0 q66 W=10u L=10u
+Cx66 n0 bn0 0.13p
+.model q67 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M67 bn0 nxy00 0 0 q67 W=10u L=10u
+Cx67 nxy00 bn0 0.13p
+.model q68 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M68 bn0 nxy01 0 0 q68 W=10u L=10u
+Cx68 nxy01 bn0 0.13p
+.model q69 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M69 bn0 nxy10 0 0 q69 W=10u L=10u
+Cx69 nxy10 bn0 0.13p
+.model q70 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M70 bn0 ndr00 0 0 q70 W=10u L=10u
+Cx70 ndr00 bn0 0.13p
+.model q71 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M71 bn0 ndr11 0 0 q71 W=10u L=10u
+Cx71 ndr11 bn0 0.13p
+Rload27 supply n0 47.0000000k
+Cload27 n0 0 110.0000000p
+.model q72 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M72 n0 bn0 0 0 q72 W=10u L=10u
+Cx72 bn0 n0 0.13p
+.model q73 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M73 n0 cn 0 0 q73 W=10u L=10u
+Cx73 cn n0 0.13p
+Rload28 supply bn1 47.0000000k
+Cload28 bn1 0 110.0000000p
+.model q74 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M74 bn1 n1 0 0 q74 W=10u L=10u
+Cx74 n1 bn1 0.13p
+.model q75 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M75 bn1 nxy11 0 0 q75 W=10u L=10u
+Cx75 nxy11 bn1 0.13p
+.model q76 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M76 bn1 ndr01 0 0 q76 W=10u L=10u
+Cx76 ndr01 bn1 0.13p
+.model q77 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M77 bn1 ndr10 0 0 q77 W=10u L=10u
+Cx77 ndr10 bn1 0.13p
+Rload29 supply n1 47.0000000k
+Cload29 n1 0 110.0000000p
+.model q78 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M78 n1 bn1 0 0 q78 W=10u L=10u
+Cx78 bn1 n1 0.13p
+.model q79 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M79 n1 cn 0 0 q79 W=10u L=10u
+Cx79 cn n1 0.13p
+Rload30 supply bd0 47.0000000k
+Cload30 bd0 0 110.0000000p
+.model q80 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M80 bd0 d0 0 0 q80 W=10u L=10u
+Cx80 d0 bd0 0.13p
+.model q81 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M81 bd0 dnt00 0 0 q81 W=10u L=10u
+Cx81 dnt00 bd0 0.13p
+.model q82 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M82 bd0 dnt11 0 0 q82 W=10u L=10u
+Cx82 dnt11 bd0 0.13p
+.model q83 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M83 bd0 drn00 0 0 q83 W=10u L=10u
+Cx83 drn00 bd0 0.13p
+.model q84 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M84 bd0 drn11 0 0 q84 W=10u L=10u
+Cx84 drn11 bd0 0.13p
+Rload31 supply d0 47.0000000k
+Cload31 d0 0 110.0000000p
+.model q85 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M85 d0 bd0 0 0 q85 W=10u L=10u
+Cx85 bd0 d0 0.13p
+.model q86 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M86 d0 cd 0 0 q86 W=10u L=10u
+Cx86 cd d0 0.13p
+Rload32 supply bd1 47.0000000k
+Cload32 bd1 0 110.0000000p
+.model q87 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M87 bd1 d1 0 0 q87 W=10u L=10u
+Cx87 d1 bd1 0.13p
+.model q88 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M88 bd1 dnt01 0 0 q88 W=10u L=10u
+Cx88 dnt01 bd1 0.13p
+.model q89 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M89 bd1 dnt10 0 0 q89 W=10u L=10u
+Cx89 dnt10 bd1 0.13p
+.model q90 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M90 bd1 drn01 0 0 q90 W=10u L=10u
+Cx90 drn01 bd1 0.13p
+.model q91 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M91 bd1 drn10 0 0 q91 W=10u L=10u
+Cx91 drn10 bd1 0.13p
+Rload33 supply d1 47.0000000k
+Cload33 d1 0 110.0000000p
+.model q92 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M92 d1 bd1 0 0 q92 W=10u L=10u
+Cx92 bd1 d1 0.13p
+.model q93 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M93 d1 cd 0 0 q93 W=10u L=10u
+Cx93 cd d1 0.13p
+Rload34 supply br0 47.0000000k
+Cload34 br0 0 110.0000000p
+.model q94 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M94 br0 r0 0 0 q94 W=10u L=10u
+Cx94 r0 br0 0.13p
+.model q95 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M95 br0 rnd00 0 0 q95 W=10u L=10u
+Cx95 rnd00 br0 0.13p
+.model q96 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M96 br0 rnd11 0 0 q96 W=10u L=10u
+Cx96 rnd11 br0 0.13p
+Rload35 supply r0 47.0000000k
+Cload35 r0 0 110.0000000p
+.model q97 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M97 r0 br0 0 0 q97 W=10u L=10u
+Cx97 br0 r0 0.13p
+.model q98 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M98 r0 cr 0 0 q98 W=10u L=10u
+Cx98 cr r0 0.13p
+Rload36 supply br1 47.0000000k
+Cload36 br1 0 110.0000000p
+.model q99 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M99 br1 r1 0 0 q99 W=10u L=10u
+Cx99 r1 br1 0.13p
+.model q100 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M100 br1 rnd01 0 0 q100 W=10u L=10u
+Cx100 rnd01 br1 0.13p
+.model q101 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M101 br1 rnd10 0 0 q101 W=10u L=10u
+Cx101 rnd10 br1 0.13p
+Rload37 supply r1 47.0000000k
+Cload37 r1 0 110.0000000p
+.model q102 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M102 r1 br1 0 0 q102 W=10u L=10u
+Cx102 br1 r1 0.13p
+.model q103 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M103 r1 cr 0 0 q103 W=10u L=10u
+Cx103 cr r1 0.13p
+Rload38 supply bq0 47.0000000k
+Cload38 bq0 0 110.0000000p
+.model q104 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M104 bq0 q0 0 0 q104 W=10u L=10u
+Cx104 q0 bq0 0.13p
+Rload39 supply t0 47.0000000k
+Cload39 t0 0 110.0000000p
+.model q105 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M105 t0 wait 0 0 q105 W=10u L=10u
+Cx105 wait t0 0.13p
+.model q106 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M106 t0 bq0 0 0 q106 W=10u L=10u
+Cx106 bq0 t0 0.13p
+Rload40 supply bq1 47.0000000k
+Cload40 bq1 0 110.0000000p
+.model q107 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M107 bq1 q1 0 0 q107 W=10u L=10u
+Cx107 q1 bq1 0.13p
+Rload41 supply t1 47.0000000k
+Cload41 t1 0 110.0000000p
+.model q108 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M108 t1 wait 0 0 q108 W=10u L=10u
+Cx108 wait t1 0.13p
+.model q109 nmos(level=1 vto=1.1000000 kp=1.5000000m lambda=.012 gamma=0)
+M109 t1 bq1 0 0 q109 W=10u L=10u
+Cx109 bq1 t1 0.13p
+Rread0 n0 0 2.2meg
+Rread1 n1 0 2.2meg
+Rread2 d0 0 2.2meg
+Rread3 d1 0 2.2meg
+Rread4 r0 0 2.2meg
+Rread5 r1 0 2.2meg
+.control
+set noaskquit
+set numdgt=12
+set wr_singlescale
+tran 20u 100m 0 40u uic
+wrdata test.dat v(n0) v(n1) v(d0) v(d1) v(r0) v(r1) v(bn0) v(bn1) v(bd0) v(bd1) v(br0) v(br1) v(x0) v(x1) v(y0) v(y1) v(q0) v(q1) v(wait) v(cn) v(cd) v(cr) v(t0) v(t1) v(supply) v(tank)
+quit
+.endc
+.end
