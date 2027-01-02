@@ -1,0 +1,63 @@
+model Local { port [p0,p1,p2,p3] compare = [[0, 1, 0, 0], [1, 0, 1, 0], [0, 1, 0, 1], [0, 0, 1, 0]] }
+a0 = p0
+a1 = p1
+a2 = p2
+b0 = other(p0,p1)
+b1 = p1
+b2 = p2
+as0 = turn(a1,a2)
+bs0 = turn(b1,b2)
+as1 = turn(as0,a1)
+bs1 = turn(bs0,b1)
+as2 = turn(as1,as0)
+bs2 = turn(bs1,bs0)
+as3 = turn(a0,as2)
+bs3 = turn(b0,bs2)
+as4 = turn(as3,a0)
+bs4 = turn(bs3,b0)
+as5 = turn(as4,as1)
+bs5 = turn(bs4,bs1)
+as6 = turn(as5,as4)
+bs6 = turn(bs5,bs4)
+as7 = turn(as5,as6)
+bs7 = turn(bs5,bs6)
+as8 = turn(as3,as7)
+bs8 = turn(bs3,bs7)
+as9 = turn(as8,as3)
+bs9 = turn(bs8,bs3)
+as10 = turn(as5,as9)
+bs10 = turn(bs5,bs9)
+as11 = turn(as10,as5)
+bs11 = turn(bs10,bs5)
+read aHit = [compare(a1,a2),compare(as0,a1),compare(as1,as0),compare(a0,as2),compare(as3,a0),compare(as4,as1),compare(as5,as4),compare(as5,as6),compare(as3,as7),compare(as8,as3),compare(as5,as9),compare(as10,as5)]
+read bHit = [compare(b1,b2),compare(bs0,b1),compare(bs1,bs0),compare(b0,bs2),compare(bs3,b0),compare(bs4,bs1),compare(bs5,bs4),compare(bs5,bs6),compare(bs3,bs7),compare(bs8,bs3),compare(bs5,bs9),compare(bs10,bs5)]
+prove force([0,0,0,0,0,0,0,0,0,0,0,0],0,aHit,1)
+prove force([0,0,0,0,0,0,0,0,0,0,0,0],0,bHit,1)
+read secretPair = [compare(a0,a2),compare(b0,b2)]
+read record0 = [compare(a1,a2),compare(b1,b2)]
+read record1 = [compare(as0,a1),compare(bs0,b1)]
+read record2 = [compare(as1,as0),compare(bs1,bs0)]
+read record3 = [compare(a0,as2),compare(b0,bs2)]
+read record4 = [compare(as3,a0),compare(bs3,b0)]
+read record5 = [compare(as4,as1),compare(bs4,bs1)]
+read record6 = [compare(as5,as4),compare(bs5,bs4)]
+read record7 = [compare(as5,as6),compare(bs5,bs6)]
+read record8 = [compare(as3,as7),compare(bs3,bs7)]
+read record9 = [compare(as8,as3),compare(bs8,bs3)]
+read record10 = [compare(as5,as9),compare(bs5,bs9)]
+read record11 = [compare(as10,as5),compare(bs10,bs5)]
+refute covers([record0,record1,record2,record3,record4,record5,record6,record7,record8,record9,record10,record11],secretPair)
+prove covers([record0,record1,record2,record3,record4,record5,record6,record7,record8,record9,record10,record11,secretPair],secretPair)
+read aGrade0 = [compare(p0,a0),compare(p1,a0),compare(p2,a0),compare(p3,a0),compare(p0,a0),compare(p1,a0),compare(p2,a0),compare(p3,a0),compare(p0,a0),compare(p1,a0),compare(p2,a0),compare(p3,a0),compare(p0,a0),compare(p1,a0),compare(p2,a0),compare(p3,a0),compare(p0,a0),compare(p1,a0),compare(p2,a0),compare(p3,a0),compare(p0,as4),compare(p1,as4),compare(p2,as4),compare(p3,as4),compare(p0,as4),compare(p1,as4),compare(p2,as4),compare(p3,as4),compare(p0,as6),compare(p1,as6),compare(p2,as6),compare(p3,as6),compare(p0,as7),compare(p1,as7),compare(p2,as7),compare(p3,as7),compare(p0,as8),compare(p1,as8),compare(p2,as8),compare(p3,as8),compare(p0,as8),compare(p1,as8),compare(p2,as8),compare(p3,as8),compare(p0,as8),compare(p1,as8),compare(p2,as8),compare(p3,as8),compare(p0,as8),compare(p1,as8),compare(p2,as8),compare(p3,as8)]
+read aGrade1 = [compare(p0,a1),compare(p1,a1),compare(p2,a1),compare(p3,a1),compare(p0,a1),compare(p1,a1),compare(p2,a1),compare(p3,a1),compare(p0,as1),compare(p1,as1),compare(p2,as1),compare(p3,as1),compare(p0,as1),compare(p1,as1),compare(p2,as1),compare(p3,as1),compare(p0,as1),compare(p1,as1),compare(p2,as1),compare(p3,as1),compare(p0,as1),compare(p1,as1),compare(p2,as1),compare(p3,as1),compare(p0,as5),compare(p1,as5),compare(p2,as5),compare(p3,as5),compare(p0,as5),compare(p1,as5),compare(p2,as5),compare(p3,as5),compare(p0,as5),compare(p1,as5),compare(p2,as5),compare(p3,as5),compare(p0,as5),compare(p1,as5),compare(p2,as5),compare(p3,as5),compare(p0,as5),compare(p1,as5),compare(p2,as5),compare(p3,as5),compare(p0,as5),compare(p1,as5),compare(p2,as5),compare(p3,as5),compare(p0,as11),compare(p1,as11),compare(p2,as11),compare(p3,as11)]
+read aGrade2 = [compare(p0,a2),compare(p1,a2),compare(p2,a2),compare(p3,a2),compare(p0,as0),compare(p1,as0),compare(p2,as0),compare(p3,as0),compare(p0,as0),compare(p1,as0),compare(p2,as0),compare(p3,as0),compare(p0,as2),compare(p1,as2),compare(p2,as2),compare(p3,as2),compare(p0,as3),compare(p1,as3),compare(p2,as3),compare(p3,as3),compare(p0,as3),compare(p1,as3),compare(p2,as3),compare(p3,as3),compare(p0,as3),compare(p1,as3),compare(p2,as3),compare(p3,as3),compare(p0,as3),compare(p1,as3),compare(p2,as3),compare(p3,as3),compare(p0,as3),compare(p1,as3),compare(p2,as3),compare(p3,as3),compare(p0,as3),compare(p1,as3),compare(p2,as3),compare(p3,as3),compare(p0,as9),compare(p1,as9),compare(p2,as9),compare(p3,as9),compare(p0,as10),compare(p1,as10),compare(p2,as10),compare(p3,as10),compare(p0,as10),compare(p1,as10),compare(p2,as10),compare(p3,as10)]
+read bGrade0 = [compare(p0,b0),compare(p1,b0),compare(p2,b0),compare(p3,b0),compare(p0,b0),compare(p1,b0),compare(p2,b0),compare(p3,b0),compare(p0,b0),compare(p1,b0),compare(p2,b0),compare(p3,b0),compare(p0,b0),compare(p1,b0),compare(p2,b0),compare(p3,b0),compare(p0,b0),compare(p1,b0),compare(p2,b0),compare(p3,b0),compare(p0,bs4),compare(p1,bs4),compare(p2,bs4),compare(p3,bs4),compare(p0,bs4),compare(p1,bs4),compare(p2,bs4),compare(p3,bs4),compare(p0,bs6),compare(p1,bs6),compare(p2,bs6),compare(p3,bs6),compare(p0,bs7),compare(p1,bs7),compare(p2,bs7),compare(p3,bs7),compare(p0,bs8),compare(p1,bs8),compare(p2,bs8),compare(p3,bs8),compare(p0,bs8),compare(p1,bs8),compare(p2,bs8),compare(p3,bs8),compare(p0,bs8),compare(p1,bs8),compare(p2,bs8),compare(p3,bs8),compare(p0,bs8),compare(p1,bs8),compare(p2,bs8),compare(p3,bs8)]
+read bGrade1 = [compare(p0,b1),compare(p1,b1),compare(p2,b1),compare(p3,b1),compare(p0,b1),compare(p1,b1),compare(p2,b1),compare(p3,b1),compare(p0,bs1),compare(p1,bs1),compare(p2,bs1),compare(p3,bs1),compare(p0,bs1),compare(p1,bs1),compare(p2,bs1),compare(p3,bs1),compare(p0,bs1),compare(p1,bs1),compare(p2,bs1),compare(p3,bs1),compare(p0,bs1),compare(p1,bs1),compare(p2,bs1),compare(p3,bs1),compare(p0,bs5),compare(p1,bs5),compare(p2,bs5),compare(p3,bs5),compare(p0,bs5),compare(p1,bs5),compare(p2,bs5),compare(p3,bs5),compare(p0,bs5),compare(p1,bs5),compare(p2,bs5),compare(p3,bs5),compare(p0,bs5),compare(p1,bs5),compare(p2,bs5),compare(p3,bs5),compare(p0,bs5),compare(p1,bs5),compare(p2,bs5),compare(p3,bs5),compare(p0,bs5),compare(p1,bs5),compare(p2,bs5),compare(p3,bs5),compare(p0,bs11),compare(p1,bs11),compare(p2,bs11),compare(p3,bs11)]
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,other(aGrade1,bGrade1),0)
+read bGrade2 = [compare(p0,b2),compare(p1,b2),compare(p2,b2),compare(p3,b2),compare(p0,bs0),compare(p1,bs0),compare(p2,bs0),compare(p3,bs0),compare(p0,bs0),compare(p1,bs0),compare(p2,bs0),compare(p3,bs0),compare(p0,bs2),compare(p1,bs2),compare(p2,bs2),compare(p3,bs2),compare(p0,bs3),compare(p1,bs3),compare(p2,bs3),compare(p3,bs3),compare(p0,bs3),compare(p1,bs3),compare(p2,bs3),compare(p3,bs3),compare(p0,bs3),compare(p1,bs3),compare(p2,bs3),compare(p3,bs3),compare(p0,bs3),compare(p1,bs3),compare(p2,bs3),compare(p3,bs3),compare(p0,bs3),compare(p1,bs3),compare(p2,bs3),compare(p3,bs3),compare(p0,bs3),compare(p1,bs3),compare(p2,bs3),compare(p3,bs3),compare(p0,bs9),compare(p1,bs9),compare(p2,bs9),compare(p3,bs9),compare(p0,bs10),compare(p1,bs10),compare(p2,bs10),compare(p3,bs10),compare(p0,bs10),compare(p1,bs10),compare(p2,bs10),compare(p3,bs10)]
+read localDelta = [compare(p0,other(a1,b1)),compare(p1,other(a1,b1)),compare(p2,other(a1,b1)),compare(p3,other(a1,b1)),compare(p0,other(a1,b1)),compare(p1,other(a1,b1)),compare(p2,other(a1,b1)),compare(p3,other(a1,b1)),compare(p0,other(a2,b2)),compare(p1,other(a2,b2)),compare(p2,other(a2,b2)),compare(p3,other(a2,b2)),compare(p0,other(as0,bs0)),compare(p1,other(as0,bs0)),compare(p2,other(as0,bs0)),compare(p3,other(as0,bs0)),compare(p0,other(as0,bs0)),compare(p1,other(as0,bs0)),compare(p2,other(as0,bs0)),compare(p3,other(as0,bs0)),compare(p0,other(as0,bs0)),compare(p1,other(as0,bs0)),compare(p2,other(as0,bs0)),compare(p3,other(as0,bs0)),compare(p0,other(a1,b1)),compare(p1,other(a1,b1)),compare(p2,other(a1,b1)),compare(p3,other(a1,b1)),compare(p0,other(as1,bs1)),compare(p1,other(as1,bs1)),compare(p2,other(as1,bs1)),compare(p3,other(as1,bs1)),compare(p0,other(as1,bs1)),compare(p1,other(as1,bs1)),compare(p2,other(as1,bs1)),compare(p3,other(as1,bs1)),compare(p0,other(as1,bs1)),compare(p1,other(as1,bs1)),compare(p2,other(as1,bs1)),compare(p3,other(as1,bs1)),compare(p0,other(as0,bs0)),compare(p1,other(as0,bs0)),compare(p2,other(as0,bs0)),compare(p3,other(as0,bs0)),compare(p0,other(as2,bs2)),compare(p1,other(as2,bs2)),compare(p2,other(as2,bs2)),compare(p3,other(as2,bs2)),compare(p0,other(as4,bs4)),compare(p1,other(as4,bs4)),compare(p2,other(as4,bs4)),compare(p3,other(as4,bs4)),compare(p0,other(as4,bs4)),compare(p1,other(as4,bs4)),compare(p2,other(as4,bs4)),compare(p3,other(as4,bs4)),compare(p0,other(as1,bs1)),compare(p1,other(as1,bs1)),compare(p2,other(as1,bs1)),compare(p3,other(as1,bs1)),compare(p0,other(as5,bs5)),compare(p1,other(as5,bs5)),compare(p2,other(as5,bs5)),compare(p3,other(as5,bs5)),compare(p0,other(as5,bs5)),compare(p1,other(as5,bs5)),compare(p2,other(as5,bs5)),compare(p3,other(as5,bs5)),compare(p0,other(as5,bs5)),compare(p1,other(as5,bs5)),compare(p2,other(as5,bs5)),compare(p3,other(as5,bs5)),compare(p0,other(as4,bs4)),compare(p1,other(as4,bs4)),compare(p2,other(as4,bs4)),compare(p3,other(as4,bs4)),compare(p0,other(as6,bs6)),compare(p1,other(as6,bs6)),compare(p2,other(as6,bs6)),compare(p3,other(as6,bs6)),compare(p0,other(as5,bs5)),compare(p1,other(as5,bs5)),compare(p2,other(as5,bs5)),compare(p3,other(as5,bs5)),compare(p0,other(as5,bs5)),compare(p1,other(as5,bs5)),compare(p2,other(as5,bs5)),compare(p3,other(as5,bs5)),compare(p0,other(as6,bs6)),compare(p1,other(as6,bs6)),compare(p2,other(as6,bs6)),compare(p3,other(as6,bs6)),compare(p0,other(as7,bs7)),compare(p1,other(as7,bs7)),compare(p2,other(as7,bs7)),compare(p3,other(as7,bs7)),compare(p0,other(as5,bs5)),compare(p1,other(as5,bs5)),compare(p2,other(as5,bs5)),compare(p3,other(as5,bs5)),compare(p0,other(as5,bs5)),compare(p1,other(as5,bs5)),compare(p2,other(as5,bs5)),compare(p3,other(as5,bs5)),compare(p0,other(as9,bs9)),compare(p1,other(as9,bs9)),compare(p2,other(as9,bs9)),compare(p3,other(as9,bs9)),compare(p0,other(as10,bs10)),compare(p1,other(as10,bs10)),compare(p2,other(as10,bs10)),compare(p3,other(as10,bs10)),compare(p0,other(as10,bs10)),compare(p1,other(as10,bs10)),compare(p2,other(as10,bs10)),compare(p3,other(as10,bs10)),compare(p0,other(as10,bs10)),compare(p1,other(as10,bs10)),compare(p2,other(as10,bs10)),compare(p3,other(as10,bs10)),compare(p0,other(as5,bs5)),compare(p1,other(as5,bs5)),compare(p2,other(as5,bs5)),compare(p3,other(as5,bs5)),compare(p0,other(as11,bs11)),compare(p1,other(as11,bs11)),compare(p2,other(as11,bs11)),compare(p3,other(as11,bs11))]
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,localDelta,0)
+read oneTurn = [compare(a1,turn(a0,a2)),compare(b1,turn(b0,b2))]
+prove covers([oneTurn],secretPair)
+read returnDelta = [compare(p0,other(a0,as8)),compare(p1,other(a0,as8)),compare(p2,other(a0,as8)),compare(p3,other(a0,as8)),compare(p0,other(a1,as11)),compare(p1,other(a1,as11)),compare(p2,other(a1,as11)),compare(p3,other(a1,as11)),compare(p0,other(a2,as10)),compare(p1,other(a2,as10)),compare(p2,other(a2,as10)),compare(p3,other(a2,as10)),compare(p0,other(b0,bs8)),compare(p1,other(b0,bs8)),compare(p2,other(b0,bs8)),compare(p3,other(b0,bs8)),compare(p0,other(b1,bs11)),compare(p1,other(b1,bs11)),compare(p2,other(b1,bs11)),compare(p3,other(b1,bs11)),compare(p0,other(b2,bs10)),compare(p1,other(b2,bs10)),compare(p2,other(b2,bs10)),compare(p3,other(b2,bs10))]
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,returnDelta,0)
