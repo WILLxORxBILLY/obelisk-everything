@@ -85,10 +85,51 @@ def generate():
   if edge(x,y):
    for h in (U,C,E):assert any(reading(i,x)!=reading(i,y)for i in h)
  print('Native F18 chart',len(H)*256,'readings, each probe menu separates all 7680 hot edges')
+def returns():
+ # No event labels in the response. Compute every change from prefix grades of the witnesses.
+ cases=json.loads(pathlib.Path('evidence/memory.json').read_text())['cases']
+ lines=['model Returns { port [a,b] compare = [[0,1],[1,0]] }','c = other(a,b)','z = other(a,a)']
+ prefixes={}
+ def expr(x,w):
+  if not w:return 'zabc'[x]
+  if (x,tuple(w)) not in prefixes:
+   p=expr(x,w[:-1]);key='u'+str(len(prefixes))
+   lines.append(f"{key} = turn({'zabc'[w[-1]]},{p})")
+   prefixes[x,tuple(w)]=key
+  return prefixes[x,tuple(w)]
+ for x in range(1,4):
+  for j in range(1,5):
+   row=[expr(x,w[:j]) for _,_,w in cases]
+   for p in 'ab':
+    lines+=['read v'+str(x)+p+str(j)+' = '+vec('compare('+p+','+e+')'for e in row)]
+ for x in range(1,4):
+  for j in range(1,5):
+   row=[]
+   for p in 'ab':
+    nm=f'd{x}{p}{j}'
+    lines.append(f'read {nm} = other(v{x}{p}{j},'+vec([int(x!=1+'ab'.index(p))]*13)+')')
+    row.append(nm)
+   def either(u,v):return f'other(other({u},{v}),change({u},{v}))'
+   lines+=['read hit'+str(x)+'s'+str(j)+' = '+either(*row)]
+   if j>1:lines+=['read accum'+str(x)+'s'+str(j)+' = '+either(('hit' if j==2 else 'accum')+str(x)+'s'+str(j-1),'hit'+str(x)+'s'+str(j))]
+ ends=[f'v{x}{p}4'for x in range(1,4)for p in 'ab']
+ motion=[f'accum{x}s4'for x in range(1,4)]
+ labels=vec(range(13))
+ lines+=['refute covers('+vec(ends)+','+labels+')','prove covers('+vec(ends+motion)+','+labels+')']
+ r=verify(save('Returns',lines))['values']
+ def val(n,i):
+  v=r[n];return (v if isinstance(v,list)else v['values'])[i]
+ for i,(g,f,w) in enumerate(cases):
+  for x in range(1,4):
+   assert val(motion[x-1],i)==int(x not in f)
+   assert val(f'v{x}a4',i)*2+val(f'v{x}b4',i)==g[x]
+ print('Native 13 reusable records, 39 ever-moved answers, 39 endpoint grades')
 cert={}
 with tempfile.TemporaryDirectory()as f:
  tmp=pathlib.Path(f)/'run.obl'
  verify(pathlib.Path('native/Frozen.obl'))
+ verify(pathlib.Path('native/Enact.obl'))
  generate()
+ returns()
  print('Native models',len(cert),'reversed judgments',sum(t['reversed']for t in cert.values()))
  pathlib.Path('evidence/native.json').write_text(json.dumps(cert,sort_keys=True,indent=1)+'\n')

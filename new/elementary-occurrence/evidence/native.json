@@ -365,6 +365,60 @@
   "source": "ea06209150d1dac87ccfddd5d450ea1e97aa1bdce1bf4a4c11bac0e92205ad03",
   "values": "08503c86f25ab5288739529506036463adc47f1e0168222c2e50e1b45fe0fd70"
  },
+ "Enact": {
+  "judgments": [
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=0, domain=2)",
+    "head": "force",
+    "index": 0,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      0,
+      1
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=2)",
+    "head": "covers",
+    "index": 1,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 1,
+     "status": "free"
+    },
+    "goal": "force(fibre=1, domain=2)",
+    "head": "force",
+    "index": 2,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "reversed": 3,
+  "source": "4b0861916d851b080dc39f312286ec8ea42c8ee212593351de1f1eadc2f5a8cd",
+  "values": "c14cc70b0a12b0f1b161bdbb5bce048816c7e812c209584bcaa6650e3e04e638"
+ },
  "Frozen": {
   "judgments": [
    {
@@ -607,5 +661,99 @@
   "reversed": 10,
   "source": "090cd4cc6c19c51b67fbbb94b125c9eb85db6fe1cd44052d8db8b4d5c88a0e01",
   "values": "96e49571f9a21f5e455886b516e276daf92f62630cd7f857cd77919cfc85ecc1"
+ },
+ "Returns": {
+  "judgments": [
+   {
+    "evidence": {
+     "answers": [
+      0,
+      4
+     ],
+     "collision": [
+      0,
+      4
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 5
+    },
+    "goal": "covers(domain=13)",
+    "head": "covers",
+    "index": 0,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "attained_classes": 13,
+     "decoder": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       7,
+       7
+      ],
+      [
+       8,
+       8
+      ],
+      [
+       9,
+       9
+      ],
+      [
+       10,
+       10
+      ],
+      [
+       11,
+       11
+      ],
+      [
+       12,
+       12
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=13)",
+    "head": "covers",
+    "index": 1,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "reversed": 2,
+  "source": "30421e746802081becc93c5c30533726f8c8244f4c01bb452de1eacfabf45542",
+  "values": "1dc1279be6e47e8704b922b818fe87d56fed51daea2ada31f7664ede8de9885e"
  }
 }

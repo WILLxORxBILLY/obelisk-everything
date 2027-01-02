@@ -1,0 +1,10 @@
+model EnactTest { case 2 }
+word x = word("X")
+word z = word("Z")
+word t = enact(x,z)
+word s = enact(t,t)
+read minus = [enact(s,"sign"),enact(s,"sign")]
+read realized = [0,1]
+prove force([0,0],0,minus,1)
+refute covers([minus],realized)
+prove force(minus,1,realized,"free")

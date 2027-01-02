@@ -134,4 +134,35 @@ theorem localCriterion
 #print axioms phase
 #print axioms extract
 #print axioms localCriterion
+-- For an arbitrary set of inspected prefix maps there need be no least positive cut.
+-- Concatenation includes the first endpoint. The second record tests the transported input.
+def Still {V : Type} (P : (V → V) → Prop) (v : V) := ∀ f, P f → f v = v
+def Join {V : Type} (P Q : (V → V) → Prop) (g f : V → V) :=
+  P f ∨ ∃ h, Q h ∧ f = h ∘ g
+
+theorem intersection {S : Type} {P Q : (S → S) → Prop} {g : S → S} (last : P g) (x : S) :
+    Still (Join P Q g) x ↔ Still P x ∧ Still Q x := by
+  constructor
+  · intro h
+    have a0 : Still P x := fun f hf => h _ (Or.inl hf)
+    refine ⟨a0, fun j hj => ?_⟩
+    have b0 := h (j ∘ g) (Or.inr ⟨j,hj,rfl⟩)
+    simpa [Function.comp_apply, a0 g last] using b0
+  · rintro ⟨u,v⟩ f (p|⟨h,q,rfl⟩)
+    · exact u f p
+    · simp [Function.comp_apply, u g last, v h q]
+
+theorem noOrOnGroup {G : Type} (e : G) (mul : G → G → G)
+    (inverse : ∀ x, ∃ y, mul x y = e)
+    (seen : G → Bool) (idle : seen e = false)
+    (law : ∀ x y, seen (mul x y) = (seen x || seen y)) (x : G) : seen x = false := by
+  obtain ⟨y,hy⟩ := inverse x
+  have h := law x y
+  rw [hy, idle] at h
+  cases hx : seen x
+  · rfl
+  · simp [hx] at h
+
+#print axioms intersection
+#print axioms noOrOnGroup
 end Occurrence

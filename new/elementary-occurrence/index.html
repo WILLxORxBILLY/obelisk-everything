@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where does a turn begin? · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ebf0eb;color:#163447;font:16px/1.42 system-ui,sans-serif}main{max-width:1290px;margin:auto;padding:22px 25px}header,nav,.tools,footer{display:flex;gap:9px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between}
+small,.tag{color:#116960;font:bold 12px/1.5 monospace;letter-spacing:.08em}h1{font:normal clamp(32px,4.6vw,58px)/1.1 Georgia,serif;margin:8px 0 18px}button,select{cursor:pointer;appearance:auto;color:#18394c;border:1px solid #bccfc8;border-radius:6px;background:white;padding:8px 12px;font-size:14px}button[aria-pressed=true],button:hover{background:#163447;color:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ce642d}input{vertical-align:middle;accent-color:#007669;max-width:135px}nav{margin:8px 0 14px}label{font-size:14px;display:inline-flex;align-items:center;gap:7px}
+article{border-radius:12px;background:#fffefa;border:1px solid #cddbd6;overflow:hidden}.tools{padding:12px 22px;min-height:55px;border-bottom:1px solid #d9e5de;background:#f5f7f2;gap:20px}svg{display:block;width:100%;min-width:760px}#stage{overflow:auto}footer{border-top:1px solid #cddbd6;padding:12px 20px;gap:19px}#caption{max-width:900px;font-size:15px;margin:0}.note{font-size:13px;color:#465b69}a{color:#036963}#save{flex-shrink:0}
+@media(max-width:650px){main{padding:15px 10px}.tools{gap:8px;padding:11px}button{padding:7px}nav{gap:4px}footer{padding:14px}svg{min-width:850px}}
+@media print{@page{size:1250px 885px;margin:0}body{background:white;-webkit-print-color-adjust:exact}main{width:1250px;padding:16px 24px}nav,button,.note,.tools{display:none}article{border:0}h1{font-size:40px;margin-bottom:5px}#stage{overflow:visible}footer{padding:8px 20px}#caption{max-width:1140px;font-size:17px}}
+</style>
+<main><header><small>OBELISK &nbsp; / &nbsp; COMPARISON DYNAMICS</small><small id="ref">AF56E9A0 &nbsp; + &nbsp; ELEMENTARY OCCURRENCE</small></header>
+<h1>Where does a turn begin?</h1><nav id="nav" aria-label="Figures"></nav>
+<article><div class="tools" id="panel"></div><div id="stage" tabindex="0" aria-label="Scrollable mathematical diagram"></div><footer><p id="caption" aria-live="polite"></p><button id="save">Save SVG</button></footer></article>
+<p class="note">Offline lab · Use the controls to vary assumptions. On narrow screens scroll across each diagram. Each plate is a mathematical model. No physical run is inferred.</p></main>
+<script>
+const data={"cad":[[0.5,0,0,107,27,7,0,0,0,1],[0.5,0,13,35,27,7,0,1,0,1],[36.5,0,13,35,27,7,0,1,1,1],[72.5,0,13,35,27,7,0,1,2,1],[0.5,0,26,11,27,7,0,2,0,1],[12.5,0,26,11,27,7,0,2,1,1],[24.5,0,26,11,27,7,0,2,2,1],[36.5,0,26,11,27,7,0,2,3,1],[48.5,0,26,11,27,7,0,2,4,1],[60.5,0,26,11,27,7,0,2,5,1],[72.5,0,26,11,27,7,0,2,6,1],[84.5,0,26,11,27,7,0,2,7,1],[96.5,0,26,11,27,7,0,2,8,1],[0.5,0,39,3,27,7,0,3,0,1],[4.5,0,39,3,27,7,0,3,1,1],[8.5,0,39,3,27,7,0,3,2,1],[12.5,0,39,3,27,7,0,3,3,1],[16.5,0,39,3,27,7,0,3,4,1],[20.5,0,39,3,27,7,0,3,5,1],[24.5,0,39,3,27,7,0,3,6,1],[28.5,0,39,3,27,7,0,3,7,1],[32.5,0,39,3,27,7,0,3,8,1],[36.5,0,39,3,27,7,0,3,9,1],[40.5,0,39,3,27,7,0,3,10,1],[44.5,0,39,3,27,7,0,3,11,1],[48.5,0,39,3,27,7,0,3,12,1],[52.5,0,39,3,27,7,0,3,13,1],[56.5,0,39,3,27,7,0,3,14,1],[60.5,0,39,3,27,7,0,3,15,1],[64.5,0,39,3,27,7,0,3,16,1],[68.5,0,39,3,27,7,0,3,17,1],[72.5,0,39,3,27,7,0,3,18,1],[76.5,0,39,3,27,7,0,3,19,1],[80.5,0,39,3,27,7,0,3,20,1],[84.5,0,39,3,27,7,0,3,21,1],[88.5,0,39,3,27,7,0,3,22,1],[92.5,0,39,3,27,7,0,3,23,1],[96.5,0,39,3,27,7,0,3,24,1],[100.5,0,39,3,27,7,0,3,25,1],[104.5,0,39,3,27,7,0,3,26,1],[0.5,45,0,107,27,7,1,0,0,1],[0.5,45,13,35,27,2,1,1,0,0],[36.5,45,13,35,27,7,1,1,1,1],[72.5,45,13,35,27,2,1,1,2,0],[0.5,45,26,11,27,2,1,2,0,0],[12.5,45,26,11,27,2,1,2,1,0],[24.5,45,26,11,27,2,1,2,2,0],[36.5,45,26,11,27,2,1,2,3,0],[48.5,45,26,11,27,7,1,2,4,1],[60.5,45,26,11,27,2,1,2,5,0],[72.5,45,26,11,27,2,1,2,6,0],[84.5,45,26,11,27,2,1,2,7,0],[96.5,45,26,11,27,2,1,2,8,0],[0.5,45,39,3,27,2,1,3,0,0],[4.5,45,39,3,27,2,1,3,1,0],[8.5,45,39,3,27,2,1,3,2,0],[12.5,45,39,3,27,2,1,3,3,0],[16.5,45,39,3,27,2,1,3,4,0],[20.5,45,39,3,27,2,1,3,5,0],[24.5,45,39,3,27,2,1,3,6,0],[28.5,45,39,3,27,2,1,3,7,0],[32.5,45,39,3,27,2,1,3,8,0],[36.5,45,39,3,27,2,1,3,9,0],[40.5,45,39,3,27,2,1,3,10,0],[44.5,45,39,3,27,2,1,3,11,0],[48.5,45,39,3,27,2,1,3,12,0],[52.5,45,39,3,27,7,1,3,13,1],[56.5,45,39,3,27,2,1,3,14,0],[60.5,45,39,3,27,2,1,3,15,0],[64.5,45,39,3,27,2,1,3,16,0],[68.5,45,39,3,27,2,1,3,17,0],[72.5,45,39,3,27,2,1,3,18,0],[76.5,45,39,3,27,2,1,3,19,0],[80.5,45,39,3,27,2,1,3,20,0],[84.5,45,39,3,27,2,1,3,21,0],[88.5,45,39,3,27,2,1,3,22,0],[92.5,45,39,3,27,2,1,3,23,0],[96.5,45,39,3,27,2,1,3,24,0],[100.5,45,39,3,27,2,1,3,25,0],[104.5,45,39,3,27,2,1,3,26,0]],"memory":{"cases":[[[0,1,2,3],[0,1,2,3],[]],[[0,1,3,2],[0,1],[1]],[[0,3,2,1],[0,2],[2]],[[0,2,1,3],[0,3],[3]],[[0,1,2,3],[0,1],[1,1]],[[0,3,1,2],[0],[1,2]],[[0,2,3,1],[0],[1,3]],[[0,1,2,3],[0,2],[2,2]],[[0,1,2,3],[0,3],[3,3]],[[0,3,2,1],[0],[1,1,2]],[[0,2,1,3],[0],[1,1,3]],[[0,1,3,2],[0],[1,2,2]],[[0,1,2,3],[0],[1,1,2,2]]],"census":[[6,[6,6,1],13,5],[720,[720,720,240,30,1],1711,67],[1451520,[1451520,1451520,483840,69120,4536,126,1],3460663,2825],[47377612800,[47377612800,47377612800,15792537600,2256076800,150405120,4847040,75480,510,1],112959168151,417199]],"charged":[1,120,4900,57330,172167,95130,10795,255,1]},"probes":{"A":[1,2,3,4,5,7,8,10,11,12,13,14,16,17,19,21,22,23,27,29,32,34,35,39,41,42,43,46,48,49,50,53,58,61,62,63,64,68,69,71,73,76,77,78,80,81,83,84,91,92,94,95,97,103,104,110,112,113,114,116,118,119,122,124,128,134,136,138,139,140,141,142,146,148,155,157,160,162,163,167,168,172,173,175,176,177,178,181,184,185,187,188,192,196,197,199,200,202,203,207,208,209,211,212,216,217,218,221,224,226,227,228,229,230,232,238,243,245,250,252],"B":[0,22,41,63,73,95,96,118,134,144,175,185,207,217,230,240,97,119,72,94,40,62,1,23,231,241,206,216,174,184,135,145,146,132,187,173,219,205,242,228,20,2,61,43,93,75,116,98,243,229,218,204,186,172,147,133,117,99,92,74,60,42,21,3,148,130,189,171,221,203,244,226,18,4,59,45,91,77,114,100,245,227,220,202,188,170,149,131,115,101,90,76,58,44,19,5,6,16,47,57,79,89,102,112,128,150,169,191,201,223,224,246,103,113,78,88,46,56,7,17,225,247,200,222,168,190,129,151,104,126,65,87,33,55,8,30,238,248,199,209,167,177,142,152,9,31,32,54,64,86,105,127,143,153,166,176,198,208,239,249,250,236,211,197,179,165,154,140,124,106,85,67,53,35,28,10,155,141,178,164,210,196,251,237,29,11,52,34,84,66,125,107,252,234,213,195,181,163,156,138,122,108,83,69,51,37,26,12,157,139,180,162,212,194,253,235,27,13,50,36,82,68,123,109,110,120,71,81,39,49,14,24,232,254,193,215,161,183,136,158,15,25,38,48,70,80,111,121,137,159,160,182,192,214,233,255],"L":[1,7,8,97],"blind":64,"code":[1,8,4,12,4,12,2,8,8,1,12,4,12,4,8,3,2,10,6,14,6,14,2,10,10,2,14,6,14,6,10,2,1,9,5,13,5,13,1,9,9,1,13,5,13,5,9,1,3,11,7,15,7,15,3,11,11,3,15,7,15,7,11,3,1,9,5,13,5,13,1,9,9,1,13,5,13,5,9,1,3,11,7,15,7,15,3,11,11,3,15,7,15,7,11,3,1,8,4,12,4,12,2,8,8,1,12,4,12,4,8,3,2,10,6,14,6,14,2,10,10,2,14,6,14,6,10,2,2,10,6,14,6,14,2,10,10,2,14,6,14,6,10,2,1,8,4,12,4,12,2,8,8,1,12,4,12,4,8,3,3,11,7,15,7,15,3,11,11,3,15,7,15,7,11,3,1,9,5,13,5,13,1,9,9,1,13,5,13,5,9,1,3,11,7,15,7,15,3,11,11,3,15,7,15,7,11,3,1,9,5,13,5,13,1,9,9,1,13,5,13,5,9,1,2,10,6,14,6,14,2,10,10,2,14,6,14,6,10,2,1,8,4,12,4,12,2,8,8,1,12,4,12,4,8,3],"last":[1,162,32,138,128,34,160,2,146,48,178,16,19,176,50,null],"mon":{"any":[[6,9,96,144],[[7680,[1,2]],[3584,[1,2]],[1536,[1,2]],[512,[2,3]],[0,[]]]],"basis":[[1,2,4,8,16,32,64,128],[[7680,[1,2]],[4096,[2,3]],[2304,[4,35]],[1280,[8,19]],[768,[16,113]],[384,[32,78]],[192,[64,188]],[64,[128,232]],[0,[]]]],"charged":[[1,2,4,8,97,146],[[7680,[1,2]],[4096,[2,3]],[2304,[4,35]],[1280,[8,19]],[768,[16,113]],[256,[16,113]],[0,[]]]]}},"regions":{"finite":[[2,6,203,64,12992],[8,4,15,4096,61440]],"powers":[[1,1],[0,2],[-2,2],[-4,0],[-4,-4],[0,-8],[8,-8],[16,0],[16,16]]},"strict":[{"name":"parent","root":[[46,218,41,14,250,212,221],[96,20,38,36,194,98,182,242]],"sizes":[[1,1],[7,7],[49,48],[343,291],[2401,1470],[16807,4482]],"verified":1680},{"name":"integration","root":[[34,71,41,69,76,11,110],[96,219,57,59,240,171,18,242]],"sizes":[[1,1],[7,7],[49,48],[343,323],[2401,1809],[16807,5696]],"verified":1680}]}, $=id=>document.getElementById(id)
+const names=['Two ports','Refinement','3D regions','Same inspection','Seven-way closure','Monitor cost','Return memory']
+const ink='#173848',teal='#00786d',rust='#b5461d',slate='#526774',sand='#fffefa',pale='#e2f1eb',rose='#fbe7d8',rule='#c6d7d2',blue='#405e99'
+let art='',page=0
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;')
+function txt(x,y,s,size=19,c=ink,w=400,a='start',font='Arial,sans-serif'){art+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-family="'+font+'" fill="'+c+'" font-weight="'+w+'" text-anchor="'+a+'">'+esc(s)+'</text>'}
+const mono=(x,y,s,c=slate,sz=15,a='start')=>txt(x,y,s,sz,c,600,a,'monospace')
+function box(x,y,w,h,c=rule,r=0){art+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+function line(x,y,a,b,c=rule,w=2){art+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function dot(x,y,r,c){art+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function title(a,b){mono(27,31,'0'+(page+1)+'   /   '+names[page].toUpperCase(),teal);txt(26,77,a,36,ink,400,'start','Georgia,serif');txt(28,110,b,19,slate);line(27,135,1172,135)}
+function banner(a,b){box(26,546,1148,73,ink,8);mono(45,575,a,'#89e6cf',16);txt(45,603,b,19,'white')}
+function range(id,l,min,max,val){return '<label>'+l+' <input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+val+'"><output id="'+id+'out">'+val+'</output></label>'}
+function menu(id,l,list){return '<label>'+l+' <select id="'+id+'">'+list.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')+'</select></label>'}
+const get=id=>Number($(id).value)
+function go(p){
+ page=p
+ $('nav').innerHTML=names.map((n,i)=>'<button aria-pressed="'+(p===i)+'" onclick="go('+i+')">'+(i+1)+' &nbsp;'+n+'</button>').join('')
+ $('panel').innerHTML=[
+ menu('access','Retained evidence',['Static structure','Add realized incidence']),
+ menu('lift','Observation',['Full grade map','Literal signed product'])+range('depth','Depth',0,6,3)+menu('split','Children',['Use matching split','Always three','Always two']),
+ range('angle','Rotation',-50,50,25)+range('height','Elevation',13,58,26)+range('levels','Max depth',0,3,3),
+ range('look','Inspected depth',0,4,2)+range('beyond','Additional levels',0,5,3)+menu('arity','Copies',['Three','Nine']),
+ menu('order','Sign order',['Parent','Integration 31'])+range('level','Depth',1,5,2)+range('step','Root cut',0,7,4),
+ menu('mode','Probe menu',['Any grades','Charged','Elementary'])+range('count','Probes',0,4,3),
+ range('row','Record',0,12,4)+menu('input','Grade',['a','b','c'])
+ ][p]
+ $('panel').oninput=e=>{if(e.target.id==='mode'){$('count').max=probes()[0].length;$('count').value=probes()[0].length-1}draw()}
+ draw();$('stage').scrollLeft=0
+}
+function draw(){
+ document.querySelectorAll('input').forEach(i=>$(i.id+'out').value=i.value)
+ art='';box(0,0,1200,638,sand)
+ let note=[plane,refine,cad,look,tree,monitor,memory][page]()
+ $('stage').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+names[page]+'" viewBox="0 0 1200 638"><title>'+names[page]+'</title><desc>'+esc(note)+'</desc>'+art+'</svg>'
+ $('caption').innerText=note
+}
+function plane(){
+ let on=get('access')
+ title('A positive pair fixes a response','Both models contain the same comparison table and every potential turn. Only the realized incidence differs.')
+ mono(32,174,'COMPARISON   /   D');mono(270,174,'ACTION   /   Tₐ');line(549,158,549,514)
+ for(let i=0;i<2;i++){
+  mono(105+i*65,215,'ab'[i],ink,20,'middle');mono(48,260+i*65,'ab'[i],ink,20)
+  for(let j=0;j<2;j++){box(74+65*j,225+65*i,62,62,i!==j?teal:pale,5);txt(105+65*j,265+65*i,i^j,26,i===j?ink:'white',600,'middle')}
+ }
+ for(let i=0;i<4;i++){
+  let v=['0','a','b','a + b']
+  box(267,198+63*i,239,53,i<2?'#eff2ee':pale,6)
+  txt(326,232+63*i,v[i],22,ink,500,'middle');txt(383,232+63*i,'→',21,slate)
+  txt(449,232+63*i,v[[0,1,3,2][i]],22,i<2?ink:teal,600,'middle')
+ }
+ txt(32,456,'The two rows generate',19);txt(32,481,'four profiles.',19)
+ mono(577,174,'F16   /   POSSIBLE COMPLETIONS')
+ ;['Frozen','All positive pairs'].forEach((a,i)=>{
+  let y=197+i*130
+  box(577,y,594,112,i?rose:pale,9)
+  txt(597,y+38,a,25,ink,600);txt(597,y+75,'D(a,b) = 1     •     Tₐ(b) = a + b',19)
+  mono(1144,y+37,on?'ISSUANCE READ':'SAME RECORD',i?rust:teal,14,'end')
+  txt(1144,y+78,i?'E exists':'E empty',24,i?rust:teal,600,'end')
+ })
+ txt(586,497,on?'One extra bit now distinguishes the rows.':'Both truth values remain in one fibre.',22,ink)
+ banner(on?'TARGET RESOLVED   /   GIVEN INCIDENCE':'OCCURRENCE FREE   /   CONDITIONAL ANSWER FORCED',on?'The flag was supplied. The algebra cannot acquire it by computing the static answer again.':'Running a checker establishes what the formula returns under a requested evaluation.')
+ return 'Minimal native model. Two original items are necessary for a positive pair. The .obl fixture asks whether the static answers determine realization. Toggle the extra premise to see the distinction.'
+}
+function refine(){
+ let m=get('lift')?8:2,d=get('depth'),s=[m+1,3,2][get('split')],k=s**d,ok=s%m===1
+ title('One visible effect at every resolution','Each cell carries the same proposed effect. A valid refinement must preserve the entire product of its parent.')
+ for(let i=0;i<=d;i++){
+  let y=171+i*51,n=s**i
+  mono(31,y+19,'d '+i,ink,16)
+  for(let j=0;j<Math.min(n,126);j++){let w=677/Math.min(n,126);box(99+j*w,y,Math.max(2,w-2),27,i&&!ok?rust:teal,1)}
+  mono(887,y+20,n.toLocaleString('en-US'),ink,17,'end')
+  mono(929,y+20,(m===2?'T':'R')+' ^ '+(n%m)+'    '+(n%m===1?'same':'changed'),n%m===1?teal:rust,17)
+ }
+ txt(31,530,'Bar density capped at 126 cells. Counts and powers are exact.',16,slate)
+ banner(ok?'CONSISTENT   /   '+s+' COPIES PER PARENT':'FAILED REFINEMENT   /   '+s+' COPIES PER PARENT',ok?'Every nonempty region contains disjoint active parts at arbitrarily fine depth.':'A finer description already changes the product one level down, even if a later level restores it.')
+ return 'Grade turns have order two. The declared signed lift has order eight. For an order m action the smallest identical-copy split uses m + 1 children. Try three children with the signed product.'
+}
+function cad(){
+ let angle=get('angle')*Math.PI/180,e=get('height')*Math.PI/180,d=get('levels')
+ title('One total turn, two distributions of activity','The STEP model shows nested regions. Width encodes inclusion. Tall slabs carry a turn and short slabs carry identity.')
+ let sx=Math.cos(angle),sy=Math.sin(angle),se=Math.sin(e),ce=Math.cos(e)
+ for(let m of [0,1]){
+  const cx=300+600*m
+  mono(cx,168,m?'ONE SELECTED ADDRESS':'EVERY CYLINDER ACTIVE',m?rust:teal,17,'middle')
+  let faces=[]
+  for(let [x,y,z,w,b,h,mode,lev,j,act] of data.cad){
+   if(m!==mode||lev>d)continue
+   let pts=[]
+   for(let i=0;i<8;i++){
+    let u=x+(i&1?w:0)-54,v=y-45*m+(i&2?b:0)-13.5,t=z+(i&4?h:0)-23
+    let r=u*sx-v*sy,f=u*sy+v*sx
+    pts.push([cx+3.0*r,339+3.0*(se*f-ce*t),ce*f+se*t])
+   }
+   let colors=act?(m?['#eda679','#be582b','#914126']:['#62cbb5','#087c72','#075c5d']):['#e7ebe6','#a9bcb9','#879c9b']
+   let groups=[[4,5,7,6],[2,3,7,6],sy>=0?[1,3,7,5]:[0,2,6,4]]
+   groups.forEach((f,i)=>faces.push([f.reduce((s,j)=>s+pts[j][2],0)/4,colors[i],f.map(j=>pts[j].slice(0,2).join(',')).join(' ')]))
+  }
+  for(let [z,c,p] of faces.sort((a,b)=>a[0]-b[0]))art+='<polygon points="'+p+'" fill="'+c+'" stroke="#264451" stroke-width=".65"/>'
+  txt(cx,525,'Active at depth '+d+'     '+(m?1:3**d)+' / '+3**d,21,m?rust:teal,600,'middle')
+ }
+ banner('80 VALID SOLIDS   /   ORDER-FREE MODEL','The selected address localizes one contribution. No containing cylinder is the smallest.')
+ return 'Rotate or peel back the four levels. Each split is a description of available regions. The vertical axis displays refinement depth. Dimensions are illustrative and carry no spacetime claim.'
+}
+function look(){
+ let d=get('look'),r=get('beyond'),s=get('arity')?9:3,k=s**d
+ title('An exact match through the last inspection','Concentrate one contribution inside every observed cell. The two constructions agree on all unions tested so far.')
+ let n=d+r,max=n*Math.log10(s)||1
+ for(let j=0;j<=4;j++){let y=476-270*j/4;line(93,y,1110,y,rule,1);mono(81,y+4,(max*j/4).toFixed(1),slate,14,'end')}
+ let px=i=>100+995*i/Math.max(n,1),py=i=>476-270*i*Math.log10(s)/max
+ box(96,189,px(d)-94,287,'#e4efea')
+ mono(98,173,'LOG₁₀ ACTIVE CELLS');mono(1100,173,'LAST OBSERVATION   d = '+d,ink,16,'end')
+ for(let i=0;i<=n;i++){
+  if(i){line(px(i-1),py(i-1),px(i),py(i),teal,5);line(px(i-1),py(Math.min(d,i-1)),px(i),py(Math.min(d,i)),rust,2.5)}
+  dot(px(i),py(i),7,teal);dot(px(i),py(Math.min(i,d)),4.2,rust)
+  mono(px(i),502,i,ink,15,'middle')
+ }
+ line(px(d),187,px(d),483,blue,2)
+ mono(95,529,'DEPTH');mono(412,529,'ALL CELLS   '+(s**n).toLocaleString('en-US'),teal,17)
+ mono(815,529,'POINT SUPPORT   '+k.toLocaleString('en-US'),rust,17)
+ banner('FINITE INSPECTION   /   '+k.toLocaleString('en-US')+' ACTIVE CELLS OBSERVED','A finite list of questions leaves open whether further subdivision will expose more activity.')
+ return 'Move the inspection depth and the number of uninspected levels. The two models have the same aggregate at the root and at every observed cell. The green curve continues to grow after the last inspection.'
+}
+function tree(){
+ let r=data.strict[get('order')],d=get('level'),j=get('step'),[w,x]=r.root
+ title('Replace every proposed elementary turn','Seven distinct charged actors produce the exact signed action of 32. Each child is again eligible for replacement.')
+ mono(32,174,'PARENT   /   32  FROM  96  TO  242');mono(1162,174,'SECTION   /   '+r.name.toUpperCase(),teal,16,'end')
+ for(let i=0;i<8;i++){
+  let xx=76+i*149
+  if(i<7){line(xx,274,xx+149,274,rule,5);box(xx+42,191,66,39,teal,5);mono(xx+75,217,w[i],'white',19,'middle');line(xx+75,230,xx+75,263,teal,2)}
+  dot(xx,274,33,i===j?rust:ink);mono(xx,281,x[i],'white',20,'middle');mono(xx,332,'cut '+i,i===j?rust:slate,14,'middle')
+ }
+ box(29,358,1141,165,pale,10)
+ mono(50,391,'REWRITTEN TO DEPTH '+d,teal)
+ for(let [k,v,label]of [[0,r.sizes[d][0].toLocaleString('en-US'),'positive gaps'],[1,r.sizes[d][1].toLocaleString('en-US'),'distinct actor / input pairs'],[2,j*7**(d-1),'index of retained cut '+j]]){
+  let xx=50+380*k
+  txt(xx,456,v,48,k===2?rust:ink,500);txt(xx,498,label,19,slate)
+ }
+ banner('ALL 15,360 POSITIVE PAIRS   /   CLOSED UNDER REFINEMENT','Case '+x[j]+' survives at cut '+(j*7**(d-1))+' of '+7**d+'. The root effect and every older product are preserved.')
+ return 'Select either ordered sign convention, a depth and an original cut. The two tables are compiled separately. Every hit has a valid replacement. No physical playback is assumed.'
+}
+function probes(){return data.probes.mon[['any','charged','basis'][get('mode')]]}
+function monitor(){
+ let [L,F]=probes(),n=get('count'),[miss,edge]=F[n],p=data.probes
+ title('Which samples can expose every positive change?','A fixed record must separate the two endpoints of each of the 7,680 allowed edges. All probe grades are explicit.')
+ mono(33,178,'PROBES ADMITTED IN THE SELECTED ORDER')
+ for(let j=0;j<L.length;j++){
+  let x=35+82*j
+  box(x,202,72,51,j<n?teal:pale,6);mono(x+36,235,L[j],j<n?'white':slate,21,'middle')
+ }
+ mono(33,303,'EDGES STILL INVISIBLE')
+ let step=610/F.length
+ for(let j=0;j<F.length;j++){
+  let x=36+step*j,h=148*F[j][0]/7680
+  box(x,480-h,step-10,Math.max(3,h),j===n?rust:'#95b3ba',2)
+  mono(x+(step-10)/2,468-h,F[j][0],j===n?rust:slate,15,'middle')
+  mono(x+(step-10)/2,507,j,ink,15,'middle')
+ }
+ box(699,163,473,361,miss?rose:pale,9)
+ mono(729,198,miss?'FIRST MISSED EDGE':'SEPARATING RECORD',miss?rust:teal,16)
+ txt(729,258,miss?edge.join('   →   '):'All edges visible',38,ink,500)
+ if(miss){
+  let bits=x=>L.slice(0,n).map(y=>((p.B[x]&y).toString(2).split('1').length-1)%2).join('')||'empty'
+  mono(730,304,'ACTOR  '+(edge[0]^edge[1]),ink,19)
+  edge.forEach((x,j)=>mono(730,352+j*36,'grade '+String(x).padStart(3)+'   '+bits(x),rust,19))
+  txt(730,465,'An entire refinement can be invisible.',20,ink)
+ }else{
+  txt(730,316,'A finite uniform switch bound would',20);txt(730,347,'now transfer to the full grade record.',20);txt(730,429,'The bound itself requires evidence.',20,teal,600)
+ }
+ banner('UNRESTRICTED   4     /     CHARGED   6     /     ELEMENTARY   8','These minima hold even for adaptive binary probes over all grades. A charged recipient promise lowers 6 to 5.')
+ return 'The horizontal axis counts probes. The bars show exact missed edges for each prefix of this particular menu. The lower bounds for all competing strategies are proved separately.'
+}
+function memory(){
+ let which=get('row'),who=get('input')+1,bank=data.memory.cases
+ let [g,F,w]=bank[which],state=who,states=[who]
+ for(let h of w){if(state!==h)state^=h;states.push(state)}
+ let sym=['0','a','b','c']
+ title('Identity can hide movement','Each column is one reusable record on the four-grade plane. Teal squares mark inputs fixed at every supplied cut.')
+ for(let i=0;i<13;i++){
+  let [map,f,word]=bank[i],x=142+78*i,sel=i===which,id=map.every((v,j)=>v===j)
+  if(sel)box(x-6,146,77,220,ink,8)
+  mono(x+33,173,'#'+i,sel?'white':slate,15,'middle')
+  mono(x+33,197,id?'I':map.slice(1).map(z=>sym[z]).join(''),sel?'white':blue,17,'middle')
+  for(let j=1;j<4;j++){
+   let still=f.includes(j)
+   box(x,207+47*(j-1),65,42,still?teal:rose,3)
+   mono(x+32.5,234+47*(j-1),still?'fixed':'moved',still?'white':rust,15,'middle')
+  }
+ }
+ for(let j=1;j<4;j++)mono(31,235+(j-1)*47,'input '+sym[j],who===j?teal:ink,17)
+ mono(31,196,'end map',slate,16);line(27,380,1174,380)
+ mono(31,414,'INPUT '+sym[who]+'    /    EXAMPLE FOR RECORD '+which,teal,17)
+ txt(31,456,'Actor list    '+(w.map(k=>sym[k]).join('   ·   ')||'empty'),23)
+ txt(31,502,'Cut values    '+states.map(k=>sym[k]).join('   →   '),24,ink,600)
+ txt(623,419,'Final grade     '+sym[state],22)
+ txt(623,459,'Ever moved     '+(F.includes(who)?'no':'yes'),22,F.includes(who)?teal:rust,600)
+ txt(623,501,'Same net map     '+bank.filter(v=>v[0].join()==g.join()).length+' records',20,slate)
+ banner('6 NET MAPS   /   13 REUSABLE RECORDS   /   4 BITS','I denotes identity. Other column headings give the three images of a, b and c in order. Zero stays fixed.')
+ return 'Each record keeps the net map and the subspace fixed at every inspected cut. Change the input or record number. Records 0, 4, 7, 9 and 12 all end at identity and answer different movement questions.'
+}
+$('save').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([document.querySelector('svg').outerHTML],{type:'image/svg+xml'}));a.href=url;a.download='Obelisk-'+(page+1)+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+go(0)
+</script></html>
