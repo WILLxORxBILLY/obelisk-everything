@@ -44,6 +44,7 @@ def native():
         counts[op] = counts.get(op,0)+1
         return name
     stats={}
+    exported={}
     bank={}
     for point in it.permutations(range(8),3):
         bank.setdefault(inc([1<<i for i in point]),(list(point),''))
@@ -66,13 +67,20 @@ def native():
             for a in initial:turn(a)
             old=g
             assert inc(g)==xyz
+            exports=[]
+            if len(word)==10:
+                t=emit('compare',f'[{names[1]}],[{names[2]}]',xyz[2])
+                exports.append(emit('other','1,'+t,1-xyz[2]))
+                exported[''.join(map(str,xyz))]=exports
             for a in word:
                 turn(a)
                 code=apply(code,'ABD'.index(a))
                 assert bits(*inc(g))==code
                 t=emit('compare',f'[{names[1]}],[{names[2]}]',inc(g)[2])
                 reply=emit('other','1,'+t,code>>3)
-                if a=='D':claims.append((reply,code>>3))
+                if a=='D':
+                    claims.append((reply,code>>3))
+                    if len(exports)<4:exports.append(reply)
             assert inc(g)==xyz
             if g!=old:changed.append([''.join(map(str,xyz)),old[:3],g[:3]])
         assert bool(changed)==(len(word)==8)
@@ -103,5 +111,6 @@ def native():
     finally:
         path.write_text(src)
     return dict(**payload['input'],operations=counts,values=len(expected),judgments=len(claims)+1,
-                false_proof_rejected=True,changed=stats)
+                false_proof_rejected=True,changed=stats,
+                panels={key:[r['values'][t] for t in ts] for key,ts in exported.items()})
 if __name__=='__main__':print(json.dumps(native(),indent=2))
