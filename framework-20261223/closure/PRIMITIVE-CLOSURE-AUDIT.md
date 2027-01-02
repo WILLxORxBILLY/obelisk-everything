@@ -1367,4 +1367,12 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
     (438). And the least start with a record or an asking is E6 twice over (run 94 by sides, 438 by trees), the least start in
     which every charged meaning is a reader (section 19). When 402 is corrected in place, section 19's quote of it will be
     checked against the new text.
+- *Finster, why four (reported Jan 2, 04:05 UTC; files with Billy, not pushed, not merged and not rechecked here).* Take m
+  things, each two other to each other, and demand that whatever has been told together at a place, one of them can still be
+  told with it: for m ≥ 2 that holds exactly for m = 3 and 5, so the ways from a thing are m − 1 = 2 or 4, and with run 87's "no
+  law of lengths in two directions", 4 (Lean `Ways.three_or_five`, `two_or_four`, `four_ways`; .obl 14 judgments, as reported).
+  On states, m anticommuting Hermitian involutions that tell equally much of every state give (m, N) = (3, 2) or (5, 4)
+  (`States.three_or_five`). Finster's own attack points: with made meanings only six ways also pass, repaired by reading a sum of
+  four ways as a difference of two made things; whether the demand is forced or supplied; m − 1 as the number of directions; and a
+  conflict with Ellis's "small news stays small". Passed to Lincoln, Ellis and Pusey.
 
