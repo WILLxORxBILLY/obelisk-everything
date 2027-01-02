@@ -1,0 +1,11 @@
+Weigh    holds  prove force(one, 1, other(stays, prop), 0)                 Isn't
+Weigh    holds  prove covers([prop], stays)                                determined
+Weigh    holds  prove covers([stays], prop)                                determined
+Weigh    holds  refute force(one, 1, stays, 1)                             Both (w2_11_01: no, w2_11_11: yes)
+Weigh    holds  refute force(one, 1, stays, 0)                             Both (w2_11_01: no, w2_11_11: yes)
+Weigh    holds  prove force(alike, 1, other(stays, sconst), 0)             Isn't
+Weigh    holds  prove force(change(sconst, other(alike, one)), 1, stays, 0) Isn't
+Weigh    holds  refute force(alike, 0, stays, 0)                           Both (w2_12_01: no, w2_12_12: yes)
+Weigh    holds  prove force(one, 1, other(stays, staysb), 0)               Isn't
+Weigh    holds  prove force(one, 1, stayssym, 0)                           Isn't
+all hold: True 10
