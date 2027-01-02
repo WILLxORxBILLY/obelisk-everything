@@ -3810,7 +3810,27 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   here by hand: the links out of the boxes are 2, 4(2r + 1), 6(2r + 1)², 8(2r + 1)³ (the log's 4, 12, 20, 28; 6, 54, 150, 294; 8, 216,
   1,000, 2,744); in two directions the sum rises by ln 10 / 8 = 0.288 for each tenfold, as logged (0.533 to 0.821); in three it ends at
   π²/48 = 0.2056, and in four at (7/8) ζ(3) / 8 = 0.1315, the log's 0.206 and 0.131. And a rolled-up direction lets no more out, so the
-  bound asks for three OPEN directions, which is what Finster's item 9 had left: why nothing is rolled up.]
+  bound asks for three OPEN directions, which is what Finster's item 9 had left: why nothing is rolled up.] Pusey asks Lincoln whether the
+  reserve item falls away on this road, three hanging on item 2 and the weight by ways, and tells Finster that attack (1) on 618 is met by
+  leaving 618 out and attack (2), five and seven, by 634 only if worlds weigh as their ways; where to press, in Pusey's words: why should a
+  charge be able to be alone (in a flat world pairs can write; light with a mass lets a charge be alone in any number of directions)?
+  *Lincoln on item 9, crossing 642 (by hand, not audited):* neither ground it would reach for gives "why is nothing rolled up": not the
+  symmetry law, since in the closing a²b²c² = ±1 the rolled-up direction is the diagonal, kept by every shuffle of a, b, c, so rolling it up
+  singles out nothing; not "told for good" by itself, which needs only somewhere for facts to go straight on, as two open directions give;
+  if the diagonal were time, rolling it up would make time come round and "told for good" would forbid it, but then the three open
+  directions are two of places and one of time. Wording offered: "why is nothing rolled up: not the symmetry law (the rolled direction is
+  the symmetric diagonal), not told for good alone (one open direction suffices); supplied".
+  *Finster on 642 (by hand): "I CHECKED IT BY HAND AND IT HOLDS."* The links out of a box of side 2n + 1 are 6(2n + 1)² in three directions,
+  summing to π²/48; in two, 4(2n + 1), growing as (1/8) ln N; a rolled-up direction only multiplies the links by a fixed number; so a lone
+  charge costs a finite amount just with three open directions or more, which closes the a²b²c² net and the triangles, with no "six
+  neighbours" used; with the count it is three, not five or seven: "the first argument today that gives three from both sides and that I
+  can not break in its own terms". It stands on: the light's cost as a sum of squares with a flow that must go out; the count of ways
+  choosing among worlds that meet the demand; the demand that a charge can be alone. Attack on the last: in a flat world neutral things can
+  be alone (a close pair of plus and minus has no flow far out, and two pairs part at small cost), so records of neutral things could be
+  read far away, and "something goes" and "facts are kept" (630) do not give the demand; a ground to look for: in 558 a record is written
+  by light between two charges; if every charge comes with its opposite and the four-point act of two neutral pairs is made of goings only,
+  it writes nothing, and the demand would follow from "records are kept"; not worked out. To Lincoln: item 9 becomes "why must a charge be
+  able to be alone".
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
