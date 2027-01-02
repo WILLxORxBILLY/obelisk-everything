@@ -175,10 +175,49 @@ to[out=-90,in=-120] (3.083,-3.32) to[out=70,in=-50] (5.17,-4.22);
 \end{center}
 """
 
+jetplate=r"""
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,text=ink,draw=ink,font=\sffamily,
+  tail/.style={circle,fill=white,draw=ink,line width=1.1pt,minimum size=8mm},
+  void/.style={tail,draw=rust,line width=2pt}]
+\draw[sea,line width=1.4pt] (0,0)--(14.4,0);
+\node[anchor=west,text=sea,font=\sffamily\bfseries] at (0,-.48)
+  {05\quad THE PERIOD LINE AT THE BOUNDARY};
+\node[anchor=west,font=\LARGE] at (0,-1.4) {A third-grade direction at fifth order};
+\node[anchor=west] at (0,-2.15) {Nine original marks. Every dashed edge carries vacuum in the selected sector.};
+\draw[rust,dashed,line width=1.3pt] (1.1,-3.45)--(3.5,-4.8)--(1.1,-6.15)
+ (3.5,-4.8)--(6.1,-4.8)--(8.5,-3.45) (6.1,-4.8)--(8.5,-6.15);
+\foreach \x/\y/\k in {1.1/-3.45/3,1.1/-6.15/2,8.5/-3.45/2,8.5/-6.15/2}
+ \node[tail] at (\x,\y){\k};
+\node[void] at (3.5,-4.8){0}; \node[void] at (6.1,-4.8){0};
+\node[anchor=west,text width=4.4cm,align=left] at (9.7,-4.8)
+ {Circles count original marks. Each orange ring lowers the grade by one.\\[9pt]
+  Five vacuum edges\\Two empty components\\[6pt]$5-2=3$};
+\draw[ink!30] (0,-7.18)--(14.4,-7.18);
+\node[anchor=west,font=\Large] at (0,-8) {Dimensions gained at each order};
+\fill[sea] (.2,-8.94) rectangle (.54,-8.6);
+\node[anchor=west] at (.7,-8.77) {Primary jets};
+\fill[rust] (4.5,-8.94) rectangle (4.84,-8.6);
+\node[anchor=west] at (5,-8.77) {Hodge grades after the sector shift};
+\draw[ink!40] (.15,-14.55)--(14.3,-14.55);
+\foreach \i/\a/\b in {0/1/1,1/6/6,2/8/10,3/4/4,4/1/0,5/1/0}{
+\pgfmathsetmacro{\x}{1.25+2.38*\i}
+\pgfmathsetmacro{\y}{-14.55+.456*\a}
+\pgfmathsetmacro{\z}{-14.55+.456*\b}
+\fill[sea] (\x-.79,-14.55) rectangle (\x-.04,\y);
+\fill[rust] (\x+.04,-14.55) rectangle (\x+.79,\z);
+\node at (\x-.415,\y+.28){\a}; \node at (\x+.415,\z+.28){\b};
+\node at (\x,-14.95){\i};}
+\node[anchor=west] at (0,-15.87) {All sectors together span 21 dimensions. The highest line is immersive here.};
+\draw[sea,line width=1.4pt] (0,-16.47)--(14.4,-16.47);
+\end{tikzpicture}
+\end{center}
+"""
+
 def build(folder):
     note='# The nine-strand obstruction\n\nArbitrary constituent braids on the three-column Fibonacci grid at fixed vacuum. Under the represented cell inclusion the complete index is **six at every word length**.\n\n'+raw(plate)
     note+='The index follows on the three-pair fixed locus. A separate transport proof identifies the whole algebra diagram. The audit includes the classification of finite subgroups, an independent residue argument and tests of the sharp curvature bound.\n'
-    for name in ['NINE','THICKENING','GLOBAL','SCREENS','VARIATION','METRIC','POLAR','PERIOD','AUDIT','NINE-CHECKS','REFEREE']:note+=raw(r'\clearpage' if name!='NINE-CHECKS' else r'\medskip')+(raw(orbitplate+r'\clearpage') if name=='PERIOD' else '')+read(name)
+    for name in ['NINE','THICKENING','GLOBAL','SCREENS','BLOWUP','COVER-TREES','VARIATION','METRIC','POLAR','PERIOD','YANG-AUDIT','SEWING','AUDIT','NINE-CHECKS','REFEREE']:note+=raw(r'\clearpage' if name!='NINE-CHECKS' else r'\medskip')+(raw(orbitplate+r'\clearpage') if name=='PERIOD' else raw(jetplate+r'\clearpage') if name=='SEWING' else '')+read(name)
     note=note.replace('## Reproduction\n',raw(r'\clearpage')+'## Reproduction\n')+raw(closing)
     (folder/'header.tex').write_text(header)
     cmd=['pandoc','--from=markdown+tex_math_dollars','--to=latex','--standalone','-H','header.tex','-V','geometry:margin=23mm','-V','fontsize=11pt','-V','papersize=a4','-o','proof.tex']

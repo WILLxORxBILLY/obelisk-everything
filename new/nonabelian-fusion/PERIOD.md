@@ -2,7 +2,7 @@
 
 **Theorem R.** Use the conjugate Fibonacci system of O, with the flat marking lift and the stated identification of pure motions in a comb frame. At any arity $n=d+3\ge4$, a polarized variation of the oriented type in O is determined by its highest line. On a dense open all its filtration spaces are the successive osculating spaces of this line. Conversely the line test below suffices for existence. Every such equivariant line has Zariski dense image in projective space, even using just the first $n-2$ adjacent crossing squares. At nine points the polynomial germ below passes the local polarization and transversality tests but fails continuation under just the square of the third crossing.
 
-This is a paper theorem with formal components. It supplies a reduction of global existence, not a construction of the required global period line. Here Zariski density concerns polynomial equations. It implies neither analytic density nor any exact gate.
+This is a paper theorem with formal components. The subsequent [Theorem S](YANG-AUDIT.md) constructs the required line, and [T](SEWING.md) recovers the filtration even where raw jets lose rank. Here Zariski density concerns polynomial equations. It implies neither analytic density nor any exact gate.
 
 ## 1. Recovering the filtration
 

@@ -1,0 +1,43 @@
+model Primary {
+ port [A,B,C,D,E,F,G,H]
+ compare = [[0,1,0,0,0,0,0,0],[1,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0],[0,0,1,0,0,0,0,0],[0,0,0,0,0,1,0,0],[0,0,0,0,1,0,0,0],[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,1,0]]
+}
+base = other(B,other(D,other(F,H)))
+m0 = base
+m1 = other(base,G)
+m2 = other(base,E)
+m3 = other(base,other(E,G))
+m4 = other(base,C)
+m5 = other(base,other(C,G))
+m6 = other(base,other(C,E))
+m7 = other(base,other(C,other(E,G)))
+m8 = other(base,A)
+m9 = other(base,other(A,G))
+m10 = other(base,other(A,E))
+m11 = other(base,other(A,other(E,G)))
+m12 = other(base,other(A,C))
+m13 = other(base,other(A,other(C,G)))
+m14 = other(base,other(A,other(C,E)))
+m15 = other(base,other(A,other(C,other(E,G))))
+case cuts = [m0,m1,m2,m3,m4,m5,m6,m7,m8,m9,m10,m11,m12,m13,m14,m15]
+read r = compare(B,cuts)
+read s = compare(D,cuts)
+read t = compare(F,cuts)
+read u = compare(H,cuts)
+# Support of the normalized initial term of Q14 on the four root bits.
+read together = [r,s,t,u]
+read caps = change(r,u)
+read bridge = change(s,t)
+read response = change(caps,bridge)
+read hit = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]
+refute derive([r,s,t],hit)
+refute derive([r,s,u],hit)
+refute derive([r,t,u],hit)
+refute derive([s,t,u],hit)
+prove derive([caps,bridge],hit)
+prove covers(response,hit)
+prove covers(hit,response)
+refute reuse(cuts,hit,[turn(A),turn(C),turn(E),turn(G)])
+prove reuse(cuts,together,[turn(A),turn(C),turn(E),turn(G)])
+prove compile(cuts,hit,[turn(A),turn(C),turn(E),turn(G)],16)
+refute compile(cuts,hit,[turn(A),turn(C),turn(E),turn(G)],15)

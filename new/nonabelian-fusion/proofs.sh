@@ -15,7 +15,7 @@ echo "Mathlib $pin"
 if [ "${MATHLIB_OFFLINE:-0}" != 1 ]; then
   (cd "$MATHLIB_DIR" && lake exe cache get Mathlib/Analysis/InnerProductSpace/Basic.lean Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean \
    Mathlib/Topology/Connected/Clopen.lean Mathlib/Topology/Order/IntermediateValue.lean \
-   Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Ring.lean Mathlib/LinearAlgebra/Eigenspace/Basic.lean \
+   Mathlib/Algebra/Polynomial/BigOperators.lean Mathlib/Algebra/Polynomial/Degree/Operations.lean Mathlib/Tactic/IntervalCases.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Ring.lean Mathlib/LinearAlgebra/Eigenspace/Basic.lean \
    Mathlib/RingTheory/RootsOfUnity/PrimitiveRoots.lean \
    Mathlib/Topology/Homotopy/Contractible.lean Mathlib/Topology/MetricSpace/ProperSpace.lean \
    Mathlib/Analysis/Normed/Module/FiniteDimension.lean Mathlib/Topology/VectorBundle/Basic.lean \
@@ -35,6 +35,6 @@ for file in Components Path Nine Audit Grading Analytic Support; do
   lean -DwarningAsError=true -o "$obj/$file.olean" "$file.lean"
 done
 lp=$(cd "$MATHLIB_DIR" && lake env printenv LEAN_PATH)
-for file in Root Degree Geometry Blocks Index Connect Hodge Skein Curvature Maximum Chern Flow Transport Realization Assembly NineLink Charts Cluster Fibers Horizon Global Skeleton Removable Bundles Kummer Compact Atlas Incidence Plumbing PairChart Blowup CoverTrees Triple Polar Cyclic Germ Defect Primary Interaction Symbols Recover Seams MetricExtension; do
+for file in Root Degree Geometry Blocks Index Connect Hodge Skein Curvature Maximum Chern Flow Transport Realization Assembly NineLink Charts Cluster Fibers Horizon Global Skeleton Removable Bundles Kummer Compact Atlas Incidence Plumbing PairChart Blowup CoverTrees Triple Polar Cyclic Germ Defect Primary Rectify Interaction Symbols Ward Recover Seams MetricExtension; do
   LEAN_PATH="$obj:$lp" lean -DwarningAsError=true -o "$obj/$file.olean" "$file.lean"
 done

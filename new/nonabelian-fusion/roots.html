@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#15343e;font:16px/1.5 system-ui}main{margin:auto;max-width:1060px;padding:30px 16px}header{border-top:4px solid #006961;padding:18px 0 12px}small{letter-spacing:2px;font-weight:700;color:#006961}h1,h2{line-height:1.1;font-family:Georgia,serif;margin:.5em 0;font-weight:500}h1{font-size:clamp(36px,6vw,60px)}h2{font-size:30px}article{padding:22px;background:white;border:1px solid #d5d9d5;border-radius:8px}section{display:grid;grid-template-columns:1fr 1fr;gap:18px}p{max-width:70ch}label{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:9px 0}select,button{font:inherit;background:#ecf7f4;color:#005950;border:1px solid #8bbab4;padding:6px 12px;border-radius:5px;cursor:pointer}button[aria-pressed=true]{background:#006961;color:white}button{margin:3px 2px}select:focus-visible,button:focus-visible{outline:3px solid #a3391b}svg{display:block;width:100%}svg text{font:600 16px system-ui;fill:#15343e;text-anchor:middle}.read{background:#f4f6f6;font:16px/1.7 ui-monospace,monospace;padding:12px;border-left:3px solid #006961}b{color:#923719}table{border-collapse:collapse;width:100%;text-align:center}th,td{border-bottom:1px solid #ddd;padding:5px}th{font-size:14px}a{color:#006961}@media(max-width:780px){section{grid-template-columns:1fr}article{padding:15px}}
 </style><main><header><small>OBELISK &nbsp; / &nbsp; GEOMETRY</small>
-<h1>Fifth roots, one edge at a time</h1><p>Explore the boundary calculation in Q and the nine-point obstruction in R. All arithmetic runs locally.</p></header>
+<h1>Fifth roots, one edge at a time</h1><p>Explore the boundary calculation in Q, the obstruction in R and period jets in S and T. All arithmetic runs locally.</p></header>
 <section><article><small>01 &nbsp; NAMED ROTATIONS</small><h2>Which pair sees the parent?</h2>
 <p>The outer cluster has no uncovered leaf. Each pair in a single child sees the sum of two rotations. A pair across the children sees the parent alone.</p>
 <svg viewBox="0 0 400 200" role="img" aria-label="Parent cluster 1234 has two children 12 and 34. The bridge between 2 and 3 reads only the parent. Leaf 5 is outside.">
@@ -34,6 +34,18 @@
 <p id="verdict"></p></div>
 <div><svg id="rankplot" role="img" aria-label="Cumulative ranks of independent orbit products at each loop length" viewBox="0 0 400 240"></svg>
 <p>Exact ranks in the selected field. Each gives a lower bound in characteristic zero. This uses positive square letters. The first length reaching full rank here is a sufficient bound.</p></div></section></article>
+<article id="primary" style="margin-top:18px"><small>04 &nbsp; THE PERIOD LINE &nbsp; / &nbsp; NINE MARKS</small>
+<h2>Where does the missing derivative go?</h2>
+<p>Choose a tree and toggle vacuum on its internal edges. Each circle gives the number of original marks on a component. An orange ring means every incident flag is vacuum.</p>
+<section><div><label style="flex-wrap:wrap">Tree<select id="shape"></select></label>
+<svg id="sectorTree" role="img" aria-label="Components joined by charge edges" viewBox="0 0 400 226"></svg>
+<div id="edgeKeys" aria-label="Toggle edge charges"></div>
+<button id="every">All vacuum</button><button id="clearEdge">All τ</button>
+</div><div><div class="read" id="sectorText" aria-live="polite"></div>
+<svg role="img" id="hist" aria-label="Derivative and corrected dimensions by order" viewBox="0 0 400 220"></svg>
+<p>All sectors combined. <strong style="color:#006961">Green gives raw jets</strong> and <b>orange gives Hodge grades</b>. Each all-vacuum component moves its sector one order earlier.</p>
+<p id="shapeCount"></p>
+</div></section></article>
 <footer><p><a href="nine.pdf">Read the proof</a> &nbsp;·&nbsp; <a href="nine.html">Explore the nine-strand test</a></p></footer></main>
 <script>
 const $=id=>document.getElementById(id),val=id=>Number($(id).value),mod=x=>(x+5)%5;
@@ -103,4 +115,58 @@ function showOrbit(){
 }
 function refreshOrbit(){levels=orbitProfile(+$('prime').value,+$('omit').value);showOrbit()}
 $('prime').onchange=$('omit').onchange=refreshOrbit;$('depth').oninput=showOrbit;refreshOrbit()
+const examples=[["Three equal tails", [[-1, 3], [0, 0], [1, 3], [1, 3]], 17920], ["Smooth sphere", [[-1, 9]], 434779], ["Four branches", [[-1, 3], [0, 0], [1, 2], [1, 2], [1, 2]], 5040], ["Two pairs and a tail", [[-1, 5], [0, 0], [1, 2], [1, 2]], 68418], ["Unequal tails", [[-1, 4], [0, 0], [1, 2], [1, 3]], 115920], ["Order five", [[-1, 3], [0, 0], [1, 2], [1, 0], [3, 2], [3, 2]], 15120], ["Two empty centers", [[-1, 2], [0, 0], [1, 2], [1, 1], [3, 0], [4, 2], [4, 2]], 2835]];
+let edgeMask=0;
+function sector(nodes,mask){
+ let m=nodes.map(n=>n[1]),o=0;
+ for(let j=1;j<m.length;j++)if(mask&(1<<(j-1)))o++;else{m[j]++;m[nodes[j][0]]++}
+ let p=[1],shift=m.filter(x=>!x).length;
+ for(let x of m){
+   if(x===1)return {m,p:[],o,shift};
+   let a=[1],b=[1];
+   for(let i=4;i<=x;i++){let y=b.slice();a.forEach((c,k)=>y[k+1]=(y[k+1]||0)+c);a=b;b=y}
+   let q=Array(p.length+b.length-1).fill(0);
+   p.forEach((c,i)=>b.forEach((u,j)=>q[i+j]+=c*u));p=q;
+ }
+ return {m,p,o,shift};
+}
+function countJets(nodes){
+ let jets=Array(6).fill(0),hodge=jets.slice();
+ for(let j=0;j<1<<(nodes.length-1);j++){
+   const {p,o,shift}=sector(nodes,j);
+   p.forEach((c,i)=>{jets[i+o]+=c;hodge[i+o-shift]+=c})
+ }
+ return [jets,hodge];
+}
+function renderTree(mask){
+ const [title,nodes,num]=examples[val('shape')],N=nodes.length;
+ edgeMask=mask;
+ const {m,p,o,shift}=sector(nodes,mask),depth=[0],levels=[];
+ nodes.forEach(([r],i)=>{if(i)depth[i]=depth[r]+1;(levels[depth[i]]??=[]).push(i)});
+ const pos=nodes.map((_,i)=>{const row=levels[depth[i]];return [(row.indexOf(i)+1)*400/(row.length+1),levels.length===1?110:23+depth[i]*180/(levels.length-1)]});
+ let s='';$('edgeKeys').replaceChildren();
+ for(let i=1;i<N;i++){
+   const [x,y]=pos[i],[u,v]=pos[nodes[i][0]],b=!!(mask&(1<<(i-1)));
+   s+='<path stroke="'+(b?'#a3391b':'#006961')+'" stroke-width="3" '+(b?'stroke-dasharray="6 4"':'')+' d="M'+x+' '+y+'L'+u+' '+v+'"/><text style="paint-order:stroke;stroke:white;stroke-width:4px;font-size:13px" x="'+((x+u)/2+11)+'" y="'+((y+v)/2+4)+'">'+i+'</text>';
+   const btn=document.createElement('button');btn.textContent=i+' · '+(b?'1':'τ');
+   btn.setAttribute('aria-pressed',b);btn.onclick=()=>{renderTree(mask^(1<<(i-1)));$('edgeKeys').children[i-1].focus()};$('edgeKeys').append(btn);
+ }
+ pos.forEach(([x,y],i)=>{s+='<circle cx="'+x+'" cy="'+y+'" r="14" fill="#fff" stroke="'+(m[i]===0?'#a3391b':'#15343e')+'" stroke-width="'+(m[i]===0?5:2)+'"/><text x="'+x+'" y="'+(y+5)+'">'+nodes[i][1]+'</text>'});
+ $('sectorTree').innerHTML=s;
+ $('sectorText').textContent=p.length?'Sector dimension '+p.reduce((a,b)=>a+b)+' · first jet order '+o+' · shift '+shift+' · first grade '+(o-shift):'Forbidden sector. A component has just one active flag.';
+ $('shapeCount').textContent=num.toLocaleString('en-US')+' named trees have this jet profile. One representative is shown.';
+ let bars='';const profile=countJets(nodes);
+ for(let j=0;j<6;j++){
+   let x=36+66*j;bars+='<text x="'+x+'" y="207">'+j+'</text>';
+   for(let k=0;k<2;k++){
+     const v=profile[k][j],y=178-v*15,u=x-12+24*k;
+     bars+='<rect x="'+(u-10)+'" y="'+y+'" height="'+(v*15)+'" width="20" fill="'+(k?'#a3391b':'#006961')+'"/><text x="'+u+'" y="'+(y-6)+'">'+v+'</text>';
+   }
+ }
+ $('hist').innerHTML=bars;return profile;
+}
+examples.forEach(([name],i)=>$('shape').add(new Option(name,i)));
+$('shape').onchange=$('every').onclick=()=>renderTree((1<<(examples[val('shape')][1].length-1))-1);
+$('clearEdge').onclick=()=>renderTree(0);
+$('shape').onchange();
 </script></html>

@@ -30,7 +30,22 @@ with sync_playwright() as pw:
                 assert p.evaluate("showOrbit()")==r
                 if omit==0: assert p.evaluate("levels")==[1,6,21,44,61,53,29,11,4,1]
                 assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        from strata import census,trees,encode,series
+        C,_,E=census(9)
+        for i,(_,nodes,wgt) in enumerate(p.evaluate("examples")):
+            p.select_option("#shape",str(i))
+            j,h=series(nodes)
+            assert C[j]==wgt and nodes==E[j]
+            p.click("#clearEdge")
+            for b in range(len(nodes)-1): p.locator("#edgeKeys button").nth(b).click()
+            assert p.evaluate("edgeMask")==2**(len(nodes)-1)-1
+            assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        inputs=list(map(encode,trees(8)))
+        outputs=p.evaluate("a=>a.map(countJets)",inputs)
+        for a,(u,v) in zip(inputs,outputs):
+            j,h=series(a)
+            assert u==list(j)+[0]*(6-len(j)) and v==list(h)+[0,0]
         assert not errors,errors
         p.close()
     browser.close()
-print('Root explorer passed at 375 and 1280 px, all 125 rotation triples, all 28 moving edges and six modular orbit tests.')
+print('Root explorer passed at 375 and 1280 px, all 125 rotation triples, all 28 moving edges, six modular orbit tests and 261 stable shapes.')
