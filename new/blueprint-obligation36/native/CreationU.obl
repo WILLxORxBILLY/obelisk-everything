@@ -1,0 +1,58 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [230,217,185,118,110,157,155,103]
+}
+xx = word("IXXJIIII")
+yy = word("XZXJIIII")
+r = produce(p0,p1)
+s = produce(p1,p0)
+left = produce(s,p1)
+right = produce(p1,r)
+xy = enact(xx,yy)
+yx = enact(yy,xx)
+l = enact(yx,yy)
+rgt = enact(yy,xy)
+xxs = enact(xx,xx)
+yys = enact(yy,yy)
+case refs = [left,right, p0]
+read g = compare(p1,refs)
+read positive = [compare(p0,p1),compare(p1,p0),compare(s,p1),compare(p1,r)]
+read hit = [compare(left,right),compare(p0,p0)]
+read site = [0,1]
+read launch = [enact(xy,"sign"),enact(yx,"sign")]
+read final = [enact(l,"sign"),enact(rgt,"sign")]
+read route = [compare(p0,s),compare(p0,p1)]
+refute covers(hit,site)
+refute covers(final,site)
+prove covers(launch,site)
+prove force(hit,0,site,"free")
+prove force(final,0,site,"free")
+w0j0 = enact(xy,xx)
+w1j0 = enact(xy,xx)
+w0j1 = enact(w0j0,xy)
+w1j1 = enact(w1j0,xy)
+w0j2 = enact(w0j1,w0j0)
+w1j2 = enact(w1j1,w1j0)
+w0j3 = enact(w0j2,w0j1)
+w1j3 = enact(w1j2,w1j1)
+w0j4 = enact(w0j3,w0j2)
+w1j4 = enact(w1j3,w1j2)
+w0j5 = enact(w0j4,w0j3)
+w1j5 = enact(w1j4,w1j3)
+w0j6 = enact(w0j5,w0j4)
+w1j6 = enact(w1j5,xx)
+w0j7 = enact(w0j6,w0j5)
+w1j7 = enact(w1j6,w1j5)
+w0j8 = enact(w0j7,w0j6)
+w1j8 = enact(w1j7,w1j6)
+w0j9 = enact(w0j8,w0j7)
+w1j9 = enact(w1j8,w1j7)
+w0j10 = enact(w0j9,w0j8)
+w1j10 = enact(w1j9,w1j8)
+w0j11 = enact(w0j10,w0j9)
+w1j11 = enact(w1j10,w1j9)
+read final0 = [enact(w0j11,"sign"),enact(w0j10,"sign"),enact(w0j10,"sign")]
+read final1 = [enact(w1j11,"sign"),enact(w1j4,"sign"),enact(w1j10,"sign")]
+read returned = other(final0,final1)
+read slot = [0,1,1]
+refute covers(returned,slot)

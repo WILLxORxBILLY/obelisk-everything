@@ -1,0 +1,58 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [230,217,185,118,110,157,155,103]
+}
+ax = produce(p0,p1)
+case operand0 = [ax,ax,p0,p0,p0,p1,p1,p1,ax,ax,ax,ax,p0,p0,p0,p1,p1,p1]
+read b00 = compare(p0,operand0)
+read b01 = compare(p1,operand0)
+case operand1 = [p0,p1,p1,p1,ax,ax,ax,p0,p0,p0,p1,p1,p1,ax,ax,ax,p0,p0]
+read b10 = compare(p0,operand1)
+read b11 = compare(p1,operand1)
+read z0 = [0,0,0,1,0,0,1,0,1,0,1,0,0,1,0,0,1,0]
+read z1 = [0,0,0,0,0,0,0,0,0,1,0,1,1,0,1,1,0,1]
+read out0 = [0,1,0,0,1,0,0,1,0,0,1,1,0,1,1,0,1,1]
+tree0 = derive([b00,b01,b10,b11,z0,z1],out0)
+prove derive([b00,b01,b10,b11,z0,z1],out0)
+prove covers([b00,b01,b10,b11,z0,z1],out0)
+read out1 = [0,1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0,0]
+tree1 = derive([b00,b01,b10,b11,z0,z1],out1)
+prove derive([b00,b01,b10,b11,z0,z1],out1)
+prove covers([b00,b01,b10,b11,z0,z1],out1)
+read out2 = [0,0,1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0]
+tree2 = derive([b00,b01,b10,b11,z0,z1],out2)
+prove derive([b00,b01,b10,b11,z0,z1],out2)
+prove covers([b00,b01,b10,b11,z0,z1],out2)
+read out3 = [0,0,1,0,0,1,0,1,0,1,0,0,1,0,0,1,0,0]
+tree3 = derive([b00,b01,b10,b11,z0,z1],out3)
+prove derive([b00,b01,b10,b11,z0,z1],out3)
+prove covers([b00,b01,b10,b11,z0,z1],out3)
+read out4 = [0,0,0,0,0,0,0,0,1,0,1,1,0,1,1,0,1,0]
+tree4 = derive([b00,b01,b10,b11,z0,z1],out4)
+prove derive([b00,b01,b10,b11,z0,z1],out4)
+prove covers([b00,b01,b10,b11,z0,z1],out4)
+refute covers([b00,b01,b10,b11],out2)
+t0 = turn(ax,p0)
+t1 = turn(t0,ax)
+t2 = turn(t0,t0)
+t3 = turn(t1,t2)
+t4 = turn(t3,t1)
+t5 = turn(t3,t3)
+t6 = turn(t4,t5)
+t7 = turn(t6,t4)
+t8 = turn(t6,t6)
+t9 = turn(t7,t8)
+t10 = turn(t9,t9)
+t11 = turn(t10,t7)
+t12 = turn(t11,t10)
+t13 = turn(t12,t12)
+t14 = turn(t13,t11)
+t15 = turn(t14,t13)
+t16 = turn(t15,t15)
+t17 = turn(t16,t14)
+case priorList = [ax,p0,ax,t0,t1,t0,t1,t2,t1,t3,t4,t3,t4,t5,t4,t6,t7,t6,t7,t8,t7,t9,t7,t10,t11,t10,t11,t12,t11,t13,t14,t13,t14,t15,t14,t16]
+read prior0 = compare(p0,priorList)
+read prior1 = compare(p1,priorList)
+case postList = [ax,t0,t1,t0,t1,t2,t1,t3,t4,t3,t4,t5,t4,t6,t7,t6,t7,t8,t7,t9,t7,t10,t11,t10,t11,t12,t11,t13,t14,t13,t14,t15,t14,t16,t17,t16]
+read post0 = compare(p0,postList)
+read post1 = compare(p1,postList)

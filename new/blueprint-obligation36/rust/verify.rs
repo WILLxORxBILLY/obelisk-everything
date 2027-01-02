@@ -64,7 +64,51 @@ fn shortest(x: u8, signed: bool) {
     }
     panic!()
 }
+// Independent replay on every signed hot launch. Relative frame names are free to rotate.
+fn service(start: Pair, word: &[usize], by: &mut [u32; 19], signs: &mut [u32; 4]) {
+    for k in 0..18 {
+        let mut shared = start.0;
+        let mut seen = HashSet::new();
+        let mut split = Some(start);
+        for j in 0..18 {
+            let c = word[(k + j) % 18];
+            assert_ne!(c, word[(k + j + 1) % 18]);
+            assert!(seen.insert((shared[1].0, c)));
+            if let Some(q) = split {
+                split = step(q, c, true);
+                if split.is_none() {
+                    by[j + 1] += 1
+                }
+            }
+            let (i, l) = C[c];
+            shared[l.min(1)] = t(shared[i.min(1)], shared[l.min(1)], false);
+        }
+        assert!(split.is_none());
+        for i in 0..2 {
+            assert_eq!(shared[i].0, start.0[i].0)
+        }
+        signs[(shared[0].1 ^ start.0[0].1) as usize + 2 * (shared[1].1 ^ start.0[1].1) as usize] +=
+            1;
+        for j in (0..18).rev() {
+            let (i, l) = C[word[(k + j) % 18]];
+            shared[l.min(1)] = t(shared[i.min(1)], shared[l.min(1)], true);
+        }
+        assert_eq!(shared, start.0);
+    }
+}
 fn all_hot() {
+    let word: Vec<usize> = include_str!("../generated/service.txt")
+        .split_whitespace()
+        .map(|x| {
+            ["AL", "LA", "AR", "RA", "LR", "RL"]
+                .iter()
+                .position(|&y| x == y)
+                .unwrap()
+        })
+        .collect();
+    assert_eq!(word.len(), 18);
+    let mut by = [0u32; 19];
+    let mut signs = [0u32; 4];
     let mut total = 0;
     for x in 0..=255u8 {
         if !eta(x, x) {
@@ -78,6 +122,7 @@ fn all_hot() {
                 let u = V(a, z & 1 != 0);
                 let v = V(x, z & 2 != 0);
                 let start = ([u, v], [u, v, v]);
+                service(start, &word, &mut by, &mut signs);
                 // Two distinct full direction cycles. The second returns to each name in every six.
                 for w in [
                     [0, 1, 0, 1, 0, 1, 2, 3, 2, 3, 2, 3, 4, 5],
@@ -111,6 +156,9 @@ fn all_hot() {
         }
     }
     assert_eq!(total, 26880);
+    assert_eq!(signs, [483840, 0, 0, 0]);
+    assert_eq!(&by[2..6], &[161280, 161280, 161280, 0]);
+    println!("18 rotations x {total} launches, exposure by operation {:?}, signed deltas {:?}, exact undo",by,signs);
     println!("Signed hot launches {}, both complete cycles, first four interruptions and short sign failure verified",total);
 }
 fn parts(n: usize, p: &mut Vec<usize>, f: &mut impl FnMut(&[usize])) {

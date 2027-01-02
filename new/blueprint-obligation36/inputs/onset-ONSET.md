@@ -1,0 +1,29 @@
+# The unique anonymous departure that can certify a first act
+
+## Exact local result
+
+Write C for the eight-port cube and B for its sole distinct neighbouring **shape**. Start with no origin, charge, persistent names, labels across cuts, clock or tie-break. A crossing is one effective hot replacement viewed by its before and after shapes. The anonymous local model treats cuts in a discrete chain as consecutive. A static picture of a crossing does not certify its performance.
+
+**If an actual outgoing crossing C→B is given, it is the first crossing of the chain exactly when the seam B,C,B is absent around that departure.** Every predecessor of C must be B, including in the full relation before deleting loops, because no hot hit at C leaves its shape fixed. Conversely that seam supplies a predecessor. This is an equivalence on a discrete chain with a direct predecessor at every noninitial cut. It concerns this chain, with no conclusion about unrelated acts or a silent prior event outside the hit alphabet.
+
+That looks like a tiny premise. In fact it carries exactly the missing information at C. Of all local rules allowed only to remove triples, with every one-step history still permitted and stopping allowed, deleting this one triple is the unique weakest prohibition forcing firstness on departure from C. If retained, the three-cut history itself refutes the claim. Its removal suffices. Its effect reverses with time. An arrival under the same restriction must be last. An unoriented boundary carries no arrow.
+
+[Fan.obl](data/Fan.obl) tests the 24 native outgoing hits and 192 resulting rows in one chart. The [permutations](data/fan.json) transport all results to B. By involution this also describes all arrivals. In a common temporary chart of C there are 24² ordered seams. The two flanking labelled tables agree in only 24 of them. **552 use different hits and still return anonymously.** See [Through.obl](data/Through.obl) for a counterexample using two distinct contacts, [Forget.obl](data/Forget.obl) for the collision. Consequently cancellation of identical hits or exclusion of immediate physical undo cannot justify this prohibition. The original turn actually permits what the proposed law would forbid.
+
+## Attack the infinite past
+
+For a stronger test collapse parallel arcs, discard stays and forbid every visible immediate return x,y,x. These are trial conditions. A one-step path with a finite past may still have arbitrarily many earlier steps.
+
+For a visible ordered edge u→v form its predecessor list x→u over neighbours x≠v. An empty list makes the edge mandatory-first. Repeatedly retire any edge all of whose predecessors have retired and give it depth one plus the maximum predecessor depth, starting at zero. A retired edge has that exact maximum number of earlier steps, by induction and path concatenation. Every remaining edge has a remaining predecessor. Following them forever constructs a left-infinite extension, ultimately periodic by choosing consistently in the finite graph. This proves both directions. It also classifies every nonempty observed word by its first edge, since no other adjacent triple changes on prepending. No global initial cut or terminal condition is supplied.
+
+[past.py](past.py) computes and verifies all recurrences. For all eight-port tables, 51 directed crossings have depth zero, 16 have depth one, and 215,581 have unbounded past. [Complete bounded lists through eight](data/depths.json). With neighbour sets stored, time is O(Σ degree²) and auxiliary space linear in visible directed edges. The computation does not construct an explicit graph of histories.
+
+Within the native component **only C→B has a bounded past** among all 21,884 directed shape changes. Remove C. Every remaining shape has at least two remaining neighbours. From any other starting edge one can keep choosing a predecessor there different from the successor. Hence excluding anonymous immediate returns everywhere makes C→B the only departure certifying a first hit. If B,C,B alone is restored even that departure can have a beginningless past. The [explicit witness](data/counterpast.json) lists cuts backwards from C. Repeat the indicated cycle into the past, then append the departure to B. Inside the earlier part there is no visible reversal. One violation suffices.
+
+## Frozen expansion
+
+[Occurrence.obl](data/Occurrence.obl) projects [five constructed worlds](data/worlds.json) to the current comparison rows. The cube is valid in a frozen world, at an arrival, a start, an interior passage and on a history with unbounded past. The target is whether the pointed outgoing hit is first. A separate target asks if the displayed history has any act. Native covers rejects both claims of static determination and both possible constant firstness answers on departures. Native derive succeeds when the missing seam indicator and actual departure are supplied. This is a diagnostic repair. Neither input is derived by merely declaring a read.
+
+The argument is uniform. Expand any static model by the empty performed relation. Every restriction applying only to performed tokens and satisfied on the empty relation remains true. Every expression in the static reduct keeps its value. The existence of a pair with a positive comparison survives. So do the two distinct ends of a valid line. This direct model construction defeats arbitrary static extensions that still have a model. It is stronger than a test of selected Boolean features.
+
+F20 finite words already put any nonempty trace in first-to-last order. That convention admits the empty word. A beginningless chain is considered here as an extension by compatible finite windows, never as an element of the free monoid. Proving all finite windows legal is enough to refute a claimed *local* obstruction. Declaring only whole finite traces admissible supplies a lower boundary by type, and still leaves the question of performance.

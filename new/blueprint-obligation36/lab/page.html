@@ -1,0 +1,90 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Which encounters must occur? · Obelisk 36</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f7f6f1;padding:clamp(12px,3vw,32px);max-width:1070px;color:#122f40;font:16px/1.52 system-ui,sans-serif}h1,h2{font:normal clamp(25px,4vw,36px)/1.14 Georgia,serif;margin:.45em 0}h2{font-size:27px}.k{font-size:13px;font-weight:700;color:#006453;letter-spacing:.1em}.row,header{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #bacac4;padding-bottom:12px}button,select{background:white;border:1px solid #8fa9a5;color:#102e41;border-radius:6px;padding:7px;font:inherit;cursor:pointer;max-width:100%}button:hover,select:hover{background:#d5eee6}button[aria-pressed=true]{background:#066957;color:white}label{font-size:14px;font-weight:bold;max-width:100%}select{font-size:16px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.cell{border-radius:8px;background:white;padding:14px;border-top:5px solid var(--c)}.code{font:600 24px monospace;display:block;margin:8px 0}small{font-size:14px;color:#355567}.out{background:#112f40;color:white;border-radius:8px;padding:13px 17px;margin:14px 0}.out strong{color:#9ae8ce}.hot{color:#a5351c}.key{font:600 15px monospace;letter-spacing:.12em}#caps{display:flex;flex-wrap:wrap;gap:10px}#caps span{border-left:5px solid var(--c);background:white;border-radius:4px;padding:7px 11px}.wires{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:15px 0}.wires .cell{padding:10px;min-width:0}.wires .code{font-size:18px}.wires b{font-size:14px}svg{width:100%;display:block}hr{border:none;border-bottom:1px solid #bccfc6;margin:26px 0}.warn{color:#862c17}input{accent-color:#066957}p{margin:10px 0}#bars button{font:15px monospace;flex:1 0 75px}#bars .off{background:#f1e4df;color:#892e0c}
+@media(max-width:630px){.wires{grid-template-columns:repeat(3,1fr)}.grid{gap:4px}.grid .cell{padding:7px}.code{font-size:19px}.cell small{font-size:13px}.cell b{font-size:14px}label{display:grid;gap:4px}body{font-size:15px}}
+</style>
+<header><div class=k>BLUEPRINT 36 &nbsp; / &nbsp; LIVE LAB</div><label>Bank <select id=bank><option>E</option><option>U</option></select></label></header>
+<div class=row style="margin-top:16px"><button id=law aria-pressed=true>Service contexts</button> <button id=wire aria-pressed=false>Recover the wiring</button></div>
+<section id=laws>
+<h1>How much must recurrence remember?</h1>
+<p>Suppose each recurring context must eventually receive all six directions, again and again. The context is a function of the current shared grade. Choose the size of that record.</p>
+<div class=row><label>Context <select id=scheme><option value=coarse>3 classes</option><option value=fine>15 classes</option><option value=none>1 class</option></select></label><label>Command order <select id=order><option value=0>Repeats allowed</option><option value=1>No consecutive repeats</option></select></label></div>
+<div class=row style="margin-top:12px"><button id=miss>Find an evasion</button><button id=next>Next opening</button><label>Opening <select id=pair></select></label></div>
+<div class=grid id=grades></div>
+<div class=out id=result aria-live=polite></div><div class=row id=bars></div>
+<h2>Three groups of five labels</h2>
+<div id=caps></div>
+<p>Each label represents eight charged grades. Every hot triangle projects to three distinct labels with zero XOR. Each group avoids such a triple, although two of its labels can be hot neighbours.</p>
+<small>Here the displayed placements and colour classes are test inputs. The primitives supply no guarantee that a requested direction will recur.</small>
+</section>
+<section id=wiring hidden>
+<h1>Which names share a resident?</h1>
+<p>Each digit denotes a physical block in this test. Each visit has two turns. The returning carrier records the preceding visit to that block. The decoder sees only the three comparison bits on each carrier.</p>
+<div class=row><label>Installation <select id=placement></select></label><button id=repeat>Duplicate a tag</button><button id=reset>Unique tags</button></div>
+<svg id=arcs viewBox="0 0 600 139" role=img aria-label="Recovered predecessor chains"></svg>
+<div class=wires id=receipts></div><div id=decoded class=out aria-live=polite></div>
+<div class=row><button id=go>Run six visits</button><button id=back>Reverse all turns</button><button id=collision>Other installation</button></div>
+<p id=control></p><small>Numbers on the carriers are grades, and the short binary strings are their decoded labels. This is a grade replay with explicit installation. An exclusive physical route and an actual issuer remain required.</small>
+</section>
+<script>
+const D=DATA_JSON,$=id=>document.getElementById(id), colours=['#46667c','#066957','#ad401f','#5353a4','#205273','#8d6318']
+function b(x,y){let r=0;for(let j=0;j<8;j++)if(x>>j&1)r^=D.rows[j]&y;let z=0;while(r){z^=r&1;r>>=1}return z}
+function T(a,x){return b(a,x)?a^x:x}
+const H=Object.keys(D.E.fine).map(Number), pairs=H.flatMap(x=>H.filter(a=>b(x,a)).map(a=>[x,a,x^a]))
+const data=()=>D[$('bank').value],bits=(n,k)=>n.toString(2).padStart(k,0)
+pairs.forEach(([x,a],i)=>$('pair').add(new Option(x+' / '+a,i)))
+function cls(x){let s=$('scheme').value;return s==='none'?0:data()[s][x]}
+function evade(p){return +$('order').value?p.every(x=>cls(x)===cls(p[0])):p.slice(1).some(x=>cls(x)===cls(p[0]))}
+function render(){
+ let ix=+$('pair').value,p=pairs[ix],e=evade(p),n=pairs.filter(evade).length
+ $('grades').innerHTML=p.map((x,i)=>'<div class=cell style="--c:'+colours[data().coarse[x]]+'"><small>'+['Launch','Actor','Their sum'][i]+'</small><span class=code>'+x+'</span><b>Class '+cls(x)+'</b><br><small>Label '+bits(data().fine[x],4)+'</small></div>').join('')
+ $('result').innerHTML='<strong>'+ (e?'An evasion exists.':'Separation is forced under this obligation.')+'</strong> '+(e?(+$('order').value?'Every grade visited has the launch class.':'A same-class move and its return can occur in a closed block.'):(+$('order').value?'A complete hidden excursion visits all three grades.':'Both possible moves leave the launch class.'))+'<br>'+n.toLocaleString('en-US')+' of 6,720 ordered openings admit evasion.'
+ $('bars').innerHTML=''
+ for(let mode of ['none','coarse','fine']){
+   const old=$('scheme').value;$('scheme').value=mode
+   const missed=pairs.filter(evade).length;$('scheme').value=old
+   const k=document.createElement('button');k.className=missed?'off':'';k.textContent=({none:1,coarse:3,fine:15}[mode])+' → '+missed+' evade';k.onclick=()=>{$('scheme').value=mode;render()};$('bars').append(k)
+ }
+ $('miss').disabled=!n
+ $('caps').innerHTML=D.caps.map((S,i)=>'<span class=key style="--c:'+colours[i+1]+'">'+(i+1)+' · '+S.map(x=>x.toString(16).toUpperCase()).join(' ')+'</span>').join('')
+}
+let bad=false
+D.cases.forEach((p,i)=>$('placement').add(new Option(p.join(''),i)))
+function trial(p,broken,bank){
+ const K=bank.K,q=Array(6).fill(K[0]),w=[1,2,3,4,5,0].map(i=>K[i])
+ if(broken)w[1]=w[0]
+ const tag=w.slice(),from=Array(3).fill(0).map((_,j)=>K.reduce((z,x,i)=>i>>j&1?z^x:z,0))
+ p.forEach((k,i)=>{w[i]=T(q[k],w[i]);q[k]=T(w[i],q[k])})
+ const received=w.slice()
+ const z=w.map((x,i)=>from.reduce((v,r,j)=>v+(b(T(tag[i],r),x)<<j),0))
+ for(let i=5;i>=0;i--){let k=p[i];q[k]=T(w[i],q[k]);w[i]=T(q[k],w[i])}
+ return {z,received,tag,clean:q.every(x=>x===K[0])&&w.every((x,i)=>x===tag[i])}
+}
+function scan(reversed=false){
+ const P=D.cases[+$('placement').value],r=trial(P,bad,data()),z=r.z
+ let decoded=[],count=0
+ for(let j of z)decoded.push(j?decoded[j-1]:count++)
+ let svg='',x=i=>50+i*100
+ for(let i=0;i<6;i++){
+  let c=colours[decoded[i]],j=z[i]-1
+  if(j>=0)svg+='<path fill="none" stroke="'+c+'" stroke-width="3" d="M'+x(j)+' 98 Q'+(x(j)+x(i))/2+' '+(60-(i-j)*20)+' '+x(i)+' 98"/>'
+  svg+='<circle r="17" cx="'+x(i)+'" cy="103" fill="'+c+'"/><text x="'+x(i)+'" y="110" font-size="20" text-anchor="middle" fill="white">'+(i+1)+'</text>'
+ }
+ $('arcs').innerHTML=svg
+ $('receipts').innerHTML=z.map((a,i)=>'<div class=cell style="--c:'+colours[decoded[i]]+'"><b>Visit '+(i+1)+'</b><br><small>Tag '+r.tag[i]+'</small><span class=code>'+r.received[i]+'</span><small>'+bits(a,3)+'</small></div>').join('')
+ $('decoded').innerHTML='<strong>'+ (reversed&&r.clean?'Original grades restored.':bad?'Tag collision.':'Recovered '+decoded.join('')+'.')+'</strong> Predecessors '+z.join(' · ')+(reversed?' &nbsp; 12 inverse turns.':' &nbsp; 12 forward turns.')
+ $('control').textContent=bad?'Two different wiring choices yield identical returned carriers. Use Other installation to swap them.':'The membership test needs just six turns. This second task recovers the full partition.'
+ $('collision').disabled=!bad
+}
+function tab(on){$('laws').hidden=on;$('wiring').hidden=!on;$('wire').setAttribute('aria-pressed',String(on));$('law').setAttribute('aria-pressed',String(!on))}
+$('wire').onclick=()=>tab(true);$('law').onclick=()=>tab(false)
+for(let k of ['order','pair','scheme'])$(k).onchange=render
+$('bank').onchange=()=>{render();scan()}
+$('next').onclick=()=>{$('pair').selectedIndex=($('pair').selectedIndex+1)%pairs.length;render()}
+$('miss').onclick=()=>{$('pair').selectedIndex=pairs.findIndex(evade);render()}
+$('placement').onchange=()=>{bad=false;scan()}
+$('repeat').onclick=()=>{bad=true;$('placement').value=D.collision[0];scan()}
+$('collision').onclick=()=>{$('placement').value=D.collision.find(i=>i!==+$('placement').value);scan()}
+$('reset').onclick=()=>{bad=false;scan()};$('back').onclick=()=>scan(true);$('go').onclick=()=>scan()
+$('placement').value=D.cases.findIndex(x=>x.join('')==='010212');$('pair').selectedIndex=pairs.findIndex(evade);render();scan()
+</script></html>
