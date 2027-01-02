@@ -1852,5 +1852,23 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   compile on Mathlib v4.15.0 with axioms as logged and no `sorryAx`; `EveryChangeScan.py` and `SureIsSureScan.py` rerun to their logs
   (with their sibling modules present); `s458_one_doubled.obl`, 5 judgments, all satisfied, each refused when turned round alone. The
   entries above that call them staged describe the texts as relayed; the landed texts carry the attacks as Pusey took them in.
+- *The algorithm session checked step 458's claim (by its own reasoning and exact checks, reported):* it holds for odd made w only
+  (q(w) = 1, so w² = −1 and (1 + 2w)/√5 = cos θ + w sin θ with tan θ = 2; for even w, 1 + 2w has eigenvalues 3 and −1 and is no turn);
+  each such element fills its circle (θ/π irrational, since 1 + 2i and 1 − 2i are non-associate Gaussian primes; checked to n =
+  2000); the real span of the odd words is closed under commutators and is the Lie algebra of the group commuting with Θ, of dimension
+  2^(2m−1) − (−1)^Arf(q) 2^(m−1), so the closure is exactly SO(2^m) or USp(2^m) by the Arf invariant (14 chart and structure cases
+  checked), and on a sector of an odd silent charge it is U(2^m). Against its own two-sector control: no control qubit, a register of
+  2^m, the same type by Arf; the coherent 1 : 2 sum is the supplied premise. Density and cost are separate (Kuperberg's bound for sets
+  closed under inverses); the type statement needs a nondegenerate chart. "No gap beyond the odd-w restriction."
+- *Pusey on Lincoln's 462 point:* the class of a pair does not change by asking, with F8 or without, when the facts are the start's
+  and what is asked comes in as a record in each way; on the third case in small, six lists of ways and ten questions each, no odds
+  change (0 of 60), and the asked thing beside its record is sure afterwards; in general `Asking.as_it_was`. So what is put in is
+  the book-keeping "records are in the ways"; taking a record as a new fact gives the odds given the answer, a second count.
+- *"Force the time" (Billy, in the Ellis session; under way, not a result).* Ellis's first lead, by hand: in the two-cell place beside
+  the kept J a record is a line of three sure together, h, r and h + r + J; each five each two other meets it in just one thing, so a
+  record marks one of each five, and the other four fall 2 + 2, not 3 + 1, so something more must come in (the order of writing, or
+  the keeper of J). Already in the chain: step 27, "det(tI + xX + yY + zZ) = t² − x² − y² − z²", on one cell with the kept i as y;
+  step 160, depth counts "with a plus and never with the minus of a time"; step 170, "The minus of a time, as a light cone has it, is
+  in the turn".
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
