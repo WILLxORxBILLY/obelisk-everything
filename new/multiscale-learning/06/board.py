@@ -60,7 +60,17 @@ def build():
     board=['''(kicad_pcb(version 20241229)(generator "pcbnew")
 (general(thickness 1.6))(paper "A4")
 (layers (0 "F.Cu" signal)(2 "B.Cu" signal)(5 "F.SilkS" user "F.Silkscreen")(7 "B.SilkS" user "B.Silkscreen")(1 "F.Mask" user)(3 "B.Mask" user)(25 "Edge.Cuts" user)(31 "F.CrtYd" user "F.Courtyard")(35 "F.Fab" user))
-(setup (pad_to_mask_clearance 0.05)(tenting front back))
+(setup
+(stackup
+(layer "F.SilkS" (type "Top Silk Screen"))
+(layer "F.Mask" (type "Top Solder Mask")(thickness 0.01))
+(layer "F.Cu" (type "copper")(thickness 0.07))
+(layer "dielectric 1" (type "core")(thickness 1.44)(material "FR4")(epsilon_r 4.5)(loss_tangent 0.02))
+(layer "B.Cu" (type "copper")(thickness 0.07))
+(layer "B.Mask" (type "Bottom Solder Mask")(thickness 0.01))
+(layer "B.SilkS" (type "Bottom Silk Screen"))
+(copper_finish "ENIG")(dielectric_constraints no))
+(pad_to_mask_clearance 0.05)(tenting front back))
 (net 0 "")''']
     board.extend(f'(net {i} "{n}")' for n,i in ids.items())
     board.append(f'(gr_rect(start 0 0)(end {xy(W,H)}){stroke(.05)}(fill no)(layer "Edge.Cuts"))')

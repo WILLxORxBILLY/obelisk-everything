@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk VI • Relay bench</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4ee;color:#123335;font:16px/1.5 system-ui}
+main{max-width:1140px;margin:auto;padding:3vw}
+small,h2{font:700 .82rem ui-monospace,monospace;letter-spacing:.08em;color:#21695b}
+h1{letter-spacing:-.045em;font-size:clamp(2rem,4vw,3.7rem);line-height:1.08;margin:16px 0}p{margin:8px 0 15px}
+section{background:white;border:1px solid #cddcd5;border-radius:16px;padding:18px;min-width:0}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;margin:18px 0}
+button,select{color:#123335;background:#eef3ee;border:1px solid #b7cec4;padding:9px;border-radius:8px;font:inherit;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#0f6256;color:white}
+.controls{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}
+svg{width:100%;display:block;border-radius:12px;margin:12px auto}
+td,th{padding:6px 10px;border-bottom:1px solid #e2e9e5;text-align:left}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+output,b{color:#006657;font-weight:700}#hint{min-height:4em}
+label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+input{width:100%;accent-color:#126355}
+#margin{display:block;font-size:1.45rem}#margin.bad{color:#b13119}
+#live{background:#123335;color:white;padding:12px;border-radius:9px;font:600 1rem/1.7 monospace}
+@media(max-width:800px){.grid{grid-template-columns:1fr}section{padding:12px}td,th{padding:4px;font-size:14px}}
+</style>
+<main>
+<small>MULTISCALE GEOMETRY & LEARNING &nbsp; / &nbsp; VI &nbsp; • &nbsp; REV A</small>
+<h1>Three relays remember a relationship</h1>
+<p>Offline design guide · Unbuilt prototype · Simulated states only. Read BUILD.md before connecting power.</p>
+<div class="grid"><section>
+<h2>01 &nbsp; / &nbsp; PATCH MAP</h2>
+<div class="controls" id="banks"></div>
+<svg viewBox="72 63 1008 748" aria-label="Component side with active header highlighted" role="img">
+<image href="data:image/png;base64,BOARD64" width="1176" height="892"/><g id="hot"></g></svg>
+<b id="command"></b><p id="hint"></p>
+Always disconnect J1. Keep both CAL shunts per cell. Fill five horizontal rows of exactly one bottom bank, or use J8 alone.
+</section>
+<section>
+<h2>02 &nbsp; / &nbsp; WRITE &amp; READ</h2>
+<p>Choose X, Y and a later T. Toggle a discrepancy to complement that stage's write.</p>
+<div id="inputs" class="controls"></div><div id="errors" class="controls"></div>
+<div aria-live="polite" id="live"></div>
+<p>J15 shows stored N, D, R. J14 shows successive parities. Compare J14 with the intended product, target and zero to isolate the three discrepancies.</p>
+<h2>03 &nbsp; / &nbsp; CALIBRATION TOUR</h2>
+<table><thead><tr><th>XYT</th><th>J15</th><th>J14</th><th>Changes</th></tr></thead><tbody id="tour"></tbody></table>
+<p>Under fixed winding reversals, first J14 names the CAL pairs to move from A to B. Verify all four rows first. A bad contact can invalidate this inference.</p>
+<button id="reset">Clear discrepancies</button>
+</section></div>
+<div class="grid"><section>
+<h2>04 &nbsp; / &nbsp; VOLTAGE BUDGET</h2>
+<label for="volts">Minimum loaded J1 <output id="v"></output></label>
+<input id="volts" type="range" min="4.75" max="5.2" value="5.16" step=".01">
+<label for="loop">Loop outside winding <output id="r"></output></label>
+<input id="loop" type="range" min="0" max="6" step=".01" value="3">
+<output id="margin" aria-live="polite"></output>
+<p>DC lower bound using 53 mA. The shaded region below 5 V needs a different budget. Scope verification is still required.</p>
+<svg viewBox="0 0 500 154" role="img" aria-label="Voltage lower bound versus loop resistance">
+<rect x="44" y="50" width="426" height="83" fill="#fae7dd"/><path stroke="#9d5233" stroke-dasharray="4 4" d="M44 50 H470"/>
+<g font-size="12" fill="#244"><text x="4" y="53">5 V</text><text x="40" y="150">0 Ω</text><text x="440" y="150">6 Ω</text></g>
+<path id="curve" stroke="#167562" stroke-width="3"/><circle id="dot" r="6" fill="#be5a2f"/></svg>
+</section>
+<section><h2>05 &nbsp; / &nbsp; SCALE AND LOSS</h2>
+<label for="count">Retained prefix taps <output id="k"></output></label>
+<input id="count" type="range" min="0" max="12" step="1" value="3">
+<div id="cuts" class="controls"></div>
+<p id="loss"></p>
+<p>For a 12-cell chain, each independent boundary read halves the possible hidden words. Whole blocks transport a rail by parity. An overwrite inside an unresolved block can separate previously equal readings.</p>
+</section></div>
+<small>NO CONNECTION TO HARDWARE &nbsp; / &nbsp; SEE THEOREM.md AND ELECTRICAL.md</small>
+</main>
+<script>
+const el=id=>document.getElementById(id),bits=[1,1,0,0,0,0],names=['X','Y','T','Fault N','Fault D','Fault R'];
+const banks=['Force','Load','Update','Return','Fix N','Fix D','Parity','Read'];
+let mode=9;
+for(let i=0;i<6;i++){let a=document.createElement('button');a.id='b'+i;a.onclick=()=>{bits[i]^=1;draw()};el(i<3?'inputs':'errors').append(a)}
+banks.forEach((n,i)=>{let a=document.createElement('button');a.id='j'+(i+8);a.textContent='J'+(i+8)+' '+n;a.onclick=()=>{mode=i+8;draw()};el('banks').append(a)});
+el('reset').onclick=()=>{bits.fill(0,3);draw()};
+function run(x,y,t){
+ let n=(x&y)^bits[3],d=n^t^bits[4],r=n^d^bits[5];
+ return [[n,d,r].join(''),[n,n^d,n^d^r].join('')]
+}
+function draw(){
+ let [x,y,t,a,b,c]=bits,p=x&y;
+ bits.forEach((v,i)=>{el('b'+i).textContent=names[i]+' '+v;el('b'+i).setAttribute('aria-pressed',!!v)});
+ banks.forEach((_,i)=>el('j'+(8+i)).setAttribute('aria-pressed',mode===8+i));
+ let [w,s]=run(x,y,t);
+ el('live').innerHTML='J15 &nbsp; '+w+' &nbsp; stored<br>J14 &nbsp; '+s+' &nbsp; parity<br>Goal &nbsp;'+p+t+'0 &nbsp; parity<br>Faults '+[a,b,c].join('');
+ let prev='';el('tour').innerHTML=['000','110','001','000'].map(u=>{let [f,g]=run(...u.split('').map(Number));let moving=prev?['N','D','R'].filter((_,i)=>f[i]!==prev[i]).join(''):'—';prev=f;return '<tr><td>'+u+'</td><td>'+f+'</td><td>'+g+'</td><td>'+moving+'</td></tr>'}).join('');
+ const ring=(x,y,w,h)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="none" stroke="#ffe868" stroke-width="5" rx="8"/>';
+ el('hot').innerHTML=mode===8?ring(744,473,55,119):ring(157+129.8*(mode-9),620,58,102)+(mode===9?ring(304,479,42,72)+ring(458,479,42,72):mode===10?ring(611,479,42,72):'');
+ el('command').textContent='J'+mode+' · '+banks[mode-8];
+ el('hint').textContent=['One horizontal shunt only. From top choose N0, N1, D0, D1, R0 or R1.','Set J5 X to '+x+' and J6 Y to '+y+'. Remove both after writing N. Leave J7 empty.','Set only J7 T to '+t+'. Remove it after writing D.','No data shunts. Write R from the two stored sources. Also repairs a known stale R.','No data shunts. Overwrite N using D and R.','No data shunts. Overwrite D using R and N.','No data shunts. Read all three running parities.','No data shunts. Read the three physical bits directly.'][mode-8];
+ let v=+el('volts').value,r=+el('loop').value,h=v-.053*r,py=z=>50+(5-z)*140;
+ el('v').textContent=v.toFixed(2)+' V';el('r').textContent=r.toFixed(2)+' Ω';
+ el('margin').textContent=h.toFixed(3)+' V · '+(h>=5?'at least 5 V':'below target');el('margin').className=h>=5?'':'bad';
+ el('curve').setAttribute('d','M44 '+py(v)+' L470 '+py(v-6*.053));
+ el('dot').setAttribute('cx',44+71*r);el('dot').setAttribute('cy',py(h));
+ let k=+el('count').value;el('k').textContent=k+' / 12';
+ el('cuts').innerHTML=Array.from({length:12},(_,i)=>'<span style="height:32px;flex:1;background:'+(i<k?'#126355':'#e3ece8')+'"></span>').join('');
+ el('loss').textContent=(2**(12-k))+' possible words per observed record. '+(12-k)+' unresolved binary distinctions.';
+}
+document.querySelectorAll('input').forEach(e=>e.oninput=draw);draw()
+</script></html>

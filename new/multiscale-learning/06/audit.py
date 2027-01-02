@@ -75,6 +75,11 @@ def inspect():
         assert sorted(data)==sorted(z.namelist()) and len(data)==9
         assert all(z.read(n)==Path('fab',n).read_bytes() for n in data)
     def get(ext):return next(d for n,d in data.items() if n.endswith(ext))
+    job=json.loads(get('.gbrjob'))
+    assert job['GeneralSpecs']['Finish']=='ENIG' and job['GeneralSpecs']['BoardThickness']==1.6
+    layers=job['MaterialStackup']
+    assert [l['Thickness'] for l in layers if l['Type']=='Copper']==[.07,.07]
+    assert abs(sum(l.get('Thickness',0) for l in layers)-1.6)<1e-6
     assert [xy(l) for l in get('.gm1').splitlines() if l.startswith('X')]==[
       ((0,0),2),((120,0),1),((120,88),1),((0,88),1),((0,0),1)]
     mount=drill(get('-NPTH.drl'))
