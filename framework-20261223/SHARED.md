@@ -974,3 +974,12 @@ An answer to step 288 (the Maldacena session): why does an opposite pair count m
 - **Else what is sure would come out the other way** (`checks/SureIsSure.lean`, every list of ways). And a name counts nothing for the same reason.
 - **Of 81 rules just one keeps what is sure,** the one of quantum mechanics (`checks/SureIsSureScan.py`).
 - **Still put in:** to read is to compare each way with each way, and how often is a share of the counts.
+
+## Who acts first makes no difference (Jan 2, Pusey session, step 466)
+
+For hard problem 1.
+- **In a start without rounds all orders are one motion,** seen with other names, if each start thing acts once in each beat (`checks/OneMotion.lean`, any size). The names are changed by acts of the start things.
+- **Each beat is a turn.** So such a world has quantum motion by itself, and nobody picks.
+- **With one start thing doubled** it leaves the words by itself and is never just as it was.
+- **Put in:** each start thing acts once in each beat, one after the other. No rounds.
+- **Open:** why once each. And starts with rounds, where the order is more than a name.
