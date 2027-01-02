@@ -1,0 +1,21 @@
+model CliffordInterferometer { port [a,b] compare = [[0, 1],[1, 0]] }
+read twist = [0,1,0,1]
+read xminus = [0,0,1,1]
+read odd_sector = [0,1,1,0]
+read even_sector = [0,0,0,0]
+read raw_sector = [0,0,0,0]
+read one_quarter_eigen = [0,0,0,0]
+prove covers(odd_sector, twist)
+refute force(odd_sector, 0, twist, "free")
+refute force(odd_sector, 1, twist, "free")
+refute covers([odd_sector, xminus], twist)
+refute force([odd_sector, xminus], 0, twist, 0)
+refute force([odd_sector, xminus], 1, twist, 1)
+refute force([odd_sector, xminus], 2, twist, 0)
+refute force([odd_sector, xminus], 3, twist, 1)
+prove covers(even_sector, twist)
+refute force(even_sector, 0, twist, "free")
+prove covers(raw_sector, twist)
+refute force(raw_sector, 0, twist, "free")
+prove covers(one_quarter_eigen, twist)
+refute force(one_quarter_eigen, 0, twist, "free")
