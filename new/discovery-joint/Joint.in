@@ -1,0 +1,88 @@
+import Std
+namespace Joint
+
+abbrev Frame := List Nat
+def root : Frame := @START@
+def witnesses : Array Nat := #@ABSENT@
+def forms : Array Nat := #@FORMS@
+def supports : List Nat := @SUPPORTS@
+def charged : List Nat := @CHARGED@
+def original := [1,2,4,8,16,32,64,128]
+def turn (a v : Nat) := v ^^^ (if (forms[a]! >>> v) % 2 == 1 then a else 0)
+def act (a : Nat) (f : Frame) : Frame := f.map (turn a)
+def left (f : Frame) (s : Nat) := f.foldl (fun m v => m &&& witnesses[v]!) s
+def allS : Nat := 2^270 - 1
+
+-- Test every fixed-coordinate word of the specified length.
+def delayed (menu : List Nat) : Nat → Frame → Nat → Bool
+  | 0, f, s => left f s != 0
+  | d+1, f, s =>
+    let t := left f s
+    menu.all fun a => delayed menu d (act a f) t
+
+def firstNew : List Nat :=
+  (charged.filter (fun a => !(original.contains a))).filter fun a =>
+      !(delayed (a :: original) 3 root allS)
+
+def pairBound : Bool := charged.all fun a =>
+    let seen := (root ++ act a root).eraseDups
+    supports.all fun s => decide ((seen.filter fun v => (s >>> v) % 2 == 1).length ≤ 3)
+
+theorem delayedThree : delayed original 3 root allS = true := by native_decide
+theorem reachesFour : delayed original 4 root allS = false := by native_decide
+theorem evenExpanded : delayed charged 2 root allS = true := by native_decide
+theorem twoFrames : pairBound = true := by native_decide
+theorem upgrades : firstNew = [14,22,39,41,46,49,53,71,73,77,103,146,163,167,178,203,207,211,243] := by native_decide
+
+/-- No independent maxima are combined. Both obligations hold on this one trace. -/
+theorem oneTrace (d first turns misses hits : Nat)
+    (waits : d ≤ first)
+    (short : turns ≤ first+1 → hits ≤ 3)
+    (rank : 4 ≤ hits) (edges : 15 ≤ misses) :
+    19 ≤ hits+misses ∧ d+2 ≤ turns ∧ d+21 ≤ hits+misses+turns := by omega
+
+theorem originalCost (first turns misses hits r t : Nat)
+    (waits : 4 ≤ first) (short : turns ≤ first+1 → hits ≤ 3)
+    (rank : 4 ≤ hits) (edges : 15 ≤ misses) :
+    19*r + 6*t ≤ (hits+misses)*r + turns*t := by
+  obtain ⟨h,u,_⟩ := oneTrace _ _ _ _ _ waits short rank edges
+  exact Nat.add_le_add (Nat.mul_le_mul_right _ h) (Nat.mul_le_mul_right _ u)
+
+theorem price (n base extra r t u : Nat)
+    (reads : 19 ≤ n) (old : extra = 0 → 6 ≤ base)
+    (total : 5 ≤ base+extra) (fee : t ≤ u) :
+    19*r + min (6*t) (4*t+u) ≤ n*r + (base*t+extra*u) := by
+  apply Nat.add_le_add (Nat.mul_le_mul_right _ reads)
+  cases extra with
+  | zero =>
+    apply Nat.le_trans (Nat.min_le_left _ _)
+    simpa using Nat.mul_le_mul_right t (old rfl)
+  | succ k =>
+    apply Nat.le_trans (Nat.min_le_right _ _)
+    have f : 4 ≤ base+k := by omega
+    have g := Nat.mul_le_mul_right t f
+    have j := Nat.mul_le_mul_left k fee
+    rw [Nat.add_mul] at g
+    rw [Nat.succ_mul k u]
+    omega
+
+-- A full sign branch doubles the number of adverse leaves.
+inductive Adverse : Nat → Nat → Prop where
+ | finish : Adverse 0 1
+ | split {k p q} : Adverse k p → Adverse k q → Adverse (k+1) (p+q)
+
+theorem leaves {k n : Nat} (h : Adverse k n) : n = 2^k := by
+  induction h with
+  | finish => rfl
+  | split a b x y => rw [x,y,Nat.pow_succ];omega
+
+end Joint
+#print axioms Joint.delayedThree
+#print axioms Joint.reachesFour
+#print axioms Joint.evenExpanded
+#print axioms Joint.twoFrames
+#print axioms Joint.upgrades
+#print axioms Joint.oneTrace
+#print axioms Joint.originalCost
+#print axioms Joint.price
+#print axioms Joint.leaves

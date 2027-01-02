@@ -1,0 +1,22 @@
+model Tick { case 13 }
+read zero = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read goal = [2, 13, 3, 3, 3, 2, 2, 2, 3, 3, 3, 10, 13]
+read x12 = [0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0]
+read x15 = [0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0]
+read x18 = [1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0]
+read x19 = [0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0]
+prove covers([x12,x15,x18,x19],goal)
+refute covers([x15,x18,x19],goal)
+refute covers([x12,x18,x19],goal)
+refute covers([x12,x15,x19],goal)
+refute covers([x12,x15,x18],goal)
+read b0 = [0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1]
+prove derive([x12,x15,x18,x19],b0)
+read b1 = [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0]
+prove derive([x12,x15,x18,x19],b1)
+read b2 = [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+prove derive([x12,x15,x18,x19],b2)
+read b3 = [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1]
+prove derive([x12,x15,x18,x19],b3)
+read b4 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove derive([x12,x15,x18,x19],b4)
