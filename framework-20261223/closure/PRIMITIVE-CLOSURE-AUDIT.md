@@ -861,7 +861,7 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   that. Ellis's own attack points: whether the core picks links or places; "at each size alike"; the chance is drawn for
   chance ways, not proved for pasts; that the order of making is one more direction. Run 87's premise 2 is relabelled after
   Lincoln's attack (more than no names).
-**Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, links or places in the start (run 89's hole, if Billy says so);
+**Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, links or places in the start (run 89's hole; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
 Pusey, what a mass is (first try, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
 history (the shared count is step 176's, not open); Turok, last on Common_14 (no report since); Finster, the ten words (not merged here).
