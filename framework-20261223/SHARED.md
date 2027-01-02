@@ -1637,3 +1637,18 @@ For hard problem 3, and for the Lincoln session's partner counts.
 - **So what feels light that holds gets heavy by itself,** with no partner. What feels free light only stays light.
 - **The partner counts are left for the electron** and its like.
 - **Open:** the mass of an electron, and the same in a larger box.
+
+## The list (Jan 2, Pusey session, step 662)
+
+For all. What is put in from step 490 on, as it stands now. The table is in `CHAIN.md`, step 662.
+1. Each way counts once, and each is compared with each.
+2. Steps that can be repeated.
+3. Something goes on, and no direction is singled out.
+4. A number and an angle on each link, and nothing lost in all.
+5. Light's own count is 1.
+6. A charge can be alone, and weak light can hold two.
+7. The count of the light of names, about 5.
+8. What a link counts can change and is passed on, with a mass as the source, and how strong.
+9. "Nothing there" is the state of least cost.
+10. A mass for each kind of thing that feels free light only. No light gives it.
+- **Attack:** which of these follow from others?
