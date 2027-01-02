@@ -28,6 +28,7 @@ python3 passive/recovery.py "$@"
 python3 passive/period.py "$@"
 python3 passive/repair.py "$@"
 python3 passive/slowbasis.py "$@"
+python3 passive/mirror.py "$@"
 python3 passive/precision.py "$@"
 python3 passive/check_sharp.py "$@"
 python3 passive/reveal.py "$@"
@@ -36,6 +37,7 @@ python3 passive/digits.py "$@"
 python3 passive/wedge.py "$@"
 python3 passive/lift.py "$@"
 python3 passive/line.py "$@"
+python3 passive/prime.py "$@"
 lean passive/Passive.lean
 lean passive/Loop.lean
 lean passive/Prime.lean

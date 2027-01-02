@@ -1,0 +1,27 @@
+model PrimeEleven { case [s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11] }
+read early = [0,0,0,0,0,0,0,0,0,0,0,0]
+read b0 = [0,1,0,0,0,0,0,0,0,0,0,0]
+read b1 = [0,0,1,0,0,0,0,0,0,0,0,0]
+read b2 = [0,0,0,1,0,0,0,0,0,0,0,0]
+read b3 = [0,0,0,0,1,0,0,0,0,0,0,0]
+read b4 = [0,0,0,0,0,1,0,0,0,0,0,0]
+read b5 = [0,0,0,0,0,0,1,0,0,0,0,0]
+read b6 = [0,0,0,0,0,0,0,1,0,0,0,0]
+read b7 = [0,0,0,0,0,0,0,0,1,0,0,0]
+read b8 = [0,0,0,0,0,0,0,0,0,1,0,0]
+read b9 = [0,0,0,0,0,0,0,0,0,0,1,0]
+read last = [0,0,0,0,0,0,0,0,0,0,0,1]
+read identity = [0,1,2,3,4,5,6,7,8,9,10,11]
+refute covers([early,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9],identity)
+prove covers([early,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,last],identity)
+refute covers([early,b1,b2,b3,b4,b5,b6,b7,b8,b9,last],identity)
+refute covers([early,b0,b2,b3,b4,b5,b6,b7,b8,b9,last],identity)
+refute covers([early,b0,b1,b3,b4,b5,b6,b7,b8,b9,last],identity)
+refute covers([early,b0,b1,b2,b4,b5,b6,b7,b8,b9,last],identity)
+refute covers([early,b0,b1,b2,b3,b5,b6,b7,b8,b9,last],identity)
+refute covers([early,b0,b1,b2,b3,b4,b6,b7,b8,b9,last],identity)
+refute covers([early,b0,b1,b2,b3,b4,b5,b7,b8,b9,last],identity)
+refute covers([early,b0,b1,b2,b3,b4,b5,b6,b8,b9,last],identity)
+refute covers([early,b0,b1,b2,b3,b4,b5,b6,b7,b9,last],identity)
+refute covers([early,b0,b1,b2,b3,b4,b5,b6,b7,b8,last],identity)
+prove force([early,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9],0,last,"free")

@@ -22,7 +22,8 @@ def params(n):
     else:
         j=max(min(s[i^1],s[(i+1)^1]) for i in range(n-1))
         r=min(2+(odd//2)*((a+5)//3),max(8,j+4))
-        order=n+2+r if a==1 else 2*n-1+r+h
+        q=1 if a==1 else next(s for s in range(a+6) if 2*s+(s+1)//2>=a+5)
+        order=n+1+r+q
         assert j<=isqrt(3*n)//2
     return dict(fast=n-1+r,extra=r,h=h,short=order,pair=j)
 

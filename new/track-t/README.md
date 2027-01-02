@@ -4,7 +4,7 @@
 
 [Passive interactive atlas](passive/atlas.html) · [Horizon plate](passive/horizon.pdf) · [Sharp fast precision](passive/SHARP.md) · [Publication plate](passive/passive.pdf) · [Staircase bounds](passive/STAIRS.md) · [Complementary path inverse](passive/LIFT.md) · [Sibling handoff](HANDOFF.md)
 
-**Every prime size has the full staircase.** [The computer-assisted proof](passive/PRIMES.md) gives rank min(n+k(n−1), n(n+1)) through every order k. The order-(n+1) kernel is a line. The same slow comparison and [fast repair theorem](passive/REPAIR.md) give recovery by n+3 at every proper odd prime power. General composite timing is open. See [even sizes](passive/EVEN.md), [cut factors](passive/CUTS.md) and [the earlier composite prefix](passive/RECOVERY.md).
+**Every prime size has the full staircase.** [The computer-assisted proof](passive/PRIMES.md) gives rank min(n+k(n−1), n(n+1)) through every order k. The order-(n+1) kernel is a line. The same slow comparison and [fast repair theorem](passive/REPAIR.md) give recovery by n+3 at every proper odd prime power. For every size the [uniform saturation bound](passive/MIRROR.md) is n+O(√n), so the ratio of the last order to n tends to one. General composite timing is open. See [even sizes](passive/EVEN.md), [cut factors](passive/CUTS.md) and [the earlier composite prefix](passive/RECOVERY.md).
 
 ## Earlier work with exchange
 
@@ -53,7 +53,7 @@ For full replay install the Python dependencies, Chromium for Playwright, Lean 4
 sh replay.sh
 ```
 
-In a repository checkout instead use `sh replay.sh /absolute/path/to/obelisk-v6` from new/track-t. Inputs are checked against pinned hashes. The scripts regenerate the local outputs and create an isolated .runtime.* build directory. For an independent native run use `sh native.sh ../.. /path/to/new-build-dir` in the checkout. This compares all four JSON receipts byte for byte. For ZIP export from the committed branch run `python3 bundle.py /absolute/path/to/obelisk-v6 /path/to/track-t.zip`. The archive includes REVISION and SHA256SUMS. Open passive/atlas.html, atlas.html and exchange/atlas.html locally with scripting enabled. GitHub's source viewer does not run the interface.
+In a repository checkout instead use `sh replay.sh /absolute/path/to/obelisk-v6` from new/track-t. Inputs are checked against pinned hashes. The scripts regenerate the local outputs and create an isolated .runtime.* build directory. For an independent native run use `sh native.sh ../.. /path/to/new-build-dir` in the checkout. This compares all seven JSON receipts byte for byte. For ZIP export from the committed branch run `python3 bundle.py /absolute/path/to/obelisk-v6 /path/to/track-t.zip`. The archive includes REVISION and SHA256SUMS. Open passive/atlas.html, atlas.html and exchange/atlas.html locally with scripting enabled. GitHub's source viewer does not run the interface.
 
 ### Verification record
 

@@ -4,7 +4,7 @@
 
 **For the actual Cone3D(n), every n≥2, g fixed at zero, the fine pooled time record determines the entire initial state.** The result concerns the exact mathematical model. It allows coincident sheet eigenvalues. It uses the odd-ring and average-face arithmetic in the original host. No extra readings, exchange changes or resets enter the proof.
 
-**[Full staircase at every prime](PRIMES.md).** Rank equals min(n+k(n−1), n(n+1)) for all k. The order-(n+1) kernel is a line. For proper odd prime powers full recovery takes at most n+3. See [the fast comparison](REPAIR.md), [even grids](EVEN.md) and [slow cut factors](CUTS.md). For general composites the maximal staircase remains open. We prove it through n−(n/p−1)/2+1 for every odd composite n with smallest prime factor p. For every even n≥4 with odd part b the proof reaches n−max(2,(b−1)/2). See [the exact binary threshold](BINARY.md) and [the extra rational rung](RECOVERY.md). The [linear horizon theorem](LINEAR.md) gives full recovery by order 4n for all n, improving the older divisor bound. We also reduce the unsolved timing condition to an explicit small residual rank. No actual-grid counterexample was found. Numerical precision still matters, as shown in [the earlier conditioning report](../STABILITY.md).
+**[Full staircase at every prime](PRIMES.md).** Rank equals min(n+k(n−1), n(n+1)) for all k. The order-(n+1) kernel is a line. For proper odd prime powers full recovery takes at most n+3. See [the fast comparison](REPAIR.md), [even grids](EVEN.md) and [slow cut factors](CUTS.md). For general composites the maximal staircase remains open. We prove it through n−(n/p−1)/2+1 for every odd composite n with smallest prime factor p. For every even n≥4 with odd part b the proof reaches n−max(2,(b−1)/2). See [the exact binary threshold](BINARY.md) and [the extra rational rung](RECOVERY.md). The [depth continuation theorem](MIRROR.md) gives full recovery by n+O(√n) for all n, improving the [older linear horizon](LINEAR.md). We also reduce the unsolved timing condition to an explicit small residual rank. No actual-grid counterexample was found. Numerical precision still matters, as shown in [the earlier conditioning report](../STABILITY.md).
 
 ![Support obstruction, nine-ring rank and arithmetic prefix](passive.png)
 
@@ -38,6 +38,10 @@ Since an incomplete stall is now impossible, the proposed staircase holds exactl
 
 | Check | What was tested |
 |---|---|
+| [slowbasis.py](slowbasis.py) | Both subgroup loops for PRIMES and independent slow graph agreement through 25. |
+| [mirror.py](mirror.py) | All local identities of MIRROR. The 64-site reduction bounds the finite obligations by 264. |
+| [Prime.lean](Prime.lean) | [Arithmetic components](prime-lean.txt) of PRIMES and MIRROR, including the separated gap and valuation threshold. |
+| [repair.py](repair.py) | Actual shifted host rows, early index failure at n=25, the final binary obstruction at powers of two and exterior cut divisors. |
 | [period.py](period.py) | All odd residue classes of the repeating state, counter increments and both boundary regions. |
 | [Loop.lean](Loop.lean) | Counter splice, arithmetic induction from the checked premises, and nullity accounting. [Axioms](loop.txt). |
 | [quotient.py](quotient.py) | Quotient dimensions with arbitrary higher terms. [Exact results](quotient.json). |
@@ -71,6 +75,12 @@ Here the two sparse pairs are (10,24) and (3,31). [digits.py](digits.py) prepare
 
 The residues q/8 and r/16 modulo two recover the bits. In particular reducing both slopes at the first precision misses the second distinction. [Exact directions](digits_data.json), [native comparisons](digits.obl), [Rust receipt](digits.json). The historical interpreter checks eight judgments on the attained table. The calculation of the currents and the supplied exact residue comparisons are external. These are arithmetic probes of a proof step. The full initial read can already distinguish preparations in characteristic zero.
 
+## Native eleven-ring replay
+
+[prime.py](prime.py) constructs eleven rational amount directions X in host order. All are invisible through order 11. Bins 0 through 9 at order 12 and bin 0 at order 13 read out the identity matrix on X. The directions are obtained by an exact right inverse on these specified rows together with all earlier independent rows. The code separately pushes them through each link using the original volumes, splitting each amount evenly between its two bins. This construction illustrates the theorem at n=11. It contributes no size induction.
+
+Take the amount background of all ones, and add any subset of the eleven directions divided by one plus the largest absolute row sum of X. The result is positive and of unchanged total. The full binary family of 2048 cases has 1, 1024 and 2048 distinct records through orders 11, 12 and 13 respectively. The background evolves. Its known contribution must be subtracted before multiplying by the scale. [Data](prime_data.json) include that scale and hashes of the directions. The [native table](prime.obl) takes the background and the eleven single additions. The original Rust interpreter confirms [13 judgments](prime.json), including failure on removal of each one of the eleven selected readings. Minimality refers to this selected table. The remaining bin and other order-13 readings are excluded from that deletion test. The arithmetic is exact, with no finite signal floor guaranteed.
+
 ## Native nine-ring replay
 
 The 90-state stack has rank 89 through order 10. Choose its unique kernel line u normalized by (R L¹¹u)₀=1. Let W have columns L²u, Lu, u and let J contain bin zero at orders 9, 10, 11. Then T=JW is unit lower triangular. For bits b prepare the amount vector
@@ -89,6 +99,9 @@ python3 passive/test_wall.py
 python3 passive/residue.py
 python3 passive/recovery.py
 python3 passive/period.py
+python3 passive/repair.py
+python3 passive/slowbasis.py
+python3 passive/mirror.py
 python3 passive/precision.py
 python3 passive/check_sharp.py
 python3 passive/reveal.py
@@ -97,8 +110,10 @@ python3 passive/digits.py
 python3 passive/wedge.py
 python3 passive/lift.py
 python3 passive/line.py
+python3 passive/prime.py
 lean passive/Passive.lean
 lean passive/Loop.lean
+lean passive/Prime.lean
 python3 passive/plate.py
 python3 passive/test_atlas.py
 sh native.sh . "$(mktemp -d "$PWD/.runtime.XXXXXXXX")"

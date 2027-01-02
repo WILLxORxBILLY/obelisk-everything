@@ -41,3 +41,21 @@ theorem earlier (n k r : Nat) (hk : k ≤ n+1)
 #print axioms lastLine
 #print axioms earlier
 end TrackT.Prime
+
+namespace TrackT.Mirror
+
+-- The separated neighborhoods used in the local identities.
+theorem gap (n i j : Nat) (hn : 264 < n) (div : n%4=0)
+    (h : i ≤ j) (k : j < n) :
+    89 ≤ i ∨ 89 ≤ j-i ∨ 89 ≤ n-1-j := by omega
+
+theorem reduction (n : Nat) (hn : 264 < n) (div : n%4=0) :
+    4 ≤ n-64 ∧ (n-64)%4=0 ∧ n-64 < n ∧ (n-64)%16=n%16 := by omega
+
+theorem tail (a q s : Nat) (h : a+5 ≤ 2*q+(q+1)/2) (large : q ≤ s) :
+    a+5 ≤ 2*s+(s+1)/2 := by omega
+
+#print axioms gap
+#print axioms reduction
+#print axioms tail
+end TrackT.Mirror
