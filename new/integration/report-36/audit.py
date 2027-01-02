@@ -62,7 +62,7 @@ def psd(M):
     assert all(D[i,i]>0 for i in range(k))
     if len(A)>k:assert flint.fmpz_mat(A.tolist()).rank()==k
     return k
-def audit(q,r,mode=''):
+def audit(q,r,mode='',emit=False):
     z=json.loads(Path('certificates/%d-%d.json'%(q,r)).read_text())
     args=() if mode=='R' else (q,r,q*r==256,q==r)
     rows=equations(*args)
@@ -80,7 +80,10 @@ def audit(q,r,mode=''):
         del y
         print('verified',w,len(table),time.time()-a)
     Path('data').mkdir(exist_ok=True)
-    Path('data/blocks-%d-%d.json'%(q,r)).write_text(json.dumps(table,separators=(',',':'))+'\n')
+    target=Path('data/blocks-%d-%d.json'%(q,r))
+    expected=json.dumps(table,separators=(',',':'))+'\n'
+    if emit:target.write_text(expected)
+    assert target.read_text()==expected
 if __name__=='__main__':
     args=(*map(int,sys.argv[1:3]),*sys.argv[3:])
     if os.getenv('ROUND'):round_table(*args)

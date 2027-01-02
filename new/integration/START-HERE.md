@@ -2,6 +2,8 @@
 
 **December 21, Opportunity B.** What must a closed device retain to answer the actual questions after any permitted continuation? The controller supplies legal letters. Each letter has one fixed unitary. The device has one initial preparation, no intermediate readout or disposal, and one terminal request. All persistent registers count. Machines may depend on the horizon.
 
+**[Report 36 · The fourth-copy threshold is 26](report-36/README.md)** · [Atlas](report-36/index.html) · [Replay and handoff](report-36/06-ledger.md). The unrestricted message interval is now **26–64**. A 233-term certificate excludes through 25 with the support test. Exact rational tables pass all degree-eight comparisons at 26 and in the 32-by-8 square case. Five qubits remain open. The path error theorem keeps the actual legal turns.
+
 **[Report 35 · The rank-19 obstruction and the five-qubit barrier](report-35/README.md)** · [Atlas](report-35/index.html) · [Replay and handoff](report-35/07-ledger.md). The unrestricted two-write bound is now 20–64. A positive combination of 21 squared norms excludes 19 by 14. At 32 sent dimensions the complete degree-six test passes at every retained rank from 8 through 32, even with flat marginals. Topology separately excludes 29–32. The actual decision at ranks 8–28 is open.
 
 **[Report 34 · The hidden rotations disappear](report-34/README.md)** · [Atlas](report-34/index.html) · [Replay and handoff](report-34/06-ledger.md). At two writes the full turn language forces the product marginal test. Five qubits cannot preserve two independent Pauli labels or confine even one old eight-space to eight message dimensions throughout. Six qubits suffice with no local sharp questions. Unrestricted feasibility at 32 remains open.

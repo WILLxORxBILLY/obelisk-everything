@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can five qubits recover two writes? • Obelisk 36</title>
+<style>
+*{box-sizing:border-box}body{background:#e2e8e8;margin:0;font:16px/1.48 system-ui,sans-serif;color:#152c3a;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto}article{background:#fcfcfa; padding:clamp(16px,4vw,48px);margin:18px 0;box-shadow:0 3px 16px #20384012}
+h1{font-size:clamp(28px,3.7vw,45px);line-height:1.07;letter-spacing:-.04em;max-width:960px;margin:13px 0}p{max-width:900px;margin:10px 0 18px}b{color:#075a58}.k,nav,label{font:bold 13px/1.5 ui-monospace,monospace;color:#126662;letter-spacing:.03em}
+nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:16px 0 0}a{color:inherit}
+.box{background:#eaf2f1;padding:18px 22px;border-top:3px solid #08776c}h2{font-size:20px;letter-spacing:-.025em;margin:0 0 9px}
+.row{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:center}.ctrl{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:14px 0}
+button,select,input{accent-color:#00776b;font:600 15px system-ui;background:white;color:#183545;border:1px solid #97adad;padding:9px;border-radius:4px;max-width:100%;cursor:pointer}
+button{background:#133547;color:white}svg{width:100%;display:block}svg text{font:14px system-ui;fill:#19384a}svg .tiny{font:12px monospace}svg .val{font:bold 17px system-ui}
+.fact{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d2e0df;margin:15px 0}
+.fact div{padding:15px;background:#eef3f3;font-size:14px}.fact b{font-size:clamp(24px,3vw,35px);line-height:1.1;display:block;margin-bottom:5px}
+footer{margin-top:20px;padding-top:13px;border-top:1px solid #bdcece;font-size:14px;color:#425967}
+.warn{color:#993d23}.notice{padding:14px;background:#153446;color:#f4f8f7}
+@media(max-width:790px){.row{grid-template-columns:1fr;gap:12px}.fact{grid-template-columns:1fr}.fact div{padding:9px}.fact b{display:inline-block;margin-right:15px}.box{padding:13px}.ctrl{gap:8px}article{margin:10px 0}nav{font-size:12px}svg text{font-size:15px}}
+.ctrl{gap:10px}.n{font:600 13px monospace;color:#23677a}input[type=range]{min-width:95px;padding:4px}button.on{background:#05786b;box-shadow:inset 0 -3px #ffc673}svg text{font-size:13px}select{max-width:100%}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pill{background:#fff;padding:7px 10px;display:inline-block;border-left:4px solid #006f71;font:600 14px monospace}.k{letter-spacing:.06em}.ctrl label{display:flex;align-items:center;gap:6px}output{overflow-wrap:anywhere}.small{font-size:14px}#masks button{font:600 14px monospace}svg [tabindex],svg [data-pick]{cursor:pointer}h2{line-height:1.3}input{width:120px}details{font-size:14px;overflow-wrap:anywhere}svg .big{font-size:20px;font-weight:bold}svg text.mono{font:12px monospace}
+@media(max-width:650px){.split{grid-template-columns:1fr}nav{gap:10px}svg text{font-size:14px}.k{font-size:11px}}
+</style>
+<nav><a href="#map">01 / Boundary</a><a href="#dual">02 / Exclusion</a><a href="#moments">03 / Positive blocks</a><a href="#loops">04 / Matching lab</a><a href="#tails">05 / Stability</a></nav>
+<main>
+<article id="map">
+<div class=k>OBELISK &nbsp; / &nbsp; INTEGRATION 36 &nbsp; · &nbsp; FOUR COPIES &nbsp; / &nbsp; 01</div>
+<h1>Where the fourth copy stops</h1>
+<p>Two writes, one quantum message. A reversible writer holds 256 levels. The receiver owns the coherent path. No intermediate release, history supplement or free flag.</p>
+<div class=fact><div><b>20 → 26</b>Lower endpoint in levels</div><div><b>32</b>Five qubits still undecided</div><div><b>64</b>Constructed upper endpoint</div></div>
+<div class=row><div><div id=grid></div><div class=small>Rows count retained levels. Columns count sent levels. Select a cell or use the sliders.</div></div>
+<div><div class=ctrl><label>Sent <input type=range min=19 max=32 value=25 id=q></label><label>Retained <input type=range min=8 max=32 value=20 id=r></label></div>
+<div class=box><b id=pair></b><h2 id=status></h2><span id=explain></span></div>
+<div class=ctrl><button id=cut>Last exclusion</button><button id=pass>First pass</button><button id=square>Square sender</button></div>
+<p class=small>The support filter applies to actual ranks. Passing means an ambient polynomial test admits a table. Padding can leave unused levels.</p></div></div>
+<footer>Read the scale in levels. The current physical interval is 26–64. The register tests below have an exact threshold of 26.</footer>
+</article>
+<article id="dual">
+<div class=k>02 / EXACT DUAL &nbsp; · &nbsp; 3,794 ADDRESSES → 502 COORDINATES</div>
+<h1>A negative sum of nonnegative terms</h1>
+<p>Each term evaluates a positive matrix on an integer vector. The product equations force a negative unit coefficient. Charge every other coordinate its worst possible sign.</p>
+<div class=ctrl><label>Exclusion <select id=which></select></label><label>Residual index <input id=jj type=range min=0 value=0 max=500></label><button id=rev>Reverse the unit sign</button></div>
+<div class=row><div id=bars></div><div><div class=box id=term></div><p class=small>Each point is one nonzero residual in decreasing absolute order. The red marker follows the slider. Axis values are fractions of the absolute unit term.</p><details><summary>Exact signed totals</summary><output id=cost></output></details></div></div>
+<footer>Plots use rounded ratios. Acceptance uses unreduced integers and exact rational comparisons. The sign reversal is a deliberately invalid certificate.</footer>
+</article>
+<article id="moments">
+<div class=k>03 / MATRIX AUDIT &nbsp; · &nbsp; 105 × 105 × 24 × 24</div>
+<h1>Positive on every square through degree eight</h1>
+<p>Inspect all 3,096 blocks in each rational table. Each point compares the full matrix order with its exact rank. Congruence and a full rank check keep the singular directions in the test.</p>
+<div class=ctrl><label>Table <select id=table><option>26-20</option><option>28-24</option><option selected>32-8</option></select></label>
+<label>Conjugated copies <select id=w><option>0</option><option>1</option><option selected>2</option></select></label><label>Block <input id=idx type=range min=0 max=1295 value=0></label><button id=large>Largest rank</button></div>
+<div class=row><div id=cloud></div><div><div class=box id=block></div><p id=orientation></p><p class=small>Circle area grows with the number of blocks at one coordinate. Rank zero is drawn on the baseline. The diagonal is full rank.</p></div></div>
+<footer>A moment table is a consistent set of tests. A real encoder needs one common factor. The 32 × 8 table also passes both flat marginals and the onto equations.</footer>
+</article>
+<article id="loops">
+<div class=k>04 / OBELISK F12 &nbsp; · &nbsp; THE MISSING COMPARISON</div>
+<h1>Four colors that must meet</h1>
+<p>Delete any one color, allowing separate relabelings of the remaining ends. These two addresses look identical. Follow a return word through all four matchings to see what changed.</p>
+<div class=ctrl><label>Twin pair <select id=twins></select></label><label>Trace word <select id=word></select></label><label>Start <select id=start></select></label><button id=swap>Swap A and B</button></div>
+<div class=split><div id=left></div><div id=right></div></div>
+<div class=ctrl id=masks></div><div id=cover></div><div class=ctrl><button id=repair>Load least repair</button><button id=clear>Use shadows only</button><span id=count></span></div>
+<footer>Toggle the eight useful masks to test all 24 collisions. A hit means some end returns, with either input ordering. The grid scores which pairs are distinguished. Every triple fails. The four-probe optimum uses exactly three change gates to recover the higher-price bit from the declared nine inputs.</footer>
+</article>
+<article id="tails">
+<div class=k>05 / STABILITY &nbsp; · &nbsp; A NECESSARY TRADEOFF</div>
+<h1>The obstruction survives small errors</h1>
+<p>Clipping a message and allowing path-dependent remainders both spend the same certificate margin. Select a cut and move the leakage slider. Each axis is normalized by its own exact intercept.</p>
+<div class=ctrl><label>Sent cutoff <select id=spec></select></label><label>Leakage <input id=leak type=range min=0 max=125 value=28></label><button id=zero>Exact recovery</button><button id=hard>Hard dimension cap</button></div>
+<div class=row><div id=trade></div><div><div class=box id=margin></div><p class=small>Leakage is worst trace norm from the common mean. Message tail is normalized Choi mass above the cutoff. At zero tail, the failure bound uses an equal coherent pair with orthogonal reference labels.</p><div id=dep class=small></div></div></div>
+<footer>Every point strictly below the diagonal is impossible. No attainability is claimed on its boundary. The proof keeps exact writer and turn action throughout.</footer>
+</article></main>
+<script>const D=@@DATA@@;</script><script>@@JS@@</script></html>

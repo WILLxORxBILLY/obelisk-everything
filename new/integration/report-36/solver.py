@@ -58,5 +58,5 @@ if __name__=='__main__':
     B=basis(equations(q,r,q*r==256,q==r))
     T=B/np.linalg.norm(B,axis=0)
     for w in range(3):
-        H=pivots(q,r,w,T)
+        H=pivots(q,r,w,B)
         print(sorted([(len(v),k)for k,v in H.items()],reverse=True)[:10])

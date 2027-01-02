@@ -53,7 +53,7 @@ def contract(q,r,w,terms):
         t*=pr
     result[result>t//2]-=t
     return result
-def verify(q,r):
+def verify(q,r,emit=False):
     rows=equations()
     B=basis(rows)
     _,L=eliminate(rows)
@@ -67,7 +67,10 @@ def verify(q,r):
     rest=sum(abs(F(int(b[j]),int(B[i,j]))) for j,i in enumerate(L)if j!=p)
     print('cut',q,r,len(terms),len(set(k for k,_,_ in terms)),len(c.nonzero()[0]),'cost',cost,'rest',rest,'ratio',float(rest/abs(cost)))
     assert cost+rest<0
-    Path('data/proof-%d-%d.json'%(q,r)).write_text(json.dumps(dict(q=q,r=r,terms=len(terms),blocks=len(set(k for k,_,_ in terms)),cost=str(cost),tail=str(rest),row=list(c)))+'\n')
+    target=Path('data/proof-%d-%d.json'%(q,r))
+    expected=json.dumps(dict(q=q,r=r,terms=len(terms),blocks=len(set(k for k,_,_ in terms)),cost=str(cost),tail=str(rest),row=list(c)))+'\n'
+    if emit:target.write_text(expected)
+    assert target.read_text()==expected
 if __name__=='__main__':
     q,r=map(int,sys.argv[1:3])
     if os.getenv('ROUND'):export(q,r)
