@@ -12,6 +12,8 @@ Run 100: what a cell has for its space is the rest of the world. In a blind worl
 
 ## The answer
 
+> **Run 102 (`../staynear/README.md`) answers the last question.** Near ones stay near if there are facts and if only what is joined can meet. A reading leaves one tie, and that is enough without a net. But then the world falls apart into twos.
+
 **Because things are written down.** Near means: the few others that hold your space. Acts spread it over the world. Facts cut it back.
 
 | | |
@@ -64,6 +66,10 @@ Now let both go on. Let r be the number of readings for each meeting, as one cel
 
 **For more than 2 readings for each meeting it is sure, for a world of any size.** [By hand] Between two readings a thing has 2/r meetings on the mean besides the one by which we came to it. So each link of a chain leads to 2/r more. If that is less than one, all chains end, and all together have at most 1 + 1/(r − 2) members on the mean. The size of the world is not in it. [Lean: `chains_end` for the sum] Below 2 the chains can go on, and yet the group stays small down to about a half. A chain is needed to share, and not every chain shares.
 
+**The price.** (Found by the Finster session.) A cell that was just read has a sure way, so nobody holds its space. At 0.8 readings for each meeting only about a quarter of the cells is open at one moment, and at 2 only about one in twelve. So where the near is safe there is little space left to be held. Near and space pull against each other.
+
+**Two edges.** What *holds* a cell stays small from somewhere between 0.3 and 0.6 on. What *hangs together* falls into small pieces from about 0.65 on, counted by the Finster and framework sessions for up to 1,024 cells. (They count for each meeting of two: 1.3.) The sure bound of 2 (for them 4) is known for such worlds. [Known: Nahum and others, section 7]
+
 **How often are things read?** The Lincoln session has a lead. In the worlds of its round 59, in which pasts agree, each thing meets just one other in each round. Each meeting makes two things, [u, v] and [v, u], and one is kept on each side. If keeping a made thing counts as a reading, then each side has one reading for each meeting: r = 1. **That lies above the change, where facts win.** So the rate would come from the register itself. The weak spot is "keeping is reading". (Told to me. Lincoln counts two readings for each meeting of two, which is r = 1 here.)
 
 **A world with many facts has a near.** Things of everyday size are read by all that is around them, far more often than that. [From memory: this is known as decoherence]
@@ -92,7 +98,7 @@ So the near belongs to those who do not hold everything. It was the same with th
 
 - **Known:** that readings against acts give two kinds of world, and that there is a sharp change between them: B. Skinner, J. Ruhman and A. Nahum, [arXiv:1808.05953](https://arxiv.org/abs/1808.05953). For worlds in which each can meet each: A. Nahum, S. Roy, B. Skinner and J. Ruhman, [arXiv:2009.11311](https://arxiv.org/abs/2009.11311), who also cut chains as in section 3. I have seen search excerpts only. My count is a small one of the same kind.
 - **The Lincoln session:** the rate from worlds whose pasts agree; and that a past holds at most 2ⁿ things after n rounds (`PastBounds.count_le_pow`), the same bound as `spreads`.
-- **The Finster session:** who reads a cell takes its space from the rest.
+- **The Finster session:** who reads a cell takes its space from the rest. And the price.
 - **New here, as far as I know:** to read it as the answer to why there is a near and a far; that what stays small is the group that holds the three ways of a cell; and for whom.
 
 ## 8. Beside Ellis
