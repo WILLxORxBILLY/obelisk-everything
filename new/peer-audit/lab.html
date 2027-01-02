@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What reaches a peer? · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ebf0eb;color:#163447;font:16px/1.42 system-ui,sans-serif}main{max-width:1290px;margin:auto;padding:22px 25px}header,nav,.tools,footer{display:flex;gap:9px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between}
+small,.tag{color:#116960;font:bold 12px/1.5 monospace;letter-spacing:.08em}h1{font:normal clamp(32px,4.6vw,58px)/1.1 Georgia,serif;margin:8px 0 18px}button,select{cursor:pointer;appearance:auto;color:#18394c;border:1px solid #bccfc8;border-radius:6px;background:white;padding:8px 12px;font-size:14px}button[aria-pressed=true],button:hover{background:#163447;color:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ce642d}input{vertical-align:middle;accent-color:#007669;max-width:135px}nav{margin:8px 0 14px}label{font-size:14px;display:inline-flex;align-items:center;gap:7px}
+article{border-radius:12px;background:#fffefa;border:1px solid #cddbd6;overflow:hidden}.tools{padding:12px 22px;min-height:55px;border-bottom:1px solid #d9e5de;background:#f5f7f2;gap:20px}svg{display:block;width:100%;min-width:760px}#stage{overflow:auto}footer{border-top:1px solid #cddbd6;padding:12px 20px;gap:19px}#caption{max-width:900px;font-size:15px;margin:0}.note{font-size:13px;color:#465b69}a{color:#036963}#save{flex-shrink:0}
+@media(max-width:650px){main{padding:15px 10px}.tools{gap:8px;padding:11px}button{padding:7px}nav{gap:4px}footer{padding:14px}svg{min-width:850px}}
+@media print{@page{size:1250px 885px;margin:0}body{background:white;-webkit-print-color-adjust:exact}main{width:1250px;padding:16px 24px}nav,button,.note,.tools{display:none}article{border:0}h1{font-size:40px;margin-bottom:5px}#stage{overflow:visible}footer{padding:8px 20px}#caption{max-width:1140px;font-size:17px}}
+</style>
+<main><header><small>OBELISK &nbsp; / &nbsp; COMPARISON DYNAMICS</small><small id="ref">3F605182 &nbsp; + &nbsp; PEER AUDIT</small></header>
+<h1>What reaches a peer?</h1><nav id="nav" aria-label="Figures"></nav>
+<article><div class="tools" id="panel"></div><div id="stage" tabindex="0" aria-label="Scrollable mathematical diagram"></div><footer><p id="caption" aria-live="polite"></p><button id="save">Save SVG</button></footer></article>
+<p class="note">Offline lab · Use the controls to vary assumptions. On narrow screens scroll across each diagram. Each plate is a mathematical model. No physical run is inferred.</p></main>
+<script>
+const data=DATA_HERE, $=id=>document.getElementById(id)
+const names=["A fixed peer","Permitted probes","Eight residents"]
+const ink='#173848',teal='#00786d',rust='#b5461d',slate='#526774',sand='#fffefa',pale='#e2f1eb',rose='#fbe7d8',rule='#c6d7d2',blue='#405e99'
+let art='',page=0
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;')
+function txt(x,y,s,size=19,c=ink,w=400,a='start',font='Arial,sans-serif'){art+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-family="'+font+'" fill="'+c+'" font-weight="'+w+'" text-anchor="'+a+'">'+esc(s)+'</text>'}
+const mono=(x,y,s,c=slate,sz=15,a='start')=>txt(x,y,s,sz,c,600,a,'monospace')
+function box(x,y,w,h,c=rule,r=0){art+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+function line(x,y,a,b,c=rule,w=2){art+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function dot(x,y,r,c){art+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function title(a,b){mono(27,31,'0'+(page+1)+'   /   '+names[page].toUpperCase(),teal);txt(26,77,a,36,ink,400,'start','Georgia,serif');txt(28,110,b,19,slate);line(27,135,1172,135)}
+function banner(a,b){box(26,546,1148,73,ink,8);mono(45,575,a,'#89e6cf',16);txt(45,603,b,19,'white')}
+function range(id,l,min,max,val){return '<label>'+l+' <input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+val+'"><output id="'+id+'out">'+val+'</output></label>'}
+function menu(id,l,list){return '<label>'+l+' <select id="'+id+'">'+list.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')+'</select></label>'}
+const get=id=>Number($(id).value)
+function go(p){
+ page=p
+ $('nav').innerHTML=names.map((n,i)=>'<button aria-pressed="'+(p===i)+'" onclick="go('+i+')">'+(i+1)+' &nbsp;'+n+'</button>').join('')
+ $('panel').innerHTML=[
+ menu('w','Reader',['x','y','z','t'])+menu('probe','Probe',['Turned input','Direct input','Restored input']),
+ menu('test','Scenario',['Two grades','Path to triangle','Separate edges','Zero reader'])+range('w','Reader',0,3,0)+menu('access','Access',['Free fusion','Turns only']),
+ menu('hit','Actor → target',data.banks.map(r=>r.name+'   '+r.actor+' → '+r.target))+range('w','Reader',0,7,7)+menu('access','Access',['Free fusion','Turns only'])
+ ][p]
+ if(p===0)$('w').value=1
+ if(p===1)$('test').value=2
+ $('panel').oninput=draw; draw();$('stage').scrollLeft=0
+}
+const list=n=>Array.from({length:n},(_,i)=>i)
+const mid=(x,y,s,c=ink,sz=21)=>txt(x,y,s,sz,c,600,'middle')
+const bit=(x,i)=>(x>>i)&1,bits=(x,n)=>list(n).map(i=>bit(x,i)).join(''),parity=x=>list(8).reduce((s,i)=>s^bit(x,i),0)
+const frow=(M,a)=>M.reduce((l,x,i)=>l^(bit(a,i)?x:0),0)
+const turn=(M,a,b)=>parity(frow(M,a)&b)?a^b:b
+const mask=a=>list(8).filter(i=>bit(a,i)).join(' + ')
+function draw(){
+ art='';box(0,0,1200,638,sand)
+ let note=[positive,scenarios,historical][page]()
+ document.querySelectorAll('input').forEach(i=>$(i.id+'out').value=i.value)
+ $('stage').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+names[page]+'" viewBox="0 0 1200 638"><title>'+names[page]+'</title><desc>'+esc(note)+'</desc>'+art+'</svg>'
+ $('caption').innerText=note
+}
+function positive(){
+ let r=data.tests[1],w=get('w'),p=get('probe'),lab=['x','y','z','t'],vals=[]
+ title('A peer can keep every direct answer','One turn by y sends x to x + y. Only the comparison between the first and third labels flips. Both configurations are full bases.')
+ ;[r.M,r.N].forEach((M,k)=>{
+  let x=31+k*580
+  box(x,155,555,352,'#f0f4ef',10)
+  mono(x+20,188,k?'SECOND   /   x + y AT SLOT x':'FIRST    /   x AT SLOT x',teal)
+  let pos=[[79,247],[188,349],[316,247],[461,247]]
+  for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)if(bit(M[i],j)){
+     let [x1,y1]=pos[i],[x2,y2]=pos[j]
+     line(x+x1,y1,x+x2,y2,r.M[i]>>j&1?slate:rust,4)
+  }
+  pos.forEach(([u,v],i)=>{dot(x+u,v,28,w===i?teal:ink);mid(x+u,v+6,k===1&&i===0?'x+y':lab[i],sand,19)})
+  mono(x+24,411,'ROW OF '+lab[w]+'    '+bits(M[w],4),slate,18)
+  let b=p===0?turn(M,1,4):4,v=parity(M[w]&b);vals.push(v)
+  txt(x+24,467,'B('+lab[w]+', '+(b===4?'z':(k?'x+y+z':'x+z'))+')',26,ink,600)
+  dot(x+498,450,30,v?teal:ink);mid(x+498,459,v,sand,26)
+ })
+ banner('DIRECT ROW   '+(r.M[w]===r.N[w]?'SAME':'CHANGED')+'     /     TERMINAL BIT   '+vals.join(' → '),
+ ['The probe is turn(x, z) on each side. The actor is the current value at x.','The probe is z in both cases. No intermediate turn is used.','Using the same actor twice restores z. A terminal reading can miss the intermediate difference.'][p])
+ return 'Green marks the selected peer. Orange marks the changed comparison. These are input labels, so x names the first slot on both sides. The displayed rows use x, y, z, t in order.'
+}
+function terminal(r,w,mixed){
+ let a=r.readers[w],n=mixed?a.cost:a.path.length-1
+ let seq=a.path, label='No separating probe'
+ if(n>=0){
+  if(!n)label='Read label '+seq[0]
+  else if(mixed)label='Turn '+mask(a.probe)+' by ('+mask(a.actor)+')'
+  else label='Start '+seq[0]+'   /   actors '+seq.slice(1).join(', ')
+ }
+ let readings=[r.M,r.N].map(M=>{
+   if(n<0)return '–'
+   let b=mixed&&n===1?turn(M,a.actor,a.probe):seq.slice(1).reduce((z,i)=>turn(M,1<<i,z),1<<seq[0])
+   return parity(M[w]&b)
+ })
+ return {n,label,readings}
+}
+function graph(x,y,r,second,w){
+ let M=second?r.N:r.M, n=M.length
+ let pos=list(n).map(i=>[x+119*Math.sin(i*2*Math.PI/n),y-119*Math.cos(i*2*Math.PI/n)])
+ for(let j=0;j<n;j++)for(let i=0;i<j;i++)if(bit(M[i],j)){
+   let ch=bit(r.N[i]^r.M[i],j)
+   line(...pos[i],...pos[j],ch?rust:'#94a7aa',ch?4:2)
+ }
+ pos.forEach(([u,v],i)=>{
+   if(i===w)dot(u,v,25,teal)
+   dot(u,v,18,i===w?teal:r.M[i]===r.N[i]?ink:rust);mid(u,v+6,i,sand,17)
+ })
+}
+function scenarios(){
+ let r=data.tests[get('test')],n=r.M.length;$('w').max=n-1
+ let w=get('w'),m=!get('access'),a=terminal(r,w,m)
+ title('A separating test depends on the allowed operations','Compare the same reader against program probes on each side. Orange indicates altered edges and affected raw rows.')
+ ;[187,543].forEach((x,i)=>{
+    mono(x,173,i?'SECOND':'FIRST',slate,16,'middle')
+    graph(x,342,r,i,w)
+    mono(x,516,'ROW '+bits((i?r.N:r.M)[w],n),teal,17,'middle')
+ })
+ line(725,155,725,518)
+ mono(758,187,'READER '+w+'    /    '+(m?'FREE FUSION':'TURNS ONLY'),teal)
+ txt(758,250,a.n<0?'Impossible':a.n===0?'Direct':a.n+' turn'+(a.n===1?'':'s'),37,ink,600)
+ txt(758,301,a.label,22,ink)
+ txt(758,367,'Terminal comparison',19,slate)
+ mid(949,440,a.readings.join('  →  '),a.n<0?slate:teal,49)
+ let msg=['The two tables coincide. The internal observer cannot distinguish this pair.','The changed edge touches 0 and 2. Their neighbors can reach it by one turn.','Fusion can join the disconnected components in a probe. Original-label turns alone cannot cross that gap.','Reader 0 is silent to the whole input span and remains so on all generated probes.'][get('test')]
+ banner('ACCESS TEST   /   '+(a.n<0?'NO SEPARATION':'DISTINGUISHABLE'),msg)
+ return 'The selected reader is green. The probe can start at any named input. Free fusion also permits sums of inputs. A dash means no distinguishing program of the selected kind exists.'
+}
+function historical(){
+ let r=data.banks[get('hit')],w=get('w'),m=!get('access'),a=terminal(r,w,m)
+ title('The eight-grade experiment','Choose one of the 64 ordered positive hits in E or U. Each square compares the labels in its row and column.')
+ ;[r.M,r.N].forEach((M,j)=>{
+   let x=70+347*j
+   mono(x,171,j?'AFTER HIT':'BEFORE HIT',teal,16)
+   M.forEach((row,i)=>{
+     mid(x-19,228+i*37,i,i===w?teal:slate,16)
+     mid(x+17+i*37,197,i,slate,15)
+     M.forEach((t,k)=>{
+       let u=x+k*37,v=205+i*37,b=bit(row,k),ch=bit(r.N[i]^r.M[i],k)
+       box(u,v,34,34,ch?(b?rust:rose):b?ink:i===w?'#a1d8c7':'#e6ece7',3)
+       if(ch||w===i)mid(u+17,v+23,b,b?sand:ink,16)
+     })
+   })
+   line(x-5,205+w*37,x-5,239+w*37,teal,5)
+ })
+ line(743,161,743,518);mono(775,174,r.name+'   /   '+r.actor+' ACTS ON '+r.target+'    /    PEER '+w,teal)
+ txt(775,236,a.label,23,ink,600)
+ mono(775,283,'BIT  '+a.readings.join(' → '),teal,20)
+ ;[['With fusion',r.readers[w].cost],['Turns only',r.readers[w].path.length-1]].forEach(([l,q],i)=>{
+    box(773,325+i*77,381,65,i===+(!m)?pale:'#eef1ee',7)
+    txt(792,365+i*77,l,20,ink,600)
+    mono(1131,365+i*77,q+' turn'+(q===1?'':'s'),teal,18,'end')
+ })
+ banner('512 PEER TESTS    /    272 DIRECT    /    240 WITH ONE TURN WHEN FUSION IS AVAILABLE','Without free fusion, 24 of the cases require a second turn. A positive contact does not by itself supply a test.')
+ return 'Orange marks changed entries, green marks the selected row. A hit changes one resident. The probe is an additional computation. Its cost excludes access and restoration.'
+}
+$('save').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([document.querySelector('svg').outerHTML],{type:'image/svg+xml'}));a.href=url;a.download='Obelisk-'+(page+1)+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+go(0)
+</script></html>

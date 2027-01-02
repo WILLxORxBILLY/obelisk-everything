@@ -82,6 +82,33 @@ def split():
         'prove force([0,0],0,other(internal,joint),0)']
     v=verify(save('Split',L))['values']
     assert vals(v,'joint')==[1,0] and vals(v,'plain')==[0,0]
+def menu():
+    L=['model Menu { port [x,y,z,t] compare = [[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]] }',
+        'v = turn(y,x)']
+    M=(2,5,10,4)
+    rows=[]
+    for X,key,A in [(['x','y','z','t'],'a',M),(['v','y','z','t'],'b',move(M,1,0))]:
+        x,y,z,t=X
+        tests=[x,z,'turn(z,'+x+')','turn('+x+',z)']
+        matrix=[]
+        for i,p in enumerate(tests):
+            values=['compare('+fold(X,m)+','+p+')'for m in range(1,16)]
+            L.append('read '+key+str(i)+' = '+vec(values))
+            u=[1,4,1^(4 if hit(A[0],2) else 0),4^(1 if hit(A[0],2) else 0)][i]
+            matrix.append([dot(row(A,m),u)for m in range(1,16)])
+        rows.append(matrix)
+    for i,(a,b) in enumerate(zip(*rows)):
+        diff=[r^s for r,s in zip(a,b)]
+        L+=['read d'+str(i)+' = other(a'+str(i)+',b'+str(i)+')',
+            'prove force('+vec([0]*15)+',0,other(d'+str(i)+','+vec(diff)+'),0)']
+    v=verify(save('Menu',L))['values']
+    for k,nums in zip('ab',rows):
+        for i,expected in enumerate(nums):
+            assert vals(v,k+str(i))==expected
+    c=[vals(v,'d'+str(i)) for i in range(4)]
+    assert all(any(a) for a in zip(*c))
+    assert all(not all(any(a) for a in zip(*(c[:i]+c[i+1:])))for i in range(4))
+    assert [c[2][i-1]for i in (2,8,10)]==[1,1,0] and c[3][9]==1
 cert={}
 with tempfile.TemporaryDirectory()as d:
     tmp=Path(d)/'test.obl'
@@ -89,6 +116,7 @@ with tempfile.TemporaryDirectory()as d:
     for k,a in dict(before=[1,0,1,0],after=[1,0,1,0],peerDelta=[0,0,0,0],changeInside=[0,1],sent=[1,0],remote=[0,1],restored=[1,1]).items():
         assert vals(v,k)==a
     split()
+    menu()
     for n in ('E','U'):bench(n,json.loads(Path('evidence/audit.json').read_text())['banks'])
     print('Native controls',len(cert),'reversed judgments',sum(t['reversed'] for t in cert.values()))
     savecert=Path('evidence/native.json')
