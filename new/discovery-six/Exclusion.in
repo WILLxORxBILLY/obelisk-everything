@@ -1,0 +1,52 @@
+namespace Exclusion
+open Joint
+def bank := supports.toArray
+def excluded : List (Frame × List (List Nat)) := @EXCLUDED@
+def spots (f : Frame) (j : Nat) : List Nat :=
+  f.filter (fun v => (bank[j]! >>> v) % 2 == 1)
+def grow (h : List Nat) (x : Nat) : List Nat :=
+  if h.contains x then h else h ++ h.map (fun v => v ^^^ x)
+
+-- Each j selects an observation class. Every class must admit a common move.
+def freeWin : Nat → Frame → List Nat → List Nat → Bool
+  | t, f, pool, h =>
+    pool.all fun j =>
+      let xs := spots f j
+      let span := xs.foldl grow h
+      if span.length == 16 && !(delayed original 3 f allS) then true else
+      match t with
+      | 0 => false
+      | n+1 =>
+        let group := pool.filter (fun i => spots f i == xs)
+        original.any fun a => freeWin n (act a f) group span
+
+def blocked (f : Frame) (groups : List (List Nat)) : Bool :=
+  original.all fun x =>
+    let u := act x f
+    original.all fun y =>
+      let v := act y u
+      let late := left v (left u (left f allS))
+      original.all fun z =>
+        let w := act z v
+        left w late != 0 || groups.any fun g =>
+          !g.isEmpty && (g.all fun i => i < 270 && (late >>> i) % 2 == 1) &&
+            !freeWin 3 w g [0]
+
+theorem fiveExclusions : excluded.length = 5 ∧
+    (excluded.all fun pair => blocked pair.1 pair.2) = true := by native_decide
+
+-- The same inputs are resolvable when a fourth suffix move is available.
+def relaxed (f : Frame) (groups : List (List Nat)) : Bool :=
+  original.any fun x =>
+    let u := act x f
+    original.any fun y =>
+      let v := act y u
+      let late := left v (left u (left f allS))
+      original.any fun z =>
+        let w := act z v
+        left w late == 0 && groups.all fun g =>
+          freeWin 4 w (g.filter fun i => (late >>> i) % 2 == 1) [0]
+theorem extraTurn : (excluded.all fun p => relaxed p.1 p.2) = true := by native_decide
+#print axioms fiveExclusions
+#print axioms extraTurn
+end Exclusion
