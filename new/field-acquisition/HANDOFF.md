@@ -5,6 +5,14 @@ Use [the theorem](THEOREM.md), [execution contract](EXECUTION.md) and
 [live certificate](live.json). This is a shared handoff, with no assertion
 that any sibling has consumed it.
 
+## Fixed order and causal disclosure
+
+[ORDER](ORDER.md) · [CAUSAL](CAUSAL.md) · [Native schedules](order.json) · [Checks](ORDER-SOURCES.md)
+
+* Blueprint can use ordered.compile_order(n,b,requests) when report order is fixed. Consecutive equal questions share one boundary and still require individual calls. For linear demands already known in advance, the disclosure premium does not apply.
+* Reducibility can report both input rank and the number of disjoint intervals between disclosure and the corresponding read. Only when the questions and sensor are jointly independent does the current proof give the minimax price 2(m+B). The upper schedule uses at most 2 ceil(log₂(h+1)) extra turns above 2k for general known orders of nullity h.
+* obl research can compare Blocked and OpenOrder in order-native. These replay the same masks in different orders, and each has a stale-answer refutation. The earlier fault monitors remain tied to their original order.
+
 ## Uniform zero-spare result
 
 [ZERO](ZERO.md) gives the freely ordered optimum and [SENSOR](SENSOR.md) gives a separate historical feedback protocol.

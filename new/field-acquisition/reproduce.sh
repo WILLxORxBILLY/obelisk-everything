@@ -53,6 +53,17 @@ python3 check_zero.py > zero-check.json
 cmp zero-check.json "$here/zero-check.json"
 lean Zero.lean > zero-lean.txt
 cmp zero-lean.txt "$here/zero-lean.txt"
+python3 causal.py > calendar.json
+cmp calendar.json "$here/calendar.json"
+python3 order_native.py
+cmp order.json "$here/order.json"
+diff -qr order-native "$here/order-native"
+python3 check_order.py > order-check.json
+cmp order-check.json "$here/order-check.json"
+python3 two_relations.py > two-check.json
+cmp two-check.json "$here/two-check.json"
+lean Order.lean > order-lean.txt
+cmp order-lean.txt "$here/order-lean.txt"
 if [ "${VISUALS:-0}" = 1 ]; then
     python3 visuals.py
     cmp explorer.html "$here/explorer.html"
@@ -67,5 +78,9 @@ if [ "${VISUALS:-0}" = 1 ]; then
     cmp zero.html "$here/zero.html"
     cmp zero.svg "$here/zero.svg"
     python3 zero_ui.py
+    python3 order_view.py
+    cmp order.html "$here/order.html"
+    cmp order.svg "$here/order.svg"
+    python3 order_ui.py
 fi
 echo PASS
