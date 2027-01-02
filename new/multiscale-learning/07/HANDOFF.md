@@ -1,0 +1,11 @@
+# VII · sibling handoff
+
+Use [THEOREM.md](THEOREM.md) for the continuation classes, cut bound and observation obstruction. The seven phase-labelled records saturate the Plotkin inequality. Their small-side incidence is forced. Three taps suffice for healthy inference. Seven are required here to localize any single changed cell and reject every pair. The physical terminal has a second input path because a last-tap swap can impersonate a last-cell error.
+
+Use [BUILD.md](BUILD.md) to fabricate, commission and log. This is a new board. No shunt bank or external pulse generator is required. Only the firmware image seven.hex should be flashed. Leave both EEPROM control locations erased for first boot. Never attach ISP during service. No recording device is needed for sequencing or current checks.
+
+The critical test is a physical simultaneous record of both winding voltages, shunt current, source voltage and contact outcome during startup, a no-change attempt, a real transition and release. Compare against [ELECTRICAL.md](ELECTRICAL.md). Supply plus current alone has an explicit indistinguishable pair with opposite voltage judgments. In particular, changing a current cutoff cannot force a terminal-voltage certificate. Retain failures, instrument errors and part lots. No hardware evidence was available for this release.
+
+The firmware uses logic for sequencing, XY product, correction and checking. It relies on real taps for D and R. EEPROM retains validity and commissioning status. Neither contains the target or the phase of a committed record. A fresh run cannot be authenticated solely by a successful display. Faults during replacement, EEPROM corruption, a shared last-tap fault, three changed bits, power loss during guard manipulation and unlimited retention are outside the guarantee. The pin-level simulator, exact proofs and simulated circuit grid address distinct premises.
+
+Do not compare the hardware count with a three-state-variable toy that receives a phase tag and correction address. Match the data handshakes and guard conditions as specified. The available branch started VII at e43d3a56 with original history unchanged. See SOURCE.md for primary sources and the historical interpreter compatibility dependency.

@@ -1,0 +1,95 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk VII · Cold start</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1ee;color:#142e35;font:16px/1.55 system-ui}
+main{margin:auto;max-width:1140px;padding:3vw}h1{font-size:clamp(32px,4vw,54px);letter-spacing:-.04em;line-height:1.06;margin:16px 0}
+h2,small{font:700 13px ui-monospace,monospace;color:#096855;letter-spacing:.07em}
+section{background:white;border-radius:14px;padding:19px;border:1px solid #c4d3cc;margin:14px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+button,select{font:inherit;background:#edf3ee;color:#142e35;padding:8px;border-radius:7px;border:1px solid #bccdc3;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#106958;color:white}
+button:disabled{opacity:.5;cursor:default}
+#bits,#taps{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0;text-align:center}
+#bits button{font:bold 16px monospace;padding:12px 0}#bits button.changed{background:#ac462b;color:white}
+#taps span{padding:6px;background:#e2eeed;border-radius:4px}
+#status{background:#153941;color:white;padding:12px;border-radius:6px;min-height:67px}
+input{accent-color:#0a6a58;width:100%}b{color:#096855}
+img{max-width:100%}svg{width:100%;border-radius:10px}
+p{margin:9px 0 15px}label{display:block;margin:8px 0}
+#report{font:600 15px/1.6 monospace;white-space:pre-line}
+@media(max-width:740px){.grid{grid-template-columns:1fr;gap:6px}section{padding:12px}select{max-width:100%}}
+</style><main>
+<small>MULTISCALE GEOMETRY AND LEARNING &nbsp; / &nbsp; VII &nbsp; • &nbsp; REV B</small>
+<h1>What survives a cold start?</h1>
+<p>Seven magnetic cells keep the relationship and the next action. Explore the decoder, then inspect a simulated run of the compiled firmware. This offline guide does not connect to hardware.</p>
+<section><div class=grid>
+<div><h2>01 &nbsp; / &nbsp; STORED DIFFERENCES</h2>
+<label>Start from a verified record <select id=msg></select></label>
+<p>Toggle cells to introduce changes. The controller sees only the resulting word.</p>
+<div id=bits></div>
+<small>ZERO-INPUT PREFIX TAPS</small><div id=taps></div>
+<button id=repair>Apply decision</button> <button id=clear>Restore example</button></div>
+<div><h2>02 &nbsp; / &nbsp; DECISION AT BOOT</h2>
+<div id=status aria-live=polite></div><p id=explain></p>
+<p>Distance four separates each pair of records. A single change is repairable. Two changes stop the device. Three can imitate a different record with a single error.</p>
+<button id=three>Show a false repair</button></div>
+</div></section>
+<section><div class=grid><div>
+<h2>03 &nbsp; / &nbsp; COMPILED AVR REPLAY</h2>
+<svg viewBox="75 140 1035 612" role=img aria-label="Bare board with selected transistor and relay">
+<image href="data:image/png;base64,BOARD64" width="1176" height="892"/>
+<rect id=coil width="49" height="33" fill="none" stroke="#fff386" stroke-width="4" rx="4"/>
+<rect id=relay width="77" height="52" fill="none" stroke="#fff386" stroke-width="4" rx="4"/>
+</svg></div><div>
+<h2>04 &nbsp; / &nbsp; OBSERVED VIRTUAL PINS</h2>
+<p>Trace of first-power commissioning followed by live input 111. Each pulse selects one physical winding. The simulated plant reverses the coil order on selected cells.</p>
+<label for=pulse>Pulse <b id=counter></b></label><input id=pulse type=range min=1 value=1>
+<button id=prev>Previous</button> <button id=next>Next pulse</button>
+<p id=report></p>
+<p>These timing values come from simavr. No bench observations are shown.</p></div></div></section>
+<section><div class=grid>
+<div><h2>05 &nbsp; / &nbsp; SCALE</h2>
+<label>Retain <b id=k></b> prefix taps<input id=rank min=0 max=7 value=3 type=range></label>
+<p id=loss></p><p>Omit an internal tap and two adjacent flips can disappear from all remaining readings. Healthy compression loses the ability to detect that fault.</p></div>
+<div><h2>06 &nbsp; / &nbsp; MEASUREMENT BLIND SPOT</h2>
+<label>Series wiring <b id=r></b><input id=wire type=range min=0 max=7 step=.05 value=5></label>
+<p id=voltage></p>
+<p>Steady illustration at 5.16 V with a 112.5 Ω winding, 2 Ω shunt, 0.06 Ω switch and an ideal 2.5 V ADC reference. A plausible current reading can coexist with a failed voltage margin.</p></div>
+</div></section></main>
+<script>
+const data=DATA7,el=id=>document.getElementById(id),bits=w=>Array.from({length:7},(_,i)=>w>>i&1),weight=w=>bits(w).reduce((a,b)=>a+b,0),hex=w=>'0x'+w.toString(16).toUpperCase().padStart(2,'0');
+const title=w=>w===78?'Empty':w&64?'Waiting for T, N = '+(w&1):'Complete, N D R = '+bits(w).slice(0,3).join('');
+const change=()=>{w=Number(el('msg').value);draw()};
+for(const a of data.legal)el('msg').add(new Option(title(a),a));
+let w=0;
+for(let i=0;i<7;i++){let a=document.createElement('button');a.onclick=()=>{w^=1<<i;draw()};a.id='k'+i;el('bits').append(a)}
+function draw(){
+ const base=+el('msg').value,near=data.legal.find(u=>weight(w^u)<=1),bad=near===undefined;
+ let acc=0;
+ el('taps').innerHTML=bits(w).map((x,i)=>{let a=el('k'+i);a.innerHTML='K'+(i+1)+'<br>'+x;a.className=(base^w)>>i&1?'changed':'';a.setAttribute('aria-pressed',!!x);return '<span>'+(acc^=x)+'</span>'}).join('');
+ el('status').textContent=hex(w)+' · '+(bad?'STOP — no accepted record within one change':(near===w?'Accept':'Flip K'+(1+Math.log2(near^w)))+' → '+title(near));
+ el('repair').disabled=bad||near===w;
+ el('repair').onclick=()=>{w=near;draw()};
+ el('explain').textContent=weight(base^w)+' changes from original. '+(bad?'Both status lights indicate a fault.':near===base?'The original record is recoverable.':'Outside guarantee. The wrong original would be inferred.');
+}
+el('clear').onclick=el('msg').onchange=change;
+el('three').onclick=()=>{el('msg').value='0';w=13;draw()};
+el('pulse').max=data.pulses.length;
+function playback(){
+ let i=+el('pulse').value-1,[start,addr,len,after]=data.pulses[i],before=i?data.pulses[i-1][3]:43,k=addr>>1;
+ el('counter').textContent=(i+1)+' / '+data.pulses.length;
+ const x=91+(18+28*k)*4.87;
+ el('relay').setAttribute('x',x-38);el('relay').setAttribute('y',199);
+ el('coil').setAttribute('x',x+(addr%2?34:-34)-24);el('coil').setAttribute('y',315);
+ el('report').innerText='K'+(k+1)+' · Q'+(addr+1)+' · winding '+(addr%2?'B':'A')+'\nStart '+(start/1e6).toFixed(6)+' s · '+(len/1000).toFixed(3)+' ms\n'+bits(before).join('')+' → '+bits(after).join('')+'\n'+(before===after?'No motion · try opposite coil':'Contact state changed');
+}
+el('pulse').oninput=playback;
+for(let [id,d] of [['prev',-1],['next',1]])el(id).onclick=()=>{el('pulse').value=+el('pulse').value+d;playback()};
+function levels(){
+ let k=+el('rank').value,r=+el('wire').value,i=5.16/(114.56+r),c=Math.floor(2048*i/2.5);
+ el('k').textContent=k;el('r').textContent=r.toFixed(2)+' Ω';
+ el('loss').textContent='Best largest healthy ambiguity set = '+data.min_max_fiber[k]+'. '+(k<7?'Fault coverage incomplete.':'All cell positions observable.');
+ el('voltage').textContent='ADC '+c+(c>=26&&c<=43?' passes':' fails')+' · winding '+(112.5*i).toFixed(3)+' V'+(112.5*i<5?' falls below target.':' meets target.');
+}
+el('rank').oninput=el('wire').oninput=levels;draw();playback();levels()
+</script></html>

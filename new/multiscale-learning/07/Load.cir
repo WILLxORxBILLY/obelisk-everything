@@ -1,0 +1,37 @@
+VII DC bench, low side sink, differential winding probes and 2R shunt
+Vrail raw 0 5.16
+Rfeed raw p 0.45
+Rwire a ret 0.45
+Rgate ctrl g 380
+Rdown g src 100k
+Cgate g src 3n
+Cgd g ret 100p
+Cds ret src 500p
+Mgate ret g src src logic W=1m L=1m
+.model logic NMOS(level=1 Vto=2 Kp=10 Rd=.01 Rs=.01)
+Rshunt src 0 2
+Rf src isense 1k
+Cf isense 0 10n
+Vkey ctrl 0 pulse(0 5 1m .5u .5u 19993u 1)
+Rcoil p w 112.5
+L1 w a 0.05
+Ridle p u 112.5
+L2 b u 0.05
+Kcouple L1 L2 0.95
+D1 a ca tv
+D2 p ca tv
+D3 b cb tv
+D4 p cb tv
+.model tv D(Bv=11.5 Ibv=1m Rs=1 Is=1n N=1.5 Cjo=1n)
+Cidle b 0 500p
+Rleak b 0 10Meg
+.options method=gear reltol=1e-5
+.control
+set wr_vecnames
+set wr_singlescale
+set noaskquit
+tran 2u 32m
+wrdata run.dat v(isense) v(ret) v(p,a) v(p,b) i(L1) i(L2)
+quit
+.endc
+.end
