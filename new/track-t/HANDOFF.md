@@ -2,6 +2,8 @@
 
 ## Passive g=0 update
 
+* **Prime-power towers.** [TOWER](passive/TOWER.md) confines uncertain orders to a constant-length interval for each fixed odd prime. At every power of 3, 5, 7, 11, 13, 17 and 19 maximal growth holds through at least n−1.
+
 * **All odd primes closed.** [PRIMES](passive/PRIMES.md) proves the full staircase, including the single line at n+1 and its detection at n+2. A divided exterior checkerboard basis absorbs every integral repair by higher rows. This works for all n≥3 with 4∤n once the high window generates the fast lattice. In particular n+3 suffices at proper odd prime powers. For composites test the index of the early fast rows and their coupling to the low rows. At multiples of four the slow test can also lose rank. Do not assume a short lattice index is a rational defect. No calibration changes.
 
 * **First loss at odd sizes.** [PREFIX](passive/PREFIX.md) proves maximal rank through n+1−ceil(2√n) and a terminal nullity bound of 1+D/2. For the remaining obstruction study the reflected polynomial sums u_i, starting with (3). A test on symmetric relations alone misses them. The finite chart uses the sharper reciprocal tests.
