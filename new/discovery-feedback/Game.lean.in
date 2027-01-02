@@ -1,0 +1,72 @@
+import Std
+namespace Feedback
+
+abbrev Frame := List Nat
+abbrev Cell := List Nat
+
+def root : Frame := @ROOT@
+def rows : Array Nat := #@ROWS@
+def bank : Array Nat := #@BANK@
+def guide : ByteArray := "@GUIDE@".toUTF8
+def hint (n : Nat) : Nat :=
+  16 * (guide[2*n]!.toNat - 65) + (guide[2*n+1]!.toNat - 65)
+
+def move (f : Frame) (a : Nat) : Frame :=
+  f.map fun v =>
+    let w := v &&& rows[a]!
+    let b := (List.range 8).foldl (fun s j => s + ((w >>> j) % 2)) 0
+    v ^^^ ((b % 2) <<< a)
+
+-- A whole ordered chart, each entry is a two-bit code.
+def obs (f : Frame) (i : Nat) : Nat :=
+  let x := bank[i]!
+  f.foldl (fun acc v => 4*acc + ((x >>> (2*v)) % 4)) 0
+
+def fibre (f : Frame) (s : Cell) (y : Nat) : Cell :=
+  s.filter fun i => obs f i == y
+
+-- Unlimited chart reads at each stop, arbitrary actions chosen separately by answer.
+def Can : Nat → Frame → Cell → Prop
+  | 0, f, s => ∀ y, (fibre f s y).length ≤ 1
+  | t+1, f, s => ∀ y, (fibre f s y).length ≤ 1 ∨
+      ∃ a ∈ List.range 8, Can t (move f a) (fibre f s y)
+
+def block : Nat → Frame → Cell → Nat → Bool
+  | 0, f, s, n => decide (1 < (fibre f s (obs f (hint n))).length)
+  | t+1, f, s, n =>
+    let z := fibre f s (obs f (hint n))
+    decide (1 < z.length) && (List.range 8).all fun a =>
+      block t (move f a) z (8*n+1+a)
+
+theorem sound (t : Nat) (f : Frame) (s : Cell) (n : Nat)
+    (h : block t f s n = true) : ¬ Can t f s := by
+  induction t generalizing f s n with
+  | zero =>
+    intro yes
+    rw [block] at h
+    rw [Can] at yes
+    exact (Nat.not_le_of_lt (of_decide_eq_true h)) (yes _)
+  | succ t ih =>
+    intro yes
+    simp only [block, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at h
+    rw [Can] at yes
+    rcases yes (obs f (hint n)) with short | ⟨a, ha, step⟩
+    · exact (Nat.not_le_of_lt h.1) short
+    · exact ih _ _ _ (h.2 a ha) step
+
+def initial : Cell := List.range bank.size
+theorem checked : block 5 root initial 0 = true := by native_decide
+theorem noFive : ¬ Can 5 root initial := sound _ _ _ _ checked
+
+-- Every excluded edge charged and all signs independent at equality.
+theorem atMinimum (hits misses : Nat)
+    (signs : 4*4320 ≤ hits) (pairs : 270*15*16 ≤ 2*misses)
+    (exactMean : hits+misses = 49680) : hits = 17280 ∧ misses = 32400 := by omega
+
+theorem bothSigns (cost plus minus : Nat) (lo : cost ≤ plus)
+    (hi : cost ≤ minus) : 2*cost ≤ plus+minus := by omega
+end Feedback
+#print axioms Feedback.sound
+#print axioms Feedback.noFive
+#print axioms Feedback.atMinimum
+#print axioms Feedback.bothSigns
