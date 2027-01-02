@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Step 296: the bill where both sides pay, more circuits</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#d6dbe4;--bg:#fbfbfd;--card:#fff}
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:24px;max-width:980px}
+h1{font-size:21px;margin:0 0 4px}h2{font-size:16px;margin:0 0 8px}p.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+button,select{font:inherit;font-size:14px;padding:4px 10px;margin:2px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+table{border-collapse:collapse;font-size:13px}td,th{border:1px solid var(--line);padding:3px 8px;text-align:left}
+</style></head><body>
+<h1>Step 296: the bill where both sides pay, more circuits</h1>
+<p class="sub">62 random comparings with 7 answers and 7 turns, where both walks pay. Each settled one has a circuit of at most 7 products. Pick one, set the 7 answers, and run it: the output must be the reading.</p>
+<div class="card"><h2>Pick a comparing</h2><select id="pick"></select> <span id="info" class="sub"></span>
+<p id="answers"></p><table id="gates"></table><p>circuit gives <b id="outv"></b>, the reading is <b id="ttv"></b>: <b id="agree"></b></p>
+<p><button id="all">run all 128 patterns</button> <span id="allres"></span></p></div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);let x=[0,0,0,0,0,0,0];
+const done=ROWS.filter(r=>r.circuit);done.forEach(r=>{const o=document.createElement('option');o.value=r.i;o.textContent=`seed ${r.seed} #${r.n}: paid ${r.p} and ${r.q}, degree ${r.degree} (${r.status})`;$('pick').appendChild(o)});
+const cur=()=>ROWS[+$('pick').value];
+const bit=(hex,r)=>(BigInt('0x'+hex)>>BigInt(r))&1n?1:0;
+function run(row,xs){const g=[];const v=L=>(L[0]+L[1].reduce((s,j)=>s+xs[j],0)+L[2].reduce((s,k)=>s+g[k],0))&1;
+ const gs=row.circuit.map(([A,B])=>{const a=v(A),b=v(B);g.push(a&b);return[a,b,a&b]});return[v(row.out),gs]}
+function render(){const row=cur();$('info').textContent=`${row.circuit.length} products`;
+ $('answers').innerHTML='';x.forEach((b,i)=>{const e=document.createElement('button');e.textContent=`x${i} = ${b}`;e.onclick=()=>{x[i]^=1;render()};$('answers').appendChild(e)});
+ const r=x.reduce((s,b,i)=>s+(b<<i),0),[o,gs]=run(row,x);
+ $('gates').innerHTML='<tr><th>product</th><th>first</th><th>second</th><th>value</th></tr>'+gs.map((g,i)=>`<tr><td>${i+1}</td><td>${g[0]}</td><td>${g[1]}</td><td>${g[2]}</td></tr>`).join('');
+ $('outv').textContent=o;$('ttv').textContent=bit(row.tt,r);$('agree').textContent=o===bit(row.tt,r)?'agree':'DISAGREE';$('allres').textContent=''}
+$('all').onclick=()=>{const row=cur();let ok=0;for(let r=0;r<128;r++){const xs=[...Array(7)].map((_,i)=>(r>>i)&1);if(run(row,xs)[0]===bit(row.tt,r))ok++}$('allres').textContent=`${ok} of 128 agree`};
+$('pick').onchange=render;render();
+</script></body></html>
