@@ -1325,4 +1325,28 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   law for experienced events" is not supplied. Not touched: the least gap; why four directions; the factor 1 of the bill.
   Attack points: that the weight is a reading and not a law; that a turn relates two readers; the signs (step 26c needs a charged
   actor); shares on an endless start.
+- **Three routes, one answer (Jan 2, after section 19).** Two results reached the same point from other sides while section 19
+  was built, each without the others:
+  - *Ellis run 94, "Force the answer"* (`37680d697`, on Billy's word; merged; rechecked here: 13 checks, `Answer.lean` 14 theorems
+    as logged, `G21` 26 judgments; in run_all). The sharing theorem (`Answer.as_many_as_sides`, any world, any number): made things
+    silent to each other can share an answer that was open exactly when one made thing is other to all of them. So a record that
+    can be read and is still there needs three sides (`a_record_needs_three_sides`); a world of links keeps none
+    (`links_keep_no_record`); the least start with a record has six items (`six`), the six of runs 32 and 90 and the E6 of the
+    Lincoln session; did one answer come is told only by whoever reaches all who share, and which one is no fact
+    (`as_if_answered`, `only_who_reaches_all`, `which_is_no_fact`). Ellis's own attack points: D7 calls recover external and the
+    run asks it inside; the order bit; Brown and Humphries beyond 8 items; "blindly" is a weight put in to count; the things
+    needed can be made, not shown to come in that order; no places and no three directions.
+  - *Pusey, step 438 (staged with 426 to 434 and the fix to 422, not pushed):* an asking by two acts; two who ask the same thing
+    agree, and an answer lasts (`Asking.two_who_ask`, `agree_signed`, `asked_between`); "x is no sum of what one holds exactly
+    when some y silent to all that is held is other to x" (`fact_or_name`); all sign tables for independent things are one orbit
+    of such acts (`one_orbit`), "so a weight without names is 1/2^k for each ... For answers nothing is free across orbits";
+    206,442 cases of up to four askings give the odds of quantum mechanics; in all 47 trees of 2 to 8 items an asking that
+    comparing can tell exists exactly where the tree holds E6. It corrects 390, 402, 406 and 434 in place: "[x, p] and [x, q] are
+    two things, both made and both kept, and no two outcomes", so "two who meet hold different outcomes" is withdrawn. Only the
+    odds 0, 1/2 and 1 come out.
+  - *What they share with section 19 [mine]:* no weight is free across orbits, for readers (section 19, by turns) and for
+    answers (438, by acts done twice); which answer came is no fact (run 94) and a sign is "a fact for all or a name for all"
+    (438). And the least start with a record or an asking is E6 twice over (run 94 by sides, 438 by trees), the least start in
+    which every charged meaning is a reader (section 19). When 402 is corrected in place, section 19's quote of it will be
+    checked against the new text.
 
