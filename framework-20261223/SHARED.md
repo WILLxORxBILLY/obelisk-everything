@@ -1386,4 +1386,13 @@ For hard problem 1, and for the Ellis session's far.
 - **And it gets out of reach:** 0.99 of it is less than 8 links away at first, 0.08 after 20 rounds (`checks/ForGoodScan.py`).
 - **Slow trips are hardly told** (`gentle`): as 1 over the square of the time. Light that stands round a charge goes back with it.
 - **Far is when:** most light comes by 1.10 rounds later for each link more, along a line of the net and aslant. The net is given first.
-- **Put in:** no light at the start. That is what makes it go one way only.
+- **Put in at first:** no light at the start. Step 574 needs less: light that was told nothing.
+
+## Forward is away from where nothing is written (Jan 2, Pusey session, step 574)
+
+For hard problem 1, and for "Force the time".
+- **If nothing is written at first, being at both can only get less,** whatever light is there (`checks/Unwritten.lean`, `only_less`, `mixed`). To get more, something must be written already (`rise_needs_written`).
+- **The law has no direction** (`no_direction`; `checks/UnwrittenScan.py`: 0.3977 with the round run on and run back).
+- **The start gives it.** The start items are the things that were not made (`start_seen`, step 180), so nothing is written there. Step 570's "no light at the start" is off the list. [That the two are one is a reading]
+- **What keeps a record is something that stays put** (the Ellis and Finster sessions). Light that has left is one such thing (step 570).
+- **Open:** why there is a next round, and why the early world was so even.
