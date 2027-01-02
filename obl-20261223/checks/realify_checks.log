@@ -3,4 +3,4 @@
 2 the other orientation (i -> -J): every claim satisfied in all 11 ; it changes words in 4 of them ['44-TwoSides', '55-Contact', '56-Square', '57-Reading'] with 2455 claims; so no claim of these programs reads the global orientation: True
 3 the control (the spare J dropped) fails exactly in these programs; failing claims per program (two variants): {'44-TwoSides': [1, 1], '55-Contact': [22, 22], '56-Square': [21, 21], '57-Reading': [11, 11]} : True
 4 58-RealReading.obl is 57-Reading's real image line for line, then i1's pins, one claim with i1 (value 0) for every word of 57, and sd against sX; no phase i, no Y: True
-5 realify.py refuses dual (also escaped), several-argument and non-literal words, carries spaced literals, and accepts all 58 programs: True
+5 realify.py refuses dual (also escaped), several-argument and non-literal words and unread characters; carries spaces and comments inside word calls as the compiler reads them; accepts all 58 programs: True

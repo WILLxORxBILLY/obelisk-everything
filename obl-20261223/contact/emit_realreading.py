@@ -14,8 +14,9 @@ def real_word(lit):
 out = ['# 58. The root reading of 57-Reading in real words only. Register: F15, F16, F18. Words: word, enact. Written by',
        '# ../contact/emit_realreading.py; see ../contact/SPAREPAIR.md and DERIVATION step 39. Every word of 57 is carried to one',
        '# more wire: the phase i becomes J (= X Z) of the spare sixth wire, which squares to -1 and commutes with every word',
-       '# carried over from 57; Y becomes J. (57\'s probes cover wires 1 to 5; sX and sZ below are the spare wire\'s.) No word below has the phase i. 57\'s claims follow unchanged, with 57\'s comments ("i" in them now means',
-       '# the spare wire\'s J); then claims that pin i1 to the spare J and keep the spare wire reserved, which are not 57\'s.']
+       '# carried over from 57; Y becomes J. (57\'s probes cover wires 1 to 5; sX and sZ below are the spare wire\'s.)',
+       '# No word below has the phase i. 57\'s claims follow unchanged, with 57\'s comments ("i" in them now means the spare',
+       '# wire\'s J); then claims that pin i1 to the spare J and keep the spare wire reserved, which are not 57\'s.']
 k = next(i for i, l in enumerate(src) if not l.startswith('#'))   # 57's own header ends here
 body = src[k:]
 for l in body:

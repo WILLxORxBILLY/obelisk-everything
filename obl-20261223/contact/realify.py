@@ -20,18 +20,47 @@ def real_word(lit, orient=1):
     if orient < 0 and t % 2: t = (t + 2) % 4
     return ('-' if t >= 2 else '') + m.group(2).replace('Y', 'J') + ('J' if t % 2 else 'I')
 
-def realify(text, orient=1):
-    """refuses programs it cannot carry: `dual` (it swaps X and Z on the spare wire too), and any word( form other than one
-    quoted literal"""
-    if '\\' in text: raise SystemExit('realify: a backslash in the program (an escape could hide dual or a phase)')
-    if re.search(r'"\s*dual\s*"', text): raise SystemExit('realify: the program uses dual, which the map does not keep')
-    LITERAL = r'\bword\s*\(\s*"((?:-i|-|i)?[IXZJY]+)"\s*\)'
-    calls = len(re.findall(r'\bword\s*\(', text))
-    if len(re.findall(LITERAL, text)) != calls: raise SystemExit('realify: a word form the map does not rewrite (only word("literal") is carried)')
-    out = re.sub(LITERAL, lambda m: f'word("{real_word(m.group(1), orient)}")', text)
-    if any('i' in lit or 'Y' in lit for lit in re.findall(r'\bword\("([^"]*)"\)', out)) or len(re.findall(r'\bword\("[IXZJ-]+"\)', out)) != calls:
-        raise SystemExit('realify: the output still has a phase i or a Y')
+WS = ' \t\n\r\f'   # the compiler's whitespace (Rust is_ascii_whitespace)
+
+def tokens(text):
+    """the program read the way the compiler's lexer reads it: comments (#, // and /* */) and whitespace skipped, strings and
+    identifiers as tokens; each token is (kind, start, end)"""
+    out, i, n = [], 0, len(text)
+    while i < n:
+        c = text[i]
+        if c in WS: i += 1
+        elif c == '#' or text.startswith('//', i):
+            k = text.find('\n', i); i = n if k < 0 else k
+        elif text.startswith('/*', i):
+            k = text.find('*/', i + 2)
+            if k < 0: raise SystemExit('realify: a comment that never ends')
+            i = k + 2
+        elif c == '"':
+            k = text.find('"', i + 1)
+            if k < 0: raise SystemExit('realify: a string that never ends')
+            out.append(('str', i, k + 1)); i = k + 1
+        elif c.isalpha() or c == '_':
+            k = i
+            while k < n and (text[k].isalnum() or text[k] == '_'): k += 1
+            out.append(('id', i, k)); i = k
+        elif c.isprintable() and c.isascii(): out.append(('sym', i, i + 1)); i += 1
+        else: raise SystemExit(f'realify: a character the compiler does not read: {c!r}')
     return out
+
+def realify(text, orient=1):
+    """carries every word("literal") call, found by tokens as the compiler finds it; refuses `dual`, backslashes, and any word
+    call whose argument is not exactly one literal"""
+    if '\\' in text: raise SystemExit('realify: a backslash in the program (an escape could hide dual or a phase)')
+    T = tokens(text); val = lambda t: text[t[1]:t[2]]
+    if any(t[0] == 'str' and val(t) == '"dual"' for t in T): raise SystemExit('realify: the program uses dual, which the map does not keep')
+    edits = []
+    for k, t in enumerate(T):
+        if t[0] == 'id' and val(t) == 'word' and k + 1 < len(T) and val(T[k + 1]) == '(':
+            ok = k + 3 < len(T) and T[k + 2][0] == 'str' and val(T[k + 3]) == ')' and re.fullmatch(r'"(-i|-|i)?[IXZJY]+"', val(T[k + 2]))
+            if not ok: raise SystemExit('realify: a word form the map does not rewrite (only word("literal") is carried)')
+            edits.append((T[k + 2][1], T[k + 2][2], '"' + real_word(val(T[k + 2])[1:-1], orient) + '"'))
+    for a, b, rep in reversed(edits): text = text[:a] + rep + text[b:]
+    return text
 
 if __name__ == '__main__':
     sys.stdout.write(realify(open(sys.argv[1]).read(), int(sys.argv[2]) if len(sys.argv) > 2 else 1))

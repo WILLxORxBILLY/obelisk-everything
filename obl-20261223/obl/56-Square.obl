@@ -6,7 +6,8 @@
 # of Report 58, an actual hit, reaches 1111 with (39, 103) by the own turn 3 by 35 and with (71, 7) by 35 by 3. With real
 # turns (step 37) R's three charges are odd wherever R's own turn is live (32 of the 64 structures with the square's turns
 # real); 96 = 32 + 64 is always even, so the silent pair's route needs the phase i. PairFold's (1, 2), (4, 8): two ports,
-# a bare port. J6 rests on the literal: R's rank-six tables exclude every single symmetric change of it, not every chart.
+# a bare port. J6 rests on the literal: the generator's rank-six checks together exclude every single symmetric change
+# of it, and 15 other charts pass them all; R's tables alone admit 448 charts.
 model Square { case 1 }
 read zero = [0]
 # ==== rank eight (J8, four wires) ====
@@ -562,7 +563,7 @@ prove force(zero, 0, [enact(enact(bt58, bt58), "sign")], 0)
 prove force(zero, 0, [enact(enact(bg48, bg48), "sign")], 0)
 prove force(zero, 0, [enact(enact(bg58, bg58), "sign")], 1)
 # R carried to rank six (as the ledger's K9 does; no source gives R there): with (39, 55) and with (23, 7) its table is
-# 1001, two ports, so no own turn gives a sign; these tables also pin the rank-six chart
+# 1001, two ports, so no own turn gives a sign; these tables also constrain the rank-six chart
 word bg3 = enact(be0, be1)
 word bg35 = enact(enact(be0, be1), be5)
 prove force(zero, 0, [enact(enact(enact(bg3, be0), enact(enact(be0, bg3), "inv")), "sign")], 0)

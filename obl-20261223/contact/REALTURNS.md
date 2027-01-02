@@ -35,7 +35,7 @@ Of the 256 signed structures of J8, **64 make the square's actors 32 and 64 odd*
 - **What stays free.** R's own parity: 35 is odd in 32 of the 64 (`square_real_count`). The receipts' own parity: within the 32, the start 7 is odd in 16 and even in 16 (`receipts_free`).
 - **The ledger's K5 cases.** Residents even is one of them. It makes 32 and 64 even, so the square's real turns are dead (`even_dead`). The other is residents odd, which is the declared charge. There K5's obstruction, no involutive parents, still holds; the lifts are quaternion units instead.
 
-**So, with real turns, R's lifts and the receipts' lifts are invertible wherever R's own turn is live, and the double-cover bit follows for R. The silent pair's route to the receipts is never real, at either rank: it needs the phase i.** With the phase i, parities do not matter, and both routes work (step 36).
+**So, with real turns, R's lifts and the receipts' lifts are invertible wherever R's own turn is live, and the double-cover bit follows for R. The silent pair's route to the receipts is never real, at either rank: it needs the phase i.** With the phase i, parities do not matter, and both routes work (step 36). With the shared i-wire (step 39), its J plays i, so the silent pair's lift becomes a real word there, where 36 is even.
 
 ## Status
 

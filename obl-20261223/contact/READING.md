@@ -1,6 +1,6 @@
 # A root reads the sign on the actual square
 
-Agent-written, 2027-01-01, revised on 2027-01-02 after each of four rounds of independent reviews. DERIVATION step 38. Follows steps 35 (`CONTACT.md` §7), 36 (`SQUARE.md`) and 37 (`REALTURNS.md`).
+Agent-written, 2027-01-01, revised on 2027-01-02 after each of six rounds of independent reviews. DERIVATION step 38. Follows steps 35 (`CONTACT.md` §7), 36 (`SQUARE.md`) and 37 (`REALTURNS.md`).
 
 ## What is shown
 
@@ -50,9 +50,13 @@ python3 -I checks/reading_mutation_checks.py <compiler>    # 6 lines, all True (
 python3 -I obl/check.py                                    # runs it, each claim turned round
 ```
 
+## What the checks do not cover
+
+192 of the 469 claims hold whatever the words are, given the program's text: the silence claims of q39, q35, xg, zg, ug, yg, wg and d32; the silence and square claims of the ten protocol quotients, sd's among them; and t32 and u against e5. The reading's content is its sign, which the text ties to x's square and the x–z comparison, both claimed earlier. No claim fixes a word's sign. The conjugating word is tied to the receipt by its row, not by the words' values alone.
+
 ## Review
 
-**Jan 2, seventh round** (two reviews of bc00ef2a): a sweep of 307,125 single edits of 57 accepted only harmless ones. The question-word pins turned out to add nothing; root()'s row check is what catches a wrong conjugating word, and the docs now say so. Some claims (the quotients q39, q35, xg, zg) check the program's own text and cannot fail.
+**Jan 2, seventh round** (two reviews of bc00ef2a): a reviewer's sweep of 307,125 single edits of 57 (its script is not saved here) accepted only sign, phase and equivalent-basis changes. The question-word pins turned out to add nothing; root()'s row check is what catches a wrong conjugating word, and the docs now say so. Some claims (the quotients q39, q35, xg, zg) check the program's own text and cannot fail.
 
 **Jan 2, sixth round** (two reviews of 2c6dd564): the conjugating word was checked by name; it is now checked by its row against the axis words, and the question words x, u, z, y and w are pinned to their grades. The probe-table and axis-comparison claim groups are counted.
 

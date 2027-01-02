@@ -6,7 +6,8 @@
 #    its spare wire only I or J; examples; the word model used here agrees with the compiler on all 10,000 ordered products of
 #    the 100 literals of width 2 (64 distinct words); and by that model the map keeps every one of those products;
 #  1 every program of obl/ that has signed words (11 programs) is accepted in its real image (i -> J of a spare wire), with
-#    every claim satisfied; the total count of claims; contact/realify.py itself gives the same image, in both orientations;
+#    every claim satisfied; the total count of claims; contact/realify.py itself gives the same image, in both orientations,
+#    and the compiler reads every word of that image as the map's image of the same word of the input;
 #  2 the same with the other orientation (i -> -J): every claim satisfied; the orientation changes words in 4 of the 11
 #    programs (44, 55, 56, 57), and their claims are counted; in the other 7 the two images are the same;
 #  3 the control: drop the spare J (keep i i = -1 on the same wires, so odd powers lose their J): claims fail in exactly
@@ -15,7 +16,9 @@
 #    line checks i1's pins, one claim with i1 (value 0) for every word of 57 other than i1, and sd against sX; no phase i and
 #    no Y in any word;
 #  5 contact/realify.py refuses what it cannot carry: `dual` (also written with an escape), a word with several arguments,
-#    and a word whose argument is not one quoted literal; it carries literals written with spaces; it accepts all 58 programs.
+#    and a word whose argument is not one quoted literal; it reads the program by the compiler's tokens, so spaces and comments
+#    inside a word call are carried as the compiler reads them (checked by the compiler on three crafted programs, both
+#    orientations); it refuses a character the compiler does not read; it accepts all 58 programs.
 import itertools, json, os, re, shutil, subprocess, sys, tempfile
 B = sys.argv[1]; HERE = os.path.dirname(os.path.abspath(__file__)); OBL = os.path.join(HERE, '..', 'obl')
 LIT = re.compile(r'word\("([^"]*)"\)')
@@ -43,6 +46,21 @@ def lit_of(w):
     body = ''.join('I' if not a and not b else 'X' if a and not b else 'Z' if b and not a else 'J' for a, b in zip(x, z))
     return ('', 'i', '-', '-i')[p] + body
 tmp = tempfile.mkdtemp(prefix='realify-')
+def values(text):
+    p = os.path.join(tmp, 'v.obl'); open(p, 'w').write(text)
+    r = subprocess.run([B, 'run', p], capture_output=True, text=True); o = r.stdout; i = o.find('{')
+    if i < 0: return None          # the values are read even where a claim fails (an orientation-dependent claim)
+    return {k: v for k, v in json.loads(o[i:o.rindex('}') + 1])['payload']['result']['values'].items() if isinstance(v, dict) and v.get('kind') == 'word'}
+def image_ok(src, out, orient):
+    """the compiler's own reading: every word of the output is the map's image of the same word of the input"""
+    a, b = values(src), values(out)
+    if a is None or b is None or set(a) != set(b): return False
+    for k, v in a.items():
+        t = v['phase'] % 4
+        if orient < 0 and t % 2: t = (t + 2) % 4
+        want = ((t - 1) % 4 if t % 2 else t, v['x'] + ('1' if t % 2 else '0'), v['z'] + ('1' if t % 2 else '0'))
+        if (b[k]['phase'] % 4, b[k]['x'], b[k]['z']) != want: return False
+    return True
 def run(text):
     p = os.path.join(tmp, 'p.obl'); open(p, 'w').write(text)
     r = subprocess.run([B, 'run', p], capture_output=True, text=True)
@@ -84,7 +102,7 @@ try:
         total += len(s0)
         for o_ in (1, -1):   # contact/realify.py itself gives the same image as the map written here
             r_ = subprocess.run([sys.executable, '-I', os.path.join(HERE, '..', 'contact', 'realify.py'), os.path.join(OBL, f), str(o_)], capture_output=True, text=True)
-            ok1 &= r_.returncode == 0 and r_.stdout == mapped(text, lambda l: real_word(l, o_))
+            ok1 &= r_.returncode == 0 and r_.stdout == mapped(text, lambda l: real_word(l, o_)) and image_ok(text, r_.stdout, o_)
         if mapped(text, real_word) != mapped(text, lambda l: real_word(l, -1)): changed.append(f[:-4]); total2 += len(s0)
     print('1 every program with signed words,', len(progs), 'of them, holds in real words (i -> J of a spare wire): every claim satisfied,',
           total, 'claims:', ok1)
@@ -110,7 +128,7 @@ try:
     ok4 &= len(src[k:]) - (mark - k58) <= 1
     names57 = [m.group(1) for m in (re.match(r'word (\w+) = ', l) for l in src) if m]
     tail = [l for l in r58[mark:] if l.startswith('prove')]
-    withi1 = [m.group(1) for m in (re.match(r'prove force\(zero, 0, \[enact\(enact\(enact\((\w+), i1\).*\], 0\)$', l) for l in tail) if m]
+    withi1 = [m.group(1) for m in (re.fullmatch(r'prove force\(zero, 0, \[enact\(enact\(enact\((\w+), i1\), enact\(enact\(i1, \1\), "inv"\)\), "sign"\)\], 0\)', l) for l in tail) if m]
     ok4 &= sorted(withi1) == sorted(n for n in names57 if n != 'i1') and len(withi1) == len(set(withi1))
     pins = [f'prove force(zero, 0, [enact(enact(enact(i1, {s_}), enact(enact({s_}, i1), "inv")), "sign")], 1)' for s_ in ('sX', 'sZ')]
     pins += ['prove force(zero, 0, [enact(i1, "sign")], 0)', 'prove force(zero, 0, [enact(enact(i1, i1), "sign")], 1)',
@@ -126,10 +144,16 @@ try:
         return subprocess.run([sys.executable, '-I', RF, p], capture_output=True).returncode != 0
     ok5 = all(refuses(t_) for t_ in ('word a = enact(word("X"), "dual")\n', 'read q = "du\\al"\n', 'word a = word("X", "iZ")\n', 'word a = word(b)\n',
                                      'word a = word("X", enact(b, c))\n', 'word a = word()\n', 'word a = word(enact)\n'))
-    p_ = os.path.join(tmp, 's.obl'); open(p_, 'w').write('word a = word( "iX")\nword b = word ("Y" )\n')
-    r_ = subprocess.run([sys.executable, '-I', RF, p_], capture_output=True, text=True)
-    ok5 &= r_.returncode == 0 and r_.stdout == 'word a = word("XJ")\nword b = word("JJ")\n'   # spaced literals are carried
+    crafted = ['model T { case 1 }\nread zero = [0]\nword a = word( "iX")\nword b = word ("Y" )\nprove force(zero, 0, [enact(a, "sign")], 0)\n',
+               'model T { case 1 }\nread zero = [0]\nword a = word/**/("iX")\nprove force(zero, 0, [enact(a, "sign")], 0)\n',
+               'model T { case 1 }\nread zero = [0]\nword d = word("Z")\nword a = word #\n( # word(\n"iX") word b = enact(d,\nd)\nprove force(zero, 0, [enact(a, "sign")], 0)\n']
+    for c_ in crafted:   # comments and spaces inside a word call: carried as the compiler reads it
+        for o_ in (1, -1):
+            p_ = os.path.join(tmp, 's.obl'); open(p_, 'w').write(c_)
+            r_ = subprocess.run([sys.executable, '-I', RF, p_, str(o_)], capture_output=True, text=True)
+            ok5 &= r_.returncode == 0 and image_ok(c_, r_.stdout, o_)
+    ok5 &= refuses('word a = word\x0b("iX")\n')   # a character the compiler does not read
     ok5 &= not any(refuses(open(os.path.join(OBL, f)).read()) for f in os.listdir(OBL) if f.endswith('.obl'))
-    print('5 realify.py refuses dual (also escaped), several-argument and non-literal words, carries spaced literals, and accepts all 58 programs:', ok5)
+    print('5 realify.py refuses dual (also escaped), several-argument and non-literal words and unread characters; carries spaces and comments inside word calls as the compiler reads them; accepts all 58 programs:', ok5)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
