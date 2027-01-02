@@ -74,3 +74,20 @@ theorem controls :
 #print axioms oddBound
 #print axioms controls
 end Delivery
+namespace Delivery
+-- The two-end heat condition. B(q,d) is the XOR of both initial heats
+-- when d=a+b. A cold insertion at either end is the converse witness.
+theorem noTwo (qa qb ab : Bool)
+    (first : qa = true) (other : qb = true)
+    (target : (qa ^^ qb) = true)
+    (_second : (qb ^^ ab) = true) : False := by
+  simp [first,other] at target
+
+-- A two-productive-turn factorization has a cold second actor at entry,
+-- and its mutual pairing with the first actor must be one.
+theorem hotPair (qa qb ab : Bool) (target : (qa ^^ qb) = true) :
+    (qa = true ∧ (qb ^^ ab) = true) ↔ (qa = true ∧ ab = true) := by
+  cases qa <;> cases qb <;> cases ab <;> simp_all
+#print axioms noTwo
+#print axioms hotPair
+end Delivery

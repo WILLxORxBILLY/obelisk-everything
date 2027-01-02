@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk 33 · Inside the delivery gap</title>
+<style>
+*{box-sizing:border-box}body{background:#edf2ee;color:#102e44;font:16px/1.52 system-ui,sans-serif;margin:0}main{max-width:1160px;width:96%;margin:auto}header{background:#102e44;color:white;padding:30px 4%;border-radius:0 0 18px 18px}header b{color:#a4e8d8;letter-spacing:.14em;font-size:13px}h1{font-size:clamp(27px,4vw,48px);margin:9px 0;line-height:1.15}h2{font-size:23px;margin:0}section,details{padding:20px;background:white;border-radius:14px;margin:15px 0}p{margin:8px 0;max-width:930px}button,select{font:inherit;color:inherit;background:#f0f5f3;border:1px solid #b7c8c3;border-radius:7px;padding:8px 12px;cursor:pointer}button:hover,button[aria-pressed=true],select:focus{background:#007466;color:white}label{display:grid;font-size:14px;gap:3px}.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:14px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.stats>div{background:#eff5f2;padding:12px 16px;border-radius:8px}.stats strong{display:block;font-size:25px}.note{background:#e2f5ef;border-left:4px solid #007466;padding:12px 14px;margin:11px 0}.warn{background:#fff1e4;border-color:#a6451a}.strip{display:flex;gap:6px;flex-wrap:wrap}.word{flex:1;min-width:180px;background:#f5f6f7;padding:12px;border-radius:9px}small{color:#4b6372}.round{display:inline-block;background:#007466;color:white;border-radius:50%;height:33px;width:33px;text-align:center;line-height:33px;margin:4px 2px}#rival{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.col{padding:12px;border-radius:8px;text-align:center;background:#e2f5ef}.col.off{background:#ffe9d7}.col code{display:block;font:bold 19px monospace;margin:6px}.scroll{overflow:auto}svg{width:100%;min-width:770px;display:block}summary{cursor:pointer;font-size:19px;font-weight:600}input{accent-color:#007466}#r{width:min(390px,75vw)}@media(max-width:680px){section,details{padding:13px}.stats,#rival{grid-template-columns:repeat(2,1fr)}.stats strong{font-size:20px}.word{min-width:155px}select{max-width:80vw} }
+</style><main><header><b>OBELISK   /   33     •     EXACT DELIVERY LAB</b><h1>What crossed the gap?</h1><p>Change the hidden history while holding the observed grades fixed. Then change the physical assumptions and see which conclusions survive.</p></header>
+<section><h2>01    The hidden word</h2>
+<div class="row"><label>Deliveries<select id="history"><option>One in each window</option><option>One extra turn</option><option selected>Two extra turns</option><option>Two turns cancel</option><option>Four-body bypass</option></select></label>
+<label>Total cap<select id="cap"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>9</option><option value="Infinity">Unbounded</option></select></label>
+<label>Routing<select id="body"><option>Same bodies throughout</option><option>Equal spare on first turn</option></select></label></div>
+<div id="words" class="strip"></div><div id="stats" class="stats"></div><div id="verdict" class="note"></div>
+<small>All windows start at grade 7 except the four-body example, which uses 56. The green circles are visible to the experimenter only. The proof uses rank, silence, an aggregate bit and a separately warranted bound.</small>
+</section>
+<section><h2>02    Can a different inventory fake the answer?</h2>
+<p>Request the third candidate vector 0010. Toggle the other probe bits. The rival must use actors 1, 2 and 4 with odd multiplicity. A cold one makes this impossible.</p>
+<div class="row"><button id="unit">Unit probe</button><button id="prefix">Prefix probe</button><span id="bits"></span></div><div id="rival"></div><div class="note" id="pass"></div>
+</section>
+<section><h2>03    The cost of an independent meter</h2><p>Assume the observed profile parities require three turns. A physical meter advances once per actual delivery. Vary the allowed excess and inspect the shortest safe reversible cycle.</p><div class="row"><label>Extra turns allowed<input id="r" type="range" min="0" max="32" value="4"></label><b id="excess"></b></div><div id="meter" class="stats"></div><small>The meter cannot prove that it is physically coupled. A counter on commanded words could miss every extra contact.</small></section>
+<details open><summary>Proof plate 01   ·   Same endpoint, different history</summary><div class="scroll">__PLATE__</div></details>
+<details><summary>Proof plate 02   ·   Prefix test</summary><div class="scroll">__PREFIX__</div></details></main>
+<script>
+const $=x=>document.getElementById(x),par=x=>x?((x&1)^par(x>>1)):0,B=(x,y)=>par(((x>>3)|((x&7)<<3))&y);
+const H=[[[9],[18],[36]],[[9],[18],[9,36]],[[9,9,9],[18],[36]],[[9,9],[18],[36]],[[26,19],[18],[36]]];
+function stats(A){return A.map(([a,b])=>'<div><small>'+a+'</small><strong>'+b+'</strong></div>').join('')}
+function note(id,t,w){$(id).textContent=t;$(id).className='note'+(w?' warn':'')}
+function render(){
+ let i=$('history').selectedIndex,q=i===4?56:7,W=H[i],N=W.flat().length,cap=Number($('cap').value),spare=$('body').selectedIndex===1;
+ let D=W.map(w=>w.reduce((z,p)=>z^(B(p,z)?p:0),q)^q);
+ $('words').innerHTML=W.map((w,j)=>'<div class=word><small>WINDOW '+(j+1)+'</small><br>'+w.map(p=>'<span class=round>'+p+'</span>').join(' → ')+'<br><b>Returned Δ = '+D[j]+'</b></div>').join('');
+ let L=new Set([0]);for(let v of D)for(let a of [...L])L.add(a^v);
+ let rank=Math.log2(L.size),silence=D.every(x=>D.every(y=>!B(x,y))),bit=B(q,D.reduce((a,b)=>a^b));
+ $('stats').innerHTML=stats([['True deliveries',N],['Observed rank',rank],['Mutually silent',silence?'Yes':'No'],['Checksum',bit]]);
+ let pass=rank===3&&silence&&bit===1;
+ let msg= N>cap?'This history exceeds the chosen cap. It is outside the declared model.':i===4?'Four distinct sources violate the inventory bound. The numerical checks still pass.':!pass?'The tests reject. One delivery per window has not been established.':cap>4?'Undetermined. Three and five deliveries produce the same entire returned record.':'Exactly one delivery per window follows under the stated contract.';
+ if(spare)msg+=' The spare leaves these values unchanged. A claim of original occupancy cannot follow.';
+ note('verdict',msg,N>cap||i===4||!pass||cap>4||spare)
+}
+for(let id of ['history','body','cap'])$(id).onchange=render;
+let r=4;function digits(v){return [0,1,2,3].map(i=>v>>i&1).join('')}
+function probe(x){r=x|4;let pass=true;
+ $('bits').innerHTML=Array.from(digits(r),(v,i)=>'<button style="margin:2px" aria-label="Probe bit '+(i+1)+'" aria-pressed="'+(v==='1')+'" onclick="probe(r^'+(1<<i)+')" '+(i===2?'disabled':'')+'>'+v+'</button>').join('');
+ $('rival').innerHTML=[0,1,2,3].map(i=>{let v=15^(1<<i),hot=par(v&r);if(!hot&&i!==2)pass=false;return '<div class="col '+(hot?'':'off')+'">Actor '+(i+1)+'<code>'+digits(v)+'</code>'+(hot?'Hot':'Cold')+' · '+(i===2?'unused':'required')+'</div>'}).join('');
+ note('pass',pass?'Rival survives. Its required columns can synthesize 0010.':'Rival excluded. At least one required column cannot turn this probe.',pass);return pass}
+$('unit').onclick=()=>probe(4);$('prefix').onclick=()=>probe(7);
+function price(){let s=+$('r').value,h=Math.floor(s/2),t=h+1+(h%2);
+ $('excess').innerText=s+' extra';$('meter').innerHTML=stats([['Count cap',s+3],['False pair counts',h],['Minimum states',t],['First invisible total',3+2*t]])}
+$('r').oninput=price;render();probe(7);price()
+</script></html>
