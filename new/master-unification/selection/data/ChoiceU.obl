@@ -1,0 +1,5 @@
+model ChoiceU { case 8 }
+read paid = [0,0,0,0,1,1,1,1]
+read works = [0,0,0,0,0,1,1,1]
+prove force(paid,0,works,0)
+prove force(paid,1,works,"free")

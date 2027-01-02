@@ -1,0 +1,13 @@
+model Gate5 { case 16 }
+read u0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read u1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read u2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read u3 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read joint = other(other(other(u0,u1),u2),u3)
+read even = [1,0,0,1,0,1,1,0,0,1,1,0,1,0,0,1]
+prove force(joint,0,even,1)
+prove force(joint,1,even,0)
+refute covers([u1,u2,u3],even)
+refute covers([u0,u2,u3],even)
+refute covers([u0,u1,u3],even)
+refute covers([u0,u1,u2],even)

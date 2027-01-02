@@ -1,0 +1,9 @@
+model Gate3 { case 4 }
+read u0 = [0,1,0,1]
+read u1 = [0,0,1,1]
+read joint = other(u0,u1)
+read even = [1,0,0,1]
+refute force(joint,0,even,1)
+refute force(joint,1,even,0)
+prove covers([u1],even)
+prove covers([u0],even)

@@ -1,0 +1,5 @@
+model ChoiceE { case 8 }
+read paid = [0,0,0,0,1,1,1,1]
+read works = [0,0,0,0,0,1,1,1]
+refute force(paid,0,works,0)
+refute force(paid,1,works,"free")

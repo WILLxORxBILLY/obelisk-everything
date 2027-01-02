@@ -1,5 +1,10 @@
 # Obelisk master unification
 
+**[XII · What the live record keeps](selection/README.md)** · [Interactive atlas](selection/atlas.html) · [Eight plates](selection/plates.pdf) · [895 statements and 1,025 links](selection/graph.json) · [Handoff](selection/HANDOFF.md)
+
+* [Matched histories](selection/TWIN.md) and the [actual contact](selection/parity/README.md) produce a conditional reset failure with perfect nominal mixing. [Selection bound](selection/product/README.md) · [Weighted readout](selection/READ.md)
+* [Exact recoding price](selection/PRICE.md), [panel uncertainty](selection/PANELS.md) and [boundary fusion and occurrence](selection/LOOP.md) price the retained transcript, including a closed walk. [Replay](selection/logs/replay.log) · [96 source pins](selection/intake/release.tsv)
+
 **[XI · An explicit mixing coefficient and a test on the live return](matching/README.md)** · [Atlas](matching/atlas.html) · [Seven plates](matching/plates.pdf) · [829 statements and 935 links](matching/graph.json) · [Handoff](matching/HANDOFF.md)
 
 * [Twelve-contact contraction](matching/COEFFICIENT.md) and [finite filling](matching/FILL.md) give the quadratic coefficient through the transient crossing. [Directed budgets](matching/data/budgets.json) evaluate the proof costs.
