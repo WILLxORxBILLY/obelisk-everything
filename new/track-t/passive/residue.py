@@ -13,8 +13,11 @@ def data(n):
     binary=(1 if n==2 else n-max(2,b//2)) if n%2==0 else n-max(overlaps[:n//2])
     prefix=binary+int(n%2 and binary<n)
     terminal=1+d+((n+1)//8 if n!=7 else 0) if n%2 else n+deficit-1
-    return dict(n=n,terminal=terminal,odd=b,overlaps=overlaps,d=d,binary=binary,deficit=deficit,prefix=prefix,
-                latest=min(n+1+terminal,n*n-(n//2)*(n-2)),N=n*(n+1))
+    a=(n&-n).bit_length()-1
+    linear=2*n+2+((n+1)//8 if n!=7 else 0) if n%2 else 2*K+(b//2)*((a+5)//3)+(a+4)//2+3*n//2-1
+    assert linear<=4*n
+    return dict(n=n,linear=linear,terminal=terminal,odd=b,overlaps=overlaps,d=d,binary=binary,deficit=deficit,prefix=prefix,
+                latest=min(linear,n+1+terminal,n*n-(n//2)*(n-2)),N=n*(n+1))
 def test(n):
     h=H.Cone3D(n);A,R=exact(h)
     D=s.diag(*[s.Rational(4*n*h.vol[v]) for v in h.sites])

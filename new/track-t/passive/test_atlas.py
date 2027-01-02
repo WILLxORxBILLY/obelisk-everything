@@ -27,6 +27,19 @@ with sync_playwright() as pw:
     for i in range(8):
         p.locator('#cases button').nth(i).click()
         assert format(i,'03b') in p.inner_text('#seen')
+    p.select_option('#precision','32')
+    assert '64 possible' in p.inner_text('#classSize')
+    p.select_option('#precision','64')
+    p.press('#horizon','ArrowLeft')
+    assert '64 possible' in p.inner_text('#classSize')
+    p.press('#horizon','End')
+    assert '1 possible' in p.inner_text('#classSize')
+    p.press('#prep','Home')
+    seen=set()
+    for j in range(64):
+        seen.add(p.text_content('#digits'))
+        p.press('#prep','ArrowRight')
+    assert len(seen)==64
     for w in [360,768,1280]:
         p.set_viewport_size({'width':w,'height':900})
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')

@@ -2,9 +2,9 @@
 
 **Passive result, g=0.** On the actual odd-ring grid with mean faces the pooled sensor is jointly observable for every n≥2. See the [all-size hand proof](passive/JOINT.md) and [evidence ledger](passive/README.md). It needs no spectral separation, new meter or exchange change.
 
-[Passive interactive atlas](passive/atlas.html) · [Publication plate](passive/passive.pdf) · [Staircase bounds](passive/STAIRS.md) · [Complementary path inverse](passive/LIFT.md) · [Sibling handoff](HANDOFF.md)
+[Passive interactive atlas](passive/atlas.html) · [Horizon plate](passive/horizon.pdf) · [Sharp fast precision](passive/SHARP.md) · [Publication plate](passive/passive.pdf) · [Staircase bounds](passive/STAIRS.md) · [Complementary path inverse](passive/LIFT.md) · [Sibling handoff](HANDOFF.md)
 
-The sharp rank formula is proved through order n on every odd prime grid, with an arithmetic prefix for odd composites. The complete all-size staircase is open. The new finite certificates establish the whole formula at every odd prime through 53 and at 97, 257 and the nine-ring composite. See [the order n+1 bound and quotient test](passive/PERIOD.md), [binary first loss](passive/BINARY.md) and [rational recovery](passive/RECOVERY.md).
+The sharp rank formula is proved through order n on every odd prime grid, with an arithmetic prefix for odd composites. The [linear horizon theorem](passive/LINEAR.md) proves saturation by order 4n for every size. The complete all-size staircase is open. The new finite certificates establish the whole formula at every odd prime through 53 and at 97, 257 and the nine-ring composite. See [the order n+1 bound and quotient test](passive/PERIOD.md), [binary first loss](passive/BINARY.md) and [rational recovery](passive/RECOVERY.md).
 
 ## Earlier work with exchange
 

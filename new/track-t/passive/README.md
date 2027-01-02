@@ -4,9 +4,17 @@
 
 **For the actual Cone3D(n), every n≥2, g fixed at zero, the fine pooled time record determines the entire initial state.** The result concerns the exact mathematical model. It allows coincident sheet eigenvalues. It uses the odd-ring and average-face arithmetic in the original host. No extra readings, exchange changes or resets enter the proof.
 
-**The maximal staircase remains partly open.** We prove it through order n for every odd prime, and through n−(n/p−1)/2+1 for every odd composite n with smallest prime factor p. For every even n≥4 with odd part b the proof reaches n−max(2,(b−1)/2). See [the exact binary threshold](BINARY.md) and [the extra rational rung](RECOVERY.md). We prove eventual saturation by order O(n τ(n)) for all n, where τ counts divisors. We also reduce the unsolved timing condition to an explicit small residual rank. No actual-grid counterexample was found. Numerical precision still matters, as shown in [the earlier conditioning report](../STABILITY.md).
+**The maximal staircase remains partly open.** We prove it through order n for every odd prime, and through n−(n/p−1)/2+1 for every odd composite n with smallest prime factor p. For every even n≥4 with odd part b the proof reaches n−max(2,(b−1)/2). See [the exact binary threshold](BINARY.md) and [the extra rational rung](RECOVERY.md). The [linear horizon theorem](LINEAR.md) gives full recovery by order 4n for all n, improving the older divisor bound. We also reduce the unsolved timing condition to an explicit small residual rank. No actual-grid counterexample was found. Numerical precision still matters, as shown in [the earlier conditioning report](../STABILITY.md).
 
 ![Support obstruction, nine-ring rank and arithmetic prefix](passive.png)
+
+## The binary precision limit
+
+[The construction](PRECISION.md) and [the sharp converse](SHARP.md) use the actual two-sheet coefficients. For n=2^a b with odd b≥3 and a≥1 the largest Smith valuation on the fast summand is **exactly a+2**. For odd n all its nonunit elementary divisors equal 4 up to units. These concern integral bases and the complete derivative record. They are separate from real noise amplification. The proof also supplies a finite window for the fast test. [Combining it with the slow graph](LINEAR.md) gives the linear bound for the full state.
+
+![Linear horizon and exact comparison table](horizon.png)
+
+[Print plate](horizon.pdf) · [Interactive atlas](atlas.html) · [24-ring source directions](precision.json) · [Corrected preparations](reveal_data.json)
 
 ## Why joint cancellation fails
 
@@ -44,6 +52,12 @@ Since an incomplete stall is now impossible, the proposed staircase holds exactl
 
 All actual arena inputs pass the previous hash pin for [hosts.py and evaluate.py](../arena.py). The [original source ledger](../LEDGER.md) records the earlier results, classical eigenvector criterion and limitations. The paired-support proof tests the observed vector within the actual two-sheet eigenspace. No attempt to separate the polynomials by their root valuations is made.
 
+## Native 24-ring last-digit test
+
+[precision.py](precision.py) constructs six independent integer directions invisible at every order modulo 32. [reveal.py](reveal.py) advances them by three powers to remove any slow component modulo 64, then adds 32 times fast residue corrections so that all six still vanish through order 21 modulo 64. The code solves the digit constraints by column pivots and verifies the resulting readings separately. The corrected columns W are in [reveal_data.json](reveal_data.json), in the site order of [precision.json](precision.json). Prepare densities 64·ones + Wb for the 64 binary columns b. These densities are positive. The uniform baseline is known and stationary. At order 22 bins 3,4,5,7,8,10 return an invertible binary matrix times b after extracting the 32 bit. This describes a particular choice of lifts and imposes ideal arithmetic comparisons. The 64 actual rational readings can differ sooner.
+
+The historical Rust interpreter checks the attained table in [reveal.obl](reveal.obl). Its [18 judgments](reveal.json) include sufficiency of the six bits and the loss when any one is removed. The arithmetic and passive transport are checked outside the interpreter. The [independent fast check](check_sharp.py) uses the original host columns with a time shift and no polynomial projection.
+
 ## Native 35-ring precision test
 
 Here the two sparse pairs are (10,24) and (3,31). [digits.py](digits.py) prepares four positive density vectors with baseline 32 and two integer directions from the lifted slow graph. The initial pooled readings agree **modulo 32**. With Y and clock units as in STAIRS, let q and r denote the slopes summed over the first and second pair respectively. Summing the actual rational host currents gives
@@ -75,6 +89,9 @@ python3 passive/test_wall.py
 python3 passive/residue.py
 python3 passive/recovery.py
 python3 passive/period.py
+python3 passive/precision.py
+python3 passive/check_sharp.py
+python3 passive/reveal.py
 python3 passive/quotient.py
 python3 passive/digits.py
 python3 passive/wedge.py

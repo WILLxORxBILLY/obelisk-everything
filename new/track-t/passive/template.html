@@ -59,6 +59,27 @@ details,footer{font-size:.87em;color:#486173;margin:20px 0}summary{font-weight:b
 <div class="summary" id="seen" aria-live="polite"></div>
 <p>All three differences are initially hidden. After a known baseline is subtracted, the bin-zero derivatives at orders 9, 10 and 11 give the successive bits up to a common scale. The exact preparation and scale are in line_data.json.</p>
 </article>
+<article>
+<small>05 &nbsp; / &nbsp; LAST DIGIT AT n = 24</small>
+<h2>Sixty-four preparations, one more bit</h2>
+<p>These controls change the arithmetic used to inspect the same passive readings. The six circles show residues in bins 3, 4, 5, 7, 8 and 10 after subtracting the common baseline.</p>
+<label for="prep">Preparation <output id="word"></output></label>
+<input id="prep" type="range" min="0" max="63" value="37">
+<label for="horizon">Read through order <output id="hz"></output></label>
+<input id="horizon" type="range" min="0" max="22" value="22">
+<label>Reduce modulo <select id="precision"><option>32</option><option selected>64</option></select></label>
+<svg id="digits" viewBox="0 0 420 93" role="img" aria-label="Six exact output residues"></svg>
+<div class="summary" id="classSize" aria-live="polite"></div>
+<p>This is modular arithmetic. The exact real readings need not coincide before order 22.</p>
+</article>
+<article>
+<small>06 &nbsp; / &nbsp; GUARANTEED HORIZON</small>
+<h2>Linear growth across all sizes</h2>
+<p>Each dot shows an upper bound on the last derivative needed. Green marks odd sizes, blue marks even sizes. The orange line is the minimum allowed by conservation.</p>
+<svg id="limits" viewBox="0 0 450 235" role="img" aria-label="Upper and lower bounds for the saturation order"></svg>
+<div class="summary" id="hbound"></div>
+<p>The linear proof separates the fast and slow components by shifting the derivative window. The chart also uses the sharper order n+1 bound when available. Choose the size in panel 01.</p>
+</article>
 </section>
 <footer>All calculations local · exact counts, no floating-point rank threshold · arena generator units · no change to the sensor or transport</footer>
 </main>
@@ -68,7 +89,7 @@ let d,selected=0;
 const label=(x,y,t,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+t+'</text>';
 function bounds(k){
  const {n,N,prefix,latest,deficit}=d,top=Math.min(N,n+k*(n-1));
- const lower=Math.max(n+Math.min(k,prefix)*(n-1)+Math.max(0,k-prefix),
+ const lower=Math.max(N-latest+k,n+Math.min(k,prefix)*(n-1)+Math.max(0,k-prefix),
    N-d.terminal+(k>=n+1?k-n-1:(k-n-1)*(n-1)),
    n*n-deficit+(k>=n?k-n:(k-n)*(n-1)));
  return [n===9?top:Math.min(top,lower),top];
@@ -109,8 +130,24 @@ function setup(){
  $('nr').value=n;$('order').max=n===9?11:d.latest;$('order').value=n+1;
  $('row').max=n-1;$('row').value=Math.floor(n/2);
  $('divisor').innerHTML=Array.from({length:n+1},(_,i)=>i).filter(x=>x>1&&x%2&&n%x===0).map(x=>'<option>'+x+'</option>').join('')||'<option value="0">None</option>';
- rank();bars();support();
+ rank();bars();support();limits();
 }
+const signals=/*SIGNALS*/;
+function reveal(){
+ const bits=(+$('prep').value).toString(2).padStart(6,'0'),h=+$('horizon').value,m=+$('precision').value;
+ $('hz').value=h;$('word').value=bits;
+ $('digits').innerHTML=signals.rows.map((row,i)=>{
+ const high=h===22&&m===64&&row.reduce((s,b,j)=>s+b*(+bits[j]),0)%2;
+ return '<circle cx="'+(35+70*i)+'" cy="33" r="25" fill="'+(high?green:'#e7edef')+'"/><text x="'+(35+70*i)+'" y="38" text-anchor="middle" style="font-weight:700;fill:'+(high?'white':blue)+'">'+(high?32:0)+'</text>'+label(35+70*i,82,'bin '+signals.orders_bins[i][1]);
+ }).join('');
+ $('classSize').textContent=h===22&&m===64?'1 possible preparation · all six bits determined':'64 possible preparations · all readings coincide';
+}
+function limits(){
+ const X=x=>42+390*x/130,Y=y=>200-182*y/520;
+ $('limits').innerHTML=[0,130,260,390,520].map(y=>label(35,Y(y)+4,y,'end')+'<path stroke="#e1e8e9" d="M42 '+Y(y)+' H432"/>').join('')+[3,32,64,96,129].map(x=>label(X(x),219,x)).join('')+'<path stroke="'+rust+'" stroke-width="2" d="M'+X(3)+' '+Y(5)+' L'+X(129)+' '+Y(131)+'"/>'+rows.map(r=>'<circle cx="'+X(r.n)+'" cy="'+Y(r.latest)+'" r="2.6" fill="'+(r.n%2?green:blue)+'"/>').join('')+'<circle cx="'+X(d.n)+'" cy="'+Y(d.latest)+'" r="6" fill="none" stroke="#142d42" stroke-width="2"/>';
+ $('hbound').textContent='n = '+d.n+'   /   saturation order from '+(d.n+2)+' to '+d.latest+' by the general bounds';
+}
+$('prep').oninput=reveal;$('horizon').oninput=reveal;$('precision').onchange=reveal;reveal();
 function fixture(){
  const k=+$('arrival').value,num=2**(11-k),group=i=>Math.floor(i/num);
  $('ao').value=k;
