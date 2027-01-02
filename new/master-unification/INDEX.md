@@ -1,5 +1,10 @@
 # Obelisk master unification
 
+**[XI · An explicit mixing coefficient and a test on the live return](matching/README.md)** · [Atlas](matching/atlas.html) · [Seven plates](matching/plates.pdf) · [829 statements and 935 links](matching/graph.json) · [Handoff](matching/HANDOFF.md)
+
+* [Twelve-contact contraction](matching/COEFFICIENT.md) and [finite filling](matching/FILL.md) give the quadratic coefficient through the transient crossing. [Directed budgets](matching/data/budgets.json) evaluate the proof costs.
+* [Nine shared frames](matching/WIRE.md) give sharp joint risk 1/113 with seven decision signs. [Source access and substitution](matching/SOURCE.md) and [bounded classical return](matching/boundary/README.md) state the limits. [Replay](matching/logs/replay.log) · [Closing snapshot](matching/intake/closing.tsv)
+
 **[X · How fast can a returning detector forget?](stability/README.md)** · [Atlas](stability/atlas.html) · [Seven plates](stability/plates.pdf) · [773 statements and 859 links](stability/graph.json) · [Handoff](stability/HANDOFF.md)
 
 * [Exact balance thresholds](stability/sharp/README.md) and [critical exponent](stability/POWER.md) give the worst-case mixing law including transient sectors. [Weighted contraction](stability/RATE.md) and [eleven-call bound](stability/sharp/ROBUST.md) give numerical guarantees.

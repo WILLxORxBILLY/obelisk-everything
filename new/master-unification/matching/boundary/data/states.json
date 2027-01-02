@@ -1,0 +1,149 @@
+[
+  {
+    "evidence": {
+      "class_of": [
+        0,
+        1,
+        2
+      ],
+      "expected_classes": 3,
+      "is_reversible": true,
+      "num_classes": 3
+    },
+    "goal": "compile(classes=3/3)",
+    "head": "compile",
+    "index": 0,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+  },
+  {
+    "evidence": {
+      "actions": [
+        1,
+        1
+      ],
+      "colliding_states": [
+        0,
+        1
+      ],
+      "reason": "successor_divergence"
+    },
+    "goal": "reuse(cases=3, steps=2)",
+    "head": "reuse",
+    "index": 1,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+  },
+  {
+    "evidence": {
+      "status": "reusable"
+    },
+    "goal": "reuse(cases=3, steps=2)",
+    "head": "reuse",
+    "index": 2,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+  },
+  {
+    "evidence": {
+      "answers": [
+        0,
+        1
+      ],
+      "collision": [
+        0,
+        1
+      ],
+      "shared_record": 0,
+      "status": "collision",
+      "supplement_labels": 2
+    },
+    "goal": "covers(domain=3)",
+    "head": "covers",
+    "index": 3,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+  },
+  {
+    "evidence": {
+      "attained_classes": 3,
+      "decoder": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "status": "determined"
+    },
+    "goal": "covers(domain=3)",
+    "head": "covers",
+    "index": 4,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+  },
+  {
+    "evidence": {
+      "attained_classes": 3,
+      "decoder": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "status": "determined"
+    },
+    "goal": "covers(domain=3)",
+    "head": "covers",
+    "index": 5,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+  },
+  {
+    "evidence": {
+      "least_false": 0,
+      "least_true": 1,
+      "status": "free"
+    },
+    "goal": "force(fibre=0, domain=3)",
+    "head": "force",
+    "index": 6,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+  },
+  {
+    "evidence": {
+      "formula": "other(read(1), change(read(0), other(bit(0), read(1))))",
+      "status": "derived",
+      "tree_change_cost": 1
+    },
+    "goal": "derive(domain=3, reads=2)",
+    "head": "derive",
+    "index": 7,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+  }
+]

@@ -1,0 +1,24 @@
+model States {
+    port [A,B]
+    compare([[A,B]])
+}
+AB = other(A,B)
+case bank = [A,AB,B]
+read a = compare(B,bank)
+read b = compare(A,bank)
+read armed = other(b,change(a,b))
+tB0 = turn(B,A)
+tB1 = turn(B,AB)
+tB2 = turn(B,B)
+tA0 = turn(A,A)
+tA1 = turn(A,AB)
+tA2 = turn(A,B)
+future = compile(bank,armed,[turn(B),turn(A)])
+refute compile(bank,armed,[turn(B),turn(A)])
+prove reuse(bank,armed,[turn(B),turn(A)])
+refute reuse(bank,[armed,b],[turn(B),turn(A)])
+prove covers(armed,future)
+refute covers([armed,b],future)
+refute covers(future,[armed,b])
+refute force(armed,0,b,"free")
+refute derive([a,b],armed)

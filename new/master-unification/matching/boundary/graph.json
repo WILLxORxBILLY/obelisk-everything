@@ -1,0 +1,77 @@
+{
+  "nodes": [
+    {
+      "id": "xi-cut-horizon",
+      "title": "Finite intervention depth on a classical return bus",
+      "statement": "From one repeatable start of a fixed controller with at most n classical states, matching the full fresh return law on every length n active input word suffices at every later time. Depth n is necessary in general.",
+      "source": "README.md",
+      "status": "Written proof. Cut.lean proves compression to n commands for positive-support violations of deterministic targets."
+    },
+    {
+      "id": "xi-cut-risk",
+      "title": "From short trials to long service",
+      "statement": "For a prescribed deterministic bus, let q be the first-error probability by n commands sampled uniformly from d alternatives. Any N-command service with only causal public feedback fails with probability at most q times the largest binomial(N,j) d^j for 1≤j≤min(n,N). The multiplier is optimal for N≥2n−1.",
+      "source": "README.md",
+      "status": "Written proof, exact finite controls in audit.py. The confidence calculation is prospective."
+    },
+    {
+      "id": "xi-cut-actor",
+      "title": "One delayed actor bit preserves an old distinction",
+      "statement": "A three-state F18 latch is silent on every two-command cold trial. Under B,A,B,B,… it exposes a nonlinear dispatch bit. A fixed unital kick selection and perfect clean contact preserve low-bit distance 1/4 after the first two calls forever.",
+      "source": "README.md",
+      "status": "Conditional counterexample. Native compilation and joint fibre receipts, exact population checks, selected Lean components."
+    },
+    {
+      "id": "xi-cut-initial",
+      "title": "Which starting states were challenged?",
+      "statement": "Direct preparation of every classical state reduces the exact test to one step and covers arbitrary initial classical correlations. A cold start alone can miss an unreachable armed state. Full bus equality does not erase a retained latch.",
+      "source": "README.md",
+      "status": "Written proof and counterexamples. Preparation, complete interception and isolation or reset are supplied."
+    },
+    {
+      "id": "xi-cut-open",
+      "title": "Completeness of the physical cut",
+      "statement": "Which independently justified physical interventions bound every input, return and retained system on the same apparatus, including its continuation after the last test?",
+      "source": "README.md",
+      "status": "Open outside the specified interface. A hidden duplicate defeats any test confined to the named bus."
+    }
+  ],
+  "edges": [
+    {
+      "from": "x-guard",
+      "to": "xi-cut-actor",
+      "type": "obstruction",
+      "claim": "The actor record can carry a nonlinear function of the actual issued shift after two silent contacts."
+    },
+    {
+      "from": "x-guard",
+      "to": "xi-cut-horizon",
+      "type": "construction",
+      "claim": "Challenge the installed classical dispatcher with a target restricted to permitted public data."
+    },
+    {
+      "from": "xi-cut-actor",
+      "to": "xi-cut-horizon",
+      "type": "obstruction",
+      "claim": "Depth two misses the first bad return of a three-state latch."
+    },
+    {
+      "from": "xi-cut-horizon",
+      "to": "xi-cut-risk",
+      "type": "construction",
+      "claim": "Weight the short paths and sum over their placements in the service history."
+    },
+    {
+      "from": "xi-cut-horizon",
+      "to": "xi-cut-initial",
+      "type": "resource",
+      "claim": "Pay for arbitrary initial preparations to replace reachability from a fixed start."
+    },
+    {
+      "from": "xi-cut-initial",
+      "to": "xi-cut-open",
+      "type": "unresolved",
+      "claim": "Any other physical copy or untested internal state can invalidate the interpretation."
+    }
+  ]
+}

@@ -1,0 +1,473 @@
+{
+  "attained": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "judgments": [
+    {
+      "evidence": {
+        "answers": [
+          0,
+          1
+        ],
+        "collision": [
+          0,
+          34
+        ],
+        "shared_record": 0,
+        "status": "collision",
+        "supplement_labels": 2
+      },
+      "goal": "covers(domain=128)",
+      "head": "covers",
+      "index": 0,
+      "mode": "refute",
+      "satisfied": true,
+      "verdict": "refuted"
+    },
+    {
+      "evidence": {
+        "least_twin": [
+          0,
+          34
+        ],
+        "status": "collision"
+      },
+      "goal": "derive(domain=128, reads=2)",
+      "head": "derive",
+      "index": 1,
+      "mode": "refute",
+      "satisfied": true,
+      "verdict": "refuted"
+    },
+    {
+      "evidence": {
+        "attained_classes": 12,
+        "decoder": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            0
+          ]
+        ],
+        "status": "determined"
+      },
+      "goal": "covers(domain=128)",
+      "head": "covers",
+      "index": 2,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "formula": "other(bit(0), change(read(0), other(other(other(read(3), change(read(2), other(other(bit(1), read(3)), read(3)))), change(read(1), other(other(other(bit(1), read(3)), change(read(2), other(bit(0), other(bit(1), read(3))))), other(read(3), change(read(2), other(other(bit(1), read(3)), read(3))))))), bit(0))))",
+        "status": "derived",
+        "tree_change_cost": 5
+      },
+      "goal": "derive(domain=128, reads=4)",
+      "head": "derive",
+      "index": 3,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "answers": [
+          0,
+          1
+        ],
+        "collision": [
+          0,
+          2
+        ],
+        "shared_record": 0,
+        "status": "collision",
+        "supplement_labels": 2
+      },
+      "goal": "covers(domain=128)",
+      "head": "covers",
+      "index": 4,
+      "mode": "refute",
+      "satisfied": true,
+      "verdict": "refuted"
+    },
+    {
+      "evidence": {
+        "least_witness": 32,
+        "status": "forced",
+        "value": false
+      },
+      "goal": "force(fibre=1, domain=128)",
+      "head": "force",
+      "index": 5,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "least_false": 0,
+        "least_true": 2,
+        "status": "free"
+      },
+      "goal": "force(fibre=0, domain=128)",
+      "head": "force",
+      "index": 6,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "least_false": 32,
+        "least_true": 34,
+        "status": "free"
+      },
+      "goal": "force(fibre=1, domain=128)",
+      "head": "force",
+      "index": 7,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "least_witness": 0,
+        "status": "forced",
+        "value": false
+      },
+      "goal": "force(fibre=0, domain=128)",
+      "head": "force",
+      "index": 8,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "status": "infeasible"
+      },
+      "goal": "force(fibre=1, domain=128)",
+      "head": "force",
+      "index": 9,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "least_false": 0,
+        "least_true": 2,
+        "status": "free"
+      },
+      "goal": "force(fibre=0, domain=128)",
+      "head": "force",
+      "index": 10,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "least_false": 3,
+        "least_true": 1,
+        "status": "free"
+      },
+      "goal": "force(fibre=1, domain=128)",
+      "head": "force",
+      "index": 11,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "least_false": 6,
+        "least_true": 4,
+        "status": "free"
+      },
+      "goal": "force(fibre=2, domain=128)",
+      "head": "force",
+      "index": 12,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "least_false": 5,
+        "least_true": 7,
+        "status": "free"
+      },
+      "goal": "force(fibre=3, domain=128)",
+      "head": "force",
+      "index": 13,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "least_witness": 32,
+        "status": "forced",
+        "value": false
+      },
+      "goal": "force(fibre=4, domain=128)",
+      "head": "force",
+      "index": 14,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "least_witness": 33,
+        "status": "forced",
+        "value": true
+      },
+      "goal": "force(fibre=5, domain=128)",
+      "head": "force",
+      "index": 15,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "least_witness": 34,
+        "status": "forced",
+        "value": true
+      },
+      "goal": "force(fibre=6, domain=128)",
+      "head": "force",
+      "index": 16,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "least_witness": 35,
+        "status": "forced",
+        "value": false
+      },
+      "goal": "force(fibre=7, domain=128)",
+      "head": "force",
+      "index": 17,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "least_witness": 36,
+        "status": "forced",
+        "value": true
+      },
+      "goal": "force(fibre=8, domain=128)",
+      "head": "force",
+      "index": 18,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "least_witness": 37,
+        "status": "forced",
+        "value": false
+      },
+      "goal": "force(fibre=9, domain=128)",
+      "head": "force",
+      "index": 19,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "least_witness": 38,
+        "status": "forced",
+        "value": false
+      },
+      "goal": "force(fibre=10, domain=128)",
+      "head": "force",
+      "index": 20,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "least_witness": 39,
+        "status": "forced",
+        "value": true
+      },
+      "goal": "force(fibre=11, domain=128)",
+      "head": "force",
+      "index": 21,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "status": "infeasible"
+      },
+      "goal": "force(fibre=12, domain=128)",
+      "head": "force",
+      "index": 22,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "status": "infeasible"
+      },
+      "goal": "force(fibre=13, domain=128)",
+      "head": "force",
+      "index": 23,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "status": "infeasible"
+      },
+      "goal": "force(fibre=14, domain=128)",
+      "head": "force",
+      "index": 24,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    },
+    {
+      "evidence": {
+        "status": "infeasible"
+      },
+      "goal": "force(fibre=15, domain=128)",
+      "head": "force",
+      "index": 25,
+      "mode": "prove",
+      "satisfied": true,
+      "verdict": "proved"
+    }
+  ]
+}
