@@ -1,0 +1,63 @@
+model Original { port [a0,a1,a2,a3,a4,a5,a6,a7] compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]] }
+g6 = other(a1,a2)
+g32 = a5
+g64 = a6
+single = turn(g32,g6)
+t0 = g6
+t1 = turn(g64,t0)
+t2 = turn(g32,t1)
+t3 = turn(g64,t2)
+read hits = [compare(g64,t0),compare(g32,t1),compare(g64,t2)]
+prove force([0, 0, 0],0,hits,1)
+prove force([0, 0, 0, 0, 0, 0, 0, 0],0,other([compare(a0,single),compare(a1,single),compare(a2,single),compare(a3,single),compare(a4,single),compare(a5,single),compare(a6,single),compare(a7,single)],[compare(a0,t3),compare(a1,t3),compare(a2,t3),compare(a3,t3),compare(a4,t3),compare(a5,t3),compare(a6,t3),compare(a7,t3)]),0)
+start0 = turn(g32,a0)
+r0v0 = turn(g64,a0)
+r0v1 = turn(g32,r0v0)
+r0v2 = turn(g64,r0v1)
+prove force([0, 0, 0, 0, 0, 0, 0, 0],0,other([compare(a0,r0v2),compare(a1,r0v2),compare(a2,r0v2),compare(a3,r0v2),compare(a4,r0v2),compare(a5,r0v2),compare(a6,r0v2),compare(a7,r0v2)],[compare(a0,start0),compare(a1,start0),compare(a2,start0),compare(a3,start0),compare(a4,start0),compare(a5,start0),compare(a6,start0),compare(a7,start0)]),0)
+start1 = turn(g32,a1)
+r1v0 = turn(g64,a1)
+r1v1 = turn(g32,r1v0)
+r1v2 = turn(g64,r1v1)
+prove force([0, 0, 0, 0, 0, 0, 0, 0],0,other([compare(a0,r1v2),compare(a1,r1v2),compare(a2,r1v2),compare(a3,r1v2),compare(a4,r1v2),compare(a5,r1v2),compare(a6,r1v2),compare(a7,r1v2)],[compare(a0,start1),compare(a1,start1),compare(a2,start1),compare(a3,start1),compare(a4,start1),compare(a5,start1),compare(a6,start1),compare(a7,start1)]),0)
+start2 = turn(g32,a2)
+r2v0 = turn(g64,a2)
+r2v1 = turn(g32,r2v0)
+r2v2 = turn(g64,r2v1)
+prove force([0, 0, 0, 0, 0, 0, 0, 0],0,other([compare(a0,r2v2),compare(a1,r2v2),compare(a2,r2v2),compare(a3,r2v2),compare(a4,r2v2),compare(a5,r2v2),compare(a6,r2v2),compare(a7,r2v2)],[compare(a0,start2),compare(a1,start2),compare(a2,start2),compare(a3,start2),compare(a4,start2),compare(a5,start2),compare(a6,start2),compare(a7,start2)]),0)
+start3 = turn(g32,a3)
+r3v0 = turn(g64,a3)
+r3v1 = turn(g32,r3v0)
+r3v2 = turn(g64,r3v1)
+prove force([0, 0, 0, 0, 0, 0, 0, 0],0,other([compare(a0,r3v2),compare(a1,r3v2),compare(a2,r3v2),compare(a3,r3v2),compare(a4,r3v2),compare(a5,r3v2),compare(a6,r3v2),compare(a7,r3v2)],[compare(a0,start3),compare(a1,start3),compare(a2,start3),compare(a3,start3),compare(a4,start3),compare(a5,start3),compare(a6,start3),compare(a7,start3)]),0)
+start4 = turn(g32,a4)
+r4v0 = turn(g64,a4)
+r4v1 = turn(g32,r4v0)
+r4v2 = turn(g64,r4v1)
+prove force([0, 0, 0, 0, 0, 0, 0, 0],0,other([compare(a0,r4v2),compare(a1,r4v2),compare(a2,r4v2),compare(a3,r4v2),compare(a4,r4v2),compare(a5,r4v2),compare(a6,r4v2),compare(a7,r4v2)],[compare(a0,start4),compare(a1,start4),compare(a2,start4),compare(a3,start4),compare(a4,start4),compare(a5,start4),compare(a6,start4),compare(a7,start4)]),0)
+start5 = turn(g32,a5)
+r5v0 = turn(g64,a5)
+r5v1 = turn(g32,r5v0)
+r5v2 = turn(g64,r5v1)
+prove force([0, 0, 0, 0, 0, 0, 0, 0],0,other([compare(a0,r5v2),compare(a1,r5v2),compare(a2,r5v2),compare(a3,r5v2),compare(a4,r5v2),compare(a5,r5v2),compare(a6,r5v2),compare(a7,r5v2)],[compare(a0,start5),compare(a1,start5),compare(a2,start5),compare(a3,start5),compare(a4,start5),compare(a5,start5),compare(a6,start5),compare(a7,start5)]),0)
+start6 = turn(g32,a6)
+r6v0 = turn(g64,a6)
+r6v1 = turn(g32,r6v0)
+r6v2 = turn(g64,r6v1)
+prove force([0, 0, 0, 0, 0, 0, 0, 0],0,other([compare(a0,r6v2),compare(a1,r6v2),compare(a2,r6v2),compare(a3,r6v2),compare(a4,r6v2),compare(a5,r6v2),compare(a6,r6v2),compare(a7,r6v2)],[compare(a0,start6),compare(a1,start6),compare(a2,start6),compare(a3,start6),compare(a4,start6),compare(a5,start6),compare(a6,start6),compare(a7,start6)]),0)
+start7 = turn(g32,a7)
+r7v0 = turn(g64,a7)
+r7v1 = turn(g32,r7v0)
+r7v2 = turn(g64,r7v1)
+prove force([0, 0, 0, 0, 0, 0, 0, 0],0,other([compare(a0,r7v2),compare(a1,r7v2),compare(a2,r7v2),compare(a3,r7v2),compare(a4,r7v2),compare(a5,r7v2),compare(a6,r7v2),compare(a7,r7v2)],[compare(a0,start7),compare(a1,start7),compare(a2,start7),compare(a3,start7),compare(a4,start7),compare(a5,start7),compare(a6,start7),compare(a7,start7)]),0)
+read ans0 = [compare(a0,single),compare(a0,t3)]
+read ans1 = [compare(a1,single),compare(a1,t3)]
+read ans2 = [compare(a2,single),compare(a2,t3)]
+read ans3 = [compare(a3,single),compare(a3,t3)]
+read ans4 = [compare(a4,single),compare(a4,t3)]
+read ans5 = [compare(a5,single),compare(a5,t3)]
+read ans6 = [compare(a6,single),compare(a6,t3)]
+read ans7 = [compare(a7,single),compare(a7,t3)]
+read once = [1,0]
+refute covers([ans0,ans1,ans2,ans3,ans4,ans5,ans6,ans7],once)
+prove force(other(ans0,ans0),0,once,"free")

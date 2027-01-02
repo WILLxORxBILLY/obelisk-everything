@@ -1,0 +1,23 @@
+model Plane { port [a,b] compare = [[0,1],[1,0]] }
+c = other(a,b)
+s0 = b
+s1 = turn(a,s0)
+s2 = turn(a,s1)
+s3 = turn(a,s2)
+s4 = turn(a,s3)
+s5 = turn(a,s4)
+s6 = turn(a,s5)
+s7 = turn(a,s6)
+s8 = turn(a,s7)
+s9 = turn(a,s8)
+read hits = [compare(a,s0),compare(a,s1),compare(a,s2),compare(a,s3),compare(a,s4),compare(a,s5),compare(a,s6),compare(a,s7),compare(a,s8)]
+prove force([0, 0, 0, 0, 0, 0, 0, 0, 0],0,hits,1)
+read receipt = [compare(a,s1),compare(a,s3),compare(a,s9)]
+read endstate = [compare(b,s1),compare(b,s3),compare(b,s9)]
+read one = [1,0,0]
+refute covers([receipt,endstate],one)
+prove force(endstate,1,one,"free")
+case live = [a,b,c]
+read exact = [0,1,2]
+prove reuse(live,exact,[turn(a),turn(b)])
+prove compile(live,exact,[turn(a),turn(b)],3)
