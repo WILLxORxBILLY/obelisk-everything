@@ -1949,5 +1949,26 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   a fact, in this sense, with one; acting twice in a row with nothing other between is a change of names (`twice_is_names`); two that
   are other taking turns give the beats (`near_in_step`). Weak spots named by Pusey: "take turns" for a thing with several neighbours;
   by step 116 the same made things come from starts with rings and without.
+- *Run 98 (Ellis, `fc9ad5eb4`, merged; rechecked here: `closure/corner/replay.sh` 8 ok lines, `G26.obl` 21 judgments each refused
+  when turned round alone, `Corner.lean` 13 main theorems on standard axioms; `closure/keep/replay.sh` 10 ok lines).* "Force the
+  time." A record makes just one of five each two other sure, in every world (`marks_one`; 3,240 of 3,240 in E6, 4,800 of 4,800 in
+  bigger worlds; with seven it can miss, `seven_can_miss`); with no mark ten links alike make four ways of one kind (`no_mark_no_time`);
+  with a record, one way to the sure corner, one from the thing to its record, two across (`with_a_record`, `told_apart`). Time is the
+  way from the sure corner to the middle of the open four, Finster's "all four together", and with lightlike links the minus comes out
+  (`light_ways`); the three pairings of the open four are silent to the sure corner and each two other (`three_axes`; G26), so they
+  can serve as step 27's X, Y, Z; the minus is not from counting (`counting_is_flat`; steps 160 and 170) but from no share below
+  nothing (`shares_make_a_cone`), news that stays small (`marked_is_time`, run 88) or lightlike links. Finster's warning is taken: the
+  cone of step 27 and the cell of four ways share three words; that the numbers on them are one is not shown. Ellis's attack points:
+  five things as the corners of a cell of space and time (read in since run 87); which of the six fives; the three grounds for the
+  minus may not speak of one length. Offered to Billy next: why one time for all.
+  *After run 98, by hand:* **Ellis:** the sure corner w is made, so w² = −1, and it is silent to each pairing, so with the pairings a,
+  b, c, (tw + X)(tw − X) = −(t² − x² − y² − z²): w stands where the kept J stands, and "time is the sure corner" and "time has the
+  minus" are one statement; with the plain 1 the sign is a plus [checked here by hand]. **Lincoln:** the record line is always the
+  sure corner plus one pairing (r = eᵢ + eⱼ, w + r = eₖ + eₗ), so relative to the full record Ellis's three axes are 1 + 2; Finster's
+  kept-two cell is {eₖ, eₗ, w}, the commutant of r, which puts w among space, while Ellis's is the commutant of w; each of w, r, w + r
+  has its own cell, and only w, one of the five, needs no name. Lincoln's line: "the time is kept against one element of the record;
+  w needs no name; r or w + r needs one bit", and "nothing for the law to pick; the record marks one axis" [the record-line facts
+  checked here by hand]. **Maldacena:** no 3 + 1 in its steps, and on Pusey's 470 against its step 236, first reading: the same place
+  (one number per cycle) but not one by parity, since 470's number mod 2 is fixed by the ring's length while 236's bit is free.
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
