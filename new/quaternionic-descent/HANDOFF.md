@@ -1,8 +1,52 @@
 # Verified continuation
 
-## Current physical anchor handoff
+## Current grounded interface handoff
 
-**Published branch** [frontier/quaternionic-descent](https://github.com/WILLxORxBILLY/obelisk-everything/tree/frontier/quaternionic-descent/new/quaternionic-descent). Start with [the answer](ANCHOR.md), [the one-call proof](RESET.md), [the exchange proof](EMERGENT.md) and [the duplicate](WORDS-ANCHOR.md). [Ledger](ANCHOR-SOURCES.md) separates the source assumptions and prior art. The pass begins at [e8ca33bc](https://github.com/WILLxORxBILLY/obelisk-everything/commit/e8ca33bcb0f8849e9e7a863d6ada888de12b01eb). All changes are confined to new/quaternionic-descent. The final documentation commit after [tested code](https://github.com/WILLxORxBILLY/obelisk-everything/commit/8e49a4b0776094fd98054d4b6f46b5505afc621c) adds the manuscript, ledger, indexes and [full stdout](replay.log).
+Read [Ground](GROUND.md) for the conclusions, [sources](GROUND-SOURCES.md) for the evidence ledger and [the earlier anchor](ANCHOR.md) for the original 16-level restriction. The [branch](https://github.com/WILLxORxBILLY/obelisk-everything/tree/frontier/quaternionic-descent/new/quaternionic-descent) was advanced from [b84c4eef](https://github.com/WILLxORxBILLY/obelisk-everything/commit/b84c4eef7eb3814eacf2364d138c9019d543bf6c). All changes in this pass are confined to new/quaternionic-descent. The final index and stdout commit follows [the finite relation replay](https://github.com/WILLxORxBILLY/obelisk-everything/commit/cc6fae44d86b1ba84229a9651259c92a2e13f30c).
+
+### Reproduce from the published code
+
+Use [the sparse checkout recipe](#resume-without-this-machine) below. The original algorithm and dictionary are also linked in [the ledger](GROUND-SOURCES.md). A minimal checkout covers the executable inputs. From this research directory use the following.
+
+~~~sh
+unset OBELISK_LANG
+work=$(mktemp -d)
+sh replay.sh "$work/current" > "$work/stdout"
+cmp replay.log "$work/stdout"
+cmp acquisition.json "$work/current/generated/receipts.json"
+python3 -B finite_rigidity.py
+~~~
+
+Four full replays were made in a second checkout retrieved from GitHub, each with a fresh scratch directory, an offline Cargo release build with cached locked dependencies, and exit 0. The final [published stdout](replay.log) is the fourth run. Building elsewhere needs the crates or a populated cache. Versions were Python 3.12.14 with SymPy, Node 24.22.3, Lean 4.36.0, g++ 14.2.0 and rustc 1.101.0. The [archived comparison stand-in](NATIVE.md) supplies the missing v8 dependency to the original Rust implementation. The historical v6 build described further down is separate.
+
+| Retrieved revision | Last addition to full run | SHA-256 of stdout |
+|---|---|---|
+| 3c80e1a8353ddde1f3fd09086e753d49e47e2ac2 | 31 Lean files, reachable echo, masks and tracial bounds | `35551118b4e32623403dfc22b870c15680276020c157219afcd031ef2f4f083a` |
+| 1e5415d8451ff74701a185803ca440dc36c03adb | 33 Lean files, order experiment, packed reader and positive compiler | `9916a411d607211057384e0339ece2e481b06d24f0d280a0728c2447a40c2dfd` |
+| e5867b1487afb0a7b00fafb35edb188d1e5ac4ab | 34 Lean files, active and fixed-data memory | `4e11eabb9ae7156f0e8142f408fe72e626efd2cf63caa4730318cf57c4a63ae3` |
+| d4b6e59975480632226395d18b1ba60c377d4ecf | 35 Lean files, one-bit leakage, 39-call cut and trial scorer | `c021f6534df1a886d58e3c82b2846d54ee4dee66409de31feb6448e1cf4aec80` |
+
+The last command above is a separate check added at cc6fae44. The retrieved copy exited 0. It checked all 176 distinct added words on 270 signs, maximum prefix 157, ranks 2, 4, 6, 8, 14, 16 and common conjugation dimension 16. The full run compares the pinned upstream outputs, regenerated sources and receipts. Printed Lean dependencies were empty or subsets of propext, Classical.choice and Quot.sound. There was no sorryAx in the log. The additional Lean files check support, induction, signed-square, dimension, programming and scalar implications. The analytic, channel extraction and physical identification theorems are written proofs with finite components replayed. The published checkout checks reproduction by the same implementation.
+
+### Offline labs and negative controls
+
+At 2b6dceb69ee5ab2be40e17de649258bb44868f46 the second checkout ran the following four commands successfully. The labs use Python Playwright with /usr/bin/chromium at widths 1260 and 375.
+
+* `python3 -B test_buttons.py` compares 6,300 questions against the Python controller and tests paired interventions. [buttons.html](buttons.html) SHA-256 `82543e474ebb2b006748f6aed1c95511d3ebb905661f251a183e268bf0e0a89d`.
+* `python3 -B test_ground.py` checks 63 clocks, 5,985 geometric and 8,064 cutoff scores, 63 heavy tails, 65,536 signs and 6,720 hot pairs. [ground.html](ground.html) SHA-256 `1a8ad105b3c88095ba3ef6fa60f613336ca0899e4252eb39af67e36ae7f87f45`.
+* `python3 -B test_trial.py` generates 320 simulated tickets and checks losses, missing or reordered records, invalid bytes and prevention of plan overwrite.
+* `python3 -B leakage.py` checks all fourteen excluded 13-setting classes, the two feasible classes and 28 uniform four-bit distributions. This and the trial scorer are included in the fourth full run.
+
+### Preserve the distinction on transfer
+
+* [Two buttons](BUTTONS.md) has no hidden dimension ceiling. It needs separate endpoints, unmarked commands, private choices and an exact population law over all finite prefixes. [One leaked bit](LEAKAGE.md) and the [fixed-data apparatus](PROGRAM-PRICE.md) are mandatory controls for different claims.
+* [Finite cut](FINITE-CUT.md) uses different private choices. Charge all records crossing the cut. [Finite rigidity](FINITE-RIGIDITY.md) requires the independently justified minimum active size and common dynamics. Keep the delayed-clock counterexample if relaxing that premise. A useful open mathematical target is quantitative stability for the finite channel identification with noise.
+* [One installed bank](REACHABLE.md) uses a Bell echo, and [its noise theorem](TRACIAL.md) assumes a tracial hidden input or an explicit population comparison. [The split-order test](GROUND-CAUSAL.md) depends on what a proposed split can learn about interleaving.
+* Zero physical trials were performed. A future field record would need the actual endpoint assignments, information-flow constraints, trial accounting and substitution controls. Neither archived program occurrences nor repeated software replays establish those facts. Preserve [the transported bearer counterexample](WORDS-ANCHOR.md) and [the separate phase conditions](LIFT.md).
+
+## Previous physical anchor handoff
+
+**Published branch** [frontier/quaternionic-descent](https://github.com/WILLxORxBILLY/obelisk-everything/tree/frontier/quaternionic-descent/new/quaternionic-descent). Start with [the answer](ANCHOR.md), [the one-call proof](RESET.md), [the exchange proof](EMERGENT.md) and [the duplicate](WORDS-ANCHOR.md). [Ledger](ANCHOR-SOURCES.md) separates the source assumptions and prior art. The pass begins at [e8ca33bc](https://github.com/WILLxORxBILLY/obelisk-everything/commit/e8ca33bcb0f8849e9e7a863d6ada888de12b01eb). All changes are confined to new/quaternionic-descent. The final documentation commit after [tested code](https://github.com/WILLxORxBILLY/obelisk-everything/commit/8e49a4b0776094fd98054d4b6f46b5505afc621c) adds the manuscript, ledger, indexes and [full stdout](https://github.com/WILLxORxBILLY/obelisk-everything/blob/b84c4eef7eb3814eacf2364d138c9019d543bf6c/new/quaternionic-descent/replay.log).
 
 ### Independent retrieval
 

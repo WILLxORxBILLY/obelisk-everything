@@ -138,6 +138,29 @@ Pinned JavaScript replays match.
 'NativeReset.traceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NativeReset.streamPrice' depends on axioms: [propext]
 'NativeReset.threshold' does not depend on any axioms
+'ReachableEcho.least' does not depend on any axioms
+'ReachableEcho.invariant' does not depend on any axioms
+'ReachableEcho.delay' depends on axioms: [propext, Quot.sound]
+'ReachableEcho.exchange' does not depend on any axioms
+'Tracial.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tracial.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tracial.nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tracial.roundCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroundCausal.trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroundCausal.paired' does not depend on any axioms
+'GroundCausal.firstLetter' depends on axioms: [propext]
+'GroundCausal.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ground.cancelSquare' does not depend on any axioms
+'Ground.bothPairs' does not depend on any axioms
+'Ground.noScalar' does not depend on any axioms
+'Ground.transport' does not depend on any axioms
+'Ground.noBypass' does not depend on any axioms
+'ProgramPrice.widths' does not depend on any axioms
+'ProgramPrice.active' depends on axioms: [propext, Quot.sound]
+'ProgramPrice.programming' depends on axioms: [Quot.sound]
+'FiniteCut.bound' depends on axioms: [propext, Quot.sound]
+'FiniteCut.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCut.noSlack' depends on axioms: [propext, Quot.sound]
 subgroup 0 order 1451520, family orbits [[135], [135]]
 no section ('inconsistent', 292, 8, 83)
 subgroup 1 order 1451520, family orbits [[63, 72], [135]]
@@ -455,6 +478,60 @@ reset 18 native judgments, 256 matrix units erased, 16 pure-state shifts, 256 bi
 reset k=1..16 all block starts, FIFO 4096 paths, after two passes third pass 1/16, 47/47 threshold
 sharp channel loss at 65 damping values, 4225 rational polar inequalities
 65536 forward exchange settings, 16 connected real probes, hidden phase detection 1/16
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+reset 18 native judgments, 256 matrix units erased, 16 pure-state shifts, 256 bias controls
+prefix: native three-state refinement, 31-phase two-sheet horizon, four full echo effects
+geometric support and worst initial clock phase L=2..100, three rates, telescoping law
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+native nine [1, 2, 4, 8, 16, 32, 64, 128, 3] single omissions (grade + 256 offset) [489, 470, 73, 134, 97, 146, 148, 104, 511]
+mask count 9 affine weights [(1, 9), (2, 36), (3, 84), (4, 126), (5, 126), (6, 84), (7, 36), (8, 9)] best multiplier 9/2
+mask count 120 affine weights [(56, 255), (64, 255)] best multiplier 15/14
+mask count 256 affine weights [(128, 510)] best multiplier 1
+255 twists x 256 masks, 510 hidden counterexamples and full signed blocks verified
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+tracial echo, 256 grade masks from charged pairs, direct and transfer traces coincide in 50 devices
+14 sharp sizes including m=17 score 4097/4352, 4 bad slots, 32 random permutations
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+all 32 words, 51 judgments twice, owner free on each twin, least collision 0,1
+native order chain 121 leaves, 120 hot nodes, 122 calls, base sign bit 1
+512 actions on 32 future states, 3840 native transitions, five-bit scan and deletions
+119 first-exit cuts at three challenge seeds, 357 paired paths
+fixed-slot experiment 120 independent toggles at every signed start
+120 shuffle cancellations, parity trades through eight sites
+disjoint 1 knobs [39] real states 32 fiber 1
+disjoint 2 knobs [39, 27] real states 64 fiber 2
+disjoint 3 knobs [39, 27, 3] real states 128 fiber 4
+disjoint 4 knobs [39, 27, 3, 104] real states 256 fiber 8
+disjoint 5 knobs [39, 27, 3, 104, 63] real states 1024 fiber 32
+disjoint 6 knobs [39, 27, 3, 104, 63, 76] real states 4096 fiber 128
+disjoint 7 knobs [39, 27, 3, 104, 63, 76, 84] real states 16384 fiber 512
+disjoint 8 knobs [39, 27, 3, 104, 63, 76, 84, 112] real states 65536 fiber 2048
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+packed 32 words, 36 Rust judgments twice, two signed squares [{6: 0, 9: 0, 15: 0, 18: 0, 33: 0, 51: 0, 20: 1, 40: 1, 60: 0}, {105: 0, 151: 0, 254: 1, 255: 0, 106: 0, 149: 1, 150: 0, 253: 0, 107: 1}]
+relative schedules [(105, 72), (225, 648)] capacity 10 squares, 32 even discrepancies, classical 17/18
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+two positive buttons, orders {'a': 4, 'c': 24} mask orbit 480 signed terminal orbit 540
+all 122880 positive conjugations checked, swap length 3228 longest turn 733
+terminal length signed 44 unsigned 42
+reference menus 14 label counts [(30, 14)]
 Native twin [0, 0] [0, 1] all 65536 mask entries, both representative actions
 Six ordered pair orbits under original eight, masks reach every grade
 depth 0 count tables [(120, 135, 0, 0)] largest pair probability 1
@@ -527,6 +604,32 @@ C sites 17 occupied incl idle 4336 qubits 16 one-way controlled grades 264
 C sites 63 occupied incl idle 16066 qubits 16 one-way controlled grades 1000
 C sites 257 occupied incl idle 65536 qubits 16 one-way controlled grades 4096
 original hot 1,2,3 and all 6720 ordered rotations give the obstruction
+opposite live predictions a (2, 0, 7, 'accaccccccccccccccaaacc')
+opposite live predictions c (12, 0, 4, 'ccccccaccccaccccaccaccccccccccccccacc')
+two-button trials 6300 all histories through depth 3, character products and loss
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+exact static program states 15906640216593530880000 binary width 74
+65536 independent two-bank actions, minimum active dimension 256
+matched intervention a 2 cell 0 7 suffix accaccccccccccccccaaacc
+matched intervention c 12 cell 0 4 suffix ccccccaccccaccccaccaccccccccccccccacc
+color 0 Alice static bytes [(0, 0), (1, 0)]
+color 1 Alice static bytes [(2, 0), (3, 2), (4, 178), (5, 42), (6, 129), (7, 172), (8, 154), (9, 238), (10, 8), (11, 150), (12, 85), (13, 20)]
+all 14 deletions impossible, 2+12 pass, 420 predictions, 28 uniform nibble laws
+advance message entropy bits 0.5916727785823275
+initial sign columns [1, 56576, 221, 12544, 49, 21248, 83, 83, 6912, 6912, 27, 35584, 216, 3584, 21, 58624, 229, 7424, 78, 23552]
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+65536 different 39-call prefixes, 22 a and 17 c, suffix max 42
+distance from zero [(0, 1), (64, 270), (72, 240), (128, 18225), (136, 32400), (144, 14400)]
+capacity 128 success at most 0.90138648596 all-pass at 5 percent 29
+capacity 255 success at most 0.9990750269485 all-pass at 5 percent 3238
+simulated 320 trial plan, all-pass, loss, missing, reordering, bad byte and no overwrite
+extension covers 58 residual sign dimensions 2x8 3x18 5x2 6x24 8x6
 Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
 Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
 Bell probe dimensions 1..16 verified
@@ -597,4 +700,4 @@ tag (1, 0, 1, 0) D² 1 escaped d 1 saturates p 1/2
 tag (2108, 1054, 1054, 1) D² 39492308377120/44428850257009 escaped d 4445772/6665497 saturates p 4445772/6665497
 classical leakage saturation m=1,2,16,256,512,527 for orbit 527
 classical leakage saturation m=1,2,16,256,512,527 for orbit 496
-PASS · pinned reports, 29 Lean files, native programs, controller, erasures, physical test simulations
+PASS · pinned reports, 35 Lean files, native programs, controller, erasures, physical test simulations

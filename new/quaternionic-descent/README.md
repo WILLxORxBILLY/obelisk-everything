@@ -1,6 +1,12 @@
 # Obelisk · Quaternionic descent
 
-## Deriving a second physical bank
+## Deriving a local interface from two buttons
+
+[Start with Ground](GROUND.md) · [Uncalibrated readers](BUTTONS.md) · [39-call memory test](FINITE-CUT.md) · [Finite identification](FINITE-RIGIDITY.md) · [Button lab](buttons.html) · [Clock lab](ground.html) · [Ledger](GROUND-SOURCES.md) · [Handoff](HANDOFF.md)
+
+**There is no numerical cap on hidden finite memory in the reachable-space theorem.** Perfect correlations with a separated reader force two logical banks, their exchange and all positive turns. In a separate finite test 65,536 histories have the same length and button counts. They force at least 256 active levels at perfect prediction. At this minimum, further finite relations fix both button channels in a single basis. [A one-bit signal](LEAKAGE.md) and [a controller that never moves the initial data](PROGRAM-PRICE.md) show exactly why the physical assumptions matter.
+
+## Earlier derivation of a second physical bank
 
 [What is unavoidable](ANCHOR.md) · [One reset](RESET.md) · [Two forward calls](EMERGENT.md) · [Experiment explorer](anchor.html) · [Ledger](ANCHOR-SOURCES.md) · [Handoff](HANDOFF.md)
 
