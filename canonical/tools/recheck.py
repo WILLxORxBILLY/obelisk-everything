@@ -49,5 +49,8 @@ def verify(mathlib,pins,root):
 
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as folder:
-        file='extended.json' if sys.argv[2:]==['--extended'] else 'recheck.json'
+        modes={'--extended':'extended.json','--corners':'corners.json','--framework':'framework.json'}
+        if len(sys.argv) not in (2,3) or len(sys.argv)==3 and sys.argv[2] not in modes:
+            sys.exit('Supply mathlib checkout and optionally --extended, --corners or --framework')
+        file=modes[sys.argv[2]] if len(sys.argv)==3 else 'recheck.json'
         verify(Path(sys.argv[1]).resolve(),PINS.parent/'proofs'/file,Path(folder))

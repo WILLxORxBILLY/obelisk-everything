@@ -4,6 +4,8 @@ import re, subprocess as sp
 from catalog import build
 from intake import git, ROOT, PINS, ORIGIN
 
+if not (PINS/'audit.json').is_file():
+    raise SystemExit('Missing evidence ledger')
 build(PINS,True)
 count=0
 for p in [ROOT/x for x in ('README.md','START-HERE.md','AGENTS.md')]+list((ROOT/'canonical').rglob('*.md')):

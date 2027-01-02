@@ -29,7 +29,10 @@ def path(chart,ops,axis,x,y):
 
 def run(folder):
     original=json.loads((CORE/'core29-receipt.json').read_text())['matrices']
-    for spec in sorted(folder.glob('*.json')):
+    files=sorted(folder.glob('*.json'))
+    expected={f'{c}{t}{i}' for c in 'EU' for t in ['trit','pair'] for i in range(1,17)}
+    require({p.stem for p in files}==expected,'missing or unexpected schedules')
+    for spec in files:
         name=spec.stem
         i=int(name[5:])-1
         axis=[original[c]['ops'][i]['mat'] for c in 'EU']

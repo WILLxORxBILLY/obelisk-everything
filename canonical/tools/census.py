@@ -5,7 +5,9 @@ from pathlib import Path
 from intake import git, compressed, dump, ROOT
 
 out = Path(sys.argv[1])
-manifest = json.loads((out/'manifest.json').read_text())
+earlier = out.name=='earlier' and (out.parent/'lineage.json').exists()
+source = out.parent if earlier else out
+manifest = json.loads((source/'manifest.json').read_text())
 private = Path(git('rev-parse','--absolute-git-dir').decode().strip())/'obelisk-custody'/manifest['cutoff_utc']
 patterns = {
     'lean': {'declaration':r'^(?:private |protected |noncomputable )*(?:theorem|lemma|example) ',
@@ -32,6 +34,12 @@ with gzip.open(private/'custody.tsv.gz','rt') as rows:
                 parts=name[:-5].split('/')
                 for i in range(max(0,len(parts)-10),len(parts)):
                     modules['.'.join(parts[i:])].add(oid)
+
+if earlier:
+    from earlier import population
+    formats=population(source)
+    # The original historical import base need not match any tip.
+    modules.clear()
 
 proc=sp.Popen(['git','cat-file','--batch'],cwd=ROOT,env=dict(os.environ,GIT_NO_LAZY_FETCH='1'),
               stdin=sp.PIPE,stdout=sp.PIPE)

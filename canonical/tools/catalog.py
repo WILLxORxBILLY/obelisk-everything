@@ -39,6 +39,14 @@ def build(directory, check):
     for local,s in pins['imports'].items():
         verify(s)
         require(git('hash-object',local).decode().strip()==s['blob'],local)
+    extra={}
+    if (directory/'audit.json').exists():
+        from audit import check as audit_check
+        audit_check(directory)
+        extra=dict(native='bank-results.tsv.gz',disagreements='contrasts.tsv.gz',
+            witnesses='witnesses.tsv.gz',exceptions='boundaries.json',lean='kernel.tsv.gz',
+            archive='reports.tsv.gz',versions='variants.tsv.gz',proofs='prooflogs.json',
+            changes='lineage.tsv.gz',references='links.tsv.gz',past='earlier/census.json',audit='audit.json')
     ids=set()
     aliases=set()
     nodes=[]
@@ -75,7 +83,7 @@ def build(directory, check):
     emit('LANES.md','\n'.join(routes)+'\n')
     emit('graph.json',json.dumps(dict(cutoff=snap['cutoff_utc'],claims=nodes,
          discovery=dict(blobs=snap['distinct_tip_blobs'],anchors='anchors.tsv.gz',imports='imports.tsv.gz',
-                        historical='historical.tsv.gz',status='unreviewed')),ensure_ascii=False,indent=2)+'\n')
+                        historical='historical.tsv.gz',status='no automatic claim promotion',**extra)),ensure_ascii=False,indent=2)+'\n')
     print(len(nodes),'claims',len(lanes),'lane readings',len(pins['imports']),'byte-identical imports')
 
 if __name__=='__main__':
