@@ -1690,4 +1690,57 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   that is the only one of that kind (`checks/AskingSides.py`); that no third one can check it among links stays (`links_two`). On run
   95 Pusey presses its line 2, that a place is complete, which now carries most of the weight: "without it there is no table of
   cells".
+- *Finster: complete = the place has an i (reported Jan 2, 05:43 UTC; files with Billy, not rechecked here).* With charged made things
+  (step 61) and two silent made things told apart, completeness gives a sum silent to everything with charge 1, whose word commutes
+  with all and squares to −1 (`Unit.complete_has_i`, every size: take s, t silent and u carrying s + t; u + s + t is the i) [checked
+  here by hand: q(u + s + t) = 1 + 1 + 1 + B(s, t) + B(u, s + t) = 1, as u is s + t up to what is silent to all]; the converse for a
+  start with a branch (`Unit.i_complete`, step 116); counted over all 995 linked starts of 2 to 7 items, with two cells or more 378
+  have an i and all are complete, 594 have none and none is complete; one cell is complete without an i; m things each two other
+  carry charge m(m+1)/2 together (`Unit.all_together`), so five bring their own i and seven do not [15 odd, 28 even]. The chain has
+  it: step 28, "From two cells on, i is forced" (`CHAIN.md` line 70) when every turn acts, which is completeness; step 61, acts alone
+  make no i; step 62, a kept item J. Outside (checked here): Barnum, Müller and Ududec, arXiv 1403.4147, get complex quantum theory
+  from "observability of energy"; Renou and others, arXiv 2101.10873 (Nature 600, 625, 2021), test complex against real. Finster's
+  questions: (a) is step 62's J one for the world or one for each place; (b) must two places' i's agree ("It is many i's in
+  agreement", `related/ELLIS-one.md` line 25).
+- *Replies on (a) and (b), by hand.* **Pusey:** of two complete places with i's silent to each other, only a link c in neither place
+  can touch the i's; if c is silent to both (for all links) they are one meaning by F7; if c is other to both, the sign of each is a
+  name but their agreement stays; if c is other to one only, the agreement is a name; so two places' i's keep agreement just when each
+  link treats both alike, and with five things each two other, c is other to the i just when it joins an odd number of the five
+  [both parity steps checked here by hand]. **Lincoln:** the charge is the standard Clifford sign, (−1)^(m(m+1)/2), central just for
+  odd m; three things are one cell, complete without an i, and drop out by run 95's lower side (Lincoln's wording, after a correction
+  here). **Ellis:** with judges in the world, one J for each place (run 29's `no_i_for_all`; a world-wide J would make the world one
+  complete place); agreement is a name until something reaches across, since charged c1, c2 at two places make c1 + c2 + J1 or
+  c1 + c2 + J2; run 29 gives agreement by one reading per link, round any loop. **Finster's table**, two places of five, each five
+  mutually other, one link c other to m1 things of one and m2 of the other (exact): (1, 1) agree, not complete (66 of 1023), no thing
+  with three sides; (3, 1) agree, not complete (496 of 1023), three sides; (2, 2) agree and one meaning, complete (255 of 255), three
+  sides; (1, 2) no agreement, complete (1023 of 1023), three sides [recounted here with my own program on run 95's world and share
+  functions: every entry the same]. So the odd/odd–even/even rule holds but is not enough: with (1, 1) no record can be read
+  anywhere. **All fifteen links** (Ellis's `closure/onei/places.log`, rerun here; Pusey's own program; my own count, 14 of 15, (3, 3)
+  stopped at my time limit): the i's agree for good for odd/odd and even/even; agreement, a record and a world that is not complete
+  together only for (1, 3), (3, 3) and (3, 5), a three at one end at least; odd and even never agree; even and even is always one
+  complete place. Pusey's "no marked end" (decision 3 asked of the links of the start) is one more line, not a reading of decision 3
+  (Lincoln, as for step 370; Pusey agrees).
+- *Run 96 (Ellis, `71cdd2386`, merged; rechecked here: `closure/onei/replay.sh` 8 ok lines, `G24.obl` 16 judgments each refused when
+  turned round alone, `OneI.lean` 6 main theorems on standard axioms; `closure/judge/replay.sh` 9 ok lines with the correction).*
+  "One i for all places." If each place keeps its i whatever acts, each i is silent to everything (`kept_iff`) and no comparing tells
+  one from another (`one_i`): one i for the world, a thing of each place. A third place decides (`third_place`): a link odd at both
+  ends keeps its two places in step and breaks the agreement with a third; on three places in a row, all 325 pairs of links, "all
+  agree for good" and "each keeps its i" are the same in 325, ten ways do it, all complete, all with records. One bit: with an odd sum
+  J silent to everything every question is carried (`carried`, with step 116), and any a, b, c, d each two other make a complete place
+  with e = a + b + c + d + J (`any_two_cells`), so completeness is no demand on each place. A link that leaves the i alone looks at
+  the place like one of its own things (`looks_like_a_thing`, all 32 cases), so (2, 2) and (2, 4) are one link up to names. Run 95
+  corrected: the world can not be one *place*, but it may be complete with many cells, so (2, 2) stays. Ellis's lead that shared
+  facts force a shared i falls (308 of 325 worlds keep records without one). "Four" now hangs on one bit (the world has an i), O7.2,
+  and which two cells are one place. Ellis's attack point: that "each place keeps its i" may be asked. Offered to Billy: why does the
+  world have an i?
+- *Which way the i's stand.* Pusey withdraws (3, 3) and "no marked end" (with a third place only even links stay). No closed set holds
+  both i's: in J1 J2 each of the ten start things comes once, so renaming one turns the sign while no closed round changes, a name
+  (Ellis); but no act turns J1 + J2, which is silent to all, so "A name until asked, and then a fact that nothing can undo" (Pusey).
+  Lincoln withdrew "the value is a fact of the world"; his line: "The i's of two places stay in step for good when links treat both
+  ends alike. Which way they stand is a name (renaming one start thing turns one i), and the sign of a set is a fact only when every
+  start thing occurs in it an even number of times." Lincoln names the third case "a name that a record fixes", the shape of round
+  57 (`history_breaks`). Pusey closed it in Lean (`Asking.third_case`, every world; staged, not pushed): without F8, no y silent to all
+  that is held is other to x just when x is a sum of what is held plus something silent to everything; so there are three cases, a
+  fact, a name, and a name that a record fixes, the last only where something besides nothing is silent to all; step 438 names run 96
+  as where it is real.
 
