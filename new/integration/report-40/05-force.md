@@ -12,9 +12,9 @@ The following conservative floors use **actual** message support. Rank columns r
 |29|12|4|34|38|
 |30|11|3|32|35|
 |31|12|3|29|33|
-|32|9|3|27|31|
+|32|10|3|27|31|
 
-The nonmonotonicity comes from counting actual support. For a budget take the minimum across possible actual dimensions up to that budget. For example, an active response span of nine forces all 32 transmitted levels.
+The nonmonotonicity comes from counting actual support. For a budget take the minimum across possible actual dimensions up to that budget. For example, a span of ten allows only 28 or 32 active levels in this interval.
 
 ## What is supplied
 
@@ -22,7 +22,7 @@ Use [algorithm §4.1](inputs/Algorithm4.1.md) and its [dictionary](inputs/Dictio
 
 ## Minimum repair and proof
 
-**Physical composition.** Let $W=H^\perp$ as in §40.1, $w=\dim W$, $z$ the radical dimension of the restricted polar form and $d=2^{(w-z)/2}$. The message representatives preserve products, phases and commutation because their action is fixed on all partial contractions of $V$, spanning the active message. The $z$ central generators have all $2^z$ sign sectors on input by trace orthogonality of distinct words. The intertwining and injectivity give all these sectors on the message too. Split the remaining generators into polar pairs. Inside each central sector the first members have joint eigenspaces of equal size by flipping with the second members. Thus $d\mid Q$ and $2^z d\le Q$. Optimizing over $w\le7$ gives the span column. For $w=7$ one needs $z=1$ or 3, leaving only 32 in range. The other columns apply §40.3 with $k\ge256/Q,h\le Q,t\ge-1$. For the word cap use
+**Physical composition.** Let $W=H^\perp$ as in §40.1, $w=\dim W$, $z$ the radical dimension of the restricted polar form and $d=2^{(w-z)/2}$. The message representatives preserve products, phases and commutation because their action is fixed on all partial contractions of $V$, spanning the active message. The $z$ central generators have all $2^z$ sign sectors on input by trace orthogonality of distinct words. The intertwining and injectivity give all these sectors on the message too. Split the remaining generators into polar pairs. Inside each central sector the first members have joint eigenspaces of equal size by flipping with the second members. Thus $d\mid Q$ and $2^z d\le Q$. Optimizing over $w\le6$ by [the shared restriction](01b-shared.md) gives the span column. The other columns apply §40.3 with $k\ge256/Q,h\le Q,t\ge-1$. For the word cap use
 $$
  e\ge(64-Q-Q^2/64)/512,\qquad
  L=128(1-e\cdot 2)

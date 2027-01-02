@@ -31,6 +31,9 @@ theorem count : (2*864+56)/57 = 31 := by decide
 theorem clipped (h k y d s u : Int) (defect : d = 2*(128*k-h-128*u-y)+512*s)
     (volume : 8*h ≤ 256*u+d) (support : 8*u ≤ k) (norm : 0 ≤ s) :
     8*(864*u-y) ≤ 5*d := by omega
+theorem noSeven (u a b : Int) (pos : u > 0) (need : a+b ≤ -52*u)
+    (a7 : a ≥ -16*u) (b6 : b ≥ -32*u) : False := by omega
+theorem dualCap (m t : Int) (ok : 5*m < 312*t) (pos : t > 0) : m < 63*t := by omega
 #print axioms clipped
 #print axioms repair
 end Integration40

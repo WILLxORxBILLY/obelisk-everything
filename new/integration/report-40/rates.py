@@ -37,7 +37,7 @@ def bound(Q):
     local=240*c
     # Minimum no. of binary coordinates forced by the sector divisibility test.
     cases=[]
-    for w in range(8):
+    for w in range(7):
         for z in range(w%2,w+1,2):
             d=1<<((w-z)//2)
             if d*2**z<=Q and Q%d==0:cases.append([w,z,d])

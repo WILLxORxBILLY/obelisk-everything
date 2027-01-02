@@ -4,7 +4,7 @@
 
 **Theorem 1.** In any aligned F8 product chart of any perfect sender with $Q\le32$, at least $3/254$ of the total squared retained Pauli response lies **outside every binary eight-space**. At least $1/36$ lies outside every binary nine-space projecting onto both full slots. This includes arbitrary complex entries, all retained spectra and no gate bound.
 
-In particular the responding labels span at least nine binary dimensions. At equality the message must read a nonconstant sharp local skew Pauli question. Hence at retained ranks 23 through 25 the dimension is at least ten. The theorem prices response support. It does not equate its binary dimension to the number of transmitted qubits.
+The plane and sign tests give at least nine binary dimensions. [The shared restriction](01b-shared.md) raises this to ten for every rank. The theorem prices response support. It does not equate its binary dimension to the number of transmitted qubits.
 
 ## What is supplied
 
@@ -51,4 +51,4 @@ If $\dim H=9$, one projection misses at least one direction. A polar annihilator
 
 ## Next irreducible reduction
 
-Low binary span is now a falsifiable obstruction. A general non-Clifford isometry can spread over the entire label group. Neither the Gram nor the force calculation here bounds that span above by eight.
+Low binary span is now a falsifiable obstruction. A general non-Clifford isometry can spread over the entire label group. An upper bound on the span would need additional information.
