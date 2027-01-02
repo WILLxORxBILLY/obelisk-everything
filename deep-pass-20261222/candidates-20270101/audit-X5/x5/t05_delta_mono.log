@@ -1,0 +1,11 @@
+(a) 20000 cases: max ||2 sym N - (P + NN^T + Delta)|| = 3.31e-15; least eigenvalue of Delta = -1.61e-15
+(b) max ||Delta - (P - P^2)|| at W = 0: 2.13e-15;  (d) |chain first line - G| <= 4.44e-15
+(c) near P = I, orthogonal Theta: max ||Delta - (P-P^2)||/||P-P^2||  eps=0.01: 9.47e-03; eps=0.001: 8.94e-04; eps=0.0001: 8.86e-05
+(c) near P = I, ||Theta|| = 0.5: max ||Delta - (P-P^2)||/||P-P^2||  eps=0.01: 2.83e-03; eps=0.001: 2.82e-04; eps=0.0001: 2.82e-05
+(c) near P = I, Theta = 0: max ||Delta - (P-P^2)||/||P-P^2||  eps=0.01: 2.45e-14; eps=0.001: 2.09e-13; eps=0.0001: 2.54e-12
+(c) near P = 0, orthogonal Theta: max ||Delta||/||P-P^2||  eps=0.01: 4.42e-03; eps=0.001: 4.88e-04; eps=0.0001: 4.78e-05
+(d) dropping Delta loses (in units of the target) between 0.250 and 0.250 at P = I - eps Q, any Theta (eps = 1e-4)
+(d) dropping Delta loses (in units of the target) between 0.000 and 0.000 at P = eps Q, orthogonal Theta (eps = 1e-4)
+./t05_delta_mono.py:87: RuntimeWarning: overflow encountered in exp
+  p = 1 / (1 + np.exp(-x[:n])); T = np.zeros((n, n)); T[iu] = x[n:]; T = T - T.T
+(e) largest drop G(P,0) - G(P,W) found by optimization (600 starts, n = 2,4,6): 0.1410 (n = 6, p = [0.206  0.2229 0.2085 0.2281 0.2106 0.236 ])

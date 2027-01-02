@@ -1,0 +1,11 @@
+(a) 40 cases n=2..8 (p = eps*q, diagonal, 60 digits): max relative |slope - (1/2)Tr[(I+W^TW)^-1 Q]| = 8.92e-20
+(b) 20000 admissible pairs: max eigenvalue of W^T W - (I - P) = 1.20e-15  (<= 0 up to rounding)
+(c) eps=0.0001: W = (1-eps)J (+) 0 (rank 2 of 4, singular values 1-eps,1-eps,0,0), ratio G/target = 1.00009999833
+(c) eps=1.0e-6: W = (1-eps)J (+) 0 (rank 2 of 4, singular values 1-eps,1-eps,0,0), ratio G/target = 1.000001
+(c) eps=1.0e-8: W = (1-eps)J (+) 0 (rank 2 of 4, singular values 1-eps,1-eps,0,0), ratio G/target = 1.00000001
+(c) eps=1.0e-6: Theta = J (+) 0.3J, ratio = 1.000001
+(d) 40 cases near projectors of rank k=1..3 (n<=6): max relative |slope - G1 formula| = 2.09e-16; least first-order ratio = 1.1284
+(d) mixed regime eps=0.001: P = diag(1-eps,1-eps,eps,eps), Theta = 0 (+) J: ratio = 1.00087508284
+(d) mixed regime eps=1.0e-5: P = diag(1-eps,1-eps,eps,eps), Theta = 0 (+) J: ratio = 1.00000875001
+(d) mixed regime eps=1.0e-7: P = diag(1-eps,1-eps,eps,eps), Theta = 0 (+) J: ratio = 1.0000000875
+(e) regime 2, orthogonal Theta, 30 cases n=2..6: max relative |eps^2 gap - (3||Q||^2 + ||Q^1/2 Th Q^1/2||^2)/16| = 3.93e-16  => gap >= (3/16)Tr(Q^2) is a theorem given the duality, not only a sample fact
