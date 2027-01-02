@@ -1,0 +1,86 @@
+# G23. A complete place of two cells: five things, each two other to each other, and what each two make. It holds a thing and its record, and no reader.
+# 1 to 4: a, b, c, d and e are each two other. 5: all five together are silent to everything.
+# The thing is h = [a, b]. The record is r = [c, d]. 6: they are silent to each other. 7, 8: g = [b, c] is other to both, so the two can share an open answer.
+# 9: what tells h from r is carried by e: h and r together answer everything as e does.
+# Is there a third at the place, silent to h and r? 10, 11: e is silent to both. But 12: g is silent to e, so e does not share with them. It is what the two have together.
+# 13 to 24: each of the twelve others is other to h or to r: a, b, c, d, and what a c, a d, b c, b d, a e, b e, c e, d e make. So there is no third. Whoever reads comes from outside.
+# 25 to 29: and h can be written down at the place (the Pusey session). p = [d, e] is ready, and q = [c, d] is other to it. Both are silent to h. q acts on p, and e, which carries h and q together, acts on what came. What comes is c. And c answers as p and h together: h is on record. e is silent to h, so h stays.
+# 30: it is not so that g, which is other to h, answers h with nothing.
+model Place {
+  port [a, b, c, d, e]
+  compare = [[0,1,1,1,1], [1,0,1,1,1], [1,1,0,1,1], [1,1,1,0,1], [1,1,1,1,0]]
+}
+case ca = [a]
+case cb = [b]
+case cc = [c]
+case cd = [d]
+case ce = [e]
+case all = [a, b, c, d, e]
+case r1 = [b, c, d, e]
+case r2 = [c, d, e]
+case r3 = [d, e]
+read one = [0]
+read two = [0, 0]
+read three = [0, 0, 0]
+read four = [0, 0, 0, 0]
+read five = [0, 0, 0, 0, 0]
+read d1 = other(compare(a, r1), [1, 1, 1, 1])
+prove force(four, 0, d1, 0)
+read d2 = other(compare(b, r2), [1, 1, 1])
+prove force(three, 0, d2, 0)
+read d3 = other(compare(c, r3), [1, 1])
+prove force(two, 0, d3, 0)
+read d4 = other(compare(d, ce), [1])
+prove force(one, 0, d4, 0)
+read d5 = compare(other(other(other(a, b), other(c, d)), e), all)
+prove force(five, 0, d5, 0)
+read d6 = other(compare(other(a, b), cc), compare(other(a, b), cd))
+prove force(one, 0, d6, 0)
+read d7 = other(other(compare(other(b, c), ca), compare(other(b, c), cb)), [1])
+prove force(one, 0, d7, 0)
+read d8 = other(other(compare(other(b, c), cc), compare(other(b, c), cd)), [1])
+prove force(one, 0, d8, 0)
+read d9 = other(compare(other(other(a, b), other(c, d)), all), compare(e, all))
+prove force(five, 0, d9, 0)
+read d10 = other(compare(e, ca), compare(e, cb))
+prove force(one, 0, d10, 0)
+read d11 = other(compare(e, cc), compare(e, cd))
+prove force(one, 0, d11, 0)
+read d12 = compare(other(b, c), ce)
+prove force(one, 0, d12, 0)
+read d13 = other(other(compare(a, ca), compare(a, cb)), [1])
+prove force(one, 0, d13, 0)
+read d14 = other(other(compare(b, ca), compare(b, cb)), [1])
+prove force(one, 0, d14, 0)
+read d15 = other(other(compare(c, cc), compare(c, cd)), [1])
+prove force(one, 0, d15, 0)
+read d16 = other(other(compare(d, cc), compare(d, cd)), [1])
+prove force(one, 0, d16, 0)
+read d17 = other(other(compare(other(a, c), ca), compare(other(a, c), cb)), [1])
+prove force(one, 0, d17, 0)
+read d18 = other(other(compare(other(a, d), ca), compare(other(a, d), cb)), [1])
+prove force(one, 0, d18, 0)
+read d19 = other(other(compare(other(b, c), ca), compare(other(b, c), cb)), [1])
+prove force(one, 0, d19, 0)
+read d20 = other(other(compare(other(b, d), ca), compare(other(b, d), cb)), [1])
+prove force(one, 0, d20, 0)
+read d21 = other(other(compare(other(a, e), ca), compare(other(a, e), cb)), [1])
+prove force(one, 0, d21, 0)
+read d22 = other(other(compare(other(b, e), ca), compare(other(b, e), cb)), [1])
+prove force(one, 0, d22, 0)
+read d23 = other(other(compare(other(c, e), cc), compare(other(c, e), cd)), [1])
+prove force(one, 0, d23, 0)
+read d24 = other(other(compare(other(d, e), cc), compare(other(d, e), cd)), [1])
+prove force(one, 0, d24, 0)
+read d25 = other(other(compare(other(d, e), cc), compare(other(d, e), cd)), [1])
+prove force(one, 0, d25, 0)
+read d26 = other(compare(other(d, e), ca), compare(other(d, e), cb))
+prove force(one, 0, d26, 0)
+read d27 = other(compare(other(c, e), ce), [1])
+prove force(one, 0, d27, 0)
+read d28 = other(compare(e, ca), compare(e, cb))
+prove force(one, 0, d28, 0)
+read d29 = compare(other(c, other(other(d, e), other(a, b))), all)
+prove force(five, 0, d29, 0)
+read d30 = other(compare(other(b, c), ca), compare(other(b, c), cb))
+refute force(one, 0, d30, 0)
