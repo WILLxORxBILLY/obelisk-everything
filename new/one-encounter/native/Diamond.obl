@@ -1,0 +1,22 @@
+model Diamond { port [a0,a1,a2,a3,a4,a5,a6,a7] compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]] }
+r = other(a1,a2)
+g = turn(a5,r)
+b = turn(a6,r)
+s = turn(a6,g)
+t = turn(a5,b)
+read hits = [compare(a5,r),compare(a6,g),compare(a6,r),compare(a5,b)]
+prove force([0,0,0,0],0,hits,1)
+prove force([0, 0, 0, 0, 0, 0, 0, 0],0,other([compare(a0,s),compare(a1,s),compare(a2,s),compare(a3,s),compare(a4,s),compare(a5,s),compare(a6,s),compare(a7,s)],[compare(a0,t),compare(a1,t),compare(a2,t),compare(a3,t),compare(a4,t),compare(a5,t),compare(a6,t),compare(a7,t)]),0)
+read desired = [compare(a2,g),compare(a0,g),compare(a1,g),compare(a5,g),compare(a3,g)]
+read returned = [compare(a2,r),compare(a0,r),compare(a1,t),compare(a5,t),compare(a3,t)]
+prove force([0, 0, 0, 0, 0],0,other(desired,returned),0)
+refute force([0,0,0,0,0],0,other(returned,[compare(a2,r),compare(a0,r),compare(a1,r),compare(a5,r),compare(a3,r)]),0)
+refute force([0,0,0,0,0],0,other(returned,[compare(a2,b),compare(a0,b),compare(a1,b),compare(a5,b),compare(a3,b)]),0)
+refute force([0,0,0,0,0],0,other(returned,[compare(a2,t),compare(a0,t),compare(a1,t),compare(a5,t),compare(a3,t)]),0)
+case live = [r,g,b,t]
+read complete = [0,1,2,3]
+prove reuse(live,complete,[turn(a5),turn(a6)])
+prove compile(live,complete,[turn(a5),turn(a6)],4)
+read carried = [compare(turn(a5,a2),g),compare(turn(a5,a0),g),compare(turn(a5,a1),g),compare(turn(a5,a5),g),compare(turn(a5,a3),g)]
+prove force([0, 0, 0, 0, 0],0,other(carried,[compare(a2,r),compare(a0,r),compare(a1,r),compare(a5,r),compare(a3,r)]),0)
+refute force([0,0,0,0,0],0,other(carried,desired),0)

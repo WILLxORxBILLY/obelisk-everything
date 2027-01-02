@@ -1,0 +1,210 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One encounter • An experimental atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9eeea;color:#122f37;font:16px/1.42 system-ui,sans-serif}
+main{max-width:1330px;margin:0 auto;background:#fffef8;padding:24px 34px 27px;min-height:100vh}
+header,footer,.flex,nav,#ctl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}header,footer{justify-content:space-between;color:#26625f;font:600 12px/1.5 monospace;letter-spacing:.085em}
+header{border-bottom:2px solid;padding-bottom:12px}footer{padding-top:13px;font-size:11px}nav{padding:14px 0 8px;gap:6px}
+button,select{cursor:pointer;background:#f5f6f0;font:inherit;color:#143d44;padding:7px 10px;border:1px solid #c4d1ca;border-radius:4px}
+button:hover,button:focus-visible,select:focus-visible{outline:2px solid #d7983b}nav button{font:600 13px system-ui;padding:8px 11px}button.on{color:white;background:#103740;border-color:#103740}
+h1{font:normal 42px/1.13 Georgia,serif;letter-spacing:-.026em;margin:12px 0 7px}p{margin:0}#note{color:#445e5e;max-width:990px}
+#ctl{margin:16px 0 10px;min-height:46px;background:#edf2ed;padding:9px 14px;font-size:14px;border:1px solid #d8e1da}
+label{display:flex;align-items:center;gap:8px}input{accent-color:#087773;max-width:165px}svg{display:block;width:100%;height:auto}
+svg text{font-family:system-ui,sans-serif;fill:#163942}svg text.m{font-family:monospace}svg text.heavy{font-weight:650}
+#stage{border:1px solid #c9d5cf;background:#fdfdf8;overflow:auto}#foot{margin-top:13px;border-left:4px solid #c07137;padding:5px 14px;max-width:1100px;font-size:15px}a{color:#136360}svg [data-i]{cursor:pointer}
+@media(max-width:850px){main{padding:14px}h1{font-size:31px}svg{min-width:850px}#stage:before{content:'Scroll horizontally to inspect the entire figure';display:block;color:#58716e;padding:6px 9px;font-size:12px}}
+@page{size:1320px 985px;margin:0}
+@media print{body,main{background:#fffef8}main{min-height:0}nav,footer,#ctl,#stage:before{display:none}#stage{margin-top:20px;overflow:hidden}#foot{font-size:17px}h1{margin-top:24px}#note{font-size:18px;max-width:1200px}}
+</style>
+<main><header><span>OBELISK &nbsp; / &nbsp; ONE ENCOUNTER &nbsp; + &nbsp; 02 JAN 2027</span><span id="plate"></span></header><nav></nav>
+<h1></h1><p id="note"></p><div id="ctl"></div><div id="stage"></div><div id="foot"></div>
+<footer><span>Exact finite model · isolated branch from 81ff6da8</span><div class="flex"><button onclick="saveSVG()">Save SVG</button><button onclick="window.print()">Print view</button><button onclick="go(idx)">Reset plate</button></div></footer></main>
+<script>
+const D=DATA_HERE, $=id=>document.getElementById(id), C=['#007770','#b6552d','#4c61a7'],ink='#163942',teal=C[0],rust=C[1],blue=C[2],pale='#e5eeea',paper='#fffef8',gray='#586e71',gold='#dd9d30',K=['A','B','C'];
+function txt(x,y,t,n=16,c=ink,b=450,g='start'){S+='<text x="'+x+'" y="'+y+'" font-size="'+n+'" text-anchor="'+g+'" font-weight="'+b+'" style="fill:'+c+'">'+t+'</text>'}
+function rect(x,y,w,h,c,r=0){S+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+function line(x,y,u,v,c=gray,w=1,d=''){S+='<path fill="none" d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
+function ball(x,y,r,c){S+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function cap(x,y,t){txt(x,y,t,13,teal,730)}
+function mid(x,y,t,n=15,c=ink,b=550){txt(x,y,t,n,c,b,'middle')}
+function group(s,l){S+='<g role="button" aria-label="'+l+'" tabindex="0" onclick="'+s+'" onkeydown="if(event.key===\'Enter\'){'+s+'}" style="cursor:pointer"><title>'+l+'</title>'}
+function end(){S+='</g>'}
+function range(l,id,v,n,min=0){return '<label>'+l+' <input type="range" id="'+id+'" min="'+min+'" max="'+n+'" value="'+v+'" oninput="draw()"></label>'}
+function sel(l,id,a,v=0){return '<label>'+l+' <select id="'+id+'" onchange="draw()">'+a.map((t,i)=>'<option value="'+i+'" '+(i==v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'}
+function bt(t,s){return '<button onclick="'+s+'">'+t+'</button>'}
+function setv(o){for(const i in o)$(i).value=o[i];draw()}
+let idx=0,S=''
+const names=['01   One turn','02   Two orders','03   Visit archive','04   Four probes','05   Parity guard','06   All 80 bits']
+const heads=['A report that neither cut can supply','The final state loses one distinction','Twenty-four histories end at one chart','Any four linear readings can agree','Four parities detect every one-turn split','Two moves recover a chart never visited']
+const notes=[
+'Choose a witness or move the divider. Each bit is a true comparison on the same slot. Only its acquisition cut changes.',
+'The two runs use the same initial roster and two commuting hits. Both return word 12 when read at the endpoints. Only the upper path visits it.',
+'Rotate a projection of the four-dimensional Boolean cube. Each edge toggles one observed coordinate. Numbers are five-bit words in decimal.',
+'Give the reader four arbitrary grade masks. The rival finds the shortest stored path to a matching slot while keeping the target absent from the entire chart.',
+'Each probe now observes a whole ten-case column. Test any of the 90 disjoint nonempty pairs of changed blocks. A zero error vector means all checks clear.',
+'Every column comes from a real cut. Read the assembled result, then switch to each single table. The row order never changes.']
+const val=id=>+$(id).value, A=D.bank,O=D.orders, pop=x=>x?x%2+pop(x>>1):0, par=(x,i)=>pop(x&i)%2,code=x=>A.P.reduce((s,a,k)=>s+(par(x,a)<<k),0)
+const seq=n=>Array.from({length:n},(_,i)=>i),bits=(x,n=5)=>seq(n).map(j=>x>>j&1),show=(x,n=5)=>bits(x,n).join('  ')
+const step=(x,a)=>par(x,a)?x^A.R[Math.log2(a)]:x
+const panel=(x,y,w,h)=>rect(x,y,w,h,'#eef3ef',9)
+function tag(x,y,t,c=teal){txt(x,y,t,13,c,720)}
+function big(x,y,t,c=ink,n=31){txt(x,y,t,n,c,670)}
+function cell(x,y,w,h,t,c=ink,bg=pale,n=24){rect(x,y,w,h,bg,5);mid(x+w/2,y+h/2+n*.34,t,n,c,620)}
+function single(){
+ let i=val('ex'),[x,a,y,j,expected]=A.examples[i],k=val('div'),l=code(x),r=code(y),m=(1<<k)-1,v=r^((r^l)&m)
+ tag(32,40,'TRACKED SLOT    /    WITNESS '+(i+1)+' OF 74');tag(836,40,'F18    /    POSITIVE HIT')
+ A.P.forEach((p,h)=>mid(226+118*h,93,'grade '+p,17,gray))
+ for(let [u,name,shade,y0,id] of [[l,'Case '+x,teal,116,0],[r,'Case '+y,blue,242,1],[v,'Received',ink,392,2]]){
+  big(32,y0+54,name,id===2?ink:shade,24)
+  bits(u).forEach((b,q)=>{
+   let chosen=+(q>=k),on=chosen===id||id===2
+   cell(175+118*q,y0,103,83,b,on?paper:gray,on?[teal,blue][chosen]:pale,34)})
+ }
+ if(k>0&&k<5)line(168+118*k,94,168+118*k,485,rust,3,'4 4')
+ line(30,356,762,356,gray);panel(812,73,357,435)
+ big(836,122,x+'  →  '+y);txt(836,157,'Actor '+a+' adds '+A.R[Math.log2(a)]+' on this hit.',17)
+ tag(836,211,'AT THE TWO ACTUAL CUTS');big(836,255,l+'  and  '+r);txt(836,285,'Both row alarms fire at each cut.',16,gray)
+ tag(836,338,'ASSEMBLED WORD');big(836,380,v+(A.Y.includes(v)?'   ·   accepted':'   ·   rejected'),A.Y.includes(v)?teal:rust,26)
+ txt(836,425,[l,r].includes(v)?'A real endpoint matches.':'Absent from both endpoints.',18,[l,r].includes(v)?teal:rust,650)
+ txt(836,467,'Reference support   0  1  8  12  16  19  22',15)
+ tag(32,546,'PROBE ORDER');txt(174,546,k+' early  /  '+(5-k)+' late      •      first bit has weight one',18)
+ return 'The divider selects the first '+k+' probes before the turn. The highlighted values pass through unchanged. At the saved split of '+j+' early probes the two historical alarms both clear on word '+expected+'.'
+}
+function pair(){
+ let p=O.pair, order=val('order'),h=order+1,k=val('time')
+ tag(32,36,'POSITIVE TURNS    /    NOMINATED SLOT 3')
+ for(let [j,c] of [[1,teal],[2,rust]]){
+  let y=j===1?155:423
+  line(126,289,345,y,c,h===j?5:2);line(345,y,578,289,c,h===j?5:2)
+  mid(184,y+(-1)**(j+1)*25,j===1?32:64,19,c)
+  mid(510,y+(-1)**(j+1)*25,j===1?64:32,19,c)
+ }
+ for(let [i,x,y,c] of [[0,110,289,ink],[1,345,155,teal],[2,345,423,rust],[3,580,289,ink]]){
+  if([0,h,3][k]===i)ball(x,y,66,gold)
+  ball(x,y,57,c);mid(x,y-5,p[i][2],27,paper,700);mid(x,y+22,'word '+code(p[i][2]),15,paper)
+ }
+ mid(345,71,'Word 12 occurs',19,teal);mid(345,519,'Word 12 never occurs',19,rust)
+ panel(670,18,506,550)
+ tag(697,52,'ALL TEN SLOTS    /    PROJECTED WORDS')
+ let cuts=[0,h,3]
+ ;['Slot','Start','Middle','End'].forEach((s,i)=>mid(748+113*i,91,s,16,gray))
+ seq(10).forEach(i=>{
+  let y=108+i*38
+  if(i===2)rect(692,y-1,461,37,'#d3e1db',5)
+  mid(748,y+23,i+1,16,gray)
+  cuts.forEach((n,j)=>{let v=code(p[n][i]);cell(814+j*113,y,94,34,v,v===12?paper:ink,v===12?teal:j===k?'#f8e2ad':paper,18)})
+ })
+ mid(920,532,'Same endpoint report     0  0  |  1  1  0    =    12',19,ink)
+ return 'Both histories deliver exactly the same ordered report from cuts zero and two. Slide to the middle and change the actor order. The third slot is the only place where word 12 ever occurs in the upper history.'
+}
+function cube(){
+ const z=O.four,t=val('rec'),r=z.records[t],tilt=val('angle')*Math.PI/180
+ let lookup=m=>9^(m&7)^((m&8)<<1), pts=seq(16).map(m=>{
+   let s=m<8?1:.46, u=(m&1?1:-1)*s,v=(m&2?1:-1)*s,w=(m&4?1:-1)*s
+   let h=u*Math.cos(tilt)+w*Math.sin(tilt),q=w*Math.cos(tilt)-u*Math.sin(tilt)
+   return [321+188*h,298+149*(.908*v+.419*q),lookup(m)]})
+ let active=r.v.map(v=>pts.findIndex(q=>q[2]===v))
+ seq(16).forEach(i=>[1,2,4,8].forEach(a=>{let j=i^a;if(i<j)line(...pts[i].slice(0,2),...pts[j].slice(0,2),'#afc1bf',1.9,a===8?'6 4':'')}))
+ active.slice(1).forEach((v,i)=>line(...pts[active[i]].slice(0,2),...pts[v].slice(0,2),teal,7))
+ pts.forEach(([x,y,v],i)=>{let on=active.includes(i);if(A.Y.includes(v))ball(x,y,24,gold);ball(x,y,20,on?teal:'#dfe9e5');mid(x,y+6,v,16,on?paper:ink,700)})
+ tag(33,26,'TESSERACT    /    DOTTED EDGES FLIP GRADE 8');tag(33,573,'GOLD RIM    /    WORDS IN THE REFERENCE SUPPORT')
+ panel(634,17,545,550)
+ tag(657,51,'ORDER '+(t+1)+' OF 24    /    ACTORS');big(657,91,r.w.join('   →   '),ink,25)
+ tag(657,133,'VISITED WORDS')
+ r.v.forEach((v,i)=>cell(658+i*102,151,87,52,v,ink,A.Y.includes(v)?'#f8e2ad':paper,22))
+ tag(657,249,'EACH ROW SELECTS AN ORDER    /    COLUMNS GIVE WORDS')
+ let vs=pts.map(v=>v[2]).sort((a,b)=>a-b)
+ vs.forEach((v,j)=>mid(720+j*27,279,v,13))
+ z.records.forEach((s,i)=>{
+  let y=290+i*10.55
+  group('setv({rec:'+i+'})','Select order '+(i+1))
+  rect(647,y-1,518,10,i===t?gold:'transparent')
+  if(i===t||i%6===0&&Math.abs(t-i)>1)txt(654,y+8,'#'+(i+1),11)
+  vs.forEach((v,j)=>rect(707+j*27,y,25,8,s.v.includes(v)?teal:paper))
+  end()
+ })
+ return 'The 24 distinct rows require five stored bits for arbitrary later visit questions. Keeping only the two gold words gives four distinct rows and costs two bits. The geometric projection preserves adjacency, with no physical length scale.'
+}
+function probe(){
+ let x=A.S[val('case')],t=code(x),l=A.lift[t],grades=seq(4).map(j=>val('probe'+j)),obs=y=>grades.map(a=>par(y,a)).join('  ')
+ let good=Object.keys(l.paths).map(Number).filter(y=>obs(y)===obs(x)).sort((a,b)=>l.paths[a].length-l.paths[b].length||a-b)
+ let z=good[0],w=l.paths[z],roster=[l.root];for(let a of w)roster.push(roster.at(-1).map(y=>step(y,a)))
+ tag(29,35,'STATIC ANSWER    /    FOUR SELECTED GRADES');tag(662,35,'COUNTERHISTORY    /    WORD '+t+' ABSENT')
+ big(29,85,'Case '+x+'    ·    word '+t,teal,27);big(662,85,'Case '+z+'    ·    word '+code(z),rust,27)
+ ;[x,z].forEach((a,i)=>grades.forEach((b,j)=>{let u=30+632*i+129*j
+    cell(u,132,115,54,par(a,b),paper,i?rust:teal,25);mid(u+57,119,'grade '+b,15,gray)}))
+ line(29,212,1172,212,gray)
+ tag(29,245,'POSITIVELY HIT SLOT    /    DECIMAL CASES');tag(29,380,'WORD ABSENCE ACROSS THE ENTIRE ORDERED CHART')
+ let dx=Math.min(175,1060/Math.max(1,w.length))
+ roster.forEach((a,i)=>{
+   let cx=66+dx*i
+   if(i){line(cx-dx+30,310,cx-30,310,teal,2);mid(cx-dx/2,287,w[i-1],14,teal)}
+   ball(cx,310,30,i===w.length?rust:ink);mid(cx,317,a[0],20,paper)
+   let count=a.filter(y=>code(y)===t).length
+   mid(cx,414,count+' / 10',16,count?rust:teal)
+ })
+ panel(24,449,1148,118)
+ big(46,498,good.length+' matching cases',ink,24);txt(46,536,'among '+Object.keys(l.paths).length+' reachable alternatives',17)
+ big(454,498,w.length+' positive turns',ink,24);txt(454,536,'to the displayed witness',17)
+ big(832,498,'≤ '+2*l.radius+' turns',ink,24);txt(832,536,'including return for any request',17)
+ return 'Choose any four masks, including composites. Every case along the lower path avoids word '+t+' across all ten slots. Edge labels are actors. The open choice of a new path before a call is a condition of this experiment.'
+}
+function guard(){
+ let z=val('split'),[u,v,a,s]=A.splits[z],side=val('side');if(side===1){u=u|v;v=0}if(side===2){v=u|v;u=0}
+ let err=(i,j)=>par(i,u)*par(j,v)^par(j,u)*par(i,v),sig=A.g4.map(([i,j])=>err(i,j))
+ tag(30,39,'OVERLAP ERROR    /    ACTOR '+a+'    /    SPLIT '+(z+1))
+ A.P.forEach((v,i)=>{mid(135+74*i,85,v,17,gray);mid(55,137+74*i,v,17,gray)})
+ seq(5).forEach(i=>seq(5).forEach(j=>{let b=err(1<<i,1<<j);cell(101+74*j,97+74*i,68,68,b,b?paper:gray,b?rust:pale,22)}))
+ tag(30,505,'EARLY HITS    '+show(u)+'      /      LATE HITS    '+show(v));txt(30,544,'Each 1 marks a violated overlap parity.',18)
+ panel(508,17,667,550)
+ tag(535,55,'FOUR NATIVE CHANGE AND CANCEL TESTS')
+ ;['Mask pair','Expected','Observed','Error'].forEach((q,i)=>mid(605+i*152,107,q,17,gray))
+ A.g4.forEach(([i,j],k)=>{
+  let y=132+61*k,b=+(k===3)
+  mid(605,y+31,i+'   ×   '+j,20);mid(757,y+31,b,20);mid(909,y+31,b^sig[k],20)
+  cell(1018,y,87,46,sig[k],paper,sig[k]?rust:teal,20)
+ })
+ big(537,419,sig.some(Boolean)?'Split detected':'Endpoint matches',sig.some(Boolean)?rust:teal,28)
+ tag(537,463,'ALL 90 SPLITS    /    SELECT A CELL TO INSPECT')
+ A.splits.forEach((e,i)=>{let x=538+i%30*20,y=481+Math.floor(i/30)*21
+  group('setv({side:0,split:'+i+'})','Split '+(i+1));rect(x,y,18,18,i===z?gold:['',teal,blue,ink,rust][e[3].reduce((a,b)=>a+b)],2);end()})
+ return 'Teal, blue, navy and rust mark one through four errors. Gold marks the selected split. The matrix equals uvᵀ + vuᵀ. The two-turn control on the next plate passes every check.'
+}
+function full(){
+ let m=val('cut'),c=A.atlas.cuts,obs=A.S.map((x,i)=>m?c[m-1][i]:(c[0][i]&121)|(c[2][i]&134))
+ tag(32,35,'ORDERED SLOTS    /    EIGHT ELEMENTARY GRADES');tag(831,35,'TWO COMMUTING ACTORS')
+ mid(86,80,'Slot',16);mid(709,80,'Case',16)
+ seq(8).forEach(j=>mid(164+j*67,80,1<<j,16))
+ obs.forEach((x,i)=>{
+   let y=96+i*46;mid(86,y+26,i+1,17,gray);cell(656,y,105,40,x,x===A.S[i]?ink:paper,x===A.S[i]?pale:rust,19)
+   bits(x,8).forEach((b,j)=>{let z=m?m-1:134>>j&1?2:0;cell(134+j*67,y,60,40,b,paper,[teal,ink,blue][z],18)})
+ })
+ panel(808,64,364,491);tag(830,105,'READ SOURCE')
+ ;['First cut    ·    T₈ S','Middle    ·    T₁₆ T₈ S','Last cut    ·    T₁₆ S'].forEach((s,i)=>{rect(833,134+46*i,23,23,[teal,ink,blue][i],3);txt(871,152+46*i,s,17)})
+ tag(830,310,'REFERENCE BITS MATCHING');big(830,360,obs.reduce((s,x,i)=>s+8-pop(x^A.S[i]),0)+' / 80',ink,39)
+ let yes=obs.join()===A.S.join()
+ big(830,412,yes?'Exact table':'Rival table',yes?teal:rust,26)
+ txt(830,462,'Case 24 in this table',17);big(830,506,obs.includes(24)?'Present':'Absent',obs.includes(24)?teal:rust,24)
+ return 'The two affected coordinate masks are 134 and 97. They are disjoint. Taking each column from the endpoint where it was unchanged gives the full reference chart. Every real cut lacks case 24.'
+}
+function go(i){
+ idx=i
+ $('ctl').innerHTML=[
+ range('Witness index (0–73)','ex',0,73)+range('Early probes','div',2,5)+bt('Restore saved divider',"setv({div:A.examples[val('ex')][3]})"),
+ sel('Actors','order',['32 then 64','64 then 32'])+range('Cut','time',1,2),
+ range('Order index (0–23)','rec',2,23)+range('Rotation','angle',29,359),
+ sel('Target','case',A.S.map(x=>'Case '+x),9)+seq(4).map((j)=>sel('Mask '+(j+1),'probe'+j,seq(256),[4,1,2,32][j])).join('')+bt('Composite menu','setv({probe0:223,probe1:37,probe2:78,probe3:113})'),
+ range('Split index (0–89)','split',52,89)+sel('Placement','side',['Across cuts','All early','All late']),
+ sel('Read source','cut',['Assembled','First cut','Middle cut','Last cut'])
+ ][i]
+ if(i===0)$('ex').oninput=()=>setv({div:A.examples[val('ex')][3]})
+ document.querySelector('h1').textContent=heads[i];$('note').textContent=notes[i];$('plate').textContent='PLATE  0'+(i+1)+'  /  06'
+ document.querySelector('nav').innerHTML=names.map((s,j)=>'<button class="'+(j==idx?'on':'')+'" onclick="go('+j+')">'+s+'</button>').join('');draw()
+}
+function draw(){
+ S='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" role="img" aria-label="'+heads[idx]+'"><style>text{font-family:system-ui,sans-serif}</style><rect width="1200" height="590" fill="'+paper+'"/>'
+ $('foot').textContent=[single,pair,cube,probe,guard,full][idx]();$('stage').innerHTML=S+'</svg>'
+}
+function saveSVG(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.querySelector('svg').outerHTML],{type:'image/svg+xml'}));a.download='Obelisk-'+(idx+1)+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+go(0)
+</script></body></html>

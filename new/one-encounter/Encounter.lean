@@ -82,4 +82,27 @@ theorem noDecision {X Y : Type} (obs : X → Y) (ok : X → Bool) (x y : X)
 #print axioms pair
 #print axioms simulate
 #print axioms noDecision
+def seed : List V := [57,72,96,121,132,147,186,205,241,249]
+def good := seed.map (act 32 146)
+def bad := seed.map (act 64 148)
+def finish := bad.map (act 32 146)
+theorem join : good.map (act 64 148) = finish ∧
+    (good[2]? = some 242) ∧ finish[2]? = some 102 ∧
+    (panel 242 = (((96 : V) &&& 5) ||| (102 &&& 42))) ∧
+    [seed,bad,finish].all (fun z => z.all (fun x => panel x != panel 242)) ∧
+    [96,242,244,102].all (fun x => hit x 32 && hit x 64) := by decide +kernel
+
+-- Individual order information cannot be erased when visited sets separate orders.
+theorem storeInjective {Order Code Query : Type}
+    (store : Order → Code) (visited : Order → Query → Bool)
+    (separates : ∀ i j, i ≠ j → ∃ q, visited i q ≠ visited j q)
+    (decode : Code → Query → Bool) (works : ∀ i q, decode (store i) q = visited i q) :
+    Function.Injective store := by
+  intro i j same
+  by_cases e : i = j
+  · exact e
+  · obtain ⟨q,hq⟩ := separates i j e
+    exact False.elim (hq ((works i q).symm.trans ((congrArg (fun c => decode c q) same).trans (works j q))))
+#print axioms join
+#print axioms storeInjective
 end Encounter

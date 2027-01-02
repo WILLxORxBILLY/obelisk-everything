@@ -132,9 +132,38 @@ def walk():
                'refute force([0,0,0,0,0],0,other('+row([src]*5)+','+row(['ideal']*5)+'),0)']
     L+=[prove(row([src]*8,E),row(['root']*8,E),8)]
  verify(save('Walk',L))
+def order_cases():
+ from orders import H,diamond,cube
+ diamond()
+ L=header('Diamond')+['r = other(a1,a2)','g = turn(a5,r)','b = turn(a6,r)','s = turn(a6,g)','t = turn(a5,b)',
+  'read hits = [compare(a5,r),compare(a6,g),compare(a6,r),compare(a5,b)]','prove force([0,0,0,0],0,hits,1)',
+  prove(row(['s']*8,E),row(['t']*8,E),8),'read desired = '+row(['g']*5),'read returned = '+row(['r']*2+['t']*3),
+  prove('desired','returned',5)]
+ for state in 'rbt':
+    L.append('refute force([0,0,0,0,0],0,other(returned,'+row([state]*5)+'),0)')
+ L+=['case live = [r,g,b,t]','read complete = [0,1,2,3]',
+     'prove reuse(live,complete,[turn(a5),turn(a6)])',
+     'prove compile(live,complete,[turn(a5),turn(a6)],4)',
+     'read carried = [compare(turn(a5,a2),g),compare(turn(a5,a0),g),compare(turn(a5,a1),g),compare(turn(a5,a5),g),compare(turn(a5,a3),g)]',
+     prove('carried',row(['r']*5),5),'refute force([0,0,0,0,0],0,other(carried,desired),0)']
+ verify(save('Diamond',L))
+ L=header('Orders')+['root = '+profile(79)]
+ for a in H:L.append(f'h{a} = '+profile(a))
+ records=cube()['records']
+ for i,z in enumerate(records):
+    u='root';obs=[]
+    for j,a in enumerate(z['w']):
+        dst=f's{i}v{j}'
+        L.append(f'{dst} = turn(h{a},{u})')
+        u=dst;obs+=[u]*5
+    L.append(f'read seq{i} = '+row(obs,p*4))
+ L+=[prove(row(['s0v3']*8,E),row(['s23v3']*8,E),8)]
+ out=verify(save('Orders',L))
+ for i,z in enumerate(records):
+    assert out['values'][f'seq{i}']==[n>>k&1 for n in z['v'][1:] for k in range(5)]
 cert={}
 with tempfile.TemporaryDirectory()as td:
  tmp=Path(td)/'test.obl'
- minimal();five();stages();guards();walk()
+ minimal();five();stages();guards();walk();order_cases()
 dump('native',cert)
 print('Native models',len(cert),'judgments and reversals',sum(x['reversed']for x in cert.values()))
