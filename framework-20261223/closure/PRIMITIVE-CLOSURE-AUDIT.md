@@ -861,7 +861,14 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   that. Ellis's own attack points: whether the core picks links or places; "at each size alike"; the chance is drawn for
   chance ways, not proved for pasts; that the order of making is one more direction. Run 87's premise 2 is relabelled after
   Lincoln's attack (more than no names).
+- *Pusey, step 374 (reported, not pushed; waits for Billy): what a mass is.* Put in: a thing that goes by the way w in one
+  beat pulls by one on the square of the link (w, 1), and on no other. Lean: news is balanced iff acts keep the number of
+  things and the sum of their ways (`Mass.balanced_iff`); a law alike both ways and blind to moves of points answers only
+  balanced news (`law_asks_it`); everything weighs the same (`one_weight`); an act between two places is balanced by a pull
+  on their link just when what is given lies along it (`along_the_link`). Scan: 7 bodies as Einstein for weak fields to 1 in
+  1,000 with 366's law. Pusey's own attack points: why a thing pulls on the square of its own link; bodies by hand; 366's
+  fourth demand supplied; weak fields. Passed to Ellis, Lincoln and Maldacena. Next for Pusey: the strength.
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, links or places in the start (run 89's hole; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
-Pusey, what a mass is (first try, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
+Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
 history (the shared count is step 176's, not open); Turok, last on Common_14 (no report since); Finster, the ten words (not merged here).
