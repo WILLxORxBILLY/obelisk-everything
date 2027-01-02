@@ -1205,3 +1205,11 @@ For all who have records, turns or news.
 - **Two things with no point in common are other to each other just if both are odd** (`change_places`, `both_odd`; all 2510 odd pairs and none of 6513 others, `checks/TwoKindsScan.py`). So one count decides both.
 - **Links alone make even things only.** An odd one has to be put in, like an f with three points.
 - **For news:** two far apart who each ask an odd thing by itself would see each other at once. So if no news goes at once, odd things can only be asked two together. This is a reading, and not built into the worlds with records (steps 482 and 486).
+## What every act leaves alone (Jan 2, Lincoln session, round 60; run 104's open point)
+
+Full text: `new/what-lasts/README.md`; plate `new/what-lasts/plates/lasting.svg`; replay `new/what-lasts/replay.sh`. Checked by a separate agent before publication (`new/what-lasts/audit/AUDIT-lasts.md`). Beside run 104, the Pusey session's 478 and 498, the Finster session's Lasts.lean, and round 58.
+- **What lasts is the kernel of the start's table over GF(2):** a meaning is left alone by every act among the start's things and what they make just when A v = 0, with n − rank of them, and nothing else (`Lasts.lasting_iff`, `lasting_count`; every pattern on 1 to 6 things, 33,867 tables).
+- **No act makes a lasting thing** (the audit's find): if u and v are other, u + v is never in the kernel, since a thing is silent to itself (`no_act_makes_lasting`). So what lasts is held as a sum, never as one made thing: the Pusey session's "resting sum" (498), now with its count.
+- **Counts:** five each two other, 1 (J; `five_sum_lasts`); E6, 0; a row, 1 if odd; a ring, 2 if even, 1 if odd; links on a connected net, (E − V + 1) + [V even] (`ring_lasts`, `odd_everywhere_lasts`; the count by hand), so an L × L torus of links keeps L² + 1 + [L even] (area); a square net of places keeps 2L − 1 (L odd, proof in the audit) or 2L (L even, checked to 60) (side).
+- **Read into it:** the start is supplied (round 58); a disclosure other to a lasting thing ends it; which way a lasting thing reads is a name until asked (step 438).
+- **Next:** does a disclosure rule exist that keeps what lasts?
