@@ -10,7 +10,7 @@ The collection had already judged all three:
 
 The Dec 31 register does not carry these verdicts.
 
-**Corrected after the independent audits X1 to X5** (`audit-X1/` to `audit-X5/`; X3 audited `THEOREM-1-PROOF.md` and X4 Theorems M and M′: no mathematical error in either, fixes to credit and to the write-up of the singular boundary; X5 audited the partial results on the sharp constant of Proposition H′: no mathematical error, four medium fixes, and a local theorem near pure AB). Where a dossier's originality line differs from `REGISTER-UPDATE.md`, the register update is the corrected one.
+**Corrected after the independent audits X1 to X5 and X7** (`audit-X1/` to `audit-X5/`, `audit-X7/`; X6, of the visual atlas session's claimed proof of GM₂ ≥ 0, is in progress; X3 audited `THEOREM-1-PROOF.md` and X4 Theorems M and M′: no mathematical error in either, fixes to credit and to the write-up of the singular boundary; X5 audited the partial results on the sharp constant of Proposition H′: no mathematical error, four medium fixes, and a local theorem near pure AB; X7 audited the local theorem near every projector: correct, with the open region misdescribed (fixed) and a missing derivation (added)). Where a dossier's originality line differs from `REGISTER-UPDATE.md`, the register update is the corrected one.
 
 **Files.**
 - `CROSS-FAMILY.md`: the cross-family result.
@@ -22,6 +22,6 @@ The Dec 31 register does not carry these verdicts.
 - `CROSS-FAMILY.md`, Theorems M and M′ (added Jan 2; audited as X4): paper 03's reductions to (m, m, 2m) and to (1,1,2), completed with a second proof, the composition and the singular boundary; with paper 03's rebuilt Lean inequality, a complete proof of its one-mode bounds 0 ≤ GM₂ ≤ ½ log(125/81).
 - `c24cell/`, `fermion/` and `bellrig/`: the independent dossiers on the three papers, with their scripts, logs and figures. Each has a `DOSSIER.md` and a `results.json`.
 - `checks/`: my scripts, their logs and result files. `figures/`: the figure.
-- `audit-X1/` to `audit-X5/`: the referee's five audits (`X1.jsonl` to `X5.jsonl`) and its scripts (`mine/`, `x2/` to `x5/`; `x5/README.txt` indexes X5's scripts and logs).
+- `audit-X1/` to `audit-X5/` and `audit-X7/`: the referee's audits (`X1.jsonl` to `X5.jsonl`, `X7.jsonl`) and its scripts (`mine/`, `x2/` to `x5/`, `x7/`; each `README.txt` indexes its scripts and logs).
 - `REGISTER-UPDATE.md`: the register update, with the verdict, countermodels, originality, the Dec 21 Atlas mapping and the open obligations of each entry.
 - `HANDOFF-TO-LANES.md`: a short, source-pinned note for the Codex and Claude lanes.
