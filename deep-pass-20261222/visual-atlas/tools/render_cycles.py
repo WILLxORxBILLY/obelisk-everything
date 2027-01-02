@@ -1,8 +1,10 @@
 """Path-traced stills of the algebra models, from models/*.glb. Needs the bpy module (Blender 5.3) in an environment of its own.
 usage: python tools/render_cycles.py OUT_DIR NAME light|dark [samples] [width]      writes OUT_DIR/NAME-light.webp or NAME-dark.webp
 For the home page: OUT_DIR is stills, NAME is 'algebra' (all eight on one table), 56 samples, 1680 wide; about two minutes each on four cores.
-NAME can also be one exhibit, or 'families', the five families of meanings. Every lamp, the sky and the backdrop are pure greys, so the only colour in a
-picture is the amber of supplied premises."""
+NAME can also be one exhibit, 'families', the five families of meanings, or 'verdict', the slab on its countermodels. Every lamp, the sky and the backdrop are pure
+greys, so the only colours in a picture are those of the roles: in the algebra and the families the amber of supplied premises. The dark picture of the verdict has the
+colours of the dark palette, as the key beside it.
+For 'verdict' the file renders.json also says where the camera sees each claim, from 0 to 1 across and down, so that the home page can put its name and its link there."""
 import math, os, sys
 import bpy
 from mathutils import Vector
@@ -11,7 +13,7 @@ OUT, NAME, THEME = sys.argv[1:4]
 SAMPLES, WIDTH = int(sys.argv[4]) if len(sys.argv) > 4 else 64, int(sys.argv[5]) if len(sys.argv) > 5 else 1400
 DARK = THEME == 'dark'
 # direction the camera looks from (azimuth, elevation in degrees), lens in mm, aspect, tightness
-VIEW = {'cover': (16, 9, 70, 16 / 9, .98), 'cross': (22, 12, 70, 16 / 9, 1.0), 'turns': (22, 15, 70, 16 / 9, 1.0), 'band': (10, 30, 75, 21 / 9, 1.0), 'ring': (14, 38, 70, 16 / 9, 1.0), 'charts': (17, 11, 70, 16 / 9, 1.0), 'lap': (19, 17, 70, 16 / 9, 1.0), 'apart': (24, 15, 70, 16 / 9, 1.0), 'algebra': (4, 21, 95, 21 / 9, .93), 'families': (23, 15, 95, 2.8, .93)}
+VIEW = {'cover': (16, 9, 70, 16 / 9, .98), 'cross': (22, 12, 70, 16 / 9, 1.0), 'turns': (22, 15, 70, 16 / 9, 1.0), 'band': (10, 30, 75, 21 / 9, 1.0), 'ring': (14, 38, 70, 16 / 9, 1.0), 'charts': (17, 11, 70, 16 / 9, 1.0), 'lap': (19, 17, 70, 16 / 9, 1.0), 'apart': (24, 15, 70, 16 / 9, 1.0), 'algebra': (4, 21, 95, 21 / 9, .93), 'verdict': (0, 9, 135, 2.14, .97), 'families': (23, 15, 95, 2.8, .93)}
 # where each model stands in the family portrait: x, y in millimetres, turn in degrees. The places carry no fact
 TABLE = {'cross': (-140, 70, -17), 'cover': (4, 76, -13), 'charts': (120, 92, 8), 'apart': (262, 84, -26), 'turns': (392, 84, -20), 'lap': (-90, -118, 6), 'band': (128, -100, 0), 'ring': (300, -96, 0)}
 az, el, lens, aspect, tight = VIEW[NAME]
@@ -32,10 +34,20 @@ for n in (TABLE if NAME == 'algebra' else [NAME]):
                 o.rotation_euler = (o.rotation_euler.x, o.rotation_euler.y, o.rotation_euler.z + math.radians(turn))
 for o in S.objects:                                          # smooth normals come with the file; only the materials get a little more body
     o.select_set(False)
+# the key beside the picture of the verdict turns its tones round in dark mode, and so must the picture: the roles in the dark colours, and the rings in the light ink
+TURN = {}
+if NAME == 'verdict' and DARK:
+    sys.path.insert(0, HERE)
+    import palette
+    TURN = {r: palette.lin(h) for r, h in palette.colours('dark').items()}
+    TURN['black'] = (.86, .86, .86)
 for m in bpy.data.materials:
     b = m.node_tree.nodes.get('Principled BSDF') if m.node_tree else None
     if not b:
         continue
+    k = m.name.split('.')[0].split(' ')[0]
+    if k in TURN:
+        b.inputs['Base Color'].default_value = (*TURN[k], 1)
     if m.name.startswith('grey'):
         b.inputs['Coat Weight'].default_value = .12
         b.inputs['Coat Roughness'].default_value = .3
@@ -125,5 +137,11 @@ idx = os.path.join(OUT, 'renders.json')
 rec = json.load(open(idx)) if os.path.exists(idx) else {}
 spec = {r['id']: r['spec'] for r in json.load(open(os.path.join(HERE, '..', 'models', 'index.json')))}
 rec['%s-%s' % (NAME, THEME)] = {n: spec[n] for n in (TABLE if NAME == 'algebra' else [NAME])}
+if NAME == 'verdict':
+    sys.path.insert(0, HERE)
+    from common import read_js
+    from bpy_extras.object_utils import world_to_camera_view as see
+    eye = {i: see(S, C, Vector((x / 1000, -z / 1000, y / 1000))) for i, (x, y, z) in read_js('verdict.js')['at'].items()}
+    rec['verdict-at'] = {i: [round(p.x, 4), round(1 - p.y, 4)] for i, p in eye.items()}
 json.dump(rec, open(idx, 'w'), indent=1, sort_keys=True)
 print('rendered', NAME, S.render.resolution_x, S.render.resolution_y)

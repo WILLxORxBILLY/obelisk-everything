@@ -82,7 +82,7 @@
   const keyOf = (id) => (id === 'levels' ? 'levels/' + S.set : id), shown = () => (S.id === 'all' ? (still ? ['rounds', 'single', 'levels'] : CASES) : [S.id]).map((i) => get(keyOf(i))), cur = () => get(keyOf(S.id));
   const VIEW = { angle: { spin: -0.42, pitch: 0.2, persp: 0.45 }, front: { spin: 0, pitch: 0, persp: 0 }, top: { spin: 0, pitch: Math.PI / 2, persp: 0 } };
   const box = () => { const ids = shown().map((c) => dxOf(c.id)), top = S.id === 'all' ? 136 : 112; return new T.Box3(V(Math.min(...ids) - 94, -46, -97), V(Math.max(...ids) + 94, top, 97)); };
-  const home = () => stage.rig.frame(box(), { yaw: 0, pitch: stage.rig.goal.pitch, persp: stage.rig.goal.persp }, S.id === 'all' ? 1.02 : Math.max(1.04, 1 / (1 - 78 / Math.max(300, stage.w)))); // room for the names at the corners
+  const home = () => stage.rig.frame(box(), { yaw: 0, pitch: stage.rig.goal.pitch, persp: stage.rig.goal.persp }, S.id === 'all' ? 1.07 : Math.max(1.04, 1 / (1 - 78 / Math.max(300, stage.w)))); // room for the names at the corners
   function turn(a) {
     spin.now = a;
     const c = Math.cos(a), s = Math.sin(a);

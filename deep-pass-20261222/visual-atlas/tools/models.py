@@ -1,4 +1,4 @@
-"""CAD files for the algebra exhibits, from the specification in data/algebra.js, and for the five families of meanings, from data/worlds.js. Needs CadQuery, manifold3d and numpy (tools/requirements.txt).
+"""CAD files for the algebra exhibits, from the specification in data/algebra.js, for the five families of meanings, from data/worlds.js, and for the verdict, from data/verdict.js. Needs CadQuery, manifold3d and numpy (tools/requirements.txt).
 For each exhibit, in models/:
   NAME.step  an assembly of exact solids (spheres, cylinders, tori, lofts), named and coloured, in millimetres
   NAME.stl   the exact union of the object itself, closed, in millimetres; without the frame of premises and the hairline axes, which are labels
@@ -13,6 +13,8 @@ import numpy as np
 
 OUT = os.path.join(ATLAS, 'models')
 from algebra import MAT                                       # the one material table
+import palette
+MAT = {**MAT, **{r: (tuple(round(c, 4) for c in palette.lin(palette.colours('light')[r])), 0, .5) for r in ('countermodel', 'derived', 'open')}}      # only the verdict has these
 GAP = .22                                                     # half the slit between a white and a black half
 LABEL = ('supplied', 'hair')                                  # parts that are labels, not part of the object
 spec_sum = lambda spec: hashlib.sha256(json.dumps(spec['groups'], sort_keys=True).encode()).hexdigest()
@@ -287,7 +289,7 @@ def write_stl(spec, path):
     import manifold3d as m3
     cache, bodies = {}, []
     for key, make, R, p, g, tag in parts(spec):
-        if g['mat'] in LABEL:
+        if g['mat'] in spec.get('labels', LABEL):
             continue
         if key not in cache:
             V, F, _ = make()
@@ -394,7 +396,7 @@ def one(spec):
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    A = {**read_js('algebra.js')['exhibits'], 'families': read_js('worlds.js')['solid']}
+    A = {**read_js('algebra.js')['exhibits'], 'families': read_js('worlds.js')['solid'], 'verdict': read_js('verdict.js')['solid']}
     want = sys.argv[1:] or list(A)
     with ProcessPoolExecutor(4) as ex:
         res = list(ex.map(one, [A[k] for k in want]))

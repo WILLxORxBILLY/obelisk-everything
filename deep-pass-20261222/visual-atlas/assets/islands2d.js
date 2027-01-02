@@ -55,9 +55,11 @@
     return { svg: S.join(''), w, h, x, l, r };
   };
   /* the landscape from above. Tone: height. Dot: the role, if the reader gave one. A line round each group that the level leaves on land */
+  /* the seven tones of the map for print: equal steps of likeness from 0.12 to 0.60, and the last one for all above */
+  A.ISLE_TONES = ['#ececec', '#dedede', '#cdcdcd', '#b8b8b8', '#9d9d9d', '#7c7c7c', '#565656'];
   A.isleMap = function (w, col, t, o) {
     o = o || {};
-    const k = w / 2 / size, rad = (k / Math.sqrt(3)) * 0.95, X0 = (c) => w / 2 + c.x * k, Y0 = (c) => w / 2 + c.y * k, hex = (c, s) => { const p = []; for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + (i * Math.PI) / 3; p.push(f(X0(c) + s * Math.cos(a)) + ' ' + f(Y0(c) + s * Math.sin(a))); } return 'M' + p.join('L') + 'Z'; }, S = [], tones = 7, bin = Array.from({ length: tones }, () => []), low = o.low || ['#ececec', '#dedede', '#cdcdcd', '#b8b8b8', '#9d9d9d', '#7c7c7c', '#565656'];
+    const k = w / 2 / size, rad = (k / Math.sqrt(3)) * 0.95, X0 = (c) => w / 2 + c.x * k, Y0 = (c) => w / 2 + c.y * k, hex = (c, s) => { const p = []; for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + (i * Math.PI) / 3; p.push(f(X0(c) + s * Math.cos(a)) + ' ' + f(Y0(c) + s * Math.sin(a))); } return 'M' + p.join('L') + 'Z'; }, S = [], tones = 7, bin = Array.from({ length: tones }, () => []), low = o.low || A.ISLE_TONES;
     for (const c of cells) if (c.i >= 0) bin[Math.min(tones - 1, Math.max(0, Math.floor(((c.h - 0.12) / 0.48) * tones)))].push(c);
     bin.forEach((b, i) => S.push(`<path data-tone="${i}" data-n="${b.length}" d="${b.map((c) => hex(c, rad)).join('')}" fill="${low[i]}"/>`));
     A.isle.cells.filter((c) => c.i >= 0 && X.role[c.i] >= 0).forEach((c) => S.push(`<circle data-role="${X.roles[X.role[c.i]]}" cx="${f(X0(c))}" cy="${f(Y0(c))}" r="${f(rad * 0.46)}" fill="${col(X.roles[X.role[c.i]])}"/>`));

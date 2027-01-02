@@ -47,6 +47,7 @@
       h('div', { class: 'ln' }, h('b', {}, 'Checked in Lean'), X.lean[b.id] ? [X.lean[b.id].names.map((n, i) => [i ? ', ' : '', h('code', {}, n)]), ' in ', X.lean[b.id].files.map((f, i) => [i ? ', ' : '', h('a', { href: `lean/Obelisk/${f}.lean` }, f + '.lean')]), '. ' + X.lean[b.id].not_] : 'No.'),
       h('div', {}, h('b', {}, 'Tested'), X.tested[b.id] ? cap(X.tested[b.id]) : 'No test.'),
       h('div', {}, h('b', {}, 'Review by a human expert'), 'None yet.'),
+      b.id === 'theorem-5' && X === D.results ? h('div', { class: 'ln' }, h('b', {}, 'On other pages'), D.meta.equal.say.split(' For every such start')[0] + ' ', h('a', { href: 'ledger.html#r=equal' }, `It stands on ${D.meta.equal.needs.length} supplied premises`), '.') : null,
       claim ? h('div', {}, h('b', {}, 'Claim in the graph'), h('div', { class: 'cl' }, h('span', { html: A.glyphSVG(claim.status, claim.recheck, 19) }), h('a', { href: 'claims.html#n=' + encodeURIComponent(claim.id) }, claim.short))) : null];
     return h('section', { class: 'stat ' + b.kind, id: b.id, 'data-statement': b.id, 'data-proof': String(proof) }, main, h('div', { class: 'side' }, side));
   }

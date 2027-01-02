@@ -27,7 +27,7 @@
     refines: { name: 'refines', from: 'refines', to: 'is refined by', dash: dash('refines'), say: 'Says more than the other claim: its sharper form.' },
     restricts: { name: 'restricts', from: 'restricts', to: 'is restricted by', dash: dash('restricts'), say: 'Narrows where the other claim applies.' },
     agrees: { name: 'agrees with', from: 'agrees with', to: 'is agreed with by', dash: dash('agrees'), say: 'Points the same way. It is not a step of a proof, and it is not always independent.' },
-    analogy: { name: 'analogy', from: 'is an analogy for', to: 'has an analogy in', dash: dash('analogy'), say: 'A reading by likeness only.' }
+    analogy: { name: 'analogy', from: 'is an analogy for', to: 'has an analogy in', dash: dash('analogy'), say: 'A likeness only.' }
   };
   A.DIRECTED = (k) => tie(k).directed !== false;
   A.OBL = {
@@ -47,7 +47,7 @@
     { id: 'twins', href: 'twins.html', title: 'Twins' },
     { id: 'shares', href: 'shares.html', title: 'Shares' },
     { id: 'join', href: 'join.html', title: 'Join' },
-    { id: 'lanes', href: 'lanes.html', title: 'Reading' },
+    { id: 'lanes', href: 'lanes.html', title: 'Lanes' },
     { id: 'islands', href: 'islands.html', title: 'Quotes' },
     { id: 'corrections', href: 'corrections.html', title: 'Corrections' },
     { id: 'algebra', href: 'algebra.html', title: 'Algebra' }
@@ -56,12 +56,12 @@
   /* the views, for the home page. One without href is planned and shown as such */
   A.VIEWS = (C, M) => [
     { id: 'worlds', href: 'worlds.html', big: true, title: 'Every world with up to six things', text: 'Two hundred and two small worlds, each a few things and which of them are other. Nothing happens in them until you act. Let them run: each one fills a part of the same cube of meanings, and nearly all end in one of five families. Every number is exact, and counted twice.', count: 'All 202 worlds, five families, exact numbers', alt: 'A cube of four by four by four places. Six dark balls are the meanings of the start, and light balls of many sizes are meanings that came by acts.' },
-    { id: 'twins', href: 'twins.html', big: true, title: 'Twin worlds', text: 'For each obligation, two models that keep the same rules. They show the same face, equal down to the pixel. Turn them: the face comes off, and the fact that it does not show comes into view. Then add a reading or a rule, and see what it takes to tell them apart.', count: 'Four pairs of worlds, computed exactly', alt: 'Two boxes with the same words on their faces. The faces are taken off. Inside the left box two strands run straight. Inside the right box they wind round each other.' },
-    { id: 'claims', href: 'claims.html', title: 'What rests on what', text: 'The claim graph as a building. Supplied premises are the floor, drawn hollow. Results stand on them. Countermodels carry the verdict across all four obligations. Withdraw a premise and see which claims lose it.', count: `${C.nodes.length} claims, ${C.edges.length} relations, 3D and plate linked`, alt: 'The claim graph in 3D: three sheets, one per reading round, crossed by a solid verdict beam and an open beam above it' },
+    { id: 'twins', href: 'twins.html', big: true, title: 'Twin worlds', text: 'For each obligation, two models that keep the same rules. They show the same face, equal down to the pixel. Turn them: the face comes off, and the fact that it does not show comes into view. Then add an observation or a rule, and see what it takes to tell them apart.', count: 'Four pairs of worlds, computed exactly', alt: 'Two boxes with the same words on their faces. The faces are taken off. Inside the left box two strands run straight. Inside the right box they wind round each other.' },
+    { id: 'claims', href: 'claims.html', title: 'What rests on what', text: 'The claim graph as a building. Supplied premises are the floor, drawn hollow. Results stand on them. Countermodels carry the verdict across all four obligations. Withdraw a premise and see which claims lose it.', count: `${C.nodes.length} claims, ${C.edges.length} relations, 3D and plate linked`, alt: 'The claim graph in 3D: sheets one behind the other, one for each batch, crossed by a solid beam for the verdict, and by an open beam above it' },
     { id: 'join', href: 'join.html', title: 'Which supplies were tried together', text: 'Each obligation must be supplied. Do the least supplies join into one contract? That is open. Every trial on record is one strand between the obligations it joins: whole if the supplies fit, broken if they do not. The middle is empty, because no trial joins all four.', count: 'Forty trials, each with its record', alt: 'A tetrahedron with the four obligations at its corners. Bundles of whole and broken strands run between the corners. A thin empty ring marks its middle.' },
     { id: 'ledger', href: 'ledger.html', big: true, title: 'What each result costs, and who supplied it', text: 'The register says what things and comparisons are, and it gives no law of acts. So each result about what happens stands on premises that someone put in. Here each result lies on its own tower: one hollow cage for each premise. Refuse one, and see what falls. Only three lie on the ground, and none of these says that anything happens.', count: 'Eighteen results, every premise in the words of the ledger', alt: 'Eighteen towers of hollow amber cages on one long grey plate, from no cage at the left to ten at the right. On each tower lies the sign of one result, with its name.' },
     { id: 'shares', href: 'shares.html', title: 'What the order does to the shares', text: 'After each complete round the shares are closer and closer to equal in the long run. Inside a round they can walk anywhere. One act at a time they go wherever you ask. Every order is supplied. Ask for shares of your own, and see them come out.', count: 'Five orders in exact whole numbers; 1,000 simulated runs', alt: 'Three tetrahedra. In the first, blue balls from many starts gather at one point. In the second, red lines run from one point to fifteen amber targets. In the third, a red line fills the whole solid.' },
-    { id: 'lanes', href: 'lanes.html', title: 'Who read whom', text: 'Every lane is a thread. Height is the order of reading, counted from who names whose commit, with no clock. Choose a commit and see everything that lay in its past. Choose two and see what they share. Agreement that is not independent cannot look independent here.', count: 'Every pinned commit, 3D and table linked', alt: 'Threads on a ring, one for each lane. For one chosen commit, the part of every thread in its past is dark, and a shaded wall stands under the edge of that past.' },
+    { id: 'lanes', href: 'lanes.html', title: 'Whose work lay in whose past', text: 'A lane is one line of work by AI sessions. The table shows which lanes lay in the past of each, counted from who names whose commit, with no clock. Choose a commit and see everything that lay in its past. Choose two and see what they share. Agreement that is not independent cannot look independent here.', count: 'Every pinned commit, 3D and table linked', alt: 'Upright threads side by side, one for each lane. A grey post under a thread shows how far the past of one chosen commit reaches in that lane. Some lanes have no post.' },
     { id: 'algebra', href: 'algebra.html', big: true, title: 'The algebra as solid objects', text: 'The double cover, the sixteen ways two contacts can meet, the quarter turns, the half twist, the odd ring, all 15,625 sign charts on four marks, the real lap of the handoff, and the cube of contacts that share no mark. Work them by hand, print them, or open them in CAD. Grey has no sign, white is +1, black is \u22121. Each object stands on a dashed frame, because its premises are supplied.', count: 'Eight objects, exact, as GLB, STEP and STL', alt: 'Eight grey, white and black objects on a table, each on a dashed amber frame: sixteen small graphs, a cage of rings and squares, a cloud of white blocks in a tetrahedron, a cube inside a cube, eight globes, two tetrahedra, two strips and a ring' },
     { id: 'islands', href: 'islands.html', title: 'Which quotes are alike', text: `All ${A.fmt(M.record_count)} quotes of all readers as one landscape. A column is as high as the quote is like the quote that it is most like. Raise the level: what stays hangs together in groups that share most of their words. Open a group, and see which lane had read which before it wrote.`, count: 'One column for each quote, exact at every level', alt: 'A round landscape of some thousand hexagonal columns. Groups of high columns stand like islands in pale ground, each with a few words above it.' },
     { id: 'corrections', href: 'corrections.html', title: 'What was corrected', text: 'Every document of the deep pass through all its editions, as a block of glass. Each plate inside it is a change of words. Open one, and the old text stands beside the new one, with the finding of the audit that asked for it.', alt: 'A tall block of glass made of thin sheets. Each sheet is one edition of a document, each brick one passage. Dark plates stand between the sheets where the words changed.' },
@@ -98,6 +98,8 @@
     for (const k of kids.flat(9)) if (k != null && k !== false) e.append(...(k.nodeType ? [k] : TONE.test(String(k)) ? A.toneNodes(String(k)) : [document.createTextNode(String(k))]));
     return e;
   });
+  /* source text with its marks: every letter stays in the page, the marks are pale, and what they mean is shown. So a quote can be read, and compared letter by letter */
+  A.marked = (t) => { const mk = (s) => h('span', { class: 'mk' }, s); return String(t).split(/(\*\*[^*\n]+\*\*|(?<![\w*])\*[^*\s][^*\n]*\*(?![\w*])|`[^`\n]+`)/).filter(Boolean).map((p) => (/^\*\*[^*]+\*\*$/.test(p) ? [mk('**'), h('b', {}, p.slice(2, -2)), mk('**')] : /^\*[^*]+\*$/.test(p) ? [mk('*'), h('i', {}, p.slice(1, -1)), mk('*')] : /^`[^`]+`$/.test(p) ? [mk('`'), h('code', {}, p.slice(1, -1)), mk('`')] : document.createTextNode(p))); };
   /* source text without its code marks, for running text */
   A.plain = (t) => String(t).replace(/`/g, '');
   A.$ = (s, r) => (r || document).querySelector(s);
@@ -118,6 +120,10 @@
 
   /* ------------------------------------------------------------------ glyphs: shape carries the role, the ring carries the recheck */
   const V = (c) => 'var(--' + c + ')';
+  /* a break line, as in engineering drawings: here something goes on that is not drawn. It stands at the foot of a claim under which the graph draws nothing that it rests on */
+  A.breakLine = (x, y, k, f = (v) => +v.toFixed(2)) => `M${f(x - 12 * k)} ${f(y)}h${f(7 * k)}l${f(2.4 * k)} ${f(-4.4 * k)}l${f(5.2 * k)} ${f(8.8 * k)}l${f(2.4 * k)} ${f(-4.4 * k)}h${f(7 * k)}`;
+  /* a ball with a cut: shown for a list of cases that were computed, and not proved for all */
+  A.cut = (x, y, r, col) => `<path class="cut" d="M${+(x - r * 1.12).toFixed(2)} ${+y.toFixed(2)}h${+(r * 2.24).toFixed(2)}" stroke="${(col || V)('surface')}" stroke-width="${+(r * 0.36).toFixed(2)}"/>`;
   A.glyph = function (role, ev, x, y, r, col) {
     // returns SVG markup centred at x, y. col(name) turns a token into a colour (CSS variable on screen, hex on print plates)
     col = col || V;
@@ -204,11 +210,11 @@
     const row = (k, v) => (v ? [h('dt', {}, k), h('dd', {}, v)] : []);
     return h('article', { class: 'rec', 'data-rec': r.id },
       h('div', { class: 'top' }, h('b', {}, r.id), h('span', {}, A.roundName(r.round)), h('span', {}, r.lane), r.role ? h('span', {}, 'role: ' + r.role) : ''),
-      h('blockquote', {}, r.claim),
+      h('blockquote', {}, A.marked(r.claim)),
       A.texIn(r.claim).length ? A.formula(A.texIn(r.claim), 'the formulas in this quote, typeset') : null,
       h('div', { class: 'src' }, where), A.seen(r),
       h('details', opt.open ? { open: true } : {}, h('summary', {}, 'Proof status, premises and the reader\u2019s view'),
-        h('dl', {}, row('Status, as the source gives it', r.status), row('Rests on', r.rests_on), row('The reader\u2019s view (a reading, not the source)', r.assessment), row('Bears on', r.link), row('Kind of record', r.kind + (r.obligations && r.obligations.length ? ', ' + r.obligations.join(', ') : '')), row('Record kept at', r.at))));
+        h('dl', {}, row('Status, as the source gives it', r.status), row('Rests on', r.rests_on), row('The reader\u2019s own view, not the source', r.assessment), row('Bears on', r.link), row('Kind of record', r.kind + (r.obligations && r.obligations.length ? ', ' + r.obligations.join(', ') : '')), row('Record kept at', r.at))));
   };
   A.findingCard = (f) => h('article', { class: 'rec' }, h('div', { class: 'top' }, h('b', {}, f.id), h('span', {}, 'audit finding'), h('span', {}, f.severity)), h('div', { class: 'note', style: 'margin:8px 0' }, f.problem), h('div', { class: 'src' }, f.at));
   /* formulas are one click away: plain words first, typeset mathematics on demand (KaTeX, local) */
@@ -283,16 +289,17 @@
     return `<svg width="${w || 360}" viewBox="0 0 360 226" role="img" aria-label="The colour map. Derived and supplied are opposite, countermodel and open are opposite, price is the sum of derived and countermodel, control is the zero in the middle.">${s}</svg>`;
   };
   /* the special words of a text, each with its meaning and the place that the meaning comes from */
-  A.wordsIn = (t) => X.words.filter((w) => new RegExp(w.find, /\d|\\d/.test(w.find) ? '' : 'i').test(t));
+  A.wordsIn = (t) => X.words.filter((w) => w.find && new RegExp(w.find, /\d|\\d/.test(w.find) ? '' : 'i').test(t));
   A.wordList = (l) => h('dl', { class: 'words' }, l.map((w) => [h('dt', {}, w.word), h('dd', {}, w.say, ' ', h('span', { class: 'from' }, w.from))]));
   A.keyBlocks = {
-    terms: () => h('div', {}, h('h3', {}, 'Special words in the claims'), h('p', { class: 'note' }, 'The claims are quoted as they stand. The panel of each claim explains the words that it uses. This is the whole list.'), A.wordList(X.words)),
+    terms: () => h('div', {}, h('h3', {}, 'Special words in the claims'), h('p', { class: 'note' }, 'The claims are quoted as they stand. The panel of each claim explains the words that it uses. This is the whole list of them.'), A.wordList(X.words.filter((w) => !w.first))),
+    first: () => h('div', { class: 'first' }, h('h3', {}, 'Words that the pages use'), A.wordList(X.words.filter((w) => w.first))),
     colour: () => h('div', {}, h('h3', {}, 'Colour is a map, not a decoration'), h('div', { html: A.planeSVG(), style: 'margin:2px 0 6px' }), h('p', { class: 'note' }, X.colour.say + ' Opposite roles get opposite colours. A price is a proved cost of something that is not forced, so its colour is the sum of the two. A control shows nothing, so it has no colour.'), h('p', { class: 'note', style: 'margin-top:6px' }, X.colour.lightness + ' ' + X.colour.neutral)),
     roles: () => h('div', {}, h('h3', {}, 'Shape and colour: what kind of claim'), h('ul', {}, Object.entries(A.ROLE).map(([k, v]) => h('li', {}, h('span', { html: A.glyphSVG(k, 'none', 24) }), h('span', {}, h('b', {}, v.name), h('small', {}, v.say)))))),
     evidence: () => h('div', {}, h('h3', {}, 'Ring: how much was rechecked here'), h('ul', {}, Object.entries(A.EVID).map(([k, v]) => h('li', {}, h('span', { html: A.glyphSVG('derived', k, 26) }), h('span', {}, h('b', {}, v.name), h('small', {}, v.say)))))),
     edges: () => h('div', {}, h('h3', {}, 'Lines: how tightly two claims are tied'), h('p', { class: 'note', style: 'margin-bottom:8px' }, X.ties.say), h('ul', { class: 'wide' }, Object.entries(A.EDGE).map(([k, v]) => h('li', {}, h('span', { html: A.edgeSVG(k) }), h('span', {}, h('b', {}, v.name), h('small', {}, v.say + ' ' + (tie(k).why || ''))))))),
     contract: (view) => h('div', {}, h('h3', {}, 'Every mark of this view, and the fact it stands for'), h('table', { class: 't' }, h('thead', {}, h('tr', {}, ['What you see', 'What it says', 'How it maps'].map((t) => h('th', { scope: 'col' }, t)))), h('tbody', {}, (X.views[view] || []).map((r) => h('tr', {}, h('td', {}, h('b', { style: 'font-weight:600' }, r.look)), h('td', {}, r.fact), h('td', {}, r.map)))))),
-    rounds: () => h('div', {}, h('h3', {}, 'Sheets: reading rounds'), h('p', { class: 'note' }, 'Each sheet is a batch that the deep pass read together: ' + ((D.meta && D.meta.rounds) || []).map((r) => r.title.toLowerCase()).join(', ') + '. This is collection metadata. There is no clock in Obelisk, and no view draws time as part of the theory.')),
+    rounds: () => h('div', {}, h('h3', {}, 'Sheets: batches'), h('p', { class: 'note' }, 'Each sheet is a batch that the deep pass read together: ' + ((D.meta && D.meta.rounds) || []).map((r) => r.title.toLowerCase()).join(', ') + '. This is collection metadata. There is no clock in Obelisk, and no view draws time as part of the theory.')),
     changes: () => h('div', {}, h('h3', {}, 'Triangle: changed since it was first written'), h('ul', {}, h('li', {}, h('span', { html: '<svg width="24" height="22" viewBox="-12 -12 24 22" aria-hidden="true"><path d="M0 -8.6L8.4 5.8H-8.4z" fill="var(--surface)" stroke="var(--ink-2)" stroke-width="1.3" stroke-linejoin="round"/><text y="3.9" font-size="8.8" font-weight="640" text-anchor="middle" fill="var(--ink-2)">2</text></svg>' }), h('span', {}, h('b', {}, 'The delta sign, for change'), h('small', {}, 'The number says how many later editions changed this claim. Its panel shows the old text beside the new, and the audit findings that name it.'))))),
     words: () => h('div', {}, h('h3', {}, 'Words that matter'), h('p', { class: 'note' }, 'There are no adopted laws here. A premise is supplied, never forced. A result is derived only under the premises it names. \u201cReported\u201d means read and quoted, not rechecked.'))
   };
@@ -303,7 +310,7 @@
     if (d) d.remove();
     d = h('dialog', { class: 'find', id: 'atlas-key', 'aria-label': 'How to read this', style: 'width:min(760px,94vw);max-height:84vh;margin-top:6vh' },
       h('div', { class: 'row' }, h('h2', { style: 'flex:1;font-size:17px' }, 'How to read this'), h('button', { class: 'btn ghost', onclick: () => d.close(), 'aria-label': 'Close' }, '\u2715')),
-      h('div', { class: 'key', style: 'padding:16px 20px 26px;overflow:auto;max-height:calc(84vh - 58px)' }, extra || '', A.sheets(A.page).length ? h('p', { class: 'note sheets' }, 'To print: ', A.sheets(A.page)) : '', parts.map((p) => { const [k, v] = p.split(':'); return A.keyBlocks[k](v); })));
+      h('div', { class: 'key', style: 'padding:16px 20px 26px;overflow:auto;max-height:calc(84vh - 58px)' }, extra || '', A.sheets(A.page).length ? h('p', { class: 'note sheets' }, 'To print: ', A.sheets(A.page)) : '', parts.map((p) => { const [k, v] = p.split(':'); return A.keyBlocks[k](v); }), A.keyBlocks.first()));
     document.body.append(d);
     d.showModal();
   };
@@ -347,7 +354,7 @@
   /* ------------------------------------------------------------------ the reading path: twelve steps, one view each. ?tour=3 shows step 3 */
   A.tourHref = (k) => { const s = D.meta.tour[k - 1]; return `${s.page}?tour=${k}${s.at ? '#' + s.at : ''}`; };
   /* the numbers in a step are counted here, from the data that the page has loaded */
-  A.tourText = (s) => s.text.replace(/\{(\w+)\}/g, (m, k) => { const C = D.corrections || {}, n = { claims: D.claims && D.claims.nodes.length, trials: D.join && D.join.cases.length, inside: D.join && D.join.sets.filter((x) => x.of.length === 1).reduce((a, x) => a + x.cases.length, 0), across: D.join && D.join.sets.filter((x) => x.of.length > 1).reduce((a, x) => a + x.cases.length, 0), results: D.ledger && D.ledger.results.length, alone: D.ledger && D.ledger.results.filter((r) => !r.needs.length).length, lanes: D.lanes && D.lanes.lanes.length, audits: C.audits && C.audits.length, findings: C.findings && C.findings.length }[k]; return n ? n.toLocaleString('en') : m; });
+  A.tourText = (s) => s.text.replace(/\{(\w+)\}/g, (m, k) => { const C = D.corrections || {}, n = { claims: D.claims && D.claims.nodes.length, trials: D.join && D.join.cases.length, inside: D.join && D.join.sets.filter((x) => x.of.length === 1).reduce((a, x) => a + x.cases.length, 0), across: D.join && D.join.sets.filter((x) => x.of.length > 1).reduce((a, x) => a + x.cases.length, 0), results: D.ledger && D.ledger.results.length, alone: D.ledger && D.ledger.results.filter((r) => !r.needs.length).length, lanes: D.lanes && D.lanes.lanes.length, audits: C.audits && C.audits.length, findings: C.findings && C.findings.length, faults: C.findings && C.findings.filter((f) => f.grade !== 'confirmed').length }[k]; return n ? n.toLocaleString('en') : m; });
   A.tour = function (k) {
     const T = (D.meta && D.meta.tour) || [], s = T[k - 1], old = A.$('.tour');
     if (old) old.remove();

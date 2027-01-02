@@ -1,5 +1,5 @@
 Obelisk visual atlas: checks. Agent-written log of tools/check.py.
-Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run at 2027-01-02 12:44 UTC (when the check ran; not part of the theory).
+Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run at 2027-01-02 13:24 UTC (when the check ran; not part of the theory).
 
 1. Data modules against their sources
   pass the source files still have the checksums the atlas was built from: 12 files
@@ -99,11 +99,11 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass no label of a countermodel, an open question or a supply says that something is forced: the one label with "must" (L-covar) names a supplied demand
 
 4b. The encoding contract (tools/encodings.json): every colour and every mark stands for one fact
-  pass no colour in any style, script, page or plate that is not a role or a pure grey: 39742 colours read in 64 files
+  pass no colour in any style, script, page or plate that is not a role or a pure grey: 39813 colours read in 64 files
   pass colour tokens in the style sheet and in the contract: ['control', 'countermodel', 'derived', 'ink', 'ink-2', 'ink-3', 'line', 'line-2', 'open', 'page', 'price', 'stage-bottom', 'stage-top', 'supplied', 'surface', 'surface-2', 'surface-3']
   pass the key on the pages is the contract, word for word
   pass relation kinds: five different shares of a line, from whole to none: {'rests': 4, 'refines': 3, 'restricts': 2, 'agrees': 1, 'analogy': 0}
-  pass every view that is built has its marks in the contract: results 10, papers 28, worlds 15, claims 17, ledger 17, algebra 27, lanes 15, join 15, twins 14, shares 18, islands 11, corrections 14
+  pass every view that is built has its marks in the contract: home 11, results 10, papers 29, worlds 15, claims 17, ledger 18, algebra 30, lanes 15, join 15, twins 14, shares 18, islands 11, corrections 14
   pass nothing invented: layouts unchanged when the rows of dag.json are shuffled: 20 of 20
 
 4c. The algebra exhibits
@@ -176,7 +176,10 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass apart: exact solids valid, mesh closed, in the expected number of pieces: 25 pieces, 19712 triangles, volume within 3.3% of exact
   pass families: parts in the geometry, in the GLB and in the STEP assembly: 203
   pass families: exact solids valid, mesh closed, in the expected number of pieces: 5 pieces, 105078 triangles, volume within 4.2% of exact
+  pass verdict: parts in the geometry, in the GLB and in the STEP assembly: 332
+  pass verdict: exact solids valid, mesh closed, in the expected number of pieces: 21 pieces, 63162 triangles, volume within 6.2% of exact
   pass the path-traced pictures show the present geometry
+  pass the page knows where the camera of the picture of the verdict saw each claim: {'C09-blind': [0.6624, 0.5181], 'O1': [0.1688, 0.3776], 'O1-happen': [0.1194, 0.5181], 'O2': [0.3896, 0.3776], 'O3': [0.6104, 0.3776], 'O4': [0.8312, 0.3776], 'P1-blind': [0.5558, 0.5181], 'P1-cover': [0.5556, 0.687], 'Q-join': [0.5, 0.1371], 'R1-adv': [0.226, 0.5181], 'R1-tenth': [0.2269, 0.687], 'R11-id': [0.4619, 0.5181], 'R2-repl': [0.3198, 0.5181], 'R4-subst': [0.3909, 0.5181], 'R5-any': [0.774, 0.5181], 'R6-hist': [0.8806, 0.5181], 'S-acc': [0.5856, 0.8886], 'S-lift': [0.5252, 0.8886]}
   pass algebra.svg: the flat map of the charts in which every two contacts share a mark, all and white: [729, 153]
   pass algebra.svg: the five ways to hold the two acts of the real lap, and the fifteen operators: [[15, 12, 9, 0, 15], 15]
   pass algebra-2.svg: the squares between an order and its reverse: 3
@@ -263,6 +266,7 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass ledger: fewest premises first, and no result twice: 0 0 0 1 2 4 4 5 5 5 7 7 8 9 9 10 10 10
   pass ledger: which premises are used, not needed here, or withdrawn: {'W': 'used', 'I': 'used', 'P1': 'used', 'P2': 'used', 'S0': 'used', 'S1': 'used', 'S2': 'used', 'S3': 'used', 'S4': 'used', 'S5': 'used', 'S6': 'used', 'S7': 'idle', 'S8': 'idle', 'S9': 'idle', 'S10': 'withdrawn', 'S11': 'idle', 'S12': 'used', 'S13': 'used', 'S14': 'used', 'S15': 'used', 'S16': 'used', 'S17': 'used', 'S18': 'used', 'T': 'used', 'D': 'used', 'B': 'used', 'C': 'used', 'L': 'used', 'M': 'used'}
   pass ledger: each row of the chain in STATE.md is there, as a result or as the premise that it names: 10 rows
+  pass ledger.svg: a cut through the ball of each result that was computed for a list of cases, on its tower and in its text: 10
   pass ledger: the last line of every log of the deep pass is the one shown, and says PASS: 24 logs
   pass ledger: each link to a small world names a world, a law and a question that exist: 7 links
   pass ledger: the numbers that this atlas counted again: {'only': [5, 202], 'repeat': [126], 'equal': [202], 'fixed': [63, 202, 73, 66, 66]}
@@ -296,16 +300,26 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass worlds.svg: the places of each group: [['m3', [1, 2, 3]], ['m10', [1, 2, 3, 5, 6, 7, 9, 10, 11, 12]], ['m15', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]], ['m21', [1, 4, 9, 13, 16, 18, 19, 26, 27, 30, 31, 36, 38, 39, 41, 45, 52, 54, 55, 57, 61]], ['m36', [1, 2, 3, 4, 8, 12, 16, 21, 22, 23, 25, 26, 27, 29, 30, 31, 32, 37, 38, 39, 41, 42, 43, 45, 46, 47, 48, 53, 54, 55, 57, 58, 59, 61, 62, 63]], ['m3+3', [1, 2, 3, 4, 8, 12]], ['m3+3+3', [1, 2, 3, 4, 8, 12, 16, 32, 48]], ['m3+10', [1, 2, 3, 4, 8, 12, 20, 24, 28, 36, 40, 44, 48]]]
   pass worlds.svg: the balls of the worlds that run: [['6-4153', 'once', [1, 2, 4, 21, 26, 38]], ['6-4153', 'once', [1, 2, 3, 4, 12, 21, 22, 23, 25, 26, 27, 29, 30, 31, 37, 38, 39, 48, 57, 61]], ['6-4153', 'once', [1, 2, 3, 4, 8, 12, 21, 22, 23, 25, 26, 27, 29, 30, 31, 32, 37, 38, 39, 41, 42, 43, 45, 46, 47, 48, 53, 57, 58, 59, 61, 62, 63]], ['6-4153', 'once', [1, 2, 3, 4, 8, 12, 16, 21, 22, 23, 25, 26, 27, 29, 30, 31, 32, 37, 38, 39, 41, 42, 43, 45, 46, 47, 48, 53, 54, 55, 57, 58, 59, 61, 62, 63]], ['6-4153', 'once', [1, 2, 3, 4, 8, 12, 16, 21, 22, 23, 25, 26, 27, 29, 30, 31, 32, 37, 38, 39, 41, 42, 43, 45, 46, 47, 48, 53, 54, 55, 57, 58, 59, 61, 62, 63]], ['6-4153', 'once', [1, 2, 3, 4, 8, 12, 16, 21, 22, 23, 25, 26, 27, 29, 30, 31, 32, 37, 38, 39, 41, 42, 43, 45, 46, 47, 48, 53, 54, 55, 57, 58, 59, 61, 62, 63]], ['6-4153', 'meanings', [1, 2, 4, 21, 26, 38]], ['6-4153', 'meanings', [1, 2, 3, 4, 21, 23, 26, 27, 30, 38, 39]], ['6-4153', 'meanings', [1, 2, 3, 4, 12, 21, 22, 23, 25, 26, 27, 29, 30, 31, 37, 38, 39, 48, 57, 61]], ['6-4153', 'meanings', [1, 2, 3, 4, 8, 12, 21, 22, 23, 25, 26, 27, 29, 30, 31, 32, 37, 38, 39, 41, 42, 43, 45, 46, 47, 48, 53, 57, 58, 59, 61, 62, 63]], ['6-4153', 'meanings', [1, 2, 3, 4, 8, 12, 16, 21, 22, 23, 25, 26, 27, 29, 30, 31, 32, 37, 38, 39, 41, 42, 43, 45, 46, 47, 48, 53, 54, 55, 57, 58, 59, 61, 62, 63]], ['6-4153', 'meanings', [1, 2, 3, 4, 8, 12, 16, 21, 22, 23, 25, 26, 27, 29, 30, 31, 32, 37, 38, 39, 41, 42, 43, 45, 46, 47, 48, 53, 54, 55, 57, 58, 59, 61, 62, 63]], ['2-1', 'once', [1, 2]], ['2-1', 'once', [1, 2, 3]], ['2-1', 'once', [1, 2, 3]], ['2-1', 'once', [1, 2, 3]], ['2-1', 'once', [1, 2, 3]], ['2-1', 'once', [1, 2, 3]], ['2-1', 'again', [1, 2]], ['2-1', 'again', [1, 2, 3]], ['2-1', 'again', [1, 2, 3]], ['2-1', 'again', [1, 2, 3]], ['2-1', 'again', [1, 2, 3]], ['2-1', 'again', [1, 2, 3]]]
 
+4d8. The verdict as one object
+  pass verdict: below the slab stand exactly the claims that carry it, and what they rest on: ['C09-blind', 'O1-happen', 'P1-blind', 'P1-cover', 'R1-adv', 'R1-tenth', 'R11-id', 'R2-repl', 'R4-subst', 'R5-any', 'R6-hist', 'S-acc', 'S-lift']
+  pass verdict: one half ball for each countermodel, one ball for each derived claim, eight corners for each premise: [Counter({'R1-adv': 1, 'R5-any': 1, 'O1-happen': 1, 'R2-repl': 1, 'R1-tenth': 1, 'R11-id': 1, 'C09-blind': 1, 'R6-hist': 1, 'R4-subst': 1, 'P1-blind': 1}), Counter({'P1-cover': 1}), Counter({'S-lift': 8, 'S-acc': 8})]
+  pass verdict: a break line under exactly the claims for which the graph draws no support: {'R5-any', 'O1-happen', 'R2-repl', 'R1-tenth', 'R11-id', 'C09-blind', 'R6-hist', 'R4-subst'}
+  pass verdict: a whole ring and half a ring: [{'O1-happen'}, {'P1-cover'}]
+  pass verdict: four equal parts, and each countermodel hangs from the part of its own question: [(-129.0, 84.0), (-43.0, 84.0), (43.0, 84.0), (129.0, 84.0)]
+  pass verdict: the frame of the open question has its two long upper edges broken: Counter({'Q-join': 14})
+  pass verdict: one camera saw all the claims where the names and the links stand: at most 0.01% of the picture off, 13 claims, 4 of them used to find the camera
+  pass verdict: the four parts stand in one line at equal distances in the picture too, and the open question above them: [[0.1688, 0.3776], [0.3896, 0.3776], [0.6104, 0.3776], [0.8312, 0.3776]]
+
 4d5. The open problems on the home page
   pass open problems: sentences that do not stand where the page says: []
   pass open problems: the numbers of the trials: There are 40 trials on record. In 17 the supplies fit, in 22 they do not as they stand. No
   pass open problems: the bounds are those of the note: {'upper': {'low': 0.2660206, 'high': 0.2701, 'from': 0.262, 'to': 0.274, 'text': ['0.26602', '0.2701']}, 'near': {'low': 2.3784, 'high': 22, 'from': 1.5, 'to': 34, 'log': True, 'mark': 3.3, 'text': ['2.38', '22']}}
   pass open problems: the number of climbs: 28272
   pass open problems: every link leads to a page and a place that exist: 11 links
-  pass open problems: every claim of the audit that is open is among them: {'L-nooccur', 'D-exp', 'Q-join'}
+  pass open problems: every claim of the audit that is open is among them: {'L-nooccur', 'Q-join', 'D-exp'}
 
 4d6. Words for tones
-  pass key: a word for a tone that turns round in dark mode stands in braces, so that each mode shows its own word: 145 rows
+  pass key: a word for a tone that turns round in dark mode stands in braces, so that each mode shows its own word: 158 rows
   pass pages: the same for every sentence in the scripts of the pages whose tones turn: 10 scripts
   pass colours: in light mode and in dark mode a mark that stands out more has more shown: {'light': {'derived': 7.4, 'supplied': 3.2, 'countermodel': 7.7, 'open': 3.0, 'price': 11.5, 'control': 4.7}, 'dark': {'derived': 9.5, 'supplied': 3.7, 'countermodel': 9.2, 'open': 3.9, 'price': 13.8, 'control': 6.1}}
 
@@ -410,28 +424,32 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass corrections: what is private in an old edition is left out, and the place is marked: 38 places
   pass corrections: at every change at least half of the words stay, and some word changes: 1506 changes
   pass corrections.svg: findings by grade and by being named: {('high', '0'): 111, ('high', '1'): 104, ('medium', '0'): 271, ('medium', '1'): 212, ('low', '0'): 412, ('low', '1'): 208, ('confirmed', '1'): 27, ('confirmed', '0'): 35}
-  pass corrections.svg: strokes and ticks: [{'old': 162, 'now': 132, 'out': 18}, {'named': 51, 'other': 111}]
+  pass corrections.svg: strokes and ticks: [{'old': 162, 'now': 132, 'out': 18}, {'named': 51, 'num': 28, 'other': 83}]
+  pass corrections.svg: faults are counted apart from what was found right: (1318, 62)
   pass corrections.svg: withdrawn entries: 16
 
 4k. Pictures: made from the present data
-  pass stills: each file is the one that the render script wrote: 22 files
+  pass stills: each file is the one that the render script wrote: 20 files
   pass stills: none is older than its page or its data: all made from the present files
   pass plates: each file is the one that the render script wrote: 34 files
   pass plates: no text is cut: {'figure-1.svg': 0, 'figure-2.svg': 0, 'figure-3.svg': 0, 'figure-4.svg': 0, 'papers.svg': 0, 'worlds.svg': 0, 'claims.svg': 0, 'ledger.svg': 0, 'twins.svg': 0, 'shares.svg': 0, 'join.svg': 0, 'lanes.svg': 0, 'islands.svg': 0, 'corrections.svg': 0, 'algebra.svg': 0, 'algebra-2.svg': 0}
   pass plates: none is older than its page or its data: all made from the present files
   pass print: no PDF holds a Type 3 font: 18 files
-  pass print: no word leaves its sheet: 67160 words
+  pass print: no word leaves its sheet: 67511 words
   pass print: no word covers another one, on any plate or figure: []
+  pass words: the first words of the pages have a meaning and a source that exists: 14 words
+  pass words: what Obelisk is stands in its register, word for word: 01-foundation.preamble.md
+  pass words: each statement that a first word names exists: all
   pass words: each special word of the list stands in a claim: 33 words
-  pass words: each meaning names a source that exists: 23 sources
+  pass words: each meaning names a source that exists: 24 sources
   pass words: no claim uses one of the hard words without an explanation: all explained
 
 4l. The data dictionary and the manifest
-  pass DATA.md has words for every data file and every field, and its numbers are those of the files: 25 files
-  pass MANIFEST.tsv: every file of the atlas with its size and its sha256, as it stands now: 257 files, 56.7 MB
+  pass DATA.md has words for every data file and every field, and its numbers are those of the files: 26 files
+  pass MANIFEST.tsv: every file of the atlas with its size and its sha256, as it stands now: 262 files, 60.3 MB
 
 5. Pages, opened from file:// in Chromium with the network off
-  pass reading path: the steps of tools/tour.json are on the pages: [('index.html', '', 'A very small start', 'There is a collection of things, and one relation between them: other. Nothing is other to itself. If one thing is other to a second, the second is other to the first. What follows from that alone?'), ('worlds.html', 'w=2-1', 'Nothing happens by itself', 'Here is the smallest world: two things that are other. Nothing happens, for no rule says that it must. But you may act. Choose the two balls, and a third thing comes. Its meaning is the sum of the two. Then try a larger world on the right, and let it run in rounds.'), ('twins.html', 'O1', 'Four questions, and worlds that differ', 'Does a next act happen? Is it the same source? Can a sign be read? How much of each? For each question, two worlds keep the same rules and show the same face, and behind it they differ. Here are the two for the first question. Turn them.'), ('claims.html', 'n=Q', 'The verdict', 'So the primitives force none of the four. Each column is one question. The cards under it with a half-filled sign are countermodels: everything that the primitives say holds in them, and the fact is free. A dashed amber card is a premise that someone supplied. A break line says that the record names no support.'), ('algebra.html', 'e=cover', 'What the marks cannot show', 'These acts make nothing new: each one swaps two of four marks. If someone supplies a sign for each act, every position is there twice, once with each sign. The marks look the same in both. So the marks alone cannot tell them apart.'), ('algebra.html', 'e=lap', 'A real lap', 'The numbers are names of meanings. Two acts in turn lead from 7 to 39, 103, 71, and home again. The marks are as before. Has a sign changed? That depends on what holds the two acts, and the marks do not say. Try the six cases, and watch the coin in the middle.'), ('shares.html', 'single', 'How much of each', 'Each act makes a new thing, so each meaning has a share of all things. Here one act is done at a time, and someone chooses the order. Then the shares can go wherever one likes. So the rules alone fix no measure. Ask for shares of your own.'), ('ledger.html', '', 'What each result costs', 'So whoever wants an answer must add something. Here stands each result on the premises that were put in for it, one hollow cage for each. {alone} of {results} lie on the ground. Refuse a premise, and see which results fall.'), ('join.html', '', 'Can one contract supply all four?', 'Each answer needs something supplied. Here are the {trials} trials on record to supply more than one thing at once: {inside} stay at one question, {across} join two or three. A whole strand: it fits. A broken one: not as it stands. No trial joins all four. In one abstract class of models two additions do (Proposition 13).'), ('papers.html', 'box', 'A side question with an exact answer', 'When do three parties share something that no pair explains? For free fermions this atlas has a proof. In the smallest case the amount compares two volumes. That the ball is the largest ellipsoid in a cube is Hadamard’s inequality of 1893. Lean has checked the main steps, and no human expert has reviewed it.'), ('lanes.html', '', 'Who had read whom', 'Behind these pages lie {lanes} lanes of work by AI sessions. Each had others in its past before it wrote. So when they agree, that is no independent support. Choose a commit, and see what lay in its past.'), ('corrections.html', '', 'What was wrong, and what was changed', '{audits} audits found {findings} faults and remarks. Each document stands here with all its editions, one layer each. Open a plate between two layers, and the old words stand beside the new ones. This is the end of the path, and the rest of the atlas is one click away.')]
+  pass reading path: the steps of tools/tour.json are on the pages: [('index.html', '', 'A very small start', 'There is a collection of things, and one relation between them: other. Nothing is other to itself. If one thing is other to a second, the second is other to the first. What follows from that alone?'), ('worlds.html', 'w=2-1', 'Nothing happens by itself', 'Here is the smallest world: two things that are other. Nothing happens, for no rule says that it must. But you may act. Choose the two balls, and a third thing comes. Its meaning is the sum of the two. Then try a larger world on the right, and let it run in rounds.'), ('twins.html', 'O1', 'Four questions, and worlds that differ', 'Does a next act happen? Is it the same source? Can a sign be read? How much of each? For each question, two worlds keep the same rules and show the same face, and behind it they differ. Here are the two for the first question. Turn them.'), ('claims.html', 'n=Q', 'The verdict', 'So the primitives force none of the four. Each column is one question. The cards under it with a half-filled sign are countermodels: everything that the primitives say holds in them, and the fact is free. A dashed amber card is a premise that someone supplied. A break line says that the record names no support.'), ('algebra.html', 'e=cover', 'What the marks cannot show', 'These acts make nothing new: each one swaps two of four marks. If someone supplies a sign for each act, every position is there twice, once with each sign. The marks look the same in both. So the marks alone cannot tell them apart.'), ('algebra.html', 'e=lap', 'A real lap', 'The numbers are names of meanings. Two acts in turn lead from 7 to 39, 103, 71, and home again. The marks are as before. Has a sign changed? That depends on what holds the two acts, and the marks do not say. Try the six cases, and watch the coin in the middle.'), ('shares.html', 'single', 'How much of each', 'Each act makes a new thing, so each meaning has a share of all things. Here one act is done at a time, and someone chooses the order. Then the shares can go wherever one likes. So the rules alone fix no measure. Ask for shares of your own.'), ('ledger.html', '', 'What each result costs', 'So whoever wants an answer must add something. Here stands each result on the premises that were put in for it, one hollow cage for each. {alone} of {results} lie on the ground. Refuse a premise, and see which results fall.'), ('join.html', '', 'Can one contract supply all four?', 'Each answer needs something supplied. Here are the {trials} trials on record to supply more than one thing at once: {inside} stay at one question, {across} join two or three. A whole strand: it fits. A broken one: not as it stands. No trial joins all four. In one abstract class of models two additions do (Proposition 13).'), ('papers.html', 'box', 'A side question with an exact answer', 'When do three parties share something that no pair explains? For free fermions this atlas has a proof. In the smallest case the amount compares two volumes. That the ball is the largest ellipsoid in a cube is Hadamard’s inequality of 1893. Lean has checked the main steps, and no human expert has reviewed it.'), ('lanes.html', '', 'Who had read whom', 'Behind these pages lie {lanes} lanes of work by AI sessions. Each had others in its past before it wrote. So when they agree, that is no independent support. Choose a commit, and see what lay in its past.'), ('corrections.html', '', 'What was wrong, and what was changed', '{audits} audits of the deep pass found {faults} faults and gaps in it. Each document stands here with all its editions, one layer each. Open a plate between two layers, and the old words stand beside the new ones. This is the end of the path, and the rest of the atlas is one click away.')]
   pass reading path, step 1: A very small start: {'shows': 'What the primitives force, and what they leave free', 'next': 'worlds.html?tour=2#w=2-1', 'wide': 0, 'high': 152, 'stage': [], 'log': []}
   pass reading path, step 2: Nothing happens by itself: {'shows': 'Nothing has happened. ', 'next': 'twins.html?tour=3#O1', 'wide': 0, 'high': 171, 'stage': [400], 'log': []}
   pass reading path, step 3: Four questions, and worlds that differ: {'shows': 'O1 Progress', 'next': 'claims.html?tour=4#n=Q', 'wide': 0, 'high': 171, 'stage': [456], 'log': []}
@@ -442,64 +460,78 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass reading path, step 8: What each result costs: {'shows': '18 of 18 results stand. ', 'next': 'join.html?tour=9', 'wide': 0, 'high': 152, 'stage': [456], 'log': []}
   pass reading path, step 9: Can one contract supply all four?: {'shows': 'The join: which supplies were tried together', 'next': 'papers.html?tour=10#box', 'wide': 0, 'high': 190, 'stage': [456], 'log': []}
   pass reading path, step 10: A side question with an exact answer: {'shows': 'Ball in a box', 'next': 'lanes.html?tour=11', 'wide': 0, 'high': 209, 'stage': [456], 'log': []}
-  pass reading path, step 11: Who had read whom: {'shows': 'Who read whom before writing', 'next': 'corrections.html?tour=12', 'wide': 0, 'high': 152, 'stage': [], 'log': []}
+  pass reading path, step 11: Who had read whom: {'shows': 'Whose work lay in whose past', 'next': 'corrections.html?tour=12', 'wide': 0, 'high': 152, 'stage': [], 'log': []}
   pass reading path, step 12: What was wrong, and what was changed: {'shows': 'What was corrected', 'next': 'index.html', 'wide': 0, 'high': 190, 'stage': [456], 'log': []}
   pass reading path: no step is longer than 330 letters: 323
   pass records: a place that a record card names really shows that record: 21 links followed, in 7 views
-  pass index.html: no error, no warning, no network request: ready in 0.9 s with software rendering
+  pass index.html: no error, no warning, no network request: ready in 0.7 s with software rendering
   pass index.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
+  pass index.html: in every 3D view no name lies under the hint, and the edge cuts none: 0 views, 0 names
   pass index.html: no word for a tone stands there with its braces: []
   pass index.html: nothing wider than the window, every control named: overflow 0, unnamed 0
   pass results.html: no error, no warning, no network request: ready in 1.5 s with software rendering
   pass results.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
+  pass results.html: in every 3D view no name lies under the hint, and the edge cuts none: 0 views, 0 names
   pass results.html: no word for a tone stands there with its braces: []
   pass results.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass gaussian.html: no error, no warning, no network request: ready in 3.8 s with software rendering
+  pass gaussian.html: no error, no warning, no network request: ready in 4.2 s with software rendering
   pass gaussian.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
+  pass gaussian.html: in every 3D view no name lies under the hint, and the edge cuts none: 0 views, 0 names
   pass gaussian.html: no word for a tone stands there with its braces: []
   pass gaussian.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass papers.html: no error, no warning, no network request: ready in 6.2 s with software rendering
+  pass papers.html: no error, no warning, no network request: ready in 1.5 s with software rendering
   pass papers.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
+  pass papers.html: in every 3D view no name lies under the hint, and the edge cuts none: 12 views, 39 names
   pass papers.html: no word for a tone stands there with its braces: []
   pass papers.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass worlds.html: no error, no warning, no network request: ready in 3.3 s with software rendering
+  pass worlds.html: no error, no warning, no network request: ready in 3.5 s with software rendering
   pass worlds.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [400], 'tab': True}
+  pass worlds.html: in every 3D view no name lies under the hint, and the edge cuts none: 2 views, 24 names
   pass worlds.html: no word for a tone stands there with its braces: []
   pass worlds.html: nothing wider than the window, every control named: overflow 0, unnamed 0
   pass claims.html: no error, no warning, no network request: ready in 0.9 s with software rendering
   pass claims.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
+  pass claims.html: in every 3D view no name lies under the hint, and the edge cuts none: 4 views, 64 names
   pass claims.html: no word for a tone stands there with its braces: []
   pass claims.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass ledger.html: no error, no warning, no network request: ready in 4.2 s with software rendering
+  pass ledger.html: no error, no warning, no network request: ready in 4.1 s with software rendering
   pass ledger.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
+  pass ledger.html: in every 3D view no name lies under the hint, and the edge cuts none: 2 views, 268 names
   pass ledger.html: no word for a tone stands there with its braces: []
   pass ledger.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass twins.html: no error, no warning, no network request: ready in 6.9 s with software rendering
+  pass twins.html: no error, no warning, no network request: ready in 8.2 s with software rendering
   pass twins.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
+  pass twins.html: in every 3D view no name lies under the hint, and the edge cuts none: 12 views, 474 names
   pass twins.html: no word for a tone stands there with its braces: []
   pass twins.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass shares.html: no error, no warning, no network request: ready in 4.5 s with software rendering
+  pass shares.html: no error, no warning, no network request: ready in 5.3 s with software rendering
   pass shares.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
+  pass shares.html: in every 3D view no name lies under the hint, and the edge cuts none: 18 views, 97 names
   pass shares.html: no word for a tone stands there with its braces: []
   pass shares.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass join.html: no error, no warning, no network request: ready in 3.6 s with software rendering
+  pass join.html: no error, no warning, no network request: ready in 3.4 s with software rendering
   pass join.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
+  pass join.html: in every 3D view no name lies under the hint, and the edge cuts none: 3 views, 15 names
   pass join.html: no word for a tone stands there with its braces: []
   pass join.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass lanes.html: no error, no warning, no network request: ready in 13.2 s with software rendering
+  pass lanes.html: no error, no warning, no network request: ready in 4.7 s with software rendering
   pass lanes.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
+  pass lanes.html: in every 3D view no name lies under the hint, and the edge cuts none: 2 views, 118 names
   pass lanes.html: no word for a tone stands there with its braces: []
   pass lanes.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass islands.html: no error, no warning, no network request: ready in 6.4 s with software rendering
+  pass islands.html: no error, no warning, no network request: ready in 5.7 s with software rendering
   pass islands.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
+  pass islands.html: in every 3D view no name lies under the hint, and the edge cuts none: 2 views, 22 names
   pass islands.html: no word for a tone stands there with its braces: []
   pass islands.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass corrections.html: no error, no warning, no network request: ready in 4.4 s with software rendering
+  pass corrections.html: no error, no warning, no network request: ready in 6.7 s with software rendering
   pass corrections.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
+  pass corrections.html: in every 3D view no name lies under the hint, and the edge cuts none: 3 views, 15 names
   pass corrections.html: no word for a tone stands there with its braces: []
   pass corrections.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass algebra.html: no error, no warning, no network request: ready in 5.6 s with software rendering
+  pass algebra.html: no error, no warning, no network request: ready in 6.2 s with software rendering
   pass algebra.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
+  pass algebra.html: in every 3D view no name lies under the hint, and the edge cuts none: 8 views, 67 names
   pass algebra.html: no word for a tone stands there with its braces: []
   pass algebra.html: nothing wider than the window, every control named: overflow 0, unnamed 0
   pass home: obligations shown: 4
@@ -508,8 +540,8 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass home: the picture of the first screen, light and dark: 2
   pass home: the counts in words on the cards are the counts of the data: {'pairs of worlds': 4, 'objects, exact': 8, 'trials, each with its record': 40, 'orders in exact whole numbers': 5}
   pass home: a link to every print sheet, and to nothing else: ['plates/algebra-2.pdf', 'plates/algebra-2.svg', 'plates/algebra.pdf', 'plates/algebra.svg', 'plates/claims.pdf', 'plates/claims.svg', 'plates/corrections.pdf', 'plates/corrections.svg', 'plates/figure-1.pdf', 'plates/figure-1.svg', 'plates/figure-2.pdf', 'plates/figure-2.svg', 'plates/figure-3.pdf', 'plates/figure-3.svg', 'plates/figure-4.pdf', 'plates/figure-4.svg', 'plates/gaussian.pdf', 'plates/islands.pdf', 'plates/islands.svg', 'plates/join.pdf', 'plates/join.svg', 'plates/lanes.pdf', 'plates/lanes.svg', 'plates/ledger.pdf', 'plates/ledger.svg', 'plates/papers.pdf', 'plates/papers.svg', 'plates/results.pdf', 'plates/shares.pdf', 'plates/shares.svg', 'plates/twins.pdf', 'plates/twins.svg', 'plates/worlds.pdf', 'plates/worlds.svg']
-  pass index.html, light: every coloured pixel has the hue of a role (as opened): 7921 coloured pixels, 11 of another hue [['#b59c8c', 1], ['#b4875c', 1]]
-  pass index.html, dark: every coloured pixel has the hue of a role (as opened): 8053 coloured pixels, 13 of another hue [['#405560', 1], ['#81859d', 1]]
+  pass index.html, light: every coloured pixel has the hue of a role (as opened): 43963 coloured pixels, 31 of another hue [['#eacbcb', 2], ['#85b0c5', 1]]
+  pass index.html, dark: every coloured pixel has the hue of a role (as opened): 44591 coloured pixels, 25 of another hue [['#3a5765', 2], ['#375462', 2]]
   pass results.html, light: every coloured pixel has the hue of a role (Atlas.$('#theorem-2').scrollIntoView()): 92 coloured pixels, 0 of another hue 
   pass results.html, light: every coloured pixel has the hue of a role (Atlas.$('#theorem-7').scrollIntoView()): 99 coloured pixels, 0 of another hue 
   pass results.html, light: every coloured pixel has the hue of a role (Atlas.$('#theorem-12').scrollIntoView()): 109 coloured pixels, 0 of another hue 
@@ -521,11 +553,11 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass gaussian.html, dark: every coloured pixel has the hue of a role (Atlas.$('#theorem-1').scrollIntoView()): 0 coloured pixels, 0 of another hue 
   pass gaussian.html, dark: every coloured pixel has the hue of a role (Atlas.$('#theorem-2').scrollIntoView()): 0 coloured pixels, 0 of another hue 
   pass papers.html, light: every coloured pixel has the hue of a role (select('all')): 0 coloured pixels, 0 of another hue 
-  pass papers.html, light: every coloured pixel has the hue of a role ((S.party=1,select('gauss'))): 7992 coloured pixels, 0 of another hue 
+  pass papers.html, light: every coloured pixel has the hue of a role ((S.party=1,select('gauss'))): 6957 coloured pixels, 0 of another hue 
   pass papers.html, light: every coloured pixel has the hue of a role ((S.rule='both',S.L=0.5,select('cell'))): 17639 coloured pixels, 0 of another hue 
   pass papers.html, light: every coloured pixel has the hue of a role (select('bell')): 75 coloured pixels, 0 of another hue 
   pass papers.html, dark: every coloured pixel has the hue of a role (select('all')): 0 coloured pixels, 0 of another hue 
-  pass papers.html, dark: every coloured pixel has the hue of a role ((S.party=1,select('gauss'))): 7887 coloured pixels, 0 of another hue 
+  pass papers.html, dark: every coloured pixel has the hue of a role ((S.party=1,select('gauss'))): 6881 coloured pixels, 0 of another hue 
   pass papers.html, dark: every coloured pixel has the hue of a role ((S.rule='both',S.L=0.5,select('cell'))): 17637 coloured pixels, 0 of another hue 
   pass papers.html, dark: every coloured pixel has the hue of a role (select('bell')): 79 coloured pixels, 0 of another hue 
   pass worlds.html, light: every coloured pixel has the hue of a role (choose('6-4153')): 0 coloured pixels, 0 of another hue 
@@ -536,49 +568,49 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass worlds.html, dark: every coloured pixel has the hue of a role ((choose('6-4153'),until(4),settle())): 0 coloured pixels, 0 of another hue 
   pass worlds.html, dark: every coloured pixel has the hue of a role ((choose('4-13'),click(1))): 0 coloured pixels, 0 of another hue 
   pass worlds.html, dark: every coloured pixel has the hue of a role ((click(null),askFor('equal'))): 0 coloured pixels, 0 of another hue 
-  pass claims.html, light: every coloured pixel has the hue of a role (as opened): 2724 coloured pixels, 0 of another hue 
-  pass claims.html, light: every coloured pixel has the hue of a role (select('P1-cover')): 7477 coloured pixels, 0 of another hue 
-  pass claims.html, light: every coloured pixel has the hue of a role ((select(null),setMode('3d'))): 27253 coloured pixels, 7 of another hue [['#abc7b5', 3], ['#71b3a7', 2]]
-  pass claims.html, light: every coloured pixel has the hue of a role (setMode('2d')): 13113 coloured pixels, 0 of another hue 
-  pass claims.html, dark: every coloured pixel has the hue of a role (as opened): 14217 coloured pixels, 0 of another hue 
-  pass claims.html, dark: every coloured pixel has the hue of a role (select('P1-cover')): 4450 coloured pixels, 0 of another hue 
-  pass claims.html, dark: every coloured pixel has the hue of a role ((select(null),setMode('3d'))): 26600 coloured pixels, 8 of another hue [['#26392a', 3], ['#235147', 2]]
-  pass claims.html, dark: every coloured pixel has the hue of a role (setMode('2d')): 14217 coloured pixels, 0 of another hue 
-  pass ledger.html, light: every coloured pixel has the hue of a role ((choose(null),grantOnly(USED))): 28467 coloured pixels, 0 of another hue 
-  pass ledger.html, light: every coloured pixel has the hue of a role (choose({p:'S4'})): 12929 coloured pixels, 0 of another hue 
-  pass ledger.html, light: every coloured pixel has the hue of a role ((choose(null),grantOnly([]))): 12307 coloured pixels, 0 of another hue 
-  pass ledger.html, light: every coloured pixel has the hue of a role ((grantOnly(USED),look('front'))): 28467 coloured pixels, 0 of another hue 
-  pass ledger.html, dark: every coloured pixel has the hue of a role ((choose(null),grantOnly(USED))): 28407 coloured pixels, 0 of another hue 
-  pass ledger.html, dark: every coloured pixel has the hue of a role (choose({p:'S4'})): 12560 coloured pixels, 0 of another hue 
-  pass ledger.html, dark: every coloured pixel has the hue of a role ((choose(null),grantOnly([]))): 11396 coloured pixels, 0 of another hue 
-  pass ledger.html, dark: every coloured pixel has the hue of a role ((grantOnly(USED),look('front'))): 28407 coloured pixels, 0 of another hue 
+  pass claims.html, light: every coloured pixel has the hue of a role (as opened): 2713 coloured pixels, 0 of another hue 
+  pass claims.html, light: every coloured pixel has the hue of a role (select('P1-cover')): 12527 coloured pixels, 0 of another hue 
+  pass claims.html, light: every coloured pixel has the hue of a role ((select(null),setMode('3d'))): 24912 coloured pixels, 0 of another hue 
+  pass claims.html, light: every coloured pixel has the hue of a role (setMode('2d')): 13593 coloured pixels, 0 of another hue 
+  pass claims.html, dark: every coloured pixel has the hue of a role (as opened): 13841 coloured pixels, 0 of another hue 
+  pass claims.html, dark: every coloured pixel has the hue of a role (select('P1-cover')): 5506 coloured pixels, 0 of another hue 
+  pass claims.html, dark: every coloured pixel has the hue of a role ((select(null),setMode('3d'))): 24353 coloured pixels, 0 of another hue 
+  pass claims.html, dark: every coloured pixel has the hue of a role (setMode('2d')): 13841 coloured pixels, 0 of another hue 
+  pass ledger.html, light: every coloured pixel has the hue of a role ((choose(null),grantOnly(USED))): 28008 coloured pixels, 0 of another hue 
+  pass ledger.html, light: every coloured pixel has the hue of a role (choose({p:'S4'})): 12786 coloured pixels, 0 of another hue 
+  pass ledger.html, light: every coloured pixel has the hue of a role ((choose(null),grantOnly([]))): 11978 coloured pixels, 0 of another hue 
+  pass ledger.html, light: every coloured pixel has the hue of a role ((grantOnly(USED),look('front'))): 28008 coloured pixels, 0 of another hue 
+  pass ledger.html, dark: every coloured pixel has the hue of a role ((choose(null),grantOnly(USED))): 27953 coloured pixels, 0 of another hue 
+  pass ledger.html, dark: every coloured pixel has the hue of a role (choose({p:'S4'})): 12425 coloured pixels, 0 of another hue 
+  pass ledger.html, dark: every coloured pixel has the hue of a role ((choose(null),grantOnly([]))): 11127 coloured pixels, 0 of another hue 
+  pass ledger.html, dark: every coloured pixel has the hue of a role ((grantOnly(USED),look('front'))): 27953 coloured pixels, 0 of another hue 
   pass twins.html, light: every coloured pixel has the hue of a role (select('O1')): 4387 coloured pixels, 0 of another hue 
   pass twins.html, light: every coloured pixel has the hue of a role (select('O2')): 5361 coloured pixels, 0 of another hue 
   pass twins.html, light: every coloured pixel has the hue of a role (select('O3')): 5438 coloured pixels, 0 of another hue 
   pass twins.html, light: every coloured pixel has the hue of a role (select('O4')): 4387 coloured pixels, 0 of another hue 
-  pass twins.html, light: every coloured pixel has the hue of a role (choose(0)): 6505 coloured pixels, 0 of another hue 
+  pass twins.html, light: every coloured pixel has the hue of a role (choose(0)): 4545 coloured pixels, 0 of another hue 
   pass twins.html, dark: every coloured pixel has the hue of a role (select('O1')): 4402 coloured pixels, 0 of another hue 
   pass twins.html, dark: every coloured pixel has the hue of a role (select('O2')): 5377 coloured pixels, 0 of another hue 
   pass twins.html, dark: every coloured pixel has the hue of a role (select('O3')): 5455 coloured pixels, 0 of another hue 
   pass twins.html, dark: every coloured pixel has the hue of a role (select('O4')): 4402 coloured pixels, 0 of another hue 
-  pass twins.html, dark: every coloured pixel has the hue of a role (choose(0)): 7211 coloured pixels, 0 of another hue 
-  pass shares.html, light: every coloured pixel has the hue of a role (select('all')): 14475 coloured pixels, 42 of another hue [['#5a3e4a', 2], ['#9e5b23', 1]]
-  pass shares.html, light: every coloured pixel has the hue of a role (select('rounds')): 23876 coloured pixels, 0 of another hue 
-  pass shares.html, light: every coloured pixel has the hue of a role ((select('single'),document.querySelector('#mine').click())): 4767 coloured pixels, 3 of another hue [['#9e6029', 1], ['#9f5e26', 1]]
-  pass shares.html, light: every coloured pixel has the hue of a role ((S.set='edges',select('levels'),scrub(900))): 44991 coloured pixels, 98 of another hue [['#4e4b6f', 3], ['#98777c', 2]]
-  pass shares.html, light: every coloured pixel has the hue of a role (select('rule')): 48528 coloured pixels, 0 of another hue 
+  pass twins.html, dark: every coloured pixel has the hue of a role (choose(0)): 6934 coloured pixels, 0 of another hue 
+  pass shares.html, light: every coloured pixel has the hue of a role (select('all')): 14345 coloured pixels, 45 of another hue [['#a86128', 1], ['#c9a487', 1]]
+  pass shares.html, light: every coloured pixel has the hue of a role (select('rounds')): 22529 coloured pixels, 0 of another hue 
+  pass shares.html, light: every coloured pixel has the hue of a role ((select('single'),document.querySelector('#mine').click())): 4666 coloured pixels, 3 of another hue [['#caae94', 1], ['#9e612b', 1]]
+  pass shares.html, light: every coloured pixel has the hue of a role ((S.set='edges',select('levels'),scrub(900))): 43197 coloured pixels, 85 of another hue [['#4e4b6f', 3], ['#98777c', 2]]
+  pass shares.html, light: every coloured pixel has the hue of a role (select('rule')): 48121 coloured pixels, 0 of another hue 
   pass shares.html, light: every coloured pixel has the hue of a role (select('lot')): 44 coloured pixels, 0 of another hue 
-  pass shares.html, dark: every coloured pixel has the hue of a role (select('all')): 11189 coloured pixels, 43 of another hue [['#9b6a40', 1], ['#8b5e45', 1]]
-  pass shares.html, dark: every coloured pixel has the hue of a role (select('rounds')): 23799 coloured pixels, 0 of another hue 
-  pass shares.html, dark: every coloured pixel has the hue of a role ((select('single'),document.querySelector('#mine').click())): 5599 coloured pixels, 7 of another hue [['#4a3434', 3], ['#9c6b40', 1]]
-  pass shares.html, dark: every coloured pixel has the hue of a role ((S.set='edges',select('levels'),scrub(900))): 45526 coloured pixels, 110 of another hue [['#b8b3d5', 3], ['#6f7590', 3]]
-  pass shares.html, dark: every coloured pixel has the hue of a role (select('rule')): 48953 coloured pixels, 0 of another hue 
+  pass shares.html, dark: every coloured pixel has the hue of a role (select('all')): 10341 coloured pixels, 38 of another hue [['#ae784c', 1], ['#634631', 1]]
+  pass shares.html, dark: every coloured pixel has the hue of a role (select('rounds')): 22495 coloured pixels, 0 of another hue 
+  pass shares.html, dark: every coloured pixel has the hue of a role ((select('single'),document.querySelector('#mine').click())): 5493 coloured pixels, 7 of another hue [['#4a3434', 3], ['#57402b', 1]]
+  pass shares.html, dark: every coloured pixel has the hue of a role ((S.set='edges',select('levels'),scrub(900))): 43066 coloured pixels, 92 of another hue [['#b8b3d5', 3], ['#6f7590', 3]]
+  pass shares.html, dark: every coloured pixel has the hue of a role (select('rule')): 48523 coloured pixels, 0 of another hue 
   pass shares.html, dark: every coloured pixel has the hue of a role (select('lot')): 44 coloured pixels, 0 of another hue 
-  pass join.html, light: every coloured pixel has the hue of a role (reset()): 25849 coloured pixels, 135 of another hue [['#724c27', 3], ['#403b70', 2]]
-  pass join.html, light: every coloured pixel has the hue of a role ((reset(),pickSet(7))): 4043 coloured pixels, 33 of another hue [['#714558', 1], ['#b89983', 1]]
-  pass join.html, light: every coloured pixel has the hue of a role ((reset(),choose(0))): 356 coloured pixels, 0 of another hue 
-  pass join.html, dark: every coloured pixel has the hue of a role (reset()): 27393 coloured pixels, 205 of another hue [['#9e96be', 2], ['#cfb9e5', 2]]
-  pass join.html, dark: every coloured pixel has the hue of a role ((reset(),pickSet(7))): 4548 coloured pixels, 60 of another hue [['#d2aab3', 2], ['#2b1c0e', 1]]
+  pass join.html, light: every coloured pixel has the hue of a role (reset()): 22458 coloured pixels, 115 of another hue [['#503968', 2], ['#3f3d6f', 2]]
+  pass join.html, light: every coloured pixel has the hue of a role ((reset(),pickSet(7))): 3561 coloured pixels, 39 of another hue [['#704555', 1], ['#673b4d', 1]]
+  pass join.html, light: every coloured pixel has the hue of a role ((reset(),choose(0))): 363 coloured pixels, 0 of another hue 
+  pass join.html, dark: every coloured pixel has the hue of a role (reset()): 23843 coloured pixels, 204 of another hue [['#e6b5d0', 2], ['#9087ae', 1]]
+  pass join.html, dark: every coloured pixel has the hue of a role ((reset(),pickSet(7))): 4001 coloured pixels, 61 of another hue [['#466679', 2], ['#3e2d20', 1]]
   pass join.html, dark: every coloured pixel has the hue of a role ((reset(),choose(0))): 380 coloured pixels, 0 of another hue 
   pass lanes.html, light: every coloured pixel has the hue of a role (as opened): 0 coloured pixels, 0 of another hue 
   pass lanes.html, light: every coloured pixel has the hue of a role ((()=>{const L=ATLAS.lanes.lanes,i=L.findIndex(l=>l.id==='entropy');choose(idOf(i,L[i].pins.length-1),'two')})()): 0 coloured pixels, 0 of another hue 
@@ -586,30 +618,30 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass lanes.html, dark: every coloured pixel has the hue of a role (as opened): 0 coloured pixels, 0 of another hue 
   pass lanes.html, dark: every coloured pixel has the hue of a role ((()=>{const L=ATLAS.lanes.lanes,i=L.findIndex(l=>l.id==='entropy');choose(idOf(i,L[i].pins.length-1),'two')})()): 0 coloured pixels, 0 of another hue 
   pass lanes.html, dark: every coloured pixel has the hue of a role (openAgree()): 0 coloured pixels, 0 of another hue 
-  pass islands.html, light: every coloured pixel has the hue of a role (choose(-1)): 89206 coloured pixels, 1052 of another hue [['#794553', 10], ['#6d2f50', 9]]
-  pass islands.html, light: every coloured pixel has the hue of a role (choose(ATLAS.records.findIndex((r)=>r.id==='R31-30'))): 70098 coloured pixels, 1527 of another hue [['#797d46', 7], ['#6d2f50', 6]]
-  pass islands.html, dark: every coloured pixel has the hue of a role (choose(-1)): 87531 coloured pixels, 1173 of another hue [['#afadde', 12], ['#a9a2d0', 9]]
-  pass islands.html, dark: every coloured pixel has the hue of a role (choose(ATLAS.records.findIndex((r)=>r.id==='R31-30'))): 67931 coloured pixels, 1512 of another hue [['#a2aad2', 6], ['#999bc8', 6]]
+  pass islands.html, light: every coloured pixel has the hue of a role (choose(-1)): 89001 coloured pixels, 1023 of another hue [['#3f3a74', 8], ['#7d3443', 8]]
+  pass islands.html, light: every coloured pixel has the hue of a role (choose(ATLAS.records.findIndex((r)=>r.id==='R31-30'))): 63935 coloured pixels, 1497 of another hue [['#3f2759', 9], ['#633537', 8]]
+  pass islands.html, dark: every coloured pixel has the hue of a role (choose(-1)): 87439 coloured pixels, 1142 of another hue [['#a9a2d0', 11], ['#a2aad2', 9]]
+  pass islands.html, dark: every coloured pixel has the hue of a role (choose(ATLAS.records.findIndex((r)=>r.id==='R31-30'))): 61908 coloured pixels, 1493 of another hue [['#a18fb5', 8], ['#8f6b6c', 8]]
   pass corrections.html, light: every coloured pixel has the hue of a role (choose(null)): 0 coloured pixels, 0 of another hue 
   pass corrections.html, light: every coloured pixel has the hue of a role (choose(S.doc.lines.filter((l)=>l.v.length>4)[0])): 0 coloured pixels, 0 of another hue 
   pass corrections.html, dark: every coloured pixel has the hue of a role (choose(null)): 0 coloured pixels, 0 of another hue 
   pass corrections.html, dark: every coloured pixel has the hue of a role (choose(S.doc.lines.filter((l)=>l.v.length>4)[0])): 0 coloured pixels, 0 of another hue 
-  pass algebra.html, light: every coloured pixel has the hue of a role (select('cover')): 1721 coloured pixels, 0 of another hue 
-  pass algebra.html, light: every coloured pixel has the hue of a role (select('cross')): 2286 coloured pixels, 0 of another hue 
-  pass algebra.html, light: every coloured pixel has the hue of a role (select('turns')): 3658 coloured pixels, 0 of another hue 
-  pass algebra.html, light: every coloured pixel has the hue of a role (select('band')): 8335 coloured pixels, 0 of another hue 
-  pass algebra.html, light: every coloured pixel has the hue of a role (select('ring')): 11703 coloured pixels, 0 of another hue 
-  pass algebra.html, light: every coloured pixel has the hue of a role (select('charts')): 2575 coloured pixels, 0 of another hue 
-  pass algebra.html, light: every coloured pixel has the hue of a role (select('lap')): 1446 coloured pixels, 0 of another hue 
-  pass algebra.html, light: every coloured pixel has the hue of a role (select('apart')): 3343 coloured pixels, 0 of another hue 
-  pass algebra.html, dark: every coloured pixel has the hue of a role (select('cover')): 1752 coloured pixels, 0 of another hue 
-  pass algebra.html, dark: every coloured pixel has the hue of a role (select('cross')): 2290 coloured pixels, 0 of another hue 
-  pass algebra.html, dark: every coloured pixel has the hue of a role (select('turns')): 3669 coloured pixels, 0 of another hue 
-  pass algebra.html, dark: every coloured pixel has the hue of a role (select('band')): 8385 coloured pixels, 0 of another hue 
-  pass algebra.html, dark: every coloured pixel has the hue of a role (select('ring')): 11754 coloured pixels, 0 of another hue 
-  pass algebra.html, dark: every coloured pixel has the hue of a role (select('charts')): 2610 coloured pixels, 0 of another hue 
-  pass algebra.html, dark: every coloured pixel has the hue of a role (select('lap')): 1454 coloured pixels, 0 of another hue 
-  pass algebra.html, dark: every coloured pixel has the hue of a role (select('apart')): 3385 coloured pixels, 0 of another hue 
+  pass algebra.html, light: every coloured pixel has the hue of a role (select('cover')): 2567 coloured pixels, 0 of another hue 
+  pass algebra.html, light: every coloured pixel has the hue of a role (select('cross')): 3049 coloured pixels, 0 of another hue 
+  pass algebra.html, light: every coloured pixel has the hue of a role (select('turns')): 3817 coloured pixels, 0 of another hue 
+  pass algebra.html, light: every coloured pixel has the hue of a role (select('band')): 7379 coloured pixels, 0 of another hue 
+  pass algebra.html, light: every coloured pixel has the hue of a role (select('ring')): 9423 coloured pixels, 0 of another hue 
+  pass algebra.html, light: every coloured pixel has the hue of a role (select('charts')): 3089 coloured pixels, 0 of another hue 
+  pass algebra.html, light: every coloured pixel has the hue of a role (select('lap')): 1301 coloured pixels, 0 of another hue 
+  pass algebra.html, light: every coloured pixel has the hue of a role (select('apart')): 2739 coloured pixels, 0 of another hue 
+  pass algebra.html, dark: every coloured pixel has the hue of a role (select('cover')): 2576 coloured pixels, 0 of another hue 
+  pass algebra.html, dark: every coloured pixel has the hue of a role (select('cross')): 3043 coloured pixels, 0 of another hue 
+  pass algebra.html, dark: every coloured pixel has the hue of a role (select('turns')): 3801 coloured pixels, 0 of another hue 
+  pass algebra.html, dark: every coloured pixel has the hue of a role (select('band')): 7424 coloured pixels, 0 of another hue 
+  pass algebra.html, dark: every coloured pixel has the hue of a role (select('ring')): 9601 coloured pixels, 0 of another hue 
+  pass algebra.html, dark: every coloured pixel has the hue of a role (select('charts')): 3110 coloured pixels, 0 of another hue 
+  pass algebra.html, dark: every coloured pixel has the hue of a role (select('lap')): 1313 coloured pixels, 0 of another hue 
+  pass algebra.html, dark: every coloured pixel has the hue of a role (select('apart')): 2797 coloured pixels, 0 of another hue 
   pass claims: nothing invented. Shuffled rows give the same picture
   pass claims: nothing hidden. Every single change of a fact changes exactly its own mark: 453 changes tried
   pass claims: all 18 glyphs of role and recheck differ by shape alone, in one ink: least difference 16% of the ink (derived part, derived full)
@@ -654,13 +686,14 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass algebra, the flat map: a click chooses the case
   pass lanes: lanes in the table, in the list and as threads: [51, 51, 51]
   pass lanes: filled cells and bare lists in the table: [1852, 260]
+  pass lanes: one post for each lane that lies in the past of the chosen commit: 34
   pass lanes: beads in 3D, one for each pinned commit: 209
-  pass lanes: dark threads and lines of the chosen commit in 3D: [51, 50]
-  pass lanes: two chosen commits in 3D, filled and outlined threads: [51, 49]
+  pass lanes: dark threads and lines of the chosen commit in 3D: [34, 16]
+  pass lanes: two chosen commits in 3D, filled and outlined threads: [34, 49]
   pass lanes: nothing hidden. Every single change of a fact changes exactly its own cell: 90 changes tried
   pass lanes: the page counts each past right, and says of two commits what the sets say: 209 pasts; 400 pairs of commits: {'had': 283, 'earlier': 92, 'same': 23, 'shared': 2}
   pass lanes: agreements in the panel: [33, '33 agreements, none independent']
-  pass lanes: drawing budget: 23 draw calls, 416510 triangles
+  pass lanes: drawing budget: 23 draw calls, 416446 triangles
   pass lanes: pointing at a bead finds its lane: 3 of 3
   pass lanes, keyboard: Arrow keys read out a cell of the table: finster ten words reading report-parity. Nothing on record: finster ten words neither names report-parity nor had it through others.
   pass lanes, keyboard: Enter opens the places of that cell: finster ten words reading report-parity
@@ -688,16 +721,17 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass ledger: every premise opens its words, its status or its sentence, and its place: [['W', True], ['I', True], ['P1', True], ['P2', True], ['S0', True], ['S1', True], ['S2', True], ['S3', True], ['S4', True], ['S5', True], ['S6', True], ['S7', True], ['S8', True], ['S9', True], ['S10', True], ['S11', True], ['S12', True], ['S13', True], ['S14', True], ['S15', True], ['S16', True], ['S17', True], ['S18', True], ['T', True], ['D', True], ['B', True], ['C', True], ['L', True], ['M', True]]
   pass ledger: every result opens its sentences with their places, its premises and its logs: [['static', True, 0], ['space', True, 0], ['algebra', True, 0], ['rigid', True, 1], ['reads', True, 2], ['enlist', True, 4], ['tie', True, 4], ['all', True, 5], ['step', True, 5], ['only', True, 5], ['fixed', True, 7], ['repeat', True, 7], ['machine', True, 8], ['third', True, 9], ['equal', True, 9], ['loop', True, 10], ['never', True, 10], ['speed', True, 10]]
   pass ledger: the numbers in the first sentence: The deep pass keeps a ledger of every premise that it uses. 3 of its 18 main results stand on the register alone. The others stand on 1 to 10 premises that were
+  pass ledger: a cut through the ball of each result that was computed for a list of cases, in 3D: 5
   pass ledger: dashes under a ball are grey exactly for what stands on the register alone: ['space', 'algebra']
-  pass ledger: no name of a result is cut by the edge, from either direction, also in a low and in a narrow picture: 128, 157, 7, 25, 38, 53 pixels to the edge
+  pass ledger: no name of a result is cut by the edge, from either direction, also in a low and in a narrow picture: 111, 139, 6, 23, 11, 26 pixels to the edge
   pass ledger: the number at the end of each row and under each column: [[13, 11, 7, 9, 10, 6, 7, 5, 4, 6, 1, 3, 1, 1, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1], [0, 0, 0, 1, 2, 4, 4, 5, 5, 5, 7, 7, 8, 9, 9, 10, 10, 10]]
   pass ledger: rows of the two tables: [18, 29]
   pass ledger: pointing at a glyph, a cage or a stone finds it: 32 of 32
-  pass ledger: drawing budget: 25 draw calls, 202358 triangles
+  pass ledger: drawing budget: 26 draw calls, 203174 triangles
   pass ledger, keyboard: Space on a box refuses the premise: 14 of 18 results stand. 
   pass ledger, keyboard: 1 grants everything again: 18 of 18 results stand. 
   pass ledger, keyboard: 3 grants nothing: 3 of 18 results stand. 
-  pass ledger, keyboard: Enter on a result opens its record: Nothing static forces a step
+  pass ledger, keyboard: Enter on a result opens its record: The table alone does not speak of steps
   pass ledger, keyboard: Escape closes it: false
   pass ledger, keyboard: F shows the front: Front
   pass worlds: on the page, small pictures and groups: [202, 8]
@@ -785,7 +819,7 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass islands: columns, and quotes in the list of lanes: [4494, 46]
   pass islands: pairs in nearly the same words without a record of reading: 9
   pass islands: every column is drawn as high as its number, each in a place of its own: 14640 cells, largest difference 1.9e-06
-  pass islands: columns by colour: {'0': 2374, '1': 667, '2': 388, '3': 367, '4': 232, '5': 466, 'ground': 10146}
+  pass islands: columns by colour: {'0': 2332, '1': 667, '10': 42, '2': 388, '3': 367, '4': 232, '5': 466, 'ground': 10146}
   pass islands: the pieces of land that are drawn are the groups that the panel counts, and the sheet stands at the level: [[0.15, 5], [0.2, 176], [0.25, 327], [0.35, 248], [0.5, 138], [0.8, 61]]
   pass islands: the claims that each quote backs: {'M-71': ['S-lift'], 'M-72': ['S-ref'], 'M-69': ['H-disc', 'S-amb'], 'M-80': ['P2-dim', 'S-lin'], 'M-81': ['S-c09'], 'R16-21': ['S-iss'], 'R16-68': ['S-chart'], 'R17-04': ['S-proc'], 'R18-48': ['S-prob'], 'R18-49': ['R10-comp', 'S-prob'], 'R17-28': ['S-prog'], 'M-73': ['P1-blind'], 'M-78': ['P2-kernel'], 'M-70': ['silent'], 'M-82': ['C09-blind'], 'R18-47': ['R9-pair'], 'R17-46': ['R6-sign'], 'R17-26': ['R3-force'], 'R18-01': ['R1-adv'], 'R18-02': ['R1-tenth'], 'R18-23': ['R1-tenth'], 'R18-33': ['R2-repl'], 'R16-12': ['R4-subst'], 'R18-38': ['R11-id'], 'R17-01': ['R5-conv'], 'R17-05': ['R5-any'], 'R17-42': ['R6-hist'], 'R24-36': ['Q-join'], 'R25-14': ['Q-join'], 'R24-38': ['Q-join'], 'R25-35': ['Q-join'], 'R21-07': ['D-fixture'], 'R23-53': ['D-fixture'], 'R23-12': ['D-fixture'], 'R25-06': ['D-fixture'], 'R22-32': ['D-order'], 'R22-33': ['D-order'], 'R26-99': ['D-oddring'], 'R24-33': ['D-oddring'], 'R35-31': ['D-oddring'], 'R23-51': ['D-rank1'], 'R24-46': ['D-rank1'], 'R21-12': ['D-least'], 'R23-41': ['D-least'], 'R23-42': ['D-least'], 'R26-13': ['D-least'], 'R23-24': ['D-least'], 'R23-45': ['D-least'], 'R24-49': ['D-charge'], 'R25-10': ['D-charge'], 'R21-23': ['D-shift'], 'R21-24': ['D-shift'], 'R22-15': ['D-excl'], 'R25-02': ['D-stop'], 'R26-05': ['D-stop'], 'R26-07': ['D-exp'], 'R21-30': ['D-exp'], 'R24-37': ['D-exp'], 'R25-05': ['D-indep'], 'R22-14': ['D-clash'], 'R20-32': ['D-nobound'], 'R20-31': ['D-nobound'], 'R31-30': ['L-batteryK'], 'M-102': ['L-batteryK'], 'R31-32': ['L-batteryK'], 'R31-33': ['L-batteryK'], 'R29-31': ['L-batteryK'], 'R30-08': ['L-signevent'], 'R31-12': ['L-signevent'], 'R30-19': ['L-covar'], 'R28-14': ['L-tables'], 'R28-15': ['L-tables'], 'R27-03': ['L-issue'], 'R27-33': ['L-issue'], 'R29-14': ['L-nooccur'], 'R30-32': ['L-nocomp'], 'R28-06': ['L-nocomp'], 'R32-08': ['MD-memory'], 'R32-05': ['MD-memory'], 'R34-16': ['MD-waiting'], 'R34-08': ['MD-choice'], 'R34-09': ['MD-choice'], 'R34-23': ['MD-choice'], 'R35-09': ['MD-transcript'], 'R35-30': ['MD-arity'], 'R35-20': ['MD-parity'], 'R35-21': ['MD-parity'], 'M-106': ['MD-parity'], 'R36-03': ['AF-hall'], 'R36-04': ['AF-hall'], 'R36-05': ['AF-hall'], 'R36-08': ['AF-hall'], 'R36-13': ['AF-signrec'], 'R37-29': ['AF-keptrec'], 'R38-14': ['AF-address'], 'R38-22': ['AF-address'], 'R39-09': ['AF-kept15'], 'R39-34': ['AF-kept15'], 'R39-07': ['AF-kept15'], 'R45-18': ['EV-progress'], 'R45-10': ['EV-progress'], 'R45-02': ['EV-continuity'], 'R45-06': ['EV-continuity'], 'R41-08': ['EV-attach'], 'R41-15': ['EV-attach'], 'R42-12': ['EV-balance'], 'R42-14': ['EV-balance'], 'R42-10': ['EV-balance'], 'R44-20': ['EV-adds'], 'R44-21': ['EV-adds'], 'R44-35': ['EV-adds'], 'R43-27': ['EV-clash'], 'R41-17': ['EV-clash'], 'R47-15': ['LT-progress'], 'R47-17': ['LT-progress'], 'R47-02': ['LT-occupant'], 'R47-04': ['LT-occupant'], 'R47-07': ['LT-occupant'], 'R47-10': ['LT-occupant'], 'R50-26': ['LT-budget'], 'R50-27': ['LT-budget'], 'R50-32': ['LT-budget'], 'R50-33': ['LT-budget'], 'R46-04': ['LT-newprim'], 'R46-05': ['LT-newprim'], 'R46-38': ['LT-newprim'], 'R49-15': ['LT-pinned'], 'R49-20': ['LT-pinned'], 'R49-21': ['LT-pinned'], 'R53-02': ['NT-caught'], 'R53-04': ['NT-caught'], 'R53-08': ['NT-caught'], 'R52-02': ['NT-midnight'], 'R52-03': ['NT-midnight'], 'R52-05': ['NT-midnight'], 'R53-13': ['NT-midnight'], 'R57-50': ['NT-fair'], 'R57-51': ['NT-fair'], 'R57-52': ['NT-fair'], 'R57-53': ['NT-fair'], 'R57-54': ['NT-fair'], 'R61-23': ['NT-passage'], 'R61-26': ['NT-passage'], 'R61-28': ['NT-passage'], 'R61-40': ['NT-passage'], 'R61-43': ['NT-passage'], 'R55-38': ['NT-trit'], 'R55-44': ['NT-trit'], 'R55-45': ['NT-trit'], 'R52-21': ['NT-literal'], 'R61-84': ['NT-literal'], 'R61-85': ['NT-literal'], 'R58-37': ['NT-balance'], 'R58-38': ['NT-balance'], 'R58-39': ['NT-balance'], 'R69-52': ['J2-select'], 'R69-60': ['J2-select'], 'R69-64': ['J2-select'], 'R68-48': ['J2-select'], 'R68-50': ['J2-select'], 'R63-02': ['J2-forced'], 'R63-03': ['J2-forced'], 'R64-14': ['J2-forced'], 'R65-03': ['J2-attach'], 'R65-09': ['J2-attach'], 'R65-12': ['J2-attach'], 'R73-51': ['J2-attach'], 'R63-38': ['J2-pauli'], 'R64-19': ['J2-pauli'], 'R64-31': ['J2-univ'], 'R64-32': ['J2-univ'], 'R64-33': ['J2-univ'], 'R64-35': ['J2-univ'], 'R73-05': ['J2-descent'], 'R73-07': ['J2-descent'], 'R73-12': ['J2-descent'], 'R69-12': ['J2-descent'], 'R70-17': ['J2-demand'], 'R70-18': ['J2-demand'], 'R70-21': ['J2-demand'], 'R71-08': ['J2-demand'], 'R71-09': ['J2-demand'], 'R69-14': ['J2-demand'], 'R69-17': ['J2-demand']}
   pass islands: a quote shows the claims that it backs, and says that its colour is the label of an AI reader: 21 quotes opened
@@ -796,19 +830,24 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass islands, keyboard: and back to the lowest level: At this level 1 group of two or more hold 4,492 quotes. The 
   pass islands, keyboard: Enter on a group opens one of its quotes: 67
   pass corrections: documents, passages, editions and changes of STATE, findings, withdrawn entries: [37, 150, 50, 162, 1380, 16]
+  pass corrections: the numbers in the first sentence: faults apart from what was found right, and changes of numbers apart from changes of words: The deep pass corrects itself. 53 audits found 1,318 faults and gaps, and 62 times that something is right. In 37 documents the words of a passage changed 1,453 times, and only its numbers 53 times. 476 passages were taken out. Old and new text stand here side
+  pass corrections: changes of numbers only, in STATE: 28
+  pass corrections: what the texts say about each fault that an audit called high: {'unknown': 111, 'named': 52, 'changed': 52}
   pass corrections: in every document each layer is crossed by as many bricks as its edition has passages: 310 layers
   pass corrections: every brick is as wide as it has words and as high as it lived: 7810 bricks and plates
   pass corrections: solid are exactly the plates and the passages that were taken out
   pass corrections: every difference, put together again, is the old and the new text: 1506 differences
-  pass corrections, keyboard: the slider reaches both ends, and Enter opens a passage: edition 1 of 50, com; edition 50 of 50, co; 31 editions, 35 parts that went
+  pass corrections, keyboard: the slider reaches both ends, and Enter opens a passage: edition 1 of 50, com; edition 50 of 50, co; 14 editions, 28 parts that went
   pass home: says at the top that agents wrote it, that no human expert has reviewed it, and that it makes no claim about physics
   pass home: quotes F1, F2 and the verdict
-  pass home: the same number of claims in all three places: ['93', '93', '93']
+  pass home: the same number of claims in both places: ['93', '93']
+  pass home: every ball and every cage of the picture of the verdict is a link that says its claim and its role, at the place where the camera saw it: 13 links
+  pass home: the names on the parts of the slab, and on the open question: ['O1 Progressnot fixed', 'O2 Source identitynot fixed', 'O3 Signed referencenot fixed', 'O4 Measurenot fixed', 'Open: do the least supplies join into one contract?']
   pass home: each badge in words, with no more checking than the countermodels that carry the answer have: 2 countermodels. 1 of them rechecked by the deep pass, an AI agent: Lean, Happen.lean.; 3 countermodels. Written proofs, reported. None rechecked.; 2 countermodels. Written proofs, reported. None rechecked.; 2 countermodels. Written proofs, reported. None rechecked.
   pass home: the numbers under the cards are those of the pages: {'papers': '24 claims with their sources, five exact exhibits', 'worlds': 'All 202 worlds, five families, exact numbers', 'join': 'Forty trials, each with its record', 'ledger': 'Eighteen results, every premise in the words of the ledger'}
-  pass home: every view has its marks in the key: ['algebra', 'claims', 'corrections', 'islands', 'join', 'lanes', 'ledger', 'papers', 'results', 'shares', 'twins', 'worlds']
+  pass home: every view has its marks in the key: ['algebra', 'claims', 'corrections', 'home', 'islands', 'join', 'lanes', 'ledger', 'papers', 'results', 'shares', 'twins', 'worlds']
   pass home: every open problem with its question, what is known, and its links: 8
-  pass home: the numbers of the cards for the two papers: [22, 16, 12, 17, 28, 0, 14, 11, 7, 11, 29, 0]
+  pass home: the numbers of the cards for the two papers: [22, 16, 4, 8, 17, 28, 0, 14, 11, 0, 7, 11, 29, 0]
   pass home page: every card has a picture in light and in dark, each 1680 by 720, cut from the stage itself: worlds, twins, claims, join, ledger, shares, lanes, algebra, islands, corrections, papers
   pass claims: the panel of a claim leads to its solid objects: [['S-lift', ['cover', 'band', 'charts', 'lap', 'apart']], ['S-acc', ['cover', 'band', 'charts', 'apart']], ['S-ref', ['cover', 'ring', 'lap', 'apart']], ['S-amb', ['cross']], ['H-disc', ['cross']], ['P1-cover', ['cover', 'band']], ['P1-blind', ['cover']], ['P1-read', ['cover']], ['P2-kernel', ['band', 'charts']], ['P2-graded', ['apart']], ['P2-dim', ['apart']], ['silent', ['cross']], ['D-fixture', ['cross', 'lap']], ['D-oddring', ['ring']], ['D-rank1', ['cross']], ['D-charge', ['turns']], ['L-batteryK', ['cover', 'lap']]]
   pass claims: each line of the kind "agrees" says whether its two sides are independent: [('D-least', 'Q-join', True), ('D-charge', 'Q', True), ('D-shift', 'Q', True), ('D-excl', 'Q', True), ('D-stop', 'O1-happen', True), ('D-stop', 'Q', True), ('D-exp', 'Q', True), ('D-indep', 'Q-join', True), ('D-clash', 'Q-join', True), ('L-signevent', 'Q', True), ('L-issue', 'Q', True), ('L-nooccur', 'Q', True), ('L-nocomp', 'Q-join', True), ('MD-waiting', 'Q', True), ('MD-choice', 'O1-happen', True), ('MD-transcript', 'R4-subst', True), ('AF-hall', 'O1-happen', True), ('AF-keptrec', 'Q-join', True), ('AF-kept15', 'P1-read', True), ('EV-progress', 'O1-happen', True), ('EV-continuity', 'R4-subst', True), ('EV-balance', 'Q', True), ('EV-adds', 'Q-join', True), ('EV-clash', 'Q-join', True), ('LT-occupant', 'R4-subst', True), ('NT-caught', 'O1-happen', True), ('NT-midnight', 'O1-happen', True), ('NT-passage', 'R4-subst', True), ('J2-select', 'O1-happen', True), ('J2-forced', 'NT-midnight', True), ('J2-attach', 'R4-subst', True), ('J2-descent', 'L-batteryK', True), ('J2-demand', 'LT-pinned', True)]
@@ -825,7 +864,7 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass claims in 3D: from far away the glyphs speak and no card shows words; from near every card does, and no word is under 7 pixels: {'angle': [0, 0], 'front': [0, 0], 'side': [0, 0], 'top': [0, 0], 'near': [91, 7.319999999999999]}
   pass claims: drawing budget: 41 draw calls (at most 90), 538264 triangles (at most 900,000)
   pass claims: no label of a card is cut: 93 cards
-  pass claims: the page opens on the plate alone, no word is under 11 pixels, and a key is in sight: {'mode': '2d', 'least': 11.192533053071587, 'key': 12, 'cut': []}
+  pass claims: the page opens on the plate alone, no word is under 11 pixels, and a key is in sight: {'mode': '2d', 'least': 11.199999859682098, 'key': 12, 'cut': []}
   pass claims: what falls when a premise is withdrawn: ['P1-blind', 'P1-cover', 'P1-read', 'P2-dim', 'P2-graded', 'P2-kernel']
   pass claims: the withdrawn premise and what falls are crossed out, in grey or black and not in a role colour: ['rgb(22, 22, 22)', 'rgb(112, 112, 112)']
   pass claims: the panel shows the exact quote of each record: R18-01
@@ -841,10 +880,10 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass claims, keyboard: Enter in search opens the claim: The stopped world, restated with no axioms
 
 6. Privacy and scope
-  pass no e-mail address, home path, scratch path, machine name or key in any text file: 184 files
+  pass no e-mail address, home path, scratch path, machine name or key in any text file: 186 files
   pass no record quotes the protected lines of founder-message-locators.jsonl
   pass nothing outside visual-atlas is changed
-  pass no file over 50 MB: atlas total 58.4 MB in 275 files
+  pass no file over 50 MB: atlas total 61.9 MB in 280 files
 
 7. Would these checks notice damage? One fault planted at a time in a copy of the data (tools/selftest.py)
   pass an undamaged copy: passes
@@ -889,6 +928,9 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   caught a world whose shares swing is said to even out: FAIL worlds: what the shares do, from the exact numbers of rounds nine and thirteen: page or data has [0], sou
   caught a world is said to even out if all pairs act in every round, and it swings: FAIL worlds: what they do if all pairs act in every round, from the same rounds: page or data has [2], source 
   caught a world is missing on the poster: FAIL worlds.svg: every world once, in the order of its number, with its things and pairs: page or data has [['
+  caught a result that was computed for a list of cases is shown as proved for all: FAIL ledger.svg: a cut through the ball of each result that was computed for a list of cases, on its tower and
+  caught the picture of the verdict hides that the record names no support: FAIL the CAD files were made from the present geometry
+  caught a name on the picture of the verdict stands at another ball: FAIL the page knows where the camera of the picture of the verdict saw each claim: page or data has {'C09-blin
   caught a premise is taken from under a result: FAIL ledger: results whose sentences name other premises than the tower has: page or data has [['step', ['P2']
   caught a premise is given other words than the ledger has: FAIL ledger: the premises with a sign, their words and their status, as the two tables of PREMISE-LEDGER.md ha
   caught a premise that is withdrawn is shown as one that is only not needed: FAIL ledger: which premises are used, not needed here, or withdrawn: page or data has {'W': 'used', 'I': 'used
@@ -937,6 +979,6 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   caught a finding that no text names is shown as named: FAIL corrections: a finding counts as named exactly if a passage holds its number: 551 of 1380
   caught a probability in a Bell table is changed: FAIL the 24 states, the special points of the tetrahedron and the Bell tables come out the same again, in exac
   caught a claim vanishes from the print plate: FAIL claims.svg: claims drawn: page or data has 92, source has 93
-  pass every planted fault is caught: PASS self-test: 89 planted faults, 89 caught
+  pass every planted fault is caught: PASS self-test: 92 planted faults, 92 caught
 
-PASS 792 checks, 0 failed
+PASS 829 checks, 0 failed

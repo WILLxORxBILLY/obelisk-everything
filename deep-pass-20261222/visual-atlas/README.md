@@ -32,11 +32,11 @@ Billy, 1 January 2027: "ALL COLORS AND REPRESENTATIONS MUST HAVE MATHEMATICAL OR
 | `twins.html` | Twin worlds. For each of the four obligations, two models that keep the same rules, with the same face and a different inside, and what it takes to tell them apart |
 | `shares.html` | What the order of acts does to the shares. Acts in five supplied orders, as lines in a tetrahedron, and 1,000 simulated runs. Ask for shares of your own |
 | `join.html` | The join. Does one contract supply all four obligations? That is open. Every trial on record is one strand between the obligations it joins: whole if the supplies fit, broken if they do not. The middle is empty |
-| `lanes.html` | Who read whom before writing. Every lane is a thread, and a table holds the same facts. Choose a commit and see its past. Choose two and see what they share |
+| `lanes.html` | Whose work lay in whose past. A lane is a line of work by AI sessions. A table, and every lane as a thread in 3D. Choose a commit and see its past. Choose two and see what they share |
 | `islands.html` | Which quotes are alike. All quotes of all readers as a landscape of columns. Raise the level, and groups stay that say nearly the same. Open one and see who had read whom |
 | `corrections.html` | What was corrected. Every document of the deep pass through all its editions, as a block. Open a passage to see its old and its new words, and the finding of the audit that asked for the change |
 | `algebra.html` | Eight objects you can work by hand: the cover, the sixteen ways two contacts can meet, the quarter turns, the half twist, the odd ring, all 15,625 sign charts on four marks, the real lap 7, 39, 103, 71, and the cube of contacts that share no mark |
-| `models/` | The same eight objects as GLB, STEP and STL, and the five families of meanings in the cube of places |
+| `models/` | The same eight objects as GLB, STEP and STL, the five families of meanings in the cube of places, and the verdict as one object |
 | `plates/` | Print sheets as SVG and PDF, with a key and a title block |
 
 More views are planned in `ROADMAP.md`. Changes are in `CHANGELOG.md`.
@@ -49,12 +49,12 @@ More views are planned in `ROADMAP.md`. Changes are in `CHANGELOG.md`.
 - **Supplied premises are hollow and dashed.** Nothing forces them, and nobody adopted them.
 - **Lines** show how tight a tie is by how much of the line is drawn. A mark at one end means that the relation has a direction.
 - **A triangle with a number** marks a claim that later editions changed. Its panel shows the old text beside the new, and the audit findings that name it.
-- **Reading rounds are collection metadata.** There is no clock in Obelisk, and no view draws time as part of the theory.
+- **Batches are collection metadata.** A batch is what the deep pass collected and read together. There is no clock in Obelisk, and no view draws time as part of the theory.
 
 **Twins**
 - **The face of a box is what can be read.** It is computed from the world behind it. Both faces come out the same, down to the pixel.
 - **The inside is the fact that the face does not show.** In the turned view the face comes off the box.
-- **A dashed amber frame is an addition.** It is supplied. A reading makes the faces differ. A rule rules worlds out.
+- **A dashed amber frame is an addition.** It is supplied. An observation makes the faces differ. A rule rules worlds out.
 
 **Shares**
 - **A point in a tetrahedron is four shares.** Each corner means that all things give one answer. The map is linear, so a mix of shares is the same mix of places.
@@ -96,6 +96,7 @@ It was built and checked with Python 3.13, Node 22 with Playwright and its Chrom
 - `tools/corrections.py` follows every passage of every document through the git history, and collects the findings of all audits. Without that history it leaves its data file as it is.
 - `tools/scan_lanes.py GIT_DIR` reads the lanes' own git history and writes two tables, `data/lanes-commits.tsv` and `data/lanes-reading.tsv`. It needs a clone that holds the lanes' branches, and it runs only when the pin list changes. `tools/build_lanes.py` computes the rest from the two tables.
 - `tools/lanes_notes.json` says which session writes for which lane, and holds an agent's reading of each place where a lane names a file but no commit.
+- `tools/verdict.py` builds the first picture of the home page from the claim graph: what carries the verdict, and what the graph leaves without support.
 - `tools/algebra.py` computes the eight objects exactly, with integers, and writes one geometry file. `tools/algebra_notes.json` holds their texts, conditions and sources.
 - `tools/palette.py --write` computes the colours from the contract and writes them into the style sheet.
 - `tools/kit/` is the source of the 3D kit. `tools/kit/build.sh NODE_DIR` bundles it with three.js into `assets/kit.js`.
@@ -103,8 +104,8 @@ It was built and checked with Python 3.13, Node 22 with Playwright and its Chrom
 
 Two steps need extra Python packages (`tools/requirements.txt`) and run only when the geometry changes:
 ```
-python tools/models.py                                             # CAD files, 4 seconds
-python tools/render_cycles.py stills algebra light 56 1680         # path-traced picture, about a minute; the same with dark
+python tools/models.py                                             # CAD files, 6 seconds
+python tools/render_cycles.py stills algebra light 56 1680         # path-traced picture, about a minute; the same with dark, and with verdict and families
 ```
 The checks fail if a CAD file, a plate or a picture is older than what it was made from.
 

@@ -84,7 +84,7 @@ def main():
             if 'PASS' not in last or 'FAIL' in last:
                 raise SystemExit('%s.log does not end with PASS' % c)
             logs.append([c, last[:400]])
-        res.append(dict(id=r['id'], role=r['role'], name=r['name'], say=r['say'], needs=sorted(r['needs'], key=order.index), half=r.get('half', {}), quotes=quotes, check=logs, world=r.get('world', []), second=r.get('second', '')))
+        res.append(dict(id=r['id'], role=r['role'], name=r['name'], say=r['say'], needs=sorted(r['needs'], key=order.index), half=r.get('half', {}), quotes=quotes, check=logs, world=r.get('world', []), second=r.get('second', ''), range=r['range']))
     res.sort(key=lambda r: len(r['needs']))                                 # fewest first; equal ones stay in the order of the notes
     used = {i for r in res for i in r['needs']}
     # every row of the chain in STATE.md is drawn: as a result, or as the premise that it names

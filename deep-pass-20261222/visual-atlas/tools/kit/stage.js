@@ -60,14 +60,17 @@ export class Rig {
     const P = [];
     for (let i = 0; i < 8; i++) P.push(new V3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z));
     const fov = THREE.MathUtils.lerp(0.6, 32, d.persp), t = Math.tan(THREE.MathUtils.degToRad(fov / 2));
+    /* a band at the foot of the picture stays free: there stands the hint on how to move, and no label may lie under it. A page can ask for a band at the top too */
+    const part = (px) => Math.min(0.2, (px || 0) / Math.max(1, this.stage.h || 1)), foot = part(this.stage.foot), roof = part(this.stage.roof);
     let span = box.getSize(new V3()).length();
     for (let k = 0; k < 14; k++) {
       const dist = span / (2 * t);
       let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
       for (const p of P) { const q = p.clone().sub(c), z = Math.max(dist * 0.05, dist - q.dot(a.back)), x = q.dot(a.right) / (z * t), y = q.dot(a.up) / (z * t); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
       c.addScaledVector(a.right, ((x0 + x1) / 2) * span * 0.5).addScaledVector(a.up, ((y0 + y1) / 2) * span * 0.5);
-      span *= Math.max((x1 - x0) / 2 / asp, (y1 - y0) / 2) * (pad || 1.05);
+      span *= Math.max((x1 - x0) / 2 / asp, (y1 - y0) / 2 / (1 - foot - roof)) * (pad || 1.05);
     }
+    c.addScaledVector(a.up, (roof - foot) * span * 0.5);
     return { ...d, span, x: c.x, y: c.y, z: c.z };
   }
   step(dt) {
@@ -163,6 +166,8 @@ export class Stage {
     this.radius = 0;
     this.ticks = [];
     this.before = [];
+    this.texts = [];
+    (window.atlasStages = window.atlasStages || []).push(this);
     this.w = this.h = 1;
     this.rig = new Rig(this);
     this.camera = this.rig.cam;
@@ -182,6 +187,13 @@ export class Stage {
     this.canvas.addEventListener('webglcontextrestored', () => { this.lost = false; this.theme(this.dark, this._bgHex); this.invalidate(); });
     this.resize();
   }
+  /* for the tests: the labels that lie under the hint, and those that the edge of the picture cuts */
+  hidden() {
+    const e = this.host.querySelector('.hint'), R = this.canvas.getBoundingClientRect(), q = e && e.offsetHeight ? e.getBoundingClientRect() : null, L = this.texts.flatMap((t) => t.boxes());
+    return { under: q ? L.filter((b) => b[2] > q.left - R.left + 1 && b[0] < q.right - R.left - 1 && b[3] > q.top - R.top + 1 && b[1] < q.bottom - R.top - 1).map((b) => b[4]) : [], cut: L.filter((b) => b[0] < -1 || b[1] < -1 || b[2] > this.w + 1 || b[3] > this.h + 1).map((b) => b[4]), all: L.length };
+  }
+  /* the height of the band at the foot of the picture that stays free for the hint. Nothing when the page shows no hint, as on a phone */
+  get foot() { const e = this.host.querySelector('.hint'); return e && e.offsetHeight ? e.offsetHeight + 20 : 0; }
   theme(dark, bgHex) {
     this.dark = dark;
     this._bgHex = bgHex;

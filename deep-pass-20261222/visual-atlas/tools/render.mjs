@@ -54,7 +54,7 @@ const fixed = (f) => fs.writeFileSync(f, Buffer.from(fs.readFileSync(f).toString
    works it out again, so a picture that is older than its data, or another picture, does not pass */
 const sha = (x) => createHash('sha256').update(x).digest('hex'), file = (f) => fs.readFileSync(path.join(ATLAS, f));
 const madeFrom = (page, wish) => { const f = page.split(/[?#]/)[0], html = file(f).toString('utf8'), loads = [...html.matchAll(/(?:src|href)="((?:assets|data)\/[\w.-]+\.(?:js|css))"/g)].map((m) => m[1]).filter((x) => x !== 'data/checks.js'); return sha([f, ...loads].map((x) => x + ' ' + sha(file(x))).join('\n') + '\n' + JSON.stringify(wish)); };
-const keep = (dir, made) => { const f = path.join(ATLAS, dir, 'made-from.json'), old = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {}; fs.writeFileSync(f, JSON.stringify(Object.fromEntries(Object.entries({ ...old, ...made }).sort()), null, 1) + '\n'); };
+const keep = (dir, made) => { const f = path.join(ATLAS, dir, 'made-from.json'), old = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {}; fs.writeFileSync(f, JSON.stringify(Object.fromEntries(Object.entries({ ...old, ...made }).filter(([n]) => fs.existsSync(path.join(ATLAS, dir, n))).sort()), null, 1) + '\n'); };
 
 /* run jobs side by side, a few at a time */
 const pool = async (jobs, n = 4) => { const q = jobs.slice(), run = async () => { while (q.length) await q.shift()(); }; await Promise.all(Array.from({ length: Math.min(n, q.length) }, run)); };
@@ -146,6 +146,11 @@ try {
         return { wide: document.documentElement.scrollWidth - innerWidth, cut: [...document.querySelectorAll('.seg button, .btn')].filter((e) => seen(e) && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1)).map((e) => e.textContent.slice(0, 24)), stage: [...document.querySelectorAll('.pane.stage')].filter(seen).map((e) => Math.round(e.getBoundingClientRect().height)), tab: !tab || (c.left >= a.left - 1 && c.right <= a.right + 1) };
       });
       await small.close();
+      /* the names in the 3D views, on a screen of common size */
+      const mid = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce', offline: true }), n = await open(mid, v.page, log);
+      await n.addScriptTag({ path: path.join(ATLAS, 'tools', 'probes.js') });
+      o.names = await n.evaluate((id) => window.PROBES.names(id), v.id);
+      await mid.close();
       o.took = Date.now() - t0;
     }));
     if (!only.length || only.includes('home')) { /* the reading path: follow every link as it is written, on a phone, and read what the page then shows */

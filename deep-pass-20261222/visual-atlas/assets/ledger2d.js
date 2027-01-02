@@ -2,8 +2,8 @@
 (function () {
   'use strict';
   const A = window.Atlas, X = window.ATLAS.ledger, f = (v) => (+v).toFixed(2);
-  const KIND = { reading: 'Readings of the register', session: 'Supplied by sessions', unnumbered: 'Named without a number' }, by = new Map(X.premises.map((p) => [p.id, p]));
-  A.ledgerKind = { reading: 'A reading of the register', session: 'Supplied by a session', unnumbered: 'Supplied, and named without a number' };
+  const KIND = { reading: 'Interpretations of the register', session: 'Supplied by sessions', unnumbered: 'Named without a number' }, by = new Map(X.premises.map((p) => [p.id, p]));
+  A.ledgerKind = { reading: 'An interpretation of the register', session: 'Supplied by a session', unnumbered: 'Supplied, and named without a number' };
   A.ledgerPremise = (id) => by.get(id); A.ledgerResult = (id) => X.results.find((r) => r.id === id);
   /* the premises that some result needs, in the order of the ledger, in their three groups */
   A.ledgerGroups = Object.keys(KIND).map((k) => ({ kind: k, name: KIND[k], list: X.premises.filter((p) => p.kind === k && p.state === 'used') }));
@@ -14,7 +14,7 @@
   A.ledgerTower = (j) => { const r = X.results[j]; let y = 0, was = ''; const list = r.needs.map((id) => { const k = by.get(id).kind === 'reading' ? 'reading' : 'more'; if (was === 'reading' && k === 'more') y += GAP; was = k; const o = { id, y: y + CAGE / 2 }; y += CAGE; return o; }); return { x: (j - (n - 1) / 2) * PITCH, list, top: y }; };
   /* the role of a result. The dashes under a ball are amber if something was supplied, and grey if only the register is under it */
   A.ledgerRole = (r) => (r.role === 'derived' && !r.needs.length ? 'Derived from the register' : A.ROLE[r.role].name);
-  A.ledgerGlyph = (r, x, y, s, col) => A.glyph(r.role, 'none', x, y, s, (c) => (col || ((t) => `var(--${t})`))(c === 'supplied' && r.role === 'derived' && !r.needs.length ? 'ink-3' : c));
+  A.ledgerGlyph = (r, x, y, s, col) => A.glyph(r.role, 'none', x, y, s, (c) => (col || ((t) => `var(--${t})`))(c === 'supplied' && r.role === 'derived' && !r.needs.length ? 'ink-3' : c)) + (r.range[0] === 'list' ? A.cut(x, y, s, col || ((t) => `var(--${t})`)) : '');
   A.ledgerCarries = (id) => X.results.filter((r) => r.needs.includes(id)).length;
   A.ledgerStands = (r, grant) => r.needs.every((i) => grant.has(i));
 

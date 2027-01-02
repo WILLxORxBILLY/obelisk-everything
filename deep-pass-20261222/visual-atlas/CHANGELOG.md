@@ -2,6 +2,18 @@
 
 Agent-written. Newest first.
 
+## 33. The verdict as one object, and one word for one thing
+The medium and small points of the critic are repaired (H15 to H44 in [REVIEW.md](REVIEW.md)).
+
+- **A new first picture.** The home page opens with all that the two primitives give: some things, and which two of them are other. Under it stands the verdict as one solid object, built by a script from the claim graph: a slab in four equal parts, nine countermodels that carry it, what they rest on, and a break line where the record names nothing. The open question hangs above it, a frame that does not close. Each ball is a link to its claim. The object is a CAD file too: `models/verdict.glb`, `.step` and `.stl`. A test finds the camera from four of the claims, and the other nine must stand where it says.
+- **What Obelisk is.** The home page says it in the words of the register, and then which part of the result is plain and which part is not. Each key begins with 14 first words.
+- **Proved for all, or computed for a list?** Five of the 18 results on [Premises](ledger.html) were computed for a list of cases. Their balls now have a cut, and the panel names the list. Papers has one such claim.
+- **One status for equal shares.** Premises, Claims and Results show one and the same text: who proved it, for which starts, and on which nine premises.
+- **Corrections counts right.** The audits found 1,318 faults and gaps, and 62 times that something is right. 53 changes in the documents are changes of numbers only. For 111 of the 215 faults that an audit called high, no text says what was done.
+- **One word for one thing.** A batch is what the deep pass collected together. An interpretation is a way to understand the register. An observation is what somebody can see. The word “reading” had stood for all three. And where an audit derived one of our proofs again, every page now says that it had read the proof before.
+- **No name under another.** In every 3D view a band at the foot stays free for the hint, and the legend of the claim plate stands under the plate. A new test looks at all 3D views from all directions, and finds each name that is hidden or cut.
+- Also: on [Lanes](lanes.html) grey posts stand where a filled slope had seemed to rise. Lean is counted in two numbers, in full and in part. The names of some lanes are only names of AI sessions, and the pages say so.
+
 ## 32. Every page, as a hostile reader sees it
 An AI agent read all pages as a newcomer and as a hostile expert. It found 44 faults, and 14 were severe. We tried each severe one ourselves, and all of them were real. They are repaired here. [REVIEW.md](REVIEW.md) lists all 44 with their state (H1 to H44).
 

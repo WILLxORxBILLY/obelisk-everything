@@ -27,8 +27,6 @@
     const e = p[p.length - 1];
     return d + `L${f(e[0])} ${f(e[1])}`;
   };
-  /* a break line, as in engineering drawings: here something goes on that is not drawn. It stands at the foot of a claim under which the graph draws nothing that it rests on */
-  A.breakLine = (x, y, k) => `M${f(x - 12 * k)} ${f(y)}h${f(7 * k)}l${f(2.4 * k)} ${f(-4.4 * k)}l${f(5.2 * k)} ${f(8.8 * k)}l${f(2.4 * k)} ${f(-4.4 * k)}h${f(7 * k)}`;
 
   /* the revision triangle of engineering drawings: how many later editions changed this claim */
   A.revision = (n, x, y, col, k) => `<g class="rev"><path d="M${f(x)} ${f(y - 7.4 * k)}L${f(x + 7.2 * k)} ${f(y + 5 * k)}H${f(x - 7.2 * k)}z" fill="${col('surface')}" stroke="${col('ink-2')}" stroke-width="${f(1.1 * k)}" stroke-linejoin="round"/><text x="${f(x)}" y="${f(y + 3.3 * k)}" font-size="${f(7.6 * k)}" font-weight="640" text-anchor="middle" fill="${col('ink-2')}">${n}</text></g>`;

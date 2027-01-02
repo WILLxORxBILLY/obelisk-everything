@@ -1,5 +1,17 @@
 /* Questions that tools/render.mjs asks each page from inside, for tools/check.py. Agent-written. Loaded only by the checks, never by a page. */
 window.PROBES = {
+  /* in every 3D view, as each of its buttons sets it: which names lie under the hint at the foot, and which ones does the edge of the picture cut? The exhibits and the directions are those of the buttons that the page shows */
+  names(page) {
+    const V = window.atlasView, out = {}; if (!V) return out;
+    const seen = (q) => [...document.querySelectorAll(q)].filter((b) => b.getClientRects().length), all = (f) => (window.atlasStages || []).forEach(f);
+    const see = (n, go) => { go(); all((s) => { s.resize(); s.settle(); }); go(); all((s) => { s.settle(); if (s.h > 60) out[n] = s.hidden(); }); };
+    const turn = (pre) => { const C = seen('#cam button'); for (const b of C) see((pre + ' ' + b.dataset.v).trim(), () => V.look(b.dataset.v, true)); if (!C.length) see(pre, () => {}); };
+    if (page === 'claims') { V.setMode('3d'); for (const v of ['angle', 'front', 'side', 'top']) see(v, () => V.T3().look(v, true)); }
+    else if (page === 'lanes') { V.setMode('3d'); for (const v of [1, 0]) see(v ? 'unrolled' : 'ring', () => { V.flat(v); const t = V.T3().stage; t.rig.go(t.rig.home(), true); }); }
+    else if (seen('#ex button').length) for (const b of seen('#ex button')) { V.select(b.dataset.id, true); turn(b.dataset.id); }
+    else if (V.look) turn('');
+    return out;
+  },
   /* does the claim plate obey the encoding contract? The three tests of algebraic visualization design */
   claims() {
     /* how the page opens: on the plate alone, and no word under 11 pixels (the numbers in the triangles are signs, not words) */

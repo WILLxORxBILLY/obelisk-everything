@@ -392,6 +392,6 @@ Theorems 1 to 4 use three different settings. The next statement puts the four q
 The first edition of this page (atlas 10, 1 January 2027) had two false statements. A second AI referee found them.
 
 - **Proposition 13 (b), O4.** It said that in rounds the shares converge. That is true after complete rounds only. Inside a round the order is free, and one meaning that goes first can come near to all things. So the shares need not converge act by act. Now O4 is asked only of runs whose shares converge, and Theorem 5 says *after round $t$*.
-- **Theorem 7, the word *shape*.** A shape must leave out the order of the two makers. With the trees of Definition 4 as they stand, the rule would see that order, and the numbers below the theorem would be others.
+- **Theorem 7, the word “shape”.** A shape must leave out the order of the two makers. With the trees of Definition 4 as they stand, the rule would see that order, and the numbers below the theorem would be others.
 
 Five proofs had small gaps, and the limits of six Lean proofs were not all named. They are filled and named now. The list is in `REVIEW.md`, part F.

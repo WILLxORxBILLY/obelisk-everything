@@ -766,7 +766,8 @@
   const MAKE = { cover, cross, turns, band, ring, charts, lap, apart }, made = {}, twin = A.$('#twin');
   let cur = null;
   const ground = () => { const [b] = cur.home(), c = b.getCenter(new T.Vector3()), r = b.getSize(new T.Vector3()).length() / 2; floor.position.set(c.x, cur.floor(), c.z); floor.scale.set(r * 12, 1, r * 12); stage.radius = r * 7; stage.aim(new T.Vector3(-0.55, 1.35, 0.75), r * 1.25, c); };
-  const aimAt = (now) => { const [b, v] = cur.home(); stage.rig.go(stage.rig.frame(b, v, 1.02), now); ground(); };
+  /* the names have one size in pixels, so a small picture needs more room around the object */
+  const room = () => 1.02 + 24 / Math.max(200, stage.h), aimAt = (now) => { const [b, v] = cur.home(); stage.rig.go(stage.rig.frame(b, v, room()), now); ground(); };
   const fillTable = () => { const t = cur.table(); twin.replaceChildren(h('table', { class: 't' }, h('caption', {}, t.cap), h('thead', {}, h('tr', {}, t.head.map((x) => h('th', { scope: 'col' }, x)))), h('tbody', {}, t.rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, String(c)))))))); };
   function select(id, now) {
     if (cur) cur.show(false);
@@ -785,7 +786,7 @@
   A.$('#info').addEventListener('click', () => (drawer.isOpen ? drawer.close() : panel(cur.id)));
   A.$('#table').addEventListener('click', (e) => { twin.hidden = !twin.hidden; e.target.setAttribute('aria-pressed', String(!twin.hidden)); if (!twin.hidden) fillTable(); });
   addEventListener('atlas-layout', () => { setTimeout(() => stage.resize(), 30); setTimeout(() => stage.resize(), 240); });
-  stage.rig.home = () => { const [b, v] = cur.home(); return stage.rig.frame(b, v, 1.02); };
+  stage.rig.home = () => { const [b, v] = cur.home(); return stage.rig.frame(b, v, room()); };
   stage.onresize = () => { if (cur) aimAt(true); };
   stage.ticks.push((dt) => !!(cur && cur.tick && cur.tick(dt)));
   stage.before.push(() => { if (cur && cur.follow) cur.follow(); });

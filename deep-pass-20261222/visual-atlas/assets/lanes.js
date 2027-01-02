@@ -4,13 +4,13 @@
 (function () {
   'use strict';
   const A = window.Atlas, D = window.ATLAS, X = D.lanes, R = A.reading, { L, N } = R, h = A.h, K = window.Kit, q = new URLSearchParams(location.search);
-  const S = { one: null, two: null, mode: q.get('panes') || (innerWidth < 900 ? '2d' : innerWidth < 1900 ? '3d' : 'both'), flat: +(q.get('unroll') || 1), hover: null };
+  const S = { one: null, two: null, mode: q.get('panes') || (innerWidth < 1900 ? '2d' : 'both'), flat: +(q.get('unroll') || 1), hover: null };
   const host3 = A.$('#ring'), host2 = A.$('#stage2'), still = q.get('still') === '1';
   let T3 = null, tab = null;
   const plural = (n, w) => `${A.fmt(n)} ${w}${n === 1 ? '' : 's'}`;
   A.bar('lanes', { search: true, key: () => A.openKey(['contract:lanes', 'words'], key()) });
   const alone = L.filter((l, i) => !R.others(R.last(i), i)), apart = L.reduce((s, l, i) => s + L.filter((m, j) => j < i && !R.last(i).known.some((k, u) => k && R.last(j).known[u])).length, 0), dep = X.agree.filter((a) => a.verdict !== 'none').length;
-  A.$('#sub').textContent = `${N} lanes, ${A.fmt(X.commits)} commits, ${A.fmt(X.readings)} places where one lane starts from, merges or names work of another. ${alone.length ? alone.map((l) => l.id).join(', ') + ' had no other lane in its past. ' : 'Every lane had other lanes in its past. '}${apart ? `${apart} pairs of lanes share no past.` : `Each of the ${A.fmt((N * (N - 1)) / 2)} pairs of lanes shares a past.`} ${A.builtFrom()}.`;
+  A.$('#sub').textContent = `${N} lanes of work by AI sessions, ${A.fmt(X.commits)} commits, and ${A.fmt(X.readings)} places where one lane starts from, merges or names work of another. Some lanes carry the name of a scientist: it is only the name of a session. ${alone.length ? alone.map((l) => l.id).join(', ') + ' had no other lane in its past. ' : 'Every lane had other lanes in its past. '}${apart ? `${apart} pairs of lanes share no past.` : `Each of the ${A.fmt((N * (N - 1)) / 2)} pairs of lanes shares a past.`} ${A.builtFrom()}.`;
   const P = (s) => { const [i, k] = s.split('.').map(Number); return { i, k, p: L[i].pins[k] }; }, idOf = (i, k) => i + '.' + k;
   const label = (c) => `${L[c.i].id}, ${c.p.commit}`;
 
@@ -24,7 +24,7 @@
   /* ---------------------------------------------------------------- the 3D view */
   function build3() {
     const T = K.THREE, stage = new K.Stage(host3, { label: 'The lanes as threads on a ring. The table beside it and the list hold the same facts. Arrow keys turn, shift and arrow keys move, plus and minus zoom, zero shows all.', shadows: false });
-    const U = 5, GAP = 41, R0 = (N * GAP) / (2 * Math.PI), H = X.top * U, lab = new K.Labels(stage, D.msdf, 160), UP = new T.Vector3(0, 1, 0), TONE = { thread: 0, past: 1, bead: 2, tie: 3, grid: 4 };
+    const POST = 0.3, U = 5, GAP = 41, R0 = (N * GAP) / (2 * Math.PI), H = X.top * U, lab = new K.Labels(stage, D.msdf, 160), UP = new T.Vector3(0, 1, 0), TONE = { thread: 0, past: 1, bead: 2, tie: 3, grid: 4 };
     const mat = K.solids.dimmable(stage, { table: [[[1, 1, 1], 0, 0.6], [[1, 1, 1], 0, 0.5], [[1, 1, 1], 0, 0.4], [[1, 1, 1], 0, 0.6], [[1, 1, 1], 0, 0.8]] });
     const crowd = (g, n, t) => { const c = new K.solids.Crowd(stage, K.solids.part(g, 0), mat, n); for (let i = 0; i < n; i++) { c.paint(i, TONE[t]); c.put(i, 0, 0, 0, 1e-4); } return c; };
     const rod = (r, s) => new T.CylinderGeometry(r, r, 1, s || 14), Y = (rank) => rank * U - H / 2;
@@ -55,16 +55,15 @@
         if (c) rings.put(w, pts[c.i][0], Y(c.p.rank), pts[c.i][1], 1); else hide(rings, w);
         const cut = L.map((l, j) => (c && c.p.cut[j] >= 0 ? c.p.cut[j] : null));
         cut.forEach((r, j) => { if (r == null) { hide(past[w], j); hide(caps[w], j); } else { vertical(past[w], j, pts[j][0], pts[j][1], Y(L[j].foot) - 0.6, Y(r)); w ? caps[1].put(j, pts[j][0], Y(r), pts[j][1], 1) : hide(caps[0], j); drawn.past[w]++; } });
-        /* the edge of the past: one line for the first commit, a dashed one for the second */
+        /* how far the past reaches in each lane: the top of a post for the first commit, a dashed line for the second. Between two lanes there is nothing */
         let n = 0;
         for (let j = 0; j < N; j++) {
-          const k = (j + 1) % N, joined = k || f < 0.02;
-          if (!w) { if (cut[j] != null && cut[k] != null && joined) along(edge[0], j, at(j, cut[j], f), at(k, cut[k], f)); else hide(edge[0], j); }
-          else { const a = cut[j] != null && cut[k] != null && joined ? [at(j, cut[j], f), at(k, cut[k], f)] : null, m = a ? Math.min(7, Math.max(2, Math.round(a[0].distanceTo(a[1]) / 9))) : 0; for (let u = 0; u < 7; u++, n++) { if (u < m) along(edge[1], n, a[0].clone().lerp(a[1], (u + 0.2) / m), a[0].clone().lerp(a[1], (u + 0.8) / m)); else hide(edge[1], n); } }
+          if (!w) { if (cut[j] != null) along(edge[0], j, at(j - POST, cut[j], f), at(j + POST, cut[j], f)); else hide(edge[0], j); }
+          else { const a = cut[j] != null ? [at(j - POST - 0.08, cut[j], f), at(j + POST + 0.08, cut[j], f)] : null, m = a ? Math.min(7, Math.max(2, Math.round(a[0].distanceTo(a[1]) / 9))) : 0; for (let u = 0; u < 7; u++, n++) { if (u < m) along(edge[1], n, a[0].clone().lerp(a[1], (u + 0.2) / m), a[0].clone().lerp(a[1], (u + 0.8) / m)); else hide(edge[1], n); } }
         }
-        if (!w) { /* the wall under the edge, and what the lane itself names or holds */
+        if (!w) { /* the posts, and what the lane itself names or holds */
           const v = [];
-          for (let j = 0; j < N; j++) { const k = (j + 1) % N; if (cut[j] == null || cut[k] == null || !(k || f < 0.02)) continue; const a = at(j, cut[j], f), b = at(k, cut[k], f), a0 = at(j, 0, f), b0 = at(k, 0, f); for (const p of [a, b, a0, b, b0, a0]) v.push(p.x, p.y, p.z); drawn.skin++; }
+          for (let j = 0; j < N; j++) { if (cut[j] == null) continue; const a = at(j - POST, cut[j], f), b = at(j + POST, cut[j], f), a0 = at(j - POST, 0, f), b0 = at(j + POST, 0, f); for (const p of [a, b, a0, b, b0, a0]) v.push(p.x, p.y, p.z); drawn.skin++; }
           skin.geometry.dispose();
           skin.geometry = new T.BufferGeometry().setAttribute('position', new T.BufferAttribute(new Float32Array(v), 3));
           skin.visible = v.length > 0;
@@ -113,7 +112,7 @@
       stage.aim(V(-0.5, 0.9, 1.2), H);
       stage.invalidate();
     }
-    const box = () => { const b = new T.Box3(); for (let j = 0; j < N; j++) { const [x, z] = place(j, f); b.expandByPoint(V(x, -H / 2 - 10, z)); b.expandByPoint(V(x, H / 2 + 150, z)); } b.expandByVector(V(24, 0, 8)); if (f > 0.5) b.min.x -= 74; return b; };
+    const box = () => { const b = new T.Box3(); for (let j = 0; j < N; j++) { const [x, z] = place(j, f); b.expandByPoint(V(x, -H / 2 - 10, z)); b.expandByPoint(V(x, H / 2 + 150, z)); } b.expandByVector(V(24, 0, 8)); if (f > 0.5) b.min.x -= 84; return b; };
     const view = () => (S.flat > 0.98 ? { yaw: 0, pitch: 0, persp: 0 } : S.flat > 0.2 ? { yaw: 0, pitch: 0.17, persp: 0.8 } : { yaw: 0.62, pitch: 0.26, persp: 0.8 });
     const look = (now) => stage.rig.go(stage.rig.frame(box(), view(), 1.02), now);
     stage.rig.home = () => { const was = f; f = S.flat; const r = stage.rig.frame(box(), view(), 1.02); f = was; return r; };
@@ -132,7 +131,7 @@
     stage.onresize = () => stage.rig.go(stage.rig.home(), true);
     addEventListener('atlas-theme', () => { paint(); lay(f); });
     paint(); lay(f); look(true);
-    if (still) { host3.querySelector('.hud').hidden = true; A.$('#say').hidden = true; stage.onresize = null; stage.rig.go(stage.rig.frame(box(), { yaw: 0.04, pitch: 0.1, persp: 1 }, 0.99), true); Object.assign(stage.rig.cur, stage.rig.goal); }
+    if (still) { host3.querySelector('.hint').hidden = true; A.$('#say').hidden = true; stage.onresize = null; stage.rig.go(stage.rig.frame(box(), { yaw: 0.04, pitch: 0.1, persp: 1 }, 0.99), true); Object.assign(stage.rig.cur, stage.rig.goal); }
     return { stage, look, light, where: (s) => { const c = P(s), b = stage.canvas.getBoundingClientRect(), p = stage.project(at(c.i, c.p.rank, f)); return [b.left + p[0], b.top + p[1]]; }, count: () => ({ threads: N, beads: list.length, past: drawn.past.slice(), ties: drawn.ties, skin: drawn.skin }) };
   }
 
@@ -254,9 +253,9 @@
   addEventListener('atlas-layout', () => setTimeout(() => { if (T3) T3.stage.resize(); }, 230));
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (visible2()) build2(); }, 150); });
 
-  /* the first thing shown is the pinned commit of a lane with the longest chain of readings behind it */
-  const best = L.map((l, i) => i).filter((i) => R.last(i).round !== 'audit').reduce((a, b) => (R.last(b).rank > R.last(a).rank ? b : a)), m = /c=(\d+\.\d+)(?:&d=(\d+\.\d+))?/.exec(location.hash), ok = (s) => s && L[+s.split('.')[0]] && P(s).p;
-  S.one = m && ok(m[1]) ? m[1] : idOf(best, L[best].pins.length - 1); S.two = m && ok(m[2]) ? m[2] : null;
+  /* the first thing shown is a commit that had about two thirds of the other lanes in its past: there one sees both what lay in it and what did not */
+  const far = ([i, k]) => Math.abs(R.others(L[i].pins[k], i) - ((N - 1) * 2) / 3), best = L.flatMap((l, i) => l.pins.map((p, k) => [i, k])).filter(([i, k]) => L[i].pins[k].round !== 'audit').reduce((a, b) => (far(b) < far(a) || (far(b) === far(a) && L[b[0]].pins[b[1]].rank > L[a[0]].pins[a[1]].rank) ? b : a)), m = /c=(\d+\.\d+)(?:&d=(\d+\.\d+))?/.exec(location.hash), ok = (s) => s && L[+s.split('.')[0]] && P(s).p;
+  S.one = m && ok(m[1]) ? m[1] : idOf(...best); S.two = m && ok(m[2]) ? m[2] : null;
   A.$('#one').value = S.one; A.$('#two').value = S.two || ''; A.$('#unroll').value = S.flat * 100;
   say();
   setMode(S.mode);

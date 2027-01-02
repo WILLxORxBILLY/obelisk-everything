@@ -84,7 +84,7 @@
    "-1": "black",
    "why": "A sign is a point on the line from black to white. Grey, in the middle, means that no sign is given. Minus one swaps white and black."
   },
-  "neutral": "Everything else is pure grey: paper, ink, lines, buttons and links. If a thing has a colour, the colour says something."
+  "neutral": "Everything else is pure grey: paper, ink, lines, buttons and links. If a thing has a colour, the colour says something. Colours mean the same on every page. Black, white and grey do not: the key of each page says what they mean there."
  },
  "neutral": {
   "light": {
@@ -151,6 +151,63 @@
   }
  },
  "views": {
+  "home": [
+   {
+    "look": "Dot and line in the first figure",
+    "fact": "A thing, and a pair of things that are other",
+    "map": "one dot for each thing, one line for each such pair. Where the dots stand carries no fact"
+   },
+   {
+    "look": "Dotted line in the first figure",
+    "fact": "A pair that is silent. It is pointed out once; the other silent pairs have no mark",
+    "map": "an example"
+   },
+   {
+    "look": "White slab in four equal parts",
+    "fact": "The answers to the four questions, O1 to O4",
+    "map": "one part for each question"
+   },
+   {
+    "look": "Ball with one full and one open half",
+    "fact": "A countermodel: in one of its two models the fact holds, in the other it does not. All that the primitives say holds in both",
+    "map": "one ball for each countermodel, under the part of its question"
+   },
+   {
+    "look": "What hangs under a ball",
+    "fact": "The claims that it rests on, as the claim graph draws it",
+    "map": "one rod for each relation, one step down for each"
+   },
+   {
+    "look": "Break line",
+    "fact": "The graph draws nothing that the claim rests on. That is a gap in the record",
+    "map": "there or not there"
+   },
+   {
+    "look": "Ring round a ball: whole or half",
+    "fact": "How much of the claim the deep pass rechecked",
+    "map": "whole: all. Half: a part. No ring: nothing"
+   },
+   {
+    "look": "Blue ball on amber dashes, hollow amber cage",
+    "fact": "A derived claim, which needs premises, and a premise that someone supplied",
+    "map": "one role, one look"
+   },
+   {
+    "look": "Cyan frame that does not close",
+    "fact": "The open question: do the least supplies join into one contract?",
+    "map": "open: a gap. It hangs above the slab, for it is asked after the four"
+   },
+   {
+    "look": "Cyan part of a line of numbers",
+    "fact": "Where a number can still lie, in the list of what is open",
+    "map": "linear between its two bounds, or by ratios where a line says so. {Black}: settled. {Dark} dot: a value that was computed"
+   },
+   {
+    "look": "Order from left to right inside a part, light and shadow",
+    "fact": "Nothing",
+    "map": "none"
+   }
+  ],
   "results": [
    {
     "look": "{Dark} line beside a block",
@@ -208,6 +265,11 @@
     "look": "Glyph before a claim",
     "fact": "The role of the claim and how much of it the deep pass rechecked: blue ball, holds; cyan broken ring, not settled; halved disc, false as stated",
     "map": "the same glyph as in the claim graph"
+   },
+   {
+    "look": "Cut through a ball in the list of claims",
+    "fact": "Many cases were computed, and the proof for all is a sketch",
+    "map": "cut or whole"
    },
    {
     "look": "Place of the {dark} dot among four",
@@ -305,7 +367,7 @@
     "map": "volume for weight, so twice the weight is twice the volume"
    },
    {
-    "look": "Three grey rings in place of a ball",
+    "look": "Ring in place of a ball",
     "fact": "The model would need a weight below zero, so it fails",
     "map": "not a ball, for no such weight exists"
    },
@@ -480,8 +542,8 @@
    },
    {
     "look": "Depth, in 3D",
-    "fact": "Reading round: when the batch was collected. Not time in the theory.",
-    "map": "one round, one sheet, in order"
+    "fact": "Batch: when a claim was collected. It is no time in the theory.",
+    "map": "one batch, one sheet, in order"
    },
    {
     "look": "Large glyph, or small glyph beside words",
@@ -542,13 +604,18 @@
    },
    {
     "look": "Gap in a tower",
-    "fact": "Under it: readings of the register. Over it: what sessions supplied",
+    "fact": "Under it: interpretations of the register. Over it: what sessions supplied",
     "map": "one gap, wherever a tower has both"
    },
    {
     "look": "Glyph on top, colour and shape",
     "fact": "The role of the result",
     "map": "one role, one look"
+   },
+   {
+    "look": "Cut through a ball",
+    "fact": "The result was computed for a list of cases, and is not proved for all. The panel names the list",
+    "map": "whole ball: an argument for all cases, under the premises. Cut: a list"
    },
    {
     "look": "Dashes under a ball: amber or grey",
@@ -631,6 +698,21 @@
     "look": "Coin in the middle of a loop",
     "fact": "The sign you pick up by going round the loop once",
     "map": "black is minus one, white is plus one"
+   },
+   {
+    "look": "Black ring, white arcs",
+    "fact": "Quarter turns. Ring: this meaning squares to −1, and it takes four steps to come home. Arcs: it squares to +1, and two steps lead home",
+    "map": "one ring or one pair of arcs for each of the three meanings"
+   },
+   {
+    "look": "Arrow on the ring",
+    "fact": "The odd ring. Of two neighbours that are other, the one at the tail hits first. This is an order of hits, and not time",
+    "map": "one arrow for each pair of neighbours"
+   },
+   {
+    "look": "Height of a meeting",
+    "fact": "Sixteen meetings. How many of the four pairs of parents are other: none at the bottom, four at the top",
+    "map": "one step up for each pair"
    },
    {
     "look": "Hairline",
@@ -736,7 +818,7 @@
   "lanes": [
    {
     "look": "Row and column of the table",
-    "fact": "Row: a lane as a reader, at its last pinned commit. Column: a lane as what was read.",
+    "fact": "Row: a lane at its last pinned commit. Column: a lane whose work may lie in the past of that commit",
     "map": "one lane, one row and one column"
    },
    {
@@ -746,7 +828,7 @@
    },
    {
     "look": "Height of the fill in a cell",
-    "fact": "How much of that lane lay in the reader's past: its commits in the past, out of all its commits",
+    "fact": "How much of that lane lay in the past of the row: its commits in the past, out of all its commits. In the past does not say read: only the two stronger tones name a direct record",
     "map": "the share of the cell is the share"
    },
    {
@@ -756,7 +838,7 @@
    },
    {
     "look": "Line at the foot of a cell",
-    "fact": "The reader holds a bare list with the head of that lane. That does not show that it read it",
+    "fact": "The row holds a bare list with the head of that lane. That does not show that it read it",
     "map": "there or not"
    },
    {
@@ -785,9 +867,9 @@
     "map": "all of them, and no other"
    },
    {
-    "look": "Skin and its edge",
-    "fact": "The edge of that past, from lane to lane",
-    "map": "its corners are the last known commits; between two threads it says nothing"
+    "look": "Grey post under a thread, in 3D",
+    "fact": "How far the past of the chosen commit reaches in that lane",
+    "map": "one lane, one post, from the ground to its last known commit; between two posts there is nothing"
    },
    {
     "look": "Line that rises to the chosen thread",
@@ -797,12 +879,13 @@
    {
     "look": "Filled and outlined",
     "fact": "With two commits: in the past of the first, in the past of the second",
-    "map": "both marks where both had it, so the overlap is what they share"
+    "map": "both marks where both had it, so the overlap is what they share",
+    "paper": ""
    },
    {
     "look": "Ring, when the 3D view is rolled up",
     "fact": "Nothing. It only brings the threads closer together",
-    "map": "none; the page opens unrolled, in the order of the table"
+    "map": "none; the 3D view opens unrolled, in the order of the table"
    },
    {
     "look": "Light and shadow",
@@ -916,12 +999,14 @@
    {
     "look": "Dashed amber frame under a face",
     "fact": "An addition. It is supplied, and nothing forces it",
-    "map": "a reading puts different words on the two faces; a rule puts the same words on both"
+    "map": "an observation puts different words on the two faces; a rule puts the same words on both",
+    "paper": ""
    },
    {
     "look": "Pale box",
     "fact": "The rule that was added rules this world out",
-    "map": "pale or not"
+    "map": "pale or not",
+    "paper": ""
    },
    {
     "look": "O1: bead, rods, depth",
@@ -1080,7 +1165,7 @@
    {
     "look": "Colour of a column",
     "fact": "The role that one AI reader gave to the quote, if it is exactly one. It is a label: neither the deep pass nor this atlas checked it",
-    "map": "the same colours as in the claim graph; grey: no role, or more than one"
+    "map": "the same colours as in the claim graph. Grey: no role. Strong grey: more than one role"
    },
    {
     "look": "{Pale} column",
@@ -1141,8 +1226,8 @@
    },
    {
     "look": "Tone of a plate",
-    "fact": "Whether the new words name a finding of an audit that the old words did not name",
-    "map": "strongest: they do. Grey: they do not"
+    "fact": "Whether the new words name a finding of an audit that the old words did not name, and whether anything but numbers changed",
+    "map": "strongest: they name one. Grey: they do not. {Pale}: only numbers changed"
    },
    {
     "look": "Clear brick, {dark} solid brick",
@@ -1165,9 +1250,9 @@
     "map": "{black}: high. Grey: medium. {Pale}: low"
    },
    {
-    "look": "Full dot and ring",
+    "look": "Full or outlined, for a dot and for a bar",
     "fact": "Whether a text of the deep pass names the finding, in any edition",
-    "map": "full: yes. Ring: no"
+    "map": "full: yes. Outlined: no"
    },
    {
     "look": "Words struck out, words underlined",
@@ -1177,7 +1262,7 @@
    {
     "look": "Stroke and tick on the plate",
     "fact": "One passage through the editions from left to right, and a change of its words",
-    "map": "strong tick: the new words name a finding"
+    "map": "strong tick: the new words name a finding. Short tick: only numbers changed"
    },
    {
     "look": "Light and shadow",

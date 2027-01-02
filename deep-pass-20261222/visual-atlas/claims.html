@@ -26,11 +26,14 @@ svg .n.fall > :not(.xo), svg .n.cut > :not(.xo) { opacity: .45; }
 .mini svg { display: block; width: 100%; height: auto; cursor: pointer; touch-action: none; }
 .mini .row { display: flex; gap: 6px; margin-top: 7px; }
 .mini .btn { height: 25px; font-size: 12px; padding: 0 9px; }
-.strip { position: absolute; left: 14px; bottom: 14px; right: 244px; z-index: 5; pointer-events: none; }
-.strip > div { display: inline-flex; flex-wrap: wrap; gap: 5px 15px; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 7px 12px; font-size: 12px; color: var(--ink-2); align-items: center; }
+/* the legend stands under the plate and covers no card. The small map lies in the corner of the plate */
+#stage2:not(.off) { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+#stage2 > svg { grid-area: 1 / 1; width: 100%; height: 100%; } .mini { grid-area: 1 / 1 / 2 / 2; }
+.strip { grid-area: 2 / 1; border-top: 1px solid var(--line); background: var(--surface); padding: 8px 16px; }
+.strip > div { display: flex; flex-wrap: wrap; gap: 5px 15px; font-size: 12px; color: var(--ink-2); align-items: center; }
 .strip span { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
 @media (max-width: 900px) { .strip { display: none; } .mini { width: 132px; padding: 6px; } .mini .row { display: none; } }
-.banner { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 7; background: var(--ink); color: var(--surface); padding: 8px 10px 8px 15px; border-radius: 11px; display: flex; gap: 12px; align-items: center; width: max-content; max-width: min(860px, 92%); font-size: 13px; line-height: 1.4; box-shadow: var(--shadow); }
+.banner { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 7; background: var(--ink); color: var(--surface); padding: 8px 10px 8px 15px; border-radius: 11px; display: flex; gap: 12px; align-items: center; width: max-content; max-width: min(1180px, 95%); font-size: 13px; line-height: 1.4; box-shadow: var(--shadow); }
 .banner[hidden] { display: none; }
 .banner .btn { height: 27px; background: transparent; color: inherit; border-color: color-mix(in srgb, var(--surface) 40%, transparent); }
 .rounds[hidden] { display: none; }
@@ -78,14 +81,14 @@ svg .n.fall > :not(.xo), svg .n.cut > :not(.xo) { opacity: .45; }
       <div class="seg" id="panes" role="group" aria-label="Panes"><button data-m="3d">3D</button><button data-m="both">Both</button><button data-m="2d">Plate</button><button data-m="near">Close-up</button></div>
       <div class="seg" id="cam" role="group" aria-label="Direction of view"><button data-v="angle" title="Key 1">Angle</button><button data-v="front" title="Key 2">Front</button><button data-v="side" title="Key 3">Side</button><button data-v="top" title="Key 4">Top</button></div>
       <label>Open the sheets <input id="open" type="range" min="0" max="100" value="100"></label>
-      <button class="btn" id="batches" aria-expanded="false" aria-controls="rounds" title="When a claim was collected. It is no time in the theory">Reading rounds</button>
-      <div class="chips rounds" id="rounds" role="group" aria-label="Reading rounds" hidden></div>
+      <button class="btn" id="batches" aria-expanded="false" aria-controls="rounds" title="When a claim was collected. It is no time in the theory">Batches</button>
+      <div class="chips rounds" id="rounds" role="group" aria-label="Batches" hidden></div>
       <label>Show <select class="btn" id="filter" style="height:31px"></select></label>
       <button class="btn" id="table" aria-pressed="false">Table</button>
     </div>
   </div>
   <div class="main">
-    <section class="pane stage" id="stage3" aria-label="Claim graph in 3D"><div class="hud" style="pointer-events:none;color:var(--ink-3);font-size:11.5px;left:auto;right:14px;bottom:auto;top:12px;max-width:min(300px,56%);justify-content:flex-end;text-align:right;line-height:1.45">Across: obligation. Up: a claim sits above what it rests on. Depth: reading round and its number of claims, which is collection metadata.</div><div class="hud" style="pointer-events:none;color:var(--ink-3);font-size:11.5px;left:auto;right:14px">Drag to turn, shift-drag to move, scroll to zoom</div></section>
+    <section class="pane stage" id="stage3" aria-label="Claim graph in 3D"><div class="hint" id="hint">Across: obligation. Up: a claim sits above what it rests on. Depth: the batch in which a claim was collected, with its number of claims. It is no time in the theory. Drag to turn, shift-drag to move, scroll to zoom</div></section>
     <section class="pane" id="stage2" aria-label="Claim graph as a plate"></section>
     <section class="pane near off" id="near" aria-label="One claim, what it rests on and what uses it" tabindex="0"></section>
     <div class="banner" id="banner" hidden role="status"></div>

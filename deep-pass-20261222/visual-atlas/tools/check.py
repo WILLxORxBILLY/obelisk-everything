@@ -275,7 +275,7 @@ def encoding_checks():
     ok('the key on the pages is the contract, word for word', {k: v for k, v in E.items() if k != 'hex'} == {**C, 'words': jload(os.path.join(HERE, 'words.json'))})
     q = [k['quarters'] for k in C['ties']['kinds'].values()]
     ok('relation kinds: five different shares of a line, from whole to none', sorted(q) == [0, 1, 2, 3, 4] and set(C['ties']['kinds']) == {e['kind'] for e in jload(os.path.join(AUDIT, 'dag.json'))['edges']}, dict(zip(C['ties']['kinds'], q)))
-    ok('every view that is built has its marks in the contract', set(C['views']) == {v['id'] for v in jload(os.path.join(HERE, 'views.json'))} - {'home', 'gaussian'}, ', '.join('%s %d' % (k, len(v)) for k, v in C['views'].items()))
+    ok('every view that is built has its marks in the contract', set(C['views']) == {v['id'] for v in jload(os.path.join(HERE, 'views.json'))} - {'gaussian'}, ', '.join('%s %d' % (k, len(v)) for k, v in C['views'].items()))
     import layout_claims as lc
     cl = read_js('claims.js')
     want = lc.place(cl['nodes'], cl['edges'], dict(O1=2, O2=1, O3=3, O4=2))
@@ -841,6 +841,8 @@ def ledger_checks():
     chain = [cells(l)[0] for l in chain[:next((i for i, l in enumerate(chain) if l.startswith('| ---')), len(chain))] if not l.startswith('| Step')]
     ids = {r['id'] for r in X['results']} | {p['id'] for p in X['premises']}
     ok('ledger: each row of the chain in STATE.md is there, as a result or as the premise that it names', len(chain) == len(N['chain']) >= 10 and all(c.startswith(w) and l and set(l) <= ids for c, (w, l) in zip(chain, N['chain'])), '%d rows' % len(chain))
+    part = [r['id'] for r in X['results'] if r['range'][0] == 'list']
+    same('ledger.svg: a cut through the ball of each result that was computed for a list of cases, on its tower and in its text', read(os.path.join(ATLAS, 'plates', 'ledger.svg')).count('class="cut"'), 2 * len(part))
     logs = [[c, read(os.path.join(DEEP, 'tools', c + '.log')).rstrip().splitlines()[-1][:400]] for r in X['results'] for c, _ in r['check']]
     ok('ledger: the last line of every log of the deep pass is the one shown, and says PASS', logs == [c for r in X['results'] for c in r['check']] and all('PASS' in l and 'FAIL' not in l for _, l in logs), '%d logs' % len(logs))
     X28 = read_js('worlds.js')
@@ -1069,11 +1071,11 @@ def algebra_checks():
     say()
     say('4d. CAD files and pictures of the exhibits')
     import hashlib
-    both = {**X, 'families': read_js('worlds.js')['solid']}
+    both = {**X, 'families': read_js('worlds.js')['solid'], 'verdict': read_js('verdict.js')['solid']}
     spec = {i: hashlib.sha256(json.dumps(x['groups'], sort_keys=True).encode()).hexdigest() for i, x in both.items()}
     M = {r['id']: r for r in jload(os.path.join(ATLAS, 'models', 'index.json'))}
     ok('the CAD files were made from the present geometry', {i: r['spec'] for i, r in M.items()} == spec)
-    pieces = dict(cover=1 + 14, cross=17 + 2 * 9, turns=8, band=2 + 2, ring=1, charts=153 + 4, lap=1 + 1 + 4 + 1, apart=1 + 24, families=5)     # the lap: the free chart, the tetrahedron with the ring, four beads in the faces, the middle with its coin. apart: the cube in the cube, and 24 coins
+    pieces = dict(cover=1 + 14, cross=17 + 2 * 9, turns=8, band=2 + 2, ring=1, charts=153 + 4, lap=1 + 1 + 4 + 1, apart=1 + 24, families=5, verdict=3 + 1 + 2 * 8 + 1)     # the lap: the free chart, the tetrahedron with the ring, four beads in the faces, the middle with its coin. apart: the cube in the cube, and 24 coins. verdict: the parts O1, O4, and O2 with O3, for a rod goes up between them; the open frame; eight corners of each of two premises; and one dash
     for i, x in both.items():
         n, r = sum(len(q['data']) for q in x['groups']), M[i]
         b = open(os.path.join(ATLAS, 'models', i + '.glb'), 'rb').read()
@@ -1085,7 +1087,9 @@ def algebra_checks():
         ok('%s: parts in the geometry, in the GLB and in the STEP assembly' % i, b[:4] == b'glTF' and len(parts) == n == r['parts'] == r['step']['parts'] == len(re.findall(r'NEXT_ASSEMBLY_USAGE_OCCURRENCE', sp)) and all(q['extras']['meaning'] for q in parts), n)
         ok('%s: exact solids valid, mesh closed, in the expected number of pieces' % i, r['step']['valid'] and r['stl']['closed'] and r['stl']['pieces'] == pieces[i] and tri == r['stl']['triangles'] and os.path.getsize(st) == 84 + 50 * tri and r['mesh_vs_exact'] < .07, '%d pieces, %d triangles, volume within %.1f%% of exact' % (r['stl']['pieces'], tri, 100 * r['mesh_vs_exact']))
     ren = jload(os.path.join(ATLAS, 'stills', 'renders.json'))
-    ok('the path-traced pictures show the present geometry', ren == {n + '-' + t: {i: h for i, h in spec.items() if (i in X) == (n == 'algebra')} for n in ('algebra', 'families') for t in ('light', 'dark')})
+    eye = ren.pop('verdict-at', {})
+    ok('the path-traced pictures show the present geometry', ren == {n + '-' + t: {i: h for i, h in spec.items() if (i in X if n == 'algebra' else i == n)} for n in ('algebra', 'families', 'verdict') for t in ('light', 'dark')})
+    same('the page knows where the camera of the picture of the verdict saw each claim', read_js('meta.js')['eye'], eye)
     t = read(os.path.join(ATLAS, 'plates', 'algebra.svg')) + read(os.path.join(ATLAS, 'plates', 'algebra-2.svg'))
     m = re.search(r'data-squares="(\d+)" data-white="(\d+)"', t)
     same('algebra.svg: the flat map of the charts in which every two contacts share a mark, all and white', [int(v) for v in m.groups()], [X['charts']['steps'][3], X['charts']['steps'][4]])
@@ -1271,6 +1275,8 @@ def page_checks(dag):
         ok('%s: no error, no warning, no network request' % p['page'], not p['log'], '; '.join(p['log'])[:400] or 'ready in %.1f s with software rendering' % (p['ms'] / 1000))
         q = p['phone']
         ok('%s on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high' % p['page'], q['wide'] <= 0 and not q['cut'] and q['tab'] and all(h >= 320 for h in q['stage']), q)
+        hid = {k: v for k, v in p['names'].items() if v['under'] or v['cut'] or not v['all']}
+        ok('%s: in every 3D view no name lies under the hint, and the edge cuts none' % p['page'], not hid, hid or '%d views, %d names' % (len(p['names']), sum(v['all'] for v in p['names'].values())))
         ok('%s: no word for a tone stands there with its braces' % p['page'], not p['raw'], p['raw'])
         ok('%s: nothing wider than the window, every control named' % p['page'], p['overflow'] <= 0 and p['unnamed'] == 0, 'overflow %d, unnamed %d' % (p['overflow'], p['unnamed']))
     c = P['home']['counts']
@@ -1496,6 +1502,13 @@ def words_check():
     """the special words: each one is in use, has a meaning and a source that exists"""
     W, C, R = jload(os.path.join(HERE, 'words.json')), read_js('claims.js')['nodes'], {r['id'] for r in read_js('records.js')}
     res = read(os.path.join(ATLAS, 'RESULTS.md'))
+    F = [w for w in W if w.get('first')]
+    ok('words: the first words of the pages have a meaning and a source that exists', len(F) >= 12 and all(w['say'] and (w['from'].startswith('RESULTS.md') or os.path.exists(os.path.join(REPO, w['from']))) for w in F), '%d words' % len(F))
+    obelisk = next(w for w in F if w['word'] == 'Obelisk')
+    ok('words: what Obelisk is stands in its register, word for word', 'Obelisk is ' + obelisk['say'].split(': ', 1)[1].split('. ')[0] in read(os.path.join(REPO, obelisk['from'])), obelisk['from'].split('/')[-1])
+    lost_ = [w['word'] for w in F if w['from'].startswith('RESULTS.md') and not all(re.search(r'^#+ (?:%s %s )' % (k, n), res, re.M) or (k == 'Section' and re.search(r'^## %s\. ' % n, res, re.M)) for k, l in re.findall(r'(Definition|Proposition|Theorem|Section)s? ([\d, and]+)', w['from']) for n in re.findall(r'\d+', l))]
+    ok('words: each statement that a first word names exists', not lost_, lost_ or 'all')
+    W = [w for w in W if not w.get('first')]
     idle = [w['word'] for w in W if not any(re.search(w['find'], n['label'], 0 if re.search(r'\d|\\d', w['find']) else re.I) for n in C)]
     lost = [w['word'] for w in W if (re.match(r'[RM]\d*-\d+$', w['from']) and w['from'] not in R)
             or (w['from'].startswith('RESULTS.md') and not all(re.search(r'^#+ (?:%s %s )' % (k, n), res, re.M) or (k == 'Section' and re.search(r'^## %s\. ' % n, res, re.M))
@@ -1736,9 +1749,12 @@ def corrections_checks():
     t, S = read(os.path.join(ATLAS, 'plates', 'corrections.svg')), next(D for D in docs if D['name'] == 'STATE.md')
     same('corrections.svg: findings by grade and by being named', dict(Counter(re.findall(r'data-id="[^"]+" data-grade="(\w+)" data-named="(\d)"', t))), dict(Counter((f['grade'], str(int(bool(f['cites'])))) for f in F)))
     new = lambda p, q: bool((set(tag.findall(W[q])) - set(tag.findall(W[p]))) & known)
+    plain = lambda t: re.sub(r'\d+(?:[.,]\d+)*', '#', t)
     last = len(S['editions']) - 1
     same('corrections.svg: strokes and ticks', [dict(Counter(re.findall(r'data-kind="(\w+)"', t))), dict(Counter(re.findall(r'data-joint="(\w+)"', t)))],
-         [dict(Counter(['old' for _, _, v in S['lines'] for _ in v[1:]] + ['now' if b == last else 'out' for _, b, _ in S['lines']])), dict(Counter('named' if new(p, q) else 'other' for _, _, v in S['lines'] for (_, p), (_, q) in zip(v, v[1:])))])
+         [dict(Counter(['old' for _, _, v in S['lines'] for _ in v[1:]] + ['now' if b == last else 'out' for _, b, _ in S['lines']])), dict(Counter('named' if new(p, q) else 'num' if plain(W[p]) == plain(W[q]) else 'other' for _, _, v in S['lines'] for (_, p), (_, q) in zip(v, v[1:])))])
+    good = sum(f['grade'] == 'confirmed' for f in F)
+    ok('corrections.svg: faults are counted apart from what was found right', '%s faults and gaps in it, and %d times that something is right' % (format(len(F) - good, ','), good) in re.sub(r'<[^>]+>', ' ', t).replace('  ', ' ') or '%s faults and gaps in it' % format(len(F) - good, ',') in t, (len(F) - good, good))
     part = re.split(r'(?m)^## ', read(os.path.join(DEEP, 'STATE.md')))
     same('corrections.svg: withdrawn entries', len(re.findall('data-withdrawn="', t)), len(re.findall(r'(?m)^- ', next(p for p in part if p.startswith('Withdrawn')))))
 
@@ -1783,7 +1799,7 @@ def islands_page(p):
     same('islands: pairs in nearly the same words without a record of reading', c['copies'], sum(a >= 8500 and tie(i, j) for a, i, j in X['edges']))
     ok('islands: every column is drawn as high as its number, each in a place of its own', q['height'] < 1e-4 and q['places'] == q['n'] == len(X['cells']) // 4, '%d cells, largest difference %.1e' % (q['n'], q['height']))
     want = Counter({str(k + 1): v for k, v in Counter(X['role']).items() if k >= 0})
-    want['0'] = sum(k < 0 for k in X['role'])
+    want['0'], want['10'] = sum(k == -1 for k in X['role']), sum(k == -2 for k in X['role'])
     want['ground'] = q['n'] - N
     same('islands: columns by colour', {k: v for k, v in sorted(q['tones'].items())}, dict(sorted(want.items())))
     ok('islands: the pieces of land that are drawn are the groups that the panel counts, and the sheet stands at the level', all(a == b and same_ and sheet for _, a, b, same_, sheet in q['levels']), [v[:2] for v in q['levels']])
@@ -1810,10 +1826,24 @@ def corrections_page(p):
     S = docs['STATE']
     same('corrections: documents, passages, editions and changes of STATE, findings, withdrawn entries', [c[k] for k in ('documents', 'passages', 'editions', 'changes', 'findings', 'withdrawn')],
          [len(X['docs']), len(S['lines']), len(S['editions']), sum(len(v) - 1 for _, _, v in S['lines']), len(X['findings']), len(re.findall(r'data-withdrawn="', read(os.path.join(ATLAS, 'plates', 'corrections.svg'))))])
+    plain = lambda t: re.sub(r'\d+(?:[.,]\d+)*', '#', t)
+    ids = {f['id'] for f in X['findings']}
+    tags = lambda t: {i for i in re.findall(r'(?<![\w-])([A-Z]{1,3}\d{0,2}[a-z]?-\d{2,3})(?![\w-])', t) if i in ids}
+    steps = [[(X['words'][a[1]], X['words'][b[1]]) for _, _, v in D['lines'] for a, b in zip(v, v[1:])] for D in X['docs']]
+    only = [sum(plain(a) == plain(b) and not tags(b) - tags(a) for a, b in s) for s in steps]
+    said = {i for s in steps for a, b in s for i in tags(b) - tags(a)}
+    out_ = sum(l[1] < len(D['editions']) - 1 for D in X['docs'] for l in D['lines'])
+    right = sum(f['grade'] == 'confirmed' for f in X['findings'])
+    nn = lambda v: format(v, ',')
+    ok('corrections: the numbers in the first sentence: faults apart from what was found right, and changes of numbers apart from changes of words', all(w in c['sub'] for w in ('%d audits found %s faults and gaps, and %d times that something is right' % (len(X['audits']), nn(len(X['findings']) - right), right), 'changed %s times, and only its numbers %s times' % (nn(sum(map(len, steps)) - sum(only)), nn(sum(only))), '%s passages were taken out' % nn(out_))), c['sub'][:260])
+    same('corrections: changes of numbers only, in STATE', c['nums'], only[X['docs'].index(S)])
+    high = [f for f in X['findings'] if f['grade'] == 'high']
+    fate = Counter('changed' if f['id'] in said else 'named' if f['cites'] else 'unknown' for f in high)
+    ok('corrections: what the texts say about each fault that an audit called high', 'The %d high ones' % len(high) in c['high'] and 'For %d a change of words names the finding' % fate['changed'] in c['high'] and re.search(r'\b%d more (is|are) named' % fate['named'], c['high']) and 'For %d no text says what was done' % fate['unknown'] in c['high'], dict(fate))
     bad = [k for k, r in q['docs'].items() if r['layers'] != [sum(a <= e <= b for a, b, _ in docs[k]['lines']) for e in range(len(docs[k]['editions']))]]
     ok('corrections: in every document each layer is crossed by as many bricks as its edition has passages', len(q['docs']) == len(docs) and not bad, bad or '%d layers' % sum(len(r['layers']) for r in q['docs'].values()))
     ok('corrections: every brick is as wide as it has words and as high as it lived', all(r['wide'] < 1e-2 and r['tall'] < 1e-4 and r['out'] == 0 and r['same'] == 0 for r in q['docs'].values()), '%d bricks and plates' % sum(sum(r['kinds'].values()) for r in q['docs'].values()))
-    ok('corrections: solid are exactly the plates and the passages that were taken out', all(r['solid'] == sum(r['kinds'].get(k, 0) for k in ('named', 'other', 'out')) for r in q['docs'].values()))
+    ok('corrections: solid are exactly the plates and the passages that were taken out', all(r['solid'] == sum(r['kinds'].get(k, 0) for k in ('named', 'other', 'num', 'out')) for r in q['docs'].values()))
     ok('corrections: every difference, put together again, is the old and the new text', q['bad'] == 0 and q['diffs'] == sum(len(v) - 1 for D in X['docs'] for _, _, v in D['lines']), '%d differences' % q['diffs'])
     got = [str(k['got']) for k in p.get('keys', [])]
     ok('corrections, keyboard: the slider reaches both ends, and Enter opens a passage', got[0].startswith('edition 1 of') and got[1].startswith('edition %d of' % len(S['editions'])) and int(got[2].split()[0]) > 1, '; '.join(got))
@@ -1895,7 +1925,7 @@ def tour_check(G):
     same('reading path: the steps of tools/tour.json are on the pages', [(s['page'], s['at'], s['title'], s['text']) for s in steps], [(s['page'], s['at'], s['title'], s['text']) for s in read_js('meta.js')['tour']])
     href = lambda k: '%s?tour=%d%s' % (steps[k]['page'], k + 1, '#' + steps[k]['at'] if steps[k]['at'] else '')
     C, n = read_js('corrections.js'), lambda v: format(v, ',')
-    num = dict(claims=n(len(read_js('claims.js')['nodes'])), trials=n(len(read_js('join.js')['cases'])), inside=n(sum(len(x['cases']) for x in read_js('join.js')['sets'] if len(x['of']) == 1)), across=n(sum(len(x['cases']) for x in read_js('join.js')['sets'] if len(x['of']) > 1)), results=n(len(read_js('ledger.js')['results'])), alone=n(sum(not r['needs'] for r in read_js('ledger.js')['results'])), lanes=n(len(read_js('lanes.js')['lanes'])), audits=n(len(C['audits'])), findings=n(len(C['findings'])))
+    num = dict(claims=n(len(read_js('claims.js')['nodes'])), trials=n(len(read_js('join.js')['cases'])), inside=n(sum(len(x['cases']) for x in read_js('join.js')['sets'] if len(x['of']) == 1)), across=n(sum(len(x['cases']) for x in read_js('join.js')['sets'] if len(x['of']) > 1)), results=n(len(read_js('ledger.js')['results'])), alone=n(sum(not r['needs'] for r in read_js('ledger.js')['results'])), lanes=n(len(read_js('lanes.js')['lanes'])), audits=n(len(C['audits'])), findings=n(len(C['findings'])), faults=n(sum(f['grade'] != 'confirmed' for f in C['findings'])))
     for i, (s, g) in enumerate(zip(steps, G)):
         want = s['title'] + (' ' if s['title'][-1] in '?!' else '. ') + re.sub(r'\{(\w+)\}', lambda m: num[m[1]], s['text'])
         ok('reading path, step %d: %s' % (i + 1, s['title']), not g['log'] and s['want'] in g['shows'] and g['text'] == want and g['next'] == (href(i + 1) if i + 1 < len(steps) else 'index.html') and g['wide'] <= 0 and all(h >= 320 for h in g['stage']), {k: g[k] for k in ('shows', 'next', 'wide', 'high', 'stage', 'log')} if s['want'] in g['shows'] and g['text'] == want else g)
@@ -1907,7 +1937,12 @@ def home_page(p):
     t = re.sub(r'\s+', ' ', c['said'])
     ok('home: says at the top that agents wrote it, that no human expert has reviewed it, and that it makes no claim about physics', 'Agent-written research notes. No human expert has reviewed them. They make no claim about physics.' in t)
     ok('home: quotes F1, F2 and the verdict', all(q['text'].replace('`', '') in t for q in read_js('meta.js')['primitives']) and 'under the existing primitives, none of the four is forced.' in t)
-    same('home: the same number of claims in all three places', c['claims'], [str(len(cl['nodes']))] * 3)
+    same('home: the same number of claims in both places', c['claims'], [str(len(cl['nodes']))] * 2)
+    eye, NB, role = read_js('meta.js')['eye'], {n['id']: n for n in cl['nodes']}, dict(countermodel='Countermodel', derived='Derived under its premises', supplied='Supplied')
+    place = lambda i: ['%.2f%%' % (100 * v) for v in eye[i]]
+    spot = {i: [l, x, y] for i, l, x, y in c['spots']}
+    ok('home: every ball and every cage of the picture of the verdict is a link that says its claim and its role, at the place where the camera saw it', sorted(spot) == sorted(i for i in eye if i in NB and i != 'Q-join') and all(l.startswith('%s. %s.' % (NB[i]['short'], role[NB[i]['status']])) and [round(float(v[:-1]), 1) for v in (x, y)] == [round(float(v[:-1]), 1) for v in place(i)] for i, (l, x, y) in spot.items()), '%d links' % len(spot))
+    same('home: the names on the parts of the slab, and on the open question', [t for t, _, _ in c['parts']], ['%s %snot fixed' % (o, re.search(r"%s: \{ name: '([^']+)'" % o, read(os.path.join(ATLAS, 'assets', 'atlas.js'))).group(1)) for o in ('O1', 'O2', 'O3', 'O4')] + ['Open: do the least supplies join into one contract?'])
     up, B = {e['source'] for e in cl['edges'] if e['target'] == 'Q' and e['kind'] == 'rests'}, {n['id']: n for n in cl['nodes']}
     want = []
     for o in ('O1', 'O2', 'O3', 'O4'):
@@ -1924,7 +1959,8 @@ def home_page(p):
     ok('home: every open problem with its question, what is known, and its links', [q[0] for q in c['problems']] == [p['id'] for p in R_] and all(flat(p['ask']) in flat(q[1]) and flat(p['known']) in flat(q[1]) and p['settle'][1:] in flat(q[1]) and q[2] == [l[0] for l in (p['link'], p.get('more')) if l] and q[3] == ('%s/%s' % (p['range']['low'], p['range']['high']) if 'range' in p else '') for p, q in zip(R_, c['problems'])), len(R_))
     S = [b for s in X['doc'] for b in s['blocks'] if 'kind' in b]
     Y = read_js('gaussian.js')
-    numbers = lambda X: (lambda B: [len(B), sum(b['kind'] != 'Definition' for b in B), len(X['lean']), len(X['tested']), len(X['refs']), 0])([b for s in X['doc'] for b in s['blocks'] if 'kind' in b])
+    whole = lambda X: sum(not re.search(r'\b(not|hypothesis)\b', l['not_'], re.I) for l in X['lean'].values())
+    numbers = lambda X: (lambda B: [len(B), sum(b['kind'] != 'Definition' for b in B), whole(X), len(X['lean']) - whole(X), len(X['tested']), len(X['refs']), 0])([b for s in X['doc'] for b in s['blocks'] if 'kind' in b])
     same('home: the numbers of the cards for the two papers', c['paper'], numbers(X) + numbers(Y))
 
 
@@ -1949,6 +1985,52 @@ def tone_checks():
 def palette_contrast(a, b):
     import palette
     return palette.contrast(a, b)
+
+
+def verdict_checks():
+    """the first picture of the home page: what stands under the slab, its signs, rings and break lines against the claim graph, and one camera behind the names and the links"""
+    say()
+    say('4d8. The verdict as one object')
+    V, C = read_js('verdict.js'), read_js('claims.js')
+    N, at, G = {n['id']: n for n in C['nodes']}, V['at'], V['solid']['groups']
+    under = lambda i: [e['source'] for e in C['edges'] if e['kind'] == 'rests' and e['target'] == i]
+    todo, got = under('Q'), []
+    while todo:
+        got.append(todo.pop())
+        todo += under(got[-1])
+    same('verdict: below the slab stand exactly the claims that carry it, and what they rest on', sorted(i for i in at if i in N and i != 'Q-join'), sorted(got))
+    tags = lambda f: Counter(t for g in G if f(g) for t in g['tags'])
+    is_ = lambda r: {i for i in got if N[i]['status'] == r}
+    same('verdict: one half ball for each countermodel, one ball for each derived claim, eight corners for each premise', [tags(lambda g: g['kind'] == 'half'), tags(lambda g: g['kind'] == 'ball' and g['mat'] == 'derived'), tags(lambda g: g['kind'] == 'ball' and g['mat'] == 'supplied')], [Counter(is_('countermodel')), Counter(is_('derived')), Counter({i: 8 for i in is_('supplied')})])
+    bare = {i for i in got if N[i]['status'] != 'supplied' and not under(i)}
+    same('verdict: a break line under exactly the claims for which the graph draws no support', set(tags(lambda g: g['name'] == 'no support is drawn')), bare)
+    ring = lambda w: set(tags(lambda g: g['name'] == 'rechecked by the deep pass: ' + w))
+    same('verdict: a whole ring and half a ring', [ring('all of it'), ring('a part')], [{i for i in got if N[i]['recheck'] == k} for k in ('full', 'part')])
+    slabs = [(d[0], d[3]) for g in G if g['kind'] == 'slab' for d in g['data']]
+    ok('verdict: four equal parts, and each countermodel hangs from the part of its own question', len(slabs) == 4 and len({w for _, w in slabs}) == 1 and all(abs(at[i][0] - slabs[int(N[i]['obligation'][1]) - 1][0]) < slabs[0][1] / 2 for i in under('Q')), slabs)
+    rods = tags(lambda g: g['mat'] == 'open' and g['kind'] == 'rod')
+    same('verdict: the frame of the open question has its two long upper edges broken', rods, Counter({'Q-join': 12 + 2}))
+    # one camera: the claims stand in one plane, so four of them fix the map from that plane to the picture, and all the others must obey it
+    eye, L = read_js('meta.js')['eye'], sorted(got)
+    far = sorted(L, key=lambda i: (at[i][0], at[i][1]))
+    four = ['O1-happen', 'R6-hist', 'S-lift', 'S-acc']
+    M = []
+    for i in four:
+        (x, y, _), (u, v) = at[i], eye[i]
+        M += [[x, y, 1, 0, 0, 0, -u * x, -u * y, u], [0, 0, 0, x, y, 1, -v * x, -v * y, v]]
+    for c in range(8):
+        p = max(range(c, 8), key=lambda r: abs(M[r][c]))
+        M[c], M[p] = M[p], M[c]
+        M[c] = [a / M[c][c] for a in M[c]]
+        for r in range(8):
+            if r != c:
+                M[r] = [a - M[r][c] * b for a, b in zip(M[r], M[c])]
+    h = [m[8] for m in M] + [1]
+    see = lambda x, y: [(h[k] * x + h[k + 1] * y + h[k + 2]) / (h[6] * x + h[7] * y + 1) for k in (0, 3)]
+    off = max(abs(a - b) for i in far for a, b in zip(see(*at[i][:2]), eye[i]))
+    ok('verdict: one camera saw all the claims where the names and the links stand', off < 2e-3 and len(far) == len(got), 'at most %.2f%% of the picture off, %d claims, 4 of them used to find the camera' % (100 * off, len(far)))
+    O = [eye[o] for o in ('O1', 'O2', 'O3', 'O4')]
+    ok('verdict: the four parts stand in one line at equal distances in the picture too, and the open question above them', max(abs(p[1] - O[0][1]) for p in O) < 1e-3 and max(abs((b[0] - a[0]) - (O[1][0] - O[0][0])) for a, b in zip(O, O[1:])) < 1e-3 and eye['Q-join'][1] < O[0][1], O)
 
 
 def problems_checks():
@@ -2104,6 +2186,8 @@ def ledger_page(p):
     zero = sum(not r['needs'] for r in R)
     costs = [len(r['needs']) for r in R if r['needs']]
     ok('ledger: the numbers in the first sentence', '%d of its %d main results stand on the register alone. The others stand on %d to %d premises' % (zero, len(R), min(costs), max(costs)) in q['sub'], q['sub'][:160])
+    part = [r['id'] for r in R if r['range'][0] == 'list']
+    same('ledger: a cut through the ball of each result that was computed for a list of cases, in 3D', c['cuts'], len(part))
     same('ledger: dashes under a ball are grey exactly for what stands on the register alone', q['grey'], [r['id'] for r in R if r['role'] == 'derived' and not r['needs']])
     ok('ledger: no name of a result is cut by the edge, from either direction, also in a low and in a narrow picture', len(q['ends']) == 6 and all(v >= 4 for v in q['ends']), ', '.join('%.0f' % v for v in q['ends']) + ' pixels to the edge')
     same('ledger: the number at the end of each row and under each column', q['sums'], [[sum(i in r['needs'] for r in R) for i in used], [len(r['needs']) for r in R]])
@@ -2121,6 +2205,7 @@ def lanes_page(p):
     L, c, q = X['lanes'], p['probe']['counts'], p['probe']
     same('lanes: lanes in the table, in the list and as threads', [c['lanes'], c['rows'], c['three']['threads']], [len(L)] * 3)
     same('lanes: filled cells and bare lists in the table', [c['cells'], c['lists']], [sum(k > 0 and i != j for i, l in enumerate(L) for j, k in enumerate(l['pins'][-1]['known'])), sum(v == 2 for l in L for v in l['pins'][-1]['tight'])])
+    same('lanes: one post for each lane that lies in the past of the chosen commit', c['three']['skin'], q['one']['want']['past'])
     same('lanes: beads in 3D, one for each pinned commit', c['three']['beads'], sum(len(l['pins']) for l in L))
     same('lanes: dark threads and lines of the chosen commit in 3D', [q['one']['drawn']['past'][0], q['one']['drawn']['ties']], [q['one']['want']['past'], q['one']['want']['ties']])
     same('lanes: two chosen commits in 3D, filled and outlined threads', q['two']['drawn'], q['two']['want'])
@@ -2233,7 +2318,7 @@ def main():
     if os.environ.get('ATLAS_READS'):
         sys.addaudithook(watch)
     dag = part(data_checks)
-    for f in (headline_checks, encoding_checks, algebra_checks, twins_checks, shares_checks, join_checks, ledger_checks, worlds_checks, problems_checks, tone_checks, places_checks, lanes_checks, results_checks, gaussian_checks, figure3_check, figure4_check, papers_checks, islands_checks,
+    for f in (headline_checks, encoding_checks, algebra_checks, twins_checks, shares_checks, join_checks, ledger_checks, worlds_checks, verdict_checks, problems_checks, tone_checks, places_checks, lanes_checks, results_checks, gaussian_checks, figure3_check, figure4_check, papers_checks, islands_checks,
               corrections_checks, pictures_check, print_check, words_check):
         part(f)
     if '--quick' not in sys.argv:

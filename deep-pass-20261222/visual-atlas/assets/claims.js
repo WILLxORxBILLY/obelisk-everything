@@ -45,7 +45,9 @@
   svg.innerHTML = P.svg;
   host2.append(svg);
   const V = { x: 0, y: 0, k: 1 }, G = {};
-  const size2 = () => { const r = host2.getBoundingClientRect(); return [Math.max(1, r.width), Math.max(1, r.height)]; };
+  const size2 = () => { const r = svg.getBoundingClientRect(); return [Math.max(1, r.width), Math.max(1, r.height)]; };
+  /* the banner lies over the upper edge. The plate starts under it */
+  const top2 = () => { const b = A.$('#banner'); return b && !b.hidden ? b.offsetHeight + 16 : 0; };
   const draw2 = () => { const [w, hh] = size2(); svg.setAttribute('viewBox', `${V.x} ${V.y} ${w / V.k} ${hh / V.k}`); const r = mini.querySelector('.vp'), p = [Math.max(0, V.x), Math.max(0, V.y), Math.min(P.w, V.x + w / V.k), Math.min(P.h, V.y + hh / V.k)]; r.setAttribute('x', p[0]); r.setAttribute('y', p[1]); r.setAttribute('width', Math.max(0, p[2] - p[0])); r.setAttribute('height', Math.max(0, p[3] - p[1])); };
   /* a small map of the whole plate: where am I? Click or drag in it to go elsewhere */
   const mini = h('div', { class: 'mini', html: `<svg viewBox="-12 -12 ${P.w + 24} ${P.h + 24}" role="img" aria-label="A small map of the whole plate with a frame around the part that is shown">${Object.entries(L.boxes).map(([id, b]) => `<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="8" fill="${BEAM(id) ? 'none' : 'var(--line-2)'}" stroke="${id === 'Q' ? 'var(--countermodel)' : id === 'Q-join' ? 'var(--open)' : 'none'}" stroke-width="14"/>`).join('')}<rect class="vp" fill="none" stroke="var(--ink)" stroke-width="16"/></svg>` });
@@ -55,7 +57,7 @@
     m.addEventListener('pointerdown', (e) => { m.setPointerCapture(e.pointerId); go(e); }); m.addEventListener('pointermove', (e) => { if (e.buttons) go(e); });
   }
   host2.append(mini, h('div', { class: 'strip' }, h('div', { 'aria-hidden': 'true' }, h('span', { html: `<svg width="28" height="12" viewBox="-14 -6 28 12"><path d="${A.breakLine(0, 0, 1)}" stroke="var(--ink-2)" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>no support drawn` }), Object.entries(A.ROLE).map(([k, v]) => h('span', { html: A.glyphSVG(k, 'none', 17) + A.esc(v.name) })), Object.entries(A.EDGE).map(([k, v]) => h('span', { html: `<svg width="34" height="10" viewBox="0 0 34 10"><path d="M1 5H33" stroke="var(--ink-2)" stroke-width="${k === 'analogy' ? 2.2 : 1.7}"${v.dash ? ` stroke-dasharray="${v.dash}"` : ''} stroke-linecap="${k === 'analogy' ? 'round' : 'butt'}"/></svg>` + A.esc(v.name) })))));
-  const frame2 = (b, pad, max) => { const [w, hh] = size2(), k = Math.min((w - 2 * pad) / b[2], (hh - 2 * pad) / b[3], max || 9); return { k, x: b[0] + b[2] / 2 - w / 2 / k, y: b[1] + b[3] / 2 - hh / 2 / k }; };
+  const frame2 = (b, pad, max) => { const [w, h0] = size2(), t = top2(), hh = h0 - t, k = Math.min((w - 2 * pad) / b[2], (hh - 2 * pad) / b[3], max || 9); return { k, x: b[0] + b[2] / 2 - w / 2 / k, y: b[1] + b[3] / 2 - (t + hh / 2) / k }; };
   let anim2;
   function to2(t) {
     cancelAnimationFrame(anim2);
@@ -362,7 +364,7 @@
     addEventListener('atlas-theme', paint);
     paint();
     if (STILL) { /* for the home page's still image: larger names, because it is shown smaller. The names of the rounds are metadata and stay out */
-      for (const e of host3.querySelectorAll('.hud')) e.hidden = true;
+      for (const e of host3.querySelectorAll('.hint')) e.hidden = true;
       for (const t of lab.items) { const k = HERO ? 2 : 1.4; if (!t.world) { t.size *= k; t.off = t.off.map((v) => v * k); } else if (t.min) t.min *= HERO ? 2.1 : 1.2; }
       (stage.onresize = () => { const f = stage.rig.frame(box(HERO ? 560 : 90), { yaw: -0.44, pitch: 0.15, persp: 1 }, 1); stage.rig.go(HERO ? f : { ...f, span: f.span * 0.9, y: f.y + L.h * 0.055 }, true); })();
     }
@@ -451,7 +453,7 @@
     const e = E.get(n.id).map((k) => edges[k]), up = e.filter((x) => x.kind === 'rests' && x.target === n.id).map((x) => x.source), down = e.filter((x) => x.kind === 'rests' && x.source === n.id).map((x) => x.target), other = e.filter((x) => x.kind !== 'rests');
     const head = [h('div', { class: 'chips' }, h('span', { class: 'chip' }, h('span', { html: A.glyphSVG(n.status, 'none', 16) }), A.ROLE[n.status].name), h('span', { class: 'chip q' }, A.EVID[n.recheck].name), h('span', { class: 'chip q' }, n.obligation === 'all' ? 'All four' : n.obligation + ' ' + A.OBL[n.obligation].name)), h('h2', { style: 'margin-top:8px' }, n.short || n.label)];
     if (n.id === 'Q') {
-      drawer.open(head, [h('p', { class: 'full' }, C.verdict), where('deep-pass-20261222/joint-audit-20270101/AUDIT.md, section 1'),
+      drawer.open(head, [h('p', { class: 'full' }, A.marked(C.verdict)), h('p', { class: 'note' }, '\u201cI\u201d is the AI agent of the deep pass. \u201cPublished\u201d means: in a branch of a repository. No journal and no human expert has reviewed it.'), where('deep-pass-20261222/joint-audit-20270101/AUDIT.md, section 1'),
         changes(n),
         ...C.status.map((s) => A.section(`${s.id} ${A.OBL[s.id].name}: ${A.OBL[s.id].ask}`, h('dl', { class: 'ob' }, h('dt', {}, 'Audit'), h('dd', {}, s.before), h('dt', {}, 'Replies'), h('dd', {}, s.added), h('dt', {}, 'Now'), h('dd', {}, h('b', {}, s.now))), window.ATLAS.twins ? h('p', { style: 'margin:8px 0 0' }, h('a', { href: 'twins.html#' + s.id }, 'See the two worlds')) : null, h('p', { class: 'note', style: 'margin:10px 0 2px' }, 'Carried by'), list(carriers[s.id].rests), h('p', { class: 'note', style: 'margin:6px 0 0' }, checkSay(s.id)), ...laterLists(s.id)))]);
       return;
@@ -459,12 +461,13 @@
     const fall = [...fallen(n.id)].filter((i) => !BEAM(i));
     drawer.open(head, [
       h('p', { class: 'full' }, n.label), A.wordsIn(n.label).length ? A.wordList(A.wordsIn(n.label)) : null, A.formula(n.tex),
-      n.id === 'Q-join' ? h('p', { class: 'full' }, C.open.replace(/\*\*/g, '')) : null,
+      n.id === 'Q-join' ? h('p', { class: 'full' }, A.marked(C.open)) : null,
       n.status === 'supplied' ? h('p', { class: 'warn', style: 'margin-top:12px' }, 'Supplied. Nothing in the existing primitives forces it, and nobody adopted it.') : null,
       fall.length && n.status === 'supplied' ? h('div', { style: 'margin-top:12px' }, h('button', { class: 'btn', onclick: () => withdraw(n.id) }, 'Withdraw this premise and see what loses it')) : n.status === 'supplied' ? h('p', { class: 'note', style: 'margin-top:10px' }, 'Nothing in the graph rests on it, so there is nothing to withdraw here.') : null,
       twinOf(n.id) ? h('p', { style: 'margin-top:12px' }, h('a', { class: 'btn', style: 'text-decoration:none;display:inline-flex;align-items:center', href: 'twins.html#' + twinOf(n.id) }, 'See the two worlds')) : null,
       n.id in JOIN ? h('p', { style: 'margin-top:12px' }, h('a', { class: 'btn', style: 'text-decoration:none;display:inline-flex;align-items:center', href: 'join.html' + (JOIN[n.id] && '#' + JOIN[n.id]) }, 'See which supplies were tried together')) : null,
       SHARES[n.id] ? h('p', { style: 'margin-top:8px' }, h('a', { class: 'btn', style: 'text-decoration:none;display:inline-flex;align-items:center', href: 'shares.html#' + SHARES[n.id] }, 'See what the order does to the shares')) : null,
+      n.id === 'R5-conv' ? A.section('Who proved it, and at what price', h('p', { class: 'note', id: 'equal' }, D.meta.equal.say), h('p', { class: 'note' }, `The one premise below stands for ${D.meta.equal.needs.length} on the page Premises: ${D.meta.equal.needs.join(', ')}. `, h('a', { href: 'ledger.html#r=equal' }, 'See each of them'))) : null,
       n.solid.length ? A.section('As a solid object', h('ul', { class: 'links' }, n.solid.map(([i, name, how]) => h('li', {}, h('a', { href: 'algebra.html#e=' + i, style: 'grid-template-columns:1fr' }, h('span', {}, name, h('span', { class: 'rel' }, { shows: 'shows this claim', limited: 'is limited by this claim', stands: 'stands on this premise' }[how]))))))) : null,
       n.premises.length && n.status !== 'supplied' ? A.section('Stands on these supplied premises', list(n.premises)) : n.terms != null ? A.section('Stands on', h('p', { class: 'note' }, gapSay(n), ' The records and the release\u2019s own premises below say more.')) : null,
       A.section('Who checked it', h('p', { class: 'note' }, h('b', {}, A.EVID[n.recheck].name + '. '), n.recheck === 'none' ? 'The evidence below is the source\u2019s own.' : n.recheck_why), h('dl', { class: 'ob' }, h('dt', {}, 'Evidence'), h('dd', {}, n.evidence), n.checked_here ? [h('dt', {}, 'Tool'), h('dd', {}, n.checked_here)] : null)),
@@ -537,11 +540,11 @@
     drawer.close();
     S.cut = id;
     banner(); refresh(); to2(all2());
-    if (T3) T3.look(T3.stage.view || 'angle');
+    if (T3) { T3.stage.roof = top2(); T3.look(T3.stage.view || 'angle'); }
   }
   function banner() {
     const b = A.$('#banner');
-    if (!S.cut) { b.hidden = true; return; }
+    if (!S.cut) { b.hidden = true; if (T3) T3.stage.roof = 0; return; }
     const f = fallen(S.cut), lost = [...f].filter((i) => !BEAM(i)), O = ['O1', 'O2', 'O3', 'O4'], bad = O.filter((o) => carriers[o].rests.every((i) => f.has(i))), hit = O.filter((o) => carriers[o].rests.some((i) => f.has(i)));
     const keep = hit.map((o) => `${o} keeps ${carriers[o].rests.filter((i) => !f.has(i)).map((i) => '\u201c' + by.get(i).short + '\u201d').join(', ')}`).join('; ');
     b.hidden = false;
@@ -571,7 +574,7 @@
   A.$('#cam').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) camera(b.dataset.v); });
   A.$('#open').addEventListener('input', (e) => { S.open = e.target.value / 100; if (T3) T3.stage.invalidate(); });
   A.$('#batches').addEventListener('click', (e) => { const r = A.$('#rounds'); r.hidden = !r.hidden; e.currentTarget.setAttribute('aria-expanded', String(!r.hidden)); });
-  A.$('#rounds').append(...layers.map((r) => h('label', { title: 'A reading round is collection metadata, not time in the theory' }, h('input', { type: 'checkbox', checked: true, onchange: (e) => { e.target.checked ? S.rounds.add(r) : S.rounds.delete(r); refresh(); } }), A.roundName(r))));
+  A.$('#rounds').append(...layers.map((r) => h('label', { title: 'A batch is what the deep pass collected together. It is no time in the theory' }, h('input', { type: 'checkbox', checked: true, onchange: (e) => { e.target.checked ? S.rounds.add(r) : S.rounds.delete(r); refresh(); } }), A.roundName(r))));
   A.$('#filter').append(...[['all', 'all claims'], ...Object.entries(A.ROLE).map(([k, v]) => [k, v.short]), ['checked', 'rechecked here'], ['reported', 'reported only']].map(([v, t]) => h('option', { value: v }, t)));
   A.$('#filter').addEventListener('change', (e) => { S.filter = e.target.value; refresh(); });
   addEventListener('keydown', (e) => {

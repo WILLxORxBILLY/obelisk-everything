@@ -12,13 +12,16 @@ What the atlas was built from.
 
 | Field | Shape | Meaning |
 |---|---|---|
+| `equal` | map, 2 entries | Who proved that the shares become equal after complete rounds, for which starts, and on which premises: the same words for the pages Premises, Claims and Results |
+| `eye` | map, 18 entries | Where the picture of the verdict on the home page shows each claim: from 0 to 1, across and down, from `stills/renders.json` |
+| `obelisk` | map, 2 entries | What Obelisk is, in the words of its register, with the place |
 | `primitives` | list, 4 entries | The words of F1 and F2, each with its place |
 | `sheets` | list, 18 entries | The print sheets in `plates/`: the view, the name of the file, and whether there is an SVG beside the PDF, from `tools/views.json` |
 | `tour` | list, 12 entries | The reading path: the page, the state and the words of each step, from `tools/tour.json` |
 | `deep_pass_commit` | text | The newest commit that touches the files the atlas reads |
 | `deep_pass_version` | whole number | The newest numbered version of the deep pass at that commit |
 | `deep_pass_subject` | text | The first line of that commit message |
-| `rounds` | list, 11 entries | The reading rounds: name, what was read, the readers, the number of pinned commits, and the place. When something was collected stands there as a fact about the collection, not about the theory |
+| `rounds` | list, 11 entries | The batches: name, what was read, the readers, the number of pinned commits, and the place. When something was collected stands there as a fact about the collection, not about the theory |
 | `readers` | list, 74 entries | Each reader file with its number of records |
 | `record_count` | whole number | All reader records |
 | `sources` | list, 12 entries | Each source file with its sha256 |
@@ -133,7 +136,7 @@ What each result of the deep pass costs: the premises that were supplied for it,
 |---|---|---|
 | `stones` | list, 10 entries | What the register gives, leaves open or only proposes: one entry for each row of the first table of the ledger, with its line |
 | `premises` | list, 29 entries | Every premise of the ledger with its words, its status, where the ledger says it is used, and its line. Then the premises that the texts name without a number, each with the sentence that names it. `state` says whether a result here needs it |
-| `results` | list, 18 entries | The results, fewest premises first: role, what it says, the premises it needs, the sentences that name them with their places, the last line of each log of its checks, a small world in which one can see it, and what this atlas counted again |
+| `results` | list, 18 entries | The results, fewest premises first: role, what it says, the premises it needs, the sentences that name them with their places, the last line of each log of its checks, how far it is shown (for all cases, or for a list), a small world in which one can see it, and what this atlas counted again |
 | `left` | list, 4 entries | Results that the ledger names and that are not drawn, with the reason |
 | `sayings` | map, 3 entries | Sentences that the page quotes, with their places |
 | `limits` | list, 4 entries | What the picture does not say |
@@ -260,12 +263,25 @@ The eight objects of the algebra, as geometry.
 | `materials` | map, 5 entries | Colour, roughness and edge of each material |
 | `notes` | map, 8 entries | The words for each object: what it shows, what it stands on, which claims it belongs to |
 
+## `data/verdict.js`
+
+The verdict as one solid object: a slab in four parts, and the claims that carry it.
+
+- **Made by:** `tools/verdict.py`
+- **From:** `data/claims.js`: the relations of the kind rests that lead to the verdict
+- **On a page:** `window.ATLAS.verdict`
+
+| Field | Shape | Meaning |
+|---|---|---|
+| `solid` | map, 5 entries | The parts, group by group: kind, material, name, radius, and for each part its numbers in millimetres and the claim it belongs to |
+| `at` | map, 18 entries | For each claim, for each part of the slab and for the open question: the point that the picture on the home page names |
+
 ## `data/models.js`
 
-The CAD files of the eight objects, and of the five families of meanings.
+The CAD files of the eight objects, of the five families of meanings, and of the verdict.
 
 - **Made by:** `tools/models.py`
-- **From:** `data/algebra.js` and `data/worlds.js`
+- **From:** `data/algebra.js`, `data/worlds.js` and `data/verdict.js`
 - **On a page:** `window.ATLAS.models`
 
 | Field | Shape | Meaning |
@@ -279,6 +295,7 @@ The CAD files of the eight objects, and of the five families of meanings.
 | `lap` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
 | `apart` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
 | `families` | map, 5 entries | The five families of meanings. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
+| `verdict` | map, 5 entries | The verdict as one object. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
 
 ## `data/twins.js`
 
@@ -453,9 +470,9 @@ The encoding contract: what every colour and every mark stands for.
 | `colour` | map, 9 entries | For each evidence role: hue, name, meaning |
 | `neutral` | map, 2 entries | What the greys stand for |
 | `ties` | map, 3 entries | What ink, dash and weight stand for |
-| `views` | map, 12 entries | For each view: each mark, its fact and its map |
+| `views` | map, 13 entries | For each view: each mark, its fact and its map |
 | `hex` | map, 2 entries | The colours, light and dark |
-| `words` | list, 33 entries | The special words in the claims: the word, the pattern that finds it, its meaning, and the record or statement that the meaning comes from |
+| `words` | list, 47 entries | The special words in the claims: the word, the pattern that finds it, its meaning, and the record or statement that the meaning comes from |
 
 ## `data/checks.js`
 

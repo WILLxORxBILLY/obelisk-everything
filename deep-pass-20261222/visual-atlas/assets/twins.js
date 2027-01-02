@@ -108,7 +108,7 @@
     A.say(`${A.OBL[id].name}. ${NOTE[id].title}. ${NOTE[id].lead}`);
   }
   function choose(i) { S.add = S.add === i ? -1 : i; show(); stage.rig.go(home()); const a = NOTE[S.id].adds[S.add]; A.say(a ? `${a.name}. ${effect(a)}` : 'No addition.'); }
-  const effect = (a) => (a.kind === 'reading' ? 'A reading. The two faces now differ.' : a.out.length > 1 ? 'A rule. It rules out both drawn worlds. Neither is made this way.' : `A rule. It rules out \u201c${NOTE[S.id].worlds[a.out[0]][0]}\u201d.`);
+  const effect = (a) => (a.kind === 'reading' ? 'One more observation. The two faces now differ.' : a.out.length > 1 ? 'A rule. It rules out both drawn worlds. Neither is made this way.' : `A rule. It rules out \u201c${NOTE[S.id].worlds[a.out[0]][0]}\u201d.`);
 
   /* ---------------------------------------------------------------- the console: what both show, what differs, what tells them apart */
   const HALF = [`<svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M3.4 -8.6a8.6 8.6 0 0 0 0 17.2z" fill="var(--countermodel)"/></svg>`, `<svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-3.4 -7.9a7.9 7.9 0 0 1 0 15.8z" fill="none" stroke="var(--countermodel)" stroke-width="1.5" stroke-linejoin="round"/></svg>`];

@@ -6,7 +6,7 @@
   const R = X.results, USED = A.ledgerUsed, TONES = ['supplied', 'derived', 'countermodel', 'open', 'ink', 'hair', 'stone', 'plate'], tone = (t) => TONES.indexOf(t), css = (n) => A.css('--' + n), many = (n, w) => `${n || 'no'} ${w}${n === 1 ? '' : 's'}`, plain = (t) => A.plain(t.replace(/\*\*/g, ''));
   const S = { grant: new Set(USED), sel: null, view: 'angle' }, stands = (r) => A.ledgerStands(r, S.grant), cost = (r) => r.needs.length;
   const free = R.filter((r) => !cost(r)).length, top = Math.max(...R.map(cost));
-  A.bar('ledger', { key: () => A.openKey(['contract:ledger', 'roles', 'words'], h('p', { class: 'note' }, 'The stones at the bottom are what the register gives. A hollow cage is a premise that was supplied: a reading, or something that a session added. The higher a result stands, the more was supplied for it.')) });
+  A.bar('ledger', { key: () => A.openKey(['contract:ledger', 'roles', 'words'], h('p', { class: 'note' }, 'The stones at the bottom are what the register gives. A hollow cage is a premise that was supplied: an interpretation, or something that a session added. The higher a result stands, the more was supplied for it.')) });
   A.$('#sub').textContent = `The deep pass keeps a ledger of every premise that it uses. ${free} of its ${R.length} main results stand on the register alone. The others stand on ${Math.min(...R.filter(cost).map(cost))} to ${top} premises that were supplied. Grant or refuse each one, and see what stands. ${A.builtFrom()}.`;
 
   /* ---------------------------------------------------------------- stage */
@@ -26,6 +26,9 @@
   /* the glyph of the role. Under a ball lie dashes: amber if something was supplied, grey if only the register is under it */
   const GR = 9.6, kindOf = (r) => r.role + (r.role === 'derived' && !cost(r) ? '/free' : ''), roles = [...new Set(R.map(kindOf))];
   for (const ro of roles) { const list = R.map((r, j) => j).filter((j) => kindOf(R[j]) === ro), m = K.solids.dimmable(stage, { roughness: 0.42 }), c = new K.solids.Crowd(stage, K.solids.GLYPH[ro.split('/')[0]](), m, list.length); c.mesh.castShadow = true; c.mesh.customDepthMaterial = depth; list.forEach((j, k) => c.put(k, TOP[j].x, TOP[j].top + 5 + GR * 1.56, 0, GR)); glyphs[ro] = { c, m, list }; }
+  /* a ball with a cut: computed on a list of cases, and not proved for all. The cut has the colour of the ground, and no light falls on it */
+  const CUT = R.map((r, j) => j).filter((j) => R[j].range[0] === 'list'), cutMat = new T.MeshBasicMaterial(), cuts = new T.InstancedMesh(new T.CylinderGeometry(GR * 1.02, GR * 1.02, GR * 0.34, 40), cutMat, CUT.length);
+  CUT.forEach((j, k) => cuts.setMatrixAt(k, new T.Matrix4().makeTranslation(TOP[j].x, TOP[j].top + 5 + GR * 1.56, 0))); cuts.frustumCulled = false; stage.scene.add(cuts);
   /* the ground: one stone for each row of the register's table, and one plate over all of them, for each tower stands on the whole register. One place is left open there, and one is only proposed */
   const WIDE = R.length * P + 22, SW = WIDE / X.stones.length, solid = X.stones.map((s, i) => i).filter((i) => X.stones[i].state === 'given'), sx = (i) => -WIDE / 2 + SW * (i + 0.5), stones = crowd(K.solids.roundedBox(SW - 2.4, 21, 62, 1.6), solid.length);
   const LOW = -17.4, plate = crowd(K.solids.roundedBox(WIDE, 5, 66, 1), 1); plate.put(0, 0, -2.6, 0, 1); plate.paint(0, tone('plate'));
@@ -83,6 +86,7 @@
       lost.length ? h('p', { class: 'note' }, h('b', { style: 'color:var(--ink)' }, 'It does not stand now. '), `You refused ${lost.join(', ')}.`) : null,
       r.world.length ? h('p', { class: 'note' }, h('a', { href: 'worlds.html#' + r.world[0] }, 'See it in a small world'), `. ${r.world[1]}.`) : null,
       cost(r) ? A.section('What was supplied for it', h('ul', { class: 'needs' }, r.needs.map((i) => needBtn(i, r.half[i])))) : A.section('What was supplied for it', h('p', { class: 'note' }, 'Nothing. It stands on the register, and on standard mathematics.')),
+      A.section('How far it is shown', h('p', { class: 'note', id: 'range' }, h('b', { style: 'color:var(--ink);font-weight:600' }, r.range[0] === 'list' ? 'For a list of cases. ' : 'For all cases. '), r.range[1], r.id === 'equal' ? [' ', h('a', { href: 'results.html#theorem-5' }, 'Theorem 5')] : null)),
       A.section('In the words of the deep pass', r.quotes.map((c) => quote(c.words, c.at))),
       A.section('Checked by the deep pass', h('p', { class: 'note' }, 'By its own programs, which another agent wrote. This atlas did not run them again. ', r.second ? h('b', { style: 'color:var(--ink);font-weight:600' }, r.second, ' (tools/worlds.py) ') : '', 'The last line of each log:', r.check.some(([, l]) => /\bforce/i.test(l)) ? [' ', h('b', { style: 'color:var(--ink);font-weight:600' }, '\u201cForced\u201d in a log means: forced once the premises above are granted.')] : ''), r.check.map(([c, l]) => [h('p', { class: 'note' }, l), src(`deep-pass-20261222/tools/${c}.log`)])),
       A.section('What it does not say', h('p', { class: 'note' }, 'That its premises are true, or that the register asks for them. It says what follows if they are granted.'))]);
@@ -93,7 +97,7 @@
       h('p', { class: 'full' }, plain(p.text)),
       p.state === 'used' ? h('p', { style: 'margin-top:10px' }, h('button', { class: 'btn', onclick: () => { flip(id); premise(id); } }, on ? 'Refuse it' : 'Grant it')) : null,
       l.length ? A.section(`Results that need it: ${l.length} of ${R.length}`, h('ul', { class: 'needs' }, l.map(resBtn))) : h('p', { class: 'note' }, p.state === 'withdrawn' ? 'It was withdrawn. No result stands on it.' : 'None of the results here stands on it.'),
-      p.status ? A.section(p.kind === 'reading' ? 'Why it is a reading and not forced' : 'Its status, in the words of the ledger', quote(p.status, p.at)) : A.section('In the words of the deep pass', quote(p.words, p.at)),
+      p.status ? A.section(p.kind === 'reading' ? 'Why it is an interpretation and not forced' : 'Its status, in the words of the ledger', quote(p.status, p.at)) : A.section('In the words of the deep pass', quote(p.words, p.at)),
       p.used ? A.section('Where the ledger says that it is used', h('p', { class: 'note' }, plain(p.used))) : null,
       p.history ? A.section('What Billy once typed about it', h('p', { class: 'note' }, plain(p.history)), h('p', { class: 'note' }, 'The ledger keeps these words as history only. Nothing rests on them.')) : null]);
   }
@@ -106,7 +110,7 @@
     if (S.sel) { S.sel = null; refresh(); }
     const idle = X.premises.filter((p) => p.state !== 'used'), say1 = X.sayings;
     open([h('div', { class: 'chips' }, h('span', { class: 'chip' }, h('span', { html: A.glyphSVG('supplied', 'none', 16), 'aria-hidden': 'true' }), 'Supplied')), h('h2', { style: 'margin-top:8px' }, 'What was put in, and by whom')], [
-      h('p', { class: 'lead2' }, 'The register says what things and comparisons are. It gives no law of acts and no rule of choice. To ask what happens, someone must add them. Some of what was added is a reading of the register. The rest was supplied by sessions, which are AI agents.'),
+      h('p', { class: 'lead2' }, 'The register says what things and comparisons are. It gives no law of acts and no rule of choice. To ask what happens, someone must add them. Some of what was added is an interpretation of the register. The deep pass calls it a reading. The rest was supplied by sessions, which are AI agents.'),
       h('p', { class: 'lead2' }, 'The ledger names each such premise, and says that none of them is forced and none is adopted. So a result about a process says: if these are granted, then this follows.'),
       A.section('In the words of the deep pass', quote(say1.only.words, say1.only.at), quote(say1.free.words, say1.free.at)),
       A.section('What the picture does not say', h('ul', { class: 'free', style: 'color:var(--ink)' }, X.limits.map((t) => h('li', {}, t)))),
@@ -123,7 +127,7 @@
   /* ---------------------------------------------------------------- pointing, views and keys */
   const tip = (t) => (t.p ? { h: `${t.p}: ${A.ledgerPremise(t.p).name}`, m: `${A.ledgerKind[A.ledgerPremise(t.p).kind]}. Under: ${R[t.j].name}`, c: 'Click for its words' } : t.r != null ? { h: R[t.r].name, m: cost(R[t.r]) ? `${many(cost(R[t.r]), 'premise')} supplied` : 'Nothing supplied', c: stands(R[t.r]) ? 'Click for its record' : 'It does not stand with what you grant' } : { h: `${X.stones[t.s].id}: ${X.stones[t.s].name}`, m: plain(X.stones[t.s].text), c: '' });
   /* room for the names: on a small screen the letters stay as large as they must be, so they need more of it. First: how many pixels can one unit have, by the width, and by the height of each tower with its name? */
-  const WIDTH = R.map((r) => A.textWidth(r.name, "600 10px 'Inter Atlas'") / 10), BOX = new T.Box3(V(-WIDE / 2 - 6, -32, -34), V(WIDE / 2 + 6, 0, 34)), room = () => { let unit = stage.w / (WIDE + 90); TOP.forEach((t, j) => { const a = t.top + 46 + GR * 2.9, k = stage.h / (a + 8.6 * WIDTH[j]); unit = Math.min(unit, 0.88 * (8.6 * k >= 12.4 ? k : Math.max(0.1, (stage.h - 12.4 * WIDTH[j]) / a))); }); const size = Math.max(8.6, 12.4 / unit); BOX.max.y = Math.max(...TOP.map((t, j) => t.top + 14 + GR * 2.9 + WIDTH[j] * size)); return BOX; }, VIEW = { angle: { yaw: -0.3, pitch: 0.17, persp: 0.75 }, front: { yaw: 0, pitch: 0, persp: 0 } }, home = () => stage.rig.frame(room(), VIEW[S.view] || VIEW.angle, 1);
+  const WIDTH = R.map((r) => A.textWidth(r.name, "600 10px 'Inter Atlas'") / 10), BOX = new T.Box3(V(-WIDE / 2 - 6, -32, -34), V(WIDE / 2 + 6, 0, 34)), room = () => { const high = stage.h - stage.foot; let unit = stage.w / (WIDE + 90); TOP.forEach((t, j) => { const a = t.top + 46 + GR * 2.9, k = high / (a + 8.6 * WIDTH[j]); unit = Math.min(unit, 0.88 * (8.6 * k >= 12.4 ? k : Math.max(0.1, (high - 12.4 * WIDTH[j]) / a))); }); const size = Math.max(8.6, 12.4 / unit); BOX.max.y = Math.max(...TOP.map((t, j) => t.top + 14 + GR * 2.9 + WIDTH[j] * size)); return BOX; }, VIEW = { angle: { yaw: -0.3, pitch: 0.17, persp: 0.75 }, front: { yaw: 0, pitch: 0, persp: 0 } }, home = () => stage.rig.frame(room(), VIEW[S.view] || VIEW.angle, 1);
   let busy = false;
   stage.canvas.addEventListener('pointermove', (ev) => { if (stage.rig.dragging) { A.tip.hide(); return; } if (busy) return; busy = true; requestAnimationFrame(() => { busy = false; const b = stage.canvas.getBoundingClientRect(), t = pick.at(ev.clientX - b.left, ev.clientY - b.top); stage.canvas.style.cursor = t ? 'pointer' : ''; if (t) A.tip.show(ev.clientX, ev.clientY, tip(t)); else A.tip.hide(); }); });
   stage.canvas.addEventListener('pointerleave', () => A.tip.hide());
@@ -140,6 +144,7 @@
     stage.theme(dark, dark ? '#131313' : '#f4f4f4');
     TONES.forEach((t, i) => mat.userData.u.tC.value[i].set(t === 'stone' ? (dark ? '#4a4a4a' : '#dedede') : t === 'plate' ? (dark ? '#5c5c5c' : '#f0f0f0') : css({ hair: 'ink-3' }[t] || t)));
     for (const ro of roles) { const [a, b] = ro.split('/'); glyphs[ro].m.userData.u.c0.value.set(css(a)); glyphs[ro].m.userData.u.c1.value.set(css(a !== 'derived' ? a : b ? 'ink-3' : 'supplied')); }
+    cutMat.color.set(dark ? '#131313' : '#f4f4f4');
     floor.material.opacity = dark ? 0.4 : 0.15;
     for (const t of lab.items) t.color.set(css(t.token));
     stage.aim(V(-0.5, 1.5, 1.1), 470, V(0, 60, 0));
@@ -152,7 +157,7 @@
   look('angle', true); theme();
   if (rid && R.some((r) => r.id === rid)) choose({ r: R.findIndex((r) => r.id === rid) }); else if (pid && A.ledgerPremise(pid)) choose({ p: pid });
   const size = (c) => { const m = new T.Matrix4(); return c.goal.reduce((n, a, i) => { c.mesh.getMatrixAt(i, m); return n + (m.getMaxScaleOnAxis() > 0.02 && a > 0 ? 1 : 0); }, 0); };
-  window.atlasCounts = () => ({ cages: size(cages), results: R.length, plinths: size(plinth), stones: size(stones) + frames.length, glyphs: roles.reduce((n, ro) => n + size(glyphs[ro].c), 0), cells: con.querySelectorAll('.lg td svg').length, boxes: con.querySelectorAll('.lg input').length, refused: nBold, fallen: nThin, standing: R.filter(stands).length, stats: stage.stats() });
+  window.atlasCounts = () => ({ cuts: cuts.count, cages: size(cages), results: R.length, plinths: size(plinth), stones: size(stones) + frames.length, glyphs: roles.reduce((n, ro) => n + size(glyphs[ro].c), 0), cells: con.querySelectorAll('.lg td svg').length, boxes: con.querySelectorAll('.lg input').length, refused: nBold, fallen: nThin, standing: R.filter(stands).length, stats: stage.stats() });
   /* marks that can be pointed at, and the name that should appear (used by the page probe) */
   const spots = () => { const c = stage.canvas.getBoundingClientRect(), at = (x, y, z) => { const p = stage.project(V(x, y, z)); return { x: c.left + p[0], y: c.top + p[1] }; }; return [...R.map((r, j) => ({ ...at(TOP[j].x, TOP[j].top + 5 + GR * 1.56, GR * 0.4), want: r.name })), ...[0, 7, 31, need.length - 1].map((k) => ({ ...at(need[k].x - 5, need[k].y + 4, W / 2), want: `${need[k].id}: ${A.ledgerPremise(need[k].id).name}` })), ...X.stones.map((s, i) => ({ ...at(sx(i) - SW * 0.3, LOW - 3, 31), want: `${s.id}: ${s.name}` }))]; };
   /* how far below the top edge the name of each result ends, in pixels (used by the page probe) */

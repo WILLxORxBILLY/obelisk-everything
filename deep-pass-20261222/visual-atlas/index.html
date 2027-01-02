@@ -8,14 +8,20 @@
 <link rel="stylesheet" href="assets/atlas.css">
 <style>
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px 90px; }
-.hero { padding: 40px 0 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr); gap: 20px 44px; align-items: center; }
+.hero { padding: 40px 0 20px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px 56px; align-items: center; }
 .hero .intro { display: grid; gap: 14px; }
-.build { display: block; color: inherit; text-decoration: none; }
-.build .im { aspect-ratio: 1240/900; overflow: hidden; }
-.build img { width: 100%; height: 100%; object-fit: cover; }
-.build:hover .cap b { text-decoration: underline; text-underline-offset: 3px; }
-.build .cap { font-size: 13.5px; line-height: 1.5; color: var(--ink-2); margin-top: 10px; } .build .cap b { color: var(--ink); font-weight: 620; }
-.build .gl { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 9px; font-size: 12.5px; color: var(--ink-2); } .build .gl > span { display: inline-flex; align-items: center; gap: 6px; } .build .gl span span { display: flex; }
+.given { margin: 0; align-self: center; } .given svg { display: block; width: 100%; height: auto; } .given text { font-family: 'Inter Atlas', Inter, system-ui, sans-serif; font-size: 15px; fill: var(--ink-2); }
+.given figcaption { font-size: 14px; line-height: 1.5; color: var(--ink-2); margin-top: 6px; } .given figcaption b { color: var(--ink); font-weight: 620; }
+.verdict { margin: 10px 0 26px; } .verdict .vp { position: relative; border-radius: 14px; overflow: hidden; background: #b9b9b9; aspect-ratio: 1680 / 785; } :root[data-theme='dark'] .verdict .vp { background: #333; }
+.verdict .vp img { width: 100%; height: 100%; display: block; } :root[data-theme='dark'] .verdict .vp img.lt, :root:not([data-theme='dark']) .verdict .vp img.dk { display: none; }
+.verdict .sl { position: absolute; transform: translate(-50%, -50%); text-align: center; color: #161616; text-decoration: none; line-height: 1.16; white-space: nowrap; } .verdict .sl b { display: block; font-size: clamp(8px, 1.42vw, 17px); font-weight: 660; letter-spacing: -0.012em; } .verdict .sl span { font-size: clamp(7px, 1.06vw, 13px); } .verdict .sl:hover b, .verdict .op:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.verdict .op span { font-weight: 620; font-size: clamp(8px, 1.3vw, 16px); } :root[data-theme='dark'] .verdict .op { color: #f4f4f4; }
+/* the name of the open question stands between two edges of its frame. On a phone only the short names have room */
+.verdict .sl i { font-style: normal; } .verdict .op { margin-top: -0.65%; }
+@media (max-width: 700px) { .verdict .sl i, .verdict .sl:not(.op) span { display: none; } .verdict .sl b, .verdict .op span { font-size: 11.5px; font-weight: 640; } .verdict .op { margin-top: 0; } }
+.verdict .hs { position: absolute; width: 5.8%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; } .verdict .hs:hover, .verdict .hs:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 1px; }
+.verdict .cap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px 40px; margin-top: 13px; font-size: 14px; line-height: 1.5; color: var(--ink-2); } .verdict .cap p { margin: 0; } .verdict .cap p b { color: var(--ink); font-weight: 620; }
+.verdict .gl { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.8px; align-content: start; } .verdict .gl li { display: inline-flex; gap: 6px; align-items: center; } .verdict .gl span { display: flex; } .verdict .more { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .hero h1 { font-size: clamp(30px, 3.3vw, 44px); letter-spacing: -0.028em; line-height: 1.06; font-weight: 660; max-width: 21ch; }
 .hero p { font-size: 16px; line-height: 1.5; color: var(--ink-2); max-width: 74ch; }
 .hero p b { color: var(--ink); font-weight: 620; }
@@ -66,7 +72,7 @@ a.card:hover { border-color: var(--line-2); transform: translateY(-2px); }
 .prints li { display: flex; gap: 14px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
 .prints b { font-weight: 560; flex: 0 0 104px; }
 .prints .wide { grid-column: 1 / -1; }
-@media (max-width: 980px) { .hero, .two { grid-template-columns: 1fr; } .four { grid-template-columns: 1fr 1fr; } .card { grid-column: span 12; } .keygrid { grid-template-columns: 1fr; } }
+@media (max-width: 980px) { .hero, .two, .verdict .cap { grid-template-columns: 1fr; } .four { grid-template-columns: 1fr 1fr; } .card { grid-column: span 12; } .keygrid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .four { grid-template-columns: 1fr; } .wrap { padding: 0 16px 60px; } }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } a.card:hover { transform: none; } }
 </style>
@@ -76,6 +82,7 @@ a.card:hover { border-color: var(--line-2); transform: translateY(-2px); }
 <script src="data/encodings.js"></script>
 <script src="data/meta.js"></script>
 <script src="data/claims.js"></script>
+<script src="data/models.js"></script>
 <script src="data/checks.js"></script>
 <script src="data/results.js"></script>
 <script src="data/gaussian.js"></script>

@@ -414,7 +414,12 @@ def main():
     claims = build_claims(recs, rnds)
     sha, subj = (jload(STORE)['head'][k] for k in ('commit', 'subject'))          # written by editions() from git when the history is there
     ver = jload(STORE)['head'].get('version')
-    meta = dict(primitives=primitives(), tour=[{k: s[k] for k in ('page', 'at', 'title', 'text')} for s in jload(os.path.join(HERE, 'tour.json'))['steps']], sheets=[[v['id'], p['name'], 'paper' not in p] for v in jload(os.path.join(HERE, 'views.json')) for p in v.get('plates', [])], deep_pass_commit=sha, deep_pass_version=ver, deep_pass_subject=re.sub(r'^\[skip ci\] ', '', subj), rounds=rnds, readers=files, record_count=len(recs),
+    spec = os.path.join(REPO, '1-obl-language', '20261222-repo-obelisk-obl-foundations', 'sources', 'spec', '_layers', '01-foundation.preamble.md')
+    is_ = re.search(r'^> Obelisk is ([^.]+)\.', read(spec), re.M)          # what Obelisk is, in the words of its register
+    eye = jload(os.path.join(ATLAS, 'stills', 'renders.json')).get('verdict-at', {})        # where the camera of the picture of the verdict saw each claim
+    # one status for the result that four pages show, so that they cannot say different things
+    equal = next(r for r in jload(os.path.join(HERE, 'ledger_notes.json'))['results'] if r['id'] == 'equal')
+    meta = dict(equal=dict(say=equal['range'][1], needs=equal['needs']), eye=eye, obelisk=dict(text=is_[1], at='%s:%d' % (rel(spec), read(spec).count('\n', 0, is_.start()) + 1)), primitives=primitives(), tour=[{k: s[k] for k in ('page', 'at', 'title', 'text')} for s in jload(os.path.join(HERE, 'tour.json'))['steps']], sheets=[[v['id'], p['name'], 'paper' not in p] for v in jload(os.path.join(HERE, 'views.json')) for p in v.get('plates', [])], deep_pass_commit=sha, deep_pass_version=ver, deep_pass_subject=re.sub(r'^\[skip ci\] ', '', subj), rounds=rnds, readers=files, record_count=len(recs),
                 sources=[dict(file=rel(p), sha256=sha256(p)) for p in (os.path.join(AUDIT, 'dag.json'), os.path.join(AUDIT, 'AUDIT.md'), os.path.join(AUDIT, 'releases.tsv'), os.path.join(BACK, 'PINNED-COMMITS.tsv'), *(os.path.join(DEEP, 'candidates-20270101', f) for f in ('REGISTER-UPDATE.md', 'CROSS-FAMILY.md', 'c24cell/DOSSIER.md', 'fermion/DOSSIER.md', 'bellrig/DOSSIER.md')), os.path.join(DEEP, 'BACKFILL-20261231.md'), os.path.join(DEEP, 'STATE.md'), os.path.join(DEEP, 'PREMISE-LEDGER.md'))])
     write_js('meta.js', 'meta', meta, 'What this atlas was built from.')
     write_js('claims.js', 'claims', claims, 'The claim graph of joint-audit-20270101/dag.json.')

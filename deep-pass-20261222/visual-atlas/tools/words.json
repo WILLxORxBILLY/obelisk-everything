@@ -1,200 +1,49 @@
 [
- {
-  "word": "act, turn",
-  "find": "\\b(?:act|acts|turn|turns)\\b(?! of)",
-  "say": "One thing meets another that is other to it, and a value changes: the new value is the sum of the two. A turn adds the same value only to those that are other to it.",
-  "from": "RESULTS.md, Definitions 3 and 4"
- },
- {
-  "word": "ambient",
-  "find": "\\bambient\\b",
-  "say": "The whole space of values in which the comparison is taken. Nondegenerate: no value except zero is silent to all others.",
-  "from": "RESULTS.md, Definition 1"
- },
- {
-  "word": "arm record",
-  "find": "\\barm record\\b",
-  "say": "A kept trace of which of two paths was taken.",
-  "from": "R22-14"
- },
- {
-  "word": "bank, role, slot",
-  "find": "\\b(?:bank|roles?)\\b",
-  "say": "The bank is the set of numbered slots that hold the values of one run. In a claim, a role is one of these slots. The evidence role, which gives the colour, is another thing.",
-  "from": "R16-68"
- },
- {
-  "word": "C76",
-  "find": "\\bC76\\b",
-  "say": "The name of one twist in that study: of the eight that are possible there, the only one that is negative on all four quaternion subgroups.",
-  "from": "M-82"
- },
- {
-  "word": "charge",
-  "find": "\\bcharge-one\\b",
-  "say": "One more bit of a value. The four starting values have charge one, and no series of positive acts makes a value of charge zero.",
-  "from": "R25-10"
- },
- {
-  "word": "chart, mark",
-  "find": "\\b(?:chart|marks?)\\b",
-  "say": "A chart is a fixed list of values that the contacts exchange. Its entries are the marks.",
-  "from": "RESULTS.md, Section 4"
- },
- {
-  "word": "clones",
-  "find": "\\bclones\\b",
-  "say": "Two sources that answer every allowed question in the same way.",
-  "from": "R21-23"
- },
- {
-  "word": "contact, lift",
-  "find": "\\b(?:contacts?|lifts?)\\b",
-  "say": "A contact exchanges two marks. Its lift is one element, with a sign, that does this. The move alone leaves the sign open. In standard terms: a unit vector of a Clifford algebra, which acts by conjugation.",
-  "from": "RESULTS.md, Section 4"
- },
- {
-  "word": "cross matrix",
-  "find": "\\bcross matrix\\b",
-  "say": "The table of the four comparisons between the two parents of one contact and the two parents of the other.",
-  "from": "RESULTS.md, Proposition 8"
- },
- {
-  "word": "F and a number",
-  "find": "\\bF\\d+\\b",
-  "say": "A numbered part of the specification of .obl, the language of the collection.",
-  "from": "1-obl-language"
- },
- {
-  "word": "fixture",
-  "find": "\\bfixture|512-phase|PairFold|rank-eight",
-  "say": "A finite example that was built and run. There are three: the rank-eight square, PairFold, and a machine with 512 phases.",
-  "from": "AUDIT.md, line 123"
- },
- {
-  "word": "grade",
-  "find": "\\bgrades?\\b|\\bgrade-only\\b",
-  "say": "A value with its sign left out: a vector over the field with two elements. A grade-only observer never sees a sign.",
-  "from": "RESULTS.md, Definition 2"
- },
- {
-  "word": "graded law",
-  "find": "\\bgraded\\b",
-  "say": "Two parts are joined so that the odd elements of one anticommute with the odd elements of the other.",
-  "from": "RESULTS.md, Proposition 9"
- },
- {
-  "word": "issuer",
-  "find": "\\bissuer\\b|\\bissu(?:e|ance|ed)\\b",
-  "say": "Someone outside the record, who lets an act happen or vouches for a thing.",
-  "from": "R16-21"
- },
- {
-  "word": "K, E and a number",
-  "find": "\\b[EK]\\d+\\b|\\bsection K\\b",
-  "say": "A row of the ledger that the lanes share.",
-  "from": "M-102"
- },
- {
-  "word": "kernel",
-  "find": "\\bkernel\\b",
-  "say": "What a map forgets. Here: the signed words that move nothing.",
-  "from": "RESULTS.md, Proposition 9"
- },
- {
-  "word": "literal",
-  "find": "\\bliteral\\b",
-  "say": "With its sign. Two literal acts can differ only by minus one and still move everything in the same way.",
-  "from": "RESULTS.md, Section 4"
- },
- {
-  "word": "marked",
-  "find": "\\bmarked\\b",
-  "say": "With the map to the group given. Without it, a model is known only up to a symmetry.",
-  "from": "M-81"
- },
- {
-  "word": "measure, share",
-  "find": "\\b(?:measure|shares?)\\b",
-  "say": "How often a meaning or a phase occurs, as a part of all that occurred.",
-  "from": "RESULTS.md, Section 1"
- },
- {
-  "word": "native, .obl",
-  "find": "\\b[Nn]ative\\b|\\.obl\\b",
-  "say": ".obl is the language of the collection. Native: as that language itself runs it.",
-  "from": "1-obl-language"
- },
- {
-  "word": "pointed",
-  "find": "\\bpointed\\b",
-  "say": "Every simple object of the model can be inverted.",
-  "from": "M-81"
- },
- {
-  "word": "profile",
-  "find": "\\bprofiles?\\b",
-  "say": "The list of all answers that a value gives when it is compared.",
-  "from": "RESULTS.md, Definition 1"
- },
- {
-  "word": "R, M and a number",
-  "find": "\\b[RM]\\d+-\\d+\\b|\\bR\\d+'s\\b|\\breader R\\d+\\b",
-  "say": "A record of a reader: the exact words of the source and their place. Search for the number to open it.",
-  "from": "backfill-20261231/readers"
- },
- {
-  "word": "rounds",
-  "find": "\\brounds\\b|\\b[Aa] round\\b",
-  "say": "In a claim: every pair that is ready acts once, and then the next round begins. The reading rounds of this atlas are another thing.",
-  "from": "RESULTS.md, Theorem 5"
- },
- {
-  "word": "sector",
-  "find": "\\bsector\\b",
-  "say": "A part of the state space on which a central element has one fixed value.",
-  "from": "M-81"
- },
- {
-  "word": "silent",
-  "find": "\\b[Ss]ilent\\b",
-  "say": "The comparison of the two is zero: they are not other to each other.",
-  "from": "RESULTS.md, Definition 1"
- },
- {
-  "word": "steps and a number",
-  "find": "\\bsteps? \\d+",
-  "say": "Numbered steps in the chain of the framework lane.",
-  "from": "R32-08"
- },
- {
-  "word": "told apart",
-  "find": "\\btold-apart\\b",
-  "say": "Any two meanings of the family differ in at least one comparison.",
-  "from": "RESULTS.md, Definition 5"
- },
- {
-  "word": "twist",
-  "find": "\\btwists?\\b",
-  "say": "A class of phases that a model with the same group can carry.",
-  "from": "M-82"
- },
- {
-  "word": "v6",
-  "find": "\\bv6\\b",
-  "say": "The version of the theory in the collection from 15 December 2026.",
-  "from": "WRITE-UP.md, line 606"
- },
- {
-  "word": "witness",
-  "find": "\\bwitness(?:es)?\\b",
-  "say": "One more value that is kept because it tells two cases apart.",
-  "from": "R21-12"
- },
- {
-  "word": "word",
-  "find": "\\bwords?\\b",
-  "say": "A series of acts, written one after the other.",
-  "from": "RESULTS.md, Section 4"
- }
+ {"word": "Obelisk", "first": true, "say": "In the words of its register: a language for constructing queries, determining which distinctions matter, and computing what must survive an interaction. Everything in it begins with otherness.", "from": "1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/_layers/01-foundation.preamble.md"},
+ {"word": "register", "first": true, "say": "The foundations text of Obelisk: the entries F1 to F22, and seven decisions, D1 to D7. F1 and F2 are its two primitives. The others define queries, meanings, traces and state on top of them, and some say what they leave open.", "from": "1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec"},
+ {"word": "primitive", "first": true, "say": "F1: there is a collection of items. F2: some two of them are other to each other, and nothing is other to itself.", "from": "1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F2/text.md"},
+ {"word": "other, silent", "first": true, "say": "The one relation between things. Two things are other, or they are silent to each other. In standard terms: two vertices of a graph, joined by an edge or not.", "from": "RESULTS.md, Definition 1"},
+ {"word": "meaning, family", "first": true, "say": "The meaning of a thing is to which things it is other. Two things that are other can make a third one, whose meaning is the sum. A family is a set of meanings that is closed under this.", "from": "RESULTS.md, Definitions 2 and 5"},
+ {"word": "obligation", "first": true, "say": "One of the four questions O1 to O4. The audit calls them obligations, for whoever wants an answer has to supply something for it.", "from": "deep-pass-20261222/joint-audit-20270101/AUDIT.md"},
+ {"word": "supply, premise", "first": true, "say": "Something that someone put in by hand: an interpretation, a law or an assumption. Nothing forces it, and nobody adopted it.", "from": "deep-pass-20261222/PREMISE-LEDGER.md"},
+ {"word": "contract", "first": true, "say": "A finite list of supplies that together decide one or more of the four questions.", "from": "RESULTS.md, Section 7"},
+ {"word": "bearer, source", "first": true, "say": "The thing that gives an answer, apart from the answer that it gives. Two bearers can give the same answers.", "from": "RESULTS.md, Theorem 2"},
+ {"word": "lane", "first": true, "say": "One line of work by AI sessions, on a branch of its own. Some lanes carry the name of a scientist. It is the name of a session: as far as the record shows, no person of that name wrote or approved anything here.", "from": "deep-pass-20261222/backfill-20261231/PINNED-COMMITS.tsv"},
+ {"word": "deep pass", "first": true, "say": "The reading of the whole collection by AI sessions since 23 December. It wrote the joint audit. A number such as v122 is one of its editions.", "from": "deep-pass-20261222/STATE.md"},
+ {"word": "reader, record", "first": true, "say": "A reader is an AI agent of the deep pass that read one part of the collection. A record is a quote that it wrote down, with its exact place, and sometimes with a role.", "from": "deep-pass-20261222/backfill-20261231/readers"},
+ {"word": "handoff", "first": true, "say": "A text of 31 December that put the four questions to the lanes. The joint audit is one of the answers.", "from": "deep-pass-20261222/joint-audit-20270101/AUDIT.md"},
+ {"word": "ledger", "first": true, "say": "Two texts have this name. The ledger of the deep pass lists every premise that its results use, and the page Premises shows it. The shared ledger of the lanes has rows such as E6 and K5.", "from": "deep-pass-20261222/PREMISE-LEDGER.md"},
+ {"word": "act, turn", "find": "\\b(?:act|acts|turn|turns)\\b(?! of)", "say": "An act: one thing meets another that is other to it, and a new thing comes. Its value is the sum of the two, and both makers stay. A turn makes nothing new: it adds its own value to every value that is other to it, and leaves the rest as they are. In the algebra an act is a contact, which exchanges two marks.", "from": "RESULTS.md, Definitions 3 and 4"},
+ {"word": "ambient", "find": "\\bambient\\b", "say": "The whole space of values in which the comparison is taken. Nondegenerate: no value except zero is silent to all others.", "from": "RESULTS.md, Definition 1"},
+ {"word": "arm record", "find": "\\barm record\\b", "say": "A kept trace of which of two paths was taken.", "from": "R22-14"},
+ {"word": "bank, role, slot", "find": "\\b(?:bank|roles?)\\b", "say": "The bank is the set of numbered slots that hold the values of one run. In a claim, a role is one of these slots. The evidence role, which gives the colour, is another thing.", "from": "R16-68"},
+ {"word": "C76", "find": "\\bC76\\b", "say": "The name of one twist in that study: of the eight that are possible there, the only one that is negative on all four quaternion subgroups.", "from": "M-82"},
+ {"word": "charge", "find": "\\bcharge-one\\b", "say": "One more bit of a value. The four starting values have charge one, and no series of positive acts makes a value of charge zero.", "from": "R25-10"},
+ {"word": "chart, mark", "find": "\\b(?:chart|marks?)\\b", "say": "A chart is a fixed list of values that the contacts exchange. Its entries are the marks.", "from": "RESULTS.md, Section 4"},
+ {"word": "clones", "find": "\\bclones\\b", "say": "Two sources that answer every allowed question in the same way.", "from": "R21-23"},
+ {"word": "contact, lift", "find": "\\b(?:contacts?|lifts?)\\b", "say": "A contact exchanges two marks. Its lift is one element, with a sign, that does this. The move alone leaves the sign open. In standard terms: a unit vector of a Clifford algebra, which acts by conjugation.", "from": "RESULTS.md, Section 4"},
+ {"word": "cross matrix", "find": "\\bcross matrix\\b", "say": "The table of the four comparisons between the two parents of one contact and the two parents of the other.", "from": "RESULTS.md, Proposition 8"},
+ {"word": "F and a number", "find": "\\bF\\d+\\b", "say": "An entry of the register, the foundations text of Obelisk. F1 and F2 are the two primitives.", "from": "1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec"},
+ {"word": "fixture", "find": "\\bfixture|512-phase|PairFold|rank-eight", "say": "A finite example that was built and run. There are three: the rank-eight square, PairFold, and a machine with 512 phases.", "from": "AUDIT.md, line 123"},
+ {"word": "grade", "find": "\\bgrades?\\b|\\bgrade-only\\b", "say": "A value with its sign left out: a vector over the field with two elements. A grade-only observer never sees a sign.", "from": "RESULTS.md, Definition 2"},
+ {"word": "graded law", "find": "\\bgraded\\b", "say": "Two parts are joined so that the odd elements of one anticommute with the odd elements of the other.", "from": "RESULTS.md, Proposition 9"},
+ {"word": "issuer", "find": "\\bissuer\\b|\\bissu(?:e|ance|ed)\\b", "say": "Someone outside the record, who lets an act happen or vouches for a thing.", "from": "R16-21"},
+ {"word": "K, E and a number", "find": "\\b[EK]\\d+\\b|\\bsection K\\b", "say": "A row of the ledger that the lanes share.", "from": "M-102"},
+ {"word": "kernel", "find": "\\bkernel\\b", "say": "What a map forgets. Here: the signed words that move nothing.", "from": "RESULTS.md, Proposition 9"},
+ {"word": "literal", "find": "\\bliteral\\b", "say": "With its sign. Two literal acts can differ only by minus one and still move everything in the same way.", "from": "RESULTS.md, Section 4"},
+ {"word": "marked", "find": "\\bmarked\\b", "say": "With the map to the group given. Without it, a model is known only up to a symmetry.", "from": "M-81"},
+ {"word": "measure, share", "find": "\\b(?:measure|shares?)\\b", "say": "How often a meaning or a phase occurs, as a part of all that occurred.", "from": "RESULTS.md, Section 1"},
+ {"word": "native, .obl", "find": "\\b[Nn]ative\\b|\\.obl\\b", "say": ".obl is the language of the collection. Native: as that language itself runs it.", "from": "1-obl-language"},
+ {"word": "pointed", "find": "\\bpointed\\b", "say": "Every simple object of the model can be inverted.", "from": "M-81"},
+ {"word": "profile", "find": "\\bprofiles?\\b", "say": "The list of all answers that a value gives when it is compared.", "from": "RESULTS.md, Definition 1"},
+ {"word": "R, M and a number", "find": "\\b[RM]\\d+-\\d+\\b|\\bR\\d+'s\\b|\\breader R\\d+\\b", "say": "A record of a reader: the exact words of the source and their place. Search for the number to open it.", "from": "backfill-20261231/readers"},
+ {"word": "rounds", "find": "\\brounds\\b|\\b[Aa] round\\b", "say": "In a claim: every pair that is ready acts once, and then the next round begins. It is not a batch, which is a set of things that the deep pass collected together.", "from": "RESULTS.md, Theorem 5"},
+ {"word": "sector", "find": "\\bsector\\b", "say": "A part of the state space on which a central element has one fixed value.", "from": "M-81"},
+ {"word": "silent", "find": "\\b[Ss]ilent\\b", "say": "The comparison of the two is zero: they are not other to each other.", "from": "RESULTS.md, Definition 1"},
+ {"word": "steps and a number", "find": "\\bsteps? \\d+", "say": "Numbered steps in the chain of the framework lane.", "from": "R32-08"},
+ {"word": "told apart", "find": "\\btold-apart\\b", "say": "Any two meanings of the family differ in at least one comparison.", "from": "RESULTS.md, Definition 5"},
+ {"word": "twist", "find": "\\btwists?\\b", "say": "A class of phases that a model with the same group can carry.", "from": "M-82"},
+ {"word": "v6", "find": "\\bv6\\b", "say": "The version of the theory in the collection from 15 December 2026.", "from": "WRITE-UP.md, line 606"},
+ {"word": "witness", "find": "\\bwitness(?:es)?\\b", "say": "One more value that is kept because it tells two cases apart.", "from": "R21-12"},
+ {"word": "word", "find": "\\bwords?\\b", "say": "A series of acts, written one after the other.", "from": "RESULTS.md, Section 4"}
 ]

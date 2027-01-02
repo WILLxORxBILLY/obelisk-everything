@@ -29,7 +29,7 @@
   const along = (c, i, a, b, w) => { const d = b.clone().sub(a), l = d.length(); c.put(i, (a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2, V([w || 1, Math.max(l, 1e-5), w || 1]), toY(d)); };
   const PATH = X.cases.map((_, i) => A.joinPath(i)), seg = [], pts = [], stop = [];
   PATH.forEach((p, i) => { const ask = X.cases[i].out === 'ask'; p.legs.forEach((l) => l.forEach((v, j) => { if (!j || j === l.length - 1) pts.push({ i, v: V(v), w: ask ? 0.01 : 1 }); if (j && !(ask && (j >> 1) % 2)) seg.push({ i, a: V(l[j - 1]), b: V(v), w: ask ? 0.42 : 1 }); })); if (X.cases[i].out === 'record') stop.push({ i, v: V(p.mid) }); });
-  const rods = crowd(rod(THICK), seg.length, true, silk), joints = crowd(ball(THICK, 16), pts.length, true, silk), beads = crowd(ball(2.7, 24), stop.length, true, silk), corners = crowd(ball(4.4, 32), 4), edges = crowd(rod(0.22, 8), 6, false), none = X.sets.map((s, j) => ({ s, j })).filter((t) => t.s.of.length > 2 && !t.s.cases.length), rings = crowd(K.solids.part(new T.TorusGeometry(1, 0.062, 12, 72), 0), none.length + 2, false), pick = new K.Picker(stage);
+  const rods = crowd(rod(THICK), seg.length, true, silk), joints = crowd(ball(THICK, 16), pts.length, true, silk), beads = crowd(ball(2.7, 24), stop.length, true, silk), corners = crowd(ball(4.4, 32), 4), edges = crowd(rod(0.22, 8), 6, false), none = X.sets.map((s, j) => ({ s, j })).filter((t) => t.s.of.length > 2 && !t.s.cases.length), rings = crowd(K.solids.part(new T.TorusGeometry(1, 0.062, 12, 72), 0), none.length, false), pick = new K.Picker(stage);
   const LAP = 0.5;                                                                                   // the short rods of a strand reach into each other, so a bend shows no crack
   seg.forEach((s, k) => { const d = s.b.clone().sub(s.a).setLength(s.w < 1 ? 0 : LAP / 2); along(rods, k, s.a.clone().sub(d), s.b.clone().add(d), s.w); rods.paint(k, tone(X.cases[s.i].role)); });
   pts.forEach((p, k) => { joints.put(k, p.v.x, p.v.y, p.v.z, p.w); joints.paint(k, tone(X.cases[p.i].role)); });
@@ -38,7 +38,7 @@
   let e = 0;
   for (let a = 0; a < 4; a++) for (let b = 0; b < a; b++) { edges.paint(e, tone('hair')); along(edges, e++, V(A.joinCorner(OBL[a])), V(A.joinCorner(OBL[b]))); }
   const ringOf = [], Z = V([0, 0, 1]);
-  none.forEach((t) => { const p = A.joinHub(t.s.of), all = t.s.of.length === 4; for (const d of all ? [[0, 0, 1], [1, 0, 0], [0, 1, 0]] : [p]) { const k = ringOf.length; rings.put(k, p[0], p[1], p[2], all ? 7 : 5.4, new T.Quaternion().setFromUnitVectors(Z, V(d).normalize())); rings.paint(k, tone('hair')); ringOf.push({ set: t.j }); } });
+  none.forEach((t) => { const p = A.joinHub(t.s.of), all = t.s.of.length === 4; for (const d of all ? [[0, 0, 1]] : [p]) { const k = ringOf.length; rings.put(k, p[0], p[1], p[2], all ? 7 : 5.4, new T.Quaternion().setFromUnitVectors(Z, V(d).normalize())); rings.paint(k, tone('hair')); ringOf.push({ set: t.j }); } });
   pick.add(rods.mesh, seg.map((s) => ({ i: s.i })), 2.1); pick.add(joints.mesh, pts.map((p) => ({ i: p.i })), 2.1); pick.add(beads.mesh, stop.map((p) => ({ i: p.i })), 1.3); pick.add(rings.mesh, ringOf, 1.25); pick.add(corners.mesh, OBL.map((o) => ({ set: X.sets.findIndex((s) => s.of.length === 1 && s.of[0] === o) })), 1.15);
   lab.mat.depthTest = false; lab.mesh.renderOrder = 20;                                          // a name is never hidden by a strand
   const word = (text, at, o) => lab.add({ text, at, size: 14, align: 'center', color: css('ink'), token: 'ink', pill: true, ...o });
@@ -92,7 +92,7 @@
     drawer.open([h('div', { class: 'chips' }, h('span', { class: 'chip' }, token(c.out), X.outs[c.out].name), c.role ? h('span', { class: 'chip' }, h('span', { html: A.glyphSVG(c.role, 'none', 16), 'aria-hidden': 'true' }), A.ROLE[c.role].name) : h('span', { class: 'chip q' }, c.said ? 'More than one role' : 'No role named'), c.sets.map((o) => h('span', { class: 'chip q' }, `${o} ${A.OBL[o].name}`))), h('h2', { style: 'margin-top:8px' }, c.name)], [
       h('div', { class: 'sides' }, h('div', {}, c.sides[0], under(c, 0)), h('div', { class: 'mid' }, token(c.out, c.role)), h('div', {}, c.sides[1], under(c, 1))),
       h('p', { class: 'full' }, c.say),
-      A.section('In the words of the deep pass', h('p', { class: 'note' }, '\u201c\u2026 ' + unstar(c.words) + ' \u2026\u201d'), src(c.at), c.listed === false ? h('p', { class: 'note' }, 'The deep pass does not list this one under the join. The atlas took it in.') : null),
+      A.section('In the words of the deep pass', h('p', { class: 'note' }, '\u201c\u2026 ', A.marked(unstar(c.words)), ' \u2026\u201d'), src(c.at), c.listed === false ? h('p', { class: 'note' }, 'The deep pass does not list this one under the join. The atlas took it in.') : null),
       c.why ? A.section('Why it stands here', h('p', { class: 'note' }, c.why)) : null,
       A.section('What it does not say', h('p', { class: 'note' }, `It holds in one supplied model, of the lane ${c.lane}. It is no general rule. It was reported from its source, and neither the deep pass nor this atlas ran it again.`)),
       A.novelty(c.records),

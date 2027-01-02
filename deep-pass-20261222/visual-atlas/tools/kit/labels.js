@@ -8,6 +8,7 @@ export class Labels {
     this.font = font;
     this.items = [];
     this.glyphs = [];
+    stage.texts.push(this);
     this.cap = cap || 512;
     this.data = new Float32Array(this.cap * ROW * 4);
     this.tex = new THREE.DataTexture(this.data, ROW, this.cap, THREE.RGBAFormat, THREE.FloatType);
@@ -73,10 +74,29 @@ float d=md(texture(uA,vUv).rgb)-.5;float a=clamp(d*sp+.5+.06,0.,1.);a*=vC.a;if(a
         p = id;
       }
     });
-    const it = { i, at: new THREE.Vector3(...o.at), size: o.size, min: o.min, max: o.max, color: new THREE.Color(o.color || '#000'), alpha: o.alpha == null ? 1 : o.alpha, off: o.off || [0, 0], world: !!o.world, right: o.right || [1, 0, 0], up: o.up || [0, 1, 0], w: W, h: H, data: o.data, token: o.token };
+    const it = { i, at: new THREE.Vector3(...o.at), size: o.size, min: o.min, max: o.max, color: new THREE.Color(o.color || '#000'), alpha: o.alpha == null ? 1 : o.alpha, off: o.off || [0, 0], world: !!o.world, right: o.right || [1, 0, 0], up: o.up || [0, 1, 0], w: W, h: H, x0: o.align === 'center' ? -W / 2 : o.align === 'right' ? -W : 0, top, text: lines.join(' '), data: o.data, token: o.token };
     this.items.push(it);
     this._dirtyG = this._dirty = true;
     return it;
+  }
+  /* the rectangle of each visible label on the screen, in pixels from the upper left corner of the picture: [left, top, right, bottom, text] */
+  boxes() {
+    const s = this.stage, ppu = s.rig.pxPerUnit, out = [];
+    if (!this.mesh.visible) return out;
+    for (const t of this.items) {
+      if (t.alpha < 0.05) continue;
+      let size = t.size;
+      if (t.world && (t.min || t.max)) size = Math.min(Math.max(size * ppu, t.min || 0), t.max || 1e9) / ppu;
+      const P = [];
+      for (const a of [t.x0, t.x0 + t.w]) for (const b of [t.top, t.top - t.h]) {
+        const u = a * size + t.off[0], v = b * size + t.off[1];
+        if (t.world) P.push(s.project(t.at.clone().addScaledVector(new THREE.Vector3(...t.right), u).addScaledVector(new THREE.Vector3(...t.up), v)));
+        else { const p = s.project(t.at); P.push([p[0] + u, p[1] - v]); }
+      }
+      const X = P.map((p) => p[0]), Y = P.map((p) => p[1]);
+      out.push([Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y), t.text]);
+    }
+    return out;
   }
   touch() { this._dirty = true; this.stage.invalidate(); }
   clear() { this.items.length = 0; this.glyphs.length = 0; this._dirtyG = this._dirty = true; }

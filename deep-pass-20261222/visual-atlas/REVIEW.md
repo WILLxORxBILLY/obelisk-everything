@@ -299,7 +299,7 @@ The referee did not check the cited works, the Lean files, the drawings, Theorem
 
 ## H. All pages once more, as a hostile reader
 
-A seventeenth AI agent was asked to read every page of version 29 as a newcomer and as a hostile expert: all pages, all steps of the reading path, all print sheets, in light and dark, on a desktop and on a phone. It compared what the pages say with each other and with their data. It found 44 faults, 14 of them severe. We tried each severe one ourselves, and every one was real. All 14 are repaired in version 32. It also named what should stay as it is: the line that no human expert has reviewed this, the grid on Premises, the ball in the box, the grid under the join, and the gallery of the small worlds.
+A seventeenth AI agent was asked to read every page of version 29 as a newcomer and as a hostile expert: all pages, all steps of the reading path, all print sheets, in light and dark, on a desktop and on a phone. It compared what the pages say with each other and with their data. It found 44 faults, 14 of them severe. We tried each severe one ourselves, and every one was real. All 14 are repaired in version 32, and the medium and small ones in version 33. It also named what should stay as it is: the line that no human expert has reviewed this, the grid on Premises, the ball in the box, the grid under the join, and the gallery of the small worlds.
 
 | # | Found | Done |
 |---|---|---|
@@ -317,36 +317,36 @@ A seventeenth AI agent was asked to read every page of version 29 as a newcomer 
 | H12 | "Open" on the home page meant the opposite of its colour | fixed: what is shown not to be forced is "not fixed". "Open" is kept for what nobody has settled |
 | H13 | In dark mode the words "black" and "pale" named the wrong marks, and what is least shown was brightest | fixed: the colours are computed anew, so that in both modes a mark that stands out more has more shown. Words for tones turn with the mode, and two tests watch over both |
 | H14 | "By lot: equal, but slowly" is not what the runs show, and a simulation had the sign of a proof | fixed: most runs come near to equal as fast as the rounds do, and one in twenty stays far off. Each picture names its range |
-| H15 | One result has four statuses and two prices on four pages | open |
-| H16 | One colour for "proved for all" and "checked on a list" | open |
-| H17 | It is not clear how many primitives there are, and what "register" means | open |
-| H18 | The stopped world costs nothing on one page and something on three | open |
-| H19 | "Act" has three meanings | fixed in part: on Worlds and in the reading path |
-| H20 | The home page does not say what Obelisk is | open |
-| H21 | The list of words lacks the main ones | open |
+| H15 | One result has four statuses and two prices on four pages | fixed: one text says who proved it, for which starts, and on which nine premises. Premises, Claims and Results all show this same text |
+| H16 | One colour for "proved for all" and "checked on a list" | fixed: a ball with a cut stands for a result that was computed for a list of cases, on Premises and on Papers, in 3D and on paper. The panel names the list |
+| H17 | It is not clear how many primitives there are, and what "register" means | fixed: every key now begins with 14 first words, and the home page quotes the register |
+| H18 | The stopped world costs nothing on one page and something on three | fixed: the result on Premises is now called “The table alone does not speak of steps”, and says that Theorem 1 supplies acts first |
+| H19 | "Act" has three meanings | fixed: an act makes a new thing, a turn changes a value, a contact exchanges two marks. The list of words says so, and the reading path says where nothing new is made |
+| H20 | The home page does not say what Obelisk is | fixed: the home page says what Obelisk is, in the words of its register, and what is plain and what is not |
+| H21 | The list of words lacks the main ones | fixed: see H17 |
 | H22 | The two faces of O4 were equal because a number was rounded | fixed: both worlds are cut at 94,899 acts, and the face shows the exact number |
 | H23 | O3: the fact that was named is not the fact that differs | fixed: the fact is which sign the act has |
-| H24 | AI sessions carry the names of scientists | open |
-| H25 | Words of peer review stand where there was none | fixed in part: "an AI referee names" |
-| H26 | The home page counts partial Lean proofs as if some were full | fixed in part: it says what Lean checks |
-| H27 | "An audit confirmed them" sounds independent | fixed on the home page: another AI session, which had read the proofs |
+| H24 | AI sessions carry the names of scientists | fixed: Lanes, Quotes and the list of words say that such a name is only the name of an AI session |
+| H25 | Words of peer review stand where there was none | fixed: “an AI referee names”, and under the verdict stands who “I” is and what “published” means there |
+| H26 | The home page counts partial Lean proofs as if some were full | fixed: two numbers, one for statements that Lean checks in full and one for those that it checks in part |
+| H27 | "An audit confirmed them" sounds independent | fixed on all pages: the audit had read the proof before it derived it again, and every place says so |
 | H28 | Hadamard's inequality stood without its name | fixed: on the page and in the reading path |
-| H29 | "Who read whom" says more than the record | open |
-| H30 | The first picture of Reading rises because it is sorted | open |
-| H31 | The reading rounds on Claims look like a time axis | fixed in part: their boxes open only on demand |
+| H29 | "Who read whom" says more than the record | fixed: the page is called “Whose work lay in whose past”, and so are the heads of its table |
+| H30 | The first picture of Reading rises because it is sorted | fixed: the page opens with the table. In 3D a grey post for each lane takes the place of the filled slope, and the chosen commit has a third of the lanes outside its past |
+| H31 | The reading rounds on Claims look like a time axis | fixed: they are called batches, and the key and the hint say that they are no time in the theory |
 | H32 | 17 of the 40 trials stay inside one question | fixed: this is said first |
-| H33 | Corrections counts praise as faults, and a version number as a correction | open |
-| H34 | Black, white, grey and the three rings have more than one meaning | open |
-| H35 | The first picture cannot be read at its size, and the home page has no button for the key | open |
+| H33 | Corrections counts praise as faults, and a version number as a correction | fixed: 1,318 faults and gaps, and apart from them 62 times that something is right. Changes of numbers only are counted apart and have a pale plate. For each fault that an audit called high the page says whether the texts tell what was done. For 111 of 215 they do not |
+| H34 | Black, white, grey and the three rings have more than one meaning | fixed in part: the key says that colours mean the same on every page, and that black, white and grey do not. “More than one role” has a grey of its own. The empty place on Join and the impossible ball of the 24-cell are single rings now, so the globe of three rings stands for equal shares alone |
+| H35 | The first picture cannot be read at its size, and the home page has no button for the key | fixed: the first picture is new. It is the verdict as one solid object, built from the claim graph, with each claim under its own link. The key has its button |
 | H36 | Quotes that "say nearly the same" only share words | fixed |
 | H37 | Worlds promised meanings that the chosen law never reaches | fixed |
-| H38 | False and open claims were marked "New" | open |
+| H38 | False and open claims were marked "New" | fixed: the question is now “Was that, or its failure, known?” |
 | H39 | Three counts on the home page were wrong | fixed, with a test |
-| H40 | The key of Algebra lacks three marks | open |
-| H41 | Print sheets explain marks that are not on the paper | fixed for the sheet of Shares |
-| H42 | Code marks stand in the text | open |
-| H43 | Words lie on top of each other in six states | open |
-| H44 | Page names and words in the text do not match | open |
+| H40 | The key of Algebra lacks three marks | fixed: the three marks are in the key |
+| H41 | Print sheets explain marks that are not on the paper | fixed for all sheets. The sheet of Quotes has a scale for its seven tones, and the sheet of Claims shows the break line |
+| H42 | Code marks stand in the text | fixed: a mark of a source text stays, for the quote is word for word, but it is pale |
+| H43 | Words lie on top of each other in six states | fixed: in every 3D picture a band at the foot stays free for the hint. The legend of the plate stands under the plate. A new test looks at every 3D view from every direction |
+| H44 | Page names and words in the text do not match | fixed: Premises and Lanes have one name each. “Reading” no longer stands for a batch, an interpretation or an observation |
 
 ## E. Doing it again from scratch
 

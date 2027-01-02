@@ -15,6 +15,7 @@
   "islands.js",
   "corrections.js",
   "algebra.js",
+  "verdict.js",
   "models.js",
   "twins.js",
   "shares.js",
@@ -34,13 +35,16 @@
    "by": "`tools/build_data.py`",
    "from": "the deep pass: the two primitives, the list of rounds, the reader files, and git",
    "fields": {
+    "equal": "Who proved that the shares become equal after complete rounds, for which starts, and on which premises: the same words for the pages Premises, Claims and Results",
+    "eye": "Where the picture of the verdict on the home page shows each claim: from 0 to 1, across and down, from `stills/renders.json`",
+    "obelisk": "What Obelisk is, in the words of its register, with the place",
     "primitives": "The words of F1 and F2, each with its place",
     "sheets": "The print sheets in `plates/`: the view, the name of the file, and whether there is an SVG beside the PDF, from `tools/views.json`",
     "tour": "The reading path: the page, the state and the words of each step, from `tools/tour.json`",
     "deep_pass_commit": "The newest commit that touches the files the atlas reads",
     "deep_pass_version": "The newest numbered version of the deep pass at that commit",
     "deep_pass_subject": "The first line of that commit message",
-    "rounds": "The reading rounds: name, what was read, the readers, the number of pinned commits, and the place. When something was collected stands there as a fact about the collection, not about the theory",
+    "rounds": "The batches: name, what was read, the readers, the number of pinned commits, and the place. When something was collected stands there as a fact about the collection, not about the theory",
     "readers": "Each reader file with its number of records",
     "record_count": "All reader records",
     "sources": "Each source file with its sha256"
@@ -194,11 +198,21 @@
     "notes": "The words for each object: what it shows, what it stands on, which claims it belongs to"
    }
   },
+  "verdict.js": {
+   "key": "verdict",
+   "what": "The verdict as one solid object: a slab in four parts, and the claims that carry it.",
+   "by": "`tools/verdict.py`",
+   "from": "`data/claims.js`: the relations of the kind rests that lead to the verdict",
+   "fields": {
+    "solid": "The parts, group by group: kind, material, name, radius, and for each part its numbers in millimetres and the claim it belongs to",
+    "at": "For each claim, for each part of the slab and for the open question: the point that the picture on the home page names"
+   }
+  },
   "models.js": {
    "key": "models",
-   "what": "The CAD files of the eight objects, and of the five families of meanings.",
+   "what": "The CAD files of the eight objects, of the five families of meanings, and of the verdict.",
    "by": "`tools/models.py`",
-   "from": "`data/algebra.js` and `data/worlds.js`",
+   "from": "`data/algebra.js`, `data/worlds.js` and `data/verdict.js`",
    "fields": {
     "cover": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
     "cross": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
@@ -208,7 +222,8 @@
     "charts": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
     "lap": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
     "apart": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
-    "families": "The five families of meanings. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes"
+    "families": "The five families of meanings. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
+    "verdict": "The verdict as one object. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes"
    }
   },
   "twins.js": {
@@ -420,7 +435,7 @@
    "fields": {
     "stones": "What the register gives, leaves open or only proposes: one entry for each row of the first table of the ledger, with its line",
     "premises": "Every premise of the ledger with its words, its status, where the ledger says it is used, and its line. Then the premises that the texts name without a number, each with the sentence that names it. `state` says whether a result here needs it",
-    "results": "The results, fewest premises first: role, what it says, the premises it needs, the sentences that name them with their places, the last line of each log of its checks, a small world in which one can see it, and what this atlas counted again",
+    "results": "The results, fewest premises first: role, what it says, the premises it needs, the sentences that name them with their places, the last line of each log of its checks, how far it is shown (for all cases, or for a list), a small world in which one can see it, and what this atlas counted again",
     "left": "Results that the ledger names and that are not drawn, with the reason",
     "sayings": "Sentences that the page quotes, with their places",
     "limits": "What the picture does not say"

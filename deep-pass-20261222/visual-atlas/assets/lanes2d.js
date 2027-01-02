@@ -83,7 +83,7 @@
       S.push(`<g fill="${col('ink')}">${row.join('')}</g>`);
     });
     const t = (x, y, s, rot) => `<text ${rot ? `transform="translate(${x} ${y}) rotate(-90)"` : `x="${x}" y="${y}"`} font-size="${f(o.font * 1.04)}" font-weight="640" fill="${col('ink')}">${s}</text>`;
-    S.push(t(8, y0 - 26, 'Reader'), `<text x="8" y="${y0 - 11}" font-size="${f(o.font * 0.92)}" fill="${col('ink-2')}">and its rank</text>`, t(x0 - 9, y0 - 8, 'Lane it read', true));
+    S.push(t(8, y0 - 26, 'Lane'), `<text x="8" y="${y0 - 11}" font-size="${f(o.font * 0.92)}" fill="${col('ink-2')}">and its rank</text>`, t(x0 - 9, y0 - 8, 'Lane in its past', true));
     return { w: W, h: H, svg: S.join(''), x0, y0, c, counts };
   };
 
