@@ -1,0 +1,31 @@
+# Core LXXIX — finite adaptive protocols cannot repair the uniform-entropy arithmetic obstruction deterministically
+
+Core LXXVIII showed that finite real binary integer-count rotations cannot reach the exact equal three-mode W entropy maximum. We now prove a stronger result: finite adaptive coordinate measurements and feedback, even with phases i and complex amplitudes, do not remove the obstruction under the declared count arithmetic. Probabilistic heralding does, and its resource price can be explicit.
+
+## 1. Integral arithmetic of binary count rotations
+Fix any prime p≡3 mod4. For primitive integer counts (u,v) with gcd=1, D=u²+v² is not divisible by p: if it were, either p divides both or a nonzero square would equal −1 modulo p, impossible since Fermat gives (−1)^((p−1)/2)=−1. Canceling the common gcd of arbitrary integer counts reduces to the primitive case.
+
+For any one finite circuit or finite adaptive protocol, collect the finite list of primitive norms D_j used across its branches. Write A=Z_(p), the rationals whose reduced denominators are not divisible by p, and R=A[√D_1,…,√D_s,i]. Every binary count entry u/√D_j equals u√D_j/D_j and belongs to R, as do count phases ±i and ordinary coordinate permutations, signs, projections and rational basis ancilla preparation. R is closed under complex conjugation. It is integral over A because its generators are integral (monic quadratics); finite products of them span a finite A-module, so the determinant trick proves each element integral. In particular 1/p cannot belong to R: if 1/p satisfied a monic polynomial with coefficients in A, multiplying by a high enough power of p and reducing modulo p would give 1=0.
+
+This is stronger than the squareclass reasoning: even 1/3 (a rational amplitude) is forbidden by the integral condition at p=3, as a direct circuit entry in this model.
+
+## 2. Exact finite deterministic no-go
+Start with a localized basis state (normalized), allow finite adaptive count rotations, phases i, coordinate measurements, basis ancillas, discarding or retaining classical outcomes, and arbitrary classically selected feedback of these allowed operations. Equivalently the finite protocol has branch Kraus maps with entries in R, satisfying norm completeness. Do not renormalize intermediate branch amplitudes in the proof: the complete unnormalized branch vector is the product of its linear maps. Every entry is in R. The sum of all squared branch norms equals 1. Conditional post-measurement normalizations are already accounted for by these branch probabilities.
+
+Suppose every nonzero branch terminates with the same exact pure target of uniform probabilities on k distinct modes, up to branch-dependent phases, and possibly extra ancilla. Purity of the target requires the normalized full branch state to factor between target and ancilla. Therefore in the unnormalized branch, for each ancillary coordinate the squared magnitudes on those k target modes are equal (even if their phases differ), and all other target coordinates have zero amplitude. Each squared magnitude lies in R by conjugation stability. The branch norm squared is k times a sum in R.
+
+If p divides k, every branch norm squared belongs to pR. Finite completeness gives 1∈pR, forcing 1/p∈R, contradiction. Hence:
+**For every k divisible by a prime p≡3 mod4, no finite deterministic adaptive protocol in the specified binary integer-count model produces an exact pure uniform k-mode target.**
+In particular the entropy-maximizing three-mode W is impossible deterministically in this whole model, including finite adaptive measurement and phases i, not merely in a depth-unbounded real rotation-only circuit. The same argument excludes an exact uniform nine-mode state even though its positive amplitudes 1/3 are rational.
+
+The theorem does not apply to arbitrary supplied Kraus maps with denominators at p, physical operations outside the declared count ring, a coherent multiway normalization outside that ring, or infinitely many branches/steps. No inference about unrestricted quantum computation follows. This is an exact arithmetic distinction, not a classical-versus-quantum speed claim.
+
+## 3. A one-extra-mode heralding repair
+Prepare the uniform four-mode vector (1,1,1,1)/2 from a basis state using three equal-count π/4 mixers: first mix modes 1 and 3, then 1 and 2, and 3 and 4. The single binary coordinate test "in the first three modes?" succeeds with probability 3/4. On success the conditional state is exactly (1,1,1,0)/√3. Failure is the fourth basis mode and can be moved back to the start by an admitted swap. Repeat if needed.
+
+With N permitted attempts the success probability of this explicit protocol is 1−4^−N; failure remains 4^−N. Infinite repeats terminate almost surely with expected 4/3 attempts but have no fixed finite worst-case length. The probability cost and conditional normalization are explicit; this is not deterministic finite enactment. A genuinely supplied ternary normalization (1,1,1)/√3 is a direct alternate resource. Thus exact multiway normalization, approximate finite binary execution, and heralded execution have provably distinct contracts.
+
+## 4. Connection to Obelisk
+This sharpens the cross-return/Gaussian entropy correspondence by isolating precisely why a finite binary protocol can approximate the maximal three-way state yet need either extra normalization arithmetic or a nontrivial physical success event for exactness. This is a source/force distinction: an allowed operation or a nonzero conditional event is not a guaranteed occurrence, and one cannot erase the failure probability by calling an action forced. It is relevant to quantum babbling and fusion boundary closure, but does not derive measurement or physical coherent count access from bare otherness.
+
+Replay core79-adaptive-count-obstruction.py checks primitive count norms for p=3,7,11,19,31, exact symbolic four-mode preparation and the branch probabilities. General impossibility is the written integral-ring proof above. The arithmetic tools are elementary; a prior-art novelty claim is not made. No actual .obl or Lean or hardware execution claimed. Dependencies LXXVIII 5e137a673a1daf4447978ea94df64959ffa096ee; LXXVII 2c85a779b9b5563e4e10d0267f31cf0d2fb16457; Claude coherent-count M19 79bfe904769aec16b5db19f439e9892041f678ad.
