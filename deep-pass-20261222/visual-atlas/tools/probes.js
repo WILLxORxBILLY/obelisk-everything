@@ -405,7 +405,7 @@ window.PROBES = {
   },
   /* the insulator cut in three: every column of every picture against its share, its place on the square, and the three cuts against the parties */
   chern() {
-    const V = atlasView, A = Atlas, I = ATLAS.insulator, L = I.side, out = { off: 0, places: 0, none: 0, n: 0, cuts: true, words: true }, keep = [V.S.what, V.S.cut, V.S.m, V.S.id], at = (c, i) => { const m = c.mesh.instanceMatrix.array, k = i * 16; return { x: m[k + 12], y: m[k + 13], z: m[k + 14], w: m[k], h: m[k + 5] }; };
+    const V = atlasView, A = Atlas, I = ATLAS.insulator, L = I.side, out = { off: 0, places: 0, none: 0, n: 0, cuts: true, words: true, say: {} }, keep = [V.S.what, V.S.cut, V.S.m, V.S.id], at = (c, i) => { const m = c.mesh.instanceMatrix.array, k = i * 16; return { x: m[k + 12], y: m[k + 13], z: m[k + 14], w: m[k], h: m[k + 5] }; };
     V.select('chern', true); const cell = Math.abs(V.spot(L).x - V.spot(0).x);
     for (const cut of ['star', 'T']) for (const m of ['1', '1.65', '-1', '2.5']) for (const what of ['f', 'gm', 'tri']) {
       Object.assign(V.S, { cut, m, what, pin: -1 }); V.fill(); out.n++; const M = I.maps[`${cut}|${m}`], nu = Math.abs(m) < 2;
@@ -414,9 +414,13 @@ window.PROBES = {
         out.off = Math.max(out.off, up * V.HIGH > 0.12 ? Math.abs(a.h / V.HIGH - up) : 0, b.w > 0.5 ? Math.abs(b.h / V.HIGH - dn) : dn * V.HIGH > 0.021 ? 9 : 0, a.h > 0.1201 && up * V.HIGH < 0.12 ? 9 : 0); if (what === 'f' && !nu && (a.h > 0.1201 || b.w > 0.5)) out.none++;
         out.places = Math.max(out.places, Math.abs(a.x / cell - (Math.floor(i / L) - (L - 1) / 2)), Math.abs(-a.z / cell - ((i % L) - (L - 1) / 2)), b.w > 0.5 ? Math.hypot(a.x - b.x, a.z - b.z) : 0);
       }
+      if (what === 'f') out.say[`${cut}|${m}`] = document.querySelector('#pays').textContent;
       if (what === 'f' && !nu) out.words = out.words && /No such orbital|no such orbital/.test(document.querySelector('#what-say').textContent);
     }
     for (const kind of ['star', 'T']) { const C = A.chernCut(kind), who = (x, y) => I.cut[kind][Math.round((x * L) / 2 + (L - 1) / 2) * L + Math.round((y * L) / 2 + (L - 1) / 2)]; const sides = C.lines.map(([x, y]) => { const e = 1.6 / L / Math.hypot(x, y); return [who(x * 0.6 - y * e, y * 0.6 + x * e), who(x * 0.6 + y * e, y * 0.6 - x * e)]; }), mids = C.parties.map(([x, y]) => who(x, y)); if (sides.some(([a, b]) => a === b) || new Set(sides.map((p) => p.sort().join())).size !== 3 || mids.join('') !== '012') out.cuts = false; }
+    { const g = document.querySelector('#chern3 [data-prices]'), dots = [...g.children].map((c) => [+c.getAttribute('cx'), +c.getAttribute('cy')]), L2 = document.querySelector('#chern3 [data-line=price]').getAttribute('d').slice(1).split('L').map((t) => t.split(/[ ,]/).map(Number));
+      const on = (x) => { const i = Math.max(1, L2.findIndex((q) => q[0] >= x - 1e-9)), [a, b] = [L2[i - 1], L2[i]]; return a[1] + ((x - a[0]) / (b[0] - a[0] || 1)) * (b[1] - a[1]); };
+      out.price = { frame: g.dataset.prices.split(',').map(Number), dots, below: dots.filter(([x, y]) => y > on(x) + 0.35).length }; }
     [V.S.what, V.S.cut, V.S.m] = keep; V.select(keep[3], true); return out;
   },
   /* one particle that four parties share: every point of the drawn surface has the chosen value, the slope used for the light is that of the value, no state is below zero, the edges are zero, and no

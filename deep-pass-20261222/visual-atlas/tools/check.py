@@ -2,7 +2,7 @@
 pre-installed Chromium for the page checks. Writes CHECKS.log and data/checks.js, and exits 1 if anything fails.
 usage: python3 tools/check.py [--no-pages] [--labels-read]
 Some checks need more than the repository: ATLAS_LANES_GIT, a read-only clone that holds the lanes' branches. Without it they are listed as not run."""
-import datetime, hashlib, itertools, json, math, os, random, re, shutil, struct, subprocess, sys, tempfile
+import datetime, hashlib, io, itertools, json, math, os, random, re, shutil, struct, subprocess, sys, tempfile, zipfile
 from collections import Counter
 from fractions import Fraction
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -1116,6 +1116,10 @@ def algebra_checks():
         tri = struct.unpack('<I', open(st, 'rb').read(84)[80:])[0]
         sp = open(os.path.join(ATLAS, 'models', i + '.step'), encoding='latin-1').read()
         ok('%s: parts in the geometry, in the GLB and in the STEP assembly' % i, b[:4] == b'glTF' and len(parts) == n == r['parts'] == r['step']['parts'] == len(re.findall(r'NEXT_ASSEMBLY_USAGE_OCCURRENCE', sp)) and all(q['extras']['meaning'] for q in parts), n)
+        u = open(os.path.join(ATLAS, 'models', i + '.usdz'), 'rb').read()          # a zip file without compression that holds one file, which begins at a multiple of 64
+        z = zipfile.ZipFile(io.BytesIO(u)).infolist()
+        at, faces = z[0].header_offset + 30 + sum(struct.unpack('<HH', u[z[0].header_offset + 26:z[0].header_offset + 30])), [J['accessors'][J['meshes'][q['mesh']]['primitives'][0]['indices']]['count'] // 3 for q in parts]
+        ok('%s: the USDZ file was made from this GLB, and has its parts and triangles' % i, len(z) == 1 and z[0].filename == i + '.usdc' and not z[0].compress_type and at % 64 == 0 and u[at:at + 8] == b'PXR-USDC' and zipfile.ZipFile(io.BytesIO(u)).testzip() is None and (r['usdz']['meshes'], r['usdz']['triangles'], r['usdz']['bytes'], r['usdz']['glb']) == (n, sum(faces), len(u), hashlib.sha256(b).hexdigest()), '%d parts, %d triangles, %d kB' % (n, sum(faces), len(u) // 1024))
         ok('%s: exact solids valid, mesh closed, in the expected number of pieces' % i, r['step']['valid'] and r['stl']['closed'] and r['stl']['pieces'] == pieces[i] and tri == r['stl']['triangles'] and os.path.getsize(st) == 84 + 50 * tri and r['mesh_vs_exact'] < .07, '%d pieces, %d triangles, volume within %.1f%% of exact' % (r['stl']['pieces'], tri, 100 * r['mesh_vs_exact']))
     ren = jload(os.path.join(ATLAS, 'stills', 'renders.json'))
     eye = ren.pop('verdict-at', {})
@@ -1834,6 +1838,30 @@ def insulator_checks():
     ok('insulator: one eighth of log 2, and one half of log(125/108)', abs(X['unit'] - U) < 1e-15 and abs(X['bound'] - math.log(125 / 108) / 2) < 1e-15 and abs(psi(-.4) + 2 * psi(.2) - 2 * X['bound']) < 1e-15)
     want = {'star': ''.join(str(int(((math.degrees(math.atan2(y, x)) - 90 + 1e-9) % 360) // 120)) for x, y in at), 'T': ''.join('0' if y > 0 else '1' if x < 0 else '2' for x, y in at)}
     ok('insulator: the party of each place, for both cuts', X['cut'] == want, '%d places, %s' % (n, ', '.join('%s %s' % (k, [v.count(q) for q in '012']) for k, v in want.items())))
+    low = lambda s: (lambda a: .5 * math.log((1 + a * a) ** 3 / (1 + 4 * a ** 3 + 3 * a ** 4)) if a > 0 else 0.)((1 - 2 * s) / 3)
+    def gm(p):
+        z = gs.quantities(p)
+        return -.5 * math.log(z[0] / (z[1] * z[2] * z[3]))
+    def least(p):
+        """N = 1 - S^2/2 with the matrix S of Theorem 1 (b). True if its least eigenvalue is (1 + 2 s^2)/3, by elimination a little below and a little above it"""
+        W, cyc = gs.single([float(v) for v in p[0]]), [[0, 1, -1], [-1, 0, 1], [1, -1, 0]]
+        S = [[cyc[i // 2][j // 2] * W[i][j] for j in range(6)] for i in range(6)]
+        def positive(t):
+            A = [[(i == j) * (1 - t) - .5 * sum(S[i][k] * S[j][k] for k in range(6)) for j in range(6)] for i in range(6)]
+            for k in range(6):
+                if A[k][k] <= 0:
+                    return False
+                for i in range(k + 1, 6):
+                    f = A[i][k] / A[k][k]
+                    A[i] = [a - f * b for a, b in zip(A[i], A[k])]
+            return True
+        t = (1 + 2 * p[1] ** 2) / 3
+        return positive(t - 4e-6) and not positive(t + 4e-6)
+    Pr = read_js('papers.js')['price']
+    st, k_ = Pr['states'], Pr['steps']
+    frac = [[Fraction(v, k_) for v in r[:4]] for r in st]
+    ok('the chart of prices: every state of three single modes in steps of 1/48, up to the order of its probabilities, with its GM2 and the least singular value of its twist by other formulas', len({tuple(r[:4]) for r in st}) == len(st) == sum(1 for a in range(k_ + 1) for b in range(a + 1) for c_ in range(b + 1) if 0 <= k_ - a - b - c_ <= c_) and all(r[0] >= r[1] >= r[2] >= r[3] >= 0 and sum(r[:4]) == k_ for r in st) and all(abs(gm(p) - r[5]) < 1e-6 for p, r in zip(frac, st)) and all(least((p, r[4])) for p, r in zip(frac, st)), '%d states' % len(st))
+    ok('the chart of prices: no state lies below the bound, and none above the line for one particle with two equal shares', all(r[5] >= low(r[4]) - 2e-6 for r in st) and all(r[5] <= (lambda e: gm([1 - 2 * e, e, e, 0.]))((1 - r[4]) / 3) + 2e-6 for r in st), 'least distance %.1e and %.1e' % (min(r[5] - low(r[4]) for r in st), min(gm([1 - 2 * (1 - r[4]) / 3, (1 - r[4]) / 3, (1 - r[4]) / 3, 0.]) - r[5] for r in st)))
     O_ = read_js('papers.js')['solid']['groups']                          # the CAD object: each column stands at its place, as high as its share
     wrong = []
     for k, q in zip('fg', O_[1:3]):
@@ -1992,6 +2020,12 @@ def papers_page(p):
     ok('papers, insulator: every column is as high as its share, in one scale for the three pictures, both cuts and all four insulators', ins_['n'] == 24 and ins_['off'] < 1e-4 and ins_['places'] < 1e-3, 'largest difference %.1e, %d pictures' % (ins_['off'], ins_['n']))
     ok('papers, insulator: no column of an orbital where the Chern number is 0', ins_['none'] == 0 and ins_['words'])
     ok('papers, insulator: the cuts run where the parties change', ins_['cuts'], ins_['cuts'])
+    pr, st = ins_['price'], X['price']['states']
+    x0, y0, dx, dy = pr['frame']
+    ok('papers, insulator: every dot in the chart of prices stands at its state, and none lies below the drawn bound', len(pr['dots']) == len(st) and all(abs(a - x0 - r[4] * dx) < 2e-3 and abs(y0 - b - r[5] * dy) < 2e-3 for (a, b), r in zip(pr['dots'], st)) and pr['below'] == 0, '%d dots' % len(st))
+    low, IN = lambda s: (lambda a: .5 * math.log((1 + a * a) ** 3 / (1 + 4 * a ** 3 + 3 * a ** 4)) if a > 0 else 0.)((1 - 2 * s) / 3), read_js('insulator.js')['maps']
+    bad = [k for k, t in ins_['say'].items() if (['%.3f' % (2 * low(IN[k]['least'][0])), '%.3f' % IN[k]['sums']['gm']] != re.findall(r'(\d\.\d{3})(?=\.|\. |$)', t)[-2:] if IN[k]['least'][0] < .5 else 'nothing must be paid. It has %.4f.' % IN[k]['sums']['gm'] not in t)]
+    ok('papers, insulator: for each square the page says what its least singular value costs, and what it has', len(ins_['say']) == 8 and not bad, bad or '; '.join(sorted({t.split('GM2 of ')[-1] for t in ins_['say'].values()})))
     same('papers: claims, quotes and cards on the page', [c['claims'], c['quotes'], c['cards']], [len(X['claims']), sum(len(v['quotes']) for v in X['claims']), 3])
     ok('papers: the formula in the local parities and the formula in the four probabilities agree', q['same'] < 1e-12, q['same'])
     w, b = q['cloud'], q['box']
@@ -2435,7 +2469,7 @@ def privacy():
     for d, _, fs in os.walk(ATLAS):
         for f in fs:
             p = os.path.join(d, f)
-            if f.endswith(('.webp', '.png', '.pdf', '.glb', '.stl', '.step', '.pyc', '.bin')) or os.sep + 'licences' in d or f == 'CHECKS.log':
+            if f.endswith(('.webp', '.png', '.pdf', '.glb', '.stl', '.step', '.usdz', '.pyc', '.bin')) or os.sep + 'licences' in d or f == 'CHECKS.log':
                 continue
             t = re.sub(r'data:[a-z/0-9-]+;base64,[A-Za-z0-9+/=]+', '', open(p, encoding='utf8', errors='replace').read())
             n += 1

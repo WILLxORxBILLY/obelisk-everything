@@ -212,20 +212,20 @@
   "models.js": {
    "key": "models",
    "what": "The CAD files of the eight objects, of the five families of meanings, of the insulator cut in three, and of the verdict.",
-   "by": "`tools/models.py`",
+   "by": "`tools/models.py`, and `tools/usdz.py` for the USDZ files",
    "from": "`data/algebra.js`, `data/worlds.js`, `data/papers.js` and `data/verdict.js`",
    "fields": {
-    "cover": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
-    "cross": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
-    "turns": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
-    "band": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
-    "ring": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
-    "charts": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
-    "lap": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
-    "apart": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
-    "families": "The five families of meanings. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
-    "insulator": "The insulator cut in three. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
-    "verdict": "The verdict as one object. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes"
+    "cover": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes",
+    "cross": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes",
+    "turns": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes",
+    "band": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes",
+    "ring": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes",
+    "charts": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes",
+    "lap": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes",
+    "apart": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes",
+    "families": "The five families of meanings. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes",
+    "insulator": "The insulator cut in three. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes",
+    "verdict": "The verdict as one object. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes"
    }
   },
   "twins.js": {
@@ -310,6 +310,7 @@
     "critical": "The quote that the list of critical points is complete",
     "cell": "The 24 states, the eight hidden states and the 24 edges, as integers",
     "gauss": "The top value and the special points of the tetrahedron",
+    "price": "States of three single modes: the four probabilities in steps of 1/48, in falling order, then the least singular value of the twist and GM2",
     "ring": "The critical Majorana ring in three equal parts: modes in one part, the sum of the three squares, and GM2",
     "bell": "The two Bell tables, as fractions, and the rules that hold",
     "solid": "The insulator cut in three as a list of exact solids for the CAD files, in millimetres",

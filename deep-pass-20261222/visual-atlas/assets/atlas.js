@@ -275,6 +275,12 @@
   };
   /* a list of claims, each a link into the claim graph, with its role glyph and its ring */
   A.claimLinks = (ids) => h('ul', { class: 'links' }, ids.map((i) => { const n = D.claims.nodes.find((x) => x.id === i); return h('li', {}, h('a', { href: 'claims.html#n=' + encodeURIComponent(i) }, h('span', { html: A.glyphSVG(n.status, n.recheck, 21) }), h('span', {}, n.short, h('span', { class: 'rel' }, n.label), h('span', { class: 'rel' }, A.ROLE[n.status].name + '. ' + A.EVID[n.recheck].name + '.')))); }));
+  /* the files of one solid object. No 'download' on the first one, so that an iPhone shows it at once when the page comes from a server */
+  A.cad = (id, mesh) => {
+    const m = D.models && D.models[id], size = (b) => (b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.round(b / 1e3) + ' kB');
+    return m ? h('div', { class: 'dl' }, [['usdz', 'USDZ', 'for a Mac or an iPhone'], ['glb', 'GLB', 'for other viewers'], ['step', 'STEP', 'exact solids, for CAD'], ['stl', 'STL', mesh || 'mesh, for print']].map(([e, t, w]) => h('a', { href: `models/${id}.${e}`, ...(e === 'usdz' ? {} : { download: `obelisk-${id}.${e}` }) }, h('b', { style: 'font-weight:600' }, t), h('span', {}, `${w}, ${size(m[e].bytes)}`)))) : null;
+  };
+  A.CAD_NOTE = 'USDZ: press the space bar on a Mac, or open the file on an iPhone and choose AR. Then the object stands on your table in its real size.';
   A.section = (t, ...kids) => { const k = kids.flat(9).filter(Boolean); return k.length ? h('section', {}, h('h3', {}, t), ...k) : null; };
 
   /* ------------------------------------------------------------------ key: how to read this */

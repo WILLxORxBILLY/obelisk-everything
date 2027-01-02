@@ -623,6 +623,8 @@ Here $\Phi(\rho)=3\log\rho-2\log\tfrac{3\rho-1}2$ for $\rho\ge1$, and $\Phi(\rho
 
 **What it says.** Each pair of small singular values has its own price, and the prices add up. The cheapest way to pay is one separate state of three modes for each pair.
 
+**Figure 6.** What a small singular value costs. Each grey dot is a pure Gaussian state of three single modes, with its four probabilities in steps of $\tfrac1{48}$. Across: the least singular value of the twist. Up: $GM_2$. Thick line: the bound of Theorem 13 (a) for two equal singular values of $\mathcal L$, and 0 from $\tfrac12$ on. No pure Gaussian state lies below it, whatever its number of modes. Thin line: one particle that is in the three parties with the probabilities $1-2\varepsilon$, $\varepsilon$ and $\varepsilon$. Its twist has the singular value $1-3\varepsilon$. No dot lies above this line.
+
 **Known before.** Not found in the works that we looked at. The proofs of (a) and of (b) are by the AI referee who read Theorem 13 first. We derived each step again and tested (a).
 
 **In the collection.** Not there.

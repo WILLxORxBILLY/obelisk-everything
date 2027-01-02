@@ -2,6 +2,11 @@
 
 Agent-written. Newest first.
 
+## 36. The objects on your table, and what a small singular value costs
+- **Every solid object as USDZ.** Eleven files of 26 to 152 kB. On a Mac, press the space bar. On an iPhone, open the file and choose AR: the object then stands on your table in its real size, for example the cover with 9 cm. Each part keeps its name and its meaning. The files were checked with Pixar's own validators (`tools/usdz.py`).
+- **The price of a small singular value**, as a chart at [the insulator](papers.html#chern) and as Figure 6 of [GAUSSIAN.md](GAUSSIAN.md). All 1,033 states of three single modes in steps of 1/48 are grey dots. They fill a region with two exact borders. The lower one is Theorem 13: no state of free fermions lies below it, whatever its size. For each of the eight squares the page says what its singular value costs, and what it has.
+- **Three raw referee reports** in `reviews/`, so that anyone can compare them with [REVIEW.md](REVIEW.md).
+
 ## 35. What a Chern number costs
 Cut an insulator of free fermions in the plane into three parts that meet in one point. How much do all three parties share there? [GAUSSIAN.md](GAUSSIAN.md) now has an answer with a proof, and there is a new exhibit.
 

@@ -3,7 +3,7 @@ For each exhibit, in models/:
   NAME.step  an assembly of exact solids (spheres, cylinders, tori, lofts), named and coloured, in millimetres
   NAME.stl   the exact union of the object itself, closed, in millimetres; without the frame of premises and the hairline axes, which are labels
   NAME.glb   glTF 2.0 with physically based materials; every part is a named node with its meaning in 'extras'
-and models/index.json with sizes, volumes, counts and the checksum of the specification, which tools/check.py compares with the data.
+and models/index.json with sizes, volumes, counts and the checksum of the specification, which tools/check.py compares with the data. Run tools/usdz.py after it.
 usage: python tools/models.py [exhibit ...]"""
 import hashlib, json, math, os, struct, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -405,7 +405,7 @@ if __name__ == '__main__':
     old.update({r['id']: r for r in res})
     idx = [old[k] for k in A if k in old]
     json.dump(idx, open(p, 'w'), indent=1)
-    write_js('models.js', 'models', {r['id']: {k: r[k] for k in ('parts', 'spec', 'glb', 'stl', 'step')} for r in idx}, 'Sizes and counts of the CAD files in models/.')
+    write_js('models.js', 'models', {r['id']: {k: r[k] for k in ('parts', 'spec', 'glb', 'stl', 'step', 'usdz') if k in r} for r in idx}, 'Sizes and counts of the CAD files in models/.')
     for r in res:
         print('%-6s parts %4d; GLB %d nodes, %.0f kB; STL %d triangles, %d piece(s), %.0f cm3/1000, %s mm, %.1f MB; STEP %d parts from %d solids, valid %s, %.1f MB; mesh against exact volume %.2f%%' % (
             r['id'], r['parts'], r['glb']['nodes'], r['glb']['bytes'] / 1e3, r['stl']['triangles'], r['stl']['pieces'], r['stl']['volume_mm3'], 'x'.join('%.0f' % x for x in r['stl']['size_mm']), r['stl']['bytes'] / 1e6, r['step']['parts'], r['step']['solids'], r['step']['valid'], r['step']['bytes'] / 1e6, 100 * r['mesh_vs_exact']))

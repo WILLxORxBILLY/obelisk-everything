@@ -280,23 +280,23 @@ The verdict as one solid object: a slab in four parts, and the claims that carry
 
 The CAD files of the eight objects, of the five families of meanings, of the insulator cut in three, and of the verdict.
 
-- **Made by:** `tools/models.py`
+- **Made by:** `tools/models.py`, and `tools/usdz.py` for the USDZ files
 - **From:** `data/algebra.js`, `data/worlds.js`, `data/papers.js` and `data/verdict.js`
 - **On a page:** `window.ATLAS.models`
 
 | Field | Shape | Meaning |
 |---|---|---|
-| `cover` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
-| `cross` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
-| `turns` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
-| `band` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
-| `ring` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
-| `charts` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
-| `lap` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
-| `apart` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
-| `families` | map, 5 entries | The five families of meanings. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
-| `insulator` | map, 5 entries | The insulator cut in three. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
-| `verdict` | map, 5 entries | The verdict as one object. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
+| `cover` | map, 6 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes |
+| `cross` | map, 6 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes |
+| `turns` | map, 6 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes |
+| `band` | map, 6 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes |
+| `ring` | map, 6 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes |
+| `charts` | map, 6 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes |
+| `lap` | map, 6 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes |
+| `apart` | map, 6 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes |
+| `families` | map, 6 entries | The five families of meanings. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes |
+| `insulator` | map, 6 entries | The insulator cut in three. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes |
+| `verdict` | map, 6 entries | The verdict as one object. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For USDZ: meshes, triangles, size in centimetres, and the checksum of the GLB it was made from. For each: bytes |
 
 ## `data/twins.js`
 
@@ -395,6 +395,7 @@ Three manuscripts of December, each claim with two verdicts, and the exact numbe
 | `critical` | list, 3 entries | The quote that the list of critical points is complete |
 | `cell` | map, 6 entries | The 24 states, the eight hidden states and the 24 edges, as integers |
 | `gauss` | map, 3 entries | The top value and the special points of the tetrahedron |
+| `price` | map, 2 entries | States of three single modes: the four probabilities in steps of 1/48, in falling order, then the least singular value of the twist and GM2 |
 | `ring` | list, 7 entries | The critical Majorana ring in three equal parts: modes in one part, the sum of the three squares, and GM2 |
 | `bell` | map, 3 entries | The two Bell tables, as fractions, and the rules that hold |
 | `solid` | map, 4 entries | The insulator cut in three as a list of exact solids for the CAD files, in millimetres |

@@ -78,6 +78,17 @@ def solid():
         dict(kind='rod', mat='black', name='where one party ends and the next one begins', r=.6, data=[[0., 0., 0., 0., 0., -e], rod(-1), rod(1)], tags=[None] * 3)])
 
 
+def price(n=48):
+    """states of three single modes, with the four probabilities in steps of 1/n and in falling order: the least singular value of the twist, and GM2. In double precision, from the state vector"""
+    out = []
+    for a, b, c in itertools.product(range(n + 1), repeat=3):
+        d = n - a - b - c
+        if a >= b >= c >= d >= 0:
+            M = gs.single([v / n for v in (a, b, c, d)])
+            out.append([a, b, c, d, round(gs.least_singular(M, (1, 1, 1))[0] / 2, 6) + 0., round(max(0., gs.value(M, 1, 1)[0]), 6)])
+    return dict(steps=n, states=out)
+
+
 # ------------------------------------------------------------------------------------------------ the tetrahedron
 def gauss():
     from math import log, sqrt
@@ -149,7 +160,7 @@ def main():
     ladder = [{**l, 'quote': [l['quote'][0], find(*l['quote']), l['quote'][1]]} for l in N['ladder']]
     pin = lambda q: [q[0], find(*q), q[1]]
     B = bell()
-    write_js('papers.js', 'papers', dict(holds=N['holds'], known=N['known'], papers=N['papers'], claims=claims, ladder=ladder, lower=pin(N['lower']), critical=pin(N['critical']), cell=cell(), gauss=gauss(), ring=gs.critical(), bell=B, solid=solid(), folder=os.path.relpath(CAND, REPO) if 'REPO' in globals() else 'deep-pass-20261222/candidates-20270101'),
+    write_js('papers.js', 'papers', dict(holds=N['holds'], known=N['known'], papers=N['papers'], claims=claims, ladder=ladder, lower=pin(N['lower']), critical=pin(N['critical']), cell=cell(), gauss=gauss(), price=price(), ring=gs.critical(), bell=B, solid=solid(), folder=os.path.relpath(CAND, REPO) if 'REPO' in globals() else 'deep-pass-20261222/candidates-20270101'),
              'The three Dec 19 papers and the new result: exact numbers from tools/papers.py, and each verdict with the words of the deep pass and their line.')
     print('papers: %d claims with %d quotes; 24 states as the middles of 24 edges; %d rules for two equal copies, %d for the copies that the paper defines' % (len(claims), sum(len(c['quotes']) for c in claims), len(B['laws']['same']['rules']), len(B['laws']['conjugate']['rules'])))
 

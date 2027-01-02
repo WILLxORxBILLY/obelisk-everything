@@ -21,6 +21,7 @@ Agent-written. Most valuable first. New data from the deep pass always comes bef
 | 9g | Which signs are a choice: a switch for the sign of each lift, and a third strip (B11 in REVIEW.md) | done |
 | 9h | Where the multi-entropy sits, what a Chern number costs (Theorems 12 and 13 and Proposition 14 of GAUSSIAN.md, the main bound in Lean), and an insulator cut in three, in 3D | done; the best number is open |
 | 9e | One claim from close by, the gaps in the record, and the open problems | done |
+| 9i | Every solid object as USDZ, for a Mac or an iPhone, and the chart of what a small singular value costs | done |
 | 10 | A data dictionary, a manifest, and a way to do all of it again from one command: `python3 tools/build.py`, then `python3 tools/check.py` | done |
 | 11 | Every record on one map: how alike the quotes are, and who had read whom | done |
 | 11a | The join: which supplies were tried together, how each trial came out, and what nobody has tried | done |
@@ -35,8 +36,9 @@ Agent-written. Most valuable first. New data from the deep pass always comes bef
 - The ring as a tower: one floor for each hit, so that two orders can be compared floor by floor.
 
 ## Ideas kept for later
-- A formula for the least value of GM₂ at a point with the Chern number 1. Proposition 14 in Lean. A picture of what each small singular value costs.
+- A formula for the least value of GM₂ at a point with the Chern number 1. Proposition 14 in Lean.
 - The candidates of 1 January (`candidates-20270101/`): the 24-cell of the contextuality candidate as a 4D solid, and the genuine multi-entropy of Gaussian states as a surface over the covariances, with its zero set and its exact obstructions.
 - Draw your own set of limits: pick points in the tetrahedron, and the page finds an order of acts that keeps coming back to them.
 - The twin boxes as path-traced pictures and as CAD files.
+- A film of one minute, path traced from the CAD files: the verdict, then one countermodel for each of the four questions, each shot with its claim and its source in the caption.
 - A check that every formula shown is also checked by the exact tool.

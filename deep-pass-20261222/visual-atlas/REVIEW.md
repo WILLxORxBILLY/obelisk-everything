@@ -2,6 +2,8 @@
 
 Agent-written. Five referees read this atlas on 1 January 2027, twelve more read its papers after that, and another one read all its pages on 2 January. **All of them are AI agents of the same family as the author, each with a context of its own. They are not human experts.** Their reports found real faults. This page lists what they found and what was done. No human expert has reviewed anything here yet.
 
+Three of the raw reports are here in full: those of the [sixteenth](reviews/referee-16.md), the [seventeenth](reviews/critic-17.md) and the [eighteenth](reviews/referee-18.md) reader. The earlier ones came as messages, and only what this page says about them was kept.
+
 State: *fixed*, *fixed in part*, or *open*. A fixed point names the place.
 
 ## A. The proofs in RESULTS.md

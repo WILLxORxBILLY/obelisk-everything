@@ -6,7 +6,7 @@ Pictures, statements and proofs for the Obelisk deep pass and its joint primitiv
 
 **Open `index.html` in a browser.** It works from the folder, with no server and no network.
 
-**For specialists: [RESULTS.md](RESULTS.md)**, also as `results.html` and `plates/results.pdf`. It holds the statements in standard mathematics, complete proofs, what was known before, and what would refute each one. [lean/](lean/README.md) holds formal proofs of most of them. [REVIEW.md](REVIEW.md) lists what five AI referees found and what was done.
+**For specialists: [RESULTS.md](RESULTS.md)**, also as `results.html` and `plates/results.pdf`. It holds the statements in standard mathematics, complete proofs, what was known before, and what would refute each one. [lean/](lean/README.md) holds formal proofs of most of them. [REVIEW.md](REVIEW.md) lists what 18 AI readers found and what was done. Three of their raw reports are in `reviews/`.
 
 **A second paper: [GAUSSIAN.md](GAUSSIAN.md)**, also as `gaussian.html` and `plates/gaussian.pdf`. It proves sharp bounds, from both sides and with the best constants, for the Rényi-2 genuine multi-entropy of fermionic Gaussian states with any number of modes, and says when each is reached. The deep pass had proved the lower bound for the case that one party is maximally mixed, from a formula that the note proves too. Since version 35 it also proves how much of it a Chern number forces where three parts of an insulator meet, and finds in numbers that a conjectured bound does not hold.
 
@@ -24,7 +24,7 @@ Billy, 1 January 2027: "ALL COLORS AND REPRESENTATIONS MUST HAVE MATHEMATICAL OR
 | `index.html?tour=1` | The reading path for a newcomer: twelve steps, one view and a few sentences each |
 | `index.html` | The two primitives, the four questions, what each one adds first, the views, the key, and what it was all built from |
 | `results.html` | The results in standard mathematics: definitions, statements, proofs, references, and what Lean, the tests and the referees cover |
-| `gaussian.html` | Sharp bounds for the Rényi-2 genuine multi-entropy of fermionic Gaussian states: four definitions and 13 statements with complete proofs, and five figures. Both main bounds are proved in Lean too |
+| `gaussian.html` | Sharp bounds for the Rényi-2 genuine multi-entropy of fermionic Gaussian states: four definitions and 14 statements with complete proofs, and six figures. Both main bounds are proved in Lean too |
 | `papers.html` | The three papers of 19 December, each claim with two verdicts and its source. All states of three single modes as one solid, an insulator on a square cut in three, the 24 states as the middles of 24 edges in four dimensions, and the Bell tables |
 | `worlds.html` | Every world with up to six things, all 202. Choose one, let its things act by hand or in rounds, and see where it ends. Each meaning has its place in a cube of 4 by 4 by 4 |
 | `claims.html` | The claim graph, in 3D, as a plate, and one claim from close by. What rests on what, and where the record names no support. Withdraw a premise and see which claims lose it |
@@ -36,7 +36,7 @@ Billy, 1 January 2027: "ALL COLORS AND REPRESENTATIONS MUST HAVE MATHEMATICAL OR
 | `islands.html` | Which quotes are alike. All quotes of all readers as a landscape of columns. Raise the level, and groups stay that say nearly the same. Open one and see who had read whom |
 | `corrections.html` | What was corrected. Every document of the deep pass through all its editions, as a block. Open a passage to see its old and its new words, and the finding of the audit that asked for the change |
 | `algebra.html` | Eight objects you can work by hand: the cover, the sixteen ways two contacts can meet, the quarter turns, the half twist, the odd ring, all 15,625 sign charts on four marks, the real lap 7, 39, 103, 71, and the cube of contacts that share no mark |
-| `models/` | The same eight objects as GLB, STEP and STL, the five families of meanings in the cube of places, the verdict as one object, and the insulator cut in three |
+| `models/` | The same eight objects as USDZ, GLB, STEP and STL, the five families of meanings in the cube of places, the verdict as one object, and the insulator cut in three |
 | `plates/` | Print sheets as SVG and PDF, with a key and a title block |
 
 More views are planned in `ROADMAP.md`. Changes are in `CHANGELOG.md`.
@@ -102,10 +102,11 @@ It was built and checked with Python 3.13, Node 22 with Playwright and its Chrom
 - `tools/kit/` is the source of the 3D kit. `tools/kit/build.sh NODE_DIR` bundles it with three.js into `assets/kit.js`.
 - `tools/fonts.py`, `tools/fonts_print.py` and `tools/vendor_katex.py` make the font and formula files. The PDFs use fixed weights of the page font, so that they hold no Type 3 font. Their licences are in `assets/licences/`.
 
-Three steps need extra Python packages (`tools/requirements.txt`) and run only when what they make changes:
+Four steps need extra Python packages (`tools/requirements.txt`) and run only when what they make changes:
 ```
 python tools/insulator.py                                          # the insulator cut in three, six minutes
 python tools/models.py                                             # CAD files, 6 seconds
+python tools/usdz.py                                               # all objects as USDZ, for a Mac or an iPhone; after models.py
 python tools/render_cycles.py stills algebra light 56 1680         # path-traced picture, about a minute; the same with dark, and with verdict, families and insulator
 ```
 The checks fail if a CAD file, a plate or a picture is older than what it was made from.

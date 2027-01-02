@@ -748,7 +748,6 @@
 
   /* ---------------------------------------------------------------- the panel: what it shows, on what terms, from which records */
   const drawer = A.drawer(A.$('#drawer'), () => A.$('#info').setAttribute('aria-pressed', 'false'));
-  const MB = (b) => (b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.round(b / 1e3) + ' kB');
   function panel(id) {
     const n = NOTE[id], m = MOD[id], by = new Map(D.claims.nodes.map((c) => [c.id, c]));
     drawer.open([h('div', { class: 'chips' }, h('span', { class: 'chip q' }, n.name)), h('h2', { style: 'margin-top:8px' }, n.title)], [
@@ -761,7 +760,7 @@
       n.limits.length ? A.section('What limits it', A.claimLinks(n.limits)) : null,
       ...[...n.claims, ...n.limits].map((i) => A.changes(i, `Changed later: \u201c${by.get(i).short}\u201d`)),
       A.section('Computed again for this picture', h('p', { class: 'note' }, n.recomputed + ' This checks the picture. It does not raise the evidence role of any claim.')),
-      m ? A.section('CAD files', h('div', { class: 'dl' }, [['glb', 'GLB', 'for viewers, with materials'], ['step', 'STEP', 'exact solids, for CAD'], ['stl', 'STL', 'mesh, without the frame']].map(([e, t, w]) => h('a', { href: `models/${id}.${e}`, download: `obelisk-${id}.${e}` }, h('b', { style: 'font-weight:600' }, t), h('span', {}, `${w}, ${MB(m[e].bytes)}`)))), h('p', { class: 'note', style: 'margin-top:8px' }, `${m.parts} named parts. ${m.stl.size_mm.map((v) => Math.round(v)).join(' \u00d7 ')} mm. The mesh has ${m.stl.pieces} separate piece${m.stl.pieces > 1 ? 's' : ''}.`)) : null,
+      m ? A.section('CAD files', A.cad(id, 'mesh, without the frame'), h('p', { class: 'note', style: 'margin-top:8px' }, `${m.parts} named parts. ${m.stl.size_mm.map((v) => Math.round(v)).join(' \u00d7 ')} mm. The mesh has ${m.stl.pieces} separate piece${m.stl.pieces > 1 ? 's' : ''}. ${A.CAD_NOTE}`)) : null,
       A.section('Records: the exact words', n.cites.map((i) => (D.claims.records[i] ? A.recordCard(D.claims.records[i]) : null)))
     ]);
     A.$('#info').setAttribute('aria-pressed', 'true');
