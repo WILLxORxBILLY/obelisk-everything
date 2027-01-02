@@ -1,0 +1,21 @@
+# Proof and reproduction ledger
+
+The [coordinated routing](https://github.com/WILLxORxBILLY/obelisk-everything/blob/1aa2273bc7935746ea3e607b9fda0ea186966dda/new/joint-acquisition-frontier/FULL-RESEARCH-ROUTING-20270102-0204.md) assigns entropy to this branch. [Opening](heads.txt) and [cross-check](closing.txt) head snapshots describe the study interval. [Pins](pins.txt) include the predecessor dependencies. See the [map](Map.md) for exact sources and [handoff](Handoff.md) for peer consequences. The research builds on published and accessible session evidence. Missing private sessions are not assumed.
+
+## Verification boundary
+
+The [native driver](judge.py) runs four generated programs twice each in the pinned Rust runtime and compares heads, modes and verdicts with [the archived independent evaluator](https://github.com/WILLxORxBILLY/obelisk-everything/blob/e5cac119df8b72cd8a64168e90d304a7f189ae82/algorithm-20261223/checks/obl_eval2.py). All 42 judgments pass. Flipping all polarities gives 42 failures, and four separate wiring changes all fail. Hashes include input source and saved result. [Lean](lean/lean.log) checks 32 declarations covering first-fit bounds and triangle induction, scale-law obstruction, feedback count bounds, selector margins, variance algebra, merger inequalities and diameter propagation. Each axiom list is checked. The complete composition, group classification and induction over physical service are written arguments. Hardware, live clocks and physical actuators were never tested.
+
+## Cost and precedent
+
+The search uses standard invariant sets, bilinear product identities, bounded-displacement counting, Walsh inversion, exact covers, finite decision trees and stabilizer orbits. See [the prior audit](../signal49/Replay.md), [set invariance](https://doi.org/10.1016/S0005-1098(99)00113-2), [real Clifford invariants](https://arxiv.org/abs/math/0001038) and the subgroup tables cited in [Budget](Budget.md). The new claims concern the specified menus, case chart and actual historical counts. No general speedup or historical priority is claimed.
+
+For n symbolic leaves over three axes the naive template bound is $6^n$ times the Catalan count for binary tree shapes including high/low choices. Seven is minimal for a same-null-inventory return of different shift within this menu by [enumeration](diamond.py). This does not lower-bound every regeneration policy. The 156 certificate boxes cover $2071^3$ rounded triples. Depth eleven and at most eight multiplicities per box suffice at run time. Each walk is linear in the declared number of additions using logarithmic counter space. Exact unrolled input expressions can grow exponentially. Shared storage and nonconsuming repeated reads are essential to the stated cost.
+
+For r binary coordinates a Walsh transform takes $O(r2^r)$ additions after counting. Adaptive search can visit $2^{O(r^2)}$ affine subspaces and test $2^r$ masks at each. The spread search also uses exponential enumeration. Exact comparisons of weighted entropies here use integer products of bit length $O(N\log N)$ for total N. The emitted proofs price preparation and authentication separately. A cap bit is an operational premise even when the same finite trace can be simulated.
+
+## Rebuild in a writable copy
+
+In the study ZIP enter `present50` and run `bash verify.sh --compact` with Python 3.12. In the full ZIP enter `new/entropy-geometric-frontier-20261228/present50` and run `bash verify.sh` with Python and Node. These check saved receipts and regenerate data and the local atlas. The latter includes predecessor replays. Use a browser supporting gzip DecompressionStream.
+
+For live Rust, independent evaluator, sources and Lean, use the repository with [the pinned commits](pins.txt) fetched and run `bash verify.sh --math`. For additional figures, PDF and [browser checks](browser.py) use `bash verify.sh --full`. Set V6 to a local obelisk-v6 checkout containing 5ef91bb9, WORKDIR to the parent of the [prepared Rust checkout](../native/README.md#reproducing-the-checks), and MATHLIB to Mathlib fc4f59e5 with Lean 4.36.0. See [versions](versions.txt). The atlas uses exact input counts, certified intervals and rounded display values. It contains no timing or hardware observations.
