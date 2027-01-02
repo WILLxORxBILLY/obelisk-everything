@@ -1,0 +1,25 @@
+# G16. When are two pasts silent to each other? Start things are links between points. Two are other if they have one point in common.
+# a = 1-2, b = 2-3, c = 3-4, d = 4-5 in a row. e = 6-2 and f = 2-7 cross the row at point 2.
+# 1: a and b have no point in common with d, and both are silent to it. 2: so what is made of them, the way 1-3, is silent to d too. 3: c has a point in common with both: with it joined, the way 1-4 is other to d.
+# 4: two ways that cross in their middles, 1-3 and 6-7, are silent as wholes. 5: but not in their parts: a and e are not silent. So pasts that have a place in common can tell each other something, and pasts that have none can not.
+model Links {
+  port [a, b, c, d, e, f]
+  compare = [[0,1,0,0,1,1], [1,0,1,0,1,1], [0,1,0,1,0,0], [0,0,1,0,0,0], [1,1,0,0,0,1], [1,1,0,0,1,0]]
+}
+case ab = [a, b]
+case asd = [d]
+case ase = [e]
+case asa = [a]
+case asb = [b]
+read none = [0, 0]
+read one = [0]
+read d1 = compare(d, ab)
+prove force(none, 0, d1, 0)
+read d2 = compare(other(a, b), asd)
+prove force(one, 0, d2, 0)
+read d3 = other(compare(other(other(a, b), c), asd), [1])
+prove force(one, 0, d3, 0)
+read d4 = other(compare(other(e, f), asa), compare(other(e, f), asb))
+prove force(one, 0, d4, 0)
+read d5 = compare(a, ase)
+refute force(one, 0, d5, 0)
