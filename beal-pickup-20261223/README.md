@@ -27,7 +27,7 @@ with supplements in `05-`, `08-`, `09-`, `10-sprint30*` of the same zip and `11-
 - `f18_window_support.py`: the window case of the m + 1 conjecture, exact for 3 <= m <= 200, and the reformulation W = A/A(1) mod N (section 50).
 - `f18_min_support.py`, `lean/F18MinSupport.lean`: the least support of an exact F18 selector is m + 1, exact for 2 <= m <= 15 (section 48).
 - `f18_window0_signs.py`, `f18_window0_bounds.py`: window 0 of the m + 1 conjecture for every m >= 3 (exact to m = 200,
-  written bound for m >= 60); `f18_dfs_support.c`/`.py`: every m-set for m <= 17; `f18_identities_check.py`,
+  written bound for m >= 60); `f18_dfs_support.c`/`.py`: every m-set for m <= 18; `f18_span_dfs.c`/`.py`: spans up to m + 7; `f18_identities_check.py`,
   `f18_weightsum_test.py`, `f18_symmetric_expansion.py`, `f18_symmetric_leading.py`: identities and failed routes (section 53).
 - `t03-recovery-20270101/T03-PASSAGES.md`: the T03 (Beal) passages 6:44 to 7:43 and 9:55 to 10:47 AM, verbatim; `f18_level0_obstruction.py`, `f18_budget_replay.py`, `f18_level0_plate.py`: F18 under the 7:43 contract (section 47).
 - `lean/OneClassLaw.lean`, `b16_cancellation_depth.py`: the one-class law at 3 and the cancellation-depth table (section 46).

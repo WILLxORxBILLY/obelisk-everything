@@ -3600,7 +3600,7 @@ distinguishes the selected counts therefore needs ⌈log₂(m + 1)⌉ bits, exac
 log₂ m + O(1)). The determinants have mixed signs (m = 3 to 7: about half each), so total positivity cannot give a general
 proof. Their 2-adic valuations follow no simple rule either, so a unique dominant 2-adic term is not evident. **Conjecture:**
 the minimum is m + 1 for every m ≥ 2. Open for m ≥ 16 (see sections 50 and 51 for the classes of sets covered further;
-section 53 extends every m-set to m ≤ 17 and proves window 0 for every m).
+section 53 extends every m-set to m ≤ 18 and proves window 0 for every m).
 
 ## 49. Two controls on the new laws, and the first hunt at length 23
 
@@ -3709,12 +3709,13 @@ for every m has to show that the relevant determinants never vanish (section 48'
 (positivity, sign regularity, 2-adic dominance, must-hit blocks) all fail, for the reasons recorded in sections 50 to 52.
 The open form of the problem, stated exactly: for every m ≥ 3 and every m-set S of counts in 0..2m,
 det[τ | P_{t₁} … P_{t_m}] ≠ 0. Known: every S for m ≤ 15; span ≤ m + 1 for m ≤ 200; span ≤ m + 2 for m ≤ 60. (Updated in section 53:
-every S for m ≤ 17, and window 0 for every m.)
+every S for m ≤ 18, and window 0 for every m.)
 
-## 53. The m + 1 conjecture: window 0 proved for every m, and every m-set checked to m = 17 (m = 18 running)
+## 53. The m + 1 conjecture: window 0 proved for every m, every m-set exact to m = 18, and wider spans
 
 Asked again to prove the m + 1 conjecture for every m. **The full conjecture is still not proved.** New here: one family
-is now proved for every m, the exact range for all m-sets goes from m ≤ 15 to m ≤ 17, and four more routes are tested.
+is now proved for every m, the exact range for all m-sets goes from m ≤ 15 to m ≤ 18, the spread families reach
+span m + 7, and four more routes are tested.
 
 ### 53.1 Theorem (every m ≥ 3): the coefficients of A never vanish, so window 0 holds for every m
 
@@ -3764,7 +3765,7 @@ close to (αx + β) ∏_{s≥2} (x − L_s). But its extra root lies just below 
 drift, and the sign argument of step 2 no longer applies (computed for m = 6 to 20). The windows k ≥ 1 therefore still rest on
 the exact check to m = 200 (section 50).
 
-### 53.2 Every m-set for m ≤ 17 (`f18_dfs_support.c`, `f18_dfs_support.py`; logs `f18_dfs_support_2_13.out`, `f18_dfs_support_14_17.out`)
+### 53.2 Every m-set for m ≤ 18 (`f18_dfs_support.c`, `f18_dfs_support.py`; logs `f18_dfs_support_2_13.out`, `f18_dfs_support_14_17.out`, `f18_dfs_support_18.out`)
 
 A depth-first search over the sets S keeps a basis of the orthogonal complement of span{τ, P_t : t chosen} modulo
 p = 2147483629. Adding a count removes one dimension, and each complete set costs one dot product. Every zero modulo p is
@@ -3777,9 +3778,11 @@ rechecked exactly in rationals, and the number of sets visited is compared with 
 | 15 | 300,540,195 | 0 | 0 | 57 s |
 | 16 | 1,166,803,110 | 3 | 0 | 238 s |
 | 17 | 4,537,567,650 | 1 | 0 | 1,022 s |
+| 18 | 17,672,631,900 | 7 | 0 | 4,616 s |
 
-m = 3 to 15 agree with section 48, which used different code. m = 18 (17,672,631,900 sets): a first run, started
-with m = 14 to 18, was stopped by the 30-minute background limit after m = 17; it was restarted alone.
+m = 3 to 15 agree with section 48, which used different code. A first run of m = 14 to 18 was stopped by the 30-minute
+background limit after m = 17; m = 18 was then run alone. (The work split by the first two counts is uneven: one of
+the four workers carries 43% of the sets at m = 18.)
 *Controls.* m = 2: the search finds exactly the known signed pair {1, 2}. Planted targets (`f18_dfs_plant_control.py`,
 `.out`): for m = 4 to 10 the target is replaced by a random integer combination of m chosen counts; each time the search
 reports exactly that set and no other.
@@ -3808,9 +3811,35 @@ A fifth route is not refuted but not finished: for each coefficient of V_k, the 
 central pair of nodes, and after grouping that pair the cancellation was shallow (one bit or none) for every case computed
 (m ≤ 12).
 
+### 53.4 Spread sets of span up to m + 7 (`f18_span_dfs.c`, `f18_span_dfs.py`, `f18_span_dfs_j*.out`, `.json`)
+
+If all counts of an exact W lie in [k, k + m + j], then W = x^k (V_k + N·H) with deg H ≤ j − 1 (section 51). W has at most
+m counts only if some set Z of j + 1 coefficient positions makes the matrix with rows Z and columns V_k, N, xN, …, x^(j−1)N
+singular. The search checks every Z for every k = 0..m − j, with the same depth-first complement update, modulo a valid
+prime below 2^63 (no scaled node vanishes modulo it). A non-zero value modulo a prime is non-zero over the rationals, and
+no zero occurred for m ≥ 3, so every entry below is exact. The number of (window, Z) pairs visited always equals
+(m − j + 1)·C(m + j + 1, j + 1).
+
+| span at most | no exact selector with at most m counts, for |
+|---|---|
+| m (windows) | every m for window 0 (53.1); every window for 3 ≤ m ≤ 200 (section 50) |
+| m + 1 | 3 ≤ m ≤ 200 (section 51; reproduced here for m ≤ 60) |
+| m + 2 | 3 ≤ m ≤ 200 (was m ≤ 60) |
+| m + 3 | 3 ≤ m ≤ 90 and 121 ≤ m ≤ 153 (at the checkpoint; runs for 91 to 120 and 154 to 160 were still going) |
+| m + 4 | 4 ≤ m ≤ 60 |
+| m + 5 | 5 ≤ m ≤ 45 |
+| m + 6 | 6 ≤ m ≤ 36 |
+| m + 7 | 7 ≤ m ≤ 30 |
+
+For m ≤ j the span m + j covers all m-sets, so these rows agree with 53.2 where they overlap. *Control:* at m = 2 the
+search finds exactly the known signed pair {1, 2}: there A = 32x² − 4x, whose constant coefficient is 0, so window 0 fails
+at m = 2 only. (Section 51's j = 1 test did not include the window case, which is why it reported nothing at m = 2.)
+The rows flagged at m < j in the logs are empty families (no window fits in 0..2m), not zeros.
+
 **Status of the m + 1 conjecture.** Proved for every m: window 0 (this section); at most m + 1 integer zeros for any
-eigen-sequence combination (section 51). Exact: every m-set for m ≤ 17; every window (span ≤ m) for m ≤ 200; span ≤ m + 1
-for m ≤ 200; span ≤ m + 2 for m ≤ 60. Open: a proof for all m-sets for every m.
+eigen-sequence combination (section 51). Exact: every m-set for m ≤ 18; span ≤ m + 2 for m ≤ 200, ≤ m + 3 for m ≤ 90 and 121 ≤ m ≤ 153,
+≤ m + 7 for m ≤ 30 (table in 53.4). Open: a proof for all m-sets for every m. The most promising unfinished route is
+2-adic, grouping the central pair of nodes (53.3).
 
 ## 6. What is still open after this pass
 
@@ -3826,7 +3855,7 @@ for m ≤ 200; span ≤ m + 2 for m ≤ 60. Open: a proof for all m-sets for eve
 4. A short proof that p = 5, m = 16 has no collision: done (section 32).
 5. Exact attainment for all m: proved in a parallel lane (commit 001d606, computer-assisted) and
    replayed here (section 36). Open there: the least support, between 3m/4 - O(log m) and m + 1.
-   Here: exactly m + 1 for every m ≤ 17, even for signed weights (sections 48, 53); window 0 proved for every m
+   Here: exactly m + 1 for every m ≤ 18, even for signed weights (sections 48, 53); window 0 proved for every m
    (section 53); still open for every m in general.
 6. Crossover at nine for all m: proved (section 35; exact solution of the chain, the limit 2C/3,
    explicit error bounds).
