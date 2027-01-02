@@ -1553,7 +1553,7 @@ For hard problem 3, and for all who ask where places come from.
 - **The number of ways has a bound that does not see how links run** (`checks/ComesBack.lean`, `most_ways`). It is reached where two steps lead only back (`reached`).
 - **With three links that is the four kinds of run 109, and the small cube** (`four`, `cube`). They come out by themselves from links drawn by lot (`checks/ComesBackScan.py`).
 - **In them all is back after three rounds** (`three_rounds`), so nothing is told for good.
-- **A large net has fewer ways:** 0.027 less for each place with six links, 0.109 less for the net of run 109. More directions cost less.
+- **A large net has fewer ways:** 0.027 less for each place with six links, 0.109 less for the net of run 109. More directions cost less, if the count of links is shared out over them. With plain links they cost more (step 634).
 - **Open:** what pays for room (see step 630).
 
 ## Where the ways are most, nobody goes (Jan 2, Pusey session, step 630)
