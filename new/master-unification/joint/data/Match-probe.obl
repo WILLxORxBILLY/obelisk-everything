@@ -1,0 +1,17 @@
+model Match { case 32 }
+read occurs = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read j0 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read j1 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read x0 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read x1 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read retained = change(j0,j1)
+read fault = change(x0,x1)
+read coupled = other(occurs,retained)
+read independent = other(occurs,fault)
+prove covers(coupled,occurs)
+prove covers(retained,occurs)
+prove covers([independent,retained],occurs)
+prove covers([coupled,retained],occurs)
+prove derive([coupled,retained],occurs)
+prove force([coupled,retained],3,occurs,1)
+prove force([independent,retained],3,occurs,"free")
