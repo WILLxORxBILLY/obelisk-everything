@@ -1616,4 +1616,10 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   sides at one place, so records lie between places (the Pusey session's line, with run 94); and the place is as large as that
   allows, or in its stead Ellis's lower side. Finster's own points to attack: whether the second line only restates "at most two
   cells" (given completeness the two are equivalent, so it carries the upper side), and whether it has a ground in the register.
+  *Pusey on the new form (by hand):* much better, since it drops "each two other"; at most 2n + 1 things each two other in n cells
+  fits. Finster's limit on records can come off: three sides give a record when some made thing tells two of the three apart
+  (`Write.three_sides_ask`, pushed; `Asking.three_sides`, staged). Line (2) is a supplied line, not a result; half a ground: the
+  writer is left out, so the record of a whole place lies outside it, but that does not give "no record of a part of a place lies
+  inside it". A reading that makes (2) a definition: "a place is the largest complete thing inside which no fact can be kept", honest
+  only if called a definition; then the question is why space is made of such places, and whether nature's place is complete.
 
