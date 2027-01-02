@@ -1,0 +1,855 @@
+source	line	heading
+THEORY.md	1	The general theory: what is proved
+THEORY.md	9	1. What the theory is
+THEORY.md	31	2. Axioms
+THEORY.md	37	System P (projective), the one the Lean development follows
+THEORY.md	67	System O (operational): the alternative to P1–P2
+THEORY.md	101	System Q (the quadratic law): the real slice by another road (Mathlib)
+THEORY.md	119	3. The main theorem
+THEORY.md	215	4. Corollaries
+THEORY.md	227	4.1 The derivation
+THEORY.md	329	4.2 Three and one
+THEORY.md	453	4.3 The light cone from duality
+THEORY.md	504	4.4 Many cells
+THEORY.md	571	4.5 The sandwich
+THEORY.md	1007	4.6 Information
+THEORY.md	1227	4.7 Dynamics
+THEORY.md	1734	4.8 Games
+THEORY.md	1992	5. What a general theory still needs
+THEORY.md	1996	T1. Any number of anticommuting generators: the Clifford theorem
+THEORY.md	2025	T2. Any size of change of directions, and any number of cells
+THEORY.md	2058	T3. The vacuum: the two field-theoretic steps
+THEORY.md	2105	T4. Beyond the pointed datum: the non-pointed fusion 2- and 3-category
+THEORY.md	2152	T5. System O in Lean (affine reconstruction on main; operator equivalence & multiplicity open)
+THEORY.md	2179	T6. The topology of the two fields
+THEORY.md	2190	T7. The chart is forced: done (C86)
+THEORY.md	2206	T8. The causal-fermion join (two-duality algebraic identity on main; full join open)
+THEORY.md	2217	T-L. Composition of forgetting: the language of components
+THEORY.md	2245	6. Dependency picture
+OPEN.md	1	OPEN: what is next to build
+OPEN.md	9	Unification: joins between the ten work areas
+OPEN.md	160	Between the invariants and the cited mathematics
+OPEN.md	566	About the invariants
+OPEN.md	712	Analysis: the Bethe permanent
+OPEN.md	728	Readings in Analysis
+OPEN.md	833	Games between the two fields
+OPEN.md	1293	Information: what one field can read of the other
+OPEN.md	1918	Gödel lane: square classes, the diagonal, one form
+OPEN.md	1969	Native joint-port computation (branch `claude/native-joint-ports`; plan in `research/native-joint-ports/STATE.md`)
+OPEN.md	2013	Fusion 2-category lane: next (wrap-up, 11 Dec)
+OPEN.md	2058	Repaired and landed from branch `repair4` (11 Dec): guarded on `main`
+OPEN.md	2071	Referee corrections applied
+OPEN.md	2086	Cited, taken as a hypothesis
+OPEN.md	2091	Generalizations of earlier small-case checks (and one remaining small-case check)
+OPEN.md	2100	Track T: `Cone3D(n)` product-channel & observability (proved for all `n` vs remaining bottleneck)
+OPEN.md	2146	Dynamics: indivisible processes (Barandes)
+OPEN.md	2695	Checked forgetting: what a component must remember for a boundary contract, and what ports cost together
+OPEN.md	2751	Cited, with no Lean statement
+OPEN.md	2763	Argued, not proved
+OPEN.md	2774	Structure
+OPEN.md	2785	Not yet carried into this repository
+OPEN.md	2791	Symmetry and fusion
+OPEN.md	3386	Locality and dynamics
+OPEN.md	3395	Readings that need a metric or a measure
+OPEN.md	3413	Fold and information
+OPEN.md	3435	Statements about the invariants from obelisk-v1 to v3 (no metric needed)
+OPEN.md	3450	Bethe permanent and L-gct-086
+OPEN.md	3481	From obelisk-v5's pages (obelisk-v5 main `cfbdb4f`, private)
+OPEN.md	3567	From obelisk-v3's open pull requests #16–#22 (notes on private obelisk-v5 branch `archive/v6-private-notes-20261207`; not merged in v3)
+OPEN.md	3594	From Will's Mac folders (sweep of 7 December; archived on obelisk-v5 `archive/mac-folders-20261207`)
+OPEN.md	3649	From quantum-obelisk and meridian (read 7 December)
+OPEN.md	3668	Empirical tests in obelisk-v2's lab (21–23 November; never merged)
+OPEN.md	3707	Candidate laws from obelisk-v1 to v3 (each answers an open choice; none is forced)
+OPEN.md	3730	Obstructions already found (recorded so they are not rerun)
+OPEN.md	4120	Further checkable statements (from a literature pass on causal fermion systems)
+OPEN.md	4144	Findings about sources (cited, not proved here)
+OPEN.md	4157	Sources read and not yet used in a module
+OPEN.md	4173	Choices that are the owner's (not decided here)
+OPEN.md	4205	Questions the invariants leave open
+OPEN.md	4214	Post-drain reconciliation (11 Dec 2026)
+OPEN.md	4231	Post-drain reconciliation (15 Dec 2026 — `ceac581`)
+WALL.md	1	WALL: what is proved
+WALL.md	36	Obelisk
+WALL.md	38	The locked primitives
+WALL.md	57	Geometry derived from the primitives
+WALL.md	202	The two fields and the boundary as three orders of two setpoints
+WALL.md	240	The implied boundary: the cylinder r = 1
+WALL.md	276	A is the one point of the cone in neither field
+WALL.md	293	Symmetries of the primitives: any relabelling of θ, and the swap
+WALL.md	362	The two domains and their boundary
+WALL.md	465	Contraction toward A
+WALL.md	634	Two setpoints name one cell; endpoint totals lose the pairing
+WALL.md	734	What the endpoint totals cannot see
+WALL.md	929	The weight on one pair from weights on bands
+WALL.md	999	Fields under the swap of the two setpoints
+WALL.md	1118	The cone at every slope
+WALL.md	1197	What singles out slope 1, and what does not
+WALL.md	1232	The cone's own norm
+WALL.md	1323	A as the centre of a scale gauge: the cone, its slope and the cylinder
+WALL.md	1380	Pure gauge iff zero around every plaquette of cells
+WALL.md	1403	Obelisk/Recovery.lean
+WALL.md	1413	Obelisk/EndpointGains.lean
+WALL.md	1441	Obelisk/DualNorms.lean
+WALL.md	1519	Reading: Euclidean distance in a meridian (adds a squared distance)
+WALL.md	1620	Reading: a local Hamiltonian (adds a Hamiltonian and a touching relation)
+WALL.md	1678	Reading: which cells touch, and what the commutator cone then says
+WALL.md	1807	Reading: a cone in scale, from a touching ratio
+WALL.md	1882	Reading: the second-order term of the permanent, on the cells
+WALL.md	1975	Reading: the hook is the only null direction of σ₂ on the cells
+WALL.md	2147	Reading: the 2 × 2 permanent puts the two fields on either side of the cone
+WALL.md	2215	Reading: the matrix chart, where the cone is `det M ≥ 0` and the swap negates `det M`
+WALL.md	2300	Reading: the block [[1 − h, r], [r, 1 − h]] of a point, its permanent and Bethe value
+WALL.md	2594	Obelisk/Readings/Hierarchy.lean
+WALL.md	2628	Obelisk.Readings.Hierarchy
+WALL.md	2632	Obelisk/Readings/Obstructions.lean
+WALL.md	2807	Obelisk.Readings.Obstructions
+WALL.md	2811	Obelisk/Readings/BlindEvolution.lean
+WALL.md	2871	Obelisk/Readings/MeridianSymmetry.lean
+WALL.md	3235	Obelisk.Readings.MeridianSymmetry
+WALL.md	3239	Obelisk/Readings/MirrorQuotient.lean
+WALL.md	3259	Obelisk/Readings/FiniteTransport.lean
+WALL.md	3295	Obelisk.Readings.FiniteTransport
+WALL.md	3299	Obelisk/Readings/Counterexamples.lean
+WALL.md	3332	Obelisk/Readings/SurfaceReading.lean
+WALL.md	3383	Obelisk/Readings/VolumeLaws.lean
+WALL.md	3513	Obelisk.Readings.VolumeLaws
+WALL.md	3537	Obelisk/Readings/InteriorGradients.lean
+WALL.md	3609	Obelisk/Readings/ArchimedesChart.lean
+WALL.md	3720	Obelisk/Readings/BandIdentity.lean
+WALL.md	3747	Obelisk/Readings/BlochHalfBall.lean
+WALL.md	3794	Obelisk/Readings/Ceiling.lean
+WALL.md	3833	Obelisk.Readings.Ceiling
+WALL.md	3837	Obelisk.Readings.Ceiling
+WALL.md	3848	Obelisk/Readings/FoldKernel.lean
+WALL.md	3885	Obelisk/Readings/EqualHalfGrid.lean
+WALL.md	4156	Obelisk/Readings/FortyFive.lean
+WALL.md	4458	Obelisk/Readings/MirrorCoupling.lean
+WALL.md	4511	Obelisk/Readings/PairFold.lean
+WALL.md	4541	Obelisk/Readings/SealedApex.lean
+WALL.md	4610	Obelisk/Readings/SetpointSignal.lean
+WALL.md	4731	Obelisk/Readings/SmoothFold.lean
+WALL.md	4754	Obelisk/Readings/NonInvertibility.lean
+WALL.md	4792	Obelisk.Readings.NonInvertibility
+WALL.md	4796	Obelisk/Readings/Spectator.lean
+WALL.md	4823	Obelisk/Readings/SealedJordan.lean
+WALL.md	5183	Obelisk.Readings.SealedJordan
+WALL.md	5187	Obelisk/Readings/PermanentLevel.lean
+WALL.md	5281	Obelisk/Readings/Walk.lean
+WALL.md	5367	Obelisk/Readings/EdgeParity.lean
+WALL.md	5400	Obelisk/Readings/ReturnedArrival.lean
+WALL.md	5409	Obelisk/Readings/SetpointPairing.lean
+WALL.md	5436	Obelisk/Readings/CliffordCube.lean
+WALL.md	5477	Obelisk/Readings/SlopeMetric.lean
+WALL.md	5587	Obelisk.Readings.JointReading
+WALL.md	5687	Obelisk.Readings.NullPermanent
+WALL.md	5771	Obelisk.Readings.ProductChannel
+WALL.md	6580	Obelisk.Readings.ProductChannel
+WALL.md	6584	Obelisk.Readings.Observability
+WALL.md	7108	Obelisk.Readings.RingChains
+WALL.md	7228	Obelisk.Readings.ConeReductions
+WALL.md	8453	Obelisk.Readings.ConeSpectralPBH
+WALL.md	9114	Obelisk.Readings.ConeSpectralPBH
+WALL.md	9118	Obelisk.Readings.ConePBHClosure
+WALL.md	9307	Obelisk.Readings.ConeJointPBH
+WALL.md	9422	Obelisk.Readings.Pairing.CellSites
+WALL.md	9551	Obelisk/Readings/Pairing/Chain.lean
+WALL.md	10452	Obelisk.Readings.Pairing.Chain
+WALL.md	10664	Obelisk.Readings.Pairing.Chain
+WALL.md	10668	Obelisk/Readings/Pairing/FMove.lean
+WALL.md	11090	Obelisk.Readings.Pairing.LocalityCounterexamples
+WALL.md	11210	Obelisk/Readings/Pairing/Locked.lean
+WALL.md	11507	Obelisk.Readings.Pairing.Majorana
+WALL.md	12183	Obelisk/Readings/Pairing/NoGate.lean
+WALL.md	12284	Obelisk.Readings.Pairing.NoGate
+WALL.md	12288	Obelisk/Readings/Pairing/NoLink.lean
+WALL.md	12526	Obelisk/Readings/Pairing/PairingCounterexamples.lean
+WALL.md	12656	Obelisk.Readings.Pairing.PairingCounterexamples
+WALL.md	12660	Obelisk/Readings/Pairing/PairingSpectator.lean
+WALL.md	12904	Obelisk.Readings.Pairing.Pairings
+WALL.md	13212	Obelisk.Readings.Pairing.PauliInstance
+WALL.md	13610	Obelisk/Readings/Pairing/SignOdd.lean
+WALL.md	14053	Obelisk.Readings.Pairing.SingletBridge
+WALL.md	14512	Obelisk.Readings.Pairing.SupportApplied
+WALL.md	14905	Obelisk.Readings.Pairing.ValueSites
+WALL.md	15270	Obelisk.Readings.Pairing.ValueWindow
+WALL.md	15406	Obelisk.Readings.Games.Tables
+WALL.md	15500	Obelisk.Readings.Games.Swap
+WALL.md	15571	Obelisk.Readings.Games.Split
+WALL.md	15656	Obelisk.Readings.IntervalCochains
+WALL.md	15773	Obelisk.Readings.Dynamics.Divisible
+WALL.md	15930	Obelisk.Readings.Dynamics.PooledReading
+WALL.md	15988	Obelisk.Readings.Games.MeasureGuess
+WALL.md	16058	Obelisk.Readings.Dynamics.FoldMemory
+WALL.md	16125	Obelisk.Readings.Dynamics.Lumpable
+WALL.md	16154	Obelisk.Readings.Games.TwoPort
+WALL.md	16221	Obelisk.Readings.Games.Bayes
+WALL.md	16257	Obelisk.Readings.Games.Cochains
+WALL.md	16287	Obelisk.Readings.Information.SeamCells
+WALL.md	16330	Obelisk.Readings.Games.PortGraph
+WALL.md	16369	Obelisk.Readings.Games.Congestion
+WALL.md	16421	Obelisk.ExteriorField
+WALL.md	16544	Obelisk.Distinctions
+WALL.md	16751	Obelisk.SharedPorts
+WALL.md	16878	Obelisk.Readings.Games.Triangle
+WALL.md	16968	Obelisk.Readings.Games.Linking
+WALL.md	17040	Obelisk.Readings.Games.Cubic
+WALL.md	17149	Obelisk.Readings.Dynamics.Selection
+WALL.md	17211	Obelisk.Readings.Games.Hypergraph
+WALL.md	17278	Obelisk.Readings.Dynamics.Closure
+WALL.md	17509	Obelisk.Readings.Dynamics.Observed
+WALL.md	17584	Obelisk.Readings.Dynamics.MemoryCost
+WALL.md	17752	Obelisk.Readings.Dynamics.Consolidation
+WALL.md	17908	Obelisk.Readings.Dynamics.Agents
+WALL.md	18013	Obelisk.Readings.Dynamics.Policy
+WALL.md	18086	Obelisk.Readings.Dynamics.CommonPort
+WALL.md	18192	Obelisk.Readings.Dynamics.Sufficiency
+WALL.md	18271	Obelisk.Readings.Dynamics.Switching
+WALL.md	18349	Obelisk.Readings.Dynamics.ParityProcess
+WALL.md	18433	Obelisk.Readings.Dynamics.FrameHolonomy
+WALL.md	18472	Obelisk.Readings.Games.Population
+WALL.md	18587	Obelisk.Readings.Dynamics.Interface
+WALL.md	18767	Obelisk.Readings.Pairing.PairingIsing
+WALL.md	18937	Obelisk.Readings.Pairing.PairingIsingBasis
+WALL.md	19119	Obelisk.Readings.Pairing.PairingIsingCharges
+WALL.md	19251	Obelisk.Readings.Pairing.PairingIsingCoordinates
+WALL.md	19350	Obelisk.Readings.Pairing.PairingIsingDiagramAction
+WALL.md	19505	Obelisk.Readings.Pairing.PairingIsingDiagramEvaluation
+WALL.md	19600	Obelisk.Readings.Pairing.PairingIsingDiagramSyntax
+WALL.md	19743	Obelisk.Readings.Pairing.PairingIsingDuality
+WALL.md	19947	Obelisk.Readings.Pairing.PairingIsingEndpoints
+WALL.md	20202	Obelisk.Readings.Pairing.PairingIsingNormalized
+WALL.md	20327	Obelisk.Readings.Pairing.PairingIsingPathCoordinates
+WALL.md	20693	Obelisk.Readings.Pairing.PairingIsingPathMaps
+WALL.md	20888	Obelisk.Readings.Pairing.PairingIsingPathRelations
+WALL.md	21080	Obelisk.Readings.Pairing.PairingIsingScalar
+WALL.md	21350	Obelisk.Readings.Pairing.PairingIsingCyclotomic
+WALL.md	21721	Obelisk.Readings.Pairing.PairingIsingPathCupCoordinates
+WALL.md	21825	Obelisk.Readings.ReadingSpineJoins
+WALL.md	21882	Obelisk.SquareFoundation
+WALL.md	22145	Obelisk.Readings.Dynamics.InterfaceComposition
+WALL.md	22261	Obelisk.GainHolonomy
+WALL.md	22373	Sums
+WALL.md	22375	Sums
+WALL.md	22403	ObeliskV6.Sums
+WALL.md	22477	Cocycles
+WALL.md	22479	Cocycles: the coboundary and the loop sum
+WALL.md	22489	Cocycles: the 3-cocycle `h` on `ℤ/n` (Lemma 8)
+WALL.md	22606	ObeliskV6/Cocycles/Cyclic.lean
+WALL.md	22620	ObeliskV6.Cocycles.Cyclic
+WALL.md	22683	Cocycles: Lemma 0, the `ℤ/3` case
+WALL.md	22734	Cocycles: a 4-cocycle on `ℤ/2 × ℤ/2` (Lemma 4)
+WALL.md	22797	Cocycles: the four braided structures on `Vec_ℤ₂` in the ansatz (Lemma 5)
+WALL.md	22904	ObeliskV6/Cocycles/SymmetricZ2.lean
+WALL.md	22960	ObeliskV6/Cocycles/OrderThree.lean
+WALL.md	23029	Cocycles: `h` on `ℤ/3` admits no braiding (Lemma 10)
+WALL.md	23056	ObeliskV6.Cocycles.Hexagon
+WALL.md	23104	ObeliskV6.Cocycles.Hexagon
+WALL.md	23146	ObeliskV6.Cocycles.Hexagon
+WALL.md	23188	ObeliskV6.Cocycles.Hexagon
+WALL.md	23315	ObeliskV6.Cocycles.SpinRing
+WALL.md	23370	ObeliskV6.Cocycles.Ladder
+WALL.md	23404	Forms
+WALL.md	23406	Forms: finite enumeration
+WALL.md	23410	Forms: hyperbolic `ℤ/n ⊕ ℤ/n` (Lemmas 9 and 2)
+WALL.md	23496	ObeliskV6.Forms.Hyperbolic
+WALL.md	23616	Forms: quadratic, symmetric and alternating counts (Lemma 2)
+WALL.md	23683	Forms: the metric group `ℤ/p²` (Lemmas 9 and 2)
+WALL.md	23714	ObeliskV6.Forms.PrimeSquare
+WALL.md	23750	Forms: quadratic forms on `ℤ/2 ⊕ ℤ/2` with values in `ℤ/4` (Lemma 6)
+WALL.md	23797	ObeliskV6.Forms.Mu4
+WALL.md	23801	Forms: the orthogonal group of hyperbolic `ℤ/2 ⊕ ℤ/2` (Lemma 3, part 4)
+WALL.md	23853	ObeliskV6.Forms.SpinOrbit475
+WALL.md	23931	ObeliskV6.Forms.CodePair
+WALL.md	23979	ObeliskV6.Forms.RamondSign
+WALL.md	24025	ObeliskV6.Forms.HarmonicQuadruple
+WALL.md	24356	ObeliskV6.Forms.BinaryForm
+WALL.md	24685	ObeliskV6.Forms.Traceless
+WALL.md	24860	ObeliskV6.Forms.SharedPort
+WALL.md	25006	ObeliskV6.Forms.PortCrossRatio
+WALL.md	25293	ObeliskV6.Forms.TracelessThree
+WALL.md	25468	ObeliskV6.Forms.Gauss
+WALL.md	25642	ObeliskV6.Forms.ComplexChange
+WALL.md	25933	ObeliskV6.Forms.Hermitian
+WALL.md	26141	ObeliskV6.Forms.HarmonicResponse
+WALL.md	26247	ObeliskV6.Forms.VonStaudt
+WALL.md	26496	ObeliskV6.Forms.BoundaryResponse
+WALL.md	26621	ObeliskV6.Forms.ResponseSufficiency
+WALL.md	26775	ObeliskV6.Forms.NoRationalPort
+WALL.md	26799	ObeliskV6.Forms.Diagonal
+WALL.md	26970	ObeliskV6.Forms.SignedCycle
+WALL.md	27041	ObeliskV6.Forms.GramCompletion
+WALL.md	27114	ObeliskV6.Forms.QubitPortBound
+WALL.md	27230	ObeliskV6.Forms.DiagonalPairs
+WALL.md	27371	ObeliskV6.Forms.PencilInvariant
+WALL.md	27729	ObeliskV6.Forms.PathTrace
+WALL.md	27811	ObeliskV6.Forms.DiagonalBoundary
+WALL.md	27883	ObeliskV6.Forms.DiagonalDepth
+WALL.md	28006	ObeliskV6.Forms.ContrastComposition
+WALL.md	28144	ObeliskV6.Forms.SquareClass
+WALL.md	28237	ObeliskV6.Forms.SquareOrder
+WALL.md	28334	ObeliskV6.Forms.Incompleteness
+WALL.md	28413	ObeliskV6.Forms.GodelBridge
+WALL.md	28503	ObeliskV6.Forms.FieldLanguage
+WALL.md	28558	ObeliskV6.Forms.JointPorts
+WALL.md	28661	ObeliskV6.Forms.CyclotomicCarry
+WALL.md	28784	ObeliskV6.Forms.QuaternionSplit
+WALL.md	28872	ObeliskV6.Forms.PortDecide
+WALL.md	28923	ObeliskV6.Forms.LagrangianPorts
+WALL.md	28971	ObeliskV6.Forms.TriangleCapacity
+WALL.md	29129	ObeliskV6.Forms.SaturationFace
+WALL.md	29190	ObeliskV6.Forms.Generator
+WALL.md	29342	ObeliskV6.Forms.CommonFace
+WALL.md	29483	ObeliskV6.Forms.AdaptiveProtocol
+WALL.md	29650	ObeliskV6.Forms.TriangleCapacityRealisation
+WALL.md	29789	ObeliskV6.Forms.InvariantFormC
+WALL.md	29914	Fusion
+WALL.md	29916	Fusion: the Ising fusion ring (Lemma 3, parts 1–3)
+WALL.md	30023	ObeliskV6/Fusion/Ising.lean
+WALL.md	30036	Fusion: a constant element under convolution is not a unit (Lemma 7)
+WALL.md	30157	ObeliskV6/Fusion/Convolution.lean
+WALL.md	30185	Fusion: term count of the KOZ fusion rule (Lemma 11)
+WALL.md	30218	ObeliskV6.Fusion.TermCount
+WALL.md	30264	ObeliskV6/Fusion/KramersWannier.lean
+WALL.md	30358	ObeliskV6.Fusion.Rings
+WALL.md	30527	ObeliskV6.Fusion.Dimensions
+WALL.md	30601	ObeliskV6.Fusion.Crossing
+WALL.md	30811	ObeliskV6.Fusion.CrossingPowers
+WALL.md	30879	ObeliskV6.Fusion.RingsAll
+WALL.md	31082	Tables
+WALL.md	31084	Tables: the totals part and the hidden part (Lemma 1)
+WALL.md	31210	ObeliskV6.Tables
+WALL.md	31482	Cited
+WALL.md	31484	Cited: Etingof–Nikshych–Ostrik, arXiv:0909.3140v2
+WALL.md	31494	ObeliskV6.Cited.ENO
+WALL.md	31502	ObeliskV6.Cited.FusionTwo
+WALL.md	31511	ObeliskV6.Cited.ZSMV
+WALL.md	31515	ObeliskV6.Cited.OkadaTachikawa
+WALL.md	31519	ObeliskV6.Cited.HigherDefects
+WALL.md	31543	ObeliskV6.Cited.OneFormDefects
+WALL.md	31547	ObeliskV6.Cited.PremetricLightCone
+WALL.md	31551	ObeliskV6.Cited.PointedBraided
+WALL.md	31555	ObeliskV6.Cited.TwistDefects
+WALL.md	31559	ObeliskV6.Cited.EnergySign
+WALL.md	31563	ObeliskV6.Cited.LocalTomography
+WALL.md	31567	ObeliskV6.Cited.FusionExtensions
+WALL.md	31571	ObeliskV6.Cited.CausalFermion
+WALL.md	31575	ObeliskV6.Cited.PointedMorita
+WALL.md	31579	ObeliskV6.Cited.DijkgraafWitten
+WALL.md	31583	ObeliskV6.Cited.QuaternionEmbedding
+WALL.md	31587	ObeliskV6.Cited.Comparison
+WALL.md	31591	ObeliskV6.Cited.JonesIndex
+WALL.md	31595	Bridges
+WALL.md	31597	Bridges: the grade-1 component of the Ising ring sits at the exchange (Lemma 3, part 5)
+WALL.md	31613	Bridges: a grid of setpoint levels on one meridian (joins `Obelisk` to `Tables`)
+WALL.md	31806	Bridges: the exchange of `Forms.Orthogonal` and the swap of the two setpoints (joins `Obelisk` to `Forms`)
+WALL.md	31903	Bridges: what the totals at the two setpoints cannot see, on the cells of a meridian grid (joins `Obelisk` to the grid)
+WALL.md	32001	ObeliskV6.Bridges.PermanentBridge
+WALL.md	32031	ObeliskV6.Bridges.MirrorFusion
+WALL.md	32102	ObeliskV6.Bridges.FusionRings
+WALL.md	32131	ObeliskV6.Bridges.KramersWannierSeams
+WALL.md	32208	ObeliskV6.Bridges.TwoCategory
+WALL.md	32235	ObeliskV6.Bridges.DefectShadow
+WALL.md	32373	ObeliskV6.Bridges.DefectShadow
+WALL.md	32429	ObeliskV6.Bridges.TwoCategoryDatum
+WALL.md	32510	ObeliskV6.Bridges.Information.ChiSquare
+WALL.md	32618	ObeliskV6.Bridges.Information.EntropicOrder
+WALL.md	32723	ObeliskV6.Bridges.PlanarCode
+WALL.md	32776	ObeliskV6.Bridges.FusionShadow
+WALL.md	32848	ObeliskV6.Bridges.FormBoundary
+WALL.md	33057	ObeliskV6.Bridges.SignedWords
+WALL.md	33250	ObeliskV6.Bridges.SignedWords
+WALL.md	33262	ObeliskV6.Bridges.SwapShadow
+WALL.md	33360	ObeliskV6.Bridges.JunctionPair
+WALL.md	33399	ObeliskV6.Bridges.Information.FoldDefect
+WALL.md	33485	ObeliskV6.Bridges.Ladder
+WALL.md	33572	ObeliskV6.Bridges.Games.CrossRatio
+WALL.md	33822	ObeliskV6.Bridges.ExcitationJoin
+WALL.md	33928	ObeliskV6.Bridges.Games.Commutator
+WALL.md	34125	ObeliskV6.Bridges.LadderFive
+WALL.md	34238	ObeliskV6.Bridges.Information.CrossRatioOdds
+WALL.md	34285	ObeliskV6.Bridges.Information.CrossRatioOdds
+WALL.md	34306	ObeliskV6.Bridges.FlowShadow
+WALL.md	34525	ObeliskV6.Bridges.LadderBoundaries
+WALL.md	34651	ObeliskV6.Bridges.ReadingShadow
+WALL.md	34770	ObeliskV6.Bridges.Games.ThreeStrategy
+WALL.md	34920	ObeliskV6.Bridges.HermitianBoundary
+WALL.md	35003	ObeliskV6.Bridges.LadderSurface
+WALL.md	35093	ObeliskV6.Bridges.OneFormSandwich
+WALL.md	35201	ObeliskV6.Bridges.UnitaryShadow
+WALL.md	35292	ObeliskV6.Bridges.ManyCells
+WALL.md	35498	ObeliskV6.Bridges.Games.ComplexPorts
+WALL.md	35636	ObeliskV6.Bridges.SharedPortShadow
+WALL.md	35677	ObeliskV6.Bridges.SpinBoundary
+WALL.md	35780	ObeliskV6.Bridges.RelationalCoordinate
+WALL.md	36074	ObeliskV6.Bridges.Information.SharedSeed
+WALL.md	36098	ObeliskV6.Bridges.Games.Composition
+WALL.md	36241	ObeliskV6.Bridges.Information.OneBit
+WALL.md	36370	ObeliskV6.Bridges.DualityResponse
+WALL.md	36525	ObeliskV6.Bridges.Information.OneBitHarmonic
+WALL.md	36553	ObeliskV6.Bridges.Majority
+WALL.md	36683	ObeliskV6.Bridges.FourStates
+WALL.md	36895	ObeliskV6.Bridges.Games.ResponseGame
+WALL.md	37046	ObeliskV6.Bridges.ToricDatum
+WALL.md	37094	ObeliskV6.Bridges.ToricAction
+WALL.md	37160	ObeliskV6.Bridges.Games.TwoCells
+WALL.md	37334	ObeliskV6.Bridges.TwistDefects
+WALL.md	37385	ObeliskV6.Bridges.Games.CHSH
+WALL.md	37540	ObeliskV6.Bridges.TwistIsing
+WALL.md	37577	ObeliskV6.Bridges.Games.GHZ
+WALL.md	37677	ObeliskV6.Bridges.Games.MagicSquare
+WALL.md	37791	ObeliskV6.Bridges.Information.TestLadder
+WALL.md	37852	ObeliskV6.Bridges.ModularCover
+WALL.md	37981	ObeliskV6.Bridges.Information.ResponseScale
+WALL.md	38030	ObeliskV6.Bridges.Information.AreaLaw
+WALL.md	38058	ObeliskV6.Bridges.LorentzCone
+WALL.md	38264	ObeliskV6.Bridges.SpinorTwoForms
+WALL.md	38524	ObeliskV6.Bridges.DualityOrientation
+WALL.md	38683	ObeliskV6.Bridges.EnergyOrientation
+WALL.md	38782	ObeliskV6.Bridges.Information.VacuumWords
+WALL.md	38817	ObeliskV6.Bridges.NullEnergy
+WALL.md	38917	ObeliskV6.Bridges.ConeSign
+WALL.md	39116	ObeliskV6.Bridges.SpinFactor
+WALL.md	39666	ObeliskV6.Bridges.LocalTomography
+WALL.md	39810	ObeliskV6.Bridges.Games.SharedParity
+WALL.md	39928	ObeliskV6.Bridges.MirrorExtension
+WALL.md	40114	ObeliskV6.Bridges.MirrorTwoCategory
+WALL.md	40570	ObeliskV6.Bridges.ConeField
+WALL.md	40709	ObeliskV6.Bridges.NullVacuum
+WALL.md	40798	ObeliskV6.Bridges.WindingCondensate
+WALL.md	40922	ObeliskV6.Bridges.WindingReversal
+WALL.md	41031	ObeliskV6.Bridges.GaugedMirror
+WALL.md	41104	ObeliskV6.Bridges.ReadingDivides
+WALL.md	41182	ObeliskV6.Bridges.FoldCone
+WALL.md	41252	ObeliskV6.Bridges.CausalCommutator
+WALL.md	41421	ObeliskV6.Bridges.HermitianStrata
+WALL.md	41490	ObeliskV6.Bridges.StarConformal
+WALL.md	41514	ObeliskV6.Bridges.DefectShadowAll
+WALL.md	41756	ObeliskV6.Bridges.Games.TwoPortGluing
+WALL.md	41889	ObeliskV6.Bridges.PortTransport
+WALL.md	42038	ObeliskV6.Bridges.QuaternionClass
+WALL.md	42442	ObeliskV6.Bridges.Information.SeedClifford
+WALL.md	42539	ObeliskV6.Bridges.SelfDualHolonomy
+WALL.md	42666	ObeliskV6.Bridges.ClassicalCrossing
+WALL.md	42729	ObeliskV6.Bridges.Information.MemoryInvariant
+WALL.md	43163	ObeliskV6.Bridges.Games.CycleGame
+WALL.md	43283	ObeliskV6.Bridges.QuaternionFourClass
+WALL.md	43644	ObeliskV6.Bridges.QuaternionSandwich
+WALL.md	43780	ObeliskV6.Bridges.ChartForced
+WALL.md	43875	ObeliskV6.Bridges.SignedCycleHolonomy
+WALL.md	43968	ObeliskV6.Bridges.CutHolonomy
+WALL.md	43990	ObeliskV6.Bridges.SharedPortMemory
+WALL.md	44194	ObeliskV6.Bridges.WilsonLift
+WALL.md	44516	ObeliskV6.Bridges.LiftVariation
+WALL.md	44665	ObeliskV6.Bridges.KleinBackgrounds
+WALL.md	44771	ObeliskV6.Bridges.CrossedJunction
+WALL.md	44918	ObeliskV6.Bridges.Games.LagrangianSquare
+WALL.md	44977	ObeliskV6.Bridges.Games.ThreeCellBoundaries
+WALL.md	45042	ObeliskV6.Bridges.QuaternionBoundaries
+WALL.md	45136	ObeliskV6.Bridges.Information.MemoryLadder
+WALL.md	45247	ObeliskV6.Bridges.QuaternionSETBoundaries
+WALL.md	45330	ObeliskV6.Bridges.QuaternionDomainWall
+WALL.md	45539	ObeliskV6.Bridges.CycleHolonomy
+WALL.md	45684	ObeliskV6.Bridges.TriangleSense
+WALL.md	45732	ObeliskV6.Bridges.HubThreshold
+WALL.md	45803	ObeliskV6.Bridges.BranchCharacters
+WALL.md	45884	ObeliskV6.Bridges.SeamClasses
+WALL.md	45958	ObeliskV6.Bridges.KummerAnomaly
+WALL.md	46044	ObeliskV6.Bridges.Information.PortCost
+WALL.md	46252	ObeliskV6.Bridges.OneForm
+WALL.md	46363	ObeliskV6.Bridges.QuaternionShaThree
+WALL.md	46671	ObeliskV6.Bridges.QuaternionFieldAnomaly
+WALL.md	46727	ObeliskV6.Bridges.QuaternionFieldDictionaryJoin
+WALL.md	46942	ObeliskV6.Bridges.QuaternionPartitionFunction
+WALL.md	46987	ObeliskV6.Bridges.SwapExtension
+WALL.md	47152	ObeliskV6.Bridges.OmegaExtension
+WALL.md	47232	ObeliskV6.Bridges.BoundaryTwoCategory
+WALL.md	47427	ObeliskV6.Bridges.QuaternionStateSpace
+WALL.md	47479	ObeliskV6.Bridges.SwapFusion
+WALL.md	47561	ObeliskV6.Bridges.SwapTwist
+WALL.md	47757	ObeliskV6.Bridges.AbelianStokes
+WALL.md	47834	ObeliskV6.Bridges.PortStabiliser
+WALL.md	47915	ObeliskV6.Bridges.PairingGram
+WALL.md	48053	ObeliskV6.Bridges.Information.FoldedWall
+WALL.md	48204	ObeliskV6.Bridges.RefinementTable
+WALL.md	48387	ObeliskV6.Bridges.ShadowLemma
+WALL.md	48515	ObeliskV6.Bridges.Games.SquareCocycle
+WALL.md	48642	ObeliskV6.Bridges.SymmetryDictionary
+WALL.md	48691	ObeliskV6.Bridges.DictionaryAnyField
+WALL.md	48701	ObeliskV6.Bridges.BoundaryCharacters
+WALL.md	48772	ObeliskV6.Bridges.LosslessHolonomy
+WALL.md	48897	ObeliskV6.Bridges.HilbertCross
+WALL.md	49201	ObeliskV6.Bridges.ShadowReturn
+WALL.md	49329	ObeliskV6.Bridges.OddSector
+WALL.md	49402	ObeliskV6.Bridges.ConeBoundaryGroup
+WALL.md	49541	ObeliskV6.Bridges.LadderN
+WALL.md	49786	ObeliskV6.Bridges.PortSquareClass
+WALL.md	49852	ObeliskV6.Bridges.ChannelMemory
+WALL.md	49903	ObeliskV6.Bridges.ToricSquare
+WALL.md	49969	ObeliskV6.Bridges.MemoryHolonomy
+WALL.md	49989	ObeliskV6.Bridges.LadderThree
+WALL.md	50248	ObeliskV6.Bridges.Games.CHSHDefect
+WALL.md	50354	ObeliskV6.Bridges.DistinctionGroup
+WALL.md	50423	ObeliskV6.Bridges.DictionaryForced
+WALL.md	50549	ObeliskV6.Bridges.PortNotions
+WALL.md	50624	ObeliskV6.Bridges.ThreeSums
+WALL.md	50650	ObeliskV6.Bridges.ConeQuaternionMemory
+WALL.md	50778	ObeliskV6.Bridges.SharesOneField
+WALL.md	50806	ObeliskV6.Bridges.Games.BoundaryCocycle
+WALL.md	50859	ObeliskV6.Bridges.NappeChoice
+WALL.md	51060	ObeliskV6.Bridges.LagrangianNotions
+WALL.md	51149	ObeliskV6.Bridges.TwoSetpointForm
+WALL.md	51212	ObeliskV6.Bridges.MirrorFlux
+WALL.md	51241	ObeliskV6.Bridges.AdaptiveMajorana
+WALL.md	51399	ObeliskV6.Bridges.MirrorFluxSectors
+WALL.md	51425	ObeliskV6.Bridges.KleinFluxProbes
+WALL.md	51471	ObeliskV6.Bridges.ConeFluxProbes
+WALL.md	51526	ObeliskV6.Bridges.TransportScale
+WALL.md	51668	ObeliskV6.Bridges.ShadowFunction
+WALL.md	51802	ObeliskV6.Bridges.WilsonChoice
+WALL.md	51922	ObeliskV6.Bridges.ConeFieldTranspose
+WALL.md	52073	ObeliskV6.Bridges.MemorySquareClass
+WALL.md	52181	ObeliskV6.Bridges.GramHolonomy
+WALL.md	52294	ObeliskV6.Bridges.ToricGenerators
+WALL.md	52389	ObeliskV6.Bridges.SetpointRatio
+WALL.md	52476	ObeliskV6.Bridges.MirrorGappedBoundaries
+WALL.md	52616	ObeliskV6.Bridges.PairingCapLoops
+WALL.md	52966	ObeliskV6.Bridges.PairingCapSurgery
+WALL.md	53388	ObeliskV6.Bridges.PairingCapWeights
+WALL.md	53411	ObeliskV6.Bridges.PairingGramRecursion
+WALL.md	53509	ObeliskV6.Bridges.PairingGramStep
+WALL.md	53527	ObeliskV6.Bridges.PairingIntervalLists
+WALL.md	53642	ObeliskV6.Bridges.PairingIntervalStates
+WALL.md	53714	ObeliskV6.Bridges.PairingIsingGram
+WALL.md	53757	ObeliskV6.Bridges.PairingIsingLinear
+WALL.md	53869	ObeliskV6.Bridges.PairingIsingRank
+WALL.md	54074	ObeliskV6.Bridges.PairingIsingSectorJoin
+WALL.md	54247	ObeliskV6.Bridges.PairingLoopSemantics
+WALL.md	54525	ObeliskV6.Bridges.PairingOperationalJoin
+WALL.md	54691	ObeliskV6.Bridges.PairingPathEvaluation
+WALL.md	54763	ObeliskV6.Bridges.PairingPathInsertion
+WALL.md	54930	ObeliskV6.Bridges.QuaternionResolution
+WALL.md	55645	ObeliskV6.Bridges.ComparisonTheorem
+WALL.md	56286	ObeliskV6.Bridges.QuaternionShaExact
+WALL.md	56853	ObeliskV6.Bridges.LadderSix
+WALL.md	57180	ObeliskV6.Bridges.SwapPartition
+WALL.md	57379	ObeliskV6.Bridges.SwapPartitionCosetsA
+WALL.md	57592	ObeliskV6.Bridges.SwapPartitionCosetsB
+WALL.md	57875	ObeliskV6.Bridges.QuaternionFiveClass
+WALL.md	58684	ObeliskV6.Bridges.CharacterWordMap
+WALL.md	58811	ObeliskV6.Bridges.InformationJoins
+WALL.md	58915	ObeliskV6.Bridges.PairingChannelMemory
+WALL.md	59074	ObeliskV6.Bridges.PairingCupInsertion
+WALL.md	59111	ObeliskV6.Bridges.PairingCyclotomicAction
+WALL.md	59341	ObeliskV6.Bridges.PairingDiagramBending
+WALL.md	59485	ObeliskV6.Bridges.PairingDiagramLinear
+WALL.md	59642	ObeliskV6.Bridges.PairingDiagramNormalForm
+WALL.md	59770	ObeliskV6.Bridges.PairingDiagramShift
+WALL.md	59822	ObeliskV6.Bridges.PairingDiagramState
+WALL.md	59938	ObeliskV6.Bridges.PairingDiagramVacuum
+WALL.md	60075	ObeliskV6.Bridges.PairingIntervalReduction
+WALL.md	60318	ObeliskV6.Bridges.PairingIsingBraid
+WALL.md	60512	ObeliskV6.Bridges.PairingIsingPositivity
+WALL.md	60860	ObeliskV6.Bridges.PairingJonesMemory
+WALL.md	61099	ObeliskV6.Bridges.PairingJonesWenzl
+WALL.md	61229	ObeliskV6.Bridges.PairingPlanarCompleteness
+WALL.md	61318	ObeliskV6.Bridges.PairingPlanarIdeal
+WALL.md	61464	ObeliskV6.Bridges.PairingPlanarUniversal
+WALL.md	61500	ObeliskV6.Bridges.PairingTemperleyLieb
+WALL.md	61578	ObeliskV6.Bridges.SwapGappedBoundaries
+WALL.md	62047	ObeliskV6.Bridges.CalibratedHolonomy
+WALL.md	62222	ObeliskV6.Bridges.MemoryContrastFrontier
+WALL.md	62357	ObeliskV6.Bridges.NappeSpinLift
+WALL.md	62455	ObeliskV6.Bridges.SquareFoundationJoin
+WALL.md	62572	ObeliskV6.Bridges.PairingSelection
+WALL.md	62719	ObeliskV6.Bridges.MirrorBoundaryCount
+WALL.md	63206	ObeliskV6.Bridges.MirrorConeDefect
+WALL.md	63383	ObeliskV6.Bridges.ToricLabellingForced
+WALL.md	63501	ObeliskV6.Bridges.MirrorLabellingForced
+WALL.md	63609	ObeliskV6.Bridges.RemainingAuditForced
+WALL.md	63773	ObeliskV6.Bridges.KramersWannierSeamsN
+WALL.md	63916	ObeliskV6.Bridges.RelationalCoordinateN
+WALL.md	64070	ObeliskV6.Bridges.MirrorFluxMajoranaJoin
+WALL.md	64298	ObeliskV6.Bridges.PairingAdaptiveProtocol
+WALL.md	64591	ObeliskV6.Bridges.PairingHorizontalGluing
+WALL.md	65111	ObeliskV6.Bridges.SwapConeBoundaries
+WALL.md	65248	ObeliskV6.Bridges.EmergentTriality
+WALL.md	65529	ObeliskV6.Bridges.ConstitutiveDistinctions
+WALL.md	66043	ObeliskV6.Bridges.LagrangianCount
+WALL.md	66514	ObeliskV6.Bridges.BosonicCount
+WALL.md	66679	ObeliskV6.Bridges.EvenYCount
+WALL.md	66833	ObeliskV6.Bridges.EvenYPath
+WALL.md	66912	ObeliskV6.Bridges.FareyRigidity
+WALL.md	67089	ObeliskV6.Bridges.GraphGauge
+WALL.md	67176	ObeliskV6.Bridges.IsingBraidImage
+WALL.md	67234	ObeliskV6.Bridges.PlanarCodeL
+WALL.md	67337	ObeliskV6.Bridges.PortQuartic
+WALL.md	67456	ObeliskV6.Bridges.SpinBoundaryN
+WALL.md	67568	ObeliskV6.Bridges.ThreeAnticommuting
+WALL.md	67718	ObeliskV6.Bridges.YetterDrinfeldR4
+WALL.md	67899	ObeliskV6.Bridges.Games.ConcyclicCircle
+WALL.md	68051	Analysis
+WALL.md	68053	Bethe permanent of 2×2 blocks, and the block angle
+WALL.md	68162	The Bethe permanent of an n × n matrix: existence, support, relabelling
+WALL.md	68313	Block-diagonal sums, and Theorem A (if)
+WALL.md	68408	ObeliskV6.Analysis.BetheBlock
+WALL.md	68426	The Bethe permanent on a single cycle
+WALL.md	68487	Cited lemmas as hypotheses, Theorem A (only if) and Theorem B
+WALL.md	68631	Analysis: the fold bit in the qubit chart (a reading)
+WALL.md	68719	ObeliskV6.Analysis.FoldBit
+WALL.md	68733	Analysis: the Hessian of the unit-slope log-barrier at (1, 0)
+WALL.md	68783	ObeliskV6.Analysis.KrylovPBH
+WALL.md	69136	ObeliskV6.Analysis.Substrate.Quadratic
+WALL.md	69232	ObeliskV6.Analysis.Substrate.Quadratic
+WALL.md	69236	ObeliskV6.Analysis.Substrate.Form
+WALL.md	69311	ObeliskV6.Analysis.Substrate.FormalReality
+WALL.md	69349	ObeliskV6.Analysis.Substrate.SpinFactor
+WALL.md	69363	ObeliskV6.Analysis.Substrate.Metric
+WALL.md	69487	ObeliskV6.Analysis.Substrate.Spectral
+WALL.md	69574	ObeliskV6.Analysis.Substrate.Setpoints
+WALL.md	69644	ObeliskV6.Analysis.Substrate.Polarity
+WALL.md	69761	ObeliskV6.Analysis.Substrate.Dual
+WALL.md	69834	ObeliskV6.Analysis.Substrate.Circular
+WALL.md	69932	ObeliskV6.Analysis.Substrate.RevolutionVolumes
+WALL.md	69968	ObeliskV6.Analysis.Substrate.Volumes
+WALL.md	70114	ObeliskV6.Analysis.Substrate.AutDimension
+WALL.md	70802	ObeliskV6.Analysis.Substrate.AutDimension
+WALL.md	70806	ObeliskV6.Analysis.Substrate.Necessity
+WALL.md	70989	ObeliskV6.Analysis.Substrate.BoundarySymmetry
+WALL.md	71011	ObeliskV6.Analysis.Substrate.PairingSpace
+WALL.md	71147	ObeliskV6.Analysis.Substrate.PairingMirrors
+WALL.md	71214	ObeliskV6.Analysis.Substrate.PairingOrder
+WALL.md	71225	ObeliskV6.Analysis.Substrate.PrimitivesBridge
+WALL.md	71395	ObeliskV6.Analysis.Substrate.PrimitivesBridge
+WALL.md	71399	ObeliskV6.Analysis.Substrate.PairingHalfTurn
+WALL.md	71483	ObeliskV6.Analysis.Substrate.PairingInfinite
+WALL.md	71650	ObeliskV6.Analysis.Games.Replicator
+WALL.md	71705	ObeliskV6.Analysis.Information.Shannon
+WALL.md	72070	ObeliskV6.Analysis.Substrate.PairingInvariants
+WALL.md	72408	ObeliskV6.Analysis.Substrate.BoundarySymmetryAverage
+WALL.md	72619	ObeliskV6.Analysis.KrylovPBHSmall
+WALL.md	72715	ObeliskV6.Analysis.Games.Kelly
+WALL.md	72752	ObeliskV6.Analysis.Substrate.Harmonic
+WALL.md	72890	ObeliskV6.Analysis.Information.Conditional
+WALL.md	72995	ObeliskV6.Analysis.Information.EntropicOrder
+WALL.md	73069	ObeliskV6.Analysis.Information.SeamSplit
+WALL.md	73198	ObeliskV6.Analysis.Information.FormEntropy
+WALL.md	73354	ObeliskV6.Analysis.Substrate.PairingClifford
+WALL.md	73557	ObeliskV6.Analysis.Substrate.HarmonicAgree
+WALL.md	73603	ObeliskV6.Analysis.Information.FoldChannel
+WALL.md	73661	ObeliskV6.Analysis.Information.BoundaryEntropy
+WALL.md	73739	ObeliskV6.Analysis.Games.PortKelly
+WALL.md	73781	ObeliskV6.Analysis.Games.TriangleFlow
+WALL.md	73821	ObeliskV6.Analysis.Information.SeamShannon
+WALL.md	73900	ObeliskV6.Analysis.Information.CrossRatioInfo
+WALL.md	73975	ObeliskV6.Analysis.Games.CubicEntropy
+WALL.md	73998	ObeliskV6.Analysis.Substrate.ThreeFixed
+WALL.md	74013	ObeliskV6.Analysis.Information.HilbertDisk
+WALL.md	74247	ObeliskV6.Analysis.Information.SeamCut
+WALL.md	74273	ObeliskV6.Analysis.Information.HilbertTriangle
+WALL.md	74323	ObeliskV6.Analysis.Information.MarkovCut
+WALL.md	74411	ObeliskV6.Analysis.Information.BlochBall
+WALL.md	74513	ObeliskV6.Analysis.Information.ShadowInfo
+WALL.md	74550	ObeliskV6.Analysis.Information.MemoryRank
+WALL.md	74601	ObeliskV6.Analysis.Information.PathChain
+WALL.md	74670	ObeliskV6.Analysis.Games.Credit
+WALL.md	74724	ObeliskV6.Analysis.Information.OneBitBarrier
+WALL.md	74781	ObeliskV6.Analysis.Information.OneBitRefine
+WALL.md	74842	ObeliskV6.Analysis.Games.MajorityKelly
+WALL.md	74877	ObeliskV6.Analysis.Games.CouplingValue
+WALL.md	74910	ObeliskV6.Analysis.Information.OneBitApprox
+WALL.md	74956	ObeliskV6.Analysis.Information.ScaleAndArea
+WALL.md	75055	ObeliskV6.Analysis.Information.FirstLaw
+WALL.md	75099	ObeliskV6.Analysis.Information.AreaLawN
+WALL.md	75255	ObeliskV6.Analysis.Information.StabiliserReduction
+WALL.md	75297	ObeliskV6.Analysis.Information.BoostTemperature
+WALL.md	75405	ObeliskV6.Analysis.Information.FiniteWedge
+WALL.md	75471	ObeliskV6.Analysis.Games.ParityFit
+WALL.md	75612	ObeliskV6.Analysis.Information.CausalAction
+WALL.md	75726	ObeliskV6.Analysis.Information.HiddenVariation
+WALL.md	75786	ObeliskV6.Analysis.Information.FormTemperature
+WALL.md	75840	ObeliskV6.Analysis.Information.LiftChain
+WALL.md	75892	ObeliskV6.Analysis.Games.IsingBoundary
+WALL.md	75972	ObeliskV6.Analysis.Games.SharedPortKelly
+WALL.md	76063	ObeliskV6.Analysis.Information.CutBits
+WALL.md	76185	ObeliskV6.Analysis.Information.EquilibriumCited
+WALL.md	76189	ObeliskV6.Analysis.Information.EntanglementEquilibrium
+WALL.md	76315	ObeliskV6.Analysis.Games.Communication
+WALL.md	76447	ObeliskV6.Analysis.Games.ParityWyner
+WALL.md	76761	ObeliskV6.Analysis.Information.LumpEntropy
+WALL.md	76827	ObeliskV6.Analysis.Memory.TriangleDiamond
+WALL.md	77004	ObeliskV6.Analysis.Memory.BoundaryMemory
+WALL.md	77117	ObeliskV6.Analysis.Memory.CommonMemory
+WALL.md	77244	ObeliskV6.Analysis.Games.PortRecords
+WALL.md	77341	ObeliskV6.Analysis.Memory.DesignGap
+WALL.md	77535	ObeliskV6.Analysis.Information.OneBitClifford
+WALL.md	77672	ObeliskV6.Analysis.Games.ParityWynerTangent
+WALL.md	77970	ObeliskV6.Analysis.Memory.CommonMemorySuff
+WALL.md	78033	ObeliskV6.Analysis.Information.RenyiFactor
+WALL.md	78082	ObeliskV6.Analysis.Tunnelling
+WALL.md	78344	ObeliskV6.Analysis.Games.TwoPortGluingReal
+WALL.md	78376	ObeliskV6.Analysis.Games.Rigidity
+WALL.md	78470	ObeliskV6.Analysis.Memory.HadamardStates
+WALL.md	78520	ObeliskV6.Analysis.TransportRobustness
+WALL.md	78593	ObeliskV6.Analysis.Memory.PortHolonomy
+WALL.md	78757	ObeliskV6.Analysis.Memory.MemoryKinds
+WALL.md	78846	ObeliskV6.Analysis.Junction.Compensator
+WALL.md	79083	ObeliskV6.Analysis.Junction.GateCochain
+WALL.md	79337	ObeliskV6.Analysis.Junction.CentralRank
+WALL.md	79480	ObeliskV6.Analysis.Junction.SuperBimodule
+WALL.md	79641	ObeliskV6.Analysis.Information.ApproxBalance
+WALL.md	79706	ObeliskV6.Analysis.Information.UnreadEntropy
+WALL.md	79778	ObeliskV6.Analysis.Information.LeakRecovery
+WALL.md	79813	ObeliskV6.Analysis.Memory.ExteriorCover
+WALL.md	79878	ObeliskV6.Analysis.Memory.ReflectionMemory
+WALL.md	80072	ObeliskV6.Analysis.Memory.PairNeedsFour
+WALL.md	80130	ObeliskV6.Analysis.Information.LoopTrace
+WALL.md	80221	ObeliskV6.Analysis.Memory.PrepReadoutDuality
+WALL.md	80346	ObeliskV6.Analysis.Memory.GramHalf
+WALL.md	80412	ObeliskV6.Analysis.Memory.OptimalWitness
+WALL.md	80573	ObeliskV6.Analysis.Memory.ExteriorCheck
+WALL.md	80702	ObeliskV6.Analysis.Memory.ExteriorBank1a
+WALL.md	80866	ObeliskV6.Analysis.Memory.ExteriorBank1b
+WALL.md	81032	ObeliskV6.Analysis.Memory.ExteriorBank1c
+WALL.md	81169	ObeliskV6.Analysis.Memory.ExteriorBank2a
+WALL.md	81333	ObeliskV6.Analysis.Memory.ExteriorBank2b
+WALL.md	81499	ObeliskV6.Analysis.Memory.ExteriorBank2c
+WALL.md	81665	ObeliskV6.Analysis.Memory.ExteriorBank2d
+WALL.md	81721	ObeliskV6.Analysis.Memory.OptimalConstruction
+WALL.md	82347	ObeliskV6.Analysis.Memory.ReversibleArchitecture
+WALL.md	82404	ObeliskV6.Analysis.Memory.SpiralCited
+WALL.md	82408	ObeliskV6.Analysis.Memory.SpiralMemory
+WALL.md	82491	ObeliskV6.Analysis.TunnellingHolonomy
+WALL.md	82639	ObeliskV6.Analysis.Information.MemoryIndex
+WALL.md	82682	ObeliskV6.Analysis.Memory.ExteriorBankProof
+WALL.md	82788	ObeliskV6.Analysis.Memory.HadamardToric
+WALL.md	82874	ObeliskV6.Analysis.Memory.HadamardSylvester
+WALL.md	82929	ObeliskV6.Analysis.HolonomyTemperature
+WALL.md	82985	ObeliskV6.Analysis.NonlinearEquilibrium
+WALL.md	83034	ObeliskV6.Analysis.Information.MemoryPolygon
+WALL.md	83105	ObeliskV6.Analysis.Information.MemoryPolar
+WALL.md	83123	ObeliskV6.Analysis.Information.CycleBit
+WALL.md	83239	ObeliskV6.Analysis.Memory.PortCostWindow
+WALL.md	83392	ObeliskV6.Analysis.Information.FaithfulOneBit
+WALL.md	83431	ObeliskV6.Analysis.Substrate.PairingGramJoin
+WALL.md	83462	ObeliskV6.Analysis.Memory.SpectralInheritance
+WALL.md	83487	ObeliskV6.Analysis.Substrate.QueryBudget
+WALL.md	83599	ObeliskV6.Analysis.Memory.BoundaryShadow
+WALL.md	83637	ObeliskV6.Analysis.Information.MemoryContact
+WALL.md	83707	ObeliskV6.Analysis.Junction.QuaternionMarks
+WALL.md	83833	ObeliskV6.Analysis.Projective.CrossRatio
+WALL.md	83881	ObeliskV6.Analysis.Projective.Incidence
+WALL.md	83981	ObeliskV6.Analysis.Projective.SharedPort
+WALL.md	84033	ObeliskV6.Analysis.Substrate.OperationalPairing
+WALL.md	84100	ObeliskV6.Analysis.Substrate.OperationalReconstruction
+WALL.md	84365	ObeliskV6.Analysis.Substrate.OperationalInterior
+WALL.md	84393	ObeliskV6.Analysis.Substrate.OperationalAffine
+WALL.md	84478	ObeliskV6.Analysis.Substrate.ReciprocalQuadratic
+WALL.md	84728	ObeliskV6.Analysis.Substrate.OperationalModel
+WALL.md	84853	ObeliskV6.Analysis.Substrate.OperationalAffineModel
+WALL.md	84961	ObeliskV6.Analysis.Substrate.OperationalWitness
+WALL.md	85028	ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4
+WALL.md	85106	ObeliskV6.Analysis.Memory.HadamardStatesExact
+WALL.md	85172	ObeliskV6.Analysis.Memory.HadamardStatesNine
+WALL.md	85234	ObeliskV6.Analysis.Memory.CommonMemoryFour
+WALL.md	85385	ObeliskV6.Analysis.Memory.CentredPair
+WALL.md	85422	ObeliskV6.Analysis.Substrate.OperationalChart
+WALL.md	85475	ObeliskV6.Analysis.Memory.ToricAnyonMemory
+WALL.md	85524	ObeliskV6.Analysis.Memory.NonInvertibleCharge
+WALL.md	85778	ObeliskV6.Analysis.Substrate.CliffordCarrier
+WALL.md	85992	ObeliskV6.Analysis.Substrate.CliffordSharpProtocol
+WALL.md	86084	ObeliskV6.Analysis.Substrate.CliffordCubeMatrix
+WALL.md	86210	ObeliskV6.Analysis.Substrate.CliffordCarrierPositive
+WALL.md	86352	ObeliskV6.Analysis.Substrate.CliffordOperationalAdapter
+WALL.md	86479	ObeliskV6.Analysis.Substrate.OperationalMatrixRepresentation
+WALL.md	86527	ObeliskV6.Analysis.Memory.ContractedPolygon
+WALL.md	86677	ObeliskV6.Analysis.Memory.ToricSquareHadamard
+WALL.md	86762	ObeliskV6.Analysis.Substrate.InertValuationSignature
+WALL.md	87014	ObeliskV6.Analysis.Substrate.CliffordSignLaw
+WALL.md	87308	ObeliskV6.Analysis.Substrate.CliffordSignProjections
+WALL.md	87537	ObeliskV6.Analysis.Substrate.CliffordChoiSignLaw
+WALL.md	87837	ObeliskV6.Analysis.Memory.CommonFaceGram
+WALL.md	88087	ObeliskV6.Analysis.Memory.FourStateOperationalBound
+WALL.md	88539	ObeliskV6.Analysis.Memory.FourStatePolygon
+WALL.md	88624	ObeliskV6.Analysis.Memory.HadamardRounding
+WALL.md	88717	ObeliskV6.Analysis.Information.PauliAreaLawN
+WALL.md	89049	ObeliskV6.Analysis.Information.ExpectedCrossingCount
+WALL.md	89187	ObeliskV6.Analysis.Information.StabiliserTemperatureSplit
+WALL.md	89247	ObeliskV6.Analysis.Information.SystemOMultiplicity
+WALL.md	89369	ObeliskV6.Analysis.Information.VonNeumannOneBit
+WALL.md	89498	ObeliskV6.Analysis.TunnellingComplex
+WALL.md	89758	ObeliskV6.Analysis.Information.EightEndpointJointRecord
+WALL.md	90155	ObeliskV6.Analysis.Information.QuantumMemoryCutCoherence
+WALL.md	90305	ObeliskV6.Analysis.Information.HistoryTelescoping
+WALL.md	90425	ObeliskV6.Analysis.LadderBound
+WALL.md	90909	ObeliskV6.Analysis.LadderBoundDischarge
+WALL.md	91230	ObeliskV6.Analysis.Substrate.PairingBraid
+WALL.md	91504	ObeliskV6.Analysis.Substrate.PairingIsingRealJoin
+WALL.md	91686	ObeliskV6.Analysis.Substrate.CliffordWords
+WALL.md	92164	ObeliskV6.Analysis.Substrate.CliffordMultiplierChannel
+WALL.md	92658	ObeliskV6.Analysis.Substrate.CliffordQ8FusionJoin
+WALL.md	92848	ObeliskV6.Analysis.Substrate.CliffordRetentionHierarchy
+WALL.md	93190	ObeliskV6.Analysis.Substrate.CliffordRetentionRoots
+WALL.md	93476	ObeliskV6.Analysis.Substrate.CliffordMemoryBound
+WALL.md	93690	ObeliskV6.Analysis.Substrate.CliffordForgettingDefect
+WALL.md	94278	ObeliskV6.Analysis.Substrate.CliffordForgettingSVD
+WALL.md	94763	ObeliskV6.Analysis.Substrate.CliffordNativeOperations
+WALL.md	95338	ObeliskV6.Analysis.Memory.ContractedKGon
+WALL.md	95409	ObeliskV6.Analysis.LadderExponentTwo
+WALL.md	95750	ObeliskV6.Analysis.LadderQuillen
+WALL.md	96708	ObeliskV6.Analysis.LadderSqOne
+WALL.md	96966	ObeliskV6.Analysis.KrylovPBHFive
+WALL.md	97658	ObeliskV6.Analysis.KrylovPBHSix
+WALL.md	98889	ObeliskV6.Analysis.Information.MemoryBisector
+WALL.md	98982	ObeliskV6.Analysis.Information.MemoryShift
+WALL.md	99010	ObeliskV6.Analysis.Information.MemoryExtremal
+WALL.md	99136	ObeliskV6.Analysis.Information.InformationSpineJoins
+WALL.md	99185	ObeliskV6.Analysis.Memory.MemorySpineJoins
+WALL.md	99217	ObeliskV6.Analysis.TunnellingHilbert
+WALL.md	99367	ObeliskV6.Analysis.HermitianHilbert
+WALL.md	99660	ObeliskV6.Analysis.Memory.FourStateOperationalBridge
+WALL.md	99971	ObeliskV6.Analysis.Memory.FourStateRecords
+WALL.md	100032	ObeliskV6.Analysis.Memory.FourStateSquareSixty
+WALL.md	100044	ObeliskV6.Analysis.Memory.FourStateSupport
+WALL.md	100067	ObeliskV6.Analysis.Memory.FourStateAngular
+WALL.md	100136	ObeliskV6.Analysis.Memory.FourStateAngles
+WALL.md	100156	ObeliskV6.Analysis.Memory.FourStateSixty
+WALL.md	100217	ObeliskV6.Analysis.Memory.HadamardSix
+WALL.md	100294	ObeliskV6.Analysis.Games.MixedFluxMultiplicity
+WALL.md	101210	ObeliskV6.Analysis.Games.EmergentTwoCellTriality
+WALL.md	101359	ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory
+WALL.md	101721	ObeliskV6.Analysis.Memory.FourStateSixtyCutoff
+WALL.md	102031	ObeliskV6.Analysis.Memory.HadamardPrimalDual
+WALL.md	102085	ObeliskV6.Analysis.HermitianDualLift
+WALL.md	102166	ObeliskV6.Analysis.Information.MemoryBisectorCone
+WALL.md	102219	ObeliskV6.Analysis.Information.MemoryBisectorEdge
+WALL.md	102324	ObeliskV6.Analysis.Information.SignCircuitCut
+WALL.md	102748	ObeliskV6.Analysis.Information.CommutatorHolonomyCut
+WALL.md	103095	ObeliskV6.Analysis.Information.NonSolvableHolonomyCut
+WALL.md	103715	ObeliskV6.Analysis.Information.MemoryDuality
+WALL.md	103985	ObeliskV6.Analysis.Games.FusionCategoryDichotomy
+WALL.md	104128	ObeliskV6.Analysis.KrylovPBHCert
+WALL.md	104340	ObeliskV6.Analysis.KrylovPBHCertFive
+WALL.md	104649	ObeliskV6.Analysis.KrylovPBHCertSix
+WALL.md	105066	ObeliskV6.Analysis.KrylovPBHCertSeven
+WALL.md	105609	ObeliskV6.Analysis.KrylovPBHCertEight
+WALL.md	106296	ObeliskV6.Analysis.KrylovPBHCertNine
+WALL.md	107145	ObeliskV6.Analysis.KrylovPBHCertTen
+WALL.md	108175	ObeliskV6.Analysis.Games.SignedCycleN
+WALL.md	108463	ObeliskV6.Analysis.Substrate.CliffordDivisibility
+WALL.md	108544	ObeliskV6.Analysis.Substrate.EvenYGraph
+WALL.md	108673	ObeliskV6.Analysis.Substrate.GramRealisation
+WALL.md	108716	ObeliskV6.Analysis.Substrate.QuadraticLawForm
+WALL.md	108775	ObeliskV6.Analysis.Substrate.RegionCompact
+WALL.md	108833	ObeliskV6.Analysis.Substrate.RegionAutCompact
+WALL.md	108890	ObeliskV6.Analysis.Substrate.SharedPortDetector
+WALL.md	108938	ObeliskV6.Analysis.Games.OperationalTransgression
+WALL.md	109349	ObeliskV6.Analysis.Substrate.CliffordWordAlgebra
+WALL.md	109816	ObeliskV6.Analysis.Substrate.CliffordConditionalExpectation
+WALL.md	110132	ObeliskV6.Analysis.Substrate.CliffordCompleteIndex
+WALL.md	110345	ObeliskV6.Analysis.Substrate.FiniteInclusionIndex
+WALL.md	110488	ObeliskV6.Analysis.Substrate.WiringInformation
+WALL.md	110663	ObeliskV6.Analysis.Information.SystemONormalForm
+WALL.md	110780	ObeliskV6.Analysis.Substrate.CharacterNetGluing
+WALL.md	110941	ObeliskV6.Analysis.Substrate.IsingInclusionTower
+WALL.md	111089	ObeliskV6.Analysis.Substrate.OperationalFusionIndex
+WALL.md	111235	ObeliskV6.Analysis.Substrate.OperationalAnomalyDetection
