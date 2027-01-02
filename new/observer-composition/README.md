@@ -1,3 +1,7 @@
+# Can the encounter itself supply the reference?
+
+[48 · When an encounter supplies its own reference](REPORT-48.md) · [Two encounters and the signed return](attachment/index.html) · [Plates](attachment/evidence/plates.pdf) · [Proof supplement](attachment/Bootstrap.md) · [Source and replay](attachment/ATLAS.md) · [Releases](releases/README.md)
+
 # Can the original eight return the nonreal cross term?
 
 [47 · A nonreal comparison from the eight](REPORT-47.md) · [Continuity theorem](relative/Continuity.md) · [64 histories](relative/seam.html) · [Run the experiment](relative/index.html) · [Plates](relative/evidence/plates.pdf) · [Proof and replay atlas](relative/ATLAS.md) · [Releases](releases/README.md)
