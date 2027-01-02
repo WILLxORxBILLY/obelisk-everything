@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Boundaries and control · Obelisk 22</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:2vw;max-width:1250px;background:#f4f2ea;color:#112d3c;font:16px/1.5 system-ui}h1{font:500 clamp(25px,4vw,48px) Georgia;margin:.4em 0}nav,section{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:15px 0}
+button,select{font:inherit;border:1px solid #829797;border-radius:4px;padding:6px 12px;background:white;color:#123849}button{cursor:pointer}button.on{background:#123849;color:white}input{accent-color:#007e74;vertical-align:middle}label{white-space:nowrap}section[hidden]{display:none}svg{width:100%;height:auto;display:block}#note{max-width:83ch}a{color:#075e62}summary{cursor:pointer}details{padding:12px 0}
+</style>
+<header>OBELISK &nbsp; / &nbsp; PAPERS &nbsp; 22</header><h1>What crosses a boundary?</h1>
+<nav><button onclick="view(0)">01 &nbsp; Edge access</button><button onclick="view(1)">02 &nbsp; Common control</button><button onclick="view(2)">03 &nbsp; Metric cost</button></nav>
+<section><label>Add an edge &nbsp; <select id="extra" onchange="draw()"><option value="-1">None</option><option value="6">6 – 7</option><option value="8">8 – 9</option><option value="9">9 – 2</option></select></label><label>Highlight word &nbsp; <select id="mask" onchange="draw()"></select></label><label><input type="checkbox" id="alt" onchange="draw()"> U placement</label></section>
+<section><label>E <select id="ee" onchange="go()"></select></label><label>U <select id="uu" onchange="go()"></select></label><label><input type="checkbox" id="signed" onchange="options()"> Signed lift</label><button onclick="far()">Longest example</button><label>Turn <input id="step" type="range" min="0" max="13" value="6" oninput="draw()"></label><button onclick="move(-1)">−1</button><button onclick="move(1)">+1</button></section>
+<section><label>t <input id="t" type="range" min="0" max="3" step="0.05" value="2" oninput="draw()"></label><label>Bonds <input id="m" type="range" min="1" max="48" value="12" oninput="draw()"></label><button onclick="setT(.5)">Orthogonal</button><button onclick="setT(1)">Rank loss</button><button onclick="setT(2)">Negative eigenvalue</button></section>
+<div id="paper"></div><p id="note" aria-live="polite"></p><details><summary>How to read the plates</summary><p>The disk shows a finite generating graph. Colored nodes on the circumference are free vertices. A thick line denotes one red factor. The second plate computes the swap parity in both native charts from a common address. A filled cell records a hot comparison before a turn. The optional sign bit uses a specified coherent lift. On the last plate the ordinate is the base-ten logarithm of the spectral condition number of a positive metric. The dashed curve rebalances the virtual legs before measuring cost. See Wiring.md, Controller.md and Metric.md for assumptions and proofs.</p></details>
+<script>
+const [S,E,U,F,G,words,swords]=@@DATA@@
+const $=id=>document.getElementById(id),val=id=>Number($(id).value),ink='#102f41',gray='#526b78',mint='#007c70',rust='#bc4325',blue='#4262a1',pale='#d4e1e3',cream='#fffdf8'
+let page=0,s='',w=[],trace=[]
+function txt(x,y,label,size=19,c=ink,align='start',font='Arial',weight=400){s+='<text x="'+x+'" y="'+y+'" font-family="'+font+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+align+'" font-weight="'+weight+'">'+label+'</text>'}
+function line(x,y,X,Y,c=pale,k=2,d=''){s+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+k+'" stroke-dasharray="'+d+'"/>'}
+function dot(x,y,r,c){s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function title(a,b){s='<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680" role="img" aria-label="'+a+'"><rect width="1120" height="680" fill="'+cream+'"/>';txt(42,43,'OBELISK    /    CORRESPONDENCES  22      +      0'+(page+1),15,mint,'start','monospace',700);txt(42,93,a,38,ink,'start','Georgia');txt(42,128,b,20,gray);line(42,151,1078,151)}
+function end(a,b){line(42,604,1078,604);txt(42,636,a,19,ink);txt(42,660,b,16,gray);$('paper').innerHTML=s+'</svg>';$('note').textContent=a+' '+b}
+function view(i){page=i;document.querySelectorAll('nav button').forEach((b,k)=>b.classList.toggle('on',k===i));document.querySelectorAll('section').forEach((b,k)=>b.hidden=k!==i);draw()}
+function draw(){[strip,joint,metric][page]()}
+const rim=[2,1,0,4,5,3,6,7,8,9],parts={5:[0,1],48:[2],58:[1],64:[2,3],104:[5],252:[4],197:[1,4,7],3:[7]}
+function strip(){
+const i=val('extra'),a=val('mask'),h=a===104&&$('alt').checked?[4,5]:parts[a],edges=[0,1,2,3,4,5,7].concat(i>=0?[i]:[])
+let groups=rim.map(x=>[x]);for(const j of edges){let A=groups.find(z=>z.includes(rim[j])),B=groups.find(z=>z.includes(rim[(j+1)%10]));A.push(...B);groups=groups.filter(t=>t!==B)}
+let ns=groups.map(g=>g.length).sort((a,b)=>b-a),r=10-ns.length-Number(ns.every(x=>x%2===0))
+title('Seven links encode the charge sector','Ten free vertices   /   One disk sector   /   Four logical qubits   /   h = 3 on vertices 7 and 8')
+const p=rim.map((x,j)=>[282+188*Math.cos(j*.62831853-2.45),375+188*Math.sin(j*.62831853-2.45)])
+p.forEach(([x,y],j)=>line(x,y,...p[(j+1)%10],h.includes(j)?rust:j===i?blue:edges.includes(j)?mint:pale,edges.includes(j)?8:3,edges.includes(j)?'':'5 7'))
+p.forEach(([x,y],j)=>{dot(x,y,20,ink);txt(x,y+7,rim[j],20,'white','middle')})
+txt(282,337,'WORD  '+a+'   /   '+($('alt').checked?'U':'E'),16,gray,'middle','monospace')
+txt(282,388,h.map(j=>''+rim[j]+rim[j+1]).join(' · '),33,rust,'middle','Georgia')
+txt(282,425,h.length+' red factor'+(h.length===1?'':'s'),18,gray,'middle')
+txt(560,205,'COMPONENT POPULATIONS',16,gray,'start','monospace')
+let x=560;groups.sort((a,b)=>b.length-a.length).forEach(g=>{g.forEach(v=>{dot(x+16,247,16,mint);txt(x+16,253,v,16,'white','middle');x+=38});x+=25})
+txt(560,308,'10 − '+ns.length+' components − '+Number(ns.every(x=>x%2===0))+' parity relation = '+r,20)
+txt(560,394,''+(2**r),69,ink,'start','Georgia');txt(701,389,'accessible grades of 256',22)
+txt(560,453,r===8?'Full matrix algebra':'Two charge blocks',31,mint,'start','Georgia')
+txt(560,492,r===8?'A crossing comparison detects h.':'Every available word commutes with h.',20)
+line(560,555,590,555,rust,7);txt(600,561,'word',17);line(692,555,722,555,mint,7);txt(732,561,'link',17);line(822,555,852,555,blue,7);txt(862,561,'extra link',17)
+end('Joining the two odd components leaves rank seven. Joining the even component to either odd one gives eight.','Generator support only. A product of three allowed factors still needs a joint rotation to act as a single turn.')
+}
+function parity(x){let v=0;while(x){v^=1;x&=x-1}return v}
+function mul(a,g){return g.reduce((r,v,i)=>r^((a>>i)&1?v:0),0)}
+const tag=a=>(a&256?'−':$('signed').checked?'+':'')+(a&255)
+function apply(g,a,x,sign){
+let hot=parity(mul(a,g)&x)
+if(!hot)return [x,0]
+let e=Number(a===104||a===252)
+g.forEach((v,i)=>{if((a>>i)&1)e^=parity(x&((v&((1<<i)-1))|(1<<i)))})
+return [x^a^(sign?e<<8:0),1]
+}
+function options(){
+let D=$('signed').checked?swords:words
+;['ee','uu'].forEach((id,j)=>{let list=[...new Set(Object.keys(D).map(k=>Number(k.split(',')[j])))].sort((a,b)=>a-b);$(id).innerHTML=list.map(z=>'<option value="'+z+'">'+tag(z)+'</option>').join('')});far()
+}
+function far(){let D=$('signed').checked?swords:words,key=Object.keys(D).reduce((a,b)=>D[a].length>=D[b].length?a:b).split(',');$('ee').value=key[0];$('uu').value=key[1];go()}
+function go(){let signed=$('signed').checked;w=(signed?swords:words)[[val('ee'),val('uu')]];trace=[[[5,0],[5,0]]];for(let a of w)trace.push([E,U].map((g,i)=>apply(g,a,trace.at(-1)[i][0],signed)));if(trace.at(-1)[0][0]!==val('ee')||trace.at(-1)[1][0]!==val('uu'))throw Error('trace mismatch');$('step').max=w.length;$('step').value=w.length;draw()}
+function move(i){$('step').value=val('step')+i;draw()}
+function joint(){
+let k=val('step'),sg=$('signed').checked,D=sg?swords:words
+title('One address stream, two independent outputs',(sg?'Signed rotations':'Grade turns')+'   /   From (5, 5) to ('+tag(val('ee'))+', '+tag(val('uu'))+')   /   Step '+k+' of '+w.length)
+const x=i=>150+64*i
+txt(42,201,'Address',18,gray);[0,1].forEach(i=>txt(42,271+70*i,i?'U':'E',24,i?blue:mint))
+trace.forEach((r,i)=>{if(i===k)line(x(i),214,x(i),370,ink,2,'3 5');txt(x(i),201,i?w[i-1]:'start',16,i===k?rust:gray,'middle','monospace');r.forEach(([z,b],j)=>{let y=264+j*70,c=j?blue:mint;dot(x(i),y,27,b?c:pale);txt(x(i),y+6,tag(z),17,b?'white':ink,'middle','monospace')})})
+txt(42,405,'SHORTEST FORWARD DISTANCES',15,gray,'start','monospace')
+let hist=[];for(let v of Object.values(D))hist[v.length]=(hist[v.length]||0)+1
+hist.forEach((v,i)=>{let y=548-110*v/Math.max(...hist);line(66+40*i,548,66+40*i,y,i===w.length?rust:mint,24);txt(66+40*i,574,i,15,gray,'middle')})
+txt(710,454,Object.keys(D).length.toLocaleString('en-US')+' targets',32,ink,'start','Georgia')
+txt(710,497,hist[w.length]+' at distance '+w.length,20,rust)
+txt(710,536,'Maximum '+(hist.length-1)+' turns',20,ink)
+txt(710,570,'Current pair   '+trace[k].map(([z])=>tag(z)).join('   /   '),18,gray)
+end('Filled disks mark hot comparisons. Only the 64 × 104 pairing differs among the seven issued addresses.',sg?'Signs include preparation. Coherent oriented rotations are a separate assumption.':'The histograms count ordered target pairs. No chart read is used to select the word.')
+}
+function setT(x){$('t').value=x;draw()}
+function metric(){
+let t=val('t'),m=val('m'),a=Math.sqrt(2*(t*t+(1-t)**2)),b=Math.abs(t)+Math.abs(1-t),slope=x=>2*Math.acosh(Math.max(x,1))/Math.LN10,h=slope(a),l=slope(b)
+title('The cost of a positive metric','u = diag(t, 1 − t)     v = I     /     t = '+t.toFixed(2)+'     /     '+m+' bonds     /     tr(uv) = 1 throughout')
+let X=x=>92+572*x/48,Y=y=>535-300*y/96
+txt(60,193,'log₁₀ κ(G)',20);for(let i=0;i<=96;i+=24){line(92,Y(i),664,Y(i));txt(76,Y(i)+6,i,17,gray,'end')}
+for(let i=0;i<=48;i+=8)txt(X(i),564,i,16,gray,'middle')
+txt(380,590,'Number of bonds',17,gray,'middle')
+line(92,535,664,Y(48*h),rust,5);line(92,535,664,Y(48*l),mint,4,'8 6');line(X(m),535,X(m),Y(m*h),ink,2,'4 4');dot(X(m),Y(m*h),8,rust);dot(X(m),Y(m*l),5,mint)
+txt(715,208,'PRODUCT METRIC',16,gray,'start','monospace');txt(715,254,t===0||t===1?'Fails rank test':t>1?'Negative eigenvalue':'Exists',29,ink,'start','Georgia')
+txt(715,321,'Fixed basis  /  minimum',18,rust);txt(715,363,'10 ^ '+(m*h).toFixed(3),32,rust,'start','Georgia')
+txt(715,424,'Rebalanced  /  infimum',18,mint);txt(715,466,'10 ^ '+(m*l).toFixed(3),32,mint,'start','Georgia')
+txt(715,530,'τ = '+a.toFixed(4)+'     σ = '+b.toFixed(4),20,gray)
+end('A commuting idempotent may require an exponentially ill-conditioned global metric in the original basis.','The dashed infimum allows arbitrary local basis changes. At t = 0 or 1 the limiting value one is unattainable.')
+}
+$('mask').innerHTML=S.concat(3).map(a=>'<option>'+a+'</option>').join('');$('mask').value=197
+options();view(0)
+</script></html>
