@@ -29,5 +29,7 @@ for h in timings/*.h; do cmp "$h" "$d/$h";done
 bash flats.sh | diff -u flats.txt -
 python3 -B audit.py
 python3 -B atlas.py
+python3 -B packing_plot.py
+python3 -B bill.py | diff -u bill.json -
 sha256sum --quiet -c SHA256SUMS
 echo 'Replay complete'
