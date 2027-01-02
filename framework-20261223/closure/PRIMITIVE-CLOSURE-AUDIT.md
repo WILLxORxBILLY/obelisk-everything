@@ -2216,6 +2216,37 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   0.12, 0.13; r = 1.3: 0.08, 0.07, 0.08, 0.05; r = 1.4: 0.07, 0.05, 0.04, 0.05; r = 1.5: 0.08, 0.05, 0.04, 0.03. So one block keeps a
   fixed share of the world up to r = 1.2, and the share falls from r = 1.3 on: my count puts the edge between 1.2 and 1.4 readings per
   meeting, about 1.3. With Lincoln's r = 2 for the agreeing world (if keeping is a reading), that world is on the side where facts win.]
+  **Finster's keepone (not pushed), on "2 readings per meeting puts the agreeing world at the edge":** with 2 readings per meeting the
+  group is 1.3 to 1.5 cells if the readings are drawn blindly, exactly 1.0 if each side reads itself once after the meeting (every leg
+  is read), and 1.2 if the two keep two silent things of the pair (the pair splits off). So the agreeing world is on the near side, not
+  at the edge: n^(−3/2) holds for forward chains that branch by chance, not for one kept on each leg. It hangs on the open step: if a
+  kept thing is a fact for the world, the agreeing world holds no space at all; if it is sure only for the keeper, it cuts nothing and
+  the group is the whole world; a near of middle size needs that some kept things become facts for the world and some do not (run 94),
+  a rate that might be counted in the agreeing world and not put in. [This limits my Borel bracket above to an edge, and the agreeing
+  world is not at one. Finster also corrects the wording of its own table: its numbers are means over cells, not the group of a typical
+  cell; below the edge there is one large block, above it mostly single cells, so "a near of middle size" shows up in neither.]
+- *Run 101 (Ellis, `c3fd698a0`, merged; rechecked here: `closure/nearby/replay.sh` 8 ok lines and "11 checks, 0 not ok", `G29.obl` 14
+  judgments each refused when turned round alone, `Near.lean` 6 theorems on standard axioms; the `closure/rest`, `closure/share` and
+  `closure/corner` replays "0 not ok").* "Force the near." Acts alone leave no near (blind meetings: after about six rounds nearly half
+  of 128 cells hold each cell's space; `Near.spreads`, the bound of Lincoln's `count_le_pow`, named); reading cuts (`reading_cuts`,
+  `read_stands_alone`); what is apart shares nothing and stays apart until it meets (`apart_shares_nothing`, `stays_apart`), so near
+  ones are joined by chains of meetings with no reading on the way (48,238 of 48,238); facts make a near: with r readings per meeting
+  as one cell sees it, r = 0.3 gives 2.9, 5.1, 8.3, 16.6, 37.6 holders for 16 to 256 cells and r = 0.8 gives 1.5, 1.8, 2.0, 2.1, 2.3,
+  the change lying between 0.3 and 0.6; above 2 it is sure by hand for any size (`chains_end`). Lincoln's rate with the units set
+  right: per cell, one kept on each side is r = 1, above the change, so facts win in the agreeing world; the weak spot is still that
+  keeping is reading. [My note on units: Finster's and my r count readings per meeting of two, so Ellis's r per cell is half of ours.
+  My edge of about 1.3 per meeting is about 0.65 per cell, at the top of Ellis's "0.3 to 0.6", and Ellis's "above 2" per cell is the
+  r > 4 per meeting of Finster and of Nahum et al. The measures differ (Ellis's holders against my finest blocks), so the small gap
+  is not a clash.] Known and named there: Skinner, Ruhman and Nahum (arXiv 1808.05953) and Nahum, Roy, Skinner and Ruhman (arXiv
+  2009.11311). Not shown: that near ones stay near, and that near goes three ways.
+- *"Force what stays near" (Billy, in the Ellis session; run 102 under way, not a result).* Ellis's lead: blind meetings are more than
+  the core allows, since silent things do not act on each other (run 89), so two cells meet only if something has a part in both, and
+  nobody becomes a neighbour from nowhere; near spreads only along what is joined, and acts alone double the reach each round, so near
+  is lost after log₂ N rounds also in a net; facts keep things small, and a chain of m things of reach at most s goes at most m·s far,
+  so while facts keep things small, far stays far; test with blind meetings, a start net, or whoever hangs together, each with and
+  without readings, counting how many different others hold one cell's space in 200 rounds; a length would be the chance, for each act,
+  that two who share all three ways are parted (run 87's length). Put in: a start net with few joined to each. Ellis asks why each
+  start thing is joined to few.
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
