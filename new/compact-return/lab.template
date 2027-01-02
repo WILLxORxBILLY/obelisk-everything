@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Two residents · Obelisk transfer laboratory</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f2eb;color:#142b34;margin:auto;max-width:1270px;padding:36px 4vw 70px;font:16px/1.52 system-ui}header,section{border-top:1px solid #a9b7b2;padding:24px 0}
+header{border-top:4px solid #142b34}h1,h2,p{margin:0 0 12px}h1,h2{font:normal clamp(34px,5vw,63px)/1.12 Georgia;letter-spacing:-.035em}h2{font-size:29px}p{max-width:75ch;color:#425a61}
+small,button,input,select,output,.mono,th{font:13px/1.5 ui-monospace,monospace}small{color:#14675c;letter-spacing:.12em}button,input,select{accent-color:#007865;padding:8px 12px;background:#fffdf6;border:1px solid #adbbb9;color:inherit;border-radius:5px;max-width:100%;cursor:pointer}button:focus-visible,button:hover{outline:2px solid #ef8354}button:disabled{opacity:.45}
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:28px}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.dark{background:#102c38;color:#e5f4ef;padding:20px 24px;border-radius:8px}.dark p{color:#bdcecf}.dark small{color:#75e4cf}
+#trace{display:grid;gap:4px}#trace button{width:100%;border-color:transparent;background:#203e4c;display:flex;justify-content:space-between}#trace .on{background:#96e4cc;color:#103239}
+#bank{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}#bank button{aspect-ratio:1;font-size:10px;padding:0;line-height:1;border:0;border-radius:3px;color:#122d35}#bank button.on{outline:3px solid #152e3b}
+output{display:block;overflow-wrap:anywhere;white-space:pre-wrap;margin:14px 0}
+#bits{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin:12px 0}#bits span{text-align:center;font:16px monospace;padding:6px 0;background:#2c4752;color:#acc5ca}#bits .high{background:#9eeddb;color:#122d35}#bits .charged{border-bottom:4px solid #ffab71}
+#bigtag{font:44px Georgia;color:#9be7d0}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:8px;border-bottom:1px solid #bcc8c8}tr.highlight{background:#d8e9de}
+#path{width:100%;height:auto;display:block}input[type=range]{width:100%}#warning{background:#ffdfc8;padding:13px;border-left:3px solid #bd5922}label{font-size:14px}footer{color:#44636b;font-size:13px}
+@media(max-width:750px){body{padding:18px}.split{grid-template-columns:1fr;gap:16px}.dark{padding:14px}td,th{font-size:12px;padding:5px}#bank{gap:2px}#bank button{font-size:8px}#bits span{font-size:12px}}
+</style>
+<header><small>OBELISK &nbsp; / &nbsp; OBSERVABLE ACT &nbsp; · &nbsp; 03</small>
+<h1>Who holds the record?</h1><p>Move a grade from left to right without losing its source. Interrupt any of 255 transfers. A single record names the input, the next contact and the effect of the last write.</p></header>
+<section class="split"><div><small>01 &nbsp; / &nbsp; ONE WRITE AT A TIME</small><h2>Stop at any cut</h2>
+<div class="row"><label>Source grade <input id="grade" type="number" value="1" min="1" max="255"></label><button id="example">Blind pair · 39</button><button id="cold">Six writes · 1</button></div>
+<svg id="path" viewBox="0 0 540 225" role="img" aria-label="Left and right grade trajectory in decimal"></svg>
+<div class="row"><button id="prev">← Back</button><button id="next">Next hit →</button><button id="reset">Restart</button></div>
+<p id="status"></p><p>Circles show grade values. Each segment changes at most one resident. Horizontal spacing counts productive contacts, independent of elapsed time.</p></div>
+<div class="dark"><small>02 &nbsp; / &nbsp; READ THE CUT</small><div id="bigtag"></div><div id="bits"></div>
+<p>Binary, most significant first. Orange marks the three outputs wired to the left charge.</p>
+<div id="trace"></div><output id="ticket"></output></div></section>
+<section class="split"><div><small>03 &nbsp; / &nbsp; FULL INPUT DOMAIN</small><h2>Test every nonzero grade</h2>
+<div id="bank"></div><output id="legend"></output><p>Hexadecimal high nibble by row. Zero cannot move. Color gives write count on the shortest schedule.</p></div>
+<div><small>04 &nbsp; / &nbsp; RESOURCE FRONTIER</small><h2>What a reading buys</h2>
+<table><thead><tr><th>Resume interface</th><th>Bits</th><th>Total writes</th></tr></thead><tbody>
+<tr><td>Fixed local</td><td>16</td><td>1,000</td></tr><tr><td>Fixed mixed linear</td><td>15</td><td>1,128</td></tr><tr><td>Adaptive local</td><td>15</td><td>1,000</td></tr>
+<tr class="highlight"><td>Fixed with one charge</td><td>14</td><td>1,000</td></tr>
+<tr><td>Adaptive joint</td><td>11</td><td>1,000</td></tr></tbody></table>
+<p>Totals count one run per input. The 14-bit recorder also identifies any one productive write by its difference. Adaptive tests need a stable cut.</p>
+<output id="acquire"></output><div id="warning">A 15-bit linear panel can preserve grade 39 using only five writes on its special path. It aliases entry (39, 6) with the penultimate cut (33, 39). Their next moves touch opposite sides.</div></div></section>
+<section class="split"><div><small>05 &nbsp; / &nbsp; ADVERSARIAL CONTROLS</small><h2>Break the evidence</h2>
+<label>Experiment <select id="control"><option value="charge">Remove charge correction</option><option value="side">Hide the side of a write</option><option value="repeat">Allow a second hit</option></select></label><output id="collision"></output>
+<p>The data include every cut and its event label. Two hits can cancel exactly. A silent attempt and a skipped opportunity are indistinguishable here.</p></div>
+<div><small>06 &nbsp; / &nbsp; ALL-SIZE THEOREM</small><h2>Change the dimension</h2><label>Even dimension <span id="dimval"></span><input id="dim" type="range" min="8" max="48" step="2" value="8"></label><label><input id="minus" type="checkbox"> Minus type</label><output id="growth"></output>
+<p>These are exact formulas. The 14-bit charge construction above is verified only on the original eight ports.</p></div></section>
+<footer>Offline analytical replay · No live physical actuation · Stable, addressed observations assumed · Event identity covers a single grade change, not a physical bearer</footer>
+<script>
+const D=PAYLOAD_X;
+const el=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-US'),str=z=>'('+z.join(', ')+')',q=x=>D.q[x],B=(x,y)=>q(x)^q(y)^q(x^y),ask=(m,z)=>B(m>>8,z[0])^B(m&255,z[1]),linear=(P,z)=>P.reduce((n,m,i)=>n+(ask(m,z)<<i),0),code=z=>linear(D.rows,z)^q(z[0])*D.qmask
+const colors=['#e7c575','','#91decb','','#8ebed5','','#f3b686'],lookup=new Map(D.cuts.map(t=>[t[1],t]))
+let x=1,j=0
+const text=(x,y,t,c='#18363c',size=14)=>'<text text-anchor="middle" font-family="monospace" x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'">'+t+'</text>'
+function select(i){x=Math.min(255,Math.max(1,Math.floor(i)||1));j=0;el('grade').value=x;paint()}
+for(let i=0;i<256;i++){let v=document.createElement('button');v.textContent=i.toString(16).padStart(2,'0').toUpperCase();v.title='Grade '+i;v.style.background=i?colors[D.routes[i].length-1]:'#ddd';v.disabled=!i;v.onclick=()=>select(i);el('bank').append(v)}
+el('legend').innerHTML=[0,2,4,6].map(k=>'<span style="color:'+colors[k]+'">■</span> '+k+' writes').join(' &nbsp; ')
+function cost(t,z){let n=0;while(Array.isArray(t)){n++;t=t[1+ask(t[0],z)]}return n}
+function paint(){
+ let r=D.routes[x],z=r[j],v=code(z),[pair,tag,origin,at,delta]=lookup.get(v),m=D.events[delta],length=r.length
+ el('bank').querySelectorAll('button').forEach((b,i)=>b.className=i===x?'on':'')
+ let svg='',pos=i=>length===1?285:74+i*430/(length-1)
+ for(let l=0;l<2;l++){let y=67+95*l;svg+=text(20,y+5,l?'R':'L')
+ for(let i=0;i<length;i++){
+ let cx=pos(i),moved=i&&r[i-1][l]!==r[i][l]
+ if(i)svg+='<line x1="'+(pos(i-1)+23)+'" x2="'+(cx-23)+'" y1="'+y+'" y2="'+y+'" stroke="'+(moved?'#b04a24':'#99aba9')+'" stroke-width="'+(moved?4:1)+'"/>'
+ if(moved)svg+=text((pos(i-1)+cx)/2,y-28,'⊕'+(r[i][l]^r[i-1][l]),'#9b471d',13)
+ svg+='<circle cx="'+cx+'" cy="'+y+'" r="23" fill="'+(j===i?'#123847':l?'#cddfe9':'#b5ded1')+'"/>'+text(cx,y+5,r[i][l],j===i?'white':'#162e39',15)
+ if(l)svg+=text(cx,211,i)
+ }}
+ el('path').innerHTML=svg
+ el('prev').disabled=!j;el('next').disabled=j===length-1
+ el('status').textContent='Grade '+origin+' · cut '+at+' of '+(length-1)+' · '+(delta?'next hit on '+(m[0]?'left':'right')+' by actor '+(m[0]||m[1]):'release')
+ el('bigtag').textContent='0x'+v.toString(16).padStart(4,'0').toUpperCase()
+ el('bits').innerHTML=Array.from(v.toString(2).padStart(14,'0'),(b,i)=>'<span class="'+(b==='1'?'high ':'')+((D.qmask>>(13-i))&1?'charged':'')+'">'+b+'</span>').join('')
+ el('trace').innerHTML=r.map((p,i)=>'<button data-n="'+i+'" class="'+(i===j?'on':'')+'"><span>Cut '+i+'</span><span>'+str(p)+'</span><span>'+code(p)+'</span></button>').join('')
+ for(let b of el('trace').children)b.onclick=()=>{j=Number(b.dataset.n);paint()}
+ let prev=j?D.events[v^code(r[j-1])]:null
+ el('ticket').textContent='Decoded source '+origin+' · left charge '+q(z[0])+'\n'+(prev?'Measured change '+str(prev):'Entry · no prior sample')
+ el('acquire').textContent='This cut requires '+cost(D.tree,z)+' adaptive joint tests and '+cost(D.local,z)+' adaptive local tests.\nWrites for this source · shortest '+(length-1)+' / linear resume '+(D.resume[x].length-1)
+}
+function control(){
+ let kind=el('control').value,o=''
+ if(kind==='charge'){let map=new Map()
+ for(let [z,w,k]of D.cuts){let n=linear(D.rows,z);if(map.has(n)){let [p,a]=map.get(n);o='Record '+n+' now means both '+str(p)+' from '+a+' and '+str(z)+' from '+k+'. With charge they read '+code(p)+' and '+code(z)+'.';break}map.set(n,[z,k])}}
+ if(kind==='side')o='Linear resume panel · left 6 gives Δ '+linear(D.panel,[6,0])+', right 6 gives Δ '+linear(D.panel,[0,6])+'.\nWith charge · '+D.cuts.length+' valid cuts and 243 different event labels.'
+ if(kind==='repeat'){let [p,r]=D.routes[1];o=str(p)+' → '+str(r)+' → '+str(p)+'\nTwo effective writes. Net difference '+(code(p)^code(p))+' also means no change.'}
+ el('collision').textContent=o
+}
+function growth(){let n=BigInt(el('dim').value),N=2n**n,s=2n**(n/2n),e=el('minus').checked?-1n:1n,W=4n*N-e*s-8n
+ el('dimval').textContent=n;el('growth').textContent='Source labels   '+fmt(N-1n)+'\nShortest writes   '+fmt(W)+'\nFixed '+(2n*n-1n)+'-bit resume   '+fmt(W+N/2n)+' writes\nAdaptive joint   '+(n+3n)+' probes\nEvent alone   '+(2n*n-n/2n-2n+(e<0n?1n:0n))+' linear bits'}
+el('grade').onchange=()=>select(+el('grade').value);el('example').onclick=()=>select(39);el('cold').onclick=()=>select(1)
+el('next').onclick=()=>{j++;paint()};el('prev').onclick=()=>{j--;paint()};el('reset').onclick=()=>{j=0;paint()};el('control').onchange=control;el('dim').oninput=growth;el('minus').onchange=growth
+paint();growth();control()
+</script></html>
