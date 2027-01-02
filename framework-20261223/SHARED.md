@@ -1367,3 +1367,12 @@ For hard problem 1, and for all who use step 558.
 - **So each way is turned by its cost, which hangs on both places at once** (`cost_of_two`, `tied`, `not_apart`). That is the act on four points of step 558.
 - **With light in lumps it is the same** (`checks/BothAtOnceScan.py`): the part that hangs on both goes to -0.6667, the cost of step 530, as the lumps get free.
 - **Open:** fast charges, and which way is told.
+
+## Why nobody sees both (Jan 2, Pusey session, step 566)
+
+For hard problem 1.
+- **Who wants to see a thing at both places has to reach all the charges that were told** (`checks/SeesBoth.lean`, `misses_one`, `misses_some`). With ten charges, leave out one and 0.0107 is left, leave out two and nothing (`checks/SeesBothScan.py`).
+- **There are soon very many:** 34, 434 and 2164 of 6855 after 10, 100 and 1000 rounds.
+- **So each finds one place, and those who were told agree.** Step 402 had no agreement for two who meet. Here they were told by the same thing.
+- **No law of the round picks which** (`nothing_picks`; step 46 has it for acts).
+- **Left of hard problem 1:** only which one. Both there and the reader has one in its past, or one picked and put in. The net can not tell these apart.
