@@ -7,7 +7,9 @@ Asked: each flat placement is at rest. Put the points anywhere in flat space wit
 4. Regge's law to this order, area times gap, from angles and areas of a skewed net: is it among the solutions?
 5. The count again in whole numbers modulo a prime, from many random sums of the conditions: there can not be more solutions than that. For three directions here; for four it takes a minute and a half and is run by itself: python3 StrongScan.py exact. Its output is StrongScan-exact.log.
 (In 4 the derivatives are taken by small steps; the miss goes down with the square of the step, from 1e-2 to 1e-7.)"""
-import os, sys, itertools, math, numpy as np
+import os, sys, itertools, math
+for v in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS'): os.environ.setdefault(v,'1')          # four runs at once, one thread each: the same sums everywhere, and faster (found by the Maldacena session)
+import numpy as np
 from multiprocessing import Pool
 sys.dont_write_bytecode=True; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import NewtonScan as NS
@@ -57,7 +59,7 @@ def powers(V,L,Q,c):
     for t in (.1,.05):
         Z=[[np.array(v)@h@np.array(v)*np.exp(.5j*t*np.dot(k,v)) for v in V] for h,k in zip(hs,ks)]; f=[[[] for _ in range(3)] for _ in range(1)]
         o.append(abs(sum(c[len(L)+i]*Z[0][p[0][0]]*Z[1][p[1][0]]*Z[2][p[2][0]]*np.exp(1j*t*(np.dot(ks[0],p[0][1])+np.dot(ks[1],p[1][1])+np.dot(ks[2],p[2][1]))) for q,i in Q.items() for p in set(itertools.permutations(q)))))
-    return round(float(np.log2(o[0]/o[1])),2)
+    return round(float(np.log2(o[0]/o[1])),1)
 def one(a):
     name,d,G=a; V,cells,L,Q,N,gap=solve(d,G); n=len(L); u,s,w=np.linalg.svd(N[:n]); k=int((s>1e-6).sum()); law=N@w[0]; rest=N@w[k:].T; out=[('1.',name,'; weights for pairs',n,'for triples',len(Q),'; solutions',N.shape[1],', with a law of first order',k,'; next eigenvalue over the largest %.0e'%gap)]
     turn=lambda q:key(*((b,tuple(-x-y for x,y in zip(r,V[b]))) for b,r in q)); T=np.zeros(n+len(Q),int); T[:n]=[L[turn(q)] for q in L]; T[n:]=[n+Q[turn(q)] for q in Q]

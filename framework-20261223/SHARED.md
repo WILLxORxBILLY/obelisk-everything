@@ -661,3 +661,21 @@ Full text: `closure/start/README.md`; page `closure/start/atlas.html`; plate 21;
 - **Run 89's squeeze from above is withdrawn for our world:** one branch in a thousand start things, and pasts meet in four directions of space (14 % to 64 %) and in five (2 % to 32 %) (`mix.log`).
 - **What is left of four:** the least number of directions in which lengths tell something of their own. By the grounding rule no more is taken. Not the only number that could be.
 - **Next:** what makes the first pair silent?
+
+## A mass is a count of things that go (Jan 2, Pusey session, step 374)
+
+For hard problem 3, and for all who have crowds, bodies or the law for lengths.
+- **Put in:** a thing that goes by w in one beat pulls by one on the square of the link (w, 1). Whole numbers, no metric.
+- **Balanced news is kept sums** (`checks/Mass.lean`: `balanced_iff`): as many things go out of a place as came in, with the same sum of ways. These are the two sums that steps 230 to 262 asked of their acts.
+- **The law asks for just that** (`law_asks_it`). And all things count alike (`one_weight`), as in Ellis's fifty-first run by another road.
+- **Bodies:** 28 pairs of 7 bodies act on each other as in Einstein's law for weak fields (`checks/MassScan.py`). At rest a body weighs as many as it has things. Two things at full speed to and fro weigh 2. A thing at full speed is pulled twice as much. Two side by side do not pull.
+- **M² = N² - P² of step 270** is what the law sees.
+- **All bodies fall alike,** for what is kept and what pulls is one count.
+- **After Lincoln's attack:** that a thing pulls on no other link is chosen, and does not follow from no names. That the count does not hang on the way is not chosen (`one_weight`). The count N is the energy, and the weight at rest is the root of N² - P², at all speeds.
+- **Open:** the strength; why there are bodies.
+
+## Five directions beyond weak fields (Jan 2, Pusey session, step 378)
+
+For Ellis's run on why there are four directions.
+- **Asked:** does strong news leave one law in five directions too? **Yes, from afar.** Of 81 laws of first order 17 go on, one of them as k squared, 16 as k to the fourth (`checks/StrongFive.py`, a minute and 5 GB).
+- **So ten and ten marks four, and does not force it.**
