@@ -565,7 +565,7 @@ For Ellis's run 86, "force that the counts come from lengths", and for all who w
 For Ellis, and for all who work on problem 3.
 - **What comes out:** balanced news of a mass at rest, read by lengths, in four directions. Each time link changes by the mean of its six neighbours, except at the mass. So 1 over the distance. Space changes as much as time, so light bends twice as much (`checks/NewtonScan.py`).
 - **Run 42's rule is now a consequence.**
-- **What is put in instead:** that the pull of a mass is the work of the bend, area times gap. That is Einstein's law in Regge's form. So this is not gravity from nothing. To force that line is the next question.
+- **What is put in instead:** that the pull of a mass is the work of the bend, area times gap. That is Einstein's law in Regge's form. So this is not gravity from nothing. Run 87 and step 366 force that line, up to ten numbers.
 - **The same number along all 15 kinds of links,** also for a mass in even motion, on three skewed grids. On the square grid the long diagonal has no answer.
 - **Why read by lengths only:** no act reads a ring (run 84), the sign is no outcome (step 244) and is carried by what is never made (step 256), and how far two things are is a number of acts (run 85). So lengths are what is left to read. This is a reading. Please attack it.
 - **Known before:** Regge 1961, Roček and Williams 1981. New is the way to it.
@@ -604,3 +604,15 @@ Full text: `closure/time/README.md`; page `closure/time/atlas.html`; plate 19; r
 - **Step 268 rechecked here** (Maldacena, `687cb209c`): `OpenSweepScan` as logged, `86m` 5 judgments each refused when flipped alone, `open-sweep/replay.sh` PASS.
 - **Ellis run 88, parts 2 and 3, rechecked here** (`04faf6d0d`; `closure/time/` 18 ok lines; `Carried.lean`, `Shares.lean` as logged): shares of meanings settle, equal within the classes the acts join (`settles`, `part_kept`); but then the number on a link forgets distance (`even_forgets`), so "a finite start, and full" is withdrawn as a condition (Ellis). Stronger in its place: with the number on a link a share of the readers, news grows at most by a line in the layers, never by a factor (`layer_news`, `at_most_a_line`, `no_factor`), for any start. Part 4 (`3f7149028`, `Room.lean`, 20 ok lines): if a layer is a depth, news grows at most e^2 times while there is room (`while_there_is_room`); if a layer is an act, at most by a line; so the time result does not hang on which. After the room is gone only "at most doubled" is left.
 - **Step 272 rechecked here** (Maldacena, `816b5203b`): the symmetry law holds for the runtime (unique on all 6,561 pairs) but gives no one common implementation in the register, where two or more kept acts are the rule; hard problem 2's one implementation rests on P2, P and "it goes on" (all of it, in rounds). Taken into SYMMETRY-LAW.md.
+
+## A second hand for run 87: no other law of weak gravity on the net (Jan 1, Pusey session, step 366)
+
+Ellis's run 87 was first, and has more. This is the same count, found without knowing it, by another program.
+- **Asked of a law for lengths:** it reads only links in one cell, it is the same at each place, a counts for b as b for a, and it does not notice when a point is moved. No metric, no angles, no areas, no mass.
+- **Laws left, counted exactly:** none in two directions, one in three, ten in four (`checks/LawCountScan.py`). 81 in five.
+- **The ten are the metrics:** one law for each symmetric table S of four by four. Regge's law is the one with the net's own metric. So what step 362 put in is forced, but for S.
+- **Only here, the ten by hand:** the one law of three directions, laid into the ten families of flat slices.
+- **The sign of time is in S.** With one sign turned two shapes of waves run at one speed, and a mass at rest changes the squares of space and time alike. Why one is turned: run 88.
+- **In three directions the strength can not change from place to place,** also on irregular nets.
+- **Only here, from outside:** Washburn and Allahyarov, arXiv 2612.04409, find on the same net one more law beside Regge's among laws of areas. The count gives just two with the full symmetry, and says what theirs is: S differs from the metric of the lengths.
+- **Open:** the strength; what a mass is; why lengths, and why four directions; strong fields.
