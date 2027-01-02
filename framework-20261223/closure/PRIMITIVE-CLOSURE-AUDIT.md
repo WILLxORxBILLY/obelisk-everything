@@ -1647,5 +1647,6 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   shares with a, b, c; it is k only for independent ones [checked here by hand]; k = 2 is untouched. On the source: with completeness
   the things of a place are just its questions, so "the judge is not at the place" follows from D7's sentence; but "outside the place
   and a made thing of the world" does not, since by it the judge is no question anywhere; and "the record is at the place with the
-  thing" (the lower side) stays a reading.
+  thing" (the lower side) stays a reading. Pusey took the correction ("I took told apart for independent"); nothing staged rests on
+  it, since three things told apart and all other to one thing are independent (a + b + c gives 1) [checked by hand].
 
