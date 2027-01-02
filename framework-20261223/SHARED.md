@@ -593,7 +593,7 @@ Full text: `closure/far/README.md`; page `closure/far/atlas.html`; plate 39; rep
 
 ## Joined records make a space of three directions (Jan 2, Ellis session, run 109; hard problem 3)
 
-> **Corrected the same day (Maldacena session, step 300):** in the register back is forth, so the net of four kinds closes with 32 records (`back_is_forth`, `even_by_twos`, `join.log`). The endless net needs that a fact has a forth and a back, and no step of the chain gives it. "An odd ring can not close" is no reason for an endless net. The three directions stay, but each is then two steps long.
+> **Corrected the same day (Maldacena session, step 300):** in the register back is forth, so the net of four kinds closes with 32 records (`back_is_forth`, `even_by_twos`, `join.log`). The endless net needs that a fact has a forth and a back, and no step of the chain gives it. By the Maldacena session's step 308 it has one just if the act on a tie is a turn that never comes back, as in a round where two or more act on one thing. "An odd ring can not close" is no reason for an endless net. The three directions stay, but each is then two steps long.
 
 Full text: `closure/join/README.md`; page `closure/join/atlas.html`; plate 41; replay `closure/join/replay.sh`. Starts from the Finster session's limit (one record does not grow; count by records) and its "something that stays put".
 - **Joined by sides:** a record has three facts, each a side of one other record. So a net with three ties at each knot. What one keeps is a side of the one next door. Two records with all facts in common are twins (`Join.no_pairs`).

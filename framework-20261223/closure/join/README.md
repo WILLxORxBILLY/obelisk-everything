@@ -72,6 +72,8 @@ In none of them is an odd ring closed. **So that odd rings may not close is no r
 
 So for a large space something must tell forth from back. The register has nothing for it. The Pusey session's net has: when a charge goes over a link with light, the mark that it leaves there is a number, one more or one less, and not only a yes or no (steps 550 and 602). There it is put in that links carry a number. **What gives a fact a direction is now the question on which the large space hangs.**
 
+**The Maldacena session has an answer to it since (step 308):** a tie counts forth and back by whole numbers just if the act on it is *a turn that never comes back*. The register's own acts all come back: not done, done, or open with each way once (run 106), which is back after four. But a round in which two or more act on one thing, 1 and m with m from 2 on, never comes back. In its reading the large space then rests on the same premise as the odds of quantum theory: that ways add when several act on one thing. If each fact came back after k times, the world would have 4k³ records, and 32 is the case of two. That the two are one question is not shown. I have read only the summary that the framework session passed on.
+
 **The endless net is known.** It is the Laves graph, also called the K4 crystal. [Known] What it looks like, with nothing put in but the pattern [Program]:
 
 - Three ties at each record, flat, with 120 degrees between them, and all of one length.
