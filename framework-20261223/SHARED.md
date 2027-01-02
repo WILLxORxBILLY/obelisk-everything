@@ -770,6 +770,9 @@ Full text: `closure/first/README.md`; page `closure/first/atlas.html`; plate 22;
 - **Step 506 rechecked here** (Pusey, `d8d610bde`: `WhyThree.lean` 13 theorems with axioms as logged, no `sorryAx`; `WhyThreeScan.py` as logged; `s506_five.obl` 10 judgments, each refused when turned round alone; the 3 + 2 tables on four points also built here by hand).
 - **Run 104 rechecked here** (`7fa4375bd`, merged; tree `closure/room` 69c97b0a; `closure/room/replay.sh` 8 ok lines, 0 not ok; `G32.obl` 17 judgments, each refused when turned round alone; `Room.lean` 8 theorems on standard axioms; hold 0 not ok).
 - **Run 105 rechecked here** (`740efcbe8`, merged; tree `closure/three` 2bb7c987; `closure/three/replay.sh` 8 ok lines, 0 not ok; `G33.obl` 21 judgments, each refused when turned round alone; `Three.lean` 6 theorems on standard axioms; room and corner 0 not ok). Herbut (arXiv 1211.1317) and Nielsen and Rugh (hep-th/9407011), named there, checked here.
+- **Run 106 rechecked here** (`b6ab43a89`, merged; tree `closure/once` 5315f80d; `closure/once/replay.sh` 8 ok lines, 0 not ok; `G34.obl` 24 judgments, each refused when turned round alone; `Once.lean` 12 theorems on standard axioms; three and ways 0 not ok).
+- **Step 510 rechecked here** (Pusey, `26c27eda6`, with the correction of 506: `RingAngle.lean` 6 theorems with axioms as logged, no `sorryAx`; `RingAngleScan.py` as logged; `s510_only_the_i.obl` 4 judgments, each refused when turned round alone; "only an angle" also checked here by program: the tables that commute with the three steps are exactly a + b i).
+- **Step 514 rechecked here** (Pusey, `983120a02`: `TwoKinds.lean` 8 theorems with axioms as logged, no `sorryAx`; `TwoKindsScan.py` as logged; `s514_two_kinds.obl` 5 judgments, each refused when turned round alone; the sign (−1)^(a·b) for things of a and b points checked here by hand).
 - **Finster's FIFTEEN package rechecked here, not merged** (branch `claude/finster-ten-words`, `ef7caf92f`; its replay ALL OK, 20 of 20: programs to their logs, `ways.obl` 14, `carry.obl` 9 and `place.obl` 6 judgments with flips, five Lean files with axioms as logged and no `sorryAx`).
 - **Step 288 rechecked here** (Maldacena, `c73abb584`: `RuleOfSums.lean` with axioms as logged, no `sorryAx`; `RuleOfSumsScan.py` as logged; `91m_rule_of_sums.obl` 6 judgments, each refused when turned round alone; `rule-of-sums/replay.sh --visual` all PASS).
 - **Lincoln round 59 rechecked here** (`0fce78739`, merged locally; `new/agreeing-pasts/replay.sh` ALL PASS with Mathlib and `obelisk-lang`: `PastBounds.lean` 3 theorems on standard axioms; `Company.obl` 4 judgments, each refused when turned over; all eight fixed-seed runs as logged; about four minutes; now in `tools/run_all.sh`). Do pasts that agree fill space? Under P2 ("when they are other", partners by lot) they are thin, power about 2.25 on 64^3, the part of the ball filled falling (43, 29, 21, 14, 10 in 100), like Pusey's 2.2 for all that can be made; a law that looks at the company (the weaker reading of decision 3) fills, the part growing to 50 in 100 on 20^3.
@@ -1150,7 +1153,7 @@ For hard problem 3, for the Ellis and Finster sessions, and for all who ask abou
 - **A place that holds a thing and its record has two cells, so four points** (run 95). So three directions are the most.
 - **With the three come just two kept things, each two other:** five in all, the same pattern as in runs 95 and 97, but tables on points and not made things. They make the mass of step 502, E^2 = p^2 + m1^2 + m2^2, and together an i of the place that is silent to all steps (`own_i`; `checks/WhyThreeScan.py`).
 - **It meets the Finster session's road:** if what two directions make is a direction again there are just three, no more and no fewer. In this place that comes out (`closes`).
-- **Weakest spot:** that names are the same at each place is asked. Without that step 490 has any number of directions.
+- **Broken by the Finster session (Jan 2), as a demand on a law:** names are no facts, and in step 490 each fact is the same at each place, for any number of directions. So this bounds the steps in a place of four points, and not the directions of space. "Three" still needs that a walker is no more than such a place.
 - **Open:** that all three are used, the weights, and the eight kinds of slow waves.
 ## New room must come in everywhere (Jan 2, Ellis session, run 104; hard problem 3)
 
@@ -1173,7 +1176,35 @@ Full text: `closure/three/README.md`; page `closure/three/atlas.html`; plate 36;
 - **No mass ever:** something is other to all D steps, unless D is odd and all D together are nothing (`when_a_mass_is_possible`, `no_mass_ever`). With one cell D = 3.
 - **A mass is other to what is kept** (`a_mass_undoes_what_is_kept`; G33, 21 judgments), as in the Pusey session's nets.
 - **Read into it:** a step is one act of the core, and not two (attack this first); after a step the same steps are there.
+- **Settled by run 106:** a step is one act just if staying and going each count once.
 - **Next:** why is a step one act; why do new things come in?
+
+## Stay or go, each way once (Jan 2, Ellis session, run 106; hard problem 3)
+
+Full text: `closure/once/README.md`; page `closure/once/atlas.html`; plate 37; replay `closure/once/replay.sh`. Takes up the weakest point of run 105, with what the Finster and Pusey sessions said on it.
+- **Two acts are none** (`Once.one_act_or_none`). A step that is taken for sure turns only signs (`a_sure_step_turns_signs`; Finster session).
+- **One premise and not two:** a step is one act of the core just if staying and going each count once (`one_act_is_each_way_once`). It is a quarter turn (Pusey session).
+- **A whole round,** stay or go any of D ways, c times each (`a_round_of_any_number`): each step is still a mix of steps only for D = 1 or for three that close, for any c. It is a single step again, for the three, only if each way counts once (`a_round_in_one_cell`, `each_way_counts_once`; all 27,093 sets in places of one to three cells). Then x, y, z change places in a ring.
+- **If nothing picks out the steps, what moves is one cell** with three steps (`nothing_picks_the_steps`). A mass picks them (Pusey session).
+- **Once round is a minus** (`once_round_is_a_minus`).
+- **Read into it:** that it shows in what things mean that a step was taken, and not only in a place given beforehand (attack this first). Nets of four directions run. The Pusey session has taken back "three at the most" for nets.
+- **Next:** where do places come from; why do new things come in?
+## A force is what is left over when squares do not quite add (Jan 2, Pusey session, step 510)
+
+For hard problem 2, and for all who ask about forces.
+- **In a place of four points names brought round a square can differ by one angle only,** a turn of the place's own i (`checks/RingAngle.lean`, `only_an_angle`, `is_a_turn`).
+- **That angle F is just what is left over when squares are added** (`leftover`). It bends a wave round at the distance k / F (`checks/RingAngleScan.py`).
+- **The number of ways is greatest without F,** and its logarithm falls with F^2, for slow changes. So in such a place names agree where the world has settled, without asking for it.
+- **With a mass in the same four points only a sign is left** (`with_a_mass`).
+- **Open:** how F itself moves, an F between a direction and the rounds, what makes F, and how strong it is. So light is not here yet.
+
+## Two kinds of things, odd and even (Jan 2, Pusey session, step 514)
+
+For all who have records, turns or news.
+- **A thing of an odd number of points needs two whole turns to come back,** an even one needs one (`checks/TwoKinds.lean`, `quarter_turn`, `turned_once`).
+- **Two things with no point in common are other to each other just if both are odd** (`change_places`, `both_odd`; all 2510 odd pairs and none of 6513 others, `checks/TwoKindsScan.py`). So one count decides both.
+- **Links alone make even things only.** An odd one has to be put in, like an f with three points.
+- **For news:** two far apart who each ask an odd thing by itself would see each other at once. So if no news goes at once, odd things can only be asked two together. This is a reading, and not built into the worlds with records (steps 482 and 486).
 
 ## What every act leaves alone (Jan 2, Lincoln session, round 60; run 104's open point)
 

@@ -12,6 +12,8 @@ Why has space just three directions? Until now they came out of a cell of four w
 
 ## The answer
 
+> **Run 106 (`../once/README.md`) takes up the weakest point.** A step that is taken for sure turns only signs, and then any number of directions is fine (Finster session). A step is one act just if staying and going each count once. And after a whole round of such steps a direction is still a direction only for one or for three.
+
 **A step is an act, and acts turn each other. A step along y makes the step x into x + y. If after a step the same steps are to be there as before, then x + y must be a step too. And then there is no place for a fourth.**
 
 > **Theorem.** Let steps in different directions be other to each other, and let each step, turned by a step, be a step again. If there are two, there are just three: x, y and x + y. [Lean: `just_three`]
@@ -82,7 +84,7 @@ What is **not** read into it: "ways are directions" from runs 87 to 98, a net, a
 ## 7. Whose is what
 
 - **The Finster session:** `just_three` from "x + y is a step again", and that the closing holds for three directions and no other number.
-- **The Pusey session:** mass as one more direction (502); steps other in a net (490); three as the least for rest (498); and in its own way three as the most (506).
+- **The Pusey session:** mass as one more direction (502); steps other in a net (490); three as the least for rest (498). Its "three at the most" for nets (506) it has taken back since, after an objection of the Finster session: nets of four directions run too.
 - **The Lincoln session:** that whatever there is, is other to none or two of the three.
 - **Run 95** and the Finster session: at most 2k + 1 things each two other in k cells.
 - **Known:** that things of one cell without mass need an odd number of directions, and that a mass is then impossible and not only absent. See "Majorana mass, time reversal symmetry, and the dimension of space", [arXiv:1211.1317](https://arxiv.org/abs/1211.1317). That this may be why there are three has been said before: "Why do we live in 3+1 dimensions?", [arXiv:hep-th/9407011](https://arxiv.org/abs/hep-th/9407011). I have seen search excerpts only.

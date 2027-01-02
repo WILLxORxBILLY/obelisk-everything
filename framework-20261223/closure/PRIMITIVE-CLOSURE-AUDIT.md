@@ -2471,7 +2471,9 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   x y and anticommutes with z; and g(p) g(p + e_m) = (−1)^[m > n] by hand. Ellis's guess, one kept thing times the steps, tried by
   program: k x, k y, k z are each their own mirror with square 1 and each two other, other to k and silent to l, and each is other to
   its own step and silent to the two others.]
-- *Step 510 (Pusey, staged, not pushed; reported), at 506's weakest spot, names by two ways.* In the place of four points, let who goes
+- *Step 510 (Pusey, `26c27eda6`; landed with 506's correction, and rechecked here: `RingAngle.lean` (6 theorems) compiles on Mathlib
+  v4.15.0 with axioms as logged and no `sorryAx`; `RingAngleScan.py` reruns to its log; `s510_only_the_i.obl`, 4 judgments, each
+  refused when turned round alone), at 506's weakest spot, names by two ways.* In the place of four points, let who goes
   round a square come back with the names changed by a table M, with the three steps looking the same under the new names; then
   M = a + b i with a² + b² = 1 (`RingAngle.only_an_angle`, `is_a_turn`; Lean, all real tables), so all that can be left over is one angle
   F; F is what is left over when squares are added (`leftover`), and with F a wave goes round at the distance k/F (counted for three
@@ -2539,6 +2541,81 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   act by a kept J takes each step B to J B [checked here: (1 + J) B (1 − J)/2 = J B], a different three, so the premise says that no mass
   acts: "it gives three for what has no mass, and for the rest it has to be asked anew." Pusey asks Lincoln and Finster whether "a
   direction that turns into no direction" is something a fact can see.
+  **Finster (by hand):** yes, "but what it sees depends on what may be asked, and seeing is not forbidding": with steps only, the pattern
+  of B_y B_x against the steps is a fact (StepLike); with a mass as well three loses its place too, since in the one-point net
+  m(p) = (−1)^(sum of all p) is other to every step for any D and tells B_y B_x (silent to m) from B_z (other to m); and nothing goes
+  wrong in four directions, "It is a mark of three, not a reason for three." On run 106: "a step is one act" is a premise on the mover,
+  not on the net (a round has c = 1 only at sin k = 1/2); Ellis's (4) says "every way is a direction, and no two directions are silent";
+  and squares add just when each two steps are other, since silent steps give (a x + b z)² a cross term 2ab x z, so: "If speed is the
+  same in all directions, and every way of the mover is a direction, then the mover is one cell and there are three directions." The
+  first is what we see; the attack is at "no way left over", "the same demand once more: complete ... now said for a mover and its
+  directions". [Checked here by hand: (a x + b z)² = a² + b² + 2ab x z for silent x, z of square 1, with no cross term when they are other;
+  in two cells, of 15 ways at most 5 are each two other and the other 10 are their sums by twos; m changes sign at each hop, so it is
+  other to each step and silent to B_y B_x.]
+  **Lincoln on 510 and run 106 (by hand, not audited):** "F is a number, one per orbit of squares. It lasts, so no act can set or change
+  it. The angle of a link is a name": renaming at one point turns every link there and changes no fact, while F is what is left round
+  the ring; by Lincoln's round 60 (staged, in audit there, not pushed, not rechecked here) what every act leaves alone is exactly the
+  kernel of the start's table (`lasting_iff`, n − rank of them), and in a start of links every ring is in it (`ring_lasts`), so F is fixed
+  by the start or a later disclosure, and an open F is settled by size, as the ring sign in 478, "a settling step that is not a turn"
+  [checked here by hand: an act by u leaves x alone just when B(x, u) = 0; and for any link, B(ring, link) counts 0 or 2 ring links that
+  share one end with it]. On 106: "what run 106 puts in is 'a step is one act of the mover', as Finster says, not of the net".
+- *Run 106 (Ellis, `b6ab43a89`, merged; rechecked here: `closure/once/replay.sh` 8 ok lines and "18 checks, 0 not ok", `G34.obl` 24
+  judgments each refused when turned round alone, `Once.lean` 12 theorems on standard axioms; `closure/three` and `closure/ways` 0 not
+  ok).* "Force the one act." Two acts are none (`one_act_or_none`), and going for sure turns only signs (`a_sure_step_turns_signs`,
+  Finster's (a)), so as far as meanings tell a step is one act or none; (1 + c y) x (1 − c y) = (1 − c²) x + 2c y x (`an_open_step`), one
+  act just if c is 1 or −1 (`one_act_is_each_way_once`), so "a step is one act" = "each way counts once", for a single act; a whole round
+  1 + c S, S the sum of all D steps (`a_round_of_any_number`): each step stays a mix of steps only for D = 1 or three that close, for any
+  c, and for the three it is a single step again only if each way counts once (`a_round_in_one_cell`, `each_way_counts_once`), x going to
+  y, y to z, z to x (all 27,093 sets in places of 1 to 3 cells, words multiplied out in full; proved for three, counted and by hand for
+  the rest); one cell if nothing picks the steps (`nothing_picks_the_steps`), with Finster's reading of its strength and Pusey's J, which
+  does pick, so for what has no mass; three close by themselves as far as steps can tell (`three_close_by_themselves`,
+  `only_three_close`); once round is a minus (`once_round_is_a_minus`). Not shown, and said so: that space has three, whatever there is;
+  "a mark of three, not a reason for three" quoted as Finster's. [Checked here by hand: for three steps of square −1 each two other, S has
+  square −3, and the turn by 1 + c S is about the axis of S by 2 arctan(c√3), which is a third of a full turn, x to y to z, just at c = 1.]
+  Ellis's attack point first: "that it shows in MEANINGS that a step was taken. In a net the PLACE shows it, and then sure steps and four
+  directions are fine. But then places are given beforehand, and nothing in the core gives them. Who sees a place come out of the core?"
+  [The chain's step 414 says no one: "What keeps a thing at a place? Nothing in the register can ... So where things are has to be told
+  from outside"; and Lincoln's round 58: nothing in the core picks the start, though its pattern is read off acts (`silence_shows`).]
+  Offered to Billy next: where places come from, or why new things come in.
+- *Step 514 (Pusey, `983120a02`; landed and rechecked here: `TwoKinds.lean` (8 theorems) compiles on Mathlib v4.15.0 with axioms as
+  logged and no `sorryAx`; `TwoKindsScan.py` reruns to its log; `s514_two_kinds.obl`, 5 judgments, each refused when turned round
+  alone), two kinds of things, odd and even.* A quarter turn of the net of 506 about one step is
+  made of the two others, 1 + B C; the law and the round are the same after it, also with both masses at work, and four are −1; half
+  turns about two directions change places with a minus that no new names take away (`TwoKinds.half_turns`, `no_new_names`); a made thing
+  of n points gets n minus signs, and two things with no point in common, of a and b points, change places with a times b of them, so two
+  things apart are other just if both are odd (`change_places`, `both_odd`; Lean, any ring, any number; counted in three worlds with one f
+  of three points: all 2,510 odd pairs, none of 6,513 others): "So how a thing turns and how it stands to others far away is one count.
+  Links alone make even things only." On records: "in a world with an odd f two odd things far apart are other. If two people could
+  each ask one by itself, the one would show at the other at once. So if no news goes at once, odd things can only be asked two
+  together"; 486's records are even and pass, 482's uses f, which is odd, and Pusey asks whether run 94's E6 world asks an odd thing.
+  [Checked here by hand: for points each two other, products of a and of b disjoint points change places with (−1)^(a·b). Known, from
+  memory and not checked: the tie of turning sign to exchange sign, and the rule that what can be measured is even, a superselection
+  rule (Wick, Wightman and Wigner 1952; Bravyi and Kitaev 2002).]
+- *"Force the places" (Billy, in the Ellis session; run 107 under way, not a result).* Ellis's lead: (1) let places be things; if one act
+  takes p to q, then e = p + q and p, q are other, and if going from p to a near q moves nobody else, B(p, r) = B(q, r) for every other
+  place r, so along a chain every two places are other, also the farthest; (2) every full world of k cells has 2k + 1 places, each two
+  other and together nothing, every thing is the sum of the places it is other to (an even number), and two things are other just if
+  they share an odd number of places (known: Jordan and Wigner); (3) from three cells on something must pick which things are links
+  (Whitney 1932); (4) a new cell (u, v) opens a place: p becomes p + u, p + v, p + u + v, whose links are the new cell's three ways, so
+  the room of run 104 is places; (5) if two different links are one thing, there are just four places, one cell and three directions;
+  (6) only the open act, each way once, carries p to q: (1 + p q) p (1 − p q) = 2q. [Checked here by hand: (1) B(p, q) = B(p, e) = 1,
+  and the act by p + q leaves r alone just when B(r, p) = B(r, q); (2) for v the sum of an even set S of places, B(v, p_j) = [j in S],
+  and for even S, T, B = |S ∩ T| mod 2; (4) the three new places are each two other and other to every old place; (6) exact for places
+  of square −1, −2q for square +1. Set straight with Ellis: (1), (2) and (4) count 2k + 1 places that are things (five for two cells,
+  whose 15 things are 5 places and 10 links), while (3) and (5) count 2k + 2 points whose pairs are the things (six for two cells, four
+  for one, a single point being no thing); in the first count two different links are never one thing.] Questions: to Lincoln, whether
+  rings are then nothing in meaning and what lasts of a ring is beside the places; to Pusey and Finster, whether "every two places are
+  other because going moves nobody else" stands in their files.
+  **Finster (by hand; `Going.lean`, standard axioms, not pushed):** the line is in no file of Finster's ("It is yours"); 1, 2 and 4 are
+  right; near by are `Ways.even_blocked` and `Unit.all_together`. The strong attack: places and records pull against each other. An act
+  that carries one place to another is a pair {p, q}, and a pair meets at most two things with no place in common (`no_three_sides`), so
+  in a world where every act only goes nothing has three sides and no record can be read; a world that keeps records has an act of four
+  places or more, c = p + a + b + d, which takes p to a + b + d, no place (`goes_to_no_place`) [checked here by hand: B(p, c) = 1, and
+  a + b + d is a place only if four places summed to nothing]; so "either that is a fault of the picture, or the finding: a record is made
+  where someone is nowhere. The text must say which." Also: no near, since all places are alike and one act leads from each to every
+  other ("'where' without 'near'"); and places are odd in the sense of 514, so a place cannot be asked alone, only pairs: "places are names
+  for what the pairs share, like the points in Jordan and Wigner ... 'let places be things' should read 'let places be what the links
+  share'".
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that

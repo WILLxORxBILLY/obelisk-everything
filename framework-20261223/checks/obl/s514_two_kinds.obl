@@ -1,0 +1,21 @@
+# Step 514. The least world of links with a record: a row of five links, a is 0-1, b is 1-2, c is 2-3, d is 3-4, e is 4-5, and f at the border of the points 0, 2, 4. A link is two points, an even thing. f is three, an odd one.
+model Row {
+  port [a, b, c, d, e, f]
+  compare = [[0, 1, 0, 0, 0, 1], [1, 0, 1, 0, 0, 1], [0, 1, 0, 1, 0, 1], [0, 0, 1, 0, 1, 1], [0, 0, 0, 1, 0, 1], [1, 1, 1, 1, 1, 0]]
+}
+# three pairs of odd things. In each the two have no point in common: 0 2 4 and 1 3 5; 0 1 2 and 3 4 5; 0 1 4 and 2 3 5. They are other to each other all the same
+read odd = [compare(f, turn(e, turn(c, turn(f, a)))), compare(turn(f, turn(d, turn(c, b))), turn(c, turn(f, turn(e, turn(d, turn(c, turn(b, a))))))), compare(turn(f, b), turn(e, turn(f, turn(c, turn(b, a)))))]
+read yes = [1, 1, 1]
+prove force(odd, 1, yes, 1)
+prove force(yes, 1, odd, 1)
+# even ones that have no point in common are silent: 0 1 and 2 3; 1 3 and 0 5; 0 2 and 3 5
+read even = [compare(a, c), compare(turn(c, b), turn(e, turn(d, turn(c, turn(b, a))))), compare(turn(b, a), turn(e, d))]
+read no = [0, 0, 0]
+prove force(no, 0, even, 0)
+# an odd one and an even one that have no point in common are silent: 0 2 4 and 1 3; 0 1 2 and 3 4; 2 3 5 and 0 4
+read mixed = [compare(f, turn(c, b)), compare(turn(f, turn(d, turn(c, b))), d), compare(turn(e, turn(f, turn(c, turn(b, a)))), turn(d, turn(c, turn(b, a))))]
+prove force(no, 0, mixed, 0)
+# and two odd ones that share one point are silent: 0 2 4 and 0 1 3
+read share = [compare(f, turn(d, turn(f, b)))]
+read none = [0]
+prove force(none, 0, share, 0)
