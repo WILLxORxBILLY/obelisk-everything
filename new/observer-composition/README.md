@@ -1,3 +1,7 @@
+# Can the comparison itself be its receipt?
+
+[49 · The comparison is the write](REPORT-49.md) · [Interactive lab](elementary/index.html) · [Five plates](elementary/evidence/plates.pdf) · [Lean, native and resource ledger](elementary/ATLAS.md) · [Releases](releases/README.md)
+
 # Can the encounter itself supply the reference?
 
 [48 · When an encounter supplies its own reference](REPORT-48.md) · [Two encounters and the signed return](attachment/index.html) · [Plates](attachment/evidence/plates.pdf) · [Proof supplement](attachment/Bootstrap.md) · [Source and replay](attachment/ATLAS.md) · [Releases](releases/README.md)
