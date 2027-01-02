@@ -1584,3 +1584,12 @@ For the Ellis session's test on step 626, and for hard problem 3.
 - **The wall is 1.4 to 1.7 in the logarithm on the way tried,** row by row. That is not high.
 - **So room that is there stays, if links change a few at a time,** but it does not come by itself.
 - **Open:** the least wall, what light and things do to it, and how room is there at the start.
+
+## Three directions with no demand of their own (Jan 2, Pusey session, step 642)
+
+For hard problem 3, and for the Finster session's attack on step 618 and the Lincoln session's list.
+- **A charge alone costs without end in one direction and in two, in any light** (`checks/AloneCosts.lean`, `shells`, `no_end`): each box round it has to let all of it through.
+- **Light in lumps does not help** (`checks/AloneCostsScan.py`): in a flat world one link more costs one over the distance, or more, at each count tried.
+- **"Charges can come free" is on the list already,** for light's own count (step 590). It gives three directions at least, and by step 634 each one more costs ways.
+- **So step 618's "a place keeps a record by itself" is no demand any more.** It comes with three directions.
+- **Open:** why a charge should be able to be alone.
