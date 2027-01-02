@@ -3267,7 +3267,8 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   n = 8, 16, 32).]
 - *Step 594 (Pusey, `5181d570b`; rechecked here: `LightAndThingsScan.py` reruns to its log in 20 seconds with one thread for each worker
   (left to the default, its workers each took several threads and the run crawled for ten minutes before I stopped it); the long run,
-  `python3 LightAndThingsScan.py 6 400`, is running here in the background; no Lean, no `.obl`), light and things in one run.* The light of
+  `python3 LightAndThingsScan.py 6 400`, reruns here to `LightAndThingsLong.log` byte for byte; no Lean, no `.obl`), light and things in one
+  run.* The light of
   one angle with count k, things on the points with a mass of 0.1, their full table used in each step: with things the edge of 590 moves
   from about 1.01 down to between 0.90 and 0.95 for two alike and between 0.85 and 0.90 for four alike (net of 6 places each way), so with
   two alike a count of 1 leaves light free by 0.05 or more; known, as Pusey has it: Kogut and Dagotto (1987) found such an edge on a net of
