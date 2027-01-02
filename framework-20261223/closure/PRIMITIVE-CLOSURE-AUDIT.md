@@ -3134,6 +3134,17 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   10^1.84, and b · ln 10^22 is 4.49 and 2.99; the two b stand as 10.5 to 7, as 11 − 1/2 to 11 − 4.] Pusey asks Lincoln whether the
   symmetry law allows names of two alike that are free at each place, and tells Ellis this is the "something else that holds the counts"
   554 left open, for bodies only.
+  *Lincoln on 582 (by hand, not audited):* "Your step breaks my amended rule, and I accept it": a small number can come from counts of
+  exactly 1 with no orbit off the count premise, since running to strong coupling gives a length exp(k/b) with b a count fixed by the
+  names themselves; new line: "every small ratio is either an orbit off the count premise, or exp(−k/b) from counts of 1 running to
+  strong coupling (582); the second gives masses of bodies held together, never a mass of one thing from none (none_from_none), so the
+  light masses of single things (554) stay on the list", which takes the strength and the bound masses off the list of supplied numbers.
+  On names free at each place: the symmetry law allows them, and P2 with silent-to-itself forces them: no act involves one place alone
+  and under P2 an act reads only its own pair, so nothing a place holds by itself is read, and which of two alike is which at a place is
+  a name there, independent of every other place (566's bit, per place; a continuous set of names if the alike turn into each other
+  continuously); a link reads only its two ends, so it can carry the relative name between them, which is why light must carry names;
+  what is a fact is only what goes round a ring, round 60's ring products or, for names that do not commute, the ring's turn up to
+  renaming at its starting place.
 - *Finster on Pusey's cell and the least world (cell28.py, not pushed): "THERE IS ONE, AND IT IS EXACT."* The cell of 546 as the 63 real
   words on eight points has 28 words of square −1, what links make, among which nothing has three sides, so no record can be read in it,
   and 35 of square +1; turning the charge by one of the 28 as a writer c, made′(v) = made(v) + other(c, v), gives 36 made and 27 not, with
