@@ -6,6 +6,8 @@
 
 **Every prime size has the full staircase.** [The computer-assisted proof](passive/PRIMES.md) gives rank min(n+k(n−1), n(n+1)) through every order k. The order-(n+1) kernel is a line. The same slow comparison and [fast repair theorem](passive/REPAIR.md) give recovery by n+3 at every proper odd prime power. For every size the [uniform saturation bound](passive/MIRROR.md) is n+O(√n), so the ratio of the last order to n tends to one. The [odd-size prefix](passive/PREFIX.md) is maximal through at least n+1−ceil(2√n). General composite timing is open. See [even sizes](passive/EVEN.md), [cut factors](passive/CUTS.md) and [the earlier composite prefix](passive/RECOVERY.md).
 
+**Composite grids.** The [odd transfer calculation](passive/TRANSFER.md) reduces order n+1 to [η rows on η+1 columns](passive/CARRY.md). [Prime squares](passive/SQUARE.md) admit a further binary test using polynomial arithmetic of degree O(√n). It certifies the full formula at 169, 961 and 1369 rings. The [tower result](passive/TOWER.md) and [power-of-two result](passive/DYADIC.md) prove maximal growth through order n−1 at all powers of the primes up to 19. The exact composite timing question remains open.
+
 ## Earlier work with exchange
 
 **All-size recovery with the original pooled sensor.** If the arena allows choosing partner exchange, [one fixed strength outside a finite exceptional set](exchange/FIXED.md) recovers the whole state on every given strictly ascending host with mean faces. On rational rings, [one periodic two-strength schedule with explicit rational times](exchange/CYCLES.md) guarantees recovery within n²−n+2 cycles, using only boundary snapshots. The timing ratio depends on the host. This uses an added control.
@@ -53,7 +55,7 @@ For full replay install the Python dependencies, Chromium for Playwright, Lean 4
 sh replay.sh
 ```
 
-In a repository checkout instead use `sh replay.sh /absolute/path/to/obelisk-v6` from new/track-t. Inputs are checked against pinned hashes. The scripts regenerate the local outputs and create an isolated .runtime.* build directory. For an independent native run use `sh native.sh ../.. /path/to/new-build-dir` in the checkout. This compares all seven JSON receipts byte for byte. For ZIP export from the committed branch run `python3 bundle.py /absolute/path/to/obelisk-v6 /path/to/track-t.zip`. The archive includes REVISION and SHA256SUMS. Open passive/atlas.html, atlas.html and exchange/atlas.html locally with scripting enabled. GitHub's source viewer does not run the interface.
+In a repository checkout instead use `sh replay.sh /absolute/path/to/obelisk-v6` from new/track-t. Inputs are checked against pinned hashes. The scripts regenerate the local outputs and create an isolated .runtime.* build directory. For an independent native run use `sh native.sh ../.. /path/to/new-build-dir` in the checkout. This compares all eight JSON receipts byte for byte. For ZIP export from the committed branch run `python3 bundle.py /absolute/path/to/obelisk-v6 /path/to/track-t.zip`. The archive includes REVISION and SHA256SUMS. Open passive/atlas.html, atlas.html and exchange/atlas.html locally with scripting enabled. GitHub's source viewer does not run the interface.
 
 ### Verification record
 

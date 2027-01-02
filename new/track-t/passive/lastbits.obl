@@ -1,0 +1,18 @@
+model LastCompositeBits { case [s0,s1,s2,s3,s4,s5,s6,s7] }
+read through24 = [0,0,0,0,0,0,0,0]
+read a25 = [0,0,0,0,1,1,1,1]
+read b26 = [0,0,1,1,0,0,1,1]
+read c26 = [0,1,0,1,0,1,0,1]
+read identity = [0,1,2,3,4,5,6,7]
+read first = [0,0,0,0,1,1,1,1]
+prove covers([a25],first)
+refute covers([b26,c26],identity)
+read second = [0,0,1,1,0,0,1,1]
+refute covers([a25],second)
+refute covers([a25,c26],identity)
+read third = [0,1,0,1,0,1,0,1]
+refute covers([a25],third)
+refute covers([a25,b26],identity)
+refute covers([through24],first)
+prove covers([a25,b26,c26],identity)
+prove force([through24,a25],0,third,"free")

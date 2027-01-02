@@ -6,6 +6,13 @@
 
 **[Full staircase at every prime](PRIMES.md).** Rank equals min(n+k(n−1), n(n+1)) for all k. The order-(n+1) kernel is a line. For proper odd prime powers full recovery takes at most n+3. See [the fast comparison](REPAIR.md), [even grids](EVEN.md) and [slow cut factors](CUTS.md). For general composites the maximal staircase remains open. The [reflected polynomial test](PREFIX.md) proves maximal growth through at least n+1−ceil(2√n) for every odd size, and often further. The earlier bound n−(n/p−1)/2+1 still applies for odd composite n with smallest prime factor p. For every even n≥4 with odd part b the proof reaches n−max(2,(b−1)/2). See [the exact binary threshold](BINARY.md) and [the extra rational rung](RECOVERY.md). The [depth continuation theorem](MIRROR.md) gives full recovery by n+O(√n) for all n, improving the [older linear horizon](LINEAR.md). We also reduce the unsolved timing condition to an explicit small residual rank. No actual-grid counterexample was found. Numerical precision still matters, as shown in [the earlier conditioning report](../STABILITY.md).
 
+## Composite theorem guide
+
+* [TRANSFER](TRANSFER.md) computes the exact fast lattice codimension η through n−1 by a polynomial map on D bits, with [a smaller prime-square formula](SQUARE.md). A zero answer proves the whole staircase. This includes 13², 31² and 37².
+* [CARRY](CARRY.md) reduces the remaining odd test to η rows on η+1 columns. Its second construction lifts either parity using a path system of width n−1+Σs_i. The [exact certificates](carry.json) include 25, 39, 49, 64, 81 and 105. For the first three of these η is positive. They disprove the necessity of a unit high determinant. [The native comparison](lastbits.obl) separates three bits at n=25, with [nine satisfied judgments](lastbits.json).
+* [TOWER](TOWER.md) confines uncertain orders to a fixed-width interval at each fixed odd prime. [DYADIC](DYADIC.md) determines all binary fast gains at powers of two. Together they give maximal rational rank through at least n−1 on every power of each prime ≤19.
+* [Composite.lean](Composite.lean) checks five arithmetic components ([axiom list](composite-lean.txt)). The algebraic reductions and finite linear maps are external to Lean.
+
 ![Prime rank and excess orders](primes.png)
 
 [Print plate](primes.pdf) · [Interactive rank and eleven-ring fixture](atlas.html)
@@ -102,6 +109,11 @@ sha256sum --quiet -c SHA256SUMS
 python3 passive/test_unit.py
 python3 passive/test_wall.py
 python3 passive/prefix.py
+python3 passive/tower.py
+python3 passive/transfer.py
+python3 passive/dyadic.py
+python3 passive/carry.py
+python3 passive/lastbits.py
 python3 passive/residue.py
 python3 passive/recovery.py
 python3 passive/period.py
@@ -120,6 +132,7 @@ python3 passive/prime.py
 lean passive/Passive.lean
 lean passive/Loop.lean
 lean passive/Prime.lean
+lean passive/Composite.lean
 python3 passive/plate.py
 python3 passive/test_atlas.py
 sh native.sh . "$(mktemp -d "$PWD/.runtime.XXXXXXXX")"
