@@ -17,7 +17,7 @@ word apX2 = word("IIXI")
 word apZ2 = word("IIZI")
 word apX3 = word("IIIX")
 word apZ3 = word("IIIZ")
-# the axis words of the chart; every comparison between them is claimed: the fixture is the actual chart. Each axis
+# the axis words of the chart; every comparison between them is claimed, so the words have the chart's comparisons. Each axis
 # word is written with the phase that makes it square to -1 (odd), so a product squares as the declared charge says
 word ae0 = word("iXIII")
 prove force(zero, 0, [enact(enact(ae0, ae0), "sign")], 1)
@@ -315,7 +315,7 @@ word bpX1 = word("IXI")
 word bpZ1 = word("IZI")
 word bpX2 = word("IIX")
 word bpZ2 = word("IIZ")
-# the axis words of the chart; every comparison between them is claimed: the fixture is the actual chart. Each axis
+# the axis words of the chart; every comparison between them is claimed, so the words have the chart's comparisons. Each axis
 # word is written with the phase that makes it square to -1 (odd), so a product squares as the declared charge says
 word be0 = word("iXII")
 prove force(zero, 0, [enact(enact(be0, be0), "sign")], 1)
@@ -475,6 +475,18 @@ prove force(zero, 0, [enact(enact(bg10, bg10), "sign")], 0)
 prove force(zero, 0, [enact(enact(bt58, bt58), "sign")], 0)
 prove force(zero, 0, [enact(enact(bg48, bg48), "sign")], 0)
 prove force(zero, 0, [enact(enact(bg58, bg58), "sign")], 1)
+# R carried to rank six (as the ledger's K9 does; no source gives R there): with (39, 55) and with (23, 7) its table is
+# 1001, two ports, so no own turn gives a sign; these tables also pin the rank-six chart
+word bg3 = enact(be0, be1)
+word bg35 = enact(enact(be0, be1), be5)
+prove force(zero, 0, [enact(enact(enact(bg39, bg3), enact(enact(bg3, bg39), "inv")), "sign")], 1)
+prove force(zero, 0, [enact(enact(enact(bg39, bg35), enact(enact(bg35, bg39), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(b55, bg3), enact(enact(bg3, b55), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(b55, bg35), enact(enact(bg35, b55), "inv")), "sign")], 1)
+prove force(zero, 0, [enact(enact(enact(b23, bg3), enact(enact(bg3, b23), "inv")), "sign")], 1)
+prove force(zero, 0, [enact(enact(enact(b23, bg35), enact(enact(bg35, b23), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(b7b, bg3), enact(enact(bg3, b7b), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(b7b, bg35), enact(enact(bg35, b7b), "inv")), "sign")], 1)
 # ==== PairFold on the cube chart, which is J8: the receipts (1, 2) and (4, 8) ====
 prove force(zero, 0, [enact(enact(enact(ae0, apZ0), enact(enact(apZ0, ae0), "inv")), "sign")], 1)
 prove force(zero, 0, [enact(enact(enact(ae1, apX0), enact(enact(apX0, ae1), "inv")), "sign")], 1)

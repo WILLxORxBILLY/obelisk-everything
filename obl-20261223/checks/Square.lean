@@ -9,8 +9,8 @@
    - Report 20's constructed silent second pair (r, h) ((36, 96) at rank eight, (10, 48) at rank six; h = x + z, r the
      witness projected off (x, y)): table 0000 with the start (7, 39) (start_silent) and tables of rank one with the three
      later receipts (one_port), both by construction; the middle receipt, a step-35 meeting image of the start, reaches
-     1111 by one own turn of (r, h), 96 by 36 giving 68, 48 by 10 giving 58 (middle_1111). With real turns that route is
-     dead (RealTurns.lean retained_needs_i); it needs the phase i.
+     1111 by one own turn of (r, h), 96 by 36 giving 68, 48 by 10 giving 58 (middle_1111). With real turns the lift after
+     that turn is nilpotent (RealTurns.lean silent_pair_needs_i); the route needs the phase i.
    - The held pair R = (3, 35) of Report 58, an actual hit: tables of rank one with (39, 103) and (71, 7) (R_one_port); one own turn of R
      gives 1111 with each, but not the same turn: 3 by 35 gives (35, 32), line 3, with (39, 103); 35 by 3 gives (3, 32),
      line 35, with (71, 7); each line is silent to the other contact's line 64 (R_turns).

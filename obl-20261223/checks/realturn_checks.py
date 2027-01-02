@@ -2,21 +2,29 @@
 # contact/REALTURNS.md (DERIVATION step 37). Own code, exact. A real charge algebra is built for each signed structure: the
 # twisted group algebra over the grades of J8 (Origin Report 57), real coefficients, g_v g_w = (-1)^beta(v, w) g_(v+w), with
 # beta bilinear, beta(v, w) + beta(w, v) = B(v, w) and beta(v, v) = q(v). So g_v g_v = (-1)^q(v) and g_v g_w = (-1)^B g_w g_v.
-# A turn is a map that keeps products; the one used is conjugation by 1 + g. Every line below is listed here:
+# A real turn is a map that keeps products and fixes 1 and -1; the one used is conjugation by 1 + g. Revised again on
+# 2027-01-02 after a third review. Every line below is listed here:
 #  1 one instance, in the real 2 x 2 matrices: for h with h h = 1, (1 + h)(1 - h) = 0 (dead); for g with g g = -1,
 #    (1 + g)(1 - g) = 2, (1 + g) x (1 - g) = 2 g x for x other to g, and (g x)(g x) = x x (the general case: RealTurns.lean);
 #  2 the 256 refinements q_c of J8 obey q(x + a) = q(x) + q(a) + B(x, a) on every pair, for every c (the quadratic part is
 #    checked on all 65,536 pairs; the linear part on all 256 x 65,536); so on every hit an odd actor keeps the parity and an
 #    even one flips it;
-#  3 exactly 32 of the 256 make the square's actors 32, 64 and R's turning charge 35 odd; in each, R's third charge 3 is odd,
-#    (103, 39) and (7, 71) have equal parities; the start 7 is odd in 16 and even in 16; residents even makes 32 and 64 even;
-#    the declared charge is among the 32; at rank eight and at rank six, the square's actors odd make Report 20's h (96, 48)
-#    even, and (36, 68) or (10, 58) then has opposite parities in every structure where the turn by 36 or 10 is live;
-#  4 in the real algebra of each of the 32: the turn by 35 (R's own turn) moves 3 to a real multiple of g_32, and the turn by
-#    3 moves 35 there too; the turn by 32 moves 7 to 39 (the square's step); R's lift after either turn squares to -2
-#    (invertible); the receipt's lift (103, 39) squares to +2 or -2; each R lift anticommutes with its receipt's lift;
-#    Report 20's route, in every structure with 32 and 64 odd: the turn by 96 is dead ((1 + g)(1 - g) = 0), and wherever the
-#    turn by 36 is live, the lift of (36, turned 96) squares to 0 (nilpotent).
+#  3 64 of the 256 make the square's actors 32 and 64 odd; R's own turn (by 35) is live in 32 of them, and there R's third
+#    charge 3 is odd and (103, 39), (7, 71) have equal parities; the start 7 is odd in 16 of those 32 and even in 16; the
+#    declared charge is among them; R as given, (3, 35), has equal parities in all 64; in all 64, Report 20's h = 96 is even
+#    and (36, 68) has opposite parities; every pair of charges of the silent pair's plane {36, 96, 68} that has table 1111
+#    with a pair of charges of any receipt's plane has parents {36, 68}; Report 20's all-one choice (4, 64) has table 1111
+#    with the start and equal parities in 32 of the 64; at rank six, in all 16 structures with 32 and 16 odd, h = 48 is even
+#    and (10, 58) has opposite parities;
+#  4 the axis words separate every nonzero grade (so the centre of each real algebra is the real scalars); in the real
+#    algebra of each of the 32 where R's own turn is live: the turns by 35, 3, 32 fix every silent grade's word, move every
+#    other grade's word by one real unit, and keep products (checked on every grade, and on products of pairs of axis words);
+#    the turn by 35 moves 3 to a real multiple of g_32, and the turn by 3 moves 35 there too; the turn by 32 moves 7 to 39;
+#    R's lift after either turn squares to -2 (invertible); the receipt's lift squares to +2 or -2; each R lift anticommutes
+#    with its receipt's lift. Report 20's route, in all 64 structures with 32 and 64 odd: the turn by 96 is dead
+#    ((1 + g)(1 - g) = 0); wherever the turn by 36 is live (32 of the 64), it moves 96 to a real multiple of g_68 and fixes
+#    the silent words, and the lift of (36, turned 96) squares to 0 (nilpotent; the lift before the turn, (36, 96), is
+#    nilpotent too, since 96 and 68 are both even).
 import itertools
 from fractions import Fraction as Fr
 
@@ -52,17 +60,25 @@ ok2 &= all(lin(c, a ^ b) == lin(c, a) ^ lin(c, b) for c in range(256) for a in r
 print('2 every one of the 256 structures is a refinement of J8 on every pair: an odd actor keeps a hit\'s parity, an even one flips it:', ok2)
 
 C = range(256)
-turning = [c for c in C if q(c, 32) == q(c, 64) == q(c, 35) == 1]
-ok3 = len(turning) == 32 and 255 in turning
+real = [c for c in C if q(c, 32) and q(c, 64)]
+turning = [c for c in real if q(c, 35)]
+ok3 = len(real) == 64 and len(turning) == 32 and 255 in turning
 ok3 &= all(q(c, 3) == 1 and q(c, 103) == q(c, 39) and q(c, 7) == q(c, 71) for c in turning)
 ok3 &= sum(q(c, 7) for c in turning) == 16
-ok3 &= q(0, 32) == 0 and q(0, 64) == 0
-ok3 &= all(q(c, 96) == 0 for c in C if q(c, 32) and q(c, 64))
-live36 = [c for c in C if q(c, 32) and q(c, 64) and q(c, 36)]
-ok3 &= len(live36) == 32 and all(q(c, 36) != q(c, 68) for c in live36)
-live10 = [c for c in range(64) if q(c, 32, Q6) and q(c, 16, Q6) and q(c, 10, Q6)]
-ok3 &= len(live10) == 8 and all(q(c, 48, Q6) == 0 and q(c, 10, Q6) != q(c, 58, Q6) for c in live10)
-print('3 32 structures allow the needed turns; in each R\'s third charge 3 is odd and the receipts\' lifts have equal parities; the start is odd in 16, even in 16; Report 20\'s h is even and (36, 68), (10, 58) mixed wherever the turn is live:', ok3)
+ok3 &= all(q(c, 3) == q(c, 35) for c in real)
+ok3 &= all(q(c, 96) == 0 and q(c, 36) != q(c, 68) for c in real)
+SQ8 = [(7, 39), (39, 103), (103, 71), (71, 7)]
+def plane(a, b): return (a, b, a ^ b)
+found = set()
+for (p_, r_) in SQ8:
+    for a, b in itertools.permutations(plane(36, 96), 2):
+        for c_, d_ in itertools.permutations(plane(p_, r_), 2):
+            if (B(a, c_), B(a, d_), B(b, c_), B(b, d_)) == (1, 1, 1, 1): found.add(frozenset((a, b)))
+ok3 &= found == {frozenset((36, 68))}
+ok3 &= (B(4, 7), B(4, 39), B(64, 7), B(64, 39)) == (1, 1, 1, 1) and sum(q(c, 4) == q(c, 64) for c in real) == 32
+real6 = [c for c in range(64) if q(c, 32, Q6) and q(c, 16, Q6)]
+ok3 &= len(real6) == 16 and all(q(c, 48, Q6) == 0 and q(c, 10, Q6) != q(c, 58, Q6) for c in real6)
+print('3 of 64 structures with the square\'s actors odd, R\'s turn is live in 32 (there 3 odd, the receipts\' lifts equal); R as given equal in 64; the silent pair: h even, (36, 68) mixed in all 64, the only 1111 pair of its plane; the all-one choice (4, 64) equal in 32; rank six alike:', ok3)
 
 # 4: the real twisted group algebra of structure c
 def algebra(c):
@@ -87,13 +103,24 @@ def turn(mul, gv, xv):
     u, ui = add(ONE, gv), {k: t / 2 for k, t in add(ONE, gv, -1).items()}
     return mul(mul(u, xv), ui)
 def scal(A): return set(A) <= {0}
-ok4 = True
+def turn_ok(mul, c, g):
+    """the turn by g fixes every silent grade's word, moves the others by one real unit, and keeps products"""
+    ok = True
+    for v in range(256):
+        t = turn(mul, G(g), G(v))
+        ok &= (t == G(v)) if not B(g, v) else (set(t) == {v ^ g} and abs(t[v ^ g]) == 1)
+    for i in range(8):
+        for j in range(8):
+            u, w = G(1 << i), G(1 << j)
+            ok &= turn(mul, G(g), mul(u, w)) == mul(turn(mul, G(g), u), turn(mul, G(g), w))
+    return ok
+ok4 = all(any(B(v, 1 << i) for i in range(8)) for v in range(1, 256))
 for c in turning:
     mul = algebra(c)
     ok4 &= all(mul(G(v), G(v)) == G(0, -1 if q(c, v) else 1) for v in (32, 64, 35, 3, 103, 39, 7, 71))
-    t = turn(mul, G(35), G(3)); ok4 &= set(t) == {32} and abs(t[32]) == 1       # 3 turned by 35: a real multiple of g_32
-    t2 = turn(mul, G(3), G(35)); ok4 &= set(t2) == {32} and abs(t2[32]) == 1    # 35 turned by 3
-    ok4 &= set(turn(mul, G(32), G(7))) == {39}                                    # the square's step 7 -> 39 by 32
+    ok4 &= turn_ok(mul, c, 35) and turn_ok(mul, c, 3) and turn_ok(mul, c, 32)
+    t = turn(mul, G(35), G(3)); t2 = turn(mul, G(3), G(35))
+    ok4 &= set(t) == {32} and set(t2) == {32} and set(turn(mul, G(32), G(7))) == {39}
     U, V = add(G(35), t), add(G(103), G(39))
     VV = mul(V, V)
     ok4 &= mul(U, U) == G(0, -2) and scal(VV) and VV.get(0, 0) in (2, -2) and add(mul(U, V), mul(V, U)) == {}
@@ -101,11 +128,12 @@ for c in turning:
     VV2 = mul(V2, V2)
     ok4 &= mul(U2, U2) == G(0, -2) and scal(VV2) and VV2.get(0, 0) in (2, -2) and add(mul(U2, V2), mul(V2, U2)) == {}
 n36 = 0
-for c in [c for c in C if q(c, 32) and q(c, 64)]:
+for c in real:
     mul = algebra(c)
     ok4 &= mul(add(ONE, G(96)), add(ONE, G(96), -1)) == {}                        # the turn by 96 is dead
     if q(c, 36):
+        ok4 &= turn_ok(mul, c, 36)
         w = turn(mul, G(36), G(96)); ok4 &= set(w) == {68}
         W = add(G(36), w); ok4 &= mul(W, W) == {}; n36 += 1                       # the lift of (36, turned 96) is nilpotent
 ok4 &= n36 == 32
-print('4 in the real algebra of each of the 32: R\'s turns live, each R lift squares to -2, the receipt\'s to +2 or -2, they anticommute; Report 20\'s route: the turn by 96 dead, the lift after the turn by 36 nilpotent (32 of 32):', ok4)
+print('4 the axis words separate every grade; in each of the 32: the turns by 35, 3, 32 fix silent words and keep products, R\'s lifts square to -2, the receipts\' to +2 or -2, they anticommute; the silent pair: the turn by 96 dead, the lift after the turn by 36 nilpotent (32 of 64):', ok4)

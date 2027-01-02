@@ -2,8 +2,10 @@
 """Agent-written, 2027-01-01. Writes ../obl/56-Square.obl, the native replay of step 36 (contact/SQUARE.md): the actual
 fixtures in .obl's words. Own code, self-contained. Each chart (rank-eight J8 and rank-six J6 of Origin Report 57; J8 is
 also Blueprint 16's cube chart) is carried to words by a basis change that keeps the comparison (checks/square_checks.py,
-line 1). The program first claims every comparison of the chart's axis words, so the fixture is the actual chart, not a
-label; then it builds each receipt as a product of axis words, so every hit, turn and table is computed and claimed.
+line 1). The program first claims every comparison of the chart's axis words, so the words have the chart's comparisons
+(that the chart is Report 57's rests on the literal, which the emitter checks against the cube chart at rank eight, and
+against R's rank-six tables at rank six); then it builds each receipt as a product of axis words, so every hit, turn and table
+is computed and claimed.
 Run: python3 -I emit_square.py > ../obl/56-Square.obl"""
 import itertools
 
@@ -61,7 +63,7 @@ def chart(tag, J, n):
     for k in range(m):
         for c in 'XZ':
             nm = f'{tag}p{c}{k}'; lit(nm, (0, tuple(int(c == 'X' and t == k) for t in range(m)), tuple(int(c == 'Z' and t == k) for t in range(m)))); probes.append(nm)
-    say('# the axis words of the chart; every comparison between them is claimed: the fixture is the actual chart. Each axis')
+    say('# the axis words of the chart; every comparison between them is claimed, so the words have the chart\'s comparisons. Each axis')
     say('# word is written with the phase that makes it square to -1 (odd), so a product squares as the declared charge says')
     for i in range(n):
         x, z = phi(1 << i); w = (0, x, z)
@@ -178,6 +180,10 @@ for nm in (s10, 'bt58'): claim(f'enact(enact({nm}, {nm}), "sign")', 1 if mul(V[n
 expect((mul(V[s10], V[s10])[0], mul(V['bt58'], V['bt58'])[0]), (0, 0))
 for nm in (s10, s48, 'bg58'): claim(f'enact(enact({nm}, {nm}), "sign")', 1 if mul(V[nm], V[nm])[0] == 2 else 0)
 expect(tuple(mul(V[nm], V[nm])[0] for nm in (s10, s48, 'bg58')), (0, 0, 2))
+say('# R carried to rank six (as the ledger\'s K9 does; no source gives R there): with (39, 55) and with (23, 7) its table is')
+say('# 1001, two ports, so no own turn gives a sign; these tables also pin the rank-six chart')
+h3, h35 = g('b', 3, 6), g('b', 35, 6)
+for (p_, q_) in (('bg39', 'b55'), ('b23', 'b7b')): expect(table(p_, q_, h3, h35), (1, 0, 0, 1))
 say('# ==== PairFold on the cube chart, which is J8: the receipts (1, 2) and (4, 8) ====')
 c1, c2, c4, c8 = 'ae0', 'ae1', 'ae2', 'ae3'
 expect(other(c1, c2), 1); expect(other(c4, c8), 1); independent([c1, c2, c4, c8], pr8)

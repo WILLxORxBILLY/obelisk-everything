@@ -1,8 +1,10 @@
-/- Agent-written, 2027-01-01. Real turns decide the signs (DERIVATION step 37; contact/SQUARE.md, "Real turns").
-In a real charge algebra there is no i. A turn is a map that keeps products and moves a word x other to the actor g to a real
-multiple of g x (supplied: .obl's signed turn is such a map).
-0. In any ring: such a map forces c c = -1 for its multiple c when g g = 1 (any_turn_needs_odd); on the actual charts the form
-   is nondegenerate, so only real scalars commute with every word, and no real c has c c = -1. A map that does not keep
+/- Agent-written, 2027-01-01, revised 2027-01-02. Real turns decide the signs (DERIVATION step 37; contact/REALTURNS.md).
+In a real charge algebra there is no i. A real turn is a map that keeps products, fixes 1 and -1, and moves a word x other to
+the actor g to a real multiple of g x (supplied). .obl's signed turn keeps products too, but its multiple is i or -i, so it
+is not a real turn.
+0. In any ring: a real turn forces c c = -1 for its multiple c when g g = 1 (any_turn_needs_odd); on the actual charts the form
+   is nondegenerate (square_checks.py line 1), so only real scalars commute with every word (the ledger's K2;
+   realturn_checks.py line 4 checks that the axis words separate every grade), and no real c has c c = -1. A map that does not keep
    products can copy the turn on grades with an even actor (left_copy): the premise is needed.
 1. In any ring, for the form conjugation by 1 + g: if g g = 1, then (1 + g)(1 - g) = 0, so 1 + g is a zero divisor and the "turn" is no operation
    (turn_dead); if g g = -1, then (1 + g)(1 - g) = (1 - g)(1 + g) = 2, so it is invertible when 2 is (turn_alive); it sends a
@@ -15,11 +17,13 @@ multiple of g x (supplied: .obl's signed turn is such a map).
    (forced_parities); the receipts' own parity stays free, 16 structures each way (receipts_free); the residents-even
    structure, one of the ledger's K5 cases, has the actors even (even_dead).
 4. For a pair (a, b) with B(a, b) = 1: a live real own turn that leaves an invertible real lift needs all three charges a, b,
-   a + b odd (own_turn_real). R's charges 3, 35, 32 are all odd in each of the 32. Report 20's constructed pair (36, 96)
-   never is: with the square's actors odd and silent, 96 = 32 + 64 is even (retained_needs_i); at rank six, (10, 48) the
-   same, with 48 = 32 + 16 (retained_needs_i6). That route needs the phase i.
-So if the square's turns and R's own turn are real turns, R's lift and the receipt's lift are invertible in every allowed
-structure; the constructed pair's route is not. -/
+   a + b odd (own_turn_real). Of the 64 structures that make the square's actors 32 and 64 odd, R's own turn is live in 32
+   (square_real_count), and there R's charges 3, 35, 32 are all odd. Report 20's silent pair (36, 96) never is: with the
+   square's actors odd and silent, 96 = 32 + 64 is even (silent_pair_needs_i); at rank six, (10, 48) the same, with 48 = 32 +
+   16 (silent_pair_needs_i6). That route needs the phase i. It is a fact about the silent pair's plane: Report 20's all-one
+   choice (4, 64), from the same construction, has equal parities in 32 of the 64 (all_one_choice).
+So if the square's turns and R's own turn are real turns, R's lift and the receipt's lift are invertible; the silent pair's
+route is not. -/
 set_option autoImplicit false
 open Lean.Grind
 namespace RealTurns
@@ -107,11 +111,19 @@ set_option maxRecDepth 100000 in
 /-- **The receipts' own parity stays free**: of the 32, 16 make the start 7 odd and 16 make it even. -/
 theorem receipts_free : ((allC.filter turningOdd).filter fun c => q c 7).length = 16 := by decide
 set_option maxRecDepth 100000 in
-/-- **Report 20's constructed pair needs the phase i** at rank eight: whenever the square's actors 32 and 64 are odd, 96 is
+/-- **Report 20's silent pair needs the phase i** at rank eight: whenever the square's actors 32 and 64 are odd, 96 is
 even, so (36, 96) never has all three charges odd (own_turn_real). -/
-theorem retained_needs_i : ∀ c ∈ allC, q c 32 = true → q c 64 = true → q c 96 = false := by decide
+theorem silent_pair_needs_i : ∀ c ∈ allC, q c 32 = true → q c 64 = true → q c 96 = false := by decide
 /-- **The same at rank six**: whenever 32 and 16 are odd, 48 is even, so (10, 48) never has all three charges odd. -/
-theorem retained_needs_i6 : ∀ c ∈ allC6, q6 c 32 = true → q6 c 16 = true → q6 c 48 = false := by decide
+theorem silent_pair_needs_i6 : ∀ c ∈ allC6, q6 c 32 = true → q6 c 16 = true → q6 c 48 = false := by decide
+def squareReal (c : List Bool) : Bool := q c 32 && q c 64
+set_option maxRecDepth 100000 in
+/-- **64 structures make the square's actors odd; R's own turn is live in 32 of them**, and there R's charges are all odd. -/
+theorem square_real_count : (allC.filter squareReal).length = 64 ∧ ((allC.filter squareReal).filter fun c => q c 35).length = 32 ∧
+    ∀ c ∈ allC, squareReal c = true → q c 35 = true → q c 3 = true := by decide
+set_option maxRecDepth 100000 in
+/-- **Report 20's all-one choice (4, 64)**, from the same construction, has equal parities in 32 of the 64. -/
+theorem all_one_choice : ((allC.filter squareReal).filter fun c => q c 4 == q c 64).length = 32 := by decide
 /-- **Residents even (one of the ledger's K5 cases) makes the actors even**, so their real turns are dead (turn_dead). -/
 theorem even_dead : q (List.replicate 8 false) 32 = false ∧ q (List.replicate 8 false) 64 = false := by decide
 /-- The declared charge of Blueprint 16 (every axis odd) is one of the 32. -/
@@ -130,5 +142,7 @@ end RealTurns
 #print axioms RealTurns.left_copy
 #print axioms RealTurns.own_turn_real
 #print axioms RealTurns.receipts_free
-#print axioms RealTurns.retained_needs_i
-#print axioms RealTurns.retained_needs_i6
+#print axioms RealTurns.silent_pair_needs_i
+#print axioms RealTurns.silent_pair_needs_i6
+#print axioms RealTurns.square_real_count
+#print axioms RealTurns.all_one_choice

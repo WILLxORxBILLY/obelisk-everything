@@ -1,6 +1,6 @@
 # The actual fixtures, read with step 35
 
-Agent-written, 2027-01-01, revised twice after independent reviews (sections "Review"). DERIVATION step 36. Language lane, branch `claude/obl-language-walkthrough`.
+Agent-written, 2027-01-01, revised three times after independent reviews (sections "Review"). DERIVATION step 36. Language lane, branch `claude/obl-language-walkthrough`.
 
 ## The question
 
@@ -13,8 +13,8 @@ This step applies that to the actual fixtures.
 
 ## Sources
 
-- The rank-eight form J8 = (22, 41, 73, 134, 97, 146, 148, 104) and the rank-six form J6 = (36, 20, 11, 4, 2, 1): Origin Report 57 at 2b239121. The targets x = 7, y = 39, and the held pair R = {3, 35}, an actual hit (3 turned by the resident 32 gives 35), for the two rank-eight populations: Origin Report 58 at 2b239121.
-- The rank-six square 7, 39, 55, 23, and Report 20's **constructed silent second pair** (r, h): Report 20 of the Codex .obl lane, section 3 and its fixtures README §2 (b2f02922). There, h = x + z is "the radical" of the square's first three vertices, and r is the witness t projected off (x, y). Report 20 calls (r, h) "the silent choice", and says native operations on these profiles "do not create a physical port". At rank eight t = 35 gives (36, 96); at rank six t = 10 gives (10, 48) (`square_checks.py` line 3 computes both).
+- The rank-eight form J8 = (22, 41, 73, 134, 97, 146, 148, 104) and the rank-six form J6 = (36, 20, 11, 4, 2, 1): Origin Report 57 at 2b239121. The targets x = 7, y = 39, and the held pair R = {3, 35}, an actual hit (3 turned by the resident 32 gives 35), for the two rank-eight populations: Origin Report 58 at 2b239121. Report 58 holds R unchanged, so R's own turn, used below, is outside Report 58's interface and is supplied here. Report 57 presents 3 → 35 as a preparation that suffices, and says nothing about who supplies the targets.
+- The rank-six square 7, 39, 55, 23, and Report 20's **constructed silent second pair** (r, h): Report 20 of the Codex .obl lane, section 3 and its fixtures README §2 (b2f02922). There, h = x + z is "the radical" of the square's first three vertices, and r is the witness t projected off (x, y). Report 20 calls (r, h) "the silent choice", and says native operations on these profiles "do not create a physical port". At rank eight t = 35, R's own 35, gives (36, 96); at rank six t = 10 gives (10, 48) (`square_checks.py` line 3 computes both). The same construction gives Report 20's "all-one choice" (r + a, b): (4, 64) at rank eight, (42, 16) at rank six, each at table 1111 with the start with no turn.
 - The cube chart (which is J8, entry for entry: `cube_is_J8`) and PairFold: Blueprint 16 at 5bcfdd53. PairFold's receipts (1, 2) and (4, 8) are paired as in the algorithm lane's ledger, K8.
 - [The ledger at 098ecbef](https://github.com/WILLxORxBILLY/obelisk-everything/blob/098ecbef/algorithm-20261223/joint-closure/LEDGER.md) and its `battery.py` were read, not run. Every check here is my own code.
 
@@ -24,7 +24,7 @@ A grade is a bit vector, and B(x, y) = xᵀ J y over the binary field. Each char
 
 **1. The held pair R, an actual hit, at rank eight.**
 
-- R = (3, 35) has port counts 2, 1, 2, 1 with the four receipts (7, 39), (39, 103), (103, 71), (71, 7). The twos come through a shared charge (`R_one_port`; line 5).
+- R = (3, 35) has port counts 2, 1, 2, 1 with the four receipts (7, 39), (39, 103), (103, 71), (71, 7). The ones are `R_one_port`; the twos, through a shared charge, are line 5.
 - One own turn of R reaches 1111 with each one-port receipt, **but not the same turn** (`R_turns`; line 5; native):
   - 3 turned by 35 gives parents (35, 32), where 32 is the resident, and line 3. This gives 1111 with (39, 103).
   - 35 turned by 3 gives (3, 32) and line 35. This gives 1111 with (71, 7).
@@ -40,10 +40,10 @@ A grade is a bit vector, and B(x, y) = xᵀ J y over the binary field. Each char
 
 - In all eight 1111 cases (two with R, three with (r, h) at each rank), the lifts anticommute for every choice of signs and phases of the four parents, while the turns by the two lines commute on every grade (line 6). That is the cover's witness: commuting turns, anticommuting lifts. The order sign needs only the comparisons (`orders_constant`, in any ring).
 - The signed structure decides what kind of operation each lift is (line 7; native):
-  - Under Blueprint 16's declared charge (every axis odd), R's three charges 3, 35, 32 and the receipts' parents are all odd. So both lifts of each R case are invertible, and each lift divided by √2 squares to −1. A single contact already does this (the ledger's K6); the two-contact content is UV = −VU. The native program claims these squares from odd axis words, with R's own turns written as real products.
+  - Under Blueprint 16's declared charge (every axis odd), R's three charges 3, 35, 32 and the receipts' parents are all odd. So both lifts of each R case are invertible, and each lift (x + y)/√2 squares to −1. A single contact already does this (the ledger's K6); the two-contact content is UV = −VU. The native program claims these squares from odd axis words, with R's own turns written as real products.
   - Under the same charge, Report 20's 36 and 96 are even and 68 is odd. The native program claims these squares too.
   - When resident 64 is even, 103 and 39 differ in parity, and the real lift of (103, 39) is nilpotent: no operation (the ledger's K5 case).
-- **Real turns separate the two routes** (step 37, `REALTURNS.md`). A live real own turn with an invertible lift needs all three of the pair's charges odd. R's are, in all 32 structures that allow the needed turns. Report 20's pair never is, at either rank, because h is the sum of the two silent actors. **So with real turns only the actual hit R carries the sign. The constructed pair's route needs .obl's phase i.** With i, all eight 1111 cases give involutive lifts (native, for (36, 68) and (10, 58)).
+- **Real turns separate the two routes** (step 37, `REALTURNS.md`). A live real own turn with an invertible lift needs all three of the pair's charges odd. Of the 64 structures that make the square's turns real, R's charges are all odd in the 32 where R's own turn is live. The silent pair's never are, at either rank, because h is the sum of the two silent actors. **So with real turns R's route works wherever its own turn is live, and the silent pair's route to the receipts needs .obl's phase i.** This is a fact about the silent pair's plane: Report 20's all-one choice (4, 64) is at 1111 with the start with no turn, with equal parities in 32 of the 64. With i, all eight 1111 cases give involutive lifts (native, for (36, 68) and (10, 58)).
 
 **4. PairFold: two ports.** The receipts (1, 2) and (4, 8) have independent grades and table 1001: two ports. No choice of parents and signs makes the two orders equal up to a sign (line 8). (x+y)(z+w) − (z+w)(x+y) has two terms whose grades differ by 15, the fusion of the two lines. 15 is silent to all four parents: a bare port (`pairfold`; line 8; native).
 
@@ -56,8 +56,8 @@ A grade is a bit vector, and B(x, y) = xᵀ J y over the binary field. Each char
 | The ledger (on the receipts as given) | This step |
 |---|---|
 | K4: no actual pair of receipts has the all-one table | Holds. After one supplied own turn, R with (39, 103) or (71, 7) is all one. These are profile embeddings in the spirit of K7, with the resident 32 as a parent; their lines (3 or 35) are outside K7's own count |
-| K5: under resident-uniform structures the actual receipts are not involutive parents of real unit lifts | Holds. Adds: the order sign depends only on the comparisons, and the structure decides the kind of lift. Step 37: with real turns R's lifts and the receipts' lifts are invertible in every allowed structure; Report 20's pair needs i |
-| K9: no independent four-mark witness at rank six | The conclusion holds for R. Report 20's constructed pair (10, 48) does reach 1111 after one own turn, with i |
+| K5: under resident-uniform structures the actual receipts are not involutive parents of real unit lifts | Holds. Adds: the order sign depends only on the comparisons, and the structure decides the kind of lift. Step 37: with real turns R's lifts and the receipts' lifts are invertible wherever R's own turn is live; Report 20's silent pair needs i |
+| K9: no independent four-mark witness at rank six | The conclusion holds for R. Report 20 already has a rank-six all-one pair with no turn, its all-one choice (42, 16) with the start; its silent pair (10, 48) reaches 1111 with (55, 23) after one own turn, with i |
 
 ## Status
 
@@ -68,9 +68,9 @@ A grade is a bit vector, and B(x, y) = xᵀ J y over the binary field. Each char
 | (r, h): silent to the start, one port with each later receipt (both by construction); middle receipt 1111 after one own turn | derived (`start_silent`, `one_port`, `middle_1111`; lines 3 and 4; native) |
 | Anticommuting lifts and commuting line turns in every 1111 case, for any signs and phases | derived (`orders_constant`; line 6) |
 | Parities under the declared charge: R's charges and the receipts' parents odd; 36, 96 even and 68 odd | derived (line 7; native squares from odd axis words) |
-| With real turns, R's route works and (r, h)'s does not | derived in step 37 (`own_turn_real`, `retained_needs_i`) |
+| With real turns, R's route works wherever its own turn is live, and the silent pair's route never does | derived in step 37 (`own_turn_real`, `silent_pair_needs_i`, `square_real_count`) |
 | PairFold: two ports, never a sign, a bare port | derived (`pairfold`; line 8; native) |
-| That the own turns happen, act on the side's own parents only, and keep products | supplied (as in steps 35 and 37) |
+| That the own turns happen, act on the side's own parents only, keep products and fix ±1; for the real case, that R's own turn is live | supplied (as in steps 35 and 37) |
 | Reading the sign: a root | supplied; step 38 (`READING.md`) reads it natively for R |
 | R is an actual hit; (r, h) is a chart profile pair, not a contact | as the sources give them |
 | That an encounter is forced to happen, keeps its source, or gives a measure | open (other lanes) |
@@ -84,13 +84,22 @@ From `obl-20261223`:
 ```
 python3 -I checks/square_checks.py           # 9 lines, all True (log: checks/square_checks.log), under 1 s
 lean checks/Square.lean                      # 11 theorems (log: checks/Square.log)
-python3 -I contact/emit_square.py > obl/56-Square.obl   # byte for byte, also with python3 -O (311 claims)
+python3 -I contact/emit_square.py > obl/56-Square.obl   # byte for byte, also with python3 -O (319 claims); check.py compares it
 python3 -I obl/check.py                      # runs it, each claim turned round
 ```
 
 The plate is `contact/plate-5-square.svg`.
 
-## Review (Jan 2)
+## Review (Jan 2, third round)
+
+Two independent reviews of the third version (e751ea6e) found these, and all are fixed here:
+
+- "With real turns only the actual hit R carries the sign" was too broad. It is the silent pair's plane that fails; Report 20's all-one choice works in 32 of the 64 real structures. The K9 row now credits Report 20's rank-six all-one pair.
+- R's route works where R's own turn is live (32 of 64), not in "all" structures by choice of the 32.
+- The sources now say that R's own turn is outside Report 58's interface, and that Report 20's r = 36 is built from R's own 35.
+- The generator's docstring and its comment still said "the fixture is the actual chart"; fixed. The generator now also pins J6, through R's rank-six tables (all single flips of J6 are caught), and `check.py` re-runs the generators and compares them with the programs.
+
+## Review (Jan 2, second round)
 
 Two independent reviews of the second version (0c8d741f) found these, and all are fixed here:
 

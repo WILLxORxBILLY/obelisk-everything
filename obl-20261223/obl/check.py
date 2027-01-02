@@ -70,6 +70,10 @@ with ThreadPoolExecutor(4) as x: R=list(x.map(script,S))
 for n,g,l in R:
     if not(g and l): say(False,f'{n}: '+('failed' if not g else 'output differs from its log'))
 say(all(g and l for _,g,l in R),f'{len(R)} plain-code check scripts')
+# the generators of the contact programs reproduce them byte for byte (so a hand-edited program, with claims dropped, is caught)
+for g_,o_ in (('emit_obl.py','55-Contact.obl'),('emit_square.py','56-Square.obl'),('emit_reading.py','57-Reading.obl')):
+    r=sh([sys.executable,'-I',os.path.join(BASE,'contact',g_)],cwd=os.path.join(BASE,'contact'))
+    say(r.returncode==0 and r.stdout==open(os.path.join(HERE,o_)).read(),f'contact/{g_} writes obl/{o_} byte for byte')
 
 # 4. Lean
 def lean(args,cwd,path=''): return sh(['lean']+args,cwd=cwd,env=dict(os.environ,LEAN_PATH=path))

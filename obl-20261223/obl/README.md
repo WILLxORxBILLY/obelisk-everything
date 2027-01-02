@@ -2,7 +2,7 @@
 
 Agent-written, 2026-12-24 to 26; counts updated 2027-01-02. Fifty-seven programs, in the 32-word language, run through its own compiler (`fundamental-9d56c052`). They use only the words of .obl.
 
-**Result.** 2,749 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all fifty-seven: 3,473 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 2,749 of 2,749.
+**Result.** 2,853 claims. The compiler accepts all of them. It writes a Lean certificate for each program, and Lean 4.36 accepts all fifty-seven: 3,597 theorems, no gaps. Turn any one claim round (`prove` to `refute`, or back) and the compiler refuses it: 2,853 of 2,853.
 
 **One command checks all of it, from this repo alone:** `python3 -I obl-20261223/obl/check.py`. It builds the compiler too. About five minutes.
 
@@ -63,8 +63,8 @@ Agent-written, 2026-12-24 to 26; counts updated 2027-01-02. Fifty-seven programs
 | `53-Counts` | Three wires: asking a free X X costs exactly one old answer of the start; two bare ports met by one outside charge become an inner pair, and become bare again | F15, F16 | |
 | `54-Copy` | A state and its copy: one draw is never other to itself; a forced state is never other to its copy; one that is not forced can be, and the first answer does not settle it | F1, F2, F15, F16 | |
 | `55-Contact` | Two contacts: all 16 tables of cross comparisons on three wires, where the two orders of the lifts differ, ends of one chart, meetings from silence and own turns, and a root that reads the sign through signed quarter turns | F15, F16, F18 | 35 |
-| `56-Square` | The actual fixtures: J8 (= the cube, checked by the generator) and J6 of Origin Report 57, claimed axis by axis; R, an actual hit, reaches 1111 with two receipts by a different own turn for each; Report 20's constructed pair (r, h), silent to the start and one port with the later receipts by construction; the parities under the declared charge (R's charges odd; 36, 96 even); PairFold's two ports and bare port | F15, F16, F18 | 36, 37 |
-| `57-Reading` | A root on a fifth wire reads 35 against 103 as −1; with table 1111 and all four parents questions, that is the −1 between the two orders of the lifts of R after its own turn and the receipt (103, 39), on the actual rank-eight chart | F15, F16, F18 | 38 |
+| `56-Square` | The actual fixtures: J8 (= the cube, checked by the generator) and J6 of Origin Report 57 (pinned by R's rank-six tables), claimed axis by axis; R, an actual hit, reaches 1111 with two receipts by a different own turn for each; Report 20's silent pair (r, h), silent to the start and one port with the later receipts by construction; the parities under the declared charge (R's charges odd; 36, 96 even); PairFold's two ports and bare port | F15, F16, F18 | 36, 37 |
+| `57-Reading` | A root on a fifth wire reads 35 against 103 as −1 and, as a control, 3 against 103 as +1; with table 1111 and 35, 103 questions, the first is the −1 between the two orders of the lifts of R after its own turn and the receipt (103, 39), on the actual rank-eight chart, with .obl's phase i | F15, F16, F18 | 38 |
 
 ## What was proved here before, and by whom it should be credited
 
@@ -664,13 +664,13 @@ The Dec 31 peer proofs (coherent contact cover, mixed-sign concurrency, pinned a
 
 ## The actual fixtures (steps 36 to 38)
 
-Step 35's port count applied to the actual receipts (`../checks/Square.lean`, 11 theorems; `../checks/RealTurns.lean`, 15; `56-Square`, 311 claims; `57-Reading`, 169 claims; `../contact/SQUARE.md`, `REALTURNS.md`, `READING.md`).
+Step 35's port count applied to the actual receipts (`../checks/Square.lean`, 11 theorems; `../checks/RealTurns.lean`, 17; `56-Square`, 319 claims; `57-Reading`, 265 claims; `../contact/SQUARE.md`, `REALTURNS.md`, `READING.md`).
 
 - **R, an actual hit** (`R_one_port`, `R_turns`): one port with (39, 103) and (71, 7); a different own turn for each gives 1111.
-- **Report 20's constructed pair** (`start_silent`, `one_port`, `middle_1111`): silent to the start and one port with the later receipts, both by construction; one own turn gives 1111 with the middle receipt.
-- **The order sign** needs only the comparisons (`orders_constant`). **Real turns need odd actors** (`any_turn_needs_odd`); then R's route works in every allowed structure, and the constructed pair's route needs the phase i (`own_turn_real`, `retained_needs_i`).
+- **Report 20's silent pair** (`start_silent`, `one_port`, `middle_1111`): silent to the start and one port with the later receipts, both by construction; one own turn gives 1111 with the middle receipt.
+- **The order sign** needs only the comparisons (`orders_constant`). **Real turns need odd actors** (`any_turn_needs_odd`); then R's route works wherever R's own turn is live, and the silent pair's route needs the phase i (`own_turn_real`, `silent_pair_needs_i`); Report 20's all-one choice works in 32 of the 64 real structures (`all_one_choice`).
 - **PairFold**: two ports, a bare port (`pairfold`).
-- **A root reads the sign** (`57-Reading`): it meets R only, every branch claimed, every block and conjugation pinned; it reads 35 against 103, which the 1111 table makes the order sign.
+- **A root reads the sign** (`57-Reading`): it meets R only, every branch claimed, every block, quarter turn and conjugation pinned; it reads 35 against 103 (−1), which the 1111 table makes the order sign, and 3 against 103 (+1) as a control. It uses .obl's phase i.
 
 ## What could not be written in .obl
 

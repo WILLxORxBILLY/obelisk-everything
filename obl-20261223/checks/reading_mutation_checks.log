@@ -1,4 +1,5 @@
-0 the program as written is accepted; every defined word is reached by a claim: True (52 words)
-1 acting turns: single sign flips refused: True ; skips refused: True ; both turns of one block flipped, accepted (same output): True
+0 the program as written is accepted; every defined word is reached by a claim: True (70 words)
+1 acting quarter turns: single flips, skips, missing phases refused: True ; both of a block without phase or with -1, refused: True ; both of a block flipped (inverse quarter turns), accepted: True
 2 conjugation by z dropped: at s1 refused: True ; at both refused: True ; at s3 alone accepted, the same word (pinned factor +1, against -1 at s1): True
 3 a wrong parent (x as 16 or 3, z as 39, u as 3, y as 7): all refused: True
+4 the conjugating word swapped for u or y in the program text: accepted, the same words (stated): True ; the same swap in the generator: stopped by the control run: True
