@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a question choose its own argument? · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ebf0eb;color:#163447;font:16px/1.42 system-ui,sans-serif}main{max-width:1290px;margin:auto;padding:22px 25px}header,nav,.tools,footer{display:flex;gap:9px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between}
+small,.tag{color:#116960;font:bold 12px/1.5 monospace;letter-spacing:.08em}h1{font:normal clamp(32px,4.6vw,58px)/1.1 Georgia,serif;margin:8px 0 18px}button,select{cursor:pointer;appearance:auto;color:#18394c;border:1px solid #bccfc8;border-radius:6px;background:white;padding:8px 12px;font-size:14px}button[aria-pressed=true],button:hover{background:#163447;color:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ce642d}input{vertical-align:middle;accent-color:#007669;max-width:135px}nav{margin:8px 0 14px}label{font-size:14px;display:inline-flex;align-items:center;gap:7px}
+article{border-radius:12px;background:#fffefa;border:1px solid #cddbd6;overflow:hidden}.tools{padding:12px 22px;min-height:55px;border-bottom:1px solid #d9e5de;background:#f5f7f2;gap:20px}svg{display:block;width:100%;min-width:760px}#stage{overflow:auto}footer{border-top:1px solid #cddbd6;padding:12px 20px;gap:19px}#caption{max-width:900px;font-size:15px;margin:0}.note{font-size:13px;color:#465b69}a{color:#036963}#save{flex-shrink:0}
+@media(max-width:650px){main{padding:15px 10px}.tools{gap:8px;padding:11px}button{padding:7px}nav{gap:4px}footer{padding:14px}svg{min-width:850px}}
+@media print{@page{size:1250px 885px;margin:0}body{background:white;-webkit-print-color-adjust:exact}main{width:1250px;padding:16px 24px}nav,button,.note,.tools{display:none}article{border:0}h1{font-size:40px;margin-bottom:5px}#stage{overflow:visible}footer{padding:8px 20px}#caption{max-width:1140px;font-size:17px}}
+</style>
+<main><header><small>OBELISK &nbsp; / &nbsp; COMPARISON DYNAMICS</small><small id="ref">82B8CE47 &nbsp; + &nbsp; SELF-COMPARISON</small></header>
+<h1>Can a question choose its own argument?</h1><nav id="nav" aria-label="Figures"></nav>
+<article><div class="tools" id="panel"></div><div id="stage" tabindex="0" aria-label="Scrollable mathematical diagram"></div><footer><p id="caption" aria-live="polite"></p><button id="save">Save SVG</button></footer></article>
+<p class="note">Offline lab · Use the controls to vary assumptions. On narrow screens scroll across each diagram. Each plate is a mathematical model. No physical run is inferred.</p></main>
+<script>
+const data={"eight":{"last":[6,7,1],"log":[[0,1,1],[0,2,1],[0,3,0],[0,4,1],[0,5,0],[0,6,0],[0,7,0],[1,2,0],[1,3,1],[1,4,0],[1,5,1],[1,6,0],[1,7,0],[2,3,1],[2,4,0],[2,5,0],[2,6,1],[2,7,0],[5,3,0],[5,4,1],[5,6,0],[5,7,1],[3,4,0],[3,6,0],[3,7,1],[4,6,1],[4,7,0]],"pivots":[[0,1],[2,5],[3,4]],"rows":[22,41,73,134,97,146,148,104]},"four":[{"last":[1,2,1],"log":[[0,1,0],[0,2,0],[0,3,1],[3,1,0],[3,2,0]],"pivots":[[0,3]],"rows":[8,4,2,1]},{"last":[2,3,0],"log":[[0,1,1],[0,2,0],[0,3,1],[1,2,1],[1,3,0]],"pivots":[[0,1]],"rows":[10,5,2,1]},{"last":[1,3,0],"log":[[0,1,0],[0,2,1],[0,3,1],[2,1,1],[2,3,0]],"pivots":[[0,2]],"rows":[12,4,3,1]},{"last":[2,3,0],"log":[[0,1,1],[0,2,1],[0,3,1],[1,2,1],[1,3,0]],"pivots":[[0,1]],"rows":[14,5,3,1]},{"last":[1,3,1],"log":[[0,1,0],[0,2,1],[0,3,0],[2,1,0],[2,3,0]],"pivots":[[0,2]],"rows":[4,8,1,2]},{"last":[2,3,0],"log":[[0,1,1],[0,2,1],[0,3,0],[1,2,0],[1,3,1]],"pivots":[[0,1]],"rows":[6,9,1,2]},{"last":[1,3,1],"log":[[0,1,0],[0,2,1],[0,3,1],[2,1,0],[2,3,0]],"pivots":[[0,2]],"rows":[12,8,1,3]},{"last":[2,3,0],"log":[[0,1,1],[0,2,1],[0,3,1],[1,2,0],[1,3,1]],"pivots":[[0,1]],"rows":[14,9,1,3]},{"last":[1,3,1],"log":[[0,1,0],[0,2,1],[0,3,0],[2,1,1],[2,3,0]],"pivots":[[0,2]],"rows":[4,12,3,2]},{"last":[2,3,0],"log":[[0,1,1],[0,2,1],[0,3,0],[1,2,1],[1,3,1]],"pivots":[[0,1]],"rows":[6,13,3,2]},{"last":[1,2,1],"log":[[0,1,0],[0,2,0],[0,3,1],[3,1,1],[3,2,0]],"pivots":[[0,3]],"rows":[8,12,2,3]},{"last":[2,3,0],"log":[[0,1,1],[0,2,0],[0,3,1],[1,2,1],[1,3,1]],"pivots":[[0,1]],"rows":[10,13,2,3]},{"last":[2,3,1],"log":[[0,1,1],[0,2,0],[0,3,0],[1,2,0],[1,3,0]],"pivots":[[0,1]],"rows":[2,1,8,4]},{"last":[2,3,1],"log":[[0,1,1],[0,2,1],[0,3,0],[1,2,0],[1,3,0]],"pivots":[[0,1]],"rows":[6,1,9,4]},{"last":[2,3,1],"log":[[0,1,1],[0,2,0],[0,3,1],[1,2,0],[1,3,0]],"pivots":[[0,1]],"rows":[10,1,8,5]},{"last":[2,3,1],"log":[[0,1,1],[0,2,1],[0,3,1],[1,2,0],[1,3,0]],"pivots":[[0,1]],"rows":[14,1,9,5]},{"last":[2,3,1],"log":[[0,1,1],[0,2,0],[0,3,0],[1,2,1],[1,3,0]],"pivots":[[0,1]],"rows":[2,5,10,4]},{"last":[2,3,1],"log":[[0,1,1],[0,2,1],[0,3,0],[1,2,1],[1,3,0]],"pivots":[[0,1]],"rows":[6,5,11,4]},{"last":[1,2,1],"log":[[0,1,0],[0,2,0],[0,3,1],[3,1,0],[3,2,1]],"pivots":[[0,3]],"rows":[8,4,10,5]},{"last":[1,3,0],"log":[[0,1,0],[0,2,1],[0,3,1],[2,1,1],[2,3,1]],"pivots":[[0,2]],"rows":[12,4,11,5]},{"last":[2,3,1],"log":[[0,1,1],[0,2,0],[0,3,0],[1,2,0],[1,3,1]],"pivots":[[0,1]],"rows":[2,9,8,6]},{"last":[1,3,1],"log":[[0,1,0],[0,2,1],[0,3,0],[2,1,0],[2,3,1]],"pivots":[[0,2]],"rows":[4,8,9,6]},{"last":[2,3,1],"log":[[0,1,1],[0,2,0],[0,3,1],[1,2,0],[1,3,1]],"pivots":[[0,1]],"rows":[10,9,8,7]},{"last":[1,3,1],"log":[[0,1,0],[0,2,1],[0,3,1],[2,1,0],[2,3,1]],"pivots":[[0,2]],"rows":[12,8,9,7]},{"last":[2,3,1],"log":[[0,1,1],[0,2,0],[0,3,0],[1,2,1],[1,3,1]],"pivots":[[0,1]],"rows":[2,13,10,6]},{"last":[1,3,1],"log":[[0,1,0],[0,2,1],[0,3,0],[2,1,1],[2,3,1]],"pivots":[[0,2]],"rows":[4,12,11,6]},{"last":[1,2,1],"log":[[0,1,0],[0,2,0],[0,3,1],[3,1,1],[3,2,1]],"pivots":[[0,3]],"rows":[8,12,10,7]},{"last":[2,3,1],"log":[[0,1,1],[0,2,1],[0,3,1],[1,2,1],[1,3,1]],"pivots":[[0,1]],"rows":[14,13,11,7]}]}, $=id=>document.getElementById(id)
+const names=["Two valid laws","The obstruction","Learning the law"]
+const ink='#173848',teal='#00786d',rust='#b5461d',slate='#526774',sand='#fffefa',pale='#e2f1eb',rose='#fbe7d8',rule='#c6d7d2',blue='#405e99'
+let art='',page=0
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;')
+function txt(x,y,s,size=19,c=ink,w=400,a='start',font='Arial,sans-serif'){art+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-family="'+font+'" fill="'+c+'" font-weight="'+w+'" text-anchor="'+a+'">'+esc(s)+'</text>'}
+const mono=(x,y,s,c=slate,sz=15,a='start')=>txt(x,y,s,sz,c,600,a,'monospace')
+function box(x,y,w,h,c=rule,r=0){art+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+function line(x,y,a,b,c=rule,w=2){art+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function dot(x,y,r,c){art+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function title(a,b){mono(27,31,'0'+(page+1)+'   /   '+names[page].toUpperCase(),teal);txt(26,77,a,36,ink,400,'start','Georgia,serif');txt(28,110,b,19,slate);line(27,135,1172,135)}
+function banner(a,b){box(26,546,1148,73,ink,8);mono(45,575,a,'#89e6cf',16);txt(45,603,b,19,'white')}
+function range(id,l,min,max,val){return '<label>'+l+' <input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+val+'"><output id="'+id+'out">'+val+'</output></label>'}
+function menu(id,l,list){return '<label>'+l+' <select id="'+id+'">'+list.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')+'</select></label>'}
+const get=id=>Number($(id).value)
+function go(p){
+ page=p
+ $('nav').innerHTML=names.map((n,i)=>'<button aria-pressed="'+(p===i)+'" onclick="go('+i+')">'+(i+1)+' &nbsp;'+n+'</button>').join('')
+ $('panel').innerHTML=[
+ menu('mode','Identification',['Keep the names fixed','Allow a basis change'])+menu('probe','Test',['b against c','a against b','c against d']),
+ menu('fn','Question',['change(a,b)','other(a,b)','a','b']),
+ range('index','Rank-four law',1,28,11)+range('step','Answers received',0,5,3)
+ ][p]
+ $('panel').oninput=draw
+ draw();$('stage').scrollLeft=0
+}
+const list=n=>Array.from({length:n},(_,i)=>i),pop=x=>x.toString(2).split('1').length-1
+function draw(){
+ art='';box(0,0,1200,638,sand)
+ let note=[pair,product,learn][page]()
+ document.querySelectorAll('input').forEach(i=>$(i.id+'out').value=i.value)
+ $('stage').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+names[page]+'" viewBox="0 0 1200 638"><title>'+names[page]+'</title><desc>'+esc(note)+'</desc>'+art+'</svg>'
+ $('caption').innerText=note
+}
+const labels='abcd',bit=(x,i)=>x>>i&1
+function pair(){
+ let g=get('mode'),[a,b]=[[1,2],[0,1],[2,3]][get('probe')]
+ title('One turn agrees. Does that settle the rest?','All four names are independent. Each matrix entry is the answer when its row asks about its column.')
+ for(let s=0;s<=1;s++){
+  let off=32+590*s,M=s&&!g?[2,5,10,4]:[2,1,8,4],col=s?rust:teal
+  const L=['a','b',g&&s?'c+a':'c','d']
+  mono(off,170,s?g?'PATH   /   SHEARED BASIS':'PATH   /   GIVEN BASIS':'MATCHING   /   GIVEN BASIS',col,17)
+  for(let i=0;i<4;i++){
+    let x=off+61+123*i
+    if(i<3)line(x,227,x+123,227,bit(M[i],i+1)?col:rule,bit(M[i],i+1)?6:1)
+  }
+  for(let i=0;i<4;i++){
+   let x=off+61+123*i
+   dot(x,227,23,col);mono(x,233,L[i],'white',16,'middle')
+   mono(off+25,306+53*i,L[i],ink,16,'middle')
+   mono(off+78+56*i,265,L[i],ink,15,'middle')
+   for(let j=0;j<4;j++){
+     let z=bit(M[i],j),X=off+53+56*j,Y=275+53*i,hot=i===a&&j===b
+     box(X,Y,49,47,hot?ink:z?(s?rose:pale):'#ecf0ed',4)
+     mono(X+25,Y+30,z,hot?'white':z?col:slate,18,'middle')
+   }
+  }
+  mono(off+345,325,'TEST RESULT',slate,17)
+  txt(off+343,413,bit(M[a],b),76,col,600)
+  mono(off+345,458,L[a]+' × '+L[b],col,19)
+ }
+ let disagree=!g&&a===1
+ banner(disagree?'DIFFERENT   /   ONE MISSING BIT':'AGREE   /   SELECTED COMPARISON',g?'Changing the third generator to c + a makes both tables identical. The original named question has changed.':'Both laws give the same turn on axis a for all 16 inputs. Only the path has the named edge b–c.')
+ return 'Dark cells show the selected comparison. Every linear question occurs in both banks. Allow a basis change to see the isomorphism explicitly.'
+}
+function product(){
+ let f=get('fn'),rows=[[0,1,1],[1,0,1]],L=[[0,0,1],[1,1,0],...rows][f]
+ title('The first nonlinear question breaks reciprocity','With a positive pair a,b and h = a + b, a grade must give its third answer as the XOR of the first two.')
+ mono(46,204,'QUESTION',slate,17)
+ ;['a','b','h'].forEach((s,i)=>mono(348+i*108,204,s,ink,19,'middle'))
+ ;[...rows,L].forEach((r,i)=>{
+  let y=237+86*i
+  txt(48,y+36,['a','b',['change(a,b)','other(a,b)','a','b'][f]][i],22,ink,500)
+  r.forEach((v,j)=>{
+    box(302+j*108,y,93,58,i===2&&j===2&&!f?rose:v?pale:'#edf0ed',6)
+    mono(348+j*108,y+38,v,i===2&&j===2&&!f?rust:ink,25,'middle')
+  })
+ })
+ box(706,170,455,340,pale,10)
+ mono(738,226,'REQUIRED BY XOR',teal,17)
+ txt(738,300,L[0]+'  ⊕  '+L[1]+'  =  '+(L[0]^L[1]),45,ink,500)
+ mono(738,370,'ACTUAL READING AT h',slate,17)
+ txt(736,452,L[2],70,f?teal:rust,600)
+ banner(f?'CONSISTENT   /   LINEAR QUESTION':'CONTRADICTION   /   0 ≠ 1',f?'This row can also serve as a reciprocal grade.':'The product is a valid Boolean question. No grade has this comparison row.')
+ return 'Switch the third row from change to other. The same two input questions lead to a contradiction only when the product must act as a grade.'
+}
+function learn(){
+ let target=get('index')-1,n=get('step'),F=data.four,D=F[target],Q=D.log.slice(0,n)
+ let valid=F.map(A=>Q.every(([i,j,b])=>bit(A.rows[i],j)===b))
+ title('Five answers determine the sixth','Each square stands for one perfect law on the same four names. The next test depends on the answers so far.')
+ mono(45,174,'POSSIBLE LAWS   /   TARGET IN DARK BLUE',teal,16)
+ for(let i=0;i<28;i++){
+  let x=46+79*(i%7),y=199+76*Math.floor(i/7)
+  box(x,y,70,65,i===target?ink:valid[i]?pale:'#edf0ed',6)
+  mono(x+35,y+40,i+1,i===target?'white':valid[i]?teal:'#7b8c8e',19,'middle')
+ }
+ line(613,164,613,508)
+ mono(660,174,'CHARGED QUESTIONS',ink,16)
+ D.log.forEach(([i,j,b],l)=>{
+    let y=224+52*l
+    mono(661,y,l+1,slate,16)
+    mono(714,y,l<=n?labels[i]+' × '+labels[j]:'…',ink,19)
+    mono(843,y,l<n?b:l===n?'?':'–',l<n?teal:slate,20)
+ })
+ mono(971,220,'REMAINING',teal,17)
+ txt(969,306,valid.filter(Boolean).length,72,ink,600)
+ let [i,j,b]=D.last
+ mono(661,500,n===5?'INFERRED    '+labels[i]+' × '+labels[j]+' = '+b:'LAST BIT    UNREVEALED',rust,18)
+ banner(n===5?'UNIQUE   /   FIVE CHARGED COMPARISONS':'CANDIDATES   /   '+valid.filter(Boolean).length,'The perfect-form promise fixes the last corrected two-dimensional block. A fixed menu needs all six comparisons.')
+ return 'The decoder knows the four generators and assumes one stable nondegenerate alternating law. The dark square is revealed here for teaching only.'
+}
+$('save').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([document.querySelector('svg').outerHTML],{type:'image/svg+xml'}));a.href=url;a.download='Obelisk-'+(page+1)+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+go(0)
+</script></html>
