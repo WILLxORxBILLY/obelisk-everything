@@ -1,0 +1,14 @@
+model Tick { case 1 }
+read zero = [0]
+read goal = [8]
+prove covers([zero],goal)
+read b0 = [0]
+prove derive([zero],b0)
+read b1 = [0]
+prove derive([zero],b1)
+read b2 = [0]
+prove derive([zero],b2)
+read b3 = [1]
+prove derive([zero],b3)
+read b4 = [0]
+prove derive([zero],b4)
