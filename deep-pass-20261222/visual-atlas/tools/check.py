@@ -66,8 +66,12 @@ def data_checks():
         m = re.search(r'\bR(\d+) to R(\d+)\b[^.]*?[(;,] ?(\d+) records', sec) or re.search(r'\bR(\d+) to R(\d+)\b.*?\bTheir (\d+) records', sec, re.S)
         if m and re.match(r'## \d+\. The [\w-]+ (?:wave|round)', sec):
             told['R%s' % m.group(1), 'R%s' % m.group(2)] = int(m.group(3))
-    mine = {(r['readers'][0], r['readers'][-1]): sum(per[x] for x in r['readers']) for r in meta['rounds']}
-    same('records of each round and the number its own section of BACKFILL-20261231.md states', {k: mine.get(k) for k in told}, told)
+            for k, n in re.findall(r'\bReader (R\d+) \((\d+) records', sec):      # a reader that the section names apart
+                told[k, k] = int(n)
+    span = lambda a, b: ['R%d' % k for k in range(int(a[1:]), int(b[1:]) + 1)]
+    mine = {k: sum(per[x] for x in span(*k)) if any(set(span(*k)) <= set(r['readers']) for r in meta['rounds']) else None for k in told}
+    same('records of each round and the number its own section of BACKFILL-20261231.md states', mine, told)
+    ok('every reader of a round that has a section is in one of these numbers', {x for r in meta['rounds'][1:] for x in r['readers']} - {x for k in told for x in span(*k)} <= {'R%d' % k for k in range(14, 20)}, 'the section of R14 to R19 states no number')
     ok('at least six rounds state their number of records', len(told) >= 6, len(told))
     rows = [l for l in read(os.path.join(AUDIT, 'AUDIT.md')).split('## 8. ')[1].splitlines() if l.startswith('| ') and not l.startswith(('| Lane result', '|---'))] if '## 8. ' in read(os.path.join(AUDIT, 'AUDIT.md')) else []
     ok('every row of the literature comparison (AUDIT.md section 8) is kept word for word', ['| %s | %s | %s |' % (r['result'], r['nearest'], r['same']) for r in cl['novelty']] == rows, '%d rows' % len(rows))
@@ -810,7 +814,7 @@ def page_checks(dag):
     same('home: every view card has both of its pictures', c['images'], 2 * c['views'])
     for v, p in P.items():
         for h in p.get('hues', []):
-            ok('%s, %s: every coloured pixel has the hue of a role (%s)' % (p['page'], h['theme'], h['state'].replace('atlasView.', '').replace(',true', '')), h['bad'] <= max(40, .004 * h['colour']), '%d coloured pixels, %d of another hue %s' % (h['colour'], h['bad'], h['odd'][:2] if h['bad'] else ''))
+            ok('%s, %s: every coloured pixel has the hue of a role (%s)' % (p['page'], h['theme'], h['state'].replace('atlasView.', '').replace(',true', '')), h['bad'] <= max(40, next((x for x in jload(os.path.join(HERE, 'views.json')) if x['page'] == p['page']), {}).get('edges', .004) * h['colour']), '%d coloured pixels, %d of another hue %s' % (h['colour'], h['bad'], h['odd'][:2] if h['bad'] else ''))
     e = P['claims']['probe']
     ok('claims: nothing invented. Shuffled rows give the same picture', all(e['shuffled']) and len(e['shuffled']) == 3)
     ok('claims: nothing hidden. Every single change of a fact changes exactly its own mark', not e['changed']['miss'] and e['changed']['tried'] > 200, e['changed']['miss'][:3] or '%d changes tried' % e['changed']['tried'])
@@ -823,6 +827,7 @@ def page_checks(dag):
     results_page(P['results'])
     results_page(P['gaussian'], 'gaussian')
     papers_page(P['papers'])
+    islands_page(P['islands'])
     home_page(P['home'])
     stills_check()
     g = read_js('lanes.js')['agree']
@@ -878,6 +883,8 @@ def pictures_check():
         ok('%s: each file is the one that the render script wrote' % d, not other and set(M) == set(want), ', '.join(other) or '%d files' % len(want))
         if d == 'plates':                                     # a plate must carry each claim with all of its conditions
             cut = {f: len(re.findall(r'<text[^>]*>[^<]*(?:\u2026|\.\.\.)[^<]*</text>', read(os.path.join(ATLAS, d, f)))) for f in want if f.endswith('.svg')}
+            own = sum(len(re.findall('\u2026|\\.\\.\\.', t)) for _, _, t in read_js('islands.js')['typical'])              # three dots that stand in a quote itself
+            cut['islands.svg'] = max(0, cut['islands.svg'] - own)
             ok('plates: no text is cut', not any(cut.values()), cut)
         old = [f for f, (page, s) in want.items() if M.get(f, {}).get('from') != made_from(page, s)]
         ok('%s: none is older than its page or its data' % d, not old, ', '.join(old) or 'all made from the present files')
@@ -969,7 +976,7 @@ def gaussian_checks():
     left, right = gs.six()
     high, m = gs.charts()[1], int(re.search(r'then has (\d+) monomials', md)[1])
     ok('Theorem 5: both sides of the identity are the same polynomial, and the expansion for the upper bound has as many terms as the text says, all positive', left == right and m == len(high) and min(high.values()) > 0 and X['chart'] == sorted([*k, v] for k, v in high.items()), '%d and %d terms' % (len(left), m))
-    ok('the note names what is not in Lean', X['lean'] and set(X['lean']) == set(gs.LEAN) and all(v['names'] == gs.LEAN[k][0] and v['not_'] == gs.LEAN[k][1] for k, v in X['lean'].items()) and all(re.search(r'\b%s\b' % w, re.search(r'Not in Lean: ([^.]+)\.', md)[1]) for w in ('Theorem 1', 'Theorem 3', 'Theorem 5', 'Theorem 6', 'Theorem 7')) and not re.search(r'Theorem 2\b', re.search(r'Not in Lean: ([^.]+)\.', md)[1]))
+    ok('the note names what is not in Lean', X['lean'] and set(X['lean']) == set(gs.LEAN) and all(v['names'] == gs.LEAN[k][0] and v['not_'] == gs.LEAN[k][1] for k, v in X['lean'].items()) and all(re.search(r'\b%s\b' % w, re.search(r'Not in Lean: ([^.]+)\.', md)[1]) for w in ('Theorem 1', 'Theorem 3', 'Proposition 4', 'Theorem 5', 'Theorem 6', 'Theorem 7')) and re.findall(r'[^,]*Theorem 2\b[^,]*', re.search(r'Not in Lean: ([^.]+)\.', md)[1]) == [' the family of states in Theorem 2 (c)'])
     P = gs.picture()
     low, second, third, a, b = (v[0] / v[1] for v in (P['low'], P['second'], P['third'], *P['squares']))
     amount = math.log(second * third * a * b / low ** 2) / 2
@@ -1035,6 +1042,59 @@ def manifest_check():
     ok('MANIFEST.tsv: every file of the atlas with its size and its sha256, as it stands now', rows == now, bad[:6] or '%d files, %.1f MB' % (len(now), sum(int(r[1]) for r in now) / 1e6))
 
 
+def islands_checks():
+    """the landscape of all quotes: the likeness counted again by other code, the groups at every level, and the plate"""
+    say()
+    say('4m. The landscape of all quotes')
+    import islands as il
+    X, R = read_js('islands.js'), read_js('records.js')
+    N, c, E = len(R), X['cells'], [(a / 1e4, i, j) for a, i, j in X['edges']]
+    cells = {(c[k], c[k + 1]): (c[k + 2] / 1e4, c[k + 3]) for k in range(0, len(c), 4)}
+    ok('islands: one column for each record of a reader', sorted(i for _, i in cells.values() if i >= 0) == list(range(N)), '%d columns' % sum(i >= 0 for _, i in cells.values()))
+    ok('islands: record, lane and role stand beside the right column', X['ids'] == [r['id'] for r in R] and [X['lanes'][k] for k in X['lane']] == [r['lane'] for r in R]
+       and all((k < 0 and len({w for w in X['roles'] if re.search(r'\b%s\b' % w, (r['role'] or '').lower())}) != 1) or (k >= 0 and X['roles'][k] in (r['role'] or '').lower()) for k, r in zip(X['role'], R)), dict(Counter(X['role'])))
+    # the likeness once more, by its definition and for all pairs of a sample
+    def count(t):
+        t = re.sub(r'\]\([^)\s]*\)', ' ', t)
+        t = re.sub(r'https?://\S+', ' ', t)
+        t = re.sub(r'\\[A-Za-z]+', ' ', t)
+        t = ' '.join(re.sub(r'\b[0-9a-f]{7,64}\b', lambda m: ' ' if re.search(r'\d', m[0]) and re.search('[a-f]', m[0]) else m[0], t).split())
+        return Counter(w for w in (v.strip("'\u2019-_").lower() for v in re.findall(il.WORD, t)) if len(w) >= 2 and w not in il.STOP)
+    B = [count(r['claim']) for r in R]
+    has = Counter(w for b in B for w in b)
+    weight = [{w: (1 + math.log(n)) * (math.log(N) - math.log(has[w])) for w, n in b.items() if has[w] >= 2} for b in B]
+    norm = [math.sqrt(math.fsum(x * x for x in v.values())) for v in weight]
+    high = {i: h for h, i in cells.values() if i >= 0}
+    some = random.Random(11).sample(range(N), 240)
+    worst = max(abs(max([math.fsum(x * weight[j][w] for w, x in weight[i].items() if w in weight[j]) / norm[i] / norm[j] for j in range(N) if j != i and norm[i] and norm[j]] or [0]) - high[i]) for i in some)
+    ok('islands: the height of a column is the likeness to the most alike of all other quotes, counted again by other code', worst < 1e-4, '%d columns against all quotes, largest difference %.1e' % (len(some), worst))
+    bad = [k for k in range(12, 101) if sorted(map(sorted, il.groups(E, N, k / 100))) != sorted(sorted(v) for v in il.lands(cells, k / 100) if len(v) > 1)]
+    ok('islands: at each of 89 levels the land falls into the same groups as the quotes', not bad, bad or 'from 0.12 to 1.00')
+    curve, outside = [], {'Drive notes', 'collected files', 'other'}
+    for k in range(12, 101):
+        g = il.groups(E, N, k / 100)
+        curve.append([k, len(g), sum(map(len, g)), sum(len({R[i]['lane'] for i in v} - outside) > 1 for v in g), max(map(len, g), default=0)])
+    ok('islands: the curves are the counts', curve == X['curve'])
+    ok('islands: who had whom agrees with the order of reading, and no two commits stand without common earlier text', all(X['before'][a] > X['before'][b] for a, row in enumerate(X['past']) for b, v in enumerate(row) if v == '2') and not any('0' in row for row in X['past']), '%d commits' % len(X['commits']))
+    ok('islands: the quotes on the plate are the words of the records', all(t == R[i]['claim'] and i in g for g, i, t in X['typical']), '%d groups' % len(X['typical']))
+    # who had whom, counted again from the records themselves
+    def who(g):
+        at = [((R[i]['src'] or {}).get('commit') or '')[:12] for i in g]
+        at = [X['commits'].index(c) if c in X['commits'] else None for c in at]
+        name = [(R[i]['src'] or {}).get('path') or R[i]['source'] for i in g]
+        had = pairs = unknown = 0
+        for a, b in itertools.combinations(range(len(g)), 2):
+            if at[a] is None or at[b] is None:
+                unknown += not (at[a] is at[b] and name[a] == name[b])
+            elif at[a] != at[b] and R[g[a]]['lane'] != R[g[b]]['lane']:
+                pairs += 1
+                had += '2' in (X['past'][at[a]][at[b]], X['past'][at[b]][at[a]])
+        return '%d %d %d %d' % (len({R[i]['lane'] for i in g} - outside), had, pairs, unknown)
+    t = read(os.path.join(ATLAS, 'plates', 'islands.svg'))
+    same('islands.svg: lanes in each listed group, pairs in which one had the other, pairs from different lanes, pairs that the record cannot settle', re.findall(r'data-who="([^"]*)"', t), [who(g) for g, _, _ in X['typical']])
+    same('islands.svg: hexagons, dots and listed groups', [sum(map(int, re.findall(r'data-tone="\d" data-n="(\d+)"', t))), len(re.findall(r'data-role="', t)), len(re.findall(r'data-group="', t))], [N, sum(k >= 0 for k in X['role']), len(X['typical'])])
+
+
 def papers_checks():
     """the three papers: the numbers again, each verdict against the words that it rests on, and the plate"""
     say()
@@ -1061,6 +1121,25 @@ def papers_checks():
     same('papers.svg: edges, hidden states and states of the 24-cell', [len(re.findall('data-%s="' % k, t)) for k in ('edge', 'hidden', 'state')], [24, 8, 24])
     same('papers.svg: outcomes that occur and outcomes that a rule excludes', [len(re.findall('data-cell="', t)), len(re.findall('data-barred="', t))], [sum(sum(l['support']) for l in X['bell']['laws'].values()), 16 - sum(X['bell']['laws']['same']['support'])])
     same('papers.svg: the rungs of the ladder', re.findall(r'data-rung="([\d/]+)"', t), ['%d/%d' % tuple(l['value']) for l in X['ladder']])
+
+
+def islands_page(p):
+    X, c, q = read_js('islands.js'), p['counts'], p['probe']
+    N = len(X['role'])
+    same('islands: columns, and quotes in the list of lanes', [c['columns'], c['lanes']], [N, len(X['lanes'])])
+    tie = lambda i, j: min(X['commit'][i], X['commit'][j]) >= 0 and X['lane'][i] != X['lane'][j] and X['commit'][i] != X['commit'][j] and '2' not in (X['past'][X['commit'][i]][X['commit'][j]], X['past'][X['commit'][j]][X['commit'][i]])
+    same('islands: pairs in nearly the same words without a record of reading', c['copies'], sum(a >= 8500 and tie(i, j) for a, i, j in X['edges']))
+    ok('islands: every column is drawn as high as its number, each in a place of its own', q['height'] < 1e-4 and q['places'] == q['n'] == len(X['cells']) // 4, '%d cells, largest difference %.1e' % (q['n'], q['height']))
+    want = Counter({str(k + 1): v for k, v in Counter(X['role']).items() if k >= 0})
+    want['0'] = sum(k < 0 for k in X['role'])
+    want['ground'] = q['n'] - N
+    same('islands: columns by colour', {k: v for k, v in sorted(q['tones'].items())}, dict(sorted(want.items())))
+    ok('islands: the pieces of land that are drawn are the groups that the panel counts, and the sheet stands at the level', all(a == b and same_ and sheet for _, a, b, same_, sheet in q['levels']), [v[:2] for v in q['levels']])
+    ok('islands: no name covers another', q['names'] > 5 and q['covered'] == 0, '%d names' % q['names'])
+    R = read_js('records.js')
+    same('islands: columns in colour for each question', sorted(q['questions']), ['O%d:%d' % (k, sum('O%d' % k in (r['obligations'] or []) for r in R)) for k in (1, 2, 3, 4)])
+    for k in p.get('keys', []):
+        ok('islands, keyboard: ' + k['name'], {'the slider works from the keyboard': '14' in str(k['got']) or 'group' in str(k['got']), 'and back to the lowest level': 'group' in str(k['got']), 'Enter on a group opens one of its quotes': str(k['got']).isdigit()}[k['name']], str(k['got'])[:60])
 
 
 def papers_page(p):
@@ -1278,6 +1357,7 @@ def main():
     results_checks()
     gaussian_checks()
     papers_checks()
+    islands_checks()
     pictures_check()
     print_check()
     words_check()

@@ -118,7 +118,7 @@ def main():
     N = jload(os.path.join(HERE, 'papers_notes.json'))
     claims = []
     for c in N['claims']:
-        assert c['paper'] in N['papers'] and c['holds'] in N['holds'] and c['known'] in N['known'] and os.path.exists(os.path.join(CAND, c['log'])), c['claim']
+        assert c['paper'] in N['papers'] and c['holds'] in N['holds'] and c['known'] in N['known'] and (not c.get('was') or c['was'][0] in N['holds'] and c['was'][0] != c['holds']) and os.path.exists(os.path.join(CAND, c['log'])), c['claim']
         claims.append({**c, 'quotes': [[f, find(f, q), q] for f, q in c['quotes']]})
     ladder = [{**l, 'quote': [l['quote'][0], find(*l['quote']), l['quote'][1]]} for l in N['ladder']]
     pin = lambda q: [q[0], find(*q), q[1]]

@@ -2,6 +2,18 @@
 
 Agent-written. Newest first.
 
+## 14. Which quotes are alike, and version 115 of the deep pass
+- **New data.** The night round of 1 to 2 January: 86 claims, 82 relations, 3,838 records, 183 pinned commits, and four new lanes. Seven new claims. None changes the verdict: none of O1 to O4 is forced.
+- **A verdict changed.** Paper 03 claims both bounds for free fermions if one party has one mode, and its proof had a gap. The deep pass closed it on 2 January. The papers page shows the new verdict, and what it was before. A second claim of that paper, the reduction to parties with m, m and 2m modes, now has a written proof and its own row.
+- **A new view: [islands.html](islands.html).** All 3,838 quotes of all readers stand as one landscape. Each quote is a column. Its height is its likeness to the quote that it is most like. Raise the level, and what stays hangs together in groups that say nearly the same. The picture is exact: at each of 89 levels the land falls into the same groups as the quotes. A check counts both.
+- Open a quote: the quote that it is most like stands beside it, with the words that they share. Then comes its group, in the order of reading, and one sentence on who had read whom. So ten lanes that say the same do not look like ten independent voices.
+- It found something. Some pairs of lanes hold the same sentence in nearly the same words, and no record shows that one had read the other. So the record of who read whom is not complete. The page lists these pairs.
+- Show one lane, one role or one question, and the other columns turn pale. Search finds every quote.
+- The likeness counts words, not meaning. The page says so, and what does not count: common words, the targets of links, commit ids and TeX commands.
+- A print plate with the largest groups by number.
+- **The note on free fermions was read again** by a ninth AI referee, who found no hole in the proofs. Four errors outside them are corrected: an inverted number, a sentence under Figure 1, and two statements on credit and on Lean. REVIEW.md lists all points.
+- One more exact bound, from that referee: if one party with k modes is maximally mixed, GM2 is at most k times log((1+√2)/2), and this value is reached.
+
 ## 13. Sharp bounds for free fermions, from both sides
 - **New mathematics.** [GAUSSIAN.md](GAUSSIAN.md) now holds for every pure state of free fermions that three parties share, with any number of modes:
   - **Lower bound.** $16\,GM_2$ is at least the sum of the squares of three products of correlations. So $GM_2$ is never negative, and it is zero exactly if the state is built from pairs. 16 is the best number. These are Conjectures E and E* of the deep pass, with the constant that its searches suggested.

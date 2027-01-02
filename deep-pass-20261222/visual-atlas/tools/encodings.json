@@ -689,6 +689,63 @@
     "fact": "Nothing. They only help the eye with depth",
     "map": "they carry no fact, and the contract says so"
    }
+  ],
+  "islands": [
+   {
+    "look": "Column",
+    "fact": "One quote that a reader recorded",
+    "map": "one column for each of the quotes, and each has the same ground area"
+   },
+   {
+    "look": "Height of a column",
+    "fact": "The likeness of the quote to the quote that it is most like",
+    "map": "linear, from 0 to 1: the cosine of the two word counts"
+   },
+   {
+    "look": "Pale ground between columns",
+    "fact": "No quote. It keeps two groups apart. Its height is the likeness at which the two groups beside it join",
+    "map": "the same scale as the columns"
+   },
+   {
+    "look": "The sheet that cuts through the landscape",
+    "fact": "The level that you choose",
+    "map": "land above it that hangs together is one group: each quote in it is at least that like another one in it. Two groups join at exactly the level at which a chain of quotes joins them"
+   },
+   {
+    "look": "Colour of a column",
+    "fact": "The role that the reader gave, if it is exactly one",
+    "map": "the same colours as in the claim graph; grey: no role, or more than one"
+   },
+   {
+    "look": "Pale column",
+    "fact": "It is not in the lane, role or question that you chose, or not in the group of the quote that you opened",
+    "map": "in or out"
+   },
+   {
+    "look": "Black column with a pin",
+    "fact": "The quote that you opened",
+    "map": "one at a time"
+   },
+   {
+    "look": "Words over a group",
+    "fact": "The words that weigh most in it, and the number of its quotes",
+    "map": "the largest sums of the word weights"
+   },
+   {
+    "look": "Place in the landscape",
+    "fact": "Only which columns hang together at which level. Where a group lies, and which side it turns to, says nothing",
+    "map": "the grid is filled from the highest level down"
+   },
+   {
+    "look": "Dark line on the curve",
+    "fact": "The number of groups, or of quotes in groups, at each level",
+    "map": "counted at 89 levels"
+   },
+   {
+    "look": "Light and shadow",
+    "fact": "Nothing. They only help the eye with depth",
+    "map": "none"
+   }
   ]
  }
 }

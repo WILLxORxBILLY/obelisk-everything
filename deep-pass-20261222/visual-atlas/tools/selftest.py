@@ -113,6 +113,9 @@ FAULTS = [
     ('an open claim of the deep pass is shown as proved by it', edit('papers.js', lambda o: next(c for c in o['claims'] if c['holds'] == 'open').update(holds='proved')), 'the page holds the verdicts of the notes'),
     ('a known result is shown as new', edit('papers.js', lambda o: next(c for c in o['claims'] if c['known'] == 'superseded').update(known='new')), 'the page holds the verdicts of the notes'),
     ('the words behind a verdict are altered', edit('papers.js', lambda o: o['claims'][0]['quotes'][0].__setitem__(2, 'This is new in every respect.')), 'every verdict quotes its source word for word'),
+    ('two quotes of the landscape change places', edit('islands.js', lambda o: o['cells'].__setitem__(slice(None), (lambda c, a, b: [*c[:a], c[b], *c[a + 1:b], c[a], *c[b + 1:]])(o['cells'], *sorted([next(k for k in range(3, len(o['cells']), 4) if o['cells'][k] == 7), next(k for k in range(3, len(o['cells']), 4) if o['cells'][k] == 2500)])))), 'the height of a column is the likeness'),
+    ('the ground between two groups is raised', edit('islands.js', lambda o: [o['cells'].__setitem__(k - 1, 6000) for k in [k for k in range(3, len(o['cells']), 4) if o['cells'][k] < 0][:4000]]), 'at each of 89 levels the land falls into the same groups'),
+    ('one lane is said to have had another one that it never read', edit('islands.js', lambda o: o['past'].__setitem__(0, '2' * len(o['past'][0]))), 'who had whom agrees with the order of reading'),
     ('a probability in a Bell table is changed', edit('papers.js', lambda o: o['bell']['laws']['same']['values'].__setitem__(3, [1, 9])), 'come out the same again, in exact fractions'),
     ('a claim vanishes from the print plate', text('plates/claims.svg', 'data-n="R5-any"', 'data-x="R5-any"'), 'claims.svg: claims drawn'),
 ]

@@ -16,8 +16,8 @@ What the atlas was built from.
 | `deep_pass_commit` | text | The newest commit that touches the files the atlas reads |
 | `deep_pass_version` | whole number | The newest numbered version of the deep pass at that commit |
 | `deep_pass_subject` | text | The first line of that commit message |
-| `rounds` | list, 9 entries | The reading rounds: name, what was read, the readers, the number of pinned commits, and the place. When something was collected stands there as a fact about the collection, not about the theory |
-| `readers` | list, 52 entries | Each reader file with its number of records |
+| `rounds` | list, 10 entries | The reading rounds: name, what was read, the readers, the number of pinned commits, and the place. When something was collected stands there as a fact about the collection, not about the theory |
+| `readers` | list, 63 entries | Each reader file with its number of records |
 | `record_count` | whole number | All reader records |
 | `sources` | list, 11 entries | Each source file with its sha256 |
 
@@ -41,12 +41,12 @@ The claim graph of the joint audit, with its records, its history and the audits
 | `evidence` | map, 4 entries | For each obligation, whether the countermodels were rechecked by the deep pass in full, in part or not, in the words of the verdict |
 | `open` | text | What AUDIT.md says is open |
 | `novelty` | list, 10 entries | The novelty section of AUDIT.md |
-| `nodes` | list, 79 entries | The claims: id, obligation, role, label, sources, evidence, round, recheck, conditions, changes by later rounds, corrections |
-| `edges` | list, 75 entries | The relations: source, target, kind (rests, restricts, refines, agrees, analogy), and the line in dag.json |
+| `nodes` | list, 86 entries | The claims: id, obligation, role, label, sources, evidence, round, recheck, conditions, changes by later rounds, corrections |
+| `edges` | list, 82 entries | The relations: source, target, kind (rests, restricts, refines, agrees, analogy), and the line in dag.json |
 | `releases` | list, 15 entries | The releases of other lanes that the audit took in |
-| `replies` | list, 74 entries | The replies of other lanes, each with its quote |
+| `replies` | list, 95 entries | The replies of other lanes, each with its quote |
 | `history` | map, 4 entries | Every committed edition of dag.json, and what changed from one to the next |
-| `records` | map, 247 entries | The reader records that claims cite, in full |
+| `records` | map, 292 entries | The reader records that claims cite, in full |
 | `findings` | map, 6 entries | The audit findings that touch a claim |
 | `unresolved` | list, 0 entries | Sources of dag.json that no record answers to. It must be empty |
 
@@ -61,8 +61,8 @@ Where each claim stands on the plate.
 | Field | Shape | Meaning |
 |---|---|---|
 | `key` | text | A fingerprint of the claims that the layout was made for |
-| `band` | map, 77 entries | For each claim, its horizontal band: open, verdict, carrier, supported, supplied |
-| `level` | map, 79 entries | For each claim, the longest chain of support below it |
+| `band` | map, 84 entries | For each claim, its horizontal band: open, verdict, carrier, supported, supplied |
+| `level` | map, 86 entries | For each claim, the longest chain of support below it |
 | `screen` | map, 9 entries | Boxes, lines and sizes for the page |
 | `print` | map, 9 entries | The same for the print plate |
 
@@ -80,7 +80,7 @@ All reader records.
 - **Made by:** `tools/build_data.py`
 - **From:** `backfill-20261231/readers/*.jsonl`
 - **On a page:** `window.ATLAS.records`
-- **Shape:** list, 3,150 entries
+- **Shape:** list, 3,838 entries
 
 | Field | Shape | Meaning |
 |---|---|---|
@@ -111,12 +111,12 @@ Who read whom, before writing.
 
 | Field | Shape | Meaning |
 |---|---|---|
-| `lanes` | list, 44 entries | Each lane: branch, writer, number of commits, its pinned commits, its place in the order of reading |
-| `of` | list, 3,126 entries | For each commit, its lane |
-| `ranks` | list, 3,126 entries | For each commit, the most hand-overs from lane to lane before it |
-| `pairs` | list, 872 entries | For each two pinned lanes, what the later had of the earlier, and by which place |
-| `via` | list, 555 entries | For each pair, the chain of hand-overs that shows it |
-| `agree` | list, 25 entries | For each relation of the kind "agrees": which side had the other before it wrote |
+| `lanes` | list, 48 entries | Each lane: branch, writer, number of commits, its pinned commits, its place in the order of reading |
+| `of` | list, 3,463 entries | For each commit, its lane |
+| `ranks` | list, 3,463 entries | For each commit, the most hand-overs from lane to lane before it |
+| `pairs` | list, 983 entries | For each two pinned lanes, what the later had of the earlier, and by which place |
+| `via` | list, 671 entries | For each pair, the chain of hand-overs that shows it |
+| `agree` | list, 28 entries | For each relation of the kind "agrees": which side had the other before it wrote |
 | `commits` | whole number | Number of commits |
 | `readings` | whole number | Number of places where one lane starts from, merges or names work of another |
 | `top` | whole number | The highest rank |
@@ -162,6 +162,34 @@ The commit that first added a file which a claim stands on.
 | commit | The commit |
 | lane | The branch |
 | file | The path |
+
+## `data/islands.js`
+
+How alike the quotes of all reader records are, the groups that follow at each level, and the landscape that shows them.
+
+- **Made by:** `tools/islands.py`
+- **From:** `records.js` and the two tables of the lanes
+- **On a page:** `window.ATLAS.islands`
+
+| Field | Shape | Meaning |
+|---|---|---|
+| `sum` | text | The sha256 of all record ids and quotes, in order |
+| `lanes` | list, 43 entries | The names of the lanes |
+| `lane` | list, 3,838 entries | For each record, its lane: a place in the list `lanes` |
+| `ids` | list, 3,838 entries | For each record, its id |
+| `typical` | list, 22 entries | The largest groups at the level 0.35, at most 24: the records in the group, the one of up to 200 letters that is most like the others, and its words |
+| `roles` | list, 6 entries | The names of the evidence roles |
+| `role` | list, 3,838 entries | For each record: the place of its role in `roles`, -1 if the reader gave none, -2 if more than one |
+| `words` | list, 4,254 entries | The words that are used as names of groups: no bare numbers and no swear words. The quotes stay as they are |
+| `top` | list, 3,838 entries | For each record, up to five pairs: a place in `words`, and 100 times the weight of that word |
+| `edges` | list, 3,835 entries | The maximum spanning tree of likeness: 10,000 times the likeness, and the two records. At each level it joins the same groups as all pairs do |
+| `cells` | list, 49,532 entries | The landscape, four numbers for each cell: two coordinates on the grid of hexagons, 10,000 times the height, and the record or -1 for ground without a quote |
+| `commits` | list, 174 entries | The source commits of the records |
+| `commit` | list, 3,838 entries | For each record, its source commit: a place in `commits`, or -1 if none is known |
+| `file` | list, 3,838 entries | For each record without a source commit, a number for the file that holds it. Two records with one number stand in one file. Otherwise -1 |
+| `before` | list, 174 entries | For each source commit, the number of commits in its past. So a commit has a larger number than each one that it had |
+| `past` | list, 174 entries | For each source commit one row with one digit for each other one. 2: it had that commit in its past, through git or because it read it. 1: both have earlier text in common. 0: nothing in common |
+| `curve` | list, 89 entries | For each level in hundredths: the number of groups, the number of quotes in them, the number of groups with quotes from two or more lanes (Drive notes and collected files count as no lane), and the size of the largest |
 
 ## `data/algebra.js`
 
@@ -260,7 +288,7 @@ Three manuscripts of December, each claim with two verdicts, and the exact numbe
 | `holds` | map, 7 entries | The words and the evidence role for each answer to "does it hold?" |
 | `known` | map, 4 entries | The same for "was it known?" |
 | `papers` | map, 3 entries | The three papers |
-| `claims` | list, 20 entries | The claims, each with its verdicts and the quotes that carry them, with file and line |
+| `claims` | list, 21 entries | The claims, each with its verdicts and the quotes that carry them, with file and line |
 | `ladder` | list, 4 entries | Four largest visibilities, each with its quote |
 | `lower` | list, 3 entries | The quote that eight hidden states are needed |
 | `critical` | list, 3 entries | The quote that the list of critical points is complete |
@@ -283,7 +311,7 @@ GAUSSIAN.md as data.
 | `tested` | map, 7 entries | For each statement, what its exact test covered |
 | `claim` | map, 0 entries | Empty: no statement is tied to the claim graph |
 | `lean` | map, 5 entries | For each statement, the Lean theorems behind it and what they do not cover |
-| `refs` | map, 14 entries | The works cited |
+| `refs` | map, 15 entries | The works cited |
 | `chart` | list, 81 entries | The expansion behind the upper bound of Theorem 4: exponents and coefficient |
 | `picture` | map, 6 entries | The state of Figure 1 in exact fractions: the eigenvalues and their weights, the three means, the number q, the two quotients that q does not exceed, and the two means of squares |
 
@@ -320,7 +348,7 @@ The encoding contract: what every colour and every mark stands for.
 | `colour` | map, 9 entries | For each evidence role: hue, name, meaning |
 | `neutral` | map, 2 entries | What the greys stand for |
 | `ties` | map, 3 entries | What ink, dash and weight stand for |
-| `views` | map, 7 entries | For each view: each mark, its fact and its map |
+| `views` | map, 8 entries | For each view: each mark, its fact and its map |
 | `hex` | map, 2 entries | The colours, light and dark |
 | `words` | list, 33 entries | The special words in the claims: the word, the pattern that finds it, its meaning, and the record or statement that the meaning comes from |
 

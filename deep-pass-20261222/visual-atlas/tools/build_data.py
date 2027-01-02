@@ -42,6 +42,10 @@ def rounds():
         rm = re.search(r'\bR(\d+) to R(\d+)\b', s)
         if rm:
             who[name] = list(range(int(rm.group(1)), int(rm.group(2)) + 1))
+            who[name] += [int(k) for k in re.findall(r'\bReader R(\d+) \(\d+ records', s) if int(k) not in who[name]]        # a reader that the section names apart, for the Drive files
+    # two rounds can have one title ("The night round"). Then the day in the same heading tells them apart
+    titles = [v[1] for v in head.values()]
+    head = {k: (n, t if titles.count(t) < 2 else '%s, %s' % (t, when.split(',')[0]), when) for k, (n, t, when) in head.items()}
     lost = [r for r in order if r not in head and r != 'backfill'] + [r for r in head if r not in order]
     if lost or len({v[1] for v in head.values()}) != len(head):
         raise SystemExit('rounds of PINNED-COMMITS.tsv and sections of BACKFILL-20261231.md do not match one to one: %s' % (lost or head))
@@ -181,8 +185,11 @@ def editions():
         print('no full git history here: %d editions of dag.json read from data/editions.json' % len(have['editions']))
         return have['editions']
     c, _, subj = git('log', '-1', '--format=%H%x09%s', '--', *SEEN).partition('\t')
-    numbers = re.findall(r'deep pass v(\d+)', git('log', '-60', '--format=%s', '--', *SEEN))      # the newest numbered version; a commit after it may carry no number
-    now = dict(head=dict(commit=c, subject=subj, version=int(numbers[0]) if numbers else have.get('head', {}).get('version') if have.get('head') else None), editions=got)
+    # the newest numbered version: in the titles of the commits (a commit after it may carry no number), and in the list of versions of the write-up
+    numbers = re.findall(r'(?i)deep pass v(\d+)', git('log', '-60', '--format=%s', '--', *SEEN))[:1] + re.findall(r'(?m)^\*\*Version (\d+)\.\*\*', read(os.path.join(DEEP, 'WRITE-UP.md')))[:1]
+    if len(set(numbers)) != 1:
+        print('the titles of the commits and the write-up name different versions: %s. The larger one counts.' % numbers)
+    now = dict(head=dict(commit=c, subject=subj, version=max(map(int, numbers))), editions=got)
     if now != have:
         with open(STORE, 'w', encoding='utf8') as f:
             f.write('{"head":%s,\n"editions":[\n%s\n]}\n' % (json.dumps(now['head'], ensure_ascii=False), ',\n'.join(json.dumps(e, ensure_ascii=False, separators=(',', ':')) for e in got)))

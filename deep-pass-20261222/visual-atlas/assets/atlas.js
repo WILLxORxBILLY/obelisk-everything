@@ -45,6 +45,7 @@
     { id: 'twins', href: 'twins.html', title: 'Twins' },
     { id: 'shares', href: 'shares.html', title: 'Shares' },
     { id: 'lanes', href: 'lanes.html', title: 'Reading' },
+    { id: 'islands', href: 'islands.html', title: 'Quotes' },
     { id: 'algebra', href: 'algebra.html', title: 'Algebra' }
   ];
 
@@ -56,7 +57,7 @@
     { id: 'twins', href: 'twins.html', big: true, title: 'Twin worlds', text: 'For each obligation, two models that keep the same rules. They show the same face, equal down to the pixel. Turn them: the face comes off, and the fact that it does not show comes into view. Then add a reading or a rule, and see what it takes to tell them apart.', count: 'Four pairs of worlds, computed exactly', alt: 'Two boxes with the same words on their faces. The faces are taken off. Inside the left box two strands run straight. Inside the right box they wind round each other.' },
     { id: 'algebra', href: 'algebra.html', big: true, title: 'The algebra as solid objects', text: 'The double cover, the sixteen ways two contacts can meet, the quarter turns, the half twist and the odd ring. Work them by hand, print them, or open them in CAD. Grey has no sign, white is +1, black is \u22121. Each object stands on a dashed frame, because its premises are supplied.', count: 'Five objects, exact, as GLB, STEP and STL', alt: 'Five grey, white and black objects on a table, each on a dashed amber frame: sixteen small graphs, a cage of twin beads, eight globes, two strips and a ring' },
     { id: 'shares', href: 'shares.html', big: true, title: 'What the order does to the shares', text: 'Acts in five orders. In rounds the shares tend to equal. One act at a time they go wherever you ask. Level by level they tend to equal at completed levels, and can walk anywhere in between. Every order is supplied. Ask for shares of your own, and see them come out.', count: 'Five orders, exact up to numbers with 421 digits; 1,000 simulated runs', alt: 'Three tetrahedra. In the first, blue lines run from many starts to one point. In the second, red lines run from one point to fifteen amber targets. In the third, a red line fills the whole solid.' },
-    { id: 'records', title: 'Every record on one map', text: `All ${A.fmt(M.record_count)} quoted records, placed by meaning, with the quote one hover away.` }
+    { id: 'islands', href: 'islands.html', big: true, title: 'Which quotes are alike', text: `All ${A.fmt(M.record_count)} quotes of all readers as one landscape. A column is as high as the quote is like the quote that it is most like. Raise the level: what stays hangs together in groups that say nearly the same. Open a group, and see which lane had read which before it wrote.`, count: 'One column for each quote, exact at every level', alt: 'A round landscape of some thousand hexagonal columns. Groups of high columns stand like islands in pale ground, each with a few words above it.' }
   ];
 
   /* ------------------------------------------------------------------ small DOM helpers */

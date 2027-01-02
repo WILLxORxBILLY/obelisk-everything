@@ -105,6 +105,32 @@
       const mm = 594;
       return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${mm}mm" height="${f((mm * H) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>Who read whom before writing</title><desc>${esc(sub)}</desc><rect width="${W}" height="${H}" fill="${col('surface')}"/>${plain(S.join(''))}</svg>`, mm: [mm, f((mm * H) / W)] };
     },
+    /* islands: the landscape of all quotes from above, with its largest groups by number */
+    islands: () => {
+      const X = D.islands, I = A.isle, t = 0.35, W = 1760, pad = 44, M = 1040, S = [], body = (s, x, y, w, n, size, c, o) => { const l = A.wrap(s, `${(o && o.w) || 400} ${size}px 'Inter Atlas'`, w, n); l.forEach((q, i) => S.push(T(x, y + i * (size + 3), q, size, { c: c || 'ink-2', ...o }))); return y + l.length * (size + 3); };
+      const G = A.isleGroups(t), C = X.curve.find((c) => c[0] === 35), sub = `All ${A.fmt(I.N)} quotes that the readers recorded, seen from above. Each hexagon is one quote. The darker it is, the more it is like the quote that it is most like. A line runs round each group at the level ${t}: ${G.length} groups with ${C[2]} quotes, ${C[3]} of them with quotes from more than one lane. Likeness counts words, not meaning.`;
+      S.push(T(pad, 46, 'Which quotes are alike', 30, { w: 660 }), ...A.wrap(sub, "400 15px 'Inter Atlas'", W - 2 * pad, 2).map((q, i) => T(pad, 70 + i * 19, q, 15, { c: 'ink-2' })));
+      const m = A.isleMap(M, col, t), my = 118, rx = pad + M + 40, rw = W - pad - rx;
+      S.push(`<g transform="translate(${pad} ${my})">${m.svg}</g>`);
+      const least = Math.min(...X.typical.map(([q]) => q.length)); S.push(T(rx, 134, `The groups of ${['two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][least - 2] || least} or more at this level`, 15, { w: 640 }));
+      let y = body('Number on the map, and number of quotes. Then the words that weigh most, one of the quotes, and who had read whom.', rx, 153, rw, 2, 10.6) + 10;
+      X.typical.forEach(([q, i, text], k) => {
+        const cs = q.map((j) => I.of[j]), cx = cs.reduce((s, c) => s + m.X0(c), 0) / cs.length + pad, top = Math.min(...cs.map((c) => m.Y0(c))) + my, n = String(k + 1), who = A.isleWho(q);
+        S.push(`<rect x="${f(cx - 4 - n.length * 3.4)}" y="${f(top - 19.5)}" width="${f(8 + n.length * 6.8)}" height="14" rx="3" fill="#fff" stroke="${col('ink')}" stroke-width=".7"/>`, T(cx, top - 9, n, 10.6, { a: 'middle', w: 640 }));
+        S.push(`<g data-group="${q.length}" data-who="${[who.lanes, who.had, who.pairs, who.unknown].join(' ')}">`, T(rx, y, n, 11.4, { w: 640 }), T(rx + 40, y, String(q.length), 11.4, { a: 'end' }));
+        y = body(A.isleWords(q, 5).join(', '), rx + 54, y, rw - 54, 2, 11.4, 'ink', { w: 600 });
+        y = body(`${X.ids[i]}: \u201c${A.plain(text).replace(/\s+/g, ' ')}\u201d`, rx + 54, y - 0.5, rw - 54, 0, 9.6);
+        y = body(A.isleWhoText(q), rx + 54, y - 0.5, rw - 54, 2, 9.6) + 6.5; S.push('</g>');
+      });
+      const by = my + M + 34, cw = 300, H = Math.max(by + 190 + 40, y + 216 + 50);
+      [['groups', 'Groups of two or more, at each level'], ['quotes', 'Quotes that they hold']].forEach(([k, n], j) => { const d = A.isleCurve(cw, 150, col, t, k); S.push(T(pad + j * (cw + 30), by, n, 12, { w: 600 }), `<g transform="translate(${pad + j * (cw + 30)} ${by + 8})">${d.svg}</g>`); });
+      const V = D.encodings.views.islands.filter((r) => /^(Height|Pale ground|Colour|Place)/.test(r.look)), vx = pad + 2 * (cw + 30);
+      S.push(T(vx, by, 'What each mark stands for', 13, { w: 640 })); let yy = by + 19;
+      for (const [look, fact] of [['Hexagon and its tone', 'One quote. Seven tones from 0.12 to 0.60: its likeness to the quote that it is most like'], ['Dot', 'The role that the reader gave, if it is exactly one, in the colours of the claim graph'], ['White ground', 'No quote. It keeps two groups apart'], ['Dark line', 'The edge of a group at the level ' + t], ['Place', V.find((r) => r.look.startsWith('Place')).fact]]) { S.push(T(vx, yy, look, 10.6, { w: 600 })); yy = body(fact, vx, yy + 12.5, pad + M - vx, 3, 9.6) + 6; }
+      S.push(block(W - pad - 440, H - 216 - 30, { title: 'Which quotes are alike', source: 'the reader files of the deep pass, through tools/islands.py', sum: 'sha256 ' + X.sum, counts: `${A.fmt(I.N)} quotes, ${G.length} groups at the level ${t}` }));
+      const mm = 594;
+      return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${f(H)}" width="${mm}mm" height="${f((mm * H) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>Which quotes are alike</title><desc>${esc(sub)}</desc><rect width="${W}" height="${f(H)}" fill="${col('surface')}"/>${plain(S.join(''))}</svg>`, mm: [mm, f((mm * H) / W)] };
+    },
     /* shares: five orders of the same acts as five tetrahedra, then the walks inside a level, and how far back a rule must look */
     shares: () => {
       const X = D.shares, N = X.notes, W = 1760, pad = 44, S = [], by = new Map(D.claims.nodes.map((n) => [n.id, n])), role = (c) => (N[c].claim ? by.get(N[c].claim).status : N[c].role), body = (t, x, y, w, n, size, c) => { const l = A.wrap(t, `400 ${size}px 'Inter Atlas'`, w, n); l.forEach((q, i) => S.push(T(x, y + i * (size + 3.2), q, size, { c: c || 'ink-2' }))); return y + l.length * (size + 3.2); };
@@ -170,9 +196,9 @@
       const y3 = 1052; S.push(`<path d="M${pad} ${y3 - 26}H${W - pad}" stroke="${col('line-2')}" stroke-width=".8"/>`, T(pad, y3, 'Every claim: does it hold, and was it known?', 15, { w: 640 }), ...[0, 1].flatMap((c) => { const x = pad + c * (W / 2 - pad + 12); return [T(x + 420, y3 + 24, 'Does it hold?', 10.4, { c: 'ink-2', w: 600 }), T(x + 590, y3 + 24, 'Was it known?', 10.4, { c: 'ink-2', w: 600 })]; }));
       const colw = W / 2 - pad + 12, yy = [y3 + 46, y3 + 46], order = ['gauss', 'cell', 'bell'], where = { gauss: 0, cell: 1, bell: 1 };
       for (const q of order) { const c = where[q], x = pad + c * colw; S.push(T(x, yy[c], `${X.papers[q].name}. ${X.papers[q].no}`, 12, { w: 640 })); yy[c] += 20;
-        for (const k of X.claims.filter((u) => u.paper === q)) { const l = A.wrap(k.claim + (k.extra ? (q === 'gauss' ? ' (new, not in the paper)' : ' (found by the checker)') : ''), "400 11.2px 'Inter Atlas'", 380), v = X.holds[k.holds], m = A.wrap(k.by + '.', "400 9.8px 'Inter Atlas'", 232), o = A.wrap(v.name, "400 11.2px 'Inter Atlas'", 150);
-          S.push(`<g data-claim="${q}" data-holds="${k.holds}" data-known="${k.known}">${A.glyph(v.role, v.recheck, x + 8, yy[c] - 4, 6.6, col)}${l.map((t, i) => T(x + 26, yy[c] + 14 * i, t, 11.2)).join('')}${o.map((t, i) => T(x + 420, yy[c] + 14 * i, t, 11.2)).join('')}${A.knownMark(k.known, x + 594, yy[c] - 4, col)}${T(x + 644, yy[c], X.known[k.known].name, 11.2)}${m.map((t, i) => T(x + 590, yy[c] + 14 + 12 * i, t, 9.8, { c: 'ink-2' })).join('')}</g>`);
-          yy[c] += Math.max(14 * l.length, 14 * o.length, 14 + 12 * m.length) + 8; }
+        for (const k of X.claims.filter((u) => u.paper === q)) { const l = A.wrap(k.claim + (k.extra ? (q === 'gauss' ? ' (new, not in the paper)' : ' (found by the checker)') : ''), "400 11.2px 'Inter Atlas'", 380), v = X.holds[k.holds], m = A.wrap(k.by + '.', "400 9.8px 'Inter Atlas'", 232), o = A.wrap(v.name, "400 11.2px 'Inter Atlas'", 150), was = k.was ? A.wrap(`Until version ${k.was[1]}: ${X.holds[k.was[0]].name.toLowerCase()}`, "400 9.8px 'Inter Atlas'", 150) : [];
+          S.push(`<g data-claim="${q}" data-holds="${k.holds}" data-known="${k.known}">${A.glyph(v.role, v.recheck, x + 8, yy[c] - 4, 6.6, col)}${l.map((t, i) => T(x + 26, yy[c] + 14 * i, t, 11.2)).join('')}${o.map((t, i) => T(x + 420, yy[c] + 14 * i, t, 11.2)).join('')}${was.map((t, i) => T(x + 420, yy[c] + 14 * o.length + 12 * i, t, 9.8, { c: 'ink-2' })).join('')}${A.knownMark(k.known, x + 594, yy[c] - 4, col)}${T(x + 644, yy[c], X.known[k.known].name, 11.2)}${m.map((t, i) => T(x + 590, yy[c] + 14 + 12 * i, t, 9.8, { c: 'ink-2' })).join('')}</g>`);
+          yy[c] += Math.max(14 * l.length, 14 * o.length + 12 * was.length, 14 + 12 * m.length) + 8; }
         yy[c] += 10; }
       const y4 = Math.max(...yy) + 8, V = D.encodings.views.papers.filter((r) => !/Grey solid|Dark edges|Small ring|Grey ball|Three grey rings|Small pale|Light and shadow|Place of a point|picture of the proof/.test(r.look)), kw = (W - 2 * pad - 470) / 3, H = y4 + 262;
       S.push(`<path d="M${pad} ${y4 - 20}H${W - pad}" stroke="${col('line-2')}" stroke-width=".8"/>`, T(pad, y4 + 4, 'What each mark stands for', 13, { w: 640 }));

@@ -10,6 +10,7 @@
   "lanes-commits.tsv",
   "lanes-reading.tsv",
   "lanes-files.tsv",
+  "islands.js",
   "algebra.js",
   "models.js",
   "twins.js",
@@ -304,6 +305,31 @@
     "passed": "Checks that passed",
     "failed": "Checks that failed",
     "summary": "The last line of CHECKS.log"
+   }
+  },
+  "islands.js": {
+   "key": "islands",
+   "what": "How alike the quotes of all reader records are, the groups that follow at each level, and the landscape that shows them.",
+   "by": "`tools/islands.py`",
+   "from": "`records.js` and the two tables of the lanes",
+   "fields": {
+    "sum": "The sha256 of all record ids and quotes, in order",
+    "lanes": "The names of the lanes",
+    "lane": "For each record, its lane: a place in the list `lanes`",
+    "ids": "For each record, its id",
+    "typical": "The largest groups at the level 0.35, at most 24: the records in the group, the one of up to 200 letters that is most like the others, and its words",
+    "roles": "The names of the evidence roles",
+    "role": "For each record: the place of its role in `roles`, -1 if the reader gave none, -2 if more than one",
+    "words": "The words that are used as names of groups: no bare numbers and no swear words. The quotes stay as they are",
+    "top": "For each record, up to five pairs: a place in `words`, and 100 times the weight of that word",
+    "edges": "The maximum spanning tree of likeness: 10,000 times the likeness, and the two records. At each level it joins the same groups as all pairs do",
+    "cells": "The landscape, four numbers for each cell: two coordinates on the grid of hexagons, 10,000 times the height, and the record or -1 for ground without a quote",
+    "commits": "The source commits of the records",
+    "commit": "For each record, its source commit: a place in `commits`, or -1 if none is known",
+    "file": "For each record without a source commit, a number for the file that holds it. Two records with one number stand in one file. Otherwise -1",
+    "before": "For each source commit, the number of commits in its past. So a commit has a larger number than each one that it had",
+    "past": "For each source commit one row with one digit for each other one. 2: it had that commit in its past, through git or because it read it. 1: both have earlier text in common. 0: nothing in common",
+    "curve": "For each level in hundredths: the number of groups, the number of quotes in them, the number of groups with quotes from two or more lanes (Drive notes and collected files count as no lane), and the size of the largest"
    }
   }
  }

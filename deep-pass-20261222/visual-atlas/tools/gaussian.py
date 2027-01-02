@@ -16,7 +16,7 @@ import results as rs
 LEAN = {
     'theorem-2': (['gaussian_sign', 'gaussian_sharp', 'gaussian_sharp_pure', 'gaussian_sign_zero', 'gaussian_sign_pure', 'gaussian_sharp_best'], 'All three parts, for real matrices of every size, as statements about the determinants in (1). Not that these belong to a state: that is Theorem 1. For part (c) Lean uses another family of states.'),
     'theorem-3': (['gaussian_top', 'sector_top'], 'Part (a), for real matrices of every size, as a statement about the determinants in (1). Not that these belong to a state, and not part (b).'),
-    'proposition-4': (['ratio_formula', 'sym_dominates', 'det_of_dominated', 'one_party_mixed', 'one_party_mixed_zero'], 'The ratio from the first formula of Theorem 1, the inequality in (12), and (13). Also that the ratio is 1 exactly if YᵀY is a projection and W is 0 on its range.'),
+    'proposition-4': (['ratio_formula', 'sym_dominates', 'det_of_dominated', 'one_party_mixed', 'one_party_mixed_zero'], 'The ratio from the first formula of Theorem 1, the inequality in (12), and (13). Also that the ratio is 1 exactly if YᵀY is a projection and W is 0 on its range. Not part (b).'),
     'theorem-5': (['tetrahedron_low', 'tetrahedron_zero', 'tetrahedron_high', 'tetrahedron_top'], 'Part (a) for the polynomials. Not that they belong to the states, and not part (b).'),
     'theorem-6': (['gap_identity', 'gap_bounds'], 'Identity (15) and the bounds for one common eigenvector, that is, for numbers. Not parts (a), (b) and (c).')}
 
@@ -57,6 +57,21 @@ def mul(A, *more):
         C = T(B)
         A = [[sum((a * b for a, b in zip(r, c) if a and b), F(0)) for c in C] for r in A]
     return A
+
+
+def rank(A):
+    """by elimination"""
+    A, r = [list(row) for row in A], 0
+    for j in range(len(A[0])):
+        i = next((i for i in range(r, len(A)) if A[i][j]), None)
+        if i is None:
+            continue
+        A[r], A[i] = A[i], A[r]
+        for k in range(r + 1, len(A)):
+            c = A[k][j] / A[r][j]
+            A[k] = [x - c * y for x, y in zip(A[k], A[r])]
+        r += 1
+    return r
 
 
 def det(A):
@@ -497,6 +512,14 @@ def theorem_3():
     return 'the two functions in (11) at 41 rational places, which proves the identities; %d random h with entries x + iy and up to four modes: (8), (9), (10) for both signs, and the bound; %d states with one or two copies of the extremal state, and with a pair of B and C beside them, in random rational frames: the bound is reached exactly, and after a small change of the state it is not' % (k, e)
 
 
+def above(r, a):
+    """is r at least (12 - 8 sqrt 2)^a? Without a root: (12 - 8 sqrt 2)^a = p - q sqrt 2, and p - r <= q sqrt 2 exactly if (p - r)^2 <= 2 q^2, for r below p"""
+    p, q = 1, 0
+    for _ in range(a):
+        p, q = 12 * p + 16 * q, 8 * p + 12 * q
+    return r >= p or (p - r) ** 2 <= 2 * q * q
+
+
 def proposition_4():
     k = 0
     for a, b in [(1, 1)] * 20 + [(1, 2)] * 12 + [(2, 1)] * 12 + [(2, 2)] * 6:
@@ -513,8 +536,29 @@ def proposition_4():
         assert r == det(add(I(2 * a), mul(N, T(N)))) / det(add(I(2 * a), N)) and (r < 1) == any(v for q in Y for v in q)
         gap = add(sc(F(1, 2), add(N, T(N))), sc(-1, mul(N, T(N))))
         assert all(det(block(gap, s, s)) >= 0 for s in subsets(A) if s)    # a symmetric matrix is positive semidefinite exactly if all its principal minors are at least 0
+        assert above(r, a)
         k += 1
-    return '%d random rational covariances with A maximally mixed: both parts of (12), the second by principal minors, and a ratio below 1 whenever A and B are correlated' % k
+    # part (b): a ratio r is at least (12 - 8 sqrt 2)^a. Near the state that reaches it, and at a rational point next to it
+    near, top = 0, F(643594253, 10 ** 9)                                  # top^2 is close to sqrt 2 - 1
+    for a, b in [(1, 1), (1, 2), (2, 2), (2, 3)]:
+        n = 2 * (a + b)
+        for noise in (None, 60, 60, 600, 600, 6000):
+            M = antisymmetric(n, 6) if noise else [[F(0)] * n for _ in range(n)]
+            M = [[x / noise if noise else x for x in row] for row in M]
+            for i in range(2 * a):
+                for j in range(2 * a):
+                    M[i][j] = F(0)
+                M[i][2 * a + i] += top
+                M[2 * a + i][i] -= top
+            for i in range(4 * a, n, 2) if noise is None else ():         # the other modes of B: each one pure, by itself
+                M[i][i + 1], M[i + 1][i] = F(1), F(-1)
+            Z, EA, EB, EC = formula(M, a)
+            r = Z / (EA * EB * EC)
+            assert above(r, a)
+            if noise is None:
+                assert float(r) - (2 / (1 + math.sqrt(2))) ** (2 * a) < 1e-15 and rank(add(I(n), mul(M, M))) == 4 * a        # 1 - Gamma^T Gamma = 1 + Gamma^2, so C needs 2a modes
+            near += 1
+    return '%d random rational covariances with A maximally mixed: both parts of (12), the second by principal minors, a ratio below 1 whenever A and B are correlated, and the bound of (b). %d more at and near the state that reaches it: none passes the bound, and the four at it come within 1e-15' % (k, near)
 
 
 # polynomials in four variables: {exponents: coefficient}

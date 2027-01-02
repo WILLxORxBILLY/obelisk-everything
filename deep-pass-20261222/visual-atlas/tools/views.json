@@ -332,6 +332,57 @@
   ]
  },
  {
+  "id": "islands",
+  "page": "islands.html",
+  "stills": [
+   {
+    "w": 1680,
+    "h": 720,
+    "query": "t=0.35",
+    "out": 1680
+   }
+  ],
+  "plates": [
+   {
+    "name": "islands",
+    "page": "plate.html?p=islands"
+   }
+  ],
+  "probe": "PROBES.islands()",
+  "hues": [
+   "atlasView.choose(-1,true)",
+   "atlasView.choose(ATLAS.records.findIndex((r)=>r.id==='R31-30'),true)"
+  ],
+  "keys": [
+   {
+    "focus": "#lev"
+   },
+   {
+    "press": "End",
+    "wait": 300,
+    "name": "the slider works from the keyboard",
+    "read": "document.querySelector('#lc').textContent.slice(0, 60)"
+   },
+   {
+    "press": "Home",
+    "wait": 300,
+    "name": "and back to the lowest level",
+    "read": "document.querySelector('#lc').textContent.slice(0, 60)"
+   },
+   {
+    "focus": "#gl button"
+   },
+   {
+    "press": "Enter",
+    "wait": 400,
+    "name": "Enter on a group opens one of its quotes",
+    "read": "atlasView.S.sel"
+   }
+  ],
+  "edges": 0.03,
+  "edges_why": "More than a thousand small coloured columns stand side by side. A pixel on the edge between two of them mixes both hues."
+ },
+ {
   "id": "algebra",
   "page": "algebra.html",
   "probe": "PROBES.algebra()",

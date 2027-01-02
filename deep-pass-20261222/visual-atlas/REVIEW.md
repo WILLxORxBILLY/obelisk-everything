@@ -82,7 +82,25 @@ An eighth AI referee read the new version, derived every step again, and tested 
 | G24 | Credits for the value of the W state and for the doubled state were missing | fixed, after a look at the source |
 | G25 | Theorem 6 covers all pure Gaussian states, not only those with a fixed number of particles | added as part (b), with a proof and an exact test |
 
-After that reading Theorem 2 got its short proof and its sharp form, and Theorems 6 and 7 got new parts. A ninth AI referee is reading this version. Its report comes with the next version of the atlas. Until then the new parts rest on the exact tests and, for all of Theorem 2, on Lean.
+After that reading Theorem 2 got its short proof and its sharp form, and Theorems 6 and 7 got new parts.
+
+### The third reading: the sharp form
+
+A ninth AI referee read that version, derived every step again, and tested each inequality on its own with a new program: 88,526 random covariances and states for (1) to (6), 5,347 of them again in exact fractions, 49,650 large states, 121,844 triples of matrices for (14), and 320,000 cases for Theorem 7. The result: **no hole in the proofs of Theorems 1, 2, 3, 5, 6 and 7 and of Proposition 4.** The referee found four errors outside the proofs, and smaller points:
+
+| No. | What was wrong | What was done |
+|---|---|---|
+| G26 | **An inverted number.** In the converse of Theorem 3 (b) each copy gave 81/125. The quotient (1) is 125/81 there | fixed |
+| G27 | **A wrong sentence** under Figure 1: the three points are not the eigenvalues of −iΓ, which has six. They are those of its half for particles | fixed. The caption also says now that the means are of squared absolute values, and why its q is the root of the q in (1) |
+| G28 | **Too much claimed for Lean.** For part (c) of Theorem 2 Lean has another family of states, and only for one size | fixed, in the note and on the page |
+| G29 | **Credit.** The deep pass had proved more of Theorem 2 than we said: the value 0 for every state built from pairs, and the sign in one more case | fixed in the abstract and in the table |
+| G30 | Theorem 7 needs an orthogonal split. Two matrices in the proof must be invertible and two positive, and it did not say why they are | fixed |
+| G31 | Theorem 6 (c), equality: a division by a number that was not shown to be different from 0 | fixed |
+| G32 | The note called a number open that its own formula (9) settles: the largest value if one party is maximally mixed | now Proposition 4 (b), with the proof of the referee, a climb by a second program, and an exact test |
+| G33 | The second open question has an answer for a fixed number of particles, by a theorem of Lin | the way is named in section 6. It is not written out yet |
+| G34 | Three letters stood for two things in one proof, and one sentence was garbled | fixed |
+
+The referee did not compile the Lean files, and did not check the outside literature, Figure 2, or the programs of this atlas.
 
 ## B. The mathematics of the pictures
 

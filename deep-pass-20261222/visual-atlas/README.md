@@ -29,6 +29,7 @@ Billy, 1 January 2027: "ALL COLORS AND REPRESENTATIONS MUST HAVE MATHEMATICAL OR
 | `twins.html` | Twin worlds. For each of the four obligations, two models that keep the same rules, with the same face and a different inside, and what it takes to tell them apart |
 | `shares.html` | What the order of acts does to the shares. Acts in five supplied orders, as lines in a tetrahedron, and 1,000 simulated runs. Ask for shares of your own |
 | `lanes.html` | Who read whom before writing. Every lane is a thread, and a table holds the same facts. Choose a commit and see its past. Choose two and see what they share |
+| `islands.html` | Which quotes are alike. All quotes of all readers as a landscape of columns. Raise the level, and groups stay that say nearly the same. Open one and see who had read whom |
 | `algebra.html` | Five objects you can work by hand: the cover, the sixteen ways two contacts can meet, the quarter turns, the half twist, the odd ring |
 | `models/` | The same five objects as GLB, STEP and STL |
 | `plates/` | Print sheets as SVG and PDF, with a key and a title block |
@@ -85,6 +86,7 @@ It was built and checked with Python 3.13, Node 22 with Playwright and its Chrom
 - `tools/results.py` reads RESULTS.md, runs an exact test for each statement, and writes the data of the results page and `references.bib`. `tools/lean_check.py` compiles the Lean files and writes `lean/LEAN.log`.
 - `tools/gaussian.py` does the same for GAUSSIAN.md, with exact rational and Gaussian rational numbers, by two routes. `tools/papers.py` computes the exhibits of `papers.html` and finds the words behind each verdict in `candidates-20270101/`; `tools/papers_notes.json` holds the claims in plain words.
 - `tools/manifest.py` writes [DATA.md](DATA.md), the dictionary of every data file and field, and `MANIFEST.tsv`, the size and sha256 of every file of the atlas. It runs last.
+- `tools/islands.py` counts how alike all quotes are, finds the groups at every level, and builds the landscape. It needs the tables of the lanes.
 - `tools/scan_lanes.py GIT_DIR` reads the lanes' own git history and writes two tables, `data/lanes-commits.tsv` and `data/lanes-reading.tsv`. It needs a clone that holds the lanes' branches, and it runs only when the pin list changes. `tools/build_lanes.py` computes the rest from the two tables.
 - `tools/lanes_notes.json` says which session writes for which lane, and holds an agent's reading of each place where a lane names a file but no commit.
 - `tools/algebra.py` computes the five objects exactly, with integers, and writes one geometry file. `tools/algebra_notes.json` holds their texts, conditions and sources.

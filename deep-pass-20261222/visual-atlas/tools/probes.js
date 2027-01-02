@@ -142,6 +142,24 @@ window.PROBES = {
 
   /* the twin worlds: are the two faces equal on the glass, and are the insides different? */
   /* the papers: the drawn solid against its formula and against the count of Morse, the 24-cell in the middle of its edges, the cut, and the words */
+  /* the landscape, measured from what is drawn: the height and the tone of every column, the pieces of land at five levels, the place of the sheet, and names that cover each other */
+  islands() {
+    const V = atlasView, A = Atlas, I = A.isle, X = ATLAS.islands, M = V.land.mesh.instanceMatrix.array, T = V.land.tone.array, UP = 48, NB = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]], out = { n: V.land.mesh.count, levels: [] };
+    const high = (k) => M[16 * k + 5], at = (k) => { const r = Math.round(M[16 * k + 14] / Math.sqrt(3)); return [Math.round(M[16 * k + 12] / 2 - r / 2), r]; }, place = new Map(I.cells.map((c, k) => [at(k).join(), k]));
+    out.height = Math.max(...I.cells.map((c, k) => Math.abs(high(k) - Math.max(0.05, c.h * UP)))); out.places = place.size;
+    V.choose(-1, true); V.S.who = 'all'; V.paint();
+    out.tones = I.cells.reduce((o, c, k) => { const t = c.i < 0 ? 'ground' : T[k]; if (c.i < 0 && T[k] !== 7) o.wrong = (o.wrong || 0) + 1; o[t] = (o[t] || 0) + 1; return o; }, {});
+    for (const t of [0.15, 0.2, 0.25, 0.35, 0.5, 0.8]) {
+      V.level(t); const on = new Set(), seen = new Set(), own = []; I.cells.forEach((c, k) => { if (high(k) >= t * UP - 1e-4) on.add(k); });
+      for (const s of on) { if (seen.has(s)) continue; seen.add(s); const st = [s], q = []; while (st.length) { const k = st.pop(), [x, z] = at(k); if (I.cells[k].i >= 0) q.push(I.cells[k].i); for (const [a, b] of NB) { const n = place.get([x + a, z + b].join()); if (n != null && on.has(n) && !seen.has(n)) { seen.add(n); st.push(n); } } } if (q.length > 1) own.push(q.sort((a, b) => a - b).join()); }
+      const say = V.S.groups.map((g) => g.q.slice().sort((a, b) => a - b).join()); out.levels.push([t, own.length, say.length, own.sort().join('|') === say.sort().join('|'), V.stage.scene.children.some((m) => m.isMesh && !m.isInstancedMesh && Math.abs(m.position.y - t * UP - 0.02) < 1e-6)]);
+    }
+    V.level(0.35); V.stage.settle(); V.stage.draw();
+    const box = V.lab.items.filter((l) => l.alpha > 0).map((l) => { const [x, y] = V.stage.project(l.at), w = (l.w * l.size) / 2 + 5, h = l.size * 0.7; return [x - w, x + w, y - h, y + h]; });
+    out.names = box.length; out.covered = box.reduce((s, a, i) => s + box.slice(i + 1).filter((b) => a[0] < b[1] && b[0] < a[1] && a[2] < b[3] && b[2] < a[3]).length, 0);
+    const shown = new Set(); for (const o of ['O1', 'O2', 'O3', 'O4']) { V.S.who = 'ob:' + o; V.paint(); shown.add(o + ':' + I.cells.filter((c, k) => c.i >= 0 && T[k] !== 8).length); } out.questions = [...shown]; V.S.who = 'all'; V.paint();
+    return out;
+  },
   papers() {
     const V = atlasView, A = Atlas, G = V.Grid, R = 62, rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(), out = {};
     const pts = Array.from({ length: 400 }, () => { const e = [0, 1, 2, 3].map(() => -Math.log(1 - rnd())), t = e.reduce((a, b) => a + b, 0); return e.map((v) => v / t); });
