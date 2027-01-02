@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The endpoints are expressions · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ebf0eb;color:#163447;font:16px/1.42 system-ui,sans-serif}main{max-width:1290px;margin:auto;padding:22px 25px}header,nav,.tools,footer{display:flex;gap:9px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between}
+small,.tag{color:#116960;font:bold 12px/1.5 monospace;letter-spacing:.08em}h1{font:normal clamp(32px,4.6vw,58px)/1.1 Georgia,serif;margin:8px 0 18px}button,select{cursor:pointer;appearance:auto;color:#18394c;border:1px solid #bccfc8;border-radius:6px;background:white;padding:8px 12px;font-size:14px}button[aria-pressed=true],button:hover{background:#163447;color:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ce642d}input{vertical-align:middle;accent-color:#007669;max-width:135px}nav{margin:8px 0 14px}label{font-size:14px;display:inline-flex;align-items:center;gap:7px}
+article{border-radius:12px;background:#fffefa;border:1px solid #cddbd6;overflow:hidden}.tools{padding:12px 22px;min-height:55px;border-bottom:1px solid #d9e5de;background:#f5f7f2;gap:20px}svg{display:block;width:100%;min-width:760px}#stage{overflow:auto}footer{border-top:1px solid #cddbd6;padding:12px 20px;gap:19px}#caption{max-width:900px;font-size:15px;margin:0}.note{font-size:13px;color:#465b69}a{color:#036963}#save{flex-shrink:0}
+@media(max-width:650px){main{padding:15px 10px}.tools{gap:8px;padding:11px}button{padding:7px}nav{gap:4px}footer{padding:14px}svg{min-width:850px}}
+@media print{@page{size:1250px 885px;margin:0}body{background:white;-webkit-print-color-adjust:exact}main{width:1250px;padding:16px 24px}nav,button,.note,.tools{display:none}article{border:0}h1{font-size:40px;margin-bottom:5px}#stage{overflow:visible}footer{padding:8px 20px}#caption{max-width:1140px;font-size:17px}}
+</style>
+<main><header><small>OBELISK &nbsp; / &nbsp; COMPARISON DYNAMICS</small><small id="ref">47EA8332 &nbsp; + &nbsp; EXPRESSIONS</small></header>
+<h1>The endpoints are expressions</h1><nav id="nav" aria-label="Figures"></nav>
+<article><div class="tools" id="panel"></div><div id="stage" tabindex="0" aria-label="Scrollable mathematical diagram"></div><footer><p id="caption" aria-live="polite"></p><button id="save">Save SVG</button></footer></article>
+<p class="note">Offline lab · Use the controls to vary assumptions. On narrow screens scroll across each diagram. Each plate is a mathematical model. No physical run is inferred.</p></main>
+<script>
+const data=DATA_HERE, $=id=>document.getElementById(id)
+const names=["Four restrictions","All moving grades"]
+const ink='#173848',teal='#00786d',rust='#b5461d',slate='#526774',sand='#fffefa',pale='#e2f1eb',rose='#fbe7d8',rule='#c6d7d2',blue='#405e99'
+let art='',page=0
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;')
+function txt(x,y,s,size=19,c=ink,w=400,a='start',font='Arial,sans-serif'){art+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-family="'+font+'" fill="'+c+'" font-weight="'+w+'" text-anchor="'+a+'">'+esc(s)+'</text>'}
+const mono=(x,y,s,c=slate,sz=15,a='start')=>txt(x,y,s,sz,c,600,a,'monospace')
+function box(x,y,w,h,c=rule,r=0){art+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+function line(x,y,a,b,c=rule,w=2){art+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function dot(x,y,r,c){art+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function title(a,b){mono(27,31,'0'+(page+1)+'   /   '+names[page].toUpperCase(),teal);txt(26,77,a,36,ink,400,'start','Georgia,serif');txt(28,110,b,19,slate);line(27,135,1172,135)}
+function banner(a,b){box(26,546,1148,73,ink,8);mono(45,575,a,'#89e6cf',16);txt(45,603,b,19,'white')}
+function range(id,l,min,max,val){return '<label>'+l+' <input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+val+'"><output id="'+id+'out">'+val+'</output></label>'}
+function menu(id,l,list){return '<label>'+l+' <select id="'+id+'">'+list.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')+'</select></label>'}
+const get=id=>Number($(id).value)
+function go(p){
+ page=p
+ $('nav').innerHTML=names.map((n,i)=>'<button aria-pressed="'+(p===i)+'" onclick="go('+i+')">'+(i+1)+' &nbsp;'+n+'</button>').join('')
+ $('panel').innerHTML=[
+ range('pair','Pair',0,3,2)+range('q','Probe',0,15,2)+menu('rev','Order of terms',['Original','Reversed']),
+ range('axis','Turn axis',1,255,32)+range('pick','Pair label',0,63,28)+range('stageN','Split depth',0,7,6)
+ ][p]
+ $('panel').oninput=()=>draw()
+ draw();$('stage').scrollLeft=0
+}
+const list=n=>Array.from({length:n},(_,i)=>i),pop=x=>x.toString(2).split('1').length-1
+function evaluate(bank,z,x){return bank.rows.reduce((a,b,i)=>a^((z>>i&1)?pop(b&x)%2:0),0)}
+function draw(){
+ art='';box(0,0,1200,638,sand)
+ let note=page?bank():corner()
+ document.querySelectorAll('input').forEach(i=>$(i.id+'out').value=i.value)
+ $('stage').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+names[page]+'" viewBox="0 0 1200 638"><title>'+names[page]+'</title><desc>'+esc(note)+'</desc>'+art+'</svg>'
+ $('caption').innerText=note
+}
+function corner(){
+ let M=data[1],P=M.turns[0].pairs[get('pair')].slice(),q=get('q')
+ if(get('rev'))P.reverse()
+ let [a,b]=P,u=evaluate(M,q,a),v=evaluate(M,q,b),k=u+2*v
+ title('The two middle expressions are the ends','In the rank-four bank, e marks one exchanged pair. Multiplying e by any question gives one of four results.')
+ for(let x of [168,450])for(let y of [202,470])line(309,y,x,336,rule,3)
+ const card=(x,y,j,t,f)=>{
+  box(x-110,y-39,220,78,j===k?ink:j===1||j===2?pale:'#edf0ed',9)
+  mono(x,y-7,t,j===k?'white':ink,19,'middle');mono(x,y+20,f,j===k?'#a8efdb':teal,14,'middle')
+ }
+ card(309,205,3,'e','BOTH GRADES');card(168,336,1,'δ('+a+')','ONE END');card(450,336,2,'δ('+b+')','OTHER END');card(309,468,0,'0','NEITHER')
+ line(598,163,598,513)
+ mono(643,194,'RESTRICTION    /    q = '+q,teal,17)
+ ;['Expression','Grade '+a,'Grade '+b].forEach((z,i)=>txt([646,925,1077][i],251,z,19,slate,600,i?'middle':'start'))
+ ;[['e',1,1],['e · q',u,v],['e + e · q',1-u,1-v]].forEach((r,j)=>{
+  let y=305+j*72;line(640,y-31,1145,y-31)
+  mono(646,y+9,r[0],ink,22)
+  for(let i=1;i<3;i++)mono([0,925,1077][i],y+9,r[i],r[i]?teal:slate,23,'middle')
+ })
+ mono(646,503,'DARK NODE   /   e · q',slate)
+ banner(u!==v?'SPLIT   /   THE SAME UNORDERED PAIR':'UNSPLIT   /   THIS QUESTION IS CONSTANT HERE',u!==v?'The two products select grade '+(u?a:b)+' and grade '+(u?b:a)+'. Reversing them leaves the pair unchanged.':'A constant answer gives only zero and the whole. Choose probe 2 to distinguish the two grades.')
+ return 'Here q is the linear question B(q,–). Lines indicate inclusion. Each middle node is a question that also answers other questions through multiplication.'
+}
+function bank(){
+ let h=get('axis'),M=data[2],C=M.turns[h-1],p=get('pick'),n=get('stageN'),x=C.pairs[p][0]
+ const all=list(256).filter(z=>evaluate(M,h,z))
+ const a=C.q.concat(C.p).slice(0,n),inside=z=>a.every(q=>evaluate(M,q,z)===evaluate(M,q,x))
+ title('Building the ends from comparison readings','Every cell is a grade. A split retains one side of a binary question. The last question separates the two ends.')
+ for(let z of list(256)){
+  let hot=all.includes(z),yes=hot&&inside(z)
+  let X=26+43*(z%16),Y=158+23*Math.floor(z/16)
+  box(X,Y,41,21,yes?teal:hot?'#d8e8e1':'#f1f1ea',3)
+  mono(X+20,Y+15,z,yes?'white':hot?ink:'#697275',12,'middle')
+ }
+ box(754,157,418,367,pale,10)
+ mono(788,199,'AXIS   '+h+'     /     DEPTH   '+n,teal,17)
+ txt(783,284,all.filter(inside).length,75,ink,600)
+ mono(789,322,'RETAINED GRADES',slate,17)
+ mono(789,377,'PROBES IN USE',teal,15)
+ mono(789,409,a.join(', ')||'Only the moving set',ink,16)
+ mono(789,469,'TARGET PAIR    '+C.pairs[p].join(' ↔ '),ink,17)
+ banner('ALL BRANCHES   /   '+(2**n-1)+' SHARED CONJUNCTIONS','Depth 6 gives the 64 pair expressions. Depth 7 gives the 128 moving endpoint expressions.')
+ return 'Green marks the retained set. Pale green marks the other moving grades. Gray marks the fixed grades. The target label selects a demonstration branch of the tree.'
+}
+$('save').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([document.querySelector('svg').outerHTML],{type:'image/svg+xml'}));a.href=url;a.download='Obelisk-'+(page+1)+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+go(0)
+</script></html>
