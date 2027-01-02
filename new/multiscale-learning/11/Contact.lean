@@ -41,3 +41,25 @@ theorem basis (i j : Fin 8) :
 #print axioms twiceAround
 #print axioms basis
 end Contact
+
+namespace PairOnly
+variable {V : Type} (f : V → Bool) (change : V → V)
+-- In pivot coordinates z is one bit, r is the tail. change XORs the fixed actor tail.
+def fan (s : Bool × V) := (s.1, if s.1 then change s.2 else s.2)
+def middle (s : Bool × V) := (s.1 ^^ f s.2, s.2)
+theorem conjugate (invol : ∀ x, change (change x) = x) (b : Bool) (r : V) :
+   fan change (middle f (fan change (b,r))) =
+     let d := f (if b then change r else r)
+     (b ^^ d, if d then change r else r) := by
+  cases b <;> simp [fan,middle] <;> split <;> simp_all
+
+-- Contribution of a paired coordinate, for either nonpivot actor choice.
+theorem contribution (a b x y z : Bool) :
+    ((a && (y ^^ (z && b))) ^^ (b && (x ^^ (z && a)))) =
+      ((a && y) ^^ (b && x)) := by decide +revert
+theorem atPivot (b y z : Bool) :
+   (y ^^ (z && b)) = (y ^^ (b && z)) := by decide +revert
+#print axioms conjugate
+#print axioms contribution
+#print axioms atPivot
+end PairOnly

@@ -33,7 +33,8 @@ def pairs(base):
             r=execute(Path(tmp)/'Pairs.obl',lines)
             for k,v in expected.items():assert r['values'][k]['coord']==v
     return hits
-def trace(base):
+def trace(base,pair=False):
+    from pivot import layout
     src=base+['read unit = [1]']
     expected={}
     def op(what,u,v):
@@ -56,13 +57,28 @@ def trace(base):
     pins=list(wiring())
     cases=[(1,2,8),(1,2,1),(0,0,0),(255,254,255),(65,2,1),(1,1,0),(255,255,255),(44,11,87)]
     claims=0
+    if pair:cases=cases[:2]+[(0,0,0),(255,254,255)]
     for seed in cases:
         g=seed
         wheels=[labels[encode[x]>>i&1] for x in g for i in range(8)]
         for j in range(3):
-            for k in range(18*j,18*j+18):
-                for a,b,t,r,s in pins:
-                    if k in (r,s):wheels[t]=lift(wheels[a],wheels[b],wheels[t])
+            if pair:
+                for k in range(9):
+                    after=wheels.copy()
+                    for slots,guard,t in layout():
+                        if k not in slots:continue
+                        terms=[op('other',wheels[j*8+c],'p0') if c<8 else wheels[j*8+c-8] for c in guard[:-1]]
+                        m=terms[0]
+                        for e in terms[1:]:m=lift(m,e,zero)
+                        addr=8*((j+1)%3)
+                        n=addr+t
+                        # Alternative candidate pins are mutually exclusive. Their outputs XOR.
+                        after[n]=lift(m,wheels[addr+guard[-1]-16],after[n])
+                    wheels=after
+            else:
+                for k in range(18*j,18*j+18):
+                    for a,b,t,r,s in pins:
+                        if k in (r,s):wheels[t]=lift(wheels[a],wheels[b],wheels[t])
             g=grade(g,(j,(j+1)%3))
             for i,n in enumerate(wheels):
                 z=encode[g[i//8]]>>(i%8)&1
@@ -71,12 +87,12 @@ def trace(base):
                 src.extend([f'read q{claims} = [{ans}]',f'prove force(unit,1,q{claims},{z})'])
                 claims+=1
     src.append('refute force(unit,1,q0,0)')
-    r=execute(Path('Contacts.obl'),src)
+    r=execute(Path('Local.obl' if pair else 'Contacts.obl'),src)
     for k,v in expected.items():
         value=r['values'][k]
         assert (value if type(value)==int else value['coord'])==v
     assert len(r['judgments'])==claims+1
-    return dict(seeds=cases,lifted_contacts=96*len(cases),judgments=claims+1,intermediates=len(expected))
+    return dict(seeds=cases,lifted_contacts=(3*sum(len(a) for a,b,c in layout()) if pair else 96)*len(cases),judgments=claims+1,intermediates=len(expected))
 if __name__=='__main__':
     head=Path('Lift.obl').read_text().splitlines()[:4]
-    print(json.dumps(dict(**trace(head),direct_pairs=65536,direct_hits=pairs(head)),indent=1))
+    print(json.dumps(dict(**trace(head),pair_only=trace(head,True),direct_pairs=65536,direct_hits=pairs(head)),indent=1))

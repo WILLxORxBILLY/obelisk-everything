@@ -116,3 +116,35 @@ for i in range(24):
     add(box(-12,764,6,15,z+.8,6),'Lift%02d'%i,ochre)
 add(along(disk(0,0,19.9,0,792)).translate((-20,0,R)),'DrumAxle',steel)
 save('Matrix')
+# Optional pair-only head. A second stationary shoe reads the opposite phase.
+add(read.translate((50,0,20)),'Read',ochre)
+add(box(49,51,-34,-21,20.5,3),'Follower',coral)
+add(box(63.5,76.5,-1,1,20.5,3),'Opposite',green)
+save('DualRead')
+from pivot import layout
+R=200
+t=360/27
+def plate2(two):
+    start=-8*t if two else 0
+    q=cq.Workplane('XY').moveTo(*arcpoint(R,start-.43*t))
+    for j in ([start,0] if two else [0]):
+        q=q.lineTo(*arcpoint(R-7.5,j-.21*t))
+        q=arc(q,R-7.5,j-.21*t,j+.21*t).lineTo(*arcpoint(R,j+.43*t))
+        q=arc(q,R,j+.43*t,(-.43*t if j else 360+start-.43*t))
+    return bore(q.close().extrude(6),[(0,0)],40)
+options=[plate2(False),plate2(True)]
+for j,plate in enumerate(options):export(plate,['Single','Double'][j],True)
+for i,(slots,controls,dest) in enumerate(layout()):
+    x=16*i
+    plate=options[len(slots)-1]
+    add(along(spin(plate,-(slots[0]+.5)*t)).translate((x-3,0,R)),'Plate%02d'%i,navy)
+    add(box(x-2,x+2,-2,2,-466,466),'Rod%02d'%i,pale)
+    for j in controls:
+        add(peg(x,level(j)-1.5,-2),'Test%d_%d'%(i,j),green if j<16 else coral)
+    add(peg(x,level(dest)-1.5,12),'Output%d'%i,ochre)
+for i in range(24):
+    z=level(i)
+    add(box(-12,956,-15,-6,z+(.35 if i<16 else .85),6),'Stop%02d'%i,green)
+    if i<8:add(box(-12,956,6,15,z+1.25,6),'Lift%02d'%i,ochre)
+add(along(disk(0,0,19.9,0,984)).translate((-20,0,R)),'Axle',steel)
+save('Pair')
