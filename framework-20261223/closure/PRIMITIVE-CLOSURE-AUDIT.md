@@ -3685,6 +3685,26 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   "told for good" has to outweigh the count, so it is put in, not chosen by counting. Line: "room is not a second bit: 'new facts are told
   for good' is the supplied bit (the core keeps makings, not facts); in a closed world nothing new is told for good (everything returns,
   and no act makes a lasting thing); so the bit forces growing room (run 103), at a fixed rate if time is to go on".
+- *Step 634 (Pusey, `b22a3b107`; rechecked here: `RolledUp.lean` (3 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `RolledUpScan.py` reruns to its log; no `.obl`), three directions and no fault, by the count of ways.* With n plain links of
+  count 1 at each point, an open direction has two links at a place (forth and back) and a rolled-up one has one link to a partner; steps
+  in different directions are other, so squares add, 1 for each rolled-up direction and 4 sin² for each open one (490, 502): rolling up
+  never costs ways and gains if the direction was open (`rolled_up`, `strictly`; an open direction gives 2 on the mean over all waves, but
+  the logarithm bends down, while two partners give 2 to each); counted, for six links 0.9730, 0.9624, 0.9503, 0.9354 with 0 to 3 open
+  directions, and for twelve links each open direction more costs 0.0030 to 0.0036. So as few open as can be: by 630 something must go on,
+  by 618 a place that keeps a record by itself needs three things going straight through, a corner going none, so three open directions,
+  and a fourth costs ways and is not needed (Pusey's reading), with no word on the strength of light (622). Why the same everywhere: on
+  the closed net of 6 by 6 by 6, of some 19,000 pairs of links joined the other way by lot and 1,000 close by, none gives more ways (least
+  loss 0.26 in the logarithm of all ways; one sign turned, 0.40), so the net with no fault is best in its neighbourhood, a fault not ruled
+  out but costing. A rolled-up direction adds the square of its count to E² (`heavy`), a mass, the partner of 502 and the pair of 542, so
+  what runs away in 554, points pairing off, and a direction rolling up are one thing: "The count of ways would have all things heavy and
+  the world small"; light things are those with nothing rolled up, why any is 554's question again. Put in: that a place keeps a record by
+  itself (618); that the reader is where the ways are, among such worlds (402); that links are plain, two for each open direction. Not said:
+  that no other net is better farther off (only changes of two links and one sign tried); how many directions are rolled up; why each point
+  has the same number of links; how a net without fault comes to be. Known, from memory: Kaluza (1921) and Klein (1926). [Checked here by
+  hand: with nothing open the logarithm is (1/2) ln(1 + n), 0.9730, 1.0986, 1.1989, 1.2825 for n = 6, 8, 10, 12, the first entry of each
+  row of the log; and by Jensen, a direction that gives 2 on the mean but unevenly gives less to the logarithm than one that gives 2 to
+  every wave.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
