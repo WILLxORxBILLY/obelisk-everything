@@ -1,9 +1,14 @@
 # Which act survives removal of the selector?
-[Nine sources force 255 into the source set. Ten let it come last.](LAST.md)
 
-[Unique invisible update and its charge barrier](TURN.md)
-[All-route collapse and the remaining bit](COLLAPSE.md)
-[Beginningless histories without a selector](INFINITE.md) · [The last unnamed plane](PLANE.md)
+**Removing the chosen tree leaves one global activity bit under agreement of all native descriptions.** The two consistent fields are zero and identity. A fully active beginningless tree exists as an additional choice. On an unmarked countably infinite connected family it cannot be selected by an invariant law with finitely many parents per act.
+
+[All-route theorem](COLLAPSE.md) · [Infinite histories](INFINITE.md) · [Finite exception](PLANE.md) · [Unique invisible turn](TURN.md) · [Nine versus ten](LAST.md)
+
+[Interactive lab](Lab.html) · [Reproduction and handoff](HANDOFF.md) · [Lean](Collapse.lean) · [Run log](Replay.txt) · [ZIP](Obelisk-No-Selector.zip)
+
+![Nine and ten sources, loop checks, budgets and anonymous updates](Preview.png)
+
+## Which data are retained?
 
 A beginningless assignment is possible [once parents have been chosen](../separate-ancestry/ACT.md). Its uniqueness statement fixes the assigned graph. Here the graph itself is unknown. We require an intrinsic answer to respect every relabelling of the available structure. We separately test the original ports as an unordered set, the unmarked algebra, and additional named profiles. An invariant rule is a test of what the data determine. Asymmetric solutions can still exist.
 

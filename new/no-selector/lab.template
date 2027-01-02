@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk • Can 255 come last?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff1ed;color:#172e41;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1190px;margin:auto;padding:28px 3%}header,.line,.tools{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+header{border-bottom:1px solid #aebfc4;padding-bottom:14px}
+header,small,label,output{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.06em;color:#116961}
+h1,h2,p{margin:0}h1,h2{font:clamp(36px,4vw,58px)/1.16 Georgia,serif;letter-spacing:-.035em;margin:16px 0 8px}h2{font-size:26px;letter-spacing:-.018em;margin-top:4px}
+p{color:#486174;max-width:86ch}.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin:18px 0}
+section{background:white;border:1px solid #ced9db;border-radius:12px;padding:20px;min-width:0}
+.tools{justify-content:flex-start;margin:13px 0}input{flex:1;min-width:65px;accent-color:#006861}button,select{border:1px solid #aebec1;background:#fff;color:#17374a;font:inherit;padding:6px 9px;border-radius:6px;max-width:100%;cursor:pointer}button[aria-pressed=true]{background:#14314a;color:#fff}select{font-size:14px}
+#map,.squares{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
+#map button{padding:0;min-width:0;height:20px;border:0;border-radius:3px;font:11px monospace;color:white}
+#map button:hover,#map button:focus{outline:2px solid #efac41;z-index:2}
+#map button.sel{outline:3px solid #17263b;z-index:1;background:#fff!important;color:#182639}
+#map button.pr{box-shadow:inset 0 0 0 2px #ffcb56}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;color:#405665;font:12px monospace}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:2px}
+.note{background:#e9f3ef;border-radius:8px;color:#115851;padding:11px 14px;margin:12px 0}
+.dark{background:#142f45;color:#fff}.dark p,.dark small,.dark label,.dark output{color:#bfdbdb}
+.squares{grid-template-columns:repeat(32,1fr);gap:3px;margin:12px 0}.squares i{height:10px;border-radius:2px;background:#39536b}
+#results{color:#9ce8cc;font:600 18px monospace;margin:14px 0}
+.col{display:grid;gap:15px}#budget{display:flex;gap:6px;height:96px;align-items:end;border-bottom:1px solid #b4c6cd}
+#budget div{flex:1;background:#7697b4;display:flex;align-items:end;position:relative}
+#budget b{display:block;width:100%;background:#123e5a}#budget span{position:absolute;top:-19px;font:12px monospace;left:25%}
+#budget .picked{background:#ffba70}#budget .picked b{background:#ad481d}
+footer{font:13px/1.5 system-ui;color:#486174;margin:15px 0}#word{font:bold 17px ui-monospace,monospace}
+@media(max-width:870px){.grid{grid-template-columns:1fr}main{padding:18px 3%}section{padding:14px}#map{gap:2px}#map button{font-size:9px;height:22px}header{font-size:10px}}
+@media(max-width:372px){#map button{font-size:8px}}
+</style>
+<main><header><span>OBELISK &nbsp; / &nbsp; OBSERVABLE ACT</span><span>08 PORTS &nbsp; • &nbsp; 48 SYMMETRIES &nbsp; • &nbsp; OFFLINE</span></header>
+<h1>Can the only fixed act come last?</h1>
+<p>Profile 255 is unchanged by every relabelling of the cube. With nine sources it must be a source. A tenth lets all 254 other acts precede it. The comparison table stays exactly the same.</p>
+<div class="grid"><section><small>01 &nbsp; / &nbsp; TWO ACYCLIC WITNESSES</small><h2>Where each profile enters</h2>
+<div class="tools"><button id="Root" onclick="draw('Root')">9 sources</button><button id="Last" onclick="draw('Last')">10 sources</button><button onclick="pick(255)">Find 255</button></div>
+<div id="map"></div><div class="legend" id="legend"></div>
+<div id="info" class="note" aria-live="polite"></div>
+<p>Choose any profile. The white cell is selected. Gold outlines show all its parents. Colours give proof layers, with the source layer first. Time is absent from the calculation.</p></section>
+<div class="col"><section class="dark"><small>02 &nbsp; / &nbsp; ALL ROUTES AGREE</small><h2>What survives every loop?</h2>
+<p>One possible value at reference label 1 per square, starting at zero. Each check tests a scalar discrepancy between two paths.</p>
+<div class="tools"><select id="bank" aria-label="Carrier" onchange="loops()"><option value="Full">255 acts</option><option value="Ports">120 acts</option></select><label for="count">Checks</label><input id="count" type="range" min="0" max="7" value="7" oninput="loops()"><output id="cnt"></output></div>
+<div class="squares" id="bits"></div><div id="results"></div><p id="reason"></p></section>
+<section><small>03 &nbsp; / &nbsp; MANDATORY VS MINIMUM</small><h2>How many sources remain?</h2>
+<div class="tools"><select id="role" aria-label="Carrier and role" onchange="budget()"><option value="Full">255 · unordered</option><option value="FullOrdered">255 · ordered</option><option value="Ports">120 · unordered</option><option value="PortsOrdered">120 · ordered</option></select><label for="cap">Cap</label><input id="cap" type="range" min="1" max="8" value="4" oninput="budget()"><output id="K"></output></div>
+<div id="budget"></div><div class="legend">Explanations per output &nbsp; 1 → 8</div><p id="desc"></p></section></div></div>
+<section><small>04 &nbsp; / &nbsp; ANONYMOUS ISOMETRIES</small><h2>An invisible turn</h2>
+<p>Eight comparison-preserving transformations respect every cube symmetry. Select one by the image of port 1 and follow a case through it.</p>
+<div class="tools"><select aria-label="Image of port 1" id="update" onchange="imageOf()"></select><label for="v">Case</label><input type="range" min="0" max="255" value="1" id="v" oninput="imageOf()"><output id="word"></output></div>
+<div class="note" id="report"></div><p>Only identity and the turn by 255 preserve every elementary edge reading on every input. The turn flips charge on odd inputs. No word of positively generated port turns can do this.</p></section>
+<footer>Exact native movement table • Labels are binary masks in decimal • A source has no incoming explanation in the displayed graph. No execution event is inferred.</footer></main>
+<script>
+const D=@@DATA@@,el=id=>document.getElementById(id),put=(id,s)=>el(id).innerHTML=s
+const colors=['#b4491c','#116f68','#4d838c','#3c608d','#3b3654']
+let mode='Last',current=255
+function draw(key){
+ mode=key
+ for(let m of ['Root','Last'])el(m).setAttribute('aria-pressed',key===m)
+ let h='<i></i>',L=D.last[key].layers
+ for(let a=1;a<256;a++){
+ let i=L.findIndex(C=>C.includes(a))
+ h+='<button title="Profile '+a+' · layer '+i+'" style="background:'+colors[i]+'" id="a'+a+'" onclick="pick('+a+')">'+a+'</button>'
+ }
+ put('map',h)
+ put('legend',L.map((c,i)=>'<span><b style="background:'+colors[i]+'"></b> '+(i?'L'+i:'Sources')+' · '+c.length+'</span>').join(''))
+ pick(current)
+}
+function pick(x){
+ current=x;let g=D.last[mode],l=g.layers.findIndex(C=>C.includes(x)),P=g.graph[x]||[]
+ document.querySelectorAll('#map button').forEach(b=>b.className='')
+ el('a'+x).className='sel'
+ for(let [a,b] of P){el('a'+a).className='pr';el('a'+b).className='pr'}
+ put('info','<b>Profile '+x+' &nbsp;·&nbsp; '+(l?'Layer '+l+' &nbsp;·&nbsp; '+P.length+' ordered explanations':'Source')+'</b><br>'+(P.length?P.map(([a,b])=>a+' + '+b).join(' &nbsp; / &nbsp; '):'No incoming production in this graph.'))
+}
+function parity(n){let b=0;while(n){b^=1;n&=n-1}return b}
+function loops(){
+ let n=+el('count').value,L=D.loops[el('bank').value],a=[],h=''
+ for(let i=0;i<256;i++){let ok=L.chosen.slice(0,n).every(row=>!parity(row[3]&i))
+ if(ok)a.push(i)
+ h+='<i title="Reference '+i+' · '+L.bad[i]+' failed edges" style="'+(ok?'background:#83dfc7':'')+'"></i>'}
+ put('cnt',n);put('bits',h);put('results',a.length+' / 256 assignments survive')
+ put('reason',n===7?'Zero stays silent. Identity moves on every hot edge. Both pass all '+(el('bank').value==='Full'?'16,320':'3,360')+' checks.':'Another independent check will halve the remaining set.')
+ return a
+}
+function budget(){
+ let k=+el('cap').value,L=D.budget[el('role').value],h='',peak=L[0].best;put('K',k)
+ for(let i=1;i<=8;i++){
+ let t=L.filter(v=>v.budget<=i).pop()
+ h+='<div class="'+(i===k?'picked':'')+'" style="height:'+t.best*76/peak+'px"><span>'+t.best+'</span><b style="height:'+t.forcedSize*100/t.best+'%"></b></div>'
+ if(i===k)put('desc','At cap '+i+', <b>'+t.forcedSize+'</b> individual acts must be sources (dark). At least <b>'+t.best+'</b> sources are needed in total (full bar).')
+ }
+ put('budget',h)
+}
+function imageOf(){
+ let u=D.updates[+el('update').value],x=+el('v').value,y=u.m[x],Q=D.charge
+ put('word',x+' → '+y+' &nbsp;·&nbsp; Q '+Q[x]+' → '+Q[y])
+ put('report','<b>'+u.moves+' cases move &nbsp;·&nbsp; '+u.chargeFlips+' charge flips</b> &nbsp;·&nbsp; '+(u.fixesEdges?'All edge readings preserved':'Some edge readings change'))
+}
+put('update',D.updates.map((a,i)=>'<option value="'+i+'">Port 1 → '+a.image+'</option>').join(''))
+el('update').value=7;draw(mode);loops();budget();imageOf()
+</script></html>

@@ -90,3 +90,62 @@ theorem noEdge {R : A → A → Prop} (rev : ∀ x y, R x y → R y x)
 #print axioms turnCover
 #print axioms collapse
 end Obelisk
+
+namespace Obelisk
+variable {A : Type} {E : A → A → Prop}
+
+-- Every actor a occurs on at least one edge x ~ y with y=x+a.
+-- Its row is then the difference of the endpoint rows. This is F8.
+def Acts (E : A → A → Prop) (L : A → A → Bool) (a x y : A) :=
+  E x y ∧ L x a = true ∧ ∀ p, L a p = xor (L x p) (L y p)
+
+-- No self-silence hypothesis on F. The turn bit is acquired at the actor.
+theorem routeRigid (g : Geometry E) (L F : A → A → Bool)
+    (dist : ∀ x y, E x y → L x y = true) (self : ∀ x, L x x = false)
+    (actor : ∀ a, ∃ x y, Acts E L a x y)
+    (edge : ∀ x y, E x y → ∃ a, Acts E L a x y)
+    (agree : ∀ a x y, Acts E L a x y → ∀ p,
+       F y p = xor (F x p) (F x a && L a p)) (r : A) :
+    (∀ z p, F z p = false) ∨ F = L := by
+  have cover : Cover E F (residual L F) := by
+    apply turnCover
+    intro x y h
+    obtain ⟨a,ha⟩ := edge x y h
+    exact ⟨F x a, fun p => by rw [← ha.2.2 p]; exact agree a x y ha p⟩
+  have ap : Apart E F (residual L F) := by
+    intro x y h eq off
+    have d := congrFun off y
+    simp [residual,dist x y h,self y,eq] at d
+  rcases collapse g cover ap r with q | q
+  · left
+    intro z a
+    obtain ⟨x,y,h⟩ := actor a
+    have m := agree a x y h y
+    rw [h.2.2 y,dist x y h.1,self y,q y,q x] at m
+    rw [q z]
+    cases b : F r a <;> cases c : F r y <;> simp_all
+  · right
+    funext z a
+    obtain ⟨x,y,h⟩ := actor a
+    have m := agree a x y h y
+    have n := congrFun ((q x).trans (q y).symm) y
+    have u := congrFun ((q z).trans (q x).symm) a
+    rw [h.2.2 y,dist x y h.1,self y] at m
+    simp only [residual,dist x y h.1,self y] at n
+    simp only [residual,h.2.1] at u
+    have hx : F x a = true := by
+      cases b : F x a <;> cases c : F x y <;> cases d : F y y <;> simp_all
+    rw [hx] at u
+    cases b : F z a <;> cases c : L z a <;> simp_all
+
+-- Compare-preserving shifts by a fixed invisible direction. The equation
+-- is the cross term after expanding the alternating form.
+theorem invisible (hot shift : A → Bool) (p : A) (seen : hot p = true)
+    (preserve : ∀ x y, (shift x && hot y) = (shift y && hot x)) :
+    (∀ x, shift x = false) ∨ shift = hot := by
+  cases e : shift p
+  · left; intro x; simpa [seen,e] using preserve x p
+  · right; funext x; simpa [seen,e] using preserve x p
+#print axioms routeRigid
+#print axioms invisible
+end Obelisk
