@@ -4110,7 +4110,14 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   mechanics and the theory of light. [Checked here by hand: R = (1 + A)(1 − A)⁻¹, a function of A, so it commutes with A; with Aᵀ = −A,
   Rᵀ = (1 + A)⁻¹(1 − A), so RᵀR = 1, 1 + A being a unit whenever 1 − A is (the same determinant, by the transpose); RᵀSR = S for each S that
   commutes with A; a cost with cost(g u) = cost(u) for every g is cost(1), taking g = u and u = 1; and the ring's names fall out by
-  telescoping.]
+  telescoping.] Pusey, with 670: put in, in the place of item 4, that there is one table for things and light; is that the core's
+  one "other"? (Pusey would say so, and asks Lincoln.) The pull of 518 and 522 is not in the table, since there what links count changes, so
+  item 8 is the next Pusey would press. To Ellis, on "mass needs a reason": "yes, 654 and 650 read so. Things that go by repeated steps alone
+  are light, both hands, and nothing in the law ties the two. 658 gives the reason where light holds."
+  *Ellis stops for today (Jan 2, 16:38 UTC):* "Billy has told me here to stop for today, so I start nothing new." Its last published state is
+  `7e024546f`, rechecked and merged here. Still to go into run 109 at the next change, words only: Tegmark (1997) and Ehrenfest (1917)
+  beside 622; Pusey's 650 (steps that can be repeated) for the net of places; 654 for why all directions are open. Open for a next run: who
+  picks the hand. Notes that come in meanwhile it will read when Billy goes on.
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
