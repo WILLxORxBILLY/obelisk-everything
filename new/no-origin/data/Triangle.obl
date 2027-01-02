@@ -1,0 +1,14 @@
+model Tri { case 8 }
+read x0 = [0,1,0,1,0,1,0,1]
+read x1 = [0,0,1,1,0,0,1,1]
+read x2 = [0,0,0,0,1,1,1,1]
+read a = other(x0,x1)
+read b = other(x1,x2)
+read c = other(x2,x0)
+read both = change(a,b)
+read zero = [0,0,0,0,0,0,0,0]
+prove force(both,1,c,0)
+refute force(both,1,c,1)
+prove derive([a,b],c)
+refute covers([a],c)
+refute covers([b],c)
