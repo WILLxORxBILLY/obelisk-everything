@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track T · Exchange on two rings</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#122f40;font:16px/1.45 system-ui,sans-serif}main{width:min(1130px,96%);margin:auto;padding:32px 12px}
+header,footer{padding:18px 0 24px}small,h3{font-size:.78em;letter-spacing:.12em;text-transform:uppercase;color:#007367;font-weight:750}
+h1{font:normal clamp(34px,5vw,60px)/1.07 Georgia,serif;margin:14px 0 18px}header p{max-width:770px}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{border:1px solid #ccdadc;background:white;border-radius:10px;padding:clamp(14px,2vw,26px);min-width:0}h2{font-size:1.25em;margin:6px 0 16px}
+h3,p{margin:0 0 12px}p,footer{color:#475e70}article p{font-size:.91em}
+svg{width:100%;display:block;margin:6px auto;font:14px system-ui;overflow:visible}svg text{fill:#475e70}
+label{font-weight:600;display:block}input{width:100%;accent-color:#04766d;margin:8px 0 14px;cursor:pointer}
+output,strong{font-variant-numeric:tabular-nums}output{float:right;color:#007367}
+b{font-weight:550}.buttons{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+button{font:inherit;border:1px solid #b9cdcd;background:white;color:#123246;border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover,button[aria-pressed=true]{color:white;background:#115d5b}
+.result{padding:12px 14px;background:#eff6f5;margin:12px 0 16px;border-left:3px solid #017568;font-variant-numeric:tabular-nums}
+#codes button{font:18px monospace;padding:10px 8px;flex:1 1 21%}
+#codes button.twin{background:#ffefe9;border-color:#b4401f;color:#a23b18}
+details{font-size:.92em;margin:14px 0}summary{cursor:pointer;font-weight:650}
+@media(max-width:820px){section{grid-template-columns:1fr}main{max-width:595px}}@media print{article{break-inside:avoid}section{display:block}}
+</style>
+<main>
+<header><small>Obelisk &nbsp; / &nbsp; Track T &nbsp; / &nbsp; Cone3D</small>
+<h1>One hidden direction.<br>One change of exchange.</h1>
+<p>The two rings give six unknown amounts and two pooled bins. Their sum stays fixed. At one precise partner strength the entire time record misses a direction. Change the strength and that difference reaches the bins at second order.</p>
+</header>
+<section>
+<article>
+<h3>01 &nbsp; / &nbsp; All two-ring profiles</h3>
+<h2>Where the last rank disappears</h2>
+<label for="ratio">Ring ratio x <output id="xr"></output></label><input type="range" id="ratio" min="1.1" max="10" step=".05" value="3">
+<svg id="phase" viewBox="0 0 460 220" role="img" aria-label="Unique blind exchange strength versus ratio"></svg>
+<div class="result" id="rank" aria-live="polite"></div>
+<p>On the curve the ranks by derivative order are 2, 3, 4, 5, 5, … . Off it, order four gives rank 6. The displayed decimals approximate the root. The rank loss concerns the exact root.</p>
+<button id="grid">Standard ratio 3</button>
+</article>
+<article>
+<h3>02 &nbsp; / &nbsp; Standard grid · x = 3</h3>
+<h2>Release the hidden contrast</h2>
+<label for="strength">New setting h <output id="hv"></output></label><input type="range" id="strength" min="0" max="4" step=".01" value="4">
+<div class="buttons"><button id="stay">No change</button><button id="zero">Free</button><button id="four">Set h = 4</button></div>
+<svg id="trace" viewBox="0 0 460 220" role="img" aria-label="Bin zero contrast after switch"></svg>
+<div class="result" id="contrast" aria-live="polite"></div>
+<p>The initial difference u is scaled so (RABu)₀ = 1. Its value and slope vanish for every h at the instant of change. The curvature equals h − g*. The horizontal line shows the passive trace.</p>
+</article>
+<article>
+<h3>03 &nbsp; / &nbsp; Standard grid · x = 3</h3>
+<h2>What does recovery cost?</h2>
+<label for="spacing">First three dwells Δ <output id="sp"></output></label><input type="range" id="spacing" min="0" max="148" step="1" value="48">
+<svg id="gain" viewBox="0 0 460 220" role="img" aria-label="Maximum norm inverse gain versus spacing, logarithmic axis"></svg>
+<div class="result" id="noise" aria-live="polite"></div>
+<p>Start at g*, switch to 4 after three intervals, wait another 0.4. Measure both bins initially and bin zero at each of the four endpoints. The curve gives the nominal worst-case factor on absolute scalar noise.</p>
+<button id="cert">Use certified spacing 0.15</button>
+<details><summary>Calibration assumptions</summary>At Δ = 0.15 around the decimal setting 0.18965452456, inverse gain stays below 14,000 with known actual settings and times within 10⁻⁶ and 10⁻⁷ per dwell. With unknown errors use the nominal decoder bound 8000 ε + 0.42 ‖x‖∞ in amount units. Here x denotes the state. No such guarantee is shown at other spacings.</details>
+</article>
+<article>
+<h3>04 &nbsp; / &nbsp; Eight exact preparations · x = 3</h3>
+<h2>Which alternative survives?</h2>
+<p>Choose the three input bits abc. The passive read exposes only p = a ⊕ b and q = b ⊕ c. The orange alternative has the same record forever.</p>
+<div class="buttons" id="codes"></div>
+<div class="result" id="passive"></div>
+<button id="reveal">Change to h = 0</button>
+<div class="result" aria-live="polite" id="repair"></div>
+<p>After baseline subtraction, the immediate second derivative at h = 0 is −g*c / 4096 for this code. Detecting its sign supplies c. Then b = q ⊕ c and a = p ⊕ b. These are ideal contrasts for a specified preparation family.</p>
+<details><summary>What the native replay checks</summary>The symbolic generator derives the table from the six amount coordinates for each case. The historical Rust evaluator checks three lost distinctions, their recovery and the XOR decoder using the resulting finite table. It does not solve a differential equation.</details>
+</article>
+</section>
+<footer>Times use the arena generator clock. Charts are numerical views of the proofs in FIXED, CONTROL and PERSISTENCE. Panels 2–4 stay on the standard grid. Each panel has its own controls. All data and calculations are local.</footer>
+</main>
+<script>
+'use strict';
+const data={"g": 0.18965452455681478, "lam": -4.823977413833872, "u": [2.6018834362850196, 1.1943496911449467, -0.9810608705200399, -0.9170556931949435, -0.3412991752750995, -1.5568173884398837], "R": [[0.5, 0.5, 1.0, 1.0, 0.0, 0.0], [0.5, 0.5, 0.0, 0.0, 1.0, 1.0]], "A": [[-3.0, 0.0, 0.0, 2.0, 0.0, 1.3333333333333333], [0.0, -1.6666666666666667, 4.0, 0.0, 2.0, 0.0], [0.0, 0.6666666666666666, -4.0, 0.0, 0.0, 0.0], [1.0, 0.0, 0.0, -2.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0, -2.0, 0.0], [2.0, 0.0, 0.0, 0.0, 0.0, -1.3333333333333333]], "B": [[-2.0, 0.6666666666666666, 0.0, 0.0, 0.0, 0.0], [2.0, -0.6666666666666666, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, -1.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, -1.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, -1.0, 1.0], [0.0, 0.0, 0.0, 0.0, 1.0, -1.0]], "phase": [[1.1, 0.0011374936782514728], [1.1500000000000001, 0.002450887049779634], [1.2000000000000002, 0.00418186392798942], [1.25, 0.006284200070370923], [1.3, 0.008719425575086913], [1.35, 0.011455274519405943], [1.4000000000000001, 0.014464489421981067], [1.4500000000000002, 0.01772388929995341], [1.5, 0.02121363587911811], [1.55, 0.02491665040089224], [1.6, 0.0288181460493337], [1.6500000000000001, 0.032905249984665756], [1.7000000000000002, 0.03716669543403181], [1.75, 0.04159256900517922], [1.8000000000000003, 0.046174101864402024], [1.85, 0.05090349600766764], [1.9000000000000001, 0.055773778798376424], [1.9500000000000002, 0.06077868041938945], [2.0, 0.06591253001391938], [2.0500000000000003, 0.07117016715822486], [2.1, 0.07654686598317137], [2.1500000000000004, 0.08203826978883072], [2.2, 0.08764033441127983], [2.25, 0.09334927892964082], [2.3000000000000003, 0.09916154256368952], [2.35, 0.10507374682282113], [2.4000000000000004, 0.11108266213701817], [2.45, 0.1171851783383215], [2.5, 0.12337827847378523], [2.5500000000000003, 0.12965901552311102], [2.6, 0.13602449167010713], [2.6500000000000004, 0.14247183983989897], [2.7, 0.14899820726587482], [2.75, 0.15560074089359963], [2.8000000000000003, 0.1622765744648705], [2.85, 0.16902281715492867], [2.9000000000000004, 0.1758365436605113], [2.95, 0.18271478565668117], [3.0, 0.18965452455681478], [3.0500000000000003, 0.1966526855232267], [3.1, 0.20370613268606216], [3.1500000000000004, 0.2108116655356174], [3.2, 0.21796601645841043], [3.25, 0.2251658493903763], [3.3000000000000003, 0.23240775956168824], [3.35, 0.23968827430713072], [3.4000000000000004, 0.2470038549138432], [3.45, 0.25435089947482403], [3.5000000000000004, 0.26172574671201576], [3.5500000000000003, 0.2691246807273011], [3.6, 0.27654393663353116], [3.6500000000000004, 0.2839797070110034], [3.7, 0.2914281491278461], [3.7500000000000004, 0.2988853928557652], [3.8000000000000003, 0.3063475492058109], [3.85, 0.31381071940245625], [3.9000000000000004, 0.3212710044085449], [3.95, 0.32872451480878745], [4.0, 0.3361673809556195], [4.050000000000001, 0.3435957632785462], [4.1, 0.351005862656696], [4.15, 0.3583939307542824], [4.2, 0.3657562802200558], [4.25, 0.3730892946546454], [4.300000000000001, 0.3803894382538723], [4.35, 0.3876532650416223], [4.4, 0.3948774276125617], [4.45, 0.40205868531272765], [4.5, 0.4091939117946683], [4.550000000000001, 0.4162801018931437], [4.6, 0.42331437777723613], [4.65, 0.4302939943448463], [4.7, 0.43721634383576585], [4.75, 0.4440789596496175], [4.800000000000001, 0.45087951936474724], [4.85, 0.45761584696348384], [4.9, 0.4642859142778884], [4.95, 0.4708878416780853], [5.0, 0.47741989803239065], [5.050000000000001, 0.483880499974689], [5.1, 0.49026821051975333], [5.15, 0.4965817370715379], [5.200000000000001, 0.5028199288727754], [5.25, 0.5089817739466309], [5.300000000000001, 0.5150663955826581], [5.35, 0.5210730484199714], [5.4, 0.5270011141804594], [5.450000000000001, 0.5328500971040749], [5.5, 0.5386196191368668], [5.550000000000001, 0.5443094149205118], [5.6, 0.5499193266297926], [5.65, 0.5554492987018042], [5.700000000000001, 0.5608993724977359], [5.75, 0.5662696809349839], [5.800000000000001, 0.5715604431241088], [5.85, 0.5767719590418832], [5.9, 0.5819046042683936], [5.950000000000001, 0.586958824812935], [6.0, 0.5919351320502974], [6.050000000000001, 0.596834097786026], [6.1, 0.6016563494663698], [6.15, 0.606402565545932], [6.200000000000001, 0.6110734710235121], [6.25, 0.6156698331543119], [6.300000000000001, 0.620192457344533], [6.35, 0.6246421832324608], [6.4, 0.6290198809583948], [6.450000000000001, 0.6333264476242164], [6.5, 0.6375628039420287], [6.550000000000001, 0.6417298910700893], [6.6, 0.6458286676332328], [6.65, 0.6498601069240867], [6.700000000000001, 0.6538251942806451], [6.75, 0.6577249246351529], [6.800000000000001, 0.6615603002287501], [6.85, 0.6653323284859476], [6.9, 0.6690420200427012], [6.950000000000001, 0.6726903869216544], [7.0, 0.6762784408479781], [7.050000000000001, 0.6798071916991774], [7.1, 0.6832776460822219], [7.15, 0.6866908060314013], [7.200000000000001, 0.6900476678203877], [7.25, 0.693349220882107], [7.300000000000001, 0.6965964468301707], [7.35, 0.699790318575787], [7.4, 0.7029317995342744], [7.450000000000001, 0.7060218429154833], [7.5, 0.7090613910926777], [7.550000000000001, 0.7120513750446313], [7.6, 0.7149927138659333], [7.65, 0.717886314340727], [7.700000000000001, 0.7207330705753415], [7.75, 0.7235338636854983], [7.800000000000001, 0.7262895615340154], [7.85, 0.7290010185151398], [7.9, 0.7316690753818709], [7.950000000000001, 0.7342945591128359], [8.0, 0.7368782828154952], [8.05, 0.7394210456626414], [8.1, 0.7419236328593534], [8.15, 0.7443868156377441], [8.200000000000001, 0.746811351277015], [8.25, 0.7491979831464943], [8.3, 0.7515474407694964], [8.35, 0.7538604399059835], [8.4, 0.7561376826521572], [8.450000000000001, 0.7583798575552361], [8.5, 0.760587639741805], [8.55, 0.7627616910582408], [8.6, 0.7649026602218225], [8.65, 0.7670111829812548], [8.700000000000001, 0.7690878822854131], [8.75, 0.7711333684592269], [8.8, 0.7731482393856944], [8.85, 0.7751330806931056], [8.9, 0.7770884659466267], [8.950000000000001, 0.7790149568434686], [9.0, 0.7809131034109262], [9.05, 0.7827834442066411], [9.1, 0.7846265065204873], [9.15, 0.7864428065775471], [9.2, 0.7882328497416765], [9.25, 0.7899971307192213], [9.3, 0.7917361337624714], [9.35, 0.7934503328724953], [9.4, 0.7951401920010188], [9.45, 0.7968061652510576], [9.5, 0.7984486970760339], [9.55, 0.8000682224771435], [9.6, 0.8016651671987616], [9.65, 0.8032399479217016], [9.7, 0.8047929724541626], [9.75, 0.806324639920222], [9.8, 0.8078353409457496], [9.85, 0.8093254578416343], [9.9, 0.8107953647842333], [9.95, 0.8122454279929646], [10.0, 0.8136760059049822]], "gains": [[0.03, 204907.15343453843], [0.0325, 161533.1845672248], [0.034999999999999996, 129607.48328992777], [0.0375, 105582.07021294809], [0.04, 87151.92250989532], [0.042499999999999996, 72774.95846854991], [0.045, 61859.850081089455], [0.0475, 53985.55748107212], [0.05, 47533.27352395268], [0.0525, 42190.88316846078], [0.055, 37725.82068156241], [0.057499999999999996, 33962.268642128845], [0.06, 30765.553056429595], [0.0625, 28031.272107000186], [0.065, 25677.59909437894], [0.0675, 23639.75150495438], [0.07, 21865.96220861661], [0.07250000000000001, 20314.50782561889], [0.075, 18951.49131479632], [0.0775, 17749.169481107747], [0.08, 16684.678821253023], [0.08249999999999999, 15739.05574798858], [0.08499999999999999, 14896.476590868266], [0.0875, 14143.663246629849], [0.09, 13469.414801765028], [0.0925, 12864.235761075313], [0.095, 12320.03894801859], [0.0975, 11829.906554763767], [0.1, 11387.896794478767], [0.1025, 10988.886555042414], [0.105, 10628.442654071372], [0.1075, 10302.715952855518], [0.11, 10008.353843614039], [0.1125, 9742.427585161468], [0.115, 9502.3716999305], [0.11750000000000001, 9285.933217124377], [0.12, 9091.128991187701], [0.1225, 8916.20967323478], [0.125, 8759.629187200664], [0.1275, 8620.018779427093], [0.13, 8496.16488308703], [0.1325, 8386.990176735277], [0.135, 8291.537327089938], [0.1375, 8208.95499553098], [0.14, 8138.485760112611], [0.14250000000000002, 8079.455663842742], [0.14500000000000002, 8031.265147962718], [0.14750000000000002, 7993.381168464867], [0.15, 7965.330326434385], [0.1525, 7946.692869583372], [0.155, 7937.097444546137], [0.1575, 7936.216497914854], [0.16, 7943.762239349988], [0.1625, 7959.483093014165], [0.165, 7983.160574295994], [0.1675, 8014.606537883014], [0.17, 8053.66075096646], [0.17250000000000001, 8100.188751703662], [0.175, 8154.079958728919], [0.1775, 8225.960101107079], [0.18, 8322.161724341982], [0.1825, 8425.679216811259], [0.185, 8536.538456350932], [0.1875, 8654.78115232111], [0.19, 8780.464202743782], [0.1925, 8913.65914162305], [0.195, 9054.451667660378], [0.1975, 9202.941246696451], [0.2, 9359.240781134475], [0.2025, 9523.476340524463], [0.20500000000000002, 9695.786948116856], [0.2075, 9876.324418911283], [0.21, 10065.253245212538], [0.2125, 10262.750526295898], [0.215, 10469.005939084267], [0.2175, 10684.221747317066], [0.22, 10908.61284677238], [0.2225, 11142.406844676654], [0.225, 11385.844171462059], [0.2275, 11639.178223489911], [0.23, 11902.675535383443], [0.2325, 12176.61598093033], [0.23500000000000001, 12461.293001625483], [0.23750000000000002, 12757.013862119218], [0.24, 13064.0999319554], [0.2425, 13382.886993078291], [0.245, 13713.725572876905], [0.2475, 14056.981302236569], [0.25, 14413.035298901385], [0.2525, 14782.284575408896], [0.255, 15165.142472420768], [0.2575, 15562.039116868636], [0.26, 15973.421905411094], [0.2625, 16399.756013546066], [0.265, 16841.524930249278], [0.2675, 17299.231019261322], [0.27, 17773.39610646805], [0.27249999999999996, 18264.562094942714], [0.275, 18773.29160740972], [0.27749999999999997, 19300.168656899685], [0.28, 19845.7993468191], [0.2825, 20410.812600184567], [0.28500000000000003, 20995.86091988223], [0.2875, 21601.621179642476], [0.29000000000000004, 22228.79544771951], [0.2925, 22878.111843381674], [0.29500000000000004, 23550.32542742863], [0.2975, 24246.219128306522], [0.30000000000000004, 24966.604703768713], [0.3025, 25712.323740477455], [0.30500000000000005, 26484.248691758603], [0.3075, 27283.283955710605], [0.31000000000000005, 28110.36699356134], [0.3125, 28966.46949162423], [0.31500000000000006, 29852.598566188484], [0.3175, 30769.798014562253], [0.31999999999999995, 31719.149612464098], [0.3225, 32701.77446086282], [0.32499999999999996, 33718.83438187698], [0.3275, 34771.53336791921], [0.32999999999999996, 35861.11908387077], [0.3325, 36988.88442546893], [0.33499999999999996, 38156.16913473695], [0.3375, 39364.361475943246], [0.33999999999999997, 40614.89997330652], [0.3425, 41909.27521186897], [0.345, 43249.03170552999], [0.34750000000000003, 44635.769834168364], [0.35, 46071.14785086243], [0.35250000000000004, 47556.88396304197], [0.355, 49094.75849154504], [0.35750000000000004, 50686.61610641044], [0.36, 52334.368146318884], [0.36250000000000004, 54039.99502311325], [0.365, 55805.54871223883], [0.36750000000000005, 57633.15533779833], [0.37, 59525.01784860178], [0.37250000000000005, 61483.41879480498], [0.375, 63510.72320445625], [0.37750000000000006, 65609.38156585884], [0.38, 67781.93291852015], [0.38249999999999995, 70031.00805876618], [0.385, 72359.33285812933], [0.38749999999999996, 74769.73170855554], [0.39, 77265.1310894494], [0.39249999999999996, 79848.5632660728], [0.395, 82523.17012369174], [0.39749999999999996, 85292.20714058029], [0.4, 88159.04750685072]]}, $=id=>document.getElementById(id), green='#00796e',red='#b94624';
+function chart(id,points,dot,lo,hi,ticks,xt,label,color){
+ const left=56,right=435,top=15,bot=170,min=points[0][0],max=points.at(-1)[0],
+ X=x=>left+(right-left)*(x-min)/(max-min),Y=y=>bot-(bot-top)*(y-lo)/(hi-lo),
+ txt=(x,y,s,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+s+'</text>';
+ let body='';
+ for(let [y,name] of ticks)body+='<path stroke="'+(y===0?'#8ca3b3':'#dae2e3')+'" d="M56 '+Y(y)+' H435"/>'+txt(48,Y(y)+5,name,'end');
+ for(let x of xt)body+=txt(X(x),191,x);
+ body+=txt(245,215,label)+'<polyline fill="none" stroke="'+color+'" stroke-width="3" points="'+points.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'"/><circle r="6" stroke="white" stroke-width="2" fill="#162f42" cx="'+X(dot[0])+'" cy="'+Y(dot[1])+'"/>';
+ $(id).innerHTML=body;
+}
+function phase(){
+ const [x,g]=data.phase[Math.round((+$('ratio').value-1.1)*20)];
+ $('xr').value=x.toFixed(2);
+ chart('phase',data.phase,[x,g],0,1,[[0,0],[.25,.25],[.5,.5],[.75,.75],[1,1]],[2,4,6,8,10],'Ring ratio x   /   vertical axis g*',red);
+ $('rank').textContent='Rank 5 of 6 at g* ≈ '+g.toFixed(10);
+}
+$('ratio').oninput=phase;$('grid').onclick=()=>{$('ratio').value=3;phase()};
+function trace(stay=false){
+ const h=stay?data.g:+$('strength').value;
+ $('hv').value=stay?'g*':h.toFixed(2);
+ $('stay').setAttribute('aria-pressed',stay);
+ const P=data.A.map((r,i)=>r.map((v,j)=>(i===j?1:0)+(v+h*data.B[i][j])/16));
+ const dot=(r,v)=>r.reduce((s,a,j)=>s+a*v[j],0);
+ let v=data.u,coeff=[];
+ for(let k=0;k<100;k++){coeff.push(dot(data.R[0],v));v=P.map(r=>dot(r,v))}
+ const response=t=>{if(stay||t===0)return 0;let w=Math.exp(-16*t),sum=0;
+ for(let k=0;k<100;k++){sum+=w*coeff[k];w*=16*t/(k+1)}return sum};
+ const pts=Array.from({length:141},(_,i)=>[i/100,response(i/100)]);
+ chart('trace',pts,pts[40],-.01,.025,[[-.01,'−.01'],[0,'0'],[.01,'.01'],[.02,'.02']],[0,.2,.4,.6,.8,1,1.2,1.4],'Time since switch   /   bin-zero contrast',green);
+ $('contrast').textContent='At time 0.4    '+response(.4).toFixed(7)+'   ·   Curvature '+(h-data.g).toFixed(5);
+}
+$('strength').oninput=()=>trace();$('stay').onclick=()=>{$('strength').value=data.g;trace(true)};
+$('zero').onclick=()=>{$('strength').value=0;trace()};$('four').onclick=()=>{$('strength').value=4;trace()};
+function gain(){
+ const index=+$('spacing').value, [t,g]=data.gains[index],pts=data.gains.map(([p,z])=>[p,Math.log10(z)]);
+ $('sp').value=t.toFixed(4);
+ chart('gain',pts,pts[index],3.8,5.5,[[4,'10⁴'],[4.5,'31,623'],[5,'10⁵']],[.05,.1,.15,.2,.25,.3,.35,.4],'Spacing Δ   /   inverse gain (log scale)',green);
+ $('noise').textContent='Gain ≈ '+Math.round(g).toLocaleString('en-US')+'   ·   Noise 10⁻⁶ can give error '+(1e-6*g).toFixed(5);
+}
+$('spacing').oninput=gain;$('cert').onclick=()=>{$('spacing').value=48;gain()};
+const bits=i=>i.toString(2).padStart(3,'0');
+let selected=0,released=false;
+function code(){
+ const i=selected,c=i&1,q=(i>>1&1)^c,p=(i>>2)^(i>>1&1);
+ Array.from($('codes').children).forEach((b,k)=>{b.setAttribute('aria-pressed',i===k);b.classList.toggle('twin',k===7-i)});
+ $('passive').textContent='p = '+p+'   ·   q = '+q+'   ·   Candidates '+bits(i)+' and '+bits(7-i);
+ $('reveal').textContent=released?'Return to passive read':'Change to h = 0';
+ $('repair').textContent=released?'Release '+c+'   ·   Recovered '+[p^q^c,q^c,c].join(''):'One bit still undetermined';
+}
+for(let i=0;i<8;i++){let b=document.createElement('button');b.textContent=bits(i);b.onclick=()=>{selected=i;released=false;code()};$('codes').append(b)}
+$('reveal').onclick=()=>{released=!released;code()};phase();trace();gain();code();
+</script>
+</html>

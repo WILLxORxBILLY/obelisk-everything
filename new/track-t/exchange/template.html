@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track T · Exchange on two rings</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#122f40;font:16px/1.45 system-ui,sans-serif}main{width:min(1130px,96%);margin:auto;padding:32px 12px}
+header,footer{padding:18px 0 24px}small,h3{font-size:.78em;letter-spacing:.12em;text-transform:uppercase;color:#007367;font-weight:750}
+h1{font:normal clamp(34px,5vw,60px)/1.07 Georgia,serif;margin:14px 0 18px}header p{max-width:770px}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{border:1px solid #ccdadc;background:white;border-radius:10px;padding:clamp(14px,2vw,26px);min-width:0}h2{font-size:1.25em;margin:6px 0 16px}
+h3,p{margin:0 0 12px}p,footer{color:#475e70}article p{font-size:.91em}
+svg{width:100%;display:block;margin:6px auto;font:14px system-ui;overflow:visible}svg text{fill:#475e70}
+label{font-weight:600;display:block}input{width:100%;accent-color:#04766d;margin:8px 0 14px;cursor:pointer}
+output,strong{font-variant-numeric:tabular-nums}output{float:right;color:#007367}
+b{font-weight:550}.buttons{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+button{font:inherit;border:1px solid #b9cdcd;background:white;color:#123246;border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover,button[aria-pressed=true]{color:white;background:#115d5b}
+.result{padding:12px 14px;background:#eff6f5;margin:12px 0 16px;border-left:3px solid #017568;font-variant-numeric:tabular-nums}
+#codes button{font:18px monospace;padding:10px 8px;flex:1 1 21%}
+#codes button.twin{background:#ffefe9;border-color:#b4401f;color:#a23b18}
+details{font-size:.92em;margin:14px 0}summary{cursor:pointer;font-weight:650}
+@media(max-width:820px){section{grid-template-columns:1fr}main{max-width:595px}}@media print{article{break-inside:avoid}section{display:block}}
+</style>
+<main>
+<header><small>Obelisk &nbsp; / &nbsp; Track T &nbsp; / &nbsp; Cone3D</small>
+<h1>One hidden direction.<br>One change of exchange.</h1>
+<p>The two rings give six unknown amounts and two pooled bins. Their sum stays fixed. At one precise partner strength the entire time record misses a direction. Change the strength and that difference reaches the bins at second order.</p>
+</header>
+<section>
+<article>
+<h3>01 &nbsp; / &nbsp; All two-ring profiles</h3>
+<h2>Where the last rank disappears</h2>
+<label for="ratio">Ring ratio x <output id="xr"></output></label><input type="range" id="ratio" min="1.1" max="10" step=".05" value="3">
+<svg id="phase" viewBox="0 0 460 220" role="img" aria-label="Unique blind exchange strength versus ratio"></svg>
+<div class="result" id="rank" aria-live="polite"></div>
+<p>On the curve the ranks by derivative order are 2, 3, 4, 5, 5, … . Off it, order four gives rank 6. The displayed decimals approximate the root. The rank loss concerns the exact root.</p>
+<button id="grid">Standard ratio 3</button>
+</article>
+<article>
+<h3>02 &nbsp; / &nbsp; Standard grid · x = 3</h3>
+<h2>Release the hidden contrast</h2>
+<label for="strength">New setting h <output id="hv"></output></label><input type="range" id="strength" min="0" max="4" step=".01" value="4">
+<div class="buttons"><button id="stay">No change</button><button id="zero">Free</button><button id="four">Set h = 4</button></div>
+<svg id="trace" viewBox="0 0 460 220" role="img" aria-label="Bin zero contrast after switch"></svg>
+<div class="result" id="contrast" aria-live="polite"></div>
+<p>The initial difference u is scaled so (RABu)₀ = 1. Its value and slope vanish for every h at the instant of change. The curvature equals h − g*. The horizontal line shows the passive trace.</p>
+</article>
+<article>
+<h3>03 &nbsp; / &nbsp; Standard grid · x = 3</h3>
+<h2>What does recovery cost?</h2>
+<label for="spacing">First three dwells Δ <output id="sp"></output></label><input type="range" id="spacing" min="0" max="148" step="1" value="48">
+<svg id="gain" viewBox="0 0 460 220" role="img" aria-label="Maximum norm inverse gain versus spacing, logarithmic axis"></svg>
+<div class="result" id="noise" aria-live="polite"></div>
+<p>Start at g*, switch to 4 after three intervals, wait another 0.4. Measure both bins initially and bin zero at each of the four endpoints. The curve gives the nominal worst-case factor on absolute scalar noise.</p>
+<button id="cert">Use certified spacing 0.15</button>
+<details><summary>Calibration assumptions</summary>At Δ = 0.15 around the decimal setting 0.18965452456, inverse gain stays below 14,000 with known actual settings and times within 10⁻⁶ and 10⁻⁷ per dwell. With unknown errors use the nominal decoder bound 8000 ε + 0.42 ‖x‖∞ in amount units. Here x denotes the state. No such guarantee is shown at other spacings.</details>
+</article>
+<article>
+<h3>04 &nbsp; / &nbsp; Eight exact preparations · x = 3</h3>
+<h2>Which alternative survives?</h2>
+<p>Choose the three input bits abc. The passive read exposes only p = a ⊕ b and q = b ⊕ c. The orange alternative has the same record forever.</p>
+<div class="buttons" id="codes"></div>
+<div class="result" id="passive"></div>
+<button id="reveal">Change to h = 0</button>
+<div class="result" aria-live="polite" id="repair"></div>
+<p>After baseline subtraction, the immediate second derivative at h = 0 is −g*c / 4096 for this code. Detecting its sign supplies c. Then b = q ⊕ c and a = p ⊕ b. These are ideal contrasts for a specified preparation family.</p>
+<details><summary>What the native replay checks</summary>The symbolic generator derives the table from the six amount coordinates for each case. The historical Rust evaluator checks three lost distinctions, their recovery and the XOR decoder using the resulting finite table. It does not solve a differential equation.</details>
+</article>
+</section>
+<footer>Times use the arena generator clock. Charts are numerical views of the proofs in FIXED, CONTROL and PERSISTENCE. Panels 2–4 stay on the standard grid. Each panel has its own controls. All data and calculations are local.</footer>
+</main>
+<script>
+'use strict';
+const data=/*DATA*/, $=id=>document.getElementById(id), green='#00796e',red='#b94624';
+function chart(id,points,dot,lo,hi,ticks,xt,label,color){
+ const left=56,right=435,top=15,bot=170,min=points[0][0],max=points.at(-1)[0],
+ X=x=>left+(right-left)*(x-min)/(max-min),Y=y=>bot-(bot-top)*(y-lo)/(hi-lo),
+ txt=(x,y,s,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+s+'</text>';
+ let body='';
+ for(let [y,name] of ticks)body+='<path stroke="'+(y===0?'#8ca3b3':'#dae2e3')+'" d="M56 '+Y(y)+' H435"/>'+txt(48,Y(y)+5,name,'end');
+ for(let x of xt)body+=txt(X(x),191,x);
+ body+=txt(245,215,label)+'<polyline fill="none" stroke="'+color+'" stroke-width="3" points="'+points.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'"/><circle r="6" stroke="white" stroke-width="2" fill="#162f42" cx="'+X(dot[0])+'" cy="'+Y(dot[1])+'"/>';
+ $(id).innerHTML=body;
+}
+function phase(){
+ const [x,g]=data.phase[Math.round((+$('ratio').value-1.1)*20)];
+ $('xr').value=x.toFixed(2);
+ chart('phase',data.phase,[x,g],0,1,[[0,0],[.25,.25],[.5,.5],[.75,.75],[1,1]],[2,4,6,8,10],'Ring ratio x   /   vertical axis g*',red);
+ $('rank').textContent='Rank 5 of 6 at g* ≈ '+g.toFixed(10);
+}
+$('ratio').oninput=phase;$('grid').onclick=()=>{$('ratio').value=3;phase()};
+function trace(stay=false){
+ const h=stay?data.g:+$('strength').value;
+ $('hv').value=stay?'g*':h.toFixed(2);
+ $('stay').setAttribute('aria-pressed',stay);
+ const P=data.A.map((r,i)=>r.map((v,j)=>(i===j?1:0)+(v+h*data.B[i][j])/16));
+ const dot=(r,v)=>r.reduce((s,a,j)=>s+a*v[j],0);
+ let v=data.u,coeff=[];
+ for(let k=0;k<100;k++){coeff.push(dot(data.R[0],v));v=P.map(r=>dot(r,v))}
+ const response=t=>{if(stay||t===0)return 0;let w=Math.exp(-16*t),sum=0;
+ for(let k=0;k<100;k++){sum+=w*coeff[k];w*=16*t/(k+1)}return sum};
+ const pts=Array.from({length:141},(_,i)=>[i/100,response(i/100)]);
+ chart('trace',pts,pts[40],-.01,.025,[[-.01,'−.01'],[0,'0'],[.01,'.01'],[.02,'.02']],[0,.2,.4,.6,.8,1,1.2,1.4],'Time since switch   /   bin-zero contrast',green);
+ $('contrast').textContent='At time 0.4    '+response(.4).toFixed(7)+'   ·   Curvature '+(h-data.g).toFixed(5);
+}
+$('strength').oninput=()=>trace();$('stay').onclick=()=>{$('strength').value=data.g;trace(true)};
+$('zero').onclick=()=>{$('strength').value=0;trace()};$('four').onclick=()=>{$('strength').value=4;trace()};
+function gain(){
+ const index=+$('spacing').value, [t,g]=data.gains[index],pts=data.gains.map(([p,z])=>[p,Math.log10(z)]);
+ $('sp').value=t.toFixed(4);
+ chart('gain',pts,pts[index],3.8,5.5,[[4,'10⁴'],[4.5,'31,623'],[5,'10⁵']],[.05,.1,.15,.2,.25,.3,.35,.4],'Spacing Δ   /   inverse gain (log scale)',green);
+ $('noise').textContent='Gain ≈ '+Math.round(g).toLocaleString('en-US')+'   ·   Noise 10⁻⁶ can give error '+(1e-6*g).toFixed(5);
+}
+$('spacing').oninput=gain;$('cert').onclick=()=>{$('spacing').value=48;gain()};
+const bits=i=>i.toString(2).padStart(3,'0');
+let selected=0,released=false;
+function code(){
+ const i=selected,c=i&1,q=(i>>1&1)^c,p=(i>>2)^(i>>1&1);
+ Array.from($('codes').children).forEach((b,k)=>{b.setAttribute('aria-pressed',i===k);b.classList.toggle('twin',k===7-i)});
+ $('passive').textContent='p = '+p+'   ·   q = '+q+'   ·   Candidates '+bits(i)+' and '+bits(7-i);
+ $('reveal').textContent=released?'Return to passive read':'Change to h = 0';
+ $('repair').textContent=released?'Release '+c+'   ·   Recovered '+[p^q^c,q^c,c].join(''):'One bit still undetermined';
+}
+for(let i=0;i<8;i++){let b=document.createElement('button');b.textContent=bits(i);b.onclick=()=>{selected=i;released=false;code()};$('codes').append(b)}
+$('reveal').onclick=()=>{released=!released;code()};phase();trace();gain();code();
+</script>
+</html>

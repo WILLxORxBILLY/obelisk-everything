@@ -17,5 +17,7 @@ python3 exchange/persistence.py "$@"
 python3 exchange/decode.py "$@"
 python3 exchange/window.py "$@"
 python3 exchange/native.py "$@"
+python3 exchange/plate.py "$@"
+python3 exchange/test_atlas.py
 lean exchange/Exchange.lean
 sh native.sh "$repo" "$(mktemp -d "$PWD/.runtime.XXXXXXXX")"
