@@ -1,0 +1,76 @@
+
+namespace Stream
+open Joint
+
+def numbers (s : String) : Array Nat :=
+  ((s.splitOn " ").map String.toNat!).toArray
+-- Each node is three naturals. Tag 0 is a transfer to a template via a
+-- basis permutation, 1 is motion, 2 is a grade test with the hit pointer.
+def program := numbers "@CODE@"
+def entries := numbers "@ENTRY@"
+def frames : Array Frame := #@FRAMES@
+def perms : Array (Array Nat) := #[@PERMS@]
+
+def rename (p : Array Nat) (x : Nat) : Nat :=
+  (List.range 8).foldl (fun s i => s + (((x >>> i) % 2) <<< p[i]!)) 0
+
+def preserves (p : Array Nat) : Bool :=
+  p.toList.mergeSort == List.range 8 && original.all fun a => original.all fun b =>
+    (forms[rename p a]! >>> rename p b) % 2 == (forms[a]! >>> b) % 2
+
+def walk (code : Array Nat) : Nat → Nat → Frame → Nat → List Nat → Nat → Nat → Bool
+| 0, _, _, _, _, _, _ => false
+| fuel+1, pc, f, s, span, reads, turns =>
+  let op := code[3*pc]!
+  let x := code[3*pc+1]!
+  let j := code[3*pc+2]!
+  if s == 0 then false else
+  match op with
+  | 0 =>
+    span.length == 16 && (s &&& (s-1)) == 0 && x > 0 && x < frames.size && j < perms.size &&
+    f.mergeSort == (frames[x]!.map (rename perms[j]!)).mergeSort
+  | 1 => turns > 0 && x < 8 &&
+    walk code fuel (pc+1) (act original[x]! f) s span reads (turns-1)
+  | 2 =>
+    let no := s &&& witnesses[x]!
+    let yes := s ^^^ no
+    reads > 0 && f.contains x && !(span.contains x) &&
+      (no == 0 || walk code fuel (pc+1) f no span (reads-1) turns) &&
+      walk code fuel j f yes (span ++ span.map (fun y => x ^^^ y)) (reads-1) turns
+  | _ => false
+
+def valid (code : Array Nat) (cold : Nat) : Bool :=
+  frames.size == 16 && frames[0]! == root && perms.size == 48 &&
+  perms.all preserves && (List.range frames.size).all fun i =>
+    walk code 26 entries[i]! frames[i]! allS [0] 19 (if i == 0 then cold else 5)
+
+theorem closed : valid program 6 = true := by native_decide
+theorem coldCut : valid program 5 = false := by native_decide
+
+def oneWrites := original.flatMap fun a => (List.range 8).map fun i =>
+    original.set i (turn a original[i]!)
+theorem editMin : oneWrites.all (fun m => delayed m 3 root allS) = true := by native_decide
+theorem editPass :
+    delayed [1,2,4,turn (turn 4 64) 8,16,32,turn 4 64,128] 3 root allS = false := by native_decide
+
+-- Aggregate conditional bounds on a common adverse sequence with a cold first trial.
+inductive Adverse : Nat → Nat → Nat → Prop
+| empty : Adverse 0 0 0
+| next {n r t first u misses hits : Nat} (h : Adverse n r t)
+    (delay : (if n = 0 then 4 else 3) ≤ first)
+    (pair : u ≤ first+1 → hits ≤ 3) (rank : 4 ≤ hits) (edges : 15 ≤ misses) :
+    Adverse (n+1) (r+(hits+misses)) (t+u)
+
+theorem lower {n r t : Nat} (h : Adverse n r t) :
+    19*n ≤ r ∧ 5*n + (if n = 0 then 0 else 1) ≤ t := by
+  induction h with
+  | empty => simp
+  | @next k r0 t0 first u misses hits prev delay pair rank edges ih =>
+    obtain ⟨_,_,_⟩ := Joint.oneTrace _ _ _ _ _ delay pair rank edges
+    by_cases e : k = 0 <;> simp [e] at * <;> omega
+end Stream
+#print axioms Stream.closed
+#print axioms Stream.coldCut
+#print axioms Stream.editMin
+#print axioms Stream.editPass
+#print axioms Stream.lower
