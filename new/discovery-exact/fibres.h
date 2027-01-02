@@ -1,3 +1,4 @@
+#pragma once
 #define main oldMain
 #include "../discovery-budget/exchange.cpp"
 #undef main

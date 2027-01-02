@@ -1,0 +1,14 @@
+# The third stop can require deliberately deferring a reading
+
+[Screen](find.cpp) · [result](evidence/find.out) · [enumerator](viability.h) · [prices used in this screen](evidence/quick.out). This pass explores at rounded billionth-turn prices. It is a diagnostic pending the exact Bellman calculation.
+
+Follow the no-hit branch to the third move. Call the four visited charts a,b,c,d. Let B be the supports invisible at a,b,c. Let T be the supports avoiding every grade actually requested before d on that branch, and k the number of requests. Thus B ⊆ T and T is contained in the supports visible at d. Otherwise absence can continue through d, contradicting the joint budget. Do not assume that T = B.
+
+For a chosen threshold K there are two cases.
+
+* If k ≥ K, charge the earlier groups the [first visibility](PREFIX.md) relaxation. Restrict the actual continuation to B with at most 17−K misses plus moves left. The other four operations have been reserved for independent hits. This restriction helps the player.
+* Otherwise enumerate every subset of the union of a,b,c with fewer than K elements. Keep the smallest such k per resulting T. Ignore order and repeated requests. At each earlier chart reveal for free all grades absent on T. On the first positive answer to one of these, give that group the whole frame and free subsequent readings. This only helps. On the other branch no actual hit could have occurred since every actual request along the no-hit path avoids T. The survivors arriving at d are exactly T. Price a real continuation on T with 17−k misses plus turns.
+
+Either case allows every real policy. The threshold merely splits the proof. Taking 8 for |B| = 48 and 9 otherwise reflects the observed costs of revealing the earlier groups. The continuation cannot move without a hit while the responses are still all absent. At rank one or above test every informative grade and every move. A forced independent hit may be pulled forward because the eventual four independent signs can absorb it by basis exchange. Each miss costs one and a hit spends a reserved slot. A residual of minimum live neighbor degree m needs at least m further misses on its own adverse branch. Use this for rejection, and stop searching a state when a paid policy attains the free lower bound. No tie order is imposed on the lower bound.
+
+[Feasibility](evidence/possible.out) for 759 and 2062 fails on B with k = 9 on every prefix. A candidate solution leaves 60 supports at d after only eight prior misses. Its last earlier frame tests just one grade, leaving 36 extra supports to move. These two starting types need a different control decision from the one minimizing immediate uncertainty. The local correction for 387 instead comes from the paid suffix itself. The apparent gains and viable choices still need verification at the final rational prices and replay on the signed bank.
