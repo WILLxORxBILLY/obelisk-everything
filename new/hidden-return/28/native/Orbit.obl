@@ -1,0 +1,17 @@
+model Orbit { case [a,b,c,d,e,f,g,h] }
+read left = [1,1,1,1,0,0,0,0]
+read right = [1,1,0,0,1,1,0,0]
+read hit = [0,1,0,1,0,1,0,1]
+read size = [7560,6720,7560,8640,7560,8640,9450,8640]
+read match = other(left,right)
+read both = change(left,right)
+read orbit = [left,right,hit]
+prove covers(size,hit)
+refute covers(size,orbit)
+refute covers(match,both)
+prove covers(orbit,size)
+prove covers([match,left,hit],orbit)
+prove derive([left,right,hit],both)
+prove force(match,0,both,"free")
+prove force(match,1,both,0)
+prove force(hit,1,left,"free")
