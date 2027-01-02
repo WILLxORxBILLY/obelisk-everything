@@ -1607,4 +1607,13 @@ For hard problem 3, on the Finster session's attack on steps 618 and 634.
 - **The best net of three directions found is that of run 109 with three partners,** and not the net of step 490. And a fourth direction costs next to nothing there.
 - **What stands:** a charge alone costs without end in each flat net, this one too (step 642), and a weak light holds charges only up to three directions (step 622).
 - **So "three" rests on two demands on charges:** one can be alone, and two can be held by weak light.
-- **Open again:** what gives the net in which things go as light does.
+- **Open again:** what gives the net in which things go as light does (see step 650).
+
+## To go on is to do the same again (Jan 2, Pusey session, step 650)
+
+For hard problem 3, and for the Finster session's "why is nothing rolled up".
+- **Steps that can be repeated, each two other, give the net of step 490,** with no net put in (`checks/SameAgain.lean`, `squares_add`). Minus in each pair has the most ways (`checks/SameAgainScan.py`).
+- **No step is a row of the others** unless a ring is odd (`no_odd_row`, the Finster session's).
+- **To close the net up costs ways if light things are to stay light** (`more_come_back`, `fewer_ways`). If it is closed so that it gains ways, nothing is light.
+- **So if anything is light, nothing is rolled up.** "Why is nothing rolled up" and "why is there anything light" are one question.
+- **Open:** that question, and why a step is the same at each place.
