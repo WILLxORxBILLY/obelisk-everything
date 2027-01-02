@@ -1,0 +1,55 @@
+# Every command pair can recur forever and miss the split
+
+## Contract and exact test
+
+Assume two handles L and R start with a common unknown charged grade $x$. They refer either to one resident or to two independent residents. Each command chooses one handle and one charged actor from an independently held finite menu. It performs one ordinary F18 turn on that handle, even when silent. A different independent handle stays still. Both worlds receive exactly the same command stream. No hidden mirror writes are allowed. The response exposes the addressed old and new values, hence also the hit, with no concurrent inspection of the untargeted value or address identity beyond the requested handle. A signed version can include both signs with a common launch sign and identical actor preparations.
+
+This is a deliberately strong **supplied** interaction contract. Current-profile operands and command order are supplied to the native batch. No apparatus for authenticating physical delivery, sign capture or issuance is inferred.
+
+A run is a maximal consecutive set of commands on one side. **The entire transcript agrees exactly when every run followed by a switch returns the addressed resident to its launch value.** In the signed version this includes the sign. To prove it, start from two replicas and a shared value all equal. Within a run the addressed resident tracks the shared one exactly. The other remains at launch. At the next switch the newly touched old value agrees iff the preceding run closed. In this case all three agree at launch again. Iterate. There is no obligation to close a final unswitched run. With invertible commands one may reconstruct the old value from each complete new value and the known command.
+
+## A sharp recurrence threshold
+
+Use an actor menu that hits every charged launch at least once. Write a letter as a handle and actor together. Having each possible adjacent pair of letters occur infinitely often, even with bounded gaps, **does not force exposure**. For letters $u,v$ on the same side execute $u v^4 u^3$. For different sides execute $u^4 v^4$. Each desired pair occurs contiguously. Concatenate these blocks over all ordered pairs and repeat. The ordinary turn squares to identity. Under the signed direction convention a hit twice restores grade with one sign toggle, since the second sign increment differs by $q(u)=1$ for the actor grade. The fourth power therefore restores both grade and sign. Each block closes on every side before it switches. The full addressed transcripts coincide, including the positions of the effective hits. There is real activity on both sides because the menu meets every charged input.
+
+In contrast, if each length-three factor occurs, exposure is inevitable. During agreement every switch returns to launch. For a middle letter $L_a$ between two R commands the singleton must therefore fix $x$. At least one required middle actor hits $x$, a contradiction. One occurrence of such a singleton for each actor in a covering subset already suffices. The blind repeated pair construction contains no singleton. The threshold is sharp for complete factor coverage in this specified alphabet. Bounded recurrence alone supplies no external universal time bound unless a gap bound is given. None of these fairness assumptions is an Obelisk rule.
+
+[Runs.lean](Runs.lean) proves the switch invariant, singleton implication and exposure on a sequence indexed by natural numbers, and checks the two local loop identities conditional on fourth powers. It makes no assumption that positivity schedules itself. The finite alphabet assembly and charge calculation are written arguments checked on E and U.
+
+## Exact minimum trigger family
+
+Let $V$ be nonsingular of dimension $2m$ over the binary field with a plus-type charge, $m\ge 2$. Equivalently the sum of $(-1)^{q(v)}$ is $2^m$. Both original banks represent this geometry, with $256-2\cdot120=16$. For a charged actor menu spanning $W$, its common silent set is $U=W^\perp$. It misses no charged launch exactly when $U$ is totally singular. In that case $U$ is isotropic by polarization and lies in $W$. Put $r=\dim U\le m$.
+
+The induced form on $W/U$ is nonsingular of dimension $2(m-r)$ and also plus-type. Indeed, summing $(-1)^{q(v)}$ over any coset $v+U$ gives zero outside $U^\perp$ by cancellation against a nontrivial linear functional, and otherwise gives $2^r(-1)^{q(v)}$. Divide the original sum by $2^r$. If $r=m$ then $W=U$ contains no charged actor. If $r=m-1$ the quotient has exactly one charged vector, insufficient to span dimension two. Thus $\dim W\ge m+2$.
+
+This bound is attainable. Choose a totally singular subspace of dimension $m-2$ by extending one singular vector at a time in the plus-type quotients just computed. There are nonzero singular vectors at every required stage by the same signed sum. The final four-dimensional quotient is two hyperbolic planes. To see the decomposition, take a nonzero singular vector, choose a partner pairing to one and add the first vector to the partner if needed to make the latter singular. Split off that plane. Its signed sum is two, leaving another plus plane. In coordinates with charge $ab+cd$, the four charged vectors $1100,1110,1101,1011$ are independent. Lift these four to $W$ and add $m-2$ more actors given by the first lift plus each basis element of $U$. All are charged and together span $W$. Hence the minimum menu size is **$m+2$**, six on E and U. This is an all-size statement about an available charged alphabet. Obtaining the actors from a particular installation is a separate task.
+
+## The strongest fixed challenge and adaptive alternative
+
+For $k$ fixed commands, an input silent to all of the first $k-1$ actors yields identical transcripts even when the last turn hits. Consequently $k\ge m+3$. Conversely alternate handles using a minimal trigger family in the first $m+2$ positions and any available actor at the last position. The first effective turn forces different old values at the next switch. It even gives a positive comparison between the preceding post-grade and the incoming pre-grade, since $B(T_a x,x)=1$ on a hit. A true shared resident always gives zero at these junctions. Thus seven commands suffice and are necessary on E and U. This is an open-loop result with intervening receipt access. It does not improve a single terminal-read lower bound by changing its premises.
+
+With the full old-grade receipt, adaptive worst case is **three**. Start with any available actor on L. If it hits, switch to R immediately. Otherwise the receipt reveals $x$, so choose a hitting actor, issue it on L and switch to R. For a lower bound choose $x$ equal to the first actor. The first command is silent and the second is still just one isolated command, regardless of the adaptive choice. The adaptive upper bound prices an addressable menu, the receipt, decision and actual command issuer. No automatic scheduler follows.
+
+## Native generation, cost and controls
+
+[check.py](check.py) takes the verified form and E/U launch banks from the pinned compiler contract. It evaluates the lower-triangular quadratic refinement with ones on the diagonal, checks every polar pairing, and enumerates the charged inputs. It searches increasing numbers of distinct positive products whose parents are already available. At each depth a reachable installed set suffices because all produced actors are retained, signs are irrelevant to the menu and later availability here depends only on grades. Every distinct product adds its XOR to a set. Duplicating an existing grade cannot help this coverage criterion. The search scans all six-subsets at smaller depths. Three products are necessary and sufficient to install **a six-element covering family** in this positive-product model with eight roots. The original eight alone already form a larger cover.
+
+| Bank | Reachable installation counts at depths 0 to 3 | Three positive products in grade coordinates | Selected six actors | Common silent grades |
+|---|---|---|---|---|
+| E | 1, 12, 114, 964 | $1+2=3$, $3+4=7$, $7+16=23$ | 1, 8, 32, 64, 128, 23 | 0, 40, 72, 96 |
+| U | 1, 20, 254, 2516 | $7+11=12$, $7+16=23$, $12+13=1$ | 14, 32, 64, 128, 23, 1 | 0, 96, 174, 206 |
+
+The installation search supplies eleven candidates per bank. [MenuE](native/MenuE.obl) and [MenuU](native/MenuU.obl) actually produce the actors and read all eleven columns on 120 charged launches. A single all-zero row represents the permanently silent transcript. Swift Core finite repair selects the unique optimal six-column subset of each of these two specific menus and runs its compiled decision. [AlternationE](native/AlternationE.obl) and [AlternationU](native/AlternationU.obl) use those selected operands on 240 cases each, thread current versions for the two wirings, compute all six real junction comparisons and evaluate a running OR and native derive. The known launch and wiring columns only generate the experiment and judgments. They are absent from the decision. With the final switch removed, four charged split inputs per bank are missed. Grade restoration uses the inverse sequence and eight independent audit columns. Signed split restoration is checked separately in Python.
+
+[PairsE](native/PairsE.obl) and [PairsU](native/PairsU.obl) run the entire cyclic word at launch 2 in both wirings. The period of $8\cdot12^2=1152$ commands includes all 144 ordered pairs, with 768 and 760 hits respectively. At every step the addressed grade is checked against eight basis probes and the identical action then yields identical new grades. These audit probes require explicit version access. Python checks both common signs on all 120 launches, including signed closure of the period. The stored [Core calls](evidence/core.json), [native verdicts](evidence/native.json) and [compiler output](evidence/cover.json) are regenerated with every native judgment inverted individually.
+
+The seven-command challenge uses three prepared products held beside eight roots, one or two mobile residents, seven forward turn attempts and seven for restoration using the fixed recipe backwards. The detector needs six adjacent-version comparisons, one saved grade between commands, an accumulating bit and five Boolean products plus ten XORs for the simple OR. Full addressed receipts would expose two eight-bit grade values per command, with an extra sign on each in the signed model. Neither alternative creates protected old versions, installed routes, control or reversible Boolean garbage disposal for free. The cyclic evasion needs no inverse tape given its fixed word and known loop boundaries. The finite discovery search is an exhaustive installation calculation, with no general polynomial synthesis claim.
+
+Run from the enclosing Blueprint folder with OBL and FINITE set to the pinned executable paths.
+
+~~~sh
+python3 -B cover/check.py
+lean cover/Runs.lean
+~~~
+
+The default runner works in a temporary directory and compares generated bytes to the stored files. The separate --build option is for deliberate regeneration only.

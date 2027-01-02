@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Obelisk 36 · A return between contacts</title>
+<style>
+:root{--ink:#102d40;--sea:#006556;--mute:#49606c;--rust:#9e3317;--line:#c7d6d2}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f0;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:clamp(12px,3vw,32px)}
+p,h1,h2{margin:0}h1{font:normal clamp(27px,4.5vw,44px)/1.12 Georgia,serif;margin:9px 0}
+h2{font-size:17px;margin-bottom:6px}small{color:var(--mute);font-size:14px}
+.eye{font-size:12px;letter-spacing:.12em;font-weight:bold;text-transform:uppercase;color:var(--sea)}
+label{font-size:14px;font-weight:600}
+button,select,input{max-width:100%;background:white;border:1px solid #8da8a8;border-radius:6px;padding:8px 12px;font:inherit;color:inherit}
+button,select{cursor:pointer}
+button:disabled{color:#748890;background:transparent;border-color:var(--line)}
+button:hover:not(:disabled),:focus-visible{outline:3px solid #bd5725;outline-offset:1px}
+button.prime{background:var(--sea);color:white;border-color:var(--sea)}
+.flex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tools{margin-top:17px}
+#turns{margin-top:10px;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;max-height:184px;padding:4px;overflow:auto}
+#turns button{padding:4px 0 8px;font:600 16px/1.3 monospace;background:var(--ink);color:white;border:0;border-radius:4px}
+#turns small{display:block;font:12px/1.4 system-ui;color:#c6e8e4}
+#turns button.gap{background:var(--sea)}#turns button.miss{background:var(--rust)}
+#turns button[aria-current=true]{outline:3px solid var(--ink);outline-offset:1px}
+#turns button[aria-current=true] small:before{content:"▸ "}
+#turns button.later{opacity:.66}
+.key{color:var(--mute);font-size:13px;column-gap:16px;justify-content:center;margin:7px 0 14px}
+.key span:before{content:'';display:inline-block;border-radius:2px;margin-right:5px;width:10px;height:10px;background:var(--ink)}
+.key .gap:before{background:var(--sea)}.key .miss:before{background:var(--rust)}
+#title{font-size:19px;margin-right:auto}
+.panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+article{border:1px solid var(--line);border-radius:10px;background:white;padding:13px;min-width:0}
+article h2{display:flex;justify-content:space-between;flex-wrap:wrap}
+article svg{width:100%;max-height:139px;display:block;margin:4px auto}
+.hint{color:var(--mute);font-size:13px;margin-top:6px}
+.out{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;text-align:center}
+.out div{background:#edf3f2;border-radius:5px;padding:5px 0}
+.out small{display:block;font-size:13px}.out b{font:600 20px/1.5 monospace}
+.out div.diff{background:#ffe4d5;color:var(--rust)}
+#status{padding:14px 18px;border-radius:8px;background:var(--ink);color:white;min-height:82px}
+#status b{display:block;color:#93e6cf;margin-bottom:3px}
+#status.no b{color:#ffbc91}
+.stats{margin:12px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stats span{border-top:2px solid #b7cfc7;padding:7px 0;color:var(--mute);font-size:14px}
+.stats b{display:block;font:600 22px/1.3 monospace;color:var(--ink)}
+details{padding:10px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;color:var(--sea)}
+form{margin:10px 0}input{font:15px/1.4 monospace;min-width:0;flex:1}
+#err{color:var(--rust);font-weight:600}
+table{font:15px monospace;text-align:center;width:100%;border-collapse:collapse}
+td,th{padding:6px;border-bottom:1px solid var(--line);white-space:nowrap}th{font:600 13px system-ui;background:#e7efec}
+.scroll{overflow:auto;margin:8px auto}
+#log .gap{color:var(--sea)}#log .miss{color:var(--rust)}
+#log .cur{background:#fff1ba}
+@media(max-width:690px){.stats{grid-template-columns:1fr 1fr}.panel{grid-template-columns:1fr}article{padding:10px}.tools button{font-size:14px}button,select{padding:8px}#status{font-size:15px}#turns{grid-template-columns:repeat(7,minmax(0,1fr))}#turns button{font-size:14px}}
+</style>
+<main>
+<div class=eye>Obelisk &nbsp; / &nbsp; Blueprint 36 &nbsp; · &nbsp; Command explorer</div>
+<h1>Can a changing resident escape notice?</h1>
+<p>In one installation, L and R name the same resident. In the other they are separate. Only the signed actor, old target, hit and new target reach the observer.</p>
+<div class="flex tools">
+<label>Bank <select id=bank><option value=E>E</option><option value=U>U</option></select></label>
+<button id=cycle>All six directions</button><button id=expose>Expose the gap · AL LR</button><button id=double>Two cycles</button>
+</div>
+<div id=turns aria-label="Program with schedule preview"></div>
+<div class="flex key"><span>Equal after the turn</span><span class=gap>Private difference</span><span class=miss>Different replies</span></div>
+<div class=flex><b id=title></b><div class=flex>
+<button id=begin>Start</button><button id=undo>Undo</button><button id=next class=prime>Next turn</button><button id=finish>Finish</button><button id=rewind>Undo all</button>
+</div></div>
+<div class=panel>
+<article><h2>Shared <small>2 residents</small></h2><div id=s></div></article>
+<article><h2>Split <small>3 residents</small></h2><div id=t></div></article>
+</div>
+<div id=status role=status></div><div class=stats id=stats></div>
+<details open><summary>Write a different program</summary>
+<form id=manual class=flex><input id=edit aria-label="Command word" spellcheck=false autocomplete=off><button>Load word</button></form>
+<p id=err role=alert></p>
+<small>AL means A acts on L. Enter 1–128 commands from AL, LA, AR, RA, LR and RL. The schedule preview uses both private trajectories. The observer only sees the four fields below each diagram.</small>
+</details>
+<details id=ledger><summary>Inspect all commands</summary><div class=scroll><table>
+<thead><tr><th>Step</th><th>Action</th><th>Shared row</th><th>Split row</th><th>Private split A L R</th><th>Replies</th></tr></thead><tbody id=log></tbody>
+</table></div><small>Each row lists actor, old target, hit, new target. A matching later row cannot erase an earlier mismatch from a retained history.</small></details>
+<p class=hint>The program supplies addresses and order. Undo uses the executed commands in reverse with the inverse sign direction.</p>
+</main>
+<script>
+const {rows,cycle}={"rows":[22,41,73,134,97,146,148,104],"cycle":["AL","LA","AL","LA","AL","LA","AR","RA","AR","RA","AR","RA","LR","RL"]}
+const $=id=>document.getElementById(id)
+const same=(x,y)=>JSON.stringify(x)===JSON.stringify(y)
+const fmt=x=>x<0?'−'+(-x):'+'+x
+const op=x=>x[0]+' → '+x[1]
+function eta(u,v){
+ let m=0
+ for(let i=0;i<8;i++)if(u>>i&1)m^=1<<i|rows[i]&((1<<i)-1)
+ let b=0
+ for(let x=m&v;x;x>>=1)b^=x&1
+ return b
+}
+function apply(z,c,back=false){
+ const s=z.slice(),ix=h=>h==='R'&&z.length===2?1:'ALR'.indexOf(h)
+ const a=s[ix(c[0])],u=s[ix(c[1])],x=Math.abs(a),y=Math.abs(u)
+ const hit=eta(x,y)^eta(y,x)
+ const v=hit?(x^y)*((a<0)^(u<0)^eta(x,y)^back?-1:1):u
+ s[ix(c[1])]=v
+ return {state:s,row:[a,u,hit,v]}
+}
+function simulate(bank,word){
+ let x=bank==='E'?1:14
+ const T=[{state:[[3,x],[3,x,x]],row:[[],[]],gap:false,miss:false,first:0}]
+ for(let i=0;i<word.length;i++){
+  let pair=T[i].state.map(z=>apply(z,word[i]))
+  let state=pair.map(d=>d.state),row=pair.map(d=>d.row)
+  let miss=!same(...row),gap=!same([state[0][0],state[0][1],state[0][1]],state[1])
+  T.push({state,row,miss,gap,first:T[i].first||(miss?i+1:0)})
+ }
+ return T
+}
+function panel(z,other,row,both,action){
+ let sh=z.length===2, v=['A','L','R'],P=[[60,70],[315,31],[315,109]]
+ let diff=i=>!sh&&z[i]!==other[i?1:0]
+ let s='<svg viewBox="0 0 382 142" role="img" aria-label="'+v.map((h,i)=>h+' '+fmt(z[sh&&i===2?1:i])).join(', ')+'">'
+ if(sh)s+='<rect x="245" y="1" width="135" height="140" rx="24" fill="#e7f3ef"/><text x="312" y="75" font-size="14" fill="#006556" text-anchor="middle">one resident</text>'
+ for(let i of [1,2])s+='<path d="M60 70 L315 '+P[i][1]+'" stroke="#d1dddf" stroke-width="2"/>'
+ if(!sh)s+='<path d="M315 31 V109" stroke="#c5d6d1" stroke-width="2"/>'
+ if(action){
+  let a=v.indexOf(action[0]), b=v.indexOf(action[1]), x=P[a], y=P[b]
+  if(a&&b)s+='<path d="M282 '+x[1]+' Q152 70 282 '+y[1]+'" stroke="#126253" fill="none" stroke-width="4"/>'
+  else s+='<path d="M'+x.join(' ')+' L'+y.join(' ')+'" stroke="#126253" stroke-width="4"/>'
+ }
+ for(let i=0;i<3;i++){
+  let [x,y]=P[i],target=action&&action[1]===v[i]
+  let color=diff(i)?'#ffddc6':target?'#006556':'#102d40'
+  s+='<rect x="'+(x-52)+'" y="'+(y-20)+'" width="104" height="40" rx="20" fill="'+color+'" '+(target?'stroke="#58c8a4" stroke-width="4"':'')+'/>'
+  s+='<text fill="'+(diff(i)?'#852700':'white')+'" font-size="21" font-weight="600" font-family="monospace" text-anchor="middle" x="'+x+'" y="'+(y+7)+'">'+v[i]+' '+fmt(z[sh&&i===2?1:i])+'</text>'
+ }
+ s+='<text x="153" y="19" text-anchor="middle" font-size="16" fill="#006556">'+(action?op(action):'Launch')+'</text></svg>'
+ return s+'<div class="out">'+['Actor','Old','Hit','New'].map((h,i)=>'<div class="'+(row[i]===both[i]?'':'diff')+'"><small>'+h+'</small><b>'+(row.length?(i===2?row[i]:fmt(row[i])):'·')+'</b></div>').join('')+'</div>'
+}
+let word,T,k
+const tint=q=>q.miss?'miss':q.gap?'gap':''
+const list=r=>r.map((v,i)=>i===2?v:fmt(v)).join(' ')
+function render(note=''){
+ let v=T[k],q=word[k-1],a=v.state[0],b=v.state[1]
+ $('title').textContent='Turn '+k+' / '+word.length+(k?'  ·  '+op(q):'')
+ for(let x of ['undo','begin','rewind'])$(x).disabled=k===0
+ for(let x of ['next','finish'])$(x).disabled=k===word.length
+ $('s').innerHTML=panel(a,b,v.row[0],v.row[1],q)
+ $('t').innerHTML=panel(b,a,v.row[1],v.row[0],q)
+ let back=same(v.state,T[0].state)
+ let names=['A','L','R'].filter((c,i)=>b[i]!==a[i?1:0])
+ let title=v.first?'First visible difference at turn '+v.first:'All replies agree so far'
+ let msg=v.miss?'This command exposes the difference through the signed row.':
+  v.gap?'The split installation differs at '+names.join(', ')+'. This command returns identical replies.':
+  back?(k?'Both installations have returned to their original signed states.':'Each name starts at equal signed values across installations.'):'All three names now match across installations.'
+ if(k===word.length&&k&&!v.first&&back&&new Set(word).size===6)msg+=' All six directions occurred. This cycle can repeat.'
+ $('status').className=v.first?'no':''
+ $('status').innerHTML='<b>'+title+'</b>'+msg+(note?'<div>'+note+'</div>':'')
+ let h=T.slice(1,k+1)
+ let stats=[[new Set(word.slice(0,k)).size+' / 6','Directions used'],[h.filter(x=>x.gap&&!x.first).length,'Hidden gaps'],[h.filter(x=>x.row[0][2]).length+' / '+h.filter(x=>x.row[1][2]).length,'Hits · shared / split'],[h.filter(x=>x.miss).length,'Different replies']]
+ $('stats').innerHTML=stats.map(([n,t])=>'<span><b>'+n+'</b>'+t+'</span>').join('')
+ for(let j=1;j<=word.length;j++){
+  const btn=$('turns').children[j-1]
+  btn.className=tint(T[j])+(j>k?' later':'')
+  btn.setAttribute('aria-current',j===k)
+  $('log').children[j-1].classList.toggle('cur',j===k)
+ }
+ if(k){
+  let bar=$('turns'),cur=bar.children[k-1],y=cur.getBoundingClientRect().top-bar.getBoundingClientRect().top
+  if(y<0||y+cur.offsetHeight>bar.clientHeight)bar.scrollTop+=y-6
+ }
+}
+function load(w,n){
+ word=w;T=simulate($('bank').value,w)
+ k=n===undefined?Math.max(1,T.findIndex(x=>x.gap&&!x.first)):n
+ $('err').textContent='';$('edit').value=w.join(' ')
+ $('turns').innerHTML=w.map((c,i)=>'<button type="button" aria-label="Turn '+(i+1)+' '+op(c)+'"><small>'+(i+1)+'</small>'+c+'</button>').join('')
+ Array.from($('turns').children).forEach((btn,i)=>btn.onclick=()=>seek(i+1))
+ $('log').innerHTML=w.map((c,i)=>{
+  let j=i+1,d=T[j]
+  return '<tr class="'+tint(d)+'"><td>'+j+'</td><td>'+op(c)+'</td><td>'+list(d.row[0])+'</td><td>'+list(d.row[1])+'</td><td>'+d.state[1].map(fmt).join(' ')+'</td><td>'+(d.miss?'Differ':'Agree')+'</td></tr>'
+ }).join('')
+ render()
+}
+function seek(n){
+ let z=T[k].state,start=k
+ while(k>n){z=z.map(x=>apply(x,word[k-1],true).state);k--}
+ while(k<n){z=z.map(x=>apply(x,word[k],false).state);k++}
+ if(!same(z,T[n].state))throw Error('Invalid restoration')
+ render(start>n?'Inverse verified for '+(start-n)+' turn'+(start-n>1?'s':'')+'.':'')
+}
+$('manual').onsubmit=e=>{
+ e.preventDefault()
+ let w=$('edit').value.trim().toUpperCase().split(/[\s,]+/)
+ if(!w.length||w.length>128||w.some(x=>!['AL','LA','AR','RA','LR','RL'].includes(x))){$('err').textContent='Use 1–128 two-letter commands. The previous run is unchanged.';return}
+ load(w,1)
+}
+$('bank').onchange=()=>load(word,k)
+$('cycle').onclick=()=>load(cycle)
+$('double').onclick=()=>load(cycle.concat(cycle))
+$('expose').onclick=()=>load(['AL','LR'],2)
+$('begin').onclick=()=>seek(0)
+$('rewind').onclick=()=>seek(0)
+$('undo').onclick=()=>seek(k-1)
+$('next').onclick=()=>seek(k+1)
+$('finish').onclick=()=>seek(word.length)
+load(cycle)
+</script></html>
