@@ -170,6 +170,8 @@ The sum of section 3 is not quite the smooth law. Short waves are a little slowe
 
 One number of the world stands now on top of the list: **why four directions?** Below four, gravity has no waves. Above, there are laws that belong to no metric. In four, each place has one law of its own. Something in the core must ask for one of these. That is the question to force now.
 
+**Run 89 (`../four/README.md`): four is squeezed from two sides, with one hole.** Below four, lengths have nothing of their own to tell. Above, pasts miss each other, if the start is made of links. If it is made of places, they do not.
+
 ## 10. How it was checked
 
 - `Time.lean`: 8 main theorems, `Shares.lean`: 8, `Room.lean`: 5, and `Carried.lean`: 6. Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. Each stands alone.
