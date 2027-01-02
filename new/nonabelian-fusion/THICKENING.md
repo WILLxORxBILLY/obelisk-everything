@@ -32,6 +32,8 @@ They differ since $δ^2=δ+1$ and $δ\ne0$. In a P-diagonal basis Q has diagonal
 
 Divide the exchange by its charge-2 eigenvalue. It becomes $I+(z-1)P$ or $I+(z-1)Q$. Balancing gives $z^2ω=1$, so $z\ne1$. Subtracting the two sides of the braid relation gives the factor $(z-1)(P-Q)$ times $z+(z-1)^2t$. The unique compatible root is $z=-ω^2$, the same as for the conjugate Fibonacci data. [Skein](Skein.lean) and Hodge verify this calculation from the loop, snake, distinctness, braid and balancing hypotheses. Thus the disk actions agree projectively. The preceding capping and scalar argument again applies. This second route still invokes an external geometric existence theorem. The two routes need no agreement of Hodge filtrations, only existence of one on the specified system.
 
+**Reduction to open data.** [The extension proof](VARIATION.md) reduces the even-sector input further to Construction v1 Theorem 3.3 on a dense open, classical projective Hodge theory and explicit root-chart extension. It also repairs the outermost-cluster step in the proof of that paper's Theorem 6.2. The circle-average argument checks the last local removal step in Lean. The analytic estimates preceding it remain paper mathematics.
+
 ### What a single four-point curve forces
 
 On a trivalent boundary tree, the commuting node rotations split the fiber into one-dimensional simultaneous eigenspaces indexed by the allowed internal labels. This follows by resolving the topological cuts on a nearby smooth fiber and continuing in a flat root chart. The eigenvalues distinguish the two labels, and each trivalent fusion space has multiplicity one. Each line has a single type because isotropy preserves the Hodge pieces.
@@ -72,6 +74,8 @@ At any trivalent tree, j is half the number of vertices which fail to be all τ.
 In particular $E_4=0$ throughout. This cutoff is substantive. At ten points the same disk calculation would have another neighboring piece.
 
 ## 2. The top differential is an isomorphism
+
+[Theorem Q](GLOBAL.md) now gives a second proof for every n at least four under the same geometric inputs. It uses fifth powers on the moving spheres, propagation through named trees and a local maximum principle on higher strata. We retain the intersection calculation below for independent comparison.
 
 The first Higgs field gives a holomorphic map
 $$TX_n\longrightarrow L^*⊗ E_1.$$

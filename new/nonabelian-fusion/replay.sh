@@ -32,7 +32,8 @@ sh proofs.sh
 python3 test_atlas.py
 python3 test_paths.py
 python3 test_nine.py
-cp typeset.py REFEREE.md AUDIT.md NINE.md NINE-CHECKS.md THICKENING.md "$work"
+python3 test_roots.py
+cp typeset.py GLOBAL.md VARIATION.md REFEREE.md AUDIT.md NINE.md NINE-CHECKS.md THICKENING.md "$work"
 (cd "$work" && python3 typeset.py)
 cmp "$work/nine.pdf" nine.pdf
 echo "Nine-strand typeset proof matches."

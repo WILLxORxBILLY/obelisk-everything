@@ -4,7 +4,7 @@ This companion to [O §1](THICKENING.md) gives a paper proof of the compact-char
 
 **Claim.** In the even-sector identification of O §1, it suffices to use the flat isomorphism of [Godfard, Construction v1, Theorem 3.3 and Remark 3.4](https://arxiv.org/pdf/2402.16804v1) on a dense smooth open. The required variation on every marking-root chart follows using ordinary smooth projective Hodge theory, resolution of pairs and the analytic argument below. In particular one may omit both the compact Hodge existence theorem and the identification of the TQFT intersection pairing as a polarization from this route. The flat isomorphism, the ribbon identification and the classical background theorems are external mathematical inputs.
 
-This reduces the hypotheses of a proof of O. It does not claim a new general extension theorem. Compare Griffiths, *Periods of integrals on algebraic manifolds III*, Publ. Math. IHÉS 38 (1970), especially the extension result cited in Construction §6.2. Our local proof keeps track of finite rotations, the positive metric and the full flag at multiple nodes.
+This reduces the hypotheses of a proof of O. It does not claim a new general extension theorem. Compare Griffiths, *Periods of integrals on algebraic manifolds III*, Publ. Math. IHÉS 38 (1970), especially the extension result cited in Construction §6.2. Our local proof keeps track of finite rotations, the positive metric and the full flag at multiple nodes. The last local extension argument is formalized in [Removable](Removable.lean).
 
 ## 1. A correction about finite root charts
 
@@ -90,14 +90,15 @@ Cauchy–Schwarz applied to $H(v,Av)=H(A^*v,v)$ in both ways gives $|f_s|^2\le f
 
 Let F be the holomorphic map to the flag manifold given by the cumulative Hodge filtration. In the metric of each Grassmannian induced by H its tangent is the arrow from the last included piece to the next, by transversality. The sum of those squared norms is E. Uniform equivalence to a fixed Euclidean metric bounds the squared flag derivative in a fixed product metric by a constant times E. Thus its area near zero tends to zero and the diameters of the circle images are $O(1/\log(1/|s|))$.
 
-Here is an explicit no-escape argument. Take circles tending to zero whose images converge to a single flag p by compactness and the diameter bound. Choose holomorphic coordinates about p with p at the origin and a closed coordinate ball of radius $2b$ in the chart. Eventually all chosen circles map inside radius $b/4$. If between two successive such circles the image reaches radius b, take a point with that norm and call its coordinate image y. In the annulus take the component about the point of the inverse image of the ball about y of a regular radius $a\in(b/4,b/2)$. Its closure stays in the open annulus and in the chart. Write g for the coordinate map minus y there. Green's formula gives
-$$
- 4\int \|g'\|^2\,d{\rm area}
- =\int_{\partial}\partial_\nu |g|^2
- =a^2\int_{\partial}\partial_\nu\log |g|^2
- \ge 4\pi a^2 .
-$$
-Indeed $\log |g|^2$ is subharmonic and has mass at least $4\pi$ at a common zero by factoring the smallest order of vanishing. Regular radii exist by Sard's theorem. The chart metric on this smaller closed ball is uniformly equivalent to the fixed flag metric. This positive lower area bound contradicts the shrinking area of the tail. Consequently the entire punctured tail lies in one bounded coordinate chart. Riemann's removable singularity theorem extends F. The limit belongs to the polarized domain by compactness. Orthogonal complements give smooth types there. Holomorphicity and Griffiths transversality extend, the latter by continuity of the differential in the closed horizontal subbundle.
+**A circle-average proof of extension.** Only compact range and shrinking circle diameters are needed from this point on. The argument applies to any holomorphic map of a punctured disk into a complex manifold with these two properties. Take an accumulation point p in the compact range closure. Choose holomorphic coordinates centered at p, scaled to contain a closed ball of radius three. On the target let h be the coordinate norm truncated at two, equal to two outside the chart. Let f be the coordinate vector tapered continuously to zero between radii $3/2$ and two and zero off the chart. These continuous cutoffs are uniformly continuous on the compact set. The inverse coordinates are defined on the closed unit ball.
+
+On a sufficiently small circle of radius R about the puncture, $h\le1/4$ throughout. Indeed one can find a point arbitrarily close to p on some sufficiently small circle, and use uniform continuity and the shrinking diameter. Choose R so small that the oscillation of f on each circle of radius at most R is also at most $1/4$. Use the same symbols for the pullbacks.
+
+If $h\ge1$ somewhere inside the punctured disk, take the largest radius r of such a point, attained by compactness away from zero. At this radius $h\le1$ everywhere by outward continuity, with equality at some x. Thus f is genuinely holomorphic throughout a neighborhood of the intervening closed annulus. Its circle average
+$$ A(\rho)=(2\pi i)^{-1}\int_{|z|=\rho} f(z)\,\frac{dz}{z} $$
+is constant there by Cauchy's theorem. But $\|A(R)\|\le1/4$ and $\|A(r)-f(x)\|\le1/4$, contradicting $\|f(x)\|=1$. Consequently the whole punctured tail remains in the unit chart. The bounded coordinates extend by the removable singularity theorem. The limit belongs to the polarized domain by compactness. Successive orthogonal complements recover the smooth types. Griffiths transversality continues by continuity of the derivative in the closed horizontal subbundle.
+
+The theorem RootExtension.shrink constructs a limiting point in the given compact set and a local analytic coordinate extension. It derives the choice of outer circle, annular obstruction and bounded removal. Inputs include continuous cutoffs representing holomorphic charts, compact range, continuity and the shrinking-circle estimate. In particular it does not assume a single chart containing the tail. The differential inequalities giving the metric bounds above are paper arguments. Without shrinking diameters the pole $1/z$ has constant annular average yet escapes every bounded disk in the affine coordinate. Without holomorphicity a purely radial function can have zero circle oscillation and no limit.
 
 ## 4. Multiple nodes, overlaps and scope
 

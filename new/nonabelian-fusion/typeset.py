@@ -110,35 +110,37 @@ closing=r"""
 paper/.style={anchor=west,text width=6.25cm,align=left},
 checked/.style={anchor=west,text width=6.8cm,align=left}]
 \draw[sea,line width=1.3pt] (0,0)--(15,0);
-\node[anchor=west,font=\sffamily\Large\bfseries] at (0,-.65) {Where the formal proof begins};
+\node[anchor=west,font=\sffamily\Large\bfseries] at (0,-.65) {What the component proofs establish};
 \node[anchor=west,text=rust,font=\sffamily\bfseries] at (0,-1.65) {PAPER INPUT};
 \node[anchor=west,text=sea,font=\sffamily\bfseries] at (7.65,-1.65) {LEAN CONSEQUENCE};
-\foreach \r in {0,...,6}{
+\foreach \r in {0,...,7}{
 \draw[ink!20] (0,{-2-1.96*\r})--(15,{-2-1.96*\r});
 }
-\foreach \r in {1,...,6}{
+\foreach \r in {1,...,7}{
 \draw[sea,->,line width=1pt] (6.82,{-1.02-1.96*\r})--(7.48,{-1.02-1.96*\r});
 }
-\node[paper] at (0,-2.98) {\textbf{O / Fixed nodes}\\Flat ribbon action and compact variation on root charts};
-\node[checked] at (7.65,-2.98) {\textbf{Hodge · Skein · Root · Degree}\\Exchange ratio, scalar twist, joint splitting and root orders};
-\node[paper] at (0,-4.94) {\textbf{O / Curvature}\\Isometric first arrow, local connection laws and attained maximum};
-\node[checked] at (7.65,-4.94) {\textbf{Curvature · Chern · Maximum}\\Graded identities, two derivative tests and the sharp last-arrow estimate};
-\node[paper] at (0,-6.90) {\textbf{O / Radial lift}\\Proper base, local field, speed, compact fibers and symmetries};
-\node[checked] at (7.65,-6.90) {\textbf{Flow · Transport · Geometry}\\Time-one continuation, radial homotopy and fixed-space contraction};
-\node[paper] at (0,-8.86) {\textbf{P / Named rotations}\\Effective charts, smoothing and continuation in the stratum};
-\node[checked] at (7.65,-8.86) {\textbf{Support · Realization · Assembly}\\Subspace realization, persistence and simultaneous conjugacy};
-\node[paper] at (0,-10.82) {\textbf{N / Last coefficient}\\Relative openness by transversality, radial paths and crossing splits};
-\node[checked] at (7.65,-10.82) {\textbf{NineLink · Assembly}\\The row divisor exhausts the hyperplane preimage. The column star misses it.};
-\node[paper] at (0,-12.78) {\textbf{N / Complete index}\\Charge supports, nonzero row entries and Gram coordinates};
-\node[checked] at (7.65,-12.78) {\textbf{Blocks · Index · NineLink}\\Commutant pattern in both directions and the sharp quadratic factor six};
-\draw[sea,line width=1.3pt] (0,-14.15)--(15,-14.15);
+\node[paper] at (0,-2.98) {\textbf{O / Fixed nodes}\\Ribbon data, local variation and controlled flag oscillation};
+\node[checked] at (7.65,-2.98) {\textbf{Fibers · Charts · Removable}\\Comb sectors, power descent and analytic removal under circle control};
+\node[paper] at (0,-4.94) {\textbf{Q / First differential}\\Sphere transitions, local metrics, tree incidence and affine strata};
+\node[checked] at (7.65,-4.94) {\textbf{Global · Skeleton · Horizon}\\Degree rigidity, named tree connectivity and global nonvanishing};
+\node[paper] at (0,-6.90) {\textbf{O / Curvature}\\Isometric first arrow, local connection laws and attained maximum};
+\node[checked] at (7.65,-6.90) {\textbf{Curvature · Chern · Maximum}\\Graded identities, two derivative tests and the sharp last-arrow estimate};
+\node[paper] at (0,-8.86) {\textbf{O / Radial lift}\\Proper base, local field, speed, compact fibers and symmetries};
+\node[checked] at (7.65,-8.86) {\textbf{Flow · Transport · Geometry}\\Time-one continuation, radial homotopy and fixed-space contraction};
+\node[paper] at (0,-10.82) {\textbf{P / Named rotations}\\Effective charts, smoothing and continuation in the stratum};
+\node[checked] at (7.65,-10.82) {\textbf{Support · Realization · Assembly}\\Subspace realization, persistence and simultaneous conjugacy};
+\node[paper] at (0,-12.78) {\textbf{N / Last coefficient}\\Relative openness by transversality, radial paths and crossing splits};
+\node[checked] at (7.65,-12.78) {\textbf{NineLink · Assembly}\\The row divisor exhausts the hyperplane preimage. The column star misses it.};
+\node[paper] at (0,-14.74) {\textbf{N / Complete index}\\Charge supports, nonzero row entries and Gram coordinates};
+\node[checked] at (7.65,-14.74) {\textbf{Blocks · Index · NineLink}\\Commutant pattern in both directions and the sharp quadratic factor six};
+\draw[sea,line width=1.3pt] (0,-16.11)--(15,-16.11);
 \end{tikzpicture}
 \end{center}
 """
 def build(folder):
     note='# The nine-strand obstruction\n\nArbitrary constituent braids on the three-column Fibonacci grid at fixed vacuum. Under the represented cell inclusion the complete index is **six at every word length**.\n\n'+raw(plate)
     note+='The index follows on the three-pair fixed locus. A separate transport proof identifies the whole algebra diagram. The audit includes the classification of finite subgroups, an independent residue argument and tests of the sharp curvature bound.\n'
-    for name in ['NINE','THICKENING','AUDIT','NINE-CHECKS','REFEREE']:note+=raw(r'\clearpage' if name!='NINE-CHECKS' else r'\medskip')+read(name)
+    for name in ['NINE','THICKENING','GLOBAL','VARIATION','AUDIT','NINE-CHECKS','REFEREE']:note+=raw(r'\clearpage' if name!='NINE-CHECKS' else r'\medskip')+read(name)
     note=note.replace('## Reproduction\n',raw(r'\clearpage')+'## Reproduction\n')+raw(closing)
     (folder/'header.tex').write_text(header)
     cmd=['pandoc','--from=markdown+tex_math_dollars','--to=latex','--standalone','-H','header.tex','-V','geometry:margin=23mm','-V','fontsize=11pt','-V','papersize=a4','-o','proof.tex']

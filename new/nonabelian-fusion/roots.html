@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fifth roots • Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#15343e;font:16px/1.5 system-ui}main{margin:auto;max-width:1060px;padding:30px 16px}header{border-top:4px solid #006961;padding:18px 0 12px}small{letter-spacing:2px;font-weight:700;color:#006961}h1,h2{line-height:1.1;font-family:Georgia,serif;margin:.5em 0;font-weight:500}h1{font-size:clamp(36px,6vw,60px)}h2{font-size:30px}article{padding:22px;background:white;border:1px solid #d5d9d5;border-radius:8px}section{display:grid;grid-template-columns:1fr 1fr;gap:18px}p{max-width:70ch}label{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:9px 0}select,button{font:inherit;background:#ecf7f4;color:#005950;border:1px solid #8bbab4;padding:6px 12px;border-radius:5px;cursor:pointer}button[aria-pressed=true]{background:#006961;color:white}button{margin:3px 2px}select:focus-visible,button:focus-visible{outline:3px solid #a3391b}svg{display:block;width:100%}svg text{font:600 16px system-ui;fill:#15343e;text-anchor:middle}.read{background:#f4f6f6;font:16px/1.7 ui-monospace,monospace;padding:12px;border-left:3px solid #006961}b{color:#923719}table{border-collapse:collapse;width:100%;text-align:center}th,td{border-bottom:1px solid #ddd;padding:5px}th{font-size:14px}a{color:#006961}@media(max-width:780px){section{grid-template-columns:1fr}article{padding:15px}}
+</style><main><header><small>OBELISK &nbsp; / &nbsp; GEOMETRY</small>
+<h1>Fifth roots, one edge at a time</h1><p>Two exact calculations in the proof of Theorem Q. Change a rotation or choose the edge that moves. All arithmetic runs locally.</p></header>
+<section><article><small>01 &nbsp; NAMED ROTATIONS</small><h2>Which pair sees the parent?</h2>
+<p>The outer cluster has no uncovered leaf. Each pair in a single child sees the sum of two rotations. A pair across the children sees the parent alone.</p>
+<svg viewBox="0 0 400 200" role="img" aria-label="Parent cluster 1234 has two children 12 and 34. The bridge between 2 and 3 reads only the parent. Leaf 5 is outside.">
+<rect x="4" y="5" width="330" height="186" fill="#f8eee5" rx="30" stroke="#a3391b" stroke-width="2"/>
+<g fill="#dbf0eb" stroke="#006961" stroke-width="2"><rect x="16" y="63" width="142" height="104" rx="21"/><rect x="181" y="63" width="142" height="104" rx="21"/></g>
+<path d="M53 113H121 M217 113H285" stroke="#006961" stroke-width="3"/>
+<path d="M121 113Q169 18 217 113" fill="none" stroke="#a3391b" stroke-width="3"/>
+<text x="169" y="32" id="cross"></text><text x="87" y="92" id="left"></text><text x="252" y="92" id="right"></text>
+<g fill="#15343e"><circle cx="53" cy="113" r="6"/><circle cx="121" cy="113" r="6"/><circle cx="217" cy="113" r="6"/><circle cx="285" cy="113" r="6"/><circle cx="368" cy="113" r="6"/></g><text x="53" y="148">1</text><text x="121" y="148">2</text><text x="217" y="148">3</text><text x="285" y="148">4</text><text x="368" y="148">5</text></svg>
+<label>Parent 1234<select id="p"></select></label><label>Left child 12<select id="l"></select></label><label>Right child 34<select id="r"></select></label>
+<button id="twin">Next collision</button><button id="reset">Reset</button>
+<p id="read" class="read" aria-live="polite"></p><p>Two within-child readings leave five candidates. Subtract the bridge value from each sum modulo five. This recovers both child exponents.</p></article>
+<article><small>02 &nbsp; MOVING FOUR-POINT CURVE</small><h2>Why the degrees cancel</h2>
+<p>In this comb, the selected edge moves. Orange edges attach directly to its four-point component. The remaining edges lie inside rigid branches.</p>
+<label>Number of labels<select id="n"></select></label>
+<svg viewBox="0 0 420 115" id="tree" role="img" aria-label="Trivalent comb with moving edge in teal"></svg>
+<div id="choices" aria-label="Choose moving edge"></div>
+<p id="ranks"></p>
+<table><thead><tr><th>Term</th><th>Cotangent</th><th>Grade 1</th><th>Top dual</th></tr></thead><tbody id="degrees"></tbody></table>
+<p class="read" id="sum" aria-live="polite"></p><p>All entries use fifth powers. Each fixed edge contributes one across the two middle columns. Ten labels still satisfy this identity, while grade four then prevents the disk argument used in O.</p></article></section>
+<footer><p><a href="nine.pdf">Read the proof</a> &nbsp;·&nbsp; <a href="nine.html">Explore the nine-strand test</a></p></footer></main>
+<script>
+const $=id=>document.getElementById(id),val=id=>Number($(id).value),mod=x=>(x+5)%5;
+function opts(id,min,max){for(let i=min;i<=max;i++)$(id).add(new Option(i,i))}
+function links(){const p=val('p'),l=mod(p+val('l')),r=mod(p+val('r'));
+$('cross').textContent='23 = '+p;$('left').textContent='12 = '+l;$('right').textContent='34 = '+r;
+let result=[p,mod(l-p),mod(r-p)];$('read').textContent='Within ('+l+', '+r+')   ·   Bridge '+p+'  →  ('+result.join(', ')+')';return result}
+for(const k of ['p','l','r']){opts(k,0,4);$(k).onchange=links}
+function set(a,b,c){$('p').value=a;$('l').value=b;$('r').value=c;return links()}
+$('reset').onclick=()=>set(0,1,1);$('twin').onclick=()=>set(mod(val('p')+1),mod(val('l')-1),mod(val('r')-1));set(0,1,1);
+opts('n',4,10);$('n').value=9;
+function draw(i){
+const d=val('n')-3,dx=324/d,X=j=>48+j*dx;let svg='<g stroke="#15343e" stroke-width="2.5" fill="none"><path d="M12 27L48 59L12 91 M408 27L372 59L408 91"/>';
+let rows='<tr><td>Moving</td><td>2</td><td>−1</td><td>−1</td></tr>',k=2,g=-1;
+$('choices').replaceChildren();
+for(let j=0;j<d;j++){
+let a=Math.abs(i-j)===1,x=X(j),b=document.createElement('button');
+b.textContent=j+1;b.setAttribute('aria-pressed',i===j);b.onclick=()=>draw(j);$('choices').append(b);
+svg+='<path stroke="'+(j===i?'#006961':a?'#a3391b':'#8a9799')+'" stroke-width="'+(j===i?9:5)+'" d="M'+x+' 59H'+X(j+1)+'"/>';
+if(j)svg+='<path d="M'+x+' 59V'+(j%2?12:106)+'"/>';
+if(j!==i){rows+='<tr><td>'+(a?'<b>Edge '+(j+1)+'</b>':'Edge '+(j+1))+'</td><td>'+Number(a)+'</td><td>'+Number(!a)+'</td><td>−1</td></tr>';k+=Number(a);g+=Number(!a)}}
+svg+='</g>';for(let j=0;j<=d;j++){svg+='<circle r="5" fill="#15343e" cx="'+X(j)+'" cy="59"/>';if(j<d)svg+='<text x="'+(X(j)+dx/2)+'" y="43">'+(j+1)+'</text>'}
+$('tree').innerHTML=svg;$('degrees').innerHTML=rows;
+let ranks=[];for(let m=0;m<(1<<d);m++)if(!(m&(m>>1))){let t=m.toString(2).split('1').length-1;ranks[t]=(ranks[t]||0)+1}
+$('ranks').textContent='Graded ranks   ·   '+ranks.join(' / ');
+$('sum').textContent='Degree   '+k+' + ('+g+') − '+d+' = '+(k+g-d);return [k,g,d,ranks]}
+$('n').onchange=()=>draw(0);draw(2)
+</script></html>

@@ -1,0 +1,29 @@
+from pathlib import Path
+from itertools import product
+from math import comb
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    for w in (375,1280):
+        p=browser.new_page(viewport={'width':w,'height':900})
+        errors=[]
+        p.on('pageerror',lambda e:errors.append(str(e)))
+        p.set_content(Path('roots.html').read_text())
+        p.click('#twin')
+        assert p.inner_text('#read').endswith('(1, 0, 0)')
+        p.click('#reset')
+        assert p.inner_text('#read').endswith('(0, 1, 1)')
+        for x,y,z in product(range(5),repeat=3):
+            v=p.evaluate('a=>[set(...a),$("cross").textContent,$("left").textContent,$("right").textContent]',[x,y,z])
+            assert v==[[x,y,z],f'23 = {x}',f'12 = {(x+y)%5}',f'34 = {(x+z)%5}']
+        for d in range(1,8):
+            p.select_option('#n',str(d+3))
+            for j in range(d):
+                k,g,m,ranks=p.evaluate('j=>draw(j)',j)
+                assert k==2+(j>0)+(j<d-1) and k+g==m==d
+                assert ranks==[comb(d+1-i,i) for i in range((d+1)//2+1)]
+                assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert not errors,errors
+        p.close()
+    browser.close()
+print('Root explorer passed at 375 and 1280 px, all 125 rotation triples and all 28 moving edges.')
