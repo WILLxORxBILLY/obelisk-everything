@@ -118,3 +118,31 @@ $$
 where $\mu_{\mathrm{iso}}$ minimizes the first defect on exact isometries. A physical solution implies $b_k\le0$ at every order. Conversely $b_k\le0$ at every order implies $\mu=0$ by (2), hence a physical solution. This alternative has threshold **zero**. The negative-margin argument for $e_k$ cannot be imported since its trial may violate the added equality.
 
 Equivalently $b_k$ is the supremum over real multipliers of the least energy with 38 replaced by the multiplier. Indeed the compact convex set of attainable reading and energy pairs has the equality target strictly inside its reading interval. The determinant trial on the next multiple of 256, traced down to $k$, lies below it. A product input lies above. A supporting line at the lower boundary therefore has finite slope. This is a cheap way to remove the specific obstruction, without any claim that the new tests succeed at small order. The original fixed threshold alone accepts every order in its protected interval.
+
+## 37.3A · Why optimizing the penalty also fails at low order
+
+**Theorem 7.** Even the exact one-reading repair satisfies
+$$
+ b_k\le -43155/3387827456<0 \qquad (2\le k\le1024).
+$$
+Hence no multiplier on the isometry residual, even chosen separately at each such order, can give a positive lower bound on this average. This statement concerns the zero-threshold test. The stronger negative threshold was proved only for the original fixed bond.
+
+In (3) take $j=4$. The swap mean is $-84/341$. The first term of the residual alone has trial score $-6165/47674528$, using the sum over correlated signs. For the octonion control of this section, the input density has 32 eigenvalues $1/32$. Its coherent power has swap mean $1/32$ and first-term score zero. Both trials fit in the same symmetric proof space. Form a density matrix with determinant weight $2387/24232$ and the remaining weight on the coherent power. Exactly
+$$
+ \frac{2387}{24232}\frac{-84}{341}
+ +\frac{21845}{24232}\frac1{32}=\frac1{256}.
+$$
+The first-term mean is the claimed negative fraction. Tracing down to any smaller order keeps both readings. The mixture is a variational test against a proposed converse. It licenses no shared selector, convexified sender or free randomness.
+
+**A second exact reading.** Use the input word comparison
+$$
+ P=\sum_i L_i\otimes L_i
+   =\tfrac14(F_A+K_A)(F_B+K_B)-I/256
+$$
+with identities on the outputs. Coherent powers of every vector passing the product test alone have zero mean here. Indeed every expectation of $L_i$ vanishes on tracing the remainder. On any determinant trial of finite order, including its reductions, independent input unitary invariance gives
+$$
+ \langle P\rangle=\frac{18495}{65535}(f-1/256)<0 .
+$$
+This follows by taking the trace of $P$, which is zero, and its input swap trace, which is 18,495. Therefore requiring **both** the full swap mean and this zero reading excludes every convex combination of such determinant trials with coherent powers of product-test solutions, unless it uses only actual isometries. The zero reading first kills all determinant weights. Then the full swap mean averages purities bounded below by $1/256$, so every remaining positive-weight vector has maximally mixed input. This reasoning applies to finite combinations and probability mixtures on the specified family, with no physical probability premise.
+
+Both readings are already consequences of the original comparisons. They can be imposed together in the symmetric density search. The zero-threshold equivalence persists by exactly the squeeze used for $b_k$. No assertion is made about mixed witnesses outside the indicated family. In particular the low-order obstruction says nothing against full marked-equation tests, which already enforce both readings.

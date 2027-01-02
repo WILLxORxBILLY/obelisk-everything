@@ -15,6 +15,8 @@ theorem raw : 235273 - 218061 = 17212 := by decide
 theorem extra : 9656 - 322 = 9334 := by decide
 theorem spectral : 2*8603^2 - 5*(5*256 + 4*28185)*256 = 2077618 := by decide
 theorem batch : 256 * 4378 = 1120768 := by decide
+theorem mix : 21845 * 341 * 256 = 24232 * 341 * 32 + 2387 * 84 * 32 * 256 := by decide
+theorem cost : 2387 * 6165 * 3387827456 = 43155 * 24232 * 47674528 := by decide
 theorem detSlack : decide (5 * 208922923648 < 1461421236659) = true := by decide
 theorem ext : (230230 * 2^6) % 256 = 128 := by decide
 theorem nine : decide (1422 * 9 > 10000) = true := by decide

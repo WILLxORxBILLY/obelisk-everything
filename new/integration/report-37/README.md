@@ -8,7 +8,7 @@
 |---|---|
 | [Forced sector](01-exchange.md) | A square encoder needs over 19.84% alternating weight. Rank nine needs over 14.22%. Every surviving rank needs over 5.915%. |
 | [Integer cuts](02-cuts.md) | Four exact inequalities with all residuals charged. At 26 levels the two slot purities must differ by more than 0.0054. |
-| [Ground energy](03-spectrum.md) | Feasibility is equivalent to $e_k<-5/k$ for every $k\ge2$. A determinant trial defeats this threshold through 1,120,768 copies. |
+| [Ground energy](03-spectrum.md) | Feasibility is equivalent to $e_k<-5/k$ for every $k\ge2$. A determinant trial defeats this threshold through 1,120,768 copies. A different obstruction survives multiplier optimization through 1,024. |
 | [Degree ten](04-fifth.md) | The same five-term square defeats two archived tables. A single square table passes all disconnected products through order five and a 459-row Gram check. |
 | [Native repair](05-force.md) | One relative orientation bit repairs the actual two-factor proof addresses. Adaptive and fixed comparisons separate on labeled compositions. |
 | [Ledger](06-ledger.md) | Dependencies, independent negative controls, resources and remaining obligations. |

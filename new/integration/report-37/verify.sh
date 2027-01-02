@@ -18,6 +18,7 @@ export M=$tmp
 python3 -B algebra.py 8 9 20 26 28 32
 python3 -B force.py
 python3 -B spectral.py
+python3 -B mixture.py
 python3 -B lean_control.py
 bash formal.sh
 bash fifth.sh &

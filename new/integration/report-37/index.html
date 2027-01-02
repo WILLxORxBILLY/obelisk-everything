@@ -163,7 +163,7 @@ function spectral(){
  for(let i of [2,5,10,20,50,100])s+=text(X(i),393,String(i),'middle')
  s+=dot(X(k),Y(k),6,navy)+text(298,420,'Copy number k · log axis','middle','sm')
  put('bond',svg(430,s))
- put('test','<p><b>k = '+k+'</b> &nbsp; · &nbsp; '+k*(k-1)/2+' bonds</p>Necessary energy &lt; −5/'+k+' (about '+(-5/k).toPrecision(4)+').<p>'+(k==2?'The two-copy minimum is −10855/256. It passes this necessary test.':'The determinant trial passes this test through k = 1,120,768.')+'</p>Success requires a strict negative margin at every order. Infeasibility forces an eventually positive ground energy.')
+ put('test','<p><b>k = '+k+'</b> &nbsp; · &nbsp; '+k*(k-1)/2+' bonds</p>Necessary energy &lt; −5/'+k+' (about '+(-5/k).toPrecision(4)+').<p>'+(k==2?'The two-copy minimum is −10855/256. It passes this necessary test.':'The determinant trial passes through k = 1,120,768.')+'</p>With exact input swap, a mixture survives through k = 1,024. Its symmetric word reading is negative where a physical solution requires zero.')
 }
 $('order').oninput=spectral;spectral()
 
