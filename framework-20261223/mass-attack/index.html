@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Step 280: step 374 attacked</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#d6dbe4;--bg:#fbfbfd;--card:#fff}
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:24px;max-width:980px}
+h1{font-size:21px;margin:0 0 4px}h2{font-size:16px;margin:0 0 8px}p.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+table{border-collapse:collapse;font-size:13px;width:100%}td,th{border:1px solid var(--line);padding:4px 8px;text-align:left}select{font:inherit;font-size:13px}
+#out{font-weight:600}
+</style></head><body>
+<h1>Step 280: what the law of gravity sees of a body (step 374, attacked)</h1>
+<p class="sub">Every pull in step 374's table is (2 (P1·P2)² − M1² M2²) / (N1 N2): each body enters by its two sums (N, P) as one vector. M² = N² − P² alone does not fix it. For a bound body that is all the law sees (BoundBody.lean).</p>
+<div class="card"><h2>Pick two of step 374's bodies</h2>
+<label>first <select id="a"></select></label> <label>second <select id="b"></select></label>
+<p id="sums"></p><p id="out"></p><p id="same" class="sub"></p></div>
+<div class="card"><h2>All 28 pairs</h2><table id="all"></table></div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const fr=s=>{const [n,d]=s.split('/');return d?(+n)/(+d):+n};
+BODIES.forEach((b,i)=>{$('a').add(new Option(b.name,i));$('b').add(new Option(b.name,i))});
+function pairOf(i,j){return PAIRS.find(p=>(p.i===i&&p.j===j)||(p.i===j&&p.j===i))}
+function show(){const i=+$('a').value,j=+$('b').value,A=BODIES[i],B=BODIES[j],p=pairOf(i,j);
+ $('sums').textContent=`${A.name}: N = ${A.N}, P = (${A.P.join(', ')}), M² = ${A.M2}.  ${B.name}: N = ${B.N}, P = (${B.P.join(', ')}), M² = ${B.M2}. P1·P2 = ${p.dot}.`;
+ $('out').textContent=`Pull: ${p.pull}`;
+ const same=PAIRS.filter(q=>q.m1m2===p.m1m2&&q.pull!==p.pull);
+ $('same').textContent=same.length?`Other pairs with the same M1² M2² = ${p.m1m2} pull ${[...new Set(same.map(q=>q.pull))].join(', ')}: M² does not fix the pull.`:`No other pair with M1² M2² = ${p.m1m2} pulls differently.`}
+$('a').onchange=show;$('b').onchange=show;$('b').value='5';show();
+let h='<tr><th>first</th><th>second</th><th>P1·P2</th><th>M1² M2²</th><th>pull</th></tr>';
+for(const p of PAIRS)h+=`<tr class="row"><td>${BODIES[p.i].name}</td><td>${BODIES[p.j].name}</td><td>${p.dot}</td><td>${p.m1m2}</td><td>${p.pull}</td></tr>`;
+$('all').innerHTML=h;
+</script></body></html>
