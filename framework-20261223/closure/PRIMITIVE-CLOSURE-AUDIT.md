@@ -2129,6 +2129,17 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   who holds your ways. Already in the files: `related/ELLIS-frame.md` §7 (monogamy, Coffman, Kundu and Wootters 2000; joining space by
   shared states, Baytaş, Bianchi and Yokomizo 2018, Van Raamsdonk 2010) and `related/MALDACENA.md` (no copying as quantum secret
   sharing, the same object; Ryu–Takayanagi monogamy broken by 162 of 2,295 records); nothing on Mach.
+  *Finster on run 100 (`Holders.lean`, not pushed; 7,360 of 7,360 splits in 150 blind worlds):* split the rest of the world into two
+  groups in any way; either one holds all three ways of a cell with no sure way and the other none, or both hold the same one way
+  (`held_once`, `same_comparing`; the other half a dimension count); known as the cleaning lemma [both references checked here:
+  S. Bravyi and B. M. Terhal, New J. Phys. 11, 043029 (2009), arXiv 0810.1983, Lemma 1; R. Cleve, D. Gottesman and H.-K. Lo, "How to
+  share a quantum secret", Phys. Rev. Lett. 83, 648 (1999), arXiv quant-ph/9901025]; how large a holding group is: a soft edge in blind
+  worlds, 3 on a ring, 7 on a flat net (the neighbours and one step further), with no single holder; point 4 breaks for relations of
+  three cells, and XX · YY · ZZ = −1 [checked here], so full agreement on x, y, z at once does not exist; point 3 needs a cell with no
+  sure way, and the cell beside a kept corner has one, so time by a record and space by the rest speak of different cells or moments.
+  **Lincoln:** only J can last through every act in a complete place ("the time of one act is what it leaves sure; the time that lasts
+  is what every act leaves alone: J"); and round 59's pairing graph, "who holds your ways", fills thinly under P2 (D near 2.25, not 3),
+  so run 100 must say which reading of decision 3 it uses or add what fills.
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
