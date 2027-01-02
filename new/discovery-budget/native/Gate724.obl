@@ -1,0 +1,16 @@
+model Gate724 { case 6 }
+read goal = [0, 0, 0, 0, 5, 5]
+read zero = [0, 0, 0, 0, 0, 0]
+read x0 = [1, 1, 0, 0, 0, 0]
+read x6 = [0, 0, 1, 1, 0, 0]
+prove covers([x0,x6],goal)
+refute covers([x6],goal)
+refute covers([x0],goal)
+read goal0 = [0, 0, 0, 0, 1, 1]
+prove derive([x0,x6],goal0)
+read goal1 = [0, 0, 0, 0, 0, 0]
+prove derive([x0,x6],goal1)
+read goal2 = [0, 0, 0, 0, 1, 1]
+prove derive([x0,x6],goal2)
+read goal3 = [0, 0, 0, 0, 0, 0]
+prove derive([x0,x6],goal3)

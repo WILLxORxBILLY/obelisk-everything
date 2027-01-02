@@ -1,0 +1,16 @@
+model Gate253 { case 6 }
+read goal = [0, 0, 3, 0, 3, 0]
+read zero = [0, 0, 0, 0, 0, 0]
+read x0 = [1, 0, 0, 0, 0, 1]
+read x5 = [0, 1, 0, 1, 0, 0]
+prove covers([x0,x5],goal)
+refute covers([x5],goal)
+refute covers([x0],goal)
+read goal0 = [0, 0, 1, 0, 1, 0]
+prove derive([x0,x5],goal0)
+read goal1 = [0, 0, 1, 0, 1, 0]
+prove derive([x0,x5],goal1)
+read goal2 = [0, 0, 0, 0, 0, 0]
+prove derive([x0,x5],goal2)
+read goal3 = [0, 0, 0, 0, 0, 0]
+prove derive([x0,x5],goal3)

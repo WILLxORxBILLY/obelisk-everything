@@ -1,0 +1,14 @@
+model Gate1345 { case 6 }
+read goal = [4, 1, 4, 4, 1, 4]
+read zero = [0, 0, 0, 0, 0, 0]
+read x9 = [0, 1, 0, 0, 1, 0]
+prove covers([x9],goal)
+refute covers([zero],goal)
+read goal0 = [0, 1, 0, 0, 1, 0]
+prove derive([x9],goal0)
+read goal1 = [0, 0, 0, 0, 0, 0]
+prove derive([x9],goal1)
+read goal2 = [1, 0, 1, 1, 0, 1]
+prove derive([x9],goal2)
+read goal3 = [0, 0, 0, 0, 0, 0]
+prove derive([x9],goal3)

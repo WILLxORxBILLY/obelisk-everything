@@ -1,0 +1,16 @@
+model Gate454 { case 6 }
+read goal = [0, 0, 1, 1, 0, 0]
+read zero = [0, 0, 0, 0, 0, 0]
+read x1 = [0, 0, 0, 0, 1, 1]
+read x7 = [1, 1, 0, 0, 0, 0]
+prove covers([x1,x7],goal)
+refute covers([x7],goal)
+refute covers([x1],goal)
+read goal0 = [0, 0, 1, 1, 0, 0]
+prove derive([x1,x7],goal0)
+read goal1 = [0, 0, 0, 0, 0, 0]
+prove derive([x1,x7],goal1)
+read goal2 = [0, 0, 0, 0, 0, 0]
+prove derive([x1,x7],goal2)
+read goal3 = [0, 0, 0, 0, 0, 0]
+prove derive([x1,x7],goal3)
