@@ -94,7 +94,7 @@ def test(exe):
         g=(sum(u[i][i] for i in S)/d)**2
         tr2=sum(u[i][i]*u[j][j] for i in S for j in S)/(d*d)
         assert 1-g==s*s and tr2==g
-    print('tracial echo, 256 charged masks, direct and transfer traces coincide in 50 devices')
+    print('tracial echo, 256 grade masks from charged pairs, direct and transfer traces coincide in 50 devices')
     print('14 sharp sizes including m=17 score 4097/4352, 4 bad slots, 32 random permutations')
 
 if __name__=='__main__':test(sys.argv[1])
