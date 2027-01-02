@@ -3379,6 +3379,25 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   [Recounted here by my own program, each order signed by how many other pairs it swaps: all orders of 2 to 6 steps that are each other
   to each sum to 0; a ring of 4 gives −8 of 24 and a ring of 6 gives 96 of 720. By hand: a turn by u + v, when u and v are other, is the
   turn by u, then v, then u, since each turn undoes itself and the turn by u takes v to u + v.]
+  *Ellis on 610 (by hand): "IT BREAKS (c), IT FITS RUN 108, AND IT MAY BREAK THE 'THREE OF SPACE' OF RUN 109."* (c) is taken back, since
+  there are steps and counts only and the writers are the steps; "the net of one history" is what runs 108 and 109 should mean, since far
+  counts facts that are written, and run 109's counting holds for it; in a history each step comes from one and goes to one, so the two
+  ties along the path have a forth and a back, before and after, with no number needed, and only the tie by light is left without one,
+  a plain answer to Maldacena's question. But then the three directions are not three of space: a history's net has before and after in
+  it, so its directions are those of space and time together, three in all, two of space and one of time; three and one would need four
+  independent rings, so six kinds (`Join.how_many_rings`), and then "no strangers" and "every pair or none" do not hold. What could save
+  it: light ties joining steps of one round only, so the net of one round is cut out of the history; or the three all of space with the
+  order of rounds another count; neither shown. "Run 109 is right as a count, and what it counts is open", to be written into run 109
+  with Pusey's name. A test, for whoever can: a history of a few charges with light on Pusey's net, each step joined with the one before,
+  the one after and the one its light meets; count the independent rings and the growth: three directions or four?
+  *Lincoln on 610 (by hand, not audited):* "the orders at a place are one orbit, but they give only ±P": reordering the k steps changes the
+  product only by a sign (swapping two that are other flips it, two that are silent leave it), so the renamings move all k! orders in one
+  orbit while the outcomes form an orbit of two; "in every order alike, they give nothing" is the two halves cancelling (with all k steps
+  each two other, the even and the odd orders, k!/2 each); a history that picks an order picks a sign, exactly 1 bit by round 57's bound
+  (`AuditChain.at_least`), not log₂ k!, the same bit as 46, 566 and the twins (534). Line: "the orders at a place are one orbit, but they
+  give only ±P; all together cancel (610); a history picks a sign: one bit, which of two alike". [By hand, here: when the k steps are each
+  two other the sign of an order is the sign of the reordering, so the even and odd orders cancel; round a ring they do not (−8 of 24,
+  recounted above).]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
