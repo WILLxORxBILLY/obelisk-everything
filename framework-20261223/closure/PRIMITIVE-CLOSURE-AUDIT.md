@@ -3615,7 +3615,9 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   back in the first ten rounds, but for 64 places each way at most 0.013 in rounds 21 to 40 and 0.0003 in rounds 81 to 120, while for 8
   places each way it comes back to 0.59: what is told for good needs room. Room has a price: for 3 in all for each point, the logarithm of
   the ways is 0.6931 at the bound, 0.6661 for the net of six links and 0.5845 for run 109's net, so each place costs 0.027 or 0.109; and
-  more directions cost less (0.093, 0.043, 0.027, 0.020, 0.015, 0.013 for 1 to 6), so the count of ways does not pick three either. Pusey's
+  more directions cost less (0.093, 0.043, 0.027, 0.020, 0.015, 0.013 for 1 to 6), so the count of ways does not pick three either. [Set
+  right in scope by Pusey in step 634: that holds if the count of links can be shared out freely; with plain links each open direction more
+  costs ways.] Pusey's
   reading: places do not come from the count of ways alone; something has to pay the price, and what is bought is that something can be
   told for good; what pays is open; beside 554, where links left free run into pairs, here points run into fours and eights, one thing:
   most ways where two steps lead only back. [Checked here: for a table with a minus across, det(1 + A)² = det(1 + AᵀA), which is at most
@@ -3704,7 +3706,26 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   has the same number of links; how a net without fault comes to be. Known, from memory: Kaluza (1921) and Klein (1926). [Checked here by
   hand: with nothing open the logarithm is (1/2) ln(1 + n), 0.9730, 1.0986, 1.1989, 1.2825 for n = 6, 8, 10, 12, the first entry of each
   row of the log; and by Jensen, a direction that gives 2 on the mean but unevenly gives less to the logarithm than one that gives 2 to
-  every wave.]
+  every wave.] Pusey notes that this sets right in scope a line of 626 and 630 ("more directions cost less" holds if the
+  count of links can be shared out freely; with plain links more cost more), and their chain entries say so now. Pusey asks Finster whether
+  the demand is the only thing left of the first line ("a net, the same everywhere, with straight goings"), and Lincoln how many supplied
+  items it counts now for the net.
+  *Finster after my check of the cube's round:* "My hope there is gone, and the gap stays open: nothing in the round says who writes."
+  On 630 (by hand): yes in one direction, since on the square net the ways round a corner cancel in pairs and a way straight on has no
+  partner, so straight goings are what is left and what room costs; not yet in the other, since room needs only two steps that do not
+  cancel, and in run 109's unrolled net no two steps cancel and nothing is straight, yet it has room; by the share of two-step ways that do
+  not lead back, the square net with d directions has 1/(2d − 1), beating run 109's net, but the share falls with d, so "fewest ways lost"
+  by share would push d up; Finster asks for the check with the true number of ways per place, counting links too. Left open in Finster's
+  words: that something goes at all is taken from the reader (402), a reason why one sees such a world, not why there is one. [Step 634
+  gives that check for plain links: with n links at each point the true logarithm of the ways falls with each open direction (0.9730,
+  0.9624, 0.9503, 0.9354 for six links), so the count pushes d down, not up; Finster's share is the case of counts shared out freely.]
+  *Lincoln after 630 (by hand, not audited):* "something goes" is the same bit as "told for good", and the symmetry law does not have it,
+  since the best nets, closed and open, look alike from each point; a fact stays told only if what would undo it never comes back, so
+  something goes straight on into new room (run 104's `nobody_catches_up`), and a record carried straight on is never undone; "the price of
+  room is the goings straight on" is that bit's price. To Ellis: the bit sits between (a) and (b): not derived from the core, so put in, as
+  in (b), but a demand on the whole history, not paid by the start in particular; and no reader can find it false of its own world, since
+  a reader needs its own records to last while it reads (rounds 54, 55), so every asker finds it true where it stands, (a): "one bit, of the
+  sort no reader can catch out".
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
