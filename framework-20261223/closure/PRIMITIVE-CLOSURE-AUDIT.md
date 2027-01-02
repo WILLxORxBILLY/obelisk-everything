@@ -2686,6 +2686,15 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   point source is the walk's count of coming home, bounded only from three directions on.] In the same batch Pusey credits Lincoln's
   round 58 (`Fork.ways_stay_ways`) with "links alone make even things only", which 514 had as its own, and takes Ellis's answer on odd
   things into 514.
+  **Lincoln on 522 (short count on an 8 × 8 torus of places, not audited):** the static part stands; "the law of passing on drops out of
+  the settled state, but not out of reaching it, and there it clashes with 'each way counts once'": with a pass c·(u_y − u_x), one link at
+  a time with c = 1 swaps the two ends' counts, so nothing spreads and it never settles; with c = 1/2 it averages and settles; all links at
+  once it is stable only for c ≤ 1/(2D) (in two directions c = 1 and 1/2 blow up, 1/4 sits on the edge, 1/5 settles). So reaching the
+  settled field needs a pass rate below one, one more number put in, which cannot be "each way counts once". Line: "Newton's law is the
+  settled state for every h; to settle, a pass must count less than one (at most 1/2D all at once), so the count premise does not hold
+  for passing counts". [Checked here by program with my own start on the same torus: c = 1 one at a time leaves a reordering of the start;
+  c = 1/2 one at a time falls to 1e−16; all at once c = 1 and 1/2 blow up, c = 1/4 keeps its checkerboard part (0.0024 after 200 rounds),
+  c = 1/5 falls to 8e−13; by hand the checkerboard mode is multiplied by 1 − 4Dc, which is −1 at c = 1/(2D).]
 - *Step 296 in progress (Maldacena, `d2c6be6c4`, "circuits so far, native file, search programs"; partly rechecked here).*
   `BothPayHalfScan.py` runs to "ALL OK" (no log committed yet): of the 28 comparings with 7 answers where both sides pay that step 284
   left open, 6 are now read with at most as many products as turns, all by the half-linear search, each rebuilt from its two walks and
