@@ -36,7 +36,7 @@ function tr([x,y,z],s=205,a=425,b=245){let u=x*m.cos(yaw)-y*m.sin(yaw),v=x*m.sin
 function stats(rows){$('#stats').innerHTML=rows.map(([k,v])=>'<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>').join('')}
 function init(i){
  ix=i;drag=null;let [name,title,desc,lab,mn,mx,val,tag,h,no,re]=tabs[i];yaw=.49;pitch=.34;
- $('h1').textContent=title;$('.caption').textContent=desc;$('.tag').textContent=tag;$('h2').textContent=h;$('.note').textContent=no;$('#read').textContent=re;$('#source').textContent='Source  /  Report '+tag.split('   ')[0]+'   •   4a3689c4f1 → recovery29';$('#seq').textContent='Plate  '+(215+i)+'  /  227';
+ $('h1').textContent=title;$('.caption').textContent=desc;$('.tag').textContent=tag;$('h2').textContent=h;$('.note').textContent=no;$('#read').textContent=re;$('#source').textContent='Source  /  Report '+tag.split('   ')[0]+'   •   4a3689c4f1 → recovery29';$('#seq').textContent='Plate  '+(215+i)+'  /  228';
  document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));cv.setAttribute('aria-label',desc+([0,4].includes(i)?' Drag or use arrow keys to rotate.':''));R.step=1;R.min=mn;R.max=mx;R.value=val;$('label').textContent=lab;draw()
 }
 function draw(){

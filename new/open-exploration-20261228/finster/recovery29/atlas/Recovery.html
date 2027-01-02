@@ -39,6 +39,7 @@ const tabs=[
 ,['11   Inactive','On the inactive side the linear term subtracts','Use the W radial marks, q = 1/2 and d = 10⁻¹³. Set a = m − ℓ = −xd² with 0 < x ≤ 2. The negative offset reduces the auxiliary hinge to zero at x = 228/155.','Offset x × 100',1,200,112,'194   /   Local repair','Why the sign matters','The positive part of 0.456d² + 0.31(2q)a is used only for −10⁻¹² < a < 0 and d < 10⁻¹². The plotted family stays strictly inside this range. The dotted line shows the expression before clipping.','This auxiliary bound belongs to the contact calculation in Report 194. Plate 222 separately depicts the angular theorem at a = 0. The displayed quantity is divided by d².','INACTIVE HINGE    /    SCALED BY 1/d²']
 ,['12   Dual','An unbounded positive split sector','The horizontal axis is raw radius R. Set p = (1 + R)/2 and n to the selected percentage of R − 1. The amber curve gives the least pointwise charge for the radial dual. Average the charges before comparing to one.','Negative split  /  percent',0,100,12,'196   /   Spectral exclusion','One mean, arbitrary planes','At n = 0 this charge never exceeds R² − 1. If the mean of R² is at most 2, the ten words uniquely minimize the price throughout the class. There is no radius cutoff.','At κ = 7/172 both blocks may split if the mean charge is at most one. Values here are plotted from the exact formula and rounded for display. A failed test leaves the actual price undecided.','RADIAL DUAL   /   TWO SPECTRAL BLOCKS']
 ,['13   Phases','What the two attained prices decide','Move the multiplier across the crossing. The lines are exact prices of realized W and D populations in normalized units. The colored strips show proved W intervals for different classes.','Multiplier κ  ×  10000',200,1500,407,'196   /   Comparison','A restricted transition test','W wins over the positive split sector with E R² ≤ 2 from 1/26 through 11/76. D lies outside that sector. Below 7/172, D is cheaper than W, regardless of which law actually wins.','The first unrestricted W threshold lies in [7/172, 23/200). The lower strip shows only the interval through 7/50 from earlier global certificates. No optimizer is inferred inside the open band.','MULTIPLIER κ   /   NORMALIZED PRICE']
+,['14   Cone','The threshold for allowing both splits','Move the relative split α. Set p = (1 + R)/2 and n = α(R − 1)/2. When the curve lies below T* and the mean of R² is at most 2, Report 197 certifies W at the crossing.','α   /   millionths',0,1000,588,'197   /   Sharp scalar bound','Both spectral blocks','The plotted ratio is (N² − x²) / ((R − 1)²P²). It has a continuous limit at R = 1. The curve is shown in millionths above one to expose the narrow certified band.','Every α at most 1/1700 is safe. For any larger cone constant than T* there are real two-site laws that defeat every weighting in this scalar test. Their actual price exceeds 16/9.','SHARP THRESHOLD   /   MILLIONTHS ABOVE ONE']
 
 ];
 function text(x,y,t,n=15,col=W,a='left',wt='400'){c.fillStyle=col;c.font=wt+' '+n+'px Arial';c.textAlign=a;c.fillText(t,x,y)}
@@ -49,7 +50,7 @@ function tr([x,y,z],s=205,a=425,b=245){let u=x*m.cos(yaw)-y*m.sin(yaw),v=x*m.sin
 function stats(rows){$('#stats').innerHTML=rows.map(([k,v])=>'<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>').join('')}
 function init(i){
  ix=i;drag=null;let [name,title,desc,lab,mn,mx,val,tag,h,no,re]=tabs[i];yaw=.49;pitch=.34;
- $('h1').textContent=title;$('.caption').textContent=desc;$('.tag').textContent=tag;$('h2').textContent=h;$('.note').textContent=no;$('#read').textContent=re;$('#source').textContent='Source  /  Report '+tag.split('   ')[0]+'   •   4a3689c4f1 → recovery29';$('#seq').textContent='Plate  '+(215+i)+'  /  227';
+ $('h1').textContent=title;$('.caption').textContent=desc;$('.tag').textContent=tag;$('h2').textContent=h;$('.note').textContent=no;$('#read').textContent=re;$('#source').textContent='Source  /  Report '+tag.split('   ')[0]+'   •   4a3689c4f1 → recovery29';$('#seq').textContent='Plate  '+(215+i)+'  /  228';
  document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));cv.setAttribute('aria-label',desc+([0,4].includes(i)?' Drag or use arrow keys to rotate.':''));R.step=1;R.min=mn;R.max=mx;R.value=val;$('label').textContent=lab;draw()
 }
 function draw(){
@@ -303,6 +304,20 @@ if(ix===12){
  text(486,385,'W   /   positive split sector',16,W,'center');text(399,438,'First unrestricted threshold unknown',16,W,'center');text(679,438,'W   /   global',15,W,'center');
  cursor(X(k),92,459);dot([X(k),Y(W0(k))],5,T);dot([X(k),Y(D0(k))],5,O);
  stats([['κ',f(k,4)],['W price',f(W0(k),7)],['D price',f(D0(k),7)],['D minus W',f(D0(k)-W0(k),7)]])
+}
+
+if(ix===13){
+ const X=x=>88+719*x,Y=y=>421-.079*y,rc=m.sqrt(93/23),B0=104/35,lim=1e6*((rc+1)/(B0*(rc-1))-1),a=t/1e6;
+ const val=d=>1e6*(4*a+(1.25-d*d)*a*a)/(1+d*d*a*a);
+ rect(88,Y(lim),719,421-Y(lim),'#115854');
+ rows([0,1000,2000,3000,4000],Y,88,807);
+ ticks([0,.2,.4,.6,.8,1],X,445,x=>x==1?'∞':f((1+x)/(1-x),2));
+ line([88,Y(lim)],[807,Y(lim)],T,2,[4,4]);
+ for(let j=0;j<300;j++)line([X(j/300),Y(val(j/300))],[X((j+1)/300),Y(val((j+1)/300))],O,4);
+ text(446,478,'Raw radius R    /    compactified by (R − 1) / (R + 1)',17,W,'center');
+ legend(94,68,'T* threshold',T);legend(401,68,'Two-split ratio',O);
+ text(441,342,'Certified for mean R² ≤ 2',18,W,'center');
+ stats([['α',f(a,6)],['T*',f(1+lim/1e6,10)],['Largest ratio',f(1+val(0)/1e6,10)],['Certificate',val(0)<=lim?'Covered':'Inconclusive']])
 }
 
 }

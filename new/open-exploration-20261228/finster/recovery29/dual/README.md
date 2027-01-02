@@ -1,6 +1,6 @@
 # 196 · A spectral exclusion with no upper radius or angular cutoff
 
-[Paired products 25](../../joint/tube/README.md) · [Weighted symmetric square 42](../../triple/caps/README.md) · [Uniqueness 155](../../advance25/global/README.md) · [193](../compete/README.md) · [Check](check.py) · [Lean](Scalar.lean) · [Plate](../atlas/226.png)
+[Sharp two-block extension 197](Cone.md) · [Paired products 25](../../joint/tube/README.md) · [Weighted symmetric square 42](../../triple/caps/README.md) · [Uniqueness 155](../../advance25/global/README.md) · [193](../compete/README.md) · [Check](check.py) · [Lean](Scalar.lean) · [Plate](../atlas/226.png)
 
 ## 1. Result
 

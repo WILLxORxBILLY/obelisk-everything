@@ -39,3 +39,13 @@ end ScalarDual
 #print axioms ScalarDual.clipped
 #print axioms ScalarDual.debit
 #print axioms ScalarDual.stabilise
+
+theorem cone_growth (u v B k : ℝ) (hu : 1 ≤ u) (hv : u ≤ v)
+    (hb : 2 ≤ B) (hk : 0 ≤ k) :
+    (B-2)*(u^2-1)+k*(u+1)^2 ≤ (B-2)*(v^2-1)+k*(v+1)^2 := by
+  have h : u^2 ≤ v^2 := by nlinarith
+  have h' : (u+1)^2 ≤ (v+1)^2 := by nlinarith
+  exact add_le_add (mul_le_mul_of_nonneg_left (by linarith) (by linarith))
+    (mul_le_mul_of_nonneg_left h' hk)
+
+#print axioms cone_growth

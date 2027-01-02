@@ -242,3 +242,17 @@ if(ix===12){
  cursor(X(k),92,459);dot([X(k),Y(W0(k))],5,T);dot([X(k),Y(D0(k))],5,O);
  stats([['κ',f(k,4)],['W price',f(W0(k),7)],['D price',f(D0(k),7)],['D minus W',f(D0(k)-W0(k),7)]])
 }
+
+if(ix===13){
+ const X=x=>88+719*x,Y=y=>421-.079*y,rc=m.sqrt(93/23),B0=104/35,lim=1e6*((rc+1)/(B0*(rc-1))-1),a=t/1e6;
+ const val=d=>1e6*(4*a+(1.25-d*d)*a*a)/(1+d*d*a*a);
+ rect(88,Y(lim),719,421-Y(lim),'#115854');
+ rows([0,1000,2000,3000,4000],Y,88,807);
+ ticks([0,.2,.4,.6,.8,1],X,445,x=>x==1?'∞':f((1+x)/(1-x),2));
+ line([88,Y(lim)],[807,Y(lim)],T,2,[4,4]);
+ for(let j=0;j<300;j++)line([X(j/300),Y(val(j/300))],[X((j+1)/300),Y(val((j+1)/300))],O,4);
+ text(446,478,'Raw radius R    /    compactified by (R − 1) / (R + 1)',17,W,'center');
+ legend(94,68,'T* threshold',T);legend(401,68,'Two-split ratio',O);
+ text(441,342,'Certified for mean R² ≤ 2',18,W,'center');
+ stats([['α',f(a,6)],['T*',f(1+lim/1e6,10)],['Largest ratio',f(1+val(0)/1e6,10)],['Certificate',val(0)<=lim?'Covered':'Inconclusive']])
+}

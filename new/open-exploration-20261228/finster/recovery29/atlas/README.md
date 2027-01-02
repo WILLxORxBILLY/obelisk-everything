@@ -1,4 +1,4 @@
-# Common populations and spectral splitting · Plates 215–227
+# Common populations and spectral splitting · Plates 215–228
 
 Open [Recovery.html](Recovery.html) offline. At the supplied multiplier $7/172$ the normalized price target is $47/50$. Select a tab and move its slider. On 215 and 219 drag or focus the diagram and use arrow keys to rotate. Reset restores the initial view. Price calculations use independent draws from one law. The unrestricted comparison remains open.
 
@@ -45,3 +45,5 @@ Run **sh verify.sh** with Python 3, SymPy, Playwright and Chromium. It reconstru
 ## Two additional plates
 
 [226](226.png) plots [196](../dual/README.md) at $p=(1+R)/2$ with variable negative split, against $R^2-1$. [227](227.png) shows the exact W and D price lines and the separate restricted and unrestricted W intervals. D lies above the allowed mean squared radius in the positive-split theorem. The charts evaluate closed formulas for display. The proof uses exact arithmetic.
+
+[228](228.png) plots the [sharp two-block bound](../dual/Cone.md) with a compactified unbounded radius. At the right endpoint use the limit as R goes to infinity.
