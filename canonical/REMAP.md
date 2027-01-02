@@ -27,3 +27,19 @@ All issued labels satisfy both charges and the shared sign test. Both charts giv
 ## A stricter interface
 
 Requiring the raw cross matrix to be the identity, with every translation directly eligible, changes the problem. At the price r all unchanged comparisons span ker A. A translation dual to a changed slot would then lie in its B-orthogonal complement, im A, since A is self-adjoint. The enumeration finds **no** eligible label in that image for either repair. At least r+1 switches are therefore necessary in the identity case. The construction above uses an invertible cross matrix and a fixed change of coordinates. It does not settle the identity case or the price of learning the chart.
+
+## Address changes and charged attempts
+
+The following results use different units. [XLIX](registry/THEOREMS.md#c49) implements the permutation I+A of **every** address with four or six charged transvections. A rank bound proves this optimal in its quotient model. [L](registry/THEOREMS.md#c50) gives a single issued word with the required differential action, so the controller can omit an explicit chart flag. [LI](registry/THEOREMS.md#c51) further corrects raw reference and adjoint signs. These words can precede each comparison. Their length is a cost per invocation. U07 counts changed entries of an ordered table.
+
+## Exact scalar in one representation
+
+Take the real space with 256 basis labels t. In chart R define
+
+    J(a,b) e_t = (−1)^B_R(a,t) e_(t+b).
+
+Multiplying J(a,b) by J(c,d) produces the extra sign B_R(a,d), exactly the doubled convention of LI. All issued axes have square −I. For each positive quarter use precisely (I+J)/√2. This fixes its scalar, an additional convention that cannot be read off a conjugation table.
+
+The [matrix replay](tools/realization.py) forms each column by integer addition and signed permutation, deferring the common denominator. For the 120- and 86-step words the denominators are 2^60 and 2^43. On every column the numerator is zero except at the predicted row where it is exactly the positive denominator. Write E,U for the symmetric eight-dimensional pairing matrices. The resulting operator is I in E and the permutation e_t ↦ e_(E⁻¹Ut) in U. The latter map preserves the U pairing, as verified on its basis, so the permutation carries both coordinates of the signed labels to their calibrated values. This calculation covers the entire representation, including labels outside the tested hyperplane.
+
+A physical actor multiplied by a scalar of modulus one has the same adjoint. Replacing even one occurrence by its negative reverses the total scalar without changing any adjoint test. Consequently the matrix result does not certify the relative phase of a controlled device or the continuity of its source.
