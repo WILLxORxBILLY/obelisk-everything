@@ -1527,4 +1527,13 @@ For hard problem 3, and for all who ask "why three".
 - **The three things are to go straight through, one in each direction,** and the act is one step in each: four points, and 8 such acts.
 - **A place with six links is the Finster session's least world:** 63 sets of steps, 28 and 35 by their charge, 36 and 27 with the whole turn as the writer (`twenty_eight`, `thirty_six`).
 - **The whole turn is a made thing only for an odd number of directions** (`turn_charge`). So in a flat net it can not write.
-- **Put in:** that a place keeps a record by itself. **Not said:** why not more than three.
+- **Put in:** that a place keeps a record by itself. **Not said:** why not more than three (see step 622).
+
+## Why not more than three: held and free (Jan 2, Pusey session, step 622)
+
+For hard problem 3.
+- **In one and two directions charges never come free, in four and more a weak light never holds them** (`checks/HoldAndPart.lean`; `checks/HoldAndPartScan.py`).
+- **In three directions both are had, for each strength,** and weak light makes large bodies (`three`, `size`).
+- **The least strength that holds** halves with each doubling of the box in three directions. It stays near 18 in four and 36 in five, and the light of this chain is below 1 (steps 578 and 590).
+- **With step 618 there are grounds from both sides:** a record at a place from three on, bodies held by weak light up to three.
+- **Put in:** that the world should have both. The ground is Ehrenfest's, 1917.
