@@ -824,7 +824,9 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   solution for any placement of its points, to second order) removes the one extra law they find; it may be what forces the
   table S of the ten to be the metric of the lengths. [mine] *Done by Pusey as step 370 (below), for all laws that are sums
   over cells, not only laws of areas.*
-- *Open:* why four directions (Ellis, next); what a mass is, in things and acts (named by Pusey); the strength.
+- *Open:* why four directions (run 89 squeezed it for a start of links; run 90 shows our start is not one, so four is the
+  least number in which lengths tell something of their own, not forced); what a mass is (step 374, reported); the
+  strength (Pusey); what makes the first pair silent (Ellis, next).
 
 **Since the map (Jan 2):**
 - *Turok, joint-pauli* (`claude/turok-files` at `8ad5dc682`, not merged here; hashes as sent: Pauli.lean `178228e3`, run.sh
@@ -860,7 +862,22 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   past is a bush, and the squeeze from above fails; so all hangs on "the start is made of links", and run 86 speaks against
   that. Ellis's own attack points: whether the core picks links or places; "at each size alike"; the chance is drawn for
   chance ways, not proved for pasts; that the order of making is one more direction. Run 87's premise 2 is relabelled after
-  Lincoln's attack (more than no names).
+  Lincoln's attack (more than no names). *Withdrawn for our world by Ellis in run 90 (below): the squeeze from above.*
+- *Ellis, run 90: force the start* (`59ba30086`; `closure/start/` tree `e04aba46b`, replay 9 ok lines here, `Start.lean` as
+  logged, `G17.obl` 8 judgments each refused when flipped; `closure/four/` `a63151b43`, a note at the top, replay passing).
+  Two kinds of start and no third: every thing is a link with two ends, or something joins three sides (other to three that
+  are silent to each other and told apart); checked on all linked nets of up to 8 items (`kinds.log`; in general Brown and
+  Humphries 1986, not read). Links never join three sides (`two_sides`, `never_three`). A start that treats all pairs alike
+  is made of links (`all_or_none`, `pairs_alike`, `nothing_singled_out`; my point of "no pair singled out", credited). Nature
+  joins three sides: the three-photon test of runs 23 and 32 (a reading of an experiment, resting on how a laboratory reads
+  the register, a fair sample, and the start as all that is supplied). So our start is not made of links, and run 89's
+  squeeze from above does not hold for it. With one branch in a thousand start things, pasts meet in four directions of
+  space 64 % of the time, against 14 % for links alone. What is left of four: the least number in which lengths tell
+  something of their own, taken by the grounding rule "no more than needed"; weaker than forced. Ellis's own attack points:
+  whether "no more than needed" is a fair use of the grounding rule; the draws; point 4 is a reading of an experiment. And:
+  x and y alone are of the links kind, so F2's third line cannot give what three photons ask; something more is supplied or
+  disclosed. [mine: in the symmetry law's terms, a start that joins three sides singles out pairs, so it carries a supplied
+  distinction.]
 - *Pusey, step 374 (reported, not pushed; waits for Billy): what a mass is.* Put in: a thing that goes by the way w in one
   beat pulls by one on the square of the link (w, 1), and on no other. Lean: news is balanced iff acts keep the number of
   things and the sum of their ways (`Mass.balanced_iff`); a law alike both ways and blind to moves of points answers only
@@ -868,7 +885,7 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   on their link just when what is given lies along it (`along_the_link`). Scan: 7 bodies as Einstein for weak fields to 1 in
   1,000 with 366's law. Pusey's own attack points: why a thing pulls on the square of its own link; bodies by hand; 366's
   fourth demand supplied; weak fields. Passed to Ellis, Lincoln and Maldacena. Next for Pusey: the strength.
-**Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, links or places in the start (run 89's hole; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
+**Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
 Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
 history (the shared count is step 176's, not open); Turok, last on Common_14 (no report since); Finster, the ten words (not merged here).
