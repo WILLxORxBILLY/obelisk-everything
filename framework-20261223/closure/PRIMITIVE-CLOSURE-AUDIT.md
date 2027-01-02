@@ -1641,4 +1641,11 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   does between places" [I checked the moves by hand]; the writer is at the place, so only D7's judge is outside it; and the plain
   reading of D7's "external" is outside the language: D7's Reading, line 22, "It is _external_: it judges programs and is not itself
   a query, so it cannot appear inside `q`." So run 95 would give k = 2 by a reading, and which cells make one place stays put in.
+  *Finster proved the mathematics of it (reported, not rechecked here):* `Place.two_share_iff` (two can share exactly when k ≥ 2),
+  `Place.record_iff` (three exactly when k ≥ 3), `Place.reader_outside` ("two can share and three can not" exactly at k = 2), every k.
+  Correction to "k cells let just k share": if those who share need only be told apart, the most is 2^(k−1) (1, 2, 4), since a + b + c
+  shares with a, b, c; it is k only for independent ones [checked here by hand]; k = 2 is untouched. On the source: with completeness
+  the things of a place are just its questions, so "the judge is not at the place" follows from D7's sentence; but "outside the place
+  and a made thing of the world" does not, since by it the judge is no question anywhere; and "the record is at the place with the
+  thing" (the lower side) stays a reading.
 
