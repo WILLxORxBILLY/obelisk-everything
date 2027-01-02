@@ -2247,6 +2247,61 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   without readings, counting how many different others hold one cell's space in 200 rounds; a length would be the chance, for each act,
   that two who share all three ways are parted (run 87's length). Put in: a start net with few joined to each. Ellis asks why each
   start thing is joined to few.
+- *Run 102 (Ellis, `82fd5fad2`, merged; rechecked here: `closure/staynear/replay.sh` 10 ok lines and "13 checks, 0 not ok", `G30.obl`
+  19 judgments each refused when turned round alone, `Stay.lean` 6 theorems on standard axioms; `closure/nearby`, mended, 8 ok lines and
+  0 not ok).* "Force what stays near." It takes two: facts, and that only what is joined can meet (different holders of one cell in 150
+  rounds, 36 cells, 0.8 readings per cell: only acts 35 of 35, with or without a net; facts and blind meetings 30; facts and a ring 7;
+  facts and a flat net 15); no neighbour from nowhere (`no_neighbour_from_nowhere`: what starts in two silent parts is never joined by
+  anything made, so run 101's blind meetings are more than the core allows); small things keep the far far (`reach_adds`,
+  `small_things_keep_the_far_far`; Lincoln's `reach_next` and `count_le_box` named as the earlier form); Finster's lead alone does not
+  do it (21 of 35), but a reading leaves one tie: x + x′ is silent to x and x′, while y + y′ and z + z′ are other to both
+  (`one_tie_survives`, "they agree"), and if meetings follow these ties, 2 to 4 of 35 with no net; the price: the world falls apart into
+  twos, also with bodies of 2 to 16 cells, "so facts keep what is near and do not make a space"; two that share are parted only by who
+  tells them apart, and that is handed down (`parted_by_who_tells_them_apart`, `handed_down`), so run 87's length reads as the chance to
+  be parted in each act. Ellis's attack point first: that a tie between two sure things can carry a meeting. Offered to Billy next:
+  what holds the world together.
+  On run 101's "gap", Ellis: it is units; Ellis's r is per cell, so Finster's r > 4 per meeting of two is Ellis's r > 2, and Ellis's
+  2/r further meetings on a stretch between two readings counts both directions in time. [Checked here by hand: if each event of a cell
+  is a reading with chance r/(1 + r) (r per cell), the meetings on a stretch between two readings are geometric with mean 1/r; seen from
+  a meeting the stretch is size-biased, with E[K²]/E[K] − 1 = 2q/(1 − q) = 2/r other meetings on average (q = 1/(1 + r)). So Ellis's
+  branching 2/r and Finster's leg count 3/(1 + r) (that is 3 × 2/(2 + R) with R = 2r) are different numbers that both reach 1 at r = 2
+  per cell, R = 4 per meeting: the same classical edge as Nahum and others. I withdraw my earlier "as Finster says" on a gap in Ellis's
+  bound: in Ellis's units there was none.]
+  **Lincoln** reran my `readings_big.py` model at more rates (4 to 6 runs each, not audited): above the edge (r ≥ 1.3 per meeting) the
+  mean block stays at about 2 to 4 cells whatever the size, enough for a ring's 3 holders but not a flat net's 7, so a near big enough
+  to hold a flat cell's space needs the world tuned to the edge; with round 59, "this near does not give three full directions without
+  something more". [My caution: these are means over cells; there the median cell stands alone, so a typical cell's space is held by no
+  one.]
+- *Turok, the bill's two open comparings and Common_23_Bill* (`596dc184f`), *and Common_22_Runs* (`512a5ba60`) (branch
+  `claude/turok-files`, merged; rechecked here): step 276 left 2 of its 120 comparings without a circuit within the turns, and both now
+  have one: (2762, 14), 9 turns, 8 products (the cut is answer hyperplane 121, the half B(x, 95) = 0 of its leaf turn T(x, 95), where
+  the reading is a rank-2 quadratic, one product, and D takes 6); (2761, 25), 9 turns, 9 products (hyperplane 109, f0 takes 4; direction
+  a = 24, D takes 4). So all 120 are within the factor 1; "Not shown: the factor 1 in general". Rechecked: `joint-bill/SHA256SUMS`
+  passes and matches the hashes Turok sent; `verify_bill.py` (no solver: it rebuilds each reading from the stored trees, matches the
+  stored truth table and runs the circuit on all 128 inputs) and `cut_check.py` rerun to their logs; `gen25.py`, run beside its inputs,
+  rebuilds `Common_23_Bill.obl` and `replay.json` byte for byte; `Common_23_Bill.obl`, 7 judgments, each refused when turned round alone.
+  `Common_22_Runs` (step 176's run half: only the order of parts is fixed over all 145,152 full runs): `joint-runs/SHA256SUMS` passes;
+  `check_indep.py` (a second method, by counting runs over the sets of acts done) reruns to its log, 132 of 132 cases and 0 mismatches;
+  `gen24.py` rebuilds the `.obl` and `replay.json` byte for byte; 7 judgments, each refused when turned round alone. Both are in run_all.
+- *Steps 494 and 498 (Pusey, staged, not pushed; reported).* 494 closes limit (2) of 490 for closed nets: cut a net into two mirror
+  halves; the number of the round, squared, is at most the product of the numbers of each half with its mirror (`Mirror.mirror`, Lean,
+  any table); at the mirror the slant goes out (`at_the_mirror`); cut again and again, and the best choice has −1 on each square for
+  every even size and number of directions (on paper, in Lieb's way); counted: 1 of 131,072 choices on the closed 4 × 4 net, and none
+  of 1,732 cuts breaks it. 498, whether a record lasts while all act: no made thing lasts (`no_made_thing_lasts`: it would have to be
+  silent to each start thing; one way out in small worlds, 96 of 477 cases up to six things); what lasts are sums of points with
+  A v = 0, as many as one colour has points to spare (`how_many_rest`), and a whole record can be written in nine of them (19 points, in
+  words); "what is kept as a made thing does not stay read. What is kept in a resting sum does"; such sums rest at holes, and the size of
+  one is the inverse of A Aᵀ at the hole (`at_a_hole`), by 490 a walk's count of coming home, so by Pólya it is bounded only in three
+  directions or more: "'three' has a reason from below on hard problem 3: one hole holds its own in one place". [Known: Pólya (1921), the
+  simple walk comes home for sure in one and two directions and not in three.] Weak spots, in Pusey's words: the holes are put in;
+  several holes on a flat net can hold a difference; what lasts is a sum and no made thing; who writes it is open.
+- *Maldacena on 490 and step 236 (a reading, unchecked; no work started, since Billy has not put that session on it):* "Likely yes in
+  kind, with 490 choosing the value." Step 236's bit is one sign per independent cycle, the product of −a·b round the cycle, and it is
+  free; half a turn per square is a choice of that holonomy, −1 on every square, picked in 490 by the most ways: "That is the pattern of
+  Kasteleyn's orientations, where each face gets an odd product and the Pfaffian counts perfectly. So 490 would be the first rule that
+  fixes 236's free bit: not by comparing, but by which sign has the most ways." To check before calling them one: that 490's sign round
+  a square equals 236's product of −a·b round that cycle, in the same conventions. [My note for that check: round a square the four
+  factors −1 of 236 cancel, so there the two agree up to how each link is oriented; round an odd ring they do not cancel.]
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that

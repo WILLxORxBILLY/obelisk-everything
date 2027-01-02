@@ -165,6 +165,18 @@ for k in $(seq 1 "$n"); do awk -v k="$k" '/^(prove|refute) /{c++; if(c==k){ if($
   "$OBL" run "$T21/flip.obl" > "$T21/f.json" 2>&1; [ "$(grep -o '"satisfied": *false' "$T21/f.json" | wc -l)" = 1 ] || b=$((b+1)); done
 [ "$b" = 0 ] || rc=1; rm -rf "$T21"
 report "checks/turok/obl/Common_21_Balance.obl (Pusey's general rule p(u) t(u, v) = p(v) t(v, u), native, $n judgments, flips)" $rc "not satisfied or a flip not refused"
+F="$FW/checks/turok/obl/Common_22_Runs.obl"; T22=$(mktemp -d); "$OBL" run "$F" > "$T22/o.json" 2>&1; rc=0; grep -q '"all_satisfied": *true' "$T22/o.json" || rc=1
+n=$(grep -c '^\(prove\|refute\) ' "$F"); b=0
+for k in $(seq 1 "$n"); do awk -v k="$k" '/^(prove|refute) /{c++; if(c==k){ if($1=="prove") sub(/^prove/,"refute"); else sub(/^refute/,"prove")}} {print}' "$F" > "$T22/flip.obl"
+  "$OBL" run "$T22/flip.obl" > "$T22/f.json" 2>&1; [ "$(grep -o '"satisfied": *false' "$T22/f.json" | wc -l)" = 1 ] || b=$((b+1)); done
+[ "$b" = 0 ] || rc=1; rm -rf "$T22"
+report "checks/turok/obl/Common_22_Runs.obl (step 176's run half, only the order of parts is fixed over all 145,152 full runs, native, $n judgments, flips)" $rc "not satisfied or a flip not refused"
+F="$FW/checks/turok/obl/Common_23_Bill.obl"; T23=$(mktemp -d); "$OBL" run "$F" > "$T23/o.json" 2>&1; rc=0; grep -q '"all_satisfied": *true' "$T23/o.json" || rc=1
+n=$(grep -c '^\(prove\|refute\) ' "$F"); b=0
+for k in $(seq 1 "$n"); do awk -v k="$k" '/^(prove|refute) /{c++; if(c==k){ if($1=="prove") sub(/^prove/,"refute"); else sub(/^refute/,"prove")}} {print}' "$F" > "$T23/flip.obl"
+  "$OBL" run "$T23/flip.obl" > "$T23/f.json" 2>&1; [ "$(grep -o '"satisfied": *false' "$T23/f.json" | wc -l)" = 1 ] || b=$((b+1)); done
+[ "$b" = 0 ] || rc=1; rm -rf "$T23"
+report "checks/turok/obl/Common_23_Bill.obl (the two comparings step 276 left open, within the factor 1, native, $n judgments, flips)" $rc "not satisfied or a flip not refused"
 out=$(OBL="$OBL" bash "$FW/mass-attack/replay.sh" 2>&1); rc=$?
 report "mass-attack/replay.sh (step 280, Maldacena: step 374 attacked, what a mass is)" $rc "$(echo "$out" | grep -c '^PASS') PASS lines"
 out=$(OBL="$OBL" bash "$FW/both-pay/replay.sh" 2>&1); rc=$?
@@ -295,6 +307,8 @@ out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW
 report "closure/rest/replay.sh (Ellis run 100: time can be copied, space can not; the rest of the world holds a cell's space)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/nearby/replay.sh" 2>&1); rc=$?
 report "closure/nearby/replay.sh (Ellis run 101: acts spread a cell's space, readings cut it; facts make a near)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
+out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/staynear/replay.sh" 2>&1); rc=$?
+report "closure/staynear/replay.sh (Ellis run 102: no neighbour from nowhere; small things keep the far far; one tie survives a reading)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(LEAN="$(command -v lean)" OBL="$OBL" bash "$FW/coherent-source/replay.sh" 2>&1); rc=$?
 report "coherent-source/replay.sh (step 232, Maldacena session)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" bash "$FW/../new/primitive-closure/replay.sh" --no-browser 2>&1); rc=$?
