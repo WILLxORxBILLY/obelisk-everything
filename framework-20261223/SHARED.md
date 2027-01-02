@@ -1021,7 +1021,7 @@ For hard problem 1. What a world does by itself.
 - **No order, no pick, no how often.** All ways of every length come to the same round (Cartier and Foata).
 - **Past the words by itself:** two things that are other give S = 8/3 after one round.
 - **Corrects step 466:** by its rule a doubled thing only changes names.
-- **Open:** why no even ring. A net of squares is full of them. And why one round follows another.
+- **Even rings:** step 478. **Open:** why one round follows another.
 ## One time for all who miss a copy (Jan 2, Ellis session, run 99; hard problems 1 and 3)
 
 Full text: `closure/share/README.md`; page `closure/share/atlas.html`; plate 30; replay `closure/share/replay.sh`. Builds on runs 94, 96, 97 and 98, with an attack by the Finster session built in, and points from the Lincoln and Pusey sessions (told to me).
@@ -1032,3 +1032,19 @@ Full text: `closure/share/README.md`; page `closure/share/atlas.html`; plate 30;
 - **Space is not shared by this,** but all three relations between the ways of two cells can be sure together while each way is open (`ways_can_be_joined`; G27, 25 judgments).
 - **Read into it:** that there is a fact for all (attack this first). Shared is the axis, not its direction, and not the hour.
 - **Next:** why is there one space for all?
+
+## One sign for each ring (Jan 2, Pusey session, step 478)
+
+For hard problems 1 and 2.
+- **What goes wrong at an even ring is one sign,** of all its things together (`checks/EvenRingScan.py`). If nothing can turn it, it is a fact, and the round of all ways is a turn.
+- **In a world of links that is always so,** on squares, on a cube, on any net (`checks/EvenRing.lean`, `ring_is_silent`).
+- **An open ring sign settles by itself:** for a square 9 to 5 in each round, 0.997 after 10. For the square nets tried and a cube just one choice is best. Not for all nets: 65 of 107.
+- **Rings, a turn and a record together:** not with up to 6 things, 21 starts of 7.
+- **Nets without end with a record:** step 482.
+
+## A record belongs to a border (Jan 2, Pusey session, step 482)
+
+- **One more thing in a world of links leaves all ring signs alone just where it touches the border of a region** (`checks/Region.lean`, `crossings`).
+- **Three points of one colour, as on a chess board, will do:** the round stays a turn and a record can be kept, in a net of squares of any size (`same_colour`; `checks/RegionScan.py`).
+- **Only one such thing for each net:** with two, 0 of 28.
+- **Open:** worlds with many records.
