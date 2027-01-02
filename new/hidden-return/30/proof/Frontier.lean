@@ -62,7 +62,7 @@ theorem cube (a b c : Bool) : (a ^^ b) ^^ (a ^^ c) = (b ^^ c) := by
   cases a <;> cases b <;> cases c <;> decide
 
 def opts : List Int := [-1,0,1]
-def passes (w : List (Int × Int)) : List (Int × Int × Int) :=
+def passes (w : List (Int × Int)) (cap : Int := 50) : List (Int × Int × Int) :=
   let g := fun (x : Int) (v : Int) => if x == 0 then 2*v else v
   let row := fun (x : Int) (i : Nat) =>
     let (n,t) := w[i]?.getD (0,0)
@@ -73,7 +73,7 @@ def passes (w : List (Int × Int)) : List (Int × Int × Int) :=
     let (f,s,w') := row c 2
     let n := d+e+f
     let y := t+r+s
-    if n < 50 ∧ u+v+w'=y ∧ 120*y%n=0 ∧ (w.length=3 ∨ c=0) then some (a,b,c) else none
+    if n < cap ∧ u+v+w'=y ∧ 120*y%n=0 ∧ (w.length=3 ∨ c=0) then some (a,b,c) else none
 
 theorem pairBlock : passes [(1,1),(7,5),(20,10)]=[(1,0,1)] := by decide +kernel
 theorem wedge : passes [(7,5),(21,9)]=[(-1,1,0)] := by decide +kernel
@@ -103,3 +103,23 @@ open Return30
 #print axioms halves
 #print axioms odd
 #print axioms delay
+
+namespace Return30
+theorem cutoffTwice (d : Nat) (h : d < 70) : 2*(d*d+134) ≤ 9790 := by
+  have hs := Nat.mul_le_mul (show d ≤ 69 by omega) (show d ≤ 69 by omega)
+  omega
+theorem pairsTooFew (n r : Nat) (a : n ≤ 34) (b : 4*r ≤ 3*n) : r < 28 := by omega
+theorem flipTest (n p : Int) (a : n < 70) (b : p = 4 ∨ p = 8) :
+    n - 2*(12+20) < p+7 := by omega
+theorem wide :
+    passes [(1,1),(7,5),(20,10)] 70 = [(1,0,1)] ∧
+    passes [(7,5),(21,9)] 70 = [(-1,1,0)] ∧
+    passes [(1,1),(20,10),(14,4)] 70 = [(0,1,0)] ∧
+    passes [(7,5),(28,10)] 70 = [] := by decide +kernel
+theorem qubits : 2^5 < 50 ∧ 50 ≤ 2^6 ∧ 2^6 < 70 ∧ 100 ≤ 2^7 := by decide
+end Return30
+#print axioms cutoffTwice
+#print axioms pairsTooFew
+#print axioms flipTest
+#print axioms wide
+#print axioms qubits

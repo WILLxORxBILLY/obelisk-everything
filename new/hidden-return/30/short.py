@@ -30,6 +30,7 @@ def candidates(n=12):
                         yield from split([x-y for x,y in zip(m,b)]+b)
     return np.array(list(split([n])))
 def main():
+    assert sum((j+1)*8**j for j in range(7))==2054353
     f,g,h=tests()
     dims=[rank(x)for x in [f,g,h]]
     assert dims==[113,131,135]
@@ -53,6 +54,12 @@ def main():
         m=m[ok];d=d[ok];survive.append(len(d))
     assert [r['rank']for r in rows]==[60,69,75,58,24,25,24]
     assert survive==[5505,1723,608,160,85,25,7,0]
+    wrong=set()
+    for w in itertools.product(E,repeat=4):
+        v=[0,1]
+        for i in w:v.append(turn(i,v[-1]))
+        wrong.update(x^y for x in v for y in v)
+    assert rank(1-2*A[np.ix_(sorted(wrong),even)])==123
     print('Test dimensions',dims,'four signed rank pairs (34,97).')
     print('Quadratic masks',[r['rank']for r in rows], 'remaining',survive)
     Path('data/short.json').write_text(json.dumps(dict(dims=dims,side=side,tests=rows,survive=survive),indent=1)+'\n')
