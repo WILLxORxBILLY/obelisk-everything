@@ -837,6 +837,13 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   growth; Pusey 382 and 386, reported). It is not chosen by it: with what an empty cell holds also open, one of the two
   stays free. In a plane and time, strength × number has no unit and the shape fixes it (known: Deser, Jackiw and
   't Hooft 1984; 't Hooft 1993).
+- *What of a made thing pulls* (Pusey's question, Jan 2; Pusey takes it next): the register makes new things and uses
+  nothing up, while the law of step 374 lets no weight be added. Settled in one reading only, Ellis's "a thing is a line"
+  (`related/ELLIS-heavy.md`: an act of x on y makes the next item of y's line, so the count of lines stays; weight on lines),
+  where "a line does not branch" is supplied, and step 374 may turn it into a consequence. Under "all of it" lines branch;
+  the ways out named: a pick (needs a name, by the symmetry law), shares dividing a thing's weight among all made of it
+  (Ellis, from run 88 part 3; test: does share times way stay?), weight on the newest item of each line only, or a
+  link that pulls back at each act (Lincoln). Open.
 - *Open:* why four directions (run 89 squeezed it for a start of links; run 90 shows our start is not one, so four is the
   least number in which lengths tell something of their own, not forced; step 378: 10 = 10 marks four and does not force
   it); what a mass is (step 374, landed); the strength, as above; what makes the first pair silent (Ellis, next).
