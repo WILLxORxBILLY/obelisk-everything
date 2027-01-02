@@ -4,7 +4,7 @@ from pathlib import Path
 from intake import git,dump,PINS
 from replay import require
 
-pin='91e24685aeacb769b0e67ee9c507427c9de987f6'
+pin='27bd3afd52e2dfc67751582eaadcfdeb637d6bc5'
 base='new/drive-obelisk-20261222-to-20270102'
 def verify(index):
     name=f'{base}/Obelisk-20270102-1400-GIT-COMPACT-{index:02}-of-12.zip.parts'
