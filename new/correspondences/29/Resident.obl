@@ -1,0 +1,13 @@
+model Echo { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [22, 41, 73, 134, 97, 146, 148, 104] }
+read third = [0,0,1,1]
+read shared = [0,1,0,1]
+read loss = change(shared,third)
+read full = [1,1,1,0]
+read one = [1,1,1,1]
+read predicted = other(one,loss)
+refute covers([third],full)
+refute covers([shared],full)
+prove covers([third,shared],full)
+prove force(loss,0,full,1)
+prove force(loss,1,full,0)
+prove force(predicted,1,full,1)
