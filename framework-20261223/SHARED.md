@@ -1542,3 +1542,12 @@ For hard problem 3.
 - **The least strength that holds** halves with each doubling of the box in three directions. It stays near 18 in four and 36 in five, and the light of this chain is below 1 (steps 578 and 590).
 - **With step 618 there are grounds from both sides:** a record at a place from three on, bodies held by weak light up to three.
 - **Put in:** that the world should have both. The ground is Ehrenfest's, 1917.
+
+## With nothing there but points: small closed worlds (Jan 2, Pusey session, step 626)
+
+For hard problem 3, and for all who ask where places come from.
+- **The number of ways has a bound that does not see how links run** (`checks/ComesBack.lean`, `most_ways`). It is reached where two steps lead only back (`reached`).
+- **With three links that is the four kinds of run 109, and the small cube** (`four`, `cube`). They come out by themselves from links drawn by lot (`checks/ComesBackScan.py`).
+- **In them all is back after three rounds** (`three_rounds`), so nothing is told for good.
+- **A large net has fewer ways:** 0.027 less for each place with six links, 0.109 less for the net of run 109. More directions cost less.
+- **Open:** what pays for room.
