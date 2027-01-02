@@ -5,7 +5,7 @@ A table of otherness on n things is a graph. The meaning of a thing is its row (
 a cube of 4 x 4 x 4: on each axis it is silent (0) or one of three that are other to each other (1, 2, 3, and 1 + 2 = 3). Two meanings are other if an odd number
 of axes has two that are other. So a place is a number from 0 to 63, two bits for each axis, and the sum of two meanings is their exclusive or.
 Writes data/worlds.js."""
-import itertools
+import itertools, math
 from collections import Counter
 from fractions import Fraction
 from common import *
@@ -194,6 +194,22 @@ def graph(part):
     return [v, k, l, m], [d.numerator, d.denominator]
 
 
+def solid():
+    """the five families as one specification for tools/models.py, in millimetres: a ball at each place of the family, a ring at the silent place, and the lines of the cube as rods"""
+    STEP, balls, rings, rods = 14.0, [], [], []
+    for i, e in enumerate(e for e in ENDS if len(pieces(e['places'])) == 1):
+        n, x0 = e['axes'], (i - 2) * 72.0
+        at = lambda a, b=0, c=0: [x0 + (a - 1.5) * STEP, b * STEP, -(c - (1.5 if n > 2 else 0)) * STEP]
+        balls += [[at(*AX[c]), [len(e['places'])] + AX[c]] for c in sorted(e['places'])]
+        rings.append([at(0) + [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.1, 0.0, round(2 * math.pi, 6)], [len(e['places']), 0, 0, 0]])
+        J, K = range(4 if n > 1 else 1), range(4 if n > 2 else 1)
+        rods += [at(0, b, c) + at(3, b, c) for c in K for b in J] + ([at(a, 0, c) + at(a, 3, c) for c in K for a in range(4)] if n > 1 else []) + ([at(a, b, 0) + at(a, b, 3) for b in J for a in range(4)] if n > 2 else [])
+    return dict(id='families', title='The five families of meanings in the cube of places: 3, 10, 15, 21 and 36', source='deep-pass-20261222/visual-atlas/tools/worlds.py', groups=[
+        dict(kind='ball', mat='white', name='a meaning of the family (its size, then the place on each axis):', r=3.6, data=[b[0] for b in balls], tags=[b[1] for b in balls]),
+        dict(kind='arc', mat='grey', name='the silent place of the family:', r=0.8, data=[r[0] for r in rings], tags=[r[1] for r in rings]),
+        dict(kind='rod', mat='grey', name='places that differ on one axis only', r=0.8, data=rods, tags=[None] * len(rods))])
+
+
 ASK = dict(one=lambda w: len(w['pairs']) == 1, alone=lambda w: w['alone'] == 1, equal=lambda w: w['fate'] in ('all/equal', 'tie/equal'), swing=lambda w: w['fate'].endswith('swing'), parts=lambda w: not w['fate'].startswith('all'))
 
 
@@ -216,7 +232,7 @@ def main():
         regular = [graph(p) for p in parts]
         ends.append(dict(id=e['id'], axes=e['axes'], places=sorted(e['places']), parts=[sorted(p) for p in parts], worlds=len(mine), fates={f: sum(w['fate'] == f for w in mine) for f in sorted({w['fate'] for w in mine})}, again={f: sum(w['again'] == f for w in mine) for f in sorted({w['again'] for w in mine})}, regular=[r[0] for r in regular], shrink=[r[1] for r in regular], **N['ends'][e['id']]))
     worlds = [[w['n'], w['mask'], w['end'], w['codes'], w['fate'], w['alone'], w['same'], w['again']] for w in W]
-    write_js('worlds.js', 'worlds', dict(ends=ends, fates=N['fates'], worlds=worlds, asks=[dict(a, worlds=sum(map(ASK[a['id']], W))) for a in N['asks']], refs=N['refs'], laws=N['laws']), 'Every world with up to six things and where it ends, computed by tools/worlds.py with exact integers.')
+    write_js('worlds.js', 'worlds', dict(ends=ends, fates=N['fates'], worlds=worlds, asks=[dict(a, worlds=sum(map(ASK[a['id']], W))) for a in N['asks']], refs=N['refs'], laws=N['laws'], solid=solid()), 'Every world with up to six things and where it ends, computed by tools/worlds.py with exact integers.')
     print('worlds: %d (%s); ends: %s; fates: %s; one act only: %d; pairs that no renaming moves, none, one, more: %s' % (len(W), ' '.join('%d:%d' % kv for kv in sorted(Counter(w['n'] for w in W).items())), ' '.join('%s:%d' % (e['id'][1:], e['worlds']) for e in ends), dict(Counter(w['fate'] for w in W)), sum(len(w['pairs']) == 1 for w in W), [sum(min(w['alone'], 2) == k for w in W) for k in range(3)]))
 
 

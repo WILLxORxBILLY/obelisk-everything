@@ -1,4 +1,4 @@
-"""CAD files for the algebra exhibits, from the specification in data/algebra.js. Needs CadQuery, manifold3d and numpy (tools/requirements.txt).
+"""CAD files for the algebra exhibits, from the specification in data/algebra.js, and for the five families of meanings, from data/worlds.js. Needs CadQuery, manifold3d and numpy (tools/requirements.txt).
 For each exhibit, in models/:
   NAME.step  an assembly of exact solids (spheres, cylinders, tori, lofts), named and coloured, in millimetres
   NAME.stl   the exact union of the object itself, closed, in millimetres; without the frame of premises and the hairline axes, which are labels
@@ -257,7 +257,7 @@ def write_glb(spec, path):
         if abs(q[3] - 1) > 1e-9:
             nd['rotation'] = [round(float(x), 7) for x in q]
         nodes.append(nd)
-    top = dict(name=spec['title'], children=list(range(len(nodes))), extras=dict(source='deep-pass-20261222/visual-atlas/tools/algebra.py', note='What each mark stands for: tools/encodings.json. Premises are supplied: the dashed frame.'))
+    top = dict(name=spec['title'], children=list(range(len(nodes))), extras=dict(source=spec.get('source', 'deep-pass-20261222/visual-atlas/tools/algebra.py'), note='What each mark stands for: tools/encodings.json. Premises are supplied: the dashed frame.'))
     nodes.append(top)
     js = dict(asset=dict(version='2.0', generator='obelisk visual atlas, tools/models.py'), scene=0, scenes=[dict(name=spec['title'], nodes=[len(nodes) - 1])], nodes=nodes, meshes=meshes, materials=mats, accessors=acc, bufferViews=views, buffers=[dict(byteLength=len(bin_))])
     j = json.dumps(js, separators=(',', ':')).encode()
@@ -394,7 +394,7 @@ def one(spec):
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    A = read_js('algebra.js')['exhibits']
+    A = {**read_js('algebra.js')['exhibits'], 'families': read_js('worlds.js')['solid']}
     want = sys.argv[1:] or list(A)
     with ProcessPoolExecutor(4) as ex:
         res = list(ex.map(one, [A[k] for k in want]))

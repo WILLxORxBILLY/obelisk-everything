@@ -39,6 +39,7 @@ Every world with up to six things, and where each of them ends.
 | `asks` | list, 5 entries | Five questions, with the number of worlds of which each is true |
 | `refs` | list, 6 entries | The works that the page names, each with its DOI |
 | `laws` | list, 4 entries | The four laws of acts that the reader can supply, what each says, and where the deep pass states it |
+| `solid` | map, 4 entries | The five families as solid parts in millimetres, for `tools/models.py` |
 
 ## `data/claims.js`
 
@@ -132,7 +133,7 @@ What each result of the deep pass costs: the premises that were supplied for it,
 |---|---|---|
 | `stones` | list, 10 entries | What the register gives, leaves open or only proposes: one entry for each row of the first table of the ledger, with its line |
 | `premises` | list, 29 entries | Every premise of the ledger with its words, its status, where the ledger says it is used, and its line. Then the premises that the texts name without a number, each with the sentence that names it. `state` says whether a result here needs it |
-| `results` | list, 18 entries | The results, fewest premises first: role, what it says, the premises it needs, the sentences that name them with their places, and the last line of each log of its checks |
+| `results` | list, 18 entries | The results, fewest premises first: role, what it says, the premises it needs, the sentences that name them with their places, the last line of each log of its checks, a small world in which one can see it, and what this atlas counted again |
 | `left` | list, 4 entries | Results that the ledger names and that are not drawn, with the reason |
 | `sayings` | map, 3 entries | Sentences that the page quotes, with their places |
 | `limits` | list, 4 entries | What the picture does not say |
@@ -260,10 +261,10 @@ The eight objects of the algebra, as geometry.
 
 ## `data/models.js`
 
-The CAD files of the eight objects.
+The CAD files of the eight objects, and of the five families of meanings.
 
 - **Made by:** `tools/models.py`
-- **From:** `data/algebra.js`
+- **From:** `data/algebra.js` and `data/worlds.js`
 - **On a page:** `window.ATLAS.models`
 
 | Field | Shape | Meaning |
@@ -276,6 +277,7 @@ The CAD files of the eight objects.
 | `charts` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
 | `lap` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
 | `apart` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
+| `families` | map, 5 entries | The five families of meanings. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
 
 ## `data/twins.js`
 

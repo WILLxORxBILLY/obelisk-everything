@@ -2,6 +2,10 @@
 
 Agent-written. Newest first.
 
+## 30. The five families as solid bodies
+- The five families in which the small worlds end are CAD files now: `models/families.glb`, `.step` and `.stl`. A ball stands at each place of the family, a ring at the silent place, and the lines of the cube hold them together. So one can print them: five pieces, closed, each about 50 millimetres high or less. The panel of [worlds.html](worlds.html) has the files and a path-traced picture.
+- **From a result to a world where one can see it.** In the [ledger](ledger.html) seven results lead to a small world that shows them. Four of them say which of their numbers this atlas counted again with its own program.
+
 ## 29. Four laws for the same worlds
 - **Choose the law of acts.** The register gives none, so the page of [all small worlds](worlds.html) now lets you supply one of four, as the deep pass wrote them down. Each pair once: it goes on for ever. All pairs in every round: it goes on for ever too, and the smallest world has equal shares from its first round. Each pair of meanings once: it ends, and of each meaning came the same number of things, in whatever order one acts. Only the first things: it ends after one round.
 - So one sees with one click that the same world does other things under another law. Whether it goes on, and how much there is of each, is decided by what is supplied.

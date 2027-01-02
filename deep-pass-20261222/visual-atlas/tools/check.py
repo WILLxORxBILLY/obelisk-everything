@@ -834,6 +834,17 @@ def ledger_checks():
     ok('ledger: each row of the chain in STATE.md is there, as a result or as the premise that it names', len(chain) == len(N['chain']) >= 10 and all(c.startswith(w) and l and set(l) <= ids for c, (w, l) in zip(chain, N['chain'])), '%d rows' % len(chain))
     logs = [[c, read(os.path.join(DEEP, 'tools', c + '.log')).rstrip().splitlines()[-1][:400]] for r in X['results'] for c, _ in r['check']]
     ok('ledger: the last line of every log of the deep pass is the one shown, and says PASS', logs == [c for r in X['results'] for c in r['check']] and all('PASS' in l and 'FAIL' not in l for _, l in logs), '%d logs' % len(logs))
+    X28 = read_js('worlds.js')
+    ids_, asks_, laws_ = {'%d-%d' % (w[0], w[1]) for w in X28['worlds']}, {a['id'] for a in X28['asks']}, {l['id'] for l in X28['laws']}
+    link = lambda h: dict(x.split('=') for x in h.split('&'))
+    to = [link(r['world'][0]) for r in X['results'] if r['world']]
+    ok('ledger: each link to a small world names a world, a law and a question that exist', len(to) >= 6 and all(l['w'] in ids_ and l.get('ask', 'one') in asks_ and l.get('law', 'once') in laws_ for l in to), '%d links' % len(to))
+    num = {'%d-%d' % (w[0], w[1]): i + 1 for i, w in enumerate(X28['worlds'])}
+    again = {r['id']: [int(k) for k in re.findall(r'\b(\d+)\b', r['second'])] for r in X['results'] if r['second']}
+    whole_ = [w for w in X28['worlds'] if w[2] > 0 and (lambda q, go, seen: [seen.add(a) or go.extend(b for e in q if a in e for b in e if b not in seen) for a in go] and len(seen) == w[0])([e for k, e in enumerate(itertools.combinations(range(w[0]), 2)) if w[1] >> k & 1], [0], set())]
+    fix = [w[5] for w in X28['worlds']]
+    same('ledger: the numbers that this atlas counted again', again, {'only': [next(a['worlds'] for a in X28['asks'] if a['id'] == 'one'), len(fix)], 'repeat': [len(whole_)], 'equal': [len(fix)], 'fixed': [sum(k == 0 for k in fix), len(fix), sum(k > 1 for k in fix), sum(k == 1 for k in fix), sum(k == 1 for k in fix)]})
+    ok('ledger: the numbers of worlds that these links name are right', all(int(m) == num[l['w']] for r, l in ((r, link(r['world'][0])) for r in X['results'] if r['world']) for m in re.findall(r'World (\d+)', r['world'][1])))
     ok('ledger: the role of a result is countermodel for the one that says what is not forced, and derived for the others', [r['id'] for r in X['results'] if r['role'] != 'derived'] == ['static'] and X['results'][0]['role'] == 'countermodel')
     t = read(os.path.join(ATLAS, 'plates', 'ledger.svg'))
     want = sorted('%s/%s' % (r['id'], i) for r in X['results'] for i in r['needs'])
@@ -1049,11 +1060,12 @@ def algebra_checks():
     say()
     say('4d. CAD files and pictures of the exhibits')
     import hashlib
-    spec = {i: hashlib.sha256(json.dumps(x['groups'], sort_keys=True).encode()).hexdigest() for i, x in X.items()}
+    both = {**X, 'families': read_js('worlds.js')['solid']}
+    spec = {i: hashlib.sha256(json.dumps(x['groups'], sort_keys=True).encode()).hexdigest() for i, x in both.items()}
     M = {r['id']: r for r in jload(os.path.join(ATLAS, 'models', 'index.json'))}
     ok('the CAD files were made from the present geometry', {i: r['spec'] for i, r in M.items()} == spec)
-    pieces = dict(cover=1 + 14, cross=17 + 2 * 9, turns=8, band=2 + 2, ring=1, charts=153 + 4, lap=1 + 1 + 4 + 1, apart=1 + 24)     # the lap: the free chart, the tetrahedron with the ring, four beads in the faces, the middle with its coin. apart: the cube in the cube, and 24 coins
-    for i, x in X.items():
+    pieces = dict(cover=1 + 14, cross=17 + 2 * 9, turns=8, band=2 + 2, ring=1, charts=153 + 4, lap=1 + 1 + 4 + 1, apart=1 + 24, families=5)     # the lap: the free chart, the tetrahedron with the ring, four beads in the faces, the middle with its coin. apart: the cube in the cube, and 24 coins
+    for i, x in both.items():
         n, r = sum(len(q['data']) for q in x['groups']), M[i]
         b = open(os.path.join(ATLAS, 'models', i + '.glb'), 'rb').read()
         J = json.loads(b[20:20 + struct.unpack('<I', b[12:16])[0]])
@@ -1064,7 +1076,7 @@ def algebra_checks():
         ok('%s: parts in the geometry, in the GLB and in the STEP assembly' % i, b[:4] == b'glTF' and len(parts) == n == r['parts'] == r['step']['parts'] == len(re.findall(r'NEXT_ASSEMBLY_USAGE_OCCURRENCE', sp)) and all(q['extras']['meaning'] for q in parts), n)
         ok('%s: exact solids valid, mesh closed, in the expected number of pieces' % i, r['step']['valid'] and r['stl']['closed'] and r['stl']['pieces'] == pieces[i] and tri == r['stl']['triangles'] and os.path.getsize(st) == 84 + 50 * tri and r['mesh_vs_exact'] < .07, '%d pieces, %d triangles, volume within %.1f%% of exact' % (r['stl']['pieces'], tri, 100 * r['mesh_vs_exact']))
     ren = jload(os.path.join(ATLAS, 'stills', 'renders.json'))
-    ok('the path-traced pictures show the present geometry', set(ren) == {'algebra-light', 'algebra-dark'} and all(v == spec for v in ren.values()))
+    ok('the path-traced pictures show the present geometry', ren == {n + '-' + t: {i: h for i, h in spec.items() if (i in X) == (n == 'algebra')} for n in ('algebra', 'families') for t in ('light', 'dark')})
     t = read(os.path.join(ATLAS, 'plates', 'algebra.svg')) + read(os.path.join(ATLAS, 'plates', 'algebra-2.svg'))
     m = re.search(r'data-squares="(\d+)" data-white="(\d+)"', t)
     same('algebra.svg: the flat map of the charts in which every two contacts share a mark, all and white', [int(v) for v in m.groups()], [X['charts']['steps'][3], X['charts']['steps'][4]])
@@ -1998,7 +2010,7 @@ def ledger_page(p):
     costs = [len(r['needs']) for r in R if r['needs']]
     ok('ledger: the numbers in the first sentence', '%d of its %d main results stand on the register alone. The others stand on %d to %d premises' % (zero, len(R), min(costs), max(costs)) in q['sub'], q['sub'][:160])
     same('ledger: dashes under a ball are grey exactly for what stands on the register alone', q['grey'], [r['id'] for r in R if r['role'] == 'derived' and not r['needs']])
-    ok('ledger: no name of a result is cut by the edge, from either direction', all(v >= 4 for v in q['ends']), ', '.join('%.0f' % v for v in q['ends']) + ' pixels to the edge')
+    ok('ledger: no name of a result is cut by the edge, from either direction, also in a low and in a narrow picture', len(q['ends']) == 6 and all(v >= 4 for v in q['ends']), ', '.join('%.0f' % v for v in q['ends']) + ' pixels to the edge')
     same('ledger: the number at the end of each row and under each column', q['sums'], [[sum(i in r['needs'] for r in R) for i in used], [len(r['needs']) for r in R]])
     same('ledger: rows of the two tables', q['rows'], [len(R), len(X['premises'])])
     bad = [h for h in p['hover'] if h['want'] != h['got']]

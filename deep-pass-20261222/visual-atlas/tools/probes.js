@@ -244,7 +244,8 @@ window.PROBES = {
     for (const p of X.premises) { V.choose({ p: p.id }); const t = q('#drawer').textContent; out.premises.push([p.id, t.includes(flat(p.text)) && t.includes(p.at) && t.includes(flat(p.status || p.words)) && t.includes(p.name)]); }
     R.forEach((r, j) => { V.choose({ r: j }); const t = q('#drawer').textContent; out.results.push([r.id, r.quotes.every((c) => t.includes(flat(c.words)) && t.includes(c.at)) && r.check.every(([c, l]) => t.includes(l) && t.includes(c + '.log')) && t.includes(r.say), all('#drawer .needs button').length]); const g = q('#drawer .chip svg').innerHTML; if (r.role === 'derived' && g.includes('--ink-3') && !g.includes('--supplied')) out.grey.push(r.id); });
     V.choose(null);
-    out.ends = ['angle', 'front'].map((v) => { V.look(v, true); V.stage.settle(); return Math.min(...V.ends()); }); V.look('angle', true); V.stage.settle();
+    const pane = q('#stage'), ends = () => ['angle', 'front'].map((v) => { V.look(v, true); V.stage.settle(); return Math.min(...V.ends()); });
+    out.ends = ends(); for (const [w, h] of [[1180, 440], [390, 420]]) { pane.style.cssText = `position:absolute;flex:none;width:${w}px;height:${h}px`; V.stage.resize(); out.ends.push(...ends()); } pane.style.cssText = ''; V.stage.resize(); V.look('angle', true); V.stage.settle();
     out.sums = [all('.lg tbody td.s').map((e) => +e.textContent), all('.lg tfoot td').map((e) => +e.textContent)];
     q('#table').click(); out.rows = all('#twin table').map((t) => t.querySelectorAll('tbody tr').length); q('#table').click();
     return out;

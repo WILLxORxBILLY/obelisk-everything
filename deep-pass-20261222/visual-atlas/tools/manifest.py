@@ -66,7 +66,8 @@ def main():
     if '--check' in sys.argv:
         bad = [n for n, p, t in (('DATA.md', D, dictionary()), ('MANIFEST.tsv', M, manifest())) if not os.path.exists(p) or read(p) != t]
         sys.exit('not up to date: ' + ', '.join(bad) if bad else 0)
-    open(D, 'w', encoding='utf8').write(dictionary())
+    words = dictionary()                                      # first the words: if a field has none, the old file stays
+    open(D, 'w', encoding='utf8').write(words)
     t = manifest()
     open(M, 'w', encoding='utf8').write(t)
     print('dictionary: %d files; manifest: %d files, %.1f MB' % (len(os.listdir(os.path.join(ATLAS, 'data'))), t.count('\n') - 1, sum(int(l.split('\t')[1]) for l in t.splitlines()[1:]) / 1e6))

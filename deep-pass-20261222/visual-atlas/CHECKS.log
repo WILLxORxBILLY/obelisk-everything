@@ -1,5 +1,5 @@
 Obelisk visual atlas: checks. Agent-written log of tools/check.py.
-Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run at 2027-01-02 10:59 UTC (when the check ran; not part of the theory).
+Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run at 2027-01-02 11:15 UTC (when the check ran; not part of the theory).
 
 1. Data modules against their sources
   pass the source files still have the checksums the atlas was built from: 12 files
@@ -173,6 +173,8 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass lap: exact solids valid, mesh closed, in the expected number of pieces: 7 pieces, 17816 triangles, volume within 6.5% of exact
   pass apart: parts in the geometry, in the GLB and in the STEP assembly: 124
   pass apart: exact solids valid, mesh closed, in the expected number of pieces: 25 pieces, 19712 triangles, volume within 3.3% of exact
+  pass families: parts in the geometry, in the GLB and in the STEP assembly: 203
+  pass families: exact solids valid, mesh closed, in the expected number of pieces: 5 pieces, 105078 triangles, volume within 4.2% of exact
   pass the path-traced pictures show the present geometry
   pass algebra.svg: the flat map of the charts in which every two contacts share a mark, all and white: [729, 153]
   pass algebra.svg: the five ways to hold the two acts of the real lap, and the fifteen operators: [[15, 12, 9, 0, 15], 15]
@@ -261,6 +263,9 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass ledger: which premises are used, not needed here, or withdrawn: {'W': 'used', 'I': 'used', 'P1': 'used', 'P2': 'used', 'S0': 'used', 'S1': 'used', 'S2': 'used', 'S3': 'used', 'S4': 'used', 'S5': 'used', 'S6': 'used', 'S7': 'idle', 'S8': 'idle', 'S9': 'idle', 'S10': 'withdrawn', 'S11': 'idle', 'S12': 'used', 'S13': 'used', 'S14': 'used', 'S15': 'used', 'S16': 'used', 'S17': 'used', 'S18': 'used', 'T': 'used', 'D': 'used', 'B': 'used', 'C': 'used', 'L': 'used', 'M': 'used'}
   pass ledger: each row of the chain in STATE.md is there, as a result or as the premise that it names: 10 rows
   pass ledger: the last line of every log of the deep pass is the one shown, and says PASS: 24 logs
+  pass ledger: each link to a small world names a world, a law and a question that exist: 7 links
+  pass ledger: the numbers that this atlas counted again: {'only': [5, 202], 'repeat': [126], 'equal': [202], 'fixed': [63, 202, 73, 66, 66]}
+  pass ledger: the numbers of worlds that these links name are right
   pass ledger: the role of a result is countermodel for the one that says what is not forced, and derived for the others
   pass ledger.svg: cages in the towers, cages in the grid, results, stones, entries below, and how many results each premise carries: [['all/P1', 'all/P2', 'all/S0', 'all/S1', 'all/W', 'enlist/I', 'enlist/P1', 'enlist/P2', 'enlist/W', 'equal/I', 'equal/P2', 'equal/S0', 'equal/S1', 'equal/S2', 'equal/S3', 'equal/S4', 'equal/S5', 'equal/W', 'fixed/I', 'fixed/P1', 'fixed/P2', 'fixed/S13', 'fixed/S14', 'fixed/S16', 'fixed/W', 'loop/C', 'loop/I', 'loop/P1', 'loop/P2', 'loop/S0', 'loop/S1', 'loop/S2', 'loop/S4', 'loop/S5', 'loop/W', 'machine/I', 'machine/S0', 'machine/S15', 'machine/S18', 'machine/S2', 'machine/S3', 'machine/S5', 'machine/W', 'never/I', 'never/L', 'never/P2', 'never/S0', 'never/S1', 'never/S2', 'never/S3', 'never/S4', 'never/S5', 'never/W', 'only/I', 'only/P1', 'only/P2', 'only/S12', 'only/W', 'reads/S0', 'reads/S1', 'repeat/B', 'repeat/D', 'repeat/P1', 'repeat/S0', 'repeat/S12', 'repeat/S2', 'repeat/W', 'rigid/M', 'speed/I', 'speed/P2', 'speed/S0', 'speed/S1', 'speed/S2', 'speed/S3', 'speed/S4', 'speed/S5', 'speed/S6', 'speed/W', 'step/I', 'step/P1', 'step/P2', 'step/S0', 'step/W', 'third/I', 'third/S0', 'third/S15', 'third/S17', 'third/S18', 'third/S2', 'third/S3', 'third/S5', 'third/W', 'tie/I', 'tie/S12', 'tie/T', 'tie/W'], ['all/P1', 'all/P2', 'all/S0', 'all/S1', 'all/W', 'enlist/I', 'enlist/P1', 'enlist/P2', 'enlist/W', 'equal/I', 'equal/P2', 'equal/S0', 'equal/S1', 'equal/S2', 'equal/S3', 'equal/S4', 'equal/S5', 'equal/W', 'fixed/I', 'fixed/P1', 'fixed/P2', 'fixed/S13', 'fixed/S14', 'fixed/S16', 'fixed/W', 'loop/C', 'loop/I', 'loop/P1', 'loop/P2', 'loop/S0', 'loop/S1', 'loop/S2', 'loop/S4', 'loop/S5', 'loop/W', 'machine/I', 'machine/S0', 'machine/S15', 'machine/S18', 'machine/S2', 'machine/S3', 'machine/S5', 'machine/W', 'never/I', 'never/L', 'never/P2', 'never/S0', 'never/S1', 'never/S2', 'never/S3', 'never/S4', 'never/S5', 'never/W', 'only/I', 'only/P1', 'only/P2', 'only/S12', 'only/W', 'reads/S0', 'reads/S1', 'repeat/B', 'repeat/D', 'repeat/P1', 'repeat/S0', 'repeat/S12', 'repeat/S2', 'repeat/W', 'rigid/M', 'speed/I', 'speed/P2', 'speed/S0', 'speed/S1', 'speed/S2', 'speed/S3', 'speed/S4', 'speed/S5', 'speed/S6', 'speed/W', 'step/I', 'step/P1', 'step/P2', 'step/S0', 'step/W', 'third/I', 'third/S0', 'third/S15', 'third/S17', 'third/S18', 'third/S2', 'third/S3', 'third/S5', 'third/W', 'tie/I', 'tie/S12', 'tie/T', 'tie/W'], ['static', 'space', 'algebra', 'rigid', 'reads', 'enlist', 'tie', 'all', 'step', 'only', 'fixed', 'repeat', 'machine', 'third', 'equal', 'loop', 'never', 'speed'], 10, ['static', 'space', 'algebra', 'rigid', 'reads', 'enlist', 'tie', 'all', 'step', 'only', 'fixed', 'repeat', 'machine', 'third', 'equal', 'loop', 'never', 'speed'], ['W/13', 'I/11', 'P1/7', 'P2/9', 'S0/10', 'S1/6', 'S2/7', 'S3/5', 'S4/4', 'S5/6', 'S6/1', 'S12/3', 'S13/1', 'S14/1', 'S15/2', 'S16/1', 'S17/1', 'S18/2', 'T/1', 'D/1', 'B/1', 'C/1', 'L/1', 'M/1']]
 
@@ -405,7 +410,7 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
 
 4l. The data dictionary and the manifest
   pass DATA.md has words for every data file and every field, and its numbers are those of the files: 24 files
-  pass MANIFEST.tsv: every file of the atlas with its size and its sha256, as it stands now: 249 files, 51.1 MB
+  pass MANIFEST.tsv: every file of the atlas with its size and its sha256, as it stands now: 254 files, 56.7 MB
 
 5. Pages, opened from file:// in Chromium with the network off
   pass reading path: the steps of tools/tour.json are on the pages: [('index.html', '', 'A very small start', 'There is a collection of things, and one relation between them: other. Nothing is other to itself. If one thing is other to a second, the second is other to the first. What follows from that alone?'), ('worlds.html', 'w=2-1', 'Nothing happens by itself', 'Here is the smallest world: two things that are other. Nothing happens, for no rule says that it must. But you may act. Choose the two balls, and a third thing comes. Its meaning is the sum of the two. Then try a larger world on the right, and let it run in rounds.'), ('twins.html', 'O1', 'Four questions, and worlds that differ', 'Does a next act happen? Is it the same source? Can a sign be read? How much of each? For each question, two worlds keep the same rules and show the same face, and behind it they differ. Here are the two for the first question. Turn them.'), ('claims.html', 'n=Q', 'The verdict', 'So the primitives force none of the four. This graph carries the verdict: {claims} claims, and under each one what it rests on. The dashed amber boxes at the bottom are premises that someone supplied.'), ('algebra.html', 'e=cover', 'What the marks cannot show', 'Four marks, and acts that swap two of them. If someone supplies a sign for each act, every position is there twice, once with each sign. The marks look the same in both. So the marks alone cannot tell them apart.'), ('algebra.html', 'e=lap', 'A real lap', 'From 7 to 39, 103, 71, and home again. The marks are as before. Has a sign changed? That depends on what holds the two acts, and the marks do not say. Try the five cases, and watch the coin in the middle.'), ('shares.html', 'single', 'How much of each', 'Each act makes a new thing, so each kind has a share of all things. Here one act is done at a time, and someone chooses the order. Then the shares can go wherever one likes. So the rules alone fix no measure. Ask for shares of your own.'), ('ledger.html', '', 'What each result costs', 'So whoever wants an answer must add something. Here stands each result on the premises that were put in for it, one hollow cage for each. {alone} of {results} lie on the ground. Refuse a premise, and see which results fall.'), ('join.html', '', 'Can one contract supply all four?', 'Each answer needs something supplied. These are the {trials} trials on record to supply more than one at once. A whole strand: it fits. A broken one: it does not as it stands. The middle is empty, for nobody has joined all four.'), ('papers.html', 'box', 'A side question with an exact answer', 'When do three parties share something that no pair explains? For free fermions this atlas has a proof. In the smallest case it says: of all ellipsoids that touch the six sides of a cube, the ball is the largest. Lean has checked its main steps. No human expert has reviewed it yet.'), ('lanes.html', '', 'Who had read whom', 'Behind these pages lie {lanes} lanes of work by AI sessions. Each had others in its past before it wrote. So when they agree, that is no independent support. Choose a commit, and see what lay in its past.'), ('corrections.html', '', 'What was wrong, and what was changed', '{audits} audits found {findings} faults and remarks. Each document stands here with all its editions, one layer each. Open a dark plate, and the old words stand beside the new ones. This is the end of the path, and the rest of the atlas is one click away.')]
@@ -423,46 +428,46 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass reading path, step 12: What was wrong, and what was changed: {'shows': 'What was corrected', 'next': 'index.html', 'wide': 0, 'high': 171, 'stage': [456], 'log': []}
   pass reading path: no step is longer than 330 letters: 281
   pass records: a place that a record card names really shows that record: 21 links followed, in 7 views
-  pass index.html: no error, no warning, no network request: ready in 1.0 s with software rendering
+  pass index.html: no error, no warning, no network request: ready in 0.9 s with software rendering
   pass index.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass index.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass results.html: no error, no warning, no network request: ready in 1.8 s with software rendering
+  pass results.html: no error, no warning, no network request: ready in 1.9 s with software rendering
   pass results.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass results.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass gaussian.html: no error, no warning, no network request: ready in 4.3 s with software rendering
+  pass gaussian.html: no error, no warning, no network request: ready in 11.0 s with software rendering
   pass gaussian.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass gaussian.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass papers.html: no error, no warning, no network request: ready in 1.8 s with software rendering
+  pass papers.html: no error, no warning, no network request: ready in 1.4 s with software rendering
   pass papers.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass papers.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass worlds.html: no error, no warning, no network request: ready in 4.4 s with software rendering
+  pass worlds.html: no error, no warning, no network request: ready in 3.8 s with software rendering
   pass worlds.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [400], 'tab': True}
   pass worlds.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass claims.html: no error, no warning, no network request: ready in 1.5 s with software rendering
+  pass claims.html: no error, no warning, no network request: ready in 0.9 s with software rendering
   pass claims.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass claims.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass ledger.html: no error, no warning, no network request: ready in 6.2 s with software rendering
+  pass ledger.html: no error, no warning, no network request: ready in 8.0 s with software rendering
   pass ledger.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass ledger.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass twins.html: no error, no warning, no network request: ready in 6.3 s with software rendering
+  pass twins.html: no error, no warning, no network request: ready in 6.5 s with software rendering
   pass twins.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass twins.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass shares.html: no error, no warning, no network request: ready in 6.0 s with software rendering
+  pass shares.html: no error, no warning, no network request: ready in 5.8 s with software rendering
   pass shares.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass shares.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass join.html: no error, no warning, no network request: ready in 4.3 s with software rendering
+  pass join.html: no error, no warning, no network request: ready in 6.8 s with software rendering
   pass join.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass join.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass lanes.html: no error, no warning, no network request: ready in 8.1 s with software rendering
+  pass lanes.html: no error, no warning, no network request: ready in 7.7 s with software rendering
   pass lanes.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass lanes.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass islands.html: no error, no warning, no network request: ready in 5.4 s with software rendering
+  pass islands.html: no error, no warning, no network request: ready in 5.8 s with software rendering
   pass islands.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass islands.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass corrections.html: no error, no warning, no network request: ready in 6.4 s with software rendering
+  pass corrections.html: no error, no warning, no network request: ready in 8.1 s with software rendering
   pass corrections.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass corrections.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass algebra.html: no error, no warning, no network request: ready in 5.7 s with software rendering
+  pass algebra.html: no error, no warning, no network request: ready in 5.6 s with software rendering
   pass algebra.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass algebra.html: nothing wider than the window, every control named: overflow 0, unnamed 0
   pass home: obligations shown: 4
@@ -507,14 +512,14 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass claims.html, dark: every coloured pixel has the hue of a role (select('P1-cover')): 5913 coloured pixels, 0 of another hue 
   pass claims.html, dark: every coloured pixel has the hue of a role ((select(null),setMode('3d'))): 27601 coloured pixels, 7 of another hue [['#3d5f49', 2], ['#3a8d7e', 2]]
   pass claims.html, dark: every coloured pixel has the hue of a role (setMode('2d')): 15801 coloured pixels, 0 of another hue 
-  pass ledger.html, light: every coloured pixel has the hue of a role ((choose(null),grantOnly(USED))): 28467 coloured pixels, 0 of another hue 
-  pass ledger.html, light: every coloured pixel has the hue of a role (choose({p:'S4'})): 12929 coloured pixels, 0 of another hue 
-  pass ledger.html, light: every coloured pixel has the hue of a role ((choose(null),grantOnly([]))): 12307 coloured pixels, 0 of another hue 
-  pass ledger.html, light: every coloured pixel has the hue of a role ((grantOnly(USED),look('front'))): 28467 coloured pixels, 0 of another hue 
-  pass ledger.html, dark: every coloured pixel has the hue of a role ((choose(null),grantOnly(USED))): 28623 coloured pixels, 0 of another hue 
-  pass ledger.html, dark: every coloured pixel has the hue of a role (choose({p:'S4'})): 17978 coloured pixels, 0 of another hue 
-  pass ledger.html, dark: every coloured pixel has the hue of a role ((choose(null),grantOnly([]))): 15869 coloured pixels, 0 of another hue 
-  pass ledger.html, dark: every coloured pixel has the hue of a role ((grantOnly(USED),look('front'))): 28623 coloured pixels, 0 of another hue 
+  pass ledger.html, light: every coloured pixel has the hue of a role ((choose(null),grantOnly(USED))): 28278 coloured pixels, 0 of another hue 
+  pass ledger.html, light: every coloured pixel has the hue of a role (choose({p:'S4'})): 13016 coloured pixels, 0 of another hue 
+  pass ledger.html, light: every coloured pixel has the hue of a role ((choose(null),grantOnly([]))): 12297 coloured pixels, 0 of another hue 
+  pass ledger.html, light: every coloured pixel has the hue of a role ((grantOnly(USED),look('front'))): 28278 coloured pixels, 0 of another hue 
+  pass ledger.html, dark: every coloured pixel has the hue of a role ((choose(null),grantOnly(USED))): 28421 coloured pixels, 0 of another hue 
+  pass ledger.html, dark: every coloured pixel has the hue of a role (choose({p:'S4'})): 17970 coloured pixels, 0 of another hue 
+  pass ledger.html, dark: every coloured pixel has the hue of a role ((choose(null),grantOnly([]))): 15576 coloured pixels, 0 of another hue 
+  pass ledger.html, dark: every coloured pixel has the hue of a role ((grantOnly(USED),look('front'))): 28421 coloured pixels, 0 of another hue 
   pass twins.html, light: every coloured pixel has the hue of a role (select('O1')): 4387 coloured pixels, 0 of another hue 
   pass twins.html, light: every coloured pixel has the hue of a role (select('O2')): 5361 coloured pixels, 0 of another hue 
   pass twins.html, light: every coloured pixel has the hue of a role (select('O3')): 5438 coloured pixels, 0 of another hue 
@@ -652,7 +657,7 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass ledger: every result opens its sentences with their places, its premises and its logs: [['static', True, 0], ['space', True, 0], ['algebra', True, 0], ['rigid', True, 1], ['reads', True, 2], ['enlist', True, 4], ['tie', True, 4], ['all', True, 5], ['step', True, 5], ['only', True, 5], ['fixed', True, 7], ['repeat', True, 7], ['machine', True, 8], ['third', True, 9], ['equal', True, 9], ['loop', True, 10], ['never', True, 10], ['speed', True, 10]]
   pass ledger: the numbers in the first sentence: The deep pass keeps a ledger of every premise that it uses. 3 of its 18 main results stand on the register alone. The others stand on 1 to 10 premises that were
   pass ledger: dashes under a ball are grey exactly for what stands on the register alone: ['space', 'algebra']
-  pass ledger: no name of a result is cut by the edge, from either direction: 128, 157 pixels to the edge
+  pass ledger: no name of a result is cut by the edge, from either direction, also in a low and in a narrow picture: 139, 167, 7, 24, 48, 62 pixels to the edge
   pass ledger: the number at the end of each row and under each column: [[13, 11, 7, 9, 10, 6, 7, 5, 4, 6, 1, 3, 1, 1, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1], [0, 0, 0, 1, 2, 4, 4, 5, 5, 5, 7, 7, 8, 9, 9, 10, 10, 10]]
   pass ledger: rows of the two tables: [18, 29]
   pass ledger: pointing at a glyph, a cage or a stone finds it: 32 of 32
@@ -795,7 +800,7 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass no e-mail address, home path, scratch path, machine name or key in any text file: 181 files
   pass no record quotes the protected lines of founder-message-locators.jsonl
   pass nothing outside visual-atlas is changed
-  pass no file over 50 MB: atlas total 52.5 MB in 267 files
+  pass no file over 50 MB: atlas total 58.2 MB in 272 files
 
 7. Would these checks notice damage? One fault planted at a time in a copy of the data (tools/selftest.py)
   pass an undamaged copy: passes
@@ -832,7 +837,7 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   caught a record card forgets a place: FAIL records: cards whose places differ from what the reviewed texts cite: page or data has ['R44-21'], source
   caught a trial that does not fit is shown as one that does: FAIL join: the trials, the analogies and the general facts are those of tools/join_notes.json: 40, 17, 4
   caught a trial stands at other obligations without a reason: FAIL join: the trials, the analogies and the general facts are those of tools/join_notes.json: 40, 17, 4
-  caught a small world is left out: FAIL worlds: how many there are with two, three, four, five and six things, by the formula of Burnside: page o
+  caught a small world is left out: FAIL ledger: the numbers that this atlas counted again: page or data has {'only': [5, 202], 'fixed': [63, 202,
   caught a thing of a small world is put at another place: FAIL worlds: the places of the things have the comparisons of the table, and only what is other to nothing is 
   caught a world whose shares swing is said to even out: FAIL worlds: what the shares do, from the exact numbers of rounds nine and thirteen: page or data has [0], sou
   caught a world is said to even out if all pairs act in every round, and it swings: FAIL worlds: what they do if all pairs act in every round, from the same rounds: page or data has [2], source 
@@ -887,4 +892,4 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   caught a claim vanishes from the print plate: FAIL claims.svg: claims drawn: page or data has 92, source has 93
   pass every planted fault is caught: PASS self-test: 86 planted faults, 86 caught
 
-PASS 747 checks, 0 failed
+PASS 752 checks, 0 failed

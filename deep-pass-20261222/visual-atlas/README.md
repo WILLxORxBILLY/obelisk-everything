@@ -36,7 +36,7 @@ Billy, 1 January 2027: "ALL COLORS AND REPRESENTATIONS MUST HAVE MATHEMATICAL OR
 | `islands.html` | Which quotes are alike. All quotes of all readers as a landscape of columns. Raise the level, and groups stay that say nearly the same. Open one and see who had read whom |
 | `corrections.html` | What was corrected. Every document of the deep pass through all its editions, as a block. Open a passage to see its old and its new words, and the finding of the audit that asked for the change |
 | `algebra.html` | Eight objects you can work by hand: the cover, the sixteen ways two contacts can meet, the quarter turns, the half twist, the odd ring, all 15,625 sign charts on four marks, the real lap 7, 39, 103, 71, and the cube of contacts that share no mark |
-| `models/` | The same eight objects as GLB, STEP and STL |
+| `models/` | The same eight objects as GLB, STEP and STL, and the five families of meanings in the cube of places |
 | `plates/` | Print sheets as SVG and PDF, with a key and a title block |
 
 More views are planned in `ROADMAP.md`. Changes are in `CHANGELOG.md`.

@@ -11,8 +11,8 @@
 .work { flex: 1 1 0; min-width: 0; display: flex; min-height: 0; }
 .play { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
 .play .pane { flex: 1 1 0; min-height: 0; }
-.run { flex: none; display: grid; grid-template-columns: 92px minmax(0, 1fr) minmax(250px, 40%); gap: 14px 18px; background: var(--surface); border-top: 1px solid var(--line); padding: 12px 18px 13px; align-items: start; }
-.run .laws { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 11px; } .run .lw { font-size: 13px; color: var(--ink-2); } .run .seg button { font-size: 12.8px; padding: 5px 10px; }
+.run { flex: none; display: grid; grid-template-columns: 92px minmax(0, 1fr) minmax(230px, 40%); gap: 14px 18px; background: var(--surface); border-top: 1px solid var(--line); padding: 12px 18px 13px; align-items: start; }
+.run .laws { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 11px; } .run .lw { font-size: 13px; color: var(--ink-2); } .run .seg { flex-wrap: wrap; max-width: 100%; } .run .seg button { font-size: 12.8px; padding: 0 10px; white-space: nowrap; flex: 1 0 auto; }
 .run h2 { font-size: 15px; margin: 0 0 3px; } .run p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); } .run p b { color: var(--ink); font-weight: 620; }
 .run .btns { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
 .run .now { min-height: 39px; }
@@ -25,10 +25,12 @@
 .end h3 { font-size: 13.5px; margin: 0; } .end h3 span { font-weight: 400; color: var(--ink-2); margin-left: 5px; } .end .pic { grid-row: span 2; display: grid; place-items: center; min-height: 40px; border: 0; background: none; padding: 0; }
 .tiles { display: flex; flex-wrap: wrap; gap: 1px; }
 .tiles button { width: 27px; height: 27px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 5px; line-height: 0; } .tiles button:hover { background: var(--surface-2); } .tiles button[aria-pressed='true'] { background: var(--surface-2); box-shadow: 0 0 0 2px var(--ink); position: relative; } .tiles button.dim { opacity: 0.16; }
+img.dk { display: none; } :root[data-theme='dark'] img.dk { display: block; } :root[data-theme='dark'] img.lt { display: none; } #drawer img + .dl, #drawer img + img + .dl { margin-top: 9px; }
+.dl { display: grid; gap: 6px; } .dl a { display: flex; justify-content: space-between; gap: 10px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; font-size: 13px; } .dl a:hover { background: var(--surface-2); } .dl a span { color: var(--ink-2); } .dl + .note { margin-top: 8px; }
 .lead2 { font-size: 14px; line-height: 1.52; } .lead2 + .lead2 { margin-top: 9px; }
 #drawer .src { margin: 2px 0 9px; } ul.free { margin: 0; padding-left: 17px; font-size: 13px; color: var(--ink-2); display: grid; gap: 5px; }
 @media (max-width: 1500px) { .main.open .all { display: none; } }
-@media (max-width: 980px) { .work { flex-direction: column; overflow: auto; } .play { flex: none; } .play .pane { flex: 0 0 400px; } .run { grid-template-columns: 78px 1fr; } .run > div:nth-child(n+4) { grid-column: 1 / -1 !important; } .run .seg { flex-wrap: wrap; } .all { flex: none; border-left: 0; border-top: 1px solid var(--line); overflow: visible; } .main.open .all { display: block; } .tiles button { width: 32px; height: 32px; } }
+@media (max-width: 980px) { .work { flex-direction: column; overflow: auto; } .play { flex: none; } .play .pane { flex: 0 0 400px; } .run { grid-template-columns: 78px 1fr; } .run > div:nth-child(n+4) { grid-column: 1 / -1 !important; } .all { flex: none; border-left: 0; border-top: 1px solid var(--line); overflow: visible; } .main.open .all { display: block; } .tiles button { width: 32px; height: 32px; } }
 </style>
 </head>
 <body>
@@ -59,6 +61,7 @@
 <script src="data/encodings.js"></script>
 <script src="data/meta.js"></script>
 <script src="data/worlds.js"></script>
+<script src="data/models.js"></script>
 <script src="assets/katex.js"></script>
 <script src="assets/font-msdf.js"></script>
 <script src="assets/kit.js"></script>
