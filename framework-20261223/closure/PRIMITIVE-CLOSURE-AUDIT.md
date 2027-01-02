@@ -1799,5 +1799,40 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   register: as an act it is not made; as a reading each answer is a pair no act makes, and adding them is the square of the signed
   sum. What is put in is that an opposite pair counts minus one." `RuleOfSums.lean` compiles with axioms as logged and no `sorryAx`;
   `RuleOfSumsScan.py` reruns to its log; `91m_rule_of_sums.obl`, 6 judgments, all satisfied, each refused when turned round alone;
-  `rule-of-sums/replay.sh --visual` all PASS, the plate and data rebuilt byte for byte and the page checked in the browser.
+  `rule-of-sums/replay.sh --visual` all PASS, the plate and data rebuilt byte for byte and the page checked in the browser. Verdict, in
+  Maldacena's words: not as an act, yes as a reading, and "what stays put in is exactly that an opposite pair counts −1"
+  (`pair_is_unmade`, `pairs_square`, `pair_reading`, `square_needs_minus`, `counts_alike`).
+- *Prior art for keeping an i (checked here in the source).* The algorithm session's ledger (branch
+  `claude/obelisk-algorithm-walkthrough`, `6bf8554b3`, 05:20 UTC Jan 2, `algorithm-20261223/joint-closure/LEDGER.md`): M17 (line
+  233), "An odd silent charge is a native imaginary unit ... A radical grade r with q(r) = 1 has a lift that squares to −1 and
+  commutes with every lift"; M18 (line 234), "In J8, for every signed structure and every odd grade h ..., the grades silent to h form
+  a sub-chart with radical {h}. There g_h is a native i". So run 97's `keep_one` and the Finster session's `beside_kept` were found
+  there first, on its chart; Ellis accepts and will name them, and keeps as new `sure_has_one` (to be mended), `nobody_can_tell`,
+  `own_three_cells` and the i of the place as the judge's own thing. Ellis's mended sentence: "Whoever is sure of a made thing has an
+  i. Whoever is sure only of an agreement can take one of the two that agree" (via run 94's `as_if_answered`).
+- *Step 458 (Pusey, staged, not pushed) and its attacks.* Pusey: for finitely many cells, rounds of acts come as near as one likes to
+  every change of quantum mechanics if one start thing is there twice (`never_back`, `alike_stays`, `closed`; density used on paper);
+  the number of made things gives the kind (N(N−1)/2 real, N² − 1 with an i, N(N+1)/2 by fours: 36, 63, 120, 496, 1023); least world
+  for two cells, five each two other with one doubled (`s458_one_doubled.obl`, 5 judgments); odds on E7, 600 worlds, no difference
+  from complex quantum mechanics. **Ellis:** "an i for nature's kind" need not be put in, since whatever the world's kind a keeper
+  sees the kind with an i on one cell less (36 → 15, 63 → 15, 120 → 63, 496 → 255, 1023 → 255): "nature's kind is the kind that a
+  keeper sees", booked with Pusey's wider count. **The algorithm session** (its answer, sent with Billy's approval there): the credit
+  to M14 to M17 holds only with four conditions: a supplied coherent two-sector control (native acts alone give a finite, classically
+  simulable group, M1 to M4); closures SO or USp by the Arf invariant, so all unitaries only encoded, on a sector of an odd silent
+  charge, or with a supplied phase; the i conditional (M18: only in 128 structures); and cost separate (M12, O(log(1/ε)^1.45)). Two
+  alike things can give the sector label, not the coherent mix nor the one-sector contacts, both essential. **Lincoln:** which change
+  happens is a program whose length grows as a power of log(1/ε) (Solovay–Kitaev; density as in Lloyd 1995).
+- *Pusey's "let all act, so each round is 1 + A" and its attacks.* **Ellis:** A = iH, and a round scales the part of energy e by
+  √(1 + e²), so it is a turn only if A squares to a number, only if each two start things are other; in E6 (energies ±0.701, ±1.414,
+  ±2.215, ±4.075) 20 rounds leave the top energy alone, ratio 2e-11, "a world that forgets all but its greatest energy"; the way out,
+  a thing left alone n times per act, gives 1 + A/n and exp(tA), a turn for every A, at the price of one number n [numbers checked
+  here with my own program: energies, 1.9e-11, and gain factors 0.20 at n = 100 and 0.85 at n = 1000 for t = 20]. **Lincoln:** under
+  P2 n = 1 is forced (`only_two_laws`), so under the settled reading quantum change from the register alone fails except when each two
+  start things are other; n must exceed (e_max² − e_min²)T/(2δ) for the time T watched, so 1 + A/n is a turn only in the limit; and
+  which beat acts is a name or an n-sided coin (round 57).
+- *Step 462 (Pusey, staged, not pushed):* a reason for 288's supplied item. If a pair counts only by what comparing tells (p fact, m
+  opposite, n name) and an answer that is a fact is always found so, then m = −p (`SureIsSure.minus_one`), n = 0 (`name_nothing`),
+  for every list of ways where t is sure (`sure_stays`); of 81 rules on 561 lists only m = −1, n = 0 passes. Pusey's own press: "never"
+  as share 0 uses "how often is a share".
+- *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
