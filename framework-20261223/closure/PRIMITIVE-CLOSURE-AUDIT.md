@@ -1232,6 +1232,9 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   piece) and 26b (the menu rule, `set_has_no_table`: with the bit on, a table exists exactly when silence is transitive on
   the rest; Kirby and Love), in `checks/SignBit.lean`; steps 26c to 26e, 100 and 104; Turok's `SignLaw.lean` and
   `joint-pauli`. What may be new is the round as four made things, inside the register, with no words.
+- *Pusey, steps 418 and 422 landed* (`d0b0882c7`, on Billy's yes; rechecked here: `EmptyPlace.lean` 5 and `KeptStart.lean`
+  4 theorems compile as logged, no `sorryAx`; `KeptScan.py` matches its log). The entries above marked "staged" for 418 and
+  422 now stand as landed.
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
 Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
