@@ -880,7 +880,11 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   under "all of it" siblings [y, x1] and [y, x2] meet and act on each other, so branches do not keep apart by themselves;
   a rule that siblings do not act reads how a thing was made, which decision 4 shuts out. So way two would cost decision 4
   where siblings meet, and way three a name or a coin; where siblings never meet, way two is free. Next for Pusey, after
-  Lincoln's view: can the law itself keep siblings from meeting?
+  Lincoln's view: can the law itself keep siblings from meeting? *Lincoln's view:* direct siblings [y, x1] and [y, x2] are other
+  exactly when x1 and x2 are (`Fork.not_claw_shows`), so they keep apart by meaning alone when the partners are silent, as
+  on the square net of places, and meet in a start of links; but one step later [[y, x1], x2] and [[y, x2], x1] both mean
+  y + x1 + x2, so the branches rejoin in meaning, and only a law that looks at the company (against P2) could stop that. So
+  way two needs the pulls to keep to their links, not the branches to keep apart.
 - *Open:* why four directions (run 89 squeezed it for a start of links; run 90 shows our start is not one, so four is the
   least number in which lengths tell something of their own, not forced; step 378: 10 = 10 marks four and does not force
   it); what a mass is (step 374, landed); the strength, as above; what makes the first pair silent (Ellis, next).
