@@ -1,0 +1,1066 @@
+{
+  "dictionary": {
+    "absent_claim_words": [
+      "cleavage",
+      "babble",
+      "cone",
+      "cylinder",
+      "fusion",
+      "geometry",
+      "expression"
+    ],
+    "invariants": [
+      "exact_arithmetic_only (F_2, Z, reduced Q, Q(i), Z_4, Z_9; zero floats)",
+      "no_idle_state (2-end line requires p != q and l2 = -l1 != 0, sq > 0)",
+      "metric_free_ports (zero Euclidean inner product, transpose, or norm)",
+      "confluent_word_reduction (i^p X^x Z^z normal form)",
+      "canonical_least_witnesses (all collisions/splits/decoders/quotients indexed by first appearance)",
+      "zero_classical_choice (100% computable Lean 4.36.0 ForceDictionary kernel)"
+    ],
+    "sha256": "6af882008bd06da608ddc9edfab709ff63df057b443816201c45699cb0991a53",
+    "tokens": [
+      "model",
+      "port",
+      "line",
+      "case",
+      "word",
+      "bit",
+      "read",
+      "compare",
+      "other",
+      "change",
+      "branch",
+      "turn",
+      "braid",
+      "produce",
+      "witness",
+      "compose",
+      "compile",
+      "enact",
+      "covers",
+      "force",
+      "switch",
+      "perp",
+      "cancel",
+      "derive",
+      "reuse",
+      "reversible",
+      "build",
+      "encode",
+      "decide",
+      "perp_inf",
+      "prove",
+      "refute"
+    ],
+    "word_count": 32
+  },
+  "independent": {
+    "bent_contraction_invariant": false,
+    "chart_cells": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "four_case_collision": [
+      2,
+      3
+    ],
+    "occurrence_collision": [
+      0,
+      1
+    ],
+    "paired_cell_collision": [
+      0,
+      1
+    ],
+    "ray_contraction_invariant": true,
+    "turn_order_ab_ba": [
+      3,
+      2
+    ],
+    "twin_collision": [
+      0,
+      1
+    ],
+    "witness_star": [
+      0,
+      0,
+      1
+    ],
+    "witness_triangle": [
+      8,
+      64,
+      0
+    ]
+  },
+  "inversions": 60,
+  "lean": {
+    "axioms": [
+      "'Obelisk.isCell_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Obelisk.lateralInterface_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Obelisk.isCell_iff_inCellDomain' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Obelisk.departure_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Obelisk.ThreeOrders.cell_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Obelisk.ThreeOrders.interface_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Obelisk.ScaleGauge.contraction_invariant_is_cone' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Obelisk.ScaleGauge.contraction_invariant_at_A' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Obelisk.ScaleGauge.cone_is_contraction_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ObeliskV6.Forms.SharedPort.shares_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ObeliskV6.Forms.SharedPort.shared_port_is_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "core_build": "PASS",
+    "dict_exact_32_unique_tokens": "no axioms",
+    "force_dictionary": "PASS 20 modules",
+    "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+  },
+  "native": {
+    "chart-from-coordinates.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "attained_classes": 8,
+            "decoder": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "formula": "other(other(other(bit(0), change(read(2), other(other(other(bit(1), read(5)), change(read(3), other(bit(0), other(bit(1), read(5))))), bit(0)))), change(read(1), other(other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(2), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0))))))), other(bit(0), change(read(2), other(other(other(bit(1), read(5)), change(read(3), other(bit(0), other(bit(1), read(5))))), bit(0))))))), change(read(0), other(other(bit(0), change(read(1), other(other(other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0))))))), change(read(2), other(bit(0), other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))))))))), bit(0)))), other(other(bit(0), change(read(2), other(other(other(bit(1), read(5)), change(read(3), other(bit(0), other(bit(1), read(5))))), bit(0)))), change(read(1), other(other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(2), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0))))))), other(bit(0), change(read(2), other(other(other(bit(1), read(5)), change(read(3), other(bit(0), other(bit(1), read(5))))), bit(0))))))))))",
+            "status": "derived",
+            "tree_change_cost": 25
+          },
+          "head": "derive",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "formula": "other(other(other(bit(0), change(read(2), other(other(other(other(bit(1), read(5)), change(read(4), other(bit(0), other(bit(1), read(5))))), change(read(3), other(bit(0), other(other(bit(1), read(5)), change(read(4), other(bit(0), other(bit(1), read(5)))))))), bit(0)))), change(read(1), other(other(other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0))))))), change(read(2), other(bit(0), other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))))))))), other(bit(0), change(read(2), other(other(other(other(bit(1), read(5)), change(read(4), other(bit(0), other(bit(1), read(5))))), change(read(3), other(bit(0), other(other(bit(1), read(5)), change(read(4), other(bit(0), other(bit(1), read(5)))))))), bit(0))))))), change(read(0), other(bit(0), other(other(bit(0), change(read(2), other(other(other(other(bit(1), read(5)), change(read(4), other(bit(0), other(bit(1), read(5))))), change(read(3), other(bit(0), other(other(bit(1), read(5)), change(read(4), other(bit(0), other(bit(1), read(5)))))))), bit(0)))), change(read(1), other(other(other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0))))))), change(read(2), other(bit(0), other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))))))))), other(bit(0), change(read(2), other(other(other(other(bit(1), read(5)), change(read(4), other(bit(0), other(bit(1), read(5))))), change(read(3), other(bit(0), other(other(bit(1), read(5)), change(read(4), other(bit(0), other(bit(1), read(5)))))))), bit(0))))))))))",
+            "status": "derived",
+            "tree_change_cost": 33
+          },
+          "head": "derive",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "formula": "other(other(other(other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0))))))), change(read(2), other(bit(0), other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))))))))), change(read(1), other(other(other(bit(0), change(read(3), other(other(other(bit(1), read(5)), change(read(4), other(bit(0), other(bit(1), read(5))))), bit(0)))), change(read(2), other(bit(0), other(bit(0), change(read(3), other(other(other(bit(1), read(5)), change(read(4), other(bit(0), other(bit(1), read(5))))), bit(0))))))), other(other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0))))))), change(read(2), other(bit(0), other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0))))))))))))), change(read(0), other(bit(0), other(other(other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0))))))), change(read(2), other(bit(0), other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))))))))), change(read(1), other(other(other(bit(0), change(read(3), other(other(other(bit(1), read(5)), change(read(4), other(bit(0), other(bit(1), read(5))))), bit(0)))), change(read(2), other(bit(0), other(bit(0), change(read(3), other(other(other(bit(1), read(5)), change(read(4), other(bit(0), other(bit(1), read(5))))), bit(0))))))), other(other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0))))))), change(read(2), other(bit(0), other(other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0)))), change(read(3), other(bit(0), other(bit(0), change(read(4), other(other(bit(1), read(5)), bit(0))))))))))))))))",
+            "status": "derived",
+            "tree_change_cost": 41
+          },
+          "head": "derive",
+          "index": 3,
+          "mode": "prove",
+          "verdict": "proved"
+        }
+      ]
+    },
+    "chart-not-from-native.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "answers": [
+              1,
+              0
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "least_twin": [
+              0,
+              1
+            ],
+            "status": "collision"
+          },
+          "head": "derive",
+          "index": 1,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "least_false": 1,
+            "least_true": 0,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_false": 3,
+            "least_true": 2,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 3,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_false": 5,
+            "least_true": 4,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 4,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_false": 7,
+            "least_true": 6,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 5,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "answers": [
+              1,
+              0
+            ],
+            "collision": [
+              2,
+              3
+            ],
+            "shared_record": 1,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 6,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 7,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "least_witness": 0,
+            "status": "forced",
+            "value": false
+          },
+          "head": "force",
+          "index": 8,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_false": 3,
+            "least_true": 2,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 9,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_false": 0,
+            "least_true": 1,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 10,
+          "mode": "prove",
+          "verdict": "proved"
+        }
+      ]
+    },
+    "four-cases.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              2,
+              3
+            ],
+            "shared_record": 1,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "least_false": 2,
+            "least_true": 3,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 0,
+            "status": "forced",
+            "value": false
+          },
+          "head": "force",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "status": "infeasible"
+          },
+          "head": "force",
+          "index": 3,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_twin": [
+              2,
+              3
+            ],
+            "status": "collision"
+          },
+          "head": "derive",
+          "index": 4,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "formula": "other(bit(0), change(read(0), other(read(1), bit(0))))",
+            "status": "derived",
+            "tree_change_cost": 1
+          },
+          "head": "derive",
+          "index": 5,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "attained_classes": 4,
+            "decoder": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 6,
+          "mode": "prove",
+          "verdict": "proved"
+        }
+      ]
+    },
+    "native-forced.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "attained_classes": 4,
+            "decoder": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "formula": "other(bit(0), change(read(0), other(read(1), bit(0))))",
+            "status": "derived",
+            "tree_change_cost": 1
+          },
+          "head": "derive",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "attained_classes": 2,
+            "decoder": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 0,
+            "status": "forced",
+            "value": false
+          },
+          "head": "force",
+          "index": 3,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 1,
+            "status": "forced",
+            "value": true
+          },
+          "head": "force",
+          "index": 4,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 5,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "least_false": 0,
+            "least_true": 1,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 6,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 1,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 7,
+          "mode": "refute",
+          "verdict": "refuted"
+        }
+      ]
+    },
+    "occurrence-babble.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "least_false": 0,
+            "least_true": 1,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_false": 2,
+            "least_true": 3,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 3,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 4,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "least_false": 0,
+            "least_true": 1,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 5,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_false": 2,
+            "least_true": 3,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 6,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 4,
+            "status": "forced",
+            "value": false
+          },
+          "head": "force",
+          "index": 7,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 5,
+            "status": "forced",
+            "value": true
+          },
+          "head": "force",
+          "index": 8,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 5,
+            "status": "forced",
+            "value": true
+          },
+          "head": "force",
+          "index": 9,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_false": 0,
+            "least_true": 1,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 10,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 11,
+          "mode": "refute",
+          "verdict": "refuted"
+        }
+      ]
+    },
+    "shared-port.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 0,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 1,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              0,
+              2
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              2,
+              1
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              0,
+              2
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              2,
+              0
+            ],
+            "status": "borel_one_end_collapse"
+          },
+          "head": "compose",
+          "index": 3,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 4,
+          "mode": "refute",
+          "verdict": "refuted"
+        }
+      ]
+    },
+    "twins-geometry.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "answers": [
+              1,
+              0
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "answers": [
+              1,
+              0
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 1,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "least_false": 1,
+            "least_true": 0,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_false": 3,
+            "least_true": 2,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 3,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_false": 5,
+            "least_true": 4,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 4,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_false": 7,
+            "least_true": 6,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 5,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_twin": [
+              0,
+              1
+            ],
+            "status": "collision"
+          },
+          "head": "derive",
+          "index": 6,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "answers": [
+              1,
+              0
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 7,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "answers": [
+              1,
+              0
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 8,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "answers": [
+              1,
+              0
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 9,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "answers": [
+              1,
+              0
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 10,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "answers": [
+              1,
+              0
+            ],
+            "collision": [
+              0,
+              1
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 11,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "least_false": 1,
+            "least_true": 0,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 12,
+          "mode": "prove",
+          "verdict": "proved"
+        }
+      ]
+    }
+  },
+  "rejected": {
+    "babble": "parse error at 5:8: expected '=' after binding identifier, found Ident(\"x\")",
+    "cleavage": "parse error at 5:10: expected '=' after binding identifier, found Ident(\"x\")",
+    "cone": "parse error at 5:6: expected '=' after binding identifier, found Ident(\"x\")",
+    "cylinder": "parse error at 5:10: expected '=' after binding identifier, found Ident(\"x\")",
+    "expression": "parse error at 5:12: expected '=' after binding identifier, found Ident(\"x\")",
+    "fusion": "parse error at 5:8: expected '=' after binding identifier, found Ident(\"x\")",
+    "geometry": "parse error at 5:10: expected '=' after binding identifier, found Ident(\"x\")",
+    "idle_line": "type/semantic error at 5:12: NoIdleState: 1-end collapse line(a, a) cannot form a state; active state requires two distinct ends"
+  },
+  "scope": "Finite native collisions and repairs on the stated banks, plus Lean kernel checks of the locked primitives, the conditional ray theorem, and shared-port witnessing. The geometry claim is not forced by the native comparison record.",
+  "toolchain": {
+    "interpreter": "obelisk-lang",
+    "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "python": "3.12.3",
+    "rust": "rustc 1.88.0 (6b00bc388 2025-06-23)"
+  }
+}
