@@ -1,0 +1,62 @@
+{
+  "protocol": "S4-256-v1",
+  "backend": "ibm_marrakesh",
+  "order": "ZXXZXZZX",
+  "execution": "physical only, no fallback",
+  "bit_order": "c3c2c1c0",
+  "F_max": 400,
+  "G_max": 391,
+  "shots_per_batch": 256,
+  "total": 2048,
+  "stopping": "No repeat, replacement, early success or postselection",
+  "inputs": [
+    {
+      "index": 0,
+      "basis": "Z",
+      "source": "../laboratory/portable_Z.qasm",
+      "sha256": "54c4e93b1d6c7a887574c6d8ca6d1f5b739d09a070c9066fab912e4bd7de5621"
+    },
+    {
+      "index": 1,
+      "basis": "X",
+      "source": "../laboratory/portable_X.qasm",
+      "sha256": "ad3a095322f93c50829ee09eaebdf50c4e65653e078f973bbe1b62a032ba7a2e"
+    },
+    {
+      "index": 2,
+      "basis": "X",
+      "source": "../laboratory/portable_X.qasm",
+      "sha256": "ad3a095322f93c50829ee09eaebdf50c4e65653e078f973bbe1b62a032ba7a2e"
+    },
+    {
+      "index": 3,
+      "basis": "Z",
+      "source": "../laboratory/portable_Z.qasm",
+      "sha256": "54c4e93b1d6c7a887574c6d8ca6d1f5b739d09a070c9066fab912e4bd7de5621"
+    },
+    {
+      "index": 4,
+      "basis": "X",
+      "source": "../laboratory/portable_X.qasm",
+      "sha256": "ad3a095322f93c50829ee09eaebdf50c4e65653e078f973bbe1b62a032ba7a2e"
+    },
+    {
+      "index": 5,
+      "basis": "Z",
+      "source": "../laboratory/portable_Z.qasm",
+      "sha256": "54c4e93b1d6c7a887574c6d8ca6d1f5b739d09a070c9066fab912e4bd7de5621"
+    },
+    {
+      "index": 6,
+      "basis": "Z",
+      "source": "../laboratory/portable_Z.qasm",
+      "sha256": "54c4e93b1d6c7a887574c6d8ca6d1f5b739d09a070c9066fab912e4bd7de5621"
+    },
+    {
+      "index": 7,
+      "basis": "X",
+      "source": "../laboratory/portable_X.qasm",
+      "sha256": "ad3a095322f93c50829ee09eaebdf50c4e65653e078f973bbe1b62a032ba7a2e"
+    }
+  ]
+}

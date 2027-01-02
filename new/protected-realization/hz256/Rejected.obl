@@ -1,0 +1,15 @@
+model Ring {
+port [g1,g2,g4,g8,g16,g32,g64,g128]
+compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]]
+}
+read a = [0, 1, 0, 1, 0, 1, 0, 1]
+read b = [0, 0, 1, 1, 0, 0, 1, 1]
+read c = [0, 0, 0, 0, 1, 1, 1, 1]
+read expected = [0, 1, 1, 0, 1, 0, 0, 1]
+read zero = [0, 0, 0, 0, 0, 0, 0, 0]
+read basis = other(a,other(b,c))
+refute force(zero,0,other(basis,expected),0)
+refute covers([a,b,c],basis)
+prove covers([a,b],basis)
+prove covers([a,c],basis)
+prove covers([b,c],basis)

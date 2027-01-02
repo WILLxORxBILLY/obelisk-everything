@@ -1,0 +1,32 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>S4 · 256-shot batch design</title>
+<style>
+*{box-sizing:border-box}body{max-width:890px;margin:auto;padding:3vw;background:#fafaf6;font:16px/1.55 system-ui;color:#142f47}strong,small{color:#02796e}h1{line-height:1.07;font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em}section{background:#fff;border:1px solid #dde6e4;border-radius:13px;padding:1em;margin:1em 0}
+#order{display:flex;gap:1.1%}b{flex:1;text-align:center;border-radius:6px;padding:.5em 0;background:#142f47;color:white}.z{background:#02796e}label{display:block;margin:.7em 0}input{width:100%;accent-color:#02796e}pre{overflow:auto;font-size:.9em}summary{cursor:pointer}output{font-weight:700;font-variant-numeric:tabular-nums}a{color:#006156}
+</style>
+<small>COHERENT S4   /   ANALYTIC DESIGN</small><h1>How much drift can the test tolerate?</h1>
+<p><strong>No experimental data.</strong> The schedule uses 256 shots per batch. Both bases occur four times. The two halves of each consecutive pair use different settings.</p>
+<div id=order></div>
+<section><label>TV bias per setting · <output id=ev></output><input id=e type=range min=0 max=40 value=20></label>
+<label>Absolute third difference of the ideal contrast · <output id=lv></output><input id=l type=range min=0 max=60 value=26></label>
+<h3>False positive bounds</h3>
+<p>F ≤ 400 · budget 0.008<br><output id=f></output></p>
+<p>G ≤ 391 · budget 0.002<br><output id=g></output></p>
+These are upper bounds under the conditional assumptions in the proof. An exceeded bound means the proof no longer guarantees that budget.</section>
+<p>The contrast is the difference between the ideal Z and X terms in each witness. Third differences vanish for quadratic changes with batch index. Different queue delays can break that model.</p>
+<details><summary>Original portable Z circuit</summary><pre>@@Z@@</pre></details>
+<details><summary>Original portable X circuit</summary><pre>@@X@@</pre></details>
+<p><a href="HANDOFF.md">Proof and evidence requirements</a> · <a href="plan.json">Fixed plan</a> · <a href="metadata.json">Unrelated public receipt metadata</a></p>
+<script>
+const el=s=>document.getElementById(s)
+for(const a of 'ZXXZXZZX'){let b=document.createElement('b');b.className=a.toLowerCase();b.textContent=a;el('order').append(b)}
+function draw(){
+let e=+el('e').value/1000,l=+el('l').value/1000
+el('ev').textContent=e.toFixed(3);el('lv').textContent=l.toFixed(3)
+for(const [id,k,a] of [['f',400,.008],['g',391,.002]]){
+let x=k/2048,q=(1-4*e-l)/4,t=q<=x?1:Math.exp(2048*(x*Math.log(q/x)+(1-x)*Math.log((1-q)/(1-x))))
+el(id).textContent=t.toFixed(6)+'   ·   '+(t>a?'budget exceeded':'within budget')
+el(id).style.color=t>a?'#a84216':'#02796e'
+}}
+el('l').oninput=el('e').oninput=draw;draw()
+</script></html>
