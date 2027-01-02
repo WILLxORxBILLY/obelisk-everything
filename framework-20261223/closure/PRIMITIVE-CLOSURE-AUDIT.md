@@ -936,7 +936,14 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   counted once, are not flat and move away from flat with size (5.23 cells round a link at 300 cells, 5.64 at 2,400; flat is
   5.104), and a weight on the number of points that makes them flat grows with size too, so no strength comes out; the
   crumpled kind known for such sums. Pusey's next try: count acts with a before and an after (my pointer: causal dynamical
-  triangulations, Ambjørn, Jurkiewicz and Loll, do this for the same reason; from memory).
+  triangulations, Ambjørn, Jurkiewicz and Loll, do this for the same reason; from memory). Pusey then read the two key papers; both abstracts opened here too:
+  S. Jordan and R. Loll, "Causal Dynamical Triangulations without Preferred Foliation" (arXiv 1305.4582, 2013): histories
+  keep their causal properties with no preferred foliation, and in 2+1 dimensions an extended de Sitter universe still
+  emerges. J. Ambjørn, A. Görlich, J. Jurkiewicz and R. Loll, "The Nonperturbative Quantum de Sitter Universe" (arXiv
+  0807.4481, 2008): a macroscopic de Sitter universe in four dimensions, with the effective action read from Monte Carlo
+  data. Pusey's reading: "each way once, with a before and an after at each place" is the thing to count; it works in three
+  directions in their runs, needing no common depth; in four it is open, since their couplings (set by hand) change the
+  strength, and each-way-once is both at 0, a point those papers do not settle. Not yet run here.
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
 Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
