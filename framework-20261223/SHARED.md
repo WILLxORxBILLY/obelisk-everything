@@ -1564,3 +1564,12 @@ For hard problem 3, and for the Finster session's "why the places form a net wit
 - **So what room costs is to go on,** and in the net of six links that is to go straight on: round a corner the two ways take each other away (`checks/NobodyGoesScan.py`).
 - **Nobody has to pay, if the pick is who reads** (step 402): where nothing goes no record stays, and nobody reads. [A reading]
 - **Open:** why the net is the same everywhere, and how often a reader is found in which net.
+
+## Three directions and no fault (Jan 2, Pusey session, step 634)
+
+For hard problem 3, "why three" and "why the same everywhere".
+- **Each open direction costs ways** (`checks/RolledUp.lean`, `rolled_up`, `strictly`): the same two links, rolled up to partners, have more.
+- **So with step 618 it is three from both sides:** a record at a place needs three straight goings, and a fourth direction costs ways and is not needed. [A reading, on steps 402 and 618]
+- **Each fault costs ways as well** (`checks/RolledUpScan.py`): of 20,000 changes of two links in a closed net none gives more, and no turned sign does.
+- **A rolled-up direction is a mass** (`heavy`). So the runaway of step 554 and a direction that rolls up are one thing.
+- **Open:** how many are rolled up, and why there are light things.
