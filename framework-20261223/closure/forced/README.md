@@ -15,7 +15,7 @@ For five runs one line stood on every list of supplied things: *at even places t
 Take a net of places with one number for each link. **No length, no angle and no metric is put in.** Ask four things:
 
 1. **News adds.** (Forced by the core for weak news, run 80.)
-2. **No place has a position.** To move a place tells nothing. (No names.)
+2. **No place has a position.** To move a place tells nothing. **This is a demand of its own.** (Corrected in run 89: I had written "No names" here. It is more than that, see section 6.)
 3. **Near.** A link reads only links that share a cell with it.
 4. **Two-way.** What a reads of b is what b reads of a. (As B(a, x) = B(x, a).)
 
@@ -112,6 +112,7 @@ So the metric is the second difference of one number for each place. If no place
 | A start with room | The same. It has a number of directions, and arrows along its links |
 | Each thing of one depth once | The same |
 | (not said) | **Near:** a link reads only what shares a cell with it. Run 80 has it for prices. For acts it is not forced (run 78) |
+| (wrongly called "no names") | **No place has a position:** the law reads bends and not lengths, where nothing is bent. The Lincoln session showed that no names is not enough for it. Three springs of rest length 2 in a row, points at 0, 3 and 4: no name is used, and the middle is pulled by -2. [By hand, checked here] The counts and proofs of this run stay as they are. It is an old symmetry of Regge's law. |
 
 ## 7. What is not shown
 

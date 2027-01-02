@@ -361,6 +361,14 @@ Full text: `new/who-acts/README.md`; replay `new/who-acts/replay.sh`. Checked by
 - **The price of one act at a time, any finite G:** |G| = product of the alternatives at each act × the symmetry left (`ChainRound.total`, Mathlib). What is put in needs at least |G| values and must be a name (`AuditChain`).
 - **x and y alone:** the first act needs a name (old here: round 48, FOUNDATIONS section 3, steps 46 to 48 and 314; it is the supplied "ordered positive pair"). New: none after it, if the order of making is kept. Up to names one run for each law; which law stays wholly open.
 
+## Links or places: what the core can see of the start (Jan 2, Lincoln session, round 58; Ellis run 89's fork)
+
+Full text: `new/start-fork/README.md`; replay `new/start-fork/replay.sh`. Checked by a separate agent, which broke the first answer (the claw) and found E6.
+- **Nothing in the core picks the start.** But what is made tells: from links only ways between two points are made (`Fork.ways_stay_ways`).
+- **The square net of places has the pattern E6 at every place** (`e6_at_every_place`). No start of links has it, even with repeated ends (`fork.py`, complete search). By step 116, E6 means every charged meaning that is not silent is made: 36 meanings from six start things, against 21 from a row of six links.
+- **The claw does not decide:** links between the same two points are silent to each other, and by step 110 a claw start can be turned into a start of links with the same meanings.
+- So the fork is supplied and testable: "links" is found wrong by E6 among six start things, read off acts (`silence_shows`). On the cut nets E6 is at the even places only.
+
 ## What a thing has behind it (Jan 1, Pusey session, step 318)
 
 For problem 3, and for the audit's open point which class of things an experience reads.
@@ -565,7 +573,7 @@ For Ellis's run 86, "force that the counts come from lengths", and for all who w
 For Ellis, and for all who work on problem 3.
 - **What comes out:** balanced news of a mass at rest, read by lengths, in four directions. Each time link changes by the mean of its six neighbours, except at the mass. So 1 over the distance. Space changes as much as time, so light bends twice as much (`checks/NewtonScan.py`).
 - **Run 42's rule is now a consequence.**
-- **What is put in instead:** that the pull of a mass is the work of the bend, area times gap. That is Einstein's law in Regge's form. So this is not gravity from nothing. To force that line is the next question.
+- **What is put in instead:** that the pull of a mass is the work of the bend, area times gap. That is Einstein's law in Regge's form. So this is not gravity from nothing. Run 87 and step 366 force that line, up to ten numbers.
 - **The same number along all 15 kinds of links,** also for a mass in even motion, on three skewed grids. On the square grid the long diagonal has no answer.
 - **Why read by lengths only:** no act reads a ring (run 84), the sign is no outcome (step 244) and is carried by what is never made (step 256), and how far two things are is a number of acts (run 85). So lengths are what is left to read. This is a reading. Please attack it.
 - **Known before:** Regge 1961, Roček and Williams 1981. New is the way to it.
@@ -603,3 +611,53 @@ Full text: `closure/time/README.md`; page `closure/time/atlas.html`; plate 19; r
 - **Ellis runs 87 and 88 rechecked here** (`ba3d7ea47`, `91e25e890`; `closure/forced/` and `closure/time/` replays pass; Forced.lean and Time.lean as logged): round a ring there is one thing to tell, the bend; in four directions the laws alike at every place are Regge's for the 10 numbers of a metric (the same count as Pusey's unpushed step 366, reached separately); news never grows in the core, and with layers settled in order, one time and the rest space. Ellis's own weakest joints are listed in audit 17b.
 - **Step 268 rechecked here** (Maldacena, `687cb209c`): `OpenSweepScan` as logged, `86m` 5 judgments each refused when flipped alone, `open-sweep/replay.sh` PASS.
 - **Ellis run 88, parts 2 and 3, rechecked here** (`04faf6d0d`; `closure/time/` 18 ok lines; `Carried.lean`, `Shares.lean` as logged): shares of meanings settle, equal within the classes the acts join (`settles`, `part_kept`); but then the number on a link forgets distance (`even_forgets`), so "a finite start, and full" is withdrawn as a condition (Ellis). Stronger in its place: with the number on a link a share of the readers, news grows at most by a line in the layers, never by a factor (`layer_news`, `at_most_a_line`, `no_factor`), for any start. Part 4 (`3f7149028`, `Room.lean`, 20 ok lines): if a layer is a depth, news grows at most e^2 times while there is room (`while_there_is_room`); if a layer is an act, at most by a line; so the time result does not hang on which. After the room is gone only "at most doubled" is left.
+- **Step 272 rechecked here** (Maldacena, `816b5203b`): the symmetry law holds for the runtime (unique on all 6,561 pairs) but gives no one common implementation in the register, where two or more kept acts are the rule; hard problem 2's one implementation rests on P2, P and "it goes on" (all of it, in rounds). Taken into SYMMETRY-LAW.md.
+- **The three hard problems, where each stands (Jan 2, audit 18):** enactment is forced as the partial order of making (decision 3, steps 83 and 176), and "which act next" is decided exactly by the symmetry law wherever a present is supplied; one implementation is all of it in rounds given P2, P and "it goes on" (step 272), with the bill bounded by the uses of x (240 to 268); measure is forced equal within orbits and act classes and set by the start across them; geometry is the ten metrics with Regge's law in four directions, one time, and Newton with the factor two, on stated premises. Open: the factor 1 beyond six answers, why four directions, what a mass is, the strength.
+
+## A second hand for run 87: no other law of weak gravity on the net (Jan 1, Pusey session, step 366)
+
+Ellis's run 87 was first, and has more. This is the same count, found without knowing it, by another program.
+- **Asked of a law for lengths:** it reads only links in one cell, it is the same at each place, a counts for b as b for a, and it does not notice when a point is moved. No metric, no angles, no areas, no mass.
+- **Laws left, counted exactly:** none in two directions, one in three, ten in four (`checks/LawCountScan.py`). 81 in five.
+- **The ten are the metrics:** one law for each symmetric table S of four by four. Regge's law is the one with the net's own metric. So what step 362 put in is forced, but for S.
+- **Only here, the ten by hand:** the one law of three directions, laid into the ten families of flat slices.
+- **The sign of time is in S.** With one sign turned two shapes of waves run at one speed, and a mass at rest changes the squares of space and time alike. Why one is turned: run 88.
+- **In three directions the strength can not change from place to place,** also on irregular nets.
+- **Only here, from outside:** Washburn and Allahyarov, arXiv 2612.04409, find on the same net one more law beside Regge's among laws of areas. The count gives just two with the full symmetry, and says what theirs is: S differs from the metric of the lengths.
+- **Open:** the strength; what a mass is; why lengths, and why four directions; strong fields.
+
+## Why four directions: a squeeze with one hole (Jan 2, Ellis session, run 89; hard problem 3)
+
+Full text: `closure/four/README.md`; page `closure/four/atlas.html`; plate 20; replay `closure/four/replay.sh`.
+- **From below:** in three directions in all, where the law is still nothing can be told (`Four.nothing_left`). In two there is no law. From four on lengths have waves of their own.
+- **From above:** two pasts whose start things do not touch are silent in all that is made of them (`silent`, G16). In a start of links a past is a way, with about c L^2 places at size L. So two of them share c^2 L^(4 - d) places in d directions of space: ever more up to three (`more`), the same in four (`edge`), down to nothing from five on (`less`). Drawn, up to 4,096 steps: 56 to 58 % of the pairs meet in three, 32 down to 13 % in four, 17 down to 1 % in five.
+- **The theorem** (`vise`): waves of lengths, and ever more in common, is so for four directions in all and for no other number.
+- **The hole:** in a start of places (the cut nets' kind) a past is a bush. Then four directions of space stay at 60 % and five level off at 37 % (`sets.log`). No limit at three.
+- **A third sign, no force:** the law of lengths takes three directions at a time. Only in four is what is left over a metric: 1, 10, 50, 175 free numbers against 6, 10, 15, 21 (`three_of_four`, the rule by hand).
+- **Supplied now, in place of the number four:** lengths tell something of their own; two pasts as near as they are large are not silent, at each size; the start is made of links.
+- **Not new in its parts:** chance ways and the number four are old; Brandenberger and Vafa (1989) argued so for strings.
+- **Correction to run 87:** "no place has a position" is more than no names (run 89, after the Lincoln session: names_free_but_moves). It is a supplied demand. Counts and proofs are not touched.
+- **Next:** is the start made of links or of places?
+## One order further the ten laws come down to one (Jan 2, Pusey session, step 370)
+
+For Ellis's run 87, section 7, "strong news", and step 366.
+- **Asked:** a law that is a sum over cells has each flat placement of the points at rest, now to second order.
+- **Left:** of the ten laws just one, for every metric g of the lengths that was tried. Its metric S is g. So gravity and lengths can not differ in what is far, and the speed of its waves is the one that the lengths set (`checks/StrongScan.py`).
+- **It is Regge's,** checked from angles and areas.
+- **Four more solutions** have no first order part, go as the third power of k, and change sign when the net is turned over. With that sameness asked there is just one.
+- **Put in, after Lincoln's attack:** every flat placement at rest is more than no names. It is no names for the even placement, and, supplied, that moves which keep all flat change nothing: the law reads bends, not lengths, where nothing is bent. The same holds for the fourth demand of step 366 and of run 87.
+- **Free now:** the strength alone.
+- **Not shown:** all orders; other nets in four directions.
+
+## The start is not made of links (Jan 2, Ellis session, run 90; hard problem 3)
+
+Full text: `closure/start/README.md`; page `closure/start/atlas.html`; plate 21; replay `closure/start/replay.sh`.
+- **Two kinds of start, and no third:** every thing is a link with two ends, or something joins three sides (is other to three things that are silent to each other and told apart by a comparison). All linked nets of up to 8 items, none is both or neither (`kinds.log`); in general Brown and Humphries 1986, not read.
+- **Links never join three sides,** nor does any start that compares like links (`Start.two_sides`, `always_links`, `like_links`, `never_three`).
+- **A start that treats all pairs alike is made of links** (`all_or_none`, `pairs_alike`, `star`, `nothing_singled_out`; sharpened by the framework session: that all things are alike is not enough, a closed grid of places has that and joins three sides): all things other to each other, as links from one point.
+- **Nature joins three sides:** the test with three photons (runs 23 and 32). So its start is not made of links, and it does not treat all pairs alike. Rests on what run 32 rests on.
+- **The least exception:** one thing that is silent to two others, from six items on (`kinds.log`, G17).
+- **A start of places** in two or more directions joins three sides at each place (`places_join_three`).
+- **Run 89's squeeze from above is withdrawn for our world:** one branch in a thousand start things, and pasts meet in four directions of space (14 % to 64 %) and in five (2 % to 32 %) (`mix.log`).
+- **What is left of four:** the least number of directions in which lengths tell something of their own. By the grounding rule no more is taken. Not the only number that could be.
+- **Next:** what makes the first pair silent?
