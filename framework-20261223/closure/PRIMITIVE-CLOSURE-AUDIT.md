@@ -3638,6 +3638,25 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   places numbered 0 or 1 by x + 3y + 5z (mod 12) are 288 of 1,728, one in six, and no two of them are two steps apart. By hand: a step of
   two changes the number by 2, 4, 6, 8 or 10 (mod 12), never by 0 or 1, and the neighbours of 0 and 1 are 1, 11, 3, 9, 5, 7 and 0, 2, 4,
   10, 6, 8, all twelve.]
+- *Step 630 (Pusey, `2dd9f8cb1`; rechecked here: `NobodyGoes.lean` (4 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `NobodyGoesScan.py` reruns to its log; no `.obl`), where the ways are most, nobody goes.* The most ways are had only if two
+  steps in a row lead only back (`only_if`; 626 has the other half), and then nobody goes: each number of rounds is a part that stays and a
+  part that goes one link, so what starts at a point is never found beyond its neighbours (`never_far`, `near`; counted, mean distance 0
+  in the small cube after 3 to 24 rounds, against 1.4, 3.7, 8.7 and 17.8 links on the net of six links). So the whole price: a net has fewer
+  than the most ways just if some two steps in a row lead on, about a quarter of the sum of the squares of such two-link ways over
+  (1 + k)² (0.070, 0.035, 0.023, 0.018, 0.014, 0.012 for 1 to 6 directions, against 0.093, 0.043, 0.027, 0.020, 0.015, 0.013 in full; for run
+  109's net 0.094 against 0.109). And what leads on is going straight on: of the 18 points two links away on the net of six links, the 12
+  round a corner have their two ways take each other away by 490's ring sign, and just the 6 straight on are left. Pusey's reading: nobody
+  has to pay; by 402 all is made and the pick is who reads, a reader is a record that stays, and where the ways are most all comes back and
+  no record stays (570, 626), so a reader finds itself where things go straight on, in a net with room: "facts are kept", "something goes"
+  and "fewer ways than could be" are three names of one thing. For the join, the first line of the net of places says: something goes on.
+  Put in: 402's reading, the weight on readers; each point with the same count of links. Not said: how many directions (618, 622); why
+  the net is the same everywhere; nets where some things go and others do not; how much more often a reader is found in one net with room
+  than in another. Known, from memory: tables where two steps lead only back are flat bands, where nothing moves. [Checked here by hand:
+  with AᵀA = k + E, E having nothing on its diagonal, (1/2) ln det((1 + k) + E) falls short of its bound by about (1/4) tr E²/(1 + k)² a
+  point, the rule in the step; with 3 in all for each point shared over 2d links, the straight two-link ways add up to 2d (3/2d)² = 9/(2d),
+  4.5, 2.25, 1.5, ... for d = 1, 2, 3, and a quarter of that over 16 is 0.070, 0.035, 0.023, as logged; and where A² is a number all powers
+  of the round stay within one link.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
