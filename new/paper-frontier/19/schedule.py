@@ -13,13 +13,13 @@ one=tuple(range(1,9));minus=tuple(-x for x in one)
 def read(e):
  t,u=e;a=t^u
  return tuple((move(t,a,p,0)[1]+1)*(-1)**move(t,a,p,0)[2]for p in range(8))
-def run(q,T0,L):
+def run(q,T0,L,root=None):
  E,I,F=graph(q)
  active={i for f in F for i,s in f}
  assert len(tree([E[i] for i in T0])[0])==len(T0)==len(tree(E)[0])
  assert len(active)-len(T0)-rank(sum(1<<i for i,s in f)for f in F)==len(L)==62+3*q
  # Normalize the original eight-index controller on the selected tree.
- gauge={min(t for e in E for t in e):one}
+ gauge={root if root else min(t for e in E for t in e):one}
  for t in list(range(len(T0))):
     i=next(i for i in T0 if len(set(E[i])&gauge.keys())==1)
     a,b0=E[i];M=read(E[i])
@@ -35,7 +35,7 @@ def run(q,T0,L):
  while set(maps)!=active:
     wave={}
     for j,f in enumerate(F):
-        gap={i for i,s in f}-maps.keys()
+        gap={i for i,s in f if i not in maps}
         if len(gap)==1:
             i,=gap
             if i not in wave:wave[i]=j

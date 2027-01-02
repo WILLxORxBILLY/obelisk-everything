@@ -1,5 +1,7 @@
 # B · Sharp acquisition and a finite obstruction test
 
+The first schedules below minimize direct edge observations. [Part C](Loops.md) optimizes travel as well under closed-walk access.
+
 ## 1. What is forced
 
 **Theorem 19.3.** For any nonempty fixed dimension of the real problem, with a promise of a valid controller and arbitrary sign variants admitted, exact recovery of every active edge requires and suffices with **62 and 65** edge-map observations on the two charges in the specified tree gauges. With fixed unaligned laboratory frames and a demand for the literal edge tables, the corresponding counts are **196 and 184**. If the seven unconstrained transitions must also be reproduced, add seven. This applies in particular to the known eight-index class. No four-dimensional example is assumed in claiming sharpness there.
