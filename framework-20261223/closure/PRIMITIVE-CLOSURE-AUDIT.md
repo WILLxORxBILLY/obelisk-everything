@@ -3904,6 +3904,35 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   0.973 with smallest E 2.4495, is (1/2) ln 7 with E² = 6 for every wave. So with minus the count is above the open net, and it is the
   light, not the count alone, that keeps the net open, as the step says. Mine: 642 and 650 are two separate answers to "why is nothing
   rolled up", one from a charge that is alone, one from something light.]
+- *Step 654 (Pusey, `ef3f71683`; rechecked here: `AllOrNone.lean` (3 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `AllOrNoneScan.py` reruns to its log in under a second; no `.obl`), all closes, or nothing does.* Steps of some kinds that can
+  be repeated (650); a row says how often each is done, forth less back; some rows may lead back, with plus or minus, and then so do their
+  products and the row done backwards. "Nothing is singled out" is taken to mean that it makes no difference which step is which, nor for
+  each step which way is forth, so the rows that lead back are kept by renaming. Then all closes or nothing does (`all_or_none`; Lean, any
+  number of steps): if some row leads back, each step done some N times leads back, since the row and the same row with one step turned
+  round differ by that one step done an even number of times (`one_step`); counted for three steps and each row with at most 3 of each,
+  1 to 108 places are left, never a world without end. So if one step can be repeated without end, nothing is rolled up (`goes_on`;
+  Lean), which with 630's "something goes on" (Lincoln's "told for good") answers Finster's "why is nothing rolled up" with no demand on
+  light or on charges. Finster's net closed along its slant by a a b b c c singles out one of the four slants of a cube, so it is no world in
+  which nothing is singled out, though no step is. Why anything is light, in Pusey's reading: what goes by these steps alone leaves what is
+  the same at every place as it is (506, `differences_only`), so a wave stands still and long waves near it go as light does; to be heavy a
+  thing needs a partner, a step of another kind that leads back at once (502, 634), which is put in; so 554's question turns round, not why
+  some things are light but why any are heavy. The count of ways would roll up and pair off (554, 626, 634), but each time something must be
+  picked (which links pair, which row closes), which a law that singles out nothing can not say; a world may still pick, as a magnet does,
+  against which stands only 638's wall; so "nothing is singled out" is taken of the world, not only of the law. How many directions is still
+  three by what charges do (622, 642). Ellis's test run: a single charge 2, 4, 8 and 12 links away tells two places apart after 13, 57, 289
+  and 806 rounds, a pair of a charge and its opposite after 18, 230, 4,441 and 25,623; in a flat net 4, 10, 29, 56 and 7, 49, 468, 1,853; so
+  pairs write, and not far (the time grows as the distance to the power 4.3, not 2.4): Ellis is right, "records are kept" does not ask for a
+  lone charge, and "kept far" may. Put in: nothing is singled out, in the world; something goes on; 650's other items but "something is
+  light". Not said: how many steps; why some things are heavy, and by how much (502, 554); why the world has not picked, if it goes to more
+  ways. Known, from memory: from the theory of crystals, a lattice kept by all turns and mirrors of a cube is nothing or fills all
+  directions. [Checked here by my own count: the places left are the index of the lattice made by all shuffles and turnings of the row,
+  found as the highest common factor of the 3 by 3 determinants of its members, and all 19 agree with the log (1, 8, 27 for one step
+  repeated; 2 for (0, 1, 1); 4 for (1, 1, 1); 32, 54, 108 for the doubled and tripled ones); the powers from 4 to 12 links are log₃ of the
+  ratios, 2.41, 4.29, 1.57 and 3.31, as logged. A note: the single charge's 13, 57 and 289 rounds at 2, 4 and 8 links are not quite 558's
+  13, 56 and 283; the step does not say why. Mine: this is a third answer to "why is nothing rolled up", after 642 (a charge alone) and 650
+  (something light), and it needs neither, but takes "nothing singled out" of the world. It also meets Lincoln's ground (1): a shuffle of a,
+  b, c keeps the slant a²b²c², but turning one step round does not.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
