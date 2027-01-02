@@ -1,8 +1,36 @@
 # Verified continuation
 
+**Current branch** [frontier/quaternionic-descent](https://github.com/WILLxORxBILLY/obelisk-everything/tree/frontier/quaternionic-descent/new/quaternionic-descent). [Tested code at 3687bb54](https://github.com/WILLxORxBILLY/obelisk-everything/commit/3687bb54eaa0ff327680ab4bec2ffc8454e1ddfb). The following documentation and receipt commit adds the explanatory manuscripts, indexes and the byte-identical final stdout. This pass starts from [06033b58](https://github.com/WILLxORxBILLY/obelisk-everything/commit/06033b58de07ffcb795ec04b4839f4b693fdc947). All branch changes in this pass are confined to new/quaternionic-descent. No other branch was merged or edited.
+
+## Physical boundary verification
+
+Read [Boundary](BOUNDARY.md), then [Handles](HANDLES.md), [Mixer](MIXER.md), [Loop](LOOP.md) and [Lift](LIFT.md). [Sources](BOUNDARY-SOURCES.md) lists the cross-branch evidence, assumptions and prior art. Rebuild from a new destination by the [sparse retrieval instructions](#resume-without-this-machine) below. Run the current replay with OBELISK_LANG unset and compare stdout with [replay.log](replay.log) on the recorded versions.
+
+| GitHub code revision | Independent full run in separate checkout | SHA-256 of stdout |
+|---|---|---|
+| 98bc101efa050e4caf54cbd1fbd3361cdb5d3b3a | 19 Lean files, through location, timing, remote execution, two uses and persistent memory | `2955f78297f2501ce6c87ec034725bdcbff12be5c39f1615b7c20ba0f5848428` |
+| fb883008371bdbc26edab260ac67d68bcdf993c3 | 21 Lean files, adds common handle test, 12-wire circuits and loop checks | `ae82750a5793f0616ee6e037520f4eaa6262e80edf6b0c68b77be17c7b7a25a0` |
+| 3687bb54eaa0ff327680ab4bec2ffc8454e1ddfb | 22 Lean files, adds raw physical lift classification | `3a8038fe6c16847050847b13dfdb286d03cafff6c4ab6c8a4f5cd5437867f47a` |
+
+All three exited 0. The final command was `sh replay.sh /workspace/bd-run3 > /workspace/bd3.log 2> /workspace/bd3.err` from this directory in the second checkout. The two preceding runs used indices 1 and 2. Each rebuilt the archived Rust implementation in fresh scratch, offline with the cached locked crates and [documented stand-in](NATIVE.md). Tool versions were Python 3.12.14, Node 24.22.3, Lean 4.36.0, g++ 14.2.0 and rustc 1.101.0. The original pinned outputs, native receipts and comparison logs matched. The new finite Lean arguments include rank and count consequences, trace inequalities, list rigidity, loop parity, projector arithmetic and the query slack. Printed dependencies contain only propext, Quot.sound and Classical.choice or no axioms. No sorryAx was reported. The general circuit, analytic and operator proofs remain mathematical arguments. The historical v6 build is a prior result listed below, separate from these replays.
+
+Browser tests use Python Playwright and local Chromium at /usr/bin/chromium. Both exited 0 at desktop and mobile widths.
+
+* `python3 -B test_handles.py` verified 65,536 polar and signed entries, five scenarios, and both angular cutoffs. [handles.html](handles.html) SHA-256 `2c2eddfc05646fa693b3b66c56cf2d6b9dd8c5a8918bb90447f1e27dc6ebb75d`.
+* `python3 -B test_boundary.py` checked 8,687 site routes, 1,515 two-use settings, 1,536 memory limits and 3,003 entropy values. [boundary.html](boundary.html) SHA-256 `bf9cfacb2421b35cd4c60ae2474d2d5f51db7c8af60df19245ae8636f848e68c`.
+
+### Transfer and falsification controls
+
+1. **Protected realization.** Run [the five local controls](MIXER-CIRCUIT.md) before interpreting any scores. A rerouted verifier can pass under substitution. Independent preparation of the named complement and the reference is a physical obligation. There is no apparatus connection, pilot verdict or empirical occurrence claim in this handoff.
+2. **Master and entropy.** Keep the same two independent Choi inputs and count every persistent classical or quantum cause in [Memory cut](MEMORY-CUT.md). If a hidden setting persists, the conditional first-use law may change over time. Master VII now gives separate bypass and action results, cited in the ledger. A useful next question is the joint tradeoff for a partially controlled complement and bounded persistent memory.
+3. **Physical lifts.** Replay `python3 -B lift.py "$OBELISK_LANG"` after pointing the variable at the built executable. Controlled skips, inverse queries or externally fixed sign conventions change the 45/62 converse. Validate the common antiunitary promise separately from classifying it. Compare [the original cell split](MEMORY.md) before interpreting a phase-redefined command bank.
+4. **Higher coherence.** Separate the grade, central and scalar associator questions. Preserve the negative-center triangle and the partial hidden twist in later tests. The material frame result gives no common tensorator for the higher fusion problem.
+
+## Previous occurrence handoff
+
 **Branch** [frontier/quaternionic-descent](https://github.com/WILLxORxBILLY/obelisk-everything/tree/frontier/quaternionic-descent/new/quaternionic-descent) in WILLxORxBILLY/obelisk-everything. **Tested code** [d592841289647c48be7c56ea5fe7274cec4a9ca5](https://github.com/WILLxORxBILLY/obelisk-everything/commit/d592841289647c48be7c56ea5fe7274cec4a9ca5). The following receipt commit updates documentation, source indexes and replay.log. All changes from d86d4614 are confined to this directory. No merges to other lanes.
 
-## Physical occurrence
+### Physical occurrence
 
 Start with [CONTACT](CONTACT.md). The main result concerns **counts among the trials actually performed** under a specified physical absence law. Read [OCCURRENCE](OCCURRENCE.md) before applying any of the thresholds. The [offline lab](port.html) contains different test modes. All evidence is proof or simulation. No commands were sent to a laboratory.
 
@@ -12,7 +40,7 @@ A separate sparse checkout pulled the published branch from GitHub and passed a 
 |---|---|---|
 | 804a457f0 | 12 Lean files through the three control algebras and retained records | `b4107243e83014cce2f5fe45337845090296cb8af07ce70a9c290f0df6160369` |
 | 959ac9f6c | Added the contact instrument and thirteenth Lean file | `23b7a4423bf9524ad96feb5a9b1a78f8eedf339cc47ecd671484c1fdf0b8f969` |
-| d59284128 | Added common E/U midpoint replay and lab | [log](replay.log) `1417e398739c071a2284641e93301071e9124ac3b37bc3eb0cc9507104c00432` |
+| d59284128 | Added common E/U midpoint replay and lab | [log](https://github.com/WILLxORxBILLY/obelisk-everything/blob/06033b58de07ffcb795ec04b4839f4b693fdc947/new/quaternionic-descent/replay.log) `1417e398739c071a2284641e93301071e9124ac3b37bc3eb0cc9507104c00432` |
 
 The full command was `sh replay.sh /workspace/occ-run3` with OBELISK_LANG unset, in this directory in the independent checkout. Choose an unused absolute path on a new machine. See the sparse retrieval and build instructions below. The earlier historical v6 selection was not rebuilt in this pass. The six new Lean files verify arithmetic, the route filter on arbitrary lengths, finite implications, junction identities and count thresholds. General operator proofs and physical hypotheses are in the manuscripts. The log reported no sorryAx. Thirty QASM fixtures are tracked across five circuit families. Browser validation is separate. Run `python3 -B test_port.py` with Python Playwright and Chromium installed at /usr/bin/chromium. At 1260 and 375 pixels it checked all 6,720 closed pairs, three fields and all 202 contact-count inputs against the exact Python scorer. Lab SHA-256 `1be50249ca943a7a4170402666b487f05fb4bd12bf154859142a30f6b250f64a`.
 
@@ -65,7 +93,7 @@ Use Python 3.12 with SymPy 1.14, Node 24, Lean and Lake 4.36.0, a C++17 compiler
 ## Evidence and limits
 
 * [Pinned outputs](pinned.log) and [native manifest](native-replay.json) compare byte-for-byte. The 54 native judgments in native.py are separate from the batch cycle checks. [acquisition.json](acquisition.json) contains all 160 signed pulls, with 72 minus signs. The additional compulsory tests include every single missing bar and every deleted actor from the twelve-label query design.
-* [New Lean file one](SignedDescent.lean) checks the two concrete signed parity contradictions for arbitrary sign functions. It also passed Lean 4.22.0. [File two](CycleGauge.lean) checks normalized integer gauge cancellation and the local pairing. All seven current Lean files have no sorry, bespoke axiom or native_decide. PairPivot covers the common intermediate bound and Pasch identity, FlatArithmetic and FlatWalsh the dimension and Walsh arithmetic, enact the elementary gates, and higher the mixed test and pentagon. The 4.36.0 axiom outputs list only propext, Quot.sound and Classical.choice. The larger classification, orbit, Smith and information arguments are written mathematics with finite checks where indicated.
+* [New Lean file one](SignedDescent.lean) checks the two concrete signed parity contradictions for arbitrary sign functions. It also passed Lean 4.22.0. [File two](CycleGauge.lean) checks normalized integer gauge cancellation and the local pairing. All seven Lean files from that earlier pass have no sorry, bespoke axiom or native_decide. PairPivot covers the common intermediate bound and Pasch identity, FlatArithmetic and FlatWalsh the dimension and Walsh arithmetic, enact the elementary gates, and higher the mixed test and pentagon. The 4.36.0 axiom outputs list only propext, Quot.sound and Classical.choice. The larger classification, orbit, Smith and information arguments are written mathematics with finite checks where indicated.
 * The [historical target selection](historical.sh) built with **257 Lake jobs** and exit 0 in isolation, including QuaternionClass, QuaternionFourClass, QuaternionFiveClass, NappeSpinLift, WilsonLift, QuaternionShaExact and LocalTomography. The [filtered log](historical.log) records selected lines and the four checked axiom outputs. Historical linter and deprecation warnings were left alone. This was neither a whole-library axiom audit nor a build of the Mathlib Analysis layer. [Source ledger](SOURCES.md) records the missing direct conversation and the verified v6 blob identities.
 * The index lower bound in [COMMON](COMMON.md) depends on the cited maximal-subgroup classification. Its 61,440-state upper construction is executable without that classification. Reported physical costs are model-specific. We did not establish device occurrence, unrestricted measurement optimality, a scalar action on arbitrary non-pointed defects, an optimal noisy memory curve, or full geometric gluing.
 

@@ -1,6 +1,21 @@
 # Obelisk · Quaternionic descent
 
-## Physical occurrence
+## The physical boundary
+
+[Start here](BOUNDARY.md) · [Sources and prior art](BOUNDARY-SOURCES.md) · [Independent replay](replay.log) · [Cross-session handoff](HANDOFF.md)
+
+**Two physical handles can pass every one of the 65,536 cross signs and still act on different subsystems.** The remaining freedom is exactly a hidden choice of native grade. All observations through those two handles can agree with honest changes of basis for arbitrarily long histories. We give two ways to break the ambiguity, each with a distinct physical premise.
+
+| Question | Result |
+|---|---|
+| How can the handles be compared? | [Handles](HANDLES.md) gives a necessary and sufficient purity test with independent full-support preparations, plus error bounds for future words. [Mixer](MIXER.md) gives a sharp one-call test with calibrated access to the complement. |
+| Which body got the pulse? | [Locator](LOCATOR.md) locates a single action among 17 unknown inputs with 8, 10 or 16 workspace qubits. [Controls](LOCATOR-CIRCUIT.md) show the collision returning when the probes move too. |
+| Can the device remember its way through a replacement screen? | [Twice](TWICE.md) solves the independent case. [Memory cut](MEMORY-CUT.md) prices arbitrary causal memory, with 256 persistent states necessary and sufficient under a completely depolarizing first use and perfect imitation. |
+| Can the frames be glued? | [Loop](LOOP.md) gives the exact 3/4 triangle cutoff and a separate central-sign criterion. [Lift](LIFT.md) identifies when real, complex or quaternionic structure is forced and gives the exact four-invocation promise test. |
+
+Download the self-contained [handle explorer](handles.html) or [routing and memory explorer](boundary.html) and open locally. The [12-wire protocols](MIXER-CIRCUIT.md) are prospective. The calculations here are proofs and simulations. There are no acquired hardware shots.
+
+## Earlier physical occurrence tests
 
 [Main result and evidence ledger](OCCURRENCE.md) · [Download the self-contained lab](port.html) · [Restoration instructions](HANDOFF.md) · [Replay log](replay.log)
 

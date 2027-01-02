@@ -56,6 +56,52 @@ Pinned JavaScript replays match.
 'Contact.complete' depends on axioms: [propext, Quot.sound]
 'Contact.factor' depends on axioms: [propext, Quot.sound]
 'Contact.thresholds' does not depend on any axioms
+'Locator.bound' depends on axioms: [propext, Quot.sound]
+'Locator.bits' depends on axioms: [propext, Quot.sound]
+'Locator.real17' depends on axioms: [propext, Quot.sound]
+'Locator.quat17' depends on axioms: [propext, Quot.sound]
+'Locator.fullTwo' depends on axioms: [propext, Quot.sound]
+'Locator.sixtyThree' does not depend on any axioms
+'Locator.pack' depends on axioms: [propext, Quot.sound]
+'Coherent.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherent.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherent.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherent.weightedTrace' depends on axioms: [propext, Quot.sound]
+'Coherent.deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherent.hiddenSign' depends on axioms: [propext, Quot.sound]
+'Coherent.unscreened' depends on axioms: [propext, Quot.sound]
+'Excursion.flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursion.oneWire' depends on axioms: [propext, Quot.sound]
+'Excursion.twoWires' depends on axioms: [propext, Quot.sound]
+'Excursion.threeWires' depends on axioms: [propext, Quot.sound]
+'Excursion.hidden' depends on axioms: [propext, Quot.sound]
+'Excursion.triangle' depends on axioms: [propext, Quot.sound]
+'Locality.translator' does not depend on any axioms
+'Locality.unique' does not depend on any axioms
+'Locality.price' depends on axioms: [propext, Quot.sound]
+'Locality.saturation' depends on axioms: [propext, Quot.sound]
+'Locality.distinction' depends on axioms: [propext, Quot.sound]
+'Locality.examples' does not depend on any axioms
+'Twice.real' depends on axioms: [propext, Quot.sound]
+'Twice.kramers' depends on axioms: [propext, Quot.sound]
+'Twice.spectrum' depends on axioms: [propext, Quot.sound]
+'Twice.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twice.pareto' depends on axioms: [propext, Quot.sound]
+'MemoryCut.trace_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MemoryCut.sixBits' depends on axioms: [propext, Quot.sound]
+'MemoryCut.perfect' depends on axioms: [propext, Quot.sound]
+'MemoryCut.trade' depends on axioms: [propext, Quot.sound]
+'Handles.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handles.calibrated' depends on axioms: [propext, Quot.sound]
+'PhysicalLoop.telescope' depends on axioms: [propext, Quot.sound]
+'PhysicalLoop.closed' depends on axioms: [propext, Quot.sound]
+'PhysicalLoop.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalLift.minimax' depends on axioms: [propext, Quot.sound]
+'PhysicalLift.uniform' depends on axioms: [propext, Quot.sound]
+'PhysicalLift.attainWorst' depends on axioms: [propext, Quot.sound]
+'PhysicalLift.attainMean' depends on axioms: [propext, Quot.sound]
+'PhysicalLift.projectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalLift.pairBudget' depends on axioms: [propext, Quot.sound]
 subgroup 0 order 1451520, family orbits [[135], [135]]
 no section ('inconsistent', 292, 8, 83)
 subgroup 1 order 1451520, family orbits [[63, 72], [135]]
@@ -232,6 +278,83 @@ U axis 1 all 256 coefficient pairs, hot and silent, product sign 1
 U axis 5 all 256 coefficient pairs, hot and silent, product sign 1
 195 exact circuit checks against relative angle
 two-slot predicted pass, stabilizer ceiling and ideal 0.6715728752538099 0.7354980121828754
+A on original axes [23, 61, 91, 238, 103, 250, 252, 104]
+native section-preserving paired turns, orbit lengths 120 135
+S² = 6S + 135I, L spectrum (-9 × 45, 3 × 60, 15 × 15), row sum -9
+weight 1/10 coherent success × 10^10 in 1601989531 .. 1601989532 with private sign 43/400
+weight 1/2 coherent success × 10^10 in 5868460697 .. 5868460698 with private sign 121/240
+weight 9/10 coherent success × 10^10 in 9423192732 .. 9423192733 with private sign 1081/1200
+weight 99/100 coherent success × 10^10 in 9980667185 .. 9980667186 with private sign 11881/12000
+weight 999/1000 coherent success × 10^10 in 9999721567 .. 9999721568 with private sign 119881/120000
+width 2 miss counts (singular, charged) [(35, 28), (27, 36)] minus weight 7/34 universal efficiency 64/85
+width 4 miss counts (singular, charged) [(9, 6), (5, 10)] minus weight 9/34 universal efficiency 16/17
+width 8 miss counts (singular, charged) [(2, 1), (0, 3)] minus weight 7/34 universal efficiency 84/85
+width 16 miss counts (singular, charged) [(0, 0), (0, 0)] minus weight 0 universal efficiency 1
+spare transfer columns 256, phase twirl, private reversal
+action length 3.01651113 sharp full probe detection 0.47932121
+action length 4 sharp full probe detection 0.36146944
+action length 10 sharp full probe detection 0.14458778
+native two-bit translator from 8 comparisons and 12 quadratic terms
+real Q,S 120 135 four classes [64, 64, 64, 64] EA one qubit 129/16384 EA saturation 3/256
+real Q,S 496 527 four classes [256, 256, 256, 256] EA one qubit 513/262144 EA saturation 3/1024
+quaternionic Q,S 528 495 four classes [256, 256, 256, 256] EA one qubit 513/262144 EA saturation 3/1024
+minimum uncovered offsets with 2,3 shifts [72, 36] all 1120 Q8 planes cover
+unassisted 4 symbols 33/8192 all code sizes checked through 256
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+R exact tensor-square orbits [1, 120, 135]
+H exact tensor-square orbits [1, 119, 136]
+C exact tensor-square orbits [120, 136]
+k 1 sector survival T+, wedge, sym*, T-, wedge*, sym 1/16 1/2 79/144 1/16 135/272 19/34
+k 2 sector survival T+, wedge, sym*, T-, wedge*, sym 1/8 8/15 125/216 1/8 71/136 10/17
+k 4 sector survival T+, wedge, sym*, T-, wedge*, sym 1/4 3/5 23/36 1/4 281/476 11/17
+k 8 sector survival T+, wedge, sym*, T-, wedge*, sym 1/2 11/15 41/54 1/2 173/238 13/17
+k 16 sector survival T+, wedge, sym*, T-, wedge*, sym 1 1 1 1 1 1
+minimax accept on replacement R H C 1/18 1/32 15/32
+optimal R joint null at weight 8/9, k=1 1/9
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+256 memory budgets, 31 Schmidt-number bucket models and all 65536 signs
+256 exact eight-wire reductions
+R dims [135, 120, 1] perfect information floor 1.0304805583 bits
+H dims [136, 119, 1] perfect information floor 1.0297724209 bits
+C dims [136, 120, 0] perfect information floor 0.9971803989 bits
+64 persistent alternatives under complete depolarization, pass cap 5/8
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+36 native judgments, 65536 cross signs, all character addresses, 8 deletion twins
+hidden multiplicities 1 independent p 1 shared p 1
+hidden multiplicities 2 independent p 1/2 shared p 1
+hidden multiplicities 4 independent p 1/4 shared p 1
+hidden multiplicities 4 independent p 5/8 shared p 1
+hidden multiplicities 256 independent p 1/256 shared p 1
+600 rotated controls, sharp off-diagonal coefficient 2
+physical complement, all 64 order checks essential on original axes
+8 settings, minimum 1/8 dual witnesses 8 two orders 1/32 coherent projection 1/4
+120 settings, minimum 7/15 dual witnesses 120 two orders 98/225 coherent projection 14/15
+136 settings, minimum 8/17 dual witnesses 119 two orders 128/289 coherent projection 16/17
+255 settings, minimum 128/255 dual witnesses 255 two orders 32768/65025 coherent projection 256/255
+coherent complement projection on 256 grades, four full twist tables verified
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+512 signed paths, all 9 verdict deletions, 6720 exact hot triangles
+triangle threshold 5/8, atom 3/4, exact Q[sqrt(3)] grade and spin endpoints
+physical lift: 256 coherent two-square recoveries, 8 classical deletions
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+H²=128I−8H, ranks 85 and 35, uniform 79/96, minimax 45/62
+HH 36, HR 60, RH 60, RR 100 = exactly the 100 hidden coordinates
+16-dimensional centralizer: real at 136, quaternionic at 120
 Native twin [0, 0] [0, 1] all 65536 mask entries, both representative actions
 Six ordered pair orbits under original eight, masks reach every grade
 depth 0 count tables [(120, 135, 0, 0)] largest pair probability 1
@@ -289,6 +412,59 @@ split wires 6 gates 215 raw one 1/2 db280f6b4fc4a805e86649dc9a55550d23eaf2cc3d35
 record wires 7 gates 214 raw one 1/2 649bb139dae606dbdc0296eecfc37ace26b0a902d691cd2e2cd24163fb35a9d5
 double wires 6 gates 126 raw one 1 f08b2969596db46221d96a197b9d1071a2fd4ee0bd6a737a20058792120a028f
 double-reverse wires 6 gates 126 raw one 0 e34768ec2e863107cdc23ff7adfaf8351bba13657a5068e818223a78e891f4f2
+R directions 120 probe basis [6, 9, 105, 151] fiber spectrum [(8, 15)]
+R sites 1 occupied incl idle 16 qubits 4 one-way controlled grades 4
+R sites 17 occupied incl idle 256 qubits 8 one-way controlled grades 128
+R sites 63 occupied incl idle 946 qubits 10 one-way controlled grades 606
+H directions 136 probe basis [9, 105, 151, 6, 33] fiber spectrum [(4, 28), (8, 3)]
+H sites 1 occupied incl idle 32 qubits 5 one-way controlled grades 5
+H sites 17 occupied incl idle 528 qubits 10 one-way controlled grades 165
+H sites 33 occupied incl idle 1024 qubits 10 one-way controlled grades 320
+H sites 63 occupied incl idle 1954 qubits 11 one-way controlled grades 681
+C directions 255 probe basis [1, 2, 4, 8, 16, 32, 64, 128] fiber spectrum [(1, 255)]
+C sites 1 occupied incl idle 256 qubits 8 one-way controlled grades 8
+C sites 17 occupied incl idle 4336 qubits 16 one-way controlled grades 264
+C sites 63 occupied incl idle 16066 qubits 16 one-way controlled grades 1000
+C sites 257 occupied incl idle 65536 qubits 16 one-way controlled grades 4096
+original hot 1,2,3 and all 6720 ordered rotations give the obstruction
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+real-line bell grade {0: Fraction(1, 1)} accept 1
+real-lost bell grade {33: Fraction(1, 1)} accept 0
+protected bell grade {39: Fraction(1, 1)} accept 1
+exterior bell grade {34: Fraction(1, 1)} accept 1
+768 basis and paired turn checks, two identical use windows
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+routing sample output codes [1, 2]
+routing-idle sample output codes [0, 2]
+direct sample output codes [8]
+detour sample output codes [136]
+outer-direct sample output codes [8]
+outer-detour sample output codes [8]
+rerouted sample output codes [8]
+idle sample output codes [0]
+other sample output codes [12]
+mix sample output codes [136, 204]
+return sample output codes [2]
+idle-return sample output codes [0]
+R 17 bodies, 76 wires, 287 gates per array including H, 2040 signed Pauli transports
+H 17 bodies, 78 wires, 390 gates per array including H, 2312 signed Pauli transports
+C 17 bodies, 84 wires, 1125 gates per array including H, 4335 signed Pauli transports
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+same 255 settings, mean rejection 0 inferred p 1
+split 255 settings, mean rejection 1 inferred p 1/256
+twist 255 settings, mean rejection 128/255 inferred p 1/2
+partial 255 settings, mean rejection 32/85 inferred p 5/8
+moved 255 settings, mean rejection 0 inferred p 1
+Both hidden twists preserve all 65536 cross signs
 Exact binomial tail, missing shot and chronology tests passed.
 Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
 Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
@@ -310,4 +486,4 @@ tag (1, 0, 1, 0) D² 1 escaped d 1 saturates p 1/2
 tag (2108, 1054, 1054, 1) D² 39492308377120/44428850257009 escaped d 4445772/6665497 saturates p 4445772/6665497
 classical leakage saturation m=1,2,16,256,512,527 for orbit 527
 classical leakage saturation m=1,2,16,256,512,527 for orbit 496
-PASS · pinned reports, 13 Lean files, native programs, controller, erasures, physical test simulations
+PASS · pinned reports, 22 Lean files, native programs, controller, erasures, physical test simulations
