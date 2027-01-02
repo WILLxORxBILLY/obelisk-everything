@@ -884,7 +884,11 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   exactly when x1 and x2 are (`Fork.not_claw_shows`), so they keep apart by meaning alone when the partners are silent, as
   on the square net of places, and meet in a start of links; but one step later [[y, x1], x2] and [[y, x2], x1] both mean
   y + x1 + x2, so the branches rejoin in meaning, and only a law that looks at the company (against P2) could stop that. So
-  way two needs the pulls to keep to their links, not the branches to keep apart.
+  way two needs the pulls to keep to their links, not the branches to keep apart. *Proved by Pusey as step 394 (staged, not pushed):* always one of
+  the two (`Branches.meet_or_rejoin`): other partners, the siblings meet; silent partners, they do not, and then each is
+  other to the other's partner; and in the silent case the rejoined things are one and the same, sign included
+  (`Branches.same_thing`; native `s394_two_branches.obl`, 8 judgments). Open: how far apart in space two branches can get
+  before they are one again, that is whether a thing can be in two places far enough apart for its pull to be told apart.
 - *Open:* why four directions (run 89 squeezed it for a start of links; run 90 shows our start is not one, so four is the
   least number in which lengths tell something of their own, not forced; step 378: 10 = 10 marks four and does not force
   it); what a mass is (step 374, landed); the strength, as above; what makes the first pair silent (Ellis, next).
