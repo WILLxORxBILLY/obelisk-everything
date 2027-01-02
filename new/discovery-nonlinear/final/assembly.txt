@@ -1,0 +1,127 @@
+1100:	mov    edx,0x2e0
+1105:	vmovdqa64 zmm6,ZMMWORD PTR [rip+0x1071]        # 2180 <_fini+0xccc>
+110f:	vmovdqa64 zmm3,ZMMWORD PTR [rip+0x1167]        # 2280 <_fini+0xdcc>
+1119:	kmovb  k3,BYTE PTR [rip+0xf02]        # 2023 <_fini+0xb6f>
+1121:	kmovb  k4,BYTE PTR [rip+0xedd]        # 2006 <_fini+0xb52>
+1129:	kmovb  k5,BYTE PTR [rip+0xf52]        # 2083 <_fini+0xbcf>
+1131:	pext   edx,edi,edx
+1136:	vmovdqa64 zmm5,ZMMWORD PTR [rip+0x1240]        # 2380 <_fini+0xecc>
+1140:	vmovdqa64 zmm4,ZMMWORD PTR [rip+0x13b6]        # 2500 <_fini+0x104c>
+114a:	kmovb  k6,BYTE PTR [rip+0xf51]        # 20a3 <_fini+0xbef>
+1152:	kmovb  k7,BYTE PTR [rip+0xfe9]        # 2143 <_fini+0xc8f>
+115a:	mov    eax,edi
+115c:	vmovdqa64 zmm7,ZMMWORD PTR [rip+0x149a]        # 2600 <_fini+0x114c>
+1166:	vpbroadcastb zmm1,edx
+116c:	mov    edx,0x11f
+1171:	pext   edx,edi,edx
+1176:	vpbroadcastb zmm0,edx
+117c:	vpermb zmm2,zmm0,ZMMWORD PTR [rip+0xe7a]        # 2000 <_fini+0xb4c>
+1186:	vpermb zmm0,zmm0,ZMMWORD PTR [rip+0xeb0]        # 2040 <_fini+0xb8c>
+1190:	mov    edx,esi
+1192:	and    edx,0x1
+1195:	neg    edx
+1197:	shl    rax,0x30
+119b:	vpaddb zmm0,zmm1,zmm0
+11a1:	vpcmpltud k2,zmm1,zmm2
+11a8:	vmovdqa64 zmm1,ZMMWORD PTR [rip+0xece]        # 2080 <_fini+0xbcc>
+11b2:	vmovdqa64 zmm2,ZMMWORD PTR [rip+0xf44]        # 2100 <_fini+0xc4c>
+11bc:	vpmovd2m k1,zmm0
+11c2:	vpermt2b zmm6,zmm0,ZMMWORD PTR [rip+0xff4]        # 21c0 <_fini+0xd0c>
+11cc:	vpermt2b zmm3,zmm0,ZMMWORD PTR [rip+0x10ea]        # 22c0 <_fini+0xe0c>
+11d6:	vpermt2b zmm5,zmm0,ZMMWORD PTR [rip+0x11e0]        # 23c0 <_fini+0xf0c>
+11e0:	vpermt2b zmm4,zmm0,ZMMWORD PTR [rip+0x1356]        # 2540 <_fini+0x108c>
+11ea:	vpermt2b zmm7,zmm0,ZMMWORD PTR [rip+0x144c]        # 2640 <_fini+0x118c>
+11f4:	vpermt2b zmm2,zmm0,ZMMWORD PTR [rip+0xf42]        # 2140 <_fini+0xc8c>
+11fe:	vpermt2b zmm1,zmm0,ZMMWORD PTR [rip+0xeb8]        # 20c0 <_fini+0xc0c>
+1208:	vmovdqa32 zmm1{k1},zmm2
+120e:	vmovdqa64 zmm2,ZMMWORD PTR [rip+0xfe8]        # 2200 <_fini+0xd4c>
+1218:	vpermt2b zmm2,zmm0,ZMMWORD PTR [rip+0x101e]        # 2240 <_fini+0xd8c>
+1222:	vmovdqa32 zmm6{k1},zmm2
+1228:	vmovdqa64 zmm2,ZMMWORD PTR [rip+0x10ce]        # 2300 <_fini+0xe4c>
+1232:	vmovdqa64 zmm1{k3},zmm6
+1238:	kmovb  k3,BYTE PTR [rip+0xefc]        # 213c <_fini+0xc88>
+1240:	vpermt2b zmm2,zmm0,ZMMWORD PTR [rip+0x10f6]        # 2340 <_fini+0xe8c>
+124a:	vmovdqa32 zmm3{k1},zmm2
+1250:	vmovdqa64 zmm2,ZMMWORD PTR [rip+0x11a6]        # 2400 <_fini+0xf4c>
+125a:	vpermt2b zmm2,zmm0,ZMMWORD PTR [rip+0x11dc]        # 2440 <_fini+0xf8c>
+1264:	vmovdqa32 zmm5{k1},zmm2
+126a:	vmovdqa64 zmm2,ZMMWORD PTR [rip+0x120c]        # 2480 <_fini+0xfcc>
+1274:	vmovdqa64 zmm3{k4},zmm5
+127a:	vmovdqa64 zmm1{k6},zmm3
+1280:	vpxor  xmm3,xmm3,xmm3
+1284:	vpermt2b zmm2,zmm0,ZMMWORD PTR [rip+0x1232]        # 24c0 <_fini+0x100c>
+128e:	vmovdqa32 zmm2{k1},zmm4
+1294:	vmovdqa64 zmm4,ZMMWORD PTR [rip+0x12e2]        # 2580 <_fini+0x10cc>
+129e:	vpermt2b zmm4,zmm0,ZMMWORD PTR [rip+0x1318]        # 25c0 <_fini+0x110c>
+12a8:	vmovdqa32 zmm4{k1},zmm7
+12ae:	vmovdqa64 zmm2{k5},zmm4
+12b4:	vmovdqa64 zmm2{k7},zmm3
+12ba:	vmovdqa64 zmm3,ZMMWORD PTR [rip+0x13bc]        # 2680 <_fini+0x11cc>
+12c4:	vmovdqa64 zmm8,ZMMWORD PTR [rip+0x14f2]        # 27c0 <_fini+0x130c>
+12ce:	vmovdqa64 zmm7,ZMMWORD PTR [rip+0x1768]        # 2a40 <_fini+0x158c>
+12d8:	vmovdqa64 zmm5,ZMMWORD PTR [rip+0x191e]        # 2c00 <_fini+0x174c>
+12e2:	vmovdqa64 zmm6,ZMMWORD PTR [rip+0x1a54]        # 2d40 <_fini+0x188c>
+12ec:	vpblendmq zmm4{k3},zmm1,zmm2
+12f2:	vmovdqa64 zmm1,ZMMWORD PTR [rip+0x1404]        # 2700 <_fini+0x124c>
+12fc:	vmovdqa64 zmm2,ZMMWORD PTR [rip+0x15fa]        # 2900 <_fini+0x144c>
+1306:	vpermt2b zmm3,zmm0,ZMMWORD PTR [rip+0x13b0]        # 26c0 <_fini+0x120c>
+1310:	vpermt2b zmm8,zmm0,ZMMWORD PTR [rip+0x14e6]        # 2800 <_fini+0x134c>
+131a:	vpermt2b zmm7,zmm0,ZMMWORD PTR [rip+0x175c]        # 2a80 <_fini+0x15cc>
+1324:	vpermt2b zmm5,zmm0,ZMMWORD PTR [rip+0x1912]        # 2c40 <_fini+0x178c>
+132e:	vpermt2b zmm6,zmm0,ZMMWORD PTR [rip+0x1a48]        # 2d80 <_fini+0x18cc>
+1338:	vpermt2b zmm1,zmm0,ZMMWORD PTR [rip+0x13fe]        # 2740 <_fini+0x128c>
+1342:	vpermt2b zmm2,zmm0,ZMMWORD PTR [rip+0x15f4]        # 2940 <_fini+0x148c>
+134c:	vmovdqa32 zmm3{k1},zmm1
+1352:	vmovdqa64 zmm1,ZMMWORD PTR [rip+0x14e4]        # 2840 <_fini+0x138c>
+135c:	vgf2p8affineqb zmm3,zmm3,ZMMWORD PTR [rip+0x1419],0x0        # 2780 <_fini+0x12cc>
+1367:	vpermt2b zmm1,zmm0,ZMMWORD PTR [rip+0x150f]        # 2880 <_fini+0x13cc>
+1371:	vmovdqa32 zmm8{k1},zmm1
+1377:	vmovdqa64 zmm1,ZMMWORD PTR [rip+0x15ff]        # 2980 <_fini+0x14cc>
+1381:	vgf2p8affineqb zmm8,zmm8,ZMMWORD PTR [rip+0x1534],0x0        # 28c0 <_fini+0x140c>
+138c:	vpermt2b zmm1,zmm0,ZMMWORD PTR [rip+0x162a]        # 29c0 <_fini+0x150c>
+1396:	vmovdqa32 zmm2{k1},zmm1
+139c:	vmovdqa64 zmm1,ZMMWORD PTR [rip+0x171a]        # 2ac0 <_fini+0x160c>
+13a6:	vgf2p8affineqb zmm2,zmm2,ZMMWORD PTR [rip+0x164f],0x0        # 2a00 <_fini+0x154c>
+13b1:	vpermt2b zmm1,zmm0,ZMMWORD PTR [rip+0x1745]        # 2b00 <_fini+0x164c>
+13bb:	vmovdqa32 zmm7{k1},zmm1
+13c1:	vmovdqa64 zmm1,ZMMWORD PTR [rip+0x17b5]        # 2b80 <_fini+0x16cc>
+13cb:	vgf2p8affineqb zmm7,zmm7,ZMMWORD PTR [rip+0x176a],0x0        # 2b40 <_fini+0x168c>
+13d6:	vpermt2b zmm1,zmm0,ZMMWORD PTR [rip+0x17e0]        # 2bc0 <_fini+0x170c>
+13e0:	vmovdqa32 zmm1{k1},zmm5
+13e6:	vmovdqa64 zmm5,ZMMWORD PTR [rip+0x18d0]        # 2cc0 <_fini+0x180c>
+13f0:	vgf2p8affineqb zmm1,zmm1,ZMMWORD PTR [rip+0x1885],0x0        # 2c80 <_fini+0x17cc>
+13fb:	vpermt2b zmm5,zmm0,ZMMWORD PTR [rip+0x18fb]        # 2d00 <_fini+0x184c>
+1405:	vmovdqa32 zmm5{k1},zmm6
+140b:	vmovdqa64 zmm6,ZMMWORD PTR [rip+0x19eb]        # 2e00 <_fini+0x194c>
+1415:	vgf2p8affineqb zmm5,zmm5,ZMMWORD PTR [rip+0x19a0],0x0        # 2dc0 <_fini+0x190c>
+1420:	vpermt2b zmm6,zmm0,ZMMWORD PTR [rip+0x1a16]        # 2e40 <_fini+0x198c>
+142a:	vmovdqa64 zmm9,ZMMWORD PTR [rip+0x1a4c]        # 2e80 <_fini+0x19cc>
+1434:	vpermi2b zmm0,zmm9,ZMMWORD PTR [rip+0x1a82]        # 2ec0 <_fini+0x1a0c>
+143e:	vmovdqa32 zmm6{k1},zmm0
+1444:	kmovw  k1,edx
+1448:	mov    edx,esi
+144a:	shr    edx,1
+144c:	vmovdqa32 zmm0,zmm1
+1452:	vmovdqa32 zmm3{k1},zmm8
+1458:	vgf2p8affineqb zmm6,zmm6,ZMMWORD PTR [rip+0x1a9d],0x0        # 2f00 <_fini+0x1a4c>
+1463:	vmovdqa32 zmm2{k1},zmm7
+1469:	vpxor  xmm1,xmm1,xmm1
+146d:	shr    esi,0x2
+1470:	vpxord zmm0{k1},zmm6,zmm5
+1476:	and    edx,0x1
+1479:	and    esi,0x1
+147c:	neg    edx
+147e:	neg    esi
+1480:	kmovw  k1,edx
+1484:	kmovw  k4,esi
+1488:	vpblendmd zmm2{k1},zmm3,zmm2
+148e:	vmovdqa32 zmm0{k1},zmm1
+1494:	vpblendmd zmm0{k4},zmm2,zmm0
+149a:	vpxord zmm1{k2}{z},zmm0,zmm4
+14a0:	vpmovqb xmm0,zmm1
+14a6:	vmovq  rdx,xmm0
+14ab:	xor    rax,rdx
+14ae:	vzeroupper
+14b1:	ret
+
+Disassembly of section .fini:
