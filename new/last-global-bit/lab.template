@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk • The first move</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182f3c;background:#f2f2ed;font:15px/1.48 system-ui,sans-serif}
+main{max-width:1190px;padding:24px 3%;margin:auto}header,.line,.tools{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #acbcc0;padding-bottom:12px}
+header,small,output,label,.mono{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.06em;color:#0c665d}
+h1,h2,p{margin:0}h1,h2{font:clamp(37px,4.1vw,58px)/1.1 Georgia,serif;letter-spacing:-.032em;margin:17px 0 9px}h2{font-size:26px;letter-spacing:-.02em;margin:4px 0 10px}
+p{color:#455f72;max-width:92ch}.grid{display:grid;gap:15px;margin:16px 0;grid-template-columns:1.38fr 1fr}
+section{padding:19px;background:white;border:1px solid #d0d8d5;border-radius:12px;min-width:0}
+.tools{justify-content:flex-start;margin:13px 0}button,select{font:inherit;font-size:14px;background:#fff;color:#17364c;border:1px solid #98abb3;max-width:100%;cursor:pointer;padding:6px;border-radius:6px}
+input{flex:1;min-width:65px;accent-color:#04736b}
+.note{border-radius:7px;color:#16574f;background:#ebf5f0;padding:12px;margin:10px 0}
+.dark{background:#142e40;color:white}.dark p,.dark small,.dark label,.dark output{color:#c5dadf}
+#paths{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+table{border-collapse:collapse;width:100%;font:14px ui-monospace,monospace;text-align:center}
+caption{font:600 13px system-ui;padding:5px}th{font-size:11px;color:#a8c7d0}th,td{padding:5px 1px}
+td{border-top:1px solid #3c5668}tr.on td{background:#28546a}
+.act{color:#ffa775}.state{color:#80eed0}.cold{opacity:.55}.badge{font:600 14px ui-monospace,monospace;color:#8ae9d4;padding:12px 0}
+#grams{display:flex;gap:12px;margin:12px 0}figure{flex:1;margin:0;min-width:0}
+figcaption{font:13px monospace;margin:6px 0}svg{display:block;width:100%}
+.track{display:flex;gap:4px;flex-wrap:wrap;font:600 13px monospace;margin:10px 0}
+.track b{border-radius:4px;background:#e8efef;padding:6px}.track .f{background:#0d7465;color:white}
+#verdict{font-size:18px}#example{padding-left:0;list-style:none}#example li{margin-bottom:8px;border-bottom:1px solid #dee5e6;padding:5px 0;font-size:14px}
+footer{color:#4b626f;font-size:13px}strong{color:#994213}
+@media(max-width:840px){.grid{grid-template-columns:1fr}main{padding:15px 3%}section{padding:14px}header{font-size:10px}table{font-size:12px}#paths{gap:6px}th{font-size:10px}}
+</style>
+<main><header><span>OBELISK &nbsp; / &nbsp; THE LAST GLOBAL BIT</span><span>08 PORTS &nbsp; • &nbsp; 256 INPUTS &nbsp; • &nbsp; OFFLINE</span></header>
+<h1>Did 255 fire first?</h1>
+<p>One history begins with actor 255. The other never calls it. Both restore every input. Compare the internal records, then see what an external reading can reveal.</p>
+<div class="grid">
+<section class="dark"><small>01 &nbsp; / &nbsp; EXACT TRAJECTORIES</small><h2>Two eight-turn words</h2>
+<div class="tools"><label for="launch">Input</label><input type="range" id="launch" min="0" max="255" value="1" oninput="render()"><output id="mask"></output><button onclick="next()">Next all-hot input</button></div>
+<div id="paths"></div>
+<div class="tools"><label for="step">Cut</label><input id="step" type="range" min="0" max="8" value="1" oninput="render()"><output id="position"></output></div>
+<div class="badge" id="status"></div>
+<p id="reading"></p></section>
+<section><small>02 &nbsp; / &nbsp; INTERNAL COMPARISONS</small><h2>What the two histories share</h2>
+<p>Each row is a profile. The first eight are actors, followed by the nine probe states. Teal means positive comparison. The crosshair marks the selected state.</p>
+<div id="grams"></div><div id="verdict" class="note"></div>
+<p id="more"></p></section>
+<section><small>03 &nbsp; / &nbsp; SAME TRANSFORMATION</small><h2>Six actors in place of one</h2>
+<p>Keep the input above. Every actor in a layer commutes with the others. Teal actors move this input. Comparison and charge below use the complete layer.</p>
+<div class="tools"><select id="layer" aria-label="Commuting layer" onchange="layer()"></select></div>
+<div class="track" id="actors"></div><div id="map" class="note"></div>
+<p>There are 32 invariant commuting sets. The six-actor replacement gives the same complete map as 255. A nonempty layer can also restore every case.</p></section>
+<section><small>04 &nbsp; / &nbsp; CHANGE-ONLY OBSERVER</small><h2>Where firstness is forced</h2>
+<div class="tools"><select id="sample" aria-label="Clockless example" onchange="example()"><option value="0">Constant edge record</option><option value="1">Slide a hidden turn</option><option value="2">Erase a hidden turn</option></select></div>
+<ul id="example"></ul><div id="decision" class="note"></div>
+<p>Given exact endpoints and a complete list of edge-record changes, 255 must move first exactly when the endpoints differ and the list is empty.</p>
+</section></div>
+<footer>Numbers are binary profile masks. Q is the historical binary charge. These are possible executions of the evaluator. The controls supply the input, observation interval and menu of turns.</footer>
+</main>
+<script>
+const D=@@DATA@@,el=id=>document.getElementById(id),put=(id,s)=>el(id).innerHTML=s
+const parity=n=>{let r=0;while(n){r^=1;n&=n-1}return r}
+const B=(x,y)=>parity(D.rows[x]&y)
+const T=(a,x)=>x^(B(a,x)?a:0)
+function next(){el('launch').value=D.hot.find(x=>x>+el('launch').value)??D.hot[0];render()}
+function render(){
+ let x=+el('launch').value,k=+el('step').value,h='',g='',states=[],M=[],C=[]
+ put('mask',x);put('position',k+' / 8')
+ for(let i=0;i<2;i++){
+  let P=D.paths[i][x],W=D.words[i],L=W.concat(P),s='AB'[i];states.push(P[k])
+  h+='<table><caption>History '+s+'</caption><tr><th>Cut</th><th>Actor</th><th>State</th><th>Q</th></tr>'
+  for(let j=0;j<=8;j++){
+    let a=W[j-1],y=P[j],hit=j&&y!==P[j-1]
+    if(j&&T(a,P[j-1])!==y)throw Error('state')
+    h+='<tr class="'+(k===j?'on':'')+'"><td>'+j+'</td><td class="'+(a===255?'act':'')+(!hit?' cold':'')+'">'+(a||'–')+'</td><td class="'+(hit?'state':'')+'">'+y+'</td><td>'+D.charge[y]+'</td></tr>'
+  }
+  h+='</table>';let m=[];g+='<figure><figcaption>History '+s+'</figcaption><svg viewBox="0 0 170 170" aria-label="Comparison matrix '+s+'">'
+  for(let a=0;a<17;a++)for(let b=0;b<17;b++){
+   let u=B(L[a],L[b]);m.push(u)
+   g+='<rect x="'+10*b+'" y="'+10*a+'" width="9" height="9" fill="'+(u?'#087b6b':'#e0e8eb')+'"><title>'+L[a]+' × '+L[b]+' = '+u+'</title></rect>'
+  }
+  M.push(m);C.push(L.map(a=>D.charge[a]));let j=85+10*k
+  g+='<path d="M80 0V170 M0 80H170" stroke="#1b3651" stroke-width="1.4"/><path d="M'+j+' 0V170 M0 '+j+'H170" stroke="#de772b" stroke-width="1.6"/></svg></figure>'
+ }
+ put('paths',h);put('grams',g)
+ let n=M[0].filter((v,j)=>v!==M[1][j]).length,q=C[0].filter((v,j)=>v!==C[1][j]).length
+ put('verdict','<b>'+n+' / 289</b> comparisons differ<br><b>'+q+' / 17</b> charges differ')
+ put('more','The full matrices and charges agree on all 16 inputs where every turn moves. The number of effective turns agrees on all 256 inputs.')
+ put('status',D.counts[x]+' effective moves each · state '+states.join(' vs '))
+ let e=D.edges.find(([a,b])=>B(a^b,states[0]^states[1]))
+ put('reading',e?'At cut '+k+' the externally named edge '+e.join(' + ')+' sees '+states.map(y=>B(e[0]^e[1],y)).join(' versus ')+'. Its reading distinguishes the histories here.':'No elementary edge reading distinguishes this cut.')
+ layer()
+}
+function layer(){
+ let x=+el('launch').value,U=D.layers[+el('layer').value],y=x
+ put('actors',U.actors.map(a=>{let b=B(a,y);y=T(a,y);return '<b class="'+(b?'f':'')+'">'+a+'</b>'}).join('')||'Empty word')
+ put('map','<b>'+x+' → '+y+'</b> &nbsp;·&nbsp; '+U.sizes[x]+' moves &nbsp;·&nbsp; Q '+D.charge[x]+' → '+D.charge[y]+'<br>Edge record '+(D.record[x]===D.record[y]?'unchanged':'changed')+' · '+(U.image===254?'Same map as 255':U.image===1?'Identity map':'Other map'))
+ return y
+}
+function example(){
+ let i=+el('sample').value,u=D.examples[i]
+ put('example',u.paths.map((p,j)=>'<li><b>'+(u.words[j].join(', ')||'Empty')+'</b> &nbsp;·&nbsp; '+p.join(' → ')+'</li>').join(''))
+ put('decision',['From 1 to 254 a hidden change is forced. From 1 back to 1, silence remains possible.','Both orders give the same compressed record and endpoint. Even their lengths agree.','These histories have different lengths, yet both reach 255. The second has no 255 actor.'][i])
+}
+put('layer',D.layers.map((u,i)=>'<option value="'+i+'">Set '+(i+1)+' · '+u.actors.length+' actors · 1 → '+u.image+'</option>').join(''))
+el('layer').value=D.layers.findIndex(u=>u.actors.length===6&&u.image===254)
+render();example()
+</script></html>

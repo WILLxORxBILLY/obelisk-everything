@@ -1,5 +1,16 @@
 # Does 255 have to fire first?
 
+**The primitives alone do not force 255 to fire first.** Even an exact observation of the full hidden transformation would leave open whether actor 255 was used. There is a positive criterion with explicit observations. With exact endpoints and a complete ordered record of elementary edge changes, 255 must be the first effective turn of that interval exactly when the endpoints differ and there were no edge changes.
+
+[Clockless proof and counts](CLOCKLESS.md) · [Anonymous replacement](LAYERS.md) · [Matched histories](TWINS.md) · [Lean](Clockless.lean)
+
+[Interactive lab](Lab.html) · [Sources and verification](HANDOFF.md) · [Run log](Replay.txt) · [Archive](Obelisk-Last-Global-Bit.zip)
+
+![Eight-step histories, comparison matrices and change-only observer](Preview.png)
+
+## Formulation
+
+
 Remove both nonidentity and source minimization. Keep the historical cube as an unnumbered set of ports. Retain all generated profiles when turns are permitted. No launch, evidence of a transition, charge change, parent graph or calendar is presumed.
 
 ## The earlier “last bit” was hiding two different questions
