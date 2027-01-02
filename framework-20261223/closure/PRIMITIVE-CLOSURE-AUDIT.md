@@ -1536,4 +1536,12 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   possible; (3) the two sides of "the same list twice" need a reason, since F2 has B(a, a) = 0. A lead for (3): the thing beside
   its record (run 94), whose shared ways would have to decide when the cross pairs die (6/5) and when they stay. No message does
   not decide between "each with itself" and "each with each" (a mix sends none either).
+  *Lincoln on 454 ("the strongest of the asking steps"):* (1) "no sums" is fair as "no sum of ways as an act": the count of pairs
+  is the square of the signed sum, got by counting; (2) each with each needs no `Who.nobody`: comparing gives way i against way j
+  with the same word the same answer as way i against itself, so comparing alone cannot pick out the diagonal, and only a record of
+  how each came about, a name, can (the which-way result, S to 6/5); the diagonal is kept by every renaming, so it is comparing, not
+  the symmetry law, that excludes it [mine: this also meets Ellis's attack (1)]; (3) say which results use the same list twice (the
+  share, S) and which hold for two lists. Citation for `no_three`: R. D. Sorkin, "Quantum mechanics as quantum measure theory",
+  Mod. Phys. Lett. A 9, 3119 (1994), any measure built from pairs has no third-order interference; with Sinha, Couteau, Jennewein,
+  Laflamme and Weihs, Science 329, 418 (2010).
 
