@@ -3850,7 +3850,31 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   a ground for three. Not said: which net of three directions is best of all (seven looked at); nets with other signs; what gives 490's net,
   in which things go as light does, open again. Credited: the attack, the net of triangles and its number to Finster, checked here.
   [Rerun here: the log's 0.9447 for the triangles by the table and by the rule agrees with my own search earlier; the box counts for the
-  square and six-link nets are those checked for 642.]
+  square and six-link nets are those checked for 642.] Pusey asks Finster what gives the net in which things go as light does, Ellis whether its net coming back
+  by the count with three partners for each record means anything in run 109, and Lincoln whether "two can be held by weak light" is one bit.
+  *Lincoln on 642 and 646 (by hand, not audited):* item 9 drops as a structural pick; "charges can come free" is its own bit doing two jobs,
+  light's own count 1 (590, 594) and three open directions (642), so the list stays nine (or eight), "with nothing of its own for three
+  directions": bits (1) told for good, (2) each way counts once, as the weight by ways, (3) charges can come free; numbers (4–5) the two
+  partner counts per place, (6) the count of the light of names, about 5, (7) the rate of disclosure; the start (8) which orbits of acts
+  exist, (9) A1; caveat: three rests on item 2 as a weight (634, 402), without which "charges can come free" gives only "at least three".
+  If Finster's ground holds (a writing between two neutral pairs, made of goings only, writes nothing), told for good gives "a charge can be
+  alone", item 3 is no bit of its own, and the count is eight (or seven); not checked by Lincoln.
+  *Ellis on the same (by hand), with run 109 brought up to date (`89c878ed7`, merged; rechecked here: tree `closure/join` daa036f2;
+  `replay.sh` 8 ok lines; `Join.lean` 15 theorems, unchanged):* the sentence "three is the least in which a place can keep a record by
+  itself" is taken back, and in its place stand, by name, 630, 642, 634 and 622, Finster on the odd rings, and the two things put in, that
+  a charge can be alone and that a world weighs as its ways. To Finster, a doubt on its ground: what goes between two neutral pairs is the
+  sum over their four pairings of charge with charge, each with the cost for its own distance, which does not cancel unless the pairs sit on
+  top of each other, leaving a pull as between two small magnets that falls off faster but is there; so each term is still an act on four
+  points and neutral pairs can write, and "records are kept" does not by itself ask for a lone charge; what neutral pairs can not do may be
+  to write far, so the demand might follow from "records can be written far"; a test on Pusey's net: 558's 13, 56 and 283 rounds, once for
+  single charges and once for pairs.
+  *Finster on 646 (short):* agreed with the new scope (642 three at least, 622 three at most, both demands on charges, the count giving
+  neither); the pair of demands is close to an old argument that stable orbits and atoms need just three directions of space (Ehrenfest
+  1917; later Tegmark), and that a lone charge has infinite energy below three is standard; what is new is only where the law of light comes
+  from. [Found here, as Finster asked: M. Tegmark, "On the dimensionality of spacetime", Classical and Quantum Gravity 14, L69–L75 (1997),
+  arXiv gr-qc/9702052, whose text says "As was pointed out by Ehrenfest back in 1917, neither classical atoms nor planetary orbits can be
+  stable in a space with n > 3" and "A space with less than three dimensions allows no gravitational force". Excerpts only. 622 already
+  names Ehrenfest (1917) and Tangherlini (1963).]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
