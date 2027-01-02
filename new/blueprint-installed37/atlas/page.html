@@ -1,0 +1,64 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Blueprint 37 · Live station laboratory</title>
+<style>
+*{box-sizing:border-box}body{color:#153445;background:#f5f5ee;font:16px/1.45 system-ui;margin:0}main{margin:auto;max-width:1090px;padding:clamp(12px,3vw,34px)}h1,h2{font:500 38px/1.12 Georgia;margin:.25em 0}h2{font-size:24px}.tag,small{font-size:12px;color:#046957;letter-spacing:.09em;font-weight:700}.tag{text-transform:uppercase}button,select{font:inherit;padding:8px 11px;border:1px solid #bdcfcc;border-radius:6px;background:white;color:inherit;cursor:pointer;max-width:100%}button:hover,button:focus{outline:2px solid #b06930}button[disabled]{opacity:.55}button.primary{color:white;background:#006c59}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:17px}.panel{background:white;padding:14px;border:1px solid #d4dcda;border-radius:12px;min-width:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);border-radius:9px;padding:13px;background:#153445;color:#f4faf7;margin:16px 0;gap:8px}.stats b{display:block;color:#98edd4;font-size:26px;font-variant-numeric:tabular-nums}.stats span{font-size:14px}.note{font-size:14px;color:#3e5861}svg{max-width:100%;display:block}svg text{font:600 15px system-ui}svg g[role=button]{cursor:pointer}svg g[role=button]:hover circle,svg g:focus circle{stroke:#cc5a1a;stroke-width:4px}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}td,th{padding:5px 6px;border-bottom:1px solid #dae3e1;white-space:nowrap}th{font-size:12px}.wrap{overflow:auto;max-height:280px}.yes{color:#006451;font-weight:700}.new{color:#a9421b;font-weight:700}p{margin:.7em 0}.call{padding:12px;background:#f2f6f4;border-radius:6px;margin:10px 0;min-height:86px;font-size:15px}#status{font-weight:650;color:#8e3815}label{max-width:100%}section{margin-top:14px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}h1{font-size:30px}body{font-size:15px}.panel{padding:10px}.stats{padding:9px}.stats span{font-size:12px}.stats b{font-size:22px}button,select{font-size:14px}.wrap{max-height:230px}}
+</style>
+<main><div class=tag>Obelisk &nbsp; / &nbsp; Blueprint 37 &nbsp; / &nbsp; Live laboratory</div>
+<h1>Can every choice expose a split?</h1>
+<p>Click a station to offer its own expression. Matching letters share one live grade. A green station changes it. Grey means the offer is silent. Try the last-name split and repeat station 1, then let the next green stations act.</p>
+<div class=row><label>Bank <select id=bank><option>E</option><option>U</option></select></label><label>Wiring <select id=wire></select></label><button id=one>All shared</button><button id=last>Last-name split</button><button id=all>Separate</button></div>
+<div class=stats><div><b id=count>0</b><span>Residents reached</span></div><div><b id=live>0</b><span>Effective / offered</span></div><div><b id=delay>7</b><span>Worst effective delay at launch</span></div></div>
+<div class=grid><div class=panel>
+<svg viewBox="0 0 400 375" id=ring aria-label="Station ring and current grades"></svg>
+<div class=row><button class=primary id=go>Next effective</button><button id=stall>Repeat 1</button><button id=sweep>Offer 1–7</button><button id=undo>Undo</button><button id=reset>Reset</button></div>
+<p class=note>Solid dots show effective offers. The central number is the fresh-event count. “Next effective” scans the installation from 1 as a demonstration. That scan is external. The proof allows any effective choice.</p>
+</div><div class=panel><h2>Local contact</h2>
+<div id=status aria-live=polite></div><div id=gate class=call></div>
+<div class=wrap><table><thead><tr><th>Site</th><th>Block</th><th>Grade</th><th>Actor</th><th>Hit</th><th>Fresh</th></tr></thead><tbody id=cells></tbody></table></div>
+<h2>Receipt and inverse</h2><div class=wrap><table><thead><tr><th>#</th><th>Site</th><th>Before</th><th>After</th><th>Hit</th><th>Fresh</th></tr></thead><tbody id=log></tbody></table></div>
+<p class=note>Undo reconstructs the actor from the station and fresh bit when the hit is one. The viewer also keeps signed values to check the result. A fresh event after the first proves a split.</p></div></div>
+<section class=panel><h2>Where seven calls are necessary</h2><p class=note>All 876 split installations, grouped by the longest first block in cyclic order. Select a row to load an example.</p><div id=bars></div></section>
+</main><script>
+const data=DATA_JSON,$=i=>document.getElementById(i),forms=[22,41,73,134,97,146,148,104]
+function parity(n){let s=0;while(n){s^=1;n&=n-1}return s}
+function eta(x,y){let r=0;forms.forEach((f,i)=>{if(x>>i&1)r^=(1<<i)|(f&((1<<i)-1))});return parity(r&y)}
+const B=(x,y)=>eta(x,y)^eta(y,x),fmt=z=>(z<0?'−':'+')+Math.abs(z),letters='ABCDEFG'
+function turn(a,z,back=false){let t=Math.abs(z);if(!B(a,t))return z;return (a^t)*(((z<0)^eta(a,t)^back)?-1:1)}
+let H,X,S,P,Z,T
+function contact(i,old){
+const z=Math.abs(old),d=H[i],v=H[(i+6)%7],p=B(d,z),q=B(v,z),w=v^z^(p*d),r=B(z,w),u=d^(r*(z^w)),h=B(u,z),f=h*(1-B(d,u)),y=turn(u,old)
+if(h!==q||f!==Number(z===X))throw Error('gate')
+return {i,d,v,p,q,w,r,u,h,f,y,old}
+}
+function reset(){
+const c=data[$('bank').value].clique;X=c[0];H=c.slice(1).map(v=>v^X);[P,S]=data.parts[+$('wire').value];Z=P.map(()=>X);T=[];draw()
+}
+function step(i,paint=true){
+let t=contact(i,Z[P[i]]);Z[P[i]]=t.y;T.push(t);if(paint)draw()
+}
+function undo(paint=true){if(!T.length)return;let {i,h,f,old}=T.pop(),j=P[i]
+if(h)Z[j]=turn(H[i]^(f?0:H[(i+6)%7]),Z[j],true);if(Z[j]!==old)throw Error('inverse');if(paint)draw()}
+function choose(j){$('wire').value=j;reset()}
+function model(){return P.map((j,i)=>contact(i,Z[j]))}
+function draw(){
+const C=model(),n=T.reduce((s,t)=>s+t.f,0),nH=T.reduce((s,t)=>s+t.h,0),m=Math.max(...S),t=T.at(-1)
+$('count').textContent=n;$('live').textContent=nH+' / '+T.length;$('delay').textContent=m||'Shared'
+$('status').textContent=n>=2?'Split exposed on offer '+(T.findIndex((s,k)=>k&&s.f)+1):new Set(T.map(t=>t.i)).size===7?'All seven visited · one resident':'No split established yet'
+$('gate').innerHTML=t?'Site '+(t.i+1)+' · d = '+t.d+' · v = '+t.v+' · z = '+fmt(t.old)+'<br>p,q = '+t.p+t.q+' · w = '+t.w+' · product hit = '+t.r+'<br>Actor '+t.u+' → '+fmt(t.y)+' · <b>'+(t.f?'fresh arrival':t.h?'continuation':'silent attempt')+'</b>':'All residents launch at '+X+'. The same expression is installed at every station with its own two heads.'
+$('cells').innerHTML=C.map((t,i)=>'<tr class="'+(t.h?'yes':'')+'"><td>'+(i+1)+'</td><td>'+letters[P[i]]+'</td><td>'+fmt(t.old)+'</td><td>'+t.u+'</td><td>'+t.h+'</td><td>'+t.f+'</td></tr>').join('')
+$('log').innerHTML=T.map((t,k)=>'<tr class="'+(t.f?'new':'')+'"><td>'+(k+1)+'</td><td>'+(t.i+1)+'</td><td>'+fmt(t.old)+'</td><td>'+fmt(t.y)+'</td><td>'+t.h+'</td><td>'+t.f+'</td></tr>').reverse().join('')||'<tr><td colspan=6>No offers yet</td></tr>'
+const ring=$('ring');ring.innerHTML='<circle cx="200" cy="187" r="136" fill="none" stroke="#b4c9c6" stroke-width="4"/><text x="200" y="154" text-anchor="middle" fill="#53676d">REACHED</text><text x="200" y="208" text-anchor="middle" fill="#093c4a" style="font: 58px Georgia">'+n+'</text><text x="200" y="236" text-anchor="middle" fill="#53676d">'+C.filter(t=>t.h).length+' effective now</text>'+C.map((s,i)=>{
+const r=2*Math.PI*i/7,x=200+136*Math.sin(r),y=187-136*Math.cos(r)
+return '<g tabindex="0" role="button" aria-label="Offer station '+(i+1)+'" transform="translate('+x+','+y+')"><circle r="42" fill="'+(s.h?'#006959':'#e3ece9')+'" stroke="'+(t&&t.i===i?'#da8033':'#fff')+'" stroke-width="3"/><g fill="'+(s.h?'white':'#203947')+'" text-anchor="middle"><text y="-6">'+(i+1)+' · '+letters[P[i]]+'</text><text y="17">'+fmt(s.old)+'</text></g></g>'}).join('')
+ring.querySelectorAll('[role=button]').forEach((b,i)=>{b.onclick=()=>step(i);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();step(i)}}})
+$('undo').disabled=!T.length;$('go').disabled=!C.some(t=>t.h)
+}
+data.parts.forEach(([p,s],i)=>$('wire').add(new Option(p.map(j=>letters[j]).join('')+' · '+(i+1),i)))
+$('wire').onchange=$('bank').onchange=reset;$('undo').onclick=()=>undo();$('reset').onclick=reset
+$('one').onclick=()=>choose(0);$('last').onclick=()=>choose(1);$('all').onclick=()=>choose(data.parts.length-1)
+$('go').onclick=()=>{let i=model().findIndex(t=>t.h);if(i>=0)step(i)}
+$('stall').onclick=()=>step(0);$('sweep').onclick=()=>{for(let i=0;i<7;i++)step(i,false);draw()}
+for(let d=2;d<=7;d++){let a=data.parts.map((p,i)=>Math.max(...p[1])===d?i:-1).filter(i=>i>=0),el=document.createElement('button');el.style='width:100%;display:flex;gap:9px;align-items:center;font-size:14px;margin:3px 0';el.innerHTML=d+' calls <span style="flex:1"><span style="display:block;height:12px;background:#057565;width:'+100*a.length/469+'%"></span></span>'+a.length;el.onclick=()=>choose(a[0]);$('bars').appendChild(el)}
+choose(1)
+</script></html>

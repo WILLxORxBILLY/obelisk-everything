@@ -136,6 +136,48 @@ def weights(parts):
         while d<N and parts[(k+d)%N]==parts[k]:d+=1
         longest.append(0 if d==N else d+1)
     return longest
+def count3(lines,flags,cases):
+    # 7 one-bit events, 3-bit native sum. Drop carry out of the high lane.
+    val=['nilFlag']*3
+    lines.append('read nilFlag = other('+flags[0]+','+flags[0]+')')
+    for k,v in enumerate(flags):
+        for b in range(3):
+            nxt=f'count{k}lane{b}';carry=f'carry{k}lane{b}'
+            lines.append(f'read {nxt} = other({v},{val[b]})')
+            if b<2:lines.append(f'read {carry} = change({v},{val[b]})')
+            v=carry;val[b]=nxt
+    for i,w in enumerate(val):
+        lines.extend([f'read required{i} = '+arr((max(p)+1)>>i&1 for p in cases),
+                      f'prove covers({w},required{i})',f'prove force({w},1,required{i},1)'])
+    return val
+def checkcount(r,lanes,cases):
+    assert [sum(r[w][k]<<i for i,w in enumerate(lanes)) for k in range(len(cases))]==[max(p)+1 for p in cases]
+def single(bank,cases):
+    # z is p0 at first visit, p1 thereafter. The caller's expression never tests this.
+    lines=a.model(bank);cols=[[] for i in range(7)];undo=[];memo={}
+    def put(t):
+        if t not in memo:
+            key='expr'+str(len(memo));memo[t]=key;lines.append(key+' = '+t)
+        return memo[t]
+    for p in cases:
+        Z=['p0']*(max(p)+1);log=[]
+        for i,j in enumerate(p):
+            t=Z[j];u=put('turn('+t+',p1)')
+            cols[i].append(f'compare({u},{t})')
+            Z[j]=put(f'turn({u},{t})');log.append((j,u))
+        for j,u in reversed(log):Z[j]=put(f'turn({u},{Z[j]})')
+        undo.extend(Z)
+    audit(lines,'back',sorted(set(undo)))
+    for i,C in enumerate(cols):lines.append(f'read f{i} = '+arr(C))
+    flags=['f'+str(i) for i in range(7)]
+    lanes=count3(lines,flags,cases)
+    lines+=['read shared = '+arr(int(max(p)==0) for p in cases),
+            'refute covers(f0,shared)','prove force(f1,1,shared,0)','prove derive('+arr(flags[1:])+',shared)']
+    r=a.lang('Single'+bank,'\n'.join(lines))
+    checkcount(r,lanes,cases)
+    assert all(v==sense(bank,a.cfg['roots'][bank][0]) for v in signatures(r,'back'))
+    assert all([int(x not in p[:i]) for p in cases for x in [p[i]]]==r[f] for i,f in enumerate(flags))
+    print(bank,'single head and binary count for',len(cases),'partitions, native profile nodes',len(memo))
 def sweep(bank,D,apply,setup,refs,heads):
     lines=setup[:];mem={}
     def put(term):
@@ -172,7 +214,9 @@ def sweep(bank,D,apply,setup,refs,heads):
     lines+=['prove covers('+old+',split)','prove force('+old+',0,split,0)','prove force('+old+',1,split,1)',
             'refute covers('+hits+',split)','prove derive('+fs+',split)']
     for i in range(1,N):lines.append('refute covers('+arr('f'+str(j) for j in range(1,N) if j!=i)+',split)')
+    lanes=count3(lines,['f'+str(i) for i in range(N)],cases)
     out=a.lang('Sweep'+bank,'\n'.join(lines))
+    checkcount(out,lanes,cases)
     assert all(v==sense(bank,D['clique'][0]) for v in signatures(out,'back'))
     assert out[old]==eq
     H=[out['h%d'%i] for i in range(N)]
@@ -217,6 +261,7 @@ def main():
         D,apply,setup,refs,heads=compile_bank(bank)
         Kmap[bank]=D['clique']
         ps=sweep(bank,D,apply,setup,refs,heads)
+        single(bank,ps)
         counter(bank,apply,setup,refs,heads)
         doc[bank]=D
     assert doc['E']['station']==doc['U']['station'] and doc['E']['table']==doc['U']['table']
