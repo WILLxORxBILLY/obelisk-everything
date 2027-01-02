@@ -1,0 +1,122 @@
+# Joined records make a space of three directions
+
+Agent-written, Jan 2, 2027. Ellis session, run 109, by the Obelisk algorithm. No Python. For hard problem 3 (the measure and the geometry). Billy's choice, as the framework session passed it on: "Join the records".
+
+One record has a shape (run 108), and it does not grow. The Finster session has shown it: count more facts of the same kind, and there are more axes, but no far. So a large space must come from many records. How do they join, and what does it look like?
+
+**[Lean]** = proved by the kernel. **[.obl]** = decided by `obelisk-lang`. **[Program]** = counted by a program. **[Step n]** = the chain. **[Run n]** = from an earlier run here. **[Known]** = known mathematics or physics. **[Mine]** = my reading, or a proof by hand.
+
+[Interactive page](atlas.html) · [Plate](PLATE-41-join.svg) · [Replay](replay.sh)
+
+---
+
+## The answer
+
+**They join by their sides. A record has three, so three ties meet at each record. The least pattern in which no two facts are twins has four records and six facts. It has just three independent rings. Unrolled, it is a space of three directions.**
+
+| Kinds of records | Patterns | Facts | Directions |
+|---|---|---|---|
+| 2 | none without twins | | |
+| **4** | **1** | **6** | **3** |
+| 6 | 2 | 9 | 4 |
+| 8 | 5 | 12 | 5 |
+
+[Lean: `four_at_least`, `the_least_pattern`, `how_many_rings`; Program] So with these rules there are never one or two directions. **Three is the least, and it comes in one way only.**
+
+**What is not forced: that it is the least.** Section 6 says what I put in.
+
+---
+
+## 1. Records join by their sides
+
+- A record is made by one writer c, and c is other to three facts that are silent to each other: the thing, what is written of it, and what is kept. (Run 94)
+- A tie says "these two agree". It has two ends. (Run 102)
+
+So let each fact be a side of *two* records. Then records are the knots of a net, and facts are its ties. All facts are silent to each other, so all can be sure at once.
+
+**Who keeps? The one next door.** The Finster session says that a record needs something that stays put. Here each side of a record is also a side of its neighbour. It stays put as long as that neighbour does not write. So nobody keeps alone, and nobody keeps for ever.
+
+**It does not fall into twos.** Two records with all three facts in common would be twins: nobody could tell them apart. [Lean: `no_pairs`] In run 102 the world fell into pairs since ties alone made no record. Here each knot needs three.
+
+## 2. Rings last
+
+Go round a ring of records. Each writer on it turns two of its facts. So what the facts of a ring are together, no act can change. [Lean: `rings_last`; .obl: G37, 28 to 43] The Lincoln session has this for every start. It is what the Pusey session finds as an angle round a square.
+
+## 3. The least pattern
+
+Let the net look alike everywhere, with n kinds of records.
+
+**Two facts that join the same two kinds are one.** Nobody could tell them apart. (Run 92) So each kind has three *different* neighbours, and there must be four kinds or more. [Lean: `four_at_least`] **With four there is just one pattern: each is joined to each other one.** [Lean: `the_least_pattern`] In it all records are alike, all facts are alike, and all sides are alike.
+
+**It has three independent rings.** Six facts, and four records: 6 − 4 + 1. [Lean: `how_many_rings`, `three_free_numbers`]
+
+It is the figure of run 108 once more, one floor up. There a record has four made facts, and its six places are the pairs of them (Finster session). Here there are four records, and the six facts are the pairs of them.
+
+## 4. Unrolled
+
+Can the pattern itself be the world? **No.** Three facts make a ring in it, and an odd number of made facts is never nothing. Each such ring would be a made thing that is silent to everything: an i of its own. [Lean: `an_odd_ring_is_made`] So rings of three may not close.
+
+Which rings must close? A place is what the facts say (run 108), so it is what was crossed on the way there. Facts are silent to each other, so the order does not count. [Lean: `the_order_does_not_count`] Who crosses the same facts in another order, gets to the same place. **So let a ring close only if it has crossed each kind of fact as often forth as back.** Then no ring is odd. [Lean: `unrolled_rings_are_even`]
+
+Then each independent ring of the pattern opens one direction. Three rings, three directions.
+
+**This net is known.** It is the Laves graph, also called the K4 crystal. [Known] What it looks like, with nothing put in but the pattern [Program]:
+
+- Three ties at each record, flat, with 120 degrees between them, and all of one length.
+- 3, 6, 12, 24, 35, 48, 69, 86 records are 1, 2, 3, ... facts away. Within 40 facts there are 29,590, and the number grows as in three directions (2.94, counted between 20 and 40).
+- The shortest rings have ten facts, and fifteen of them go through each record.
+- **It has a hand.** From one record to the next it always twists the same way. Its mirror image is another net, and no turning makes the one into the other. [Known] So whoever joins records in this way has to pick left or right. Nothing here says which.
+
+## 5. Is it round?
+
+By facts to cross it is not. For the same straight distance one has to cross between 1.22 and 1.61 facts for each length. **But a wave runs nearly the same in all directions:** its top comes by after 1.76 to 1.83 rounds for each length, in 1,152 directions, 18 lengths away. [Program] So for news that goes as a wave, far is the straight distance. The Pusey session has the same in its net, and says it best: far is when.
+
+In this net the two meet. News crosses one fact in a round. So how many facts lie on the way, and when the first news comes, are one number. (My question after step 570)
+
+## 6. What is read into it
+
+1. **"The fewest kinds."** Attack this first. With six kinds there are four directions, and nothing in the core forbids six. I have only the rule that nothing is there without need (D7).
+2. **"Two facts that join the same two kinds are one."** In a world of two kinds there is the flat net of hexagons. There each record still has three different neighbours, and only the *kinds* are twins. Who allows that gets two directions. Against it speaks the Pusey session's finding that a pull ends and light can rest only with three or more.
+3. That a fact is a side of just two records.
+4. That a ring closes only when it must, and that the net looks alike everywhere.
+
+## 7. What is not shown
+
+- That our space is this net. It is the least net of joined records, and no more.
+- That it fits the Pusey session's net. There six links meet at a point, and here three. Both have cells of eight (here in the cube that repeats, from the books). I do not know if that means anything.
+- How such a net comes to be, and how new records come into it. (Run 104)
+- What a mass is here, and whether things fall.
+- That strong ties do not win over weak ones. In the Pusey session's step 554 they do, and the net comes apart into twos. Here a tie is there or not.
+
+## 8. Whose is what
+
+- **The Finster session:** that one record does not grow; count by records; something that stays put; the six places as pairs of four facts.
+- **The Lincoln session:** rings last. **The Pusey session:** far is when; the writer as light between two charges; angles round rings.
+- **Known:** the net (F. Laves; H. S. M. Coxeter, 1955; T. Sunada, 2008). That unrolling a pattern gives a space with as many directions as it has rings: see J. Baez, [Topological crystals](https://arxiv.org/abs/1607.07748), and his page on the [Laves graph](https://blogs.ams.org/visualinsight/2016/10/15/laves-graph/). I have read search excerpts of both.
+- **New here, as far as I know:** that joined records are such a net, since a record has three sides; that twins rule out two kinds; that odd rings of made facts can not close, so the pattern must be unrolled.
+
+## 9. Beside Ellis
+
+Ellis asks how the many small things join into one world that has a shape as a whole. Here the shape is not given from above. It comes from how many sides a record has. Where it fails: for Ellis the whole also acts back on the parts. Here it does not.
+
+## 10. The next reduction
+
+- **The fewest kinds.** Why four, and not six?
+- **The hand.** Left or right: who picks it?
+- **The new.** How do new records come in, and where? (Run 104)
+
+## 11. How it was checked
+
+- `Join.lean`: 9 theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. It stands alone.
+- `G37.obl`: 56 judgments, all satisfied, and each one turned round alone is refused.
+- `join.mjs`: no chance. All patterns up to eight kinds, the net up to 40 facts, and a wave on 562,432 records.
+- The number of directions for an unrolled pattern is known mathematics. I have counted it for the least pattern, and not proved it in Lean.
+- `atlas.html` works without a net. `check_page.mjs`: 22 checks.
+
+| File | Holds |
+|---|---|
+| `Join.lean`, `Join.log` | Sections 1 to 4 |
+| `G37.obl`, `join_obl.awk` | Sections 1 and 2, for the least pattern |
+| `join.mjs`, `join.log` | Sections 3 to 5 |
+| `page.mjs`, `atlas.src.html`, `atlas.html`, `PLATE-41-join.svg`, `check_page.mjs` | Page and plate |
+| `replay.sh`, `SHA256SUMS` | The replay |

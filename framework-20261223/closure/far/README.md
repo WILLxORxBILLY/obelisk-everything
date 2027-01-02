@@ -127,7 +127,7 @@ So the fourth axis has now two marks of time: it is the way from before a fact t
 
 What becomes of the cube? It is right if its three facts are what was written. But its edges are then partly links that nobody makes: only 16 of the 28 are made. (Finster session) **So the octahedron and its axis are what the core itself marks, and the cube rests on a choice.** Both have three directions.
 
-What is not shown: how the axes of many records join into one large space. One record does not grow: with four cells there are eight axes and with five sixteen, and all but one place are equally near. (Finster session) So a large space must come from many records, each counted by itself.
+What is not shown: how the axes of many records join into one large space. One record does not grow: with four cells there are eight axes and with five sixteen, and all but one place are equally near. (Finster session) So a large space must come from many records, each counted by itself. **Run 109 (`../join/README.md`) takes this up:** joined by their sides, records make a net, and the least one has three directions.
 
 ## 7. What is read into it
 
