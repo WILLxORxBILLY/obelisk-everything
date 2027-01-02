@@ -18,7 +18,7 @@ The second input is hot since B(p+q,q)=1. Thus A₂ contains every nonzero ancho
 
 ## Native acquisition
 
-[acquire.py](acquire.py) asks native force whether each produced value is zero against the separating basis. The 64 port entries come from the historical convention in [source.py](../physical-bridge/source.py). A nonzero verdict adds that positive output to the candidate bank. Python checks every answer against the original form. The four exploratory Ask files use contradictory trial assertions by design. Every distinct pair in the final closure is checked once, self-pairs give zero and zero can never generate a nonzero output. [Terms.obl](data/Terms.obl) replays actual nested produce terms and proves all inputs hot and all decoded masks correct. Reversing the judgements must fail.
+[acquire.py](acquire.py) asks native force whether each produced value is zero against the separating basis. The 64 port entries come from the historical convention in [source.py](../physical-bridge/source.py). A nonzero verdict adds that positive output to the candidate bank. Python checks every answer against the original form. The four exploratory production Ask files use contradictory trial assertions by design. Every distinct pair in the final closure is checked once, self-pairs give zero and zero can never generate a nonzero output. [Terms.obl](data/Terms.obl) replays actual nested produce terms and proves all inputs hot and all decoded masks correct. Reversing the judgements must fail.
 
 | Maximum depth | Newly tested pairs | Positive pairs among them | Distinct positive outputs so far | Nonzero profiles fixed by all |
 |---|---:|---:|---:|---|

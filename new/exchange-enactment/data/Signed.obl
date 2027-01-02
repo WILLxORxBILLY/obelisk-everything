@@ -1,0 +1,8 @@
+model Signed { case 4 }
+read order = [0,1,0,1]
+read issued = [0,0,1,1]
+word f = enact(word("X"),word("Z"))
+word g = enact(word("Z"),word("X"))
+read phase = [enact(f,"sign"),enact(g,"sign"),enact(f,"sign"),enact(g,"sign")]
+prove derive([phase],order)
+refute covers([order,phase],issued)
