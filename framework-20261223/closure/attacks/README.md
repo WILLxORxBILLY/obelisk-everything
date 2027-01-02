@@ -9,5 +9,6 @@ Agent-written, Jan 2, 2027. Ellis session. No Python. These counts went to the o
 | `two_checks.mjs` | the same, and "why four" in its first form | 539 or 268 free weights: readers as sums of start things, or as told apart by comparing. Things each two other: with all sums only 3 and 5 are never blocked, with made things only every odd number |
 | `carried.mjs` | "why four" in its second form | In starts that branch the demand holds or fails by odd and even, and not by a number of ways |
 | `rounds450.mjs` | step 450, where unequal counts come from | If both orders of each act are counted with their signs, nothing is left but the start |
+| `energy.mjs` | the lead on step 458 that all things act in each round, so that each round is 1 + A | That is a turn only if each two start things are other. Else the greatest energy wins: in the least world with records the smallest part stands to the biggest as 2 in 100,000,000,000 after 20 rounds. If a thing is left alone n times for each time that it is acted on, it goes to a turn for every A as n grows. Why n should be big is not shown |
 
-`replay.sh` runs all five and compares with the logs. It needs node and, beside this folder, `../answer/share.mjs`.
+`replay.sh` runs all six and compares with the logs. It needs node and, beside this folder, `../answer/share.mjs`.

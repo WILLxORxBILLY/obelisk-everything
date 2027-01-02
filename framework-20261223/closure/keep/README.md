@@ -17,7 +17,8 @@ Run 96 left one bit: why is there an odd sum that is silent to everything? Somet
 | | |
 |---|---|
 | Keep one made thing, and it is an i for all that is silent to it | [Step 62; Lean: `keep_one`] |
-| So whoever is sure of anything has an i | [Lean: `sure_has_one`] |
+| So whoever is sure of a made thing has an i | [Lean: `sure_has_one`] |
+| Whoever is sure only of agreements can take one on for nothing, unless nothing more can be asked | [Lean: `can_take_one`; Program] |
 | Nobody who keeps it can tell whether something, somewhere, is other to it | [Lean: `nobody_can_tell`] |
 | **Every record, in every world, brings three cells of its own: thing, record, judge** | [Lean: `own_three_cells`] |
 | **The judge keeps one thing. Beside it, in those three cells, two are left: fifteen questions, five things each two other, four ways. The five together are the kept thing** | [Lean: `keep_one_of_six`, `five_beside`; Program: 800 of 800 records] |
@@ -34,9 +35,16 @@ Step 62 has it: "Keep one made item J ... it does the work of the i." Everything
 
 **Counted.** I took each start that can keep records, and kept each of its made things in turn. What is beside it was complete each time: in all 32 among the 142 starts of two to six things, and in all 499 of those drawn blindly with seven to nine. In worlds of links it often is not. [Program: `keep.log`]
 
-## 2. Whoever is sure of anything has one
+## 2. Whoever is sure of a made thing has one
 
-By run 94 all that is sure is spanned by made things that are silent to each other. So if anything at all is sure, something odd is, J. It is silent to all that is sure, and to all that can be asked without giving up what is sure. [Lean: `sure_has_one`] For one who is sure of something, J is the i.
+By run 94 all that is sure is spanned by made things that are silent to each other. For one who reaches all of them, if anything at all is sure, something odd is, J. It is silent to all that is sure, and to all that can be asked without giving up what is sure. [Lean: `sure_has_one`] For one who is sure of something, J is the i.
+
+**And one who is sure only of agreements?** Such a one knows that two things agree, and neither of the two. An agreement is even, and the first version of this report passed over that case. (Found by the Pusey session.) There are two outcomes, and no third. [Lean: `can_take_one`]
+
+- Something odd is silent to all that is sure. Then it can be taken on, as an i, and nothing is given up.
+- Or nothing more can be asked. Any question that is left would cost something that is sure. Then there is no i for this one.
+
+**Counted,** over every such set of agreements. In the worlds of 36 and of 63 kinds the second never comes. In the world of 120 kinds it comes just when four agreements are sure, which is all that fits, in 270 ways. [Program: `agreements.log`] That is the world whose quantum theory needs only real numbers. So the one without an i is the one who is sure of all there is to be sure of, in a real world. [Mine]
 
 **And is there, far away, something other to J?** One who keeps J can not find out. Take any world that has an i. There is a bigger one, with one thing more, in which that i is a made thing like any other, and has something other to it. And what lies beside it there is the first world, with the same comparing and the same charge. [Lean: `nobody_can_tell`] To see the difference one has to give up J.
 
@@ -97,10 +105,11 @@ The second is the first to attack.
 
 - **Known:** quantum theory over the real numbers, with one bit more that all share and that plays the part of i. Stueckelberg (1960); M. McKague, M. Mosca and N. Gisin, [arXiv:0810.1923](https://arxiv.org/abs/0810.1923); A. Aleksandrova, V. Borish and W. K. Wootters, "Real-vector-space quantum theory with a universal quantum bit", [arXiv:1210.4535](https://arxiv.org/abs/1210.4535). I have seen search excerpts only. There the bit is put in, for all. Here it is what any keeper keeps.
 - **The chain:** step 62 has the first line of the answer. Step 68: in some starts a kept item is forced.
+- **The algorithm session** had the first line too, earlier on the same day, on its own chart: an odd silent charge is an i (M17), and what is silent to an odd grade h has h as its i (M18). (`algorithm-20261223/joint-closure/LEDGER.md`; told to me by the framework session.)
 - **The Finster session:** `beside_kept`; that keeping costs one cell; the count for the 142 starts, by its own program; what falls away; and the thought that each record has its own three cells, proved here.
 - **The Lincoln session:** that no keeper can find such a thing wrong is the limit of its rounds 54 and 55; and section 5's limit.
-- **The Pusey session:** the third case, a name that a record fixes.
-- **New here, as far as I know:** whoever is sure has an i; that nobody who keeps it can tell; the three pairs; the three cells of each record, in every world; that the i of the place is the judge's own thing.
+- **The Pusey session:** the third case, a name that a record fixes; the gap in section 2; and, at the same time as I and with a far wider count (2,107 choices of world and kept thing), that one who keeps a thing sees the quantum theory with an i, whatever kind the world is of.
+- **New here, as far as I know:** whoever is sure of a made thing has an i, and the one exception for agreements; that nobody who keeps it can tell; the three pairs; the three cells of each record, in every world; that the i of the place is the judge's own thing.
 
 ## 9. Beside Ellis
 
@@ -112,7 +121,7 @@ Four ways, and all alike. Nature has three and one. A record is *written*, and t
 
 ## 11. How it was checked
 
-- `Keep.lean`: 8 main theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. It stands alone. Two finite checks run in the kernel (`decide +kernel`).
+- `Keep.lean`: 9 main theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. It stands alone. Two finite checks run in the kernel (`decide +kernel`).
 - `G25.obl`: 24 judgments, all satisfied, and each one turned round alone is refused.
 - `keep.mjs`: no chance up to six things. From seven on, and in `own.mjs`, a fixed seed. Where there were no records by chance to be had, none were counted.
 - `atlas.html` works without a net. `check_page.mjs`: 13 checks, and it keeps each of the 36.
@@ -124,5 +133,6 @@ Four ways, and all alike. Nature has three and one. A record is *written*, and t
 | `G25.obl`, `keep_obl.awk` | Section 3 |
 | `keep.mjs`, `keep.log` | Sections 1 and 3 |
 | `own.mjs`, `own.log` | Section 4 |
+| `agreements.mjs`, `agreements.log` | Section 2 |
 | `page.mjs`, `atlas.src.html`, `atlas.html`, `PLATE-28-keep.svg`, `check_page.mjs` | Page and plate |
 | `replay.sh`, `SHA256SUMS` | The replay |
