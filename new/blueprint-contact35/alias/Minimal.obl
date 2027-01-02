@@ -1,0 +1,29 @@
+model Minimal {
+ port [a,b,c]
+ compare = [6,1,1]
+}
+left = turn(a,b,compare)
+right = turn(a,c,compare)
+leaf = turn(b,a,compare)
+same = turn(c,a,compare)
+silent = turn(b,c,compare)
+v = turn(a,b)
+w = turn(a,c)
+u = turn(b,a)
+t = turn(c,a)
+case leftState = [v,b]
+case rightState = [c,w]
+case leafState = [u,t]
+case actors = [b,c]
+read leftValue = compare(c,leftState)
+read rightValue = compare(b,rightState)
+read hit = compare(a,actors)
+read response = compare(a,leafState)
+read edge = [compare(v,c),compare(b,w)]
+read stale = [compare(b,c),compare(b,c)]
+refute covers(hit,leftValue)
+prove covers(leftValue,rightValue)
+refute covers([edge,stale],leftValue)
+prove force(edge,1,leftValue,"free")
+prove force(stale,0,rightValue,"free")
+prove force(hit,1,response,1)

@@ -1,0 +1,51 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [230,217,185,118,110,157,155,103]
+}
+pivot = produce(p0,p1)
+v5 = turn(pivot,p0)
+v6 = turn(v5,v5)
+v7 = turn(v6,v6)
+v8 = turn(v7,v7)
+v9 = turn(v8,v8)
+v10 = turn(pivot,v9)
+v11 = turn(v6,p0)
+v12 = turn(pivot,v11)
+v13 = turn(pivot,v12)
+v14 = turn(v6,v13)
+v15 = turn(v5,v6)
+v16 = turn(pivot,v15)
+v17 = turn(pivot,v5)
+v18 = turn(v5,p0)
+v19 = turn(pivot,v18)
+v20 = turn(v19,p0)
+v21 = turn(pivot,v20)
+v22 = turn(pivot,v21)
+v23 = turn(v19,v22)
+v24 = turn(pivot,v19)
+v25 = turn(v5,v24)
+v26 = turn(v18,p0)
+v27 = turn(pivot,v26)
+v28 = turn(pivot,v27)
+v29 = turn(v24,v28)
+v30 = turn(v15,v24)
+v31 = turn(p0,p0)
+v32 = turn(pivot,v31)
+v33 = turn(pivot,v32)
+v34 = turn(v16,v33)
+v35 = turn(v25,v33)
+read d0 = [0,0,0,0,0,0,1,1,1,1,1,1]
+read d1 = [0,0,0,1,1,1,0,0,0,1,1,1]
+read d2 = [0,1,2,0,1,2,0,1,2,0,1,2]
+case cols3 = [v7,v7,v7,v7,v7,v7,v6,v19,v19,v6,v6,v19]
+read s3 = compare(pivot,cols3)
+case cols4 = [v7,v7,v7,v7,v7,v7,v12,v21,v27,v19,v32,v32]
+read s4 = compare(pivot,cols4)
+case cols5 = [v10,v10,v10,v10,v10,v10,v16,v25,v25,v16,v16,v25]
+read s5 = compare(p0,cols5)
+case cols6 = [v10,v10,v10,v10,v10,v10,v14,v23,v29,v30,v34,v35]
+read s6 = compare(p0,cols6)
+read caught = other([1,1,1,1,1,1,1,1,1,1,1,1],change(s3,s4))
+refute covers([d1,caught],d0)
+prove force(caught,1,d0,1)
+prove force(caught,0,d0,"free")

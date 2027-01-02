@@ -1,0 +1,69 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [230,217,185,118,110,157,155,103]
+}
+pivot = produce(p0,p1)
+v5 = turn(p0,p0)
+v6 = turn(p0,v5)
+v7 = turn(p0,pivot)
+v8 = turn(p0,v7)
+v9 = turn(p0,v8)
+v10 = turn(p0,v9)
+v11 = turn(pivot,v5)
+v12 = turn(pivot,v11)
+v13 = turn(p0,v12)
+v14 = turn(p0,p1)
+v15 = turn(p0,v14)
+v16 = turn(p1,v7)
+v17 = turn(p1,v16)
+v18 = turn(p0,v17)
+v19 = turn(pivot,v14)
+v20 = turn(pivot,v19)
+v21 = turn(p0,v20)
+v22 = turn(p1,p0)
+v23 = turn(p1,v22)
+v24 = turn(p1,pivot)
+v25 = turn(p0,v24)
+v26 = turn(p0,v25)
+v27 = turn(p1,v26)
+v28 = turn(pivot,v22)
+v29 = turn(pivot,v28)
+v30 = turn(p1,v29)
+v31 = turn(p1,p1)
+v32 = turn(p1,v31)
+v33 = turn(p1,v24)
+v34 = turn(p1,v33)
+v35 = turn(p1,v34)
+v36 = turn(pivot,v31)
+v37 = turn(pivot,v36)
+v38 = turn(p1,v37)
+case colinitial = [p0,p0,p1,p1,p0,p0,p1,p1]
+read initial = compare(pivot,colinitial)
+case colwritten = [v5,v5,v14,v14,v22,v22,v31,v31]
+read written = compare(pivot,colwritten)
+case coltail = [v5,v11,v14,v19,v22,v28,v31,v36]
+read tail = compare(pivot,coltail)
+case colrestored = [v6,v13,v15,v21,v23,v30,v32,v38]
+read restored = compare(pivot,colrestored)
+case colecho = [v8,v8,v16,v16,v25,v25,v33,v33]
+read echo = compare(pivot,colecho)
+case colclean = [v10,v10,v18,v18,v27,v27,v35,v35]
+read clean = compare(pivot,colclean)
+case coltwice = [v6,v6,v15,v15,v23,v23,v32,v32]
+read twice = compare(pivot,coltwice)
+case colbefore = [p0,p0,p1,p1,p0,p0,p1,p1]
+read before = compare(p0,colbefore)
+case colend = [v6,v13,v15,v21,v23,v30,v32,v38]
+read end = compare(p0,colend)
+read wanted = [0,0,1,1,1,1,0,0]
+refute covers(initial,wanted)
+prove covers(tail,wanted)
+prove force(tail,0,wanted,1)
+prove force(tail,1,wanted,0)
+prove force(echo,1,wanted,1)
+prove force(echo,0,wanted,0)
+refute covers(twice,wanted)
+refute covers(clean,wanted)
+prove covers(end,before)
+latch = derive([tail],wanted)
+prove derive([tail],wanted)

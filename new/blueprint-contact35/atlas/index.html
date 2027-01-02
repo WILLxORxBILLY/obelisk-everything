@@ -1,0 +1,180 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Between two writes · Blueprint 35</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102e41;--sea:#066957;--away:#315a9a;--fire:#aa391d;--edge:#b7cac4;--buf:#f7f6f0;--light:#86e6c6}
+body{max-width:1060px;margin:auto;background:var(--buf);color:var(--ink);font:16px/1.52 system-ui,sans-serif;padding:clamp(13px,4vw,44px)}
+small{font:bold 12px/1.6 monospace;color:var(--sea);letter-spacing:.08em;text-transform:uppercase}
+h1,h2{font:normal clamp(38px,6.8vw,72px)/1.08 Georgia,serif;margin:.28em 0;text-wrap:balance}h2{font-size:clamp(27px,4vw,40px)}
+p{margin:.7em 0;max-width:78ch}header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}
+section,header{border-bottom:1px solid var(--edge);padding-bottom:22px;margin-bottom:24px}
+button,select{color:inherit;font:inherit;background:white;border:1px solid #a2b8b3;border-radius:7px;padding:8px 13px;cursor:pointer}
+button:hover,button[aria-pressed=true],button.on{background:var(--ink);color:white}button:focus-visible,select:focus-visible{outline:3px solid #cb791e;outline-offset:1px}button:disabled{opacity:.46;cursor:default}
+label{font-weight:600;font-size:14px}select{display:block;font-size:16px;margin-top:4px;max-width:100%}
+.controls{display:flex;flex-wrap:wrap;gap:15px;margin:18px 0}.controls label{min-width:0}.controls select{font-weight:400;width:100%}
+#panel{background:var(--ink);color:white;border-radius:11px;padding:clamp(12px,3vw,22px)}
+#panel small,#panel b{color:var(--light)}
+#panel p{margin:.2em 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:16px 0}.stat{border-left:2px solid var(--edge);padding:3px 11px}
+strong{display:block;font:600 clamp(22px,3vw,30px)/1.45 monospace}
+#panel .stat:last-child{background:#224759;border-color:var(--light)}
+#panel .stat.alert:last-child{background:#8d351c;border-color:#ffb387}
+#panel .stat.alert:last-child small{color:#ffe8d9}
+#path{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:6px;margin:13px 0}#path button{text-align:left;font-size:14px;padding:9px 10px}
+#path small{display:block;color:inherit;font-size:11px}
+#path b{display:block;font:600 22px/1.55 monospace}
+#path .hot{border-bottom:4px solid var(--fire)}.note{font-size:14px;color:#496371}#actions{margin:14px 0}#actions button{flex:1 0 auto}
+#leaves{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}#leaves button{flex:auto;min-width:72px;padding:7px 9px}
+#leaves span{display:block;font-size:13px}#leaves b{font:600 25px/1.4 monospace}
+#leaves .lit{border-bottom:4px solid #df7842}
+#bits{font:600 clamp(27px,4vw,37px)/1.3 monospace;letter-spacing:.1em;color:var(--fire)}
+.callout{background:white;padding:16px;border-left:4px solid var(--sea);border-radius:5px;margin:16px 0}
+#timeline button{font-size:14px}
+#why{font-weight:560}
+code{font:600 15px/1.5 monospace;color:var(--sea)}
+@media(max-width:620px){.stats{grid-template-columns:1fr}.stat{display:flex;justify-content:space-between;gap:8px;align-items:center}#path{grid-template-columns:repeat(2,minmax(0,1fr))}.controls label:last-child{width:100%}button,select{padding:8px}strong{font-size:23px}}
+@media print{*{print-color-adjust:exact}#panel,.callout{break-inside:avoid}}
+</style>
+<header><small>Obelisk &nbsp;/&nbsp; Blueprint 35 &nbsp;·&nbsp; Grade experiment</small><button id=reset>Reset example</button></header>
+<main>
+<h1>Between two writes</h1>
+<p>One shared role changes once. Two copies can reach the same result by changing in succession. Try a turn from the left role onto the right before, between or after those changes. Can this turn leave a difference that survives both writes?</p>
+<section>
+<div class=controls>
+<label>Original bank<select id=bank><option>E</option><option>U</option></select></label>
+<label>Opening pair<select id=pair></select></label>
+<label>Order of operations<select id=order>
+<option value=middle>Two copies · cross between</option>
+<option value=shared>Shared · cross after</option>
+<option value=late>Two copies · cross after</option>
+<option value=early>Two copies · cross before</option>
+<option value=reverse>Right first · cross between</option>
+<option value=omit>Two copies · omit cross</option>
+<option value=twice>Two copies · cross twice</option>
+</select></label></div>
+<div id=panel aria-live=polite>
+<small id=scene></small>
+<div class=stats id=grades></div>
+<p id=trace></p>
+</div>
+<div id=timeline>
+<div id=path></div>
+<div class=row><button id=undo>Undo one</button><button id=next>Next turn</button><button id=home>Reverse all</button><button id=end>Run to end</button></div>
+</div>
+<p class=note>Choose any step to replay it. The pairs above show the left and right grades after each offer. An orange underline marks a silent relationship between the actor and right role. Undo uses the recorded instruction order and the involution of each grade turn.</p>
+<div id=actions class=row><button id=pL>Pulse left</button><button id=pR>Pulse right</button><button id=pC>Cross again</button></div>
+<p id=why></p>
+<p id=law></p>
+<p class=note>Manual offers replace the remaining schedule. On a shared role, either handle updates the same grade. A cross on equal views is silent. This is a grade calculation. A physical grammar may refuse a repeated port name. The two copies must actually interact for the cross to test them.</p>
+</section>
+<section>
+<small>02 &nbsp; / &nbsp; Multiple copies</small>
+<h2>Write the differences into the leaves</h2>
+<p>At a stable observation point, choose which roles have advanced. Use the first role as the centre. It acts on each other role once. The captured differences survive any later sequence of pulses by the original actor.</p>
+<div class=row><label>Number of roles<select id=n></select></label><button id=opposite>Complement all</button><button id=none>All at start</button><button id=mixed>Alternate</button></div>
+<div id=leaves></div><p class=note>Click a role to toggle its input. Each card shows the input grade followed by the current grade. The first card is the centre. The other cards give the final marker bits in order.</p>
+<div class=callout><small>Stored disagreements</small><div id=bits></div><p id=pattern></p><div class=row><button id=scatter>Pulse selected roles</button><button id=restore>Reverse pulses and star</button></div><p class=note id=return></p></div>
+<p>The centre stays fixed while it writes. Each leaf stores whether its grade differed from the centre at the cut. Flipping every input leaves this pattern unchanged. If the available pair contacts form a disconnected graph, an entire component may change together and remain invisible. A star uses the minimum number of pair contacts to connect all roles.</p>
+</section>
+<section><small>03 &nbsp; / &nbsp; Limits</small><h2>What the marker proves</h2>
+<p>A set marker certifies a mismatch at the tested encounter under the declared two-grade promise. A perfectly synchronized substitute can finish both writes before every offered cross. Its visible result then agrees with the shared case. The turn law supplies neither an opportunity to intervene nor a guarantee that the recorded roles are the original ones.</p>
+<p class=note>All calculations use the eight original comparison rows. Each actor requires one positive product. The main experiment counts each offered turn, even a silent one. Reading each marker requires one comparison with the actor and a complemented bit. The interactive controller supplies the order, addresses and undo history. No signed phase or hidden clock is inferred.</p>
+</section></main>
+<script>
+const $=x=>document.getElementById(x)
+const DATA={"B":[22,41,73,134,97,146,148,104],"E":[1,2,4,8,16,32,64,128],"U":[14,13,11,7,16,32,64,128]}
+const b=(x,y)=>DATA.B.reduce((v,h,i)=>v^((x>>i&1)*parity(h&y)),0)
+function parity(q){let p=0;while(q){q&=q-1;p^=1}return p}
+const turn=(u,v)=>v^(b(u,v)?u:0), marker=(a,v)=>1^b(a,v)
+function need(ok){if(!ok)throw Error('Grade check failed')}
+function pairList(tag){
+ const v=DATA[tag],list=[]
+ v.forEach((x,i)=>v.forEach((y,j)=>{if(b(x,y))list.push([i,j,x,y])}))
+ return list
+}
+const plans={middle:'LCR',shared:'LC',late:'LRC',early:'CLR',reverse:'RCL',omit:'LR',twice:'LCCR'}
+const names={L:'Pulse left',R:'Pulse right',C:'Left → right'}
+function apply(state,op,a,shared){
+ let [l,r]=state
+ if(shared){need(l===r);let t=turn(op==='C'?l:a,l);return [t,t]}
+ if(op==='L')return [turn(a,l),r]
+ return [l,turn(op==='C'?l:a,r)]
+}
+function play(x,a,shared,seq){
+ const rows=[[x,x]]
+ for(let op of seq)rows.push(apply(rows.at(-1),op,a,shared))
+ return rows
+}
+let x,y,a,same,seq,tick,state,custom
+function choices(){
+ $('pair').innerHTML=pairList($('bank').value).map(([i,j,x,y],k)=>'<option value="'+k+'">p'+i+' · p'+j+'  ('+x+' → '+y+')</option>').join('')
+}
+function initialize(){
+ let [i,j,u,v]=pairList($('bank').value)[+$('pair').value]
+ x=u;y=v;a=x^y
+ need(b(x,y)===1&&turn(a,x)===y)
+ same=$('order').value==='shared';seq=plans[$('order').value];tick=seq.length;custom=false
+ state=play(x,a,same,seq).at(-1);draw();stars()
+}
+function jump(to){
+ while(tick>to)state=apply(state,seq[--tick],a,same)
+ while(tick<to)state=apply(state,seq[tick++],a,same)
+ draw()
+}
+function extra(op){seq=seq.slice(0,tick)+op;custom=true;jump(tick+1)}
+function stat(s,n,t){return '<div class="stat '+(t?'alert':'')+'"><small>'+s+'</small><strong>'+n+'</strong></div>'}
+function draw(){
+ const [l,r]=state, m=marker(a,r), rows=play(x,a,same,seq)
+ need(rows[tick][0]===l&&rows[tick][1]===r)
+ $('scene').textContent=(same?'Shared role':'Two installed copies')+' · '+(custom?'manual sequence · ':'')+'step '+tick+' / '+seq.length
+ $('grades').innerHTML=stat('Left grade',l)+stat('Right grade',r)+stat('Marker',m,m)
+ $('trace').textContent='Actor '+a+' = '+x+' XOR '+y+'.   B('+a+', '+r+') = '+b(a,r)+'.   Marker = 1 XOR '+b(a,r)+' = '+m+'.'
+ $('law').textContent='The launch grades are '+x+' and '+y+'. The encounter sends distinct members of this pair to their XOR, '+a+'. A pulse by '+a+' fixes this grade because B('+a+', '+a+') = 0.'
+ $('why').textContent=m?'The right role holds the actor grade. Later actor pulses preserve the marker. A second left-to-right cross can erase it.':'The marker is clear. This observation alone cannot establish a shared source.'
+ $('path').innerHTML=rows.map(([u,v],i)=>'<button data-j="'+i+'" aria-pressed="'+(tick===i)+'" class="'+(marker(a,v)?'hot':'')+'"><small>'+i+' · '+(i?names[seq[i-1]]:'Start')+'</small><b>'+u+'  /  '+v+'</b></button>').join('')
+ $('home').disabled=$('undo').disabled=!tick;$('next').disabled=$('end').disabled=tick===seq.length
+}
+function star(s,a){
+ return s.map((v,i)=>i?turn(s[0],v):v)
+}
+let mask=21,historyList=[],back=false
+function stars(){
+ const n=+$('n').value,s=Array.from({length:n},(_,i)=>(mask>>i)&1?y:x)
+ let v=star(s,a), frame=v.slice()
+ for(let i of historyList)v[i]=turn(a,v[i])
+ const M=v.slice(1).map(z=>marker(a,z))
+ need(M.every((p,j)=>p===((mask^mask>>(j+1))&1)))
+ if(back){
+  for(let i of historyList.slice().reverse())v[i]=turn(a,v[i])
+  need(v.every((z,j)=>z===frame[j]))
+  v=star(v,a);need(v.every((z,j)=>z===s[j]))
+ }
+ $('leaves').innerHTML=s.map((u,i)=>'<button data-role="'+i+'" aria-pressed="'+!!(mask>>i&1)+'" class="'+(!back&&i&&M[i-1]?'lit':'')+'"><span>'+(i?'Leaf '+i:'Centre')+'</span><b>'+u+'→'+v[i]+'</b><span>'+(back?'Restored':i?'Bit '+M[i-1]:'Anchor')+'</span></button>').join('')
+ $('bits').textContent=M.join('')
+ $('pattern').textContent=(back?'Prior reading. ':'')+(M.some(Boolean)?'Partial advancement detected.':'All roles agree at the cut.')+' '+(n-1)+' cross turns, '+(n-1)+' reads, '+historyList.length+' later pulses.'
+ $('return').textContent=back?'Inverse verified on every grade. The displayed earlier reading remains in the viewer.':'The pulse button changes every other role, alternating the parity of the selected indices.'
+ $('restore').textContent=back?'Run star again':'Reverse pulses and star'
+}
+function restartStar(){historyList=[];back=false;stars()}
+$('order').onchange=initialize;$('pair').onchange=()=>{initialize();restartStar()}
+$('bank').onchange=()=>{choices();initialize();restartStar()}
+$('path').onclick=e=>{let q=e.target.closest('button');if(q)jump(+q.dataset.j)}
+$('undo').onclick=()=>jump(tick-1);$('next').onclick=()=>jump(tick+1)
+$('home').onclick=()=>jump(0);$('end').onclick=()=>jump(seq.length)
+for(let op of ['L','R','C'])$('p'+op).onclick=()=>extra(op)
+$('n').innerHTML=Array.from({length:9},(_,i)=>'<option>'+(i+2)+'</option>').join('')
+$('leaves').onclick=e=>{let u=e.target.closest('button');if(u){mask^=1<<+u.dataset.role;restartStar()}}
+$('n').onchange=restartStar;$('opposite').onclick=()=>{mask^=(1<<+$('n').value)-1;restartStar()}
+$('none').onclick=()=>{mask=0;restartStar()};$('mixed').onclick=()=>{mask=0x155;restartStar()}
+$('restore').onclick=()=>{back=!back;stars()}
+$('scatter').onclick=()=>{
+ if(back){historyList=[];back=false}
+ let start=historyList.length?1-historyList.at(-1)%2:1
+ for(let i=start;i<+$('n').value;i+=2)historyList.push(i)
+ stars()
+}
+$('reset').onclick=()=>{
+ $('bank').value='E';$('order').value='middle';$('n').value='6';mask=21;historyList=[];back=false;choices();initialize()
+}
+$('reset').click()
+</script></html>

@@ -1,0 +1,22 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [22,41,73,134,97,146,148,104]
+}
+pivot = produce(p0,p1)
+v5 = turn(p0,p0)
+v6 = turn(p0,p1)
+v7 = turn(p0,pivot)
+v8 = turn(p1,p0)
+v9 = turn(p1,p1)
+v10 = turn(p1,pivot)
+v11 = turn(pivot,p0)
+v12 = turn(pivot,p1)
+v13 = turn(pivot,pivot)
+case colr0 = [p0,p1,pivot,v5,v6,v7,v8,v9,v10,v11,v12,v13]
+read r0 = compare(p0,colr0)
+case colr1 = [p0,p1,pivot,v5,v6,v7,v8,v9,v10,v11,v12,v13]
+read r1 = compare(p1,colr1)
+case colr2 = [p0,p1,pivot,v5,v6,v7,v8,v9,v10,v11,v12,v13]
+read r2 = compare(pivot,colr2)
+prove covers([r0,r1],r2)
+refute covers(r0,r2)
