@@ -1,10 +1,12 @@
 # 21 · The real minimum is eight
 
-**Ground in Obelisk research** · [Interactive lab](Lab.html) · [Integer reduction](Rounding.md) · [Main proof](Eight.md) · [Handoff](Handoff.md) · [Previous result](../20/README.md)
+**Ground in Obelisk research** · [Interactive lab](Lab.html) · [Integer reduction](Rounding.md) · [Main proof](Eight.md) · [Exponential distortion](Stability.md) · [Handoff](Handoff.md) · [Previous result](../20/README.md)
 
 An arbitrary real orthogonal four-dimensional controller cannot realize all six charts with one action per transition, inverse on reversal and negative return on each commissioned square on every input. **Eight is sharp.** The lower bound holds already on charge zero. The [existing signed table](../17/Construction.md) attains it on both charges.
 
 This is a computer-assisted theorem conditional on the exact signed comparison contract. The spin coordinates are used in the proof. No experiment is assumed to read them. There is no claim that dimension eight follows from the unsigned grade comparison alone.
+
+[Theorem 21.3](Stability.md) extends the minimum to all invertible real linear implementations with subexponential worst-case condition numbers under repeated use. Any smaller exact solution would admit a repeatable legal loop with exponential distortion, even after scalar normalization. The rate and length bound are existential. See the [control](stability.py), [log](stability.log) and [plate](Reuse.svg). This is a mathematical proof outside Lean.
 
 ## How the obstruction works
 
@@ -36,4 +38,4 @@ Use the [parent toolchain and Git history](../README.md) with Python 3.12, NumPy
 - `python3 -I finish.py` checks the final conditional contradictions using only Python and repository files. It does not run SAT. `python3 -I find.py` reconstructs the integer weights by a deterministic search. The first two records supply the twists independently checked in finish.py.
 - `python3 -u dual.py` feeds the same geometric clauses from the final split test to both CaDiCaL and MiniSat. This cross-check shares the translation. Counts in the logs depend on versions and branching.
 
-Open Lab.html locally. The four views cover the two rank tests, the tetrahedral comparison, the 2,513 active edge incidences and all eight integer witnesses. The visualizations use exact records except the adjustable example of three unit directions and the schematic embedding of a four-vertex clique. The rendered positions have no role in deciding feasibility. Use the SVG button to save any selected state.
+Open Lab.html locally. The five views cover the two rank tests, the tetrahedral comparison, the 2,513 active edge incidences, all eight integer witnesses and repeated-word distortion. The visualizations use exact records except the adjustable example of three unit directions and the schematic embedding of a four-vertex clique. The final panel compares the actual rebased word with two separate matrix controls. The rendered positions have no role in deciding feasibility. Use the SVG button to save any selected state.

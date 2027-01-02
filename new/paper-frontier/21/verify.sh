@@ -26,6 +26,7 @@ native=$!
 (cd ../17; python3 -I upper.py |diff -q upper.json -)
 python3 -I coverage.py |diff -u coverage.log -
 python3 -I finish.py |diff -u finish.log -
+python3 -I stability.py |diff -u stability.log -
 python3 -I formal.py |diff -q SignedSums.lean -
 lean -DwarningAsError=true SignedSums.lean |diff -u sums.log -
 lean -DwarningAsError=true Rigidity.lean |diff -u formal.log -
@@ -34,7 +35,7 @@ python3 -I native.py |diff -q Axial.obl -
 git show 4e55549d9fce8b6c72efdcfde647feca1faec91a:algorithm-20261223/checks/obl_eval2.py >"$tmp/eval.py"
 python3 -I "$tmp/eval.py" . |diff -u independent.log -
 python3 -I viewer.py "$tmp"
-git diff --exit-code HEAD -- Lab.html Faces.svg Lift.svg Sums.svg Transport.svg
+git diff --exit-code HEAD -- Lab.html Faces.svg Lift.svg Sums.svg Reuse.svg Transport.svg
 (cd ..;python3 -I audit.py)
 wait "$native"
 tail -1 "$tmp/native"

@@ -1,6 +1,6 @@
 const $=x=>document.querySelector(x),ink='#142f45',sub='#496475',teal='#00776a',amber='#b94821',ice='#e8f1f2',navy='#2d558e',light='#bbcbd1'
-let mode=0,caseId=17,grade=6,edgeId=0,yaw=27,tilt=0,beta=62,rec=0,removed=false,rowId=0,svg,controls
-const names=['01   Integer lift','02   Four faces','03   Common line','04   Odd sums'],rad=Math.PI/180
+let expo=40,steps=31,mode=0,caseId=17,grade=6,edgeId=0,yaw=27,tilt=0,beta=62,rec=0,removed=false,rowId=0,svg,controls
+const names=['01   Integer lift','02   Four faces','03   Common line','04   Odd sums','05   Reuse'],rad=Math.PI/180
 function rect(x,y,w,h,c,r=0){svg+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
 function line(x,y,u,v,c=light,w=1,d=''){svg+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
 function dot(x,y,r,c){svg+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
@@ -133,7 +133,7 @@ function audit(){
 }
 function draw(reset=true){
  svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 680" role="img" aria-label="'+names[mode]+'"><title>'+names[mode]+'</title>';rect(0,0,1160,680,'white')
- controls='';[lift,faces,transport,sums][mode]()
+ controls='';[lift,faces,transport,sums,reuse][mode]()
  $('#plate').innerHTML=svg+'</svg>'
  if(reset)$('#tools').innerHTML=controls
  document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===mode))
@@ -141,3 +141,22 @@ function draw(reset=true){
 $('nav').innerHTML=names.map((s,i)=>'<button onclick="mode='+i+';draw()">'+s+'</button>').join('')
 $('#export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('svg').outerHTML],{type:'image/svg+xml'}));a.download=names[mode]+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 draw()
+function reuse(){
+ head('A large edge gain need not compound','The signed table at grade 6 is conjugated by a diagonal change of basis. Two separate matrices illustrate other possible growth rates.')
+ slider('Basis exponent','expo',expo,0,40);slider('Repeats','steps',steps,1,64)
+ let shear=n=>Math.log2((2+n*n+n*Math.sqrt(n*n+4))/2),counts=[n=>2*expo*(n%2),shear,n=>2*n],col=[teal,navy,amber]
+ label(36,162,'LOG₂ CONDITION NUMBER');label(820,162,'AFTER '+steps+' REPETITIONS')
+ let X=n=>70+n*11,Y=n=>550-n*2.75
+ for(let n=0;n<=128;n+=16){line(70,Y(n),774,Y(n),light);txt(58,Y(n)+5,n,14,sub,400,'end')}
+ for(let n=0;n<=64;n+=8)txt(X(n),577,n,14,sub,400,'middle')
+ line(X(steps),190,X(steps),550,ink,1.5,'4 3')
+ counts.forEach((f,i)=>{
+    for(let j=1;j<=64;j++)line(X(j-1),Y(f(j-1)),X(j),Y(f(j)),col[i],i===0?1.5:3)
+    dot(X(steps),Y(f(steps)),6,col[i]);label(820,210+121*i,['REBASED SIGNED TABLE','SHEAR CONTROL','DIAGONAL CONTROL'][i],col[i])
+    txt(820,250+121*i,Number(f(steps).toFixed(4)),31,col[i],700)
+    txt(820,278+121*i,['6 → 56 → 57 → 6','Unit shear raised to n','diag(2, ½) raised to n'][i],16,sub)
+ })
+ txt(430,605,'Repeated word or matrix power  n',16,ink,600,'middle')
+ txt(36,649,'At the selected grade the index shifts by 7. The shift squares to identity. The green trace alternates between 0 and '+(2*expo)+'.',16,ink,500)
+ note('Only the green curve uses Obelisk transitions. A change of basis multiplies the first coordinate at grade 6 by 2 to the selected exponent. The other two curves illustrate polynomial and exponential distortion. Theorem 21.3 gives no numerical rate and neither example is a proposed smaller controller.')
+}

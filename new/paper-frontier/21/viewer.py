@@ -35,19 +35,19 @@ with sync_playwright()as w:
  page.set_content(Path('Lab.html').read_text())
  assert not errors,errors
  assert page.evaluate('audit()')
- for j,name in enumerate(['Lift','Faces','Transport','Sums']):
+ for j,name in enumerate(['Lift','Faces','Transport','Sums','Reuse']):
     page.locator("nav button").nth(j).click()
     plate=page.locator('svg')
     Path(name+'.svg').write_text(plate.evaluate('e=>e.outerHTML')+'\n')
     plate.screenshot(path=out/(name+'.png'))
     with page.expect_download() as e:page.locator('#export').click()
     assert e.value.path().read_text().strip()==Path(name+'.svg').read_text().strip()
-    page.evaluate(['for(let n=0;n<21;n++){caseId=n;draw()}','for(let v of D.grades){grade=v;draw()}','for(let v of D.grades){grade=v;edgeId=0;draw()}','for(let n=0;n<8;n++){rec=n;removed=false;draw();removed=true;draw()}'][j])
+    page.evaluate(['for(let n=0;n<21;n++){caseId=n;draw()}','for(let v of D.grades){grade=v;draw()}','for(let v of D.grades){grade=v;edgeId=0;draw()}','for(let n=0;n<8;n++){rec=n;removed=false;draw();removed=true;draw()}','for(let j=1;j<=64;j++){steps=j;draw()}'][j])
     assert not errors,errors
  page.set_viewport_size({'width':390,'height':820})
- for j in range(4):
+ for j in range(5):
     page.locator("nav button").nth(j).click()
     assert page.evaluate('document.body.scrollWidth<=innerWidth')
  assert not errors,errors
  browser.close()
-print('Four vector plates, desktop and mobile, all grades, orientations and deletion checks passed.')
+print('Five vector plates, desktop and mobile, all grades, orientations and deletion checks passed.')
