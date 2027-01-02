@@ -42,7 +42,7 @@ This is known as the monogamy of entanglement. [Known: section 8] The fourth run
 
 **One way.** Let all cells agree on x, each with each. All these agreements are silent to each other, so all can be sure. Then y and z are open everywhere. [Lean: `one_way_for_any_number`] So "this way" can be a fact for all. Three arrows at a right angle, as one fact for all about the same cells, can not.
 
-**And no clash.** If a cell shares a way with one cell, and a way with another, it is the same way. [Lean: `one_way_at_a_time`] So either a cell has one single partner, or it uses one way with all. In both cases one can call the ways x, y and z so that all that is sure between two cells fits. In all 2,445 settled worlds of two to four cells there is no clash. [Program] 
+**And no clash.** If a cell shares a way with one cell, and a way with another, it is the same way. [Lean: `one_way_at_a_time`] So either a cell has one single partner, or it uses one way with all. In both cases one can call the ways x, y and z so that all that is sure between two cells fits. In all 2,445 settled worlds of two to four cells there is no clash. [Program]
 
 **With three cells at once it can fail.** (Found by the Finster session, after the first version of this report had said that it never does.) Let z agree in all three cells, and let x + x' + x'' be sure. Then y + y' + x'' is sure as well. No naming makes both of them like with like. So one space for all is no more than a way of speaking, and it has an edge.
 
@@ -64,7 +64,7 @@ So the rest has a true picture of the cell's three ways, and only one. The size 
 
 [Program: `rest.log`] And part the others in two, in any way: one part holds all three and the other nothing, or each holds one way. That was so in all 61,584 cases. [Program] The Finster session has the exact rule: what one part holds is just what is silent to all that the other part holds. It is known from quantum codes as the cleaning lemma. [Known: section 8]
 
-****Only while its ways are open.** If one way of the cell is read, the rest no longer holds the two others, in any way of parting it. (Finster: 80 of 80.) So who reads a cell takes its space from the rest. A cell has its time with what was read, or its space in the rest, and not both at one moment.
+**Only while its ways are open.** If one way of the cell is read, the rest no longer holds the two others, in any way of parting it. (Finster: 80 of 80.) So who reads a cell takes its space from the rest. A cell has its time with what was read, or its space in the rest, and not both at one moment.
 
 **This is E. Mach's thought:** there is no space by itself. What a body turns against is all the other bodies. [Known] Here nobody puts it in. It follows from "what is sure together is silent", if the world is settled.
 
