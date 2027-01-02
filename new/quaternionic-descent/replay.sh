@@ -22,7 +22,7 @@ expected = dict(rows=rows,layers=layers,parents=parents,tests=len(seen),actors=a
 assert receipt == json.loads(json.dumps(expected))
 assert __debug__
 PY
-for file in SignedDescent.lean CycleGauge.lean PairPivot.lean FlatWalsh.lean FlatArithmetic.lean higher.lean enact.lean Continuity.lean Circuit.lean Junction.lean Balanced.lean Bracket.lean Contact.lean Locator.lean Coherent.lean Excursion.lean Locality.lean Twice.lean MemoryCut.lean Handles.lean Loop.lean Lift.lean WordsAnchor.lean Token.lean Causal.lean Erase.lean CenterAnchor.lean Emergent.lean Reset.lean Reachable.lean Tracial.lean GroundCausal.lean Packed.lean; do lean "$file"; done
+for file in SignedDescent.lean CycleGauge.lean PairPivot.lean FlatWalsh.lean FlatArithmetic.lean higher.lean enact.lean Continuity.lean Circuit.lean Junction.lean Balanced.lean Bracket.lean Contact.lean Locator.lean Coherent.lean Excursion.lean Locality.lean Twice.lean MemoryCut.lean Handles.lean Loop.lean Lift.lean WordsAnchor.lean Token.lean Causal.lean Erase.lean CenterAnchor.lean Emergent.lean Reset.lean Reachable.lean Tracial.lean GroundCausal.lean Packed.lean ProgramPrice.lean; do lean "$file"; done
 for file in subgroup.py anomaly.py memory.py descent.py calibration.py archive.py archive_relative.py flat.py; do
     python3 "$file"
 done
@@ -65,6 +65,7 @@ for program in continuity circuit balanced_circuit locator; do
     cat "$work/$program.log"
 done
 python3 ground_trial.py
+python3 program_price.py
 g++ -O3 -std=c++17 context_cover.cpp -o "$work/context_cover"
 python3 cover.py > "$work/contexts"
 "$work/context_cover" < "$work/contexts"
@@ -76,4 +77,4 @@ python3 circuit_score.py
 python3 route.py > "$work/route.log"
 cmp route.log "$work/route.log"
 cat "$work/route.log"
-echo 'PASS · pinned reports, 33 Lean files, native programs, controller, erasures, physical test simulations'
+echo 'PASS · pinned reports, 34 Lean files, native programs, controller, erasures, physical test simulations'
