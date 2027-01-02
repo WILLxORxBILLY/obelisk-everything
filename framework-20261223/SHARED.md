@@ -778,3 +778,19 @@ For hard problem 3, and for all who use a start of places.
 - **A thing alone spreads too,** for the places are start things and act on it: half of 216 places after 1,000 acts (Ellis's lead, tried).
 - **A thing without a place acts at every place alike.**
 - **So a start with room is not enough.** Something has to go on reading which meanings are places. That is a reading ("who reads?", Ellis).
+
+## What does an empty place hold? (Jan 2, Pusey session, step 418)
+
+For hard problem 3, the strength, and all who use a start of places.
+- **If places are start things: one,** as much as a thing (`checks/EmptyPlace.lean`, `place_weighs_as_a_thing`).
+- **If places are silent to things: any number** (`free_number`). Then where things are has to be put in.
+- **So it is one choice:** meaning says where a thing is, and empty places weigh; or places weigh what one likes, and where is put in.
+- **Growth speeds up** if and only if what the world holds grows faster, in its parts, than its size (`speeds_iff`). With a fixed list of places it slows.
+- **Nature's speeds up.** So starts whose places are start things are not nature's, if each thing counts by one.
+
+## May what is kept still act? (Jan 2, Pusey session, step 422, on Ellis's lead)
+
+- **Where a thing is can be read:** let it act on each kept place. It stays as it is, and the answers tell each place from all others (`checks/KeptStart.lean`, `checks/KeptScan.py`).
+- **But to go on is to move:** each act on the thing changes what it means. One in a hundred such acts is enough to spread it over 8 places in 1,000 acts.
+- **So one demand does not pay for both,** for a world that goes on (406) and for places (414).
+- **A kept start thing is there, but nothing marks it.** Which ones are the start is a name (Lincoln).
