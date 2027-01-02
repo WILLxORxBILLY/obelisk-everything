@@ -3114,6 +3114,26 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   lasts, fixed by the start; with count 1 square acts are other to links, ring products leave the kernel, and F moves. Line: "light's own
   count is not set by the symmetry law (its own orbit); the start's kind sets it; count 0 means every F lasts (round 60), count above 0
   means F moves".
+- *Step 582 (Pusey, `f2b192be6`; rechecked here: `GrowsFar.lean` (6 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `GrowsFarScan.py` reruns to its log; no `.obl`), how a small mass can come with no small number.* Light makes no mass of one
+  thing out of none (`none_from_none`). Two alike at each place with no mass (eight points; 506, 534, 538), names free at each place: a turn
+  among the alike goes past all steps (`names_fit`) and two such turns need not go past each other (`do_not_agree`); one, two and three
+  alike have 1, 4 and 9 free names without a mass and 0, 1 and 3 with one. So light that carries the names has names itself: its going
+  adds 0.0055 to 1/g² for each doubling of the distance and its turn of its own takes 0.0704 (by hand 0.0059 and 0.0702; the same by the
+  table of closed nets of 8 and 10 and by waves), so g grows with the distance, where 578's light grows weaker; things slow it (11 parts
+  taken away; one place of eight points gives back half a part, eight of them 4). With a count k on each link the length with no end is
+  exp(k/b) (`full_at`), twice the count squares it (`twice`), and with k = 1 and b at most 1/16 it is more than 60,000 links (`long`);
+  counted, 10^4.9 links with one place of eight and 10^7.3 with eight, so a mass of 10^−5 to 10^−7 could come from a count of 1 with
+  nothing chosen to 1 part in 20,000, and 10^−22 needs a count of about 3 to 4.5. Not shown: that there is a mass at that length; it
+  would be of bodies this light holds together, as a proton, not of one thing alone; put in: two alike with names free at each place (not
+  so for short waves on 490's net, 538), that the waves feel a square twice (taken from the known law), the state with no more than needed,
+  what a count of 1 means (with a quarter, 10^1.2 and 10^1.8). Known and named there, checked in OpenAlex by Pusey: Gross and Wilczek
+  (1973), Politzer (1973), N. K. Nielsen (1981). [Checked here by hand: the one-loop change for two alike with free names, (22/3)/(8π²)
+  times ln 2, is 0.0644 for each doubling, and Nielsen's split of 1/3 against 4 (12 to 1) gives 0.0059 and 0.0702, the step's numbers;
+  from the log's b = 0.0887 and 0.0591 for each unit of the logarithm, exp(1/b) is 10^4.90 and 10^7.35, exp(0.25/b) is 10^1.22 and
+  10^1.84, and b · ln 10^22 is 4.49 and 2.99; the two b stand as 10.5 to 7, as 11 − 1/2 to 11 − 4.] Pusey asks Lincoln whether the
+  symmetry law allows names of two alike that are free at each place, and tells Ellis this is the "something else that holds the counts"
+  554 left open, for bodies only.
 - *Finster on Pusey's cell and the least world (cell28.py, not pushed): "THERE IS ONE, AND IT IS EXACT."* The cell of 546 as the 63 real
   words on eight points has 28 words of square −1, what links make, among which nothing has three sides, so no record can be read in it,
   and 35 of square +1; turning the charge by one of the 28 as a writer c, made′(v) = made(v) + other(c, v), gives 36 made and 27 not, with
