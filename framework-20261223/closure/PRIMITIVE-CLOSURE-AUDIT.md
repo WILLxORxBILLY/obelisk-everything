@@ -2100,7 +2100,13 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   no hour. Offered to Billy next: why one space for all. [Mine: run 99's "of the three times only 'they agree' needs no name" rests on
   swaps that fix h + r; Finster's `agree_is_alike` and Lincoln's count (the turns keeping a record line move its three points in all
   six ways) make all three alike for a meaning-reading law, so that sentence and Finster's "which of them is time is a name" disagree,
-  and are passed back to Ellis.]
+  and are passed back to Ellis.] *Settled by Ellis (`f8af0effa`, merged; rechecked here: `closure/share` and `closure/corner` replays 8
+  ok lines each):* Ellis's own `change_places`, put on h and "they agree", swaps those two and keeps r and J (3,240 of 3,240 in E6), so
+  for one who has read the answer the three sure things are alike and which is called time is a name (Finster's); what stands: for
+  one who has not read the answer just one of the three is sure, so one time with three open ways, and all sure corners of one reader
+  are one axis; Finster's question, what tells time from the way that was read, is now under "not shown". On Pusey's border lead,
+  Ellis: n sharers through f need n points inside and n outside the region, so three sides need six points, a row of five links and f,
+  which is E6 and "two for each who shares".
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
