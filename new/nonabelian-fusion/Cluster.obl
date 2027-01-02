@@ -1,0 +1,35 @@
+model ClusterLink {
+ port [A,B,C,D,E,F]
+ compare = [[0,1,0,0,0,0],[1,0,0,0,0,0],[0,0,0,1,0,0],[0,0,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,1,0]]
+}
+s0 = other(other(B,D),F)
+s1 = other(s0,E)
+s2 = other(s0,C)
+s3 = other(s1,C)
+s4 = other(s0,A)
+s5 = other(s1,A)
+s6 = other(s2,A)
+s7 = other(s3,A)
+case masks = [s0,s1,s2,s3,s4,s5,s6,s7]
+read x = compare(B,masks)
+read y = compare(D,masks)
+read z = compare(F,masks)
+read mask = [x,y,z]
+# x is the outer exponent, y and z the two children. Restrict to bits.
+read l0 = other(x,y)
+read l1 = change(x,y)
+read r0 = other(x,z)
+read r1 = change(x,z)
+read within = [l0,l1,r0,r1]
+read cross = x
+read recorded = [l0,r0,cross]
+refute derive([l0,l1,r0,r1],x)
+refute derive([l0,l1,cross],z)
+refute derive([r0,r1,cross],y)
+prove derive([l0,r0,cross],x)
+prove derive([l0,r0,cross],y)
+prove derive([l0,r0,cross],z)
+refute reuse(masks,within,[turn(A),turn(C),turn(E)])
+prove reuse(masks,recorded,[turn(A),turn(C),turn(E)])
+prove compile(masks,within,[turn(A),turn(C),turn(E)],8)
+refute compile(masks,within,[turn(A),turn(C),turn(E)],7)

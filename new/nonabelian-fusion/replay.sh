@@ -24,6 +24,7 @@ python3 controls.py
 python3 perfect.py
 python3 nine.py
 python3 geometry.py
+python3 root_checks.py
 python3 audit.py
 python3 residue.py
 python3 native.py
