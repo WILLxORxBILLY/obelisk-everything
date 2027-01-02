@@ -1,0 +1,16 @@
+model Bank { port [p1,p2,p4,p8,p16,p32,p64,p128] compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]] }
+read base = [0,0]
+read a2r1 = [1,1]
+read a2r2 = [0,0]
+read a2r3 = [1,1]
+read a3r1 = [0,0]
+read a3r2 = [0,0]
+read a3r3 = [0,0]
+read a4r1 = [1,1]
+read a4r2 = [0,0]
+read a4r3 = [1,1]
+read a5r1 = [0,0]
+read a5r2 = [0,0]
+read a5r3 = [1,1]
+refute covers([base,a2r1,a2r2,a2r3,a3r1,a3r2,a3r3,a4r1,a4r2,a4r3,a5r1,a5r2,a5r3],[0,1])
+prove covers([base,a2r1,a2r2,a2r3,a3r1,a3r2,a3r3,a4r1,a4r2,a4r3,a5r1,a5r2,a5r3],[0,1])
