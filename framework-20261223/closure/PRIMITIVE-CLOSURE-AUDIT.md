@@ -1225,6 +1225,13 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   entry to "something reads: comes with a start of places, as the local geometry has it"; the global growth is a separate
   open item. *My check by hand:* from a(1 + a'²) = m, 2 a a' a'' = m' - a' m / a, so the criterion holds, and m ∝ a coasts
   (a'' = 0): the speed-up needs m to grow strictly faster than a.
+  *Pusey, step 426 (staged, not pushed), can new places come in?* For the world as a whole no, with a fixed list. For one
+  who reads, yes, if the start has no end: the past of [x, y] holds the start things of both (`TakeIn.taken_in`, `at_least`)
+  with the weight of the two pasts together (`no_weight_made`), so more comes in, nothing is made, and the balance of 374,
+  390 and 406 stands (Lincoln's way (a), with only an endless start). In step 350's start of links in three directions the
+  start things of a past go as the square of the distance (power 2.00 from depth 5), above the 1 a speed-up needs and below
+  nature's 3. Not claimed as the growth of space: in beats such a past grows by root 2 each time, while the law with m as
+  a² gives a as t², and the two do not fit.
 - *Billy's word to Ellis, Jan 2: "Force the minus".* Ellis takes who sees plus or minus: four made things that cancel, asked
   together, with a product that no act may change, is the same for all rounds if acts carry each round into each other;
   plus has a table of answers, minus has none if an odd closed set of rounds holds each thing twice (Mermin's pentagram).
