@@ -37,7 +37,9 @@ dictionary = src+'/fundamental-9d56c052/DICTIONARY.md'
 files[dictionary] = git('show',base+':'+dictionary)
 collect(base+':'+rust,'native/w/fundamental/rust/')
 collect(base+':'+stand,'native/obelisk-v8/rust/crates/obelisk-core/')
-files['START.md'] = f"""# Obelisk · A connection can carry its own condition
+files['START.md'] = f"""# Obelisk · What makes the next act?
+
+[Reports 85–86 and verification](new/relational-origin/ONSET.md) · [Offline experiments](new/relational-origin/onset.html) · [Recurrent support](new/relational-origin/REPORT-85.md) · [Selection theorem](new/relational-origin/REPORT-86.md)
 
 [Reports 82–84 and verification](new/relational-origin/CONTACT.md) · [Offline laboratory](new/relational-origin/contact.html) · [Network](new/relational-origin/REPORT-82.md) · [Boolean compiler](new/relational-origin/REPORT-83.md) · [Signed relay and guard](new/relational-origin/REPORT-84.md)
 
@@ -83,7 +85,7 @@ files['START.md'] = f"""# Obelisk · A connection can carry its own condition
 
 [Earlier explorer](new/relational-origin/arrow.html) · [Report 15](new/relational-origin/REPORT-15.md) · [Report 16](new/relational-origin/REPORT-16.md) · [Report 17](new/relational-origin/REPORT-17.md)
 
-Extract the archive first. Open `new/relational-origin/contact.html` in a browser. The numbered reports, source specifications, proofs, static plates and tests are included. Relative links to work on other branches require access to those branches.
+Extract the archive first. Open `new/relational-origin/onset.html` in a browser. The numbered reports, source specifications, proofs, static plates and tests are included. Relative links to work on other branches require access to those branches.
 
 Snapshot `{tip}` of `new/relational-origin` and the F specifications. The collected Rust interpreter and the core stand-in are from `{base}`. The two trees have been laid out for their relative Cargo dependency. To build the native interpreter without Git, start in the extracted folder with Rust and Cargo 1.90, Python 3.12 and **Lean 4.15.0** for the Lincoln imports. Set `LEAN415` to its absolute executable path if needed. Run
 
@@ -91,7 +93,8 @@ Snapshot `{tip}` of `new/relational-origin` and the F specifications. The collec
 (cd native/w/fundamental/rust && cargo build --locked --release)
 export B="$PWD/native/w/fundamental/rust/target/release/obelisk-lang"
 cd new/relational-origin
-bash contact/replay.sh --visual
+bash onset/replay.sh --visual
+# For the previous contact tests run bash contact/replay.sh --visual
 # For the two-factor tests run bash residual/replay.sh --visual
 # For the refusal tests run bash refusal/replay.sh --visual
 # For witness protection run bash custody/replay.sh --visual

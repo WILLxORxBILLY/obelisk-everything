@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[**Can establishing a relationship oblige the next act?**](ONSET.md) · [Interactive experiments](onset.html) · [Reply dynamics](REPORT-85.md) · [Selection theorem](REPORT-86.md) · [Replay](ONSET.md#replay)
+
 [**A connection can carry its own condition**](CONTACT.md) · [Five experiments](contact.html) · [Two graphs](REPORT-82.md) · [Compiler](REPORT-83.md) · [Linear path and gate](REPORT-84.md) · [Replay](CONTACT.md#replay)
 
 [**Can the continuing expression be the transported relationship?**](RESIDUAL.md) · [Interactive experiment](residual.html) · [Exact memory](REPORT-80.md) · [Two-factor theorem](REPORT-81.md) · [Replay](RESIDUAL.md#replay)
