@@ -33,7 +33,7 @@ def main():
         old=s.parent/'blueprint-demand33'
         run('sha256sum','--quiet','-c','pins.sha256')
         h=pool.submit(cold);f=pool.submit(core)
-        for name,src in [('sender',old),('sweep',s)]:
+        for name,src in [('sender',old),('sweep',s),('allocation',s)]:
             run('rustc','--edition=2021','-O','-C','overflow-checks=yes',src/f'rust/{name}.rs','-o',t/name)
         env.update(OBL=str(h.result()),FINITE=str(f.result()),TARGET34=str(t/'run'))
         run(*py,old/'compiler/demand.py',match='../blueprint-demand33/logs/demand.log',cwd=old)
@@ -47,7 +47,7 @@ def main():
         env.pop('DEST')
         env.update(DEMAND33=str(z/'derived.bin'),D33=str(z))
         jobs=[pool.submit(run,*py,x+'/check.py',match=x+'/replay.log') for x in ['parity','fixed']]
-        for name in ('bridge','acquire','windows','system','driver'):
+        for name in ('bridge','acquire','windows','system','driver','allocation'):
             run(*py,name+'.py',match='logs/'+name+'.log')
         for folder in ['native','generated','tapes']:
             def read(x):return {f.name:f.read_bytes() for f in (x/folder).iterdir()}
@@ -55,8 +55,10 @@ def main():
             assert l==v,(folder,[f for f in l.keys()|v.keys() if l.get(f)!=v.get(f)])
             print('Regenerated',folder,len(v))
         run(t/'sweep',t/'run',match='logs/rust.log')
+        run(t/'allocation',t/'run',match='logs/allocate.log')
         for job in jobs:job.result()
         run(*py,'atlas/check.py',*browser)
+        run(*py,"group/check.py",*browser)
         run(*py,'bound.py',match='logs/bound.log')
         run('lean','lean/Contact.lean',match='logs/lean.log')
         print('PASS Blueprint 34')

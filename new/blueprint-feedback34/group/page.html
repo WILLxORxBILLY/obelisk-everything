@@ -1,0 +1,66 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>One more pair · Obelisk 34</title>
+<style>
+:root{--ink:#102e41;--sea:#066957;--edge:#b6c8c1;--clay:#a33720}
+*{box-sizing:border-box}
+body{max-width:1030px;margin:auto;padding:clamp(12px,3vw,38px);font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:#f7f6f0}
+h1,h2{font:normal clamp(35px,6vw,63px)/1.1 Georgia,serif;margin:12px 0}h2{font-size:26px}p{max-width:74ch;margin:10px 0 17px}
+header,section{border-bottom:1px solid var(--edge);padding:15px 0}small{display:block;font:bold 13px/1.7 monospace;text-transform:uppercase;color:var(--sea);letter-spacing:.08em}
+button,select{background:white;border:1px solid var(--edge);font:inherit;padding:8px 11px;color:inherit;border-radius:7px;cursor:pointer}
+select{width:100%}button:hover,button[aria-pressed=true]{background:var(--ink);color:white}
+button:focus-visible,select:focus-visible{outline:3px solid #cb8931}
+.grid,.row{display:flex;flex-wrap:wrap;gap:10px}.grid>*{flex:1 1 180px}.row{align-items:center}strong{font-weight:600}
+.tag{padding:13px 16px;background:white;border-radius:10px}.tag b{display:block;font:26px Georgia,serif;margin:.2em 0}.tag em{font:16px/1.6 monospace}
+.tag.active{outline:2px solid var(--sea)}.tag i{font:inherit;background:#ffd9c7;color:#7d271a}
+#count{color:var(--sea);font:bold 20px/1.6 monospace}#wire button{font:19px/1.6 monospace;padding:3px 9px;margin:1px;border-radius:4px}
+#wire button[aria-pressed=true]{background:var(--clay);border-color:var(--clay)}#result{background:var(--ink);color:#f7f6f0;border-radius:10px;padding:17px;margin:14px 0;font-size:18px}#result b{color:#80ebc5}footer{margin:14px 0;font-size:14px;color:#466674}
+</style>
+<header><small>Obelisk · Blueprint 34 &nbsp; / &nbsp; The allocation experiment</small>
+<h1>One more pair, two more reads</h1>
+<p>A source selects one of nine sites. Each later encoder inherits only a label shared by three sites. Two supports arrive separately. Recover the site, both membership bits and the location of one possible false reply.</p>
+<div class=row><button id=near>Exclude pair {2, 3}</button><button id=clique>Admit all six pairs</button><span id=count></span></div></header>
+<section><h2>Which distinctions survive?</h2>
+<p>Legal supports include the empty set, all nine singletons and the selected pairs among 0–3. Each triplet shows the distinct membership patterns visible to that label, in site order.</p>
+<div class=grid id=tags></div><p id=law></p></section>
+<section><h2>Run the compiled gates</h2><div class=grid>
+<label>Original site<select id=x></select></label><label>First support<select id=u></select></label><label>Second support<select id=v></select></label></div>
+<p>Click any reported bit to put the fault there. Click it again to clear. The receiver gets these bits alone. Two intact blocks agree on the label, so the third can be corrected.</p>
+<div id=wire class=grid></div>
+<div aria-live=polite id=result></div><div class=row><button id=reset>Clear fault</button><span id=price></span></div></section>
+<footer>Offline replay of the generated Boolean network. The two-bit label is retained at the source and embedded in each block. Read totals exclude setup, storage and gate cost. The model fixes each block in advance and permits one false bit across the whole record.</footer>
+<script>
+const D=__DATA__, $=x=>document.getElementById(x),seq=n=>Array.from({length:n},(_,i)=>i),digits=(x,n)=>seq(n).map(i=>x>>i&1),val=b=>b.reduce((s,x,i)=>s+(x<<i),0)
+let d,f=-1;
+function run(d,x,u,v,f){
+ const m=d.m,r=[0,1,...digits(1<<x,9),...digits(u,9),...digits(v,9),...digits(f<0?0:1<<f,m)]
+ for(let [op,a,b] of d.gates)r.push(op==='change'?r[a]&r[b]:r[a]^r[b])
+ const o=d.outputs.map(i=>r[i]),t=val(o.slice(m,m+2)),i=val(o.slice(m+2,m+4))
+ return [o.slice(0,m),t,d.partition[t][i],o[m+4],o[m+5],o.slice(m+6).indexOf(1)]
+}
+function set(id,values,fn,start){$(id).innerHTML=values.map(i=>'<option value="'+i+'">'+fn(i)+'</option>').join('');$(id).value=start}
+set('x',seq(9),i=>i,0)
+function setup(key){
+ d=D[key];f=-1
+ for(let k of ['near','clique'])$(k).setAttribute('aria-pressed',k===key)
+ for(let id of ['u','v'])set(id,d.supports,i=>i?'{'+seq(9).filter(j=>i>>j&1).join(', ')+'}':'∅',id==='u'?3:4)
+ $('count').textContent=d.m===15?'5 + 5 + 5 = 15':'5 + 6 + 6 = 17'
+ $('law').textContent=d.m===15?'Sites 2 and 3 can share one label. Four patterns fit in five bits at distance three. The initial block also needs five bits for three local positions.':'Among four mutually paired sites, two must share one of three labels. Their pair forces a fifth pattern. Five bits cannot fit five patterns at distance three, so each later block needs six.'
+ $('price').textContent=d.gates.filter(g=>g[0]==='change').length+' products · '+d.gates.filter(g=>g[0]==='other').length+' XORs including fault injection'
+ draw()
+}
+function draw(){
+ const [w,t,x,a,b,e]=run(d,+$('x').value,+$('u').value,+$('v').value,f)
+ $('tags').innerHTML=d.partition.map((g,j)=>{
+ let p=d.quotients.find(q=>q[0].join()===g.join())[1]
+ return '<div class="tag '+(j===t?'active':'')+'"><small>Label '+j+(j===t?' · live':'')+'</small><b>'+g.join(' · ')+'</b><em>'+p.map((k,i)=>i===4?'<i>'+digits(k,3).join('')+'</i>':digits(k,3).join('')).join(' ')+'</em></div>'}).join('')
+ let i=0
+ $('wire').innerHTML=['Baseline','First support','Second support'].map((s,l)=>{
+ let bits=w.slice(i,i+(l?(d.m-5)/2:5))
+ return '<div><small>'+s+'</small>'+bits.map(q=>'<button aria-label="Position '+(i+1)+' value '+q+'" aria-pressed="'+(f===i)+'" data-i="'+i+++'">'+q+'</button>').join('')+'</div>'}).join('')
+ $('result').innerHTML='Recovered label <b>'+t+'</b> · site <b>'+x+'</b> · membership <b>'+[a,b].join(' / ')+'</b> · fault <b>'+(e===-1?'none':'at position '+(e+1))+'</b>'
+}
+for(let k of ['near','clique'])$(k).onclick=()=>setup(k)
+for(let id of ['x','u','v'])$(id).onchange=draw
+$('reset').onclick=()=>{f=-1;draw()}
+$('wire').onclick=ev=>{let i=ev.target.dataset.i;if(i!=null){f=+i===f?-1:+i;draw();$('wire').querySelectorAll('button')[i].focus()}}
+setup('near')
+</script></html>
