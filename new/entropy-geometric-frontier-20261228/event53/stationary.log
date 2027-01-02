@@ -1,0 +1,27 @@
+AC*abc*aB**** AaCBc****ab** True fail [] cap 3 mixed signed/radii 0 1
+Abc*aC***aB** AaCbc****aB** False fail [] cap 0 mixed signed/radii 6 2
+Ac*abC*aB**** AaCbc****aB** True fail [] cap 0 mixed signed/radii 6 2
+aC*Abc*aB**** AaCbc****aB** True fail [] cap 0 mixed signed/radii 3 1
+aC*abC*aB**** aaBbCaC****** False fail [] cap 0 mixed signed/radii 6 2
+aC*abC*aB**** aaC**aBbC**** False fail [] cap 0 mixed signed/radii 6 2
+aC*abC*aB**** aaCBC****ab** True fail [] cap 9 mixed signed/radii 3 1
+aC*abC*aB**** aaCbC****aB** True fail [] cap 0 mixed signed/radii 6 2
+aC*abc*AB**** AaCBc****ab** True fail [] cap 3 mixed signed/radii 3 1
+aC*abc*AB**** AaCbc****aB** True fail [] cap 3 mixed signed/radii 0 0
+aC*abc*AB**** aaCBc****Ab** True fail [] cap 3 mixed signed/radii 3 1
+abC*aC***aB** aaCbC****aB** False fail [] cap 0 mixed signed/radii 6 2
+ac*Abc*AB**** AAcBc****ab** True fail [] cap 6 mixed signed/radii 3 1
+ac*aBC*aB**** aaC**aBBc**** False fail [] cap 9 mixed signed/radii 0 0
+ac*aBC*aB**** aaCBc****aB** True fail [] cap 9 mixed signed/radii 0 0
+ac*abC*AB**** AaCBc****ab** True fail [] cap 9 mixed signed/radii 3 1
+totals 16 11
+directions [(0, 1, '0,1/2,0'), (0, 2, '0,1/2,0'), (2, 1, '0,1/2,0')]
+H 99/200 99/200 99/200 L 99/400 99/400 99/400 ratios ['1', '970299/1000000', '970299/1000000'] ['1', '970299/1000000', '970299/1000000'] ['1', '970299/1000000', '970299/1000000']
+H 1/2 1/2 1/2 L 1/4 1/4 1/4 ratios ['1', '1', '1'] ['1', '1', '1'] ['1', '1', '1']
+H 101/200 101/200 101/200 L 101/400 101/400 101/400 ratios ['1', '1030301/1000000', '1030301/1000000'] ['1', '1030301/1000000', '1030301/1000000'] ['1', '1030301/1000000', '1030301/1000000']
+H 51/100 1/2 25/51 L 51/200 1/4 25/102 ratios ['1', '1', '1'] ['1', '1', '1'] ['1', '1', '1']
+H 51/100 1/2 25/51 L 1/4 1/4 1/4 ratios ['51/50', '51/50', '2601/2500'] ['51/50', '1', '51/50'] ['2500/2601', '50/51', '125000/132651']
+pairs, signed pure, radii pure 243 53 34
+pairs, signed pure, radii pure 191 42 23
+pairs, signed pure, radii pure 59 1 0
+Alternative ('Ac*ABc*ab****', 'AacBc****Ab**') call classes 24 directions 6 successful cap reader on all 36
