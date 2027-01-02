@@ -1,0 +1,20 @@
+# Step 280. Billy, Jan 2: "Attack step 374" (what a mass is). Step 374 reads step 270's M^2 = N^2 - P^2 as what the law of gravity sees.
+# The six pairs of step 374's things at full speed (along x, along -x, along y): every one has N = 1, P = 1 and M = 0. The pull between
+#   them, from step 374's own table (checks/MassScan.log): 0 when they go alike, 2 across, 8 against. P1.P2 = N1 N2 - P1 P2 in space.
+# m: M1^2 M2^2 (0 in every case). across: P1.P2 = 1. against: P1.P2 = 2 (else 0). pulls: the pull is not 0. eight: the pull is 8.
+# With one read, the number in a judgment is its value; with a list, the group of cases that read alike, numbered as they first come up.
+model FullSpeed {
+  case [xx, xmx, xy, mxmx, mxy, yy]
+}
+read m = [0, 0, 0, 0, 0, 0]
+read across = [0, 0, 1, 0, 1, 0]
+read against = [0, 1, 0, 0, 0, 0]
+read pulls = [0, 1, 1, 0, 1, 0]
+read eight = [0, 1, 0, 0, 0, 0]
+# M^2 leaves the pull free
+prove force(m, 0, pulls, "free")
+# P1.P2, from the two sums, settles it: (2 (P1.P2)^2 - M1^2 M2^2) / (N1 N2) is 0, 8, 2
+prove force([across, against], 0, pulls, 0)
+prove force([across, against], 1, eight, 1)
+prove force([across, against], 2, pulls, 1)
+prove force([across, against], 2, eight, 0)

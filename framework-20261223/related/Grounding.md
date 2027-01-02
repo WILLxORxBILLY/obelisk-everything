@@ -1035,6 +1035,23 @@ Billy: "Start bill questions". Step 276.
 
 ---
 
+### Run AV. Step 374 attacked: is N² − P² what the law of gravity sees, and how do the two sums come in?
+
+Billy: "Attack step 374". Step 280.
+
+**Collision.** Step 374 reads step 270's M² = N² − P² as what the law sees, and links the law's demand to the two sums the crowd's acts keep.
+
+**Report.**
+1. *Every pull is (2 (P1·P2)² − M1² M2²) / (N1 N2).* [exact, step 374's own table]
+2. *M² alone does not fix the pull.* [exact; native]
+3. *"One count" and "all fall alike" hold at rest only: a body pulls with N + P²/N.* [exact]
+4. *A bound body's news is F ⊗ F / N: the law sees its two sums and nothing else.* [Lean]
+5. *The law has a fifth direction with no answer; the converse of `law_asks_it` needs step 374's kinds of news.* [numerical]
+
+**Outcome.** The link to the two sums holds, sharper, for bound bodies. The reading of M² and the claim of falling alike are narrowed.
+
+---
+
 ## Where each earlier result stands
 
 | Result | Register | In `.obl` | Supplied or outside |
