@@ -1,0 +1,11 @@
+(a) N0 = I - iJ: eigenvalues [0. 2.] ; B = J, range(B) = C^2, rank conj(N0) = 1
+    t =   1e-01: min eig[(1-t) c(N0) + t c(N1) - c((1-t) N0 + t N1)] = -1.620e+01
+    t =   1e-02: min eig[(1-t) c(N0) + t c(N1) - c((1-t) N0 + t N1)] = -1.960e+02
+    t =   1e-03: min eig[(1-t) c(N0) + t c(N1) - c((1-t) N0 + t N1)] = -1.996e+03
+    t =   1e-04: min eig[(1-t) c(N0) + t c(N1) - c((1-t) N0 + t N1)] = -2.000e+04
+    t =   1e-06: min eig[(1-t) c(N0) + t c(N1) - c((1-t) N0 + t N1)] = -2.000e+06
+    (negative: the pseudo-inverse value at N0 is not a convex extension; the range condition is needed)
+(b) rank-1 block 0: ||calG - sum c(N_k)|| / ||calG|| ranges 1.60e-06 .. 5.67e-01; min eig of the difference / ||calG|| >= -4.7e-09 (so only calG >= sum c(N_k) holds)
+(c) padding M_A < M_B with r pure modes: |K - K_pad| <= 1.1e-16, |R - R_pad| <= 3.3e-16; ||X_pad|| = 1.000000000000000..1.000000000000000; numerical rank of P: always <= 2 M_A (300 of 300), never 2 M_B (0 cases)
+(d) c(N) = 2 Re(N) conj(N)^-1 Re(N) - N (paper 03 M_eq form) on 2000 PD N of sizes 2..8: max rel diff 2.2e-14
+(e) c(sum N_k) <= sum c(N_k) on 20000 families of rank-2 block terms (sizes 4..8, tau up to 1 - 1e-6): min relative eigenvalue -8.6e-08

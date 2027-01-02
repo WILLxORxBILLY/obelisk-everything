@@ -1,0 +1,5 @@
+(1) R(H) = Num/Den on 39675 contractions in normal form: max rel diff 9.6e-16
+(2) Lean hypotheses <=> ||H|| <= 1: 0 mismatches in 200000 samples (away from ||H|| = 1)
+(3) 20000 random 4x4 contractions: SVD + local O(2) x O(2) gives the normal form; R = Num/Den to 8.9e-16 (sign of a or b flips when det O = -1; allowed by the Lean hypotheses)
+(4) MinOneReduction identities: Num = (1+a^2)^2 det(I + Yp^T Yp), Den = (1+a^2)^2 (1+b^2) det(I + Yp): 1.1e-15
+(5) R over the closed feasible set (norm-clipped normal forms): sampled [0.648614226, 0.999996713796]; after 200 ascents/descents [0.648000000000, 1.000000000000000]; 81/125 = 0.648000000000; GM2 range [-2.22e-16, 0.216932291], 0.5 ln(125/81) = 0.216932291

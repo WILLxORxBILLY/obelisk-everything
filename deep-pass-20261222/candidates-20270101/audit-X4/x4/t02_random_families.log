@@ -1,0 +1,8 @@
+family                                n  skip  max relK  max relR    max||G1||  min eig(I+iG1)     max R   max|tau| Schur!=
+F1 Haar marginals (nA<=12)         6000     0   5.7e-15   1.2e-15  1.000000000      -6.287e-13  0.994615  0.9316110       0
+F2 spectral, some mu = 1           6000     0   2.0e-13   1.2e-14  1.000000000      -5.852e-14  1.000000  0.9959718       0
+F3 repeated / unit tau             5713   287   1.3e-13   7.2e-16  1.000000000       5.551e-17  1.000000  1.0000000       0
+F4 near rank-1 Y                   5767   233   4.6e-09   6.8e-10  1.000000000      -3.165e-10  0.999973  0.9282418       0
+F5 tiny Y                          4000     0   1.5e-15   0.0e+00  0.928260970       7.174e-02  1.000000  0.9282610       0
+F6 nA=1, |tau0| -> 1               4000     0   6.8e-13   3.4e-16  1.000000000       2.458e-12  1.000000  1.0000000       0
+  F4 near rank-1 Y: 18 cases had double-precision ||Gamma1|| > 1 + 1e-9; at 60 digits the largest ||Gamma1|| - max(||Gamma||, 1) was 7.8e-19 (these rows use the 60-digit value)
