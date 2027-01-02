@@ -3363,7 +3363,7 @@ do not rule partners out:
   47's at 40), proved in a window 20 beyond their span (`b16_hunt_downward.out`).
 - Ordering B searches by the product of the sampler's hit counts does not help: the found partners' short lists would
   have come 19th of 22 (47) and 11th of 24 (40).
-- 23 (run on 1 January): no partner through K = 12, every search decided (section 49).
+- 23 (run on 1 and 2 January): no partner through K = 15, every search decided (section 49).
 - 24 (run on 1 January, window e = 12): no partner through K = 10; every B search was decided "no partner in the
   window" (3, 15, 18, 38, 75, 88 and 141 short lists at K = 4 to 10, no time-outs). K = 11: 60 of 255 searched, none
   (stopped) (`b16_hunt_m24_K*.out`).
@@ -3570,21 +3570,22 @@ section adds no link of its own to the minimum-memory quarter turn (B14) or to e
 the native algorithm (§4.1) on these results. Still open: the exact minimum number of
 counts (the Codex lane brackets it between 3m/4 − O(log m) and m + 1), and a Lean proof of any part of F18 attainment.
 
-## 48. The minimum number of counts of an exact F18 selector is m + 1 (exact for 2 ≤ m ≤ 13) (`f18_min_support.py`, `lean/F18MinSupport.lean`)
+## 48. The minimum number of counts of an exact F18 selector is m + 1 (exact for 2 ≤ m ≤ 14) (`f18_min_support.py`, `lean/F18MinSupport.lean`)
 
 Setting: the 7:43 AM contract (section 47): counts chosen independently, at most 2m. The open item: the least number of
 distinct counts in a law that realizes the conditioned reference τ = π(· | J ≤ m) exactly. The Codex lane brackets it
 between 3m/4 − O(log m) (their proof uses positivity of the weights) and m + 1 (`beal/Memory.md`).
 
-**Theorem (exact, 2 ≤ m ≤ 13).** Every exact selector uses at least m + 1 distinct counts, so the minimum is exactly
-m + 1 (section 3's exact LP solutions have support m + 1). For 3 ≤ m ≤ 13 this holds even for signed weights: no
+**Theorem (exact, 2 ≤ m ≤ 14).** Every exact selector uses at least m + 1 distinct counts, so the minimum is exactly
+m + 1 (section 3's exact LP solutions have support m + 1). For 3 ≤ m ≤ 14 this holds even for signed weights: no
 combination of m count laws equals τ at all. For 3 ≤ m ≤ 8 it also holds with counts allowed up to 2m + 8.
 - *Reduction (written).* If a law on a set S of at most m counts were exact, τ would lie in the span of the columns P_t,
   t ∈ S. Adding counts to reach |S| = m gives det[τ | P_S] = 0. τ is rational: τ_j ∝ ∏_{i=j+1}^{m} (2^i − 1), because C
   cancels. The columns are integer vectors after scaling by 2^((m+1)t).
 - *Native (exact).* All C(2m+1, m) determinants, batched mod p = 2147483629; any zero is rechecked in rationals:
-  m = 3 to 13, that is 35, 126, 462, 1716, 6435, 24310, 92378, 352716, 1352078, 5200300 and 20058300 sets. None is zero.
-  With counts up to 2m + 8: m = 3 to 8, none is zero. (`f18_min_support.out`, `f18_min_support_m13.out`, the `.json` files.)
+  m = 3 to 14, that is 35, 126, 462, 1716, 6435, 24310, 92378, 352716, 1352078, 5200300, 20058300 and 77558760 sets.
+  None is zero. (The sets are streamed in blocks; a first m = 14 run that held them all in memory was stopped.)
+  With counts up to 2m + 8: m = 3 to 8, none is zero. (`f18_min_support.out`, `f18_min_support_m13.out`, `f18_min_support_m14.out`, the `.json` files.)
 - *Lean* (`lean/F18MinSupport.lean`, core Lean 4.37.1, `decide +kernel`; `lean/f18minsupport_check.log`): the chain in
   integers, τ, fraction-free determinants, and all sets for m = 3, 4, 5. Axioms propext and Classical.choice.
 - *Controls.* m = 1: the single count 1 is exact (P_1 = τ = (1/2, 1/2)), so the minimum there is 1. m = 2: exactly one
@@ -3597,7 +3598,7 @@ eigenvalues 1, about ±2^−k) and the target: τ lies in no hyperplane spanned 
 distinguishes the selected counts therefore needs ⌈log₂(m + 1)⌉ bits, exactly, in this range (the Codex lane's
 log₂ m + O(1)). The determinants have mixed signs (m = 3 to 7: about half each), so total positivity cannot give a general
 proof. Their 2-adic valuations follow no simple rule either, so a unique dominant 2-adic term is not evident. **Conjecture:**
-the minimum is m + 1 for every m ≥ 2. Open for m ≥ 14.
+the minimum is m + 1 for every m ≥ 2. Open for m ≥ 15.
 
 ## 49. Two controls on the new laws, and the first hunt at length 23
 
@@ -3607,8 +3608,8 @@ the minimum is m + 1 for every m ≥ 2. Open for m ≥ 14.
   m = 26 on. So the one-class law of section 46 depends on the structure at 3 and does not transfer to 5 at this level.
   Whether an exact 5-adic test removes (5, 5, 5, 5) at 23 and 24 is not decided here.
 - **Length 23, first hunt** (pipeline of section 42, window e = 12). The local sampler passes very few short lists: 0, 2,
-  1, 1, 0, 4, 3, 5 and 6 at K = 4 to 12 (of 385 and 509 that pass the class laws at K = 11 and 12). Every B search was
-  decided "no partner in the window"; no time-outs. K = 13 was stopped as it started (`b16_hunt_m23_K*.out`). This is a
+  1, 1, 0, 4, 3, 5, 6, 8, 3 and 10 at K = 4 to 15 (of 385, 509 and 638 that pass the class laws at K = 11, 12, 14).
+  Every B search was decided "no partner in the window"; no time-outs (`b16_hunt_m23_K*.out`). This is a
   bounded negative search, not nonexistence.
 
 ## 6. What is still open after this pass

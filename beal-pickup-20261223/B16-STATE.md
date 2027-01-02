@@ -54,7 +54,7 @@ Forced exactly at 1, 2, 3, 4, 6, 7, 8, 9, 11, 16 (section 2b).
   - Symmetric short list A (any B): impossible at 26 and 33 (section 45: the cube-root law leaves only one class mod 3,
     which forces B into it too, and a descent by 3 ends at the trivial pair). Open at 23, 24, 30, 34 (at 23, 24, 30 only
     pairs with both lists symmetric are closed, 16c). At 34 the symmetric local models at 2 and 3 find no obstruction.
-  - Hunt at 24: no partner through K = 10. Hunt at 23: no partner through K = 12 (section 49).
+  - Hunt at 24: no partner through K = 10. Hunt at 23: no partner through K = 15 (section 49).
   - One-class law at 3 (section 46, written proof + Lean): for every open length, a lowest-form partner never has
     its short list in one class mod 3.
   - No local obstruction (section 41): for each, one explicit short list has non-singular solutions

@@ -51,11 +51,14 @@ def run(m, Textra=0):
     T = 2 * m + Textra; L = laws_int(m, T)
     tau = [math.prod(2 ** i - 1 for i in range(j + 1, m + 1)) for j in range(m + 1)]
     cols = [L[t] for t in range(T + 1)]
-    subsets = list(itertools.combinations(range(T + 1), m)); zeros = []
+    nsub = math.comb(T + 1, m); zeros = []
     for p in PRIMES[:1]:
         tau_p = np.array([x % p for x in tau], dtype=np.int64); cols_p = np.array([[x % p for x in col] for col in cols], dtype=np.int64)
-        for s0 in range(0, len(subsets), 20000):
-            chunk = np.array(subsets[s0:s0 + 20000], dtype=np.int64)
+        it = itertools.combinations(range(T + 1), m)                 # streamed: never held in memory at once
+        while True:
+            block = list(itertools.islice(it, 20000))
+            if not block: break
+            chunk = np.array(block, dtype=np.int64)
             Ms = np.empty((len(chunk), m + 1, m + 1), dtype=np.int64)
             Ms[:, :, 0] = tau_p[None, :]
             Ms[:, :, 1:] = np.transpose(cols_p[chunk], (0, 2, 1))
@@ -65,7 +68,7 @@ def run(m, Textra=0):
     for S in zeros:                                                   # recheck exactly
         M = [[tau[j]] + [cols[t][j] for t in S] for j in range(m + 1)]
         if exact_det(M) == 0: true_zeros.append(S)
-    return len(subsets), len(zeros), true_zeros
+    return nsub, len(zeros), true_zeros
 if __name__ == "__main__":
     M1, M2 = int(sys.argv[1]), int(sys.argv[2]); Tx = int(sys.argv[3]) if len(sys.argv) > 3 else 0
     res = {}
