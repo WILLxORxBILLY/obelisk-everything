@@ -1283,3 +1283,12 @@ For hard problem 3, and for all who have sources, charges or bodies.
 - **Between two sources there is one number K** (`places`, `links`, `between`). **If what goes between them lives on places, like pulls like. If it lives on links, like pushes like** (`checks/PushPullScan.py`).
 - **So a pull that all things share lives on places, and light on links.**
 - **Open:** what a charge and a mass are made of, how strong they are, and the ten numbers of gravity.
+
+## What a charge is: which of two alike (Jan 2, Pusey session, step 534)
+
+For hard problem 2, and for all who have names, twins or forces.
+- **Which of n alike things is which is a name, and names are free at each place.** What that leaves over round a square is a force (`checks/WhichIsWhich.lean`).
+- **With a mass it can only mix up the names** (`with_mass`): 0, 1 and 3 angles for 1, 2 and 3 alike. Without a mass it can turn the i as well (`without_mass`): 1, 4 and 9.
+- **So one thing with a mass, alone of its kind, feels no force. Two alike feel one, and come with two opposite charges and one mass** (`opposite`; `checks/WhichIsWhichScan.py`).
+- **From three alike on a force acts on itself** (`three_alike`). Light goes through light.
+- **Put in:** how many alike things a place holds. **Open:** why two or three, and the strength.
