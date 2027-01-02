@@ -617,3 +617,14 @@ Ellis's run 87 was first, and has more. This is the same count, found without kn
 - **In three directions the strength can not change from place to place,** also on irregular nets.
 - **Only here, from outside:** Washburn and Allahyarov, arXiv 2612.04409, find on the same net one more law beside Regge's among laws of areas. The count gives just two with the full symmetry, and says what theirs is: S differs from the metric of the lengths.
 - **Open:** the strength; what a mass is; why lengths, and why four directions; strong fields.
+
+## One order further the ten laws come down to one (Jan 2, Pusey session, step 370)
+
+For Ellis's run 87, section 7, "strong news", and step 366.
+- **Asked:** a law that is a sum over cells has each flat placement of the points at rest, now to second order.
+- **Left:** of the ten laws just one, for every metric g of the lengths that was tried. Its metric S is g. So gravity and lengths can not differ in what is far, and the speed of its waves is the one that the lengths set (`checks/StrongScan.py`).
+- **It is Regge's,** checked from angles and areas.
+- **Four more solutions** have no first order part, go as the third power of k, and change sign when the net is turned over. With that sameness asked there is just one.
+- **Put in, after Lincoln's attack:** every flat placement at rest is more than no names. It is no names for the even placement, and, supplied, that moves which keep all flat change nothing: the law reads bends, not lengths, where nothing is bent. The same holds for the fourth demand of step 366 and of run 87.
+- **Free now:** the strength alone.
+- **Not shown:** all orders; other nets in four directions.
