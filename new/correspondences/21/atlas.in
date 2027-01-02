@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One word, two worlds · Obelisk 21</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1928;color:#fff;font:16px system-ui}main{max-width:1160px;margin:auto;padding:3%}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;color:#88ddce;font:600 12px monospace;letter-spacing:.14em}h1{font:normal clamp(30px,5vw,57px) Georgia;margin:22px 0}
+nav,.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}button,input,select{font:inherit;border:1px solid #617886;border-radius:6px;background:#162839;color:white;padding:9px;min-width:0}button,select,input[type=range]{cursor:pointer}button:hover,button.on{background:#98ecde;color:#082429}section{margin:16px 0}.row{margin:10px 0}input[type=range]{flex:auto;accent-color:#94e9d6}svg{width:100%;display:block;border-radius:7px}#msg{color:#c2d5de;line-height:1.55}#w{width:220px;letter-spacing:.13em;font:17px monospace}#extra{overflow-wrap:anywhere;font:14px/1.6 monospace;color:#a2cdc8}label{display:flex;align-items:center;gap:7px}small{color:#9aafbe}
+</style><main><header><span>OBELISK / CORRESPONDENCES 21</span><span>OFFLINE · EXACT BINARY MODEL</span></header><h1>One word, two worlds</h1>
+<nav><button onclick="view(0)">01 &nbsp; Paired compiler</button><button onclick="view(1)">02 &nbsp; Shared cause</button><button onclick="view(2)">03 &nbsp; Memory law</button></nav>
+<section><div id="d0" class="row"><label>E target <select id="ee"></select></label><label>U target <select id="uu"></select></label><button id="reverse">Reverse</button><button id="save">Export address word</button></div>
+<div id="d1" class="row"><label>History <input id="w" maxlength="16" value="SSBSBA" spellcheck="false"></label><button onclick="pick('SSBSBA')">Shared</button><button onclick="pick('SASBSB')">Split</button><button onclick="pick('SSAB')">Cancellation</button></div>
+<div id="d2" class="row"><label>Readers <select id="k"></select></label><label>S budget <input id="n" type="range" min="1" max="128" value="24"></label></div>
+<div id="bar" class="row"><button id="prev" aria-label="Previous">−</button><button id="play">Play</button><button id="next" aria-label="Next">+</button><input id="t" aria-label="Frame" type="range" min="0"><output id="time"></output></div></section>
+<div id="fig"></div><p id="msg"></p><details><summary>Inspect numerical record</summary><p id="extra"></p></details><p><small>Every address is a target index 1–8, with actor one position to its left. All results require completed operations on the indicated sites.</small></p></main>
+<script>
+const [X,E,U,A,D,M]=DATAHERE;
+const $=s=>document.getElementById(s),ink='#12273b',mut='#486477',sea='#007762',red='#ac4626',paper='#f8f7f1',rule='#ccd7d7',gold='#ffdf93',mint='#b8e9dc';
+let mode=0,buf='',timer,frames,word,back=false;
+function text(x,y,s,size=18,c=ink,weight=400,anchor='start',face='Arial'){buf+='<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-weight="'+weight+'" text-anchor="'+anchor+'" font-family="'+face+'">'+s+'</text>'}
+function box(x,y,w,h,c,r=4){buf+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+function line(x,y,a,b,c=rule,h=1){buf+='<path d="M'+x+' '+y+'L'+a+' '+b+'" stroke="'+c+'" stroke-width="'+h+'"/>'}
+function dot(x,y,r,c){buf+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function page(no,title,sub){
+buf='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" role="img" aria-label="'+title+'">';
+box(0,0,1120,680,paper,0);text(46,44,'OBELISK    /    21     +     PLATE   0'+no,15,sea,700);text(1074,44,'CONTACT  ·  F18',15,mut,600,'end');line(46,60,1074,60);text(46,112,title,40,ink,400,'start','Georgia');text(46,148,sub,19,mut)}
+function show(a,b,c,ex){line(46,574,1074,574);text(46,615,a,22,ink,600);text(46,648,b,17,mut);$('fig').innerHTML=buf+'</svg>';$('msg').textContent=c;$('extra').textContent=ex}
+function compile(i,v,W){
+ let h=[];while(v!=257*X[i]){let [u,a]=M[i-1][v];h.push(a);v=u}
+ for(let a of h.reverse()){let p=[];compile(i-1,a,p);W.push(...p,i,...p.reverse())}
+}
+function B(g,a,b){let v=0;for(let i=0;i<8;i++)if(a>>i&1)v^=g[i];v&=b;let bit=0;while(v){bit^=v&1;v>>=1}return bit}
+function generate(){
+ word=[];compile(8,256*Number($('ee').value)+Number($('uu').value),word);
+ let s=[X.slice(),X.slice()];frames=[{s}];
+ for(let i of word){let b=s.map((x,r)=>B(r?U:E,x[i-1],x[i]));s=s.map((x,r)=>x.map((v,j)=>j==i?v^(b[r]*x[i-1]):v));frames.push({s,b,i})}
+ if(s.some((x,r)=>x.some((v,j)=>v!=(j==8?Number($(r?'uu':'ee').value):X[j]))))throw Error('endpoint mismatch');
+ if(back){let old=frames;frames=old.map((_,i)=>({...old[word.length-i+1],s:old[word.length-i].s}));word.reverse()}
+}
+function plot(p){
+ let f=frames[p],L=word.length;
+ page(1,'One address stream across two comparison forms','Nine prepared sites   /   120 × 120 selectable output pairs   /   all eight upstream grades restored at completion');
+ for(let r=0;r<2;r++){
+ let y=228+r*133,h=r?red:sea;
+ text(47,y+25,r?'U':'E',31,h,700);
+ f.s[r].forEach((v,i)=>{let x=136+i*109;
+ text(x,y-25,'SITE '+i,13,mut,600,'middle');
+ if(i<8)line(x+40,y+16,x+67,y+16,f.i==i+1?h:rule,f.i==i+1?4:2);
+ box(x-42,y-11,84,56,f.i==i?gold:i===8?mint:'#e4e9e9');
+ text(x,y+25,v,25,ink,600,'middle','monospace');text(x,y+68,v.toString(2).padStart(8,'0'),14,h,500,'middle','monospace');
+ });}
+ text(46,476,'EFFECTIVE HITS    /    EACH COLUMN IS AN ATTEMPT',14,mut,700);
+ for(let r=0;r<2;r++){text(54,508+30*r,r?'U':'E',16,r?red:sea,700);box(94,492+30*r,968,19,'#dce3e2');
+ frames.slice(1).forEach((z,i)=>{if(z.b[r])box(94+i*968/L,492+30*r,Math.max(.8,968/L),19,r?red:sea,0)})}
+ let pos=94+p*968/Math.max(L,1);line(pos,485,pos,550,ink,3);
+ let b=f.b?('Target '+f.i+'    /    E '+(f.b[0]?'hit':'miss')+'    /    U '+(f.b[1]?'hit':'miss')):'Initial configuration';
+ show((back?'Inverse':'Forward')+'    ·    '+p+' of '+L+' attempts     —     '+b,'Targets    E '+$('ee').value+'     U '+$('uu').value+'      /      yellow is the last addressed site. The vertical rule marks the current cut.','Move the slider to see when a turn fires in only one chart. The two rows receive exactly the same target indices. The exported list is zero-based.','Address word: '+word.join(' '))}
+function tally(w){let mask=0,z=[0,0,0,0],v=[];for(let c of [...w].reverse()){if(c==='S'){z[mask]++;v.push(mask)}else{mask^=c==='A'?1:2;v.push(-1)}}return [z,v.reverse()]}
+function causes(p){
+ let all=$('w').value,w=all.slice(0,p),[z,v]=tally(w),x=[0,0,0],names=['∅','A','B','AB'];
+ page(2,'Which occurrence changes both readers?','Delete one S, hold every other attempt fixed and compare the two final private bits. Gold marks a shared cause.');
+ let stride=Math.min(143,860/Math.max(1,all.length)),left=187;
+ ['Attempt','Source','A','B','Deletion'].forEach((s,i)=>text(46,216+52*i,s,18,mut,600));
+ [...all].forEach((c,j)=>{let h=left+(j+.5)*stride;
+ if(c=='S')x[0]^=1;else x[c==='A'?1:2]^=x[0];
+ if(j<p&&v[j]===3)box(h-stride*.43,180,stride*.86,265,gold);
+ text(h,216,c,26,j<p?ink:rule,600,'middle');
+ x.forEach((a,i)=>{dot(h,260+52*i,18,j<p?(a?sea:'#e1e7e8'):paper);text(h,267+52*i,j<p?a:'·',19,j<p?(a?'white':mut):rule,600,'middle')})
+ if(j<p&&v[j]>=0)text(h,426,names[v[j]],20,v[j]==3?red:ink,700,'middle')
+ });
+ let out=[z.reduce((a,b)=>a+b,0)%2,(z[1]+z[3])%2,(z[2]+z[3])%2];
+ for(let i=0;i<4;i++){let h=46+i*262;box(h,466,243,83,i==3?ink:'#e2ebea');text(h+20,499,'MASK   '+names[i],16,i==3?mint:mut,600);text(h+215,527,z[i],32,i==3?'white':ink,600,'end')}
+ show('Ordinary exit   '+out.join(' ')+'       /       common events   '+z[3]+'       /       parity receipt   '+(z[3]%2),'The two six-letter examples have equal exits and letter counts. A zero parity receipt can also conceal two common events.','Type up to 16 letters using S, A and B. Reader attempts on zero matter. The deletion row is recomputed at each cut, so an earlier event can gain or lose shared influence.','Current prefix '+w+' · suffix masks '+JSON.stringify(v))}
+function bits(n,k){let l=2**k,c=1n;for(let i=1;i<=n;i++)c=c*BigInt(l+i)/BigInt(i);return [(c-1n).toString(2).length,c]}
+function memory(){
+ let n=+$('n').value,k=+$('k').value,[b,c]=bits(n,k),l=2**k;
+ page(3,'The memory price of a shared cause','Exact existence under reversible updates   /   '+k+' readers   /   at most '+n+' source events   /   any number of reader attempts');
+ let top=Math.max(l,bits(128,k)[0]),Y=v=>515-v*302/top;
+ for(let j=0;j<=4;j++){let val=Math.round(top*j/4);line(90,Y(val),750,Y(val));text(76,Y(val)+6,val,15,mut,500,'end')}
+ for(let j of [1,32,64,96,128])text(90+j*660/128,543,j,14,mut,500,'middle')
+ text(90,190,'STORAGE   /   BITS',14,mut,700);text(750,562,'S BUDGET',14,mut,700,'end');
+ line(90,Y(l),750,Y(l),red,3);
+ let d='M90 515';for(let j=1;j<=128;j++)d+='H'+(90+j*660/128)+'V'+Y(bits(j,k)[0]);
+ buf+='<path d="'+d+'" fill="none" stroke="'+sea+'" stroke-width="3"/>';dot(90+n*660/128,Y(b),7,ink);
+ box(785,211,290,142,mint);box(785,366,290,148,'#f7e5d9');text(808,246,'EXACT EXISTENCE',15,sea,700);text(808,315,b+' bits',38,ink,700);text(808,404,'ODD NUMBER',15,red,700);text(808,469,l+' bits',38,ink,700);
+ show('Budget '+n+'    /    '+l+' masks    /    '+b+' bits for the count histogram','Exact states = choose(N + 2ᵏ, 2ᵏ). The red line answers a different question, even when the curves cross.','The reversible existence test must preserve counts even though its final answer is one bit. The parity detector needs no bound on the number of source events.',c.toString()+' distinct reversible states required.')}
+function redraw(){let p=Number($('t').value);$('time').textContent=p+' / '+$('t').max;[plot,causes,memory][mode](p)}
+function stop(){clearInterval(timer);$('play').textContent='Play'}
+function view(i){stop();mode=i;document.querySelectorAll('nav button').forEach((b,j)=>{b.classList.toggle('on',i==j);$('d'+j).style.display=i==j?'flex':'none'});$('bar').style.display=i==2?'none':'flex';if(!i)generate();$('t').max=i?$('w').value.length:word.length;$('t').value=$('t').max;redraw()}
+function pick(s){$('w').value=s;view(1)}
+for(let [id,arr] of [['ee',A],['uu',D],['k',[1,2,3,4,5,6,7,8]]]){for(let v of arr)$(id).add(new Option(v,v));$(id).onchange=()=>view(mode)}
+$('ee').value=17;$('uu').value=65;$('k').value=2;
+$('w').oninput=()=>pick($('w').value.toUpperCase().replace(/[^SAB]/g,''));$('n').oninput=$('t').oninput=redraw;
+$('prev').onclick=()=>{stop();$('t').stepDown();redraw()};$('next').onclick=()=>{stop();$('t').stepUp();redraw()};
+$('play').onclick=()=>{if($('play').textContent==='Pause'){stop();return}if($('t').value===$('t').max)$('t').value=0;$('play').textContent='Pause';timer=setInterval(()=>{$('t').stepUp();redraw();if($('t').value===$('t').max)stop()},mode?440:70)};
+$('reverse').onclick=()=>{back=!back;view(0)};$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({initial:frames[0].s,addresses:word,final:frames[frames.length-1].s})]));a.download='contacts.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+view(0)
+</script></html>
