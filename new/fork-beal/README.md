@@ -1,5 +1,7 @@
 # What survives a shared product?
 
+[Report 31 · Two fives cost exactly 4,454 products](after/close31/REPORT.md) · [All-size reduction](after/close31/Family.md) · [Last crossing](after/close31/Crossing.md) · [Atlas](after/close31/atlas/index.html) · [Replay](after/close31/README.md) · [Handoff](after/close31/HANDOFF.md)
+
 [Report 30 · Twelve readings, ten sufficient](after/rigid30/REPORT.md) · [All sizes](after/rigid30/Pressure.md) · [Rank eleven](after/rigid30/Eleven.md) · [Atlas](after/rigid30/atlas/index.html) · [Replay](after/rigid30/README.md) · [Handoff](after/rigid30/HANDOFF.md)
 
 [Report 29 · What must survive between two executions?](after/force29/REPORT.md) · [Exact width and price](after/force29/Free.md) · [Direct signed recovery](after/force29/geometry/Direct.md) · [Fork rank bound](after/force29/Spectral.md) · [Atlas](after/force29/atlas/index.html) · [Replay](after/force29/README.md) · [Handoff](after/force29/HANDOFF.md)

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · The cost of two fives</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f6;color:#152c3d;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1150px;margin:auto;padding:32px 30px}h1,h2,h3,p{margin:0 0 12px}h1{font:600 clamp(31px,4vw,50px)/1.18 Georgia,serif;letter-spacing:-.03em}h2{font:600 27px/1.18 Georgia,serif}h3,label,.label,th{font-weight:650;font-size:14px}small,.quiet{font-size:13px;color:#496171}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:750;color:#14665b}button,input,select{font:inherit;color:inherit;background:#fff;border:1px solid #afbdc1;border-radius:4px;padding:5px 9px;max-width:100%}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b64c28;outline-offset:2px}nav{margin:20px 0;display:flex;gap:6px;flex-wrap:wrap}nav button{font-size:15px;font-weight:600}button.on{background:#132f43;color:white;border-color:#132f43}.panel{background:white;border:1px solid #cfd9dc;border-radius:7px;padding:22px;min-width:0}.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}button:hover{box-shadow:inset 0 0 0 2px #132f43}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}td,th{border-bottom:1px solid #d5dfe0;padding:6px 3px}td:first-child,th:first-child{text-align:left}code,pre{font:14px/1.45 monospace;overflow-wrap:anywhere;white-space:pre-wrap}.note{background:#edf4f4;padding:12px 14px;border-radius:4px;margin:12px 0}footer{padding-top:17px;font-size:13px;color:#425c69;overflow-wrap:anywhere}.legend{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.legend span,.legend button{font-size:13px;padding:4px 8px;border-radius:3px;border:0}.prior,.empty{background:#eef1f1;color:#415368}.rect{background:#006458;color:white}.one{background:#264a86;color:white}.two{background:#865222;color:white}.planes{background:#d5bced;color:#2d1447}.local{background:#addeda}.cross{background:#ffcb6e;color:#452907}.act{box-shadow:inset 0 0 0 2px #111,inset 0 0 0 4px white!important}.tiles{display:grid;grid-template-columns:repeat(15,1fr);gap:3px}.tiles button,.matrix button,.bit button{padding:0;border:none;aspect-ratio:1;font-weight:600;line-height:1;border-radius:2px;font-size:13px}.matrix{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));align-items:center;gap:4px;margin:10px 0}.matrix button{aspect-ratio:1;font-size:17px}.matrix span,.bit span{font:13px monospace;text-align:center}.bit{display:grid;grid-template-columns:repeat(5,32px);gap:3px;align-items:center}.bit button{font-size:14px}.stack{display:flex;height:26px;width:100%;margin:14px 0 0;background:#ddd}.scale{display:flex;justify-content:space-between;font-size:12px;color:#456;margin:2px 0 8px}.stats{display:flex;gap:20px;flex-wrap:wrap;margin:6px 0 14px}.stats b{display:block;font:600 31px Georgia,serif}.stats span{font-size:13px}input[type=number]{width:88px}hr{border:none;border-top:1px solid #dbe2e2;margin:17px 0}a{color:#036657}.line{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.m{margin:12px 0 5px}.vector{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;text-align:center}.vector button{font-size:14px}summary{cursor:pointer}strong{font-weight:700}#detail{overflow-wrap:anywhere}section[hidden]{display:none}.scroll{overflow:auto}.tiny{font-size:13px}.stats .hot{color:#007468}
+@media(max-width:820px){main{padding:18px 13px}.grid{grid-template-columns:1fr}.panel{padding:16px}.tiles{grid-template-columns:repeat(10,1fr)}.tiles button{font-size:11px}.matrix button{font-size:14px}.matrix span{font-size:11px}.stats{gap:10px}table,th{font-size:12px}.bit{grid-template-columns:repeat(5,25px)}}
+</style>
+<main>
+<div class="eyebrow">Obelisk &nbsp; / &nbsp; Fork &amp; Beal &nbsp; / &nbsp; Report 31</div>
+<h1>Two fives cost 4,454 products</h1>
+<div>Complete four-turn joint bank · two independent types · five sites each · unit cost per binary <code>change</code></div>
+<nav id="tabs"></nav>
+<div id="stage"></div>
+<footer>Exact finite data. Counts have no statistical uncertainty. Colours identify categories. ID order and binary addresses are discrete, with no distance or probability implied. These tests do not measure physical acquisition, runtime or hardware cost. <details><summary>Source files and SHA-256</summary><div id="sources"></div></details></footer>
+</main>
+<script>
+const D=DATAHERE, $=x=>document.getElementById(x), fmt=x=>Number(x).toLocaleString('en-US'), seq=n=>Array.from({length:n},(_,i)=>i), bin=(x,n)=>x.toString(2).padStart(n,'0');
+const names=['Profile ledger','31 attained words','Paid products','Finite endpoints'],classes={'Prior':'prior','Rectangle':'rect','One pair':'one','Two pairs':'two','Local':'local','Planes':'planes','Crossing':'cross'};
+const stats=a=>'<div class="stats">'+a.map(([x,y])=>'<span><b>'+x+'</b>'+y+'</span>').join('')+'</div>';
+function table(h,rows){return '<div class="scroll"><table><thead><tr>'+h.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+const grid=(a,b)=>'<div class="grid"><section class="panel">'+a+'</section><section class="panel" id="detail">'+b+'</section></div>';
+let id=3,word=9,point=1,mask=1,group=0,stage=0,raw=9;
+function show(i){stage=i;$('tabs').innerHTML=names.map((n,k)=>'<button class="'+(k===i?'on':'')+'" onclick="show('+k+')">'+n+'</button>').join('');[ledger,points,price,endpoints][i]()}
+function choose(i){id=i;word=D.core[i]?.hits[0][0]??D.list[i].s.search(/[01]/);ledger()}
+function ledger(){
+ let h='<h2>Every remaining profile has a proof</h2>'+stats([[125,'descriptions'],[15,'earlier exclusions'],[110,'new exclusions'],[0,'open']])+'<p class="quiet">One square per Report 30 ID. Select a square or a method to see its first proof route. Multiple coarsenings can describe the same circuit.</p>';
+ h+='<div class="legend">'+Object.entries(classes).map(([k,v])=>{let a=D.list.filter(x=>x.route[4]==k);return '<button class="'+v+'" onclick="choose('+a[0].route[0]+')">'+k+' · '+a.length+'</button>'}).join('')+'</div>';
+ for(let j=0;j<3;j++){let a=D.list.filter(x=>x.route[2].length===j); h+='<h3 class="m">'+j+' coupled '+(j===1?'pair':'pairs')+' · '+a.length+' profiles</h3><div class="tiles">'+a.map(x=>'<button title="'+x.route[4]+'" class="'+classes[x.route[4]]+(id===x.route[0]?' act':'')+'" onclick="choose('+x.route[0]+')">'+x.route[0]+'</button>').join('')+'</div>'}
+ h+='<hr><div class="quiet">Recomputed across 110 cases · 855,360 label tuples · 279,851 distinct profile words · 69,296 conflicting coarse keys · 607 solver graphs.</div>';
+ $('stage').innerHTML=grid(h,'');inspect();
+}
+function inspect(){
+ const {route:r,s}=D.list[id],c=D.core[id],m=D.rect[id],x=word;
+ let h='<h2>Profile '+id+' · '+r[4]+'</h2><div>Singles <code>'+r[1]+'</code> &nbsp; Pairs <code>'+(r[2]||'none')+'</code></div><div class="quiet">'+r[5]+' · '+r[6]+'</div>'+stats([[fmt(r[3]),'occupied / 4,096'],[c?fmt(c.conflicts):'—','coarse conflicts']]);
+ h+='<h3>Query a twelve-bit address</h3><div class="line"><label>Word <input id="word" type="number" min="0" max="4095" value="'+x+'" onchange="word=Math.min(4095,Math.max(0,Math.trunc(+this.value)));inspect()"></label>'+(c?'<button onclick="choose(id)">First collision</button>':'')+'</div>';
+ h+='<div class="note"><code>'+bin(x>>2,10)+' · '+bin(x%4,2)+'</code><br>Base '+(x>>2)+' · residual h = '+(x%4)+'<br><strong>'+(s[x]=='.'?'Absent · no forced answer':'Attained · answer '+s[x])+'</strong></div>';
+ h+='<div class="vector">'+seq(4).map(j=>{let i=(x&~3)|j;return '<button class="'+(s[i]=='.'?'empty':s[i]=='1'?'rect':'local')+(x==i?' act':'')+'" onclick="word='+i+';inspect()">'+i+'<br>'+(s[i]=='.'?'—':s[i])+'</button>'}).join('')+'</div>';
+ if(c){
+ h+='<p class="m tiny">Drop bit 2. Word <button onclick="word^=4;inspect()">'+(x^4)+'</button> shares this coarse key. '+(s[x]=='.'||s[x^4]=='.'?'Only occupied rows count.':s[x]!=s[x^4]?'The two answers conflict.':'The answers agree.')+'</p>';
+ h+='<p class="tiny">Core selected bit 2 over a repeat of bit 0. Minimum 1, unique. '+c.hits.length+' batches, whole fibres.</p>';
+ h+=table(['Direction s','01','10','11'],[['Missing tests',m.miss1,m.miss2,m.miss3]])+'<div class="tiny m">'+fmt(m.fours)+' bases attain all h. Each direction has 8,184 shift/parity tests. Zero missing tests and a full fibre exclude a live prefix.</div>';
+ h+='<details><summary>Solver batches and source cells</summary>'+table(['First word','Mate','Rows'],c.hits.map(([a,b,n])=>['<button onclick="word='+a+';inspect()">'+a+'</button>',b,n]))+'<p class="tiny">One representative in historical cell order for this word</p><code id="rep"></code><p class="tiny">Core output digest</p><code>'+c.solver+'</code></details>';
+ }else h+='<p>This earlier exclusion has no new Core batch.</p>';
+ if(id===3||id===35)h+='<button onclick="show(1)">Open the 31-word support →</button>';
+ $('detail').innerHTML=h;
+ if(c){let found;for(let j=0;j<7776;j++){let t=j,k=c.origin,a=[];for(let i=4;i>=0;i--){k^=c.offsets[i][t%6];a.unshift(D.cells[t%6]);t=Math.floor(t/6)}if(k===x){found=a;break}}$('rep').textContent=found?found.join(' · '):'No presentation';if(!!found!==(s[x]!='.'))throw Error('presentation mismatch')}
+}
+function calc(x){let [i,j,u,b,v,d,e,f,g,k,m,n]=seq(12).map(y=>(x>>y)&1),a=u^j,c=v^j,A=(a^c)&(a^b^d),B=(a^A)&(b^c^A),C=(i^c^d^A^B)&(j^a^b^c^B);return [A,B,C,e&f,g&k,m&n,A^B^C^a^b^(e&f)^(g&k)^(m&n)]}
+function points(){
+ let h='<h2>Parity misses three attainable words</h2>'+stats([[36,'cell pairs'],[31,'distinct words'],[28,'odd multiplicity'],[3,'even and present']])+'<p class="quiet">Profile 3 · the two full singleton sites. Each square counts ordered presentations. Row and column are the high and low three bits of X = 16T + 4T′ + h.</p>';
+ h+='<div class="matrix"><span>hi│lo</span>'+seq(8).map(x=>'<span>'+bin(x,3)+'</span>').join('');
+ for(let i=0;i<8;i++){h+='<span>'+bin(i,3)+'</span>';for(let j=0;j<8;j++){let x=i*8+j,k=D.cross.witness[x].length;h+='<button title="X = '+x+'" class="'+(!k?'empty':k%2?'rect':'cross')+(x==point?' act':'')+'" onclick="point='+x+';points()">'+k+'</button>'}}
+ h+='</div><div class="legend"><span class="empty">0 · absent</span><span class="rect">1 or 3 · odd</span><span class="cross">2 · even, present</span></div><div class="quiet">Source · cross.json, ordered labels on historical cells. Square position encodes bits, never probability.</div>';
+ let x=point,t=x>>4,u=x>>2&3,r=x%4,w=D.cross.witness[x],f=calc(x),c=+(r==0)^+(t==0)^+(u==0);
+ let b='<h2>Word '+x+' · '+bin(x,6)+'</h2><p>T = '+t+' &nbsp; T′ = '+u+' &nbsp; h = '+r+'</p>'+table(['First site cell','Second site cell'],w.length?w:[['—','—']])+'<div class="note">Parity c(X) = '+c+'<br><b>'+(w.length?'Forced sign '+(+(t==3)^+(u==3)):'Infeasible fibre')+'</b><br>'+(w.length&&!c?'Odd-count filtering discards this inhabited record.':w.length?'This record survives odd-count filtering.':'No actual answer is required.')+'</div>';
+ b+='<h3>Same six products · one axis</h3><div class="quiet">Other three bases fixed at zero. The last three products therefore vanish. A gate value on a missing word is a formal continuation.</div>'+table(['A','B','C','D','E','F','Output'],[f])+'<p class="m tiny">The circuit passes all 7,776 presentations. On 1,408 absent words it disagrees with the quadratic continuation. This does not violate Force.</p>';
+ b+='<button onclick="id=3;word=point;show(0)">Inspect this full address →</button><hr><div class="tiny">In the free-operand branch a three-site recovery would fill all 64 words and require c = 1 on every attained pair. Select 1, 2 or 3 to see why that fails. <b>Crossing.md §4</b></div>';
+ $('stage').innerHTML=grid(h,b)
+}
+
+function price(){
+ let z=['local','cross','diagonal','finish'],labels=['Local completion','Cross-class','Diagonal','Finish'],colors=['one','rect','cross','two'],q=D.prices;
+ let h='<h2>Attainment on the full bank</h2>'+stats([['4,448','rank floor'],['6','excess products'],['4,454','proved minimum']]);
+ h+='<div class="stack">'+z.map((k,i)=>'<div class="'+colors[i]+'" style="width:'+(100*q[k].count/4454)+'%"></div>').join('')+'</div><div class="scale"><span>0</span><span>Binary products</span><span>4,454</span></div>'+table(['Stage','Products','ANF terms'],z.map((k,i)=>['<button class="'+colors[i]+(i===group?' act':'')+'" onclick="group='+i+';price()">'+labels[i]+'</button>',fmt(q[k].count),fmt(q[k].terms)]));
+ let r=q[z[group]];h+='<h3 class="m">'+labels[group]+' · product outputs by degree</h3>'+table(['Degree','Number'],Object.entries(r.degree))+'<div class="tiny m">Symbolic digest</div><code>'+r.hash+'</code><hr>';
+ h+='<div class="tiny">The bar uses the true 0–4,454 scale. The diagonal segment is only eight products. ANF counts squarefree algebraic normal form terms across the stage outputs. Source · fives26/native/symbolic.log</div>';
+ let b='<h2>Why a pivot cannot cross</h2><p class="tiny">Two-mask branch · Crossing.md §5. Select a four-bit cross block between T and T′. The 4 × 4 binary matrix A = J⁻¹P must satisfy A² + A = 0 to be a pivot projection.</p><div class="vector">'+seq(16).map(i=>'<button class="'+(i===mask?'act ':'')+(i?'empty':'rect')+'" onclick="mask='+i+';price()">'+bin(i,4)+'</button>').join('')+'</div>';
+ let op=D.cross.cross[mask];
+ b+='<div class="line m">'+op.map((M,k)=>'<div><b>'+(k?'A² + A':'A')+'</b><div class="bit"><span></span>'+seq(4).map(j=>'<span>'+j+'</span>').join('')+seq(4).map(i=>'<span>'+i+'</span>'+M.map(c=>'<button disabled class="'+((c>>i&1)?'one':'empty')+'">'+(c>>i&1)+'</button>').join('')).join('')+'</div></div>').join('')+'</div>';
+ b+='<div class="note">'+(op[1].some(Boolean)?'Not idempotent · impossible as a pivot subsum.':'Idempotent · the empty subsum.')+'</div><div class="tiny">Only 0000 passes. Columns and rows follow the two bits of T then the two bits of T′, low bit first. This is one step of the lower bound. The left bar describes the separate circuit attaining it.</div>';
+ $('stage').innerHTML=grid(h,b)
+}
+function endpoints(){
+ const a=D.one[group],b=D.two;let h='<h2>Four products on eight readings</h2><p class="quiet">One coupled block plus one singleton. Select a row to inspect the exact finite test. Extensions count candidates after two terminal steps.</p>';
+ h+=table(['ID','Final planes','Extensions','Accepted'],D.one.map((r,i)=>['<button class="'+(i==group?'on':'')+'" onclick="group='+i+';endpoints()">'+(r.case_id>2?r.case_id:r.case_id==1?'Positive':'Flip 47')+'</button>',fmt(r.planes),fmt(r.extensions),fmt(r.solutions)]));
+ h+='<h3 class="m">Two pairs · five products on ten readings</h3>'+table(['ID','Final planes','Penultimate','Third'],b.map(r=>[r.id,fmt(r.planes),fmt(r.penultimate),r.third]))+'<p class="tiny m">Only 95 reaches the third test. The inactive-pair endpoints use separate arguments in two/README.md. Sources · one/check.csv and two/peel.csv.</p>';
+ let n=seq(17).map(i=>a['forced_'+i]);let desc=a.case_id>2?'No four-gate solution at full raw rank.':a.case_id==1?'Positive control. Eight extensions pass.':'Reversing one answer at address 47 leaves no valid final plane.';
+ let d='<h2>Case '+a.case_id+'</h2><div class="note">'+desc+'</div><p class="tiny">For each extension count how many of the 16 remaining cosets force a single five-bit answer. Each bar starts at zero, with maximum '+fmt(a.extensions)+', the total number of extensions in this case.</p>'+table(['Forced','Share of extensions','Count'],n.map((v,j)=>[j,'<div style="background:#e8eeef"><div style="height:9px;background:#006458;width:'+(a.extensions?100*v/a.extensions:0)+'%"></div></div>',fmt(v)]))+'<div class="tiny m">Counts refer to the enumerated representations. They are not frequencies of occurrence.</div>';
+ $('stage').innerHTML=grid(h,d)
+}
+$('sources').innerHTML=Object.entries(D.hashes).map(([k,h])=>'<p>'+k+'<br><code>'+h+'</code></p>').join('');
+let originalShow=show;show=function(i){if(i===2&&group>3)group=0;originalShow(i)};
+show(0)
+</script></html>
