@@ -2158,7 +2158,7 @@ Depends on [A07](#a07), [Q05](#q05).
 
 Deterministic clean restored sensor game with public calendar, injective placements, t≥2, k=2t+1, r=2k+1 and m=15t+13 observations.
 
-The constructed menu costs 2(m+1) worst-case turns at r and at least 2(m+1+floor(t/2)) at width ≥3k+1. The leading wide constant remains open. Late observation cost measures restorative actions, distinct from C54 reply count.
+The constructed menu costs 2(m+1) worst-case turns at r and at least 2(m+1+floor(t/2)) at width ≥3k+1. K13 gives the later exact increase for this schedule. Late observation cost measures restorative actions, distinct from C54 reply count.
 
 Depends on [C54](#c54), [K08](#k08).
 
@@ -2218,7 +2218,7 @@ Depends on [H30](#h30).
 
 Papers 25 hidden qubit, unrelated report-sector unitaries, no charged resource, paired free operations and feedback. Demand exact delivery on every nonzero branch by a fixed deadline.
 
-Seven contacts cannot guarantee even one four-mode cat. A deterministic coherent comparator would supply one by acting on paired Bell blocks. Six heralded contacts and an eight-contact lower bound for guaranteed service are compatible. Sufficiency of eight remains open.
+Seven contacts cannot guarantee even one four-mode cat. A deterministic coherent comparator would supply one by acting on paired Bell blocks. Six heralded contacts and an eight-contact lower bound for guaranteed service are compatible. The later M19 report further excludes eight and nine.
 
 Depends on [M06](#m06).
 
@@ -2481,3 +2481,203 @@ All even subsets of the binary three-cube. Charge a fixed parity question for ea
 The six proper moments have 64 fibres of size two, exactly complement pairs. In 28 fibres only one case is a pair. All seven moments recover every subset and the native program synthesizes pair recognition. Each single deletion refutes derivability. Eight verdict inversions were rejected.
 
 Depends on [U09](#u09), [C55](#c55), [C56](#c56), [C57](#c57).
+
+## A30
+
+**self-application** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/9f31bdf3e5f9d2c5e536ac00abbe606cea93c029/new/self-comparison/Proof.md) · Roles and Comparison.lean
+
+A binary grade space serving in both argument roles with a reciprocal additive self-silent pairing. Require that every product of questions also be represented as an argument under this law.
+
+A positive pair a,b has product zero on a and b but one on their sum. Its proposed representative contradicts linearity. The linear roles alone need not select a particular comparison on named expressions.
+
+Depends on [A23](#a23), [F15](#f15).
+
+## C59
+
+**Core-LIX** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/f0266c1abe7500c9db391a63c836310614b71842/new/joint-acquisition-frontier/core-concordance-v1/SHARP-CONNECTED-COARSE-MIXING-AND-RETURN.md) · §§1–4 and core59-connected-refinement.js
+
+A fine involution, equal blocks of size M≥2, connected overlap graph on m≥2 blocks, normalized counting projection after each act.
+
+The second-eigenvalue gap is at least 2(1−cos(π/m))/M. Sort a test vector and charge each successive cut at least one integer crossing. The unit path attains equality. A loopless bipartite component can retain a period-two mode. The companion includes floating residual checks.
+
+Depends on [C58](#c58), [M16](#m16).
+
+## C60
+
+**Core-LX** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/f0266c1abe7500c9db391a63c836310614b71842/new/joint-acquisition-frontier/core-concordance-v1/MARKOV-REFINEMENT-VERSUS-SIGNED-CARRIER.md) · §§1–2 and core60-markov-carrier.js
+
+One fine involution on equal blocks. Let d_i count possible next blocks and let b count loopless bipartite components among c connected components.
+
+A deterministic continuation record needs one state per nonempty current and next block pair. Fixed supplemental width is ceil(log₂ max d_i). The invariant real span has dimension 2m−c−b because the defect kills exactly the two unit-modulus eigenspaces. The two prices answer different questions.
+
+Depends on [C59](#c59), [F09](#f09), [F22](#f22).
+
+## C61
+
+**Core-LXI** · finite-signed · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/f0266c1abe7500c9db391a63c836310614b71842/new/joint-acquisition-frontier/core-concordance-v1/ACTUAL-EIGHT-ROOT-SIGNED-CHARACTER-CLOSURE.md) · §§1–2 and core61-native-character-orbits.js
+
+Original E and U comparison tables, eight positive charged transvections and signed characters under pointwise multiplication.
+
+A nonzero seed reaches its sector of 120 charged or 135 neutral labels. Every nonzero displacement has 56 ordered charged decompositions and 70 or 72 nonzero neutral decompositions. A single multiplication layer spans all 256 character labels. Reachability is separate from materializing an entire table.
+
+Depends on [C60](#c60), [C53](#c53).
+
+## C62
+
+**Core-LXII** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/f0266c1abe7500c9db391a63c836310614b71842/new/joint-acquisition-frontier/core-concordance-v1/INTRINSIC-ACTION-TO-OTHERNESS-RECONSTRUCTION.md) · §§1–5 and core62-unlabeled-action-reconstruction.js
+
+Supply the actual unlabeled permutation group action generated by the eight charged turns on 256 observable states.
+
+Minimum nonidentity support 128 singles out the 120 elementary turns. The common fixed set of a turn's commuting elementary family identifies its nonzero actor. Motion signatures separate states and XOR of signatures recovers addition. This does not derive existence or occurrence of such an action from bare self-application.
+
+Depends on [C61](#c61), [A30](#a30).
+
+## C63
+
+**Core-LXIII** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/f0266c1abe7500c9db391a63c836310614b71842/new/joint-acquisition-frontier/core-concordance-v1/SHARP-NONLINEAR-RECIPROCAL-EXPANSION.md) · §§1–5 and core63-reciprocal-expansion.js
+
+Nondegenerate alternating n-dimensional binary grades. Require reciprocal access to D independent zero-preserving questions including the entire linear dual, preserving all old comparisons but allowing nonadditive argument lifts.
+
+Minimum nondegenerate dimension is 2D−n. The old argument span needs D coordinates but its pairing has rank n. Each radical direction needs a dual partner. Adding both the nonlinear coordinates and their duals realizes equality. Full rank-eight questions cost 502 dimensions.
+
+Depends on [A30](#a30), [C57](#c57), [C62](#c62).
+
+## E19
+
+**ordered-production** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/1a29af81dae44a648d1f1e6a087d013438af780c/framework-20261223/checks/OneAfterOther.lean) · cancel and one_after_other in the adapted module
+
+For cancellation take at least two pairwise anticommuting terms and sum ordered products over all permutations. For the second assertion use the specified unsigned incidence law.
+
+Swapping the first two positions cancels ordered terms in pairs. Separately, an act generated by charged production can be executed by conjugating one generating act by the other. Equality of unsigned actions does not transfer to the signed sum.
+
+Depends on [E17](#e17), [E18](#e18).
+
+## K12
+
+**two-fives** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/1ae84df786c896e74f540487470cc37c9890f6b3/new/fork-beal/after/close31/REPORT.md) · Report 31 and Cross.lean
+
+Four-turn complete squarefree joint bank on the calibrated two-call route with five sites each of independent types 11 and 14. Unit, XOR, fan-out and affine readout are free. Earlier products are reusable.
+
+The source gives a minimum of 4454 binary products. The calibration, allowed reuse and variation of all sites are substantive. This does not transfer a lower bound to an arbitrary encoding or unrestricted SAT.
+
+Depends on [K11](#k11).
+
+## L04
+
+**row-dual-price** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/5c8a2494f3ab4a893dcdff62c8f22d4c50d85a3e/new/open-exploration-20261228/finster/matrix30/stationary/README.md) · Result, pointwise radius case and Payments.lean
+
+The specified iid trace-four law at β=7/50 and B=104/35 with R²≤2 and the pointwise inequality (1) on every atom.
+
+The crossing price is at least 0.94. Equality singles out W up to common unitary. The proof uses the joint diagonal budget. The atom restrictions prevent extending this statement directly to arbitrary correlated laws.
+
+Depends on [E15](#e15).
+
+## Q08
+
+**late-question** · physical-model · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/cc6fae44d86b1ba84229a9651259c92a2e13f30c/new/quaternionic-descent/FINITE-CUT.md) · Opening witness, cut contract and FiniteCut.lean
+
+The specified 65536 histories of 22 a and 17 c button calls. Select one of 270 questions only after the cut. Count all changing systems that cross it, with the stipulated isolation of passive resources.
+
+At perfect prediction the minimum active dimension is 256. The ideal uses eight active qubits and at most 81 calls per trial. This dimension witness is conditional on the causal cut, even when local controls and the detector are uncalibrated.
+
+Depends on [Q07](#q07).
+
+## K13
+
+**announced-basis** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/add71ab083bede5b3ec6e0e978ffbf90b3eeca89/new/field-acquisition/FLAGS.md) · Peak defect and Flags.lean
+
+Announced basis return game on K10's particular linear schedule with rank 4t+3, comparing minimum and saturated widths.
+
+The exact increase is 2t turns. K10's lower estimate is strengthened. This schedule misses the general 4t+2 maximum. Whether another linear schedule attains it remains open.
+
+Depends on [K10](#k10).
+
+## H40
+
+**stream-frames** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/44b572a7a24e82a3c4ccb3b2ee3ecc80398256ee/new/discovery-internal/STREAM.md) · Sharp sequential theorem
+
+N≥1 independent signed objects presented sequentially, stable during identification, ten ordered readers from the historical initial frame, eight fixed actors, charge turns between objects and require no final parking.
+
+The reported simultaneous deterministic minimax costs are 19N scalar readings and 5N+1 turns. The reader frame carried forward is part of the state. Resetting for free between objects changes the experiment.
+
+Depends on [C61](#c61).
+
+## H41
+
+**seventh-step** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/199d73f95ef873f71fd3f08a9e0911576a9d3e70/new/hidden-return/31/SEVENTH.md) · 31.23 extra word
+
+Same 35-level preparation family, positive product of contrasts and unchanged writes and turns. Issue 1,2,4,32,64, read, then 4,2 and read.
+
+The source derives a linear inconsistency with the earlier forced suffix scores. The certified positive constructions attain horizon six and cannot add this seventh-step experiment. This differs from the rank check alone.
+
+Depends on [H36](#h36), [H37](#h37).
+
+## I15
+
+**dimension-nineteen** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/1b851969bb72256be113cae626a396a407fc0258/new/integration/report-35/01-bound.md) · Theorem 1 and supplied character data
+
+Report 34 two-write service at minimum persistent memory, arbitrary complex retained rank and perfect coherent recovery with the supplied character inputs.
+
+The reported price lies between 20 and 64 sent dimensions. At 19 only support size 14 survives the volume and exterior tests, and a positive sum of 21 squared norms excludes it. This does not identify the exact optimum.
+
+Depends on [I09](#i09).
+
+## M18
+
+**coherent-tags** · physical-model · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/b6a95ced10dd240c1ce4735b5e99ed24b8b96f46/new/master-unification/returning/COHERENT.md) · Contract and pure-program specialization
+
+The coherent tag processor at the stated kick cut, two equally frequent pure programs on the native 16-level carrier and perfect clean score.
+
+Uniform mixing is forced exactly for absolute program overlap above 7/8. Subspace preservation can occur without a perfectly readable bit. This is a guarantee across compatible devices, distinct from testing the live channel.
+
+Depends on [M16](#m16), [M17](#m17).
+
+## A31
+
+**information-order** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/751581770856c3cd82fe6ac4b3a07539f175e836/new/intrinsic-order/RECOVERY.md) · Finite rank and Order.lean
+
+Banks of linear comparison readings on all profiles, arbitrary decoding and quotient by mutual recoverability.
+
+The recoverability order is the subspace lattice. Each maximal chain from zero to full rank r has r strict gains because any larger jump can be refined. This defines information order without selecting a temporal first act.
+
+Depends on [F15](#f15), [A15](#a15).
+
+## A32
+
+**local-questions** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/f9da55efbb8ff63e9b578038a0500eb5f37de4c4/new/relational-origin/REPORT-97.md) · Result and Rounds.lean
+
+The recurring marker service, with tests restricted to the two local scalars in Report 97 and adaptive regrouping of current classes.
+
+Charge alone separates the twenty problematic occurrences. A single fixed binary test fails on the recurring task. Three answers suffice, as does the specified four-layer alternating binary circuit. The observation menu changes the tariff for A29.
+
+Depends on [A29](#a29).
+
+## G10
+
+**even-batches** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/4c5ff8ff45b19339d14b62d780d37ceaa6339e85/new/vacuum-continuum/closure/CUT.md) · §1 and Record.lean
+
+Unknown minimum recorder from Two with empty first-pair intersection, named addresses, append-only batches from empty, only final raw supplemental bit exposed.
+
+Even batches including empty leave 2n possible raw functions and n undirected paths given by cuts of one cycle. Empty and ordered pairs already contain all that information. A known installed path in G09 is stronger access.
+
+Depends on [G09](#g09).
+
+## M19
+
+**nine-call-obstruction** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/ff9e85d17d46f61e53fd05c6384d541d89fcc422/new/correspondences/26/Mask.md) · §§1–4 and exact finite certificate
+
+The same deterministic exact comparison deadline, unknown independent report-sector qubit unitaries, adaptive classical routes and arbitrary classical memory.
+
+The report strengthens the seven-contact exclusion through nine calls, so at least ten are required in this model. No sufficiency conclusion follows at ten. The finite relation certificates remain a separate review target.
+
+Depends on [M15](#m15).
+
+## E20
+
+**order-measures** · separate-model · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/636234951f2152d5aca97635a8c1a70803e8ce2c/framework-20261223/SHARED.md) · What does not match, item 4
+
+Compare equal one-act weights to measures on full admissible orders. Both require a specified sample space and conditioning rule.
+
+Uniform local branching and uniform completed runs need not agree. With one choice ending immediately and a second splitting into two terminal choices, equal local weights give terminal masses 1/2,1/4,1/4 while uniform complete histories give thirds. One needs a continuation count to convert between them.
+
+Depends on [E19](#e19), [F22](#f22).

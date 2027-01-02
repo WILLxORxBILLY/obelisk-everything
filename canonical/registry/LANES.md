@@ -71,19 +71,29 @@ research/vacuum-continuum-d92abba-6b38 | [4fdbdf0d2](https://github.com/WILLxORx
 
 ## Subsequent changes
 
-Readback 2027-01-02T15:26:11Z. [Deltas](advances.json) · [Native outcomes](advance-native.json). The earlier table fixes the scope of the bulk census.
+Readback 2027-01-02T15:40:25.077491+00:00. [Deltas](advances.json) · [Native outcomes](advance-native.json). The earlier table fixes the scope of the bulk census.
 
 Branch | Updated commit | Added commits | Selected entries
 ---|---|---:|---
+claude/charming-lamport-jwhw0a | a521dd5bd | 2 | Four additional packages checked privately. See further.json. Other material retained for review.
+claude/ellis-least-gap-20270101 | [636234951](https://github.com/WILLxORxBILLY/obelisk-everything/tree/636234951f2152d5aca97635a8c1a70803e8ce2c) | 2 | [E20](THEOREMS.md#e20)
 claude/modest-ramanujan-xt1cwm | 27bd3afd5 | 1 | Compact mirror only, see compact.json
-claude/obelisk-framework-walkthrough | [1a10debc0](https://github.com/WILLxORxBILLY/obelisk-everything/tree/1a10debc0e803f6ecffaef97ab612e7a4b099f82) | 10 | [E17](THEOREMS.md#e17), [E18](THEOREMS.md#e18)
-codex/fork-beal-saturation-24d3d68 | [7ffbdec11](https://github.com/WILLxORxBILLY/obelisk-everything/tree/7ffbdec11501752a11dc263292d7e9838b5c8403) | 2 | [K11](THEOREMS.md#k11)
-frontier/quaternionic-descent | [e5867b148](https://github.com/WILLxORxBILLY/obelisk-everything/tree/e5867b1487afb0a7b00fafb35edb188d1e5ac4ab) | 2 | [Q07](THEOREMS.md#q07)
-research/hidden-return-d92abba-7c41 | [2adf4494a](https://github.com/WILLxORxBILLY/obelisk-everything/tree/2adf4494a39aeaca481f83d2729b99f9077fbb93) | 2 | [H36](THEOREMS.md#h36), [H37](THEOREMS.md#h37)
-research/joint-acquisition-frontier-20261231 | [06d6c3e33](https://github.com/WILLxORxBILLY/obelisk-everything/tree/06d6c3e33b621a45798587bf7d6af28387cf79db) | 9 | [C55](THEOREMS.md#c55), [C56](THEOREMS.md#c56), [C57](THEOREMS.md#c57), [C58](THEOREMS.md#c58)
-research/master-unification-d92abba-7f31 | [37bb646ac](https://github.com/WILLxORxBILLY/obelisk-everything/tree/37bb646aca77e1268d2a7d7aef05251f8191a718) | 1 | [M16](THEOREMS.md#m16), [M17](THEOREMS.md#m17)
+claude/obelisk-framework-walkthrough | [1a29af81d](https://github.com/WILLxORxBILLY/obelisk-everything/tree/1a29af81dae44a648d1f1e6a087d013438af780c) | 21 | [E17](THEOREMS.md#e17), [E18](THEOREMS.md#e18), [E19](THEOREMS.md#e19)
+codex/fork-beal-saturation-24d3d68 | [1ae84df78](https://github.com/WILLxORxBILLY/obelisk-everything/tree/1ae84df786c896e74f540487470cc37c9890f6b3) | 5 | [K11](THEOREMS.md#k11), [K12](THEOREMS.md#k12)
+codex/open-exploration-20261228-0df33de0 | [5c8a2494f](https://github.com/WILLxORxBILLY/obelisk-everything/tree/5c8a2494f3ab4a893dcdff62c8f22d4c50d85a3e) | 1 | [L04](THEOREMS.md#l04)
+frontier/quaternionic-descent | [cc6fae44d](https://github.com/WILLxORxBILLY/obelisk-everything/tree/cc6fae44d86b1ba84229a9651259c92a2e13f30c) | 5 | [Q07](THEOREMS.md#q07), [Q08](THEOREMS.md#q08)
+research/field-acquisition-a25691d8 | [add71ab08](https://github.com/WILLxORxBILLY/obelisk-everything/tree/add71ab083bede5b3ec6e0e978ffbf90b3eeca89) | 1 | [K13](THEOREMS.md#k13)
+research/force-discovery-d92abba | [44b572a7a](https://github.com/WILLxORxBILLY/obelisk-everything/tree/44b572a7a24e82a3c4ccb3b2ee3ecc80398256ee) | 4 | [H40](THEOREMS.md#h40)
+research/full-reuse-01cb11a5-8821 | [9f31bdf3e](https://github.com/WILLxORxBILLY/obelisk-everything/tree/9f31bdf3e5f9d2c5e536ac00abbe606cea93c029) | 2 | [A30](THEOREMS.md#a30)
+research/hidden-return-d92abba-7c41 | [199d73f95](https://github.com/WILLxORxBILLY/obelisk-everything/tree/199d73f95ef873f71fd3f08a9e0911576a9d3e70) | 3 | [H36](THEOREMS.md#h36), [H37](THEOREMS.md#h37), [H41](THEOREMS.md#h41)
+research/integrative-20261229-d92abba | [1b851969b](https://github.com/WILLxORxBILLY/obelisk-everything/tree/1b851969bb72256be113cae626a396a407fc0258) | 1 | [I15](THEOREMS.md#i15)
+research/joint-acquisition-frontier-20261231 | [f0266c1ab](https://github.com/WILLxORxBILLY/obelisk-everything/tree/f0266c1abe7500c9db391a63c836310614b71842) | 20 | [C55](THEOREMS.md#c55), [C56](THEOREMS.md#c56), [C57](THEOREMS.md#c57), [C58](THEOREMS.md#c58), [C59](THEOREMS.md#c59), [C60](THEOREMS.md#c60), [C61](THEOREMS.md#c61), [C62](THEOREMS.md#c62), [C63](THEOREMS.md#c63)
+research/master-unification-d92abba-7f31 | [b6a95ced1](https://github.com/WILLxORxBILLY/obelisk-everything/tree/b6a95ced10dd240c1ce4735b5e99ed24b8b96f46) | 2 | [M16](THEOREMS.md#m16), [M17](THEOREMS.md#m17), [M18](THEOREMS.md#m18)
 research/multiscale-geometry-learning-d92abba-6668 | [3db8062ef](https://github.com/WILLxORxBILLY/obelisk-everything/tree/3db8062ef59dad5aacbfa3227030d0ab4df9916b) | 1 | [N11](THEOREMS.md#n11)
-research/observer-composition-d92abba-86cfa9 | [7b5c5920e](https://github.com/WILLxORxBILLY/obelisk-everything/tree/7b5c5920ee185d89117f78411422e21a32fdcbdc) | 1 | [A28](THEOREMS.md#a28)
+research/observable-act-20270101 | [751581770](https://github.com/WILLxORxBILLY/obelisk-everything/tree/751581770856c3cd82fe6ac4b3a07539f175e836) | 6 | [A31](THEOREMS.md#a31)
+research/observer-composition-d92abba-86cfa9 | [eaa65479e](https://github.com/WILLxORxBILLY/obelisk-everything/tree/eaa65479ee5305e610080f1f1a45c2784e42f5e2) | 2 | [A28](THEOREMS.md#a28)
 research/pairfold-arithmetic-eab1758a | [2cee7db5e](https://github.com/WILLxORxBILLY/obelisk-everything/tree/2cee7db5eaae900f92a643209ddcf949cff3e5bb) | 1 | [H38](THEOREMS.md#h38)
-research/relational-origin-d92abba-d0e2bb | [4c6599749](https://github.com/WILLxORxBILLY/obelisk-everything/tree/4c6599749ad8a5c72bd712f5c8836a7dc328403a) | 1 | [A29](THEOREMS.md#a29)
+research/papers-cross-977036ea-9cb43c | [ff9e85d17](https://github.com/WILLxORxBILLY/obelisk-everything/tree/ff9e85d17d46f61e53fd05c6384d541d89fcc422) | 1 | [M19](THEOREMS.md#m19)
+research/relational-origin-d92abba-d0e2bb | [f9da55efb](https://github.com/WILLxORxBILLY/obelisk-everything/tree/f9da55efbb8ff63e9b578038a0500eb5f37de4c4) | 3 | [A29](THEOREMS.md#a29), [A32](THEOREMS.md#a32)
 research/track-t-face-flux-a25691 | [fa7e167e8](https://github.com/WILLxORxBILLY/obelisk-everything/tree/fa7e167e82741936ddcc104039fadd455715a080) | 2 | [H39](THEOREMS.md#h39)
+research/vacuum-continuum-d92abba-6b38 | [4c5ff8ff4](https://github.com/WILLxORxBILLY/obelisk-everything/tree/4c5ff8ff45b19339d14b62d780d37ceaa6339e85) | 1 | [G10](THEOREMS.md#g10)

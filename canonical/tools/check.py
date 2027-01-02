@@ -53,7 +53,8 @@ for lane,checkpoint in {
 }.items():
     git('merge-base','--is-ancestor',checkpoint,snapshot['heads/'+lane]['oid'])
 print('PASS seven named checkpoints')
-for start,end,expected in [(base,requested,40),(requested,through,5),(through,latest,8)]:
+seal='f0266c1abe7500c9db391a63c836310614b71842'
+for start,end,expected in [(base,requested,40),(requested,through,5),(through,latest,8),(latest,seal,10)]:
     paths=git('diff','--no-renames','--name-status',start,end).decode().splitlines()
     if len(paths)!=expected:
         raise SystemExit('Unexpected concordance delta')
@@ -61,7 +62,7 @@ for start,end,expected in [(base,requested,40),(requested,through,5),(through,la
         kind,path=change.split('\t')
         if kind!='A' or (path,git('rev-parse',end+':'+path).decode().strip()) not in entries:
             raise SystemExit('Missing or changed concordance source '+path)
-print('PASS all 40 handoff files and 13 subsequent files through Core LVIII')
+print('PASS all 40 handoff files and 23 subsequent files through Core LXIII')
 
 if (PINS/'advances.json').is_file():
     delta=json.loads((PINS/'advance-native.json').read_bytes())

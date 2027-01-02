@@ -35,6 +35,7 @@ def summarize(root):
     if (root/'advances.json').is_file():
         for name in ('advances.json','advance-native.json'):
             digests[name]=hashes(root/name)
+    digests['further.json']=hashes(root/'further.json')
     old=root/'earlier'
     old_census=read('earlier/census')
     require(old_census['snapshot']==source['cutoff_utc'],'earlier scan mismatch')
