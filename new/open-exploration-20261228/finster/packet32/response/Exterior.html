@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk • Exterior response</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eaece7;color:#133445;font:16px Arial,sans-serif}main{max-width:1440px;margin:auto;padding:26px 36px 14px}.top,footer,.bar,nav,.kv{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,.sub,footer,button,.bar,.tag{font:600 11px/1.4 'DejaVu Sans Mono',monospace;letter-spacing:.6px;text-transform:uppercase}
+.top{padding-bottom:17px;border-bottom:1px solid #b3c6c3}header strong,.t{color:#007a78}.warn{color:#9d4c16}nav{justify-content:start;gap:6px;flex-wrap:wrap;margin:14px 0 22px}button{padding:9px 9px;background:transparent;border:1px solid #b9c8c4;border-radius:3px;color:#345059;cursor:pointer}
+button[aria-pressed=true]{background:#123c48;color:white;border-color:#123c48}
+h1{font:normal 42px/1.08 Georgia,serif;margin:0 0 12px;letter-spacing:-1px}
+h2{font:normal 26px/1.15 Georgia,serif;margin:10px 0 17px}
+.grid{display:grid;grid-template-columns: minmax(0,2.02fr) minmax(328px,1fr);gap:17px}
+figure,aside{margin:0;border-radius:5px;background:#092733;overflow:hidden}aside{background:#fbfbf5;padding:23px 25px;display:flex;flex-direction:column;justify-content:space-between}figure{display:flex;flex-direction:column;justify-content:center}
+canvas{width:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.bar{background:#113743;color:#dce8e6;padding:13px 20px;flex-wrap:wrap}
+input{flex:1;min-width:95px;accent-color:#62ddc9}.kv{border-top:1px solid #d8e1db;padding:11px 0;font-size:15px}.kv b{font:600 17px 'DejaVu Sans Mono',monospace;white-space:nowrap}.note{font:16px/1.46 Arial;color:#355465;margin:13px 0}.tag{color:#05716a}.sub{color:#6a797b}.caption{font:15px/1.4 Arial;margin:0 0 20px;color:#365864}footer{margin:16px 0 0;color:#486469;font-size:11px;letter-spacing:.25px}#read{font-size:14px;color:#135752;background:#e4f0e9;border-left:3px solid #168675;line-height:1.45;padding:12px}#reset{color:#d8efee;border-color:#58828a;padding:5px 9px}
+@media(max-width:920px){main{padding:14px}.grid{grid-template-columns:1fr}h1{font-size:33px}footer{flex-wrap:wrap}button{padding:7px 9px}aside{padding:16px}.sub{font-size:11px}}
+@media(max-width:470px){.kv b{font-size:14px}.kv{font-size:14px}.top{font-size:10px}.bar label{width:100%}.bar{padding:11px 14px;gap:8px}nav{gap:4px}nav button{font-size:10px}footer{font-size:10px}.note{font-size:15px}output{font-size:11px}}
+</style>
+<main><header class="top"><strong>Obelisk &nbsp; / &nbsp; Variational geometry &nbsp; 32</strong>Plate 255 &nbsp; / &nbsp; Exterior response</header>
+<h1 style="margin-top:26px">One displaced word limits the uniform certificate</h1>
+<p>Translate all ten Clifford vectors by 10<sup>−512</sup> along one axis. Nine sites stay in the spectral region with a proved price bound. One reaches its boundary.</p>
+<div class="grid"><figure><svg viewBox="0 0 830 448" id="plot" role="img" aria-label="Logarithmic comparison of the two approximation errors and the translated trial upper bound"></svg>
+<div class="bar"><label for="order">log₁₀ N</label><input type="range" min="0" max="1120" value="820" id="order" style="flex:1;accent-color:#68e0cd"><output id="n"></output><button id="reset">Reset</button></div></figure>
+<aside><div><div class="tag t">222 &nbsp; / &nbsp; Necessary precision</div><h2>Exterior support limit</h2>
+<p>Base-ten logs of proven bounds</p>
+<div class="kv">Sampling error <b id="s"></b></div>
+<div class="kv">Deletion error <b id="d"></b></div>
+<div class="kv">Trial ceiling <b id="u"></b></div>
+<p>For a positive certificate the finite minimum must exceed a valid error bound. It cannot exceed the trial value. The curves give sufficient error bars, which can be very conservative.</p></div>
+<div id="out" class="note"></div></aside></div>
+<footer style="margin-top:22px">Source &nbsp; / &nbsp; Report 222 §4 &nbsp; / &nbsp; exact trial &nbsp; · &nbsp; 100 ordered pairs <span>Display log scales rounded</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), bound=Math.log10(16)-1024, sample=x=>Math.log10(2.72)-x, del=x=>Math.log10(2080)-1.25*x;
+function draw(){
+let n=+$('order').value, X=x=>93+693*x/1120,Y=y=>75-335*y/1450;
+let b='<g font-family="Arial" font-size="15" fill="#cae3ea">';
+function line(x,y,u,v,c,w=1,k=''){b+='<line x1="'+x+'" x2="'+u+'" y1="'+y+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+k+'"/>'}
+function label(x,y,s,c='#c3dbe0',a='middle'){b+='<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+a+'">'+s+'</text>'}
+const mint='#68e0cd',amber='#ffbf67',light='#faf7ed',grid='#31525e';
+label(25,32,'LOG₁₀ BOUND',light,'start');label(328,32,'2.72 / N',light);label(520,32,'2080 / N¹·²⁵',mint);label(706,32,'Trial ceiling',amber);
+for(let i=0;i<=1400;i+=200){line(93,Y(-i),786,Y(-i),grid);label(79,Y(-i)+5,-i,light,'end')}
+for(let i=0;i<=1120;i+=140){label(X(i),427,i);line(X(i),75,X(i),Y(-1400),grid)}
+line(93,Y(bound),786,Y(bound),amber,2,'6 4');
+line(93,Y(sample(0)),786,Y(sample(1120)),light,2.6);
+let x0=Math.log10(1818);line(X(x0),Y(del(x0)),786,Y(del(1120)),mint,3);
+line(X(n),64,X(n),Y(-1400),'#bcd5dc',1.3,'3 3');
+for(let [v,c] of [[sample(n),light],[bound,amber],[del(n),mint]])if(c!=mint || n>=4)b+='<circle cx="'+X(n)+'" cy="'+Y(v)+'" r="5" fill="'+c+'" stroke="#0b2a34"/>';
+$('plot').innerHTML=b+'</g>';$('s').innerText=sample(n).toFixed(3);$('d').innerText=n<4?'Outside range':del(n).toFixed(3);$('u').innerText=bound.toFixed(3);$('n').value=n;
+$('out').innerText=Math.min(sample(n),n>=4?del(n):10)>bound?'Both applicable error bars or the sole available one exceed the trial ceiling. This test cannot certify the sign here.':'At least one error bar falls below the ceiling. The actual finite minimum would still need a lower proof.';}
+$('order').oninput=draw;$('reset').onclick=()=>{$('order').value=820;draw()};draw()
+</script></html>
