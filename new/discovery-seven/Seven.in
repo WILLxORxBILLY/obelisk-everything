@@ -1,0 +1,29 @@
+def bias : Array Int := #@BIAS@
+def gain : Int := @GAIN@
+def priceUnit : Int := @SCALE@
+def old : Int := @ONUM@
+def oldDen : Int := @ODEN@
+def bound : Int := @PNUM@
+def boundDen : Int := @PDEN@
+
+def balances (p : Array Nat) (extra : Int) : Bool :=
+  (List.range frames.size).all fun i =>
+    let (n,r,t,z) := tally p bias 26 entries[i]!
+    n == 270 && r >= 3105 &&
+    decide ((t : Int)*priceUnit + z = 270*(gain + extra + bias[i]!))
+
+theorem exactRows : balances program 0 = true := by native_decide
+theorem wrongRows : balances program (-1) = false := by native_decide
+theorem exactPenalty :
+    (gain * oldDen - old * priceUnit) * boundDen = bound * priceUnit * oldDen ∧
+    4164221 * boundDen < 1000000000000 * bound ∧
+    1000000000000 * bound < 4164222 * boundDen := by native_decide
+
+theorem late (turns misses : Nat) (cap : turns ≤ 7) (joint : turns + misses + 4 ≤ 24)
+    (prefixMoves : 3 ≤ turns) :
+    turns - 3 ≤ 4 ∧ turns - 3 + misses ≤ 17 := by omega
+end Seven
+#print axioms Seven.exactRows
+#print axioms Seven.wrongRows
+#print axioms Seven.exactPenalty
+#print axioms Seven.late
