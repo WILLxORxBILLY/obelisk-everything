@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk · The replacement boundary</title>
+<style>
+:root{--paper:#f5f3ed;--card:#fffefa;--ink:#182c35;--quiet:#52646c;--blue:#275d99;--sea:#007361;--sun:#ad501f;--edge:#d6dcd6;--wash:#e7eeeb;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.52 system-ui,sans-serif}header{color:#f6f3e9;background:#112f3c}main,.wrap{margin:auto;max-width:1140px;padding:24px clamp(14px,4vw,42px)}h1,h2,h3,p{margin:0}h1,h2,.value,.reading{font:normal 42px/1.08 Georgia,serif;letter-spacing:-1px}h1{font-size:clamp(34px,5.6vw,64px);margin:16px 0 9px}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:17px}small,.micro{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.1px}header small{color:#b0e3d4}header p{color:#d0dfdf;max-width:71ch}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{margin-top:24px;display:flex;gap:5px;flex-wrap:wrap}button,select,input{color:inherit;font:inherit;accent-color:var(--sea);cursor:pointer}button,select{border:1px solid #b8c4c2;background:var(--card);border-radius:7px;padding:8px 12px}button:hover,select:hover{border-color:var(--sea)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e69c38;outline-offset:2px}nav button{background:transparent;border-color:#56727a;font-size:15px;padding:10px 15px}nav button[aria-pressed=true],nav button:hover{color:var(--ink);background:#c7ecde;border-color:#c7ecde}nav b{font:13px var(--mono);margin-right:7px}
+section{display:grid;gap:18px}section[hidden],[hidden]{display:none!important}.panel{display:grid;gap:17px;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}article{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:clamp(15px,2.6vw,27px);min-width:0}article>*+*{margin-top:17px}.lead{color:var(--quiet);margin-top:8px;max-width:74ch}label{font-size:14px;font-weight:620}label>select{display:block;width:100%;margin-top:6px;font-weight:430}.control{display:block}.control+.control{margin-top:18px}select{max-width:100%}input[type=range]{display:block;width:100%;margin:12px 0 5px}.help,.limits,.legend{color:var(--quiet);font-size:14px;line-height:1.5}.limits{font:12px var(--mono);display:flex;justify-content:space-between}output,code{font:600 15px/1.4 var(--mono);font-variant-numeric:tabular-nums}.teal{color:var(--sea)}.ochre{color:var(--sun)}.blue{color:var(--blue)}.value{color:var(--sea);font-size:clamp(36px,4.5vw,50px);font-variant-numeric:tabular-nums}.reading{font-size:32px}.rule{padding-top:16px;border-top:1px solid var(--edge)}.note{background:var(--wash);border-radius:8px;padding:14px;font-size:15px}.note strong{color:#09493e}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.twocol>*{min-width:0}.results{background:#f0f5f3;padding:14px;border-radius:10px}.results small{display:block;margin-bottom:6px}.results code{display:block;margin-top:6px}.bar{height:14px;overflow:hidden;background:#e3e8e6;border-radius:5px;margin-top:6px}.bar i{display:block;height:100%;background:var(--sea)}.bar i.alt{background:var(--blue)}.bar i.warn{background:var(--sun)}.barline{font-size:14px}.barline strong{font-family:var(--mono)}.pills{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pills button{font-size:14px;padding:8px 3px}.pills button[aria-pressed=true],#sockets button[aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}.bands{display:flex;gap:3px;min-height:53px;flex-wrap:wrap}.bands div{padding:10px 8px;border-radius:5px;flex-grow:1;text-align:center;background:#dcece5;color:#06574b;display:grid;place-content:center;font:600 14px var(--mono)}.bands div+div{background:#e4ebf4;color:#245285}.bands div:nth-child(3){background:#f8e8da;color:#90411a}.bits{display:flex;justify-content:center;gap:3px;flex-wrap:nowrap;padding:2px 0 7px}.bits b{font:600 clamp(12px,1.5vw,18px)/1 var(--mono);border-radius:4px;display:grid;place-items:center;color:#4b626e;background:#e5ebe9;width:min(8%,32px);height:36px}.bits b.on{background:#057260;color:white}.bits b.break{margin-left:8px}#sockets{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#sockets button{font:600 14px var(--mono);padding:11px 0}#sockets button:last-child{font-size:12px}.grade{display:flex;align-items:end;gap:10px}.grade label{flex:1}.grade button{padding:8px 13px}.check{display:flex;align-items:start;gap:9px}.check input{width:18px;height:18px;flex-shrink:0;margin:2px 0 0}.stroke{display:inline-block;width:12px;height:12px;border-radius:2px;background:currentColor;margin-right:6px}.plot{display:block;width:100%;height:auto;overflow:visible}svg text{font:13px var(--mono);fill:var(--quiet)}.axis{stroke:#cbd5d4;stroke-width:1;fill:none}.tie{color:var(--quiet);font-size:14px;padding:12px 0 0;border-top:1px solid var(--edge)}a{color:#075e52}footer{color:var(--quiet);padding:22px 0;font-size:14px}.symbol{display:inline-flex;align-items:center;gap:11px}.symbol svg{height:32px;width:32px}.tag{font:600 13px var(--mono);background:#e7efec;border-radius:5px;padding:5px 9px;color:#204a42}.light{background:#163743;color:white}.light .value{color:#acf1d7}.light .help{color:#cce3df}.light .micro{color:#b5d4d8}.light a{color:#b5e7d6}.light .rule{border-color:#46646b}.hint{font:13px var(--mono);color:var(--quiet);overflow-wrap:anywhere}.mini{font:14px/1.5 var(--mono);background:#f2f2ec;color:#344b52;padding:10px 12px;border-radius:7px;overflow-wrap:anywhere}.step{padding-left:12px;border-left:3px solid #7cb6a7}.step p{margin-top:5px}
+@media(max-width:760px){.panel{grid-template-columns:1fr}.wrap{padding-top:18px}nav{display:grid;grid-template-columns:1fr 1fr}nav button{text-align:left;font-size:14px;padding:9px 7px}.legend{font-size:13px}main{padding-top:18px}.row{gap:8px}.micro,small{font-size:11px}.bits{gap:2px}.bits b.break{margin-left:5px}.twocol{gap:8px}.results{padding:11px}.results .value{font-size:31px}.results small{letter-spacing:0}.reading{font-size:26px}.symbol{gap:7px}.symbol svg{width:25px;height:25px}#sockets{gap:5px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="row"><small class="symbol"><svg aria-hidden="true" viewBox="-1 -1 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 1L29 9V23L15 30L1 23V9ZM1 9L15 16L29 9M15 16V30M8 5L22 12V26M22 5L8 12V26"/></svg>Obelisk · 16 levels</small><small>Theory lab</small></div>
+<h1>The replacement boundary</h1>
+<p>A device can take the right input to the right output through a spare. Change the experiment and see which substitutions become detectable.</p>
+<nav aria-label="Experiments"><button aria-pressed="true"><b>01</b>Two uses</button><button aria-pressed="false"><b>02</b>Find the site</button><button aria-pressed="false"><b>03</b>Hidden memory</button><button aria-pressed="false"><b>04</b>Private stop</button></nav>
+</div></header>
+<main>
+<section>
+<div><h2>Can two uses expose a replacement?</h2><p class="lead">The intended motion is unknown. The test must always accept any fixed unitary in the chosen group. Compare the worst-case chance of detecting a substitute.</p></div>
+<div class="panel">
+<article>
+<h3>Promised motion</h3>
+<div class="pills" id="motion"></div>
+<div class="row"><span class="tag" id="groupName"></span><a href="TWICE.md">Read the proof</a></div>
+<p class="help" id="groupHelp"></p>
+<div id="trade" class="rule"><label class="row" for="blend">Probability of the line test <output id="line"></output></label>
+<input id="blend" type="range" min="0" max="100" step="1" value="0">
+<div class="limits"><span>8/9 · favor replacement</span><span>1 · favor width</span></div>
+<p class="help" style="margin-top:10px">Move along the efficient real tradeoff. The other trials use the exterior test.</p></div>
+<label class="control">Alternative channel · maximum Schmidt number<select id="width"></select></label>
+<p class="help" id="widthHint"></p>
+</article>
+<article aria-live="polite">
+<h3>Guaranteed detection</h3>
+<div id="twobars"></div>
+<p id="protocol" class="note"></p>
+<div class="row"><span class="micro">Native Bell orbits</span><span class="tag">256 grades</span></div>
+<div class="bands" id="orbits"></div>
+<p class="help" id="orbitHint"></p>
+</article>
+</div>
+<p class="tie"><strong>Required reset.</strong> The same channel acts independently on both copies. A common hidden grade reused across calls can give two fully depolarizing single-use marginals while passing every promised-motion test. Explore that failure under Hidden memory.</p>
+</section>
+<section hidden>
+<div><h2>Which object received the pulse?</h2><p class="lead">Pick an actual site and a native grade. Each object has its own fixed physical controls. The decoder receives only the final comparison bits.</p></div>
+<div class="panel">
+<article>
+<h3>Allowed action</h3><div class="pills" id="menu"></div>
+<div class="grade"><label>Grade x<select id="grade"></select></label><button id="another" aria-label="Next grade in this menu">Next →</button></div>
+<div class="row"><span class="micro">Physical site</span><span class="tag" id="menuSize"></span></div>
+<div id="sockets"></div>
+<label class="check"><input type="checkbox" id="attached" checked>Keep the controls fixed to the physical objects during hidden routing.</label>
+<p class="help">One traceless invocation is allowed. For a printed charged grade, the corresponding positive pulse occurs twice in that window.</p>
+</article>
+<article aria-live="polite">
+<div class="row"><span class="micro">Decoded location</span><span id="workspace" class="tag"></span></div>
+<div class="value" id="answer"></div>
+<div class="step"><h3>1 · Compare against local probes</h3><p id="probes" class="hint"></p></div>
+<div id="lowbits" class="bits"></div>
+<div class="step"><h3>2 · Encode in disjoint site subspaces</h3><p id="routing" class="help"></p></div>
+<div id="allbits" class="bits"></div>
+<div class="mini" id="code"></div>
+<p class="help">Binary strings show the most significant bit first. Teal denotes 1. The two halves of the final string separate the site routing from the local comparisons, with a special last subspace for the real menu.</p>
+</article>
+</div>
+<p class="tie">The qubit price counts reversible workspace for 17 candidates and idle. The site label alone needs five classical bits. The construction works for arbitrary input data and the proof covers continuous orientations as well. <a href="LOCATOR.md">Read the handle assumptions</a></p>
+</section>
+<section hidden>
+<div><h2>How much memory can fake a return?</h2><p class="lead">Send the two halves of one uniform native Bell grade through successive calls. Comparing input and output squares measures the swap of two normalized Choi pairs. Memory may connect the calls.</p></div>
+<div class="panel">
+<article>
+<label class="control">Restriction on the two-call process<select id="model"><option value="flat">First call completely depolarizing</option><option value="rank">Schmidt number bound on call 1</option></select></label>
+<label class="control" id="memrank" hidden>First Choi state · maximum Schmidt number k<select id="k"></select></label>
+<div class="rule"><label for="memory" class="row">Memory dimension K <output id="K"></output></label><input id="memory" type="range" min="1" max="256" value="16">
+<div class="limits"><span>1 · no memory</span><span>256 · eight qubits</span></div></div>
+<div id="presets" class="row"><button>1</button><button>4</button><button>16</button><button>64</button><button>256</button></div>
+<p id="memex" class="note"></p>
+<p class="help">K counts everything from the first call available at the second, including shared classical records. This is a dimension bound. Eight qubits can carry 256 orthogonal labels.</p>
+</article>
+<article aria-live="polite">
+<div class="twocol">
+<div class="results"><small>Swap mean S</small><div class="value" id="S"></div><code id="Sfrac"></code></div>
+<div class="results"><small>Pass ceiling</small><div class="value blue" id="pass"></div><code id="pfrac"></code></div>
+</div>
+<svg id="graph" class="plot" viewBox="0 0 480 245" role="img" aria-label="Swap score upper bound as a function of memory dimension"></svg>
+<p class="help" id="memcaption"></p>
+</article>
+</div>
+<article>
+<h3>How much information must the two calls share?</h3>
+<p class="help">For this separate calculation require both single-use Choi marginals to be fully mixed and leave memory capacity unrestricted. Compare input and output Bell sectors instead of measuring only the swap sign. Allow a small probability of different sectors.</p>
+<div class="panel">
+<div><div class="pills" id="sectorMenu"></div>
+<div class="rule" style="margin-top:15px"><label for="mismatch" class="row">Maximum mismatch <output id="mismatchPct"></output></label>
+<input id="mismatch" type="range" min="0" max="1000" value="0"><div class="limits"><span>0%</span><span>100%</span></div></div></div>
+<div class="results" aria-live="polite"><small>Minimum Choi mutual information</small>
+<div class="reading teal" id="information"></div><p id="infohelp" class="help"></p></div>
+</div></article>
+<p class="tie">The swap mean is an expectation of ±1. The pass probability is (1 + S)/2. A single positive readout cannot identify the hidden state. The first output stays in verifier custody, and the second input stays isolated until its call. <a href="MEMORY-CUT.md">Read the memory proof</a></p>
+</section>
+<section hidden>
+<div><h2>Could a replacement hide between cuts?</h2><p class="lead">Assume perfect transmission at both ends, a bounded speed of departure from the Bell state and one uniformly random interior stop kept private until use.</p></div>
+<div class="panel"><article>
+<div><label for="duration" class="row">Speed budget ΓT <output id="H"></output></label><input type="range" id="duration" min="2" max="12" step="0.01" value="4"><div class="limits"><span>2</span><span>12</span></div></div>
+<label class="control">Quantum message from the stopped port<select id="send"><option value="2">One qubit</option><option value="4">Two qubits</option><option value="8">Three qubits</option><option value="16" selected>Four qubits</option></select></label>
+<div><label for="runs" class="row">Fresh trials <output id="N"></output></label><input type="range" id="runs" min="1" max="50" value="6"><div class="limits"><span>1</span><span>50</span></div></div>
+<p class="note" id="status"></p></article>
+<article><h3>Least Bell loss around a full replacement</h3>
+<svg id="curve" class="plot" viewBox="0 0 480 225" role="img" aria-label="Lower envelope of Bell loss for a centered replacement"></svg>
+<div id="timing" aria-live="polite"></div>
+<p class="help">An illustrative excursion peaks at the center. The guaranteed detection rate holds for every feasible peak time, with the stipulated speed bound and calibrated message interface.</p></article></div>
+<p class="tie">Repeated-trial detection assumes a hidden replacement in each unprobed history conditional on the past. A narrow message may require a shared phase resource. <a href="EXCURSION.md">Read the time law</a></p>
+</section>
+<footer>Derived from the eight signed comparison profiles. All values are mathematical predictions. No device data are displayed. <a href="README.md">Research index</a></footer>
+</main>
+<script>
+'use strict'
+const E=id=>document.getElementById(id),put=(id,t)=>E(id).textContent=t,fill=(id,t)=>E(id).innerHTML=t
+const pct=x=>(100*x).toFixed(2)+'%',gcd=(a,b)=>b?gcd(b,a%b):a
+function frac(a,b){const g=gcd(a,b);return b===g?String(a/g):(a/g)+'/'+(b/g)}
+const int=n=>Array.from({length:n},(_,i)=>i)
+const rows=[22,41,73,134,97,146,148,104],axis=int(8).map(i=>1<<i),V=int(256)
+function parity(x){let y=0;while(x){x&=x-1;y^=1}return y}
+function eta(x,y){return axis.reduce((s,t,i)=>s^(x&t?parity(y&(t|(rows[i]&(t-1)))):0),0)}
+const q=x=>eta(x,x),B=(x,y)=>eta(x,y)^eta(y,x),qH=x=>q(x)^B(39,x)
+const menus=[V.filter(q),V.filter(qH),V.slice(1)],bases=[[6,9,105,151],[9,105,151,6,33],axis]
+const label=['Real','Quaternionic','Complex']
+function controls(id,fn){
+ fill(id,label.map(x=>'<button>'+x+'</button>').join(''))
+ const buttons=[...E(id).children]
+ function set(h){buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===h));fn(h)}
+ buttons.forEach((b,i)=>b.onclick=()=>set(i))
+ set(0)
+}
+function bar(name,p,value,color=''){
+ return '<div class="barline"><div class="row"><span>'+name+'</span><strong>'+value+' · '+pct(p)+'</strong></div><div class="bar"><i class="'+color+'" style="width:'+(100*p)+'%"></i></div></div>'
+}
+function options(xs){return xs.map(x=>'<option>'+x+'</option>').join('')}
+for(const i of ['width','k'])fill(i,options([1,2,4,8,16]))
+let group=0
+function stats(h,m,k){
+ const a=800+m,den=900
+ const W=16-k
+ const r=[[16*den-a,16*den],[31,32],[17,32]][h]
+ const s=[[W*(a*30+(den-a)*16),den*16*30],[W,16],[W,30]][h]
+ return {r,s}
+}
+function types(h){
+ const sizes=h===2?[0,0]:[0,0,0]
+ for(const x of V){
+  const idx=h===2?1-q(x):x===(h===0?0:39)?0:2-q(x)
+  sizes[idx]++
+ }
+ return sizes
+}
+function twice(){
+ const h=group,m=+E('blend').value,k=+E('width').value
+ E('trade').hidden=h!==0
+ put('line',frac(800+m,900))
+ put('groupName',['O(16)','Sp(8)','U(16)'][h])
+ put('groupHelp',[
+   'Real orthogonal motions preserve Bell grade 0. The best mixture depends on which kind of failure matters.',
+   'A quaternionic structure on the same carrier protects grade 39. Its signed square is −I. One line test achieves both optima.',
+   'General complex motions preserve the exterior sector. The test accepts any charged output label.'
+ ][h])
+ put('widthHint',k===1?'At k = 1 this includes every measure-and-prepare channel.':k===16?'At k = 16 the class includes the ideal, so its guaranteed detection falls to zero.':'Each pure term of the channel’s normalized Choi state may have Schmidt rank up to '+k+'.')
+ const {r,s}=stats(h,m,k)
+ fill('twobars',bar('One use · replacement',0,'0','warn')+'<br>'+bar('Two uses · replacement',r[0]/r[1],frac(...r))+'<br>'+bar('Two uses · width '+k,s[0]/s[1],frac(...s),'alt'))
+ put('protocol',h===0?'Use the grade 0 line test on '+pct((800+m)/900)+' of pairs and the exterior test on the rest.':h===1?'Prepare Bell grade 39 across the inputs. Accept only the same Bell grade at the output.':'Prepare one of the 120 charged Bell states uniformly. Accept a charged Bell output.')
+ const names=[['line 0','charged','other'],['line 39','other charged','singular'],['charged','singular']][h]
+ fill('orbits',types(h).map((n,i)=>'<div>'+n+' · '+names[i]+'</div>').join(''))
+ put('orbitHint','The permitted motions group the original Bell labels into these sets. One use always admits an indistinguishable mixture of grades.')
+}
+controls('motion',x=>{group=x;twice()})
+for(const i of ['blend','width'])E(i).oninput=twice
+
+function product(a,b,w){
+ let z=0
+ for(let i=0;i<w;i++){
+  if(b&1)z^=a
+  b>>=1;a<<=1
+  if(a>=(1<<w))a^=({4:19,5:37,8:285})[w]
+ }
+ return z
+}
+function local(h,x){return bases[h].reduce((s,t,i)=>s|(B(x,t)<<i),0)}
+function encode(h,j,y){
+ const m=bases[h].length
+ return j===(1<<m)?y<<m:y|(product(j,y,m)<<m)
+}
+const owners=menus.map((menu,h)=>{
+ const owner=new Map([[0,0]])
+ for(let j=0;j<17;j++)for(const x of menu){
+  const z=encode(h,j,local(h,x))
+  if(owner.has(z)&&owner.get(z)!==j+1)throw Error('Site collision')
+  owner.set(z,j+1)
+ }
+ return owner
+})
+function bits(id,n,x,m=0){
+ const str=x.toString(2).padStart(n,'0')
+ fill(id,[...str].map((b,i)=>'<b class="'+(b==='1'?'on':'')+(m&&i===m?' break':'')+'">'+b+'</b>').join(''))
+ E(id).setAttribute('aria-label',str)
+}
+let menu=0,site=3
+fill('sockets',int(18).map(i=>'<button>'+(i===17?'Idle':(i+1).toString().padStart(2,'0'))+'</button>').join(''))
+function locate(){
+ const h=menu,m=bases[h].length,active=site!==0,x=+E('grade').value,on=E('attached').checked
+ const y=active?local(h,x):0,z=active?encode(h,site-1,y):0,found=owners[h].get(z)
+ ;[...E('sockets').children].forEach((b,i)=>b.setAttribute('aria-pressed',(i+1)%18===site))
+ E('grade').disabled=E('another').disabled=!active
+ put('menuSize',menus[h].length+' grades')
+ put('workspace',on?2*m+' workspace qubits':'Ungrounded controls')
+ put('answer',on?(found?'Site '+String(found).padStart(2,'0'):'Idle'):'Site unresolved')
+ put('probes',on?'Probe grades · '+bases[h].join('  '):'The handles move with the routing.')
+ if(on){
+  bits('lowbits',m,y);bits('allbits',m*2,z,m)
+ }else{
+  E('lowbits').replaceChildren();E('allbits').replaceChildren()
+ }
+ put('routing',!on?'Swap the intended site with a spare, reroute both control arrays, then undo the swap. Outside observations still agree.':!active?'The reserved zero string identifies no action.':h===0&&site===17?'This last site uses the vertical subspace. The low field word is zero.':'Multiply the local code by '+(site-1)+' in the binary field with '+(1<<m)+' elements. Keep the local code in the low half.')
+ put('code',on?'Code '+z+' · '+owners[h].size.toLocaleString('en-US')+' assigned strings including idle':'No physical index is forced by the endpoint.')
+}
+controls('menu',h=>{menu=h;fill('grade',options(menus[h]));locate()})
+E('grade').onchange=E('attached').onchange=locate
+E('another').onclick=()=>{E('grade').selectedIndex=(E('grade').selectedIndex+1)%menus[menu].length;locate()}
+;[...E('sockets').children].forEach((b,i)=>b.onclick=()=>{site=(i+1)%18;locate()})
+
+function guide(ytop=14,ybot=194){
+ return [0,.5,1].map(y=>{const yp=ybot-(ybot-ytop)*y
+ return '<path class="axis" d="M47 '+yp+'H464"/><text x="40" y="'+(yp+4)+'" text-anchor="end">'+Math.round(100*y)+'%</text>'}).join('')
+}
+function memscore(K,flat,k){
+ const d=flat?256:16/k,n=Math.min(d,K)
+ return {d,n,s:n/d,p:(d+n)/(2*d)}
+}
+function memory(){
+ const flat=E('model').value==='flat',K=+E('memory').value,k=+E('k').value
+ E('memrank').hidden=flat
+ const {d,n,s,p}=memscore(K,flat,k)
+ put('K',K);put('S',pct(s));put('pass',pct(p));put('Sfrac',frac(n,d));put('pfrac',frac(d+n,2*d))
+ put('memex',flat?'Split 256 native grades into '+K+' nonempty '+(K===1?'bucket':'buckets')+'. Use a uniform grade first. Keep its bucket and redraw uniformly inside it. Both single-use outputs remain fully mixed.':'With first-state Schmidt number at most '+k+', the swap mean cannot exceed min(1, K × '+k+' / 16). This promise is separate from full depolarization.')
+ const X=t=>47+417*Math.log2(t)/8,Y=t=>194-180*t
+ const ceiling=(t,c)=>Y(c+(1-c)*Math.min(1,t/d))
+ const path=(c,color)=>'<polyline points="'+int(257).map(i=>{const t=2**(i/32);return X(t)+','+ceiling(t,c)}).join(' ')+'" stroke="'+color+'" fill="none" stroke-width="3" stroke-linejoin="round"/>'
+ const dot=(p,color)=>'<circle cx="'+X(K)+'" cy="'+Y(p)+'" r="5.5" stroke="white" stroke-width="2" fill="'+color+'"/>'
+ fill('graph',guide()+[1,4,16,64,256].map(t=>'<text text-anchor="middle" x="'+X(t)+'" y="214">'+t+'</text>').join('')+
+ '<text x="255" y="239" text-anchor="middle">K · memory dimension</text>'+path(.5,'#275d99')+path(0,'#007361')+
+ '<path d="M'+X(K)+' 14V194" stroke="#687e87" stroke-dasharray="4 4"/>'+dot(p,'#275d99')+dot(s,'#007361'))
+ fill('memcaption','<span class="teal">Green · mean</span> &nbsp; <span class="blue">Blue · pass</span><br>At K = '+d+' the sharp ceiling reaches one. Extra memory need not improve the test outcome.')
+}
+for(const i of ['model','memory','k'])E(i).oninput=memory
+for(const b of E('presets').children)b.onclick=()=>{E('memory').value=b.textContent;memory()}
+memory()
+function envelope(h,e){
+ const ps=types(h).map(z=>z/256)
+ const limit=1-ps.reduce((s,p)=>s+p*p,0)
+ if(e>=limit)return {bits:0,limit}
+ if(e===0)return {bits:-ps.reduce((s,p)=>s+p*Math.log2(p),0),limit}
+ let lo=0,hi=1
+ for(let i=0;i<60;i++){
+  const mid=(lo+hi)/2
+  const m=ps.reduce((s,p)=>s+p*mid*(1-p)/(p+mid*(1-p)),0)
+  if(m<e)lo=mid
+  else hi=mid
+ }
+ const bits=e*Math.log2(hi)-ps.reduce((s,p)=>s+p*Math.log2(p+hi*(1-p)),0)
+ return {bits:Math.max(0,bits),limit}
+}
+let sector=0
+function information(){
+ const e=E('mismatch').value/1000,{bits,limit}=envelope(sector,e)
+ put('mismatchPct',pct(e))
+ put('information',bits.toFixed(6)+' bits')
+ put('infohelp','Bell sector sizes '+types(sector).join(', ')+'. Independent calls already give '+pct(limit)+' mismatch. Memory dimension and mutual information measure different costs.')
+}
+controls('sectorMenu',h=>{sector=h;information()})
+E('mismatch').oninput=information
+const beta=Math.acos(1/16),area=beta-Math.sqrt(255)/256
+function excursion(){
+ const H=+E('duration').value,m=+E('send').value,n=+E('runs').value,ok=H>=2*beta
+ const v=(1-1/(m*m))/(1-1/256)*area/H
+ put('H',H.toFixed(2));put('N',n)
+ put('status',ok?'A full replacement is possible at this speed. Every such excursion must contribute at least '+area.toFixed(4)+' units of loss area.':'A full replacement and return need ΓT ≥ '+(2*beta).toFixed(4)+'. Below this value the speed bound alone excludes it.')
+ const pts=int(401).map(i=>{const t=H*i/400,f=Math.sin(Math.max(0,beta-Math.abs(t-H/2)))**2
+ return (47+417*i/400)+','+(183-165*f)}).join(' ')
+ fill('curve',guide(18,183)+(ok?'<polygon fill="#d5eee5" points="47,183 '+pts+' 464,183"/><polyline points="'+pts+'" fill="none" stroke="#007361" stroke-width="3"/>':'<text text-anchor="middle" x="255" y="85">No feasible excursion</text>')+
+ '<text x="47" y="207">Start</text><text text-anchor="middle" x="255" y="207">Γt</text><text text-anchor="end" x="464" y="207">Return</text>')
+ fill('timing',ok?bar('One stop',v,'minimum')+'<br>'+bar('At least once in '+n,1-(1-v)**n,'minimum','alt'):'')
+}
+for(const i of ['duration','send','runs'])E(i).oninput=excursion
+excursion()
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach((c,j)=>c.setAttribute('aria-pressed',i===j))
+ document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!==j)
+})
+</script></body></html>

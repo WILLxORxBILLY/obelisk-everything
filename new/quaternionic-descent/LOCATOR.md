@@ -2,7 +2,7 @@
 
 Suppose an implementation can silently route an operation to a spare. The ordinary input, command record, receiver output and every later endpoint test can all agree. Here we add a physical control **on the candidate objects themselves**, between the hidden routing and its undoing. We do not assume that a sensor already knows which one changed.
 
-**Result.** One invocation of a traceless operation, between two coherent arrays of original grade words, identifies the affected object or no action with zero error. It needs no known state of the objects. It tolerates an unknown continuous change of frame in the appropriate group. For 17 candidate objects the exact workspace price is **8, 10 or 16 qubits**, according as the unknown operation ranges over the real, quaternionic or unrestricted complex menu below. The lower bounds allow arbitrary joint quantum encoding and decoding, without a linearity or stabilizer restriction on the apparatus.
+**Result.** One invocation of a traceless operation, between two coherent arrays of original grade words, identifies the affected object or no action with zero error. It needs no known state of the objects. It tolerates an unknown continuous change of frame in the appropriate group. For 17 candidate objects the exact workspace price is **8, 10 or 16 qubits**, according as the unknown operation ranges over the real, quaternionic or unrestricted complex menu below. The lower bounds allow arbitrary joint isometric encoding of the full unknown input and arbitrary decoding, without a linearity or stabilizer restriction on the apparatus.
 
 | Candidates | Real | Quaternionic | Complex |
 |---:|---:|---:|---:|
@@ -11,6 +11,8 @@ Suppose an implementation can silently route an operation to a spare. The ordina
 | 63 versus idle | 10 | 11 | 16 |
 
 These are workspace qubits, not the size of the reported site index. Seventeen candidates require only five classical output bits. [Actual interpreter replay](locator.obl) · [cost certificate](locator.py) · [the operator content](#4-a-lower-bound-for-all-reversible-encoders).
+
+[Exact exchanged-body controls and OpenQASM fixtures](LOCATOR-CIRCUIT.md) · [Offline visualization](boundary.html)
 
 ## 1. Obelisk formulation
 
@@ -30,7 +32,7 @@ Use [the calibrated Jₓ](calibration.py) from the original eight, normalized by
 * **Quaternionic.** On the same complex 16-level carrier fix Θ=J₃₉ followed by complex conjugation, so Θ²=−I. This choice specifies an eight-dimensional quaternionic module. Admit skew-adjoint unitaries commuting with Θ. The grade basis consists of Jₓ when q(x)=1 and iJₓ otherwise, restricted to q(x)+B(39,x)=1. Commuting past J₃₉ accounts for the B term and complex conjugation changes the sign of i. There are 136 such directions. In a symplectic frame the complex span satisfies X^sharp=−X for the linear symplectic transpose X^sharp=Θ X† Θ⁻¹. Its dimension is d(d+1)/2 since multiplying by the symplectic form identifies it with symmetric matrices. Hence the checked directions span it.
 * **Complex.** All traceless unitaries. The 255 nonzero Jₓ already span the complex traceless matrices. It suffices even to admit arbitrary complex conjugation by unitaries of a single original charged direction. Multiply each nonzero grade by a phase to make it skew. Its two eigenvalues ±i have equal multiplicity, so it is such a conjugate.
 
-The supplied symmetry of the unknown action determines the menu. The tester itself may use complex controls. A quaternionic internal frame is an additional physical premise, unlike a conclusion from B alone. The relevant groups here act on **16** complex levels. [Bracket](BRACKET.md) compares a different intervention game on 32 levels.
+The supplied symmetry of the unknown action determines the menu. Fix the real structure or Θ at the physical handles. Unknown orientation inside its preserving group is harmless. An uncalibrated structure allowed to vary by arbitrary U(16) conjugation already admits all conjugates of J₁ and therefore costs the complex price. The tester itself may use complex controls. A quaternionic internal frame is an additional physical premise, unlike a conclusion from B alone. The relevant groups here act on **16** complex levels. [Bracket](BRACKET.md) compares a different intervention game on 32 levels.
 
 ## 3. Exact coherent readout
 
@@ -56,7 +58,7 @@ Thus the final state for U=Σ cₓJₓ at j is
 
 The zero code occurs only for idle. All terms at an active site have codes owned by that same site. No measurement of the data, basis alignment of the unknown rotation within its menu, or classical promise about which grade occurred is needed. In the finite grade case the data is exactly U|ψ⟩ and the register factors. For a general orientation the register can be entangled with the data. Reading only the site still gives the exact answer.
 
-For **clean return**, copy the site to a separate register reversibly and run the circuit backwards with an inverse invocation. This restores the entire input state, with no direction record. For either skew menu U†=−U, so repeating the same stable operation suffices with a minus correction on the non-idle report. The procedure works blockwise for coherent site control preserved through both invocations. The report is then a coherent copy of that control in the site basis. Reading it need not leave a coherent superposition undisturbed. There is no claim of a pre-existing classical event in this case.
+For **clean return**, copy the site to a separate register reversibly and run the circuit backwards with an inverse invocation. This restores the entire input state, with no direction record. For either skew menu U†=−U, so repeating the same stable operation suffices with a minus correction on the non-idle report. The procedure works blockwise for coherent site control preserved through both invocations. The report is then a coherent copy of that control in the site basis. Reading it need not leave a coherent superposition undisturbed. There is no claim of a pre-existing classical event in this case. Repeated calls for coherent return need stable lifts with the indicated square. A site-dependent scalar exp(iφ) would leave exp(2iφ) on that branch even after the minus correction. Uncalibrated scalars do not affect the single-call site probabilities.
 
 A target that supplies only Rₐ=(I+Jₐ)/√2 rather than Jₐ needs two consecutive equal positives for this deterministic invocation. One cannot suffice against idle. For any input the real part of the overlap with the once-turned input is 1/√2. The workspace lower bounds here concern the single call to the combined action with no access inside it.
 
