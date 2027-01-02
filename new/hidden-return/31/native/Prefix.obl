@@ -1,0 +1,36 @@
+model Prefix {
+port [p1,p2,p4,p8,p16,p32,p64,p128]
+compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+p5 = produce(p1,p4)
+p17 = produce(p1,p16)
+p10 = produce(p2,p8)
+p12 = produce(p4,p8)
+p7 = produce(p2,p5)
+p14 = produce(p2,p12)
+p19 = produce(p2,p17)
+p27 = produce(p10,p17)
+case lenter = [turn(p128,turn(p1,turn(p16,turn(p32,p1)))),turn(p128,turn(p1,turn(p16,turn(p32,p1)))),turn(p128,turn(p1,turn(p16,turn(p32,p1)))),turn(p128,turn(p1,turn(p16,turn(p32,p1)))),turn(p128,turn(p1,turn(p16,turn(p32,p1)))),turn(p128,turn(p1,turn(p16,turn(p32,p2)))),turn(p128,turn(p1,turn(p16,turn(p32,p2)))),turn(p128,turn(p1,turn(p16,turn(p32,p1))))]
+case renter = [turn(p128,turn(p1,turn(p16,turn(p32,p19)))),turn(p128,turn(p1,turn(p16,turn(p32,p27)))),turn(p128,turn(p1,turn(p16,turn(p32,p32)))),turn(p128,turn(p1,turn(p16,turn(p32,p14)))),turn(p128,turn(p1,turn(p16,turn(p32,p8)))),turn(p128,turn(p1,turn(p16,turn(p32,p64)))),turn(p128,turn(p1,turn(p16,turn(p32,p27)))),turn(p128,turn(p1,turn(p16,turn(p32,p7))))]
+read enter = other(compare(p1,lenter),compare(p1,renter))
+case loutcome = [turn(p2,turn(p4,turn(p128,turn(p1,turn(p16,turn(p32,p1)))))),turn(p2,turn(p4,turn(p128,turn(p1,turn(p16,turn(p32,p1)))))),turn(p2,turn(p4,turn(p128,turn(p1,turn(p16,turn(p32,p1)))))),turn(p2,turn(p4,turn(p128,turn(p1,turn(p16,turn(p32,p1)))))),turn(p2,turn(p4,turn(p128,turn(p1,turn(p16,turn(p32,p1)))))),turn(p2,turn(p4,turn(p128,turn(p1,turn(p16,turn(p32,p2)))))),turn(p2,turn(p4,turn(p128,turn(p1,turn(p16,turn(p32,p2)))))),turn(p2,turn(p4,turn(p128,turn(p1,turn(p16,turn(p32,p1))))))]
+case routcome = [turn(p2,turn(p4,turn(p128,turn(p1,turn(p16,turn(p32,p19)))))),turn(p2,turn(p4,turn(p128,turn(p1,turn(p16,turn(p32,p27)))))),turn(p2,turn(p4,turn(p128,turn(p1,turn(p16,turn(p32,p32)))))),turn(p2,turn(p4,turn(p128,turn(p1,turn(p16,turn(p32,p14)))))),turn(p2,turn(p4,turn(p128,turn(p1,turn(p16,turn(p32,p8)))))),turn(p2,turn(p4,turn(p128,turn(p1,turn(p16,turn(p32,p64)))))),turn(p2,turn(p4,turn(p128,turn(p1,turn(p16,turn(p32,p27)))))),turn(p2,turn(p4,turn(p128,turn(p1,turn(p16,turn(p32,p7))))))]
+read outcome = other(compare(p1,loutcome),compare(p1,routcome))
+case lwrong = [turn(p32,turn(p16,turn(p1,turn(p128,p1)))),turn(p32,turn(p16,turn(p1,turn(p128,p1)))),turn(p32,turn(p16,turn(p1,turn(p128,p1)))),turn(p32,turn(p16,turn(p1,turn(p128,p1)))),turn(p32,turn(p16,turn(p1,turn(p128,p1)))),turn(p32,turn(p16,turn(p1,turn(p128,p2)))),turn(p32,turn(p16,turn(p1,turn(p128,p2)))),turn(p32,turn(p16,turn(p1,turn(p128,p1))))]
+case rwrong = [turn(p32,turn(p16,turn(p1,turn(p128,p19)))),turn(p32,turn(p16,turn(p1,turn(p128,p27)))),turn(p32,turn(p16,turn(p1,turn(p128,p32)))),turn(p32,turn(p16,turn(p1,turn(p128,p14)))),turn(p32,turn(p16,turn(p1,turn(p128,p8)))),turn(p32,turn(p16,turn(p1,turn(p128,p64)))),turn(p32,turn(p16,turn(p1,turn(p128,p27)))),turn(p32,turn(p16,turn(p1,turn(p128,p7))))]
+read wrong = other(compare(p1,lwrong),compare(p1,rwrong))
+case llate = [turn(p2,turn(p4,turn(p32,turn(p16,turn(p1,turn(p128,p1)))))),turn(p2,turn(p4,turn(p32,turn(p16,turn(p1,turn(p128,p1)))))),turn(p2,turn(p4,turn(p32,turn(p16,turn(p1,turn(p128,p1)))))),turn(p2,turn(p4,turn(p32,turn(p16,turn(p1,turn(p128,p1)))))),turn(p2,turn(p4,turn(p32,turn(p16,turn(p1,turn(p128,p1)))))),turn(p2,turn(p4,turn(p32,turn(p16,turn(p1,turn(p128,p2)))))),turn(p2,turn(p4,turn(p32,turn(p16,turn(p1,turn(p128,p2)))))),turn(p2,turn(p4,turn(p32,turn(p16,turn(p1,turn(p128,p1))))))]
+case rlate = [turn(p2,turn(p4,turn(p32,turn(p16,turn(p1,turn(p128,p19)))))),turn(p2,turn(p4,turn(p32,turn(p16,turn(p1,turn(p128,p27)))))),turn(p2,turn(p4,turn(p32,turn(p16,turn(p1,turn(p128,p32)))))),turn(p2,turn(p4,turn(p32,turn(p16,turn(p1,turn(p128,p14)))))),turn(p2,turn(p4,turn(p32,turn(p16,turn(p1,turn(p128,p8)))))),turn(p2,turn(p4,turn(p32,turn(p16,turn(p1,turn(p128,p64)))))),turn(p2,turn(p4,turn(p32,turn(p16,turn(p1,turn(p128,p27)))))),turn(p2,turn(p4,turn(p32,turn(p16,turn(p1,turn(p128,p7))))))]
+read late = other(compare(p1,llate),compare(p1,rlate))
+read correct = [0,0,1,1,0,0,1,1]
+
+read actual = other(enter,outcome)
+read mistaken = other(wrong,late)
+prove covers(actual,correct)
+prove covers(correct,actual)
+refute covers(enter,correct)
+refute covers(outcome,correct)
+refute covers(mistaken,correct)
+prove force(actual,0,correct,0)
+prove force(actual,1,correct,1)
+prove derive([enter,outcome],correct)
