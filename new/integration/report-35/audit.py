@@ -38,9 +38,9 @@ def verify_local(d,real,bar):
         for i,j in product(range(len(T)),repeat=2):
             rows.append(T[i,j]);names.append((x,i,j))
     H=np.stack(rows)
-    assert H.shape==(len(b),len(b)) and abs(H).max()<=100000 and d<=36
+    assert H.shape==(len(b),len(b)) and abs(H).max()<=100000 and d<=64
     fullrank(H)
-    # Bound on any intermediate magnitude is 15^2 * 36 * 10^10 < 2^63.
+    # Bound on any intermediate magnitude is 15^2 * 64 * 10^10 < 2^63.
     tensor=np.einsum('ia,jb,abc->ijc',H,H,table)
     for i,(x,a,b0) in enumerate(names):
         for j,(y,c,e) in enumerate(names):

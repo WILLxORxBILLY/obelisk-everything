@@ -10,6 +10,7 @@ export LEAN_PATH="$work"
 cp inputs/lean/ForceDictionary.lean "$work"
 (cd "$work";lean -o UnifiedDots.olean UnifiedDots.lean; lean -o ForceDictionary.olean ForceDictionary.lean)
 cmp inputs/lean/ForceDictionary.lean "$work/ForceDictionary.lean"
-if grep -nE '^[[:space:]]*(private |protected )?axiom |\b(sorry|admit|native_decide)\b' Core.lean;then exit 1;fi
+if grep -nE '^[[:space:]]*(private |protected )?axiom |\b(sorry|admit|native_decide)\b' Core.lean Balance.lean;then exit 1;fi
 lean -DwarningAsError=true -j2 Core.lean
+lean -DwarningAsError=true -j2 Balance.lean
 python3 -B mutate.py

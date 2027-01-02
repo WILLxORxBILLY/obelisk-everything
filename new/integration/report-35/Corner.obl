@@ -1,0 +1,11 @@
+model Corner { case 6 }
+read exterior = [0,1,1,1,1,1]
+read moment = [1,0,0,0,0,0]
+read overlap = change(exterior,moment)
+read parity = other(exterior,moment)
+read one = [1,1,1,1,1,1]
+read zero = [0,0,0,0,0,0]
+prove force(one,1,parity,1)
+prove force(one,1,overlap,0)
+refute covers([one],exterior)
+refute covers([one],moment)
