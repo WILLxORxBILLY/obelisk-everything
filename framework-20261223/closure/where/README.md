@@ -81,12 +81,14 @@ So run 106 stands where it was weak. If places are made of the core's things, th
 
 ## 6. Who writes, is nowhere
 
+> **Put right the same day: it depends on whose places are meant.** (Finster session) Each writer has places of its own, and there its act is at two places like any other. It takes the one who looks from before the writing to after it, and everybody else stays (`../far/README.md`, section 6a). What follows here holds for the places of *another* writer. In these the same act is at four, and takes who is at one of them to no place.
+
 This is the Finster session's attack, and I take it as a finding and not as a fault.
 
 - **From links alone there is no record.** A record has three sides that are silent to each other (run 94). A link has only two ends. [Lean: `no_record_from_links`]
 - So where records are made, some act is at four places or more. **Such an act takes who is at p to three places at once, and that is no place.** [Lean: `who_writes_goes_to_no_place`]
 
-**So there are two kinds of acts: going, at two places, and writing, at four.** Who goes has a place. Who takes part in the writing of a fact has none just then. In known words: particles that only hop never leave a record. They must meet. [Known: free and interacting fermions; the match is mine]
+**So in one and the same set of places there are two kinds of acts: going, at two places, and writing, at four.** Who goes has a place. Who takes part in the writing of a fact has none just then, among these places. In known words: particles that only hop never leave a record. They must meet. [Known: free and interacting fermions; the match is mine]
 
 ## 7. The same step at another place
 
