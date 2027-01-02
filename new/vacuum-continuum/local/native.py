@@ -93,3 +93,24 @@ v,js=run('Lost',code[:376]+['refute '+claim,'prove '+claim],[1])
 i,j=js[0]['evidence']['collision']
 assert (i^j)&32 and all(v[c][i]==v[c][j] for c in cols[:4])
 print('missing last internal bit, collision',i,j)
+# Test three single-turn spatial probes on every possible edge displacement.
+code=prior[:370]
+for i,a in enumerate([5,63,197]):
+    code += [f'v{i} = turn(p{a},p1)',f'read edge{i} = '+arr(f'compare(v{i},s{3<<t})' for t in range(7))]
+cols=[f'edge{i}' for i in range(3)]
+for i in range(3):
+    code+=['prove covers('+arr(cols)+','+arr(t>>i&1 for t in range(7))+')']
+    code+=['refute covers('+arr(cols[:i]+cols[i+1:])+','+cols[i]+')']
+v,js=run('Edges',code)
+codes=[sum(v[c][t]<<i for i,c in enumerate(cols)) for t in range(7)]
+assert codes==[7,1,5,6,2,0,4]
+print('native edge labels',codes)
+from tour import tour
+letters=tour(8)
+code=header+['word h0 = enact(g0,enact(g0,"inv"))','word b0 = enact(g0,g0)']
+for t,i in enumerate(letters):
+    for k in 'hb':
+        code.append(f'word {k}{t+1} = enact({k}{t},g{i})')
+code+=['prove force(z,0,[other(enact(h2048,"sign"),enact(b2048,"sign"))],1)']
+v,js=run('Tour',code)
+print('tour lengths',len(letters),'final sign gap',1)
