@@ -1,0 +1,44 @@
+# Track T · Native geometry and transport
+
+**Strictly ascending rings and arithmetic mean faces do not force pooled observability.** The first counterexample is at three rings. Two distinct proofs certify a real root where both sheets individually return nonzero signals and the sum vanishes at every time. This does not settle the standard arithmetic grid.
+
+[Interactive atlas](atlas.html) · [Print plate](plate.pdf) · [Source and claim ledger](LEDGER.md) · [Sibling handoff](HANDOFF.md)
+
+![Rank, shared rates, overlap and finite-window noise](plate.png)
+
+## What is forced
+
+| Result | Domain | Proof |
+|---|---|---|
+| One-dimensional loss only at the last predicted increment | Four isolated real examples at n=3…6, g=0 | [Exact certificates and minimality](COUNTEREXAMPLE.md) |
+| Punctured neighborhoods attain the entire staircase. Sensitivity vanishes linearly | Same examples. An observable rational n=3 neighbor costs >10²³ in worst inverse gain at T=1 | [Local theorem](LOCAL.md) |
+| One free cut-current amplitude at any nonzero blind eigenvalue. Exact joint test including rectangle resonances | All strictly ascending rings with mean faces, n≥2 | [Transport §§1,3](TRANSPORT.md) |
+| Rank n+k(n−1) for k≤⌊n/2⌋ by simultaneous first arrivals | Positive ascending affine rings, including the actual standard grid, and geometric rings | [Transport §2](TRANSPORT.md) |
+| Finite-window and cluster bounds, exponential weak directions, low-order contrast | Known generator, calibrated norms and clocks | [Stability](STABILITY.md) |
+
+**Collision and minimal repair.** On the certified line, adding one independent scalar reading such as the E apex amount restores recovery. On the four admitted sheet-presence cases a single additional bit suffices. With the original observation alone no later free evolution repairs the collision. Under a shared rate the relevant quantity is independence of sensor images on the entire eigenspace.
+
+**Open boundary.** The all-n joint and late-rung claims for r_i=2i+1, general partner strengths and physical realization remain open. These counterexamples do not decide joint observability for all rational strictly increasing rings. [Next reduction and calibration requirements](HANDOFF.md) specify exactly what still has to be checked.
+
+## Reproduce
+
+Use Python 3.12 with [requirements.txt](requirements.txt). The two existence proofs alone require only SymPy and mpmath. Run without Python optimization, because the checkers use assertions. From this directory run
+
+```sh
+python3 certify.py
+python3 independent.py
+```
+
+Use `python3 certify.py --find` to regenerate the rational centres from the supplied approximate seeds. No trust in the search is required. `boxes.json` and the polynomial equations define the actual roots. The verifier checks inequalities for the whole box without rounding any inequality to floating point.
+
+For full replay install the Python dependencies, Chromium for Playwright, Lean 4.36.0 and Cargo with Rust 2021 support. Have lean and cargo on PATH. The ZIP includes exact copies of hosts.py, evaluate.py, the original Rust interpreter source and the documented core stand-in. The toolchains and external packages are separate dependencies. From the unpacked track-t directory use
+
+```sh
+sh replay.sh
+```
+
+In a repository checkout instead use `sh replay.sh /absolute/path/to/obelisk-v6` from new/track-t. Inputs are checked against pinned hashes. The scripts regenerate the local outputs and create an isolated .runtime.* build directory. For an independent native run use `sh native.sh ../.. /path/to/new-build-dir` in the checkout. This compares both JSON receipts byte for byte. For ZIP export from the committed branch run `python3 bundle.py /absolute/path/to/obelisk-v6 /path/to/track-t.zip`. The archive includes REVISION and SHA256SUMS. Open atlas.html locally with scripting enabled. GitHub's source viewer does not run the interface.
+
+### Verification record
+
+A fresh ZIP replay of implementation c2ecb959 ran to completion on Python 3.12.14, Rust 1.101.0, Lean 4.36.0, Playwright 1.62.0 and Chromium 156. The five Lean lemmas used propext, Classical.choice and Quot.sound, with no sorry. The Rust runs returned 13 and 9 satisfied judgments. This uses the actual historical evaluator with the core shim, not a restored full v8 build. The exact checks covered four boxes, the independent three-ring density proof, the rational neighbor, the standard grid through n=8, and eight rival/host choices at n=4. The two numerical Gram passes at 65 and 90 decimal digits agreed within relative tolerance 10⁻¹⁰. The offline atlas passed all ten host choices, extreme controls and widths 360, 768 and 1280. The headless check injects the self-contained document into Chromium. The managed browser disallowed direct file-URL navigation.
