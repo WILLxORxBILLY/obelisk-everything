@@ -1,0 +1,10 @@
+model Joint { case 16 }
+read a = [0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1]
+read b = [0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1]
+read hit = other(other(a,b),change(a,b))
+read z = [0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+prove covers([hit],z)
+refute covers([a],z)
+refute covers([b],z)
+prove force(hit,0,z,0)
+prove force(hit,1,z,1)

@@ -1,0 +1,19 @@
+model Fourth { case 8 }
+read t = [0,0,0,0,1,1,1,1]
+read a = [0,1,0,1,1,0,1,0]
+read b = [0,0,1,1,1,1,0,0]
+read c = [0,1,1,0,1,0,0,1]
+read guess = other(other(a,b),c)
+prove covers([a,b,c],t)
+refute covers([a,b],t)
+refute covers([b,c],t)
+refute covers([c,a],t)
+read pack = [0,5,6,3,7,2,1,4]
+prove force(pack,0,t,0)
+prove force(pack,1,t,1)
+prove force(pack,2,t,1)
+prove force(pack,3,t,0)
+prove force(pack,4,t,1)
+prove force(pack,5,t,0)
+prove force(pack,6,t,0)
+prove force(pack,7,t,1)
