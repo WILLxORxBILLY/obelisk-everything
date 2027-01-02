@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [18, real four-dimensional rigidity](18/README.md)** · [Lab](18/Lab.html) · [Local rank](18/Local.md) · [Frames](18/Spin.md) · [Angle gap](18/Gap.md) · [Product](18/Product.md) · [PDF](18/Notes.pdf)
+**Latest · [19, exterior rigidity and optimal signed returns](19/README.md)** · [Lab](19/Lab.html) · [Proof](19/Axis.md) · [Acquisition](19/Loops.md) · [Handoffs](19/Handoff.md)
+
+**[18, real four-dimensional rigidity](18/README.md)** · [Lab](18/Lab.html) · [Local rank](18/Local.md) · [Frames](18/Spin.md) · [Angle gap](18/Gap.md) · [Product](18/Product.md) · [PDF](18/Notes.pdf)
 
 **[17, one optimal controller for every target](17/README.md)** · [PDF](17/Notes.pdf) · [Lab](17/Lab.html) · [Construction](17/Construction.md) · [Dimension](17/Dimension.md) · [Exclusion](17/Four.md)
 

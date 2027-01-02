@@ -48,7 +48,7 @@ Use inverses of column actions for path-order products. This convention keeps th
 
 For each omitted actor $x$ consider its 36 occurrences with the forward direction given by increasing grade. Two occurrences are joined across a square with a nonomitted actor $y$. The [slide calculation](ties.py) verifies connectivity. Lifts of opposite $y$ edges differ, after using common direction, at most by sign, since the projected tag depends only on $y$. Sliding conjugates the $x$ lift by that quaternion unit, up to sign and possible inversion. Thus
 $$\theta_{x,e}=(-1)^{P_e(d)}\theta_x\pmod\pi,$$
-where $\theta_x$ is the first occurrence's angle. The bit $P$ starts at zero and changes by $d_y+[s=t](1+d_x)$ between the two $x$ sides traversed with numerical directions $s,t$. This follows also by expanding the four factors. Any inconsistency around a slide cycle forces $2\theta_x=0\bmod\pi$, already a quaternion unit. Otherwise the vector $d$ satisfies all the resulting affine cycle equations $R_x$.
+where $\theta_x$ is the first occurrence's angle. The bit $P$ starts at zero and changes by $d_y+[s=t] (1+d_x)$ between the two $x$ sides traversed with numerical directions $s,t$. This follows also by expanding the four factors. Any inconsistency around a slide cycle forces $2\theta_x=0\bmod\pi$, already a quaternion unit. Otherwise the vector $d$ satisfies all the resulting affine cycle equations $R_x$.
 
 Round the root angle to the nearest multiple of $\pi/2$. Propagate the **change** by the displayed signs, leaving the lift signs intact. All single-omission-actor squares keep their exact product, because the two changes cancel. There are no squares between actors of a single omitted family, so one omission is finished.
 

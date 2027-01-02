@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk 19 · Exterior rigidity & return experiments</title>
+<style>svg text{pointer-events:none}
+*{box-sizing:border-box}body{margin:0;background:#edf2f3;color:#172f43;font:16px/1.48 system-ui}main{max-width:1240px;margin:auto;padding:3vw}header{font:bold 13px monospace;letter-spacing:1px;color:#06776f}h1{font:normal clamp(34px,4.6vw,55px)/1.08 Georgia;margin:18px 0}p{max-width:88ch}nav,#controls,footer{display:flex;gap:12px;flex-wrap:wrap;align-items:center}nav{margin:22px 0}section{border:1px solid #ccdcdf;background:#fff;border-radius:8px;padding:2%}button,input,select{background:#fff;color:#133b4d;border-radius:5px;border:1px solid #9eb6bd;padding:8px 12px;cursor:pointer;font:inherit;max-width:100%}label{font-size:14px;max-width:100%}button.sel,button:hover{background:#17445b;color:#fff}input[type=range]{vertical-align:middle;accent-color:#00756e}#window{overflow:auto;margin:15px 0}svg{width:100%;min-width:735px;display:block}#note{border-left:4px solid teal;padding:14px;background:#edf6f6;font-size:15px}footer{margin:18px 0;font-size:14px}#detail{font:14px/1.6 monospace;overflow-wrap:anywhere;color:#3c596a}svg [data-i]{cursor:pointer}svg [data-i]:hover{stroke:#b64128;stroke-width:2.5}small{color:#485f70}
+</style><main><header>OBELISK &nbsp; / &nbsp; RESEARCH 19 &nbsp; · &nbsp; EXACT FINITE EXPERIMENTS</header>
+<h1>What a return can tell us</h1>
+<p>Inspect the two fixed-root experiments, the spread of a hidden sign and the coordinated rounding of quaternion lifts. Every transition comes from the six mounted charts.</p>
+<nav><button>01 &nbsp; Return paths</button><button>02 &nbsp; Reconstruction</button><button>03 &nbsp; Rounding ties</button></nav>
+<section><div id="controls"></div><div id="window"></div><div id="note" aria-live="polite"></div><p id="detail"></p>
+<footer><button id="save">Save SVG</button><button id="csv">Export data</button><button id="test">Verify parity &amp; schedules</button><span id="audit"></span></footer></section>
+<p><small>Standalone · Select any route, transition cell or active tie. Numbers denote original grade masks unless labeled otherwise. Exact full-map access is conditional. Global real dimension four remains undecided.</small></p>
+</main><script>
+const D=LOOPDATA,T=TIEDATA,$=id=>document.getElementById(id),range=n=>Array.from({length:n},(_,i)=>i)
+const ink='#142f45',green='#00786e',blue='#3558a2',rust='#ac431f',pale='#dfebef',gray='#466577',gold='#eab646'
+let page=0,q=1,ix=64,ph=24,mode=0,pick=0,idx=1,site=0,extra=0,s='',rows=[]
+function box(x,y,w,h,c,k='',r=0){s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'" '+(k===''?'':'data-i="'+k+'"')+'/>'}
+function line(x,y,u,v,c=pale,w=1){s+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function txt(x,y,v,n=16,c=ink,w=400,a='start'){s+='<text x="'+x+'" y="'+y+'" font-family="DejaVu Sans" font-size="'+n+'" font-weight="'+w+'" fill="'+c+'" text-anchor="'+a+'">'+v+'</text>'}
+function head(title,tag){s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" role="img" aria-label="'+title+'">';box(0,0,1100,620,'white');txt(24,29,'OBELISK   /   19.'+(page+1),14,green,700);txt(1076,29,tag,14,gray,700,'end');txt(24,77,title,29,ink,700);line(24,100,1076,100)}
+function sel(k,n,t,v){return '<label>'+n+' <select id="'+k+'">'+t.map((x,i)=>'<option value="'+i+'" '+(i===v?'selected':'')+'>'+x+'</option>').join('')+'</select></label>'}
+function bind(k,f){$(k).onchange=e=>{f(+e.target.value);draw()}}
+function common(){
+ const b=D[q]
+ $('controls').innerHTML=sel('q','Charge',['0 · root 52','1 · root 2'],q)+sel('ix','Read',b.walks.map((v,j)=>(j+1)+' · '+v.join(' → ')),ix)
+ bind('q',v=>{q=v;ix=D[q].seeds.length-1;ph=Math.max(...D[q].depth);pick=0});bind('ix',v=>ix=v);return b
+}
+const flip=(b,i,j)=>Number((BigInt(b.masks[i])>>BigInt(j))&1n)
+function route(){
+ const b=common(),n=b.walks.length,r=b.ranks[b.root],w=b.walks[ix],cost=4*n-r
+ $('controls').insertAdjacentHTML('beforeend','<label>Extra site price <input id="extra" type="range" min="0" max="3" value="'+extra+'" step=".05"><output>'+extra.toFixed(2)+'</output></label>')
+ $('extra').oninput=e=>{extra=+e.target.value;chart()}
+ function chart(){
+ head('One root, '+n+' readings, '+cost+' transitions','CHARGE '+q+'   /   BASE GRADE '+b.root)
+ txt(25,145,'Fixed return schedule',19,ink,700)
+ b.walks.forEach((p,j)=>{let x=25+43*(j%10),y=173+43*Math.floor(j/10);box(x,y,39,39,j===ix?gold:p.length===5?rust:green,j,3);txt(x+19.5,y+25,j+1,14,j===ix?ink:'white',600,'middle')})
+ txt(25,506,'Teal  3 moves     Rust  4 moves     Gold  selected',15,gray)
+ txt(515,145,'Read '+(ix+1)+'   /   '+(w.length-1)+' transitions',19,ink,700)
+ const V=w.length===5?[[640,217],[938,217],[938,386],[640,386]]:[[780,201],[944,392],[613,392]]
+ V.forEach(([x,y],j)=>{let [u,v]=V[(j+1)%V.length],h=w[j]^w[j+1],measured=b.edges[b.seeds[ix]].every(z=>z===w[j]||z===w[j+1]);line(x,y,u,v,measured?rust:green,4)
+ let a=(x+u)/2,mid=(y+v)/2;box(a-49,mid-14,98,28,'white');txt(a,mid+5,(j+1)+' · '+h,15,measured?rust:green,700,'middle')})
+ V.forEach(([x,y],j)=>{box(x-32,y-18,64,36,j?ink:blue,'',5);txt(x,y+6,w[j],17,'white',700,'middle')})
+ txt(515,467,'Edges show step · actor. Rust is the measured chord.',15,gray)
+ txt(515,506,'Triangle rank at this root    '+r+' of '+n,18,blue,700)
+ line(24,535,1076,535);txt(25,579,'Both charges   /   optimal weighted travel',18,ink,700)
+ txt(1070,579,Math.min(384,383+extra).toFixed(2)+' move units   ·   '+(extra<1?'add site 3':extra===1?'tie':'keep two sites'),20,green,700,'end')
+ $('window').innerHTML=s+'</svg>';$('extra').nextElementSibling.textContent=extra.toFixed(2)}
+ chart()
+ rows=[['read','root','moves','path','chord'],...b.walks.map((p,j)=>[j+1,b.root,p.length-1,p.join(' '),b.seeds[j]])]
+ $('window').onclick=e=>{if(e.target.dataset.i!==undefined){ix=+e.target.dataset.i;draw()}}
+ $('note').textContent='All returns touch the blue station. Each chord has its own sign bit. The final '+(n-r)+' readings change answers invisible to every triangle based here.'
+ $('detail').textContent='The extra site price includes calibration in transition units. At grade 3, the loop 3 → 1 → 4 → 3 replaces the last four-step reading at grade 2. The footer excludes the cost common to the two schedules.'
+}
+function matrix(){
+ const b=common(),top=Math.max(...b.depth)
+ $('controls').insertAdjacentHTML('beforeend',sel('mode','Color',['Seed sign','Error growth'],mode)+sel('wave','Wave',range(top+1),ph))
+ bind('mode',v=>mode=v);bind('wave',v=>ph=v)
+ const ids=range(b.edges.length).filter(k=>b.depth[k]>=0).sort((i,j)=>b.depth[i]-b.depth[j]||i-j)
+ const h=range(top+1).map(j=>b.depth.filter(x=>x===j).length),hi=Math.max(...h),err=Math.max(...b.err)
+ const known=ids.filter(i=>b.depth[i]<=ph),hit=known.filter(i=>flip(b,i,ix)).length
+ head('Reconstructing '+known.length+' of '+ids.length+' edges','CHARGE '+q+'   /   WAVE '+ph+' OF '+top)
+ txt(24,144,'One cell per active edge',19,ink,700)
+ let px=9.4
+ ids.forEach((k,j)=>{let col=b.depth[k]>ph?pale:mode?'hsl(196,65%,'+(88-64*Math.log(1+b.err[k])/Math.log(1+err))+'%)':flip(b,k,ix)?rust:green
+ box(24+px*(j%60),173+px*Math.floor(j/60),px-.8,px-.8,k===b.seeds[ix]?gold:col,k)})
+ txt(636,144,'Newly determined per wave',19,ink,700)
+ let step=425/h.length
+ h.forEach((v,j)=>{let x=637+step*j,y=410-210*v/hi;box(x,y,step-3,410-y,j>ph?pale:blue);if(j%4===0||j===top)txt(x+5,434,j,13,gray,400,'middle');if(v===hi)txt(x+5,y-10,v,14,ink,700,'middle')})
+ line(634,411,1068,411,gray)
+ txt(637,486,mode?'Maximum coefficient   '+err:'Changed signs   '+hit,21,mode?blue:rust,700)
+ txt(637,519,mode?'Darker cells have larger log(1 + coefficient).':'Rust cells and the gold seed change together.',15,gray)
+ txt(637,551,'Pale cells await reconstruction.',15,gray)
+ txt(24,598,'Order by recovery wave, then edge index. Wave 0 contains tree and read edges.',15,gray)
+ function detail(k){
+ let m=b.recipe[k],p=m<0?'Initial or unused':('Face '+m+'   ·   '+b.faces[m].map(x=>x>0?'+'+x:x).join('  ')+'   (signed one-based edge indices)')
+ $('detail').textContent='Edge '+k+'   ·   '+b.edges[k].join(' → ')+'   ·   wave '+b.depth[k]+'   ·   error coefficient '+b.err[k]+'   ·   sign mask '+b.masks[k]+'   ·   '+p}
+ detail(b.seeds[ix]);$('window').onclick=e=>{if(e.target.dataset.i!==undefined)detail(+e.target.dataset.i)}
+ $('note').textContent='Toggle the sign of read '+(ix+1)+' with all other readings unchanged. Every completed square still returns minus identity. Select an edge for the dependency mask and the square used to fill it.'
+ rows=[['edge','from','to','wave','face','sign_mask','changed','error_coefficient'],...ids.map(k=>[k,...b.edges[k],b.depth[k],b.recipe[k],b.masks[k],flip(b,k,ix),b.err[k]])]
+}
+function ties(){
+ $('controls').innerHTML=sel('idx','Mixed square',T.map(([x,y,k])=>x+' × '+y+' · '+(k+1)),idx)+sel('site','Rounding',['Coordinated','Both upward'],site)
+ bind('idx',v=>idx=v);bind('site',v=>site=v)
+ let [x,y,k,a,b,r,grades]=T[idx]
+ head('Rounding a coupled pair of quaternion angles','600 LOCAL IMPLICATIONS   /   CORE 96, 132')
+ txt(24,143,'Local test vectors',19,ink,700)
+ T.forEach(([u,v,j,f,g,t],n)=>box(25+16*(n%30),168+16*Math.floor(n/30),14,14,idx===n?gold:t?rust:green,n,1))
+ txt(25,518,'Rust  ·  opposite changes required',15,rust,600);txt(25,548,'Teal  ·  equal changes required',15,green,600)
+ txt(556,143,'Actors '+x+' and '+y+'   /   square '+(k+1),19,ink,700)
+ txt(556,187,'Grades    '+grades.join('   →   '),16,gray)
+ let h=site?0:a,j=site?0:b,ok=(h^j)===r
+ ;[h,j].forEach((t,i)=>{let o=680+244*i
+ line(o-90,318,o+90,318,gray,2)
+ for(let k of [-1,1]){let y=o+k*80;line(y,309,y,328,ink,2);txt(y,350,k<0?'−π/4':'+π/4',15,gray,500,'middle')}
+ line(o,318,o+(t?-80:80),318,green,6);box(o+(t?-87:73),311,14,14,green,'',7)
+ txt(o,264,'f('+[x,y][i]+') = '+t,18,ink,600,'middle')})
+ txt(556,414,'Required XOR    '+r+'       Computed    '+(h^j),19,ink,500)
+ txt(556,470,ok?'The lift sign is preserved.':'This local tie flips the lift sign.',22,ok?green:rust,700)
+ txt(556,519,'Angles indicate changes in the lifted quaternion.',15,gray)
+ line(24,568,1076,568);txt(24,598,'One supplied input per square. A local input need not extend to a full controller.',16,gray)
+ $('note').textContent='The 20 affine rules use 57 terms. Each test fixes a local orientation vector, preferring a nonzero target when possible. The unrestricted upward rule fails 400 tests. The proof checks all vectors satisfying each local system.'
+ $('detail').textContent='Square index within this pair starts at 1. Select a cell to change the equations. All angles use quaternion units, half the corresponding rotation angle.'
+ $('window').onclick=e=>{if(e.target.dataset.i!==undefined){idx=+e.target.dataset.i;draw()}}
+ rows=[['x','y','occurrence','fx','fy','required','correct'],...T.map(([x,y,k,a,b,r])=>[x,y,k+1,a,b,r,+((site?0:a^b)===r)])]
+}
+function draw(){
+ document.querySelectorAll('nav button').forEach((b,j)=>{b.classList.toggle('sel',page===j);b.onclick=()=>{page=j;draw()}})
+ $('window').onclick=null;[route,matrix,ties][page]();$('window').innerHTML=s+'</svg>'
+}
+function check(){
+ let n=0;for(let b of D){
+ for(let f of b.faces)if(f.reduce((v,x)=>v^BigInt(b.masks[Math.abs(x)-1]),0n)!==0n)n++
+ b.seeds.forEach((e,j)=>{if(BigInt(b.masks[e])!==(1n<<BigInt(j)))n++})
+ b.recipe.forEach((f,e)=>{if(f>=0&&b.faces[f].some(i=>Math.abs(i)-1!==e&&b.depth[Math.abs(i)-1]>=b.depth[e]))n++})
+ }
+ for(let [x,y,k,a,b,r]of T)if((a^b)!==r)n++
+ $('audit').textContent='19,120 faces · 600 ties · '+n+' errors';return n
+}
+$('test').onclick=check
+function download(type){
+ let a=document.createElement('a'),url=URL.createObjectURL(new Blob([type==='svg'?s+'</svg>':rows.map(l=>l.join(',')).join('\n')],{type:type==='svg'?'image/svg+xml':'text/csv'}));a.href=url;a.download=['Returns','Recovery','Ties'][page]+'.'+type;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+$('save').onclick=()=>download('svg');$('csv').onclick=()=>download('csv')
+idx=T.findIndex(v=>v[5]);draw()
+</script></html>
