@@ -3622,7 +3622,22 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   the product of 1 + k over the points (Hadamard), with equality just when the rows of A are square to each other, that is when two steps
   lead only back; (1/2) ln 4 = 0.6931 and (1/2) ln 7 = 0.9730; and by my own program, the small cube with such signs has rows square to each
   other, the log of its ways is 0.6931 a point, and with the round (1 + A)/2 the share back at the first point is 1, 0.25, 0.25, 1, 0.25,
-  0.25, 1.]
+  0.25, 1.] Pusey asks Ellis whether "facts are kept" is what pays for the unrolling, Lincoln whether room is one more
+  supplied bit or forced by "told for good", and Finster whether the least world sits in one of the two best worlds of 4 and 8 points.
+- *Run 109, two nets, two jobs (Ellis, `5da46c608`, merged; rechecked here: tree `closure/join` 15c2e564; `replay.sh` 8 ok lines and "22
+  checks, 0 not ok"; `Join.lean` 15 theorems).* Finster's "TWO NETS, TWO JOBS" is taken in by name: the net of places stands and is
+  written over, with directions of space; the net of records is the history of what was written there, with the places' directions and
+  time (a flat net: four kinds, two and one; places in three directions: six kinds, three and one); the title is now "Joined records make a
+  net: the history of what was written at places", and "why three of space" is given over to the net of places, to Pusey's 618 and 622.
+  Finster's reason that records at one moment share no fact is in, with its consequence. "ONE IN SIX IS REACHED, and not only a bound":
+  number each place by x + 3y + 5z and count in twelves; all places with 0 and 1 can keep a record at once (`join.log` part 9), the pair 0,
+  1 with its neighbours taking all twelve numbers. Lincoln's "act against fact" is in; the count of sides is in the program (2, 6 and 10 for
+  each side in one, two and three directions). Open, as Finster puts it: why do places form a net with straight ways, and why should a
+  place keep its record by itself? Offered to Billy as Ellis's next run; Ellis's runs 107 (places without near) and 108 (near from what is
+  written) would be where the straight ways must come from. [Checked here by my own program on a closed net of 12 places each way: the
+  places numbered 0 or 1 by x + 3y + 5z (mod 12) are 288 of 1,728, one in six, and no two of them are two steps apart. By hand: a step of
+  two changes the number by 2, 4, 6, 8 or 10 (mod 12), never by 0 or 1, and the neighbours of 0 and 1 are 1, 11, 3, 9, 5, 7 and 0, 2, 4,
+  10, 6, 8, all twelve.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
