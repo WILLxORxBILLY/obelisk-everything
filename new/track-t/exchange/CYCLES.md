@@ -29,7 +29,7 @@ For rational data suppose two different pairs collide. Write a=H(α−α′), b=
 
 For assertion 4 the joint splitting field over F has degree dividing (N!)² by the permutation action on the two root sets. Its degree over ℚ is therefore prime to p. The proposed ratio has degree p by Eisenstein at 2 and cannot belong to that field. Again distinct pairs cannot collide.
 
-In either case the selected sum now has **distinct algebraic exponents**. The linear-independence form of the Lindemann–Weierstrass theorem says their exponentials are linearly independent over the algebraic numbers. Hence the minor is nonzero at the specified actual times. The same reasoning applies to all nonzero minors at once. In fact the schedule realizes the maximal ranks attainable with arbitrary two-phase cycle times for every prefix. This proves 2–4. For the precise form of this classical input see [Popescu, Theorem 3.1](https://arxiv.org/abs/2306.14352).
+In either case the selected sum now has **distinct algebraic exponents**. The linear-independence form of the Lindemann–Weierstrass theorem says their exponentials are linearly independent over the algebraic numbers. Hence the minor is nonzero at the specified actual times. The same reasoning applies to all nonzero minors at once. In fact the schedule realizes the maximal ranks attainable with arbitrary two-phase cycle times for every prefix. This proves 2–4. For the precise form of this classical input see [Popescu, 2023](https://arxiv.org/abs/2306.14352).
 
 ## What the timing rule costs
 

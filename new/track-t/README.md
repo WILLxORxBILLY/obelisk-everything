@@ -1,5 +1,13 @@
 # Track T · Native geometry and transport
 
+**All-size recovery with the original pooled sensor.** If the arena allows choosing partner exchange, [one fixed strength outside a finite exceptional set](exchange/FIXED.md) recovers the whole state on every given strictly ascending host with mean faces. On rational rings, [one periodic two-strength schedule with explicit rational times](exchange/CYCLES.md) guarantees recovery within n²−n+2 cycles, using only boundary snapshots. The timing ratio depends on the host. This uses an added control.
+
+[Exchange results and claim ledger](exchange/README.md) · [Interactive blind curve and switch](exchange/atlas.html) · [Exchange plate](exchange/exchange.pdf) · [Controlled decoder](exchange/CONTROL.md) · [Sibling handoff](HANDOFF.md)
+
+At two rings the [complete phase diagram](exchange/PERSISTENCE.md) has exactly one positive blind strength per ratio. Even the standard host loses one dimension there. A single switch repairs it in the minimum five snapshots. At n=2…7 the periodic schedules attained the minimum n+3 snapshots. Their exact inverse gain enclosures expose a severe noise cost.
+
+## Free transport at g=0
+
 **Strictly ascending rings and arithmetic mean faces do not force pooled observability.** The first counterexample is at three rings. Two distinct proofs certify a real root where both sheets individually return nonzero signals and the sum vanishes at every time. This does not settle the standard arithmetic grid.
 
 [Interactive atlas](atlas.html) · [Print plate](plate.pdf) · [Source and claim ledger](LEDGER.md) · [Sibling handoff](HANDOFF.md)
@@ -18,7 +26,7 @@
 
 **Collision and minimal repair.** On the certified line, adding one independent scalar reading such as the E apex amount restores recovery. On the four admitted sheet-presence cases a single additional bit suffices. With the original observation alone no later free evolution repairs the collision. Under a shared rate the relevant quantity is independence of sensor images on the entire eigenspace.
 
-**Open boundary.** The all-n joint and late-rung claims for r_i=2i+1, general partner strengths and physical realization remain open. These counterexamples do not decide joint observability for all rational strictly increasing rings. [Next reduction and calibration requirements](HANDOFF.md) specify exactly what still has to be checked.
+**Open boundary.** The all-n free joint and late-rung claims for r_i=2i+1, the complete set of exceptional strengths beyond n=2, and physical realization remain open. These counterexamples do not decide joint observability for all rational strictly increasing rings. [Next reduction and calibration requirements](HANDOFF.md) specify exactly what still has to be checked.
 
 ## Reproduce
 
@@ -37,8 +45,10 @@ For full replay install the Python dependencies, Chromium for Playwright, Lean 4
 sh replay.sh
 ```
 
-In a repository checkout instead use `sh replay.sh /absolute/path/to/obelisk-v6` from new/track-t. Inputs are checked against pinned hashes. The scripts regenerate the local outputs and create an isolated .runtime.* build directory. For an independent native run use `sh native.sh ../.. /path/to/new-build-dir` in the checkout. This compares both JSON receipts byte for byte. For ZIP export from the committed branch run `python3 bundle.py /absolute/path/to/obelisk-v6 /path/to/track-t.zip`. The archive includes REVISION and SHA256SUMS. Open atlas.html locally with scripting enabled. GitHub's source viewer does not run the interface.
+In a repository checkout instead use `sh replay.sh /absolute/path/to/obelisk-v6` from new/track-t. Inputs are checked against pinned hashes. The scripts regenerate the local outputs and create an isolated .runtime.* build directory. For an independent native run use `sh native.sh ../.. /path/to/new-build-dir` in the checkout. This compares all three JSON receipts byte for byte. For ZIP export from the committed branch run `python3 bundle.py /absolute/path/to/obelisk-v6 /path/to/track-t.zip`. The archive includes REVISION and SHA256SUMS. Open atlas.html and exchange/atlas.html locally with scripting enabled. GitHub's source viewer does not run the interface.
 
 ### Verification record
 
 A fresh ZIP replay of implementation c2ecb959 ran to completion on Python 3.12.14, Rust 1.101.0, Lean 4.36.0, Playwright 1.62.0 and Chromium 156. The five Lean lemmas used propext, Classical.choice and Quot.sound, with no sorry. The Rust runs returned 13 and 9 satisfied judgments. This uses the actual historical evaluator with the core shim, not a restored full v8 build. The exact checks covered four boxes, the independent three-ring density proof, the rational neighbor, the standard grid through n=8, and eight rival/host choices at n=4. The two numerical Gram passes at 65 and 90 decimal digits agreed within relative tolerance 10⁻¹⁰. The offline atlas passed all ten host choices, extreme controls and widths 360, 768 and 1280. The headless check injects the self-contained document into Chromium. The managed browser disallowed direct file-URL navigation.
+
+A second fresh ZIP replay at implementation [c3eaaff9](https://github.com/WILLxORxBILLY/obelisk-everything/tree/c3eaaff988668dc2b79084f033a33277ed6d7ebc/new/track-t) passed the original and exchange suites. Every listed SHA256SUMS entry still matched after regeneration. The additional tests included two symbolic determinants, four positive-strength boxes, the constructed grid inverse on 166 basis inputs across n=2…7, the tolerance certificate, twelve periodic inverse enclosures, eight symbolic preparations, the second atlas at three widths and eight more Lean components. The three Rust receipts gave 13+9+15 satisfied judgments. The final documentation update leaves the executable inputs unchanged.
