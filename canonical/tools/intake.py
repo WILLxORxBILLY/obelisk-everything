@@ -150,5 +150,20 @@ def main():
             changes[key]=dict(before=a,after=b,change=mode,status='pending review')
         dump(args.output/'review.json',changes)
         print(len(changes),'ref changes. Review before adoption.')
+
+def check_branch_base(snapshot, delta, name, entry):
+    """Bind an existing lane to its census pin or a new lane to its archived fork."""
+    source = entry.get('fork_ref')
+    if name in snapshot['refs']:
+        valid = source is None and entry['base'] == snapshot['refs'][name]['oid']
+    else:
+        valid = (name.startswith('heads/') and isinstance(source, str)
+                 and source.startswith('heads/archive/')
+                 and name not in delta['preservation']
+                 and delta['preservation'].get(source) == entry['base']
+                 and entry['base'] != entry['tip'])
+    if not valid:
+        raise ValueError('Unverified branch base ' + name)
+
 if __name__=='__main__':
     main()

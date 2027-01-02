@@ -2,7 +2,7 @@
 from collections import Counter
 from pathlib import Path
 import argparse, hashlib, json, re, tempfile
-from intake import PINS, git, dump
+from intake import check_branch_base, PINS, git, dump
 from evidence import stream
 from banks import evaluate, execute
 from replay import WORK, require
@@ -13,7 +13,7 @@ def validate(root):
     blobs=set()
     for key,item in queue['changes'].items():
         base,tip=item['base'],item['tip']
-        require(snapshot['refs'][key]['oid']==base,key)
+        check_branch_base(snapshot,queue,key,item)
         git('merge-base','--is-ancestor',base,tip)
         require(git('rev-parse',tip+'^{tree}').decode().strip()==item['tree'],key)
         require(int(git('rev-list','--count',base+'..'+tip))==item['commits'],key)

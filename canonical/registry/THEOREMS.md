@@ -5331,3 +5331,103 @@ Base 6, the specified pure motion M, projective equation Q and distinguished col
 Arbitrarily near zero there are parameters with Q(M(v(s))) nonzero. The local polarized chart alone cannot imply that global transport preserves the required relation.
 
 Depends on [J06](#j06).
+
+## C89
+
+**Core-LXXXIX** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8d53d1931fdaa67f51ff9793742317acb726308f/new/joint-acquisition-frontier/core-concordance-v1/CORE-LXXXIX-RECORD-PRESERVING-WEIGHT-ORBITS.md) · Sections 2–3
+
+Finite nondegenerate binary alternating space of dimension n. Hold a k-dimensional subspace K pointwise. Allow every transvection by a grade orthogonal to K. Put r=dim(K intersect K perpendicular).
+
+The orbits are fixed points in K and nonempty outside portions of reading fibres on K. Two turns suffice within each outside orbit. The full count is 2^(k+1), reduced by 2^(k−r) exactly when r=n−k. An invariant probability supplied separately is free between orbits. A restricted charged library may split them.
+
+Depends on [C87](#c87), [N16](#n16), [F22](#f22).
+
+## U25
+
+**reader-orbit-controls** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8d53d1931fdaa67f51ff9793742317acb726308f/new/joint-acquisition-frontier/core-concordance-v1/CORE-LXXXIX-RECORD-PRESERVING-WEIGHT-ORBITS.md) · Verification and embedded flood fill
+
+All 67 subspaces of the supplied rank-four carrier and 250 seeded J8 inputs. Include zero.
+
+The orbit counts agree. Fixing the quaternionic four-space yields sixteen fixed points and sixteen orbits of fifteen grades. A one-dimensional record on a plane gives sizes 1,1,2.
+
+Depends on [C89](#c89), [U21](#u21).
+
+## J08
+
+**ten-contact** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/5b91444bc45e963bf6fa8af6c1248cf25177836c/new/oriented-contact/README.md) · Results and model
+
+Closed stationary binary qubit comparator with chronological updates. Distinguish exclusion of a triple from exclusion of a designated pair and restrict which guarantees the controller can use.
+
+Ten contacts exclude a triple on every report. The designated pair in the stated three-block grammar needs worst-case fourteen. Optimality of 42 uses the restricted guarantee game. Physical optimality remains bounded between ten and 42.
+
+Depends on [V92](#v92), [V97](#v97).
+
+## J09
+
+**ten-contact-matrix** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/5b91444bc45e963bf6fa8af6c1248cf25177836c/new/oriented-contact/Triple.lean) · Ten.cycle, split, mixed, ten and singleton
+
+Two by two matrices over a commutative ring. Use an injective reading for the separate singleton statement.
+
+Interchanging the two factors of the outer product leaves the double difference in Ten.ten unchanged. The singleton selector can compare readings in place of inputs. This proof certifies the identities, leaving the controller game separate.
+
+Depends on [J08](#j08).
+
+## J10
+
+**port-order** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/5b91444bc45e963bf6fa8af6c1248cf25177836c/new/oriented-contact/shared.py) · shared.py and geometry.cuts
+
+One fixed order for E and U. Sum binary cross-ranks over prefixes. For paired axes use the off-diagonal block construction from the two eight-port headers.
+
+The eight-port frontier is (14,9). For sixteen ports it is (28,44), (40,40), (44,34). The attained common minimax sum is 40 and minimum common peak is five. These widths concern signed squares, separate from chronological packet rank.
+
+Depends on [C87](#c87), [J08](#j08).
+
+## J11
+
+**chart-selector** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/5b91444bc45e963bf6fa8af6c1248cf25177836c/new/oriented-contact/CODES.md) · Ordering before the chart is known
+
+A linear exact signed streamer and the specified sixteen paired axes. Permit chart-controlled permutation only when the chart is provided.
+
+The fixed order worst-case peak width is 32. With a chart selector the reported peak is eight. The one-bit selector concerns choice of order and supplies no physical reconfiguration.
+
+Depends on [J10](#j10), [C87](#c87).
+
+## J12
+
+**incidence-repair** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/7ccb1c6eae946274bf2ea96bed19d0a17e8fcb61/new/correspondences/29/Repair.md) · Theorem and lower bounds
+
+28 three-label bases, 84 incidences. Permit one common basis-dependent message. Require orthonormality within each returned triple and identical total. No other cross-context constraints.
+
+One bit suffices and zero fails. At least three bases and four incidences need changes relative to a single vector per label. A table attains these minima simultaneously.
+
+Depends on [J02](#j02), [J03](#j03).
+
+## J13
+
+**repair-reader** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/7ccb1c6eae946274bf2ea96bed19d0a17e8fcb61/new/correspondences/29/Repair.obl) · Repair.obl
+
+Supplied incidence encoding and its two target bits.
+
+Removing the tag creates coverage collisions. Adding it permits both target bits to be decoded. The supplied error tests pass. The general minimality proof is separate.
+
+Depends on [J12](#j12).
+
+## J14
+
+**period-line** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/60f15c8e1e9efab83fc7267c219fe8cca1bc7d3c/new/nonabelian-fusion/PERIOD.md) · Theorem R
+
+Conjugate Fibonacci system with the specified marking lift, comb-frame identification and oriented type.
+
+On a dense open the successive osculating spaces of the highest line recover the filtration. The nine-point germ satisfies local conditions but fails the global projective relation. Equivariance is a separate premise.
+
+Depends on [J04](#j04), [J06](#j06), [J07](#j07).
+
+## J15
+
+**jet-compiler** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/60f15c8e1e9efab83fc7267c219fe8cca1bc7d3c/new/nonabelian-fusion/Jet.obl) · Jet.obl, last ten requests
+
+Six supplied ports with three specified turns and the mask encoding of the finite reference model.
+
+The target and response cover each other. The mask record fails reuse. A compilation with eight classes succeeds and seven fails. This finite obstruction does not construct a period map.
+
+Depends on [J14](#j14), [F22](#f22).

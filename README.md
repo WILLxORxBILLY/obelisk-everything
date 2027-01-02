@@ -17,4 +17,4 @@ python3 -I canonical/tools/boot.py
 
 The archived Rust engine finds two cases with the same record and different answers, synthesizes a repair using one additional bit, and derives three classes for reversible reuse. The build supplies two missing v8 interfaces through a documented substitute.
 
-Find Core LXXXVIII and earlier concordance results in the [claim registry](canonical/registry/THEOREMS.md). For a guided lookup by claim or research branch, see [Explore the registry](canonical/EXPLORE.md). The [audit](canonical/AUDIT.md) records the latest reviewed sources and remaining gaps.
+Find Core LXXXIX and earlier concordance results in the [claim registry](canonical/registry/THEOREMS.md). For a guided lookup by claim or research branch, see [Explore the registry](canonical/EXPLORE.md). The [audit](canonical/AUDIT.md) records the latest reviewed sources and remaining gaps.

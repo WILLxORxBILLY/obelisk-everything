@@ -10558,6 +10558,206 @@
         "commit": "0cee96ca74b36db166ede0c83dc2148f4126d982",
         "path": "new/nonabelian-fusion/Defect.lean"
       }
+    },
+    {
+      "id": "C89",
+      "aliases": [
+        "Core-LXXXIX"
+      ],
+      "uses": [
+        "C87",
+        "N16",
+        "F22"
+      ],
+      "status": "conditional",
+      "source": "C89",
+      "locator": "Sections 2–3",
+      "hypotheses": "Finite nondegenerate binary alternating space of dimension n. Hold a k-dimensional subspace K pointwise. Allow every transvection by a grade orthogonal to K. Put r=dim(K intersect K perpendicular).",
+      "statement": "The orbits are fixed points in K and nonempty outside portions of reading fibres on K. Two turns suffice within each outside orbit. The full count is 2^(k+1), reduced by 2^(k−r) exactly when r=n−k. An invariant probability supplied separately is free between orbits. A restricted charged library may split them.",
+      "evidence": {
+        "blob": "41a1061448e7cc5d22a3fcd34e32ee0c0ff51f28",
+        "commit": "8d53d1931fdaa67f51ff9793742317acb726308f",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/CORE-LXXXIX-RECORD-PRESERVING-WEIGHT-ORBITS.md"
+      }
+    },
+    {
+      "id": "U25",
+      "aliases": [
+        "reader-orbit-controls"
+      ],
+      "uses": [
+        "C89",
+        "U21"
+      ],
+      "status": "finite-acquisition",
+      "source": "U25",
+      "locator": "Verification and embedded flood fill",
+      "hypotheses": "All 67 subspaces of the supplied rank-four carrier and 250 seeded J8 inputs. Include zero.",
+      "statement": "The orbit counts agree. Fixing the quaternionic four-space yields sixteen fixed points and sixteen orbits of fifteen grades. A one-dimensional record on a plane gives sizes 1,1,2.",
+      "evidence": {
+        "blob": "41a1061448e7cc5d22a3fcd34e32ee0c0ff51f28",
+        "commit": "8d53d1931fdaa67f51ff9793742317acb726308f",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/CORE-LXXXIX-RECORD-PRESERVING-WEIGHT-ORBITS.md"
+      }
+    },
+    {
+      "id": "J08",
+      "aliases": [
+        "ten-contact"
+      ],
+      "uses": [
+        "V92",
+        "V97"
+      ],
+      "status": "reported",
+      "source": "J08",
+      "locator": "Results and model",
+      "hypotheses": "Closed stationary binary qubit comparator with chronological updates. Distinguish exclusion of a triple from exclusion of a designated pair and restrict which guarantees the controller can use.",
+      "statement": "Ten contacts exclude a triple on every report. The designated pair in the stated three-block grammar needs worst-case fourteen. Optimality of 42 uses the restricted guarantee game. Physical optimality remains bounded between ten and 42.",
+      "evidence": {
+        "blob": "43756920c16b9e243e1d44709954ac6bb0599336",
+        "commit": "5b91444bc45e963bf6fa8af6c1248cf25177836c",
+        "path": "new/oriented-contact/README.md"
+      }
+    },
+    {
+      "id": "J09",
+      "aliases": [
+        "ten-contact-matrix"
+      ],
+      "uses": [
+        "J08"
+      ],
+      "status": "lean-replay",
+      "source": "J09",
+      "locator": "Ten.cycle, split, mixed, ten and singleton",
+      "hypotheses": "Two by two matrices over a commutative ring. Use an injective reading for the separate singleton statement.",
+      "statement": "Interchanging the two factors of the outer product leaves the double difference in Ten.ten unchanged. The singleton selector can compare readings in place of inputs. This proof certifies the identities, leaving the controller game separate.",
+      "evidence": {
+        "blob": "8ba5ad6e66496ae1fc87b8c1c8ed5cd7ca0adf70",
+        "commit": "5b91444bc45e963bf6fa8af6c1248cf25177836c",
+        "path": "new/oriented-contact/Triple.lean"
+      }
+    },
+    {
+      "id": "J10",
+      "aliases": [
+        "port-order"
+      ],
+      "uses": [
+        "C87",
+        "J08"
+      ],
+      "status": "finite-acquisition",
+      "source": "J10",
+      "locator": "shared.py and geometry.cuts",
+      "hypotheses": "One fixed order for E and U. Sum binary cross-ranks over prefixes. For paired axes use the off-diagonal block construction from the two eight-port headers.",
+      "statement": "The eight-port frontier is (14,9). For sixteen ports it is (28,44), (40,40), (44,34). The attained common minimax sum is 40 and minimum common peak is five. These widths concern signed squares, separate from chronological packet rank.",
+      "evidence": {
+        "blob": "e1fbb49a16a0b01e3100786e40c7dc41f1f250c2",
+        "commit": "5b91444bc45e963bf6fa8af6c1248cf25177836c",
+        "path": "new/oriented-contact/shared.py"
+      }
+    },
+    {
+      "id": "J11",
+      "aliases": [
+        "chart-selector"
+      ],
+      "uses": [
+        "J10",
+        "C87"
+      ],
+      "status": "conditional",
+      "source": "J11",
+      "locator": "Ordering before the chart is known",
+      "hypotheses": "A linear exact signed streamer and the specified sixteen paired axes. Permit chart-controlled permutation only when the chart is provided.",
+      "statement": "The fixed order worst-case peak width is 32. With a chart selector the reported peak is eight. The one-bit selector concerns choice of order and supplies no physical reconfiguration.",
+      "evidence": {
+        "blob": "0728db17e8ca1614dd4cc9979297a21d1577c666",
+        "commit": "5b91444bc45e963bf6fa8af6c1248cf25177836c",
+        "path": "new/oriented-contact/CODES.md"
+      }
+    },
+    {
+      "id": "J12",
+      "aliases": [
+        "incidence-repair"
+      ],
+      "uses": [
+        "J02",
+        "J03"
+      ],
+      "status": "reported",
+      "source": "J12",
+      "locator": "Theorem and lower bounds",
+      "hypotheses": "28 three-label bases, 84 incidences. Permit one common basis-dependent message. Require orthonormality within each returned triple and identical total. No other cross-context constraints.",
+      "statement": "One bit suffices and zero fails. At least three bases and four incidences need changes relative to a single vector per label. A table attains these minima simultaneously.",
+      "evidence": {
+        "blob": "dd7967c8fcb4c83294d02e6de9dbc58d034a5715",
+        "commit": "7ccb1c6eae946274bf2ea96bed19d0a17e8fcb61",
+        "path": "new/correspondences/29/Repair.md"
+      }
+    },
+    {
+      "id": "J13",
+      "aliases": [
+        "repair-reader"
+      ],
+      "uses": [
+        "J12"
+      ],
+      "status": "finite-rust",
+      "source": "J13",
+      "locator": "Repair.obl",
+      "hypotheses": "Supplied incidence encoding and its two target bits.",
+      "statement": "Removing the tag creates coverage collisions. Adding it permits both target bits to be decoded. The supplied error tests pass. The general minimality proof is separate.",
+      "evidence": {
+        "blob": "df53d41011f3e52f2986675c461d1e8a6ad5574f",
+        "commit": "7ccb1c6eae946274bf2ea96bed19d0a17e8fcb61",
+        "path": "new/correspondences/29/Repair.obl"
+      }
+    },
+    {
+      "id": "J14",
+      "aliases": [
+        "period-line"
+      ],
+      "uses": [
+        "J04",
+        "J06",
+        "J07"
+      ],
+      "status": "reported",
+      "source": "J14",
+      "locator": "Theorem R",
+      "hypotheses": "Conjugate Fibonacci system with the specified marking lift, comb-frame identification and oriented type.",
+      "statement": "On a dense open the successive osculating spaces of the highest line recover the filtration. The nine-point germ satisfies local conditions but fails the global projective relation. Equivariance is a separate premise.",
+      "evidence": {
+        "blob": "42494a9aa914ed6696cd2543e6b63d9e5f7b904a",
+        "commit": "60f15c8e1e9efab83fc7267c219fe8cca1bc7d3c",
+        "path": "new/nonabelian-fusion/PERIOD.md"
+      }
+    },
+    {
+      "id": "J15",
+      "aliases": [
+        "jet-compiler"
+      ],
+      "uses": [
+        "J14",
+        "F22"
+      ],
+      "status": "finite-rust",
+      "source": "J15",
+      "locator": "Jet.obl, last ten requests",
+      "hypotheses": "Six supplied ports with three specified turns and the mask encoding of the finite reference model.",
+      "statement": "The target and response cover each other. The mask record fails reuse. A compilation with eight classes succeeds and seven fails. This finite obstruction does not construct a period map.",
+      "evidence": {
+        "blob": "b459699f424c3252a5c72282ef55ee8470518c59",
+        "commit": "60f15c8e1e9efab83fc7267c219fe8cca1bc7d3c",
+        "path": "new/nonabelian-fusion/Jet.obl"
+      }
     }
   ],
   "discovery": {
@@ -10587,7 +10787,7 @@
     "mathlib_replay": "batch.json",
     "advances": "advances.json",
     "supplementary_native": "advance-native.json",
-    "supplement_cutoff": "2027-01-02T17:45:08Z",
+    "supplement_cutoff": "2027-01-02T17:48:55Z",
     "further": "further.json"
   }
 }

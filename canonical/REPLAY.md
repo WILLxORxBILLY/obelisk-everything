@@ -314,3 +314,19 @@ The native [Menu.obl](registry/THEOREMS.md#n30) adds four vector tests, covering
 git show cb0ff8fee4359b35a71400401cde1b063cbfd9c3:new/open-exploration-20261228/finster/packet32/response/Response.lean > "$d/Response.lean"
 lean "$d/Response.lean"
 ```
+
+### Reader orbits and signed contact order
+
+Run `node canonical/concordance/core89-reader-orbits.js` for the [orbit check](registry/THEOREMS.md#u25). It tests 67 rank-four subspaces and 250 seeded J8 cases. For the [common port order](registry/THEOREMS.md#j10) and the [matrix identities](registry/THEOREMS.md#j09) use Python 3.12 and Lean 4.36.0 from the repository root.
+
+```sh
+set -e
+contact=$(mktemp -d)
+pin=5b91444bc45e963bf6fa8af6c1248cf25177836c
+for f in E8.obl U8.obl geometry.py native.py shared.py Triple.lean; do
+  git show "$pin:new/oriented-contact/$f" > "$contact/$f"
+done
+(cd "$contact" && python3 -B shared.py && lean Triple.lean)
+```
+
+The eight-port frontier has one pair, (14,9). The sixteen-port frontier has three. The matrix replay reports five declarations with at most propext, Classical.choice and Quot.sound. The four E/U native panels have independent entries in the [recent native ledger](registry/current/native.json). See [J08](registry/THEOREMS.md#j08) for the distinct controller assumptions.

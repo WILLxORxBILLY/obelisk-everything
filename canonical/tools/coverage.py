@@ -2,7 +2,7 @@
 from collections import Counter,defaultdict
 import argparse, gzip, hashlib, json
 from pathlib import Path
-from intake import index,PINS,dump,compressed
+from intake import check_branch_base, index,PINS,dump,compressed
 from lineage import generate
 from replay import require
 
@@ -16,9 +16,10 @@ def records(path):
 
 def refs():
     latest=read(PINS/'advances.json')
-    heads={k:v['oid'] for k,v in read(PINS/'manifest.json')['refs'].items()}
+    snapshot=read(PINS/'manifest.json')
+    heads={k:v['oid'] for k,v in snapshot['refs'].items()}
     for name,d in latest['changes'].items():
-        require(heads[name]==d['base'],name)
+        check_branch_base(snapshot,latest,name,d)
         heads[name]=d['tip']
     require(not heads.keys() & latest['preservation'].keys(),'reused ref')
     heads.update(latest['preservation'])

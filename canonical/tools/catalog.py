@@ -1,7 +1,7 @@
 """Compile or check the reviewed map and the independent, unreviewed source queue."""
 from pathlib import Path
 import argparse, csv, gzip, hashlib, json, re, subprocess as sp
-from intake import ROOT, PINS, git, ORIGIN
+from intake import check_branch_base, ROOT, PINS, git, ORIGIN
 
 def require(ok,why):
     if not ok:
@@ -103,7 +103,7 @@ def build(directory, check):
                        'Branch | Updated commit | Added commits | Selected entries','---|---|---:|---'])
         for name,d in delta['changes'].items():
             c=d['tip']
-            require(snap['refs'][name]['oid']==d['base'],name)
+            check_branch_base(snap,delta,name,d)
             selected=d.get('reviewed_entries',[])
             require(set(selected)<=ids,name)
             links=', '.join(f'[{k}](THEOREMS.md#{k.lower()})' for k in selected)
