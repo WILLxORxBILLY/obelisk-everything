@@ -1007,6 +1007,7 @@ def page_checks(dag):
     P = json.load(open(out))
     os.unlink(out)
     meta = read_js('meta.js')
+    tour_check(P.pop('tour'))
     for v, p in P.items():
         ok('%s: no error, no warning, no network request' % p['page'], not p['log'], '; '.join(p['log'])[:400] or 'ready in %.1f s with software rendering' % (p['ms'] / 1000))
         q = p['phone']
@@ -1588,6 +1589,19 @@ def results_page(p, name='results'):
         ok('gaussian, Figure 1: in each box the outline is that of the ellipsoid, from 24 directions, each dot is where it touches its side, and the square of the quotient of the volumes is Z over the three purities', len(q['boxes']) == len(X['picture']) == 3 and worst < 2e-3, 'largest difference %.1e' % worst)
     for k in p.get('keys', []):
         ok(name + ', keyboard: ' + k['name'], {'Enter on a record id opens the record': len(str(k['got'])) > 20, 'Escape closes it': k['got'] == 'false'}[k['name']], str(k['got'])[:60])
+
+
+def tour_check(G):
+    """the reading path: every link opens what the step speaks of, every number is counted, and nothing is cut on a phone"""
+    steps = jload(os.path.join(HERE, 'tour.json'))['steps']
+    same('reading path: the steps of tools/tour.json are on the pages', [(s['page'], s['at'], s['title'], s['text']) for s in steps], [(s['page'], s['at'], s['title'], s['text']) for s in read_js('meta.js')['tour']])
+    href = lambda k: '%s?tour=%d%s' % (steps[k]['page'], k + 1, '#' + steps[k]['at'] if steps[k]['at'] else '')
+    C, n = read_js('corrections.js'), lambda v: format(v, ',')
+    num = dict(claims=n(len(read_js('claims.js')['nodes'])), trials=n(len(read_js('join.js')['cases'])), lanes=n(len(read_js('lanes.js')['lanes'])), audits=n(len(C['audits'])), findings=n(len(C['findings'])))
+    for i, (s, g) in enumerate(zip(steps, G)):
+        want = s['title'] + '. ' + re.sub(r'\{(\w+)\}', lambda m: num[m[1]], s['text'])
+        ok('reading path, step %d: %s' % (i + 1, s['title']), not g['log'] and s['want'] in g['shows'] and g['text'] == want and g['next'] == (href(i + 1) if i + 1 < len(steps) else 'index.html') and g['wide'] <= 0 and all(h >= 320 for h in g['stage']), {k: g[k] for k in ('shows', 'next', 'wide', 'high', 'stage', 'log')} if s['want'] in g['shows'] and g['text'] == want else g)
+    ok('reading path: no step is longer than 330 letters', all(len(s['text']) <= 330 for s in steps), max(len(s['text']) for s in steps))
 
 
 def home_page(p):

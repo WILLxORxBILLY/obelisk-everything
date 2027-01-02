@@ -2,6 +2,10 @@
 
 Agent-written. Newest first.
 
+## 22. A reading path for a newcomer
+- **[Ten steps through the atlas](index.html?tour=1).** One view and a few sentences for each step: the two primitives, the four questions, the verdict, what the marks cannot show, a real lap, the shares, the trials to join the supplies, the side question with an exact answer, who had read whom, and what was corrected. A strip under the bar holds the words and the way to the next step. It covers nothing, and one click ends it.
+- Each step opens its view in the right state. The numbers in the words are counted from the data of the page. A check follows every link, as on a phone, and reads what the page then shows.
+
 ## 21. The join: which supplies were tried together
 - **A new view for the main open question: [join.html](join.html).** None of the four obligations is forced, so each must be supplied. Does one contract supply all four? The deep pass keeps a list of the trials that bear on this. Now one sees them all at once.
 - The four obligations stand at the corners of a tetrahedron. Each trial is one strand between the obligations it joins. The strand is whole if the supplies fit together in that model. It is broken if they do not fit as they stand. A bead in the gap means that a kept record stands between them. The colour is the evidence role of the record, as everywhere.

@@ -84,7 +84,13 @@ code, .mono { font-family: var(--mono); font-size: 0.9em; }
 .seg button[aria-pressed='true'] { background: var(--ink); color: var(--surface); }
 
 /* view layout */
-.view { display: grid; grid-template-rows: auto 1fr; height: calc(100vh - var(--bar)); min-height: 540px; }
+.view { display: grid; grid-template-rows: auto 1fr; height: calc(100vh - var(--bar) - var(--tour, 0px)); min-height: 540px; }
+/* the reading path: a strip under the bar. It covers nothing */
+.tour { position: sticky; top: var(--bar); z-index: 39; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 18px; align-items: center; padding: 9px 14px 9px 20px; background: var(--ink); color: var(--surface); }
+.tour .no { font-size: 24px; font-weight: 660; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; } .tour .no small { display: block; font-size: 10.5px; font-weight: 500; margin-top: 3px; }
+.tour .tx { font-size: 14px; line-height: 1.45; max-width: 128ch; }
+.tour .go { display: flex; gap: 6px; align-items: center; } .tour .btn { display: inline-flex; align-items: center; text-decoration: none; background: transparent; color: var(--surface); border-color: transparent; } .tour .btn.next { background: var(--surface); color: var(--ink); }
+.tour .btn:hover { border-color: var(--surface); }
 .head { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 22px; padding: 13px 18px 11px; background: var(--surface); border-bottom: 1px solid var(--line); }
 .head .t { flex: 1 1 420px; min-width: 0; }
 .head h1 { font-size: 19px; }
@@ -203,6 +209,7 @@ svg .faint { fill: var(--ink-3); }
 .bar .btn .sign { display: none; }
 /* a phone: the page scrolls as a whole, the picture keeps a height of its own, and the signs of the buttons stand without their words */
 @media (max-width: 760px) {
+  .tour { grid-template-columns: auto minmax(0, 1fr); padding: 9px 12px; } .tour .go { grid-column: 1 / 3; justify-content: flex-end; } .tour .tx { font-size: 13.2px; } .tour { position: static; }
   .bar { padding: 0 6px 0 12px; gap: 2px; }
   .bar .brand { margin-right: 2px; }
   .bar .btn .long, .bar .btn .sign ~ kbd { display: none; }

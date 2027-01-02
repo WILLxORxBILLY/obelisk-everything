@@ -1,0 +1,85 @@
+{
+ "_note": "Agent-written. The reading path: one view and a few sentences for each step. {words in braces} are counted by the page from its own data. tools/build_data.py puts the steps into data/meta.js, and tools/check.py tries every link.",
+ "steps": [
+  {
+   "page": "index.html",
+   "at": "",
+   "title": "A very small start",
+   "text": "There is a collection of things, and one relation between them: other. Nothing is other to itself. If one thing is other to a second, the second is other to the first. What follows from that alone?",
+   "read": "document.querySelector('h1').textContent",
+   "want": "What the primitives force"
+  },
+  {
+   "page": "twins.html",
+   "at": "O1",
+   "title": "Four questions, and worlds that differ",
+   "text": "Does a next act happen? Is it the same source? Can a sign be read? How much of each? For each question, two worlds keep the same rules and show the same face, and behind it they differ. Here are the two for the first question. Turn them.",
+   "read": "document.querySelector('#ex [aria-pressed=\"true\"]').textContent",
+   "want": "Progress"
+  },
+  {
+   "page": "claims.html",
+   "at": "n=Q",
+   "title": "The verdict",
+   "text": "So the primitives force none of the four. This graph carries the verdict: {claims} claims, and under each one what it rests on. The dashed amber boxes at the bottom are premises that someone supplied.",
+   "read": "document.querySelector('#drawer h2').textContent",
+   "want": "forced"
+  },
+  {
+   "page": "algebra.html",
+   "at": "e=cover",
+   "title": "What the marks cannot show",
+   "text": "Four marks, and acts that swap two of them. If someone supplies a sign for each act, every position is there twice, once with each sign. The marks look the same in both. So the marks alone cannot tell them apart.",
+   "read": "document.querySelector('#ex [aria-pressed=\"true\"]').textContent",
+   "want": "The cover"
+  },
+  {
+   "page": "algebra.html",
+   "at": "e=lap",
+   "title": "A real lap",
+   "text": "From 7 to 39, 103, 71, and home again. The marks are as before. Has a sign changed? That depends on what holds the two acts, and the marks do not say. Try the five cases, and watch the coin in the middle.",
+   "read": "document.querySelector('#ex [aria-pressed=\"true\"]').textContent",
+   "want": "The real lap"
+  },
+  {
+   "page": "shares.html",
+   "at": "single",
+   "title": "How much of each",
+   "text": "Each act makes a new thing, so each kind has a share of all things. Here one act is done at a time, and someone chooses the order. Then the shares can go wherever one likes. So the rules alone fix no measure. Ask for shares of your own.",
+   "read": "document.querySelector('#ex [aria-pressed=\"true\"]').textContent",
+   "want": "One at a time"
+  },
+  {
+   "page": "join.html",
+   "at": "",
+   "title": "Can one contract supply all four?",
+   "text": "Each answer needs something supplied. These are the {trials} trials on record to supply more than one at once. A whole strand: it fits. A broken one: it does not as it stands. The middle is empty, for nobody has joined all four.",
+   "read": "document.querySelector('h1').textContent",
+   "want": "The join"
+  },
+  {
+   "page": "papers.html",
+   "at": "box",
+   "title": "A side question with an exact answer",
+   "text": "When do three parties share something that no pair explains? For free fermions this atlas has a proof. In the smallest case it says: of all ellipsoids that touch the six sides of a cube, the ball is the largest. Lean has checked its main steps. No human expert has reviewed it yet.",
+   "read": "document.querySelector('#ex [aria-pressed=\"true\"]').textContent",
+   "want": "box"
+  },
+  {
+   "page": "lanes.html",
+   "at": "",
+   "title": "Who had read whom",
+   "text": "Behind these pages lie {lanes} lanes of work by AI sessions. Each had others in its past before it wrote. So when they agree, that is no independent support. Choose a commit, and see what lay in its past.",
+   "read": "document.querySelector('h1').textContent",
+   "want": "Who read whom"
+  },
+  {
+   "page": "corrections.html",
+   "at": "",
+   "title": "What was wrong, and what was changed",
+   "text": "{audits} audits found {findings} faults and remarks. Each document stands here with all its editions, one layer each. Open a dark plate, and the old words stand beside the new ones. This is the end of the path, and the rest of the atlas is one click away.",
+   "read": "document.querySelector('h1').textContent",
+   "want": "corrected"
+  }
+ ]
+}

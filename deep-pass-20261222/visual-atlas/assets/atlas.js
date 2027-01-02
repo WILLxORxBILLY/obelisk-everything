@@ -314,6 +314,22 @@
     return d;
   };
 
+  /* ------------------------------------------------------------------ the reading path: ten steps, one view each. ?tour=3 shows step 3 */
+  A.tourHref = (k) => { const s = D.meta.tour[k - 1]; return `${s.page}?tour=${k}${s.at ? '#' + s.at : ''}`; };
+  /* the numbers in a step are counted here, from the data that the page has loaded */
+  A.tourText = (s) => s.text.replace(/\{(\w+)\}/g, (m, k) => { const C = D.corrections || {}, n = { claims: D.claims && D.claims.nodes.length, trials: D.join && D.join.cases.length, lanes: D.lanes && D.lanes.lanes.length, audits: C.audits && C.audits.length, findings: C.findings && C.findings.length }[k]; return n ? n.toLocaleString('en') : m; });
+  A.tour = function (k) {
+    const T = (D.meta && D.meta.tour) || [], s = T[k - 1], old = A.$('.tour');
+    if (old) old.remove();
+    if (!s) { document.documentElement.style.setProperty('--tour', '0px'); return null; }
+    const go = (i, word, cls) => h('a', { class: 'btn ' + cls, href: A.tourHref(i), 'aria-label': `${word}: step ${i}, ${T[i - 1].title}` }, word), leave = () => { A.tour(0); const u = new URLSearchParams(location.search); u.delete('tour'); try { history.replaceState(null, '', location.pathname + (String(u) ? '?' + u : '') + location.hash); } catch (e) { /* file pages may refuse */ } dispatchEvent(new Event('resize')); };
+    const e = h('nav', { class: 'tour', 'aria-label': `Reading path, step ${k} of ${T.length}` }, h('div', { class: 'no', 'aria-hidden': 'true' }, `${k}`, h('small', {}, `of ${T.length}`)), h('div', { class: 'tx' }, h('b', {}, s.title + '. '), A.tourText(s)), h('div', { class: 'go' }, k > 1 ? go(k - 1, 'Back', 'ghost') : null, k < T.length ? go(k + 1, 'Next', 'next') : h('a', { class: 'btn next', href: 'index.html' }, 'To the start'), h('button', { class: 'btn ghost', onclick: leave, 'aria-label': 'Leave the reading path' }, '\u2715')));
+    A.$('header.bar').after(e);
+    const fit = () => { if (e.isConnected) document.documentElement.style.setProperty('--tour', e.offsetHeight + 'px'); };
+    fit(); addEventListener('resize', fit); document.fonts.ready.then(fit);
+    return e;
+  };
+
   /* ------------------------------------------------------------------ top bar */
   const LOGO = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.2 12.6 4.6 13.9 16.2H6.1L7.4 4.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3.4 18.6h13.2" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.6 1.7"/></svg>';
   A.bar = function (page, opt) {
@@ -324,6 +340,7 @@
       opt.search ? h('button', { class: 'btn', onclick: () => A.openSearch(), 'aria-label': 'Search' }, h('span', { class: 'sign', html: '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' }), h('span', { class: 'long' }, 'Search'), h('kbd', {}, '/')) : '',
       opt.key ? h('button', { class: 'btn', onclick: opt.key, 'aria-label': 'How to read this' }, h('span', { class: 'long' }, 'How to read this'), h('kbd', {}, '?')) : '', th);
     document.body.prepend(h('a', { class: 'skip', href: '#main' }, 'Skip to the view'), b);
+    const step = +new URLSearchParams(location.search).get('tour'); if (step) A.tour(step);
     const nav = b.querySelector('nav'), here = nav.querySelector('[aria-current]'), show = () => { if (here) nav.scrollLeft = here.offsetLeft - nav.offsetLeft - (nav.clientWidth - here.offsetWidth) / 2; }; requestAnimationFrame(show); addEventListener('load', show);
     addEventListener('keydown', (e) => {
       if (e.target.closest && e.target.closest('input,select,textarea,dialog')) return;

@@ -21,6 +21,7 @@ Billy, 1 January 2027: "ALL COLORS AND REPRESENTATIONS MUST HAVE MATHEMATICAL OR
 ## The views
 | Page | What it shows |
 |---|---|
+| `index.html?tour=1` | The reading path for a newcomer: ten steps, one view and a few sentences each |
 | `index.html` | The two primitives, the four questions, what each one adds first, the views, the key, and what it was all built from |
 | `results.html` | The results in standard mathematics: definitions, statements, proofs, references, and what Lean, the tests and the referees cover |
 | `gaussian.html` | Sharp bounds for the Rényi-2 genuine multi-entropy of fermionic Gaussian states: two definitions and seven statements with complete proofs, and two figures. Both main bounds are proved in Lean too |

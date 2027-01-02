@@ -1,5 +1,5 @@
 Obelisk visual atlas: checks. Agent-written log of tools/check.py.
-Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run at 2027-01-02 08:32 UTC (when the check ran; not part of the theory).
+Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run at 2027-01-02 08:47 UTC (when the check ran; not part of the theory).
 
 1. Data modules against their sources
   pass the source files still have the checksums the atlas was built from: 11 files
@@ -353,50 +353,62 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
 
 4l. The data dictionary and the manifest
   pass DATA.md has words for every data file and every field, and its numbers are those of the files: 22 files
-  pass MANIFEST.tsv: every file of the atlas with its size and its sha256, as it stands now: 221 files, 47.1 MB
+  pass MANIFEST.tsv: every file of the atlas with its size and its sha256, as it stands now: 222 files, 47.1 MB
 
 5. Pages, opened from file:// in Chromium with the network off
-  pass index.html: no error, no warning, no network request: ready in 0.9 s with software rendering
+  pass reading path: the steps of tools/tour.json are on the pages: [('index.html', '', 'A very small start', 'There is a collection of things, and one relation between them: other. Nothing is other to itself. If one thing is other to a second, the second is other to the first. What follows from that alone?'), ('twins.html', 'O1', 'Four questions, and worlds that differ', 'Does a next act happen? Is it the same source? Can a sign be read? How much of each? For each question, two worlds keep the same rules and show the same face, and behind it they differ. Here are the two for the first question. Turn them.'), ('claims.html', 'n=Q', 'The verdict', 'So the primitives force none of the four. This graph carries the verdict: {claims} claims, and under each one what it rests on. The dashed amber boxes at the bottom are premises that someone supplied.'), ('algebra.html', 'e=cover', 'What the marks cannot show', 'Four marks, and acts that swap two of them. If someone supplies a sign for each act, every position is there twice, once with each sign. The marks look the same in both. So the marks alone cannot tell them apart.'), ('algebra.html', 'e=lap', 'A real lap', 'From 7 to 39, 103, 71, and home again. The marks are as before. Has a sign changed? That depends on what holds the two acts, and the marks do not say. Try the five cases, and watch the coin in the middle.'), ('shares.html', 'single', 'How much of each', 'Each act makes a new thing, so each kind has a share of all things. Here one act is done at a time, and someone chooses the order. Then the shares can go wherever one likes. So the rules alone fix no measure. Ask for shares of your own.'), ('join.html', '', 'Can one contract supply all four?', 'Each answer needs something supplied. These are the {trials} trials on record to supply more than one at once. A whole strand: it fits. A broken one: it does not as it stands. The middle is empty, for nobody has joined all four.'), ('papers.html', 'box', 'A side question with an exact answer', 'When do three parties share something that no pair explains? For free fermions this atlas has a proof. In the smallest case it says: of all ellipsoids that touch the six sides of a cube, the ball is the largest. Lean has checked its main steps. No human expert has reviewed it yet.'), ('lanes.html', '', 'Who had read whom', 'Behind these pages lie {lanes} lanes of work by AI sessions. Each had others in its past before it wrote. So when they agree, that is no independent support. Choose a commit, and see what lay in its past.'), ('corrections.html', '', 'What was wrong, and what was changed', '{audits} audits found {findings} faults and remarks. Each document stands here with all its editions, one layer each. Open a dark plate, and the old words stand beside the new ones. This is the end of the path, and the rest of the atlas is one click away.')]
+  pass reading path, step 1: A very small start: {'shows': 'What the primitives force, and what they leave open', 'next': 'twins.html?tour=2#O1', 'wide': 0, 'high': 152, 'stage': [], 'log': []}
+  pass reading path, step 2: Four questions, and worlds that differ: {'shows': 'O1 Progress', 'next': 'claims.html?tour=3#n=Q', 'wide': 0, 'high': 171, 'stage': [456], 'log': []}
+  pass reading path, step 3: The verdict: {'shows': 'Verdict: none of the four is forced', 'next': 'algebra.html?tour=4#e=cover', 'wide': 0, 'high': 152, 'stage': [], 'log': []}
+  pass reading path, step 4: What the marks cannot show: {'shows': 'The cover', 'next': 'algebra.html?tour=5#e=lap', 'wide': 0, 'high': 152, 'stage': [456], 'log': []}
+  pass reading path, step 5: A real lap: {'shows': 'The real lap', 'next': 'shares.html?tour=6#single', 'wide': 0, 'high': 152, 'stage': [456], 'log': []}
+  pass reading path, step 6: How much of each: {'shows': 'One at a time', 'next': 'join.html?tour=7', 'wide': 0, 'high': 171, 'stage': [456], 'log': []}
+  pass reading path, step 7: Can one contract supply all four?: {'shows': 'The join: which supplies were tried together', 'next': 'papers.html?tour=8#box', 'wide': 0, 'high': 171, 'stage': [456], 'log': []}
+  pass reading path, step 8: A side question with an exact answer: {'shows': 'Ball in a box', 'next': 'lanes.html?tour=9', 'wide': 0, 'high': 190, 'stage': [456], 'log': []}
+  pass reading path, step 9: Who had read whom: {'shows': 'Who read whom before writing', 'next': 'corrections.html?tour=10', 'wide': 0, 'high': 152, 'stage': [], 'log': []}
+  pass reading path, step 10: What was wrong, and what was changed: {'shows': 'What was corrected', 'next': 'index.html', 'wide': 0, 'high': 171, 'stage': [456], 'log': []}
+  pass reading path: no step is longer than 330 letters: 281
+  pass index.html: no error, no warning, no network request: ready in 0.7 s with software rendering
   pass index.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass index.html: nothing wider than the window, every control named: overflow 0, unnamed 0
   pass results.html: no error, no warning, no network request: ready in 1.5 s with software rendering
   pass results.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass results.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass gaussian.html: no error, no warning, no network request: ready in 4.9 s with software rendering
+  pass gaussian.html: no error, no warning, no network request: ready in 3.1 s with software rendering
   pass gaussian.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass gaussian.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass papers.html: no error, no warning, no network request: ready in 1.4 s with software rendering
+  pass papers.html: no error, no warning, no network request: ready in 4.4 s with software rendering
   pass papers.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass papers.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass claims.html: no error, no warning, no network request: ready in 7.5 s with software rendering
+  pass claims.html: no error, no warning, no network request: ready in 0.9 s with software rendering
   pass claims.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass claims.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass twins.html: no error, no warning, no network request: ready in 10.9 s with software rendering
+  pass twins.html: no error, no warning, no network request: ready in 4.5 s with software rendering
   pass twins.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass twins.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass shares.html: no error, no warning, no network request: ready in 10.7 s with software rendering
+  pass shares.html: no error, no warning, no network request: ready in 4.1 s with software rendering
   pass shares.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass shares.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass join.html: no error, no warning, no network request: ready in 11.1 s with software rendering
+  pass join.html: no error, no warning, no network request: ready in 3.2 s with software rendering
   pass join.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass join.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass lanes.html: no error, no warning, no network request: ready in 10.4 s with software rendering
+  pass lanes.html: no error, no warning, no network request: ready in 11.6 s with software rendering
   pass lanes.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass lanes.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass islands.html: no error, no warning, no network request: ready in 10.1 s with software rendering
+  pass islands.html: no error, no warning, no network request: ready in 4.4 s with software rendering
   pass islands.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass islands.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass corrections.html: no error, no warning, no network request: ready in 4.3 s with software rendering
+  pass corrections.html: no error, no warning, no network request: ready in 4.1 s with software rendering
   pass corrections.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass corrections.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass algebra.html: no error, no warning, no network request: ready in 15.3 s with software rendering
+  pass algebra.html: no error, no warning, no network request: ready in 4.6 s with software rendering
   pass algebra.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass algebra.html: nothing wider than the window, every control named: overflow 0, unnamed 0
   pass home: obligations shown: 4
   pass home: records counted: 4494
   pass home: every view card has both of its pictures: 18
-  pass index.html, light: every coloured pixel has the hue of a role (as opened): 3113 coloured pixels, 0 of another hue 
-  pass index.html, dark: every coloured pixel has the hue of a role (as opened): 3153 coloured pixels, 0 of another hue 
+  pass index.html, light: every coloured pixel has the hue of a role (as opened): 656 coloured pixels, 0 of another hue 
+  pass index.html, dark: every coloured pixel has the hue of a role (as opened): 680 coloured pixels, 0 of another hue 
   pass results.html, light: every coloured pixel has the hue of a role (Atlas.$('#theorem-2').scrollIntoView()): 92 coloured pixels, 0 of another hue 
   pass results.html, light: every coloured pixel has the hue of a role (Atlas.$('#theorem-7').scrollIntoView()): 99 coloured pixels, 0 of another hue 
   pass results.html, light: every coloured pixel has the hue of a role (Atlas.$('#theorem-12').scrollIntoView()): 109 coloured pixels, 0 of another hue 
@@ -416,7 +428,7 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass papers.html, dark: every coloured pixel has the hue of a role ((S.rule='both',S.L=0.5,select('cell'))): 17959 coloured pixels, 0 of another hue 
   pass papers.html, dark: every coloured pixel has the hue of a role (select('bell')): 80 coloured pixels, 0 of another hue 
   pass claims.html, light: every coloured pixel has the hue of a role (as opened): 2729 coloured pixels, 0 of another hue 
-  pass claims.html, light: every coloured pixel has the hue of a role (select('P1-cover')): 6729 coloured pixels, 0 of another hue 
+  pass claims.html, light: every coloured pixel has the hue of a role (select('P1-cover')): 6779 coloured pixels, 0 of another hue 
   pass claims.html, dark: every coloured pixel has the hue of a role (as opened): 10058 coloured pixels, 0 of another hue 
   pass claims.html, dark: every coloured pixel has the hue of a role (select('P1-cover')): 10058 coloured pixels, 0 of another hue 
   pass twins.html, light: every coloured pixel has the hue of a role (select('O1')): 4387 coloured pixels, 0 of another hue 
@@ -646,10 +658,10 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass claims, keyboard: Enter in search opens the claim: The stopped world, restated with no axioms
 
 6. Privacy and scope
-  pass no e-mail address, home path, scratch path, machine name or key in any text file: 165 files
+  pass no e-mail address, home path, scratch path, machine name or key in any text file: 166 files
   pass no record quotes the protected lines of founder-message-locators.jsonl
   pass nothing outside visual-atlas is changed
-  pass no file over 50 MB: atlas total 48.4 MB in 239 files
+  pass no file over 50 MB: atlas total 48.4 MB in 240 files
 
 7. Would these checks notice damage? One fault planted at a time in a copy of the data (tools/selftest.py)
   pass an undamaged copy: passes
@@ -729,4 +741,4 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   caught a claim vanishes from the print plate: FAIL claims.svg: claims drawn: page or data has 92, source has 93
   pass every planted fault is caught: PASS self-test: 74 planted faults, 74 caught
 
-PASS 607 checks, 0 failed
+PASS 619 checks, 0 failed

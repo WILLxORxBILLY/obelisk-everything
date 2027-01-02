@@ -85,10 +85,11 @@
 
   /* ---------------------------------------------------------------- panels and table */
   const cards = (l) => l.map((i) => { const r = A.record(i); return r ? A.recordCard(r) : null; }), src = (t) => h('p', { class: 'src mono', style: 'font-size:11px;color:var(--ink-2);overflow-wrap:anywhere' }, t), unstar = (t) => t.replace(/\*\*/g, '');
+  const under = (c, k) => (c.sets.length === 2 ? h('span', { class: 'rel' }, `${c.sets[k]} ${A.OBL[c.sets[k]].name}`) : null);
   function trial(i) {
     const c = X.cases[i], g = X.sets.find((s) => s.cases.includes(i)).cases.filter((k) => k !== i);
     drawer.open([h('div', { class: 'chips' }, h('span', { class: 'chip' }, token(c.out), X.outs[c.out].name), c.role ? h('span', { class: 'chip' }, h('span', { html: A.glyphSVG(c.role, 'none', 16), 'aria-hidden': 'true' }), A.ROLE[c.role].name) : h('span', { class: 'chip q' }, c.said ? 'More than one role' : 'No role named'), c.sets.map((o) => h('span', { class: 'chip q' }, `${o} ${A.OBL[o].name}`))), h('h2', { style: 'margin-top:8px' }, c.name)], [
-      h('div', { class: 'sides' }, h('div', {}, c.sides[0]), h('div', { class: 'mid' }, token(c.out, c.role)), h('div', {}, c.sides[1])),
+      h('div', { class: 'sides' }, h('div', {}, c.sides[0], under(c, 0)), h('div', { class: 'mid' }, token(c.out, c.role)), h('div', {}, c.sides[1], under(c, 1))),
       h('p', { class: 'full' }, c.say),
       A.section('In the words of the deep pass', h('p', { class: 'note' }, '\u201c\u2026 ' + unstar(c.words) + ' \u2026\u201d'), src(c.at), c.listed === false ? h('p', { class: 'note' }, 'The deep pass does not list this one under the join. The atlas took it in.') : null),
       c.why ? A.section('Why it stands here', h('p', { class: 'note' }, c.why)) : null,

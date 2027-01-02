@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs';
+import os from 'node:os';
 import { createHash } from 'node:crypto';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -56,8 +57,11 @@ const madeFrom = (page, wish) => { const f = page.split(/[?#]/)[0], html = file(
 const keep = (dir, made) => { const f = path.join(ATLAS, dir, 'made-from.json'), old = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {}; fs.writeFileSync(f, JSON.stringify(Object.fromEntries(Object.entries({ ...old, ...made }).sort()), null, 1) + '\n'); };
 
 /* run jobs side by side, a few at a time */
-const pool = async (jobs, n = 3) => { const q = jobs.slice(), run = async () => { while (q.length) await q.shift()(); }; await Promise.all(Array.from({ length: Math.min(n, q.length) }, run)); };
-const b = await chromium.launch({ args: ['--ignore-gpu-blocklist'] });
+const pool = async (jobs, n = 4) => { const q = jobs.slice(), run = async () => { while (q.length) await q.shift()(); }; await Promise.all(Array.from({ length: Math.min(n, q.length) }, run)); };
+/* a browser draws all its pages in one graphics process, on about one core. So several browsers share the pages */
+const WIDE = Math.max(1, Math.min(4, os.cpus().length)), browsers = await Promise.all(Array.from({ length: mode === 'plates' ? 1 : WIDE }, () => chromium.launch({ args: ['--ignore-gpu-blocklist'] })));
+let turn = 0;
+const b = { newContext: (o) => browsers[turn++ % browsers.length].newContext(o), close: () => Promise.all(browsers.map((x) => x.close())) };
 try {
   if (mode === 'stills') {
     const jobs = [], made = {};
@@ -110,7 +114,8 @@ try {
     keep('plates', made);
   } else if (mode === 'probe') {
     const res = Object.fromEntries(VIEWS.map((v) => [v.id, null])), C = JSON.parse(fs.readFileSync(path.join(ATLAS, 'tools', 'encodings.json'), 'utf8')).colour, ang = (u, v) => ((Math.atan2(u * Math.sin((C.hue.u * Math.PI) / 180) + v * Math.sin((C.hue.v * Math.PI) / 180), u * Math.cos((C.hue.u * Math.PI) / 180) + v * Math.cos((C.hue.v * Math.PI) / 180)) * 180) / Math.PI + 360) % 360, allow = Object.fromEntries(Object.entries(C.roles).filter(([, r]) => r.at[0] || r.at[1]).map(([k, r]) => [k, ang(...r.at)]));
-    await pool(VIEWS.map((v) => async () => {
+    const LONG = ['shares', 'algebra', 'islands', 'claims', 'papers', 'twins', 'lanes', 'corrections', 'join'], late = (v) => (LONG.indexOf(v.id) + 99) % 99;       // the long ones first, so that none is left over at the end
+    await pool(VIEWS.slice().sort((x, y) => late(x) - late(y)).map((v) => async () => {
       const ctx = await b.newContext({ viewport: { width: 1500, height: 950 }, deviceScaleFactor: 1, reducedMotion: 'reduce', offline: true }), log = [], t0 = Date.now();
       const p = await open(ctx, v.page, log), o = (res[v.id] = { page: v.page });
       await p.waitForTimeout(300);
@@ -140,9 +145,19 @@ try {
         return { wide: document.documentElement.scrollWidth - innerWidth, cut: [...document.querySelectorAll('.seg button, .btn')].filter((e) => seen(e) && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1)).map((e) => e.textContent.slice(0, 24)), stage: [...document.querySelectorAll('.pane.stage')].filter(seen).map((e) => Math.round(e.getBoundingClientRect().height)), tab: !tab || (c.left >= a.left - 1 && c.right <= a.right + 1) };
       });
       await small.close();
+      o.took = Date.now() - t0;
     }));
+    if (!only.length || only.includes('home')) { /* the reading path: follow every link as it is written, on a phone, and read what the page then shows */
+      const steps = JSON.parse(fs.readFileSync(path.join(ATLAS, 'tools', 'tour.json'), 'utf8')).steps, got = (res.tour = steps.map(() => null));
+      await pool(steps.map((s, i) => async () => {
+        const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, reducedMotion: 'reduce', hasTouch: true, offline: true }), log = [], p = await open(ctx, `${s.page}?tour=${i + 1}${s.at ? '#' + s.at : ''}`, log);
+        await p.waitForTimeout(400);
+        got[i] = { log, shows: await p.evaluate(s.read), ...(await p.evaluate(() => { const e = document.querySelector('.tour'), g = (q) => { const a = e.querySelector(q); return a ? a.getAttribute('href') : null; }; return e && { title: e.querySelector('.tx b').textContent, text: e.querySelector('.tx').textContent, next: g('.next'), links: [...e.querySelectorAll('a')].map((a) => a.getAttribute('href')), wide: document.documentElement.scrollWidth - innerWidth, high: e.offsetHeight, stage: [...document.querySelectorAll('.pane.stage')].filter((x) => x.getClientRects().length).map((x) => Math.round(x.getBoundingClientRect().height)) }; })) };
+        await ctx.close();
+      }));
+    }
     fs.writeFileSync(out, JSON.stringify(res, null, 1));
-    console.log('probed', Object.keys(res).join(', '));
+    console.log('probed', Object.entries(res).map(([k, o]) => k + (o && o.took ? ` ${(o.took / 1000).toFixed(0)} s` : '')).join(', '));
   }
 } finally {
   await b.close();

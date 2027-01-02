@@ -13,6 +13,7 @@ What the atlas was built from.
 | Field | Shape | Meaning |
 |---|---|---|
 | `primitives` | list, 4 entries | The words of F1 and F2, each with its place |
+| `tour` | list, 10 entries | The reading path: the page, the state and the words of each step, from `tools/tour.json` |
 | `deep_pass_commit` | text | The newest commit that touches the files the atlas reads |
 | `deep_pass_version` | whole number | The newest numbered version of the deep pass at that commit |
 | `deep_pass_subject` | text | The first line of that commit message |
