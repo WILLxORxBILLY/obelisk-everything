@@ -174,3 +174,7 @@ Fifteen of nineteen masks now forbid a uniform period. Uniform bounds for 36789,
 **Report 31** · [Ledger](31/LEDGER.md) · [Conditional channel](31/POSITIVE.md) · [Forced score](31/BOUNDS.md) · [Completion test](31/RELEASE.md) · [Handoff](31/HANDOFF.md)
 
 **Report 32** · [Ledger](32/LEDGER.md) · [Hidden differences](32/BALANCE.md) · [Complex deletion and phase obstruction](32/COMPLEX.md) · [Handoff](32/HANDOFF.md)
+
+## Report 33 · Private displacement
+
+[Study](33/README.md) · [Proof ledger](33/LEDGER.md) · [Handoff](33/HANDOFF.md). At 1/15 twice through six commands, 50 is sharp for pure writes with at most three exceptional destinations and for mixed blind rank at most one with the specified restricted identities. Two full-service readers attain 50 with private growth. Unrestricted 13–50 remains open.

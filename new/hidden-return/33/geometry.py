@@ -23,6 +23,7 @@ def run():
     assert patterns.pop((0,0,0,0))==99 and sorted(patterns.values())==[4]*9
     from sieve import piv
     assert all(len(piv(np.array([q for q in patterns if q!=row])))==4 for row in patterns)
+    assert all(len(piv(np.array([q for q in patterns if q not in pair])))==4 for pair in combinations(patterns,2))
     single=both={0,1}
     for _ in range(5):
         single=single|{turn(a,x)for a in L for x in single}

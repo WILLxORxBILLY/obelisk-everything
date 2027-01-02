@@ -19,6 +19,8 @@ def build():
     return K,V
 def run():
     K,V=build()
+    change=40*K[np.ix_(per[32],per[32])]+5*K
+    assert int((change*change).sum())==(69120*35//32)**2
     # H/43200000 is the initial internal experiment. Z/(5*189*9999) inverts it.
     H=9999*R**2+32
     Z=50000*V-7

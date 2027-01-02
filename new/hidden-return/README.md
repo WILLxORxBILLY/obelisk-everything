@@ -1,6 +1,8 @@
-# Hidden history · Obelisk 01–32
+# Hidden history · Obelisk 01–33
 
-**Latest · [Report 32](32/README.md)** · [PDF](32/Report-32.pdf) · [3D atlas](32/atlas/index.html) · [Fixed mixtures](32/BALANCE.md) · [49-level deletion](32/COMPLEX.md) · [Handoff](32/HANDOFF.md)
+**Latest · [Report 33](33/README.md)** · [PDF](33/Report-33.pdf) · [3D atlas](33/atlas/index.html) · [Three destinations](33/RAYS.md) · [Mixed obstruction](33/LOCAL.md) · [Handoff](33/HANDOFF.md)
+
+**[Report 32](32/README.md)** · [PDF](32/Report-32.pdf) · [3D atlas](32/atlas/index.html) · [Fixed mixtures](32/BALANCE.md) · [49-level deletion](32/COMPLEX.md) · [Handoff](32/HANDOFF.md)
 
 **[Report 31](31/README.md)** · [PDF](31/Report-31.pdf) · [3D atlas](31/atlas/index.html) · [35-level interpolation](31/INTERPOLATE.md) · [Positivity obstruction](31/BOUNDS.md) · [Handoff](31/HANDOFF.md)
 
