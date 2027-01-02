@@ -1,0 +1,39 @@
+# Step 394. Two things made of one: [y, p] and [y, q]. If p and q are silent, they are silent to each other, each is other to the partner of the other one, and [[y, p], q] and [[y, q], p] have one meaning and one sign. With r, which is other to p: [y, p] and [y, r] are other, and each is silent to the partner of the other one.
+model Two {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+case all = [a, b, c, d]
+# y = a, p = b, q = b + c, r = a + b
+q = other(b, c)
+r = other(a, b)
+case ports = [a, b]
+yp = other(a, b)
+yq = other(a, q)
+yr = other(a, r)
+# y is other to p, q and r; p is silent to q and other to r
+read e1 = [compare(a, b), compare(a, q), compare(a, r), compare(b, q), compare(b, r)]
+read f1 = [1, 1, 1, 0, 1]
+prove force(e1, 1, f1, 1)
+prove force(f1, 1, e1, 1)
+# silent partners: [y, p] is silent to [y, q], and other to q; [y, q] is other to p
+read e2 = [compare(yp, yq), compare(yp, q), compare(yq, b)]
+read f2 = [0, 1, 1]
+prove force(e2, 1, f2, 1)
+prove force(f2, 1, e2, 1)
+# partners that are other: [y, p] is other to [y, r], and silent to r; [y, r] is silent to p
+read e3 = [compare(yp, yr), compare(yp, r), compare(yr, b)]
+read f3 = [1, 0, 0]
+prove force(e3, 1, f3, 1)
+prove force(f3, 1, e3, 1)
+# silent partners: [[y, p], q] and [[y, q], p] have one meaning and one sign
+read nil = [0]
+word wy = word("XI")
+word wp = word("ZI")
+word wq = word("ZX")
+m1 = enact(enact(wy, wp), wq)
+m2 = enact(enact(wy, wq), wp)
+read s1 = [enact(enact(m1, m2), "sign")]
+read s0 = [enact(enact(m1, m1), "sign")]
+prove force(nil, 0, s1, 0)
+prove force(nil, 0, s0, 0)
