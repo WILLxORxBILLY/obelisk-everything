@@ -38,14 +38,14 @@ def program(rows):
     return '\n'.join(lines)+'\n',neutral,plane,separator
 
 
-def central(rows, bank):
+def central(rows, bank, word=None):
     """Generate the lifted word on a basis and measure every output comparison."""
     plane = rows + [512,256]
     ports = [f'p{i}' for i in range(10)]
     matrix = [[(row>>i)&1 for i in range(10)] for row in plane]
     source = [f'model Central {{ port [{",".join(ports)}] compare = {matrix} }}']
-    axes = (1,6,7,8,9,14,15)
-    for a in axes:
+    axes = word if word is not None else (1,6,7,8,9,14,15)
+    for a in sorted(set(axes)):
         mask = a | ((1^charge(rows,a))<<8)
         term = 'other(p0,p0)'
         for j in range(9):
@@ -56,7 +56,12 @@ def central(rows, bank):
         term = port
         for a in axes:
             term = f'turn(actor{a},{term})'
-        source += [f'y{i} = {term}', f'z{i} = turn(p8,y{i})']
+        correction = f'turn(p8,y{i})'
+        if word is not None:
+            correction = f'y{i}'
+            for a in word:
+                correction = f'turn(actor{a},{correction})'
+        source += [f'y{i} = {term}', f'z{i} = {correction}']
     for name in 'yz':
         source.append(f'case bank{name} = ['+','.join(name+str(i) for i in range(10))+']')
         for i,port in enumerate(ports):

@@ -3221,3 +3221,73 @@ One Cl2 value satisfying ValidCl2. Use the source definitions of symplectic read
 There exists a valid representative with the same readout and an order from one to six. Its signed power is the identity there and no positive smaller power has identity readout. This says nothing about choosing representatives coherently across different generators.
 
 Depends on [I08](#i08).
+
+## C73
+
+**Core-LXXIII** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/ae67195a26f6d132ceea904b4bb65df4e3d2a3cb/new/joint-acquisition-frontier/core-concordance-v1/CORE-LXXIII-FIXED-MENU-CENTRAL-COST.md) · Fixed menu breadth-first search and neutral budget
+
+Original eight basis actors plus h(6)=6+e, one cost per turn, no e actuator. Compute on the ten-dimensional binary extension.
+
+An odd projected identity is exactly a central return. An odd closed walk of length 2k+1 requires a same-layer edge at depth at most k. Both E and U first have one at depth ten. The minimum is 21. Three neutral lifts suffice and fewer cannot cancel the charge change with odd total parity.
+
+Depends on [C71](#c71), [C72](#c72).
+
+## U15
+
+**fixed-menu-compiler** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/ae67195a26f6d132ceea904b4bb65df4e3d2a3cb/new/joint-acquisition-frontier/core-concordance-v1/CORE-LXXIII-FIXED-MENU-CENTRAL-COST.md) · menu.py, native basis runs and separate 1024-state check
+
+The nine fixed actuators and the unweighted search of C73. Breadth-first enumeration is external. Native inputs are the ten basis vectors.
+
+The search reaches 2448029 and 11211226 matrices through depth ten. Each derived 21-turn word fixes the marked basis and changes f to f+e. A second application restores all ten readings. The JS source independently tests its supplied words on 1024 states per chart.
+
+Depends on [U14](#u14), [C73](#c73).
+
+## E31
+
+**shell-flow** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/32663f86ab83c43da2166d5270f5e6642cc4f00b/framework-20261223/checks/AloneCosts.lean) · AloneCosts.lean, outflow, one_shell, shells and no_end
+
+Oriented flows on a finite link set, disjoint shell cuts with nonzero net charge q and nᵣ crossing links. Compare increasing boxes with nᵣ=4(2r+1).
+
+Conservation and Cauchy–Schwarz charge each shell at least q²/nᵣ in squared flow. Disjoint cuts add. The planar reciprocal series diverges, so there is no size-independent energy bound in this model. This assumes the flow and energy law.
+
+Depends on [E24](#e24), [E28](#e28).
+
+## D09
+
+**fresh-or-shared** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/b4428f3b3e413f973104b08fae4635afe1319f60/new/open-exploration-20261228/finster/matrix30/readout/README.md) · §1, balancing ten labels
+
+A uniform five-bit record plus a discrete independent seed selecting one of at most K pairs of heavy labels, each encoder individually optimal. The W cost is .14 plus eight times the equality indicator.
+
+With fresh independent seeds the minimum excess above .94 is max(0,1/K−1/5)/64. At K=5 uniform disjoint pairs achieve it. Sharing the seed between independent records instead costs 381/400 because conditional collision probabilities survive marginal balancing.
+
+Depends on [D06](#d06), [D08](#d08).
+
+## C74
+
+**Core-LXXIV** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/9ecb622d39c07fa87676744b59cd835257408298/new/joint-acquisition-frontier/core-concordance-v1/CORE-LXXIV-GAUSSIAN-CROSS-RETURN.md) · §1, invariant subspaces and converse
+
+A finite real or complex orthogonal sum of declared parties and a self-adjoint involution T. Remove k before reuse.
+
+The i,j block of the F09 loss through k is Tᵢₖ Tₖⱼ. These products vanish for all distinct triples exactly when each party splits orthogonally into local and partner spaces with invariant local and two-party sums. The off-diagonal ranges are orthogonal and the diagonal action preserves each by T²=I. Total loss can remain positive.
+
+Depends on [F09](#f09).
+
+## U16
+
+**gaussian-cross-return** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/9ecb622d39c07fa87676744b59cd835257408298/new/joint-acquisition-frontier/core-concordance-v1/core74-cross-return.py) · Core LXXIV §§2–3 and tools/cross_return.py using G11 equation (1)
+
+Three two-coordinate parties, Γ the real skew covariance from the reflection I−2J/3 with J all ones, T=iΓ. Adopt the manuscript determinant identity for GM₂.
+
+The sum of squared off-diagonal defects is 64/27, twice Σ. The exact determinant ratio is (125/81)², so GM₂ reaches log(125/81)/2 in this case. Swapping the first two axes instead gives ratio one. Coordinate signed permutation involutions have zero cross-returns. This example does not verify the general entropy inequality.
+
+Depends on [C74](#c74), [G11](#g11).
+
+## E32
+
+**rolled-direction** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/243fae31bc8e599d98b1567976acc31908c74ef1/framework-20261223/closure/PRIMITIVE-CLOSURE-AUDIT.md) · Finster on item 9 and shell count check
+
+Three pairwise anticommuting steps with relations silent to each step, no odd rings. Compare the abelian translation net modulo the vector (2,2,2).
+
+Pairwise parity constraints force relation exponents all even or all odd. Odd total length excludes the latter. The quotient still has six distinct neighbours and no odd closed walk, yet only two free translation directions. The shell energy argument needs its own persistent isolated charge and bounded energy hypotheses.
+
+Depends on [E30](#e30), [E31](#e31).
