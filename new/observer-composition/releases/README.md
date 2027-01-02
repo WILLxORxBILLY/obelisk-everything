@@ -1,3 +1,9 @@
+# Report 50 · The sign of an encounter
+
+[Theorem](../REPORT-50.md) · [Joint register](../compulsion/Frames.md) · [Proof edition](Obelisk-50.pdf) · [Lab](../compulsion/index.html) · [Offline ZIP](obelisk-50-c45a7298.zip) · [Receipt](Receipt-c45a7298.md)
+
+Extract with hidden files and run **bash REPLAY.sh**. See the [ledger](../compulsion/ATLAS.md), [transcript](offline-c45a7298.log) and [print script](Edition-c45a7298.py).
+
 # Report 49 · The comparison is the write
 
 [Theorem](../REPORT-49.md) · [Proof edition](Obelisk-49.pdf) · [Lab](../elementary/index.html) · [Replayed ZIP](obelisk-elementary-fd652921.zip) · [Receipt](Receipt-fd652921.md)
