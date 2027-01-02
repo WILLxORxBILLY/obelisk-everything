@@ -4092,6 +4092,25 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   press: B and C have no weight at all where F is a half turn, and A has a ninth of its most there and none at a third of a turn; from
   memory, the lumps that hold charges in this light sit at such squares (DeGrand and Toussaint, 1980), so the free charges of B and C may
   come from the zero, which the square of a sum of ways has.]
+- *Step 670 (Pusey, `2e4b36693`; rechecked here: `NothingLost.lean` (7 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; no scan), nothing is lost in all and light has no mass, neither put in (item 4 of 662 off).* One table A for things and light
+  together, with a minus across (562), its round R(1 − A) = 1 + A (490), and names free at each place (Lincoln: forced, 582). Round and table
+  can be done in either order, and the round keeps sizes (`same_table`, `size_kept`); so each sum that goes past the table is kept, among
+  them −A A, which is E² for each wave (`all_kept`): "nothing lost" is no law beside the round but says there is one table for all (in 550
+  things and light had a round each, and it had to be asked for). The angle: a link carries the name of one end as seen from the other,
+  which comes with free names, and round a ring the new names fall out but for the one where one starts (`ring`), so only what goes round
+  is a fact (510). The number: how often, forth less back, a charge went over the link (562, 602), the mark of the steps (Pusey's reading).
+  Lincoln's point, in Lean: light on the links has no mass (`no_cost`), since a mass would be a cost of one link by itself, which new names
+  at one end change into anything, so a cost that does not change with names is the same for all, and that is none; so that light goes at
+  the greatest speed is not put in either. What is left of item 4 is that charges step and leave marks, and lumps go round squares, which
+  belongs to which kinds of acts there are (Lincoln's item of the start). On the list now: 1, 2, 3, 6, 7, 8, 9 and 10, and Lincoln's three:
+  which kinds of acts there are, room for what is told for good (A1), the rate at which things are told (runs 103, 104). Put in: one table
+  for things and light; its round as the sum of all its ways (item 1). Not said: why one table and not two (by the core there is one
+  "other" for all, Pusey's reading); the same for the pull of 518 and 522, where what links count changes. Known, from memory: from quantum
+  mechanics and the theory of light. [Checked here by hand: R = (1 + A)(1 − A)⁻¹, a function of A, so it commutes with A; with Aᵀ = −A,
+  Rᵀ = (1 + A)⁻¹(1 − A), so RᵀR = 1, 1 + A being a unit whenever 1 − A is (the same determinant, by the transpose); RᵀSR = S for each S that
+  commutes with A; a cost with cost(g u) = cost(u) for every g is cost(1), taking g = u and u = 1; and the ring's names fall out by
+  telescoping.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
