@@ -866,7 +866,13 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   the mean over all branches. So the fork has three ways: make all with one geometry (ruled out); make all with each branch
   pulling only where it is (not ruled out; needs the news of a pull to keep to its branch, which step 374's "on its own
   link" or the own-past reader might give); or pick one, a name or a coin, with the coin's weights equal within orbits and,
-  by 390, the weights that pull. Which of the last two holds is open.
+  by 390, the weights that pull. Which of the last two holds is open. *Pusey has since corrected step 390 itself:* the rule
+  in general is for parts t(u, v) that add up to one for each u: weight × way stays for every exchange exactly when
+  p(u) t(u, v) = p(v) t(v, u), what v makes of u weighing as much as what u makes of v (`Shared.alike_both_ways`,
+  `both_stay`); "s(v) = p(v) over the sum" is the case where the part hangs on the actor alone. Without exchange any parts
+  will do (`Shared.no_exchange`, Lincoln's rule B, credited). So shares are consistent with acts that push, and "a made thing
+  keeps its maker's way" need not be supplied; supplied in its place: one gets what the other gives (steps 230 to 262), and
+  a thing also meets itself. Open between shares and weight on lines: the cloud.
 - *Open:* why four directions (run 89 squeezed it for a start of links; run 90 shows our start is not one, so four is the
   least number in which lengths tell something of their own, not forced; step 378: 10 = 10 marks four and does not force
   it); what a mass is (step 374, landed); the strength, as above; what makes the first pair silent (Ellis, next).
