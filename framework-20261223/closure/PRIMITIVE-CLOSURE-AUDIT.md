@@ -2107,6 +2107,25 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   are one axis; Finster's question, what tells time from the way that was read, is now under "not shown". On Pusey's border lead,
   Ellis: n sharers through f need n points inside and n outside the region, so three sides need six points, a row of five links and f,
   which is E6 and "two for each who shares".
+- *Finster: time is what stays sure through an act (`Stays.lean`, not pushed; all 15 lines × 15 acts in the two-cell place).* An act
+  silent to J that touches the record leaves exactly one of h, r, g = h + r + J alone (`leaves_one`, 180 of 180); once the act is given
+  this is no name (said in comparing only; every shuffle keeping the line and the act keeps it); beside the one left alone and J the
+  three space words are exactly x (sure before), u (the act) and x + u (sure after) (`before_act_after`): "time is what stays sure
+  through an act; space is before, act and after", which answers the one_ray objection. Lincoln's "a fact held by the record
+  afterwards" is too strong inside the place, since nobody is sure of before and after together (`not_both`). Finster's line: "A
+  record alone makes no time. A record and an act on it make one." Open: why one time lasts (only 4 of the 12 acts touching the new
+  line keep the same w); no arrow; still put in: "other" has a size, real amounts, 2|across| > |inside|, the determinant.
+- *Step 482 (Pusey, staged with 478, not pushed):* corrects the border lead (it holds only for nets without odd rings; 819 was a slip
+  for 810); f leaves all ring signs alone just where it touches a border (`Region.crossings`); in a net without odd rings a region of
+  one chess colour keeps the round a turn for every size (`same_colour`; 42 of 42, records in 8 of 8), so there are nets of squares
+  without end that move by turns, with ring signs facts and a record; limit: one such thing per net (with two, 0 of 28).
+- *"Force the shared space" (Billy, in the Ellis session; run 100 under way, not a result).* Ellis's lead: two cells can be sure of all
+  three relations of their ways, and a third then gets nothing, so full sharing is for two only, while one way can be shared by any
+  number [checked here by hand: B(x + x′, y + y′) = 0, B(x′ + x″, y + y′) = 1]; so time can be copied and space cannot; each cell's
+  space is held once by the rest of the world (Mach's thought); sure relations never speak against one common naming; "near" may be
+  who holds your ways. Already in the files: `related/ELLIS-frame.md` §7 (monogamy, Coffman, Kundu and Wootters 2000; joining space by
+  shared states, Baytaş, Bianchi and Yokomizo 2018, Van Raamsdonk 2010) and `related/MALDACENA.md` (no copying as quantum secret
+  sharing, the same object; Ryu–Takayanagi monogamy broken by 162 of 2,295 records); nothing on Mach.
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
