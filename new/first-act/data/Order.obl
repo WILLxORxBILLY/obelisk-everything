@@ -1,0 +1,7 @@
+model Order { case 12 }
+read k = [2,3,3,4,4,4,4,4,4,4,4,4]
+read kept = [0,0,0,1,0,1,0,0,1,0,0,0]
+prove force(k,2,kept,0)
+prove force(k,3,kept,0)
+refute force(k,4,kept,0)
+refute force(k,4,kept,1)

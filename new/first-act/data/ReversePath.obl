@@ -1,0 +1,71 @@
+model Source { port [p0,p1,p2,p3,p4,p5,p6,p7]
+compare = [22,41,73,134,97,146,148,104] }
+read zero = [0,0,0,0]
+case outt0 = [turn(other(other(other(p1,p2),p3),p5),other(p1,p2)),turn(other(other(other(p1,p2),p3),p5),other(p3,p5)),turn(other(other(other(p1,p2),p3),p5),other(other(other(other(other(p0,p1),p3),p4),p5),p6)),turn(other(other(other(p1,p2),p3),p5),other(other(other(other(p1,p2),p4),p5),p7))]
+read woutt0_0 = [0,0,0,1]
+read woutt0_1 = [0,0,1,1]
+read woutt0_2 = [1,0,0,1]
+read woutt0_3 = [0,0,1,1]
+read woutt0_4 = [1,0,0,0]
+read woutt0_5 = [0,1,1,0]
+read woutt0_6 = [0,1,0,0]
+read woutt0_7 = [0,0,1,1]
+case outp0 = [produce(other(other(other(p1,p2),p3),p5),other(p1,p2)),produce(other(other(other(p1,p2),p3),p5),other(p3,p5)),produce(other(other(other(p1,p2),p3),p5),other(other(other(other(other(p0,p1),p3),p4),p5),p6)),produce(other(other(other(p1,p2),p3),p5),other(other(other(other(p1,p2),p4),p5),p7))]
+read woutp0_0 = [0,0,0,1]
+read woutp0_1 = [0,0,1,1]
+read woutp0_2 = [1,0,0,1]
+read woutp0_3 = [0,0,1,1]
+read woutp0_4 = [1,0,0,0]
+read woutp0_5 = [0,1,1,0]
+read woutp0_6 = [0,1,0,0]
+read woutp0_7 = [0,0,1,1]
+case outt1 = [turn(other(other(other(other(p0,p1),p5),p6),p7),other(p3,p5)),turn(other(other(other(other(p0,p1),p5),p6),p7),other(p1,p2)),turn(other(other(other(other(p0,p1),p5),p6),p7),other(other(other(p0,p2),p4),p6)),turn(other(other(other(other(p0,p1),p5),p6),p7),other(other(p3,p4),p7))]
+read woutt1_0 = [0,0,1,0]
+read woutt1_1 = [0,0,1,1]
+read woutt1_2 = [1,0,0,1]
+read woutt1_3 = [0,0,1,1]
+read woutt1_4 = [1,0,1,1]
+read woutt1_5 = [0,1,1,0]
+read woutt1_6 = [0,1,1,1]
+read woutt1_7 = [0,0,1,1]
+case outp1 = [produce(other(other(other(other(p0,p1),p5),p6),p7),other(p3,p5)),produce(other(other(other(other(p0,p1),p5),p6),p7),other(p1,p2)),produce(other(other(other(other(p0,p1),p5),p6),p7),other(other(other(p0,p2),p4),p6)),produce(other(other(other(other(p0,p1),p5),p6),p7),other(other(p3,p4),p7))]
+read woutp1_0 = [0,0,1,0]
+read woutp1_1 = [0,0,1,1]
+read woutp1_2 = [0,0,0,1]
+read woutp1_3 = [0,0,1,1]
+read woutp1_4 = [0,0,1,1]
+read woutp1_5 = [0,0,1,0]
+read woutp1_6 = [0,0,1,1]
+read woutp1_7 = [0,0,1,1]
+prove force(zero,0,other(woutt0_0,compare(p0,outt0)),0)
+prove force(zero,0,other(woutt0_1,compare(p1,outt0)),0)
+prove force(zero,0,other(woutt0_2,compare(p2,outt0)),0)
+prove force(zero,0,other(woutt0_3,compare(p3,outt0)),0)
+prove force(zero,0,other(woutt0_4,compare(p4,outt0)),0)
+prove force(zero,0,other(woutt0_5,compare(p5,outt0)),0)
+prove force(zero,0,other(woutt0_6,compare(p6,outt0)),0)
+prove force(zero,0,other(woutt0_7,compare(p7,outt0)),0)
+prove force(zero,0,other(woutp0_0,compare(p0,outp0)),0)
+prove force(zero,0,other(woutp0_1,compare(p1,outp0)),0)
+prove force(zero,0,other(woutp0_2,compare(p2,outp0)),0)
+prove force(zero,0,other(woutp0_3,compare(p3,outp0)),0)
+prove force(zero,0,other(woutp0_4,compare(p4,outp0)),0)
+prove force(zero,0,other(woutp0_5,compare(p5,outp0)),0)
+prove force(zero,0,other(woutp0_6,compare(p6,outp0)),0)
+prove force(zero,0,other(woutp0_7,compare(p7,outp0)),0)
+prove force(zero,0,other(woutt1_0,compare(p0,outt1)),0)
+prove force(zero,0,other(woutt1_1,compare(p1,outt1)),0)
+prove force(zero,0,other(woutt1_2,compare(p2,outt1)),0)
+prove force(zero,0,other(woutt1_3,compare(p3,outt1)),0)
+prove force(zero,0,other(woutt1_4,compare(p4,outt1)),0)
+prove force(zero,0,other(woutt1_5,compare(p5,outt1)),0)
+prove force(zero,0,other(woutt1_6,compare(p6,outt1)),0)
+prove force(zero,0,other(woutt1_7,compare(p7,outt1)),0)
+prove force(zero,0,other(woutp1_0,compare(p0,outp1)),0)
+prove force(zero,0,other(woutp1_1,compare(p1,outp1)),0)
+prove force(zero,0,other(woutp1_2,compare(p2,outp1)),0)
+prove force(zero,0,other(woutp1_3,compare(p3,outp1)),0)
+prove force(zero,0,other(woutp1_4,compare(p4,outp1)),0)
+prove force(zero,0,other(woutp1_5,compare(p5,outp1)),0)
+prove force(zero,0,other(woutp1_6,compare(p6,outp1)),0)
+prove force(zero,0,other(woutp1_7,compare(p7,outp1)),0)

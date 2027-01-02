@@ -1,0 +1,14 @@
+model Bare { port [a,b] compare = [2,1] }
+line pair = line(a,b)
+case first = [a,a]
+case second = [b,b]
+case result = [produce(a,b),turn(a,b)]
+read static = compare(a,second)
+read fired = [0,1]
+refute force(fired,0,static,1)
+prove force(static,1,fired,1)
+prove force(static,1,fired,0)
+prove force(static,0,fired,1)
+prove covers([static],fired)
+refute force(static,1,compare(a,result),1)
+refute force(static,1,compare(b,result),1)

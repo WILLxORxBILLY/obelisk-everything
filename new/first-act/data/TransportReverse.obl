@@ -1,0 +1,96 @@
+model Transport { case 1 }
+word g0 = word("XIIII")
+word g1 = word("YIIII")
+word g2 = word("ZXIII")
+word g3 = word("ZYIII")
+word g4 = word("ZZXII")
+word g5 = word("ZZYII")
+word g6 = word("ZZZXI")
+word g7 = word("ZZZYI")
+word g8 = word("ZZZZX")
+word g9 = word("ZZZZY")
+word w6 = enact(enact(enact(g1,g2),g3),g9)
+word w40 = enact(enact(enact(enact(enact(enact(enact(g0,g1),g2),g4),g6),g7),g8),g9)
+read s0 = [enact(enact(enact(w6,w40),enact(enact(w6,w40),"inv")),"sign")]
+read s1 = [enact(enact(enact(w40,w6),enact(enact(w6,w40),"inv")),"sign")]
+word w105 = enact(enact(enact(g0,g1),g8),g9)
+read s2 = [enact(enact(enact(enact(w6,w40),w105),enact(enact(enact(w6,w40),w105),"inv")),"sign")]
+read s3 = [enact(enact(enact(enact(w40,w6),w105),enact(enact(enact(w6,w40),w105),"inv")),"sign")]
+word w90 = enact(enact(enact(g2,g4),g5),g7)
+read s4 = [enact(enact(enact(enact(w6,w40),w90),enact(enact(enact(w6,w40),w90),"inv")),"sign")]
+read s5 = [enact(enact(enact(enact(w6,w90),w40),enact(enact(enact(w6,w40),w90),"inv")),"sign")]
+read s6 = [enact(enact(enact(enact(w40,w6),w90),enact(enact(enact(w6,w40),w90),"inv")),"sign")]
+read s7 = [enact(enact(enact(enact(w40,w90),w6),enact(enact(enact(w6,w40),w90),"inv")),"sign")]
+read s8 = [enact(enact(enact(enact(w90,w6),w40),enact(enact(enact(w6,w40),w90),"inv")),"sign")]
+read s9 = [enact(enact(enact(enact(w90,w40),w6),enact(enact(enact(w6,w40),w90),"inv")),"sign")]
+read s10 = [enact(enact(enact(enact(enact(w6,w40),w40),w40),enact(enact(enact(enact(w6,w40),w40),w40),"inv")),"sign")]
+read s11 = [enact(enact(enact(enact(enact(w6,w40),w105),w105),enact(enact(enact(enact(w6,w40),w105),w105),"inv")),"sign")]
+read s12 = [enact(enact(enact(enact(enact(w40,w6),w105),w105),enact(enact(enact(enact(w6,w40),w105),w105),"inv")),"sign")]
+word w72 = enact(enact(enact(g0,g2),g4),g8)
+read s13 = [enact(enact(enact(enact(enact(w6,w40),w72),w72),enact(enact(enact(enact(w6,w40),w72),w72),"inv")),"sign")]
+read s14 = [enact(enact(enact(enact(enact(w6,w40),w90),w90),enact(enact(enact(enact(w6,w40),w90),w90),"inv")),"sign")]
+read s15 = [enact(enact(enact(enact(enact(w40,w6),w90),w90),enact(enact(enact(enact(w6,w40),w90),w90),"inv")),"sign")]
+word w151 = enact(enact(enact(g0,g1),g2),g7)
+read s16 = [enact(enact(enact(enact(enact(w6,w40),w105),w151),enact(enact(enact(enact(w6,w40),w105),w151),"inv")),"sign")]
+read s17 = [enact(enact(enact(enact(enact(w6,w40),w151),w105),enact(enact(enact(enact(w6,w40),w105),w151),"inv")),"sign")]
+read s18 = [enact(enact(enact(enact(enact(w40,w6),w105),w151),enact(enact(enact(enact(w6,w40),w105),w151),"inv")),"sign")]
+read s19 = [enact(enact(enact(enact(enact(w40,w6),w151),w105),enact(enact(enact(enact(w6,w40),w105),w151),"inv")),"sign")]
+word w182 = enact(enact(enact(g0,g4),g7),g9)
+read s20 = [enact(enact(enact(enact(enact(w6,w40),w72),w182),enact(enact(enact(enact(w6,w40),w72),w182),"inv")),"sign")]
+read s21 = [enact(enact(enact(enact(enact(w6,w40),w182),w72),enact(enact(enact(enact(w6,w40),w72),w182),"inv")),"sign")]
+read s22 = [enact(enact(enact(enact(enact(w6,w72),w40),w182),enact(enact(enact(enact(w6,w40),w72),w182),"inv")),"sign")]
+read s23 = [enact(enact(enact(enact(enact(w6,w72),w182),w40),enact(enact(enact(enact(w6,w40),w72),w182),"inv")),"sign")]
+read s24 = [enact(enact(enact(enact(enact(w6,w182),w40),w72),enact(enact(enact(enact(w6,w40),w72),w182),"inv")),"sign")]
+read s25 = [enact(enact(enact(enact(enact(w6,w182),w72),w40),enact(enact(enact(enact(w6,w40),w72),w182),"inv")),"sign")]
+read s26 = [enact(enact(enact(enact(enact(w6,w40),w90),w151),enact(enact(enact(enact(w6,w40),w90),w151),"inv")),"sign")]
+read s27 = [enact(enact(enact(enact(enact(w6,w90),w40),w151),enact(enact(enact(enact(w6,w40),w90),w151),"inv")),"sign")]
+read s28 = [enact(enact(enact(enact(enact(w40,w6),w90),w151),enact(enact(enact(enact(w6,w40),w90),w151),"inv")),"sign")]
+read s29 = [enact(enact(enact(enact(enact(w40,w90),w6),w151),enact(enact(enact(enact(w6,w40),w90),w151),"inv")),"sign")]
+read s30 = [enact(enact(enact(enact(enact(w90,w6),w40),w151),enact(enact(enact(enact(w6,w40),w90),w151),"inv")),"sign")]
+read s31 = [enact(enact(enact(enact(enact(w90,w40),w6),w151),enact(enact(enact(enact(w6,w40),w90),w151),"inv")),"sign")]
+word w123 = enact(enact(enact(g1,g5),g7),g9)
+read s32 = [enact(enact(enact(enact(enact(w6,w40),w123),w182),enact(enact(enact(enact(w6,w40),w123),w182),"inv")),"sign")]
+read s33 = [enact(enact(enact(enact(enact(w40,w6),w182),w123),enact(enact(enact(enact(w6,w40),w123),w182),"inv")),"sign")]
+word w164 = enact(enact(enact(g4,g5),g8),g9)
+read s34 = [enact(enact(enact(enact(enact(w6,w40),w90),w164),enact(enact(enact(enact(w6,w40),w90),w164),"inv")),"sign")]
+read s35 = [enact(enact(enact(enact(enact(w6,w40),w164),w90),enact(enact(enact(enact(w6,w40),w90),w164),"inv")),"sign")]
+read s36 = [enact(enact(enact(enact(enact(w40,w6),w90),w164),enact(enact(enact(enact(w6,w40),w90),w164),"inv")),"sign")]
+read s37 = [enact(enact(enact(enact(enact(w40,w6),w164),w90),enact(enact(enact(enact(w6,w40),w90),w164),"inv")),"sign")]
+prove force([0],0,s0,1)
+refute force([0],0,s1,1)
+prove force([0],0,s2,1)
+refute force([0],0,s3,1)
+prove force([0],0,s4,1)
+refute force([0],0,s5,1)
+refute force([0],0,s6,1)
+prove force([0],0,s7,1)
+prove force([0],0,s8,1)
+refute force([0],0,s9,1)
+prove force([0],0,s10,1)
+prove force([0],0,s11,1)
+refute force([0],0,s12,1)
+prove force([0],0,s13,1)
+prove force([0],0,s14,1)
+refute force([0],0,s15,1)
+prove force([0],0,s16,1)
+prove force([0],0,s17,1)
+refute force([0],0,s18,1)
+refute force([0],0,s19,1)
+prove force([0],0,s20,1)
+prove force([0],0,s21,1)
+prove force([0],0,s22,1)
+prove force([0],0,s23,1)
+prove force([0],0,s24,1)
+prove force([0],0,s25,1)
+prove force([0],0,s26,1)
+refute force([0],0,s27,1)
+refute force([0],0,s28,1)
+prove force([0],0,s29,1)
+prove force([0],0,s30,1)
+refute force([0],0,s31,1)
+prove force([0],0,s32,1)
+refute force([0],0,s33,1)
+prove force([0],0,s34,1)
+prove force([0],0,s35,1)
+refute force([0],0,s36,1)
+refute force([0],0,s37,1)
