@@ -2,6 +2,8 @@
 
 ## Passive g=0 update
 
+* **Mixed sizes.** [TRIPLE](passive/TRIPLE.md) closes the order n rank for 3p by the paired wall comparison and two neighbors. It also proves η₁=0 at 3p^a for all a≥1, p prime ≥5. The order n+1 question persists.
+
 * **Persistent loss.** [LAYERS](passive/LAYERS.md) proves that the normalized fast deficiency is nondecreasing under prime-power extension. Its center map commutes with restriction. At 3³, 5², 7² and 11² the unit test fails and stays failed at every higher exponent. Work on higher digits for the actual line.
 
 * **Composite obstruction.** Read [TRANSFER](passive/TRANSFER.md), [SQUARE](passive/SQUARE.md) and [CARRY](passive/CARRY.md). At odd n the actual condition is full row rank of the η by η+1 residual. The binary fast codimension η may be positive even on a full rational staircase. Keep the center mate term in (2) of TRANSFER. At n=25 the high test loses one, and the carries recover every required rational pivot. At n=39 the high test loses two. Multiples of four still require the boundary moments of MIRROR or the direct path procedure. [DYADIC](passive/DYADIC.md) gives the exact binary fast increments on powers of two. The native three-bit tariff is for supplied comparisons modulo 512 only.

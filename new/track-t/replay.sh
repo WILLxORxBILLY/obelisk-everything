@@ -27,6 +27,7 @@ python3 passive/prefix.py "$@"
 python3 passive/tower.py
 python3 passive/transfer.py "$@"
 python3 passive/layers.py
+python3 passive/triple.py
 python3 passive/dyadic.py
 python3 passive/carry.py "$@"
 python3 passive/lastbits.py "$@"

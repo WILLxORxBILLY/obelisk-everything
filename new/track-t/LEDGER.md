@@ -71,3 +71,7 @@ On the existing host, [REPAIR](passive/REPAIR.md) works out the leading wall cor
 ## Prime-power restriction
 
 [LAYERS](passive/LAYERS.md) derives the center map from the paired terms of TRANSFER and proves restriction by a geometric sum on odd roots. [layers.py](passive/layers.py) compares both expressions on basis polynomials, including shared roots. The infinite persistence statement is about a sufficient binary test. Rational observability and the physical calibration contract are unchanged.
+
+## Three times a prime
+
+[TRIPLE](passive/TRIPLE.md) uses the normalized slow test of PRIMES, the direct wall comparison in REPAIR, the folded polynomial tests of TRANSFER and the injectivity of PREFIX §2. [triple.py](passive/triple.py) checks all 16 local residue classes and compares the compressed formulas with the unreduced ones separately. The proof for η₁ at 3p^a is independent of the finite jet calculation. At the new fetch the joint head was db41bf2f and the pinned v6 data and historical language files were unchanged.

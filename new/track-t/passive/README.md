@@ -8,6 +8,8 @@
 
 ## Composite theorem guide
 
+* [TRIPLE](TRIPLE.md) proves maximal growth through n at every n=3p, p prime ≥5. For n=3p^a, a≥1, saturation occurs by n+3.
+
 * [LAYERS](LAYERS.md) proves that η cannot decrease on any odd prime-power tower. A fixed-point failure at one level rules out the unit test forever above it.
 
 * [TRANSFER](TRANSFER.md) computes the exact fast lattice codimension η through n−1 by a polynomial map on D bits, with [a smaller prime-square formula](SQUARE.md). A zero answer proves the whole staircase. This includes 13², 31² and 37².
@@ -114,6 +116,7 @@ python3 passive/prefix.py
 python3 passive/tower.py
 python3 passive/transfer.py
 python3 passive/layers.py
+python3 passive/triple.py
 python3 passive/dyadic.py
 python3 passive/carry.py
 python3 passive/lastbits.py
