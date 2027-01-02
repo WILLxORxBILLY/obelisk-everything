@@ -32,15 +32,15 @@ $$
 $$
 Indeed decompose into joint spectral projections $P_s$ indexed by the four binary characters. Then
 $$
- \sum_j{\rm Tr}(\bar D_j D_j)
-   =4\sum_s {\rm Tr}(\bar P_s P_s)-16\ge-16.
+ \sum_j\operatorname{Tr}(\bar D_j D_j)
+   =4\sum_s \operatorname{Tr}(\bar P_s P_s)-16\ge-16.
 $$
-Use $\|\Re D_j\|_F^2=(16+{\rm Tr}(\bar D_j D_j))/2$. This estimate includes zero spectral projections.
+Use $\|\Re D_j\|_F^2=(16+\operatorname{Tr}(\bar D_j D_j))/2$. This estimate includes zero spectral projections.
 
 The actual 4,320 rays obey the second moment identity
 $$
  E_x (x^t H x)^2 =
- \frac{({\rm Tr}H)^2+2\|H\|_F^2}{16\cdot18}
+ \frac{(\operatorname{Tr}H)^2+2\|H\|_F^2}{16\cdot18}
 $$
 for real symmetric $H$. This follows directly by expanding in the signed symmetric words. Their line coefficients have second moments 1 on the identity, $1/9$ on each of the other 135 and zero cross terms, by [integer enumeration](orbit.py). Therefore one of the three logical Pauli tests on some admissible two-write history has expectation of magnitude at least $\sqrt{1/27}$. Indeed the sum of the three squared means averaged over the first inputs is at least $1/9$.
 
