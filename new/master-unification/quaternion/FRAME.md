@@ -22,6 +22,10 @@ Classify the possibilities. On an isotropic space for B, q is linear and dim W�
 
     |G·s| ≥ 2^(8−dim W) ≥ 8.
 
+**Exact stabilizer criterion.** For the untwisted scalar class, the quaternion-plane obstruction is also sufficient to decide any proposed orbit. If B vanishes on W, H is abelian and the character argument in §2 trivializes the restriction. In the other allowed case q on W is xy with the singular radical ignored. The cubic is equivalent to x²y/2 by §2. The central extension makes xy a binary coboundary on H, so this restriction vanishes as well.
+
+For completeness, on a transitive set choose a base point o and paths t_s taking o to s. The action groupoid retracts to H by sending the arrow g at s to t_(g·s)⁻¹ g t_s. Adjacent arrows compose by cancellation. The inclusion followed by this retraction is identity on H, while the paths t_s give a natural isomorphism from the retracted diagram back to the original groupoid. Thus restriction gives an isomorphism on scalar cohomology. Explicitly the chain homotopy on an n-arrow string inserts the path at each of its n+1 vertices in turn with alternating signs, using retracted arrows before the insertion and original arrows after. In its boundary the two end faces give the original and retracted strings. Interior faces at a path cancel by naturality, and the other faces cancel against the homotopy on the boundary. Thus a trivialization on H extends after a cochain correction. Equation (1) is precisely the scalar coboundary in this composition order. This gives necessity and sufficiency per orbit, allowing independent calibration, without imposing compatibility of counterterms between charts.
+
 For an explicit matching frame use the hyperbolic pairs (6,33),(9,18),(105,106),(151,255). Write X and Y for the four comparisons with second and first entries respectively. The native table gives q=Σ XᵢYᵢ. Use the half of
 
     T(g,h,k) = Σ Xᵢ(g) Xᵢ(h) Yᵢ(k).

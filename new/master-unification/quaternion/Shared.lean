@@ -89,3 +89,41 @@ theorem oddPair : pairing (fun a b c => Int.ofNat (a%2 * (b%2) * (c/2%2))) = -3 
 #print axioms cycleBoundary
 #print axioms oddPair
 end IV
+
+namespace IV
+-- At two distinct input axes the forward numerator is +1. The adjoint
+-- can be positive on at most one nonidentity axis (the product).
+theorem noDistinctFour {G : Type} [DecidableEq G] (a b p : G) (diff : a ≠ b)
+    (u v : G → Int) (ua : u a = 1) (ub : u b = 1)
+    (negative : ∀ x, u x = 1 → x ≠ p → v x ≤ 0) : u ≠ v := by
+  intro eq
+  have only : ∀ x, u x = 1 → x = p := by
+    intro x hx
+    by_cases hxp : x = p
+    · exact hxp
+    have ne := hxp
+    have h := negative x hx ne
+    rw [←eq,hx] at h
+    omega
+  exact diff ((only _ ua).trans (only _ ub).symm)
+
+-- If both pairs are repeated axes, one numerator is +2 on its
+-- axis and the other is 0 or -2 there.
+theorem noRepeatedFour (u v : Int) (a : u = 2) (b : v = 0 ∨ v = -2) : u ≠ v := by
+  omega
+
+-- Apply this at each point of the entire controller, data and frame space.
+theorem sixReturn {X : Type} (a b c : X → X)
+    (square : ∀ x, c (c (b (b (a (a x))))) = x)
+    (onto : ∀ y, ∃ x, a x = y) :
+    let undo := fun x => c (c (b (b (a x))))
+    (∀ x, undo (a x) = x) ∧ (∀ x, a (undo x) = x) := by
+  dsimp
+  refine ⟨square, ?_⟩
+  intro x
+  obtain ⟨y,rfl⟩ := onto x
+  rw [square]
+#print axioms noDistinctFour
+#print axioms noRepeatedFour
+#print axioms sixReturn
+end IV

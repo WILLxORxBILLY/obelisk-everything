@@ -1,5 +1,11 @@
 # Obelisk master unification
 
+**[IV · The moving quaternionic reference](quaternion/README.md)** · [Offline atlas](quaternion/atlas.html) · [Five plates](quaternion/plates.pdf) · [318 statements and 390 links](quaternion/graph.json) · [54 branch pins](quaternion/closing/refs.tsv) · [Replay](quaternion/logs/replay.log)
+
+* [Thirty forward pulses](quaternion/FORWARD.md) attain five independently returning settings for all 100 hidden directions. The [panel frontier](quaternion/tomography/TOMOGRAPHY.md) separates the forward, depth and setup costs.
+* [The global anomaly](quaternion/FRAME.md) gives a gap between 256 and 512. The [sharp marked port](quaternion/peers/PEERS.md) forces the upper endpoint. [Signed execution](quaternion/MACHINE.md) extends 304 cases to 480 and rules out a common involutive tag scheme.
+* [Complementary fusion](quaternion/fusion/FUSION.md), [seven orientations and remaining spin obligations](quaternion/OBLIGATIONS.md), [hidden contexts](quaternion/closing/README.md) and [handoff](quaternion/README.md#cross-session-handoff).
+
 **[III · The borrowed bit](recorder/README.md)** · [Four plates](recorder/plates.pdf) · [Offline atlas](recorder/atlas.html) · [241 statements and 294 links](recorder/graph.json) · [Branch cutoff](recorder/refs-out.tsv) · [Replay](recorder/logs/replay.log)
 
 * [The native switch](recorder/SWITCH.md) and [two-resident feedback](recorder/MACHINE.md) construct a joint controlled turn with reversible contact evidence. A permanent hit log destroys a required signed edge.

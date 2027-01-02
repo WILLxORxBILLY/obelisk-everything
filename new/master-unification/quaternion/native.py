@@ -212,3 +212,52 @@ engine['direct']('Transport',[(tuple(start9[:,2]),signed(1)*2),
     (tuple(start9[:,2]),shift(1,0)),(tuple(start9[:,1]),readers[3])])
 put('prices.json',dict(moves=log,translations=sh))
 put('receipts.json',run.__globals__['ledger'])
+# Reversal. Ask whether the required order of the two helpers can be
+# recovered from a hit, the target, and the unsigned product alone.
+# One native orientation bit makes it possible. Use both orders for each target.
+pairs=[]
+for a in G:
+    candidates=[(log[b]+log[T[a,b]],b,T[a,b]) for b in G if B(a,b) and b not in [1,7] and T[a,b] not in [1,7]]
+    _,b0,c0=min(candidates)
+    pairs.extend([(a,b0,c0),(a,c0,b0)])
+def fold(op,terms):
+    if len(terms)==1:return terms[0]
+    k=len(terms)//2
+    return op+'('+fold(op,terms[:k])+','+fold(op,terms[k:])+')'
+def bitcol(role,i):
+    return fold('other',['compare(p%d,%s)'%(a,role) for a in axes if a&engine['dual'][i]])
+source=book+['case '+r+' = '+names('p%d'%w[i] for w in pairs) for i,r in enumerate(['goal','early','late'])]
+source+=['read hit = compare(p1,goal)']
+for j,r in enumerate(['early','late','goal']):
+    for i in range(8):source+=['read o%dq%d = '%(j,i)+bitcol(r,i)]
+def order(u,w):
+    return fold('other',['change(o%dq%d,o%dq%d)'%(u,i,w,j) for i in range(8) for j in range(i+1) if i==j or rows[i]>>j&1])
+source+=['read orient = '+order(1,0),'read swap = '+order(0,1),'read hot = other(orient,swap)',
+         'refute covers('+names('o2q%d'%i for i in range(8))+',orient)',
+         'prove force(hot,1,orient,"free")','prove force(hot,1,other(orient,swap),1)',
+         'prove force(hot,0,orient,"infeasible")','prove derive([hot,swap],orient)']
+for i in range(8):
+    source+=['prove force(hot,1,other(o2q%d,other(o0q%d,o1q%d)),0)'%(i,i,i)]
+vv=run('Forward',source,True)
+assert vv['orient']==[eta(c,b) for a,b,c in pairs]
+undo={a:[a,b,b,c,c] for (a,b,c),orientation in zip(pairs,vv['orient']) if orientation}
+assert len(undo)==120
+print('IV native positive inverse choices',len(undo),'first',undo[1])
+put('undo.json',undo)
+put('receipts.json',run.__globals__['ledger'])
+from forward import balanced
+trials=[]
+for w in balanced:
+    script=w[3:]+w[:3]
+    assert not set(script)&{1,7}
+    for x in G:
+        ops=engine['fix'](0,script)
+        assert play((x,),ops)==(x,)
+        trials.append(((x,),ops))
+    # All intermediate permutations have already been verified on the entire signed bank.
+    z=start9.copy()
+    for a in script:seq(z,signed(a))
+    assert np.array_equal(z,start9)
+engine['direct']('Clean',trials)
+print('IV balanced loops',len(trials),'grade returns and',len(balanced)*512,'compiled signed frame returns')
+put('receipts.json',run.__globals__['ledger'])

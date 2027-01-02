@@ -7,18 +7,18 @@ g++ (Debian 14.2.0-19) 14.2.0
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 git version 2.56.1
 + cd ../routed
++ python3 discover.py /workspace/scratch/n-build /tmp/tmp.SSn8QrgsU0/production
 + diff logs/discovery.log -
-+ python3 discover.py /workspace/scratch/n-build /tmp/tmp.z8PR03PIcz/production
-+ cmp generated/Panel.obl /tmp/tmp.z8PR03PIcz/production/Panel.obl
-+ cmp generated/lift.json /tmp/tmp.z8PR03PIcz/production/lift.json
++ cmp generated/Panel.obl /tmp/tmp.SSn8QrgsU0/production/Panel.obl
++ cmp generated/lift.json /tmp/tmp.SSn8QrgsU0/production/lift.json
 + lean -DwarningAsError=true Proof.lean
 + diff logs/lean.log -
-+ python3 build.py /workspace/scratch/n-build/obelisk-lang /tmp/tmp.z8PR03PIcz/rebuilt
++ python3 build.py /workspace/scratch/n-build/obelisk-lang /tmp/tmp.SSn8QrgsU0/rebuilt
 + diff logs/build.log -
-+ diff -r data /tmp/tmp.z8PR03PIcz/rebuilt
-+ python3 code.py /workspace/scratch/n-build/obelisk-lang /tmp/tmp.z8PR03PIcz/protected
++ diff -r data /tmp/tmp.SSn8QrgsU0/rebuilt
 + diff logs/code.log -
-+ diff -r protected /tmp/tmp.z8PR03PIcz/protected
++ python3 code.py /workspace/scratch/n-build/obelisk-lang /tmp/tmp.SSn8QrgsU0/protected
++ diff -r protected /tmp/tmp.SSn8QrgsU0/protected
 + cd history
 + lean -DwarningAsError=true Audit.lean
 + diff lean.log -
@@ -31,57 +31,76 @@ git version 2.56.1
 + python3 check.py
 + diff check.log -
 + cd late
-+ diff check.log -
 + python3 check.py
++ diff check.log -
 + set +x
 PASS Master III • production, search, feedback, recorder, return, detector, history, Lean
 + lean -DwarningAsError=true Shared.lean
 + diff logs/lean.log -
-+ python3 native.py /workspace/scratch/n-build/obelisk-lang /tmp/tmp.jrGtbDQtab/master
++ python3 native.py /workspace/scratch/n-build/obelisk-lang /tmp/tmp.Jptg61sAdQ/master
 + diff logs/native.log -
 + for path in "$d"/master/*
-++ basename /tmp/tmp.jrGtbDQtab/master/Cycle.json
-+ cmp /tmp/tmp.jrGtbDQtab/master/Cycle.json data/Cycle.json
+++ basename /tmp/tmp.Jptg61sAdQ/master/Clean.json
++ cmp /tmp/tmp.Jptg61sAdQ/master/Clean.json data/Clean.json
 + for path in "$d"/master/*
-++ basename /tmp/tmp.jrGtbDQtab/master/Cycle.obl
-+ cmp /tmp/tmp.jrGtbDQtab/master/Cycle.obl data/Cycle.obl
+++ basename /tmp/tmp.Jptg61sAdQ/master/Clean.obl
++ cmp /tmp/tmp.Jptg61sAdQ/master/Clean.obl data/Clean.obl
 + for path in "$d"/master/*
-++ basename /tmp/tmp.jrGtbDQtab/master/FullPanel.json
-+ cmp /tmp/tmp.jrGtbDQtab/master/FullPanel.json data/FullPanel.json
+++ basename /tmp/tmp.Jptg61sAdQ/master/Cycle.json
++ cmp /tmp/tmp.Jptg61sAdQ/master/Cycle.json data/Cycle.json
 + for path in "$d"/master/*
-++ basename /tmp/tmp.jrGtbDQtab/master/FullPanel.obl
-+ cmp /tmp/tmp.jrGtbDQtab/master/FullPanel.obl data/FullPanel.obl
+++ basename /tmp/tmp.Jptg61sAdQ/master/Cycle.obl
++ cmp /tmp/tmp.Jptg61sAdQ/master/Cycle.obl data/Cycle.obl
 + for path in "$d"/master/*
-++ basename /tmp/tmp.jrGtbDQtab/master/Repair.json
-+ cmp /tmp/tmp.jrGtbDQtab/master/Repair.json data/Repair.json
+++ basename /tmp/tmp.Jptg61sAdQ/master/Forward.json
++ cmp /tmp/tmp.Jptg61sAdQ/master/Forward.json data/Forward.json
 + for path in "$d"/master/*
-++ basename /tmp/tmp.jrGtbDQtab/master/Repair.obl
-+ cmp /tmp/tmp.jrGtbDQtab/master/Repair.obl data/Repair.obl
+++ basename /tmp/tmp.Jptg61sAdQ/master/Forward.obl
++ cmp /tmp/tmp.Jptg61sAdQ/master/Forward.obl data/Forward.obl
 + for path in "$d"/master/*
-++ basename /tmp/tmp.jrGtbDQtab/master/Return.json
-+ cmp /tmp/tmp.jrGtbDQtab/master/Return.json data/Return.json
+++ basename /tmp/tmp.Jptg61sAdQ/master/FullPanel.json
++ cmp /tmp/tmp.Jptg61sAdQ/master/FullPanel.json data/FullPanel.json
 + for path in "$d"/master/*
-++ basename /tmp/tmp.jrGtbDQtab/master/Return.obl
-+ cmp /tmp/tmp.jrGtbDQtab/master/Return.obl data/Return.obl
+++ basename /tmp/tmp.Jptg61sAdQ/master/FullPanel.obl
++ cmp /tmp/tmp.Jptg61sAdQ/master/FullPanel.obl data/FullPanel.obl
 + for path in "$d"/master/*
-++ basename /tmp/tmp.jrGtbDQtab/master/Transport.json
-+ cmp /tmp/tmp.jrGtbDQtab/master/Transport.json data/Transport.json
+++ basename /tmp/tmp.Jptg61sAdQ/master/Repair.json
++ cmp /tmp/tmp.Jptg61sAdQ/master/Repair.json data/Repair.json
 + for path in "$d"/master/*
-++ basename /tmp/tmp.jrGtbDQtab/master/Transport.obl
-+ cmp /tmp/tmp.jrGtbDQtab/master/Transport.obl data/Transport.obl
+++ basename /tmp/tmp.Jptg61sAdQ/master/Repair.obl
++ cmp /tmp/tmp.Jptg61sAdQ/master/Repair.obl data/Repair.obl
 + for path in "$d"/master/*
-++ basename /tmp/tmp.jrGtbDQtab/master/machine.json
-+ cmp /tmp/tmp.jrGtbDQtab/master/machine.json data/machine.json
+++ basename /tmp/tmp.Jptg61sAdQ/master/Return.json
++ cmp /tmp/tmp.Jptg61sAdQ/master/Return.json data/Return.json
 + for path in "$d"/master/*
-++ basename /tmp/tmp.jrGtbDQtab/master/prices.json
-+ cmp /tmp/tmp.jrGtbDQtab/master/prices.json data/prices.json
+++ basename /tmp/tmp.Jptg61sAdQ/master/Return.obl
++ cmp /tmp/tmp.Jptg61sAdQ/master/Return.obl data/Return.obl
 + for path in "$d"/master/*
-++ basename /tmp/tmp.jrGtbDQtab/master/receipts.json
-+ cmp /tmp/tmp.jrGtbDQtab/master/receipts.json data/receipts.json
+++ basename /tmp/tmp.Jptg61sAdQ/master/Transport.json
++ cmp /tmp/tmp.Jptg61sAdQ/master/Transport.json data/Transport.json
++ for path in "$d"/master/*
+++ basename /tmp/tmp.Jptg61sAdQ/master/Transport.obl
++ cmp /tmp/tmp.Jptg61sAdQ/master/Transport.obl data/Transport.obl
++ for path in "$d"/master/*
+++ basename /tmp/tmp.Jptg61sAdQ/master/machine.json
++ cmp /tmp/tmp.Jptg61sAdQ/master/machine.json data/machine.json
++ for path in "$d"/master/*
+++ basename /tmp/tmp.Jptg61sAdQ/master/prices.json
++ cmp /tmp/tmp.Jptg61sAdQ/master/prices.json data/prices.json
++ for path in "$d"/master/*
+++ basename /tmp/tmp.Jptg61sAdQ/master/receipts.json
++ cmp /tmp/tmp.Jptg61sAdQ/master/receipts.json data/receipts.json
++ for path in "$d"/master/*
+++ basename /tmp/tmp.Jptg61sAdQ/master/undo.json
++ cmp /tmp/tmp.Jptg61sAdQ/master/undo.json data/undo.json
 + python3 orbits.py
 + diff data/orbits.csv -
-+ diff logs/joint.log -
 + python3 joint.py
++ diff logs/joint.log -
++ python3 forward.py --search
++ diff logs/synthesis.log -
++ python3 forward.py
++ diff logs/forward.log -
 + python3 orientation.py
 + diff logs/orientation.log -
 + cd peers
@@ -95,6 +114,9 @@ PASS Master III • production, search, feedback, recorder, return, detector, hi
 + lean -DwarningAsError=true Fusion.lean
 + diff lean.log -
 + cd tomography
++ python3 check.py
++ diff check.log -
++ cd closing
 + python3 check.py
 + diff check.log -
 + set +x

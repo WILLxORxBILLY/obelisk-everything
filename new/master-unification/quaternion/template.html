@@ -1,0 +1,144 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk IV · A moving quaternionic reference</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f4;color:#102c38;font:16px/1.48 system-ui,sans-serif;--ink:#102c38;--b:#07685d;--r:#a93819;--p:#e6f0ea;--line:#b0c7c2}main{width:min(1230px,100%);padding:32px 4vw;margin:auto}header,nav,.row,.buttons{display:flex;gap:12px;flex-wrap:wrap;align-items:center}header,.row{justify-content:space-between}header{padding:8px 0 15px;border-bottom:2px solid var(--ink)}small,header,h3{font:600 12px/1.5 monospace;letter-spacing:.075em;text-transform:uppercase;color:var(--b)}header b{font-size:16px;color:var(--ink);letter-spacing:.18em}h1,h2,.big{font:normal clamp(31px,4vw,44px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:18px 0 12px}h1{font-size:clamp(42px,5.4vw,70px)}h3{margin:9px 0}p{margin:6px 0 16px;max-width:88ch}.big{font-size:35px;color:var(--r);margin:9px 0}button,select,input{max-width:100%;border-radius:3px;font:inherit;color:inherit;background:white;padding:7px 10px;border:1px solid #86a49c;cursor:pointer}button:hover,button:focus-visible{background:#fee2d5}button.on{background:var(--b);color:white;border-color:var(--b)}nav{margin:22px 0 30px;gap:5px;border-bottom:1px solid var(--line)}nav button{background:none;border:0;padding:12px 14px;border-radius:2px 2px 0 0}a{color:var(--b)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:15px 0}.grid>*{min-width:0}.box{background:var(--p);padding:18px;margin:14px 0;border-top:2px solid var(--b)}.note,footer{color:#48606a;font-size:14px}footer{border-top:1px solid var(--line);padding-top:10px;margin-top:24px}.buttons{gap:5px}.buttons button{font:14px/1.4 monospace}svg{display:block;width:100%;font:14px monospace;fill:var(--ink)}#cells svg{font-size:13px}#cells g{cursor:pointer}#cells g:hover rect{stroke:#d29c1c;stroke-width:4px}input[type=range]{display:block;padding:0;width:100%;accent-color:var(--b)}#list{max-height:395px;overflow:auto}#list button,#proof button{display:block;width:100%;border:0;border-bottom:1px solid var(--line);text-align:left;background:transparent;padding:10px}#list button:hover,#proof button:hover{background:var(--p)}#proof{overflow-wrap:anywhere}#proof h2{font-size:26px}#search{width:100%}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:7px;text-align:right}td:first-child,th:first-child{text-align:left}section[hidden]{display:none}strong{color:var(--r)}
+@media(max-width:740px){main{padding:18px 4vw}body{font-size:15px}.grid{grid-template-columns:1fr;gap:6px}nav{margin:16px 0;gap:3px}nav button{font-size:14px;padding:7px}header{font-size:10px}.box{padding:12px}#list{max-height:175px}td,th{font-size:12px;padding:4px}.big{font-size:30px}}
+@media print{main{padding:0 25px}body{background:white}nav,h1,#intro,footer,input[type=range]{display:none}.grid{grid-template-columns:1fr 1fr}h2{font-size:37px}header{margin-bottom:18px}.box{margin:9px 0}p{margin-bottom:10px}}
+</style></head><body><main>
+<header><b>◩ OBELISK &nbsp; IV</b><span id="plate">Real grades · Quaternionic cells</span></header>
+<h1>One moving reference</h1><p id="intro">Explore the 100 hidden measurements, restore a sign after feedback and follow the evidence through a change of fusion basis. All panels run offline on exact finite data.</p>
+<nav><button>01 Panels</button><button>02 Anomaly</button><button>03 Feedback</button><button>04 Fusion</button><button>05 Orientations</button><button>06 Proof graph</button></nav>
+<section><h2>Which measurements are still missing?</h2>
+<p>Each cell is one real symmetric direction absent from the 36 local products. Choose a design, switch individual settings off, then select a cell to recover its signed decoder.</p>
+<div class="grid"><article><div id="cells"></div><small>Ivory missing · Jade once · Ink repeated · Rust selection</small></article>
+<article><label>Design <select id="plan"><option value="clean">5 settings · 30 forward pulses</option><option value="five">5 settings · 13 turns</option><option value="six">6 settings · 10 turns</option><option value="ten">10 settings · 10 turns</option></select></label><h3 id="modes">Active observable words</h3><div id="settings" class="buttons"></div>
+<div class="box"><div class="big" id="coverage"></div><div id="budget"></div></div><h3>Selected direction</h3><div id="decode"></div>
+<p class="note" id="planhelp">Words run in chronological order on observables. Use adjoints in reverse order for state preparation. Counts assume exact panels on repeated preparations. <a href="tomography/TOMOGRAPHY.md">Exhaustive proof</a></p></article></div></section>
+<section hidden><h2>A sign that survives a change of names</h2><p>Each column belongs to one term of the eleven-term quaternion cycle. The two cubic conventions can give different component signs. Their product on the intact cycle is always −1.</p>
+<div class="row"><label>Actor <select id="a"></select></label><label>Hot partner <select id="b"></select></label><label>Omit term <select id="omit"><option value="-1">None</option></select></label></div>
+<div class="box"><div id="cycle"></div><div class="row" id="pairing"></div></div>
+<div class="grid"><article><h3>Minimum reference dimensions · log₂ scale</h3><div id="widths"></div></article><article><h3>What the reference does</h3><p id="cycletext"></p><p class="note">Eight positions realize the sign with a fixed apparatus. Transport across the full panel forces 256. Moving the central sign as well costs 512. <a href="FRAME.md">Stabilizer argument</a></p></article></div></section>
+<section hidden><h2>What a returned grade can hide</h2><p>The full turn menu adds 176 oriented starts to the old 304. A borrowed bit that used to be zero on joint hits now matters. Find the 48 new errors in the old conditional word.</p>
+<div class="grid"><article><h3>Four orientations per grade · 120 grades</h3><div id="fail"></div><div class="note">Ink and jade are correct old and added cases. Rust marks a wrong sign. Columns use increasing grades, wrapped in six groups of twenty.</div></article>
+<article><label>Start <select id="case"></select></label><div class="box" id="correction"></div><p class="note">The 216-turn shear adds Jt. The grade remains unchanged throughout this correction. <a href="MACHINE.md">Signed controller</a></p></article></div>
+<h3>Exact whole-case returns across the 16-letter packet</h3><div id="bars"></div><input type="range" id="prefix" min="0" max="16" value="15" aria-label="Prefix length"><div id="state" class="row"></div></section>
+<section hidden><h2>A returning tag can leave the data wrong</h2><p>The word 142, 168, 197, 227 exchanges adjacent fusion readings. Using involutive gates also flips a reference bit on every pulse. The bit returns after four, leaving a frame-dependent data correction.</p>
+<div class="row"><label>Initial tag <select id="tag"><option>0</option><option>1</option></select></label><label><input id="clean" type="checkbox" checked> Apply the two cleanup rotations</label></div>
+<div class="box"><div id="route"></div><div id="repair" class="row"></div></div>
+<div class="grid"><article><h3>Which fusion records escape?</h3><select id="leak"><option>4</option><option>3+1</option><option selected>2+2</option><option>2+1+1</option><option>1+1+1+1</option></select><div id="blocks"></div></article>
+<article><h3>Return to the initial complementary channel</h3><div id="ret" class="big"></div><p>Grouping four marks into record classes of sizes nᵢ retains exactly Σ nᵢ² of 16 interference terms. Filled squares show the surviving pairs. A perfect mark log leaves only the diagonal.</p><p class="note">This probability uses a specified normalized quantum test. No primitive distribution is imposed. <a href="fusion/FUSION.md">Proof and cost</a></p></article></div></section>
+<section hidden><h2>How many orientations cover all planes?</h2><p>Each square is one quaternion plane in lexical order. An active orientation counts it if both defining comparisons vanish. This compares separate coefficient systems.</p>
+<div id="roster" class="buttons"></div><div id="planes"></div>
+<div class="grid"><article><div id="planeCount" class="big"></div><p id="missing"></p></article><article><h3>Coverage by multiplicity</h3><div id="hist"></div></article></div>
+<p class="note">Seven is the minimum, even allowing singular orientation names. Omitting any actor from the displayed roster loses exactly 48 planes. <a href="OBLIGATIONS.md">Search and unresolved extensions</a></p></section>
+<section hidden><h2>Follow a proof across releases</h2><p id="totals"></p><div class="grid"><article><input id="search" aria-label="Search" placeholder="Search titles, statements or IDs"><div id="list"></div></article><article id="proof"></article></div></section>
+<footer>All prices use the declared real module and issued-turn conventions. Keep the neighbouring files in the extracted bundle to follow proof links.</footer>
+</main><script>
+const [G,M,T,returns,prices]=/*DATA*/;
+const $=x=>document.getElementById(x),ink='#102c38',jade='#07685d',rust='#b43818',pale='#d7e6df',white='#fff',empty='#eee7d2'
+const svg=(w,h,s)=>'<svg viewBox="0 0 '+w+' '+h+'">'+s+'</svg>',text=(x,y,t,c=ink)=>'<text x="'+x+'" y="'+y+'" style="fill:'+c+'">'+t+'</text>',rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'
+const tabs=[...document.querySelectorAll('nav button')]
+tabs.forEach((b,i)=>b.onclick=()=>{tabs.forEach(v=>v.classList.toggle('on',v===b));document.querySelectorAll('section').forEach((v,j)=>v.hidden=i!=j)})
+tabs[0].click()
+const opt=(n,label=n)=>'<option value="'+n+'">'+label+'</option>', btn=(s,on)=>'<button aria-pressed="'+on+'" class="'+(on?'on':'')+'">'+s+'</button>'
+function parity(x){let z=0;while(x){z^=x&1;x>>=1}return z}
+function B(a,b){let r=0;for(let i=0;i<8;i++)if(a>>i&1)r^=parity(M.rows[i]&b);return r}
+function old(a,b,c){let v=a&b,t=parity(v&c);for(let i=0;i<8;i++)if(v>>i&1)t^=parity(M.rows[i]&~((2<<(i))-1)&c);return t}
+function cur(a,b,c){let t=0;for(let i=0;i<4;i++)t^=M.charts[a][i]&M.charts[b][i]&M.charts[c][4+i];return t}
+let live=[],chosen=59
+const originalHelp=$('planhelp').innerHTML
+function panel(reset=false){
+ let S=T.schemes[$('plan').value],clean=$('plan').value=='clean'
+ $('modes').textContent=clean?'Prepare  /  undo after the cut':'Active observable words'
+ $('planhelp').innerHTML=clean?'All six pulses run forward on states. Each setting returns with positive sign in the absence of readout. Exact expectations require repeated preparations. <a href="FORWARD.md">Proof of optimality</a>':originalHelp
+ if(reset)live=S.map(()=>true)
+ let words=S.filter((v,i)=>live[i]),n=0,out='',col=x=>x===0?empty:x===1?jade:ink
+ $('settings').innerHTML=S.map((v,i)=>btn(clean?v.prepare.join(' ')+' / '+v.word.join(' '):v.word.join(' · '),live[i])).join('')
+ $('settings').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{live[i]=!live[i];panel()})
+ for(let i=0;i<10;i++){out+=text(59+i*41,20,T.columns[i])+text(14,53+i*41,T.rows[i])}
+ T.hidden.forEach((g,i)=>{let x=48+i%10*41,y=29+Math.floor(i/10)*41,k=words.filter(w=>w.visible.includes(g)).length
+ n+=+(k>0);out+='<g data-g="'+g+'"><title>Grade '+g+' · '+k+' hits</title>'+rect(x,y,39,39,g==chosen?rust:col(k))+text(x+8,y+24,g,k||g==chosen?white:ink)+'</g>'})
+ $('cells').innerHTML=svg(465,446,out)
+ $('cells').querySelectorAll('g').forEach(v=>v.onclick=()=>{chosen=+v.dataset.g;panel()})
+ $('coverage').textContent=n+' / 100 recovered'
+ $('budget').textContent=words.length+' settings · '+(clean?(6*words.length)+' pulses · '+words.reduce((a,w)=>a+w.frame+6,0).toLocaleString('en-US')+' F18':words.reduce((a,w)=>a+w.word.length,0)+' turns')+' · '+(36+n)+' of 136 directions'
+ let rows=words.filter(w=>w.visible.includes(chosen)).map(w=>{let j=w.visible.indexOf(chosen);return w.word.join(' → ')+' maps local '+w.local[j]+' to '+(w.signs[j]<0?'−':'+')+'J'+chosen})
+ $('decode').innerHTML='<p>'+(rows.join('<br>')||'No active panel distinguishes (I ± J'+chosen+'/2)/16.')+'</p>'
+}
+$('plan').onchange=()=>panel(true);panel(true)
+$('a').innerHTML=M.G.map(v=>opt(v)).join('')
+for(let i=0;i<11;i++)$('omit').innerHTML+=opt(i,i+1)
+function cycle(reset){
+ let a=+$('a').value
+ if(reset)$('b').innerHTML=M.G.filter(y=>B(a,y)).map(v=>opt(v)).join('')
+ let b=+$('b').value,drop=+$('omit').value,L=[0,a,b,a^b],h='',s=[0,0]
+ M.cycle.forEach(([w,i,j,k],p)=>{let x=173+p*72;h+=text(x+13,23,(w>0?'+':'−')+(p+1))
+ ;[old,cur].forEach((f,l)=>{let bit=f(L[i&3],L[j&3],L[k&3])
+ if(p!==drop)s[l]+=w*bit
+ h+=rect(x,33+l*44,66,40,p==drop?pale:bit?rust:jade)+text(x+23,58+l*44,p==drop?'×':bit?'−1':'+1',p==drop?ink:white)})})
+ $('cycle').innerHTML=svg(980,129,text(5,57,'Original')+text(5,101,'Four products')+h)
+ $('pairing').innerHTML=s.map((x,i)=>'<b>'+(i?'Four products':'Original')+' &nbsp; '+x+'/2 &nbsp; → &nbsp; '+(x%2?'−1':'+1')+'</b>').join('')
+ $('cycletext').textContent=drop<0?'The integer boundary vanishes. A pair rephasing cancels from this test. Term signs use the same charged plane '+a+', '+b+', '+(a^b)+'.':'The chain is open. The product depends on the chosen pair convention, even if these two examples agree.'
+}
+$('a').onchange=()=>cycle(true);$('b').onchange=$('omit').onchange=()=>cycle(false);cycle(true)
+$('widths').innerHTML=svg(460,133,['Fixed','Transport','Spin retained'].map((s,i)=>text(0,29+41*i,s)+rect(130,10+i*41,[84,224,252][i],25,i==2?rust:jade)+text(396,29+i*41,[8,256,512][i])).join(''))
+$('case').innerHTML=M.cases.map(([x,y],i)=>opt(i,'x '+x+' · t '+B(1,y)+' · e '+B(39,y))).join('')
+$('case').value=M.failed[0]
+function feedback(){
+ let i=+$('case').value,[x,y]=M.cases[i],bad=M.failed.includes(i),[z,v]=M.cases[M.maps.K[i]],before=v^(bad?6:0)
+ $('fail').innerHTML=svg(450,253,M.cases.map(([a,u],j)=>{
+ let original=!B(1,u)||(!B(1,a)&&!B(7,a)),col=M.failed.includes(j)?rust:original?ink:'#67aa94'
+ let l=Math.floor(j/4)%20*22+4,r=Math.floor(j/80)*42+j%4*8+4
+ return (i==j?rect(l-2,r-2,24,10,'#efa713'):'')+rect(l,r,20,6,col)}).join(''))
+ $('correction').innerHTML='<small>J = '+(B(1,x)*B(7,x))+' · t = '+B(1,y)+'</small><div class="big">'+(bad?'Wrong sign':'Already correct')+'</div>Final grade '+z+'<br>Marker at 1,384 turns &nbsp; '+before+'<br>Marker at 1,600 turns &nbsp; '+v
+}
+$('case').onchange=feedback;feedback()
+function drawpacket(){
+ let k=+$('prefix').value,word='AKCK'.repeat(4)
+ $('bars').innerHTML=svg(990,118,returns.map((z,i)=>rect(12+57*i,92-64*z/480,47,1+64*z/480,i===k?rust:jade)+text(18+57*i,86-64*z/480,z)+text(29+57*i,111,i===0?'0':word[i-1])).join(''))
+ $('state').innerHTML='<b>After '+k+' letters</b><b>'+returns[k]+' / 480 returned</b><span>'+word.slice(0,k)+'</span>'
+}
+$('prefix').oninput=drawpacket;drawpacket()
+function fusion(){
+ let t=+$('tag').value,clean=$('clean').checked,m=t?192:104,h=''
+ let names=['Start',142,168,197,227,m,m]
+ names.forEach((n,i)=>{let x=i*138+20,on=clean||i<5
+ h+=rect(x,14,130,48,on?i>4?rust:ink:pale)+text(x+19,43,(i==0?'':i<5?'U ':'R ')+n,on?white:ink)+text(x+25,89,on?'Tag '+(t^(i<5?i%2:0)):'skip')})
+ $('route').innerHTML=svg(1000,106,h)
+ $('repair').innerHTML='<b>Tag restored</b><b>'+(clean?'Data restored to F':'Residual −J'+m+' F')+'</b><span>'+(clean?'6':'4')+' pulses</span>'
+ let ns=$('leak').value.split('+').map(Number),labels=ns.flatMap((n,i)=>Array(n).fill(i))
+ $('blocks').innerHTML=svg(410,163,labels.map((u,i)=>labels.map((v,j)=>rect(4+38*i,12+38*j,35,35,u==v?jade:pale)).join('')+text(183,36+38*i,'Mark '+(i+1)+' → class '+(u+1))).join(''))
+ $('ret').textContent=ns.reduce((a,x)=>a+x*x,0)+' / 16'
+}
+$('leak').onchange=$('tag').onchange=$('clean').onchange=fusion;fusion()
+let roles=[1,2,3,252,250,245,243],planes=[],used=roles.map(()=>true)
+for(let a of M.G)for(let b of M.G)if(a<b&&b<(a^b)&&B(a,b))planes.push([a,b,a^b])
+function orient(){
+ $('roster').innerHTML=roles.map((v,i)=>btn('χ '+v,used[i])).join('')
+ $('roster').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{used[i]=!used[i];orient()})
+ let count=Array(8).fill(0),col=i=>i===0?rust:i===1?'#75ab94':i===2?jade:ink,first
+ $('planes').innerHTML=svg(1000,275,planes.map(([a,b,c],i)=>{let n=roles.filter((x,j)=>used[j]&&!B(x,a)&&!B(x,b)).length
+ count[n]++;if(!n&&!first)first=[a,b,c]
+ return '<g><title>'+[a,b,c].join(', ')+' / '+n+' orientations</title>'+rect(9+14*(i%70),24+15*Math.floor(i/70),12,13,col(n))+'</g>'}).join(''))
+ $('planeCount').textContent=(1120-count[0])+' / 1120 planes'
+ $('missing').textContent=first?'First missed plane '+first.join(', ')+'. Missing planes appear in rust.':'Every plane is covered by at least one of these internal orientations.'
+ $('hist').innerHTML=svg(435,153,[0,1,2,3].map(i=>{let c=i<3?count[i]:count.slice(3).reduce((a,b)=>a+b)
+ return text(0,24+36*i,['Miss','Once','Twice','3+'][i])+rect(65,6+36*i,303*c/1120,22,col(i))+text(380,24+36*i,c)}).join(''))
+}
+orient()
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+$('totals').textContent=G.nodes.length+' statements · '+G.edges.length+' acyclic links. Select a result and follow a premise or consequence.'
+function show(x){
+ let a=G.nodes.find(v=>v.id===x),p=$('proof')
+ p.innerHTML='<small>Level '+G.level[x]+' · '+esc(a.status)+'</small><h2>'+esc(a.title)+'</h2><p>'+esc(a.statement)+'</p><a href="'+esc(a.source)+'">Read the source</a><h3>Linked results</h3>'
+ for(let e of G.edges.filter(v=>[v.from,v.to].includes(x))){
+  let out=e.from===x,o=G.nodes.find(n=>n.id===(out?e.to:e.from)),b=document.createElement('button')
+  b.innerHTML='<small>'+(out?'To':'From')+' · '+esc(e.type)+'</small><br><b>'+esc(o.title)+'</b><br>'+esc(e.claim);b.onclick=()=>show(o.id);p.append(b)}
+}
+function filter(){
+ let list=$('list');list.replaceChildren()
+ for(let n of G.nodes.filter(o=>JSON.stringify(o).toLowerCase().includes($('search').value.toLowerCase()))){
+ let b=document.createElement('button');b.textContent=n.title;b.onclick=()=>show(n.id);list.append(b)}
+}
+$('search').oninput=filter;filter();show('joint4')
+</script></body></html>
