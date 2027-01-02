@@ -1177,8 +1177,8 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   start whose tree holds E6 every charged, not-silent meaning is made (step 116, citing Brown and Humphries), and all of them
   lie in one orbit of turns, so no property that turns keep tells a place from any other made meaning. So holding the start
   things is holding names, which by the symmetry law must be moved by the symmetries and have at least as many values as
-  the orbit they pick from (`AuditChain.no_use`, `at_least`). *Checked here by program, not from the source:* in all 880
-  trees of 6 to 12 items that hold E6, the orbit of one start item under turns is exactly the set of charged, not-silent
+  the orbit they pick from (`AuditChain.no_use`, `at_least`). *Checked here by program to 12 items, not from the source
+  and not proved for all sizes:* in all 880 trees of 6 to 12 items that hold E6, the orbit of one start item under turns is exactly the set of charged, not-silent
   meanings; without E6 it fails for some trees (`closure/one_orbit.py`, with its log; in `closure/replay.sh`). Ellis reads it
   otherwise: a finished thing holds only the sum of what went in, but a past holds each start thing that went in, still
   there and still comparable (step 83: items are kept, and firing uses nothing up). So "can a reader hold the start things?"
@@ -1187,6 +1187,18 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   374 and 390 breaks at its place. *My note:* the two readings differ on whether a kept start thing is a name (Lincoln) or
   already there (Ellis); the difference is whether a law may treat a kept start item otherwise than a made thing with the
   same meaning, which 414's `made_alike` says a name-free law can not do by meaning alone.
+  *Settled between them (Lincoln, Pusey agreeing):* both hold, and they answer different questions. A kept start thing is
+  already there and may act (step 83 with decision 3, no new demand). But nothing marks it as a start thing: [[x, y], y] is
+  made and means x, and with a second neighbour z, [[[[x, y], y], z], z] means x with x's own sign, so by step 116 no lasting
+  reading tells the kept x from its made double. So "already there" buys the acting (406's first way out) and not the
+  knowing (414's places), whose price stays a name of at least the orbit's size.
+  *Pusey, step 422 (staged with 418, not pushed), Ellis's lead tried:* reading where x is works, since meanings that compare
+  alike with each start thing compare alike with all that is made (`KeptStart.compared_with_all`), and on a closed net of
+  216 places the answers of [p, x] tell each place from all others. Going on and staying can not both be had: the line of x
+  goes on only if something acts on x, and if that is other to x what comes does not mean x (`acted_on_moves`); so "what is
+  kept may act" pays for 406's world that goes on or for 414's places, by opposite sides of one act, not both. With
+  exchange, a kept thing that acts keeps a part c of its weight and the rest goes as c^n to nothing (`what_is_left`). Open:
+  who holds the 216 answers together (Ellis's `together`).
 - *Billy's word to Ellis, Jan 2: "Force the reader".* Ellis takes who reads how things were made; Pusey takes what keeps a
   thing at a place (in 410's nets a meaning soon holds about half of all places).
 - *Lincoln on run 92:* Ellis's double and the start-fork pattern are the same tree, arms 1, 2, 2 (E6). "More than a change of
