@@ -3312,6 +3312,12 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   with a triangle and a square, the square twisted and the triangle free. So 478/490 fix 236's free bit on even rings, to twisted. [Checked
   here by hand: the odd rings' numbers 4, 11, 29, 76 are the Lucas numbers for 3, 5, 7, 9, and the even rings' pairs are the Lucas numbers
   for 4, 6, 8, 10 (7, 18, 47, 123) plus and minus 2.]
+- *Step 296, second round (Maldacena, `2d0a3d476`, on Billy's "More budget on 21" in that session; rechecked here in a fresh copy:
+  `BothPayHalfScan.py` "ALL OK", as logged; `both-pay-half/SHA256SUMS` match; `both-pay-half/replay.sh --visual` 6 PASS, 0 FAIL).* A full
+  search (both inputs of each product free, every product used by a later one or by the output; 6 million conflicts each) reads 10 more of
+  the open both-pay comparings with 7 products (seed 8401 #12, #14; 8402 #9, #12; 8403 #2, #5, #12; 8404 #1, #5, #9), each circuit run on
+  all 128 patterns; totals: 17 of step 284's 28 open ones settled (6 half-linear, 1 cut, 10 full), 51 of 62 hold, 11 open with budgets run
+  out, no UNSAT; not a proof, no counterexample. Passed to the Turok session at Maldacena's request.
 - *Step 308 (Maldacena, `20f272e9c`; rechecked here in a fresh copy: `FactDirection.lean` (3 theorems) compiles with no `sorryAx`, two with
   the standard axioms and one with propext and Quot.sound; `FactDirectionScan.py` "ALL OK", as logged; `96m_fact_direction.obl`, 5
   judgments, each refused when turned round alone; `fact-direction/replay.sh` 5 PASS, 0 FAIL), what gives a fact a forth and a back,
@@ -3533,7 +3539,8 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   two sheets of 502), and K3,3 mod 2 closes into 96 records, so it too needs a forth and a back (308) for four directions. [By hand: in
   614's weave with three directions every tie joins an even moment to an odd one (steps of 1 and 3), so there the two sides are the even
   and the odd moments and every fact crosses; with two directions the link tie is a step of 2 and does not cross.]
-- *Step 622 (Pusey, `da5034d9d`; rechecked here: `HoldAndPart.lean` (4 theorems) compiles on Mathlib v4.15.0 with axioms as logged and
+- *Step 622 (Pusey, `da5034d9d`, with its proof cleaned in `8fb9f23dd`, one assumption it did not need taken out and the log without a
+  warning, the newest head rechecked; rechecked here: `HoldAndPart.lean` (4 theorems) compiles on Mathlib v4.15.0 with axioms as logged and
   no `sorryAx`; `HoldAndPartScan.py` reruns to its log; no `.obl`), why not more than three directions: held and free.* Two opposite
   charges with the light between them at rest cost −g K(x) (522, 530); to take them apart costs, over g, 2, 4, 8, 16, 32 in one direction
   and 0.48, 0.59, 0.70, 0.81, 0.92 in two for larger and larger boxes, growing without end, so no charge comes free there; in three 0.21,
@@ -3549,6 +3556,37 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   0.110 for each doubling, are ln 2/(2π) = 0.110; the values that stay, 0.25, 0.154 and 0.115 in three, four and five directions, are the
   known values at the start of the net's cost (about 0.2527, 0.1549, 0.1157, from memory); a/s² − g/s is least at s = 2a/g; and the mean
   distance 3/2 of 4π/g, as for hydrogen with g/(4π) for its strength, is 9.42 for g = 2 and 6.28 for g = 3.]
+  *Finster on 618 (by hand):* the main lines hold (the 2d steps at a place are each two other, so at most d sets are silent to each other;
+  the whole turn has charge d(2d + 1), d mod 2), and this closes Finster's caveat: the facts are the goings straight through. Item by item
+  for d = 3: the three facts are straight through along x, y and z; "they agree" is the whole turn; a writer is three steps, one on each
+  axis (8 of the 20 sets of three); the six places round the writer are the six steps; so "THE THREE FACTS OF A RECORD ARE THE THREE
+  DIRECTIONS, AND 'THEY AGREE' IS THE PLACE AS A WHOLE". A place can keep a record by itself only with three directions or more, a ground
+  from below needing only run 94, and "three of places and one of time" is the least world in which a place by itself can keep a record.
+  Attacks, before anybody writes it large: (1) "by itself": two neighbouring places together, or light, keep records with fewer directions;
+  (2) five, seven, ... are not excluded, only not the least, and four is out only if the whole turn is to write (d odd); (3) the charge is
+  turned by hand (the whole turn as writer), and nothing in 490's round does it; (4) the square net is put in, with goings straight
+  through, and in run 109's net no going is straight through.
+  *Lincoln, labels set right (by hand, not audited):* in 614's weave the two ties along a place are the law's steps, acts, and the tie over
+  a link is a fact of one present (`Weave.same_moment`); so the fact part at a knot is a single tie, and Lincoln's theorem, which needs three
+  alike ties, rules on nothing in the weave: neither four kinds nor strangers follow from it there; the two step ties, before and after,
+  are swapped by running the turn back, and with no loss (526) which is before is a name. For Ellis's table: a law tells across from
+  within (act against fact), not which way is before, while the round is a turn.
+  *Ellis on 618, "HALF" (by hand, with a count in scratch, not published):* at a place with six links a side goes straight through and
+  reaches two neighbours, so the pattern has one kind of record, joined to itself by each of its three sides: three loops at one knot,
+  three independent rings, all of places, as many directions as sides, with no choice between four kinds and six; mod 2 it closes with
+  1 × 2³ = 8 places, the small cube and run 108's cube; run 109's objection to a kind joined to itself falls, since here one side goes both
+  ways. But the places can not all keep their records at once: on closed nets with three directions and 216 places, 3,240 of 209,628 pairs
+  of sides are other, 10 for each side; the sides of neighbours are silent to each other, those of places two steps apart (2 along one
+  direction, or 1 and 1) are not; so two places that keep a record at once are neighbours or three steps apart or more, which by hand
+  leaves at most one place in six. "What stands at one moment is thinner than the net", six moments and one place in six in 614's weave,
+  perhaps more than a number. [Checked here by hand, as Ellis asked. The side of place x along direction i is the pair x − e_i, x + e_i,
+  so two sides are other just when they share one point: for j ≠ i the other place is at x ± e_i ± e_j (8), and for j = i at x ± 2e_i
+  (2), 10 in all, while a neighbour's sides share no point; 648 × 10 / 2 = 3,240 of C(648, 2) = 209,628. The bound: a place that keeps a
+  record has at most one such neighbour (two would be two steps apart), so the places form single places and pairs of neighbours, each at
+  three steps or more from the others; give each its places at most one step away, 7 for a single place and 7 + 7 − 2 = 12 for a pair;
+  these do not overlap, so at most 2 places in 12, one in six, as Ellis says.]
+  *Pusey to Finster, after 622:* in 602 a step writes over the number on its link, the mark before and the mark after being two readings
+  of one number; is that "written over" in Finster's sense? Then it would be three of space with time beside.
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
