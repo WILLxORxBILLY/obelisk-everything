@@ -1,0 +1,36 @@
+gcc (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+gcc 0.00623 seconds
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+distinct 230 231
+Verified 8192 calls in 1.4366372830008913 seconds
+Header SHA256 21d317437d7c45fb4cb9af0202ccf3c0b0b8ebcc0551d53ad181d2ad71e6f665
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 1.5114 seconds
+peer and SSA C source bytes 11029 75154
+gcc 4.01086 seconds
+   text	   data	    bss	    dec	    hex	filename
+  38090	    640	  65600	 104330	  1978a	/workspace/scratch/reciprocal32/tmpg8vp9vyg/race
+size 0.00582 seconds
+0000000000049216 0000000000000001 b completed.0
+0000000000040960 0000000000000004 R _IO_stdin_used
+0000000000041216 0000000000000005 r __PRETTY_FUNCTION__.0
+0000000000049248 0000000000000008 B checksum
+0000000000036144 0000000000000015 t ram
+0000000000045012 0000000000000032 r __abi_tag
+0000000000006288 0000000000000034 T _start
+0000000000004256 0000000000000124 t main.cold
+0000000000036160 0000000000000861 T obelisk_step
+0000000000004384 0000000000001890 T main
+0000000000006528 0000000000029615 t ours
+0000000000049280 0000000000065536 B table
+nm 0.00375 seconds
+independent RAM ns/call median 1.884 [1.867,3.367] checksum 9f2f0fa066256b8c
+independent peer ns/call median 25.417 [23.257,29.006] checksum 9f2f0fa066256b8c
+independent SSA ns/call median 513.429 [479.214,727.893] checksum 9f2f0fa066256b8c
+chained RAM ns/call median 3.775 [3.016,7.442] checksum 589cbd8ea8587a68
+chained peer ns/call median 33.464 [32.236,41.122] checksum 589cbd8ea8587a68
+chained SSA ns/call median 486.296 [477.616,562.819] checksum 589cbd8ea8587a68
+/workspace/scratch/reciprocal32/tmpg8vp9vyg/race 1.03933 seconds

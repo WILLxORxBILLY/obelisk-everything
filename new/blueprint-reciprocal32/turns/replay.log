@@ -1,0 +1,48 @@
+formal path (2, 0, 1, 5) words {'other': '2x5y05y20', 'change': '2x5y5yx20', 'CNOT': '025x15x20', 'NOT': '010', 'copy': 'x0'} reciprocal frontiers (10, 10, 70, 70, 411, 411, 2100, 2100, 9764, 9764)
+E direct 13 13 formal deletions 13 least failures 2
+U direct 13 19 formal deletions 13 least failures 2
+direct 0z 2z xz 1z 5z yz 5z xz 5z 1z yz 2z 0z
+E chain 15 15 formal deletions 15 least failures 3
+U chain 15 19 formal deletions 15 least failures 3
+chain xy 0y 0z 2z yz 0y 5z 1z yz 5z yz 0z 2z 0z xy
+E recip 11 11 formal deletions 11 least failures 4
+U recip 11 15 formal deletions 11 least failures 4
+recip yx xy 0x 2x yx 5x 1x xy yx 5y 2y
+Toffoli False bidirectional levels (6, 6, 27, 27, 100, 100, 342, 342, 1140, 1140, 3527, 3527)
+Toffoli True bidirectional levels (10, 10, 64, 64, 339, 339, 1609, 1609, 7153, 7153, 30393, 30393, 126769, 126769)
+E 128 net cases on arbitrary destination bits
+U 128 net cases on arbitrary destination bits
+Directed cycles and stars, arbitrary placements, spectator rows 20064
+simultaneous primitives 101 1747 order minima 1846 87300
+routing initial conflicts, swaps, remaining (49, 48, 0)
+R rank2 690 turns 990bfc2a6c648d520d04229d69d7b6c0c3de9adbab4e501366bfcc6bedd5b5ac
+R rank4 E,U 240908 344676 turns 230 doubled swaps 3ee0a43d40897558ec08b5f68823080cd12edfa2369d6dcbb24aa9adf443ac9d
+A rank2 13846 turns 7a3e51914d2dc52a2f70518b2683d8c2948970c441c501b036095beae638d910
+A rank4 E,U 3 3 turns 0 doubled swaps f1ddb6bbac2512ad672769dd0a0b260ea5e9ff76aa1da8cd1a6d1d442e9d08af
+B rank2 11536 turns 02291d74d6f0bcbf2e12a95424f2b8fb0ff0b2f38efc7a57deffc604d5467554
+B rank4 E,U 63 91 turns 0 doubled swaps 6e412af25b98f4d7ff6eb6ac09c8f1035e03b5d146b1ec35e0b326e57fc62477
+basis 1148 turns; success via comparison with p0 at slot 4
+tuned R 230 turns 8472705f94d1f14769fe45fab913e8b7f5f6fcf0d1b66f7b954b9478ee25f519
+tuned A 16142 turns 1eccf4280e1f21f61da890d0df3e6d88511178e9e01d45581abaf56792be6704
+tuned B 13832 turns 901e469238d7e030c5589ca501835f15a933f7fa8357df8a906accfe55ab1ce9
+Every R turn necessary, accepted endpoints 460
+11-bit success read slot 3 vs 0, alignment [(-2, 3), (-3, 3), (-6, 3), (-2, 3)] exchanges 293 E,U turns incl undo 611658 875062 34a8347abb0bb5b447c46b4a9d09cc0f47ae265965605dcae3f041ac53c924eb
+binary monomial degrees [(0, 1), (1, 13), (2, 75), (3, 236), (4, 442), (5, 512), (6, 368), (7, 159), (8, 38), (9, 4)]
+products 1834 physical slots incl unit 3695 basis production 16506 last indicator 2 gauge 264506 tune 1148
+E,U loader turns 298670 313342 sha 54b90b73b7d4fb60f3d3559a2bcd11551c464848da56c21b30cd3fd23b7a4359
+discharge indicator words (-3, -1, -3, 0, -1, -6, -2, 0, -6, 0, -3, -1, -3) (-1, -3, 0, -6, -2, -1, 0, -6, 0, -3, -1)
+E,U discharge turns 168042 219034 sha 3db21a1c7389f35d0ab3f16f6ef27257e3c2215ec6ea46cb4e6f63cdecf9fec1
+all 1848 live raw inputs cleanly packed, R then A then B, fresh raw output at each cut by inverse
+map 10 to 8 products 220 write turns 7110 complete 11070
+map 8 to 10 products 222 write turns 10644 complete 14640
+binary slots incl raw and scratch 243 E,U loader turns 25710 37122 52e8fd60348ac203be8e72a3accac583f8880dded78655dd31fafa118b19b31d
+11-bit loader, all 1848 rows, R then A then B, literal current packet at every cut by inverse
+'Carrier.rankTwo' depends on axioms: [propext, Quot.sound]
+'Carrier.directOK' does not depend on any axioms
+'Carrier.chainOK' does not depend on any axioms
+'Carrier.recipOK' does not depend on any axioms
+'Carrier.orders' does not depend on any axioms
+E ordered raw P4 count 48
+E native turns per gate [13, 15, 11] full calls 624 observations 1152 flips 2
+U ordered raw P4 count 0
+U native turns per gate [19, 19, 15] full calls 848 observations 1152 flips 2

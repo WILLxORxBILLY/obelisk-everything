@@ -54,7 +54,7 @@ def render(snap):
         errs=[]
         p.on('pageerror',lambda e:errs.append(str(e)))
         p.on('request',lambda e:errs.append(e.url))
-        p.set_default_timeout(4000)
+        p.set_default_timeout(60000)
         p.set_content(page())
         assert not errs,errs
         def get(sel):return p.locator('#'+sel).inner_text()

@@ -1,0 +1,16 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [22,41,73,134,97,146,148,104]
+}
+read r0 = [0,1,0,1,0,1,0,1]
+read r1 = [0,0,1,1,0,0,1,1]
+read r2 = [0,0,0,0,1,1,1,1]
+read zero = other(r0,r0)
+read one = read([zero,[1,1,1,1,1,1,1,1]],compare([p0],[p1]))
+read n0 = change(r1,r2)
+read n1 = other(r2,n0)
+read n2 = change(r0,n1)
+read n3 = other(r2,n2)
+answer = [n3]
+read err0 = other(n3,[0,0,0,0,1,0,1,1])
+prove force(zero,0,err0,0)

@@ -118,6 +118,7 @@ def feedback():
                 for u in range(4):
                     t=y[:2]+(u,)
                     if y[2]|u!=3 or t not in h:continue
+                    assert depth>=10, "flagged frontiers meet below length eleven"
                     w=g[y]+h[t][::-1]
                     if depth%2:w=w[::-1]
                     if not all(w[k]!=w[k+1] for k in range(len(w)-1)):continue
