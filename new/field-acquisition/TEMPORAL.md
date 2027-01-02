@@ -2,6 +2,8 @@
 
 [Experiment](temporal.html) · [Compiler and adversary](temporal.py) · [Evidence ledger](TEMPORAL-SOURCES.md) · [Handoff](HANDOFF.md)
 
+**Update.** [Exact return and width theorem](FLAGS.md) raises the large-width guarantee to 2t and proves it optimal for this menu. The earlier bound below remains valid.
+
 **Yes.** One block of stored directions suffices. The controller loads it before the second space is known, uses it throughout a sequence of late questions, then removes it in two passes. A single adversarial basis choice can charge the larger controller for many independent errors simultaneously.
 
 ![Comparison of guarantees for a fixed number of additional turns, and the phases of one schedule](temporal.svg)

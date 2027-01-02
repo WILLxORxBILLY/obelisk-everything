@@ -73,6 +73,12 @@ The maximum increase from minimum width to saturation is asymptotic to r turns a
 
 One hidden block and one late basis force at least 2g extra turns in 30g+13 observations. This gives sharp linear order in the observation budget while the best coefficient remains open. Run `python3 temporal.py 8` to inspect an adversarial transcript summary.
 
+## Exact return prices
+
+[Proof](FLAGS.md) · [Interactive return lab](flags.html) · [Vector plate](flags.svg) · [Ledger](FLAGS-SOURCES.md)
+
+The temporal menu forces exactly 2t extra turns at large width in 15t+13 observations. Run `python3 flags.py 8` for a large-width transcript or `python3 flags.py 8 4` to see intermediate bounds. The unrestricted odd-rank maximum at linear length remains open. For a fixed frame and an announced basis return use flags.optimal_return.
+
 ## Replay
 
 Use the release ZIP for a self-contained copy of the public interpreter sources, or this folder in the full base repository. The ZIP omits the toolchains and third-party Cargo packages. The public archive lacks obelisk-v8's crate. build.sh copies the documented obelisk-core-stand-in into a temporary tree without modifying the historical interpreter, and requires byte equality with the archived dictionary receipt. This verifies the selected dictionary, not full v8 equivalence. No private v6 sources are required.
@@ -99,4 +105,4 @@ The JSON format uses bit 0 for the first prime, integer row masks, and explicit 
 
 ## Checks and scope
 
-All main commands in the fresh replay exited zero on the recorded versions. Sixty-six .obl files carry 6,110 judgments including deliberate refutations. One flipped claim per file is required to fail. The provisional failed discoveries supply the required repair collisions. Lean checks sixty-eight components independently, see lean.txt, synthesis-lean.txt, carry-lean.txt, zero-lean.txt, order-lean.txt, pattern-lean.txt, scale-lean.txt, dimension-lean.txt, penalty-lean.txt and temporal-lean.txt. The verifier uses independent prime sieving and local tests, not an independent proof of the local-global theorem. The run includes no physical measurements, Diophantine search, or universal speed comparison.
+All main commands in the fresh replay exited zero on the recorded versions. Seventy .obl files carry 6,382 judgments including deliberate refutations. One flipped claim per file is required to fail. The provisional failed discoveries supply the required repair collisions. Lean checks seventy-six components independently, see lean.txt, synthesis-lean.txt, carry-lean.txt, zero-lean.txt, order-lean.txt, pattern-lean.txt, scale-lean.txt, dimension-lean.txt, penalty-lean.txt, temporal-lean.txt and flags-lean.txt. The verifier uses independent prime sieving and local tests, not an independent proof of the local-global theorem. The run includes no physical measurements, Diophantine search, or universal speed comparison.

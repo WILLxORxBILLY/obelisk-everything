@@ -31,11 +31,12 @@ def interpolate(F,G,b,D):
     assert F==G
     return left+right[-2::-1]
 
-def compile_path(b,U,Y,Q,z,R):
+def compile_path(b,U,Y,Q,z,R,*,surplus=0):
     """Q and z are actual rows in span(Y). R is the basis of final edge rows."""
     p,k=len(U),len(Y)
-    n=p+k+1
-    assert Q and p>=k>=2 and rank([b]+U+Y)==n and all(0<x<1<<n for x in [b]+U+Y)
+    assert surplus>=0
+    n=p+k+1+surplus
+    assert Q and p>=k>=2 and rank([b]+U+Y)==p+k+1 and all(0<x<1<<n for x in [b]+U+Y)
     assert rank(Q+[z])==len(Q)+1 and rank(Y+Q+[z]+R)==k==len(R)==rank(R)
     assert total(R)==z
     F=eye(n)
@@ -47,10 +48,23 @@ def compile_path(b,U,Y,Q,z,R):
         assert rank(F)==n
         frames.append(F)
     # Only U known.
-    Z=basis_ker([b]+U,n)+[0]*(p-k)
+    Z=basis_ker([b]+U,n)[:k]+[0]*(p-k)
     w=solve([b]+U,[1]+[0]*p)
     for u,v in zip(U,Z):move(w^v,u)
     move(w,total(U))
+    # Now the entire second loop is disclosed. Pay only for missing pivots.
+    projected=[col(Y,v) for v in Z[:k]]
+    pivots=split(projected)[0]
+    missing=k-len(pivots)
+    replacements=iter(add_independent([projected[i] for i in pivots],eye(k),missing))
+    for i in range(k):
+        if i in pivots:continue
+        a=next(replacements)
+        v=solve([b]+U+Y,[0]*(p+1)+[dot(a,x) for x in eye(k)])
+        F=plus(F,outer(v^Z[i],U[i],n))
+        assert rank(F)==n and row(b,F)==b
+        frames.append(F)
+    assert missing<=surplus
     store=F
     # Y itself is presented by a closed walk of edge differences.
     YF=list(mul(Y,F))
@@ -65,7 +79,7 @@ def compile_path(b,U,Y,Q,z,R):
         assert list(mul(Y,F))==YF
         prev=a
     # Preserve the action on ker[b;U] and clear all other coefficients.
-    chart=inverse(tuple([b]+U+Y))
+    chart=inverse(tuple([b]+U+Y+add_independent([b]+U+Y,eye(n),surplus)))
     H=tuple(row(r,chart)>>(p+1) for r in plus(F,eye(n)))
     G=plus(eye(n),mul(H,Y))
     assert rank(G)==n and row(b,G)==prev and not any(mul(Y,H))
@@ -82,8 +96,9 @@ def compile_path(b,U,Y,Q,z,R):
         x=solve(R,[int(i==j) for j in range(k)])
         move(col(H,col(Y,x)),d)
     assert F==eye(n)
-    out=plan(n,b,frames,list(range(len(frames))),list(range(1,len(frames)-1)))
-    assert out['turns']==2*(5*p+2*k+len(Q)+7)
+    reads=[i for i in range(1,len(frames)-1) if not p+1<i<=p+1+missing]
+    out=plan(n,b,frames,list(range(len(frames))),reads)
+    assert out['turns']==2*(5*p+2*k+len(Q)+7+missing)
     return out
 
 def trap(A,z,g):
@@ -122,13 +137,17 @@ def trap(A,z,g):
     assert rank(plus(eye(k),mul(A,P)))<=k-g
     return R,len(clear),P
 
-def challenge(t,respond):
+def challenge(t,respond,*,exact=False,surplus=None):
     """Give respond(history, old_frame) a full tuple of (read, batch) events.
     Announce the last return by giving all its observed masks, omitting home.
     Normalize the proposed moves and bill the true frames separately.
     """
     params=prices(t)
     k,n=params['k'],params['wide']
+    s=k if surplus is None else surplus
+    assert 1<=s<=k and (exact or surplus is None)
+    n=params['r']+s
+    goal=min(t,(s+1)//2)
     b=1
     U=list(eye(n)[1:k+1])
     F=old=eye(n)
@@ -153,8 +172,9 @@ def challenge(t,respond):
         return out
     visit(walk(b,loop(U)))
     S=plus(F,eye(n))
-    Y=add_independent([b]+U,basis_ker([col(S,e) for e in eye(n)],n),k)
+    Y=add_independent([b]+U,basis_ker([col(S,e) for e in eye(n)],n),s)
     assert not any(mul(Y,S))
+    Y+=add_independent([b]+U+Y,eye(n),k-s)
     visit(walk(b,loop(Y)))
     allrows=[b]+U+Y
     B=tuple(allrows+add_independent(allrows,eye(n),n-len(allrows)))
@@ -170,12 +190,12 @@ def challenge(t,respond):
     acc=[col(A0,e) for e in eye(k)]
     Q=[]
     for j in range(t+1):
-        if a>t or j==t:
+        if a>t or j==t or (exact and a>=goal):
             x=add_independent(L+Q,eye(k),1)[0] if rank(L+Q)<k else add_independent(Q,eye(k),1)[0]
         else:
             # Evaluate all accumulated projected image columns, including A0.
-            if rank(acc)<t:
-                x=outside(k,L+Q,acc)
+            if rank(acc)<(goal if exact else t):
+                x=outside(k,L+Q,acc+list(eye(k)[s:]))
             else:x=add_independent(L+Q,eye(k),1)[0]
         Q.append(x)
         before=F
@@ -186,10 +206,17 @@ def challenge(t,respond):
     D=[b]+U
     for d in D+D[::-1]:visit([b^row(z,Y)^d,b^row(z,Y)])
     H,A=table()
-    assert rank(A)>=t
+    assert rank(A)>=goal
     E=plus(plus(F,eye(n)),mul(H,Y))
-    g=t//2
-    if rank(E)<g:
+    g=goal if exact else t//2
+    if exact:
+        from flags import force_basis,optimal_return
+        K=[col(mul(Y,E),x) for x in eye(n)]
+        R,cut=force_basis(A,z,K,g,rank(E))
+        info=optimal_return(F,b,list(mul(R,Y)))
+        nullity=info["defects"][cut]
+        assert nullity+rank(E)>=g
+    elif rank(E)<g:
         R,cut,P=trap(A,z,g)
         nullity=n-rank(plus(eye(n),mul(mul(H,P),Y)))
         assert nullity>=g
@@ -204,7 +231,7 @@ def challenge(t,respond):
     rest=rank(plus(eye(n),F))
     assert paid>=len(history)+rest and rest>=1+g and len(history)==params['observations']
     return dict(t=t,initial=a,projected=rank(A),outside=rank(E),cut=cut,nullity=nullity,
-                actual=2*paid,normalized=2*(len(history)+rest),minimum=params['wide_min'],
+                actual=2*paid,normalized=2*(len(history)+rest),minimum=params['narrow']+2*g,
                 choices=Q,return_basis=R,table=A)
 
 def greedy(history,F):

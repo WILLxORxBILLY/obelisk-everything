@@ -109,6 +109,13 @@ python3 check_temporal.py > temporal-check.json
 cmp temporal-check.json "$here/temporal-check.json"
 lean Temporal.lean > temporal-lean.txt
 cmp temporal-lean.txt "$here/temporal-lean.txt"
+python3 flags_native.py
+cmp flags.json "$here/flags.json"
+diff -qr flags-native "$here/flags-native"
+python3 check_flags.py > flags-check.json
+cmp flags-check.json "$here/flags-check.json"
+lean Flags.lean > flags-lean.txt
+cmp flags-lean.txt "$here/flags-lean.txt"
 if [ "${VISUALS:-0}" = 1 ]; then
     python3 visuals.py
     cmp explorer.html "$here/explorer.html"
@@ -148,5 +155,9 @@ if [ "${VISUALS:-0}" = 1 ]; then
     cmp temporal.html "$here/temporal.html"
     cmp temporal.svg "$here/temporal.svg"
     python3 temporal_ui.py
+    python3 flags_view.py
+    cmp flags.html "$here/flags.html"
+    cmp flags.svg "$here/flags.svg"
+    python3 flags_ui.py
 fi
 echo PASS

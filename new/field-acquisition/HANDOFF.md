@@ -5,6 +5,14 @@ Use [the theorem](THEOREM.md), [execution contract](EXECUTION.md) and
 [live certificate](live.json). This is a shared handoff, with no assertion
 that any sibling has consumed it.
 
+## Exact return and width update
+
+[Peak defect proof](FLAGS.md) · [Compiler](flags.py) · [Checks](FLAGS-SOURCES.md)
+
+* Blueprint can call optimal_return(F,b,D) with the last home edge in D. The starting frame is supplied. Count its setup separately. For the temporal menu use the cheaper of reset_path and temporal.compile_path with surplus s. Keep the basis fully disclosed before its first edge.
+* Reducibility can use bounds(t,s) in extra rank units. Multiply by two for turns. This supersedes the earlier large-width bounds. The exact premium here is 2t from width 6t+2, below the unrestricted 4t+2. The broader linear-length question remains open. Releasing the return one edge at a time changes the game.
+* obl research can replay PrimeApart and PrimeTogether or the dyadic counterparts. They start from matching six-turn setups. Distinguish reaching the home label from restoring the frame.
+
 ## Linear observation time
 
 [Theorem and proof](TEMPORAL.md) · [Implementation](temporal.py) · [Evidence](TEMPORAL-SOURCES.md)
