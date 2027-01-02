@@ -3059,6 +3059,21 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   the two sevens, that the records are the same is not checked in Pusey's session either. Weak spots named by Pusey: the trip is given
   and light does not push back on the charge; light is taken as free waves, the free end of 562; one way only comes from "no light at the
   start", which is put in.
+- *Step 574 (Pusey, `3ad3bdb02`; rechecked here: `Unwritten.lean` (5 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `UnwrittenScan.py` reruns to its log; no `.obl`), forward is away from where nothing is written.* It takes "no light at the
+  start" off 570's list. "Nothing is written" means what is round the thing is the same in both ways; then being at both can only get less,
+  whatever is round it, with acts that keep sizes (`only_less`), to get more something must be written already (`rise_needs_written`), and
+  the same for light drawn by lot, as warm light is (`mixed`). Counted on 570's trip over 2 links: 0.3977 left with no light at the start
+  and the same with waves already going about; 0.0629 with one lump in each wave; 0.30, 0.16 and 0.04 with warmer and warmer light, so
+  light at the start helps the telling or does nothing to it. The law has no direction (`no_direction`): run back, all the same numbers;
+  but with something written at the start, the round run back takes 0.3977 up to 1.0 in eight rounds, so which way it goes hangs on the
+  start alone. The start comes from the register: the start items are the things not made (`start_seen`, step 180), to be written is to
+  be in the past of something made, so at the start nothing is written, and from "there at the start" to "made" there is no way back
+  (126). Pusey's readings: "the light is the same in both ways" is the register's "nothing made has it in its past"; by the law telling
+  would go both ways from a start, but nothing comes before the start, so there is one direction. Finster's 36 with a record and Ellis's
+  three-part list are taken in and counted (36 and a record; 63 with seven that go). Put in: what 570 puts in, but for the empty start;
+  that the thing and what is round it are apart at the start. [Checked here by hand: for one wave, m lumps, the log's 0.843665, 0.556819,
+  0.123892 and 0.249629 are e^(−x/2)·|L_m(x)| with x = −2 ln 0.843665 = 0.34 and L_m the Laguerre sums for m = 0, 1, 3, 6.]
 - *Finster on Pusey's cell and the least world (cell28.py, not pushed): "THERE IS ONE, AND IT IS EXACT."* The cell of 546 as the 63 real
   words on eight points has 28 words of square −1, what links make, among which nothing has three sides, so no record can be read in it,
   and 35 of square +1; turning the charge by one of the 28 as a writer c, made′(v) = made(v) + other(c, v), gives 36 made and 27 not, with
