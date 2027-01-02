@@ -1,0 +1,27 @@
+N = 4
+PASS  1 a kept witness shows each probe exactly what its actor shows (or nothing, if the turn did not fire)
+NOTE  2 (not a test: it follows from check 1, a witness item is its actor or zero, so it cannot fail for any start set) from 15 start sets (14 smaller than V), closing under witnesses three rounds adds no profile outside the start set and zero: holds for 15 of them
+PASS  2b contrast, a test of the closure routine: closing the same start sets under produce adds new profiles from 6 of them
+NOTE  3 (not a test: it follows from check 1, since adding zero adds no positive pair) from the same start sets, the positive comparisons among items do not change after witnesses are added: holds for 15 of 15
+PASS  3b contrast, a test of the closure routine: under produce the positive comparisons grow from 6 of them
+    (with every element of V as an item, as in the earlier version: 3 positive comparisons; nothing can be added inside V)
+PASS  4 the fired bit is fixed by actor and before-state (it is B(a,x)); it is new only against the final state
+    turn sequences of length 1: 3 distinct traces (3^1 words over the nonzero actors); every witness profile lies in V, which has 4 elements (by definition, not computed)
+    turn sequences of length 2: 9 distinct traces (3^2 words over the nonzero actors); every witness profile lies in V, which has 4 elements (by definition, not computed)
+    turn sequences of length 3: 27 distinct traces (3^3 words over the nonzero actors); every witness profile lies in V, which has 4 elements (by definition, not computed)
+NOTE  6 (not a test: a deterministic machine with N states, a supplied view and a supplied start has at most N F22 states by construction) F22 merges the 40 traces into 3 states (N = 4)
+PASS  7 two witnesses of the same actor combine by XOR to the actor (one fired) or to zero (both or neither fired): only parity survives
+N = 16
+PASS  1 a kept witness shows each probe exactly what its actor shows (or nothing, if the turn did not fire)
+NOTE  2 (not a test: it follows from check 1, a witness item is its actor or zero, so it cannot fail for any start set) from 560 start sets (560 smaller than V), closing under witnesses three rounds adds no profile outside the start set and zero: holds for 560 of them
+PASS  2b contrast, a test of the closure routine: closing the same start sets under produce adds new profiles from 480 of them
+NOTE  3 (not a test: it follows from check 1, since adding zero adds no positive pair) from the same start sets, the positive comparisons among items do not change after witnesses are added: holds for 560 of 560
+PASS  3b contrast, a test of the closure routine: under produce the positive comparisons grow from 480 of them
+    (with every element of V as an item, as in the earlier version: 60 positive comparisons; nothing can be added inside V)
+PASS  4 the fired bit is fixed by actor and before-state (it is B(a,x)); it is new only against the final state
+    turn sequences of length 1: 15 distinct traces (15^1 words over the nonzero actors); every witness profile lies in V, which has 16 elements (by definition, not computed)
+    turn sequences of length 2: 225 distinct traces (15^2 words over the nonzero actors); every witness profile lies in V, which has 16 elements (by definition, not computed)
+    turn sequences of length 3: 3375 distinct traces (15^3 words over the nonzero actors); every witness profile lies in V, which has 16 elements (by definition, not computed)
+NOTE  6 (not a test: a deterministic machine with N states, a supplied view and a supplied start has at most N F22 states by construction) F22 merges the 3616 traces into 15 states (N = 16)
+PASS  7 two witnesses of the same actor combine by XOR to the actor (one fired) or to zero (both or neither fired): only parity survives
+ALL PASS

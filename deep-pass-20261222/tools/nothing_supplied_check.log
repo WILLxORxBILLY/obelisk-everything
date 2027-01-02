@@ -1,0 +1,7 @@
+(1) 202 starts up to 6 items; 160 have more than one symmetry class of positive pairs; in 159 of these the endpoint-degree signature (a first-order condition with no names or constants) splits the block
+(2) in-place turns one after another: 42 of 42 small starts give an order-dependent outcome
+(3) in-place turns all at once, read from the state before the block: 58 starts stop, 144 cycle
+(4) repeat rounds, connected starts: one item per pair: 3-meaning {'exact': 6, 'cycle': 10, 'other': 0}, more than 3 meanings 126 equal weight, 0 not; two items per pair: 3-meaning {'exact': 2, 'cycle': 14, 'other': 0}, more than 3 meanings 126 equal weight, 0 not
+(5) once per positive pair of present meanings each round, connected starts: 142 within 1e-3 of equal weight after 3000 rounds, 0 not
+NOTE: a produce block gives the same items in every order by construction, and the constant 1 adds only zero-profile items under produce; neither is tested here.
+PASS first-order conditions with no names split the block in some starts; in-place turns one after another depend on order, while all at once they are order-free and cycle in some starts; repeat rounds bring every connected start with more than 3 meanings to equal weight, with one or two items per pair, and 3-meaning starts reach exactly 1/3 or a lasting two-round cycle

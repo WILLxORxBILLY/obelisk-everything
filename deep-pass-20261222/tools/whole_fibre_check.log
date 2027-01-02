@@ -1,0 +1,22 @@
+fibre: every graph with at least one edge on 2 to 6 items (every starting otherness table), up to relabelling: 202
+reach hangs together | meanings reached | contraction ratio at equal weight | starts | of them ending at equal weight
+  True    3  1.0      36    5
+  True   10  0.6667   65   65
+  True   15  0.5      41   41
+  True   21  0.6      11   11
+  True   36  0.4      32   32
+  False   6  2.0      13    1
+  False   9  2.0       1    0
+  False  13  None      3    0
+  a step happens                                                                     ForcedTrue (0,)
+  no last step (still growing at round 11)                                           ForcedTrue (0,)
+  shares settle (period at most 2)                                                   ForcedTrue (0,)
+  shares end at equal weight on what is reached                                      Free (0, 3)
+  equal weight, given reach hangs together and has more than 3 meanings              ForcedTrue (9,)
+  every connected family has the same number of positive pairs per meaning           ForcedTrue (0,)
+  contraction ratio < 1, given reach hangs together and has more than 3 meanings     ForcedTrue (9,)
+record = (hangs together, meanings reached): groups where it does not settle "ends at equal weight" (corrected after audit I: every group checked): [(False, 6), (True, 3)]
+split reaches: in every one, one silent piece ends with all the weight, unless the pieces are exactly tied: True
+  exact process, 20 rounds, start [(0, 1), (0, 3), (1, 2)]: 10 meanings, shares from 0.09995 to 0.10003
+  exact process, 20 rounds, start [(0, 1), (1, 2), (2, 3), (0, 3), (0, 2)]: 3 meanings, shares from 0.32380 to 0.35240
+PASS over every starting table up to 6 items: a step and no last step are forced; whenever the reached family hangs together and has more than 3 meanings, the shares end at exactly equal weight from every start checked (the equal split contracts); the one-qubit family swings for ever; in split reaches the leading piece takes all the weight

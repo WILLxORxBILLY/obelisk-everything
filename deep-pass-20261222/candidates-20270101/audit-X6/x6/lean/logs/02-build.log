@@ -1,0 +1,238 @@
+# 2027-01-02T04:22:33Z  lean: Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
+# mathlib: 9837ca9d65d9de6fad1ef4381750ca688774e608
+$ lake build Mathlib --no-build   # Mathlib must come from the cache, not be rebuilt
+Build completed successfully.
+[exit 0]
+$ lake build
+✔ [5700/5853] Replayed Mathlib.Tactic.ITauto
+✔ [5701/5853] Replayed Mathlib.Tactic.Linarith.Oracle.FourierMotzkin
+✔ [5702/5853] Replayed Mathlib.Tactic.Linter.AdmitLinter
+✔ [5703/5853] Replayed Mathlib.Tactic.Linter.TextBased
+✔ [5704/5853] Replayed Mathlib.Tactic.ModCases
+✔ [5705/5853] Replayed Mathlib.Tactic.NormNum.BigOperators
+✔ [5706/5853] Replayed Mathlib.Tactic.NormNum.IsCoprime
+✔ [5707/5853] Replayed Mathlib.Tactic.NormNum.LegendreSymbol
+✔ [5708/5853] Replayed Mathlib.Tactic.NormNum.NatSqrt
+✔ [5709/5853] Replayed Mathlib.Tactic.NormNum.PowMod
+✔ [5710/5853] Replayed Mathlib.Tactic.ProdAssoc
+✔ [5711/5853] Replayed Mathlib.Tactic.Recall
+✔ [5712/5853] Replayed Mathlib.Tactic.ReduceModChar.Ext
+✔ [5713/5853] Replayed Mathlib.Tactic.ReduceModChar
+✔ [5714/5853] Replayed Mathlib.Tactic.Replace
+✔ [5715/5853] Replayed Mathlib.Tactic.RewriteSearch
+✔ [5716/5853] Replayed Mathlib.Tactic.Sat.FromLRAT
+✔ [5717/5853] Replayed ProofWidgets.Component.PenroseDiagram
+✔ [5718/5853] Replayed ProofWidgets.Presentation.Expr
+✔ [5719/5853] Replayed Mathlib.Tactic.Widget.CommDiag
+✔ [5720/5853] Replayed Mathlib.Tactic.Widget.GCongr
+✔ [5721/5853] Replayed Mathlib.Tactic.Widget.InteractiveUnfold
+✔ [5722/5853] Replayed ProofWidgets.Component.Panel.Basic
+✔ [5723/5853] Replayed ProofWidgets.Component.HtmlDisplay
+✔ [5724/5853] Replayed Mathlib.Tactic.Widget.StringDiagram
+✔ [5725/5853] Replayed Mathlib.Tactic
+✔ [5726/5853] Replayed Mathlib.Testing.Plausible.Functions
+✔ [5727/5853] Replayed Mathlib.Testing.Plausible.Sampleable
+✔ [5728/5853] Replayed Mathlib.Testing.Plausible.Testable
+✔ [5729/5853] Replayed Mathlib.Topology.Exterior
+✔ [5730/5853] Replayed Mathlib.Topology.Compactness.Exterior
+✔ [5731/5853] Replayed Mathlib.Topology.AlexandrovDiscrete
+✔ [5732/5853] Replayed Mathlib.Topology.Algebra.Algebra.Rat
+✔ [5733/5853] Replayed Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+✔ [5734/5853] Replayed Mathlib.Topology.Algebra.ClopenNhdofOne
+✔ [5735/5853] Replayed Mathlib.Topology.Algebra.Group.OpenMapping
+✔ [5736/5853] Replayed Mathlib.Topology.Algebra.Group.SubmonoidClosure
+✔ [5737/5853] Replayed Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+✔ [5738/5853] Replayed Mathlib.Topology.Algebra.Localization
+✔ [5739/5853] Replayed Mathlib.Topology.Algebra.Module.Alternating.Basic
+✔ [5740/5853] Replayed Mathlib.Topology.Algebra.Module.Alternating.Topology
+✔ [5741/5853] Replayed Mathlib.Topology.Algebra.Module.LinearPMap
+✔ [5742/5853] Replayed Mathlib.Topology.Algebra.Module.ModuleTopology
+✔ [5743/5853] Replayed Mathlib.Topology.Algebra.MvPolynomial
+✔ [5744/5853] Replayed Mathlib.Topology.Algebra.NonUnitalAlgebra
+✔ [5745/5853] Replayed Mathlib.Topology.Algebra.NonUnitalStarAlgebra
+✔ [5746/5853] Replayed Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+✔ [5747/5853] Replayed Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
+✔ [5748/5853] Replayed Mathlib.Topology.Algebra.PontryaginDual
+✔ [5749/5853] Replayed Mathlib.Topology.Algebra.ProperAction.Basic
+✔ [5750/5853] Replayed Mathlib.Topology.Maps.Proper.CompactlyGenerated
+✔ [5751/5853] Replayed Mathlib.Topology.Algebra.ProperAction.ProperlyDiscontinuous
+✔ [5752/5853] Replayed Mathlib.Topology.Algebra.ProperConstSMul
+✔ [5753/5853] Replayed Mathlib.Topology.Algebra.Valued.LocallyCompact
+✔ [5754/5853] Replayed Mathlib.Topology.Baire.BaireMeasurable
+✔ [5755/5853] Replayed Mathlib.Topology.Category.TopCat.Sphere
+✔ [5756/5853] Replayed Mathlib.Topology.CWComplex
+✔ [5757/5853] Replayed Mathlib.Topology.Category.Born
+✔ [5758/5853] Replayed Mathlib.Topology.Category.Compactum
+✔ [5759/5853] Replayed Mathlib.Topology.Category.FinTopCat
+✔ [5760/5853] Replayed Mathlib.Topology.Category.Locale
+✔ [5761/5853] Replayed Mathlib.Topology.Category.Profinite.Product
+✔ [5762/5853] Replayed Mathlib.Topology.Category.Profinite.Nobeling
+✔ [5763/5853] Replayed Mathlib.Topology.Category.Profinite.Projective
+✔ [5764/5853] Replayed Mathlib.Topology.Category.Stonean.Adjunctions
+✔ [5765/5853] Replayed Mathlib.Topology.Category.TopCat.EffectiveEpi
+✔ [5766/5853] Replayed Mathlib.Topology.Category.UniformSpace
+✔ [5767/5853] Replayed Mathlib.Topology.Compactification.OnePointEquiv
+✔ [5768/5853] Replayed Mathlib.Topology.Compactness.DeltaGeneratedSpace
+✔ [5769/5853] Replayed Mathlib.Topology.Compactness.PseudometrizableLindelof
+✔ [5770/5853] Replayed Mathlib.Topology.Connected.Separation
+✔ [5771/5853] Replayed Mathlib.Topology.ContinuousMap.BoundedCompactlySupported
+✔ [5772/5853] Replayed Mathlib.Topology.ContinuousMap.Interval
+✔ [5773/5853] Replayed Mathlib.Topology.ContinuousMap.LocallyConstant
+✔ [5774/5853] Replayed Mathlib.Topology.ContinuousMap.SecondCountableSpace
+✔ [5775/5853] Replayed Mathlib.Topology.ContinuousMap.Sigma
+✔ [5776/5853] Replayed Mathlib.Topology.ContinuousMap.T0Sierpinski
+✔ [5777/5853] Replayed Mathlib.Topology.Covering
+✔ [5778/5853] Replayed Mathlib.Topology.DerivedSet
+✔ [5779/5853] Replayed Mathlib.Topology.Germ
+✔ [5780/5853] Replayed Mathlib.Topology.Hom.Open
+✔ [5781/5853] Replayed Mathlib.Topology.Homotopy.HSpaces
+✔ [5782/5853] Replayed Mathlib.Topology.Homotopy.HomotopyGroup
+✔ [5783/5853] Replayed Mathlib.Topology.Instances.CantorSet
+✔ [5784/5853] Replayed Mathlib.Topology.Instances.ENat
+✔ [5785/5853] Replayed Mathlib.Topology.Instances.PNat
+✔ [5786/5853] Replayed Mathlib.Topology.Instances.RatLemmas
+✔ [5787/5853] Replayed Mathlib.Topology.Instances.ZMod
+✔ [5788/5853] Replayed Mathlib.Topology.List
+✔ [5789/5853] Replayed Mathlib.Topology.Maps.Proper.UniversallyClosed
+✔ [5790/5853] Replayed Mathlib.Topology.MetricSpace.Closeds
+✔ [5791/5853] Replayed Mathlib.Topology.MetricSpace.GromovHausdorffRealized
+✔ [5792/5853] Replayed Mathlib.Topology.MetricSpace.Kuratowski
+✔ [5793/5853] Replayed Mathlib.Topology.MetricSpace.GromovHausdorff
+✔ [5794/5853] Replayed Mathlib.Topology.MetricSpace.HausdorffDimension
+✔ [5795/5853] Replayed Mathlib.Topology.MetricSpace.HolderNorm
+✔ [5796/5853] Replayed Mathlib.Topology.MetricSpace.Infsep
+✔ [5797/5853] Replayed Mathlib.Topology.MetricSpace.ShrinkingLemma
+✔ [5798/5853] Replayed Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+✔ [5799/5853] Replayed Mathlib.Topology.Metrizable.ContinuousMap
+✔ [5800/5853] Replayed Mathlib.Topology.Order.LowerUpperTopology
+✔ [5801/5853] Replayed Mathlib.Topology.Order.UpperLowerSetTopology
+✔ [5802/5853] Replayed Mathlib.Topology.Order.ScottTopology
+✔ [5803/5853] Replayed Mathlib.Topology.OmegaCompletePartialOrder
+✔ [5804/5853] Replayed Mathlib.Topology.Order.Bounded
+✔ [5805/5853] Replayed Mathlib.Topology.Specialization
+✔ [5806/5853] Replayed Mathlib.Topology.Order.Category.AlexDisc
+✔ [5807/5853] Replayed Mathlib.Topology.Order.Category.FrameAdjunction
+✔ [5808/5853] Replayed Mathlib.Topology.Order.Filter
+✔ [5809/5853] Replayed Mathlib.Topology.Order.Hom.Basic
+✔ [5810/5853] Replayed Mathlib.Topology.Order.Hom.Esakia
+✔ [5811/5853] Replayed Mathlib.Topology.Order.LawsonTopology
+✔ [5812/5853] Replayed Mathlib.Topology.Order.NhdsSet
+✔ [5813/5853] Replayed Mathlib.Topology.Order.PartialSups
+✔ [5814/5853] Replayed Mathlib.Topology.Order.Priestley
+✔ [5815/5853] Replayed Mathlib.Topology.Partial
+✔ [5816/5853] Replayed Mathlib.Topology.PreorderRestrict
+✔ [5817/5853] Replayed Mathlib.Topology.Separation.NotNormal
+✔ [5818/5853] Replayed Mathlib.Topology.Sets.Order
+✔ [5819/5853] Replayed Mathlib.Topology.Sheaves.LocallySurjective
+✔ [5820/5853] Replayed Mathlib.Topology.Sheaves.MayerVietoris
+✔ [5821/5853] Replayed Mathlib.Topology.Sheaves.PUnit
+✔ [5822/5853] Replayed Mathlib.Topology.Sheaves.SheafCondition.EqualizerProducts
+✔ [5823/5853] Replayed Mathlib.Topology.Sheaves.Sheafify
+✔ [5824/5853] Replayed Mathlib.Topology.Sheaves.Skyscraper
+✔ [5825/5853] Replayed Mathlib.Topology.UniformSpace.AbsoluteValue
+✔ [5826/5853] Replayed Mathlib.Topology.UniformSpace.CompareReals
+✔ [5827/5853] Replayed Mathlib.Topology.UniformSpace.Dini
+✔ [5828/5853] Replayed Mathlib.Topology.UniformSpace.OfCompactT2
+✔ [5829/5853] Replayed Mathlib.Util.AssertNoSorry
+✔ [5830/5853] Replayed Mathlib.Util.Export
+✔ [5831/5853] Replayed Mathlib.Util.FormatTable
+✔ [5832/5853] Replayed Mathlib.Util.GetAllModules
+✔ [5833/5853] Replayed Mathlib.Util.LongNames
+✔ [5834/5853] Replayed Mathlib.Util.ParseCommand
+✔ [5835/5853] Replayed Mathlib.Util.SleepHeartbeats
+✔ [5836/5853] Replayed Mathlib.Util.TermBeta
+✔ [5837/5853] Replayed Mathlib
+ℹ [5838/5853] Built Obelisk.Ratio
+info: ././././Obelisk/Ratio.lean:179:0: 'Obelisk.lemma_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Ratio.lean:180:0: 'Obelisk.lemma_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5839/5853] Built Obelisk.Ring
+info: ././././Obelisk/Ring.lean:419:0: 'Obelisk.same_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Ring.lean:420:0: 'Obelisk.start_must_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Ring.lean:421:0: 'Obelisk.order_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Ring.lean:422:0: 'Obelisk.at_most_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Ring.lean:423:0: 'Obelisk.reverse_lawful' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Ring.lean:424:0: 'Obelisk.ring_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5840/5853] Built Obelisk.Acts
+info: ././././Obelisk/Acts.lean:147:0: 'Obelisk.every_run_can_go_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Acts.lean:148:0: 'Obelisk.same_meaning' depends on axioms: [propext, Quot.sound]
+info: ././././Obelisk/Acts.lean:149:0: 'Obelisk.opposite_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5841/5853] Built Obelisk.Signs
+info: ././././Obelisk/Signs.lean:208:0: 'Obelisk.same_values_other_bearers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Signs.lean:209:0: 'Obelisk.disjoint_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Signs.lean:210:0: 'Obelisk.opposite_act_alike' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Signs.lean:211:0: 'Obelisk.one_bit_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Signs.lean:212:0: 'Obelisk.scalar_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Signs.lean:213:0: 'Obelisk.alike_iff_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Signs.lean:214:0: 'Obelisk.third_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Signs.lean:215:0: 'Obelisk.one_or_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Signs.lean:216:0: 'Obelisk.half_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5842/5853] Built Obelisk.Rounds
+ℹ [5843/5853] Built Obelisk.Limit
+ℹ [5844/5853] Built Obelisk.GaussianTop
+info: ././././Obelisk/GaussianTop.lean:584:0: 'Obelisk.sector_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/GaussianTop.lean:585:0: 'Obelisk.gaussian_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5845/5853] Built Obelisk.Equal
+ℹ [5846/5853] Built Obelisk.Main
+info: ././././Obelisk/Main.lean:215:0: 'Obelisk.rounds_become_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Main.lean:216:0: 'Obelisk.nonzero_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Main.lean:217:0: 'Obelisk.nonzero_become_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5847/5853] Built Obelisk.Apart
+info: ././././Obelisk/Apart.lean:102:0: 'Obelisk.told_apart_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Apart.lean:103:0: 'Obelisk.told_apart_become_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5848/5853] Built Obelisk.Gaussian
+info: ././././Obelisk/Gaussian.lean:615:0: 'Obelisk.gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Gaussian.lean:616:0: 'Obelisk.gap_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Gaussian.lean:617:0: 'Obelisk.tetrahedron_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Gaussian.lean:618:0: 'Obelisk.tetrahedron_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Gaussian.lean:619:0: 'Obelisk.tetrahedron_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Gaussian.lean:620:0: 'Obelisk.tetrahedron_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Gaussian.lean:621:0: 'Obelisk.sym_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Gaussian.lean:622:0: 'Obelisk.det_of_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Gaussian.lean:623:0: 'Obelisk.one_party_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Gaussian.lean:624:0: 'Obelisk.one_party_mixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/Gaussian.lean:625:0: 'Obelisk.ratio_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5849/5853] Built Obelisk.Swing
+info: ././././Obelisk/Swing.lean:125:0: 'Obelisk.three_meanings_swing' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5850/5853] Built Obelisk.GaussianLow
+info: ././././Obelisk/GaussianLow.lean:900:0: 'Obelisk.gaussian_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/GaussianLow.lean:901:0: 'Obelisk.gaussian_sign_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/GaussianLow.lean:902:0: 'Obelisk.gaussian_sign_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5851/5853] Built Obelisk.GaussianSharp
+info: ././././Obelisk/GaussianSharp.lean:457:0: 'Obelisk.gaussian_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/GaussianSharp.lean:458:0: 'Obelisk.gaussian_sharp_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Obelisk/GaussianSharp.lean:459:0: 'Obelisk.gaussian_sharp_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5852/5853] Built Obelisk
+✔ [5853/5853] Ran «obelisk-results»/Obelisk:leanArts
+Build completed successfully.
+[lake build exit 0, 150 s]
+
+$ lake env lean Obelisk/Gaussian.lean
+'Obelisk.gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.gap_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.tetrahedron_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.tetrahedron_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.tetrahedron_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.tetrahedron_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.sym_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.det_of_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.one_party_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.one_party_mixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.ratio_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0, 44 s]
+
+$ lake env lean Obelisk/GaussianLow.lean
+'Obelisk.gaussian_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.gaussian_sign_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.gaussian_sign_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0, 40 s]
+
+$ lake env lean Obelisk/GaussianSharp.lean
+'Obelisk.gaussian_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.gaussian_sharp_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.gaussian_sharp_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0, 30 s]
+
+$ lake env lean Obelisk/GaussianTop.lean
+'Obelisk.sector_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.gaussian_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0, 30 s]

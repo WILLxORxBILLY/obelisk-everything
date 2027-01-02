@@ -1,0 +1,18 @@
+C4 outcome determinism
+[PASS] no beta with n_j . beta = +-1 on all 12 axes (frame A forces beta in {+-1}^4, then the axis +-beta/2 gives |n.beta| = 2)
+[PASS] for every beta in {+-1}^4 some B/C axis has |n.beta| = 2
+  two-effect equal-weight relations: 282 (216 non-trivial under OD)  (0.3s)
+[PASS] no {0,1} assignment respects all two-effect relations
+[PASS] all six draft equations are genuine two-effect equivalences (sums agree)
+[PASS] the six equations admit 0 deterministic assignments (main.tex:57 claim)
+[PASS] only FOUR of them are needed: {R1b,R2b,R3a,R3b} already admit 0 assignments
+  assignments left after removing each of the six (R1a,R1b,R2a,R2b,R3a,R3b): [0, 40, 0, 40, 40, 40]
+[PASS] NEGATIVE CONTROL draft claim 'strictly irreducible: removing any one restores 40 assignments' ([40]*6) (property must fail; it failed) :: [0, 40, 0, 40, 40, 40]
+[PASS] integer combination R1b - R2b + R3a + R3b reads 2(x_7 + x_2 - x_10) + 1 = 0 up to sign (0-based) :: [0, 0, -2, 0, 0, 0, 0, -2, 0, 0, 2, 0] const 1
+  MILP minimum set of obstructing relations: 3
+    E[+n3] + E[-n2] = E[+n7] + E[-n6]   (common sum ['0', '0', '-1', '1'])
+    E[+n11] + E[-n10] = E[-n2] + E[-n3]   (common sum ['0', '0', '-1', '-1'])
+    E[+n6] + E[-n10] = E[+n11] + E[-n7]   (common sum ['0', '0', '0', '-1'])
+[PASS] the MILP's 3 relations admit 0 assignments (exact bitset check)
+[PASS] exhaustive: no set of 2 relations obstructs determinism (0.0s)
+SUMMARY: 10 checks, 0 failures

@@ -1,0 +1,636 @@
+{
+ "candidate": "Complete Characterization of Quadratic Bell Constraints for All n-Qubit Pure States via Characteristic-2 Frobenius-Pigeonhole Rigidity (local manuscript dated 2026-12-19)",
+ "pin_commit": "d92abba426b55635cc47e15e88d22c280556e9bf",
+ "checked": "2027-01-01 (UTC)",
+ "laws": {
+  "ID": "identical copies: b(q) = |<Phi_q|psi (x) psi>|^2 = 2^-n |psi^T P_q psi|^2 (Aguilar et al. Def. 3, Eqs. 27 and 29; Haug Eq. B2)",
+  "CJ": "conjugated copy: b(q) = |<Phi_q|psi (x) conj psi>|^2 = 2^-n <psi|P_q|psi>^2 (manuscript main.tex line 26, literal)"
+ },
+ "pins_replayed": "63/63 pins verified",
+ "state_counts": {
+  "n1_ID": 632,
+  "n1_CJ": 632,
+  "n2_ID": 925,
+  "n2_CJ": 925,
+  "n3_ID": 246,
+  "n3_CJ": 246,
+  "n4_ID": 14,
+  "n4_CJ": 14
+ },
+ "counterexamples_to_any_expected_test": 0,
+ "claims": {
+  "T1_all_pure_reduction (register C017; main.tex Theorem 1)": {
+   "pins": [
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/paper-07-quadratic-bell-rigidity/main.tex:30-33",
+    "2a6cc7027:new/joint-acquisition-frontier/UNPUBLISHED-THEOREM-REGISTER-20261231.md:58-59"
+   ],
+   "status": {
+    "ID law, linear span of exact affine stabilizer equations and exact partial swaps in ALL Clifford frames": "holds: exact checks with no counterexample; proof = Haug Thm 1 (stabilizer-free) + stabilizer removal and restriction + our Lemma N1",
+    "ID law, products with affine factors + core partial swaps (Haug/Rigidity.md form)": "holds: no counterexample in exact checks",
+    "ID law, linear span with core-only partial swaps": "fails for every state with a stabilizer (least countermodel |00>, f = x1 + x0*x1 in our coordinates)",
+    "CJ law (manuscript's own definition), with CJ-frame (twisted) partial swaps": "holds in the same two span forms (no counterexample), but exactness of a partial swap then means pure AND real marginal in that frame, not purity"
+   },
+   "exact_checks": {
+    "n1_ID": {
+     "char": "632/632",
+     "affine_ok": "632/632",
+     "family_exact": "632/632",
+     "gen_ideal": "632/632",
+     "gen_lin": "632/632",
+     "gen_ideal_core_only": "144/144",
+     "core_idem": "488/488",
+     "interp": "488/488",
+     "c_equals_arf": "488/488",
+     "boolean_commute": "488/488",
+     "boolean_closed": "488/488",
+     "dimK_eq_atoms": "488/488",
+     "dim_formula": "8/8"
+    },
+    "n1_CJ": {
+     "char": "632/632",
+     "affine_ok": "632/632",
+     "family_exact": "632/632",
+     "gen_ideal": "632/632",
+     "gen_lin": "632/632",
+     "gen_ideal_core_only": "144/144",
+     "core_idem": "488/488",
+     "interp": "488/488",
+     "boolean_commute": "488/488",
+     "boolean_closed": "488/488"
+    },
+    "n2_ID": {
+     "char": "925/925",
+     "affine_ok": "925/925",
+     "family_exact": "925/925",
+     "gen_ideal": "925/925",
+     "gen_lin": "925/925",
+     "dim_formula": "522/522",
+     "gen_ideal_core_only": "355/355",
+     "core_idem": "570/570",
+     "interp": "570/570",
+     "c_equals_arf": "570/570",
+     "boolean_commute": "570/570",
+     "boolean_closed": "570/570",
+     "dimK_eq_atoms": "570/570"
+    },
+    "n2_CJ": {
+     "char": "925/925",
+     "affine_ok": "925/925",
+     "family_exact": "925/925",
+     "gen_ideal": "925/925",
+     "gen_lin": "925/925",
+     "gen_ideal_core_only": "355/355",
+     "core_idem": "570/570",
+     "interp": "570/570",
+     "boolean_commute": "570/570",
+     "boolean_closed": "570/570"
+    },
+    "n3_ID": {
+     "affine_ok": "246/246",
+     "family_exact": "246/246",
+     "gen_ideal": "246/246",
+     "gen_lin": "246/246",
+     "dim_formula": "193/193",
+     "gen_ideal_core_only": "73/73",
+     "char": "11/11",
+     "core_idem": "173/173",
+     "interp": "173/173",
+     "c_equals_arf": "173/173",
+     "boolean_commute": "173/173",
+     "boolean_closed": "173/173",
+     "dimK_eq_atoms": "173/173"
+    },
+    "n3_CJ": {
+     "affine_ok": "246/246",
+     "family_exact": "246/246",
+     "gen_ideal": "246/246",
+     "gen_lin": "246/246",
+     "gen_ideal_core_only": "73/73",
+     "char": "11/11",
+     "core_idem": "173/173",
+     "interp": "173/173",
+     "boolean_commute": "173/173",
+     "boolean_closed": "173/173"
+    }
+   },
+   "n4": [
+    {
+     "name": "M4 Higuchi-Sudbery",
+     "law": "ID",
+     "k": 2,
+     "dimK": 17,
+     "r_obs": 2,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": null
+    },
+    {
+     "name": "TxTxTxT",
+     "law": "ID",
+     "k": 0,
+     "dimK": 4,
+     "r_obs": 4,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": true
+    },
+    {
+     "name": "C0(TTTT)",
+     "law": "ID",
+     "k": 0,
+     "dimK": 4,
+     "r_obs": 4,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": true
+    },
+    {
+     "name": "C1(TTTT)",
+     "law": "ID",
+     "k": 0,
+     "dimK": 4,
+     "r_obs": 4,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": true
+    },
+    {
+     "name": "C2(TTTT)",
+     "law": "ID",
+     "k": 0,
+     "dimK": 4,
+     "r_obs": 4,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": true
+    },
+    {
+     "name": "C0(G2xG2)",
+     "law": "ID",
+     "k": 0,
+     "dimK": 2,
+     "r_obs": 2,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": true
+    },
+    {
+     "name": "C1(G2xG2)",
+     "law": "ID",
+     "k": 0,
+     "dimK": 2,
+     "r_obs": 2,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": true
+    },
+    {
+     "name": "C2(G2xG2)",
+     "law": "ID",
+     "k": 0,
+     "dimK": 2,
+     "r_obs": 2,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": true
+    },
+    {
+     "name": "C0(0xG2xN)",
+     "law": "ID",
+     "k": 1,
+     "dimK": 10,
+     "r_obs": 2,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": null
+    },
+    {
+     "name": "C1(0xG2xN)",
+     "law": "ID",
+     "k": 1,
+     "dimK": 10,
+     "r_obs": 2,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": null
+    },
+    {
+     "name": "C0(00xG2)",
+     "law": "ID",
+     "k": 2,
+     "dimK": 16,
+     "r_obs": 1,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": null
+    },
+    {
+     "name": "C1(00xG2)",
+     "law": "ID",
+     "k": 2,
+     "dimK": 16,
+     "r_obs": 1,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": null
+    },
+    {
+     "name": "G0 generic",
+     "law": "ID",
+     "k": 0,
+     "dimK": 1,
+     "r_obs": 1,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": true
+    },
+    {
+     "name": "G1 generic",
+     "law": "ID",
+     "k": 0,
+     "dimK": 1,
+     "r_obs": 1,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": true
+    },
+    {
+     "name": "M4 Higuchi-Sudbery",
+     "law": "CJ",
+     "k": 2,
+     "dimK": 15,
+     "r_obs": 0,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": null
+    },
+    {
+     "name": "TxTxTxT",
+     "law": "CJ",
+     "k": 0,
+     "dimK": 4,
+     "r_obs": 4,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": true
+    },
+    {
+     "name": "C0(TTTT)",
+     "law": "CJ",
+     "k": 0,
+     "dimK": 4,
+     "r_obs": 4,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": true
+    },
+    {
+     "name": "C1(TTTT)",
+     "law": "CJ",
+     "k": 0,
+     "dimK": 4,
+     "r_obs": 4,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": true
+    },
+    {
+     "name": "C2(TTTT)",
+     "law": "CJ",
+     "k": 0,
+     "dimK": 4,
+     "r_obs": 4,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": true
+    },
+    {
+     "name": "C0(G2xG2)",
+     "law": "CJ",
+     "k": 0,
+     "dimK": 0,
+     "r_obs": 0,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": true
+    },
+    {
+     "name": "C1(G2xG2)",
+     "law": "CJ",
+     "k": 0,
+     "dimK": 0,
+     "r_obs": 0,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": true
+    },
+    {
+     "name": "C2(G2xG2)",
+     "law": "CJ",
+     "k": 0,
+     "dimK": 0,
+     "r_obs": 0,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": true
+    },
+    {
+     "name": "C0(0xG2xN)",
+     "law": "CJ",
+     "k": 1,
+     "dimK": 9,
+     "r_obs": 1,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": null
+    },
+    {
+     "name": "C1(0xG2xN)",
+     "law": "CJ",
+     "k": 1,
+     "dimK": 8,
+     "r_obs": 0,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": null
+    },
+    {
+     "name": "C0(00xG2)",
+     "law": "CJ",
+     "k": 2,
+     "dimK": 15,
+     "r_obs": 0,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": null
+    },
+    {
+     "name": "C1(00xG2)",
+     "law": "CJ",
+     "k": 2,
+     "dimK": 15,
+     "r_obs": 0,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": null
+    },
+    {
+     "name": "G0 generic",
+     "law": "CJ",
+     "k": 0,
+     "dimK": 0,
+     "r_obs": 0,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": true
+    },
+    {
+     "name": "G1 generic",
+     "law": "CJ",
+     "k": 0,
+     "dimK": 0,
+     "r_obs": 0,
+     "gen_lin": true,
+     "gen_ideal": true,
+     "core_idem": true
+    }
+   ],
+   "evidence_roles": {
+    "written_proof": "stabilizer-free part: Haug arXiv:2609.27128 Thm 1 with App. C (Lemma S2, Lemma S3 purity bound, Thm S4); stabilizer part: Haug Lemma S1 plus restriction argument (written in frontier-audit Rigidity.md line 19; re-derived here); linear-span form: our Lemma N1 (DOSSIER section 2.4). The manuscript gives no written proof of the reduction.",
+    "our_exact_check": "check_pure.py (n=1,2,3 families, n=4 samples), both laws",
+    "lean": "not formalized: the Lean file has no statement of Theorem 1 (reported by source, not rebuilt)",
+    "native_obl": "none"
+   },
+   "priority": "stabilizer-free classification superseded by arXiv:2609.27128v1 (T. Haug, submitted 2026-09-22 22:39:55 UTC) Theorem 1 (it predates the conjecture in arXiv:2609.27565v1 (G. Aguilar, S. Jerbi, J. Eisert, L. Bittel, submitted 2026-09-23 08:48:39 UTC), Discussion p. 10, by about 10 hours); the all-pure-states extension is a short corollary of Haug Lemma S1 not stated as a theorem in the parts of Haug read; the linear-span form (N1) was not found in either paper."
+  },
+  "C2_boolean_collapse (register C018; main.tex Corollary 2)": {
+   "pins": [
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/paper-07-quadratic-bell-rigidity/main.tex:35-38",
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/paper-07-quadratic-bell-rigidity/lean/P9_QuadraticBellRigidity.lean:272-277",
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/paper-07-quadratic-bell-rigidity/lean/P9_QuadraticBellRigidity.lean:367-373",
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/paper-07-quadratic-bell-rigidity/lean/P9_QuadraticBellRigidity.lean:418-424",
+    "2a6cc7027:new/joint-acquisition-frontier/UNPUBLISHED-THEOREM-REGISTER-20261231.md:60-61"
+   ],
+   "status": {
+    "T^2 = T for every exact constraint on a stabilizer-free pure state": "holds (both laws)",
+    "pairwise commutation": "holds (follows from idempotence of sums; Lean idempotent_subspace_commutes)",
+    "Boolean algebra (closed under products, contains I)": "ID: holds, identity always present; CJ: closed under products, identity absent unless the state is real in some frame. Product closure is asserted but not proved in the manuscript; proved in Haug Thm S4."
+   },
+   "evidence_roles": {
+    "written_proof": "Haug Lemma S2 (maximal-expectation argument) and Thm S4; the manuscript's Frobenius-pigeonhole route (Lean) is a different valid proof of idempotence, conditional on the supplied premises hmul, h_nostab, hspan",
+    "our_exact_check": "core_idem, boolean_commute, boolean_closed in check_pure.py",
+    "lean": "reported by source: frobenius_pigeonhole_rigidity, pure_state_forces_idempotent, idempotent_subspace_commutes (finite F2 algebra only; quantum premises are hypotheses); not rebuilt",
+    "native_obl": "none"
+   },
+   "priority": "superseded by arXiv:2609.27128v1 (T. Haug, submitted 2026-09-22 22:39:55 UTC) Lemma S2 and Theorem S4; the Frobenius-pigeonhole argument is an alternative proof, not a new result."
+  },
+  "P3a_c1_witness (main.tex Proposition 3, witness psi=(1,2,2,3i)/sqrt18)": {
+   "pins": [
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/paper-07-quadratic-bell-rigidity/main.tex:42",
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/paper-07-quadratic-bell-rigidity/main.tex:26",
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/paper-07-quadratic-bell-rigidity/scripts/verify_p9_two_way.py:340-341",
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/paper-07-quadratic-bell-rigidity/lean/P9_QuadraticBellRigidity.lean:530",
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/paper-07-quadratic-bell-rigidity/lean/P9_QuadraticBellRigidity.lean:534-547"
+   ],
+   "status": {
+    "ID law": "holds: q^T M q = 1 on all 9 support labels (M=[15,14,4,8], script bit reading); f_M equals the partial swap of the plane {YI,XY,ZY} (manuscript names); unit purity; T^2=T; Arf(kappa|W)=1 gives c=1",
+    "CJ law (the manuscript's own definition)": "fails: II is in the support (all 16 labels are); the witness has no quadratic constraint at all under this law"
+   },
+   "details": {
+    "supp_ID": [
+     "IZ",
+     "ZI",
+     "ZZ",
+     "IX",
+     "ZX",
+     "XI",
+     "XZ",
+     "XX",
+     "YY"
+    ],
+    "supp_CJ": [
+     "II",
+     "IZ",
+     "ZI",
+     "ZZ",
+     "IX",
+     "IY",
+     "ZX",
+     "ZY",
+     "XI",
+     "XZ",
+     "YI",
+     "YZ",
+     "XX",
+     "XY",
+     "YX",
+     "YY"
+    ],
+    "T_idempotent": true,
+    "image_script_names": [
+     "II",
+     "XY",
+     "YI",
+     "ZY"
+    ],
+    "purity_one": true,
+    "f_equals_sW": true,
+    "frame_word": [
+     [
+      "S",
+      0
+     ],
+     [
+      "H",
+      0
+     ],
+     [
+      "S",
+      1
+     ],
+     [
+      "CX",
+      0,
+      1
+     ]
+    ]
+   },
+   "evidence_roles": {
+    "written_proof": "none in the manuscript beyond the statement",
+    "our_exact_check": "check_pure.py Part A",
+    "lean": "n2_rational_clifford_product_witness checks 4 integer identities only (norm 18, psi^T psi = 0, a sum of squares, 144 < 324); it does not check the constraint on the support nor the maximum over all 15 Paulis",
+    "native_obl": "none"
+   }
+  },
+  "P3b_rational_ideal_dimensions (main.tex Proposition 3)": {
+   "pins": [
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/paper-07-quadratic-bell-rigidity/main.tex:42",
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/paper-07-quadratic-bell-rigidity/scripts/verify_p9_two_way.py:395-450"
+   ],
+   "status": "holds: n=1 complex: N_sym=3, monomials=6, rank(Gram) mod p1=6, mod p2=6, exact rational rank of F(x)conjF = 6  =>  dim I_2 = 0  (claim 0); n=1 real   : N_sym=3, monomials=6, exact rational rank = 3  =>  dim I_2 = 3  (claim 3); n=2 complex: N_sym=10, monomials=55, rank(Gram) mod p1=55, mod p2=55, exact rational rank of F(x)conjF = 55  =>  dim I_2 = 0  (claim 0); n=2 real   : N_sym=10, monomials=55, exact rational rank = 15  =>  dim I_2 = 40  (claim 40); n=3 complex: N_sym=36, monomials=666, rank(Gram) mod p1=666, mod p2=666  =>  dim I_2 = 0  (claim 0)",
+   "evidence_roles": {
+    "written_proof": "none",
+    "our_exact_check": "check_ideal.py (exact polynomial coefficients and integer Gram matrix; a different method from the script's random points)",
+    "lean": "none",
+    "native_obl": "none"
+   },
+   "priority": "not found in the two primary papers; peripheral to the classification"
+  },
+  "S_script_and_lean_scope (main.tex lines 47-53; script docstring)": {
+   "pins": [
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/paper-07-quadratic-bell-rigidity/main.tex:53",
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/paper-07-quadratic-bell-rigidity/scripts/verify_p9_two_way.py:15-25",
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/paper-07-quadratic-bell-rigidity/lean/P9_QuadraticBellRigidity.lean:3",
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/paper-07-quadratic-bell-rigidity/lean/P9_QuadraticBellRigidity.lean:540"
+   ],
+   "status": "fails as stated: the script does not verify the stabilizer reduction or the spanning of the support (main.tex line 53 says it does); the docstring promises Higuchi-Sudbery, 2048-quadric and product-state checks that the code does not contain; the Lean witness comment keeps an unresolved note ('square = 36? Check exact signs').",
+   "evidence_roles": {
+    "written_proof": "n/a",
+    "our_exact_check": "by reading the pinned text (not run)",
+    "lean": "not rebuilt",
+    "native_obl": "none"
+   }
+  },
+  "N1_products_are_sums_of_partial_swaps (new, ours)": {
+   "pins": [
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/frontier-audit-20261220/field/Rigidity.md:19",
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/paper-07-quadratic-bell-rigidity/main.tex:32"
+   ],
+   "statement": "For any pure (or mixed) state, ID law, nonzero stabilizer label u and affine l, the product e_u * l lies in the F2-span of e_u and exact partial-swap polynomials s_W of planes W = span{u, w} with [u,w] = 1; indeed s_W = e_u * ([w,.] + kappa(w)).",
+   "status": "proved (DOSSIER 2.4) and checked: gen_lin holds on every tested state",
+   "evidence_roles": {
+    "written_proof": "ours (DOSSIER 2.4)",
+    "our_exact_check": "check_pure.py gen_lin; protocol_reading.py",
+    "lean": "none",
+    "native_obl": "none"
+   },
+   "priority": "not found in Haug or Aguilar et al. (scoped reading); elementary"
+  },
+  "N2_mixed_identical_copy_classification (new statement; proof sketch also in Rigidity.md line 33)": {
+   "pins": [
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/paper-07-quadratic-bell-rigidity/main.tex:22",
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/frontier-audit-20261220/field/Rigidity.md:33",
+    "d92abba426b55635cc47e15e88d22c280556e9bf:3-studies/outside-problems/em-p9-p11-bell-udp-selftest/p9-quadratic-bell/sources/arxiv_src/main.tex:433",
+    "d92abba426b55635cc47e15e88d22c280556e9bf:3-studies/outside-problems/em-p9-p11-bell-udp-selftest/p9-quadratic-bell/sources/arxiv_src/main.tex:478"
+   ],
+   "statement": "For any density matrix rho (ID law): K(rho) = span(exact affine equations, exact partial swaps s_W with rho_W pure); after removing the Pauli stabilizers of range(rho) every exact T_f is idempotent; the exact cuts form a Boolean ring whose top element is I iff rho is pure.",
+   "status": "exact search: no violation; proof sketch in DOSSIER 2.5 (uses Haug Lemma S2)",
+   "numbers": {
+    "n2_ID": {
+     "('pair', 2, 0, 0)": 1079,
+     "('pair', 2, 0, 1)": 49,
+     "('pair', 2, 1, 4)": 96,
+     "('pure_marginal_hidden', 2, 0, 1)": 60,
+     "('stabilizer_eigenspace_hidden', 2, 1, 4)": 40,
+     "('triple', 3, 0, 0)": 6455
+    },
+    "n2_CJ": {
+     "('pair', 2, 0, 0)": 1094,
+     "('pair', 2, 0, 1)": 34,
+     "('pair', 2, 1, 4)": 96,
+     "('pure_marginal_hidden', 2, 0, 0)": 25,
+     "('pure_marginal_hidden', 2, 0, 1)": 35,
+     "('stabilizer_eigenspace_hidden', 2, 1, 4)": 40,
+     "('triple', 3, 0, 0)": 6455
+    },
+    "n3_ID": {
+     "('alpha x beta x C2 (2 pure blocks)', 0, 2, True, True, False)": 12,
+     "(\"alpha x span(g,g') (1 pure block)\", 0, 1, True, True, False)": 12,
+     "('0 x alpha x C2 (k=1, 1 pure block)', 1, 7, None, None, None)": 12,
+     "('generic pair of 3-qubit vectors', 0, 0, True, True, False)": 12
+    }
+   },
+   "violations": 0,
+   "evidence_roles": {
+    "written_proof": "sketch: ours, same route as frontier-audit Rigidity.md line 33 (not independent as an idea); relies on Haug Lemma S2",
+    "our_exact_check": "check_mixed.py",
+    "lean": "none",
+    "native_obl": "none"
+   },
+   "priority": "primary sources: Aguilar et al. define b_rho for all states (Def. 3) and state the conjecture without a purity restriction; Haug treats pure inputs only; the manuscript calls mixed open (line 22). No public statement found (alphaXiv, OpenAlex citing works, Lune)."
+  },
+  "N3_c1_characterization (new statement)": {
+   "pins": [
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/paper-07-quadratic-bell-rigidity/main.tex:42",
+    "d92abba426b55635cc47e15e88d22c280556e9bf:4-outside-problems/20261222-repo-obelisk-research-20261220/frontier-audit-20261220/field/Rigidity.md:34",
+    "d92abba426b55635cc47e15e88d22c280556e9bf:3-studies/outside-problems/em-p9-p11-bell-udp-selftest/p9-quadratic-bell/sources/arxiv_src/main.tex:722"
+   ],
+   "statement": "Stabilizer-free pure psi, ID law: an exact c=1 quadratic exists iff psi is a product across W + W^perp with Arf(kappa|W) = 1; c = Arf(kappa|W) for every exact f. At n=2 this is equivalent to psi^T psi = 0 (origin outside the support); at n=3 it is not.",
+   "status": "checked (c_equals_arf; n=2: 10/10; n=3: 12 countermodels Z0..Z11 with origin outside the support and no c=1 constraint)",
+   "force_reading": [
+    "n = 2: 10 compatible states; c = 1 in 10, not in 0 -> Is; least yes: clifford_hidden_product C32(NxN)",
+    "n = 3: 22 compatible states; c = 1 in 10, not in 12 -> Both; least yes: clifford_prod3 C0(NNN); least no: zero_origin_n3 Z0"
+   ],
+   "evidence_roles": {
+    "written_proof": "ours (DOSSIER 2.6)",
+    "our_exact_check": "check_pure.py, protocol_reading.py",
+    "lean": "none",
+    "native_obl": "none"
+   },
+   "priority": "the mechanism (affine shift from U_C^T U_C) is in Aguilar Lemma 6 and Haug Eqs. B4-B6; the n=2 equivalence is a Clifford-frame form of the classical two-qubit concurrence fact"
+  }
+ },
+ "earlier_verdicts_tested": {
+  "Portfolio.md line 341": "confirmed on both counts: Haug's Theorem 1 covers the intended stabilizer-free classification and Boolean closure; main.tex line 26 defines the conjugated law, which contradicts Aguilar Eq. 29 and the manuscript's own witness and script",
+  "Rigidity.md": "its dates, identifiers and statement summaries match the live v1 papers; its x1x2 remark is true for spans of affine equations but the linear span becomes sufficient once partial swaps in all frames are admitted (N1); its mixed corollary agrees with our search; its remark that an origin overlap of zero does not certify the equation is right for n>=3 but at n=2 it does (N3)"
+ },
+ "protocol_reading_4_1": [
+  "== n = 2, law ID: 925 states in check_pure.py order",
+  "  R_aff      : Collision; least failing case = state #0 (stabilizer, stab0); least exact polynomial outside the span: x1 + x0*x1",
+  "  R_core_lin : Collision; least failing case = state #0 (stabilizer, stab0); least exact polynomial outside the span: x1 + x0*x1",
+  "  R_core_ide : Determined on all 925 states",
+  "  R_all_lin  : Determined on all 925 states",
+  "  price of the repair by products (k = stabilizer rank, d = added independent product nodes): k=0: d=0 (570 states), k=1: d=1 (287 states), k=2: d=5 (68 states)",
+  "  (d is measured against affine equations PLUS the core-lift swaps; against affine equations alone the ideal adds k(2n-k) + k(k-1)/2 nodes = 3 for k=1 and 5 for k=2 at n = 2)",
+  "== n = 2, law CJ: 925 states in check_pure.py order",
+  "  R_aff      : Collision; least failing case = state #0 (stabilizer, stab0); least exact polynomial outside the span: x1 + x0*x1",
+  "  R_core_lin : Collision; least failing case = state #0 (stabilizer, stab0); least exact polynomial outside the span: x1 + x0*x1",
+  "  R_core_ide : Determined on all 925 states",
+  "  R_all_lin  : Determined on all 925 states",
+  "  price of the repair by products (k = stabilizer rank, d = added independent product nodes): k=0: d=0 (570 states), k=1: d=1 (161 states), k=1: d=3 (126 states), k=2: d=5 (68 states)",
+  "  (d is measured against affine equations PLUS the core-lift swaps; against affine equations alone the ideal adds k(2n-k) + k(k-1)/2 nodes = 3 for k=1 and 5 for k=2 at n = 2)",
+  "== Force (F16): record r = 'origin II outside the ID support', target = 'an exact c = 1 quadratic exists', stabilizer-free pure states",
+  "  n = 2: 10 compatible states; c = 1 in 10, not in 0 -> Is; least yes: clifford_hidden_product C32(NxN)",
+  "  n = 3: 22 compatible states; c = 1 in 10, not in 12 -> Both; least yes: clifford_prod3 C0(NNN); least no: zero_origin_n3 Z0"
+ ]
+}

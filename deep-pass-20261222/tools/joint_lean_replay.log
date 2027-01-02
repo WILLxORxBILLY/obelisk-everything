@@ -1,0 +1,54 @@
+Lean binary: Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
+
+== cross-comparison law (peer lane claude/charming-lamport-jwhw0a)
+   commit 6bfc7905ea0c021cd583b76cda372acee4842eb2, folder beal-pickup-20261223/lean/
+   ReplacementRetrieval.lean  sha256 befafe8752f1fed25dbb4640f6bb33547fe9f605a2279a34b5d9086f67850408  67 lines  screen: clean
+   compile ReplacementRetrieval.lean: exit 0
+   theorems: 5; axioms used across them: propext; sorryAx anywhere: False
+   ReplacementRetrieval.cross_law                [propext]
+   ReplacementRetrieval.all_one_opposite         [propext]
+   ReplacementRetrieval.all_zero_equal           [propext]
+
+== ratio never grows (framework lane, Dec 27, Codex base)
+   commit d92abba426b55635cc47e15e88d22c280556e9bf, folder framework-20261223/checks/pending/
+   Settle.lean  sha256 73585fa1c2f4ff05a15e3ba9818d68f282fce3fa126375f81ca3d0d66aabd836  266 lines  screen: clean
+   compile Settle.lean: exit 0
+   theorems: 24; axioms used across them: Classical.choice, Quot.sound, propext; sorryAx anywhere: False
+   Settle.never_grows                            [propext, Quot.sound]
+   Settle.never_grows_with_start                 [propext, Quot.sound]
+   Settle.three_rounds_shrink                    [propext, Classical.choice, Quot.sound]
+   Settle.gap_closes                             [propext, Classical.choice, Quot.sound]
+
+== wall and cone (Correspondences 09)
+   commit b09fba2571efaa3c7c5f9cdf3f22aeb63056a72b, folder new/correspondences/09/
+   Wall.lean  sha256 6d97f3d814ec29292044d5e1b2754ae7fd7fc3136faf90640098dfdbeaed96dc  67 lines  screen: clean
+   compile Wall.lean: exit 0
+   theorems: 5; axioms used across them: none; sorryAx anywhere: False
+   Cone.rectangle                                does not depend on any axioms
+   Cone.force                                    does not depend on any axioms
+   Cone.closed                                   does not depend on any axioms
+   Cone.recover                                  does not depend on any axioms
+   Cone.graph                                    does not depend on any axioms
+
+== no evidence forces a next act (framework step 274)
+   commit ff000d232efd65d1eb563ba42b942aee534fb24b, folder framework-20261223/checks/
+   Worlds.lean  sha256 ac8ae87ea4e2d770b49a1e029adbb17e6eeff01925ca3e71246425334ca7a439  125 lines  screen: clean
+   Past.lean  sha256 24c14e449c6a549e7f02604797075123700d2af9c2e93f16dbf55828ad0b0557  79 lines  screen: clean
+   Flight.lean  sha256 824f857c99e08b3c84bd93aa2d122d7568dff296669c728dddfb03cd9eeee88d  43 lines  screen: clean
+   Count.lean  sha256 be65f2b77d55b26054598c479e64438108b4a099e6656404ba18d1ba79feb85b  282 lines  screen: clean
+   Audit44.lean  sha256 93b430b099274e6932691deb38a0e79b70609278159793c916523581eb9608e2  504 lines  screen: clean
+   Happen.lean  sha256 4757594134232d62a1105ce8bb7dfbeb3596cebf16857894bb4f96ace2dac92d  295 lines  screen: clean
+   compile Worlds.lean: exit 0
+   compile Past.lean: exit 0
+   compile Flight.lean: exit 0
+   compile Count.lean: exit 0
+   compile Audit44.lean: exit 0
+   compile Happen.lean: exit 0
+   theorems: 116; axioms used across them: Classical.choice, Quot.sound, propext; sorryAx anywhere: False
+   Happen.no_evidence_forces_a_next              [propext, Classical.choice, Quot.sound]
+   Happen.not_even_a_first                       [propext, Classical.choice, Quot.sound]
+   Happen.forced_is_past                         [propext, Classical.choice, Quot.sound]
+   Happen.going_on_is_all                        [propext, Classical.choice, Quot.sound]
+   Happen.all_is_going_on                        [propext, Quot.sound]
+
+PASS every listed Lean file compiled on this toolchain with no sorry, and each key theorem uses at most the standard axioms shown

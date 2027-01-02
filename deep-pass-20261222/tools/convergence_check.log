@@ -1,0 +1,22 @@
+(1) edges on 5 to 8 marks: the share map equals "square the weight matrix, delete the diagonal", exactly: True
+(2) edges5   10 meanings: interior fixed points found by 53 converged Newton runs (largest/smallest share): [1.0]
+(2) edges6   15 meanings: interior fixed points found by 50 converged Newton runs (largest/smallest share): [1.0]
+(2) edges7   21 meanings: interior fixed points found by 46 converged Newton runs (largest/smallest share): [1.0]
+(2) ell6     36 meanings: interior fixed points found by 30 converged Newton runs (largest/smallest share): [1.0]
+(2) hyp6     28 meanings: interior fixed points found by 39 converged Newton runs (largest/smallest share): [1.0]
+(2) full6    63 meanings: interior fixed points found by 38 converged Newton runs (largest/smallest share): [1.0]
+(3) edges on 5 marks, sum of logs      rises: True (before 12.5719, after 17.3082; largest share after one step 1.0000; largest/smallest before 4.85e+08)
+(3) edges on 5 marks, entropy          rises: True (before 1.20397, after 2.30258; largest share after one step 1.0000; largest/smallest before 4.85e+08)
+(3) edges on 5 marks, sum of squares   rises: True (before 2.33333, after 9.0; largest share after one step 1.0000; largest/smallest before 4.85e+08)
+(3) edges on 5 marks, largest/smallest rises: True (before 4.85166e+8, after 7.84619e+16; largest share after one step 0.3333; largest/smallest before 4.85e+08)
+(3) edges on 6 marks, sum of logs      rises: True (before 12.7361, after 17.0297; largest share after one step 1.0000; largest/smallest before 4.85e+08)
+(3) edges on 6 marks, entropy          rises: True (before 1.60944, after 2.70805; largest share after one step 1.0000; largest/smallest before 4.85e+08)
+(3) edges on 6 marks, sum of squares   rises: True (before 4.0, after 14.0; largest share after one step 1.0000; largest/smallest before 4.85e+08)
+(3) edges on 6 marks, largest/smallest rises: True (before 4.85165e+8, after 1.17693e+17; largest share after one step 0.4990; largest/smallest before 4.85e+08)
+(3b) edges on 5 marks, sum of logs falls      from integer shares with largest/smallest 53.50: True (largest share after one step 0.3876)
+(3b) edges on 5 marks, entropy falls          from integer shares with largest/smallest 10.10: True (largest share after one step 0.2437)
+(3b) edges on 5 marks, sum of squares rises   from integer shares with largest/smallest 4.94: True (largest share after one step 0.1959)
+(3b) edges on 5 marks, largest/smallest rises from integer shares with largest/smallest 3.73: True (largest share after one step 0.1572)
+(3b) edges on 5 marks, Phi falls              from integer shares with largest/smallest 3.82: True (largest share after one step 0.1873)
+(4) Phi at equal weight on 5 marks = 0.8 (= (n-1)/n = 0.8); a share vector where Phi falls in one step: 0.50000208 -> 0.25000425
+PASS edges families: the share map is "square, then delete the diagonal"; only equal weight is found as an interior fixed point on the six families searched; the four quantities and Phi each move the wrong way in one step from some shares, lopsided or near equal weight

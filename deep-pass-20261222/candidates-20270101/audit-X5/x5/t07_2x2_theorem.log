@@ -1,0 +1,11 @@
+(a) num - det(I+W)det(I-U) = 0 ; den - det(I+UU^T) = 0
+    delta - Tr(P - P^2) = 0
+(b) coefficient of a^2 in F: p**2 - p + q**2 - q (<= 0, so F is concave in a)
+(b) F(1) = p^1 * poly of bidegree (3,3) in (p, r = q/p); least Bernstein coefficient = 0; all >= 0: True
+    scaled table (rows p, cols r): [[36, 48, 60, 72], [12, 24, 28, 24], [0, 12, 8, 0], [0, 24, 0, 0]]
+(b) F(2-p) = p^2 * poly of bidegree (3,3) in (p, r = q/p); least Bernstein coefficient = 0; all >= 0: True
+    scaled table (rows p, cols r): [[60, 40, 20, 0], [40, 30, 10, 0], [20, 80/3, 10, 20], [0, 20, 0, 0]]
+(b) exact rational grid 41x41x41 on 0<=q<=p<=1, 1<=a<=2-p: least F = 0 at p=0, q=0, a=1
+(c) admissible (ours): w^2 <= (1-p)(1-q);  theirs: w^2 <= 1 - max(p,q);  (1-p)(1-q) <= 1 - p for p >= q: ours is inside theirs.
+(d) 200000 samples on the larger domain a <= 2 - p: least G/(delta/4) = 1.000062
+(d) where the 2x2 minimum over the admissible set sits (300x300 grid): {'x=0': 41466, 'x=xmax (theta=1)': 48534, 'interior': 0}; least ratio on grid 1.000750 at p,q,x,xmax = [0.999 0.999 0.    0.   ]

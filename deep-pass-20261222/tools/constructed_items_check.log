@@ -1,0 +1,6 @@
+cases: 0 A/full start, 1 A/symplectic basis, 2 A/generic basis, 3 A/minimal two items, 4 C/full start, 5 C/symplectic basis, 6 C/generic basis, 7 C/minimal two items
+reading A: zero is an item: ('ForcedFalse', 0); every performed trace is new: ('ForcedTrue', 0)
+reading C: zero is an item: ('ForcedTrue', 4); every performed trace is new: ('ForcedFalse', 4)
+NOTE (by construction, not evidence): under reading C zero is an item from every start (the term set holds (a, a), whose value is 0): ForcedTrue; and no performed trace is new (every trace within the depth bound is already a term): ForcedFalse. So reading C contradicts reading I ("a performed trace is a new item").
+NOTE (by construction): under reading A every performed trace is new: ForcedTrue
+PASS under reading A zero is never an item (comparison is alternating, so no pair u, u is positive)

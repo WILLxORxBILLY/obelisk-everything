@@ -1,0 +1,29 @@
+C1 geometry and equivalences
+[PASS] 24 distinct states
+[PASS] all states are unit vectors
+[PASS] distinct-state overlaps lie in {-1,-1/2,0,1/2} :: [Fraction(-1, 1), Fraction(-1, 2), Fraction(0, 1), Fraction(1, 2)]
+[PASS] frame A axes are an orthonormal basis
+[PASS] frame B axes are an orthonormal basis
+[PASS] frame C axes are an orthonormal basis
+[PASS] vectors from different frames overlap +-1/2 (Hance Prop 5)
+[PASS] frame B = even sign parity, frame C = odd sign parity
+[PASS] polar body P° has exactly 24 vertices (exact enumeration of 10626 4-subsets) :: 24
+[PASS] every vertex of P° is a permutation of (+-1,+-1,0,0)
+[PASS] vertices of P° have squared norm 2
+[PASS] each vertex of P° is tight on exactly 6 of the 24 states
+[PASS] each state is tight on exactly 6 vertices of P° (facet F_v is an octahedron)
+[PASS] each state v satisfies v'.v < 1 for all other states v' (lies on one facet only)
+[PASS] each facet octahedron has 3 antipodal vertex pairs with midpoint v
+[PASS] sum_j |n_j . w| = 6 at every vertex w of P° (support computation)
+[PASS] dual 16-cell Lambda_8 = {(+-1,+-1,0,0),(0,0,+-1,+-1)} has 8 points
+[PASS] every state is a 1/2+1/2 midpoint of two Lambda_8 points (Thm 2(a) geometric part)
+[PASS] rank Omega = 5, so dim ker Omega = 19
+  equal-weight two-state relations enumerated: 282 (from 49 coincident pair-sums)
+[PASS] all relations lie in ker Omega
+[PASS] two-state equal-weight relations span all 19 dims of ker Omega (Thm 1(b)) :: 19
+  antipodal-only relations span 11 dims (of 19)
+[PASS] antipodal relations alone do NOT span ker Omega (negative control)
+[PASS] 24 sharp effects span the 5-dim effect space; 19-dim relation space
+[PASS] the 24-cell contains 16 regular hexagons (Hance Prop 5) :: 16
+[PASS] each hexagon takes one antipodal pair from each frame
+SUMMARY: 25 checks, 0 failures

@@ -1,0 +1,42 @@
+# Build log: GeneralDimensionReduction.lean (paper file, unchanged)
+# Date (UTC): 2027-01-02T02:17:04Z
+# Working directory: <scratch>/proj (the Lake project: lakefile.toml, lake-manifest.json, lean-toolchain)
+
+$ cat lean-toolchain
+leanprover/lean4:v4.36.0
+[exit code: 0, wall time: 0 s]
+$ lake env lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+[exit code: 0, wall time: 1 s]
+$ git -C .lake/packages/mathlib rev-parse HEAD    # Mathlib checkout at tag v4.36.0
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+[exit code: 0, wall time: 0 s]
+
+# Source: lean/GeneralDimensionReduction.lean of the paper-03 package at commit d92abba42, taken with git show and copied unchanged to Lean03/GeneralDimensionReduction.lean
+# Expected SHA-256 (package SHA256SUMS): 1df10ddc56cbc42fbc129be5b301f115cfb54e44c805f95926e740ce4326d24d  lean/GeneralDimensionReduction.lean
+$ sha256sum Lean03/GeneralDimensionReduction.lean
+1df10ddc56cbc42fbc129be5b301f115cfb54e44c805f95926e740ce4326d24d  Lean03/GeneralDimensionReduction.lean
+[exit code: 0, wall time: 0 s]
+# SHA-256 matches the package's SHA256SUMS: yes
+
+# Compile the file as tracked. Its own last lines are #print axioms for each public theorem.
+# -R . -o ... only sets the module name (Lean03.GeneralDimensionReduction) and writes the compiled .olean used below.
+$ lake env lean -R . -o .lake/build/lib/lean/Lean03/GeneralDimensionReduction.olean Lean03/GeneralDimensionReduction.lean
+'FermionicGeneralDimensionReduction.general_variational_loewner_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FermionicGeneralDimensionReduction.actual_schur_complement_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FermionicGeneralDimensionReduction.equivalent_block_exact_invariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FermionicGeneralDimensionReduction.block_hermitian_psd_of_schur' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[exit code: 0, wall time: 27 s]
+
+# Kernel replay of every declaration in the compiled module (one module per run)
+$ lake env leanchecker --verbose Lean03.GeneralDimensionReduction
+replaying Lean03.GeneralDimensionReduction
+[exit code: 0, wall time: 4 s]

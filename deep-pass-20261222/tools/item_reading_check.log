@@ -1,0 +1,33 @@
+KT  (each positive pair of items once, either item turns the other): 47 starts up to 5 items (40 explored exhaustively)
+   every execution ends within its bound in 47; the closure is the same at every state visited in 47
+   number of acts                             Forced in 6, Free in 41
+   final meanings by item                     Forced in 0, Free in 47
+   their multiset                             Forced in 0, Free in 47
+   the multiset up to the start symmetries    Forced in 13, Free in 34
+KT2 (each ordered pair of items once): 47 starts up to 5 items (20 explored exhaustively)
+   every execution ends within its bound in 47; the closure is the same at every state visited in 47
+   number of acts                             Forced in 6, Free in 41
+   final meanings by item                     Forced in 0, Free in 47
+   their multiset                             Forced in 0, Free in 47
+   the multiset up to the start symmetries    Forced in 6, Free in 41
+K4T (each positive pair of present meanings once): 47 starts up to 5 items (24 explored exhaustively)
+   every execution ends within its bound in 47; the closure is the same at every state visited in 47
+   number of acts                             Forced in 7, Free in 40
+   final meanings by item                     Forced in 0, Free in 47
+   their multiset                             Forced in 0, Free in 47
+   the multiset up to the start symmetries    Forced in 0, Free in 47
+KT with the direction fixed (the lower-index item turns the other): 47 starts up to 5 items (47 explored exhaustively)
+   every execution ends within its bound in 47; the closure is the same at every state visited in 47
+   number of acts                             Forced in 6, Free in 41
+   final meanings by item                     Forced in 13, Free in 34
+   their multiset                             Forced in 13, Free in 34
+   the multiset up to the start symmetries    Forced in 13, Free in 34
+K4T with the direction fixed (the lower-index item turns the other): 47 starts up to 5 items (32 explored exhaustively)
+   every execution ends within its bound in 47; the closure is the same at every state visited in 47
+   number of acts                             Forced in 14, Free in 33
+   final meanings by item                     Forced in 6, Free in 41
+   their multiset                             Forced in 6, Free in 41
+   the multiset up to the start symmetries    Forced in 6, Free in 41
+NOTE adding (produce) with each pair of present items once (K3) is never stuck (CONTRACTS.md): on a record bounded at any size that keeps every item, an owed pair stays owed for ever, so no execution meets the fairness clause (Infeasible)
+NOTE adding with each pair of present meanings once (K4) ends for a finite start with the same final counts in every order (CONTRACTS.md, contract_check.py); it needs a record of n + P items
+PASS read in place, with items as positions, the turn duties keep the closure at every state visited, their final multiset of meanings depends on the execution in every start, and with the direction fixed some starts become order-free; every "Forced" verdict comes from a full exploration

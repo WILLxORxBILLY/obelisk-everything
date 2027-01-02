@@ -1,0 +1,7 @@
+step 1, Z from the Pfaffian coefficient matrix, 30 states (both parities): max relative difference 2.44e-15
+step 2, gluing identity |(CC^T)[S,S']| = |Pf(K_BB) Pf(M[S u S'])|: max difference 4.44e-16; one global sign kappa = +-1 with the column sign, in every state: True
+step 3, det(K_BB) det(I + M) = det K': max relative difference 8.88e-16
+step 4, det K' = det Q (the paper's display): max relative difference 4.44e-16
+Theorem 1, 240 cases (M up to 7 modes, both parities, all six ordered choices of A and B among the blocks): max relative difference 7.11e-15
+non-contiguous parties, fermionic convention, 12 states: max relative difference from the formula 7.55e-15
+control, interleaved Jordan-Wigner order with qubits grouped by party: largest relative difference from the fermionic value 0.230 (a different quantity in general)

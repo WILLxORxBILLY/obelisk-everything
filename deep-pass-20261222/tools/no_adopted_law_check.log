@@ -1,0 +1,54 @@
+rules F(x,y) = (output if silent, output if positive), every table of 2 to 4 items, all vectors:
+   16 -> symmetric 4 -> alternating 4 -> Jacobi 2 -> not zero 1: [('0', 'x+y')]
+   Jacobi and not zero alone, with no symmetry and no alternation filter: [('0', 'x+y')]
+   symmetric, alternating and not zero, without Jacobi: 3 rules: [('0', 'x+y'), ('x+y', '0'), ('x+y', 'x+y')]
+   F18's laws (target first: reversible in the target, B preserved, not the identity): [('x', 'x+y')]
+F19's crossing identity T_a T_x = T_{T_a(x)} T_a, every table of 2 to 4 items, all vectors: True
+two turns that do not commute (T_a T_c x != T_c T_a x) exist on 71 of 71 tables; least example: 2 items, rows [2, 1], (a, c, x) = (1, 2, 1), 2 != 3
+execution, over the static model (no occurrence) and the machine (same menu), 1094 starts:
+   a step happens                               {'Free': 1094}
+   F2's minimal pair, witnesses (no / yes): [] / [(0, 1)]
+one run reaches every meaning of the positive closure (derived items act), every start: True
+new meanings in the positive closure (starts by count): {0: 76, 1: 132, 2: 48, 5: 222, 6: 400, 10: 216}
+without enlistment, the meanings reached are the start meanings and the sums of starting positive pairs:
+   they cover the whole positive closure in 315 of 1094 starts; at most 10 new meanings
+   closure meanings that no run makes (starts by count): {0: 315, 1: 120, 2: 252, 3: 212, 4: 15, 5: 120, 6: 60}
+nonzero queries of the row space (F4) outside the positive closure, made by no run: in 680 of 1094 starts
+after every act (i, j) in every run below with derived items acting, the pair (i, i + j) is positive: True
+only start items act, each pair once: every run stops after exactly its starting positive pairs, in every start: True
+force over every run of length 3 (shorter if stuck), derived items act, repeats allowed (the machine) (verdict: number of starts):
+   every configuration has an admitted act       {'ForcedTrue': 1094}
+   some pair is performed twice                  {'Free': 1094}
+   every starting positive pair is performed     {'ForcedTrue': 20, 'Free': 204, 'ForcedFalse': 870}
+   every meaning of the closure is reached       {'ForcedTrue': 198, 'Free': 58, 'ForcedFalse': 838}
+   the last act makes a new meaning              {'ForcedFalse': 198, 'Free': 896}
+   the first act is the least positive pair      {'ForcedTrue': 20, 'Free': 1074}
+force over every run of length 3 (shorter if stuck), only start items act, repeats allowed (verdict: number of starts):
+   every configuration has an admitted act       {'ForcedTrue': 1094}
+   some pair is performed twice                  {'ForcedTrue': 83, 'Free': 1011}
+   every starting positive pair is performed     {'ForcedTrue': 20, 'Free': 204, 'ForcedFalse': 870}
+   every meaning of the closure is reached       {'ForcedTrue': 198, 'Free': 58, 'ForcedFalse': 838}
+   the last act makes a new meaning              {'ForcedFalse': 198, 'Free': 896}
+   the first act is the least positive pair      {'ForcedTrue': 20, 'Free': 1074}
+force over every run of length 3 (shorter if stuck), derived items act, each pair once (verdict: number of starts):
+   every configuration has an admitted act       {'ForcedTrue': 1094}
+   some pair is performed twice                  {'ForcedFalse': 1094}
+   every starting positive pair is performed     {'ForcedTrue': 20, 'Free': 204, 'ForcedFalse': 870}
+   every meaning of the closure is reached       {'ForcedTrue': 198, 'Free': 58, 'ForcedFalse': 838}
+   the last act makes a new meaning              {'ForcedFalse': 198, 'Free': 896}
+   the first act is the least positive pair      {'ForcedTrue': 20, 'Free': 1074}
+force over every run of length 3 (shorter if stuck), only start items act, each pair once (verdict: number of starts):
+   every configuration has an admitted act       {'ForcedFalse': 224, 'ForcedTrue': 870}
+   some pair is performed twice                  {'ForcedFalse': 1094}
+   every starting positive pair is performed     {'ForcedTrue': 224, 'ForcedFalse': 870}
+   every meaning of the closure is reached       {'ForcedTrue': 246, 'ForcedFalse': 838, 'Free': 10}
+   the last act makes a new meaning              {'ForcedTrue': 416, 'ForcedFalse': 178, 'Free': 500}
+   the first act is the least positive pair      {'ForcedTrue': 20, 'Free': 1074}
+F2's minimal pair (items 0 and 1), derived items act, repeats allowed: least witness runs (true / false):
+   every configuration has an admitted act       ((0, 1), (0, 1), (0, 1)) / -
+   some pair is performed twice                  ((0, 1), (0, 1), (0, 1)) / ((0, 1), (0, 2), (0, 3))
+   every starting positive pair is performed     ((0, 1), (0, 1), (0, 1)) / -
+   every meaning of the closure is reached       ((0, 1), (0, 1), (0, 1)) / -
+   the last act makes a new meaning              - / ((0, 1), (0, 1), (0, 1))
+   the first act is the least positive pair      ((0, 1), (0, 1), (0, 1)) / -
+PASS of the 16 rules, produce is the one Jacobi, nonzero rule (symmetric and alternating remove nothing more), 3 rules remain without Jacobi, and F18's laws pick the turn alone; F19's identity holds and two turns fail to commute on every table; "a step happens" is Free in every start (static model: the empty trace; machine: one act); with derived items acting, no run of 3 acts reaches a dead end (repeats allowed or each pair once), (i, i + j) is positive after every act, "some pair is performed twice" is Free in every start, and one run reaches the whole positive closure; with only start items acting, repeats keep an act admitted, and with each pair once every run stops after its starting pairs
