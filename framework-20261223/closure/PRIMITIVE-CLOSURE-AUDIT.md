@@ -2577,7 +2577,9 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   [The chain's step 414 says no one: "What keeps a thing at a place? Nothing in the register can ... So where things are has to be told
   from outside"; and Lincoln's round 58: nothing in the core picks the start, though its pattern is read off acts (`silence_shows`).]
   Offered to Billy next: where places come from, or why new things come in.
-- *Step 514 (Pusey, staged, not pushed; reported), two kinds of things, odd and even.* A quarter turn of the net of 506 about one step is
+- *Step 514 (Pusey, `983120a02`; landed and rechecked here: `TwoKinds.lean` (8 theorems) compiles on Mathlib v4.15.0 with axioms as
+  logged and no `sorryAx`; `TwoKindsScan.py` reruns to its log; `s514_two_kinds.obl`, 5 judgments, each refused when turned round
+  alone), two kinds of things, odd and even.* A quarter turn of the net of 506 about one step is
   made of the two others, 1 + B C; the law and the round are the same after it, also with both masses at work, and four are −1; half
   turns about two directions change places with a minus that no new names take away (`TwoKinds.half_turns`, `no_new_names`); a made thing
   of n points gets n minus signs, and two things with no point in common, of a and b points, change places with a times b of them, so two
