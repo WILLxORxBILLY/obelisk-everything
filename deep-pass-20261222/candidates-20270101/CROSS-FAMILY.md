@@ -22,7 +22,7 @@ Pins use the form `commit:path:line`. `d92abba42` holds the Dec 19 paper package
 **Family 1, fermionic multi-entropy.** This is Dec 19 paper 03 (register entries C007 to C009 at `2a6cc7027:new/joint-acquisition-frontier/UNPUBLISHED-THEOREM-REGISTER-20261231.md`), graded in the Dec 21 Atlas as B71, B65, A75 and B60 (section 7).
 - *Definitions.* For a pure state on parties A, B, C, let Z be the four-replica contraction with g_A = (12)(34), g_B = (13)(24), g_C = e, and let E_X = Tr ρ_X². Then GM₂ = −½ log(Z / (E_A E_B E_C)).
 - *Theorem 1* (`d92abba42:.../paper-03-fermionic-multi-entropy/main.tex:40-50`) gives Z for any pure fermionic Gaussian state as a determinant. Its second display (`main.tex:46-49`) gives the ratio Z / (E_A E_B E_C) after eliminating A by a Schur complement. Both are proved in full in `THEOREM-1-PROOF.md` (2027-01-02).
-- *Theorem 4* (`main.tex:70-76`) claims 0 ≤ GM₂ ≤ ½ log(125/81) when one party has one mode. The Dec 20 frontier audit finds the reduction's proof incomplete (`4-outside-problems/20261222-repo-obelisk-research-20261220/frontier-audit-20261220/field/M12.md:14`), though the claim is numerically supported.
+- *Theorem 4* (`main.tex:70-76`) claims 0 ≤ GM₂ ≤ ½ log(125/81) when one party has one mode. The Dec 20 frontier audit finds the reduction's proof incomplete (`4-outside-problems/20261222-repo-obelisk-research-20261220/frontier-audit-20261220/field/M12.md:14`), though the claim is numerically supported. Theorem M below gives a written proof of its reduction step, so the one-mode claim now rests on the (1,1,2) case alone.
 
 **Family 2, stabilizer multi-entropy (the Clifford side).** For tripartite stabilizer states GM₂ = 0.
 - It follows from the Bravyi-Fattal-Gottesman normal form (2006).
@@ -171,6 +171,31 @@ This needs neither the paper's Theorem 1 nor any regrouping (finding X1-12). A s
 
 **The counting argument in Pauli coordinates (known result, same mechanism).** In Pauli coordinates, Z = 4^(−(n_A+n_B)) ‖C Cᵀ‖²_F, with C_ab = ⟨P_a ⊗ P_b ⊗ I⟩. For a stabilizer state, C is a ±1 indicator of the subgroup G_AB of stabilizers acting trivially on C, and the sign of C_a₁b C_a₂b does not depend on b. So ‖C Cᵀ‖²_F = |G_AB| |G_A| |G_B|, which equals the product of the three unnormalized purities. This is the Akella-Gadde-Pandey count (arXiv 2601.16258, §V.A) written as a realignment; it is not a different method (finding X1-06).
 
+### Theorem M: a one-mode party reduces to (1,1,2) (added 2027-01-02)
+
+Let B have one mode (n_B = 1) and A any number of modes, and let Γ = [[X, Y], [−Yᵀ, W]] be an antisymmetric contraction, with W = wJ and J = [[0, 1], [−1, 0]]. Put K = Yᵀ(I − X)⁻¹Y, a real 2 × 2 matrix, and write K = P + bJ with P symmetric. Then U = W − K, so the ratio R = det(I + UUᵀ) / (det(I + W) det(I − U)) depends only on K and w.
+
+**Theorem M.** If det P > b², the one-mode choice τ = b / √det P, X₁ = τJ, Y₁ = √(1 + τ²) P^½, W₁ = W is an antisymmetric contraction with the same K, so R(Γ₁) = R(Γ). Consequently:
+- The bounds 0 ≤ GM₂ ≤ ½ log(125/81) hold for every state in which some party has one mode if and only if they hold for all 4 × 4 antisymmetric contractions, the (1,1,2) case.
+- The ratio R is continuous on the closed contraction ball (every factor is at least 1; `THEOREM-1-PROOF.md`, section 4). The states with det P > b² are dense: that holds whenever Y has rank 2. So no singular boundary remains.
+
+*Proof.*
+1. **Same K.** (I − τJ)⁻¹ = (I + τJ) / (1 + τ²), and MᵀJM = det(M) J for every 2 × 2 matrix M. So Y₁ᵀ(I + τJ)Y₁ = Y₁ᵀY₁ + τ det(Y₁) J = (1 + τ²)P + τ(1 + τ²)√det P · J = (1 + τ²)(P + bJ). Hence K₁ = K.
+2. **The contraction condition in Hermitian form.** For a real antisymmetric Γ, ‖Γ‖ ≤ 1 if and only if I + iΓ ⪰ 0, since iΓ is Hermitian with a spectrum symmetric about 0. If ‖X‖ < 1, the Schur complement of I + iX gives: Γ is a contraction if and only if 𝒢 := Yᵀ(I + iX)⁻¹Y ⪯ I + iW. So it suffices to show 𝒢₁ ⪯ 𝒢.
+3. **A convex map.** For a 2 × 2 Hermitian positive definite N with real part Q and imaginary part βJ, put λ(N) = (det Q + β²) / (det Q − β²) and c(N) = λ(N) N. For 2 × 2 matrices, N̄⁻¹ = J N Jᵀ / det N, so
+   c(N) = N + 2 (βJ)ᵀ N̄⁻¹ (βJ).
+   The map (L, M) ↦ L* M⁻¹ L is jointly Loewner-convex for M ≻ 0, and L = βJ and M = N̄ depend real-linearly on N. So c is Loewner-convex; it is also positively homogeneous, hence subadditive: c(Σ N_k) ⪯ Σ c(N_k).
+4. **Block by block.** Bring X to 2 × 2 blocks τ_k J in an orthonormal real basis, and let Y_k be the matching 2 × 2 blocks of rows of Y. Since (I + iτJ)⁻¹ = (I − iτJ) / (1 − τ²), the block contributions are N_k := Y_kᵀ(I − iτ_kJ)Y_k / (1 + τ_k²) to 𝒦̄, where 𝒦 := Yᵀ(I + iX)(I − X²)⁻¹Y = P + ibJ, and (1 + τ_k²)/(1 − τ_k²) · N_k to 𝒢. A direct computation gives λ(N_k) = (1 + τ_k²)/(1 − τ_k²), so 𝒢 = Σ c(N_k). The same computation for the one-mode Γ₁ gives N₁ = P − ibJ = 𝒦̄, so 𝒢₁ = c(𝒦̄).
+5. **Conclusion.** 𝒢₁ = c(Σ N_k) ⪯ Σ c(N_k) = 𝒢 ⪯ I + iW. This holds on the dense set where every Y_k is invertible and ‖X‖ < 1, and R is continuous. ∎
+
+*Status and credit.* Paper 03 claims this reduction (Theorem 4, `main.tex:70-76`, proved in its Lean module `MinOneReduction.lean` as a 2 × 2 Hermitian Loewner reduction). The Dec 20 audit found the proof incomplete at the singular boundary (`M12.md:14`), and audit X3 found that the Lean core assumes invertible S = P and S − iJ (finding X3-03). New here, as far as checked: this short written proof by Loewner convexity, with the singular boundary covered by continuity and density. The map c and its subadditivity were not found in the sources read.
+
+*What is left for the one-mode theorem:* positivity on (1,1,2), four real parameters. Paper 03 states it for all 4 × 4 contractions (`GeneralBounds.lean`, theorems `general_11MC_nonnegative` and `general_11MC_sharp_bounds`); it is not re-proved here. Script checks here: on 200,000 random 4 × 4 contractions and descent from the 200 lowest, the least GM₂ was −4·10⁻¹⁶ (rounding), and ascent reached ½ log(125/81) = 0.216932, paper 03's sharp maximum (`checks/c112_check.log`).
+
+*Checks.* On 29,977 random one-mode-B contractions with up to five A-modes, the one-mode Γ₁ reproduces K to 1.1·10⁻¹⁴ and R to 6·10⁻¹⁵, and it is always a contraction (least margin 2.4·10⁻⁵). The identity in step 3 holds to 3·10⁻¹³ (`checks/minone_check.log`). c is subadditive on 200,000 random families of two to four positive definite 2 × 2 matrices (`checks/subadd_test.log`).
+
+*A failed route, recorded.* GM₂ = 0 at every extreme point of the contraction ball (pure AB states). So if R were quasiconvex, positivity would follow in every dimension. It is not: on 16,501 of 20,000 random segments R rises above both endpoints, by up to 0.030 (`checks/quasiconvex_test.log`).
+
 ## 3. Local check at the zero set (script checks, not proofs)
 
 At three Majorana-pairing states in (2,2,2), GM₂ is 0 and its gradient is 0 (below 3·10⁻¹³). These are two triangles; one triangle with an AB Bell pair and a local C pair; and three bipartite Bell pairs. No Hessian eigenvalue falls below the threshold of −10⁻⁴; the smallest round to zero at five decimals, finite-difference noise (`checks/hess2.log`). The 66 Givens angles over-parametrize the 30-dimensional manifold, so many zero eigenvalues are gauge or zero-set directions, and this second-order test is weak. At product states the Hessian vanishes; the referee's fourth-order probe finds GM₂ ≈ cθ⁴ with c > 0 (`audit-X1/mine/t10_near_product.py`, `t11_quartic_min.py`).
@@ -195,7 +220,8 @@ Equivalently, GM₂ ≥ 0 for every pure fermionic Gaussian state in every tripa
 **Status.**
 - *Open in general*, as far as checked.
 - *Proved:* when any party's marginal is maximally mixed (Theorem G); on the stratum of Proposition B; and for every Γ with Y ≠ 0 at all sufficiently small t (Proposition D).
-- *Claimed elsewhere, numerically supported, not proved here:* one party with one mode (paper 03, Theorem 4); some pair of parties with cross-covariance rank at most 2 (Dec 21 Atlas A75; the referee found no violation on rank-2 slices up to (4,4), `audit-X1/mine/t12_upper_rank2.py`).
+- *Reduced here:* one party with one mode reduces to the (1,1,2) case (Theorem M, written proof); paper 03 states the (1,1,2) case in Lean (`GeneralBounds.lean`), not re-proved here.
+- *Claimed elsewhere, numerically supported, not proved here:* some pair of parties with cross-covariance rank at most 2 (Dec 21 Atlas A75; the referee found no violation on rank-2 slices up to (4,4), `audit-X1/mine/t12_upper_rank2.py`).
 
 **Evidence.**
 - *My searches.* Adversarial minimization of GM₂ over all covariances with parties up to five modes (280 restarts) and over (2,2,2) state vectors (80 restarts) found no negative value (`checks/advdet2_*.log`, `checks/adv2_*.log`, `figures/gm2_gaussian_nonnegativity.svg`). But minimizing GM₂ itself converges to the large zero set Y = 0, so this is weak evidence (finding X1-14).
@@ -223,6 +249,7 @@ Equivalently, GM₂ ≥ 0 for every pure fermionic Gaussian state in every tripa
 | Proposition D′ | the expansion and positivity argument are the referee's (X1-11); the written proof, the lower bound and the positive definiteness are added here | as above |
 | Theorem C | known kind | the tripartite stabilizer collapse (Akella-Gadde-Pandey 2026; Bravyi-Fattal-Gottesman 2006), applied through Clifford reordering; the Dec 21 Atlas A81 |
 | The Pauli form of the stabilizer count | known result, same mechanism | arXiv 2601.16258, §V.A |
+| Theorem M (one-mode party reduces to (1,1,2)) | the reduction is paper 03's claim (Theorem 4, `MinOneReduction.lean`); the written proof by Loewner convexity is new as far as checked | the Dec 20 audit found paper 03's proof incomplete at the singular boundary (`M12.md:14`); audit X3, finding X3-03 |
 | Conjecture E | open as far as checked | the Dec 21 Atlas records the arbitrary-rank case as open; arXiv 2410.08284 conjectures a positive bound only for topological ground states |
 
 Agreement between research lanes is not counted as evidence here. The atlas at `4a2d84ce2` on `claude/obelisk-visual-atlas-20270101` reports shared dependencies between every pair of its 43 lanes. Every check above is my own code, the referee's code, or a primary paper.
@@ -266,6 +293,7 @@ Agreement between research lanes is not counted as evidence here. The atlas at `
 | Proposition H′ | mine, for X = W = 0 (not yet audited) | the scalar inequality on 10⁶ grid points; for general W, a constrained search (minimum ratio 0.2500 in six partitions) | none | none |
 | Conjecture E\* | the "if" direction and two strata | as for Theorem H; (1,1,1) by the fermion dossier; the referee's global search in seven partitions and its local test | none | none |
 | Theorem C | unconditional, via Clifford reordering and the known collapse | exact triangle value; the referee's 2,275 matchings | none | none |
+| Theorem M | here (five steps) | 29,977 random contractions; subadditivity on 200,000 families | none here (paper 03's `MinOneReduction.lean` covers the invertible case, not rebuilt here) | none |
 | Conjecture E | none | 360 restarts; the referee's scale-free search to (6,6) | none | none |
 | Obstructions | exact arithmetic | yes (`fractions.Fraction`) | none | none |
 
@@ -274,6 +302,7 @@ Agreement between research lanes is not counted as evidence here. The atlas at `
 From `checks/`, with `OMP_NUM_THREADS=1` (numpy and scipy; matplotlib for the figure). Each script is my own code and runs nothing from the collection.
 - `python3 detform.py`: Theorem 1 against state vectors.
 - `python3 theorem1_check.py`: every step of the proof of Theorem 1, all party orders, and the convention control.
+- `python3 minone_check.py`, `python3 subadd_test.py`, `python3 c112_check.py`, `python3 quasiconvex_test.py`: Theorem M, the subadditivity of c, the (1,1,2) search and the failed quasiconvexity route.
 - `python3 ureduce.py`: the U form.
 - `python3 lemmaF_proof_check.py`: Lemma F step by step, and party symmetry.
 - `python3 lemmaF.py`: the Lemma F adversarial search and A ↔ B symmetry.
