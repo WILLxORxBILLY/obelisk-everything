@@ -11,7 +11,7 @@ for l in open(os.path.join(dp, 'tools', 'joint_audit_sources_check.log'), encodi
 read_heads = {}
 for l in open(os.path.join(dp, 'backfill-20261231', 'PINNED-COMMITS.tsv'), encoding='utf8'):
     p = l.rstrip('\n').split('\t')
-    if len(p) >= 2 and p[0].split(':')[0] in ('dawn', 'morning', 'midday', 'afternoon', 'evening1', 'late1', 'night1'):
+    if len(p) >= 2 and p[0].split(':')[0] in ('dawn', 'morning', 'midday', 'afternoon', 'evening1', 'late1', 'night1', 'jan2'):
         rnd, br = p[0].split(':', 1); read_heads.setdefault(br, {})[rnd] = p[1][:9]
 BUNDLE = ['AUDIT.md', 'RELEASES.md', 'REPLAY.md', 'releases.tsv', 'dag.json', 'dag.svg', 'obligations.svg', 'discriminator.svg', 'index.html', 'build_dag.py', 'finalize.py',
           '../tools/coherent_contact_check.py', '../tools/coherent_contact_check.log', '../tools/joint_lean_replay.py', '../tools/joint_lean_replay.log',
