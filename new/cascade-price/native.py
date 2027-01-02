@@ -95,3 +95,43 @@ with tempfile.TemporaryDirectory()as td:
     controller();blueprint()
 emit('native',cert)
 print('Pinned interpreter',len(cert),'models. Judgments individually reversed',sum(x['reversed']for x in cert.values()))
+def concordance():
+    import csv
+    chart=json.loads(Path('evidence/atlas.json').read_text())
+    p=chart['path']
+    c=[list(map(int,q[:10]))for q in list(csv.reader(open('peer/charts.csv')))[1:]]
+    def loc(t,z):return int(sum((x&z).bit_count()%2 for x in t)==2)
+    live=[t for t in c if all(loc(t,z) for z in p[:3])]
+    assert len(live)==16 and live[0]==chart['c']
+    L=['model Locality { case 16 }','read one = ['+','.join('1' for _ in live)+']']
+    for i,a in enumerate(p):L+=['read guard'+str(i)+' = ['+','.join(str(loc(t,a))for t in live)+']']
+    L+=['read wanted = [1,'+','.join('0' for t in live[1:])+']',
+        'refute covers([guard0,guard1,guard2],wanted)','prove force(one,1,wanted,"free")',
+        'prove derive([guard3],wanted)','prove force(guard3,1,wanted,1)','prove force(guard3,0,wanted,0)']
+    verify(save('Locality',L))
+    word=json.loads(Path('evidence/signed.json').read_text())['word']
+    R=bank['rows']
+    label='StaticCycle';L=model(label,R)+['third = turn(p2,p0)']
+    syms=['p2','p0','third'];tg=[]
+    for j,(x,y) in enumerate(product(range(3),repeat=2)):
+        v=syms[y]
+        for i,u in enumerate(word):
+            a='p'+str(p[u.bit_length()-1].bit_length()-1)if u else syms[x]
+            f=f'h{j}v{i}';L.append(f'{f} = turn({a},{v})');v=f
+        tg.append((v,syms[(y+int(x==0))%3]))
+    verify_outputs(label,L,tg,R)
+    # Fixed-address sample with every combination of branch, coin and refusal.
+    w=json.loads(Path('evidence/control.json').read_text())['schedule']
+    label='DecideColor';L=model(label,M)+['third = turn(p0,p1)'];tg=[]
+    for j,row in enumerate([(0,1,1,0),(1,2,1,0),(2,1,2,2),(2,0,1,2)]):
+        v='p0'
+        for i,u in enumerate(w):
+            a='p'+str(u.bit_length()-1)if u>0 else ['p0','p1','third'][row[-1-u]]
+            f=f'k{j}v{i}';L.append(f'{f} = turn({a},{v})');v=f
+        tg.append((v,['p0','p1'][j%2]))
+    verify_outputs(label,L,tg)
+with tempfile.TemporaryDirectory()as td:
+    tmp=Path(td)/'extra.obl'
+    concordance()
+emit('native',cert)
+print('All new native controls',len(cert),'judgments individually reversed',sum(x['reversed']for x in cert.values()))

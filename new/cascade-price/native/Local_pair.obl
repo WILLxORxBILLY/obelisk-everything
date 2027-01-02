@@ -1,0 +1,16 @@
+model Local_pair { case 4 }
+read lp = [0,0,1,1]
+read lq = [0,1,0,1]
+refute covers(lp,lq)
+prove force(lp,0,lq,"free")
+prove force(lp,1,lq,"free")
+prove covers([lp,lq],[0,1,2,3])
+prove force(lq,0,lq,0)
+prove force(lq,1,lq,1)
+prove derive([lp,lq],lq)
+refute derive([lp],lq)
+refute perp([lp])
+prove perp([lp,lq])
+read joint_product = change(lp,lq)
+refute build([lp,lq],[joint_product],0)
+prove build([lp,lq],[joint_product],1)

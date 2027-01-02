@@ -1,0 +1,12 @@
+model Locality { case 16 }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read guard0 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read guard1 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read guard2 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read guard3 = [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read wanted = [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+refute covers([guard0,guard1,guard2],wanted)
+prove force(one,1,wanted,"free")
+prove derive([guard3],wanted)
+prove force(guard3,1,wanted,1)
+prove force(guard3,0,wanted,0)

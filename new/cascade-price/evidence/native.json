@@ -1,4 +1,24 @@
 {
+ "DecideColor": {
+  "judgments": [
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=16)",
+    "head": "force",
+    "index": 0,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "reversed": 1,
+  "source": "d35b1ab146a23d5890ec516337ab1f1eb4e6e4dc456c1837b100385fb09400a2",
+  "values": "34f986a5fa12292b39a1cc04ac5277df06899d14df56756fa983ae75941710f4"
+ },
  "FlipE": {
   "judgments": [
    {
@@ -38,6 +58,86 @@
   "reversed": 1,
   "source": "603959373d17b9655ece2fcb6c03c7227e1d1ae1c73e8bb86c058c4ebcf031ef",
   "values": "7e14a1d70f8de7b68a9c1ce336150fb30948466a527ec546a5378e81f246992c"
+ },
+ "Locality": {
+  "judgments": [
+   {
+    "evidence": {
+     "answers": [
+      1,
+      0
+     ],
+     "collision": [
+      0,
+      1
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=16)",
+    "head": "covers",
+    "index": 0,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_false": 1,
+     "least_true": 0,
+     "status": "free"
+    },
+    "goal": "force(fibre=1, domain=16)",
+    "head": "force",
+    "index": 1,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "formula": "read(0)",
+     "status": "derived",
+     "tree_change_cost": 0
+    },
+    "goal": "derive(domain=16, reads=1)",
+    "head": "derive",
+    "index": 2,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=1, domain=16)",
+    "head": "force",
+    "index": 3,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 1,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=16)",
+    "head": "force",
+    "index": 4,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "reversed": 5,
+  "source": "945066c9066e9403ca0cf50455aca1124ef580850835db1a9249f7e48072cf1b",
+  "values": "6c5e58e50b9b063b8a397a6419c54a68194b98224361f683ad80d1380a9bb4c3"
  },
  "Pack1": {
   "judgments": [
@@ -98,6 +198,26 @@
   "reversed": 1,
   "source": "ae68944359cbadbf1339fba020b4e96af893527ded4245fce9bfe65ab42a6922",
   "values": "269d6dae5db24fc6299b23aad96782b3a3108c60807f43ddaf84568801aa1fec"
+ },
+ "StaticCycle": {
+  "judgments": [
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=72)",
+    "head": "force",
+    "index": 0,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "reversed": 1,
+  "source": "bfa0310f7b0e7a8b09e941649dd9a8fe2e894afd646c442fb8f923713039a10b",
+  "values": "6cb63484ca88acf2506b5576e9803325df86a120bb1dddbfb8c817247ea040f4"
  },
  "Tag": {
   "judgments": [
