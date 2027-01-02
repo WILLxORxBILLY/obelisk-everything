@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk • Exterior geometry</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeeee8;color:#133445;font:16px Arial,sans-serif}main{max-width:1440px;margin:auto;padding:26px 36px 14px}.top,footer,.bar,nav,.kv{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,.sub,footer,button,.bar,.tag{font:600 11px/1.4 'DejaVu Sans Mono',monospace;letter-spacing:.6px;text-transform:uppercase}
+.top{padding-bottom:17px;border-bottom:1px solid #b3c6c3}header strong,.t{color:#007a78}.warn{color:#9d4c16}nav{justify-content:start;gap:6px;flex-wrap:wrap;margin:14px 0 22px}button{padding:9px 9px;background:transparent;border:1px solid #b9c8c4;border-radius:3px;color:#345059;cursor:pointer}
+button[aria-pressed=true]{background:#203059;color:white;border-color:#203059}
+h1{font:normal 42px/1.08 Georgia,serif;margin:0 0 12px;letter-spacing:-1px}
+h2{font:normal 26px/1.15 Georgia,serif;margin:10px 0 17px}
+.grid{display:grid;grid-template-columns: minmax(0,2.02fr) minmax(328px,1fr);gap:17px}
+figure,aside{margin:0;border-radius:5px;background:#151e38;overflow:hidden}aside{background:#fbfbf5;padding:23px 25px;display:flex;flex-direction:column;justify-content:space-between}figure{display:flex;flex-direction:column;justify-content:center}
+canvas{width:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.bar{background:#202c50;color:#dce8e6;padding:13px 20px;flex-wrap:wrap}
+input{flex:1;min-width:95px;accent-color:#62ddc9}.kv{border-top:1px solid #d8e1db;padding:11px 0;font-size:15px}.kv b{font:600 17px 'DejaVu Sans Mono',monospace;white-space:nowrap}.note{font:16px/1.46 Arial;color:#355465;margin:13px 0}.tag{color:#05716a}.sub{color:#6a797b}.caption{font:15px/1.4 Arial;margin:0 0 20px;color:#365864}footer{margin:16px 0 0;color:#486469;font-size:11px;letter-spacing:.25px}#read{font-size:14px;color:#135752;background:#e4f0e9;border-left:3px solid #168675;line-height:1.45;padding:12px}#reset{color:#d8efee;border-color:#58828a;padding:5px 9px}
+@media(max-width:920px){main{padding:14px}.grid{grid-template-columns:1fr}h1{font-size:33px}footer{flex-wrap:wrap}button{padding:7px 9px}aside{padding:16px}.sub{font-size:11px}}
+@media(max-width:470px){.kv b{font-size:14px}.kv{font-size:14px}.top{font-size:10px}.bar label{width:100%}.bar{padding:11px 14px;gap:8px}nav{gap:4px}nav button{font-size:10px}footer{font-size:10px}.note{font-size:15px}output{font-size:11px}}
+</style>
+<main><header class="top"><div><strong>OBELISK</strong> &nbsp; / &nbsp; Variational geometry &nbsp; 33</div><div id="seq"></div></header>
+<nav aria-label="Research plates"></nav><h1></h1><p class="caption"></p><div class="grid"><figure>
+<canvas width="1720" tabindex="0" height="990" aria-label="Scientific figure. In three-dimensional views drag to rotate."></canvas>
+<div class="bar"><label for="range"></label><input id="range" type="range"><output></output><button id="reset">Reset</button></div>
+</figure><aside><div><div class="tag"></div><h2></h2><div id="stats"></div><div class="note"></div></div><div id="read" aria-live="polite"></div></aside></div>
+<footer><span id="source"></span><span>Display values rounded &nbsp; / &nbsp; Exact proof in the cited report</span></footer></main>
+<script>
+const D=/*DATA*/;
+const $=s=>document.querySelector(s),cv=$('canvas'),c=cv.getContext('2d'),R=$('input'),m=Math;
+const W='#ebf4ed',T='#64dfd5',O='#ffbf81',P='#a2c7ff',G='#93b1ba',B='#151e38',L='#364369',S='#ef8f92';
+let ix=0,yaw,pitch,drag,at;
+const tabs=[
+TABSHERE
+];
+function text(x,y,t,n=15,col=W,a='left',wt='400'){c.fillStyle=col;c.font=wt+' '+n+'px Arial';c.textAlign=a;c.fillText(t,x,y)}
+function line(p,q,col=L,w=1,d=[]){c.beginPath();c.setLineDash(d);c.moveTo(...p);c.lineTo(...q);c.strokeStyle=col;c.lineWidth=w;c.stroke();c.setLineDash([])}
+function poly(v,col,s,w=1){c.beginPath();v.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();if(col){c.fillStyle=col;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}}
+function dot(p,r,col){let [x,y]=p;let g=c.createRadialGradient(x-r*.28,y-r*.36,0,x,y,r);g.addColorStop(0,W);g.addColorStop(.38,col);g.addColorStop(1,col+'a0');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.strokeStyle=B;c.lineWidth=1;c.stroke()}
+function tr([x,y,z],s=205,a=425,b=245){let u=x*m.cos(yaw)-y*m.sin(yaw),v=x*m.sin(yaw)+y*m.cos(yaw);return[a+s*u,b+s*(v*m.sin(pitch)-z*m.cos(pitch)),v*m.cos(pitch)+z*m.sin(pitch)]}
+function stats(rows){$('#stats').innerHTML=rows.map(([k,v])=>'<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>').join('')}
+function init(i){
+ ix=i;drag=null;let [name,title,desc,lab,mn,mx,val,tag,h,no,re]=tabs[i];yaw=-1.24;pitch=.46;
+ $('h1').textContent=title;$('.caption').textContent=desc;$('.tag').textContent=tag;$('h2').textContent=h;$('.note').textContent=no;$('#read').textContent=re;$('#source').textContent='Source  /  Report '+tag.split('   ')[0]+'   •   cb0ff8fee4 → exterior33';$('#seq').textContent='Plate  '+(256+i)+'  /  263';
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));cv.setAttribute('aria-label',desc+([1,6,7].includes(i)?' Drag or use arrow keys to rotate.':''));R.step=1;R.min=mn;R.max=mx;R.value=val;$('label').textContent=lab;draw()
+}
+function draw(){
+ c.setTransform(2,0,0,2,0,0);c.fillStyle=B;c.fillRect(0,0,860,495);
+const t=+R.value;$('output').textContent=t;
+text(24,32,tabs[ix][11],15,G,'left','bold');
+text(833,32,[1,6,7].includes(ix)?'DRAG TO ROTATE':'OBELISK    •    33',14,G,'right');
+const f=(x,n=4)=>x.toFixed(n),r=(n)=>Array.from({length:n},(_,i)=>i),curve=(u,a,b,col,d=[],w=3)=>{let p=u(a);for(let j=1;j<=240;j++){let q=u(a+(b-a)*j/240);line(p,q,col,w,d);p=q}};
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+cv.style.cursor=[1,6,7].includes(ix)?"grab":"auto";cv.style.touchAction=[1,6,7].includes(ix)?"none":"auto";
+BODYHERE
+}
+tabs.forEach(([n],i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>init(i);$('nav').appendChild(b)});
+cv.onkeydown=e=>{if([1,6,7].includes(ix)&&e.key.startsWith('Arrow')){e.preventDefault();yaw+=.13*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));pitch=m.max(-1.4,m.min(1.4,pitch+.13*((e.key==='ArrowUp')-(e.key==='ArrowDown'))));draw()}};
+R.oninput=draw;$('#reset').onclick=()=>init(ix);cv.onpointerdown=e=>{if(![1,6,7].includes(ix))return;drag=[e.clientX,e.clientY,yaw,pitch];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag){yaw=drag[2]+.011*(e.clientX-drag[0]);pitch=m.max(-1.4,m.min(1.4,drag[3]+.011*(e.clientY-drag[1])));draw()}};cv.onlostpointercapture=()=>drag=null;init(0)
+</script></html>

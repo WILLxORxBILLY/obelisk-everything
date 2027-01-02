@@ -1,0 +1,21 @@
+# Exterior atlas · Reports 223–226
+
+Open [Population.html](Population.html) offline. Choose a plate and move its slider. Drag the frame in 257, 262 or 263, or focus the figure and use the arrow keys. All three are projections of five actual Clifford coordinates through a fixed three-dimensional map followed by two rotations. Prices use the unprojected vectors. No data leave the page.
+
+| Plate | Reading and source |
+|---|---|
+| [256](256.png) | [223](../response/README.md). For n retained sites of a frame of size d, the diagonally normalized minimum is $(d-n)/(n(d-1))$. The 20-point control has constant off-diagonal $-19/581$. Positive values use the base-ten logarithm and exact zeros have separate labels. [Exact inverse rows](../response/stair.csv). |
+| [257](257.png) | [223](../response/README.md). The illuminated edges are the actual contacts of one W or D site. The 10 by 10 squares count independent real coordinates of a Hermitian matrix. The local rank bound applies within each patch of the stated radius, with no claim that these bounds are attained. |
+| [258](258.png) | [224 §4](../collision/README.md). Eighty simultaneous three-site and four-site tests with a repeated opposite magnitude. Each point uses a rational cosine and certified signs. At index 10 the unscaled signed determinant is between $-44$ and $-41$ times $10^{-13}$. These are support consistency tests. |
+| [259](259.png) | [224 §6](../collision/README.md). The concrete residue is $(\sqrt L-1)^2$ for the smaller root of $L^2-(5-h^2)L+4=0$. For stable plotting use $L-1=h^2 L/(4-L)$. The amber comparison is a scale reference. The general error theorem uses the complete cell argument. |
+| [260](260.png) | [225](../active/README.md). The slice at $S=.98,\ a=2.5$ selects 1,630 of the 87,056 certified leaves. It displays the four branches occurring there. A percentile selects among 715 variable-slope cells and the detail spans 1.1 in both axes. Horizontal V and vertical G use the scalar proof coordinates. The full coverage argument uses the [binary ledger](../active/tree.bin). |
+| [261](261.png) | [226](../translate/README.md). Compare the original translation with a one-axis boost at identical marked radial change h. The right chart reports the exact limits in [trials.csv](../translate/trials.csv), independently of the slider. |
+| [262](262.png), [263](263.png) | [226 §5](../translate/README.md). Radii of projection symbols scale with square-root probability. Gray dots show initial positions. The matrix color encodes each off-diagonal price with a separate scale per plate. White diagonals contribute to the displayed independent-product average. |
+
+## Audit and scale
+
+[build.py](build.py) checks the exact inverse data, parses the complete hash-pinned tree, verifies the projected area and reads all three trial coefficients. For 258 it brackets the positive square root of the dominant cubic root on a grid of step $2^{-144}$ with exact integer signs, checking the discriminant and propagating rational intervals through the leading minors and the two signed directions. It stores midpoints for display only. The two directions are $(-1,1,0,0)$ and $(-1,3,-3,1)$. The first three phases have a positive definite excess table in all 80 tests.
+
+The boost views use enlarged s to show geometry. Their finite curves and heatmaps are numerical illustrations. They do not extend the theorem beyond its stated domain. At 420 displayed boosts, [body.js](body.js) computes all ordered pair prices and compares the resulting weighted average to a 65-digit Decimal calculation using the closed hinge branches. In particular the one-axis opposite pair contributes $8 p_0 p_1 s^2$ over both orders. The graph checks tolerate $2\cdot10^{-12}$ on the average and $5\cdot10^{-7}$ after normalization by the small squared movement. The analytical proof and tiny-scale Arb check are in 226.
+
+Run `bash verify.sh` with Python, Playwright and Chromium in the release environment. The script rebuilds the data and the HTML in a temporary directory, tests every slider, the keyboard rotations and both viewport widths (1360 and 320), then compares the serialized data, HTML, transcript and all PNG hashes. Pixel identity depends on browser and fonts. The interface and rendering utilities adapt the [preceding atlas](../../packet32/atlas/README.md).
