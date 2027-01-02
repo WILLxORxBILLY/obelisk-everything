@@ -259,6 +259,8 @@ out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" MATHLIB_LEAN_PATH="$MLP
 report "new/who-acts/replay.sh (Lincoln: who acts; the price of one act at a time)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" bash "$FW/../new/start-fork/replay.sh" 2>&1); rc=$?
 report "new/start-fork/replay.sh (Lincoln: the start fork; E6 tells places from links)" $rc "$(echo "$out" | tail -1)"
+out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" MATHLIB_LEAN_PATH="$MLP" OPENBLAS_NUM_THREADS=1 bash "$FW/../new/agreeing-pasts/replay.sh" 2>&1); rc=$?
+report "new/agreeing-pasts/replay.sh (Lincoln round 59: do pasts that agree fill space? it turns on decision 3's two readings)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/forced/replay.sh" 2>&1); rc=$?
 report "closure/forced/replay.sh (Ellis run 87: one thing to tell round a ring; the laws)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/time/replay.sh" 2>&1); rc=$?

@@ -1413,4 +1413,17 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   (`Write.nothing_is_written`, from `turn_is_swap`): what agrees with x after any acts was there and agreed before, only carried
   along. Section 10 of run 94 now names 438 as settling whether all agree on what happened. Ellis offers Billy the next question:
   where odds other than none, half and all come from.
+- *Lincoln round 59, do pasts that agree fill space?* (draft pull request 16, head `0fce78739`, merged locally; checked twice by a
+  separate agent before publication, up to 64^3 in C; rechecked here: `new/agreeing-pasts/replay.sh` ALL PASS, `PastBounds.lean` 3
+  theorems on standard axioms, `Company.obl` 4 judgments each refused when turned over, eight fixed-seed runs as logged; in run_all).
+  Any rule: a past holds at most 2^n start things after n rounds (`PastBounds.count_le_pow`). Under the settled reading (P2), where
+  by Pusey's step 79 the only nameless law that looks at the pair only is "when they are other", with partners by lot a past that
+  agrees is thin: power about 2.25 on 64^3, and the part of its ball it fills keeps falling (43, 29, 21, 14, 10 in 100), the same
+  joining as Pusey's 2.2 for all that can be made. The weaker reading allows a law that fills ("each meets the one that is other to
+  most of the same lines": it reads only the table of comparisons, so no turn changes it and it names nothing, but it looks at the
+  company; `Company.obl`), the part filled growing to 50 in 100 on 20^3. Controls: meeting next start things fills but reads how a
+  line began; counting shared places fills but reads which meanings are places (414). "By lot" is itself a coin, put in. Lincoln's
+  line for hard problem 3: "pasts that agree fill space only under a law that looks at the company (the weaker reading of decision
+  3); under P2 they are thin, as all that can be made (round 59)." Worth Billy's eye, in Lincoln's words: nature's space is filled,
+  and his settled answer "Yes, only those two" gives pasts that are not, as far as these runs reach.
 
