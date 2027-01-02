@@ -134,6 +134,16 @@ python3 check_reach.py > reach-check.json
 cmp reach-check.json "$here/reach-check.json"
 lean Reach.lean > reach-lean.txt
 cmp reach-lean.txt "$here/reach-lean.txt"
+python3 shared_native.py
+diff -qr shared-native "$here/shared-native"
+python3 check_shared.py > shared-check.json
+cmp shared-check.json "$here/shared-check.json"
+python3 sweep.py > sweep-check.json
+cmp sweep-check.json "$here/sweep-check.json"
+python3 check_budget.py > budget-check.json
+cmp budget-check.json "$here/budget-check.json"
+lean Shared.lean > shared-lean.txt
+cmp shared-lean.txt "$here/shared-lean.txt"
 if [ "${VISUALS:-0}" = 1 ]; then
     python3 visuals.py
     cmp explorer.html "$here/explorer.html"
@@ -189,5 +199,10 @@ if [ "${VISUALS:-0}" = 1 ]; then
     cmp reach.html "$here/reach.html"
     cmp reach.svg "$here/reach.svg"
     python3 reach_ui.py
+    python3 shared_view.py
+    cmp shared.html "$here/shared.html"
+    cmp shared.svg "$here/shared.svg"
+    cmp sweep.svg "$here/sweep.svg"
+    python3 shared_ui.py
 fi
 echo PASS

@@ -28,6 +28,7 @@ def price(k):
 from interleave_game import Wide, lift_word, greedy, loop, padding
 
 class ReachWide(Wide):
+    entrance=None
     def block(self,m):
         U=self.start(m)
         self.edges(loop(U))
@@ -49,8 +50,12 @@ class ReachWide(Wide):
                         test=(j,i)
                         break
                 if test:break
-            self.X.append(y)
-            if test and short:
+            opening=step==0 and self.entrance is not None
+            if not opening:self.X.append(y)
+            if opening:
+                j,test,f=self.entrance(U,y)
+                p=tag=0
+            elif test and short:
                 j,p=test
                 d=W[j]
                 f=old_tests(d,V,active,self.X[:-1],y,self.b)[p]
@@ -98,6 +103,7 @@ class ReachWide(Wide):
             W,A=next_chart(V,active,mask)
             self.check(W)
             block.append(dict(short=short,j=j,p=p,pre=bool(test),tag=tag,signal_mask=mask))
+            if opening:block[-1]["entrance"]=True
         self.edges(clear_edges(clear,self.b))
         self.check()
         self.records.append(dict(m=m,rounds=block,rank_after=len(self.errors)))

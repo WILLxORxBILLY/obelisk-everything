@@ -5,6 +5,14 @@ Use [the theorem](THEOREM.md), [execution contract](EXECUTION.md) and
 [live certificate](live.json). This is a shared handoff, with no assertion
 that any sibling has consumed it.
 
+## Shared work across returns
+
+[Shared schedule and bounds](SHARED.md) · [Online sweep theorem](SWEEP.md) · [Evidence](SHARED-SOURCES.md) · [Lab](shared.html)
+
+* Blueprint can call shared.price(k) and shared.attack(k). At each large block release y alone for the first commitment, then the three remaining labels together. Distinguish the prior test by its second label b. Later rounds retain their previous release times relative to their starts.
+* Reducibility can use the interval bound at compulsory narrow price. The 4k immediate-release lower bound does not extend here to arbitrary lead. For a sweep with a fixed proposed reuse projection B, inverse columns P and edge rows D, the online maximum is min(rank B−1, rank [B;D]P). Include b in B. The timing of the choice is essential. The exact scheduling coefficient 5+12/(4−α) concerns the inequalities of §6 only.
+* obl research can replay the three complete blocks in shared-native. The next unresolved interface is how to put the narrow load on a late-chosen set of rows at paid observation cost. No sibling acknowledgment is assumed.
+
 ## Reachable returns
 
 [Theorem](REACH.md) · [Audit](REACH-SOURCES.md) · [Lab](reach.html)
