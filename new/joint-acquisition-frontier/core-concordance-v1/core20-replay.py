@@ -59,7 +59,7 @@ def emit(t,name,outdir,rows,witnesses):
     names=[f'p{i}' for i in range(16)]
     add=lambda x,y: f'other({x},{y})'
     lines=['model CoreXX'+name+' { port ['+','.join(names)+']',
-           'compare = ['+','.join(str(mask(t,1<<i)) for i in range(16))+'] }',
+           'compare = '+str([[C(t,1<<i,1<<j) for j in range(16)] for i in range(16)])+' }',
            'case bank = ['+','.join(names)+']',
            'read zero = ['+','.join('0' for _ in names)+']',
            'root = '+grade_expr(6)]
@@ -116,3 +116,4 @@ def main():
     assert total==361
     print('signed pulse receipt', total)
 if __name__=='__main__': main()
+
