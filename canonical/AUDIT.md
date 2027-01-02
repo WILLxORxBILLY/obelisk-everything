@@ -2,41 +2,43 @@
 
 [Reviewed claims](registry/THEOREMS.md) · [Evidence summary](registry/audit.json) · [Change history](registry/lineage.json) · [Replay](REPLAY.md) · [Intake](INTAKE.md)
 
-The source cutoff is **2027-01-02 14:59:35 UTC**. The [manifest](registry/manifest.json) fixes the exact instant and all 63 refs. Against the preceding published cut there were 22 fast-forward advances and two new refs. The previous integration and the archive alias point at the same incoming main commit. The original archive still points at 243185ca. None of the research trees were merged over one another.
+The source cutoff is **2027-01-02 15:17:58 UTC**. The [manifest](registry/manifest.json) fixes the exact instant and all 64 refs. Against the preceding published cut there were 27 advances and three new refs. The previous integration and the archive alias point at the same incoming main commit. The original archive still points at 243185ca. None of the research trees were merged over one another.
 
 ## What the evidence covers
 
 Population | At a pinned tip | Only in older trees
 ---|---:|---:
-Distinct Git blobs | 84,057 | 12,655
-Regular source blobs in the five formats | 40,271 | 7,707
-Lean sources | 8,898 | 375
-Lean declaration markers | 157,205 | 56,425
-Native sources | 8,069 | 244
-Native prove or refute markers | 190,308 | 13,351
-Markdown sources | 12,869 | 5,951
-Python sources | 10,223 | 1,094
-Rust sources | 213 | 43
+Distinct Git blobs | 84,651 | 12,804
+Regular source blobs in the five formats | 40,585 | 7,784
+Lean sources | 8,935 | 375
+Lean declaration markers | 157,637 | 56,427
+Native sources | 8,152 | 247
+Native prove or refute markers | 191,817 | 14,370
+Markdown sources | 12,934 | 6,012
+Python sources | 10,351 | 1,107
+Rust sources | 214 | 43
 
-Each Git blob is counted once per relevant format. The [lineage](registry/lineage.tsv.gz) follows **4,782 commits**, including every parent branch of merges. The 281,924 distinct transitions compare a commit with its first parent or the empty tree at a root. Repeated placements of identical changes collapse. The rows are commit, old mode, new mode, old object, new object, status and format. Use the commit tree to recover contextual names locally. This finds deleted or replaced material even when no tip contains it. The [earlier scan](registry/earlier/census.json) deliberately leaves historical import contexts unresolved instead of resolving them against modern trees.
+Each Git blob is counted once per relevant format. The [lineage](registry/lineage.tsv.gz) follows **4,840 commits**, including every parent branch of merges. The 282,795 distinct transitions compare a commit with its first parent or the empty tree at a root. Repeated placements of identical changes collapse. The rows are commit, old mode, new mode, old object, new object, status and format. Use the commit tree to recover contextual names locally. This finds deleted or replaced material even when no tip contains it. The [earlier scan](registry/earlier/census.json) deliberately leaves historical import contexts unresolved instead of resolving them against modern trees.
 
-The last two refreshes added 49 then 12 commits. They include Core XXXIX–LI, framework steps 558–586 and a [custody supplement](registry/supplement.json). Six files matched the deposited checksums. CRC checks covered 456 members in the three ZIPs. The index is local. A checksum does not establish completeness of a conversation.
+The last refresh processed 36 new commits on 18 advancing branches. [Core XXXVI–LII](registry/THEOREMS.md#c36) contributes 17 reports and 23 companions after ea546078 through 8b062e51. All 40 Git blobs match the private handoff contents. The two LIII files also match the subsequent handoff. Both ZIPs passed member CRC checks. The [source check](tools/check.py) requires all 40 files plus the next five through [LIV](registry/THEOREMS.md#c54), including the intervening sprint note. Reports retain their pinned upstream context. Executable companions are byte-identical imports.
 
-The [source windows](registry/variants.json) give 702,467 locations across the current source set and [239,540 more in older files](registry/earlier/variants.json). Exact duplicate windows share an identifier. The 11,258 spellings with multiple putative Lean headers warn against merging by name. A section can contain several claims, an example can be commented out and a local variable or namespace can change a seemingly identical theorem. Counts of files, headings, declarations, compiled constants, proofs and mathematical propositions answer different questions. **Individual semantic review is incomplete.** The human-readable register contains the reviewed claims and source reports. Other locations have the indicated evidence only. No score or keyword match promotes them to theorems.
+The [custody supplement](registry/supplement.json) verifies six deposited checksums and 456 members in three ZIPs. [Compact mirror](registry/compact.json) covers five volumes with 4,883 members. All twelve Drive-reported volume digests matched the deposit list. The other seven volumes received metadata checks only. The authorized Drive listing returned 6,647 entries including 478 folders. It does not establish complete contents or access to unrecorded sessions. Private listings and archive contents stay outside the public registry.
+
+The [source windows](registry/variants.json) give 705,866 locations across the current source set and [242,855 more in older files](registry/earlier/variants.json). Exact duplicate windows share an identifier. The 11,277 spellings with multiple putative Lean headers warn against merging by name. A section can contain several claims, an example can be commented out and a local variable or namespace can change a seemingly identical theorem. Counts of files, headings, declarations, compiled constants, proofs and mathematical propositions answer different questions. **Individual semantic review is incomplete.** The human-readable register contains 230 reviewed claims and source reports. The compressed tables locate the remaining review work by source, version and line. Other locations have the indicated evidence only. No score or keyword match promotes them to theorems.
 
 ## Native outcomes
 
-All **8,313** distinct native sources across the two populations have a recorded outcome under the [pinned interpreter contract](REPLAY.md). The accompanying tools use its data evaluator. None executes embedded source code as a shell command. A failed requested polarity is different from rejection of the model itself.
+All **8,399** distinct native sources across the two populations have a recorded outcome under the [pinned interpreter contract](REPLAY.md). The accompanying tools use its data evaluator. None executes embedded source code as a shell command. A failed requested polarity is different from rejection of the model itself.
 
-* Of 8,069 current blobs, 7,702 matched every requested verdict, including 460 with no judgments. Another 298 returned at least one disagreement and 69 gave no complete first-pass receipt. The [whole-file run](registry/banks.json) records 161,900 matching and 22,822 mismatching judgments. Reversing all requests together preserved verdict and evidence and reversed satisfaction on all 184,722.
-* For 263 disagreeing files another bank has matching evaluation order, heads and verdicts after normalizing the initial model identifier and clause polarities. These explain 19,399 mismatches as paired comparisons. This does not establish the intention of the author. Fourteen more banks contain only positive force queries. Twenty-one others have no matched bank. Across these last 35 files the [numerical witnesses](registry/witnesses.json) record 3,369 free fibres, 19 forced values in conflict with a request, 33 coverage collisions and two successful decoders where failure was requested. The two decoder rows report the number of attained classes. Re-run the bank to inspect its actual decoder.
-* [Earlier native results](registry/earlier/banks.json) add 240 agreeing banks, one disagreeing and three rejections. Both mismatches have opposite witnesses at rows 0 and 2. Twelve more requests run after alpha-renaming the reserved binding model in two sources. One profile-to-port coercion remains invalid. See [the earlier control ledger](registry/earlier/exceptions.json). The first-pass label multiple-models here arose from the token in the diagnostic. These two files actually shadow a keyword.
+* Of 8,152 current blobs, 7,774 matched every requested verdict, including 464 with no judgments. Another 301 returned at least one disagreement and 77 gave no complete first-pass receipt. The [whole-file run](registry/banks.json) records 163,398 matching and 22,833 mismatching judgments. Reversing all requests together preserved verdict and evidence and reversed satisfaction on all 186,231.
+* For 266 disagreeing files another bank has matching evaluation order, heads and verdicts after normalizing the initial model identifier and clause polarities. These explain 19,410 mismatches as paired comparisons. This does not establish the intention of the author. Fourteen more banks contain only positive force queries. Twenty-one others have no matched bank. Across these last 35 files the [numerical witnesses](registry/witnesses.json) record 3,369 free fibres, 19 forced values in conflict with a request, 33 coverage collisions and two successful decoders where failure was requested. The two decoder rows report the number of attained classes. Re-run the bank to inspect its actual decoder.
+* [Earlier native results](registry/earlier/banks.json) add 243 agreeing banks, one disagreeing and three rejections. Both mismatches have opposite witnesses at rows 0 and 2. Twelve more requests run after alpha-renaming the reserved binding model in two sources. One profile-to-port coercion remains invalid. See [the earlier control ledger](registry/earlier/exceptions.json). The first-pass label multiple-models here arose from the token in the diagnostic. These two files actually shadow a keyword.
 
 The new [outer sign experiment](registry/THEOREMS.md#m12) makes three of these collisions concrete. In Probe.obl, rows 43 and 262 have the same adjacent reading but disagree on fairness. Rows 0 and 1 agree on the adjacent and skipped readings but differ on bias. Rows 0 and 2 agree on both readings but differ on constancy. The skipped reading does determine risk and fairness in this restricted bank. Changing the process assumptions can change the answer.
 
 ### Accounting for every first-pass exception at the tips
 
-The table assigns one primary route to each of the [69 exceptions](registry/boundaries.json). Counts refer to original requests. Where an adaptation is needed, the test applies to the stated translation.
+The table assigns one primary route to each of the [77 exceptions](registry/boundaries.json). Counts refer to original requests. Where an adaptation is needed, the test applies to the stated translation.
 
 Route | Files | Requests | Evidence
 ---|---:|---:|---
@@ -46,10 +48,10 @@ Concordance adapters | 9 | 1,537 | [Isolated models and translations](tools/comp
 Other archived dialects | 12 | 2,681 | [Typed adapters](tools/dialects.py)
 Center basis | 2 | 12 | [Sparse synthesis](tools/sparse.py) and native verification
 Controller | 1 | 1 | [Batched native reads](tools/controller.py) and global query
-Invalid operations | 26 | 21 | [Exact refusal checks](tools/boundaries.py), no verdict inferred
+Invalid operations | 34 | 21 | [Exact refusal checks](tools/boundaries.py), no verdict inferred
 Unfilled model template | 1 | 5 | Placeholder syntax, no admitted cases
 
-This accounts for all 190,308 markers including 26 without an executable judgment. The retry file also shows 22 accepted isolated blocks with 406 requests. This overlaps the rows above. The original compiler's error on every source remains available in the primary ledger.
+This accounts for all 191,817 markers including 26 without an executable judgment. The retry file also shows 22 accepted isolated blocks with 406 requests. This overlaps the rows above. The original outcome for every source remains available in the primary ledger.
 
 **Why the translations work.** Independent model blocks start with fresh environments. Ordered products use nested binary enact in the written order. A singleton read can be packed as a one-element list. Cancellation on an even partition is the XOR of block parities column by column. Non-parity questions retain the whole domain. The controller uses only pointwise XOR and AND on 8,192 cases. Batch recombination therefore preserves each column by induction. Its final coverage question is global and exhibits the pair (0,28).
 
@@ -61,15 +63,17 @@ At each depth at most n prefixes contain rows. For each output there are at most
 
 ## Formal evidence and historical conflicts
 
-The [Lean probe](registry/kernel.json) gives a disposition to every tip Lean file. Of 8,898 sources, 7,434 need other imports, 322 were set aside by the source and size filter, 16 lack a supported declaration marker and three returned an empty report. In a restricted environment 647 files compiled with 13,659 theorem constants including generated ones. Of these constants 31 have dependencies beyond the three standard axioms. The other 475 failures and one explicit limit include resource exhaustion, incomplete fragments and version issues. For example an unimported namespace or older tactic can fail before a theorem is reached. A process killed inside the sandbox can appear as an ordinary nonzero exit. These failures are not counterexamples. The [separate historical probe](registry/earlier/kernel.json) compiled 60 files with 2,416 theorem constants. Its remaining 315 comprise 134 needing imports, 110 filtered and 71 failed.
+The [Lean probe](registry/kernel.json) gives a disposition to every tip Lean file. Of 8,935 sources, 7,450 need other imports, 324 were set aside by the source and size filter, 16 lack a supported declaration marker and three returned an empty report. In a restricted environment 662 files compiled with 13,823 theorem constants including generated ones. Of these constants 35 have dependencies beyond the three standard axioms. The other 479 failures and one explicit limit include resource exhaustion, incomplete fragments and version issues. For example an unimported namespace or older tactic can fail before a theorem is reached. A process killed inside the sandbox can appear as an ordinary nonzero exit. These failures are not counterexamples. The [separate historical probe](registry/earlier/kernel.json) compiled 59 files with 2,396 theorem constants. Its remaining 316 comprise 135 needing imports, 110 filtered and 71 failed.
 
 The instrumented run prepends import Lean and appends an environment walk in Lean 4.15.0. It collects axiom masks and references to constants in the same file. Version-specific project builds are stronger evidence for those particular sources. A successful compiler invocation does not imply a theorem is independent of all axioms or that its interpretation is justified.
 
-Among 12,745 distinct candidate report files, the [archive scan](registry/evidence.json) recognized 158,999 single-line axiom reports in 3,359 files. There were 41 occurrences of sorryAx across 32 printed names. The [name ledger](registry/prooflogs.json) retains the original report blob and line and lists fresh checks separately. A repaired version cannot retroactively certify an earlier declaration. Equality of names does not imply equality of propositions or proofs.
+Among 12,808 distinct candidate report files, the [archive scan](registry/evidence.json) recognized 159,366 single-line axiom reports in 3,378 files. There were 41 occurrences of sorryAx across 32 printed names. The [name ledger](registry/prooflogs.json) retains the original report blob and line and lists fresh checks separately. A repaired version cannot retroactively certify an earlier declaration. Equality of names does not imply equality of propositions or proofs.
 
 * The old Deletion blob 694bd93e323557108d8b98c9e05326e68e5f4b59 failed on the push Not tactic in the chosen 4.36 import environment. The [selected version](proofs/recheck.json) locates a failing step on the actual path. Its witness has a stronger conclusion than existence of some two-point conflict.
 * Names in the duplication study and Names in the reduction study denote different representations. Only the latter provides an integer-valued four-component Bag for the integral repetition proof. [The corners build](proofs/corners.json) keeps this namespace separate. A file under Guardrails that imports QuantumMemoryCutCoherence cannot supply that module itself. The [extended build](proofs/extended.json) uses the actual implementation and leaves the guard file untouched. The original Sixteen blob 747752d0fe3ac897a9d99edbda5e85105e7f3692 fails to rewrite under an unapplied function in the binary case. [The port](proofs/Sixteen.lean) applies congrArg explicitly at line 22. The statement and recurrence are unchanged.
 * The [cyclic enumeration](tools/cyclic.py) checks an individual lift for each projected two-site action. The simultaneous obstruction in Core XXVII involves several actions under common constraints. Existence for each element separately never supplies a common section.
+
+Of the 32 names with incomplete axiom reports, 31 have a separately rechecked namesake. The remaining name is CarbonHelixStudy.every_cyclic_sp4_splits_in_cl2. The 4.36 reconstruction built the prefix but rejected the tail (blob 938e5e2c72c5bff648f23d4ee17b5c46efa63bd8 at lines 3104, 4387, 4396 and 4737). The list reversal, definitional equality, simplification and unfolding steps need a compatible project or port. The independent 720-element enumeration supplies finite evidence only.
 
 ## Reading one entry across versions
 
@@ -80,7 +84,7 @@ Run `python3 -B canonical/tools/variants.py --find 64e9d804:124`. This finds the
 All compressed tables use UTF-8 tab-separated fields. A name key is the first 32 hexadecimal characters of SHA-256 on the indicated bytes. Object IDs are Git blob IDs. Lookup keys are routing aids. Compare original bytes and dependencies before merging claims.
 
 * [Windows](registry/variants.tsv.gz) store blob, format, first and last line inclusive, marker kind, local spelling key, proposed header key and full window key. The header stops at the first assignment separator. Missing keys are dashes. The next recognized marker ends a window. A proof or section marker takes precedence at the same line. The file itself supplies the surrounding hypotheses.
-* [Relative references](registry/links.tsv.gz) store source blob, line, zero-based link position, target blob and shared ref mask. The parser recognizes simple unspaced inline file destinations and strips query and fragment. The 82,817 resolved edges join 6,203 source blobs to 32,831 targets. The 39,167 locations with at least one unresolved context include directories, aliases and syntax outside that parser. No external resource was fetched and no link is proof of implication.
+* [Relative references](registry/links.tsv.gz) store source blob, line, zero-based link position, target blob and shared ref mask. The parser recognizes simple unspaced inline file destinations and strips query and fragment. The 83,470 resolved edges join 6,258 source blobs to 33,133 targets. The 39,243 locations with at least one unresolved context include directories, aliases and syntax outside that parser. No external resource was fetched and no link is proof of implication.
 * [Native rows](registry/bank-results.tsv.gz) store blob, outcome, count of aligned reversal controls and JSON tuples of head, requested mode, computed verdict and satisfaction in evaluator order. [Retries](registry/retry.tsv.gz) use zero for a whole program or a one-based model number, then outcome and tuples. [Contrasts](registry/contrasts.tsv.gz) give blob, class, normalized key, agreeing blobs, matches and mismatches. [Witnesses](registry/witnesses.tsv.gz) give blob, zero-based judgment, reason and numerical evidence.
 * [Kernel rows](registry/kernel.tsv.gz) give blob, disposition and JSON triples of declaration key, axiom mask and local references. [Archive rows](registry/reports.tsv.gz) give blob, line, name key, axiom mask and axiom-list key. Bits 1,2,4 denote propext, Classical.choice and Quot.sound. Bit 8 in the kernel table means additional dependencies. In the archive table 8 marks sorryAx and 16 marks other dependencies. The report parser excludes multiline and nonmatching formats.
 

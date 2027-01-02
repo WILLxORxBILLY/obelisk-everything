@@ -61,8 +61,9 @@ python3 -B canonical/tools/boundaries.py "$reg"
 python3 -B canonical/tools/kernel.py "$lean415" "$reg" --jobs 2
 python3 -B canonical/tools/earlier.py "$lean415" "$reg"
 python3 -B canonical/tools/supplement.py "$reg"
+python3 -B canonical/tools/compact.py "$reg"
 python3 -B canonical/tools/prooflogs.py "$reg" "$tmp/basic.log" "$tmp/extended.log" \
-  "$tmp/corners.log" "$tmp/framework.log" "$tmp/helix.log"
+  "$tmp/corners.log" "$tmp/framework.log"
 python3 -B canonical/tools/audit.py "$reg"
 python3 -B canonical/tools/catalog.py "$reg"
 python3 -B canonical/tools/catalog.py "$reg" --check

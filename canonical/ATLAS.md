@@ -44,6 +44,10 @@ flowchart LR
   D5 --> D6["C46–48 · storage, translation and pairing"]
   D6 --> D7["U07 · chart selection and repair"]
   D7 --> D8["C49–51, U08 · common selector and scalar"]
+  D8 --> D9["C52–53 · common operators and flat support"]
+  D9 -. "private mask and installed slice" .-> D10["M13–14 · reset and contraction"]
+  EP["A18, A23 · promised endpoints"] --> EL["C54 · adaptive and fixed queries"]
+  EL --> EN["U09 · native derivation on 28 pairs"]
   S6 -. "requires a persistent coherent source" .-> Z["U04 · unknown word oracle"]
   C31 --> Z
   C32 --> Z
@@ -130,3 +134,29 @@ Comparison address changes for a full rank bank with selector | 2 | 4
 [The character library](registry/THEOREMS.md#c45) controls one binary reference with fourteen bits of addresses. This distinction matters to [the storage test](registry/THEOREMS.md#c46). An X-even reference makes the entire menu ineffective on the prepared flat state. [Translation](registry/THEOREMS.md#c47) on the other sector still works as a permutation. The common sign law then needs [a second pairing check](registry/THEOREMS.md#c48). [U07](REMAP.md) pays explicitly for chart information. Neither construction supplies an independent physical reference.
 
 [The framework studies](registry/THEOREMS.md#e04) ask what is written into other systems. E06 multiplies omitted overlaps and E07 preserves the size of a difference under identical subsequent forcing. The latter alone gives no access to its location. E08 bounds the overlap from a shared start in both time directions. These are conditional calculations in specified spaces. They give no identification of those spaces with the finite charge catalogue.
+
+## What the four private bits buy
+
+[Core LII](registry/THEOREMS.md#c52) fixes a scalar in a particular 256-dimensional realization. The shorter selector is an involution. Conjugating an eight-quarter Z implementation by that same 86-quarter word therefore costs 180 quarters. [Core LIII](registry/THEOREMS.md#c53) checks the result on the entire basis. Four independent mixers from a known zero state give amplitudes s(x)/4 on the low four bits, where s(x) is a fixed sign. Each mixer doubles support because its shift lies outside the preceding span.
+
+On this **installed 16-dimensional slice**, apply the character indexed by an independent uniform four-bit value b. The averaged matrix element at x,y is s(x)s(y)/16 times the average of (−1) raised to the binary inner product of b with x XOR y. For x unequal to y, toggle one bit where they differ. This pairs opposite signs. The diagonal is 1/16. If the setting leaks, conditioning on it restores a pure state. A basis seed with the mixers omitted stays pure under every mask.
+
+[The independent detector](registry/THEOREMS.md#m13) is one conditional way to obtain those four bits and a separate tracial carrier. In its instrument model a referenced 16-level input and four output bits require target rank 4096 on a Bell input. Eleven binary contacts give at most 2048 branch vectors, hence at least half error by the support test. Twelve contacts and the displayed 77 positive turns suffice. This bill concerns the detector. Keep the mixers, mask routing, known seed and unused coordinates of the preparation bank on a separate bill. A 14-dimensional binary address space, 256 labels and a 16-level carrier cannot be identified by matching symbols.
+
+With an independent imperfect reference as in [C46](registry/THEOREMS.md#c46), put β equal to one minus its ineffective weight. If the scored input dominates β times a tracial product, dirty success is at most 1−β plus β times the best clean success. Thus dirty success strictly above 1−β/16 suffices to cross the clean threshold for positive β. At equality a sealed level survives. [M14](registry/THEOREMS.md#m14) needs the stronger channel premise on subsequent calls. [Q05](registry/THEOREMS.md#q05) uses an entirely different randomized prefix and echo to reason about a reachable hidden factor.
+
+## What a pair response buys
+
+[A23](registry/THEOREMS.md#a23) explains when the image of a turn difference has a minimal mark. In an infinite finite-support algebra a fresh coordinate can split it again. Once a pair is promised, the acquisition prices depend on which distinctions have already been supplied.
+
+Panel | Eight-bit cost | Prior input
+---|---:|---
+[A22](registry/THEOREMS.md#a22) | 6 | Supplied turn, displacement and promised hit pair
+[C54](registry/THEOREMS.md#c54) adaptive | 15 | Any distinct pair, joint queries allowed
+C54 fixed linear-first | 16 | Same promise, full linear panel required
+
+For the adaptive case read the difference d. Select j with dⱼ=1 and call the endpoint with bit j set v. The response to the product of coordinates i and j is vᵢ. This determines both endpoints. There are 32,640 unordered pairs, too many for 14 binary replies. The choice of v gives no time orientation.
+
+For three bits, fix all three coordinates and all three pairwise products as the six questions. For every nonzero difference, the two products involving a differing coordinate recover the other two bits of the selected endpoint. [U09](registry/THEOREMS.md#u09) uses the [actual interpreter](tools/endpoints.py) to derive each bit of the numerically larger endpoint on all 28 cases. Its two input columns supply cases only. Synthesis sees the paired replies alone. Removing each question admits a collision on its omitted reply. The six deletions establish irredundancy for this panel. The general fixed linear-first lower bound requires the further argument in C54.
+
+[A25](registry/THEOREMS.md#a25) gives a counterexample to the next inference. A unique address and repeated effective turns may still give identical records on shared and split residents. To settle [U04](registry/THEOREMS.md#u04), require a persistent source to implement the same coherent call on superpositions across returns, with relative phase, reference isolation and retained state specified. A phase change confined to one input leaves every basis report invariant. A test of the missing relative phase must actually interfere that input with another. Even then the physical occurrence and provenance question in [A07](registry/THEOREMS.md#a07) remains.
