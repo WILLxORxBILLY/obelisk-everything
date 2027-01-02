@@ -1,0 +1,9 @@
+model Orbit { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [22, 41, 73, 134, 97, 146, 148, 104] }
+read one = [1, 1, 1, 1, 1, 1, 1, 1]
+read u = [0, 1, 0, 1, 0, 1, 0, 1]
+read v = [0, 0, 1, 1, 0, 0, 1, 1]
+read w = [0, 0, 0, 0, 1, 1, 1, 1]
+read expected = [0, 1, 1, 0, 1, 0, 0, 1]
+read phase = other(other(u,v),w)
+read wrong = other(phase,expected)
+prove force(one,1,wrong,0)
