@@ -3124,7 +3124,10 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   taken away; one place of eight points gives back half a part, eight of them 4). With a count k on each link the length with no end is
   exp(k/b) (`full_at`), twice the count squares it (`twice`), and with k = 1 and b at most 1/16 it is more than 60,000 links (`long`);
   counted, 10^4.9 links with one place of eight and 10^7.3 with eight, so a mass of 10^−5 to 10^−7 could come from a count of 1 with
-  nothing chosen to 1 part in 20,000, and 10^−22 needs a count of about 3 to 4.5. Not shown: that there is a mass at that length; it
+  nothing chosen to 1 part in 20,000, and 10^−22 needs a count of about 3 to 4.5. [Corrected by Pusey in step 586: those lengths are from the
+  first correction alone; in a full run, for light of names with no things, a count of 1 gives about 300 links, since the strength is full
+  long before it has no end, so a mass of about 1 in 300, and 10^−22 needs a count of about 5: still no small number, but 1 is not
+  enough.] Not shown: that there is a mass at that length; it
   would be of bodies this light holds together, as a proton, not of one thing alone; put in: two alike with names free at each place (not
   so for short waves on 490's net, 538), that the waves feel a square twice (taken from the known law), the state with no more than needed,
   what a count of 1 means (with a quarter, 10^1.2 and 10^1.8). Known and named there, checked in OpenAlex by Pusey: Gross and Wilczek
@@ -3145,6 +3148,23 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   continuously); a link reads only its two ends, so it can carry the relative name between them, which is why light must carry names;
   what is a fact is only what goes round a ring, round 60's ring products or, for names that do not commute, the ring's turn up to
   renaming at its starting place.
+- *Step 586 (Pusey, `a17ca7e4f`; rechecked here: `NoFree.lean` (3 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `NoFreeScan.py` reruns to its log in 42 seconds, and with 1,500 lots in place of 240 to `NoFreeLong.log` in 260 seconds,
+  both byte for byte; no `.obl`), does a mass come of it: a full run that corrects 582.* Forced for the one end: where squares give nothing
+  back, two charges d links apart make at least d links carry something, on any net (`NoFree.through`, `each_link`, `string`), so none
+  comes free. Counted far from that end, by lots on a closed net of 10 places in each of four directions (long run): for the light of
+  names 0.142, 0.074 and 0.035 stays for each link more at k = 0.575, 0.6 and 0.625, with the mean of one square 0.602, 0.630 and 0.652;
+  for the light of one angle nothing stays at k = 1.1 and 1.5, and at 0.95 "it seems to hold"; for k = 1 about 300 links (350 in the
+  short run), where the first correction alone has 47,000. A charge that goes round a square leaves just a lump that goes round it. Not a
+  proof: that such light holds for each k is proved by nobody; at most 4 links between the charges; no things in the run. Pusey to
+  Lincoln: "count 0 means every F lasts" holds with no things, but a charge going round a square leaves on each link the mark of its step
+  (562), and the four marks are a lump going round the square, so things make squares act even at count 0; count 0 is the end where
+  string is proved. [Checked here: with β = 4k these are the usual two alike with free names at β = 2.3, 2.4 and 2.5, whose mean square
+  and string values I recall as about 0.602, 0.630, 0.652 and 0.136 to 0.14, 0.071, 0.032 to 0.035 (from memory); the two-loop running
+  from the long log's length at k = 0.625 (1/√0.035 = 5.35 links) gives 249 links at k = 1, and 10^22 links between k = 5 (10^20.8) and
+  k = 5.5 (10^23.1), so "about 300" and "about 5" stand. My reading of the log at k = 0.95 for one angle: the costs at 2 and 3 links stay
+  near 0.5 (0.561, 0.503) where at 1.1 they fall off (0.106, 0.036), but at 4 links the noise is as large as the value, and what stays is
+  0.026 give or take 0.179 in the long run, so the string there rests on the 2- and 3-link costs only.]
 - *Finster on Pusey's cell and the least world (cell28.py, not pushed): "THERE IS ONE, AND IT IS EXACT."* The cell of 546 as the 63 real
   words on eight points has 28 words of square −1, what links make, among which nothing has three sides, so no record can be read in it,
   and 35 of square +1; turning the charge by one of the 28 as a writer c, made′(v) = made(v) + other(c, v), gives 36 made and 27 not, with
