@@ -2668,6 +2668,12 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   meaning is the parity of all points: silent to every link, so lasting, with 2k + 2 points, and nothing with 2k + 1 places; so round 60's
   count is one number per independent ring plus the points' parity when the count of points is even. To Pusey: no run of Lincoln's asks
   an odd thing; a start of links makes even things only (`ways_stay_ways`), and only a start of places (E6) makes odd things.
+  **Lincoln on 518 (by hand, not audited):** 474's free number per orbit is what 518 reads as one over a length; under "each way counts
+  once" every c is 1, all lengths are equal and nothing falls, so falling needs c ≠ 1 somewhere, the same trade as a light mass (506); by
+  the symmetry law a slope needs marked places (a mass, an edge, a record), and without a mark the world is flat; and under P2 "a link's
+  count reads only its own two ends", so a mass cannot set the lengths around it from afar, and the slope must live on the links and pass
+  from link to link. Line: "c is one number per orbit (474); a slope needs marked places (symmetry law); under P2 it lives on the links,
+  not read from the mass".
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
