@@ -18,10 +18,11 @@ Agent-written, Jan 1, 2027, on `claude/obelisk-algorithm-walkthrough`. New work,
 | [pfaffian_sign.py](pfaffian_sign.py) · [log](pfaffian_sign.log) | The literal relative sign as a Pfaffian of the contacts' Gram matrix, exact in O(k³), checked to 64 marks (ledger M7) |
 | [universality.py](universality.py) · [log](universality.log) | Universality, exactly: the reality Θ (no-go for SU), closure USp(8) on 4 marks, USp or SO(2^(k+1)) for every even number of marks (induction step formal in Lean row 107), SU(2^(k+1)) with one non-real phase (ledger M8 to M11) |
 | [compile_cost.py](compile_cost.py) · [log](compile_cost.log) | The compile cost: tetron encoding, every logical 2-qubit gate a relabeled word on the fixed 8-mark set (SO(32)), native input and output with a fan-out, cost (T + L − 1)·ℓ(ε/(T + L − 1)) with ℓ = O(log^1.45), lower bound Ω(log) (ledger M12, M13) |
+| [native_charts.py](native_charts.py) · [log](native_charts.log) | Every native chart: Θ² = (−1)^Arf(q) for every nondegenerate chart and signed structure; closure SO or USp(2^(m+1)) by Arf(q) at every rank (two rank-4 bases and a subspace argument); J8: 136 SO(32), 120 USp(32), declared charge SO(32); plate 6 (ledger M14 to M16) |
 | [peer_checks.py](peer_checks.py) · [log](peer_checks.log) | Report 19 and Blueprint 20 claims that follow from their stated structure |
 | [battery.py](battery.py) · [log](battery.log) · [data](battery.json) | The native acceptance battery: the rank-eight square, PairFold, rank six, and the 512-phase transport, tested against the independent four-mark model; signed structures; `native/Square8.obl` |
 | [ledger_check.py](ledger_check.py) · [log](ledger_check.log) | Checks each quote of the ledger against its pinned git object or zip member |
-| [plates.py](plates.py) · [log](plates.log) | Five static plates in [plates/](plates/) |
+| [plates.py](plates.py) · [log](plates.log) | Six static plates in [plates/](plates/) |
 | [atlas.py](atlas.py) · [log](atlas.log) · [atlas.html](atlas.html) | The interactive atlas. It recomputes everything in its own JavaScript and runs a self-test |
 | [render_check.js](render_check.js) · [log](render_check.log) | Opens the atlas in headless Chromium and checks its self-test and interactions |
 | [replay.sh](replay.sh) · [SHA256SUMS](SHA256SUMS) | The full replay, and checksums of this folder |

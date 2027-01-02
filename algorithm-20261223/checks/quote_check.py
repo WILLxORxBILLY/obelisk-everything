@@ -16,8 +16,10 @@ for line in open('algorithm-20261223/SOURCES.md',encoding='utf-8'):
     m=re.match(r'\|\s*`([^`]+)`\s*\|\s*`([^`]+)`',line)
     if m: ids[m.group(1)]=m.group(2)
 drive={f.split('.md')[0]:os.path.join(DRIVE,f) for f in os.listdir(DRIVE) if f.endswith('.md')}
-SIBLING={'obl-20261223/':'origin/claude/obl-language-walkthrough','framework-20261223/':'origin/claude/obelisk-framework-walkthrough',
-         'FRAMEWORK.md':'origin/claude/obelisk-framework-walkthrough'}
+# sibling branches, pinned (Jan 2, 2027) so that a later fetch cannot change this check: the language walkthrough at
+# c0cf1a07 and the framework walkthrough at 53d64a57 (the heads read on Jan 2, 2027)
+OBL_PIN='c0cf1a07b679f332ce1e0828200814c83dd1c16b'; FW_PIN=subprocess.run(['git','rev-parse','53d64a57d'],capture_output=True,text=True).stdout.strip() or '53d64a57d'
+SIBLING={'obl-20261223/':OBL_PIN,'framework-20261223/':FW_PIN,'FRAMEWORK.md':FW_PIN}
 def sibling_text(ref):
     for pre,br in SIBLING.items():
         if ref.startswith(pre) or ref==pre:
@@ -30,7 +32,7 @@ def sibling_all():
     global _sib_all
     if _sib_all is None:
         _sib_all=[]
-        for br,top in (('origin/claude/obl-language-walkthrough','obl-20261223'),('origin/claude/obelisk-framework-walkthrough','framework-20261223')):
+        for br,top in ((OBL_PIN,'obl-20261223'),(FW_PIN,'framework-20261223')):
             ls=subprocess.run(['git','ls-tree','-r','--name-only',br,top],capture_output=True,text=True).stdout.split()
             for f in ls:
                 if f.endswith('.md'):
@@ -165,7 +167,8 @@ def rg_find(q):
     if not runs: return None
     run=max(runs,key=len).strip()[:60]
     # my own folder is never searched; agent-written folders are searched only after the primary collection
-    base=['rg','-lF','--max-count','1','-g','!*.zip','-g','!*.pdf','-g','!.git','-g','!algorithm-20261223/**']
+    # --sort path: ripgrep searches in parallel, so without it the first hit can differ between runs (fixed Jan 2, 2027)
+    base=['rg','-lF','--sort','path','--max-count','1','-g','!*.zip','-g','!*.pdf','-g','!.git','-g','!algorithm-20261223/**']
     r=subprocess.run(base+['-g','!'+AGENT[0]+'/**','-g','!'+AGENT[1]+'/**',run,'.'],capture_output=True,text=True)
     if r.stdout.split('\n')[0]: return r.stdout.split('\n')[0]
     r=subprocess.run(base+[run]+AGENT,capture_output=True,text=True)

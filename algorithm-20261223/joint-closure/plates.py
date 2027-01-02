@@ -127,6 +127,36 @@ for k, (cl, title, sub) in enumerate(rungs):
 cap, yend = para(24, y + 12, 'The first step beyond classical simulation is the premise this lane found missing: coherent control of contact words whose native endpoints differ. The literal layer is real (every coefficient is +1 or -1), so all of SU needs one more supplied phase. Compile cost: O(log(1/eps)^1.45) gates per logical 2-qubit gate (quantum_frontier.py, universality.py, compile_cost.py; ledger section M).')
 body += cap
 out['plate-frontier.svg'] = svg(760, yend + 14, body, 'The quantum frontier')
+
+# ---- plate 6: the actual chart J8, classified by the Arf invariant of its signed structure ----
+J8r = [22, 41, 73, 134, 97, 146, 148, 104]
+def B8r(x, y):
+    acc = 0
+    for i in range(8):
+        if x >> i & 1: acc ^= J8r[i]
+    return bin(acc & y).count('1') % 2
+Jm8 = [[J8r[j] >> i & 1 for j in range(8)] for i in range(8)]
+Q8r = [sum(Jm8[i][j] for i in range(8) for j in range(i) if v >> i & 1 and v >> j & 1) % 2 for v in range(256)]
+def q8(c, v): return (bin(c & v).count('1') + Q8r[v]) % 2
+def arf8(c): return 0 if sum((-1) ** q8(c, v) for v in range(256)) > 0 else 1
+real8 = [c for c in range(256) if q8(c, 32) and q8(c, 64)]; turn8 = [c for c in real8 if q8(c, 35)]
+rows8 = [('All 256 signed structures of J8', list(range(256))), ("64 with the square's actors 32, 64 odd", real8),
+         ("32 of those where R's own turn is live", turn8), ('The declared charge (every axis odd)', [255])]
+cap, yy = para(24, 56, 'For every signed structure q of the actual chart J8, coherent two-sector control of the real contacts is universal for exactly one group, fixed by the Arf invariant of q: SO(32) when Arf(q) = 0 (blue), USp(32) when Arf(q) = 1 (orange). Bars show counts of structures.')
+body = [text(24, 34, 'Plate 6 · The actual chart J8: which group each signed structure gives', 18, weight='bold')] + cap
+y = yy + 20; X0, W = 300, 420
+for label, cs in rows8:
+    a0 = sum(1 for c in cs if arf8(c) == 0); a1 = len(cs) - a0; tot = len(cs)
+    body.append(text(24, y + 17, label, 13, INK))
+    w0 = W * a0 / tot; w1 = W * a1 / tot
+    if a0: body.append(f'<rect x="{X0}" y="{y}" width="{max(w0 - (1 if a1 else 0), 1):.1f}" height="24" rx="4" fill="{COL[0]}"><title>{html.escape(label)}: {a0} give SO(32)</title></rect>')
+    if a1: body.append(f'<rect x="{X0 + w0 + (1 if a0 else 0):.1f}" y="{y}" width="{max(w1 - (1 if a0 else 0), 1):.1f}" height="24" rx="4" fill="{COL[1]}"><title>{html.escape(label)}: {a1} give USp(32)</title></rect>')
+    if a0: body.append(text(X0 + 8, y + 17, f'{a0} SO(32)', 12, '#ffffff', 'start', 'bold'))
+    if a1: body.append(text(X0 + W - 8, y + 17, f'{a1} USp(32)', 12, '#ffffff', 'end', 'bold'))
+    y += 40
+cap, yend = para(24, y + 8, 'The same rule holds for every nondegenerate chart of every rank (native_charts.py; ledger M14 to M16). With one supplied non-real phase, every structure gives SU(32).')
+body += cap
+out['plate-native-charts.svg'] = svg(760, yend + 14, body, 'The actual chart J8, classified')
 ok = True
 for name, s in out.items():
     path = os.path.join(HERE, 'plates', name)
