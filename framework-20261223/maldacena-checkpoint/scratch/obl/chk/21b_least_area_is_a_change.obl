@@ -1,0 +1,36 @@
+# The one-hub model. Ring edges r1 (vertices 1,2), r2 (2,3), r3 (3,4), r4 (4,1); the loop rule gives the spokes s1..s4.
+# Cut {1, 2} from {3, 4}. The hub can be put on either side; the least surface crosses the smaller number of spokes: 0, 1 or 2.
+# Side {1, 2} reads r4, r1, r2. Side {3, 4} reads r2, r3, r4.
+model LeastAreaIsAChange { case 16 }
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read r1 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read r2 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read r3 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read r4 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read s1 = other(r4, r1)
+read s2 = other(r1, r2)
+read s3 = other(r2, r3)
+read s4 = other(r3, r4)
+read two_here = change(s1, s2)
+read two_there = change(s3, s4)
+read odd_here = other(s1, s2)
+read odd_there = other(s3, s4)
+# the two sides always agree on odd or even
+prove force(one, 1, other(odd_here, odd_there), 0)
+read least_two = change(two_here, two_there)
+read least_one = odd_here
+# both sides can read 'one', and neither side can read 'two'
+prove covers([r4, r1, r2], least_one)
+prove covers([r2, r3, r4], least_one)
+refute covers([r4, r1, r2], least_two)
+refute covers([r2, r3, r4], least_two)
+# with the crossing edges empty it is exactly change(r1, r3): a paid crossing of one private reading from each side
+read empty = change(other(one, r2), other(one, r4))
+prove force(empty, 1, other(least_two, change(r1, r3)), 0)
+# least repair: one more bit, and the parity check of the ring is that bit
+read ring_odd = other(other(r1, r2), other(r3, r4))
+prove covers([r4, r1, r2, ring_odd], least_two)
+prove covers([r2, r3, r4, ring_odd], least_two)
+# the price, in the older words: one change is enough and none is not
+prove build([r1, r3], [change(r1, r3)], 1)
+refute build([r1, r3], [change(r1, r3)], 0)

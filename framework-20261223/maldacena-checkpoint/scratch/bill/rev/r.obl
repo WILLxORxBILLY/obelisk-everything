@@ -1,0 +1,25 @@
+# Step 240. Billy, Jan 1: keep going, forcibly answer the next open question. Step 228's open item: with turns made by the thing that carries x, do products stay below acts?
+# A case: the answers p0, p1, ph of x to g0, g1, h (g0 other to g1, h silent to both). All eight.
+# two: x turns g0, the result turns g1, the result is compared with h. 3 acts, 2 of them turns made by the thing that carries x. It reads p0 (1 + p1) ph, of degree 3.
+# first: the first product of the construction in checks/ActsBill.lean (one_product_per_paid): p0 times (p1 + 1). by_turn: x turned by g1, compared with h (a free turn).
+# Lean, every world: a comparing that uses x once needs at most one product per turn made by the thing that carries x, so at most acts - 1.
+# The number in a judgment is the group of cases that read alike, numbered as they first come up.
+model Eight {
+  case [x000, x001, x010, x011, x100, x101, x110, x111]
+}
+read p0 = [0, 0, 0, 0, 1, 1, 1, 1]
+read p1 = [0, 0, 1, 1, 0, 0, 1, 1]
+read ph = [0, 1, 0, 1, 0, 1, 0, 1]
+read first = [0, 0, 0, 0, 1, 1, 0, 0]
+read two = [0, 0, 0, 0, 0, 1, 0, 0]
+read by_turn = [0, 1, 0, 1, 0, 1, 0, 1]
+# the second product: the first product and ph settle the reading
+prove force([first, ph], 1, two, 0)
+prove force([first, ph], 2, two, 0)
+prove force([first, ph], 3, two, 1)
+# neither alone settles it: both products are needed
+prove force([first], 1, two, "free")
+prove force([ph], 1, two, "free")
+# a turn by a fixed thing costs nothing: x turned by g1 and compared with h is the plain question ph
+prove force([ph], 0, by_turn, 0)
+prove force([ph], 1, by_turn, 0)

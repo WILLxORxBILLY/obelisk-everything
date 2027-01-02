@@ -1,0 +1,26 @@
+# Step 85. The same comparison is made again. Is the second [x,y] a new thing?
+# Not by comparisons, not by the sign, not by construction. Only a reading of when it was made tells it from the first.
+model TheSameAgain { case 5 }
+# the entries, in the order they were made: x, y, [x,y], [y,x], [x,y]
+# comparisons with x and with y (F3)
+read vs_x = [0, 1, 1, 1, 1]
+read vs_y = [1, 0, 1, 1, 1]
+# the order sign (step 26)
+read sign = [0, 0, 0, 1, 0]
+# how it was built: a start or made, its left part (two bits), its right part
+read made = [0, 0, 1, 1, 1]
+read left0 = [0, 1, 0, 1, 0]
+read left1 = [0, 0, 0, 0, 0]
+read right = [0, 0, 1, 0, 1]
+# when it was made
+read when0 = [0, 1, 0, 1, 0]
+read when1 = [0, 0, 1, 1, 0]
+read when2 = [0, 0, 0, 0, 1]
+# comparisons: two entries are hidden twins
+refute perp([vs_x, vs_y])
+# sign too: two entries are hidden twins
+refute perp([vs_x, vs_y, sign])
+# construction too: two entries are hidden twins
+refute perp([vs_x, vs_y, sign, made, left0, left1, right])
+# when too: every entry is told apart
+prove perp([vs_x, vs_y, sign, made, left0, left1, right, when0, when1, when2])

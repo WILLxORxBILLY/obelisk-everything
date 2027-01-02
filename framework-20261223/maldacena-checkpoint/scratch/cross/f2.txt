@@ -1,0 +1,18 @@
+../my/Crossing.lean:140:4: error: ring failed, ring expressions not equal
+R : Type u_1
+inst✝¹ : Ring R
+inst✝ : Algebra ℂ R
+P Q : R
+hP : P * P = 1
+h : P * Q = -(Q * P)
+e : P * Q * P = -Q
+⊢ -I ^ 2 = 1
+'Crossing.cosine_law' depends on axioms: [propext, Quot.sound]
+'Crossing.right_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.commutator_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.heron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.reading_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.readings_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.area_turns_area' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Crossing.apart_silent' depends on axioms: [propext, Quot.sound]
+cross exit 1

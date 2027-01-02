@@ -1,0 +1,20 @@
+# Step 256. Billy, Jan 1: "keep going, forcibly answer the next open question" (the last signed question: can any native operation give the literal action?).
+# The chart pair e = {x1, x2}, f = {x3, x4} (the chart 1, 2, 7, 11; all four other to each other; squares +1). U = e f, V = f e, V = -U.
+# The loop word f e f e (V, then U backwards) is -4 times nothing: its scalar is the relative sign. Cases: its 16 terms, one parent from each call.
+# made: each step joins the product so far to the next parent and the two are other (what acts make). nothing: the term means nothing (a scalar).
+# minus: the term's value is negative.
+# Lean: checks/UnmadeSign.lean (made_never_nothing, any world; chart_loop). Scan: checks/UnmadeSignScan.py. With one read, the number is its value.
+model Loop {
+  case [t_x3_x1_x3_x1, t_x3_x1_x3_x2, t_x3_x1_x4_x1, t_x3_x1_x4_x2, t_x3_x2_x3_x1, t_x3_x2_x3_x2, t_x3_x2_x4_x1, t_x3_x2_x4_x2, t_x4_x1_x3_x1, t_x4_x1_x3_x2, t_x4_x1_x4_x1, t_x4_x1_x4_x2, t_x4_x2_x3_x1, t_x4_x2_x3_x2, t_x4_x2_x4_x1, t_x4_x2_x4_x2]
+}
+read made = [0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0]
+read nothing = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+read minus = [1, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1]
+# a made term never means nothing
+prove force(made, 1, nothing, 0)
+prove force(nothing, 1, made, 0)
+# every term that means nothing is minus: the relative sign -1 is carried wholly by unmade terms
+prove force(nothing, 1, minus, 1)
+# the other terms come with both signs (they cancel)
+prove force(nothing, 0, minus, "free")
+prove force(made, 0, nothing, 1)

@@ -1,0 +1,19 @@
+# Step 85. Is [x,y] a new thing, the first time x is compared with y? Yes: the comparisons alone tell it from x and from y.
+model TheFirstTime { case 3 }
+# the entries, in the order they were made: x, y, [x,y]
+# comparisons with x and with y (F3)
+read vs_x = [0, 1, 1]
+read vs_y = [1, 0, 1]
+# the order sign (step 26)
+read sign = [0, 0, 0]
+# how it was built: a start or made, its left part (two bits), its right part
+read made = [0, 0, 1]
+read left0 = [0, 1, 0]
+read left1 = [0, 0, 0]
+read right = [0, 0, 1]
+# when it was made
+read when0 = [0, 1, 0]
+read when1 = [0, 0, 1]
+read when2 = [0, 0, 0]
+# comparisons: every entry is told apart
+prove perp([vs_x, vs_y])

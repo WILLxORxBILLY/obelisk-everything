@@ -1,0 +1,99 @@
+# Recovery is covers. Register: F15, F17. The five-cell code: checks XZZXI and its turns round the ring; questions XXXXX and ZZZZZ.
+# 2 cells are lost. Each case is one word that the lost cells could have done. The record: how it compares with the four checks.
+# Claim: with 3 cells kept, the question is recovered, for every choice of cells.
+model FiveCellsThreeKept { case 16 }
+read nil = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read p1x = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read p1z = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read p2x = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read p2z = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+# lost cells 1, 2
+read c1_12 = other(p1z, p2x)
+read c2_12 = p2z
+read c3_12 = p1z
+read c4_12 = other(p1x, p2z)
+read qx_12 = other(p1z, p2z)
+prove covers([c1_12, c2_12, c3_12, c4_12], qx_12)
+read qz_12 = other(p1x, p2x)
+prove covers([c1_12, c2_12, c3_12, c4_12], qz_12)
+# lost cells 1, 3
+read c1_13 = other(p1z, p2x)
+read c2_13 = p2x
+read c3_13 = other(p1z, p2z)
+read c4_13 = p1x
+read qx_13 = other(p1z, p2z)
+prove covers([c1_13, c2_13, c3_13, c4_13], qx_13)
+read qz_13 = other(p1x, p2x)
+prove covers([c1_13, c2_13, c3_13, c4_13], qz_13)
+# lost cells 1, 4
+read c1_14 = other(p1z, p2z)
+read c2_14 = p2x
+read c3_14 = other(p1z, p2x)
+read c4_14 = other(p1x, p2z)
+read qx_14 = other(p1z, p2z)
+prove covers([c1_14, c2_14, c3_14, c4_14], qx_14)
+read qz_14 = other(p1x, p2x)
+prove covers([c1_14, c2_14, c3_14, c4_14], qz_14)
+# lost cells 1, 5
+read c1_15 = p1z
+read c2_15 = p2z
+read c3_15 = other(p1z, p2x)
+read c4_15 = other(p1x, p2x)
+read qx_15 = other(p1z, p2z)
+prove covers([c1_15, c2_15, c3_15, c4_15], qx_15)
+read qz_15 = other(p1x, p2x)
+prove covers([c1_15, c2_15, c3_15, c4_15], qz_15)
+# lost cells 2, 3
+read c1_23 = other(p1x, p2x)
+read c2_23 = other(p1z, p2x)
+read c3_23 = p2z
+read c4_23 = p1z
+read qx_23 = other(p1z, p2z)
+prove covers([c1_23, c2_23, c3_23, c4_23], qx_23)
+read qz_23 = other(p1x, p2x)
+prove covers([c1_23, c2_23, c3_23, c4_23], qz_23)
+# lost cells 2, 4
+read c1_24 = other(p1x, p2z)
+read c2_24 = other(p1z, p2x)
+read c3_24 = p2x
+read c4_24 = other(p1z, p2z)
+read qx_24 = other(p1z, p2z)
+prove covers([c1_24, c2_24, c3_24, c4_24], qx_24)
+read qz_24 = other(p1x, p2x)
+prove covers([c1_24, c2_24, c3_24, c4_24], qz_24)
+# lost cells 2, 5
+read c1_25 = p1x
+read c2_25 = other(p1z, p2z)
+read c3_25 = p2x
+read c4_25 = other(p1z, p2x)
+read qx_25 = other(p1z, p2z)
+prove covers([c1_25, c2_25, c3_25, c4_25], qx_25)
+read qz_25 = other(p1x, p2x)
+prove covers([c1_25, c2_25, c3_25, c4_25], qz_25)
+# lost cells 3, 4
+read c1_34 = other(p1x, p2z)
+read c2_34 = other(p1x, p2x)
+read c3_34 = other(p1z, p2x)
+read c4_34 = p2z
+read qx_34 = other(p1z, p2z)
+prove covers([c1_34, c2_34, c3_34, c4_34], qx_34)
+read qz_34 = other(p1x, p2x)
+prove covers([c1_34, c2_34, c3_34, c4_34], qz_34)
+# lost cells 3, 5
+read c1_35 = p1x
+read c2_35 = other(p1x, p2z)
+read c3_35 = other(p1z, p2x)
+read c4_35 = p2x
+read qx_35 = other(p1z, p2z)
+prove covers([c1_35, c2_35, c3_35, c4_35], qx_35)
+read qz_35 = other(p1x, p2x)
+prove covers([c1_35, c2_35, c3_35, c4_35], qz_35)
+# lost cells 4, 5
+read c1_45 = p1z
+read c2_45 = other(p1x, p2z)
+read c3_45 = other(p1x, p2x)
+read c4_45 = other(p1z, p2x)
+read qx_45 = other(p1z, p2z)
+prove covers([c1_45, c2_45, c3_45, c4_45], qx_45)
+read qz_45 = other(p1x, p2x)
+prove covers([c1_45, c2_45, c3_45, c4_45], qz_45)

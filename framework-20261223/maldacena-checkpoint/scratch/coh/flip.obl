@@ -1,0 +1,27 @@
+# Step 232. Joint handoff 20f037ea1, lane claude/obelisk-framework-walkthrough (checkpoint ff000d232). Billy, Jan 1: execute it.
+# World: two pairs and one link, all fifteen things (step 224). First contact: parents x = 2, y = 3, made thing 1 (x other to y).
+# A case: a second contact z, w (z other to w, the four parents independent), made thing f = 4 (silent to 1) or f = 6 (other to 1).
+# made_other: the two made things are other. c_..: the four cross comparisons of the parents. all_silent, all_other: the cross comparisons are all 0, all 1.
+# By the criterion of MIXED-CONTACT-CONCURRENCY (32e210f9) the literal lifts commute if all_silent, anticommute if all_other, and have no scalar relation otherwise.
+# Lean: checks/CoherentSource.lean. Scan: checks/CoherentSourceScan.py. The number in a judgment is the group of cases that read alike, numbered as they first come up.
+model Contacts {
+  case [f4_z8_w12, f4_z9_w13, f4_z10_w14, f4_z11_w15, f6_z8_w14, f6_z10_w12]
+}
+read made_other = [0, 0, 0, 0, 1, 1]
+read c_xz = [0, 1, 0, 1, 0, 0]
+read c_xw = [0, 1, 0, 1, 0, 0]
+read c_yz = [0, 1, 1, 0, 0, 1]
+read c_yw = [0, 1, 1, 0, 1, 0]
+read all_silent = [1, 0, 0, 0, 0, 0]
+read all_other = [0, 1, 0, 0, 0, 0]
+# the made things are other: then the cross comparisons are never all alike
+prove force([made_other], 1, all_silent, 0)
+prove force([made_other], 1, all_other, 0)
+# the made things are silent: then what they made leaves the class open, both ways
+prove force([made_other], 0, all_silent, "free")
+prove force([made_other], 0, all_other, "free")
+# the parents' four cross comparisons decide it, in every group
+prove force([c_xz, c_xw, c_yz, c_yw], 0, all_silent, 1)
+prove force([c_xz, c_xw, c_yz, c_yw], 0, all_other, 0)
+prove force([c_xz, c_xw, c_yz, c_yw], 1, all_silent, 0)
+prove force([c_xz, c_xw, c_yz, c_yw], 1, all_other, 0)

@@ -1,0 +1,35 @@
+# Step 272. Billy, Jan 1: "Yes rigorously" (test the framework session's symmetry law against hard problem 2).
+# The register on the start that links its pairs: things 1, 2, 4, 8 and the link 5 = 1 + 4 (two pairs, squares -1). Its symmetries:
+#   the relabeling p (1 <-> 4, 2 <-> 8, 5 kept; the only one besides the identity that keeps every comparison), the reversal r of
+#   every word, and p r. An act is the word it makes. Cases: the 13 things of depth at most 1 (t1 is the thing 1; w1_2 is the word [1, 2]).
+# At the start every symmetry keeps the state, and every act is moved by one: no single act is kept, so a law that singles out
+#   nothing cannot pick one. After the one act [1, 2], every symmetry but the identity moves the state: all 13 ready acts are kept,
+#   so laws that single out nothing may pick any of them. One act at a time, no single common continuation is forced.
+# With one read, the number in a judgment is its value; with a list, the group of cases that read alike, numbered as they first come up.
+model LinkedStart {
+  case [t1, t2, t4, t8, t5, w1_2, w2_1, w2_5, w4_8, w8_4, w8_5, w5_2, w5_8]
+}
+read unit = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read start = [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+read pi_start = [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+read r_start = [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+read a12 = [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+read pi_a12 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+read r_a12 = [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+read a25 = [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+read pi_a25 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]
+read r_a25 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+read after = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]
+read pi_after = [1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0]
+read r_after = [1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0]
+read pr_after = [1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0]
+# every symmetry keeps the start
+prove force(unit, 1, other(start, pi_start), 0)
+prove force(unit, 1, other(start, r_start), 0)
+# each orbit of ready acts is moved: p moves [1, 2] to [4, 8], r moves [2, 5] to [5, 2]
+prove force(unit, 1, other(a12, pi_a12), "free")
+prove force(unit, 1, other(a25, r_a25), "free")
+# after [1, 2], p, r and p r each move the state
+prove force(unit, 1, other(after, pi_after), "free")
+prove force(unit, 1, other(after, r_after), "free")
+prove force(unit, 1, other(after, pr_after), 1)

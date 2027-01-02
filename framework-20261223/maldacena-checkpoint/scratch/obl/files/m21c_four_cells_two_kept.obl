@@ -1,0 +1,14 @@
+# The four-cell code: checks XXXX and ZZZZ. Cells 3 and 4 are lost, cells 1 and 2 are kept.
+# Claim: the questions X3X4 and Z3Z4 are recovered from cells 1 and 2. The questions X2X3 and Z2Z3 are not.
+# So each side of a cut can hold the same two answers, and those two questions are silent to each other.
+model FourCellsTwoKept { case 16 }
+read p3x = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read p3z = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read p4x = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read p4z = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read c_x = other(p3z, p4z)
+read c_z = other(p3x, p4x)
+prove covers([c_x, c_z], other(p3z, p4z))
+prove covers([c_x, c_z], other(p3x, p4x))
+refute covers([c_x, c_z], p3z)
+refute covers([c_x, c_z], p3x)

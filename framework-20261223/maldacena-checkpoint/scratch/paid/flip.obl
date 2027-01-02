@@ -1,0 +1,25 @@
+# Step 216. Billy, Dec 31: keep going, forcibly answer the next open question. Where does the paid step (D5 change, F9 R1) come from?
+# A case: is a other to x, is b other to x, is a other to b. All eight. Let x turn a (F18): a takes x on if it is other to x, else it stays.
+# before: a against b. after: what a has become against b. both: a and b are both other to x. That is the paid step p(x) q(x).
+# meet: x turned by a, against x turned by b. one_or_both: a or b is other to x.
+# Lean, any world and any number of questions: checks/PaidStep.lean. Many starts: checks/PaidStepScan.py.
+# The number in a judgment is the group of cases that read alike, numbered as they first come up.
+model Turned {
+  case [a0_0_0, a0_0_1, a0_1_0, a0_1_1, a1_0_0, a1_0_1, a1_1_0, a1_1_1]
+}
+read p = [0, 0, 0, 0, 1, 1, 1, 1]
+read q = [0, 0, 1, 1, 0, 0, 1, 1]
+read before = [0, 1, 0, 1, 0, 1, 0, 1]
+read after = [0, 1, 0, 1, 0, 1, 1, 0]
+read meet = [0, 0, 1, 1, 1, 1, 0, 1]
+read both = [0, 0, 0, 0, 0, 0, 1, 1]
+read one_or_both = [0, 0, 1, 1, 1, 1, 1, 1]
+# before the turn the answer of a to b says nothing of it
+prove force([before], 0, both, "free")
+# before and after together settle it, yes and no
+prove force([before, after], 2, both, 1)
+prove force([before, after], 1, both, 0)
+# after alone does not
+prove force([after], 1, both, "free")
+# if a and b are other, two turns of x that meet settle "one or both"
+prove force([before, meet], 3, one_or_both, 0)

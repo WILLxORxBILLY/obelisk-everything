@@ -1,0 +1,13 @@
+degree 5: least found unknown at p+q (p+q = 7) 28.5s
+degree 7: least found unknown at p+q (p+q = 7) 28.6s
+degree 7: least found unknown at p+q (p+q = 7) 30.8s
+degree 7: least found unknown at p+q (p+q = 7) 27.1s
+degree 6: least found unknown at p+q (p+q = 7) 27.9s
+degree 7: least found unknown at p+q (p+q = 7) 23.9s
+degree 7: least found unknown at p+q (p+q = 7) 27.2s
+degree 7: least found 7 (p+q = 7) 14.7s
+Traceback (most recent call last):
+  File "<scratch>/grid/grid.py", line 40, in <module>
+    print("(degree, least found):", sorted(res.items()))
+                                    ~~~~~~^^^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'int' and 'str'

@@ -1,0 +1,20 @@
+# Step 308. Billy, Jan 2: "NO MORE FUCKING QUESTIONS". What gives a fact a forth and a back that count in whole numbers (step 300's open question)?
+# Cases: the acts with counts u + v w (step 446) for u, v from -3 to 3, not both 0 (n is minus). zero: u v = 0. same: u = v or u = -v.
+#   back: the turn it makes (twice the angle of u + v i) comes back within 48 turns. back4: within 4. round: counts (1, m), m >= 2 (step 450).
+# With one read, the number in a judgment is its value; with a list, the group of cases that read alike, numbered as they first come up.
+model Acts {
+  case [un3vn3, un3vn2, un3vn1, un3v0, un3v1, un3v2, un3v3, un2vn3, un2vn2, un2vn1, un2v0, un2v1, un2v2, un2v3, un1vn3, un1vn2, un1vn1, un1v0, un1v1, un1v2, un1v3, u0vn3, u0vn2, u0vn1, u0v1, u0v2, u0v3, u1vn3, u1vn2, u1vn1, u1v0, u1v1, u1v2, u1v3, u2vn3, u2vn2, u2vn1, u2v0, u2v1, u2v2, u2v3, u3vn3, u3vn2, u3vn1, u3v0, u3v1, u3v2, u3v3]
+}
+read zero = [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0]
+read same = [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1]
+read back = [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1]
+read back4 = [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1]
+read round = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+# an act comes back exactly when it is left alone, done twice, or the act as it always was (FactDirection.back_in_four_iff)
+prove force([zero, same], 0, back, 1)
+prove force([zero, same], 1, back, 0)
+prove force([zero, same], 2, back, 1)
+# and then within four turns
+prove force(back, 1, back4, 1)
+# a round of two or more never comes back (round_never_back)
+prove force(round, 1, back, 1)

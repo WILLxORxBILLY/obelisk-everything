@@ -1,0 +1,18 @@
+# Two pairs of others: x with y, and x with [x, y]. Four worlds: neither gets compared; just the first; just the second; both.
+model Pair {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+read first = [0, 1, 0, 1]
+read second = [0, 0, 1, 1]
+read alike = [1, 0, 0, 1]
+# the first was compared: it does not say if the second ever is
+prove force([first], 1, second, "free")
+refute covers([first], second)
+# with "the two fare alike" it is forced
+prove force([first, alike], 2, second, 1)
+# but beside the first one done, "alike" and "the second gets compared" say the same
+prove force([first, second], 3, alike, 1)
+prove force([first, second], 1, alike, 0)
+# and "alike" alone holds also where nothing ever happens
+prove force([alike], 0, second, "free")

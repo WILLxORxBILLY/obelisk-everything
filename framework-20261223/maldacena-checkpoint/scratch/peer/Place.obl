@@ -1,0 +1,64 @@
+# One target x and two residents a, v, silent to each other, as on Origin's square. x is other to both. A hit puts the resident into the target.
+# Seven runs: none; a a; a v a v; a a v v; a v v a; a a a a; v v. In each of them each resident hits an even number of times.
+model Square {
+  port [x, a, v]
+  compare = [[0, 1, 1], [1, 0, 0], [1, 0, 0]]
+}
+# the values: every one of the runs brings the target back to what it was
+aa = turn(a, turn(a, x))
+lap = turn(v, turn(a, turn(v, turn(a, x))))
+aavv = turn(v, turn(v, turn(a, turn(a, x))))
+d1 = other(aa, x)
+d2 = other(lap, x)
+d3 = other(aavv, x)
+read nothing = [bit(0), bit(0), bit(0)]
+read back_1 = d1
+read back_2 = d2
+read back_3 = d3
+prove force([nothing], 0, back_1, 0)
+prove force([nothing], 0, back_2, 0)
+prove force([nothing], 0, back_3, 0)
+# words that square to minus, as the chain's charged things do (step 26c): each has an odd number of parts XZ
+word X = word("XXX", "IIZ")
+word A = word("XII", "ZII")
+word V = word("IXI", "IZI")
+i0 = enact(X, "sign")
+xaa = enact(X, A, A)
+lap2 = enact(enact(X, A, V), A, V)
+aavv2 = enact(enact(X, A, A), V, V)
+avva = enact(enact(X, A, V), V, A)
+a4 = enact(enact(X, A, A), A, A)
+xvv = enact(X, V, V)
+s1 = other(enact(xaa, "sign"), i0)
+s2 = other(enact(lap2, "sign"), i0)
+s3 = other(enact(aavv2, "sign"), i0)
+s4 = other(enact(avva, "sign"), i0)
+s5 = other(enact(a4, "sign"), i0)
+s6 = other(enact(xvv, "sign"), i0)
+n = other(i0, i0)
+read sign = [n, s1, s2, s3, s4, s5, s6]
+read value = [0, 0, 0, 0, 0, 0, 0]
+read two_by_fours = [0, 1, 0, 0, 0, 0, 1]
+read anything_done = [0, 1, 1, 1, 1, 1, 1]
+# the value does not say the sign; the number of hits by fours does, and the sign says it
+refute covers([value], sign)
+prove covers([two_by_fours], sign)
+prove covers([sign], two_by_fours)
+prove force([two_by_fours], 1, sign, 1)
+prove force([two_by_fours], 0, sign, 0)
+# a lap of the gate looks like nothing done, to the value and to the sign
+prove force([value, sign], 0, anything_done, "free")
+refute covers([value, sign], anything_done)
+# the gate a, v, a, v, ...: values 0 to 3, and after one lap again. The sign goes by the value
+w1 = enact(X, A)
+w2 = enact(X, A, V)
+w3 = enact(w2, A)
+w5 = enact(lap2, A)
+w6 = enact(lap2, A, V)
+w7 = enact(w6, A)
+g1 = other(enact(w1, "sign"), enact(w5, "sign"))
+g2 = other(enact(w2, "sign"), enact(w6, "sign"))
+g3 = other(enact(w3, "sign"), enact(w7, "sign"))
+read later = [s2, g1, g2, g3]
+read none = [0, 0, 0, 0]
+prove force([none], 0, later, 0)

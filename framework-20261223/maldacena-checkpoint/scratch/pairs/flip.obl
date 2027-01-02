@@ -1,0 +1,14 @@
+# Step 192. Four things in a loop, each linked to the next. In whole numbers each link has a sign. Does the form stay above 0, so that the turns come back?
+# A case is one of the 16 ways to put the signs (p plus, m minus). least_above_0: the least value of the form over all sums with parts -1, 0, 1, not all 0, is above 0.
+# Lean, for the cube: checks/CubeSigns.lean. All signs on the cube: checks/CubeSignsScan.py.
+model Loop {
+  case [smmmp, spppp, spppm, sppmp, sppmm, spmpp, spmpm, spmmp, spmmm, smppp, smppm, smpmp, smpmm, smmpp, smmpm, smmmm]
+}
+read least_above_0 = [1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0]
+read odd_pluses = [1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0]
+read first_plus = [0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]
+# it comes back: then the number of pluses is odd, and the other way round
+prove force([least_above_0], 0, odd_pluses, 1)
+prove force([odd_pluses], 0, least_above_0, 1)
+# which link has the plus stays free
+prove force([least_above_0], 0, first_plus, 1)

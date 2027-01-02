@@ -1,0 +1,24 @@
+# Step 85, invariant 14: "A correction creates a new accountable occurrence." x is changed by y and then changed back.
+# The result means x again. It is built in another way, so it is a new thing without any reading of when. A correction is not a repeat.
+model ACorrection { case 4 }
+# the entries, in the order they were made: x, y, [x,y], [[x,y],y]
+# comparisons with x and with y (F3)
+read vs_x = [0, 1, 1, 0]
+read vs_y = [1, 0, 1, 1]
+# the order sign (step 26)
+read sign = [0, 0, 0, 0]
+# how it was built: a start or made, its left part (two bits), its right part
+read made = [0, 0, 1, 1]
+read left0 = [0, 1, 0, 0]
+read left1 = [0, 0, 0, 1]
+read right = [0, 0, 1, 1]
+# when it was made
+read when0 = [0, 1, 0, 1]
+read when1 = [0, 0, 1, 1]
+read when2 = [0, 0, 0, 0]
+# comparisons: two entries are hidden twins
+refute perp([vs_x, vs_y])
+# sign too: two entries are hidden twins
+refute perp([vs_x, vs_y, sign])
+# construction too: every entry is told apart
+prove perp([vs_x, vs_y, sign, made, left0, left1, right])

@@ -1,0 +1,30 @@
+# Step 77 on one other pair. Each case is two given items x, y and one more item z.
+# If something is made from x and y without choosing, every turn that leaves x and y alone must leave it alone.
+# Claim: z passes that test exactly when z is nothing, x, y or x + y.
+model MadeIsASum { case 64 }
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read x1 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read x2 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read y1 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read y2 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read z1 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read z2 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read leaves_given_a = change(other(one, x2), other(one, y2))
+read told_apart_a = change(leaves_given_a, z2)
+read leaves_given_b = change(other(one, x1), other(one, y1))
+read told_apart_b = change(leaves_given_b, z1)
+read leaves_given_ab = change(other(one, other(x1, x2)), other(one, other(y1, y2)))
+read told_apart_ab = change(leaves_given_ab, other(z1, z2))
+read t1 = other(other(told_apart_a, told_apart_b), change(told_apart_a, told_apart_b))
+read t2 = other(other(t1, told_apart_ab), change(t1, told_apart_ab))
+read moved = t2
+read is_nothing = change(other(one, z1), other(one, z2))
+read is_x = change(other(one, other(z1, x1)), other(one, other(z2, x2)))
+read is_y = change(other(one, other(z1, y1)), other(one, other(z2, y2)))
+read is_sum = change(other(one, other(z1, other(x1, y1))), other(one, other(z2, other(x2, y2))))
+read t3 = other(other(is_nothing, is_x), change(is_nothing, is_x))
+read t4 = other(other(t3, is_y), change(t3, is_y))
+read t5 = other(other(t4, is_sum), change(t4, is_sum))
+read a_sum = t5
+prove force(moved, 0, a_sum, 1)
+prove force(moved, 1, a_sum, 0)
