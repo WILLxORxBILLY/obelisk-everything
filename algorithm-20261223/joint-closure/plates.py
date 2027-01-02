@@ -157,6 +157,34 @@ for label, cs in rows8:
 cap, yend = para(24, y + 8, 'The same rule holds for every nondegenerate chart of every rank (native_charts.py; ledger M14 to M16). With one supplied non-real phase, every structure gives SU(32); and every odd charge h is a native i for the charges silent to it (native_radical.py; ledger M17, M18).')
 body += cap
 out['plate-native-charts.svg'] = svg(760, yend + 14, body, 'The actual chart J8, classified')
+
+# ---- plate 7: the count boundary ----
+import math as _m
+cap, yy = para(24, 56, 'Each point is a coherent sum of leaving a word alone a times and acting on it by an odd word b times, (a + b w)/sqrt(a^2 + b^2), drawn at angle atan2(b, a). Blue: finite order, classical (a zero count, or equal counts: the native real turn). Orange: unequal nonzero counts, infinite order, universal with the real turns.')
+body = [text(24, 34, 'Plate 7 · The count boundary', 18, weight='bold')] + cap
+cx, cy, R = 250, yy + 190, 150
+body.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{GRID}" stroke-width="2"/>')
+body.append(f'<line x1="{cx - R - 20}" y1="{cy}" x2="{cx + R + 20}" y2="{cy}" stroke="{GRID}"/><line x1="{cx}" y1="{cy - R - 20}" x2="{cx}" y2="{cy + R + 20}" stroke="{GRID}"/>')
+pts = {}
+for a in range(-3, 4):
+    for b in range(-3, 4):
+        if (a, b) == (0, 0): continue
+        g_ = _m.gcd(abs(a), abs(b)); key = (a // g_, b // g_)
+        pts[key] = (a * b == 0 or abs(a) == abs(b))
+for (a, b), classical in sorted(pts.items(), key=lambda kv: kv[1]):
+    ang = _m.atan2(b, a); x = cx + R * _m.cos(ang); y = cy - R * _m.sin(ang)
+    col = COL[0] if classical else COL[1]; r_ = 8 if classical else 6
+    body.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r_}" fill="{col}" stroke="{SURF}" stroke-width="2"><title>counts {a} : {b} - {"finite order (classical)" if classical else "infinite order (universal)"}</title></circle>')
+for (a, b), lab in (((1, 0), 'alone'), ((1, 1), '1 : 1 real turn'), ((0, 1), 'the word'), ((1, 2), '1 : 2'), ((2, 1), '2 : 1')):
+    ang = _m.atan2(b, a); x = cx + (R + 18) * _m.cos(ang); y = cy - (R + 18) * _m.sin(ang)
+    body.append(text(x, y + 4, lab, 12, INK, 'start' if _m.cos(ang) > 0.2 else 'middle' if abs(_m.cos(ang)) <= 0.2 else 'end'))
+lx = 470
+body.append(f'<circle cx="{lx}" cy="{yy + 60}" r="8" fill="{COL[0]}"/>'); body.append(text(lx + 16, yy + 64, 'finite order: classical (Clifford)', 13, INK))
+body.append(f'<circle cx="{lx}" cy="{yy + 92}" r="6" fill="{COL[1]}"/>'); body.append(text(lx + 16, yy + 96, 'infinite order: universal', 13, INK))
+body += para(lx - 8, yy + 130, 'One orange sum on one odd word, with the native real turns, gives SO or USp(2^m) by the Arf invariant from rank 6 on, and U(2^m) on a sector of an odd silent charge. No control qubit.', 12, INK2, 38)[0]
+cap, yend = para(24, cy + R + 40, 'Why the boundary is exact: the square of the sum is z/conj(z) in Q(i), whose only roots of unity are +-1 and +-i (counts_boundary.py; ledger M19).')
+body += cap
+out['plate-counts.svg'] = svg(760, yend + 14, body, 'The count boundary')
 ok = True
 for name, s in out.items():
     path = os.path.join(HERE, 'plates', name)

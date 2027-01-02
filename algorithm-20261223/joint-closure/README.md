@@ -24,7 +24,7 @@ Agent-written, Jan 1, 2027, on `claude/obelisk-algorithm-walkthrough`. New work,
 | [peer_checks.py](peer_checks.py) · [log](peer_checks.log) | Report 19 and Blueprint 20 claims that follow from their stated structure |
 | [battery.py](battery.py) · [log](battery.log) · [data](battery.json) | The native acceptance battery: the rank-eight square, PairFold, rank six, and the 512-phase transport, tested against the independent four-mark model; signed structures; `native/Square8.obl` |
 | [ledger_check.py](ledger_check.py) · [log](ledger_check.log) | Checks each quote of the ledger against its pinned git object or zip member |
-| [plates.py](plates.py) · [log](plates.log) | Six static plates in [plates/](plates/) |
+| [plates.py](plates.py) · [log](plates.log) | Seven static plates in [plates/](plates/) |
 | [atlas.py](atlas.py) · [log](atlas.log) · [atlas.html](atlas.html) | The interactive atlas. It recomputes everything in its own JavaScript and runs a self-test |
 | [render_check.js](render_check.js) · [log](render_check.log) | Opens the atlas in headless Chromium and checks its self-test and interactions |
 | [replay.sh](replay.sh) · [SHA256SUMS](SHA256SUMS) | The full replay, and checksums of this folder |
