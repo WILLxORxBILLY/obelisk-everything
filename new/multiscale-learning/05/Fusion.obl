@@ -1,0 +1,1959 @@
+model Banks {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+zero = other(p0,p0)
+read unit = [1]
+w1 = other(zero,zero)
+w2 = other(w1,zero)
+w3 = other(zero,zero)
+w4 = other(w3,zero)
+w5 = other(zero,zero)
+q1 = compare([p0],[zero])
+read r1 = [q1]
+prove force(unit,1,r1,0)
+q2 = compare([p0],[zero])
+read r2 = [q2]
+prove force(unit,1,r2,0)
+q3 = compare([p0],[zero])
+read r3 = [q3]
+prove force(unit,1,r3,0)
+q4 = compare([p0],[w2])
+read r4 = [q4]
+prove force(unit,1,r4,0)
+q5 = compare([p0],[zero])
+read r5 = [q5]
+prove force(unit,1,r5,0)
+q6 = compare([p0],[w4])
+read r6 = [q6]
+prove force(unit,1,r6,0)
+q7 = compare([p0],[w5])
+read r7 = [q7]
+prove force(unit,1,r7,0)
+w6 = other(zero,zero)
+w7 = other(w6,w2)
+q8 = compare([p0],[w7])
+read r8 = [q8]
+prove force(unit,1,r8,0)
+w8 = other(zero,zero)
+w9 = other(w8,w2)
+q9 = compare([p0],[w9])
+read r9 = [q9]
+prove force(unit,1,r9,0)
+w10 = other(zero,zero)
+w11 = other(w10,w2)
+q10 = compare([p0],[w11])
+read r10 = [q10]
+prove force(unit,1,r10,0)
+w12 = other(zero,zero)
+w13 = other(w12,zero)
+q11 = compare([p0],[w13])
+read r11 = [q11]
+prove force(unit,1,r11,0)
+w14 = other(zero,zero)
+w15 = other(w14,w4)
+q12 = compare([p0],[w15])
+read r12 = [q12]
+prove force(unit,1,r12,0)
+w16 = other(zero,zero)
+w17 = other(w16,w4)
+q13 = compare([p0],[w17])
+read r13 = [q13]
+prove force(unit,1,r13,0)
+w18 = other(zero,zero)
+w19 = other(w18,w4)
+q14 = compare([p0],[w19])
+read r14 = [q14]
+prove force(unit,1,r14,0)
+w20 = other(zero,zero)
+w21 = other(w20,zero)
+q15 = compare([p0],[w21])
+read r15 = [q15]
+prove force(unit,1,r15,0)
+w22 = other(w2,zero)
+w23 = other(w22,w4)
+q16 = compare([p0],[w23])
+read r16 = [q16]
+prove force(unit,1,r16,0)
+w24 = other(zero,zero)
+w25 = other(w24,w4)
+q17 = compare([p0],[w25])
+read r17 = [q17]
+prove force(unit,1,r17,0)
+w26 = other(zero,w2)
+w27 = other(w26,w4)
+q18 = compare([p0],[w27])
+read r18 = [q18]
+prove force(unit,1,r18,0)
+w28 = other(zero,w2)
+w29 = other(w28,zero)
+q19 = compare([p0],[w29])
+read r19 = [q19]
+prove force(unit,1,r19,0)
+w30 = other(zero,w5)
+q20 = compare([p0],[w30])
+read r20 = [q20]
+prove force(unit,1,r20,0)
+w31 = other(zero,w5)
+q21 = compare([p0],[w31])
+read r21 = [q21]
+prove force(unit,1,r21,0)
+w32 = other(zero,zero)
+q22 = compare([p0],[w32])
+read r22 = [q22]
+prove force(unit,1,r22,0)
+w33 = other(w2,w5)
+q23 = compare([p0],[w33])
+read r23 = [q23]
+prove force(unit,1,r23,0)
+w34 = other(zero,w5)
+q24 = compare([p0],[w34])
+read r24 = [q24]
+prove force(unit,1,r24,0)
+w35 = other(zero,w2)
+q25 = compare([p0],[w35])
+read r25 = [q25]
+prove force(unit,1,r25,0)
+w36 = other(w4,w5)
+q26 = compare([p0],[w36])
+read r26 = [q26]
+prove force(unit,1,r26,0)
+w37 = other(zero,w5)
+q27 = compare([p0],[w37])
+read r27 = [q27]
+prove force(unit,1,r27,0)
+w38 = other(zero,w4)
+q28 = compare([p0],[w38])
+read r28 = [q28]
+prove force(unit,1,r28,0)
+w39 = other(p1,zero)
+w40 = other(w39,zero)
+w41 = other(p1,zero)
+w42 = other(w41,zero)
+w43 = other(p1,zero)
+q29 = compare([p0],[p1])
+read r29 = [q29]
+prove force(unit,1,r29,1)
+q30 = compare([p0],[zero])
+read r30 = [q30]
+prove force(unit,1,r30,0)
+q31 = compare([p0],[zero])
+read r31 = [q31]
+prove force(unit,1,r31,0)
+q32 = compare([p0],[w40])
+read r32 = [q32]
+prove force(unit,1,r32,1)
+q33 = compare([p0],[zero])
+read r33 = [q33]
+prove force(unit,1,r33,0)
+q34 = compare([p0],[w42])
+read r34 = [q34]
+prove force(unit,1,r34,1)
+q35 = compare([p0],[w43])
+read r35 = [q35]
+prove force(unit,1,r35,1)
+w44 = other(zero,zero)
+w45 = other(w44,w40)
+q36 = compare([p0],[w45])
+read r36 = [q36]
+prove force(unit,1,r36,1)
+w46 = other(p1,zero)
+w47 = other(w46,w40)
+q37 = compare([p0],[w47])
+read r37 = [q37]
+prove force(unit,1,r37,0)
+w48 = other(p1,zero)
+w49 = other(w48,w40)
+q38 = compare([p0],[w49])
+read r38 = [q38]
+prove force(unit,1,r38,0)
+w50 = other(p1,zero)
+w51 = other(w50,zero)
+q39 = compare([p0],[w51])
+read r39 = [q39]
+prove force(unit,1,r39,1)
+w52 = other(zero,zero)
+w53 = other(w52,w42)
+q40 = compare([p0],[w53])
+read r40 = [q40]
+prove force(unit,1,r40,1)
+w54 = other(p1,zero)
+w55 = other(w54,w42)
+q41 = compare([p0],[w55])
+read r41 = [q41]
+prove force(unit,1,r41,0)
+w56 = other(p1,zero)
+w57 = other(w56,w42)
+q42 = compare([p0],[w57])
+read r42 = [q42]
+prove force(unit,1,r42,0)
+w58 = other(p1,zero)
+w59 = other(w58,zero)
+q43 = compare([p0],[w59])
+read r43 = [q43]
+prove force(unit,1,r43,1)
+w60 = other(w40,zero)
+w61 = other(w60,w42)
+q44 = compare([p0],[w61])
+read r44 = [q44]
+prove force(unit,1,r44,0)
+w62 = other(zero,zero)
+w63 = other(w62,w42)
+q45 = compare([p0],[w63])
+read r45 = [q45]
+prove force(unit,1,r45,1)
+w64 = other(zero,w40)
+w65 = other(w64,w42)
+q46 = compare([p0],[w65])
+read r46 = [q46]
+prove force(unit,1,r46,0)
+w66 = other(zero,w40)
+w67 = other(w66,zero)
+q47 = compare([p0],[w67])
+read r47 = [q47]
+prove force(unit,1,r47,1)
+w68 = other(zero,w43)
+q48 = compare([p0],[w68])
+read r48 = [q48]
+prove force(unit,1,r48,1)
+w69 = other(p1,w43)
+q49 = compare([p0],[w69])
+read r49 = [q49]
+prove force(unit,1,r49,0)
+w70 = other(p1,zero)
+q50 = compare([p0],[w70])
+read r50 = [q50]
+prove force(unit,1,r50,1)
+w71 = other(w40,w43)
+q51 = compare([p0],[w71])
+read r51 = [q51]
+prove force(unit,1,r51,0)
+w72 = other(zero,w43)
+q52 = compare([p0],[w72])
+read r52 = [q52]
+prove force(unit,1,r52,1)
+w73 = other(zero,w40)
+q53 = compare([p0],[w73])
+read r53 = [q53]
+prove force(unit,1,r53,1)
+w74 = other(w42,w43)
+q54 = compare([p0],[w74])
+read r54 = [q54]
+prove force(unit,1,r54,0)
+w75 = other(zero,w43)
+q55 = compare([p0],[w75])
+read r55 = [q55]
+prove force(unit,1,r55,1)
+w76 = other(zero,w42)
+q56 = compare([p0],[w76])
+read r56 = [q56]
+prove force(unit,1,r56,1)
+w77 = other(zero,p1)
+w78 = other(w77,zero)
+w79 = other(zero,p1)
+w80 = other(w79,zero)
+w81 = other(zero,p1)
+q57 = compare([p0],[zero])
+read r57 = [q57]
+prove force(unit,1,r57,0)
+q58 = compare([p0],[p1])
+read r58 = [q58]
+prove force(unit,1,r58,1)
+q59 = compare([p0],[zero])
+read r59 = [q59]
+prove force(unit,1,r59,0)
+q60 = compare([p0],[w78])
+read r60 = [q60]
+prove force(unit,1,r60,1)
+q61 = compare([p0],[zero])
+read r61 = [q61]
+prove force(unit,1,r61,0)
+q62 = compare([p0],[w80])
+read r62 = [q62]
+prove force(unit,1,r62,1)
+q63 = compare([p0],[w81])
+read r63 = [q63]
+prove force(unit,1,r63,1)
+w82 = other(p1,zero)
+w83 = other(w82,w78)
+q64 = compare([p0],[w83])
+read r64 = [q64]
+prove force(unit,1,r64,0)
+w84 = other(zero,zero)
+w85 = other(w84,w78)
+q65 = compare([p0],[w85])
+read r65 = [q65]
+prove force(unit,1,r65,1)
+w86 = other(zero,p1)
+w87 = other(w86,w78)
+q66 = compare([p0],[w87])
+read r66 = [q66]
+prove force(unit,1,r66,0)
+w88 = other(zero,p1)
+w89 = other(w88,zero)
+q67 = compare([p0],[w89])
+read r67 = [q67]
+prove force(unit,1,r67,1)
+w90 = other(p1,zero)
+w91 = other(w90,w80)
+q68 = compare([p0],[w91])
+read r68 = [q68]
+prove force(unit,1,r68,0)
+w92 = other(zero,zero)
+w93 = other(w92,w80)
+q69 = compare([p0],[w93])
+read r69 = [q69]
+prove force(unit,1,r69,1)
+w94 = other(zero,p1)
+w95 = other(w94,w80)
+q70 = compare([p0],[w95])
+read r70 = [q70]
+prove force(unit,1,r70,0)
+w96 = other(zero,p1)
+w97 = other(w96,zero)
+q71 = compare([p0],[w97])
+read r71 = [q71]
+prove force(unit,1,r71,1)
+w98 = other(w78,zero)
+w99 = other(w98,w80)
+q72 = compare([p0],[w99])
+read r72 = [q72]
+prove force(unit,1,r72,0)
+w100 = other(zero,zero)
+w101 = other(w100,w80)
+q73 = compare([p0],[w101])
+read r73 = [q73]
+prove force(unit,1,r73,1)
+w102 = other(zero,w78)
+w103 = other(w102,w80)
+q74 = compare([p0],[w103])
+read r74 = [q74]
+prove force(unit,1,r74,0)
+w104 = other(zero,w78)
+w105 = other(w104,zero)
+q75 = compare([p0],[w105])
+read r75 = [q75]
+prove force(unit,1,r75,1)
+w106 = other(p1,w81)
+q76 = compare([p0],[w106])
+read r76 = [q76]
+prove force(unit,1,r76,0)
+w107 = other(zero,w81)
+q77 = compare([p0],[w107])
+read r77 = [q77]
+prove force(unit,1,r77,1)
+w108 = other(zero,p1)
+q78 = compare([p0],[w108])
+read r78 = [q78]
+prove force(unit,1,r78,1)
+w109 = other(w78,w81)
+q79 = compare([p0],[w109])
+read r79 = [q79]
+prove force(unit,1,r79,0)
+w110 = other(zero,w81)
+q80 = compare([p0],[w110])
+read r80 = [q80]
+prove force(unit,1,r80,1)
+w111 = other(zero,w78)
+q81 = compare([p0],[w111])
+read r81 = [q81]
+prove force(unit,1,r81,1)
+w112 = other(w80,w81)
+q82 = compare([p0],[w112])
+read r82 = [q82]
+prove force(unit,1,r82,0)
+w113 = other(zero,w81)
+q83 = compare([p0],[w113])
+read r83 = [q83]
+prove force(unit,1,r83,1)
+w114 = other(zero,w80)
+q84 = compare([p0],[w114])
+read r84 = [q84]
+prove force(unit,1,r84,1)
+w115 = other(p1,p1)
+w116 = other(w115,zero)
+w117 = other(p1,p1)
+w118 = other(w117,zero)
+w119 = other(p1,p1)
+q85 = compare([p0],[p1])
+read r85 = [q85]
+prove force(unit,1,r85,1)
+q86 = compare([p0],[p1])
+read r86 = [q86]
+prove force(unit,1,r86,1)
+q87 = compare([p0],[zero])
+read r87 = [q87]
+prove force(unit,1,r87,0)
+q88 = compare([p0],[w116])
+read r88 = [q88]
+prove force(unit,1,r88,0)
+q89 = compare([p0],[zero])
+read r89 = [q89]
+prove force(unit,1,r89,0)
+q90 = compare([p0],[w118])
+read r90 = [q90]
+prove force(unit,1,r90,0)
+q91 = compare([p0],[w119])
+read r91 = [q91]
+prove force(unit,1,r91,0)
+w120 = other(p1,zero)
+w121 = other(w120,w116)
+q92 = compare([p0],[w121])
+read r92 = [q92]
+prove force(unit,1,r92,1)
+w122 = other(p1,zero)
+w123 = other(w122,w116)
+q93 = compare([p0],[w123])
+read r93 = [q93]
+prove force(unit,1,r93,1)
+w124 = other(p1,p1)
+w125 = other(w124,w116)
+q94 = compare([p0],[w125])
+read r94 = [q94]
+prove force(unit,1,r94,0)
+w126 = other(p1,p1)
+w127 = other(w126,zero)
+q95 = compare([p0],[w127])
+read r95 = [q95]
+prove force(unit,1,r95,0)
+w128 = other(p1,zero)
+w129 = other(w128,w118)
+q96 = compare([p0],[w129])
+read r96 = [q96]
+prove force(unit,1,r96,1)
+w130 = other(p1,zero)
+w131 = other(w130,w118)
+q97 = compare([p0],[w131])
+read r97 = [q97]
+prove force(unit,1,r97,1)
+w132 = other(p1,p1)
+w133 = other(w132,w118)
+q98 = compare([p0],[w133])
+read r98 = [q98]
+prove force(unit,1,r98,0)
+w134 = other(p1,p1)
+w135 = other(w134,zero)
+q99 = compare([p0],[w135])
+read r99 = [q99]
+prove force(unit,1,r99,0)
+w136 = other(w116,zero)
+w137 = other(w136,w118)
+q100 = compare([p0],[w137])
+read r100 = [q100]
+prove force(unit,1,r100,0)
+w138 = other(zero,zero)
+w139 = other(w138,w118)
+q101 = compare([p0],[w139])
+read r101 = [q101]
+prove force(unit,1,r101,0)
+w140 = other(zero,w116)
+w141 = other(w140,w118)
+q102 = compare([p0],[w141])
+read r102 = [q102]
+prove force(unit,1,r102,0)
+w142 = other(zero,w116)
+w143 = other(w142,zero)
+q103 = compare([p0],[w143])
+read r103 = [q103]
+prove force(unit,1,r103,0)
+w144 = other(p1,w119)
+q104 = compare([p0],[w144])
+read r104 = [q104]
+prove force(unit,1,r104,1)
+w145 = other(p1,w119)
+q105 = compare([p0],[w145])
+read r105 = [q105]
+prove force(unit,1,r105,1)
+w146 = other(p1,p1)
+q106 = compare([p0],[w146])
+read r106 = [q106]
+prove force(unit,1,r106,0)
+w147 = other(w116,w119)
+q107 = compare([p0],[w147])
+read r107 = [q107]
+prove force(unit,1,r107,0)
+w148 = other(zero,w119)
+q108 = compare([p0],[w148])
+read r108 = [q108]
+prove force(unit,1,r108,0)
+w149 = other(zero,w116)
+q109 = compare([p0],[w149])
+read r109 = [q109]
+prove force(unit,1,r109,0)
+w150 = other(w118,w119)
+q110 = compare([p0],[w150])
+read r110 = [q110]
+prove force(unit,1,r110,0)
+w151 = other(zero,w119)
+q111 = compare([p0],[w151])
+read r111 = [q111]
+prove force(unit,1,r111,0)
+w152 = other(zero,w118)
+q112 = compare([p0],[w152])
+read r112 = [q112]
+prove force(unit,1,r112,0)
+w153 = other(zero,zero)
+w154 = other(w153,p1)
+w155 = other(zero,zero)
+w156 = other(w155,zero)
+w157 = other(zero,zero)
+q113 = compare([p0],[zero])
+read r113 = [q113]
+prove force(unit,1,r113,0)
+q114 = compare([p0],[zero])
+read r114 = [q114]
+prove force(unit,1,r114,0)
+q115 = compare([p0],[p1])
+read r115 = [q115]
+prove force(unit,1,r115,1)
+q116 = compare([p0],[w154])
+read r116 = [q116]
+prove force(unit,1,r116,1)
+q117 = compare([p0],[zero])
+read r117 = [q117]
+prove force(unit,1,r117,0)
+q118 = compare([p0],[w156])
+read r118 = [q118]
+prove force(unit,1,r118,0)
+q119 = compare([p0],[w157])
+read r119 = [q119]
+prove force(unit,1,r119,0)
+w158 = other(zero,p1)
+w159 = other(w158,w154)
+q120 = compare([p0],[w159])
+read r120 = [q120]
+prove force(unit,1,r120,0)
+w160 = other(zero,p1)
+w161 = other(w160,w154)
+q121 = compare([p0],[w161])
+read r121 = [q121]
+prove force(unit,1,r121,0)
+w162 = other(zero,zero)
+w163 = other(w162,w154)
+q122 = compare([p0],[w163])
+read r122 = [q122]
+prove force(unit,1,r122,1)
+w164 = other(zero,zero)
+w165 = other(w164,p1)
+q123 = compare([p0],[w165])
+read r123 = [q123]
+prove force(unit,1,r123,1)
+w166 = other(zero,zero)
+w167 = other(w166,w156)
+q124 = compare([p0],[w167])
+read r124 = [q124]
+prove force(unit,1,r124,0)
+w168 = other(zero,zero)
+w169 = other(w168,w156)
+q125 = compare([p0],[w169])
+read r125 = [q125]
+prove force(unit,1,r125,0)
+w170 = other(zero,zero)
+w171 = other(w170,w156)
+q126 = compare([p0],[w171])
+read r126 = [q126]
+prove force(unit,1,r126,0)
+w172 = other(zero,zero)
+w173 = other(w172,zero)
+q127 = compare([p0],[w173])
+read r127 = [q127]
+prove force(unit,1,r127,0)
+w174 = other(w154,zero)
+w175 = other(w174,w156)
+q128 = compare([p0],[w175])
+read r128 = [q128]
+prove force(unit,1,r128,1)
+w176 = other(p1,zero)
+w177 = other(w176,w156)
+q129 = compare([p0],[w177])
+read r129 = [q129]
+prove force(unit,1,r129,1)
+w178 = other(p1,w154)
+w179 = other(w178,w156)
+q130 = compare([p0],[w179])
+read r130 = [q130]
+prove force(unit,1,r130,0)
+w180 = other(p1,w154)
+w181 = other(w180,zero)
+q131 = compare([p0],[w181])
+read r131 = [q131]
+prove force(unit,1,r131,0)
+w182 = other(zero,w157)
+q132 = compare([p0],[w182])
+read r132 = [q132]
+prove force(unit,1,r132,0)
+w183 = other(zero,w157)
+q133 = compare([p0],[w183])
+read r133 = [q133]
+prove force(unit,1,r133,0)
+w184 = other(zero,zero)
+q134 = compare([p0],[w184])
+read r134 = [q134]
+prove force(unit,1,r134,0)
+w185 = other(w154,w157)
+q135 = compare([p0],[w185])
+read r135 = [q135]
+prove force(unit,1,r135,1)
+w186 = other(p1,w157)
+q136 = compare([p0],[w186])
+read r136 = [q136]
+prove force(unit,1,r136,1)
+w187 = other(p1,w154)
+q137 = compare([p0],[w187])
+read r137 = [q137]
+prove force(unit,1,r137,0)
+w188 = other(w156,w157)
+q138 = compare([p0],[w188])
+read r138 = [q138]
+prove force(unit,1,r138,0)
+w189 = other(zero,w157)
+q139 = compare([p0],[w189])
+read r139 = [q139]
+prove force(unit,1,r139,0)
+w190 = other(zero,w156)
+q140 = compare([p0],[w190])
+read r140 = [q140]
+prove force(unit,1,r140,0)
+w191 = other(p1,zero)
+w192 = other(w191,p1)
+w193 = other(p1,zero)
+w194 = other(w193,zero)
+w195 = other(p1,zero)
+q141 = compare([p0],[p1])
+read r141 = [q141]
+prove force(unit,1,r141,1)
+q142 = compare([p0],[zero])
+read r142 = [q142]
+prove force(unit,1,r142,0)
+q143 = compare([p0],[p1])
+read r143 = [q143]
+prove force(unit,1,r143,1)
+q144 = compare([p0],[w192])
+read r144 = [q144]
+prove force(unit,1,r144,0)
+q145 = compare([p0],[zero])
+read r145 = [q145]
+prove force(unit,1,r145,0)
+q146 = compare([p0],[w194])
+read r146 = [q146]
+prove force(unit,1,r146,1)
+q147 = compare([p0],[w195])
+read r147 = [q147]
+prove force(unit,1,r147,1)
+w196 = other(zero,p1)
+w197 = other(w196,w192)
+q148 = compare([p0],[w197])
+read r148 = [q148]
+prove force(unit,1,r148,1)
+w198 = other(p1,p1)
+w199 = other(w198,w192)
+q149 = compare([p0],[w199])
+read r149 = [q149]
+prove force(unit,1,r149,0)
+w200 = other(p1,zero)
+w201 = other(w200,w192)
+q150 = compare([p0],[w201])
+read r150 = [q150]
+prove force(unit,1,r150,1)
+w202 = other(p1,zero)
+w203 = other(w202,p1)
+q151 = compare([p0],[w203])
+read r151 = [q151]
+prove force(unit,1,r151,0)
+w204 = other(zero,zero)
+w205 = other(w204,w194)
+q152 = compare([p0],[w205])
+read r152 = [q152]
+prove force(unit,1,r152,1)
+w206 = other(p1,zero)
+w207 = other(w206,w194)
+q153 = compare([p0],[w207])
+read r153 = [q153]
+prove force(unit,1,r153,0)
+w208 = other(p1,zero)
+w209 = other(w208,w194)
+q154 = compare([p0],[w209])
+read r154 = [q154]
+prove force(unit,1,r154,0)
+w210 = other(p1,zero)
+w211 = other(w210,zero)
+q155 = compare([p0],[w211])
+read r155 = [q155]
+prove force(unit,1,r155,1)
+w212 = other(w192,zero)
+w213 = other(w212,w194)
+q156 = compare([p0],[w213])
+read r156 = [q156]
+prove force(unit,1,r156,1)
+w214 = other(p1,zero)
+w215 = other(w214,w194)
+q157 = compare([p0],[w215])
+read r157 = [q157]
+prove force(unit,1,r157,0)
+w216 = other(p1,w192)
+w217 = other(w216,w194)
+q158 = compare([p0],[w217])
+read r158 = [q158]
+prove force(unit,1,r158,0)
+w218 = other(p1,w192)
+w219 = other(w218,zero)
+q159 = compare([p0],[w219])
+read r159 = [q159]
+prove force(unit,1,r159,1)
+w220 = other(zero,w195)
+q160 = compare([p0],[w220])
+read r160 = [q160]
+prove force(unit,1,r160,1)
+w221 = other(p1,w195)
+q161 = compare([p0],[w221])
+read r161 = [q161]
+prove force(unit,1,r161,0)
+w222 = other(p1,zero)
+q162 = compare([p0],[w222])
+read r162 = [q162]
+prove force(unit,1,r162,1)
+w223 = other(w192,w195)
+q163 = compare([p0],[w223])
+read r163 = [q163]
+prove force(unit,1,r163,1)
+w224 = other(p1,w195)
+q164 = compare([p0],[w224])
+read r164 = [q164]
+prove force(unit,1,r164,0)
+w225 = other(p1,w192)
+q165 = compare([p0],[w225])
+read r165 = [q165]
+prove force(unit,1,r165,1)
+w226 = other(w194,w195)
+q166 = compare([p0],[w226])
+read r166 = [q166]
+prove force(unit,1,r166,0)
+w227 = other(zero,w195)
+q167 = compare([p0],[w227])
+read r167 = [q167]
+prove force(unit,1,r167,1)
+w228 = other(zero,w194)
+q168 = compare([p0],[w228])
+read r168 = [q168]
+prove force(unit,1,r168,1)
+w229 = other(zero,p1)
+w230 = other(w229,p1)
+w231 = other(zero,p1)
+w232 = other(w231,zero)
+w233 = other(zero,p1)
+q169 = compare([p0],[zero])
+read r169 = [q169]
+prove force(unit,1,r169,0)
+q170 = compare([p0],[p1])
+read r170 = [q170]
+prove force(unit,1,r170,1)
+q171 = compare([p0],[p1])
+read r171 = [q171]
+prove force(unit,1,r171,1)
+q172 = compare([p0],[w230])
+read r172 = [q172]
+prove force(unit,1,r172,0)
+q173 = compare([p0],[zero])
+read r173 = [q173]
+prove force(unit,1,r173,0)
+q174 = compare([p0],[w232])
+read r174 = [q174]
+prove force(unit,1,r174,1)
+q175 = compare([p0],[w233])
+read r175 = [q175]
+prove force(unit,1,r175,1)
+w234 = other(p1,p1)
+w235 = other(w234,w230)
+q176 = compare([p0],[w235])
+read r176 = [q176]
+prove force(unit,1,r176,0)
+w236 = other(zero,p1)
+w237 = other(w236,w230)
+q177 = compare([p0],[w237])
+read r177 = [q177]
+prove force(unit,1,r177,1)
+w238 = other(zero,p1)
+w239 = other(w238,w230)
+q178 = compare([p0],[w239])
+read r178 = [q178]
+prove force(unit,1,r178,1)
+w240 = other(zero,p1)
+w241 = other(w240,p1)
+q179 = compare([p0],[w241])
+read r179 = [q179]
+prove force(unit,1,r179,0)
+w242 = other(p1,zero)
+w243 = other(w242,w232)
+q180 = compare([p0],[w243])
+read r180 = [q180]
+prove force(unit,1,r180,0)
+w244 = other(zero,zero)
+w245 = other(w244,w232)
+q181 = compare([p0],[w245])
+read r181 = [q181]
+prove force(unit,1,r181,1)
+w246 = other(zero,p1)
+w247 = other(w246,w232)
+q182 = compare([p0],[w247])
+read r182 = [q182]
+prove force(unit,1,r182,0)
+w248 = other(zero,p1)
+w249 = other(w248,zero)
+q183 = compare([p0],[w249])
+read r183 = [q183]
+prove force(unit,1,r183,1)
+w250 = other(w230,zero)
+w251 = other(w250,w232)
+q184 = compare([p0],[w251])
+read r184 = [q184]
+prove force(unit,1,r184,1)
+w252 = other(p1,zero)
+w253 = other(w252,w232)
+q185 = compare([p0],[w253])
+read r185 = [q185]
+prove force(unit,1,r185,0)
+w254 = other(p1,w230)
+w255 = other(w254,w232)
+q186 = compare([p0],[w255])
+read r186 = [q186]
+prove force(unit,1,r186,0)
+w256 = other(p1,w230)
+w257 = other(w256,zero)
+q187 = compare([p0],[w257])
+read r187 = [q187]
+prove force(unit,1,r187,1)
+w258 = other(p1,w233)
+q188 = compare([p0],[w258])
+read r188 = [q188]
+prove force(unit,1,r188,0)
+w259 = other(zero,w233)
+q189 = compare([p0],[w259])
+read r189 = [q189]
+prove force(unit,1,r189,1)
+w260 = other(zero,p1)
+q190 = compare([p0],[w260])
+read r190 = [q190]
+prove force(unit,1,r190,1)
+w261 = other(w230,w233)
+q191 = compare([p0],[w261])
+read r191 = [q191]
+prove force(unit,1,r191,1)
+w262 = other(p1,w233)
+q192 = compare([p0],[w262])
+read r192 = [q192]
+prove force(unit,1,r192,0)
+w263 = other(p1,w230)
+q193 = compare([p0],[w263])
+read r193 = [q193]
+prove force(unit,1,r193,1)
+w264 = other(w232,w233)
+q194 = compare([p0],[w264])
+read r194 = [q194]
+prove force(unit,1,r194,0)
+w265 = other(zero,w233)
+q195 = compare([p0],[w265])
+read r195 = [q195]
+prove force(unit,1,r195,1)
+w266 = other(zero,w232)
+q196 = compare([p0],[w266])
+read r196 = [q196]
+prove force(unit,1,r196,1)
+w267 = other(p1,p1)
+w268 = other(w267,p1)
+w269 = other(p1,p1)
+w270 = other(w269,zero)
+w271 = other(p1,p1)
+q197 = compare([p0],[p1])
+read r197 = [q197]
+prove force(unit,1,r197,1)
+q198 = compare([p0],[p1])
+read r198 = [q198]
+prove force(unit,1,r198,1)
+q199 = compare([p0],[p1])
+read r199 = [q199]
+prove force(unit,1,r199,1)
+q200 = compare([p0],[w268])
+read r200 = [q200]
+prove force(unit,1,r200,1)
+q201 = compare([p0],[zero])
+read r201 = [q201]
+prove force(unit,1,r201,0)
+q202 = compare([p0],[w270])
+read r202 = [q202]
+prove force(unit,1,r202,0)
+q203 = compare([p0],[w271])
+read r203 = [q203]
+prove force(unit,1,r203,0)
+w272 = other(p1,p1)
+w273 = other(w272,w268)
+q204 = compare([p0],[w273])
+read r204 = [q204]
+prove force(unit,1,r204,1)
+w274 = other(p1,p1)
+w275 = other(w274,w268)
+q205 = compare([p0],[w275])
+read r205 = [q205]
+prove force(unit,1,r205,1)
+w276 = other(p1,p1)
+w277 = other(w276,w268)
+q206 = compare([p0],[w277])
+read r206 = [q206]
+prove force(unit,1,r206,1)
+w278 = other(p1,p1)
+w279 = other(w278,p1)
+q207 = compare([p0],[w279])
+read r207 = [q207]
+prove force(unit,1,r207,1)
+w280 = other(p1,zero)
+w281 = other(w280,w270)
+q208 = compare([p0],[w281])
+read r208 = [q208]
+prove force(unit,1,r208,1)
+w282 = other(p1,zero)
+w283 = other(w282,w270)
+q209 = compare([p0],[w283])
+read r209 = [q209]
+prove force(unit,1,r209,1)
+w284 = other(p1,p1)
+w285 = other(w284,w270)
+q210 = compare([p0],[w285])
+read r210 = [q210]
+prove force(unit,1,r210,0)
+w286 = other(p1,p1)
+w287 = other(w286,zero)
+q211 = compare([p0],[w287])
+read r211 = [q211]
+prove force(unit,1,r211,0)
+w288 = other(w268,zero)
+w289 = other(w288,w270)
+q212 = compare([p0],[w289])
+read r212 = [q212]
+prove force(unit,1,r212,1)
+w290 = other(p1,zero)
+w291 = other(w290,w270)
+q213 = compare([p0],[w291])
+read r213 = [q213]
+prove force(unit,1,r213,1)
+w292 = other(p1,w268)
+w293 = other(w292,w270)
+q214 = compare([p0],[w293])
+read r214 = [q214]
+prove force(unit,1,r214,0)
+w294 = other(p1,w268)
+w295 = other(w294,zero)
+q215 = compare([p0],[w295])
+read r215 = [q215]
+prove force(unit,1,r215,0)
+w296 = other(p1,w271)
+q216 = compare([p0],[w296])
+read r216 = [q216]
+prove force(unit,1,r216,1)
+w297 = other(p1,w271)
+q217 = compare([p0],[w297])
+read r217 = [q217]
+prove force(unit,1,r217,1)
+w298 = other(p1,p1)
+q218 = compare([p0],[w298])
+read r218 = [q218]
+prove force(unit,1,r218,0)
+w299 = other(w268,w271)
+q219 = compare([p0],[w299])
+read r219 = [q219]
+prove force(unit,1,r219,1)
+w300 = other(p1,w271)
+q220 = compare([p0],[w300])
+read r220 = [q220]
+prove force(unit,1,r220,1)
+w301 = other(p1,w268)
+q221 = compare([p0],[w301])
+read r221 = [q221]
+prove force(unit,1,r221,0)
+w302 = other(w270,w271)
+q222 = compare([p0],[w302])
+read r222 = [q222]
+prove force(unit,1,r222,0)
+w303 = other(zero,w271)
+q223 = compare([p0],[w303])
+read r223 = [q223]
+prove force(unit,1,r223,0)
+w304 = other(zero,w270)
+q224 = compare([p0],[w304])
+read r224 = [q224]
+prove force(unit,1,r224,0)
+w305 = other(zero,zero)
+w306 = other(w305,zero)
+w307 = other(zero,zero)
+w308 = other(w307,p1)
+w309 = other(zero,zero)
+q225 = compare([p0],[zero])
+read r225 = [q225]
+prove force(unit,1,r225,0)
+q226 = compare([p0],[zero])
+read r226 = [q226]
+prove force(unit,1,r226,0)
+q227 = compare([p0],[zero])
+read r227 = [q227]
+prove force(unit,1,r227,0)
+q228 = compare([p0],[w306])
+read r228 = [q228]
+prove force(unit,1,r228,0)
+q229 = compare([p0],[p1])
+read r229 = [q229]
+prove force(unit,1,r229,1)
+q230 = compare([p0],[w308])
+read r230 = [q230]
+prove force(unit,1,r230,1)
+q231 = compare([p0],[w309])
+read r231 = [q231]
+prove force(unit,1,r231,0)
+w310 = other(zero,zero)
+w311 = other(w310,w306)
+q232 = compare([p0],[w311])
+read r232 = [q232]
+prove force(unit,1,r232,0)
+w312 = other(zero,zero)
+w313 = other(w312,w306)
+q233 = compare([p0],[w313])
+read r233 = [q233]
+prove force(unit,1,r233,0)
+w314 = other(zero,zero)
+w315 = other(w314,w306)
+q234 = compare([p0],[w315])
+read r234 = [q234]
+prove force(unit,1,r234,0)
+w316 = other(zero,zero)
+w317 = other(w316,zero)
+q235 = compare([p0],[w317])
+read r235 = [q235]
+prove force(unit,1,r235,0)
+w318 = other(zero,p1)
+w319 = other(w318,w308)
+q236 = compare([p0],[w319])
+read r236 = [q236]
+prove force(unit,1,r236,0)
+w320 = other(zero,p1)
+w321 = other(w320,w308)
+q237 = compare([p0],[w321])
+read r237 = [q237]
+prove force(unit,1,r237,0)
+w322 = other(zero,zero)
+w323 = other(w322,w308)
+q238 = compare([p0],[w323])
+read r238 = [q238]
+prove force(unit,1,r238,1)
+w324 = other(zero,zero)
+w325 = other(w324,p1)
+q239 = compare([p0],[w325])
+read r239 = [q239]
+prove force(unit,1,r239,1)
+w326 = other(w306,p1)
+w327 = other(w326,w308)
+q240 = compare([p0],[w327])
+read r240 = [q240]
+prove force(unit,1,r240,0)
+w328 = other(zero,p1)
+w329 = other(w328,w308)
+q241 = compare([p0],[w329])
+read r241 = [q241]
+prove force(unit,1,r241,0)
+w330 = other(zero,w306)
+w331 = other(w330,w308)
+q242 = compare([p0],[w331])
+read r242 = [q242]
+prove force(unit,1,r242,1)
+w332 = other(zero,w306)
+w333 = other(w332,p1)
+q243 = compare([p0],[w333])
+read r243 = [q243]
+prove force(unit,1,r243,1)
+w334 = other(zero,w309)
+q244 = compare([p0],[w334])
+read r244 = [q244]
+prove force(unit,1,r244,0)
+w335 = other(zero,w309)
+q245 = compare([p0],[w335])
+read r245 = [q245]
+prove force(unit,1,r245,0)
+w336 = other(zero,zero)
+q246 = compare([p0],[w336])
+read r246 = [q246]
+prove force(unit,1,r246,0)
+w337 = other(w306,w309)
+q247 = compare([p0],[w337])
+read r247 = [q247]
+prove force(unit,1,r247,0)
+w338 = other(zero,w309)
+q248 = compare([p0],[w338])
+read r248 = [q248]
+prove force(unit,1,r248,0)
+w339 = other(zero,w306)
+q249 = compare([p0],[w339])
+read r249 = [q249]
+prove force(unit,1,r249,0)
+w340 = other(w308,w309)
+q250 = compare([p0],[w340])
+read r250 = [q250]
+prove force(unit,1,r250,1)
+w341 = other(p1,w309)
+q251 = compare([p0],[w341])
+read r251 = [q251]
+prove force(unit,1,r251,1)
+w342 = other(p1,w308)
+q252 = compare([p0],[w342])
+read r252 = [q252]
+prove force(unit,1,r252,0)
+w343 = other(p1,zero)
+w344 = other(w343,zero)
+w345 = other(p1,zero)
+w346 = other(w345,p1)
+w347 = other(p1,zero)
+q253 = compare([p0],[p1])
+read r253 = [q253]
+prove force(unit,1,r253,1)
+q254 = compare([p0],[zero])
+read r254 = [q254]
+prove force(unit,1,r254,0)
+q255 = compare([p0],[zero])
+read r255 = [q255]
+prove force(unit,1,r255,0)
+q256 = compare([p0],[w344])
+read r256 = [q256]
+prove force(unit,1,r256,1)
+q257 = compare([p0],[p1])
+read r257 = [q257]
+prove force(unit,1,r257,1)
+q258 = compare([p0],[w346])
+read r258 = [q258]
+prove force(unit,1,r258,0)
+q259 = compare([p0],[w347])
+read r259 = [q259]
+prove force(unit,1,r259,1)
+w348 = other(zero,zero)
+w349 = other(w348,w344)
+q260 = compare([p0],[w349])
+read r260 = [q260]
+prove force(unit,1,r260,1)
+w350 = other(p1,zero)
+w351 = other(w350,w344)
+q261 = compare([p0],[w351])
+read r261 = [q261]
+prove force(unit,1,r261,0)
+w352 = other(p1,zero)
+w353 = other(w352,w344)
+q262 = compare([p0],[w353])
+read r262 = [q262]
+prove force(unit,1,r262,0)
+w354 = other(p1,zero)
+w355 = other(w354,zero)
+q263 = compare([p0],[w355])
+read r263 = [q263]
+prove force(unit,1,r263,1)
+w356 = other(zero,p1)
+w357 = other(w356,w346)
+q264 = compare([p0],[w357])
+read r264 = [q264]
+prove force(unit,1,r264,1)
+w358 = other(p1,p1)
+w359 = other(w358,w346)
+q265 = compare([p0],[w359])
+read r265 = [q265]
+prove force(unit,1,r265,0)
+w360 = other(p1,zero)
+w361 = other(w360,w346)
+q266 = compare([p0],[w361])
+read r266 = [q266]
+prove force(unit,1,r266,1)
+w362 = other(p1,zero)
+w363 = other(w362,p1)
+q267 = compare([p0],[w363])
+read r267 = [q267]
+prove force(unit,1,r267,0)
+w364 = other(w344,p1)
+w365 = other(w364,w346)
+q268 = compare([p0],[w365])
+read r268 = [q268]
+prove force(unit,1,r268,0)
+w366 = other(zero,p1)
+w367 = other(w366,w346)
+q269 = compare([p0],[w367])
+read r269 = [q269]
+prove force(unit,1,r269,1)
+w368 = other(zero,w344)
+w369 = other(w368,w346)
+q270 = compare([p0],[w369])
+read r270 = [q270]
+prove force(unit,1,r270,1)
+w370 = other(zero,w344)
+w371 = other(w370,p1)
+q271 = compare([p0],[w371])
+read r271 = [q271]
+prove force(unit,1,r271,0)
+w372 = other(zero,w347)
+q272 = compare([p0],[w372])
+read r272 = [q272]
+prove force(unit,1,r272,1)
+w373 = other(p1,w347)
+q273 = compare([p0],[w373])
+read r273 = [q273]
+prove force(unit,1,r273,0)
+w374 = other(p1,zero)
+q274 = compare([p0],[w374])
+read r274 = [q274]
+prove force(unit,1,r274,1)
+w375 = other(w344,w347)
+q275 = compare([p0],[w375])
+read r275 = [q275]
+prove force(unit,1,r275,0)
+w376 = other(zero,w347)
+q276 = compare([p0],[w376])
+read r276 = [q276]
+prove force(unit,1,r276,1)
+w377 = other(zero,w344)
+q277 = compare([p0],[w377])
+read r277 = [q277]
+prove force(unit,1,r277,1)
+w378 = other(w346,w347)
+q278 = compare([p0],[w378])
+read r278 = [q278]
+prove force(unit,1,r278,1)
+w379 = other(p1,w347)
+q279 = compare([p0],[w379])
+read r279 = [q279]
+prove force(unit,1,r279,0)
+w380 = other(p1,w346)
+q280 = compare([p0],[w380])
+read r280 = [q280]
+prove force(unit,1,r280,1)
+w381 = other(zero,p1)
+w382 = other(w381,zero)
+w383 = other(zero,p1)
+w384 = other(w383,p1)
+w385 = other(zero,p1)
+q281 = compare([p0],[zero])
+read r281 = [q281]
+prove force(unit,1,r281,0)
+q282 = compare([p0],[p1])
+read r282 = [q282]
+prove force(unit,1,r282,1)
+q283 = compare([p0],[zero])
+read r283 = [q283]
+prove force(unit,1,r283,0)
+q284 = compare([p0],[w382])
+read r284 = [q284]
+prove force(unit,1,r284,1)
+q285 = compare([p0],[p1])
+read r285 = [q285]
+prove force(unit,1,r285,1)
+q286 = compare([p0],[w384])
+read r286 = [q286]
+prove force(unit,1,r286,0)
+q287 = compare([p0],[w385])
+read r287 = [q287]
+prove force(unit,1,r287,1)
+w386 = other(p1,zero)
+w387 = other(w386,w382)
+q288 = compare([p0],[w387])
+read r288 = [q288]
+prove force(unit,1,r288,0)
+w388 = other(zero,zero)
+w389 = other(w388,w382)
+q289 = compare([p0],[w389])
+read r289 = [q289]
+prove force(unit,1,r289,1)
+w390 = other(zero,p1)
+w391 = other(w390,w382)
+q290 = compare([p0],[w391])
+read r290 = [q290]
+prove force(unit,1,r290,0)
+w392 = other(zero,p1)
+w393 = other(w392,zero)
+q291 = compare([p0],[w393])
+read r291 = [q291]
+prove force(unit,1,r291,1)
+w394 = other(p1,p1)
+w395 = other(w394,w384)
+q292 = compare([p0],[w395])
+read r292 = [q292]
+prove force(unit,1,r292,0)
+w396 = other(zero,p1)
+w397 = other(w396,w384)
+q293 = compare([p0],[w397])
+read r293 = [q293]
+prove force(unit,1,r293,1)
+w398 = other(zero,p1)
+w399 = other(w398,w384)
+q294 = compare([p0],[w399])
+read r294 = [q294]
+prove force(unit,1,r294,1)
+w400 = other(zero,p1)
+w401 = other(w400,p1)
+q295 = compare([p0],[w401])
+read r295 = [q295]
+prove force(unit,1,r295,0)
+w402 = other(w382,p1)
+w403 = other(w402,w384)
+q296 = compare([p0],[w403])
+read r296 = [q296]
+prove force(unit,1,r296,0)
+w404 = other(zero,p1)
+w405 = other(w404,w384)
+q297 = compare([p0],[w405])
+read r297 = [q297]
+prove force(unit,1,r297,1)
+w406 = other(zero,w382)
+w407 = other(w406,w384)
+q298 = compare([p0],[w407])
+read r298 = [q298]
+prove force(unit,1,r298,1)
+w408 = other(zero,w382)
+w409 = other(w408,p1)
+q299 = compare([p0],[w409])
+read r299 = [q299]
+prove force(unit,1,r299,0)
+w410 = other(p1,w385)
+q300 = compare([p0],[w410])
+read r300 = [q300]
+prove force(unit,1,r300,0)
+w411 = other(zero,w385)
+q301 = compare([p0],[w411])
+read r301 = [q301]
+prove force(unit,1,r301,1)
+w412 = other(zero,p1)
+q302 = compare([p0],[w412])
+read r302 = [q302]
+prove force(unit,1,r302,1)
+w413 = other(w382,w385)
+q303 = compare([p0],[w413])
+read r303 = [q303]
+prove force(unit,1,r303,0)
+w414 = other(zero,w385)
+q304 = compare([p0],[w414])
+read r304 = [q304]
+prove force(unit,1,r304,1)
+w415 = other(zero,w382)
+q305 = compare([p0],[w415])
+read r305 = [q305]
+prove force(unit,1,r305,1)
+w416 = other(w384,w385)
+q306 = compare([p0],[w416])
+read r306 = [q306]
+prove force(unit,1,r306,1)
+w417 = other(p1,w385)
+q307 = compare([p0],[w417])
+read r307 = [q307]
+prove force(unit,1,r307,0)
+w418 = other(p1,w384)
+q308 = compare([p0],[w418])
+read r308 = [q308]
+prove force(unit,1,r308,1)
+w419 = other(p1,p1)
+w420 = other(w419,zero)
+w421 = other(p1,p1)
+w422 = other(w421,p1)
+w423 = other(p1,p1)
+q309 = compare([p0],[p1])
+read r309 = [q309]
+prove force(unit,1,r309,1)
+q310 = compare([p0],[p1])
+read r310 = [q310]
+prove force(unit,1,r310,1)
+q311 = compare([p0],[zero])
+read r311 = [q311]
+prove force(unit,1,r311,0)
+q312 = compare([p0],[w420])
+read r312 = [q312]
+prove force(unit,1,r312,0)
+q313 = compare([p0],[p1])
+read r313 = [q313]
+prove force(unit,1,r313,1)
+q314 = compare([p0],[w422])
+read r314 = [q314]
+prove force(unit,1,r314,1)
+q315 = compare([p0],[w423])
+read r315 = [q315]
+prove force(unit,1,r315,0)
+w424 = other(p1,zero)
+w425 = other(w424,w420)
+q316 = compare([p0],[w425])
+read r316 = [q316]
+prove force(unit,1,r316,1)
+w426 = other(p1,zero)
+w427 = other(w426,w420)
+q317 = compare([p0],[w427])
+read r317 = [q317]
+prove force(unit,1,r317,1)
+w428 = other(p1,p1)
+w429 = other(w428,w420)
+q318 = compare([p0],[w429])
+read r318 = [q318]
+prove force(unit,1,r318,0)
+w430 = other(p1,p1)
+w431 = other(w430,zero)
+q319 = compare([p0],[w431])
+read r319 = [q319]
+prove force(unit,1,r319,0)
+w432 = other(p1,p1)
+w433 = other(w432,w422)
+q320 = compare([p0],[w433])
+read r320 = [q320]
+prove force(unit,1,r320,1)
+w434 = other(p1,p1)
+w435 = other(w434,w422)
+q321 = compare([p0],[w435])
+read r321 = [q321]
+prove force(unit,1,r321,1)
+w436 = other(p1,p1)
+w437 = other(w436,w422)
+q322 = compare([p0],[w437])
+read r322 = [q322]
+prove force(unit,1,r322,1)
+w438 = other(p1,p1)
+w439 = other(w438,p1)
+q323 = compare([p0],[w439])
+read r323 = [q323]
+prove force(unit,1,r323,1)
+w440 = other(w420,p1)
+w441 = other(w440,w422)
+q324 = compare([p0],[w441])
+read r324 = [q324]
+prove force(unit,1,r324,0)
+w442 = other(zero,p1)
+w443 = other(w442,w422)
+q325 = compare([p0],[w443])
+read r325 = [q325]
+prove force(unit,1,r325,0)
+w444 = other(zero,w420)
+w445 = other(w444,w422)
+q326 = compare([p0],[w445])
+read r326 = [q326]
+prove force(unit,1,r326,1)
+w446 = other(zero,w420)
+w447 = other(w446,p1)
+q327 = compare([p0],[w447])
+read r327 = [q327]
+prove force(unit,1,r327,1)
+w448 = other(p1,w423)
+q328 = compare([p0],[w448])
+read r328 = [q328]
+prove force(unit,1,r328,1)
+w449 = other(p1,w423)
+q329 = compare([p0],[w449])
+read r329 = [q329]
+prove force(unit,1,r329,1)
+w450 = other(p1,p1)
+q330 = compare([p0],[w450])
+read r330 = [q330]
+prove force(unit,1,r330,0)
+w451 = other(w420,w423)
+q331 = compare([p0],[w451])
+read r331 = [q331]
+prove force(unit,1,r331,0)
+w452 = other(zero,w423)
+q332 = compare([p0],[w452])
+read r332 = [q332]
+prove force(unit,1,r332,0)
+w453 = other(zero,w420)
+q333 = compare([p0],[w453])
+read r333 = [q333]
+prove force(unit,1,r333,0)
+w454 = other(w422,w423)
+q334 = compare([p0],[w454])
+read r334 = [q334]
+prove force(unit,1,r334,1)
+w455 = other(p1,w423)
+q335 = compare([p0],[w455])
+read r335 = [q335]
+prove force(unit,1,r335,1)
+w456 = other(p1,w422)
+q336 = compare([p0],[w456])
+read r336 = [q336]
+prove force(unit,1,r336,0)
+w457 = other(zero,zero)
+w458 = other(w457,p1)
+w459 = other(zero,zero)
+w460 = other(w459,p1)
+w461 = other(zero,zero)
+q337 = compare([p0],[zero])
+read r337 = [q337]
+prove force(unit,1,r337,0)
+q338 = compare([p0],[zero])
+read r338 = [q338]
+prove force(unit,1,r338,0)
+q339 = compare([p0],[p1])
+read r339 = [q339]
+prove force(unit,1,r339,1)
+q340 = compare([p0],[w458])
+read r340 = [q340]
+prove force(unit,1,r340,1)
+q341 = compare([p0],[p1])
+read r341 = [q341]
+prove force(unit,1,r341,1)
+q342 = compare([p0],[w460])
+read r342 = [q342]
+prove force(unit,1,r342,1)
+q343 = compare([p0],[w461])
+read r343 = [q343]
+prove force(unit,1,r343,0)
+w462 = other(zero,p1)
+w463 = other(w462,w458)
+q344 = compare([p0],[w463])
+read r344 = [q344]
+prove force(unit,1,r344,0)
+w464 = other(zero,p1)
+w465 = other(w464,w458)
+q345 = compare([p0],[w465])
+read r345 = [q345]
+prove force(unit,1,r345,0)
+w466 = other(zero,zero)
+w467 = other(w466,w458)
+q346 = compare([p0],[w467])
+read r346 = [q346]
+prove force(unit,1,r346,1)
+w468 = other(zero,zero)
+w469 = other(w468,p1)
+q347 = compare([p0],[w469])
+read r347 = [q347]
+prove force(unit,1,r347,1)
+w470 = other(zero,p1)
+w471 = other(w470,w460)
+q348 = compare([p0],[w471])
+read r348 = [q348]
+prove force(unit,1,r348,0)
+w472 = other(zero,p1)
+w473 = other(w472,w460)
+q349 = compare([p0],[w473])
+read r349 = [q349]
+prove force(unit,1,r349,0)
+w474 = other(zero,zero)
+w475 = other(w474,w460)
+q350 = compare([p0],[w475])
+read r350 = [q350]
+prove force(unit,1,r350,1)
+w476 = other(zero,zero)
+w477 = other(w476,p1)
+q351 = compare([p0],[w477])
+read r351 = [q351]
+prove force(unit,1,r351,1)
+w478 = other(w458,p1)
+w479 = other(w478,w460)
+q352 = compare([p0],[w479])
+read r352 = [q352]
+prove force(unit,1,r352,1)
+w480 = other(p1,p1)
+w481 = other(w480,w460)
+q353 = compare([p0],[w481])
+read r353 = [q353]
+prove force(unit,1,r353,1)
+w482 = other(p1,w458)
+w483 = other(w482,w460)
+q354 = compare([p0],[w483])
+read r354 = [q354]
+prove force(unit,1,r354,1)
+w484 = other(p1,w458)
+w485 = other(w484,p1)
+q355 = compare([p0],[w485])
+read r355 = [q355]
+prove force(unit,1,r355,1)
+w486 = other(zero,w461)
+q356 = compare([p0],[w486])
+read r356 = [q356]
+prove force(unit,1,r356,0)
+w487 = other(zero,w461)
+q357 = compare([p0],[w487])
+read r357 = [q357]
+prove force(unit,1,r357,0)
+w488 = other(zero,zero)
+q358 = compare([p0],[w488])
+read r358 = [q358]
+prove force(unit,1,r358,0)
+w489 = other(w458,w461)
+q359 = compare([p0],[w489])
+read r359 = [q359]
+prove force(unit,1,r359,1)
+w490 = other(p1,w461)
+q360 = compare([p0],[w490])
+read r360 = [q360]
+prove force(unit,1,r360,1)
+w491 = other(p1,w458)
+q361 = compare([p0],[w491])
+read r361 = [q361]
+prove force(unit,1,r361,0)
+w492 = other(w460,w461)
+q362 = compare([p0],[w492])
+read r362 = [q362]
+prove force(unit,1,r362,1)
+w493 = other(p1,w461)
+q363 = compare([p0],[w493])
+read r363 = [q363]
+prove force(unit,1,r363,1)
+w494 = other(p1,w460)
+q364 = compare([p0],[w494])
+read r364 = [q364]
+prove force(unit,1,r364,0)
+w495 = other(p1,zero)
+w496 = other(w495,p1)
+w497 = other(p1,zero)
+w498 = other(w497,p1)
+w499 = other(p1,zero)
+q365 = compare([p0],[p1])
+read r365 = [q365]
+prove force(unit,1,r365,1)
+q366 = compare([p0],[zero])
+read r366 = [q366]
+prove force(unit,1,r366,0)
+q367 = compare([p0],[p1])
+read r367 = [q367]
+prove force(unit,1,r367,1)
+q368 = compare([p0],[w496])
+read r368 = [q368]
+prove force(unit,1,r368,0)
+q369 = compare([p0],[p1])
+read r369 = [q369]
+prove force(unit,1,r369,1)
+q370 = compare([p0],[w498])
+read r370 = [q370]
+prove force(unit,1,r370,0)
+q371 = compare([p0],[w499])
+read r371 = [q371]
+prove force(unit,1,r371,1)
+w500 = other(zero,p1)
+w501 = other(w500,w496)
+q372 = compare([p0],[w501])
+read r372 = [q372]
+prove force(unit,1,r372,1)
+w502 = other(p1,p1)
+w503 = other(w502,w496)
+q373 = compare([p0],[w503])
+read r373 = [q373]
+prove force(unit,1,r373,0)
+w504 = other(p1,zero)
+w505 = other(w504,w496)
+q374 = compare([p0],[w505])
+read r374 = [q374]
+prove force(unit,1,r374,1)
+w506 = other(p1,zero)
+w507 = other(w506,p1)
+q375 = compare([p0],[w507])
+read r375 = [q375]
+prove force(unit,1,r375,0)
+w508 = other(zero,p1)
+w509 = other(w508,w498)
+q376 = compare([p0],[w509])
+read r376 = [q376]
+prove force(unit,1,r376,1)
+w510 = other(p1,p1)
+w511 = other(w510,w498)
+q377 = compare([p0],[w511])
+read r377 = [q377]
+prove force(unit,1,r377,0)
+w512 = other(p1,zero)
+w513 = other(w512,w498)
+q378 = compare([p0],[w513])
+read r378 = [q378]
+prove force(unit,1,r378,1)
+w514 = other(p1,zero)
+w515 = other(w514,p1)
+q379 = compare([p0],[w515])
+read r379 = [q379]
+prove force(unit,1,r379,0)
+w516 = other(w496,p1)
+w517 = other(w516,w498)
+q380 = compare([p0],[w517])
+read r380 = [q380]
+prove force(unit,1,r380,1)
+w518 = other(p1,p1)
+w519 = other(w518,w498)
+q381 = compare([p0],[w519])
+read r381 = [q381]
+prove force(unit,1,r381,0)
+w520 = other(p1,w496)
+w521 = other(w520,w498)
+q382 = compare([p0],[w521])
+read r382 = [q382]
+prove force(unit,1,r382,1)
+w522 = other(p1,w496)
+w523 = other(w522,p1)
+q383 = compare([p0],[w523])
+read r383 = [q383]
+prove force(unit,1,r383,0)
+w524 = other(zero,w499)
+q384 = compare([p0],[w524])
+read r384 = [q384]
+prove force(unit,1,r384,1)
+w525 = other(p1,w499)
+q385 = compare([p0],[w525])
+read r385 = [q385]
+prove force(unit,1,r385,0)
+w526 = other(p1,zero)
+q386 = compare([p0],[w526])
+read r386 = [q386]
+prove force(unit,1,r386,1)
+w527 = other(w496,w499)
+q387 = compare([p0],[w527])
+read r387 = [q387]
+prove force(unit,1,r387,1)
+w528 = other(p1,w499)
+q388 = compare([p0],[w528])
+read r388 = [q388]
+prove force(unit,1,r388,0)
+w529 = other(p1,w496)
+q389 = compare([p0],[w529])
+read r389 = [q389]
+prove force(unit,1,r389,1)
+w530 = other(w498,w499)
+q390 = compare([p0],[w530])
+read r390 = [q390]
+prove force(unit,1,r390,1)
+w531 = other(p1,w499)
+q391 = compare([p0],[w531])
+read r391 = [q391]
+prove force(unit,1,r391,0)
+w532 = other(p1,w498)
+q392 = compare([p0],[w532])
+read r392 = [q392]
+prove force(unit,1,r392,1)
+w533 = other(zero,p1)
+w534 = other(w533,p1)
+w535 = other(zero,p1)
+w536 = other(w535,p1)
+w537 = other(zero,p1)
+q393 = compare([p0],[zero])
+read r393 = [q393]
+prove force(unit,1,r393,0)
+q394 = compare([p0],[p1])
+read r394 = [q394]
+prove force(unit,1,r394,1)
+q395 = compare([p0],[p1])
+read r395 = [q395]
+prove force(unit,1,r395,1)
+q396 = compare([p0],[w534])
+read r396 = [q396]
+prove force(unit,1,r396,0)
+q397 = compare([p0],[p1])
+read r397 = [q397]
+prove force(unit,1,r397,1)
+q398 = compare([p0],[w536])
+read r398 = [q398]
+prove force(unit,1,r398,0)
+q399 = compare([p0],[w537])
+read r399 = [q399]
+prove force(unit,1,r399,1)
+w538 = other(p1,p1)
+w539 = other(w538,w534)
+q400 = compare([p0],[w539])
+read r400 = [q400]
+prove force(unit,1,r400,0)
+w540 = other(zero,p1)
+w541 = other(w540,w534)
+q401 = compare([p0],[w541])
+read r401 = [q401]
+prove force(unit,1,r401,1)
+w542 = other(zero,p1)
+w543 = other(w542,w534)
+q402 = compare([p0],[w543])
+read r402 = [q402]
+prove force(unit,1,r402,1)
+w544 = other(zero,p1)
+w545 = other(w544,p1)
+q403 = compare([p0],[w545])
+read r403 = [q403]
+prove force(unit,1,r403,0)
+w546 = other(p1,p1)
+w547 = other(w546,w536)
+q404 = compare([p0],[w547])
+read r404 = [q404]
+prove force(unit,1,r404,0)
+w548 = other(zero,p1)
+w549 = other(w548,w536)
+q405 = compare([p0],[w549])
+read r405 = [q405]
+prove force(unit,1,r405,1)
+w550 = other(zero,p1)
+w551 = other(w550,w536)
+q406 = compare([p0],[w551])
+read r406 = [q406]
+prove force(unit,1,r406,1)
+w552 = other(zero,p1)
+w553 = other(w552,p1)
+q407 = compare([p0],[w553])
+read r407 = [q407]
+prove force(unit,1,r407,0)
+w554 = other(w534,p1)
+w555 = other(w554,w536)
+q408 = compare([p0],[w555])
+read r408 = [q408]
+prove force(unit,1,r408,1)
+w556 = other(p1,p1)
+w557 = other(w556,w536)
+q409 = compare([p0],[w557])
+read r409 = [q409]
+prove force(unit,1,r409,0)
+w558 = other(p1,w534)
+w559 = other(w558,w536)
+q410 = compare([p0],[w559])
+read r410 = [q410]
+prove force(unit,1,r410,1)
+w560 = other(p1,w534)
+w561 = other(w560,p1)
+q411 = compare([p0],[w561])
+read r411 = [q411]
+prove force(unit,1,r411,0)
+w562 = other(p1,w537)
+q412 = compare([p0],[w562])
+read r412 = [q412]
+prove force(unit,1,r412,0)
+w563 = other(zero,w537)
+q413 = compare([p0],[w563])
+read r413 = [q413]
+prove force(unit,1,r413,1)
+w564 = other(zero,p1)
+q414 = compare([p0],[w564])
+read r414 = [q414]
+prove force(unit,1,r414,1)
+w565 = other(w534,w537)
+q415 = compare([p0],[w565])
+read r415 = [q415]
+prove force(unit,1,r415,1)
+w566 = other(p1,w537)
+q416 = compare([p0],[w566])
+read r416 = [q416]
+prove force(unit,1,r416,0)
+w567 = other(p1,w534)
+q417 = compare([p0],[w567])
+read r417 = [q417]
+prove force(unit,1,r417,1)
+w568 = other(w536,w537)
+q418 = compare([p0],[w568])
+read r418 = [q418]
+prove force(unit,1,r418,1)
+w569 = other(p1,w537)
+q419 = compare([p0],[w569])
+read r419 = [q419]
+prove force(unit,1,r419,0)
+w570 = other(p1,w536)
+q420 = compare([p0],[w570])
+read r420 = [q420]
+prove force(unit,1,r420,1)
+w571 = other(p1,p1)
+w572 = other(w571,p1)
+w573 = other(p1,p1)
+w574 = other(w573,p1)
+w575 = other(p1,p1)
+q421 = compare([p0],[p1])
+read r421 = [q421]
+prove force(unit,1,r421,1)
+q422 = compare([p0],[p1])
+read r422 = [q422]
+prove force(unit,1,r422,1)
+q423 = compare([p0],[p1])
+read r423 = [q423]
+prove force(unit,1,r423,1)
+q424 = compare([p0],[w572])
+read r424 = [q424]
+prove force(unit,1,r424,1)
+q425 = compare([p0],[p1])
+read r425 = [q425]
+prove force(unit,1,r425,1)
+q426 = compare([p0],[w574])
+read r426 = [q426]
+prove force(unit,1,r426,1)
+q427 = compare([p0],[w575])
+read r427 = [q427]
+prove force(unit,1,r427,0)
+w576 = other(p1,p1)
+w577 = other(w576,w572)
+q428 = compare([p0],[w577])
+read r428 = [q428]
+prove force(unit,1,r428,1)
+w578 = other(p1,p1)
+w579 = other(w578,w572)
+q429 = compare([p0],[w579])
+read r429 = [q429]
+prove force(unit,1,r429,1)
+w580 = other(p1,p1)
+w581 = other(w580,w572)
+q430 = compare([p0],[w581])
+read r430 = [q430]
+prove force(unit,1,r430,1)
+w582 = other(p1,p1)
+w583 = other(w582,p1)
+q431 = compare([p0],[w583])
+read r431 = [q431]
+prove force(unit,1,r431,1)
+w584 = other(p1,p1)
+w585 = other(w584,w574)
+q432 = compare([p0],[w585])
+read r432 = [q432]
+prove force(unit,1,r432,1)
+w586 = other(p1,p1)
+w587 = other(w586,w574)
+q433 = compare([p0],[w587])
+read r433 = [q433]
+prove force(unit,1,r433,1)
+w588 = other(p1,p1)
+w589 = other(w588,w574)
+q434 = compare([p0],[w589])
+read r434 = [q434]
+prove force(unit,1,r434,1)
+w590 = other(p1,p1)
+w591 = other(w590,p1)
+q435 = compare([p0],[w591])
+read r435 = [q435]
+prove force(unit,1,r435,1)
+w592 = other(w572,p1)
+w593 = other(w592,w574)
+q436 = compare([p0],[w593])
+read r436 = [q436]
+prove force(unit,1,r436,1)
+w594 = other(p1,p1)
+w595 = other(w594,w574)
+q437 = compare([p0],[w595])
+read r437 = [q437]
+prove force(unit,1,r437,1)
+w596 = other(p1,w572)
+w597 = other(w596,w574)
+q438 = compare([p0],[w597])
+read r438 = [q438]
+prove force(unit,1,r438,1)
+w598 = other(p1,w572)
+w599 = other(w598,p1)
+q439 = compare([p0],[w599])
+read r439 = [q439]
+prove force(unit,1,r439,1)
+w600 = other(p1,w575)
+q440 = compare([p0],[w600])
+read r440 = [q440]
+prove force(unit,1,r440,1)
+w601 = other(p1,w575)
+q441 = compare([p0],[w601])
+read r441 = [q441]
+prove force(unit,1,r441,1)
+w602 = other(p1,p1)
+q442 = compare([p0],[w602])
+read r442 = [q442]
+prove force(unit,1,r442,0)
+w603 = other(w572,w575)
+q443 = compare([p0],[w603])
+read r443 = [q443]
+prove force(unit,1,r443,1)
+w604 = other(p1,w575)
+q444 = compare([p0],[w604])
+read r444 = [q444]
+prove force(unit,1,r444,1)
+w605 = other(p1,w572)
+q445 = compare([p0],[w605])
+read r445 = [q445]
+prove force(unit,1,r445,0)
+w606 = other(w574,w575)
+q446 = compare([p0],[w606])
+read r446 = [q446]
+prove force(unit,1,r446,1)
+w607 = other(p1,w575)
+q447 = compare([p0],[w607])
+read r447 = [q447]
+prove force(unit,1,r447,1)
+w608 = other(p1,w574)
+q448 = compare([p0],[w608])
+read r448 = [q448]
+prove force(unit,1,r448,0)
+refute force(unit,1,r1,1)

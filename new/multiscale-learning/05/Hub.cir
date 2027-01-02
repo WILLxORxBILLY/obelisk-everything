@@ -1,0 +1,559 @@
+Six visible comparisons - physical closure
+.options method=gear maxord=2 reltol=1e-5 abstol=1e-12 vntol=1e-7
+Ctank tank 0 4700u
+Rseries tank rail 4.7
+Crail rail 0 470n
+.model pull nmos(level=1 vto=1.1 kp=1.5m lambda=.012 gamma=0)
+.ic v(b11x0)=3.35
+.ic v(b11x1)=3.35
+.ic v(b1x0)=3.35
+.ic v(b2x1)=3.35
+.ic v(b3x0)=3.35
+.ic v(b3x1)=3.35
+.ic v(b4x0)=3.35
+.ic v(b7x0)=3.35
+.ic v(b7x1)=3.35
+.ic v(b8x0)=3.35
+.ic v(rail)=3.35
+.ic v(tank)=3.35
+.ic v(v1x1)=3.35
+.ic v(v2x0)=3.35
+.ic v(v4x1)=3.35
+.ic v(v8x1)=3.35
+Rcl1 c1 0 1k
+Ccl1 c1 0 110p
+Rcl2 c2 0 1k
+Ccl2 c2 0 110p
+Rcl4 c4 0 1k
+Ccl4 c4 0 110p
+Rcl7 c7 0 1k
+Ccl7 c7 0 110p
+Rcl8 c8 0 1k
+Ccl8 c8 0 110p
+Rcl11 c11 0 1k
+Ccl11 c11 0 110p
+Rcl3 c3 0 1k
+Ccl3 c3 0 110p
+Ra0 rail a0 47k
+Ca0 a0 0 110p
+M0 a0 c1 0 0 pull W=10u L=10u
+Cx0 c1 a0 .05p
+M1 a0 b2x0 0 0 pull W=10u L=10u
+Cx1 b2x0 a0 .05p
+M2 a0 b3x0 0 0 pull W=10u L=10u
+Cx2 b3x0 a0 .05p
+Ra1 rail a1 47k
+Ca1 a1 0 110p
+M3 a1 c1 0 0 pull W=10u L=10u
+Cx3 c1 a1 .05p
+M4 a1 b2x0 0 0 pull W=10u L=10u
+Cx4 b2x0 a1 .05p
+M5 a1 b3x1 0 0 pull W=10u L=10u
+Cx5 b3x1 a1 .05p
+Ra2 rail a2 47k
+Ca2 a2 0 110p
+M6 a2 c1 0 0 pull W=10u L=10u
+Cx6 c1 a2 .05p
+M7 a2 b2x1 0 0 pull W=10u L=10u
+Cx7 b2x1 a2 .05p
+M8 a2 b3x0 0 0 pull W=10u L=10u
+Cx8 b3x0 a2 .05p
+Ra3 rail a3 47k
+Ca3 a3 0 110p
+M9 a3 c1 0 0 pull W=10u L=10u
+Cx9 c1 a3 .05p
+M10 a3 b2x1 0 0 pull W=10u L=10u
+Cx10 b2x1 a3 .05p
+M11 a3 b3x1 0 0 pull W=10u L=10u
+Cx11 b3x1 a3 .05p
+Ra4 rail a4 47k
+Ca4 a4 0 110p
+M12 a4 c2 0 0 pull W=10u L=10u
+Cx12 c2 a4 .05p
+M13 a4 b1x0 0 0 pull W=10u L=10u
+Cx13 b1x0 a4 .05p
+M14 a4 b3x0 0 0 pull W=10u L=10u
+Cx14 b3x0 a4 .05p
+Ra5 rail a5 47k
+Ca5 a5 0 110p
+M15 a5 c2 0 0 pull W=10u L=10u
+Cx15 c2 a5 .05p
+M16 a5 b1x0 0 0 pull W=10u L=10u
+Cx16 b1x0 a5 .05p
+M17 a5 b3x1 0 0 pull W=10u L=10u
+Cx17 b3x1 a5 .05p
+Ra6 rail a6 47k
+Ca6 a6 0 110p
+M18 a6 c2 0 0 pull W=10u L=10u
+Cx18 c2 a6 .05p
+M19 a6 b1x1 0 0 pull W=10u L=10u
+Cx19 b1x1 a6 .05p
+M20 a6 b3x0 0 0 pull W=10u L=10u
+Cx20 b3x0 a6 .05p
+Ra7 rail a7 47k
+Ca7 a7 0 110p
+M21 a7 c2 0 0 pull W=10u L=10u
+Cx21 c2 a7 .05p
+M22 a7 b1x1 0 0 pull W=10u L=10u
+Cx22 b1x1 a7 .05p
+M23 a7 b3x1 0 0 pull W=10u L=10u
+Cx23 b3x1 a7 .05p
+Ra8 rail a8 47k
+Ca8 a8 0 110p
+M24 a8 c3 0 0 pull W=10u L=10u
+Cx24 c3 a8 .05p
+M25 a8 b1x0 0 0 pull W=10u L=10u
+Cx25 b1x0 a8 .05p
+M26 a8 b2x0 0 0 pull W=10u L=10u
+Cx26 b2x0 a8 .05p
+Ra9 rail a9 47k
+Ca9 a9 0 110p
+M27 a9 c3 0 0 pull W=10u L=10u
+Cx27 c3 a9 .05p
+M28 a9 b1x0 0 0 pull W=10u L=10u
+Cx28 b1x0 a9 .05p
+M29 a9 b2x1 0 0 pull W=10u L=10u
+Cx29 b2x1 a9 .05p
+Ra10 rail a10 47k
+Ca10 a10 0 110p
+M30 a10 c3 0 0 pull W=10u L=10u
+Cx30 c3 a10 .05p
+M31 a10 b1x1 0 0 pull W=10u L=10u
+Cx31 b1x1 a10 .05p
+M32 a10 b2x0 0 0 pull W=10u L=10u
+Cx32 b2x0 a10 .05p
+Ra11 rail a11 47k
+Ca11 a11 0 110p
+M33 a11 c3 0 0 pull W=10u L=10u
+Cx33 c3 a11 .05p
+M34 a11 b1x1 0 0 pull W=10u L=10u
+Cx34 b1x1 a11 .05p
+M35 a11 b2x1 0 0 pull W=10u L=10u
+Cx35 b2x1 a11 .05p
+Ra12 rail a12 47k
+Ca12 a12 0 110p
+M36 a12 c4 0 0 pull W=10u L=10u
+Cx36 c4 a12 .05p
+M37 a12 b7x0 0 0 pull W=10u L=10u
+Cx37 b7x0 a12 .05p
+M38 a12 b3x0 0 0 pull W=10u L=10u
+Cx38 b3x0 a12 .05p
+Ra13 rail a13 47k
+Ca13 a13 0 110p
+M39 a13 c4 0 0 pull W=10u L=10u
+Cx39 c4 a13 .05p
+M40 a13 b7x0 0 0 pull W=10u L=10u
+Cx40 b7x0 a13 .05p
+M41 a13 b3x1 0 0 pull W=10u L=10u
+Cx41 b3x1 a13 .05p
+Ra14 rail a14 47k
+Ca14 a14 0 110p
+M42 a14 c4 0 0 pull W=10u L=10u
+Cx42 c4 a14 .05p
+M43 a14 b7x1 0 0 pull W=10u L=10u
+Cx43 b7x1 a14 .05p
+M44 a14 b3x0 0 0 pull W=10u L=10u
+Cx44 b3x0 a14 .05p
+Ra15 rail a15 47k
+Ca15 a15 0 110p
+M45 a15 c4 0 0 pull W=10u L=10u
+Cx45 c4 a15 .05p
+M46 a15 b7x1 0 0 pull W=10u L=10u
+Cx46 b7x1 a15 .05p
+M47 a15 b3x1 0 0 pull W=10u L=10u
+Cx47 b3x1 a15 .05p
+Ra16 rail a16 47k
+Ca16 a16 0 110p
+M48 a16 c7 0 0 pull W=10u L=10u
+Cx48 c7 a16 .05p
+M49 a16 b4x0 0 0 pull W=10u L=10u
+Cx49 b4x0 a16 .05p
+M50 a16 b3x0 0 0 pull W=10u L=10u
+Cx50 b3x0 a16 .05p
+Ra17 rail a17 47k
+Ca17 a17 0 110p
+M51 a17 c7 0 0 pull W=10u L=10u
+Cx51 c7 a17 .05p
+M52 a17 b4x0 0 0 pull W=10u L=10u
+Cx52 b4x0 a17 .05p
+M53 a17 b3x1 0 0 pull W=10u L=10u
+Cx53 b3x1 a17 .05p
+Ra18 rail a18 47k
+Ca18 a18 0 110p
+M54 a18 c7 0 0 pull W=10u L=10u
+Cx54 c7 a18 .05p
+M55 a18 b4x1 0 0 pull W=10u L=10u
+Cx55 b4x1 a18 .05p
+M56 a18 b3x0 0 0 pull W=10u L=10u
+Cx56 b3x0 a18 .05p
+Ra19 rail a19 47k
+Ca19 a19 0 110p
+M57 a19 c7 0 0 pull W=10u L=10u
+Cx57 c7 a19 .05p
+M58 a19 b4x1 0 0 pull W=10u L=10u
+Cx58 b4x1 a19 .05p
+M59 a19 b3x1 0 0 pull W=10u L=10u
+Cx59 b3x1 a19 .05p
+Ra20 rail a20 47k
+Ca20 a20 0 110p
+M60 a20 c3 0 0 pull W=10u L=10u
+Cx60 c3 a20 .05p
+M61 a20 b4x0 0 0 pull W=10u L=10u
+Cx61 b4x0 a20 .05p
+M62 a20 b7x0 0 0 pull W=10u L=10u
+Cx62 b7x0 a20 .05p
+Ra21 rail a21 47k
+Ca21 a21 0 110p
+M63 a21 c3 0 0 pull W=10u L=10u
+Cx63 c3 a21 .05p
+M64 a21 b4x0 0 0 pull W=10u L=10u
+Cx64 b4x0 a21 .05p
+M65 a21 b7x1 0 0 pull W=10u L=10u
+Cx65 b7x1 a21 .05p
+Ra22 rail a22 47k
+Ca22 a22 0 110p
+M66 a22 c3 0 0 pull W=10u L=10u
+Cx66 c3 a22 .05p
+M67 a22 b4x1 0 0 pull W=10u L=10u
+Cx67 b4x1 a22 .05p
+M68 a22 b7x0 0 0 pull W=10u L=10u
+Cx68 b7x0 a22 .05p
+Ra23 rail a23 47k
+Ca23 a23 0 110p
+M69 a23 c3 0 0 pull W=10u L=10u
+Cx69 c3 a23 .05p
+M70 a23 b4x1 0 0 pull W=10u L=10u
+Cx70 b4x1 a23 .05p
+M71 a23 b7x1 0 0 pull W=10u L=10u
+Cx71 b7x1 a23 .05p
+Ra24 rail a24 47k
+Ca24 a24 0 110p
+M72 a24 c8 0 0 pull W=10u L=10u
+Cx72 c8 a24 .05p
+M73 a24 b11x0 0 0 pull W=10u L=10u
+Cx73 b11x0 a24 .05p
+M74 a24 b3x0 0 0 pull W=10u L=10u
+Cx74 b3x0 a24 .05p
+Ra25 rail a25 47k
+Ca25 a25 0 110p
+M75 a25 c8 0 0 pull W=10u L=10u
+Cx75 c8 a25 .05p
+M76 a25 b11x0 0 0 pull W=10u L=10u
+Cx76 b11x0 a25 .05p
+M77 a25 b3x1 0 0 pull W=10u L=10u
+Cx77 b3x1 a25 .05p
+Ra26 rail a26 47k
+Ca26 a26 0 110p
+M78 a26 c8 0 0 pull W=10u L=10u
+Cx78 c8 a26 .05p
+M79 a26 b11x1 0 0 pull W=10u L=10u
+Cx79 b11x1 a26 .05p
+M80 a26 b3x0 0 0 pull W=10u L=10u
+Cx80 b3x0 a26 .05p
+Ra27 rail a27 47k
+Ca27 a27 0 110p
+M81 a27 c8 0 0 pull W=10u L=10u
+Cx81 c8 a27 .05p
+M82 a27 b11x1 0 0 pull W=10u L=10u
+Cx82 b11x1 a27 .05p
+M83 a27 b3x1 0 0 pull W=10u L=10u
+Cx83 b3x1 a27 .05p
+Ra28 rail a28 47k
+Ca28 a28 0 110p
+M84 a28 c11 0 0 pull W=10u L=10u
+Cx84 c11 a28 .05p
+M85 a28 b8x0 0 0 pull W=10u L=10u
+Cx85 b8x0 a28 .05p
+M86 a28 b3x0 0 0 pull W=10u L=10u
+Cx86 b3x0 a28 .05p
+Ra29 rail a29 47k
+Ca29 a29 0 110p
+M87 a29 c11 0 0 pull W=10u L=10u
+Cx87 c11 a29 .05p
+M88 a29 b8x0 0 0 pull W=10u L=10u
+Cx88 b8x0 a29 .05p
+M89 a29 b3x1 0 0 pull W=10u L=10u
+Cx89 b3x1 a29 .05p
+Ra30 rail a30 47k
+Ca30 a30 0 110p
+M90 a30 c11 0 0 pull W=10u L=10u
+Cx90 c11 a30 .05p
+M91 a30 b8x1 0 0 pull W=10u L=10u
+Cx91 b8x1 a30 .05p
+M92 a30 b3x0 0 0 pull W=10u L=10u
+Cx92 b3x0 a30 .05p
+Ra31 rail a31 47k
+Ca31 a31 0 110p
+M93 a31 c11 0 0 pull W=10u L=10u
+Cx93 c11 a31 .05p
+M94 a31 b8x1 0 0 pull W=10u L=10u
+Cx94 b8x1 a31 .05p
+M95 a31 b3x1 0 0 pull W=10u L=10u
+Cx95 b3x1 a31 .05p
+Ra32 rail a32 47k
+Ca32 a32 0 110p
+M96 a32 c3 0 0 pull W=10u L=10u
+Cx96 c3 a32 .05p
+M97 a32 b8x0 0 0 pull W=10u L=10u
+Cx97 b8x0 a32 .05p
+M98 a32 b11x0 0 0 pull W=10u L=10u
+Cx98 b11x0 a32 .05p
+Ra33 rail a33 47k
+Ca33 a33 0 110p
+M99 a33 c3 0 0 pull W=10u L=10u
+Cx99 c3 a33 .05p
+M100 a33 b8x0 0 0 pull W=10u L=10u
+Cx100 b8x0 a33 .05p
+M101 a33 b11x1 0 0 pull W=10u L=10u
+Cx101 b11x1 a33 .05p
+Ra34 rail a34 47k
+Ca34 a34 0 110p
+M102 a34 c3 0 0 pull W=10u L=10u
+Cx102 c3 a34 .05p
+M103 a34 b8x1 0 0 pull W=10u L=10u
+Cx103 b8x1 a34 .05p
+M104 a34 b11x0 0 0 pull W=10u L=10u
+Cx104 b11x0 a34 .05p
+Ra35 rail a35 47k
+Ca35 a35 0 110p
+M105 a35 c3 0 0 pull W=10u L=10u
+Cx105 c3 a35 .05p
+M106 a35 b8x1 0 0 pull W=10u L=10u
+Cx106 b8x1 a35 .05p
+M107 a35 b11x1 0 0 pull W=10u L=10u
+Cx107 b11x1 a35 .05p
+Rb1x0 rail b1x0 47k
+Cb1x0 b1x0 0 110p
+M108 b1x0 v1x0 0 0 pull W=10u L=10u
+Cx108 v1x0 b1x0 .05p
+M109 b1x0 a0 0 0 pull W=10u L=10u
+Cx109 a0 b1x0 .05p
+M110 b1x0 a3 0 0 pull W=10u L=10u
+Cx110 a3 b1x0 .05p
+Rv1x0 rail v1x0 47k
+Cv1x0 v1x0 0 110p
+Rtapv1x0 v1x0 0 2.2meg
+M111 v1x0 b1x0 0 0 pull W=10u L=10u
+Cx111 b1x0 v1x0 .05p
+M112 v1x0 c1 0 0 pull W=10u L=10u
+Cx112 c1 v1x0 .05p
+Rb1x1 rail b1x1 47k
+Cb1x1 b1x1 0 110p
+M113 b1x1 v1x1 0 0 pull W=10u L=10u
+Cx113 v1x1 b1x1 .05p
+M114 b1x1 a1 0 0 pull W=10u L=10u
+Cx114 a1 b1x1 .05p
+M115 b1x1 a2 0 0 pull W=10u L=10u
+Cx115 a2 b1x1 .05p
+Rv1x1 rail v1x1 47k
+Cv1x1 v1x1 0 110p
+Rtapv1x1 v1x1 0 2.2meg
+M116 v1x1 b1x1 0 0 pull W=10u L=10u
+Cx116 b1x1 v1x1 .05p
+M117 v1x1 c1 0 0 pull W=10u L=10u
+Cx117 c1 v1x1 .05p
+Rb2x0 rail b2x0 47k
+Cb2x0 b2x0 0 110p
+M118 b2x0 v2x0 0 0 pull W=10u L=10u
+Cx118 v2x0 b2x0 .05p
+M119 b2x0 a4 0 0 pull W=10u L=10u
+Cx119 a4 b2x0 .05p
+M120 b2x0 a7 0 0 pull W=10u L=10u
+Cx120 a7 b2x0 .05p
+Rv2x0 rail v2x0 47k
+Cv2x0 v2x0 0 110p
+Rtapv2x0 v2x0 0 2.2meg
+M121 v2x0 b2x0 0 0 pull W=10u L=10u
+Cx121 b2x0 v2x0 .05p
+M122 v2x0 c2 0 0 pull W=10u L=10u
+Cx122 c2 v2x0 .05p
+Rb2x1 rail b2x1 47k
+Cb2x1 b2x1 0 110p
+M123 b2x1 v2x1 0 0 pull W=10u L=10u
+Cx123 v2x1 b2x1 .05p
+M124 b2x1 a5 0 0 pull W=10u L=10u
+Cx124 a5 b2x1 .05p
+M125 b2x1 a6 0 0 pull W=10u L=10u
+Cx125 a6 b2x1 .05p
+Rv2x1 rail v2x1 47k
+Cv2x1 v2x1 0 110p
+Rtapv2x1 v2x1 0 2.2meg
+M126 v2x1 b2x1 0 0 pull W=10u L=10u
+Cx126 b2x1 v2x1 .05p
+M127 v2x1 c2 0 0 pull W=10u L=10u
+Cx127 c2 v2x1 .05p
+Rb4x0 rail b4x0 47k
+Cb4x0 b4x0 0 110p
+M128 b4x0 v4x0 0 0 pull W=10u L=10u
+Cx128 v4x0 b4x0 .05p
+M129 b4x0 a12 0 0 pull W=10u L=10u
+Cx129 a12 b4x0 .05p
+M130 b4x0 a15 0 0 pull W=10u L=10u
+Cx130 a15 b4x0 .05p
+Rv4x0 rail v4x0 47k
+Cv4x0 v4x0 0 110p
+Rtapv4x0 v4x0 0 2.2meg
+M131 v4x0 b4x0 0 0 pull W=10u L=10u
+Cx131 b4x0 v4x0 .05p
+M132 v4x0 c4 0 0 pull W=10u L=10u
+Cx132 c4 v4x0 .05p
+Rb4x1 rail b4x1 47k
+Cb4x1 b4x1 0 110p
+M133 b4x1 v4x1 0 0 pull W=10u L=10u
+Cx133 v4x1 b4x1 .05p
+M134 b4x1 a13 0 0 pull W=10u L=10u
+Cx134 a13 b4x1 .05p
+M135 b4x1 a14 0 0 pull W=10u L=10u
+Cx135 a14 b4x1 .05p
+Rv4x1 rail v4x1 47k
+Cv4x1 v4x1 0 110p
+Rtapv4x1 v4x1 0 2.2meg
+M136 v4x1 b4x1 0 0 pull W=10u L=10u
+Cx136 b4x1 v4x1 .05p
+M137 v4x1 c4 0 0 pull W=10u L=10u
+Cx137 c4 v4x1 .05p
+Rb7x0 rail b7x0 47k
+Cb7x0 b7x0 0 110p
+M138 b7x0 v7x0 0 0 pull W=10u L=10u
+Cx138 v7x0 b7x0 .05p
+M139 b7x0 a16 0 0 pull W=10u L=10u
+Cx139 a16 b7x0 .05p
+M140 b7x0 a19 0 0 pull W=10u L=10u
+Cx140 a19 b7x0 .05p
+Rv7x0 rail v7x0 47k
+Cv7x0 v7x0 0 110p
+Rtapv7x0 v7x0 0 2.2meg
+M141 v7x0 b7x0 0 0 pull W=10u L=10u
+Cx141 b7x0 v7x0 .05p
+M142 v7x0 c7 0 0 pull W=10u L=10u
+Cx142 c7 v7x0 .05p
+Rb7x1 rail b7x1 47k
+Cb7x1 b7x1 0 110p
+M143 b7x1 v7x1 0 0 pull W=10u L=10u
+Cx143 v7x1 b7x1 .05p
+M144 b7x1 a17 0 0 pull W=10u L=10u
+Cx144 a17 b7x1 .05p
+M145 b7x1 a18 0 0 pull W=10u L=10u
+Cx145 a18 b7x1 .05p
+Rv7x1 rail v7x1 47k
+Cv7x1 v7x1 0 110p
+Rtapv7x1 v7x1 0 2.2meg
+M146 v7x1 b7x1 0 0 pull W=10u L=10u
+Cx146 b7x1 v7x1 .05p
+M147 v7x1 c7 0 0 pull W=10u L=10u
+Cx147 c7 v7x1 .05p
+Rb8x0 rail b8x0 47k
+Cb8x0 b8x0 0 110p
+M148 b8x0 v8x0 0 0 pull W=10u L=10u
+Cx148 v8x0 b8x0 .05p
+M149 b8x0 a24 0 0 pull W=10u L=10u
+Cx149 a24 b8x0 .05p
+M150 b8x0 a27 0 0 pull W=10u L=10u
+Cx150 a27 b8x0 .05p
+Rv8x0 rail v8x0 47k
+Cv8x0 v8x0 0 110p
+Rtapv8x0 v8x0 0 2.2meg
+M151 v8x0 b8x0 0 0 pull W=10u L=10u
+Cx151 b8x0 v8x0 .05p
+M152 v8x0 c8 0 0 pull W=10u L=10u
+Cx152 c8 v8x0 .05p
+Rb8x1 rail b8x1 47k
+Cb8x1 b8x1 0 110p
+M153 b8x1 v8x1 0 0 pull W=10u L=10u
+Cx153 v8x1 b8x1 .05p
+M154 b8x1 a25 0 0 pull W=10u L=10u
+Cx154 a25 b8x1 .05p
+M155 b8x1 a26 0 0 pull W=10u L=10u
+Cx155 a26 b8x1 .05p
+Rv8x1 rail v8x1 47k
+Cv8x1 v8x1 0 110p
+Rtapv8x1 v8x1 0 2.2meg
+M156 v8x1 b8x1 0 0 pull W=10u L=10u
+Cx156 b8x1 v8x1 .05p
+M157 v8x1 c8 0 0 pull W=10u L=10u
+Cx157 c8 v8x1 .05p
+Rb11x0 rail b11x0 47k
+Cb11x0 b11x0 0 110p
+M158 b11x0 v11x0 0 0 pull W=10u L=10u
+Cx158 v11x0 b11x0 .05p
+M159 b11x0 a28 0 0 pull W=10u L=10u
+Cx159 a28 b11x0 .05p
+M160 b11x0 a31 0 0 pull W=10u L=10u
+Cx160 a31 b11x0 .05p
+Rv11x0 rail v11x0 47k
+Cv11x0 v11x0 0 110p
+Rtapv11x0 v11x0 0 2.2meg
+M161 v11x0 b11x0 0 0 pull W=10u L=10u
+Cx161 b11x0 v11x0 .05p
+M162 v11x0 c11 0 0 pull W=10u L=10u
+Cx162 c11 v11x0 .05p
+Rb11x1 rail b11x1 47k
+Cb11x1 b11x1 0 110p
+M163 b11x1 v11x1 0 0 pull W=10u L=10u
+Cx163 v11x1 b11x1 .05p
+M164 b11x1 a29 0 0 pull W=10u L=10u
+Cx164 a29 b11x1 .05p
+M165 b11x1 a30 0 0 pull W=10u L=10u
+Cx165 a30 b11x1 .05p
+Rv11x1 rail v11x1 47k
+Cv11x1 v11x1 0 110p
+Rtapv11x1 v11x1 0 2.2meg
+M166 v11x1 b11x1 0 0 pull W=10u L=10u
+Cx166 b11x1 v11x1 .05p
+M167 v11x1 c11 0 0 pull W=10u L=10u
+Cx167 c11 v11x1 .05p
+Rb3x0 rail b3x0 47k
+Cb3x0 b3x0 0 110p
+M168 b3x0 v3x0 0 0 pull W=10u L=10u
+Cx168 v3x0 b3x0 .05p
+M169 b3x0 a8 0 0 pull W=10u L=10u
+Cx169 a8 b3x0 .05p
+M170 b3x0 a11 0 0 pull W=10u L=10u
+Cx170 a11 b3x0 .05p
+M171 b3x0 a20 0 0 pull W=10u L=10u
+Cx171 a20 b3x0 .05p
+M172 b3x0 a23 0 0 pull W=10u L=10u
+Cx172 a23 b3x0 .05p
+M173 b3x0 a32 0 0 pull W=10u L=10u
+Cx173 a32 b3x0 .05p
+M174 b3x0 a35 0 0 pull W=10u L=10u
+Cx174 a35 b3x0 .05p
+Rv3x0 rail v3x0 47k
+Cv3x0 v3x0 0 110p
+Rtapv3x0 v3x0 0 2.2meg
+M175 v3x0 b3x0 0 0 pull W=10u L=10u
+Cx175 b3x0 v3x0 .05p
+M176 v3x0 c3 0 0 pull W=10u L=10u
+Cx176 c3 v3x0 .05p
+Rb3x1 rail b3x1 47k
+Cb3x1 b3x1 0 110p
+M177 b3x1 v3x1 0 0 pull W=10u L=10u
+Cx177 v3x1 b3x1 .05p
+M178 b3x1 a9 0 0 pull W=10u L=10u
+Cx178 a9 b3x1 .05p
+M179 b3x1 a10 0 0 pull W=10u L=10u
+Cx179 a10 b3x1 .05p
+M180 b3x1 a21 0 0 pull W=10u L=10u
+Cx180 a21 b3x1 .05p
+M181 b3x1 a22 0 0 pull W=10u L=10u
+Cx181 a22 b3x1 .05p
+M182 b3x1 a33 0 0 pull W=10u L=10u
+Cx182 a33 b3x1 .05p
+M183 b3x1 a34 0 0 pull W=10u L=10u
+Cx183 a34 b3x1 .05p
+Rv3x1 rail v3x1 47k
+Cv3x1 v3x1 0 110p
+Rtapv3x1 v3x1 0 2.2meg
+M184 v3x1 b3x1 0 0 pull W=10u L=10u
+Cx184 b3x1 v3x1 .05p
+M185 v3x1 c3 0 0 pull W=10u L=10u
+Cx185 c3 v3x1 .05p
+.control
+set noaskquit
+set numdgt=13
+set wr_singlescale
+tran .25u 300u 0 1u uic
+wrdata wave.dat v(tank) v(rail) v(v1x0) v(v1x1) v(v2x0) v(v2x1) v(v4x0) v(v4x1) v(v7x0) v(v7x1) v(v8x0) v(v8x1) v(v11x0) v(v11x1) v(v3x0) v(v3x1)
+quit
+.endc
+.end
