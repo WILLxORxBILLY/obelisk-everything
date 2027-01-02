@@ -23,3 +23,4 @@ Agent-written, 2026-12-31. Each script writes its `.obl` file into the folder it
 | gen19.py | Common_17_Ring.obl (and replay.json); one model; every ring of 3 to 8 places and every assignment of signs in Z2 and Z3, with orbits under name changes | 7br |
 | gen20.py | Common_18_Bend.obl (and replay.json); one model; rings round a middle in 2 to 5 directions, exact count of the readings that tell something other than positions, with controls | 7bs |
 | gen21.py | Common_19_Weigh.obl (and replay.json); one model; weights and acts of 2 to 4 things, weight x way under every antisymmetric exchange, with a symmetric control | 7bt |
+| gen22.py | Common_20_Clocks.obl (and replay.json); one model; every ordered pair of the bare frame things of depth <= 4 and size <= 6, with three counts | 7bu |
