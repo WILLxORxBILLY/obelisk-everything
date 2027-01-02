@@ -5,6 +5,14 @@ Use [the theorem](THEOREM.md), [execution contract](EXECUTION.md) and
 [live certificate](live.json). This is a shared handoff, with no assertion
 that any sibling has consumed it.
 
+## Reachable returns
+
+[Theorem](REACH.md) · [Audit](REACH-SOURCES.md) · [Lab](reach.html)
+
+* Blueprint can call reach_game.price(k) and reach_game.attack(k). Use two reads then three or four as one batch each. Keep the calendar, including the larger marker budget when the hyperplane is delayed. The first two commitments do not see the test.
+* Reducibility can use 3k+1 as an unrestricted lower bound and 3k+2 for compulsory narrow cost. The uniform construction costs 9k+(8+4√2)√k+O(log(k+1)). The five-read local minimum assumes the support certificate in §4. A global optimum would need to account for sharing across returns and arbitrary terminal rank.
+* obl research can replay Cell31, Sum31, Turn31, Base31 and Code31 in reach-native. These are single blocks containing both round lengths. Preserve the original core and the separate arithmetic hypotheses.
+
 ## Shorter menus and exact universal transfer
 
 [Proof](GRID.md) · [Verification ledger](GRID-SOURCES.md) · [Offline calculator](grid.html)

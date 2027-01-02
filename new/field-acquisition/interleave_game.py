@@ -127,9 +127,9 @@ class Wide:
         self.records.append(dict(m=m,rounds=block,rank_after=len(self.errors)))
         return block
 
-    def tail(self,m):
+    def tail(self,m,compact=False):
         U=self.start(m)
-        self.edges([d for d in U for _ in range(2)])
+        self.edges(loop(U) if compact else [d for d in U for _ in range(2)])
         y=self.fresh()
         self.X.append(y)
         common=schedule(self.b,U,y,'A')[2*m:2*m+2]
@@ -145,7 +145,7 @@ class Wide:
         f=solve([self.b,test],[0,1])
         assert f is not None
         self.retain(f)
-        self.records.append(dict(m=m,choice=case,rank_after=len(self.errors)))
+        self.records.append(dict(m=m,choice=case,rank_after=len(self.errors),**({"compact":True} if compact else {})))
 
 def attack(k,policy=greedy,*,narrow_basis=None):
     w=Wide(k,policy)
@@ -188,17 +188,20 @@ def lift_word(w,B,block_controller=Small):
                 known.append(y)
             s.finish()
         else:
-            U=[b^labels[off+2*i] for i in range(m)]
-            s=Small(b,known,U,n)
-            # Use separate excursions for the fixed-size tail.
-            s.frames=[eye(n)]
-            s.inverse=eye(n)
-            s.ops=[]
+            if record.get('compact'):
+                U=[x^y for x,y in zip([b]+labels[off:off+m-1],labels[off:off+m])]
+                s=Small(b,known,U,n)
+            else:
+                U=[b^labels[off+2*i] for i in range(m)]
+                s=Small(b,known,U,n)
+                s.frames=[eye(n)]
+                s.inverse=eye(n)
+                s.ops=[]
+                for u,z in zip(U,s.K):
+                    v=solve([b,u],[1,0])
+                    s.move(v,u)
+                    s.move(v^z,u)
             Z=s.K
-            for u,z in zip(U,Z):
-                v=solve([b,u],[1,0])
-                s.move(v,u)
-                s.move(v^z,u)
             y=B[len(known)]
             known.append(y)
             q=col(Z,y)

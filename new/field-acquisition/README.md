@@ -91,6 +91,12 @@ For every odd r=2k+1≥3 the interleaved menu forces exactly r−1 extra turns u
 
 The grid reduces the sufficient observation count to 20k+(12+6√2)√k+O(log(k+1)) and reaches 2,346 observations at rank 201. The minimum at rank three is five. The unrestricted leading coefficient remains open. Run `python3 minimum.py` for the small synthesis or `python3 -c 'from grid import bill; print(bill(100))'` for the exact schedule price.
 
+## Reachable returns
+
+[Proof](REACH.md) · [Interactive counts and cut tests](reach.html) · [Plate](reach.svg) · [Ledger](REACH-SOURCES.md)
+
+Choosing the endpoint during play reduces the leading upper coefficient from 20 to 9. The unrestricted lower bound rises to 3k+1, or 3k+2 at compulsory narrow cost. Five reads are sharp for the local certificate of REACH §4. The unrestricted minimum beyond k=1 remains unresolved. Run `python3 -c 'from reach_game import price; print(price(100))'` for a full bill.
+
 ## Replay
 
 Use the release ZIP for a self-contained copy of the public interpreter sources, or this folder in the full base repository. The ZIP omits the toolchains and third-party Cargo packages. The public archive lacks obelisk-v8's crate. build.sh copies the documented obelisk-core-stand-in into a temporary tree without modifying the historical interpreter, and requires byte equality with the archived dictionary receipt. This verifies the selected dictionary, not full v8 equivalence. No private v6 sources are required.
@@ -117,4 +123,4 @@ The JSON format uses bit 0 for the first prime, integer row masks, and explicit 
 
 ## Checks and scope
 
-All main commands in the fresh replay exited zero on the recorded versions. Seventy-six .obl files carry 8,359 judgments including deliberate refutations. One flipped claim per file is required to fail. The provisional failed discoveries supply the required repair collisions. Lean checks ninety-seven components independently, see lean.txt, synthesis-lean.txt, carry-lean.txt, zero-lean.txt, order-lean.txt, pattern-lean.txt, scale-lean.txt, dimension-lean.txt, penalty-lean.txt, temporal-lean.txt, flags-lean.txt, interleave-lean.txt and grid-lean.txt. The verifier uses independent prime sieving and local tests, not an independent proof of the local-global theorem. The run includes no physical measurements, Diophantine search, or universal speed comparison.
+All main commands in the fresh replay exited zero on the recorded versions. Eighty-one .obl files carry 9,589 judgments including deliberate refutations. One flipped claim per file is required to fail. The provisional failed discoveries supply the required repair collisions. Lean checks 107 components independently, see lean.txt, synthesis-lean.txt, carry-lean.txt, zero-lean.txt, order-lean.txt, pattern-lean.txt, scale-lean.txt, dimension-lean.txt, penalty-lean.txt, temporal-lean.txt, flags-lean.txt, interleave-lean.txt, grid-lean.txt and reach-lean.txt. The verifier uses independent prime sieving and local tests, not an independent proof of the local-global theorem. The run includes no physical measurements, Diophantine search, or universal speed comparison.

@@ -128,6 +128,12 @@ python3 check_grid.py > grid-check.json
 cmp grid-check.json "$here/grid-check.json"
 lean Grid.lean > grid-lean.txt
 cmp grid-lean.txt "$here/grid-lean.txt"
+python3 reach_native.py
+diff -qr reach-native "$here/reach-native"
+python3 check_reach.py > reach-check.json
+cmp reach-check.json "$here/reach-check.json"
+lean Reach.lean > reach-lean.txt
+cmp reach-lean.txt "$here/reach-lean.txt"
 if [ "${VISUALS:-0}" = 1 ]; then
     python3 visuals.py
     cmp explorer.html "$here/explorer.html"
@@ -179,5 +185,9 @@ if [ "${VISUALS:-0}" = 1 ]; then
     cmp grid.html "$here/grid.html"
     cmp grid.svg "$here/grid.svg"
     python3 grid_ui.py
+    python3 reach_view.py
+    cmp reach.html "$here/reach.html"
+    cmp reach.svg "$here/reach.svg"
+    python3 reach_ui.py
 fi
 echo PASS
