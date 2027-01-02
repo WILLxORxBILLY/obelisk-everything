@@ -1,0 +1,5 @@
+model NappeCollision { port [a,b] compare = [[0, 1],[1, 0]] }
+read nappe_flipped = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read center_changed = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+refute covers(nappe_flipped, center_changed)
+prove force(nappe_flipped, 1, center_changed, "free")

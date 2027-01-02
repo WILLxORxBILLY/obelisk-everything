@@ -1,0 +1,8 @@
+model AnnulusSector { port [a,b] compare = [[0, 1],[1, 0]] }
+read sector = [0,0,1,1,0,0,1,1]
+read sector_C = [0,0,1,1,0,0,1,1]
+read sector_W = [1,1,0,0,1,1,0,0]
+prove covers(sector, sector_C)
+prove force(sector, 0, sector_C, 0)
+prove covers(sector, sector_W)
+prove force(sector, 0, sector_W, 1)
