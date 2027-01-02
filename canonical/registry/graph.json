@@ -4514,6 +4514,366 @@
         "commit": "601e9902775c4e6dc3a5faaf442f4b328b5377f2",
         "path": "canonical/tools/endpoints.py"
       }
+    },
+    {
+      "id": "C55",
+      "aliases": [
+        "Core-LV"
+      ],
+      "uses": [
+        "C54",
+        "A22",
+        "U09"
+      ],
+      "status": "conditional",
+      "source": "C55",
+      "locator": "§§1–3 and core55-endpoint-certification.js",
+      "hypotheses": "N=2^n profiles with n≥2. Arbitrary parity queries on an unknown even subset. No prior two-point promise.",
+      "statement": "Adaptive pair decision needs exactly N−2 responses and simultaneous identification N−1. An accepting affine leaf has dimension at most two. Partitioning all pairs into dimension-two leaves would make every vertex degree even. The two-level block procedure attains decision. Fixed decision needs N−1 for N≥8. Replay checks N=4,8,16.",
+      "evidence": {
+        "blob": "576614aec2f8f62ed42e6af448235c7cdd29c568",
+        "commit": "06d6c3e33b621a45798587bf7d6af28387cf79db",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/ENDPOINT-CERTIFICATION-CRITICAL-BINARY-EXPONENTIAL.md"
+      }
+    },
+    {
+      "id": "C56",
+      "aliases": [
+        "Core-LVI"
+      ],
+      "uses": [
+        "C55"
+      ],
+      "status": "conditional",
+      "source": "C56",
+      "locator": "Top coefficient and core56-complement-obstruction.js",
+      "hypotheses": "Same parity model, n≥3 and every available question below multilinear degree n.",
+      "statement": "A pair and its complement agree on every reply since every proper monomial has even support. Their weights differ. The full monomial coefficient equals support parity. At least one full-degree question is necessary on an accepting path. This is a degree obstruction, independent of postprocessing cost.",
+      "evidence": {
+        "blob": "c70e30c2e86ed20206c08cafacf82affc22c0399",
+        "commit": "06d6c3e33b621a45798587bf7d6af28387cf79db",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/FULL-DEGREE-ENDPOINT-CERTIFICATION-OBSTRUCTION.md"
+      }
+    },
+    {
+      "id": "C57",
+      "aliases": [
+        "Core-LVII"
+      ],
+      "uses": [
+        "C56"
+      ],
+      "status": "conditional",
+      "source": "C57",
+      "locator": "Main theorem and core57-support-hierarchy.js",
+      "hypotheses": "Unknown even subset of binary n-profiles with size at most M between 2 and 2^n. Identify the subset with arbitrary questions up to a degree cap.",
+      "statement": "The minimum degree is min(n,1+floor(log₂ M)). A nonzero set invisible through degree d<n has size at least 2^(d+1) by splitting on a coordinate. Two halves of a cube meet the lower bound. The replay checks dual distances for n=2,3,4. This does not minimize panel size.",
+      "evidence": {
+        "blob": "ecca967f85ef639f11be2c8c2817388d81ba6e4c",
+        "commit": "06d6c3e33b621a45798587bf7d6af28387cf79db",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/BOUNDED-EXPRESSION-RECOVERY-MOMENT-ALGEBRA.md"
+      }
+    },
+    {
+      "id": "C58",
+      "aliases": [
+        "Core-LVIII"
+      ],
+      "uses": [
+        "C57",
+        "A23",
+        "F09",
+        "G02"
+      ],
+      "status": "conditional",
+      "source": "C58",
+      "locator": "§§1–3 and core58-refinement-defect.js",
+      "hypotheses": "Nested full binary refinements with every cell splitting. For the finite return test assume a fine permutation, m≥2 equal blocks of M≥2 leaves and orthogonal projection to block constants.",
+      "statement": "Compatible infinite branches give pure evaluations even without atoms. Minimum positive trace loss is 4(M−1)/M². At least two overlap rows split and each costs at least 2(M−1)/M². Swapping one leaf each way attains equality. Six small table enumerations check the minimum. Counting entropy requires a distribution.",
+      "evidence": {
+        "blob": "71c5fcf6384514799f4a4c078e4a90455db92334",
+        "commit": "06d6c3e33b621a45798587bf7d6af28387cf79db",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/INFINITE-EXPRESSION-REFINEMENT-AND-SHARP-RETURN-DEFECT.md"
+      }
+    },
+    {
+      "id": "E17",
+      "aliases": [
+        "star-charge"
+      ],
+      "uses": [
+        "E15",
+        "N32"
+      ],
+      "status": "lean-replay",
+      "source": "E17",
+      "locator": "charge_make, made_one, star and three_never_made",
+      "hypotheses": "Even point words of charge one as seeds and production restricted to a positive comparison in the specified point and link model.",
+      "statement": "Production preserves evenness and charge one since the extra parity is one. The simultaneous three-link star has charge zero and cannot be produced. Its individual mark readings do not provide a production history.",
+      "evidence": {
+        "blob": "d9c8e95e9a5c680aec18e7fe3aa445e81a8b3024",
+        "commit": "1a10debc0e803f6ecffaef97ab612e7a4b099f82",
+        "path": "framework-20261223/checks/AllAtOnce.lean"
+      }
+    },
+    {
+      "id": "E18",
+      "aliases": [
+        "incident-writes"
+      ],
+      "uses": [
+        "E17"
+      ],
+      "status": "lean-replay",
+      "source": "E18",
+      "locator": "writes, two_ends and never_three in the port",
+      "hypotheses": "An injective assignment of links to two-element point sets with the stated comparison on point and mark coordinates.",
+      "statement": "An edge can meet its own mark and two disjoint neighboring steps. Three distinct mutually silent steps cannot all meet it since they would require three distinct ends. A third mark is an additional kind of coordinate.",
+      "evidence": {
+        "blob": "3cadac0ea888f55abe9bddb0cac28938fd77a4ab",
+        "commit": "1a10debc0e803f6ecffaef97ab612e7a4b099f82",
+        "path": "framework-20261223/checks/StepWrites.lean"
+      }
+    },
+    {
+      "id": "K11",
+      "aliases": [
+        "coupled-line"
+      ],
+      "uses": [
+        "K09"
+      ],
+      "status": "conditional",
+      "source": "K11",
+      "locator": "All-size theorem and rank-loss argument",
+      "hypotheses": "k≥3 independent six-label sites with one coupled pair and k−2 singleton blocks, two additional readings spanning the residual plane, paired contribution a line, and all 2k+2 raw operand parts independent.",
+      "statement": "Even with prior product reuse and affine correction, k+1 products cannot compute the required joint odd sign under these restrictions. The single-axis control with a lost direction rules out dropping the raw rank premise.",
+      "evidence": {
+        "blob": "994fc7a2bbd1bb8b93b269d0e6d463dd4ad99fe8",
+        "commit": "7ffbdec11501752a11dc263292d7e9838b5c8403",
+        "path": "new/fork-beal/after/close31/two/Drop.md"
+      }
+    },
+    {
+      "id": "Q07",
+      "aliases": [
+        "active-algebra"
+      ],
+      "uses": [
+        "Q05",
+        "Q06"
+      ],
+      "status": "physical-model",
+      "source": "Q07",
+      "locator": "§1 and ProgramPrice.lean",
+      "hypotheses": "Perfect two-button protocol, its causal separation and reachable extraction, every prestop map supported on C leaving the passive factor and its correlations untouched. Count every changing wire.",
+      "statement": "Select one nonzero reachable Kraus path for each of 65536 logical grade products. Partial traces isolate the independent directions, so dim(C)²≥65536. Equality saturates the active matrix algebra. This does not force motion of particular initial data.",
+      "evidence": {
+        "blob": "56d5e7f68779e2ee8eb493909c15b75fdfad22fa",
+        "commit": "e5867b1487afb0a7b00fafb35edb188d1e5ac4ab",
+        "path": "new/quaternionic-descent/PROGRAM-PRICE.md"
+      }
+    },
+    {
+      "id": "H36",
+      "aliases": [
+        "prefix-rank"
+      ],
+      "uses": [
+        "H35",
+        "K05"
+      ],
+      "status": "finite-rust",
+      "source": "H36",
+      "locator": "main and data/seeds.txt, independent modular elimination",
+      "hypotheses": "The fixed integral lift and 23 supplied words, with 50 transported correction directions per cut and reduction to the field of 1009 elements.",
+      "statement": "The reconstructed Gram rank is 396. The first 22 words give rank 1100 and all 23 give 1105. For this matrix 22 batches of 50 cannot supply that rank. Modular rank is a lower bound for the corresponding integral rank and does not certify positivity.",
+      "evidence": {
+        "blob": "d3648bbb0d28718a9fd3aaeb21d624ca52c9c774",
+        "commit": "2adf4494a39aeaca481f83d2729b99f9077fbb93",
+        "path": "new/hidden-return/31/checks/cross.rs"
+      }
+    },
+    {
+      "id": "H37",
+      "aliases": [
+        "prefix-certificate"
+      ],
+      "uses": [
+        "H36",
+        "N04"
+      ],
+      "status": "lean-replay",
+      "source": "H37",
+      "locator": "modelD_valid and native judgment reports",
+      "hypotheses": "The checked Prefix variant with the ForceDictionary import. The raw variant also imports StandardComplexity.",
+      "statement": "The checked declarations compile, including the listed successful and refuted coverage tests, force checks and derivation. This validates a separate finite bank. The raw certificate also regenerates byte for byte and compiles with the separately reconstructed panel dependency and increased recursion limit. Neither computation proves rank from the native bank.",
+      "evidence": {
+        "blob": "9ce1ea35727e9bbfefa17673e03a37fc0b858c97",
+        "commit": "2adf4494a39aeaca481f83d2729b99f9077fbb93",
+        "path": "new/hidden-return/31/native/PrefixChecked.lean"
+      }
+    },
+    {
+      "id": "M16",
+      "aliases": [
+        "return-graph"
+      ],
+      "uses": [
+        "M09",
+        "M13"
+      ],
+      "status": "physical-model",
+      "source": "M16",
+      "locator": "§§1–3",
+      "hypotheses": "Independent uniform measured suffix, memory bound m≤d, clean score h>1−1/d. Fresh classical W selects a bistochastic hidden kick before a fixed joint unitary. No additional return route.",
+      "statement": "The posterior resampling walk H has gap 1−λ₂. The traceless squared norm is at most 1−(1−λ₂)g with g=1−κ² of M09. Connectivity suffices for uniform mixing. A disconnected component permits a retained distinction. The criterion does not transfer to arbitrary quantum records.",
+      "evidence": {
+        "blob": "bb9a794497e0fd2b13a3524ae412eb15abb8d426",
+        "commit": "37bb646aca77e1268d2a7d7aef05251f8191a718",
+        "path": "new/master-unification/returning/KICKS.md"
+      }
+    },
+    {
+      "id": "M17",
+      "aliases": [
+        "live-return"
+      ],
+      "uses": [
+        "M16"
+      ],
+      "status": "physical-model",
+      "source": "M17",
+      "locator": "§§1–3",
+      "hypotheses": "Include all returns in a fixed channel Λ from complete memory of dimension m≥2 to visible and hidden output. Hidden marginal unital. Success block on Λ(I) bounded by bI. Live rank-one score h>(m−1)b.",
+      "statement": "Writing Δ=h/b−m+1, squared traceless contraction is bounded by 1−bΔ(1−2(1−Δ)/m)². A score with the feedback wire disconnected need not be a live score. A visible-only test does not generally supply the block bound.",
+      "evidence": {
+        "blob": "63c7e4eb851af48afda0736aa20231afa8ec8db0",
+        "commit": "37bb646aca77e1268d2a7d7aef05251f8191a718",
+        "path": "new/master-unification/returning/LIVE.md"
+      }
+    },
+    {
+      "id": "N11",
+      "aliases": [
+        "seven-position-repair"
+      ],
+      "uses": [
+        "N10",
+        "F22"
+      ],
+      "status": "conditional",
+      "source": "N11",
+      "locator": "Minimum repair, physical measurement and Seven.lean",
+      "hypotheses": "Seven distinguishable service records at quiescent boundaries. Correct one binary cell error and reject every two-cell error.",
+      "statement": "Distance four is necessary. Total distance ≥84 and each coordinate contributes at most 12, so at least seven positions are needed. The seven nonzero linear forms on three bits attain four between every pair. A reversed final measurement pair can mimic a cell error even when all taps are present.",
+      "evidence": {
+        "blob": "4861948ad3b2cdb2a04e4a112c44f4229e5c2fca",
+        "commit": "3db8062ef59dad5aacbfa3227030d0ab4df9916b",
+        "path": "new/multiscale-learning/07/THEOREM.md"
+      }
+    },
+    {
+      "id": "A28",
+      "aliases": [
+        "causal-jumps"
+      ],
+      "uses": [
+        "A25",
+        "A26"
+      ],
+      "status": "reported",
+      "source": "A28",
+      "locator": "§§2–3 and interlock/Metric.md",
+      "hypotheses": "Actual calibrated ordered service rosters and unrestricted live encounters with each intermediate physical hit decoded. The logical decoder can change its interpretation of a hit.",
+      "statement": "A fixed word computes the permission update in eight writable grades. Arbitrary live operation cannot enforce neighbor-only service. The reported necessary jumps reach six service edges in E and twelve in U. Endpoint generation and lawful intermediate execution are different tests.",
+      "evidence": {
+        "blob": "ab409a74a91d764740d1b82a66746072b687eae8",
+        "commit": "7b5c5920ee185d89117f78411422e21a32fdcbdc",
+        "path": "new/observer-composition/REPORT-52.md"
+      }
+    },
+    {
+      "id": "H38",
+      "aliases": [
+        "five-returns"
+      ],
+      "uses": [
+        "H30",
+        "H32"
+      ],
+      "status": "conditional",
+      "source": "H38",
+      "locator": "Sharp counterexample and Pentagon.lean",
+      "hypotheses": "Fixed flat actor characters and triangle-return tensor types, every link equation among selected returns at one active charge-zero grade. Representatives may vary between tests.",
+      "statement": "All tests of up to four returns can succeed while one set of five fails even with unrestricted second blocks. Local solutions do not provide simultaneous reuse. The test does not require common step factorization.",
+      "evidence": {
+        "blob": "dd3348a4223b0633a9c23d8d527786394f2fbb39",
+        "commit": "2cee7db5eaae900f92a643209ddcf949cff3e5bb",
+        "path": "new/paper-frontier/23/Reuse.md"
+      }
+    },
+    {
+      "id": "A29",
+      "aliases": [
+        "marker-incidence"
+      ],
+      "uses": [
+        "A27",
+        "A25"
+      ],
+      "status": "conditional",
+      "source": "A29",
+      "locator": "§§1–4 and Marker.lean",
+      "hypotheses": "Keep the 88 E mobile hits in order, starting marker grade, interleaved positive marker writes from the six actors and deterministic equivariant recurrent control from the current unsigned graph after entry.",
+      "statement": "A changed reached configuration stores the missing sign as a complemented incidence. Three marker grades are required. Ten added writes suffice and are necessary for grade return, twelve for signed forward return. A27 still obstructs recovery on the old unmodified record.",
+      "evidence": {
+        "blob": "c937bef7b393fa7ac25b54675c874eac4a93b13b",
+        "commit": "4c6599749ad8a5c72bd712f5c8836a7dc328403a",
+        "path": "new/relational-origin/REPORT-96.md"
+      }
+    },
+    {
+      "id": "H39",
+      "aliases": [
+        "passive-final-order"
+      ],
+      "uses": [
+        "H29",
+        "H34"
+      ],
+      "status": "reported",
+      "source": "H39",
+      "locator": "Theorem, reflected test and slow impulse",
+      "hypotheses": "Original passive grid on an odd semiprime, with the separate fast-lattice argument restricted to distinct primes at least five.",
+      "statement": "The report gives first full rank n+2, including the separate squares and factor-three cases. The conclusion allows several last directions. H34 bounds an intermediate kernel, so rank saturation here does not imply universal first-digit surjectivity.",
+      "evidence": {
+        "blob": "57b02b7f685c917d27ad4c7ecd73ebb2ea6e2dad",
+        "commit": "fa7e167e82741936ddcc104039fadd455715a080",
+        "path": "new/track-t/passive/SEMIPRIME.md"
+      }
+    },
+    {
+      "id": "U10",
+      "aliases": [
+        "native-pair-decision"
+      ],
+      "uses": [
+        "U09",
+        "C55",
+        "C56",
+        "C57"
+      ],
+      "status": "finite-rust",
+      "source": "U10",
+      "locator": "program and independent inversion of all 128 native answer rows",
+      "hypotheses": "All even subsets of the binary three-cube. Charge a fixed parity question for each of the seven nonconstant square-free monomials. The target is support of cardinality two.",
+      "statement": "The six proper moments have 64 fibres of size two, exactly complement pairs. In 28 fibres only one case is a pair. All seven moments recover every subset and the native program synthesizes pair recognition. Each single deletion refutes derivability. Eight verdict inversions were rejected.",
+      "evidence": {
+        "blob": "54b96e4cda17b830783cf17beb4c4688380ab287",
+        "commit": "596e149fd9e74be90068b83701ba2f38e86df245",
+        "path": "canonical/tools/support.py"
+      }
     }
   ],
   "discovery": {
@@ -4533,6 +4893,9 @@
     "changes": "lineage.tsv.gz",
     "references": "links.tsv.gz",
     "past": "earlier/census.json",
-    "audit": "audit.json"
+    "audit": "audit.json",
+    "advances": "advances.json",
+    "supplementary_native": "advance-native.json",
+    "supplement_cutoff": "2027-01-02T15:26:11Z"
   }
 }

@@ -2,6 +2,7 @@
 from pathlib import Path
 import json, re, subprocess as sp
 from catalog import build
+from advance import validate, compare
 from intake import git, ROOT, PINS, ORIGIN
 
 if not (PINS/'audit.json').is_file():
@@ -38,7 +39,21 @@ entries={(v['path'],v['blob']) for group in ('imports','anchors') for v in pins[
 base='ea5460784431c84698c8910cd62d141d6bac1727'
 requested='8b062e519bc9bc8ceb77fe68ce6c92ec8990fde3'
 through='60f8ba02ddfdbcbd99c5afaf657bb5e4957b94ae'
-for start,end,expected in [(base,requested,40),(requested,through,5)]:
+latest='06d6c3e33b621a45798587bf7d6af28387cf79db'
+# Named checkpoints can predate the pinned tips. Their history must survive.
+snapshot=json.loads((PINS/'manifest.json').read_bytes())['refs']
+for lane,checkpoint in {
+    'research/joint-acquisition-frontier-20261231':requested,
+    'claude/charming-lamport-jwhw0a':'01c313193d876272908564757dc614555c3e8a38',
+    'research/master-unification-d92abba-7f31':'7e4214d326cf2d2efa56b7c6b98e77021ea6e4b6',
+    'research/obelisk-shared-boundary-5d1b7f0-7e7d98cd':'51b03ca12285d751ad78dd568c72d4803c3e138f',
+    'research/full-reuse-01cb11a5-8821':'47ea83327ba87d5e44ed9e0067d023a60507869f',
+    'research/track-t-face-flux-a25691':'d2233ba9fb86e2699b81d4d4b3b22f68aa03ff9e',
+    'claude/obelisk-framework-walkthrough':'73184597f5e47c8dcc99cbe0c1857f899b4d9469',
+}.items():
+    git('merge-base','--is-ancestor',checkpoint,snapshot['heads/'+lane]['oid'])
+print('PASS seven named checkpoints')
+for start,end,expected in [(base,requested,40),(requested,through,5),(through,latest,8)]:
     paths=git('diff','--no-renames','--name-status',start,end).decode().splitlines()
     if len(paths)!=expected:
         raise SystemExit('Unexpected concordance delta')
@@ -46,4 +61,14 @@ for start,end,expected in [(base,requested,40),(requested,through,5)]:
         kind,path=change.split('\t')
         if kind!='A' or (path,git('rev-parse',end+':'+path).decode().strip()) not in entries:
             raise SystemExit('Missing or changed concordance source '+path)
-print('PASS all 40 handoff files and 5 subsequent files through Core LIV')
+print('PASS all 40 handoff files and 13 subsequent files through Core LVIII')
+
+if (PINS/'advances.json').is_file():
+    delta=json.loads((PINS/'advance-native.json').read_bytes())
+    if sorted(delta)!=validate(PINS):
+        raise SystemExit('Incomplete supplementary native bank set')
+    expected=json.loads((PINS/'advance-native.json').read_bytes())
+    compare(delta)
+    if delta!=expected:
+        raise SystemExit('Stale supplementary bank comparisons')
+    print('PASS supplementary refs, ancestry and native controls')

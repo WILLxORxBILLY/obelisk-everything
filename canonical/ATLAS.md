@@ -48,6 +48,8 @@ flowchart LR
   D9 -. "private mask and installed slice" .-> D10["M13–14 · reset and contraction"]
   EP["A18, A23 · promised endpoints"] --> EL["C54 · adaptive and fixed queries"]
   EL --> EN["U09 · native derivation on 28 pairs"]
+  EN --> EC["C55–57, U10 · certify or refute the pair promise"]
+  EC -. "new refinement premises" .-> ED["C58 · coarse return defect"]
   S6 -. "requires a persistent coherent source" .-> Z["U04 · unknown word oracle"]
   C31 --> Z
   C32 --> Z
@@ -160,3 +162,13 @@ For the adaptive case read the difference d. Select j with dⱼ=1 and call the e
 For three bits, fix all three coordinates and all three pairwise products as the six questions. For every nonzero difference, the two products involving a differing coordinate recover the other two bits of the selected endpoint. [U09](registry/THEOREMS.md#u09) uses the [actual interpreter](tools/endpoints.py) to derive each bit of the numerically larger endpoint on all 28 cases. Its two input columns supply cases only. Synthesis sees the paired replies alone. Removing each question admits a collision on its omitted reply. The six deletions establish irredundancy for this panel. The general fixed linear-first lower bound requires the further argument in C54.
 
 [A25](registry/THEOREMS.md#a25) gives a counterexample to the next inference. A unique address and repeated effective turns may still give identical records on shared and split residents. To settle [U04](registry/THEOREMS.md#u04), require a persistent source to implement the same coherent call on superpositions across returns, with relative phase, reference isolation and retained state specified. A phase change confined to one input leaves every basis report invariant. A test of the missing relative phase must actually interfere that input with another. Even then the physical occurrence and provenance question in [A07](registry/THEOREMS.md#a07) remains.
+
+## When the pair promise disappears
+
+The same experiment changes sharply when a response is only known to be additive and silent on the constant one. A response then consists of an unknown even subset. On eight-bit profiles, [C55](registry/THEOREMS.md#c55) gives 254 adaptive replies to recognize weight two and 255 to recognize and identify. These prices do not contradict the 15-reply promised decoder. They specify different admitted cases in [the original algorithm](registry/THEOREMS.md#f15).
+
+A concrete comparison uses just three bits. [U10](registry/THEOREMS.md#u10) keeps U09's six replies but admits all 128 even subsets of the eight profiles. For example the set {0,1} and its six-element complement are indistinguishable. Every single coordinate is one four times and every two-coordinate product twice. Complementing an even subset therefore preserves all six parities. The new target changes from decoding a known pair to deciding whether a pair exists.
+
+Add the triple product. For each nonempty index set S the reply is the XOR of memberships of every profile whose one bits contain S. Include the known zero constant reply. XOR all replies indexed by supersets of T. A profile strictly containing T occurs an even number of times, while T occurs once. This reconstructs membership of T. Without the last reply the identical inversion leaves just one binary choice, which toggles every member. Exactly 28 of the resulting 64 fibres mix the two answers. The [native test](tools/support.py) derives recognition from all seven replies and refutes it after every deletion. [C57](registry/THEOREMS.md#c57) explains how the necessary degree changes with a support bound. It does not supply a physical implementation.
+
+The [return defect](registry/THEOREMS.md#c58) concerns a different missing distinction. For a fine permutation between m equal blocks of M leaves, let nᵢⱼ count transfers. The coarse return trace loss is the sum of 1−Σⱼ(nᵢⱼ/M)² over rows. A split row loses at least 2(M−1)/M² because the most concentrated split is M−1 and 1. Both margins are M, so another row must split. Exchanging one leaf between two blocks realizes equality. With uniform counting the two affected rows instead contribute conditional entropy 2h₂(1/M)/m. Increasing m can dilute this entropy while leaving the minimum positive trace loss fixed. Neither quantity establishes an absolute time or a measured history.

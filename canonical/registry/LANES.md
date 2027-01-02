@@ -1,6 +1,6 @@
 # Branch directory
 
-Snapshot 2027-01-02T15:17:58.947927+00:00. Each tip opens its immutable tree. The last column opens one reading selected for this lane, which may predate that tip. See [the manifest](manifest.json) for root trees, common bases and counts.
+Snapshot 2027-01-02T15:17:58.947927+00:00. Each tip opens its immutable tree. The last column opens one reading selected for this lane, which may predate that tip. See [the manifest](manifest.json) for root trees, common bases and counts. See [subsequent changes](#subsequent-changes) for the separate readback.
 
 Branch | Tip | Ahead of snapshot main | Selected reading
 ---|---|---:|---
@@ -68,3 +68,22 @@ research/source-continuity-cf2eac38-7a2e | [3301c195d](https://github.com/WILLxO
 research/track-t-face-flux-a25691 | [15ba7a633](https://github.com/WILLxORxBILLY/obelisk-everything/tree/15ba7a63319186c439c3b8df1cbe98b2a8c42eba) | 1032 | [RESIDUAL](https://github.com/WILLxORxBILLY/obelisk-everything/blob/15ba7a63319186c439c3b8df1cbe98b2a8c42eba/new/track-t/passive/RESIDUAL.md)
 research/turn-closure-b1f7e2ec-684f | [01cb11a56](https://github.com/WILLxORxBILLY/obelisk-everything/tree/01cb11a561de9da01ace41bfe89e7c2062d081c5) | 664 | [LEDGER](https://github.com/WILLxORxBILLY/obelisk-everything/blob/01cb11a561de9da01ace41bfe89e7c2062d081c5/new/turn-closure/LEDGER.md)
 research/vacuum-continuum-d92abba-6b38 | [4fdbdf0d2](https://github.com/WILLxORxBILLY/obelisk-everything/tree/4fdbdf0d23d4cd7fb1aa012ee597048d00c6e566) | 656 | [PRICE](https://github.com/WILLxORxBILLY/obelisk-everything/blob/4fdbdf0d23d4cd7fb1aa012ee597048d00c6e566/new/vacuum-continuum/closure/PRICE.md)
+
+## Subsequent changes
+
+Readback 2027-01-02T15:26:11Z. [Deltas](advances.json) · [Native outcomes](advance-native.json). The earlier table fixes the scope of the bulk census.
+
+Branch | Updated commit | Added commits | Selected entries
+---|---|---:|---
+claude/modest-ramanujan-xt1cwm | 27bd3afd5 | 1 | Compact mirror only, see compact.json
+claude/obelisk-framework-walkthrough | [1a10debc0](https://github.com/WILLxORxBILLY/obelisk-everything/tree/1a10debc0e803f6ecffaef97ab612e7a4b099f82) | 10 | [E17](THEOREMS.md#e17), [E18](THEOREMS.md#e18)
+codex/fork-beal-saturation-24d3d68 | [7ffbdec11](https://github.com/WILLxORxBILLY/obelisk-everything/tree/7ffbdec11501752a11dc263292d7e9838b5c8403) | 2 | [K11](THEOREMS.md#k11)
+frontier/quaternionic-descent | [e5867b148](https://github.com/WILLxORxBILLY/obelisk-everything/tree/e5867b1487afb0a7b00fafb35edb188d1e5ac4ab) | 2 | [Q07](THEOREMS.md#q07)
+research/hidden-return-d92abba-7c41 | [2adf4494a](https://github.com/WILLxORxBILLY/obelisk-everything/tree/2adf4494a39aeaca481f83d2729b99f9077fbb93) | 2 | [H36](THEOREMS.md#h36), [H37](THEOREMS.md#h37)
+research/joint-acquisition-frontier-20261231 | [06d6c3e33](https://github.com/WILLxORxBILLY/obelisk-everything/tree/06d6c3e33b621a45798587bf7d6af28387cf79db) | 9 | [C55](THEOREMS.md#c55), [C56](THEOREMS.md#c56), [C57](THEOREMS.md#c57), [C58](THEOREMS.md#c58)
+research/master-unification-d92abba-7f31 | [37bb646ac](https://github.com/WILLxORxBILLY/obelisk-everything/tree/37bb646aca77e1268d2a7d7aef05251f8191a718) | 1 | [M16](THEOREMS.md#m16), [M17](THEOREMS.md#m17)
+research/multiscale-geometry-learning-d92abba-6668 | [3db8062ef](https://github.com/WILLxORxBILLY/obelisk-everything/tree/3db8062ef59dad5aacbfa3227030d0ab4df9916b) | 1 | [N11](THEOREMS.md#n11)
+research/observer-composition-d92abba-86cfa9 | [7b5c5920e](https://github.com/WILLxORxBILLY/obelisk-everything/tree/7b5c5920ee185d89117f78411422e21a32fdcbdc) | 1 | [A28](THEOREMS.md#a28)
+research/pairfold-arithmetic-eab1758a | [2cee7db5e](https://github.com/WILLxORxBILLY/obelisk-everything/tree/2cee7db5eaae900f92a643209ddcf949cff3e5bb) | 1 | [H38](THEOREMS.md#h38)
+research/relational-origin-d92abba-d0e2bb | [4c6599749](https://github.com/WILLxORxBILLY/obelisk-everything/tree/4c6599749ad8a5c72bd712f5c8836a7dc328403a) | 1 | [A29](THEOREMS.md#a29)
+research/track-t-face-flux-a25691 | [fa7e167e8](https://github.com/WILLxORxBILLY/obelisk-everything/tree/fa7e167e82741936ddcc104039fadd455715a080) | 2 | [H39](THEOREMS.md#h39)

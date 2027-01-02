@@ -17,6 +17,8 @@ rustup toolchain install 1.88.0 --profile minimal
 export RUSTUP_TOOLCHAIN=1.88.0
 python3 -I canonical/tools/replay.py
 python3 -B canonical/tools/endpoints.py
+python3 -B canonical/tools/support.py
+python3 -B canonical/tools/support.py
 B="$(git rev-parse --absolute-git-dir)/obelisk-build/w/fundamental/rust/target/debug/obelisk-lang"
 "$B" dict
 "$B" check canonical/fixture/closure.obl
@@ -37,6 +39,7 @@ python3 -I canonical/tools/center.py
 elan toolchain install leanprover/lean4:v4.36.0
 elan toolchain install leanprover/lean4:v4.15.0
 ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0 python3 -I canonical/tools/lean.py compass
+ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0 python3 -I canonical/tools/lean.py prefix
 ELAN_TOOLCHAIN=leanprover/lean4:v4.15.0 python3 -I canonical/tools/lean.py chain
 python3 -B canonical/tools/check.py
 git fsck --connectivity-only --no-dangling
@@ -96,7 +99,7 @@ python3 -B canonical/tools/realization.py
 * **finite-carry** uses the published matrices. The 32 separate programs checked 2,048 outputs including inverse return, on 153 separating inputs each. The sixteen joint programs checked 1,024 outputs on 169 inputs each. Reversing requests together rejected every output while preserving its evidence. Fourteen unchanged and nine adapted concordance banks together cover 5,371 source requests. The 314 separate-block requests above overlap the 1,537 adaptations.
 * **finite-signed** includes the stated signed host enumeration and separately the grade tests. The trit source checks 192 sign and input cases per chart. NAND replay rejects 124,256 short transport candidates. The signed generator writes 64 JSON arrays of chronological actor, recipient and inverse-bit triples. Indexing is zero-based. Inputs occupy 0 through 47, answers 48 through 111, temporaries 112 through 114 and references 115 through 122. The [path check](tools/pathcheck.py) expands the schedule for one input and preload per file and runs all 115 forward and 115 reverse slot comparisons in Rust. In total 14,720 comparisons and their joint inversions passed. This expansion projects away sign. The signed host calculation and [composition proof](SLOTS.md) handle sign.
 
-The [common return construction](SYNCHRONIZED.md) emits the words and Shared.obl. The signed replay counts every attempted quarter on the two seed paths per carrier. The [chart selector](REMAP.md) checks all quotient labels and runs 56 native checks with joint inversions. For the sixteen scripts from XXXIX through LIV, XXXIX and XL use 1,024 and 2,048 sample pairs. XLI uses full transforms and bounds outside the exceptional subspace. XLII–XLV check finite menus, returns and control classes. XLVI tests 918 integer expressions. XLVII checks 983,040 generator actions. XLVIII checks square-zero ranks and cross pairings. XLIX–LI verify the chart correction, differential paths and signed adjoint action. LII checks 262,144 amplitudes. LIII checks 8,192 generator actions and the preparation prefixes. LIV enumerates unordered pairs for n from two through ten. The separate real matrix test checks all 1,024 columns including the scalar. The all-input proofs and conditional physical conclusions require the additional arguments in the linked sources.
+The [common return construction](SYNCHRONIZED.md) emits the words and Shared.obl. The signed replay counts every attempted quarter on the two seed paths per carrier. The [chart selector](REMAP.md) checks all quotient labels and runs 56 native checks with joint inversions. For the twenty scripts from XXXIX through LVIII, XXXIX and XL use 1,024 and 2,048 sample pairs. XLI uses full transforms and bounds outside the exceptional subspace. XLII–XLV check finite menus, returns and control classes. XLVI tests 918 integer expressions. XLVII checks 983,040 generator actions. XLVIII checks square-zero ranks and cross pairings. XLIX–LI verify the chart correction, differential paths and signed adjoint action. LII checks 262,144 amplitudes. LIII checks 8,192 generator actions and the preparation prefixes. LIV enumerates unordered pairs for n from two through ten. LV tests all even supports on 4, 8 and 16 profiles. LVI checks monomial parity through ten bits. LVII enumerates dual distances through four bits. LVIII checks six small overlap families. The separate real matrix test checks all 1,024 columns including the scalar. The all-input proofs and conditional physical conclusions require the additional arguments in the linked sources.
 
 ## Formal variants and certificates
 
@@ -123,7 +126,7 @@ lean -DwarningAsError=true canonical/proofs/SparseDecoder.lean
 
 **lean-replay** refers to the exact named versions in the proof tables and the separate files above. Each project builds in a fresh module namespace. The driver checks the Lean version, Mathlib commit, compiler exit and the printed axiom reports. Absence of an explicit report for a particular declaration is weaker evidence. See [the audit](AUDIT.md) for historical conflicts and the separate instrumented probe. A partial status means specific contracts have answers while the general service remains open.
 
-The four proof tables cover 212 distinct source blobs across separately versioned namespaces. The integration run reused successful modules with matching transitive inputs while repairing the dependency selection. The commands above start fresh. The [framework table](proofs/framework.json) includes 36 unchanged sources and five ports. Compare the three earlier ports against the original [framework checkpoint](https://github.com/WILLxORxBILLY/obelisk-everything/tree/f2b192be668cde2f5475de1b3341c2349a4cbaef/framework-20261223/checks). GrowsFar imports the relocated Kronecker module and closes a remaining arithmetic goal with ring. SeesBoth uses complex norm, the ordered product lemma and a renamed bound variable. Unwritten imports the linear isometry theorem explicitly. These ports target 4.36. They establish the statements of the ported lemmas. The larger physical readings of the framework remain distinct.
+The four proof tables cover 227 distinct source blobs across separately versioned namespaces. The integration run reused successful modules with matching transitive inputs while repairing the dependency selection. The commands above start fresh. The [framework table](proofs/framework.json) includes 49 unchanged sources and seven ports. Compare the three earlier ports against the original [framework checkpoint](https://github.com/WILLxORxBILLY/obelisk-everything/tree/f2b192be668cde2f5475de1b3341c2349a4cbaef/framework-20261223/checks). GrowsFar imports the relocated Kronecker module and closes a remaining arithmetic goal with ring. SeesBoth uses complex norm, the ordered product lemma and a renamed bound variable. Unwritten imports the linear isometry theorem explicitly. These ports target 4.36. They establish the statements of the ported lemmas. The larger physical readings of the framework remain distinct.
 
 [Helix](tools/helix.py) failed in the reconstructed environment. Run `python3 -B canonical/tools/helix.py` separately to investigate the [diagnostics](AUDIT.md#formal-evidence-and-historical-conflicts). The original umbrella import is reconstructed from three pinned modules. This does not reproduce the original complete project. [The independent Python enumeration](tools/cyclic.py) needs no such umbrella.
 
@@ -133,3 +136,20 @@ The [Join port](proofs/framework/Join.lean) targets [the expanded proof](registr
 The [step 586 port](proofs/framework/NoFree.lean) changes the import Ring to Ring.Finset in original blob 365a6fa5d53a33e0515a346d2bb0d4bec6e10e1f. The framework table also includes the unchanged Endpoint, Signs, Gap, Sensor and Horizon scripts. Its proofs do not certify the full physical interpretation or the numerical extrapolation in [E12](registry/THEOREMS.md#e12).
 
 For [H29](registry/THEOREMS.md#h29) and [M09](registry/THEOREMS.md#m09) install NumPy 2.3.5 in a disposable Python 3.12 environment and run `python3 -B canonical/tools/later.py`. The grid replay omits just the unused import of repair in prefix.py. It runs the neighbor tests, paired identities and longer windows in triple.py. The reset replay reads two pinned plans and checks the signed sensor, partial exchanges and 25,688 two-mode identities. Neither test measures a device.
+
+### Supplemental proof and rank checks
+
+[JoinModTwo](proofs/framework/JoinModTwo.lean) adapts list membership to implicit arguments. [StepWrites](proofs/framework/StepWrites.lean) proves that distinct singleton sets have empty intersection by extensionality. Both originals belong to [the same framework checkpoint](https://github.com/WILLxORxBILLY/obelisk-everything/tree/1a10debc0e803f6ecffaef97ab612e7a4b099f82/framework-20261223/checks). The table builds the pairfold Pentagon file as FiveReturnPentagon to keep the unrelated relational-origin Pentagon file available under its own import name.
+
+The prefix command checks the version with only ForceDictionary imported. The certificate driver also regenerates Prefix with StandardComplexity imported and checks the exact bytes against the raw source. The default recursion limit fails at lines 67, 73, 100 and 106. For the added certificates the driver passes maxRecDepth 16384 and a 65536 KiB stack to the same Lean binary, preserving warning and kernel checks. Prefix and both generated three-bit endpoint programs passed with the reconstructed panel dependency. The supplied tables and the proof that their hypotheses describe an intended experiment remain separate. For the independent [rank calculation](registry/THEOREMS.md#h36), use Rust 1.88 from the repository root.
+
+```sh
+cross="$(mktemp -d)"
+mkdir "$cross/data"
+pin=2adf4494a39aeaca481f83d2729b99f9077fbb93
+git show "$pin:new/hidden-return/31/checks/cross.rs" > "$cross/cross.rs"
+git show "$pin:new/hidden-return/31/data/seeds.txt" > "$cross/data/seeds.txt"
+(cd "$cross" && rustc --edition=2021 -O cross.rs && ./cross)
+```
+
+Expected ranks in order are 396, 50, 1100 and 1105. This is an exact field computation. It does not certify the density-operator inequalities.

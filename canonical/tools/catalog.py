@@ -80,6 +80,22 @@ def build(directory, check):
         s=lanes.get(name)
         item=f"[{Path(s['path']).stem}]({verify(s)})" if s else 'preservation' if name.startswith('heads/archive/') or name=='heads/main' else 'pending review'
         routes.append(f"{name.removeprefix('heads/')} | [{c[:9]}]({ORIGIN}/tree/{c}) | {d['ahead_main']} | {item}")
+    if (directory/'advances.json').is_file():
+        delta=load(directory/'advances.json')
+        extra.update(advances='advances.json',supplementary_native='advance-native.json',
+                     supplement_cutoff=delta['as_of_utc'])
+        routes[2]+=' See [subsequent changes](#subsequent-changes) for the separate readback.'
+        routes.extend(['','## Subsequent changes','',
+                       f"Readback {delta['as_of_utc']}. [Deltas](advances.json) · [Native outcomes](advance-native.json). The earlier table fixes the scope of the bulk census.",'',
+                       'Branch | Updated commit | Added commits | Selected entries','---|---|---:|---'])
+        for name,d in delta['changes'].items():
+            c=d['tip']
+            require(snap['refs'][name]['oid']==d['base'],name)
+            selected=d.get('reviewed_entries',[])
+            require(set(selected)<=ids,name)
+            links=', '.join(f'[{k}](THEOREMS.md#{k.lower()})' for k in selected)
+            label=f'[{c[:9]}]({ORIGIN}/tree/{c})' if selected else c[:9]
+            routes.append(f"{name.removeprefix('heads/')} | {label} | {d['commits']} | {links or d['disposition']}")
     emit('LANES.md','\n'.join(routes)+'\n')
     emit('graph.json',json.dumps(dict(cutoff=snap['cutoff_utc'],claims=nodes,
          discovery=dict(blobs=snap['distinct_tip_blobs'],anchors='anchors.tsv.gz',imports='imports.tsv.gz',

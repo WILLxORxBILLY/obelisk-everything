@@ -2301,3 +2301,183 @@ All 28 unordered pairs of distinct three-bit rows, ordered by numeric value sole
 Linear replies alone fail to recover each individual high-endpoint bit. Fundamental synthesizes all three from the full panel. Dropping any one reply leaves its value underdetermined. The low endpoint is the recovered high endpoint XOR the three linear replies. Generating cases offline does not supply a live pair oracle.
 
 Depends on [C54](#c54), [A23](#a23), [N04](#n04).
+
+## C55
+
+**Core-LV** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/06d6c3e33b621a45798587bf7d6af28387cf79db/new/joint-acquisition-frontier/core-concordance-v1/ENDPOINT-CERTIFICATION-CRITICAL-BINARY-EXPONENTIAL.md) · §§1–3 and core55-endpoint-certification.js
+
+N=2^n profiles with n≥2. Arbitrary parity queries on an unknown even subset. No prior two-point promise.
+
+Adaptive pair decision needs exactly N−2 responses and simultaneous identification N−1. An accepting affine leaf has dimension at most two. Partitioning all pairs into dimension-two leaves would make every vertex degree even. The two-level block procedure attains decision. Fixed decision needs N−1 for N≥8. Replay checks N=4,8,16.
+
+Depends on [C54](#c54), [A22](#a22), [U09](#u09).
+
+## C56
+
+**Core-LVI** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/06d6c3e33b621a45798587bf7d6af28387cf79db/new/joint-acquisition-frontier/core-concordance-v1/FULL-DEGREE-ENDPOINT-CERTIFICATION-OBSTRUCTION.md) · Top coefficient and core56-complement-obstruction.js
+
+Same parity model, n≥3 and every available question below multilinear degree n.
+
+A pair and its complement agree on every reply since every proper monomial has even support. Their weights differ. The full monomial coefficient equals support parity. At least one full-degree question is necessary on an accepting path. This is a degree obstruction, independent of postprocessing cost.
+
+Depends on [C55](#c55).
+
+## C57
+
+**Core-LVII** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/06d6c3e33b621a45798587bf7d6af28387cf79db/new/joint-acquisition-frontier/core-concordance-v1/BOUNDED-EXPRESSION-RECOVERY-MOMENT-ALGEBRA.md) · Main theorem and core57-support-hierarchy.js
+
+Unknown even subset of binary n-profiles with size at most M between 2 and 2^n. Identify the subset with arbitrary questions up to a degree cap.
+
+The minimum degree is min(n,1+floor(log₂ M)). A nonzero set invisible through degree d<n has size at least 2^(d+1) by splitting on a coordinate. Two halves of a cube meet the lower bound. The replay checks dual distances for n=2,3,4. This does not minimize panel size.
+
+Depends on [C56](#c56).
+
+## C58
+
+**Core-LVIII** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/06d6c3e33b621a45798587bf7d6af28387cf79db/new/joint-acquisition-frontier/core-concordance-v1/INFINITE-EXPRESSION-REFINEMENT-AND-SHARP-RETURN-DEFECT.md) · §§1–3 and core58-refinement-defect.js
+
+Nested full binary refinements with every cell splitting. For the finite return test assume a fine permutation, m≥2 equal blocks of M≥2 leaves and orthogonal projection to block constants.
+
+Compatible infinite branches give pure evaluations even without atoms. Minimum positive trace loss is 4(M−1)/M². At least two overlap rows split and each costs at least 2(M−1)/M². Swapping one leaf each way attains equality. Six small table enumerations check the minimum. Counting entropy requires a distribution.
+
+Depends on [C57](#c57), [A23](#a23), [F09](#f09), [G02](#g02).
+
+## E17
+
+**star-charge** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/1a10debc0e803f6ecffaef97ab612e7a4b099f82/framework-20261223/checks/AllAtOnce.lean) · charge_make, made_one, star and three_never_made
+
+Even point words of charge one as seeds and production restricted to a positive comparison in the specified point and link model.
+
+Production preserves evenness and charge one since the extra parity is one. The simultaneous three-link star has charge zero and cannot be produced. Its individual mark readings do not provide a production history.
+
+Depends on [E15](#e15), [N32](#n32).
+
+## E18
+
+**incident-writes** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/1a10debc0e803f6ecffaef97ab612e7a4b099f82/framework-20261223/checks/StepWrites.lean) · writes, two_ends and never_three in the port
+
+An injective assignment of links to two-element point sets with the stated comparison on point and mark coordinates.
+
+An edge can meet its own mark and two disjoint neighboring steps. Three distinct mutually silent steps cannot all meet it since they would require three distinct ends. A third mark is an additional kind of coordinate.
+
+Depends on [E17](#e17).
+
+## K11
+
+**coupled-line** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/7ffbdec11501752a11dc263292d7e9838b5c8403/new/fork-beal/after/close31/two/Drop.md) · All-size theorem and rank-loss argument
+
+k≥3 independent six-label sites with one coupled pair and k−2 singleton blocks, two additional readings spanning the residual plane, paired contribution a line, and all 2k+2 raw operand parts independent.
+
+Even with prior product reuse and affine correction, k+1 products cannot compute the required joint odd sign under these restrictions. The single-axis control with a lost direction rules out dropping the raw rank premise.
+
+Depends on [K09](#k09).
+
+## Q07
+
+**active-algebra** · physical-model · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/e5867b1487afb0a7b00fafb35edb188d1e5ac4ab/new/quaternionic-descent/PROGRAM-PRICE.md) · §1 and ProgramPrice.lean
+
+Perfect two-button protocol, its causal separation and reachable extraction, every prestop map supported on C leaving the passive factor and its correlations untouched. Count every changing wire.
+
+Select one nonzero reachable Kraus path for each of 65536 logical grade products. Partial traces isolate the independent directions, so dim(C)²≥65536. Equality saturates the active matrix algebra. This does not force motion of particular initial data.
+
+Depends on [Q05](#q05), [Q06](#q06).
+
+## H36
+
+**prefix-rank** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/2adf4494a39aeaca481f83d2729b99f9077fbb93/new/hidden-return/31/checks/cross.rs) · main and data/seeds.txt, independent modular elimination
+
+The fixed integral lift and 23 supplied words, with 50 transported correction directions per cut and reduction to the field of 1009 elements.
+
+The reconstructed Gram rank is 396. The first 22 words give rank 1100 and all 23 give 1105. For this matrix 22 batches of 50 cannot supply that rank. Modular rank is a lower bound for the corresponding integral rank and does not certify positivity.
+
+Depends on [H35](#h35), [K05](#k05).
+
+## H37
+
+**prefix-certificate** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/2adf4494a39aeaca481f83d2729b99f9077fbb93/new/hidden-return/31/native/PrefixChecked.lean) · modelD_valid and native judgment reports
+
+The checked Prefix variant with the ForceDictionary import. The raw variant also imports StandardComplexity.
+
+The checked declarations compile, including the listed successful and refuted coverage tests, force checks and derivation. This validates a separate finite bank. The raw certificate also regenerates byte for byte and compiles with the separately reconstructed panel dependency and increased recursion limit. Neither computation proves rank from the native bank.
+
+Depends on [H36](#h36), [N04](#n04).
+
+## M16
+
+**return-graph** · physical-model · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/37bb646aca77e1268d2a7d7aef05251f8191a718/new/master-unification/returning/KICKS.md) · §§1–3
+
+Independent uniform measured suffix, memory bound m≤d, clean score h>1−1/d. Fresh classical W selects a bistochastic hidden kick before a fixed joint unitary. No additional return route.
+
+The posterior resampling walk H has gap 1−λ₂. The traceless squared norm is at most 1−(1−λ₂)g with g=1−κ² of M09. Connectivity suffices for uniform mixing. A disconnected component permits a retained distinction. The criterion does not transfer to arbitrary quantum records.
+
+Depends on [M09](#m09), [M13](#m13).
+
+## M17
+
+**live-return** · physical-model · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/37bb646aca77e1268d2a7d7aef05251f8191a718/new/master-unification/returning/LIVE.md) · §§1–3
+
+Include all returns in a fixed channel Λ from complete memory of dimension m≥2 to visible and hidden output. Hidden marginal unital. Success block on Λ(I) bounded by bI. Live rank-one score h>(m−1)b.
+
+Writing Δ=h/b−m+1, squared traceless contraction is bounded by 1−bΔ(1−2(1−Δ)/m)². A score with the feedback wire disconnected need not be a live score. A visible-only test does not generally supply the block bound.
+
+Depends on [M16](#m16).
+
+## N11
+
+**seven-position-repair** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/3db8062ef59dad5aacbfa3227030d0ab4df9916b/new/multiscale-learning/07/THEOREM.md) · Minimum repair, physical measurement and Seven.lean
+
+Seven distinguishable service records at quiescent boundaries. Correct one binary cell error and reject every two-cell error.
+
+Distance four is necessary. Total distance ≥84 and each coordinate contributes at most 12, so at least seven positions are needed. The seven nonzero linear forms on three bits attain four between every pair. A reversed final measurement pair can mimic a cell error even when all taps are present.
+
+Depends on [N10](#n10), [F22](#f22).
+
+## A28
+
+**causal-jumps** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/7b5c5920ee185d89117f78411422e21a32fdcbdc/new/observer-composition/REPORT-52.md) · §§2–3 and interlock/Metric.md
+
+Actual calibrated ordered service rosters and unrestricted live encounters with each intermediate physical hit decoded. The logical decoder can change its interpretation of a hit.
+
+A fixed word computes the permission update in eight writable grades. Arbitrary live operation cannot enforce neighbor-only service. The reported necessary jumps reach six service edges in E and twelve in U. Endpoint generation and lawful intermediate execution are different tests.
+
+Depends on [A25](#a25), [A26](#a26).
+
+## H38
+
+**five-returns** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/2cee7db5eaae900f92a643209ddcf949cff3e5bb/new/paper-frontier/23/Reuse.md) · Sharp counterexample and Pentagon.lean
+
+Fixed flat actor characters and triangle-return tensor types, every link equation among selected returns at one active charge-zero grade. Representatives may vary between tests.
+
+All tests of up to four returns can succeed while one set of five fails even with unrestricted second blocks. Local solutions do not provide simultaneous reuse. The test does not require common step factorization.
+
+Depends on [H30](#h30), [H32](#h32).
+
+## A29
+
+**marker-incidence** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/4c6599749ad8a5c72bd712f5c8836a7dc328403a/new/relational-origin/REPORT-96.md) · §§1–4 and Marker.lean
+
+Keep the 88 E mobile hits in order, starting marker grade, interleaved positive marker writes from the six actors and deterministic equivariant recurrent control from the current unsigned graph after entry.
+
+A changed reached configuration stores the missing sign as a complemented incidence. Three marker grades are required. Ten added writes suffice and are necessary for grade return, twelve for signed forward return. A27 still obstructs recovery on the old unmodified record.
+
+Depends on [A27](#a27), [A25](#a25).
+
+## H39
+
+**passive-final-order** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/fa7e167e82741936ddcc104039fadd455715a080/new/track-t/passive/SEMIPRIME.md) · Theorem, reflected test and slow impulse
+
+Original passive grid on an odd semiprime, with the separate fast-lattice argument restricted to distinct primes at least five.
+
+The report gives first full rank n+2, including the separate squares and factor-three cases. The conclusion allows several last directions. H34 bounds an intermediate kernel, so rank saturation here does not imply universal first-digit surjectivity.
+
+Depends on [H29](#h29), [H34](#h34).
+
+## U10
+
+**native-pair-decision** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/596e149fd9e74be90068b83701ba2f38e86df245/canonical/tools/support.py) · program and independent inversion of all 128 native answer rows
+
+All even subsets of the binary three-cube. Charge a fixed parity question for each of the seven nonconstant square-free monomials. The target is support of cardinality two.
+
+The six proper moments have 64 fibres of size two, exactly complement pairs. In 28 fibres only one case is a pair. All seven moments recover every subset and the native program synthesizes pair recognition. Each single deletion refutes derivability. Eight verdict inversions were rejected.
+
+Depends on [U09](#u09), [C55](#c55), [C56](#c56), [C57](#c57).

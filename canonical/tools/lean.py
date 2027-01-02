@@ -30,12 +30,14 @@ with tempfile.TemporaryDirectory(dir=repo) as tmp:
             sys.exit('Lean rejected '+module)
         done.add(module)
     check('Chain' if chain else 'ForceDictionary')
-    if sys.argv[1:]==['compass']:
-        path=Path(tmp)/'Compass.lean'
-        path.write_bytes(sp.check_output(['git','show','77fc4ca0709e3e8bf8f82899df230d31691d8476:new/paper-frontier/23/Compass.cert.lean']))
-        r=sp.run(['lean','-j1','-DmaxRecDepth=16384','-s65536','Compass.lean'],env=dict(os.environ,LEAN_PATH=tmp),
+    if sys.argv[1:] in (['compass'],['prefix']):
+        name,blob = ('PrefixChecked','9ce1ea35727e9bbfefa17673e03a37fc0b858c97') if sys.argv[1]=='prefix' else (
+            'Compass','3b1944020d3fef5a6d8e3dc4a748afaa3011afb5')
+        path=Path(tmp)/(name+'.lean')
+        path.write_bytes(sp.check_output(['git','cat-file','blob',blob]))
+        r=sp.run(['lean','-j1','-DmaxRecDepth=16384','-s65536',path.name],env=dict(os.environ,LEAN_PATH=tmp),
                  cwd=tmp,capture_output=True,text=True)
         print(r.stdout,r.stderr)
         if r.returncode or 'sorryAx' in r.stdout or "declaration uses 'sorry'" in r.stdout:
-            sys.exit('Lean rejected Compass')
+            sys.exit('Lean rejected '+name)
     print('PASS',len(done),'modules')

@@ -23,6 +23,8 @@ The fetch stores all advertised heads and tags under a new local refs/intake nam
 3. Edit the candidate claims.psv and sources.json only for reviewed material. Update lanes.json for reviewed routes. Check every downstream uses edge after changing a hypothesis. Add the test and replay instructions to the integration branch. Regenerate with `python3 -B canonical/tools/catalog.py "$stage/registry"` and run its check. The compiler rejects duplicate aliases, missing upstream IDs, cycles, stale digests and changed source or import bytes. Pending rows stay outside the reviewed graph.
 4. Review the candidate diff, including names and generated content, for public release. With a clean worktree copy only the reviewed registry files to canonical/registry. Run [local checks](REPLAY.md) and verify the immutable archive ref. Recheck the remote before publication. Preserve a cutoff and queue later changes. Use the permitted branch or PR workflow, normal fast-forward publication and remote readback. Never publish the custody directory. The intake command itself never pushes or schedules a process.
 
+The [later readback](registry/advances.json) keeps the original census denominator fixed. To reproduce this supplement, copy advances.json into the private replay registry alongside its matching manifest and run `python3 -B canonical/tools/advance.py "$reg"` after building the release interpreter. Compare advance-native.json with the checked-in file. This verifies ancestry, trees, commit and path counts, all changed native blobs and their paired disagreements. When advancing the full snapshot, absorb these pins into the new review and retire the two supplemental JSON files together, or rebuild both from a later readback. Do not transplant them to an unrelated base.
+
 ## File formats
 
 * manifest.json maps refs to object, peeled commit, tree, commit time, common bases with snapshot main, distance and exclusive counts. In the gzip TSVs a hexadecimal mask has bit i set for each ref whose manifest bit is i. Equivalent tips share history. Exclusive means reachable from just one ref, including archival aliases.
@@ -40,7 +42,7 @@ python3 -B canonical/tools/history.py "$audit"
 python3 -B canonical/tools/archive.py "$audit"
 ```
 
-The first command checks the exact DAG and tip inventory. The other two process large verified packages without executing them. Compare the resulting historical.json and recovery.json to the checked-in copies. Only private indexes under the Git directory retain path aliases and nested member names. Use dedicated, access-controlled storage and the repository's approved custody process for restricted records. A local index is not a publicly accessible transcript.
+The intake command checks the exact DAG and tip inventory. The other two process large verified packages without executing them. Compare the resulting historical.json and recovery.json to the checked-in copies. Only private indexes under the Git directory retain path aliases and nested member names. Use dedicated, access-controlled storage and the repository's approved custody process for restricted records. A local index is not a publicly accessible transcript.
 
 ## Rebuild the evidence ledgers
 
