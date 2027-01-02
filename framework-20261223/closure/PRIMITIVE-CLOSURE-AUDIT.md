@@ -3321,6 +3321,30 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   beyond 2 (step 450's Bell sentence), that ways add when two or more things act on one, so why a space has directions and why ways add
   become one question, not shown. [Checked here by hand: (u + v i)⁴ has imaginary part 4uv(u² − v²); and (1 + m i) turns by a root of 1
   only if (1 + m i)/(1 − m i) is one of ±1, ±i, that is m = 0 or m = ±1, so a round of two or more never comes back.]
+  *Lincoln on 300 and 308 (by hand, not audited):* a direction is a name, fixed once: the two orientations of a fact are the twins [u, v]
+  and [v, u], one meaning (back = forth mod 2), differing as words by a sign that is a fact, while which is "forth" is the order of
+  making, unread under P1 and run 92, so a name per fact, held by the record (round 57); signs alone live in a finite group (±1, or the
+  register's quarter turns), and unrolling over any finite group gives a finite cover (mod 2 the Dyck graph, mod 4 one of 256), never run
+  109's net, which needs forth minus back counted in whole numbers; a count without bound needs room that grows (runs 103 and 104), so a
+  world without disclosures has only signs and finite covers, and the three-direction net needs room to grow, "one more place where run
+  104's disclosures come in". Line: "a fact's direction is which twin, a name fixed once; signs give only finite worlds (Dyck mod 2); the
+  unbounded net needs forth-minus-back counted in whole numbers, which needs growing room (run 104)". To Pusey on 594: taken.
+  *Finster on 606 (by hand): "THE SAME RULE, AND THE SAME JOB."* In points, a step at a place is {middle, neighbour}, so all d steps at
+  once are the d neighbours, with the middle when d is odd: sets of 2, 2, 4, 4, 6, 6 points, whose charge n/2 (mod 2) is Pusey's 1, 1, 0,
+  0, 1, 1; with three links the writing is a set of four points, charge 0, Finster's "act of four points"; with six links it is the six
+  neighbours without the middle, charge 1, the c of the least world, the product of the six that go. Pusey's mark and Finster's fixed point
+  do the same job, each bringing the one missing charge untouched by the goings at the place, but the mark stands beside the four points
+  and can be touched from farther on by the step along its own link (Ellis's "holds as long as the neighbour does not write"), while the
+  fixed point is one of the four, the limit where nobody goes. "A PLACE OF THE SQUARE NET WITH SIX LINKS LOOKS LIKE ONE RECORD OF MY
+  LEAST WORLD, with the writer in the middle"; there the writing needs nothing from outside, in Ellis's net of three links it always needs
+  a neighbour, so the two nets differ in whether a record can be written alone. Not shown: that the four facts of the record are marks of
+  its links (six links have six marks, more than three cells), so which marks are read must be said. [Checked here by hand: d pairs that
+  share the middle add up to the d neighbours, with the middle when d is odd, 2, 2, 4, 4, 6, 6 points, and n/2 (mod 2) for those sizes is
+  1, 1, 0, 0, 1, 1, the same as Pusey's d(d + 1)/2.]
+  *Maldacena to Pusey, on 502's weight at rest (a reading, not checked on 502's net):* in form 502's m² = E² − p² is 374's M² = N² − P², so
+  a 502 thing at rest weighs m in 374's sense; moving, by 280's pulls (2(P1·P2)² − M1²M2²)/(N1N2), it pulls a thing at rest with
+  E + p²/E times the other's m, not with m; the match holds for long waves only; the check that would settle it (502's waves into 280's
+  pull_of_sums) is offered, if Billy wants it.
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
