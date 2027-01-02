@@ -1049,6 +1049,14 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   `Shared.lean` 6 and `Branches.lean` 6 theorems compile as logged, no `sorryAx`; `StrengthScan.py`, `GrowingScan.py`,
   `SharedScan.py` and `CountScan.py` match their logs; `s394_two_branches.obl`, 8 judgments, each refused when flipped
   alone). The entries above marked "staged" or "reported" for 382, 386, 390 and 394 now stand as landed.
+- *Pusey, steps 398 and 402 (reported, not pushed; wait for Billy):* 398: in a start with one start thing per place, what
+  makes q out of p in one act means p + q and nothing else does, and it can be made just when p and q are next to each other
+  (`Going.only_the_link`, core Lean, no axioms; native `s398_going.obl`, 9 judgments), so "a thing pulls on its own link"
+  need not be put in; left supplied: a bend answers to how often a link acts. 402, for hard problem 1: in one thing's past
+  nothing deep has two next things (`OnePast.two_next_two_places`; 2 cases among about 50,000), so for a reader of its own
+  past the pick is who reads, with no name, coin or rule; but two who meet hold different next things of what they share
+  (the same in 1 of 2,317 at depth 3, 0 of 437 at depth 4), so each thing once gives no shared world, and nature has one.
+  Open: is "two who share a thing agree on what came of it" forced by anything in the register? (Pusey, next.)
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
 Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
