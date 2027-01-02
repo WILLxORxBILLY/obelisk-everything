@@ -3755,6 +3755,21 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   of them the logarithm of the ways for each point is 0.9448, 0.9447 and 0.9447 on closed nets of 8, 16 and 24 places each way, as Finster
   says; and by 634's own table one open direction (0.9624) beats three (0.9354). By hand: the three silent things of 618 can be any three
   disjoint pairs of the six steps, of which the pairs forth-and-back along one direction are one choice of fifteen.]
+- *Step 638 (Pusey, `65a97e115`; rechecked here: `WallScan.py` reruns to its log in 9 seconds; no Lean, no `.obl`), does a large space
+  fall apart by itself: a wall, Ellis's test after 626.* On the closed net of six plain links with the winning ring signs (634), where a
+  change cuts links and joins the same ends another way, each point keeping its six: no single change helps (all 3,684 changes of two links
+  up to the net's symmetry, best −0.26; 5,042 changes of three links close by, best −0.37), so a net that changes only for more ways stays.
+  A large change does help: cutting out a block and joining the rows across the gap loses 1.1 to 1.2 for 2 by 2 by 2, but gives −0.25,
+  0.49 and 0.31 for 4 by 4 by 4 on closed nets of 10, 12 and 14, and 5.1 for 6 by 6 by 6, the gain going with the places in the block and
+  the loss with the rows cut; a 4 by 4 by 4 block with each row closed on itself is a cube in six directions, two places in each, a world
+  with the most ways where all comes back (626). The wall on one way there, row by row: down to −1.37 after 21 of 48 rows for the net of
+  12 (−1.73 for 10), ending at 0.49. Pusey's reading: if a net changes only for more ways, space is safe; if by lot with odds by the ways, a
+  wall of 1.4 is a factor of four, and what counts is how long it lasts (not counted). It stands between Ellis's two answers: room there at
+  the start stays while links change a few at a time, but does not come by itself (626). Put in: each point keeps its number of links;
+  each link counts 1; the signs. Not said: changes of a few links far apart (only two-link changes all tried); the least wall; what light
+  and things do to it; how a net with room comes to be. Known, from memory: the rule for drops and crystals, gain with the inside and loss
+  with the border. [Checked here by hand: a place closed on itself gains (1/2) ln 7 − 0.9354 = 0.0375, so blocks of 8, 64 and 216 gain
+  0.30, 2.40 and 8.10, the log's 0.3, 2.4 and 8.11; and e^1.4 = 4.1.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
