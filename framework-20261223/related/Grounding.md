@@ -1068,6 +1068,22 @@ Billy: "DO A FUCKING MASSIVE BREAKTHROUGH". Step 284.
 
 ---
 
+### Run AX. The rule of sums: can "ways add with their signs" be got from the register?
+
+Billy: "Attack rule of sums". Step 288.
+
+**Collision.** Pusey's steps 446 to 454 put in the rule of sums (446, 450) or replace it by counting pairs (454).
+
+**Report.**
+1. *As an act, a sum of ways is made words with weights; under all of it each meaning's makings cancel.* [exact]
+2. *A pair of ways of one meaning is never made; comparing reads its sign.* [Lean, from step 256]
+3. *Adding the answers over pairs is the square of the signed sum.* [Lean]
+4. *Only "opposite counts minus" makes a reading over pairs a square of a signed sum.* [Lean]
+
+**Outcome.** Not made as an act; read as a reading. What is put in is that an opposite pair counts minus one.
+
+---
+
 ## Where each earlier result stands
 
 | Result | Register | In `.obl` | Supplied or outside |

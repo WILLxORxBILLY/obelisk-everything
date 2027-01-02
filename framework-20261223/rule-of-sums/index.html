@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Step 288: the rule of sums, read from the register</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#d6dbe4;--bg:#fbfbfd;--card:#fff}
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:24px;max-width:980px}
+h1{font-size:21px;margin:0 0 4px}h2{font-size:16px;margin:0 0 8px}p.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+button{font:inherit;font-size:14px;padding:4px 12px;margin:2px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+table{border-collapse:collapse;font-size:13px}td,th{border:1px solid var(--line);padding:4px 10px;text-align:left}
+</style></head><body>
+<h1>Step 288: the rule of sums, read from the register</h1>
+<p class="sub">As an act, a sum of ways is not made: each making counts once, and under all of it the makings of each meaning add up to nothing. As a reading, comparing two ways of one meaning reads a pair that no act makes, and adding those answers over all pairs is the square of the signed sum. What is put in is that an opposite pair counts minus one.</p>
+<div class="card"><h2>Ways of one meaning: click a way to turn its sign</h2><div id="ways"></div>
+<p><button id="add">add a way</button><button id="drop">drop a way</button></p>
+<table id="out"></table><p id="name" class="sub"></p></div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);let sg=[1,1,-1];
+function render(){$('ways').innerHTML='';sg.forEach((v,i)=>{const b=document.createElement('button');b.textContent=`way ${i+1}: ${v>0?'+':'−'}`;b.onclick=()=>{sg[i]=-sg[i];render()};$('ways').appendChild(b)});
+ let signed=0,all=0,agree=0;for(const a of sg)for(const c of sg){signed+=a*c;all+=1;agree+=a===c?1:0}
+ const np=sg.filter(x=>x>0).length,nm=sg.length-np,row=ROWS.find(r=>r[0]===np&&r[1]===nm);
+ $('out').innerHTML=`<tr><th>reading that adds over pairs</th><th>value</th></tr><tr><td>comparing's answers (opposite counts −1)</td><td id="signed">${signed}</td></tr><tr><td>every pair counts 1</td><td id="all">${all}</td></tr><tr><td>agreements only</td><td id="agree">${agree}</td></tr>`;
+ $('name').textContent=`Turn every sign at once: the values do not change, since a way's own sign is a name. Table check: ${row&&row[2]===signed&&row[3]===all&&row[4]===agree?'agrees with data.js':'MISMATCH'}.`}
+$('add').onclick=()=>{if(sg.length<6){sg.push(1);render()}};$('drop').onclick=()=>{if(sg.length>1){sg.pop();render()}};render();
+</script></body></html>
