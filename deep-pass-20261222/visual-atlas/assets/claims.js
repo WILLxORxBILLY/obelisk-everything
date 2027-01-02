@@ -122,7 +122,7 @@
   const host3 = A.$('#stage3');
   function build3() {
     const K = window.Kit, T = K.THREE, stage = new K.Stage(host3, { label: 'Claim graph in 3D. The plate beside it holds the same claims as text. Arrow keys turn, shift and arrow keys move, plus and minus zoom, zero shows all, one to four choose a direction.', shadows: false });
-    const X = (x) => x - L.w / 2, Y = (y) => L.h / 2 - y, mid = (layers.length - 1) / 2, lay = (n) => layers.indexOf(n.round) - mid, GAP = 300;
+    const STILL = !!q.get('still'), HERO = !!q.get('hero'), X = (x) => x - L.w / 2, Y = (y) => L.h / 2 - y, mid = (layers.length - 1) / 2, lay = (n) => layers.indexOf(n.round) - mid, GAP = 300;
     const cards = nodes.filter((n) => !BEAM(n.id)), BODY = (n) => (n.status === 'supplied' ? 'dashed' : n.status === 'open' ? 'broken' : 'solid'), FLAT = (n) => BODY(n) !== 'solid';
     const mats = {}, crowds = [], pick = new K.Picker(stage);
     const M = (name, o) => mats[name] || (mats[name] = K.solids.dimmable(stage, o));
@@ -135,6 +135,7 @@
       const at = (n) => [...center(n), 0, 1], ids = list.map((n) => ({ n: n.id }));
       if (body === 'solid') {
         pick.add(crowd(list, K.solids.card(w, hh, 5, 8), M('card', { roughness: 0.72, emissive: 0xffffff }), at).mesh, ids);
+        crowd(list, K.solids.outline(w + 1.4, hh + 1.4, 8.5, 1.5, { on: 6, off: 0 }), M('edge', { roughness: 0.8 }), (n) => [...center(n), 0.6, 1], false);
         const sh = K.solids.softShadow(w, hh, 9, 9, 0.3), c = crowd(list, sh.geometry, sh.material, (n) => [center(n)[0] + 2, center(n)[1] - 5, -7.5, 1], false);
         c.mesh.renderOrder = 3;
         shades.push(c);
@@ -144,24 +145,27 @@
         pick.add(crowd(list, K.solids.part(new T.PlaneGeometry(w, hh), 0), M('pad', { depthWrite: false, colorWrite: false }), at, false).mesh, ids);
       }
     }
-    const r = 8.4, gx = (n) => X(L.boxes[n.id][0] + 21), glyphs = [];
-    for (const role of Object.keys(A.ROLE)) { const c = crowd(cards.filter((n) => n.status === role), K.solids.GLYPH[role](), M(role, {}), (n) => [gx(n), center(n)[1], FLAT(n) ? 0 : 9, r]); if (c) glyphs.push(c); }
-    for (const ev of ['full', 'part']) crowd(cards.filter((n) => n.recheck === ev), K.solids.GLYPH[ev](), M('ring-' + ev, {}), (n) => [gx(n), center(n)[1], FLAT(n) ? 0 : 8, r]);
+    /* from far away the words are too small to read. Then they give way, and the glyph of the role fills the card. near runs from 0, far, to 1, near: one number for all cards, so no card looks more important than another */
+    let near = 1, fill = 28;
+    const seen = { row: 1, col: 0, level: 1, roof: 0, long: 1 };
+    const WIDE = (n) => n.obligation === 'all', big = (n) => (WIDE(n) ? 16 : fill), r = (n) => big(n) + (8.4 - big(n)) * near, gx = (n) => { const b = L.boxes[n.id], a = X(b[0] + 21); return WIDE(n) ? a : center(n)[0] + (a - center(n)[0]) * near; }, glyphs = [];
+    for (const role of Object.keys(A.ROLE)) { const c = crowd(cards.filter((n) => n.status === role), K.solids.GLYPH[role](), M(role, {}), (n) => [gx(n), center(n)[1], FLAT(n) ? 0 : r(n) * 1.07, r(n)]); if (c) glyphs.push(c); }
+    for (const ev of ['full', 'part']) crowd(cards.filter((n) => n.recheck === ev), K.solids.GLYPH[ev](), M('ring-' + ev, {}), (n) => [gx(n), center(n)[1], FLAT(n) ? 0 : r(n) * 0.95, r(n)]);
 
     /* revision triangles at the corner of every claim that a later edition changed */
     const revised = cards.filter((n) => n.changes), corner = (n) => { const b = L.boxes[n.id]; return [X(b[0] + b[2] - 11), Y(n.obligation === 'all' ? b[1] + b[3] / 2 : b[1] + 12.5)]; };
-    crowd(revised, K.solids.GLYPH.revision(), M('revision', { roughness: 0.6 }), (n) => [...corner(n), FLAT(n) ? 0 : 1.5, 7.2], false);
+    crowd(revised, K.solids.GLYPH.revision(), M('revision', { roughness: 0.6 }), (n) => [...corner(n), FLAT(n) ? 0 : 1.5, 7.2 * near], false);
 
     /* beams: a box whose edges are drawn in the fragment shader. The open one is only its edges, with a gap */
     const beams = [], hits = [], Qb = L.boxes['Q'], Jb = L.boxes['Q-join'];
     const beamMat = (open) => {
       const m = new T.MeshStandardMaterial({ roughness: 0.6, side: open ? T.DoubleSide : T.FrontSide });
-      const u = (m.userData.u = { half: { value: new T.Vector3(1, 1, 1) }, edge: { value: new T.Color() }, cut: { value: new T.Vector2(1e9, 0) }, uA: { value: 1 }, uBg: { value: new T.Color() }, th: { value: open ? 3.1 : 2.1 } });
+      const u = (m.userData.u = { half: { value: new T.Vector3(1, 1, 1) }, edge: { value: new T.Color() }, cut: { value: new T.Vector2(1e9, 0) }, uA: { value: 1 }, uBg: { value: new T.Color() }, th: { value: open ? 3.1 : 2.1 }, hollow: { value: 0 } });
       m.onBeforeCompile = (s) => {
         Object.assign(s.uniforms, u);
         s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vL;uniform vec3 half_;').replace('#include <begin_vertex>', 'vec3 transformed=position;transformed.z+=sign(position.z)*(half_.z-10.);vL=transformed;');
-        s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vL;uniform vec3 half_,edge,uBg;uniform vec2 cut;uniform float uA,th;')
-          .replace('#include <color_fragment>', `vec3 w_=max(fwidth(vL),vec3(1e-3)),t_=half_-max(vec3(th),w_*1.25),k_=smoothstep(t_-w_*.5,t_+w_*.5,abs(vL));float ed=clamp(max(k_.x*k_.y,max(k_.y*k_.z,k_.z*k_.x)),0.,1.);${open ? 'if(ed<.5||(vL.y>0.&&abs(vL.x-cut.x)<cut.y))discard;' : ''}diffuseColor.rgb=mix(diffuseColor.rgb,edge,ed);`)
+        s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vL;uniform vec3 half_,edge,uBg;uniform vec2 cut;uniform float uA,th,hollow;')
+          .replace('#include <color_fragment>', `vec3 w_=max(fwidth(vL),vec3(1e-3)),t_=half_-max(vec3(th),w_*1.25),k_=smoothstep(t_-w_*.5,t_+w_*.5,abs(vL));float ed=clamp(max(k_.x*k_.y,max(k_.y*k_.z,k_.z*k_.x)),0.,1.);${open ? 'if(ed<.5||(vL.y>0.&&abs(vL.x-cut.x)<cut.y))discard;' : 'if(hollow>.5&&ed<.5)discard;'}diffuseColor.rgb=mix(diffuseColor.rgb,edge,ed);`)
           .replace('#include <dithering_fragment>', 'gl_FragColor.rgb=mix(uBg,gl_FragColor.rgb,uA);');
         s.uniforms.half_ = u.half;
       };
@@ -195,44 +199,68 @@
       }
       return { points: pts, kind: e.kind, dash: DASH(e.kind), radius: e.kind === 'analogy' ? 1.2 : 1 };
     }), { radius: 1, round: 7, end: 5.2 });
+    const grow = { value: 1 };
+    for (const q of [wires.mesh, wires.faint]) { const f = q.material.onBeforeCompile; q.material.onBeforeCompile = (s) => { f(s); s.uniforms.uGrow = grow; s.vertexShader = s.vertexShader.replace('uniform float uGap;', 'uniform float uGap,uGrow;').replace('vec3 transformed=vec3(position.xy,position.z+axis.z*uGap);', 'vec3 transformed=vec3(axis.xy+(position.xy-axis.xy)*uGrow,position.z*uGrow+axis.z*uGap);'); }; }
     const wp = pick.add(wires.mesh, edges.map((e, i) => ({ e: i })), 4.5);
     wp.material.vertexShader = wp.material.vertexShader.replace('p.xyz=axis+(position-axis)*grow;', 'p.xyz=vec3(axis.xy+(position.xy-axis.xy)*grow,position.z*grow+axis.z*uGap);').replace('uniform float base,grow;', 'uniform float base,grow,uGap;');
     wp.material.uniforms.uGap = wires.uniforms.uGap;
 
     /* text: on the cards, on the beams, on the sheets */
-    const lab = new K.Labels(stage, D.msdf, 512), text = {}, beamText = [];
+    const lab = new K.Labels(stage, D.msdf, 512), text = {}, beamText = [], nearText = [], farText = [], roofText = [];
     for (const n of cards) { const b = L.boxes[n.id], fs = n.obligation === 'all' ? 12.6 : 12.2; text[n.id] = lab.add({ lines: lab.wrap(n.short || n.label, (b[2] - (n.changes ? 62 : 50)) / fs, 3), at: [X(b[0] + 42), center(n)[1], 0], size: fs, world: true, line: 1.2, token: 'ink' }); }
     const mark = {};
     for (const n of revised) mark[n.id] = lab.add({ text: String(n.changes), at: [corner(n)[0], corner(n)[1] - 1.1, 0], size: 7.4, world: true, align: 'center', token: 'ink-2' });
     for (const m of beams) {
       const u = m.userData, bx = m.position.x - u.w / 2, y = m.position.y;
-      if (u.id === 'Q') beamText.push(lab.add({ text: `${u.part} ${A.OBL[u.part].name}`, at: [bx + 15, y + 9, 0], size: 20, world: true, token: 'ink' }), lab.add({ text: `not forced: ${carriers[u.part].rests.length} countermodels`, at: [bx + 15, y - 14, 0], size: 12.5, world: true, token: 'ink-2' }));
-      else beamText.push(lab.add({ text: 'Open: do minimal supplies for the four join into one contract?', at: [m.position.x, y, 0], size: 23, world: true, align: 'center', token: 'ink' }));
+      if (u.id === 'Q') { nearText.push(lab.add({ text: `${u.part} ${A.OBL[u.part].name}`, at: [bx + 15, y + 9, 0], size: 20, world: true, token: 'ink' }), lab.add({ text: `not forced: ${carriers[u.part].rests.length} countermodels`, at: [bx + 15, y - 14, 0], size: 12.5, world: true, token: 'ink-2' })); for (const long of [true, false]) { const t = u.part + (long ? ' ' + A.OBL[u.part].name : ''); farText.push(Object.assign(lab.add({ text: t, at: [bx + 22, y, 0], size: 20, min: 13, world: true, token: 'ink' }), { long, room: u.w - 30 })); roofText.push(Object.assign(lab.add({ lines: long ? [t, 'not forced'] : [t], at: [bx + 8, y + u.h / 2 + 40, 0], size: 20, min: 13, world: true, valign: 'bottom', right: [1, 0, 0], up: [0, 0, -1], token: 'ink' }), { long, room: u.w - 10 })); } }
+      else for (const long of [true, false]) { const t = long ? 'Open: do minimal supplies for the four join into one contract?' : 'Open: do they join?'; if (long) nearText.push(lab.add({ text: t, at: [m.position.x, y, 0], size: 23, world: true, align: 'center', token: 'ink' })); farText.push(Object.assign(lab.add({ text: t, at: [m.position.x, y + u.h / 2 + 10, 0], size: 23, min: 13.5, world: true, align: 'center', valign: 'bottom', token: 'ink' }), { long, room: u.w * 0.7 })); }
+    }
+    const tag = new K.Labels(stage, D.msdf, 4);
+    function name3() {
+      tag.clear();
+      const n = S.sel && by.get(S.sel);
+      if (n && !BEAM(n.id)) { const t = tag.add({ lines: tag.wrap(n.short || n.label, 17, 3), at: [center(n)[0], center(n)[1], lay(n) * GAP * S.open + 2], off: [0, 0], size: 13, align: 'center', valign: 'bottom', pill: true, token: 'ink' }); t.color.set(A.css('--ink')); t.off = [0, 42 * stage.rig.pxPerUnit + 8]; t.alpha = near < 0.5 ? 1 : 0; }
+      tag.touch();
     }
     const sheets = layers.map((id, i) => {
       const g = new T.Group(), w = L.w + 60, hh = L.h + 66;
-      /* a sheet is an outline only: a veil in front of a claim would change its colour. Its cross-outs hang on it, so they move with it */
+      /* a sheet is only its edge on the ground: a veil or a frame in front of a claim would cost more than it tells. Its cross-outs hang on it, so they move with it */
       const xo = new T.Mesh(new T.BufferGeometry(), new T.MeshBasicMaterial({ side: T.DoubleSide }));
       xo.position.z = 7; xo.frustumCulled = false; xo.visible = false;
-      const ln = new T.LineLoop(new T.BufferGeometry().setFromPoints([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => new T.Vector3((a * w) / 2, (b * hh) / 2, -9))), new T.LineBasicMaterial({ transparent: true }));
+      const ln = new T.Line(new T.BufferGeometry().setFromPoints([[-1, -1], [1, -1]].map(([a, b]) => new T.Vector3((a * w) / 2, (b * hh) / 2, -9))), new T.LineBasicMaterial({ transparent: true }));
       g.add(xo, ln);
       stage.scene.add(g);
       const k = cards.filter((n) => n.round === id).length;
-      return { g, xo, ln, i, id, t: lab.add({ text: `${A.roundName(id)}: ${k} claims`, at: [-w / 2 + 14 + i * 300, -hh / 2 - 15, 0], size: 19, world: true, token: 'ink-2' }) };
+      return { g, xo, ln, i, id, t: lab.add({ text: `${A.roundName(id).replace(/ round/, '')}: ${k}`, at: [-w / 2, -hh / 2, 0], off: [-9, 0], size: 12.5, align: 'right', token: 'ink-2' }), v: lab.add({ lines: [A.roundName(id).replace(/ round/, ''), String(k)], at: [-w / 2, -hh / 2, 0], off: [0, -19], size: 12, align: 'center', token: 'ink-2' }) };
     });
 
-    /* the floors of the building: one line around each support level, and its name at the left edge of the sheet furthest back */
+    /* the floors of the building: one line along the left and the back for each support level, never in front of a claim, and its name at the corner */
     const floors = [];
     L.rowkind.forEach((k, i) => { if (k[0] !== 'cards') return; const z = floors[floors.length - 1]; if (z && z.k === k[1] && z.l === k[2]) z.b = L.rows[i][1]; else floors.push({ k: k[1], l: k[2], a: L.rows[i][0], b: L.rows[i][1] }); });
     const slab = new T.LineBasicMaterial({ transparent: true, opacity: 0.9 });
     for (const z of floors) {
       const y = Y(z.b + 13), a = -L.w / 2, b = L.w / 2;
-      z.line = new T.LineLoop(new T.BufferGeometry().setFromPoints([[a, -1], [b, -1], [b, 1], [a, 1]].map(([x, q]) => new T.Vector3(x, y, q))), slab);
+      z.line = new T.Line(new T.BufferGeometry().setFromPoints([[a, 1], [a, -1], [b, -1]].map(([x, q]) => new T.Vector3(x, y, q))), slab);
       stage.scene.add(z.line);
       const [t1, t2] = A.LEVEL_SAY(z.k, z.l);
+      z.far = lab.add({ text: t1, at: [a, Y((z.a + z.b) / 2), 0], off: [-9, 0], size: 12.5, align: 'right', token: 'ink' });
       z.t = [lab.add({ text: t1, at: [a, Y(z.a + 7), 0], size: 15, world: true, token: 'ink' }), lab.add({ lines: lab.wrap(t2, (L.margin - 16) / 10.8, 5), at: [a, Y(z.a + 19), 0], size: 10.8, world: true, valign: 'top', token: 'ink-2' })];
     }
 
+    /* the answer of the whole storey, at the left end of the four beams */
+    const answer = lab.add({ text: 'Not forced', at: [-L.w / 2, Y(Qb[1] + Qb[3] / 2), 0], off: [-9, 0], size: 12.5, align: 'right', token: 'ink' });
+    /* which names can be read from here: words when near, names when far, each round where the sheets stand apart, each level unless one looks from above */
+    function say() {
+      const far = Math.max(0, 1 - near * 2);
+      for (const t of nearText) t.alpha = Math.max(0, near * 2 - 1);
+      for (const t of farText) t.alpha = t.long === !!seen.long ? far * seen.level : 0;
+      for (const t of roofText) t.alpha = t.long === !!seen.long ? seen.roof : 0;
+      for (const f of floors) { f.far.alpha = (f.b - f.a) * stage.rig.pxPerUnit > (HERO ? 32 : 15) ? far * seen.level : 0; for (const t of f.t) t.alpha = Math.max(0, near * 2 - 1) * seen.level; }
+      answer.alpha = far * seen.level;
+      for (const t of sheets) { const on = Math.min(1, gap * 4); t.t.alpha = on * seen.row; t.v.alpha = on * seen.col; }
+      for (const m of beams) if (m.userData.id === 'Q') m.material.userData.u.hollow.value = seen.roof > 0.5 ? 1 : 0;
+      lab.touch();
+    }
     let gap = -1;
     function spread(z, force) {
       if (!force && Math.abs(z - gap) < 1e-4) return;
@@ -243,25 +271,40 @@
       for (const n of cards) text[n.id].at.z = Z(n) + 2.2;
       for (const n of revised) mark[n.id].at.z = Z(n) + 3;
       beams.forEach((m, i) => { m.material.userData.u.half.value.set(m.userData.w / 2, m.userData.h / 2, half); hits[i].scale.z = half * 2; });
-      for (const t of beamText) t.at.z = half + 1;
-      for (const f of floors) { f.line.scale.z = half; for (const t of f.t) t.at.z = -half; }
+      for (const t of [...beamText, ...nearText, ...farText]) t.at.z = half + 1;
+      for (const f of floors) { f.line.scale.z = half; for (const t of [...f.t, f.far]) t.at.z = -half; }
+      answer.at.z = -half; for (const t of roofText) t.at.z = -half - 14;
       const on = Math.min(1, z * 4);
-      for (const s of sheets) { const zz = (s.i - mid) * GAP * z; s.g.position.z = zz; s.t.at.z = zz - 8; s.ln.material.opacity = on * 0.9; s.t.alpha = on; }
+      for (const s of sheets) { const zz = (s.i - mid) * GAP * z; s.g.position.z = zz; s.t.at.z = s.v.at.z = zz - 8; s.ln.material.opacity = on * 0.9; }
+      say();
       stage.radius = Math.hypot(L.w, L.h, GAP * 2 * z) / 2 + 80;
       lab.touch();
     }
+    /* how large one unit of the plate is on the screen, in pixels. At 0.58 a word is seven pixels high: from there on the cards show their words. A little slack keeps them from flickering */
+    let want = 1;
+    stage.ticks.push((dt) => {
+      const u = stage.rig.pxPerUnit, fl = Math.round(Math.min(40, Math.max(28, 6 / u)));
+      want = u > 0.58 ? 1 : u < 0.52 ? 0 : want; grow.value = Math.max(1, 0.85 / u);
+      const d = want - near, k = stage.reduced || gap < 0 || Math.abs(d) < 0.01 ? want : near + d * (1 - Math.exp(-dt * 11));
+      if (k !== near || fl !== fill) { near = k; fill = fl; spread(gap < 0 ? S.open : gap, true); light3(); }
+      const R = stage.rig, step = GAP * S.open * u, ramp = (v, lo, hi) => Math.min(1, Math.max(0, (v - lo) / (hi - lo))), v = { row: STILL ? 0 : ramp(step * Math.abs(R.up.z), 4.5, 5.5), col: ramp(step * Math.abs(R.right.z), 84, 96) * (1 - ramp(step * Math.abs(R.up.z), 3, 5)), level: ramp(R.up.y, 0.35, 0.6), roof: ramp(-R.up.z, 0.72, 0.9), long: (STILL && !HERO) || farText.every((t) => !t.long || t.w * Math.max(t.min, t.size * u) < t.room * u * Math.max(0.5, Math.abs(R.right.x))) ? 1 : 0 };
+      if (Object.keys(v).some((k) => Math.abs(v[k] - seen[k]) > 0.01)) { Object.assign(seen, v); say(); }
+      return near !== want;
+    });
     stage.ticks.push((dt) => { const d = S.open - gap; if (Math.abs(d) < 0.002) { spread(S.open); return false; } spread(stage.reduced ? S.open : gap + d * (1 - Math.exp(-dt * 8))); return !stage.reduced; });
 
-    const box = () => new T.Box3(new T.Vector3(-L.w / 2 - 30, -L.h / 2 - (stage.view === 'angle' ? 48 : 96), -mid * GAP * S.open - 30), new T.Vector3(L.w / 2 + 30, L.h / 2 + 20, mid * GAP * S.open + 30));
-    const DIR = { angle: { yaw: -0.5, pitch: 0.24, persp: 0.8 }, front: { yaw: 0, pitch: 0, persp: 0 }, side: { yaw: -Math.PI / 2, pitch: 0, persp: 0 }, top: { yaw: 0, pitch: Math.PI / 2, persp: 0 } };
-    const look = (v, now) => { stage.view = v; stage.rig.go(stage.rig.frame(box(), DIR[v], 1.04), now); };
-    stage.rig.home = () => stage.rig.frame(box(), DIR[stage.view || 'angle'], 1.04);
+    const box = (m) => { const v = stage.view, h = mid * GAP * S.open; return new T.Box3(new T.Vector3(-L.w / 2 - 30 - (v === 'side' ? 0 : m), -L.h / 2 - 96, -h - 30 - (v === 'side' ? m : v === 'top' ? 160 : 0)), new T.Vector3(L.w / 2 + 30, L.h / 2 + 50, h + 30)); };
+    /* the smallest view that holds the building and the names at its left, which keep their size on the screen */
+    const framed = (d, pad) => { const f = stage.rig.frame(box(0), d, pad); return stage.rig.frame(box((120 * f.span) / stage.h), d, pad); };
+    const DIR = { angle: { yaw: -0.5, pitch: 0.15, persp: 0.8 }, front: { yaw: 0, pitch: 0, persp: 0 }, side: { yaw: -Math.PI / 2, pitch: 0, persp: 0 }, top: { yaw: 0, pitch: Math.PI / 2, persp: 0 } };
+    const look = (v, now) => { stage.view = v; stage.rig.go(framed(DIR[v], 1.03), now); };
+    stage.rig.home = () => framed(DIR[stage.view || 'angle'], 1.03);
 
     function paint() {
       const c = (n) => A.css('--' + n), dark = A.theme() === 'dark', paper = dark ? '#414141' : '#ffffff';
       stage.theme(dark, c('page'));
       const set = (m, a, b) => { m.userData.u.c0.value.set(a); m.userData.u.c1.value.set(b || a); };
-      set(mats.card, paper); mats.card.emissiveIntensity = dark ? 0.012 : 0.16; set(mats.dashed, c('supplied')); if (mats.broken) set(mats.broken, c('open')); set(mats.pad, paper); slab.color.set(c('line-2'));
+      set(mats.card, paper); mats.card.emissiveIntensity = dark ? 0.012 : 0.16; set(mats.edge, c('line-2')); set(mats.dashed, c('supplied')); if (mats.broken) set(mats.broken, c('open')); set(mats.pad, paper); slab.color.set(c('line-2'));
       for (const k of Object.keys(A.ROLE)) if (mats[k]) set(mats[k], c(k), k === 'derived' ? c('supplied') : c(k));
       for (const k of ['full', 'part']) set(mats['ring-' + k], c('ink'));
       set(mats.revision, c('ink-2'));
@@ -283,16 +326,17 @@
       }
     }
     function light3() {
-      crosses();
+      crosses(); name3();
       const c = (n) => A.css('--' + n), ink = c('ink'), ink2 = c('ink-2'), lit = S.lit, fall = S.cut ? fallen(S.cut) : null;
       const al = (id) => (!shown(by.get(id)) ? 0.05 : S.cut ? (id === S.cut || fall.has(id) ? 0.45 : 1) : lit ? (lit.N.has(id) ? 1 : 0.12) : 1);
       for (const k of crowds) k.list.forEach((n, i) => k.fade(i, al(n.id)));
-      for (const n of cards) text[n.id].alpha = Math.max(0.08, al(n.id));
-      for (const n of revised) mark[n.id].alpha = Math.max(0.05, al(n.id));
+      const words = Math.max(0, near * 2 - 1), word = (id) => (al(id) < 0.2 ? 0 : al(id)) * words; // a faded card has no words: close to the eye they would be huge
+      for (const n of cards) text[n.id].alpha = word(n.id);
+      for (const n of revised) mark[n.id].alpha = word(n.id);
       beams.forEach((m) => { m.material.userData.u.uA.value = lit && !lit.N.has(m.userData.id) ? 0.3 : 1; });
       edges.forEach((e, i) => {
         const on = shown(by.get(e.source)) && shown(by.get(e.target)), lost = S.cut && e.kind === 'rests' && (e.source === S.cut || fall.has(e.source)), hot = S.hover && (S.hover.e === i || S.hover.n === e.source || S.hover.n === e.target);
-        wires.set(i, hot || (lit && lit.W.has(i)) ? ink : ink2, !on ? 0.05 : lost ? 0.1 : lit ? (lit.W.has(i) ? 1 : 0.1) : 1);
+        wires.set(i, hot || (lit && lit.W.has(i)) ? ink : ink2, !on ? 0.05 : lost ? 0.1 : lit ? (lit.W.has(i) ? 1 : 0.06) : 1);
       });
       lab.touch();
     }
@@ -309,7 +353,11 @@
     look(q.get('view') || 'angle', true);
     addEventListener('atlas-theme', paint);
     paint();
-    if (q.get('still')) { /* framing for the home page's still image: the verdict beam in the middle, the open beam at the top */ host3.querySelector('.hud').hidden = true; stage.onresize = null; const f = stage.rig.frame(box(), { yaw: -0.62, pitch: 0.2, persp: 1 }, 1); stage.rig.go({ ...f, span: f.span * 0.86, y: f.y + L.h * 0.1 }, true); Object.assign(stage.rig.cur, stage.rig.goal); }
+    if (STILL) { /* for the home page's still image: larger names, because it is shown smaller. The names of the rounds are metadata and stay out */
+      for (const e of host3.querySelectorAll('.hud')) e.hidden = true;
+      for (const t of lab.items) { const k = HERO ? 2 : 1.4; if (!t.world) { t.size *= k; t.off = t.off.map((v) => v * k); } else if (t.min) t.min *= HERO ? 2.1 : 1.2; }
+      (stage.onresize = () => { const f = stage.rig.frame(box(HERO ? 560 : 90), { yaw: -0.44, pitch: 0.15, persp: 1 }, 1); stage.rig.go(HERO ? f : { ...f, span: f.span * 0.9, y: f.y + L.h * 0.055 }, true); })();
+    }
     const see = (ids) => {
       const b = new T.Box3();
       for (const id of ids) { if (BEAM(id)) continue; const x = L.boxes[id], z = lay(by.get(id)) * GAP * S.open; b.expandByPoint(new T.Vector3(X(x[0]), Y(x[1]), z)); b.expandByPoint(new T.Vector3(X(x[0] + x[2]), Y(x[1] + x[3]), z)); }
@@ -321,7 +369,18 @@
     };
     /* where a point of a claim's card is on the screen, and which claims lie on the front sheet (used by the page probe) */
     const where3 = (id, u, v) => { const b = L.boxes[id], p = stage.project(new T.Vector3(X(b[0] + b[2] * u), Y(b[1] + b[3] * v), lay(by.get(id)) * GAP * S.open)), c = stage.canvas.getBoundingClientRect(); return [c.left + p[0], c.top + p[1]]; };
-    return { stage, look, light3, see, pick, where: where3, front: cards.filter((n) => n.round === layers[layers.length - 1]).map((n) => n.id), count: () => ({ cards: [...groups.values()].reduce((s, g) => s + g.list.length, 0) + new Set(beams.map((m) => m.userData.id)).size, wires: wires.count, glyphs: glyphs.reduce((s, k) => s + k.mesh.count, 0), revised: revised.length }) };
+    /* the names that can be seen now, each with its box on the screen and its size in pixels; and how many cards show words, and how small (used by the page probe) */
+    const named = () => {
+      const out = [], put = (kind, t, ax, ay) => { if (t.alpha < 0.05) return; const p = stage.project(t.at), one = t.world ? Math.hypot(...stage.project(t.at.clone().add(new T.Vector3(...t.up))).slice(0, 2).map((v, i) => v - p[i])) : 1, wide = t.world ? Math.hypot(...stage.project(t.at.clone().add(new T.Vector3(...t.right))).slice(0, 2).map((v, i) => v - p[i])) : 1, size = t.world ? Math.max(t.size, (t.min || 0) / stage.rig.pxPerUnit) : t.size, w = t.w * size * wide, hh = t.h * size * one, x = p[0] + t.off[0] - ax * w, y = p[1] - t.off[1] - ay * hh; out.push([kind, size * one, x, y, x + w, y + hh]); };
+      for (const s of sheets) { put('round', s.t, 1, 0.5); put('round', s.v, 0.5, 0.5); }
+      for (const f of floors) put('level', f.far, 1, 0.5);
+      put('answer', answer, 1, 0.5);
+      for (const t of farText) put('beam', t, t.room > 1500 ? 0.5 : 0, t.room > 1500 ? 1 : 0.5);
+      for (const t of roofText) put('roof', t, 0, 1);
+      const words = cards.map((n) => text[n.id]).filter((t) => t.alpha > 0.05);
+      return { out, words: [words.length, words.length ? 12.2 * stage.rig.pxPerUnit : 0], size: [stage.w, stage.h] };
+    };
+    return { stage, look, light3, see, pick, named, where: where3, front: cards.filter((n) => n.round === layers[layers.length - 1]).map((n) => n.id), count: () => ({ cards: [...groups.values()].reduce((s, g) => s + g.list.length, 0) + new Set(beams.map((m) => m.userData.id)).size, wires: wires.count, glyphs: glyphs.reduce((s, k) => s + k.mesh.count, 0), revised: revised.length }) };
   }
 
   /* ---------------------------------------------------------------- one state, both drawings */

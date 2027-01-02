@@ -50,7 +50,7 @@
     if (marks) pick.add(marks.mesh, list.map((_, k) => ({ k, mark: true })), 1);
     /* words: the corners, the point of equal shares, and in the overview the name of the order */
     const word = (text, v, o) => { const t = lab.add({ text, at: [0, 0, 0], size: 12.5, align: 'center', color: A.css('--' + (o.token || 'ink-2')), token: 'ink-2', ...o }); t.own = v; labels.push(t); return t; };
-    const names = ['neither', 'only B', 'only A', 'both'].map((t, a) => { const w = word(t, CORNER[a].clone().multiplyScalar(1.05).add(V(0, a ? -5 : 4, 0)), {}); w.corner = a > 0; return w; });
+    const names = ['neither', 'only B', 'only A', 'both'].map((t, a) => { const w = word(t, CORNER[a].clone().multiplyScalar(1.05).add(V(0, a ? -5 : 4, 0)), {}); w.corner = a > 0; w.back = a === 3; return w; });
     const equal = word('equal', EQ.clone().add(V(0, -12, 0)), { token: 'ink', size: 12.5, pill: true }), cap = word(`${NOTE[id].nav}: ${NOTE[id].short}`, V(0, 128, 0), { token: 'ink', size: 15, pill: false });
     return { key, id, set, runs: list, group, pick, seg, pts, rods, joints, beads, marks, cloud, mark: -1, frame, dots, ring, labels, names, equal, cap, steps, cut: list.map(() => -1),
       show(on) { this.on = on; for (const c of [rods, joints, beads, marks, cloud, frame, dots, ring]) if (c) c.show(on); for (const t of labels) t.alpha = on ? 1 : 0; lab.touch(); },
@@ -78,11 +78,11 @@
   const keyOf = (id) => (id === 'levels' ? 'levels/' + S.set : id), shown = () => (S.id === 'all' ? (still ? ['rounds', 'single', 'levels'] : CASES) : [S.id]).map((i) => get(keyOf(i))), cur = () => get(keyOf(S.id));
   const VIEW = { angle: { spin: -0.42, pitch: 0.2, persp: 0.45 }, front: { spin: 0, pitch: 0, persp: 0 }, top: { spin: 0, pitch: Math.PI / 2, persp: 0 } };
   const box = () => { const ids = shown().map((c) => dxOf(c.id)), top = S.id === 'all' ? 136 : 112; return new T.Box3(V(Math.min(...ids) - 94, -46, -97), V(Math.max(...ids) + 94, top, 97)); };
-  const home = () => stage.rig.frame(box(), { yaw: 0, pitch: stage.rig.goal.pitch, persp: stage.rig.goal.persp }, S.id === 'all' ? 1.02 : 1.04);
+  const home = () => stage.rig.frame(box(), { yaw: 0, pitch: stage.rig.goal.pitch, persp: stage.rig.goal.persp }, S.id === 'all' ? 1.02 : Math.max(1.04, 1 / (1 - 78 / Math.max(300, stage.w)))); // room for the names at the corners
   function turn(a) {
     spin.now = a;
     const c = Math.cos(a), s = Math.sin(a);
-    for (const m of Object.values(made)) { m.group.rotation.y = a; for (const t of m.labels) { const v = t.own; t.at.set(m.group.position.x + v.x * c + v.z * s, v.y, -v.x * s + v.z * c); if (t.corner) t.off = [((v.x * c + v.z * s) / 90) * 24, 0]; } }
+    for (const m of Object.values(made)) { m.group.rotation.y = a; for (const t of m.labels) { const v = t.own; t.at.set(m.group.position.x + v.x * c + v.z * s, v.y, -v.x * s + v.z * c); if (t.corner) { const e = (v.x * c + v.z * s) / 90; /* side by side there is little room at the right: the name stands above its corner */ t.off = S.id !== 'all' ? [e * 24, 0] : t.back ? [e * 24 - 24, 3] : e > 0 ? [e * 24 - 9, 10] : [e * 24, 0]; } } }
     lab.touch();
   }
   /* straight from above the corner ‘neither’ lies over the point of equal shares, and a slanting shadow would only confuse */

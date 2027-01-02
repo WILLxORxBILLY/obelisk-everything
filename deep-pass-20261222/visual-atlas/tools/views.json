@@ -128,6 +128,13 @@
     "h": 720,
     "query": "panes=3d&view=angle",
     "out": 1680
+   },
+   {
+    "name": "claims-hero",
+    "w": 1240,
+    "h": 900,
+    "query": "panes=3d&view=angle&hero=1",
+    "out": 1240
    }
   ],
   "plates": [
@@ -173,7 +180,9 @@
   ],
   "hues": [
    "",
-   "atlasView.select('P1-cover')"
+   "atlasView.select('P1-cover')",
+   "(atlasView.select(null),atlasView.setMode('3d'))",
+   "atlasView.setMode('2d')"
   ]
  },
  {
@@ -365,6 +374,10 @@
   ],
   "hover": "(()=>{const t=atlasView.T3(),L=ATLAS.lanes.lanes;return [['Codex base',0],['open-exploration',3],['entropy',5]].map(([n,k])=>{const i=L.findIndex(l=>l.id===n),[x,y]=t.where(i+'.'+k);return {x,y,want:n}})})()",
   "keys": [
+   {
+    "js": "atlasView.setMode('both')",
+    "wait": 200
+   },
    {
     "focus": "#stage2 svg"
    },

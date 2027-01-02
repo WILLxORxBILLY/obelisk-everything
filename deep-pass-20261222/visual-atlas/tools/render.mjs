@@ -127,7 +127,7 @@ try {
         o.hover = [];
         for (const t of await p.evaluate(v.hover)) { await p.mouse.move(t.x, t.y); await p.waitForTimeout(60); o.hover.push({ want: t.want, got: await p.evaluate(() => { const e = document.querySelector('#tip'); return e && e.classList.contains('on') ? e.querySelector('.h').textContent : null; }) }); }
       }
-      if (v.keys) { o.keys = []; for (const k of v.keys) { if (k.press) await p.keyboard.press(k.press); if (k.type) await p.keyboard.type(k.type); if (k.focus) await p.focus(k.focus); await p.waitForTimeout(k.wait || 60); if (k.read) o.keys.push({ name: k.name, got: await p.evaluate(k.read) }); } }
+      if (v.keys) { o.keys = []; for (const k of v.keys) { if (k.js) await p.evaluate(k.js); if (k.press) await p.keyboard.press(k.press); if (k.type) await p.keyboard.type(k.type); if (k.focus) await p.focus(k.focus); await p.waitForTimeout(k.wait || 60); if (k.read) o.keys.push({ name: k.name, got: await p.evaluate(k.read) }); } }
       if (v.hues) { /* the colours on the glass, in both themes and in every state listed */
         o.hues = [];
         const eye = await ctx.newPage();

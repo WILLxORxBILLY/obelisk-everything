@@ -2,6 +2,16 @@
 
 Agent-written. Newest first.
 
+## 26. The building of claims, and a home page that opens with it
+- **The 3D view of the claims is rebuilt.** Before, it was a cloud of thin lines and cards with letters of four pixels. Now the glyph of the role fills each card from far away, as a solid thing: a hollow cage for what is supplied, a ball for what is derived, half a ball and half a cage for a countermodel, a stack for a price, an open ring for what is open. So one sees the building at a glance: cages on the floor, results above them, countermodels under the verdict, and the open question on top. Come nearer, and the words appear.
+- **Each of the four directions has a use now.** From the front: questions by levels. From the side: reading rounds by levels. From the top: rounds by questions, with the verdict drawn as an outline only. The names face the reader in each of them.
+- Frames no longer cross in front of the claims, lines keep a width that can be seen, and a faded card has no words.
+- New checks: from every direction no name is under 11.9 pixels, no two names touch, and none is cut by the edge. From far away no card shows words; from near every card does. The colours of the 3D picture are tested pixel by pixel like the others.
+- **The home page opens with this building,** and with the six glyphs that it is made of. Before, the first screen held only words. The page is shorter too: the two papers stand side by side, and so do most of the views.
+- The reading view opens at full width, where its names can be read. In the share pictures every corner has its name in sight.
+- A card on the home page still said that the algebra has five objects. It has eight. A test compares such words with the data now.
+- In the cube of contacts with four contacts, two numbers no longer hide behind the name of the end.
+
 ## 25. The marks forget the order, and the sign does not
 - **A new object on the algebra page: [No shared mark](algebra.html#e=apart).** Contacts that share no mark do not get in each other’s way: the marks end at the same places in every order. But each swap of two neighbours costs −1. So the sets of contacts form a cube, and every square of it carries −1. Choose two orders, and see the squares between them.
 - **Two copies that cannot be kept apart.** Two literal acts stand over each signed act, so the cube has two copies. At least 1, 3 and 8 steps must lead from one copy to the other for 2, 3 and 4 contacts. Turn the bars and try.

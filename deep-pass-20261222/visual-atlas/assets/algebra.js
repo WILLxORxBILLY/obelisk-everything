@@ -706,7 +706,7 @@
       if (two) { for (let i = 0; i < S.k; i++) pill(`contact ${i + 1}`, i === 3 ? spot(0).lerp(spot(8), 0.86).toArray() : push(mid(0, i), S.k === 1 ? 1 : 1.16), { size: 12, off: i === 3 ? [46, 0] : [0, 0] }); pill('the unit: +1', act(0, upper(0, 1)).toArray(), { size: 12.5, off: [0, upper(0, 1) > 0 ? 16 : -18] }); pill(`its twin: ${MINUS}1`, act(0, -1).toArray(), { size: 12.5, off: [0, upper(0, 1) > 0 ? -18 : 16] }); }
       else {
         const names = new Map(); [[a, S.B.slice().sort()], [b, S.B]].forEach(([s, w]) => w.forEach((c, i) => names.set(s[i] + '.' + c, [s[i], c])));
-        for (const [v, c] of names.values()) pill(String(c + 1), push((v | 1 << c) === n ? spot(v).lerp(spot(n), 0.34) : mid(v, c), v & 8 || c === 3 ? 1.12 : 1.1), { size: 13 });
+        for (const [v, c] of names.values()) pill(String(c + 1), push((v | 1 << c) === n ? spot(v).lerp(spot(n), 0.34) : mid(v, c), v & 8 || c === 3 ? 1.12 : 1.1), { size: 13, off: n === 15 && (v | 1 << c) === n ? [20, -3] : [0, 0] });
         pill('start', spot(0).toArray(), { size: 12, off: [0, -17], token: 'ink-2' });
         if (r > 0) pill('A and B: +1', act(n, 1).toArray(), { off: [0, 18] }); else { pill('A: +1', act(n, 1).toArray(), { off: [0, 18] }); pill(`B: ${MINUS}1`, act(n, -1).toArray(), { off: [0, -18] }); }
       }

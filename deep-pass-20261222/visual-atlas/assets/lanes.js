@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const A = window.Atlas, D = window.ATLAS, X = D.lanes, R = A.reading, { L, N } = R, h = A.h, K = window.Kit, q = new URLSearchParams(location.search);
-  const S = { one: null, two: null, mode: q.get('panes') || (innerWidth < 900 ? '2d' : 'both'), flat: +(q.get('unroll') || 1), hover: null };
+  const S = { one: null, two: null, mode: q.get('panes') || (innerWidth < 900 ? '2d' : innerWidth < 1900 ? '3d' : 'both'), flat: +(q.get('unroll') || 1), hover: null };
   const host3 = A.$('#ring'), host2 = A.$('#stage2'), still = q.get('still') === '1';
   let T3 = null, tab = null;
   const plural = (n, w) => `${A.fmt(n)} ${w}${n === 1 ? '' : 's'}`;

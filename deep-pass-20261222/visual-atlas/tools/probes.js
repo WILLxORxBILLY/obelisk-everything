@@ -9,6 +9,14 @@ window.PROBES = {
     document.querySelector('#banner .btn').click(); atlasView.setMode('both');
     const A = Atlas, C = ATLAS.claims, L = ATLAS.claimsLayout.screen, out = { quotes: null, opens, fell, struck, ink }, st3 = atlasView.T3().stage;
     st3.settle(); st3.draw(); out.counts = atlasCounts(); /* the 3D view starts only when it is asked for, so it is counted here */
+    /* the building alone, from its four directions: the names, whether two of them touch, and how many cards show words; then the same from near */
+    atlasView.setMode('3d'); out.names = {};
+    for (const d of ['angle', 'front', 'side', 'top']) {
+      const t = atlasView.T3(); st3.resize(); t.look(d, true); st3.settle(); const n = t.named(), l = n.out, c = {}; for (const [k] of l) c[k] = (c[k] || 0) + 1;
+      out.names[d] = { count: c, least: Math.min(...l.map((v) => v[1])), touch: l.flatMap((a, i) => l.slice(0, i).filter((b) => Math.min(a[4], b[4]) - Math.max(a[2], b[2]) > 2 && Math.min(a[5], b[5]) - Math.max(a[3], b[3]) > 5).map((b) => [a[0], b[0]])), outside: l.filter((v) => v[2] < 0 || v[3] < 0 || v[4] > n.size[0] || v[5] > n.size[1]).map((v) => v[0]), words: n.words };
+    }
+    { const t = atlasView.T3(); t.look('front', true); st3.rig.go({ span: st3.h / 0.6 }, true); st3.settle(); const n = t.named(); out.names.near = { names: n.out.length, words: n.words }; t.look('angle', true); st3.settle(); }
+    atlasView.setMode('both'); st3.resize(); st3.settle();
     const marks = (c, l) => {
       const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       s.innerHTML = A.claimPlate(c, l, {}).svg;
@@ -190,8 +198,11 @@ window.PROBES = {
   },
 
   /* who read whom: does the table obey the contract, and does the page say what the exact sets say? */
-  lanes() {
+  async lanes() {
     const A = Atlas, X = ATLAS.lanes, R = A.reading, L = X.lanes, N = L.length, V = atlasView, out = {};
+    V.setMode('both');                                                                                                          // the table starts only when it is asked for, one frame later
+    for (let k = 0; k < 100 && !('cells' in atlasCounts()); k++) await new Promise((r) => setTimeout(r, 30));
+    V.T3().stage.resize(); V.T3().stage.settle(); out.counts = atlasCounts();
     const cells = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.innerHTML = A.readingTable({}).svg; const m = new Map(); s.querySelectorAll('[data-c],[data-l]').forEach((e) => { const k = e.dataset.c || e.dataset.l; m.set(k, (m.get(k) || '') + e.outerHTML); }); return m; };
     /* nothing hidden: change one fact of one cell, and exactly that cell changes */
     const base = cells(), miss = [];

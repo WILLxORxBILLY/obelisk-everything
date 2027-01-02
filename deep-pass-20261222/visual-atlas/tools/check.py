@@ -1083,6 +1083,10 @@ def page_checks(dag):
     same('home: obligations shown', c['obligations'], len(dag['obligations']))
     same('home: records counted', c['records'], sum(len(jsonl(p)) for _, p in readers()))
     same('home: every view card has both of its pictures', c['images'], 2 * c['views'])
+    same('home: the picture of the first screen, light and dark', c['hero'], 2)
+    say_, t = {4: 'Four', 5: 'Five', 8: 'Eight', 9: 'Nine', 40: 'Forty', 41: 'Forty-one'}, read(os.path.join(ATLAS, 'assets', 'atlas.js'))
+    k = {'pairs of worlds': len(dag['obligations']), 'objects, exact': len(read_js('algebra.js')['exhibits']), 'trials, each with its record': len(read_js('join.js')['cases']), 'orders, exact': 5}
+    ok('home: the counts in words on the cards are the counts of the data', all(re.search(r"count: '%s %s" % (say_.get(n, n), w), t) for w, n in k.items()), k)
     same('home: a link to every print sheet, and to nothing else', sorted(c['sheets']), sorted('plates/' + f for f in os.listdir(os.path.join(ATLAS, 'plates')) if f.endswith(('.pdf', '.svg'))))
     for v, p in P.items():
         for h in p.get('hues', []):
@@ -1114,6 +1118,11 @@ def page_checks(dag):
     same('claims: revision triangles on the plate', c['revisions2d'], len(rv))
     same('claims: revision triangles in 3D (the two beams show theirs on the plate)', c['revisions3d'], len([i for i in rv if i not in ('Q', 'Q-join')]))
     same('claims: role glyphs in 3D (the two beams carry their own)', c['glyphs3d'], len(dag['nodes']) - 2)
+    v, rounds_, cards_ = P['claims']['probe']['names'], len({n['round'] for n in read_js('claims.js')['nodes'] if n['id'] not in ('Q', 'Q-join')}), len(dag['nodes']) - 2
+    same('claims in 3D: the names that each direction shows', {d: {k: n for k, n in x['count'].items() if k != 'level'} for d, x in v.items() if d != 'near'},
+         {'angle': dict(round=rounds_, answer=1, beam=5), 'front': dict(answer=1, beam=5), 'side': dict(round=rounds_, answer=1, beam=5), 'top': dict(round=rounds_, roof=4)})
+    ok('claims in 3D: from every direction no name is under 11.9 pixels, no two touch, and all stand inside the picture', all(x['least'] >= 11.9 and not x['touch'] and not x['outside'] for d, x in v.items() if d != 'near'), {d: (round(x['least'], 1), x['touch'][:3], x['outside'][:3]) for d, x in v.items() if d != 'near'})
+    ok('claims in 3D: from far away the glyphs speak and no card shows words; from near every card does, and no word is under 7 pixels', all(x['words'][0] == 0 for d, x in v.items() if d != 'near') and v['near']['words'][0] == cards_ and v['near']['words'][1] >= 7, {d: x['words'] for d, x in v.items()})
     st = c['stats']
     ok('claims: drawing budget', st['calls'] <= 90 and st['triangles'] <= 900000, '%d draw calls (at most 90), %d triangles (at most 900,000)' % (st['calls'], st['triangles']))
     src = {r['id']: r['claim'] for _, p in readers() for r in jsonl(p)}
@@ -1695,9 +1704,9 @@ def stills_check():
         if b[12:16] == b'VP8X':
             return [int.from_bytes(b[24:27], 'little') + 1, int.from_bytes(b[27:30], 'little') + 1]
         return [int.from_bytes(b[26:28], 'little') & 0x3fff, int.from_bytes(b[28:30], 'little') & 0x3fff]  # the path-traced picture of the algebra, in the lossy form
-    ids = re.findall(r"\{ id: '(\w+)', href: '[\w.]+', big: true", read(os.path.join(ATLAS, 'assets', 'atlas.js')))
+    ids = re.findall(r"\{ id: '(\w+)', href: '[\w.]+', (?:big: true, )?title: '[^']*', text:", read(os.path.join(ATLAS, 'assets', 'atlas.js')))
     got = {'%s-%s' % (i, t): size(os.path.join(ATLAS, 'stills', '%s-%s.webp' % (i, t))) for i in ids for t in ('light', 'dark')}
-    ok('home page: every built view has a picture in light and in dark, each 1680 by 720, cut from the stage itself', len(ids) >= 5 and all(v == [1680, 720] for v in got.values()), ', '.join(ids))
+    ok('home page: every card has a picture in light and in dark, each 1680 by 720, cut from the stage itself', len(ids) == read(os.path.join(ATLAS, 'assets', 'atlas.js')).split('A.VIEWS = ')[1].split('];')[0].count("{ id: '") >= 9 and all(v == [1680, 720] for v in got.values()), ', '.join(ids))
 
 
 def shares_page(p):
@@ -1766,7 +1775,7 @@ def join_page(p):
 
 def lanes_page(p):
     X = read_js('lanes.js')
-    L, c, q = X['lanes'], p['counts'], p['probe']
+    L, c, q = X['lanes'], p['probe']['counts'], p['probe']
     same('lanes: lanes in the table, in the list and as threads', [c['lanes'], c['rows'], c['three']['threads']], [len(L)] * 3)
     same('lanes: filled cells and bare lists in the table', [c['cells'], c['lists']], [sum(k > 0 and i != j for i, l in enumerate(L) for j, k in enumerate(l['pins'][-1]['known'])), sum(v == 2 for l in L for v in l['pins'][-1]['tight'])])
     same('lanes: beads in 3D, one for each pinned commit', c['three']['beads'], sum(len(l['pins']) for l in L))
