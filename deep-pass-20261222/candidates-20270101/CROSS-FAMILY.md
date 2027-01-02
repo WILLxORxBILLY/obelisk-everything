@@ -1,6 +1,6 @@
 # Fermionic multi-entropy: GM₂ ≥ 0, and exactly when GM₂ = 0, when any party is maximally mixed
 
-Agent-written, 2027-01-01 (UTC), at Billy's request of the same day: "Then actually pursue ONE stronger cross-manuscript generalization or sharp converse whose proof uses material from at least two previously separate result families."
+Agent-written, 2027-01-01 (UTC), for a request whose text is item 10 of the coordinating lane's agent-written dispatch note (`e45d68db6:new/joint-acquisition-frontier/NEXT-TEN-RESTORED-FRONTIERS-20270101.md:41-43`, 21:12 UTC), relayed into this session as a user message (corrected after reader R60, finding R60-06): "Then actually pursue ONE stronger cross-manuscript generalization or sharp converse whose proof uses material from at least two previously separate result families."
 
 **Corrected after an independent referee's audit** (`audit-X1/X1.jsonl`: 3 high, 6 medium and 13 low findings, 11 confirmations; its scripts are in `audit-X1/mine/`). The main corrections:
 - The earlier "Theorem A" is the paper's own Schur formula, restated.
@@ -13,7 +13,7 @@ The proofs of Lemma F, Theorem G, Propositions B and D, and Theorem C all surviv
 
 **Added after the first audit, then audited** (audit X2, `audit-X2/X2.jsonl`: 2 medium and 7 low findings, 7 confirmations; scripts in `audit-X2/x2/`): Theorem H, the exact zero set on the strata where GM₂ ≥ 0 is proved, and Proposition D′, the written proof that the weak-correlation quadratic form is positive. Both proofs survived. The fixes are to how the checks are read and to the credit lines.
 
-**Added 2027-01-02: paper 03's Theorem 1 is proved** (`THEOREM-1-PROOF.md`). Every result here that was stated "given the paper's Theorem 1" now holds unconditionally, under the conventions stated there: party-grouped Jordan–Wigner order, either parity, any order of the parties, and the fermionic convention for parties whose modes are not consecutive.
+**Added 2027-01-02: paper 03's Theorem 1 is proved** (`THEOREM-1-PROOF.md`). Every result here that was stated "given the paper's Theorem 1" now holds unconditionally, under the conventions stated there: party-grouped Jordan–Wigner order, either parity, any order of the parties, and the fermionic convention for parties whose modes are not consecutive, which is paper 03's own (`main.tex:89`, `main.tex:124`). Audit X3 (`audit-X3/`) found no mathematical error in the proof and confirmed that Theorems G and H and Propositions B, D, D′ and H′ now hold unconditionally (finding X3-14); the general-W floor of Proposition H′ stays an observation.
 
 Pins use the form `commit:path:line`. `d92abba42` holds the Dec 19 paper packages; the same files are on this branch under `4-outside-problems/20261222-repo-obelisk-research-20261220/local-paper-packages-2026-12-19/`.
 
@@ -213,7 +213,7 @@ Equivalently, GM₂ ≥ 0 for every pure fermionic Gaussian state in every tripa
 
 | Item | Status | Basis |
 |---|---|---|
-| The Schur form of Z / (E_A E_B E_C) | known | paper 03, Theorem 1, second display (`main.tex:46-49`); a covariance evaluation of the same Z in arXiv 2410.08284, App. C; the number-conserving case in arXiv 2307.11009 |
+| The Schur form of Z / (E_A E_B E_C) | known | paper 03, Theorem 1, second display (`main.tex:46-49`); a covariance evaluation of the same Z in arXiv 2410.08284, App. C, and in arXiv 2612.38483, §4.1 (23 Dec 2026), which equals paper 03's determinant identically (audit X3, finding X3-12); the number-conserving case in arXiv 2307.11009 |
 | U + Uᵀ = −2S, 0 ⪯ S ⪯ YᵀY, det(I − U) ≥ 1 | new as far as checked (elementary) | ‖U‖ ≤ 1, and so S ⪯ I, is already in paper 03's Lean package (`GeneralBounds.lean:17-22`, 63-120; finding X2-02) |
 | Lemma F | new as far as checked | no prior statement found in the works read by the referee (arXiv 2410.08284, 2507.15262, 2509.00593, 2601.16258, 2607.06050, 2610.26814, 2611.34715, 2612.15680, 2612.23129); step 3's compression inequality is of the same kind as paper 03's Lean lemmas `inv_skew_contraction_psd` and `schur_block_contraction` |
 | Theorem G | new in the outside works checked | the Dec 21 Atlas's "Sharp maximally mixed subsystem bound" (B60) very likely matches paper 03's own Lean theorem `maximally_mixed_factor_bounds` (`GeneralBounds.lean:24-26`, 145-160), the case where both A and B are maximally mixed, which Theorem G widens (finding X2-09) |

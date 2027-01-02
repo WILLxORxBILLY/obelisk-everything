@@ -689,7 +689,7 @@ In this repo, master v10 (the 3.26 GB set) says 177 of 891 capture gaps are open
 
 ## Corrections
 
-**Version 114.** The manuscript candidates of Jan 1 were added in `candidates-20270101/`, at Billy's request of that day.
+**Version 114.** The manuscript candidates of Jan 1 were added in `candidates-20270101/`. The request's text is item 10 of the coordinating lane's agent-written dispatch note NEXT-TEN-RESTORED-FRONTIERS (e45d68db6, 21:12 UTC), relayed into this session as a user message (attribution corrected after reader R60).
 - *Three Dec 19 papers, checked against primary sources:* 24-cell contextuality, fermionic multi-entropy and quadratic Bell rigidity. Each is largely superseded or known; the new parts are listed in `candidates-20270101/REGISTER-UPDATE.md`, with the Dec 20, Dec 21 Portfolio and Dec 21 Atlas verdicts.
 - *One new result on fermionic Gaussian multi-entropy:* GM₂ ≥ 0, and GM₂ = 0 exactly for states built from blocks of at most two parties, whenever some party's marginal is maximally mixed (Lemma F; Theorems G and H). It was corrected after the independent audit X1 (`candidates-20270101/audit-X1/`). The general case stays open (Conjecture E).
 - *Unchanged:* the chain and verdict of this write-up.

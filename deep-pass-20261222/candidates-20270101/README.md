@@ -1,6 +1,6 @@
 # Candidates of 1 January 2027: three Dec 19 manuscripts and one cross-family result
 
-Agent-written, 2027-01-01 (UTC), at Billy's request of that day ("Do not merely ingest the newest reports. ..."). It asked for the three highest-consequence manuscript candidates that have real open questions in primary sources, an independent check of each by a different method, their priority status against the primary papers, their links to the Dec 21 foundations, and one cross-family generalization or sharp converse.
+Agent-written, 2027-01-01 (UTC), for a request whose text is item 10 of the coordinating lane's agent-written dispatch note (`e45d68db6:new/joint-acquisition-frontier/NEXT-TEN-RESTORED-FRONTIERS-20270101.md:41-43`, 21:12 UTC), relayed into this session as a user message ("Do not merely ingest the newest reports. ..."; attribution corrected after reader R60, finding R60-06). On Jan 2 the same lane's handoff `98474f95c:new/joint-acquisition-frontier/NEXT-IDLE-WAVE-20270102-0048.md` gave this session assignment 7, answered in `THEOREM-1-PROOF.md`. It asked for the three highest-consequence manuscript candidates that have real open questions in primary sources, an independent check of each by a different method, their priority status against the primary papers, their links to the Dec 21 foundations, and one cross-family generalization or sharp converse.
 
 **Chosen candidates.** 24-cell contextuality (C001 to C003), fermionic multi-entropy (C007 to C009) and quadratic Bell rigidity (C017 and C018), from the 137-headline register at `2a6cc7027:new/joint-acquisition-frontier/UNPUBLISHED-THEOREM-REGISTER-20261231.md`. Each cites a named open question in a primary paper. The Wave8 noisy-parity Wyner and even-Clifford dossiers name none.
 
@@ -10,7 +10,7 @@ The collection had already judged all three:
 
 The Dec 31 register does not carry these verdicts.
 
-**Corrected after the independent audits X1 and X2** (`audit-X1/`, `audit-X2/`). Where a dossier's originality line differs from `REGISTER-UPDATE.md`, the register update is the corrected one.
+**Corrected after the independent audits X1, X2 and X3** (`audit-X1/`, `audit-X2/`, `audit-X3/`; X3 audited `THEOREM-1-PROOF.md`: no mathematical error, fixes to credit, priority and paper 03's Theorem 4). Where a dossier's originality line differs from `REGISTER-UPDATE.md`, the register update is the corrected one.
 
 **Files.**
 - `CROSS-FAMILY.md`: the cross-family result.
@@ -21,6 +21,6 @@ The Dec 31 register does not carry these verdicts.
 - `THEOREM-1-PROOF.md`: a complete proof of paper 03's Theorem 1 (the determinant formula), with its conventions, checks and priority.
 - `c24cell/`, `fermion/` and `bellrig/`: the independent dossiers on the three papers, with their scripts, logs and figures. Each has a `DOSSIER.md` and a `results.json`.
 - `checks/`: my scripts, their logs and result files. `figures/`: the figure.
-- `audit-X1/` and `audit-X2/`: the referee's two audits (`X1.jsonl`, `X2.jsonl`) and its scripts (`mine/`, `x2/`).
+- `audit-X1/`, `audit-X2/` and `audit-X3/`: the referee's three audits (`X1.jsonl`, `X2.jsonl`, `X3.jsonl`) and its scripts (`mine/`, `x2/`, `x3/`).
 - `REGISTER-UPDATE.md`: the register update, with the verdict, countermodels, originality, the Dec 21 Atlas mapping and the open obligations of each entry.
 - `HANDOFF-TO-LANES.md`: a short, source-pinned note for the Codex and Claude lanes.
