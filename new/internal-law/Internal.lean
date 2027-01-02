@@ -95,4 +95,20 @@ theorem two (p q r : Phase) (hp : p ≠ a) (hq : q ≠ b) (hr : r ≠ c)
 #print axioms recover
 #print axioms repeated
 #print axioms two
+theorem noSpread {S D : Type} (R : S → D) (F : S → S)
+    (h : ∀ x y, R x = R y → R (F x) = R (F y))
+    (m : Nat) (ret : ∀ x, Nat.repeat F m (F x) = x) (x y : S) :
+    R (F x) = R (F y) ↔ R x = R y := by
+  constructor
+  · intro eq
+    have e := repeated R F h m _ _ eq
+    simpa only [ret] using e
+  · exact h x y
+
+theorem reveal {S D : Type} (R : S → D) (F : S → S)
+    (h : ∀ x y, R x = R y → R (F x) = R (F y))
+    (x y : S) (n : Nat) (diff : R (Nat.repeat F n x) ≠ R (Nat.repeat F n y)) :
+    R x ≠ R y := fun e => diff (repeated R F h n x y e)
+#print axioms noSpread
+#print axioms reveal
 end Internal

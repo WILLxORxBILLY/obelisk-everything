@@ -34,7 +34,7 @@ def fold(mask,n):
     x=axes[0]
     for a in axes[1:]:x=f'other({x},{a})'
     return x
-def schedule(X,sign,names):
+def schedule(X,sign,names,groups=None):
     # X may hold eight-bit grades OR native wire names. No test of their values selects a step.
     def wire(op,a,b):
         if names is None:return a^b if op=='other' else b^(B(a,b)*a)
@@ -62,6 +62,7 @@ def schedule(X,sign,names):
         W[3].append(pq)
         W[4].append(total([a,p,q,pq]))
     p,q,r=[total(W[d])for d in (2,3,4)]
+    if groups is not None:groups.extend([p,q,r])
     Y=[]
     for j in n:
         def inc(u,v):
@@ -81,14 +82,14 @@ def check(chart):
     Y=[grades[i]for i in part]
     for i,v in enumerate(Y):L.append(f'g{i} = {v}')
     raw=tuple('g'+str(i)for i in range(6))
-    data={};prices=[];words={}
+    data={};prices=[];words={};groups=[]
     def read(key,values,bits):
         L.append('read '+key+' = '+array(values));data[key]=bits
     for label,sign in [('up',1),('down',-1)]:
         wires=raw;real=X;answers=[];checks=[];phases=[]
         for stepNo in range(6):
             old=len(L)
-            wires=schedule(wires,sign,L)
+            wires=schedule(wires,sign,L,groups if stepNo==0 and sign==1 else None)
             costs=Counter(s.split(' = ')[1].split('(')[0]for s in L[old:])
             prices.append(tuple(sorted(costs.items())))
             nxt=turn(real,*step(gram(real),sign))
@@ -146,6 +147,25 @@ def check(chart):
                 bits.extend(B(p,Y[j])for p in E)
     read('linearUpdate',V,bits)
     L.append('prove force('+array([0]*len(V))+',0,other(linearUpdate,'+array(bits)+'),0)')
+    # Add global shape to a passive local part by two masked grades.
+    def P(a,b):return add(op('turn',a,b),b)
+    def G(a,b,z):
+        u=P(a,b);v=P(add(b,z),u)
+        return add(P(add(z,v),u),v)
+    p,q,r=groups;la=G(q,p,raw[1]);ra=G(q,r,raw[1])
+    # Gate the already computed degree sums onto the chosen passive grade.
+    # From this point the update touches only the two marks. Both laws start at A.
+    bits=[];V=[]
+    for d in (1,-1):
+        Y=X;l,r=la,ra
+        for t in range(6):
+            l,r=(add(l,r),l)if d==1 else (r,add(l,r))
+            Y=turn(Y,*step(gram(Y),d))
+            assert Y[1]==X[1]
+            V.extend([f'compare(g2,{l})',f'compare(g2,{r})'])
+            bits.extend(policy(gram(Y),d)[1])
+    read('mark',V,bits)
+    L.append('prove force('+array([0]*len(V))+',0,other(mark,'+array(bits)+'),0)')
     # Given both continuations the initial full grade list is literally identical. An edge bit splits them.
     i,j=next((i,j)for i,j in combinations(range(6),2) if B(*(schedule(X,1,None)[k]for k in (i,j)))!=B(*(schedule(X,-1,None)[k]for k in (i,j))))
     read('prior',['compare(g0,g2)']*2,[1,1])

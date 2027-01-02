@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk · The present is enough for which law?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:28px 3vw;max-width:1440px;background:#f4f4ed;color:#163445;font:16px/1.45 system-ui,sans-serif}
+h1{font: bold clamp(27px,4vw,49px)/1.1 Georgia,serif;margin:12px 0}p{max-width:940px;margin:10px 0 18px}
+header{color:#006963;font-weight:700;font-size:13px;letter-spacing:.13em}button,select,label{font:inherit}nav,section{display:flex;flex-wrap:wrap;align-items:center;gap:9px}button,select{padding:7px 13px;border:1px solid #95a8a6;border-radius:5px;color:#123344;background:white;cursor:pointer}
+button:hover{border-color:#007166}button[aria-pressed=true]{background:#163445;color:white}section{margin:13px 0}button:focus-visible,select:focus-visible{outline:3px solid #c95620;outline-offset:2px}
+#screen{overflow:auto;border:1px solid #adbfbb;background:white;border-radius:8px}svg{min-width:870px;width:100%;display:block}#note{padding-left:14px;border-left:3px solid #158174}summary{cursor:pointer;font-weight:650}#save{margin-left:auto}small{display:block;color:#435e65;margin-top:14px}#now{font-variant-numeric:tabular-nums;font-weight:bold;padding:0 6px}
+</style>
+<header>OBELISK &nbsp; / &nbsp; COMPARISON DYNAMICS &nbsp; + &nbsp; INTERNAL LAW</header>
+<h1>What does a present expression carry?</h1>
+<p>Keep six grades fixed. Compare two rules, then follow one part using only its own predictive state. Each step is an application of a rule. No clock or additional input enters the calculation.</p>
+<nav aria-label="Figures"><button>01 &nbsp;Two laws</button><button>02 &nbsp;Local memory</button><button>03 &nbsp;Storage limits</button><button id="save">Export SVG</button></nav>
+<section id="tools">
+<label>Start <select id="bank"><option>E</option><option>U</option></select></label>
+<label>Rule <select id="law"><option value="1">Forward</option><option value="-1">Inverse</option></select></label>
+<button id="back">Undo</button><span id="now" aria-live="polite"></span><button id="next">Apply</button><button id="start">Reset</button>
+<label id="pick">Part <select id="slot"></select></label>
+<label id="names"><input type="checkbox" id="grade"> Show grade values</label></section>
+<div id="screen" tabindex="0"></div><p id="note"></p>
+<details><summary>What is fixed in these tests?</summary><p>The initial E and U rosters each prepare a specific ordered list of six independent grades. Numbers identify parts for tracking only. Relabelling them commutes with either rule. Each edge is a positive comparison. A directed hit adds the source grade to the target over the binary field. The live circuits derive their marks using only the current six grades.</p>
+<p>The second figure calculates local updates using the three current registers. The third counts all independent realizations under full comparison symmetry. A fixed bank lets us report raw grades. A grade mask is an eight-bit vector written in decimal. The coordinates, role names and diagnostic comparisons are never inputs to the step circuit.</p></details>
+<small>Replayed native algebra · Observer labels only · All data embedded · On small screens, scroll each plate horizontally.</small>
+<script>
+const data=DATA_HERE;
+const $=id=>document.getElementById(id);
+const ink='#123447',teal='#006f66',orange='#a44621',grey='#486470',green='#deefe8',peach='#fbe7da',paper='#fffefa',white='#ffffff',line='#c8d6d3';
+let view=0,idx=0,out='';
+function rect(x,y,w,h,fill,r=0){out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"/>'}
+function text(x,y,value,size=18,color=ink,weight=400,anchor='start',font='DejaVu Sans'){out+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+color+'" text-anchor="'+anchor+'" font-weight="'+weight+'" font-family="'+font+'">'+value+'</text>'}
+function center(x,y,v,s=18,c=ink,w=400){text(x,y,v,s,c,w,'middle')}
+function rule(x,y,a,b,c=line,w=1){out+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function circle(x,y,r,c,s){out+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="2"/>'}
+function title(n,t,sub,info){
+ rect(0,0,1200,638,paper);text(33,36,'OBELISK    /    0'+n+'     +     INTERNAL LAW',15,teal,700);
+ text(1166,36,info,15,grey,600,'end');text(31,84,t,34,ink,700,'start','DejaVu Serif');text(34,119,sub,18,grey);rule(34,140,1166,140)
+}
+const pos=[[-76,-19],[57,56],[38,-75],[141,13],[-141,-88],[-130,99]];
+function graph(x,y,a,prev,accent,ar){
+ let p=pos.map(([i,j])=>[x+i,y+j]);
+ for(let i=0;i<6;i++)for(let j=0;j<i;j++)if(a.M[i]>>j&1){
+ let changed=prev&&!(prev.M[i]>>j&1);
+ rule(...p[i],...p[j],changed?accent:'#7f979f',changed?6:3)}
+ p.forEach(([u,v],i)=>{let hot=ar&&ar.includes(i);
+ circle(u,v,19,hot?accent:white,hot?accent:ink);center(u,v+6,$('grade').checked?a.X[i]:i,16,hot?white:ink,700)})
+}
+const sum=(x,y)=>x^y, wrap=i=>(i+60)%6;
+function draw(){
+ const b=$('bank').value,d=+$('law').value,j=+$('slot').value;
+ const P=t=>data.paths[b]['1'][wrap(t)],F=(t,s)=>data.paths[b][s][wrap(s*t)];
+ const a=P(idx),[i,k]=F(idx,d).action;
+ const say=b+'    /    CUT '+idx+'    /    '+(d===1?'FORWARD':'INVERSE');
+ $('now').textContent='Cut '+idx+' / 6';$('tools').style.display=view===2?'none':'flex';
+ $('names').style.display=view===0?'block':'none';$('pick').style.display=view===1?'block':'none';
+ out='';
+ if(view===0){
+ title(1,'The same grades admit two visible futures','Each line records a positive comparison. New lines are emphasized. Both active parts are filled.',say);
+ for(const [l,s,c,bg,h]of [[210,0,ink,'#eef2f2','PRESENT'],[601,1,teal,green,'FORWARD'],[991,-1,orange,peach,'INVERSE']]){
+ const z=P(idx+s),act=F(idx,s||1).action;
+ rect(l-180,162,360,353,bg,10);center(l,196,h,16,c,700);
+ graph(l,335,z,s?a:null,c,s?act:null);
+ center(l,494,z.count+' positive pairs',23,c,700);
+ center(l,553,s?'Part '+act[0]+' acts on '+act[1]:'Current six grades',18,ink,600);
+ center(l,585,z.X.join('   /   '),17,grey);
+ if(s===d)rect(l-120,603,240,4,c)
+ }
+ $('note').textContent='The underline marks the selected law. Switching rules keeps the current six grades fixed. Applying one rule three times restores the shape and swaps the two active grades. Six applications restore every grade.';
+ }else if(view===1){
+ title(2,'One part can compute its entire future','The role and partner are derived from the current six grades. After initialization the predictor runs alone.',say);
+ const active=j===k||j===i;
+ let triple=[a.X[j],j===k?a.X[i]:0,j===i?a.X[k]:0];
+ text(35,178,'PART '+j+'     /     '+(j===k?'RECEIVING':j===i?'ACTING':'INACTIVE'),17,teal,700);
+ for(let m=0;m<3;m++){
+ let x=38+194*m;rect(x,201,175,99,m===0?green:'#e8eef1',8);
+ center(x+87,231,['Grade  x','Change  u','Partner  v'][m],17,grey,600);center(x+87,280,triple[m],35,ink,700)}
+ text(672,189,'ONE TURN PER UPDATE',15,orange,700);
+ text(671,229,'x′  =  x + u',24,ink,600);text(671,265,'u′  =  turn(x + v, x) + x',24,ink,600);text(671,301,'v′  =  u',24,ink,600);
+ rule(34,330,1166,330);text(36,381,'Applications',17,grey,600);text(36,436,'Full expression',18,ink,700);text(36,494,'Local predictor',18,teal,700);
+ for(let m=0;m<=6;m++){
+ let x=287+135*m,w=P(idx+d*m).X[j], [a1,u,v]=triple;
+ if(w!==a1)throw Error('local projection');
+ center(x,381,m,17,grey,600);center(x,436,w,24,ink,700);rect(x-51,457,102,52,green,7);center(x,492,a1,24,teal,700);
+ const z=a1^v,bit=data.bank.reduce((r,t,l)=>r^((z>>l&1)*((t&a1).toString(2).split('1').length-1)),0)&1;
+ triple=[a1^u,bit*z,u]
+ }
+ text(37,563,'A grade alone leaves 257 streams possible. The first three outputs separate all of them.',20,ink,600);
+ text(37,600,'Each column compares the global trajectory with a local computation that has no further inputs.',17,grey);
+ $('note').textContent='Choose another part or switch laws. A zero in both auxiliary slots means this part stays still. A nonzero second slot gives the change to make now. A nonzero third slot prepares the following change.';
+ }else{
+ title(3,'Why two native grades fall short','A raw encoding needs 16 bits. A comparison-equivariant encoding must also respect how each state transforms.','RANK 8    /    ALL REALIZATIONS');
+ const pairs=data.factor.pairs,h=pairs.positive;
+ const bar=(y,cap,n,c)=>{text(36,y+5,cap,17,ink,600);rect(313,y-14,666,21,'#edf1ef',3);rect(313,y-14,666*n/h,21,c,3);text(1156,y+5,n.toLocaleString('en-US'),18,c,700,'end')};
+ text(36,178,'TWO DISJOINT FAMILIES REQUIRED',15,teal,700);
+ bar(211,'Acting next',h,teal);bar(250,'Receiving next',h,teal);
+ text(35,301,'AVAILABLE ORBITS OF TWO GRADES',15,orange,700);
+ bar(336,'Positive pair',h,orange);bar(375,'Independent silent pair',pairs.orthogonal,grey);
+ bar(414,'Each dependent orbit',255,grey);bar(453,'Zero pair',1,grey);
+ rule(35,483,1166,483);
+ for(const [x,big,caption] of [[193,'65,535','Distinct future streams'],[600,'3 grades','One turn per update'],[1007,'5 grades','Addition-only update']]){
+ center(x,543,big,31,ink,700);center(x,583,caption,18,grey)}
+ $('note').textContent='Each active family requires an orbit of at least 32,640 codes. Only one orbit of two grades is that large. Three dependent orbits each have size 255. The 255 constant streams bring the total to 65,535. The addition-only bound requires the output to be a grade coordinate.';
+ }
+ $('screen').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 638" width="1200" height="638" style="max-width:none;height:auto" role="img" aria-label="'+['Two possible futures','Local predictor and global grades','Symmetry orbit sizes'][view]+'">'+out+'</svg>';
+}
+const tabs=Array.from(document.querySelectorAll('nav button')).slice(0,3);
+function choose(k){view=k;tabs.forEach((e,i)=>e.setAttribute('aria-pressed',i===k));draw()}
+tabs.forEach((e,i)=>e.onclick=()=>choose(i));
+for(let i=0;i<6;i++)$('slot').add(new Option(i,i));
+for(const k of ['bank','law','grade','slot'])$(k).onchange=draw;
+$('next').onclick=()=>{idx=wrap(idx+(+$('law').value));draw()};
+$('back').onclick=()=>{idx=wrap(idx-(+$('law').value));draw()};
+$('start').onclick=()=>{idx=0;draw()};
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('screen').innerHTML],{type:'image/svg+xml'}));a.download='Obelisk-'+(view+1)+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)};
+choose(0)
+</script></html>
