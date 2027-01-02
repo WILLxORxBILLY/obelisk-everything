@@ -11,4 +11,5 @@ import Obelisk.Ring
 import Obelisk.Gaussian
 import Obelisk.GaussianLow
 import Obelisk.GaussianSharp
+import Obelisk.GaussianAbove
 import Obelisk.GaussianTop

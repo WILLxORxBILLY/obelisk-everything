@@ -200,6 +200,32 @@ svg .faint { fill: var(--ink-3); }
   .drawer.open { position: absolute; inset: 0 0 0 auto; z-index: 20; }
   .head h1 { font-size: 17px; }
 }
+.bar .btn .sign { display: none; }
+/* a phone: the page scrolls as a whole, the picture keeps a height of its own, and the signs of the buttons stand without their words */
+@media (max-width: 760px) {
+  .bar { padding: 0 6px 0 12px; gap: 2px; }
+  .bar .brand { margin-right: 2px; }
+  .bar .btn .long, .bar .btn .sign ~ kbd { display: none; }
+  .bar .btn .sign { display: flex; }
+  .bar .btn kbd { margin: 0; border: 0; background: none; font-size: 15px; }
+  .seg { flex-wrap: wrap; max-width: 100%; }
+  .seg button { flex: 1 0 auto; white-space: nowrap; }
+  .tools, .head .t { min-width: 0; max-width: 100%; }
+  .tools select { max-width: 100%; }
+  .head .t { flex-basis: 100%; }
+  html body .view { height: auto; min-height: calc(100vh - var(--bar)); grid-template-columns: minmax(0, 1fr); }
+  html body .main:has(> .work) { display: block; }
+  html body .main:has(> .pane) { height: max(420px, 78vh); }
+  html body .work, html body .work.split { display: block; overflow: visible; }
+  html body .work .pane.stage, html body .work.split .pane.stage { height: max(330px, 54vh); }
+  html body .work .console, html body .work.split .console { max-height: none; overflow: visible; grid-template-columns: minmax(0, 1fr); }
+  .pane .hint { display: none; }
+  .key, .key > *, .keygrid { min-width: 0; max-width: 100%; grid-template-columns: minmax(0, 1fr); }
+  .key li { grid-template-columns: 46px minmax(0, 1fr); }
+  .key li > *, .key p { min-width: 0; overflow-wrap: anywhere; }
+  .key svg { max-width: 100%; height: auto; }
+  table.src-t { display: block; overflow-x: auto; max-width: 100%; }
+}
 @media print {
   .bar, .tools, .hud, .hint { display: none !important; }
   .view { height: auto; }

@@ -116,6 +116,10 @@ FAULTS = [
     ('two quotes of the landscape change places', edit('islands.js', lambda o: o['cells'].__setitem__(slice(None), (lambda c, a, b: [*c[:a], c[b], *c[a + 1:b], c[a], *c[b + 1:]])(o['cells'], *sorted([next(k for k in range(3, len(o['cells']), 4) if o['cells'][k] == 7), next(k for k in range(3, len(o['cells']), 4) if o['cells'][k] == 2500)])))), 'the height of a column is the likeness'),
     ('the ground between two groups is raised', edit('islands.js', lambda o: [o['cells'].__setitem__(k - 1, 6000) for k in [k for k in range(3, len(o['cells']), 4) if o['cells'][k] < 0][:4000]]), 'at each of 89 levels the land falls into the same groups'),
     ('one lane is said to have had another one that it never read', edit('islands.js', lambda o: o['past'].__setitem__(0, '2' * len(o['past'][0]))), 'who had whom agrees with the order of reading'),
+    ('one word in an old passage is changed', edit('corrections.js', lambda o: o['words'].__setitem__(3, o['words'][3] + ' never')), 'every edition of every document is exactly what crosses its layer'),
+    ('a passage seems to live one edition longer', edit('corrections.js', lambda o: next(l for D in o['docs'] for l in D['lines'] if l[1] < len(D['editions']) - 1).__setitem__(1, next(l for D in o['docs'] for l in D['lines'] if l[1] < len(D['editions']) - 1)[1] + 1)), 'every edition of every document is exactly what crosses its layer'),
+    ('a serious finding is shown as a small one', edit('corrections.js', lambda o: next(f for f in o['findings'] if f['grade'] == 'high').update(grade='low')), 'findings by audit and grade'),
+    ('a finding that no text names is shown as named', edit('corrections.js', lambda o: next(f for f in o['findings'] if not f['cites']).update(cites=[[0, 0]])), 'a finding counts as named exactly if a passage holds its number'),
     ('a probability in a Bell table is changed', edit('papers.js', lambda o: o['bell']['laws']['same']['values'].__setitem__(3, [1, 9])), 'come out the same again, in exact fractions'),
     ('a claim vanishes from the print plate', text('plates/claims.svg', 'data-n="R5-any"', 'data-x="R5-any"'), 'claims.svg: claims drawn'),
 ]

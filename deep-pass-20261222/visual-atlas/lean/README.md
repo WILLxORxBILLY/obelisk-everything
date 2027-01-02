@@ -29,6 +29,8 @@ The second paper, [GAUSSIAN.md](../GAUSSIAN.md). The two main bounds are proved 
 | Theorem 2 (b) | `gaussian_sign_zero`, `gaussian_sign_pure` | `GaussianLow.lean` |
 | Theorem 2 (c): 16 is the best number, by another family of states | `gaussian_sharp_best` | `GaussianSharp.lean` |
 | $GM_2\ge0$ alone, by the short proof | `gaussian_sign` | `GaussianLow.lean` |
+| Theorem 2 (d), formula (6a), for the blocks on A and B, and for the covariance of the whole state | `gaussian_above`, `gaussian_above_pure` | `GaussianAbove.lean` |
+| The inequality of Wielandt, and that of Fischer from above, in the proof of (6a) | `wielandt`, `fischer_above` | `GaussianAbove.lean` |
 | Theorem 3 (a), and its complex form | `gaussian_top`, `sector_top` | `GaussianTop.lean` |
 | Proposition 4, the ratio in (12), from the first formula of Theorem 1 | `ratio_formula` | `Gaussian.lean` |
 | Proposition 4, the inequality in (12), and (13) | `sym_dominates`, `det_of_dominated` | `Gaussian.lean` |
@@ -37,7 +39,7 @@ The second paper, [GAUSSIAN.md](../GAUSSIAN.md). The two main bounds are proved 
 | Theorem 5 (a), for the polynomials | `tetrahedron_low`, `tetrahedron_zero`, `tetrahedron_high`, `tetrahedron_top` | `Gaussian.lean` |
 | Theorem 6 (d), for one common eigenvector | `gap_identity`, `gap_bounds` | `Gaussian.lean` |
 
-Not in Lean: fermionic states, Theorem 1, Theorem 3 (b), Theorem 5 (b), Theorem 6 (a) to (c), and Theorem 7. So the step from a state to the determinants is a proof on paper.
+Not in Lean: fermionic states, Theorem 1, the last step of Theorem 2 (d), which is the mean over the three parties, Theorem 3 (b), Proposition 4 (b), Theorem 5 (b), Theorem 6 (a) to (c), Theorem 7, and Theorem 8. So the step from a state to the determinants is a proof on paper.
 
 ## How the words are written in Lean
 - A comparison is the structure `Comparison V`: a map `V → V → ZMod 2` that is additive in the first argument, symmetric and zero on the diagonal, on an abelian group in which every element is its own opposite.

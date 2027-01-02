@@ -133,6 +133,13 @@ try {
       o.overflow = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       o.unnamed = await p.evaluate(() => [...document.querySelectorAll('button,a[href],input,select,canvas,img')].filter((e) => !(e.getAttribute('aria-label') || e.getAttribute('title') || (e.textContent || '').trim() || e.getAttribute('alt') != null || (e.labels && e.labels.length))).length);
       await ctx.close();
+      /* the same page on a phone: how much wider than the screen, names of buttons that are cut, the height of the 3D picture, and the current tab in the bar */
+      const small = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, reducedMotion: 'reduce', hasTouch: true, offline: true }), m = await open(small, v.page, log); await m.waitForTimeout(250);
+      o.phone = await m.evaluate(() => {
+        const seen = (e) => e.getClientRects().length > 0, nav = document.querySelector('.bar nav'), tab = nav && nav.querySelector('[aria-current]'), a = nav && nav.getBoundingClientRect(), c = tab && tab.getBoundingClientRect();
+        return { wide: document.documentElement.scrollWidth - innerWidth, cut: [...document.querySelectorAll('.seg button, .btn')].filter((e) => seen(e) && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1)).map((e) => e.textContent.slice(0, 24)), stage: [...document.querySelectorAll('.pane.stage')].filter(seen).map((e) => Math.round(e.getBoundingClientRect().height)), tab: !tab || (c.left >= a.left - 1 && c.right <= a.right + 1) };
+      });
+      await small.close();
     }));
     fs.writeFileSync(out, JSON.stringify(res, null, 1));
     console.log('probed', Object.keys(res).join(', '));

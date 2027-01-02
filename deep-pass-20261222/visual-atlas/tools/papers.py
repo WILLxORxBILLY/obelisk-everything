@@ -123,7 +123,7 @@ def main():
     ladder = [{**l, 'quote': [l['quote'][0], find(*l['quote']), l['quote'][1]]} for l in N['ladder']]
     pin = lambda q: [q[0], find(*q), q[1]]
     B = bell()
-    write_js('papers.js', 'papers', dict(holds=N['holds'], known=N['known'], papers=N['papers'], claims=claims, ladder=ladder, lower=pin(N['lower']), critical=pin(N['critical']), cell=cell(), gauss=gauss(), bell=B, folder=os.path.relpath(CAND, REPO) if 'REPO' in globals() else 'deep-pass-20261222/candidates-20270101'),
+    write_js('papers.js', 'papers', dict(holds=N['holds'], known=N['known'], papers=N['papers'], claims=claims, ladder=ladder, lower=pin(N['lower']), critical=pin(N['critical']), cell=cell(), gauss=gauss(), ring=gs.critical(), bell=B, folder=os.path.relpath(CAND, REPO) if 'REPO' in globals() else 'deep-pass-20261222/candidates-20270101'),
              'The three Dec 19 papers and the new result: exact numbers from tools/papers.py, and each verdict with the words of the deep pass and their line.')
     print('papers: %d claims with %d quotes; 24 states as the middles of 24 edges; %d rules for two equal copies, %d for the copies that the paper defines' % (len(claims), sum(len(c['quotes']) for c in claims), len(B['laws']['same']['rules']), len(B['laws']['conjugate']['rules'])))
 

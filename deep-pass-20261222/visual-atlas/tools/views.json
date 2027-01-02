@@ -58,6 +58,10 @@
    {
     "name": "figure-2",
     "page": "plate.html?p=figure-2"
+   },
+   {
+    "name": "figure-3",
+    "page": "plate.html?p=figure-3"
    }
   ],
   "probe": "PROBES.results()",
@@ -381,6 +385,55 @@
   ],
   "edges": 0.03,
   "edges_why": "More than a thousand small coloured columns stand side by side. A pixel on the edge between two of them mixes both hues."
+ },
+ {
+  "id": "corrections",
+  "page": "corrections.html",
+  "stills": [
+   {
+    "w": 1680,
+    "h": 720,
+    "query": "doc=STATE",
+    "out": 1680
+   }
+  ],
+  "plates": [
+   {
+    "name": "corrections",
+    "page": "plate.html?p=corrections"
+   }
+  ],
+  "probe": "PROBES.corrections()",
+  "hues": [
+   "atlasView.choose(null,true)",
+   "atlasView.choose(atlasView.S.doc.lines.filter((l)=>l.v.length>4)[0],true)"
+  ],
+  "keys": [
+   {
+    "focus": "#lev"
+   },
+   {
+    "press": "Home",
+    "wait": 200,
+    "name": "the slider goes back to the first edition",
+    "read": "document.querySelector('#lt').textContent.slice(0, 20)"
+   },
+   {
+    "press": "End",
+    "wait": 200,
+    "name": "and to the newest one",
+    "read": "document.querySelector('#lt').textContent.slice(0, 20)"
+   },
+   {
+    "focus": "#often button"
+   },
+   {
+    "press": "Enter",
+    "wait": 400,
+    "name": "Enter on a passage shows its old and its new words",
+    "read": "document.querySelectorAll('#console .ver').length + ' editions, ' + document.querySelectorAll('#console del').length + ' parts that went'"
+   }
+  ]
  },
  {
   "id": "algebra",

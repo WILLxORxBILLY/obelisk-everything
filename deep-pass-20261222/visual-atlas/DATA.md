@@ -46,8 +46,8 @@ The claim graph of the joint audit, with its records, its history and the audits
 | `releases` | list, 15 entries | The releases of other lanes that the audit took in |
 | `replies` | list, 95 entries | The replies of other lanes, each with its quote |
 | `history` | map, 4 entries | Every committed edition of dag.json, and what changed from one to the next |
-| `records` | map, 292 entries | The reader records that claims cite, in full |
-| `findings` | map, 6 entries | The audit findings that touch a claim |
+| `records` | map, 294 entries | The reader records that claims cite, in full |
+| `findings` | map, 11 entries | The audit findings that touch a claim |
 | `unresolved` | list, 0 entries | Sources of dag.json that no record answers to. It must be empty |
 
 ## `data/claims-layout.js`
@@ -112,8 +112,8 @@ Who read whom, before writing.
 | Field | Shape | Meaning |
 |---|---|---|
 | `lanes` | list, 48 entries | Each lane: branch, writer, number of commits, its pinned commits, its place in the order of reading |
-| `of` | list, 3,463 entries | For each commit, its lane |
-| `ranks` | list, 3,463 entries | For each commit, the most hand-overs from lane to lane before it |
+| `of` | list, 3,466 entries | For each commit, its lane |
+| `ranks` | list, 3,466 entries | For each commit, the most hand-overs from lane to lane before it |
 | `pairs` | list, 983 entries | For each two pinned lanes, what the later had of the earlier, and by which place |
 | `via` | list, 671 entries | For each pair, the chain of hand-overs that shows it |
 | `agree` | list, 28 entries | For each relation of the kind "agrees": which side had the other before it wrote |
@@ -190,6 +190,23 @@ How alike the quotes of all reader records are, the groups that follow at each l
 | `before` | list, 174 entries | For each source commit, the number of commits in its past. So a commit has a larger number than each one that it had |
 | `past` | list, 174 entries | For each source commit one row with one digit for each other one. 2: it had that commit in its past, through git or because it read it. 1: both have earlier text in common. 0: nothing in common |
 | `curve` | list, 89 entries | For each level in hundredths: the number of groups, the number of quotes in them, the number of groups with quotes from two or more lanes (Drive notes and collected files count as no lane), and the size of the largest |
+
+## `data/corrections.js`
+
+Every document of the deep pass through all its editions, passage by passage, and every finding of every audit.
+
+- **Made by:** `tools/corrections.py`
+- **From:** the git history of the deep pass, and the `*.jsonl` files of its audits
+- **On a page:** `window.ATLAS.corrections`
+
+| Field | Shape | Meaning |
+|---|---|---|
+| `head` | text | The commit of the deep pass up to which the history was read |
+| `commits` | list, 71 entries | The commits that changed a document: the first twelve digits, and the title |
+| `docs` | list, 37 entries | The documents with at least one change. `editions`: the commits that changed the document, as places in `commits`. `lines`: one line for each passage in the order of the text: its first and last edition, and its versions as pairs of an edition and a place in `words` |
+| `words` | list, 6,054 entries | Every different passage, word for word as it stood in git |
+| `audits` | list, 49 entries | The names of the audits, in the order in which their files were committed |
+| `findings` | list, 1,297 entries | Every finding: id, audit, grade, file, what the text said, what was wrong, what to do, the line of the file that holds it, and the passages that named it in some edition, as pairs of a document and a line |
 
 ## `data/algebra.js`
 
@@ -294,6 +311,7 @@ Three manuscripts of December, each claim with two verdicts, and the exact numbe
 | `critical` | list, 3 entries | The quote that the list of critical points is complete |
 | `cell` | map, 6 entries | The 24 states, the eight hidden states and the 24 edges, as integers |
 | `gauss` | map, 3 entries | The top value and the special points of the tetrahedron |
+| `ring` | list, 7 entries | The critical Majorana ring in three equal parts: modes in one part, the sum of the three squares, and GM2 |
 | `bell` | map, 3 entries | The two Bell tables, as fractions, and the rules that hold |
 | `folder` | text | Where the sources are |
 
@@ -307,11 +325,11 @@ GAUSSIAN.md as data.
 
 | Field | Shape | Meaning |
 |---|---|---|
-| `doc` | list, 10 entries | The text, by section and statement |
-| `tested` | map, 7 entries | For each statement, what its exact test covered |
+| `doc` | list, 11 entries | The text, by section and statement |
+| `tested` | map, 8 entries | For each statement, what its exact test covered |
 | `claim` | map, 0 entries | Empty: no statement is tied to the claim graph |
 | `lean` | map, 5 entries | For each statement, the Lean theorems behind it and what they do not cover |
-| `refs` | map, 15 entries | The works cited |
+| `refs` | map, 17 entries | The works cited |
 | `chart` | list, 81 entries | The expansion behind the upper bound of Theorem 4: exponents and coefficient |
 | `picture` | map, 6 entries | The state of Figure 1 in exact fractions: the eigenvalues and their weights, the three means, the number q, the two quotients that q does not exceed, and the two means of squares |
 
@@ -348,7 +366,7 @@ The encoding contract: what every colour and every mark stands for.
 | `colour` | map, 9 entries | For each evidence role: hue, name, meaning |
 | `neutral` | map, 2 entries | What the greys stand for |
 | `ties` | map, 3 entries | What ink, dash and weight stand for |
-| `views` | map, 8 entries | For each view: each mark, its fact and its map |
+| `views` | map, 9 entries | For each view: each mark, its fact and its map |
 | `hex` | map, 2 entries | The colours, light and dark |
 | `words` | list, 33 entries | The special words in the claims: the word, the pattern that finds it, its meaning, and the record or statement that the meaning comes from |
 

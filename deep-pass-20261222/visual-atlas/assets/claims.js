@@ -504,6 +504,6 @@
   if (m && by.has(m[1])) select(m[1]);
   /* what is really drawn, for tools/check.py */
   window.atlasCounts = () => ({ nodes2d: svg.querySelectorAll('[data-n]').length, edges2d: svg.querySelectorAll('[data-e]').length, revisions2d: svg.querySelectorAll('.rev').length, rows: twin.querySelectorAll('tbody tr').length, ...(T3 ? { nodes3d: T3.count().cards, edges3d: T3.count().wires, glyphs3d: T3.count().glyphs, revisions3d: T3.count().revised, stats: T3.stage.stats() } : {}) });
-  window.atlasReady = document.fonts.ready.then(() => true);
+  window.atlasReady = document.fonts.ready.then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))).then(() => true);   /* the plate is drawn in the first frame */
   window.atlasView = { S, select, camera, setMode, withdraw, openEdge, T3: () => T3 };
 })();

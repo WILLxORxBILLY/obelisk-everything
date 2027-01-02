@@ -229,7 +229,7 @@
   }
   addEventListener('atlas-theme', theme);
   if (still) { A.$('#hint').hidden = true; con.style.display = 'none'; }
-  const [, hid, hset] = /^#([a-z]+)(?:\/([a-z]+))?/.exec(location.hash) || [], first = CASES.includes(hid) ? hid : q.get('o') || 'all';
+  const [, hid, hset] = /^#([a-z]+)(?:\/([a-z]+))?/.exec(location.hash) || [], first = CASES.includes(hid) ? hid : q.get('o') || (innerWidth < 760 && !still ? CASES[0] : 'all');          // five solids side by side are too small on a phone
   if (SETS.includes(hset || q.get('set'))) S.set = hset || q.get('set');
   select(first, true);
   theme();

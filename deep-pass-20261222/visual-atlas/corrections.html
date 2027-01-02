@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What was corrected · Obelisk visual atlas</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/atlas.css">
+<style>
+.work { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+.work .pane { flex: 1 1 0; }
+[hidden] { display: none !important; }
+@media (min-width: 1081px) { .work.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(430px, 36%); grid-template-rows: minmax(0, 1fr); } .work.split .console { max-height: none; border-top: 0; border-left: 1px solid var(--line); } }
+#hint { color: var(--ink); opacity: .62; }
+.console { flex: none; background: var(--surface); border-top: 1px solid var(--line); padding: 15px 20px 26px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 17px; align-content: start; max-height: 50vh; overflow: auto; font-size: 13.5px; line-height: 1.5; }
+.console h2 { font-size: 16px; font-weight: 640; letter-spacing: -.01em; margin: 0; }
+.console h3 { font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin: 0 0 6px; }
+.console p { margin: 6px 0 0; }
+.rng { display: grid; grid-template-columns: auto minmax(90px, 1fr) 5ch; gap: 12px; align-items: center; margin: 9px 0 0; }
+.rng input { width: 100%; accent-color: var(--ink); }
+.rng output { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
+.fig svg { display: block; width: 100%; height: auto; }
+.fig svg text { font-family: 'Inter Atlas', Inter, system-ui, sans-serif; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.gl { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.gl button { width: 100%; font: inherit; color: inherit; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: 7px 2px; cursor: pointer; display: grid; grid-template-columns: 3ch 1fr auto; gap: 10px; }
+.gl button:hover b { text-decoration: underline; }
+.gl b { font-weight: 560; overflow-wrap: anywhere; }
+.gl .n { font-variant-numeric: tabular-nums; font-weight: 640; text-align: right; }
+.gl small { color: var(--ink-2); font-size: 12px; }
+.ql button { grid-template-columns: 20px 1fr; }
+.ql .on { background: var(--surface-2); }
+.pair { display: grid; gap: 9px; }
+.pair blockquote { margin: 0; padding: 7px 12px; border-left: 2px solid var(--line-2); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.pair blockquote.me { border-left-color: var(--ink); }
+.text { margin: 0; padding: 8px 12px; border-left: 2px solid var(--line-2); font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; white-space: pre-wrap; }
+.text.now { border-left-color: var(--ink); }
+.text del { color: var(--ink-2); text-decoration: line-through; text-decoration-thickness: 1px; }
+.text ins { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 600; }
+.ver { display: grid; gap: 5px; } .ver + .ver { margin-top: 12px; }
+.ver .id, .fnd .id { font-family: 'Mono Atlas', ui-monospace, monospace; font-size: 11.5px; color: var(--ink-2); }
+.fnd { border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; display: grid; gap: 5px; } .fnd + .fnd { margin-top: 8px; }
+.fnd p { margin: 0; overflow-wrap: anywhere; } .fnd b { font-weight: 600; }
+.dots svg { cursor: pointer; }
+#doc { max-width: 290px; } #who { max-width: 250px; }
+.pair mark { background: none; color: inherit; font-weight: 680; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.pair .id { font-family: 'Mono Atlas', ui-monospace, monospace; font-size: 11.5px; color: var(--ink-2); }
+@media (max-width: 1080px) { .work.split { overflow: auto; } .work.split .stage { flex: none; height: max(330px, 46vh); } .work.split .console { max-height: none; } #hint { display: none; } }
+</style>
+</head>
+<body>
+<main class="view" id="main">
+  <div class="head">
+    <div class="t">
+      <h1>What was corrected</h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="tools" role="group" aria-label="View controls">
+      <div class="seg" id="cam" role="group" aria-label="Direction of view"><button data-v="angle" title="Key A">Angle</button><button data-v="side" title="Key S">From the side</button><button data-v="top" title="Key T">From above</button></div>
+      <label for="doc">Document</label><select class="btn" id="doc"></select>
+      <label for="who">Show</label><select class="btn" id="who"></select>
+    </div>
+  </div>
+  <div class="main">
+    <div class="work split">
+      <section class="pane stage" id="stage" aria-label="The editions of one document as a block in 3D"><div class="hint" id="hint">Drag to turn, scroll to zoom. Click a passage to read its old and its new words</div></section>
+      <section class="console" id="console" aria-label="What changed"></section>
+    </div>
+  </div>
+</main>
+<script src="data/encodings.js"></script>
+<script src="data/meta.js"></script>
+<script src="data/claims.js"></script>
+<script src="data/records.js"></script>
+<script src="data/corrections.js"></script>
+<script src="assets/font-msdf.js"></script>
+<script src="assets/kit.js"></script>
+<script src="assets/atlas.js"></script>
+<script src="assets/corrections2d.js"></script>
+<script src="assets/corrections.js"></script>
+</body>
+</html>

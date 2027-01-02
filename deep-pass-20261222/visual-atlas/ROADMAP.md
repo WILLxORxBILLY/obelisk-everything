@@ -17,7 +17,7 @@ Agent-written. Most valuable first. New data from the deep pass always comes bef
 | 9b | The open points of REVIEW.md: phone and keyboard, the sign switch | |
 | 10 | A data dictionary, a manifest, and a way to do all of it again from one command: `python3 tools/build.py`, then `python3 tools/check.py` | done |
 | 11 | Every record on one map: how alike the quotes are, and who had read whom | done |
-| 12 | Corrections: what each later round and audit changed, old text beside new | next |
+| 12 | Corrections: what each later round and audit changed, old text beside new | done |
 | 13 | Print plates for every view | done for all built views |
 
 ## More algebra, later

@@ -101,10 +101,41 @@
     say.forEach((t, i) => { const X0 = wide ? l + i * ((r - l) / 3) : l, Y0 = wide ? 88 : 86 + i * 17; S.push(`<rect x="${f(X0)}" y="${Y0 - 9.5}" width="11" height="11" fill="${col(fill[i])}" stroke="${col('ink')}" stroke-width="1"/>`, T(X0 + 18, Y0, `${n3(C.parts[i])} = ${t}`, 11, col, { c: 'ink' })); });
     return { svg: S.join(''), w, h: wide ? 96 : 128, label: `GM2 is ${C.amount.toFixed(4)}. The bar has three parts: ${C.parts.map(n3).join(', ')}. Theorem 2 says at least ${C.floor.toFixed(4)}, and the largest value is ${A.GM_TOP.toFixed(4)}.` };
   };
+  /* the sum of the squares of the three products of correlations, for three single modes: 32 times the sum over the six pairs of (p_i - p_j)^2 p_k p_l */
+  A.gmSum = (p) => { let s = 0; for (let i = 0; i < 4; i++) for (let j = 0; j < i; j++) { const [k, l] = [0, 1, 2, 3].filter((q) => q !== i && q !== j); s += (p[i] - p[j]) ** 2 * p[k] * p[l]; } return 32 * s; };
+  A.GM_LINES = { low: 1 / 16, seen: 0.2660206861, high: (8 + 9 * Math.log(9 / 8)) / 12 };
+  const FAN = 36, fanGrid = []; for (let a = FAN; a >= 0; a--) for (let b = Math.min(a, FAN - a); b >= 0; b--) for (let c = Math.min(b, FAN - a - b); c >= 0; c--) { const d = FAN - a - b - c; if (d >= 0 && d <= c) fanGrid.push([a, b, c, d]); }
+  const family = (al) => { const e = (1 - al) / 4; return [1 - 3 * e, e, e, e]; };
+  /* the sum across, the amount up. One point for each state of three single modes on a grid, with all orders of the four numbers once. Every state of every size lies between the two straight lines */
+  A.gmFan = function (w, h, col, o) {
+    o = o || {}; const s = o.size || 11, l = 40, r = 12, t = 14, b = 36, X0 = 1.25, Y0 = 0.235, x = (v) => l + (v / X0) * (w - l - r), y = (v) => h - b - (v / Y0) * (h - t - b), S = [], K = A.GM_LINES, ray = (k) => { const e = Math.min(X0, Y0 / k); return `M${f(x(0))} ${f(y(0))}L${f(x(e))} ${f(y(k * e))}`; };
+    for (const v of [0, 0.05, 0.1, 0.15, 0.2]) S.push(`<path d="M${l} ${f(y(v))}H${w - r}" stroke="${col('line')}" stroke-width="1"/>`, T(l - 7, y(v) + 4, v.toFixed(2), s, col, { a: 'end' }));
+    for (const v of [0, 0.5, 1]) S.push(T(x(v), h - b + 15, String(v), s, col, { a: 'middle' }));
+    S.push(`<g data-fan="${[x(0), y(0), x(1) - x(0), y(0) - y(1)].map((v) => v.toFixed(5)).join(',')}">`, ...fanGrid.map((g) => { const p = g.map((v) => v / FAN); return `<circle data-p="${g.join(',')}" cx="${f(x(A.gmSum(p)))}" cy="${f(y(A.gm(p).v))}" r="1.25" fill="${col('ink-3')}"/>`; }), '</g>');
+    S.push(`<path data-line="low" d="${ray(K.low)}" stroke="${col('ink')}" stroke-width="1.3"/>`, `<path data-line="high" d="${ray(K.high)}" stroke="${col('ink')}" stroke-width="1.3"/>`, `<path data-line="seen" d="${ray(K.seen)}" stroke="${col('ink')}" stroke-width="1.1" stroke-dasharray="4 4"/>`);
+    S.push(`<path data-family="1" d="${line({ pts: Array.from({ length: 241 }, (_, i) => { const p = family(1 - (i / 240) * (4 / 3)); return [x(A.gmSum(p)), y(A.gm(p).v)]; }) })}" fill="none" stroke="${col('ink')}" stroke-width="2.2"/>`);
+    /* large systems lie there too: the critical ring, whose limit is known from conformal field theory */
+    const R = X.ring, sq = (cx, cy, a) => `<rect ${a}x="${f(cx - 2.7)}" y="${f(cy - 2.7)}" width="5.4" height="5.4" fill="${col('ink')}" stroke="${col(o.page ? 'surface' : 'page')}" stroke-width="0.9"/>`; S.push(...R.map(([m, s, g]) => sq(x(s), y(g), `data-ring="${m}" `)), sq(x(0.4), y(0.0105), ''), T(x(0.4) + 9, y(0.0105) + 4, `critical ring, 3 to ${3 * R[R.length - 1][0]} modes`, s, col, { c: 'ink' }));
+    const u = o.page ? 'the sum' : '\u03a3'; S.push(T(x(1.24), y(K.low * 1.24) + 25, `${u} / 16`, s, col, { a: 'end', c: 'ink' }), T(x(0.32), y(0.222), `0.755 \u00d7 ${u}`, s, col, { c: 'ink' }), T(x(0.905), y(0.222), `0.266 \u00d7 ${u}`, s, col, { c: 'ink' }));
+    if (o.now) S.push(ring(x(o.now[0]), y(o.now[1]), 4.6, col));
+    S.push(T(w - r, h - 5, o.page ? 'sum of the squares of three products of correlations' : 'the sum \u03a3', s, col, { a: 'end' }), T(l - 7, 10, 'GM2', s, col, { a: 'end' }));
+    return { svg: S.join(''), w, h, n: fanGrid.length, rings: R.length };
+  };
+  /* the quotient of the two in the family of part (c): from the middle of a face over the centre to a corner */
+  A.gmQuotient = function (w, h, col, size) {
+    const s = size || 11, l = 40, r = 14, t = 24, b = 36, Y0 = 0.3, x = (a) => l + ((a + 1 / 3) / (4 / 3)) * (w - l - r), y = (v) => h - b - (v / Y0) * (h - t - b), S = [], K = A.GM_LINES, q = (a) => { const p = family(a); return A.gm(p).v / A.gmSum(p); }, top = 0.16946762;
+    for (const v of [0, 0.1, 0.2, 0.3]) S.push(`<path d="M${l} ${f(y(v))}H${w - r}" stroke="${col('line')}" stroke-width="1"/>`, T(l - 7, y(v) + 4, v.toFixed(1), s, col, { a: 'end' }));
+    S.push(`<path data-line="low" d="M${l} ${f(y(K.low))}H${w - r}" stroke="${col('ink')}" stroke-width="1.3"/>`, `<path data-line="seen" d="M${l} ${f(y(K.seen))}H${w - r}" stroke="${col('ink')}" stroke-width="1.1" stroke-dasharray="4 4"/>`);
+    const A0 = []; for (let i = 0; i <= 200; i++) { let a = -1 / 3 + (i / 200) * (4 / 3); if (Math.abs(a) < 1e-4) a = 1e-4; if (a > 0.999) a = 0.999; A0.push([x(a), y(q(a))]); }
+    S.push(`<path data-family="1" d="${line({ pts: A0 })}" fill="none" stroke="${col('ink')}" stroke-width="2.2"/>`, ring(x(top), y(q(top)), 3.4, col), T(x(top), y(q(top)) - 9, q(top).toFixed(5), s, col, { a: 'middle', c: 'ink' }), T(l + 8, y(K.low) + 15, 'one sixteenth', s, col, { c: 'ink' }));
+    S.push(T(x(-1 / 3), h - b + 15, 'face', s, col), T(x(0), h - b + 15, 'centre', s, col, { a: 'middle' }), T(x(1), h - b + 15, 'corner', s, col, { a: 'end' }), T(w - r, h - 5, 'the local parity \u03b1, from \u22121/3 to 1', s, col, { a: 'end' }), T(l, 10, 'GM2 divided by \u03a3', s, col));
+    return { svg: S.join(''), w, h };
+  };
   /* the figures of GAUSSIAN.md, by number: what is drawn, and what it says in words */
   A.gmFigures = {
     1: (col) => { const d = A.gmMeans(735, col, 11.5), b = A.gmScale(735, d.chain, col, 1); return { w: 735, h: d.h + 14 + b.h, svg: `${d.svg}<g transform="translate(0 ${f(d.h + 14)})">${b.svg}</g>`, label: 'Three panels in the complex plane. In each, three grey points lie on a curve, and a black line runs from 0 to their mean. The first number is 0.785. It is at most 0.858 and at most 0.861. Below: ' + b.label }; },
     2: (col) => { const a = A.gmFace(228, col, 11.4), b = A.gmSquare(252, col, 11), c = { w: 252, h: 236, svg: A.gmWays({ w: 252, h: 236, col, size: 11, small: 1 }) }, H = 262; return { w: 735, h: H, svg: `<g transform="translate(0 ${f((H - a.h) / 2)})">${a.svg}</g><g transform="translate(226 ${f((H - b.h) / 2)})">${b.svg}</g><g transform="translate(483 ${f((H - c.h) / 2)})">${c.svg}</g>`, label: 'Left: contour lines on a triangle, zero on the sides and largest in the middle. Middle: contour lines on a square, zero in the centre and in the corners. Right: the amount along three straight ways from the centre, two of them over a saddle.' }; },
+    3: (col) => { const a = A.gmFan(400, 300, col, { size: 11.4 }), b = A.gmQuotient(310, 300, col, 11.4); return { w: 735, h: 300, svg: `${a.svg}<g transform="translate(425 0)">${b.svg}</g>`, label: `Left: ${a.n} grey points between two straight lines through zero, a thick curve that begins and returns at zero, and ${a.rings} squares for the critical ring that come to rest at 0.087. Right: a curve that rises from 0.183 over 0.25 to 0.266 and falls to one sixteenth.` }; },
   };
 
   /* ---------------------------------------------------------------- the 24-cell. Four directions in which the eight hidden states lie: plus and minus each one.

@@ -214,7 +214,7 @@ def history():
     adir = os.path.join(DEEP, 'audit-20261228')
     for f in os.listdir(adir):
         if re.fullmatch(r'N\d+\.jsonl', f):
-            finds[f[:-6]] = [dict(r, at='%s:%d' % (rel(os.path.join(adir, f)), i)) for i, r in enumerate(map(json.loads, filter(str.strip, read(os.path.join(adir, f)).splitlines())), 1)]
+            finds[f[:-6]] = [dict(r, section=r.get('section') or r.get('location') or '', at='%s:%d' % (rel(os.path.join(adir, f)), i)) for i, r in enumerate(map(json.loads, filter(str.strip, read(os.path.join(adir, f)).splitlines())), 1)]
     nodes, edges, log = defaultdict(list), defaultdict(list), []
     kind = lambda d: {(e['source'], e['target']): e.get('kind', 'rests') for e in d['edges']}
     for old, new in zip([None] + E, E):
@@ -349,7 +349,7 @@ def build_claims(recs, rnds):
                 if l.strip():
                     r = json.loads(l)
                     if r['id'] in want and r['id'] not in cited:
-                        finds[r['id']] = dict(id=r['id'], severity=r['severity'], section=r['section'], claim=r['claim'], problem=r['problem'], fix=r['fix'], at='%s:%d' % (rel(os.path.join(adir, f)), i))
+                        finds[r['id']] = dict(id=r['id'], severity=r['severity'], section=r.get('section') or r.get('location') or '', claim=r['claim'], problem=r['problem'], fix=r['fix'], at='%s:%d' % (rel(os.path.join(adir, f)), i))
     missing = sorted(w for w in want if w not in cited and w not in finds)
     return dict(title=dag['title'], obligations=dag['obligations'], status=status, checks=checks, verdict=verdict, verdict_at='%s:%d' % (rel(os.path.join(AUDIT, 'AUDIT.md')), vline), verdict_short='Under the existing primitives none of the four obligations is forced', evidence=evidence, open=open_line, novelty=novelty, nodes=nodes, edges=edges, releases=releases, replies=[dict(r, group=k) for k in replies for r in dag[k]], history=hist, records=cited, findings=finds, unresolved=missing)
 

@@ -43,8 +43,8 @@
   };
   const figure = (n) => { const d = A.gmFigures[n]((c) => (c === 'page' ? '#fff' : col(c))), mm = 183, h = f((mm * (d.h + 12)) / (d.w + 12)); return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 ${d.w + 12} ${f(d.h + 12)}" width="${mm}mm" height="${h}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>Figure ${n} of GAUSSIAN.md</title><desc>${A.esc(d.label)}</desc><rect x="-6" y="-6" width="${d.w + 12}" height="${f(d.h + 12)}" fill="#fff"/>${d.svg}</svg>`, mm: [mm, h] }; };
   const PLATES = {
-    /* the two figures of GAUSSIAN.md as files of their own, as wide as a journal page (183 mm). The smallest letters are about 8 points high */
-    'figure-1': () => figure(1), 'figure-2': () => figure(2),
+    /* the three figures of GAUSSIAN.md as files of their own, as wide as a journal page (183 mm). The smallest letters are about 8 points high */
+    'figure-1': () => figure(1), 'figure-2': () => figure(2), 'figure-3': () => figure(3),
     claims: () => {
       const C = D.claims, src = D.meta.sources.find((s) => s.file.endsWith('dag.json'));
       return A.sheet(A.claimPlate(C, D.claimsLayout.print, { print: true, col }), { title: 'What rests on what', sub: 'The claim graph of the joint primitive-closure audit. Across: the obligation. Up: the support level, so each claim stands above what it rests on. In a box: by role, then round, then name. Countermodels carry the verdict: under the existing primitives none of the four obligations is forced.', source: src.file, sum: 'sha256 ' + src.sha256, counts: `${C.nodes.length} claims, ${C.edges.length} relations, ${C.releases.length} releases`, mm: 841 });
@@ -130,6 +130,30 @@
       S.push(block(W - pad - 440, H - 216 - 30, { title: 'Which quotes are alike', source: 'the reader files of the deep pass, through tools/islands.py', sum: 'sha256 ' + X.sum, counts: `${A.fmt(I.N)} quotes, ${G.length} groups at the level ${t}` }));
       const mm = 594;
       return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${f(H)}" width="${mm}mm" height="${f((mm * H) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>Which quotes are alike</title><desc>${esc(sub)}</desc><rect width="${W}" height="${f(H)}" fill="${col('surface')}"/>${plain(S.join(''))}</svg>`, mm: [mm, f((mm * H) / W)] };
+    },
+    /* corrections: every finding of every audit, STATE.md through its editions, and what it says was withdrawn */
+    corrections: () => {
+      const C = A.corr, X = C.X, d = C.byName.get('STATE'), W = 1760, pad = 44, S = [], body = (s, x, y, w, n, size, c, o) => { const l = A.wrap(s, `${(o && o.w) || 400} ${size}px 'Inter Atlas'`, w, n); l.forEach((q, i) => S.push(T(x, y + i * (size + 3), q, size, { c: c || 'ink-2', ...o }))); return y + l.length * (size + 3); };
+      const ch = C.docs.reduce((s, q) => s + q.joints, 0), out = C.docs.reduce((s, q) => s + q.out, 0), by = (k) => X.findings.filter((q) => q.grade === k).length, sub = `${X.audits.length} audits of the deep pass found ${A.fmt(X.findings.length)} faults and remarks. In ${C.docs.length} documents the words of a passage changed ${A.fmt(ch)} times, and ${out} passages were taken out. Everything here is read from git. The order of the editions is that of the commits. It is no clock, and no part of the theory.`;
+      S.push(T(pad, 46, 'What was corrected', 30, { w: 660 }), ...A.wrap(sub, "400 15px 'Inter Atlas'", W - 2 * pad, 2).map((q, i) => T(pad, 70 + i * 19, q, 15, { c: 'ink-2' })));
+      S.push(T(pad, 134, 'Every finding of every audit', 15, { w: 640 })); body('One dot for each finding, one column for each audit, in the order in which they were committed.', pad, 153, 900, 1, 10.6);
+      const dt = C.dots(1130, col, { r: 3.5, dy: 7.7, fs: 8.6 }); S.push(`<g transform="translate(${pad} 166)">${dt.svg}</g>`);
+      const kx = pad + 1130 + 56, kw = W - pad - kx; S.push(T(kx, 134, 'How serious, and named or not', 15, { w: 640 })); let y = 160;
+      for (const k of C.GRADES) for (const on of k === 'confirmed' ? [true, false] : [true, false]) { const q = X.findings.filter((z) => z.grade === k && !!z.cites.length === on); if (!q.length) continue; S.push(C.dot({ id: 'key', grade: k, cites: on ? [1] : [] }, kx + 6, y - 4, 4.6, col).replace(/data-\w+="[^"]*"/g, ''), T(kx + 22, y, `${k === 'confirmed' ? 'Checked and right' : k[0].toUpperCase() + k.slice(1)}${on ? ', named in a text' : ', not named in a text'}`, 11.4), T(kx + kw, y, String(q.length), 11.4, { a: 'end', w: 600 })); y += 21; }
+      y = body('A full dot: a text of the deep pass holds the number of the finding, in any edition. For many of the others only the title of a commit says that the audit was applied.', kx, y + 8, kw, 5, 10.6) + 14;
+      S.push(T(kx, y, `Withdrawn, in the words of STATE`, 15, { w: 640 })); y += 20;
+      const wd = C.withdrawn(), top2 = 166 + dt.h + 46, rowH = 6.1, rows = C.rows(d, 1130, rowH, col, { left: 190 });
+      for (const l of wd) { const t = C.bare(l.v[l.v.length - 1].text); S.push(`<g data-withdrawn="${l.k}">`, `<rect x="${kx}" y="${f(y - 7)}" width="5" height="1.6" fill="${col('ink')}"/>`); y = body(t, kx + 14, y, kw - 14, 0, 9.9) + 6; S.push('</g>'); }
+      S.push(T(pad, top2, `${d.short}: every passage through ${d.last + 1} editions`, 15, { w: 640 })); body('One row for each passage, in the order of the text. From left to right the editions, from the first one in git to the newest.', pad, top2 + 19, 1130, 1, 10.6);
+      const ry = top2 + 44; S.push(`<g transform="translate(${pad} ${ry})">${rows.svg}</g>`); let lastY = -99; for (const [l, c] of rows.marks) { if (c - lastY < 11) continue; lastY = c; const t = C.bare(l.v[l.v.length - 1].text).replace(/\s*\(.*$/, ''); S.push(T(pad + 180, ry + c + 3.4, t, 9.9, { a: 'end', c: l.out ? 'ink-2' : 'ink' })); }
+      const ey = ry + rows.h + 16; for (let e = 0; e <= d.last; e++) if (!((e + 1) % 5) || !e) S.push(T(pad + rows.x(e) + (rows.x(1) - rows.x(0)) / 2, ey, String(e + 1), 9.9, { a: 'middle', c: 'ink-2' }));
+      S.push(T(pad + 180, ey, 'edition', 9.9, { a: 'end', c: 'ink-2' }));
+      let ky = Math.max(ey + 40, y + 20); S.push(T(pad, ky, 'What each mark of the rows stands for', 13, { w: 640 })); const K = [['now', 'Words that stand in the newest edition'], ['old', 'Words that were changed later'], ['out', 'A passage that was taken out at the end of the stroke'], ['other', 'The words changed here'], ['named', 'The words changed here, and the new ones name a finding of an audit']];
+      K.forEach(([k, t], i) => { const x = pad + (i % 3) * 372, yy = ky + 24 + Math.floor(i / 3) * 20; S.push(k === 'other' || k === 'named' ? `<path d="M${x + 12} ${yy - 9}v11" stroke="${k === 'named' ? col('ink') : col('ink-3')}" stroke-width="${k === 'named' ? 2 : 1.1}"/>` : `<rect x="${x}" y="${yy - 5.6}" width="24" height="3.6" fill="${{ now: col('line-2'), old: col('ink-3'), out: col('ink-2') }[k]}"/>`, T(x + 32, yy, t, 10.6, { c: 'ink-2' })); });
+      const H = Math.max(ky + 70, y + 216 + 60);
+      S.push(block(W - pad - 440, H - 216 - 30, { title: 'What was corrected', source: 'the git history and the audits of the deep pass, through tools/corrections.py', sum: 'commit ' + X.head, counts: `${A.fmt(X.findings.length)} findings, ${A.fmt(ch)} changes, ${d.lines.length} passages of ${d.short}` }));
+      const mm = 594;
+      return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${f(H)}" width="${mm}mm" height="${f((mm * H) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>What was corrected</title><desc>${esc(sub)}</desc><rect width="${W}" height="${f(H)}" fill="${col('surface')}"/>${plain(S.join(''))}</svg>`, mm: [mm, f((mm * H) / W)] };
     },
     /* shares: five orders of the same acts as five tetrahedra, then the walks inside a level, and how far back a rule must look */
     shares: () => {

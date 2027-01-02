@@ -2,6 +2,20 @@
 
 Agent-written. Newest first.
 
+## 15. What was corrected, and what a small value says
+- **A new view: [corrections.html](corrections.html).** Every document of the deep pass through all its editions, as a block of glass. From above it is the page: each brick is one passage, as wide as it has words. Downwards lie the earlier editions, one layer each. A solid plate inside the block is a change of words. It is black if the new words name a finding of an audit.
+- Open a passage, and every version stands there, the old words struck out and the new ones underlined, with the finding that asked for the change: what was wrong, and what to do.
+- All 1,297 findings of all 49 audits are there too, one dot each, by how serious they are and by whether a text names them. And the claims that STATE.md lists as withdrawn.
+- The picture is exact. A check puts every edition of every document together again from the bricks and compares it with git.
+- **The note on free fermions has two new results,** with complete proofs. First: the sum of squares that bounds the quantity from below bounds it from above too. So up to a factor of 12 the quantity is a sum of three products of correlations. Second (Theorem 8): if the value is small, then the state is close to one that is built from pairs, and how close does not depend on the size of the system. We found no such statement in the literature.
+- The new upper bound is in Lean too, for matrices of every size, up to its last step: `lean/Obelisk/GaussianAbove.lean`.
+- A tenth AI referee read both new results. It found no hole in the proofs, one false sentence, and limits that the note did not name. All of it is in `REVIEW.md`, G35 to G43.
+- **A known value.** For the critical Majorana ring in three parts, field theory gives one eighth of log 2. The determinant formula reaches it: the difference halves each time that the ring doubles.
+- A figure for it, in the note and on the papers page: every state lies between two straight lines. On the page the chosen state moves between them.
+- **Takes in versions 116 and 117 of the deep pass.** Audit X4 found no mathematical error in the reductions of paper 03, and gives the paper more credit. The papers page shows the new verdict and the one before. Audit N22 made two claims more exact.
+- **Credit.** The coordinating lane had a statement like Theorem 8 before this atlas, for one block of the covariance and one maximally mixed party. The note says so.
+- **The pages fit a phone.** The whole page scrolls, the 3D picture keeps its height, and no name of a button is cut. A check opens every page at the size of a phone.
+
 ## 14. Which quotes are alike, and version 115 of the deep pass
 - **New data.** The night round of 1 to 2 January: 86 claims, 82 relations, 3,838 records, 183 pinned commits, and four new lanes. Seven new claims. None changes the verdict: none of O1 to O4 is forced.
 - **A verdict changed.** Paper 03 claims both bounds for free fermions if one party has one mode, and its proof had a gap. The deep pass closed it on 2 January. The papers page shows the new verdict, and what it was before. A second claim of that paper, the reduction to parties with m, m and 2m modes, now has a written proof and its own row.

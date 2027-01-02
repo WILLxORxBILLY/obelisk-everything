@@ -201,6 +201,11 @@
     "look": "Lines, dots, ring and crosses in Figure 2",
     "fact": "Equal amounts in steps of 0.02, amount zero, largest amount, saddle. Blue square: one party is maximally mixed",
     "map": "as on the papers page"
+   },
+   {
+    "look": "Grey points, squares, thick curve, straight lines in Figure 3",
+    "fact": "States of three single modes on a grid, the critical ring with 3 to 192 modes, the family of Theorem 2 (c), and the bounds of Theorem 2",
+    "map": "across the sum of the three squares, up the amount; both linear from 0. Dashed: the largest quotient that was found"
    }
   ],
   "papers": [
@@ -313,6 +318,11 @@
     "look": "Light and shadow",
     "fact": "Nothing. They only help the eye with depth",
     "map": "none"
+   },
+   {
+    "look": "Grey points, squares, thick curve, ring and straight lines in the chart of the two lines",
+    "fact": "States of three single modes on a grid, the critical ring with 3 to 192 modes, the family of Theorem 2 (c), the chosen state, and the two bounds of Theorem 2",
+    "map": "across the sum of the squares of three products of correlations, up the amount; both linear from 0. Dashed: the largest quotient that was found"
    }
   ],
   "claims": [
@@ -740,6 +750,78 @@
     "look": "Dark line on the curve",
     "fact": "The number of groups, or of quotes in groups, at each level",
     "map": "counted at 89 levels"
+   },
+   {
+    "look": "Light and shadow",
+    "fact": "Nothing. They only help the eye with depth",
+    "map": "none"
+   }
+  ],
+  "corrections": [
+   {
+    "look": "Brick",
+    "fact": "One passage of the document with the same words: a paragraph, a list item, a heading or a row of a table",
+    "map": "one brick for each stretch of editions in which its words stay the same"
+   },
+   {
+    "look": "Width of a brick",
+    "fact": "The number of its words",
+    "map": "linear, one scale for the whole document"
+   },
+   {
+    "look": "Height of a brick, and its place upwards",
+    "fact": "The editions in which these words stood",
+    "map": "one layer of equal thickness for each edition, the first below, the newest on top. The order is that of the commits. It is no clock"
+   },
+   {
+    "look": "Place seen from above",
+    "fact": "The place of the passage in the text",
+    "map": "from left to right and from the back to the front, as on a page. A heading begins a new row"
+   },
+   {
+    "look": "Plate between two bricks",
+    "fact": "The words of the passage changed between these two editions",
+    "map": "one plate for each change"
+   },
+   {
+    "look": "Tone of a plate",
+    "fact": "Whether the new words name a finding of an audit that the old words did not name",
+    "map": "strongest: they do. Grey: they do not"
+   },
+   {
+    "look": "Clear brick, dark solid brick",
+    "fact": "Clear: the passage is in the newest edition, or went on with new words. Dark and solid: it was taken out after its last layer",
+    "map": "yes or no"
+   },
+   {
+    "look": "Faint bricks and plates",
+    "fact": "They do not belong to the passage, the finding or the choice that you opened",
+    "map": "in or out"
+   },
+   {
+    "look": "Dot in the chart of the audits",
+    "fact": "One finding of one audit",
+    "map": "one dot for each finding. One column for each audit, in the order in which they were committed"
+   },
+   {
+    "look": "Tone of a dot, and the short bar",
+    "fact": "How serious the audit called it. Bar: the audit checked a claim and found it right",
+    "map": "black: high. Grey: medium. Pale: low"
+   },
+   {
+    "look": "Full dot and ring",
+    "fact": "Whether a text of the deep pass names the finding, in any edition",
+    "map": "full: yes. Ring: no"
+   },
+   {
+    "look": "Words struck out, words underlined",
+    "fact": "Words that went, and words that came",
+    "map": "from a longest common part of the two texts. One or two words that stayed between two changes are shown with the change"
+   },
+   {
+    "look": "Stroke and tick on the plate",
+    "fact": "One passage through the editions from left to right, and a change of its words",
+    "map": "strong tick: the new words name a finding"
    },
    {
     "look": "Light and shadow",

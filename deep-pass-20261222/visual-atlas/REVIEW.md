@@ -97,10 +97,28 @@ A ninth AI referee read that version, derived every step again, and tested each 
 | G30 | Theorem 7 needs an orthogonal split. Two matrices in the proof must be invertible and two positive, and it did not say why they are | fixed |
 | G31 | Theorem 6 (c), equality: a division by a number that was not shown to be different from 0 | fixed |
 | G32 | The note called a number open that its own formula (9) settles: the largest value if one party is maximally mixed | now Proposition 4 (b), with the proof of the referee, a climb by a second program, and an exact test |
-| G33 | The second open question has an answer for a fixed number of particles, by a theorem of Lin | the way is named in section 6. It is not written out yet |
+| G33 | The second open question has an answer for a fixed number of particles, by a theorem of Lin | answered in another way, for every pure Gaussian state: Theorem 8 |
 | G34 | Three letters stood for two things in one proof, and one sentence was garbled | fixed |
 
 The referee did not compile the Lean files, and did not check the outside literature, Figure 2, or the programs of this atlas.
+
+### The fourth reading: the sum from above, and small values
+
+A tenth AI referee read Theorem 2 (d) and Theorem 8, derived every step again, and tested them with its own programs: 121,722 states for each step of Theorem 2 (d), 39,431 for each step of Theorem 8, 1,116 more with 60 or 90 digits, and climbs for the best numbers. Its $GM_2$ agreed with the contraction of the state vector for 54 states. **It found no hole in the proofs.** It found one false sentence, and limits that the note did not name.
+
+| No. | What was wrong | What was done |
+|---|---|---|
+| G35 | **A false sentence.** Small $GM_2$ was said to mean "a state in which only pairs of parties are entangled". The state in the centre of Theorem 5 is built from pairs, and it is a GHZ state in another basis | fixed |
+| G36 | "Two AI agents derived every step again" was not true of the two new results | fixed: the note says who read what |
+| G37 | Theorem 8 (a) is empty unless $GM_2$ is below $6.8\cdot10^{-5}$, and the note did not say so. A critical ring has 0.085 | fixed: a paragraph on what the theorem does not say. The ring is now in section 3 and in Figure 3, with its limit from field theory |
+| G38 | Parts (a) and (b) use different norms, so they are no equivalence for large systems | fixed, with the example of the referee, which we tested again |
+| G39 | Four steps were not spelled out: one use of Cauchy and Schwarz, the formula of a mean, two equal norms, and that each such matrix is the covariance of a state | fixed |
+| G40 | "At most 3.05" named no norm, and the note's own family of states goes beyond it in one norm | fixed: the numbers of the referee's climbs for each norm, and which states are left out |
+| G41 | "For free fermions it is these" said too much | fixed: the sum gives the size, up to a factor |
+| G42 | No way was named that would refute (d), and the heading of the section and the list of searches left it out | fixed. We searched again, and looked into three works |
+| G43 | Part (c) can say more: 4 is the smallest exponent for which (a) can hold | added, with a shorter proof that came out when we checked it. It also shows that no number below 0.89 will do in (a) |
+
+The referee did not check the proofs of the other theorems, the Lean files, the figures, the programs of this atlas, or the outside literature.
 
 ## B. The mathematics of the pictures
 
@@ -143,7 +161,7 @@ The referee did not compile the Lean files, and did not check the outside litera
 | D7 | The key covers two views of six, and some of its lines are not exact | fixed |
 | D8 | Algebra: two of the sixteen cases overlap, and the numbers 2, 4, 6 are not explained on the plate | fixed: a flat map of four by four beside the picture, on the page and on the plate. The rule can be read from it |
 | D9 | No figure fits a journal page | fixed: `plates/figure-1` and `figure-2` are 183 mm wide, as SVG and PDF, with letters of about 8 points. No PDF holds a Type 3 font any more: the PDFs use fixed weights of the page font. The A4 papers are set in the same way |
-| D10 | Phone and keyboard | open |
+| D10 | Phone and keyboard | fixed: every page fits a screen of 390 by 844 points, and a check measures it. The keyboard was tested before on the pages with a slider, a list or a search |
 
 ## E. Doing it again from scratch
 

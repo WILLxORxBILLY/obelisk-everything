@@ -160,6 +160,19 @@ window.PROBES = {
     const shown = new Set(); for (const o of ['O1', 'O2', 'O3', 'O4']) { V.S.who = 'ob:' + o; V.paint(); shown.add(o + ':' + I.cells.filter((c, k) => c.i >= 0 && T[k] !== 8).length); } out.questions = [...shown]; V.S.who = 'all'; V.paint();
     return out;
   },
+  /* the block, measured from what is drawn: for every document how many bricks cross each layer, their widths and heights, what is solid and what is clear; and the differences, put together again */
+  corrections() {
+    const V = atlasView, A = Atlas, C = A.corr, M = V.crowd.mesh.instanceMatrix.array, out = { docs: {} }, at = (i) => ({ w: M[16 * i], h: M[16 * i + 5], d: M[16 * i + 10], x: M[16 * i + 12], y: M[16 * i + 13], z: M[16 * i + 14] });
+    for (const d of C.docs) {
+      V.S.who = 'all'; V.show(d); const L = V.S.L, B = L.bricks, r = { layers: [], wide: 0, tall: 0, kinds: {}, solid: 0, rows: L.rows, out: 0 };
+      for (let e = 0; e <= d.last; e++) { V.S.level = e; V.put(); let n = 0; for (let i = 0; i < B.length; i++) { const q = at(i); if (!B[i].joint && q.y > -500 && Math.abs(q.y + q.h - (e + 1) * L.dy) < 1e-3) n++; } r.layers.push(n); }
+      B.forEach((b, i) => { const q = at(i); r.kinds[b.kind] = (r.kinds[b.kind] || 0) + 1; if (!b.joint) { r.tall = Math.max(r.tall, Math.abs(q.h - (b.b - b.a) * L.dy), Math.abs(q.y - b.a * L.dy)); if (b.l.v[b.j].n * L.u > 0.35) r.wide = Math.max(r.wide, Math.abs(q.w / L.u - b.l.v[b.j].n)); } if (V.crowd.goal[i] === 1) r.solid++; if (Math.abs(q.x) + q.w / 2 > 102 || Math.abs(q.z) > L.Z / 2) r.out++; });
+      /* no two passages stand in one place */
+      const seats = new Map(); let same = 0; for (const l of d.lines) { const k = l.at[1].toFixed(3); for (const [a, b] of seats.get(k) || []) if (l.at[0] - l.at[2] / 2 < b - 1e-6 && a < l.at[0] + l.at[2] / 2 - 1e-6) same++; seats.set(k, [...(seats.get(k) || []), [l.at[0] - l.at[2] / 2, l.at[0] + l.at[2] / 2]]); } r.same = same; out.docs[d.short] = r;
+    }
+    let n = 0, bad = 0; for (const d of C.docs) for (const l of d.lines) for (let i = 1; i < l.v.length; i++) { const P = C.diff(l.v[i - 1].text, l.v[i].text); n++; if (P.filter(([k]) => k <= 0).map(([, t]) => t).join('') !== l.v[i - 1].text || P.filter(([k]) => k >= 0).map(([, t]) => t).join('') !== l.v[i].text) bad++; }
+    V.show(C.byName.get('STATE')); return { ...out, diffs: n, bad };
+  },
   papers() {
     const V = atlasView, A = Atlas, G = V.Grid, R = 62, rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(), out = {};
     const pts = Array.from({ length: 400 }, () => { const e = [0, 1, 2, 3].map(() => -Math.log(1 - rnd())), t = e.reduce((a, b) => a + b, 0); return e.map((v) => v / t); });

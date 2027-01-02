@@ -807,6 +807,8 @@ def page_checks(dag):
     meta = read_js('meta.js')
     for v, p in P.items():
         ok('%s: no error, no warning, no network request' % p['page'], not p['log'], '; '.join(p['log'])[:400] or 'ready in %.1f s with software rendering' % (p['ms'] / 1000))
+        q = p['phone']
+        ok('%s on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high' % p['page'], q['wide'] <= 0 and not q['cut'] and q['tab'] and all(h >= 320 for h in q['stage']), q)
         ok('%s: nothing wider than the window, every control named' % p['page'], p['overflow'] <= 0 and p['unnamed'] == 0, 'overflow %d, unnamed %d' % (p['overflow'], p['unnamed']))
     c = P['home']['counts']
     same('home: obligations shown', c['obligations'], len(dag['obligations']))
@@ -828,6 +830,7 @@ def page_checks(dag):
     results_page(P['gaussian'], 'gaussian')
     papers_page(P['papers'])
     islands_page(P['islands'])
+    corrections_page(P['corrections'])
     home_page(P['home'])
     stills_check()
     g = read_js('lanes.js')['agree']
@@ -976,7 +979,7 @@ def gaussian_checks():
     left, right = gs.six()
     high, m = gs.charts()[1], int(re.search(r'then has (\d+) monomials', md)[1])
     ok('Theorem 5: both sides of the identity are the same polynomial, and the expansion for the upper bound has as many terms as the text says, all positive', left == right and m == len(high) and min(high.values()) > 0 and X['chart'] == sorted([*k, v] for k, v in high.items()), '%d and %d terms' % (len(left), m))
-    ok('the note names what is not in Lean', X['lean'] and set(X['lean']) == set(gs.LEAN) and all(v['names'] == gs.LEAN[k][0] and v['not_'] == gs.LEAN[k][1] for k, v in X['lean'].items()) and all(re.search(r'\b%s\b' % w, re.search(r'Not in Lean: ([^.]+)\.', md)[1]) for w in ('Theorem 1', 'Theorem 3', 'Proposition 4', 'Theorem 5', 'Theorem 6', 'Theorem 7')) and re.findall(r'[^,]*Theorem 2\b[^,]*', re.search(r'Not in Lean: ([^.]+)\.', md)[1]) == [' the family of states in Theorem 2 (c)'])
+    ok('the note names what is not in Lean', X['lean'] and set(X['lean']) == set(gs.LEAN) and all(v['names'] == gs.LEAN[k][0] and v['not_'] == gs.LEAN[k][1] for k, v in X['lean'].items()) and all(re.search(r'\b%s\b' % w, re.search(r'Not in Lean: ([^.]+)\.', md)[1]) for w in ('Theorem 1', 'Theorem 3', 'Proposition 4', 'Theorem 5', 'Theorem 6', 'Theorem 7', 'Theorem 8')) and re.findall(r'[^,]*Theorem 2\b[^,]*', re.search(r'Not in Lean: ([^.]+)\.', md)[1]) == [' the family of states in Theorem 2 (c)', ' the last step of Theorem 2 (d)'])
     P = gs.picture()
     low, second, third, a, b = (v[0] / v[1] for v in (P['low'], P['second'], P['third'], *P['squares']))
     amount = math.log(second * third * a * b / low ** 2) / 2
@@ -985,7 +988,7 @@ def gaussian_checks():
     same('works cited in the note and works in its list', sorted(cited), sorted(R))
     ok('each of its works was looked up', all(r.get('openalex') and r.get('doi') and r.get('author') and r.get('title') and r.get('year') for r in R.values()), '%d works' % len(R))
     ok('references-gaussian.bib is written from the same list', read(os.path.join(ATLAS, 'references-gaussian.bib')).split('\n', 1)[1] == rs.bibtex(R).split('\n', 1)[1])
-    ok('the note says who wrote it, that no human expert has reviewed it, and what stays open', 'AI agents. No human expert has reviewed it.' in md and len(re.findall(r'^\*\*[^*]+\.\*\*', re.search(r'^## 6\. What is open\n(.*?)^## ', md, re.S | re.M)[1], re.M)) >= 3)
+    ok('the note says who wrote it, that no human expert has reviewed it, and what stays open', 'AI agents. No human expert has reviewed it.' in md and len(re.findall(r'^\*\*[^*]+\.\*\*', re.search(r'^## 7\. What is open\n(.*?)^## ', md, re.S | re.M)[1], re.M)) >= 3)
     pdf = subprocess.run(['pdftotext', '-layout', os.path.join(ATLAS, 'plates', 'gaussian.pdf'), '-'], capture_output=True, text=True) if shutil.which('pdftotext') else None
     if pdf:
         t = re.sub(r'\s+', ' ', pdf.stdout)
@@ -1095,6 +1098,115 @@ def islands_checks():
     same('islands.svg: hexagons, dots and listed groups', [sum(map(int, re.findall(r'data-tone="\d" data-n="(\d+)"', t))), len(re.findall(r'data-role="', t)), len(re.findall(r'data-group="', t))], [N, sum(k >= 0 for k in X['role']), len(X['typical'])])
 
 
+def figure3_check():
+    """Figure 3: every point, both straight lines and the curve, from other code and exact fractions"""
+    import gaussian as gs
+    from fractions import Fraction as Fr
+    t = read(os.path.join(ATLAS, 'plates', 'figure-3.svg'))
+    x0, y0, kx, ky = map(float, re.search(r'data-fan="([^"]+)"', t)[1].split(','))
+    P = [(tuple(map(int, a.split(','))), float(x), float(y)) for a, x, y in re.findall(r'<circle data-p="([^"]+)" cx="([-\d.]+)" cy="([-\d.]+)"', t)]
+    want = {q for q in itertools.product(range(37), repeat=4) if sum(q) == 36 and q[0] >= q[1] >= q[2] >= q[3]}
+    far = up = 0
+    for q, x, y in P:
+        p = [Fr(v, 36) for v in q]
+        Z, a, b, c = gs.quantities(p)
+        s, g = float(gs.closed(p)), .5 * math.log(a * b * c / Z)
+        far = max(far, abs(x - x0 - kx * s), abs(y - y0 + ky * g))
+        up = max(up, g - .2660206862 * s, s / 16 - g)
+    ok('Figure 3: every state of the grid stands at its sum and its amount, and none is outside the lines', {q for q, _, _ in P} == want and len(P) == len(want) and far < .011 and up < 1e-9, '%d states, largest distance %.3f' % (len(P), far))
+    k = {n: (lambda a: (y0 - a[3]) / ky / ((a[2] - x0) / kx))(list(map(float, re.findall(r'-?[\d.]+', d)))) for n, d in re.findall(r'<path data-line="(\w+)" d="(M[^"]+)"', t[:t.index('translate(425')])}
+    # the critical ring: the covariance again from a sum over its plane waves, and Z from the third formula of Theorem 1, for the small rings
+    import papers as pp
+    from cmath import exp as cexp
+    R = [(int(m), float(x) + 2.7, float(y) + 2.7) for m, x, y in re.findall(r'<rect data-ring="(\d+)" x="([-\d.]+)" y="([-\d.]+)"', t)]
+    X, near = read_js('papers.js')['ring'], 0
+    for m, s, g in X[:3]:
+        n = 6 * m
+        W = [[sum((cexp(1j * (2 * math.pi * (q + .5) / n) * (j - k)) * (1 if q < n // 2 else -1)).imag for q in range(n)) / n if j != k else 0. for k in range(n)] for j in range(n)]
+        N = 4 * m
+        B = [[complex(({(0, 0): 1, (1, 1): -1}.get((u, v), 0) if i < 2 * m else float(u != v)) * (i == j) - (u == v) * W[i][j]) for v in (0, 1) for j in range(N)] for u in (0, 1) for i in range(N)]
+        d = 1.
+        for i in range(len(B)):                                           # elimination with the largest pivot
+            p = max(range(i, len(B)), key=lambda r: abs(B[r][i]))
+            if p != i:
+                B[i], B[p], d = B[p], B[i], -d
+            d *= B[i][i]
+            for r in range(i + 1, len(B)):
+                f = B[r][i] / B[i][i]
+                B[r] = [u - f * v for u, v in zip(B[r], B[i])]
+        pur = lambda rows: math.exp(gs.lu([[float(i == j) - W[i][j] for j in rows] for i in rows])) / 2. ** (len(rows) // 2)
+        a_, b_, c_ = (pur(range(2 * m * i, 2 * m * (i + 1))) for i in range(3))
+        near = max(near, abs(-.5 * math.log(d.real / 4. ** (2 * m) / (a_ * b_ * c_)) - g), abs(d.imag), abs(sum(sum(W[i][k] * W[k][j] for k in range(2 * m * q, 2 * m * (q + 1))) ** 2 for q in range(3) for i in range(n) for j in range(n) if i // (2 * m) != q != j // (2 * m) != i // (2 * m)) / 2 - s))
+    ok('Figure 3: the squares stand at the critical ring, and the small rings are right by another formula', [m for m, _, _ in R] == [m for m, _, _ in X] == [1, 2, 4, 8, 16, 32, 64] and near < 1e-10 and max(max(abs(x - x0 - kx * s), abs(y - y0 + ky * g)) for (_, x, y), (_, s, g) in zip(R, X)) < .011 and abs(2 * X[-1][2] - X[-2][2] - math.log(2) / 8) < 2e-5, '%d rings; difference %.0e; (log 2)/8 = %.5f and the squares end at %.5f' % (len(R), near, math.log(2) / 8, X[-1][2]))
+    ok('Figure 3: the straight lines are the two bounds of Theorem 2 and the largest quotient that was found', abs(k['low'] - 1 / 16) < 1e-4 and abs(k['high'] - (8 + 9 * math.log(9 / 8)) / 12) < 2e-3 and abs(k['seen'] - .26602) < 3e-4, k)
+    f = lambda a: .5 * math.log1p(a * a * (1 - a) ** 2 * (3 + 2 * a + a * a) / (1 + 4 * a ** 3 + 3 * a ** 4)) / (6 * a * a * (1 - a) ** 2)
+    ok('the largest quotient in the family of Theorem 2 (c)', abs(max(f(i / 1e5) for i in range(10 ** 4, 3 * 10 ** 4)) - .2660206861) < 1e-9 and '0.26602' in read(os.path.join(ATLAS, 'GAUSSIAN.md')))
+
+
+def corrections_checks():
+    """the corrections: every edition of every document is put together again from the lines, and compared with git. Every finding is compared with its file"""
+    say()
+    say('4n. What was corrected')
+    X = read_js('corrections.js')
+    W, docs, F = X['words'], X['docs'], X['findings']
+    hide = lambda t: re.sub('|'.join('(?:%s)' % p for p in PRIVATE.values()), '[left out: private]', t)        # private paths are left out, and nothing else
+    raw = []
+    for base, _, names in os.walk(DEEP):
+        if 'visual-atlas' not in base and re.search('audit', os.path.relpath(base, DEEP)):
+            for n in names:
+                if re.fullmatch(r'[A-Z]+\d*[a-z]?\.jsonl', n):
+                    raw += [(n[:-6], json.loads(hide(l))) for l in read(os.path.join(base, n)).split('\n') if l.strip()]
+    same('corrections: findings by audit and grade', dict(Counter((f['audit'], f['grade']) for f in F)), dict(Counter((a, r['severity']) for a, r in raw)))
+    byid = {r['id']: r for _, r in raw}
+    ok('corrections: every finding is its source word for word, and its line holds it', len(byid) == len(raw) == len(F) and all(f['problem'] == (byid[f['id']].get('problem') or '') and f['fix'] == (byid[f['id']].get('fix') or '') and f['claim'] == (byid[f['id']].get('claim') or byid[f['id']].get('text') or '') and json.loads(read(os.path.join(DEEP, f['at'].rpartition(':')[0])).split('\n')[int(f['at'].rpartition(':')[2]) - 1])['id'] == f['id'] for f in F), '%d findings' % len(F))
+    # the text of an edition is what crosses its layer
+    def cut(t):                                                           # other code than in tools/corrections.py: line by line
+        out, now = [], []
+        for l in t.split('\n'):
+            if not l.strip() or re.match(r'\s*[-*] |\s*\d+\. |#|\|', l):
+                out.append(now)
+                now = []
+            if l.strip():
+                now.append(l)
+        return [' '.join(' '.join(p).split()) for p in out + [now] if p]
+    flat = lambda p: ' '.join(p.split())
+    bad, n = [], 0
+    for D in docs:
+        last = len(D['editions']) - 1
+        for e, c in enumerate(D['editions']):
+            if e < last:
+                r = subprocess.run(['git', '-C', REPO, 'show', '%s:%s/%s' % (X['commits'][c][0], os.path.basename(DEEP), D['name'])], capture_output=True)
+                if r.returncode:
+                    continue
+                t = r.stdout.decode('utf8', 'replace')
+            else:
+                t = read(os.path.join(DEEP, D['name']))
+            mine = [next(W[p] for s, p in reversed(v) if s <= e) for a, b, v in D['lines'] if a <= e <= b]
+            n += 1
+            t = hide(t)
+            if Counter(map(flat, mine)) != Counter(cut(t)) or (e == last and list(map(flat, mine)) != cut(t)):
+                bad.append('%s, edition %d' % (D['name'], e + 1))
+    if n < 50:
+        skip('corrections: every edition is what crosses its layer', 'no git history here')
+    else:
+        ok('corrections: every edition of every document is exactly what crosses its layer, and the newest one in the order of the text', not bad, bad[:4] or '%d editions of %d documents' % (n, len(docs)))
+    known, tag = {f['id'] for f in F}, re.compile(r'(?<![\w-])[A-Z]{1,3}\d{0,2}[a-z]?-\d{2,3}(?![\w-])')
+    named = {t for D in docs for _, _, v in D['lines'] for _, p in v for t in tag.findall(W[p])} & known
+    ok('corrections: a finding counts as named exactly if a passage holds its number', named == {f['id'] for f in F if f['cites']} and all(f['id'] in ' '.join(W[p] for _, p in docs[a]['lines'][b][2]) for f in F for a, b in f['cites']), '%d of %d' % (len(named), len(F)))
+    ok('corrections: what is private in an old edition is left out, and the place is marked', any('[left out: private]' in w for w in W + [f['problem'] + f['claim'] + f['fix'] for f in F]), '%d places' % sum(w.count('[left out: private]') for w in W + [f['problem'] + f['claim'] + f['fix'] for f in F]))
+    low = lambda p: Counter(w.lower() for w in re.findall(r'\w+|[^\w\s]', W[p]))
+    weak = [1 for D in docs for _, _, v in D['lines'] for (_, p), (_, q) in zip(v, v[1:]) if 2 * sum((low(p) & low(q)).values()) < .5 * (sum(low(p).values()) + sum(low(q).values())) or p == q]
+    ok('corrections: at every change at least half of the words stay, and some word changes', not weak, '%d changes' % sum(len(v) - 1 for D in docs for _, _, v in D['lines']))
+    t, S = read(os.path.join(ATLAS, 'plates', 'corrections.svg')), next(D for D in docs if D['name'] == 'STATE.md')
+    same('corrections.svg: findings by grade and by being named', dict(Counter(re.findall(r'data-id="[^"]+" data-grade="(\w+)" data-named="(\d)"', t))), dict(Counter((f['grade'], str(int(bool(f['cites'])))) for f in F)))
+    new = lambda p, q: bool((set(tag.findall(W[q])) - set(tag.findall(W[p]))) & known)
+    last = len(S['editions']) - 1
+    same('corrections.svg: strokes and ticks', [dict(Counter(re.findall(r'data-kind="(\w+)"', t))), dict(Counter(re.findall(r'data-joint="(\w+)"', t)))],
+         [dict(Counter(['old' for _, _, v in S['lines'] for _ in v[1:]] + ['now' if b == last else 'out' for _, b, _ in S['lines']])), dict(Counter('named' if new(p, q) else 'other' for _, _, v in S['lines'] for (_, p), (_, q) in zip(v, v[1:])))])
+    part = re.split(r'(?m)^## ', read(os.path.join(DEEP, 'STATE.md')))
+    same('corrections.svg: withdrawn entries', len(re.findall('data-withdrawn="', t)), len(re.findall(r'(?m)^- ', next(p for p in part if p.startswith('Withdrawn')))))
+
+
 def papers_checks():
     """the three papers: the numbers again, each verdict against the words that it rests on, and the plate"""
     say()
@@ -1140,6 +1252,23 @@ def islands_page(p):
     same('islands: columns in colour for each question', sorted(q['questions']), ['O%d:%d' % (k, sum('O%d' % k in (r['obligations'] or []) for r in R)) for k in (1, 2, 3, 4)])
     for k in p.get('keys', []):
         ok('islands, keyboard: ' + k['name'], {'the slider works from the keyboard': '14' in str(k['got']) or 'group' in str(k['got']), 'and back to the lowest level': 'group' in str(k['got']), 'Enter on a group opens one of its quotes': str(k['got']).isdigit()}[k['name']], str(k['got'])[:60])
+
+
+def corrections_page(p):
+    X, c, q = read_js('corrections.js'), p['counts'], p['probe']
+    short = lambda n: re.sub(r'^.*/', '', n)[:-3]
+    many = Counter(short(D['name']) for D in X['docs'])
+    docs = {D['name'][:-3] if many[short(D['name'])] > 1 else short(D['name']): D for D in X['docs']}
+    S = docs['STATE']
+    same('corrections: documents, passages, editions and changes of STATE, findings, withdrawn entries', [c[k] for k in ('documents', 'passages', 'editions', 'changes', 'findings', 'withdrawn')],
+         [len(X['docs']), len(S['lines']), len(S['editions']), sum(len(v) - 1 for _, _, v in S['lines']), len(X['findings']), len(re.findall(r'data-withdrawn="', read(os.path.join(ATLAS, 'plates', 'corrections.svg'))))])
+    bad = [k for k, r in q['docs'].items() if r['layers'] != [sum(a <= e <= b for a, b, _ in docs[k]['lines']) for e in range(len(docs[k]['editions']))]]
+    ok('corrections: in every document each layer is crossed by as many bricks as its edition has passages', len(q['docs']) == len(docs) and not bad, bad or '%d layers' % sum(len(r['layers']) for r in q['docs'].values()))
+    ok('corrections: every brick is as wide as it has words and as high as it lived', all(r['wide'] < 1e-2 and r['tall'] < 1e-4 and r['out'] == 0 and r['same'] == 0 for r in q['docs'].values()), '%d bricks and plates' % sum(sum(r['kinds'].values()) for r in q['docs'].values()))
+    ok('corrections: solid are exactly the plates and the passages that were taken out', all(r['solid'] == sum(r['kinds'].get(k, 0) for k in ('named', 'other', 'out')) for r in q['docs'].values()))
+    ok('corrections: every difference, put together again, is the old and the new text', q['bad'] == 0 and q['diffs'] == sum(len(v) - 1 for D in X['docs'] for _, _, v in D['lines']), '%d differences' % q['diffs'])
+    got = [str(k['got']) for k in p.get('keys', [])]
+    ok('corrections, keyboard: the slider reaches both ends, and Enter opens a passage', got[0].startswith('edition 1 of') and got[1].startswith('edition %d of' % len(S['editions'])) and int(got[2].split()[0]) > 1, '; '.join(got))
 
 
 def papers_page(p):
@@ -1356,8 +1485,10 @@ def main():
     lanes_checks()
     results_checks()
     gaussian_checks()
+    figure3_check()
     papers_checks()
     islands_checks()
+    corrections_checks()
     pictures_check()
     print_check()
     words_check()
