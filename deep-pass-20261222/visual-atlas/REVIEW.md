@@ -1,6 +1,6 @@
 # Review log
 
-Agent-written. Five referees read this atlas on 1 January 2027, and ten more read its papers after that. **All of them are AI agents of the same family as the author, each with a context of its own. They are not human experts.** Their reports found real faults. This page lists what they found and what was done. No human expert has reviewed anything here yet.
+Agent-written. Five referees read this atlas on 1 January 2027, and eleven more read its papers after that. **All of them are AI agents of the same family as the author, each with a context of its own. They are not human experts.** Their reports found real faults. This page lists what they found and what was done. No human expert has reviewed anything here yet.
 
 State: *fixed*, *fixed in part*, or *open*. A fixed point names the place.
 
@@ -232,6 +232,27 @@ A fifteenth AI referee read version 19 of the note: Theorem 2 (d), Theorem 8 (b)
 | G92 | Found by our new test: one of the five states in the old test of Proposition 11 had no fixed parity, so the proposition says nothing about it | fixed. The test checks the parity of its states now |
 
 The referee did not check the cited works, the Lean files, the programs of this atlas, the upper bound in Theorem 10 (b) except by numbers, or whether 0.26602 is the best number in Theorem 2 (d).
+
+### The tenth reading: the two newest proofs
+
+The two results that the ninth reader gave had only been derived again by us. So a sixteenth AI referee was asked to break them: Theorem 2 (d) with its number 0.2701, and both bounds of Proposition 11. It read every step, derived both results in its own way, and wrote its own programs: 97,262 random states and 16,993 climbs for the first, more than 19,000 states that are not Gaussian with three, four and five parties for the second, the numbers with interval arithmetic, and an exact certificate for 0.26602. **Its verdict for both: correct as stated.** It found four points beside the steps of the proofs that were not right or not complete, five places that were hard to check, and a better form of the second proof.
+
+| No. | What was wrong | What was done |
+|---|---|---|
+| G93 | Section 9 said that in the family of Theorem 2 (c) all steps of the proof of (d) but one are equalities. That is so only for $0<1-4\varepsilon\le\sqrt2-1$ | fixed: the condition stands there. The largest quotient lies in this range |
+| G94 | Three sentences took 0.26602 for the largest quotient of the family. It is 0.2660206…, so they were false in the seventh decimal | fixed in sections 3, 6 and 9 |
+| G95 | The example that reaches the second bound in Proposition 11 (b) lacked a condition: nothing else may be shared. Our first repair asked this only of the two parties, and the referee showed that this is not enough for four or more | fixed |
+| G96 | The number 0.26602 could not be checked on the page, for $GM_2$ of the family was not given | fixed: both formulas stand in the proof |
+| G97 | The 20,000 numbers in the proof of (d): nothing said how they were computed, or how much room there is | fixed: the largest one is 0.27006, now computed with 40 digits in the test. The referee found the same with integers and outward rounding |
+| G98 | The partial trace for fermions was not defined, and the formulas are false if one takes the ordinary one in a Jordan–Wigner picture with other modes in between: then $\operatorname{Tr}\tau\tau^*$ is 0.55 to 1.17 times $Z_q$. The same holds for the state $\rho_G$ of a group of parties that do not stand side by side | fixed: both are defined. A draft of the report had called this a point of wording, and we had copied that. The referee corrected it |
+| G99 | A matrix and a group of parties had the same letter | fixed: the matrix has no name any more |
+| G100 | "For every $l$": nothing was said about $l$ beyond the number of negative eigenvalues | fixed |
+| G101 | "Built from pairs, with all parties maximally mixed" cannot hold if one party has more modes than the two others together | fixed |
+| G102 | That the parity must be fixed was used and not shown to be needed | fixed: an example with one mode stands after the proposition |
+| G103 | **A better form of the proof.** The referee wrote the operator in the proof by its Schmidt decomposition. Both bounds and the cases of equality come out at once | added as Proposition 11 (c). It is an exact formula for what merging two parties does. We tested it in exact numbers for three and for four parties. Then we looked for it in the literature: for spins it is known since December 2026 [ERI26], and the note says so |
+| G104 | Found by us when we ran all tests with other random numbers. The test of Theorem 2 (d) dropped small eigenvalues before it added them, and the test of Theorem 7 used an angle a little above $\tfrac\pi4$, outside the condition of the theorem, because $\tfrac{29}{70}$ was taken for a number below $\sqrt2-1$. Both passed only because their random numbers are fixed | fixed: all eigenvalues are used, and the angle has an exact test. The full check now runs every test of the note with three sets of random numbers. The theorems were not touched by this |
+
+The referee did not check the cited works, the Lean files, the drawings, Theorems 3 to 7 and 9, or whether 0.2660206… is the best number in Theorem 2 (d).
 
 ## B. The mathematics of the pictures
 

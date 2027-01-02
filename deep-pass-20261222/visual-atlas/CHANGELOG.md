@@ -2,6 +2,12 @@
 
 Agent-written. Newest first.
 
+## 31. The note on fermions after its tenth reading
+- **The two newest proofs had had no third reader. Now they have one.** A sixteenth AI referee was asked to break them: the number 0.2701 in Theorem 2 (d), and both bounds for merging two parties in Proposition 11. It wrote its own programs, and tried 97,262 random states, 16,993 climbs and 19,805 states that are not Gaussian. Its verdict for both: correct as stated.
+- **It found four points beside the steps of the proofs** that were not right or not complete. The most serious one: the note did not say which partial trace it means, and with the ordinary one the formulas are false. All points are repaired, and [REVIEW.md](REVIEW.md) lists them (G93 to G104).
+- **An exact formula for merging two parties** (Proposition 11 (c)), from the referee’s form of the proof: the multi-entropy falls by exactly $2^{2-q}$ times a Rényi-2 entropy. We tested it in exact numbers. Then we looked for it in the literature. For spins it has been known since December 2026, and the note names the author.
+- **Two of our own tests were weaker than they looked.** They passed only because their random numbers are fixed. One dropped small eigenvalues before it added them. The other one used an angle a little outside the condition of the theorem. Both are repaired, and the full check now runs every test of the note with three sets of random numbers. No theorem was touched by this.
+
 ## 30. The five families as solid bodies
 - The five families in which the small worlds end are CAD files now: `models/families.glb`, `.step` and `.stl`. A ball stands at each place of the family, a ring at the silent place, and the lines of the cube hold them together. So one can print them: five pieces, closed, each about 50 millimetres high or less. The panel of [worlds.html](worlds.html) has the files and a path-traced picture.
 - **From a result to a world where one can see it.** In the [ledger](ledger.html) seven results lead to a small world that shows them. Four of them say which of their numbers this atlas counted again with its own program.

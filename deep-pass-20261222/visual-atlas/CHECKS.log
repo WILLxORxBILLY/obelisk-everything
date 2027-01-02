@@ -1,5 +1,5 @@
 Obelisk visual atlas: checks. Agent-written log of tools/check.py.
-Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run at 2027-01-02 11:15 UTC (when the check ran; not part of the theory).
+Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run at 2027-01-02 11:26 UTC (when the check ran; not part of the theory).
 
 1. Data modules against their sources
   pass the source files still have the checksums the atlas was built from: 12 files
@@ -343,6 +343,7 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass every theorem has a proof on the page, and a line that says what would refute it: 11 theorems
   pass every theorem has a test
   pass all tests pass again, and they cover what the page says: 11 tests
+  pass all tests pass with two other sets of random numbers too: 22 runs
   pass Theorem 5: both sides of the identity are the same polynomial, and the expansion for the upper bound has as many terms as the text says, all positive: 50 and 81 terms
   pass the note names what is not in Lean
   pass Figure 1: the three states come out the same again in exact fractions: the first has the value 0, and the last the largest one: -0.0000, 0.1039, 0.2169
@@ -402,7 +403,7 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass plates: no text is cut: {'figure-1.svg': 0, 'figure-2.svg': 0, 'figure-3.svg': 0, 'figure-4.svg': 0, 'papers.svg': 0, 'worlds.svg': 0, 'claims.svg': 0, 'ledger.svg': 0, 'twins.svg': 0, 'shares.svg': 0, 'join.svg': 0, 'lanes.svg': 0, 'islands.svg': 0, 'corrections.svg': 0, 'algebra.svg': 0, 'algebra-2.svg': 0}
   pass plates: none is older than its page or its data: all made from the present files
   pass print: no PDF holds a Type 3 font: 18 files
-  pass print: no word leaves its sheet: 66228 words
+  pass print: no word leaves its sheet: 66862 words
   pass print: no word covers another one, on any plate or figure: []
   pass words: each special word of the list stands in a claim: 33 words
   pass words: each meaning names a source that exists: 23 sources
@@ -428,46 +429,46 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass reading path, step 12: What was wrong, and what was changed: {'shows': 'What was corrected', 'next': 'index.html', 'wide': 0, 'high': 171, 'stage': [456], 'log': []}
   pass reading path: no step is longer than 330 letters: 281
   pass records: a place that a record card names really shows that record: 21 links followed, in 7 views
-  pass index.html: no error, no warning, no network request: ready in 0.9 s with software rendering
+  pass index.html: no error, no warning, no network request: ready in 1.0 s with software rendering
   pass index.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass index.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass results.html: no error, no warning, no network request: ready in 1.9 s with software rendering
+  pass results.html: no error, no warning, no network request: ready in 1.4 s with software rendering
   pass results.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass results.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass gaussian.html: no error, no warning, no network request: ready in 11.0 s with software rendering
+  pass gaussian.html: no error, no warning, no network request: ready in 6.5 s with software rendering
   pass gaussian.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass gaussian.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass papers.html: no error, no warning, no network request: ready in 1.4 s with software rendering
+  pass papers.html: no error, no warning, no network request: ready in 1.3 s with software rendering
   pass papers.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass papers.html: nothing wider than the window, every control named: overflow 0, unnamed 0
   pass worlds.html: no error, no warning, no network request: ready in 3.8 s with software rendering
   pass worlds.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [400], 'tab': True}
   pass worlds.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass claims.html: no error, no warning, no network request: ready in 0.9 s with software rendering
+  pass claims.html: no error, no warning, no network request: ready in 1.1 s with software rendering
   pass claims.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass claims.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass ledger.html: no error, no warning, no network request: ready in 8.0 s with software rendering
+  pass ledger.html: no error, no warning, no network request: ready in 8.8 s with software rendering
   pass ledger.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass ledger.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass twins.html: no error, no warning, no network request: ready in 6.5 s with software rendering
+  pass twins.html: no error, no warning, no network request: ready in 4.6 s with software rendering
   pass twins.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass twins.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass shares.html: no error, no warning, no network request: ready in 5.8 s with software rendering
+  pass shares.html: no error, no warning, no network request: ready in 5.3 s with software rendering
   pass shares.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass shares.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass join.html: no error, no warning, no network request: ready in 6.8 s with software rendering
+  pass join.html: no error, no warning, no network request: ready in 6.5 s with software rendering
   pass join.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass join.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass lanes.html: no error, no warning, no network request: ready in 7.7 s with software rendering
+  pass lanes.html: no error, no warning, no network request: ready in 5.8 s with software rendering
   pass lanes.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass lanes.html: nothing wider than the window, every control named: overflow 0, unnamed 0
   pass islands.html: no error, no warning, no network request: ready in 5.8 s with software rendering
   pass islands.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass islands.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass corrections.html: no error, no warning, no network request: ready in 8.1 s with software rendering
+  pass corrections.html: no error, no warning, no network request: ready in 6.0 s with software rendering
   pass corrections.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass corrections.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass algebra.html: no error, no warning, no network request: ready in 5.6 s with software rendering
+  pass algebra.html: no error, no warning, no network request: ready in 5.7 s with software rendering
   pass algebra.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass algebra.html: nothing wider than the window, every control named: overflow 0, unnamed 0
   pass home: obligations shown: 4
@@ -509,7 +510,7 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass claims.html, light: every coloured pixel has the hue of a role ((select(null),setMode('3d'))): 24261 coloured pixels, 7 of another hue [['#abc7b5', 2], ['#75b7b1', 1]]
   pass claims.html, light: every coloured pixel has the hue of a role (setMode('2d')): 12488 coloured pixels, 0 of another hue 
   pass claims.html, dark: every coloured pixel has the hue of a role (as opened): 15801 coloured pixels, 0 of another hue 
-  pass claims.html, dark: every coloured pixel has the hue of a role (select('P1-cover')): 5913 coloured pixels, 0 of another hue 
+  pass claims.html, dark: every coloured pixel has the hue of a role (select('P1-cover')): 11274 coloured pixels, 0 of another hue 
   pass claims.html, dark: every coloured pixel has the hue of a role ((select(null),setMode('3d'))): 27601 coloured pixels, 7 of another hue [['#3d5f49', 2], ['#3a8d7e', 2]]
   pass claims.html, dark: every coloured pixel has the hue of a role (setMode('2d')): 15801 coloured pixels, 0 of another hue 
   pass ledger.html, light: every coloured pixel has the hue of a role ((choose(null),grantOnly(USED))): 28278 coloured pixels, 0 of another hue 
@@ -721,7 +722,7 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass results, keyboard: Enter on a record id opens the record: **Nothing that has happened forces that.** The same record, 
   pass results, keyboard: Escape closes it: false
   pass gaussian: statements and definitions on the page, in order: ['definition-1', 'definition-2', 'theorem-1', 'theorem-2', 'theorem-3', 'proposition-4', 'theorem-5', 'theorem-6', 'theorem-7', 'theorem-8', 'theorem-9', 'definition-3', 'theorem-10', 'proposition-11']
-  pass gaussian: every formula is set, and no raw markup is left: 2114 formulas
+  pass gaussian: every formula is set, and no raw markup is left: 2152 formulas
   pass gaussian: no formula is wider than its column
   pass gaussian: no dead link, and every record opens
   pass gaussian: statements that say "Review by a human expert: None yet": 11
@@ -892,4 +893,4 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   caught a claim vanishes from the print plate: FAIL claims.svg: claims drawn: page or data has 92, source has 93
   pass every planted fault is caught: PASS self-test: 86 planted faults, 86 caught
 
-PASS 752 checks, 0 failed
+PASS 753 checks, 0 failed

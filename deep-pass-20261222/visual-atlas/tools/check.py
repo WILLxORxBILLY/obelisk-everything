@@ -1444,6 +1444,8 @@ def gaussian_checks():
     if '--quick' not in sys.argv:
         bad = [k for k, t in gs.run_all().items() if t != X['tested'].get(k.replace('_', '-'))]
         ok('all tests pass again, and they cover what the page says', not bad, bad or '%d tests' % len(gs.TESTS))
+        bad = gs.other_numbers()
+        ok('all tests pass with two other sets of random numbers too', not bad, bad or '%d runs' % (2 * len(gs.TESTS)))
     left, right = gs.six()
     high, m = gs.charts()[1], int(re.search(r'then has (\d+) monomials', md)[1])
     ok('Theorem 5: both sides of the identity are the same polynomial, and the expansion for the upper bound has as many terms as the text says, all positive', left == right and m == len(high) and min(high.values()) > 0 and X['chart'] == sorted([*k, v] for k, v in high.items()), '%d and %d terms' % (len(left), m))
