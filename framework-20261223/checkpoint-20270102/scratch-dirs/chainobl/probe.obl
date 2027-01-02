@@ -1,0 +1,15 @@
+model Pair {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+q_neutral = other(a, a)
+q_both    = other(a, b)
+# crossing law on the pair: turn(a, turn(b, turn(a, x))) == turn(turn(a, b), x)
+lhs = turn(a, turn(b, turn(a, a)))
+rhs = turn(turn(a, b), a)
+z   = other(lhs, rhs)
+read zero  = q_neutral
+read rz    = z
+read rboth = q_both
+prove force(zero, 0, rz, 0)
+refute force(zero, 0, rboth, 0)

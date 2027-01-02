@@ -1,0 +1,38 @@
+# One x and one y, other. Both orders of the one act: the same meaning, opposite signed words. Words 0 and 2 are the first way round, 1 and 3 the second; 2 and 3 are made with y.
+model Pair {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+xy = produce(x, y)
+yx = produce(y, x)
+same = other(xy, yx)
+read nothing = [bit(0), bit(0)]
+read left_over = same
+# what is told: the two mean the same
+prove force([nothing], 0, left_over, 0)
+word X = word("X")
+word Z = word("Z")
+word P = enact(X, Z)
+word Q = enact(Z, X)
+word P2 = enact(P, Z)
+word Q2 = enact(Q, Z)
+s0 = enact(P, "sign")
+s1 = enact(Q, "sign")
+s2 = enact(P2, "sign")
+s3 = enact(Q2, "sign")
+read sign = [s0, s1, s2, s3]
+read meaning = [0, 0, 1, 1]
+read first = [0, 1, 0, 1]
+read done = [1, 1, 1, 1]
+# the meaning does not say the sign, and that something was done does not either
+refute covers([meaning], sign)
+prove force([meaning], 0, sign, "free")
+prove force([meaning], 1, sign, "free")
+prove force([done], 0, sign, "free")
+# who was first does
+prove covers([meaning, first], sign)
+# the two ways round are opposite, here and after one more act
+o1 = other(s0, s1)
+o2 = other(s2, s3)
+read opposite = [o1, o2, o1, o2]
+prove force([done], 0, opposite, 1)

@@ -1,0 +1,147 @@
+# N1. The cell: places d, x1, x2, x3 and edges j1, j2, j3 (from d) and e12, e13, e23.
+model Three {
+  port [j1, x1, j2, x2, j3, x3]
+  compare = [[0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 1, 0]]
+}
+n0 = other(j1, j1)
+read zero = n0
+d = other(other(x1, x2), x3)
+y1 = produce(j1, x1)
+y2 = produce(j2, x2)
+y3 = produce(j3, x3)
+k1 = produce(d, y1)
+k2 = produce(d, y2)
+e12 = produce(k1, y2)
+e13 = produce(k1, y3)
+e23 = produce(k2, y3)
+# opposite edges fire
+z1 = produce(j1, e23)
+z2 = produce(j2, e13)
+z3 = produce(j3, e12)
+z4 = other(other(z1, z2), z3)
+# the corners: the three edges that meet at a place
+s0 = other(other(j1, j2), j3)
+s1 = other(other(j1, e12), e13)
+s2 = other(other(j2, e12), e23)
+s3 = other(other(j3, e13), e23)
+# the step takes the four places to the four corners
+t_d = turn(z1, d)
+a_d = other(t_d, s1)
+read r_a_d = a_d
+prove force(zero, 0, r_a_d, 0)
+t_x1 = turn(z1, x1)
+a_x1 = other(t_x1, s0)
+read r_a_x1 = a_x1
+prove force(zero, 0, r_a_x1, 0)
+t_x2 = turn(z1, x2)
+a_x2 = other(t_x2, s3)
+read r_a_x2 = a_x2
+prove force(zero, 0, r_a_x2, 0)
+t_x3 = turn(z1, x3)
+a_x3 = other(t_x3, s2)
+read r_a_x3 = a_x3
+prove force(zero, 0, r_a_x3, 0)
+# it exchanges the two edges that fired, and leaves the other four
+t_j1 = turn(z1, j1)
+b_j1 = other(t_j1, e23)
+read r_b_j1 = b_j1
+prove force(zero, 0, r_b_j1, 0)
+t_e23 = turn(z1, e23)
+b_e23 = other(t_e23, j1)
+read r_b_e23 = b_e23
+prove force(zero, 0, r_b_e23, 0)
+t_j2 = turn(z1, j2)
+b_j2 = other(t_j2, j2)
+read r_b_j2 = b_j2
+prove force(zero, 0, r_b_j2, 0)
+t_j3 = turn(z1, j3)
+b_j3 = other(t_j3, j3)
+read r_b_j3 = b_j3
+prove force(zero, 0, r_b_j3, 0)
+t_e12 = turn(z1, e12)
+b_e12 = other(t_e12, e12)
+read r_b_e12 = b_e12
+prove force(zero, 0, r_b_e12, 0)
+t_e13 = turn(z1, e13)
+b_e13 = other(t_e13, e13)
+read r_b_e13 = b_e13
+prove force(zero, 0, r_b_e13, 0)
+# whichever pair fires, the corner at d comes out
+g2 = turn(z2, x2)
+h2 = other(g2, s0)
+read r_h2 = h2
+prove force(zero, 0, r_h2, 0)
+g3 = turn(z3, x3)
+h3 = other(g3, s0)
+read r_h3 = h3
+prove force(zero, 0, r_h3, 0)
+# the same step leads back
+bb_d = turn(z1, t_d)
+c_d = other(bb_d, d)
+read r_c_d = c_d
+prove force(zero, 0, r_c_d, 0)
+bb_j1 = turn(z1, t_j1)
+c_j1 = other(bb_j1, j1)
+read r_c_j1 = c_j1
+prove force(zero, 0, r_c_j1, 0)
+# the twelve have three rows: faces, across, corners
+case twelve = [d, x1, x2, x3, z1, z2, z3, z4, s0, s1, s2, s3]
+read zeros = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read w_d = compare(d, twelve)
+read w_x1 = compare(x1, twelve)
+read w_x2 = compare(x2, twelve)
+read w_x3 = compare(x3, twelve)
+read w_z1 = compare(z1, twelve)
+read w_z2 = compare(z2, twelve)
+read w_z3 = compare(z3, twelve)
+read w_z4 = compare(z4, twelve)
+read w_s0 = compare(s0, twelve)
+read w_s1 = compare(s1, twelve)
+read w_s2 = compare(s2, twelve)
+read w_s3 = compare(s3, twelve)
+read v_x1 = other(w_x1, w_d)
+prove force(zeros, 0, v_x1, 0)
+read v_x2 = other(w_x2, w_d)
+prove force(zeros, 0, v_x2, 0)
+read v_x3 = other(w_x3, w_d)
+prove force(zeros, 0, v_x3, 0)
+read v_z2 = other(w_z2, w_z1)
+prove force(zeros, 0, v_z2, 0)
+read v_z3 = other(w_z3, w_z1)
+prove force(zeros, 0, v_z3, 0)
+read v_z4 = other(w_z4, w_z1)
+prove force(zeros, 0, v_z4, 0)
+read v_s1 = other(w_s1, w_s0)
+prove force(zeros, 0, v_s1, 0)
+read v_s2 = other(w_s2, w_s0)
+prove force(zeros, 0, v_s2, 0)
+read v_s3 = other(w_s3, w_s0)
+prove force(zeros, 0, v_s3, 0)
+read v_d_z1 = other(w_d, w_z1)
+refute force(zeros, 0, v_d_z1, 0)
+read v_d_s0 = other(w_d, w_s0)
+refute force(zeros, 0, v_d_s0, 0)
+read v_z1_s0 = other(w_z1, w_s0)
+refute force(zeros, 0, v_z1_s0, 0)
+# a wall (d) and the step (z1), three rounds: back. Two rounds: not back.
+o1_d = turn(z1, d)
+q1_d = turn(d, o1_d)
+o2_d = turn(z1, q1_d)
+q2_d = turn(d, o2_d)
+o3_d = turn(z1, q2_d)
+q3_d = turn(d, o3_d)
+m_d = other(q3_d, d)
+read r_m_d = m_d
+prove force(zero, 0, r_m_d, 0)
+o1_j1 = turn(z1, j1)
+q1_j1 = turn(d, o1_j1)
+o2_j1 = turn(z1, q1_j1)
+q2_j1 = turn(d, o2_j1)
+o3_j1 = turn(z1, q2_j1)
+q3_j1 = turn(d, o3_j1)
+m_j1 = other(q3_j1, j1)
+read r_m_j1 = m_j1
+prove force(zero, 0, r_m_j1, 0)
+f2 = other(q2_j1, j1)
+read r_f2 = f2
+prove force(zero, 0, r_f2, 0)

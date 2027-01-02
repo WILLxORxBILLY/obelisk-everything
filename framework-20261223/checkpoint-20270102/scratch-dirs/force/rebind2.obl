@@ -1,0 +1,6 @@
+model M {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+a = turn(b, a)
+read r = a

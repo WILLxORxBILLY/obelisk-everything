@@ -1,0 +1,21 @@
+# Step 122. One pair: three meanings, two signs. All 24 ways to take a thing s and turn it by a c that is other to it, one to four times.
+model Round {
+  case [k0, k1, k2, k3, k4, k5, k6, k7, k8, k9, k10, k11, k12, k13, k14, k15, k16, k17, k18, k19, k20, k21, k22, k23]
+}
+read zero = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read moved1 = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read flipped1 = [0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0]
+read moved2 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read flipped2 = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read moved4 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read flipped4 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+# once: another meaning
+refute force(zero, 0, moved1, 1)
+# twice: the meaning again, and the other sign. So without the sign two turns are nothing
+prove force(zero, 0, moved2, 0)
+prove force(zero, 0, flipped2, 1)
+# four times: the thing again
+prove force(zero, 0, moved4, 0)
+prove force(zero, 0, flipped4, 0)
+# after one turn the sign depends on the sign of c and on the round
+prove force(zero, 0, flipped1, "free")

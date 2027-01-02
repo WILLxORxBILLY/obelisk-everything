@@ -1,0 +1,70 @@
+# K1. A row of six items, and a pair that has no link to it.
+model Apart {
+  port [s0, s1, s2, s3, s4, s5, q1, q2]
+  compare = [[0, 1, 0, 0, 0, 0, 0, 0], [1, 0, 1, 0, 0, 0, 0, 0], [0, 1, 0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 1, 0]]
+}
+# three links from s0 to s3. The firing of the two in the middle is other to both ends.
+l12 = produce(s1, s2)
+case ends3 = [s0, s3]
+read w_l12_ends3 = compare(l12, ends3)
+read v_l12_ends3 = [1, 1]
+read d_l12_ends3 = other(w_l12_ends3, v_l12_ends3)
+read z_l12_ends3 = [0, 0]
+prove force(z_l12_ends3, 0, d_l12_ends3, 0)
+read w_s0_ends3 = compare(s0, ends3)
+read v_s0_ends3 = [0, 0]
+read d_s0_ends3 = other(w_s0_ends3, v_s0_ends3)
+read z_s0_ends3 = [0, 0]
+prove force(z_s0_ends3, 0, d_s0_ends3, 0)
+# items of size two at most: eleven. No one of them is other to both ends of the row, s0 and s5.
+l01 = produce(s0, s1)
+l23 = produce(s2, s3)
+l34 = produce(s3, s4)
+l45 = produce(s4, s5)
+case small = [s0, s1, s2, s3, s4, s5, l01, l12, l23, l34, l45]
+read w_s0_small = compare(s0, small)
+read v_s0_small = [0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0]
+read d_s0_small = other(w_s0_small, v_s0_small)
+read z_s0_small = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(z_s0_small, 0, d_s0_small, 0)
+read w_s5_small = compare(s5, small)
+read v_s5_small = [0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1]
+read d_s5_small = other(w_s5_small, v_s5_small)
+read z_s5_small = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(z_s5_small, 0, d_s5_small, 0)
+# without the limit, one more firing joins the ends
+t = produce(l12, l34)
+case ends = [s0, s5]
+read w_t_ends = compare(t, ends)
+read v_t_ends = [1, 1]
+read d_t_ends = other(w_t_ends, v_t_ends)
+read z_t_ends = [0, 0]
+refute force(z_t_ends, 0, d_t_ends, 0)
+# only start items act: slower, but the row is joined all the same
+k2 = produce(l01, s2)
+k3 = produce(k2, s3)
+k4 = produce(k3, s4)
+k5 = produce(k4, s5)
+read w_k5_ends = compare(k5, ends)
+read v_k5_ends = [1, 1]
+read d_k5_ends = other(w_k5_ends, v_k5_ends)
+read z_k5_ends = [0, 0]
+prove force(z_k5_ends, 0, d_k5_ends, 0)
+# the pair with no link: what it makes is silent to the row, and to what the row makes
+g = produce(q1, q2)
+case row = [s0, s1, s2, s3, s4, s5, l12, t, k5]
+read w_q1_row = compare(q1, row)
+read v_q1_row = [0, 0, 0, 0, 0, 0, 0, 0, 0]
+read d_q1_row = other(w_q1_row, v_q1_row)
+read z_q1_row = [0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(z_q1_row, 0, d_q1_row, 0)
+read w_q2_row = compare(q2, row)
+read v_q2_row = [0, 0, 0, 0, 0, 0, 0, 0, 0]
+read d_q2_row = other(w_q2_row, v_q2_row)
+read z_q2_row = [0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(z_q2_row, 0, d_q2_row, 0)
+read w_g_row = compare(g, row)
+read v_g_row = [0, 0, 0, 0, 0, 0, 0, 0, 0]
+read d_g_row = other(w_g_row, v_g_row)
+read z_g_row = [0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(z_g_row, 0, d_g_row, 0)

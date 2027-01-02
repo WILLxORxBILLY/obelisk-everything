@@ -1,0 +1,67 @@
+# S2. What the kept start items can see (step 83).
+model Tetra {
+  port [j01, x01, j02, x02, j03, x03, j12, x12, j23, x23, j31, x31]
+  compare = [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]]
+}
+n0 = other(j01, j01)
+read zero = n0
+p0_01 = other(n0, x01)
+p0_02 = other(p0_01, x02)
+p0_03 = other(p0_02, x03)
+p0 = other(p0_03, n0)
+p1_01 = other(n0, x01)
+p1_12 = other(p1_01, x12)
+p1_31 = other(p1_12, x31)
+p1 = other(p1_31, n0)
+p2_02 = other(n0, x02)
+p2_12 = other(p2_02, x12)
+p2_23 = other(p2_12, x23)
+p2 = other(p2_23, n0)
+p3_03 = other(n0, x03)
+p3_23 = other(p3_03, x23)
+p3_31 = other(p3_23, x31)
+p3 = other(p3_31, n0)
+f0_01 = produce(p0, j01)
+f0_02 = produce(p0, j02)
+f0_03 = produce(p0, j03)
+f1_01 = produce(p1, j01)
+f1_12 = produce(p1, j12)
+f1_31 = produce(p1, j31)
+f2_02 = produce(p2, j02)
+f2_12 = produce(p2, j12)
+f2_23 = produce(p2, j23)
+f3_03 = produce(p3, j03)
+f3_23 = produce(p3, j23)
+f3_31 = produce(p3, j31)
+case start = [p0, p1, p2, p3, j01, j02, j03, j12, j23, j31]
+read none = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+# the two items of a step are silent to each other: no order is needed
+case second = [f1_01]
+read o = [0]
+read s0 = compare(f0_01, second)
+prove force(o, 0, s0, 0)
+# a loop of edge charges is not nothing, but no start item is other to it
+loop = other(other(j01, j12), j02)
+d_loop_n0 = other(loop, n0)
+read r_loop_n0 = d_loop_n0
+refute force(zero, 0, r_loop_n0, 0)
+read rl = compare(loop, start)
+prove force(none, 0, rl, 0)
+# the triangle twice, for the edge 03: it is seen
+gj03_1a = turn(f0_01, j03)
+gj03_1 = turn(f1_01, gj03_1a)
+gj03_2a = turn(f1_12, gj03_1)
+gj03_2 = turn(f2_12, gj03_2a)
+gj03_3a = turn(f2_02, gj03_2)
+gj03_3 = turn(f0_02, gj03_3a)
+gj03_4a = turn(f0_01, gj03_3)
+gj03_4 = turn(f1_01, gj03_4a)
+gj03_5a = turn(f1_12, gj03_4)
+gj03_5 = turn(f2_12, gj03_5a)
+gj03_6a = turn(f2_02, gj03_5)
+gj03_6 = turn(f0_02, gj03_6a)
+gj03 = other(gj03_6, n0)
+read r1 = compare(gj03, start)
+read r2 = compare(j03, start)
+read r3 = other(r1, r2)
+refute force(none, 0, r3, 0)

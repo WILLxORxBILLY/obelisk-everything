@@ -1,0 +1,8 @@
+PConverse415.lean:119:0: warning: automatically included section variable(s) unused in theorem 'Converse.converse':
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Converse.center_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Converse.coeff_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Converse.converse' depends on axioms: [propext, Classical.choice, Quot.sound]

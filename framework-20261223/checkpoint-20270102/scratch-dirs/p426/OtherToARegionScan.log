@@ -1,0 +1,8 @@
+edge weight w = 0.03404. P at (20,0) and (12,16), both 20 away, times 20^3 / kappa: 1.004, 0.998, kappa = sqrt(8w)/(8 pi) = 0.02076
+square         border ['128', '256', '512'] links cut [128, 256, 512] C ['24.81', '56.92', '128.48'] | growth of C / border for each doubling, over 2 kappa log 2: ['0.991', '0.993']
+on its corner  border ['127', '257', '512'] links cut [180, 364, 724] C ['26.48', '61.00', '135.84'] | growth of C / border for each doubling, over 2 kappa log 2: ['0.990', '0.992']
+round          border ['126', '251', '502'] links cut [164, 324, 644] C ['27.81', '62.65', '139.53'] | growth of C / border for each doubling, over 2 kappa log 2: ['0.976', '0.988']
+C / border itself at the edge, for square, on its corner, round, at borders near 128, 256, 512: [['0.1938', '0.2081', '0.2213'], ['0.2223', '0.2370', '0.2493'], ['0.2509', '0.2653', '0.2778']]
+below the edge, e0 = 0.3 : C / border for square, on its corner, round, at two sizes: [['0.0641', '0.0643'], ['0.0768', '0.0769'], ['0.0741', '0.0739']]
+below the edge, e0 = 0.1 : C / border for square, on its corner, round, at two sizes: [['0.1114', '0.1122'], ['0.1256', '0.1263'], ['0.1238', '0.1237']]
+what is shared just adds up: yes. Free electrons, 24 by 24, a piece of 8 by 8: spread of the number 2.594666, sum of |G|^2 across the border 2.594666

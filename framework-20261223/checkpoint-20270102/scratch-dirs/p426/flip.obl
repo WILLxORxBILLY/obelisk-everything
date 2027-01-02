@@ -1,0 +1,24 @@
+# Step 450. Two things that are alike. w and v are other to s and silent to each other. No comparison tells them apart. turn(y, x) is what y makes of x. What all ways come to is counted in checks/TwoAlikeScan.py.
+model Alike {
+  port [s, w, v]
+  compare = [[0, 1, 1], [1, 0, 0], [1, 0, 0]]
+}
+case all = [s, w, v]
+zero = other(s, s)
+read none = compare(zero, all)
+# alike: what w and v make together is silent to all
+read a1 = compare(other(w, v), all)
+prove force(none, 0, a1, 0)
+# two ways to one meaning: what w makes of s, and what v makes of s
+read a2 = compare(other(turn(w, s), turn(v, s)), all)
+prove force(none, 0, a2, 0)
+# and it is not s: s itself tells them apart
+read a3 = [compare(other(turn(w, s), s), s)]
+read b3 = [1]
+prove force(a3, 1, b3, 1)
+prove force(b3, 1, a3, 1)
+# both, in the one order and in the other: two more ways, and both mean s again
+read a4 = compare(other(turn(v, turn(w, s)), s), all)
+prove force(none, 0, a4, 0)
+read a5 = compare(other(turn(w, turn(v, s)), s), all)
+refute force(none, 0, a5, 0)

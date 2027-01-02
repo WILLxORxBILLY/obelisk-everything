@@ -1,0 +1,6 @@
+row(){ echo "read $1 = compare($2, start)"; }
+echo "case start = [p0, p1, p2, p3, j01, j02, j03, j12, j23, j31]"; echo "read none = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]"
+echo "# the two items of a step are silent to each other: no order is needed"; echo "case second = [f1_01]"; echo "read o = [0]"; echo "read s0 = compare(f0_01, second)"; echo "prove force(o, 0, s0, 0)"
+echo "# a loop of edge charges is not nothing, but no start item is other to it"; echo "loop = other(other(j01, j12), j02)"; is loop n0 refute; row rl loop; echo "prove force(none, 0, rl, 0)"
+echo "# the triangle twice, for the edge 03: it is seen"; walk g j03 0 1 2 0 1 2 0; row r1 gj03; row r2 j03; echo "read r3 = other(r1, r2)"; echo "refute force(none, 0, r3, 0)"
+} > S2_what_is_seen.obl

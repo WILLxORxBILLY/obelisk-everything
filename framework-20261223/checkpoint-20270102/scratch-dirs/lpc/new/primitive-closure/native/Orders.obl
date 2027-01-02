@@ -1,0 +1,48 @@
+# Two acts on one x, in both orders. a and v are silent to each other; u is other to a. x is other to all three. `produce` is the making of two others: nothing if the two are silent.
+model Orders {
+  port [x, a, v, u]
+  compare = [[0, 1, 1, 1], [1, 0, 0, 1], [1, 0, 0, 0], [1, 1, 0, 0]]
+}
+read nothing = [bit(0), bit(0), bit(0), bit(0)]
+# a and v: both orders can be done, and both mean the same
+av = produce(produce(x, a), v)
+va = produce(produce(x, v), a)
+g1 = other(av, va)
+read both_same = g1
+read there = av
+prove force([nothing], 0, both_same, 0)
+prove force([nothing], 0, there, "free")
+# what stands between is not the same: comparing tells which act came first
+g2 = other(produce(x, a), produce(x, v))
+read between = g2
+prove force([nothing], 0, between, "free")
+# a and u, other to each other: after the one the other can not act. Both orders give nothing
+au = produce(produce(x, a), u)
+ua = produce(produce(x, u), a)
+read first_a = au
+read first_u = ua
+prove force([nothing], 0, first_a, 0)
+prove force([nothing], 0, first_u, 0)
+# the words: silent actors leave no minus between the two orders, other actors would leave one
+word X = word("XX")
+word A = word("ZI")
+word V = word("IZ")
+word U = word("XI", "ZI")
+c1 = other(enact(enact(X, A), "sign"), enact(enact(A, X), "sign"))
+c2 = other(enact(enact(X, V), "sign"), enact(enact(V, X), "sign"))
+c3 = other(enact(enact(A, V), "sign"), enact(enact(V, A), "sign"))
+c4 = other(enact(enact(X, U), "sign"), enact(enact(U, X), "sign"))
+c5 = other(enact(enact(A, U), "sign"), enact(enact(U, A), "sign"))
+read words_like_ports = [c1, c2, c3, c4]
+read wanted = [1, 1, 0, 1]
+w = other(c5, 1)
+read off = [other(c1, 1), other(c2, 1), c3, other(c4, 1)]
+read off5 = [w, w, w, w]
+prove force([nothing], 0, off, 0)
+prove force([nothing], 0, off5, 0)
+m1 = other(enact(enact(X, A, V), "sign"), enact(enact(X, V, A), "sign"))
+m2 = other(enact(enact(X, A, U), "sign"), enact(enact(X, U, A), "sign"))
+read minus_av = [m1, m1, m1, m1]
+read minus_au = [m2, m2, m2, m2]
+prove force([nothing], 0, minus_av, 0)
+prove force([nothing], 0, minus_au, 1)

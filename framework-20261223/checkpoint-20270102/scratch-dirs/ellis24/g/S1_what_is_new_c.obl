@@ -1,0 +1,79 @@
+# S1. The model of step 102: x and y, the disclosed t and s, and their readers W and V.
+model First {
+  port [x, y, t, s, W, V]
+  compare = [[0, 1, 1, 1, 0, 0], [1, 0, 1, 1, 0, 0], [1, 1, 0, 0, 1, 0], [1, 1, 0, 0, 0, 1], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0]]
+}
+p = produce(x, y)
+p2 = produce(y, x)
+c = other(x, y)
+ct = other(c, t)
+b2 = other(ct, V)
+cs = other(c, s)
+a3 = other(cs, W)
+case side1 = [x, y]
+case side2 = [W, b2]
+case side3 = [a3, V]
+k = other(p, t)
+# what x and y really make, [x, y] and [y, x], is on side 1 only
+read w_p_side1 = compare(p, side1)
+read v_p_side1 = [1, 1]
+read g_p_side1 = other(w_p_side1, v_p_side1)
+read z_p_side1 = [0, 0]
+prove force(z_p_side1, 0, g_p_side1, 0)
+read w_p_side2 = compare(p, side2)
+read v_p_side2 = [0, 0]
+read g_p_side2 = other(w_p_side2, v_p_side2)
+read z_p_side2 = [0, 0]
+prove force(z_p_side2, 0, g_p_side2, 0)
+read w_p_side3 = compare(p, side3)
+read v_p_side3 = [0, 0]
+read g_p_side3 = other(w_p_side3, v_p_side3)
+read z_p_side3 = [0, 0]
+prove force(z_p_side3, 0, g_p_side3, 0)
+read w_p2_side1 = compare(p2, side1)
+read v_p2_side1 = [1, 1]
+read g_p2_side1 = other(w_p2_side1, v_p2_side1)
+read z_p2_side1 = [0, 0]
+prove force(z_p2_side1, 0, g_p2_side1, 0)
+read w_p2_side2 = compare(p2, side2)
+read v_p2_side2 = [0, 0]
+read g_p2_side2 = other(w_p2_side2, v_p2_side2)
+read z_p2_side2 = [0, 0]
+prove force(z_p2_side2, 0, g_p2_side2, 0)
+read w_p2_side3 = compare(p2, side3)
+read v_p2_side3 = [0, 0]
+read g_p2_side3 = other(w_p2_side3, v_p2_side3)
+read z_p2_side3 = [0, 0]
+prove force(z_p2_side3, 0, g_p2_side3, 0)
+# the disclosed t is on all three
+read w_t_side1 = compare(t, side1)
+read v_t_side1 = [1, 1]
+read g_t_side1 = other(w_t_side1, v_t_side1)
+read z_t_side1 = [0, 0]
+prove force(z_t_side1, 0, g_t_side1, 0)
+read w_t_side2 = compare(t, side2)
+read v_t_side2 = [1, 0]
+read g_t_side2 = other(w_t_side2, v_t_side2)
+read z_t_side2 = [0, 0]
+prove force(z_t_side2, 0, g_t_side2, 0)
+read w_t_side3 = compare(t, side3)
+read v_t_side3 = [1, 0]
+read g_t_side3 = other(w_t_side3, v_t_side3)
+read z_t_side3 = [0, 0]
+prove force(z_t_side3, 0, g_t_side3, 0)
+# the rest k is not zero. x and y do not see it, and W does.
+n0 = other(x, x)
+read zero = n0
+read rk = k
+refute force(zero, 0, rk, 0)
+read w_k_side1 = compare(k, side1)
+read v_k_side1 = [0, 0]
+read g_k_side1 = other(w_k_side1, v_k_side1)
+read z_k_side1 = [0, 0]
+prove force(z_k_side1, 0, g_k_side1, 0)
+case readers = [W, V]
+read w_k_readers = compare(k, readers)
+read v_k_readers = [1, 0]
+read g_k_readers = other(w_k_readers, v_k_readers)
+read z_k_readers = [0, 0]
+refute force(z_k_readers, 0, g_k_readers, 0)

@@ -1,0 +1,10 @@
+model T {
+ case [c0,c1,c2,c3]
+}
+read a = [1,1,0,0]
+read b = [1,0,1,0]
+read c = [1,0,0,0]
+read unit = [1,1,1,1]
+read z = [0,0,0,0]
+prove force(unit, 1, other(change(a, b), c), 0)
+refute force(z, 1, unit, 0)

@@ -1,0 +1,30 @@
+de-0/s/264500764425/scratchpad/ellis3; mkdir -p $D/raw $D/out; cd $D && python3 - <<'E'
+import json
+p='/root/.claude/projects/-home-user-obelisk-everything/04fddef5-4a21-52df-9f18-fea18c440a32.jsonl'
+best=None
+for line in open(p,encoding='utf-8'):
+if '===== Halves.lean =====' in line and '===== TWO-HALVES.md =====' in line:
+    d=json.loads(line); stack=[d]
+    while stack:
+        o=stack.pop()
+        if isinstance(o,str) and '===== Halves.lean =====' in o and '===== TWO-HALVES.md =====' in o: best=o
+        elif isinstance(o,dict): stack+=o.values()
+        elif isinstance(o,list): stack+=o
+s=best; print(len(s) if s else None)
+def grab(name, fence_open, fence_close):
+i=s.find(f'===== {name} =====')
+a=s.find(fence_open,i)+len(fence_open)
+b=s.find(fence_close,a)
+seg=s[a:b]
+lines=seg.split('\n')
+return '\n'.join(l[4:] if l.startswith('    ') else l for l in lines)+'\n'
+open('raw/Halves.raw','w').write(grab('Halves.lean','```lean\n','\n    ```'))
+open('raw/Gravity.raw','w').write(grab('Gravity.lean','```lean\n','\n    ```'))
+open('raw/Observers.raw','w').write(grab('Observers.lean','```lean\n','\n    ```'))
+open('raw/gen3.raw','w').write(grab('gen.sh','```bash\n','\n    ```'))
+open('raw/TWO.raw','w').write(grab('TWO-HALVES.md','~~~markdown\n','\n    ~~~'))
+E
+ls -la raw | tail -5; S=/tmp/claude-0/s/264500764425; python3 -I $S/turok_restore.py $D/raw $D/out Halves.raw=12172f8342aa218e356ef35fbe869b9c7d5ffb17e7c1f93637dbb3dcd7f8e2ec Gravity.raw=9ea2794b4eec2bed9c384a411f9c83cabd1f7e46a304e9e202bbb0ccb2888f76 Observers.raw=5b92d004144a65258c1d7e953c38a7f9391e69a59762e310d4de885c8b7472ca; python3 -c "
+import html,hashlib
+for f,h in [('gen3','5ba3a25d2f6ceb4e5893b6494e6aeb1b53c02770d2ca1f08b54820cb4d724354'),('TWO','310a7adcdf04ae2098a8ed23c002e8df5b652dbe4ef5c2d6c470cdaf86ab7a56')]:
+t=html.unescape(open('$D/raw/'+f+'.raw').read()); print(f, hashlib.sha256(t.encode()).hexdigest()==h); open('$D/out/'+f+'.txt','w').write(t)

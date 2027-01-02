@@ -1,0 +1,33 @@
+# Step 93. Billy, Dec 29: whether two things are compared depends on those two only. All 64 such laws on one pair; z means x + y. A case is a law, named by its answers on xy, yx, xz, zx, yz, zy.
+# force(kept, 0, q, v) reads the group of the first case, the law that allows every pair. Lean, every frame: checks/OnlyThoseTwo.lean.
+model Laws {
+  case [r111111, r111110, r111101, r111100, r111011, r111010, r111001, r111000, r110111, r110110, r110101, r110100, r110011, r110010, r110001, r110000, r101111, r101110, r101101, r101100, r101011, r101010, r101001, r101000, r100111, r100110, r100101, r100100, r100011, r100010, r100001, r100000, r011111, r011110, r011101, r011100, r011011, r011010, r011001, r011000, r010111, r010110, r010101, r010100, r010011, r010010, r010001, r010000, r001111, r001110, r001101, r001100, r001011, r001010, r001001, r001000, r000111, r000110, r000101, r000100, r000011, r000010, r000001, r000000]
+}
+read p_xy = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read p_yx = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read p_xz = [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+read p_zx = [1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]
+read p_yz = [1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0]
+read p_zy = [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]
+read no_xy = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+# a shared turn must not change the answer: the turn by x swaps y and z, the turn by y swaps x and z
+t1 = other(p_xy, p_xz)
+t2 = other(p_yx, p_zx)
+t3 = other(p_yz, p_zy)
+t4 = other(p_xy, p_zy)
+t5 = other(p_yx, p_yz)
+t6 = other(p_xz, p_zx)
+# the law names nothing, and x with y is allowed: then every other pair is allowed
+prove force([t1, t2, t3, t4, t5, t6, no_xy], 0, p_yx, 1)
+prove force([t1, t2, t3, t4, t5, t6, no_xy], 0, p_xz, 1)
+prove force([t1, t2, t3, t4, t5, t6, no_xy], 0, p_zx, 1)
+prove force([t1, t2, t3, t4, t5, t6, no_xy], 0, p_yz, 1)
+prove force([t1, t2, t3, t4, t5, t6, no_xy], 0, p_zy, 1)
+# only that it names nothing: whether any pair is allowed stays free (decision 1 settles it)
+prove force([t1, t2, t3, t4, t5, t6], 0, p_xy, "free")
+# only that x with y is allowed: the rest stays free
+prove force([no_xy], 0, p_yx, "free")
+prove force([no_xy], 0, p_xz, "free")
+prove force([no_xy], 0, p_zx, "free")
+prove force([no_xy], 0, p_yz, "free")
+refute force([no_xy], 0, p_zy, "free")

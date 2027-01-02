@@ -1,0 +1,16 @@
+# The place rule n_p = 1 mod 4, by pairing glue classes with their complements.  Agent-written, 2026-12-30.  Eight words only.
+# A case is a kind of place in one pattern (proof.py, proof2.py: all 4^7 * 2^6 or 4^4 * 2^2 * 2^10 glue classes).
+# INPUT: first = pattern d4^4 d8^2 d10.  pairs = every pair {g, g + all-ones} other than {0, all-ones} adds to 0 mod 4.  base1 = 0 and the all-ones class add to 1 mod 4.
+model Place { case [first_d10, first_d4, first_d8, first_free, second_d6, second_e7, second_free] }
+read one = [1,1,1,1,1,1,1]
+read first = [1,1,1,1,0,0,0]
+read pairs = [1,1,1,1,0,0,0]
+read base1 = [1,1,1,1,0,0,0]
+# the pairing proves the rule in the first pattern at every kind of place
+refute force(first,1,pairs,1)
+prove force(first,1,base1,1)
+# and fails in the second
+prove force(other(one,first),1,pairs,0)
+prove covers([first], pairs)
+prove covers([pairs], base1)
+refute covers([one], pairs)

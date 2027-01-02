@@ -1,0 +1,102 @@
+# O1. The start: x1 - j1 - d - j2 - x2 in a row, and j3 at d. A dash = other. Nothing else is supplied.
+model Six {
+  port [x1, j1, d, j2, x2, j3]
+  compare = [[0, 1, 0, 0, 0, 0], [1, 0, 1, 0, 0, 0], [0, 1, 0, 1, 0, 1], [0, 0, 1, 0, 1, 0], [0, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0]]
+}
+n0 = other(j1, j1)
+read zero = n0
+# firing makes the fourth place and the other three edges
+m1 = produce(x1, j1)
+m2 = produce(m1, d)
+m3 = produce(m2, j2)
+m4 = produce(m3, x2)
+m5 = produce(m4, j3)
+m6 = produce(m5, d)
+m7 = produce(m6, j1)
+m8 = produce(m7, j2)
+m9 = produce(m8, d)
+m10 = produce(m9, j3)
+m11 = produce(x1, j1)
+m12 = produce(m11, d)
+m13 = produce(m12, j2)
+m14 = produce(m13, x2)
+m15 = produce(j1, d)
+m16 = produce(m15, j2)
+m17 = produce(m16, x2)
+m18 = produce(m17, j3)
+m19 = produce(m18, d)
+m20 = produce(m19, j2)
+m21 = produce(x1, j1)
+m22 = produce(m21, d)
+m23 = produce(m22, j2)
+m24 = produce(m23, j3)
+m25 = produce(m24, d)
+m26 = produce(m25, j1)
+# four places, silent to each other
+case places = [d, x1, x2, m10]
+read none = [0, 0, 0, 0]
+read w_d = compare(d, places)
+read v_d = [0, 0, 0, 0]
+read g_d = other(w_d, v_d)
+prove force(none, 0, g_d, 0)
+read w_x1 = compare(x1, places)
+read v_x1 = [0, 0, 0, 0]
+read g_x1 = other(w_x1, v_x1)
+prove force(none, 0, g_x1, 0)
+read w_x2 = compare(x2, places)
+read v_x2 = [0, 0, 0, 0]
+read g_x2 = other(w_x2, v_x2)
+prove force(none, 0, g_x2, 0)
+read w_m10 = compare(m10, places)
+read v_m10 = [0, 0, 0, 0]
+read g_m10 = other(w_m10, v_m10)
+prove force(none, 0, g_m10, 0)
+# six edges, one for each pair of places
+read w_j1 = compare(j1, places)
+read v_j1 = [1, 1, 0, 0]
+read g_j1 = other(w_j1, v_j1)
+prove force(none, 0, g_j1, 0)
+read w_j2 = compare(j2, places)
+read v_j2 = [1, 0, 1, 0]
+read g_j2 = other(w_j2, v_j2)
+prove force(none, 0, g_j2, 0)
+read w_j3 = compare(j3, places)
+read v_j3 = [1, 0, 0, 1]
+read g_j3 = other(w_j3, v_j3)
+prove force(none, 0, g_j3, 0)
+read w_m14 = compare(m14, places)
+read v_m14 = [0, 1, 1, 0]
+read g_m14 = other(w_m14, v_m14)
+prove force(none, 0, g_m14, 0)
+read w_m20 = compare(m20, places)
+read v_m20 = [0, 1, 0, 1]
+read g_m20 = other(w_m20, v_m20)
+prove force(none, 0, g_m20, 0)
+read w_m26 = compare(m26, places)
+read v_m26 = [0, 0, 1, 1]
+read g_m26 = other(w_m26, v_m26)
+prove force(none, 0, g_m26, 0)
+# the law: each loop is the place opposite
+l0 = other(other(m14, m20), m26)
+h0 = other(l0, d)
+read r0 = h0
+prove force(zero, 0, r0, 0)
+l1 = other(other(j2, j3), m26)
+h1 = other(l1, x1)
+read r1 = h1
+prove force(zero, 0, r1, 0)
+l2 = other(other(j1, j3), m20)
+h2 = other(l2, x2)
+read r2 = h2
+prove force(zero, 0, r2, 0)
+l3 = other(other(j1, j2), m14)
+h3 = other(l3, m10)
+read r3 = h3
+prove force(zero, 0, r3, 0)
+# the step: two opposite edges fire, and the place d goes to a corner
+z = produce(j1, m26)
+t = turn(z, d)
+s = other(other(j1, m14), m20)
+u = other(t, s)
+read ru = u
+refute force(zero, 0, ru, 0)

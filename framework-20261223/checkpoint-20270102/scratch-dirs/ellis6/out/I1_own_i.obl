@@ -1,0 +1,59 @@
+# I1. Three charge planes and one profile on all three. The joint profile g is charged and silent to what is left: it is step 62's kept item, the i.
+# What is left is two charge planes: the two ways round. Each has three uncharged profiles, other to each other: step 62's pattern, with no disclosure.
+model Three {
+  port [j1, x1, j2, x2, j3, x3]
+  compare = [[0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 1, 0]]
+}
+y1 = other(j1, x1)
+y2 = other(j2, x2)
+y3 = other(j3, x3)
+g = other(other(x1, x2), x3)
+r1 = other(j2, y3)
+r2 = other(y1, j3)
+r3 = other(j1, y2)
+b1 = other(y2, j3)
+b2 = other(j1, y3)
+b3 = other(y1, j2)
+g1 = other(r1, g)
+case ways = [r1, r2, r3, b1, b2, b3, g, g1]
+read none = [0, 0, 0, 0, 0, 0, 0, 0]
+read wg = compare(g, ways)
+prove force(none, 0, wg, 0)
+read w1 = compare(r1, ways)
+read w2 = compare(r2, ways)
+read w3 = compare(r3, ways)
+read v1 = compare(b1, ways)
+read v2 = compare(b2, ways)
+read v3 = compare(b3, ways)
+read e1 = [0, 1, 1, 0, 0, 0, 0, 0]
+read e2 = [1, 0, 1, 0, 0, 0, 0, 1]
+read e3 = [1, 1, 0, 0, 0, 0, 0, 1]
+read f1 = [0, 0, 0, 0, 1, 1, 0, 0]
+read f2 = [0, 0, 0, 1, 0, 1, 0, 0]
+read f3 = [0, 0, 0, 1, 1, 0, 0, 0]
+read m1 = other(w1, e1)
+read m2 = other(w2, e2)
+read m3 = other(w3, e3)
+read n1 = other(v1, f1)
+read n2 = other(v2, f2)
+read n3 = other(v3, f3)
+prove force(none, 0, m1, 0)
+prove force(none, 0, m2, 0)
+prove force(none, 0, m3, 0)
+prove force(none, 0, n1, 0)
+prove force(none, 0, n2, 0)
+prove force(none, 0, n3, 0)
+# charge (step 23): the number of planes that are not neither, by twos. The six ways are uncharged; g, and a way with g, are charged.
+read aj1 = compare(j1, ways)
+read ax1 = compare(x1, ways)
+read aj2 = compare(j2, ways)
+read ax2 = compare(x2, ways)
+read aj3 = compare(j3, ways)
+read ax3 = compare(x3, ways)
+read c1 = other(other(aj1, ax1), change(aj1, ax1))
+read c2 = other(other(aj2, ax2), change(aj2, ax2))
+read c3 = other(other(aj3, ax3), change(aj3, ax3))
+read charge = other(other(c1, c2), c3)
+read withg = [0, 0, 0, 0, 0, 0, 1, 1]
+prove force(withg, 0, charge, 0)
+prove force(withg, 1, charge, 1)

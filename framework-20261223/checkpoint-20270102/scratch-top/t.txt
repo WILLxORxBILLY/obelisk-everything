@@ -1,0 +1,618 @@
+OBELISK                                            F O U N D AT I O N S
+
+
+     OBELISK   /   04   •   20 DEC 2026
+
+
+
+     The missing
+     foundations
+     Critical binary width, entropy and P versus NP. A
+     correction to the portfolio audit.
+
+
+01      What the ranking missed
+02      How one bit forces 16 records
+03      Why every nonzero report appears
+04      Seven states and four different counts
+05      Exact bound at full affine width
+06      The sharp bound without a height limit
+07      Which entropy is being measured?
+08      When influence overstates entropy
+09      What P orthogonal to NP means
+10      Two assignments to the same formula
+11      One sequence across all records
+12      What survives the proof checks
+13      Sources and prior art
+
+Tap any title. Each chapter links back to this page.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                1 / 14
+OBELISK                                     F O U N D AT I O N S
+
+
+01 / PORTFOLIO CORRECTION                       CONTENTS
+
+
+
+Three entries, one question
+What does a record have to preserve when the next
+question is chosen later?
+Page 158 of the research register put MS131, “P
+versus NP through orthogonality,” in the archive. Two P
+vs NP histories in the earlier GrandFinal index contained
+only metadata, covering 383 and 481 positions. That
+index could never certify full coverage.
+Page 195 separated P07 (which differences occur) from
+P08 (how much information the record carries). The first
+went to the archive. The second went to Wave 3. The
+separation between their answers is the interesting part.
+
+  Revised decision
+  Put all three in the foundations chapter with the
+  detector and memory results. Lead with the sharp
+  information bounds. Treat the complexity
+  equivalence as the test of what those bounds can
+  prove.
+
+
+The 50 rankings assessed publication prospects. They
+missed part of the mathematical argument. B03a’s
+technical ranking is unaffected by this correction.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                         2 / 14
+OBELISK                                       F O U N D AT I O N S
+
+
+02 / ONE QUESTION, MANY FUTURES                   CONTENTS
+
+
+
+One bit, sixteen records
+Over a binary vector space let B be nondegenerate and
+alternating. A turn about q sends x to x + B(q, x)q . The
+detector reads B(j, x). Store a record before choosing
+any word of up to h turns, including the empty word.
+
+Connect the root j and allowed axes wherever
+B(u, q) = 1. Let Lh span the vertices within h steps of
+                    ​
+
+
+
+
+the root. On the full space, even for arbitrary
+deterministic encoding,
+                        Mh = 2dim Lh .
+                           ​
+                                     ​
+
+
+
+
+Pulling a reading back through one turn adds
+B(u, q)B(q, x). Induction gives exactly the stated span.
+Two inputs agree on all future answers precisely when
+their difference lies in L⊥
+                          h . Count its cosets. On a
+                               ​
+
+
+
+
+restricted domain count only occupied cosets.
+
+  Four basis vectors with all distinct pairs positive
+  Take j = A+B+C. The reading is d. Turning D
+  exposes total parity. A then D exposes a, and
+  likewise for b and c. Depths 0, 1 and 2 require 2 →
+  4 → 16 records.
+
+
+Every fixed word still asks a linear question. The
+exponential is a cost of reuse.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                           3 / 14
+OBELISK                                       F O U N D AT I O N S
+
+
+03 / CRITICAL BINARY EXPONENTIAL                  CONTENTS
+
+
+
+The other exponential
+Let W be the distinctions to detect. Assume allowed
+binary tests are XOR-closed. A cover sends no member
+of W to zero. If the minimum cover width is d, then
+
+                  min ∣R(W )∣ = 2d − 1.
+                            ​
+
+
+
+
+                 covers R
+
+If a nonzero report v is absent, quotient by the line it
+spans. Only zero and v now map to zero. All new
+coordinates are XORs of old ones. Repeat until every
+nonzero report appears. At minimum width this must
+already hold.
+
+Eight positions
+Even subsets modulo complement give six dimensions.
+I checked which of 2,825 linear kernels avoid the
+required differences.
+
+ Detect against zero               Bits       Optima
+
+ 28 exchanges                      3          30
+
+ 35 balanced splits                4          56
+
+ All 63 differences                6          1
+
+
+The three bits detect every exchange. They need not
+identify which exchange occurred.
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                           4 / 14
+OBELISK                                        F O U N D AT I O N S
+
+
+04 / THE DECISIVE EXAMPLE                          CONTENTS
+
+
+Seven states are enough
+Put L, R below both B, C with no other comparisons.
+Activate each point independently with probability ½.
+Record the activated points and everything below them.
+This set is called an ideal.
+
+ Quantity                             Exact value
+
+ Distinct ideals                      7
+
+ Distinct XOR differences             16 incl. zero
+
+ Affine width                         4 bits
+
+ Arbitrary fixed width                3 bits
+
+ Shannon entropy                      2.5 bits
+
+
+If both upper points are off, four lower subsets occur with
+probability 1/16 each. Otherwise the three nonempty
+upper choices each have probability 1/4 and force both
+lowers on.
+Every nonzero difference occurs. Any affine compression
+would lose one. Yet one OR is enough for an optimal
+three-bit code,
+                (L ⊕ B, R ⊕ C, B ∨ C).
+A zero flag leaves the lower bits unchanged. A one flag
+means both lowers are on, so complement the first two
+bits to read the uppers.
+
+
+20 DEC 2026 / PRIVATE RESEARCH                            5 / 14
+OBELISK                                          F O U N D AT I O N S
+
+
+05 / ORDER IDEALS · P07 + P08                        CONTENTS
+
+
+When every bit is forced
+For a finite order on m points, the XORs of two ideals are
+exactly the order-convex subsets. Intermediate points
+between endpoints must stay in the difference.
+Conversely, subtract a convex set from its downward
+closure to get a second ideal.
+Thus all differences occur exactly when no three points
+form a strict chain. A missing difference permits
+quotienting out one bit. All states occur only for an
+antichain.
+With one fair independent switch per point, an ideal J
+fixes every outside bit off and each maximal member on.
+Interior switches are free. If ax counts points strictly
+                                 ​
+
+
+
+
+above x, then
+
+                     H(J) = ∑ 2−ax .     ​
+                                             ​
+
+
+
+
+                                     x
+
+A bit is fixed exactly when nothing above it is active. Sum
+the probabilities of being fixed.
+
+  At full affine width m, the exact minimum is
+
+                  min {b + (m − b)2−b }.
+                         ​
+
+
+
+
+                 1≤b≤m
+
+With b maxima, every other point has at most b above it.
+Put all others below all maxima to attain equality. This
+minimum grows as log2 m + O(1).
+                             ​
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                              6 / 14
+OBELISK                                             F O U N D AT I O N S
+
+
+06 / EXTENSION · WRITTEN PROOF                          CONTENTS
+
+
+Below two bits
+For a nonempty finite order with independent fair
+activations, entropy is below two bits exactly for a
+chain. This yields a sharp bound when the optimal affine
+width d is fixed and the number of points may vary.
+
+Order the m points from top to bottom. Point i has at
+most i − 1 above it. Hence
+                       m
+                H ≥ ∑ 21−i = 2 − 21−m .
+                            ​
+
+
+
+
+                      i=1
+
+In a nonchain one term increases by at least 21−m ,
+reaching two. A chain attains equality in the displayed
+bound.
+A chain has m + 1 prefixes. Its optimal affine width is
+⌈log2 (m + 1)⌉. Assign the prefixes distinct labels starting
+     ​
+
+
+
+
+at zero. Choose each matrix column as the XOR of
+consecutive labels. The columns telescope.
+
+  Sharp range for every d ≥ 1
+
+                                d−1
+                2 − 2 1−2             ≤ H(J) ≤ d.
+The shortest chain of width d has 2d−1 points and attains
+the minimum. A d-point antichain attains the maximum.
+The same proof works for optimal unrestricted fixed
+width.
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                 7 / 14
+OBELISK                                         F O U N D AT I O N S
+
+
+07 / ORTHOGONALITY AND ENTROPY                       CONTENTS
+
+
+
+Two perpendiculars
+For weighted signs u, v , let q be their probability of
+disagreement. Since E[uv] = 1 − 2q , the disagreement
+carries one bit precisely when the signs are orthogonal.
+
+Now take two equiprobable inputs with opposite
+target labels. On that pair a sign reading is either
+constant or balanced.
+
+ Reading                    Revealed        Residual
+
+ Same on both               0 bits          1 bit
+
+ Different                  1 bit           0 bits
+
+
+A constant reading is perpendicular to the contrast
+(1, −1). A balanced reading is perpendicular to (1, 1).
+The first misses the distinction. The second resolves it.
+
+Why averages can hide the problem
+On uniform n-bit inputs, ask for the first bit. Keep all
+inputs distinct except merge the all-zero string with the
+string having just its first bit set. The residual entropy is
+exactly 21−n bits on average and one full bit on the
+worst opposite pair.
+Exact recovery requires zero on every such pair.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                             8 / 14
+OBELISK                                                             F O U N D AT I O N S
+
+
+08 / THE CORRECTION TERM                                                CONTENTS
+
+
+
+Counting a bit twice
+For independent input bits with probabilities pi , output               ​
+
+
+
+
+Y = f (X) and flip sensitivities Ii (the probabilities that
+                                                    ​
+
+
+
+
+toggling bit i changes the output), the exact identity is
+
+               H(Y ) = ∑ h2 (pi )Ii − DTC(X ∣ Y ).
+                            ​   ​       ​       ​
+
+
+
+
+                        i
+
+Conditional dual total correlation is
+
+                 H(X ∣ Y ) − ∑ H(Xi ∣ X−i , Y ).
+                                            ​           ​       ​
+
+
+
+
+                                    i
+
+Once the other inputs are fixed, the output either reveals
+bit i or ignores it. Thus each subtracted term is (1 −
+Ii )h2 (pi ). Independence and determinism give the
+ ​     ​   ​
+
+
+
+
+identity.
+For distinct switches generating an ideal, the conditional
+input is a product on a subcube. The correction
+vanishes. Two fair causes producing the same event by
+OR have total influence 1 and entropy h2 (1/4) ≈ 0.8113     ​
+
+
+
+
+bits. The difference matters.
+
+     For a one-hot output vector, the expected squared
+     residual after projection onto all inputs except i is
+     2pᵢ(1−pᵢ) Iᵢ. This is the precise link to orthogonal
+     projection.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                                                 9 / 14
+OBELISK                                      F O U N D AT I O N S
+
+
+09 / UNIFORM COMPUTATION · MS131                 CONTENTS
+
+
+
+The order of quantifiers
+Every fixed pair of distinct strings can be separated by a
+polynomial-time singleton test. The pair has to move.
+
+  P ≠ NP if and only if some NP language has a
+  sequence of input pairs with opposite labels such
+  that every fixed polynomial-time Boolean test
+  eventually agrees on the pair. Each test may have
+  its own cutoff.
+
+
+Enumerate the countable family of P tests. If some finite
+list of tests determines the target, a fixed Boolean truth
+table decodes it in polynomial time. Otherwise choose a
+collision for each longer prefix. Conversely a target in P
+would itself separate every pair.
+For an NP-complete target, P = NP exactly when some
+finite panel leaves zero worst-pair entropy across all
+inputs. Equivalently P and NP then have identical
+families of eventually blind pairs.
+
+The equivalences leave the existence of such a
+sequence open. Arbitrary advice by length also breaks
+the countable exhaustion argument for P/poly.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                         10 / 14
+OBELISK                                           F O U N D AT I O N S
+
+
+10 / STRONGER FORMULATION · THIS REVIEW               CONTENTS
+
+
+
+A more local test
+Fix a CNF formula F with an ordered list of variables. At
+depth k , a prefix a fixes the first k variables. Call it live if
+a satisfying completion exists.
+Let R(F , a) be computed uniformly in polynomial time,
+with polynomially many distinct values per formula and
+depth. Its labels may be different at every layer.
+
+  P = NP exactly when some such record never
+  merges a live prefix with a dead one at the same
+  formula and depth.
+
+
+Proof. Start with the empty prefix. Extend every retained
+prefix by both bits. Keep one representative per new
+label and discard the rest. A live parent has a live child,
+and merging preserves existence of a live node. At the
+last layer evaluate the actual assignments.
+
+Only polynomially many nodes survive at each step. No
+decoder of labels is needed. Conversely if P = NP, use
+the live bit itself as the record.
+No compatibility between the labels of parents and
+children was assumed. The algorithm extends the
+concrete representatives.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                              11 / 14
+OBELISK                                    F O U N D AT I O N S
+
+
+11 / THE STRENGTHENED EQUIVALENCE              CONTENTS
+
+
+
+How strong is the test?
+If P ≠ NP, one sequence of same-formula, same-
+depth pairs can defeat every fixed uniform
+polynomial-time record with polynomially many
+values per layer. One prefix is live and one dead in
+each pair.
+
+Enumerate these records mathematically. The joint
+record of any finite prefix is still admissible, since a
+fixed finite product of polynomials is polynomial. The
+preceding theorem forces a collision. Choose one at
+each stage. The reverse implication follows by
+testing the live bit.
+
+The collision must move into the tree
+Let N be the indexed formula size, at least the
+variable count. For each fixed positive integer c, a
+record can output the whole prefix when k ≤ c log2 N       ​
+
+
+
+
+and a dummy symbol otherwise. Another test can
+brute-force the suffix when at most c log2 N variables
+                                           ​
+
+
+
+
+remain.
+
+Consequently both assigned and unassigned lengths
+eventually exceed every fixed multiple of log2 N . This
+                                                 ​
+
+
+
+
+is conditional on P ≠ NP. The enumeration provides
+no efficient way to find such pairs.
+
+
+20 DEC 2026 / PRIVATE RESEARCH                       12 / 14
+OBELISK                                      F O U N D AT I O N S
+
+
+12 / PROOF AUDIT AND ACTION                      CONTENTS
+
+
+
+What I would publish
+First in the foundations chapter. Combine the graph
+formula, critical cover, seven-state witness and the two
+sharp entropy bounds. The comparison of resource
+measures is the strongest story here. Keep the P versus
+NP equivalence as a precise limit of the framework.
+Keep the gate lower bound separate. For a one-bit
+panel the minimum AND count equals multiplicative
+complexity. With arbitrary width and free decoding the
+raw input already suffices. The HC₄ record still gives 9 to
+14 ANDs. Exhausting filtered profiles leaves the
+implication from arbitrary circuits to those profiles to
+prove.
+
+Verification in this pass
+Lean 4.36.0 recompiled the detector chain, cover, ideal
+lemmas and StandardComplexity with existing imports.
+Kernel replay passed on the four central modules. I
+checked 21 declarations and their axioms. New Lean
+proofs verify the representative algorithm’s size and
+survival invariant.
+
+The SAT runtime argument and entropy extrema are
+written proofs. Direct enumeration checked all 5,231
+naturally labelled orders through six points, including
+optimal affine widths.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                         13 / 14
+OBELISK                                     F O U N D AT I O N S
+
+
+13 / PROVENANCE AND PRIORITY                    CONTENTS
+
+
+
+What was already known
+The full-support problem is a coding-theory critical
+exponent. See Johnsen, Shiromoto and Verdure (2015).
+The description of convex sets by nested ideals already
+appears in Szczesny (2010), p. 4. The projection
+correction uses classical dual total correlation.
+
+The SAT proof belongs to the family of search-tree
+pruning arguments. Mahaney (1982) uses a sparse
+complete set. Bova and Slivovsky use few residual
+subterms for ordered decision diagrams. Here we
+preserve existence alone within one layer. External
+priority for the two extensions has not been established.
+
+Internal sources
+Research Register pp. 158 and 195 · GrandFinal entries
+18 and 21 · Critical Cover, Saturation · Consciousness,
+Critical and Names · Observatory, Binary · Exponential
+29199, “Critical differences and entropy of future
+permissions” · PNP Resume, Orthogonality · PNP
+Foundations Map §§6–8 · StandardComplexity,
+PanelEntropy and PanelCost.
+
+  The new Layer proofs check the finite algorithm.
+  They do not assume or establish P ≠ NP.
+
+
+
+
+20 DEC 2026 / PRIVATE RESEARCH                        14 / 14
+

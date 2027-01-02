@@ -1,0 +1,53 @@
+# S1. The start is a cube: two items are other when their numbers differ in one binary digit.
+model Cube {
+  port [c0, c1, c2, c3, c4, c5, c6, c7]
+  compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]]
+}
+# three items that the cube makes
+m1 = produce(c5, c1)
+m2 = produce(m1, c3)
+m3 = produce(m2, c2)
+m4 = produce(c7, c5)
+m5 = produce(m4, c4)
+m6 = produce(m5, c1)
+m7 = produce(m6, c5)
+m8 = produce(c7, c6)
+m9 = produce(m8, c3)
+m10 = produce(m9, c1)
+m11 = produce(m10, c0)
+m12 = produce(m11, c2)
+# with five of the start items they form a line of seven with a branch at the third
+case branched = [c0, c1, c3, c7, c6, m3, m7, m12]
+read none = [0, 0, 0, 0, 0, 0, 0, 0]
+read w0 = compare(c0, branched)
+read v0 = [0, 1, 0, 0, 0, 0, 0, 0]
+read d0 = other(w0, v0)
+refute force(none, 0, d0, 0)
+read w1 = compare(c1, branched)
+read v1 = [1, 0, 1, 0, 0, 0, 0, 0]
+read d1 = other(w1, v1)
+prove force(none, 0, d1, 0)
+read w2 = compare(c3, branched)
+read v2 = [0, 1, 0, 1, 0, 0, 0, 1]
+read d2 = other(w2, v2)
+prove force(none, 0, d2, 0)
+read w3 = compare(c7, branched)
+read v3 = [0, 0, 1, 0, 1, 0, 0, 0]
+read d3 = other(w3, v3)
+prove force(none, 0, d3, 0)
+read w4 = compare(c6, branched)
+read v4 = [0, 0, 0, 1, 0, 1, 0, 0]
+read d4 = other(w4, v4)
+prove force(none, 0, d4, 0)
+read w5 = compare(m3, branched)
+read v5 = [0, 0, 0, 0, 1, 0, 1, 0]
+read d5 = other(w5, v5)
+prove force(none, 0, d5, 0)
+read w6 = compare(m7, branched)
+read v6 = [0, 0, 0, 0, 0, 1, 0, 0]
+read d6 = other(w6, v6)
+prove force(none, 0, d6, 0)
+read w7 = compare(m12, branched)
+read v7 = [0, 0, 1, 0, 0, 0, 0, 0]
+read d7 = other(w7, v7)
+prove force(none, 0, d7, 0)

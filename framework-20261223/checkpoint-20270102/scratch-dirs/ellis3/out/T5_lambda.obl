@@ -1,0 +1,24 @@
+# T5. The pattern of the trace-free equation, in bits (a toy: the real-number statement is in Observers.lean).
+# At a place, two observers find a and b. e says whether b differs from a. Cases: a and e at two places, 16 cases.
+model Places {
+  case [c0]
+}
+read a1 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read e1 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read a2 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read e2 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read b1 = other(a1, e1)
+read b2 = other(a2, e2)
+read dif1 = other(a1, b1)
+read dif2 = other(a2, b2)
+# comparing never fixes what each one finds: the constant is free at each place
+refute covers([dif1, dif2], a1)
+refute covers([dif1, dif2], a2)
+prove force(dif1, 0, a1, "free")
+prove force(dif1, 1, a1, "free")
+# conservation says how the constant moves from place to place: here, by the change of e. Then one number fixes all.
+read step = other(a1, a2)
+refute covers([dif1, dif2, step], a1)
+prove covers([dif1, dif2, step, a1], a2)
+prove covers([dif1, dif2, step, a1], b2)
+prove build([dif1, dif2, step, a1], [a2], 0)

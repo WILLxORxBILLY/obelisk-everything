@@ -1,0 +1,36 @@
+# Step 91. On three planes, the turn by an edge and then by the edge plus both its places exchanges the two places and keeps the others.
+model Three {
+  port [j1, x1, j2, x2, j3, x3]
+  compare = [[0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 1, 0]]
+}
+n0 = other(j1, j1)
+read zero = n0
+# the places: d = x on all three planes, and x on each plane. j1 is other to d and to x1, and silent to x2 and x3: the edge joining d and x1.
+d = other(other(x1, x2), x3)
+case places = [d, x1, x2, x3]
+read none = [0, 0, 0, 0]
+read e = compare(j1, places)
+read want = [1, 1, 0, 0]
+read ge = other(e, want)
+prove force(none, 0, ge, 0)
+b = other(j1, other(d, x1))
+s_d = turn(b, turn(j1, d))
+s_x1 = turn(b, turn(j1, x1))
+s_x2 = turn(b, turn(j1, x2))
+s_x3 = turn(b, turn(j1, x3))
+r1 = other(s_d, x1)
+r2 = other(s_x1, d)
+r3 = other(s_x2, x2)
+r4 = other(s_x3, x3)
+read k1 = r1
+read k2 = r2
+read k3 = r3
+read k4 = r4
+refute force(zero, 0, k1, 0)
+prove force(zero, 0, k2, 0)
+prove force(zero, 0, k3, 0)
+prove force(zero, 0, k4, 0)
+# the exchange is not nothing: d is moved
+r5 = other(s_d, d)
+read k5 = r5
+refute force(zero, 0, k5, 0)

@@ -1,0 +1,18 @@
+# A start of five where two acts are forced, one after the other: (c, e), then (w, e). The second gives c back. (That they are the forced ones: seq.py, grow.py.)
+model Five {
+  port [a, b, c, d, e]
+  compare = [[0,0,0,1,1],[0,0,0,1,1],[0,0,0,0,1],[1,1,0,0,0],[1,1,1,0,0]]
+}
+w = produce(c, e)
+v = produce(w, e)
+case all = [a, b, c, d, e, w, v]
+read zero = compare(other(a, a), all)
+read diff = compare(other(v, c), all)
+prove force(zero, 0, diff, 0)
+# and w itself is new: no item of the start reads like it (the first five of its answers differ from each row)
+read rw = compare(w, all)
+read rows = [compare(a, all), compare(b, all), compare(c, all), compare(d, all), compare(e, all)]
+read is_w = [bit(0), bit(0), bit(0), bit(0), bit(0), bit(1), bit(0)]
+prove covers(rows, is_w)
+read is_v = [bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(1)]
+refute covers(rows, is_v)

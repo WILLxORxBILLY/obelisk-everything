@@ -1,0 +1,873 @@
+OBELISK     /   FOUNDATIONS                                                          01   /   THE QUESTION
+
+
+
+
+What must a wave function remember?
+Two preparations can be indistinguishable now and perfectly distinguishable one
+operation later. That is the smallest example that connects this entire
+investigation.
+
+
+
+                                   1
+                                                                                 positive phase
+
+       ½
+
+
+                                                                                 negative phase
+                                   0
+
+
+   0                         π/2                         π                    3π/2                      2π
+
+
+Prepare (|0⟩ ± i|1⟩)/√2. Each gives an even split at the detector. Apply the same mixer
+exp(iθX/2), where X swaps the basis vectors. The probabilities of returning to 0 are (1 ∓ sin θ)/2.
+At θ = π/2 the two answers are 0 and 1. Removing the relative phase would erase a distinction
+the mixer can expose.
+
+
+  Keep a difference exactly when some allowed future can reveal it.
+
+For a specified experiment, the irreducible predictive object is the class of histories with the
+same future answers. If all projective tests of a pure quantum system are allowed, that class is a
+ray. A wave function is a choice of coordinates for it. A smaller control menu can require less. A
+controller with memory can require more.
+
+How the argument fits together
+
+ Pages               Argument
+
+ 02–05               Define recovery. Derive exchange. Separate the identity of a difference from the
+                     identities of its carriers and the history of their motion.
+
+ 06–09               Show where prediction fails, recover the rotation by two routes, and reconcile three
+                     different periods.
+
+ 10–12               Compare the quantum formulations. State all extra premises needed for the 15- and
+                     255-label reconstructions.
+
+ 13–16               Prove exact control costs for one detector. Audit what the evidence establishes.
+
+
+
+Seven answers in one branch / The full argument and its limits                                      01 / 16
+OBELISK     /   FOUNDATIONS                                                          02   /   OBJECTS
+
+
+
+
+The smallest sufficient state
+“Two fields meet at a boundary. The dualities emerge.” This premise motivates a
+comparison. A proof must still say who can compare what, and what can happen
+next.
+
+Let h be a possible history, A the permitted instructions, and O the available readings. A
+continuation C specifies an instruction sequence followed by a reading. Include the empty
+sequence. Record availability as an answer if the menu varies. For a random experiment
+compare outcome laws, including any observed intermediate results.
+
+
+
+  h∼k           ⇔     for every C, p(· | h, C) = p(· | k, C).               S = histories / ∼
+
+
+The recovery theorem
+
+A target g can be decoded from a record R exactly when R(h) = R(k) implies g(h) = g(k).
+Necessity follows by applying the same decoder. For sufficiency choose any history realizing the
+record and return its target. All choices agree. This is the Obelisk criterion of constancy on fibres.
+
+
+Apply it to the whole list of future answers. The class [h] predicts by evaluation. Every sufficient
+record must determine [h]. Merging distinct classes destroys at least one answer by definition.
+For deterministic updates, prefixing an instruction to every test proves that the update [h] → [Ah]
+is well defined.
+
+
+A constructive test for a proposed record
+
+
+
+           D₀ = O              Dₙ₊₁ = Dₙ ∪ { f ∘ A | f ∈ Dₙ, A permitted }
+
+
+The union contains exactly the questions obtainable by finite continuations. For deterministic
+evolution with the record as current readout, test whether equal records always update to equal
+records. A failure gives a collision. With closure, induction gives all subsequent answers.
+Adaptive decisions work because equal transcripts select the same branch.
+
+
+A finite record fibre containing k distinct targets needs at least k extra messages. A local index
+attains this bound if arbitrary encodings are allowed. Restricted probes can cost more. Counts of
+messages, exact real readings, independent parameters and selectable operations answer
+different questions.
+
+
+
+Definition and proof / Recovery on attained records                                           02 / 16
+OBELISK      /   FOUNDATIONS                                                     03   /   COMPARISONS
+
+
+
+
+From a comparison to an exchange
+The first concrete model is a symmetric binary comparison B. A charge x is
+identified by its complete profile R(x) = B(·, x). An isolated answer and a complete
+profile carry different amounts of information.
+
+Assume B(x,x) = 0 and that different charges have different profiles. Write x + y only when a
+label realizes the profile R(x) ⊕ R(y). Positive closure requires this realization whenever B(x,y) =
+1. The addition is binary. The earlier 512-record examples show that acting by a difference can
+be possible even when the difference has no internal representative.
+
+
+
+             Tₐ(x) = x if B(a,x) = 0,                         Tₐ(x) = x + a if B(a,x) = 1.
+
+
+This map is available as a symmetry of the table. Applying it twice cancels the added profile. In
+the comparison of two transformed labels the two cross terms cancel because B is symmetric
+with silent diagonal. Availability as a symmetry does not imply an event takes place.
+
+
+Why a single unmarked charge cannot choose a positive move
+
+
+An intrinsic deterministic rule must commute with every relabeling that preserves B. The
+symmetry Tₓ fixes x, so it fixes F(x). Therefore B(x,F(x)) = 0. If every change must be positive,
+F(x) = x. This conclusion concerns a rule with only x as input.
+
+
+What changes when an actor is specified
+
+
+With inputs a,x the same argument applies when they are silent. For a positive pair the only
+candidates under positive movement are x, a and a+x. To see why, let y be a changed output.
+Every w silent to both inputs must miss y, since T_w fixes both. If y sees both, the
+common-neighbor lemma forces y = a+x. If y sees x alone, y+x sees both and the same lemma
+gives y = a.
+
+
+Prohibit merging the target into its actor. Require some positive activity in a connected
+component. Exchange symmetries carry any ordered positive pair to any other there. Thus
+equivariance propagates the sole active choice, x+a, through the component. Reversibility
+follows. The component, activity and input roles remain supplied.
+
+
+
+
+Written classification / Finite controls in transformation/classify.py                        03 / 16
+OBELISK     /   FOUNDATIONS                                                      04   /   PRESERVATION
+
+
+
+
+What survives its own action?
+An acting difference can be computed again from the participants after it
+transforms them. This resolves the regress for the difference. It leaves open which
+participants realized it and whether they moved.
+
+
+       D = R(p) ⊕ R(q)                  R(p′) = R(p) ⊕ D = R(q)                  R(q′) = R(p)
+
+
+For a positive pair, both p and q see the difference. After exchange the XOR is still D. Even the
+two profiles 01 and 10 suffice for this identity. That tiny table lacks positive closure. The general
+theorem about replacement uses the stronger model on page 3.
+
+
+The distinction and its canonical operation determine each other
+
+
+
+            R(Tᴅx) = R(x) ⊕ D(x)D                                D(x) = 1 ⇔ Tᴅx ≠ x
+
+
+The forward formula gives the entire exchange graph from D, including undefined entries if a
+profile is absent. Under positive closure the graph is total. Conversely a comparison-preserving
+map sending p to q and fixing all agreeing probes must move every disagreeing probe. A fixed
+probe would have the same answer on p and q.
+
+
+Why another pair cannot be selected intrinsically
+
+
+Suppose a positive output pair u,v has the same D. Assume every involutive symmetry fixing p,q
+carries u into {u,v}. This is necessary even for a deterministically selected unordered output. If
+w misses both inputs but sees u, T_w takes u to u+w. That cannot be v because p distinguishes
+u,v but misses w. Thus u misses every such w.
+
+
+Evaluating D at u shows that u sees exactly one input. If it sees q alone, u+q sees both and
+misses everything silent to both. The common-neighbor lemma identifies it with p+q, so u=p.
+The other case gives u=q. Cancellation determines v. The only labeled choices are rest and
+swap. Both give the same unordered pair.
+
+
+The lemma used twice above says that any other common neighbor is seen by some probe silent
+to both inputs. Participant.move constructs that probe from a separating row by positive
+additions. The saved Lean proof includes the construction.
+
+
+
+Lean / SelfContrast.exchange, recoverGraph, support, realize and noReplacement                 04 / 16
+OBELISK     /   FOUNDATIONS                                                                         05   /   SELECTION
+
+
+
+
+One move, five possible futures
+In the six-mark model a charge is a pair of letters. Two charges compare positively
+if they share exactly one letter. The same first move can come from different
+reversible laws.
+
+The six five-edge stars recover the underlying marks, so table symmetries are mark
+permutations. Insist that each changed edge meet its image. Two disjoint nontrivial cycles fail on
+an edge joining them. A cycle of length four or more fails on an edge linking its first and third
+marks. This leaves identity, 15 transpositions and 40 three-cycles.
+
+
+ First move AB → AC             Repeat the same action               What the rule needs
+
+ (B C)                          AC → AB                              The contrast BC stays fixed.
+
+ (A C B)                        AC → BC                              The contrast BC moves to AB.
+
+ (B C D), (B C E), (B C F)      AC → AD, AE or AF                    A choice among unused marks.
+
+
+The ordered observation leaves D, E and F interchangeable. Only the first two rules respect that
+symmetry. The circulation preserves the table when every reference moves too. It changes the
+full contrast against fixed probes. Thus preserving the table and preserving a particular contrast
+impose different conditions.
+
+
+How much does an observer have to keep?
+
+The same contrast BC has four realizations, AB/AC, DB/DC, EB/EC and FB/FC. Its canonical
+exchange acts on all four. Distinguish the realizing pair by its shared mark, and its order by an
+orientation relative to a fixed enumeration.
+
+
+ Record                               Target                                                  Extra fixed bits
+
+ Mutual answer 1                      Which of 15 contrasts                                   4
+
+ Complete contrast                    Canonical exchange map                                  0
+
+ Complete contrast                    Unordered pair / ordered pair                           2/3
+
+ Pair, order erased                   Initial orientation                                     1
+
+ Invariant only                       One promised idle-or-swap event                         1 with a witness
+
+
+A retained first endpoint and a comparison after the event attain the last bit. If only the invariant
+can ever be read, the event is inaccessible. Even an ordered endpoint reveals only parity after
+repeated swaps. A retraced history has zero net XOR and a positive occurrence flag.
+
+
+
+Finite classification / 720 relabelings, 120 ordered positive inputs, 960 output candidates                      05 / 16
+OBELISK     /   FOUNDATIONS                                                   06   /   CONTINUATION
+
+
+
+
+When can a hidden difference return?
+The answer depends on the domain of comparison. An internally complete table, a
+restricted middle and a visible subsystem with a persistent hidden controller are
+three different records.
+
+
+A closed table predicts itself
+
+Index every available participant, including actor a and retained references. Put Gᵢⱼ = B(xᵢ,xⱼ). Let
+fᵢ indicate selection for exchange by a. Binary expansion gives the entire updated table.
+
+
+
+                                     G′ᵢⱼ = Gᵢⱼ ⊕ (fᵢ ⊕ fⱼ) Gᵢₐ Gⱼₐ
+
+Both inputs to this formula are known. Equal tables receiving equal instructions remain equal.
+Copying, deleting and forming permitted positive sums also descend to the table. If all
+participate, no internal comparison changes. Selecting k of n active participants changes k(n−k)
+unordered comparisons. The instruction itself matters.
+
+
+The 36-charge correction
+
+The middle generated by AB, AC and AD cannot distinguish EF from ABCDEF. Allow exchange by
+ABC. It fixes EF and sends ABCDEF to DEF. Now AD reads 0 versus 1. In the enlarged reachable
+example five present profiles refine to six future profiles. Yet AE, if present from the outset,
+already distinguishes the original pair. The blindness belonged to the restricted middle.
+
+
+Even complete present tomography can miss a controller
+
+
+                  z(t) = (exp(it) + exp(−3it))/2 = exp(−it) cos(2t)
+
+Start at 00. Keep an unobserved rate +1 or −3 with equal weight, rotating the first qubit around
+X. The visible Z and Y expectations form z. At π/4 and 5π/4 every one of the 15 visible Pauli
+expectations agrees. One more 3π/4 gives return probabilities 0 and 1. The hidden rate has
+identical weights. Its correlation with the system differs.
+
+
+On this known orbit a nonzero z fixes time modulo 2π. At zero, four phases collide. One further
+π/4 takes them to four distinct complex readings. Two extra bits at zero are necessary and
+sufficient if elapsed phase is lost. The reduced density matrix failed the continuation test for this
+controller.
+
+
+
+Written proof and exact checks / continuation/Result.md and check.txt                        06 / 16
+OBELISK     /    FOUNDATIONS                                                         07   /   THE SCALAR ROUTE
+
+
+
+
+Recover a wave from one response
+Fix a signed clock and a binary return detector. Let p(t) be the probability of
+return and c(t) = 2p(t) − 1. Assume c(0) = 1, reversal symmetry and a known
+balance c(a) = 0.
+
+
+                                c(x + y) + c(x − y) = 2c(x)c(y)
+
+The left side divided by two is the response after an equally weighted hidden choice of shift
+direction. The right side divided by two is the signed agreement of independent binary trials. The
+equality is a substantive composition law.
+
+Why two real response coordinates are minimal
+
+The translates c(t) and s(t) = c(t−a) take the values (1,0) and (0,1) at t = 0,a. Thus at least two
+independent translates are needed. Under the law, shifting twice by a negates c, making s odd.
+Applying the law with the shifted arguments gives the rotation identities below.
+
+
+       c(x+y) = c(x)c(y) − s(x)s(y)                           s(x+y) = s(x)c(y) + c(x)s(y)
+
+Conversely, suppose the translates span just two dimensions. Expanding c(t−y) in this basis and
+evaluating at 0 and a gives coefficients c(y), s(y). Hence c(y)²+s(y)² = 1. As a function of y, s lies
+in the same translation space. Reflection about zero fixes c and must send s to ±s, since s(0)=0.
+The even choice would give c(2y)=1 for every y, contradicting balance. Averaging the two
+directions gives the law.
+
+A normalized amplitude follows
+
+
+                ψ(t) = (c(t/2), i s(t/2))ᵀ                 p(t) = c(t/2)² = (1+c(t))/2
+
+With continuity the addition rule gives a continuous character of real time, c+is = exp(iΩt). A
+continuous local argument is additive near zero and hence linear. Subdivision extends it globally.
+Differentiating yields iℏdψ/dt = −ℏΩXψ/2. The construction realizes this orbit. An arbitrary state
+space and the probability rule for arbitrary measurements require more.
+
+For a known orbit, an interior probability leaves the sign of s unresolved. A quarter turn
+distinguishes the two possibilities. One orientation bit suffices. If the entire transition kernel is
+required, the orthogonal states at 0 and 2a span every pure realization because their test
+probabilities sum to one.
+
+
+
+Calibrated scalar model / The translate-rank theorem is distinct from a parameter count                07 / 16
+OBELISK     /   FOUNDATIONS                                                          08   /   CERTIFICATION
+
+
+
+
+How little evidence forces the law?
+For a continuous even response with the calibration on page 7, supply a known
+period T and positive semidefinite matrices [c(tᵢ−tⱼ)] at (0,y,−y,x) for every x,y.
+Choose h/T irrational.
+
+
+  p(2h) = (2p(h) − 1)²                  ⇔        the composition law holds everywhere
+
+Set E(x,h) = c(x+h)+c(x−h)−2c(x)c(h). Evaluate the four-position quadratic form on
+(−2c(h),1,1,−E). Nonnegativity gives E² ≤ 4[p(2h)−c(h)²]. Equality in the test forces E = 0 at this
+shift for every x. The recurrence gives every integer multiple of h. Density modulo T and
+continuity give every shift. The converse sets x = y = h.
+
+After a pass, keep just r = 2p(h)−1. Starting at 1,r, iterate bₙ₊₁ = 2r bₙ − bₙ₋₁. The values bₙ =
+c(nh) determine the whole response by continuity. These are exact real readings with the clock
+supplied.
+
+
+A single query can always be fooled in the benchmark class
+
+For T = 2π and a = π/2, order cos t, cos 3t and cos 5t at the chosen time. Mix the extremes to
+match the middle, or mix two tied curves. The mixture fails elsewhere because its test gap is the
+positive weighted variance wherever the two modes differ. For h = arccos(1/3), the collision is
+exact.
+
+
+ Signed response                                       p(h)              p(2h)                  Law
+
+ cos t                                                 2/3               1/9                    Yes
+
+ (5 cos 3t + 9 cos 5t)/14                              2/3               5849/6561              No
+
+
+What other experiments supply
+
+With u=c(x), v the mean shifted score and k=c(h), a common sign b updates both to 2u−b and
+2v−bk. The discrepancy v−uk doubles. Indefinite bounded continuation forces agreement. A
+different route uses exact endpoint ties for all shifts, nonnegative one-step means on the
+balance interval, and every even repetition at spacings 2a/q for odd primes q. It selects
+cos(πx/2a).
+
+One-shift rankings alone admit the rival (184 cos t + 5 cos 3t)/189. Any positive tolerance at the
+two exact test times allows high-frequency rivals far apart elsewhere. The exact query theorem
+is no finite-sample laboratory certificate.
+
+
+
+Lean / ReturnTest.minimum • The precision obstruction is a written deduction                          08 / 16
+OBELISK     /   FOUNDATIONS                                                      09   /   THE GEOMETRIC ROUTE
+
+
+
+
+A swap, a rotation and a spinor
+Three operations in the session look like exchange. Tracking what each acts on
+resolves the factor of two in the Hamiltonian and explains why a swap alone
+cannot determine a wave.
+
+
+First isolate a plane
+
+Against every probe silent to an actor a, an active b has exactly one other label with the same
+signature, b+a. Here is the proof. A match y must be active because a is silent to itself. If y
+misses b, take any active z seeing b. Then z+b is silent to a and sees b, so it sees y. Hence z
+sees y. Reverse b,y to obtain agreement on all active probes too. Separation gives y=b. If y sees
+b, replace y by y+a to reduce to the previous case.
+
+Now supply a predictively complete vector of real binary expectations r in a convex subset of the
+cube [−1,1]ᴺ containing every signed unit axis. Supply a continuous one-parameter group of
+mixture-preserving reversible maps fixing zero and silent coordinates. Require commutation with
+each sign change eᵦ → (−1)^B(w,b) eᵦ for w silent to a. These assumptions extend the action
+linearly and forbid mixing distinct silent signatures.
+
+
+Boundedness fixes the speed ratio
+
+On each active plane, both diagonal entries of the evolution attain their maximum 1 at zero.
+Thus its generator G has zero diagonal. With off-diagonals u,v, G² = uvI. Positive uv gives
+exponential growth. Zero gives drift or rest. For uv negative, at a quarter turn the off-diagonal
+magnitudes have product one and each is at most one. Hence u = −v. Every moving block
+rotates.
+
+
+
+        U(θ) = exp(iθX/2)                   c = cos θ              p = cos²(θ/2)               θ = Ωt
+
+ Under θ = π/2 steps               What one step does                                      Period in steps
+
+ Unsigned axes                     Interchanges the two active labels                      2
+
+ Signed expectations               Rotates (Z,Y) to (−Y,Z)                                 4
+
+ Amplitude, fixed lift             Acts by exp(iπX/4) on the vector                        8
+
+
+At θ = π the basis states exchange up to phase. At 2π the vector changes sign but its ray
+returns. At 4π the chosen vector returns. The alternative convention exp(−iωtX) agrees when Ω
+= −2ω. The amplitude period depends on phase convention. A bare swap has determinant −1 on
+its real plane and cannot itself be a continuous rotation there.
+
+
+
+Written deduction / A physical clock and the signed symmetry action are inputs                         09 / 16
+OBELISK     /   FOUNDATIONS                                                  10   /   THE FORMULATIONS
+
+
+
+
+One prediction in several languages
+Let ρ be a preparation, U the closed-system evolution and P a yes/no projective
+outcome. Move the evolution between the state and the question by cyclicity of
+trace.
+
+
+  p = Tr(P UρU†) = Tr(ρ U†PU) = |⟨b|U|ψ⟩|² for ρ = |ψ⟩⟨ψ|, P = |b⟩⟨b|
+
+ Formulation              Expression                          What is being specified
+
+ Schrödinger              iℏ ∂ₜψ = Hψ                         State evolution. For a spinless particle H
+                                                              can be −ℏ²∇²/(2m) + V.
+
+ Stationary states        Hφ = Eφ                             An energy mode acquires phase
+                                                              exp(−iEt/ℏ) for fixed H.
+
+ Dirac                    ψ(x,t) = ⟨x∣ψ(t)⟩                   Position coordinates of a ket.
+
+ Heisenberg               A(t) = U†AU                         The question evolves, with iℏ dA/dt =
+                                                              [A,H] for fixed A and H.
+
+ Von Neumann              iℏ dρ/dt = [H,ρ]                    Also handles mixtures.
+
+ Born                     p(P) = Tr(ρP)                       A rule for probabilities. Position uses a
+                                                              density.
+
+ Propagator               K(b,a) = ⟨b∣U∣a⟩                    Insert intermediate resolutions of identity
+                                                              to compose amplitudes.
+
+ Feynman                  Weight exp(iS[path]/ℏ)              Sum amplitudes over alternatives where
+                                                              the path representation exists.
+
+ Madelung                 ψ = √n exp(iS/ℏ)                    Density and phase. Zeros and global
+                                                              phase consistency need care.
+
+ Wigner                   Relative-coordinate Fourier         A phase-space representation. Negative
+                          transform of ρ                      values can occur.
+
+
+What makes the differential equation follow?
+
+For a differentiable unitary group in finite dimension, put G = U′(0). Differentiating unitarity gives
+G† = −G. The group law gives U′(t) = GU(t). Thus H = iℏG is Hermitian and U(t) = exp(−iHt/ℏ).
+This proves a generator statement. The spatial form of H and the measurement rule enter
+separately.
+
+For two balanced paths the amplitudes exp(±iφ/2)/2 add to cos(φ/2). Squaring gives the return
+probability. An orthogonal path record removes the cross term when ignored. A classical
+occurrence bit and a coherent relative phase obey different composition rules.
+
+
+
+Quantum reference / Feynman, Rev. Mod. Phys. 20, 367 (1948)                                        10 / 16
+OBELISK      /   FOUNDATIONS                                                       11   /   JOINT CONSISTENCY
+
+
+
+
+How local rotations fit together
+The finite comparison systems with 15 and 255 labels admit a stronger
+reconstruction. It requires compatible joint measurements and coordinated
+controls. The label count alone proves nothing about quantum states.
+
+Take nonzero vectors of a nondegenerate alternating binary space V of dimension m = 4 or 8.
+Equivalently use even subsets of six or ten marks modulo complements, with B given by
+intersection parity. Take the full response model of page 9 and require every active plane to
+move. Marginals of the same label agree in every context.
+
+
+Add a joint experiment
+
+For each distinct commuting pair b,c, meaning B(b,c) = 0, require joint binary signs on b,c,b+c
+with state-independent product σ = ±1. Supply a preparation sharp on one such triple. These are
+joint distributions for specified contexts. A single pre-existing assignment of all answers would
+impose a stronger condition.
+
+
+Choose b,c active for a, with b+c silent. Start with certain answers α,β,γ. Because each plane
+can turn and every reading is bounded, partners of certain coordinates must start at zero. The
+spectator γ stays certain, so the transformed triple with sign σ′ gives α sin(ω(b)t) = σ′γβ
+sin(ω(c)t). Differentiating fixes the relative rates.
+
+
+
+                              ω(a,b) = σ(b,c) σ(b+a,c+a) ω(a,c)
+
+Quarter turns transport certainty to other triples. The finite orbit reaches every triple. Choose the
+commuting representative of each other active plane to compare rates. Reversing a plane
+negates its rate. Each actor retains one free signed speed.
+
+
+ System                  Unknown signs               Exact result
+
+ 15 labels               15 triples                  Of 32,768 tables, 1,024 survive. They are exactly the
+                                                     Pauli answer relabelings.
+
+ 255 labels              5,355 triples               5,100 independent grid equations plus 9 independent
+                                                     rate relations leave 246 free binary dimensions. Label
+                                                     flips span all 246.
+
+
+A realizing Pauli assignment obeys PₐPᵦ = (−1)^B(a,b) PᵦPₐ. The six line signs of a suitable
+commuting grid multiply to −1. Fixed answers on every label would give +1 because each
+appears twice. The sign obstruction depends on the joint premises.
+
+
+
+Written alignment argument / Exact sign and rank certificates in unified/                              11 / 16
+OBELISK     /   FOUNDATIONS                                                       12   /   THE QUANTUM STATE
+
+
+
+
+When the record is a density matrix
+Once signs and rates align, the response coordinates determine a trace-one
+Hermitian matrix. The remaining issue is positivity. It is exactly where the size of a
+joint experiment matters.
+
+
+            d = 2^(m/2)                   ρ = (I + Σᵦ rᵦ Pᵦ) / d                   rᵦ = Tr(ρPᵦ)
+
+Upper bound on the state space
+
+The aligned rotations act by Pauli conjugations. The traceless generators span the tangent space
+of SU(d). A product of independent pulses therefore contains a neighborhood of identity by the
+inverse function theorem. Free composition and connectedness give all of SU(d).
+
+Require one complete commuting setting with m/2 independent binary generators and all their
+products. For d = 4 one triple suffices. For d = 16 the setting has 15 nonidentity labels. Any
+outcome projector is the product of (I + αⱼPⱼ)/2 over the generators. Only identity contributes to
+its trace, which is one.
+
+Expand the classical joint outcome indicator in the same way. The supplied product signs give
+exactly Tr(ρΠ). Under all the pulses, Π runs over all rank-one projectors. Nonnegative
+probabilities on every ray force ρ to be positive semidefinite.
+
+Matching lower bound
+
+A certain preparation on that setting must equal its rank-one projector. Its orbit gives every pure
+preparation. Convexity then gives all mixtures. Conversely, density matrices with these pulses
+and commuting tests satisfy the premises. Thus the record space is exactly the density matrices
+for these experiments.
+
+
+ Dimension                Insufficient tests                             Trace-one rival spectrum
+
+ 4                        All rank-two tests, in every basis             (−1,2,2,2)/5. Minimum rank-two
+                                                                         value 1/5.
+
+ 16                       All rank-four line outcomes, in every          (−1,1,…,1)/14. Minimum rank-four
+                          basis                                          value 2/14.
+
+
+Every rival fails a rank-one test. With those tests available, distinct density matrices are
+separated by an eigenvector of their difference. For pure states equality means equality of rays.
+Local dimensions are d²−1 for the full space and 2d−2 for rays. Choosing subsystems and
+measurement updates requires additional structure.
+
+
+
+Conditional theorem for d = 4 and 16 / Detailed assumptions in unified/Proof.md                      12 / 16
+OBELISK     /    FOUNDATIONS                                                                13   /   ONE DETECTOR
+
+
+
+
+The same controls, two different costs
+How many distinct acting labels must be selectable if there is just one fixed
+detector? The answer changes when the unknown object changes from a single
+charge to an arbitrary admissible response vector.
+
+Let V be the binary symplectic space of even dimension m ≥ 4. Fix a nonzero detector b. Allow
+repeated applications of each actor in a chosen menu A. Count distinct actors, not pulses or
+trials. Read the output on fresh copies. Exclude auxiliary measurements and newly selectable
+labels outside the menu.
+
+
+                    O = orbit of b under y → y + B(a,y)a,                               a∈A
+
+Target 1 · Identify an unknown nonzero charge x
+
+Each word of exchanges moves the question backward to a label y in O. The answers are
+precisely B(x,y). They determine x exactly when O spans V over the binary field. A basis gives a
+decoder by linear equations. Otherwise take a nonzero w perpendicular to the span. Some x and
+x+w are both nonzero and give identical answers.
+
+Target 2 · Recover every signed response coordinate
+
+For calibrated Pauli rotations, a pulse sends the detector observable to a combination of its
+current label and the exchanged label. A quarter turn reaches the exchanged label up to known
+sign. Thus all attainable tests are supported on O and every coordinate there can be read. The
+exact accessible record is r restricted to O.
+
+If z is absent, (I+P_z)/d and (I−P_z)/d agree on every available test. They differ on z.
+Consequently full mixed-state tomography requires O to contain every nonzero label. The same
+proof works for any signed model with the two axes ±e_z available and the stated rotation
+action.
+
+ Label geometry              Binary rank m             Charge minimum                   Response minimum
+
+ 15 directions               4                         3                                5
+
+ 255 directions              8                         7                                9
+
+ 2ᵐ−1 directions             even m ≥ 4                m−1                              m+1
+
+
+This is a comparison of two targets on the same geometry. A charge supplies a binary linear
+functional. An arbitrary quantum expectation vector can vary in each omitted direction. A
+spanning list of binary questions can therefore be sufficient for one target and drastically
+incomplete for the other.
+
+
+
+New written theorem / Unlimited reuse, fixed detector, exact readings, known controls                     13 / 16
+OBELISK     /   FOUNDATIONS                                                                         14   /    PROOF
+
+
+
+
+Why exactly two more controls?
+The two thresholds are sharp. The first is a span bound. The second has a further
+obstruction, a quadratic quantity that every actor in a binary basis preserves.
+
+
+Lower bounds
+
+Every step adds either zero or one actor. Thus O lies in b + span(A), and its linear span has
+dimension at most 1 + |A|. Identifying a charge requires at least m−1 actors. Covering every
+nonzero vector requires span(A) = V, since a proper affine subspace is too small.
+
+Suppose m actors suffice for full coverage. They must be a basis a₁,…,aₘ. Write x = Σ xᵢaᵢ. Define
+a binary quadratic form with polar form B by
+
+
+                    Q(x) = Σᵢ xᵢ + Σᵢ<ⱼ xᵢ xⱼ B(aᵢ,aⱼ)                        modulo 2.
+
+Each Q(aᵢ) = 1. A move adds aᵢ only when B(x,aᵢ)=1, so Q changes by 1+1=0. Both values occur
+on nonzero vectors. If all had value one, every distinct nonzero pair would have pairing one,
+impossible in dimension at least four. A single orbit misses a nonzero vector. At least m+1 actors
+are required.
+
+Attaining both bounds
+
+Use the even subsets of m+1 marks, with intersection parity. This is the previous even-mask
+quotient with the representative avoiding one designated mark. The form is nondegenerate since
+a mask silent to every pair must be constant, and the all-ones mask has odd weight. Take b to
+be the last two marks. Any other fixed detector can be carried here by a symplectic basis
+change.
+
+Each adjacent pair acts as a swap of marks. With the first m−1 adjacent pairs, the detector visits
+every pair containing the last mark. These m vectors are independent. The charge is determined.
+With all m adjacent pairs, every pair is reachable. Add one fixed four-mark actor. Permutations
+let it intersect any current even size k in one mark when k ≤ m−2. Exchange then increases the
+size by two. All even sizes and all their permutations follow.
+
+Positive closure cannot lower these costs. If B(a,c) = 1 then T(a) T(c) T(a) = T(a+c) by
+conjugation. A new actor formed as an allowed positive sum of existing actors already acts by a
+word in the old menu. Its inclusion leaves the detector orbit unchanged.
+
+This proves both minima. For example the nested menus in dimension eight reach 8, 36 and 255
+observables with 7, 8 and 9 actors. A charge is identifiable at the first step. Even at the second
+step, 219 independent response directions remain inaccessible.
+
+
+
+Related result / Smith, Cautrès, Stephen and Poulsen Nautrup, Phys. Rev. Lett. 134, 200601 (2025)            14 / 16
+OBELISK     /   FOUNDATIONS                                                            15   /   THE SYNTHESIS
+
+
+
+
+What is irreducible?
+The same question has different exact answers at different stages. Each row
+names the reduction, the information that survives and the experiment that could
+expose a loss.
+
+
+ Question                    What must survive                        Why it cannot be reduced further
+
+ Who is the charge?          Its complete separating profile, or      A differing probe is a witness. Without
+                             an equivalent code.                      separation use a class.
+
+ What is the acting          The contrast D, equivalently its         The moving set reconstructs D. Four
+ difference?                 canonical exchange on a fixed            pairs can share it.
+                             table.
+
+ Did it happen?              A reference or retained occurrence       The invariant is identical in both
+                             record if rest and exchange are          histories. Endpoint parity loses
+                             both possible.                           retracing.
+
+ What predicts a             The class of histories with equal        Every further merger loses a permitted
+ future?                     continuation laws.                       answer.
+
+ What predicts a             An angle modulo its period, or           Two opposite phases have the same
+ calibrated rotation?        current probability and orientation      current probability.
+                             away from extrema.
+
+ What represents a           A ray under all projective tests.        Global phase cancels. A differing ray
+ pure quantum state?                                                  fails the first ray’s own test.
+
+ What represents             A density matrix for the supplied        An eigenvector of a difference
+ mixtures?                   complete experiment.                     separates any unequal matrices.
+
+The exact bridge to the original question
+The contrast D tells us which probes participate. The rule Tᴅ tells us how those labels can move.
+The orbit of a detector tells us which distinctions may return as answers. What we must keep
+depends on the admissible states over that orbit. This is why the same exchange geometry
+yields the two different minima just proved.
+
+
+  Comparison → allowed action → accessible questions → predictive state
+
+A wave function is one realization of the last object for pure quantum preparations. The
+two-dimensional rotation explains the scalar wave. Joint consistency aligns many rotations.
+Sharp joint tests select the positive state space. Each arrow carries assumptions. Otherness by
+itself leaves room for rest, circulation, hidden rates and restricted access.
+The strongest unconditional conclusion here is the recovery criterion. The strongest physical
+claim remains conditional. These studies supply no observation of a new law of nature and no
+derivation of the occurrence of an event, a physical clock or a unique measurement dynamics.
+
+
+
+Conclusion / A map from an operational question to a minimal record                                        15 / 16
+OBELISK     /   FOUNDATIONS                                                     16   /   READING THE EVIDENCE
+
+
+
+
+The argument across the full session
+The branch inherited two answers and added five. The earlier synthesis on this
+branch also incorporated three linked threads. The earlier 49-answer index
+overlaps this history.
+
+
+ Answer line            Contribution                                  What survived review
+
+ Parent 446             Formulations and interference.                Finite rational records cannot directly
+                                                                      equal either irrational half-tick.
+
+ Parent 692             The rank-two reduction.                       Two clock branches and higher
+                                                                      harmonics survive discrete samples.
+
+ Branch 335             Two exact readings test a law.                Calibration, positivity and a dense clock
+                                                                      are real inputs.
+
+ Branch 865             Four-session reconstruction.                  The sign ranks are exact. The step to
+                                                                      quantum state spaces is conditional.
+
+ Branch 909             Continuation closure.                         A complete internal table and a reduced
+                                                                      visible state have different domains.
+
+ Branch 1014            The acting distinction.                       Five extensions reduce to two intrinsic
+                                                                      choices. An actor changes the problem.
+
+ Branch 1286            Self-preservation.                            A fixed contrast forces swap if change
+                                                                      occurs under the stated symmetries.
+
+
+Three checks against overstatement
+
+The two whole-tick clocks with responses cos t and cos 3t agree at multiples of π/2. At π/4 the
+probabilities are (2 ± √2)/4. The original normalized finite signed-record law gives rational
+numbers. Paired integer encodings require a further decoding convention. Arbitrarily close
+approximation does not select an exact branch.
+
+The supplied 15- and 255-label joint structures are stronger than incidence alone. The 36- and
+45-label checks concern the local plane lemma. The earlier 512-record examples have different
+closure properties. No count of labels establishes a particular decomposition into subsystems.
+
+The earlier Lean reports cover specified scalar and exchange lemmas. Sign enumeration, rank
+certificates and native recovery checks are separate evidence. Pages 13–14 give a written orbit
+proof with new finite checks. Smith et al. independently establish the matching 2N+1 bound for
+Pauli Lie generation. The detector argument here compares two recovery targets directly.
+
+For the full supporting record see the accompanying source guide. It links the session coverage,
+earlier 49-answer index, technical proofs, exact checks, and external papers. No historical Lean
+build or new physical experiment was performed for this edition.
+
+
+
+Provenance / Source links, transcript hashes and working calculations accompany this edition             16 / 16
+

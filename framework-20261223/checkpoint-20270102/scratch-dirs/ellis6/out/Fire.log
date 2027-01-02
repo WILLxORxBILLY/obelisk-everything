@@ -1,0 +1,28 @@
+EllisFire.lean:27:0: warning: automatically included section variable(s) unused in theorem 'Fire.silent_set_never_fires':
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+EllisFire.lean:32:0: warning: automatically included section variable(s) unused in theorem 'Fire.silent_to_the_start':
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+EllisFire.lean:37:0: warning: automatically included section variable(s) unused in theorem 'Fire.made_is_charged':
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+EllisFire.lean:119:83: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+EllisFire.lean:129:0: warning: automatically included section variable(s) unused in theorem 'Fire.triple_odd':
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Fire.silent_set_never_fires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fire.silent_to_the_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fire.made_is_charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fire.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fire.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fire.makes_exactly_the_charged' depends on axioms: [propext, Classical.choice, Quot.sound]

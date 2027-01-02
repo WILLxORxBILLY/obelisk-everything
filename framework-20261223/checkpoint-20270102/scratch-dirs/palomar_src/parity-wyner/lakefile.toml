@@ -1,0 +1,33 @@
+name = "Solution"
+version = "1.0.0"
+defaultTargets = ["ParityModel", "Shannon", "ParityFit", "ParityWyner", "ParityWynerTangent", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "ParityModel"
+
+[[lean_lib]]
+name = "Shannon"
+
+[[lean_lib]]
+name = "ParityFit"
+
+[[lean_lib]]
+name = "ParityWyner"
+
+[[lean_lib]]
+name = "ParityWynerTangent"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

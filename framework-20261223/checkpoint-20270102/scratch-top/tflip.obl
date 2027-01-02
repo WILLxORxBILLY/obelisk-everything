@@ -1,0 +1,19 @@
+# Stage 2 for the new length-48 pair, against the twins.  Agent-written, 2026-12-28.  Eight words only.
+# A case is one comparison: of the twins (E8+E8, D16+) or of the new pair (d4^4 d8^2 d10, d6^4 e7^2).
+# INPUT, from pair2.py, roots48.py, match48.py and section 7u: tie = the counts are the same.  stage2 = three vectors of length^2 up to 4, not all roots.  four = four roots.
+model Stage2 { case [twins_stage2_three, twins_roots_four, new_roots_three, new_roots_four, new_pairs_to_weight12, new_stage2_three] }
+read one = [1,1,1,1,1,1]
+read twins = [1,1,0,0,0,0]
+read stage2 = [1,0,0,0,0,1]
+read four = [0,1,0,1,0,0]
+read tie = [1,0,1,0,1,0]
+# four roots differ in both pairs
+refute force(four,1,tie,0)
+# three vectors at stage 2: the twins agree, the new pair does not
+prove force(change(twins,stage2),1,tie,1)
+prove force(change(other(one,twins),stage2),1,tie,0)
+# below that, the new pair agrees
+prove force(change(other(one,stage2),other(one,four)),1,tie,1)
+# the pairs part at stage 2, not at the roots
+prove covers([twins,stage2,four], tie)
+refute covers([stage2,four], tie)

@@ -1,0 +1,12 @@
+no question [[1, 0, 0], [0, 1, 1], [0, 1, 1]] together 5
+A x, B x [[1, 0, 0], [0, -1, -1], [0, -1, -1]] together -3
+A z, B z [[1, 0, 0], [0, -1, -1], [0, -1, -1]] together -3
+A x, B z [[0, -1, -1], [-1, 0, 0], [-1, 0, 0]] together -4
+A z, B x [[0, 1, 1], [1, 0, 0], [1, 0, 0]] together 4
+three ways and a question, cases 5280 ; the count of pairs is not that of the vectors in 0
+each way with each way : most S for 1, 2, 3, 4 alike ['2', '14/5', '14/5', '46/17']
+each way with those of its kind only : most S ['2', '2', '2', '2']
+each way with itself only : most S ['2', '2', '2', '2']
+a third asks x x, which tells left alone from done : [1, -1, -1] ; pairs of unlike ways before, for A x and B z -4 and after 0 ; most S after 6/5
+two alike [-3, -3, -4, 4]  ; in the mirror [-3, -3, 4, -4]  ; most S in each alone 14/5 14/5
+each way with its opposite on the list too : pairs without a question 0 , with a question [0, 0, 0, 0]

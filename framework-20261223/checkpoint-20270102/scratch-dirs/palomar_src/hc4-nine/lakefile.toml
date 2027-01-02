@@ -1,0 +1,27 @@
+name = "Solution"
+version = "1.0.0"
+defaultTargets = ["SinkRankTwo", "HC4Nine", "Circuits", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "SinkRankTwo"
+
+[[lean_lib]]
+name = "HC4Nine"
+
+[[lean_lib]]
+name = "Circuits"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

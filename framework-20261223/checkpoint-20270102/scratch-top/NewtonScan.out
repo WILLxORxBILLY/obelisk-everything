@@ -1,0 +1,32 @@
+kinds of triangles 50
+1. square grid, pull along time: (size of the wave, its direction, change of a time link times k^2, space over time, changes of lengths that are not noticed)
+   (0.02, (1, 0, 0), -0.5, 1.0, 5)
+   (0.02, (1, 1, 0), -0.5, 1.0, 5)
+   (0.02, (1, 1, 1), -0.5, 1.0, 5)
+   (0.02, (1, 2, 3), -0.5, 1.0, 5)
+   (0.1, (1, 0, 0), -0.5004, 1.0, 5)
+   (0.1, (1, 1, 0), -0.5002, 1.0003, 5)
+   (0.1, (1, 1, 1), -0.5001, 1.0005, 5)
+   (0.1, (1, 2, 3), -0.5002, 1.0004, 5)
+   (0.5, (1, 0, 0), -0.5105, 1.0, 5)
+   (0.5, (1, 1, 0), -0.5052, 1.0067, 5)
+   (0.5, (1, 1, 1), -0.5035, 1.0115, 5)
+   (0.5, (1, 2, 3), -0.5052, 1.0089, 5)
+   400 waves of any size: (6 - 2 sum cos k) times the change is -1/2, to 1e-7: True ; answered, to 1e-7: True
+2. pulls along every kind of link, waves of size 0.05: (link, square grid, three skewed grids)
+   (0, 0, 0, 1) [(-0.5001, 'answered', 5), (-0.5001, 'answered', 4), (-0.5, 'answered', 4), (-0.5001, 'answered', 4)]
+   (0, 0, 1, 0) [(-0.5001, 'answered', 5), (-0.5, 'answered', 4), (-0.5, 'answered', 4), (-0.5001, 'answered', 4)]
+   (0, 0, 1, 1) [(-0.5, 'answered', 5), (-0.5, 'answered', 4), (-0.5, 'answered', 4), (-0.5, 'answered', 4)]
+   (0, 1, 0, 0) [(-0.5001, 'answered', 5), (-0.5, 'answered', 4), (-0.5001, 'answered', 4), (-0.5001, 'answered', 4)]
+   (0, 1, 0, 1) [(-0.5, 'answered', 5), (-0.5, 'answered', 4), (-0.5, 'answered', 4), (-0.5001, 'answered', 4)]
+   (0, 1, 1, 0) [(-0.5001, 'answered', 5), (-0.5, 'answered', 4), (-0.5, 'answered', 4), (-0.5001, 'answered', 4)]
+   (0, 1, 1, 1) [(-0.5002, 'answered', 5), (-0.5, 'answered', 4), (-0.5, 'answered', 4), (-0.5, 'answered', 4)]
+   (1, 0, 0, 0) [(-0.5001, 'answered', 5), (-0.5, 'answered', 4), (-0.5, 'answered', 4), (-0.5001, 'answered', 4)]
+   (1, 0, 0, 1) [(-0.5001, 'answered', 5), (-0.5, 'answered', 4), (-0.5, 'answered', 4), (-0.5001, 'answered', 4)]
+   (1, 0, 1, 0) [(-0.5, 'answered', 5), (-0.5, 'answered', 4), (-0.5, 'answered', 4), (-0.5, 'answered', 4)]
+   (1, 0, 1, 1) [(-0.5001, 'answered', 5), (-0.5, 'answered', 4), (-0.5001, 'answered', 4), (-0.5001, 'answered', 4)]
+   (1, 1, 0, 0) [(-0.5, 'answered', 5), (-0.5001, 'answered', 4), (-0.5, 'answered', 4), (-0.5, 'answered', 4)]
+   (1, 1, 0, 1) [(-0.5001, 'answered', 5), (-0.5, 'answered', 4), (-0.5, 'answered', 4), (-0.5001, 'answered', 4)]
+   (1, 1, 1, 0) [(-0.5001, 'answered', 5), (-0.5001, 'answered', 4), (-0.5001, 'answered', 4), (-0.5001, 'answered', 4)]
+   (1, 1, 1, 1) [(0.0, 'no lengths answer it', 5), (-0.4999, 'answered', 4), (-0.4999, 'answered', 4), (-0.4994, 'answered', 4)]
+3. one time link alone: part that no lengths answer [0.471, 0.469, 0.499, 0.48]

@@ -1,0 +1,116 @@
+# T1. Three charge planes and one joint item. The start: j and x on each plane, and d = x on all three.
+model Three {
+  port [j1, x1, j2, x2, j3, x3]
+  compare = [[0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 1, 0]]
+}
+n0 = other(j1, j1)
+read zero = n0
+# the four places: d, and x on each plane. They are silent to each other and add to nothing.
+d = other(other(x1, x2), x3)
+case places = [d, x1, x2, x3]
+read none = [0, 0, 0, 0]
+all = other(other(d, x1), other(x2, x3))
+read rall = all
+prove force(zero, 0, rall, 0)
+read s_d = compare(d, places)
+prove force(none, 0, s_d, 0)
+read s_x1 = compare(x1, places)
+prove force(none, 0, s_x1, 0)
+read s_x2 = compare(x2, places)
+prove force(none, 0, s_x2, 0)
+read s_x3 = compare(x3, places)
+prove force(none, 0, s_x3, 0)
+# six edges. Three are in the start. The other three are made by firing (produce), from d and the start.
+y1 = produce(j1, x1)
+y2 = produce(j2, x2)
+y3 = produce(j3, x3)
+k1 = produce(d, y1)
+k2 = produce(d, y2)
+e12 = produce(k1, y2)
+e13 = produce(k1, y3)
+e23 = produce(k2, y3)
+read c_j1 = compare(j1, places)
+read w_j1 = [1, 1, 0, 0]
+read g_j1 = other(c_j1, w_j1)
+prove force(none, 0, g_j1, 0)
+read c_j2 = compare(j2, places)
+read w_j2 = [1, 0, 1, 0]
+read g_j2 = other(c_j2, w_j2)
+prove force(none, 0, g_j2, 0)
+read c_j3 = compare(j3, places)
+read w_j3 = [1, 0, 0, 1]
+read g_j3 = other(c_j3, w_j3)
+prove force(none, 0, g_j3, 0)
+read c_e12 = compare(e12, places)
+read w_e12 = [0, 1, 1, 0]
+read g_e12 = other(c_e12, w_e12)
+prove force(none, 0, g_e12, 0)
+read c_e13 = compare(e13, places)
+read w_e13 = [0, 1, 0, 1]
+read g_e13 = other(c_e13, w_e13)
+prove force(none, 0, g_e13, 0)
+read c_e23 = compare(e23, places)
+read w_e23 = [0, 0, 1, 1]
+read g_e23 = other(c_e23, w_e23)
+prove force(none, 0, g_e23, 0)
+# edges that meet are silent to each other; opposite edges are other
+case edges = [j1, j2, j3, e12, e13, e23]
+read six = [0, 0, 0, 0, 0, 0]
+read m_j1 = compare(j1, edges)
+read v_j1 = [0, 0, 0, 0, 0, 1]
+read h_j1 = other(m_j1, v_j1)
+prove force(six, 0, h_j1, 0)
+read m_j2 = compare(j2, edges)
+read v_j2 = [0, 0, 0, 0, 1, 0]
+read h_j2 = other(m_j2, v_j2)
+prove force(six, 0, h_j2, 0)
+read m_j3 = compare(j3, edges)
+read v_j3 = [0, 0, 0, 1, 0, 0]
+read h_j3 = other(m_j3, v_j3)
+prove force(six, 0, h_j3, 0)
+read m_e12 = compare(e12, edges)
+read v_e12 = [0, 0, 1, 0, 0, 0]
+read h_e12 = other(m_e12, v_e12)
+prove force(six, 0, h_e12, 0)
+read m_e13 = compare(e13, edges)
+read v_e13 = [0, 1, 0, 0, 0, 0]
+read h_e13 = other(m_e13, v_e13)
+prove force(six, 0, h_e13, 0)
+read m_e23 = compare(e23, edges)
+read v_e23 = [1, 0, 0, 0, 0, 0]
+read h_e23 = other(m_e23, v_e23)
+prove force(six, 0, h_e23, 0)
+# each triangle adds up to the place opposite
+t0 = other(other(e12, e13), e23)
+z_t0 = other(t0, d)
+read l_t0 = z_t0
+refute force(zero, 0, l_t0, 0)
+t1 = other(other(j2, j3), e23)
+z_t1 = other(t1, x1)
+read l_t1 = z_t1
+prove force(zero, 0, l_t1, 0)
+t2 = other(other(j1, j3), e13)
+z_t2 = other(t2, x2)
+read l_t2 = z_t2
+prove force(zero, 0, l_t2, 0)
+t3 = other(other(j1, j2), e12)
+z_t3 = other(t3, x3)
+read l_t3 = z_t3
+prove force(zero, 0, l_t3, 0)
+# each place is the sum of its three loops
+a_d = other(other(t1, t2), t3)
+b_d = other(a_d, d)
+read f_d = b_d
+prove force(zero, 0, f_d, 0)
+a_x1 = other(other(t0, t2), t3)
+b_x1 = other(a_x1, x1)
+read f_x1 = b_x1
+prove force(zero, 0, f_x1, 0)
+a_x2 = other(other(t0, t1), t3)
+b_x2 = other(a_x2, x2)
+read f_x2 = b_x2
+prove force(zero, 0, f_x2, 0)
+a_x3 = other(other(t0, t1), t2)
+b_x3 = other(a_x3, x3)
+read f_x3 = b_x3
+prove force(zero, 0, f_x3, 0)

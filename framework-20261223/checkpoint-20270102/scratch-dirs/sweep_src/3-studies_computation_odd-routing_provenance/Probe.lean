@@ -1,0 +1,37 @@
+import Obelisk
+import ReturnHome
+#print axioms Obelisk.recovery_iff_constant_on_fibres
+#print axioms Moving.preserved
+#print axioms Continuing.crossed
+#print axioms Continuing.redistribution
+#print axioms Provenance.cut
+#print axioms Provenance.prepare
+#print axioms Provenance.label
+#print axioms Provenance.outwards
+#print axioms Provenance.homewards
+#print axioms Provenance.readout
+#print axioms Provenance.sound
+#print axioms Provenance.transitions
+#print axioms Provenance.looks
+#print axioms Provenance.blind
+#print axioms Provenance.reach
+#print axioms Provenance.comparable
+#print axioms Provenance.twoTests
+#print axioms Provenance.normal
+#print axioms Provenance.classify
+#print axioms Provenance.hidden
+#print axioms Provenance.minimum
+#print axioms Provenance.offered
+#print axioms Provenance.coalesce
+#print axioms Provenance.historical
+#print axioms Provenance.pivotResult
+#print axioms Provenance.finishShort
+#print axioms Provenance.finishLong
+#print axioms Provenance.finishResult
+#print axioms Provenance.appendValid
+#print axioms Provenance.release
+#print axioms Provenance.join
+#print axioms Provenance.doubleD
+#print axioms Provenance.reconstruct
+#print axioms Provenance.reversible
+#print axioms Provenance.cleanPrice

@@ -1,0 +1,13 @@
+Audit12.lean:15:0: warning: automatically included section variable(s) unused in theorem 'Audit12.mem_world':
+  [Inhabited V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Inhabited V] [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Audit12.lean:24:0: warning: automatically included section variable(s) unused in theorem 'Audit12.mem_pairs':
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Audit12.run_allowed' depends on axioms: [propext, Quot.sound]
+'Audit12.allowed_is_a_run' depends on axioms: [propext, Classical.choice, Quot.sound]

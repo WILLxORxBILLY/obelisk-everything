@@ -1,0 +1,8 @@
+row of 6 items: 1344 straight things over all of it
+spreads between, both ends counted, for each of the 21 spreads: always (left gap + 1) x (right gap + 1). For one item, by its place: [6, 10, 12, 12, 10, 6]
+left, middle, right = (1, 1, 1) : content by weight at scale 1, 10, 100, 400: ['0.083333', '0.020252', '0.018190', '0.018032'] | 1/16 log of the cross ratio: 0.017980
+left, middle, right = (1, 2, 1) : content by weight at scale 1, 10, 100, 400: ['0.016667', '0.007909', '0.007414', '0.007374'] | 1/16 log of the cross ratio: 0.007361
+left, middle, right = (2, 1, 3) : content by weight at scale 1, 10, 100, 400: ['0.134921', '0.047228', '0.043689', '0.043413'] | 1/16 log of the cross ratio: 0.043322
+content between = half of C(left + middle) + C(middle + right) - C(middle) - C(all), to 12 digits, stretches counted in places. C at length 10, 100, 1000, 10000: ['0.53331', '0.82109', '1.10891', '1.39673'] | more for each factor 10: 0.28782, and 1/8 x log 10 = 0.28782
+straight only: weight x d^(3/2) at d = 100, 1000, 4000: ['0.0708', '0.0706', '0.0705'] | content of (2, 1, 3) at scale 1, 10, 100, 500: ['0.229', '0.272', '0.803', '1.785']
+share of the straight in the weight of all things with ends d apart, at the edge weight, d = 1, 2, 5, 10, 20: ['0.9253', '0.7134', '0.2418', '0.0295', '0.0003']

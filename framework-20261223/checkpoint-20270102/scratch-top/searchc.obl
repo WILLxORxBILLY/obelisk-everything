@@ -1,0 +1,19 @@
+# Is there another pair hidden at three signed words?  Agent-written, 2026-12-28.  Eight words only.
+# A case is a kind of pair with equal one- and two-word data and different three-word data.
+# real_swaps: the 114 sums of known codes and the length-24 pair.  block_swaps: 518 swaps among block combinations up to length 48.
+# block_nonswaps: the 7 other hidden block pairs.  pair32: the real length-32 pair (section 7w).  Real codes searched: lengths 32 and 40.
+# INPUT, from partA.py, partB.py, swaps.py and verify32.py: swap = e8+e8 <-> d16.  real = both shown to be codes.  hidden = equal signed counts.
+model Search { case [real_swaps, block_swaps, block_nonswaps, pair32] }
+read one = [1,1,1,1]
+read swap = [1,1,0,0]
+read real = [1,0,0,1]
+read hidden = [1,1,1,0]
+# every swap is hidden
+refute force(swap,1,hidden,1)
+# among pairs shown to be real codes, a hidden one is a swap
+prove force(change(real,hidden),1,swap,1)
+# hidden pairs that are not swaps exist among block combinations, but none is shown real
+prove force(change(hidden,other(one,swap)),1,real,0)
+refute covers([hidden], swap)
+# outside real codes, hidden pairs can be swaps or not
+refute covers([hidden,real], swap)

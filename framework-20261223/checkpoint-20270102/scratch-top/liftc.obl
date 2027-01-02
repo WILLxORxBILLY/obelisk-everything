@@ -1,0 +1,19 @@
+# How many vectors does it take to tell two spaces apart?  Agent-written, 2026-12-28.  Eight words only.
+# A case is a pair of spaces and a number of vectors read together.  twins: E8+E8 and D16+.  pair32: the spaces from the two length-32 codes.
+# INPUT, from sections 7k, 7p and 7t (twins) and lift32.py with verify32.py (pair32): tie = equal counts for every table.
+model Levels { case [twins_1, twins_2, twins_3, twins_4, pair32_1, pair32_2, pair32_3] }
+read one = [1,1,1,1,1,1,1]
+read p32 = [0,0,0,0,1,1,1]
+read n3 = [0,0,1,1,0,0,1]
+read n4 = [0,0,0,1,0,0,0]
+read tie = [1,1,1,0,1,1,0]
+# the twins agree up to three vectors and differ at four
+prove force(change(other(one,p32),other(one,n4)),1,tie,1)
+prove force(change(other(one,p32),n4),1,tie,0)
+# the length-32 pair agrees up to two and differs at three
+prove force(change(p32,other(one,n3)),1,tie,1)
+prove force(change(p32,n3),1,tie,1)
+# at three vectors the pairs part ways
+prove force(change(n3,tie),1,p32,0)
+refute covers([n3,n4], tie)
+prove covers([p32,n3,n4], tie)

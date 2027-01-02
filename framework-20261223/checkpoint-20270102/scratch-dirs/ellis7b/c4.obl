@@ -1,0 +1,27 @@
+# K4. Two places that share a line, and the charge j of that line. p = x + x1, r = x + x2. The places are silent to each other.
+# Let j act on p only, by replacing. Then j, the new p and r are three items other to each other.
+model Shared {
+  port [j, x, j1, x1, j2, x2]
+  compare = [[0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 1, 0]]
+}
+p = other(x, x1)
+r = other(x, x2)
+t = turn(j, p)
+u = turn(j, r)
+case start = [p, r]
+case one = [t, r]
+case both = [t, u]
+read none = [0, 0]
+read s0 = compare(p, start)
+prove force(none, 0, s0, 0)
+read s1 = compare(j, start)
+prove force(none, 0, s1, 1)
+read a1 = compare(j, one)
+prove force(none, 0, a1, 1)
+read a2 = compare(t, one)
+read w2 = [0, 1]
+read d2 = other(a2, w2)
+prove force(none, 0, d2, 0)
+# if j acts on both at once, the places stay silent to each other
+read b1 = compare(t, both)
+prove force(none, 0, b1, 1)

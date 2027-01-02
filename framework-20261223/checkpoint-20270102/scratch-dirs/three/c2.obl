@@ -1,0 +1,22 @@
+# Step 91. On two planes, with an uncharged joint item xx, firing makes jj, which is uncharged and other to both places x1 and x2.
+model Two {
+  port [j1, x1, j2, x2]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+n0 = other(j1, j1)
+read zero = n0
+xx = other(x1, x2)
+a1 = produce(xx, j1)
+a2 = produce(a1, j2)
+a3 = produce(a2, x1)
+a4 = produce(a3, x2)
+jj = other(j1, j2)
+r = other(a4, jj)
+read k = r
+prove force(zero, 0, k, 0)
+case places = [x1, x2]
+read none = [0, 0]
+read c = compare(a4, places)
+read both = [1, 1]
+read g = other(c, both)
+refute force(none, 0, g, 0)

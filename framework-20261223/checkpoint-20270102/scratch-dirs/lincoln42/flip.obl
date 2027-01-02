@@ -1,0 +1,32 @@
+# Two pairs, silent to each other: x - y and z - t. What do two make, and what would three or four make at once? `produce` is the language's own making: nothing if the two are silent.
+model TwoPairs {
+  port [x, y, z, t]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+read nothing = [bit(0), bit(0), bit(0), bit(0)]
+xy = produce(x, y)
+zt = produce(z, t)
+# by twos it stops here: [x, y] and [z, t] are silent, and so is x to z
+xy_zt = produce(xy, zt)
+x_z = produce(x, z)
+read made_xy_zt = xy_zt
+read made_x_z = x_z
+prove force([nothing], 0, made_xy_zt, 0)
+prove force([nothing], 0, made_x_z, 0)
+# four at once: other to each of the four
+four = other(other(x, y), other(z, t))
+read see_four = four
+prove force([nothing], 0, see_four, 1)
+# and nothing made by twos is like it: each of the six leaves some of the four out
+read see_x = x
+read see_z = z
+read see_xy = xy
+read see_zt = zt
+prove force([nothing], 0, see_x, "free")
+prove force([nothing], 0, see_z, "free")
+prove force([nothing], 0, see_xy, "free")
+prove force([nothing], 0, see_zt, "free")
+# three at once, x, y and [x, y], each other to the two others: nothing
+three = other(other(x, y), xy)
+read see_three = three
+refute force([nothing], 0, see_three, 0)

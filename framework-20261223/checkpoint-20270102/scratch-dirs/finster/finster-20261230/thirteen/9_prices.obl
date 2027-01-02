@@ -1,0 +1,27 @@
+# One price or two?  Twelve kinds of rival: where a rival crosses the ten words (price 24.5 ... 28.5 in units of 1/200) and from which side; the last two never cross.
+# wk = 1 when the words do at least as well at price k/200.  25 = 1/8 and 28 = 7/50 are the two proved prices.
+model Prices {
+  port [low, high]
+  case [r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11]
+  compare = [[0, 1], [1, 0]]
+}
+read nil = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read w25 = [1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0]
+read w26 = [1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0]
+read w27 = [1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0]
+read w28 = [1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0]
+# what must not happen: the words win at both ends and lose between
+read both = change(w25, w28)
+read lose26 = other(one, w26)
+read lose27 = other(one, w27)
+read bad26 = change(both, lose26)
+read bad27 = change(both, lose27)
+prove force(nil, 0, bad26, 0)
+prove force(nil, 0, bad27, 0)
+# one price alone does not decide the next one
+refute covers([w25], w26)
+refute covers([w28], w27)
+# it is the two wins that force the middle; if the ends disagree, the middle stays open
+refute covers([w25, w28], w26)
+refute covers([w25, w28], w27)

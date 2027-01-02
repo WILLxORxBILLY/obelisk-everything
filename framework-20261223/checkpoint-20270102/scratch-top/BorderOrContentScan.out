@@ -1,0 +1,13 @@
+the rule gives the same as all things built one by one, 1 and 2 deep: [1, 2] [9, 2, 8, 8]
+depth  4: typical length     6.4. Things with ends 8 apart for each with ends 1 apart: 0.4949. C for each thing at a place, stretch of {1: 1.0, 4: 3.26, 16: 5.36, 64: 5.36, 256: 5.36, 1024: 5.36} | border alone would be 5.4
+depth  6: typical length    13.2. Things with ends 8 apart for each with ends 1 apart: 0.8514. C for each thing at a place, stretch of {1: 1.0, 4: 3.64, 16: 9.45, 64: 10.84, 256: 10.84, 1024: 10.84} | border alone would be 10.8
+depth  8: typical length    27.0. Things with ends 8 apart for each with ends 1 apart: 0.9602. C for each thing at a place, stretch of {1: 1.0, 4: 3.82, 16: 12.54, 64: 21.67, 256: 21.8, 1024: 21.8} | border alone would be 21.8
+depth 10: typical length    54.4. Things with ends 8 apart for each with ends 1 apart: 0.9898. C for each thing at a place, stretch of {1: 1.0, 4: 3.91, 16: 14.25, 64: 37.35, 256: 43.71, 1024: 43.71} | border alone would be 43.7
+depth 12: typical length   109.4. Things with ends 8 apart for each with ends 1 apart: 0.9974. C for each thing at a place, stretch of {1: 1.0, 4: 3.96, 16: 15.13, 64: 49.68, 256: 86.86, 1024: 87.53} | border alone would be 87.5
+depth 14: typical length   219.2. Things with ends 8 apart for each with ends 1 apart: 0.9994. C for each thing at a place, stretch of {1: 1.0, 4: 3.98, 16: 15.56, 64: 56.71, 256: 148.97, 1024: 175.18} | border alone would be 175.2
+closed row of 8 places, 60 deep: least and greatest number of things for a pair of places, as shares: 1.000000, 1.000000 | C for 1 to 7 places, over C for 1: [1.0, 1.7143, 2.1429, 2.2857, 2.1429, 1.7143, 1.0] | k(8 - k)/7: [1.0, 1.7143, 2.1429, 2.2857, 2.1429, 1.7143, 1.0]
+by size, no size favoured: C for each thing at a place, same stretches: {1: 1.0, 4: 1.68, 16: 2.37, 64: 3.06, 256: 3.75, 1024: 4.45}
+depth, mean square of the length over 2^n, its growth, 2/(1 - z): [(6, '2.739 2.0647 2.0647'), (8, '2.843 2.0306 2.0306'), (10, '2.894 2.0149 2.0149'), (12, '2.920 2.0074 2.0074'), (14, '2.933 2.0037 2.0037')]
+one size s: root mean square length {100: 17.1, 200: 24.8, 400: 36.1, 600: 44.9} | C for each thing at a place, L = 1, 2, 4, .. 64, s = 600: [1.0, 2.0, 3.96, 7.74, 14.58, 25.16, 35.33]
+all sizes at the edge weight: C(2L) - C(L) at L = 8, 32: 0.0866, 0.0866, and 1/8 log 2 = 0.0866
+depth 14: plain mean of the length 175.2, root mean square 219.2; share of things longer than 16, 64, 256, 1024: ['0.942', '0.770', '0.242', '0.000']

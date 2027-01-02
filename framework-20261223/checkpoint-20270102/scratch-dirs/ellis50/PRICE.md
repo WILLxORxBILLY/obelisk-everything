@@ -1,0 +1,103 @@
+# What is the least that must be added?
+
+Agent-written, Dec 30, 2026. Fiftieth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+
+Runs 41 to 49 built one added formulation, with a pull, news, and a space that grows. It goes against decision 3 ("only those two"). Its price stood in nine reports. This page puts it in one place, and makes it as short as I can. **Whether to keep it is Billy's to say.**
+
+**[Lean]** = proved by the kernel. **[.obl]** = decided by `obelisk-lang`. **[Program]** = run by a compiled Lean program. **[Mine]** = my reading, or a proof by hand.
+
+---
+
+## The price: four things
+
+| | What must be added | Goes against | Without it |
+|---|---|---|---|
+| **1** | **Lengths.** A number for each pair that is other, ticks among them | Decision 3 | Nothing in the bare register slows all clocks near a crowd (41), and nothing grows (35, 36) |
+| **2** | **One store.** All lengths together have a store, and as they really run, a small change of any one of them costs nothing | Decision 3 | Lengths do as they like. By chance alone, news smears like heat (43). That rule comes from no store [Lean: `smear_no_store`] |
+| **3** | **News never carries less than nothing.** | Decision 4 | A tick may count like a link. Then there are no waves [Lean: `plus_no_news`] |
+| **4** | **Things go by the lengths.** A thing acts as often as its line is long | Decision 3 | No clock shows any of it [Lean: `no_clock_shows`] |
+
+**The second and the fourth were never on my lists.** I used them from run 44 on without saying that they are supplied. That was a fault.
+
+Why the third goes against decision 4: the law must know which edge is a tick and which is a link. In a strip of two places and two ticks nothing that compares can tell. [.obl: P1] It is only in how the things were made.
+
+## What went off the list
+
+| Was on the list | Why it can go |
+|---|---|
+| Places that stay | They are the items of the start, and items are kept (decision 2). A link is "other" [Mine] |
+| What each new value is made of | Follows from 2. The store fixes the next value from the neighbours, the value itself, and the one before. So each place waits for them [Lean: `made_of`, `act_of_news`] |
+| That something is kept (43) | Follows from 2, with ticks that are all alike [Lean: `kept` in `News.lean`] |
+| One strength | It is only the unit in which matter is counted [Lean: `strength_is_unit`] |
+| That matter keeps its amount (48) | Follows from 2 for weak pulls, since the store does not feel a move of the places [Lean: `matter_unseen`, `amount_stays`] |
+| At most two steps (44) | Not supplied, but the grounding rule: what reads more must have a reason [Mine] |
+| What an empty cell holds (48) | Not needed for the pull, the news, or growth. By the grounding rule it stays out until something needs it. **Nature does** |
+
+## What the start must give
+
+- A net of three directions. With two there is no such news (44).
+- How much matter, and how fast space grows at some size.
+- Many cells: about a million or more (47).
+- For nature also one number: what an empty cell holds. It may stand in the law or in the start (48).
+
+## What you get for it
+
+| | Beside nature |
+|---|---|
+| The pull falls with the square of the distance (42) | fits |
+| Clocks go slow near matter, all alike (42, 46) | fits |
+| Lengths stretch by just as much (45) | fits, to about two parts in 100,000 |
+| News goes at one speed, and nothing seen outruns it (43, 46) | fits, to about one part in 10¹⁵ |
+| It has just nature's two shapes (44) | fits; one number at each place is ruled out by about 10²³ |
+| One direction of time (46) | fits |
+| Space with matter must grow or shrink, by Friedmann's law (47) | fits, with the number for the empty cell |
+| Light from far away arrives stretched (47) | fits |
+
+**None of this is new.** In fine nets it is Einstein's law. For smooth space D. Lovelock proved in 1971 that nothing else can come from a store that reads only lengths, by no more than two steps, in three directions and time: just Einstein's law, with one free number for empty space. That is lines 1 and 2, and it gives the same free number. New here is only the road.
+
+**And so far it predicts nothing that Einstein's law does not,** but for what happens at the size of one link. That size is not given.
+
+## Can it be had for less?
+
+- **One number at each place, for all lengths and ticks there.** That would give a pull, news and growth. But then light is not bent at all. [Lean: `one_number_no_bend`] Nature bends it. This was G. Nordström's law of 1913. [From general knowledge]
+- **Numbers for clocks only.** Then light is bent by half (45).
+- **No store.** Then there is no law to speak of.
+
+T. Clifton and others (2012) list what one must give up to have another law than Einstein's: only lengths, no more than two steps, four directions, a law that comes from a store, or that it reads only what is near. All five are kept here. [Mine: the match of the lists]
+
+## What it does to the rest of the chain
+
+- The lengths enter no comparison. So what is proved in the bare register stays proved. [Mine]
+- **One step does not go with it: 146, acts by chance.** Here each place waits for its neighbours.
+- It would take lines 5 and 6 off the short list. It does nothing for the others.
+
+**What I would do:** keep it as a formulation of its own, beside the bare register, and not in the chain. By the grounding rule it is an added assumption. Its only reason is that nature has gravity. That is a good reason, but it is not a derivation.
+
+## Beside Ellis
+
+Ellis (2006) says that in cosmology "the distinction between laws and boundary conditions becomes blurred". Here that happens with one number: what an empty cell holds can stand in the law or in the start, and growing space cannot tell. For the rest the line is sharp: the four things are law, and the net, the matter and the speed are start.
+
+## What is not shown
+
+- That no shorter list does it. Each of the four is needed for what is named beside it, but another set of four might do as well.
+- One act for all lengths together on the net. It is shown in pieces: at rest, small waves, and closed spaces of equal cells.
+- What makes the waves.
+- **What matter is.** Which made things carry how much is still a choice.
+
+## The next reduction
+
+By line 4 a thing counts by the length of its line. The register has things of many lines. **So the question to force is: how much does a made thing weigh?** If each line counts the same, then it is a count of lines, and matter comes off the start as a free number.
+
+## How it was checked
+
+- Lean 4.15.0, Mathlib v4.15.0. `Price.lean`: 10 theorems. No gaps in the proofs, only standard axioms. Numbers in round brackets are earlier runs, which name their own proofs.
+- `made_of` is about one number at each place, as in run 43. For all lengths together it is the same step, but not worked out.
+- `no_clock_shows` is one line: what it says lies in what it is given.
+- One `.obl` file, 6 judgments, all satisfied. A planted false judgment was rejected. It ran on the stand-in core.
+- Papers: T. Clifton, P. G. Ferreira, A. Padilla and C. Skordis, "Modified gravity and cosmology" (2012), arXiv:1106.2476, section 2.4.1, read in part; it gives Lovelock's theorem. G. F. R. Ellis, "Issues in the philosophy of cosmology" (2006), arXiv:astro-ph/0602280, section 7.1, read in part. D. Lovelock, J. Math. Phys. 12, 498 (1971), by its record.
+
+| File | Holds |
+|---|---|
+| `Price.lean` | What went off the list, and why nothing cheaper will do |
+| `P1_tick_or_link.obl` | By comparing, a tick and a link of one strip cannot be told apart |
+| `gen.sh` | Writes P1 |

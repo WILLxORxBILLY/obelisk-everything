@@ -1,0 +1,88 @@
+version: "v0.4"
+project:
+  name: "Wyner common information for noisy parity"
+  description: >-
+    For a parity-biased distribution on n signs, minimize mutual information over finite mixtures of product laws. The answer is the lower convex envelope of a one-variable entropy cost minus the parity entropy deficit. For n ≥ 3 the envelope is linear below a unique transition and follows the cost curve above it. The infimum is attained for n ≥ 2. The initial slope divided by n tends to the natural logarithm of two.
+  authors: ["William Miller"]
+  responsible_maintainers: ["William Miller"]
+  license: Apache-2.0
+
+classification:
+  arxiv: ["cs.IT", "math.PR"]
+  msc2020: ["94A17", "60E15"]
+
+sources:
+  - title: "Wyner Common Information of Noisy Parity"
+    type: preprint
+    relationship: formalizes
+    authors: ["William Miller"]
+    note: >-
+      Standalone Lean 4.36.0 + Mathlib formalization of the envelope reduction,
+      unique positive tangency transition, two-terminal formula, finite-alphabet
+      attainment and asymptotic per-variable slope.
+
+status:
+  scope: >-
+    Finite auxiliary alphabets, natural logarithms and absolute parity bias at most one. The theorem finite_attainment includes explicit minimality over all finite decompositions; the 1 + 2^(n-1) cardinality bound on the optimizing auxiliary is a written deduction in the manuscript. The theorem on uniqueness concerns the positive root of the tangency equation.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      framework: "Codex"
+      tool_setup: "Lean 4.36.0, Mathlib, Lake Comparator and leanchecker"
+      prompting_notes: "Extract the specified proofs, keep the hypotheses, exhibit concrete models and verify each solution independently."
+  notes: >-
+    The maintainer selected the results and their scope. Codex ported the existing
+    AI-assisted Lean development, prepared the independent statements and checked
+    the solutions. The model identifier describes this packaging pass.
+  spend_usd: "not tracked"
+
+fidelity:
+  divergences: >-
+    The limiting slope is defined using the infimum of the set of positive interior roots. The proof identifies that infimum with the chosen root of the source for every n ≥ 3. Unrelated results on channels and averaging were omitted.
+
+review:
+  status: self-assessed
+  reviewers: []
+  notes: >-
+    Statement-only holes occur in Challenge.lean. The solution tree is checked
+    without importing the challenge. The axiom list counts additional axioms only.
+    No independent review of this package is claimed.
+
+alignment:
+  namespace: NoisyParity
+  statements:
+    - source: "Existence of a finite generator"
+      lean: "NoisyParity.decomp_nonempty"
+      module: Solution
+      status: proved
+    - source: "Lower convex envelope"
+      lean: "NoisyParity.wyner_eq"
+      module: Solution
+      status: proved
+    - source: "Two signs"
+      lean: "NoisyParity.wyner_pair"
+      module: Solution
+      status: proved
+    - source: "Unique positive tangency root"
+      lean: "NoisyParity.unique_tangent"
+      module: Solution
+      status: proved
+    - source: "Two branches with endpoints"
+      lean: "NoisyParity.wyner_explicit_unique"
+      module: Solution
+      status: proved
+    - source: "Attainment by a finite generator"
+      lean: "NoisyParity.finite_attainment"
+      module: Solution
+      status: proved
+    - source: "Asymptotic slope per sign"
+      lean: "NoisyParity.kappa_div_tendsto"
+      module: Solution
+      status: proved
+
+acknowledgements: "The Lean and Mathlib communities."

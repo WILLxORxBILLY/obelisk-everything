@@ -1,0 +1,29 @@
+1. how many independent amounts each rule keeps, of all amounts on the meanings; "parts": sets of meanings linked by "other"
+  one pair: 4 meanings, 2 parts | kept, for (x, y) to: {'xx': 2, 'xy': 4, 'xz': 2, 'yx': 4, 'yy': 2, 'yz': 2, 'zx': 2, 'zy': 2, 'zz': 2} | bare, x + y is added: 1 | silent to all: 1
+  two pairs: 16 meanings, 2 parts | kept, for (x, y) to: {'xx': 2, 'xy': 16, 'xz': 2, 'yx': 16, 'yy': 2, 'yz': 2, 'zx': 2, 'zy': 2, 'zz': 2} | bare, x + y is added: 1 | silent to all: 1
+  row of five: 32 meanings, 3 parts | kept, for (x, y) to: {'xx': 3, 'xy': 32, 'xz': 3, 'yx': 32, 'yy': 3, 'yz': 3, 'zx': 3, 'zy': 3, 'zz': 3} | bare, x + y is added: 2 | silent to all: 2
+  square of four, one more silent to all: 32 meanings, 9 parts | kept, for (x, y) to: {'xx': 9, 'xy': 32, 'xz': 9, 'yx': 32, 'yy': 9, 'yz': 9, 'zx': 9, 'zy': 9, 'zz': 9} | bare, x + y is added: 8 | silent to all: 8
+2. gases on a square net, four seats at a place, each taken by chance 1/2, all taken within 8 links of the middle; mean of 64 x rounds runs
+  rule 1, beat 60: row: highest 0.259 at 46; slant: highest 0.327 at 48 | within 8 links of the middle -0.038 | t / root 2 = 42
+  rule 1, beat 120: row: highest 0.146 at 88; slant: highest 0.239 at 90 | within 8 links of the middle -0.006 | t / root 2 = 85
+  rule 2, beat 60: row: highest 0.228 at 14; slant: highest 0.225 at 14 | within 8 links of the middle 0.365 | t / root 2 = 42
+  rule 2, beat 120: row: highest 0.159 at 14; slant: highest 0.156 at 14 | within 8 links of the middle 0.208 | t / root 2 = 85
+3. step 170 on a square net: its links in four sets, one set at a beat. Where the four kinds of places (by odd and even) go in 40 beats
+  from (0, 0) by (20, 20)
+  from (0, 1) by (20, -20)
+  from (1, 0) by (-20, 20)
+  from (1, 1) by (-20, -20)
+  things with both ends of one kind, in a box of 4 x 4: 24; pairs of them that go different ways: 216, of these other to each other: 0; pairs that go the same way and are other: 48
+4. one thing on each link of a square net of 81 x 81 places; one try for each thing at each beat: a thing picked by chance is turned by another at one of its ends, if they are other
+  mean square length of a thing by beat: 1: 2.6, 2: 5.4, 3: 9.6, 4: 16.0, 5: 25.7, 6: 40.1, 7: 60.5, 8: 90.1 | turns in the last beat for each thing 0.74 | things: 12960, as at the start
+5. things in a row, of the kinds x, y, x + y; any two neighbours may act, from either side. Amounts of neighbours without names, not counting those that are 0 on every ring: (all, those that change sign when the row is read backwards)
+up to 2 neighbours: amounts without names (2, 0) (all, odd)
+   kept, for (x, y) to: {'xx': (1, 0), 'xy': (2, 0), 'xz': (1, 0), 'yx': (1, 0), 'yy': (1, 0), 'yz': (1, 0), 'zx': (1, 0), 'zy': (1, 0), 'zz': (1, 0)}
+up to 3 neighbours: amounts without names (4, 0) (all, odd)
+   kept, for (x, y) to: {'xx': (1, 0), 'xy': (4, 0), 'xz': (1, 0), 'yx': (1, 0), 'yy': (1, 0), 'yz': (1, 0), 'zx': (1, 0), 'zy': (1, 0), 'zz': (1, 0)}
+up to 4 neighbours: amounts without names (10, 1) (all, odd)
+   kept, for (x, y) to: {'xx': (1, 0), 'xy': (10, 1), 'xz': (1, 0), 'yx': (1, 0), 'yy': (1, 0), 'yz': (1, 0), 'zx': (1, 0), 'zy': (1, 0), 'zz': (1, 0)}
+up to 2 neighbours, with empty places: amounts without names (4, 0) (all, odd)
+   kept, for (x, y) to: {'xx': (2, 0), 'xy': (2, 0), 'xz': (2, 0), 'yx': (2, 0), 'yy': (2, 0), 'yz': (2, 0), 'zx': (2, 0), 'zy': (2, 0), 'zz': (2, 0)}
+up to 3 neighbours, with empty places: amounts without names (11, 1) (all, odd)
+   kept, for (x, y) to: {'xx': (2, 0), 'xy': (2, 0), 'xz': (2, 0), 'yx': (2, 0), 'yy': (2, 0), 'yz': (2, 0), 'zx': (2, 0), 'zy': (2, 0), 'zz': (2, 0)}

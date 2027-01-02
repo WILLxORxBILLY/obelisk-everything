@@ -1,0 +1,18 @@
+# Written by turnobl.py. Worlds in which the turn changes no comparison: changes of two of four or five letters, and the world of nine. A case: u, v, w with u other to v, and w not [u, v]. One case of each sort: 7.
+model Pair {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+read u_w = [bit(0), bit(0), bit(0), bit(1), bit(1), bit(1), bit(1)]
+read v_w = [bit(0), bit(1), bit(1), bit(0), bit(0), bit(1), bit(1)]
+read made_w = [bit(0), bit(1), bit(1), bit(1), bit(1), bit(0), bit(1)]
+read nine = [bit(0), bit(0), bit(1), bit(0), bit(1), bit(0), bit(1)]
+# three of the four places are told by u and v
+prove force([u_w, v_w], 0, made_w, 0)
+prove force([u_w, v_w], 1, made_w, 1)
+prove force([u_w, v_w], 2, made_w, 1)
+# the fourth, w other to both, is one open question
+prove force([u_w, v_w], 3, made_w, "free")
+refute covers([u_w, v_w], made_w)
+# it is one bit for the whole of such a world
+refute covers([u_w, v_w, nine], made_w)

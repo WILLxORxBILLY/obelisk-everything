@@ -1,0 +1,15 @@
+# The t rule, complete: 48 divides t for codes with blocks d4^4 d8^2 d10.  Agent-written, 2026-12-30.  Eight words only.
+# A case is one part of the rule (sections 7ai to 7ap; triangles.py, rand3.py).
+# INPUT: proved = proved.  general = holds in every binary linear code.  blocks = needs the blocks d4^4 d8^2 d10.
+model Trule48 { case [sixteen_divides_t, six_divides_t, fortyeight_divides_t] }
+read one = [1,1,1]
+read proved = [1,1,1]
+read general = [0,1,0]
+read blocks = [1,0,1]
+# every part is proved
+prove force(one,1,proved,1)
+# the 6 is general; the 16, and so the 48, need the blocks
+prove force(general,1,blocks,0)
+prove force(other(one,general),1,blocks,1)
+prove covers([general], blocks)
+refute covers([one], general)

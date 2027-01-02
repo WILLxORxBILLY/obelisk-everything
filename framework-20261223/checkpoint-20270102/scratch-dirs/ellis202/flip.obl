@@ -1,0 +1,22 @@
+# C1. A row of seven straight things, each other to the next. u = d. A line from u to its whole adds a piece to the left or to the right.
+model Row {
+  port [a, b, c, d, e, f, g]
+  compare = [[0,1,0,0,0,0,0], [1,0,1,0,0,0,0], [0,1,0,1,0,0,0], [0,0,1,0,1,0,0], [0,0,0,1,0,1,0], [0,0,0,0,1,0,1], [0,0,0,0,0,1,0]]
+}
+read one = [1, 1]
+read nil = [0, 0]
+# two pieces added in a row on the same side: other. single, and of two links
+case right = [f, turn(g, f)]
+read r1 = other(compare(e, right), one)
+prove force(nil, 0, r1, 0)
+case left = [b, turn(a, b)]
+read r2 = other(compare(c, left), one)
+prove force(nil, 0, r2, 0)
+# two pieces added in a row on changed sides: silent
+read r3 = compare(c, right)
+prove force(nil, 0, r3, 0)
+case far = [e, turn(f, e)]
+read r4 = compare(c, far)
+prove force(nil, 0, r4, 0)
+read r5 = compare(turn(b, c), far)
+refute force(nil, 0, r5, 0)

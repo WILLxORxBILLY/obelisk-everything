@@ -1,0 +1,90 @@
+# F1. The four places. The start: the places p0 to p3 and the six edge charges j. A meaning = the row of comparisons with these ten (F7).
+model Tetra {
+  port [j01, x01, j02, x02, j03, x03, j12, x12, j23, x23, j31, x31]
+  compare = [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]]
+}
+n0 = other(j01, j01)
+read zero = n0
+p0_01 = other(n0, x01)
+p0_02 = other(p0_01, x02)
+p0_03 = other(p0_02, x03)
+p0 = other(p0_03, n0)
+p1_01 = other(n0, x01)
+p1_12 = other(p1_01, x12)
+p1_31 = other(p1_12, x31)
+p1 = other(p1_31, n0)
+p2_02 = other(n0, x02)
+p2_12 = other(p2_02, x12)
+p2_23 = other(p2_12, x23)
+p2 = other(p2_23, n0)
+p3_03 = other(n0, x03)
+p3_23 = other(p3_03, x23)
+p3_31 = other(p3_23, x31)
+p3 = other(p3_31, n0)
+case start = [p0, p1, p2, p3, j01, j02, j03, j12, j23, j31]
+read none = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+# the four places add to nothing
+all = other(other(p0, p1), other(p2, p3))
+read z_all = all
+prove force(zero, 0, z_all, 0)
+# a loop is not nothing, but none of the ten sees it
+loop = other(other(j12, j23), j31)
+read z_loop = loop
+refute force(zero, 0, z_loop, 0)
+read r_loop = compare(loop, start)
+prove force(none, 0, r_loop, 0)
+# so the place 0 and the place 0 with its loops have one and the same row
+law = other(p0, loop)
+read r_law = compare(law, start)
+read r_p0 = compare(p0, start)
+read same = other(r_law, r_p0)
+refute force(none, 0, same, 0)
+# x alone on the edge 12 would see it, but it is not in the start
+case extra = [x12]
+read e1 = compare(loop, extra)
+read one = [0]
+prove force(one, 0, e1, 1)
+# eight forms of the place 0: each is made by firing, and the seven new ones have other rows than p0
+f1 = produce(p0, j01)
+f2 = produce(p0, j02)
+f3 = produce(p0, j03)
+f12 = produce(f1, j02)
+f13 = produce(f1, j03)
+f23 = produce(f2, j03)
+f123 = produce(f12, j03)
+read r_f1 = compare(f1, start)
+read d_f1 = other(r_f1, r_p0)
+refute force(none, 0, d_f1, 0)
+read r_f2 = compare(f2, start)
+read d_f2 = other(r_f2, r_p0)
+refute force(none, 0, d_f2, 0)
+read r_f3 = compare(f3, start)
+read d_f3 = other(r_f3, r_p0)
+refute force(none, 0, d_f3, 0)
+read r_f12 = compare(f12, start)
+read d_f12 = other(r_f12, r_p0)
+refute force(none, 0, d_f12, 0)
+read r_f13 = compare(f13, start)
+read d_f13 = other(r_f13, r_p0)
+refute force(none, 0, d_f13, 0)
+read r_f23 = compare(f23, start)
+read d_f23 = other(r_f23, r_p0)
+refute force(none, 0, d_f23, 0)
+read r_f123 = compare(f123, start)
+read d_f123 = other(r_f123, r_p0)
+refute force(none, 0, d_f123, 0)
+# turn the whole net by one edge: four places again, silent to each other
+t0 = turn(j12, p0)
+t1 = turn(j12, p1)
+t2 = turn(j12, p2)
+t3 = turn(j12, p3)
+case turned = [t0, t1, t2, t3]
+read four0 = [0, 0, 0, 0]
+read s0 = compare(t0, turned)
+prove force(four0, 0, s0, 0)
+read s1 = compare(t1, turned)
+prove force(four0, 0, s1, 0)
+read s2 = compare(t2, turned)
+prove force(four0, 0, s2, 0)
+read s3 = compare(t3, turned)
+prove force(four0, 0, s3, 0)

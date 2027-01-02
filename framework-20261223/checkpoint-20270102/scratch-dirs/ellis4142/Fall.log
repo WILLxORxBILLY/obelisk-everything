@@ -1,0 +1,17 @@
+EFall.lean:20:0: warning: automatically included section variable(s) unused in theorem 'Fall.rule_forced':
+  [DecidableEq P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq P] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+EFall.lean:24:0: warning: automatically included section variable(s) unused in theorem 'Fall.mean_iff':
+  [DecidableEq P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq P] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Fall.halving_gives_a_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fall.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fall.rule_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fall.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fall.closed_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fall.only_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fall.even_round' depends on axioms: [propext, Classical.choice, Quot.sound]

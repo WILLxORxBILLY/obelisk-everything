@@ -1,0 +1,6 @@
+# Turns SHORT.md (36c257c4) into the next one: perl -0pi fix_short_34.pl SHORT.md
+s{And by the thirty-second to fiftieth runs \((.*?)`PRICE\.md`\)}{And by the thirty-second to fifty-first runs ($1`PRICE.md`, `HEAVY.md`)};
+s{\*\*The price in one place, four things \(50\):\*\* a length for each pair that is other, ticks among them;}{**The price in one place, five things (50, 51):** places that stay, and are no things; a length for each link between them, ticks among them;};
+s{The strength is only the unit of matter\. The first, second and fourth go against decision 3, and the third against decision 4\.}{The strength is only the unit of matter. All things weigh the same, so a body weighs the count of its lines (51). The one about news goes against decision 4, and the others against decision 3.};
+s{\*\*The question to force now is: how much does a made thing weigh\?\*\* In the formulation of line 6 a thing counts by the length of its line\. Which things carry how much is still a choice \(50\)\.}{**The question to force now is: does a bound body weigh less than its parts?** In nature it does. A count of lines alone cannot give that (51).};
+s{\| \| \| 50 \| `PRICE\.md` \|}{| | | 50 | `PRICE.md` |\n| | | 51 | `HEAVY.md` |};

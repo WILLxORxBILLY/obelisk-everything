@@ -1,0 +1,61 @@
+# P1. A row of eight items. Seven links from one end to the other.
+model Row {
+  port [s0, s1, s2, s3, s4, s5, s6, s7]
+  compare = [[0, 1, 0, 0, 0, 0, 0, 0], [1, 0, 1, 0, 0, 0, 0, 0], [0, 1, 0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0, 1, 0], [0, 0, 0, 0, 0, 1, 0, 1], [0, 0, 0, 0, 0, 0, 1, 0]]
+}
+n0 = other(s0, s0)
+read zero = n0
+case row = [s0, s1, s2, s3, s4, s5, s6, s7]
+read none = [0, 0, 0, 0, 0, 0, 0, 0]
+# in halves: depth 1, 2, 3
+a0 = produce(s0, s1)
+a2 = produce(s2, s3)
+a4 = produce(s4, s5)
+a6 = produce(s6, s7)
+b0 = produce(a0, a2)
+b4 = produce(a4, a6)
+c = produce(b0, b4)
+# after depth 2 the item of the first half is seen by its two ends, and by the next item
+read w_b0 = compare(b0, row)
+read v_b0 = [1, 0, 0, 1, 1, 0, 0, 0]
+read d_b0 = other(w_b0, v_b0)
+prove force(none, 0, d_b0, 0)
+# after depth 3 one item joins the whole row, and in the row only the two ends see it
+read w_c = compare(c, row)
+read v_c = [1, 0, 0, 0, 0, 0, 0, 1]
+read d_c = other(w_c, v_c)
+prove force(none, 0, d_c, 0)
+sum = other(other(other(s0, s1), other(s2, s3)), other(other(s4, s5), other(s6, s7)))
+h = other(c, sum)
+read r_h = h
+prove force(zero, 0, r_h, 0)
+# one link at a time, with a start item each time: the same item, at depth 7
+k1 = produce(s0, s1)
+k2 = produce(k1, s2)
+k3 = produce(k2, s3)
+k4 = produce(k3, s4)
+k5 = produce(k4, s5)
+k6 = produce(k5, s6)
+k7 = produce(k6, s7)
+g = other(k7, c)
+read r_g = g
+prove force(zero, 0, r_g, 0)
+# the far end reads nothing of the near end: with s0 or without it, the last six items see the same
+less = other(c, s0)
+case far = [s2, s3, s4, s5, s6, s7]
+read far0 = [0, 0, 0, 0, 0, 0]
+read f1 = compare(c, far)
+read f2 = compare(less, far)
+read f3 = other(f1, f2)
+prove force(far0, 0, f3, 0)
+# only the neighbour of s0 reads it
+case near = [s1]
+read one0 = [0]
+read n1 = compare(c, near)
+read n2 = compare(less, near)
+read n3 = other(n1, n2)
+prove force(one0, 0, n3, 0)
+# the two ends do not fire with each other by themselves
+case last = [s7]
+read e1 = compare(s0, last)
+prove force(one0, 0, e1, 0)

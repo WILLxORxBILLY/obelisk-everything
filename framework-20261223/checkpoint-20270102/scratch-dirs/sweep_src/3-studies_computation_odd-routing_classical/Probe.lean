@@ -1,0 +1,35 @@
+import Obelisk
+import Marginals
+#print axioms Obelisk.recovery_iff_constant_on_fibres
+#print axioms ObeliskV6.Bridges.ReturnRecovery.quaternion
+#print axioms ObeliskV6.Bridges.ReturnRecovery.classification
+#print axioms Joint.later
+#print axioms Joint.trajectory
+#print axioms Joint.allWords
+#print axioms Joint.jointMinimum
+#print axioms Joint.commonValues
+#print axioms Joint.preservedComparison
+#print axioms Joint.recovered
+#print axioms Joint.lossless
+#print axioms Joint.exactCost
+#print axioms Joint.shifts
+#print axioms Joint.reachBlank
+#print axioms Joint.moveEq
+#print axioms Joint.fromRoot
+#print axioms Joint.forbidden
+#print axioms Joint.hiddenPair
+#print axioms Joint.sameEnsembles
+#print axioms Joint.questions
+#print axioms Joint.balanced
+#print axioms Joint.properFirst
+#print axioms Joint.properOther
+#print axioms Joint.sharedTest
+#print axioms Joint.noParity
+#print axioms Joint.needTwo
+#print axioms Joint.twoAnswers
+#print axioms Joint.binaryRepair
+#print axioms Joint.differentSupports
+#print axioms Joint.marginal
+#print axioms Joint.pointwise
+#print axioms Joint.threeQuarters
+#print axioms Joint.sharp

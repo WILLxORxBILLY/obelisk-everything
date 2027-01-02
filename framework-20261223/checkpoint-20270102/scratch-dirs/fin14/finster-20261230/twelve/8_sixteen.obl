@@ -1,0 +1,82 @@
+# The sixteen points 1 + (e1 G1 + ... + e5 G5)/sqrt2 with an even number of minus signs.
+# A point is a setting of four ports; the fifth sign is forced: it is the parity of the four.
+# For a fixed point x and the sixteen y: d = number of signs that differ.  a.b = (5 - 2 d)/2.
+#  d=0: a.b = 5/2, same.   d=2: a.b = 1/2, (1+a.b)^2 = 9/4 = det: just spacelike.   d=4: a.b = -3/2, (1+a.b)^2 = 1/4 < 9/4: spacelike.
+model Sixteen {
+  port [p1, p2, p3, p4]
+  case [y0, y1, y2, y3, y4, y5, y6, y7, y8, y9, y10, y11, y12, y13, y14, y15]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+read nil = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read b1 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read b2 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read b3 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read b4 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+# the fifth sign from the four
+read fifth1 = other(b1, b2)
+read fifth2 = other(fifth1, b3)
+read fifth3 = other(fifth2, b4)
+# d in binary: bit 0 is always 0, so d is 0, 2 or 4
+read s4 = other(nil, b1)
+read k5 = change(nil, b1)
+read s6 = other(nil, k5)
+read k7 = change(nil, k5)
+read s8 = other(nil, k7)
+read k9 = change(nil, k7)
+read s10 = other(s4, b2)
+read k11 = change(s4, b2)
+read s12 = other(s6, k11)
+read k13 = change(s6, k11)
+read s14 = other(s8, k13)
+read k15 = change(s8, k13)
+read s16 = other(s10, b3)
+read k17 = change(s10, b3)
+read s18 = other(s12, k17)
+read k19 = change(s12, k17)
+read s20 = other(s14, k19)
+read k21 = change(s14, k19)
+read s22 = other(s16, b4)
+read k23 = change(s16, b4)
+read s24 = other(s18, k23)
+read k25 = change(s18, k23)
+read s26 = other(s20, k25)
+read k27 = change(s20, k25)
+read s28 = other(s22, fifth3)
+read k29 = change(s22, fifth3)
+read s30 = other(s24, k29)
+read k31 = change(s24, k29)
+read s32 = other(s26, k31)
+read k33 = change(s26, k31)
+prove force(nil, 0, s28, 0)
+read m34 = other(one, s30)
+read m35 = other(one, s32)
+read m36 = change(m34, m35)
+read m37 = change(s30, m35)
+read m38 = change(m34, s32)
+# every y is exactly one of: same, two apart, four apart
+read m39 = other(m36, m37)
+read m40 = other(m39, m38)
+prove force(nil, 0, m40, 1)
+read m41 = change(m36, m37)
+read m42 = change(m36, m38)
+read m43 = change(m37, m38)
+prove force(nil, 0, m41, 0)
+prove force(nil, 0, m42, 0)
+prove force(nil, 0, m43, 0)
+# four ports already name the point; three do not; the fifth sign adds nothing
+read name = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+prove covers([b1, b2, b3, b4], name)
+refute covers([b1, b2, b3], name)
+prove covers([b1, b2, b3, b4], fifth3)
+refute covers([b1, b2, b3], fifth3)
+# who carries causal action: only the point itself
+read self = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove covers(m36, self)
+prove covers(self, m36)
+# the relation (same / two / four) is not visible from the parity of one port
+read rel = [0, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2, 1, 2, 2, 2]
+prove covers([s30, s32], rel)
+refute covers(s30, rel)
+refute covers(s32, rel)
+refute covers(b1, rel)

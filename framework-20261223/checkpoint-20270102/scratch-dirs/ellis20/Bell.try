@@ -1,0 +1,23 @@
+de-0/s/264500764425/scratchpad; D=$S/ellis20; cd $D && timeout 300 python3 - <<'E'
+rt json,html,hashlib
+root/.claude/projects/-home-user-obelisk-everything/04fddef5-4a21-52df-9f18-fea18c440a32.jsonl'
+=set()
+line in open(p,encoding='utf-8'):
+if 'ports_stay_below' not in line and 'testable number' not in line: continue
+d=json.loads(line); st=[d]
+while st:
+    o=st.pop()
+    if isinstance(o,str) and ('# Is there a testable number?' in o or "# Bell's number in the register." in o): msgs.add(o)
+    elif isinstance(o,dict): st+=o.values()
+    elif isinstance(o,list): st+=o
+t(len(msgs))
+mark,op,cl,n in [('# Is there a testable number?','~~~markdown\n','\n    ~~~',6762),("# Bell's number in the register.",'```lean\n','\n    ```',0)]:
+r s in msgs:
+i=s.find(mark)
+if i<0: continue
+a=s.rfind(op,0,i)+len(op); b=s.find(cl,a); lines=s[a:b].split('\n')
+bad=[l for l in lines if l and not l.startswith('    ')]
+raw='\n'.join(l[4:] for l in lines)+'\n'; t=html.unescape(raw)
+print(mark[:20], len(bad), len(t.encode()), hashlib.sha256(t.encode()).hexdigest()[:8])
+open(D+('/TEST.try' if 'testable' in mark else '/Bell.try') if False else ('TEST.try' if 'testable' in mark else 'Bell.try'),'w').write(t)
+

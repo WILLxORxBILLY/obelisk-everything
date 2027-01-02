@@ -1,0 +1,50 @@
+/-- the start: four places and six edge charges. seen by comparing each turned start item with each kept start item -/
+def startItems : List Nat := [pl 0, pl 1, pl 2, pl 3] ++ (List.range 6).map jj
+def toImg (m : M) (v : Nat) : Nat := (List.range 12).foldl (fun s i =&gt; if v.testBit i then Nat.xor s (m[i]!) else s) 0
+def tableOf (m : M) : List Bool := startItems.flatMap fun s =&gt; startItems.map fun k =&gt; B (toImg m s) k
+def code (m : M) : Nat := (tableOf m).foldl (fun n b =&gt; 2 * n + (if b then 1 else 0)) 1
+/-- the net seen by the kept start items: number the classes, list the three neighbours with the edge used -/
+def seenNet (w : List Nat) : Array (Array (Nat × Nat)) := Id.run do
+  let mut idx : Std.HashMap Nat Nat := {}; let mut reps : Array (Nat × M) := #[(0, one)]; idx := idx.insert (code one) 0
+  let mut nb : Array (Array (Nat × Nat)) := #[]; let mut i := 0
+  while i &lt; reps.size do
+    let (u, m) := reps[i]!; let mut row := #[]
+    for (e, v) in moves u do
+      let m' := act w u v e m; let c := code m'
+      match idx.get? c with | some k =&gt; row := row.push (e, k) | none =&gt; idx := idx.insert c reps.size; row := row.push (e, reps.size); reps := reps.push (v, m')
+    nb := nb.push row; i := i + 1
+  return nb
+partial def ls (nb : Array (Array (Nat × Nat))) (k u start : Nat) (path : List (Nat × Nat × Nat)) (vis : List Nat) : List (List (Nat × Nat × Nat)) :=
+  if k == 0 then (if u == start then [path] else []) else
+  nb[u]!.toList.flatMap fun (e, v) =&gt; match path with
+    | (_, a, _) :: _ =&gt; if a == v || (k &gt; 1 &amp;&amp; vis.contains v) then [] else ls nb (k-1) v start ((e, u, v) :: path) (v :: vis)
+    | [] =&gt; ls nb (k-1) v start [(e, u, v)] (v :: vis)
+def rank (vs : List Nat) : Nat := Id.run do
+  let mut b : Array Nat := Array.mkArray 500 0; let mut r := 0
+  for v0 in vs do
+    let mut v := v0
+    while v != 0 do
+      let h := v.log2
+      if b[h]! == 0 then b := b.set! h v; r := r + 1; v := 0 else v := v ^^^ b[h]!
+  return r
+def report (name : String) (w : List Nat) : IO Unit := do
+  let nb := seenNet w; let n := nb.size
+  let mut front := [0]; let mut seen := [0]; let mut d := [1]
+  for _ in [0:20] do
+    let nx := (front.flatMap fun u =&gt; nb[u]!.toList.map (·.2)).eraseDups.filter fun v =&gt; !seen.contains v
+    if !nx.isEmpty then d := d ++ [nx.length]; seen := seen ++ nx; front := nx
+  IO.println s!"{name}: places {n}, simple {(List.range n).all fun u =&gt; (nb[u]!.map (·.2)).toList.eraseDups.length == 3}, by distance {d}"
+  let edges := ((List.range n).flatMap fun u =&gt; nb[u]!.toList.filterMap fun (_, v) =&gt; if u &lt; v then some (u, v) else none).toArray
+  let eid := fun (a b : Nat) =&gt; (edges.findIdx? fun p =&gt; p == (min a b, max a b)).getD 999
+  for k in [3:13] do
+    let l : List (List (Nat × Nat × Nat)) := ls nb k 0 0 [] [0]
+    if !l.isEmpty then
+      let per : List (List Nat) := (nb[0]!.toList.map Prod.snd).map fun (a : Nat) =&gt; (nb[0]!.toList.map Prod.snd).map fun (b : Nat) =&gt; (l.filter fun (q : List (Nat × Nat × Nat)) =&gt; (q.getLastD (0,0,0)).2.2 == a &amp;&amp; (q.headD (0,0,0)).2.1 == b).length
+      let kinds : List (List Nat) := (l.map fun (q : List (Nat × Nat × Nat)) =&gt; q.reverse.map Prod.fst).take 8
+      let all := (List.range n).map fun u =&gt; ((ls nb k u u [] [u]).map fun p =&gt; p.foldl (fun s (_, a, b) =&gt; s ||| (2 ^ (eid a b))) 0).eraseDups
+      let set := all.flatten.eraseDups; let gains := all.map fun l =&gt; l.foldl (· ^^^ ·) 0
+      IO.println s!"  loops of {k}: {l.length / 2} at a place, by pairs {per}; in all {set.length}; each edge in {((List.range edges.size).map fun e =&gt; (set.filter fun s =&gt; s.testBit e).length).eraseDups}; rank {rank set} of {edges.size - n + 1}; rank of gains {rank gains}; small edges {kinds}"
+      if k ≥ 8 then return
+def main : IO Unit := do
+  report "carrying step, kept start items" [2,0,1,2]
+  report "edge alone, kept start items" [2]

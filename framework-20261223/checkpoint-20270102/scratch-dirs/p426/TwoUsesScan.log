@@ -1,0 +1,7 @@
+OK A (m = 3): 400 pairs of walks up to 6 steps each: the register program is valid and gives B(P(x), Q(x)) for all 64 x, with products <= 2 (pP + pQ) + floor((fP + fQ) / 2) <= 2 turns (largest excess over 2 turns: 0)
+OK A (m = 4): 300 pairs of walks up to 8 steps each: the register program is valid and gives B(P(x), Q(x)) for all 256 x, with products <= 2 (pP + pQ) + floor((fP + fQ) / 2) <= 2 turns (largest excess over 2 turns: 0)
+OK B: 1800 things with both uses of x inside (random trees of up to 14 turns, and all-paid ones): valid register programs, products <= 3 pS + 2 pT + 4 p_up + floor(f / 2) + 3 <= 4 turns - 1 (largest excess over 2 turns: 15; over 4 turns: -3)
+OK C: 300 comparings with 3 to 7 uses of x in a world of 3 pairs: the coordinates turn by turn give a valid register program with products <= 2m (2 turns + 1): linear in the acts on a fixed world (the factor is the world's size)
+OK D: 400 comparings with two uses of x: each uses at most as many fixed things as turns, and its reading depends only on x's answers to them
+OK E: the reads of checks/obl/84m_two_uses.obl (x turns a1; a2 turns x; compared), recomputed from the world of two pairs, are as written
+ALL OK

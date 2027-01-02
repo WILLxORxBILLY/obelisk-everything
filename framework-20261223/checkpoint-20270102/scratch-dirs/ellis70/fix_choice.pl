@@ -1,0 +1,9 @@
+# Turns CHOICE.md (36d1d8e9) into the next one: perl -0pi fix_choice.pl CHOICE.md
+s{Nothing in the repository was changed\.\n}{Nothing in the repository was changed. Corrected the same day, after a review: sections 1, 3, 5 and 9.\n};
+s{That is line 1 of the price, so nothing new must be paid\. \[Mine\]}{That is line 1 of the price. The price stays at five lines, but line 1 gets heavier: it now carries the choice of the net, which the start carried before. [Mine]};
+s{In a connected start one gets from any made thing to any other by such steps\. So by comparing, all made things are alike\. \[Mine, from the two\]}{In a connected start one gets from any made thing to any other by turns by made things. So by comparing, all made things are alike. That holds for a plain row as well as for nets that branch. [Lean: `all_alike`]};
+s{On all that is made the count is odd\. \[Lean: `odd`\]}{Every start of independent things has such a mark [Lean: `mark`], and on all that is made the count is odd. [Lean: `odd`]};
+s{\[Standard: W\. Janssen 1983; R\. Brown and S\. Humphries 1986\]}{[Standard, from memory, not read: W. Janssen 1983; R. Brown and S. Humphries 1986]};
+s{The price stays at five lines\. But line 1 says more than I had written: not only how long each link is, but which net it is, and so how many directions there are\.}{The price stays at five lines. But line 1 says more than I had written: not only how long each link is, but which net it is, and so how many directions there are. **That is not free.** I had taken for granted that the start says it. It is the same information, moved from the start to line 1, and none is saved.};
+s{`Choice\.lean`: 11 theorems}{`Choice.lean`: 14 theorems};
+s{It now asks it of the n \+ 1 items only\.}{It now asks it of the n + 1 items only. That all made things are alike was by hand at first, and a review asked if it holds for a plain row. It is now proved, for both.};

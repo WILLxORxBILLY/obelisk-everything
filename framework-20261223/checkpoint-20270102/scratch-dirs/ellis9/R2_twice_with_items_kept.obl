@@ -1,0 +1,24 @@
+# R2. An edge used twice, with the items kept (step 83). p = a place on the edges a, b, c. ja = the charge of a.
+# As a transformation, twice is nothing. But the first step leaves an item, p + ja, that standing still does not leave: it is neither p nor ja, and other to both.
+model Place {
+  port [ja, xa, jb, xb, jc, xc]
+  compare = [[0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 1, 0]]
+}
+n0 = other(ja, ja)
+read zero = n0
+p = other(other(xa, xb), xc)
+once = turn(ja, p)
+twice = turn(ja, once)
+back = other(twice, p)
+read rb = back
+prove force(zero, 0, rb, 0)
+m1 = other(once, p)
+read r1 = m1
+refute force(zero, 0, r1, 0)
+m2 = other(once, ja)
+read r2 = m2
+refute force(zero, 0, r2, 0)
+case start = [p, ja]
+read none = [0, 0]
+read c1 = compare(once, start)
+prove force(none, 0, c1, 1)

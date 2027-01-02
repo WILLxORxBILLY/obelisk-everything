@@ -1,0 +1,123 @@
+@Obelisk.recovery_iff_constant_on_fibres : ∀ {X Y Z : Type} (read : X → Y) (target : X → Z),
+  (∃ decode, ∀ (x : X), decode ⟨read x, ⋯⟩ = target x) ↔ ∀ (x x' : X), read x = read x' → target x = target x'
+B_braid : ((List.flatMap (fun a => List.flatMap (fun b => List.map (fun c => (a, b, c)) L4) L4) L4).all fun t =>
+    B12 (B23 (B12 t)) == B23 (B12 (B23 t))) =
+  true
+B_order : (pairs4.any fun p => Bq (Bq p) != p) = true ∧ (pairs4.all fun p => Bq (Bq (Bq (Bq p))) == p) = true
+dualities_match : d1 isS = isNotS ∧
+  d1 isNotS = isS ∧
+    d1 bothS = bothS ∧
+      d1 neitherS = neitherS ∧ d2 bothS = neitherS ∧ d2 neitherS = bothS ∧ d2 isS = isS ∧ d2 isNotS = isNotS
+no_equivariant_merge : ∀ (m : S → S → S),
+  (∀ (x y : S), m x y = m y x) →
+    (∀ (x y : S), m (d1 x) (d1 y) = d1 (m x y)) → (∀ (x y : S), m (d2 x) (d2 y) = d2 (m x y)) → False
+holonomy_gauge_invariant : ∀ (e v : Nat → Bool) (m : Nat),
+  0 < m →
+    ObeliskV6.Cocycles.SpinRing.holonomy (fun i => e i ^^ (v i ^^ v ((i + 1) % m))) m =
+      ObeliskV6.Cocycles.SpinRing.holonomy e m
+ObeliskV6.Bridges.ConstitutiveDistinctions.DistinctionFrame.arbitrary_lifts_anticommute : ∀
+  (F : ObeliskV6.Bridges.ConstitutiveDistinctions.DistinctionFrame), F.S₁.mul F.S₂ = (F.S₂.mul F.S₁).neg
+ObeliskV6.Bridges.ConstitutiveDistinctions.DistinctionFrame.neither_harmonic_forced : ∀
+  (F : ObeliskV6.Bridges.ConstitutiveDistinctions.DistinctionFrame),
+  ObeliskV6.Forms.HarmonicQuadruple.bracket F.vIs F.vBoth *
+        ObeliskV6.Forms.HarmonicQuadruple.bracket F.vIsNot F.vNeither +
+      ObeliskV6.Forms.HarmonicQuadruple.bracket F.vIs F.vNeither *
+        ObeliskV6.Forms.HarmonicQuadruple.bracket F.vIsNot F.vBoth =
+    0
+ObeliskV6.Bridges.ConstitutiveDistinctions.DistinctionFrame.constitutive_primitives_emerge : ∀
+  (F : ObeliskV6.Bridges.ConstitutiveDistinctions.DistinctionFrame) {Θ : Type} (p : Obelisk.Pt Rat Θ) (x z : Rat),
+  ObeliskV6.Bridges.FormBoundary.Reads p x z →
+    4 * ObeliskV6.Forms.HarmonicQuadruple.det (F.constitutiveRemainder p.h x z) = (1 - p.h) * (1 - p.h) - p.r * p.r ∧
+      (p.r = 0 → (p = Obelisk.apex p.θ ↔ p.h = 1)) ∧
+        (Obelisk.InInterior p ↔ 0 ≤ p.h ∧ (ObeliskV6.Bridges.FormBoundary.remainderAt p x z).PosDef) ∧
+          (Obelisk.OnLateralInterface p ↔
+              0 ≤ p.h ∧
+                p.h ≤ 1 ∧
+                  (ObeliskV6.Bridges.FormBoundary.remainderAt p x z).det = 0 ∧
+                    ¬(ObeliskV6.Bridges.FormBoundary.remainderAt p x z).IsZero) ∧
+            (Obelisk.IsExteriorSite p ↔
+                0 ≤ p.h ∧ p.h < 1 ∧ (ObeliskV6.Bridges.FormBoundary.remainderAt p x z).det ≤ 0) ∧
+              (Obelisk.InCone p ↔ 0 ≤ p.h ∧ p.h ≤ 1 ∧ (ObeliskV6.Bridges.FormBoundary.remainderAt p x z).PSD) ∧
+                (Obelisk.IsCell p ↔
+                  0 ≤ p.h ∧
+                    p.h < 1 ∧
+                      (ObeliskV6.Bridges.FormBoundary.remainderAt p x z).det ≤ 0 ∧
+                        ObeliskV6.Bridges.FormBoundary.StateOK x z)
+ObeliskV6.Bridges.ConstitutiveDistinctions.DistinctionFrame.constitutive_four_det : ∀
+  (F : ObeliskV6.Bridges.ConstitutiveDistinctions.DistinctionFrame) (h x z : Rat),
+  4 * ObeliskV6.Forms.HarmonicQuadruple.det (F.constitutiveRemainder h x z) = (1 - h) * (1 - h) - (x * x + z * z)
+ObeliskV6.Bridges.ConstitutiveDistinctions.DistinctionFrame.invariant_form_unique : ∀
+  (F : ObeliskV6.Bridges.ConstitutiveDistinctions.DistinctionFrame) (G : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat),
+  G.b = G.c →
+    (F.invS₁.tr.mul G).mul F.invS₁ = G →
+      (F.invS₂.tr.mul G).mul F.invS₂ = G →
+        ∃ lam,
+          G =
+            ObeliskV6.Bridges.ConstitutiveDistinctions.smulM lam
+              ((ObeliskV6.Bridges.ConstitutiveDistinctions.invM F.frameMat).tr.mul
+                (ObeliskV6.Bridges.ConstitutiveDistinctions.invM F.frameMat))
+ObeliskV6.Bridges.ConstitutiveDistinctions.noPreferred_forces_q8 : ∀ (q : ObeliskV6.Cocycles.Z2xZ2.G → Bool),
+  ObeliskV6.Bridges.RefinementTable.isRefinement q = true ∧ ObeliskV6.Bridges.ConstitutiveDistinctions.NoPreferred q ↔
+    q = ObeliskV6.Bridges.RefinementTable.qCone
+ObeliskV6.Bridges.ConstitutiveDistinctions.signed_turn_classified : ∀
+  (F : ObeliskV6.Bridges.ConstitutiveDistinctions.Q8Signed → ObeliskV6.Bridges.ConstitutiveDistinctions.Q8Signed),
+  ObeliskV6.Bridges.ConstitutiveDistinctions.PreservesQ8 F →
+    F ObeliskV6.Bridges.ConstitutiveDistinctions.q8X = ObeliskV6.Bridges.ConstitutiveDistinctions.q8X →
+      (F ObeliskV6.Bridges.ConstitutiveDistinctions.q8Z).snd ≠ ObeliskV6.Bridges.RefinementTable.gZ →
+        (F ObeliskV6.Bridges.ConstitutiveDistinctions.q8Z =
+              ObeliskV6.Bridges.ConstitutiveDistinctions.q8Mul ObeliskV6.Bridges.ConstitutiveDistinctions.q8X
+                ObeliskV6.Bridges.ConstitutiveDistinctions.q8Z ∨
+            F ObeliskV6.Bridges.ConstitutiveDistinctions.q8Z =
+              ObeliskV6.Bridges.ConstitutiveDistinctions.q8Neg
+                (ObeliskV6.Bridges.ConstitutiveDistinctions.q8Mul ObeliskV6.Bridges.ConstitutiveDistinctions.q8X
+                  ObeliskV6.Bridges.ConstitutiveDistinctions.q8Z)) ∧
+          F (F ObeliskV6.Bridges.ConstitutiveDistinctions.q8Z) =
+              ObeliskV6.Bridges.ConstitutiveDistinctions.q8Neg ObeliskV6.Bridges.ConstitutiveDistinctions.q8Z ∧
+            ∀ (u : ObeliskV6.Bridges.ConstitutiveDistinctions.Q8Signed), F (F (F (F u))) = u
+ObeliskV6.Bridges.ConstitutiveDistinctions.otherness_eq_chiB : ∀ (a b : ObeliskV6.Cocycles.Z2xZ2.G),
+  ObeliskV6.Bridges.RefinementTable.chiB a b = true ↔
+    a ≠ ObeliskV6.Cocycles.Z2xZ2.zero ∧ b ≠ ObeliskV6.Cocycles.Z2xZ2.zero ∧ a ≠ b
+ObeliskV6.Bridges.ChartForced.chart_forced : ∀ (Φ : Rat → Rat → Rat × Rat),
+  ObeliskV6.Bridges.ChartForced.Linear Φ →
+    ObeliskV6.Bridges.ChartForced.Respects Φ →
+      ObeliskV6.Bridges.ChartForced.Swaps Φ →
+        ObeliskV6.Bridges.ChartForced.AxisOmega Φ →
+          ∃ k, 0 < k ∧ ∀ (r d : Rat), Φ r d = ObeliskV6.Bridges.ChartForced.Chart k r d
+@ObeliskV6.Bridges.DictionaryForced.dictionary_forced : ∀ {F : Type} [inst : Lean.Grind.Field F],
+  2 ≠ 0 →
+    ∀ (φ : Bool × Bool → Bool × Bool),
+      (∀ (g h : Bool × Bool),
+          φ (ObeliskV6.Bridges.DictionaryForced.xor2 g h) = ObeliskV6.Bridges.DictionaryForced.xor2 (φ g) (φ h)) →
+        (ObeliskV6.Bridges.DictionaryForced.act (φ (true, false)).fst (φ (true, false)).snd
+                ObeliskV6.Bridges.DictionaryForced.Xb).b =
+            -1 →
+          (ObeliskV6.Bridges.DictionaryForced.act (φ (true, false)).fst (φ (true, false)).snd
+                  ObeliskV6.Bridges.DictionaryForced.Yb).c =
+              1 →
+            (ObeliskV6.Bridges.DictionaryForced.act (φ (false, true)).fst (φ (false, true)).snd
+                    ObeliskV6.Bridges.DictionaryForced.Xb).b =
+                1 →
+              (ObeliskV6.Bridges.DictionaryForced.act (φ (false, true)).fst (φ (false, true)).snd
+                      ObeliskV6.Bridges.DictionaryForced.Yb).c =
+                  -1 →
+                ∀ (g : Bool × Bool), φ g = ObeliskV6.Bridges.DictionaryForced.dictionary g
+ObeliskV6.Bridges.Information.OneBitHarmonic.one_bit_harmonic : ∀ (μ : ObeliskV6.Bridges.Information.OneBit.Law),
+  μ.Symmetric →
+    1 / 2 < μ.C →
+      μ.w 1 ≤ 1 / 2 →
+        ∃ u,
+          1 / 2 < μ.w u ∧
+            (∀ (v : Rat), 1 / 2 < μ.w v → v = u) ∧
+              ∀ (x : Rat),
+                ObeliskV6.Forms.BinaryForm.Same (u * x) 1
+                  (ObeliskV6.Forms.HarmonicResponse.respond ObeliskV6.Forms.HarmonicResponse.zeroP
+                      ObeliskV6.Forms.HarmonicResponse.infP (x, 1)).fst
+                  (ObeliskV6.Forms.HarmonicResponse.respond ObeliskV6.Forms.HarmonicResponse.zeroP
+                      ObeliskV6.Forms.HarmonicResponse.infP (x, 1)).snd
+'fuse_is_xor' does not depend on any axioms
+'Bq_is_chain_crossing' does not depend on any axioms
+'chainF_is_core_crossing' does not depend on any axioms
+'ObeliskV6.Bridges.ConstitutiveDistinctions.DistinctionFrame.constitutive_primitives_emerge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ObeliskV6.Bridges.ConstitutiveDistinctions.noPreferred_forces_q8' depends on axioms: [propext, Quot.sound]

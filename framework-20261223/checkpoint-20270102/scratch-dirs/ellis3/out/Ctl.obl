@@ -1,0 +1,26 @@
+# T4. What an observer is. Cases: the four joint answers that two witnesses can give to three matched facts.
+# 0 = the answer that is held. The third fact is the other two fused (0 when they agree).
+model Directions {
+  case [d0, d1, d2, d3]
+}
+read f1 = [0, 0, 1, 1]
+read f2 = [0, 1, 0, 1]
+read f3 = other(f1, f2)
+# time = the one direction in which every fact is as held. The other three each break two facts.
+read time = [1, 0, 0, 0]
+# one fact never says it: two directions agree with the fact and only one is time
+prove force(f1, 0, time, "free")
+prove force(f2, 0, time, "free")
+prove force(f3, 0, time, "free")
+refute covers([f1], time)
+refute covers([f2], time)
+refute covers([f3], time)
+# any two facts say it, and then the third is forced
+refute covers([f1, f2], time)
+prove covers([f2, f3], time)
+prove covers([f1, f3], time)
+prove covers([f1, f2], f3)
+# the sum of the three facts cannot say it
+read s1 = other(f1, f2)
+read s = other(s1, f3)
+refute covers([s], time)

@@ -1,0 +1,44 @@
+# G4. The place supplies its own i. Keep one act J of the second witness. Each meaning of the first, done with J, can be read,
+# is silent to J, and is other to the next one: the three words of the light cone (step 62). But J undoes two of the three matched facts.
+model Place {
+  port [i1, i2, j1, j2]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+i3 = other(i1, i2)
+j3 = other(j1, j2)
+w1 = other(i1, j1)
+w2 = other(i2, j1)
+w3 = other(i3, j1)
+case cone = [w1, w2, w3]
+read none = [0, 0, 0]
+read jc = compare(j1, cone)
+prove force(none, 0, jc, 0)
+read o1 = compare(w1, cone)
+read o2 = compare(w2, cone)
+read o3 = compare(w3, cone)
+read n1 = [1, 0, 0]
+read n2 = [0, 1, 0]
+read n3 = [0, 0, 1]
+prove force(n1, 0, o1, 1)
+prove force(n2, 0, o2, 1)
+prove force(n3, 0, o3, 1)
+# each of the three can be read: the charge of step 23, added over the two witnesses, is 0
+read x1 = compare(i2, cone)
+read x2 = compare(i1, cone)
+read y1 = compare(j2, cone)
+read y2 = compare(j1, cone)
+read xs = other(x1, x2)
+read xt = change(x1, x2)
+read qx = other(xs, xt)
+read ys = other(y1, y2)
+read yt = change(y1, y2)
+read qy = other(ys, yt)
+read charge = other(qx, qy)
+prove force(none, 0, charge, 0)
+# the held translation: J leaves one matched fact alone and undoes the other two
+m2 = other(i2, j2)
+m3 = other(i3, j3)
+case matched = [w1, m2, m3]
+read jm = compare(j1, matched)
+prove force(n1, 1, jm, 0)
+prove force(n1, 0, jm, 1)

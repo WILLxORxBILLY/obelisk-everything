@@ -1,0 +1,40 @@
+
+/-! ## AUDITOR'S ADDITIONS (what M4 says in English and the file does not state) -/
+theorem smul_zero (k : Int) : T.smul k zero = zero := by apply ext &lt;;&gt; simp [T.smul, zero]
+/-- a part that moves needs a total that is not nothing -/
+theorem moves_needs_total (l : Bool) (start : List (N × W)) (f : N → Bool) (h : new l start f 0 ≠ zero) : tot all start ≠ zero := by
+  intro z; apply h; rw [new_zero, z, br_zero_left]
+def flat (P Q : T) : Int := P.x * Q.x + P.z * Q.z + P.y * Q.y
+/-- no preferred axis: each round's news is at a right angle to the last, and to the total -/
+theorem right_angle (P Q : T) : flat Q (br true P Q) = 0 ∧ flat P (br true P Q) = 0 := by
+  constructor &lt;;&gt; simp only [flat, br, if_true, Int.mul_sub] &lt;;&gt;
+    simp only [Int.mul_left_comm Q.x P.z, Int.mul_left_comm Q.x P.y, Int.mul_left_comm Q.z P.y, Int.mul_left_comm Q.z P.x, Int.mul_left_comm Q.y P.x, Int.mul_left_comm Q.y P.z,
+      Int.mul_comm Q.z Q.x, Int.mul_comm Q.y Q.x, Int.mul_comm Q.y Q.z, Int.mul_left_comm P.z P.x, Int.mul_left_comm P.y P.x, Int.mul_left_comm P.y P.z] &lt;;&gt; omega
+/-- the clock in full, no preferred axis: two rounds reverse, for every part of every start, by a factor below nothing -/
+theorem reverses (start : List (N × W)) (f : N → Bool) (h : new true start f 0 ≠ zero) (n : Nat) :
+    ∃ k : Int, k &lt; 0 ∧ new true start f (n + 2) = T.smul k (new true start f n) :=
+  &lt;_, quarter_turn_forced _ (moves_needs_total true start f h), clock true start f n&gt;
+theorem smul_ne (k : Int) (hk : k &lt; 0) (P : T) (h : P ≠ zero) : T.smul k P ≠ zero := by
+  intro z; apply h
+  have a := congrArg T.x z; have b := congrArg T.z z; have c := congrArg T.y z
+  simp only [T.smul, zero] at a b c
+  have e : k ≠ 0 := by omega
+  exact ext ((Int.mul_eq_zero.mp a).resolve_left e) ((Int.mul_eq_zero.mp b).resolve_left e) ((Int.mul_eq_zero.mp c).resolve_left e)
+/-- and it never stops -/
+theorem never_stops (start : List (N × W)) (f : N → Bool) (h : new true start f 0 ≠ zero) : ∀ n, new true start f n ≠ zero ∧ new true start f (n + 1) ≠ zero
+  | 0 =&gt; &lt;h, fun z =&gt; by
+      obtain &lt;k, hk, e&gt; := reverses start f h 0
+      have : new true start f 2 = zero := by rw [new_step, z, br_zero_right]
+      exact smul_ne k hk _ h (e.symm.trans this)&gt;
+  | n + 1 =&gt; &lt;(never_stops start f h n).2, fun z =&gt; by
+      obtain &lt;k, hk, e&gt; := reverses start f h n
+      exact smul_ne k hk _ (never_stops start f h n).1 (e.symm.trans z)&gt;
+/-- a start with as many of each word as of its opposite has total nothing, so no part of it ever moves -/
+def balanced : List (Nat × W) := [(0, 2), (1, 3), (2, 4), (3, 5), (4, 6), (5, 7)]
+theorem balanced_still (l : Bool) (f : Nat → Bool) : ∀ n, new l balanced f n = zero
+  | 0 =&gt; by rw [new_zero, show tot all balanced = zero by decide, br_zero_left]
+  | n + 1 =&gt; by rw [new_step, show tot all balanced = zero by decide, br_zero_left]
+#print axioms right_angle
+#print axioms reverses
+#print axioms never_stops
+#print axioms balanced_still

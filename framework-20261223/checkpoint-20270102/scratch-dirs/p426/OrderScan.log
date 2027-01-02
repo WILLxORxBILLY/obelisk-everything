@@ -1,0 +1,18 @@
+1. cells=1: over all 6 moves, a direction at every crossing can be read exactly when no item is left fixed. Turns needed -> moves: {2: 2}
+1. cells=2: over all 720 moves, a direction at every crossing can be read exactly when no item is left fixed. Turns needed -> moves: {4: 184, 5: 120}
+2. cells=1: all 6 ordered frames: the net move gives a half of B; between two actors it reads "other, and fired earlier"
+2. cells=2: all 20160 ordered frames: the net move gives a half of B; between two actors it reads "other, and fired earlier"
+2. cells=3: the same for 40 sampled ordered frames
+3. two silent cells: 24 orders give 4 different net moves
+3. four mutually other: 24 orders give 24 different net moves
+3. triangle and reader (15b): 24 orders give 12 different net moves
+4. grown world: symmetries 2 ; crossings with no direction 4 of 60; their targets {5} = u+v is 5
+5. cells=1: named marks needed to settle every crossing: 2
+5. cells=2: named marks needed to settle every crossing: 4
+6. one cell, record = nothing: 1 possible records; crossings settled 0 of 3
+6. one cell, record = an unordered pair {u,v}: 3 possible records; crossings settled 2 of 3
+6. one cell, record = one marked item: 3 possible records; crossings settled 2 of 3
+6. one cell, record = the net move of "u then v": 2 possible records; crossings settled 3 of 3
+6. one cell, record = a named pair (u,v): 6 possible records; crossings settled 3 of 3
+7. cells=2, all sets of four independent actors: the net move is the same information as who fired first in each other pair. Numbers of outcomes: [4, 8, 12, 24]
+ALL PASS

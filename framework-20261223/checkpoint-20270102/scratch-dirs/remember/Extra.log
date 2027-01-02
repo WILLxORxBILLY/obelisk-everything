@@ -1,0 +1,15 @@
+Extra.lean:32:0: warning: automatically included section variable(s) unused in theorem 'Extra.fromMeanings_perm':
+  [Inhabited V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Inhabited V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Extra.start_from_present_and_waiting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extra.start_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extra.parity_kept' depends on axioms: [propext, Quot.sound]
+'Extra.never_meet' depends on axioms: [propext, Quot.sound]
+'Extra.meet_sooner' depends on axioms: [propext]
+'Extra.meet_soonest' depends on axioms: [propext]
+'Extra.any_kind_may_be_used_up' depends on axioms: [propext]
+'Extra.one_pair_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extra.listed_orders_are_runs' depends on axioms: [propext]
+'Extra.same_amounts_other_futures' depends on axioms: [propext]

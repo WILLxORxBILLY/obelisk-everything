@@ -1,0 +1,12 @@
+import Mathlib.Data.Finset.Card
+import Mathlib.Data.Fintype.Card
+#check Finset.card_image_of_injective
+#check Finset.card_filter_add_card_filter_not
+#check Finset.card_le_card
+#check Finset.mem_image
+#check Finset.filter_subset
+#check Finset.card_union_le
+#check Finset.image_subset_iff
+#check List.Perm.filter
+#check List.Perm.map
+#check Finite.injective_iff_bijective

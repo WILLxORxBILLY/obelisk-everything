@@ -1,0 +1,10 @@
+row: things of 1, 2, 3, ... start items that go from a place: [2, 4, 32, 208, 2176, 18176, 206848, 1934592]
+growth for each further start item (over two items, m^(-3/2) taken out): [12.896, 12.929, 12.907, 12.934] | 128/pi^2 = 12.969
+at the edge, d = 1 : 1/(4(4d^2-1)) = 0.0833333333 | start + 2 x sum = 0.0833333333
+at the edge, d = 2 : 1/(4(4d^2-1)) = 0.0166666667 | start + 2 x sum = 0.0166666667
+at the edge, d = 3 : 1/(4(4d^2-1)) = 0.0071428571 | start + 2 x sum = 0.0071428571
+at the edge, d = 10 : 1/(4(4d^2-1)) = 0.0006265664 | start + 2 x sum = 0.0006265664
+square law on the row, w = 0.05, sizes up to 22 : e^2 less (e0^2 + 8w(s0 - s)) at five waves: ['-2.8e-07', '-2.6e-07', '-2.6e-07', '-2.5e-07', '-4.1e-07']
+1 dimensions: edge weight 0.07711, so 12.969 times as many things for each further start item | P times distance^2: {(5,): 0.06313, (20,): 0.06254} | far away it should be 0.0625
+2 dimensions: edge weight 0.03404, so 29.374 times as many things for each further start item | P times distance^3: {(5, 0): 0.0221, (3, 4): 0.02028, (10, 0): 0.02106, (6, 8): 0.02063} | far away it should be 0.02076
+3 dimensions: edge weight 0.02193, so 45.605 times as many things for each further start item | P times distance^4: {(3, 0, 0): 0.01693, (2, 2, 1): 0.00939, (6, 0, 0): 0.01186, (4, 4, 2): 0.01026} | far away it should be 0.01061

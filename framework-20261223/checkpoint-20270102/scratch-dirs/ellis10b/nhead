@@ -1,0 +1,5 @@
+import Lean.Data.HashSet
+import Std.Data.HashMap
+/-! # The loops of the two nets that the kept start items see. Computed, not proved. Lean 4.15.0. Agent-written, Dec 28, 2026.
+To run: lean -c c.c Ninety.lean; leanc -O2 c.c -o c; ./c
+Two routes count as different when some comparison of a turned start item with a kept one differs. `Kept.lean` proves the 96 of the step that carries. -/

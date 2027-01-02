@@ -1,0 +1,24 @@
+# 95. A correction [[x, y], y] and x: every probe reads them the same, so a law that reads by probes cannot see cost.
+model Pair {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+n0 = other(x, x)
+read zero = n0
+xy = produce(x, y)
+back = produce(xy, y)
+# the same meaning
+d = other(back, x)
+read rd = d
+prove force(zero, 0, rd, 0)
+# the same outcome for every probe in the frame
+case all = [x, y, xy, back]
+read none = [0, 0, 0, 0]
+read wb = compare(back, all)
+read wx = compare(x, all)
+read diff = other(wb, wx)
+prove force(none, 0, diff, 0)
+# and the made item xy is not x: one probe tells them apart
+read wxy = compare(xy, all)
+read diff2 = other(wxy, wx)
+prove force(none, 0, diff2, 0)

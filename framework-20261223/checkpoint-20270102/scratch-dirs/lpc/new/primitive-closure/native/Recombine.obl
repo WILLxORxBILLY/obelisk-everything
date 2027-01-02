@@ -1,0 +1,15 @@
+# Two orders of the same two acts, routed in two sectors and recombined. told: is what is left over different after the two orders? minus: is the one word minus the other? sector: where it is found; over: with what left-over. Only what can be found at all is listed (the exact sums are not 0).
+model Recombine {
+  case [k0_s0_c0_z0, k0_s1_c1_z0, k1_s0_c0_z0, k1_s0_c0_z1, k1_s0_c1_z0, k1_s0_c1_z1, k1_s1_c0_z0, k1_s1_c0_z1, k1_s1_c1_z0, k1_s1_c1_z1]
+}
+read told = [bit(0), bit(0), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1)]
+read minus = [bit(0), bit(1), bit(0), bit(0), bit(0), bit(0), bit(1), bit(1), bit(1), bit(1)]
+read sector = [bit(0), bit(1), bit(0), bit(0), bit(1), bit(1), bit(0), bit(0), bit(1), bit(1)]
+read over = [bit(0), bit(0), bit(0), bit(1), bit(0), bit(1), bit(0), bit(1), bit(0), bit(1)]
+# nothing left that differs: the sector says the sign
+prove force([told, sector], 0, minus, 0)
+prove force([told, sector], 1, minus, 1)
+# something left that differs: neither the sector, nor the sector with the left-over, says it
+prove force([told, sector], 2, minus, "free")
+prove force([told, sector], 3, minus, "free")
+refute covers([told, sector, over], minus)

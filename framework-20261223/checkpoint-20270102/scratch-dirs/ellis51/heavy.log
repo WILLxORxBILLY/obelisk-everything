@@ -1,0 +1,13 @@
+PH51.lean:40:0: warning: automatically included section variable(s) unused in theorem 'Heavy.body':
+  [AddCommGroup V]
+  [Module (ZMod 2) V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup V] [Module (ZMod 2) V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Heavy.pair_alike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heavy.all_alike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heavy.standing_alike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heavy.silent_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heavy.body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heavy.place_no_thing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heavy.falls_alike' depends on axioms: [propext, Classical.choice, Quot.sound]

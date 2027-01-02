@@ -1,0 +1,90 @@
+# Signed words: each word squares to +1; two different words anticommute; the product of all five is a pure phase.
+model Signs {
+  case [c0]
+}
+read flat = [0]
+word g1 = word("XI")
+word g2 = word("ZI")
+word g3 = word("YX")
+word g4 = word("YZ")
+word g5 = word("YY")
+word sq_g1 = enact(g1, g1)
+s_g1 = enact(sq_g1, "sign")
+read r_g1 = [s_g1]
+prove force(flat, 0, r_g1, 0)
+word sq_g2 = enact(g2, g2)
+s_g2 = enact(sq_g2, "sign")
+read r_g2 = [s_g2]
+prove force(flat, 0, r_g2, 0)
+word sq_g3 = enact(g3, g3)
+s_g3 = enact(sq_g3, "sign")
+read r_g3 = [s_g3]
+prove force(flat, 0, r_g3, 0)
+word sq_g4 = enact(g4, g4)
+s_g4 = enact(sq_g4, "sign")
+read r_g4 = [s_g4]
+prove force(flat, 0, r_g4, 0)
+word sq_g5 = enact(g5, g5)
+s_g5 = enact(sq_g5, "sign")
+read r_g5 = [s_g5]
+prove force(flat, 0, r_g5, 0)
+word ab_g1g2 = enact(g1, g2)
+word ba_g1g2 = enact(g2, g1)
+sab_g1g2 = enact(ab_g1g2, "sign")
+sba_g1g2 = enact(ba_g1g2, "sign")
+read d_g1g2 = [other(sab_g1g2, sba_g1g2)]
+prove force(flat, 0, d_g1g2, 1)
+word ab_g1g3 = enact(g1, g3)
+word ba_g1g3 = enact(g3, g1)
+sab_g1g3 = enact(ab_g1g3, "sign")
+sba_g1g3 = enact(ba_g1g3, "sign")
+read d_g1g3 = [other(sab_g1g3, sba_g1g3)]
+prove force(flat, 0, d_g1g3, 1)
+word ab_g1g4 = enact(g1, g4)
+word ba_g1g4 = enact(g4, g1)
+sab_g1g4 = enact(ab_g1g4, "sign")
+sba_g1g4 = enact(ba_g1g4, "sign")
+read d_g1g4 = [other(sab_g1g4, sba_g1g4)]
+prove force(flat, 0, d_g1g4, 1)
+word ab_g1g5 = enact(g1, g5)
+word ba_g1g5 = enact(g5, g1)
+sab_g1g5 = enact(ab_g1g5, "sign")
+sba_g1g5 = enact(ba_g1g5, "sign")
+read d_g1g5 = [other(sab_g1g5, sba_g1g5)]
+prove force(flat, 0, d_g1g5, 1)
+word ab_g2g3 = enact(g2, g3)
+word ba_g2g3 = enact(g3, g2)
+sab_g2g3 = enact(ab_g2g3, "sign")
+sba_g2g3 = enact(ba_g2g3, "sign")
+read d_g2g3 = [other(sab_g2g3, sba_g2g3)]
+prove force(flat, 0, d_g2g3, 1)
+word ab_g2g4 = enact(g2, g4)
+word ba_g2g4 = enact(g4, g2)
+sab_g2g4 = enact(ab_g2g4, "sign")
+sba_g2g4 = enact(ba_g2g4, "sign")
+read d_g2g4 = [other(sab_g2g4, sba_g2g4)]
+prove force(flat, 0, d_g2g4, 1)
+word ab_g2g5 = enact(g2, g5)
+word ba_g2g5 = enact(g5, g2)
+sab_g2g5 = enact(ab_g2g5, "sign")
+sba_g2g5 = enact(ba_g2g5, "sign")
+read d_g2g5 = [other(sab_g2g5, sba_g2g5)]
+prove force(flat, 0, d_g2g5, 1)
+word ab_g3g4 = enact(g3, g4)
+word ba_g3g4 = enact(g4, g3)
+sab_g3g4 = enact(ab_g3g4, "sign")
+sba_g3g4 = enact(ba_g3g4, "sign")
+read d_g3g4 = [other(sab_g3g4, sba_g3g4)]
+prove force(flat, 0, d_g3g4, 1)
+word ab_g3g5 = enact(g3, g5)
+word ba_g3g5 = enact(g5, g3)
+sab_g3g5 = enact(ab_g3g5, "sign")
+sba_g3g5 = enact(ba_g3g5, "sign")
+read d_g3g5 = [other(sab_g3g5, sba_g3g5)]
+prove force(flat, 0, d_g3g5, 1)
+word ab_g4g5 = enact(g4, g5)
+word ba_g4g5 = enact(g5, g4)
+sab_g4g5 = enact(ab_g4g5, "sign")
+sba_g4g5 = enact(ba_g4g5, "sign")
+read d_g4g5 = [other(sab_g4g5, sba_g4g5)]
+prove force(flat, 0, d_g4g5, 1)

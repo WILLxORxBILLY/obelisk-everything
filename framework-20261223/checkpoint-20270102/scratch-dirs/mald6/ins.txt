@@ -1,0 +1,31 @@
+/-! ## Earlier steps as cases -/
+/-- Step 22: two turns carry any nonzero item to any other. -/
+theorem case_22 (x y : M) (hx : x ≠ 0) (hy : y ≠ 0) : ∃ l : List M, l.length ≤ 2 ∧ word B l x = y := by
+  obtain &lt;l, hl, h&gt; := carry B symm alt nd (fun _ : Fin 1 =&gt; x) (fun _ =&gt; y)
+    &lt;fun i j =&gt; by rw [alt, alt], fun c =&gt; by
+      rcases two_cases (c 0) with k | k &lt;;&gt; simp [k, hx, hy]&gt;
+  exact &lt;l, hl, h 0&gt;
+/-- Steps 46 and 48: an actor made from the target alone is always silent to it. -/
+theorem case_46 (f : (Fin 1 → M) → M) (h : NoChoice B f) (t : M) : B (f fun _ =&gt; t) t = 0 :=
+  no_actor_from_silence B symm alt nd f h _ t fun _ =&gt; alt t
+/-- Step 47: an actor made from a record `a` and the target `t` is `a` or `a + t`. -/
+theorem case_47 (f : (Fin 2 → M) → M) (h : NoChoice B f) (a t : M) (hf : B (f ![a, t]) t = 1) :
+    f ![a, t] = a ∨ f ![a, t] = a + t := by
+  obtain &lt;c, hc&gt; := (mem_span_range_iff_exists_fun (ZMod 2)).1 (made_is_a_sum B symm alt nd f h ![a, t])
+  simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at hc
+  rw [← hc] at hf ⊢
+  rcases two_cases (c 0) with k0 | k0 &lt;;&gt; rcases two_cases (c 1) with k1 | k1 &lt;;&gt; rw [k0, k1] at hf ⊢ &lt;;&gt;
+    simp only [zero_smul, one_smul, zero_add, add_zero, map_zero, LinearMap.zero_apply, alt] at hf ⊢
+  · exact absurd hf (by decide)
+  · exact absurd hf (by decide)
+  · exact Or.inl trivial
+  · exact Or.inr trivial
+/-- Step 51: a question about two different nonzero items is read from their one comparison. -/
+theorem case_51 {A : Type*} (Q : (Fin 2 → M) → A) (hQ : ∀ l x, Q (fun i =&gt; word B l (x i)) = Q x)
+    (u v u' v' : M) (hu : u ≠ 0) (hv : v ≠ 0) (huv : u + v ≠ 0) (hu' : u' ≠ 0) (hv' : v' ≠ 0)
+    (huv' : u' + v' ≠ 0) (h : B u v = B u' v') : Q ![u, v] = Q ![u', v'] := by
+  refine (question_reads_table B symm alt nd Q).1 hQ _ _ &lt;fun i j =&gt; ?_, fun c =&gt; ?_&gt;
+  · fin_cases i &lt;;&gt; fin_cases j &lt;;&gt; simp [alt, h, symm v u, symm v' u']
+  · rcases two_cases (c 0) with k0 | k0 &lt;;&gt; rcases two_cases (c 1) with k1 | k1 &lt;;&gt;
+      simp [Fin.sum_univ_two, k0, k1, hu, hv, huv, hu', hv', huv']
+

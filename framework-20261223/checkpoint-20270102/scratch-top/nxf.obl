@@ -1,0 +1,18 @@
+# The next level of D = J x G for d6^4 e7^2 against d4^4 d8^2 d10.  Agent-written, 2026-12-29.  Eight words only.
+# A case is one condition tested (level2.py, match448.py, hits.py, joint.py).
+# INPUT: hits = about the 132 cross pairs that meet level (4,4,8).  at448 = the condition is level (4,4,8).  holds = it holds.  linear = a span test over the sampled codes.
+model Next { case [c_at_444, new_pair_at_448, hits_at_448, hits_two_word, hits_stage2, joint_span] }
+read one = [1,1,1,1,1,1]
+read hits = [0,0,1,1,1,0]
+read at448 = [0,1,1,0,0,0]
+read holds = [1,0,1,0,0,1]
+read linear = [0,0,0,0,0,1]
+# the hits meet level (4,4,8) and fail everything after it
+refute force(change(hits,at448),1,holds,1)
+prove force(change(hits,other(one,at448)),1,holds,0)
+# the new pair fails level (4,4,8)
+prove force(change(other(one,hits),at448),1,holds,0)
+# no linear wall
+prove force(linear,1,holds,1)
+prove covers([hits,at448,linear], holds)
+refute covers([hits], holds)

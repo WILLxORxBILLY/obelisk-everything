@@ -1,0 +1,8 @@
+"""Writes 9_prices.obl (text only; obelisk-lang decides every judgment).
+A rival universe is (S difference, T difference) against the ten words.  Prices are counted in 1/200: 25 = 1/8, 28 = 7/50.  A rival with T difference +1 or -1 crosses the words at one price c.
+other = sum mod 2, change = and."""
+C=[(c,t) for c in (24.5,25.5,26.5,27.5,28.5) for t in (1,-1)]+[(None,1),(None,-1)]   # the last two: same T, S larger or smaller
+win=lambda k:[int((k-c)*t>=0) if c is not None else int(t>0) for c,t in C]; n=len(C); row=lambda v:'['+', '.join(map(str,v))+']'
+L=['# One price or two?  Twelve kinds of rival: where a rival crosses the ten words (price 24.5 ... 28.5 in units of 1/200) and from which side; the last two never cross.','# wk = 1 when the words do at least as well at price k/200.  25 = 1/8 and 28 = 7/50 are the two proved prices.','model Prices {','  port [low, high]','  case ['+', '.join('r%d'%i for i in range(n))+']','  compare = [[0, 1], [1, 0]]','}','read nil = '+row([0]*n),'read one = '+row([1]*n)]+['read w%d = %s'%(k,row(win(k))) for k in (25,26,27,28)]
+L+=['# what must not happen: the words win at both ends and lose between','read both = change(w25, w28)','read lose26 = other(one, w26)','read lose27 = other(one, w27)','read bad26 = change(both, lose26)','read bad27 = change(both, lose27)','prove force(nil, 0, bad26, 0)','prove force(nil, 0, bad27, 0)','# one price alone does not decide the next one','refute covers([w25], w26)','refute covers([w28], w27)','# it is the two wins that force the middle; if the ends disagree, the middle stays open','refute covers([w25, w28], w26)','refute covers([w25, w28], w27)']
+open('9_prices.obl','w').write('\n'.join(L)+'\n')

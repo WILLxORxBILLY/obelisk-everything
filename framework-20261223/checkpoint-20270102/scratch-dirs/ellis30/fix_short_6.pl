@@ -1,0 +1,6 @@
+# Turns SHORT.md (c2778bc2) into the next one: perl -0pi fix_short_6.pl SHORT.md
+s{\(`REAL\.md`, `ONE\.md`\): line 4, one row of section 4, and section 7\.}{(`REAL.md`, `ONE.md`): line 4, one row of section 4, and section 7. Corrected on Dec 29 by the thirtieth run (`WEIGHT.md`): what Bell's number needs.};
+s{The reading must also count what a thing was made from \(21\), each reply must have one weight, and it must be given which port is the opposite of which \(22\)\.}{The reading must also count what a thing was made from (21). Two other premises have gone (30): that each reply has one weight, and which port is the opposite of which. The first follows if a question on one side changes nothing on a silent side.};
+s{\*\*Forced,\*\* once a port counts by its whole-number bracket and each reply has one weight \(22\)}{**Forced,** once a port counts by its whole-number bracket. Any other rule would send a message to a far side (22, 30)};
+s{\*\*The question to force now is: must each reply have one weight\?\*\* Bell's number on two sides still needs that \(22\), and so far I only read it into the register\.}{**The question to force now is: must a reading count what a thing was made from?** It is the last thing that Bell's number on two sides needs beyond the three-sided test.};
+s{\| \| \| 29 \| `ONE\.md` \|}{| | | 29 | `ONE.md` |\n| | | 30 | `WEIGHT.md` |};

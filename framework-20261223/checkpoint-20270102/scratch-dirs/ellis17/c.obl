@@ -1,0 +1,91 @@
+# H1. A row of eight items: each is other to the next one, and silent to the rest.
+model Row {
+  port [s0, s1, s2, s3, s4, s5, s6, s7]
+  compare = [[0, 1, 0, 0, 0, 0, 0, 0], [1, 0, 1, 0, 0, 0, 0, 0], [0, 1, 0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0, 1, 0], [0, 0, 0, 0, 0, 1, 0, 1], [0, 0, 0, 0, 0, 0, 1, 0]]
+}
+n0 = other(s0, s0)
+read zero = n0
+a0 = produce(s0, s1)
+a2 = produce(s2, s3)
+a4 = produce(s4, s5)
+a6 = produce(s6, s7)
+b0 = produce(a0, a2)
+b4 = produce(a4, a6)
+c0 = produce(b0, b4)
+# depth 1: four stretches of two. The way s0, a0, a2, a4, a6, s7: each is other to the next only.
+case one = [s0, a0, a2, a4, a6, s7]
+read w_s0_one = compare(s0, one)
+read v_s0_one = [0, 1, 0, 0, 0, 0]
+read d_s0_one = other(w_s0_one, v_s0_one)
+read z_s0_one = [0, 0, 0, 0, 0, 0]
+prove force(z_s0_one, 0, d_s0_one, 0)
+read w_a0_one = compare(a0, one)
+read v_a0_one = [1, 0, 1, 0, 0, 0]
+read d_a0_one = other(w_a0_one, v_a0_one)
+read z_a0_one = [0, 0, 0, 0, 0, 0]
+prove force(z_a0_one, 0, d_a0_one, 0)
+read w_a2_one = compare(a2, one)
+read v_a2_one = [0, 1, 0, 1, 0, 0]
+read d_a2_one = other(w_a2_one, v_a2_one)
+read z_a2_one = [0, 0, 0, 0, 0, 0]
+prove force(z_a2_one, 0, d_a2_one, 0)
+read w_a4_one = compare(a4, one)
+read v_a4_one = [0, 0, 1, 0, 1, 0]
+read d_a4_one = other(w_a4_one, v_a4_one)
+read z_a4_one = [0, 0, 0, 0, 0, 0]
+prove force(z_a4_one, 0, d_a4_one, 0)
+read w_a6_one = compare(a6, one)
+read v_a6_one = [0, 0, 0, 1, 0, 1]
+read d_a6_one = other(w_a6_one, v_a6_one)
+read z_a6_one = [0, 0, 0, 0, 0, 0]
+prove force(z_a6_one, 0, d_a6_one, 0)
+read w_s7_one = compare(s7, one)
+read v_s7_one = [0, 0, 0, 0, 1, 0]
+read d_s7_one = other(w_s7_one, v_s7_one)
+read z_s7_one = [0, 0, 0, 0, 0, 0]
+prove force(z_s7_one, 0, d_s7_one, 0)
+# depth 2: two stretches of four. The way s0, b0, b4, s7.
+case two = [s0, b0, b4, s7]
+read w_s0_two = compare(s0, two)
+read v_s0_two = [0, 1, 0, 0]
+read d_s0_two = other(w_s0_two, v_s0_two)
+read z_s0_two = [0, 0, 0, 0]
+prove force(z_s0_two, 0, d_s0_two, 0)
+read w_b0_two = compare(b0, two)
+read v_b0_two = [1, 0, 1, 0]
+read d_b0_two = other(w_b0_two, v_b0_two)
+read z_b0_two = [0, 0, 0, 0]
+prove force(z_b0_two, 0, d_b0_two, 0)
+read w_b4_two = compare(b4, two)
+read v_b4_two = [0, 1, 0, 1]
+read d_b4_two = other(w_b4_two, v_b4_two)
+read z_b4_two = [0, 0, 0, 0]
+prove force(z_b4_two, 0, d_b4_two, 0)
+read w_s7_two = compare(s7, two)
+read v_s7_two = [0, 0, 1, 0]
+read d_s7_two = other(w_s7_two, v_s7_two)
+read z_s7_two = [0, 0, 0, 0]
+prove force(z_s7_two, 0, d_s7_two, 0)
+# depth 3: one stretch of eight. The way s0, c0, s7.
+case three = [s0, c0, s7]
+read w_s0_three = compare(s0, three)
+read v_s0_three = [0, 1, 0]
+read d_s0_three = other(w_s0_three, v_s0_three)
+read z_s0_three = [0, 0, 0]
+prove force(z_s0_three, 0, d_s0_three, 0)
+read w_c0_three = compare(c0, three)
+read v_c0_three = [1, 0, 1]
+read d_c0_three = other(w_c0_three, v_c0_three)
+read z_c0_three = [0, 0, 0]
+prove force(z_c0_three, 0, d_c0_three, 0)
+read w_s7_three = compare(s7, three)
+read v_s7_three = [0, 1, 0]
+read d_s7_three = other(w_s7_three, v_s7_three)
+read z_s7_three = [0, 0, 0]
+prove force(z_s7_three, 0, d_s7_three, 0)
+# size cannot be read from a meaning: fire s0 with s1, and what comes out with s1 again. The meaning is that of s0.
+g1 = produce(s0, s1)
+g2 = produce(g1, s1)
+h = other(g2, s0)
+read rh = h
+refute force(zero, 0, rh, 0)

@@ -1,0 +1,107 @@
+# The least that a lasting space needs
+
+Agent-written, Dec 28, 2026. Seventeenth run, by the Obelisk algorithm, in the words of `ELLIS-grounded.md`. No Python. Nothing in the repository was changed.
+
+Two questions were left by `ELLIS-apart.md`. May a law of the bare register put a limit on size? And what is the least that one must supply for a lasting space? Billy, Dec 28: "idk, all questions are answered from the math and logic and theoretical primitives and derivations from all of this."
+
+Two items are **linked** when they are other to each other. The **distance** at some depth is the least number of links from one item to the other, by way of anything made up to that depth.
+
+**[Lean]** = proved by the kernel. **[.obl]** = decided by `obelisk-lang`. **[Mine]** = my reading, or a proof by hand.
+
+---
+
+## The answer
+
+1. **No limit on size in the bare register.** This was settled already. It is decision 4 and not decision 3, and I should not have asked Billy again.
+2. **No limit is needed.** The bare law does not destroy a space that has no end. At each depth it **halves every distance, everywhere, by the same factor.** The shape stays.
+3. **So the least that a lasting space needs is a start without an end.** Nothing else.
+4. **Limits do keep distances fixed, but they stop everything new.** The least of them is one bit: no made item fires.
+5. **The number of dimensions comes from the start.** No law here makes it or changes it.
+
+---
+
+## 1. May a law read the size?
+
+- **The record.** Decision 4 (Billy, Dec 26): "Present state only". Its source says what that means: "the law of what is performed reads the meanings (profiles) of the present state, not derivations." And: "A policy that reads history belongs to a formulation, like a priority or a stop." (`beal-pickup-20261223/NEW-RESULTS.md`, 14o, branch `claude/charming-lamport-jwhw0a`)
+- **A meaning does not show a size.** Fire x with y, and what comes out with y again. The result means the same as x. One has no firing in it, and the other has two. [Lean, every start: `same_meaning`; .obl: H1]
+- So a law that reads meanings only cannot limit size. To count firings is to read a derivation.
+- **Without the decisions, the primitives say the same.** What goes beyond the core must be justified "through construction, a specific operational requirement, or an additional model assumption" (D7). A size is not built from comparisons, and nothing that is required asks for a limit. So a limit is an added assumption. The law as a whole is an admitted assumption too (A1 in D7). So this second route is a ranking and not a proof: with a limit, one assumes one thing more. Decision 4 is what settles it. [Mine; the framework session came to the same ranking in step 95]
+
+**So the bare law is: every pair that is other may fire.** That is the law of steps 51 and 52.
+
+## 2. The bare law halves every distance
+
+Let two start items be d links apart.
+
+- **Not nearer:** at depth n, if they are k links apart, then d + 1 ≤ (k + 1) · 2ⁿ. [Lean, every start, also an endless one: `not_nearer`]
+- **Not farther:** a row of K · 2ⁿ items has a way of K + 1 links from one end to the other. [Lean, every row: `not_farther`; .obl: H1]
+
+**So a row that was K · 2ⁿ long is between K − 1 and K + 1 long at depth n.** Eight items: about 4 links at depth 1, about 2 at depth 2, about 1 at depth 3.
+
+A shortest way between any two start items is a row. So this holds for all distances of the whole net at once: each is divided by 2ⁿ, give or take one link or two. [Mine]
+
+What follows, for a start without an end:
+
+- **At every depth there are things as far apart as you like.** `ELLIS-apart.md` says that the register does not know *far*. That is so in the end, for each pair by itself. But with an endless start the end never comes for all of them.
+- **The shape stays.** To halve all distances of an endless plane gives an endless plane. The number of dimensions does not change. [Mine]
+- **There is always something new.** At each depth come stretches that are twice as long as before.
+
+A start that is N links across lasts as a space for about log₂ N depths. The register does not say that the start is finite: "Finite rank" is "not implied by F1–F2" (F7).
+
+## 3. What each supply gives
+
+| Supplied, beside the start | Distances | New meanings |
+|---|---|---|
+| **Nothing** | halve at every depth, the shape stays | at every depth, if the start has no end |
+| One bit: no made item fires | fixed for ever, at least about half of what they were [Lean: `one_bit`, with `not_nearer` for n = 1] | none after depth 1 |
+| A number L: nothing above size L fires | fixed for ever [Lean: `Apart.limit_keeps_far`] | none after a while |
+| A list of cells: things fire only inside their own cell | they count the walls between cells [Lean, every start: `walls`] | none after a while, inside each cell |
+
+- The last three need a formulation. The second and third read derivations (section 1). The fourth needs names for the cells.
+- **By least added distinction, nothing is supplied.** Only the first row keeps both space and something new. [Mine]
+
+## 4. Dimensions
+
+The start says which items are linked. That is all that it says: "The start is its comparisons" (step 75). A start in the form of an endless line gives one dimension, a plane gives two, and a space net gives three. The law keeps whichever it gets.
+
+**So nothing found so far picks three dimensions for a large space.** `ELLIS-three.md` finds three planes inside one cell, on a supplied reading. That is another matter: it is about directions at one spot.
+
+## 5. Beside cosmology
+
+| Known | Here |
+|---|---|
+| In Friedmann's universes, all distances change by one common factor, the scale factor | The same: one factor for all distances |
+| In de Sitter's universe that factor grows or shrinks by the same ratio in equal times | The same ratio at every depth: one half |
+| Bény (2013): nets of quantum parts that are thinned out layer by layer have a causal structure, and it "is that of de Sitter space" | The same kind of thinning: at each depth half as many stretches cover the row |
+
+*Where it fails.*
+
+- Our universe expands. Here distances shrink, if one counts links. One can also say that the items grow and the net stays. The register has no ruler that decides between the two.
+- In cosmology, matter sets the rate. Here the rate is always one half.
+- A depth is not a length of time.
+
+This is the first of these runs that has something like a scale factor, which is the heart of Ellis's subject. It is a likeness of form. [Mine]
+
+## 6. What is supplied
+
+The start: which items there are, and which are linked. For a lasting space it must have no end. The names are mine: size, distance, cell, scale factor.
+
+**The next reduction: does anything pick the start net?** Halving gives a test that was not there before. After each step the net is seen at half the scale. Most nets look different then. A few look the same at every depth. If the register singles out no depth, then only those are left. The question to force is: which nets look the same after every halving, and is the number of dimensions among the things that this fixes?
+
+## 7. How it was checked
+
+- Lean 4.15.0, Mathlib v4.15.0. One file, `Scale.lean`, 10 theorems, no gaps, only standard axioms where printed. It holds for every start and lists no cases.
+- One `.obl` file, 14 judgments, all satisfied. A planted false judgment was rejected. It ran on the stand-in core.
+- `not_farther` is for rows of exactly K · 2ⁿ items. For other lengths the last stretch is shorter. [Mine]
+- Decision 4 was read at its source, lines 1447 to 1520. D7, F7 and steps 51, 52 and 75 were read, and not rerun.
+- The record of Bény's paper was checked on OpenAlex. The quote is from the abstract, and I did not read the paper. The two rows on Friedmann and de Sitter are general knowledge.
+
+| File | Holds |
+|---|---|
+| `Scale.lean` | Sections 1, 2 and 3, every start |
+| `H1_halving.obl` | Sections 1 and 2, a row of eight |
+| `gen.sh` | Writes it |
+
+## Source
+
+- C. Bény, "Causal structure of the entanglement renormalization ansatz", *New Journal of Physics* 15, 023020 (2013).

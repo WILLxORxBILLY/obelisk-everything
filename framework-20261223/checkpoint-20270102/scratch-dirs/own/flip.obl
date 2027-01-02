@@ -1,0 +1,37 @@
+# Step 230. One pair x, y, other to each other. By odd and even x and -x are one meaning, so "x twice" stands for the two. y turns both at one beat.
+model Pair {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+zero_ = other(x, x)
+read zero = zero_
+# y turns x into what the two make, and turns that back into x
+a1 = other(turn(y, x), other(x, y))
+read r1 = a1
+prove force(zero, 0, r1, 0)
+a2 = other(turn(y, turn(y, x)), x)
+read r2 = a2
+prove force(zero, 0, r2, 0)
+# the same with each of the other two as the turner: x turns y into x + y, x + y turns x into y
+a3 = other(turn(x, y), other(x, y))
+read r3 = a3
+prove force(zero, 0, r3, 0)
+a4 = other(turn(other(x, y), x), y)
+read r4 = a4
+prove force(zero, 0, r4, 0)
+# the turner stays as it is
+a5 = other(turn(y, y), y)
+read r5 = a5
+prove force(zero, 0, r5, 0)
+# x twice and y once: the sum of the three is the same after y has turned both
+a6 = other(other(other(x, x), y), other(other(turn(y, x), turn(y, x)), y))
+read r6 = a6
+prove force(zero, 0, r6, 0)
+# with x there once only it is not the same: the turn of one alone is not in balance
+a7 = other(other(x, y), other(turn(y, x), y))
+read r7 = a7
+refute force(zero, 0, r7, 0)
+# and the turn does change x
+a8 = other(turn(y, x), x)
+read r8 = a8
+prove force(zero, 0, r8, 0)

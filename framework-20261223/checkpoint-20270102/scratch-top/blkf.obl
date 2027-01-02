@@ -1,0 +1,15 @@
+# Is a stage-2 pair of the two length-48 patterns ruled out?  Agent-written, 2026-12-29.  Eight words only.
+# A case is one test against a pair (cong.py, separate.py, odds.py, mass.py).
+# INPUT: exact = the test is exact (not an estimate).  blocks = the test rules a pair out.  unlikely = the test says a pair is unlikely.
+model Block { case [lattice_mod_m, single_cell_mod, cut_first_above, cut_second_above, chance_estimate] }
+read one = [1,1,1,1,1]
+read exact = [1,1,1,1,0]
+read blocks = [0,0,0,0,0]
+read unlikely = [0,0,0,0,1]
+# no test rules a pair out
+refute force(one,1,blocks,0)
+# no exact test even says a pair is unlikely; only the estimate does
+prove force(exact,1,unlikely,0)
+prove force(other(one,exact),1,unlikely,1)
+prove covers([exact], unlikely)
+refute covers([one], unlikely)

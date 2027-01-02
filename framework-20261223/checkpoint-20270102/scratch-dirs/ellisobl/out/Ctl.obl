@@ -1,0 +1,59 @@
+# E6. The past. World cell: g = p1, f = p2. Asker cells: (p3, p4), then a fresh one (p5, p6). al = p3 carries the first answer.
+model WorldAndAskers {
+  port [g, f, al, be, al2, be2]
+  compare = [[0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 1, 0]]
+}
+n0 = other(f, f)
+gal = other(g, al)
+fbe = other(f, be)
+fg = other(f, g)
+read zero = n0
+# closed world, nobody counted in: the act f + g turns the old fact into the new one, and back. Nothing of f is left.
+c1 = other(turn(fg, f), g)
+c2 = other(turn(fg, g), f)
+read rc1 = c1
+read rc2 = c2
+prove force(zero, 0, rc1, 1)
+prove force(zero, 0, rc2, 0)
+# the asker counted in: act1 = f + g + al. Its own word is not disturbed, and "f agrees with be" stays
+act1 = other(f, gal)
+a1 = other(turn(act1, f), gal)
+a2 = other(turn(act1, fbe), fbe)
+a3 = other(turn(act1, al), al)
+a4 = other(turn(act1, turn(act1, f)), f)
+read ra1 = a1
+read ra2 = a2
+read ra3 = a3
+read ra4 = a4
+prove force(zero, 0, ra1, 0)
+prove force(zero, 0, ra2, 0)
+prove force(zero, 0, ra3, 0)
+prove force(zero, 0, ra4, 0)
+# ask f again with a FRESH asker: act2 = (g + al) + (f + al2). Both memory words stay; the first answer's word is untouched
+fal2 = other(f, al2)
+act2 = other(gal, fal2)
+b1 = other(turn(act2, gal), fal2)
+b2 = other(turn(act2, al), al)
+b3 = other(turn(act2, al2), al2)
+b4 = compare(al, al2)
+read rb1 = b1
+read rb2 = b2
+read rb3 = b3
+prove force(zero, 0, rb1, 0)
+prove force(zero, 0, rb2, 0)
+prove force(zero, 0, rb3, 0)
+# ask f again with the SAME asker: act2s = (g + al) + (f + al) = g + f. Now al agrees with f; that it once agreed with g is gone
+fal = other(f, al)
+act2s = other(gal, fal)
+s1 = other(turn(act2s, gal), fal)
+read rs1 = s1
+prove force(zero, 0, rs1, 0)
+# the records that a later comparison can use: memory words are silent to each other and to both acts
+case records = [al, al2]
+read silent1 = compare(act1, records)
+read silent2 = compare(act2, records)
+read silent3 = compare(al, records)
+read none = [0, 0]
+prove force(none, 0, silent1, 0)
+prove force(none, 0, silent2, 0)
+prove force(none, 0, silent3, 0)

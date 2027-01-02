@@ -1,0 +1,18 @@
+# The swap rule at stage 1: hidden block pairs, length up to 48.  Agent-written, 2026-12-29.  Eight words only.
+# A case is one kind of hidden pair, by its multiple c of the twins difference (swaprule.py, content.py).
+# INPUT: swap = a twins swap.  whole = c is a whole number.  e7 = the pair differs in e7 blocks.  gauss = 1344 c is a whole number (the content test).
+model Swap { case [swap_c1, swap_c2, swap_c3, nonswap_c1_8, nonswap_c1_4, nonswap_c1_2] }
+read one = [1,1,1,1,1,1]
+read swap = [1,1,1,0,0,0]
+read whole = [1,1,1,0,0,0]
+read e7 = [0,0,0,1,1,0]
+read gauss = [1,1,1,1,1,1]
+# swaps are exactly the kinds with a whole multiple
+refute force(swap,1,whole,1)
+prove force(other(one,swap),1,whole,0)
+prove covers([swap], whole)
+# a pair that differs in e7 blocks is never a swap
+prove force(e7,1,swap,0)
+# the content test passes every kind: it rules nothing out
+prove force(one,1,gauss,1)
+refute covers([e7], whole)

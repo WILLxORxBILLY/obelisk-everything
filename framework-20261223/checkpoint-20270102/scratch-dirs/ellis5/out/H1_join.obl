@@ -1,0 +1,100 @@
+# H1. Three pairs, six witnesses. Pair 1 holds the axis a, pair 2 the axis b, pair 3 the axis c. (1 = a, 2 = b, 3 = c; i and j are the two witnesses.)
+model Six {
+  port [i1a, i1b, j1a, j1b, i2a, i2b, j2a, j2b, i3a, i3b, j3a, j3b]
+  compare = [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]]
+}
+i1c = other(i1a, i1b)
+j1c = other(j1a, j1b)
+i2c = other(i2a, i2b)
+j2c = other(j2a, j2b)
+i3c = other(i3a, i3b)
+j3c = other(j3a, j3b)
+x1 = other(i1a, j1a)
+x2 = other(i2b, j2b)
+x3 = other(i3c, j3c)
+case axes = [x1, x2, x3]
+# a tie between two pairs leaves both axes alone in one way only: it uses the two axes themselves, and so makes them one
+taa = other(i1a, i2a)
+tab = other(i1a, i2b)
+tac = other(i1a, i2c)
+tba = other(i1b, i2a)
+tbb = other(i1b, i2b)
+tbc = other(i1b, i2c)
+tca = other(i1c, i2a)
+tcb = other(i1c, i2b)
+tcc = other(i1c, i2c)
+case ties = [taa, tab, tac, tba, tbb, tbc, tca, tcb, tcc]
+read k1 = compare(x1, ties)
+read k2 = compare(x2, ties)
+read bad = other(other(k1, k2), change(k1, k2))
+read merge = [0, 1, 0, 0, 0, 0, 0, 0, 0]
+prove force(merge, 1, bad, 0)
+prove force(merge, 0, bad, 1)
+# the question "time or axis?" of each pair, and the joint fact: a word on all six witnesses
+q1 = other(i1b, j1b)
+q2 = other(i2c, j2c)
+q3 = other(i3a, j3a)
+g = other(other(q1, q2), q3)
+case held = [x1, x2, x3, g]
+read none = [0, 0, 0, 0]
+read h1 = compare(x1, held)
+read h2 = compare(x2, held)
+read h3 = compare(x3, held)
+read hg = compare(g, held)
+prove force(none, 0, h1, 0)
+prove force(none, 0, h2, 0)
+prove force(none, 0, h3, 0)
+prove force(none, 0, hg, 0)
+# every pair's own question can still be asked, and two answers force the third
+read u1 = compare(q1, held)
+read u2 = compare(q2, held)
+read u3 = compare(q3, held)
+prove force(none, 0, u1, 0)
+prove force(none, 0, u2, 0)
+prove force(none, 0, u3, 0)
+last = other(other(other(q1, q2), q3), g)
+n0 = other(i1a, i1a)
+read zero = n0
+read rl = last
+prove force(zero, 0, rl, 0)
+# a step along one axis undoes the joint fact; steps along two axes keep it
+s12 = other(i1a, i2b)
+s23 = other(i2b, i3c)
+s13 = other(i1a, i3c)
+case one = [i1a, i2b, i3c]
+case two = [s12, s23, s13]
+read o1 = compare(g, one)
+read o2 = compare(g, two)
+read n3 = [0, 0, 0]
+prove force(n3, 0, o1, 1)
+prove force(n3, 0, o2, 0)
+# the two witnesses of the joined place are the two ways round. A step on one line, a step with a reading on the next.
+y1 = other(q1, i1a)
+y2 = other(q2, i2b)
+y3 = other(q3, i3c)
+r1 = other(i2b, y3)
+r2 = other(i3c, y1)
+r3 = other(i1a, y2)
+b1 = other(y2, i3c)
+b2 = other(y3, i1a)
+b3 = other(y1, i2b)
+case ways = [r1, r2, r3, b1, b2, b3]
+read w1 = compare(r1, ways)
+read w2 = compare(r2, ways)
+read w3 = compare(r3, ways)
+read v1 = compare(b1, ways)
+read wg = compare(g, ways)
+read e1 = [0, 1, 1, 0, 0, 0]
+read e2 = [1, 0, 1, 0, 0, 0]
+read e3 = [1, 1, 0, 0, 0, 0]
+read e4 = [0, 0, 0, 0, 1, 1]
+read e0 = [0, 0, 0, 0, 0, 0]
+prove force(e1, 0, w1, 0)
+prove force(e1, 1, w1, 1)
+prove force(e2, 0, w2, 0)
+prove force(e2, 1, w2, 1)
+prove force(e3, 0, w3, 0)
+prove force(e3, 1, w3, 1)
+prove force(e4, 0, v1, 0)
+prove force(e4, 1, v1, 1)
+prove force(e0, 0, wg, 0)

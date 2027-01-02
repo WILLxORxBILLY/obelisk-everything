@@ -1,0 +1,7 @@
+{ echo "# K3. The bare places and the law are factors of one total (F19). For every port w: the bare places act, then the lines j; or the lines L act, then the places with their loops."
+echo "# L = the lines after two crossings. Nothing is removed: every name stays bound."
+start; for l in $(seq 0 11); do echo "y$l = other(j$l, x$l)"; done
+for v in $(seq 0 7); do sum q$v p$v $(loops $v y); a=p$v; for l in $(seq 0 11); do echo "h${v}_$l = turn(j$l, $a)"; a=h${v}_$l; done; echo "u$v = other($a, n0)"; done
+for l in $(seq 0 11); do a=j$l; for v in $(seq 0 7); do echo "m${l}_$v = turn(u$v, $a)"; a=m${l}_$v; done; echo "L$l = other($a, n0)"; done
+for w in $(for l in $(seq 0 11); do echo -n "j$l x$l "; done); do a=$w; for v in $(seq 0 7); do echo "f${w}_p$v = turn(p$v, $a)"; a=f${w}_p$v; done; for l in $(seq 0 11); do echo "f${w}_j$l = turn(j$l, $a)"; a=f${w}_j$l; done; b=$w
+ for l in $(seq 0 11); do echo "g${w}_L$l = turn(L$l, $b)"; b=g${w}_L$l; done; for v in $(seq 0 7); do echo "g${w}_q$v = turn(q$v, $b)"; b=g${w}_q$v; done; echo "d$w = other($a, $b)"; echo "read e$w = d$w"; echo "prove force(zero, 0, e$w, 0)"; done; } > K3_same_total.obl

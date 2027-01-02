@@ -1,0 +1,1160 @@
+# Step 56: produce(x, y) = B(x, y)(x + y) adds only sums of what exists, on two other pairs.
+# From the first pair the world stays {a, b, a + b}; a mutually other five fills all fifteen meanings
+model TwoPairs {
+  port [p1, p2, p3, p4]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+v0 = other(p1, p1)
+v1 = other(p1, v0)
+v2 = other(p2, v0)
+v3 = other(p1, p2)
+v4 = other(p3, v0)
+v5 = other(p1, p3)
+v6 = other(p2, p3)
+v7 = other(other(p1, p2), p3)
+v8 = other(p4, v0)
+v9 = other(p1, p4)
+v10 = other(p2, p4)
+v11 = other(other(p1, p2), p4)
+v12 = other(p3, p4)
+v13 = other(other(p1, p3), p4)
+v14 = other(other(p2, p3), p4)
+v15 = other(other(other(p1, p2), p3), p4)
+read zero = v0
+z_0 = other(produce(v0, v0), v0)
+read r_0 = z_0
+prove force(zero, 0, r_0, 0)
+z_1 = other(produce(v0, v1), v0)
+read r_1 = z_1
+prove force(zero, 0, r_1, 0)
+z_2 = other(produce(v0, v2), v0)
+read r_2 = z_2
+prove force(zero, 0, r_2, 0)
+z_3 = other(produce(v0, v3), v0)
+read r_3 = z_3
+prove force(zero, 0, r_3, 0)
+z_4 = other(produce(v0, v4), v0)
+read r_4 = z_4
+prove force(zero, 0, r_4, 0)
+z_5 = other(produce(v0, v5), v0)
+read r_5 = z_5
+prove force(zero, 0, r_5, 0)
+z_6 = other(produce(v0, v6), v0)
+read r_6 = z_6
+prove force(zero, 0, r_6, 0)
+z_7 = other(produce(v0, v7), v0)
+read r_7 = z_7
+prove force(zero, 0, r_7, 0)
+z_8 = other(produce(v0, v8), v0)
+read r_8 = z_8
+prove force(zero, 0, r_8, 0)
+z_9 = other(produce(v0, v9), v0)
+read r_9 = z_9
+prove force(zero, 0, r_9, 0)
+z_10 = other(produce(v0, v10), v0)
+read r_10 = z_10
+prove force(zero, 0, r_10, 0)
+z_11 = other(produce(v0, v11), v0)
+read r_11 = z_11
+prove force(zero, 0, r_11, 0)
+z_12 = other(produce(v0, v12), v0)
+read r_12 = z_12
+prove force(zero, 0, r_12, 0)
+z_13 = other(produce(v0, v13), v0)
+read r_13 = z_13
+prove force(zero, 0, r_13, 0)
+z_14 = other(produce(v0, v14), v0)
+read r_14 = z_14
+prove force(zero, 0, r_14, 0)
+z_15 = other(produce(v0, v15), v0)
+read r_15 = z_15
+prove force(zero, 0, r_15, 0)
+z_16 = other(produce(v1, v0), v0)
+read r_16 = z_16
+prove force(zero, 0, r_16, 0)
+z_17 = other(produce(v1, v1), v0)
+read r_17 = z_17
+prove force(zero, 0, r_17, 0)
+z_18 = other(produce(v1, v2), v3)
+read r_18 = z_18
+prove force(zero, 0, r_18, 0)
+z_19 = other(produce(v1, v3), v2)
+read r_19 = z_19
+prove force(zero, 0, r_19, 0)
+z_20 = other(produce(v1, v4), v0)
+read r_20 = z_20
+prove force(zero, 0, r_20, 0)
+z_21 = other(produce(v1, v5), v0)
+read r_21 = z_21
+prove force(zero, 0, r_21, 0)
+z_22 = other(produce(v1, v6), v7)
+read r_22 = z_22
+prove force(zero, 0, r_22, 0)
+z_23 = other(produce(v1, v7), v6)
+read r_23 = z_23
+prove force(zero, 0, r_23, 0)
+z_24 = other(produce(v1, v8), v0)
+read r_24 = z_24
+prove force(zero, 0, r_24, 0)
+z_25 = other(produce(v1, v9), v0)
+read r_25 = z_25
+prove force(zero, 0, r_25, 0)
+z_26 = other(produce(v1, v10), v11)
+read r_26 = z_26
+prove force(zero, 0, r_26, 0)
+z_27 = other(produce(v1, v11), v10)
+read r_27 = z_27
+prove force(zero, 0, r_27, 0)
+z_28 = other(produce(v1, v12), v0)
+read r_28 = z_28
+prove force(zero, 0, r_28, 0)
+z_29 = other(produce(v1, v13), v0)
+read r_29 = z_29
+prove force(zero, 0, r_29, 0)
+z_30 = other(produce(v1, v14), v15)
+read r_30 = z_30
+prove force(zero, 0, r_30, 0)
+z_31 = other(produce(v1, v15), v14)
+read r_31 = z_31
+prove force(zero, 0, r_31, 0)
+z_32 = other(produce(v2, v0), v0)
+read r_32 = z_32
+prove force(zero, 0, r_32, 0)
+z_33 = other(produce(v2, v1), v3)
+read r_33 = z_33
+prove force(zero, 0, r_33, 0)
+z_34 = other(produce(v2, v2), v0)
+read r_34 = z_34
+prove force(zero, 0, r_34, 0)
+z_35 = other(produce(v2, v3), v1)
+read r_35 = z_35
+prove force(zero, 0, r_35, 0)
+z_36 = other(produce(v2, v4), v0)
+read r_36 = z_36
+prove force(zero, 0, r_36, 0)
+z_37 = other(produce(v2, v5), v7)
+read r_37 = z_37
+prove force(zero, 0, r_37, 0)
+z_38 = other(produce(v2, v6), v0)
+read r_38 = z_38
+prove force(zero, 0, r_38, 0)
+z_39 = other(produce(v2, v7), v5)
+read r_39 = z_39
+prove force(zero, 0, r_39, 0)
+z_40 = other(produce(v2, v8), v0)
+read r_40 = z_40
+prove force(zero, 0, r_40, 0)
+z_41 = other(produce(v2, v9), v11)
+read r_41 = z_41
+prove force(zero, 0, r_41, 0)
+z_42 = other(produce(v2, v10), v0)
+read r_42 = z_42
+prove force(zero, 0, r_42, 0)
+z_43 = other(produce(v2, v11), v9)
+read r_43 = z_43
+prove force(zero, 0, r_43, 0)
+z_44 = other(produce(v2, v12), v0)
+read r_44 = z_44
+prove force(zero, 0, r_44, 0)
+z_45 = other(produce(v2, v13), v15)
+read r_45 = z_45
+prove force(zero, 0, r_45, 0)
+z_46 = other(produce(v2, v14), v0)
+read r_46 = z_46
+prove force(zero, 0, r_46, 0)
+z_47 = other(produce(v2, v15), v13)
+read r_47 = z_47
+prove force(zero, 0, r_47, 0)
+z_48 = other(produce(v3, v0), v0)
+read r_48 = z_48
+prove force(zero, 0, r_48, 0)
+z_49 = other(produce(v3, v1), v2)
+read r_49 = z_49
+prove force(zero, 0, r_49, 0)
+z_50 = other(produce(v3, v2), v1)
+read r_50 = z_50
+prove force(zero, 0, r_50, 0)
+z_51 = other(produce(v3, v3), v0)
+read r_51 = z_51
+prove force(zero, 0, r_51, 0)
+z_52 = other(produce(v3, v4), v0)
+read r_52 = z_52
+prove force(zero, 0, r_52, 0)
+z_53 = other(produce(v3, v5), v6)
+read r_53 = z_53
+prove force(zero, 0, r_53, 0)
+z_54 = other(produce(v3, v6), v5)
+read r_54 = z_54
+prove force(zero, 0, r_54, 0)
+z_55 = other(produce(v3, v7), v0)
+read r_55 = z_55
+prove force(zero, 0, r_55, 0)
+z_56 = other(produce(v3, v8), v0)
+read r_56 = z_56
+prove force(zero, 0, r_56, 0)
+z_57 = other(produce(v3, v9), v10)
+read r_57 = z_57
+prove force(zero, 0, r_57, 0)
+z_58 = other(produce(v3, v10), v9)
+read r_58 = z_58
+prove force(zero, 0, r_58, 0)
+z_59 = other(produce(v3, v11), v0)
+read r_59 = z_59
+prove force(zero, 0, r_59, 0)
+z_60 = other(produce(v3, v12), v0)
+read r_60 = z_60
+prove force(zero, 0, r_60, 0)
+z_61 = other(produce(v3, v13), v14)
+read r_61 = z_61
+prove force(zero, 0, r_61, 0)
+z_62 = other(produce(v3, v14), v13)
+read r_62 = z_62
+prove force(zero, 0, r_62, 0)
+z_63 = other(produce(v3, v15), v0)
+read r_63 = z_63
+prove force(zero, 0, r_63, 0)
+z_64 = other(produce(v4, v0), v0)
+read r_64 = z_64
+prove force(zero, 0, r_64, 0)
+z_65 = other(produce(v4, v1), v0)
+read r_65 = z_65
+prove force(zero, 0, r_65, 0)
+z_66 = other(produce(v4, v2), v0)
+read r_66 = z_66
+prove force(zero, 0, r_66, 0)
+z_67 = other(produce(v4, v3), v0)
+read r_67 = z_67
+prove force(zero, 0, r_67, 0)
+z_68 = other(produce(v4, v4), v0)
+read r_68 = z_68
+prove force(zero, 0, r_68, 0)
+z_69 = other(produce(v4, v5), v0)
+read r_69 = z_69
+prove force(zero, 0, r_69, 0)
+z_70 = other(produce(v4, v6), v0)
+read r_70 = z_70
+prove force(zero, 0, r_70, 0)
+z_71 = other(produce(v4, v7), v0)
+read r_71 = z_71
+prove force(zero, 0, r_71, 0)
+z_72 = other(produce(v4, v8), v12)
+read r_72 = z_72
+prove force(zero, 0, r_72, 0)
+z_73 = other(produce(v4, v9), v13)
+read r_73 = z_73
+prove force(zero, 0, r_73, 0)
+z_74 = other(produce(v4, v10), v14)
+read r_74 = z_74
+prove force(zero, 0, r_74, 0)
+z_75 = other(produce(v4, v11), v15)
+read r_75 = z_75
+prove force(zero, 0, r_75, 0)
+z_76 = other(produce(v4, v12), v8)
+read r_76 = z_76
+prove force(zero, 0, r_76, 0)
+z_77 = other(produce(v4, v13), v9)
+read r_77 = z_77
+prove force(zero, 0, r_77, 0)
+z_78 = other(produce(v4, v14), v10)
+read r_78 = z_78
+prove force(zero, 0, r_78, 0)
+z_79 = other(produce(v4, v15), v11)
+read r_79 = z_79
+prove force(zero, 0, r_79, 0)
+z_80 = other(produce(v5, v0), v0)
+read r_80 = z_80
+prove force(zero, 0, r_80, 0)
+z_81 = other(produce(v5, v1), v0)
+read r_81 = z_81
+prove force(zero, 0, r_81, 0)
+z_82 = other(produce(v5, v2), v7)
+read r_82 = z_82
+prove force(zero, 0, r_82, 0)
+z_83 = other(produce(v5, v3), v6)
+read r_83 = z_83
+prove force(zero, 0, r_83, 0)
+z_84 = other(produce(v5, v4), v0)
+read r_84 = z_84
+prove force(zero, 0, r_84, 0)
+z_85 = other(produce(v5, v5), v0)
+read r_85 = z_85
+prove force(zero, 0, r_85, 0)
+z_86 = other(produce(v5, v6), v3)
+read r_86 = z_86
+prove force(zero, 0, r_86, 0)
+z_87 = other(produce(v5, v7), v2)
+read r_87 = z_87
+prove force(zero, 0, r_87, 0)
+z_88 = other(produce(v5, v8), v13)
+read r_88 = z_88
+prove force(zero, 0, r_88, 0)
+z_89 = other(produce(v5, v9), v12)
+read r_89 = z_89
+prove force(zero, 0, r_89, 0)
+z_90 = other(produce(v5, v10), v0)
+read r_90 = z_90
+prove force(zero, 0, r_90, 0)
+z_91 = other(produce(v5, v11), v0)
+read r_91 = z_91
+prove force(zero, 0, r_91, 0)
+z_92 = other(produce(v5, v12), v9)
+read r_92 = z_92
+prove force(zero, 0, r_92, 0)
+z_93 = other(produce(v5, v13), v8)
+read r_93 = z_93
+prove force(zero, 0, r_93, 0)
+z_94 = other(produce(v5, v14), v0)
+read r_94 = z_94
+prove force(zero, 0, r_94, 0)
+z_95 = other(produce(v5, v15), v0)
+read r_95 = z_95
+prove force(zero, 0, r_95, 0)
+z_96 = other(produce(v6, v0), v0)
+read r_96 = z_96
+prove force(zero, 0, r_96, 0)
+z_97 = other(produce(v6, v1), v7)
+read r_97 = z_97
+prove force(zero, 0, r_97, 0)
+z_98 = other(produce(v6, v2), v0)
+read r_98 = z_98
+prove force(zero, 0, r_98, 0)
+z_99 = other(produce(v6, v3), v5)
+read r_99 = z_99
+prove force(zero, 0, r_99, 0)
+z_100 = other(produce(v6, v4), v0)
+read r_100 = z_100
+prove force(zero, 0, r_100, 0)
+z_101 = other(produce(v6, v5), v3)
+read r_101 = z_101
+prove force(zero, 0, r_101, 0)
+z_102 = other(produce(v6, v6), v0)
+read r_102 = z_102
+prove force(zero, 0, r_102, 0)
+z_103 = other(produce(v6, v7), v1)
+read r_103 = z_103
+prove force(zero, 0, r_103, 0)
+z_104 = other(produce(v6, v8), v14)
+read r_104 = z_104
+prove force(zero, 0, r_104, 0)
+z_105 = other(produce(v6, v9), v0)
+read r_105 = z_105
+prove force(zero, 0, r_105, 0)
+z_106 = other(produce(v6, v10), v12)
+read r_106 = z_106
+prove force(zero, 0, r_106, 0)
+z_107 = other(produce(v6, v11), v0)
+read r_107 = z_107
+prove force(zero, 0, r_107, 0)
+z_108 = other(produce(v6, v12), v10)
+read r_108 = z_108
+prove force(zero, 0, r_108, 0)
+z_109 = other(produce(v6, v13), v0)
+read r_109 = z_109
+prove force(zero, 0, r_109, 0)
+z_110 = other(produce(v6, v14), v8)
+read r_110 = z_110
+prove force(zero, 0, r_110, 0)
+z_111 = other(produce(v6, v15), v0)
+read r_111 = z_111
+prove force(zero, 0, r_111, 0)
+z_112 = other(produce(v7, v0), v0)
+read r_112 = z_112
+prove force(zero, 0, r_112, 0)
+z_113 = other(produce(v7, v1), v6)
+read r_113 = z_113
+prove force(zero, 0, r_113, 0)
+z_114 = other(produce(v7, v2), v5)
+read r_114 = z_114
+prove force(zero, 0, r_114, 0)
+z_115 = other(produce(v7, v3), v0)
+read r_115 = z_115
+prove force(zero, 0, r_115, 0)
+z_116 = other(produce(v7, v4), v0)
+read r_116 = z_116
+prove force(zero, 0, r_116, 0)
+z_117 = other(produce(v7, v5), v2)
+read r_117 = z_117
+prove force(zero, 0, r_117, 0)
+z_118 = other(produce(v7, v6), v1)
+read r_118 = z_118
+prove force(zero, 0, r_118, 0)
+z_119 = other(produce(v7, v7), v0)
+read r_119 = z_119
+prove force(zero, 0, r_119, 0)
+z_120 = other(produce(v7, v8), v15)
+read r_120 = z_120
+prove force(zero, 0, r_120, 0)
+z_121 = other(produce(v7, v9), v0)
+read r_121 = z_121
+prove force(zero, 0, r_121, 0)
+z_122 = other(produce(v7, v10), v0)
+read r_122 = z_122
+prove force(zero, 0, r_122, 0)
+z_123 = other(produce(v7, v11), v12)
+read r_123 = z_123
+prove force(zero, 0, r_123, 0)
+z_124 = other(produce(v7, v12), v11)
+read r_124 = z_124
+prove force(zero, 0, r_124, 0)
+z_125 = other(produce(v7, v13), v0)
+read r_125 = z_125
+prove force(zero, 0, r_125, 0)
+z_126 = other(produce(v7, v14), v0)
+read r_126 = z_126
+prove force(zero, 0, r_126, 0)
+z_127 = other(produce(v7, v15), v8)
+read r_127 = z_127
+prove force(zero, 0, r_127, 0)
+z_128 = other(produce(v8, v0), v0)
+read r_128 = z_128
+prove force(zero, 0, r_128, 0)
+z_129 = other(produce(v8, v1), v0)
+read r_129 = z_129
+prove force(zero, 0, r_129, 0)
+z_130 = other(produce(v8, v2), v0)
+read r_130 = z_130
+prove force(zero, 0, r_130, 0)
+z_131 = other(produce(v8, v3), v0)
+read r_131 = z_131
+prove force(zero, 0, r_131, 0)
+z_132 = other(produce(v8, v4), v12)
+read r_132 = z_132
+prove force(zero, 0, r_132, 0)
+z_133 = other(produce(v8, v5), v13)
+read r_133 = z_133
+prove force(zero, 0, r_133, 0)
+z_134 = other(produce(v8, v6), v14)
+read r_134 = z_134
+prove force(zero, 0, r_134, 0)
+z_135 = other(produce(v8, v7), v15)
+read r_135 = z_135
+prove force(zero, 0, r_135, 0)
+z_136 = other(produce(v8, v8), v0)
+read r_136 = z_136
+prove force(zero, 0, r_136, 0)
+z_137 = other(produce(v8, v9), v0)
+read r_137 = z_137
+prove force(zero, 0, r_137, 0)
+z_138 = other(produce(v8, v10), v0)
+read r_138 = z_138
+prove force(zero, 0, r_138, 0)
+z_139 = other(produce(v8, v11), v0)
+read r_139 = z_139
+prove force(zero, 0, r_139, 0)
+z_140 = other(produce(v8, v12), v4)
+read r_140 = z_140
+prove force(zero, 0, r_140, 0)
+z_141 = other(produce(v8, v13), v5)
+read r_141 = z_141
+prove force(zero, 0, r_141, 0)
+z_142 = other(produce(v8, v14), v6)
+read r_142 = z_142
+prove force(zero, 0, r_142, 0)
+z_143 = other(produce(v8, v15), v7)
+read r_143 = z_143
+prove force(zero, 0, r_143, 0)
+z_144 = other(produce(v9, v0), v0)
+read r_144 = z_144
+prove force(zero, 0, r_144, 0)
+z_145 = other(produce(v9, v1), v0)
+read r_145 = z_145
+prove force(zero, 0, r_145, 0)
+z_146 = other(produce(v9, v2), v11)
+read r_146 = z_146
+prove force(zero, 0, r_146, 0)
+z_147 = other(produce(v9, v3), v10)
+read r_147 = z_147
+prove force(zero, 0, r_147, 0)
+z_148 = other(produce(v9, v4), v13)
+read r_148 = z_148
+prove force(zero, 0, r_148, 0)
+z_149 = other(produce(v9, v5), v12)
+read r_149 = z_149
+prove force(zero, 0, r_149, 0)
+z_150 = other(produce(v9, v6), v0)
+read r_150 = z_150
+prove force(zero, 0, r_150, 0)
+z_151 = other(produce(v9, v7), v0)
+read r_151 = z_151
+prove force(zero, 0, r_151, 0)
+z_152 = other(produce(v9, v8), v0)
+read r_152 = z_152
+prove force(zero, 0, r_152, 0)
+z_153 = other(produce(v9, v9), v0)
+read r_153 = z_153
+prove force(zero, 0, r_153, 0)
+z_154 = other(produce(v9, v10), v3)
+read r_154 = z_154
+prove force(zero, 0, r_154, 0)
+z_155 = other(produce(v9, v11), v2)
+read r_155 = z_155
+prove force(zero, 0, r_155, 0)
+z_156 = other(produce(v9, v12), v5)
+read r_156 = z_156
+prove force(zero, 0, r_156, 0)
+z_157 = other(produce(v9, v13), v4)
+read r_157 = z_157
+prove force(zero, 0, r_157, 0)
+z_158 = other(produce(v9, v14), v0)
+read r_158 = z_158
+prove force(zero, 0, r_158, 0)
+z_159 = other(produce(v9, v15), v0)
+read r_159 = z_159
+prove force(zero, 0, r_159, 0)
+z_160 = other(produce(v10, v0), v0)
+read r_160 = z_160
+prove force(zero, 0, r_160, 0)
+z_161 = other(produce(v10, v1), v11)
+read r_161 = z_161
+prove force(zero, 0, r_161, 0)
+z_162 = other(produce(v10, v2), v0)
+read r_162 = z_162
+prove force(zero, 0, r_162, 0)
+z_163 = other(produce(v10, v3), v9)
+read r_163 = z_163
+prove force(zero, 0, r_163, 0)
+z_164 = other(produce(v10, v4), v14)
+read r_164 = z_164
+prove force(zero, 0, r_164, 0)
+z_165 = other(produce(v10, v5), v0)
+read r_165 = z_165
+prove force(zero, 0, r_165, 0)
+z_166 = other(produce(v10, v6), v12)
+read r_166 = z_166
+prove force(zero, 0, r_166, 0)
+z_167 = other(produce(v10, v7), v0)
+read r_167 = z_167
+prove force(zero, 0, r_167, 0)
+z_168 = other(produce(v10, v8), v0)
+read r_168 = z_168
+prove force(zero, 0, r_168, 0)
+z_169 = other(produce(v10, v9), v3)
+read r_169 = z_169
+prove force(zero, 0, r_169, 0)
+z_170 = other(produce(v10, v10), v0)
+read r_170 = z_170
+prove force(zero, 0, r_170, 0)
+z_171 = other(produce(v10, v11), v1)
+read r_171 = z_171
+prove force(zero, 0, r_171, 0)
+z_172 = other(produce(v10, v12), v6)
+read r_172 = z_172
+prove force(zero, 0, r_172, 0)
+z_173 = other(produce(v10, v13), v0)
+read r_173 = z_173
+prove force(zero, 0, r_173, 0)
+z_174 = other(produce(v10, v14), v4)
+read r_174 = z_174
+prove force(zero, 0, r_174, 0)
+z_175 = other(produce(v10, v15), v0)
+read r_175 = z_175
+prove force(zero, 0, r_175, 0)
+z_176 = other(produce(v11, v0), v0)
+read r_176 = z_176
+prove force(zero, 0, r_176, 0)
+z_177 = other(produce(v11, v1), v10)
+read r_177 = z_177
+prove force(zero, 0, r_177, 0)
+z_178 = other(produce(v11, v2), v9)
+read r_178 = z_178
+prove force(zero, 0, r_178, 0)
+z_179 = other(produce(v11, v3), v0)
+read r_179 = z_179
+prove force(zero, 0, r_179, 0)
+z_180 = other(produce(v11, v4), v15)
+read r_180 = z_180
+prove force(zero, 0, r_180, 0)
+z_181 = other(produce(v11, v5), v0)
+read r_181 = z_181
+prove force(zero, 0, r_181, 0)
+z_182 = other(produce(v11, v6), v0)
+read r_182 = z_182
+prove force(zero, 0, r_182, 0)
+z_183 = other(produce(v11, v7), v12)
+read r_183 = z_183
+prove force(zero, 0, r_183, 0)
+z_184 = other(produce(v11, v8), v0)
+read r_184 = z_184
+prove force(zero, 0, r_184, 0)
+z_185 = other(produce(v11, v9), v2)
+read r_185 = z_185
+prove force(zero, 0, r_185, 0)
+z_186 = other(produce(v11, v10), v1)
+read r_186 = z_186
+prove force(zero, 0, r_186, 0)
+z_187 = other(produce(v11, v11), v0)
+read r_187 = z_187
+prove force(zero, 0, r_187, 0)
+z_188 = other(produce(v11, v12), v7)
+read r_188 = z_188
+prove force(zero, 0, r_188, 0)
+z_189 = other(produce(v11, v13), v0)
+read r_189 = z_189
+prove force(zero, 0, r_189, 0)
+z_190 = other(produce(v11, v14), v0)
+read r_190 = z_190
+prove force(zero, 0, r_190, 0)
+z_191 = other(produce(v11, v15), v4)
+read r_191 = z_191
+prove force(zero, 0, r_191, 0)
+z_192 = other(produce(v12, v0), v0)
+read r_192 = z_192
+prove force(zero, 0, r_192, 0)
+z_193 = other(produce(v12, v1), v0)
+read r_193 = z_193
+prove force(zero, 0, r_193, 0)
+z_194 = other(produce(v12, v2), v0)
+read r_194 = z_194
+prove force(zero, 0, r_194, 0)
+z_195 = other(produce(v12, v3), v0)
+read r_195 = z_195
+prove force(zero, 0, r_195, 0)
+z_196 = other(produce(v12, v4), v8)
+read r_196 = z_196
+prove force(zero, 0, r_196, 0)
+z_197 = other(produce(v12, v5), v9)
+read r_197 = z_197
+prove force(zero, 0, r_197, 0)
+z_198 = other(produce(v12, v6), v10)
+read r_198 = z_198
+prove force(zero, 0, r_198, 0)
+z_199 = other(produce(v12, v7), v11)
+read r_199 = z_199
+prove force(zero, 0, r_199, 0)
+z_200 = other(produce(v12, v8), v4)
+read r_200 = z_200
+prove force(zero, 0, r_200, 0)
+z_201 = other(produce(v12, v9), v5)
+read r_201 = z_201
+prove force(zero, 0, r_201, 0)
+z_202 = other(produce(v12, v10), v6)
+read r_202 = z_202
+prove force(zero, 0, r_202, 0)
+z_203 = other(produce(v12, v11), v7)
+read r_203 = z_203
+prove force(zero, 0, r_203, 0)
+z_204 = other(produce(v12, v12), v0)
+read r_204 = z_204
+prove force(zero, 0, r_204, 0)
+z_205 = other(produce(v12, v13), v0)
+read r_205 = z_205
+prove force(zero, 0, r_205, 0)
+z_206 = other(produce(v12, v14), v0)
+read r_206 = z_206
+prove force(zero, 0, r_206, 0)
+z_207 = other(produce(v12, v15), v0)
+read r_207 = z_207
+prove force(zero, 0, r_207, 0)
+z_208 = other(produce(v13, v0), v0)
+read r_208 = z_208
+prove force(zero, 0, r_208, 0)
+z_209 = other(produce(v13, v1), v0)
+read r_209 = z_209
+prove force(zero, 0, r_209, 0)
+z_210 = other(produce(v13, v2), v15)
+read r_210 = z_210
+prove force(zero, 0, r_210, 0)
+z_211 = other(produce(v13, v3), v14)
+read r_211 = z_211
+prove force(zero, 0, r_211, 0)
+z_212 = other(produce(v13, v4), v9)
+read r_212 = z_212
+prove force(zero, 0, r_212, 0)
+z_213 = other(produce(v13, v5), v8)
+read r_213 = z_213
+prove force(zero, 0, r_213, 0)
+z_214 = other(produce(v13, v6), v0)
+read r_214 = z_214
+prove force(zero, 0, r_214, 0)
+z_215 = other(produce(v13, v7), v0)
+read r_215 = z_215
+prove force(zero, 0, r_215, 0)
+z_216 = other(produce(v13, v8), v5)
+read r_216 = z_216
+prove force(zero, 0, r_216, 0)
+z_217 = other(produce(v13, v9), v4)
+read r_217 = z_217
+prove force(zero, 0, r_217, 0)
+z_218 = other(produce(v13, v10), v0)
+read r_218 = z_218
+prove force(zero, 0, r_218, 0)
+z_219 = other(produce(v13, v11), v0)
+read r_219 = z_219
+prove force(zero, 0, r_219, 0)
+z_220 = other(produce(v13, v12), v0)
+read r_220 = z_220
+prove force(zero, 0, r_220, 0)
+z_221 = other(produce(v13, v13), v0)
+read r_221 = z_221
+prove force(zero, 0, r_221, 0)
+z_222 = other(produce(v13, v14), v3)
+read r_222 = z_222
+prove force(zero, 0, r_222, 0)
+z_223 = other(produce(v13, v15), v2)
+read r_223 = z_223
+prove force(zero, 0, r_223, 0)
+z_224 = other(produce(v14, v0), v0)
+read r_224 = z_224
+prove force(zero, 0, r_224, 0)
+z_225 = other(produce(v14, v1), v15)
+read r_225 = z_225
+prove force(zero, 0, r_225, 0)
+z_226 = other(produce(v14, v2), v0)
+read r_226 = z_226
+prove force(zero, 0, r_226, 0)
+z_227 = other(produce(v14, v3), v13)
+read r_227 = z_227
+prove force(zero, 0, r_227, 0)
+z_228 = other(produce(v14, v4), v10)
+read r_228 = z_228
+prove force(zero, 0, r_228, 0)
+z_229 = other(produce(v14, v5), v0)
+read r_229 = z_229
+prove force(zero, 0, r_229, 0)
+z_230 = other(produce(v14, v6), v8)
+read r_230 = z_230
+prove force(zero, 0, r_230, 0)
+z_231 = other(produce(v14, v7), v0)
+read r_231 = z_231
+prove force(zero, 0, r_231, 0)
+z_232 = other(produce(v14, v8), v6)
+read r_232 = z_232
+prove force(zero, 0, r_232, 0)
+z_233 = other(produce(v14, v9), v0)
+read r_233 = z_233
+prove force(zero, 0, r_233, 0)
+z_234 = other(produce(v14, v10), v4)
+read r_234 = z_234
+prove force(zero, 0, r_234, 0)
+z_235 = other(produce(v14, v11), v0)
+read r_235 = z_235
+prove force(zero, 0, r_235, 0)
+z_236 = other(produce(v14, v12), v0)
+read r_236 = z_236
+prove force(zero, 0, r_236, 0)
+z_237 = other(produce(v14, v13), v3)
+read r_237 = z_237
+prove force(zero, 0, r_237, 0)
+z_238 = other(produce(v14, v14), v0)
+read r_238 = z_238
+prove force(zero, 0, r_238, 0)
+z_239 = other(produce(v14, v15), v1)
+read r_239 = z_239
+prove force(zero, 0, r_239, 0)
+z_240 = other(produce(v15, v0), v0)
+read r_240 = z_240
+prove force(zero, 0, r_240, 0)
+z_241 = other(produce(v15, v1), v14)
+read r_241 = z_241
+prove force(zero, 0, r_241, 0)
+z_242 = other(produce(v15, v2), v13)
+read r_242 = z_242
+prove force(zero, 0, r_242, 0)
+z_243 = other(produce(v15, v3), v0)
+read r_243 = z_243
+prove force(zero, 0, r_243, 0)
+z_244 = other(produce(v15, v4), v11)
+read r_244 = z_244
+prove force(zero, 0, r_244, 0)
+z_245 = other(produce(v15, v5), v0)
+read r_245 = z_245
+prove force(zero, 0, r_245, 0)
+z_246 = other(produce(v15, v6), v0)
+read r_246 = z_246
+prove force(zero, 0, r_246, 0)
+z_247 = other(produce(v15, v7), v8)
+read r_247 = z_247
+prove force(zero, 0, r_247, 0)
+z_248 = other(produce(v15, v8), v7)
+read r_248 = z_248
+prove force(zero, 0, r_248, 0)
+z_249 = other(produce(v15, v9), v0)
+read r_249 = z_249
+prove force(zero, 0, r_249, 0)
+z_250 = other(produce(v15, v10), v0)
+read r_250 = z_250
+prove force(zero, 0, r_250, 0)
+z_251 = other(produce(v15, v11), v4)
+read r_251 = z_251
+prove force(zero, 0, r_251, 0)
+z_252 = other(produce(v15, v12), v0)
+read r_252 = z_252
+prove force(zero, 0, r_252, 0)
+z_253 = other(produce(v15, v13), v2)
+read r_253 = z_253
+prove force(zero, 0, r_253, 0)
+z_254 = other(produce(v15, v14), v1)
+read r_254 = z_254
+prove force(zero, 0, r_254, 0)
+z_255 = other(produce(v15, v15), v0)
+read r_255 = z_255
+prove force(zero, 0, r_255, 0)
+z_256 = other(produce(v1, v1), v4)
+read r_256 = z_256
+prove force(zero, 0, r_256, 0)
+z_257 = other(produce(v1, v1), v5)
+read r_257 = z_257
+refute force(zero, 0, r_257, 0)
+z_258 = other(produce(v1, v1), v6)
+read r_258 = z_258
+refute force(zero, 0, r_258, 0)
+z_259 = other(produce(v1, v1), v7)
+read r_259 = z_259
+refute force(zero, 0, r_259, 0)
+z_260 = other(produce(v1, v1), v8)
+read r_260 = z_260
+refute force(zero, 0, r_260, 0)
+z_261 = other(produce(v1, v1), v9)
+read r_261 = z_261
+refute force(zero, 0, r_261, 0)
+z_262 = other(produce(v1, v1), v10)
+read r_262 = z_262
+refute force(zero, 0, r_262, 0)
+z_263 = other(produce(v1, v1), v11)
+read r_263 = z_263
+refute force(zero, 0, r_263, 0)
+z_264 = other(produce(v1, v1), v12)
+read r_264 = z_264
+refute force(zero, 0, r_264, 0)
+z_265 = other(produce(v1, v1), v13)
+read r_265 = z_265
+refute force(zero, 0, r_265, 0)
+z_266 = other(produce(v1, v1), v14)
+read r_266 = z_266
+refute force(zero, 0, r_266, 0)
+z_267 = other(produce(v1, v1), v15)
+read r_267 = z_267
+refute force(zero, 0, r_267, 0)
+z_268 = other(produce(v1, v2), v4)
+read r_268 = z_268
+refute force(zero, 0, r_268, 0)
+z_269 = other(produce(v1, v2), v5)
+read r_269 = z_269
+refute force(zero, 0, r_269, 0)
+z_270 = other(produce(v1, v2), v6)
+read r_270 = z_270
+refute force(zero, 0, r_270, 0)
+z_271 = other(produce(v1, v2), v7)
+read r_271 = z_271
+refute force(zero, 0, r_271, 0)
+z_272 = other(produce(v1, v2), v8)
+read r_272 = z_272
+refute force(zero, 0, r_272, 0)
+z_273 = other(produce(v1, v2), v9)
+read r_273 = z_273
+refute force(zero, 0, r_273, 0)
+z_274 = other(produce(v1, v2), v10)
+read r_274 = z_274
+refute force(zero, 0, r_274, 0)
+z_275 = other(produce(v1, v2), v11)
+read r_275 = z_275
+refute force(zero, 0, r_275, 0)
+z_276 = other(produce(v1, v2), v12)
+read r_276 = z_276
+refute force(zero, 0, r_276, 0)
+z_277 = other(produce(v1, v2), v13)
+read r_277 = z_277
+refute force(zero, 0, r_277, 0)
+z_278 = other(produce(v1, v2), v14)
+read r_278 = z_278
+refute force(zero, 0, r_278, 0)
+z_279 = other(produce(v1, v2), v15)
+read r_279 = z_279
+refute force(zero, 0, r_279, 0)
+z_280 = other(produce(v1, v3), v4)
+read r_280 = z_280
+refute force(zero, 0, r_280, 0)
+z_281 = other(produce(v1, v3), v5)
+read r_281 = z_281
+refute force(zero, 0, r_281, 0)
+z_282 = other(produce(v1, v3), v6)
+read r_282 = z_282
+refute force(zero, 0, r_282, 0)
+z_283 = other(produce(v1, v3), v7)
+read r_283 = z_283
+refute force(zero, 0, r_283, 0)
+z_284 = other(produce(v1, v3), v8)
+read r_284 = z_284
+refute force(zero, 0, r_284, 0)
+z_285 = other(produce(v1, v3), v9)
+read r_285 = z_285
+refute force(zero, 0, r_285, 0)
+z_286 = other(produce(v1, v3), v10)
+read r_286 = z_286
+refute force(zero, 0, r_286, 0)
+z_287 = other(produce(v1, v3), v11)
+read r_287 = z_287
+refute force(zero, 0, r_287, 0)
+z_288 = other(produce(v1, v3), v12)
+read r_288 = z_288
+refute force(zero, 0, r_288, 0)
+z_289 = other(produce(v1, v3), v13)
+read r_289 = z_289
+refute force(zero, 0, r_289, 0)
+z_290 = other(produce(v1, v3), v14)
+read r_290 = z_290
+refute force(zero, 0, r_290, 0)
+z_291 = other(produce(v1, v3), v15)
+read r_291 = z_291
+refute force(zero, 0, r_291, 0)
+z_292 = other(produce(v2, v1), v4)
+read r_292 = z_292
+refute force(zero, 0, r_292, 0)
+z_293 = other(produce(v2, v1), v5)
+read r_293 = z_293
+refute force(zero, 0, r_293, 0)
+z_294 = other(produce(v2, v1), v6)
+read r_294 = z_294
+refute force(zero, 0, r_294, 0)
+z_295 = other(produce(v2, v1), v7)
+read r_295 = z_295
+refute force(zero, 0, r_295, 0)
+z_296 = other(produce(v2, v1), v8)
+read r_296 = z_296
+refute force(zero, 0, r_296, 0)
+z_297 = other(produce(v2, v1), v9)
+read r_297 = z_297
+refute force(zero, 0, r_297, 0)
+z_298 = other(produce(v2, v1), v10)
+read r_298 = z_298
+refute force(zero, 0, r_298, 0)
+z_299 = other(produce(v2, v1), v11)
+read r_299 = z_299
+refute force(zero, 0, r_299, 0)
+z_300 = other(produce(v2, v1), v12)
+read r_300 = z_300
+refute force(zero, 0, r_300, 0)
+z_301 = other(produce(v2, v1), v13)
+read r_301 = z_301
+refute force(zero, 0, r_301, 0)
+z_302 = other(produce(v2, v1), v14)
+read r_302 = z_302
+refute force(zero, 0, r_302, 0)
+z_303 = other(produce(v2, v1), v15)
+read r_303 = z_303
+refute force(zero, 0, r_303, 0)
+z_304 = other(produce(v2, v2), v4)
+read r_304 = z_304
+refute force(zero, 0, r_304, 0)
+z_305 = other(produce(v2, v2), v5)
+read r_305 = z_305
+refute force(zero, 0, r_305, 0)
+z_306 = other(produce(v2, v2), v6)
+read r_306 = z_306
+refute force(zero, 0, r_306, 0)
+z_307 = other(produce(v2, v2), v7)
+read r_307 = z_307
+refute force(zero, 0, r_307, 0)
+z_308 = other(produce(v2, v2), v8)
+read r_308 = z_308
+refute force(zero, 0, r_308, 0)
+z_309 = other(produce(v2, v2), v9)
+read r_309 = z_309
+refute force(zero, 0, r_309, 0)
+z_310 = other(produce(v2, v2), v10)
+read r_310 = z_310
+refute force(zero, 0, r_310, 0)
+z_311 = other(produce(v2, v2), v11)
+read r_311 = z_311
+refute force(zero, 0, r_311, 0)
+z_312 = other(produce(v2, v2), v12)
+read r_312 = z_312
+refute force(zero, 0, r_312, 0)
+z_313 = other(produce(v2, v2), v13)
+read r_313 = z_313
+refute force(zero, 0, r_313, 0)
+z_314 = other(produce(v2, v2), v14)
+read r_314 = z_314
+refute force(zero, 0, r_314, 0)
+z_315 = other(produce(v2, v2), v15)
+read r_315 = z_315
+refute force(zero, 0, r_315, 0)
+z_316 = other(produce(v2, v3), v4)
+read r_316 = z_316
+refute force(zero, 0, r_316, 0)
+z_317 = other(produce(v2, v3), v5)
+read r_317 = z_317
+refute force(zero, 0, r_317, 0)
+z_318 = other(produce(v2, v3), v6)
+read r_318 = z_318
+refute force(zero, 0, r_318, 0)
+z_319 = other(produce(v2, v3), v7)
+read r_319 = z_319
+refute force(zero, 0, r_319, 0)
+z_320 = other(produce(v2, v3), v8)
+read r_320 = z_320
+refute force(zero, 0, r_320, 0)
+z_321 = other(produce(v2, v3), v9)
+read r_321 = z_321
+refute force(zero, 0, r_321, 0)
+z_322 = other(produce(v2, v3), v10)
+read r_322 = z_322
+refute force(zero, 0, r_322, 0)
+z_323 = other(produce(v2, v3), v11)
+read r_323 = z_323
+refute force(zero, 0, r_323, 0)
+z_324 = other(produce(v2, v3), v12)
+read r_324 = z_324
+refute force(zero, 0, r_324, 0)
+z_325 = other(produce(v2, v3), v13)
+read r_325 = z_325
+refute force(zero, 0, r_325, 0)
+z_326 = other(produce(v2, v3), v14)
+read r_326 = z_326
+refute force(zero, 0, r_326, 0)
+z_327 = other(produce(v2, v3), v15)
+read r_327 = z_327
+refute force(zero, 0, r_327, 0)
+z_328 = other(produce(v3, v1), v4)
+read r_328 = z_328
+refute force(zero, 0, r_328, 0)
+z_329 = other(produce(v3, v1), v5)
+read r_329 = z_329
+refute force(zero, 0, r_329, 0)
+z_330 = other(produce(v3, v1), v6)
+read r_330 = z_330
+refute force(zero, 0, r_330, 0)
+z_331 = other(produce(v3, v1), v7)
+read r_331 = z_331
+refute force(zero, 0, r_331, 0)
+z_332 = other(produce(v3, v1), v8)
+read r_332 = z_332
+refute force(zero, 0, r_332, 0)
+z_333 = other(produce(v3, v1), v9)
+read r_333 = z_333
+refute force(zero, 0, r_333, 0)
+z_334 = other(produce(v3, v1), v10)
+read r_334 = z_334
+refute force(zero, 0, r_334, 0)
+z_335 = other(produce(v3, v1), v11)
+read r_335 = z_335
+refute force(zero, 0, r_335, 0)
+z_336 = other(produce(v3, v1), v12)
+read r_336 = z_336
+refute force(zero, 0, r_336, 0)
+z_337 = other(produce(v3, v1), v13)
+read r_337 = z_337
+refute force(zero, 0, r_337, 0)
+z_338 = other(produce(v3, v1), v14)
+read r_338 = z_338
+refute force(zero, 0, r_338, 0)
+z_339 = other(produce(v3, v1), v15)
+read r_339 = z_339
+refute force(zero, 0, r_339, 0)
+z_340 = other(produce(v3, v2), v4)
+read r_340 = z_340
+refute force(zero, 0, r_340, 0)
+z_341 = other(produce(v3, v2), v5)
+read r_341 = z_341
+refute force(zero, 0, r_341, 0)
+z_342 = other(produce(v3, v2), v6)
+read r_342 = z_342
+refute force(zero, 0, r_342, 0)
+z_343 = other(produce(v3, v2), v7)
+read r_343 = z_343
+refute force(zero, 0, r_343, 0)
+z_344 = other(produce(v3, v2), v8)
+read r_344 = z_344
+refute force(zero, 0, r_344, 0)
+z_345 = other(produce(v3, v2), v9)
+read r_345 = z_345
+refute force(zero, 0, r_345, 0)
+z_346 = other(produce(v3, v2), v10)
+read r_346 = z_346
+refute force(zero, 0, r_346, 0)
+z_347 = other(produce(v3, v2), v11)
+read r_347 = z_347
+refute force(zero, 0, r_347, 0)
+z_348 = other(produce(v3, v2), v12)
+read r_348 = z_348
+refute force(zero, 0, r_348, 0)
+z_349 = other(produce(v3, v2), v13)
+read r_349 = z_349
+refute force(zero, 0, r_349, 0)
+z_350 = other(produce(v3, v2), v14)
+read r_350 = z_350
+refute force(zero, 0, r_350, 0)
+z_351 = other(produce(v3, v2), v15)
+read r_351 = z_351
+refute force(zero, 0, r_351, 0)
+z_352 = other(produce(v3, v3), v4)
+read r_352 = z_352
+refute force(zero, 0, r_352, 0)
+z_353 = other(produce(v3, v3), v5)
+read r_353 = z_353
+refute force(zero, 0, r_353, 0)
+z_354 = other(produce(v3, v3), v6)
+read r_354 = z_354
+refute force(zero, 0, r_354, 0)
+z_355 = other(produce(v3, v3), v7)
+read r_355 = z_355
+refute force(zero, 0, r_355, 0)
+z_356 = other(produce(v3, v3), v8)
+read r_356 = z_356
+refute force(zero, 0, r_356, 0)
+z_357 = other(produce(v3, v3), v9)
+read r_357 = z_357
+refute force(zero, 0, r_357, 0)
+z_358 = other(produce(v3, v3), v10)
+read r_358 = z_358
+refute force(zero, 0, r_358, 0)
+z_359 = other(produce(v3, v3), v11)
+read r_359 = z_359
+refute force(zero, 0, r_359, 0)
+z_360 = other(produce(v3, v3), v12)
+read r_360 = z_360
+refute force(zero, 0, r_360, 0)
+z_361 = other(produce(v3, v3), v13)
+read r_361 = z_361
+refute force(zero, 0, r_361, 0)
+z_362 = other(produce(v3, v3), v14)
+read r_362 = z_362
+refute force(zero, 0, r_362, 0)
+z_363 = other(produce(v3, v3), v15)
+read r_363 = z_363
+refute force(zero, 0, r_363, 0)
+z_364 = other(v1, v1)
+read r_364 = z_364
+prove force(zero, 0, r_364, 0)
+z_365 = other(v2, v2)
+read r_365 = z_365
+prove force(zero, 0, r_365, 0)
+z_366 = other(v3, produce(v1, v2))
+read r_366 = z_366
+prove force(zero, 0, r_366, 0)
+z_367 = other(v4, produce(v11, v15))
+read r_367 = z_367
+prove force(zero, 0, r_367, 0)
+z_368 = other(v5, produce(v2, v7))
+read r_368 = z_368
+prove force(zero, 0, r_368, 0)
+z_369 = other(v6, produce(v1, v7))
+read r_369 = z_369
+prove force(zero, 0, r_369, 0)
+z_370 = other(v7, v7)
+read r_370 = z_370
+prove force(zero, 0, r_370, 0)
+z_371 = other(v8, produce(v7, v15))
+read r_371 = z_371
+prove force(zero, 0, r_371, 0)
+z_372 = other(v9, produce(v2, v11))
+read r_372 = z_372
+prove force(zero, 0, r_372, 0)
+z_373 = other(v10, produce(v1, v11))
+read r_373 = z_373
+prove force(zero, 0, r_373, 0)
+z_374 = other(v11, v11)
+read r_374 = z_374
+prove force(zero, 0, r_374, 0)
+z_375 = other(v12, produce(v7, v11))
+read r_375 = z_375
+prove force(zero, 0, r_375, 0)
+z_376 = other(v13, produce(v2, v15))
+read r_376 = z_376
+prove force(zero, 0, r_376, 0)
+z_377 = other(v14, produce(v1, v15))
+read r_377 = z_377
+prove force(zero, 0, r_377, 0)
+z_378 = other(v15, v15)
+read r_378 = z_378
+prove force(zero, 0, r_378, 0)

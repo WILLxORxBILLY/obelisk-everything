@@ -1,0 +1,146 @@
+{
+ "Fpolicy:0": {
+  "line": 49,
+  "value": "([(1, 32), (2, 20), (3, 12), (4, 6), (5, 4), (6, 3)],\n 77,\n 48,\n [(33, 2), (34, 16), (35, 30)],\n [13, 27, 33, 33, 33, 33, 33],\n [([\"F\"], 34), ([\"I\"], 35)],\n 34,\n [(34, [\"F\"]), (33, [\"F\"])])",
+  "thm": "def fpolicy_val_0 :=\n  \n  let V := w0.viable\n  let nxt := fun (x i : Nat) => w0.succ V x i\n  let sends := fun (x : Nat) => (List.range 8).filter fun i => (nxt x i).isSome\n  -- all endpoints of length-n paths from x\n  let reach := fun (n x : Nat) => (List.range n).foldl (fun S _ =>\n      (S.flatMap fun y => (sends y).filterMap fun i => nxt y i).eraseDups) [x]\n  let R := (List.range 7).map fun n => V.map fun x => (x, reach n x)\n  let srcAt := fun (n y : Nat) => ((R[n]!).filter fun (_, ys) => ys.contains y).map (\u00b7.1)\n  let opt := fun (n x : Nat) => (((R[n]!).find? (\u00b7.1 == x)).map (\u00b7.2) |>.getD []).filter fun y => srcAt n y == [x]\n  let obl := (List.range 7).drop 1 |>.map fun n => (n, V.filter fun x => !(opt n x).isEmpty)\n  let counts := obl.map fun (n, xs) => (n, xs.length)\n  -- candidate choices: at x with a depth-1 obligation, keep only sends that meet it\n  let choices := fun (x : Nat) =>\n    if (opt 1 x).isEmpty then sends x else (sends x).filter fun i => (opt 1 x).contains ((nxt x i).getD 999)\n  let free := V.filter fun x => (choices x).length > 1\n  let nPol := free.foldl (fun p x => p * (choices x).length) 1\n  -- enumerate policies over the free states\n  let pols : List (List (Nat \u00d7 Nat)) := free.foldl (fun acc x =>\n      acc.flatMap fun p => (choices x).map fun i => (x, i) :: p) [[]]\n  let pick := fun (p : List (Nat \u00d7 Nat)) (x : Nat) =>\n      match p.find? (\u00b7.1 == x) with | some (_, i) => i | none => (choices x).head!\n  let walk := fun (p : List (Nat \u00d7 Nat)) (n x : Nat) => (List.range n).foldl (fun y _ => (nxt y (pick p y)).getD y) x\n  let ok := fun (p : List (Nat \u00d7 Nat)) => obl.all fun (n, xs) => xs.all fun x => (opt n x).contains (walk p n x)\n  let good := pols.filter ok\n  -- operating classes of a policy: distinct sender streams of length 8\n  let stream := fun (p : List (Nat \u00d7 Nat)) (x : Nat) => ((List.range 8).foldl (fun (y, w) _ =>\n      let i := pick p y; ((nxt y i).getD y, w ++ [i])) (x, ([] : List Nat))).2\n  let classes := fun (p : List (Nat \u00d7 Nat)) => (V.map (stream p)).eraseDups.length\n  let hist := ((good.map classes).eraseDups.mergeSort (\u00b7 \u2264 \u00b7)).map fun k => (k, (good.filter fun p => classes p == k).length)\n  -- the permission record R: start from which requests continue, refine under every request\n  -- (an unavailable request acts as identity), until stable. Labels stored as concrete lists.\n  let req := fun (x i : Nat) => (nxt x i).getD x\n  let idx := fun (x : Nat) => V.findIdx (\u00b7 == x)\n  let lab0 : List Nat := let ks := (V.map fun x => (List.range 8).map fun i => if (nxt x i).isSome then 1 else 0)\n    ks.map fun k => ks.eraseDups.findIdx (\u00b7 == k)\n  let stepL := fun (lab : List Nat) =>\n    let sig := V.map fun x => (lab[idx x]!, (List.range 8).map fun i => lab[idx (req x i)]!)\n    sig.map fun g => sig.eraseDups.findIdx (\u00b7 == g)\n  let labs := (List.range 6).foldl (fun acc _ => acc ++ [stepL acc.getLast!]) [lab0]\n  let sizes := (labs.map fun l => l.eraseDups.length, labs.getLast!)\n  let Rfinal := sizes.2\n  let Rlab := fun (x : Nat) => Rfinal[idx x]!\n  let joint := fun (p : List (Nat \u00d7 Nat)) => (V.map fun x => (stream p x, Rlab x)).eraseDups.length\n  let min33 := good.filter fun p => classes p == 33\n  (counts, counts.foldl (fun s (_, k) => s + k) 0, good.length, hist, sizes.1,\n   min33.map fun p => ((p.filter fun (x, _) => x == 77).map fun (_, i) => letter i, joint p),\n   ((good.map joint).foldl min 99, (good.filter fun p => joint p == 34).map fun p => (classes p, (p.filter fun (x, _) => x == 77).map fun (_, i) => letter i)))\n\ntheorem fpolicy_eval_0 : fpolicy_val_0 = (([(1, 32), (2, 20), (3, 12), (4, 6), (5, 4), (6, 3)],\n 77,\n 48,\n [(33, 2), (34, 16), (35, 30)],\n [13, 27, 33, 33, 33, 33, 33],\n [([\"F\"], 34), ([\"I\"], 35)],\n 34,\n [(34, [\"F\"]), (33, [\"F\"])])) := by decide +kernel",
+  "result": "fail: error: failed to synthesize"
+ },
+ "Candidates:0": {
+  "line": 58,
+  "value": "(119,\n 29,\n [([69, 70, 77, 78, 85, 86, 93, 94], [\"E\", \"I\"], [[], [70, 85, 86, 93]], \"I\"),\n  ([150], [\"E\", \"G\"], [[150], []], \"E\"),\n  ([164, 172], [\"E\", \"H\"], [[172], [164, 172]], \"H\"),\n  ([176, 184], [\"G\", \"H\"], [[], [176, 184]], \"H\"),\n  ([200, 204, 216, 220], [\"F\", \"I\"], [[], [216]], \"I\")],\n true)",
+  "thm": "def candidates_val_0 :=\n  \n  let V := w0.viable\n  let E := V.flatMap fun s => (List.range 8).filterMap fun i =>\n    match succ0 V s i with | some t => some (s, i, t) | none => none\n  let K := w0.K\n  let cl := (V.map fun x => V.filter fun y => K.contains (x, y)).eraseDups\n  let common := fun (c : List Nat) => (List.range 8).filter fun i => c.all (fun x => (succ0 V x i).isSome) &&\n    ((c.filterMap fun x => succ0 V x i).map fun y => cl.findIdx (\u00b7.contains y)).eraseDups.length == 1\n  let ties := (cl.map fun c => (c, common c)).filter fun (_, s) => s.length == 2\n  (E.length, cl.length, ties.map fun (c, s) => (c, s.map letter, s.map (identifiedIn V E c), preferIn V E c s),\n   ties.all fun (c, s) => s.all fun i => c.all fun x => (succ0 V x i).isSome)\n\ntheorem candidates_eval_0 : candidates_val_0 = ((119,\n 29,\n [([69, 70, 77, 78, 85, 86, 93, 94], [\"E\", \"I\"], [[], [70, 85, 86, 93]], \"I\"),\n  ([150], [\"E\", \"G\"], [[150], []], \"E\"),\n  ([164, 172], [\"E\", \"H\"], [[172], [164, 172]], \"H\"),\n  ([176, 184], [\"G\", \"H\"], [[], [176, 184]], \"H\"),\n  ([200, 204, 216, 220], [\"F\", \"I\"], [[], [216]], \"I\")],\n true)) := by decide +kernel",
+  "result": "fail: error: failed to synthesize"
+ },
+ "Dynamics:0": {
+  "line": 31,
+  "value": "(6, 720, 2)",
+  "thm": "def dynamics_val_0 :=\n   (closure pairTurns, closure allTurns, orbits allTurns)\n\ntheorem dynamics_eval_0 : dynamics_val_0 = ((6, 720, 2)) := by decide +kernel",
+  "result": "timeout"
+ },
+ "Dynamics:1": {
+  "line": 33,
+  "value": "true",
+  "thm": "def dynamics_val_1 :=\n   (List.range 16).all fun a => (List.range 16).all fun x => (List.range 16).all fun y => Bf (turn a x) (turn a y) == Bf x y\n\ntheorem dynamics_eval_1 : dynamics_val_1 = (true) := by decide +kernel",
+  "result": "ok"
+ },
+ "Dynamics:2": {
+  "line": 45,
+  "value": "true",
+  "thm": "def dynamics_val_2 :=\n   (List.range 16).all fun l => isRefinement (qOf l) &&\n  (List.range 16).all fun a => conserves (qOf l) a == (a == 0 || qOf l a)\n\ntheorem dynamics_eval_2 : dynamics_val_2 = (true) := by decide +kernel",
+  "result": "ok"
+ },
+ "Dynamics:3": {
+  "line": 49,
+  "value": "[(6, 36, 4), (10, 120, 3)]",
+  "thm": "def dynamics_val_3 :=\n   ((List.range 16).map fun l => (charged l, closure (chargeGroup l), orbits (chargeGroup l))).eraseDups\n\ntheorem dynamics_eval_3 : dynamics_val_3 = ([(6, 36, 4), (10, 120, 3)]) := by decide +kernel",
+  "result": "timeout"
+ },
+ "Dynamics:4": {
+  "line": 53,
+  "value": "true",
+  "thm": "def dynamics_val_4 :=\n   (List.range 16).all fun a => (List.range 16).all fun b =>\n  (comp (asPerm (turn a)) (asPerm (turn b)) == comp (asPerm (turn b)) (asPerm (turn a))) == (!Bf a b || a == b)\n\ntheorem dynamics_eval_4 : dynamics_val_4 = (true) := by decide +kernel",
+  "result": "ok"
+ },
+ "GenProbTime:0": {
+  "line": 15,
+  "value": "true",
+  "thm": "def genprobtime_val_0 :=\n   ((List.range 16).drop 1).all fun T => noTwo T == fib (T + 2)\n\ntheorem genprobtime_eval_0 : genprobtime_val_0 = (true) := by decide +kernel",
+  "result": "timeout"
+ },
+ "GenProbTime:1": {
+  "line": 16,
+  "value": "true",
+  "thm": "def genprobtime_val_1 :=\n   ((List.range 30).drop 1).all fun T => histories (T - 1) == fib (T + 2)\n\ntheorem genprobtime_eval_1 : genprobtime_val_1 = (true) := by decide +kernel",
+  "result": "ok"
+ },
+ "GenProbTime:2": {
+  "line": 17,
+  "value": "(0.698034, 0.694242)",
+  "thm": "def genprobtime_val_2 :=\n   (Float.log2 (fib 62).toFloat / 60, Float.log2 ((1 + Float.sqrt 5) / 2))\n\ntheorem genprobtime_eval_2 : genprobtime_val_2 = ((0.698034, 0.694242)) := by decide +kernel",
+  "result": "skip: float or no value"
+ },
+ "GenProbTime:3": {
+  "line": 33,
+  "value": "true",
+  "thm": "def genprobtime_val_3 :=\n   (List.range 7).all fun i => (List.range 7).all fun j => (List.range 7).all fun k =>\n  let (t, x, z) : Int \u00d7 Int \u00d7 Int := (i, (j:Int) - 3, (k:Int) - 3)\n  (((t, x, -z) == (t, x, z)) && ((t, -x, z) == (t, x, z))) == (x == 0 && z == 0)\n\ntheorem genprobtime_eval_3 : genprobtime_val_3 = (true) := by decide +kernel",
+  "result": "ok"
+ },
+ "GenProbTime:4": {
+  "line": 41,
+  "value": "(true, true, true, true)",
+  "thm": "def genprobtime_val_4 :=\n   (checks f, checks g, (f \u27e81,2\u27e9).eq \u27e83,4\u27e9, (g \u27e81,2\u27e9).eq \u27e89,16\u27e9)\n\ntheorem genprobtime_eval_4 : genprobtime_val_4 = ((true, true, true, true)) := by decide +kernel",
+  "result": "ok"
+ },
+ "GenProbTime:5": {
+  "line": 72,
+  "value": "[(1, true),\n (2, true),\n (3, false),\n (4, true),\n (5, false),\n (6, false),\n (7, false),\n (8, false),\n (9, false),\n (10, false),\n (11, false),\n (12, false)]",
+  "thm": "def genprobtime_val_5 :=\n   ((List.range 13).drop 1).map fun m => (m, clockExists m)\n\ntheorem genprobtime_eval_5 : genprobtime_val_5 = ([(1, true),\n (2, true),\n (3, false),\n (4, true),\n (5, false),\n (6, false),\n (7, false),\n (8, false),\n (9, false),\n (10, false),\n (11, false),\n (12, false)]) := by decide +kernel",
+  "result": "timeout"
+ },
+ "GenProbTime:6": {
+  "line": 83,
+  "value": "3",
+  "thm": "def genprobtime_val_6 :=\n   ((orders [1, 2, 3]).map run).eraseDups.length          -- pairwise other: X, Z, XZ on pair 1\n\ntheorem genprobtime_eval_6 : genprobtime_val_6 = (3) := by decide +kernel",
+  "result": "ok"
+ },
+ "GenProbTime:7": {
+  "line": 84,
+  "value": "1",
+  "thm": "def genprobtime_val_7 :=\n   ((orders [1, 4, 5]).map run).eraseDups.length          -- X on 1, X on 2, X\u2297X: mutually silent\n\ntheorem genprobtime_eval_7 : genprobtime_val_7 = (1) := by decide +kernel",
+  "result": "ok"
+ },
+ "Reduce:0": {
+  "line": 21,
+  "value": "[true, true]",
+  "thm": "def reduce_val_0 :=\n   [4, 5].map fun n => (funs n 2).all fun Q => (funs n 3).all fun R => recoverable Q R == invariantUnderAut n Q R\n\ntheorem reduce_eval_0 : reduce_val_0 = ([true, true]) := by decide +kernel",
+  "result": "timeout"
+ },
+ "Reduce:1": {
+  "line": 22,
+  "value": "true",
+  "thm": "def reduce_val_1 :=\n   ((funs 4 2).any fun Q => (funs 4 3).any fun R => !recoverable Q R)   -- trivial group: invariance holds, recovery fails\n\ntheorem reduce_eval_1 : reduce_val_1 = (true) := by decide +kernel",
+  "result": "ok"
+ },
+ "Reduce:2": {
+  "line": 51,
+  "value": "6",
+  "thm": "def reduce_val_2 :=\n   quotient mixedT [L, Li, Rt, Ri] eqSensor          -- source: 6\n\ntheorem reduce_eval_2 : reduce_val_2 = (6) := by decide +kernel",
+  "result": "ok"
+ },
+ "Reduce:3": {
+  "line": 52,
+  "value": "5",
+  "thm": "def reduce_val_3 :=\n   quotient mixedT [Rt, Ri] eqSensor                 -- source: \"T alone needs five states\"\n\ntheorem reduce_eval_3 : reduce_val_3 = (5) := by decide +kernel",
+  "result": "ok"
+ },
+ "Reduce:4": {
+  "line": 53,
+  "value": "10",
+  "thm": "def reduce_val_4 :=\n   quotient triples [L, Li, Rt, Ri] eqSensor         -- source: all 64 triples, both crossings: 10\n\ntheorem reduce_eval_4 : reduce_val_4 = (10) := by decide +kernel",
+  "result": "ok"
+ },
+ "Reduce:5": {
+  "line": 54,
+  "value": "true",
+  "thm": "def reduce_val_5 :=\n   mixedT.all fun t => Li (L t) == t && Ri (Rt t) == t && L (Li t) == t\n\ntheorem reduce_eval_5 : reduce_val_5 = (true) := by decide +kernel",
+  "result": "ok"
+ },
+ "Reduce:6": {
+  "line": 77,
+  "value": "[8, 8, 0, 16]",
+  "thm": "def reduce_val_6 :=\n   mc 2\n\ntheorem reduce_eval_6 : reduce_val_6 = ([8, 8, 0, 16]) := by decide +kernel",
+  "result": "ok"
+ },
+ "Reduce:7": {
+  "line": 78,
+  "value": "[16, 112, 128, 256]",
+  "thm": "def reduce_val_7 :=\n   mc 3\n\ntheorem reduce_eval_7 : reduce_val_7 = ([16, 112, 128, 256]) := by decide +kernel",
+  "result": "timeout"
+ },
+ "Reduce:8": {
+  "line": 96,
+  "value": "(56, 6, 2)",
+  "thm": "def reduce_val_8 :=\n   ((List.range 64).map fun s => quotient mixedT [L, Li, Rt, Ri] (fun t => if (s : Nat).testBit (classOf t) then 1 else 0)).foldl\n  (fun (h : Nat \u00d7 Nat \u00d7 Nat) k => if k == 6 then (h.1+1, h.2.1, h.2.2) else if k == 3 then (h.1, h.2.1+1, h.2.2) else if k == 1 then (h.1, h.2.1, h.2.2+1) else h) (0,0,0)\n\ntheorem reduce_eval_8 : reduce_val_8 = ((56, 6, 2)) := by decide +kernel",
+  "result": "timeout"
+ }
+}

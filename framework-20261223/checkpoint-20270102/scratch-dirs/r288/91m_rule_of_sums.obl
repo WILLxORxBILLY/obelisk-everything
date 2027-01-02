@@ -1,0 +1,22 @@
+# Step 288. Billy, Jan 2: "Attack rule of sums" (Pusey's steps 446 to 454: ways add with their signs).
+# Three ways of one meaning; cases: the eight patterns of their signs (p plus, m minus). A way's own sign is a name (run 93): only
+#   comparisons of two ways are facts. c12, c13, c23: the two ways compared read alike. nine: the pair reading, comparing's answers
+#   (1 alike, -1 opposite) added over all nine ordered pairs, is 9 (else it is 1). It is the square of the signed sum (pairs_square),
+#   and each answer is the value of a pair that no act makes (pair_is_unmade). The comparisons settle it; one way's sign does not.
+# With one read, the number in a judgment is its value; with a list, the group of cases that read alike, numbered as they first come up.
+model ThreeWays {
+  case [wppp, wppm, wpmp, wpmm, wmpp, wmpm, wmmp, wmmm]
+}
+read c12 = [1, 1, 0, 0, 0, 0, 1, 1]
+read c13 = [1, 0, 1, 0, 0, 1, 0, 1]
+read c23 = [1, 0, 0, 1, 1, 0, 0, 1]
+read s1 = [0, 0, 0, 0, 1, 1, 1, 1]
+read nine = [1, 0, 0, 0, 0, 0, 0, 1]
+# the comparisons settle the pair reading
+prove force([c12, c13, c23], 0, nine, 1)
+prove force([c12, c13, c23], 1, nine, 0)
+prove force([c12, c13, c23], 2, nine, 0)
+prove force([c12, c13, c23], 3, nine, 0)
+# one way's sign, a name, does not
+prove force(s1, 0, nine, "free")
+prove force(s1, 1, nine, "free")

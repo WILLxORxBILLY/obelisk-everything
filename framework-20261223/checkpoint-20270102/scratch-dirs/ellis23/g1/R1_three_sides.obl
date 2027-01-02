@@ -1,0 +1,113 @@
+# R1. Three sides. Side i has xi and ji. The start: x1 - j1 - d - j2 - x2 in a row, and j3 at d. d is on all three sides.
+model Six {
+  port [x1, j1, d, j2, x2, j3]
+  compare = [[0, 1, 0, 0, 0, 0], [1, 0, 1, 0, 0, 0], [0, 1, 0, 1, 0, 1], [0, 0, 1, 0, 1, 0], [0, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0]]
+}
+n0 = other(j1, j1)
+read zero = n0
+# firing makes x3, and the three edges jjx, jxj, xjj
+m1 = produce(x1, j1)
+m2 = produce(m1, d)
+m3 = produce(m2, j2)
+m4 = produce(m3, x2)
+m5 = produce(m4, j3)
+m6 = produce(m5, d)
+m7 = produce(m6, j1)
+m8 = produce(m7, j2)
+m9 = produce(m8, d)
+m10 = produce(m9, j3)
+m11 = produce(x1, j1)
+m12 = produce(m11, d)
+m13 = produce(m12, j2)
+m14 = produce(m13, x2)
+m15 = produce(j1, d)
+m16 = produce(m15, j2)
+m17 = produce(m16, x2)
+m18 = produce(m17, j3)
+m19 = produce(m18, d)
+m20 = produce(m19, j2)
+m21 = produce(x1, j1)
+m22 = produce(m21, d)
+m23 = produce(m22, j2)
+m24 = produce(m23, j3)
+m25 = produce(m24, d)
+m26 = produce(m25, j1)
+# a record in which sides 1 and 2 share: d, x3 and jjx are silent to each other
+case kept = [d, m10, m14]
+read w_d_kept = compare(d, kept)
+read v_d_kept = [0, 0, 0]
+read g_d_kept = other(w_d_kept, v_d_kept)
+read z_d_kept = [0, 0, 0]
+prove force(z_d_kept, 0, g_d_kept, 0)
+read w_m10_kept = compare(m10, kept)
+read v_m10_kept = [0, 0, 0]
+read g_m10_kept = other(w_m10_kept, v_m10_kept)
+read z_m10_kept = [0, 0, 0]
+prove force(z_m10_kept, 0, g_m10_kept, 0)
+read w_m14_kept = compare(m14, kept)
+read v_m14_kept = [0, 0, 0]
+read g_m14_kept = other(w_m14_kept, v_m14_kept)
+read z_m14_kept = [0, 0, 0]
+prove force(z_m14_kept, 0, g_m14_kept, 0)
+# d with x3 taken off is xx on sides 1 and 2, and jjx with x3 taken off is jj. Neither is seen on side 3.
+xx = other(d, m10)
+jj = other(m14, m10)
+case third = [m10, j3]
+read w_xx_third = compare(xx, third)
+read v_xx_third = [0, 0]
+read g_xx_third = other(w_xx_third, v_xx_third)
+read z_xx_third = [0, 0]
+prove force(z_xx_third, 0, g_xx_third, 0)
+read w_jj_third = compare(jj, third)
+read v_jj_third = [0, 0]
+read g_jj_third = other(w_jj_third, v_jj_third)
+read z_jj_third = [0, 0]
+prove force(z_jj_third, 0, g_jj_third, 0)
+case first = [x1, j1]
+case second = [x2, j2]
+read w_xx_first = compare(xx, first)
+read v_xx_first = [0, 1]
+read g_xx_first = other(w_xx_first, v_xx_first)
+read z_xx_first = [0, 0]
+prove force(z_xx_first, 0, g_xx_first, 0)
+read w_xx_second = compare(xx, second)
+read v_xx_second = [0, 1]
+read g_xx_second = other(w_xx_second, v_xx_second)
+read z_xx_second = [0, 0]
+prove force(z_xx_second, 0, g_xx_second, 0)
+read w_jj_first = compare(jj, first)
+read v_jj_first = [1, 0]
+read g_jj_first = other(w_jj_first, v_jj_first)
+read z_jj_first = [0, 0]
+prove force(z_jj_first, 0, g_jj_first, 0)
+read w_jj_second = compare(jj, second)
+read v_jj_second = [1, 0]
+read g_jj_second = other(w_jj_second, v_jj_second)
+read z_jj_second = [0, 0]
+prove force(z_jj_second, 0, g_jj_second, 0)
+# a record in which all three share: d and the three edges are silent to each other, and the loop is the place
+case ghz = [d, m14, m20, m26]
+read w_d_ghz = compare(d, ghz)
+read v_d_ghz = [0, 0, 0, 0]
+read g_d_ghz = other(w_d_ghz, v_d_ghz)
+read z_d_ghz = [0, 0, 0, 0]
+prove force(z_d_ghz, 0, g_d_ghz, 0)
+read w_m14_ghz = compare(m14, ghz)
+read v_m14_ghz = [0, 0, 0, 0]
+read g_m14_ghz = other(w_m14_ghz, v_m14_ghz)
+read z_m14_ghz = [0, 0, 0, 0]
+prove force(z_m14_ghz, 0, g_m14_ghz, 0)
+read w_m20_ghz = compare(m20, ghz)
+read v_m20_ghz = [0, 0, 0, 0]
+read g_m20_ghz = other(w_m20_ghz, v_m20_ghz)
+read z_m20_ghz = [0, 0, 0, 0]
+prove force(z_m20_ghz, 0, g_m20_ghz, 0)
+read w_m26_ghz = compare(m26, ghz)
+read v_m26_ghz = [0, 0, 0, 0]
+read g_m26_ghz = other(w_m26_ghz, v_m26_ghz)
+read z_m26_ghz = [0, 0, 0, 0]
+prove force(z_m26_ghz, 0, g_m26_ghz, 0)
+loop = other(other(m14, m20), m26)
+h = other(loop, d)
+read rh = h
+prove force(zero, 0, rh, 0)

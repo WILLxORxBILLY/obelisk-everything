@@ -1,0 +1,17 @@
+model Bank {
+  case [c0, c1, c2, c3]
+}
+read x = [0, 0, 1, 1]
+read y = [0, 1, 0, 1]
+read xy = [0, 1, 1, 0]
+prove covers([x, y], xy)
+refute covers([x], xy)
+prove derive([x, y], xy)
+refute derive([x], xy)
+word wx = word("X")
+word wix = word("iX")
+word wi = word("I")
+word ixix = enact(wix, wix, wi)
+word xx = enact(wx, wx, wi)
+s1 = enact(ixix, "sign")
+s2 = enact(xx, "sign")

@@ -1,0 +1,33 @@
+# G1. The four directions of a place are the four meanings of one witness, done to the held translation.
+# neither = time (nothing is done). a, b, c = the three axes of space. A matched fact flips exactly when what is done is other to it.
+model Witness {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+q0 = other(a, a)
+c = other(a, b)
+case directions = [q0, a, b, c]
+read fa = compare(a, directions)
+read fb = compare(b, directions)
+read fc = compare(c, directions)
+read time = [1, 0, 0, 0]
+read all = [1, 1, 1, 1]
+# the third matched fact is the other two fused; time is where all three hold, and any two facts say it
+read s = other(fa, fb)
+refute covers([fa, fb], fc)
+prove covers([fa, fb], time)
+prove covers([fb, fc], time)
+prove covers([fa, fc], time)
+refute covers([fa], time)
+refute covers([fb], time)
+refute covers([fc], time)
+# time against space is a level under every turn. No axis is, and no other split is as coarse.
+prove reuse(directions, time, [turn(a), turn(b), turn(c)])
+prove compile(directions, time, [turn(a), turn(b), turn(c)], 2)
+refute reuse(directions, fa, [turn(a), turn(b), turn(c)])
+refute reuse(directions, fb, [turn(a), turn(b), turn(c)])
+refute reuse(directions, fc, [turn(a), turn(b), turn(c)])
+prove compile(directions, fa, [turn(a), turn(b), turn(c)], 4)
+# name one axis (only its own turn is left) and it becomes a level: time and that axis go together
+prove reuse(directions, fa, [turn(a)])
+prove force(fa, 0, time, "free")

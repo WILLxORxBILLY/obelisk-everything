@@ -1,0 +1,13 @@
+model Signs {
+  case [c0, c1]
+}
+word wx = word("X")
+word wz = word("Z")
+word wi = word("I")
+word xz = enact(wx, wz, wi)
+word zx = enact(wz, wx, wi)
+s_xz = enact(xz, "sign")
+s_zx = enact(zx, "sign")
+read signs = [s_xz, s_zx]
+read flat  = [0, 0]
+prove force(flat, 0, signs, "free")

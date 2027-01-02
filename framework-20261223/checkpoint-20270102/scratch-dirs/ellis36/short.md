@@ -1,0 +1,140 @@
+# The short list
+
+Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the repository was changed. First written as the nineteenth run. This is the twenty-seventh, which takes in runs 20 to 26. It replaces the earlier versions. Corrected the same day by the twenty-eighth and twenty-ninth runs (`REAL.md`, `ONE.md`): line 4, one row of section 4, and section 7. Corrected on Dec 29 by the thirtieth and thirty-first runs (`WEIGHT.md`, `COUNT.md`): what Bell's number needs, and line 3. And by the thirty-second to thirty-sixth runs (`BRANCH.md`, `STAND.md`, `SHAPE.md`, `RULER.md`, `GROWTH.md`): lines 1 and 3, the new line 5, and section 5.
+
+**[Lean]** = proved by the kernel. **[.obl]** = decided by `obelisk-lang`. **[Mine]** = my reading. Run numbers are in brackets.
+
+---
+
+## The answer
+
+**For what is made, two things are supplied: a start, and that a step has happened.** A start says which items there are, and which of them are other to each other. This is the list of step 63. It holds *given decisions 2, 3 and 4*. The register leaves those three questions open, and Billy closed them.
+
+**For what is measured, one more: a reading from outside.** It tells a finished thing from its opposite. No item in the world can do that, and no chain of items (26).
+
+**And the start must hang together.** Laboratories that never had a link cannot have the i that an experiment shows they share (28). In one net they can pass it on (29).
+
+**One start is enough for everything below.** Take an endless net of two or more dimensions. Round every place in it there is a whole cell [Lean: `Short.a_cell_round_every_place`], and the six items of that cell are also the start of the test on three sides [Lean: `the_cell_is_the_start_of_the_test`; .obl: L1].
+
+**One number can be tested, and it passes.** With answers fixed beforehand it is at most 2. Here it is 4. Three photons gave 2.77 ± 0.08. Quantum theory says the same, so it is no new prediction. (23)
+
+**No number of Ellis's universe follows.** What follows there is a set of shapes.
+
+---
+
+## 1. What is supplied
+
+| | For | Can it be taken off the list? |
+|---|---|---|
+| **1. The start** | Everything | No step tells what it should be. For the register every net can be one (18). Nature admits less: the net must branch, so that one item joins three sides. A plain row fails, also an endless one. The least that passes has six items, and is of one kind (32). Its number of dimensions is not forced, but it can be read off at every depth by counting things and links. Nature reads three, with any one ruler, if a ruler reads a ratio of links. That is a definition, and it is supplied (35). Smaller details fade from the distances (34) |
+| **2. A step has happened** | What is made | No comparison between items shows it (step 60). A reading that finds two opposite things of one meaning shows it (24) |
+| **3. A reading from outside, which counts** | What is measured | Not from inside: no function of comparisons tells a thing from its opposite (26). It carries three demands: it tells a thing from its opposite, a question on one side sends no message to a silent side (30), and it counts in full. The third is not forced: it is supplied (step 78), and nature asks for it (31). That a laboratory answer is such a reading is a claim about nature |
+| ~~4. One i for all~~ | What is measured, when sources are separate | **Taken off.** Laboratories in one net compare their i's from neighbour to neighbour, with one reading from outside for each link (29). Separate starts cannot (28) |
+| **5. Something that shortens matter, and not the space between** | That space grows for a ruler | Not from the law, and not from any start: a kept ruler never reads more than 1.5 times its first reading, plus one. Nature has about 1,091 times (36). This leans on what a ruler is (35) |
+
+**How far the reading counts.** By fours it sees the meaning and the sign (31). That is enough for the test on three sides. Bell's number on two sides needs the full count. The chain has that as a supplied thing (step 78), and nothing forces it but nature. The law itself does not count, by decision 4, so what is made does not depend on this (33). Two other premises have gone (30): that each reply has one weight, and which port is the opposite of which. The first follows if no message is sent, given a start with an uneven joint reply.
+
+## 2. Where the other items went
+
+| Item | What it is |
+|---|---|
+| How many charge planes, three among them. Joint items. The four places and six edges. Which net. That it has no end. How many dimensions | **The start.** So the *three* of the cell is in the start and is not derived |
+| The record that far sides share. "The first firing is disclosed" | **The start.** The item that joins three sides is supplied. A disclosure is a supply of new items (23, 24) |
+| "Every item is charged" | **A way of counting.** Firing never reads it. Count each start item as charged, and there is exactly one charge for all the rest [Lean, every net: `Short.one_charge`] |
+| The first port beyond the words, and all others | **Made.** Fire x with j, and the result with j again (21) |
+| That counts go by squares | **Forced,** once a port counts by its whole-number bracket. Any other rule would send a message to a far side (22, 30) |
+| The minus in the law of the cell | **Forced** in every record that three sides share (23) |
+| What is called a place, an edge, a loop, matter, curvature | **Names** |
+| Decisions 2, 3 and 4 | **Choices among readings that the register admits** |
+| Places told by their route | **A reading.** Nothing below needs it |
+| A step that carries. A turn that replaces. Only start items act. A limit on size | **Formulations.** Nothing below needs them, but for one line in section 3 |
+
+## 3. What follows
+
+**From any start**
+
+- What is not linked is never joined. What is linked is near in the end (16).
+- Links reach twice as far at each depth, and they carry no message (15).
+- The same step taken twice leads back, and no yes-or-no comparison shows that it happened. Only the record has a direction: it grows (14).
+- A reader that knows only N answers sees at most N steps, for ever (25).
+- In a formulation that replaces the target of a turn (step 83), an item can tell which of two makers was first (26).
+
+**Round every place, if the net has two or more dimensions**
+
+- A cell: four places, and an edge for each pair. **Each loop of three edges is the place opposite,** so each place is the sum of its three loops (12). With the order sign it is *minus* the place opposite (23).
+- Go through the walls, and there are 16 cells. They close up like a sphere, with the same loops everywhere (13).
+- A step takes the whole cell from the faces of the tetrahedron to its corners (14).
+- **The test on three sides,** from the same six items.
+
+**In the large, if the net has no end**
+
+- Every distance shrinks by the same factor, one half at each depth. A ruler that is kept shrinks too, sees nothing of it, and wears out in the end. A ruler made afresh sees it, and the two are alike inside (35). The number of dimensions stays (17).
+
+## 4. Beside measurement
+
+| | Fixed answers | Obelisk | Measured |
+|---|---|---|---|
+| Three sides, words alone (23) | at most 2 | **4** | 2.77 ± 0.08 |
+| Two sides, words alone (20) | at most 2 | at most 2 | 2.42 ± 0.20 and 2.82759 ± 0.00051 |
+| Two sides, with a comparison that counts (20, 21, 31) | at most 2 | up to √8 = 2.828 | the same two |
+| A square of nine words (20) | at most 4 | 6 | 5.46 ± 0.04 |
+| Two separate sources (28) | at most 6 | no agreement on i: at most 7.66. **With agreement: up to 8.49** | 8.09 ± 0.01 |
+
+- Two sides with words alone do not reach what is measured. So the claim that every yes-or-no measurement is a word is false. With yes-or-no comparisons alone, the register cannot go beyond words (31). So those are not enough to describe nature.
+- The experiments on three sides and the most exact one on two sides assume that the particles that were caught are a fair sample.
+- Every number in the Obelisk column is known from quantum theory. **I have found no number where the two differ,** for laboratories with a common past. For laboratories that never had a link they do differ: 7.66 against 8.49 (29). Nobody can test that today.
+
+## 5. Beside Ellis
+
+| | |
+|---|---|
+| **The same shape** | Time as growth, where the later holds the earlier. A law with three loops at each place, as the energy density has three curvatures (this is the weakest of the likenesses). A closed space with everything spread evenly. One factor for all distances, but only on paper: no ruler sees it grow (35). No direction of time at a higher level, if the law below can be undone (1) |
+| **Not given** | Three dimensions (they are put in with the start). Any length or duration. How fast the factor changes. Matter that differs from place to place. A fixed speed of light. Which of two answers a measurement gives |
+| **Against him** | His future is open. Here the start decides what is made. His space expands. Here distances in links shrink, and no ruler that is kept, or made again in the same way, sees them grow (35), in any start (36). Rulers that are alike can differ by their age, and nature's do not. For him a small region has shaped us. Here everything that is linked takes part. For him an apparatus comes from putting linear parts together in a non-linear way. Here that is not enough (26) |
+
+The same shape is not the same thing. Each match is between a pattern of comparisons and a pattern in an equation, and the names on the Obelisk side are mine.
+
+## 6. What I had to take back on the way
+
+- That the law comes and goes by itself in time (7).
+- That the least net unrolls into endless space of three directions (8, 9).
+- That a step must carry (10).
+- That exactly three planes are forced: only "at least three" is, and under conditions (12).
+- That the cell is a free limit on size, and that a lasting space needs a limit (15, 16, 17).
+- That no number here can be tested (19).
+- That one line beyond the words must be supplied (20).
+- That the first thing ever made joins the three sides (23).
+- That without the sign no lasting reading shows a step (24).
+- That the sign is not supplied (25).
+- That the common factor of all distances is like the scale factor of the universe in more than form (17, taken back in 35).
+
+## 7. The next reduction
+
+The twenty-seventh run asked for a number that Obelisk could get wrong. There is one: the score with two separate sources. Without agreement on i it is at most 7.66, and 8.09 was measured. So the i's of laboratories agree. In one net they can pass the agreement on, and nothing is supplied for it (29).
+
+Such an i does not slip in the bare register, since a firing adds an item and changes none (step 83).
+
+**The question to force now is: does a signal that crosses the net arrive stretched?** What is measured of the growth of space is light, and not a ruler (36).
+
+## 8. How it was checked
+
+- New in this run: `List.lean` (core), 2 theorems, no gaps. `L1_test_in_the_net.obl`, 5 judgments, all satisfied. A planted false judgment was rejected. It ran on the stand-in core.
+- From the nineteenth run: `Short.lean`, 4 theorems, and `O1_one_start.obl`, 15 judgments.
+- All other results stand in their own reports, with their own checks. I did not run them again here. What the framework session reran is written at the head of each saved report.
+- That the lists shrink in this way is my sorting.
+- The papers for the score are named in `REAL.md`.
+
+| Run | Report | Run | Report |
+|---|---|---|---|
+| 20 | `TEST.md` | 24 | `DISCLOSED.md` |
+| 21 | `PORT.md` | 25 | `READ.md` |
+| 22 | `SQUARE.md` | 26 | `READER.md` |
+| 23 | `JOINT.md` | 28 | `REAL.md` |
+| | | 29 | `ONE.md` |
+| | | 30 | `WEIGHT.md` |
+| | | 31 | `COUNT.md` |
+| | | 32 | `BRANCH.md` |
+| | | 33 | `STAND.md` |
+| | | 34 | `SHAPE.md` |
+| | | 35 | `RULER.md` |
+| | | 36 | `GROWTH.md` |

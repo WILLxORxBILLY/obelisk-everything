@@ -1,0 +1,21 @@
+# Real codes of length 48 with the pattern d4^4 d8^2 d10 against d6^4 e7^2.  Agent-written, 2026-12-28.  Eight words only.
+# first_pair: the first two codes built.  pair814: two codes built with the same number (814) of weight-8 words.
+# INPUT, from check48.py, many48.py and pair48.py: tie = the same in both codes (for three signed words: equal signed counts).
+model Pair48 { case [first_pair_one_word, pair814_one_word, pair814_two_weight4, pair814_three_signed_weight4, pair814_two_weight8] }
+read one = [1,1,1,1,1]
+read p814 = [0,1,1,1,1]
+read two = [0,0,1,1,1]
+read three = [0,0,0,1,0]
+read w8 = [1,1,0,0,1]
+read tie = [0,1,1,1,0]
+# the first pair differs already in its number of weight-8 words
+refute force(change(other(one,p814),other(one,two)),1,tie,0)
+# the second pair: equal for one word, equal for two weight-4 words, hidden for three signed weight-4 words
+prove force(change(p814,other(one,w8)),1,tie,1)
+prove force(change(p814,other(one,two)),1,tie,1)
+# three signed weight-4 words: hidden
+prove force(change(p814,three),1,tie,1)
+# but two words of weight 8 differ
+prove force(change(p814,change(two,w8)),1,tie,0)
+refute covers([p814,two], tie)
+prove covers([p814,two,w8], tie)

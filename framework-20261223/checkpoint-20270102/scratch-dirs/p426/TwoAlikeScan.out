@@ -1,0 +1,20 @@
+1 alike : each once, in every order (1, 1) as proved True word  ; up to depth 1 to 5, again allowed [(1, 1), (0, 1), (0, 0), (1, 0), (1, 1)] as proved True , words 5
+2 alike : each once, in every order (-1, 2) as proved True no word  ; up to depth 1 to 5, again allowed [(1, 2), (-3, 2), (-3, -6), (13, -6), (13, 26)] as proved True , words 0
+3 alike : each once, in every order (-5, -3) as proved True no word  ; up to depth 1 to 5, again allowed [(1, 3), (-8, 3), (-8, -24), (73, -24), (73, 219)] as proved True , words 0
+4 alike : each once, in every order (13, -20) as proved True no word  ; up to depth 1 to 5, again allowed [(1, 4), (-15, 4), (-15, -60), (241, -60), (241, 964)] as proved True , words 0
+5 alike : each once, in every order (101, 65) as proved True no word  ; up to depth 1 to 5, again allowed [(1, 5), (-24, 5), (-24, -120), (601, -120), (601, 3005)] as proved True , words 0
+start x, z, xz : (1, 1, 0)  ; after each round, all counted and plus less minus [((1, 1, 2), (1, 1, 0)), ((5, 5, 2), (1, 1, 0)), ((21, 21, 50), (1, 1, 0))]
+start x, z, xz : (1, 0, 1)  ; after each round, all counted and plus less minus [((1, 2, 1), (1, 0, 1)), ((5, 2, 5), (1, 0, 1)), ((21, 50, 21), (1, 0, 1))]
+start x, z, xz : (1, 0, 2)  ; after each round, all counted and plus less minus [((1, 4, 2), (1, 0, 2)), ((17, 4, 10), (1, 0, 2)), ((81, 340, 138), (1, 0, 2))]
+start x, z, xz : (2, 0, 3)  ; after each round, all counted and plus less minus [((2, 12, 3), (2, 0, 3)), ((74, 12, 51), (2, 0, 3)), ((1226, 7548, 1779), (2, 0, 3))]
+an asking at the port (1, m) is a round with m alike, the asking of a word, and a round back, for m from -5 to 5 : True
+m = 1 : S = 2 = 2.0
+m = 2 : S = 14/5 = 2.8
+m = 3 : S = 14/5 = 2.8
+m = 4 : S = 46/17 = 2.7059
+m = 5 : S = 34/13 = 2.6154
+m = 6 : S = 94/37 = 2.5405
+one act at a time, up to two acts : most S 2
+two in one round, not alike : most S 2 , pairs 4 ['IJ XJ', 'IJ ZJ', 'XJ JX', 'ZJ JX']
+two in one round, not alike : most S 8/3 , pairs 10 ['IJ JI', 'IJ JX', 'IJ JZ', 'XJ ZJ', 'XJ JI', 'XJ JZ', 'ZJ JI', 'ZJ JZ', 'JI JX', 'JX JZ']
+two in one round, alike up to what is held : most S 14/5 , pairs 1 ['JI JZ']

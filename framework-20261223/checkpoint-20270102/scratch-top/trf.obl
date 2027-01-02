@@ -1,0 +1,17 @@
+# Toward the t rule (16 divides t in codes with blocks d4^4 d8^2 d10).  Agent-written, 2026-12-29.  Eight words only.
+# A case is one step tried (orbits16.py, perword.py, npq.py, npall.py).
+# INPUT: argued = holds for every code by a written argument.  observed = holds on all codes checked.  gives16 = the step alone gives 16 | t.  split = it holds in the first pattern and fails in the second.
+model Trule { case [identity_for_t, swaps_are_symmetries, orbits_reach_16, per_word_mod16, np_1_mod_4] }
+read one = [1,1,1,1,1]
+read argued = [1,1,0,0,0]
+read observed = [1,1,0,0,1]
+read gives16 = [0,0,0,0,0]
+read split = [0,0,0,0,1]
+# no step proves the rule yet
+refute force(one,1,gives16,0)
+# what is argued is also observed
+prove force(argued,1,observed,1)
+# the only step that splits the patterns is observed, not argued
+prove force(split,1,argued,0)
+prove force(split,1,observed,1)
+refute covers([argued], observed)

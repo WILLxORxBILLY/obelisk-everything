@@ -1,0 +1,126 @@
+# The short list
+
+Agent-written, Dec 28, 2026. By the Obelisk algorithm. No Python. Nothing in the repository was changed. First written as the nineteenth run. This is the twenty-seventh, which takes in runs 20 to 26. It replaces the earlier versions.
+
+**[Lean]** = proved by the kernel. **[.obl]** = decided by `obelisk-lang`. **[Mine]** = my reading. Run numbers are in brackets.
+
+---
+
+## The answer
+
+**For what is made, two things are supplied: a start, and that a step has happened.** A start says which items there are, and which of them are other to each other. This is the list of step 63. It holds *given decisions 2, 3 and 4*. The register leaves those three questions open, and Billy closed them.
+
+**For what is measured, one more: a reading from outside.** It tells a finished thing from its opposite. No item in the world can do that, and no chain of items. (26)
+
+**One start is enough for everything below.** Take an endless net of two or more dimensions. Round every place in it there is a whole cell [Lean: `Short.a_cell_round_every_place`], and the six items of that cell are also the start of the test on three sides [Lean: `the_cell_is_the_start_of_the_test`; .obl: L1].
+
+**One number can be tested, and it passes.** With answers fixed beforehand it is at most 2. Here it is 4. Three photons gave 2.77 ± 0.08. Quantum theory says the same, so it is no new prediction. (23)
+
+**No number of Ellis's universe follows.** What follows there is a set of shapes.
+
+---
+
+## 1. What is supplied
+
+| | For | Can it be taken off the list? |
+|---|---|---|
+| **1. The start** | Everything | No step tells what it should be. Every net can be one (18) |
+| **2. A step has happened** | What is made | No comparison between items shows it (step 60). A reading that finds two opposite things of one meaning shows it (24) |
+| **3. A reading from outside** | What is measured | Not from inside: no function of comparisons tells a thing from its opposite (26). That a laboratory answer is such a reading is a claim about nature |
+
+Bell's number on two sides needs more of the third line. The reading must also count what a thing was made from (21), each reply must have one weight, and it must be given which port is the opposite of which (22).
+
+## 2. Where the other items went
+
+| Item | What it is |
+|---|---|
+| How many charge planes, three among them. Joint items. The four places and six edges. Which net. That it has no end. How many dimensions | **The start.** So the *three* of the cell is in the start and is not derived |
+| The record that far sides share. "The first firing is disclosed" | **The start.** The item that joins three sides is supplied. A disclosure is a supply of new items (23, 24) |
+| "Every item is charged" | **A way of counting.** Firing never reads it. Count each start item as charged, and there is exactly one charge for all the rest [Lean, every net: `Short.one_charge`] |
+| The first port beyond the words, and all others | **Made.** Fire x with j, and the result with j again (21) |
+| That counts go by squares | **Forced,** once a port counts by its whole-number bracket and each reply has one weight (22) |
+| The minus in the law of the cell | **Forced** in every record that three sides share (23) |
+| What is called a place, an edge, a loop, matter, curvature | **Names** |
+| Decisions 2, 3 and 4 | **Choices among readings that the register admits** |
+| Places told by their route | **A reading.** Nothing below needs it |
+| A step that carries. A turn that replaces. Only start items act. A limit on size | **Formulations.** Nothing below needs them, but for one line in section 3 |
+
+## 3. What follows
+
+**From any start**
+
+- What is not linked is never joined. What is linked is near in the end (16).
+- Links reach twice as far at each depth, and they carry no message (15).
+- The same step taken twice leads back, and no comparison shows that it happened. Only the record has a direction: it grows (14).
+- A reader that knows only N answers sees at most N steps, for ever (25).
+- If turns replace their target, an item can tell which of two makers was first (26).
+
+**Round every place, if the net has two or more dimensions**
+
+- A cell: four places, and an edge for each pair. **Each loop of three edges is the place opposite,** so each place is the sum of its three loops (12). With the order sign it is *minus* the place opposite (23).
+- Go through the walls, and there are 16 cells. They close up like a sphere, with the same loops everywhere (13).
+- A step takes the whole cell from the faces of the tetrahedron to its corners (14).
+- **The test on three sides,** from the same six items.
+
+**In the large, if the net has no end**
+
+- Every distance shrinks by the same factor, one half at each depth. The number of dimensions stays (17).
+
+## 4. Beside measurement
+
+| | Fixed answers | Obelisk | Measured |
+|---|---|---|---|
+| Three sides, words alone (23) | at most 2 | **4** | 2.77 ± 0.08 |
+| Two sides, words alone (20) | at most 2 | at most 2 | 2.42 ± 0.20 and 2.82759 ± 0.00051 |
+| Two sides, with counts (20, 21) | at most 2 | up to √8 = 2.828 | the same two |
+| A square of nine words (20) | at most 4 | 6 | 5.46 ± 0.04 |
+
+- Two sides with words alone do not reach what is measured. So the claim that every yes-or-no measurement is a word is false.
+- The experiments on three sides and the most exact one on two sides assume that the particles that were caught are a fair sample.
+- Every number in the Obelisk column is known from quantum theory. **I have found no number where the two differ.**
+
+## 5. Beside Ellis
+
+| | |
+|---|---|
+| **The same shape** | Time as growth, where the later holds the earlier. A law with three loops at each place, as the energy density has three curvatures (this is the weakest of the likenesses). A closed space with everything spread evenly. One factor for all distances. No direction of time at a higher level, if the law below can be undone (1) |
+| **Not given** | Three dimensions (they are put in with the start). Any length or duration. How fast the factor changes. Matter that differs from place to place. A fixed speed of light. Which of two answers a measurement gives |
+| **Against him** | His future is open. Here the start decides what is made. His space expands. Here distances in links shrink. For him a small region has shaped us. Here everything that is linked takes part. For him an apparatus comes from putting linear parts together in a non-linear way. Here that is not enough (26) |
+
+The same shape is not the same thing. Each match is between a pattern of comparisons and a pattern in an equation, and the names on the Obelisk side are mine.
+
+## 6. What I had to take back on the way
+
+- That the law comes and goes by itself in time (7).
+- That the least net unrolls into endless space of three directions (8, 9).
+- That a step must carry (10).
+- That exactly three planes are forced: only "at least three" is, and under conditions (12).
+- That the cell is a free limit on size, and that a lasting space needs a limit (15, 16, 17).
+- That no number here can be tested (19).
+- That one line beyond the words must be supplied (20).
+- That the first thing ever made joins the three sides (23).
+- That without the sign no lasting reading shows a step (24).
+- That the sign is not supplied (25).
+
+## 7. The next reduction
+
+A theory that always agrees with quantum theory says nothing new about nature. So the question to force is: **is there a number where the two differ?**
+
+There is one good place to look. The ports of this register are pairs of whole numbers, so they are real. Quantum theory uses complex numbers. In 2021 Renou and others found a test that tells the two apart. It has two sources that are independent of each other. Real quantum theory gives at most 7.66 there, and the usual one gives 6√2 = 8.49. That holds when two systems are joined in the usual way. A measurement in 2022 passed 7.66 by 43 standard deviations.
+
+**So does Obelisk give more than 7.66?** Steps 28 and 62 find an i in the frame, as a kept item. But two independent starts share no item. If each has only its own i, or none, Obelisk may fall on the wrong side. That would be the first test that it can lose.
+
+## 8. How it was checked
+
+- New in this run: `List.lean` (core), 2 theorems, no gaps. `L1_test_in_the_net.obl`, 5 judgments, all satisfied. A planted false judgment was rejected. It ran on the stand-in core.
+- From the nineteenth run: `Short.lean`, 4 theorems, and `O1_one_start.obl`, 15 judgments.
+- All other results stand in their own reports, with their own checks. I did not run them again here. What the framework session reran is written at the head of each saved report.
+- That the lists shrink in this way is my sorting.
+- Section 7: the first paper was read (arXiv:2101.10873v2, main text). Of the second (Chen and others, Physical Review Letters 128, 040403) only the abstract was read.
+
+| Run | Report | Run | Report |
+|---|---|---|---|
+| 20 | `TEST.md` | 24 | `DISCLOSED.md` |
+| 21 | `PORT.md` | 25 | `READ.md` |
+| 22 | `SQUARE.md` | 26 | `READER.md` |
+| 23 | `JOINT.md` | | |

@@ -1,0 +1,13 @@
+# S2. x and y, and one reader for each of the four ways to answer them. None tells [x, y] from [y, x].
+model Four {
+  port [x, y, r00, r01, r10, r11]
+  compare = [[0, 1, 0, 0, 1, 1], [1, 0, 0, 1, 0, 1], [0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0], [1, 1, 0, 0, 0, 0]]
+}
+p = produce(x, y)
+p2 = produce(y, x)
+case all = [x, y, r00, r01, r10, r11]
+read a = compare(p, all)
+read b = compare(p2, all)
+read d = other(a, b)
+read none = [0, 0, 0, 0, 0, 0]
+refute force(none, 0, d, 0)

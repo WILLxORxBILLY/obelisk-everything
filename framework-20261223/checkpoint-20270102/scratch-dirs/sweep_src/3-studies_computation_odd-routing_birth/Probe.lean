@@ -1,0 +1,34 @@
+import Obelisk
+import Move
+#print axioms Obelisk.recovery_iff_constant_on_fibres
+#print axioms Birth.projected
+#print axioms Birth.back
+#print axioms Birth.shapes
+#print axioms Birth.oneVacancy
+#print axioms Birth.returnSite
+#print axioms Birth.silent
+#print axioms Birth.formed
+#print axioms Birth.one
+#print axioms Birth.onCase
+#print axioms Birth.oneOf
+#print axioms Birth.select
+#print axioms Birth.transfer
+#print axioms Birth.oppositeBlock
+#print axioms Birth.undoAll
+#print axioms Birth.repaid
+#print axioms Birth.rivalTransfer
+#print axioms Birth.anyWire
+#print axioms Birth.handle
+#print axioms Birth.rankCheck
+#print axioms Birth.rank
+#print axioms Birth.obstruction
+#print axioms Birth.threeClosed
+#print axioms Birth.birthTest
+#print axioms Birth.absent
+#print axioms Birth.sameEnd
+#print axioms Birth.provenance
+#print axioms Birth.binary
+#print axioms Birth.transport
+#print axioms Birth.swapLive
+#print axioms Birth.moves
+#print axioms Birth.ongoing

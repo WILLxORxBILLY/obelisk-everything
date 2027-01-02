@@ -1,0 +1,9 @@
+local law, largest error 1.4e-17 | a step may be of any length: P at 1, 2, 5, 10 along an axis: [0.037, 0.0036, 0.00018, 2.2e-05]
+2 dimensions, exactly n steps, lines whose ends meet let through | at ((12, 0), (20, 0), (12, 16)) : [(10, [0.639, 0.609, 0.6]), (20, [0.606, 0.61, 0.604]), (40, [0.572, 0.591, 0.589])] | far away it should be 0.584
+2 dimensions, exactly n steps, lines whose ends meet stopped | at ((12, 0), (20, 0), (12, 16)) : [(10, [0.52, 0.499, 0.491]), (20, [0.462, 0.477, 0.471]), (40, [0.415, 0.441, 0.44])] 
+   n steps or more, ring of 512 , x rho^1: [(10, [0.563, 0.548, 0.548]), (20, [0.553, 0.544, 0.544])] | far away it should be 0.584
+   n steps or more, ring of 2048 , x rho^1: [(10, [0.581, 0.577, 0.576]), (20, [0.575, 0.575, 0.575])] | far away it should be 0.584
+3 dimensions, exactly n steps, lines whose ends meet let through | at ((8, 0, 0), (6, 4, 4), (4, 4, 7)) : [(12, [1.594, 1.496, 1.462]), (16, [1.473, 1.43, 1.423]), (20, [1.393, 1.374, 1.382])] | far away it should be 1.379
+3 dimensions, exactly n steps, lines whose ends meet stopped | at ((8, 0, 0), (6, 4, 4), (4, 4, 7)) : [(12, [1.41, 1.32, 1.289]), (16, [1.284, 1.245, 1.24]), (20, [1.204, 1.187, 1.195])] 
+   n steps or more, ring of 96 , x rho^2: [(12, [0.673, 0.669, 0.669]), (16, [0.658, 0.656, 0.658])] | far away it should be 0.690
+   n steps or more, ring of 192 , x rho^2: [(12, [0.685, 0.682, 0.684]), (16, [0.673, 0.672, 0.676])] | far away it should be 0.690

@@ -1,0 +1,24 @@
+# Step 142. All 24 cases of [u, v] on one pair: p1 p2 and r1 r2 are the meanings of u and of v (x is 1 0, y is 0 1, x + y is 1 1), a and b their signs, made the sign of [u, v],
+# made_swapped that of [v, u]. A chance can favour the sign of what is made only if what it reads tells that sign.
+model Firing {
+  case [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15, c16, c17, c18, c19, c20, c21, c22, c23]
+}
+read zero = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read p1 = [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read p2 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read r1 = [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0]
+read r2 = [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read a = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read b = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read made = [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1]
+read made_swapped = [1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0]
+flip = other(made, made_swapped)
+# the two orders always make opposite signs
+refute force(zero, 0, flip, 1)
+# the two meanings do not tell the sign of what is made; nor do the signs of the makers; nor the meanings and one sign
+refute covers([p1, p2, r1, r2], made)
+refute covers([a, b], made)
+refute covers([p1, p2, r1, r2, a], made)
+refute covers([p1, p2, r1, r2, b], made)
+# all of them together do
+prove covers([p1, p2, r1, r2, a, b], made)

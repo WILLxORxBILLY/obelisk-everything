@@ -1,0 +1,20 @@
+EllisLaw.lean:32:0: warning: automatically included section variable(s) unused in theorem 'Law.all_silent':
+  [Fintype P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype P] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+EllisLaw.lean:38:0: warning: automatically included section variable(s) unused in theorem 'Law.kept_by_itself':
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+EllisLaw.lean:52:0: warning: automatically included section variable(s) unused in theorem 'Law.same_vanishing_sums':
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Law.charge_counts_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Law.kept_by_itself' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Law.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Law.same_vanishing_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Law.density_is_three_planes' depends on axioms: [propext, Classical.choice, Quot.sound]

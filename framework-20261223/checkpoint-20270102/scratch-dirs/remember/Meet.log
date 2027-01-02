@@ -1,0 +1,28 @@
+Meet.lean:23:24: warning: `List.countP_pos` has been deprecated: use `List.countP_pos_iff` instead
+Meet.lean:104:23: warning: `List.countP_pos` has been deprecated: use `List.countP_pos_iff` instead
+Meet.lean:109:0: warning: automatically included section variable(s) unused in theorem 'Meet.least':
+  [Inhabited V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Inhabited V] [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Meet.lean:125:0: warning: automatically included section variable(s) unused in theorem 'Meet.missing_le':
+  [Inhabited V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Inhabited V] [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Meet.lean:136:0: warning: automatically included section variable(s) unused in theorem 'Meet.le_most':
+  [Inhabited V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Inhabited V] [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Meet.lean:147:0: warning: automatically included section variable(s) unused in theorem 'Meet.closed':
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Meet.they_can_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Meet.every_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Meet.raise' depends on axioms: [propext, Classical.choice, Quot.sound]

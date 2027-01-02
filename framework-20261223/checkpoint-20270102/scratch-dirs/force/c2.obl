@@ -1,0 +1,22 @@
+# Step 83. A turn makes a new item; its target stays. The language has no word that removes an item,
+# and a name cannot be bound twice ("a = turn(b, a)" is refused: redefinition of 'a').
+model Pair {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+n0 = other(a, a)
+read zero = n0
+t = turn(b, a)
+# a and its turn are both present, and their sum is the actor b (the step's trace means a + b)
+s = other(a, t)
+d = other(s, b)
+read rd = d
+prove force(zero, 0, rd, 0)
+# the turn is not its target
+read re = s
+refute force(zero, 0, re, 0)
+# the turn means the same as what the firing produces
+p = produce(a, b)
+q = other(t, p)
+read rq = q
+refute force(zero, 0, rq, 0)

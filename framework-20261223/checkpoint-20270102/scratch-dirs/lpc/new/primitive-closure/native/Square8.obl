@@ -1,0 +1,47 @@
+# The square of Origin 59 and 62 on rank 8, from the real table (source/Actual8.obl). left = 7, aux = 3; the actors are 32 and 64. Targets 7, 39, 103, 71, 7.
+model Square {
+  port [left, aux, blind, e0, e1, e2, e3, e4, e5, e6, e7, u0, u1, u2, u3, u4, u5, u6, u7, v1, v2, v4, v8, v16, v32, v64, v128]
+  compare = [[0,1,0,0,1,1,0,1,1,1,0,0,1,1,0,1,1,1,0,0,1,1,0,1,1,1,0],[1,0,1,1,1,1,1,1,1,0,0,1,1,1,1,1,1,0,0,1,1,1,1,1,1,0,0],[0,1,0,0,1,1,0,1,0,0,0,0,1,1,0,1,0,0,0,0,1,1,0,1,0,0,0],[0,1,0,0,1,1,0,1,0,0,0,0,1,1,0,1,0,0,0,0,1,1,0,1,0,0,0],[1,1,1,1,0,0,1,0,1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0,1,0,0],[1,1,1,1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0],[0,1,0,0,1,1,0,0,0,0,1,0,1,1,0,0,0,0,1,0,1,1,0,0,0,0,1],[1,1,1,1,0,0,0,0,1,1,0,0,1,1,1,0,1,1,0,1,0,0,0,0,1,1,0],[1,1,0,0,1,0,0,1,0,0,1,1,0,1,1,1,0,0,1,0,1,0,0,1,0,0,1],[1,0,0,0,0,1,0,1,0,0,1,1,1,0,1,1,0,0,1,0,0,1,0,1,0,0,1],[0,0,0,0,0,0,1,0,1,1,0,1,1,1,0,0,1,1,0,0,0,0,1,0,1,1,0],[0,1,0,0,1,1,0,0,1,1,1,0,1,1,0,0,1,1,1,0,1,1,0,0,1,1,1],[1,1,1,1,0,0,1,1,0,1,1,1,0,0,1,1,0,1,1,1,0,0,1,1,0,1,1],[1,1,1,1,0,0,1,1,1,0,1,1,0,0,1,1,1,0,1,1,0,0,1,1,1,0,1],[0,1,0,0,1,1,0,1,1,1,0,0,1,1,0,1,1,1,0,0,1,1,0,1,1,1,0],[1,1,1,1,0,0,0,0,1,1,0,0,1,1,1,0,1,1,0,1,0,0,0,0,1,1,0],[1,1,0,0,1,0,0,1,0,0,1,1,0,1,1,1,0,0,1,0,1,0,0,1,0,0,1],[1,0,0,0,0,1,0,1,0,0,1,1,1,0,1,1,0,0,1,0,0,1,0,1,0,0,1],[0,0,0,0,0,0,1,0,1,1,0,1,1,1,0,0,1,1,0,0,0,0,1,0,1,1,0],[0,1,0,0,1,1,0,1,0,0,0,0,1,1,0,1,0,0,0,0,1,1,0,1,0,0,0],[1,1,1,1,0,0,1,0,1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0,1,0,0],[1,1,1,1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0],[0,1,0,0,1,1,0,0,0,0,1,0,1,1,0,0,0,0,1,0,1,1,0,0,0,0,1],[1,1,1,1,0,0,0,0,1,1,0,0,1,1,1,0,1,1,0,1,0,0,0,0,1,1,0],[1,1,0,0,1,0,0,1,0,0,1,1,0,1,1,1,0,0,1,0,1,0,0,1,0,0,1],[1,0,0,0,0,1,0,1,0,0,1,1,1,0,1,1,0,0,1,0,0,1,0,1,0,0,1],[0,0,0,0,0,0,1,0,1,1,0,1,1,1,0,0,1,1,0,0,0,0,1,0,1,1,0]]
+}
+read nothing = [bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0)]
+read at_3 = [bit(0), bit(1), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0)]
+# the one order and the other
+ka = turn(v32, left)
+end_a = turn(v64, ka)
+kb = turn(v64, left)
+end_b = turn(v32, kb)
+gap = other(end_a, end_b)
+read ends_differ = gap
+prove force([nothing], 0, ends_differ, 0)
+# the two actors are silent to each other. So both orders can be done, and the native words have no minus between them (Audit47.two_orders_no_minus)
+still = other(turn(v32, v64), v64)
+read actors_silent = still
+prove force([nothing], 0, actors_silent, 0)
+# each act moves what it acts on
+m1 = other(ka, left)
+m2 = other(kb, left)
+read moved1 = m1
+read moved2 = m2
+prove force([nothing], 0, moved1, "free")
+prove force([nothing], 0, moved2, "free")
+# what the handoff holds, the displaced value, is not the same after the two orders
+gap2 = other(ka, kb)
+read held_differ = gap2
+prove force([nothing], 0, held_differ, "free")
+# the gate: does 3 tell the two actors apart? and how does 3 read the displaced value after each order?
+both = other(v32, v64)
+read gate = both
+read held1 = ka
+read held2 = kb
+prove force([at_3], 1, gate, 1)
+prove force([at_3], 1, held1, 0)
+prove force([at_3], 1, held2, 1)
+# a whole lap: both held values are back, as if nothing had been done
+l1 = turn(v64, turn(v32, turn(v64, turn(v32, left))))
+l2 = turn(v32, turn(v64, turn(v32, turn(v64, ka))))
+b1 = other(l1, left)
+b2 = other(l2, ka)
+read lap_left = b1
+read lap_live = b2
+prove force([nothing], 0, lap_left, 0)
+prove force([nothing], 0, lap_live, 0)

@@ -1,0 +1,19 @@
+# The t rule by orbit buckets, codes with blocks d4^4 d8^2 d10.  Agent-written, 2026-12-30.  Eight words only.
+# A case is the part of t from pairs in swap orbits of one size (buckets.py, bucket1.py).
+# INPUT: small = orbit size below 16.  proved = a multiple of 16 for every code (argument or finite check).  observed = a multiple of 16 in all 1,323 codes checked.  f1 = the bucket of orbit size 1.
+model Bucket { case [orbits_16_up, bucket_f1, bucket_f2, bucket_f4, bucket_f8] }
+read one = [1,1,1,1,1]
+read small = [0,1,1,1,1]
+read proved = [1,1,0,0,0]
+read observed = [1,1,1,1,1]
+read f1 = [0,1,0,0,0]
+# every part is a multiple of 16 on the codes
+refute force(one,1,observed,1)
+# orbits of 16 or more are proved by the orbit argument
+prove force(other(one,small),1,proved,1)
+# among the small orbits only f = 1 is proved
+refute covers([small], proved)
+refute force(small,1,proved,1)
+refute force(small,1,proved,0)
+prove force(f1,1,proved,1)
+prove force(change(small,other(one,f1)),1,proved,0)

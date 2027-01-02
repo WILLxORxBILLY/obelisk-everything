@@ -1,0 +1,12 @@
+steps looked at: 2156 ; each adds to one side only
+a line                           [(2, 0), (0, 4), (2, 0), (4, 0), (0, 2), (0, 6)] gaps (8, 12) | time of step 186 from end to end: 19.5959, added up step by step: 0.0 | steps 6 , changes of side 3 | a clock that shows the width 20 , or its root 10.692
+the same, seen by one who moves  [(4, 0), (0, 2), (4, 0), (8, 0), (0, 1), (0, 3)] gaps (16, 6) | time of step 186 from end to end: 19.5959, added up step by step: 0.0 | steps 6 , changes of side 3 | a clock that shows the width 22 , or its root 10.975
+a clock that counts only turns from left to right: its most is 2 sqrt(IJ), for all I, J up to 5: True | one that counts both turns alike, its most for (1,1), (2,2), (3,3): ['2.00', '6.00', '10.00'] against 2, 4, 6
+the answer is put in (the Maldacena session): with the lesser of the two at each turn from left to right, the most shown is just that of (I, J)
+the answer is put in (the Maldacena session): with a x b at each turn from left to right, the most shown is just that of (I, J)
+the answer is put in (the Maldacena session): with a b/(a + b) at each turn from left to right, the most shown is just that of (I, J)
+gaps (100, 100) : mean changes of side, all lines of single links alike 100.00 = 2IJ/(I+J) = 100.00; weight 1/10 for each change 0.093 x 2 sqrt(IJ)
+gaps (160, 40) : mean changes of side, all lines of single links alike 64.00 = 2IJ/(I+J) = 64.00; weight 1/10 for each change 0.091 x 2 sqrt(IJ)
+gaps (180, 20) : mean changes of side, all lines of single links alike 36.00 = 2IJ/(I+J) = 36.00; weight 1/10 for each change 0.089 x 2 sqrt(IJ)
+gaps (192, 8) : mean changes of side, all lines of single links alike 15.36 = 2IJ/(I+J) = 15.36; weight 1/10 for each change 0.083 x 2 sqrt(IJ)
+sum over lines from left to right end, a factor 1/100 for each change, for I x J = 3600: ['1.378', '1.377', '1.375', '1.368', '1.354']

@@ -1,0 +1,4 @@
+# Turns LEAST.md (274abd6d) into the next one: perl -0pi fix_least_2.pl LEAST.md
+s{The register has no ruler that decides between the two\.}{~~The register has no ruler that decides between the two.~~ (Dec 29, `RULER.md`: it has two kinds of ruler. A kept one sees no change, and a fresh one sees the distances shrink. None sees them grow.)};
+s{This is the first of these runs that has something like a scale factor, which is the heart of Ellis's subject\. It is a likeness of form\. \[Mine\]}{This is the first of these runs that has something like a scale factor, which is the heart of Ellis's subject. It is a likeness of form. [Mine] (Dec 29, `RULER.md`: and no more than that. No measurement in the net shows a growing factor.)};
+s{(- \*Rows of other lengths\.\* The last stretch is then shorter\. It is made at depth n too \(`Speed\.reached`\), so the way is at most one link longer\.)}{$1 (Dec 29: this is now in Lean, for every length, `Ruler.not_farther_any`.)};
