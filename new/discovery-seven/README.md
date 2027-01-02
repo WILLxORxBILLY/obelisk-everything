@@ -2,7 +2,7 @@
 
 The exact minimum penalty is **4.164221077 additional turns per million trials** (rounded). The minimum mean rises from 2.8913224024236546 to **2.8913265666447314**. The [rational certificate](evidence/penalty.json) gives the exact difference before rounding.
 
-[Proof](THEOREM.md) · [Complete tradeoff](FRONTIER.md) · [One-row control](REGULATOR.md) · [Packed policy](evidence/packed.bin) · [Resource ledger](bill.json) · [Replay](verify.sh)
+[Proof](THEOREM.md) · [Complete tradeoff](FRONTIER.md) · [One-row control](REGULATOR.md) · [Packed policy](evidence/packed.bin) · [Cost](COST.md) · [Handoff](HANDOFF.md) · [Resource ledger](bill.json) · [Replay](verify.sh)
 
 ![Two exact segments and the handoff cost decomposition](plate.png)
 
@@ -40,3 +40,7 @@ cmp plate.svg "$OUT/plate.svg"
 ```
 
 The default verification includes both discovery rounds, using the earlier unrestricted prices as a starting point. DISCOVER=0 uses the first witness and final prices as hints. Both modes rerun the lower proof and the native repairs. [The manifest](SHA256SUMS) covers this directory except itself. Historical dependencies are pinned by Git. Timing samples vary.
+
+## Remote verification
+
+A separate GitHub checkout at b76e0c16 ran the [full discovery replay](evidence/remote.log) with PARALLEL=1 in 222.48 seconds. The checkout at 2265ef90 then [recomputed the regulator and figure](evidence/remoteExtra.log) and compared both PNG and SVG bytes. Later changes add documentation and receipts. The [recorded totals](bill.json) include both replays. The checkout used the existing pinned historical engine builds.
