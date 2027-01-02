@@ -1,0 +1,9 @@
+model Interference { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [230, 217, 185, 118, 110, 157, 155, 103] }
+read one = [1,1,1,1]
+read x = [0,0,1,1]
+read y = [0,1,0,1]
+read expected = [0,1,1,0]
+read second = other(one,x)
+read live = other(one,other(y,second))
+read error = other(live,expected)
+prove force(one,1,error,0)
