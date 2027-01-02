@@ -1,0 +1,73 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Return with the fault · Blueprint 33</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1050px;background:#f5f2ec;color:#152e40;font:16px/1.45 system-ui;padding:clamp(12px,4vw,40px)}h1,h2{font:normal clamp(31px,6vw,60px)/1.1 Georgia;margin:12px 0}h2{font-size:28px}b,small{color:#00685e}small{font:bold 13px monospace;letter-spacing:1px}p{max-width:76ch}section{border-top:1px solid #b6c1be;padding:20px 0;margin-top:24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:10px}article{padding:15px;background:white;border-radius:8px;overflow-wrap:anywhere}strong{font:600 21px monospace;display:block;margin:5px 0}button,select,input{font:inherit;border:1px solid #b8c4c6;border-radius:6px;color:inherit;padding:7px;background:white;cursor:pointer}button:hover,button[aria-pressed=true]{background:#aa3618;color:white}label{display:inline-block;margin:5px 8px 5px 0}#bits{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;margin:10px 0}#bits button{padding:6px 0;font:bold 19px monospace}i{font:12px monospace;display:block;opacity:.8;margin-top:6px}#bits button:nth-child(n+12){border-bottom:4px solid #007766}button:disabled{opacity:.5}input{width:125px}svg{width:100%}#note{color:#9a331c;font-weight:600}#screen{padding:14px;background:#163148;color:white;border-radius:7px;margin:10px 0}#screen button{margin:5px;color:#163148}#screen button:hover{color:white}#chart{overflow:auto}#chart svg{min-width:780px}code{word-break:break-all}input[type=range]{width:100%;accent-color:#007766}footer{font-size:14px} @media(max-width:640px){#bits{grid-template-columns:repeat(5,1fr)}}@media print{section,article{break-inside:avoid}}
+</style>
+<small>OBELISK / BLUEPRINT 33 &nbsp; · &nbsp; OFFLINE EXECUTOR</small>
+<h1>Return with the fault</h1>
+<p>The reply survives a bad read. The receiver also carries the mistake itself, so a reverse pass can recover exactly what arrived. Try changing the fault or the root installation.</p>
+<section><small>01 / ACQUIRE</small><h2>One product packs a live key</h2>
+<label>Raw key <select id=keys></select></label><label>Request <select id=req></select></label><label>Bank <select id=bank><option>E</option><option>U</option></select></label>
+<button id=sample>Root example</button> <button id=bad>Two-fault attack</button>
+<div id=sender></div><p>Toggle a received bit. Positions increase from zero, with four check bits underlined. Only one substitution is covered.</p>
+<div id=bits></div><button id=clear>Clear faults</button> <span id=note></span>
+<div id=cards class=grid aria-live=polite></div>
+</section>
+<section><small>02 / TRANSPORT</small><h2>Run the signed turn tape</h2>
+<p>Each input change runs the complete forward tape on signed rails with a zeroed reply buffer. The browser presents the matching test triple separately. No external outcome or source identity is inferred.</p>
+<div id=screen><div id=status></div><button id=undo>Reverse all turns</button><button id=again>Run forward</button></div>
+<div id=context class=grid></div><p id=cost></p></section>
+<section><small>03 / REUSE</small><h2>What if every handoff adds a fresh fault?</h2>
+<p>Every retained bit is exposed. Each possible record has to distinguish no flip from a flip at any one position. The chart counts the width of the new handoff including all earlier receipts. Scratch is protected between handoffs.</p>
+<label>Handoff <input id=tick type=number min=1 max=4096 value=3></label><input id=slider aria-label="Handoff on logarithmic scale" type=range min=0 max=1200 value=158>
+<div id=scale class=grid></div><div id=chart></div>
+<footer>The integer floor counts disjoint radius-one balls. The sufficient width uses a shortened Hamming code over packed histories. The gap is an upper bound on possible savings. The first two handoffs meet the lower bound.</footer></section>
+<script>
+const D=DATA,$=s=>document.getElementById(s),map=(n,f)=>Array.from({length:n},(_,i)=>f(i)),bit=(x,i)=>x>>i&1,par=x=>{let y=0;while(x){y^=1;x&=x-1}return y},mask=(l,x)=>l.reduce((y,m,i)=>y|par(x&m)<<i,0),prod=x=>par(x&D.f[8])&par(x&D.f[9]),pack=x=>mask(D.f.slice(0,8),x)^prod(x)<<7,enc=x=>mask(D.G,x),syn=x=>D.H.reduce((y,h,i)=>y^h*bit(x,i),0),decode=x=>(x^(syn(x)?1<<D.H.indexOf(syn(x)):0))&2047,card=(a,b,c)=>'<article><small>'+a+'</small><strong>'+b+'</strong>'+c+'</article>'
+function net(x){let r=[0,1,...map(15,i=>bit(x,i))];for(let [op,a,b] of D.net.gates)r.push(op=='change'?r[a]&r[b]:r[a]^r[b]);const o=D.net.outputs.map(i=>r[i]);return [o.slice(0,15).reduceRight((v,a)=>2*v+a,0),o.slice(15).reverse().join('').match(/..../g).map(s=>parseInt(s,2).toString(16)).join('')]}
+function play(bank,input,c){
+ const roots=D.roots[bank],buf=Uint8Array.from(atob(D[bank]),a=>a.charCodeAt(0)),v=new DataView(buf.buffer),h=map(9,i=>v.getUint32(i*4,true)),n=h[0],a=new Uint16Array(n).fill(roots[0])
+ a[n-5]=h[1];a[n-4]=roots[h[2]];a.set(c?c.grades:[1,1,1],n-3)
+ for(let j=0;j<15;j++)a[j]=roots[bit(input,j)]
+ const old=a.slice(),L=buf.length/4-9
+ function run(b){
+ let active=0
+ for(let i=0;i<L;i++){
+ let j=36+4*(b?L-1-i:i),u=v.getInt16(j,true),w=v.getUint16(j+2,true),x=u<0?roots[-1-u]:a[u],t=w&32767,y=a[t],hit=0,sign=(x>>8)^b^(w>>15)
+ for(let k=0;k<8;k++)if(bit(x,k)){hit^=par(D.B[k]&y);sign^=par(y&((1<<k)|(D.B[k]&((1<<k)-1))))}
+ if(hit){a[t]^=(x&255)|(sign<<8);active++}
+ }
+ return active}
+ return {run,a,L,n,old,h,bytes:buf.length,read:()=>Array.from(a.slice(0,15)).reduceRight((s,x)=>2*s+(x===roots[1]),0)}
+}
+const labels=new Map(D.keys.map(k=>[pack(k),k])),fmt=x=>x.toLocaleString('en-US'),tags=['R1','R2','R3','C1','C2','C3']
+for(let k of D.keys)$('keys').add(new Option(k,k))
+for(let i=0;i<8;i++)$('req').add(new Option(i+' · '+('ABCDE'[i]||(i==5?'pop':'idle')),i))
+let fault=1
+function draw(){
+const k=+$('keys').value,z=pack(k)+256*+$('req').value,w=enc(z)^fault,d=decode(w),[out,ans]=net(w),t=decode(out),b=$('bank').value,c=labels.has(t&255)&&D.routes[b][t>>8],p=play(b,w,c)
+$('sender').textContent='Affine part '+mask(D.f.slice(0,8),k)+' ⊕ (128 × '+par(k&D.f[8])+' × '+par(k&D.f[9])+') = '+pack(k)+'  ·  joint packet '+z+'  ·  clean word '+enc(z)
+$('bits').innerHTML=map(15,i=>'<button aria-label="Toggle bit '+i+'" aria-pressed="'+!!bit(fault,i)+'">'+bit(w,i)+'<i>'+i+'</i></button>').join('')
+Array.from($('bits').children).forEach((el,i)=>el.onclick=()=>{fault^=1<<i;draw()})
+$('note').textContent=d==z?'Within the single-fault radius.':'Outside guarantee. Decoder takes '+d+' instead of '+z+'.'
+$('cards').innerHTML=card('RECEIVED',w,'Syndrome '+syn(w)+' · packet '+d)+card('RETURNED',out,'Packet '+t+' · syndrome '+syn(out))+card('64-BIT REPLY',ans,'Hexadecimal · destination key '+(labels.get(t&255)??'unused'))
+function doRun(back){
+let hits=p.run(back),v=p.read(),g=p.a.slice(-3)
+if(back?!p.old.every((x,i)=>x==p.a[i]):v!=out||c&&!c.local.every((x,i)=>g[i]==x+256*c.signs[i]))throw Error('rail mismatch')
+$('undo').disabled=!!back;$('again').disabled=!back
+$('status').textContent=(back?'Restored all '+p.n+' slots':'Forward complete')+' · word '+v+' · '+fmt(hits)+' effective turns'
+$('context').innerHTML=card('RETURN REQUEST',t>>8,c?'Setting '+c.mode+' · supplied '+tags[t>>8]:'No context claim')+card('INPUT TRIPLE',c?c.grades.join(' · '):'—','Supplied grades')+card('CURRENT RAILS',c?Array.from(g,x=>(x&256?'−':'+')+(x&255)).join(' · '):'—',back?'Original labels':'Ordered signed section')
+}
+$('undo').onclick=()=>doRun(1);$('again').onclick=()=>doRun(0);doRun(0)
+$('cost').textContent='Bank '+b+' issues '+fmt(p.L)+' turns each way. Write '+fmt(p.h[3])+', clear '+fmt(p.h[4])+', swap '+p.h[5]+', mode '+fmt(p.h[6])+', setup '+p.h[7]+', act '+p.h[8]+'. Tape '+fmt(p.bytes)+' bytes · '+fmt(p.n)+' mutable slots + 8 fixed roots.'
+}
+function pick(k,f){$('keys').value=k;$('req').value=0;fault=f;draw()}
+$('sample').onclick=()=>pick(5,1);$('bad').onclick=()=>pick(labels.get(1),17);$('clear').onclick=()=>{fault=0;draw()}
+for(let e of ['keys','req','bank'])$(e).onchange=draw
+function scale(t){
+ t=Math.min(4096,Math.max(1,Math.round(t)||1));$('tick').value=t;$('slider').value=Math.log2(t)*100
+ let [i,l,h,g]=D.scale[t-1]
+ $('scale').innerHTML=card('INTEGER FLOOR',fmt(l),'bits')+card('SUFFICIENT',fmt(h),'bits')+card('GAP',g,'bits')
+ $('cursor').setAttribute('cx',90+Math.log2(t)*90);$('cursor').setAttribute('cy',434-Math.log2(h/8)*27)
+}
+$('chart').innerHTML=D.plot;$('tick').onchange=e=>scale(+e.target.value);$('slider').oninput=e=>scale(2**(e.target.value/100));pick(5,1);scale(3)
+</script></html>

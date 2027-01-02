@@ -56,11 +56,14 @@ def main():
         run(*py,'compiler/reference.py')
         run(*py,'compiler/execute.py',match='logs/execute.log')
         r.result();p.result()
+        run(*py,"compiler/reuse.py",match="logs/reuse.log")
+        run("lean","lean/Lift.lean")
         run(t/'play',t/'fresh/generated',match='logs/play.log')
         for folder in ['native','generated','evidence']:
             def read(x):return {f.name:f.read_bytes() for f in (x/folder).iterdir()}
             l,v=read(t/'fresh'),read(s)
             assert l==v,(folder,[f for f in l.keys()|v.keys() if l.get(f)!=v.get(f)])
             print('Regenerated',folder,len(v))
+        run(*py,"atlas/check.py",*browser)
         print('PASS Blueprint 33')
 if __name__=='__main__':main()

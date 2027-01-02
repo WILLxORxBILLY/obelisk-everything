@@ -1,0 +1,10 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [22,41,73,134,97,146,148,104]
+}
+read clean = [0,0]
+read first = [0,1]
+read second = other(first,first)
+prove covers(clean,second)
+refute covers(second,first)
+prove force(second,0,first,"free")
