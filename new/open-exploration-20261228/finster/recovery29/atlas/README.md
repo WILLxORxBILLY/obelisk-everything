@@ -1,4 +1,4 @@
-# Common populations and spectral splitting · Plates 215–225
+# Common populations and spectral splitting · Plates 215–227
 
 Open [Recovery.html](Recovery.html) offline. At the supplied multiplier $7/172$ the normalized price target is $47/50$. Select a tab and move its slider. On 215 and 219 drag or focus the diagram and use arrow keys to rotate. Reset restores the initial view. Price calculations use independent draws from one law. The unrestricted comparison remains open.
 
@@ -41,3 +41,7 @@ This establishes no minimal degree for the price theorem.
 ## Replay
 
 Run **sh verify.sh** with Python 3, SymPy, Playwright and Chromium. It reconstructs the exact dyadic covers, figures, data and HTML in a temporary directory, exercises every slider, both rotation methods and widths 1360, 385 and 320, and rejects network requests and JavaScript errors. See the [generator](build.py), [arithmetic audit](audit.py), [plot code](body.js), [offline controls](render.py), [verification log](verification.log) and [hashes](images.sha256). Pixel hashes use Chromium 156.0.8078.79 and Playwright 1.62.0 on Debian 13 with matching system fonts. The continuous inequalities use the proofs and independent verifier artifacts of the cited reports.
+
+## Two additional plates
+
+[226](226.png) plots [196](../dual/README.md) at $p=(1+R)/2$ with variable negative split, against $R^2-1$. [227](227.png) shows the exact W and D price lines and the separate restricted and unrestricted W intervals. D lies above the allowed mean squared radius in the positive-split theorem. The charts evaluate closed formulas for display. The proof uses exact arithmetic.

@@ -207,3 +207,38 @@ if(ix===10){
  cursor(X(x),110,418);dot([X(x),Y(m.max(0,.456-.31*x))],7,W);
  stats([['x',f(x,2)],['Scaled linear term',f(-.31*x,4)],['Before clipping',f(.456-.31*x,4)],['Positive part',f(m.max(0,.456-.31*x),4)]])
 }
+
+if(ix===11){
+ const X=x=>86+360*(x-1),Y=y=>423-41*y,B0=104/35;
+ const val=r=>{
+   let p=(1+r)/2,n=(r-1)*t/100,a=r*r-1+(p*p+n*n)/2,u=r*r-1+p*n,h=(r-1)*p+(r+1)*n,L=u*u+h*h,d=m.sqrt(a*a+B0*(B0-2)*L);
+   return d<=6?B0*L/(a+d):12*B0*L/((6+a)**2+B0*(B0-2)*L)
+ };
+ rows([0,1,2,3,4,5,6,7,8],Y,86,806);ticks([1,1.25,1.5,1.75,2,2.25,2.5,2.75,3],X,448);
+ for(let i=0;i<400;i++){
+  let r=1+i/200,s=1+(i+1)/200;
+  line([X(r),Y(r*r-1)],[X(s),Y(s*s-1)],T,3);
+  line([X(r),Y(val(r))],[X(s),Y(val(s))],O,3)
+ }
+ legend(86,68,'Raw R² − 1',T);legend(380,68,'Pointwise charge',O);
+ line([86,Y(1)],[806,Y(1)],W,1.4,[3,5]);text(796,Y(1)-9,'mean threshold',14,W,'right');
+ text(446,479,'Raw radius   R',17,W,'center');
+ stats([['n / (R − 1)',t+'%'],['Charge at R = √2',f(val(m.sqrt(2)),6)],['At R = 2',f(val(2),6)],['At R = 3',f(val(3),6)]])
+}
+if(ix===12){
+ const k=t/10000,X=x=>86+720*(x-.02)/.13,Y=y=>284-432*(y-.75),W0=x=>.8+4*x/(1+4*x),D0=x=>.625+9*x/(1+4*x);
+ rows([.8,.9,1,1.1,1.2,1.3,1.4,1.5],Y,86,806);ticks([.02,.04,.06,.08,.1,.12,.14],X,322);
+ for(let i=0;i<260;i++){
+  let r=.02+i/2000,s=r+.0005;
+  line([X(r),Y(W0(r))],[X(s),Y(W0(s))],T,3);
+  line([X(r),Y(D0(r))],[X(s),Y(D0(s))],O,3)
+ }
+ legend(86,62,'W',T);legend(225,62,'D',O);
+ dot([X(7/172),Y(.94)],6,W);text(X(7/172),Y(.94)-22,'7 / 172',16,W,'center');
+ rect(X(1/26),363,X(11/76)-X(1/26),32,'#116860');
+ rect(X(23/200),416,X(.14)-X(23/200),32,'#116860');
+ rect(X(7/172),416,X(23/200)-X(7/172),32,'#40535a');
+ text(486,385,'W   /   positive split sector',16,W,'center');text(399,438,'First unrestricted threshold unknown',16,W,'center');text(679,438,'W   /   global',15,W,'center');
+ cursor(X(k),92,459);dot([X(k),Y(W0(k))],5,T);dot([X(k),Y(D0(k))],5,O);
+ stats([['κ',f(k,4)],['W price',f(W0(k),7)],['D price',f(D0(k),7)],['D minus W',f(D0(k)-W0(k),7)]])
+}

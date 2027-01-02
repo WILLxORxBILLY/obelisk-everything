@@ -37,6 +37,8 @@ const tabs=[
 ['09   Shared leaf','An average over third sites controls every pair','On an endpoint shell the minimizing rows obey Report 194’s two reserve bounds. Weighting the third site by its positive overlap gives a uniform bound on the wedge.','Overlap floor × 1000',35,100,35,'194   /   Common support','An estimate for every support pair','The proved floor is 0.035. Higher slider values ask how the estimate would improve given a stronger hypothesis. The cyan curve uses Cauchy twice, with no choice of a separate coupling for each term.','The two insertion tests apply to projected minimizers. General populations need not have small wedges. Report 191 requires 3/8 only in its lower angular sector.','WEDGE BOUNDS    /    TWO ROW RESERVES'],
 ['10   Domain','A whole-law bound across the projected radius band','At κ = 7/172, draw two sites independently from one shape law. For r² = R² + 0.23p² in [2, 2.5], p ≤ 10⁻⁴⁰ and n ≤ 10⁻⁷p, Report 194 gives L ≥ 0.94 + 0.01 E p².','−log₁₀ p',25,65,44,'194   /   Spectral domain','Arbitrary internal orientations','R is the raw separation and p, n are the two spectral splits. The selected section uses one fixed p, with the largest permitted n. Shown amounts retain the very small scales in scientific notation.','Equality at 0.94 requires W or D in this domain. At p = n = 0 the full balanced band is included. Gray regions lie outside this theorem. The unrestricted crossing remains open.','PROJECTED SQUARED RADIUS    /    SUPPLIED MULTIPLIER']
 ,['11   Inactive','On the inactive side the linear term subtracts','Use the W radial marks, q = 1/2 and d = 10⁻¹³. Set a = m − ℓ = −xd² with 0 < x ≤ 2. The negative offset reduces the auxiliary hinge to zero at x = 228/155.','Offset x × 100',1,200,112,'194   /   Local repair','Why the sign matters','The positive part of 0.456d² + 0.31(2q)a is used only for −10⁻¹² < a < 0 and d < 10⁻¹². The plotted family stays strictly inside this range. The dotted line shows the expression before clipping.','This auxiliary bound belongs to the contact calculation in Report 194. Plate 222 separately depicts the angular theorem at a = 0. The displayed quantity is divided by d².','INACTIVE HINGE    /    SCALED BY 1/d²']
+,['12   Dual','An unbounded positive split sector','The horizontal axis is raw radius R. Set p = (1 + R)/2 and n to the selected percentage of R − 1. The amber curve gives the least pointwise charge for the radial dual. Average the charges before comparing to one.','Negative split  /  percent',0,100,12,'196   /   Spectral exclusion','One mean, arbitrary planes','At n = 0 this charge never exceeds R² − 1. If the mean of R² is at most 2, the ten words uniquely minimize the price throughout the class. There is no radius cutoff.','At κ = 7/172 both blocks may split if the mean charge is at most one. Values here are plotted from the exact formula and rounded for display. A failed test leaves the actual price undecided.','RADIAL DUAL   /   TWO SPECTRAL BLOCKS']
+,['13   Phases','What the two attained prices decide','Move the multiplier across the crossing. The lines are exact prices of realized W and D populations in normalized units. The colored strips show proved W intervals for different classes.','Multiplier κ  ×  10000',200,1500,407,'196   /   Comparison','A restricted transition test','W wins over the positive split sector with E R² ≤ 2 from 1/26 through 11/76. D lies outside that sector. Below 7/172, D is cheaper than W, regardless of which law actually wins.','The first unrestricted W threshold lies in [7/172, 23/200). The lower strip shows only the interval through 7/50 from earlier global certificates. No optimizer is inferred inside the open band.','MULTIPLIER κ   /   NORMALIZED PRICE']
 
 ];
 function text(x,y,t,n=15,col=W,a='left',wt='400'){c.fillStyle=col;c.font=wt+' '+n+'px Arial';c.textAlign=a;c.fillText(t,x,y)}
@@ -47,7 +49,7 @@ function tr([x,y,z],s=205,a=425,b=245){let u=x*m.cos(yaw)-y*m.sin(yaw),v=x*m.sin
 function stats(rows){$('#stats').innerHTML=rows.map(([k,v])=>'<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>').join('')}
 function init(i){
  ix=i;drag=null;let [name,title,desc,lab,mn,mx,val,tag,h,no,re]=tabs[i];yaw=.49;pitch=.34;
- $('h1').textContent=title;$('.caption').textContent=desc;$('.tag').textContent=tag;$('h2').textContent=h;$('.note').textContent=no;$('#read').textContent=re;$('#source').textContent='Source  /  Report '+tag.split('   ')[0]+'   •   4a3689c4f1 → recovery29';$('#seq').textContent='Plate  '+(215+i)+'  /  225';
+ $('h1').textContent=title;$('.caption').textContent=desc;$('.tag').textContent=tag;$('h2').textContent=h;$('.note').textContent=no;$('#read').textContent=re;$('#source').textContent='Source  /  Report '+tag.split('   ')[0]+'   •   4a3689c4f1 → recovery29';$('#seq').textContent='Plate  '+(215+i)+'  /  227';
  document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));cv.setAttribute('aria-label',desc+([0,4].includes(i)?' Drag or use arrow keys to rotate.':''));R.step=1;R.min=mn;R.max=mx;R.value=val;$('label').textContent=lab;draw()
 }
 function draw(){
@@ -266,6 +268,41 @@ if(ix===10){
  text(363,199,'0.456 − 0.31x',19,T);
  cursor(X(x),110,418);dot([X(x),Y(m.max(0,.456-.31*x))],7,W);
  stats([['x',f(x,2)],['Scaled linear term',f(-.31*x,4)],['Before clipping',f(.456-.31*x,4)],['Positive part',f(m.max(0,.456-.31*x),4)]])
+}
+
+if(ix===11){
+ const X=x=>86+360*(x-1),Y=y=>423-41*y,B0=104/35;
+ const val=r=>{
+   let p=(1+r)/2,n=(r-1)*t/100,a=r*r-1+(p*p+n*n)/2,u=r*r-1+p*n,h=(r-1)*p+(r+1)*n,L=u*u+h*h,d=m.sqrt(a*a+B0*(B0-2)*L);
+   return d<=6?B0*L/(a+d):12*B0*L/((6+a)**2+B0*(B0-2)*L)
+ };
+ rows([0,1,2,3,4,5,6,7,8],Y,86,806);ticks([1,1.25,1.5,1.75,2,2.25,2.5,2.75,3],X,448);
+ for(let i=0;i<400;i++){
+  let r=1+i/200,s=1+(i+1)/200;
+  line([X(r),Y(r*r-1)],[X(s),Y(s*s-1)],T,3);
+  line([X(r),Y(val(r))],[X(s),Y(val(s))],O,3)
+ }
+ legend(86,68,'Raw R² − 1',T);legend(380,68,'Pointwise charge',O);
+ line([86,Y(1)],[806,Y(1)],W,1.4,[3,5]);text(796,Y(1)-9,'mean threshold',14,W,'right');
+ text(446,479,'Raw radius   R',17,W,'center');
+ stats([['n / (R − 1)',t+'%'],['Charge at R = √2',f(val(m.sqrt(2)),6)],['At R = 2',f(val(2),6)],['At R = 3',f(val(3),6)]])
+}
+if(ix===12){
+ const k=t/10000,X=x=>86+720*(x-.02)/.13,Y=y=>284-432*(y-.75),W0=x=>.8+4*x/(1+4*x),D0=x=>.625+9*x/(1+4*x);
+ rows([.8,.9,1,1.1,1.2,1.3,1.4,1.5],Y,86,806);ticks([.02,.04,.06,.08,.1,.12,.14],X,322);
+ for(let i=0;i<260;i++){
+  let r=.02+i/2000,s=r+.0005;
+  line([X(r),Y(W0(r))],[X(s),Y(W0(s))],T,3);
+  line([X(r),Y(D0(r))],[X(s),Y(D0(s))],O,3)
+ }
+ legend(86,62,'W',T);legend(225,62,'D',O);
+ dot([X(7/172),Y(.94)],6,W);text(X(7/172),Y(.94)-22,'7 / 172',16,W,'center');
+ rect(X(1/26),363,X(11/76)-X(1/26),32,'#116860');
+ rect(X(23/200),416,X(.14)-X(23/200),32,'#116860');
+ rect(X(7/172),416,X(23/200)-X(7/172),32,'#40535a');
+ text(486,385,'W   /   positive split sector',16,W,'center');text(399,438,'First unrestricted threshold unknown',16,W,'center');text(679,438,'W   /   global',15,W,'center');
+ cursor(X(k),92,459);dot([X(k),Y(W0(k))],5,T);dot([X(k),Y(D0(k))],5,O);
+ stats([['κ',f(k,4)],['W price',f(W0(k),7)],['D price',f(D0(k),7)],['D minus W',f(D0(k)-W0(k),7)]])
 }
 
 }
