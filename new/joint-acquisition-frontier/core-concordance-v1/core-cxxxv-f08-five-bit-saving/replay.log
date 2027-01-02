@@ -1,0 +1,8 @@
+g1=(u1+u2+u3+u5+u6+v2+v4+v7+v8)(u3+u6+v2+v4+v5+v6+v7+v8)
+g2=(u2+u4+u6+u8+v1+v4+v5+v6+v7+v8+g1)(u1+u2+u6+u7+v5+v8+g1)
+g3=(u2+u5+u6+u7+u8+v1+v5+v6+1+g2)(u7+v4+1+g1+g2)
+f1=g1+u1+u4+u5+u7+u8
+f2=g2+u1+u4+u7+u8
+f3=g3+u2+u5+u6+u8
+511 distinct outputs; 65,536 cross pairs; 256 matching-address comparisons, exactly one common origin.
+Unique cross-collision indicator on equal addresses has degree 8.
