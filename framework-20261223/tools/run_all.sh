@@ -319,6 +319,8 @@ out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW
 report "closure/three/replay.sh (Ellis run 105: one or three directions if a step is an act; when a mass is possible)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/once/replay.sh" 2>&1); rc=$?
 report "closure/once/replay.sh (Ellis run 106: a step is one act just if each way counts once; once round is a minus)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
+out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/where/replay.sh" 2>&1); rc=$?
+report "closure/where/replay.sh (Ellis run 107: going that moves nobody else makes places other; who writes goes to no place)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(LEAN="$(command -v lean)" OBL="$OBL" bash "$FW/coherent-source/replay.sh" 2>&1); rc=$?
 report "coherent-source/replay.sh (step 232, Maldacena session)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" bash "$FW/../new/primitive-closure/replay.sh" --no-browser 2>&1); rc=$?

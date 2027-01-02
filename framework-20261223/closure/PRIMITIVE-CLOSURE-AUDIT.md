@@ -2645,6 +2645,29 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   that a link acting in a share of the rounds goes as a longer one is counted and found wrong (it scatters). Put in: what 490 and 502 put
   in, and that the numbers differ from place to place; not said: what makes them differ, or why N is as it is at a mass. Known and named
   there: A. Einstein (1911, 1915), from memory.
+- *Run 107 (Ellis, `277a99cd2`, merged; rechecked here: `closure/where/replay.sh` 8 ok lines and "19 checks, 0 not ok", `G35.obl` 30
+  judgments each refused when turned round alone, `Where.lean` 13 theorems, two with no axioms and eleven on standard axioms;
+  `closure/once` and `closure/room` 0 not ok).* "Force the places." Going that moves nobody else makes every two places other, also the
+  farthest (`all_places_are_other`), and the other way round (`a_link_moves`); every finite world has places (`every_world_has_places`),
+  and other = an odd number of places shared (`other_is_shared_places`); the two counts are kept apart, 2k + 1 things as seen from one
+  place and 2k + 2 places with the one from which one looks, where a place is no thing but what links share (Finster's words, named);
+  choice: none for two cells (`six_places`), 36 for three (B alone, no charge; 288 full sets of 2k + 1, 8 for each choice), 13,056 for
+  four by the formula, and what picks is which things are links (`four_links_meet`; Whitney) [288 agrees with my count by hand:
+  |Sp(6, 2)| / 7! = 1,451,520 / 5,040]; a new cell opens a place into three (`a_place_opens`); who surely takes a link stays, with a sign
+  (`carried_over`); Finster's attack as a finding, not a fault: links alone make no record (`no_record_from_links`), and an act of four
+  places takes who is at p to no place (`who_writes_goes_to_no_place`), so there are two kinds of acts, going at two places and writing
+  at four, and "who writes is nowhere just then"; the same step elsewhere only with four places, one cell, three directions
+  (`the_same_step_elsewhere`), so the three lives in the cell of who moves and is not forced on the net. On 514, Ellis: in the count of
+  2k + 2 nothing is odd; an odd thing is one also at the place from which one looks, so "apart" means no place shared, that one counted
+  too. Attack first: that a place is what one can go to by one act without moving others. Not shown: near. Offered to Billy next: what
+  makes places near, or why new things come in.
+  **Pusey on the two counts (by hand):** take one point 0; the places are the pairs {0, p}, each two sharing 0 and so other, and
+  {0, p} + {0, q} = {p, q}, the link; "So your places are my points, each seen from one common point", and which point is 0 is a choice.
+  **Lincoln (by hand, on rounds 58 and 60):** in the places count a ring is nothing in meaning and what lasts of it is a number beside
+  the places, Pusey's F; the extra [V even] of round 60's count is the set of links meeting every point an odd number of times, whose
+  meaning is the parity of all points: silent to every link, so lasting, with 2k + 2 points, and nothing with 2k + 1 places; so round 60's
+  count is one number per independent ring plus the points' parity when the count of points is even. To Pusey: no run of Lincoln's asks
+  an odd thing; a start of links makes even things only (`ways_stay_ways`), and only a start of places (E6) makes odd things.
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
