@@ -1,0 +1,76 @@
+model SquareE8 { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [22, 41, 73, 134, 97, 146, 148, 104] }
+j0 = word("XIIIIIII","ZIIIIIII")
+j1 = word("IXIIIIII","ZZIIIIII")
+j2 = word("IIXIIIII","ZIZIIIII")
+j3 = word("IIIXIIII","IZZZIIII")
+j4 = word("IIIIXIII","ZIIIZIII")
+j5 = word("IIIIIXII","IZIIZZII")
+j6 = word("IIIIIIXI","IIZIZIZI")
+j7 = word("IIIIIIIX","IIIZIZZZ")
+case basis = [p0,p1,p2,p3,p4,p5,p6,p7]
+read zero = [0, 0, 0, 0, 0, 0, 0, 0]
+read row0 = [0, 1, 1, 0, 1, 0, 0, 0]
+prove force(zero,0,other(row0,compare(p0,basis)),0)
+read row1 = [1, 0, 0, 1, 0, 1, 0, 0]
+prove force(zero,0,other(row1,compare(p1,basis)),0)
+read row2 = [1, 0, 0, 1, 0, 0, 1, 0]
+prove force(zero,0,other(row2,compare(p2,basis)),0)
+read row3 = [0, 1, 1, 0, 0, 0, 0, 1]
+prove force(zero,0,other(row3,compare(p3,basis)),0)
+read row4 = [1, 0, 0, 0, 0, 1, 1, 0]
+prove force(zero,0,other(row4,compare(p4,basis)),0)
+read row5 = [0, 1, 0, 0, 1, 0, 0, 1]
+prove force(zero,0,other(row5,compare(p5,basis)),0)
+read row6 = [0, 0, 1, 0, 1, 0, 0, 1]
+prove force(zero,0,other(row6,compare(p6,basis)),0)
+read row7 = [0, 0, 0, 1, 0, 1, 1, 0]
+prove force(zero,0,other(row7,compare(p7,basis)),0)
+w0x0 = j0
+w1x1 = j1
+w2x2 = j2
+w3x3 = j3
+w4x4 = j4
+w5x5 = j5
+w6x6 = j6
+w7x7 = j7
+w0x1 = enact(j0,j1)
+w0x2 = enact(j0,j2)
+w0x3 = enact(j0,j3)
+w0x4 = enact(j0,j4)
+w0x5 = enact(j0,j5)
+w0x6 = enact(j0,j6)
+w0x7 = enact(j0,j7)
+w1x2 = enact(j1,j2)
+w1x3 = enact(j1,j3)
+w1x4 = enact(j1,j4)
+w1x5 = enact(j1,j5)
+w1x6 = enact(j1,j6)
+w1x7 = enact(j1,j7)
+w2x3 = enact(j2,j3)
+w2x4 = enact(j2,j4)
+w2x5 = enact(j2,j5)
+w2x6 = enact(j2,j6)
+w2x7 = enact(j2,j7)
+w3x4 = enact(j3,j4)
+w3x5 = enact(j3,j5)
+w3x6 = enact(j3,j6)
+w3x7 = enact(j3,j7)
+w4x5 = enact(j4,j5)
+w4x6 = enact(j4,j6)
+w4x7 = enact(j4,j7)
+w5x6 = enact(j5,j6)
+w5x7 = enact(j5,j7)
+w6x7 = enact(j6,j7)
+read measured = [enact(enact(w0x0,w0x0),"sign"),enact(enact(w1x1,w1x1),"sign"),enact(enact(w2x2,w2x2),"sign"),enact(enact(w3x3,w3x3),"sign"),enact(enact(w4x4,w4x4),"sign"),enact(enact(w5x5,w5x5),"sign"),enact(enact(w6x6,w6x6),"sign"),enact(enact(w7x7,w7x7),"sign"),enact(enact(w0x1,w0x1),"sign"),compare(p1,turn(p0,p1)),compare(p0,produce(p0,p1)),enact(enact(w0x2,w0x2),"sign"),compare(p1,turn(p0,p2)),compare(p0,produce(p0,p2)),enact(enact(w0x3,w0x3),"sign"),compare(p1,turn(p0,p3)),compare(p0,produce(p0,p3)),enact(enact(w0x4,w0x4),"sign"),compare(p1,turn(p0,p4)),compare(p0,produce(p0,p4)),enact(enact(w0x5,w0x5),"sign"),compare(p1,turn(p0,p5)),compare(p0,produce(p0,p5)),enact(enact(w0x6,w0x6),"sign"),compare(p1,turn(p0,p6)),compare(p0,produce(p0,p6)),enact(enact(w0x7,w0x7),"sign"),compare(p1,turn(p0,p7)),compare(p0,produce(p0,p7)),enact(enact(w1x2,w1x2),"sign"),compare(p0,turn(p1,p2)),compare(p1,produce(p1,p2)),enact(enact(w1x3,w1x3),"sign"),compare(p0,turn(p1,p3)),compare(p1,produce(p1,p3)),enact(enact(w1x4,w1x4),"sign"),compare(p0,turn(p1,p4)),compare(p1,produce(p1,p4)),enact(enact(w1x5,w1x5),"sign"),compare(p0,turn(p1,p5)),compare(p1,produce(p1,p5)),enact(enact(w1x6,w1x6),"sign"),compare(p0,turn(p1,p6)),compare(p1,produce(p1,p6)),enact(enact(w1x7,w1x7),"sign"),compare(p0,turn(p1,p7)),compare(p1,produce(p1,p7)),enact(enact(w2x3,w2x3),"sign"),compare(p0,turn(p2,p3)),compare(p2,produce(p2,p3)),enact(enact(w2x4,w2x4),"sign"),compare(p0,turn(p2,p4)),compare(p2,produce(p2,p4)),enact(enact(w2x5,w2x5),"sign"),compare(p0,turn(p2,p5)),compare(p2,produce(p2,p5)),enact(enact(w2x6,w2x6),"sign"),compare(p0,turn(p2,p6)),compare(p2,produce(p2,p6)),enact(enact(w2x7,w2x7),"sign"),compare(p0,turn(p2,p7)),compare(p2,produce(p2,p7)),enact(enact(w3x4,w3x4),"sign"),compare(p1,turn(p3,p4)),compare(p3,produce(p3,p4)),enact(enact(w3x5,w3x5),"sign"),compare(p1,turn(p3,p5)),compare(p3,produce(p3,p5)),enact(enact(w3x6,w3x6),"sign"),compare(p1,turn(p3,p6)),compare(p3,produce(p3,p6)),enact(enact(w3x7,w3x7),"sign"),compare(p1,turn(p3,p7)),compare(p3,produce(p3,p7)),enact(enact(w4x5,w4x5),"sign"),compare(p0,turn(p4,p5)),compare(p4,produce(p4,p5)),enact(enact(w4x6,w4x6),"sign"),compare(p0,turn(p4,p6)),compare(p4,produce(p4,p6)),enact(enact(w4x7,w4x7),"sign"),compare(p0,turn(p4,p7)),compare(p4,produce(p4,p7)),enact(enact(w5x6,w5x6),"sign"),compare(p1,turn(p5,p6)),compare(p5,produce(p5,p6)),enact(enact(w5x7,w5x7),"sign"),compare(p1,turn(p5,p7)),compare(p5,produce(p5,p7)),enact(enact(w6x7,w6x7),"sign"),compare(p2,turn(p6,p7)),compare(p6,produce(p6,p7))]
+read expected = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+read flat = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(flat,0,other(measured,expected),0)
+read events = [compare(p0,p6),compare(p0,p6),compare(p0,p3),compare(p0,p3),compare(p1,p6),compare(p1,p6),compare(p1,p3),compare(p1,p3)]
+read products = [enact(enact(j0,j6),"sign"),enact(enact(enact(j0,"inv"),j6),"sign"),enact(enact(j0,j3),"sign"),enact(enact(enact(j0,"inv"),j3),"sign"),enact(enact(j1,j6),"sign"),enact(enact(enact(j1,"inv"),j6),"sign"),enact(enact(j1,j3),"sign"),enact(enact(enact(j1,"inv"),j3),"sign")]
+read actual = change(events,products)
+read expectedHit = [0,0,0,0,0,0,1,1]
+read expectedFlip = [0,0,0,0,0,0,0,1]
+prove force(zero,0,other(events,expectedHit),0)
+prove force(zero,0,other(actual,expectedFlip),0)
+prove force(events,1,actual,"free")
+refute covers(events,actual)
