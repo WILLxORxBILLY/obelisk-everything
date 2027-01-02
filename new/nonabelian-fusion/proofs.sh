@@ -18,6 +18,7 @@ if [ "${MATHLIB_OFFLINE:-0}" != 1 ]; then
    Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Ring.lean Mathlib/LinearAlgebra/Eigenspace/Basic.lean \
    Mathlib/RingTheory/RootsOfUnity/PrimitiveRoots.lean \
    Mathlib/Topology/Homotopy/Contractible.lean Mathlib/Topology/MetricSpace/ProperSpace.lean \
+   Mathlib/Analysis/Calculus/Deriv/MeanValue.lean Mathlib/Analysis/Calculus/LocalExtr/Basic.lean \
    Mathlib/Analysis/Calculus/MeanValue.lean Mathlib/Geometry/Manifold/Riemannian/PathELength.lean \
    Mathlib/Geometry/Manifold/IntegralCurve/UniformTime.lean Mathlib/Analysis/ODE/ExistUnique.lean \
    Mathlib/Tactic/LinearCombination.lean Mathlib/Tactic/FieldSimp.lean Mathlib/Tactic/Module.lean \
@@ -28,6 +29,6 @@ for file in Components Path Nine Audit Grading Analytic Support; do
   lean -DwarningAsError=true -o "$obj/$file.olean" "$file.lean"
 done
 lp=$(cd "$MATHLIB_DIR" && lake env printenv LEAN_PATH)
-for file in Root Degree Geometry Blocks Index Connect Hodge Skein Curvature Maximum Flow Transport Realization Assembly; do
+for file in Root Degree Geometry Blocks Index Connect Hodge Skein Curvature Maximum Chern Flow Transport Realization Assembly NineLink; do
   LEAN_PATH="$obj:$lp" lean -DwarningAsError=true -o "$obj/$file.olean" "$file.lean"
 done
