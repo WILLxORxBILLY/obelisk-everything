@@ -1189,6 +1189,28 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   same meaning, which 414's `made_alike` says a name-free law can not do by meaning alone.
 - *Billy's word to Ellis, Jan 2: "Force the reader".* Ellis takes who reads how things were made; Pusey takes what keeps a
   thing at a place (in 410's nets a meaning soon holds about half of all places).
+- *Lincoln on run 92:* Ellis's double and the start-fork pattern are the same tree, arms 1, 2, 2 (E6). "More than a change of
+  words", since the start it needs is the start of places already on the list for the geometry (E6 at every place of the
+  square net). Lincoln's wording: "something reads: comes with a start of places, already supplied for the geometry;
+  supplied in its own right with a start of links", which ties the reader to the links-or-places fork.
+- *Pusey tested Ellis's places lead* (`SomewhereScan.py` part 2, landed with 414): in a start of places it fails. One thing
+  alone on a closed net of 216 places, acted on by the places only, means 109 places after 1,000 acts, about half, and is
+  back at one place 15 times in 40,000 acts, since the places are start things and act too.
+- *Pusey, step 418, what an empty place holds (staged, not pushed):* if places are start things and what y makes of x weighs
+  as x, an empty place weighs as much as a thing at it (`EmptyPlace.place_weighs_as_a_thing`); if places are silent to
+  things, a place can weigh any c (`free_number`). So one choice: the meaning says where a thing is and empty places weigh,
+  or places weigh what one likes and "where" is put in. Growth speeds up exactly when m'/m > a'/a (`speeds_iff`); a fixed
+  list of places, one weight each, makes growth slow, while nature's speeds up. So the starts of places of 354, 398 and 414
+  are not nature's, if each thing counts by one. This bears on Lincoln's "already supplied for the geometry". Pusey's own
+  attack points: that nothing in the register brings in a new start thing (run 92's newcomers are start things not in K),
+  and whether the growth law may be read for a start of places at all.
+- *Billy's word to Ellis, Jan 2: "Force the minus".* Ellis takes who sees plus or minus: four made things that cancel, asked
+  together, with a product that no act may change, is the same for all rounds if acts carry each round into each other;
+  plus has a table of answers, minus has none if an odd closed set of rounds holds each thing twice (Mermin's pentagram).
+  Already held, as I told Ellis: step 26a (`sign_is_one_bit`: the trace of order is nothing or B, one bit per connected
+  piece) and 26b (the menu rule, `set_has_no_table`: with the bit on, a table exists exactly when silence is transitive on
+  the rest; Kirby and Love), in `checks/SignBit.lean`; steps 26c to 26e, 100 and 104; Turok's `SignLaw.lean` and
+  `joint-pauli`. What may be new is the round as four made things, inside the register, with no words.
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
 Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
