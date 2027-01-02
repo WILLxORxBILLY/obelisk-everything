@@ -22,7 +22,7 @@ expected = dict(rows=rows,layers=layers,parents=parents,tests=len(seen),actors=a
 assert receipt == json.loads(json.dumps(expected))
 assert __debug__
 PY
-for file in SignedDescent.lean CycleGauge.lean PairPivot.lean FlatWalsh.lean FlatArithmetic.lean higher.lean enact.lean Continuity.lean Circuit.lean Junction.lean Balanced.lean Bracket.lean Contact.lean Locator.lean Coherent.lean Excursion.lean Locality.lean Twice.lean MemoryCut.lean Handles.lean; do lean "$file"; done
+for file in SignedDescent.lean CycleGauge.lean PairPivot.lean FlatWalsh.lean FlatArithmetic.lean higher.lean enact.lean Continuity.lean Circuit.lean Junction.lean Balanced.lean Bracket.lean Contact.lean Locator.lean Coherent.lean Excursion.lean Locality.lean Twice.lean MemoryCut.lean Handles.lean Loop.lean; do lean "$file"; done
 for file in subgroup.py anomaly.py memory.py descent.py calibration.py archive.py archive_relative.py flat.py; do
     python3 "$file"
 done
@@ -56,7 +56,7 @@ g++ -O3 -std=c++17 panel.cpp -o "$work/panel"
 python3 matching.py "$exe" "$work/panel" > "$work/matching.log"
 cmp matching.log "$work/matching.log"
 cat "$work/matching.log"
-for program in occurrence junction balanced bracket fields contacts midpoint coherent excursion locality twice memory_cut handles mixer; do
+for program in occurrence junction balanced bracket fields contacts midpoint coherent excursion locality twice memory_cut handles mixer loop; do
     python3 "$program.py" "$exe"
 done
 for program in continuity circuit balanced_circuit locator; do
@@ -71,4 +71,4 @@ python3 circuit_score.py
 python3 route.py > "$work/route.log"
 cmp route.log "$work/route.log"
 cat "$work/route.log"
-echo 'PASS · pinned reports, 20 Lean files, native programs, controller, erasures, physical test simulations'
+echo 'PASS · pinned reports, 21 Lean files, native programs, controller, erasures, physical test simulations'
