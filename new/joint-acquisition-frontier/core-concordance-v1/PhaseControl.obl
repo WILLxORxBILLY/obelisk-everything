@@ -1,0 +1,76 @@
+# A common commuting complex structure on one reserved pair.
+# Exact word algebra only; half-angle coherent rotation is an explicitly supplied scalar command.
+model ReservedPair { case 10 }
+word g0 = word("XIIIII")
+word g1 = word("YIIIII")
+word g2 = word("ZXIIII")
+word g3 = word("ZYIIII")
+word g4 = word("ZZXIII")
+word g5 = word("ZZYIII")
+word g6 = word("ZZZXII")
+word g7 = word("ZZZYII")
+word g8 = word("ZZZZXI")
+word g9 = word("ZZZZYI")
+word w1 = enact(g1,g9)
+word w2 = enact(g2,g9)
+word w4 = enact(g1,g3)
+word w6 = enact(g1,g2,g3,g9)
+word w8 = enact(g0,g1,g6,g7,g8,g9)
+word w16 = enact(g0,g2,g5,g7,g8,g9)
+word w32 = enact(g2,g4)
+word w33 = enact(g1,g2,g4,g9)
+word w39 = enact(g3,g4)
+word w64 = enact(g1,g2,g4,g6,g7,g9)
+word w128 = enact(g1,g2,g3,g5,g8,g9)
+word auxX = word("IIIIIX")
+word auxZ = word("IIIIIZ")
+word J = enact(auxX,auxZ)
+read squareJ = [enact(enact(J,J),"sign")]
+prove force([0],0,squareJ,1)
+word r1 = enact(J,w1,enact(J,"inv"),enact(w1,"inv"))
+read c1 = [enact(r1,"sign")]
+prove force([0],0,c1,0)
+word r2 = enact(J,w2,enact(J,"inv"),enact(w2,"inv"))
+read c2 = [enact(r2,"sign")]
+prove force([0],0,c2,0)
+word r4 = enact(J,w4,enact(J,"inv"),enact(w4,"inv"))
+read c4 = [enact(r4,"sign")]
+prove force([0],0,c4,0)
+word r6 = enact(J,w6,enact(J,"inv"),enact(w6,"inv"))
+read c6 = [enact(r6,"sign")]
+prove force([0],0,c6,0)
+word r8 = enact(J,w8,enact(J,"inv"),enact(w8,"inv"))
+read c8 = [enact(r8,"sign")]
+prove force([0],0,c8,0)
+word r16 = enact(J,w16,enact(J,"inv"),enact(w16,"inv"))
+read c16 = [enact(r16,"sign")]
+prove force([0],0,c16,0)
+word r32 = enact(J,w32,enact(J,"inv"),enact(w32,"inv"))
+read c32 = [enact(r32,"sign")]
+prove force([0],0,c32,0)
+word r33 = enact(J,w33,enact(J,"inv"),enact(w33,"inv"))
+read c33 = [enact(r33,"sign")]
+prove force([0],0,c33,0)
+word r64 = enact(J,w64,enact(J,"inv"),enact(w64,"inv"))
+read c64 = [enact(r64,"sign")]
+prove force([0],0,c64,0)
+word r128 = enact(J,w128,enact(J,"inv"),enact(w128,"inv"))
+read c128 = [enact(r128,"sign")]
+prove force([0],0,c128,0)
+word dr6 = enact(J,w6)
+read sq6 = [enact(enact(dr6,dr6),"sign")]
+prove force([0],0,sq6,1)
+word dr33 = enact(J,w33)
+read sq33 = [enact(enact(dr33,dr33),"sign")]
+prove force([0],0,sq33,1)
+word mixed = enact(dr6,dr33,enact(dr6,"inv"),enact(dr33,"inv"))
+read sm = [enact(mixed,"sign")]
+prove force([0],0,sm,1)
+model PhaseOrbit { port [a0,a1,a2,a3,a4,a5,a6,a7] compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]] }
+p0 = other(a1,a2)
+p1 = turn(a5,p0)
+p2 = turn(a1,p1)
+p3 = turn(a0,p2)
+p4 = turn(a2,p3)
+read answer = [compare(a0,p4),compare(a1,p4),compare(a2,p4),compare(a3,p4),compare(a4,p4),compare(a5,p4),compare(a6,p4),compare(a7,p4)]
+prove force([0,0,0,0,0,0,0,0],0,other(answer,[0,0,1,0,0,0,0,1]),0)
