@@ -53,6 +53,9 @@ def run():
         bad=words(A,B,([0,2,1,3,4,5],[0,1,2,4,3,5])[h])
         print('wrong order',h,'forbidden mass',Q(norm(walsh(bad,H[7])),64*125**2))
         assert walsh(bad,H[7])!=Z
+    cost=sum(2**(y+z)*(2+Q(2,2**y)+Q(2,2**(y+z))) for x,y,z in H[1:])
+    assert cost==70
+    print("expected raw calls with immediate mismatch stops",cost)
     R=random.Random(25)
     def draw():
         while not norm(q:=tuple(R.randint(-7,7) for _ in range(4))):pass

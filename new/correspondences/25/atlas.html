@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Six contacts • Obelisk 25</title>
+<style>*{box-sizing:border-box}body{max-width:1220px;margin:auto;padding:2.2vw;background:#eeeae0;color:#132d40;font:16px/1.55 system-ui}h1{font:500 clamp(27px,4vw,48px) Georgia;margin:.4em 0}
+nav,section{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0}button,select{font:inherit;color:inherit;padding:6px 14px;border:1px solid #91a2a6;background:#fffcf5;border-radius:4px}button.on{color:white;background:#163749}input{vertical-align:middle;accent-color:#00746b}section[hidden]{display:none}svg{display:block;width:100%;height:auto}p{max-width:88ch}#paper{overflow:auto}svg text{font-family:Arial,sans-serif} @media(max-width:730px){svg{min-width:760px}}</style>
+<h1>When six contacts recover a phase</h1>
+<nav></nav>
+<section id="controls0"><label>Live output <select id="live"></select></label><label>History <select id="hist"></select></label></section>
+<section id="controls1"><label>Real part before normalization <input type="range" id="q" min="0" max="50" value="10"></label><label><input type="checkbox" id="wrong"> Swap slots 2 and 3</label><button onclick="obstruction()">Original qubit</button></section>
+<section id="controls2"><label>Slots <input id="size" type="range" min="1" max="6" value="5"></label></section>
+<section id="controls3"><label>Trial budget <input id="time" type="range" min="1" max="160" value="50"></label><label><input type="checkbox" checked id="stop"> Stop on mismatch</label></section>
+<div id="paper"></div><p id="note" aria-live="polite"></p>
+<details><summary>Reading the figures</summary><p>Offline model • no experimental data. The sign basis is ordered xyz. 0 means plus and 1 means minus. Each history has three occurrences of each hidden letter. Plate 2 uses real quaternion coordinates A = (d,2,0,0) and B = (d,0,2,0), normalized. The original d = 1 spectrum is checked against exact integer results at load. Plate 3 uses the generic matrix rank certificate in rank.txt. Plate 4 prices only calls to the raw comparator. On small screens scroll the diagram horizontally.</p></details>
+<script>
+const $=i=>document.getElementById(i), H=Array.from({length:8},(_,i)=>i), bin=i=>i.toString(2).padStart(3,'0'), parity=i=>[...bin(i)].reduce((a,b)=>a^b,0), bit=(n,j)=>n>>(2-j)&1, labels=['','z','y','yz','x','xz','xy','xyz'], ink='#102e41',mut='#456477',teal='#00766a',red='#bb4823',blue='#405bb5',grid='#d3dede';
+let page=0,s='';
+const txt=(x,y,t,f=18,c=ink,a='start',font='Arial')=>s+='<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+f+'" text-anchor="'+a+'" style="font-family:'+font+'">'+t+'</text>',
+line=(x,y,X,Y,c=grid,w=1)=>s+='<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>',
+box=(x,y,w,h,c)=>s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+c+'"/>',
+dot=(x,y,r,c)=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',
+caption=(x,y,t)=>txt(x,y,t,15,mut,'start','monospace'),
+pct=x=>(100*x).toFixed(3)+'%';
+const opts=['01   Contact order','02   Interference','03   Lower bound','04   Retry cost'];
+document.querySelector('nav').innerHTML=opts.map((t,i)=>'<button onclick="view('+i+')">'+t+'</button>').join('');
+for(let i of H){$('hist').add(new Option(bin(i),i));if(i)$('live').add(new Option(labels[i],i))}
+$('live').value=2;$('hist').value=2;
+function head(title,sub){
+s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" role="img" aria-label="'+title+'">';
+box(0,0,1120,660,'#fffdf7');caption(42,44,'OBELISK  /  CORRESPONDENCES 25                                      0'+(page+1)+'     •     THEORY');txt(40,100,title,38,ink,'start','Georgia');txt(42,136,sub,19,mut);line(42,158,1078,158)}
+function foot(a,b,n){line(42,552,1078,552);txt(42,592,a,22,ink,'start','Georgia');txt(42,627,b,17,mut);$('paper').innerHTML=s+'</svg>';$('note').textContent=n}
+function schedule(){
+let m=+$('live').value,h=+$('hist').value,order=[0,1,0,2,1,2],cost=2**(bit(m,1)+bit(m,2));
+head('A second visit reverses each alternative','History '+bin(h)+'   /   live XOR = '+labels[m].split('').join(' ⊕ ')+'   /   keep sign '+bin(7-m)+'   /   tickets '+cost+' of 17');
+for(let j=0;j<3;j++){let y=266+j*91;txt(46,y+7,'xyz'[j],26,ink,'start','Georgia');line(102,y,880,y,grid,2);txt(913,y+6,bit(m,j)?'keep live':'test minus',19,bit(m,j)?teal:mut)}
+order.forEach((j,i)=>{let x=164+132*i,y=266+j*91,b=bit(h,j)^(order.indexOf(j)!=i);caption(x-25,207,'0'+(i+1)+'  '+['x','y','¬x','z','¬y','¬z'][i]);line(x,222,x,493,grid);dot(x,y,25,b?blue:teal);txt(x,y+7,b?'B':'A',21,'white','middle')});
+txt(45,525,'Output bit  '+parity(m&h)+'           Probe sign  '+(parity((7-m)&h)?'−':'+')+'           Forbidden sign  '+(parity(h)?'−':'+'),18,ink,'start','monospace');
+foot('Fold the live occupations by XOR. Test each remaining sign in the minus basis.','Blue and green indicate different updates of the same hidden qubit. The first raw report selects the parity frame.','The eight histories are coherent alternatives. Revealing the individual history is a destructive intervention. In this view you can inspect the algebraic paths without performing that measurement.')}
+function mul([a,b,c,d],[e,f,g,h]){return [a*e-b*f-c*g-d*h,a*f+b*e+c*h-d*g,a*g-b*h+c*e+d*f,a*h+b*g-c*f+d*e]}
+function spectrum(d,bad){
+let W=H.map(n=>{let [a,b,c]=[...bin(n)].map(Number),w=[a,b,1-a,c,1-b,1-c];if(bad)[w[1],w[2]]=[w[2],w[1]];return w.reduce((q,u)=>mul(u?[d,0,2,0]:[d,2,0,0],q),[1,0,0,0])});
+return H.map(i=>[0,1,2,3].reduce((sum,k)=>sum+H.reduce((a,j)=>a+W[j][k]*(parity(i&j)?-1:1),0)**2,0)/(64*(d*d+4)**6))}
+function interference(){
+let d=+$('q').value/10,bad=$('wrong').checked,V=spectrum(d,bad);
+head(bad?'One adjacent swap opens the forbidden channel':'The eighth amplitude vanishes exactly','Walsh weight  ‖Kₛ‖²    /    d = '+d.toFixed(1)+'    /    '+(bad?'wrong order':'certified order')+'    /    total '+V.reduce((a,b)=>a+b,0).toFixed(6));
+for(let k=0;k<=4;k++){let y=474-65*k;line(97,y,1072,y);txt(81,y+5,k*25+'%',15,mut,'end')}
+V.forEach((v,i)=>{let x=163+i*120,c=i==7?red:i==5?teal:blue;box(x-32,474-260*v,64,Math.max(2,v*260),c);txt(x,457-260*v,pct(v),16,c,'middle');txt(x,508,bin(i),18,c,'middle','monospace');txt(x,534,i==7?'forbidden':labels[7-i],15,c,'middle')});
+foot('All-minus mass   '+pct(V[7])+'      /      private reset channel 101   '+pct(V[5]),bad?'The swapped sequence fails the universal certificate. The reset label is for the intended order only.':'Seven positive-outcome settings cover unit mass. Repeated measurement of an individual history loses the cancellation.','The weights describe the three pre-fusion sign registers after matching. They are not the final ticket probabilities. The universal procedure includes the price of matching first parity reports.')}
+function rank(){
+let n=+$('size').value,N=2**n,r=[1,2,4,8,16,30,53][n];
+head('What survives the binary coefficient test?','Slots '+n+'   /   '+N+' words   /   generic column rank '+r+'   /   kernel dimension '+(N-r));
+for(let j=1;j<=6;j++){let y=208+51*(j-1),a=[1,2,4,8,16,30,53][j];txt(48,y+5,'n = '+j,18,j==n?teal:mut);box(122,y-13,6*2**j,22,'#efcbb7');box(122,y-13,6*a,22,j==n?teal:'#54718a');txt(135+6*2**j,y+4,a+' / '+2**j,16,ink)}
+caption(620,204,n==6?'AFFINE SUPPORTS AT SIX':'THE TWO GENERATORS AT FIVE');
+if(n<6){for(let i=0;i<32;i++){let a=[5,6,9,12,18,20],c=a.includes(i)?teal:a.includes(31-i)?blue:'#e2e8e9';box(620+55*(i%8),234+49*(i>>3),49,42,c);txt(644+55*(i%8),260+49*(i>>3),i,16,c[1]=='e'?mut:'white','middle')}}
+else {for(let [i,col] of [[0,teal],[1,blue],[2,teal]]){txt(620,267+62*i,[4,8,16][i]+' words',20,col);for(let j=0;j<2**(i+2);j++)box(732+j*20,247+62*i,16,23,col)}}
+txt(620,479,n==6?'The 8-word lift cancels over the integers.':'Weights 6, 6 and 12 exclude flat stabilizer support.',17,ink);
+foot(n==6?'Only three of 26,387 affine supports pass.':'Through five contacts, every nonzero kernel weight fails.','Bars show rank against total words. Peach marks nullity. The constraint comes from one forbidden stabilizer amplitude.','At length five the two colored sets have disjoint support. Taking their union gives the third nonzero word. Clifford histories require power-of-two weight. The rank-six test is necessary, and a physical construction proves sufficiency for one lift.')}
+function retry(){
+let n=+$('time').value,stop=$('stop').checked,p=i=>1-(16/17)**i,X=i=>87+5.88*i,Y=v=>487-270*v;
+head('Exact when delivered, with a random delay','Trial limit '+n+'    /    '+(stop?'abort at first mismatch':'complete every failed trial')+'    /    success per trial 1 in 17');
+for(let i=0;i<=4;i++){line(87,Y(i/4),1030,Y(i/4));txt(73,Y(i/4)+5,i*25+'%',15,mut,'end')}
+for(let j=0;j<=160;j++){if(j)line(X(j-1),Y(p(j-1)),X(j),Y(p(j)),teal,3);if(j%20==0)txt(X(j),515,j,15,mut,'middle')}
+line(X(n),Y(p(n)),X(n),487,red,2);dot(X(n),Y(p(n)),6,red);
+box(565,330,432,114,'#e7efee');caption(590,364,'DELIVERY PROBABILITY');txt(590,417,pct(p(n)),40,teal);
+foot('Expected contacts before delivery or cutoff   '+((stop?70:102)*p(n)).toFixed(2),'Horizontal axis counts trials. Unlimited retries give mean '+(stop?70:102)+' calls. A finite cutoff retains a flagged failure probability.','No independence assumption about earlier hidden states is needed. This is an exact model calculation. A successful output does not locate the material source.')}
+function draw(){[schedule,interference,rank,retry][page]()}
+function obstruction(){$('q').value=10;$('wrong').checked=false;draw()}
+function view(i){page=i;opts.forEach((_,j)=>{$('controls'+j).hidden=j!=i;document.querySelectorAll('nav button')[j].className=i==j?'on':''});draw()}
+document.querySelectorAll('input,select').forEach(e=>e.oninput=draw);
+if(!spectrum(1,false).every((v,i)=>Math.abs(v-([0.212544, 0.045056, 0.0256, 0.2048, 0.045056, 0.262144, 0.2048, 0.0])[i])<1e-12))throw Error('spectrum');
+view(0)
+</script></html>
