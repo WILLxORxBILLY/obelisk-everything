@@ -369,6 +369,15 @@ Full text: `new/start-fork/README.md`; replay `new/start-fork/replay.sh`. Checke
 - **The claw does not decide:** links between the same two points are silent to each other, and by step 110 a claw start can be turned into a start of links with the same meanings.
 - So the fork is supplied and testable: "links" is found wrong by E6 among six start things, read off acts (`silence_shows`). On the cut nets E6 is at the even places only.
 
+## Do pasts fill space? It turns on decision 3's two readings (Jan 2, Lincoln session, round 59; Pusey's open count after step 430)
+
+Full text: `new/agreeing-pasts/README.md`; replay `new/agreeing-pasts/replay.sh`. Checked twice by a separate agent, which broke the first answers; the filling rule with no names is its find.
+- **Any rule:** a past holds at most 2^n start things after n rounds (`PastBounds.count_le_pow`).
+- **Settled reading (P2):** by step 79 the only nameless pair-only law is "when they are other". With partners by lot, pasts that agree are thin: power about 2.25 (64^3 in the audit), and the part of their ball they fill falls (43, 29, 21, 14, 10 in 100). It is Pusey's 2.2 for all that can be made: the same joining.
+- **Weaker reading:** "each meets the one that is other to most of the same lines" reads only comparisons (names nothing) but looks at the company, and fills: the part filled grows (to 50 in 100 on 20^3; `Company.obl`).
+- **Controls:** meetings at next start things fill (at most (2n+1)^3, `count_le_box`) but give up "meanings only"; counting shared places fills even pair by pair but reads which meanings are places.
+- So whether pasts fill space turns on decision 3's two readings, in the rules tried. Not a decision of Billy's.
+
 ## What a thing has behind it (Jan 1, Pusey session, step 318)
 
 For problem 3, and for the audit's open point which class of things an experience reads.

@@ -1,0 +1,18 @@
+== sources
+all files match SHA256SUMS
+== Lean, Mathlib
+'PastBounds.count_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PastBounds.reach_next' depends on axioms: [propext, Quot.sound]
+'PastBounds.count_le_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+== .obl: the file, then each judgment turned over alone
+Company.obl: exit 0, 4 judgments, 4 of 4 refused when turned over
+== runs (fixed seeds, so the logs come out the same)
+meaning-16-0: as logged
+meaning-16-1: as logged
+company-16-0: as logged
+company-16-1: as logged
+next-16-0: as logged
+next-16-1: as logged
+half-16-0: as logged
+overlap-16-0: as logged
+ALL PASS

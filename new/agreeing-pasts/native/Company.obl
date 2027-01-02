@@ -1,0 +1,21 @@
+# The rule "each meets the one that is other to most of the same lines" reads comparisons only, but not the pair alone.
+# Lines u, v, w, s. u is other to v, to w and to s. Two worlds: in world 0, v is other to s and w is not; in world 1 the other way.
+# So in world 0, v shares one other with u (s), and w none: u meets v. In world 1 u meets w.
+# A judgment force(reads, k, target, answer) looks at the k-th class of worlds that the reads cannot tell apart, classes taken in the order of their first world.
+model Company {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+read u_v = [1, 1]
+read u_w = [1, 1]
+read u_s = [1, 1]
+read v_s = [1, 0]
+read w_s = [0, 1]
+read u_meets_v = [1, 0]
+# the whole table of comparisons settles whom u meets
+prove covers([u_v, u_w, u_s, v_s, w_s], u_meets_v)
+# the pair alone does not: u is other to v and to w in both worlds
+refute covers([u_v, u_w], u_meets_v)
+prove force([u_v, u_w, u_s], 0, u_meets_v, "free")
+# it takes a comparison between two others than u
+prove force([v_s], 0, u_meets_v, 1)
