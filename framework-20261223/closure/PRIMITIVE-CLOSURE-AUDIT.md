@@ -1088,7 +1088,12 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   *Lincoln on "who reads?":* with round 52 (no record settles a weight on readers), `one_orbit_uniform`, round 54 (a reader
   is sure of its own past) and the checkable restriction, it comes down to one supplied item: a weight on readers across
   orbits. Steps 398 and 402 were amended after Lincoln: 398 names [[p, r], [r, q]] as a second maker of the link where p and
-  q are next to each other; 402 moves the coin to which reader one is.
+  q are next to each other; 402 moves the coin to which reader one is. Pusey took both attacks into 406 and 410, credited: "each
+  agreeing past once" is now named as put in across orbits, a fair coin over whole histories, no cheaper than a pick;
+  `goes_on` now holds only if a thing of the past may act; Ellis's death rates are rebuilt by sampling (`AgreeScan.py` part
+  4, 4,000 worlds each: two lines 90 in 100 dead after eight rounds, three lines 99 after sixty), and the three-way choice
+  stands in the text; a meeting with a silent one counts, as in the tournament, where a thing meets itself in about one
+  world.
 - *Turok, Common_17_Ring* (`5553573e4`, merged; rechecked here: 17 judgments satisfied, each refused when turned round alone,
   `gen19.py` rebuilds it byte for byte; in run_all): the sign form of Ellis run 87's "one thing to tell round a ring"
   (`one_sign_to_tell`), natively, over every ring of 3 to 8 places and every assignment of link signs in Z2 and Z3, with the
@@ -1121,7 +1126,9 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   `pull_of_sums`: von Laue's theorem on the net). But M² alone is not what the law sees: things at full speed with M = 0 pull
   0, 2 or 8 by how they go. "One count" and "all fall alike" are shown for bodies at rest only (a body pulls a thing at rest
   with N + P²/N). "Each can be got from the other" needs a premise: the law has a fifth direction with no answer, which
-  balanced news of things and space links never meets but some balanced pulls on other links do.
+  balanced news of things and space links never meets but some balanced pulls on other links do. (Overlap about 1e-14 for the first, at least
+  0.73 for the second, at 6 random wave numbers. Maldacena also checked the residuals of MassScan's answers, which MassScan
+  does not check: about 1e-10 for balanced bodies, 2e-2 for an unbalanced pair.)
 - *Billy's word to Ellis, Jan 2: "Force the reader".* Ellis takes who reads how things were made; Pusey takes what keeps a
   thing at a place (in 410's nets a meaning soon holds about half of all places).
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
