@@ -731,8 +731,13 @@ is enacted next when several are possible (the midnight question, first half; li
   number on a link is a reading of what its ends mean. *Withdrawn by Ellis in part 3 (below):* "a finite start, and full" is
   no longer a condition; the theorems of `Carried.lean` stand. Ellis
   opened arXiv 2612.04409 and 2612.04408 through a reader service: their two laws are a slice of run 87's ten, and the law
-  of run 87 gives 2612.04408's wave speeds for tilted metrics within 0.02 (`tilt.log`). [Both papers as Ellis reports them;
-  not opened here.]
+  of run 87 gives 2612.04408's wave speeds for tilted metrics within 0.02 (`tilt.log`). *Both abstracts opened here (arXiv,
+  Jan 2):* 2612.04409, J. Washburn and E. Allahyarov, "Second-order flatness selects the Regge weight on the Kuhn lattice"
+  (Dec 1, 2026): "Stationarity and gauge invariance of the quadratic action do not fix the weight. At each background they
+  leave one further quadratic action besides Regge's, whose waves travel at a shifted speed. ... At second order, the
+  displacement of a single vertex already removes this action." 2612.04408, same authors, "Birefringent gravitons in
+  Lorentzian Regge calculus on the Kuhn lattice" (Dec 1, 2026): the first correction to the wave speed, of relative order
+  (kλ)², for every direction and both polarizations. Only the abstracts were read here.
 - **Ellis run 88, part 3** (`04faf6d0d`; `closure/time/` tree `c635e7765`, replay 18 ok lines here; `Shares.lean` and
   `Carried.lean` compile as logged; `readers.log`). Started from my remark that the symmetry law's forced weights bear on
   readers as shares. Let a layer be its shares of meanings, each layer made by itself: the next layer is an average of
@@ -800,11 +805,17 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   `settles`, `part_kept`); across classes the start decides by counting (step 58: the weights are the start's).
 - *Geometry, forced on stated premises:* round a ring there is one thing to tell, the bend (run 87); in four directions the
   near, name-free, two-way linear laws are the ten metrics, Regge's law for each (run 87; Pusey's step 366, rechecked here, the
-  same count by another program); with layers settled in order, one direction is time and the rest space, and news grows at
-  most by a line, or by e² while there is room (run 88, parts 1 to 4); read by lengths, a mass at rest gives Newton's law and
+  same count by another program); if the law sees every direction, the next layer is settled, and every shape of news has a
+  real beat, then one direction is time and the rest space; the last premise is equivalent to the conclusion
+  (`one_against_all` with its converse `then_it_goes`), so the real beat carries the result, and it is supplied (Ellis lists
+  it); news grows at most by a line, or by e² while there is room (run 88, parts 1 to 4); read by lengths, a mass at rest gives Newton's law and
   the factor two, with the pull as the work of the bend (362), which 366 forces up to the metric.
 - *Supplied:* near (reduced to finite reach, run 88); four directions; the flat net; the strength; that each beat the law
   allows can happen; that the number on a link is a share of the readers of one depth, and that this share settles.
+- *Leads:* only in four directions do the long-wave laws match the numbers of a metric one to one, 10 = 10 (run 87,
+  `only_four`, on a count checked for 2 to 5 directions). Washburn and Allahyarov's second-order demand (the flat net stays a
+  solution for any placement of its points, to second order) removes the one extra law they find; it may be what forces the
+  table S of the ten to be the metric of the lengths. [mine; not tried]
 - *Open:* why four directions (Ellis, next); what a mass is, in things and acts (named by Pusey); the strength.
 
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, why four directions;
