@@ -32,16 +32,16 @@ def rounds():
     secs = re.split(r'(?m)^(?=## \d+\. )', txt)
     who, head = {}, {}
     for s in secs:
-        m = re.match(r'## (\d+)\. The ([\w-]+) (wave|round)([^\n]*)', s)
+        m = re.match(r'## (\d+)\. The ([\w-]+(?: \d+)?) (wave|round)([^\n]*)', s)
         if not m:
             continue
         # two rounds are called "evening", so a section that names its own lines in the pin list ('the heads are the "evening1:" lines') is joined by that name
         own = re.search(r'the heads are the "(\w+):" lines', s)
-        name = own.group(1) if own else m.group(2).lower()
+        name = own.group(1) if own else m.group(2).lower().replace(' ', '')
         head[name] = (int(m.group(1)), '%s %s' % (m.group(2).capitalize(), m.group(3)), m.group(4).strip(' ()'))
-        rm = re.search(r'\bR(\d+) to R(\d+)\b', s)
+        rm = re.search(r'\bR(\d+) to R(\d+)(?: and R(\d+))?\b', s)
         if rm:
-            who[name] = list(range(int(rm.group(1)), int(rm.group(2)) + 1))
+            who[name] = list(range(int(rm.group(1)), int(rm.group(2)) + 1)) + ([int(rm.group(3))] if rm.group(3) else [])
             who[name] += [int(k) for k in re.findall(r'\bReader R(\d+) \(\d+ records', s) if int(k) not in who[name]]        # a reader that the section names apart, for the Drive files
     # two rounds can have one title ("The night round"). Then the day in the same heading tells them apart
     titles = [v[1] for v in head.values()]
@@ -62,11 +62,11 @@ def rounds():
 
 def lane_of(branch):
     """A short lane name for a branch: the branch name without its prefix, date and hash parts."""
-    b = re.sub(r'^(origin/)?(research|codex|claude)/', '', branch)
+    b = re.sub(r'^(origin/)?(research|codex|claude|frontier)/', '', branch)
     fixed = {'obelisk-shared-boundary': 'shared-boundary', 'entropy-geometric-frontier': 'entropy', 'fork-beal-saturation': 'fork-beal', 'frontier-symmetry-permanent': 'frontier-symmetry',
              'obelisk-framework-walkthrough': 'framework', 'obelisk-algorithm-walkthrough': 'algorithm ledger', 'obl-language-walkthrough': 'obl-language', 'turok-files': 'turok', 'finster-ten-words': 'finster ten words',
              'charming-lamport-jwhw0a': 'Beal pick-up', 'ellis-least-gap': 'Ellis', 'lincoln-primitive-closure': 'Lincoln', 'joint-acquisition-frontier': 'joint frontier', 'consolidated': 'Codex base',
-             'modest-ramanujan-xt1cwm': 'deep pass', 'great-clarke-ndze9b': 'great-clarke', 'vibrant-mccarthy-nh87j8': 'vibrant-mccarthy'}
+             'obelisk-visual-atlas': 'this atlas', 'modest-ramanujan-xt1cwm': 'deep pass', 'great-clarke-ndze9b': 'great-clarke', 'vibrant-mccarthy-nh87j8': 'vibrant-mccarthy'}
     b = re.sub(r'-20\d{6}', '', b)
     for k, v in fixed.items():
         if b.startswith(k):
@@ -160,8 +160,8 @@ def node_round(n, rnds, first):
     which read the night round (AUDIT.md section 0). For a later claim it is the round of the first record that its own 'sources' field cites,
     and the word in that field must be the word in the round's title. Computed here."""
     hit = []
-    for word, ids in re.findall(r'\b([A-Za-z]+) \(([^)]*)\)', n['sources']):
-        of = [r for i in re.findall(r'\bR\d+(?=-\d)', ids) for r in rnds if i in r['readers'] and r['title'].lower().startswith(word.lower())]
+    for word, ids in re.findall(r'\b([A-Za-z]+\d*) \(([^)]*)\)', n['sources']):
+        of = [r for i in re.findall(r'\bR\d+(?=-\d)', ids) for r in rnds if i in r['readers'] and r['title'].lower().replace(' ', '').startswith(word.lower())]
         hit += [of[0]['id']] if of and of[0]['id'] not in hit else []
     own = first or (not hit and re.match(r'(?:[RPC]\d+\b|handoff|this audit)', n['sources']))       # a claim of a release that the audit read
     if not own and not hit:

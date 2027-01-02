@@ -1,6 +1,6 @@
 """Does tools/check.py notice damage? Copies the atlas data, plants one fault at a time, runs the check on the copy and expects a failure
 that names the fault. Own code, standard library. Exits 1 if any fault goes unnoticed."""
-import json, os, re, shutil, subprocess, sys, tempfile
+import json, os, random, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
@@ -52,6 +52,15 @@ def swap(o, a, b):
 def misstep(o):
     n = o['exhibits']['cover']['next']
     n[5][0], n[6][0] = n[6][0], n[5][0]
+
+
+def change_places(o):
+    """two quotes of unlike height, both in the sample that tools/check.py counts again"""
+    c = o['cells']
+    at = {c[k]: k for k in range(3, len(c), 4) if c[k] >= 0}
+    some = random.Random(11).sample(range(len(at)), 240)
+    a, b = some[0], next(i for i in some if abs(c[at[i] - 1] - c[at[some[0]] - 1]) > 500)
+    c[at[a]], c[at[b]] = b, a
 
 
 FAULTS = [
@@ -113,7 +122,7 @@ FAULTS = [
     ('an open claim of the deep pass is shown as proved by it', edit('papers.js', lambda o: next(c for c in o['claims'] if c['holds'] == 'open').update(holds='proved')), 'the page holds the verdicts of the notes'),
     ('a known result is shown as new', edit('papers.js', lambda o: next(c for c in o['claims'] if c['known'] == 'superseded').update(known='new')), 'the page holds the verdicts of the notes'),
     ('the words behind a verdict are altered', edit('papers.js', lambda o: o['claims'][0]['quotes'][0].__setitem__(2, 'This is new in every respect.')), 'every verdict quotes its source word for word'),
-    ('two quotes of the landscape change places', edit('islands.js', lambda o: o['cells'].__setitem__(slice(None), (lambda c, a, b: [*c[:a], c[b], *c[a + 1:b], c[a], *c[b + 1:]])(o['cells'], *sorted([next(k for k in range(3, len(o['cells']), 4) if o['cells'][k] == 7), next(k for k in range(3, len(o['cells']), 4) if o['cells'][k] == 2500)])))), 'the height of a column is the likeness'),
+    ('two quotes of the landscape change places', edit('islands.js', change_places), 'the height of a column is the likeness'),
     ('the ground between two groups is raised', edit('islands.js', lambda o: [o['cells'].__setitem__(k - 1, 6000) for k in [k for k in range(3, len(o['cells']), 4) if o['cells'][k] < 0][:4000]]), 'at each of 89 levels the land falls into the same groups'),
     ('one lane is said to have had another one that it never read', edit('islands.js', lambda o: o['past'].__setitem__(0, '2' * len(o['past'][0]))), 'who had whom agrees with the order of reading'),
     ('one word in an old passage is changed', edit('corrections.js', lambda o: o['words'].__setitem__(3, o['words'][3] + ' never')), 'every edition of every document is exactly what crosses its layer'),

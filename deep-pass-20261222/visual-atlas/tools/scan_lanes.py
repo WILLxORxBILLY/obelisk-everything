@@ -90,7 +90,7 @@ def lanes_of(C, heads, notes):
         if b.startswith('claude/'):
             continue
         ch = chain(c)
-        named = next((h for t in re.findall(r'(?<![0-9a-z])[0-9a-f]{7,10}(?![0-9a-z])', b) for h in [full(t)] if h in ch), None)
+        named = next((h for t in re.findall(r'(?<![0-9a-z])[0-9a-f]{7,10}(?![0-9a-z])', b) + [notes['starts'].get(b, '-')] for h in [full(t)] if h in ch), None)
         stop = set(chain(named)) if named else set() if b == notes['base'] else base
         for h in ch:
             if h not in stop:

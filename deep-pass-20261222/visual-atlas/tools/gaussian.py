@@ -695,12 +695,18 @@ def theorem_5():
     return 'the identity for the lower bound, expanded with integers: %d monomials on each side; the polynomial for the upper bound: %d monomials, every coefficient positive, the smallest %d, and it vanishes exactly in the centres of the faces; in the same chart the first polynomial has positive coefficients too, and it vanishes exactly on the edges and in the centre; %d states with rational amplitudes: Z and the purities equal the contraction of the state vector; the heights of the passes and of the other saddles, and the two facts about g, exactly in numbers x + y times the root of 2; on 2,000 points of the sphere of part (b) the least amount is not below the bound' % (len(left), len(high), min(high.values()), k)
 
 
+# left multiplication by the quaternion units i, j, k on four real numbers: signed permutations of four copies
+QUATERNIONS = [[[F(v) for v in r] for r in M] for M in (
+    [[0, -1, 0, 0], [1, 0, 0, 0], [0, 0, 0, -1], [0, 0, 1, 0]], [[0, 0, -1, 0], [0, 0, 0, 1], [1, 0, 0, 0], [0, -1, 0, 0]], [[0, 0, 0, -1], [0, 0, -1, 0], [0, 1, 0, 0], [1, 0, 0, 0]])]
+
+
 def theorem_6():
     k = below = 0
     for (a, b, c), N in [((1, 1, 1), 1), ((2, 1, 1), 1), ((1, 1, 1), 2), ((2, 1, 1), 2), ((1, 2, 1), 2), ((1, 1, 2), 3), ((2, 2, 1), 2), ((2, 1, 2), 3)]:
         V = [r[:N] for r in unitary(a + b + c)]
         f, M = three(V, a, b, c)
         assert by_states(slater(V, a, b, c), a, b, c) == f
+        assert whole(det(add(*(kron(m, u) for m, u in zip(M, QUATERNIONS))))) == f[0]      # the determinant of [GL26] for three signed permutations of four copies
         k += 1
     for _ in range(60):                                                   # both inequalities of (14) on exact samples
         N = rnd.choice((2, 2, 3))
@@ -765,7 +771,7 @@ def theorem_6():
             left, right = whole(det(add(*(kron(m, q) for m, q in zip(P, (SX, SY, SZ)))))) ** 2, purity(P[0]) * purity(P[1]) * purity(P[2])
             assert left < right if bend else left == right
         e += 1
-    return '%d random rational Slater determinants with up to five modes: Z and the three purities equal the contraction of the state vector; %d random rational pure states with pairing: part (b); both inequalities of (14) on %d exact samples with two or three particles, and there the right side of Theorem 2 (a) is 32 times the trace; %d commuting triples with abc = 0: equal sides, and strict as soon as abc is not 0; identity (15) at %d points' % (k, pairing, below, e, g)
+    return '%d random rational Slater determinants with up to five modes: Z and the three purities equal the contraction of the state vector, and Z equals the determinant of Gass and Levin for the quaternion units; %d random rational pure states with pairing: part (b); both inequalities of (14) on %d exact samples with two or three particles, and there the right side of Theorem 2 (a) is 32 times the trace; %d commuting triples with abc = 0: equal sides, and strict as soon as abc is not 0; identity (15) at %d points' % (k, pairing, below, e, g)
 
 
 def theorem_7():

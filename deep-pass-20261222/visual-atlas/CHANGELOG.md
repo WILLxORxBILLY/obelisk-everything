@@ -2,6 +2,12 @@
 
 Agent-written. Newest first.
 
+## 16. Version 118 of the deep pass: the round of 2 January
+- **New data.** 93 claims, 89 relations, 4,494 records of 74 readers, 209 pinned commits. Seven new claims, and none changes the verdict: none of O1 to O4 is forced. Two of them are countermodels, for O2 and for O3.
+- **Two new lanes** in the picture of who read whom, and this atlas itself. Of the other 50 lanes, 21 have a commit of the atlas in their past, directly or through another lane. So their agreement with it is not independent, and the view shows that.
+- **Credit.** The formula for Z with three positive matrices is a case of a formula of Gass and Levin of 23 December. The note said that it had found none. It is corrected in the theorem, the table and the references.
+- No label of a card is cut any more, and a check looks at all of them.
+
 ## 15. What was corrected, and what a small value says
 - **A new view: [corrections.html](corrections.html).** Every document of the deep pass through all its editions, as a block of glass. From above it is the page: each brick is one passage, as wide as it has words. Downwards lie the earlier editions, one layer each. A solid plate inside the block is a change of words. It is black if the new words name a finding of an audit.
 - Open a passage, and every version stands there, the old words struck out and the new ones underlined, with the finding that asked for the change: what was wrong, and what to do.

@@ -120,6 +120,12 @@ A tenth AI referee read Theorem 2 (d) and Theorem 8, derived every step again, a
 
 The referee did not check the proofs of the other theorems, the Lean files, the figures, the programs of this atlas, or the outside literature.
 
+### Found by our own search, after atlas 15
+
+| No. | What was wrong | What was done |
+|---|---|---|
+| G44 | **Credit.** The note said that it had found nothing like Theorem 6 in the literature. The formula for Z in its part (a) is a case of a formula of Gass and Levin of 23 December 2026, for permuted copies in three regions and a fixed number of particles | fixed: in the theorem, in the table and in the references. An exact test compares the two determinants |
+
 ## B. The mathematics of the pictures
 
 | # | Found | Done |

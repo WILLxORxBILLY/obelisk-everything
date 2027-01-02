@@ -63,12 +63,12 @@ def data_checks():
     txt = read(os.path.join(DEEP, 'BACKFILL-20261231.md'))
     told = {}
     for sec in re.split(r'(?m)^(?=## )', txt):
-        m = re.search(r'\bR(\d+) to R(\d+)\b[^.]*?[(;,] ?(\d+) records', sec) or re.search(r'\bR(\d+) to R(\d+)\b.*?\bTheir (\d+) records', sec, re.S)
-        if m and re.match(r'## \d+\. The [\w-]+ (?:wave|round)', sec):
-            told['R%s' % m.group(1), 'R%s' % m.group(2)] = int(m.group(3))
+        m = re.search(r'\bR(\d+) to R(\d+)((?: and R\d+)*)\b[^.]*?[(;,] ?(\d+) records', sec) or re.search(r'\bR(\d+) to R(\d+)(\b).*?\bTheir (\d+) records', sec, re.S)
+        if m and re.match(r'## \d+\. The [\w-]+(?: \d+)? (?:wave|round)', sec):
+            told['R%s' % m.group(1), 'R%s' % m.group(2), *re.findall(r'R\d+', m.group(3))] = int(m.group(4))
             for k, n in re.findall(r'\bReader (R\d+) \((\d+) records', sec):      # a reader that the section names apart
                 told[k, k] = int(n)
-    span = lambda a, b: ['R%d' % k for k in range(int(a[1:]), int(b[1:]) + 1)]
+    span = lambda a, b, *more: ['R%d' % k for k in range(int(a[1:]), int(b[1:]) + 1)] + list(more)
     mine = {k: sum(per[x] for x in span(*k)) if any(set(span(*k)) <= set(r['readers']) for r in meta['rounds']) else None for k in told}
     same('records of each round and the number its own section of BACKFILL-20261231.md states', mine, told)
     ok('every reader of a round that has a section is in one of these numbers', {x for r in meta['rounds'][1:] for x in r['readers']} - {x for k in told for x in span(*k)} <= {'R%d' % k for k in range(14, 20)}, 'the section of R14 to R19 states no number')
@@ -846,6 +846,7 @@ def page_checks(dag):
     ok('claims: drawing budget', st['calls'] <= 90 and st['triangles'] <= 900000, '%d draw calls (at most 90), %d triangles (at most 900,000)' % (st['calls'], st['triangles']))
     src = {r['id']: r['claim'] for _, p in readers() for r in jsonl(p)}
     o, B = P['claims']['probe'], {n['id']: n for n in read_js('claims.js')['nodes']}
+    ok('claims: no label of a card is cut', o['opens']['cut'] == [], o['opens']['cut'][:4] or '%d cards' % len(dag['nodes']))
     ok('claims: the page opens on the plate alone, no word is under 11 pixels, and a key is in sight', o['opens']['mode'] == '2d' and o['opens']['least'] >= 10.999 and o['opens']['key'] == len(read_js('encodings.js')['colour']['roles']) + 5, o['opens'])
     down, todo = set(), ['S-lift']                            # what rests on the withdrawn premise, counted here from dag.json
     while todo:

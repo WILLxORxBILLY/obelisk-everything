@@ -3,7 +3,7 @@ window.PROBES = {
   /* does the claim plate obey the encoding contract? The three tests of algebraic visualization design */
   claims() {
     /* how the page opens: on the plate alone, and no word under 11 pixels (the numbers in the triangles are signs, not words) */
-    const sv = document.querySelector('#stage2 svg.plate'), px = sv.getBoundingClientRect().width / sv.viewBox.baseVal.width, opens = { mode: atlasView.S.mode, least: Math.min(...[...sv.querySelectorAll('text')].filter((t) => !t.closest('.rev')).map((t) => +t.getAttribute('font-size'))) * px, key: document.querySelectorAll('.strip span').length };
+    const sv = document.querySelector('#stage2 svg.plate'), px = sv.getBoundingClientRect().width / sv.viewBox.baseVal.width, opens = { mode: atlasView.S.mode, least: Math.min(...[...sv.querySelectorAll('text')].filter((t) => !t.closest('.rev')).map((t) => +t.getAttribute('font-size'))) * px, key: document.querySelectorAll('.strip span').length, cut: [...sv.querySelectorAll('text')].filter((t) => t.textContent.endsWith('\u2026')).map((t) => t.textContent) };
     /* a withdrawn premise and what falls with it are crossed out, and no role colour says so */
     atlasView.withdraw('S-lift'); const fell = [...sv.querySelectorAll('.n.fall')].map((g) => g.dataset.n).sort(), struck = [...sv.querySelectorAll('.n .xo')].filter((x) => getComputedStyle(x).display !== 'none').map((x) => x.closest('.n').dataset.n).sort(), ink = [...new Set([...sv.querySelectorAll('.n.fall .xo, .n.cut .xo')].map((x) => getComputedStyle(x).stroke))];
     document.querySelector('#banner .btn').click(); atlasView.setMode('both');

@@ -178,7 +178,7 @@ def main():
     order = sorted(last, key=lambda b: (O.rank[last[b]], lane_of(b).lower()))
     ix = {b: i for i, b in enumerate(order)}
     P = [(r, b, c) for b in order for r, x, c in P if x == b]  # lane by lane, and in the order of the pin list
-    L = [dict(id=lane_of(b), branch=b, by='Claude' if b.startswith('claude/') else 'Codex', n=O.mask[b].bit_count(), foot=min(O.rank[h] for h in O.lane if O.lane[h] == b), head=max(O.rank[h] for h in O.lane if O.lane[h] == b), pins=[]) for b in order]
+    L = [dict(id=lane_of(b), branch=b, by='Claude' if b.startswith('claude/') else 'Codex' if re.match('(codex|research)/', b) else 'not stated', n=O.mask[b].bit_count(), foot=min(O.rank[h] for h in O.lane if O.lane[h] == b), head=max(O.rank[h] for h in O.lane if O.lane[h] == b), pins=[]) for b in order]
     size = (len(O.seq) + 7) // 8
     for k, (r, b, c) in enumerate(P):
         best, tie = O.tight(c)

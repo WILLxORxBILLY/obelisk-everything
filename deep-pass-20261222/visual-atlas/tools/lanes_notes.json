@@ -1,5 +1,5 @@
 {
- "_note": "Agent-written. 'writers' says which lane a writing session belongs to: each entry is one commit, and every commit with the same session line in its message belongs to the same lane. Codex lanes need no entry: their branches do not share commits, apart from the base that the branch name states. 'claims' gives the file behind a claim of the graph that cites no reader record, so that its lane and commit can be found.",
+ "_note": "Agent-written. 'writers' says which lane a writing session belongs to: each entry is one commit, and every commit with the same session line in its message belongs to the same lane. Codex lanes need no entry: their branches do not share commits, apart from the base that the branch name states. 'starts' gives the base of a branch whose name does not state it: BACKFILL-20261231.md, section 16, names the commit, and git merge-base agrees. 'claims' gives the file behind a claim of the graph that cites no reader record, so that its lane and commit can be found.",
  "deep": "claude/modest-ramanujan-xt1cwm",
  "base": "codex/consolidated-20261228",
  "writers": {
@@ -33,7 +33,13 @@
   ],
   "claude/ellis-least-gap-20270101": [
    "b0eafe164"
+  ],
+  "claude/obelisk-visual-atlas-20270101": [
+   "e99629536"
   ]
+ },
+ "starts": {
+  "frontier/quaternionic-descent": "21ee3c6e0"
  },
  "claims": {
   "O1-happen": {
@@ -84,6 +90,16 @@
   "fa16408896f2 0718de0bfb81": "yes",
   "b0eafe164392 3f8d14c51a3f": "yes",
   "7d38eda279c3 cf2eac38bae8": "yes",
-  "aa1a22c912f0 1665b7813b59": "yes"
+  "aa1a22c912f0 1665b7813b59": "yes",
+  "ee2301cc8073 1665b7813b59": "a table of folder names, used to write labels. It does not show that the atlas had read the folder",
+  "ee2301cc8073 254357de45c6": "a table of folder names, used to write labels. It does not show that the atlas had read the folder",
+  "ee2301cc8073 5d8bbb725099": "a table of folder names, used to write labels. It does not show that the atlas had read the folder",
+  "ee2301cc8073 811120fbead3": "a table of folder names, used to write labels. It does not show that the atlas had read the folder",
+  "cccd56c7d21e b1f7e2ec392e": "yes",
+  "cccd56c7d21e b2af2ad8fcc4": "yes",
+  "cccd56c7d21e 7d38eda279c3": "yes",
+  "cccd56c7d21e 3301c195d42e": "yes",
+  "cccd56c7d21e cf2eac38bae8": "yes",
+  "318be64bbdbc e6086dbcef4c": "yes"
  }
 }
