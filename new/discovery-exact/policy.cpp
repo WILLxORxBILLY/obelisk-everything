@@ -34,17 +34,23 @@ vector<int> cover(S s,S goal,int j,int budget){
  return ys;
 }
 struct Step{int x,f,b;S s;};
+map<pair<int,int>,vector<int>> selected;
 bool realize(vector<int> path,S goal,int left,I expected){
  vector<Step> trace;S s=full;I t=0;int b=left;
  for(int i=0;i+1<(int)path.size();i++){
     int j=path[i];S next=s;
     for(int y:chart[j].v)if((goal&hits[y]).none())next&=~hits[y];
-    for(int x:cover(s,next,j,b)){
+    vector<int> probes;
+    if(selected.empty()||path[0]==0)probes=cover(s,next,j,b);
+    else probes=selected.at({path[0],i});
+    for(int x:probes){
        if(x<0)return false;
+       assert(chart[j].reach[0][x]&&(s&hits[x]).any());
        S p=s&hits[x];trace.push_back({x,j,b,p});
        I y=paid(p,grow(zero,x),j,b);if(y>=BIG)return false;
        t+=y;s^=p;b--;
     }
+    assert(s==next);
     int a=0;while(a<8&&chart[j].to[a]!=path[i+1])a++;
     assert(a<8);trace.push_back({-1-a,j,b,s});t+=W*s.count();b--;
  }
@@ -79,6 +85,11 @@ void cold(){
 }
 int main(int argc,char**argv){
  start("possible.ids",argv[1]);string path=argv[2];report.open(path+".choices");
+ if(argc>3){
+    ifstream inp(argv[3]);int f,j,n;
+    while(inp>>f>>j>>n)for(int i=0,x;i<n;i++){inp>>x;selected[{f,j}].push_back(x);}
+    assert(selected.size()==3*N);
+ }
  vector<Row> rows;int changed=0;
  for(int f:roots){
     auto opts=candidates(f,false);Option o;
