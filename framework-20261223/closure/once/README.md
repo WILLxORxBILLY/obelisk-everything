@@ -12,6 +12,8 @@ Run 105 got just three directions from one sentence: a step is *one* act, and af
 
 ## The answer
 
+> **Run 107 (`../where/README.md`) takes up the weakest point.** Places need not be given: every world has them, as things that are each two other. Then who surely takes a link stays where they are, and only the open act carries over. But which places are near is not given by the core, and at a place any number of links can meet. So the three stays in the cell of who moves.
+
 **Two acts are none. A step that is taken for sure can be told by nobody. A step is one act just if it is open, to stay or to go, and each of the two counts once.**
 
 | Going along y counts ... | What becomes of x | |

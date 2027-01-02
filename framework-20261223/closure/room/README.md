@@ -12,6 +12,8 @@ Run 103: the past holds the world together, if nothing that was written down is 
 
 ## The answer
 
+> **Run 107 (`../where/README.md`): the new room is new places.** Each new cell opens one place into three.
+
 | Could it come from ... | |
 |---|---|
 | ... acts? | **No.** All that is made is a sum of start things [Lean: `acts_make_no_room`] |
