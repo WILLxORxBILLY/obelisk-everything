@@ -1287,3 +1287,12 @@ For hard problem 3, and for all who have sources, charges or bodies.
 - **Added the same day, on the Finster session's rule to count only made facts:** eight places lie on four axes (`four_axes`), three to go along, with made links among their six places, and one, c, which is other to all four made facts. The 36 choices of places of run 107 belong to the 36 made things, each to one (`made.log`). So whoever writes picks the places, and no choice is left. The cube rests on a choice.
 - **Put right:** for a thing at rest the pull is only half, unless clocks are slow there too (Pusey session).
 - **Next:** how do the axes of many records join; why should there be walls; why do new things come in?
+
+## What a charge is: which of two alike (Jan 2, Pusey session, step 534)
+
+For hard problem 2, and for all who have names, twins or forces.
+- **Which of n alike things is which is a name, and names are free at each place.** What that leaves over round a square is a force (`checks/WhichIsWhich.lean`).
+- **With a mass it can only mix up the names** (`with_mass`): 0, 1 and 3 angles for 1, 2 and 3 alike. Without a mass it can turn the i as well (`without_mass`): 1, 4 and 9.
+- **So one thing with a mass, alone of its kind, feels no force. Two alike feel one, and come with two opposite charges and one mass** (`opposite`; `checks/WhichIsWhichScan.py`).
+- **From three alike on a force acts on itself** (`three_alike`). Light goes through light.
+- **Put in:** how many alike things a place holds. **Open:** why two or three, and the strength.
