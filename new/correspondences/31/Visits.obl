@@ -1,0 +1,305 @@
+model Source { port [x,y,z,a,b,c] compare = [8,16,32,1,2,4] }
+q1 = x
+q2 = y
+q3 = other(x,y)
+q4 = z
+q5 = other(x,z)
+q6 = other(y,z)
+q7 = other(other(x,y),z)
+q8 = a
+q9 = other(x,a)
+q10 = other(y,a)
+q11 = other(other(x,y),a)
+q12 = other(z,a)
+q13 = other(other(x,z),a)
+q14 = other(other(y,z),a)
+q15 = other(other(other(x,y),z),a)
+q16 = b
+q17 = other(x,b)
+q18 = other(y,b)
+q19 = other(other(x,y),b)
+q20 = other(z,b)
+q21 = other(other(x,z),b)
+q22 = other(other(y,z),b)
+q23 = other(other(other(x,y),z),b)
+q24 = other(a,b)
+q25 = other(other(x,a),b)
+q26 = other(other(y,a),b)
+q27 = other(other(other(x,y),a),b)
+q28 = other(other(z,a),b)
+q29 = other(other(other(x,z),a),b)
+q30 = other(other(other(y,z),a),b)
+q31 = other(other(other(other(x,y),z),a),b)
+q32 = c
+q33 = other(x,c)
+q34 = other(y,c)
+q35 = other(other(x,y),c)
+q36 = other(z,c)
+q37 = other(other(x,z),c)
+q38 = other(other(y,z),c)
+q39 = other(other(other(x,y),z),c)
+q40 = other(a,c)
+q41 = other(other(x,a),c)
+q42 = other(other(y,a),c)
+q43 = other(other(other(x,y),a),c)
+q44 = other(other(z,a),c)
+q45 = other(other(other(x,z),a),c)
+q46 = other(other(other(y,z),a),c)
+q47 = other(other(other(other(x,y),z),a),c)
+q48 = other(b,c)
+q49 = other(other(x,b),c)
+q50 = other(other(y,b),c)
+q51 = other(other(other(x,y),b),c)
+q52 = other(other(z,b),c)
+q53 = other(other(other(x,z),b),c)
+q54 = other(other(other(y,z),b),c)
+q55 = other(other(other(other(x,y),z),b),c)
+q56 = other(other(a,b),c)
+q57 = other(other(other(x,a),b),c)
+q58 = other(other(other(y,a),b),c)
+q59 = other(other(other(other(x,y),a),b),c)
+q60 = other(other(other(z,a),b),c)
+q61 = other(other(other(other(x,z),a),b),c)
+q62 = other(other(other(other(y,z),a),b),c)
+q63 = other(other(other(other(other(x,y),z),a),b),c)
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read zero = other(one,one)
+case ref5 = [q5,q5,q5,q5,q5,q5,q5,q5,q5,q5,q5,q5,q5,q5,q5,q5,q5,q5,q5,q5,q5,q5,q5,q5,q5,q5,q5,q5]
+case ref8 = [q8,q8,q8,q8,q8,q8,q8,q8,q8,q8,q8,q8,q8,q8,q8,q8,q8,q8,q8,q8,q8,q8,q8,q8,q8,q8,q8,q8]
+case ref13 = [q13,q13,q13,q13,q13,q13,q13,q13,q13,q13,q13,q13,q13,q13,q13,q13,q13,q13,q13,q13,q13,q13,q13,q13,q13,q13,q13,q13]
+case ref51 = [q51,q51,q51,q51,q51,q51,q51,q51,q51,q51,q51,q51,q51,q51,q51,q51,q51,q51,q51,q51,q51,q51,q51,q51,q51,q51,q51,q51]
+case ref54 = [q54,q54,q54,q54,q54,q54,q54,q54,q54,q54,q54,q54,q54,q54,q54,q54,q54,q54,q54,q54,q54,q54,q54,q54,q54,q54,q54,q54]
+case ref62 = [q62,q62,q62,q62,q62,q62,q62,q62,q62,q62,q62,q62,q62,q62,q62,q62,q62,q62,q62,q62,q62,q62,q62,q62,q62,q62,q62,q62]
+case z0slot0 = [turn(q9,q54),turn(q41,q54),turn(q9,q54),turn(q41,q54),turn(q25,q54),turn(q57,q54),turn(q57,q54),turn(q25,q54),turn(q9,q54),turn(q25,q54),turn(q57,q54),turn(q41,q54),turn(q26,q54),turn(q58,q54),turn(q58,q54),turn(q26,q54),turn(q18,q54),turn(q26,q54),turn(q58,q54),turn(q50,q54),turn(q19,q54),turn(q11,q54),turn(q43,q54),turn(q51,q54),turn(q60,q54),turn(q44,q54),turn(q52,q54),turn(q53,q54)]
+read hit0slot0 = compare(q54,z0slot0)
+read g0slot0 = other(compare(q5,z0slot0),compare(q5,ref54))
+read miss0slot0 = other(one,hit0slot0)
+read low0slot0 = other(hit0slot0,g0slot0)
+read goal0slot0bit0 = [0,1,0,1,1,0,0,1,0,1,0,1,0,1,1,0,0,0,1,1,0,1,0,1,1,0,1,1]
+read err0slot0b0 = other(other(low0slot0,g0slot0),goal0slot0bit0)
+prove force(one,1,err0slot0b0,0)
+read goal0slot0bit1 = [1,0,1,0,0,1,1,0,1,0,1,0,1,0,0,1,1,1,0,0,1,0,1,0,0,1,0,0]
+read err0slot0b1 = other(miss0slot0,goal0slot0bit1)
+prove force(one,1,err0slot0b1,0)
+read goal0slot0bit2 = [0,0,0,0,1,0,0,1,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,0,1,1]
+read err0slot0b2 = other(g0slot0,goal0slot0bit2)
+prove force(one,1,err0slot0b2,0)
+case z0slot1 = [turn(q18,q54),turn(q18,q54),turn(q50,q54),turn(q50,q54),turn(q19,q54),turn(q19,q54),turn(q51,q54),turn(q51,q54),turn(q52,q54),turn(q52,q54),turn(q53,q54),turn(q53,q54),turn(q11,q54),turn(q43,q54),turn(q11,q54),turn(q43,q54),turn(q44,q54),turn(q44,q54),turn(q13,q54),turn(q46,q54),turn(q60,q54),turn(q60,q54),turn(q29,q54),turn(q30,q54),turn(q13,q54),turn(q29,q54),turn(q30,q54),turn(q46,q54)]
+read hit0slot1 = compare(q54,z0slot1)
+read g0slot1 = other(compare(q5,z0slot1),compare(q5,ref54))
+read miss0slot1 = other(one,hit0slot1)
+read low0slot1 = other(hit0slot1,g0slot1)
+read goal0slot1bit0 = [0,0,1,1,0,0,1,1,1,1,1,1,1,0,1,0,0,0,1,1,1,1,0,1,1,0,1,1]
+read err0slot1b0 = other(other(low0slot1,g0slot1),goal0slot1bit0)
+prove force(one,1,err0slot1b0,0)
+read goal0slot1bit1 = [1,1,0,0,1,1,0,0,0,0,0,0,0,1,0,1,1,1,0,0,0,0,1,0,0,1,0,0]
+read err0slot1b1 = other(miss0slot1,goal0slot1bit1)
+prove force(one,1,err0slot1b1,0)
+read goal0slot1bit2 = [0,0,1,1,0,0,1,1,1,1,1,1,1,0,1,0,0,0,1,0,0,0,0,1,1,0,1,0]
+read err0slot1b2 = other(g0slot1,goal0slot1bit2)
+prove force(one,1,err0slot1b2,0)
+case z0slot2 = [turn(q36,q54),turn(q37,q54),turn(q38,q54),turn(q39,q54),turn(q36,q54),turn(q37,q54),turn(q38,q54),turn(q39,q54),turn(q22,q54),turn(q23,q54),turn(q22,q54),turn(q23,q54),turn(q36,q54),turn(q37,q54),turn(q38,q54),turn(q39,q54),turn(q13,q54),turn(q15,q54),turn(q46,q54),turn(q15,q54),turn(q29,q54),turn(q30,q54),turn(q63,q54),turn(q63,q54),turn(q22,q54),turn(q23,q54),turn(q15,q54),turn(q63,q54)]
+read hit0slot2 = compare(q54,z0slot2)
+read g0slot2 = other(compare(q5,z0slot2),compare(q5,ref54))
+read miss0slot2 = other(one,hit0slot2)
+read low0slot2 = other(hit0slot2,g0slot2)
+read goal0slot2bit0 = [0,0,1,1,0,0,1,1,1,1,1,1,0,0,1,1,1,0,1,0,0,1,0,0,1,1,0,0]
+read err0slot2b0 = other(other(low0slot2,g0slot2),goal0slot2bit0)
+prove force(one,1,err0slot2b0,0)
+read goal0slot2bit1 = [1,1,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,1,0,1,1,0,1,1,0,0,1,1]
+read err0slot2b1 = other(miss0slot2,goal0slot2bit1)
+prove force(one,1,err0slot2b1,0)
+read goal0slot2bit2 = [0,0,1,1,0,0,1,1,0,0,0,0,0,0,1,1,1,0,0,0,0,1,0,0,0,0,0,0]
+read err0slot2b2 = other(g0slot2,goal0slot2bit2)
+prove force(one,1,err0slot2b2,0)
+case z1slot0 = [turn(q9,q5),turn(q41,q5),turn(q9,q5),turn(q41,q5),turn(q25,q5),turn(q57,q5),turn(q57,q5),turn(q25,q5),turn(q9,q5),turn(q25,q5),turn(q57,q5),turn(q41,q5),turn(q26,q5),turn(q58,q5),turn(q58,q5),turn(q26,q5),turn(q18,q5),turn(q26,q5),turn(q58,q5),turn(q50,q5),turn(q19,q5),turn(q11,q5),turn(q43,q5),turn(q51,q5),turn(q60,q5),turn(q44,q5),turn(q52,q5),turn(q53,q5)]
+read hit1slot0 = compare(q5,z1slot0)
+read g1slot0 = other(compare(q51,z1slot0),compare(q51,ref5))
+read miss1slot0 = other(one,hit1slot0)
+read low1slot0 = other(hit1slot0,g1slot0)
+read goal1slot0bit0 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read err1slot0b0 = other(other(other(low1slot0,g1slot0),miss1slot0),goal1slot0bit0)
+prove force(one,1,err1slot0b0,0)
+read goal1slot0bit1 = [1,0,1,0,0,0,0,0,1,0,0,0,1,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0]
+read err1slot0b1 = other(g1slot0,goal1slot0bit1)
+prove force(one,1,err1slot0b1,0)
+read goal1slot0bit2 = [0,0,0,0,1,0,0,1,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,0,1,1]
+read err1slot0b2 = other(low1slot0,goal1slot0bit2)
+prove force(one,1,err1slot0b2,0)
+case z1slot1 = [turn(q18,q5),turn(q18,q5),turn(q50,q5),turn(q50,q5),turn(q19,q5),turn(q19,q5),turn(q51,q5),turn(q51,q5),turn(q52,q5),turn(q52,q5),turn(q53,q5),turn(q53,q5),turn(q11,q5),turn(q43,q5),turn(q11,q5),turn(q43,q5),turn(q44,q5),turn(q44,q5),turn(q13,q5),turn(q46,q5),turn(q60,q5),turn(q60,q5),turn(q29,q5),turn(q30,q5),turn(q13,q5),turn(q29,q5),turn(q30,q5),turn(q46,q5)]
+read hit1slot1 = compare(q5,z1slot1)
+read g1slot1 = other(compare(q51,z1slot1),compare(q51,ref5))
+read miss1slot1 = other(one,hit1slot1)
+read low1slot1 = other(hit1slot1,g1slot1)
+read goal1slot1bit0 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read err1slot1b0 = other(other(other(low1slot1,g1slot1),miss1slot1),goal1slot1bit0)
+prove force(one,1,err1slot1b0,0)
+read goal1slot1bit1 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0]
+read err1slot1b1 = other(g1slot1,goal1slot1bit1)
+prove force(one,1,err1slot1b1,0)
+read goal1slot1bit2 = [0,0,1,1,0,0,1,1,1,1,1,1,1,0,1,0,0,0,1,0,0,0,0,1,1,0,1,0]
+read err1slot1b2 = other(low1slot1,goal1slot1bit2)
+prove force(one,1,err1slot1b2,0)
+case z1slot2 = [turn(q36,q5),turn(q37,q5),turn(q38,q5),turn(q39,q5),turn(q36,q5),turn(q37,q5),turn(q38,q5),turn(q39,q5),turn(q22,q5),turn(q23,q5),turn(q22,q5),turn(q23,q5),turn(q36,q5),turn(q37,q5),turn(q38,q5),turn(q39,q5),turn(q13,q5),turn(q15,q5),turn(q46,q5),turn(q15,q5),turn(q29,q5),turn(q30,q5),turn(q63,q5),turn(q63,q5),turn(q22,q5),turn(q23,q5),turn(q15,q5),turn(q63,q5)]
+read hit1slot2 = compare(q5,z1slot2)
+read g1slot2 = other(compare(q51,z1slot2),compare(q51,ref5))
+read miss1slot2 = other(one,hit1slot2)
+read low1slot2 = other(hit1slot2,g1slot2)
+read goal1slot2bit0 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read err1slot2b0 = other(other(other(low1slot2,g1slot2),miss1slot2),goal1slot2bit0)
+prove force(one,1,err1slot2b0,0)
+read goal1slot2bit1 = [1,1,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,1,0,1,1,0,0,0,0,0,1,0]
+read err1slot2b1 = other(g1slot2,goal1slot2bit1)
+prove force(one,1,err1slot2b1,0)
+read goal1slot2bit2 = [0,0,1,1,0,0,1,1,0,0,0,0,0,0,1,1,1,0,0,0,0,1,0,0,0,0,0,0]
+read err1slot2b2 = other(low1slot2,goal1slot2bit2)
+prove force(one,1,err1slot2b2,0)
+case z2slot0 = [turn(q9,q62),turn(q41,q62),turn(q9,q62),turn(q41,q62),turn(q25,q62),turn(q57,q62),turn(q57,q62),turn(q25,q62),turn(q9,q62),turn(q25,q62),turn(q57,q62),turn(q41,q62),turn(q26,q62),turn(q58,q62),turn(q58,q62),turn(q26,q62),turn(q18,q62),turn(q26,q62),turn(q58,q62),turn(q50,q62),turn(q19,q62),turn(q11,q62),turn(q43,q62),turn(q51,q62),turn(q60,q62),turn(q44,q62),turn(q52,q62),turn(q53,q62)]
+read hit2slot0 = compare(q62,z2slot0)
+read g2slot0 = other(compare(q5,z2slot0),compare(q5,ref62))
+read miss2slot0 = other(one,hit2slot0)
+read low2slot0 = other(hit2slot0,g2slot0)
+read goal2slot0bit0 = [1,0,1,0,0,1,1,0,1,0,1,0,0,1,1,0,0,0,1,1,1,0,1,0,1,0,1,0]
+read err2slot0b0 = other(other(low2slot0,g2slot0),goal2slot0bit0)
+prove force(one,1,err2slot0b0,0)
+read goal2slot0bit1 = [1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0]
+read err2slot0b1 = other(g2slot0,goal2slot0bit1)
+prove force(one,1,err2slot0b1,0)
+read goal2slot0bit2 = [0,1,0,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,1]
+read err2slot0b2 = other(other(low2slot0,miss2slot0),goal2slot0bit2)
+prove force(one,1,err2slot0b2,0)
+case z2slot1 = [turn(q18,q62),turn(q18,q62),turn(q50,q62),turn(q50,q62),turn(q19,q62),turn(q19,q62),turn(q51,q62),turn(q51,q62),turn(q52,q62),turn(q52,q62),turn(q53,q62),turn(q53,q62),turn(q11,q62),turn(q43,q62),turn(q11,q62),turn(q43,q62),turn(q44,q62),turn(q44,q62),turn(q13,q62),turn(q46,q62),turn(q60,q62),turn(q60,q62),turn(q29,q62),turn(q30,q62),turn(q13,q62),turn(q29,q62),turn(q30,q62),turn(q46,q62)]
+read hit2slot1 = compare(q62,z2slot1)
+read g2slot1 = other(compare(q5,z2slot1),compare(q5,ref62))
+read miss2slot1 = other(one,hit2slot1)
+read low2slot1 = other(hit2slot1,g2slot1)
+read goal2slot1bit0 = [0,0,1,1,1,1,0,0,1,1,0,0,0,1,0,1,0,0,0,1,1,1,1,1,0,1,1,1]
+read err2slot1b0 = other(other(low2slot1,g2slot1),goal2slot1bit0)
+prove force(one,1,err2slot1b0,0)
+read goal2slot1bit1 = [0,0,1,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,1,0]
+read err2slot1b1 = other(g2slot1,goal2slot1bit1)
+prove force(one,1,err2slot1b1,0)
+read goal2slot1bit2 = [1,1,0,0,1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,0,0,1]
+read err2slot1b2 = other(other(low2slot1,miss2slot1),goal2slot1bit2)
+prove force(one,1,err2slot1b2,0)
+case z2slot2 = [turn(q36,q62),turn(q37,q62),turn(q38,q62),turn(q39,q62),turn(q36,q62),turn(q37,q62),turn(q38,q62),turn(q39,q62),turn(q22,q62),turn(q23,q62),turn(q22,q62),turn(q23,q62),turn(q36,q62),turn(q37,q62),turn(q38,q62),turn(q39,q62),turn(q13,q62),turn(q15,q62),turn(q46,q62),turn(q15,q62),turn(q29,q62),turn(q30,q62),turn(q63,q62),turn(q63,q62),turn(q22,q62),turn(q23,q62),turn(q15,q62),turn(q63,q62)]
+read hit2slot2 = compare(q62,z2slot2)
+read g2slot2 = other(compare(q5,z2slot2),compare(q5,ref62))
+read miss2slot2 = other(one,hit2slot2)
+read low2slot2 = other(hit2slot2,g2slot2)
+read goal2slot2bit0 = [0,1,1,0,0,1,1,0,1,0,1,0,0,1,1,0,0,1,1,1,1,1,1,1,1,0,1,1]
+read err2slot2b0 = other(other(low2slot2,g2slot2),goal2slot2bit0)
+prove force(one,1,err2slot2b0,0)
+read goal2slot2bit1 = [0,1,1,0,0,1,1,0,0,0,0,0,0,1,1,0,0,1,0,1,1,1,0,0,0,0,1,0]
+read err2slot2b1 = other(g2slot2,goal2slot2bit1)
+prove force(one,1,err2slot2b1,0)
+read goal2slot2bit2 = [1,0,0,1,1,0,0,1,1,1,1,1,1,0,0,1,1,0,1,0,0,0,1,1,1,1,0,1]
+read err2slot2b2 = other(other(low2slot2,miss2slot2),goal2slot2bit2)
+prove force(one,1,err2slot2b2,0)
+case z3slot0 = [turn(q9,q13),turn(q41,q13),turn(q9,q13),turn(q41,q13),turn(q25,q13),turn(q57,q13),turn(q57,q13),turn(q25,q13),turn(q9,q13),turn(q25,q13),turn(q57,q13),turn(q41,q13),turn(q26,q13),turn(q58,q13),turn(q58,q13),turn(q26,q13),turn(q18,q13),turn(q26,q13),turn(q58,q13),turn(q50,q13),turn(q19,q13),turn(q11,q13),turn(q43,q13),turn(q51,q13),turn(q60,q13),turn(q44,q13),turn(q52,q13),turn(q53,q13)]
+read hit3slot0 = compare(q13,z3slot0)
+read g3slot0 = other(compare(q51,z3slot0),compare(q51,ref13))
+read miss3slot0 = other(one,hit3slot0)
+read low3slot0 = other(hit3slot0,g3slot0)
+read goal3slot0bit0 = [1,0,1,0,1,1,1,1,1,1,1,0,0,1,1,0,1,0,1,1,1,1,1,1,1,1,1,1]
+read err3slot0b0 = other(other(low3slot0,miss3slot0),goal3slot0bit0)
+prove force(one,1,err3slot0b0,0)
+read goal3slot0bit1 = [1,1,1,1,1,0,0,1,1,1,0,1,1,1,1,1,1,1,1,0,0,1,0,1,1,1,0,1]
+read err3slot0b1 = other(other(g3slot0,miss3slot0),goal3slot0bit1)
+prove force(one,1,err3slot0b1,0)
+read goal3slot0bit2 = [0,1,0,1,0,1,1,0,0,0,1,1,1,0,0,1,0,1,0,1,1,0,1,0,0,0,1,0]
+read err3slot0b2 = other(other(low3slot0,g3slot0),goal3slot0bit2)
+prove force(one,1,err3slot0b2,0)
+case z3slot1 = [turn(q18,q13),turn(q18,q13),turn(q50,q13),turn(q50,q13),turn(q19,q13),turn(q19,q13),turn(q51,q13),turn(q51,q13),turn(q52,q13),turn(q52,q13),turn(q53,q13),turn(q53,q13),turn(q11,q13),turn(q43,q13),turn(q11,q13),turn(q43,q13),turn(q44,q13),turn(q44,q13),turn(q13,q13),turn(q46,q13),turn(q60,q13),turn(q60,q13),turn(q29,q13),turn(q30,q13),turn(q13,q13),turn(q29,q13),turn(q30,q13),turn(q46,q13)]
+read hit3slot1 = compare(q13,z3slot1)
+read g3slot1 = other(compare(q51,z3slot1),compare(q51,ref13))
+read miss3slot1 = other(one,hit3slot1)
+read low3slot1 = other(hit3slot1,g3slot1)
+read goal3slot1bit0 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read err3slot1b0 = other(other(low3slot1,miss3slot1),goal3slot1bit0)
+prove force(one,1,err3slot1b0,0)
+read goal3slot1bit1 = [1,1,0,0,0,0,1,1,0,0,1,1,1,0,1,0,1,1,1,1,1,1,1,0,1,1,0,1]
+read err3slot1b1 = other(other(g3slot1,miss3slot1),goal3slot1bit1)
+prove force(one,1,err3slot1b1,0)
+read goal3slot1bit2 = [0,0,1,1,1,1,0,0,1,1,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,0,1,0]
+read err3slot1b2 = other(other(low3slot1,g3slot1),goal3slot1bit2)
+prove force(one,1,err3slot1b2,0)
+case z3slot2 = [turn(q36,q13),turn(q37,q13),turn(q38,q13),turn(q39,q13),turn(q36,q13),turn(q37,q13),turn(q38,q13),turn(q39,q13),turn(q22,q13),turn(q23,q13),turn(q22,q13),turn(q23,q13),turn(q36,q13),turn(q37,q13),turn(q38,q13),turn(q39,q13),turn(q13,q13),turn(q15,q13),turn(q46,q13),turn(q15,q13),turn(q29,q13),turn(q30,q13),turn(q63,q13),turn(q63,q13),turn(q22,q13),turn(q23,q13),turn(q15,q13),turn(q63,q13)]
+read hit3slot2 = compare(q13,z3slot2)
+read g3slot2 = other(compare(q51,z3slot2),compare(q51,ref13))
+read miss3slot2 = other(one,hit3slot2)
+read low3slot2 = other(hit3slot2,g3slot2)
+read goal3slot2bit0 = [0,1,1,1,0,1,1,1,1,0,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1]
+read err3slot2b0 = other(other(low3slot2,miss3slot2),goal3slot2bit0)
+prove force(one,1,err3slot2b0,0)
+read goal3slot2bit1 = [1,1,0,1,1,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,0,0,1,1,1,0]
+read err3slot2b1 = other(other(g3slot2,miss3slot2),goal3slot2bit1)
+prove force(one,1,err3slot2b1,0)
+read goal3slot2bit2 = [1,0,1,0,1,0,1,0,0,1,0,1,1,0,1,0,0,0,0,0,0,1,1,1,0,1,0,1]
+read err3slot2b2 = other(other(low3slot2,g3slot2),goal3slot2bit2)
+prove force(one,1,err3slot2b2,0)
+case z4slot0 = [turn(q9,q8),turn(q41,q8),turn(q9,q8),turn(q41,q8),turn(q25,q8),turn(q57,q8),turn(q57,q8),turn(q25,q8),turn(q9,q8),turn(q25,q8),turn(q57,q8),turn(q41,q8),turn(q26,q8),turn(q58,q8),turn(q58,q8),turn(q26,q8),turn(q18,q8),turn(q26,q8),turn(q58,q8),turn(q50,q8),turn(q19,q8),turn(q11,q8),turn(q43,q8),turn(q51,q8),turn(q60,q8),turn(q44,q8),turn(q52,q8),turn(q53,q8)]
+read hit4slot0 = compare(q8,z4slot0)
+read g4slot0 = other(compare(q51,z4slot0),compare(q51,ref8))
+read miss4slot0 = other(one,hit4slot0)
+read low4slot0 = other(hit4slot0,g4slot0)
+read goal4slot0bit0 = [0,0,0,0,1,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,1]
+read err4slot0b0 = other(low4slot0,goal4slot0bit0)
+prove force(one,1,err4slot0b0,0)
+read goal4slot0bit1 = [1,1,1,1,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read err4slot0b1 = other(g4slot0,goal4slot0bit1)
+prove force(one,1,err4slot0b1,0)
+read goal4slot0bit2 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read err4slot0b2 = other(other(other(low4slot0,g4slot0),miss4slot0),goal4slot0bit2)
+prove force(one,1,err4slot0b2,0)
+case z4slot1 = [turn(q18,q8),turn(q18,q8),turn(q50,q8),turn(q50,q8),turn(q19,q8),turn(q19,q8),turn(q51,q8),turn(q51,q8),turn(q52,q8),turn(q52,q8),turn(q53,q8),turn(q53,q8),turn(q11,q8),turn(q43,q8),turn(q11,q8),turn(q43,q8),turn(q44,q8),turn(q44,q8),turn(q13,q8),turn(q46,q8),turn(q60,q8),turn(q60,q8),turn(q29,q8),turn(q30,q8),turn(q13,q8),turn(q29,q8),turn(q30,q8),turn(q46,q8)]
+read hit4slot1 = compare(q8,z4slot1)
+read g4slot1 = other(compare(q51,z4slot1),compare(q51,ref8))
+read miss4slot1 = other(one,hit4slot1)
+read low4slot1 = other(hit4slot1,g4slot1)
+read goal4slot1bit0 = [0,0,0,0,1,1,1,1,0,0,1,1,1,1,1,1,0,0,1,0,0,0,0,0,1,0,0,0]
+read err4slot1b0 = other(low4slot1,goal4slot1bit0)
+prove force(one,1,err4slot1b0,0)
+read goal4slot1bit1 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0]
+read err4slot1b1 = other(g4slot1,goal4slot1bit1)
+prove force(one,1,err4slot1b1,0)
+read goal4slot1bit2 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read err4slot1b2 = other(other(other(low4slot1,g4slot1),miss4slot1),goal4slot1bit2)
+prove force(one,1,err4slot1b2,0)
+case z4slot2 = [turn(q36,q8),turn(q37,q8),turn(q38,q8),turn(q39,q8),turn(q36,q8),turn(q37,q8),turn(q38,q8),turn(q39,q8),turn(q22,q8),turn(q23,q8),turn(q22,q8),turn(q23,q8),turn(q36,q8),turn(q37,q8),turn(q38,q8),turn(q39,q8),turn(q13,q8),turn(q15,q8),turn(q46,q8),turn(q15,q8),turn(q29,q8),turn(q30,q8),turn(q63,q8),turn(q63,q8),turn(q22,q8),turn(q23,q8),turn(q15,q8),turn(q63,q8)]
+read hit4slot2 = compare(q8,z4slot2)
+read g4slot2 = other(compare(q51,z4slot2),compare(q51,ref8))
+read miss4slot2 = other(one,hit4slot2)
+read low4slot2 = other(hit4slot2,g4slot2)
+read goal4slot2bit0 = [0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,1,1,0,0,0,0,0,1,1,0,0,0,1]
+read err4slot2b0 = other(low4slot2,goal4slot2bit0)
+prove force(one,1,err4slot2b0,0)
+read goal4slot2bit1 = [0,1,0,0,0,1,0,0,0,1,0,1,0,1,0,0,0,1,0,1,1,0,0,0,0,1,1,0]
+read err4slot2b1 = other(g4slot2,goal4slot2bit1)
+prove force(one,1,err4slot2b1,0)
+read goal4slot2bit2 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read err4slot2b2 = other(other(other(low4slot2,g4slot2),miss4slot2),goal4slot2bit2)
+prove force(one,1,err4slot2b2,0)
+case zp0 = [turn(q9,q51),turn(q41,q51),turn(q9,q51),turn(q41,q51),turn(q25,q51),turn(q57,q51),turn(q57,q51),turn(q25,q51),turn(q9,q51),turn(q25,q51),turn(q57,q51),turn(q41,q51),turn(q26,q51),turn(q58,q51),turn(q58,q51),turn(q26,q51),turn(q18,q51),turn(q26,q51),turn(q58,q51),turn(q50,q51),turn(q19,q51),turn(q11,q51),turn(q43,q51),turn(q51,q51),turn(q60,q51),turn(q44,q51),turn(q52,q51),turn(q53,q51)]
+read hitp0 = compare(q51,zp0)
+read gp0 = other(compare(q13,zp0),compare(q13,ref51))
+read missp0 = other(one,hitp0)
+read lowp0 = other(hitp0,gp0)
+case zp1 = [turn(q18,q51),turn(q18,q51),turn(q50,q51),turn(q50,q51),turn(q19,q51),turn(q19,q51),turn(q51,q51),turn(q51,q51),turn(q52,q51),turn(q52,q51),turn(q53,q51),turn(q53,q51),turn(q11,q51),turn(q43,q51),turn(q11,q51),turn(q43,q51),turn(q44,q51),turn(q44,q51),turn(q13,q51),turn(q46,q51),turn(q60,q51),turn(q60,q51),turn(q29,q51),turn(q30,q51),turn(q13,q51),turn(q29,q51),turn(q30,q51),turn(q46,q51)]
+read hitp1 = compare(q51,zp1)
+read gp1 = other(compare(q13,zp1),compare(q13,ref51))
+read missp1 = other(one,hitp1)
+read lowp1 = other(hitp1,gp1)
+case zp2 = [turn(q36,q51),turn(q37,q51),turn(q38,q51),turn(q39,q51),turn(q36,q51),turn(q37,q51),turn(q38,q51),turn(q39,q51),turn(q22,q51),turn(q23,q51),turn(q22,q51),turn(q23,q51),turn(q36,q51),turn(q37,q51),turn(q38,q51),turn(q39,q51),turn(q13,q51),turn(q15,q51),turn(q46,q51),turn(q15,q51),turn(q29,q51),turn(q30,q51),turn(q63,q51),turn(q63,q51),turn(q22,q51),turn(q23,q51),turn(q15,q51),turn(q63,q51)]
+read hitp2 = compare(q51,zp2)
+read gp2 = other(compare(q13,zp2),compare(q13,ref51))
+read missp2 = other(one,hitp2)
+read lowp2 = other(hitp2,gp2)
+read seenlow = other(one,change(change(other(one,lowp0),other(one,lowp1)),other(one,lowp2)))
+read seeng = other(one,change(change(other(one,gp0),other(one,gp1)),other(one,gp2)))
+read seenmiss = other(one,change(change(other(one,missp0),other(one,missp1)),other(one,missp2)))
+read literal = change(change(seenlow,seeng),seenmiss)
+read label = [1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0]
+read errpalette = other(literal,label)
+prove force(one,1,errpalette,0)
+refute covers([hitp0,gp0],label)
