@@ -1,3 +1,7 @@
+# Can the eight enforce their own rule?
+
+[52 · Two laws, one endpoint](REPORT-52.md) · [Full group](interlock/Group.md) · [Sharp obstruction](interlock/Metric.md) · [Live laboratory](interlock/index.html) · [Nine plates](interlock/evidence/plates.pdf) · [Evidence and costs](interlock/ATLAS.md) · [Releases](releases/README.md)
+
 # When a return changes the next encounter
 
 [51 · Collective access theorem](REPORT-51.md) · [First activation and unique undo](encounter/First.md) · [Live experiment](encounter/index.html) · [Eight plates](encounter/evidence/plates.pdf) · [Checks and costs](encounter/ATLAS.md) · [Releases](releases/README.md)

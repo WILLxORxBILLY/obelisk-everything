@@ -45,6 +45,7 @@ def execute():
         n=d['bank'];X,Y,Z=map(parse,(d['left'],d['right'],d['raw']))
         v=apply(opening(n),Y)
         run('Across',n,X+Z,v);run('OtherSide',n,Y,v)
+    w=words['E']; run('Alternate','E',w[:8]+w[8:10][::-1]+w[10:],apply(BANKS['E'],w))
     run('Invisible','U',parse('34 01 34'),apply(BANKS['U'],parse('01')))
     save('native',book);save('prefixes',prefixes)
     print(len(book),'positive programs',sum(x['negative']for x in book.values()),'reversed verdicts')

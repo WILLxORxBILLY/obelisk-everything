@@ -34,7 +34,7 @@ Their product is $348\,364\,800$. Fixing the basis pointwise leaves identity. Th
 
 ## 2 · Necessary parity
 
-For one fixed directed proposal, a hit fixes its table exactly if its actor has degree one. Otherwise the recipient's row changes in a third column. A miss fixes both table and roster. Summing the directed incidences and the degree-one rows over the expanded orbits, then dividing by 56 by permutation symmetry, gives:
+For one fixed directed proposal, a hit fixes its table exactly if its actor has degree one. Otherwise the recipient's row changes in a third column. A miss fixes both table and roster. Summing the directed incidences and the degree-one rows over the expanded orbits and dividing by 56 by permutation symmetry gives the following counts.
 
 | Action per proposal | Tables |
 |---|---:|
