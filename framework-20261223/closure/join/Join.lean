@@ -52,6 +52,22 @@ theorem the_order_does_not_count {M : Type*} [AddCommMonoid M] (start : M) (l l'
 /-- **9. No pairs.** If two records had all three facts in common, both writers would be other to just the same facts. What they are together would be silent to every fact: twins, and nobody could tell them apart. So a world of records does not fall into twos. -/
 theorem no_pairs {V : Type*} [AddCommGroup V] [Module (ZMod 2) V] (B : V →ₗ[ZMod 2] V →ₗ[ZMod 2] ZMod 2) (F : Set V) (c c' : V) (alike : ∀ f ∈ F, B c f = B c' f) : ∀ f ∈ F, B (c + c') f = 0 := fun f hf => by
   rw [map_add, LinearMap.add_apply, alike f hf]; generalize B c' f = z; revert z; decide
+/-- **10. No strangers** (the Finster session). Let each record have d facts, and let every two kinds of records have one fact in common. Then there are d + 1 kinds and (d + 1) d / 2 facts, and so d (d - 1) / 2 independent rings. These are as many as the facts of one record just for d = 3. -/
+theorem no_strangers (d : ℕ) (pos : 0 < d) : (d + 1).choose 2 + 1 = d.choose 2 + (d + 1) ∧ (d.choose 2 = d ↔ d = 3) := by
+  constructor
+  · rw [Nat.choose_succ_succ' d 1, Nat.choose_one_right]; ring
+  · rw [Nat.choose_two_right]
+    constructor
+    · intro e
+      have k : d * (d - 1) = 2 * d := by
+        have := Nat.div_mul_cancel (Nat.even_mul_pred_self d).two_dvd
+        omega
+      have : d - 1 = 2 := Nat.eq_of_mul_eq_mul_left pos (by rw [k, mul_comm])
+      omega
+    · rintro rfl; rfl
+/-- **11. Twins among facts.** Two facts of the same two records are other to the same writers. So what they are together is silent to every writer: one meaning, as far as the pattern can tell. A record with three such facts has one side and not three (Finster and Lincoln sessions). -/
+theorem twins_among_facts {V : Type*} [AddCommGroup V] [Module (ZMod 2) V] (B : V →ₗ[ZMod 2] V →ₗ[ZMod 2] ZMod 2) (C : Set V) (f g : V) (same : ∀ c ∈ C, B c f = B c g) : ∀ c ∈ C, B c (f + g) = 0 := fun c hc => by
+  rw [map_add, same c hc]; generalize B c g = z; revert z; decide
 end Join
 #print axioms Join.four_at_least
 #print axioms Join.the_least_pattern
@@ -62,3 +78,5 @@ end Join
 #print axioms Join.unrolled_rings_are_even
 #print axioms Join.the_order_does_not_count
 #print axioms Join.no_pairs
+#print axioms Join.no_strangers
+#print axioms Join.twins_among_facts

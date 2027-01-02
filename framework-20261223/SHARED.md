@@ -600,4 +600,5 @@ Full text: `closure/join/README.md`; page `closure/join/atlas.html`; plate 41; r
 - **Unrolled:** an odd ring of made facts is made and so never nothing (`an_odd_ring_is_made`), so rings of three can not close. Where a ring closes only if it must, all are even (`unrolled_rings_are_even`), and there are three directions. The net is the Laves graph (known).
 - **Counted:** growth 2.94 between 20 and 40 facts; shortest rings of ten; waves round to 4 in 100, facts to cross not; a left and a right form.
 - **Read into it:** the fewest kinds (attack this first); no twins among kinds (the flat net of hexagons has two kinds and two directions); a ring closes only if it must.
+- **Added the same day:** "no strangers" (Finster session): if every two kinds have a fact in common, three facts for each record give just this pattern, and d facts give d(d - 1)/2 rings, which is d just for d = 3 (`no_strangers`). Twins among facts have one meaning (`twins_among_facts`; Finster and Lincoln sessions). Both are for the pattern.
 - **Next:** why the fewest kinds; who picks the hand; how do new records come in?
