@@ -2,6 +2,8 @@
 
 **December 21, Opportunity B.** What must a closed device retain to answer the actual questions after any permitted continuation? The controller supplies legal letters. Each letter has one fixed unitary. The device has one initial preparation, no intermediate readout or disposal, and one terminal request. All persistent registers count. Machines may depend on the horizon.
 
+**[Report 34 · The hidden rotations disappear](report-34/README.md)** · [Atlas](report-34/index.html) · [Replay and handoff](report-34/06-ledger.md). At two writes the full turn language forces the product marginal test. Five qubits cannot preserve two independent Pauli labels or confine even one old eight-space to eight message dimensions throughout. Six qubits suffice with no local sharp questions. Unrestricted feasibility at 32 remains open.
+
 **[Report 33 · What five qubits would have to erase](report-33/README.md)** · [Atlas](report-33/index.html) · [Replay and handoff](report-33/06-ledger.md). Three readable Pauli labels force the full two-write price of 64 under arbitrary writer twists. One sharp old-only question already forces at least 36 dimensions. A fixed-suffix algebra obstruction and product-writer cancellation counts constrain global redesigns. Both unrestricted targets remain open.
 
 **[Report 32 · The last qubit of perfect recovery](report-32/README.md)** · [Interactive atlas](report-32/index.html) · [Verification and handoffs](report-32/06-ledger.md). For the real-line service, two writes need 19–64 message dimensions, exactly 64 for Clifford extraction. Three cost exactly seven qubits. The general construction comes within one qubit of the lower bound from three writes onward, with a sharp four-write Pauli obstruction.

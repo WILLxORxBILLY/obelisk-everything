@@ -44,7 +44,7 @@ In particular the identity coefficient vanishes on all $Wx$ by taking the identi
 
 **Step 4. Remove the incidence restriction.** For singular $p\ne0$ and fixed $x$ define
 $$
- d(g)={\bf1}_{p\in sL_0},\qquad
+ d(g)=\mathbf{1}_{p\in sL_0},\qquad
  f(g)=\big|(U_gWx)^*C_p(U_gWx)\big|^2 .
 $$
 The second function is a matrix coefficient of the tensor product of hidden conjugation with its complex conjugate. By the incidence calculation in §34.2, $d-1/9$ is a matrix coefficient of the inflated irreducible 50. By property 2 and finite-group orthogonality their inner product is zero. But $df=0$ pointwise. Consequently

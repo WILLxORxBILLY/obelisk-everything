@@ -10,7 +10,7 @@ Message support means the span of all message columns, allowing every retained c
 
 Suppose to the contrary that the support dimension is at most eight on that slice for every real unit $y$. Then $r=8$, $Q=32$, the full isometry is onto and the retained marginal is $I_8/8$. With $j=1,\ldots,8$ an orthonormal real basis of $L$, put
 $$
- F_j(y)=\sqrt8\,{\rm mat}(V|y,j\rangle),\quad U_y=F_1(y),\quad P_y=U_yU_y^* .
+ F_j(y)=\sqrt8\,{\mathrm{mat}}(V|y,j\rangle),\quad U_y=F_1(y),\quad P_y=U_yU_y^* .
 $$
 Reshape with message rows. Each $F_j(y)$ is an isometry and all have the same column space at fixed $y$. Write $F_j(y)=U_y M_j(y)$ for unitaries of order eight with $M_1(y)=I$. Every real unit combination of the $M_j(y)$ is unitary by §34.1. Such a list is called a normalized square pencil below. The list may initially depend on $y$.
 
@@ -20,7 +20,7 @@ Reshape with message rows. Each $F_j(y)$ is an isometry and all have the same co
 
 Two different normalized square pencils $M,N$ of order eight satisfy
 $$
- \dim_{\mathbb C}\sum_j {\rm im}(N_j-M_j)\ \ge\ 4 .
+ \dim_{\mathbb C}\sum_j {\mathrm{im}}(N_j-M_j)\ \ge\ 4 .
 $$
 
 First recall their elementary structure. The last seven matrices are skew-adjoint anticommuting unitaries. The first six of those generate a basis of all 64 complex matrices. Their distinct ordered products are trace orthogonal because every nonempty subproduct anticommutes with some generator. The multiplication and adjoint tables are identical to the [real realization](factor.py) from the seven F8 addresses $3,68,78,83,95,113,116$ on the three-qubit subsystem. A star-isomorphism of full matrix algebras is inner. The seventh generator is unique up to sign since the ratio of two choices commutes with the first six. Thus take $M$ real by a common unitary basis change. The matrices $M_j^t M_k$ for $j<k$ span the skew matrices, as do $M_j M_k^t$. For instance trace orthogonality follows by anticommuting a generator through the products of lengths one to four. The replay checks the $28$ by $28$ Gram matrix $8I$.

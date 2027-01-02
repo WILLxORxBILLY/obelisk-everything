@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can five qubits recover two writes? • Obelisk 34</title>
+<style>
+*{box-sizing:border-box}body{background:#e2e8e8;margin:0;font:16px/1.48 system-ui,sans-serif;color:#152c3a;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto}article{background:#fcfcfa; padding:clamp(16px,4vw,48px);margin:18px 0;box-shadow:0 3px 16px #20384012}
+h1{font-size:clamp(28px,3.7vw,45px);line-height:1.07;letter-spacing:-.04em;max-width:960px;margin:13px 0}p{max-width:900px;margin:10px 0 18px}b{color:#075a58}.k,nav,label{font:bold 13px/1.5 ui-monospace,monospace;color:#126662;letter-spacing:.03em}
+nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:16px 0 0}a{color:inherit}
+.box{background:#eaf2f1;padding:18px 22px;border-top:3px solid #08776c}h2{font-size:20px;letter-spacing:-.025em;margin:0 0 9px}
+.row{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:center}.ctrl{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:14px 0}
+button,select,input{accent-color:#00776b;font:600 15px system-ui;background:white;color:#183545;border:1px solid #97adad;padding:9px;border-radius:4px;max-width:100%;cursor:pointer}
+button{background:#133547;color:white}svg{width:100%;display:block}svg text{font:14px system-ui;fill:#19384a}svg .tiny{font:12px monospace}svg .val{font:bold 17px system-ui}
+.fact{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d2e0df;margin:15px 0}
+.fact div{padding:15px;background:#eef3f3;font-size:14px}.fact b{font-size:clamp(24px,3vw,35px);line-height:1.1;display:block;margin-bottom:5px}
+footer{margin-top:20px;padding-top:13px;border-top:1px solid #bdcece;font-size:14px;color:#425967}
+.warn{color:#993d23}.notice{padding:14px;background:#153446;color:#f4f8f7}
+@media(max-width:790px){.row{grid-template-columns:1fr;gap:12px}.fact{grid-template-columns:1fr}.fact div{padding:9px}.fact b{display:inline-block;margin-right:15px}.box{padding:13px}.ctrl{gap:8px}article{margin:10px 0}nav{font-size:12px}svg text{font-size:15px}}
+.grid{display:grid;grid-template-columns:repeat(15,1fr);gap:2px}.grid div{padding:6px 0;font:13px/1.3 monospace;text-align:center;border-radius:2px;background:#e8eeee}.grid .yes{background:#006b62;color:white}.grid .cur{box-shadow:inset 0 0 0 2px #c7501c;font-weight:bold}
+label{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px}
+input[type=range]{padding:2px;width:150px}output{min-width:30px}
+@media(max-width:480px){.grid div{font-size:10px}.grid{gap:1px}.ctrl label{font-size:12px}}
+</style>
+<main>
+<nav><a href="#orbit">01 • Turn orbit</a><a href="#price">02 • Price</a><a href="#joint">03 • Encoding</a><a href="#route">04 • Exhaustion</a><a href="#slice">05 • Support</a></nav>
+<article id="orbit"><div class=k>OBELISK &nbsp; / &nbsp; INTEGRATION 34 &nbsp; • &nbsp; 01 &nbsp; / &nbsp; OPTIONAL TURNS</div>
+<h1>The old register cannot follow the turn pattern</h1>
+<p>Each front line sees 15 nonzero singular words. A legal turn moves that set and can also rotate the old register. The centered incidence matrix has a component that the hidden action cannot reproduce.</p>
+<div class=fact><div><b>4,320</b>real lines from eight charged turns</div><div><b>50</b>rank after centering each ruling</div><div><b>0 copies</b>of this component in powers 0–4 of each small lift</div></div>
+<div class=row><section>
+<div class=ctrl><label>Support <input type=range id=space min=0 max=134 value=0><output id=spos></output></label><label>Word <select id=point></select></label></div>
+<div id=grid class=grid></div>
+<footer>One ruling • 135 singular words ordered by their actual grade addresses. Teal marks the support. Orange outlines the selected word.</footer></section>
+<div class=box><h2 id=evidence></h2><svg id=inc viewBox="0 0 400 152" role=img aria-label="Incidence of one point across a ruling"></svg>
+<div id=side></div><p>On the marked entries the squared response defect <i>f</i> vanishes. Orthogonality forces the average there to equal the average over all turns. Since <i>f</i> ≥ 0, it vanishes everywhere.</p>
+<b>Consequence &nbsp; / &nbsp; one real product test</b></div></div>
+<footer>Proof chain &nbsp; F18 turns → independent front signs → rank 50 incidence → missing fourth moment → fixed real basis. This is an identity on paths. The sender receives no draw, flag or extra gate.</footer></article>
+<article id="price"><div class=k>02 &nbsp; / &nbsp; PERFECT COHERENT RECOVERY &nbsp; • &nbsp; 256 PERSISTENT DIMENSIONS</div>
+<h1>What does five qubits actually exclude?</h1>
+<p>Choose a message dimension. Different obstructions apply to different retained algebras. Passing a necessary test does not construct a channel.</p>
+<div class=ctrl><label>Q <input id=q type=range min=16 max=64 value=32><output id=qp></output></label><button id=five>32 · five</button><button id=cut>40 · trace cutoff</button><button id=six>64 · six</button></div>
+<div class=row><div><svg id=scale viewBox="0 0 590 350" role=img aria-label="Excluded intervals and open ranges"></svg>
+<footer>Rust marks proven exclusion. Pale gray leaves the question undecided by that row. Green indicates a verified construction. The orange cursor marks Q.</footer></div>
+<div class=box><h2 id=judgment></h2><div id=detail></div><div class=notice>Two independent readable labels at Q ≤ 32 would force 128 equal sectors inside 64 dimensions. One mixed label leaves exactly two retained sectors of size four at 32.</div></div></div>
+<footer>Exact unrestricted target &nbsp; J ≥ 0, rank J ≤ Q, Tr<sub>E</sub> J = I, and all 18,495 nonidentity symmetric × symmetric coefficients vanish. The retained support r is charged. The receiver alone holds the coherent path.</footer></article>
+<article id="joint"><div class=k>03 &nbsp; / &nbsp; ATTAINING CONSTRUCTION &nbsp; • &nbsp; Q = 64</div><h1>Every local sharp question can disappear</h1>
+<p>The four logical generators act on two retained qubits. Attach a commuting pair of charge-zero words to each slot. The retained charge tests remain identical while both projections of the address space become injective.</p>
+<div class=ctrl><button id=attach>Attach both pairs</button><button id=drop>Remove attachments</button><label>Inspect (u,v) <select id=picker></select></label></div>
+<div class=row><div><svg id=words viewBox="0 0 530 340" role=img aria-label="All sixteen projected labels"></svg></div>
+<div class=box><h2 id=local></h2><div id=explain></div><p>Each entry gives the actual front and old addresses. Teal has two skew factors. Blue has one. Orange rings a local word. Every nonidentity coefficient vanishes on real products.</p><div class=notice>256 → 64 sent × 4 retained<br>Every path leaves I₄ / 4. The receiver aligns four orthogonal columns with their phases.</div></div></div>
+<footer>Both settings are exact unitary senders. The local intersections are determined by all sixteen Pauli words, so the conclusion includes sharp projections in arbitrary local bases.</footer></article>
+<article id="route"><div class=k>04 &nbsp; / &nbsp; EXACT EXHAUSTION &nbsp; • &nbsp; REAL SIGNED ROUTING ONLY</div><h1>How the last sign assignments fail</h1>
+<p>Allow all 2,048 signs to vary. The five sent bits use binary-linear addresses. Restriction to eight coordinates per index leaves four geometries. Compare isometry tests with the additional cancellations required by real product inputs.</p>
+<div class=ctrl><label>Geometry <select id=geo><option>Two projected directions</option><option>One coordinate direction</option><option selected>Diagonal direction</option><option>Coincident images</option></select></label><label>Step <input type=range min=0 value=0 id=step><output id=at></output></label><button id=end>Final contradiction</button></div>
+<div class=row><div><svg id=trail viewBox="0 0 580 310" role=img aria-label="Live prefixes by independent comparisons"></svg></div><div class=box id=live></div></div>
+<footer>Height is log₁₀(1 + live assignments). A branch introduces both values of an independent bit before filtering. Counts for different ranks have different domains. An independent monomial replay also reaches zero in all four cases. Complex amplitudes and unrestricted isometries remain open.</footer></article>
+<article id="slice"><div class=k>05 &nbsp; / &nbsp; MESSAGE SUPPORT &nbsp; • &nbsp; THEOREM 5</div>
+<h1>One old slice must expand</h1>
+<p>Fix eight real old coordinates. Suppose they share an eight-dimensional message support at every real front input. Each input would then define a square family of eight matrices, called a pencil. How far apart can those pencils be?</p>
+<div class=fact><div><b>4</b>minimum shared dimensions if pencils differ</div><div><b>64</b>total overlap budget across a front basis</div><div><b>128</b>real orthogonal columns if the pencil is constant</div></div>
+<div class=row><div>
+<div class=ctrl><label>Unequal pencils <input id=count type=range min=0 max=15 value=15><output id=ct></output></label><button id=reset>All 15</button></div>
+<svg id=bars viewBox="0 0 570 248" role=img aria-label="Support overlap budget by pencil count"></svg></div>
+<div class=box><h2 id=budget></h2><p id=partial></p>
+<div class=notice>One overlap below four forces equality on a whole neighborhood. Linearity then gives one common pencil, requiring 128 real dimensions inside 64.</div></div></div>
+<footer>The slider varies the lower bound obtained by counting only the indicated unequal pencils. The full argument uses continuity too. The conclusion applies to any fixed real eight-space, even when the sender has no readable labels.</footer></article>
+</main>
+<script>const D=@@DATA@@;
+@@JS@@
+</script></html>

@@ -32,7 +32,7 @@ Restrict $V$ to each of these 64-dimensional sectors, obtaining trace-preserving
 $$
              N_0(Z)+N_1(Z^t)=2\operatorname{Tr}(Z)\tau_+ .
 $$
-Thus $J_0+J_1^{\Gamma_{\rm in}}=2I_{64}\otimes\tau_+$. The partial transpose here has operator norm at most one. In fact $J_1^{\Gamma_{\rm in}}=(N_1^*\otimes{\rm id})(\mathrm{swap}_{r_+})$ by matrix units, and the other partial transpose is its full transpose. The adjoint is unital completely positive and the swap is a Hermitian contraction. Consequently
+Thus $J_0+J_1^{\Gamma_{\mathrm{in}}}=2I_{64}\otimes\tau_+$. The partial transpose here has operator norm at most one. In fact $J_1^{\Gamma_{\mathrm{in}}}=(N_1^*\otimes{\mathrm{id}})(\mathrm{swap}_{r_+})$ by matrix units, and the other partial transpose is its full transpose. The adjoint is unital completely positive and the swap is a Hermitian contraction. Consequently
 $$
  64=\operatorname{Tr}J_0\le Q\|J_0\|\le Q(1+Q/64).
 $$
