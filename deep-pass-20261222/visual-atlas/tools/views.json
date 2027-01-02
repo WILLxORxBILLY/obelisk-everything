@@ -42,6 +42,68 @@
   ]
  },
  {
+  "id": "gaussian",
+  "page": "gaussian.html",
+  "plates": [
+   {
+    "name": "gaussian",
+    "page": "gaussian.html",
+    "paper": "A4",
+    "foot": "Obelisk visual atlas. Three-party correlations of fermionic Gaussian states. Agent-written; not yet reviewed by a human expert."
+   }
+  ],
+  "probe": "PROBES.results()",
+  "hues": [
+   "Atlas.$('#theorem-1').scrollIntoView()",
+   "Atlas.$('#theorem-4').scrollIntoView()"
+  ]
+ },
+ {
+  "id": "papers",
+  "page": "papers.html",
+  "stills": [
+   {
+    "w": 1680,
+    "h": 720,
+    "query": "level=0.05",
+    "out": 1680
+   }
+  ],
+  "plates": [
+   {
+    "name": "papers",
+    "page": "plate.html?p=papers"
+   }
+  ],
+  "probe": "PROBES.papers()",
+  "hues": [
+   "atlasView.select('all',true)",
+   "(atlasView.S.party=1,atlasView.select('gauss',true))",
+   "(atlasView.S.rule='both',atlasView.S.L=0.5,atlasView.select('cell',true))",
+   "atlasView.select('bell',true)"
+  ],
+  "keys": [
+   {
+    "focus": "#ex button[data-id=\"gauss\"]"
+   },
+   {
+    "press": "Enter",
+    "wait": 300,
+    "name": "Enter on a tab opens the exhibit",
+    "read": "atlasView.S.id"
+   },
+   {
+    "focus": "#lev"
+   },
+   {
+    "press": "End",
+    "wait": 300,
+    "name": "the slider works from the keyboard",
+    "read": "document.querySelector('#pc').textContent.slice(0, 60)"
+   }
+  ]
+ },
+ {
   "id": "claims",
   "page": "claims.html",
   "stills": [

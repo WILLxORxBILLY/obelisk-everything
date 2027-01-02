@@ -2,7 +2,13 @@
 window.PROBES = {
   /* does the claim plate obey the encoding contract? The three tests of algebraic visualization design */
   claims() {
-    const A = Atlas, C = ATLAS.claims, L = ATLAS.claimsLayout.screen, out = { quotes: null };
+    /* how the page opens: on the plate alone, and no word under 11 pixels (the numbers in the triangles are signs, not words) */
+    const sv = document.querySelector('#stage2 svg.plate'), px = sv.getBoundingClientRect().width / sv.viewBox.baseVal.width, opens = { mode: atlasView.S.mode, least: Math.min(...[...sv.querySelectorAll('text')].filter((t) => !t.closest('.rev')).map((t) => +t.getAttribute('font-size'))) * px, key: document.querySelectorAll('.strip span').length };
+    /* a withdrawn premise and what falls with it are crossed out, and no role colour says so */
+    atlasView.withdraw('S-lift'); const fell = [...sv.querySelectorAll('.n.fall')].map((g) => g.dataset.n).sort(), struck = [...sv.querySelectorAll('.n .xo')].filter((x) => getComputedStyle(x).display !== 'none').map((x) => x.closest('.n').dataset.n).sort(), ink = [...new Set([...sv.querySelectorAll('.n.fall .xo, .n.cut .xo')].map((x) => getComputedStyle(x).stroke))];
+    document.querySelector('#banner .btn').click(); atlasView.setMode('both');
+    const A = Atlas, C = ATLAS.claims, L = ATLAS.claimsLayout.screen, out = { quotes: null, opens, fell, struck, ink }, st3 = atlasView.T3().stage;
+    st3.settle(); st3.draw(); out.counts = atlasCounts(); /* the 3D view starts only when it is asked for, so it is counted here */
     const marks = (c, l) => {
       const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       s.innerHTML = A.claimPlate(c, l, {}).svg;
@@ -133,6 +139,33 @@ window.PROBES = {
   },
 
   /* the twin worlds: are the two faces equal on the glass, and are the insides different? */
+  /* the papers: the drawn solid against its formula and against the count of Morse, the 24-cell in the middle of its edges, the cut, and the words */
+  papers() {
+    const V = atlasView, A = Atlas, G = V.Grid, R = 62, rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(), out = {};
+    const pts = Array.from({ length: 400 }, () => { const e = [0, 1, 2, 3].map(() => -Math.log(1 - rnd())), t = e.reduce((a, b) => a + b, 0); return e.map((v) => v / t); });
+    out.same = Math.max(...pts.map((p) => Math.abs(A.gm(p).v - V.GM(...A.gmPlace(p)))));
+    out.slope = Math.max(...pts.map((p) => { const v = A.gmPlace(p).map((x) => x * 0.9), g = V.SLOPE(...v), e = 1e-5; return Math.max(...[0, 1, 2].map((k) => { const a = v.slice(), b = v.slice(); a[k] += e; b[k] -= e; return Math.abs((V.GM(...a) - V.GM(...b)) / (2 * e) - g[k]); })); }));
+    const levels = [0.03, 0.06, 0.086, 0.12, 0.2];
+    out.off = 0; out.pieces = []; out.euler = [];
+    for (const h of levels) {
+      const s = V.solid(h);
+      for (let i = 0; i < s.skin; i++) out.off = Math.max(out.off, Math.abs(V.GM(s.pos[3 * i] / R, s.pos[3 * i + 2] / R, s.pos[3 * i + 1] / R) - h));
+      out.pieces.push(s.pieces);
+      /* corners, edges, sides and cells of the grid that lie inside: their alternating sum */
+      const M = G.W.length, low = (i) => G.W[i] <= h, E = new Set(), F = new Set(); let v = 0, c = 0;
+      for (let i = 0; i < M; i++) v += low(i);
+      for (let t = 0; t < G.tets.length; t += 4) { const k = [0, 1, 2, 3].map((d) => G.tets[t + d]).filter(low).sort((a, b) => a - b); for (let i = 0; i < k.length; i++) for (let j = i + 1; j < k.length; j++) { E.add(k[i] * M + k[j]); for (let l = j + 1; l < k.length; l++) F.add((k[i] * M + k[j]) * M + k[l]); } if (k.length === 4) c++; }
+      out.euler.push(v - E.size + F.size - c);
+    }
+    out.middle = 0;
+    for (const turn of [-1.2, 0, 0.35, 1.5]) ATLAS.papers.cell.edges.forEach(([a, b], i) => { const p = A.cellPlace(A.cellStates[i], turn), q = A.cellPlace(A.cellHidden[a], turn), r = A.cellPlace(A.cellHidden[b], turn); out.middle = Math.max(out.middle, ...[0, 1, 2].map((k) => Math.abs(p[k] - (q[k] + r[k]) / 2))); });
+    out.weights = [0, 0.3, 0.5, 0.51, 1].every((L) => ['both', 'ask'].every((r) => A.cellStates.every((_, i) => { const w = A.cellWeights(i, L, r), m = Math.min(...w); return Math.abs(w.reduce((a, b) => a + b, 0) - 1) < 1e-12 && m < -1e-12 === (r === 'both' && L > 0.5); })));
+    out.cut = []; out.lines = 0;
+    for (const k of [0, 1, 2]) { V.S.party = k; V.S.h = 0.05; V.select('gauss', true); V.stage.settle(); const q = V.gauss.cap.geometry.attributes.position.array, ax = [0, 2, 1][k]; let flat = q.length > 900; for (let i = ax; i < q.length; i += 3) if (Math.abs(q[i]) > 1e-6) flat = false; out.cut.push([k, +(flat && V.gauss.cap.visible && V.gauss.body.material.clippingPlanes.length === 1)]); out.lines = Math.max(out.lines, V.gauss.used); }
+    V.S.party = -1; V.select('all', true);
+    out.honest = /agent-written/.test(document.querySelector('#flat').textContent) && /No human expert has reviewed them/.test(document.querySelector('#flat').textContent);
+    return out;
+  },
   results() {
     const A = Atlas, all = [...document.querySelectorAll('#body a[href]')], inside = all.map((a) => a.getAttribute('href')).filter((x) => x.startsWith('#'));
     return { ...atlasCounts(), dead: inside.filter((x) => !document.getElementById(x.slice(1))), records: [...document.querySelectorAll('.rid')].map((b) => b.textContent).filter((i) => !ATLAS.claims.records[i]), links: [...new Set(all.map((a) => a.getAttribute('href')).filter((x) => !x.startsWith('#') && !x.startsWith('http')))], review: document.querySelectorAll('.side').length, none: [...document.querySelectorAll('.stat:not(.Definition) .side')].filter((e) => /Review by a human expertNone yet/.test(e.textContent)).length, tested: [...document.querySelectorAll('.stat:not(.Definition) .side')].filter((e) => !/No test/.test(e.textContent)).length };

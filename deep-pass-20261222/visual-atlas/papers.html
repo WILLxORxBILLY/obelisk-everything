@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Papers · Obelisk visual atlas</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/atlas.css">
+<style>
+.work { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+.work .pane { flex: 1 1 0; }
+[hidden] { display: none !important; }
+@media (min-width: 1081px) { .work.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(430px, 38%); grid-template-rows: minmax(0, 1fr); } .work.split .console { grid-column: 2; max-height: none; border-top: 0; border-left: 1px solid var(--line); } }
+#hint { color: var(--ink); opacity: .62; }
+.console { flex: none; background: var(--surface); border-top: 1px solid var(--line); padding: 15px 20px 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 17px; align-content: start; max-height: 50vh; overflow: auto; font-size: 13.5px; line-height: 1.48; }
+.console h3, .page h3 { font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin: 0 0 6px; }
+.console p { margin: 6px 0 0; }
+.who { display: grid; grid-template-columns: 20px 1fr; gap: 9px; margin: 0 0 9px; color: var(--ink-2); }
+.opt { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 9px; }
+.rng { display: grid; grid-template-columns: auto minmax(90px, 1fr) 6.5ch; gap: 12px; align-items: center; margin: 9px 0 0; font-size: 13px; }
+.rng input { width: 100%; accent-color: var(--ink); }
+.rng output { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
+.four { display: grid; grid-template-columns: 82px 1fr 42px; gap: 4px 9px; align-items: center; font-size: 12.5px; }
+.four i { display: block; height: 9px; background: var(--ink-2); min-width: 1px; }
+.four b { font-weight: 560; font-variant-numeric: tabular-nums; text-align: right; }
+.fig svg { display: block; width: 100%; height: auto; }
+.fig svg text { font-family: 'Inter Atlas', Inter, system-ui, sans-serif; }
+#flat { flex: 1 1 0; overflow: auto; background: var(--page); }
+.page { max-width: 1180px; margin: 0 auto; padding: 26px 26px 80px; }
+.page h2 { font-size: 22px; letter-spacing: -.01em; font-weight: 660; margin: 34px 0 8px; }
+.page > h2:first-child { margin-top: 0; }
+.lead2 { font-size: 15px; line-height: 1.55; max-width: 78ch; margin: 0 0 16px; }
+.cards3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+.card { display: flex; flex-direction: column; gap: 7px; text-align: left; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 11px; padding: 15px 17px 17px; cursor: pointer; font-size: 13.8px; line-height: 1.47; }
+.card:hover { border-color: var(--line-2); background: var(--surface-2); }
+.card b { font-weight: 640; font-size: 17px; letter-spacing: -.01em; }
+.card .fig { align-self: center; width: 250px; margin: 6px 0; }
+.two2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 30px 44px; max-width: 960px; margin: 0 0 30px; font-size: 14px; line-height: 1.5; }
+table.claims { width: 100%; font-size: 13.6px; line-height: 1.45; }
+table.claims td { vertical-align: top; padding: 9px 12px 9px 0; }
+table.claims td.g { width: 30px; }
+table.claims td:nth-child(3) { width: 190px; }
+table.claims td:nth-child(4) { width: 290px; }
+table.claims .grp th { text-align: left; padding: 20px 0 6px; font-size: 14.5px; font-weight: 640; color: var(--ink); background: none; }
+table.claims summary { cursor: pointer; color: var(--ink-3); font-size: 12.4px; margin-top: 3px; }
+table.claims blockquote { margin: 7px 0 0; padding: 0 0 0 11px; border-left: 2px solid var(--line-2); color: var(--ink-2); font-size: 13px; }
+table.claims .src { display: block; font-family: 'Mono Atlas', ui-monospace, monospace; font-size: 11px; color: var(--ink-3); overflow-wrap: anywhere; }
+.km { display: inline-block; margin-right: 8px; vertical-align: -1px; }
+@media (max-width: 1080px) { .work.split { overflow: auto; } .work.split .stage { flex: none; height: max(330px, 46vh); } .work.split .console { max-height: none; } #hint { display: none; } }
+@media (max-width: 720px) { table.claims thead { display: none; } table.claims tr { display: grid; grid-template-columns: 28px 1fr; border-bottom: 1px solid var(--line); padding: 8px 0; } table.claims td, table.claims td:nth-child(n) { width: auto; border: 0; padding: 2px 0; grid-column: 2; } table.claims td.g { grid-column: 1; grid-row: 1; } table.claims .grp th { grid-column: 1 / 3; } .page { padding: 18px 16px 60px; } }
+</style>
+</head>
+<body>
+<main class="view" id="main">
+  <div class="head">
+    <div class="t">
+      <h1>Three papers, checked against their sources</h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="tools" role="group" aria-label="View controls">
+      <div class="seg" id="ex" role="group" aria-label="Exhibit"></div>
+      <div class="seg" id="cam" role="group" aria-label="Direction of view"><button data-v="angle" title="Key A">Angle</button><button data-v="front" title="Key F">Front</button><button data-v="top" title="Key T">From above</button></div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="work">
+      <section class="pane stage" id="stage" aria-label="The exhibit in 3D"><div class="hint" id="hint"></div></section>
+      <section id="flat" aria-label="The papers and their claims" hidden></section>
+      <section class="console" id="console" aria-label="What the exhibit shows"></section>
+    </div>
+  </div>
+</main>
+<script src="data/encodings.js"></script>
+<script src="data/meta.js"></script>
+<script src="data/claims.js"></script>
+<script src="data/papers.js"></script>
+<script src="assets/font-msdf.js"></script>
+<script src="assets/kit.js"></script>
+<script src="assets/atlas.js"></script>
+<script src="assets/papers2d.js"></script>
+<script src="assets/papers.js"></script>
+</body>
+</html>

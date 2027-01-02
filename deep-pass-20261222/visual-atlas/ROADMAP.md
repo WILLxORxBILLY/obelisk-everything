@@ -12,7 +12,8 @@ Agent-written. Most valuable first. New data from the deep pass always comes bef
 | 6 | Twin worlds for O1 to O4, each with the least known addition that tells them apart | done |
 | 7 | Shares in the simplex: orders that even out, orders that end anywhere, limit sets | done |
 | 8 | Results for specialists: statements, proofs, tests, Lean, referees | done, first version |
-| 9 | The open points of REVIEW.md: the claims page and plate, the reading page, the sixteen meetings, a journal figure, phone and keyboard | next |
+| 9 | The three papers of December and the new theorem, with GAUSSIAN.md | done |
+| 9b | The open points of REVIEW.md: the sixteen meetings, a journal figure, phone and keyboard, the sign switch | next |
 | 10 | A data dictionary, a manifest, and a way to do all of it again from one command | |
 | 11 | Every record on one map: how alike the quotes are, and who wrote first | |
 | 12 | Corrections: what each later round and audit changed, old text beside new | |

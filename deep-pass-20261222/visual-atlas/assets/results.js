@@ -1,10 +1,13 @@
-/* The results page: RESULTS.md set as an article, with the status of each statement beside it. Agent-written. Data: data/results.js. */
+/* The two papers, RESULTS.md and GAUSSIAN.md, each set as an article with the status of each statement beside it. Agent-written. Data: data/results.js and
+   data/gaussian.js. The page says which one it holds: <body data-doc="...">. */
 (function () {
   'use strict';
-  const A = window.Atlas, D = window.ATLAS, X = D.results, h = A.h, by = new Map(D.claims.nodes.map((n) => [n.id, n])), body = A.$('#body'), toc = A.$('#toc');
+  const A = window.Atlas, D = window.ATLAS, DOC = document.body.dataset.doc || 'results', X = D[DOC], h = A.h, by = new Map(D.claims.nodes.map((n) => [n.id, n])), body = A.$('#body'), toc = A.$('#toc');
   A.bar('results', { key: () => A.openKey(['contract:results', 'roles', 'evidence', 'words'], h('p', { class: 'note' }, 'Each statement has a number. Beside it stand five facts: whether the proof is complete here, which part Lean has checked, what the test covered, whether a human expert has reviewed it, and which claim of the graph it states.')) });
 
   /* ---------------------------------------------------------------- text with formulas, links, works and records */
+  const MORE = { results: { title: 'The four questions', md: 'RESULTS.md', bib: 'references.bib', tests: 'tools/results.py', page: 'results.html' }, gaussian: { title: 'Fermionic Gaussian states', md: 'GAUSSIAN.md', bib: 'references-gaussian.bib', tests: 'tools/gaussian.py', page: 'gaussian.html' } }, ME = MORE[DOC];
+  toc.append(h('div', { class: 'two' }, Object.entries(MORE).map(([k, m]) => h('a', { href: k === DOC ? '#top' : m.page, 'aria-current': k === DOC ? 'page' : null }, m.title))));
   const names = (r) => (r.show || r.author).replace(/[{}\\]/g, '').split(' and ').map((n) => n.split(',')[0].trim()), short = (k) => { const r = X.refs[k], n = names(r); return `${n.length > 2 ? n[0] + ' et al.' : n.join(' and ')} ${r.year}`; };
   const TOKEN = /(\$[^$]+\$|\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`|\[[^\]]+\]\([^)]+\)|\[[A-Z]{2,4}\d{2}(?:, [A-Z]{2,4}\d{2})*\]|\b(?:R\d+-\d+|M-\d+)\b)/;
   const inline = (s) => glue(s.split(TOKEN).filter(Boolean).map((t) => {
@@ -29,7 +32,7 @@
   function record(id) { const r = D.claims.records[id]; if (!r) return; dlg.replaceChildren(A.recordCard(r, { open: true }), h('p', { style: 'margin:12px 0 0' }, h('button', { class: 'btn', onclick: () => dlg.close() }, 'Close'))); dlg.showModal(); }
 
   /* ---------------------------------------------------------------- a numbered statement */
-  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1) + '.', LESSER = ['Added first', 'What it does not say', 'What a sign of a lift can do', 'The signs of the lifts', 'Testable rules do not help', 'To look back to the start is not enough', 'Both premises are needed', 'In the words of the source', 'Known before', 'In the collection', 'Enough to decide it', 'Would be refuted by', 'Picture', 'Source', 'Supplied', 'Examples', 'Remark', 'Reported, not proved here'];
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1) + '.', LESSER = ['Added first', 'What it does not say', 'What a sign of a lift can do', 'The signs of the lifts', 'Testable rules do not help', 'To look back to the start is not enough', 'Both premises are needed', 'In the words of the source', 'Known before', 'In the collection', 'Enough to decide it', 'Would be refuted by', 'Picture', 'Source', 'Supplied', 'Examples', 'Remark', 'Reported, not proved here', 'Note', 'Passes', 'In the form of the source', 'What is known about (4) beyond this', 'Two ways that fail', 'The three parties are alike', 'Other critical points', 'Two warnings', 'A known inequality that (4) sharpens'];
   function statement(b) {
     const main = h('div', { class: 'mn' }, h('h3', {}, `${b.kind} ${b.n} `, h('span', { style: 'font-weight:500' }, `(${b.name})`))), proof = b.parts.some(([l]) => l === 'Proof'), claim = X.claim[b.id] && by.get(X.claim[b.id]);
     for (const [l, t] of b.parts) {
@@ -57,14 +60,15 @@
       else if (b.list) body.append(h('ul', {}, b.list.map((t) => h('li', {}, inline(t)))));
       else body.append(...paras(b.text));
     }
-    if (top) body.append(h('div', { class: 'get' }, h('a', { class: 'btn', href: 'plates/results.pdf' }, 'This page as a PDF'), h('a', { class: 'btn', href: 'RESULTS.md' }, 'The source text'), h('a', { class: 'btn', href: 'references.bib' }, 'References (BibTeX)'), h('a', { class: 'btn', href: 'tools/results.py' }, 'The tests'), h('a', { class: 'btn', href: 'lean/README.md' }, 'The Lean proofs'), h('a', { class: 'btn', href: 'REVIEW.md' }, 'The review log')));
+    if (top) body.append(h('div', { class: 'get' }, h('a', { class: 'btn', href: `plates/${DOC}.pdf` }, 'This page as a PDF'), h('a', { class: 'btn', href: ME.md }, 'The source text'), h('a', { class: 'btn', href: ME.bib }, 'References (BibTeX)'), h('a', { class: 'btn', href: ME.tests }, 'The tests'), h('a', { class: 'btn', href: 'lean/README.md' }, 'The Lean proofs'), h('a', { class: 'btn', href: 'REVIEW.md' }, 'The review log')));
   }
   body.append(h('h2', { id: 's-references', style: 'scroll-margin-top:76px' }, 'References'), h('ol', { class: 'ref' }, Object.keys(X.refs).sort((a, b) => cite(a).who.localeCompare(cite(b).who)).map((k) => { const c = cite(k), r = X.refs[k]; return h('li', { id: 'ref-' + k, 'data-ref': k, style: 'scroll-margin-top:76px' }, `${c.who} (${r.year}). `, h('i', {}, c.title), `. ${c.at}. `, r.doi ? h('a', { href: 'https://doi.org/' + r.doi, target: '_blank', rel: 'noopener' }, 'doi ' + r.doi) : ''); })), h('p', { class: 'note' }, A.builtFrom() + '. Each work was looked up in OpenAlex.'));
   toc.append(h('a', { class: 's', href: '#s-references' }, 'References'));
 
-  const links = [...toc.querySelectorAll('a')], seen = new Set(), mark = () => { const on = [...document.querySelectorAll('[data-statement], .body h2')].filter((e) => e.getBoundingClientRect().top < 120).pop(); links.forEach((a) => a.setAttribute('aria-current', String(!!on && a.getAttribute('href') === '#' + on.id))); };
+  const links = [...toc.querySelectorAll(':scope > a')], seen = new Set(), mark = () => { const on = [...document.querySelectorAll('[data-statement], .body h2')].filter((e) => e.getBoundingClientRect().top < 120).pop(); links.forEach((a) => a.setAttribute('aria-current', String(!!on && a.getAttribute('href') === '#' + on.id))); };
   addEventListener('scroll', () => { if (!seen.size) { seen.add(1); requestAnimationFrame(() => { seen.clear(); mark(); }); } }, { passive: true });
   mark();
-  window.atlasCounts = () => ({ statements: [...document.querySelectorAll('[data-statement]')].map((e) => e.dataset.statement), proofs: document.querySelectorAll('[data-proof="true"]').length, lean: document.querySelectorAll('.ln code').length, refs: document.querySelectorAll('[data-ref]').length, bad: document.querySelectorAll('.katex-error').length, math: document.querySelectorAll('.katex').length, raw: (body.innerText.match(/\$|\*\*|\]\(/g) || []).length });
+  const words = () => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), out = []; while (w.nextNode()) if (!w.currentNode.parentElement.closest('.katex, script, style')) out.push(w.currentNode.data); return out.join('\n'); }; /* all text outside the set formulas */
+  window.atlasCounts = () => ({ statements: [...document.querySelectorAll('[data-statement]')].map((e) => e.dataset.statement), proofs: document.querySelectorAll('[data-proof="true"]').length, lean: document.querySelectorAll('.ln code').length, refs: document.querySelectorAll('[data-ref]').length, bad: document.querySelectorAll('.katex-error').length, wide: [...document.querySelectorAll('.katex-display')].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => (e.closest('[data-statement]') || { id: 'text' }).id), math: document.querySelectorAll('.katex').length, raw: (words().match(/\$|\*\*|\]\(/g) || []).length });
   window.atlasReady = document.fonts.ready.then(() => { if (location.hash) { const e = document.getElementById(location.hash.slice(1)); if (e) e.scrollIntoView(); } return true; });
 })();

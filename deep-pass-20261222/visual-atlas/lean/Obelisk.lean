@@ -8,3 +8,4 @@ import Obelisk.Apart
 import Obelisk.Acts
 import Obelisk.Signs
 import Obelisk.Ring
+import Obelisk.Gaussian

@@ -8,7 +8,7 @@
   const layers = D.meta.rounds.map((r) => r.id).filter((r) => nodes.some((n) => n.round === r));
   for (const n of nodes) if (!layers.includes(n.round)) layers.push(n.round);
   const carriers = A.carriers(C);
-  const S = { sel: null, hover: null, cut: null, mode: innerWidth < 900 ? '2d' : 'both', open: 1, rounds: new Set(layers), filter: 'all', lit: null, group: null };
+  const S = { sel: null, hover: null, cut: null, mode: '2d', open: 1, rounds: new Set(layers), filter: 'all', lit: null, group: null };
   const q = new URLSearchParams(location.search);
   if (q.get('panes')) S.mode = q.get('panes');
 
@@ -44,7 +44,15 @@
   host2.append(svg);
   const V = { x: 0, y: 0, k: 1 }, G = {};
   const size2 = () => { const r = host2.getBoundingClientRect(); return [Math.max(1, r.width), Math.max(1, r.height)]; };
-  const draw2 = () => { const [w, hh] = size2(); svg.setAttribute('viewBox', `${V.x} ${V.y} ${w / V.k} ${hh / V.k}`); };
+  const draw2 = () => { const [w, hh] = size2(); svg.setAttribute('viewBox', `${V.x} ${V.y} ${w / V.k} ${hh / V.k}`); const r = mini.querySelector('.vp'), p = [Math.max(0, V.x), Math.max(0, V.y), Math.min(P.w, V.x + w / V.k), Math.min(P.h, V.y + hh / V.k)]; r.setAttribute('x', p[0]); r.setAttribute('y', p[1]); r.setAttribute('width', Math.max(0, p[2] - p[0])); r.setAttribute('height', Math.max(0, p[3] - p[1])); };
+  /* a small map of the whole plate: where am I? Click or drag in it to go elsewhere */
+  const mini = h('div', { class: 'mini', html: `<svg viewBox="-12 -12 ${P.w + 24} ${P.h + 24}" role="img" aria-label="A small map of the whole plate with a frame around the part that is shown">${Object.entries(L.boxes).map(([id, b]) => `<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="8" fill="${BEAM(id) ? 'none' : 'var(--line-2)'}" stroke="${id === 'Q' ? 'var(--countermodel)' : id === 'Q-join' ? 'var(--open)' : 'none'}" stroke-width="14"/>`).join('')}<rect class="vp" fill="none" stroke="var(--ink)" stroke-width="16"/></svg>` });
+  mini.append(h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => { want2 = null; to2(all2()); } }, 'Whole plate'), h('button', { class: 'btn', onclick: () => { want2 = start2; to2(start2()); } }, 'Read')));
+  {
+    const m = mini.querySelector('svg'), go = (e) => { const r = m.getBoundingClientRect(), [w, hh] = size2(), x = ((e.clientX - r.left) / r.width) * (P.w + 24) - 12, y = ((e.clientY - r.top) / r.height) * (P.h + 24) - 12; want2 = null; cancelAnimationFrame(anim2); V.x = x - w / V.k / 2; V.y = y - hh / V.k / 2; draw2(); };
+    m.addEventListener('pointerdown', (e) => { m.setPointerCapture(e.pointerId); go(e); }); m.addEventListener('pointermove', (e) => { if (e.buttons) go(e); });
+  }
+  host2.append(mini, h('div', { class: 'strip' }, h('div', { 'aria-hidden': 'true' }, Object.entries(A.ROLE).map(([k, v]) => h('span', { html: A.glyphSVG(k, 'none', 17) + A.esc(v.name) })), Object.entries(A.EDGE).map(([k, v]) => h('span', { html: `<svg width="34" height="10" viewBox="0 0 34 10"><path d="M1 5H33" stroke="var(--ink-2)" stroke-width="${k === 'analogy' ? 2.2 : 1.7}"${v.dash ? ` stroke-dasharray="${v.dash}"` : ''} stroke-linecap="${k === 'analogy' ? 'round' : 'butt'}"/></svg>` + A.esc(v.name) })))));
   const frame2 = (b, pad, max) => { const [w, hh] = size2(), k = Math.min((w - 2 * pad) / b[2], (hh - 2 * pad) / b[3], max || 9); return { k, x: b[0] + b[2] / 2 - w / 2 / k, y: b[1] + b[3] / 2 - hh / 2 / k }; };
   let anim2;
   function to2(t) {
@@ -55,7 +63,9 @@
     const step = (n) => { const u = Math.min(1, (n - t0) / 340), e = 1 - Math.pow(1 - u, 3); for (const c of 'xyk') V[c] = s[c] + (t[c] - s[c]) * e; draw2(); if (u < 1) anim2 = requestAnimationFrame(step); };
     anim2 = requestAnimationFrame(step);
   }
-  let want2 = null; // what the plate is framing now, so a change of pane size can frame it again
+  /* the page opens at a size that can be read: no word under 11 pixels, with the verdict near the top and the names of the levels at the left */
+  const start2 = () => { const a = all2(), k = Math.max(a.k, 11.2 / 10.4), [w] = size2(); return k === a.k ? a : { k, x: Math.min(-8, P.w - w / k), y: Math.max(-8, L.boxes.Q[1] - 130 / k) }; };
+  let want2 = q.get('panes') || location.hash ? null : start2; // what the plate is framing now, so a change of pane size can frame it again
   const all2 = () => frame2([-6, -6, P.w + 12, P.h + 12], 10);
   const visible2 = () => { const [w, hh] = size2(); return w > 60 && hh > 60; };
   new ResizeObserver(() => { if (!visible2()) return; cancelAnimationFrame(anim2); Object.assign(V, want2 ? want2() : all2()); draw2(); }).observe(host2);
@@ -201,13 +211,14 @@
     }
     const sheets = layers.map((id, i) => {
       const g = new T.Group(), w = L.w + 60, hh = L.h + 66;
-      const sh = new T.Mesh(new T.PlaneGeometry(w, hh), new T.MeshBasicMaterial({ transparent: true, opacity: 0.2, depthWrite: false, side: T.DoubleSide }));
-      sh.position.z = -9; sh.renderOrder = 1;
+      /* a sheet is an outline only: a veil in front of a claim would change its colour. Its cross-outs hang on it, so they move with it */
+      const xo = new T.Mesh(new T.BufferGeometry(), new T.MeshBasicMaterial({ side: T.DoubleSide }));
+      xo.position.z = 7; xo.frustumCulled = false; xo.visible = false;
       const ln = new T.LineLoop(new T.BufferGeometry().setFromPoints([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => new T.Vector3((a * w) / 2, (b * hh) / 2, -9))), new T.LineBasicMaterial({ transparent: true }));
-      g.add(sh, ln);
+      g.add(xo, ln);
       stage.scene.add(g);
       const k = cards.filter((n) => n.round === id).length;
-      return { g, sh, ln, i, t: lab.add({ text: `${A.roundName(id)}: ${k} claims`, at: [-w / 2 + 14 + i * 300, -hh / 2 - 15, 0], size: 19, world: true, token: 'ink-2' }) };
+      return { g, xo, ln, i, id, t: lab.add({ text: `${A.roundName(id)}: ${k} claims`, at: [-w / 2 + 14 + i * 300, -hh / 2 - 15, 0], size: 19, world: true, token: 'ink-2' }) };
     });
 
     /* the floors of the building: one line around each support level, and its name at the left edge of the sheet furthest back */
@@ -235,7 +246,7 @@
       for (const t of beamText) t.at.z = half + 1;
       for (const f of floors) { f.line.scale.z = half; for (const t of f.t) t.at.z = -half; }
       const on = Math.min(1, z * 4);
-      for (const s of sheets) { const zz = (s.i - mid) * GAP * z; s.g.position.z = zz; s.t.at.z = zz - 8; s.sh.material.opacity = (stage.dark ? 0.035 : 0.13) * on; s.ln.material.opacity = on * 0.9; s.t.alpha = on; }
+      for (const s of sheets) { const zz = (s.i - mid) * GAP * z; s.g.position.z = zz; s.t.at.z = zz - 8; s.ln.material.opacity = on * 0.9; s.t.alpha = on; }
       stage.radius = Math.hypot(L.w, L.h, GAP * 2 * z) / 2 + 80;
       lab.touch();
     }
@@ -256,15 +267,25 @@
       set(mats.revision, c('ink-2'));
       for (const m of beams) { m.material.color.set(paper); m.material.userData.u.edge.value.set(m.userData.id === 'Q' ? c('countermodel') : c('open')); }
       for (const t of lab.items) t.color.set(c(t.token));
-      for (const s of sheets) { s.sh.material.color.set(dark ? '#b4b4b4' : '#ffffff'); s.ln.material.color.set(c('line-2')); }
+      for (const s of sheets) { s.xo.material.color.set(c('ink-3')); s.ln.material.color.set(c('line-2')); }
       for (const k of shades) k.mesh.material.uniforms.k.value = dark ? 0.75 : 0.26;
       stage.aim(new T.Vector3(-0.55, 0.9, 1.3), L.w * 0.62);
       spread(gap < 0 ? S.open : gap, true);
       light3();
     }
+    /* two bars across each claim that loses its support, and across the premise that was withdrawn */
+    function crosses() {
+      const fall = S.cut ? fallen(S.cut) : null;
+      for (const s of sheets) {
+        const pos = [], bar = (x0, y0, x1, y1, r) => { const l = Math.hypot(x1 - x0, y1 - y0), nx = (-(y1 - y0) / l) * r, ny = ((x1 - x0) / l) * r; pos.push(x0 + nx, y0 + ny, 0, x1 + nx, y1 + ny, 0, x1 - nx, y1 - ny, 0, x0 + nx, y0 + ny, 0, x1 - nx, y1 - ny, 0, x0 - nx, y0 - ny, 0); };
+        if (fall) for (const n of cards) if (n.round === s.id && (fall.has(n.id) || n.id === S.cut)) { const b = L.boxes[n.id], r = n.id === S.cut ? 2.4 : 1.2; bar(X(b[0] + 4), Y(b[1] + 4), X(b[0] + b[2] - 4), Y(b[1] + b[3] - 4), r); bar(X(b[0] + b[2] - 4), Y(b[1] + 4), X(b[0] + 4), Y(b[1] + b[3] - 4), r); }
+        s.xo.visible = pos.length > 0; if (pos.length) s.xo.geometry.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+      }
+    }
     function light3() {
+      crosses();
       const c = (n) => A.css('--' + n), ink = c('ink'), ink2 = c('ink-2'), lit = S.lit, fall = S.cut ? fallen(S.cut) : null;
-      const al = (id) => (!shown(by.get(id)) ? 0.05 : S.cut ? (id === S.cut ? 0.25 : fall.has(id) ? 0.3 : 1) : lit ? (lit.N.has(id) ? 1 : 0.12) : 1);
+      const al = (id) => (!shown(by.get(id)) ? 0.05 : S.cut ? (id === S.cut || fall.has(id) ? 0.45 : 1) : lit ? (lit.N.has(id) ? 1 : 0.12) : 1);
       for (const k of crowds) k.list.forEach((n, i) => k.fade(i, al(n.id)));
       for (const n of cards) text[n.id].alpha = Math.max(0.08, al(n.id));
       for (const n of revised) mark[n.id].alpha = Math.max(0.05, al(n.id));
@@ -309,7 +330,7 @@
   function paint2() {
     svg.classList.toggle('focus', !!S.lit && !S.cut);
     const fall = S.cut ? fallen(S.cut) : null;
-    for (const n of nodes) { const c = G[n.id].classList; c.toggle('on', !!S.lit && S.lit.N.has(n.id)); c.toggle('sel', S.sel === n.id); c.toggle('gone', !shown(n) || S.cut === n.id); c.toggle('fall', !!fall && fall.has(n.id) && !BEAM(n.id)); }
+    for (const n of nodes) { const c = G[n.id].classList; c.toggle('on', !!S.lit && S.lit.N.has(n.id)); c.toggle('sel', S.sel === n.id); c.toggle('gone', !shown(n)); c.toggle('cut', S.cut === n.id); c.toggle('fall', !!fall && fall.has(n.id) && !BEAM(n.id)); }
     W2.forEach((g, i) => { const e = edges[i], c = g.classList; c.toggle('on', !!S.lit && S.lit.W.has(i)); c.toggle('hot', !!S.hover && (S.hover.e === i || S.hover.n === e.source || S.hover.n === e.target)); c.toggle('gone', !shown(by.get(e.source)) || !shown(by.get(e.target)) || (!!S.cut && e.kind === 'rests' && (e.source === S.cut || fall.has(e.source)))); });
   }
   const refresh = () => { S.lit = S.hover && S.hover.n && !S.sel ? focusSet(S.hover.n) : S.sel ? focusSet(S.sel) : S.group; paint2(); if (T3) T3.light3(); };

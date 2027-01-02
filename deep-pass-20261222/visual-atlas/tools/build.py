@@ -1,5 +1,5 @@
 """Builds the whole atlas from the repository. Own code, Python 3 standard library; the pictures need node and Chromium.
-usage: python3 tools/build.py [colours] [data] [algebra] [twins] [shares] [results] [layout] [lanes] [plates] [stills]   (no argument: everything; plates and stills run side by side)
+usage: python3 tools/build.py [colours] [data] [algebra] [twins] [shares] [results] [gaussian] [papers] [layout] [lanes] [plates] [stills]   (no argument: everything; plates and stills run side by side)
 then:  python3 tools/check.py   and   python3 tools/selftest.py
 If a step fails, the data modules of before come back, so a broken build never leaves half of a new atlas. After every build the home page says that the
 checks have not run yet, until tools/check.py has run."""
@@ -8,7 +8,7 @@ H = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(os.path.dirname(H), 'data')
 PY = lambda f, *a: [sys.executable, '-I', os.path.join(H, f), *a]
 NODE = lambda m: ['node', os.path.join(H, 'render.mjs'), m]
-STAGES = [{'colours': PY('palette.py', '--write')}, {'data': PY('build_data.py'), 'algebra': PY('algebra.py'), 'twins': PY('twins.py'), 'shares': PY('shares.py'), 'results': PY('results.py')}, {'layout': PY('layout_claims.py'), 'lanes': PY('build_lanes.py')}, {'plates': NODE('plates'), 'stills': NODE('stills')}]
+STAGES = [{'colours': PY('palette.py', '--write')}, {'data': PY('build_data.py'), 'algebra': PY('algebra.py'), 'twins': PY('twins.py'), 'shares': PY('shares.py'), 'results': PY('results.py'), 'gaussian': PY('gaussian.py'), 'papers': PY('papers.py')}, {'layout': PY('layout_claims.py'), 'lanes': PY('build_lanes.py')}, {'plates': NODE('plates'), 'stills': NODE('stills')}]
 want = sys.argv[1:]
 with tempfile.TemporaryDirectory() as tmp:
     shutil.copytree(DATA, os.path.join(tmp, 'data'))

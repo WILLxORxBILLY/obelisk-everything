@@ -93,7 +93,7 @@
       }
       const ky = 92 + t.h + 26, H = Math.max(1408, Math.ceil(y + 216 + 30 + 12)); // the title block stands below the list
       S.push(T(pad, ky, 'What each mark stands for', 13, { w: 640 }));
-      const V = D.encodings.views.lanes.filter((r) => !/Skin|3D|Light and shadow/.test(r.look)), cw = (rx - pad - 30) / 4;
+      const V = D.encodings.views.lanes.filter((r) => !/Skin|3D|Ring|Light and shadow/.test(r.look)), cw = (rx - pad - 30) / 4;
       let col_ = 0, yy = ky + 19;
       for (const r of V) { const need = 17 + 13 * Math.min(3, A.wrap(r.fact, "400 9.6px 'Inter Atlas'", cw - 18, 3).length); if (yy + need > H - 20) { col_++; yy = ky + 19; } S.push(T(pad + col_ * cw, yy, r.look, 10.6, { w: 600 })); yy = body(r.fact, pad + col_ * cw, yy + 12.5, cw - 18, 3, 9.6) + 7; }
       const src = D.meta.sources.find((q) => q.file.endsWith('PINNED-COMMITS.tsv'));
@@ -141,6 +141,43 @@
       S.push(block(W - pad - 440, H - 216 - 12, { title: 'Shares', source: 'tools/shares.py, exact integer arithmetic; ' + src.file, sum: 'sha256 ' + src.sha256, counts: `5 orders, ${X.rounds.length + 1 + X.single.length + 4 + X.rule.length + X.lot.length} runs` }));
       const mm = 594;
       return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${f(H)}" width="${mm}mm" height="${f((mm * H) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>Shares</title><desc>${esc(sub)}</desc><rect width="${W}" height="${f(H)}" fill="${col('surface')}"/>${plain(S.join(''))}</svg>`, mm: [mm, f((mm * H) / W)] };
+    },
+    /* the three papers: seven exact figures, every claim with its two verdicts, and the key */
+    papers: () => {
+      const X = D.papers, W = 1760, pad = 44, S = [], body = (t, x, y, w, n, size, c) => { const l = A.wrap(t, `400 ${size}px 'Inter Atlas'`, w, n); l.forEach((q, i) => S.push(T(x, y + i * (size + 3.2), q, size, { c: c || 'ink-2' }))); return y + l.length * (size + 3.2); };
+      const sub = 'Three manuscripts of 19 December 2026 answer questions from published papers. The deep pass of 1 January 2027 checked them against the sources and with its own exact code. Much was known before. One new theorem came out. All figures are computed from exact formulas. Agent-written; no human expert has reviewed them.';
+      S.push(T(pad, 46, 'Three papers, checked against their sources', 30, { w: 660 }), ...A.wrap(sub, "400 15px 'Inter Atlas'", W - 2 * pad).map((t, i) => T(pad, 70 + i * 19, t, 15, { c: 'ink-2' })));
+      const panel = (l, t, x, y, w, text, d, dy) => { S.push(T(x, y, l, 15, { w: 700 }), T(x + 20, y, t, 13.5, { w: 640 })); const e = body(text, x + 20, y + 18, w - 30, 0, 10.6); S.push(`<g data-figure="${l}" transform="translate(${f(x + (w - d.w) / 2)} ${f(y + (dy || 78))})">${d.svg}</g>`); return e; };
+      const r1 = 142, r2 = 612, cw = (W - 2 * pad) / 4;
+      panel('a', 'One particle, three parties', pad, r1, cw, 'The corners say in which party the particle is. Each line joins states with the same amount of three-party correlation, in steps of 0.02. It is zero on the sides and largest in the middle: one half of log(125/81).', A.gmFace(360, col, 11));
+      panel('b', 'One party maximally mixed', pad + cw, r1, cw, 'Three single modes, and party A is empty as often as it is filled. Dots: the amount is zero. Crosses: saddles. The theorem says for any number of modes that the amount is never negative here.', A.gmSquare(372, col, 10.5));
+      const wy = { w: 440, h: 300, svg: A.gmWays({ w: 440, h: 300, col, size: 11 }) };
+      panel('c', 'Three ways from the centre', pad + 2 * cw, r1, cw + 30, 'From the state in which each two parties share one pair of Majorana halves. No way to an edge stays below the pass.', wy);
+      panel('d', 'Eight hidden states are enough', pad + 3 * cw + 40, r1, cw - 40, 'Black: the corners of a 16-cell in four dimensions, seen in its plane of largest symmetry. Each of the 24 states is the middle of one of its 24 edges.', A.cellFlat(346, col, {}));
+      const la = A.ladder({ w: 380, col, size: 11.5, row: 46 });
+      panel('e', 'How much noise makes room for hidden states', pad, r2, cw, 'The largest visibility up to which hidden states can treat alike what looks alike, both for states and for questions.', la, 76);
+      panel('f', 'Bell outcomes of two equal copies', pad + cw, r2, cw, 'The state (1, 2, 2, 3i) on two qubits. Area: probability. Cross: excluded by a quadratic rule.', A.bellTable('same', 318, col, 11), 66);
+      panel('g', 'The same with the second copy conjugated', pad + 2 * cw, r2, cw, 'This is the definition in paper 07. All 16 outcomes occur, so there is no rule, and its example fails.', A.bellTable('conjugate', 318, col, 11), 66);
+      S.push(T(pad + 3 * cw + 20, r2, 'The new theorem, and what is open', 13.5, { w: 640 }));
+      let y = r2 + 24;
+      for (const [k, t] of [['proved', 'GM2 is the R\u00e9nyi-2 genuine multi-entropy of a pure fermionic Gaussian state of three parties. If one party is maximally mixed, then GM2 is never negative, with any number of modes.'], ['proved', 'It is then zero exactly if the covariance is a direct sum of blocks that each involve at most two parties.'], ['proved', 'For three single modes the same holds without the condition, and GM2 is at most one half of log(125/81).'], ['open', 'Is GM2 never negative for every such state? This is the same as one inequality for three positive matrices a + b + c = 1: the square of det(a\u03c3x + b\u03c3y + c\u03c3z) is at most the product of det(a\u00b2 + (1\u2212a)\u00b2), det(b\u00b2 + (1\u2212b)\u00b2) and det(c\u00b2 + (1\u2212c)\u00b2).']]) { S.push(A.glyph(X.holds[k].role, X.holds[k].recheck, pad + 3 * cw + 30, y - 4, 7.4, col)); y = body(t, pad + 3 * cw + 50, y, cw - 52, 0, 11.4, 'ink') + 10; }
+      body('Statements and complete proofs: GAUSSIAN.md. Theorem first stated in the deep pass, CROSS-FAMILY.md.', pad + 3 * cw + 50, y, cw - 52, 0, 10.4);
+      /* every claim, in two columns */
+      const y3 = 1052; S.push(`<path d="M${pad} ${y3 - 26}H${W - pad}" stroke="${col('line-2')}" stroke-width=".8"/>`, T(pad, y3, 'Every claim: does it hold, and was it known?', 15, { w: 640 }), ...[0, 1].flatMap((c) => { const x = pad + c * (W / 2 - pad + 12); return [T(x + 420, y3 + 24, 'Does it hold?', 10.4, { c: 'ink-2', w: 600 }), T(x + 590, y3 + 24, 'Was it known?', 10.4, { c: 'ink-2', w: 600 })]; }));
+      const colw = W / 2 - pad + 12, yy = [y3 + 46, y3 + 46], order = ['gauss', 'cell', 'bell'], where = { gauss: 0, cell: 1, bell: 1 };
+      for (const q of order) { const c = where[q], x = pad + c * colw; S.push(T(x, yy[c], `${X.papers[q].name}. ${X.papers[q].no}`, 12, { w: 640 })); yy[c] += 20;
+        for (const k of X.claims.filter((u) => u.paper === q)) { const l = A.wrap(k.claim + (k.extra ? (q === 'gauss' ? ' (new, not in the paper)' : ' (found by the checker)') : ''), "400 11.2px 'Inter Atlas'", 380), v = X.holds[k.holds], m = A.wrap(k.by + '.', "400 9.8px 'Inter Atlas'", 232), o = A.wrap(v.name, "400 11.2px 'Inter Atlas'", 150);
+          S.push(`<g data-claim="${q}" data-holds="${k.holds}" data-known="${k.known}">${A.glyph(v.role, v.recheck, x + 8, yy[c] - 4, 6.6, col)}${l.map((t, i) => T(x + 26, yy[c] + 14 * i, t, 11.2)).join('')}${o.map((t, i) => T(x + 420, yy[c] + 14 * i, t, 11.2)).join('')}${A.knownMark(k.known, x + 594, yy[c] - 4, col)}${T(x + 644, yy[c], X.known[k.known].name, 11.2)}${m.map((t, i) => T(x + 590, yy[c] + 14 + 12 * i, t, 9.8, { c: 'ink-2' })).join('')}</g>`);
+          yy[c] += Math.max(14 * l.length, 14 * o.length, 14 + 12 * m.length) + 8; }
+        yy[c] += 10; }
+      const y4 = Math.max(...yy) + 8, V = D.encodings.views.papers.filter((r) => !/Grey solid|Dark edges|Small ring|Grey ball|Three grey rings|Small pale|Light and shadow|Place of a point/.test(r.look)), kw = (W - 2 * pad - 470) / 3, H = y4 + 262;
+      S.push(`<path d="M${pad} ${y4 - 20}H${W - pad}" stroke="${col('line-2')}" stroke-width=".8"/>`, T(pad, y4 + 4, 'What each mark stands for', 13, { w: 640 }));
+      let cc = 0, ky = y4 + 24;
+      for (const m of V) { const n = A.wrap(m.fact, "400 9.8px 'Inter Atlas'", kw - 20).length; if (ky + 17 + 13 * n > H - 14) { cc++; ky = y4 + 24; } S.push(T(pad + cc * kw, ky, m.look, 10.6, { w: 600 })); ky = body(m.fact, pad + cc * kw, ky + 13, kw - 20, 0, 9.8) + 8; }
+      const src = D.meta.sources.find((q) => q.file.endsWith('REGISTER-UPDATE.md'));
+      S.push(block(W - pad - 440, H - 216 - 14, { title: 'Three papers', source: 'tools/papers.py and tools/gaussian.py, exact fractions; ' + src.file.replace(/^deep-pass-\d+\//, ''), sum: 'sha256 ' + src.sha256, counts: `${X.claims.length} claims, ${X.claims.reduce((n, c) => n + c.quotes.length, 0)} quotes, 7 figures` }));
+      const mm = 594;
+      return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${f(H)}" width="${mm}mm" height="${f((mm * H) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>Three papers, checked against their sources</title><desc>${esc(sub)}</desc><rect width="${W}" height="${f(H)}" fill="${col('surface')}"/>${plain(S.join(''))}</svg>`, mm: [mm, f((mm * H) / W)] };
     },
     /* the twin worlds: one row for each obligation, the common face, the two insides, and what tells them apart */
     twins: () => {

@@ -247,7 +247,7 @@ def encoding_checks():
     ok('the key on the pages is the contract, word for word', {k: v for k, v in E.items() if k != 'hex'} == C)
     q = [k['quarters'] for k in C['ties']['kinds'].values()]
     ok('relation kinds: five different shares of a line, from whole to none', sorted(q) == [0, 1, 2, 3, 4] and set(C['ties']['kinds']) == {e['kind'] for e in jload(os.path.join(AUDIT, 'dag.json'))['edges']}, dict(zip(C['ties']['kinds'], q)))
-    ok('every view that is built has its marks in the contract', set(C['views']) == {v['id'] for v in jload(os.path.join(HERE, 'views.json'))} - {'home'}, ', '.join('%s %d' % (k, len(v)) for k, v in C['views'].items()))
+    ok('every view that is built has its marks in the contract', set(C['views']) == {v['id'] for v in jload(os.path.join(HERE, 'views.json'))} - {'home', 'gaussian'}, ', '.join('%s %d' % (k, len(v)) for k, v in C['views'].items()))
     import layout_claims as lc
     cl = read_js('claims.js')
     want = lc.place(cl['nodes'], cl['edges'], dict(O1=2, O2=1, O3=3, O4=2))
@@ -821,11 +821,13 @@ def page_checks(dag):
     twins_page(P['twins'])
     shares_page(P['shares'])
     results_page(P['results'])
+    results_page(P['gaussian'], 'gaussian')
+    papers_page(P['papers'])
     home_page(P['home'])
     stills_check()
     g = read_js('lanes.js')['agree']
     same('claims: each line of the kind "agrees" says whether its two sides are independent', [(a, b, t.startswith('Not independent')) for a, b, t in e['agree']], [(a['source'], a['target'], a['verdict'] != 'none') for a in g])
-    c = P['claims']['counts']
+    c = P['claims']['probe']['counts']
     for k, w in (('nodes2d', 'nodes'), ('nodes3d', 'nodes'), ('rows', 'nodes'), ('edges2d', 'edges'), ('edges3d', 'edges')):
         same('claims: %s drawn' % {'nodes2d': 'claims on the plate', 'nodes3d': 'claims in 3D', 'rows': 'rows in the table twin', 'edges2d': 'relations on the plate', 'edges3d': 'relations in 3D'}[k], c[k], len(dag[w]))
     rv = [n['id'] for n in read_js('claims.js')['nodes'] if n['changes']]
@@ -835,6 +837,17 @@ def page_checks(dag):
     st = c['stats']
     ok('claims: drawing budget', st['calls'] <= 90 and st['triangles'] <= 900000, '%d draw calls (at most 90), %d triangles (at most 900,000)' % (st['calls'], st['triangles']))
     src = {r['id']: r['claim'] for _, p in readers() for r in jsonl(p)}
+    o, B = P['claims']['probe'], {n['id']: n for n in read_js('claims.js')['nodes']}
+    ok('claims: the page opens on the plate alone, no word is under 11 pixels, and a key is in sight', o['opens']['mode'] == '2d' and o['opens']['least'] >= 10.999 and o['opens']['key'] == len(read_js('encodings.js')['colour']['roles']) + 5, o['opens'])
+    down, todo = set(), ['S-lift']                            # what rests on the withdrawn premise, counted here from dag.json
+    while todo:
+        x = todo.pop()
+        new = {e['target'] for e in dag['edges'] if e['kind'] == 'rests' and e['source'] == x} - down
+        down |= new
+        todo += new
+    down -= {'Q', 'Q-join'}
+    same('claims: what falls when a premise is withdrawn', o['fell'], sorted(down))
+    ok('claims: the withdrawn premise and what falls are crossed out, in grey or black and not in a role colour', o['struck'] == sorted(down | {'S-lift'}) and all(len(set(re.findall(r'\d+', c)[:3])) == 1 for c in o['ink']), o['ink'])
     q = P['claims']['probe']['quotes']
     ok('claims: the panel shows the exact quote of each record', bool(q) and all(src[i] == t for i, t in q if i), ', '.join(i for i, _ in q if i))
     bad = [h for h in P['claims']['hover'] if h['want'] != h['got']]
@@ -855,7 +868,7 @@ def made_from(page, wish):
 def pictures_check():
     """every still and every plate is the one that the render script made, from the present page and data"""
     say()
-    say('4i. Pictures: made from the present data')
+    say('4k. Pictures: made from the present data')
     views = jload(os.path.join(HERE, 'views.json'))
     for d, want in (('stills', {'%s-%s.webp' % (s.get('name') or v['id'], t): (v['page'], s) for v in views for s in v.get('stills', []) for t in ('light', 'dark')}),
                     ('plates', {s['name'] + e: (s['page'], s) for v in views for s in v.get('plates', []) for e in (('.pdf',) if s.get('paper') else ('.svg', '.pdf'))})):
@@ -916,9 +929,11 @@ def results_checks():
     thm = {m[1]: {a.strip() for a in m[2].split(',')} for m in (re.match(r'  ok Obelisk\.(\w+): (.*)$', l) for l in log) if m}
     ok('Lean: the log passes, with standard axioms only', log[-1].startswith('PASS') and not any('FAIL' in l for l in log) and all(a <= lc.STANDARD | {'no axioms'} for a in thm.values()), log[0].split('. Written')[0] + ', %d theorems' % len(thm))
     ok('Lean: no gap, no axiom of its own and no native computation in any file', not any(lc.screen(read(os.path.join(ATLAS, 'lean', 'Obelisk', f + '.lean'))) for f in files))
-    names = {n for v in rs.LEAN.values() for n in v[0]}
-    same('Lean: theorems named on the page and theorems in the log', sorted(names), sorted(thm))
-    ok('Lean: each name stands in the file that the page names', all(re.search(r'theorem %s\b' % n, read(os.path.join(ATLAS, 'lean', 'Obelisk', f + '.lean'))) for k, v in X['lean'].items() for n in v['names'] for f in [next(f for f in v['files'] if re.search(r'theorem %s\b' % n, read(os.path.join(ATLAS, 'lean', 'Obelisk', f + '.lean'))))]))
+    import gaussian as gs
+    names = {n for L in (rs.LEAN, gs.LEAN) for v in L.values() for n in v[0]}
+    ok('Lean: the root file, which imports all others, compiles', 'root ok Obelisk.lean imports all of them' in log)
+    same('Lean: theorems named on the two pages and theorems in the log', sorted(names), sorted(thm))
+    ok('Lean: each name stands in the file that the page names', all(re.search(r'theorem %s\b' % n, read(os.path.join(ATLAS, 'lean', 'Obelisk', f + '.lean'))) for v in [*X['lean'].values(), *read_js('gaussian.js')['lean'].values()] for n in v['names'] for f in [next(f for f in v['files'] if re.search(r'theorem %s\b' % n, read(os.path.join(ATLAS, 'lean', 'Obelisk', f + '.lean'))))]))
     none = [i for i in S if i not in rs.LEAN]
     tell = re.search(r'Not in Lean: ([^.]+(?:\.[^.]*centre)?)', md)[1]
     ok('the page names what is not in Lean', all(re.search(r'\b%s\b' % i.split('-')[1], tell) for i in none), ', '.join(none))
@@ -936,18 +951,96 @@ def run_test(k):
     return rs.TESTS[k]()
 
 
-def results_page(p):
-    X, c, q = read_js('results.js'), p['counts'], p['probe']
-    ids = [b['id'] for s in X['doc'] for b in s['blocks'] if 'kind' in b]
-    same('results: statements and definitions on the page, in order', c['statements'], ids)
-    ok('results: every formula is set, and no raw markup is left', c['bad'] == 0 and c['raw'] == 0 and c['math'] > 400, '%d formulas' % c['math'])
-    ok('results: no dead link, and every record opens', not q['dead'] and not q['records'])
-    n = len([i for i in ids if not i.startswith('definition')])
-    same('results: statements that say "Review by a human expert: None yet"', q['none'], n)
-    same('results: Lean theorems named in the margins', c['lean'], sum(len(v['names']) for v in X['lean'].values()))
-    same('results: works in the list', c['refs'], len(X['refs']))
+def gaussian_checks():
+    """GAUSSIAN.md, its data, its exact tests and its references"""
+    say()
+    say('4i. The note on fermionic Gaussian states')
+    import gaussian as gs
+    import results as rs
+    md = read(os.path.join(ATLAS, 'GAUSSIAN.md'))
+    X, doc, R = read_js('gaussian.js'), rs.parse(md), {k: v for k, v in jload(os.path.join(HERE, 'references-gaussian.json')).items() if not k.startswith('_')}
+    ok('the page holds GAUSSIAN.md as it stands', X['doc'] == doc and X['refs'] == R)
+    S = {b['id']: b for b in rs.items(doc) if b['kind'] != 'Definition'}
+    ok('every theorem has a proof on the page, and a line that says what would refute it', all({'Proof', 'Would be refuted by'} <= {l for l, _ in b['parts']} for b in S.values()), '%d theorems' % len(S))
+    ok('every theorem has a test', set(S) == set(X['tested']) == {k.replace('_', '-') for k in gs.TESTS})
+    if '--quick' not in sys.argv:
+        bad = [k for k, f in gs.TESTS.items() if f() != X['tested'].get(k.replace('_', '-'))]
+        ok('all tests pass again, and they cover what the page says', not bad, bad or '%d tests' % len(gs.TESTS))
+    left, right = gs.six()
+    high, m = gs.charts()[1], int(re.search(r'then has (\d+) monomials', md)[1])
+    ok('Theorem 3: both sides of the identity are the same polynomial, and the expansion for the upper bound has as many terms as the text says, all positive', left == right and m == len(high) and min(high.values()) > 0 and X['chart'] == sorted([*k, v] for k, v in high.items()), '%d and %d terms' % (len(left), m))
+    ok('the note names what is not in Lean', X['lean'] and set(X['lean']) == set(gs.LEAN) and all(v['names'] == gs.LEAN[k][0] and v['not_'] == gs.LEAN[k][1] for k, v in X['lean'].items()) and all(re.search(r'\b%s\b' % w, re.search(r'Not in Lean: ([^.]+)\.', md)[1]) for w in ['Theorem 1', 'Theorem 3', 'Theorem 4']))
+    cited = {k for g in re.findall(r'\[((?:[A-Z]{2,4}\d{2})(?:, [A-Z]{2,4}\d{2})*)\]', md) for k in g.split(', ')}
+    same('works cited in the note and works in its list', sorted(cited), sorted(R))
+    ok('each of its works was looked up', all(r.get('openalex') and r.get('doi') and r.get('author') and r.get('title') and r.get('year') for r in R.values()), '%d works' % len(R))
+    ok('references-gaussian.bib is written from the same list', read(os.path.join(ATLAS, 'references-gaussian.bib')).split('\n', 1)[1] == rs.bibtex(R).split('\n', 1)[1])
+    ok('the note says who wrote it, that no human expert has reviewed it, and that the general case is open', 'AI agents. No human expert has reviewed it.' in md and 'The general case is open.' in md)
+    pdf = subprocess.run(['pdftotext', '-layout', os.path.join(ATLAS, 'plates', 'gaussian.pdf'), '-'], capture_output=True, text=True) if shutil.which('pdftotext') else None
+    if pdf:
+        t = re.sub(r'\s+', ' ', pdf.stdout)
+        ok('the PDF of the note holds every statement and says that no human expert has reviewed it', all('%s %d (' % (b['kind'], b['n']) in t for b in rs.items(doc)) and 'No human expert has reviewed it' in t)
+    else:
+        skip('the text of the PDF of the note', 'pdftotext is not installed')
+
+
+def papers_checks():
+    """the three papers: the numbers again, each verdict against the words that it rests on, and the plate"""
+    say()
+    say('4j. The papers')
+    import papers as pp
+    X, N = read_js('papers.js'), jload(os.path.join(HERE, 'papers_notes.json'))
+    ok('the 24 states, the special points of the tetrahedron and the Bell tables come out the same again, in exact fractions', X['cell'] == pp.cell() and X['bell'] == pp.bell() and X['gauss'] == json.loads(json.dumps(pp.gauss())))
+    bad = [q[2][:60] for c in X['claims'] + [dict(quotes=[l['quote']]) for l in X['ladder']] + [dict(quotes=[X['lower'], X['critical']])] for q in c['quotes'] if q[2] not in read(os.path.join(pp.CAND, q[0])).splitlines()[q[1] - 1]]
+    ok('every verdict quotes its source word for word, from the line that it names', not bad, bad or '%d quotes' % sum(len(c['quotes']) for c in X['claims']))
+    ok('the page holds the verdicts of the notes as they stand', [{k: v for k, v in c.items() if k != 'quotes'} for c in X['claims']] == [{k: v for k, v in c.items() if k != 'quotes'} for c in N['claims']] and X['holds'] == N['holds'] and X['known'] == N['known'])
+    # the words of the register update decide the two columns: a claim may not look newer, or more certain, than its source says
+    text = lambda c: ' '.join(q[2] for q in c['quotes'])
+    says = dict(superseded=r'superseded', known=r'\bis known\b', kind=r'known kind')
+    soft = [c['claim'][:50] for c in X['claims'] if c['known'] in says and c['claim'] != 'A rule with the constant 1 exists, for the state (1, 2, 2, 3i)' and not re.search(says[c['known']], text(c))]
+    soft += [c['claim'][:50] for c in X['claims'] if c['known'] == 'new' and re.search(r'superseded|known kind|is known', text(c)) and not c.get('inside')]
+    soft += [c['claim'][:50] for c in X['claims'] if (c['holds'] == 'numbers') != bool(re.search(r'not a proof|numerical support only', text(c)))]
+    soft += [c['claim'][:50] for c in X['claims'] if (c['holds'] == 'false') != bool(re.search(r'is false for|witness fails', text(c)))]
+    ok('no claim looks newer or more certain than its source says', not soft, soft or '%d claims' % len(X['claims']))
+    ok('the only open claim is the general conjecture, and the collection had three of the new ones', [c['claim'] for c in X['claims'] if c['holds'] == 'open'] == ['The amount is never negative for any state of free fermions'] and sum(bool(c.get('inside')) for c in X['claims']) == 3)
+    ok('each log that a verdict names is in the deep pass', all(os.path.exists(os.path.join(pp.CAND, c['log'])) for c in X['claims']))
+    t = read(os.path.join(ATLAS, 'plates', 'papers.svg'))
+    same('papers.svg: figures', re.findall(r'data-figure="(\w)"', t), list('abcdefg'))
+    same('papers.svg: claims by verdict', dict(Counter(re.findall(r'data-holds="(\w+)"', t))), dict(Counter(c['holds'] for c in X['claims'])))
+    same('papers.svg: edges, hidden states and states of the 24-cell', [len(re.findall('data-%s="' % k, t)) for k in ('edge', 'hidden', 'state')], [24, 8, 24])
+    same('papers.svg: outcomes that occur and outcomes that a rule excludes', [len(re.findall('data-cell="', t)), len(re.findall('data-barred="', t))], [sum(sum(l['support']) for l in X['bell']['laws'].values()), 16 - sum(X['bell']['laws']['same']['support'])])
+    same('papers.svg: the rungs of the ladder', re.findall(r'data-rung="([\d/]+)"', t), ['%d/%d' % tuple(l['value']) for l in X['ladder']])
+
+
+def papers_page(p):
+    X, c, q = read_js('papers.js'), p['counts'], p['probe']
+    same('papers: claims, quotes and cards on the page', [c['claims'], c['quotes'], c['cards']], [len(X['claims']), sum(len(v['quotes']) for v in X['claims']), 3])
+    ok('papers: the formula in the local parities and the formula in the four probabilities agree', q['same'] < 1e-12, q['same'])
+    ok('papers: every point of the drawn surface has the chosen amount', q['off'] < 2e-3, q['off'])
+    ok('papers: the slope used for the light is the slope of the amount', q['slope'] < 1e-6, q['slope'])
+    same('papers: pieces of the solid below, between and above the passes', q['pieces'], [2, 2, 1, 1, 1])
+    same('papers: its Euler number, by counting corners, edges, sides and cells: 1 + (4 - 6), then four bridges, then six walls', q['euler'], [-1, -1, -5, 1, 1])
+    ok('papers: each of the 24 states lies in the middle of its line, for every turn in the fourth dimension', q['middle'] < 1e-9, q['middle'])
+    ok('papers: the weights of the hidden states add up to 1, and one is below zero exactly above visibility 1/2', q['weights'])
+    ok('papers: the cut shows the square of the chosen party, with its contour lines', q['cut'] == [[0, 1], [1, 1], [2, 1]] and q['lines'] > 800, '%s, %d pieces of line' % (q['cut'], q['lines']))
+    ok('papers: the page says that the verdicts are agent-written and that no human expert has reviewed them', q['honest'])
     for k in p['keys']:
-        ok('results, keyboard: ' + k['name'], {'Enter on a record id opens the record': len(str(k['got'])) > 20, 'Escape closes it': k['got'] == 'false'}[k['name']], str(k['got'])[:60])
+        ok('papers, keyboard: ' + k['name'], {'Enter on a tab opens the exhibit': k['got'] == 'gauss', 'the slider works from the keyboard': str(k['got']).startswith('The whole tetrahedron')}[k['name']], str(k['got'])[:60])
+
+
+def results_page(p, name='results'):
+    """one of the two papers as a page; they share the code and the contract"""
+    X, c, q = read_js(name + '.js'), p['counts'], p['probe']
+    ids = [b['id'] for s in X['doc'] for b in s['blocks'] if 'kind' in b]
+    same(name + ': statements and definitions on the page, in order', c['statements'], ids)
+    ok(name + ': every formula is set, and no raw markup is left', c['bad'] == 0 and c['raw'] == 0 and c['math'] > 200, '%d formulas' % c['math'])
+    ok(name + ': no formula is wider than its column', not c['wide'], ', '.join(c['wide']) or '')
+    ok(name + ': no dead link, and every record opens', not q['dead'] and not q['records'])
+    n = len([i for i in ids if not i.startswith('definition')])
+    same(name + ': statements that say "Review by a human expert: None yet"', q['none'], n)
+    same(name + ': Lean theorems named in the margins', c['lean'], sum(len(v['names']) for v in X['lean'].values()))
+    same(name + ': works in the list', c['refs'], len(X['refs']))
+    for k in p.get('keys', []):
+        ok(name + ', keyboard: ' + k['name'], {'Enter on a record id opens the record': len(str(k['got'])) > 20, 'Escape closes it': k['got'] == 'false'}[k['name']], str(k['got'])[:60])
 
 
 def home_page(p):
@@ -959,7 +1052,9 @@ def home_page(p):
     ok('home: each badge in words', all(b.startswith(say_[cl['evidence'][o]['state']]) for o, b in zip(('O1', 'O2', 'O3', 'O4'), c['badges'])) and len(c['badges']) == 4, '; '.join(c['badges']))
     same('home: every view has its marks in the key', sorted(c['contracts']), sorted(read_js('encodings.js')['views']))
     S = [b for s in X['doc'] for b in s['blocks'] if 'kind' in b]
-    same('home: the numbers of the results card', c['paper'], [len(S), sum(b['kind'] != 'Definition' for b in S), len(X['lean']), len(X['tested']), len(X['refs']), 0])
+    Y = read_js('gaussian.js')
+    numbers = lambda X: (lambda B: [len(B), sum(b['kind'] != 'Definition' for b in B), len(X['lean']), len(X['tested']), len(X['refs']), 0])([b for s in X['doc'] for b in s['blocks'] if 'kind' in b])
+    same('home: the numbers of the cards for the two papers', c['paper'], numbers(X) + numbers(Y))
 
 
 def stills_check():
@@ -1111,6 +1206,8 @@ def main():
     shares_checks()
     lanes_checks()
     results_checks()
+    gaussian_checks()
+    papers_checks()
     pictures_check()
     if full:
         page_checks(dag)

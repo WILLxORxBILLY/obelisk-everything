@@ -123,6 +123,7 @@
         ti.forEach((t, i) => (c += txt(tx, y0 + i * lh, t, fs, { w: 560 })));
         if (tag && ti.length < 3) c += txt(tx, y0 + ti.length * lh - 0.5, tag, 10.4, { c: 'ink-3' });
       }
+      if (!print) c += `<path class="xo" d="M${f(x + 4)} ${f(y + 4)}L${f(x + w - 4)} ${f(y + hh - 4)}M${f(x + w - 4)} ${f(y + 4)}L${f(x + 4)} ${f(y + hh - 4)}"/>`; // the cross-out, shown when a premise is withdrawn
       if (n.changes) c += A.revision(n.changes, x + w - 11, bar ? y + hh / 2 : y + 11.5, col, print ? 1 : 0.92);
       S.push(`<g class="n" data-n="${esc(n.id)}" data-role="${n.status}" data-ev="${n.recheck}"${print ? '' : ` tabindex="0" role="button" aria-label="${esc(A.ROLE[n.status].name + ', ' + A.EVID[n.recheck].name + ': ' + (n.short || n.label))}"`}>${c}</g>`);
     }

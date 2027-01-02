@@ -41,6 +41,25 @@ After edition 10 a sixth AI referee attacked the statements that were new in it,
 | F6 | Definition 5: an example needs an odd number of points | fixed |
 | F7 | Six Lean theorems assume or leave out more than the page said | fixed: each limit is named next to the theorem |
 
+## G. The note on fermionic Gaussian states
+
+A seventh AI referee read `GAUSSIAN.md` line by line, and tested it with its own program: 74 Gaussian states with up to six modes against the definition by four copies, 59 Slater determinants, and both expansions. **It found all four theorems correct as written.** It had no access to the web, and did not check the literature.
+
+| # | Found | Done |
+|---|---|---|
+| G1 | The height of the pass was quoted, and depended on a list that we had not checked. It can be proved directly | fixed: it is now Theorem 3 (b), with the proof of the referee |
+| G2 | The proof of Theorem 4 (a) can be three lines long, if the first formula of the source is derived too | fixed: Theorem 1 now has that formula, with a proof, and Theorem 4 (a) uses it |
+| G3 | Definition 1 asked Wick's rule only of A and B | fixed: of all modes |
+| G4 | The note did not say that the sign needs a Gaussian state, and that *built from pairs* is not a product of pairs | fixed: two warnings after Theorem 2 |
+| G5 | The constant of the known inequality stood on the wrong side | fixed |
+| G6 | Near pure modes the quoted Proposition D′ says less than we wrote | fixed |
+| G7 | Claims of the collection were missing: one party with one mode, and rank two | fixed: both are named, with the state of their proofs |
+| G8 | Credit: [LZO24] treats all Majorana covariances; (2) and (3) are steps of Lemma F; paper 03 has an ordered chart too; what [CN26] asked | fixed |
+| G9 | "Every statement has an exact test" said too much | fixed: it says what is not tested |
+| G10 | That the second vector is Gaussian was asserted | fixed: one line of proof |
+| G11 | The two ways that fail had no examples | fixed, and tested |
+| G12 | The lower bound of Theorem 3 needed a list of 71 coefficients. The AI agent that wrote the Lean proofs found one identity with six terms instead | the note now uses it |
+
 ## B. The mathematics of the pictures
 
 | # | Found | Done |
@@ -74,11 +93,11 @@ After edition 10 a sixth AI referee attacked the statements that were new in it,
 | # | Found | Done |
 |---|---|---|
 | D1 | Claims plate: 13 conditions are cut off | fixed: a row is as high as its longest text, and a check compares every card with `dag.json` word for word. The lanes plate had five cut texts as well: fixed |
-| D2 | Claims page: a withdrawn premise draws red dashes, and sheets in 3D fade the colours | open, next |
+| D2 | Claims page: a withdrawn premise draws red dashes, and sheets in 3D fade the colours | fixed: crossed out in black and grey, and a sheet is an outline only |
 | D3 | Shares: three simulated runs under the heading "equal"; two rules drawn alike; a scale that is not explained | fixed: 1,000 runs with bands, grey because a simulation proves nothing; thick and thin lines; the scale is named |
 | D4 | Twins: equal faces were drawn unequal by perspective; stray circles on the plate; no scale in O4 | fixed: parallel projection, plain tubes, a scale, and both numbers |
-| D5 | Claims page: too small to read as it opens | open, next |
-| D6 | Reading page: the ring stands for nothing; a wrong word in dark mode; an overlap on the plate | open, next |
+| D5 | Claims page: too small to read as it opens | fixed: it opens on the plate alone, no word under 11 pixels, with the key in sight and a small map. A check measures it |
+| D6 | Reading page: the ring stands for nothing; a wrong word in dark mode; an overlap on the plate | fixed: it opens unrolled, in the order of the table, and the key says that the ring is nothing |
 | D7 | The key covers two views of six, and some of its lines are not exact | fixed |
 | D8 | Algebra: two of the sixteen cases overlap, and the numbers 2, 4, 6 are not explained on the plate | open, next |
 | D9 | No figure fits a journal page | open |

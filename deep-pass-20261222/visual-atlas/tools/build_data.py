@@ -366,7 +366,7 @@ def main():
     sha, subj = (jload(STORE)['head'][k] for k in ('commit', 'subject'))          # written by editions() from git when the history is there
     ver = re.search(r'v(\d+)', subj)
     meta = dict(primitives=primitives(), deep_pass_commit=sha, deep_pass_version=int(ver.group(1)) if ver else None, deep_pass_subject=re.sub(r'^\[skip ci\] ', '', subj), rounds=rnds, readers=files, record_count=len(recs),
-                sources=[dict(file=rel(p), sha256=sha256(p)) for p in (os.path.join(AUDIT, 'dag.json'), os.path.join(AUDIT, 'AUDIT.md'), os.path.join(AUDIT, 'releases.tsv'), os.path.join(BACK, 'PINNED-COMMITS.tsv'), os.path.join(DEEP, 'BACKFILL-20261231.md'), os.path.join(DEEP, 'STATE.md'))])
+                sources=[dict(file=rel(p), sha256=sha256(p)) for p in (os.path.join(AUDIT, 'dag.json'), os.path.join(AUDIT, 'AUDIT.md'), os.path.join(AUDIT, 'releases.tsv'), os.path.join(BACK, 'PINNED-COMMITS.tsv'), *(os.path.join(DEEP, 'candidates-20270101', f) for f in ('REGISTER-UPDATE.md', 'CROSS-FAMILY.md', 'c24cell/DOSSIER.md', 'fermion/DOSSIER.md', 'bellrig/DOSSIER.md')), os.path.join(DEEP, 'BACKFILL-20261231.md'), os.path.join(DEEP, 'STATE.md'))])
     write_js('meta.js', 'meta', meta, 'What this atlas was built from.')
     write_js('claims.js', 'claims', claims, 'The claim graph of joint-audit-20270101/dag.json.')
     write_js('records.js', 'records', recs, 'Every reader record, word for word.')

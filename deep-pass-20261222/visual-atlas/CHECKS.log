@@ -1,8 +1,8 @@
 Obelisk visual atlas: checks. Agent-written log of tools/check.py.
-Built from deep pass v114, commit 8047628ad77e13162d8dedb2a375fed8dbb10730. Run at 2027-01-02 00:12 UTC (when the check ran; not part of the theory).
+Built from deep pass v114, commit 8047628ad77e13162d8dedb2a375fed8dbb10730. Run at 2027-01-02 01:06 UTC (when the check ran; not part of the theory).
 
 1. Data modules against their sources
-  pass the source files still have the checksums the atlas was built from: 6 files
+  pass the source files still have the checksums the atlas was built from: 11 files
   pass claims in claims.js and nodes in dag.json: 79
   pass relations in claims.js and edges in dag.json: 75
   pass every field of every dag.json node is kept word for word
@@ -97,11 +97,11 @@ Built from deep pass v114, commit 8047628ad77e13162d8dedb2a375fed8dbb10730. Run 
   pass no label of a countermodel, an open question or a supply says that something is forced: the one label with "must" (L-covar) names a supplied demand
 
 4b. The encoding contract (tools/encodings.json): every colour and every mark stands for one fact
-  pass no colour in any style, script, page or plate that is not a role or a pure grey: 20456 colours read in 34 files
+  pass no colour in any style, script, page or plate that is not a role or a pure grey: 21165 colours read in 39 files
   pass colour tokens in the style sheet and in the contract: ['control', 'countermodel', 'derived', 'ink', 'ink-2', 'ink-3', 'line', 'line-2', 'open', 'page', 'price', 'stage-bottom', 'stage-top', 'supplied', 'surface', 'surface-2', 'surface-3']
   pass the key on the pages is the contract, word for word
   pass relation kinds: five different shares of a line, from whole to none: {'rests': 4, 'refines': 3, 'restricts': 2, 'agrees': 1, 'analogy': 0}
-  pass every view that is built has its marks in the contract: results 4, claims 15, algebra 11, lanes 14, twins 14, shares 16
+  pass every view that is built has its marks in the contract: results 4, papers 18, claims 15, algebra 11, lanes 15, twins 14, shares 16
   pass nothing invented: layouts unchanged when the rows of dag.json are shuffled: 20 of 20
 
 4c. The algebra exhibits
@@ -227,40 +227,71 @@ Built from deep pass v114, commit 8047628ad77e13162d8dedb2a375fed8dbb10730. Run 
   pass every record that it cites exists: 26 records
   pass every claim that a statement is tied to is in the graph: 10 ties
   pass every link of the text leads to something
-  pass Lean: the log was written for the present files: 10 files
-  pass Lean: the log passes, with standard axioms only: Lean 4.15.0, Mathlib v4.15.0, 26 theorems
+  pass Lean: the log was written for the present files: 11 files
+  pass Lean: the log passes, with standard axioms only: Lean 4.15.0, Mathlib v4.15.0, 37 theorems
   pass Lean: no gap, no axiom of its own and no native computation in any file
-  pass Lean: theorems named on the page and theorems in the log: ['alike_iff_scalar', 'at_most_two', 'disjoint_contacts', 'every_run_can_go_on', 'half_twist', 'lemma_one', 'lemma_two', 'nonzero_become_equal', 'nonzero_mixing', 'one_bit_open', 'one_or_three', 'opposite_act_alike', 'opposite_values', 'order_exists', 'reverse_lawful', 'ring_sign', 'rounds_become_equal', 'same_meaning', 'same_product', 'same_values_other_bearers', 'scalar_exchange', 'start_must_fit', 'third_square', 'three_meanings_swing', 'told_apart_become_equal', 'told_apart_mixing']
+  pass Lean: the root file, which imports all others, compiles
+  pass Lean: theorems named on the two pages and theorems in the log: ['alike_iff_scalar', 'at_most_two', 'det_of_dominated', 'disjoint_contacts', 'every_run_can_go_on', 'gap_bounds', 'gap_identity', 'half_twist', 'lemma_one', 'lemma_two', 'nonzero_become_equal', 'nonzero_mixing', 'one_bit_open', 'one_or_three', 'one_party_mixed', 'one_party_mixed_zero', 'opposite_act_alike', 'opposite_values', 'order_exists', 'ratio_formula', 'reverse_lawful', 'ring_sign', 'rounds_become_equal', 'same_meaning', 'same_product', 'same_values_other_bearers', 'scalar_exchange', 'start_must_fit', 'sym_dominates', 'tetrahedron_high', 'tetrahedron_low', 'tetrahedron_top', 'tetrahedron_zero', 'third_square', 'three_meanings_swing', 'told_apart_become_equal', 'told_apart_mixing']
   pass Lean: each name stands in the file that the page names
   pass the page names what is not in Lean: theorem-4, theorem-6, theorem-7, proposition-9
   pass the page says that no human expert has reviewed it
   pass the PDF holds every statement and says that no human expert has reviewed it: 22 statements and definitions
 
-4i. Pictures: made from the present data
-  pass stills: each file is the one that the render script wrote: 8 files
+4i. The note on fermionic Gaussian states
+  pass the page holds GAUSSIAN.md as it stands
+  pass every theorem has a proof on the page, and a line that says what would refute it: 4 theorems
+  pass every theorem has a test
+  pass all tests pass again, and they cover what the page says: 4 tests
+  pass Theorem 3: both sides of the identity are the same polynomial, and the expansion for the upper bound has as many terms as the text says, all positive: 50 and 81 terms
+  pass the note names what is not in Lean
+  pass works cited in the note and works in its list: ['BC20', 'BP23', 'BRA05', 'CN26', 'DF21', 'DRU13', 'GKS22', 'IN25', 'LS14', 'LZO24', 'PWW22', 'TAS26']
+  pass each of its works was looked up: 12 works
+  pass references-gaussian.bib is written from the same list
+  pass the note says who wrote it, that no human expert has reviewed it, and that the general case is open
+  pass the PDF of the note holds every statement and says that no human expert has reviewed it
+
+4j. The papers
+  pass the 24 states, the special points of the tetrahedron and the Bell tables come out the same again, in exact fractions
+  pass every verdict quotes its source word for word, from the line that it names: 32 quotes
+  pass the page holds the verdicts of the notes as they stand
+  pass no claim looks newer or more certain than its source says: 20 claims
+  pass the only open claim is the general conjecture, and the collection had three of the new ones
+  pass each log that a verdict names is in the deep pass
+  pass papers.svg: figures: ['a', 'b', 'c', 'd', 'e', 'f', 'g']
+  pass papers.svg: claims by verdict: {'proved': 12, 'false': 2, 'numbers': 2, 'open': 1, 'part': 2, 'sketch': 1}
+  pass papers.svg: edges, hidden states and states of the 24-cell: [24, 8, 24]
+  pass papers.svg: outcomes that occur and outcomes that a rule excludes: [25, 7]
+  pass papers.svg: the rungs of the ladder: ['1/1', '3/4', '2/3', '1/2']
+
+4k. Pictures: made from the present data
+  pass stills: each file is the one that the render script wrote: 10 files
   pass stills: none is older than its page or its data: all made from the present files
-  pass plates: each file is the one that the render script wrote: 11 files
-  pass plates: no text is cut: {'claims.svg': 0, 'twins.svg': 0, 'shares.svg': 0, 'lanes.svg': 0, 'algebra.svg': 0}
+  pass plates: each file is the one that the render script wrote: 14 files
+  pass plates: no text is cut: {'papers.svg': 0, 'claims.svg': 0, 'twins.svg': 0, 'shares.svg': 0, 'lanes.svg': 0, 'algebra.svg': 0}
   pass plates: none is older than its page or its data: all made from the present files
 
 5. Pages, opened from file:// in Chromium with the network off
-  pass index.html: no error, no warning, no network request: ready in 0.9 s with software rendering
+  pass index.html: no error, no warning, no network request: ready in 0.8 s with software rendering
   pass index.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass results.html: no error, no warning, no network request: ready in 1.8 s with software rendering
+  pass results.html: no error, no warning, no network request: ready in 1.4 s with software rendering
   pass results.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass claims.html: no error, no warning, no network request: ready in 4.6 s with software rendering
+  pass gaussian.html: no error, no warning, no network request: ready in 1.6 s with software rendering
+  pass gaussian.html: nothing wider than the window, every control named: overflow 0, unnamed 0
+  pass papers.html: no error, no warning, no network request: ready in 1.3 s with software rendering
+  pass papers.html: nothing wider than the window, every control named: overflow 0, unnamed 0
+  pass claims.html: no error, no warning, no network request: ready in 0.8 s with software rendering
   pass claims.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass twins.html: no error, no warning, no network request: ready in 7.3 s with software rendering
+  pass twins.html: no error, no warning, no network request: ready in 17.7 s with software rendering
   pass twins.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass shares.html: no error, no warning, no network request: ready in 6.3 s with software rendering
+  pass shares.html: no error, no warning, no network request: ready in 15.2 s with software rendering
   pass shares.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass lanes.html: no error, no warning, no network request: ready in 13.2 s with software rendering
+  pass lanes.html: no error, no warning, no network request: ready in 8.3 s with software rendering
   pass lanes.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass algebra.html: no error, no warning, no network request: ready in 10.7 s with software rendering
+  pass algebra.html: no error, no warning, no network request: ready in 13.1 s with software rendering
   pass algebra.html: nothing wider than the window, every control named: overflow 0, unnamed 0
   pass home: obligations shown: 4
   pass home: records counted: 3150
-  pass home: every view card has both of its pictures: 10
+  pass home: every view card has both of its pictures: 12
   pass index.html, light: every coloured pixel has the hue of a role (as opened): 3113 coloured pixels, 0 of another hue 
   pass index.html, dark: every coloured pixel has the hue of a role (as opened): 3153 coloured pixels, 0 of another hue 
   pass results.html, light: every coloured pixel has the hue of a role (Atlas.$('#theorem-2').scrollIntoView()): 92 coloured pixels, 0 of another hue 
@@ -269,10 +300,22 @@ Built from deep pass v114, commit 8047628ad77e13162d8dedb2a375fed8dbb10730. Run 
   pass results.html, dark: every coloured pixel has the hue of a role (Atlas.$('#theorem-2').scrollIntoView()): 98 coloured pixels, 0 of another hue 
   pass results.html, dark: every coloured pixel has the hue of a role (Atlas.$('#theorem-7').scrollIntoView()): 99 coloured pixels, 0 of another hue 
   pass results.html, dark: every coloured pixel has the hue of a role (Atlas.$('#theorem-12').scrollIntoView()): 117 coloured pixels, 0 of another hue 
-  pass claims.html, light: every coloured pixel has the hue of a role (as opened): 1284 coloured pixels, 0 of another hue 
-  pass claims.html, light: every coloured pixel has the hue of a role (select('P1-cover')): 6038 coloured pixels, 0 of another hue 
-  pass claims.html, dark: every coloured pixel has the hue of a role (as opened): 11360 coloured pixels, 0 of another hue 
-  pass claims.html, dark: every coloured pixel has the hue of a role (select('P1-cover')): 11360 coloured pixels, 0 of another hue 
+  pass gaussian.html, light: every coloured pixel has the hue of a role (Atlas.$('#theorem-1').scrollIntoView()): 0 coloured pixels, 0 of another hue 
+  pass gaussian.html, light: every coloured pixel has the hue of a role (Atlas.$('#theorem-4').scrollIntoView()): 0 coloured pixels, 0 of another hue 
+  pass gaussian.html, dark: every coloured pixel has the hue of a role (Atlas.$('#theorem-1').scrollIntoView()): 0 coloured pixels, 0 of another hue 
+  pass gaussian.html, dark: every coloured pixel has the hue of a role (Atlas.$('#theorem-4').scrollIntoView()): 0 coloured pixels, 0 of another hue 
+  pass papers.html, light: every coloured pixel has the hue of a role (select('all')): 114 coloured pixels, 0 of another hue 
+  pass papers.html, light: every coloured pixel has the hue of a role ((S.party=1,select('gauss'))): 8389 coloured pixels, 0 of another hue 
+  pass papers.html, light: every coloured pixel has the hue of a role ((S.rule='both',S.L=0.5,select('cell'))): 17639 coloured pixels, 0 of another hue 
+  pass papers.html, light: every coloured pixel has the hue of a role (select('bell')): 86 coloured pixels, 0 of another hue 
+  pass papers.html, dark: every coloured pixel has the hue of a role (select('all')): 116 coloured pixels, 0 of another hue 
+  pass papers.html, dark: every coloured pixel has the hue of a role ((S.party=1,select('gauss'))): 8550 coloured pixels, 0 of another hue 
+  pass papers.html, dark: every coloured pixel has the hue of a role ((S.rule='both',S.L=0.5,select('cell'))): 17959 coloured pixels, 0 of another hue 
+  pass papers.html, dark: every coloured pixel has the hue of a role (select('bell')): 93 coloured pixels, 0 of another hue 
+  pass claims.html, light: every coloured pixel has the hue of a role (as opened): 2722 coloured pixels, 0 of another hue 
+  pass claims.html, light: every coloured pixel has the hue of a role (select('P1-cover')): 8674 coloured pixels, 0 of another hue 
+  pass claims.html, dark: every coloured pixel has the hue of a role (as opened): 12413 coloured pixels, 0 of another hue 
+  pass claims.html, dark: every coloured pixel has the hue of a role (select('P1-cover')): 12413 coloured pixels, 0 of another hue 
   pass twins.html, light: every coloured pixel has the hue of a role (select('O1')): 4387 coloured pixels, 0 of another hue 
   pass twins.html, light: every coloured pixel has the hue of a role (select('O2')): 5361 coloured pixels, 0 of another hue 
   pass twins.html, light: every coloured pixel has the hue of a role (select('O3')): 5438 coloured pixels, 0 of another hue 
@@ -341,7 +384,7 @@ Built from deep pass v114, commit 8047628ad77e13162d8dedb2a375fed8dbb10730. Run 
   pass lanes: nothing hidden. Every single change of a fact changes exactly its own cell: 87 changes tried
   pass lanes: the page counts each past right, and says of two commits what the sets say: 159 pasts; 400 pairs of commits: {'earlier': 107, 'had': 278, 'same': 14, 'shared': 1}
   pass lanes: agreements in the panel: [25, '25 agreements, none independent']
-  pass lanes: drawing budget: 22 draw calls, 338492 triangles
+  pass lanes: drawing budget: 22 draw calls, 338488 triangles
   pass lanes: pointing at a bead finds its lane: 3 of 3
   pass lanes, keyboard: Arrow keys read out a cell of the table: finster ten words reading report-parity. Nothing on record: finster ten words neither names report-parity nor had it through others.
   pass lanes, keyboard: Enter opens the places of that cell: finster ten words reading report-parity
@@ -371,18 +414,38 @@ Built from deep pass v114, commit 8047628ad77e13162d8dedb2a375fed8dbb10730. Run 
   pass shares, keyboard: An arrow key moves the slider: about 1.19 × 10⁴¹⁸, level 10
   pass results: statements and definitions on the page, in order: ['definition-1', 'definition-2', 'definition-3', 'definition-4', 'definition-5', 'definition-6', 'theorem-1', 'theorem-2', 'theorem-3', 'theorem-4', 'lemma-1', 'lemma-2', 'lemma-3', 'theorem-5', 'theorem-6', 'theorem-7', 'proposition-8', 'proposition-9', 'proposition-10', 'proposition-11', 'theorem-12', 'proposition-13']
   pass results: every formula is set, and no raw markup is left: 636 formulas
+  pass results: no formula is wider than its column
   pass results: no dead link, and every record opens
   pass results: statements that say "Review by a human expert: None yet": 16
   pass results: Lean theorems named in the margins: 26
   pass results: works in the list: 28
   pass results, keyboard: Enter on a record id opens the record: **Nothing that has happened forces that.** The same record, 
   pass results, keyboard: Escape closes it: false
+  pass gaussian: statements and definitions on the page, in order: ['definition-1', 'definition-2', 'theorem-1', 'theorem-2', 'theorem-3', 'theorem-4']
+  pass gaussian: every formula is set, and no raw markup is left: 425 formulas
+  pass gaussian: no formula is wider than its column
+  pass gaussian: no dead link, and every record opens
+  pass gaussian: statements that say "Review by a human expert: None yet": 4
+  pass gaussian: Lean theorems named in the margins: 11
+  pass gaussian: works in the list: 12
+  pass papers: claims, quotes and cards on the page: [20, 32, 3]
+  pass papers: the formula in the local parities and the formula in the four probabilities agree: 6.730727086790012e-16
+  pass papers: every point of the drawn surface has the chosen amount: 0.0017669724577722978
+  pass papers: the slope used for the light is the slope of the amount: 1.1720369119672114e-10
+  pass papers: pieces of the solid below, between and above the passes: [2, 2, 1, 1, 1]
+  pass papers: its Euler number, by counting corners, edges, sides and cells: 1 + (4 - 6), then four bridges, then six walls: [-1, -1, -5, 1, 1]
+  pass papers: each of the 24 states lies in the middle of its line, for every turn in the fourth dimension: 2.220446049250313e-16
+  pass papers: the weights of the hidden states add up to 1, and one is below zero exactly above visibility 1/2
+  pass papers: the cut shows the square of the chosen party, with its contour lines: [[0, 1], [1, 1], [2, 1]], 1832 pieces of line
+  pass papers: the page says that the verdicts are agent-written and that no human expert has reviewed them
+  pass papers, keyboard: Enter on a tab opens the exhibit: gauss
+  pass papers, keyboard: the slider works from the keyboard: The whole tetrahedron: no state has more.
   pass home: says at the top that agents wrote it, that no human expert has reviewed it, and that it makes no claim about physics
   pass home: quotes F1, F2 and the verdict
   pass home: each badge in words: Rechecked by the deep pass, an AI agent: Lean, Happen.lean.; Written proofs, reported. Not rechecked.; Rechecked by the deep pass, an AI agent, in part: its own exact code for the discriminator and the silent-side control.; Written proofs, reported. Not rechecked.
-  pass home: every view has its marks in the key: ['algebra', 'claims', 'lanes', 'results', 'shares', 'twins']
-  pass home: the numbers of the results card: [22, 16, 12, 17, 28, 0]
-  pass home page: every built view has a picture in light and in dark, each 1680 by 720, cut from the stage itself: claims, lanes, twins, algebra, shares
+  pass home: every view has its marks in the key: ['algebra', 'claims', 'lanes', 'papers', 'results', 'shares', 'twins']
+  pass home: the numbers of the cards for the two papers: [22, 16, 12, 17, 28, 0, 6, 4, 3, 4, 12, 0]
+  pass home page: every built view has a picture in light and in dark, each 1680 by 720, cut from the stage itself: claims, papers, lanes, twins, algebra, shares
   pass claims: each line of the kind "agrees" says whether its two sides are independent: [('D-least', 'Q-join', True), ('D-charge', 'Q', True), ('D-shift', 'Q', True), ('D-excl', 'Q', True), ('D-stop', 'O1-happen', True), ('D-stop', 'Q', True), ('D-exp', 'Q', True), ('D-indep', 'Q-join', True), ('D-clash', 'Q-join', True), ('L-signevent', 'Q', True), ('L-issue', 'Q', True), ('L-nooccur', 'Q', True), ('L-nocomp', 'Q-join', True), ('MD-waiting', 'Q', True), ('MD-choice', 'O1-happen', True), ('MD-transcript', 'R4-subst', True), ('AF-hall', 'O1-happen', True), ('AF-keptrec', 'Q-join', True), ('AF-kept15', 'P1-read', True), ('EV-progress', 'O1-happen', True), ('EV-continuity', 'R4-subst', True), ('EV-balance', 'Q', True), ('EV-adds', 'Q-join', True), ('EV-clash', 'Q-join', True), ('LT-occupant', 'R4-subst', True)]
   pass claims: claims on the plate drawn: 79
   pass claims: claims in 3D drawn: 79
@@ -392,7 +455,10 @@ Built from deep pass v114, commit 8047628ad77e13162d8dedb2a375fed8dbb10730. Run 
   pass claims: revision triangles on the plate: 42
   pass claims: revision triangles in 3D (the two beams show theirs on the plate): 40
   pass claims: role glyphs in 3D (the two beams carry their own): 77
-  pass claims: drawing budget: 50 draw calls (at most 90), 354976 triangles (at most 900,000)
+  pass claims: drawing budget: 36 draw calls (at most 90), 354948 triangles (at most 900,000)
+  pass claims: the page opens on the plate alone, no word is under 11 pixels, and a key is in sight: {'mode': '2d', 'least': 11.192533053071587, 'key': 11}
+  pass claims: what falls when a premise is withdrawn: ['P1-blind', 'P1-cover', 'P1-read', 'P2-dim', 'P2-graded', 'P2-kernel']
+  pass claims: the withdrawn premise and what falls are crossed out, in grey or black and not in a role colour: ['rgb(22, 22, 22)', 'rgb(112, 112, 112)']
   pass claims: the panel shows the exact quote of each record: R18-01
   pass claims: pointing at a mark finds that mark (GPU picking in 3D, and the plate): 8 of 8
   pass claims, keyboard: Enter on a claim opens its panel: Shares even out, given the process
@@ -401,10 +467,10 @@ Built from deep pass v114, commit 8047628ad77e13162d8dedb2a375fed8dbb10730. Run 
   pass claims, keyboard: Enter in search opens the claim: The stopped world, restated with no axioms
 
 6. Privacy and scope
-  pass no e-mail address, home path, scratch path, machine name or key in any text file: 113 files
+  pass no e-mail address, home path, scratch path, machine name or key in any text file: 127 files
   pass no record quotes the protected lines of founder-message-locators.jsonl
   pass nothing outside visual-atlas is changed
-  pass no file over 50 MB: atlas total 30.6 MB in 160 files
+  pass no file over 50 MB: atlas total 32.8 MB in 180 files
 
 7. Would these checks notice damage? One fault planted at a time in a copy of the data (tools/selftest.py)
   pass an undamaged copy: passes
@@ -418,7 +484,7 @@ Built from deep pass v114, commit 8047628ad77e13162d8dedb2a375fed8dbb10730. Run 
   caught a quote is altered: FAIL every record is kept word for word (quote, source, status, premises, view): 3150 records, all ids differe
   caught a record is dropped: FAIL records per reader: page or data has {'M': 109, 'R1': 120, 'R2': 90, 'R3': 91, 'R4': 209, 'R5': 177, 'R6'
   caught a cited quote is altered: FAIL the records a claim cites are the same text as in the reader files: 247 cited records
-  caught the atlas is older than its source: FAIL the source files still have the checksums the atlas was built from: 6 files
+  caught the atlas is older than its source: FAIL the source files still have the checksums the atlas was built from: 11 files
   caught a card covers another card: FAIL screen layout: no two cards overlap: [('S-lift', 'S-acc')]
   caught a wire ends at the wrong claim: FAIL screen layout: every wire starts on its source and ends on its target: ['S-lift>P1-cover']
   caught a claim stands in the wrong column: FAIL screen layout: every wire starts on its source and ends on its target: ['O1-happen>Q', 'R5-any>Q', 'D-sto
@@ -453,11 +519,11 @@ Built from deep pass v114, commit 8047628ad77e13162d8dedb2a375fed8dbb10730. Run 
   caught another picture stands on the home page: FAIL stills: each file is the one that the render script wrote: shares-light.webp
   caught a proof is taken out of RESULTS.md: FAIL the page holds RESULTS.md as it stands
   caught a work is cited that nobody looked up: FAIL the page holds RESULTS.md as it stands
-  caught a Lean file is changed after the log was written: FAIL Lean: the log was written for the present files: 10 files
-  caught a Lean proof has a gap: FAIL Lean: the log was written for the present files: 10 files
+  caught a Lean file is changed after the log was written: FAIL Lean: the log was written for the present files: 11 files
+  caught a Lean proof has a gap: FAIL Lean: the log was written for the present files: 11 files
   caught a simulated run is changed: FAIL by lot: every run has all its things counted at each mark, and the page holds the counts of the file
   caught a home path slips in: FAIL no e-mail address, home path, scratch path, machine name or key in any text file: home path in index.html
   caught a claim vanishes from the print plate: FAIL claims.svg: claims drawn: page or data has 78, source has 79
   pass every planted fault is caught: PASS self-test: 50 planted faults, 50 caught
 
-PASS 374 checks, 0 failed
+PASS 436 checks, 0 failed

@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const A = window.Atlas, D = window.ATLAS, X = D.lanes, R = A.reading, { L, N } = R, h = A.h, K = window.Kit, q = new URLSearchParams(location.search);
-  const S = { one: null, two: null, mode: q.get('panes') || (innerWidth < 900 ? '2d' : 'both'), flat: +(q.get('unroll') || 0), hover: null };
+  const S = { one: null, two: null, mode: q.get('panes') || (innerWidth < 900 ? '2d' : 'both'), flat: +(q.get('unroll') || 1), hover: null };
   const host3 = A.$('#ring'), host2 = A.$('#stage2'), still = q.get('still') === '1';
   let T3 = null, tab = null;
   const plural = (n, w) => `${A.fmt(n)} ${w}${n === 1 ? '' : 's'}`;
@@ -223,7 +223,7 @@
   }
   function say() {
     const a = S.one && P(S.one), b = S.two && P(S.two), e = A.$('#say');
-    e.replaceChildren(h('b', {}, b ? `${L[a.i].id} and ${L[b.i].id}. ` : `${L[a.i].id}. `), b ? R.compare(a.i, a.p, b.i, b.p).say + ' Filled: in the past of the first. Outlined: in the past of the second.' : `Dark: in its past before it wrote ${a.p.commit}, ${R.others(a.p, a.i)} of ${N - 1} other lanes. Lines: what it names or holds itself.`);
+    e.replaceChildren(h('b', {}, b ? `${L[a.i].id} and ${L[b.i].id}. ` : `${L[a.i].id}. `), b ? R.compare(a.i, a.p, b.i, b.p).say + ' Filled: in the past of the first. Outlined: in the past of the second.' : `Strong: in its past before it wrote ${a.p.commit}, ${R.others(a.p, a.i)} of ${N - 1} other lanes. Pale: not in it. Lines: what it names or holds itself.`);
     A.say(e.textContent);
   }
   const opts = (none) => [none ? h('option', { value: '' }, none) : null, ...L.map((l, i) => h('optgroup', { label: l.id }, l.pins.map((p, k) => h('option', { value: idOf(i, k) }, `${l.id}, ${R.roundName(p.round)}`))))].filter(Boolean);

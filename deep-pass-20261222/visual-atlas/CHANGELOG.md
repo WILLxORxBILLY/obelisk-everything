@@ -2,6 +2,14 @@
 
 Agent-written. Newest first.
 
+## 12. Three papers, one new theorem, and a second note for specialists
+- **New data:** the deep pass checked three manuscripts of 19 December against their sources, and found one new theorem. `papers.html` shows all 20 claims, each with two verdicts: does it hold, and was it known? Every verdict opens the words that it rests on.
+- All pure Gaussian states of three single modes are one solid. Slide the level, and the states with less than that amount stay. Cut it open along the states in which one party is maximally mixed: there the theorem holds for any number of modes.
+- The 24 states of the 24-cell are the middles of the 24 edges of a 16-cell. So eight hidden states are enough. Add noise, turn it in the fourth dimension, and see at which visibility both rules can hold.
+- Two Bell tables show why the definition in paper 07 breaks its own example.
+- **New mathematics:** [GAUSSIAN.md](GAUSSIAN.md). A complete proof of the determinant formula, which the deep pass had listed as an open task. A shorter proof of the new theorem, now without that premise. A short proof for three single modes: one identity gives the lower bound, and the height of the pass is exact. And the open general case as one inequality for three positive matrices, proved when they commute. An AI referee found the four theorems correct, and eleven points around them; all are fixed. Lean checks eleven of the steps.
+- The claims page opens at a size that can be read, with its key and a small map. A withdrawn premise is crossed out, and no longer drawn in the colour of a countermodel. The reading page opens unrolled.
+
 ## 11. Two false statements corrected, and whole claims on the plates
 - **Corrected:** Proposition 13 (b) said that in rounds the shares converge. That holds after complete rounds only: inside a round one meaning that goes first reaches 99 % of all things. And Theorem 7 defined *shape* wrongly. A second AI referee found both. RESULTS.md lists them under *Corrections*, and REVIEW.md, part F, has all seven points.
 - The limits of six Lean proofs are now named next to them.

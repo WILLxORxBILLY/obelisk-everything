@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fermionic Gaussian states · Obelisk visual atlas</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/atlas.css">
+<style>
+html, body { height: auto; overflow: auto; }
+.paper { display: grid; grid-template-columns: 216px minmax(0, 760px) 250px; gap: 0 44px; max-width: 1330px; margin: 0 auto; padding: 34px 28px 90px; font-size: 16px; line-height: 1.62; }
+.toc { position: sticky; top: 74px; align-self: start; max-height: calc(100vh - 96px); overflow: auto; font-size: 13px; line-height: 1.45; }
+.toc a { display: block; padding: 3px 8px; color: var(--ink-2); text-decoration: none; border-left: 2px solid transparent; }
+.toc a.s { color: var(--ink); font-weight: 600; margin-top: 9px; }
+.toc a:hover { color: var(--ink); }
+.toc a[aria-current='true'] { border-left-color: var(--ink); color: var(--ink); }
+.toc .two { display: grid; gap: 2px; margin: 0 0 12px; padding: 0 0 12px; border-bottom: 1px solid var(--line); }
+.toc .two a[aria-current='page'] { color: var(--ink); font-weight: 600; border-left-color: var(--ink); }
+.body { grid-column: 2; min-width: 0; }
+.body h1 { font-size: 34px; line-height: 1.16; letter-spacing: -.02em; margin: 0 0 16px; font-weight: 680; }
+.body h2 { font-size: 23px; letter-spacing: -.01em; margin: 52px 0 12px; font-weight: 660; }
+.body p { margin: 0 0 12px; }
+.body li { margin: 0 0 8px; }
+.body ul { padding-left: 20px; }
+.body table { border-collapse: collapse; width: 100%; font-size: 14.5px; margin: 6px 0 18px; }
+.body th, .body td { text-align: left; vertical-align: top; padding: 7px 14px 7px 0; border-bottom: 1px solid var(--line); }
+.body th { font-weight: 620; border-bottom-color: var(--line-2); }
+.stat { display: grid; grid-template-columns: minmax(0, 760px) 250px; gap: 0 44px; width: calc(100% + 294px); margin: 30px 0; scroll-margin-top: 76px; }
+.stat .mn { border-left: 3px solid var(--ink); padding-left: 20px; min-width: 0; }
+.stat.Definition .mn { border-left-color: var(--line-2); }
+.stat h3 { font-size: 17px; margin: 0 0 9px; font-weight: 660; }
+.stat .lb { font-weight: 640; }
+.stat .pr { margin-top: 4px; }
+.stat .pr .end { float: right; font-size: 13px; }
+.stat .lesser { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+.stat .lesser .lb { color: var(--ink); }
+.side { font-size: 13px; line-height: 1.45; color: var(--ink-2); display: grid; gap: 11px; align-content: start; }
+.side b { display: block; color: var(--ink); font-weight: 620; }
+.side code { font-size: 11.6px; overflow-wrap: anywhere; }
+.side .cl { display: grid; grid-template-columns: 20px 1fr; gap: 7px; }
+.body .katex { font-size: 1.06em; }
+.body .katex-display { margin: 12px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.ref { display: grid; gap: 9px; font-size: 14px; line-height: 1.5; padding: 0; list-style: none; }
+.cite, .rid { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.cite:hover, .rid:hover { text-decoration-color: var(--ink); }
+code { font-family: var(--mono); font-size: .88em; }
+.get { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 26px; }
+.get a { text-decoration: none; }
+dialog.card0 { border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); color: var(--ink); max-width: 680px; width: calc(100vw - 40px); padding: 20px 22px; }
+dialog.card0::backdrop { background: rgba(0, 0, 0, .32); }
+@media (max-width: 1240px) { .paper { grid-template-columns: 200px minmax(0, 1fr); } .stat { grid-template-columns: minmax(0, 1fr); width: 100%; } .side { margin: 12px 0 0 23px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } }
+@media (max-width: 860px) { .paper { grid-template-columns: minmax(0, 1fr); padding: 22px 18px 70px; font-size: 15.5px; } .toc { position: static; max-height: none; margin-bottom: 24px; columns: 2; } .body { grid-column: 1; } .body h1 { font-size: 27px; } }
+@media print {
+  @page { size: A4; margin: 19mm 18mm 20mm; }
+  html, body { background: #fff; }
+  #bar, header, .toc, .get, .skip { display: none !important; }
+  .paper { display: block; max-width: none; padding: 0; font-size: 10pt; line-height: 1.45; }
+  .body h1 { font-size: 20pt; } .body h2 { font-size: 14pt; margin-top: 22pt; break-after: avoid; } .stat h3 { font-size: 11pt; break-after: avoid; }
+  .stat { display: block; width: auto; margin: 14pt 0; } .stat .mn { padding-left: 10pt; border-left-width: 1.5pt; }
+  .side { display: block; margin: 4pt 0 0 11.5pt; font-size: 8.6pt; } .side > div { display: inline; margin-right: 10pt; } .side b { display: inline; margin-right: 4pt; } .side .cl { display: inline; } .side svg { display: none; }
+  .stat .lesser, .body table, .ref { font-size: 8.8pt; line-height: 1.4; }
+  a { color: inherit; }
+}
+</style>
+</head>
+<body data-doc="gaussian">
+<main class="paper" id="main">
+  <nav class="toc" id="toc" aria-label="Contents"></nav>
+  <article class="body" id="body"></article>
+</main>
+<script src="data/encodings.js"></script>
+<script src="data/meta.js"></script>
+<script src="data/claims.js"></script>
+<script src="data/gaussian.js"></script>
+<script src="assets/katex.js"></script>
+<script src="assets/atlas.js"></script>
+<script src="assets/results.js"></script>
+</body>
+</html>

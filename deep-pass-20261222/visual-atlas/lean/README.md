@@ -1,6 +1,6 @@
 # Lean proofs
 
-Agent-written. Proofs in Lean 4.15.0 with Mathlib v4.15.0 for statements of [RESULTS.md](../RESULTS.md). No gap (`sorry`), no axiom of its own, no native computation. Every theorem rests on the three standard axioms of Lean at most. `LEAN.log` has the checksum of each file and the axioms of each theorem.
+Agent-written. Proofs in Lean 4.15.0 with Mathlib v4.15.0 for statements of [RESULTS.md](../RESULTS.md) and [GAUSSIAN.md](../GAUSSIAN.md). No gap (`sorry`), no axiom of its own, no native computation. Every theorem rests on the three standard axioms of Lean at most. `LEAN.log` has the checksum of each file and the axioms of each theorem.
 
 Lean checks that a proof is right. It does not check that a formal statement says what the words say. Please read the statements.
 
@@ -20,6 +20,19 @@ Lean checks that a proof is right. It does not check that a formal statement say
 | Proposition 13, O2 and O3 | `same_meaning`, `opposite_values` | `Acts.lean` |
 
 Not in Lean: Theorems 4, 6 and 7, Proposition 9, Lemma 3 (b), and of Theorem 5 the rate and the converse for families other than three meanings.
+
+The second paper, [GAUSSIAN.md](../GAUSSIAN.md), all in `Gaussian.lean`:
+
+| Statement | Theorem |
+|---|---|
+| Theorem 2, formula (1), from the first formula of Theorem 1 | `ratio_formula` |
+| Theorem 2, inequalities (2) and (3) | `sym_dominates`, `det_of_dominated` |
+| Theorem 2, the bound | `one_party_mixed` |
+| Theorem 2, equality: YᵀY is a projection and W is 0 on its range | `one_party_mixed_zero` |
+| Theorem 3 (a), for the polynomials | `tetrahedron_low`, `tetrahedron_zero`, `tetrahedron_high`, `tetrahedron_top` |
+| Theorem 4 (c), for one common eigenvector | `gap_identity`, `gap_bounds` |
+
+Not in Lean: fermionic states, Theorem 1, the blocks of a state that is built from pairs, Theorem 3 (b), and Theorem 4 (a) and (b).
 
 ## How the words are written in Lean
 - A comparison is the structure `Comparison V`: a map `V → V → ZMod 2` that is additive in the first argument, symmetric and zero on the diagonal, on an abelian group in which every element is its own opposite.

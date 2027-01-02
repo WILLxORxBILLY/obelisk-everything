@@ -173,6 +173,98 @@
     "map": "the same glyph as in the claim graph"
    }
   ],
+  "papers": [
+   {
+    "look": "Glyph before a claim",
+    "fact": "The role of the claim and how much of it the deep pass rechecked: blue ball, holds; cyan broken ring, not settled; halved disc, false as stated",
+    "map": "the same glyph as in the claim graph"
+   },
+   {
+    "look": "Place of the dark dot among four",
+    "fact": "Was it known? From the left: published before, known, known kind, new as far as checked",
+    "map": "an order of four steps, so a place and no colour"
+   },
+   {
+    "look": "Place of a point in the tetrahedron",
+    "fact": "A state of three single modes: for each party, how much more often it is empty than filled",
+    "map": "linear: a state halfway between two others in its probabilities lies halfway between them"
+   },
+   {
+    "look": "Grey solid",
+    "fact": "All states with at most the chosen amount",
+    "map": "the inside of a level surface, computed from the formula; its grey says nothing"
+   },
+   {
+    "look": "Dark edges and dark ball in the centre",
+    "fact": "The states where the amount is exactly zero",
+    "map": "zero, drawn solid"
+   },
+   {
+    "look": "Small ring in a face",
+    "fact": "The states with the largest amount",
+    "map": "one ring for each of the four"
+   },
+   {
+    "look": "Small cross",
+    "fact": "A saddle: along some ways the amount is highest here, along others lowest. Four are passes, where the core joins the frame. At the other six the last gaps close",
+    "map": "one cross for each of the ten"
+   },
+   {
+    "look": "Blue square",
+    "fact": "The states in which one party is maximally mixed. There the theorem holds for any number of modes",
+    "map": "the place of a proved theorem, in the colour of its role; the solid is cut open along it"
+   },
+   {
+    "look": "Thin lines on the square and on the triangle",
+    "fact": "States with equal amounts, in steps of 0.02",
+    "map": "contour lines, as on a map; the thick line is at the height of the six saddles"
+   },
+   {
+    "look": "Grey ball with a name",
+    "fact": "The state that you chose",
+    "map": "a choice has no role, so no colour"
+   },
+   {
+    "look": "Black ball of the 24-cell",
+    "fact": "One of the eight hidden states. Its volume is its weight in the chosen state",
+    "map": "volume for weight, so twice the weight is twice the volume"
+   },
+   {
+    "look": "Three grey rings in place of a ball",
+    "fact": "The model would need a weight below zero, so it fails",
+    "map": "not a ball, for no such weight exists"
+   },
+   {
+    "look": "Small pale ball",
+    "fact": "One of the 24 states",
+    "map": "its distance from the centre is the visibility"
+   },
+   {
+    "look": "Line between two black balls",
+    "fact": "An edge of the 16-cell. The state in its middle is an even mixture of its two ends",
+    "map": "the map from four dimensions to three is linear, so the middle stays in the middle"
+   },
+   {
+    "look": "Length of a blue bar",
+    "fact": "The largest visibility up to which hidden states can respect both rules",
+    "map": "from 0 to 1, and blue because each value is proved"
+   },
+   {
+    "look": "Area of a dark square in the Bell table",
+    "fact": "The probability of the outcome",
+    "map": "area for probability, so four times the area is four times the chance"
+   },
+   {
+    "look": "Cross in the Bell table",
+    "fact": "A quadratic rule excludes the outcome",
+    "map": "one cross for each excluded outcome"
+   },
+   {
+    "look": "Light and shadow",
+    "fact": "Nothing. They only help the eye with depth",
+    "map": "none"
+   }
+  ],
   "claims": [
    {
     "look": "Colour and shape of the glyph",
@@ -240,8 +332,8 @@
     "map": "in or out"
    },
    {
-    "look": "Grey cross-out",
-    "fact": "A claim that loses its support when the chosen premise is withdrawn",
+    "look": "Crossed out",
+    "fact": "Thick and black: the premise that you withdrew. Thin and grey: a claim that loses its support without it",
     "map": "lost or not; it is a state of your question, so it has no role colour"
    },
    {
@@ -324,7 +416,7 @@
     "map": "the share of the cell is the share"
    },
    {
-    "look": "Darkness of the fill",
+    "look": "Strength of the fill",
     "fact": "How direct the record is: it starts from that lane or merged it; it names a commit or a file of it in its own text; only through other lanes",
     "map": "three steps of ink, most direct darkest"
    },
@@ -354,7 +446,7 @@
     "map": "one commit, one bead"
    },
    {
-    "look": "Dark part of a thread",
+    "look": "Strong part of a thread",
     "fact": "The commits of that lane in the past of the chosen commit",
     "map": "all of them, and no other"
    },
@@ -372,6 +464,11 @@
     "look": "Filled and outlined",
     "fact": "With two commits: in the past of the first, in the past of the second",
     "map": "both marks where both had it, so the overlap is what they share"
+   },
+   {
+    "look": "Ring, when the 3D view is rolled up",
+    "fact": "Nothing. It only brings the threads closer together",
+    "map": "none; the page opens unrolled, in the order of the table"
    },
    {
     "look": "Light and shadow",

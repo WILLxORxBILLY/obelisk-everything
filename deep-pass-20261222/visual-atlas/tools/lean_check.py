@@ -3,7 +3,8 @@ usage: ATLAS_MATHLIB=/path/to/mathlib4 [LEAN=/path/to/lean] python3 tools/lean_c
 
 ATLAS_MATHLIB is a checkout of Mathlib v4.15.0 with its compiled files ('lake exe cache get'). The files are compiled in a temporary folder. The log holds
 the version, the checksum of each file, and for each theorem the axioms that Lean prints. It passes only if every file compiles without an error, no file
-holds 'sorry', an axiom of its own or a native computation, and every theorem rests on the three standard axioms of Lean at most.
+holds 'sorry', an axiom of its own or a native computation, every theorem rests on the three standard axioms of Lean at most, and the root file, which
+imports all of them, compiles too.
 tools/check.py does not compile. It compares the checksums in the log with the files."""
 import os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -11,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 
 DIR = os.path.join(ATLAS, 'lean')
-AFTER = dict(Ratio=[], Rounds=['Ratio'], Limit=['Rounds'], Equal=['Limit'], Main=['Equal'], Swing=["Main"], Apart=["Main"], Acts=['Ratio'], Signs=['Ratio'], Ring=[])
+AFTER = dict(Ratio=[], Rounds=['Ratio'], Limit=['Rounds'], Equal=['Limit'], Main=['Equal'], Swing=["Main"], Apart=["Main"], Acts=['Ratio'], Signs=['Ratio'], Ring=[], Gaussian=[])
 STANDARD = {'propext', 'Classical.choice', 'Quot.sound'}
 
 
@@ -45,6 +46,7 @@ def main():
     said = {}
     with tempfile.TemporaryDirectory() as tmp:
         shutil.copytree(os.path.join(DIR, 'Obelisk'), os.path.join(tmp, 'Obelisk'))
+        shutil.copy(os.path.join(DIR, 'Obelisk.lean'), tmp)
         env = {**os.environ, 'LEAN_PATH': os.pathsep.join(paths + [tmp])}
 
         def one(n):
@@ -58,6 +60,8 @@ def main():
                 for n, code, text in ex.map(one, ready):
                     said[n] = (code, text)
                     del left[n]
+        r = subprocess.run([lean, '-R', '.', 'Obelisk.lean'], cwd=tmp, env=env, capture_output=True, text=True)
+        root = r.returncode == 0 and 'error' not in r.stdout + r.stderr
     bad, lines = [], ['Lean %s, Mathlib v4.15.0. Written by tools/lean_check.py.' % version]
     for n in AFTER:
         p = os.path.join(DIR, 'Obelisk', n + '.lean')
@@ -74,6 +78,8 @@ def main():
             good = set(used) <= STANDARD
             lines.append('  %s %s: %s' % ('ok' if good else 'FAIL', name, ', '.join(used) or 'no axioms'))
             bad += [] if good else [name]
+    lines.append('%s Obelisk.lean imports all of them' % ('root ok' if root else 'FAIL root'))
+    bad += [] if root else ['Obelisk.lean']
     lines.append('%s %d files, %d theorems named' % ('FAIL' if bad else 'PASS', len(AFTER), sum(l.startswith('  ok') for l in lines)))
     with open(os.path.join(DIR, 'LEAN.log'), 'w', encoding='utf8') as f:
         f.write('\n'.join(lines) + '\n')
