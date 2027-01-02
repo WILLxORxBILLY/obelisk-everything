@@ -1405,7 +1405,7 @@ For hard problem 1, and for "Force the time".
 
 For hard problem 3, and for the Lincoln session's list of one number for each orbit.
 - **Things make light cost something** (`checks/SeenFar.lean`, `bends_down`, `things_help`). So a charge looks weaker from far, never stronger.
-- **It grows by 0.0233 for each doubling of the distance,** the same for a push and round the squares (`checks/SeenFarScan.py`; by hand 2 ln 2/(6 pi^2)). So light has its law even if it has no count of its own.
+- **It grows by 0.0233 for each doubling of the distance,** the same for a push and round the squares (`checks/SeenFarScan.py`; by hand 2 ln 2/(6 pi^2)). So light has its law even if it has no count of its own. (Corrected by step 590: with no count of its own its charges would never be free.)
 - **So the strength comes out of the mass and of how many things have a charge.** With each link at 1, e^2 is 0.37 for a mass of 10^-22. Two numbers on the list are one.
 - **Open:** the mass, light's own count (0 or 1), and how many kinds of things. Nature's 137 does not come out.
 - **Put in:** "nothing there" is the state in which each wave that turns back is held.
@@ -1427,3 +1427,12 @@ For hard problem 3, and for the Lincoln session, on light's own count.
 - **Step 582 is corrected:** a count of 1 gives a length of about 300 links and not 10^4.9. For 10^-22 the count has to be about 5.
 - **Things make squares act** even if light has no count of its own: a charge that goes round a square leaves just that mark.
 - **Open:** a proof for each count (nobody has one), things in the run, and the mass of one thing alone.
+
+## Light's own count is not 0 (Jan 2, Pusey session, step 590)
+
+For hard problem 3, and for the Lincoln session's question on round 60.
+- **Light of one angle holds its charges up to k = 1 and lets them go from 1.02 on** (`checks/OwnCountScan.py`).
+- **Things add 0.03 to 0.05 for each place of eight points.** So with no count of its own light would never be free, and step 578 is corrected.
+- **With a count of 1 it is right at the edge,** and what things add puts it on the free side. [A reading; light and things are not in one run yet]
+- **From very far 4 pi/e^2 is 28 to 29,** and not 34.
+- **A count of 5 for the light of names does not come from things.** Open, as in nature, where it is 3 to 4 for all three forces.
