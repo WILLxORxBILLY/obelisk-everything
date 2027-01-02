@@ -413,4 +413,15 @@ Full text: `closure/answer/README.md`; page `closure/answer/atlas.html`; plate 2
 - **Did one answer come?** Whoever reaches all who share can tell that none did; whoever leaves one out finds all as if one had (`as_if_answered`, `only_who_reaches_all`). Which one is no fact (`which_is_no_fact`).
 - **One demand for four supplied lines** (an asking gives an answer; somebody reads; the start branches; it has room): something open can be written down, read by any number, and is still there. It is D7's `recover`, asked inside the world. That "inside" is my step, and the place to attack.
 - **Open:** a weight on the ways; which start ours is.
+- **Settled by run 95:** the judge is outside the place and inside the world.
 - **Next:** does the judging, D7's `recover`, have to come inside? (The odds other than none, half and all are with the Pusey session, step 442. That all who share agree on what happened is settled by step 438: all of it is made and kept.)
+
+## The judge is outside the place, and inside the world: that gives four (Jan 2, Ellis session, run 95; hard problems 1 and 3)
+
+Full text: `closure/judge/README.md`; page `closure/judge/atlas.html`; plate 26; replay `closure/judge/replay.sh`. Builds on D7, run 94, the Finster session's complete place, and the Pusey session's `the_writer_is_left_out` and its reading of a place (both told to me, not yet published).
+- **A complete place of k cells lets just k share an answer** (`Judge.just_k`), and at most 2k + 1 things there are each two other (`at_most`).
+- **D7 said of a place:** the record is there, so k is at least 2; the judge is external, so k is at most 2 (`record_in_judge_out`). Then five things, each two other, and four ways (`four_ways`, `five_there`; G23, 25 judgments).
+- **Counted:** each complete start among the 142 of two to six things, and among 900 blind ones of seven to nine, follows the table (`judge.log`).
+- **It mends the weak place of run 94:** external for the place, inside for the world. A place of two cells keeps no facts by itself, and its writer comes from outside too.
+- **Put in:** that D7 may be said of a place (mine, attack this first); completeness (Finster); what one place is. Not shown: which of the four is time.
+- **Next:** why should a place be complete?

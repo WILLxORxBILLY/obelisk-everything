@@ -12,6 +12,8 @@ Run 93 left one thing supplied: an asking gives an answer. Why does it?
 
 ## The answer
 
+> **Run 95 (`../judge/README.md`) takes up the weakest place of this run.** D7 calls `recover` external. It is: outside the *place*, and inside the *world*. And said of a complete place, that gives two cells, and so four directions.
+
 **An answer is no event. It is an agreement between the thing, its record and all who read it. One made thing holds them together, and it is other to each of them.**
 
 > **The sharing theorem.** Take any world and any number of made things, silent to each other. They can share an answer that was open **just when one made thing is other to all of them.** [Lean: `as_many_as_sides`]
