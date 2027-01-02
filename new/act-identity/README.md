@@ -1,5 +1,15 @@
 # When the distinction is the act
 
+**The empty totality is excluded by F2 under act identity. A first act follows for every total order of the finite cube. Even exact identity permits a beginningless history at unbounded rank.**
+
+[Local first-act theorem](LOCAL.md) · [All-rank source minimum](SOURCES.md) · [Recovered charge reading](READERS.md) · [Infinite countermodel](INFINITE.md) · [Cut capacity](CUT.md) · [Sources and replay](HANDOFF.md)
+
+Download [Lab.html](Lab.html) and open it locally. Reordering the nine initial sources changes the first mask. Reversing the full order raises the source count to 27. The binary readings still detect nine positions.
+
+![One act per distinction. Order controls, local branching and the infinite construction](Preview.png)
+
+## Which notion of identity is under test?
+
 Work in the binary profile space after quotient by the comparison radical. B is alternating and separates profiles. Use **one carrier**. A nonzero distinction a is the nonidentity F18 map
 
     Tₐ(x) = x + B(a,x)a.
@@ -18,6 +28,8 @@ On a positive pair a,b, the three acts a,b,c=produce(a,b) satisfy
 The last equality is F19 conjugation, since Tₐ is an involutive isometry and Tₐ(b)=c. Hence positive production is internal to the action representation. It makes no reference to a sum of simultaneous changes. Self-action is different. Every Tₐ(a)=a and produce(a,a)=0. Nontriviality is relational.
 
 F2 gives a positive pair. Thus **the universe of acts in this interpretation cannot be empty**. If it includes every positive product, it contains at least three distinct acts. A history exhausting those acts cannot be empty either. If a history were only an optional selection from them, the old empty subhistory would still be available. Equating the entire history with the distinctions is the substantive change under test.
+
+[Presence.obl](data/Presence.obl) tests all eight candidate subsets of the three nonidentity maps of the elementary plane. Exact agreement with the native nonidentity set forces nonemptiness. Dropping that agreement admits the empty subset. This is an assumption audit. It does not prove that every mathematical transformation is a physically issued instruction.
 
 ## Does an earliest act follow?
 

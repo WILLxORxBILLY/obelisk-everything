@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Obelisk · One act per distinction</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f1eb;color:#152e40;font:16px/1.46 system-ui,sans-serif;margin:0}main{width:min(1150px,94%);margin:24px auto}header,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}header{justify-content:space-between;border-bottom:2px solid;padding-bottom:14px}header,small,label,button,select,output,code{font:600 13px/1.5 ui-monospace,monospace}
+small,header{letter-spacing:.09em;text-transform:uppercase}small{color:#916111}h1,h2,p{margin:0}h1{font:clamp(36px,5vw,64px)/1.04 Georgia;letter-spacing:-.04em;margin:26px 0 10px}h2{font-size:22px;margin:4px 0 10px;letter-spacing:-.025em}
+p{font-size:15px;color:#425e6b;max-width:85ch}section,article{min-width:0;border-radius:10px;padding:22px;background:white;border:1px solid #c6cec9}section{margin-top:20px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}select,button{max-width:100%;border:1px solid #9bb1ae;padding:6px 10px;border-radius:5px;color:inherit;background:#f8faf9;cursor:pointer}button:hover,button[aria-pressed=true]{background:#176352;color:white}input{accent-color:#20675a;max-width:100%;min-width:40px;flex:1}
+.top{display:grid;grid-template-columns:1fr 1fr;gap:26px}.hero{background:#142f42;color:#f8fbff}.hero p{color:#c6dadf}.hero small{color:#f8c776}.hero button{background:#1a4359;color:white;border-color:#69919d}.hero button:hover,.hero button[aria-pressed=true]{background:#ffe1a3;color:#142f42}
+.stat{font:38px Georgia;display:block}.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:18px 0}.metrics div{border-top:1px solid #7896a3;font-size:13px;line-height:1.35;padding-top:5px}
+.maps{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:0 auto;max-width:386px;width:100%}.cell{aspect-ratio:1.48;min-width:0;border-radius:2px;background:#3b6476;cursor:pointer}.cell.root{background:#ffc56b}.cell.extra{background:#74c9bb}.cell.active{outline:2px solid white;outline-offset:1px}.cell:hover{outline:2px solid #d6faff}
+.legend{font-size:12px;display:flex;justify-content:center;gap:12px;margin-top:10px;flex-wrap:wrap}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:var(--c);margin-right:5px}code{display:block;padding:10px;border-left:3px solid #f6be66;margin:14px 0;background:#244957}
+svg{width:100%;display:block;margin:12px auto}svg text{font:600 14px monospace;text-anchor:middle;fill:#163346}
+aside{padding:10px;border-radius:4px;margin-top:12px;background:#e3f1eb;font-size:14px}footer{font-size:13px;color:#45626a}
+@media(max-width:810px){.top,.columns{grid-template-columns:1fr}.maps{max-width:480px}article,section{padding:15px}header,small{font-size:11px}}@media(max-width:470px){.stat{font-size:29px}.maps{gap:3px}.metrics{gap:7px}.row{gap:6px}label,button,output{font-size:12px}.cell{aspect-ratio:1.2}}
+</style><main>
+<header><span>OBELISK &nbsp; / &nbsp; ACT IDENTITY</span><span>Finite evidence &nbsp; · &nbsp; 01—03</span></header>
+<h1>One act per distinction</h1>
+<p>Each act is its entire turn map. Compare three orders of the same 255 nonzero maps. A source is an act that no pair of earlier acts can produce by positive comparison.</p>
+<section class="hero top"><div><small>01 &nbsp; / &nbsp; Reorder the acts</small>
+<h2>Which acts need an independent start?</h2>
+<div class=row><button id=blind>255 first</button><button id=ports>Ports first</button><button id=reverse>Reverse all</button></div>
+<div class=metrics><div><b id=first class=stat></b>First mask</div><div><b id=roots class=stat></b>Sources</div><div><b id=found class=stat></b>Detected by readers</div></div>
+<p>Choose any square to inspect its earlier explanations. The grid runs in chronological order from top left. Every order has at least nine sources. The first nine need not be those sources.</p>
+<code id=info aria-live=polite></code>
+<div class=row><label for=step>Position</label><input type=range min=1 max=255 id=step value=10><output id=num></output></div>
+</div><div><div class=maps id=grid></div><div class=legend><span style="--c:#ffc56b">Source</span><span style="--c:#74c9bb">Outside port closure</span><span style="--c:#3b6476">Inside closure</span></div></div></section>
+<div class=columns>
+<article><small>02 &nbsp; / &nbsp; Finite neighbourhood</small><h2>How far can one act see?</h2>
+<p>Choose how many positive pairs make the central act. Each pair of spokes can supply only one additional exterior act. The sharp examples come from the native cube.</p>
+<div class=row style="margin-top:14px"><label for=m>Pairs</label><input id=m type=range min=1 max=7 value=5><output id=mc></output></div>
+<svg id=wheel viewBox="0 0 440 225" role=img aria-label="A central act, its pairs and the exterior masks"></svg>
+<aside id=bound></aside></article>
+<article><small>03 &nbsp; / &nbsp; Infinite construction</small><h2>Earlier explanations without a first</h2>
+<p>Inspect a finite stage of the proof. The two earlier parents produce the focus act. It then pairs with another act to produce a later child.</p>
+<div class=row style="margin-top:14px"><label for=f>Focus act</label><input id=f type=range min=1 max=32 value=1><output id=fc></output></div>
+<svg id=tree viewBox="0 0 440 225" role=img aria-label="Two consecutive positive productions"></svg>
+<aside id=note></aside></article>
+</div>
+<footer>The lab uses exact native data. The right panel shows 32 finite construction stages with 97 assigned profiles. The infinite history requires unbounded rank. Diagram positions show dependencies, and t labels show the assigned order.</footer></main>
+<script>
+const D=EVIDENCE,$=s=>document.getElementById(s),P=D.past;
+function hot(x,y){let b=0;for(let i=0;i<8;i++)if((y>>i&1)&&D.actions.outputs[i][x]!==1<<i)b^=1;return b}
+let order,ex,src;
+function arrange(key){
+ for(let i of ['blind','ports','reverse'])$(i).setAttribute('aria-pressed',key===i)
+ order=[...D.witness.order];if(key==='ports')order.splice(8,0,order.shift());if(key==='reverse')order.reverse()
+ let seen=new Set(),p={},count=0;src=new Set();ex={};$('grid').innerHTML='';
+ order.forEach((x,i)=>{
+ let pairs=ex[x]=[...seen].filter(a=>a<(a^x)&&seen.has(a^x)&&hot(a,x));
+ if(!pairs.length)src.add(x);
+ let v=x+256*D.witness.extra[x];
+ while(v){let j=31-Math.clz32(v);if(!p[j]){if(pairs.length)throw Error(x);p[j]=v;count++;break}v^=p[j]}
+ seen.add(x);let el=document.createElement('div');el.className='cell '+(src.has(x)?'root':D.witness.extra[x]?'extra':'');
+ el.title='Position '+(i+1)+' · mask '+x;el.onclick=()=>{$('step').value=i+1;detail()};$('grid').append(el)});
+ $('first').textContent=order[0];$('roots').textContent=src.size;$('found').textContent=count;detail()}
+function detail(){let i=+$('step').value-1,x=order[i],a=ex[x][0];document.querySelectorAll('.active').forEach(e=>e.classList.remove('active'));$('grid').children[i].classList.add('active');$('num').textContent=(i+1)+' / 255';
+ $('info').textContent='Act '+x+' · '+(a?'produce('+a+','+(x^a)+') = '+x+' · '+ex[x].length+' earlier pair'+(ex[x].length===1?'':'s'):'source · no earlier positive pair')}
+const txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>',line=(a,b)=>'<path d="M'+a.join(' ')+' L'+b.join(' ')+'" stroke="#9cb2b4" stroke-width="2" fill="none"/>',
+box=(x,y,t,c,w=60)=>'<rect x="'+(x-w/2)+'" y="'+(y-14)+'" width="'+w+'" height="28" rx="5" fill="'+c+'"/>'+txt(x,y+5,t);
+function wheel(){
+ let m=+$('m').value,d=D.local.cases[m+1],xy=d.reps.map((_,i)=>[122+86*Math.cos(2*Math.PI*i/m),112+90*Math.sin(2*Math.PI*i/m)]),s='';
+ $('mc').textContent=m;xy.forEach(pt=>s+=line([122,112],pt));xy.forEach(([x,y],i)=>s+=box(x,y,d.reps[i]+'·'+(d.reps[i]^1),'#bfe3d8',72));
+ s+=box(122,112,1,'#ffd08a',40)+txt(340,24,'Exterior acts');
+ d.outputs.forEach(([i,j,z],k)=>s+=box(275+k%4*43,52+Math.floor(k/4)*30,z,'#e1ebed',39));
+ if(!d.outputs.length)s+=txt(340,60,'None');
+ $('wheel').innerHTML=s;$('bound').textContent='1 centre + '+(2*m)+' neighbours + '+d.outputs.length+' exterior = '+d.size+' acts. This reaches the maximum for '+m+' pair'+(m===1?'':'s')+'.'}
+function tree(){
+ let x=+$('f').value,[a,b]=P.parents[x],z=P.used[x],y=z^x,s='';
+ for(let [u,v]of [[[55,45],[220,110]],[[55,175],[220,110]],[[220,110],[380,110]],[[300,32],[380,110]]])s+=line(u,v);
+ for(let [u,v,k] of [[55,45,a],[55,175,b],[220,110,x],[300,32,y],[380,110,z]])s+=box(u,v,k,k===x?'#ffcd81':'#bfe3d8')+txt(u,v+32,'t = '+P.time[k]);
+ $('tree').innerHTML=s+txt(220,217,'Parents → focus → child');$('fc').textContent=x;
+ $('note').textContent='produce('+a+', '+b+') = '+x+'. Then produce('+x+', '+y+') = '+z+'. No act is used twice as a parent.'}
+for(let k of ['blind','ports','reverse'])$(k).onclick=()=>arrange(k);
+$('step').oninput=detail;$('m').oninput=wheel;$('f').oninput=tree;arrange('blind');wheel();tree();
+</script></html>
