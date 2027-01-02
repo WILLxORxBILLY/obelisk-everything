@@ -12,6 +12,8 @@ Run 91 found: if the register began with one pair, and nature joins three sides,
 
 ## The answer
 
+> **Run 93 (`../minus/README.md`) settles the line on plus and minus.** That of one finished thing is no fact, so nobody lacks it. The minus between x y and y x is a fact, and five rounds of asking show it, from inside. The three photons need no more than that.
+
 **Nobody reads how a thing was made. What looked like a reading is a meeting: something comes that one past takes for its own, and another past knows better.**
 
 | What is told | Who can tell it | How |
