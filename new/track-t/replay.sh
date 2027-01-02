@@ -23,6 +23,8 @@ python3 exchange/test_atlas.py
 lean exchange/Exchange.lean
 python3 passive/test_wall.py "$@"
 python3 passive/residue.py "$@"
+python3 passive/wedge.py "$@"
+python3 passive/lift.py "$@"
 python3 passive/line.py "$@"
 lean passive/Passive.lean
 python3 passive/plate.py

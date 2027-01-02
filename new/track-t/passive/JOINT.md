@@ -29,7 +29,7 @@ The incoming coefficient at i=0 is zero. The outer wall is different and must be
 
     (λ r_i+8(i+1)) t_{i+1} = (λ r_i+8i) t_i.                 (2)
 
-For v(λ)=0, [UNIT](UNIT.md) uses (2) and the reflecting depth equation to contradict the support of the putative cancellation. For v(λ)>0, [SMALL](SMALL.md) first proves λ=8w with integral w, then uses (1), the wall current and an exact interior checkerboard subtraction. It excludes both possible residues of w. These cases exhaust the proof.
+For v(λ)=0, [UNIT](UNIT.md) uses (2) and the reflecting depth equation to contradict the support of the putative cancellation. For v(λ)>0, [SMALL](SMALL.md) first proves λ=8w with integral w, then uses (1), the wall current and an exact interior checkerboard subtraction. It excludes every possible residue of w. These cases exhaust the proof.
 
 ## Consequence for rungs
 

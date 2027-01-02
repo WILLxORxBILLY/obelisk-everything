@@ -6,7 +6,7 @@ Define Q₀=1, Q₁=T−1, Q_{j+1}=T Q_j−Q_{j−1}. At T=z+1/z,
 
     Q_j(T) = (z^{j+1}+z^{−j})/(z+1).
 
-A unit entry forces the corresponding terminal Q to vanish modulo 2 at T=λ+2. Take a residue root ζ of ζ+1/ζ=λ̄, of odd order d≥3. The E rows that can be nonzero in residue satisfy d | 2i+1, the I rows d | 2(K−i)+1. In fact in a nonzero row the endpoint is a unit, and Q vanishes modulo 2, not just in residue. Lift ζ to its d-th root of unity z₀ and put τ=z₀+1/z₀. Then λ+2=τ+O(2). Indeed each relevant Q has a simple residue root there by the displayed formula (the exponent 2i+1 or 2(K−i)+1 is odd), and Q(τ)=O(2).
+A unit entry forces the corresponding terminal Q to vanish modulo 2 at T=λ+2. Take a residue root ζ of ζ+1/ζ=λ̄, of odd order d≥3. The E rows that can be nonzero in residue satisfy d | 2i+1, the I rows d | 2(K−i)+1. In fact in a nonzero row the endpoint is a unit, and Q vanishes modulo 2, which is stronger than residue vanishing. Lift ζ to its d-th root of unity z₀ and put τ=z₀+1/z₀. Then λ+2=τ+O(2). Indeed each relevant Q has a simple residue root there by the displayed formula (the exponent 2i+1 or 2(K−i)+1 is odd), and Q(τ)=O(2).
 
 There is a row in neither set. For d≥5 the union has size at most 2⌈n/d⌉<n for n≥3. For d=3 the first set consists of i≡1 mod 3 and the second of a single residue class, so at least one of 0,1,2 is missed. There both diagonal densities divided by 2 vanish in residue by their equations. All t_k are integral by the face formula. By (2) of JOINT they have one common residue and A_i=O(4t₁) by radial divergence. Thus δ_i/2 has this same residue everywhere. The missed row makes it zero.
 
