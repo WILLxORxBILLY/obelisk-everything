@@ -1,0 +1,33 @@
+# Build log: MinOneReduction.lean (paper file, unchanged)
+# Date (UTC): 2027-01-02T02:17:04Z
+# Working directory: <scratch>/proj (the Lake project: lakefile.toml, lake-manifest.json, lean-toolchain)
+
+$ cat lean-toolchain
+leanprover/lean4:v4.36.0
+[exit code: 0, wall time: 0 s]
+$ lake env lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+[exit code: 0, wall time: 0 s]
+$ git -C .lake/packages/mathlib rev-parse HEAD    # Mathlib checkout at tag v4.36.0
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+[exit code: 0, wall time: 0 s]
+
+# Source: lean/MinOneReduction.lean of the paper-03 package at commit d92abba42, taken with git show and copied unchanged to Lean03/MinOneReduction.lean
+# Expected SHA-256 (package SHA256SUMS): 715f2f8b851fb27c73ab0748998ad7d37cbee056d9606f9bdcf9af2ad2fcfbb0  lean/MinOneReduction.lean
+$ sha256sum Lean03/MinOneReduction.lean
+715f2f8b851fb27c73ab0748998ad7d37cbee056d9606f9bdcf9af2ad2fcfbb0  Lean03/MinOneReduction.lean
+[exit code: 0, wall time: 0 s]
+# SHA-256 matches the package's SHA256SUMS: yes
+
+# Compile the file as tracked. Its own last lines are #print axioms for each public theorem.
+# -R . -o ... only sets the module name (Lean03.MinOneReduction) and writes the compiled .olean used below.
+$ lake env lean -R . -o .lake/build/lib/lean/Lean03/MinOneReduction.olean Lean03/MinOneReduction.lean
+'FermionicMinOneReduction.variational_Q_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermionicMinOneReduction.solve_2x2_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermionicMinOneReduction.schur_psd_implies_4x4_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit code: 0, wall time: 23 s]
+
+# Kernel replay of every declaration in the compiled module (one module per run)
+$ lake env leanchecker --verbose Lean03.MinOneReduction
+replaying Lean03.MinOneReduction
+[exit code: 0, wall time: 5 s]
