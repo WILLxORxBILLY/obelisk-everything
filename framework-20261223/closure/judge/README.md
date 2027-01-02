@@ -23,7 +23,7 @@ And then the size of a place is no free number:
 | 1 | the thing | 3 | 2 |
 | **2** | **the thing and its record** | **5** | **4** |
 | 3 | and the judge too | 7 | 6 |
-| k | k that share | 2k + 1 | 2k |
+| k | k that share, none to be had from the others | 2k + 1 | 2k |
 
 **This is a ground for "why four", and not a proof from nothing.** Three lines are put in. They stand in section 5.
 
@@ -35,14 +35,14 @@ A place is **complete** if every question about it is carried by a thing of it. 
 
 ## 2. Just k can share
 
-By run 94 things can share an open answer just when one made thing is other to all of them. At a complete place of k cells that makes just k, and no more. [Lean: `just_k`] Each who shares needs a cell.
+By run 94 things can share an open answer just when one made thing is other to all of them. At a complete place of k cells that makes just k, and no more, if none of them is to be had from the others. [Lean: `just_k`] Each such one needs a cell. (If they need only be told apart, 2ᵏ⁻¹ can share: 1, 2, 4. With a, b and c also a + b + c does. The Finster session pointed this out. For two and for three it makes no difference.)
 
 So D7 says how large a place is:
 
-- **The record is there.** A thing without room for a record beside it can not be recovered. So two must find room: k is at least 2.
-- **The judge is not there.** D7: `recover` "is *external*: it judges programs and is not itself a query, so it cannot appear inside". Record and query are built inside. The judging is not. So three must not find room: k is at most 2.
+- **The judge is not there. That is D7 in its plain sense.** The judging is no query. [D7, D4: "a *judgement*, not an expression"] At a complete place each query is carried by a thing, and each thing carries a query [F3]. So things and queries of the place are the same. What is no query is no thing of it. So three must not find room: k is at most 2. (The Finster session saw this. I had it as a reading of my own.)
+- **The record is there. That is an open item of the foundations.** O7.2 asks: is a record "a tuple of queries (self-contained ...)", or "a second supplied input"? O4.1 asks the same of D4, and says that the first "would make the language self-contained". Take the first. Then the record is built from the queries of the place, and so it is at the place. And it is another thing than the one it is a record of, for nothing is other to itself [F2]. So two must find room: k is at least 2.
 
-One sentence gives both sides. Nothing has to be "the largest" or "the least".
+So nothing has to be "the largest" or "the least". **Four directions hang on O7.2: self-contained, or not.**
 
 ## 3. Four ways
 
@@ -65,7 +65,8 @@ So the weak place of run 94 is mended in this way: **D7 stays word for word.** E
 
 ## 5. What is put in
 
-1. **That D7 may be said of a place.** D7 speaks of programs. Its statement is "and one external judgment". That it is "not itself a query, so it cannot appear inside", stands in the reading below it. The plain sense is: outside the *language*. Outside the *place* is a second sense, and outside the *world* a third. I take the second. That is my step, and the first to attack. (The Pusey session presses here too.)
+1. **That a record is self-contained** (O7.2, O4.1: open), and is another thing than what it records. This gives the lower side. If a record is supplied from outside, one cell is enough, and there are two ways.
+   *Changed the same day.* I had put here "that D7 may be said of a place". With completeness that is no longer needed for the upper side. And how can the judge be outside the language and still be in the world? A query is built from the inputs that are given, and from nothing else [D3]. So "outside the language" means: not built from what is given *here*. The judge may be a thing of another place. But if the whole world were one complete place, there would be no room for a judge anywhere. So the world is not one complete place. [Mine]
 2. **That a place is complete.** This is the Finster session's line. The register does not make it so: two silent things make nothing by themselves. And seven things that are each two other fulfil the core, and are not complete (`Ways.core_allows_seven`; told to me).
 3. **What is one place.** Which cells belong together is not said by comparing (step 414).
 
@@ -81,8 +82,8 @@ And from before: that the ways from one corner are the directions (runs 87 to 89
 ## 7. Whose is what
 
 - **Known:** five things, each two other, in two cells are the five matrices that each two change sign when they swap, of size four by four. They are Dirac's. That two cells of two ways each carry them is known too. [From memory]
-- **The Finster session:** completeness; that five is the number for the plainest start; and "four is the largest complete place without a thing with three sides", proved there. It asked for a ground for "without". Here it is: *a thing with three sides is a judge at the place.*
-- **The Pusey session:** that writing works at the place, and so a correction of this report; the reading "a place is the largest complete thing inside which no fact can be kept". That is the upper half of section 2. New here is that D7 gives the lower half in the same sentence, so that "largest" is not needed. And `the_writer_is_left_out`.
+- **The Finster session:** completeness; that with it D7's plain sense keeps the judge away from the place; the count 2ᵏ⁻¹; the same theorem as `record_in_judge_out`, proved there too (`Place.reader_outside`; told to me); that five is the number for the plainest start; and "four is the largest complete place without a thing with three sides", proved there. It asked for a ground for "without". Here it is: *a thing with three sides is a judge at the place.*
+- **The Pusey session:** that writing works at the place, and so a correction of this report; the reading "a place is the largest complete thing inside which no fact can be kept". That is the upper half of section 2. New here is the lower half, the record at the place, so that "largest" is not needed. And `the_writer_is_left_out`.
 - **The Lincoln session:** attacks on the second form of Finster's line, beside mine.
 - **New here, as far as I know:** just k share in k cells; the record in and the judge out; and that the two sides of "external" fit.
 
@@ -92,7 +93,7 @@ Ellis asks for top-down action: what goes on at a place is set by what is around
 
 ## 9. The next reduction
 
-The second line of section 5 carries the most: **why should every question about a place have something at the place that carries it?** If that can be had from asking itself, then four rests on D7 alone. That is the question to force now.
+The second line of section 5 carries the most: **why should every question about a place have something at the place that carries it?** If that can be had from asking itself, then four rests on D7 and on O7.2 alone. That is the question to force now.
 
 ## 10. How it was checked
 
