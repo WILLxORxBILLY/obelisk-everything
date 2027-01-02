@@ -18,7 +18,7 @@ On any d-dimensional affine flat of attained e with odd f weight, the sign's nor
 
 For a=4 use an attained six-flat. The respective weight certificates are 17 and 29 on 64 inputs, checked with the explicit bases in [odd.py](odd.py). Thus 5+p+3b ≤ 5+p+2b and b=0.
 
-For a=3 use any attained odd four-flat. Then 3+p+3b ≤ 4+p+2b. If b=1 equality holds. Restrict to that flat times the other complete blocks. The odd spectrum is full. The full-path argument of [Eleven `3](Eleven.md) with k+1 products forces M to have rank four and its column space, pulled back by the invertible raw matrix, to be complementary to **each** of these direction spaces. Project that common four-space to the eight e coordinates. Projection is injective because each test includes all other coordinates. Its fifteen nonzero vectors must avoid the directions in all the odd four-flats.
+For a=3 use any attained odd four-flat. Then 3+p+3b ≤ 4+p+2b. If b=1 equality holds. Restrict to that flat times the other complete blocks. The odd spectrum is full. The full-path argument of [Eleven §3](Eleven.md) with k+1 products forces M to have rank four and its column space, pulled back by the invertible raw matrix, to be complementary to **each** of these direction spaces. Project that common four-space to the eight e coordinates. Projection is injective because each test includes all other coordinates. Its fifteen nonzero vectors must avoid the directions in all the odd four-flats.
 
 | E | Odd four-flats | Different direction spaces | Flats needed in supplied cover | Nonzero vectors missed |
 |---|---:|---:|---:|---:|
@@ -46,7 +46,7 @@ Its plane is the graph of a map L from a plane A in the e space to S. Fix a basi
 
     (z₁+U)(z₂+V) + P = f(x+Az) + Q(y+Lz)
 
-for all z with x+Az attained. This is precisely the [last-plane normalization](Peel.md), with the product z₁z₂ moved to the other side in the code. With a unique terminal the penultimate gate must feed one of its factors. Therefore its triple column c has a nonzero first or second bit. The penultimate plane needs **three** nonzero displacements each having at least one constant slope modulo c, by [Peel `2](Peel.md).
+for all z with x+Az attained. This is precisely the [last-plane normalization](Peel.md), with the product z₁z₂ moved to the other side in the code. With a unique terminal the penultimate gate must feed one of its factors. Therefore its triple column c has a nonzero first or second bit. The penultimate plane needs **three** nonzero displacements each having at least one constant slope modulo c, by [Peel §2](Peel.md).
 
 Only a small part of S is needed for the test. Place im L inside a minimal nonsingular envelope S₀ and split S orthogonally as S₀ plus S₁. Up to symplectic basis change, which affects Q only by affine terms, the images of the two basis vectors in S₀ can be given as
 

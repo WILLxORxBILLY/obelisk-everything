@@ -21,11 +21,11 @@ For a literal description, `h[t]` in the JSON is the bit set of available residu
 | 1 | 58 | 3 | 55 |
 | 2 | 32 | 2 | 30 |
 
-**Quadratic.** With no full singleton, every singleton permits the zero section. With no coupled block this gives a full ten-dimensional quadratic cube. As in [Eleven `1](Eleven.md), live masks are unchanged by specialization and this contradicts [the dependent-prefix theorem](sub/README.md).
+**Quadratic.** With no full singleton, every singleton permits the zero section. With no coupled block this gives a full ten-dimensional quadratic cube. As in [Eleven §1](Eleven.md), live masks are unchanged by specialization and this contradicts [the dependent-prefix theorem](sub/README.md).
 
 **Single-line.** One coupled block contributes nothing to h, and all singleton tags are trivial or lines. Pick one line contributor, setting the other singleton contributions to zero at every base word. This restricts the disclosed circuit to exactly the rank-eleven situation with one active singleton and an inactive coupled pair, impossible already on an isolated line by [Report 29](../force29/Eleven.md). Raw rank on this section is eleven by the invertible twelve-slot map.
 
-**One-pair-line.** With two coupled blocks, just one varying along a line, and no full singleton, set the singleton variation to zero throughout. This gives the rank-eleven two-coupling contradiction in [Eleven `4](Eleven.md).
+**One-pair-line.** With two coupled blocks, just one varying along a line, and no full singleton, set the singleton variation to zero throughout. This gives the rank-eleven two-coupling contradiction in [Eleven §4](Eleven.md).
 
 **Odd phase.** The following useful general constraint removes the two inactive pairs with the full singleton. Suppose a fixed m-product circuit with raw inputs affine in (x,t) computes f(x)+g(t) on the product of a full x cube and a parameter set, with arbitrary affine correction. If any normalized Walsh coefficient of the sign of f multiplied by 2^m is odd, then g is affine on the parameter set. Indeed at this fixed frequency the [path equations](../force29/Spectral.md) for full paths do not depend on t and must have exactly one solution by parity. Its sign exponent is affine in t. Modulo four each unit skip contributes two regardless of sign, with the same path count for every t. Further skips disappear. Hence the sign of the odd residue, distinguishing 1 and 3 modulo four, is affine in t. That residue toggles precisely with g(t).
 
