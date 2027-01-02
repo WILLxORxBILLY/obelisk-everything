@@ -2,6 +2,8 @@
 
 [Study](README.md) · Branch `codex/fork-beal-saturation-24d3d68` · Lean 4.36.0. Each dependency log is the compiler's output for `#print axioms`. Standard Lean axioms only or none. No placeholder proofs, compiler trust shortcuts or CI reliance.
 
+[Report 28 · Protected records and shared products](after/shared28/REPORT.md) · [Exact price](after/shared28/PROTECTED.md) · [Moving anchors](after/shared28/PREFIX.md) · [Historical SAT and F08](after/shared28/historical/README.md) · [Interactive atlas](after/shared28/atlas/index.html) · [Replay](after/shared28/README.md) · [Handoff](after/shared28/HANDOFF.md)
+
 [Report 27 · When can the first answer arrive?](after/dual27/REPORT.md) · [Full-bank criterion](after/dual27/FULL.md) · [47 features require ≥50 products](after/dual27/peer/README.md) · [Interactive atlas](after/dual27/atlas/index.html) · [Replay](after/dual27/README.md) · [Handoff](after/dual27/HANDOFF.md)
 
 [Report 26 · Can seven shared products answer two fives?](after/fives26/REPORT.md) · [Projection theorem](after/fives26/saturated/README.md) · [Probe counterexample](after/fives26/probes/README.md) · [Full bank](after/fives26/atlas/index.html) · [Shift explorer](after/fives26/atlas/shifts.html) · [Replay](after/fives26/README.md)

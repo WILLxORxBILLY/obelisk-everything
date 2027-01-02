@@ -117,6 +117,13 @@ def script(M,X,name,P,compact=False,native=True):
     err=[0]+[1<<i for i in range(m)]
     table={y^e:(x,j)for x,y in zip(X,raw)for j,e in enumerate(err)}
     assert len(table)==len(X)*(m+1)
+    for v,(x,j) in table.items():
+        s=reduce(xor,(H[i]for i in ids(v)),0)
+        assert s==([0]+H)[j]
+        correction=pack(sum((s&p)==p for p in q)%2 for q in delta)
+        a=(v&((1<<n)-1))^correction
+        assert a==bits(x)
+        if compact:assert ((a&127)+128*(bit(a,8)^bit(a,7)*dot(a,160))+(a>>9<<8))==dst(x)
     bad=[]
     for j in range(m):
         w=next(([a,b,*table[a],*table[b]] for a in table if (b:=a^(1<<j))in table and table[a][0]!=table[b][0]),None)
@@ -160,5 +167,9 @@ six=script([1<<j for j in range(6)],list(range(64)),'SixPorts',p)
 assert [z['factors']for z in six['certificates']]==[[1049],[313],[3769],[6961],[4801],[5641],[977,2777],[2969,3209],[457,1657],[1609,2161]]
 live=script(M,I,'Active',p+[37,43,53,59],True)
 packet=script(M+[1024,2048,4096],[x+1024*i for i in range(8)for x in I],'Packet',[],True,False)
+missing=set(range(8192))-{x^y for x in packet['states'] for y in packet['states']}
+assert missing=={s+(t<<10)for s in info['safe'] for t in range(8)}
+assert len(missing)==832 and not any(x^y in missing for x in missing for y in missing)
+print('PASS 832 missing packet differences with no additive triple')
 forty=script([1<<j for j in range(40)],[0]+[1<<j for j in range(40)],'Forty',[],False,False)
 save('evidence.json',dict(six=six,live=live,packet=packet,forty=forty,search=info))

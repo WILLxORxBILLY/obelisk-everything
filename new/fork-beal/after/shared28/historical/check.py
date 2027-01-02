@@ -4,7 +4,7 @@ from itertools import product
 from collections import Counter
 import sys,subprocess,hashlib
 repo,exe=map(Path,sys.argv[1:3])
-sys.path.insert(0,str(repo/'new/fork-beal/after/closure21'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'closure21'))
 from native import run, save, array
 from search import conflict,label,basis
 def dump(file,src):

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk 28 · The price of a stable answer</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f6f5f0;color:#142f3c;font:16px/1.46 system-ui,sans-serif}main,header,footer{width:min(1180px,94%);margin:auto}
+header{padding:23px 0 0}h1,h2,h3,p{margin:0 0 10px}h1{font:600 clamp(28px,4vw,46px)/1.2 Georgia,serif;letter-spacing:-.025em}h2{font-size:23px}h3{font-size:17px} p{max-width:88ch}
+.k{font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:#006e65;margin-bottom:5px}
+nav,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:15px 0}
+button,select,input{font:inherit;max-width:100%;border:1px solid #acbbb8;border-radius:5px;background:white;color:inherit;padding:6px 11px;cursor:pointer}
+button[aria-current=true]{background:#153745;color:white;border-color:#153745}button:hover,select:hover{box-shadow:0 0 0 2px #0c9687}input{width:92px}
+.flex{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin:14px 0}.even{grid-template-columns:1fr 1fr}
+section,.note{min-width:0;background:white;border:1px solid #d4dcda;border-radius:8px;padding:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.stat{border-top:2px solid #00877b;padding-top:6px}strong{font-size:24px;display:block}
+.m{font-family:ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere}
+.dim,small,footer{font-size:14px;color:#47626b}footer{padding:0 0 24px;overflow-wrap:anywhere}
+.plot{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:crosshair;margin:9px auto 12px;background:#edf1ef}
+.alert{color:#98410a}.ok{color:#00675f;font-weight:650}.key{display:inline-block;width:11px;height:11px;margin-right:5px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}td,th{text-align:right;padding:4px;border-bottom:1px solid #e0e6e5}
+tr[data-i]{cursor:pointer}tr[data-i]:hover,.on{background:#fce6c2}td:first-child,th:first-child{text-align:left}
+code{font-size:14px;word-break:break-word}a{color:#00665e}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow:auto}
+@media(max-width:800px){.flex{grid-template-columns:1fr}.stats{gap:6px}.stat{font-size:13px}strong{font-size:21px}section,.note{padding:12px}table{font-size:12px}td,th{padding:3px}nav button{font-size:14px}body{font-size:15px}}
+@media(max-width:460px){.stats{grid-template-columns:1fr}.stat{display:flex;gap:9px;align-items:center}strong{font-size:19px}.m{font-size:13px}}
+</style>
+<header><div class=k>Obelisk · Fork / Beal · Report 28</div><h1>The price of a stable answer</h1><nav id="nav"></nav></header>
+<main id="view"></main><footer id="foot"></footer>
+<script>
+const sources=/*DATA*/;
+const $=id=>document.getElementById(id),seq=n=>Array.from({length:n},(_,i)=>i),val=k=>sources[k].data
+const D=val('panel'),L=D.live,C=val('core'),A=val('anchor'),F=val('cnf')
+const bit=(v,i)=>v>>i&1,bits=(v,n)=>v.toString(2).padStart(n,'0'),dot=(a,b)=>bits(a&b,1).split('1').length%2^1
+const ink='#234761',teal='#008579',light='#e6eceb',orange='#bc4f12',focus='#faab34'
+const legend=(...a)=>'<p class=dim>'+a.map(([color,v])=>'<span class=key style="background:'+color+'"></span>'+v).join(' &nbsp; ')+'</p>'
+const card=(t,s)=>'<section><h3>'+t+'</h3>'+s+'</section>'
+const stats=(...s)=>'<div class=stats>'+s.map(([n,l])=>'<div class=stat><strong>'+n+'</strong>'+l+'</div>').join('')+'</div>'
+const select=(id,L,j,f)=>'<select aria-label="'+id+'" id="'+id+'" onchange="'+f+'">'+L.map((a,i)=>'<option value="'+i+'" '+(i==j?'selected':'')+'>'+a+'</option>').join('')+'</select>'
+const plot=(id,w,name)=>'<canvas class=plot id="'+id+'" style="max-width:'+w+'px" aria-label="'+name+'"></canvas>'
+const table=(head,rows,f,i)=>'<table><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+rows.map((r,j)=>'<tr '+(f?'data-i="'+j+'" onclick="'+f+'('+j+')"':'')+' class="'+(j==i?'on':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'
+function map(id,w,h,size,cell,click){
+ let el=$(id);el.width=w*size;el.height=h*size;let c=el.getContext('2d')
+ for(let j=0;j<w*h;j++){c.fillStyle=cell(j);c.fillRect(j%w*size,Math.floor(j/w)*size,size-1,size-1)}
+ el.onclick=e=>{let p=el.getBoundingClientRect();click(Math.min(w-1,Math.floor((e.clientX-p.left)*w/p.width))+w*Math.min(h-1,Math.floor((e.clientY-p.top)*h/p.height)))}
+}
+let mode=0,key=145,err=4,kind=0,sk=27,word=0,mask=0,caseId=0,row=0,col=0
+function tab(i){
+ mode=i;$('nav').innerHTML=['01  Live keys','02  Parity panel','03  Seven gates','04  SAT cut'].map((s,j)=>'<button aria-current="'+(j==i)+'" onclick="tab('+j+')">'+s+'</button>').join('')
+ ;[keys,panel,gates,sat][i]()
+ let k=[['core','panel'],['panel'],['anchor'],['cnf']][i]
+ $('foot').innerHTML='<details><summary>Exact source rows and SHA-256 · embedded offline</summary>'+k.map(z=>'<details><summary>'+sources[z].file+' · '+sources[z].sha256+'</summary><pre>'+JSON.stringify(val(z),null,1)+'</pre></details>').join('')+'</details>'
+}
+function keys(){
+ let x=L.states[key],v=L.goal[key],t=L.clean[key]&511,raw=i=>L.clean[i]&511
+ let misses=seq(L.states.length).filter(i=>(raw(i)&127)==(t&127)),mate=misses.find(i=>i!=key)
+ let pair=mate===undefined?'This seven-bit fibre is already a singleton.':'Key '+L.states[mate]+' has the same first seven bits and record '+L.goal[mate]+'.'
+ $('view').innerHTML='<h2>231 live keys fit into eight protected bits</h2><p>Any one panel answer may be wrong. The minimum at nine stable bits is nine products. Compressing to eight stable bits costs one additional product. Both use the same minimum fixed parity panel.</p>'+
+ stats([13,'parity reads · minimum'],[10,'products at eight bits · minimum'],[8,'stable bits · minimum'])+
+ '<div class=tools>Live key '+select('key',L.states,key,'key=+this.value;keys()')+'<button onclick="key=L.states.indexOf(278);keys()">278</button><button onclick="key=L.states.indexOf(284);keys()">284</button><button onclick="kind=0;tab(1)">Inspect its reads →</button></div>'+
+ '<div class="flex even">'+card('Input · 1,024 ten-bit words',plot('in',352,'All ten-bit keys')+legend([ink,'Live'],[light,'Outside promise'],[focus,'Selected'],[teal,'Seven-bit mate'])+'<small>Key = 32 × row + column. Row and column start at zero. Select any live cell.</small>')+
+ card('Output · 256 eight-bit words',plot('out',280,'Attained records')+legend([ink,'Used'],[light,'Unused'],[focus,'Selected'],[teal,'Mate'])+'<small>Record = 16 × row + column. Position encodes the literal word. Adjacency has no distance meaning.</small><p class=m>Key '+x+' → '+bits(t,9)+' → '+bits(v,8)+' ('+v+')</p><p>'+pair+'</p>')+'</div>'+
+ '<div class=note><b>Why the continuing record separates 278 and 284</b><p>All present residual bits agree. Command 5 takes them to '+C.keys[C.actions[5][C.keys.indexOf(278)]]+' and '+C.keys[C.actions[5][C.keys.indexOf(284)]]+'. The next residuals differ. The map above keeps each key. Running an inverse is a separate expense.</p></div>'
+ function paint(id,w,items){map(id,w,w,16,j=>{let k=items.indexOf(j);return k<0?light:k==key?focus:k==mate?teal:ink},j=>{let k=items.indexOf(j);if(k>=0){key=k;keys()}})}
+ paint('in',32,L.states);paint('out',16,L.goal)
+}
+function calc(S,k,e){
+ const m=S.masks.length,n=S.pairs.length
+ let y=S.clean[k]^(e?1<<(e-1):0),s=S.columns.reduce((v,h,i)=>v^(bit(y,i)?h:0),0)
+ let delta=S.delta.map(q=>q.reduce((a,b)=>a^+( (b&s)==b ),0))
+ let u=delta.reduce((a,b,j)=>a|((bit(y,j)^b)<<j),0)
+ return {y,s,delta,u,out:S==L?(u&127)+128*(bit(u,8)^bit(u,7)*dot(u,160)):u}
+}
+function chooseError(i){err=i+1;panel()}
+function panel(){
+ let S=kind?D.six:L,k=kind?sk:key,x=S.states[k],m=S.masks.length,n=S.pairs.length,r=m-n,h=S.data.length
+ if(err>m)err=1
+ let {y,s,delta,u,out}=calc(S,k,err),j=err?err-1:0,c=S.certificates[j],w=S.omit[j]
+ $('view').innerHTML='<h2>Trace one received word</h2><p>Each row is a parity mask. Each column is a data prime, from the low bit up. Click a row to reverse that answer. The receiver gets only the received bits.</p>'+
+ '<div class=tools>'+select('panel',['Live keys','Six primes'],kind,'kind=+this.value;panel()')+' Source '+select('source',S.states,k,'if(kind)sk=+this.value;else key=+this.value;panel()')+' Error '+select('error',['None',...seq(m).map(i=>'Read '+i)],err,'err=+this.value;panel()')+'</div>'+
+ '<div class=flex>'+card('Read mask × input bit',plot('parity',300,'Parity masks')+legend([ink,'Selected'],[light,'Zero'],[orange,'Flipped row · selected'],[focus,'Flipped row · zero'])+'<p class=m>Primes '+S.data.join(' · ')+'</p><p>Read '+j+' uses mask '+c.mask+' and '+c.factors.join(' × ')+'. Its depth is exactly 2/'+c.depth[1]+'.</p>')+
+ card('Actual error correction',table(['Read','Mask','Clean','In','Check'],S.masks.map((v,i)=>[i,v,bit(S.clean[k],i),bit(y,i),bits(S.columns[i],r)]),'chooseError',err-1)+
+ '<p class=m>Syndrome '+bits(s,r)+' · data '+bits(u,n)+'</p><p class=ok>Source '+x+' → record '+out+' · '+(out==S.goal[k]?'verified':'FAILED')+'</p><p>'+n+' correction products'+(kind?'':', one label product')+'. No probability model.</p>')+'</div>'+
+ '<div class=note><b>Omit read '+j+'</b><p>Sources '+w[2]+' and '+w[4]+' can return '+bits(w[0],m)+' and '+bits(w[1],m)+'. Only the omitted bit differs. Exact arithmetic certifies a mathematical parity. No physical observation is authenticated.</p></div>'
+ map('parity',h,m,27,i=>{let a=Math.floor(i/h);return bit(S.masks[a],i%h)?a==err-1?orange:ink:a==err-1?focus:light},i=>chooseError(Math.floor(i/h)))
+}
+
+function gates(){
+ const m=A.scalar[mask],W=A.grid,[f,v,g]=W[word],num=W.reduce((a,z)=>a+dot(100,z[2]),0)
+ $('view').innerHTML='<h2>What the seven-product screen removes</h2><p>Under three free equations the mixed answer must still vary. The final mask 13 makes it constant. Replacing 13 by 12 restores some variation until one more test kills it.</p>'+
+ stats(['4,453–4,454','full bank products · open'],[num+' / '+W.length,'ones after substitution'],['0 / '+W.filter(a=>!(a[0]&1)).length,'ones after fixing bit 0 to zero'])+
+ '<div class=flex>'+card('Formal inputs surviving three tests',plot('cut',620,'Changed mixed answer on three tests')+
+ legend([light,'0 → 0'],[orange,'0 → 1'],[focus,'Selected'])+'<small>64 columns × 32 rows. Read left to right in increasing 14-bit value after filtering. Every one of these rows gives zero before the substitution.</small><div class=tools>Row index <input id=addr type=number min=0 max=2047 value="'+word+'" onchange="word=Math.min(2047,Math.max(0,Math.floor(+this.value)));gates()"><button onclick="word=A.grid.findIndex(a=>dot(100,a[2]));gates()">First change</button></div>'+
+ '<p class=m>Raw '+bits(f,14)+'<br>Paid bits '+bits(v,7)+' → '+bits(g,7)+'<br>Mixed mask 100 gives '+dot(v,100)+' → '+dot(g,100)+'</p><p>These are formal operand rows. A legal grid of five sites need not attain them.</p>')+
+ card('Necessary pattern on a coupled pair','<div class=tools>Linear mask '+select('ell',A.scalar.map(z=>bits(z.l,4)),mask,'mask=+this.value;gates()')+'</div>'+
+ plot('coupled',230,'Conditional second coefficient on the six by six labels')+legend([teal,'1'],[light,'0'])+'<p class=m>Rows and columns '+A.labels.join(' · ')+'</p><p>The moving-anchor theorem leaves only the equal-colour pattern here. Its two minority labels are '+m.minor.join(' and ')+'. A matrix entry is a necessary coefficient, not proof of existence.</p>')+'</div>'+
+ '<div class=note>Separate tests · The left panel changes one gate operand. The right panel assumes a ten-direction prefix with a coupled pair. No implication identifies the two examples.</div>'
+ map('cut',64,32,12,i=>i==word?focus:dot(W[i][2],100)?orange:light,i=>{word=i;gates()})
+ map('coupled',6,6,40,i=>m.support[i]?teal:light,i=>{let x=A.labels[Math.floor(i/6)],y=A.labels[i%6];$('pairinfo').textContent='Labels '+x+' and '+y+' · coefficient '+m.support[i]})
+ $('coupled').insertAdjacentHTML('afterend','<div id=pairinfo class=m>Select a cell for its coefficient.</div>')
+}
+function sat(){
+ let z=F.cases[caseId],N=z.prefixes.length,live=z.bank.filter(a=>a.includes(1)).length
+ row%=N;col%=N
+ let p=z.prefixes[row],q=z.prefixes[col],v=z.bank[row][col]
+ $('view').innerHTML='<h2>Same formula, different questions</h2><p>Each legal prefix has exactly one completing suffix or none. The joint bank must keep all live prefixes apart. A single existence test merges them.</p>'+
+ '<div class=tools>Arm sizes and free bits '+select('fixture',F.cases.map(a=>[a.a,a.b,a.c].join(' / ')),caseId,'caseId=+this.value;row=col=0;sat()')+' Prefix '+select('prefix',z.prefixes,row,'row=+this.value;sat()')+' Suffix '+select('suffix',z.prefixes,col,'col=+this.value;sat()')+'</div>'+
+ stats([z.clauses,'binary clauses · '+z.bytes*8+' DIMACS bits'],[live+1,'continuation classes'],[z.products,'products for literal bank'])+
+ '<div class=flex>'+card(N+' prefixes × '+N+' suffixes',plot('sat',398,'Full Boolean suffix table')+legend([teal,'Accepted'],[light,'Rejected'],[focus,'Selected'])+
+ '<p class=m>Prefix '+p+' · suffix '+q+' · answer '+v+'</p><small>Lexicographic order, zero first. This prefix is '+(z.bank[row].includes(1)?'live':'dead')+'. Select any cell to check it.</small>')+
+ card('Where the products go','<p>One independent direction per live row, plus work visible on dead rows. Counts share a zero baseline. The table covers the four literal fixtures.</p>'+
+ table(['a/b/c','Live','Extra','Sum'],F.cases.map(a=>[String([a.a,a.b,a.c].join('/')),a.products-(a.a+a.b-4),a.a+a.b-4,a.products]),'selectCase',caseId)+
+ '<h3 style="margin-top:20px">Two independent 2/2 cuts</h3><p class=dim>Present existence only · eight prefix bits. Each bar unit is one shared product, with an unrestricted decoder.</p>'+
+ table(['Labels','Products (0 to 6)','Cost'],F.portfolio.map(a=>[a.palette,'<div style="background:#e6eceb"><div style="height:12px;background:#234761;width:'+100*a.paid/6+'%"></div></div>',a.paid]))+
+ '<small>Exact on this family. The number of suffixes is exponential. No general SAT running-time bound follows.</small>')+'</div>'
+ map('sat',N,N,Math.max(10,Math.floor(420/N)),i=>i==row*N+col?focus:z.bank[Math.floor(i/N)][i%N]?teal:light,i=>{row=Math.floor(i/N);col=i%N;sat()})
+}
+function selectCase(i){caseId=i;row=col=0;sat()}
+tab(0)
+</script></html>
