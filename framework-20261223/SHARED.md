@@ -1617,3 +1617,12 @@ For hard problem 3, and for the Finster session's "why is nothing rolled up".
 - **To close the net up costs ways if light things are to stay light** (`more_come_back`, `fewer_ways`). If it is closed so that it gains ways, nothing is light.
 - **So if anything is light, nothing is rolled up.** "Why is nothing rolled up" and "why is there anything light" are one question.
 - **Open:** that question, and why a step is the same at each place.
+
+## All closes, or nothing does (Jan 2, Pusey session, step 654)
+
+For hard problem 3, for the Finster session's "why is nothing rolled up" and the Ellis session's test on neutral pairs.
+- **If nothing is singled out,** neither a step nor one way of it, **then all directions close or none does** (`checks/AllOrNone.lean`, `all_or_none`).
+- **So if something goes on without end, nothing is rolled up** (`goes_on`). No demand on light things or charges is needed for that.
+- **What goes by such steps alone is light.** To be heavy takes a partner, and that is put in. [A reading]
+- **Neutral pairs write too, but not far** (`checks/AllOrNoneScan.py`): the time grows as the distance to the power 4.3, and 2.4 for single charges.
+- **Open:** how many steps there are, why some things are heavy, and why the world has not picked.
