@@ -158,3 +158,7 @@ Fifteen of nineteen masks now forbid a uniform period. Uniform bounds for 36789,
 ## 26 · One irrational ceiling
 
 [Report](26/Report-26.pdf) · [Proof ledger](26/LEDGER.md) · [Extraction](26/EXTRACTION.md) · [Synthesis](26/SYNTHESIS.md) · [Obstructions](26/OBSTRUCTIONS.md) · [Atlas](26/atlas/index.html). Finite rational quantum and classical minimax attainment are equivalent to one fixed Fibonacci series value. An all-size obstruction excludes any rank-two extremal factor. The exact arithmetic membership and minimum rational attainment dimensions remain unresolved.
+
+## 27 · Rational height and the cost of a peak
+
+[Report](27/Report-27.pdf) · [Proof ledger](27/LEDGER.md) · [Arithmetic](27/CONTACT.md) · [Peak theorem](27/PEAK.md) · [Refresh](27/COMPILER.md) · [3D atlas](27/atlas/index.html). Exact transcendental contact coefficients exclude a closed band of scalar recurrences including every contracting signed reciprocal-integer pair with local memory. In the commuting rational-spectrum fading class, a transcendental maximum at L costs four difference coordinates. Any finite rational optimizer would permit arbitrarily strong common refresh at fixed finite size. Exact rational attainment remains open.
