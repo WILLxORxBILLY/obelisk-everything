@@ -1,0 +1,22 @@
+planes [(1, 2), (27, 97), (39, 73), (104, 168)]
+D,E (mask,sign), spin [(26, 1), (99, 1)] [(60, 0), (40, 0)] (61, 42)
+fusion direct actors [14, 50, 69, 81, 95, 119]
+conjugations 576 grade images 36
+direct swap None crossed Hadamard [14, 14, 50, 95, 119, 119]
+crossed H {121: 1, 38: 1, 75: 1, 20: 1} word {121: 4, 75: 4, 38: 4, 20: 4}
+direct F {0: 1, 38: 1, 75: 1, 109: -1}
+direct return [12, 42, 71, 97] sign 1 preserves spin False
+direct return [42, 12, 97, 71] sign 1 preserves spin False
+direct return [71, 97, 12, 42] sign 1 preserves spin False
+direct return [97, 71, 42, 12] sign 1 preserves spin False
+direct return [142, 168, 197, 227] sign 1 preserves spin True
+duals [[31, 57, 84, 114, 145, 183, 218, 252], [0, 38, 75, 109, 142, 168, 197, 227], [17, 55, 90, 124, 159, 185, 212, 242], [11, 45, 64, 102, 133, 163, 206, 232]]
+solutions 16 [(31, 75, 185, 133), (31, 109, 242, 232), (57, 75, 212, 206)]
+(31, 75, 185, 133) t 0 out {104: -2, 78: 2, 35: -2, 5: -2} repair 104 result {0: 2, 38: 2, 75: 2, 109: -2}
+(31, 75, 185, 133) t 1 out {230: -2, 192: -2, 173: -2, 139: 2} repair 192 result {38: 2, 0: 2, 109: -2, 75: 2}
+exact complementary return, real involutions and both frame repairs PASS
+nappe displacement multiplicities [[0, 1, 1, 1], [1, 1, 3, 3], [1, 3, 1, 3], [1, 3, 3, 1]]
+return numerator /16 vs partition count {4: 1, 6: 6, 8: 3, 10: 4, 16: 1}
+135 x 4 central choices x both eigenbits, positive sign retained PASS
+weak panel [27, 29, 39, 46, 64, 128]
+all sections 30240 distinct sectors 7560 strong forbidden differences 255

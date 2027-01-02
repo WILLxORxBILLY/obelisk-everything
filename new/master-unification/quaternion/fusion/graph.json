@@ -1,0 +1,91 @@
+{
+ "nodes": [
+  {
+   "id": "fu4-adj",
+   "title": "Complementary fusion",
+   "statement": "Two adjacent doubled quaternion sign resolutions generate M4(R) with QPQ = Q/4 on the native bank.",
+   "source": "FUSION.md",
+   "status": "Written proof and finite replay"
+  },
+  {
+   "id": "fu4-word",
+   "title": "Four-pulse recoupling",
+   "statement": "Four canonical rotations by 142,168,197,227 are necessary in number and sufficient for the named harmonic exchange.",
+   "source": "FUSION.md",
+   "status": "Written proof and finite replay"
+  },
+  {
+   "id": "fu4-frame",
+   "title": "Frame and data return",
+   "statement": "Every real spin-preserving one-bit tagged Pauli solution for this quartet forces an odd number of negative pair signs. A final coherent charged correction restores both data branches.",
+   "source": "FUSION.md",
+   "status": "Written proof and finite replay"
+  },
+  {
+   "id": "fu4-nap",
+   "title": "Independent nappe",
+   "statement": "A nontrivial involution commuting with both fusion resolutions and diagonal spin needs two copies of the irreducible real 16-space.",
+   "source": "FUSION.md",
+   "status": "Written proof and finite replay"
+  },
+  {
+   "id": "fu4-phase",
+   "title": "Spin and nappe read",
+   "statement": "Two phase-controlled uses of a fixed unknown central choice, with a known flipper, and four real pointer dimensions are necessary and sufficient for a clean two-bit diagnosis.",
+   "source": "FUSION.md",
+   "status": "Written proof and finite replay"
+  },
+  {
+   "id": "fu4-leak",
+   "title": "Fusion return",
+   "statement": "A sharp leaked four-channel label leaves complementary return probability 1/4. Exact universal return requires identical final pointer vectors.",
+   "source": "FUSION.md",
+   "status": "Written proof and finite replay"
+  },
+  {
+   "id": "fu4-panel",
+   "title": "Nappe panels",
+   "statement": "Six fixed grade characters distinguish every singular nappe from zero. Eight are necessary and sufficient to recover the bit modulo every marked plane.",
+   "source": "FUSION.md",
+   "status": "Written proof and finite replay"
+  }
+ ],
+ "edges": [
+  {
+   "from": "fu4-adj",
+   "to": "fu4-word",
+   "type": "construction",
+   "claim": "The two products of matching generators give the displaced singular plane."
+  },
+  {
+   "from": "fu4-word",
+   "to": "fu4-frame",
+   "type": "instantiation",
+   "claim": "The optimal word supplies a dependent silent quartet."
+  },
+  {
+   "from": "fu4-adj",
+   "to": "fu4-nap",
+   "type": "obstruction",
+   "claim": "The remaining commutant after diagonal spin is a division algebra."
+  },
+  {
+   "from": "fu4-adj",
+   "to": "fu4-leak",
+   "type": "implication",
+   "claim": "Projecting each branch back gives the same amplitude 1/4."
+  },
+  {
+   "from": "fu4-nap",
+   "to": "fu4-phase",
+   "type": "resource",
+   "claim": "For an internal nappe use a calibrated comparison path."
+  },
+  {
+   "from": "fu4-panel",
+   "to": "fu4-phase",
+   "type": "obstruction",
+   "claim": "All grade character panels lose the central sign."
+  }
+ ]
+}
