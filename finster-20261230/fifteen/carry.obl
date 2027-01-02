@@ -1,0 +1,44 @@
+# Each question about a place is carried by a thing of the place. (F3: a thing a gives the question D(a, -). F4: questions add up freely. This asks for the way back.)
+# Three things x1 to x3, four y1 to y4, five a to e, seven p1 to p7. In each group each two are other to each other, and the groups are silent to each other.
+# In each group: two acts that are silent to each other. What tells them apart is their sum.
+# 1 (three): x1 and [x2, x3] are silent, and nothing tells them apart. 2 and 3 (five): [a, b] and [c, d] are silent, and e carries what tells them apart.
+# 4 and 5 (four): [y1, y2] and [y3, y4] are silent, and what tells them apart is other to all four. So no single thing carries it, for each thing is silent to itself (6).
+# 7 (seven): [p1, p2] and [p3, p4]: a thing that carries it must be silent to p5, p6 and p7 and other to p1 to p4. 8: a single thing p5 is not silent to p6. 9: an act on two, [p1, p2], is not other to p3.
+model Carry {
+  port [x1, x2, x3, y1, y2, y3, y4, a, b, c, d, e, p1, p2, p3, p4, p5, p6, p7]
+  compare = [[0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0], [1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0], [1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0], [0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0], [0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0], [0,0,0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0], [0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,1,0,1,1,1,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,1,1,0,1,1,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,1,1,1,0,1,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1], [0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,1,1], [0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,1,1,1], [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,1,1,1], [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,1,1], [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,1], [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0]]
+}
+case three = [x1, x2, x3]
+case four = [y1, y2, y3, y4]
+case five = [a, b, c, d, e]
+case cd = [c]
+case ce = [d]
+case own = [y1]
+case case_y3 = [y3]
+case case_y4 = [y4]
+case first = [p1, p2, p3, p4]
+case rest = [p5, p6, p7]
+case six = [p6]
+case thr = [p3]
+read z1 = [0]
+read z3 = [0, 0, 0]
+read z4 = [0, 0, 0, 0]
+read z5 = [0, 0, 0, 0, 0]
+read d1 = compare(other(x1, other(x2, x3)), three)
+prove force(z3, 0, d1, 0)
+read d2 = other(compare(other(a, b), cd), compare(other(a, b), ce))
+prove force(z1, 0, d2, 0)
+read d3 = other(compare(other(other(a, b), other(c, d)), five), compare(e, five))
+prove force(z5, 0, d3, 0)
+read d4 = other(compare(other(y1, y2), case_y3), compare(other(y1, y2), case_y4))
+prove force(z1, 0, d4, 0)
+read d5 = other(compare(other(other(y1, y2), other(y3, y4)), four), [1, 1, 1, 1])
+prove force(z4, 0, d5, 0)
+read d6 = compare(y1, own)
+prove force(z1, 0, d6, 0)
+read d7 = compare(other(other(p1, p2), other(p3, p4)), rest)
+prove force(z3, 0, d7, 0)
+read d8 = compare(p5, six)
+refute force(z1, 0, d8, 0)
+read d9 = other(compare(other(p1, p2), thr), [1])
+refute force(z1, 0, d9, 0)
