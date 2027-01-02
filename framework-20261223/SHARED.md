@@ -860,5 +860,5 @@ Full text: `closure/judge/README.md`; page `closure/judge/atlas.html`; plate 26;
 - **D7 said of a place:** the record is there, so k is at least 2; the judge is external, so k is at most 2 (`record_in_judge_out`). Then five things, each two other, and four ways (`four_ways`, `five_there`; G23, 30 judgments).
 - **Counted:** each complete start among the 142 of two to six things, and among 900 blind ones of seven to nine, follows the table (`judge.log`).
 - **It mends the weak place of run 94:** external for the place, inside for the world. A place of two cells keeps no facts by itself. Something can be written there (`Judge.writes`, after the Pusey session, which corrected this line), but not also read and kept.
-- **Put in:** that D7 may be said of a place (mine, attack this first); completeness (Finster); what one place is. Not shown: which of the four is time.
+- **Put in:** that a record is self-contained (the open items O7.2 and O4.1); completeness (Finster); what one place is. The upper side is D7 in its plain sense once the place is complete, for there things and queries are the same (Finster). "Just k" is meant with none to be had from the others; else 2^(k-1). Not shown: which of the four is time.
 - **Next:** why should a place be complete?
