@@ -1,0 +1,90 @@
+{
+ "nodes": [
+  {
+   "id": "pv-plane",
+   "title": "The surviving stabilizer lines",
+   "statement": "Exactly 1,080 complex lines of real pure outputs have separable odd-register encodings after a single phase average.",
+   "source": "DISTANCE.md",
+   "status": "Written proof and finite component checks"
+  },
+  {
+   "id": "pv-flat",
+   "title": "Projected flat distance",
+   "statement": "For all flat rays the one-copy distance to fully separable alternatives under invariant tests is 7/12.",
+   "source": "DISTANCE.md",
+   "status": "Written proof and finite component checks"
+  },
+  {
+   "id": "pv-diamond",
+   "title": "Hidden resource",
+   "statement": "On the 1,080 lines unrestricted distance is half the Euclidean distance of the active expectation pair from the unit l1 ball.",
+   "source": "DISTANCE.md",
+   "status": "Written proof and finite component checks"
+  },
+  {
+   "id": "pv-phase",
+   "title": "Pooled charges",
+   "statement": "On the rotating witness, fixing the oriented columns and the phase-group sums determines path weight modulo four.",
+   "source": "POOL.md",
+   "status": "Written proof and finite component checks"
+  },
+  {
+   "id": "pv-visibility",
+   "title": "Sharp four-copy gap",
+   "statement": "For odd n at least three the best aligned invariant gap at four copies is |sin(2Δ)| times (product binom(4d,2d) minus three times product binom(2d,d)) over 2^(4n+2).",
+   "source": "POOL.md",
+   "status": "Written proof and finite component checks"
+  },
+  {
+   "id": "pv-pool",
+   "title": "Pooled copy threshold",
+   "statement": "For s phase groups, L equal to log₂ of s times geometric mean group size and Δ outside (π/2)ℤ, any fixed target gap in (0,1) needs (s/2)(L+log₂L)+O(s) aligned copies.",
+   "source": "POOL.md",
+   "status": "Written proof and finite component checks"
+  }
+ ],
+ "edges": [
+  {
+   "from": "entropy5",
+   "to": "pv-flat",
+   "type": "instantiation",
+   "claim": "The maximum mean spectral entropy selects precisely the flat locus of the projected distance result."
+  },
+  {
+   "from": "pv-plane",
+   "to": "pv-flat",
+   "type": "shared-lemma",
+   "claim": "A commuting real symmetric record has local squared norm budget seven."
+  },
+  {
+   "from": "pv-plane",
+   "to": "pv-diamond",
+   "type": "construction",
+   "claim": "Choose a real stabilizer extension and its rotating active axes."
+  },
+  {
+   "from": "pv-diamond",
+   "to": "pv-phase",
+   "type": "construction",
+   "claim": "Decompose the three independent signed checks into orthogonal sectors before pooling."
+  },
+  {
+   "from": "pv-phase",
+   "to": "pv-visibility",
+   "type": "implication",
+   "claim": "Only the two endpoint paths can disagree in phase at the first active horizon."
+  },
+  {
+   "from": "pv-phase",
+   "to": "pv-pool",
+   "type": "construction",
+   "claim": "Fourier-transform the signed mass inside the charge fibres."
+  },
+  {
+   "from": "pv-visibility",
+   "to": "pv-pool",
+   "type": "resource",
+   "claim": "Independently rephased four-copy blocks and coherent pooling have different costs."
+  }
+ ]
+}

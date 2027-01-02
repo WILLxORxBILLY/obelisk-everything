@@ -1,0 +1,18 @@
+model Dispatch { case 27 }
+read p0x0 = [1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1]
+read p0x1 = [0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read p1x0 = [1,1,1,0,0,0,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,0,0,0,1,1,1]
+read p1x1 = [0,0,0,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1]
+read p2x0 = [1,0,1,1,0,1,1,0,1,1,0,1,1,0,1,1,0,1,1,0,1,1,0,1,1,0,1]
+read p2x1 = [0,1,1,0,1,1,0,1,1,0,1,1,0,1,1,0,1,1,0,1,1,0,1,1,0,1,1]
+read r0 = other(other(p0x0,p1x0),p2x0)
+read r1 = other(other(p0x1,p1x1),p2x1)
+read target = [1,1,1,1,1,0,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,0,1,1,1,1,1]
+read ans = other(other(r0,r1),change(r0,r1))
+refute covers(r0,target)
+refute covers(r1,target)
+prove force(r0,0,target,"free")
+prove covers(ans,target)
+prove derive([r0,r1],target)
+refute build([r0,r1],[target],0)
+prove build([r0,r1],[target],1)

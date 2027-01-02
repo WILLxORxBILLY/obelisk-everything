@@ -1,0 +1,16 @@
+model Parity { case 12 }
+word unit = word("I")
+word m = enact(enact(word("X"),word("Z")),enact(word("X"),word("Z")))
+read b0 = [0,0,1,0,1,1,0,1,1,0,0,1]
+read b1 = [0,0,0,1,1,1,0,0,0,1,1,1]
+read b2 = [0,0,0,0,0,0,1,1,1,1,1,1]
+read joint = [enact(enact(enact(enact(unit,unit),unit),unit),"sign"),enact(enact(enact(enact(unit,unit),unit),unit),"sign"),enact(enact(enact(enact(unit,m),unit),unit),"sign"),enact(enact(enact(enact(unit,unit),m),unit),"sign"),enact(enact(enact(enact(unit,m),m),unit),"sign"),enact(enact(enact(enact(unit,m),m),unit),"sign"),enact(enact(enact(enact(unit,unit),unit),m),"sign"),enact(enact(enact(enact(unit,m),unit),m),"sign"),enact(enact(enact(enact(unit,m),unit),m),"sign"),enact(enact(enact(enact(unit,unit),m),m),"sign"),enact(enact(enact(enact(unit,unit),m),m),"sign"),enact(enact(enact(enact(unit,m),m),m),"sign")]
+read d1 = other(b0,b1)
+read d2 = other(b0,b2)
+prove derive([b0,b1,b2],joint)
+prove force(b0,0,joint,"free")
+prove force(b0,1,joint,"free")
+refute covers([b1,b2],joint)
+refute covers([b0,b2],joint)
+refute covers([b0,b1],joint)
+prove derive([joint,d1,d2],b0)

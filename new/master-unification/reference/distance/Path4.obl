@@ -1,0 +1,6 @@
+model Path4 { case 16 }
+read fibre = [7,12,11,14,4,9,8,13,1,6,5,10,0,3,2,7]
+read weight = [0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4]
+read modfour = [0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,0]
+prove covers(fibre,modfour)
+refute covers(fibre,weight)

@@ -1,0 +1,16 @@
+model Parity { case 8 }
+word idw = word("I")
+word minus = enact(enact(word("X"),word("Z")),enact(word("X"),word("Z")))
+read u = [0,1,0,1,0,1,0,1]
+read v = [0,0,1,1,0,0,1,1]
+read w = [0,0,0,0,1,1,1,1]
+read out = [enact(enact(enact(idw,idw),idw),"sign"),enact(enact(enact(minus,idw),idw),"sign"),enact(enact(enact(idw,minus),idw),"sign"),enact(enact(enact(minus,minus),idw),"sign"),enact(enact(enact(idw,idw),minus),"sign"),enact(enact(enact(minus,idw),minus),"sign"),enact(enact(enact(idw,minus),minus),"sign"),enact(enact(enact(minus,minus),minus),"sign")]
+read d = other(u,v)
+read e = other(u,w)
+prove derive([u,v,w],out)
+refute covers([v,w],out)
+refute covers([u,w],out)
+refute covers([u,v],out)
+prove derive([out,d,e],u)
+prove derive([out,d,e],v)
+prove derive([out,d,e],w)

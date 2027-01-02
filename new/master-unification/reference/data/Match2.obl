@@ -1,0 +1,15 @@
+model Match2 { case 16 }
+read v0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read v1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read v2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read v3 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read a0b1 = other(v0,v1)
+read a2b3 = other(v2,v3)
+read a0b2 = other(v0,v2)
+read a1b3 = other(v1,v3)
+read a0b3 = other(v0,v3)
+read a1b2 = other(v1,v2)
+read goal = [0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0]
+prove covers([a0b1,a2b3,a0b2,a1b3],goal)
+prove covers([a0b1,a2b3,a0b3,a1b2],goal)
+prove covers([a0b2,a1b3,a0b3,a1b2],goal)
