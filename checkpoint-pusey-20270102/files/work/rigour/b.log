@@ -1,0 +1,40 @@
+BornFromPools.lean:155:4: error: tactic 'simp' failed, nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+BornFromPools.lean:160:81: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f - g - h ≥ 1
+  e ≥ 1
+  b + c + d - e ≥ 1
+  a ≥ 1
+where
+ a := D
+ b := x * x
+ c := y * y
+ d := z * z
+ e := D * D
+ f := v * (x * x + y * y)
+ g := v * (x * x)
+ h := v * (y * y)
+BornFromPools.lean:163:130: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  h + j - k ≥ 1
+  2*h - i - j ≤ 0
+  g ≥ 1
+  b + c + f - g ≥ 1
+  a ≥ 1
+where
+ a := D
+ b := x * x
+ c := y * y
+ f := z * z
+ g := D * D
+ h := v * s
+ i := s * s
+ j := v * v
+ k := v * (s + v)
+'BornFromPools.shares_add' depends on axioms: [propext, Quot.sound]
+'BornFromPools.born' depends on axioms: [propext, Quot.sound]
+'BornFromPools.three_four_five' depends on axioms: [propext, Quot.sound]
+'BornFromPools.readings_lie_in_the_ball' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

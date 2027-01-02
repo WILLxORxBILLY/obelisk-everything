@@ -1,0 +1,35 @@
+# Step 26e: the order sign, put through the algorithm's steps 1 to 5. Cases are the 16 ordered pairs (u, v) of items on one other pair,
+# each item written on F5's frame as (u1, u2): neither 00, is 10, isn't 01, both 11.
+model Pairs {
+  case [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15]
+}
+read u1 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read u2 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read v1 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read v2 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+# F8: the comparison of the pair
+read B = [0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0]
+# a sign: one change on the ordered frame (is of u, isn't of v), and the same read the other way round
+read s = [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1]
+read t = [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1]
+# everything that reads the pair the same both ways round
+read m1 = [0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0]
+read m2 = [0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1]
+read m3 = [0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0]
+read m4 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1]
+# steps 1 to 4. Record: the comparison. Question: the sign. Two orders of one other pair collide, and they disagree.
+refute covers([B], s)
+refute covers([m1, m2, m3, m4, B], s)
+refute derive([m1, m2, m3, m4, B], s)
+prove force(B, 1, s, "free")
+# step 5. The least repair: the ordered frame and one change. Not zero changes.
+prove covers([u1, v2], s)
+prove build([u1, u2, v1, v2], [s], 1)
+prove build([u1, u2, v1, v2], [s], 0)
+# the sign is half of the comparison: both ways round together give B, which costs two changes
+prove covers([s, t], B)
+refute covers([s], B)
+prove build([s, t], [B], 0)
+prove build([u1, u2, v1, v2], [B], 2)
+refute build([u1, u2, v1, v2], [B], 1)
+prove covers([s, B], t)

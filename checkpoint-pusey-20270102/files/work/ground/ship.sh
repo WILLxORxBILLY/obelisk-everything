@@ -1,0 +1,4 @@
+# ship.sh 'row keys' 'Lean names' 'after name' 'obl names' MESSAGE-FILE : merge if the branch moved, settle the shared lists, gate, commit, push. Only after the user's yes.
+G=/tmp/claude-0/s/503938981348/scratchpad/work/ground; cd /home/user/obelisk-everything; timeout 60 git fetch -q origin claude/obelisk-framework-walkthrough; n=$(git rev-list --count HEAD..origin/claude/obelisk-framework-walkthrough); echo "behind $n"
+if [ $n != 0 ]; then bash $G/reland.sh; U=$(git diff --name-only --diff-filter=U); [ -z "$U" ] || python3 $G/settle.py "$1" "$2" "$3"; if echo "$U" | grep -q "CHAIN.md$"; then python3 $G/keepboth.py || python3 $G/keepboth_para.py || exit 1; fi; echo "$U" | grep -v "STATUS.tsv\|run_all.sh\|CHAIN.md" | grep . && { echo "other conflicts: stop"; exit 1; }; fi
+bash $G/gate.sh "$2" "$4" && bash $G/push.sh "$5"; r=$?; cd /home/user/obelisk-everything; [ $r = 0 ] && while [ "$(git stash list | wc -l)" != 0 ]; do git stash drop -q; done; exit $r

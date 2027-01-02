@@ -1,0 +1,178 @@
+# The real rank-eight bank: what the cycle 7, 39, 103, 71 does to signs, and a loop in U that brings all readings back and not the sign. Written by gen_native.py.
+# The numbers are names. The table is the comparison of Origin 2b239121e, resident/route.py. Signed words: four cells, so that two words change sign with their order just when the two are other.
+model Native {
+  port [p1, p2, p3, p4, p7, p8, p11, p13, p14, p16, p32, p35, p39, p64, p71, p103, p128, p163]
+  compare = [[0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1], [1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0], [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1], [1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1], [0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0], [0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0], [1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 1], [1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 0], [0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 1], [1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0], [0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0], [1, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1], [0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0], [0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 1], [0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1], [0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1], [1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 1, 1, 0]]
+}
+word w1 = word("XIII")
+word w2 = word("ZIII")
+word w3 = word("JIII")
+word w4 = word("ZXII")
+word w7 = word("XXII")
+word w8 = word("XIXI")
+word w11 = word("ZIXI")
+word w13 = word("ZXXI")
+word w14 = word("XXXI")
+word w16 = word("ZIZI")
+word w32 = word("XZII")
+word w35 = word("ZZII")
+word w39 = word("IJII")
+word w64 = word("IZXX")
+word w71 = word("XJXX")
+word w103 = word("IXXX")
+word w128 = word("IXZZ")
+word w163 = word("ZJZZ")
+case cuts = [p7, p39, p103, p71]
+case bank = [p1, p2, p4, p8, p16, p32, p64, p128]
+zero = other(p7, p7)
+read none4 = compare(zero, cuts)
+read none = compare(zero, bank)
+# 1. the cycle: 32, 64, 32, 64 each hit and take 7 to 39, 103, 71 and back
+c0 = turn(p32, p7)
+# 32 makes 39
+d1 = other(c0, p39)
+read r1 = compare(d1, bank)
+prove force(none, 0, r1, 0)
+c1 = turn(p64, c0)
+# 64 makes 103
+d2 = other(c1, p103)
+read r2 = compare(d2, bank)
+prove force(none, 0, r2, 0)
+c2 = turn(p32, c1)
+# 32 makes 71
+d3 = other(c2, p71)
+read r3 = compare(d3, bank)
+prove force(none, 0, r3, 0)
+c3 = turn(p64, c2)
+# 64 makes 7
+d4 = other(c3, p7)
+read r4 = compare(d4, bank)
+prove force(none, 0, r4, 0)
+# 2. the two actors are silent to each other: 64 leaves 32 alone
+q1 = turn(p64, p32)
+# 32 stays
+d5 = other(q1, p32)
+read r5 = compare(d5, bank)
+prove force(none, 0, r5, 0)
+# so their order leaves no sign; the order of 14 and 64, both in U, does
+s1 = enact(enact(w32, w64), "sign")
+s2 = enact(enact(w64, w32), "sign")
+s3 = enact(enact(w14, w64), "sign")
+s4 = enact(enact(w64, w14), "sign")
+f1 = other(s1, s2)
+f2 = other(s3, s4)
+read cycle_flip = [f1]
+read u_flip = [f2]
+read nil = [0]
+prove force(nil, 0, cycle_flip, 0)
+prove force(nil, 0, u_flip, 1)
+# 3. what 35 reads goes 0, 1, 1, 0 round the cycle: it changes after every two acts. That is the sign of 35 with the two acts
+read r35 = compare(p35, cuts)
+read want = [0, 1, 1, 0]
+e35 = other(r35, want)
+prove force(none4, 0, e35, 0)
+s5 = enact(enact(enact(w35, w32), w64), "sign")
+s6 = enact(enact(enact(w32, w64), w35), "sign")
+f3 = other(s5, s6)
+read past_two = [f3]
+prove force(nil, 0, past_two, 1)
+# 4. U, from 7, 39: the hits 14, 11, 32, 14, 11, 32, and the same hits with each undone at once, 14, 11, 11, 14, 32, 32. Each act is a hit
+l0 = turn(p14, p39)
+d6 = other(other(l0, p39), p14)
+read r6 = compare(d6, bank)
+prove force(none, 0, r6, 0)
+l1 = turn(p11, l0)
+d7 = other(other(l1, l0), p11)
+read r7 = compare(d7, bank)
+prove force(none, 0, r7, 0)
+l2 = turn(p32, l1)
+d8 = other(other(l2, l1), p32)
+read r8 = compare(d8, bank)
+prove force(none, 0, r8, 0)
+l3 = turn(p14, l2)
+d9 = other(other(l3, l2), p14)
+read r9 = compare(d9, bank)
+prove force(none, 0, r9, 0)
+l4 = turn(p11, l3)
+d10 = other(other(l4, l3), p11)
+read r10 = compare(d10, bank)
+prove force(none, 0, r10, 0)
+l5 = turn(p32, l4)
+d11 = other(other(l5, l4), p32)
+read r11 = compare(d11, bank)
+prove force(none, 0, r11, 0)
+# all readings are back
+d12 = other(l5, p39)
+read r12 = compare(d12, bank)
+prove force(none, 0, r12, 0)
+m0 = turn(p14, p39)
+d13 = other(other(m0, p39), p14)
+read r13 = compare(d13, bank)
+prove force(none, 0, r13, 0)
+m1 = turn(p11, m0)
+d14 = other(other(m1, m0), p11)
+read r14 = compare(d14, bank)
+prove force(none, 0, r14, 0)
+m2 = turn(p11, m1)
+d15 = other(other(m2, m1), p11)
+read r15 = compare(d15, bank)
+prove force(none, 0, r15, 0)
+m3 = turn(p14, m2)
+d16 = other(other(m3, m2), p14)
+read r16 = compare(d16, bank)
+prove force(none, 0, r16, 0)
+m4 = turn(p32, m3)
+d17 = other(other(m4, m3), p32)
+read r17 = compare(d17, bank)
+prove force(none, 0, r17, 0)
+m5 = turn(p32, m4)
+d18 = other(other(m5, m4), p32)
+read r18 = compare(d18, bank)
+prove force(none, 0, r18, 0)
+# all readings are back
+d19 = other(m5, p39)
+read r19 = compare(d19, bank)
+prove force(none, 0, r19, 0)
+sl = enact(enact(enact(enact(enact(enact(enact(w32, w11), w14), w32), w11), w14), w39), "sign")
+sm = enact(enact(enact(enact(enact(enact(enact(w32, w32), w14), w11), w11), w14), w39), "sign")
+# the same acts from the same start, all hits, all readings back, opposite signs
+fl = other(sl, sm)
+read loop_flip = [fl]
+prove force(nil, 0, loop_flip, 1)
+# two cases: the loop, and the undone one. All eight readings of the end are the same in both; they do not say which it was. The sign does
+read g0 = [0, 0]
+read g1 = [0, 0]
+read g2 = [1, 1]
+read g3 = [0, 0]
+read g4 = [0, 0]
+read g5 = [1, 1]
+read g6 = [1, 1]
+read g7 = [1, 1]
+read sign = [sl, sm]
+read which = [0, 1]
+refute covers([g0, g1, g2, g3, g4, g5, g6, g7], which)
+prove covers([g0, g1, g2, g3, g4, g5, g6, g7, sign], which)
+# 5. where 35 comes from: 32 on 3, or 128 on 163. No reading tells the two apart; a receipt does
+y1 = turn(p32, p3)
+y2 = turn(p128, p163)
+# one meaning from two sources
+d20 = other(y1, y2)
+read r20 = compare(d20, bank)
+prove force(none, 0, r20, 0)
+read o0 = [1, 1]
+read o1 = [0, 0]
+read o2 = [1, 1]
+read o3 = [1, 1]
+read o4 = [0, 0]
+read o5 = [1, 1]
+read o6 = [0, 0]
+read o7 = [1, 1]
+read source = [0, 1]
+read receipt = [0, 1]
+refute covers([o0, o1, o2, o3, o4, o5, o6, o7], source)
+prove covers([o0, o1, o2, o3, o4, o5, o6, o7, receipt], source)
+# 6. two worlds after 7 went to 39: in one the next act is done, in the other not. What has been read so far is the same
+read seen3 = [1, 1]
+read seen35 = [0, 0]
+read goes_on = [0, 1]
+refute covers([seen3, seen35], goes_on)

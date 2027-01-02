@@ -1,0 +1,20 @@
+1. one order, 400000 heaps: groups by (how many, speed): (2, 0.866) 539449, (3, 0.882) 40412, (4, 0.866) 40977, (5, 0.872) 290, (6, 0.000) 5, (6, 0.866) 779, (6, 0.882) 126, (8, 0.866) 3
+   slower than 0.8: 5, the same at the same place 300 beats later: 5; the first: [(0, 0, 3), (0, 0, 4), (0, 1, 2), (1, 0, 5), (1, 1, 0), (1, 1, 1)]
+1. an order that turns round, 200000 heaps: groups by (how many, speed): (2, 0.866) 271959, (3, 0.882) 19821, (4, 0.866) 20492, (5, 0.872) 140, (6, 0.866) 399, (6, 0.882) 51, (8, 0.866) 1
+1. an order by chance, 200000 heaps: groups by (how many, speed): (2, 0.866) 285669, (4, 0.866) 22340, (6, 0.866) 466, (8, 0.866) 4
+2. the same after one beat: True ; at the four kinds of place, by even and odd: True
+   order of the rows (0, 1, 2) : stays
+   order of the rows (0, 2, 1) : wider than 6 links after 3 beats
+   order of the rows (1, 0, 2) : wider than 6 links after 3 beats
+   order of the rows (1, 2, 0) : wider than 6 links after 3 beats
+   order of the rows (2, 0, 1) : wider than 6 links after 3 beats
+   order of the rows (2, 1, 0) : wider than 6 links after 3 beats
+   turned by 60 degrees and mirrored it has 12 forms; how many stand still, by order of the rows: [2, 2, 2, 2, 2, 2] ; each form for just one order: True
+3. one thing sent at it, passing within a link of it if it went straight on, 32 ways to do so: 10 breaks into ((1, 1.0), (1, 1.0), (1, 1.0), (2, 0.87), (2, 1.0)); 9 breaks into ((1, 1.0), (1, 1.0), (1, 1.0), (2, 0.87), (2, 0.87)); 4 body stays at its place; 3 breaks into ((1, 1.0), (1, 1.0), (2, 0.87), (3, 0.88)); 3 breaks into ((1, 1.0), (1, 1.0), (1, 1.0), (1, 1.0), (1, 1.0), (2, 0.87)); 3 breaks into ((1, 1.0), (2, 0.87), (2, 0.87), (2, 1.0))
+4. in a crowd with things for each place 0.018, 60 runs of 600 beats at most: the body gone after 9 beats in the middle one, 600 in the last
+4. in a crowd with things for each place 0.060, 60 runs of 600 beats at most: the body gone after 5 beats in the middle one, 80 in the last
+4. in a crowd with things for each place 0.180, 60 runs of 600 beats at most: the body gone after 4 beats in the middle one, 9 in the last
+5. two: speed 0.866, turned 1.5000 times for each thing and beat, 2(1-v^2) = 0.5000; far parts 0.2500, 1-v^2 = 0.2500
+5. three: speed 0.882, turned 0.8889 times for each thing and beat, 2(1-v^2) = 0.4444; far parts 0.2222, 1-v^2 = 0.2222
+5. five: speed 0.872, turned 0.8000 times for each thing and beat, 2(1-v^2) = 0.4800; far parts 0.2400, 1-v^2 = 0.2400
+5. six at rest: speed 0.000, turned 2.0000 times for each thing and beat, 2(1-v^2) = 2.0000; far parts 1.0000, 1-v^2 = 1.0000

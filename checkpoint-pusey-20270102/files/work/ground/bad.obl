@@ -1,0 +1,23 @@
+# The same firing under two names. The language takes both: a list with p and q in it has four entries, not three (see "size" in the output).
+# F11: "Canonical identity of shared nodes is by name, not by structural equality, unless the spec chooses hash-consing".
+model Pair {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+p = produce(a, b)
+q = produce(a, b)
+case one = [a, b, p]
+case two = [a, b, p, q]
+# no comparison tells p from q
+case all = [a, b, p]
+d = other(p, q)
+n = other(a, a)
+read rd = compare(d, all)
+read zero = compare(n, all)
+prove force(zero, 0, rd, 0)
+# and a repeat adds no new answer to a comparison: b is other to p and to q alike
+both = other(b, d)
+read rb = compare(b, all)
+read rboth = compare(both, all)
+prove force(rb, 0, rboth, 0)
+prove force(rb, 1, rboth, 0)

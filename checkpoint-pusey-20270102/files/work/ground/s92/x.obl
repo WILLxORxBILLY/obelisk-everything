@@ -1,0 +1,23 @@
+# Step 102. All 16 readers: each case is a reader, named by its answers on x, y, t = [x, y] and s = [y, x].
+# Swapping the names x and y sends the answers (x, y, t, s) to (y, x, s, t). `moved` is 1 when that gives another reader.
+model Readers {
+  case [r0000, r0001, r0010, r0011, r0100, r0101, r0110, r0111, r1000, r1001, r1010, r1011, r1100, r1101, r1110, r1111]
+}
+read on_x = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read on_y = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read on_t = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read on_s = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read moved = [0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0]
+tells = other(on_t, on_s)
+as_xy = other(on_x, on_y)
+new_t = other(on_t, as_xy)
+new_s = other(on_s, as_xy)
+just_one = other(new_t, new_s)
+# a reader that tells t from s is never the same after the swap
+prove force(tells, 1, moved, 1)
+# and it discloses exactly one of the two
+prove force(tells, 1, just_one, 1)
+# which one is open: it is the choice
+prove force(tells, 1, new_t, "free")
+# a reader may be moved and still not tell them apart
+prove force(tells, 0, moved, 0)

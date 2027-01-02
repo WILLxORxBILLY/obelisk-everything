@@ -1,0 +1,63 @@
+# Step 91, attacked: five charge planes and one joint item on all five. The joint item is charged, since five is odd.
+# Six firings make e = j1 j2 x3 from the start. It is charged, and of the five places that the start gives, x1 to x5, it joins exactly two.
+# Of all 16 charged members of the full silent set it joins eight. So "exactly two" depends on which places are meant.
+model Five {
+  port [j1, x1, j2, x2, j3, x3, j4, x4, j5, x5]
+  compare = [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0, 0, 1, 0]]
+}
+x12 = other(x1, x2)
+x45 = other(x4, x5)
+joint = other(other(x12, x3), x45)
+m1 = produce(j3, joint)
+m2 = produce(j1, m1)
+m3 = produce(j2, joint)
+m4 = produce(x3, j3)
+m5 = produce(m3, m4)
+e = produce(m2, m5)
+j12 = other(j1, j2)
+want = other(j12, x3)
+n0 = other(j1, j1)
+diff = other(e, want)
+read zero = n0
+read off = diff
+# the six firings give j1 j2 x3
+prove force(zero, 0, off, 0)
+t123 = other(other(x1, x2), x3)
+t124 = other(other(x1, x2), x4)
+t125 = other(other(x1, x2), x5)
+t134 = other(other(x1, x3), x4)
+t135 = other(other(x1, x3), x5)
+t145 = other(other(x1, x4), x5)
+t234 = other(other(x2, x3), x4)
+t235 = other(other(x2, x3), x5)
+t245 = other(other(x2, x4), x5)
+t345 = other(other(x3, x4), x5)
+# the places the start gives: joined to the first two, and to no other
+case given = [x1, x2, x3, x4, x5]
+read g = compare(e, given)
+read two = [1, 1, 0, 0, 0]
+read none5 = [0, 0, 0, 0, 0]
+gd = other(g, two)
+prove force(none5, 0, gd, 0)
+# all 16 charged members of the full silent set: joined to eight
+case every = [x1, x2, x3, x4, x5, t123, t124, t125, t134, t135, t145, t234, t235, t245, t345, joint]
+read a = compare(e, every)
+read eight = [1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0]
+read none16 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ad = other(a, eight)
+prove force(none16, 0, ad, 0)
+# whether a place is one the start gives is not told by comparing it with e
+read is_given = [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+refute covers([a], is_given)
+prove force(a, 1, is_given, "free")
+# the joint item counted as a place too: e does not touch it, and j1 joins it to x1 and to no other
+case six = [x1, x2, x3, x4, x5, joint]
+read e6 = compare(e, six)
+read j6 = compare(j1, six)
+read we = [1, 1, 0, 0, 0, 0]
+read wj = [1, 0, 0, 0, 0, 1]
+read none6 = [0, 0, 0, 0, 0, 0]
+de = other(e6, we)
+dj = other(j6, wj)
+prove force(none6, 0, de, 0)
+refute force(none6, 0, dj, 0)

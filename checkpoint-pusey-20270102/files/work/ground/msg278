@@ -1,0 +1,15 @@
+Step 278: equal weight over states means no reading can tell an act; with waiting the order of acts does not matter [skip ci]
+
+OneEnd.lean (core): if parts that touch wait for each other and parts that do
+not touch may act in either order, two runs with as many acts of each part end
+in the same state (one_end).
+Evenly.lean (Mathlib): even_iff, even_on_reach, either_or, uneven,
+a_beginning_weighs_nothing, never_forgets, even_end, without_total.
+EvenlyScan.py: the strings of step 270 with waiting, what acts reach on small
+rings, the kinds of tie orders (Lincoln session), the 384 laws of step 262.
+
+Additions to steps 238, 262 and 274. Checked with the framework, Lincoln,
+Ellis and Turok sessions' points, each by name in the text.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7geJjmzCKFq6dAdJNPABd

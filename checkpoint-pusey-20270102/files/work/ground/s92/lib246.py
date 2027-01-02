@@ -1,0 +1,14 @@
+def r(s,a,b):
+    assert s.count(a)==1,(s.count(a),a[:110]); return s.replace(a,b)
+c=open('CHAIN.md',encoding='utf8').read()
+def rep(a,b):
+    global c; c=r(c,a,b)
+i=c.index("  - *What is ruled out, and what is not.* Ruled out is light as the sound of such a crowd"); j=c.index("  - *What it is not.* It does not say what light is.",i)
+c=c[:i]+"""  - *Light is not the sound of the crowd, and it is not a single thing going on either.* (The Maldacena session's review, which also has the same lengths by its own count.)
+    - *Not the sound.* The loss is one reason of three, and the others hold without it. Sound is a change of how many, so it has one kind; light has two, both across its path. And the crowd is at rest somewhere: its sound has one speed only for who is at rest with it, and light has one speed for all.
+    - *Not a single thing.* That loses nothing on its way between two acts. But it goes only along the ways there are, six in the plane or twelve in three directions, and light goes in all. It is faster than the sound by √n. And in a crowd it is soon turned.
+"""+c[j:]
+rep("New here is that it is run 43's act, so that this need not be supplied for long waves, and the count against light.","That a loss of this kind, if space is a fluid of smaller things, is shut out by light from far away is in print: S. Liberati and L. Maccione, \"Astrophysical constraints on Planck scale dissipative phenomena\", 2014, arXiv:1309.7296. They \"provide strong constraints on the base of current astrophysical observations of high energy particles\". [abstract read; named by the Maldacena session] New here is that the crowd is run 43's act in the mean, so that this need not be supplied for long waves, and the count with the crowd's own number.".replace('\\"','"'))
+rep("On the square net it is nothing along the slant (step 226). But for all directions there is no such act (step 250).","On the square net it is nothing along the slant (step 226), for there the push does not show. But for all directions there is no such act (step 250).")
+rep("not read here). New here is only the short reason, and what it says of whole things.","not read here). M. Hénon, \"Viscosity of a lattice gas\", Complex Systems 1, 1987, has it for gases with one seat for each way, as the Maldacena session remembers it. (It exists as named, checked against OpenAlex; not read here.) New here is only the short reason, and what it says of whole things.\n  - *Open.* What never gets lost in such a crowd is what nobody shares, and that goes along the ways or stands still (steps 230 and 234). What is round is shared, and gets lower. Is there an act that gives both, round and lasting? This step says no for the waves of crowding. For everything else it is a guess. (The Maldacena session.)".replace('\\"','"'))
+open('CHAIN.md','w',encoding='utf8').write(c)

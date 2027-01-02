@@ -1,0 +1,13 @@
+Step 194: border or content, one rule: the lesser of a thing's length and the region's
+
+BorderOrContent.lean (Mathlib): on a row a step of length d leads out from
+min(d, L) of the L places of a stretch (leaves), so all that is other to it is
+the sum over things of the lesser of the two lengths (lesser): content if
+nothing is shorter, border alone if nothing is longer (content, border,
+never_more); on a net whose places are all joined alike it is places in x places
+out (even). Counted by depth n: content up to a typical length of about
+1.7 x the root of 2^n, border beyond (BorderOrContentScan.py). By size with no
+size favoured: the logarithm of step 190, between the two.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7geJjmzCKFq6dAdJNPABd

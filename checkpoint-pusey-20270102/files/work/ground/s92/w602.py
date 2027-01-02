@@ -1,0 +1,37 @@
+def r(s,a,b):
+    assert s.count(a)==1,(s.count(a),a[:110]); return s.replace(a,b)
+c=open('CHAIN.md',encoding='utf8').read()
+new='''- **602. One step of a charge is a record already, and it has just three sides: where it came from, where it goes, and the light. That is the shape of a record in the Ellis session's net, and with four points in a row it is the Finster session's least world.** Billy, Jan 2: "Yes fucking obviously" (to: push each finished step and go on), and to the framework session: "Join the records". Step 558 has the light between two charges as the one who writes. Steps 562 and 570 have that each step of a charge leaves its mark on light. Here light is not worked out beforehand. It is there, on the links, as a number.
+  - *Admissible.* Two kinds of acts, both from step 562. A thing steps over a link, and that changes the number on the link. And the number on a link is counted, for it costs something. As words: a set of points, the links whose number is changed, and the links whose number is read. Two words are other if they share an odd number of points, where each change that meets a read counts as one more.
+  - *Forced: a step is other to three acts at once* (`writes`): to the count of its own link, to a step at its one end, and to a step at its other end. If these two do not touch, the three are silent to each other. [Lean, any net]
+  - *Forced: and in no other way* (`never_three`, `two_ends`). Of all steps and counts, each set of three that are silent to each other and other to one step has just one count, its own, and one step at each end. [Lean, any net in which no two links join the same two points] Counted: 4 such sets for each step in the small cube, and 25 in the net of step 490, each of this one kind. [`checks/StepWritesScan.py`]
+  - *So why has a record three sides?* A link has two ends and itself. By runs 94 and 109 of the Ellis session a record is one act that is other to three things: the thing, what is written of it, and what is kept. Here they are what was, what comes, and the mark on light. [Mine, a reading]
+  - *And what stays put?* By run 109 somebody has to keep the record. The mark on a link is other to the step over that link, and to no other step (`step_mark`). [Lean] So when the charge has gone on, no step undoes the mark, but one over the same link. And where squares act, the mark runs off as light, and stays told (step 570).
+  - *Counted: it can be kept.* A row of four points. With steps alone 6 words are made, and there is no record. With marks that nobody reads it is the same. With marks that count there is a record. [Same program] So a thing that light does not count writes nothing, as in step 558. It is the cost of light, that is the charge, that makes a step a record.
+  - *And it is the Finster session's least world.* For four points in a row and three links, 63 words can be put together, all told apart. Of them 36 are made and 27 are not. [Same program] These are the two numbers of that session's least world that keeps records (steps 546 and 558). There it took six points that go and one that stays. Here it is one line of four points, with light on it. Both have 63 words, all told apart, and a charge that is 1 for 36 of them, and up to new names there is just one such world. [Known: a quadratic form over two values is fixed by its size and that count. Mine: that it is the same] Who is other to whom among the six acts is the tree of six knots that is known as E6, and 36 is its number of positive roots. [From memory]
+  - *What this does to step 558.* It stands. If light is worked out and only the charges are kept, then it takes two charges, four points. With light kept in, one charge is enough. It is the same act, seen before and after light is left out. [Mine, a reading]
+  - *And to the join?* A charge that goes is a row of records, each tied by its two ends to the one before and the one after. By its third side it is tied through light to another charge. So three ties at each knot, as in the net of run 109, and there is no need to put records on a net of their own. This is the third way of step 598, and it is no guess any more that the two meet at a step. [The three sides: Lean. That the ties run so: mine, a reading]
+  - *What is put in.* What step 562 puts in. That the number on a link is read by odd and even only. Things are odd (step 514).
+  - *What it does not say.* (1) That such rows of records, tied by light, make the net of run 109, with three directions. Its net is the same everywhere, and a charge goes as it goes. (2) A side here is an act itself, and can write as well. In run 109 sides are facts, and only knots write. (3) Which way is told (step 566). (4) The light of names of step 582.
+  - *Known.* That a charge, before and after, and light meet in one point, three lines at each, is the picture of R. P. Feynman, 1949. From memory. [Mine: that the register's "other" gives just these three, and the bridge to runs 94 and 109 and to the 36]
+
+'''
+k=c.index('**How this fits steps 46'); assert c[k-2:k]=='\n\n'; c=c[:k]+new+c[k:]
+c=r(c,"The third would be the join of steps 558 to 574 with run 109:","(Step 602 has more on the third.) The third would be the join of steps 558 to 574 with run 109:")
+open('CHAIN.md','w',encoding='utf8').write(c)
+t=open('STATUS.tsv',encoding='utf8').read().split('\n')
+row="step-602\tA step of a charge that changes the number on its link, where that number counts, is a record: it is other to three acts at once, and always to the count of its own link and one step at each end, and in no other way; with four points in a row 36 words are made and 27 are not, as in the Finster session's least world\tchecks/StepWrites.lean (step_mark, writes, two_ends, never_three); checks/StepWritesScan.py\tLean, Mathlib, any net in which no two links join the same two points; rows of 4 to 6 points, the small cube, and a closed net of 4 places each way\tnumbers on links are read by odd and even only; that rows of such records tied by light make the net of run 109 is not shown; a side is an act itself here; which way is told is open; no .obl"
+i=[i for i,x in enumerate(t) if x.startswith('step-598\t')]; assert len(i)==1 and row.count('\t')==4; t.insert(i[0]+1,row); open('STATUS.tsv','w',encoding='utf8').write('\n'.join(t))
+s=open('SHARED.md',encoding='utf8').read().rstrip('\n')
+open('SHARED.md','w',encoding='utf8').write(s+'''
+
+## One step of a charge is a record with three sides (Jan 2, Pusey session, step 602)
+
+For hard problem 1, for the Ellis session's runs 94 and 109, and for the Finster session's least world.
+- **A step that leaves its mark on light is other to three acts at once** (`checks/StepWrites.lean`, `writes`): the count of its own link, a step at its one end, and one at its other end.
+- **And in no other way** (`never_three`, `two_ends`). So a record has three sides, since a link has two ends and itself.
+- **No other step undoes the mark** (`step_mark`). That is what stays put.
+- **Four points in a row with light: 36 made and 27 not** (`checks/StepWritesScan.py`), the Finster session's least world. Without a cost for light there is no record.
+- **Open:** if rows of such records, tied by light, make the net of run 109.
+''')
+p='tools/run_all.sh'; s=open(p,encoding='utf8').read(); s=r(s,'NoFree SameCube ','NoFree SameCube StepWrites '); s=r(s,'OwnCountScan SameCubeScan','OwnCountScan SameCubeScan StepWritesScan'); open(p,'w',encoding='utf8').write(s)

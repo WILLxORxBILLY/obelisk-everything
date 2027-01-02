@@ -1,0 +1,10 @@
+c=open('CHAIN.md',encoding='utf8').read()
+def rep(a,b):
+    global c
+    assert c.count(a)==1,(c.count(a),a[:100]); c=c.replace(a,b)
+rep("    - g beyond 2/n: it runs away.\n    So g has an edge,","    - g beyond 2/n: it runs away. That is the same law with the square of the mass below nothing: for the turn itself, g = 1, it is 2 − n, on a square net −2. So \"it has a mass\" and \"it runs away\" are one statement with the sign turned. (The Maldacena session.)\n    So g has an edge,")
+rep("With g below 1/k, where there is a mass, all are slower: g√k at most.","With g below 1/k, where there is a mass, all are slower: g√k at most. But then the greatest speed is not the same all round: along a row it is 0.978, 0.936, 0.835 and 0.732 of that along the slant, for g = 0.999, 0.99, 0.9 and 0.5 of 1/k on a square net. So the cone is round exactly only with no mass, and nearly so where the mass is small against a link. (The Maldacena session; computed here too, same scan.)")
+rep("The register has one run and no mean over runs, unless something adds up over runs.","And to see the mean one needs ever more runs: the mean square of a wave grows by a fixed factor at each beat, 4.236, 1.839 and 1.023 for a short, a middle and a long wave. (The Maldacena session; computed here too, same scan.) The register has one run and no mean over runs, unless something adds up over runs.")
+rep("A large start: from an amount A at one place up to A² places can have something, so it can thin out for a while.","A large start: from an amount A at one place up to A² places can have something, so it can thin out for a while. A round front after t beats needs about t places, so that ends when t is about A².")
+rep("As how fast news goes, they do, and exactly: no wave is faster than 1/√k in any direction (step 218; the Maldacena session).","As how fast news goes, they do, and exactly for the act of run 43, whose waves have no mass: none is faster than 1/√k of a link for each beat, and long waves come up to that in every direction (step 218; the Maldacena session).")
+open('CHAIN.md','w',encoding='utf8').write(c)

@@ -1,0 +1,18 @@
+# Two witnesses. For each of the 6 full sets of facts: no word is left over (infeasible).
+# left = silent to every fact held, and not itself one of them. Cases: all words.
+model Words {
+  case [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15]
+}
+read acts = [0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
+read left0 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(left0, 1, acts, "infeasible")
+read left1 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(left1, 1, acts, "infeasible")
+read left2 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(left2, 1, acts, "infeasible")
+read left3 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+refute force(left3, 1, acts, "infeasible")
+read left4 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(left4, 1, acts, "infeasible")
+read left5 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(left5, 1, acts, "infeasible")

@@ -1,0 +1,14 @@
+# Step 26e: does the state show that a turn fired?
+# step 6. Repeat after composition: the runs nothing, a, aa, aaa from one item x other to a.
+model Runs {
+  case [r0, r1, r2, r3]
+}
+# comparisons of the result with the two frame items (x = 10, a = 01), and whether a turn fired
+read d1 = [0, 1, 0, 1]
+read d2 = [1, 1, 1, 1]
+read fired = [0, 1, 1, 1]
+refute covers([d1, d2], fired)
+refute force(d1, 0, fired, "free")
+# keep one bit: how many firings went with the direction, mod 2. Along one repeated turn it reads 0, 0, 1, 1 (../NoDirectionScan.py, check 3)
+read sg = [0, 0, 1, 1]
+prove covers([d1, d2, sg], fired)

@@ -1,0 +1,18 @@
+# Firing keeps charge, on one pair u, v. Cases: all 16 ordered pairs (a, x).
+model Pairs {
+  case [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15]
+}
+# charge of a, charge of x, their comparison, and the charge of a + x
+read qa = [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read qx = [0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1]
+read other_ax = [0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0]
+read qsum = [0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0]
+# the record: 4 = a is charged, 2 = x is charged, 1 = they are other
+read record = [0, 2, 2, 2, 4, 6, 7, 7, 4, 7, 6, 7, 4, 7, 7, 6]
+# both charged and other, so the pair fires: the new item is charged. Forced.
+prove force(record, 7, qsum, 1)
+# on one pair the comparison alone decides it: other means that both are something
+prove force(other_ax, 1, qsum, 1)
+# the charge of a sum is a function of the three
+refute covers([qa, qx, other_ax], qsum)
+refute covers([qa, qx], qsum)

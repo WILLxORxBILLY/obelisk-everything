@@ -1,0 +1,149 @@
+# Two witnesses. For each full set of facts and each question g whose answer is not held. Cases: all 16 words.
+# A held fact silent to g is in the new state; a held fact other to g is not. Both forced: the question decides what goes.
+model Words {
+  case [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15]
+}
+read record0 = [1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1]
+read new0 = [1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1]
+prove force(record0, 1, new0, 1)
+prove force(record0, 2, new0, 0)
+read record1 = [1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2]
+read new1 = [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0]
+prove force(record1, 1, new1, 1)
+prove force(record1, 2, new1, 0)
+read record2 = [1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1]
+read new2 = [1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1]
+prove force(record2, 1, new2, 1)
+prove force(record2, 2, new2, 0)
+read record3 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2]
+read new3 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0]
+prove force(record3, 1, new3, 1)
+prove force(record3, 2, new3, 0)
+read record4 = [1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2]
+read new4 = [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0]
+prove force(record4, 1, new4, 1)
+prove force(record4, 2, new4, 0)
+read record5 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2]
+read new5 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0]
+prove force(record5, 1, new5, 1)
+prove force(record5, 2, new5, 0)
+read record6 = [1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0]
+read new6 = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0]
+prove force(record6, 1, new6, 1)
+prove force(record6, 2, new6, 0)
+read record7 = [1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0]
+read new7 = [1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0]
+prove force(record7, 1, new7, 1)
+prove force(record7, 2, new7, 0)
+read record8 = [1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0]
+read new8 = [1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0]
+prove force(record8, 1, new8, 1)
+prove force(record8, 2, new8, 0)
+read record9 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 2, 0]
+read new9 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+prove force(record9, 1, new9, 1)
+prove force(record9, 2, new9, 0)
+read record10 = [1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0]
+read new10 = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0]
+prove force(record10, 1, new10, 1)
+prove force(record10, 2, new10, 0)
+read record11 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 2, 0]
+read new11 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+prove force(record11, 1, new11, 1)
+prove force(record11, 2, new11, 0)
+read record12 = [1, 0, 0, 0, 0, 0, 2, 0, 0, 2, 0, 0, 0, 0, 0, 1]
+read new12 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+prove force(record12, 1, new12, 1)
+prove force(record12, 2, new12, 0)
+read record13 = [1, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 0, 2]
+read new13 = [1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0]
+prove force(record13, 1, new13, 1)
+prove force(record13, 2, new13, 0)
+read record14 = [1, 0, 0, 0, 0, 0, 2, 0, 0, 2, 0, 0, 0, 0, 0, 1]
+read new14 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+prove force(record14, 1, new14, 1)
+prove force(record14, 2, new14, 0)
+read record15 = [1, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 2]
+read new15 = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0]
+prove force(record15, 1, new15, 1)
+prove force(record15, 2, new15, 0)
+read record16 = [1, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 2]
+read new16 = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0]
+prove force(record16, 1, new16, 1)
+prove force(record16, 2, new16, 0)
+read record17 = [1, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 0, 2]
+read new17 = [1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0]
+prove force(record17, 1, new17, 1)
+prove force(record17, 2, new17, 0)
+read record18 = [1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 2, 0, 0]
+read new18 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0]
+prove force(record18, 1, new18, 1)
+prove force(record18, 2, new18, 0)
+read record19 = [1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 1, 0, 0]
+read new19 = [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0]
+prove force(record19, 1, new19, 1)
+prove force(record19, 2, new19, 0)
+read record20 = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 2, 0, 0]
+read new20 = [1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1]
+prove force(record20, 1, new20, 1)
+prove force(record20, 2, new20, 0)
+read record21 = [1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 1, 0, 0]
+read new21 = [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0]
+prove force(record21, 1, new21, 1)
+prove force(record21, 2, new21, 0)
+read record22 = [1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 2, 0, 0]
+read new22 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0]
+prove force(record22, 1, new22, 1)
+prove force(record22, 2, new22, 0)
+read record23 = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 2, 0, 0]
+read new23 = [1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1]
+prove force(record23, 1, new23, 1)
+prove force(record23, 2, new23, 0)
+read record24 = [1, 0, 0, 0, 0, 0, 0, 2, 0, 2, 0, 0, 0, 0, 1, 0]
+read new24 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0]
+prove force(record24, 1, new24, 1)
+prove force(record24, 2, new24, 0)
+read record25 = [1, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 2, 0]
+read new25 = [1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1]
+prove force(record25, 1, new25, 1)
+prove force(record25, 2, new25, 0)
+read record26 = [1, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 2, 0]
+read new26 = [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0]
+prove force(record26, 1, new26, 1)
+prove force(record26, 2, new26, 0)
+read record27 = [1, 0, 0, 0, 0, 0, 0, 2, 0, 2, 0, 0, 0, 0, 1, 0]
+read new27 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0]
+prove force(record27, 1, new27, 1)
+prove force(record27, 2, new27, 0)
+read record28 = [1, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 2, 0]
+read new28 = [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0]
+prove force(record28, 1, new28, 1)
+prove force(record28, 2, new28, 0)
+read record29 = [1, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 2, 0]
+read new29 = [1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1]
+prove force(record29, 1, new29, 1)
+prove force(record29, 2, new29, 0)
+read record30 = [1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 2, 0, 0]
+read new30 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+prove force(record30, 1, new30, 1)
+prove force(record30, 2, new30, 0)
+read record31 = [1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 2, 0, 0, 1, 0, 0]
+read new31 = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0]
+prove force(record31, 1, new31, 1)
+prove force(record31, 2, new31, 0)
+read record32 = [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 2, 0, 0]
+read new32 = [1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0]
+prove force(record32, 1, new32, 1)
+prove force(record32, 2, new32, 0)
+read record33 = [1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 2, 0, 0, 1, 0, 0]
+read new33 = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0]
+prove force(record33, 1, new33, 1)
+prove force(record33, 2, new33, 0)
+read record34 = [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 2, 0, 0]
+read new34 = [1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0]
+prove force(record34, 1, new34, 1)
+prove force(record34, 2, new34, 0)
+read record35 = [1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 2, 0, 0]
+read new35 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+prove force(record35, 1, new35, 1)
+prove force(record35, 2, new35, 0)

@@ -1,0 +1,16 @@
+Step 302: the order rule needs no names; the shape of a past is enough, and less is not [skip ci]
+
+Continues step 294. The order of the start was a name: on two linked pairs it
+moves the shares inside a round, not at its end (StartOrderScan.py, all 120
+orders). It is not needed. If acts of one round are compared only by the shapes of
+their makers' pasts, then in any order inside a shape every share goes to even
+at every later moment, for two linked pairs and Origin's four rosters. So no
+order of the start has to be supplied. PastShapeScan.py finds the round from
+which EvenOnTheWay.lean (levels_rule) takes over, by exact boundaries between
+levels; the way of finding them is tried on a round made in full. By depth, or
+by the depths of both makers, one level comes to be nearly everything.
+73a_shape_without_names.obl: 18 judgments, each flip refused. Entries in
+CHAIN.md, STATUS.tsv, SHARED.md and the check lists; step 294's entries updated.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7geJjmzCKFq6dAdJNPABd

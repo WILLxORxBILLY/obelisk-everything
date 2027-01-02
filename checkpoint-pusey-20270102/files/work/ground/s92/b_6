@@ -1,0 +1,21 @@
+terms 3151
+((ts)c) = ((tc)s) : True
+((ts)c) = ((t(ts))(tc))   C'
+((t(ts))(tc)) = (((st)t)(tc))   parts:
+    (t(ts)) = ((st)t)   neg2
+(((st)t)(tc)) = ((st)(t(tc)))   A
+((st)(t(tc))) = (s(t(t(tc))))   A
+(s(t(t(tc)))) = (s(((ts)c)s))   parts:
+    (t(t(tc))) = (t((st)(s(tc))))   parts:
+        (t(tc)) = ((st)(s(tc)))   C'
+    (t((st)(s(tc)))) = (t((ts)((tc)s)))   parts:
+        ((st)(s(tc))) = (t(tc))   C'
+        (t(tc)) = ((ts)((tc)s))   C
+    (t((ts)((tc)s))) = ((t(ts))((tc)s))   A
+    ((t(ts))((tc)s)) = (((t(ts))(tc))s)   A
+    (((t(ts))(tc))s) = (((ts)c)s)   parts:
+        ((t(ts))(tc)) = ((ts)c)   C'
+(s(((ts)c)s)) = ((s((ts)c))s)   A
+((s((ts)c))s) = ((tc)s)   parts:
+    (s((ts)c)) = ((s(ts))c)   A
+    ((s(ts))c) = (tc)   like

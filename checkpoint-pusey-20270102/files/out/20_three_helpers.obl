@@ -1,0 +1,25 @@
+# Three helpers for two pairs (step 82). Cases: the 32 joint words of the question: letters 1-2 are the pairs, letters 3-5 the helpers.
+# Generators: helper s agrees with word s (three ties), and one X word for each pair. ZIZII, IZIZI, ZZIIZ, XIXIX, IXIXX
+model Question {
+  case [wIIIII, wIIZZZ, wIXIXX, wIXZYY, wIYIYX, wIYZXY, wIZIZI, wIZZIZ, wXIXIX, wXIYZY, wXXXXI, wXXYYZ, wXYXYI, wXYYXZ, wXZXZX, wXZYIY, wYIXZY, wYIYIX, wYXXYZ, wYXYXI, wYYXXZ, wYYYYI, wYZXIY, wYZYZX, wZIIZZ, wZIZII, wZXIYY, wZXZXX, wZYIXY, wZYZYX, wZZIIZ, wZZZZI]
+}
+read asked = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read other_to_0 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(asked, 1, other_to_0, 0)
+read other_to_1 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(asked, 1, other_to_1, 0)
+read other_to_2 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(asked, 1, other_to_2, 0)
+read other_to_3 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(asked, 1, other_to_3, 0)
+read other_to_4 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(asked, 1, other_to_4, 0)
+read only_pairs = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read only_helpers = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read nothing = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read nothing_or_joint_act_of_three = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+# the question says nothing about the pairs alone, so all of it is about pairs and helpers together
+prove force(only_pairs, 1, nothing, 1)
+# the only thing it says about the helpers alone is one joint act of all three (step 68)
+prove force(only_helpers, 1, nothing_or_joint_act_of_three, 1)
+prove force(only_helpers, 1, nothing, "free")

@@ -1,0 +1,17 @@
+# try
+model Two {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+read nil = [0]
+word y = word("XI")
+word p = word("ZI")
+word q = word("ZX")
+word r = word("YI")
+m1 = enact(y, p)
+m2 = enact(y, q)
+m3 = enact(m1, q)
+m4 = enact(m2, p)
+read r1 = [enact(enact(m3, m4), "sign")]
+prove force(nil, 0, r1, 1)
+m5 = enact(m1, m2)

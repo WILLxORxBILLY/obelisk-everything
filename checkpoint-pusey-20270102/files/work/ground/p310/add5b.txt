@@ -1,0 +1,25 @@
+/-! ## 5b. The same line, with any order inside a turn (added with step 310) -/
+def Gt (q : ℕ) (w : ℕ → ℕ) : ℕ → ℕ | 0 => q | n + 1 => Gt q w n + w n
+/-- **Turns.** Places 0 to q - 1 hold the start. Turn i fills the next w i places with all that thing i makes with the things before it, in any order -/
+structure Turns (N : X → Finset X) (t : X → X → X) (q : ℕ) (w : ℕ → ℕ) (lev : ℕ → X → ℝ) : Prop where
+  low : ∀ n x, 0 ≤ lev n x
+  first : size lev 0 = 1
+  single : ∀ n, size lev n ≤ 1
+  alone : ∀ i m, made N t (lev i) (lev i) m = 0
+  far_on : ∀ n, 1 ≤ n → n < Gt q w n
+  turn : ∀ i m, ∑ j ∈ range (w i), lev (Gt q w i + j) m = 2 * made N t (lev i) (upto lev i) m
+theorem turns_before (F : Frame N t h lam) {q : ℕ} {w : ℕ → ℕ} (L : Turns N t q w lev) (n : ℕ) (m : X) : upto lev (Gt q w n) m = upto lev q m + made N t (upto lev n) (upto lev n) m := by
+  induction n with
+  | zero => simp [Gt, made, upto]
+  | succ n ih =>
+    have e : upto lev (Gt q w (n + 1)) m = upto lev (Gt q w n) m + 2 * made N t (lev n) (upto lev n) m := by
+      show ∑ i ∈ range (Gt q w n + w n), lev i m = _
+      rw [Finset.sum_range_add, L.turn]; rfl
+    have u : upto lev (n + 1) = fun x => upto lev n x + lev n x := by funext x; exact Finset.sum_range_succ _ _
+    rw [e, ih, u, made_add, made_comm F (fun x => upto lev n x + lev n x) (upto lev n), made_comm F (fun x => upto lev n x + lev n x) (lev n), made_add, made_add, made_comm F (upto lev n) (lev n), L.alone]; ring
+/-- **Any order inside a turn is an order rule** -/
+theorem turns_rule (F : Frame N t h lam) {q : ℕ} (two : 1 ≤ q) {w : ℕ → ℕ} (L : Turns N t q w lev) : Rule N t (Gt q w) q (upto lev q) lev := by
+  have b1 : ∀ n, big lev n = 1 := fun n => le_antisymm (big_le fun i _ => L.single i) (L.first ▸ size_le_big (Nat.zero_le n))
+  refine ⟨L.low, upto_nonneg L.low q, L.first.ge, L.far_on, turns_before F L, fun i n _ _ => by rw [b1, b1]; norm_num, fun i hi => ?_, two⟩
+  rw [b1, one_mul]; exact Finset.sum_le_sum fun x _ => upto_mono L.low hi x
+

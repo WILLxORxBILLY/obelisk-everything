@@ -1,0 +1,182 @@
+diff --git a/framework-20261223/STATUS.tsv b/framework-20261223/STATUS.tsv
+index 6ca57c1d..64f062e7 100644
+--- a/framework-20261223/STATUS.tsv
++++ b/framework-20261223/STATUS.tsv
+@@ -141,3 +141,4 @@ turok-digits	Stage 2 needs entries up to +-2 and stage 3 up to +-3 (cut at +-2:
+ ellis-endless	Turning by both halves of each even loop adds that loop at each corner, on every net; on the unrolled honeycomb and the unrolled tetrahedron (three directions) the halves of the shortest loops are charged and firing makes them; passing whole lists never closes there	checks/EllisLoopHalves.lean, EllisSlide.lean (Mathlib), EllisUnrolled.lean (core); checks/ellis/obl/eighth/ (Ellis session)	Lean rechecked; obelisk-lang run 15 judgments	unrolled net, least net and shortest loops supplied; the tetrahedron choice and the no-passes proof by hand; endless results checked on one place of each kind
+ step-87	In the bare register a net unrolls only by twos (edges silent, so order forgotten; T^2 = I, so counts by twos): the honeycomb's small net gives the cube, the tetrahedron a closed net of 32 places with six-edge shortest loops whose halves are charged; endless nets need a supplied direction and turns that do not undo	checks/RouteByTwos.lean (Mathlib); checks/TwoCover.lean (core)	Lean, checked here	reading 'where a route ends' as what it does to profiles is mine; the slide condition by hand
+ step-85	Whether performing a pair again makes a new item is one supplied bit, F11's hash-consing (line 31; default identity by name); with it each ordered pair counts once; meanings present, trace, signed amounts and the one-pair flip do not depend on it, plain counts and shares do	checks/Once.lean (the hash-consing reading only); checks/pending/remember/Twice.lean	Lean, checked here	corrected Dec 28 after the Pusey and Lincoln reviews; Billy's call
++once-or-again	Is a repeated firing the same item? F11 (line 31) leaves it to the spec: by name, unless hash-consing is chosen. Both readings hold the same constructions and the same trace after any acts; only the count differs (12 or 14 items after two rounds); the lead of x + y flips every round under both	checks/OnceOrAgain.lean; checks/obl/25_same_firing_twice.obl	Lean core; obelisk-lang run 3 judgments	so 'each ordered pair once' is one supplied bit; that the count formula fits the rounds is checked for three rounds; .obl on the stand-in core
+diff --git a/framework-20261223/checks/OnceOrAgain.lean b/framework-20261223/checks/OnceOrAgain.lean
+new file mode 100644
+index 00000000..0da8d8ad
+--- /dev/null
++++ b/framework-20261223/checks/OnceOrAgain.lean
+@@ -0,0 +1,94 @@
++/-! # The same pair performed twice: one item or two? Lean 4.15.0, core only.
++Agent-written, Dec 28, 2026. An attack on CHAIN step 85, asked for by the session that wrote it.
++F11, line 31: "Canonical identity of shared nodes is by name, not by structural equality, unless the spec chooses hash-consing". So whether a
++second [u, v] is the same item is one bit. Below, `once = true` means same construction, same item. `once = false` means each performance has its
++own name. Every theorem says what does, or does not, depend on that bit. -/
++namespace OnceOrAgain
++inductive Item where
++  | start (i : Nat) : Item
++  | made (u v : Item) : Item
++deriving DecidableEq
++structure State where
++  record : List Item
++  trace : List (Item × Item)
++/-- one act on the ordered pair p. The trace gets an entry either way (F20). -/
++def act (once : Bool) (s : State) (p : Item × Item) : State :=
++  ⟨if once && decide (Item.made p.1 p.2 ∈ s.record) then s.record else s.record ++ [Item.made p.1 p.2], s.trace ++ [p]⟩
++def run (once : Bool) (s : State) (l : List (Item × Item)) : State := l.foldl (act once) s
++theorem act_mem (once : Bool) (s : State) (p : Item × Item) (i : Item) :
++    i ∈ (act once s p).record ↔ i ∈ s.record ∨ i = Item.made p.1 p.2 := by
++  unfold act
++  by_cases h : (once && decide (Item.made p.1 p.2 ∈ s.record)) = true
++  · simp only [h, if_true]
++    have k : Item.made p.1 p.2 ∈ s.record := by simp at h; exact h.2
++    exact ⟨Or.inl, fun o => o.elim id fun e => e ▸ k⟩
++  · simp only [h]; simp
++/-- **1. The two readings hold the same constructions and the same trace, after any acts at all.** So no question about which constructions, or
++which meanings, are present can tell them apart. Only how many times one is there can. -/
++theorem same_constructions (l : List (Item × Item)) : ∀ s t : State, (∀ i, i ∈ s.record ↔ i ∈ t.record) → s.trace = t.trace →
++    (∀ i, i ∈ (run true s l).record ↔ i ∈ (run false t l).record) ∧ (run true s l).trace = (run false t l).trace := by
++  induction l with
++  | nil => intro s t h k; exact ⟨h, k⟩
++  | cons p l ih =>
++    intro s t h k
++    refine ih (act true s p) (act false t p) (fun i => ?_) (by simp [act, k])
++    rw [act_mem, act_mem, h i]
++/-- **2. The bit is what decides a repeat:** one item, or one more -/
++theorem the_bit (s : State) (u v : Item) (h : Item.made u v ∈ s.record) :
++    (act true s (u, v)).record.length = s.record.length ∧ (act false s (u, v)).record.length = s.record.length + 1 := by
++  simp [act, h]
++
++/-! ## One pair, from one x and one y, every positive ordered pair in every round -/
++def mean : Item → Nat
++  | .start 0 => 1
++  | .start _ => 2
++  | .made u v => Nat.xor (mean u) (mean v)
++def B (a b : Nat) : Bool := a != b && a != 0 && b != 0
++def pairs (R : List Item) : List (Item × Item) := R.flatMap fun u => (R.filter fun v => B (mean u) (mean v)).map fun v => (u, v)
++def round (once : Bool) (s : State) : State := run once s (pairs s.record)
++def begin : State := ⟨[.start 0, .start 1], []⟩
++def count (s : State) (m : Nat) : Nat := (s.record.filter fun d => mean d == m).length
++def counts (s : State) : Nat × Nat × Nat := (count s 1, count s 2, count s 3)
++/-- **3. Two rounds:** the same 12 acts, two of them repeats. With the two start items that is 12 items under one reading and 14 under the other. -/
++theorem two_rounds : counts (round true (round true begin)) = (5, 5, 2) ∧ counts (round false (round false begin)) = (5, 5, 4) ∧
++    (round true (round true begin)).trace.length = 12 ∧ (round false (round false begin)).trace.length = 12 := by decide
++/-- the counts when each performance is its own item: a of x, the same of y, c of x + y. (That the rounds above give these counts is checked for
++three rounds, by the `#eval` at the end, not proved for all.) -/
++def next (w : Nat × Nat) : Nat × Nat := (w.1 + 2 * (w.1 * w.2), w.2 + 2 * (w.1 * w.1))
++def after : Nat → Nat × Nat
++  | 0 => (1, 0)
++  | n + 1 => next (after n)
++/-- **4. The lead of x + y still flips in every round.** So step 58's "never settles" does not need the bit. Its numbers do. -/
++theorem still_flips (a c : Nat) (h : 1 ≤ a) :
++    (c < a → (next (a, c)).1 < (next (a, c)).2) ∧ (a < c → (next (a, c)).2 < (next (a, c)).1) := by
++  constructor
++  · intro k
++    obtain ⟨d, rfl⟩ : ∃ d, a = c + d + 1 := ⟨a - c - 1, by omega⟩
++    show c + d + 1 + 2 * ((c + d + 1) * c) < c + 2 * ((c + d + 1) * (c + d + 1))
++    have e : (c + d + 1) * (c + d + 1) = (c + d + 1) * c + (c + d + 1) * (d + 1) := by rw [← Nat.mul_add]; rfl
++    have g : d + 1 ≤ (c + d + 1) * (d + 1) := Nat.le_mul_of_pos_left _ h
++    omega
++  · intro k
++    obtain ⟨d, rfl⟩ : ∃ d, c = a + d + 1 := ⟨c - a - 1, by omega⟩
++    show a + d + 1 + 2 * (a * a) < a + 2 * (a * (a + d + 1))
++    have e : a * (a + d + 1) = a * a + a * (d + 1) := by rw [← Nat.mul_add]; rfl
++    have g : d + 1 ≤ a * (d + 1) := Nat.le_mul_of_pos_left _ h
++    omega
++theorem never_level : ∀ n, 1 ≤ (after n).1 ∧ ((after n).2 < (after n).1 ∧ (after (n + 1)).1 < (after (n + 1)).2 ∨
++    (after n).1 < (after n).2 ∧ (after (n + 1)).2 < (after (n + 1)).1) := by
++  intro n
++  induction n with
++  | zero => decide
++  | succ n ih =>
++    have p : 1 ≤ (after (n + 1)).1 := Nat.le_trans ih.1 (Nat.le_add_right _ _)
++    refine ⟨p, ?_⟩
++    rcases ih.2 with ⟨_, h⟩ | ⟨_, h⟩
++    · exact Or.inr ⟨h, (still_flips _ _ p).2 h⟩
++    · exact Or.inl ⟨h, (still_flips _ _ p).1 h⟩
++#eval ([0, 1, 2, 3].map fun n => (counts (n.repeat (round false) begin), after n))
++end OnceOrAgain
++#print axioms OnceOrAgain.same_constructions
++#print axioms OnceOrAgain.the_bit
++#print axioms OnceOrAgain.two_rounds
++#print axioms OnceOrAgain.still_flips
++#print axioms OnceOrAgain.never_level
+diff --git a/framework-20261223/checks/OnceOrAgain.log b/framework-20261223/checks/OnceOrAgain.log
+new file mode 100644
+index 00000000..b0a86e8c
+--- /dev/null
++++ b/framework-20261223/checks/OnceOrAgain.log
+@@ -0,0 +1,6 @@
++[((1, 1, 0), 1, 0), ((1, 1, 2), 1, 2), ((5, 5, 4), 5, 4), ((45, 45, 54), 45, 54)]
++'OnceOrAgain.same_constructions' depends on axioms: [propext]
++'OnceOrAgain.the_bit' depends on axioms: [propext]
++'OnceOrAgain.two_rounds' depends on axioms: [propext]
++'OnceOrAgain.still_flips' depends on axioms: [propext, Quot.sound]
++'OnceOrAgain.never_level' depends on axioms: [propext, Quot.sound]
+diff --git a/framework-20261223/checks/obl/25_same_firing_twice.obl b/framework-20261223/checks/obl/25_same_firing_twice.obl
+new file mode 100644
+index 00000000..483c5064
+--- /dev/null
++++ b/framework-20261223/checks/obl/25_same_firing_twice.obl
+@@ -0,0 +1,23 @@
++# The same firing under two names. The language takes both: a list with p and q in it has four entries, not three (see "size" in the output).
++# F11: "Canonical identity of shared nodes is by name, not by structural equality, unless the spec chooses hash-consing".
++model Pair {
++  port [a, b]
++  compare = [[0, 1], [1, 0]]
++}
++p = produce(a, b)
++q = produce(a, b)
++case one = [a, b, p]
++case two = [a, b, p, q]
++# no comparison tells p from q
++case all = [a, b, p]
++d = other(p, q)
++n = other(a, a)
++read rd = compare(d, all)
++read zero = compare(n, all)
++prove force(zero, 0, rd, 0)
++# and a repeat adds no new answer to a comparison: b is other to p and to q alike
++both = other(b, d)
++read rb = compare(b, all)
++read rboth = compare(both, all)
++prove force(rb, 0, rboth, 0)
++prove force(rb, 1, rboth, 1)
+diff --git a/framework-20261223/checks/obl/README.md b/framework-20261223/checks/obl/README.md
+index 97c883c0..90cea22e 100644
+--- a/framework-20261223/checks/obl/README.md
++++ b/framework-20261223/checks/obl/README.md
+@@ -29,6 +29,7 @@ Agent-written, 2026-12-23. Each file states one claim from FRAMEWORK.md as `.obl
+ | `22_crossing_is_the_other_pairs.obl` | Maldacena session (added Dec 26): the two orders of aa on cells 1, 2 and bb on cells 1, 3 differ by a sign exactly when a and b are other. Uses the older words `word` and `enact` | 2 |
+ | `23_refusing_comes_after_performing.obl` | Step 79 (added Dec 26): on one pair, the law that refuses a pair because u + v is already present can know that only when the comparison of u and v has been performed and was positive | 7 |
+ | `24a_the_run_that_stops.obl`, `24b_the_run_that_goes_on.obl`, `24c_the_first_step_shows.obl` | Steps 79 and 81 (added Dec 26): the same 80 judgments, with the same verdicts, in a run that stopped at four items and in one with twelve. Before the first step one judgment differs | 161 |
++| `25_same_firing_twice.obl` | Step 85 (added Dec 28): the language takes the same firing under two names, and a list with both has four entries, not three. No comparison tells the two apart. 3 judgments; a planted false one is rejected. |
+ 
+ ## What I could not write in .obl, and why
+ 
+diff --git a/framework-20261223/checks/obl/receipts/25_same_firing_twice.json b/framework-20261223/checks/obl/receipts/25_same_firing_twice.json
+new file mode 100644
+index 00000000..b5d6bb0c
+--- /dev/null
++++ b/framework-20261223/checks/obl/receipts/25_same_firing_twice.json
+@@ -0,0 +1 @@
++{"kind":"obelisk-lang","request":{"model":"Pair","source_sha256":"c2ba971e15f2d621c8a10272b91bf4665cec68a3ff9942a4d651146de7f64274"},"result":{"all_satisfied":true,"derived_hyperedges":{},"judgments":[{"evidence":{"least_witness":0,"status":"forced","value":false},"goal":"force(fibre=0, domain=3)","head":"force","index":0,"mode":"prove","satisfied":true,"verdict":"proved"},{"evidence":{"least_witness":1,"status":"forced","value":false},"goal":"force(fibre=0, domain=3)","head":"force","index":1,"mode":"prove","satisfied":true,"verdict":"proved"},{"evidence":{"least_witness":0,"status":"forced","value":true},"goal":"force(fibre=1, domain=3)","head":"force","index":2,"mode":"prove","satisfied":true,"verdict":"proved"}],"model":"Pair","occurrences":{"by_symbol":{"a":7,"all":4,"b":7,"both":1,"d":2,"n":1,"p":4,"q":2,"rb":2,"rboth":2,"rd":1,"zero":1},"total_leaf_occurrences":34},"space":{"generated_profiles":4,"ports":2,"rank":2},"values":{"all":{"kind":"case_domain","size":3},"both":{"answers":[1,0],"coord":1,"item_representatives":["b"],"kind":"profile"},"d":{"answers":[0,0],"coord":0,"item_representatives":[],"kind":"profile"},"n":{"answers":[0,0],"coord":0,"item_representatives":[],"kind":"profile"},"one":{"kind":"case_domain","size":3},"p":{"answers":[1,1],"coord":3,"item_representatives":[],"kind":"profile"},"q":{"answers":[1,1],"coord":3,"item_representatives":[],"kind":"profile"},"rb":[1,0,1],"rboth":[1,0,1],"rd":[0,0,0],"two":{"kind":"case_domain","size":4},"zero":[0,0,0]}}}
+diff --git a/framework-20261223/tools/run_all.sh b/framework-20261223/tools/run_all.sh
+index 4c450654..c9937581 100755
+--- a/framework-20261223/tools/run_all.sh
++++ b/framework-20261223/tools/run_all.sh
+@@ -14,7 +14,7 @@ report() { if [ "$2" = 0 ]; then echo "PASS  $1"; else echo "FAIL  $1 ($3)"; fai
+ 
+ # 1. Lean 4.15.0 core files (finite checks and core proofs)
+ for f in Chain Cone Gamma Wiring Cycle Geometry Reduce Dynamics Physics LangId CommGauge GenProbTime \
+-         Firing Candidates Fpolicy Core Extension DynamicsKernel GenProbTimeKernel ReduceKernel WiringCert CostCert SensorCert SignSquare Lincoln Five StartFixesPairs ConstantAfterStep StartFixesWeights Pairs Ledger Threes Sums Particle WitnessIsRecord Copies Net BareCore SmallCodes Cuts CellsCount MenuWords PoolCode Joint Keeper69 Drift73 Moves FourCells Levels Growth Together LawReads LawFork EllisForced TraceReading BothLaws LookIsFire Break81 NoQueryTells EllisJoin EllisCube EllisOwnI EllisCubeLaw EllisCubeSwitch EllisCubeStarts EllisUnrolled FiringAdds KeepOrReplace Once TwoCover SignBit TwiceTurn OrderIsTheSign WhatFiringMakes Disclosures UnchangedReading SeveralPlanes TwoPlaneProfiles LeftOverPlane OneTurnOneMember BringingOneIn NoRulePicksIt EveryChargedIsMade FullSilentSets SameFrame AnyPattern Ports; do
++         Firing Candidates Fpolicy Core Extension DynamicsKernel GenProbTimeKernel ReduceKernel WiringCert CostCert SensorCert SignSquare Lincoln Five StartFixesPairs ConstantAfterStep StartFixesWeights Pairs Ledger Threes Sums Particle WitnessIsRecord Copies Net BareCore SmallCodes Cuts CellsCount MenuWords PoolCode Joint Keeper69 Drift73 Moves FourCells Levels Growth Together LawReads LawFork EllisForced TraceReading BothLaws LookIsFire Break81 NoQueryTells EllisJoin EllisCube EllisOwnI EllisCubeLaw EllisCubeSwitch EllisCubeStarts EllisUnrolled FiringAdds KeepOrReplace OnceOrAgain Once TwoCover SignBit TwiceTurn OrderIsTheSign WhatFiringMakes Disclosures UnchangedReading SeveralPlanes TwoPlaneProfiles LeftOverPlane OneTurnOneMember BringingOneIn NoRulePicksIt EveryChargedIsMade FullSilentSets SameFrame AnyPattern Ports; do
+   out=$(cd "$FW/checks" && timeout 1200 lean "$f.lean" 2>&1); rc=$?
+   echo "$out" | grep -q "error" && rc=1
+   report "checks/$f.lean" $rc "see output"

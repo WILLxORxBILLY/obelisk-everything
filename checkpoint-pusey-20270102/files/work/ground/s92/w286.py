@@ -1,0 +1,36 @@
+import re
+def r(s,a,b):
+    assert s.count(a)==1,(s.count(a),a[:110]); return s.replace(a,b)
+c=open('CHAIN.md',encoding='utf8').read()
+c=r(c,"[by hand for all m; all 1,099 rosters of one to five residents] So a minus can come","[by hand for all m; all 1,099 rosters of one to five residents; now in Lean for every m, and that fewer hits never do it: step 286] So a minus can come")
+new='''- **286. It takes as many hits as the shortest odd ring, for every size. And in the nine-role bank the sign that the order leaves is only a name, until the target hits an axis that is done with.** Billy, Jan 1: "Continue your step 282", and to ask whether the nine-role 8-hit pair can "be compared to a same-source reverse-maker reference using your internal construction, with one legal additional act and minimum literal read, while genuinely restoring all required memory". The whole text is `nine-roles/README.md`. The length law and the nine-role gate are the joint frontier lane's (`87e2079c0`, `8dfdc649b`).
+  - *Forced: the length law* (`ring_needed`, `length_law`, `loop_needed`). If the same hits can happen in two orders, each a hit both times, and leave opposite signs, then at least g different residents act, g the shortest odd ring. If each hits an even number of times and the sign is not that of the same hits undone in pairs, there are at least 2 g hits. A ring reaches both (`ring_gives`, `twice_round`). Its start is every second resident added up, so it is always there (`start_is_there`); no grades need be independent. [Lean: `nine-roles/OddRing.lean`; 211,310 rosters tried] The Lincoln session's law for two acts is the case of two residents (`two_never`).
+  - *Forced: most signs are names* (`names`, `signs_that_are_names`). Turn the sign of each held thing that some t is other to: no program tells, by comparing, by "same or opposite", or by multiplying held things, now or after any hits. What is real is one sign for each set of held things that adds up to nothing, as many as there are places more than the rank. The nine-role bank has one: that of the five axes together. [Lean: `nine-roles/NineRoles.lean`]
+  - *So for the nine roles.* No two places ever mean the same, and no thing ever stands beside both its makers (`no_two_alike`, `never_with_both_makers`). Step 282's reference can not be made there. As the gate stands the two routes end in one bank up to names. With one more hit, the target on the refused axis after the fifth, one reading of three things tells them apart. Only that, or the same on the fourth axis, does it. [all 270 banks; `.obl`: `nine-roles/obl/Nine.obl`, 107 judgments] The order of the first four hits stays lost.
+  - *Bringing back.* Four more hits bring all meanings and the real sign back. No list of hits does it for both answers (`no_common_way_back`). So the answer must be used, and it stays outside.
+  - *A tenth place* with one maker of the target makes step 282 work: one more hit, "same or opposite" of two, the whole sign.
+  - *Supplied:* the order of makers kept, the extra hit done, the reading, the bank's own sign (how the seed was let in), a place for the answer.
+  - *What it is not.* It makes no act happen, and it does not say that a device reads a sign.
+  - *Result.* A sign is a fact only where held things add up to nothing. Else it is a name. [Mine: the proof on residents, the names, the extra hit, the way back. The Lean, the runs and the `.obl` are checked here]
+
+'''
+k=c.index('**How this fits steps 46'); assert c[k-2:k]=='\n\n'; c=c[:k]+new+c[k:]; open('CHAIN.md','w',encoding='utf8').write(c)
+t=open('STATUS.tsv',encoding='utf8').read().split('\n')
+row="step-286\tThe same hits in two orders, each act a hit, with opposite signs need at least as many different residents as the shortest odd ring, and twice as many hits if all comes back; a ring reaches both from a start that is always there; signs of held things are names but for one real sign for each set that adds up to nothing; in the nine-role bank no two places ever mean the same and no thing stands beside both its makers; its two 8-hit routes are one bank up to names, and with one more hit of the target on the refused or the fourth axis one reading of three things tells them apart; no list of hits restores both\tnine-roles/OddRing.lean (ring_needed, length_law, two_never, loop_needed, ring_gives, twice_round, start_is_there); nine-roles/NineRoles.lean (names, signs_that_are_names, no_two_alike, never_with_both_makers, one_more_act, no_common_way_back); nine-roles/nine.py; nine-roles/length.c; nine-roles/obl/Nine.obl; nine-roles/replay.sh\tLean, Mathlib, all sizes; 211,310 rosters with dependent grades; all 270 installed banks; 107 .obl judgments, each flip refused\tthat one real sign belongs to each independent set is counted by rank on paper; the extra hit, the reading of three, the bank's own sign and a place for the answer are supplied; the order of the first four hits can not be told in nine places"
+i=[i for i,x in enumerate(t) if x.startswith('step-282\t')]; assert len(i)==1 and row.count('\t')==4; t.insert(i[0]+1,row); open('STATUS.tsv','w',encoding='utf8').write('\n'.join(t))
+s=open('SHARED.md',encoding='utf8').read().rstrip('\n')
+open('SHARED.md','w',encoding='utf8').write(s+'''
+
+## Nine roles and the length law (Jan 1, Pusey session)
+
+Continues step 282 on the joint frontier lane's `87e2079c0` and `8dfdc649b`. Full text: `nine-roles/README.md`; page `nine-roles/ATLAS.html`; map `nine-roles/PLATE-3-map.svg`; replay `nine-roles/replay.sh`.
+- **The length law is right and wider than stated.** Opposite signs need g different residents, all back needs 2 g hits, g the shortest odd ring. Proved for every size (`OddRing.lean`). Independent grades are not needed, and the start is always there. So step 282's "twice the ring" on 1,099 rosters holds for all.
+- **One frame for the two-act law.** The Lincoln session's "two orders, no minus" is the case of two residents (`two_never`), its correction to three acts the case g = 3.
+- **Names and real signs.** A bank has one real sign for each independent set of held things that adds up to nothing. All others are names: nothing inside tells them (`names`). The nine-role bank has one.
+- **The nine-role gate as it stands:** nothing inside tells its two routes apart, ever. With one more hit (target on the refused axis, after the fifth hit) one reading of three things does. Two things never can in nine places (`no_two_alike`). The first four hits stay untold.
+- **Restoring** takes four more hits and must use the answer (`no_common_way_back`). So "all memory restored" and "the answer kept nowhere" exclude each other.
+- **A tenth place** holding a maker of the target gives step 282's reference, two things, and the whole sign.
+- **Still supplied:** the act, the reading, the sign with which the seed is let in, a place for the answer.
+''')
+s=open('tools/run_all.sh',encoding='utf8').read(); a='report "primitive-closure/replay.sh (step 282'; i=s.index(a); j=s.index('\n',i)+1
+s=s[:j]+'out=$(bash "$FW/nine-roles/replay.sh" 2>&1); rc=$?\nreport "nine-roles/replay.sh (step 286: the length law, names and real signs, the 270 nine-role banks, .obl and Lean if set)" $rc "$(echo "$out" | grep -c \'^ok\') ok lines"\n'+s[j:]; open('tools/run_all.sh','w',encoding='utf8').write(s)

@@ -1,0 +1,12 @@
+Step 108: with the turn carrying firing to firing, only the sign is left
+
+TurnCarriesFiring.lean (core): a rule that singles out nothing can read one bit
+that is not the order when a member is silent and uncharged (smallest case:
+three start items each other to the other two). If the turn carries firing to
+firing, [[u, a], [v, a]] answered as [u, v], the sign still stands. Then no
+extra bit is left in every frame: proof on paper (NoExtraBit-proof.md), its
+facts tested (NoExtraBit.py), the result counted in 37 types of frame
+(WhatElseIsRead.py). .obl 42a, 42b: 16 judgments.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01K7geJjmzCKFq6dAdJNPABd

@@ -1,0 +1,40 @@
+def r(s,a,b):
+    assert s.count(a)==1,(s.count(a),a[:110]); return s.replace(a,b)
+c=open('CHAIN.md',encoding='utf8').read()
+new='''- **470. What of the order of acting is a fact? One number for each ring, and nothing else. And "once in each beat" need not be said: it is enough that two things that are other take turns.** Step 466 leaves two things: starts with rounds, and why each thing acts once in each beat.
+  - *Admissible.* As in step 466: an order of the start things, and two orders are the same motion if one comes from the other by letting silent neighbours in the line change places and by letting the first act last.
+  - *Forced: around a ring there is a number that no such change touches* (`ring_keeps`). Go round a closed way, from one thing to one that is other to it, and so on. Count 1 for each step to one that acts later and -1 for each step to one that acts earlier. When the first acts last, one step turns from 1 to -1 and the one before it from -1 to 1. So the sum stays. [Lean, every start, every closed way]
+  - *And nothing else is a fact.* Two orders with the same number for each ring are the same motion. [Counted: all 30 linked starts of 2 to 5 things and all their orders, `checks/RingOrderScan.py`; for all sizes this is known: [Pretzel, Order 3, 135, 1986](https://doi.org/10.1007/BF00390104)] So without a ring nothing is left, and that is step 466.
+  - *It can be seen from inside.* A ring of n things has n - 1 orders in this sense, with the numbers -(n - 2), and on by twos, to n - 2. In a ring of five all is back after 12 beats if the number is 1, and after 8 if it is 3. The number and its opposite are mirrors: the one is the other with the order read from the end. They come back alike. [`checks/RingOrderScan.py`; `.obl`: `checks/obl/s470_ring_of_four.obl`, a ring of four, where the one order is back after two beats and the other is not, 10 judgments, each flipped is refused]
+  - *Once in each beat: where does it come from?* Let there be no beats at all, and one rule for two things and no more: two that are other take turns. Between two acts of the one the other acts once. Then two things that are d steps apart have at any time acted equally often, up to d (`near_in_step`). [Lean] So no thing runs ahead. And the motion is that of the beats: 200 runs by lot, in starts with and without a ring, each until all had acted 12 times, and each was the motion of 12 beats. [`checks/RingOrderScan.py`]
+  - *So no clock for all is needed.* Each thing looks at the ones it is other to, and at nothing else. Who begins on each link is the order of step 466, and of that only the numbers of the rings are facts.
+  - *Why take turns?* Let u act twice, and nothing that is other to u in between. That is (1 + u)(1 + u) = 2 u, and u turns the sign of what is other to it and does no more (`twice_is_names`). So it is a change of names, and nothing has happened. [Lean] For two things alone that forces the turns. Where u is other to several, and only some of them have acted in between, it does not. There "take turns" is put in.
+  - *A reading.* Before and after is a name in a start without rings. Only around a ring is something of it a fact: how many steps go forward, less those that go back. [Mine] It has the shape of step 236 (the Maldacena session), where the sign around a cycle of contacts needs one bit more and without a cycle none. That the two are one is not shown.
+  - *What is put in now, in the place of "once in each beat":* two that are other take turns. And that they act one after the other, each left alone or done, as in step 466.
+  - *What it does not say.* Which number a ring of a world has: that is a fact of the start. By step 116 acts turn a start with rings into one without, for the same made things. Then the same world has beats of both kinds, and they are different motions. So which start things are the ones that act is not a name. [Known: the theorem on orders and rings; and for reflections, that orders with other numbers are never one motion, and that a ring of n has n - 1 of them ([H. Eriksson and K. Eriksson, 2009](https://arxiv.org/abs/1302.2842)). Mine: that it is so for the acts of the register, the turns in the place of beats, and the reading]
+
+'''
+k=c.index('**How this fits steps 46'); assert c[k-2:k]=='\n\n'; c=c[:k]+new+c[k:]
+c=r(c,"What a start with rounds does: there the order is more than a name, up to three motions in the small rings tried.","What a start with rounds does: there the order is more than a name, up to three motions in the small rings tried. (Step 470: one number for each ring, and no beats are needed.)")
+x="  - *So the rule of sums is not put in any more as a rule of its own.*"; assert c.count(x)==1
+c=c.replace(x,"  - *Sharpened by step 292* (the Maldacena session, Jan 2). The answer above is for lists as they are made. If a way and an opposite way of its kind are taken out together first, \"sure is sure\" fixes nothing, for then all rules pass. What fixes the rule in one stroke, and without a word on how often, is that the reading does not care whether such a pair of ways has been taken out: that is so for every list just when m = -p and n = 0 (`NetBlind.blind_iff`). So the better reason is: a way with its opposite reads as nothing.\n"+x)
+open('CHAIN.md','w',encoding='utf8').write(c)
+t=open('STATUS.tsv',encoding='utf8').read().split('\n')
+row="step-470\tThe steps forward less the steps back around a ring are the same for all orders of acting that are one motion, and in all small starts nothing else of the order is a fact; if two that are other take turns, all act equally often up to their distance, and the motion is that of beats\tchecks/RingOrder.lean (ring_keeps, twice_is_names, near_in_step); checks/RingOrderScan.py; checks/obl/s470_ring_of_four.obl\tLean, Mathlib, every start and every closed way; all orders of all 30 linked starts of 2 to 5 things and of rings up to 7; 200 runs without beats; .obl, 10 judgments, each flipped is refused\tthat two that are other take turns, one after the other, each left alone or done; that the numbers of the rings are all there is, for all sizes, is a known theorem (Pretzel 1986); that runs with turns are the motion of beats is counted"
+i=[i for i,x in enumerate(t) if x.startswith('step-466\t')]; assert len(i)==1 and row.count('\t')==4; t.insert(i[0]+1,row); open('STATUS.tsv','w',encoding='utf8').write('\n'.join(t))
+s=open('SHARED.md',encoding='utf8').read().rstrip('\n')
+s=r(s,"- **Open:** why once each. And starts with rounds, where the order is more than a name.","- **Why once each, and starts with rounds:** step 470.")
+open('SHARED.md','w',encoding='utf8').write(s+'''
+
+## One fact for each ring (Jan 2, Pusey session, step 470)
+
+For hard problem 1, and for "Force the time".
+- **Of the order of acting only one number for each ring is a fact:** steps forward less steps back (`checks/RingOrder.lean`). Without a ring before and after is a name.
+- **No beats and no clock for all:** it is enough that two that are other take turns. 200 runs gave the motion of the beats (`checks/RingOrderScan.py`).
+- **Acting twice in a row is a change of names** (`twice_is_names`). For two things alone that forces the turns.
+- **Same shape as step 236:** one bit more around a cycle, none without. That they are one is not shown.
+- **Open:** why take turns where a thing is other to several. And which start things are the ones that act.
+''')
+p='checks/obl/README.md'; s=open(p,encoding='utf8').read(); i=s.index('| `s466_who_acts_first.obl` |'); j=s.index('\n',i)
+s=s[:j+1]+"| `s470_ring_of_four.obl` | Step 470 (added Jan 2): a ring of four things and two orders of acting with different numbers around the ring. One is back after two beats, the other after three and not after two. 10 judgments; each one flipped is refused. |\n"+s[j+1:]; open(p,'w',encoding='utf8').write(s)
+p='tools/run_all.sh'; s=open(p,encoding='utf8').read(); s=r(s,'SureIsSure OneMotion ','SureIsSure OneMotion RingOrder '); s=r(s,'SureIsSureScan OneMotionScan','SureIsSureScan OneMotionScan RingOrderScan'); open(p,'w',encoding='utf8').write(s)
