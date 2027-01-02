@@ -1,0 +1,51 @@
+model Order {
+port [p1,p2,p4,p8,p16,p32,p64,p128]
+compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+p3 = produce(p1,p2)
+p10 = produce(p2,p8)
+p34 = produce(p2,p32)
+p68 = produce(p4,p64)
+p136 = produce(p8,p128)
+p48 = produce(p16,p32)
+p80 = produce(p16,p64)
+p160 = produce(p32,p128)
+p192 = produce(p64,p128)
+p140 = produce(p4,p136)
+p78 = produce(p10,p68)
+p176 = produce(p16,p160)
+p208 = produce(p16,p192)
+p224 = produce(p32,p192)
+p114 = produce(p34,p80)
+p116 = produce(p48,p68)
+p122 = produce(p8,p114)
+p124 = produce(p8,p116)
+p134 = produce(p10,p140)
+p110 = produce(p32,p78)
+p146 = produce(p34,p176)
+p148 = produce(p68,p208)
+p104 = produce(p136,p224)
+case ltap = [turn(p4,turn(p8,p2)),turn(p4,turn(p8,p2)),turn(p4,turn(p8,p2)),turn(p4,turn(p8,p2)),turn(p4,turn(p8,p3)),turn(p4,turn(p8,p3)),turn(p4,turn(p8,p3)),turn(p4,turn(p8,p3)),turn(p4,turn(p8,p3)),turn(p4,turn(p8,p3)),turn(p4,turn(p8,p3)),turn(p4,turn(p8,p3)),turn(p4,turn(p8,p2)),turn(p4,turn(p8,p2)),turn(p4,turn(p8,p2)),turn(p4,turn(p8,p2))]
+case rtap = [turn(p4,turn(p8,p104)),turn(p4,turn(p8,p110)),turn(p4,turn(p8,p122)),turn(p4,turn(p8,p124)),turn(p4,turn(p8,p128)),turn(p4,turn(p8,p134)),turn(p4,turn(p8,p146)),turn(p4,turn(p8,p148)),turn(p4,turn(p8,p104)),turn(p4,turn(p8,p110)),turn(p4,turn(p8,p122)),turn(p4,turn(p8,p124)),turn(p4,turn(p8,p128)),turn(p4,turn(p8,p134)),turn(p4,turn(p8,p146)),turn(p4,turn(p8,p148))]
+read tap = other(compare(p1,ltap),compare(p1,rtap))
+case lfinalbit = [turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p2)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p2)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p2)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p2)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p3)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p3)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p3)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p3)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p3)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p3)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p3)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p3)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p2)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p2)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p2)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p2))))))]
+case rfinalbit = [turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p104)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p110)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p122)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p124)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p128)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p134)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p146)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p148)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p104)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p110)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p122)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p124)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p128)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p134)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p146)))))),turn(p2,turn(p4,turn(p32,turn(p64,turn(p4,turn(p8,p148))))))]
+read finalbit = other(compare(p1,lfinalbit),compare(p1,rfinalbit))
+case lmistake = [turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p2)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p2)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p2)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p2)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p3)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p3)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p3)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p3)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p3)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p3)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p3)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p3)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p2)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p2)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p2)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p2))))))]
+case rmistake = [turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p104)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p110)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p122)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p124)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p128)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p134)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p146)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p148)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p104)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p110)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p122)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p124)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p128)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p134)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p146)))))),turn(p8,turn(p4,turn(p64,turn(p32,turn(p4,turn(p2,p148))))))]
+read mistake = other(compare(p1,lmistake),compare(p1,rmistake))
+case lbad = [turn(p8,turn(p4,p2)),turn(p8,turn(p4,p2)),turn(p8,turn(p4,p2)),turn(p8,turn(p4,p2)),turn(p8,turn(p4,p3)),turn(p8,turn(p4,p3)),turn(p8,turn(p4,p3)),turn(p8,turn(p4,p3)),turn(p8,turn(p4,p3)),turn(p8,turn(p4,p3)),turn(p8,turn(p4,p3)),turn(p8,turn(p4,p3)),turn(p8,turn(p4,p2)),turn(p8,turn(p4,p2)),turn(p8,turn(p4,p2)),turn(p8,turn(p4,p2))]
+case rbad = [turn(p8,turn(p4,p104)),turn(p8,turn(p4,p110)),turn(p8,turn(p4,p122)),turn(p8,turn(p4,p124)),turn(p8,turn(p4,p128)),turn(p8,turn(p4,p134)),turn(p8,turn(p4,p146)),turn(p8,turn(p4,p148)),turn(p8,turn(p4,p104)),turn(p8,turn(p4,p110)),turn(p8,turn(p4,p122)),turn(p8,turn(p4,p124)),turn(p8,turn(p4,p128)),turn(p8,turn(p4,p134)),turn(p8,turn(p4,p146)),turn(p8,turn(p4,p148))]
+read bad = other(compare(p1,lbad),compare(p1,rbad))
+
+read sourcebit = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read truepair = other(tap,finalbit)
+read falsepair = other(bad,mistake)
+prove covers(truepair,sourcebit)
+prove covers(sourcebit,truepair)
+refute covers(tap,sourcebit)
+refute covers(finalbit,sourcebit)
+refute covers(falsepair,sourcebit)
+prove force(truepair,0,sourcebit,0)
+prove force(truepair,1,sourcebit,1)
+prove derive([tap,finalbit],sourcebit)

@@ -1,0 +1,59 @@
+model Side {
+port [p1,p2,p4,p8,p16,p32,p64,p128]
+compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+p3 = produce(p1,p2)
+p5 = produce(p1,p4)
+p17 = produce(p1,p16)
+p10 = produce(p2,p8)
+p34 = produce(p2,p32)
+p12 = produce(p4,p8)
+p68 = produce(p4,p64)
+p136 = produce(p8,p128)
+p80 = produce(p16,p64)
+p192 = produce(p64,p128)
+p7 = produce(p2,p5)
+p39 = produce(p5,p34)
+p42 = produce(p8,p34)
+p76 = produce(p8,p68)
+p27 = produce(p10,p17)
+p46 = produce(p12,p34)
+p112 = produce(p32,p80)
+p224 = produce(p32,p192)
+p41 = produce(p3,p42)
+p73 = produce(p5,p76)
+p97 = produce(p17,p112)
+p104 = produce(p136,p224)
+case lfirst = [p1,p2,p2,p1,p2,p1,p1,p2,p3,p1,p1,p3,p1,p3,p1,p1]
+case rfirst = [p7,p104,p97,p8,p73,p32,p41,p64,p46,p64,p73,p39,p97,p27,p128,p104]
+read first = other(compare(p1,lfirst),compare(p1,rfirst))
+case lprod = [turn(p4,turn(p2,p1)),turn(p4,turn(p2,p2)),turn(p4,turn(p2,p2)),turn(p4,turn(p2,p1)),turn(p4,turn(p2,p2)),turn(p4,turn(p2,p1)),turn(p4,turn(p2,p1)),turn(p4,turn(p2,p2)),turn(p4,turn(p2,p3)),turn(p4,turn(p2,p1)),turn(p4,turn(p2,p1)),turn(p4,turn(p2,p3)),turn(p4,turn(p2,p1)),turn(p4,turn(p2,p3)),turn(p4,turn(p2,p1)),turn(p4,turn(p2,p1))]
+case rprod = [turn(p4,turn(p2,p7)),turn(p4,turn(p2,p104)),turn(p4,turn(p2,p97)),turn(p4,turn(p2,p8)),turn(p4,turn(p2,p73)),turn(p4,turn(p2,p32)),turn(p4,turn(p2,p41)),turn(p4,turn(p2,p64)),turn(p4,turn(p2,p46)),turn(p4,turn(p2,p64)),turn(p4,turn(p2,p73)),turn(p4,turn(p2,p39)),turn(p4,turn(p2,p97)),turn(p4,turn(p2,p27)),turn(p4,turn(p2,p128)),turn(p4,turn(p2,p104))]
+read prod = other(compare(p1,lprod),compare(p1,rprod))
+case lback = [turn(p2,turn(p4,p1)),turn(p2,turn(p4,p2)),turn(p2,turn(p4,p2)),turn(p2,turn(p4,p1)),turn(p2,turn(p4,p2)),turn(p2,turn(p4,p1)),turn(p2,turn(p4,p1)),turn(p2,turn(p4,p2)),turn(p2,turn(p4,p3)),turn(p2,turn(p4,p1)),turn(p2,turn(p4,p1)),turn(p2,turn(p4,p3)),turn(p2,turn(p4,p1)),turn(p2,turn(p4,p3)),turn(p2,turn(p4,p1)),turn(p2,turn(p4,p1))]
+case rback = [turn(p2,turn(p4,p7)),turn(p2,turn(p4,p104)),turn(p2,turn(p4,p97)),turn(p2,turn(p4,p8)),turn(p2,turn(p4,p73)),turn(p2,turn(p4,p32)),turn(p2,turn(p4,p41)),turn(p2,turn(p4,p64)),turn(p2,turn(p4,p46)),turn(p2,turn(p4,p64)),turn(p2,turn(p4,p73)),turn(p2,turn(p4,p39)),turn(p2,turn(p4,p97)),turn(p2,turn(p4,p27)),turn(p2,turn(p4,p128)),turn(p2,turn(p4,p104))]
+read back = other(compare(p1,lback),compare(p1,rback))
+case lundo = [turn(p2,turn(p2,p1)),turn(p2,turn(p2,p2)),turn(p2,turn(p2,p2)),turn(p2,turn(p2,p1)),turn(p2,turn(p2,p2)),turn(p2,turn(p2,p1)),turn(p2,turn(p2,p1)),turn(p2,turn(p2,p2)),turn(p2,turn(p2,p3)),turn(p2,turn(p2,p1)),turn(p2,turn(p2,p1)),turn(p2,turn(p2,p3)),turn(p2,turn(p2,p1)),turn(p2,turn(p2,p3)),turn(p2,turn(p2,p1)),turn(p2,turn(p2,p1))]
+case rundo = [turn(p2,turn(p2,p7)),turn(p2,turn(p2,p104)),turn(p2,turn(p2,p97)),turn(p2,turn(p2,p8)),turn(p2,turn(p2,p73)),turn(p2,turn(p2,p32)),turn(p2,turn(p2,p41)),turn(p2,turn(p2,p64)),turn(p2,turn(p2,p46)),turn(p2,turn(p2,p64)),turn(p2,turn(p2,p73)),turn(p2,turn(p2,p39)),turn(p2,turn(p2,p97)),turn(p2,turn(p2,p27)),turn(p2,turn(p2,p128)),turn(p2,turn(p2,p104))]
+read undo = other(compare(p1,lundo),compare(p1,rundo))
+case lsilent = [turn(p128,p1),turn(p128,p2),turn(p128,p2),turn(p128,p1),turn(p128,p2),turn(p128,p1),turn(p128,p1),turn(p128,p2),turn(p128,p3),turn(p128,p1),turn(p128,p1),turn(p128,p3),turn(p128,p1),turn(p128,p3),turn(p128,p1),turn(p128,p1)]
+case rsilent = [turn(p128,p7),turn(p128,p104),turn(p128,p97),turn(p128,p8),turn(p128,p73),turn(p128,p32),turn(p128,p41),turn(p128,p64),turn(p128,p46),turn(p128,p64),turn(p128,p73),turn(p128,p39),turn(p128,p97),turn(p128,p27),turn(p128,p128),turn(p128,p104)]
+read silent = other(compare(p1,lsilent),compare(p1,rsilent))
+
+read u = other(compare(p2,lfirst),compare(p2,rfirst))
+read v = other(compare(p4,lfirst),compare(p4,rfirst))
+read delta = other(prod,first)
+read parity = other(u,v)
+read cross = change(u,v)
+prove covers(first,undo)
+prove covers(silent,first)
+prove covers(prod,back)
+prove covers(parity,delta)
+prove covers(delta,parity)
+prove derive([u,v],delta)
+refute covers(u,delta)
+refute covers(v,delta)
+refute covers(delta,cross)
+prove force(delta,0,cross,"free")
+prove force(delta,1,cross,0)
+prove force(delta,2,cross,"infeasible")
