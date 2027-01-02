@@ -588,6 +588,52 @@ def shares_checks():
     same('shares.svg: bars, exact and at least', [len(re.findall(r'data-part=', t)), len(re.findall(r'data-least=', t))], [36, 10])
 
 
+def join_checks():
+    """the trials of the join: every sentence of the deep pass where it stands, every record, the list complete, and what the headline says"""
+    say()
+    say('4d2. The join: which supplies were tried together')
+    X, N = read_js('join.js'), jload(os.path.join(HERE, 'join_notes.json'))
+    R = {r['id']: r for _, p in readers() for r in jsonl(p)}
+    both = lambda l: {c['records'][0]: {k: c.get(k) for k in ('id', 'name', 'sets', 'out', 'records', 'sides', 'say', 'words', 'why')} for c in l}
+    ok('join: the trials, the analogies and the general facts are those of tools/join_notes.json', all(both(X[k]) == both(N[k]) and len(X[k]) == len(N[k]) for k in ('cases', 'likes', 'facts')), '%d, %d, %d' % tuple(len(X[k]) for k in ('cases', 'likes', 'facts')))
+    every = X['cases'] + X['likes'] + X['facts']
+    dag = {n['label']: n['sources'] for n in jload(os.path.join(AUDIT, 'dag.json'))['nodes']}
+    bad = []
+    for c in every:
+        f, n = c['at'].rsplit(':', 1)
+        l = read(os.path.join(REPO, f)).splitlines()[int(n) - 1]
+        cited = l + ' '.join(s for t, s in dag.items() if c['words'] in t) if f.endswith('dag.json') else l
+        if c['words'] not in l or c['records'][0] not in cited:
+            bad.append(c['records'][0])
+    same('join: entries whose sentence does not stand word for word in the line of the deep pass that is named, beside its record', bad, [])
+    hue = lambda t: next(iter(k)) if len(k := {w for w in ('derived', 'supplied', 'countermodel', 'open', 'price', 'control') if re.search(r'(?<![a-z])%s(?![a-z])' % w, (t or '').lower())}) == 1 else ''
+    same('join: entries whose role, obligations or lane are not those of the record', [c['records'][0] for c in every if c['role'] != hue(R[c['records'][0]].get('role')) or c['tags'] != sorted(R[c['records'][0]].get('obligations') or []) or not all(i in R for i in c['records'])], [])
+    flat = lambda t: re.sub(r'[*`]', '', t).replace('\u2019', "'")
+    texts = ' '.join(flat(read(p)) for p in (os.path.join(AUDIT, 'AUDIT.md'), os.path.join(DEEP, 'BACKFILL-20261231.md')))
+    moved = [c for c in X['cases'] if sorted(c['sets']) != c['tags']]
+    lost = [q for c in moved for q in re.findall('“([^”]+)”', c.get('why') or '') if flat(q) not in texts and not any(flat(q) in flat(str(v)) for i in c['records'] for v in R[i].values()) and not re.search(re.escape(flat(q).rstrip('.')), flat(str(R[c['records'][0]])))]
+    ok('join: a trial stands at the obligations that its record names, or the panel says why not, in words that are in the sources', all(c.get('why') for c in moved) and not lost and all(not c.get('why') for c in X['cases'] if c not in moved), lost or '%d of %d stand elsewhere, each with its reason' % (len(moved), len(X['cases'])))
+    # the list is complete: every record that the deep pass names in a paragraph on the join
+    said = [l for p in (os.path.join(AUDIT, 'AUDIT.md'), os.path.join(DEEP, 'BACKFILL-20261231.md')) for l in read(p).splitlines() if re.match(r"(- )?\*\*(The join\b|What stays open\*\* is the join|My reading of the join|Blueprint 24's composed price|A kept record against another target)", l)]
+    have = {i for c in every for i in c['records']} | set(X['left'])
+    out = sorted({i for l in said for i in re.findall(r'\b(?:R\d+|M)-\d+\b', l)} - have)
+    same('join: records that the deep pass names in its paragraphs on the join and that the view does not hold', [len(said) > 14, out], [True, []])
+    sub = [s for n in range(1, 5) for s in itertools.combinations(('O1', 'O2', 'O3', 'O4'), n)]
+    cnt = Counter(tuple(sorted(r.get('obligations') or [])) for r in R.values())
+    same('join: the fifteen ways to take some of four, the trials of each, and the records that name just these', [[s['of'], [X['cases'][i]['id'] for i in s['cases']], s['named']] for s in X['sets']], [[list(s), [c['id'] for c in X['cases'] if tuple(c['sets']) == s], cnt[s]] for s in sub])
+    rank = [(sub.index(tuple(c['sets'])), ('fits', 'clash', 'record', 'ask').index(c['out']), *map(int, re.findall(r'\d+', c['records'][0]))) for c in X['cases']]
+    ok('join: in each place first what fits, then what does not, then the kept records, each by the number of the record', rank == sorted(rank) and len(set(rank)) == len(rank))
+    ok('join: no trial of all four, and none of three with the measure', all(len(c['sets']) < 4 and not (len(c['sets']) == 3 and 'O4' in c['sets']) for c in X['cases']))
+    names = [i for i, r in R.items() if len(r.get('obligations') or []) == 4 or (len(r.get('obligations') or []) == 3 and 'O4' in r['obligations'])]
+    ok('join: sixty-one records name all four, or three with the measure, as the panel says', len(names) == 61 and X['scope'].startswith('Sixty-one records'), len(names))
+    t = read(os.path.join(ATLAS, 'plates', 'join.svg'))
+    same('join.svg: trials in space, in the grid and by name', [int(re.search(r'data-object="join" data-trials="(\d+)"', t).group(1)), len(re.findall(r'class="tk"', t)), sorted(re.findall(r'data-trial="([\w]+)"', t))], [len(X['cases'])] * 2 + [sorted(c['id'] for c in X['cases'])])
+    nodes = {n['id'] for n in read_js('claims.js')['nodes']}
+    js = read(os.path.join(ATLAS, 'assets', 'claims.js'))
+    links = dict(re.findall(r"'([\w-]+)': '(?:t=(\w+))?'", js[js.index('const JOIN = {'):].split('}')[0]))
+    ok('join: the claims that lead to this view exist, and each leads to a trial that exists', set(links) <= set(X['claims']) <= nodes and all(not v or v in {c['id'] for c in X['cases']} for v in links.values()), links)
+
+
 def lanes_checks():
     """who read whom, worked out again with other means: plain sets and a count of arrows, where the builder uses bits and a search"""
     say()
@@ -980,6 +1026,7 @@ def page_checks(dag):
     ok('claims: the five kinds of relation differ by shape alone', e['ties'][0] > .2, 'least difference %.0f%% of the ink (%s, %s)' % (100 * e['ties'][0], *e['ties'][1:]))
     algebra_page(P['algebra'])
     lanes_page(P['lanes'])
+    join_page(P['join'])
     twins_page(P['twins'])
     shares_page(P['shares'])
     results_page(P['results'])
@@ -1617,6 +1664,25 @@ def twins_page(p):
         ok('twins, keyboard: ' + k['name'], {'Enter on a tab opens the pair': '12 first, then 34', 'F shows the boxes face on': 'Face on', 'A number key opens a pair': 'The shares even out'}[k['name']] in str(k['got']), k['got'])
 
 
+def join_page(p):
+    X, q, c = read_js('join.js'), p['probe'], p['counts']
+    n = Counter(k['out'] for k in X['cases'])
+    same('join: on the page, trials, kept records, places without a trial, corners, short strands, columns', [c[k] for k in ('trials', 'beads', 'empty', 'corners', 'tokens', 'columns')], [len(X['cases']), n['record'], sum(len(s['of']) > 2 and not s['cases'] for s in X['sets']), 4, len(X['cases']), 15])
+    same('join: strands that do not run between the corners of the obligations they join', q['lost'], [])
+    ok('join: a strand is broken exactly if the supplies do not fit, and a bead lies in the gap exactly for a kept record', q['form'] == [[k['out'], {'fits': 0, 'ask': 0}.get(k['out'], 1), int(k['out'] == 'record')] for k in X['cases']])
+    ok('join: no two strands touch', q['near'] > 2.44, 'least distance %.2f, a strand is 2.44 thick: %s' % (q['near'], q['pair']))
+    same('join: short strands with another form or colour than their trial', q['tokens'], [])
+    same('join: each trial opens its own panel, with its records and the sentence of the deep pass', q['panels'], [[k['name'], k['records'], True] for k in X['cases']])
+    same('join: shown alone, how many strands stay', q['only'], [n[o] for o in ('fits', 'clash', 'record', 'ask')])
+    same('join: a column lists its trials, and an empty one says so', q['sets'], [[len(s['cases']), not s['cases'], str(f"{s['named']:,}")] for s in X['sets']])
+    pair = [s for s in X['sets'] if len(s['of']) == 2]
+    say_ = '%d trials stay inside one obligation, and %d join two. %d of these put the sign beside the source, and only %d have the measure in them.' % (sum(len(s['cases']) for s in X['sets'][:4]), sum(len(s['cases']) for s in pair), len(next(s for s in pair if s['of'] == ['O2', 'O3'])['cases']), sum(len(s['cases']) for s in pair if 'O4' in s['of']))
+    ok('join: the sentences beside the grid and under the title have the right numbers', say_ in q['said'] and 'These are the %d trials on record. In %d the supplies fit, in %d they do not as they stand, and one is open' % (len(X['cases']), n['fits'], n['clash'] + n['record']) in q['sub'] and n['ask'] == 1, say_)
+    same('join: rows of the table', q['rows'], len(X['cases']) + len(X['likes']) + len(X['facts']))
+    for k, w in zip(p['keys'], ('No trial on record', X['cases'][0]['name'], 'false', X['outs']['record']['name'])):
+        ok('join, keyboard: ' + k['name'], w in str(k['got']), k['got'])
+
+
 def lanes_page(p):
     X = read_js('lanes.js')
     L, c, q = X['lanes'], p['counts'], p['probe']
@@ -1728,7 +1794,7 @@ def main():
     if os.environ.get('ATLAS_READS'):
         sys.addaudithook(watch)
     dag = part(data_checks)
-    for f in (headline_checks, encoding_checks, algebra_checks, twins_checks, shares_checks, lanes_checks, results_checks, gaussian_checks, figure3_check, figure4_check, papers_checks, islands_checks,
+    for f in (headline_checks, encoding_checks, algebra_checks, twins_checks, shares_checks, join_checks, lanes_checks, results_checks, gaussian_checks, figure3_check, figure4_check, papers_checks, islands_checks,
               corrections_checks, pictures_check, print_check, words_check):
         part(f)
     if '--quick' not in sys.argv:

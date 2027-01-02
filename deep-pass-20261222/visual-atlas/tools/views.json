@@ -284,6 +284,63 @@
   ]
  },
  {
+  "id": "join",
+  "page": "join.html",
+  "stills": [
+   {
+    "w": 1680,
+    "h": 720,
+    "out": 1680
+   }
+  ],
+  "plates": [
+   {
+    "name": "join",
+    "page": "plate.html?p=join"
+   }
+  ],
+  "probe": "PROBES.join()",
+  "hues": [
+   "atlasView.reset()",
+   "(atlasView.reset(),atlasView.pickSet(7))",
+   "(atlasView.reset(),atlasView.choose(0))"
+  ],
+  "edges": 0.02,
+  "edges_why": "Forty coloured strands cross each other. A pixel on the edge between two of them mixes both hues.",
+  "keys": [
+   {
+    "focus": ".cl[data-s=\"14\"]"
+   },
+   {
+    "press": "Enter",
+    "wait": 250,
+    "name": "Enter on a column says what is known there",
+    "read": "document.querySelector('.said').textContent.slice(0, 200)"
+   },
+   {
+    "focus": ".tk[data-t=\"0\"]"
+   },
+   {
+    "press": "Enter",
+    "wait": 300,
+    "name": "Enter on a short strand opens its trial",
+    "read": "document.querySelector('#drawer h2').textContent"
+   },
+   {
+    "press": "Escape",
+    "wait": 250,
+    "name": "Escape closes it",
+    "read": "String(document.querySelector('#drawer').classList.contains('open'))"
+   },
+   {
+    "press": "3",
+    "wait": 250,
+    "name": "A number key shows one way to come out",
+    "read": "document.querySelector('.outs [aria-pressed=\"true\"]').textContent"
+   }
+  ]
+ },
+ {
   "id": "lanes",
   "page": "lanes.html",
   "stills": [

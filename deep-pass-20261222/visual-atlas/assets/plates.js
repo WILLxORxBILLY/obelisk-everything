@@ -79,6 +79,47 @@
       const mm = 594;
       return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${mm}mm" height="${f((mm * H) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>The algebra as solid objects</title><desc>${esc(sub)}</desc><rect width="100%" height="100%" fill="#fff"/>${plain(S.join('\n'))}</svg>`, mm: [mm, f((mm * H) / W)] };
     },
+    /* the trials of the join: the tetrahedron, the grid, and every trial by name with its record */
+    join: () => {
+      const X = D.join, W = 1760, pad = 44, S = [], cw = (W - 2 * pad) / 4, n = (o) => X.cases.filter((c) => c.out === o).length, body = (t, x, y, w, k, size, c) => { const l = A.wrap(t, `400 ${size}px 'Inter Atlas'`, w, k); l.forEach((q, i) => S.push(T(x, y + i * (size + 2.6), q, size, { c: c || 'ink-2' }))); return y + l.length * (size + 2.6); };
+      const sub = `None of the four obligations is forced, so each must be supplied. Does one contract supply all four? That is open. Here are the ${X.cases.length} trials on record, each in one supplied model. In ${n('fits')} the supplies fit, in ${n('clash') + n('record')} they do not as they stand, and one is open. No trial joins all four, and none joins three with the measure among them.`;
+      S.push(T(pad, 46, X.title, 30, { w: 660 }), ...A.wrap(sub, "400 15px 'Inter Atlas'", W - 2 * pad, 2).map((t, i) => T(pad, 70 + i * 19, t, 15, { c: 'ink-2' })));
+      const v = { yaw: 0.3, pitch: 0.3, scale: 2.7 }, cx = pad + 262, cy = 322, at = { O1: [-4, 31, 'middle'], O2: [22, 32, 'middle'], O3: [0, 33, 'middle'], O4: [-18, 6, 'end'] };
+      S.push(`<g transform="translate(${cx} ${cy})">${A.joinDrawing(v, col)}</g>`);
+      for (const [o, [dx, dy, a]] of Object.entries(at)) { const p = A.joinSpot(A.joinCorner(o), v), t = `${o} ${A.OBL[o].name}`, w = 7.6 * t.length + 10; S.push(`<rect x="${f(cx + p[0] + dx - (a === 'end' ? w - 4 : a === 'middle' ? w / 2 : 4))}" y="${f(cy + p[1] + dy - 13)}" width="${f(w)}" height="18" rx="4" fill="#fff" fill-opacity="0.86"/>`, T(cx + p[0] + dx, cy + p[1] + dy, t, 13.6, { w: 640, a })); }
+      S.push(T(cx - 16, cy + 31, 'all four: no trial', 11.2, { a: 'middle', c: 'ink-2' }));
+      const g = A.joinGrid({ w: W - pad - (pad + 580), col, size: 13, left: 176 });
+      S.push(`<g data-object="join-grid" transform="translate(${pad + 580} 130)">${g.svg}</g>`);
+      let x = pad + 580 + 176, y = 130 + g.h + 30;
+      Object.entries(X.outs).forEach(([o, r], i) => { const ox = x + (i % 2) * 470, oy = y + Math.floor(i / 2) * 76; S.push(A.joinToken(o, ox + 13, oy - 4, col('ink')), T(ox + 34, oy, r.name, 12.6, { w: 640 })); body(r.say, ox + 34, oy + 15, 408, 4, 10.6); });
+      /* every trial, in the order of the grid */
+      const list = X.sets.flatMap((s) => (s.cases.length ? [{ s }, ...s.cases.map((i) => ({ c: X.cases[i] }))] : [])), tall = list.reduce((k, q) => k + (q.s ? 25 : 51), 0), top = 606, most = tall / 4 + 30;
+      let k = 0, yy = top;
+      list.forEach((q, i) => {
+        const need = q.s ? 25 + 51 : 51;
+        if (yy + need > top + most && k < 3) { k++; yy = top; }
+        const lx = pad + k * cw;
+        if (q.s) { yy += 8; S.push(T(lx, yy, q.s.of.map((o) => `${o} ${A.OBL[o].name}`).join(' with '), 12, { w: 640, c: 'ink-2' }), `<path d="M${f(lx)} ${f(yy + 5)}h${f(cw - 26)}" stroke="${col('line-2')}" stroke-width="0.8"/>`); yy += 17; return; }
+        const c = q.c; S.push(`<g data-trial="${c.id}">${A.joinToken(c.out, lx + 13, yy + 6, A.joinInk(c, col))}</g>`, T(lx + 34, yy + 10, c.name, 12, { w: 600 }), T(lx + cw - 26, yy + 10, c.records[0], 9, { a: 'end', m: 1, c: 'ink-2' })); body(c.sides.join(' \u00b7 '), lx + 34, yy + 23, cw - 62, 2, 10.2); yy += 51;
+      });
+      const low = top + most + 26; x = pad;
+      S.push(`<path d="M${pad} ${f(low - 20)}H${W - pad}" stroke="${col('line-2')}" stroke-width=".8"/>`, T(pad, low, `By analogy only: ${X.likes.length}`, 13, { w: 640 }));
+      let a = body(X.like, pad, low + 15, cw - 30, 3, 10.2) + 5;
+      const two = (l, x0, y0) => l.reduce((q, c) => { S.push(T(x0, q, c.records[0], 8.6, { m: 1, c: 'ink-2' })); return body(c.say, x0 + 46, q, cw - 74, 3, 10.2, 'ink') + 3; }, y0);
+      const a1 = two(X.likes.slice(0, 7), pad, a + 4), a2 = two(X.likes.slice(7), pad + cw, low + 2);
+      S.push(T(pad + 2 * cw, low, `In general: ${X.facts.length}`, 13, { w: 640 }));
+      a = body(X.fact, pad + 2 * cw, low + 15, cw - 30, 3, 10.2) + 5;
+      const a3 = two(X.facts, pad + 2 * cw, a + 4);
+      S.push(T(pad + 2 * cw, a3 + 14, 'What the picture does not say', 13, { w: 640 }));
+      const a4 = X.limits.reduce((q, t) => body(t, pad + 2 * cw, q, cw - 30, 4, 10.2) + 3, a3 + 30);
+      S.push(T(pad + 3 * cw, low, 'What each mark stands for', 13, { w: 640 }));
+      const a5 = D.encodings.views.join.filter((r) => !/^(Light|Pale)/.test(r.look)).reduce((q, r) => { const l = A.wrap(r.look, "600 10.4px 'Inter Atlas'", 148, 3); l.forEach((t, i) => S.push(T(pad + 3 * cw, q + i * 12.6, t, 10.4, { w: 600 }))); return Math.max(q + l.length * 12.6, body(r.fact, pad + 3 * cw + 156, q, cw - 160, 5, 10.2)) + 3; }, low + 18);
+      const src = D.meta.sources.find((q) => q.file.endsWith('dag.json')), by = Math.max(a1, a2, a4, a5) + 14, H = by + 216 + 40;
+      S.push(block(W - pad - 440, by, { title: X.title, source: 'the deep pass\u2019s own list, AUDIT.md and BACKFILL-20261231.md; tools/join_notes.json', sum: 'sha256 ' + src.sha256, counts: `${X.cases.length} trials from ${X.lanes.length} lanes, ${X.likes.length} by analogy, ${X.facts.length} in general` }));
+      body(X.scope, pad, by + 20, 900, 4, 12);
+      const mm = 594;
+      return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${f(H)}" width="${mm}mm" height="${f((mm * H) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>${esc(X.title)}</title><desc>${esc(sub)}</desc><rect width="100%" height="100%" fill="#fff"/>${plain(S.join('\n'))}</svg>`, mm: [mm, f((mm * H) / W)] };
+    },
     /* who read whom: the reading table, one commit with its past, and the agreements */
     lanes: () => {
       const X = D.lanes, R = A.reading, W = 1760, pad = 44, S = [], body = (t, x, y, w, n, size, c) => { const l = A.wrap(t, `400 ${size}px 'Inter Atlas'`, w, n); l.forEach((q, i) => S.push(T(x, y + i * (size + 3), q, size, { c: c || 'ink-2' }))); return y + l.length * (size + 3); };

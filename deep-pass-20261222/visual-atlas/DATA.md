@@ -46,7 +46,7 @@ The claim graph of the joint audit, with its records, its history and the audits
 | `releases` | list, 15 entries | The releases of other lanes that the audit took in |
 | `replies` | list, 115 entries | The replies of other lanes, each with its quote |
 | `history` | map, 4 entries | Every committed edition of dag.json, and what changed from one to the next |
-| `records` | map, 341 entries | The reader records that claims cite, in full |
+| `records` | map, 375 entries | The reader records that claims cite, in full |
 | `findings` | map, 13 entries | The audit findings that touch a claim |
 | `unresolved` | list, 0 entries | Sources of dag.json that no record answers to. It must be empty |
 
@@ -282,6 +282,30 @@ What the order of acts does to the shares of the four answers.
 | `look` | map, 2 entries | How large a group of acts a rule cannot tell apart, if it looks back a given number of rounds |
 | `notes` | map, 6 entries | The words, the premises and the claims behind each order |
 
+## `data/join.js`
+
+The trials in which supplies for two or more obligations were put into one model.
+
+- **Made by:** `tools/join.py`
+- **From:** the deep pass's own list in `joint-audit-20270101/AUDIT.md` and `BACKFILL-20261231.md`; `data/records.js`; texts from `tools/join_notes.json`
+- **On a page:** `window.ATLAS.join`
+
+| Field | Shape | Meaning |
+|---|---|---|
+| `title` | text | The title of the view |
+| `outs` | map, 4 entries | The four ways in which a trial can come out |
+| `like` | text | What "by analogy only" means |
+| `fact` | text | What "in general" means |
+| `limits` | list, 4 entries | What the picture does not say |
+| `scope` | text | What the records say that name all four obligations, or three with the measure |
+| `claims` | list, 14 entries | The claims of the joint audit about the join |
+| `cases` | list, 40 entries | The trials: the obligations they join, how each came out, both supplies, the sentence of the deep pass with its place, the records, the role and the lane |
+| `likes` | list, 17 entries | What bears on the join by analogy only |
+| `facts` | list, 4 entries | What is known about joint contracts in general |
+| `left` | map, 8 entries | Records that the deep pass names beside the join and that are no trials, with the reason |
+| `sets` | list, 15 entries | The fifteen ways to take some of the four obligations, the trials of each, and how many records name just these |
+| `lanes` | list, 12 entries | The lanes that made the trials |
+
 ## `data/lots.tsv`
 
 1,000 simulated runs in which a lot chooses the next act.
@@ -368,7 +392,7 @@ The encoding contract: what every colour and every mark stands for.
 | `colour` | map, 9 entries | For each evidence role: hue, name, meaning |
 | `neutral` | map, 2 entries | What the greys stand for |
 | `ties` | map, 3 entries | What ink, dash and weight stand for |
-| `views` | map, 9 entries | For each view: each mark, its fact and its map |
+| `views` | map, 10 entries | For each view: each mark, its fact and its map |
 | `hex` | map, 2 entries | The colours, light and dark |
 | `words` | list, 33 entries | The special words in the claims: the word, the pattern that finds it, its meaning, and the record or statement that the meaning comes from |
 

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The join · Obelisk visual atlas</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/atlas.css">
+<style>
+.work { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+.work .pane { flex: 1 1 0; }
+.console { flex: none; background: var(--surface); border-top: 1px solid var(--line); padding: 10px 18px 10px; max-height: 56vh; overflow: auto; }
+.outs { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 8px; }
+.outs .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+.outs .n { font-variant-numeric: tabular-nums; font-weight: 640; }
+.tok { display: inline-block; width: 26px; height: 14px; line-height: 0; flex: none; }
+.btn[aria-pressed='true'] .tok path { stroke: var(--surface); } .btn[aria-pressed='true'] .tok circle { fill: var(--surface); }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 24%); gap: 6px 26px; align-items: start; }
+.grid { min-width: 0; overflow-x: auto; }
+.grid svg { display: block; max-width: none; }
+.grid .tk, .grid .cl { cursor: pointer; outline: none; }
+.grid .tk:hover rect, .grid .cl:hover rect { fill: var(--surface-2); }
+.grid .tk:focus-visible rect, .grid .cl:focus-visible rect { stroke: var(--ink); stroke-width: 2; }
+.said { max-height: 262px; overflow: auto; }
+.said h3 { font-size: 14px; font-weight: 640; margin: 2px 0 6px; }
+.said p { margin: 0 0 7px; font-size: 13.5px; line-height: 1.45; }
+.said .links button, #drawer .links button { grid-template-columns: 26px 1fr; }
+.sides { display: grid; grid-template-columns: 1fr 30px 1fr; gap: 10px; align-items: center; margin: 2px 0 10px; font-size: 14px; line-height: 1.35; }
+.sides > div:first-child { text-align: right; } .sides .mid { line-height: 0; }
+.outs2 { display: grid; grid-template-columns: 30px 1fr; gap: 6px 10px; } .outs2 dt { padding-top: 3px; } .outs2 dd { margin: 0; font-size: 13.5px; line-height: 1.45; }
+.lead2 { font-size: 14px; line-height: 1.52; }
+ul.free { margin: 0; padding-left: 17px; font-size: 13px; color: var(--ink-2); display: grid; gap: 5px; }
+@media (max-width: 1180px) { .grid2 { grid-template-columns: minmax(0, 1fr); } .said { max-height: none; } }
+</style>
+</head>
+<body>
+<main class="view" id="main">
+  <div class="head">
+    <div class="t">
+      <h1>The join: which supplies were tried together</h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="tools" role="group" aria-label="View controls">
+      <div class="seg" id="cam" role="group" aria-label="Direction of view"><button data-v="angle" title="Key A">Angle</button><button data-v="front" title="Key F">Front</button><button data-v="top" title="Key T">From above</button></div>
+      <button class="btn" id="info" aria-pressed="false">What it shows</button>
+      <button class="btn" id="table" aria-pressed="false">Table</button>
+    </div>
+  </div>
+  <div class="main">
+    <div class="work">
+      <section class="pane stage" id="stage" aria-label="The trials as strands between four corners, in 3D"><div class="hint" id="hint">Drag to turn, shift-drag to move, scroll to zoom. Click a strand for its record</div></section>
+      <section class="console" id="console" aria-label="The same trials in a grid, by the obligations they join"></section>
+    </div>
+    <div class="twin" id="twin" hidden></div>
+    <aside id="drawer"></aside>
+  </div>
+</main>
+<script src="data/encodings.js"></script>
+<script src="data/meta.js"></script>
+<script src="data/claims.js"></script>
+<script src="data/join.js"></script>
+<script src="assets/katex.js"></script>
+<script src="assets/font-msdf.js"></script>
+<script src="assets/kit.js"></script>
+<script src="assets/atlas.js"></script>
+<script src="assets/join2d.js"></script>
+<script src="assets/join.js"></script>
+</body>
+</html>

@@ -142,6 +142,35 @@ window.PROBES = {
     return out;
   },
 
+  /* the join: does each strand run between the corners of its obligations, in the form of its outcome, and do the grid and the panels say the same? */
+  join() {
+    const A = Atlas, X = ATLAS.join, V = atlasView, N = X.cases.length, far = (a, b) => Math.hypot(...a.map((v, i) => v - b[i])), out = { lost: [], form: [], near: 1e9, tokens: [], panels: [], only: [], sets: [] }, q = (s) => document.querySelector(s), all = (s) => [...document.querySelectorAll(s)];
+    V.reset();
+    out.said = q('.said').textContent; out.sub = q('#sub').textContent;
+    /* where each strand begins and ends, and whether it is broken: read from the rods that are drawn */
+    const m = new Kit.THREE.Matrix4(), P = new Kit.THREE.Vector3(), rods = V.seg.map((s, k) => { V.rods.mesh.getMatrixAt(k, m); const e = m.elements, c = [e[12], e[13], e[14]], l = Math.hypot(e[4], e[5], e[6]), g = (l - (X.cases[s.i].out === 'ask' ? 0 : V.LAP)) / (2 * l), h = [e[4] * g, e[5] * g, e[6] * g]; return { i: s.i, a: c.map((v, j) => v - h[j]), b: c.map((v, j) => v + h[j]) }; });
+    X.cases.forEach((c, i) => {
+      const mine = rods.filter((r) => r.i === i), ends = [];
+      for (const r of mine) for (const p of [r.a, r.b]) if (c.out === 'ask' ? true : mine.filter((t) => far(t.a, p) < 0.02 || far(t.b, p) < 0.02).length === 1) ends.push(p);
+      const loose = c.out === 'ask' ? ends.filter((p) => c.sets.some((o) => far(p, A.joinCorner(o)) < 3)) : ends, at = loose.filter((p) => ['O1', 'O2', 'O3', 'O4'].some((o) => far(p, A.joinCorner(o)) < 3)), here = [...new Set(at.map((p) => ['O1', 'O2', 'O3', 'O4'].find((o) => far(p, A.joinCorner(o)) < 3)))].sort();
+      const loop = c.sets.length === 1, meets = ['O1', 'O2', 'O3', 'O4'].filter((o) => mine.some((r) => far(r.a, A.joinCorner(o)) < 0.1 || far(r.b, A.joinCorner(o)) < 0.1));       // both halves of a loop begin at its corner, so there it has no loose end
+      if (loop ? meets.join() !== c.sets[0] || loose.length !== (c.out === 'fits' ? 0 : 2) : here.join() !== [...c.sets].sort().join()) out.lost.push(c.id);
+      out.form.push([c.out, c.out !== 'ask' && loose.length > at.length ? 1 : 0, V.stop.some((s) => s.i === i) ? 1 : 0]);
+    });
+    /* how near two strands come, away from the corners */
+    const mids = V.PATH.map((p) => p.legs.flat().filter((v) => ['O1', 'O2', 'O3', 'O4'].every((o) => far(v, A.joinCorner(o)) > 24)));
+    for (let i = 0; i < N; i++) for (let j = 0; j < i; j++) for (const a of mids[i]) for (const b of mids[j]) { const g = far(a, b); if (g < out.near) { out.near = g; out.pair = [X.cases[i].id, X.cases[j].id]; } }
+    for (const g of all('.tk')) { const c = X.cases[+g.dataset.t], l = [...g.querySelectorAll('path')], want = { fits: [1, 0], clash: [2, 0], record: [2, 1], ask: [1, 0] }[c.out], ink = A.css('--' + (c.role || 'ink-3')); if (l.length !== want[0] || g.querySelectorAll('circle').length !== want[1] || (c.out === 'ask') !== l[0].hasAttribute('stroke-dasharray') || l.some((e) => e.getAttribute('stroke') !== ink) || !g.getAttribute('aria-label').startsWith(c.name)) out.tokens.push(c.id); }
+    for (let i = 0; i < N; i++) { V.choose(i); const t = q('#drawer').textContent, c = X.cases[i]; out.panels.push([q('#drawer h2').textContent, all('#drawer .rec[data-rec]').map((e) => e.dataset.rec), t.includes(c.words.replace(/\*\*/g, '')) && t.includes(c.at) && V.seg.filter((s) => V.on(s.i)).every((s) => s.i === i)]); }
+    V.choose(-1);
+    for (const o of Object.keys(X.outs)) { V.only(o); out.only.push(X.cases.filter((_, i) => V.on(i)).length); V.only(o); }
+    X.sets.forEach((s, j) => { V.pickSet(j); const t = q('.said'); out.sets.push([t.querySelectorAll('li').length, /No trial on record/.test(t.textContent), (/([\d,]+) name just/.exec(t.textContent) || [])[1]]); });
+    V.pickSet(14);
+    q('#table').click(); out.rows = all('#twin tbody tr').length; q('#table').click();
+    V.reset();
+    return out;
+  },
+
   /* who read whom: does the table obey the contract, and does the page say what the exact sets say? */
   lanes() {
     const A = Atlas, X = ATLAS.lanes, R = A.reading, L = X.lanes, N = L.length, V = atlasView, out = {};

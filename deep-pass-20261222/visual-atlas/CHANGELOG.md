@@ -2,6 +2,15 @@
 
 Agent-written. Newest first.
 
+## 21. The join: which supplies were tried together
+- **A new view for the main open question: [join.html](join.html).** None of the four obligations is forced, so each must be supplied. Does one contract supply all four? The deep pass keeps a list of the trials that bear on this. Now one sees them all at once.
+- The four obligations stand at the corners of a tetrahedron. Each trial is one strand between the obligations it joins. The strand is whole if the supplies fit together in that model. It is broken if they do not fit as they stand. A bead in the gap means that a kept record stands between them. The colour is the evidence role of the record, as everywhere.
+- **What it shows.** There are 40 trials. In 17 the supplies fit, in 22 they do not as they stand, and one is open. In 13 of the 22 the reason is a record that is kept. No trial joins all four, and none joins three with the measure among them. Only five trials put the measure beside another obligation.
+- Below it stands the same as a grid, one column for each of the fifteen ways to take some of four. Each trial opens the sentence of the deep pass that lists it, its record, and what it does not say.
+- An empty place is no result, and the page says so. We read all 61 records that name all four obligations, or three with the measure. None is a trial of all that it names.
+- A check looks up every sentence in the deep pass, word for word. Another one reads all paragraphs of the deep pass about the join and looks for a record that the view does not hold. It found two that had been missed.
+- A print plate with all 40 trials by name, and 21 entries that bear on the join by analogy or in general. The claims about the join lead to the view.
+
 ## 20. The real lap: the marks come home, and do not tell the sign
 - **A new object on the algebra page: [The real lap](algebra.html#e=lap).** The handoff names one lap of real meanings: 7, 39, 103, 71 and back to 7. The residents 32 and 64 act in turn. The object shows all fifteen sums of the four parents 3, 35, 4 and 68. A parent stands at a corner of a tetrahedron, a sum of two in the middle of an edge, a sum of three in the middle of a face. So three beads on a straight line always add up to zero. Each act is a mirror, and a pane of glass shows it.
 - **Why the lap is not the free chart.** Its four marks add up to zero, and opposite marks are silent. So they lie in a flat square, and not at the corners of a tetrahedron.

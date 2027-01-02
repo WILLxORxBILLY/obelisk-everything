@@ -19,6 +19,7 @@ Agent-written. Most valuable first. New data from the deep pass always comes bef
 | 9b | The open points of REVIEW.md: phone and keyboard, the sign switch | |
 | 10 | A data dictionary, a manifest, and a way to do all of it again from one command: `python3 tools/build.py`, then `python3 tools/check.py` | done |
 | 11 | Every record on one map: how alike the quotes are, and who had read whom | done |
+| 11a | The join: which supplies were tried together, how each trial came out, and what nobody has tried | done |
 | 12 | Corrections: what each later round and audit changed, old text beside new | done |
 | 13 | Print plates for every view | done for all built views |
 
@@ -29,7 +30,6 @@ Agent-written. Most valuable first. New data from the deep pass always comes bef
 ## Ideas kept for later
 - The candidates of 1 January (`candidates-20270101/`): the 24-cell of the contextuality candidate as a 4D solid, and the genuine multi-entropy of Gaussian states as a surface over the covariances, with its zero set and its exact obstructions.
 - Draw your own set of limits: pick points in the tetrahedron, and the page finds an order of acts that keeps coming back to them.
-- The join as a table: which supplies have been tried together, in which model, and whether they add or clash.
 - The twin boxes as path-traced pictures and as CAD files.
 - One linked selection across all views, so a record lit on the map is lit in the graph.
 - A reading path for a newcomer: ten steps, each one view and one sentence.

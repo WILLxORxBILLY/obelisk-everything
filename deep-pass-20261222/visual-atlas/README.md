@@ -28,6 +28,7 @@ Billy, 1 January 2027: "ALL COLORS AND REPRESENTATIONS MUST HAVE MATHEMATICAL OR
 | `claims.html` | The claim graph, in 3D and as a plate. What rests on what. Withdraw a premise and see which claims lose it |
 | `twins.html` | Twin worlds. For each of the four obligations, two models that keep the same rules, with the same face and a different inside, and what it takes to tell them apart |
 | `shares.html` | What the order of acts does to the shares. Acts in five supplied orders, as lines in a tetrahedron, and 1,000 simulated runs. Ask for shares of your own |
+| `join.html` | The join. Does one contract supply all four obligations? That is open. Every trial on record is one strand between the obligations it joins: whole if the supplies fit, broken if they do not. The middle is empty |
 | `lanes.html` | Who read whom before writing. Every lane is a thread, and a table holds the same facts. Choose a commit and see its past. Choose two and see what they share |
 | `islands.html` | Which quotes are alike. All quotes of all readers as a landscape of columns. Raise the level, and groups stay that say nearly the same. Open one and see who had read whom |
 | `corrections.html` | What was corrected. Every document of the deep pass through all its editions, as a block. Open a passage to see its old and its new words, and the finding of the audit that asked for the change |
@@ -83,6 +84,7 @@ It was built and checked with Python 3.13, Node 22 with Playwright and its Chrom
 - `tools/layout_claims.py` computes the place of every claim and routes the wires. The same data gives the same plate, in any order.
 - `tools/claims_notes.json` holds the short labels, and how far each claim was rechecked by the deep pass. `tools/claims_read.tsv` locks each label to the full claim and the role that it was read beside.
 - `tools/twins.py` computes the twin worlds from the models in the sources. `tools/twins_notes.json` holds their texts, terms and additions.
+- `tools/join.py` takes the trials of the join from `tools/join_notes.json`, looks up each sentence in the deep pass, and stops if one is not there.
 - `tools/shares.py` computes the five orders with exact integers, the table of how far a rule must look back, and (with `--lots`) the 1,000 simulated runs in `data/lots.tsv`. `tools/shares_notes.json` holds their texts and terms.
 - `tools/results.py` reads RESULTS.md, runs an exact test for each statement, and writes the data of the results page and `references.bib`. `tools/lean_check.py` compiles the Lean files and writes `lean/LEAN.log`.
 - `tools/gaussian.py` does the same for GAUSSIAN.md, with exact rational and Gaussian rational numbers, by two routes. `tools/papers.py` computes the exhibits of `papers.html` and finds the words behind each verdict in `candidates-20270101/`; `tools/papers_notes.json` holds the claims in plain words.
