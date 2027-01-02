@@ -176,7 +176,7 @@ window.PROBES = {
   papers() {
     const V = atlasView, A = Atlas, G = V.Grid, R = 62, rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(), out = {};
     const pts = Array.from({ length: 400 }, () => { const e = [0, 1, 2, 3].map(() => -Math.log(1 - rnd())), t = e.reduce((a, b) => a + b, 0); return e.map((v) => v / t); });
-    out.same = Math.max(...pts.map((p) => Math.abs(A.gm(p).v - V.GM(...A.gmPlace(p))))); out.cloud = this.cloud(3000); out.box = this.box();
+    out.same = Math.max(...pts.map((p) => Math.abs(A.gm(p).v - V.GM(...A.gmPlace(p))))); out.cloud = this.cloud(3000); out.box = this.box(); out.four = this.four(); out.empty = V.lab.items.filter((t) => !(t.w > 0)).length;
     out.slope = Math.max(...pts.map((p) => { const v = A.gmPlace(p).map((x) => x * 0.9), g = V.SLOPE(...v), e = 1e-5; return Math.max(...[0, 1, 2].map((k) => { const a = v.slice(), b = v.slice(); a[k] += e; b[k] -= e; return Math.abs((V.GM(...a) - V.GM(...b)) / (2 * e) - g[k]); })); }));
     const levels = [0.03, 0.06, 0.086, 0.12, 0.2];
     out.off = 0; out.pieces = []; out.euler = [];
@@ -214,6 +214,15 @@ window.PROBES = {
       let last = 0; for (const q of [0.2, 0.5, 0.8, 1, 1.2, 1.45]) { const m = A.gmCloud(p, q), v = m.v / (q * q), E = A.eig3(m.C); out.fall = Math.max(out.fall, last - v); last = v; out.low = Math.min(out.low, m.v - (q * q * sum) / 16); out.thin = Math.min(out.thin, ...E.l); out.off = Math.max(out.off, Math.abs(E.l[0] * E.l[1] * E.l[2] - m.det), ...[0, 1, 2].flatMap((a) => [0, 1, 2].map((b) => Math.abs([0, 1, 2].reduce((t2, k) => t2 + E.V[a][k] * E.l[k] * E.V[b][k], 0) - m.C[a][b])))); }
     }
     return out;
+  },
+  /* one particle that four parties share: every point of the drawn surface has the chosen value, the slope used for the light is that of the value, no state is below zero, the edges are zero, and no
+     state is above the even one. The values at some states, for an exact check by eight copies in Python */
+  four() {
+    const V = atlasView, A = Atlas, R = 62, rnd = (() => { let s = 11; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(), val = (x, y, z) => A.share(A.gmState(x, y, z).map((v) => Math.max(0, v))), out = { off: 0, slope: 0, low: 9, high: -9, edge: 0, pieces: [], made: 0 };
+    for (const h of [0.03, 0.12, 0.25, 0.4]) { const s = V.solid(-h, V.Less, V.LESS); for (let i = 0; i < s.skin; i++) out.off = Math.max(out.off, Math.abs(val(s.pos[3 * i] / R, s.pos[3 * i + 2] / R, s.pos[3 * i + 1] / R) - h)); out.pieces.push(s.pieces); out.made += s.skin; }
+    for (let n = 0; n < 2000; n++) { const e = [0, 1, 2, 3].map(() => -Math.log(1 - rnd())), t = e.reduce((a, b) => a + b, 0), p = e.map((v) => v / t), v = A.share(p); out.low = Math.min(out.low, v); out.high = Math.max(out.high, v); if (n < 300) { const z = A.gmPlace(p).map((x) => 0.9 * x), g = V.LESS(...z), d = 1e-5; out.slope = Math.max(out.slope, ...[0, 1, 2].map((k) => { const a = z.slice(), b = z.slice(); a[k] += d; b[k] -= d; return Math.abs((val(...b) - val(...a)) / (2 * d) - g[k]); })); } const i = n % 4, j = (i + 1 + (n % 3)) % 4, q = [0, 0, 0, 0]; q[i] = p[0]; q[j] += 1 - p[0]; out.edge = Math.max(out.edge, Math.abs(A.share(q))); }
+    out.some = [[1, 2, 3, 4], [1, 1, 1, 1], [5, 1, 1, 1], [2, 2, 2, 0], [7, 3, 0, 0]].map((w) => { const t = w.reduce((a, b) => a + b, 0); return [w, A.share(w.map((v) => v / t))]; }); out.top = A.SHARE_TOP;
+    out.bars = [...document.querySelectorAll('#many [data-share]')].map((b) => [+b.dataset.share, +b.dataset.v]); return out;
   },
   /* the exhibit itself, for some states and some s: the matrix of the solid times its transpose is C, each dot lies on its side at the place that C says, and the two steps are as long as the correlations */
   box() {

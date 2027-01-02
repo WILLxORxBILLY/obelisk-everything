@@ -119,6 +119,7 @@ FAULTS = [
     ('a state of Figure 1 gets other weights', edit('gaussian.js', lambda o: o['picture'][1].__setitem__('p', [[1, 2], [1, 4], [1, 8], [1, 8]])), 'Figure 1: the three states come out the same again'),
     ('a coefficient of the upper bound turns negative', edit('gaussian.js', lambda o: o['chart'][0].__setitem__(4, -1)), 'as many terms as the text says, all positive'),
     ('Lean is said to cover a theorem that it does not', edit('gaussian.js', lambda o: o['lean'].update({'theorem-1': dict(names=['gap_identity'], not_='', files=['Gaussian'])})), 'the note names what is not in Lean'),
+    ('a bar of Figure 4 gets another value', text('plates/figure-4.svg', 'data-share="5" data-v="0.6452', 'data-share="5" data-v="0.7452'), 'Figure 4: one bar for each number of parties'),
     ('an open claim of the deep pass is shown as proved by it', edit('papers.js', lambda o: next(c for c in o['claims'] if c['holds'] == 'open').update(holds='proved')), 'the page holds the verdicts of the notes'),
     ('a known result is shown as new', edit('papers.js', lambda o: next(c for c in o['claims'] if c['known'] == 'superseded').update(known='new')), 'the page holds the verdicts of the notes'),
     ('the words behind a verdict are altered', edit('papers.js', lambda o: o['claims'][0]['quotes'][0].__setitem__(2, 'This is new in every respect.')), 'every verdict quotes its source word for word'),

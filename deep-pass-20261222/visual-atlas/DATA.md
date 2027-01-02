@@ -112,8 +112,8 @@ Who read whom, before writing.
 | Field | Shape | Meaning |
 |---|---|---|
 | `lanes` | list, 51 entries | Each lane: branch, writer, number of commits, its pinned commits, its place in the order of reading |
-| `of` | list, 3,641 entries | For each commit, its lane |
-| `ranks` | list, 3,641 entries | For each commit, the most hand-overs from lane to lane before it |
+| `of` | list, 3,643 entries | For each commit, its lane |
+| `ranks` | list, 3,643 entries | For each commit, the most hand-overs from lane to lane before it |
 | `pairs` | list, 1,100 entries | For each two pinned lanes, what the later had of the earlier, and by which place |
 | `via` | list, 770 entries | For each pair, the chain of hand-overs that shows it |
 | `agree` | list, 33 entries | For each relation of the kind "agrees": which side had the other before it wrote |
@@ -202,11 +202,11 @@ Every document of the deep pass through all its editions, passage by passage, an
 | Field | Shape | Meaning |
 |---|---|---|
 | `head` | text | The commit of the deep pass up to which the history was read |
-| `commits` | list, 74 entries | The commits that changed a document: the first twelve digits, and the title |
+| `commits` | list, 76 entries | The commits that changed a document: the first twelve digits, and the title |
 | `docs` | list, 37 entries | The documents with at least one change. `editions`: the commits that changed the document, as places in `commits`. `lines`: one line for each passage in the order of the text: its first and last edition, and its versions as pairs of an edition and a place in `words` |
-| `words` | list, 6,145 entries | Every different passage, word for word as it stood in git |
-| `audits` | list, 51 entries | The names of the audits, in the order in which their files were committed |
-| `findings` | list, 1,349 entries | Every finding: id, audit, grade, file, what the text said, what was wrong, what to do, the line of the file that holds it, and the passages that named it in some edition, as pairs of a document and a line |
+| `words` | list, 6,175 entries | Every different passage, word for word as it stood in git |
+| `audits` | list, 53 entries | The names of the audits, in the order in which their files were committed |
+| `findings` | list, 1,380 entries | Every finding: id, audit, grade, file, what the text said, what was wrong, what to do, the line of the file that holds it, and the passages that named it in some edition, as pairs of a document and a line |
 
 ## `data/algebra.js`
 
@@ -305,7 +305,7 @@ Three manuscripts of December, each claim with two verdicts, and the exact numbe
 | `holds` | map, 7 entries | The words and the evidence role for each answer to "does it hold?" |
 | `known` | map, 4 entries | The same for "was it known?" |
 | `papers` | map, 3 entries | The three papers |
-| `claims` | list, 22 entries | The claims, each with its verdicts and the quotes that carry them, with file and line |
+| `claims` | list, 24 entries | The claims, each with its verdicts and the quotes that carry them, with file and line |
 | `ladder` | list, 4 entries | Four largest visibilities, each with its quote |
 | `lower` | list, 3 entries | The quote that eight hidden states are needed |
 | `critical` | list, 3 entries | The quote that the list of critical points is complete |
@@ -325,11 +325,11 @@ GAUSSIAN.md as data.
 
 | Field | Shape | Meaning |
 |---|---|---|
-| `doc` | list, 12 entries | The text, by section and statement |
-| `tested` | map, 9 entries | For each statement, what its exact test covered |
+| `doc` | list, 13 entries | The text, by section and statement |
+| `tested` | map, 10 entries | For each statement, what its exact test covered |
 | `claim` | map, 0 entries | Empty: no statement is tied to the claim graph |
-| `lean` | map, 5 entries | For each statement, the Lean theorems behind it and what they do not cover |
-| `refs` | map, 22 entries | The works cited |
+| `lean` | map, 7 entries | For each statement, the Lean theorems behind it and what they do not cover |
+| `refs` | map, 26 entries | The works cited |
 | `chart` | list, 81 entries | The expansion behind the upper bound of Theorem 4: exponents and coefficient |
 | `picture` | list, 3 entries | The three states of Figure 1 in exact fractions: the four probabilities, the square of the quotient of the two volumes, and the three purities |
 

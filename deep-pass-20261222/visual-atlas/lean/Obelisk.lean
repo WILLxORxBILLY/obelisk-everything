@@ -13,3 +13,7 @@ import Obelisk.GaussianLow
 import Obelisk.GaussianSharp
 import Obelisk.GaussianAbove
 import Obelisk.GaussianTop
+import Obelisk.GaussianCloud
+import Obelisk.GaussianReal
+import Obelisk.GaussianMixed
+import Obelisk.GaussianLink

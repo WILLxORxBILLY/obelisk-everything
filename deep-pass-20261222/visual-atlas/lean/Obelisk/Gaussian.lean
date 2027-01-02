@@ -1,5 +1,5 @@
 /-
-  Proposition 4, Theorem 5 (a) and Theorem 6 (c) of GAUSSIAN.md, as statements about real numbers and real matrices. Agent-written. Lean 4.15.0 with Mathlib v4.15.0.
+  Proposition 4, Theorem 5 (a) and Theorem 6 (d) of GAUSSIAN.md, as statements about real numbers and real matrices. Agent-written. Lean 4.15.0 with Mathlib v4.15.0.
   Part A has three numbers with sum 1. Part B has the four numbers of the tetrahedron. Part C has real matrices: Y and W are the blocks of a covariance whose A block is 0.
   M.PosSemidef says that M is symmetric and that v·Mv is at least 0 for every vector v.
   Not in this file: fermionic states, Theorem 1, and the blocks of a state that is built from pairs.
@@ -12,9 +12,9 @@ open Matrix
 
 namespace Obelisk
 
--- Part A. Three numbers with sum 1 (Theorem 6 (c), on one common eigenvector).
+-- Part A. Three numbers with sum 1 (Theorem 6 (d), on one common eigenvector).
 
-/-- **Theorem 6 (c), equation (15).** The product of the three factors is (s + 2t)² + 4t², where s is the sum of the squares and t the product. -/
+/-- **Theorem 6 (d), equation (15).** The product of the three factors is (s + 2t)² + 4t², where s is the sum of the squares and t the product. -/
 theorem gap_identity (a b c : ℝ) (h : a + b + c = 1) :
     (a ^ 2 + (1 - a) ^ 2) * (b ^ 2 + (1 - b) ^ 2) * (c ^ 2 + (1 - c) ^ 2)
       = ((a ^ 2 + b ^ 2 + c ^ 2) + 2 * (a * b * c)) ^ 2 + 4 * (a * b * c) ^ 2 := by
@@ -29,7 +29,7 @@ theorem nine_mul_le (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (
   rw [← e, h, one_mul] at p
   linarith
 
-/-- **Theorem 6 (c), the bounds.** The product of the three factors lies between s² and 125/81 s², and it is s² exactly if abc = 0. -/
+/-- **Theorem 6 (d), the bounds.** The product of the three factors lies between s² and 125/81 s², and it is s² exactly if abc = 0. -/
 theorem gap_bounds (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (h : a + b + c = 1) :
     (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 ≤ (a ^ 2 + (1 - a) ^ 2) * (b ^ 2 + (1 - b) ^ 2) * (c ^ 2 + (1 - c) ^ 2) ∧
     81 * ((a ^ 2 + (1 - a) ^ 2) * (b ^ 2 + (1 - b) ^ 2) * (c ^ 2 + (1 - c) ^ 2)) ≤ 125 * (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 ∧

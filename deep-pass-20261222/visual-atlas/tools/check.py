@@ -980,7 +980,7 @@ def gaussian_checks():
     left, right = gs.six()
     high, m = gs.charts()[1], int(re.search(r'then has (\d+) monomials', md)[1])
     ok('Theorem 5: both sides of the identity are the same polynomial, and the expansion for the upper bound has as many terms as the text says, all positive', left == right and m == len(high) and min(high.values()) > 0 and X['chart'] == sorted([*k, v] for k, v in high.items()), '%d and %d terms' % (len(left), m))
-    ok('the note names what is not in Lean', X['lean'] and set(X['lean']) == set(gs.LEAN) and all(v['names'] == gs.LEAN[k][0] and v['not_'] == gs.LEAN[k][1] for k, v in X['lean'].items()) and all(re.search(r'\b%s\b' % w, re.search(r'Not in Lean: ([^.]+)\.', md)[1]) for w in ('Theorem 1', 'Theorem 3', 'Proposition 4', 'Theorem 5', 'Theorem 6', 'Theorem 7', 'Theorem 8', 'Theorem 9')) and re.findall(r'[^,]*Theorem 2\b[^,]*', re.search(r'Not in Lean: ([^.]+)\.', md)[1]) == [' Theorem 2 (c) and (d)'])
+    ok('the note names what is not in Lean', X['lean'] and set(X['lean']) == set(gs.LEAN) and all(v['names'] == gs.LEAN[k][0] and v['not_'] == gs.LEAN[k][1] for k, v in X['lean'].items()) and all(re.search(r'\b%s\b' % w, re.search(r'Not in Lean: ([^.]+)\.', md)[1]) for w in ('Theorem 1', 'Theorem 3', 'Proposition 4', 'Theorem 5', 'Theorem 6', 'Theorem 7', 'Theorem 8', 'Theorem 9', 'Theorem 10')) and re.findall(r'[^,]*Theorem 2\b[^,]*', re.search(r'Not in Lean: ([^.]+)\.', md)[1]) == [' Theorem 2 (c) and (d)'])
     P = gs.picture()
     values = [-math.log(v['ratio'][0] / v['ratio'][1]) / 2 for v in P]
     ok('Figure 1: the three states come out the same again in exact fractions: the first has the value 0, and the last the largest one', P == X['picture'] and values[0] == 0 < values[1] < values[2] and P[2]['ratio'] == [81, 125], ', '.join('%.4f' % v for v in values))
@@ -988,7 +988,7 @@ def gaussian_checks():
     same('works cited in the note and works in its list', sorted(cited), sorted(R))
     ok('each of its works was looked up', all(r.get('openalex') and r.get('doi') and r.get('author') and r.get('title') and r.get('year') for r in R.values()), '%d works' % len(R))
     ok('references-gaussian.bib is written from the same list', read(os.path.join(ATLAS, 'references-gaussian.bib')).split('\n', 1)[1] == rs.bibtex(R).split('\n', 1)[1])
-    ok('the note says who wrote it, that no human expert has reviewed it, and what stays open', 'AI agents. No human expert has reviewed it.' in md and len(re.findall(r'^\*\*[^*]+\.\*\*', re.search(r'^## 8\. What is open\n(.*?)^## ', md, re.S | re.M)[1], re.M)) >= 4)
+    ok('the note says who wrote it, that no human expert has reviewed it, and what stays open', 'AI agents. No human expert has reviewed it.' in md and len(re.findall(r'^\*\*[^*]+\.\*\*', re.search(r'^## 9\. What is open\n(.*?)^## ', md, re.S | re.M)[1], re.M)) >= 4)
     pdf = subprocess.run(['pdftotext', '-layout', os.path.join(ATLAS, 'plates', 'gaussian.pdf'), '-'], capture_output=True, text=True) if shutil.which('pdftotext') else None
     if pdf:
         t = re.sub(r'\s+', ' ', pdf.stdout)
@@ -1011,11 +1011,25 @@ def words_check():
     ok('words: no claim uses one of the hard words without an explanation', not left, left or 'all explained')
 
 
+def covered(W):
+    """pairs of words on one sheet whose boxes, without the room above and below the letters, share more than a fifth of the smaller one"""
+    W = sorted(((a, b + .2 * (d - b), c, d - .2 * (d - b), w) for a, b, c, d, w in W if c > a and d > b and w.strip()), key=lambda w: w[1])
+    bad = []
+    for i, u in enumerate(W):
+        for v in W[i + 1:]:
+            if v[1] >= u[3]:
+                break
+            x, y = min(u[2], v[2]) - max(u[0], v[0]), min(u[3], v[3]) - max(u[1], v[1])
+            if x > 0 and y > 0 and x * y > .2 * min((u[2] - u[0]) * (u[3] - u[1]), (v[2] - v[0]) * (v[3] - v[1])):
+                bad.append((u[4], v[4]))
+    return bad
+
+
 def print_check():
     """every PDF: fonts that journals take, and no word outside the sheet"""
     if not (shutil.which('pdffonts') and shutil.which('pdftotext')):
         return skip('the fonts and the edges of the PDFs', 'pdffonts and pdftotext are not installed')
-    d, three, out, words = os.path.join(ATLAS, 'plates'), [], [], 0
+    d, three, out, over, words = os.path.join(ATLAS, 'plates'), [], [], [], 0
     for f in sorted(x for x in os.listdir(d) if x.endswith('.pdf')):
         p = os.path.join(d, f)
         r = subprocess.run(['pdffonts', p], capture_output=True, text=True).stdout.splitlines()[2:]
@@ -1023,6 +1037,8 @@ def print_check():
         t = subprocess.run(['pdftotext', '-bbox', p, '-'], capture_output=True, text=True).stdout
         for page in t.split('<page ')[1:]:
             w, h = (float(v) for v in re.match(r'width="([\d.]+)" height="([\d.]+)"', page).groups())
+            if f not in ('gaussian.pdf', 'results.pdf'):                   # in formulas a hat stands over its letter
+                over += ['%s: %s and %s' % (f, a, b) for a, b in covered([(*map(float, m.groups()[:4]), m[5]) for m in re.finditer(r'<word xMin="(-?[\d.]+)" yMin="(-?[\d.]+)" xMax="(-?[\d.]+)" yMax="(-?[\d.]+)">([^<]*)<', page)])]
             for m in re.finditer(r'<word xMin="(-?[\d.]+)" yMin="(-?[\d.]+)" xMax="(-?[\d.]+)" yMax="(-?[\d.]+)">([^<]*)<', page):
                 x0, y0, x1, y1 = map(float, m.groups()[:4])
                 words += 1
@@ -1031,6 +1047,7 @@ def print_check():
                     out.append('%s: %s' % (f, m[5]))
     ok('print: no PDF holds a Type 3 font', not three, three or '%d files' % len([x for x in os.listdir(d) if x.endswith('.pdf')]))
     ok('print: no word leaves its sheet', not out, out[:6] or '%d words' % words)
+    ok('print: no word covers another one, on any plate or figure', not over and covered([(0, 0, 9, 9, 'a'), (4, 1, 12, 10, 'b'), (20, 0, 30, 9, 'c')]) == [('a', 'b')], over[:6])
 
 
 def manifest_check():
@@ -1138,9 +1155,33 @@ def figure3_check():
         a_, b_, c_ = (pur(range(2 * m * i, 2 * m * (i + 1))) for i in range(3))
         near = max(near, abs(-.5 * math.log(d.real / 4. ** (2 * m) / (a_ * b_ * c_)) - g), abs(d.imag), abs(sum(sum(W[i][k] * W[k][j] for k in range(2 * m * q, 2 * m * (q + 1))) ** 2 for q in range(3) for i in range(n) for j in range(n) if i // (2 * m) != q != j // (2 * m) != i // (2 * m)) / 2 - s))
     ok('Figure 3: the squares stand at the critical ring, and the small rings are right by another formula', [m for m, _, _ in R] == [m for m, _, _ in X] == [1, 2, 4, 8, 16, 32, 64] and near < 1e-10 and max(max(abs(x - x0 - kx * s), abs(y - y0 + ky * g)) for (_, x, y), (_, s, g) in zip(R, X)) < .011 and abs(2 * X[-1][2] - X[-2][2] - math.log(2) / 8) < 2e-5, '%d rings; difference %.0e; (log 2)/8 = %.5f and the squares end at %.5f' % (len(R), near, math.log(2) / 8, X[-1][2]))
-    ok('Figure 3: the straight lines are the two bounds of Theorem 2 and the largest quotient that was found', abs(k['low'] - 1 / 16) < 1e-4 and abs(k['high'] - (3 / 2 ** .5 * math.log(1 + 2 ** .5) - math.log(2) - 7 / 8)) < 1e-3 and abs(k['seen'] - .26602) < 3e-4, k)
+    ok('Figure 3: the straight lines are the two bounds of Theorem 2 and the largest quotient that was found', abs(k['low'] - 1 / 16) < 1e-4 and abs(k['high'] - .2729) < 2e-4 and abs(k['seen'] - .26602) < 3e-4, k)
     f = lambda a: .5 * math.log1p(a * a * (1 - a) ** 2 * (3 + 2 * a + a * a) / (1 + 4 * a ** 3 + 3 * a ** 4)) / (6 * a * a * (1 - a) ** 2)
     ok('the largest quotient in the family in the proof of Theorem 2 (c)', abs(max(f(i / 1e5) for i in range(10 ** 4, 3 * 10 ** 4)) - .2660206861) < 1e-9 and '0.26602' in read(os.path.join(ATLAS, 'GAUSSIAN.md')))
+
+
+def figure4_check():
+    """Figure 4: the three curves and the bars, from the formula of Theorem 10 (d) in Python"""
+    t = read(os.path.join(ATLAS, 'plates', 'figure-4.svg'))
+    share = lambda p: sum(math.log(v * v + (1 - v) ** 2) for v in p) / 2 - math.log(sum(v * v for v in p))
+    bars = {int(q): float(v) for q, v in re.findall(r'data-share="(\d+)" data-v="([\d.-]+)"', t)}
+    high = {int(q): float(h) for q, h in re.findall(r'<rect data-share="(\d+)"[^>]* height="([\d.]+)"', t)}
+    scale = high[12] / share([1 / 12] * 12)
+    ok('Figure 4: one bar for each number of parties from 2 to 12, as high as its value, and two parties have none', sorted(bars) == list(range(2, 13)) == sorted(high) and all(abs(v - share([1 / q] * q)) < 1e-8 and abs(high[q] - scale * v) < .02 for q, v in bars.items()) and high[2] == 0, '%.2f units for 1' % scale)
+    lines = {int(q): float(y) for q, y in re.findall(r'data-limit="(\d+)" d="M[\d.]+ ([\d.]+)h', t)}
+    base = min(float(y) + float(h) for y, h in re.findall(r'<rect data-share="\d+"[^>]* y="([\d.]+)"[^>]* height="([\d.]+)"', t))
+    ok('Figure 4: the light lines stand at log q - 1', sorted(lines) == list(range(3, 13)) and all(abs(base - y - scale * (math.log(q) - 1)) < .03 for q, y in lines.items()))
+    W = {k: [tuple(map(float, p.split())) for p in re.split('[ML]', d) if p.strip()] for k, d in re.findall(r'data-way="(\w+)" d="([^"]+)"', t)}
+    ends, far = {'face': ((1 / 3, 1 / 3, 1 / 3, 0), 3 ** -.5), 'edge': ((.5, .5, 0, 0), 1), 'corner': ((1, 0, 0, 0), 3 ** .5)}, 0
+    (x0, y0), (x1, y1) = W['corner'][0], W['corner'][-1]
+    top = share([.25] * 4)
+    for k, P in W.items():
+        p, dist = ends[k]
+        for i, (x, y) in enumerate(P):
+            u = i / (len(P) - 1)
+            v = share([u * a + (1 - u) / 4 for a in p])
+            far = max(far, abs(x - x0 - (x1 - x0) * u * dist / 3 ** .5), abs(y - y1 - (y0 - y1) * v / top))
+    ok('Figure 4: every point of the three curves is at its value, and the centre is the largest', set(W) == set(ends) and far < .003 and abs(top - math.log(4) - 2 * math.log(5 / 8)) < 1e-12, '%d points, largest distance %.4f' % (sum(map(len, W.values())), far))
 
 
 def corrections_checks():
@@ -1226,7 +1267,10 @@ def papers_checks():
     soft += [c['claim'][:50] for c in X['claims'] if (c['holds'] == 'false') != bool(re.search(r'is false for|witness fails', text(c)))]
     ok('no claim looks newer or more certain than its source says', not soft, soft or '%d claims' % len(X['claims']))
     left = [c for c in X['claims'] if c['holds'] == 'open']
-    ok('two claims are open in the deep pass, the general conjecture and the sharp number; for both the page names the proof of this atlas; and the collection had three of the new ones', [c['ours'] for c in left] == ['theorem-2', 'proposition-4'] and all(c['by'].endswith(('This atlas adds a proof', 'This atlas adds a proof for all')) for c in left) and 'Open. The sharp constant' in left[1]['quotes'][0][2] and sum(bool(c.get('inside')) for c in X['claims']) == 3)
+    ok('one claim is open in the deep pass, the sharp number, and the page names the proof of this atlas; and the collection had three of the new ones', [c['ours'] for c in left] == ['proposition-4'] and left[0]['by'].endswith('This atlas adds a proof for all') and 'Open. The sharp constant' in left[0]['quotes'][0][2] and sum(bool(c.get('inside')) for c in X['claims']) == 3)
+    ours = [c for c in X['claims'] if 'X6' in c['log']]
+    X6 = [json.loads(l) for l in read(os.path.join(pp.CAND, 'audit-X6', 'X6.jsonl')).splitlines() if l.strip()]
+    ok('three claims of this atlas stand as proved because the audit X6 confirmed them: it has no finding above low on them, and the general one was open until version 121', len(ours) == 3 and all(c['holds'] == 'proved' for c in ours) and [c.get('was') for c in ours] == [['open', '121'], None, None] and {f['severity'] for f in X6} == {'confirmed', 'low'}, dict(Counter(f['severity'] for f in X6)))
     ok('each log that a verdict names is in the deep pass', all(os.path.exists(os.path.join(pp.CAND, c['log'])) for c in X['claims']))
     t = read(os.path.join(ATLAS, 'plates', 'papers.svg'))
     same('papers.svg: figures', re.findall(r'data-figure="(\w)"', t), list('abcdefg'))
@@ -1280,6 +1324,15 @@ def papers_page(p):
     ok('papers, ball in a box: with s = 1 the two volumes give GM2, and with s = 3/2 the third moment and the three traces, at random states', w['n'] == 3000 and w['gm'] < 1e-10 and w['three'] < 1e-10, 'largest differences %.1e and %.1e, %d states' % (w['gm'], w['three'], w['n']))
     ok('papers, ball in a box: no ellipsoid is larger than the ball; while s grows the value divided by s^2 never falls, and it stays above one sixteenth of the sum', w['fall'] < 1e-12 and w['low'] > -1e-12 and w['thin'] > 0 and w['off'] < 1e-10, 'largest fall %.1e, least distance to the bound %.1e' % (w['fall'], w['low']))
     ok('papers, ball in a box: the solid is the ellipsoid of the correlations, each dot lies where it touches its side, and the two steps are as long as the correlations', b['n'] == 15 and b['shape'] < 1e-3 and b['dots'] < 1e-5 and b['steps'] < 1e-3, b)
+    same('papers: names without a word, in any exhibit', q['empty'], 0)
+    f4 = q['four']
+    import math as m4
+    def share(w):
+        t = sum(w)
+        return sum(m4.log((v / t) ** 2 + (1 - v / t) ** 2) for v in w) / 2 - m4.log(sum((v / t) ** 2 for v in w))
+    ok('papers, four parties: every point of the drawn surface has the chosen value, in one piece at each level, and the slope used for the light is its slope', f4['off'] < 2e-3 and f4['slope'] < 1e-6 and f4['pieces'] == [1, 1, 1, 1] and f4['made'] > 4000, 'largest difference %.1e, %d points' % (f4['off'], f4['made']))
+    ok('papers, four parties: no state is below zero, the states of two parties are at zero, and none is above the even one', f4['low'] > 0 and f4['edge'] < 1e-12 and f4['high'] <= f4['top'] + 1e-12 and abs(f4['top'] - m4.log(4) - 2 * m4.log(5 / 8)) < 1e-12, 'from %.1e to %.4f' % (f4['low'], f4['high']))
+    ok('papers, four parties: the value at five states, from the formula in Python', all(abs(v - share(w)) < 1e-12 for w, v in f4['some']))
     ok('papers: every point of the drawn surface has the chosen amount', q['off'] < 2e-3, q['off'])
     ok('papers: the slope used for the light is the slope of the amount', q['slope'] < 1e-6, q['slope'])
     same('papers: pieces of the solid below, between and above the passes', q['pieces'], [2, 2, 1, 1, 1])
@@ -1504,6 +1557,7 @@ def main():
     results_checks()
     gaussian_checks()
     figure3_check()
+    figure4_check()
     papers_checks()
     islands_checks()
     corrections_checks()

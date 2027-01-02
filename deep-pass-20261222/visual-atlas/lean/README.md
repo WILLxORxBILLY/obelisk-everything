@@ -21,27 +21,40 @@ Lean checks that a proof is right. It does not check that a formal statement say
 
 Not in Lean: Theorems 4, 6 and 7, Proposition 9, Lemma 3 (b), and of Theorem 5 the rate and the converse for families other than three meanings.
 
-The second paper, [GAUSSIAN.md](../GAUSSIAN.md). The two main bounds are proved for real matrices of every size. They are statements about the determinants in Theorem 1 (a). For Theorem 2 the proof in Lean is an older and longer one than that on the page. It stands below in words, and the numbers (1) to (6a) in this table are its numbers:
+The second paper, [GAUSSIAN.md](../GAUSSIAN.md). Its statements here are about real matrices of every size: the formulas of Theorem 1 (a) and the matrix $\mathcal N$ of Theorem 1 (b). Theorem 2 (a) and (b) are proved twice. The first proof is that of the page, with one change: it takes off one party at a time in place of the integral. The second one is older and longer. It stands below in words, and the numbers (1) to (6a) in this table are its numbers:
 
 | Statement | Theorem | File |
 |---|---|---|
-| Theorem 2 (a), for the blocks on A and B, and for the covariance of the whole state | `gaussian_sharp`, `gaussian_sharp_pure` | `GaussianSharp.lean` |
+| Theorem 1 (b): $\det\mathcal N$ is the square of the first formula for $Z$ in Theorem 1 (a) | `gaussian_real_det` | `GaussianLink.lean` |
+| Theorem 1 (b): the quotient in (1) is the square of the one in (6), also with copies | `gaussian_link`, `gaussian_link_copies` | `GaussianLink.lean` |
+| Theorem 2 (a) and (b), for $\det\mathcal N$, as on the page | `gaussian_real`, `gaussian_real_equal` | `GaussianReal.lean` |
+| Theorem 2 (b): built from pairs, or three products that are 0 | `pairs_iff_products` | `GaussianLink.lean` |
+| Fischer's inequality with a remainder, for any number of groups | `fischer_parties` | `GaussianCloud.lean` |
+| Theorem 2 (a) again, from the two rows above | `gaussian_sharp_again` | `GaussianLink.lean` |
+| Theorem 2 (a), for the blocks on A and B, and for the covariance of the whole state, by the older proof | `gaussian_sharp`, `gaussian_sharp_pure` | `GaussianSharp.lean` |
 | Theorem 2 (b) | `gaussian_sign_zero`, `gaussian_sign_pure` | `GaussianLow.lean` |
 | Theorem 2 (c), its last sentence: 16 is the best number, by another family of states | `gaussian_sharp_best` | `GaussianSharp.lean` |
 | $GM_2\ge0$ alone, by the short proof | `gaussian_sign` | `GaussianLow.lean` |
 | Formula (6a) below, a bound from above that is weaker than Theorem 2 (d), for the blocks on A and B, and for the covariance of the whole state | `gaussian_above`, `gaussian_above_pure` | `GaussianAbove.lean` |
 | The inequality of Wielandt, and that of Fischer from above, in the proof of (6a) | `wielandt`, `fischer_above` | `GaussianAbove.lean` |
-| Theorem 3 (a), and its complex form | `gaussian_top`, `sector_top` | `GaussianTop.lean` |
+| Theorem 3 (a) for the number of modes of the first party, and its complex form | `gaussian_top`, `sector_top` | `GaussianTop.lean` |
 | Proposition 4, the ratio in (12), from the first formula of Theorem 1 | `ratio_formula` | `Gaussian.lean` |
 | Proposition 4, the inequality in (12), and (13) | `sym_dominates`, `det_of_dominated` | `Gaussian.lean` |
-| Proposition 4, the bound | `one_party_mixed` | `Gaussian.lean` |
+| Proposition 4, the sign (13) | `one_party_mixed` | `Gaussian.lean` |
 | Proposition 4, equality: YᵀY is a projection and W is 0 on its range | `one_party_mixed_zero` | `Gaussian.lean` |
+| Proposition 4 (c), both lower bounds, for $\det\mathcal N$ | `gaussian_real_mixed`, `gaussian_real_mixed_exp`, `gaussian_real_mixed_sharp` | `GaussianMixed.lean` |
+| Proposition 4 (c), for the determinants in (6), and with copies | `gaussian_sharp_mixed`, `gaussian_mixed`, `gaussian_mixed_exp` | `GaussianLink.lean`, `GaussianMixed.lean` |
 | Theorem 5 (a), for the polynomials | `tetrahedron_low`, `tetrahedron_zero`, `tetrahedron_high`, `tetrahedron_top` | `Gaussian.lean` |
 | Theorem 6 (d), for one common eigenvector | `gap_identity`, `gap_bounds` | `Gaussian.lean` |
+| Theorem 10 (b), the lower bound, and when the two sides are equal, for $\det(1-\mathcal H^2)$ and every finite number of parties | `gaussian_cloud`, `gaussian_cloud_equal` | `GaussianCloud.lean` |
+| Theorem 10: matrices $\gamma_X$ exist for every finite set of parties | `exists_anticommuting` | `GaussianCloud.lean` |
+| Theorem 10 for three parties, and how its matrix is made of copies of $\mathcal N$ | `gaussian_cloud_three`, `gaussian_copies` | `GaussianCloud.lean`, `GaussianReal.lean` |
 
-Not in Lean: fermionic states, Theorem 1, the bound in Theorem 2 (c), Theorem 2 (d), Theorem 3 (b), Proposition 4 (b) and (c), Theorem 5 (b) and (c), Theorem 6 (a) to (c), Theorem 7, Theorem 8, and Theorem 9. So the step from a state to the determinants is a proof on paper.
+Not in Lean: fermionic states, Theorem 1 (a), Theorem 2 (c) and (d), Theorem 3 (b), Proposition 4 (b), that the number in Proposition 4 (c) is the best one, Theorem 5 (b) and (c), Theorem 6 (a) to (c), Theorem 7, Theorem 8, Theorem 9, and of Theorem 10 the step from the state to the determinant, the upper bound and part (d). That each party may be the first one is on paper too. So the step from a state to the determinants is a proof on paper.
 
-## The older proof of Theorem 2 (a), which Lean follows
+Another session, the deep pass, built the files of version 14 itself and looked at the axioms of every theorem in the files on Gaussian states. It found no gap (`candidates-20270101/audit-X6`, finding X6-09).
+
+## The older proof of Theorem 2 (a), in `GaussianSharp.lean`
 
 This text stood in GAUSSIAN.md up to version 16 of the atlas. Here $\Gamma$ is the covariance of $A$ and $B$, with the blocks $X$ and $W$ on its diagonal, $\hat\Gamma$ is that of the whole state, and $\mathcal O=(1+\Gamma)(1-\Gamma)^{-1}$.
 
@@ -83,5 +96,5 @@ cd lean && lake exe cache get && lake build
 ```
 or, with a checkout of Mathlib v4.15.0 that has its compiled files:
 ```
-ATLAS_MATHLIB=/path/to/mathlib4 python3 tools/lean_check.py     # two to three minutes; writes LEAN.log
+ATLAS_MATHLIB=/path/to/mathlib4 python3 tools/lean_check.py     # about four minutes; writes LEAN.log
 ```

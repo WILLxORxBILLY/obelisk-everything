@@ -4,7 +4,7 @@
   'use strict';
   const A = window.Atlas, D = window.ATLAS, X = D.papers, h = A.h, K = window.Kit, T = K.THREE, V = (x, y, z) => new T.Vector3(x, y, z), UP = V(0, 1, 0), css = (n) => A.css('--' + n);
   const q = new URLSearchParams(location.search), still = q.get('still') === '1', PARTS = A.PAPER_PARTS, R = 62;
-  const S = { id: 'all', h: 0.05, party: -1, p: null, name: '', L: 1, rule: 'ask', state: 2, turn: 0.35, view: 'angle', s: 1 };
+  const S = { id: 'all', h: 0.05, party: -1, p: null, name: '', L: 1, rule: 'ask', state: 2, turn: 0.35, view: 'angle', s: 1, at: 0.25, q: [0.4, 0.3, 0.2, 0.1] };
   A.bar('papers', { key: () => A.openKey(['contract:papers', 'roles', 'evidence', 'words'], h('p', { class: 'note' }, 'GM2 is the Rényi-2 genuine multi-entropy. It measures what three parties share beyond what their pairs share. Visibility is how much of a state is left after noise: 1 is no noise, 0 is only noise.')) });
   A.$('#sub').textContent = `Three manuscripts of 19 December answer questions from published papers. The deep pass of 1 January checked them against the sources and with its own exact code. Much was known before. One new theorem came out, and this atlas extends it. ${A.builtFrom()}.`;
   const glyph = (k, s) => h('span', { html: A.glyphSVG(X.holds[k].role, X.holds[k].recheck, s || 18), 'aria-hidden': 'true' }), svg = (d, label, w) => h('div', { class: 'fig', html: `<svg viewBox="0 0 ${Math.round(d.w)} ${Math.round(d.h)}" role="img" aria-label="${A.esc(label)}" style="max-width:${w || d.w}px">${d.svg}</svg>` }), num = (v, n) => v.toFixed(n == null ? 4 : n);
@@ -34,9 +34,9 @@
     return { N, P: Float64Array.from(P), W: Float64Array.from(W), tets: Uint32Array.from(tets), caps: caps.map((c) => Uint32Array.from(c)) };
   })();
   /* the solid of all states with at most the amount lev: its skin inside the tetrahedron, and its parts of the four faces. Returns the number of pieces too */
-  function solid(lev) {
-    const { P, W, tets, caps } = Grid, pos = [], nor = [], idx = [], seen = new Map(), M = W.length, low = (i) => W[i] <= lev;
-    const cut = (i, j) => { const k = i < j ? i * M + j : j * M + i; let n = seen.get(k); if (n == null) { const t = (lev - W[i]) / (W[j] - W[i]), v = [0, 1, 2].map((d) => P[3 * i + d] + t * (P[3 * j + d] - P[3 * i + d])), g = SLOPE(...v), l = Math.hypot(...g) || 1; n = pos.length / 3; pos.push(v[0] * R, v[2] * R, v[1] * R); nor.push(g[0] / l, g[2] / l, g[1] / l); seen.set(k, n); } return n; };
+  function solid(lev, W, slope) {
+    W = W || Grid.W; slope = slope || SLOPE; const { P, tets, caps } = Grid, pos = [], nor = [], idx = [], seen = new Map(), M = W.length, low = (i) => W[i] <= lev;
+    const cut = (i, j) => { const k = i < j ? i * M + j : j * M + i; let n = seen.get(k); if (n == null) { const t = (lev - W[i]) / (W[j] - W[i]), v = [0, 1, 2].map((d) => P[3 * i + d] + t * (P[3 * j + d] - P[3 * i + d])), g = slope(...v), l = Math.hypot(...g) || 1; n = pos.length / 3; pos.push(v[0] * R, v[2] * R, v[1] * R); nor.push(g[0] / l, g[2] / l, g[1] / l); seen.set(k, n); } return n; };
     const tri = (a, b, c) => { const p = (i) => [pos[3 * i], pos[3 * i + 1], pos[3 * i + 2]], [u, v, w] = [p(a), p(b), p(c)], e = [0, 1, 2].map((d) => v[d] - u[d]), g = [0, 1, 2].map((d) => w[d] - u[d]), n = [e[1] * g[2] - e[2] * g[1], e[2] * g[0] - e[0] * g[2], e[0] * g[1] - e[1] * g[0]], s = n[0] * nor[3 * a] + n[1] * nor[3 * a + 1] + n[2] * nor[3 * a + 2]; idx.push(a, ...(s >= 0 ? [b, c] : [c, b])); };
     const up = new Int32Array(M).map((_, i) => i), root = (i) => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; };
     for (let t = 0; t < tets.length; t += 4) {
@@ -51,6 +51,9 @@
     const pieces = new Set(); for (let i = 0; i < M; i++) if (low(i)) pieces.add(root(i));
     return { pos, nor, idx, pieces: pieces.size, skin: seen.size };
   }
+  /* one particle, four parties: minus the value at the corners of the small tetrahedra, and minus its slope */
+  const Less = Float64Array.from({ length: Grid.W.length }, (_, i) => -A.share(A.gmState(Grid.P[3 * i], Grid.P[3 * i + 1], Grid.P[3 * i + 2]).map((v) => Math.max(0, v)))), SIGN4 = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]],
+    LESS = (a, b, c) => { const p = A.gmState(a, b, c), q = p.reduce((t, v) => t + v * v, 0), d = p.map((v) => (2 * v - 1) / (v * v + (1 - v) * (1 - v)) - (2 * v) / q); return [0, 1, 2].map((k) => -d.reduce((t, v, i) => t + (v * SIGN4[i][k]) / 4, 0)); };
   const gauss = { frame: crowd(rod(1.05), 12), dots: crowd(ball(2.5), 5), rings: crowd(K.solids.part(new T.TorusGeometry(3.4, 0.62, 12, 40), 0), 4), cross: crowd(rod(0.42), 30), edge: crowd(rod(0.7), 4, false), lines: crowd(rod(0.24), 2600, false), here: crowd(ball(3.2), 1), labels: [], body: new T.Mesh(new T.BufferGeometry(), new T.MeshStandardMaterial({ roughness: 0.55, metalness: 0, side: T.DoubleSide })), sheet: new T.Mesh(new T.BufferGeometry(), new T.MeshStandardMaterial({ roughness: 0.8, metalness: 0, side: T.DoubleSide, transparent: true, opacity: 0.55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 4 })), cap: new T.Mesh(new T.BufferGeometry(), new T.MeshStandardMaterial({ roughness: 0.7, metalness: 0, side: T.DoubleSide })), halves: [], knife: new T.Plane(V(1, 0, 0), 0) };
   const AXIS = [V(1, 0, 0), V(0, 0, 1), V(0, 1, 0)];
   {
@@ -59,7 +62,7 @@
     g.dots.put(4, 0, 0, 0, 1.15); for (let i = 0; i < 5; i++) g.dots.paint(i, 0); for (let i = 0; i < 12; i++) g.frame.paint(i, 0); for (let i = 0; i < 4; i++) g.edge.paint(i, 4); for (let i = 0; i < 2600; i++) g.lines.paint(i, 0);
     [...X.gauss.passes.corner, ...X.gauss.passes.edge].forEach((p, i) => { const v = at3(...A.gmPlace(p)); [V(1, 0, 0), V(0, 1, 0), V(0, 0, 1)].forEach((d, k) => { along(g.cross, 3 * i + k, v.clone().addScaledVector(d, -2.9), v.clone().addScaledVector(d, 2.9)); g.cross.paint(3 * i + k, 0); }); });
     ['all empty', 'B and C filled', 'A and C filled', 'A and B filled'].forEach((t, i) => g.labels.push(word(t, CORNER[i].clone().multiplyScalar(1.05).add(V(0, CORNER[i].y > 0 ? 6 : -4, 0)), { pill: true })));
-    g.tag = word('', V(0, 0, 0), { token: 'ink', size: 13, pill: true }); g.labels.push(g.tag);
+    g.tag = word('this state', V(0, 0, 0), { token: 'ink', size: 13, pill: true }); g.labels.push(g.tag);
   }
   let made = null;
   function body() {
@@ -96,7 +99,7 @@
     gauss.used = n; for (let i = 0; i < 2600; i++) gauss.lines.fade(i, i < n ? 1 : 0);
   }
   const NAMED = { pair: { t: 'A pair', p: [0.5, 0.5, 0, 0], say: 'B and C are perfectly paired, and A is empty. Nothing is shared by all three.' }, ring: { t: 'The ring', p: [0.25, 0.25, 0.25, 0.25], say: 'Each two parties share one pair of Majorana halves. So all is shared by pairs, and the amount is zero. Read as three qubits, this state is a GHZ state in another basis.' }, w: { t: 'The W state', p: [0, 1 / 3, 1 / 3, 1 / 3], say: 'One hole, spread evenly over the three parties. No state of three single modes has more.' }, low: { t: 'The pass', p: X.gauss.passes.corner[0], say: 'Every way from the ring to an edge reaches at least this height. The lowest ways lead over such a point.' }, high: { t: 'The other saddle', p: X.gauss.passes.edge[0], say: 'On the straight way from the ring to the middle of an edge this is the highest point. Two directions lead down from it, and one leads up.' } };
-  function choose(p, name) { S.p = p; S.name = name || ''; const v = p ? at3(...A.gmPlace(p)) : V(0, 0, 0); gauss.here.put(0, v.x, v.y, v.z, 1); gauss.here.paint(0, 1); gauss.here.fade(0, p ? 1 : 0); gauss.tag.set ? gauss.tag.set(name || 'this state') : (gauss.tag.text = name || 'this state'); gauss.tag.at.set(v.x, v.y + 8, v.z); gauss.tag.alpha = p && S.id === 'gauss' ? 1 : 0; lab.touch(); stage.invalidate(); said(); }
+  function choose(p, name) { S.p = p; S.name = name || ''; const v = p ? at3(...A.gmPlace(p)) : V(0, 0, 0); gauss.here.put(0, v.x, v.y, v.z, 1); gauss.here.paint(0, 1); gauss.here.fade(0, p ? 1 : 0); gauss.tag.at.set(v.x, v.y + 8, v.z); gauss.tag.alpha = p && S.id === 'gauss' ? 1 : 0; lab.touch(); stage.invalidate(); said(); }
 
   /* ---------------------------------------------------------------- a ball and an ellipsoid in one box. Across: party A. Depth: party B. Up: party C */
   const put3 = (v) => V(v[0] * R, v[2] * R, v[1] * R), SEC = 72, RING = 96, box = { frame: crowd(rod(0.55), 12), dots: crowd(ball(2.4), 6), rings: crowd(K.solids.part(new T.TorusGeometry(2.5, 0.42, 10, 36), 0), 6), steps: crowd(rod(0.62), 12), lines: crowd(rod(0.24), 3 * SEC, false), circles: crowd(rod(0.3), 3 * RING, false), labels: [],
@@ -113,6 +116,11 @@
     }
     for (let i = 0; i < 6; i++) b.dots.paint(i, 0); for (let i = 0; i < 12; i++) b.steps.paint(i, 0); for (let i = 0; i < 3 * SEC; i++) b.lines.paint(i, 0);
   }
+  const four = { body: new T.Mesh(new T.BufferGeometry(), new T.MeshStandardMaterial({ roughness: 0.55, metalness: 0, side: T.DoubleSide })), top: crowd(ball(3), 1), labels: ['A', 'B', 'C', 'D'].map((t, i) => word(`in ${t}`, CORNER[i].clone().multiplyScalar(1.05).add(V(0, CORNER[i].y > 0 ? 6 : -4, 0)), { token: 'ink', pill: true })) };
+  four.body.castShadow = four.body.receiveShadow = true; four.body.frustumCulled = false; stage.scene.add(four.body); four.top.put(0, 0, 0, 0, 1); four.top.paint(0, 0);
+  /* the solid of all states with at least the chosen value */
+  function placeFour() { const m = solid(-S.at, Less, LESS), g = four.body.geometry; four.made = m; g.setAttribute('position', new T.Float32BufferAttribute(m.pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(m.nor, 3)); g.setIndex(m.idx); g.computeBoundingSphere(); stage.invalidate(); }
+  const showFour = (on) => { four.body.visible = on; four.top.show(on); four.labels.forEach((t) => { t.alpha = on ? 1 : 0; }); };
   const showBox = (on) => { for (const k of ['frame', 'dots', 'rings', 'steps', 'lines', 'circles']) box[k].show(on); box.solid.visible = box.glass.visible = on; box.labels.forEach((t) => { t.alpha = on ? 1 : 0; }); }, state1 = () => S.p || NAMED.w.p, arc1 = () => S.s;
   /* the ellipsoid is the unit ball under the root of C: a symmetric matrix with this square. Where it is flat, a hair of thickness is left, so that the light stays defined */
   function placeBox() {
@@ -127,7 +135,7 @@
   const C = X.cell, cell = { rods: crowd(rod(0.5), 24), big: crowd(ball(6, 32), 8), hollow: crowd(K.solids.part(new T.TorusGeometry(6, 0.34, 10, 48), 0), 24), small: crowd(ball(2.3), 24), pick: null, labels: [] }, put4 = (v) => { const p = A.cellPlace(v, S.turn); return V(p[0] * R, p[1] * R, p[2] * R); };
   cell.pick = new K.Picker(stage); cell.pick.add(cell.small.mesh, C.states.map((_, i) => ({ i })), 2.4);
   for (let i = 0; i < 24; i++) { cell.hollow.paint(i, 1); }
-  cell.tag = word('this state', V(0, 0, 0), { token: 'ink', size: 13, pill: true }); cell.ends = [0, 1].map(() => word('', V(0, 0, 0), { token: 'ink', size: 12.5, pill: true })); cell.labels.push(cell.tag, ...cell.ends);
+  cell.tag = word('this state', V(0, 0, 0), { token: 'ink', size: 13, pill: true }); cell.labels.push(cell.tag);
   function place() {
     const H = C.hidden.map(put4), w = A.cellWeights(S.state, S.L, S.rule), e = C.edges[S.state];
     C.edges.forEach(([a, b], i) => { along(cell.rods, i, H[a], H[b], i === S.state ? 2.1 : 1); cell.rods.paint(i, i === S.state ? 0 : 1); });
@@ -138,7 +146,7 @@
   }
 
   /* ---------------------------------------------------------------- views */
-  const VIEW = { box: { angle: { yaw: -0.52, pitch: 0.27, persp: 0.45 }, front: { yaw: 0, pitch: 0, persp: 0 }, top: { yaw: 0, pitch: Math.PI / 2, persp: 0 } }, gauss: { angle: { yaw: 0.42, pitch: 0.26, persp: 0.5 }, front: { yaw: 0, pitch: 0, persp: 0 }, top: { yaw: 0, pitch: Math.PI / 2, persp: 0 } }, cell: { angle: { yaw: -0.55, pitch: 0.32, persp: 0.6 }, front: { yaw: 0, pitch: 0, persp: 0 }, top: { yaw: 0, pitch: Math.PI / 2, persp: 0 } } };
+  const VIEW = { box: { angle: { yaw: -0.52, pitch: 0.27, persp: 0.45 }, front: { yaw: 0, pitch: 0, persp: 0 }, top: { yaw: 0, pitch: Math.PI / 2, persp: 0 } }, four: { angle: { yaw: 0.42, pitch: 0.26, persp: 0.5 }, front: { yaw: 0, pitch: 0, persp: 0 }, top: { yaw: 0, pitch: Math.PI / 2, persp: 0 } }, gauss: { angle: { yaw: 0.42, pitch: 0.26, persp: 0.5 }, front: { yaw: 0, pitch: 0, persp: 0 }, top: { yaw: 0, pitch: Math.PI / 2, persp: 0 } }, cell: { angle: { yaw: -0.55, pitch: 0.32, persp: 0.6 }, front: { yaw: 0, pitch: 0, persp: 0 }, top: { yaw: 0, pitch: Math.PI / 2, persp: 0 } } };
   const bounds = () => (S.id === 'box' ? new T.Box3(V(-R * 1.12, -R * 1.1, -R), V(R * 1.24, R * 1.08, R)) : S.id !== 'gauss' ? new T.Box3(V(-R * 1.08, -R * 1.08, -R * 1.08), V(R * 1.08, R * 1.08, R * 1.08)) : new T.Box3(V(-R * 1.06, -R * 1.2, -R), V(R * 1.06, R * 1.2, R))), home = () => stage.rig.frame(bounds(), { yaw: stage.rig.goal.yaw, pitch: stage.rig.goal.pitch, persp: stage.rig.goal.persp }, 1.08);
   const press = (sel, fn) => document.querySelectorAll(sel + ' button').forEach((b) => b.setAttribute('aria-pressed', String(fn(b))));
   function look(v, now) { const o = (VIEW[S.id] || {})[v]; if (!o) return; S.view = v; Object.assign(stage.rig.goal, o); stage.rig.go({ ...home(), ...o }, now); press('#cam', (b) => b.dataset.v === v); }
@@ -147,23 +155,24 @@
   function face(now) { if (S.party < 0) return look('angle', now); const o = { ...FACE[S.party], persp: 0.5 }; S.view = ''; press('#cam', () => false); Object.assign(stage.rig.goal, o); stage.rig.go({ ...home(), ...o }, now); }
   function select(id, now) {
     S.id = id; if (id === 'box' && !S.p) choose(NAMED.w.p.slice(), NAMED.w.t);
-    const g = id === 'gauss', c = id === 'cell', b = id === 'box', solidView = g || c || b;
+    const g = id === 'gauss', c = id === 'cell', b = id === 'box', f4 = id === 'four', solidView = g || c || b || f4;
     for (const k of ['frame', 'dots', 'rings', 'cross', 'here']) gauss[k].show(g);
     gauss.body.visible = g; gauss.cap.visible = g && S.party >= 0; gauss.labels.forEach((t) => { t.alpha = g ? 1 : 0; }); gauss.tag.alpha = g && S.p ? 1 : 0;
     for (const k of ['rods', 'big', 'hollow', 'small']) cell[k].show(c);
-    showBox(b);
+    showBox(b); showFour(f4); lab.mat.depthTest = !f4; gauss.here.show(g || f4); gauss.frame.show(g || f4); gauss.dots.show(g || f4); gauss.dots.fade(4, f4 ? 0 : 1); if (f4) { placeFour(); for (let i = 0; i < 12; i++) along(gauss.frame, i, ...gauss.halves[i], 1); }
     cell.labels.forEach((t) => { t.alpha = 0; }); cell.tag.alpha = c ? 1 : 0;
     floor.position.y = g ? -R * 1.34 : b ? -R * 1.16 : -R * 1.3; floor.visible = solidView;
     A.$('#stage').hidden = !solidView; A.$('#flat').hidden = solidView; A.$('.work').classList.toggle('split', solidView && !still); A.$('#cam').hidden = !solidView; A.$('#console').hidden = !solidView || still;
     if (g) { body(); square(); } else { gauss.sheet.visible = false; gauss.edge.show(false); gauss.lines.show(false); }
     if (c) place(); if (b) placeBox();
     press('#ex', (b) => b.dataset.id === id);
-    A.$('#hint').textContent = g ? 'Drag to turn, scroll to zoom. Click the solid to read a state' : b ? 'Drag to turn, scroll to zoom. Front and From above show two parties at a time' : 'Drag to turn, scroll to zoom. Click a small ball to choose a state';
+    A.$('#hint').textContent = g || f4 ? 'Drag to turn, scroll to zoom. Click the solid to read a state' : b ? 'Drag to turn, scroll to zoom. Front and From above show two parties at a time' : 'Drag to turn, scroll to zoom. Click a small ball to choose a state';
     fill();
+    if (g) choose(S.p, S.name);
     if (solidView) { setTimeout(() => stage.resize(), 30); stage.resize(); if (g && S.party >= 0) face(now); else look('angle', now); }
     theme();
     if (!still) { try { history.replaceState(null, '', location.pathname + location.search + (id === 'all' ? '' : '#' + id)); } catch (e) { /* file pages may refuse */ } }
-    A.say({ all: 'Three papers and their claims.', gauss: 'The tetrahedron of all states of three single modes.', box: 'A ball and an ellipsoid in one box.', cell: 'The 24 states and eight hidden states.', bell: 'Two Bell tables.' }[id]);
+    A.say({ all: 'Three papers and their claims.', gauss: 'The tetrahedron of all states of three single modes.', box: 'A ball and an ellipsoid in one box.', four: 'One particle that four parties share.', cell: 'The 24 states and eight hidden states.', bell: 'Two Bell tables.' }[id]);
   }
 
   /* ---------------------------------------------------------------- the panel beside the solid */
@@ -193,7 +202,7 @@
         h('div', {}, h('h3', {}, 'Two lines hold every state'), fan = h('div', { class: 'fig', id: 'fan' }), note('Across: the sum of the squares of three products of correlations, each of them through one party. Up: the amount GM2. Grey: states of three single modes on a grid. Ring: the chosen state. States with more modes lie between the same two lines. Squares: the critical ring of Majorana modes, cut into three equal parts. Its limit for many modes is known from field theory, one eighth of log 2, or 0.0866. Dashed: the largest quotient that was found.')),
         h('div', {}, h('h3', {}, 'The amount on three straight ways from the centre'), ways, note('Across: the distance from the centre, as in the solid. Dotted: the level of the slider.')),
         h('div', {}, h('h3', {}, 'One party maximally mixed'), seg('mix', 'The party that is maximally mixed', [['-1', 'None'], ['0', 'A'], ['1', 'B'], ['2', 'C']], String(S.party), (k) => { S.party = +k; square(); face(); }), note('That party is empty as often as it is filled. These states are a square through the centre. The solid is cut open along it. Its lines join states with equal amounts, in steps of 0.02; the thick one is at the height of the other saddles.')),
-        h('div', {}, h('h3', {}, 'With any number of modes'), fact('proved', 'Never negative, if one party is maximally mixed.', 'Proved by the deep pass on 1 January. ', h('a', { href: 'gaussian.html#proposition-4' }, 'A short proof')), fact('here', 'In that case the sharp bound is settled too.', 'The amount is at least one quarter of Tr(P \u2212 P\u00b2), where P holds the squares of the correlations between that party and a second one. One quarter is the best number. The deep pass expected it and left it open on 2 January; the ball in the box led to a proof. ', h('a', { href: 'gaussian.html#proposition-4' }, 'Statement and proof')), fact('here', 'Never negative at all, for free fermions.', 'And zero exactly for states that are built from pairs. This was open in the deep pass. This atlas proved it on 2 January. The deep pass has not rechecked it, and no human expert has read it. ', h('a', { href: 'gaussian.html#theorem-2' }, 'Statement and proof')), fact('here', 'And at most one half of log(125/81) for each mode of the smallest party.', 'Copies of the state in the middle of a face reach this value, and nothing else does. Proved in this atlas on 2 January, with the same limits. ', h('a', { href: 'gaussian.html#theorem-3' }, 'Statement and proof')), fact('here', 'And at least one sixteenth of the squares of what does not come from pairs.', 'Three products of correlations are zero for states that are built from pairs. The sum of their squares, divided by 16, is the best lower bound of this kind. ', h('a', { href: 'gaussian.html#theorem-2' }, 'Statement and proof')), fact('here', 'And at most 0.302 times the same sum.', 'So up to a factor of 4.9 the amount is a fixed part of that sum: three products of correlations, each of them through one party. And if the amount is small, then the state is close to one that is built from pairs, and how close does not depend on the size. ', h('a', { href: 'gaussian.html#theorem-8' }, 'Statement and proof')), fact('open', 'Open: more exact upper bounds, and other contractions.', '', h('a', { href: 'gaussian.html#s-what-is-open' }, 'The open questions'))));
+        h('div', {}, h('h3', {}, 'With any number of modes'), fact('proved', 'Never negative, if one party is maximally mixed.', 'Proved by the deep pass on 1 January. ', h('a', { href: 'gaussian.html#proposition-4' }, 'A short proof')), fact('here', 'In that case the sharp bound is settled too.', 'The amount is at least one quarter of Tr(P \u2212 P\u00b2), where P holds the squares of the correlations between that party and a second one. One quarter is the best number. The deep pass expected it and left it open on 2 January; the ball in the box led to a proof. ', h('a', { href: 'gaussian.html#proposition-4' }, 'Statement and proof')), fact('proved', 'Never negative at all, for free fermions.', 'And zero exactly for states that are built from pairs. This was open in the deep pass. This atlas proved it on 2 January, and an audit of the deep pass confirmed the proof. No human expert has read it. ', h('a', { href: 'gaussian.html#theorem-2' }, 'Statement and proof')), fact('proved', 'And at most one half of log(125/81) for each mode of the smallest party.', 'Copies of the state in the middle of a face reach this value, and nothing else does. Proved in this atlas on 2 January, and confirmed by the same audit. ', h('a', { href: 'gaussian.html#theorem-3' }, 'Statement and proof')), fact('proved', 'And at least one sixteenth of the squares of what does not come from pairs.', 'Three products of correlations are zero for states that are built from pairs. The sum of their squares, divided by 16, is the best lower bound of this kind. Confirmed by the same audit. ', h('a', { href: 'gaussian.html#theorem-2' }, 'Statement and proof')), fact('here', 'And at most 0.273 times the same sum.', 'So up to a factor of 4.4 the amount is a fixed part of that sum: three products of correlations, each of them through one party. And if the amount is small, then the state is close to one that is built from pairs, and how close does not depend on the size. ', h('a', { href: 'gaussian.html#theorem-8' }, 'Statement and proof')), fact('open', 'Open: more exact upper bounds, and other contractions.', '', h('a', { href: 'gaussian.html#s-what-is-open' }, 'The open questions'))));
       said();
     } else if (id === 'box') {
       const vol = h('div', { class: 'bigs' }), curve = h('div', { class: 'fig', id: 'curve' }), at = h('p', { class: 'note', id: 's-say' }), bars = h('div', {}), W = state1().slice(), lbl = ['all empty', 'B, C filled', 'A, C filled', 'A, B filled'];
@@ -211,6 +220,22 @@
         h('div', {}, h('h3', {}, 'The state'), h('div', { class: 'opt', id: 'named' }, Object.entries(NAMED).map(([k, n]) => h('button', { class: 'btn', 'data-k': k, onclick: () => pick(n.p, n.t) }, n.t))), bars, h('details', {}, h('summary', {}, 'Mix your own'), h('div', { class: 'even' }, [0, 1, 2, 3].map(own)), note('Four weights. The page divides them by their sum.'))),
         h('div', {}, h('h3', {}, 'One proof for two quantities'), range('weight', 'The number s', 0, 1.5, 0.01, S.s, (v) => { S.s = v; upd(); }, (v) => num(v, 2)), h('div', { class: 'opt', style: 'margin-top:9px' }, [[1, 'Four copies: s = 1'], [1.5, 'Three copies: s = 1.5']].map(([v, t]) => h('button', { class: 'btn', onclick: () => { const e = A.$('#weight'); e.value = v; e.dispatchEvent(new Event('input')); } }, t))), at, curve, note('The number s says how strongly the correlations between the parties count: the three numbers have the covariance 1 \u2212 s\u00b7S\u00b2/2, where the matrix S holds these correlations. Across: s. Up: the logarithm of the volume of the ball divided by that of the ellipsoid. Ring: GM2. Dashed: a lower bound for each s.')),
         h('div', {}, h('h3', {}, 'With any number of modes'), fact('here', 'The same, in more dimensions.', 'Then there are three groups of random numbers. GM2 is one half of their total correlation. This is never negative, and it is zero exactly if the groups are independent. That is the case exactly for states that are built from pairs. ', h('a', { href: 'gaussian.html#theorem-1' }, 'The identity'), ', ', h('a', { href: 'gaussian.html#theorem-2' }, 'the bounds')), fact('here', 'Three copies are enough for a bound.', 'The square of p3 is at most the product of the traces of the third powers of the three reduced states. They are equal exactly for states that are built from pairs. And the gap between them gives an upper bound of GM2, which is good if the correlations between the parties are weak. ', h('a', { href: 'gaussian.html#theorem-9' }, 'Statement and proof')), fact('here', 'Not for spins.', 'The ordinary partial transpose of spins is another map. For it the inequality is false.')));
+      upd();
+    } else if (id === 'four') {
+      const st = h('div', {}), many = h('div', { class: 'fig', id: 'many' }), size = h('p', { class: 'note', id: 'f4' }), lbl = ['in A', 'in B', 'in C', 'in D'];
+      const upd = () => {
+        const t = S.q.reduce((a, b) => a + b, 0) || 1, p = S.q.map((v) => v / t), v = A.share(p), some = p.filter((x) => x > 5e-4).length;
+        st.replaceChildren(h('div', { class: 'four' }, p.map((x, i) => [h('span', {}, lbl[i]), h('i', { style: `width:${(x * 100).toFixed(1)}%` }), h('b', {}, num(x, 3))])), h('p', { style: 'margin:7px 0 0' }, h('b', { style: 'font-weight:620' }, `Value ${num(v)}. `), some < 3 ? 'At most two parties share the particle, so the state is built from pairs.' : `${some === 3 ? 'Three' : 'All four'} parties share the particle.`));
+        const z = at3(...A.gmPlace(p)); gauss.here.put(0, z.x, z.y, z.z, 1); gauss.here.paint(0, 1); gauss.here.fade(0, 1); gauss.tag.at.set(z.x, z.y + 8, z.z); gauss.tag.alpha = 1; lab.touch(); stage.invalidate();
+        size.textContent = S.at > A.GM_TOP ? 'Only states that all four share reach this value: the solid no longer touches the faces.' : S.at > 1e-3 ? 'The solid touches each face around its middle. On a face only three parties share the particle.' : 'The whole tetrahedron without its six edges.';
+      }, pick = (q) => { S.q = q.slice(); q.forEach((v, i) => { const e = A.$('#q' + i); e.value = v; e.parentNode.querySelector('output').textContent = num(v, 2); }); upd(); };
+      four.pick = pick;
+      const d = A.shareBars(440, 220, css, 11); many.innerHTML = `<svg viewBox="0 0 440 220" role="img" aria-label="The value if the particle is spread evenly over 2 to 12 parties. It is zero for two and grows with their number">${d.svg}</svg>`;
+      con.replaceChildren(
+        h('div', {}, fact('here', 'The theorem holds for any number of parties.', 'The multi-entropy of q parties is at least one half of the sum of the entropies of the single parties. The two are equal exactly for states that are built from pairs. It needs 2 to the power q \u2212 1 copies of the state: four for three parties, eight for four. And it needs the signs that fermions get when copies are exchanged. Without them it is false from four parties on. ', h('a', { href: 'gaussian.html#theorem-10' }, 'Statement and proof')), note('Here: one particle that four parties share. A point of the tetrahedron says how likely it is found with each of them. On the six dark edges at most two share it, and the value is zero.'),
+          range('at', 'Show the states with at least', 0, Math.floor(A.SHARE_TOP * 1000) / 1000, 0.001, S.at, (v) => { S.at = v; placeFour(); upd(); }, (v) => num(v, 3)), size),
+        h('div', {}, h('h3', {}, 'One state'), h('div', { class: 'opt', id: 'named4' }, [['Two share it', [0.5, 0.5, 0, 0]], ['Three share it', [1 / 3, 1 / 3, 1 / 3, 0]], ['All four share it', [0.25, 0.25, 0.25, 0.25]], ['Mostly in A', [0.7, 0.1, 0.1, 0.1]]].map(([t, q]) => h('button', { class: 'btn', onclick: () => pick(q) }, t))), st, h('div', { class: 'even' }, [0, 1, 2, 3].map((i) => range('q' + i, lbl[i], 0, 1, 0.01, S.q[i], (v) => { S.q[i] = v; upd(); }, (v) => num(v, 2)))), note('Four weights. The page divides them by their sum.')),
+        h('div', {}, h('h3', {}, 'Shared evenly by more and more parties'), many, note('Up: the multi-entropy minus one half of the sum of the entropies. Two parties: zero.')));
       upd();
     } else if (id === 'cell') {
       const say = h('p', { id: 'cs' }, cellSay()), ld = h('div', { class: 'fig' }), rungs = () => { const d = A.ladder({ w: 430, col: css, now: S.L }); ld.innerHTML = `<svg viewBox="0 0 430 ${d.h}" role="img" aria-label="Four fragments and the largest visibility up to which hidden states can explain them: 1, three quarters, two thirds, one half">${d.svg}</svg>`; }, upd = () => { place(); say.textContent = cellSay(); rungs(); };
@@ -243,13 +268,13 @@
   stage.onclick = (x, y) => {
     if (S.id === 'box') return;
     if (S.id === 'cell') { const t = cell.pick.at(x, y); if (t) { S.state = t.i; place(); const e = A.$('#cs'); if (e) e.textContent = cellSay(); } return; }
-    const hit = ray(x, y).intersectObject(gauss.body)[0];
-    if (hit) { const p = A.gmState(hit.point.x / R, hit.point.z / R, hit.point.y / R).map((v) => Math.max(0, v)), s = p.reduce((a, b) => a + b, 0); choose(p.map((v) => v / s)); } else choose(null);
+    const f4 = S.id === 'four', hit = ray(x, y).intersectObject(f4 ? four.body : gauss.body)[0];
+    if (hit) { const p = A.gmState(hit.point.x / R, hit.point.z / R, hit.point.y / R).map((v) => Math.max(0, v)), s = p.reduce((a, b) => a + b, 0), q = p.map((v) => v / s); if (f4) four.pick(q); else choose(q); } else if (!f4) choose(null);
   };
   stage.canvas.addEventListener('pointermove', (e) => { if (S.id !== 'cell' || stage.rig.dragging) return; const b = stage.canvas.getBoundingClientRect(); stage.canvas.style.cursor = cell.pick.at(e.clientX - b.left, e.clientY - b.top) ? 'pointer' : ''; });
   stage.rig.home = home; stage.onresize = () => { stage.rig.go(home(), true); };
   const turn0 = stage.rig.turn.bind(stage.rig); stage.rig.turn = (a, b) => { turn0(a, b); S.view = ''; press('#cam', () => false); };
-  A.$('#ex').append(...[['all', 'All three'], ['gauss', 'Three parties'], ['box', 'Ball in a box'], ['cell', '24-cell'], ['bell', 'Bell tables']].map(([k, t]) => h('button', { 'data-id': k, onclick: () => select(k) }, t)));
+  A.$('#ex').append(...[['all', 'All three'], ['gauss', 'Three parties'], ['box', 'Ball in a box'], ['four', 'Four parties'], ['cell', '24-cell'], ['bell', 'Bell tables']].map(([k, t]) => h('button', { 'data-id': k, onclick: () => select(k) }, t)));
   A.$('#cam').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) look(b.dataset.v); });
   addEventListener('keydown', (e) => { if (e.target.closest && e.target.closest('input,select,dialog')) return; const i = +e.key; if (i >= 1 && i <= PARTS.length) select(PARTS[i - 1]); const v = { a: 'angle', f: 'front', t: 'top' }[e.key]; if (v) look(v); });
   addEventListener('atlas-layout', () => { setTimeout(() => stage.resize(), 30); setTimeout(() => stage.resize(), 240); });
@@ -257,7 +282,7 @@
     const dark = A.theme() === 'dark', P = mat.userData.u.tC.value;
     stage.theme(dark, dark ? '#131313' : '#f4f4f4');
     TONES.forEach((t, i) => P[i].set(t === 'surface' ? (dark ? '#8f8f8f' : '#d9d9d9') : css(t)));
-    gauss.body.material.color.set(dark ? '#7d7d7d' : '#9c9c9c'); gauss.body.material.emissive.set(dark ? '#1d1d1d' : '#000000'); gauss.cap.material.color.set(dark ? '#8f8f8f' : '#c4c4c4'); gauss.sheet.material.color.set(dark ? '#2e2e2e' : '#ffffff'); box.solid.material.color.set(dark ? '#8a8a8a' : '#a4a4a4'); box.solid.material.emissive.set(dark ? '#1a1a1a' : '#000000'); box.glass.material.color.set(dark ? '#bdbdbd' : '#6a6a6a');
+    gauss.body.material.color.set(dark ? '#7d7d7d' : '#9c9c9c'); gauss.body.material.emissive.set(dark ? '#1d1d1d' : '#000000'); gauss.cap.material.color.set(dark ? '#8f8f8f' : '#c4c4c4'); gauss.sheet.material.color.set(dark ? '#2e2e2e' : '#ffffff'); four.body.material.color.set(dark ? '#7d7d7d' : '#9c9c9c'); four.body.material.emissive.set(dark ? '#1d1d1d' : '#000000'); box.solid.material.color.set(dark ? '#8a8a8a' : '#a4a4a4'); box.solid.material.emissive.set(dark ? '#1a1a1a' : '#000000'); box.glass.material.color.set(dark ? '#bdbdbd' : '#6a6a6a');
     floor.material.opacity = dark ? 0.42 : 0.17;
     for (const t of lab.items) t.color.set(css(t.token === 'ink' ? 'ink' : 'ink-2'));
     stage.aim(V(-0.45, 1.3, 0.75), 190, V(0, 0, 0)); lab.touch(); stage.invalidate();
@@ -277,6 +302,6 @@
   if (still) pair(); else select(PARTS.includes(first) ? first : 'all', true);
   if (!still) choose(null); else gauss.tag.alpha = 0;
   window.atlasCounts = () => ({ claims: document.querySelectorAll('[data-claim]').length, quotes: document.querySelectorAll('table.claims blockquote').length, cards: document.querySelectorAll('[data-go]').length });
-  window.atlasView = { S, select, look, choose, solid, place, body, square, gauss, cell, box, placeBox, stage, lab, GM, SLOPE, Grid, NAMED, home, fill, T3: () => ({ stage }) };
+  window.atlasView = { S, select, look, choose, solid, place, body, square, gauss, cell, box, placeBox, four, placeFour, Less, LESS, stage, lab, GM, SLOPE, Grid, NAMED, home, fill, T3: () => ({ stage }) };
   window.atlasReady = document.fonts.ready.then(() => true);
 })();

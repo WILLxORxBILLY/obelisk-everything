@@ -155,7 +155,37 @@ A twelfth AI referee read only Proposition 4 (c), which settles a question that 
 | G56 | Letters with two meanings in one proof, inverses that were not shown to exist, a lost file name, and no word on whether we had searched the literature for (c) | fixed |
 | G57 | The referee found more. With $x=P-P^2$ also $GM_2\ge\tfrac12\operatorname{Tr}\log\tfrac{2-x}{2-2x}\ge\tfrac14\operatorname{Tr}x+\tfrac3{16}\operatorname{Tr}x^2$, and both numbers are the best ones | not in the note: the proof is longer, and nobody else has read it. It held in all tests. One short consequence is in section 6: the number 32/3 of another lane becomes 16/3 |
 
-After these two readings the proofs of Theorem 1 (b), Theorem 2, Proposition 4 (c) and Theorem 9 were written again in the shorter form. A new referee has this text now.
+After these two readings the proofs of Theorem 1 (b), Theorem 2, Proposition 4 (c) and Theorem 9 were written again in the shorter form.
+
+### The audit of the deep pass: Theorems 1 to 3
+
+This reading is not ours. The main session of the deep pass asked an auditor of its own to check version 14 of the note (`candidates-20270101/audit-X6`, version 122 of the deep pass). It derived every step of Theorems 1, 2 and 3 again by hand. It compared the formula with state vectors on 87 states with up to eight modes, tested each step on thousands of covariances, and searched for counterexamples by climbing, with end points at 50 and 60 digits. And it built the Lean files from scratch: 14 files without an error, and 138 theorems with the three standard axioms only. **Its result: 12 findings say "confirmed", three are low, and none is higher.** The deep pass now lists its Conjectures E and E* as theorems of this atlas. Both sessions are AI agents of the same family, and the auditor had read our proofs. So this is a second check, and not an independent discovery.
+
+| No. | What was wrong | What was done |
+|---|---|---|
+| G58 | X6-10: in Lean the upper bound is for the number of modes of the first party. The note says: of the smallest one. That step uses the symmetry of the parties, which is on paper | fixed: in the note, beside the theorem, and in the Lean file |
+| G59 | X6-11: two old labels in the Lean files. `one_party_mixed` is the sign in Proposition 4 and not its bound, and "Theorem 6 (c)" is part (d) now | fixed |
+| G60 | X6-12: the first page did not say that only one of the two agents had read the sharp form of Theorem 2. This is G36 and G45 again | fixed: the first page points to this log, which says who read which version |
+
+The audit knew version 14. So it does not cover the short proofs of version 17, Proposition 4 (c), Theorem 5 (c), Theorem 9 and Theorem 10.
+
+### The seventh reading: the short proofs, in their new form
+
+A thirteenth AI referee read version 17 as it stood after the two readings above: the first page, Theorem 1 (b) and (c), Theorem 2, Proposition 4 (c), Theorem 8 (b) and (c), and Theorem 9. It derived each step before it opened any file of this atlas. Then it tested them with its own programs: 23 states with 2 to 7 modes from the state vector, 48 covariances in exact fractions, 28,620 states with up to 30 modes and 196,380 with one party maximally mixed for the inequalities, the critical ring with up to 576 modes, and about 15,800 climbs. **Its verdict: each of these statements and proofs is correct.** It then looked at the newer text with Theorem 10, and found the one serious fault of this reading there.
+
+| No. | What was wrong | What was done |
+|---|---|---|
+| G61 | **A false sentence.** The first page said of "the Rényi-2 multi-entropy" that it is at least one half of the sum of the entropies, for any number of parties. Theorem 10 is about a contraction with the signs of fermions. For the multi-entropy of [GKS22], without signs, the sentence is false for every $q\ge4$. The referee gives a state: four single modes, and the sum of all basis states of even parity. It has $\tfrac74\log2$, and one half of the sum is $2\log2$ | fixed: on the first page, in the theorem, and on the papers page. Section 8 says why the signs are needed, with this state and a second one. Both are in the exact tests |
+| G62 | **A better number** in Theorem 2 (d): 0.2729 in place of 0.3016. No number below 0.26602 is possible | added, with the proof of the referee. We derived it again and tested each step on 4,000 states |
+| G63 | **A better number** in Theorem 8 (b): 0.41 in place of 0.61 | added, with the proof of the referee, derived and tested again |
+| G64 | "Climbs from random states ended at the same number." Many of its climbs ended at about one quarter | fixed: the text says where they ended |
+| G65 | $2^{5/4}$ is 2.378, and the text said 2.37 | fixed |
+| G66 | The list of the tests that run in double precision was too short | fixed |
+| G67 | Two conditions were missing: the intervals on the ring have fixed proportions, and Proposition 4 (b) answers a question only if the two other parties have enough modes | fixed |
+| G68 | Two sentences with an unclear word: whose faults the agents looked for, and "all values are known" | fixed |
+| G69 | The warning about states that are not Gaussian can be stronger: a climb found $GM_2=-0.137$ | the text has a state with a closed form now, with $-0.134$ |
+
+The referee did not check the outside literature, the history, the Lean files, Theorems 1 (a), 3, 5 (a) and (b), 6, 7 and 8 (a), or the proof of Theorem 10.
 
 ## B. The mathematics of the pictures
 

@@ -5,7 +5,7 @@
   const A = window.Atlas, X = (window.ATLAS || {}).papers, X2 = () => window.ATLAS.gaussian, f = (n) => +n.toFixed(2);
   if (!X) return;
   const font = "'Inter Atlas', Inter, system-ui, sans-serif";
-  A.PAPER_PARTS = ['all', 'gauss', 'box', 'cell', 'bell'];
+  A.PAPER_PARTS = ['all', 'gauss', 'box', 'four', 'cell', 'bell'];
   const T = (x, y, s, size, col, o) => { o = o || {}; return `<text x="${f(x)}" y="${f(y)}" font-size="${size}"${o.w ? ` font-weight="${o.w}"` : ''}${o.a ? ` text-anchor="${o.a}"` : ''}${o.r ? ` transform="rotate(${o.r} ${f(x)} ${f(y)})"` : ''}${o.halo ? ` stroke="${col(o.halo === 1 ? 'surface' : o.halo)}" stroke-width="3.4" stroke-linejoin="round" paint-order="stroke"` : ''} fill="${col(o.c || 'ink-2')}">${A.esc(s)}</text>`; };
 
   /* ---------------------------------------------------------------- three single modes: a state is four probabilities p0..p3 */
@@ -107,6 +107,28 @@
     const lA = at([0, 1, -1]), lB = at([-1, 0, -1]), lC = at([1, 1, 0]); S.push(T(lA[0] + 3, lA[1] + 15, 'A', s, col, { a: 'middle', c: 'ink' }), T(lB[0] - 9, lB[1] + 12, 'B', s, col, { a: 'middle', c: 'ink' }), T(lC[0] + 9, lC[1] + 4, 'C', s, col, { a: 'middle', c: 'ink' }));
     return { svg: S.join(''), w, h: H + 30, K, k };
   };
+  /* ---------------------------------------------------------------- one particle that q parties share: Theorem 10 of GAUSSIAN.md. p holds the probabilities to find it with each party.
+     The value is the Renyi-2 multi-entropy minus one half of the sum of the Renyi-2 entropies of the parties */
+  A.share = (p) => 0.5 * p.reduce((t, v) => t + Math.log(v * v + (1 - v) * (1 - v)), 0) - Math.log(p.reduce((t, v) => t + v * v, 0));
+  A.SHARE_TOP = A.share([0.25, 0.25, 0.25, 0.25]);
+  /* the same if the particle is spread evenly over q parties, for q from 2 to 12: one bar each */
+  A.shareBars = function (w, h, col, size, limit) {
+    const s = size || 11, l = 34, r = 8, t = 16, b = 34, Q = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], V = Q.map((q) => A.share(Array(q).fill(1 / q))), Y0 = 1.6, y = (v) => h - b - (v / Y0) * (h - t - b), bw = (w - l - r) / Q.length, S = [];
+    for (const v of [0, 0.5, 1, 1.5]) S.push(`<path d="M${l} ${f(y(v))}H${w - r}" stroke="${col('line')}" stroke-width="1"/>`, T(l - 6, y(v) + 4, v.toFixed(1), s, col, { a: 'end' }));
+    Q.forEach((q, i) => { const x = l + i * bw + bw * 0.18, k = bw * 0.64; S.push(`<rect data-share="${q}" data-v="${V[i].toFixed(9)}" x="${f(x)}" y="${f(y(V[i]))}" width="${f(k)}" height="${f(Math.max(0, y(0) - y(V[i])))}" fill="${col('ink-2')}"/>`, T(x + k / 2, h - b + 15, String(q), s, col, { a: 'middle' }), T(x + k / 2, y(V[i]) - 5, V[i].toFixed(2), s - 0.5, col, { a: 'middle', c: 'ink' })); });
+    if (limit) Q.slice(1).forEach((q, i) => S.push(`<path data-limit="${q}" d="M${f(l + (i + 1) * bw + bw * 0.18)} ${y(Math.log(q) - 1).toFixed(3)}h${f(bw * 0.64)}" stroke="${col('surface')}" stroke-width="1.4"/>`));
+    S.push(T(w - r, h - 4, 'number of parties that share the particle evenly', s, col, { a: 'end' }));
+    return { svg: S.join(''), w, h };
+  };
+  /* four parties: the value along three straight lines from the centre of the tetrahedron. Across: the distance from the centre, with 1 for the middle of an edge */
+  A.shareWays = function (w, h, col, size) {
+    const s = size || 11, l = 34, r = 10, t = 16, b = 34, X0 = 1.8, Y0 = 0.5, x = (v) => l + (v / X0) * (w - l - r), y = (v) => h - b - (v / Y0) * (h - t - b), S = [], ways = [['face', [1 / 3, 1 / 3, 1 / 3, 0], 1 / Math.sqrt(3)], ['edge', [0.5, 0.5, 0, 0], 1], ['corner', [1, 0, 0, 0], Math.sqrt(3)]];
+    for (const v of [0, 0.1, 0.2, 0.3, 0.4, 0.5]) S.push(`<path d="M${l} ${f(y(v))}H${w - r}" stroke="${col('line')}" stroke-width="1"/>`, T(l - 6, y(v) + 4, v.toFixed(1), s, col, { a: 'end' }));
+    for (const [k, p, d] of ways) S.push(`<path data-way="${k}" d="${Array.from({ length: 121 }, (_, i) => { const u = i / 120; return `${i ? 'L' : 'M'}${(x(u * d)).toFixed(3)} ${y(A.share(p.map((v) => u * v + (1 - u) / 4))).toFixed(3)}`; }).join('')}" fill="none" stroke="${col('ink')}" stroke-width="1.9"/>`);
+    S.push(ring(x(0), y(A.SHARE_TOP), 3.6, col), T(x(0) + 9, y(A.SHARE_TOP) - 4, `all four: ${A.SHARE_TOP.toFixed(4)}`, s, col, { c: 'ink' }), dot(x(1 / Math.sqrt(3)), y(A.share([1 / 3, 1 / 3, 1 / 3, 0])), 3, col), T(x(1 / Math.sqrt(3)) - 9, y(A.share([1 / 3, 1 / 3, 1 / 3, 0])) + 4, `three: ${A.share([1 / 3, 1 / 3, 1 / 3, 0]).toFixed(4)}`, s, col, { c: 'ink', a: 'end' }), dot(x(1), y(0), 3, col), T(x(1) + 4, y(0) - 9, 'two', s, col, { c: 'ink' }), dot(x(Math.sqrt(3)), y(0), 3, col), T(x(Math.sqrt(3)) + 4, y(0) - 9, 'one', s, col, { a: 'end', c: 'ink' }));
+    S.push(T(l, h - 4, 'centre', s, col), T(w - r, h - 4, 'distance from the centre', s, col, { a: 'end' }));
+    return { svg: S.join(''), w, h };
+  };
   /* the logarithm of the volume of the ball divided by that of the ellipsoid, over the number s. Below it the bound s * s * (the sum) / 16 */
   A.gmCurve = function (w, h, col, p, now, size) {
     const s = size || 11, l = 40, r = 16, t = 14, b = 36, Y0 = 0.6, x = (q) => l + (q / 1.5) * (w - l - r), y = (v) => h - b - (Math.min(v, Y0 * 1.05) / Y0) * (h - t - b), S = [], sum = A.gmSum(p), run = (fn) => { let d = ''; for (let n = 0; n <= 300; n++) { const q = n / 200, v = fn(q); d += (d ? 'L' : 'M') + f(x(q)) + ' ' + f(y(Number.isFinite(v) ? v : 9)); if (v > Y0) break; } return d; };
@@ -119,7 +141,7 @@
   };
   /* the sum of the squares of the three products of correlations, for three single modes: 32 times the sum over the six pairs of (p_i - p_j)^2 p_k p_l */
   A.gmSum = (p) => { let s = 0; for (let i = 0; i < 4; i++) for (let j = 0; j < i; j++) { const [k, l] = [0, 1, 2, 3].filter((q) => q !== i && q !== j); s += (p[i] - p[j]) ** 2 * p[k] * p[l]; } return 32 * s; };
-  A.GM_LINES = { low: 1 / 16, seen: 0.2660206861, high: (3 / Math.SQRT2) * Math.log(1 + Math.SQRT2) - Math.LN2 - 7 / 8 };
+  A.GM_LINES = { low: 1 / 16, seen: 0.2660206861, high: 0.2729 };
   const FAN = 36, fanGrid = []; for (let a = FAN; a >= 0; a--) for (let b = Math.min(a, FAN - a); b >= 0; b--) for (let c = Math.min(b, FAN - a - b); c >= 0; c--) { const d = FAN - a - b - c; if (d >= 0 && d <= c) fanGrid.push([a, b, c, d]); }
   const family = (al) => { const e = (1 - al) / 4; return [1 - 3 * e, e, e, e]; };
   /* the sum across, the amount up. One point for each state of three single modes on a grid, with all orders of the four numbers once. Every state of every size lies between the two straight lines */
@@ -132,7 +154,7 @@
     S.push(`<path data-family="1" d="${line({ pts: Array.from({ length: 241 }, (_, i) => { const p = family(1 - (i / 240) * (4 / 3)); return [x(A.gmSum(p)), y(A.gm(p).v)]; }) })}" fill="none" stroke="${col('ink')}" stroke-width="2.2"/>`);
     /* large systems lie there too: the critical ring, whose limit is known from conformal field theory */
     const R = X.ring, sq = (cx, cy, a) => `<rect ${a}x="${f(cx - 2.7)}" y="${f(cy - 2.7)}" width="5.4" height="5.4" fill="${col('ink')}" stroke="${col(o.page ? 'surface' : 'page')}" stroke-width="0.9"/>`; S.push(...R.map(([m, s, g]) => sq(x(s), y(g), `data-ring="${m}" `)), sq(x(0.4), y(0.0105), ''), T(x(0.4) + 9, y(0.0105) + 4, `critical ring, 3 to ${3 * R[R.length - 1][0]} modes`, s, col, { c: 'ink' }));
-    const u = o.page ? 'the sum' : '\u03a3'; S.push(T(x(1.24), y(K.low * 1.24) + 25, `${u} / 16`, s, col, { a: 'end', c: 'ink' }), T(x(0.707), y(0.222), `0.302 \u00d7 ${u}`, s, col, { c: 'ink', a: 'end' }), T(x(0.9), y(0.222), `0.266 \u00d7 ${u}`, s, col, { c: 'ink' }));
+    const u = o.page ? 'the sum' : '\u03a3'; S.push(T(x(1.24), y(K.low * 1.24) + 25, `${u} / 16`, s, col, { a: 'end', c: 'ink' }), T(x(0.785), y(0.222), `0.273 \u00d7 ${u}`, s, col, { c: 'ink', a: 'end' }), T(x(0.9), y(0.222), `0.266 \u00d7 ${u}`, s, col, { c: 'ink' }));
     if (o.now) S.push(ring(x(o.now[0]), y(o.now[1]), 4.6, col));
     S.push(T(w - r, h - 5, o.page ? 'sum of the squares of three products of correlations' : 'the sum \u03a3', s, col, { a: 'end' }), T(l - 7, 10, 'GM2', s, col, { a: 'end' }));
     return { svg: S.join(''), w, h, n: fanGrid.length, rings: R.length };
@@ -149,6 +171,7 @@
   };
   /* the figures of GAUSSIAN.md, by number: what is drawn, and what it says in words */
   A.gmFigures = {
+    4: (col) => { const a = A.shareWays(350, 262, col, 11.4), b = A.shareBars(360, 262, col, 11.4, 'ink'); return { w: 735, h: 262, svg: `${a.svg}<g transform="translate(375 0)">${b.svg}</g>`, label: 'Left: three curves that fall from 0.4463 in the centre of the tetrahedron: to 0.2169 in the middle of a face, and to zero in the middle of an edge and in a corner. Right: bars for 2 to 12 parties, from zero over 0.22 and 0.45 up to 1.49, each with a light line that comes closer and closer to its end.' }; },
     1: (col) => { const P = X2().picture, say = ['built from pairs', 'between the two', 'the largest value'], w = 245, S = [], n = (v) => v.toFixed(4); let H = 0; P.forEach((q, i) => { const p = q.p.map(([a, b]) => a / b), d = A.gmBox(w, col, p, { size: 11.4 }); H = d.h; S.push(`<g data-box="${i}" transform="translate(${i * w} 0)">${d.svg}${T(w / 2, d.h + 12, say[i], 11.8, col, { a: 'middle', c: 'ink', w: 620 })}${T(w / 2, d.h + 28, `GM2 = ${n(d.K.v)}`, 11.4, col, { a: 'middle', c: 'ink' })}${T(w / 2, d.h + 44, i ? `volume: ${(100 * d.K.part).toFixed(1)} % of the ball` : 'the ellipsoid is the ball', 11.4, col, { a: 'middle' })}</g>`); }); return { w: 735, h: H + 50, svg: S.join(''), label: 'Three boxes, each with an ellipsoid that touches all six sides, and the circle of the ball. Left: the ellipsoid is the ball, and GM2 is 0. Middle: it is a little thinner, and GM2 is 0.1039. Right: it is long and thin towards one corner, and GM2 is 0.2169, the largest value.' }; },
     2: (col) => { const a = A.gmFace(228, col, 11.4), b = A.gmSquare(252, col, 11), c = { w: 252, h: 236, svg: A.gmWays({ w: 252, h: 236, col, size: 11, small: 1 }) }, H = 262; return { w: 735, h: H, svg: `<g transform="translate(0 ${f((H - a.h) / 2)})">${a.svg}</g><g transform="translate(226 ${f((H - b.h) / 2)})">${b.svg}</g><g transform="translate(483 ${f((H - c.h) / 2)})">${c.svg}</g>`, label: 'Left: contour lines on a triangle, zero on the sides and largest in the middle. Middle: contour lines on a square, zero in the centre and in the corners. Right: the amount along three straight ways from the centre, two of them over a saddle.' }; },
     3: (col) => { const a = A.gmFan(400, 300, col, { size: 11.4 }), b = A.gmQuotient(310, 300, col, 11.4); return { w: 735, h: 300, svg: `${a.svg}<g transform="translate(425 0)">${b.svg}</g>`, label: `Left: ${a.n} grey points between two straight lines through zero, a thick curve that begins and returns at zero, and ${a.rings} squares for the critical ring that come to rest at 0.087. Right: a curve that rises from 0.183 over 0.25 to 0.266 and falls to one sixteenth.` }; },

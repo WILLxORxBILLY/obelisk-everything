@@ -2,6 +2,7 @@
   Theorem 3 (a) of GAUSSIAN.md, as a statement about real matrices. Agent-written. Lean 4.15.0 with Mathlib v4.15.0.
   Γ is the covariance of two parties: a real antisymmetric matrix on m ⊕ n, where m belongs to A and n to B, with 1 - ΓᵀΓ positive semidefinite. O = (1 + Γ)(1 - Γ)⁻¹.
   `gaussian_top` bounds the product of the minors on A and on B. With Theorem 1 it says GM₂ ≤ k/2 · log (125/81): m has 2k elements if A has k modes.
+  Here A is the first party. That each of the three parties may be the first one is not proved here: it is the symmetry in Definition 2 of the note.
   `sector_top` is the same for a complex Hermitian h with 1 - h and 1 + h positive semidefinite; h = -iΓ gives the real statement.
   The proof is that of the note, with these changes. The inequality of the arithmetic and the geometric mean takes the place of Hadamard's inequality.
   The quadratic form of the estimate is written as a sum of squares. And η = 1 is not a limit: there the condition (10) is used with 9/10 in place of η.

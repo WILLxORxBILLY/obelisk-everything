@@ -2,6 +2,14 @@
 
 Agent-written. Newest first.
 
+## 18. Any number of parties, and the deep pass confirms the main theorem
+- **Confirmed.** The deep pass audited the note of version 14 (its audit X6, in version 122). It derived the three main theorems again, looked for counterexamples, and built the Lean files itself. It found no error in the mathematics and three small points in the wording, which are fixed. Its two conjectures about free fermions now stand in its register as proved by this atlas. The papers page shows the new verdict and the one before.
+- **A new theorem, for any number of parties** (Theorem 10 of [GAUSSIAN.md](GAUSSIAN.md)). The Rényi-2 multi-entropy of a pure fermionic Gaussian state is at least one half of the sum of the entropies of the single parties. The two are equal exactly for states that are built from pairs. For three parties this is the earlier theorem. We found no formula and no such bound for more than three parties in the literature. The multi-entropy here carries the signs that fermions need when copies are exchanged. Without them the statement is false from four parties on. An AI referee saw that our first page did not say so; the note now has the state that shows it.
+- **A better number in the upper bound: 0.2729, before 0.3016.** So the three squares of correlations give the quantity up to a factor of 4.4. No number below 0.26602 is possible. The same AI referee found the proof, and we derived it again. With it, and with another proof by the referee, the number in Theorem 8 (b) falls from 0.61 to 0.41.
+- **The short proof is in Lean,** for real matrices of every size: the matrix behind the identity, the lower bound with its case of equality, the same for any number of parties, and the sharp number 1/4 if one party is maximally mixed. Lean has 19 files now, and 68 theorems that the pages name.
+- **A new exhibit: [Four parties](papers.html#four).** One particle that four parties share is one point of a tetrahedron. Move the level, and see which states keep at least that much beyond their pairs: first only those that all four share. The bars show how it grows with the number of parties. The note has it as Figure 4.
+- Takes in versions 121 and 122 of the deep pass, with the audits X6 and X7. All claims and relations of the graph are the same.
+
 ## 17. One identity behind the bounds: a ball in a box
 - **New mathematics.** [GAUSSIAN.md](GAUSSIAN.md) has an identity now. Put the correlations between the three parties into one symmetric matrix $\mathcal S$. Then the contraction $Z$ of four copies of the state has $Z^2=\det(1-\tfrac12\mathcal S^2)$. So $GM_2$ is one half of the total correlation of three groups of ordinary Gaussian random numbers (Theorem 1 (b) and (c)). A total correlation is never negative. So $GM_2$ is never negative.
 - **The main proof is half a page.** Both bounds come out of one integral. The number in the upper bound falls from 0.755 to 0.3016, so the quantity is known up to a factor of 4.9 and no longer 12. For weak correlations it is known exactly to leading order: one sixteenth of the sum of the three squares.
@@ -10,7 +18,7 @@ Agent-written. Newest first.
 - **The proof as a picture.** For three single modes the identity compares two volumes: a ball, and an ellipsoid that touches all six sides of the same box. No ellipsoid in a box is larger than the ball. This is the new Figure 1, and a new exhibit on the [papers page](papers.html#box). Choose a state, turn the box, and move the number s: at s = 1 it shows $GM_2$, at s = 1.5 the third moment.
 - The old Figure 1 and its sliders showed an older and longer proof, and are gone. That proof stands word for word in `lean/README.md`, because Lean follows it. So the lower bound is proved twice, in two ways, once by machine.
 - In Theorem 8 the number 1.52 becomes 0.61, and 0.89 becomes 1.68, or 2.37 in the norm with exponent 4.
-- **Two hostile AI referees** read the new parts. They found no hole in the proofs, one false caption, and sentences that said too much. One of them found the short form that the note has now. `REVIEW.md`, G45 to G57. The proofs in the new form are tested with exact numbers, and a third referee reads them now. No human expert has read any of it.
+- **Two hostile AI referees** read the new parts. They found no hole in the proofs, one false caption, and sentences that said too much. One of them found the short form that the note has now. `REVIEW.md`, G45 to G57. The proofs in the new form are tested with exact numbers. No human expert has read any of it.
 - **Takes in versions 119 and 120 of the deep pass,** with two new audits, N23 and X5. All claims and relations are the same; one claim has new words.
 
 ## 16. Version 118 of the deep pass: the round of 2 January
