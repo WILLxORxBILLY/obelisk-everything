@@ -1244,7 +1244,9 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   can be made step by step and means x, and by step 100's `twice` the two pairs of turns give the same sign factor twice,
   so x's own sign whatever y's charge. So every start thing with a neighbour has a made double, in meaning and sign. (Asked
   of Pusey to check on signed words.)
-**Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
-Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
-mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
-history (the shared count is step 176's, not open); Turok, last on Common_14 (no report since); Finster, the ten words (not merged here).
+**Who is on what (as last reported, Jan 2, 03:25 UTC), to keep the sessions from doing the same work twice:** Ellis, "Force the
+minus" (Billy's word): who sees plus or minus, after runs 91 and 92; open from run 92: where the branch comes from. Pusey,
+after steps 398 to 422: checking Lincoln's one-neighbour double on signed words; open from 422: who holds the 216 answers
+together. Lincoln, attacks on the reader and places (start-fork E6, who-acts, rounds 52 and 54). Maldacena, after step 280
+(the attack on 374). Turok, Pusey's general rule p(u) t(u, v) = p(v) t(v, u) in one native model, after Common_15 to 20.
+Finster, the ten words (not merged here).
