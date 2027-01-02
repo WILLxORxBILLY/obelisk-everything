@@ -1,0 +1,2 @@
+function wt(x){let k=0;while(x){x&=x-1;k++}return k}
+const out=[];for(let n=3;n<=10;n++){const N=1<<n;let count=0;for(let m=0;m<N;m++){let parity=0;for(let x=0;x<N;x++)if((x&m)===m)parity^=1;if(parity!==+(m===N-1))throw Error("coefficient");count++;}out.push({n,checked:count,properDegree:N-1,minOddQuestionProducts:n-1});}console.log(JSON.stringify(out,null,2));
