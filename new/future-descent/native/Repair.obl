@@ -1,0 +1,52 @@
+model Repair {
+ port [p0,p1]
+ compare = [[0, 1], [1, 0]]
+}
+pc = other(p0,p1)
+fix0 = turn(p1,turn(p0,turn(p0,turn(p0,p0))))
+fix1 = turn(p1,turn(p0,turn(p0,turn(p0,p1))))
+fix2 = turn(p1,turn(p0,turn(p0,turn(p0,pc))))
+fix3 = turn(p1,turn(p0,turn(p1,turn(p0,p0))))
+fix4 = turn(p1,turn(p0,turn(p1,turn(p0,p1))))
+fix5 = turn(p1,turn(p0,turn(p1,turn(p0,pc))))
+fix6 = turn(p1,turn(p0,turn(pc,turn(p0,p0))))
+fix7 = turn(p1,turn(p0,turn(pc,turn(p0,p1))))
+fix8 = turn(p1,turn(p0,turn(pc,turn(p0,pc))))
+fix9 = turn(p1,turn(p0,turn(p0,turn(p1,p0))))
+fix10 = turn(p1,turn(p0,turn(p0,turn(p1,p1))))
+fix11 = turn(p1,turn(p0,turn(p0,turn(p1,pc))))
+fix12 = turn(p1,turn(p0,turn(p1,turn(p1,p0))))
+fix13 = turn(p1,turn(p0,turn(p1,turn(p1,p1))))
+fix14 = turn(p1,turn(p0,turn(p1,turn(p1,pc))))
+fix15 = turn(p1,turn(p0,turn(pc,turn(p1,p0))))
+fix16 = turn(p1,turn(p0,turn(pc,turn(p1,p1))))
+fix17 = turn(p1,turn(p0,turn(pc,turn(p1,pc))))
+fix18 = turn(p1,turn(p0,turn(p0,turn(pc,p0))))
+fix19 = turn(p1,turn(p0,turn(p0,turn(pc,p1))))
+fix20 = turn(p1,turn(p0,turn(p0,turn(pc,pc))))
+fix21 = turn(p1,turn(p0,turn(p1,turn(pc,p0))))
+fix22 = turn(p1,turn(p0,turn(p1,turn(pc,p1))))
+fix23 = turn(p1,turn(p0,turn(p1,turn(pc,pc))))
+fix24 = turn(p1,turn(p0,turn(pc,turn(pc,p0))))
+fix25 = turn(p1,turn(p0,turn(pc,turn(pc,p1))))
+fix26 = turn(p1,turn(p0,turn(pc,turn(pc,pc))))
+read t0p0 = [compare(p0,p0),compare(p0,p0),compare(p0,p0),compare(p0,p0),compare(p0,p0),compare(p0,p0),compare(p0,p0),compare(p0,p0),compare(p0,p0),compare(p1,p0),compare(p1,p0),compare(p1,p0),compare(p1,p0),compare(p1,p0),compare(p1,p0),compare(p1,p0),compare(p1,p0),compare(p1,p0),compare(pc,p0),compare(pc,p0),compare(pc,p0),compare(pc,p0),compare(pc,p0),compare(pc,p0),compare(pc,p0),compare(pc,p0),compare(pc,p0)]
+read t0p1 = [compare(p0,p1),compare(p0,p1),compare(p0,p1),compare(p0,p1),compare(p0,p1),compare(p0,p1),compare(p0,p1),compare(p0,p1),compare(p0,p1),compare(p1,p1),compare(p1,p1),compare(p1,p1),compare(p1,p1),compare(p1,p1),compare(p1,p1),compare(p1,p1),compare(p1,p1),compare(p1,p1),compare(pc,p1),compare(pc,p1),compare(pc,p1),compare(pc,p1),compare(pc,p1),compare(pc,p1),compare(pc,p1),compare(pc,p1),compare(pc,p1)]
+read t1p0 = [compare(p0,p0),compare(p0,p0),compare(p0,p0),compare(p1,p0),compare(p1,p0),compare(p1,p0),compare(pc,p0),compare(pc,p0),compare(pc,p0),compare(p0,p0),compare(p0,p0),compare(p0,p0),compare(p1,p0),compare(p1,p0),compare(p1,p0),compare(pc,p0),compare(pc,p0),compare(pc,p0),compare(p0,p0),compare(p0,p0),compare(p0,p0),compare(p1,p0),compare(p1,p0),compare(p1,p0),compare(pc,p0),compare(pc,p0),compare(pc,p0)]
+read t1p1 = [compare(p0,p1),compare(p0,p1),compare(p0,p1),compare(p1,p1),compare(p1,p1),compare(p1,p1),compare(pc,p1),compare(pc,p1),compare(pc,p1),compare(p0,p1),compare(p0,p1),compare(p0,p1),compare(p1,p1),compare(p1,p1),compare(p1,p1),compare(pc,p1),compare(pc,p1),compare(pc,p1),compare(p0,p1),compare(p0,p1),compare(p0,p1),compare(p1,p1),compare(p1,p1),compare(p1,p1),compare(pc,p1),compare(pc,p1),compare(pc,p1)]
+read t2p0 = [compare(p0,p0),compare(p1,p0),compare(pc,p0),compare(p0,p0),compare(p1,p0),compare(pc,p0),compare(p0,p0),compare(p1,p0),compare(pc,p0),compare(p0,p0),compare(p1,p0),compare(pc,p0),compare(p0,p0),compare(p1,p0),compare(pc,p0),compare(p0,p0),compare(p1,p0),compare(pc,p0),compare(p0,p0),compare(p1,p0),compare(pc,p0),compare(p0,p0),compare(p1,p0),compare(pc,p0),compare(p0,p0),compare(p1,p0),compare(pc,p0)]
+read t2p1 = [compare(p0,p1),compare(p1,p1),compare(pc,p1),compare(p0,p1),compare(p1,p1),compare(pc,p1),compare(p0,p1),compare(p1,p1),compare(pc,p1),compare(p0,p1),compare(p1,p1),compare(pc,p1),compare(p0,p1),compare(p1,p1),compare(pc,p1),compare(p0,p1),compare(p1,p1),compare(pc,p1),compare(p0,p1),compare(p1,p1),compare(pc,p1),compare(p0,p1),compare(p1,p1),compare(pc,p1),compare(p0,p1),compare(p1,p1),compare(pc,p1)]
+read t3p0 = [compare(fix0,p0),compare(fix1,p0),compare(fix2,p0),compare(fix3,p0),compare(fix4,p0),compare(fix5,p0),compare(fix6,p0),compare(fix7,p0),compare(fix8,p0),compare(fix9,p0),compare(fix10,p0),compare(fix11,p0),compare(fix12,p0),compare(fix13,p0),compare(fix14,p0),compare(fix15,p0),compare(fix16,p0),compare(fix17,p0),compare(fix18,p0),compare(fix19,p0),compare(fix20,p0),compare(fix21,p0),compare(fix22,p0),compare(fix23,p0),compare(fix24,p0),compare(fix25,p0),compare(fix26,p0)]
+read t3p1 = [compare(fix0,p1),compare(fix1,p1),compare(fix2,p1),compare(fix3,p1),compare(fix4,p1),compare(fix5,p1),compare(fix6,p1),compare(fix7,p1),compare(fix8,p1),compare(fix9,p1),compare(fix10,p1),compare(fix11,p1),compare(fix12,p1),compare(fix13,p1),compare(fix14,p1),compare(fix15,p1),compare(fix16,p1),compare(fix17,p1),compare(fix18,p1),compare(fix19,p1),compare(fix20,p1),compare(fix21,p1),compare(fix22,p1),compare(fix23,p1),compare(fix24,p1),compare(fix25,p1),compare(fix26,p1)]
+prove derive([t0p0,t0p1,t1p0,t1p1,t2p0,t2p1],t3p0)
+prove derive([t0p0,t0p1,t1p0,t1p1,t2p0,t2p1],t3p1)
+refute covers([t0p1,t1p0,t1p1,t2p0,t2p1],t0p0)
+refute covers([t0p0,t1p0,t1p1,t2p0,t2p1],t0p1)
+refute covers([t0p0,t0p1,t1p1,t2p0,t2p1],t1p0)
+refute covers([t0p0,t0p1,t1p0,t2p0,t2p1],t1p1)
+refute covers([t0p0,t0p1,t1p0,t1p1,t2p1],t2p0)
+refute covers([t0p0,t0p1,t1p0,t1p1,t2p0],t2p1)
+refute covers([t0p0,t0p1,t1p0,t1p1],t3p0)
+prove force(t0p1,0,t3p0,"free")
+read match = [compare(fix0,pc),compare(fix1,p0),compare(fix2,p1),compare(fix3,p1),compare(fix4,pc),compare(fix5,p0),compare(fix6,p0),compare(fix7,p1),compare(fix8,pc),compare(fix9,p0),compare(fix10,p1),compare(fix11,pc),compare(fix12,pc),compare(fix13,p0),compare(fix14,p1),compare(fix15,p1),compare(fix16,pc),compare(fix17,p0),compare(fix18,p1),compare(fix19,pc),compare(fix20,p0),compare(fix21,p0),compare(fix22,p1),compare(fix23,pc),compare(fix24,pc),compare(fix25,p0),compare(fix26,p1)]
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,match,0)

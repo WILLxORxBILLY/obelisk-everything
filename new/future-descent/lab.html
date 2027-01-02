@@ -1,0 +1,213 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Future descent • An experimental atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9eeea;color:#122f37;font:16px/1.42 system-ui,sans-serif}
+main{max-width:1330px;margin:0 auto;background:#fffef8;padding:24px 34px 27px;min-height:100vh}
+header,footer,.flex,nav,#ctl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}header,footer{justify-content:space-between;color:#26625f;font:600 12px/1.5 monospace;letter-spacing:.085em}
+header{border-bottom:2px solid;padding-bottom:12px}footer{padding-top:13px;font-size:11px}nav{padding:14px 0 8px;gap:6px}
+button,select{cursor:pointer;background:#f5f6f0;font:inherit;color:#143d44;padding:7px 10px;border:1px solid #c4d1ca;border-radius:4px}
+button:hover,button:focus-visible,select:focus-visible{outline:2px solid #d7983b}nav button{font:600 13px system-ui;padding:8px 11px}button.on{color:white;background:#103740;border-color:#103740}
+h1{font:normal 42px/1.13 Georgia,serif;letter-spacing:-.026em;margin:12px 0 7px}p{margin:0}#note{color:#445e5e;max-width:990px}
+#ctl{margin:16px 0 10px;min-height:46px;background:#edf2ed;padding:9px 14px;font-size:14px;border:1px solid #d8e1da}
+label{display:flex;align-items:center;gap:8px}input{accent-color:#087773;max-width:165px}svg{display:block;width:100%;height:auto}
+svg text{font-family:system-ui,sans-serif;fill:#163942}svg text.m{font-family:monospace}svg text.heavy{font-weight:650}
+#stage{border:1px solid #c9d5cf;background:#fdfdf8;overflow:auto}#foot{margin-top:13px;border-left:4px solid #c07137;padding:5px 14px;max-width:1100px;font-size:15px}a{color:#136360}svg [data-i]{cursor:pointer}
+@media(max-width:850px){main{padding:14px}h1{font-size:31px}svg{min-width:850px}#stage:before{content:'Scroll horizontally to inspect the entire figure';display:block;color:#58716e;padding:6px 9px;font-size:12px}}
+@page{size:1320px 975px;margin:0}
+@media print{body,main{background:#fffef8}main{min-height:0}nav,footer,#ctl,#stage:before{display:none}#stage{margin-top:20px;overflow:hidden}#foot{font-size:17px}h1{margin-top:24px}#note{font-size:18px;max-width:1200px}}
+</style>
+<main><header><span>OBELISK &nbsp; / &nbsp; FUTURE DESCENT &nbsp; + &nbsp; 02 JAN 2027</span><span id="plate"></span></header><nav></nav>
+<h1></h1><p id="note"></p><div id="ctl"></div><div id="stage"></div><div id="foot"></div>
+<footer><span>Exact finite model · isolated branch from cccd56c7</span><div class="flex"><button onclick="saveSVG()">Save SVG</button><button onclick="window.print()">Print view</button><button onclick="go(idx)">Reset plate</button></div></footer></main>
+<script>
+const D=DATA_HERE, $=id=>document.getElementById(id), C=['#007770','#b6552d','#4c61a7'],ink='#163942',teal=C[0],rust=C[1],blue=C[2],pale='#e5eeea',paper='#fffef8',gray='#586e71',gold='#dd9d30',K=['A','B','C'];
+const titles=['One turn closes the missing futures','From three readings to ten residents','The price of a positive advance','A program you can measure','Two locally perfect releases can conflict','How much coherence can coexist?','Two classical bits recover the joint optimum'];
+const names=['Closure','Loader','Advance','3D plate','Overlap','Visibility','Routing'];
+const notes=[
+'Each point names an entire periodic future by its first three charges. Compose two original phases to see where the result has to live.',
+'The first three charges determine every later reading. To load the positive program, the installer must choose one of four affine recipes.',
+'Select any of the 27 starts. Each column is the state after one issued write. The unchanging address list runs left to right.',
+'An axonometric view of the STEP geometry. Each cylinder encodes one directed turn. Rotate the view or pick a post to inspect its dimensions.',
+'Freeze either operand in a named basis state. A joint channel must also respect orthogonality between different inputs with the same output.',
+'Each arm varies independently while all other arms are fixed at arbitrary basis labels. Visibility is the surviving off-diagonal multiplier.',
+'Fourier measurement produces frequencies a and b. The receiver sees a special marker or a ternary bucket. Count all 27 shared vectors.'
+];
+const feet=[
+'The 12 original phases already contain every ordered pair. All 27 triples appear after one composition step. The original 12 phases form only one of the three cycles.',
+'The loader assumes two oriented constants and a selector. Each field entry is derived from the measured branch and retained inputs. Preparing a bank is separate from advancing it.',
+'The ten-role witness proves the minimum number of roles. The 100-turn word is an upper bound. Endpoints use the next phase code, so iteration needs no replacement.',
+'The STEP model is a metrological encoding of an address list, with millimetres chosen for illustration. Reimport recovers the 100 instructions and verifies all 27 trajectories.',
+'At balanced visibility exact complex overlap needs environment dimension 53. Reading only real parts lowers the minimum to 27. No spatial or Hilbert geometry follows from the original turn.',
+'The counting average computes a channel bound under a supplied complex coherent service. It is independent of physical sampling or scheduling. The resource comparison on the right is specific to three arms.',
+'The pivot must be a repeated value when one exists. For distinct entries each must win one third of the weight after the orientation coin. Removing the special marker fails at a = 0.'
+];
+let idx=0,svg='';
+const F=(x,y,s,c=ink,n=16,a='start',cl='')=>'<text class="'+cl+'" x="'+x+'" y="'+y+'" text-anchor="'+a+'" style="fill:'+c+';font-size:'+n+'px">'+s+'</text>';
+const L=(x,y,u,v,c='#b9ccc7',w=1,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+const R=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>';
+const O=(x,y,r,c,s='none',w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'"/>';
+const path=(a,c,w=2)=>'<polyline points="'+a.map(x=>x.join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';
+const lbl=(x,y,s,c=gray)=>F(x,y,s,c,14,'start','m');
+const box=(x,y,w,h)=>R(x,y,w,h,'#eff3ed',7);
+const sel=(id,title,opts,i=0)=>'<label>'+title+'<select id="'+id+'">'+opts.map((t,j)=>'<option '+(j==i?'selected':'')+' value="'+j+'">'+t+'</option>').join('')+'</select></label>';
+const slide=(id,t,m,v,low=0)=>'<label>'+t+'<input id="'+id+'" type="range" min="'+low+'" max="'+m+'" value="'+v+'"></label>';
+const num=i=>+$(i).value, triple=i=>D.labels[i].slice(0,3), group=i=>i<0?2:D.orbits.findIndex(v=>v.includes(i)), tag=i=>['Added 12-cycle','Original 12-cycle','Added 3-cycle'][group(i)];
+function chip(x,y,u,s=38){return R(x,y,s,s,C[u],4)+F(x+s/2,y+.66*s,K[u],paper,s*.49,'middle','heavy')}
+function pick(i,val,child,title){return '<g data-i="'+i+'" data-v="'+val+'"><title>'+title+'</title>'+child+'</g>'}
+function frac(t){let a=t.split('/');return +a[0]/(a[1]||1)}
+function dot(i,j){return [...trits(i)].reduce((s,b,k)=>s+b*trits(j)[k],0)%3}
+const trits=i=>i.toString(3).padStart(3,'0'),words=D.labels.map(x=>x.slice(0,3));
+titles.push('A fixed combiner repairs exactly two slots');
+names.push('Combine');
+notes.push('Take any two installed banks. Eight corresponding writes already give the right output. The two remaining charges use six local operations and no new reference.');
+feet.push('All 729 pairs pass the repair. Dark cells in the matrix mark pairs where the direct ten turns would fail. The zero intermediate is a permitted silent profile. It never appears as a final stored charge.');
+function combine(){
+ let a=num('a'),b=num('b'),t=D.turn[a][b],u=D.ten[a],v=D.ten[b],w=D.ten[t];
+ let wrong=(x,y)=>D.ten[D.turn[x][y]].some((t,i)=>(t+D.ten[x][i]+D.ten[y][i])%3);
+ let z=lbl(43,49,'CASE MATRIX   /   27 × 27')+lbl(530,49,'INSTALLED ROLES   /   0–9');
+ for(let x=0;x<27;x++)for(let y=0;y<27;y++)z+='<g data-pair="'+x+','+y+'"><title>'+triple(x)+' with '+triple(y)+'</title>'+R(66+15*y,83+15*x,14,14,(x==a&&y==b)?gold:wrong(x,y)?ink:'#ccdfd8',1)+'</g>';
+ for(let i of [0,9,18,26])z+=F(73+15*i,72,triple(i),gray,13,'middle','m')+F(58,94+15*i,triple(i),gray,13,'end','m');
+ z+=F(60,531,'648 failures of direct substitution',rust,18,'start','heavy')+F(60,559,'Click a matrix cell to inspect it.',gray,16);
+ let na=u.map((x,k)=>(6-x-v[k])%3);
+ [u,v,na,w].forEach((r,k)=>{let y=88+72*k;z+=F(530,y+24,['Actor','Target','Direct','Repaired'][k],k==2?rust:ink,16);
+ r.forEach((q,j)=>{let x=626+j*51;z+=chip(x,y,q,40);if(!k)z+=F(x+20,y-9,j,gray,13,'middle');if(k==2&&q!=w[j])z+=L(x,y+45,x+40,y+45,rust,4)})});
+ z+=box(523,381,627,173)+F(547,417,triple(a)+' ⊳ '+triple(b)+'  =  '+triple(t),ink,25,'start','m');
+ [2,6].forEach((i,k)=>{let r=k?w[7]:w[3],s=k?w[9]:w[8],X=w[k?5:1],d=(r+1)^(s+1),e=d&&d!=X+1?d^(X+1):d,l=q=>q?K[q-1]:'Ø';
+ z+=F(545,463+47*k,'Slot '+i+'   '+l(r+1)+' ⊕ '+l(s+1)+' = '+l(d)+'    T('+l(X+1)+', '+l(d)+') = '+l(e)+'    '+l(X+1)+' ⊕ '+l(e)+' = '+K[w[i]],ink,18,'start','m')});
+ return z
+}
+function go(i){
+ idx=i;document.querySelector('nav').innerHTML=names.map((x,k)=>'<button class="'+(k==i?'on':'')+'" onclick="go('+k+')">0'+(k+1)+' &nbsp; '+x+'</button>').join('');
+ document.querySelector('h1').textContent=titles[i];$('note').textContent=notes[i];$('foot').textContent=feet[i];
+ $('plate').textContent='PLATE 0'+(i+1)+' / 08';
+ const starts=sel('h','Start',words,1);
+ $('ctl').innerHTML=[
+ sel('a','Actor',D.old.map(triple))+sel('b','Target',D.old.map(triple),1)+slide('rot','Phase offset',12,0)+'<button onclick="advance()">Advance both</button>',
+ starts+'<button onclick="next()">Next phase</button>',
+ starts+sel('machine','Program',['10 roles • all hit','4 roles • ordinary'])+slide('step','After write',100,37)+'<button onclick="move(-1)">−</button><button onclick="move(1)">+</button><button onclick="next()">Next round</button>',
+ slide('rot','Azimuth',360,326)+slide('tilt','Elevation',80,32,14)+slide('step','Write',100,28,1),
+ slide('p','First arm %',100,50)+slide('q','Second arm %',100,50)+'<button onclick="preset(100,100)">Perfect on both</button><button onclick="preset(50,50)">Balanced</button>',
+ sel('d','Register', ['3 labels','9 labels','27 labels','81 labels'],2)+slide('k','Arms',12,3,1),
+ sel('a','Frequency a',words.map((_,k)=>trits(k)),5)+sel('b','Frequency b',words.map((_,k)=>trits(k)),11)+slide('r','Shared vector',26,4)+sel('mode','Marker',['Four messages','Broken • erase marker'])+'<button onclick="defect()">Expose failure</button>',sel('a','Actor',words,1)+sel('b','Target',words,3)
+ ][i];draw()
+}
+function advance(){for(const j of ['a','b'])$(j).value=(num(j)+1)%12;draw()}
+function next(){$('h').value=words.indexOf(D.labels[num('h')].slice(1,4));draw()}
+function move(s){$('step').value=num('step')+s;draw()}
+function defect(){$('a').value=0;$('b').value=1;$('r').value=0;$('mode').value=1;draw()}
+function preset(a,b){$('p').value=a;$('q').value=b;draw()}
+function closure(){
+ let a=D.old[num('a')],b=D.old[num('b')],c=D.turn[a][b],z='';
+ let g=[1,0,2],colors=[blue,teal,rust];
+ g.forEach((j,k)=>{
+ let h=D.orbits[j],x=218+390*k,y=241,r=k==2?87:143,pp=h.map((id,t)=>{let u=2*Math.PI*(t+num('rot'))/h.length;return [x+r*Math.sin(u),y-r*Math.cos(u)]});
+ z+=F(x,45,tag(h[0]),colors[k],19,'middle','heavy')+path([...pp,pp[0]],'#a6c2c0',2)+F(x,y+8,h.length,colors[k],44,'middle','heavy')+F(x,y+32,'phases',gray,14,'middle');
+ pp.forEach(([X,Y],t)=>{let id=h[t],sel=id==a||id==b,col=id==c?rust:sel?teal:paper;
+ let node=O(X,Y,26,col,colors[k],2)+F(X,Y+5,triple(id),col==paper?ink:paper,15,'middle','m');
+ let [xx,yy]=pp[(t+1)%pp.length],r0=Math.atan2(yy-Y,xx-X);
+ z+=F((X+xx)/2,(Y+yy)/2+4,'›',gray,18,'middle').replace('<text','<text transform="rotate('+(180*r0/Math.PI)+' '+(X+xx)/2+' '+(Y+yy)/2+')"');
+ z+=k==0?pick('b',D.old.indexOf(id),node,'Use '+triple(id)+' as target'):node})
+ });
+ z+=box(32,444,1136,120)+lbl(55,478,'POINTWISE TURN')+F(55,525,triple(a)+' ⊳ '+triple(b)+'  =  '+triple(c),ink,27,'start','m');
+ [a,b,c].forEach((id,j)=>{z+=F(428,477+32*j,['Actor','Target','Result'][j],gray,14);[...D.labels[id]].forEach((w,k)=>z+=chip(501+34*k,456+32*j,K.indexOf(w),27))});
+ return z+F(940,483,D.old.includes(c)?'Old phase':'Forced addition',rust,19,'start','heavy')+lbl(940,518,tag(c))
+}
+function loader(){
+ let h=num('h'),[x,y,v]=D.four[h],u=(3+y-x)%3,w=(3+v-x)%3,choice=(i,j)=>j==0?i==0?1:72:(i+j)%3==0?160:278,ids=[1,72,160,278],col=['#08756b','#5168a4','#ae562f','#805381'];
+ let m=choice(u,w),z=lbl(42,49,'RELATIVE INPUTS   u = y − x  /  v = z − x');
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+ let a=96+j*110,b=92+i*96,mm=choice(i,j),c=col[ids.indexOf(mm)];
+ let u0=R(a,b,101,86,c,4)+F(a+50,b+35,'u'+i+'   v'+j,paper,17,'middle','m')+F(a+50,b+63,'Leaf '+(ids.indexOf(mm)+1),paper,16,'middle');
+ if(u==i&&w==j)u0+=O(a+85,b+15,7,'#ffd976');z+=pick('h',x*9+((i+x)%3)*3+(j+x)%3,u0,'Choose this input')}
+ z+=F(96,405,'No complete line fits one chart.',rust,17,'start','heavy');
+ z+=lbl(526,49,'TWO ADAPTIVE TESTS');let nodes=[[832,107,'v = 0',true],[660,200,'u = 0',!w],[1004,200,'u + v = 0',w]];
+ ids.forEach((a,k)=>{let X=575+170*k,Y=306;z+=L(k<2?660:1004,200,X,Y,m==a?ink:'#b7c4c3',m==a?3:1)+R(X-68,Y-25,136,76,m==a?col[k]:pale,6)+F(X,Y+5,'Leaf '+(k+1),m==a?paper:ink,18,'middle','heavy')+F(X,Y+29,D.book[a].nodes.length+' terms',m==a?paper:gray,14,'middle')});
+ z+=L(832,107,660,200,w?'#bccaca':ink,2)+L(832,107,1004,200,w?ink:'#bccaca',2);
+ nodes.forEach(([x,y,v,on])=>z+=R(x-76,y-23,152,46,on?ink:pale,4)+F(x,y+6,v,on?paper:ink,18,'middle','m'));
+ z+=lbl(610,403,'Left = yes   /   Right = no   /   Dots mark the input');
+ z+=box(36,437,1128,125)+lbl(62,476,'MEASURED INPUT')+F(62,528,triple(h),ink,32,'start','m')+F(211,515,'→',gray,25);
+ D.ten[h].forEach((t,j)=>z+=chip(275+63*j,469,t,49)+F(300+j*63,543,j,gray,15,'middle','m'));
+ return z+F(940,494,'Leaf '+(ids.indexOf(m)+1),col[ids.indexOf(m)],24,'start','heavy')+lbl(940,526,D.book[m].nodes.length+' shared terms')
+}
+function advancePlot(){
+ let m=num('machine'),h=num('h'),v=[...(m?D.four:D.ten)[h]],P=m?D.p4:D.p10,A=[v.slice()],hit=[];
+ for(let [a,b] of P){hit.push(v[a]!=v[b]);v[b]=(6-v[a]-v[b])%3;A.push(v.slice())}
+ $('step').max=P.length;let n=num('step'),w=1025/A.length,q=298/v.length,X=101+n*w;
+ let z=lbl(38,40,'ROLE')+lbl(102,40,'START')+lbl(968,40,'AFTER '+P.length+' WRITES');
+ v.forEach((_,i)=>z+=F(68,78+i*q+q*.48,i,gray,16,'middle','m'));
+ A.forEach((arr,j)=>{let x=101+j*w;arr.forEach((b,i)=>z+=pick('step',j,R(x,72+i*q,w-.55,q-2,C[b]),'Write '+j+' / role '+i+' = '+K[b]));if(j%10==0||m)z+=F(x+w/2,60,j,gray,12,'middle','m')});
+ z+=R(X-1,65,w+1,310,'none').replace('fill=','stroke="#142c36" stroke-width="3" fill=')+box(38,398,1123,159);
+ z+=lbl(63,431,'WRITE '+n+' / '+P.length)+F(63,474,n?P[n-1][0]+' → '+P[n-1][1]:'Start',ink,27,'start','heavy')+F(63,523,n?(hit[n-1]?'Positive':'Silent'):'No writes yet',n&&hit[n-1]?teal:rust,17);
+ A[n].forEach((b,i)=>z+=chip(233+i*63,453,b,49)+F(257+i*63,530,i,gray,14,'middle','m'));
+ return z+lbl(900,432,'COMPLETE ROUND')+F(900,473,hit.filter(Boolean).length+' / '+P.length+' hits',teal,25,'start','heavy')+F(900,521,triple(h)+' → '+D.labels[h].slice(1,4),ink,21,'start','m')
+}
+function program(){
+ let r=num('rot')*Math.PI/180,t=num('tilt')*Math.PI/180,step=num('step'),a=Math.cos(r),b=Math.sin(r),c=Math.cos(t),s=Math.sin(t),sc=6.4;
+ function X(i,j,h=0){let u=i-22.5,v=j-22.5;return [396+(a*u-b*v)*sc,321+((b*u+a*v)*s-h*c)*sc]}
+ let z=lbl(36,40,'ADDRESS FIELD   /   5 mm PITCH');
+ let pts=[[-7,-7],[51,-7],[51,51],[-7,51]].map(a=>X(...a));
+ z+='<polygon fill="#dfe9e3" stroke="#82a29d" points="'+pts.map(t=>t.join(',')).join(' ')+'"/>'+path([X(-6,-5.5),X(-2,-5.5)],rust,6);
+ let posts=D.p10.map(([i,j],k)=>[k,...X(5*(k%10),5*Math.floor(k/10)),(1.6*(i+1))*c*sc,(.8+j*.1)*sc]);
+ for(let [j,x,y,h,w] of posts.sort((a,b)=>a[2]-b[2])){
+  let col=j+1==step?rust:C[D.p10[j][0]%3],e=(Y,f)=>'<ellipse cx="'+x+'" cy="'+Y+'" rx="'+w+'" ry="'+w*s+'" fill="'+f+'" stroke="#fffef8" stroke-width=".6"/>';
+  z+=pick('step',j+1,e(y,col)+R(x-w,y-h,2*w,h,col)+e(y-h,j+1==step?'#ffb648':'#a8ccc7'),'Write '+(j+1)+'  /  '+D.p10[j].join(' → '))
+ }
+ let [i,j]=D.p10[step-1];
+ return z+box(763,55,393,490)+lbl(792,95,'SELECTED CYLINDER  '+step+' / 100')+F(792,151,'Role '+i+' → '+j,ink,33,'start','heavy')+
+ lbl(792,196,'HEIGHT   /   ACTOR')+F(792,232,(1.6*(i+1)).toFixed(1)+' mm',teal,28)+lbl(792,276,'RADIUS   /   TARGET')+F(792,312,(.8+j*.1).toFixed(1)+' mm',teal,28)+
+ L(792,338,1122,338)+lbl(792,372,'x = '+5*((step-1)%10)+' mm      y = '+5*Math.floor((step-1)/10)+' mm')+
+ F(792,411,'Height = 1.6 (actor + 1)',ink,17)+F(792,441,'Radius = 0.8 + 0.1 target',ink,17)+F(792,495,'102 solids validated after import',gray,16)+lbl(36,564,'Orange key at the origin side   •   Color cycles by actor mod 3')
+}
+function overlap(){
+ let p=num('p')/100,q=num('q')/100,d=1-p*p-q*q,y=516-412*q,x=100+412*p,ok=num('p')+num('q')<=100,z='';
+ z+='<path d="M100 104 L512 104 L512 516 H100 Z" fill="#f7ded3"/><path d="M100 104 L512 516 H100 Z" fill="#cbe7de"/>';
+ for(let k=0;k<=4;k++){let X=100+k*103,Y=516-k*103;z+=L(X,104,X,516,paper)+L(100,Y,512,Y,paper)+F(X,539,k/4,gray,14,'middle')+F(84,Y+4,k/4,gray,14,'end')}
+ z+=L(100,104,512,516,teal,2)+lbl(100,73,'q  /  SECOND ARM')+lbl(375,567,'p  /  FIRST ARM')+F(175,459,'Jointly feasible',teal,20,'start','heavy')+F(345,185,'Infeasible',rust,20,'start','heavy');
+ z+=path(Array.from({length:91},(_,i)=>[100+412*Math.cos(i*Math.PI/180),516-412*Math.sin(i*Math.PI/180)]),rust)+O(x,y,10,ok?teal:rust,ink,3);
+ z+=box(583,54,578,493)+lbl(616,94,'ONE OVERLAP TEST   /   GRAM OF THREE CELLS');
+ let M=[[1,p,0],[p,1,q],[0,q,1]];M.forEach((r,i)=>r.forEach((v,j)=>z+=R(616+79*j,126+i*56,72,49,v==1?teal:paper,3)+F(652+79*j,157+i*56,v.toFixed(2),v==1?paper:ink,16,'middle','m')));
+ z+=lbl(888,141,'CORNER DETERMINANT')+F(888,182,d.toFixed(4),d<0?rust:ink,28)+F(888,227,'The arc is only the',gray)+F(888,252,'three-cell test.',gray);
+ return z+L(616,312,1126,312)+lbl(616,346,'COMPLETE CHANNEL   /   p + q ≤ 1')+F(616,393,ok?'A joint release exists':'No joint release',ok?teal:rust,30,'start','heavy')+F(616,440,'p + q = '+(p+q).toFixed(2),ink,21)+
+ F(616,482,ok?(p+q==1?'Boundary environment dimension '+(p*q==0?27:53):'Inside the overlap triangle.'):(d>=0?'The corner alone misses this failure.':'Even the corner excludes these overlaps.'),ink,17)
+}
+function visibility(){
+ let n=[3,9,27,81][num('d')],k=num('k'),p=D.vis[n],act=p[k-1],W=x=>80+(x-1)*54,Y=y=>461-357*y;
+ let z=lbl(42,49,'OPTIMAL RETAINED COHERENCE   /   '+n+' LABELS');
+ for(let i=0;i<=5;i++){z+=L(80,Y(i/5),680,Y(i/5),'#c9d4cc')+F(67,Y(i/5)+6,(i/5).toFixed(1),gray,15,'end')}
+ let base=p.map((f,i)=>[W(i+1),Y(1/(i+1))]),joint=p.map((f,i)=>[W(i+1),Y(frac(f))]);
+ z+=path(base,rust,2)+path(joint,teal,3);
+ joint.forEach(([x,y],i)=>z+=pick('k',i+1,O(x,y,i+1==k?9:5,i+1==k?gold:teal,ink)+F(x,490,i+1,gray,15,'middle'),p[i]));
+ z+=F(390,522,'Number of independent inputs',gray,16,'middle')+L(101,555,140,555,teal,4)+F(155,560,'Joint channel',ink,16)+L(349,555,388,555,rust,3)+F(402,560,'Calibrated tree   1 / k',ink,16);
+ let labels=['Calibrated tree','Upper bound without a message','Joint optimum'],val=[1/3,(n+1)/(3*n+1),(n+1)/(3*n)];
+ z+=box(722,48,438,511)+lbl(747,88,'k = '+k+'   /   EXACT FRACTION')+F(747,129,act,ink,act.length>25?16:21,'start','m')+F(747,181,frac(act).toFixed(6),teal,31,'start','heavy')+L(747,206,1130,206)+lbl(747,240,'THREE INPUTS   /   MAGNIFIED GAPS');
+ val.forEach((v,i)=>{let y=279+i*85;z+=F(747,y,labels[i],ink,15)+F(1133,y,v.toFixed(6),ink,15,'end','m')+L(747,y+21,1133,y+21,'#ccd8d2',3)+O(755+365*((v-1/3)/(val[2]-1/3)),y+21,7,[rust,blue,teal][i])});
+ return z+F(747,526,'Dot scale runs from 1/3 to the joint value.',gray,14)
+}
+function routing(){
+ let a=num('a'),b=num('b'),r=num('r'),bad=num('mode'),msg=i=>!a&&!bad?3:dot(a,i),choice=i=>msg(i)==dot(b,i)?b:0;
+ let loss=i=>a==0&&b!=0&&choice(i)!=0||a==b&&b!=0&&choice(i)!=a;
+ let z=lbl(46,53,'SHARED VECTORS    /    27 EQUALLY WEIGHTED SEEDS');
+ for(let i=0;i<27;i++){
+  let X=45+(i%9)*71,Y=82+Math.floor(i/9)*79,c=loss(i)?rust:choice(i)?teal:blue;
+  z+=pick('r',i,R(X,Y,62,71,c,4)+F(X+31,Y+25,trits(i),paper,16,'middle','m')+F(X+31,Y+51,msg(i)==3?'★':msg(i),paper,19,'middle','heavy')+(i==r?O(X+53,Y+10,6,gold):''),'Shared vector '+trits(i))
+ }
+ let S=Array.from({length:27},(_,i)=>i),fail=S.filter(loss).length,w=S.filter(i=>choice(i)).length;
+ z+=F(45,347,'Tile label = shared vector. Large digit = message.  ★ = zero marker.',gray,15);
+ let yy=398;for(let [l,t,c]of [['Choose b (nonzero)',w,teal],['Choose baseline 0',27-w,blue],['Wrong majority',fail,rust]]){
+ z+=F(45,yy,l,ink,16)+R(245,yy-14,325,16,pale)+R(245,yy-14,325*t/27,16,c)+F(590,yy,t+' / 27',ink,16,'start','m');yy+=58}
+ return z+box(730,51,424,492)+lbl(755,95,'MEASURED FREQUENCIES')+F(755,139,'a = '+trits(a)+'    b = '+trits(b),ink,23,'start','m')+lbl(755,191,'SEED   '+trits(r))+
+ F(755,234,'Message   '+(msg(r)==3?'★':msg(r)),teal,26,'start','heavy')+F(755,276,'Receiver bucket    '+dot(b,r),ink,19)+L(755,307,1127,307)+
+ F(755,359,'Translate by −'+trits(choice(r)),ink,22,'start','m')+F(755,416,loss(r)?'Wrong repeated value':a&&b&&a!=b?'Three distinct values':'Repeated value kept',loss(r)?rust:teal,22,'start','heavy')+
+ F(755,478,fail?'The missing marker matters.':'Every seed passes for this pair.',gray,17)+lbl(755,511,'27² PAIRS  /  2 ORIENTATIONS')
+}
+function draw(){
+ let content=[closure,loader,advancePlot,program,overlap,visibility,routing,combine][idx]();
+ svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" role="img" aria-label="'+names[idx]+'"><style>text{font-family:system-ui,sans-serif}text.m{font-family:monospace}.heavy{font-weight:650}</style>'+R(0,0,1200,590,'#fdfdf8')+content+'</svg>';
+ $('stage').innerHTML=svg
+}
+function saveSVG(){
+ let a=document.createElement('a');a.download='Descent-0'+(idx+1)+'.svg';a.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)
+}
+$('stage').onclick=e=>{let s=e.target.closest('[data-pair]');if(s){let [a,b]=s.dataset.pair.split(',');$('a').value=a;$('b').value=b;draw();return}let t=e.target.closest('[data-i]');if(t){$(t.dataset.i).value=t.dataset.v;draw()}};
+$('ctl').oninput=draw;go(0)
+</script></html>

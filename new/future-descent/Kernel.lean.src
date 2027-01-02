@@ -1,0 +1,130 @@
+import Std
+namespace Plane
+inductive C where | a | b | c deriving DecidableEq, Repr
+open C
+def t : C → C → C
+ | a,a => a | b,b => b | c,c => c
+ | a,b | b,a => c
+ | b,c | c,b => a
+ | a,c | c,a => b
+
+def encode : C → Bool × Bool
+ | a => (true,false) | b => (false,true) | c => (true,true)
+
+def f18 (x y : Bool × Bool) :=
+ if ((x.1 && y.2) ^^ (x.2 && y.1)) then (x.1 ^^ y.1,x.2 ^^ y.2) else y
+
+theorem actual (x y : C) : encode (t x y) = f18 (encode x) (encode y) := by
+  cases x <;> cases y <;> rfl
+theorem reverse (u x : C) : t u (t u x) = x := by
+  cases u <;> cases x <;> rfl
+theorem allPairs (x y : C) : t (t x y) x = y := by
+  cases x <;> cases y <;> rfl
+
+def fourth (x y z : C) := t b (t a (t y (t x z)))
+theorem relation (x y z : C) : fourth y z (fourth x y z) = t a (t b x) := by
+  cases x <;> cases y <;> cases z <;> rfl
+theorem affinity (x y z u v w : C) :
+    fourth (t u x) (t v y) (t w z) = t (fourth u v w) (fourth x y z) := by
+  cases x <;> cases y <;> cases z <;> cases u <;> cases v <;> cases w <;> rfl
+
+-- Rectangle parity for one bit of an independent preparation.
+def clear (f : C → C → Bool) := ((f a a ^^ f a b) ^^ (f b a ^^ f b b)) = false
+theorem sep (f g : C → Bool) : clear (fun x y => f x ^^ g y) := by
+  dsimp only [clear]
+  cases f a <;> cases f b <;> cases g a <;> cases g b <;> rfl
+inductive Program : (C → C → Bool) → Prop
+ | seed (f g : C → Bool) : Program (fun x y => f x ^^ g y)
+ | add {f g} : Program f → Program g → Program (fun x y => f x y ^^ g x y)
+theorem closed {f} (p : Program f) : clear f := by
+  induction p with
+  | seed u v => exact sep u v
+  | @add f g _ _ hf hg =>
+    dsimp only [clear] at *
+    generalize f a a = p, f a b = q, f b a = r, f b b = s at *
+    generalize g a a = i, g a b = j, g b a = k, g b b = l at *
+    revert hf hg
+    decide +revert
+theorem separated_failure : ¬Program (fun x y => (encode (t x y)).1) := by
+  intro h
+  have e := closed h
+  exact Bool.noConfusion e
+
+-- In a possible one-dimensional extension all extra rows agree at one case.
+-- Hence they cannot be involved in ANY reversible positive triangle.
+theorem outside_block {V : Type} (p : V → Bool) (read : V → C) (c0 : C)
+    (same : ∀ v, p v = true → read v = c0)
+    (x y z : V) (par : p z = (p x ^^ p y))
+    (xy : read x ≠ read y) (yz : read y ≠ read z) (xz : read x ≠ read z) :
+    p x = false ∧ p y = false ∧ p z = false := by
+  cases hx : p x <;> cases hy : p y <;> simp [hx,hy] at par
+  · simp [par]
+  · exact False.elim (yz ((same y hy).trans (same z par).symm))
+  · exact False.elim (xz ((same x hx).trans (same z par).symm))
+  · exact False.elim (xy ((same x hx).trans (same y hy).symm))
+
+-- INSERT CHECKPOINT
+
+def join (x y : Array C) := (List.zipWith t x.toList y.toList).toArray
+def step (u : Array C × Bool) (ij : Nat × Nat) :=
+ let x := u.1[ij.1]?.getD a
+ let y := u.1[ij.2]?.getD a
+ (u.1.setIfInBounds ij.2 (t x y),
+  u.2 && decide (ij.1 < u.1.size ∧ ij.2 < u.1.size ∧ x ≠ y))
+def check (ij : Nat × Nat) :=
+ let (i,j) := ij
+ let x := bank[i]?.getD #[]
+ let y := bank[j]?.getD #[]
+ let w := hull[i]?.getD #[]
+ let v := hull[j]?.getD #[]
+ order.foldl step (x,true) == (y,true) &&
+   (w.extract 1 12 ++ w.extract 0 1 == v) && (x[0]? == w[0]?) && x.size == 10
+set_option maxRecDepth 9000
+set_option maxHeartbeats 6000000
+theorem advance : phase.all check = true ∧ phase.map Prod.fst = List.range 27 := by decide
+def from2 (ij : Nat × Nat) :=
+  join (original[ij.1]?.getD #[]) (original[ij.2]?.getD #[])
+def num : C → Nat | a => 0 | b => 1 | c => 2
+def position (x : Array C) :=
+  num (x[0]?.getD a) * 9 + num (x[1]?.getD a) * 3 + num (x[2]?.getD a)
+def belongs (x : Array C) := hull[position x]? == some x
+theorem full : hull.map position = List.range 27 ∧
+   seeds.map from2 = hull ∧
+   (hull.all fun x => hull.all fun y => belongs (join x y)) = true := by decide
+abbrev G := Bool × Bool
+def add (x y : G) : G := (x.1 ^^ y.1,x.2 ^^ y.2)
+def load (u : Array C) :=
+ let x := encode (u[0]?.getD a)
+ let y := encode (u[1]?.getD a)
+ let z := encode (u[2]?.getD a)
+ let h := f18 (encode a) (f18 (encode b) x)
+ let j := f18 (encode a) (f18 (encode b) y)
+ let r := f18 (add x h) z
+ let s := f18 h z
+ let w := f18 (add y j) s
+ [x,h,add h (f18 h (add z r)),z,y,j,add j (f18 j (add w s)),w,r,s]
+theorem loader : hull.map load = bank.toList.map (fun v => v.toList.map encode) := by decide
+#print axioms loader
+#print axioms actual
+#print axioms relation
+#print axioms affinity
+#print axioms closed
+#print axioms separated_failure
+#print axioms outside_block
+#print axioms advance
+#print axioms full
+
+-- Eliminate the putative two ordinary messages by the balanced collision count.
+-- For n=26 nonzero frequencies, three times the forced collision count exceeds 650.
+theorem collision (u v : Nat) (h : u + v = 26) :
+     650 < 3 * (u * (u-1) + v * (v-1)) := by
+  have a : u < 27 := by omega
+  have b : v < 27 := by omega
+  have t : ∀ x y : Fin 27, x.val + y.val = 26 →
+      650 < 3 * (x.val * (x.val-1) + y.val * (y.val-1)) := by decide
+  exact t ⟨u,a⟩ ⟨v,b⟩ h
+-- Integer cross products for the two different contracts.
+theorem strict : 1 * 41 < 14 * 3 ∧ 14 * 81 < 28 * 41 := by decide
+#print axioms collision
+#print axioms strict
+end Plane
