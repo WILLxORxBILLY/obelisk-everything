@@ -1,0 +1,62 @@
+model Corner {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+g1 = p0
+g2 = p1
+g4 = p2
+g8 = p3
+g16 = p4
+g32 = p5
+g64 = p6
+g128 = p7
+g3 = produce(g1,g2)
+case room = [g8,other(p1,p3),other(other(p0,p1),p3),other(p2,p3),other(other(p0,p2),p3),other(other(p1,p2),p3),other(other(p0,p3),p5),other(other(p1,p3),p5),other(other(other(p0,p1),p3),p5),other(other(other(p1,p2),p3),p5),other(p3,p7),other(other(p1,p3),p7),other(other(other(p0,p1),p3),p7),other(other(p2,p3),p7),other(other(other(p0,p2),p3),p7),other(other(other(p1,p2),p3),p7),other(other(p3,p5),p7),other(other(other(p2,p3),p5),p7),other(other(other(other(p0,p2),p3),p5),p7),other(other(other(other(other(p0,p1),p2),p3),p5),p7)]
+read k2 = compare(g4,room)
+read k0 = compare(g1,room)
+read k1 = compare(g2,room)
+read k5 = compare(g32,room)
+read k7 = compare(g128,room)
+read outside = compare(g8,room)
+read joint = change(change(change(change(k2,k0),k1),k5),k7)
+read orient = change(joint,outside)
+prove force(joint,1,outside,"free")
+refute covers([k2,k0,k1,k5,k7],orient)
+prove reuse(room,[k2,k0,k1,k5,k7],[turn(p2),turn(p0),turn(p1),turn(p5),turn(p7)])
+prove compile(room,[k2,k0,k1,k5,k7],[turn(p2),turn(p0),turn(p1),turn(p5),turn(p7)],10)
+refute reuse(room,[k2,k0,k1,k5,k7,orient],[turn(p2),turn(p0),turn(p1),turn(p5),turn(p7)])
+prove compile(room,[k2,k0,k1,k5,k7,orient],[turn(p2),turn(p0),turn(p1),turn(p5),turn(p7)],20)
+prove compile(room,orient,[turn(p2),turn(p0),turn(p1),turn(p5),turn(p7)],20)
+read move0p2 = [0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([k2,k0,k1,k5,k7,orient],move0p2)
+read move0p0 = [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0]
+prove derive([k2,k0,k1,k5,k7,orient],move0p0)
+read move0p1 = [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0]
+prove derive([k2,k0,k1,k5,k7,orient],move0p1)
+read move0p5 = [0,0,0,0,0,1,0,1,0,0,1,0,0,0,0,0,0,1,0,0]
+prove derive([k2,k0,k1,k5,k7,orient],move0p5)
+read move0p7 = [0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0]
+prove derive([k2,k0,k1,k5,k7,orient],move0p7)
+refute covers([k2,k0,k1,k5,k7],move0p2)
+read move1p2 = [0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0]
+prove derive([k2,k0,k1,k5,k7,orient],move1p2)
+read move1p0 = [0,0,1,0,0,0,0,1,0,0,0,0,0,0,1,0,0,1,0,0]
+prove derive([k2,k0,k1,k5,k7,orient],move1p0)
+read move1p1 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([k2,k0,k1,k5,k7,orient],move1p1)
+read move1p5 = [0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,1,0,0,0]
+prove derive([k2,k0,k1,k5,k7,orient],move1p5)
+read move1p7 = [1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0]
+prove derive([k2,k0,k1,k5,k7,orient],move1p7)
+refute covers([k2,k0,k1,k5,k7],move1p5)
+read move2p2 = [0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,1,0,0,0]
+prove derive([k2,k0,k1,k5,k7,orient],move2p2)
+read move2p0 = [0,0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,0,0,1,0]
+prove derive([k2,k0,k1,k5,k7,orient],move2p0)
+read move2p1 = [0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([k2,k0,k1,k5,k7,orient],move2p1)
+read move2p5 = [0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0]
+prove derive([k2,k0,k1,k5,k7,orient],move2p5)
+read move2p7 = [0,0,0,0,1,1,0,0,0,0,1,0,1,0,0,0,0,0,0,0]
+prove derive([k2,k0,k1,k5,k7,orient],move2p7)
+refute covers([k2,k0,k1,k5,k7],move2p2)

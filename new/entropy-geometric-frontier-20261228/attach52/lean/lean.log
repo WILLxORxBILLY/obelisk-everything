@@ -42,4 +42,10 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o F
 'Flux52.oneStep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Flux52.binaryAlias' depends on axioms: [propext, Classical.choice, Quot.sound]
 13 theorems in Flux
+ff201addb2d07d70c2720e78f6ede254550986850101b40eff8b84ed3145960a  Corner.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Corner.olean Corner.lean
+'Corner52.separate' depends on axioms: [propext, Quot.sound]
+'Corner52.advances' depends on axioms: [propext, Quot.sound]
+'Corner52.noBlind' depends on axioms: [propext, Classical.choice, Quot.sound]
+3 theorems in Corner
 exit 0

@@ -12,7 +12,7 @@ trap 'rm -rf -- "$b"' EXIT
 export LEAN_PATH="$b:$(lake env printenv LEAN_PATH)"
 cd "$b"
 cp "$here"/*.lean .
-for f in Attachment Retry Flux; do
+for f in Attachment Retry Flux Corner; do
     sha256sum "$f.lean"
     echo "lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o $f.olean $f.lean"
     lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$f.olean" "$f.lean" >"$f.log" || { cat "$f.log"; exit 1; }

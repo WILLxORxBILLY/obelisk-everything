@@ -3,6 +3,7 @@ import os,json,subprocess,re,hashlib,runpy,tempfile,sys
 from pathlib import Path
 assert __debug__
 for name,n,old,new in [
+    ('Corner',25,'compare(g8,room)','compare(g1,room)'),
     ('Twins',7,'[1,1,0,0]','[1,0,1,0]'),
     ('Line',5,'compare(g2,r)','compare(g1,r)'),
     ('Alias',7,'read pool = [0,0','read pool = [0,1'),

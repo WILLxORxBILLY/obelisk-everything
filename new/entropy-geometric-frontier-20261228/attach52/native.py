@@ -103,3 +103,24 @@ for j,d in enumerate([12,15]):
  s+=f'prove force(same,0,bit{j},"free")\nprove derive([read{j}],bit{j})\n'
 s+='prove perp([bit0,bit1])\nrefute covers(bit0,bit1)\nrefute covers(bit1,bit0)\n'
 save('Twins',s)
+D=json.load(open('corner.json'));n='Corner';s=begin(n)
+s+=case('room',[grade(x)for x in D['grades']])
+cl=['k'+str(i)for i in D['chain']]
+for k,i in zip(cl,D['chain']):s+=r(k,C(1<<i,'room'))
+s+=r('outside',C(8,'room'))+r('joint',mul(*cl))+r('orient',mul('joint','outside'))
+bank='['+','.join('turn(p'+str(i)+')'for i in D['chain'])+']'
+small='['+','.join(cl)+']'
+large='['+','.join(cl+['orient'])+']'
+s+='prove force(joint,1,outside,"free")\n'
+s+='refute covers('+small+',orient)\n'
+s+=f'prove reuse(room,{small},{bank})\nprove compile(room,{small},{bank},10)\n'
+s+=f'refute reuse(room,{large},{bank})\nprove compile(room,{large},{bank},20)\nprove compile(room,orient,{bank},20)\n'
+for h,arr in enumerate(D['actions']):
+ for i in D['chain']:
+  u='move'+str(h)+'p'+str(i)
+  s+=bits(u,[k==1<<i for k in arr])
+  s+=f'prove derive({large},{u})\n'
+ for i in D['chain']:
+  if any((arr[D['grades'].index(x)]==1<<i)!=(arr[D['grades'].index(x^134)]==1<<i)for x in D['grades']):
+   s+=f'refute covers({small},move{h}p{i})\n';break
+save(n,s)
